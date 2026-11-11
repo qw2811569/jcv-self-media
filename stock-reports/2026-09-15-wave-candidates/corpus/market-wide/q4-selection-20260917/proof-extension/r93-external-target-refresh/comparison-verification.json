@@ -1,0 +1,9 @@
+{
+  "comparison_sha256": "67e92a959c1f083e4e3e342edf1b8725bc92237d0220a87d8730aa35f7c13ed8",
+  "rows": 8,
+  "source_and_price_hashes": "PASS",
+  "gaps": "PASS",
+  "unknown_report_dates_preserved": "PASS",
+  "independent_review": "comparison-review.md",
+  "published": false
+}

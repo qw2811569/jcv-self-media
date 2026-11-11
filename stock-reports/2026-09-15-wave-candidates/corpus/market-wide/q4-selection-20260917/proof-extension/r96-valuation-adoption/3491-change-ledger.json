@@ -1,0 +1,68 @@
+{
+  "status": "REVIEWED_FOR_OBSERVER_DISPOSITION",
+  "old_source_sha256": "be45a84ec06f6860d18841db21852ac2e40c39d285a98cb747887325d00f0b47",
+  "rows": [
+    {
+      "input": "2026Q3 revenue",
+      "old": {
+        "value_million_twd": 1057.1
+      },
+      "new": {
+        "range_million_twd": [
+          927.0996,
+          933.5232
+        ],
+        "basis": "2026-09-14(Mon) external monthly-growth scenario"
+      },
+      "assessment": "Downward revision of about 12%; preserve alongside Q4 upward revision."
+    },
+    {
+      "input": "2026Q4 revenue",
+      "old": {
+        "value_million_twd": 1100.0,
+        "basis": "公司：Q4 全年高峰、超過 10.2 億；11.0 億是我的數字"
+      },
+      "new": {
+        "range_million_twd": [
+          1555.9244594477998,
+          1640.1372130877999
+        ],
+        "basis": "9/14 external monthly-growth scenario, not company commitment"
+      },
+      "assessment": "Different dated scenario materially changes earnings; does not prove old scenario mathematically false."
+    },
+    {
+      "input": "2027H1 revenue",
+      "old": {
+        "eps": 8.32,
+        "rev_m": 2306.6,
+        "basis": "假設：2026H1 × 1.20（公司只說 2027 明顯優於 2026）"
+      },
+      "new": null,
+      "assessment": "Still no fully modeled replacement; do not fill by borrowing annual 2027 EPS."
+    },
+    {
+      "input": "Profit bridge",
+      "old": "Q1 24.81% net margin held constant; NCI not deducted",
+      "new": "Separate gross margin, expense ratio, nonop, tax; NCI and future diluted shares remain unmodeled",
+      "assessment": "Neither old nor new should be described as a completed acquisition-adjusted parent EPS forecast."
+    },
+    {
+      "input": "Valuation multiple",
+      "old": 35,
+      "new_reported_reference": {
+        "pe": 61,
+        "earnings_year": 2027,
+        "horizon_months": 12,
+        "broker": "unnamed US broker in CTEE"
+      },
+      "assessment": "Different window and source identity; not a direct replacement for 35x NTM."
+    }
+  ],
+  "proposal": "Retain R18 as history; pending independent fairness review, mark current 3491 same-window valuation incomplete without altering factor/catalyst points.",
+  "forbidden_shortcuts": [
+    "Do not swap 61x 2027 into the older NTM EPS.",
+    "Do not claim new revenue scenarios establish 40–50% Q4 return.",
+    "Do not overwrite frozen teaching material."
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "schema_version": "r91-remaining-13-catalyst-audit-1",
+  "as_of": "2026-09-20(Sun)",
+  "scope": "只讀r90-observer、r90-q4-audit既有原文及r89-nanya/r90-abf；不重抓全市場，不修改score/map/課程/VM。Q4指2026-10至2026-12；例行財報、股利、Q3、H2泛稱與2027不充作Q4催化。",
+  "method": "current欄照r90-observer現行輸入抄錄；assessment分開記錄本輪原文覆核後是否維持、是否存在具名Q4窗口、是否有獲利模型連結。未取得原件或管道中斷寫blocked/not_assessable，不把未找到寫成不存在。",
+  "companies": [
+    {
+      "code": "2344", "name": "華邦電",
+      "current": {"event": false, "dated": false, "profitLink": false, "reason": "缺華邦具名Q4新事件；H2報價展望列入缺、漲", "sources": ["https://www.trendforce.com/presscenter/news/20260914-13235.html", "proof-extension/r18-direction-evidence-matrix-20260918.json", "winbond-common-window.md"]},
+      "assessment": {"maintain": true, "q4_window": "未找到2026-10至12具名日期；法說p21為3Q contract pricing potential與H2-26/2027展望，p22的16nm capacity ramp實質貢獻自2027年。2026-09-16(Wed)收購公告交割預計2027年下半年。", "event_link_to_profit_model": "無Q4橋；收購擴大研發／供應能力但不在Q4，未給Q4營收、毛利或EPS。", "coverage": "r90 group-a：官方法說31/31頁、收購公告HTML完整讀取。", "source_path": "r90-q4-audit/group-a/research.json#companies[0]"},
+      "reasoning": "H2與2027展望不能轉成Q4事件；已公告收購事件的完成期在2027下半年。"
+    },
+    {
+      "code": "3661", "name": "世芯-KY",
+      "current": {"event": false, "dated": false, "profitLink": false, "reason": "只有追蹤項，未形成具名Q4發動事件", "sources": ["proof-extension/r18-direction-evidence-matrix-20260918.json"]},
+      "assessment": {"maintain": true, "q4_window": "官方法說p9只確認N3加速器自2026Q3持續爬坡；未見2026Q4日期、量產數字或具名新事件。", "event_link_to_profit_model": "Q2財報有既有獲利，但沒有Q4事件接到Q4營收、毛利或EPS。", "coverage": "r90 group-a：官方法說10/10頁；IR頁列2026-08-14(Fri) Q2，未列Q3/Q4日期。", "source_path": "r90-q4-audit/group-a/research.json#companies[1]"},
+      "reasoning": "Q3爬坡不能挪入Q4；2027 tape-out也不算Q4。"
+    },
+    {
+      "code": "6781", "name": "AES-KY",
+      "current": {"event": false, "dated": false, "profitLink": false, "reason": "只有追蹤項，未形成具名Q4發動事件", "sources": ["proof-extension/r18-direction-evidence-matrix-20260918.json"]},
+      "assessment": {"maintain": false, "status": "blocked/not_assessable", "q4_window": "官方法人說明會／IR頁截至查核只列2025；未取得可稽核2026Q4法說、產品、認證或出貨原件。", "event_link_to_profit_model": "Q2財報只證明既有獲利；Q4管道未取得，不能完成Q4獲利橋查核。", "coverage": "r90 group-a：MOPS財報已保存；AES IR為停更／缺2026原件，三項不能由頁面沉默證明不存在。", "source_path": "r90-q4-audit/group-a/research.json#companies[2]"},
+      "reasoning": "score輸入維持false以免升級，但證據狀態必標blocked，不能宣稱已查完。"
+    },
+    {
+      "code": "2330", "name": "台積電",
+      "current": {"event": false, "dated": false, "profitLink": false, "reason": "只有追蹤項，未形成具名Q4發動事件", "sources": ["proof-extension/r18-direction-evidence-matrix-20260918.json"]},
+      "assessment": {"maintain": true, "q4_window": "官方2Q26簡報p12的2026-10-08(Thu)是例行股利，不是催化；Transcript p3-4為3Q26指引與2026下半年2nm ramp，p12為封裝產能緊，均無2026Q4具名日期。", "event_link_to_profit_model": "2nm ramp與下半年毛利率影響有方向性連結，但無Q4事件、Q4營收或EPS橋；11-10、12-10線索仍unverified_this_round。", "coverage": "r90 group-a：Transcript22/22頁、Presentation12/12頁完整讀取；財務日曆HTTP403。", "source_path": "r90-q4-audit/group-a/research.json#companies[3]"},
+      "reasoning": "股利日期不計產業催化；Q3與H2敘述不挪Q4。"
+    },
+    {
+      "code": "3037", "name": "欣興",
+      "current": {"event": false, "dated": false, "profitLink": false, "reason": "只有追蹤項，未形成具名Q4發動事件", "sources": ["proof-extension/r18-direction-evidence-matrix-20260918.json"]},
+      "assessment": {"maintain": true, "q4_window": "r90法說p7只證明2Q26 ABF產品平台占52%、p8 AI Data Center占61%；官方原件未給2026Q4具名客戶、產品、認證、產能或日期。", "event_link_to_profit_model": "既有22.01元是2026H2-2027H1條件EPS模型，不是官方財測；Q4新增量價、毛利、業外與EPS橋未被官方支持。", "coverage": "r90-abf：官方中文／英文法說各9/9頁及2026Q2 MOPS HTML；產品占比與既有條件模型分開。", "source_path": "proof-extension/r90-abf/research.json"},
+      "reasoning": "ABF曝險與既有獲利不能替代Q4具名事件；未把H2-2027條件模型當Q4催化。"
+    },
+    {
+      "code": "1519", "name": "華城",
+      "current": {"event": false, "dated": false, "profitLink": false, "reason": "只有追蹤項，未形成具名Q4發動事件", "sources": ["proof-extension/r18-direction-evidence-matrix-20260918.json"]},
+      "assessment": {"maintain": false, "status": "blocked/not_assessable", "q4_window": "最新可得官方簡報寫3B廠預計2026年投產、台中擴建廠預計2027年第二季；沒有2026Q4日期。2026法說原件遭Incapsula攔截。", "event_link_to_profit_model": "既有H1財報獲利不能接成Q4；缺最新法說原件，無法檢查Q4數量、認列月份、毛利率或EPS橋。", "coverage": "r90 group-b：2025-12-12(Fri)歷史簡報背景；2026官方法說bytes未取得，coverage incomplete。", "source_path": "r90-q4-audit/group-b/research.json#companies[0]"},
+      "reasoning": "維持score false但改標blocked，不把長期擴產背景當Q4事件。"
+    },
+    {
+      "code": "2404", "name": "漢唐",
+      "current": {"event": false, "dated": false, "profitLink": false, "reason": "只有追蹤項，未形成具名Q4發動事件", "sources": ["proof-extension/r18-direction-evidence-matrix-20260918.json"]},
+      "assessment": {"maintain": true, "q4_window": "完整法說25/25頁未見2026-10至12具名新合約、產能啟用、客戶里程碑或日期；未認列在手合約約1,939億元、2026年內認列逾50%是全年背景。", "event_link_to_profit_model": "官方未拆Q4月份認列金額、毛利率或EPS，全年認列方向不能建立Q4橋。", "coverage": "r90 group-b：官方法說逐頁25/25頁。", "source_path": "r90-q4-audit/group-b/research.json#companies[1]"},
+      "reasoning": "全年／累計口徑不等於Q4窗口；金額只影響profitLink判定，不用來否定event本身。"
+    },
+    {
+      "code": "2327", "name": "國巨",
+      "current": {"event": false, "dated": false, "profitLink": false, "reason": "只有追蹤項，未形成具名Q4發動事件", "sources": ["proof-extension/r18-direction-evidence-matrix-20260918.json"]},
+      "assessment": {"maintain": true, "q4_window": "2026-07-29(Wed)法說只寫Q3利用率逾九成預期、下半年需求與成本反映；全文未見2026-10至12調價、客戶、產能或量產日期。", "event_link_to_profit_model": "官方未給Q4量價、認列月份、毛利率或EPS增量橋；一般成本轉嫁條件不足。", "coverage": "r90 group-b：官方法說14/14頁；Q4/第四季命中皆為歷史欄位或雜訊，未當事件。", "source_path": "r90-q4-audit/group-b/research.json#companies[2]"},
+      "reasoning": "Q3窗口與歷史4Q欄位均排除，不把方向性需求展望升格。"
+    },
+    {
+      "code": "2883", "name": "凱基金",
+      "current": {"event": true, "dated": true, "profitLink": false, "reason": "參號大健康基金與NexGen Fund II列2026 Q4籌資窗口；管理費與獲利貢獻未揭露。", "sources": ["https://www.irpro.co/2883/events/231/CH/20260831140317-1.pdf#page=35"]},
+      "assessment": {"maintain": true, "q4_window": "法說p35純Q4兩項為參號大健康基金30.0億元以上、NexGen Fund II 100 US$mn；另三項跨2027，不作純Q4。窗口為『籌資中』，非完成。", "event_link_to_profit_model": "1H26中華開發資本稅後淨利7.5億元與AUM621億元是現況基礎；原件沒有管理費率、績效報酬、首關／終關、認列時點或Q4稅後淨利橋，profitLink維持false。", "coverage": "r90 group-c：法說原件p35已render目視；root review逐筆q4_only核對，純Q4=2。", "source_path": "r90-q4-audit/group-c/research.json#companies[0]"},
+      "reasoning": "維持14分口徑；籌資額不能直接當營收或獲利，且『籌資中』不代表Q4完成。"
+    },
+    {
+      "code": "3029", "name": "零壹",
+      "current": {"event": false, "dated": false, "profitLink": false, "reason": "只有追蹤項，未形成具名Q4發動事件", "sources": ["proof-extension/r18-direction-evidence-matrix-20260918.json"]},
+      "assessment": {"maintain": true, "q4_window": "官方2026H1法說23/23頁：Q4/4Q/第四季與10–12月字樣0次；p17只有2026 H2及2027廣泛需求展望。", "event_link_to_profit_model": "H1服務收入占毛利提升是已發生結構證據，但沒有Q4具名事件接到新增營收、毛利或EPS。", "coverage": "r90 group-c：法說23/23頁，Q4字樣與月份逐詞盤點；IR法說索引、2026月營收頁與MOPS財報入口均納入。", "source_path": "r90-q4-audit/group-c/research.json#companies[1]"},
+      "reasoning": "H2／2027市場展望不能改寫成零壹已確認Q4事件。"
+    },
+    {
+      "code": "6782", "name": "視陽",
+      "current": {"event": false, "dated": false, "profitLink": false, "reason": "只有追蹤項，未形成具名Q4發動事件", "sources": ["proof-extension/r18-direction-evidence-matrix-20260918.json"]},
+      "assessment": {"maintain": true, "q4_window": "官方2026-08-21(Fri)法說10/10頁：Q4/第四季與10–12月0次；4Q僅p6歷史季度圖欄位，不是Q4事件。", "event_link_to_profit_model": "H1獲利改善是已發生基線，沒有Q4客戶、產品、認證、合約或產能事件接到未來營收、毛利或EPS。", "coverage": "r90 group-c：法說10/10頁、IR索引、重大訊息索引與MOPS財報入口；不把歷史4Q欄位當事件。", "source_path": "r90-q4-audit/group-c/research.json#companies[2]"},
+      "reasoning": "保留獲利改善背景，三項Q4催化維持false。"
+    },
+    {
+      "code": "1303", "name": "南亞",
+      "current": {"event": true, "dated": true, "profitLink": false, "reason": "公司列2026年10月離型膜兩套、軟質膠布預計投產；有事件與月份，新增獲利仍待量化。", "sources": ["https://www.npc.com.tw/npcfile/public/report/premat/20260910134353986.pdf#page=14"]},
+      "assessment": {"maintain": true, "q4_window": "官方2026-09-10(Thu) H1法說p14列離型膜第5／6套與軟質膠布預計2026年10月投產；另有太陽能2026年12月，但需逐項保留原文窗口。", "event_link_to_profit_model": "H1／Q2財務與電子材料改善已確認；官方未給這些新增產能的Q4出貨率、ASP、營益或EPS貢獻，profitLink維持false。", "coverage": "r89-nanya：官方H1財報與H1法說PDF原件、全文與p14定位；forward model尚未建立。", "source_path": "proof-extension/r89-nanya/research.json"},
+      "reasoning": "維持T/T/F；Q4產投事件成立，獲利橋仍不能由產能名目推算。"
+    },
+    {
+      "code": "3491", "name": "昇達科",
+      "current": {"event": false, "dated": false, "profitLink": false, "reason": "只有追蹤項，未形成具名Q4發動事件", "sources": ["proof-extension/r18-direction-evidence-matrix-20260918.json"]},
+      "assessment": {"maintain": false, "combined_reassessment": {"event": true, "dated": true, "profitLink": false, "status": "secondary_source_plus_existing_model", "reason": "既有官方法說全文未含Q4文字，但已封存CNA 2026-08-06(Thu)公司法說現場報導明載Q3訂單重啟、Q4今年高峰、H2毛利率約60%；r18橋另列Q4營收1100.0百萬元、EPS3.97，但11.0億是研究者數字，且EPS採Q1淨利率24.81%，沒有把60%毛利目標接成逐項Q4淨利橋，故profitLink仍false。"}, "q4_window": "中央社2026-08-06(Thu)報導明列Q4年內高峰；精確日未公告，季度精度沿用現有催化判準。", "event_link_to_profit_model": "有Q4高峰定性輸入；r18模型有研究者自訂rev_m=1100.0與EPS3.97，但缺Q4毛利→營益→稅後→EPS逐項橋，不能升profitLink。", "coverage": "r90 group-b：官方法說逐頁14/14頁；另補讀extra-challengers.md:35-41、extra-source-receipts.json、封存CNA原文與SHA、r18-unmodeled-directions-20260918.json模型與來源。", "source_path": "r90-q4-audit/group-b/research.json#companies[3]; r91-q4-audit/group-a/3491-bridge-review.md; q4-selection/extra-challengers.md:35-41; q4-selection/extra-source-receipts.json; proof-extension/r18-unmodeled-directions-20260918.json#/models/9"},
+      "reasoning": "原官方全文掃描不足以否定既有二手公司法說引述，因此event／dated升為true；但H2毛利約60%與r18 Q4 EPS之間沒有可重算逐項獲利橋，按3231標準profitLink維持false。正式score/map不改。"
+    }
+  ],
+  "summary": {
+    "maintain_current_all_false_or_true": "2883與1303維持T/T/F；3491經中央社公司法說轉述補回Q4事件與季度窗口，綜合重判T/T/F（H2毛利60%未接成可重算EPS橋），現行score輸入不改；其餘現行三格維持F/F/F，惟6781與1519標blocked/not_assessable，不把缺件誤當查證不存在。",
+    "q4_profit_model_rule": "只有已具名Q4事件且存在事件→收入／毛利／EPS的可重算橋才可profitLink=true；H1獲利、H2泛稱、全年認列、產能背景、例行股利與2027均不足。",
+    "not_found_boundary": "所有未找到均限於各source_path列明的既有原文與coverage，不宣稱公司不存在未公告事件。"
+  }
+}

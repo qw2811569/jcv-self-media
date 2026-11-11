@@ -1,0 +1,702 @@
+{
+  "status": "PASS",
+  "scope": "full-formula-recomputation",
+  "checks": 144122,
+  "failures": [],
+  "failure_count": 0,
+  "official_anchors": [
+    {
+      "code": "2330",
+      "date": "2026-06-22",
+      "official": {
+        "close": 2510.0,
+        "Trading_Volume": 45207883.0,
+        "Trading_money": 112735082698.0
+      },
+      "source": "official-anchor-2330-202606.json.gz"
+    },
+    {
+      "code": "2330",
+      "date": "2026-09-15",
+      "official": {
+        "close": 2385.0,
+        "Trading_Volume": 15215752.0,
+        "Trading_money": 36376152215.0
+      },
+      "source": "close-listed.json.gz"
+    },
+    {
+      "code": "3324",
+      "date": "2026-06-22",
+      "official": {
+        "close": 1075.0,
+        "Trading_Volume": 2296215.0,
+        "Trading_money": 2495493520.0
+      },
+      "source": "official-tpex-daily-20260622.json.gz"
+    },
+    {
+      "code": "3324",
+      "date": "2026-09-15",
+      "official": {
+        "close": 1260.0,
+        "Trading_Volume": 4312127.0,
+        "Trading_money": 5597933310.0
+      },
+      "source": "close-otc.json.gz"
+    }
+  ],
+  "official_financial_anchors": [
+    {
+      "code": "3443",
+      "quarter": "q1",
+      "field": "Revenue",
+      "official_value": 11448000000,
+      "provider_value": 11447812000.0,
+      "tolerance": 1000000.0,
+      "source": "raw-asic/guc-q2-ir.txt",
+      "page": "printed slide 6"
+    },
+    {
+      "code": "3443",
+      "quarter": "q1",
+      "field": "GrossProfit",
+      "official_value": 3113000000,
+      "provider_value": 3113307000.0,
+      "tolerance": 1000000.0,
+      "source": "raw-asic/guc-q2-ir.txt",
+      "page": "printed slide 6"
+    },
+    {
+      "code": "3443",
+      "quarter": "q1",
+      "field": "OperatingIncome",
+      "official_value": 1824000000,
+      "provider_value": 1824178000.0,
+      "tolerance": 1000000.0,
+      "source": "raw-asic/guc-q2-ir.txt",
+      "page": "printed slide 6"
+    },
+    {
+      "code": "3443",
+      "quarter": "q1",
+      "field": "EquityAttributableToOwnersOfParent",
+      "official_value": 1646000000,
+      "provider_value": 1646240000.0,
+      "tolerance": 1000000.0,
+      "source": "raw-asic/guc-q2-ir.txt",
+      "page": "printed slide 6"
+    },
+    {
+      "code": "3443",
+      "quarter": "q1",
+      "field": "EPS",
+      "official_value": 12.28,
+      "provider_value": 12.28,
+      "tolerance": 0.001,
+      "source": "raw-asic/guc-q2-ir.txt",
+      "page": "printed slide 6"
+    },
+    {
+      "code": "3443",
+      "quarter": "q2",
+      "field": "Revenue",
+      "official_value": 13896000000,
+      "provider_value": 13896557000.0,
+      "tolerance": 1000000.0,
+      "source": "raw-asic/guc-q2-ir.txt",
+      "page": "printed slide 6"
+    },
+    {
+      "code": "3443",
+      "quarter": "q2",
+      "field": "GrossProfit",
+      "official_value": 2994000000,
+      "provider_value": 2994017000.0,
+      "tolerance": 1000000.0,
+      "source": "raw-asic/guc-q2-ir.txt",
+      "page": "printed slide 6"
+    },
+    {
+      "code": "3443",
+      "quarter": "q2",
+      "field": "OperatingIncome",
+      "official_value": 1676000000,
+      "provider_value": 1676346000.0,
+      "tolerance": 1000000.0,
+      "source": "raw-asic/guc-q2-ir.txt",
+      "page": "printed slide 6"
+    },
+    {
+      "code": "3443",
+      "quarter": "q2",
+      "field": "EquityAttributableToOwnersOfParent",
+      "official_value": 1555000000,
+      "provider_value": 1555257000.0,
+      "tolerance": 1000000.0,
+      "source": "raw-asic/guc-q2-ir.txt",
+      "page": "printed slide 6"
+    },
+    {
+      "code": "3443",
+      "quarter": "q2",
+      "field": "EPS",
+      "official_value": 11.61,
+      "provider_value": 11.61,
+      "tolerance": 0.001,
+      "source": "raw-asic/guc-q2-ir.txt",
+      "page": "printed slide 6"
+    },
+    {
+      "code": "6782",
+      "quarter": "q1",
+      "field": "Revenue",
+      "official_value": 1229000000,
+      "provider_value": 1228595000.0,
+      "tolerance": 1000000.0,
+      "source": "raw-counter/6782-ir-20260821.txt",
+      "page": "page 4"
+    },
+    {
+      "code": "6782",
+      "quarter": "q1",
+      "field": "GrossProfit",
+      "official_value": 563000000,
+      "provider_value": 562960000.0,
+      "tolerance": 1000000.0,
+      "source": "raw-counter/6782-ir-20260821.txt",
+      "page": "page 4"
+    },
+    {
+      "code": "6782",
+      "quarter": "q1",
+      "field": "OperatingIncome",
+      "official_value": 345000000,
+      "provider_value": 345415000.0,
+      "tolerance": 1000000.0,
+      "source": "raw-counter/6782-ir-20260821.txt",
+      "page": "page 4"
+    },
+    {
+      "code": "6782",
+      "quarter": "q1",
+      "field": "EquityAttributableToOwnersOfParent",
+      "official_value": 240000000,
+      "provider_value": 240471000.0,
+      "tolerance": 1000000.0,
+      "source": "raw-counter/6782-ir-20260821.txt",
+      "page": "page 4"
+    },
+    {
+      "code": "6782",
+      "quarter": "q1",
+      "field": "EPS",
+      "official_value": 3.82,
+      "provider_value": 3.82,
+      "tolerance": 0.001,
+      "source": "raw-counter/6782-ir-20260821.txt",
+      "page": "page 4"
+    },
+    {
+      "code": "6782",
+      "quarter": "q2",
+      "field": "Revenue",
+      "official_value": 1268000000,
+      "provider_value": 1267858000.0,
+      "tolerance": 1000000.0,
+      "source": "raw-counter/6782-ir-20260821.txt",
+      "page": "page 4"
+    },
+    {
+      "code": "6782",
+      "quarter": "q2",
+      "field": "GrossProfit",
+      "official_value": 619000000,
+      "provider_value": 618638000.0,
+      "tolerance": 1000000.0,
+      "source": "raw-counter/6782-ir-20260821.txt",
+      "page": "page 4"
+    },
+    {
+      "code": "6782",
+      "quarter": "q2",
+      "field": "OperatingIncome",
+      "official_value": 379000000,
+      "provider_value": 379307000.0,
+      "tolerance": 1000000.0,
+      "source": "raw-counter/6782-ir-20260821.txt",
+      "page": "page 4"
+    },
+    {
+      "code": "6782",
+      "quarter": "q2",
+      "field": "EquityAttributableToOwnersOfParent",
+      "official_value": 292000000,
+      "provider_value": 292130000.0,
+      "tolerance": 1000000.0,
+      "source": "raw-counter/6782-ir-20260821.txt",
+      "page": "page 4"
+    },
+    {
+      "code": "6782",
+      "quarter": "q2",
+      "field": "EPS",
+      "official_value": 4.63,
+      "provider_value": 4.63,
+      "tolerance": 0.001,
+      "source": "raw-counter/6782-ir-20260821.txt",
+      "page": "page 4"
+    }
+  ],
+  "reviewer_five_stock_samples": [
+    {
+      "code": "2330",
+      "name": "台積電",
+      "market": "TWSE",
+      "windows": {
+        "5": {
+          "start_close": 2470.0,
+          "end_close": 2385.0,
+          "price_return_pct": -3.4412955465587043,
+          "own_price_excess_pp": -0.056806424417005494,
+          "common_taiex_price_excess_pp": -0.056806424417005494,
+          "provider_adjusted_change_pct": -3.4412955465587043,
+          "adjusted_minus_common_total_return_pp": -0.060728223874622435,
+          "adjusted_minus_own_total_return_pp_sensitivity": -0.060728223874622435,
+          "adjustment_impact_pp": 0.0
+        },
+        "20": {
+          "start_close": 2380.0,
+          "end_close": 2385.0,
+          "price_return_pct": 0.21008403361344538,
+          "own_price_excess_pp": -0.23753439181850275,
+          "common_taiex_price_excess_pp": -0.23753439181850275,
+          "provider_adjusted_change_pct": 0.21008403361344538,
+          "adjusted_minus_common_total_return_pp": -0.3097483483707741,
+          "adjusted_minus_own_total_return_pp_sensitivity": -0.3097483483707741,
+          "adjustment_impact_pp": 0.0
+        },
+        "60": {
+          "start_close": 2510.0,
+          "end_close": 2385.0,
+          "price_return_pct": -4.9800796812749,
+          "own_price_excess_pp": -0.3090502144649901,
+          "common_taiex_price_excess_pp": -0.3090502144649901,
+          "provider_adjusted_change_pct": -4.9800796812749,
+          "adjusted_minus_common_total_return_pp": -1.1979500077867022,
+          "adjusted_minus_own_total_return_pp_sensitivity": -1.1979500077867022,
+          "adjustment_impact_pp": 0.0
+        }
+      },
+      "locked_adjusted_endpoints": {
+        "5": {
+          "start_date": "2026-09-08",
+          "end_date": "2026-09-15",
+          "start": 2470.0,
+          "end": 2385.0
+        },
+        "20": {
+          "start_date": "2026-08-18",
+          "end_date": "2026-09-15",
+          "start": 2380.0,
+          "end": 2385.0
+        },
+        "60": {
+          "start_date": "2026-06-22",
+          "end_date": "2026-09-15",
+          "start": 2510.0,
+          "end": 2385.0
+        }
+      }
+    },
+    {
+      "code": "2882",
+      "name": "國泰金",
+      "market": "TWSE",
+      "windows": {
+        "5": {
+          "start_close": 113.5,
+          "end_close": 110.0,
+          "price_return_pct": -3.0837004405286343,
+          "own_price_excess_pp": 0.3007886816130646,
+          "common_taiex_price_excess_pp": 0.3007886816130646,
+          "provider_adjusted_change_pct": -3.0837004405286343,
+          "adjusted_minus_common_total_return_pp": 0.29686688215544765,
+          "adjusted_minus_own_total_return_pp_sensitivity": 0.29686688215544765,
+          "adjustment_impact_pp": 0.0
+        },
+        "20": {
+          "start_close": 99.2,
+          "end_close": 110.0,
+          "price_return_pct": 10.887096774193548,
+          "own_price_excess_pp": 10.4394783487616,
+          "common_taiex_price_excess_pp": 10.4394783487616,
+          "provider_adjusted_change_pct": 10.887096774193548,
+          "adjusted_minus_common_total_return_pp": 10.367264392209329,
+          "adjusted_minus_own_total_return_pp_sensitivity": 10.367264392209329,
+          "adjustment_impact_pp": 0.0
+        },
+        "60": {
+          "start_close": 113.0,
+          "end_close": 110.0,
+          "price_return_pct": -2.6548672566371683,
+          "own_price_excess_pp": 2.0161622101727423,
+          "common_taiex_price_excess_pp": 2.0161622101727423,
+          "provider_adjusted_change_pct": 0.8217448819765989,
+          "adjusted_minus_common_total_return_pp": 4.603874555464797,
+          "adjusted_minus_own_total_return_pp_sensitivity": 4.603874555464797,
+          "adjustment_impact_pp": 3.476612138613767
+        }
+      },
+      "locked_adjusted_endpoints": {
+        "5": {
+          "start_date": "2026-09-08",
+          "end_date": "2026-09-15",
+          "start": 113.5,
+          "end": 110.0
+        },
+        "20": {
+          "start_date": "2026-08-18",
+          "end_date": "2026-09-15",
+          "start": 99.2,
+          "end": 110.0
+        },
+        "60": {
+          "start_date": "2026-06-22",
+          "end_date": "2026-09-15",
+          "start": 109.103448,
+          "end": 110.0
+        }
+      }
+    },
+    {
+      "code": "3324",
+      "name": "雙鴻",
+      "market": "TPEx",
+      "windows": {
+        "5": {
+          "start_close": 1340.0,
+          "end_close": 1260.0,
+          "price_return_pct": -5.970149253731344,
+          "own_price_excess_pp": -1.4366390987668305,
+          "common_taiex_price_excess_pp": -2.5856601315896444,
+          "provider_adjusted_change_pct": -5.970149253731344,
+          "adjusted_minus_common_total_return_pp": -2.5895819310472614,
+          "adjusted_minus_own_total_return_pp_sensitivity": -1.4457765743883286,
+          "adjustment_impact_pp": 0.0
+        },
+        "20": {
+          "start_close": 978.0,
+          "end_close": 1260.0,
+          "price_return_pct": 28.834355828220858,
+          "own_price_excess_pp": 29.37167384372632,
+          "common_taiex_price_excess_pp": 28.38673740278891,
+          "provider_adjusted_change_pct": 28.834355828220858,
+          "adjusted_minus_common_total_return_pp": 28.314523446236638,
+          "adjusted_minus_own_total_return_pp_sensitivity": 29.224496168456323,
+          "adjustment_impact_pp": 0.0
+        },
+        "60": {
+          "start_close": 1075.0,
+          "end_close": 1260.0,
+          "price_return_pct": 17.209302325581394,
+          "own_price_excess_pp": 31.49155149867952,
+          "common_taiex_price_excess_pp": 21.880331792391306,
+          "provider_adjusted_change_pct": 17.209302325581394,
+          "adjusted_minus_common_total_return_pp": 20.991431999069594,
+          "adjusted_minus_own_total_return_pp_sensitivity": 30.456108588188254,
+          "adjustment_impact_pp": 0.0
+        }
+      },
+      "locked_adjusted_endpoints": {
+        "5": {
+          "start_date": "2026-09-08",
+          "end_date": "2026-09-15",
+          "start": 1340.0,
+          "end": 1260.0
+        },
+        "20": {
+          "start_date": "2026-08-18",
+          "end_date": "2026-09-15",
+          "start": 978.0,
+          "end": 1260.0
+        },
+        "60": {
+          "start_date": "2026-06-22",
+          "end_date": "2026-09-15",
+          "start": 1075.0,
+          "end": 1260.0
+        }
+      }
+    },
+    {
+      "code": "4747",
+      "name": "強生*",
+      "market": "TPEx",
+      "windows": {
+        "5": {
+          "start_close": 25.25,
+          "end_close": 24.5,
+          "price_return_pct": -2.9702970297029703,
+          "own_price_excess_pp": 1.5632131252615427,
+          "common_taiex_price_excess_pp": 0.4141920924387287,
+          "provider_adjusted_change_pct": -2.9702970297029703,
+          "adjusted_minus_common_total_return_pp": 0.41027029298111173,
+          "adjusted_minus_own_total_return_pp_sensitivity": 1.5540756496400443,
+          "adjustment_impact_pp": 0.0
+        },
+        "20": {
+          "start_close": 53.0,
+          "end_close": 24.5,
+          "price_return_pct": -53.77358490566038,
+          "own_price_excess_pp": -53.236266890154916,
+          "common_taiex_price_excess_pp": -54.221203331092326,
+          "provider_adjusted_change_pct": -7.547169811320755,
+          "adjusted_minus_common_total_return_pp": -8.067002193304974,
+          "adjusted_minus_own_total_return_pp_sensitivity": -7.157029471085292,
+          "adjustment_impact_pp": 46.22641509433962
+        },
+        "60": {
+          "start_close": 52.4,
+          "end_close": 24.5,
+          "price_return_pct": -53.2442748091603,
+          "own_price_excess_pp": -38.96202563606218,
+          "common_taiex_price_excess_pp": -48.5732453423504,
+          "provider_adjusted_change_pct": -4.490848118150045,
+          "adjusted_minus_common_total_return_pp": -0.7087184446618464,
+          "adjusted_minus_own_total_return_pp_sensitivity": 8.755958144456814,
+          "adjustment_impact_pp": 48.75342669101026
+        }
+      },
+      "locked_adjusted_endpoints": {
+        "5": {
+          "start_date": "2026-09-08",
+          "end_date": "2026-09-15",
+          "start": 25.25,
+          "end": 24.5
+        },
+        "20": {
+          "start_date": "2026-08-18",
+          "end_date": "2026-09-15",
+          "start": 26.5,
+          "end": 24.5
+        },
+        "60": {
+          "start_date": "2026-06-22",
+          "end_date": "2026-09-15",
+          "start": 25.651992,
+          "end": 24.5
+        }
+      }
+    },
+    {
+      "code": "5904",
+      "name": "寶雅*",
+      "market": "TPEx",
+      "windows": {
+        "5": {
+          "start_close": 71.7,
+          "end_close": 73.0,
+          "price_return_pct": 1.8131101813110182,
+          "own_price_excess_pp": 6.346620336275531,
+          "common_taiex_price_excess_pp": 5.1975993034527175,
+          "provider_adjusted_change_pct": 1.8131101813110182,
+          "adjusted_minus_common_total_return_pp": 5.1936775039951,
+          "adjusted_minus_own_total_return_pp_sensitivity": 6.337482860654033,
+          "adjustment_impact_pp": 0.0
+        },
+        "20": {
+          "start_close": 78.7,
+          "end_close": 73.0,
+          "price_return_pct": -7.242693773824651,
+          "own_price_excess_pp": -6.705375758319188,
+          "common_taiex_price_excess_pp": -7.690312199256598,
+          "provider_adjusted_change_pct": -7.242693773824651,
+          "adjusted_minus_common_total_return_pp": -7.76252615580887,
+          "adjusted_minus_own_total_return_pp_sensitivity": -6.852553433589188,
+          "adjustment_impact_pp": 0.0
+        },
+        "60": {
+          "start_close": 636.0,
+          "end_close": 73.0,
+          "price_return_pct": -88.52201257861635,
+          "own_price_excess_pp": -74.23976340551823,
+          "common_taiex_price_excess_pp": -83.85098311180644,
+          "provider_adjusted_change_pct": 19.272410195268378,
+          "adjusted_minus_common_total_return_pp": 23.054539868756578,
+          "adjusted_minus_own_total_return_pp_sensitivity": 32.51921645787524,
+          "adjustment_impact_pp": 107.79442277388473
+        }
+      },
+      "locked_adjusted_endpoints": {
+        "5": {
+          "start_date": "2026-09-08",
+          "end_date": "2026-09-15",
+          "start": 71.7,
+          "end": 73.0
+        },
+        "20": {
+          "start_date": "2026-08-18",
+          "end_date": "2026-09-15",
+          "start": 78.7,
+          "end": 73.0
+        },
+        "60": {
+          "start_date": "2026-06-22",
+          "end_date": "2026-09-15",
+          "start": 61.204431,
+          "end": 73.0
+        }
+      }
+    }
+  ],
+  "formula": "Decimal (end - start) * 100 / start; no import from producer",
+  "economic_assumptions_verified": false,
+  "source_hashes": {
+    "raw/adj-2026-09-01.json.gz": "9d7fba8f086dbe15159582478d0c00c95f1f64a474de011d5979e5e8fc66c14a",
+    "raw/adj-2026-08-25.json.gz": "bbf2ffe8b826d951ada03b2ff8c6dc9c4c0028b25a6ef21bff56b42c0b5ec7ff",
+    "raw/price-2026-08-14.json.gz": "d99c6925460be167e3b674f64b480560af6869141d60d546033929e9811bf10d",
+    "raw/price-2026-08-17.json.gz": "dbf9da2606a82117086793b53d3afe95bd83da7f4c6476ad16461cd3c66b2cda",
+    "pipeline/build-market.py": "600491628cb14725baa101ffaaae8caea4e53b147eb66d846dd48d1cbd88ffc3",
+    "raw/price-2026-06-24.json.gz": "9de5683ddff08b17303b7472d33b70b5544761b60e0e6b305a6af378f2cf84a9",
+    "raw/price-2026-07-01.json.gz": "2a68767ba7cd720df80a9d13d010d79f2c9285e9f0a6d32d1e231dc4041715cb",
+    "raw/adj-2026-06-24.json.gz": "c9e0a2630cb7401f97235a3c1cc3194928ae0be785b422431328afb591fce485",
+    "raw/adj-2026-07-07.json.gz": "597b123b077a2859bdae63029a6b03e82391b1cdeb3c347011f524e78614db95",
+    "raw/adj-2026-08-03.json.gz": "f3cf8767d690690baf122fe0ad9810bffdd61f6d3cb707bcdd418d85cf7b6ae1",
+    "raw/price-2026-08-04.json.gz": "25ef391327d596fad9ca1bbbc9ca96643a047b69558ddf48ea1b1cef8114dfa3",
+    "raw/adj-2026-07-21.json.gz": "0e33b8deb267c321cb1a335273e86024853ea70fbd5654eb82076c43f4f3d145",
+    "raw/isin-listed-rows.json": "1186163cbb29ea93004fcf5df542e0e7a28bc5397b43f2ae58eafc51593f8cfc",
+    "raw/price-2026-06-23.json.gz": "ea0062023d68d4b15c6ae67ff32c6432aebd0597d1eb54020bec10aacbad1a2a",
+    "derived/research-queue.json": "94524d643691011d7e3e081ea3d836b9f4bfbeca815c91377bfc8b32f141a175",
+    "raw/price-2026-08-21.json.gz": "ef64af26746e8aa16e65fed50c50c602cf51a4c6d69d4dac62a1136f06b31079",
+    "raw/price-2026-09-15.json.gz": "2bd1b99894a8e9b12781c9b35b3f8ecb20edb293968442e3f1d99830d33defc6",
+    "raw/price-2026-08-27.json.gz": "8141a851f7c056c69fe4b10282e3afdf9c2dbf3070aa00f222cd1179b5f9e1c3",
+    "raw/adj-2026-08-19.json.gz": "9b5e00feccb895cefd4bb527eacd54849c6a01de19c5557c73c6fb41e1e247c1",
+    "raw/close-listed.json.gz": "4306ba94de864b8975b19b1586ce31ae0db28240771415248d9c2d0f448e0dde",
+    "raw-counter/6782-ir-20260821.txt": "7a7bdde2c9ceaecf66b26dcb9a01894e71367e5f1e12c936706221f1dac96af2",
+    "raw/adj-2026-08-20.json.gz": "dd004e2894e57ea0e95429683ed15960019da71a110d3b889f5148e75753f66f",
+    "raw/adj-2026-07-08.json.gz": "f946ff5322f4792ceb7adcc7ffcffc8bafd86b45d5993085b94d4837169289a6",
+    "raw/price-2026-08-10.json.gz": "6de2f45fa04413f0328aee2093e5ffde74b2ab3f84f4d2951038bd8ef6881a77",
+    "derived/stocks.json": "941c6d5bfceb6750372bd57b2a5ea708cb36a7c622f045318af84e212fa44873",
+    "raw/price-2026-08-18.json.gz": "5477dc1d3bd5f3784a01bb14e954a8f7e85861d7d41da6a380ced19507b88735",
+    "raw/price-2026-08-11.json.gz": "7cf75da0fcd47d272405a3b48434d6f176ea67bcc6efb145e9d8923fd87f46e6",
+    "raw/price-2026-06-29.json.gz": "9107c69525a2aff69115a80c1ed02a5423d08382156dae8730e527ca1f779b78",
+    "raw/price-2026-07-07.json.gz": "6af939cb8806eb8eb0f2d1b5dce5504a79873a27a9d2778ebe6bbbd2ad4ea0e6",
+    "raw/adj-2026-07-30.json.gz": "efe214c5ae55d4b7511b260528c49ccc2b88c5c848d51630dceba7d2aa1e0ebc",
+    "raw/price-2026-06-22.json.gz": "c2082ed3901ed129829a65d2a9fb36b2d95c9154de0b54b5a87e591ecfd70130",
+    "raw/price-2026-09-02.json.gz": "b5186fc989181d975979dc5a4608c8f3dd37e54cb206df1c5657750beedec3d4",
+    "raw/adj-2026-07-15.json.gz": "ca70a719c2439823aa25cf6512bb87312166fcb92745ab59de0fcc424181a98c",
+    "raw/adj-2026-07-09.json.gz": "e1fa5d03000f16b8fef536d72a5c0405d57e8ce46abd3341b1e7367cdb66fc81",
+    "raw/price-2026-07-06.json.gz": "4071410ef812a86287828ba5a2b77766581dfa3c2a24c41814ebed69b375a134",
+    "raw/adj-2026-08-17.json.gz": "39111383a41f37cb65e2230e6bcb0125d529121edd295441621f78b6f5ff490f",
+    "raw/adj-2026-09-08.json.gz": "90489d8ab5fa9a1840793fcb88f451103e2cb17ea5453cf7c245e6f66b4feb13",
+    "raw/price-2026-07-13.json.gz": "11c9ebd0f4a7d0035e991fd2063e0b485cdca741faed02764dcfbb15b7d0818d",
+    "raw/price-2026-07-29.json.gz": "f87e24198b8b8f86256533d1d1825c2840e04cecfbb3ab669cb921d79d3d1691",
+    "raw/adj-2026-08-06.json.gz": "01db7c42c0ef881b28049fd3cb3024a63770269bf885cafde9672751a81fb97c",
+    "raw/adj-2026-07-01.json.gz": "4b81da515a32c90a2e6422ccf4ad36dfac00ba99252ae02286fa428f6b40936e",
+    "raw-asic/guc-q2-ir.txt": "4e274eb060695e76263c2c4715e2ac68552ab08546a7c61a54f1c1cde60da897",
+    "raw/adj-2026-08-12.json.gz": "e6f593de7c7eaa2b57dfc4e4a3c2faf071e159c6163bb5ebe8c078063ef5fd11",
+    "raw/adj-2026-09-02.json.gz": "2863a863908020831156b3712aceb7660cec712677cda590782c221ca3f82da0",
+    "raw/adj-2026-09-14.json.gz": "a207a89efa15fa311a15d53512fee0c91a8205f9960338cd798f7346823c3ea6",
+    "raw/adj-2026-07-24.json.gz": "eb71365cd9abaea2c90c694e5e2818a3b9faa10884ec79f49db31f2ac3e79184",
+    "raw/adj-2026-07-03.json.gz": "ac860925a61e783024292664bc935f4e5cac6f75493d913e337ab262d8117a9c",
+    "raw/price-2026-07-03.json.gz": "f8e9bee6fb1d9807ff61d7c18907061b3e3008c99ab1586bc5859d020ffa6ca7",
+    "raw/benchmark-tpex-price.json.gz": "23e7e5a0c6468cc2d0b4e314b176f54e45265af71333f5758c215826f7defe8f",
+    "raw/price-2026-06-25.json.gz": "f6ec93ca7e19a912c377230a8acdc8b5134f14c2f3352be65b79dd546f59cc47",
+    "raw/adj-2026-08-05.json.gz": "67b8ba235d9a33e9e113a83db507d4de5f55d5b1c8cade855a68a2c85cc92fc8",
+    "raw/price-2026-08-13.json.gz": "3c3df22f1d07d1021fdee3aefe5705b628434d27bd3e3ebc938c97b454629d6d",
+    "raw/adj-2026-07-29.json.gz": "1f4480fc4b1e84f0fd82d5572b0464fdee9df12cb0513049dd28685aac7eca87",
+    "derived/manifest.json": "420c963c32bbc47c88d6f18ea71e0841a9ae2badac33d6a7db93e55d00750131",
+    "raw/price-2026-07-09.json.gz": "378973b0c48d940beb4a203876bd8dade06d0438545078bb43ae222090391aec",
+    "raw/calendar.json.gz": "9aa472dfd68b7db9aac70ffc867dc048c4f294b82740221c5dcb00abc95c8d59",
+    "raw/price-2026-08-31.json.gz": "62ee2bd5e4433547a80edcc54c42ad05fa604a21e7dd2f02fb0ba8e22f2fa1a2",
+    "raw/price-2026-07-17.json.gz": "d0850a7f9d58a1c59a409a2c99c04d40d373e2dadba5e89ab94b94d05544e956",
+    "raw/adj-2026-09-11.json.gz": "61d46d70933dc947051defc6fc1cae84a4139ef2fcf0546ae41b8c9a54d73034",
+    "raw/price-2026-08-19.json.gz": "b3f8ad7f94bf583519047501a625364a994dff24982c2ce7c9de8c744747ea9d",
+    "raw/adj-2026-07-17.json.gz": "158addaedb783d14af842931fad21b51e575f9a5e0f5a0f5dbea8bf049649270",
+    "raw/price-2026-09-03.json.gz": "e783ead758c15c60647cd8b6ba6fde2c3d3d81e001c4730b2e45701715595ded",
+    "raw/adj-2026-09-15.json.gz": "cd5082567c5825ac07af82658cf1484e7650f7289cbf29fe0f90f1108a4f64b0",
+    "raw/adj-2026-06-30.json.gz": "c647226a902b63f037f43e47a289c23b8a8a4213d9afe4dc748de85e4b51d2a7",
+    "raw/price-2026-09-04.json.gz": "8f82daa925bc79e2c978ff5b93a24d199a6ad42eee964de7f81bb22cb915b9cb",
+    "raw/adj-2026-09-04.json.gz": "00669a50106f8e89c2440cf6bb87d19581921b2096740f21940d766055d19445",
+    "raw/price-2026-07-20.json.gz": "1503d4eea7f6b612c15e73aea36f3aa97475eb52b4c082c2e43caabfe2e9a38d",
+    "raw/benchmark-tpex-return.json.gz": "ff83c8f7b8e6a5126b6bd855ebb56db9cc5fed2203f0b684a960fdb3724331af",
+    "raw/adj-2026-08-26.json.gz": "a85fa728d032411f70e721aa6a28d444ce869a1218d67a80e8bed742ec114af4",
+    "raw/adj-2026-08-14.json.gz": "ac12c2effb179864ed5f6bfc82a8d2487693e2ff7e6569f6048b38a1d7a10a05",
+    "raw/adj-2026-07-31.json.gz": "05739f7ef07d75f51be7951a0b4018bea0eb7e3a88412edbe8d5dd6b1f5ac833",
+    "raw/adj-2026-09-10.json.gz": "039f0520af0b9d5b117e22a89e1addbc46f746f811ad4fd51b5cab5e835f406c",
+    "raw/adj-2026-08-18.json.gz": "7dd2d37db026602b9106713311a075d079d6933b405db917633d69e524c129c3",
+    "raw/income-all-q1.json.gz": "875dacf099fddc573cda29959639c8d828d4e930138061d481e9063e8348217b",
+    "raw/adj-2026-09-07.json.gz": "a9b6cf19aa67fdd938f011cb89ff61a4aa6c96d5d6f2c03f6182de8d234d08a6",
+    "raw/benchmark-taiex-price.json.gz": "5666f86bc9df8820469b1e28293a9bb0fc6b4c0fde9afcaa19e3167d2a1b5b88",
+    "raw/adj-2026-06-22.json.gz": "28d56480e980afaa752c877ccf4ce9f23fbcce6b3e718149b618ffedc8d06b7e",
+    "raw/price-2026-07-02.json.gz": "1fffeb9ee5efa64bd9ce29158d413fa658932f9c90fdedcc6240436c78794985",
+    "raw/price-2026-08-12.json.gz": "88cf5dcc51e360d4d16c4a9d5558863d43237894cb0237e55c017e29cec8c696",
+    "raw/adj-2026-08-28.json.gz": "ee6cd1408845b03641470e3861b3c30e39dacf39bf9dfc531d2ec0291a0ed7a4",
+    "raw/price-2026-08-26.json.gz": "ecf9cbb049d40b44b030cd4be20462fd53ca22ad76a6c09cd12a1134ae6eb6ac",
+    "raw/adj-2026-07-27.json.gz": "9e5d9342a84a36c059cb3b0a968f67e3888becaaf0ebfcfba503094005ea303e",
+    "raw/price-2026-09-07.json.gz": "8483cfd4153cddcef1edb8c70d65b53a285c5ec84576b6e22c5e372461d11708",
+    "raw/window-plan.json": "f424e4762276565298d5c3e62cffa6043b2dca3a7dcce3120b908f468cbc2eb6",
+    "raw/adj-2026-07-28.json.gz": "4507832f9679a1a0c5bcd03f5bdc6c49910fc44cdaf60d43b3c3a723f5eaf978",
+    "raw/price-2026-07-21.json.gz": "993c15c6071546fe3a933ddb9d6a23a85fde37788e899182aff72d4543ed109a",
+    "raw/adj-2026-08-21.json.gz": "9de8ab22d82075e8889f96dd0a50c54f068d41bf722fe52726ba3e7c17d76517",
+    "raw/adj-2026-07-14.json.gz": "44ddeac1b979da1c8659e4be381258483eb49ae80f4ae2874b6b5a11f322ed1d",
+    "raw/price-2026-09-08.json.gz": "71fe82a0ba62a04708ae198a8bee7abcf1488a5e4377e14d7ea3b421533a6c51",
+    "raw/isin-otc-rows.json": "3a9b137282f7c24cf34edf52c2f2d709155f9634f10016c50046989fc2539d48",
+    "raw/adj-2026-07-13.json.gz": "53aca9c85d6e0868aca08ca0da9d83395150380d8e908194476c6ab8dd4e47d2",
+    "raw/price-2026-07-23.json.gz": "60d2fb6b44abfc91db343fc20bdbe8e478ffe7aa31d3a6c99b72dca6d1a59ddd",
+    "raw/adj-2026-08-27.json.gz": "373f8e1697bb362dbaf60d36edd56088490946f8c678a510866a223c39ad6ebb",
+    "raw/price-2026-07-16.json.gz": "c2b0073b73834dc87e69a3b1f33a94a9ba20b139b19296279f5a8cac90ec84a3",
+    "raw/price-2026-09-01.json.gz": "43dd589a135f688a8f6d80284c11ca93b81a9c726033b6a083903d221e3a7363",
+    "raw/price-2026-08-25.json.gz": "d196a8d51be89bde46624c5e2f966cfac7d98cd0bab3460c6f207eef7a36ca3d",
+    "raw/adj-2026-06-29.json.gz": "5a4d3b3cd128f08d2dcaab54c8f216f98b9ad3e21ebf469d886d53392547ff3f",
+    "raw/price-2026-06-26.json.gz": "4f2ad54f81a189910e7cd1efe6f7adb938a362f2fd28b579880af93c11603d0f",
+    "raw/adj-2026-07-16.json.gz": "7e89b0accc4b10ef9fcce77cd6471ae920dfa42830b233008efd99aa908d33e2",
+    "raw/close-otc.json.gz": "9d7bf126cd9e213e82962951819f11c12b1183bb886b17981138e2f66d2a2179",
+    "raw/adj-2026-06-23.json.gz": "f68eea884c81bc89eb94c13fc65afef5be9673ee21b79cac84a28ec31612ae20",
+    "raw/price-2026-07-14.json.gz": "922fc0d843445174ffeca2b28a4c5c5d54b6c4cb816749783101eea841beb20d",
+    "raw/price-2026-07-27.json.gz": "b59c09a9eb3c182a19a6736b78d875aa6cd395d4c94fd01f065b8a2670fce655",
+    "raw/price-2026-07-08.json.gz": "6d4311dd216d0f27db0b8b1c3ed5b9ef5318eeea6004db3f0f0ab999243897b4",
+    "raw/price-2026-08-24.json.gz": "9a042877bd03b01ed34e72fe51ea3e77605a4e73092d8a417a82f98211c9fda8",
+    "raw/adj-2026-08-31.json.gz": "e46aa1c5994a26c8476de0d9c673e0b3b5cf321f508d8fd789fdf52753f48433",
+    "raw/price-2026-09-14.json.gz": "0ef8f57ecca68c9e47d12be22eac750b7b740372e2f70f7ef4657e3e7af27040",
+    "raw/price-2026-07-28.json.gz": "eed7c07032462b6a0cf2f9a2363bd52c794485880e809cd85c60e5dd63b7e5cd",
+    "independent-financial-anchors.json": "c7d6954966cdc7f08e284c32a9f823e13249cf6b82aa8200151ce9cb0b8e4703",
+    "raw/official-tpex-daily-20260622.json.gz": "d2219e3b73114b2f57f0932e47633c18cfa0437bf70cab1ee186046a7491d9a8",
+    "raw/adj-2026-07-22.json.gz": "8ac912e4f2ad9f81320e6c28f65283d3727bdfe93c1a5fbd350d0ffd8841469a",
+    "derived/industries.json": "cfd2a581b1d82ba3818937cefe8e4deaf844419db12f0ba77c710a1cd0682115",
+    "raw/adj-2026-08-11.json.gz": "4632b2950139e8c82e492ed56512be130eab2a850d6f2532ae8afa43cdb1602c",
+    "raw/income-all-q2-probe.json.gz": "16e5b08e60662539b7d63229aa5fad2fa315717853499dc54fb72c9884f4fda1",
+    "raw/price-2026-07-31.json.gz": "77d2b250290e13967ff1c4544bb3b05fa86a0329e921be8e6fd0b3cecf976169",
+    "raw/price-2026-06-30.json.gz": "ad1bc66909894b5a9680655414a8a109b02b79010e4472e3a12b20f5196a58d4",
+    "raw/official-anchor-2330-202606.json.gz": "583c731e951f603e1867a8c6fddf77a8854db19625a1ece60db3f0aa76d5c597",
+    "raw/adj-2026-08-07.json.gz": "95023593ec325e574ed0f471e5f0a96cad00e062405e155bf4d42e3546dd1964",
+    "raw/price-2026-08-28.json.gz": "d347a5c5f2932ca7457118d178702821df5b9367dbf355e76a7cf334975fe50f",
+    "raw/adj-2026-07-02.json.gz": "d7660e6401d8da46fc64068c2ea05be947abe8f9d45ddbf477c99b747b20fa85",
+    "raw/adj-2026-09-09.json.gz": "e2db25de06b6dd8090a18a929904e52e8e9f572e8fc0c6f03e3e5f9b8009d8bd",
+    "raw/price-2026-07-15.json.gz": "c80ab55cda4667235a41c1fe1aea565ccf140a3f956b5fe7a77b6684434f5e22",
+    "raw/adj-2026-06-26.json.gz": "b8d66f6784db6094d1e8d8f54f43927eaea03c338d427605475b6eaf73cf0ef1",
+    "raw/price-2026-07-22.json.gz": "e61a409b0a2a1311ed77daa12564f2a86ee1916165e2cde0ff23c8efad3b517b",
+    "raw/adj-2026-07-23.json.gz": "b96163c46587c919f37cff45400c8787ea95f5b1d99621ff6ef862f16dd3e9a4",
+    "raw/price-2026-08-03.json.gz": "2ee75404b5218018dd96f5977666d51d2f3fdfe36c78de01044b3734dc3ac053",
+    "raw/adj-2026-08-24.json.gz": "cf8357a1abb2aab21ce2b1f5b9a28fa37f955e245299430f5df561ae04f31889",
+    "raw/adj-2026-09-03.json.gz": "6b7962b1822b202951b7ea127729fce566773f1c894fed09c809a198c4f7fabe",
+    "raw/adj-2026-07-20.json.gz": "5f4e255f0c1f138d46d814a76614d8fa8347df37bfe72304d26b89f7a59768ce",
+    "raw/price-2026-07-24.json.gz": "89f8085cc07efc1ff6275858fa01e827e301644e729c94c146c2209e89261a6a",
+    "raw/price-2026-08-20.json.gz": "11c0da8927ccaa1de6f1556fe8c1697be2728fbe7de2b2820f4cb9a6ce51fb40",
+    "raw/price-2026-08-05.json.gz": "ed74fb32987240cc52777eec744b0e908a176dcc684d108dc67159ea369de8ec",
+    "coverage-data.json": "986e8eccf808b709f459308490320f0897cd2bf55ca637362a0570c8485b5603",
+    "raw/adj-2026-06-25.json.gz": "02341798f09d902c216260087dbe9d932cc10619cd7b9562b5db82fd2b1831df",
+    "raw/price-2026-09-11.json.gz": "d6600add5651fd01eb1cf81a4b9418db6ba9ac49959b96d2d688385daa0c17b5",
+    "raw/adj-2026-08-04.json.gz": "342ef8657e9eb1aa55fac4e91015d66372e0d111666274aa527e850af8e897d9",
+    "raw/adj-2026-08-13.json.gz": "1644c719a704edc967f711733888acf27e7ccd283baef002063955af02f870ee",
+    "raw/price-2026-09-10.json.gz": "90c10bc2fb05a06627c72757a0398dc9ed617b7157dc7f2ee1262bd5b052989b",
+    "raw/price-2026-08-06.json.gz": "db27e2497b4e79033d5335b703ba45eb3da3b2d8ccb831ecd00ea22a50eeeb7e",
+    "raw/price-2026-09-09.json.gz": "c5aabf4c9a567cd2e7f3924b355223ff878af4a1da20441a7eb100fbfe564d4a",
+    "raw/price-2026-07-30.json.gz": "7baf0998622cc7ea18bca29d88dfc76882cabb9fa064c0de0cf1b6c8aa7d71d2",
+    "raw/price-2026-08-07.json.gz": "e117dbe3e6589e35d0aa4244145ce7bea46bb84ffce391e1a693fcf6eca7f573",
+    "raw/adj-2026-08-10.json.gz": "337ad32c8e2f644b245b605c962c3759db0edc273624dcb05abc3859489782d5",
+    "raw/adj-2026-07-06.json.gz": "cc4d30ea47fe08b88e50419b2668b8f37049b8375690136271b369a5edb3657e"
+  },
+  "verifier_sha256": "fe63fefbaba040227e79597c2f4482506fc91efa3257de50696aefbaeda04c99"
+}

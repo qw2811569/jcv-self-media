@@ -1,0 +1,408 @@
+[
+  {
+    "title": "散熱",
+    "codes": [
+      "3017",
+      "3324",
+      "3653"
+    ],
+    "factors": "轉＋財",
+    "mechanism": "新平台增加每櫃散熱內容；交貨後能否多留毛利。",
+    "event": "新平台認證、Q3營益；11–12月出貨高峰為管理階層展望。",
+    "sources": [
+      {
+        "label": "雙鴻：2026年8月法說原件",
+        "url": "https://mopsov.twse.com.tw/nas/STR/332420260818M001.pdf",
+        "supports": "Q2營收、毛利率、EPS與產品分工；公司計畫與實績分看。"
+      },
+      {
+        "label": "中央社：雙鴻11–12月管理層展望",
+        "url": "https://money.udn.com/money/amp/story/11074/9741702",
+        "supports": "2026-09-08管理層高峰預期與船期背景；不表示全年已實現。"
+      },
+      {
+        "label": "時報：健策Socket認證與出貨展望",
+        "url": "https://www.nstock.tw/news/article_c?id=20260729-069706970000",
+        "supports": "CPU廠認證與最早Q4出貨計畫；MCL 2028H2為外資預測，不混成公司確定排程。"
+      }
+    ],
+    "scope": "下列具名業務案例，非完整細族群成分股"
+  },
+  {
+    "title": "ASIC",
+    "codes": [
+      "3443",
+      "3661",
+      "8227"
+    ],
+    "factors": "轉＋財",
+    "mechanism": "客製晶片設計案轉量產，各家案子與收入組合不同。",
+    "event": "創意10月29日業績；量產服務毛利及費用；巨有業外拆分。",
+    "sources": [
+      {
+        "url": "https://www.guc-asic.com/upload/2026_07_30/8_20260730150613pzdzkmEKs3.pdf",
+        "label": "創意官方Q2法說"
+      },
+      {
+        "url": "https://mopsov.twse.com.tw/nas/STR/822720260820M001.pdf",
+        "label": "巨有官方法說"
+      }
+    ],
+    "scope": "下列具名業務案例，非完整細族群成分股"
+  },
+  {
+    "title": "CCL",
+    "codes": [
+      "2383",
+      "6274",
+      "6213"
+    ],
+    "factors": "轉＋財；部分漲缺",
+    "mechanism": "高速材料升級、部分一般料供給重分配；成本轉嫁後能否留下利潤。",
+    "event": "Q3毛利、泰國既有產線爬坡；價格與成本差。",
+    "sources": [
+      {
+        "label": "台燿：2026年7月法說原件",
+        "url": "https://mopsov.twse.com.tw/nas/STR/627420260729M001.pdf",
+        "supports": "材料技術分級與產品組合；ELL/SLL不是AI收入占比。"
+      },
+      {
+        "label": "聯茂：2026年8月官方簡報",
+        "url": "https://www.iteqcorp.com/wp-content/uploads/2026/08/2026-Aug_ITEQ_IR-Presentation-%E4%B8%AD%E6%96%87.pdf",
+        "supports": "Q2毛利與產品組合、遠期新廠時程；基礎建設不等於全部AI。"
+      },
+      {
+        "label": "金像電：官方公司與PCB業務介紹",
+        "url": "https://www.gce.com.tw/about.html",
+        "supports": "PCB製造角色；不能證明其特定平台必向台燿或聯茂採購。"
+      }
+    ],
+    "scope": "下列具名業務案例，非完整細族群成分股"
+  },
+  {
+    "title": "光通訊／矽光子",
+    "codes": [
+      "6442",
+      "3163",
+      "3081",
+      "3363"
+    ],
+    "factors": "轉＋財；公司分開",
+    "mechanism": "光互連解決距離與功耗問題，CPO只是其中一條路徑。",
+    "event": "各家驗證、出貨和毛利；上詮Q4小量商轉為媒體轉述公司進度。",
+    "sources": [
+      {
+        "label": "光聖：官方資料通訊產品",
+        "url": "https://www.ezconn.com/en/application/Data_Communication",
+        "supports": "光纖互連、線纜與收發產品分工；不證明指定新品已放量。"
+      },
+      {
+        "label": "MoneyDJ：光聖股東會管理層訪談",
+        "url": "https://www.moneydj.com/KMDJ/News/NewsViewer.aspx?a=dac9ee94-2973-48b5-adef-8c9840b01745",
+        "supports": "2026-05-26新品H2小量與2027／2028放量展望；非9月已完成更新。"
+      },
+      {
+        "label": "MoneyDJ：上詮FAU與泰國廠進度",
+        "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=780fcea2-c711-4798-bb90-67388a77b288&c=MB070100",
+        "supports": "2026-09-09公司進度的媒體轉述；Q4小量商轉不等於全季獲利，不能代證光聖。"
+      }
+    ],
+    "scope": "下列具名業務案例，非完整細族群成分股"
+  },
+  {
+    "title": "NOR／一般DRAM",
+    "codes": [
+      "2344",
+      "2337",
+      "2408"
+    ],
+    "factors": "漲＋缺；財各自驗",
+    "mechanism": "規格需求與供給變化影響價格，不是HBM在台灣的替身。",
+    "event": "Q4各規格合約價、位元出貨、庫存與毛利。",
+    "sources": [
+      {
+        "url": "https://www.trendforce.com/presscenter/news/20260914-13235.html",
+        "label": "TrendForce NOR價格研究：下半年展望"
+      },
+      {
+        "url": "https://www.nanya.com/tw/IR/16/%E6%96%B0%E8%81%9E%E7%A8%BF?IRId=13157",
+        "label": "南亞科合約公告"
+      }
+    ],
+    "scope": "下列具名業務案例，非完整細族群成分股"
+  },
+  {
+    "title": "先進封裝",
+    "codes": [
+      "2330",
+      "3711",
+      "3583"
+    ],
+    "factors": "缺＋轉；財拆部門",
+    "mechanism": "把晶粒與記憶體連成可工作的封裝，交付能力具有價值。",
+    "event": "Q3製程及封裝展望；2027 LEAP成長不能提前算今年Q4。",
+    "sources": [
+      {
+        "label": "台積電：2026 Q2法說逐字稿",
+        "url": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2026-08/3e494f0c14dd0890f897aa044415e21d93486cc4/TSMC%202Q26%20Transcript.pdf",
+        "supports": "P10管理層對封裝產能瓶頸的陳述；不是所有封測產品漲價證據。"
+      },
+      {
+        "label": "日月光：Q2分部財務SEC原件",
+        "url": "https://www.sec.gov/Archives/edgar/data/1122411/000095010326011351/dp250868_6k.htm",
+        "supports": "ATM與EMS的Q2營收、毛利率分開核對。"
+      },
+      {
+        "label": "中央社：日月光8月營收與2027 LEAP展望",
+        "url": "https://www.cna.com.tw/news/afe/202609090214.aspx",
+        "supports": "8月合併與ATM營收；LEAP翻倍為2027展望，不是2026已實現。"
+      }
+    ],
+    "scope": "下列具名業務案例，非完整細族群成分股"
+  },
+  {
+    "title": "ODM",
+    "codes": [
+      "2382",
+      "3231",
+      "6669"
+    ],
+    "factors": "轉＋財",
+    "mechanism": "整機整櫃交付增長，零件代採購也會改變營收口徑。",
+    "event": "新平台驗收、毛利額及營益；緯穎必用配股調整後價格比較。",
+    "sources": [
+      {
+        "label": "廣達：機櫃整合與產品分工",
+        "url": "https://www.quantatw.com/Quanta/english/product/qci_es.aspx",
+        "supports": "角色與系統用途；不能證明特定客戶訂單或獲利。"
+      },
+      {
+        "label": "緯穎：2026 Q2官方財報",
+        "url": "https://www.wiwynn.com/news/wiwynn-reports-second-quarter-2026-financial-results",
+        "supports": "Q2實績、記憶體採購代理模式及NRE影響；H2資本支出是計畫，非收入。"
+      },
+      {
+        "label": "鴻海：2026 Q2官方發布",
+        "url": "https://www.honhai.com/zh-tw/press-center/press-releases/latest-news/2094",
+        "supports": "公司平台與系統業務；不能外推每家ODM接單份額。"
+      }
+    ],
+    "scope": "下列具名業務案例，非完整細族群成分股"
+  },
+  {
+    "title": "醫材／隱形眼鏡",
+    "codes": [
+      "6782"
+    ],
+    "factors": "財；產品升級",
+    "mechanism": "日常視力與配戴需求，品牌與通路向製造商下單。",
+    "event": "出貨、組合、產能消化；Q4和2027Q1擴產時程分開。",
+    "sources": [
+      {
+        "url": "https://www.viscovision.com.tw/tw/pdf/report/%E8%A6%96%E9%99%BD115Q2%E8%B2%A1%E5%A0%B1.pdf",
+        "label": "視陽官方H1財報"
+      }
+    ],
+    "scope": "下列具名業務案例，非完整細族群成分股"
+  },
+  {
+    "title": "藥品／CDMO",
+    "codes": [
+      "6446",
+      "1795",
+      "6472",
+      "6620"
+    ],
+    "factors": "轉＋財各自不同",
+    "mechanism": "新適應症、學名藥通路、委託製造及授權是不同生意。",
+    "event": "核准後商業供應與處方、廠房歲修及驗證、融資費用。",
+    "sources": [
+      {
+        "url": "https://handapharma.com/handa-oncology-receives-fda-final-approval-for-omcazio-cabozantinib-capsules/",
+        "label": "漢達產品核准公司公告"
+      },
+      {
+        "url": "https://us.pharmaessentia.com/fda-approves-pharmaessentias-besremi-ropeginterferon-alfa-2b-njft-for-adults-with-essential-thrombocythemia-a-rare-blood-cancer/",
+        "label": "藥華藥 PharmaEssentia（TPEx: 6446）官方公告／法說"
+      },
+      {
+        "url": "https://mopsov.twse.com.tw/nas/STR/179520260814M001.pdf",
+        "label": "美時化學製藥（TWSE: 1795）官方公告／法說"
+      },
+      {
+        "url": "https://mopsov.twse.com.tw/nas/STR/647220260813M001.pdf",
+        "label": "保瑞藥業（TWSE: 6472）官方公告／法說"
+      }
+    ],
+    "scope": "下列具名業務案例，非完整細族群成分股"
+  },
+  {
+    "title": "金融",
+    "codes": [
+      "2883",
+      "2884"
+    ],
+    "factors": "財；資產負債變化",
+    "mechanism": "利差、手續費、保險及投資收益各自影響獲利。",
+    "event": "月獲利、OCI及淨值、保險契約、授信品質。",
+    "sources": [
+      {
+        "url": "https://www.kgi.com/zh-tw/press/news-detail-content?dtlsrc=ce44e7f6813e4e76a4eacf65ef9388d8&id=dcd6f149394d4b54861f7014b2f6b02b",
+        "label": "凱基金控財務資訊"
+      }
+    ],
+    "scope": "下列具名業務案例，非完整細族群成分股"
+  },
+  {
+    "title": "資訊服務",
+    "codes": [
+      "3029",
+      "6214",
+      "6148"
+    ],
+    "factors": "轉＋財；事件另列",
+    "mechanism": "企業軟硬體採購、維運及資安，導入服務也有需求。",
+    "event": "服務毛利與現金；專案驗收；精誠收購條件及換股對價。",
+    "sources": [
+      {
+        "url": "https://www.zerone.com.tw/assets/upload/financial_statement/2295e088e65f7e428e062e0813a29dfe.pdf?45b5eb54580ca9081924e4eb",
+        "label": "零壹官方H1法說"
+      }
+    ],
+    "scope": "下列具名業務案例，非完整細族群成分股"
+  },
+  {
+    "title": "塑化",
+    "codes": [
+      "1303",
+      "1312",
+      "1326"
+    ],
+    "factors": "轉；財拆期間",
+    "mechanism": "復工和產品利差可能帶來轉機，低基期不等於缺貨。",
+    "event": "產品利差、稼動率及縮虧；國喬增資後股數。",
+    "sources": [
+      {
+        "url": "https://www.gppc.com.tw/gppc/Accounting_PDF/202602_1312_AI1_20260818_085921.pdf",
+        "label": "國喬H1官方財報"
+      }
+    ],
+    "scope": "下列具名業務案例，非完整細族群成分股"
+  },
+  {
+    "title": "ABF載板",
+    "codes": [
+      "3037",
+      "8046",
+      "3189"
+    ],
+    "factors": "轉；財個別驗",
+    "mechanism": "更複雜的晶片需要載板互連，技術開發與收入時點分開。",
+    "event": "稼動及產品組合；2027、2028新廠不作2026Q4產能。",
+    "sources": [
+      {
+        "label": "南電：2026年3月官方簡報",
+        "url": "https://www.nanyapcb.com.tw/nypcb/images/InvestorRelations/FinancialReport/NYPCBCH20260316.pdf",
+        "supports": "AI伺服器、ASIC、交換器載板開發方向；不能證明錦興已投產。"
+      },
+      {
+        "label": "景碩：董事長訊息",
+        "url": "https://www.kinsus.com.tw/en/html/message_from_the_chairman/index",
+        "supports": "高階載板方向、產品認證與良率；2026展望不是Q4已實現財務。"
+      },
+      {
+        "label": "中央社：欣興新廠時程",
+        "url": "https://www.cna.com.tw/news/afe/202609080291.aspx",
+        "supports": "光復二2027、楊梅二2028計畫；不能提前當成2026年底營收。"
+      }
+    ],
+    "scope": "下列具名業務案例，非完整細族群成分股"
+  },
+  {
+    "title": "重電／電網",
+    "codes": [
+      "1519",
+      "1513",
+      "1514"
+    ],
+    "factors": "需求與財",
+    "mechanism": "電網新增、汰換、韌性建設，接單與驗收有時差。",
+    "event": "具名訂單、交付驗收、原料及工程成本。",
+    "sources": [
+      {
+        "label": "台電：電網韌性需求",
+        "url": "https://service.taipower.com.tw/csr/esg/sustainable/68a7db629ef5f",
+        "supports": "需求與工程用途；台電預算不是個別公司訂單。"
+      },
+      {
+        "label": "中興電：官方電力設備",
+        "url": "https://www.chem.com.tw/en/products_info.aspx?Class1=8&Class2=1153",
+        "supports": "GIS／GCB設備角色；不能代替特定標案得標與驗收。"
+      },
+      {
+        "label": "中央社：華城管理層訂單訪談",
+        "url": "https://www.cna.com.tw/news/afe/202606120113.aspx",
+        "supports": "2026-06-12具名訪談的在手訂單與展望；H2優於H1及比重為預期。"
+      }
+    ],
+    "scope": "下列具名業務案例，非完整細族群成分股"
+  },
+  {
+    "title": "先進製程廠務",
+    "codes": [
+      "2404",
+      "6196",
+      "5536"
+    ],
+    "factors": "轉＋財",
+    "mechanism": "廠房配套讓製程能運作，廠務收入依工程認列。",
+    "event": "業主建廠、驗收及收款，不直接套台積電製程收入。",
+    "sources": [
+      {
+        "label": "台積電：2026 Q2法說與N2爬坡",
+        "url": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2026-08/3e494f0c14dd0890f897aa044415e21d93486cc4/TSMC%202Q26%20Transcript.pdf",
+        "supports": "N2當期營收與H2爬坡、毛利稀釋；不能代證廠務商同季認列。"
+      },
+      {
+        "label": "漢唐：官方廠務分工",
+        "url": "https://www.uisco.com.tw/aboutus.html",
+        "supports": "無塵室等工程角色；未提供本課所需直接N2專案金額。"
+      },
+      {
+        "label": "帆宣：官方公司與工程業務",
+        "url": "https://www.micb2b.com/about/introduction/",
+        "supports": "工程、自動化及設備角色；不是特定N2客戶訂單證明。"
+      }
+    ],
+    "scope": "下列具名業務案例，非完整細族群成分股"
+  },
+  {
+    "title": "被動元件",
+    "codes": [
+      "2472",
+      "2327",
+      "2492"
+    ],
+    "factors": "轉＋財；漲缺分規格",
+    "mechanism": "不同電容等零件維持電路穩定，價格與需求分品種。",
+    "event": "新產線認證、產品組合及毛利，不把名目產能當出貨。",
+    "sources": [
+      {
+        "label": "國巨：2026 Q2官方簡報",
+        "url": "https://yageogroup.com/content/Resource%20Library/Financial/YAGEO%202Q26_Earnings%20Conference%20Presentation_CH.pdf",
+        "supports": "Q2財務、價格／組合與成本壓力；不外推所有電容品類同漲。"
+      },
+      {
+        "label": "立隆：2026年7月法說原件",
+        "url": "https://mopsov.twse.com.tw/nas/STR/247220260714M001.pdf",
+        "supports": "H1收入組合、泰國產能規畫；名目產能不能直接乘售價當實際獲利。"
+      },
+      {
+        "label": "MoneyDJ：立隆泰國廠較新進度",
+        "url": "https://www.ttv.com.tw/finance/view/default.asp?from=587&i=082026180958B0AED39178CF49C090606F561D3CA354E854",
+        "supports": "2026-08-18管理層談設備／ISO與2027客戶驗證；與七月Q4量產規畫並列，不自行推定全面延期或滿產。"
+      }
+    ],
+    "scope": "下列具名業務案例，非完整細族群成分股"
+  }
+]

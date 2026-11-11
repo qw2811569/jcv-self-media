@@ -1,0 +1,8 @@
+{
+  "scenario-assumptions.json": "3be01d87fb8d5347e133ddbd8d54104ec0ecf8e9b317225e04b2a2652b182059",
+  "scenario-results.json": "4006ba67ee9d2dd90fba09160b7aa580e732c254d8c9fcb56c9b05db33a63b8c",
+  "build-scenarios.py": "9f693adc12cce18dcf6ea50b854eaf8148f6319cd0cf878e86c53b3200f97585",
+  "check-scenarios.py": "bb75b830b3d138d39c2e2b25a34c7e0e2e0da182f28c8cfae8ea840d052bb054",
+  "README.md": "885d9a3f70e153a032abb7d9ee39e3fb0fd42e1a92a4409eabec81b594fa57a9",
+  "scenario-review-response.md": "5da97211b033315aca2dd7b318d6c4b2821571a048f7bcfbba03e9ee8da0ee14"
+}

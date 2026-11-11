@@ -1,0 +1,186 @@
+{
+  "status": "RESEARCH_DRAFT_NOT_FOR_SCORING",
+  "input_hashes": [
+    {
+      "path": "group-a/research.json",
+      "sha256": "73d76eb6da5f8dbf9630952bc5394761aa4bbeb9219669307be80efcbc48cce2"
+    },
+    {
+      "path": "group-b/research.json",
+      "sha256": "06d5ce6edd232f3e4a18bb5f802dd57a5f2cfc99380ec72e5dcd1dbbd3d6183f"
+    },
+    {
+      "path": "group-c/research.json",
+      "sha256": "17fabcfe8dd06d06e510f151ce9005c90fe4e9f7d789f4d2bca999f96667fe19"
+    }
+  ],
+  "companies": [
+    {
+      "ticker": "2344",
+      "name": "華邦電",
+      "group": "group-a",
+      "agent_proposed_q4_flags": {
+        "event": false,
+        "dated": false,
+        "profitLink": false
+      },
+      "adopted_q4_flags": null,
+      "review_status": "PENDING_PRIMARY_SOURCE_REVIEW",
+      "source_count": 3,
+      "archived_source_count": 3,
+      "interpretation": "未確認事件只表示本次來源覆蓋尚未支持，不能推論公司沒有Q4機會。"
+    },
+    {
+      "ticker": "3661",
+      "name": "世芯-KY",
+      "group": "group-a",
+      "agent_proposed_q4_flags": {
+        "event": false,
+        "dated": false,
+        "profitLink": false
+      },
+      "adopted_q4_flags": null,
+      "review_status": "PENDING_PRIMARY_SOURCE_REVIEW",
+      "source_count": 3,
+      "archived_source_count": 2,
+      "interpretation": "未確認事件只表示本次來源覆蓋尚未支持，不能推論公司沒有Q4機會。"
+    },
+    {
+      "ticker": "6781",
+      "name": "AES-KY",
+      "group": "group-a",
+      "agent_proposed_q4_flags": {
+        "event": null,
+        "dated": null,
+        "profitLink": null
+      },
+      "adopted_q4_flags": null,
+      "review_status": "PENDING_PRIMARY_SOURCE_REVIEW",
+      "source_count": 3,
+      "archived_source_count": 1,
+      "interpretation": "未確認事件只表示本次來源覆蓋尚未支持，不能推論公司沒有Q4機會。"
+    },
+    {
+      "ticker": "2330",
+      "name": "台積電",
+      "group": "group-a",
+      "agent_proposed_q4_flags": {
+        "event": false,
+        "dated": false,
+        "profitLink": false
+      },
+      "adopted_q4_flags": null,
+      "review_status": "PENDING_PRIMARY_SOURCE_REVIEW",
+      "source_count": 5,
+      "archived_source_count": 3,
+      "interpretation": "未確認事件只表示本次來源覆蓋尚未支持，不能推論公司沒有Q4機會。"
+    },
+    {
+      "ticker": "1519",
+      "name": "華城",
+      "group": "group-b",
+      "agent_proposed_q4_flags": {
+        "event": null,
+        "dated": null,
+        "profitLink": null
+      },
+      "adopted_q4_flags": null,
+      "review_status": "PENDING_PRIMARY_SOURCE_REVIEW",
+      "source_count": 3,
+      "archived_source_count": 0,
+      "interpretation": "未確認事件只表示本次來源覆蓋尚未支持，不能推論公司沒有Q4機會。"
+    },
+    {
+      "ticker": "2404",
+      "name": "漢唐",
+      "group": "group-b",
+      "agent_proposed_q4_flags": {
+        "event": false,
+        "dated": false,
+        "profitLink": false
+      },
+      "adopted_q4_flags": null,
+      "review_status": "PENDING_PRIMARY_SOURCE_REVIEW",
+      "source_count": 3,
+      "archived_source_count": 3,
+      "interpretation": "未確認事件只表示本次來源覆蓋尚未支持，不能推論公司沒有Q4機會。"
+    },
+    {
+      "ticker": "2327",
+      "name": "國巨",
+      "group": "group-b",
+      "agent_proposed_q4_flags": {
+        "event": false,
+        "dated": false,
+        "profitLink": false
+      },
+      "adopted_q4_flags": null,
+      "review_status": "PENDING_PRIMARY_SOURCE_REVIEW",
+      "source_count": 4,
+      "archived_source_count": 3,
+      "interpretation": "未確認事件只表示本次來源覆蓋尚未支持，不能推論公司沒有Q4機會。"
+    },
+    {
+      "ticker": "3491",
+      "name": "昇達科",
+      "group": "group-b",
+      "agent_proposed_q4_flags": {
+        "event": false,
+        "dated": false,
+        "profitLink": false
+      },
+      "adopted_q4_flags": null,
+      "review_status": "PENDING_PRIMARY_SOURCE_REVIEW",
+      "source_count": 3,
+      "archived_source_count": 3,
+      "interpretation": "未確認事件只表示本次來源覆蓋尚未支持，不能推論公司沒有Q4機會。"
+    },
+    {
+      "ticker": "2883",
+      "name": "凱基金",
+      "group": "group-c",
+      "agent_proposed_q4_flags": {
+        "event": true,
+        "dated": true,
+        "profitLink": false
+      },
+      "adopted_q4_flags": null,
+      "review_status": "PENDING_PRIMARY_SOURCE_REVIEW",
+      "source_count": 3,
+      "archived_source_count": 3,
+      "interpretation": "未確認事件只表示本次來源覆蓋尚未支持，不能推論公司沒有Q4機會。"
+    },
+    {
+      "ticker": "3029",
+      "name": "零壹",
+      "group": "group-c",
+      "agent_proposed_q4_flags": {
+        "event": false,
+        "dated": false,
+        "profitLink": false
+      },
+      "adopted_q4_flags": null,
+      "review_status": "PENDING_PRIMARY_SOURCE_REVIEW",
+      "source_count": 4,
+      "archived_source_count": 4,
+      "interpretation": "未確認事件只表示本次來源覆蓋尚未支持，不能推論公司沒有Q4機會。"
+    },
+    {
+      "ticker": "6782",
+      "name": "視陽",
+      "group": "group-c",
+      "agent_proposed_q4_flags": {
+        "event": false,
+        "dated": false,
+        "profitLink": false
+      },
+      "adopted_q4_flags": null,
+      "review_status": "PENDING_PRIMARY_SOURCE_REVIEW",
+      "source_count": 4,
+      "archived_source_count": 4,
+      "interpretation": "未確認事件只表示本次來源覆蓋尚未支持，不能推論公司沒有Q4機會。"
+    }
+  ],
+  "course_modified": false,
+  "live_map_modified": false
+}

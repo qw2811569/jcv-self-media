@@ -1,0 +1,9 @@
+{
+  "financial_arithmetic": true,
+  "segment_external_revenue_reconciliation": true,
+  "segment_pretax_reconciliation": true,
+  "source_hashes": [
+    "e6841a45e67c30712ae0d811db3943131f1768ecf3f08d07eb3c3a6d79641cf2",
+    "98ad1a7a6dfa6a89a33d1a757c9aa97358ce1cc3c13f0cae4cf94c5b43c8e0b6"
+  ]
+}

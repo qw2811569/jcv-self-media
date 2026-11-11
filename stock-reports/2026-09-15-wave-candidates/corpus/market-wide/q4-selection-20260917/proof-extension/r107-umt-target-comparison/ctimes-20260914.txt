@@ -1,0 +1,913 @@
+
+
+     
+     
+
+      
+	《通網股》低軌衛星發射加速！外資喊買昇達科 目標價升至2557元_富聯網
+          
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+         
+            var rURL = '';
+            if (location.hostname.toLowerCase() === "money-link.com.tw")
+                rURL = location.href.replace("//money-link.com.tw", "//ww2.money-link.com.tw");
+
+            if (rURL === '' && location.protocol === 'http:')
+                rURL = "https:" + location.href.substr(5);
+
+            if (rURL !== '' && rURL.substr(0, 7) === "//")
+                rURL = "//" + rURL.substr(7);
+
+            if (rURL !== '')
+                location.href = rURL;
+         
+
+          " /> 
+           
+
+            
+         
+           
+
+
+
+         
+         
+          
+          
+        
+         
+
+         var AgentValue = null; 
+          
+
+
+
+          
+          
+         
+         
+         
+            $(document).on("scroll", function () {
+                if ($(document).scrollTop() > 100) {
+                    $("header").removeClass("large").addClass("small");
+                }
+                else {
+                    $("header").removeClass("small").addClass("large");
+                }
+            });
+         
+         
+         
+         
+            $(document).ready(function (e) {
+                if ($.isFunction($.dfp)) { $.dfp('62957215'); }
+
+                $('.search-panel .dropdown-menu').find('a').click(function (e) {
+                    e.preventDefault();
+                    var param = $(this).attr("href").replace("#", "");
+                    var concept = $(this).text();
+                    $('.search-panel span#search_concept').text(concept);
+                    $('.input-group #search_param').val(param);
+                });
+            });
+         
+         
+         
+            function LookEasy() {
+
+                window.open('//ww2.money-link.com.tw/Product/SuperEZ/', 'SuperEZ', 'width=1024,height=768,scrollbars=auto,status=no,toolbar=no,menubar=no,location=no,resizable=yes');
+            }
+         
+             window.name = "MoneyLink"; 
+
+        
+         
+     
+
+     
+
+         
+
+             
+             
+                 
+                     
+
+                      
+                           
+                     
+                      
+                     
+                     
+                         MONEY LINK 會員 
+                         
+                              登入  
+                              註冊  
+                              會員中心  
+                          
+
+                         
+                             
+                                 
+                                      Facebook  
+                                 
+                             
+                             
+                                 
+                                      Line  
+                                     
+                                         
+                                         加入LINE好友 
+                                      
+                                 
+                             
+                             
+                                 
+                                      Wechat  
+                                     
+                                         
+                                         加入WeChat ID：MONEYLINK168 
+                                      
+                                 
+                             
+                          
+
+                      
+                     
+
+                     
+                      
+                     
+                  
+                  
+                 
+                 
+                     
+                          
+                             證期權 
+                             
+                                 
+                                     台股   
+                                     
+                                          大盤  
+                                          個股  
+                                          排行  
+                                          選股  
+                                          興櫃  
+                                          產業  
+                                          總經  
+                                          三大法人  
+                                          自選股  
+                                     
+                                 
+
+                                 
+                                     台指期貨   
+                                     
+                                          個股期貨  
+                                          台指選擇權  
+                                          個股選擇權  
+                                     
+                                 
+                             
+                          
+                          
+                             ETF 
+                             
+                                  ETF首頁  
+                                  元大專區  
+                             
+                         
+                          
+                             國際 
+                             
+                                  看懂全球景氣  
+                                  全球指數  
+                                  全球漲跌  
+                                  指標看股市  
+                                  各國強度比較  
+                                  國際氣象台  
+                             
+                          
+
+                          
+                             基金 
+                             
+                                  基金速配  
+                                  智慧篩選  
+                                  基金排行  
+                                  基金總覽  
+                                  自選基金  
+                                  我的組合  
+                             
+                          
+
+                          
+                             外匯 
+                             
+                                  匯率升貶圖表  
+                                  最新匯率  
+                                  交叉匯率  
+                                  歷史走勢  
+                                  指標看外匯  
+                                  銀行換匯比較  
+                             
+                          
+
+                          
+                             債券 
+                             
+                                  全球債走勢  
+                                  倫敦拆放款  
+                                  香港拆放款  
+                                  上海拆放款  
+                                  指標看債市  
+                                  走勢比較  
+                             
+                          
+
+                          
+                             新聞 
+                             
+                                  總覽  
+                                  頭條  
+                                  台股  
+                                  基金  
+                                  總經  
+                                  債券  
+                                  匯利率  
+                                  商品  
+                                  房產  
+                                  道瓊  
+                                  專家  
+                                  財訊  
+                                  雜誌  
+                             
+                          
+
+                         
+                         
+                             影音 
+                             
+                                  投顧影音  
+                             
+                         
+                         
+
+                          
+                             看盤 
+                         
+                     
+                 
+                 
+                    document.getElementById('TopMenuLookEasy').addEventListener('click', function (e) { e.preventDefault(); LookEasy(); });
+                 
+             
+
+             
+             
+                   
+                 
+                     
+                         
+                             
+                                  Facebook  
+                             
+                         
+                         
+                             
+                                  Line  
+                             
+                         
+                         
+                             
+                                  Wechat  
+                             
+                         
+                      
+                        
+                     
+                         
+                              加入LINE好友
+                                    (認證帳號：@wgo1886j)  
+                              加入WeChat
+                                    (ID：MONEYLINK168)  
+                         
+                      
+                        會員中心  
+                  
+
+              
+             
+
+             
+             
+                 
+                  
+                 
+                     
+                         
+                         
+                     
+                 
+                  
+                 
+                     
+                         
+                         
+                     
+                 
+                  
+                 
+                
+
+    
+     
+	 
+      $(function(){
+        $('#HeaderCommunityIcons ul').addClass('accordionPart').find('li div:nth-child(1)').addClass('Icon').hover(function(){
+          $(this).addClass('Icon_on');
+        }, function(){
+          $(this).removeClass('Icon_on');
+        }).click(function(){
+          var $toggleBox = $(this).next('div.toggleBox');
+          if(!$toggleBox.is(':visible')){
+            $('#HeaderCommunityIcons ul li div.toggleBox:visible').slideUp();
+          }
+          $toggleBox.slideToggle();
+        }).siblings().addClass('toggleBox').hide();
+      });
+      $(function(){
+        $('#HeaderCommunityIconsMobile ul').addClass('accordionPart').find('li div:nth-child(1)').addClass('Icon').hover(function(){
+          $(this).addClass('Icon_on');
+        }, function(){
+          $(this).removeClass('Icon_on');
+        }).click(function(){
+          var $toggleBox = $(this).next('div.toggleBox');
+          if(!$toggleBox.is(':visible')){
+            $('#HeaderCommunityIconsMobile ul li div.toggleBox:visible').slideUp();
+          }
+          $toggleBox.slideToggle();
+        }).siblings().addClass('toggleBox').hide();
+      });
+			$(document).ready(function(){
+					$(".toggleAll").click(function(){
+							$(".QRcodeAll").slideToggle(300);
+					});
+			});
+             
+     
+         
+  
+
+  
+
+ 
+    
+     總覽  
+     
+	 頭條 ▼  
+       
+          頭條新聞  
+          經濟指標  
+          今日焦點  
+          晨報搶先看  
+       
+     
+     
+	 台股 ▼  
+       
+          台股新聞  
+          數報新聞  
+          台股快報  
+          期權新聞  
+       
+     	
+      基金  
+    
+	 總經 ▼  
+       
+          總體經濟  
+          國際新聞  
+       
+     
+     
+	 債匯 ▼  
+       
+          債券  
+		  匯利率  
+		  商品  
+      
+	 
+      房產  
+      道瓊  
+     
+	 專家 ▼  
+       
+          最新  
+          老謝  
+          孫慶龍  
+          台股  
+          期權  
+          國際股  
+          基金  
+          債券  
+          外匯  
+       
+     
+     
+	 財訊 ▼  
+       
+          財訊新聞  
+          潛力股  
+          外資推薦  
+          全球縮影  
+          產業評析  
+          國際股市  
+          原物料  
+          總經評論  
+       
+     
+     
+	 綜合 ▼  
+       
+          全球新聞  
+          社會時事  
+          醫療保健  
+          地理氣象  
+       
+     
+     
+	 生活 ▼  
+       
+          影視娛樂  
+          生活消費  
+		  運動  
+       
+     
+      兩岸  
+      雜誌  
+   
+ 
+
+
+ 
+  SetIndexMainMenuItemNum(-1);
+  
+
+
+               
+                   
+                   
+                      
+                      
+                      
+                   
+                   
+
+                   
+                   
+                     
+                     
+                    
+                  
+                     
+                       
+                       
+                                     
+                   
+                    
+                              
+                   
+                   
+                       
+                          首頁    
+                          新聞    
+                        
+                         新聞內文 
+                       
+                    
+                 
+                  
+                
+                 
+          
+                   
+                       
+                          A-   A+ 
+                         
+                  
+                       
+					          
+						 《通網股》低軌衛星發射加速！外資喊買昇達科 目標價升至2557元  
+
+                             時報新聞 　   2026/09/14  09:40 
+                          
+          
+          
+
+                         
+                               
+                             【時報記者王逸芯台北報導】低軌衛星發射進度加快，昇達科（3491）營運重回成長軌道。美系外資最新報告指出，昇達科歷經主要客戶產品世代轉換、營收連續3個月月減10%至15%後，8月營收明顯回溫至3.21億元，月增40%，並較原先預估高出3%。隨低軌衛星發射數量持續增加，加上新一代衛星規格升級、推升昇達科單顆衛星供貨價值，預估9月至12月營收可望逐月成長17%至19%，第3季、第4季營收將分別年增91%、90%，維持「買進」評等，目標價由2,513元上調至2,557元。      外資指出，低軌衛星星系建置正持續加速。以Starlink為例，2026年8月共發射261顆低軌衛星，月增13%；而單次發射搭載衛星數也持續增加，從今年5月每次24顆，提高至8月26顆，9月至今更進一步升至每次27顆，顯示衛星部署速度仍在加快。    另一項重要觀察則是SpaceX新一代Starship V3。依目前規畫，Starship V3預計9月18日進行第3次飛行，也將首度嘗試把一批Starlink衛星部署至穩定低軌道；市場並預期2026年底前還有下一次Starship V3飛行。Starship V3低軌酬載能力約10萬公斤，相較目前Starlink主要使用的Falcon 9 Block 5約2.28萬公斤高出約339%，若後續順利導入，可望大幅提升Starlink單次衛星發射效率。    外資認為，Starship加入發射任務的意義不只在Starlink本身。隨部分Starlink發射需求轉向Starship，原本使用的Falcon 9運能也有機會釋出給其他低軌衛星業者，進一步推升���體產業發射量。    以Amazon低軌衛星計畫為例，外資指出，Amazon規畫後續10次LF-04至LF-13任務採用Falcon 9 Block 5，若以每次27顆衛星計算，10次任務即可新增270顆衛星，高於2025年的180顆及2026年前7月的216顆。且Amazon也持續提高單次發射衛星數量，未來任務規畫每次將搭載35至48顆，相較今年5月至7月每次29至36顆，平均增加約28%。    在低軌衛星發射速度加快下，外資同步調高昇達科財測，將2026年至2028年獲利預估各上修約1%。外資指出，此次調升營收預估，主要反映低軌衛星發射加速，以及新一代衛星規格升級後，昇達科單顆衛星供貨金額提高。    不過，隨生產規模擴大，客戶採購量增加後議價能力也可能同步提升，因此外資下修毛利率假設。但受惠產品組合持續朝毛利率較佳的低軌衛星應用移動，預期昇達科整體毛利率至2028年仍可維持逐年向上的趨勢。    產能布局方面，昇達科8月宣布對越南投資1,200萬美元、約新台幣3.88億元，同時為越南廠採購930萬美元設備，顯示公司持續擴充產能並分散生產基地；此外，公司也宣布將在美國設立子公司，投資上限1,000萬美元、約新台幣3.23億元。外資預期，美國據點有助昇達科更即時服務主要客戶。    最後，外資將昇達科12個月目標價由原先2,513元調升至2,557元，相當於2027年預估本益比約61倍，高於昇達科歷史平均加1個標準差約42倍的水準。外資認為，較高評價主要反映昇達科產品組合持續轉向低軌衛星，以及星系建置加速所帶來的成長潛力，因此維持「買進」評等。不過，後續仍須留意低軌衛星部署速度低於預期、新供應商加入競爭，以及衛星營運商將相關零組件轉為自行生產等風險。 
+
+                             
+                              
+                              
+                              
+                             
+                             
+                              
+                              
+                              
+                             
+
+                         
+                         
+						             
+                          
+                         
+                         
+                           
+                              分享至 Facebook  
+                              分享至 LINE  
+                              分享至 Twitter  
+                           
+                          
+                        
+                          
+                        
+                      
+ 
+                      
+                       
+                         
+   
+
+                          
+                        
+                          
+					
+                        
+                        
+                    
+                  
+
+                 
+                   
+  注目焦點 
+
+  
+
+ 
+
+    window.googletag = window.googletag || { cmd: [] };
+
+    googletag.cmd.push(function () {
+
+        googletag.defineSlot('/62957215/sf_moneylink_pc_article_right_300x250', [300, 250], 'div-gpt-ad-1660636177376-0').addService(googletag.pubads());
+
+        googletag.pubads().enableSingleRequest();
+
+        googletag.pubads().collapseEmptyDivs();
+
+        googletag.enableServices();
+
+    });
+
+ 
+
+ 
+
+ 
+
+   
+
+      googletag.cmd.push(function () { googletag.display('div-gpt-ad-1660636177376-0'); });
+
+   
+
+ 
+
+ 
+
+                  
+                 
+                 
+                   推薦排行 
+                    
+                     
+					   
+                      
+                   
+                 
+
+ 
+                 
+                   點閱排行 
+                    
+                     
+                        
+                       
+                      
+                   
+                   
+                    
+                    
+                     
+                       你的新聞 
+                        
+					    
+                         
+                          
+                          
+                       
+                     
+                      
+
+
+
+     
+ 
+                      
+                
+                
+ 		
+  
+		 	
+
+     
+      
+      
+      
+     
+
+     
+        document.getElementById('btnZoomMinus').addEventListener('click', function (e) { e.preventDefault(); doZoomminus('NewsMainContent'); });
+        document.getElementById('btnZoomPlus').addEventListener('click', function (e) { e.preventDefault(); doZoomplus('NewsMainContent'); });
+        document.getElementById('btnShareFb').addEventListener('click', function (e) { e.preventDefault(); gofb(); });
+        document.getElementById('btnShareLine').addEventListener('click', function (e) { e.preventDefault(); goline(); });
+        document.getElementById('btnShareTwitter').addEventListener('click', function (e) { e.preventDefault(); gotwitter(); });
+     
+
+
+				
+              
+
+             
+             
+
+                 
+                   合作媒體 
+				    
+                       
+                       
+                       
+                       
+                       
+                       
+				    
+                 
+               合作媒體 End-->
+
+                 
+                 
+                     網站地圖  
+                     
+                     
+                        $(document).ready(function () {
+                            $("#flip").click(function () {
+                                $("#panel").slideToggle("fast");
+                            });
+                        });
+                        document.getElementById('flip').addEventListener('click', function () { changeImage(); });
+                        function changeImage() {
+                            var image = document.getElementById('myImage');
+                            if (image.src.match("icon-footer-close")) {
+                                image.src = "/images/icon-footer-open.svg";
+                            } else {
+                                image.src = "/images/icon-footer-close.svg";
+                            }
+                        }
+                     
+                     
+                         
+                             證期權 
+                             
+                                  
+                                         台股首頁 
+                                      
+                                  大盤  
+                                  個股  
+                                  排行  
+                                  選股  
+                                  興櫃  
+                                  產業  
+                                  總經  
+                                  三大法人  
+                                  自選股  
+                             
+
+                             
+                                  
+                                         台指期貨 
+                                      
+                                  個股期貨  
+                                  台指選擇權  
+                                  個股選擇權  
+                             
+                          
+                         
+                             ETF 
+                             
+                                  
+                                         ETF首頁 
+                                      
+                                  
+                                         元大專區 
+                                      
+                             
+                          
+
+                         
+                             基金 
+                             
+                                  
+                                         基金首頁 
+                                      
+                                  基金速配  
+                                  智慧篩選  
+                                  基金排行  
+                                  基金總覽  
+                                  自選基金  
+                                  我的組合  
+                             
+                          
+                         
+                             國際 
+                             
+                                  
+                                         國際股首頁 
+                                      
+                                  看懂全球景氣  
+                                  全球指數  
+                                  全球漲跌  
+                                  指標看股市  
+                                  各國強度比較  
+                                  國際氣象台  
+                             
+                          
+
+                         
+                             外匯 
+                             
+                                  
+                                         外匯首頁 
+                                      
+                                  匯率升貶圖表  
+                                  最新匯率  
+                                  交叉匯率  
+                                  歷史走勢  
+                                  指標看外匯  
+                                  銀行換匯比較  
+                             
+                          
+
+                         
+                             債券 
+                             
+                                  
+                                         債券首頁 
+                                      
+                                  全球債走勢  
+                                  倫敦拆放款  
+                                  香港拆放款  
+                                  上海拆放款  
+                                  指標看債市  
+                                  走勢比較  
+                             
+                          
+
+                         
+                             新聞 
+                             
+                                  
+                                         總覽 
+                                      
+                                  頭條  
+                                  台股  
+                                  基金  
+                                  總經  
+                                  債券  
+                                  匯利率  
+                                  商品  
+                                  房產  
+                                  道瓊  
+                                  專家  
+                                  財訊  
+                                  雜誌  
+                             
+                          
+
+                         
+                             
+                                 影音 
+                                 
+                                      
+                                             影音首頁 
+                                          
+                                      投顧影音  
+                                 
+                                  
+                             
+
+                          
+
+                         
+
+                              
+
+                             看盤 
+                             
+                                  
+                                         輕鬆看 
+                                      
+                             
+                          
+
+                          
+                      
+                  
+                 
+                    document.getElementById('SiteMapLookEasy').addEventListener('mouseover', function () { SetTopMainMenuTABInfo('輕鬆看'); });
+                    document.getElementById('SiteMapLookEasy').addEventListener('click', function (e) { e.preventDefault(); LookEasy(); });
+                 
+
+                 
+                  
+                 
+
+
+
+                 
+                     
+
+                             
+                         
+                             
+                                  關於我們  
+                                  會員中心 
+                                 
+                                  聯絡我們  
+                                  服務條款 
+                                 
+                                  著作權  
+                                  隱私權政策 
+                                 
+                                  財經數據資訊免責聲明  
+                             
+                          
+                         
+                            © 本網站所提供編輯內容均屬精誠資訊(股)公司智慧財產權所有，不得以任何形式重製之﹔本資訊僅供參考， 並不提供任何明示或默示之擔保，亦不保證其正確性、延遲中斷、或錯漏，詳情請見【
+                             精誠資訊富聯網-免責聲明  】。
+                          
+                          
+                      
+                  
+
+
+                 Top 
+             
+
+          
+
+     
+
+    
+
+      
+      
+      
+
+
+     
+      
+      
+     
+
+     
+      
+      
+      
+        
+      
+
+      
+     

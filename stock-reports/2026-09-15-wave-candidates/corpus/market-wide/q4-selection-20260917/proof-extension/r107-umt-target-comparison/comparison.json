@@ -1,0 +1,118 @@
+{
+  "status": "EXTERNAL_ANNUAL_COMPARISON_NO_RANK_ADOPTION",
+  "price": {
+    "date": "2026-09-18(Fri)",
+    "price": 1565.0,
+    "company": "3491",
+    "source": "../r89-observer/raw/tpex-20260918.json",
+    "source_sha256": "0acbb776858e35770553e50daf2bd723ecae59bbb5a5bc0584f45b7c76ee75f5",
+    "official_row": [
+      "3491",
+      "昇達科",
+      "1565.00",
+      "+80.00",
+      "1515.00",
+      "1565.00",
+      "1475.00",
+      "1515.81",
+      "1,637,534",
+      "2,482,188,900",
+      "5,044",
+      "1555.00",
+      "3",
+      "1565.00",
+      "13",
+      "68,805,125",
+      "1565.00",
+      "1720.00",
+      "1410.00"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "aug-lower",
+      "published": "2026-08-09(Sun)",
+      "broker": "未具名本土法人甲",
+      "reported_eps_2027": 35.6,
+      "reported_pe": 50,
+      "reported_target": 1780,
+      "horizon_months": null,
+      "source": "mirror-20260809.html",
+      "target_gap_pct": 13.738019169329064,
+      "publication_reference_date": "2026-08-07(Fri)",
+      "publication_reference_close": 1235.0,
+      "gap_at_publication_reference_pct": 44.12955465587045,
+      "eps_times_pe": 1780.0
+    },
+    {
+      "id": "aug-higher",
+      "published": "2026-08-09(Sun)",
+      "broker": "未具名本土法人乙",
+      "reported_eps_2027": 38.76,
+      "reported_pe": 50,
+      "reported_target": 1940,
+      "horizon_months": null,
+      "source": "mirror-20260809.html",
+      "target_gap_pct": 23.961661341853024,
+      "publication_reference_date": "2026-08-07(Fri)",
+      "publication_reference_close": 1235.0,
+      "gap_at_publication_reference_pct": 57.08502024291497,
+      "eps_times_pe": 1938.0
+    },
+    {
+      "id": "sep-us",
+      "published": "2026-09-14(Mon)",
+      "broker": "未具名美系外資",
+      "reported_eps_2027": null,
+      "reported_pe": 61,
+      "reported_target": 2557,
+      "horizon_months": 12,
+      "source": "ctimes-20260914.html",
+      "target_gap_pct": 63.386581469648576,
+      "publication_reference_date": "2026-09-11(Fri)",
+      "publication_reference_close": 1415.0,
+      "gap_at_publication_reference_pct": 80.70671378091873,
+      "arithmetic_implied_eps": 41.91803278688525,
+      "implied_eps_is_reported": false
+    }
+  ],
+  "sensitivity": [
+    {
+      "eps_2027": 35.6,
+      "pe": 50,
+      "price": 1780.0,
+      "kind": "research_cross_sensitivity_not_broker_target"
+    },
+    {
+      "eps_2027": 35.6,
+      "pe": 61,
+      "price": 2171.6,
+      "kind": "research_cross_sensitivity_not_broker_target"
+    },
+    {
+      "eps_2027": 38.76,
+      "pe": 50,
+      "price": 1938.0,
+      "kind": "research_cross_sensitivity_not_broker_target"
+    },
+    {
+      "eps_2027": 38.76,
+      "pe": 61,
+      "price": 2364.3599999999997,
+      "kind": "research_cross_sensitivity_not_broker_target"
+    }
+  ],
+  "source_identity": "media relays; no original broker reports",
+  "forward_window": "2027 calendar year, distinct from 2026Q3–2027Q2",
+  "target_gap_is_q4_forecast": false,
+  "reported_us_revision": {
+    "previous_target": 2513,
+    "current_target": 2557,
+    "target_revision_pct": 1.7508953442101127,
+    "profit_revision_approx_pct": 1,
+    "reported_historical_mean_plus_one_sd_pe": 42,
+    "historical_pe_method_not_disclosed": true,
+    "margin_revision": "down"
+  },
+  "historical_price_change_pct": 26.72064777327936
+}

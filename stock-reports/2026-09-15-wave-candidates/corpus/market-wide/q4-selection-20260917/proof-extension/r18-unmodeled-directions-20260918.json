@@ -1,0 +1,1423 @@
+{
+  "title": "R18 未建模方向同窗條件橋（2026H2–2027H1）",
+  "research_date": "2026-09-18(Fri)",
+  "price_date": "2026-09-16(Wed)",
+  "earnings_window": "2026H2–2027H1",
+  "method": {
+    "price_source": "raw/twse-20260916.json + raw/tpex-20260916.json（官方全市場收盤，proof-extension 既有 receipt）",
+    "financial_source": "MOPS 季報／月營收經 FinMind v4 轉載；raw JSON 與 sha256 在 .tmp/course-gap-closure-20260918-r18/raw/finmind-receipts.json",
+    "bridge_rule": "每季 EPS ＝（營收×毛利率 − 營業費用 ＋ 業外）×（1−稅率）÷ 發行股數；每一格標「公司指引／官方實績／假設」；業外一律正常化，不年化一次性利益",
+    "status_vocab": {
+      "UNQUALIFIED_FOR_SAME_WINDOW_MODEL": "缺可靠 EPS／倍數／股數或分子非營運，不建模型、不給目標價",
+      "CONDITIONAL_MODEL_BELOW_40": "可建條件橋，但在列出的研究倍數下 <40%",
+      "CONDITIONAL_MODEL_40_ONLY_AT_STATED_MULTIPLE": "在本檔明列的研究倍數下 ≥40%；倍數本身是待對決的裁決"
+    },
+    "no_multiple_inflation": "本檔沒有為了湊檔數提高任何倍數；世芯 25 倍低於 FactSet 隱含 43 倍與 trailing 46.4 倍。"
+  },
+  "headline": {
+    "count_unqualified": 3,
+    "count_conditional_below_40": 7,
+    "count_conditional_ge_40_at_stated_multiple": 1,
+    "names_ge_40_at_stated_multiple": [
+      "世芯-KY"
+    ],
+    "verdict": "補完 11 檔後，嚴格同窗模型仍只有緯創一檔在既有基準假設下跨 40%；世芯在 25 倍下跨線但倍數需對決；其餘 9 檔不是不合格就是 <40%。3–5 檔各 40–50% 在 2026-09-16 價格下無法誠實湊滿。"
+  },
+  "directions_20": [
+    {
+      "direction": "ODM／伺服器",
+      "representative": "緯創 3231",
+      "existing_evidence": "已建模型 +47.05%",
+      "r18_addition": "唯一跨 40% 的同窗基準"
+    },
+    {
+      "direction": "高速交換器",
+      "representative": "智邦 2345",
+      "existing_evidence": "已建模型 +39.39%",
+      "r18_addition": "見 C2"
+    },
+    {
+      "direction": "散熱",
+      "representative": "奇鋐 3017",
+      "existing_evidence": "已建模型 +28.24%",
+      "r18_addition": "—"
+    },
+    {
+      "direction": "NOR／一般 DRAM",
+      "representative": "華邦 2344",
+      "existing_evidence": "已建模型 +42.84%（計新 CB 39.30–40.41%）",
+      "r18_addition": "—"
+    },
+    {
+      "direction": "CCL",
+      "representative": "聯茂 6213／台燿 6274",
+      "existing_evidence": "已建模型 +25.30%／−3.02%",
+      "r18_addition": "—"
+    },
+    {
+      "direction": "光通訊／矽光子",
+      "representative": "光聖 6442",
+      "existing_evidence": "已建模型 +17.08%",
+      "r18_addition": "本檔補：聯亞（條件橋 <40%）、上詮（UNQUALIFIED）、波若威（UNQUALIFIED）"
+    },
+    {
+      "direction": "ASIC",
+      "representative": "創意 3443",
+      "existing_evidence": "有 EPS 無倍數",
+      "r18_addition": "本檔補：世芯（25 倍跨 40%，倍數待對決）、巨有（<40%，本業下滑）"
+    },
+    {
+      "direction": "BBU 備援電源",
+      "representative": "AES-KY 6781",
+      "existing_evidence": "已建模型 +35.64%",
+      "r18_addition": "本檔補：順達（<40%）"
+    },
+    {
+      "direction": "半導體製程耗材",
+      "representative": "中砂 1560",
+      "existing_evidence": "已建模型 −27.39%",
+      "r18_addition": "—"
+    },
+    {
+      "direction": "先進封裝",
+      "representative": "台積電 2330／日月光 3711",
+      "existing_evidence": "有原件未建模",
+      "r18_addition": "本檔補：台積電（25 倍 <40%；正常化一次性利益後，約需 29.98 倍才 +40%）"
+    },
+    {
+      "direction": "ABF 載板",
+      "representative": "欣興 3037／南電 8046",
+      "existing_evidence": "有原件未建模",
+      "r18_addition": "本檔補：欣興（本業同窗 <40%；Q2 業外 89 億不可年化）"
+    },
+    {
+      "direction": "重電／電網",
+      "representative": "華城 1519／中興電 1513",
+      "existing_evidence": "有原件未建模",
+      "r18_addition": "本檔補：華城（<40%）"
+    },
+    {
+      "direction": "先進製程廠務",
+      "representative": "漢唐 2404／帆宣 6196",
+      "existing_evidence": "有原件未建模",
+      "r18_addition": "未補（工程認列跨期，Q4 事件弱；優先序低）"
+    },
+    {
+      "direction": "被動元件",
+      "representative": "國巨 2327／立隆電 2472",
+      "existing_evidence": "有原件未建模",
+      "r18_addition": "未補（需求 1 分；優先序低）"
+    },
+    {
+      "direction": "藥品／CDMO",
+      "representative": "藥華藥 6446",
+      "existing_evidence": "有原件未建模",
+      "r18_addition": "未補（非 AI 資本支出鏈，適合當獨立風險席；需要商業化銷售季報才有分子）"
+    },
+    {
+      "direction": "金融",
+      "representative": "凱基金 2883",
+      "existing_evidence": "PB 同口徑 +5–23%",
+      "r18_addition": "已算完，<40%"
+    },
+    {
+      "direction": "資訊服務",
+      "representative": "零壹 3029",
+      "existing_evidence": "有原件未建模",
+      "r18_addition": "未補（單一代表、利潤薄）"
+    },
+    {
+      "direction": "醫材／隱形眼鏡",
+      "representative": "視陽 6782",
+      "existing_evidence": "有原件未建模",
+      "r18_addition": "未補"
+    },
+    {
+      "direction": "塑化",
+      "representative": "南亞 1303",
+      "existing_evidence": "有原件未建模",
+      "r18_addition": "未補（報酬紀錄不是盈利證據）"
+    },
+    {
+      "direction": "低軌衛星",
+      "representative": "昇達科 3491",
+      "existing_evidence": "僅線索",
+      "r18_addition": "本檔補：昇達科（<40%）"
+    }
+  ],
+  "models": [
+    {
+      "direction": "光通訊／矽光子（CW 雷射光源）",
+      "ticker": "3081",
+      "company": "聯亞",
+      "market": "tpex",
+      "price_date": "2026-09-16(Wed)",
+      "close": 2805.0,
+      "issued_shares": 101769004,
+      "earnings_window": "2026H2–2027H1",
+      "eps": 25.66,
+      "multiple": 35,
+      "target": 897.96,
+      "upside": -67.99,
+      "status": "CONDITIONAL_MODEL_BELOW_40",
+      "status_reason": "官方 H1 與公司 Q3 指引可建同窗條件橋；但即使把公司下限指引往後再連乘三季 +10%，同窗 EPS 仍只有 25.66 元，現價 2805 元是它的 109.3 倍；要 +40% 需 153 倍。",
+      "official_actuals": {
+        "2026Q1_EPS": 3.44,
+        "2026Q2_EPS": 4.62,
+        "H1_EPS": 7.75,
+        "2026Q2_GM_pct": 57.45,
+        "2026Q2_OPM_pct": 46.89,
+        "2026Q2_tax_rate_pct": 20.0,
+        "Jul2026_rev_m": 420.5,
+        "Aug2026_rev_m": 520.5,
+        "Aug_YoY_pct": 180.9,
+        "TTM_EPS_to_2026Q2": 11.21,
+        "trailing_PE": 250.2
+      },
+      "bridge": {
+        "2026Q3": {
+          "eps": 5.44,
+          "rev_m": 1486.2,
+          "gm": 0.55,
+          "gp_m": 817.4,
+          "opex_m": 135.0,
+          "oi_m": 682.4,
+          "nonop_m": 10,
+          "pretax_m": 692.4,
+          "tax": 0.1999658469945355,
+          "ni_m": 554.0,
+          "shares": 101769004,
+          "basis": "公司：Q3 季增≥2Q25 的 +21.7%；GM 用公司下限 55%（Q2 實績 57.45%）"
+        },
+        "2026Q4": {
+          "eps": 6.05,
+          "rev_m": 1634.8,
+          "gm": 0.55,
+          "gp_m": 899.2,
+          "opex_m": 140,
+          "oi_m": 759.2,
+          "nonop_m": 10,
+          "pretax_m": 769.2,
+          "tax": 0.1999658469945355,
+          "ni_m": 615.3,
+          "shares": 101769004,
+          "basis": "假設：+10% QoQ（無公司數字）"
+        },
+        "2027Q1": {
+          "eps": 6.71,
+          "rev_m": 1798.3,
+          "gm": 0.55,
+          "gp_m": 989.1,
+          "opex_m": 145,
+          "oi_m": 844.1,
+          "nonop_m": 10,
+          "pretax_m": 854.1,
+          "tax": 0.1999658469945355,
+          "ni_m": 683.3,
+          "shares": 101769004,
+          "basis": "假設：+10% QoQ；2027 產能 2.5 倍是產能不是上半年營收"
+        },
+        "2027Q2": {
+          "eps": 7.45,
+          "rev_m": 1978.1,
+          "gm": 0.55,
+          "gp_m": 1088.0,
+          "opex_m": 150,
+          "oi_m": 938.0,
+          "nonop_m": 10,
+          "pretax_m": 948.0,
+          "tax": 0.1999658469945355,
+          "ni_m": 758.4,
+          "shares": 101769004,
+          "basis": "假設：+10% QoQ"
+        }
+      },
+      "multiple_grid": [
+        {
+          "multiple": 25,
+          "value": 641.4,
+          "gap_pct": -77.13
+        },
+        {
+          "multiple": 35,
+          "value": 897.96,
+          "gap_pct": -67.99
+        },
+        {
+          "multiple": 50,
+          "value": 1282.8,
+          "gap_pct": -54.27
+        },
+        {
+          "multiple": 75,
+          "value": 1924.2,
+          "gap_pct": -31.4
+        },
+        {
+          "multiple": 100,
+          "value": 2565.61,
+          "gap_pct": -8.53
+        }
+      ],
+      "multiple_required_for_40pct": 153.1,
+      "what_would_change_the_verdict": "同窗 EPS 要到 112.2 元（現模型的 4.4 倍）才在 35 倍下 +40%；等於 2027H1 就要做到 2027 全年 2.5 倍產能滿載且淨利率不降。",
+      "four_factors": {
+        "需求": "AI 資料中心光模組／CPO 需要連續波（CW）雷射當光源；公司說 Datacom 佔營收 80–85%，矽光 CW 雷射為主，1.6T 已量產、3.2T 驗證中（2026-08-12 法說）。",
+        "台灣角色": "磷化銦（InP）磊晶與雷射晶粒的台灣唯一量產供應者；終端客戶主要是美系 CSP，70–80% 出貨地在中國（公司法說）。",
+        "供給或規格瓶頸": "公司自述 CW 雷射產能吃緊、後段代工產能遠不足；4 吋以上 InP 基板全球供給緊；三季資本支出近 60 億元、2027 產能 2.5 倍。",
+        "Q4可回查事件": "10 月上旬 9 月營收（Q3 是否 ≥ 14.9 億元＝Q2×1.217）、11 月中 Q3 財報 GM 是否守住 55%；2.5 倍產能設備到位進度。"
+      },
+      "source_urls": [
+        {
+          "url": "https://www.simpletechtrend.com/post/landmark-3081-2026-q2-earnings-cw-laser-siph",
+          "type": "外部轉述（2026-08-13 法說摘要：營收 12.21 億、GM 57%、OPM 47%、EPS 4.62、Q3 季增≥21.7%、三季 capex 近 60 億、2027 產能 2.5x）"
+        },
+        {
+          "url": "https://udn.com/news/story/7252/9735577",
+          "type": "外部轉述（2026-09-05：8 月營收 5.2 億、月增 3.8%、年增 1.8 倍、1–8 月 31.47 億）"
+        },
+        {
+          "url": "https://uanalyze.com.tw/articles/1095253305",
+          "type": "外部轉述（2026-08-12 法說：CW 雷射產能吃緊、基板缺料不大）"
+        },
+        {
+          "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date=2026%2F09%2F16&id=&response=json",
+          "type": "官方（TPEx 2026-09-16 收盤 2,805、發行股數 101,769,004）"
+        },
+        {
+          "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockFinancialStatements&data_id=3081",
+          "type": "MOPS 季報轉載（FinMind；raw 已存）"
+        }
+      ],
+      "failure_condition": "9 月營收讓 Q3 低於 14.9 億元、或 Q3 GM 跌破 55%；或 2.5 倍擴產設備延後——任一發生，連本檔的條件橋都要下修，現價的 100 倍以上同窗本益比沒有緩衝。"
+    },
+    {
+      "direction": "光通訊／CPO 光纖陣列（FAU）",
+      "ticker": "3363",
+      "company": "上詮",
+      "market": "tpex",
+      "price_date": "2026-09-16(Wed)",
+      "close": 684.0,
+      "issued_shares": 113640567,
+      "earnings_window": "2026H2–2027H1",
+      "eps": null,
+      "multiple": null,
+      "target": null,
+      "upside": null,
+      "status": "UNQUALIFIED_FOR_SAME_WINDOW_MODEL",
+      "status_reason": "H1 2026 官方 EPS −1.20 元（Q1 −0.98、Q2 −0.22），Q2 毛利只剩 0.98 百萬元（GM 0.23%）；沒有正的獲利基底、沒有公司獲利指引，唯一外部 2026 EPS 2.69 元是 2025-12-31 匿名法人估計且已被 H1 虧損否證。用 PE 建同窗模型會是憑空造分子。",
+      "official_actuals": {
+        "2026Q1_EPS": -0.98,
+        "2026Q2_EPS": -0.22,
+        "H1_EPS": -1.2,
+        "2026Q2_rev_m": 429.2,
+        "2026Q2_GP_m": 0.979,
+        "2026Q2_OI_m": -91.973,
+        "Jul2026_rev_m": 170.8,
+        "Aug2026_rev_m": 204.5,
+        "Aug_YoY_pct": 13.2,
+        "FY2025_EPS": 0.16,
+        "book_value_per_share": 50.31
+      },
+      "bridge": null,
+      "multiple_grid": null,
+      "arithmetic_only_condition": {
+        "note": "純算術，不是模型：若市場給 35 倍（光聖研究倍數），+40% 的價格 957.6 元需要同窗 EPS 27.36 元＝稅後 3109 百萬元；FY2025 全年稅後只有 16 百萬元。",
+        "eps_needed_at_35x": 27.36,
+        "ni_needed_m_at_35x": 3109.0
+      },
+      "four_factors": {
+        "需求": "CPO 把光引擎封到交換晶片旁，需要把光纖精準對到矽光子晶片的光纖陣列單元（FAU）；NVIDIA Spectrum-X 光子版官方頁標 2026 下半年上市（見主稿光通訊卡）。",
+        "台灣角色": "公司自述與台積電 COUPE 封裝配合、ReLFACon 平台；2026 capex 約 15.8 億元、10 億以上買 FAU 自動化設備（2026-03-19 外部轉述）。",
+        "供給或規格瓶頸": "1.6T 系統廠驗證排 2026Q3；3.2T 下半年、6.4T 2027；瓶頸是「驗證→量產→規模經濟」，Q1 因增資與員工認股費用約 1.27 億、矽光小量出貨仍虧。",
+        "Q4可回查事件": "10 月 9 月營收是否延續 8 月 2.04 億、11 月中 Q3 財報 GM 是否由 0.2% 轉正、1.6T 系統驗證是否公告完成。"
+      },
+      "source_urls": [
+        {
+          "url": "https://uanalyze.com.tw/articles/9030549200",
+          "type": "外部轉述（2026-03-19：capex 15.8 億、FAU 設備 10 億+、1.6T Q3 驗證、獲利轉折 2026H2–2027）"
+        },
+        {
+          "url": "https://www.moneyweekly.com.tw/ArticleData/Info/Article/206535",
+          "type": "外部轉述（2025-12-31：匿名法人 2026 EPS 2.69 元；1.6T 量產排 2026Q3；客戶以 IC 設計廠為主）"
+        },
+        {
+          "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date=2026%2F09%2F16&id=&response=json",
+          "type": "官方（TPEx 2026-09-16 收盤 684、發行股數 113,640,567）"
+        },
+        {
+          "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockFinancialStatements&data_id=3363",
+          "type": "MOPS 季報轉載（FinMind；raw 已存）"
+        }
+      ],
+      "source_limit": "沒有取得公司 2026 法說原件；兩條外部轉述一條是 2025 年底、一條是 2026 年 3 月，都早於 H1 虧損公布。",
+      "failure_condition": "本檔不建模型，所以沒有「模型失效」；要升級成候選的最低條件是：連兩季 GM 轉正到兩位數、且公司給出 FAU 出貨或營收指引。"
+    },
+    {
+      "direction": "光通訊／400G–800G 光纖套件與被動元件",
+      "ticker": "3163",
+      "company": "波若威",
+      "market": "tpex",
+      "price_date": "2026-09-16(Wed)",
+      "close": 663.0,
+      "issued_shares": 94635370,
+      "earnings_window": "2026H2–2027H1",
+      "eps": null,
+      "multiple": null,
+      "target": null,
+      "upside": null,
+      "status": "UNQUALIFIED_FOR_SAME_WINDOW_MODEL",
+      "status_reason": "H1 2026 報表 EPS 3.96 元，但營業利益只有 45.1 百萬元（H1 營收 1,247.9 百萬、營益率 3.6%）；稅前 346.5 百萬元裡 301.4 百萬元是業外（Q1 217.6、Q2 83.8，主要為金融資產評價）。本業 EPS 只有約 0.38 元／半年，業外評價不能往前推四季。分子是評價損益不是營運，所以不建同窗 PE 模型。",
+      "official_actuals": {
+        "2026Q1_EPS": 3.03,
+        "2026Q2_EPS": 0.93,
+        "H1_EPS": 3.96,
+        "2026Q1_OI_m": 34.908,
+        "2026Q2_OI_m": 10.204,
+        "2026Q1_nonop_m": 217.6,
+        "2026Q2_nonop_m": 83.8,
+        "H1_operating_only_EPS_at_20pct_tax": 0.38,
+        "2026Q2_GM_pct": 15.19,
+        "Jul2026_rev_m": 210.1,
+        "Aug2026_rev_m": 205.1,
+        "Aug_YoY_pct": 9.69
+      },
+      "bridge": null,
+      "multiple_grid": null,
+      "arithmetic_only_condition": {
+        "note": "純算術：35 倍下 +40% 的 928.2 元需要同窗 EPS 26.52 元＝稅後 2510 百萬元；H1 本業稅前只有 45 百萬元，差 35 倍（以半年×2 比）。",
+        "eps_needed_at_35x": 26.52
+      },
+      "four_factors": {
+        "需求": "資料中心 400G／800G 光纖跳線、分光與被動元件隨機櫃數增加；需求真實但是「數量」生意，單價與毛利被壓在 15–19%（Q2 GM 15.19%）。",
+        "台灣角色": "是 NVIDIA 2025-03-18 舊新聞稿名單裡確認的台灣公司之一（主稿已更正 TFC≠上詮）；但 2026 現行產品頁只點名台積電，名單效力弱。",
+        "供給或規格瓶頸": "菲律賓擴產折舊侵蝕本業（外部分析）；本業營益率 Q1 5.3% → Q2 1.7%，瓶頸在利潤不在產能。",
+        "Q4可回查事件": "11 月中 Q3 財報：營業利益是否回到 Q1 的 35 百萬元以上、業外佔比是否下降；9–10 月營收是否突破 2.5 億。"
+      },
+      "source_urls": [
+        {
+          "url": "https://vocus.cc/article/6a1158ddfd89780001c96f9b",
+          "type": "外部分析（Q1 2026：營益 34.9 百萬、業外 217 百萬，其中金融資產評價 204 百萬；持有流動金融資產 10.57 億）"
+        },
+        {
+          "url": "https://vocus.cc/article/6a7dd21afd89780001a6a19c",
+          "type": "外部分析（Q2 2026：菲律賓擴產折舊侵蝕獲利；EPS 靠金融資產評價）——抓取失敗，只採標題與搜尋摘要，證據等級降一級"
+        },
+        {
+          "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date=2026%2F09%2F16&id=&response=json",
+          "type": "官方（TPEx 2026-09-16 收盤 663、發行股數 94,635,370）"
+        },
+        {
+          "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockFinancialStatements&data_id=3163",
+          "type": "MOPS 季報轉載（FinMind；raw 已存，本業／業外拆分以此為準）"
+        }
+      ],
+      "source_limit": "沒有公司法說原件；業外明細只有外部分析對 Q1 的拆解，Q2 拆解抓取失敗。本業／業外的金額本身來自官方季報，可獨立成立。",
+      "failure_condition": "不建模型；升級最低條件：連兩季營業利益 ≥ 60 百萬元且營益率 ≥ 8%，並有公司對 800G 以上產品的出貨指引。"
+    },
+    {
+      "direction": "ASIC（北美客戶 N3 AI 加速器量產統包）",
+      "ticker": "3661",
+      "company": "世芯-KY",
+      "market": "twse",
+      "price_date": "2026-09-16(Wed)",
+      "close": 3345.0,
+      "issued_shares": 86204700,
+      "earnings_window": "2026H2–2027H1",
+      "eps": 191.36,
+      "multiple": 25,
+      "target": 4783.96,
+      "upside": 43.02,
+      "status": "CONDITIONAL_MODEL_40_ONLY_AT_STATED_MULTIPLE",
+      "status_reason": "官方 7、8 月營收（74.3 億、87.8 億）已是 Q2 全季 76.4 億的兩倍多，公司說 Q3 創新高、Q4 再季增、GM 降到「20% 出頭」。用這些做條件橋得同窗 EPS 191.4 元（Sep=Jul、GM 21% 的低情境 173.7；GM 27% 高情境 206.1）。現價 3345 元＝17.5 倍；+40% 需 24.5 倍。25 倍是研究折讓（FactSet 隱含 43.2 倍、trailing 46.4 倍），不是券商同窗原報；跨線與否完全取決於這個倍數，這一格 Codex 必須對決。",
+      "official_actuals": {
+        "2026Q1_EPS": 17.55,
+        "2026Q2_EPS": 20.01,
+        "H1_EPS": 37.56,
+        "2026Q2_rev_m": 7639.8,
+        "2026Q2_GM_pct": 34.84,
+        "2026Q2_opex_m": 1015.3,
+        "2026Q2_nonop_m": 388.2,
+        "2026Q2_tax_rate_pct": 19.5,
+        "Jul2026_rev_m": 7433.2,
+        "Aug2026_rev_m": 8776.3,
+        "Aug_YoY_pct": 273.61,
+        "Q2_weighted_shares_implied_m": 81.9,
+        "issued_shares_used_m": 86.2,
+        "TTM_EPS_to_2026Q2": 72.25,
+        "trailing_PE": 46.3,
+        "Q2_2026_USD": {
+          "revenue_m": 241.7,
+          "net_income_m": 51.8,
+          "gross_profit_m": 84.2,
+          "mix_3nm_2nm_pct": 47,
+          "north_america_pct": 51
+        }
+      },
+      "bridge": {
+        "2026Q3": {
+          "eps": 48.52,
+          "rev_m": 24985.8,
+          "gm": 0.24,
+          "gp_m": 5996.6,
+          "opex_m": 1100.0,
+          "oi_m": 4896.6,
+          "nonop_m": 300.0,
+          "pretax_m": 5196.6,
+          "tax": 0.19509558209248612,
+          "ni_m": 4182.8,
+          "shares": 86204700,
+          "basis": "官方 7+8 月 162.1 億；假設 9 月＝8 月；GM 24%（CFO：Q3–Q4「20% 出頭」，全年 low-to-mid 20s）；opex 1,100；業外 300"
+        },
+        "2026Q4": {
+          "eps": 51.09,
+          "rev_m": 27484.4,
+          "gm": 0.23,
+          "gp_m": 6321.4,
+          "opex_m": 1150,
+          "oi_m": 5171.4,
+          "nonop_m": 300.0,
+          "pretax_m": 5471.4,
+          "tax": 0.19509558209248612,
+          "ni_m": 4404.0,
+          "shares": 86204700,
+          "basis": "公司：Q4 再季增；+10% 是我的數字；GM 23%"
+        },
+        "2027Q1": {
+          "eps": 45.88,
+          "basis": "外部錨：FactSet 2027 EPS 中位數 183.5 ÷ 4（公司無季度數字；「持平 Q4」會得 51.1 元、高於共識，只列敏感度）"
+        },
+        "2027Q2": {
+          "eps": 45.88,
+          "basis": "外部錨：FactSet 2027 EPS 中位數 183.5 ÷ 4"
+        }
+      },
+      "sensitivity": {
+        "window_eps_low_SepEqJul_GM21": 173.7,
+        "window_eps_base": 191.36,
+        "window_eps_high_GM27": 206.06,
+        "window_eps_if_2027H1_flat_to_Q4": 201.78,
+        "gap_at_25x_if_2027H1_flat_to_Q4": 50.81,
+        "gap_at_25x": {
+          "low": 29.82,
+          "base": 43.02,
+          "high": 54.0
+        },
+        "gap_at_20x": {
+          "low": 3.85,
+          "base": 14.41,
+          "high": 23.2
+        }
+      },
+      "multiple_grid": [
+        {
+          "multiple": 15,
+          "value": 2870.38,
+          "gap_pct": -14.19
+        },
+        {
+          "multiple": 20,
+          "value": 3827.17,
+          "gap_pct": 14.41
+        },
+        {
+          "multiple": 25,
+          "value": 4783.96,
+          "gap_pct": 43.02
+        },
+        {
+          "multiple": 30,
+          "value": 5740.75,
+          "gap_pct": 71.62
+        },
+        {
+          "multiple": 35,
+          "value": 6697.55,
+          "gap_pct": 100.23
+        }
+      ],
+      "multiple_required_for_40pct": 24.5,
+      "external_cross_check": {
+        "FactSet_2026-08-22": {
+          "analysts": 17,
+          "eps_2026_median": 138.85,
+          "eps_2026_range": [
+            114.85,
+            171.12
+          ],
+          "eps_2027_median": 183.5,
+          "target_median": 6000,
+          "implied_2026_PE_at_target": 43.2,
+          "target_gap_vs_0916_close_pct": 79.37
+        },
+        "consistency": "FactSet 2026 全年 138.85 − 官方 H1 37.56 ＝ 2026H2 101.3 元；本檔 Q3+Q4 ＝ 99.6 元，比共識低 2%。2027H1 直接用 FactSet 2027 中位數的一半 91.8 元（本檔「持平 Q4」會是 102.2 元、高於共識，所以不採）。"
+      },
+      "four_factors": {
+        "需求": "北美單一 CSP 自研 AI 加速器（N3）5 月底量產、6 月出貨；公司說 Q3 營收與獲利創新高、Q4 再季增，成長動能 3–4 年；N2 專案年底 tape-out、2027 年底量產（2026-08-20 法說）。",
+        "台灣角色": "ASIC 設計服務＋量產統包，台積電 3nm／CoWoS 的採購與整合窗口；3nm/2nm 佔 Q2 營收 47%（Q1 21%）；北美 51%。",
+        "供給或規格瓶頸": "CoWoS 與 3nm 晶圓配額（公司表示台積電 2027–2028「強力支持」，是公司說法不是台積電說法）；量產佔比升到 80–90% 讓 GM 從 50% 掉到 20% 出頭；單一客戶佔 ASIC 營收多數。",
+        "Q4可回查事件": "10/10 前 9 月營收（Q3 是否 ≥ 240 億）、11 月中 Q3 財報 GM 是否落在 21–27%、N2 tape-out 是否年底完成、Q4 月營收是否續增。"
+      },
+      "source_urls": [
+        {
+          "url": "https://www.globenewswire.com/news-release/2026/08/26/3351381/0/en/alchip-technologies-reports-2026-second-quarter-financial-results.html",
+          "type": "公司原件（2026-08-26 新聞稿：Q2 營收 US$241.7M、毛利 US$84.2M、淨利 US$51.8M、3nm/2nm 47%、北美 51%）"
+        },
+        {
+          "url": "https://finance.yahoo.com/markets/stocks/articles/alchip-technologies-ltd-tpe-3661-010414151.html",
+          "type": "法說摘要（2026-08-20：Q3 創新高、Q4 再季增；CFO：Q3–Q4 GM「20%-something」、全年 low-to-mid 20s；N2 年底 tape-out）"
+        },
+        {
+          "url": "https://news.cnyes.com/news/id/6584148",
+          "type": "外部整理（2026-08-22 FactSet：17 位分析師 2026 EPS 中位數 138.85、2027 183.5、目標價 6,000）"
+        },
+        {
+          "url": "https://uanalyze.com.tw/articles/6790855045",
+          "type": "外部分析（Q2 76.4 億、7 月 74.3 億；法人估 Q3–Q4 GM 20% 出頭）"
+        },
+        {
+          "url": "https://www.twse.com.tw/exchangeReport/MI_INDEX?response=json&date=20260916&type=ALLBUT0999",
+          "type": "官方（TWSE 2026-09-16 收盤 3,345）"
+        },
+        {
+          "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockMonthRevenue&data_id=3661",
+          "type": "MOPS 月營收轉載（FinMind；7 月 7,433.2、8 月 8,776.3 百萬）"
+        }
+      ],
+      "failure_condition": "（1）9 月營收低於 7 月 74 億讓 Q3 < 236 億；（2）Q3 GM 低於 21%；（3）單一客戶下修 N3 量；（4）市場對量產型 ASIC 只給 ≤ 20 倍——(4) 單獨就讓 +40% 消失（20 倍下只有 +14%）。"
+    },
+    {
+      "direction": "ASIC 設計服務（12nm 量產＋4nm design-in）",
+      "ticker": "8227",
+      "company": "巨有科技",
+      "market": "tpex",
+      "price_date": "2026-09-16(Wed)",
+      "close": 272.0,
+      "issued_shares": 39543000,
+      "earnings_window": "2026H2–2027H1",
+      "eps": 3.93,
+      "multiple": 30,
+      "target": 117.96,
+      "upside": -56.63,
+      "status": "CONDITIONAL_MODEL_BELOW_40",
+      "status_reason": "Q2 EPS 2.59 裡 66.8 百萬元是業外（稅前 113.1 的 59%），本業營業利益只有 46.3 百萬元；7、8 月營收 1.31、1.50 億低於 Q2 月均 2.04 億，Q3 本業正在往下。把 4nm NRE 從 Q4 算進來、GM 給到 20%，同窗本業 EPS 也只有 3.93 元；現價 272 元＝69 倍。20 日漲 66.89% 與同期本業方向相反，是「熱門≠波段」最直接的例子。",
+      "official_actuals": {
+        "2026Q1_EPS": 0.64,
+        "2026Q2_EPS": 2.59,
+        "H1_EPS": 3.23,
+        "2026Q2_rev_m": 613.0,
+        "2026Q2_GM_pct": 17.08,
+        "2026Q2_OI_m": 46.3,
+        "2026Q2_nonop_m": 66.8,
+        "2026Q2_pretax_m": 113.1,
+        "Jul2026_rev_m": 131.1,
+        "Aug2026_rev_m": 149.8,
+        "Aug_YoY_pct": 42.25,
+        "Q2_monthly_avg_rev_m": 204.3,
+        "TTM_EPS_to_2026Q2": 5.15,
+        "trailing_PE": 52.8
+      },
+      "bridge": {
+        "2026Q3": {
+          "eps": 0.47,
+          "rev_m": 430.7,
+          "gm": 0.17079934747145187,
+          "gp_m": 73.6,
+          "opex_m": 58.0,
+          "oi_m": 15.6,
+          "nonop_m": 5.0,
+          "pretax_m": 20.6,
+          "tax": 0.09372236958443855,
+          "ni_m": 18.6,
+          "shares": 39543000,
+          "basis": "官方 7+8 月 2.81 億；假設 9 月＝8 月；GM 用 Q2 17.08%；業外正常化到 Q1 水準 5 百萬（Q2 66.8 百萬不重複）"
+        },
+        "2026Q4": {
+          "eps": 1.03,
+          "rev_m": 500.0,
+          "gm": 0.2,
+          "gp_m": 100.0,
+          "opex_m": 60.0,
+          "oi_m": 40.0,
+          "nonop_m": 5.0,
+          "pretax_m": 45.0,
+          "tax": 0.09372236958443855,
+          "ni_m": 40.8,
+          "shares": 39543000,
+          "basis": "假設：4nm 北美 FPGA 客戶 NRE 最快 Q4 認列（公司說法）；營收 5.0 億、GM 20%"
+        },
+        "2027Q1": {
+          "eps": 1.21,
+          "rev_m": 550.0,
+          "gm": 0.2,
+          "gp_m": 110.0,
+          "opex_m": 62.0,
+          "oi_m": 48.0,
+          "nonop_m": 5.0,
+          "pretax_m": 53.0,
+          "tax": 0.09372236958443855,
+          "ni_m": 48.0,
+          "shares": 39543000,
+          "basis": "假設：5.5 億、GM 20%"
+        },
+        "2027Q2": {
+          "eps": 1.21,
+          "rev_m": 550.0,
+          "gm": 0.2,
+          "gp_m": 110.0,
+          "opex_m": 62.0,
+          "oi_m": 48.0,
+          "nonop_m": 5.0,
+          "pretax_m": 53.0,
+          "tax": 0.09372236958443855,
+          "ni_m": 48.0,
+          "shares": 39543000,
+          "basis": "假設：5.5 億、GM 20%"
+        }
+      },
+      "multiple_grid": [
+        {
+          "multiple": 15,
+          "value": 58.98,
+          "gap_pct": -78.32
+        },
+        {
+          "multiple": 20,
+          "value": 78.64,
+          "gap_pct": -71.09
+        },
+        {
+          "multiple": 30,
+          "value": 117.96,
+          "gap_pct": -56.63
+        },
+        {
+          "multiple": 50,
+          "value": 196.6,
+          "gap_pct": -27.72
+        },
+        {
+          "multiple": 80,
+          "value": 314.56,
+          "gap_pct": 15.65
+        }
+      ],
+      "multiple_required_for_40pct": 96.8,
+      "four_factors": {
+        "需求": "AI／HPC／高速 SerDes 的中小型客戶 ASIC 設計與量產統包；Q2 營收 6.13 億創高（季增 65.9%、年增 121.7%），H1 9.83 億（+107.9%）。",
+        "台灣角色": "台積電設計服務生態（VCA）成員；12nm 以下多案進入量產；Q2 取得台積電 4nm PDK 與認證，4nm 案由美系設計服務公司主導、巨有為參與方（2026-09-10 外部轉述）。",
+        "供給或規格瓶頸": "瓶頸不在產能在案源：4nm 是 design-in 且以 NRE 為主，量產貢獻在 2027 之後；7、8 月營收較 Q2 月均下滑 28–36%。",
+        "Q4可回查事件": "10 月 9 月營收（Q3 是否 < Q2 6.13 億）、11 月中 Q3 財報本業／業外拆分、4nm NRE 是否如公司說「最快 Q4」開始認列。"
+      },
+      "source_urls": [
+        {
+          "url": "https://tw.stock.yahoo.com/news/%E5%B7%A8%E6%9C%89%E7%A7%91%E6%8A%80q2%E7%87%9F%E6%94%B6%E5%89%B5%E6%96%B0%E9%AB%98-12%E5%A5%88%E7%B1%B3%E9%87%8F%E7%94%A2-4%E5%A5%88%E7%B1%B3%E6%9C%89%E6%96%AC%E7%8D%B2-%E4%B8%8B%E5%8D%8A%E5%B9%B4%E7%87%9F%E9%81%8B%E6%A8%82%E8%A7%80-012300734.html",
+          "type": "外部轉述（2026-07-08：Q2 6.13 億、H1 9.83 億、4nm design-in、12nm 量產）"
+        },
+        {
+          "url": "https://tw.stock.yahoo.com/news/%E5%B7%A8%E6%9C%89%E7%A7%91%E6%8A%804%E5%A5%88%E7%B1%B3%E4%BC%B0q4%E6%8C%B9%E6%B3%A8-%E5%85%88%E9%80%B2%E8%A3%BD%E7%A8%8B%E5%B8%83%E5%B1%80%E5%8D%87%E7%B4%9A-010900373.html",
+          "type": "外部轉述（2026-09-10：8 月 1.5 億、1–8 月 12.63 億；4nm 終端為美系 FPGA、最快 Q4 認列）"
+        },
+        {
+          "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date=2026%2F09%2F16&id=&response=json",
+          "type": "官方（TPEx 2026-09-16 收盤 272、發行股數 39,543,000）"
+        },
+        {
+          "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockFinancialStatements&data_id=8227",
+          "type": "MOPS 季報轉載（FinMind；本業／業外拆分以此為準）"
+        }
+      ],
+      "failure_condition": "本檔已是負空間；若 Q3 營收 < 4.3 億或 4nm NRE 延到 2027，條件橋再降。反向：若 Q4 單月營收回到 2 億以上且 GM > 20%，重算，但要跨 40% 仍需 97 倍。"
+    },
+    {
+      "direction": "ASIC（Turnkey 量產＋NRE）",
+      "ticker": "3443",
+      "company": "創意",
+      "market": "twse",
+      "price_date": "2026-09-16(Wed)",
+      "close": 6170.0,
+      "issued_shares": 134011900,
+      "earnings_window": "2026H2–2027H1",
+      "eps": 58.28,
+      "multiple": null,
+      "target": null,
+      "upside": null,
+      "status": "UNQUALIFIED_FOR_SAME_WINDOW_MODEL",
+      "status_reason": "同窗 EPS 58.28 元已由 asic-common-window.json 逐季正算；缺的是可靠前瞻倍數。現價 6,170 元＝105.9 倍同窗；+40% 需 148.2 倍。統一投顧 8,600 元（2026-09-08 媒體轉述）對 6,170 是 +39.38%，方法未重建。這一檔不是資料不足，是倍數沒有任何具名來源公開推導；沿用既有裁決不重寫。",
+      "official_actuals": {
+        "2026Q1_EPS": 12.28,
+        "2026Q2_EPS": 11.61,
+        "H1_EPS": 23.89,
+        "Jul2026_rev_m": 5769.2,
+        "Aug2026_rev_m": 5840.1,
+        "TTM_EPS_to_2026Q2": 39.01,
+        "trailing_PE": 158.2
+      },
+      "bridge": {
+        "pointer": "asic-common-window.json / asic-common-window.md §5（基準 58.28、熊 34.11、牛 94.50）"
+      },
+      "multiple_grid": [
+        {
+          "multiple": 80,
+          "value": 4662.4,
+          "gap_pct": -24.43
+        },
+        {
+          "multiple": 100,
+          "value": 5828.0,
+          "gap_pct": -5.54
+        },
+        {
+          "multiple": 105.9,
+          "value": 6171.85,
+          "gap_pct": 0.03
+        },
+        {
+          "multiple": 120,
+          "value": 6993.6,
+          "gap_pct": 13.35
+        },
+        {
+          "multiple": 148.2,
+          "value": 8637.1,
+          "gap_pct": 39.99
+        }
+      ],
+      "multiple_required_for_40pct": 148.2,
+      "four_factors": {
+        "pointer": "主稿 ASIC 課後卡與 asic-common-window.md 已完整列四格；本檔不重複。"
+      },
+      "source_urls": [
+        {
+          "url": "asic-common-window.json",
+          "type": "本 corpus 正算模型"
+        },
+        {
+          "url": "https://udn.com/news/story/7252/9701583",
+          "type": "外部轉述（統一投顧 8,600 元；proof-extension/claude-sources/udn-3443-20260908.html 已存）"
+        },
+        {
+          "url": "https://www.twse.com.tw/exchangeReport/MI_INDEX?response=json&date=20260916&type=ALLBUT0999",
+          "type": "官方（TWSE 2026-09-16 收盤 6,170）"
+        }
+      ],
+      "failure_condition": "10/05 九月營收、10/29 Q3 財報若毛利額或營業利益低於 Q2，58.28 的基準要下修；倍數缺口不因這些事件自動補上。"
+    },
+    {
+      "direction": "先進製程／先進封裝（CoWoS、2nm）",
+      "ticker": "2330",
+      "company": "台積電",
+      "market": "twse",
+      "price_date": "2026-09-16(Wed)",
+      "close": 2380.0,
+      "issued_shares": 25932370100,
+      "earnings_window": "2026H2–2027H1",
+      "eps": 111.13,
+      "multiple": 25,
+      "target": 2778.28,
+      "upside": 16.73,
+      "status": "CONDITIONAL_MODEL_BELOW_40",
+      "status_reason": "公司 Q3 指引接上研究假設，先剔除 Q2 世界先進投資處分與評價利益，固定正常化業外，再延伸歸母留存比例：同窗 EPS 111.13 元。現價 2,380 元＝21.4 倍；25 倍 +16.73%；要 +40% 需 29.98 倍。這是本輪獲利與倍數假設下的空間，不是由股本大小判定漲幅。",
+      "normalization": {
+        "revision_date": "2026-09-19(Sat)",
+        "gain_pretax_m": 63000,
+        "gain_eps_rounded": 2.24,
+        "recurring_nonop_m": 32827.435,
+        "parent_retention_assumption": 0.8111696574001593,
+        "source_raw": "raw/2330-financials-frozen.json",
+        "limitation": "公司 EPS 貢獻已四捨五入；正常化業外與歸母留存比例外推仍是研究假設，不是未來指引。"
+      },
+      "official_actuals": {
+        "2026Q1_EPS": 22.08,
+        "2026Q2_EPS": 27.25,
+        "H1_EPS": 49.33,
+        "2026Q2_rev_m": 1270380.2,
+        "2026Q2_GM_pct": 67.72,
+        "2026Q2_OPM_pct": 60.34,
+        "Jul2026_rev_m": 467580.5,
+        "Aug2026_rev_m": 514805.3,
+        "TTM_EPS_to_2026Q2": 86.28,
+        "trailing_PE": 27.6
+      },
+      "bridge": {
+        "2026Q3": {
+          "eps": 26.82,
+          "rev_m": 1446400.0,
+          "basis": "公司指引中位 US$45.2B×指引匯率 32.0、營益率 57%。假設每季正常化業外 32827.435 百萬元、歸母留存比例 81.1170%，兩者均已剔除 Q2 一次性世界先進利益。"
+        },
+        "2026Q4": {
+          "eps": 28.11,
+          "basis": "假設：+5% QoQ（公司全年美元營收 >40% 成長的展望不拆季度）"
+        },
+        "2027Q1": {
+          "eps": 28.11,
+          "basis": "假設：持平 Q4"
+        },
+        "2027Q2": {
+          "eps": 28.11,
+          "basis": "假設：持平 Q4"
+        }
+      },
+      "multiple_grid": [
+        {
+          "multiple": 18,
+          "value": 2000.36,
+          "gap_pct": -15.95
+        },
+        {
+          "multiple": 20,
+          "value": 2222.63,
+          "gap_pct": -6.61
+        },
+        {
+          "multiple": 22,
+          "value": 2444.89,
+          "gap_pct": 2.73
+        },
+        {
+          "multiple": 25,
+          "value": 2778.28,
+          "gap_pct": 16.73
+        },
+        {
+          "multiple": 27.6,
+          "value": 3067.22,
+          "gap_pct": 28.87
+        },
+        {
+          "multiple": 30,
+          "value": 3333.94,
+          "gap_pct": 40.08
+        }
+      ],
+      "multiple_required_for_40pct": 29.98,
+      "four_factors": {
+        "需求": "AI 加速器需要先進製程與高密度封裝；台積電供應相關製造能力。公司 7/16 上修全年美元營收展望，是需求進入接單與交付的觀察依據。",
+        "台灣角色": "提供先進晶圓代工與 CoWoS 封裝。新製程與海外擴廠也有成本；公司指引提到 2nm 與海外廠對毛利率的稀釋。",
+        "供給或規格瓶頸": "CoWoS 產能、2nm 良率與擴產進度共同影響能交多少貨；掌握產能也要承擔良率、折舊與交期風險。",
+        "Q4可回查事件": "10/10 9 月營收、10 月中 Q3 法說（是否落在 US$44.6–45.8B、GM 65–67%）與 Q4 指引。"
+      },
+      "source_urls": [
+        {
+          "url": "https://investor.tsmc.com/english/quarterly-results/2026/q2",
+          "type": "公司原件：Q3 指引、簡報及逐字稿；逐字稿 p3 一次性利益 NT$63bn／EPS 2.24"
+        },
+        {
+          "url": "https://www.chinatimes.com/realtimenews/20260716003037-260410",
+          "type": "外部轉述（2026-07-16 法說：Q3 US$44.6–45.8B、GM 65–67%、OPM 56–58%、2nm 稀釋 3–4pp）"
+        },
+        {
+          "url": "https://finance.ettoday.net/news/3202256",
+          "type": "外部轉述（2026-07-16：全年美元營收 >40%、capex US$60–64B）"
+        },
+        {
+          "url": "https://investor.tsmc.com/english/monthly-revenue/2026",
+          "type": "公司官網（月營收）"
+        },
+        {
+          "url": "https://www.twse.com.tw/exchangeReport/MI_INDEX?response=json&date=20260916&type=ALLBUT0999",
+          "type": "官方（TWSE 2026-09-16 收盤 2,380）"
+        }
+      ],
+      "failure_condition": "本檔空間本來就 <40%；若 Q3 GM 低於 65% 或台幣升值讓 NT$ 營收低於指引換算，25 倍下空間再縮。"
+    },
+    {
+      "direction": "ABF 載板（AI GPU／HPC）",
+      "ticker": "3037",
+      "company": "欣興",
+      "market": "twse",
+      "price_date": "2026-09-16(Wed)",
+      "close": 961.0,
+      "issued_shares": 1591322600,
+      "earnings_window": "2026H2–2027H1",
+      "eps": 22.01,
+      "multiple": 25,
+      "target": 550.26,
+      "upside": -42.74,
+      "status": "CONDITIONAL_MODEL_BELOW_40",
+      "status_reason": "Q2 EPS 8.45 元裡業外 89.2 億（利息倍增、權益法與金融資產評價轉盈、深圳聯能處分利益），營業利益只有 66.5 億；本業 Q2 EPS 約 3.58 元。用 8 月營收 177 億年增 56% 與 ABF 漲價 15–20% 做條件橋，同窗本業 EPS 22.0 元，現價 961 元＝43.7 倍；+40% 需 61 倍。把 8.45 直接年化會把一次性處分當成四季都有。",
+      "official_actuals": {
+        "2026Q1_EPS": 3.28,
+        "2026Q2_EPS": 8.45,
+        "H1_EPS": 11.73,
+        "2026Q2_rev_m": 42889.8,
+        "2026Q2_GM_pct": 24.08,
+        "2026Q2_OI_m": 6651.2,
+        "2026Q2_nonop_m": 8924.6,
+        "2026Q2_pretax_m": 15575.8,
+        "Jul2026_rev_m": 16253.6,
+        "Aug2026_rev_m": 17745.5,
+        "Aug_YoY_pct": 56.26,
+        "TTM_EPS_to_2026Q2": 15.49,
+        "trailing_PE": 62.0
+      },
+      "bridge": {
+        "2026Q3": {
+          "eps": 5.05,
+          "rev_m": 51744.6,
+          "gm": 0.26,
+          "gp_m": 13453.6,
+          "opex_m": 4100,
+          "oi_m": 9353.6,
+          "nonop_m": 300,
+          "pretax_m": 9653.6,
+          "tax": 0.14338910360944543,
+          "ni_m": 8039.4,
+          "shares": 1591322600,
+          "basis": "官方 7+8 月 340 億；假設 9 月＝8 月；GM 26%（Q2 24.08% ＋ ABF 漲價）；業外正常化 3 億；少數股權 2.3 億"
+        },
+        "2026Q4": {
+          "eps": 5.65,
+          "rev_m": 54331.8,
+          "gm": 0.27,
+          "gp_m": 14669.6,
+          "opex_m": 4200,
+          "oi_m": 10469.6,
+          "nonop_m": 300,
+          "pretax_m": 10769.6,
+          "tax": 0.14338910360944543,
+          "ni_m": 8995.4,
+          "shares": 1591322600,
+          "basis": "假設：+5% QoQ、GM 27%"
+        },
+        "2027Q1": {
+          "eps": 5.65,
+          "rev_m": 54331.8,
+          "gm": 0.27,
+          "gp_m": 14669.6,
+          "opex_m": 4200,
+          "oi_m": 10469.6,
+          "nonop_m": 300,
+          "pretax_m": 10769.6,
+          "tax": 0.14338910360944543,
+          "ni_m": 8995.4,
+          "shares": 1591322600,
+          "basis": "假設：持平 Q4"
+        },
+        "2027Q2": {
+          "eps": 5.65,
+          "rev_m": 54331.8,
+          "gm": 0.27,
+          "gp_m": 14669.6,
+          "opex_m": 4200,
+          "oi_m": 10469.6,
+          "nonop_m": 300,
+          "pretax_m": 10769.6,
+          "tax": 0.14338910360944543,
+          "ni_m": 8995.4,
+          "shares": 1591322600,
+          "basis": "假設：持平 Q4"
+        }
+      },
+      "multiple_grid": [
+        {
+          "multiple": 15,
+          "value": 330.15,
+          "gap_pct": -65.64
+        },
+        {
+          "multiple": 20,
+          "value": 440.21,
+          "gap_pct": -54.19
+        },
+        {
+          "multiple": 25,
+          "value": 550.26,
+          "gap_pct": -42.74
+        },
+        {
+          "multiple": 30,
+          "value": 660.31,
+          "gap_pct": -31.29
+        },
+        {
+          "multiple": 40,
+          "value": 880.41,
+          "gap_pct": -8.39
+        }
+      ],
+      "multiple_required_for_40pct": 61.1,
+      "four_factors": {
+        "需求": "AI GPU／HPC 用 ABF 載板；公司：ABF 佔營收 52%、AI 相關上半年約 60%、下半年目標 70%、Blackwell 供應鏈市占約三成（2026-07-29 法說）。",
+        "台灣角色": "全球 ABF 龍頭；2026 capex 三度上修至 537 億元、80% 以上投 ABF；T-glass 缺貨延續到 2028（公司說法）。",
+        "供給或規格瓶頸": "T-glass 與高階 ABF 產能；ABF 2026 漲幅估 15–20%（公司）；新廠折舊在 2027–2028 才進來。",
+        "Q4可回查事件": "10 月 9 月營收是否站穩 170 億以上、11 月中 Q3 財報 GM 是否 ≥ 26%、業外是否回到個位數億。"
+      },
+      "source_urls": [
+        {
+          "url": "https://news.cnyes.com/news/id/6548888",
+          "type": "外部轉述（2026-07-29：Q2 純益 131.15 億、業外 89.24 億含利息、權益法、金融資產評價、深圳聯能處分）"
+        },
+        {
+          "url": "https://cmnews.com.tw/article/cmoney-ad0e49b7-8b4f-11f1-896e-0247e0b10160",
+          "type": "外部轉述（2026-07-29 法說：ABF 52%、AI 60%→70%、capex 537 億、T-glass 缺到 2028、ABF 漲 15–20%）"
+        },
+        {
+          "url": "https://news.cnyes.com/news/id/6600408",
+          "type": "外部轉述（8 月營收 177.46 億、年增 56.26%）"
+        },
+        {
+          "url": "https://www.twse.com.tw/exchangeReport/MI_INDEX?response=json&date=20260916&type=ALLBUT0999",
+          "type": "官方（TWSE 2026-09-16 收盤 961）"
+        }
+      ],
+      "failure_condition": "本檔已 <40%；若 Q3 GM 未達 26% 或 9 月營收回落 160 億以下，條件橋再降；若市場繼續把 8.45 當常態，那是倍數不是盈利。"
+    },
+    {
+      "direction": "重電／電網（變壓器、AIDC 電力）",
+      "ticker": "1519",
+      "company": "華城",
+      "market": "twse",
+      "price_date": "2026-09-16(Wed)",
+      "close": 706.0,
+      "issued_shares": 347468929,
+      "share_basis": {
+        "effective_date": "2026-09-04(Fri)",
+        "original_shares": 315880844,
+        "stock_dividend_shares": 31588085,
+        "source": "https://www.moneydj.com/KMDJ/news/newsviewer.aspx?a=a36754f2-929a-45a8-9b33-2b692384a6b2",
+        "source_type": "2026-08-31(Mon) 公司公開資訊觀測站公告轉載；新股9/4上市，早於9/16估值日",
+        "correction": "R79修正舊分母315880800；營運假設與30倍研究倍數不變"
+      },
+      "earnings_window": "2026H2–2027H1",
+      "eps": 14.27,
+      "multiple": 30,
+      "target": 427.98,
+      "upside": -39.38,
+      "status": "CONDITIONAL_MODEL_BELOW_40",
+      "status_reason": "訂單能見度到 2028、交期 2.5–3 年是真的，但認列是工程進度：H1 EPS 6.52 元、8 月營收年增只有 12.5%。用 Q2 淨利率 18.7% 與 +12.5% 成長做同窗橋得 EPS 14.3 元；現價 706 元＝49.5 倍；30 倍 -39.4%；+40% 需 69 倍。FactSet 目標 1,035 元對 2026 EPS 21.16 隱含 49 倍，本檔不採用。",
+      "official_actuals": {
+        "2026Q1_EPS": 3.29,
+        "2026Q2_EPS": 3.23,
+        "H1_EPS": 6.52,
+        "2026Q2_rev_m": 5455.7,
+        "2026Q2_GM_pct": 43.5,
+        "2026Q2_net_margin_pct": 18.72,
+        "Jul2026_rev_m": 2049.9,
+        "Aug2026_rev_m": 1916.4,
+        "Aug_YoY_pct": 12.5,
+        "TTM_EPS_to_2026Q2": 15.28,
+        "trailing_PE": 46.2
+      },
+      "bridge": {
+        "2026Q3": {
+          "eps": 3.17,
+          "rev_m": 5882.7,
+          "basis": "官方 7+8 月 39.7 億；假設 9 月＝8 月；淨利率沿用 Q2 18.7%"
+        },
+        "2026Q4": {
+          "eps": 4.91,
+          "rev_m": 9108.7,
+          "basis": "假設：Q4 2025 81.0 億 × 1.125（8 月年增）"
+        },
+        "2027H1": {
+          "eps": 6.19,
+          "rev_m": 11488.7,
+          "basis": "假設：2026H1 × 1.125"
+        }
+      },
+      "multiple_grid": [
+        {
+          "multiple": 20,
+          "value": 285.32,
+          "gap_pct": -59.59
+        },
+        {
+          "multiple": 25,
+          "value": 356.65,
+          "gap_pct": -49.48
+        },
+        {
+          "multiple": 30,
+          "value": 427.98,
+          "gap_pct": -39.38
+        },
+        {
+          "multiple": 40,
+          "value": 570.65,
+          "gap_pct": -19.17
+        },
+        {
+          "multiple": 49,
+          "value": 699.04,
+          "gap_pct": -0.99
+        }
+      ],
+      "multiple_required_for_40pct": 69.3,
+      "four_factors": {
+        "需求": "北美電網汰換與 AIDC 變壓器；公司：已承接 2028 年訂單、交期由 2 年拉長到 2.5–3 年；市場估 AIDC 2026 佔比 >10%。",
+        "台灣角色": "台灣重電三雄之一，美國 UL 認證變壓器出口；瓶頸是產能與工程認列節奏。",
+        "供給或規格瓶頸": "大型變壓器全球缺、交期長是護城河也是認列上限：訂單多不等於本季營收多（8 月年增 12.5%）。",
+        "Q4可回查事件": "10 月 9 月營收、11 月中 Q3 財報淨利率是否守 18%、公司是否公布新 backlog 金額。"
+      },
+      "source_urls": [
+        {
+          "url": "https://cmnews.com.tw/article/newsyoudeservetoknow-fb59db47-41c6-11f1-ae62-6b3c76ac6ecb",
+          "type": "外部轉述（市場估 2026 營收 330.6 億 +35%、EPS 20.9；AIDC 訂單 >150 億）"
+        },
+        {
+          "url": "https://today.line.me/tw/v3/article/Gg5KVMY",
+          "type": "外部整理（FactSet：2026 EPS 21.16、目標價 1,035）"
+        },
+        {
+          "url": "https://blog.fugle.tw/post/earnings-call-1519-2025-12-12",
+          "type": "外部轉述（2025-12-12 法說：交期 2.5–3 年、承接 2028 訂單）"
+        },
+        {
+          "url": "https://www.twse.com.tw/exchangeReport/MI_INDEX?response=json&date=20260916&type=ALLBUT0999",
+          "type": "官方（TWSE 2026-09-16 收盤 706）"
+        },
+        {
+          "url": "https://www.moneydj.com/KMDJ/news/newsviewer.aspx?a=a36754f2-929a-45a8-9b33-2b692384a6b2",
+          "type": "公司公告轉載（2026-08-31：增資後347,468,929股，2026-09-04新股上市；R79據此修正估值分母）"
+        }
+      ],
+      "failure_condition": "本檔 <40%；若 Q3 淨利率跌破 16% 或 9 月營收年減，條件橋再降。Q4收入認列與淨利率提高時須重算獲利，不能把多年訂單直接當成本季收入。"
+    },
+    {
+      "direction": "低軌衛星／高速互連（併巨頻）",
+      "ticker": "3491",
+      "company": "昇達科",
+      "market": "tpex",
+      "price_date": "2026-09-16(Wed)",
+      "close": 1440.0,
+      "issued_shares": 68805125,
+      "earnings_window": "2026H2–2027H1",
+      "eps": 16.09,
+      "multiple": 35,
+      "target": 563.32,
+      "upside": -60.88,
+      "status": "CONDITIONAL_MODEL_BELOW_40",
+      "status_reason": "Q2 EPS 4.47 含客戶備料補償金（GM 55.6%）與業外 114 百萬，用 Q1 淨利率 24.8% 較誠實。按公司「Q3 > Q2、Q4 創高、2027 明顯優於 2026」做橋得同窗 EPS 16.1 元；現價 1,440 元＝89 倍；35 倍 -60.9%；+40% 需 125 倍。巨頻 51% 以現金 17 億併購，不稀釋股數但要扣少數股權（本檔未扣，偏樂觀）。",
+      "official_actuals": {
+        "2026Q1_EPS": 3.68,
+        "2026Q2_EPS": 4.47,
+        "H1_EPS": 8.15,
+        "2026Q2_rev_m": 902.0,
+        "2026Q2_GM_pct": 55.6,
+        "2026Q2_nonop_m": 114.3,
+        "2026Q1_net_margin_pct": 24.81,
+        "Jul2026_rev_m": 230.1,
+        "Aug2026_rev_m": 321.2,
+        "Aug_YoY_pct": 93.19,
+        "TTM_EPS_to_2026Q2": 12.71,
+        "trailing_PE": 113.3
+      },
+      "bridge": {
+        "2026Q3": {
+          "eps": 3.81,
+          "rev_m": 1057.1,
+          "basis": "公司：Q3 優於 Q2（外部轉述季增約 17.2%）；淨利率用 Q1 24.8%"
+        },
+        "2026Q4": {
+          "eps": 3.97,
+          "rev_m": 1100.0,
+          "basis": "公司：Q4 全年高峰、超過 10.2 億；11.0 億是我的數字"
+        },
+        "2027H1": {
+          "eps": 8.32,
+          "rev_m": 2306.6,
+          "basis": "假設：2026H1 × 1.20（公司只說 2027 明顯優於 2026）"
+        }
+      },
+      "multiple_grid": [
+        {
+          "multiple": 25,
+          "value": 402.37,
+          "gap_pct": -72.06
+        },
+        {
+          "multiple": 35,
+          "value": 563.32,
+          "gap_pct": -60.88
+        },
+        {
+          "multiple": 50,
+          "value": 804.75,
+          "gap_pct": -44.11
+        },
+        {
+          "multiple": 90,
+          "value": 1448.54,
+          "gap_pct": 0.59
+        },
+        {
+          "multiple": 125,
+          "value": 2011.87,
+          "gap_pct": 39.71
+        }
+      ],
+      "multiple_required_for_40pct": 125.3,
+      "four_factors": {
+        "需求": "低軌衛星地面站／使用者終端的微波元件；客戶改版 7 月結束、8 月出貨恢復、兩筆新訂單（2026-08-06 公司轉述）；併巨頻切入 AI 資料中心 RF／高速訊號。",
+        "台灣角色": "微波被動元件與濾波器的台灣龍頭；2026 capex >10 億。",
+        "供給或規格瓶頸": "瓶頸在單一大客戶改版節奏（Q2 營收季減 11.6% 就是例子），不在產能；8 月年增 93% 含併表。",
+        "Q4可回查事件": "10 月 9 月營收（Q3 是否 ≥ 10.6 億）、11 月中 Q3 財報 GM 是否回到 45–50%（沒有補償金）、巨頻併表後少數股權金額。"
+      },
+      "source_urls": [
+        {
+          "url": "https://news.cnyes.com/news/id/6562930",
+          "type": "外部轉述（2026-08-06：Q2 9.02 億、GM 55.6%、EPS 4.47；Q3 > Q2、Q4 > 10.2 億；2027 明顯優於 2026；併巨頻 51% 17 億）"
+        },
+        {
+          "url": "https://n.yam.com/Article/20260907229170",
+          "type": "外部評論（2026-09-07：股價破 1,500、本益比 120 倍的質疑）"
+        },
+        {
+          "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date=2026%2F09%2F16&id=&response=json",
+          "type": "官方（TPEx 2026-09-16 收盤 1,440、發行股數 68,805,125）"
+        },
+        {
+          "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockFinancialStatements&data_id=3491",
+          "type": "MOPS 季報轉載（FinMind）"
+        }
+      ],
+      "failure_condition": "本檔 <40%；客戶再改版或巨頻併表後毛利被拉低，條件橋再降。"
+    },
+    {
+      "direction": "BBU 備援電源／電池模組",
+      "ticker": "3211",
+      "company": "順達",
+      "market": "tpex",
+      "price_date": "2026-09-16(Wed)",
+      "close": 370.0,
+      "issued_shares": 154394021,
+      "earnings_window": "2026H2–2027H1",
+      "eps": 7.35,
+      "multiple": 24,
+      "target": 176.35,
+      "upside": -52.34,
+      "status": "CONDITIONAL_MODEL_BELOW_40",
+      "status_reason": "H1 EPS 3.40 元（公司法說 2026-07-29 原件），Q2 營益率降到 6.5%；8 月營收 16.8 億年增 17%。用 6.5–7% 淨利率做橋得同窗 EPS 7.35 元；現價 370 元＝50 倍；用 AES 的 24 倍 -52.3%；+40% 需 70 倍。2025H1 EPS 4.96 含土地開發業外 6.49 億，本檔不重演。",
+      "official_actuals": {
+        "2026Q1_EPS": 2.05,
+        "2026Q2_EPS": 1.35,
+        "H1_EPS": 3.4,
+        "H1_rev_m": 6836,
+        "H1_GM_pct": 16.9,
+        "H1_OPM_pct": 9.5,
+        "2026Q2_OPM_pct": 6.5,
+        "Jul2026_rev_m": 1228.7,
+        "Aug2026_rev_m": 1676.8,
+        "Aug_YoY_pct": 17.34,
+        "TTM_EPS_to_2026Q2": 7.48,
+        "trailing_PE": 49.5
+      },
+      "bridge": {
+        "2026Q3": {
+          "eps": 1.85,
+          "rev_m": 4405.5,
+          "basis": "官方 7+8 月 29.1 億；假設 9 月 15.0 億；淨利率 6.5%"
+        },
+        "2026Q4": {
+          "eps": 1.93,
+          "rev_m": 4581.6,
+          "basis": "假設：Q4 2025 39.8 億 × 1.15；公司說 Q4 新增 CSP 與 8kW／12kW 機種"
+        },
+        "2027H1": {
+          "eps": 3.56,
+          "rev_m": 7861.4,
+          "basis": "假設：2026H1 × 1.15、淨利率 7%"
+        }
+      },
+      "multiple_grid": [
+        {
+          "multiple": 12,
+          "value": 88.17,
+          "gap_pct": -76.17
+        },
+        {
+          "multiple": 15,
+          "value": 110.22,
+          "gap_pct": -70.21
+        },
+        {
+          "multiple": 20,
+          "value": 146.96,
+          "gap_pct": -60.28
+        },
+        {
+          "multiple": 24,
+          "value": 176.35,
+          "gap_pct": -52.34
+        },
+        {
+          "multiple": 30,
+          "value": 220.43,
+          "gap_pct": -40.42
+        }
+      ],
+      "multiple_required_for_40pct": 70.5,
+      "four_factors": {
+        "需求": "資料中心機櫃級 BBU（備援電池）與 NB 電池模組；公司 Q2 法說列 Q4 新增 CSP、8kW／12kW 機種（challengers-research.md 已引）。",
+        "台灣角色": "NB 電池模組二哥轉 BBU；生產在蘇州、桃園 A7、泰國。",
+        "供給或規格瓶頸": "瓶頸是毛利：H1 GM 16.9%、Q2 OPM 6.5%；BBU 佔比要拉高才會改變利潤結構，公司未給占比數字。",
+        "Q4可回查事件": "10 月 9 月營收、11 月中 Q3 財報 OPM 是否回到 9% 以上、新 CSP 是否進營收。"
+      },
+      "source_urls": [
+        {
+          "url": "3211-20260729.pdf",
+          "type": "公司原件（2026-07-29 Q2 法說簡報，本 corpus 已存：H1 營收 68.36 億、GM 16.9%、OPM 9.5%、EPS 3.40）"
+        },
+        {
+          "url": "https://gfe-desktop.cnyes.com/news/id/6597559",
+          "type": "外部轉述（2026-09-04：BBU 出貨與 Q4 新增 CSP；challengers-research.md 已引）"
+        },
+        {
+          "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date=2026%2F09%2F16&id=&response=json",
+          "type": "官方（TPEx 2026-09-16 收盤 370、發行股數 154,394,021）"
+        },
+        {
+          "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockMonthRevenue&data_id=3211",
+          "type": "MOPS 月營收轉載（FinMind）"
+        }
+      ],
+      "failure_condition": "本檔 <40%；Q3 OPM 若再降或 Q4 CSP 延後，條件橋再降。"
+    }
+  ],
+  "codex_challenges": [
+    {
+      "id": "C1",
+      "file": "original-candidate-bridge-20260918.md / .json",
+      "claim": "技嘉 9/16「收盤」344.50、勤誠「收盤」884 —— 兩個數字都是 TWSE 原始列的**開盤價**（index 5），收盤價（index 8）是 350.00 與 883.00。同一份 original-candidates-price-20260916.json 的 raw 列就能對出來。",
+      "evidence": {
+        "2376_open": 344.5,
+        "2376_close": 350.0,
+        "8210_open": 884.0,
+        "8210_close": 883.0
+      },
+      "consequence": {
+        "技嘉_487_gap_pct_corrected": 39.14,
+        "技嘉_490_gap_pct_corrected": 40.0,
+        "技嘉_487_gap_pct_as_written": 41.36,
+        "技嘉_490_gap_pct_as_written": 42.24,
+        "勤誠_1.5x_gap_pct_corrected": 41.13,
+        "勤誠_2.0x_gap_pct_corrected": 64.62
+      },
+      "impact": "技嘉的「+41.36%／+42.24% 外部情境」改為 +39.14%／+40.00%：487 元線索掉到四成以下，只剩 490 元剛好壓線。結論方向不變（仍是條件席），但主稿「技嘉外部線索 +41.98–42.86%」那句與 bridge 的 41.36/42.24 兩套數字本來就對不上，現在兩套都要換。"
+    },
+    {
+      "id": "C2",
+      "file": "latest-comparison.json 智邦 2345",
+      "claim": "25 倍「研究折讓」的來源是 5 月 25→35 倍的媒體交叉歸因；同一份 FactSet 2026-09-11 把 2026 EPS 中位數由 89.16 下修到 87.47。我們的 2026 pro forma 84.59 比共識低是好事，但同窗 102.59 元是把 2027H1 算成比 2026H2 高多少？bridge 沒有把 2027H1 的季增假設單獨列成一格可被 10/29 之後證偽的數字。",
+      "ask": "請把智邦 2027Q1／Q2 兩季的營收與毛利率假設攤成兩列（像本檔每檔的 bridge 那樣），否則 39.39% 這個「差 0.61 個百分點」的判斷，讀者無法知道它對哪個假設最敏感。"
+    },
+    {
+      "id": "C3",
+      "file": "主稿 20 方向表「ASIC」列",
+      "claim": "該列只列創意為評分代表、世芯標「Q2 官方簡報本輪查不到」。世芯 2026-08-26 公司新聞稿與 2026-08-20 法說摘要都可取得（見本檔 3661 source_urls），且 7、8 月官方月營收已是 Q2 全季的 2.1 倍。ASIC 方向的「現價估值待補」可以用世芯補上，且它是本輪唯一在合理折讓倍數（25 倍）下跨 40% 的新名字。",
+      "ask": "請 Codex 對決 25 倍：若你認為量產型 ASIC 只值 ≤ 20 倍，那 40% 消失（20 倍 +14%）；若你接受 FactSet 隱含 43 倍的一半，它就跨線。這是倍數裁決不是資料缺口。"
+    },
+    {
+      "id": "C4",
+      "file": "主稿光通訊卡「本輪只取得價格與族群歸類；基本面未對帳」（上詮、波若威）",
+      "claim": "官方季報一直都在 MOPS：上詮 H1 EPS −1.20、波若威 H1 本業營益 45 百萬元／業外 301 百萬元。「待補」在這兩檔不是研究進度問題，而是**算完會被排除**：一檔沒有正 EPS，一檔的 EPS 是金融資產評價。主稿把「待補≠輸」講得很對，但這兩檔補完就是「不合格」，課堂上可以直接用它們示範 UNQUALIFIED 這個狀態。"
+    }
+  ],
+  "normalization_revision": "2026-09-19(Sat)",
+  "input_hashes": {
+    "raw/2330-financials-frozen.json": "30a5bb14f90a35d1ad026da7a93b99fea4bf36f958472957e07d0aa2fc0485cb",
+    "raw/twse-20260916.json": "dd50d0643280c00a256a7f105782ad8f2a420afc659f4c9ad5caa242bb3389ff",
+    "raw/tpex-20260916.json": "0021b274aea4addcee4dcb5128a5546732c0f93cdcc3d49e652aaea780ac2b58"
+  }
+}

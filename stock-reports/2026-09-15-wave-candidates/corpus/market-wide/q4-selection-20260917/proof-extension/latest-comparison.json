@@ -1,0 +1,251 @@
+{
+  "research_date": "2026-09-20(Sun)",
+  "price_date": "2026-09-16(Wed)",
+  "comparable_models": [
+    {
+      "code": "3231",
+      "name": "緯創",
+      "price": 183,
+      "forward_eps": 17.94062071108976,
+      "pe": 15,
+      "value": 269.1093106663464,
+      "gap_pct": 47.05426812368656,
+      "multiple_basis": "美銀同窗15倍；營運假設部分同借美銀，不能算兩套完全獨立驗證",
+      "earnings_window": "2026H2–2027H1"
+    },
+    {
+      "code": "2344",
+      "name": "華邦電",
+      "price": 169,
+      "forward_eps": 29.427812334894355,
+      "pe": 8,
+      "value": 235.42249867915484,
+      "gap_pct": 39.30325365630465,
+      "multiple_basis": "8倍研究定價；現行 base 採新國內CB低緣全轉（150元）39.30%，未稀釋歷史值另列",
+      "earnings_window": "2026H2–2027H1",
+      "model_forward_eps": 30.175977055273027,
+      "model_value": 241.4078164421842,
+      "model_gap_pct": 42.844861800109,
+      "pre_new_cb": {
+        "forward_eps": 30.175977055273027,
+        "value": 241.4078164421842,
+        "gap_pct": 42.844861800109,
+        "shares_bn": 4.72
+      },
+      "current_base": {
+        "conversion_price": 150,
+        "extra_shares_bn": 0.12,
+        "shares_bn": 4.84,
+        "forward_eps": 29.427812334894355,
+        "value": 235.42249867915484,
+        "gap_pct": 39.30325365630465
+      }
+    },
+    {
+      "code": "3017",
+      "name": "奇鋐",
+      "price": 3175,
+      "forward_eps": 135.71640842342066,
+      "pe": 30,
+      "value": 4071.4922527026197,
+      "gap_pct": 28.23597646307463,
+      "multiple_basis": "大和報導30倍但未載EPS窗口；4465是12個月目標",
+      "earnings_window": "2026H2–2027H1"
+    },
+    {
+      "code": "6213",
+      "name": "聯茂",
+      "price": 550,
+      "forward_eps": 27.566918902287536,
+      "pe": 25,
+      "value": 689.1729725571884,
+      "gap_pct": 25.304176828579706,
+      "multiple_basis": "25倍研究定價；新查匿名投顧採FY2027×20倍",
+      "earnings_window": "2026H2–2027H1"
+    },
+    {
+      "code": "6442",
+      "name": "光聖",
+      "price": 1575,
+      "forward_eps": 52.685533081002056,
+      "pe": 35,
+      "value": 1843.9936578350719,
+      "gap_pct": 17.078962402226793,
+      "multiple_basis": "35倍研究定價；9月公司訪談支持訂單與料源，未補出當期倍數",
+      "earnings_window": "2026H2–2027H1"
+    },
+    {
+      "code": "6274",
+      "name": "台燿",
+      "price": 1415,
+      "forward_eps": 54.892759653868815,
+      "pe": 25,
+      "value": 1372.3189913467204,
+      "gap_pct": -3.0163256998784194,
+      "multiple_basis": "25倍研究定價；外部FY2027×30不能混成同窗",
+      "earnings_window": "2026H2–2027H1"
+    },
+    {
+      "code": "2404",
+      "name": "漢唐",
+      "price": 1035,
+      "forward_eps": 62.30909451474612,
+      "pe": 18.49,
+      "value": 1152.0951575776558,
+      "gap_pct": 11.313541794942594,
+      "multiple_basis": "2026-09-16(Wed)官方同日PE；七家同業集合與中位數18.49倍為研究選擇",
+      "multiple_quality": "research",
+      "earnings_window": "2026H2–2027H1"
+    },
+    {
+      "code": "6446",
+      "name": "藥華藥",
+      "price": 1205,
+      "forward_eps": 28.59592811379899,
+      "pe": 40,
+      "value": 1143.8371245519597,
+      "gap_pct": -5.075757298592554,
+      "multiple_basis": "40倍研究定價；錨定2027FY，非2026H2–2027H1同窗券商估值；2027H1年增30%為研究假設",
+      "earnings_window": "2026H2–2027H1"
+    },
+    {
+      "code": "2345",
+      "name": "智邦",
+      "price": 1840,
+      "forward_eps": 102.59080609809223,
+      "pe": 25,
+      "value": 2564.770152452306,
+      "gap_pct": 39.38968219849488,
+      "multiple_basis": "25倍研究折讓，參考5月25→35倍報導；不是9月具名同窗估值",
+      "earnings_window": "2026H2–2027H1"
+    },
+    {
+      "code": "6781",
+      "name": "AES-KY",
+      "price": 1005,
+      "forward_eps": 56.797779735119775,
+      "pe": 24,
+      "value": 1363.1467136428746,
+      "gap_pct": 35.63648891968902,
+      "multiple_basis": "24倍研究假設；TTM歷史僅参考，尚缺當期forward錨",
+      "earnings_window": "2026H2–2027H1"
+    },
+    {
+      "code": "1560",
+      "name": "中砂",
+      "price": 741,
+      "forward_eps": 17.933660989440003,
+      "pe": 30,
+      "value": 538.0098296832001,
+      "gap_pct": -27.39408506299593,
+      "multiple_basis": "30倍研究定價；媒體880用2028獲利，非本窗口",
+      "earnings_window": "2026H2–2027H1"
+    },
+    {
+      "code": "2327",
+      "name": "國巨",
+      "price": 536,
+      "forward_eps": 18.480267295653555,
+      "model_forward_eps": 18.480267295653555,
+      "pe": 26,
+      "value": 480.48694968699243,
+      "gap_pct": -10.356912371829774,
+      "multiple_basis": "9/15凱美TTM 28.25倍取約8%研究折讓為26倍；國巨自身TTM 36.16倍只作交叉參考",
+      "earnings_window": "2026H2–2027H1"
+    },
+    {
+      "code": "3029",
+      "name": "零壹",
+      "price": 119.5,
+      "forward_eps": 7.352766487278464,
+      "model_forward_eps": 7.352766487278464,
+      "pe": 16.9,
+      "value": 124.26175363500604,
+      "gap_pct": 3.984731075318848,
+      "multiple_basis": "9/15零壹自身TTM 16.90倍套同窗EPS；獲利窗口不同，屬研究假設",
+      "earnings_window": "2026H2–2027H1"
+    }
+  ],
+  "winbond_new_cb": {
+    "principal_cap_bn": 18,
+    "tenor_years": 5,
+    "coupon_pct": 0,
+    "conversion_price_published": false,
+    "rows": [
+      {
+        "assumed_conversion_price": 150,
+        "extra_shares_bn": 0.12,
+        "proforma_shares_bn": 4.84,
+        "eps": 29.427812334894355,
+        "value_at_8x": 235.42249867915484,
+        "gap_pct": 39.30325365630465
+      },
+      {
+        "assumed_conversion_price": 169,
+        "extra_shares_bn": 0.10650887573964497,
+        "proforma_shares_bn": 4.826508875739645,
+        "eps": 29.51006936231143,
+        "value_at_8x": 236.08055489849144,
+        "gap_pct": 39.69263603461033
+      },
+      {
+        "assumed_conversion_price": 190,
+        "extra_shares_bn": 0.09473684210526316,
+        "proforma_shares_bn": 4.814736842105263,
+        "eps": 29.582221494500274,
+        "value_at_8x": 236.6577719560022,
+        "gap_pct": 40.03418458935042
+      },
+      {
+        "assumed_conversion_price": 220,
+        "extra_shares_bn": 0.08181818181818182,
+        "proforma_shares_bn": 4.801818181818182,
+        "eps": 29.66180857080226,
+        "value_at_8x": 237.2944685664181,
+        "gap_pct": 40.41092814580951
+      }
+    ],
+    "status": "董事會授權上限；發行日、價格、轉換條件未定",
+    "treatment": "純股數敏感度；假設全額完成且全部轉股，不預測實際轉換。未加併購收益，未扣假造票息。零息不等於零有效利息；募得現金用途及收益未估，非IFRS稀釋EPS。"
+  },
+  "external_target_comparisons": [
+    {
+      "code": "3231",
+      "institution": "BofA",
+      "date": "2026-09-10(Thu)",
+      "target": 265,
+      "gap_pct": 44.80874316939891,
+      "horizon": "原報導未載到價期限"
+    },
+    {
+      "code": "3017",
+      "institution": "Daiwa",
+      "date": "2026-09-10(Thu)",
+      "target": 4465,
+      "gap_pct": 40.629921259842526,
+      "horizon": "12個月，不改稱Q4保證"
+    },
+    {
+      "code": "3443",
+      "institution": "統一投顧媒體轉述",
+      "date": "2026-09-08(Tue)",
+      "target": 8600,
+      "gap_pct": 39.3841166936791,
+      "horizon": "未載；FY2027 EPS另列"
+    }
+  ],
+  "input_hashes": {
+    "proof-extension/price-verification.json": "12e921356b7903c510e8a507451174779a7aa2fe2e57a1cd17dae73f2f27007c",
+    "wistron-forward-model.json": "5256b241f55094c6a441b8b5220d9178834d75559d10269d06534e3b7e22aa17",
+    "winbond-common-window.json": "b4d6d8fc8fbeba4fefe32c58232785a7b121fb39c2938e804f9406484f77b07b",
+    "cooling-common-window.json": "e2ea9958d939428cc412412929954f3ade1dc3d452a575a7429ca231a9e445a8",
+    "iteq-common-window.json": "5bded72278d31c86f3c36c832a79952ae3557466a789d2d99a6c84f0cae31dfe",
+    "optical-common-window.json": "1680a4247d590cd278fc35ab25322f5d8dd1bc7eab70484370e58aed85a0a8d6",
+    "tuc-forward-model.json": "14ff6947eb7b728b982a34836d09f3f213ffd50182a375ac540bc4ec69ce384b",
+    "proof-extension/pec-common-window.json": "bc73acc0823f6f33bfd39d7a79bf4cf1484955a691a17bb2c63434b38245cd40",
+    "proof-extension/challengers-models.json": "9729672947a854e5bae01d264e3e227371b5f237ced21439a80d3c4d5088e128",
+    "proof-extension/r82-yageo-zerone-contract.json": "96d4fd4ce82d6fd4bdc6150d9f76846144cb5f66e3857a3e9a510f8415595d10",
+    "proof-extension/r80-hantang-contract.json": "04b2b0ff0c1b9d25261ef18d7bae6a1479d3440970c36bd6ae7fb4743524fe7e",
+    "proof-extension/r80-hantang-model.json": "ebd41060a8b3dfab93fc6704779842fb0296b66bc74a14a294a8e651d61379aa"
+  }
+}

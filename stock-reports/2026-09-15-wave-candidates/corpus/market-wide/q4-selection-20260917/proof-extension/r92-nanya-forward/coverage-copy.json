@@ -1,0 +1,55 @@
+{
+  "status": "FACTUAL_RESEARCH_COVERAGE_NOT_VALUATION_ADOPTION",
+  "paragraphs": [
+    "看南亞獲利，先看電子材料與塑化本業，再看南亞科、台塑石化兩家主要轉投資。南電已併入本業，不能再加一次投資收益。八月電子材料營收占59.8%，較七月增加8.8億元，被化工減少8.5億元大致抵銷；全公司營收月增僅0.1%，年增則有46.7%。總額之外，還要看生意結構往哪裡走。",
+    "南亞列入待驗候選：2026-09-09(Wed)新聞引述永豐投顧把目標價上調至350元，較2026-09-18(Fri)收盤238元有47.06%價差；9月2日報導的摩根大通目標也為350元。接著要核對支撐350元的獲利、倍數與達價期限，才判斷能否列入第四季正式名單。"
+  ],
+  "sources": [
+    {
+      "path": "1303-202608-revenue.pdf",
+      "sha256": "3874bc2261de2351cdf0d5e9fa438144cb35cd4179b7707f126b04e3587f257c"
+    },
+    {
+      "path": "../r89-nanya/2026h1.pdf",
+      "sha256": "e6841a45e67c30712ae0d811db3943131f1768ecf3f08d07eb3c3a6d79641cf2"
+    },
+    {
+      "path": "valuation-reference/comparison.json",
+      "sha256": "beaa1117274dda07292730bde5a05acc2c360b317b4be42bd02de943e8692408"
+    },
+    {
+      "path": "valuation-reference/twse-20260918.json",
+      "sha256": "47f5b976b90b42fae2e170fb9f70b0478a85393ed07b5edab8035b846bfeacf7"
+    },
+    {
+      "path": "valuation-reference/yahoo-020650069.html",
+      "sha256": "1b16f8d067fe416ee284c12a9ee3caa13a8842098f623d0d38ad7c2c280df0e0"
+    },
+    {
+      "path": "valuation-reference/ltn-20260909.html",
+      "sha256": "ad13f39c906059836d7df271d13fe1551ee190ddc965d310145ecd1778621554"
+    },
+    {
+      "path": "valuation-reference/udn-jpm-20260902.html",
+      "sha256": "bde478085196c616f2fa48e4c874b2a47fb8db2e1a1fd41427f1db3d8e7671d5"
+    }
+  ],
+  "links": [
+    {
+      "label": "公司八月營收",
+      "url": "https://www.npc.com.tw/npcfile/public/revenue/20260909160448540.pdf"
+    },
+    {
+      "label": "永豐350元最新報導",
+      "url": "https://ec.ltn.com.tw/article/breakingnews/5567797"
+    },
+    {
+      "label": "9月18日官方價格",
+      "url": "https://www.twse.com.tw/exchangeReport/BWIBBU_d?response=html&date=20260918&selectType=ALL"
+    },
+    {
+      "label": "摩根大通350元報導",
+      "url": "https://money.udn.com/money/amp/story/5607/9730560"
+    }
+  ]
+}

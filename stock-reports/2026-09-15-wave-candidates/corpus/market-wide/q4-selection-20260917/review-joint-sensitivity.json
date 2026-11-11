@@ -1,0 +1,19 @@
+{
+  "research_date": "2026-09-17(Thu)",
+  "wistron_joint": {
+    "assumptions": "base revenue; GM5.2%; opex1.9%; nonop-0.45%; tax24%; parent53.4%; PE15",
+    "post_gdr_price": 237.90374381366823,
+    "post_gdr_gap_pct": 30.358215788311348,
+    "plus_potential_shares_price": 221.87413180730957,
+    "plus_potential_gap_pct": 21.57486674373128
+  },
+  "winbond_asp_down12": {
+    "assumptions": "base bit volumes; CMS and Flash ASP down12%; other business unchanged; PE8; tax20%; no probabilities",
+    "revenue_bn": 366.0442289074177,
+    "hold60pct_gross_margin_and_fixed_opex_price": 208.52027525104734,
+    "hold60pct_gross_margin_and_fixed_opex_gap_pct": 30.733714890938767,
+    "hold_absolute_cogs_and_opex_price": 183.85668975404263,
+    "hold_absolute_cogs_and_opex_gap_pct": 15.2706518834123,
+    "interpretation": "Same bit output does not prove all costs fixed; unchanged60%GM implicitly allows COGS to fall with ASP. Show both sensitivities; neither is a forecast."
+  }
+}

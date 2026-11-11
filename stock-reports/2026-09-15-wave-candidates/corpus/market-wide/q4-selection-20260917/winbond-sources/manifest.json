@@ -1,0 +1,38 @@
+{
+  "q2-presentation.txt": {
+    "bytes": 14265,
+    "sha256": "2b2d4121c2c152de44fa61bcf5df5d8574f2fe9e104dcfe4c183b705378fb628"
+  },
+  "trendforce-nor-20260914.html": {
+    "bytes": 149462,
+    "sha256": "06031378352fa11d04eb53dc74d5403714259bcc310014bd6730adc546946289"
+  },
+  "finmind-per-20210101-20260915.json": {
+    "bytes": 116096,
+    "sha256": "ebbfd0222cd32b073ae6634552a3646c7f838d92f1e634b45c032b8f8e877a6a"
+  },
+  "twse-aug-revenue-row.json": {
+    "bytes": 657,
+    "sha256": "0f92dd1a24562694009a5fbc4fd1dca093ec0329b9f87afd70e7f5bab920129e"
+  },
+  "frozen-stock-20260915.json": {
+    "bytes": 4196,
+    "sha256": "d14d5ba47afc3f81d6dd5cb36d5c4ad89a1ce1106912075c1d670a9a5737dfe2"
+  },
+  "q2-presentation.pdf": {
+    "bytes": 1543894,
+    "sha256": "80ced7faf0310ef72f183ee3a87afcce1394450ae0b73b964e8c9cf22857893c"
+  },
+  "aug-revenue.html": {
+    "bytes": 52095,
+    "sha256": "aa098f61b556abd907658dca50b41e166d0ae36e523f7939b1aad849d4be574b"
+  },
+  "finmind-q1-income-rows.json": {
+    "bytes": 2752,
+    "sha256": "9cc9b7cac67cf1f29fa5701cc94bab52fa77c459bd420b11c55e02725be96140"
+  },
+  "twse-h1-income-row.json": {
+    "bytes": 1595,
+    "sha256": "0fd11b9cb293e377936a39ef07c49da59f7d171f17c0e956bb03bb7eef3faabd"
+  }
+}

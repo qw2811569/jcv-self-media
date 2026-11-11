@@ -1,0 +1,189 @@
+{
+  "status": "SAME_DATE_PEER_PB_SENSITIVITY_NOT_TARGET",
+  "price_date": "2026-09-18(Fri)",
+  "balance_period": "2026Q2",
+  "subject": {
+    "code": "2883",
+    "name": "凱基金",
+    "close": 39.3,
+    "reference_bps": 25.28
+  },
+  "rows": [
+    {
+      "code": "2882",
+      "name": "國泰金",
+      "peer_close": 110.5,
+      "peer_reference_bps": 69.37,
+      "official_rounded_pb": 1.59,
+      "derived_pb": 1.592907596943924,
+      "conditional_price": 40.26870405074239,
+      "upside_pct": 2.4648958034157653,
+      "formula": "subject_reference_bps * peer_close / peer_reference_bps"
+    },
+    {
+      "code": "2887",
+      "name": "台新新光金",
+      "peer_close": 44.4,
+      "peer_reference_bps": 27.16,
+      "official_rounded_pb": 1.63,
+      "derived_pb": 1.6347569955817378,
+      "conditional_price": 41.326656848306335,
+      "upside_pct": 5.156887654723493,
+      "formula": "subject_reference_bps * peer_close / peer_reference_bps"
+    },
+    {
+      "code": "2881",
+      "name": "富邦金",
+      "peer_close": 150.5,
+      "peer_reference_bps": 81.22,
+      "official_rounded_pb": 1.85,
+      "derived_pb": 1.8529918739226792,
+      "conditional_price": 46.84363457276533,
+      "upside_pct": 19.194998912888877,
+      "formula": "subject_reference_bps * peer_close / peer_reference_bps"
+    }
+  ],
+  "other_holding_comparisons": [
+    {
+      "code": "2880",
+      "name": "華南金",
+      "reference_bps": 17.37,
+      "close": 47.65,
+      "derived_pb": 2.7432354634427174,
+      "conditional_price": 69.3489925158319,
+      "upside_pct": 76.4605407527529,
+      "selected_insurance_comparator": false
+    },
+    {
+      "code": "2881",
+      "name": "富邦金",
+      "reference_bps": 81.22,
+      "close": 150.5,
+      "derived_pb": 1.8529918739226792,
+      "conditional_price": 46.84363457276533,
+      "upside_pct": 19.194998912888877,
+      "selected_insurance_comparator": true
+    },
+    {
+      "code": "2882",
+      "name": "國泰金",
+      "reference_bps": 69.37,
+      "close": 110.5,
+      "derived_pb": 1.592907596943924,
+      "conditional_price": 40.26870405074239,
+      "upside_pct": 2.4648958034157653,
+      "selected_insurance_comparator": true
+    },
+    {
+      "code": "2884",
+      "name": "玉山金",
+      "reference_bps": 17.4,
+      "close": 46.4,
+      "derived_pb": 2.6666666666666665,
+      "conditional_price": 67.41333333333333,
+      "upside_pct": 71.53519932145886,
+      "selected_insurance_comparator": false
+    },
+    {
+      "code": "2885",
+      "name": "元大金",
+      "reference_bps": 28.73,
+      "close": 70.0,
+      "derived_pb": 2.4364775495997217,
+      "conditional_price": 61.59415245388096,
+      "upside_pct": 56.72812329231797,
+      "selected_insurance_comparator": false
+    },
+    {
+      "code": "2886",
+      "name": "兆豐金",
+      "reference_bps": 27.13,
+      "close": 51.1,
+      "derived_pb": 1.883523774419462,
+      "conditional_price": 47.615481017323994,
+      "upside_pct": 21.15898477690584,
+      "selected_insurance_comparator": false
+    },
+    {
+      "code": "2887",
+      "name": "台新新光金",
+      "reference_bps": 27.16,
+      "close": 44.4,
+      "derived_pb": 1.6347569955817378,
+      "conditional_price": 41.326656848306335,
+      "upside_pct": 5.156887654723493,
+      "selected_insurance_comparator": true
+    },
+    {
+      "code": "2889",
+      "name": "國票金",
+      "reference_bps": 13.11,
+      "close": 17.15,
+      "derived_pb": 1.3081617086193744,
+      "conditional_price": 33.07032799389779,
+      "upside_pct": -15.851582712728275,
+      "selected_insurance_comparator": false
+    },
+    {
+      "code": "2890",
+      "name": "永豐金",
+      "reference_bps": 18.29,
+      "close": 45.25,
+      "derived_pb": 2.474029524330235,
+      "conditional_price": 62.54346637506834,
+      "upside_pct": 59.143680343685354,
+      "selected_insurance_comparator": false
+    },
+    {
+      "code": "2891",
+      "name": "中信金",
+      "reference_bps": 34.99,
+      "close": 69.5,
+      "derived_pb": 1.9862817947985139,
+      "conditional_price": 50.21320377250643,
+      "upside_pct": 27.76896634225555,
+      "selected_insurance_comparator": false
+    },
+    {
+      "code": "2892",
+      "name": "第一金",
+      "reference_bps": 20.97,
+      "close": 39.8,
+      "derived_pb": 1.8979494515975204,
+      "conditional_price": 47.98016213638531,
+      "upside_pct": 22.086926555687818,
+      "selected_insurance_comparator": false
+    },
+    {
+      "code": "5880",
+      "name": "合庫金",
+      "reference_bps": 18.51,
+      "close": 27.3,
+      "derived_pb": 1.4748784440842788,
+      "conditional_price": 37.284927066450564,
+      "upside_pct": -5.1274120446550455,
+      "selected_insurance_comparator": false
+    }
+  ],
+  "pb_required_for_40pct": 2.1764240506329116,
+  "required_price_for_40pct": 55.02,
+  "sources": [
+    {
+      "path": "raw-new/twse-financial-holding-balance.json",
+      "sha256": "3e01dd59892d6ddc6be61b86d0f7a5541112366f7b3677a76f2d6093b398a06a"
+    },
+    {
+      "path": "q4-selection-20260917/proof-extension/r103-financial-pb/twse-20260918-live.json",
+      "sha256": "47f5b976b90b42fae2e170fb9f70b0478a85393ed07b5edab8035b846bfeacf7"
+    }
+  ],
+  "limitations": [
+    "Peer ratios are observed prices, not justified target multiples",
+    "Reference BPS is not ordinary-share BPS; do not substitute 26.71",
+    "Different insurance and banking business mixes require ROE, capital and OCI comparison",
+    "Holding-company universe is from the archived TWSE balance file, not all financial industry stocks",
+    "Corporate actions and reference-BPS adjustment reconciliation not established; no dividend adjustment inferred from yield",
+    "No Q4 arrival probability inferred",
+    "Does not update frozen teaching or market ranks"
+  ]
+}

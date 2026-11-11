@@ -1,0 +1,106 @@
+[
+  {
+    "file": "monthly-index.html",
+    "url": "https://www.iteqcorp.com/investor-relations/monthly-revenues/",
+    "sha256": "06d842c1b2ce0479f8e402ab4a25965efdc4976a52fc6bb3d0b24c36cd9a9230",
+    "bytes": 246082,
+    "file_saved_at": "2026-09-17T09:17:13.238651+08:00",
+    "research_date": "2026-09-17(Thu)"
+  },
+  {
+    "file": "q2-financial.pdf",
+    "url": "https://www.iteqcorp.com/wp-content/uploads/2026/08/2026Q2%E8%B2%A1%E5%8B%99%E5%A0%B1%E5%91%8A.pdf",
+    "sha256": "87d5ce375a4d5d847559c842f5088ca6e95f1477023521f491709a1d271a133f",
+    "bytes": 1312869,
+    "file_saved_at": "2026-09-17T09:18:28.568881+08:00",
+    "research_date": "2026-09-17(Thu)"
+  },
+  {
+    "file": "q2-presentation.pdf",
+    "url": "https://www.iteqcorp.com/wp-content/uploads/2026/08/2026-Aug_ITEQ_IR-Presentation-%E4%B8%AD%E6%96%87.pdf",
+    "sha256": "4172d16091d0d3e312c5d4bc782b86549a3818d871d20ffdac8033a10c0655dc",
+    "bytes": 2798531,
+    "file_saved_at": "2026-09-17T09:18:30.822201+08:00",
+    "research_date": "2026-09-17(Thu)"
+  },
+  {
+    "file": "udn-20260810.html",
+    "url": "https://money.udn.com/money/story/5607/9681787",
+    "sha256": "ee90719bf89facc0a48b3801cda519dd3ef4b472f2801a5a0aad23990f12eef4",
+    "bytes": 271046,
+    "file_saved_at": "2026-09-17T09:18:31.452469+08:00",
+    "research_date": "2026-09-17(Thu)"
+  },
+  {
+    "file": "company-basics-row.json",
+    "origin": "local extraction / transform; trace to source_origin below",
+    "sha256": "cd8ccfdb64c31428254b7c3906347c4d976150058e64c681497ef67b5850b154",
+    "bytes": 1426,
+    "file_saved_at": "2026-09-17T09:17:13.319549+08:00",
+    "research_date": "2026-09-17(Thu)",
+    "source_origin": "../q4-selection-20260917/optical-sources/basics.json TWSE row6213 output1150916"
+  },
+  {
+    "file": "financial-reports-index.html",
+    "origin": "local extraction / transform; trace to source_origin below",
+    "sha256": "0b00ca0c8dedcd5636e499980a2d2b7b5a52125e1bf1bc24120cbb17ae388015",
+    "bytes": 159941,
+    "file_saved_at": "2026-09-17T09:17:54.184149+08:00",
+    "research_date": "2026-09-17(Thu)",
+    "url": "https://www.iteqcorp.com/investor-relations/financial-reports/"
+  },
+  {
+    "file": "frozen-stock-row.json",
+    "origin": "local extraction / transform; trace to source_origin below",
+    "sha256": "aad11773a22307233149d1601f6b23370149379d643527ccfa30441b78f3ff7e",
+    "bytes": 4227,
+    "file_saved_at": "2026-09-17T09:24:39.162425+08:00",
+    "research_date": "2026-09-17(Thu)",
+    "source_origin": "../derived/stocks.json row6213; price2026-09-15(Tue)"
+  },
+  {
+    "file": "h1-income-row.json",
+    "origin": "local extraction / transform; trace to source_origin below",
+    "sha256": "00850d9df348d4ca8cc8680aea77b6af72fcf37e3a0ca4e07b323ccf286b3172",
+    "bytes": 1484,
+    "file_saved_at": "2026-09-17T09:24:39.174321+08:00",
+    "research_date": "2026-09-17(Thu)",
+    "source_origin": "../raw-new/twse-income.json row6213; TWSE public H1 income"
+  },
+  {
+    "file": "income-all-q1.json.json",
+    "origin": "local extraction / transform; trace to source_origin below",
+    "sha256": "9004f658a49054e860187b55db6b3891a05a31e8e95b35406ab2663d5e767a77",
+    "bytes": 2313,
+    "file_saved_at": "2026-09-17T09:17:13.304384+08:00",
+    "research_date": "2026-09-17(Thu)",
+    "source_origin": "../raw/income-all-q1.json.gz FinMind Q1 row6213; crosscheck official H1 minusQ2"
+  },
+  {
+    "file": "q2-financial.pdf.txt",
+    "origin": "local extraction / transform; trace to source_origin below",
+    "sha256": "7d93af37ebb1c34905685b6d4516d12d20d4fdd7ac4078f10e96fa8235017870",
+    "bytes": 86875,
+    "file_saved_at": "2026-09-17T09:18:29.094882+08:00",
+    "research_date": "2026-09-17(Thu)",
+    "source_origin": "q2-financial.pdf extracted with pypdf"
+  },
+  {
+    "file": "q2-presentation.pdf.txt",
+    "origin": "local extraction / transform; trace to source_origin below",
+    "sha256": "a1704b1af51bd01de996acfd5ec0954bb0bfc6c0f3a34dfad8ad39bc6041b0cb",
+    "bytes": 11643,
+    "file_saved_at": "2026-09-17T09:18:31.153080+08:00",
+    "research_date": "2026-09-17(Thu)",
+    "source_origin": "q2-presentation.pdf extracted with pypdf"
+  },
+  {
+    "file": "revenue-listed.json.json",
+    "origin": "local extraction / transform; trace to source_origin below",
+    "sha256": "fa76c5daa104e50918fe9d630c209cd817c69d160c25f1de63dbc4601749291a",
+    "bytes": 677,
+    "file_saved_at": "2026-09-17T09:17:13.251934+08:00",
+    "research_date": "2026-09-17(Thu)",
+    "source_origin": "../raw/revenue-listed.json.gz TWSE row6213 output1150915"
+  }
+]

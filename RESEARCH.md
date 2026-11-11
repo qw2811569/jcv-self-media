@@ -80,11 +80,13 @@ P3、P4 各自在自己的 repo 製作節目或教材。交接時提供以下資
 
 日期依當次資料與預定使用日填寫，不設一個套用所有研究的有效天數。到期、事件觸發，或未寫重驗日期的舊研究，一律標「待重驗／歷史參考」；保留原稿與舊證據，補查後更新 ledger、data-lock 及受影響產物，重跑相應驗證再解除。時效標記不能取代或改寫 PLAYBOOK 的 `phase_exit_status`；舊案曾經 `PASS` 也不表示今天可直接引用。
 
-## 尚未收進 main 的備份
+## 波段研究的收錄與備份
 
-2026-09-15（星期二）的波段研究位於遠端分支 `backup/self-media-stock-reports-20261111`，路徑為 `stock-reports/2026-09-15-wave-candidates/`，目前尚未進 `main`。它是保全備份，不能當成已採用或已驗證的正式研究；怎麼收進正本留待另案決定，本次不合併它。
+2026-09-15（星期二）的波段研究收錄入口為 [`corpus/INDEX.md`](stock-reports/2026-09-15-wave-candidates/corpus/INDEX.md)。本次將研究文件、帳本、程式與報告收進研究正本；PR 尚未合併前仍是候選，合併後也不代表歷史投資結論已重驗。資料日期、缺口與重新採用條件見該案 INDEX。
 
-只讀確認分支與目錄即可，不需要切換或搬檔：
+大型原始資料與輸出的固定恢復來源仍為 `backup/self-media-stock-reports-20261111`，完整 commit 為 `0a2b256beb67b519a8c05fd369912b2da8ebef20`。25 個 HTML 保留遮罩版；未遮罩原檔留在退役資料夾，不得改回原值。逐檔取捨、原檔位置、容量與只寫入 `.tmp` 的恢復方式見[收錄說明](stock-reports/2026-09-15-wave-candidates/corpus/admission/README.md)。備份分支保留，不直接合併整支備份。
+
+只讀確認備份與收錄目錄：
 
 ```bash
 git fetch --filter=blob:none origin
@@ -92,4 +94,4 @@ git ls-tree -d origin/backup/self-media-stock-reports-20261111 stock-reports/202
 git ls-tree -d origin/main stock-reports/2026-09-15-wave-candidates
 ```
 
-前一個查詢應列出備份目錄，後一個目前沒有結果。之後若狀態改變，應隨正式收件案更新本節。
+前一個查詢應列出完整備份目錄；後一個在本收錄 PR 合併 main 後才會列出正式目錄。收錄驗證紀錄不等於全部模型重算、即時資料刷新或 P3／P4 交付驗收。

@@ -1,0 +1,14 @@
+[
+  {
+    "id": "cb4",
+    "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=c2ff971c-4b46-4bfc-a03d-f47ec6db4496",
+    "path": "root-sources/winbond-cb4-20260916.html",
+    "sha256": "504e6c8a9b10467f60e498ab433ed58af6c296f6faa37872e10c07f721eb5d49"
+  },
+  {
+    "id": "cb5",
+    "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=144f3a1a-8052-4eda-a02e-a96acf639e63",
+    "path": "root-sources/winbond-cb5-20260916.html",
+    "sha256": "ca4081cfa7ef77ce15a7db5ed8c911f133ef9ebd9cd4674851a97ed374574191"
+  }
+]

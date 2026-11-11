@@ -1,0 +1,16 @@
+{
+  "status": "APPROVED_FOR_OBSERVER_VALUATION_DISPOSITION",
+  "scope": "3491 observer valuation only; frozen teaching excluded",
+  "files": {
+    "proposal.json": "a2f7cc4fb2fde5c315ff742db9d12792698044fa0042919a0ca6c622261bcefc",
+    "3491-change-ledger.json": "975f7b84bb7c7f3e6e8de2b1e2f00c0e105b09824eb04240083773907d19fc02",
+    "apply-current-valuations.mjs": "eb419ce3b2902f47bb2b2f40807f5570eb411c6a9d1e3c411a4cfa4b8960764a",
+    "review.md": "e9a788dec4d2b8bb6a55d519dcfaefde2436ea65ec4a949f0c29b51de5510d4f",
+    "final-review.md": "41443677b8185eb6403dbdc75d627fa8ed0ecc84fd6a0c1f1758f989776767cb",
+    "root-response.md": "3145b9942d363329a7c1b88e187bd6bf14693e2e8e7e57b9eb80337ee4ebe7f0",
+    "fairness-audit.md": "3c191998e4180a2aafd12940610c9f6281fbe80d0e346127428268bf4ca1ecd5",
+    "conditional-crosscheck.json": "b2a19dcf38a3245cb83a5733495241d8c5dbb6ea6a0085984bbbd20ad0233c2a",
+    "check-conditional-sensitivity.py": "41c5a3f2c723027fd17c5d2718a127a7e7ce39fff0198af85ba0094be689ac70",
+    "../r95-primary-outlook/3491-profit-sensitivity.json": "617658be3d5ae164ab700c6e455d924cf9afd5c0e768597ac1051cc454afedc1"
+  }
+}

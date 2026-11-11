@@ -1,0 +1,70 @@
+{
+  "scope": "observer research progress only; no score or valuation adoption",
+  "updates": [
+    {
+      "direction": "ABF載板",
+      "label": "條件試算・南電另有三組情境",
+      "paragraphs": [],
+      "href": "#nandian-quarter-bridge",
+      "link_label": "看南電三組成長情境",
+      "append": true,
+      "replace_retained": {
+        "before": "南電、景碩另查。",
+        "after": "南電另有三組四季成長情境，只供研究展示，不進評分；景碩仍待補。"
+      }
+    },
+    {
+      "direction": "塑化",
+      "label": "南亞：敏感度已算・估值待補",
+      "append": true,
+      "paragraphs": [
+        "已另完成四種內部盈利敏感度；合理倍數與正式採用仍待核對，外部350元目標和這套試算分開看。"
+      ]
+    },
+    {
+      "direction": "低軌衛星",
+      "label": "重缺：同期間估值待重建",
+      "paragraphs": [
+        "昇達科的新營收情境已補入研究，但併購獲利、少數股權與2027上半年仍未接完整。舊試算保留作歷史，已撤出現行可比估值。"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "path": "../r97-nandian-quarter-bridge/model.json",
+      "sha256": "cc52ca03206e5ffff297ca7331f58f4dfa6d07a1dda3a58c9cf11586bba4abe5"
+    },
+    {
+      "path": "../r97-nandian-quarter-bridge/final-signoff.md",
+      "sha256": "c73f8a86cd0e732a070136e0b9bf86c77b735e3fd73e3326c005c74f8a9cd88c"
+    },
+    {
+      "path": "../r92-nanya-forward/STATUS.md",
+      "sha256": "d343e1aee77e67950e3f60b86d270b0c81965fb3bce78f8d180c73a3e60204d2"
+    },
+    {
+      "path": "../r92-nanya-forward/scenario-review-round2.md",
+      "sha256": "e1112a5051008b4a9fc97e1894d329ceec6b1b0628fcf11f52a117cd54c7e770"
+    },
+    {
+      "path": "../r96-valuation-adoption/adoption.json",
+      "sha256": "608db92a8b2d834fe7faee1d1c10df9adc0d428f4c0e4e98fd1b64fdc4f31d40"
+    },
+    {
+      "path": "../r96-valuation-adoption/3491-change-ledger.json",
+      "sha256": "975f7b84bb7c7f3e6e8de2b1e2f00c0e105b09824eb04240083773907d19fc02"
+    },
+    {
+      "path": "../r92-nanya-forward/scenario-results.json",
+      "sha256": "4006ba67ee9d2dd90fba09160b7aa580e732c254d8c9fcb56c9b05db33a63b8c"
+    },
+    {
+      "path": "../r97-nandian-quarter-bridge/coverage-approval.json",
+      "sha256": "0decdb5ce2e6791baf97ae4205c1272df3197c1fc490e495d392bc1389dfb9de"
+    },
+    {
+      "path": "../r96-valuation-adoption/proposal.json",
+      "sha256": "a2f7cc4fb2fde5c315ff742db9d12792698044fa0042919a0ca6c622261bcefc"
+    }
+  ]
+}

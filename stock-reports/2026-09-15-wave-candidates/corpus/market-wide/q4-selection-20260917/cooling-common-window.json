@@ -1,0 +1,713 @@
+{
+  "research_date": "2026-09-17(Thu)",
+  "price_date": "2026-09-15(Tue)",
+  "price_twd": 3115,
+  "earnings_window": "2026H2–2027H1",
+  "units": "NTD billion; shares billion; EPS/price NTD",
+  "actuals": {
+    "q1": {
+      "revenue": 49.037946,
+      "gross_profit": 14.597401,
+      "operating_profit": 12.01903,
+      "nonop": -0.03997,
+      "pbt": 11.97906,
+      "tax": 3.304089,
+      "pat": 8.674971,
+      "parent_pat": 7.915619,
+      "nci_pat": 0.759352,
+      "gross_margin": 0.2976756204266794,
+      "op_margin": 0.2450965217833553,
+      "effective_tax": 0.27582205949381666,
+      "parent_pat_share": 0.9124663356223325
+    },
+    "q2": {
+      "revenue": 49.12096400000001,
+      "gross_profit": 15.998698,
+      "operating_profit": 13.477619,
+      "nonop": 0.457411,
+      "pbt": 13.935030000000001,
+      "tax": 3.6571070000000003,
+      "pat": 10.277923000000001,
+      "parent_pat": 9.567347000000002,
+      "nci_pat": 0.7105759999999999,
+      "gross_margin": 0.32570000051301917,
+      "op_margin": 0.2743761095568075,
+      "effective_tax": 0.2624398368715388,
+      "parent_pat_share": 0.9308638525507538
+    },
+    "h1": {
+      "revenue": 98.15891,
+      "gross_profit": 30.596099,
+      "operating_profit": 25.496649,
+      "nonop": 0.417441,
+      "pbt": 25.91409,
+      "tax": 6.961196,
+      "pat": 18.952894,
+      "parent_pat": 17.482966,
+      "nci_pat": 1.469928,
+      "gross_margin": 0.31169966129411986,
+      "op_margin": 0.259748697290954,
+      "effective_tax": 0.2686259096885131,
+      "parent_pat_share": 0.9224430844176092
+    },
+    "july_revenue_bn": 18.590152,
+    "august_revenue_bn": 19.481068,
+    "ytd_revenue_bn": 136.23013
+  },
+  "shares": {
+    "registered_bn": 0.392670107,
+    "q2_diluted_weighted_bn": 0.39993,
+    "modeled_bn": 0.4,
+    "extra_dilution_stress_bn": 0.408,
+    "method": "Use 400 million as research proforma diluted denominator, informed by official Q2 399.930 million. Not formal future IAS33 EPS. No CB assumed."
+  },
+  "assumptions": {
+    "bear": {
+      "september_revenue_bn": 18,
+      "q4_qoq": 0.05,
+      "q1_2027_qoq": -0.1,
+      "q2_2027_qoq": 0.03,
+      "gross_margin": [
+        0.31,
+        0.3,
+        0.295,
+        0.3
+      ],
+      "opex_ratio": [
+        0.055,
+        0.055,
+        0.055,
+        0.055
+      ],
+      "nonop_ratio": -0.002,
+      "tax_rate": 0.28,
+      "parent_pat_share": 0.91,
+      "pe": 24,
+      "reason": "September below August: deliveries slip; limited Q4 recovery; Q1 seasonality; material/ramp cost pressure; multiple discount 20% from 30."
+    },
+    "base": {
+      "q3_vs_q2": 0.176,
+      "q4_qoq": 0.2,
+      "q1_2027_qoq": 0.03,
+      "q2_2027_qoq": 0.05,
+      "gross_margin": [
+        0.33,
+        0.34,
+        0.345,
+        0.35
+      ],
+      "opex_ratio": [
+        0.052,
+        0.051,
+        0.051,
+        0.05
+      ],
+      "nonop_ratio": 0.003,
+      "tax_rate": 0.27,
+      "parent_pat_share": 0.925,
+      "pe": 30,
+      "reason": "Q3/Q4 revenue growth from named Daiwa 2026-09-10 media summary; 2027Q1/Q2 +3/+5% are research assumptions before major new capacity starts Q3. Margin gradually improves with mix from actual Q2 32.57%; 30x uses named external current reference but a different independently modeled earnings window."
+    },
+    "bull": {
+      "september_revenue_bn": 21,
+      "q4_qoq": 0.25,
+      "q1_2027_qoq": 0.1,
+      "q2_2027_qoq": 0.1,
+      "gross_margin": [
+        0.34,
+        0.35,
+        0.36,
+        0.37
+      ],
+      "opex_ratio": [
+        0.05,
+        0.049,
+        0.048,
+        0.048
+      ],
+      "nonop_ratio": 0.005,
+      "tax_rate": 0.26,
+      "parent_pat_share": 0.93,
+      "pe": 33,
+      "reason": "Faster existing-line yield/utilization and liquid-cooling mix gains, no booking planned 2027Q3 new capacity early. Joint favorable stress, not a probability-weighted expectation. PE 10% premium to 30 only if execution warrants."
+    }
+  },
+  "results": {
+    "bear": {
+      "quarters": [
+        {
+          "period": "2026Q3",
+          "revenue_bn": 56.07122,
+          "cogs_bn": 38.6891418,
+          "gross_profit_bn": 17.3820782,
+          "opex_bn": 3.0839171,
+          "operating_profit_bn": 14.298161099999998,
+          "nonop_bn": -0.11214244,
+          "pbt_bn": 14.186018659999998,
+          "tax_bn": 3.9720852248,
+          "group_pat_bn": 10.213933435199998,
+          "parent_pat_bn": 9.294679426031998,
+          "nci_pat_bn": 0.9192540091680002,
+          "proforma_eps": 23.236698565079994
+        },
+        {
+          "period": "2026Q4",
+          "revenue_bn": 58.874781,
+          "cogs_bn": 41.2123467,
+          "gross_profit_bn": 17.662434299999997,
+          "opex_bn": 3.238112955,
+          "operating_profit_bn": 14.424321344999997,
+          "nonop_bn": -0.117749562,
+          "pbt_bn": 14.306571782999997,
+          "tax_bn": 4.005840099239999,
+          "group_pat_bn": 10.300731683759999,
+          "parent_pat_bn": 9.373665832221599,
+          "nci_pat_bn": 0.9270658515383996,
+          "proforma_eps": 23.434164580553997
+        },
+        {
+          "period": "2027Q1",
+          "revenue_bn": 52.9873029,
+          "cogs_bn": 37.356048544500005,
+          "gross_profit_bn": 15.6312543555,
+          "opex_bn": 2.9143016595,
+          "operating_profit_bn": 12.716952696,
+          "nonop_bn": -0.10597460580000001,
+          "pbt_bn": 12.6109780902,
+          "tax_bn": 3.5310738652560003,
+          "group_pat_bn": 9.079904224943999,
+          "parent_pat_bn": 8.262712844699038,
+          "nci_pat_bn": 0.8171913802449602,
+          "proforma_eps": 20.656782111747596
+        },
+        {
+          "period": "2027Q2",
+          "revenue_bn": 54.576921987000006,
+          "cogs_bn": 38.2038453909,
+          "gross_profit_bn": 16.373076596100002,
+          "opex_bn": 3.0017307092850003,
+          "operating_profit_bn": 13.371345886815002,
+          "nonop_bn": -0.10915384397400002,
+          "pbt_bn": 13.262192042841003,
+          "tax_bn": 3.713413771995481,
+          "group_pat_bn": 9.54877827084552,
+          "parent_pat_bn": 8.689388226469424,
+          "nci_pat_bn": 0.8593900443760969,
+          "proforma_eps": 21.723470566173557
+        }
+      ],
+      "september_implied_revenue_bn": 17.999999999999993,
+      "forward_revenue_bn": 222.510225887,
+      "forward_parent_pat_bn": 35.62044632942206,
+      "forward_eps": 89.05111582355514,
+      "pe": 24,
+      "conditional_price_twd": 2137.226779765323,
+      "price_gap_pct": -31.38918845055143,
+      "fy2026_revenue_bn": 213.10491100000002,
+      "fy2026_parent_pat_bn": 36.1513112582536,
+      "fy2026_proforma_eps": 90.378278145634,
+      "eps_on_registered_shares": 90.71341488549334,
+      "eps_extra_dilution": 87.30501551328936,
+      "same_eps_pe_sensitivity": [
+        {
+          "pe": 24,
+          "price": 2137.226779765323,
+          "gap_pct": -31.38918845055143
+        },
+        {
+          "pe": 27,
+          "price": 2404.3801272359888,
+          "gap_pct": -22.812837006870346
+        },
+        {
+          "pe": 30,
+          "price": 2671.533474706654,
+          "gap_pct": -14.236485563189271
+        },
+        {
+          "pe": 33,
+          "price": 2938.6868221773193,
+          "gap_pct": -5.660134119508209
+        }
+      ]
+    },
+    "base": {
+      "quarters": [
+        {
+          "period": "2026Q3",
+          "revenue_bn": 57.766253664000004,
+          "cogs_bn": 38.70338995488,
+          "gross_profit_bn": 19.062863709120002,
+          "opex_bn": 3.003845190528,
+          "operating_profit_bn": 16.059018518592,
+          "nonop_bn": 0.173298760992,
+          "pbt_bn": 16.232317279584002,
+          "tax_bn": 4.382725665487681,
+          "group_pat_bn": 11.849591614096322,
+          "parent_pat_bn": 10.960872243039098,
+          "nci_pat_bn": 0.8887193710572241,
+          "proforma_eps": 27.402180607597746
+        },
+        {
+          "period": "2026Q4",
+          "revenue_bn": 69.3195043968,
+          "cogs_bn": 45.750872901888,
+          "gross_profit_bn": 23.568631494912,
+          "opex_bn": 3.5352947242368,
+          "operating_profit_bn": 20.033336770675202,
+          "nonop_bn": 0.2079585131904,
+          "pbt_bn": 20.2412952838656,
+          "tax_bn": 5.465149726643713,
+          "group_pat_bn": 14.776145557221888,
+          "parent_pat_bn": 13.667934640430246,
+          "nci_pat_bn": 1.1082109167916414,
+          "proforma_eps": 34.169836601075616
+        },
+        {
+          "period": "2027Q1",
+          "revenue_bn": 71.399089528704,
+          "cogs_bn": 46.766403641301125,
+          "gross_profit_bn": 24.632685887402875,
+          "opex_bn": 3.6413535659639034,
+          "operating_profit_bn": 20.99133232143897,
+          "nonop_bn": 0.214197268586112,
+          "pbt_bn": 21.205529590025083,
+          "tax_bn": 5.7254929893067725,
+          "group_pat_bn": 15.48003660071831,
+          "parent_pat_bn": 14.319033855664438,
+          "nci_pat_bn": 1.1610027450538727,
+          "proforma_eps": 35.797584639161094
+        },
+        {
+          "period": "2027Q2",
+          "revenue_bn": 74.9690440051392,
+          "cogs_bn": 48.72987860334048,
+          "gross_profit_bn": 26.23916540179872,
+          "opex_bn": 3.74845220025696,
+          "operating_profit_bn": 22.49071320154176,
+          "nonop_bn": 0.2249071320154176,
+          "pbt_bn": 22.715620333557176,
+          "tax_bn": 6.133217490060438,
+          "group_pat_bn": 16.582402843496737,
+          "parent_pat_bn": 15.338722630234482,
+          "nci_pat_bn": 1.2436802132622553,
+          "proforma_eps": 38.3468065755862
+        }
+      ],
+      "september_implied_revenue_bn": 19.695033664,
+      "forward_revenue_bn": 273.4538915946432,
+      "forward_parent_pat_bn": 54.28656336936827,
+      "forward_eps": 135.71640842342066,
+      "pe": 30,
+      "conditional_price_twd": 4071.4922527026197,
+      "price_gap_pct": 30.70601132271653,
+      "fy2026_revenue_bn": 225.2446680608,
+      "fy2026_parent_pat_bn": 42.11177288346934,
+      "fy2026_proforma_eps": 105.27943220867336,
+      "eps_on_registered_shares": 138.2497990084289,
+      "eps_extra_dilution": 133.0553023759026,
+      "same_eps_pe_sensitivity": [
+        {
+          "pe": 24,
+          "price": 3257.193802162096,
+          "gap_pct": 4.564809058173225
+        },
+        {
+          "pe": 27,
+          "price": 3664.3430274323578,
+          "gap_pct": 17.63541019044488
+        },
+        {
+          "pe": 30,
+          "price": 4071.4922527026197,
+          "gap_pct": 30.70601132271653
+        },
+        {
+          "pe": 33,
+          "price": 4478.641477972882,
+          "gap_pct": 43.77661245498818
+        }
+      ]
+    },
+    "bull": {
+      "quarters": [
+        {
+          "period": "2026Q3",
+          "revenue_bn": 59.07122,
+          "cogs_bn": 38.9870052,
+          "gross_profit_bn": 20.0842148,
+          "opex_bn": 2.953561,
+          "operating_profit_bn": 17.1306538,
+          "nonop_bn": 0.2953561,
+          "pbt_bn": 17.4260099,
+          "tax_bn": 4.530762574000001,
+          "group_pat_bn": 12.895247326,
+          "parent_pat_bn": 11.99258001318,
+          "nci_pat_bn": 0.9026673128200002,
+          "proforma_eps": 29.981450032949997
+        },
+        {
+          "period": "2026Q4",
+          "revenue_bn": 73.83902499999999,
+          "cogs_bn": 47.99536625,
+          "gross_profit_bn": 25.843658749999996,
+          "opex_bn": 3.618112225,
+          "operating_profit_bn": 22.225546524999995,
+          "nonop_bn": 0.36919512499999996,
+          "pbt_bn": 22.594741649999996,
+          "tax_bn": 5.874632828999999,
+          "group_pat_bn": 16.720108820999997,
+          "parent_pat_bn": 15.549701203529997,
+          "nci_pat_bn": 1.1704076174699996,
+          "proforma_eps": 38.874253008824994
+        },
+        {
+          "period": "2027Q1",
+          "revenue_bn": 81.2229275,
+          "cogs_bn": 51.9826736,
+          "gross_profit_bn": 29.2402539,
+          "opex_bn": 3.89870052,
+          "operating_profit_bn": 25.34155338,
+          "nonop_bn": 0.4061146375,
+          "pbt_bn": 25.7476680175,
+          "tax_bn": 6.6943936845500005,
+          "group_pat_bn": 19.05327433295,
+          "parent_pat_bn": 17.7195451296435,
+          "nci_pat_bn": 1.3337292033065005,
+          "proforma_eps": 44.298862824108745
+        },
+        {
+          "period": "2027Q2",
+          "revenue_bn": 89.34522025000001,
+          "cogs_bn": 56.28748875750001,
+          "gross_profit_bn": 33.057731492500004,
+          "opex_bn": 4.288570572,
+          "operating_profit_bn": 28.769160920500003,
+          "nonop_bn": 0.44672610125000006,
+          "pbt_bn": 29.215887021750003,
+          "tax_bn": 7.596130625655001,
+          "group_pat_bn": 21.619756396095003,
+          "parent_pat_bn": 20.106373448368355,
+          "nci_pat_bn": 1.5133829477266474,
+          "proforma_eps": 50.26593362092088
+        }
+      ],
+      "september_implied_revenue_bn": 20.999999999999993,
+      "forward_revenue_bn": 303.47839275,
+      "forward_parent_pat_bn": 65.36819979472185,
+      "forward_eps": 163.4204994868046,
+      "pe": 33,
+      "conditional_price_twd": 5392.876483064552,
+      "price_gap_pct": 73.12605082069187,
+      "fy2026_revenue_bn": 231.06915499999997,
+      "fy2026_parent_pat_bn": 45.02524721671,
+      "fy2026_proforma_eps": 112.563118041775,
+      "eps_on_registered_shares": 166.47103670339195,
+      "eps_extra_dilution": 160.2161759674555,
+      "same_eps_pe_sensitivity": [
+        {
+          "pe": 24,
+          "price": 3922.0919876833104,
+          "gap_pct": 25.90985514232136
+        },
+        {
+          "pe": 27,
+          "price": 4412.353486143724,
+          "gap_pct": 41.64858703511152
+        },
+        {
+          "pe": 30,
+          "price": 4902.614984604138,
+          "gap_pct": 57.387318927901696
+        },
+        {
+          "pe": 33,
+          "price": 5392.876483064552,
+          "gap_pct": 73.12605082069187
+        }
+      ]
+    }
+  },
+  "joint_stress": {
+    "quarters": [
+      {
+        "period": "2026Q3",
+        "revenue_bn": 50.429939448672,
+        "cogs_bn": 37.03140350882919,
+        "opex_bn": 2.91372983481216,
+        "operating_profit_bn": 10.48480610503065,
+        "pbt_bn": 10.383946226133306,
+        "tax_bn": 2.907504943317326,
+        "group_pat_bn": 7.47644128281598,
+        "parent_pat_bn": 6.803561567362542,
+        "eps": 17.008903918406354
+      },
+      {
+        "period": "2026Q4",
+        "revenue_bn": 60.5159273384064,
+        "cogs_bn": 43.77443519252645,
+        "opex_bn": 3.429235882509696,
+        "operating_profit_bn": 13.312256263370257,
+        "pbt_bn": 13.191224408693444,
+        "tax_bn": 3.6935428344341648,
+        "group_pat_bn": 9.497681574259278,
+        "parent_pat_bn": 8.642890232575944,
+        "eps": 21.60722558143986
+      },
+      {
+        "period": "2027Q1",
+        "revenue_bn": 62.33140515855859,
+        "cogs_bn": 44.74609500399691,
+        "opex_bn": 3.5321129589849862,
+        "operating_profit_bn": 14.05319719557669,
+        "pbt_bn": 13.928534385259573,
+        "tax_bn": 3.8999896278726807,
+        "group_pat_bn": 10.028544757386893,
+        "parent_pat_bn": 9.125975729222073,
+        "eps": 22.81493932305518
+      },
+      {
+        "period": "2027Q2",
+        "revenue_bn": 65.44797541648653,
+        "cogs_bn": 46.624747847676176,
+        "opex_bn": 3.6359986342492507,
+        "operating_profit_bn": 15.187228934561102,
+        "pbt_bn": 15.056332983728128,
+        "tax_bn": 4.215773235443876,
+        "group_pat_bn": 10.840559748284251,
+        "parent_pat_bn": 9.864909370938669,
+        "eps": 24.662273427346673
+      }
+    ],
+    "forward_eps": 86.09334225024807,
+    "pe": 27,
+    "conditional_price_twd": 2324.520240756698,
+    "price_gap_pct": -25.376557279078714
+  },
+  "share_pe_sensitivity": [
+    {
+      "shares_bn": 0.392670107,
+      "pe": 24,
+      "price": 3317.995176202294,
+      "gap_pct": 6.516699075515042
+    },
+    {
+      "shares_bn": 0.392670107,
+      "pe": 27,
+      "price": 3732.7445732275805,
+      "gap_pct": 19.831286459954423
+    },
+    {
+      "shares_bn": 0.392670107,
+      "pe": 30,
+      "price": 4147.493970252867,
+      "gap_pct": 33.145873844393805
+    },
+    {
+      "shares_bn": 0.392670107,
+      "pe": 33,
+      "price": 4562.2433672781535,
+      "gap_pct": 46.46046122883318
+    },
+    {
+      "shares_bn": 0.4,
+      "pe": 24,
+      "price": 3257.193802162096,
+      "gap_pct": 4.564809058173225
+    },
+    {
+      "shares_bn": 0.4,
+      "pe": 27,
+      "price": 3664.3430274323578,
+      "gap_pct": 17.63541019044488
+    },
+    {
+      "shares_bn": 0.4,
+      "pe": 30,
+      "price": 4071.4922527026197,
+      "gap_pct": 30.70601132271653
+    },
+    {
+      "shares_bn": 0.4,
+      "pe": 33,
+      "price": 4478.641477972882,
+      "gap_pct": 43.77661245498818
+    },
+    {
+      "shares_bn": 0.408,
+      "pe": 24,
+      "price": 3193.3272570216627,
+      "gap_pct": 2.5145186844835576
+    },
+    {
+      "shares_bn": 0.408,
+      "pe": 27,
+      "price": 3592.4931641493704,
+      "gap_pct": 15.328833520043993
+    },
+    {
+      "shares_bn": 0.408,
+      "pe": 30,
+      "price": 3991.6590712770785,
+      "gap_pct": 28.143148355604453
+    },
+    {
+      "shares_bn": 0.408,
+      "pe": 33,
+      "price": 4390.824978404787,
+      "gap_pct": 40.95746319116489
+    }
+  ],
+  "sources": [
+    {
+      "id": "official_q2",
+      "url": "https://doc.twse.com.tw/server-java/t57sb01?step=9&kind=A&co_id=3017&filename=202602_3017_AI1.pdf",
+      "publication": "2026-08-12(Wed)",
+      "local": "cooling-sources/3017-2026Q2-financial.pdf",
+      "pages_pdf_1_based": [
+        6,
+        7,
+        29,
+        39,
+        40
+      ],
+      "scope": "Q1/H1 bridge, tax, parent/NCI, capital, diluted share count"
+    },
+    {
+      "id": "official_presentation",
+      "url": "https://mopsov.twse.com.tw/nas/STR/301720260812M001.pdf",
+      "publication": "2026-08-12(Wed)",
+      "local": "cooling-sources/3017-20260812-presentation.pdf",
+      "pages_pdf_1_based": [
+        3,
+        4,
+        13,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "scope": "Q2 actuals, server mix, cash flow"
+    },
+    {
+      "id": "monthly_official",
+      "url": "https://openapi.twse.com.tw/v1/opendata/t187ap05_L",
+      "period": "2026-08",
+      "local": "../raw/revenue-listed.json.gz",
+      "scope": "July/August/YTD revenue"
+    },
+    {
+      "id": "capital_official",
+      "url": "https://openapi.twse.com.tw/v1/opendata/t187ap03_L",
+      "snapshot": "2026-09-15(Tue)",
+      "local": "../raw/companies-listed.json.gz",
+      "scope": "392670107 registered issued shares"
+    },
+    {
+      "id": "daiwa_media",
+      "url": "https://finance.technews.tw/2026/09/10/avc-gb300-asic-cold-plate/",
+      "publication": "2026-09-10(Thu)",
+      "source_level": "named broker media summary, not broker original",
+      "facts": {
+        "q3_qoq": 0.176,
+        "q4_qoq": 0.2,
+        "revenue_2026_bn": 225.252,
+        "revenue_2027_bn": 317.002,
+        "core_diluted_eps_2026": 105.88,
+        "core_diluted_eps_2027": 160.39,
+        "target_pe": 30,
+        "target_price_12_month": 4465,
+        "capacity_timing": "Most additional equipment in 2027Q2; production in 2027Q3"
+      },
+      "scope": "external forecast calibration, not 3 month price guarantee"
+    },
+    {
+      "id": "guidance_interview",
+      "url": "https://gfemobile.cnyes.com/news/id/6573281",
+      "publication": "2026-08-12(Wed)",
+      "scope": "Company interview: GPU gradual Q3 end ramp, ASIC volume Q4; H2 better than H1"
+    },
+    {
+      "id": "latest_capacity_news",
+      "url": "https://tw.stock.yahoo.com/news/asic%E6%BB%B2%E9%80%8F%E7%8E%87%E5%8D%87-%E5%A5%87%E9%8B%90%E6%98%8E%E5%B9%B4%E6%B6%B2%E5%86%B7%E6%93%B4%E7%94%A2%E9%80%BE5%E6%88%90-030300982.html",
+      "publication": "2026-09-14(Mon)",
+      "timezone_note": "Use article MoneyDJ original timestamp, not Yahoo US-local display",
+      "scope": "2027Q1 may grow sequentially; majority new factory equipment Q2 2027 then Q3 production"
+    },
+    {
+      "id": "capital_notice",
+      "url": "https://tw.stock.yahoo.com/news/%E5%A5%87%E9%8B%90%E5%93%A1%E5%B7%A5%E8%AA%8D%E8%82%A1%E6%AC%8A%E6%86%91%E8%AD%89%E6%96%BC%E7%AC%AC%E4%BA%8C%E5%AD%A3%E8%A1%8C%E4%BD%BF%E6%89%80%E7%99%BC%E8%A1%8C%E4%B9%8B%E6%99%AE%E9%80%9A%E8%82%A1%E5%B7%B2%E4%B8%8A%E5%B8%82127-100%E8%82%A1-015800297.html",
+      "publication": "2026-09-09(Wed)",
+      "event": "2026-09-04(Fri)",
+      "scope": "Issuer notice reprint: registered shares after 127100 new shares =392670107"
+    },
+    {
+      "id": "price_official",
+      "url": "https://openapi.twse.com.tw/v1/exchangeReport/BWIBBU_ALL",
+      "snapshot": "2026-09-15(Tue)",
+      "local": "../raw/official-listed-multiples.json.gz",
+      "scope": "TTM PE41.52 not a forward PE assumption"
+    },
+    {
+      "id": "close_official",
+      "url": "https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL",
+      "snapshot": "2026-09-15(Tue)",
+      "local": "../raw/close-listed.json.gz",
+      "derived": "../derived/stocks.json",
+      "scope": "Frozen price3115 independently matched in preexisting full-market corpus"
+    }
+  ],
+  "input_manifest": [
+    {
+      "path": "derived/stocks.json",
+      "sha256": "941c6d5bfceb6750372bd57b2a5ea708cb36a7c622f045318af84e212fa44873"
+    },
+    {
+      "path": "raw/close-listed.json.gz",
+      "sha256": "4306ba94de864b8975b19b1586ce31ae0db28240771415248d9c2d0f448e0dde"
+    },
+    {
+      "path": "raw/income-all-q1.json.gz",
+      "sha256": "875dacf099fddc573cda29959639c8d828d4e930138061d481e9063e8348217b"
+    },
+    {
+      "path": "raw-new/twse-income.json",
+      "sha256": "196f9ac339375a0c093d2b97bce0c3fb733878e99115ca491ea83e1cabb008b8"
+    },
+    {
+      "path": "raw/revenue-listed.json.gz",
+      "sha256": "7609e3a7c7189e5fb7b093909c095f3a712f90265774e6ee8dec5f7ef9d27399"
+    },
+    {
+      "path": "raw/companies-listed.json.gz",
+      "sha256": "8c4bf437c405062af249f40b806c40342b4681ff8179cfd0e663d8758b430f28"
+    },
+    {
+      "path": "q4-selection-20260917/cooling-sources/3017-2026Q2-financial.pdf",
+      "sha256": "418df6e7296a62f0e324fa71ba4325923dc7eba9b08b78250d8f98903f639746"
+    },
+    {
+      "path": "q4-selection-20260917/cooling-sources/3017-20260812-presentation.pdf",
+      "sha256": "9818b747ccde7ebfd18d743e78f98f61d1dbcfabe96957a03dcb5c5dda1c0247"
+    },
+    {
+      "path": "q4-selection-20260917/cooling-model-assumptions.json",
+      "sha256": "9896f34cdff3c82a6185eea0f39f93f87da213891a105920a39c09e587e128a9"
+    }
+  ],
+  "script_sha256": "0dd40d07ec9429318c52582edf36d245c238c9ebdb2fe40d07c4efd37ec32aa6",
+  "checks": [
+    "Official PDF parent PAT 17.482966 bn matches frozen H1",
+    "Q1+Q2=H1; H1+July+August=YTD",
+    "Q2 basic EPS24.37 and diluted23.92 recompute from exact reported denominators",
+    "Quarter profit bridge and NCI reconcile",
+    "Increasing modeled share count reduces EPS; price input absent from earnings generation",
+    "Stress fixed costs do not fall proportionally with volume/price"
+  ],
+  "not_probability_weighted": true,
+  "base_gap_ge40": false,
+  "model_completed": true,
+  "relative_sector_winner_proven": false,
+  "three_month_target_verified": false
+}

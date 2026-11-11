@@ -1,0 +1,92 @@
+{
+  "as_of": "2026-09-16(Wed)",
+  "checked": 14,
+  "rows": [
+    {
+      "code": "3231",
+      "close": 183.0,
+      "official_market": "twse",
+      "finmind_match": true
+    },
+    {
+      "code": "2344",
+      "close": 169.0,
+      "official_market": "twse",
+      "finmind_match": true
+    },
+    {
+      "code": "3017",
+      "close": 3175.0,
+      "official_market": "twse",
+      "finmind_match": true
+    },
+    {
+      "code": "6213",
+      "close": 550.0,
+      "official_market": "twse",
+      "finmind_match": true
+    },
+    {
+      "code": "6442",
+      "close": 1575.0,
+      "official_market": "twse",
+      "finmind_match": true
+    },
+    {
+      "code": "6274",
+      "close": 1415.0,
+      "official_market": "tpex",
+      "finmind_match": true
+    },
+    {
+      "code": "3443",
+      "close": 6170.0,
+      "official_market": "twse",
+      "finmind_match": true
+    },
+    {
+      "code": "2345",
+      "close": 1840.0,
+      "official_market": "twse",
+      "finmind_match": true
+    },
+    {
+      "code": "6781",
+      "close": 1005.0,
+      "official_market": "twse",
+      "finmind_match": true
+    },
+    {
+      "code": "1560",
+      "close": 741.0,
+      "official_market": "twse",
+      "finmind_match": true
+    },
+    {
+      "code": "3211",
+      "close": 370.0,
+      "official_market": "tpex",
+      "finmind_match": true
+    },
+    {
+      "code": "3491",
+      "close": 1440.0,
+      "official_market": "tpex",
+      "finmind_match": true
+    },
+    {
+      "code": "6446",
+      "close": 1205.0,
+      "official_market": "twse",
+      "finmind_match": true
+    },
+    {
+      "code": "3661",
+      "close": 3345.0,
+      "official_market": "twse",
+      "finmind_match": true,
+      "official_source": "raw/twse-20260916.json",
+      "secondary_source": "raw/3661-prices.json"
+    }
+  ]
+}

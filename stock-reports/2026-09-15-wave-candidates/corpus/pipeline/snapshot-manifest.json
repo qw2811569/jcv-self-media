@@ -1,0 +1,37 @@
+[
+  {
+    "file": "historical-valuation-example.json",
+    "sha256": "925eb72b4e9b075dbcc32398aa6b686440b1974b5a878ab1ec34e092824aa3e2",
+    "bytes": 623
+  },
+  {
+    "file": "lelon-ir-july.pdf",
+    "sha256": "d47643eab6fc4103748f7bdc371310f88b4a007305485c943820e57486c35732",
+    "bytes": 2966469
+  },
+  {
+    "file": "lelon-ir-july.txt",
+    "sha256": "cb6c9f09fed5ddcd69814b1d8425497e68b118a887791470dc86fd3aaa9d8414",
+    "bytes": 5826
+  },
+  {
+    "file": "memory-source-notes.json",
+    "sha256": "b35eff9cf9c5682553bcc25c0437874b437d5dbbcb01274e05fcdbac64967810",
+    "bytes": 2937
+  },
+  {
+    "file": "price-finmind.json",
+    "sha256": "8574fb7833b17f0c71614af1f26c1cbdeab13742605b48783e4d54fb0f8af0fc",
+    "bytes": 7561746
+  },
+  {
+    "file": "price-tpex.json",
+    "sha256": "f2f1c7ce9c9de6525f9f74eb131b032caa57eea48c71630a1ad2941e435bb5eb",
+    "bytes": 1687120
+  },
+  {
+    "file": "price-twse.json",
+    "sha256": "1d0aa98bf180f046076e3bb86a5e36448e331a9e6f60c992fdaa7d365428b0fc",
+    "bytes": 247685
+  }
+]

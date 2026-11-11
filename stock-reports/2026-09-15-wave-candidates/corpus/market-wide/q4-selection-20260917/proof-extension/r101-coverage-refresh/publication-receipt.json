@@ -1,0 +1,22 @@
+{
+  "status": "PUBLISHED_OBSERVER_PROGRESS_ONLY",
+  "url": "https://34-80-207-76.sslip.io/invest-class/materials/market-observer.html#research-coverage",
+  "release": {
+    "release_id": "651e03f9ffd6e4690b67570c9c6dfbb2b6b20d8aafb8ebcc1d7bd0b9f2ab1542",
+    "baseline_release": "db8a014800061f4d98dd4b124eb0d5492a0f47ef15be6e89d4913750d5248245",
+    "payload_sha256": "1c9e6eb4596faaf21a004053049881a2a2e3f0d103637fcc7c0d68793fc1f347",
+    "manifest_sha256": "ac19c83a42a52819f0cdd66544c1bc153a7015fe5d8cb1109c81631aab306651",
+    "current": "/var/www/invest-class-public/releases/651e03f9ffd6e4690b67570c9c6dfbb2b6b20d8aafb8ebcc1d7bd0b9f2ab1542",
+    "local_manifest": [
+      "3e6e9ed19a95170351564826fa80f246fa67f88c98f68115c1be8334f1670b42  materials/market-observer.html"
+    ],
+    "local_payload_sha256": "1c9e6eb4596faaf21a004053049881a2a2e3f0d103637fcc7c0d68793fc1f347",
+    "release_file_boundary_pass": true,
+    "payload_streamed": true,
+    "payload_local_copy": false
+  },
+  "verification": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-21-R101-map/single-asset-boundary.json",
+  "teaching_frozen": true,
+  "score_changes": false,
+  "whole_goal_complete": false
+}

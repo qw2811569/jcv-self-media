@@ -1,0 +1,122 @@
+[
+  {
+    "name": "ifrs-full:ProfitLossAttributableToOwnersOfParent",
+    "context": "From20260401To20260630",
+    "scale": "3",
+    "unit": "TWD",
+    "sign": null,
+    "text": "307,838"
+  },
+  {
+    "name": "ifrs-full:ProfitLossAttributableToOwnersOfParent",
+    "context": "From20260101To20260630",
+    "scale": "3",
+    "unit": "TWD",
+    "sign": null,
+    "text": "560,965"
+  },
+  {
+    "name": "ifrs-full:ProfitLossAttributableToNoncontrollingInterests",
+    "context": "From20260401To20260630",
+    "scale": "3",
+    "unit": "TWD",
+    "sign": null,
+    "text": "1"
+  },
+  {
+    "name": "ifrs-full:ProfitLossAttributableToNoncontrollingInterests",
+    "context": "From20260101To20260630",
+    "scale": "3",
+    "unit": "TWD",
+    "sign": null,
+    "text": "1"
+  },
+  {
+    "name": "ifrs-full:BasicEarningsLossPerShareFromContinuingOperations",
+    "context": "From20260401To20260630",
+    "scale": "0",
+    "unit": "EarningsPerShare",
+    "sign": null,
+    "text": "4.47"
+  },
+  {
+    "name": "ifrs-full:BasicEarningsLossPerShareFromContinuingOperations",
+    "context": "From20260101To20260630",
+    "scale": "0",
+    "unit": "EarningsPerShare",
+    "sign": null,
+    "text": "8.15"
+  },
+  {
+    "name": "ifrs-full:BasicEarningsLossPerShare",
+    "context": "From20260401To20260630",
+    "scale": "0",
+    "unit": "EarningsPerShare",
+    "sign": null,
+    "text": "4.47"
+  },
+  {
+    "name": "ifrs-full:BasicEarningsLossPerShare",
+    "context": "From20260101To20260630",
+    "scale": "0",
+    "unit": "EarningsPerShare",
+    "sign": null,
+    "text": "8.15"
+  },
+  {
+    "name": "ifrs-full:DilutedEarningsLossPerShareFromContinuingOperations",
+    "context": "From20260401To20260630",
+    "scale": "0",
+    "unit": "EarningsPerShare",
+    "sign": null,
+    "text": "4.45"
+  },
+  {
+    "name": "ifrs-full:DilutedEarningsLossPerShareFromContinuingOperations",
+    "context": "From20260101To20260630",
+    "scale": "0",
+    "unit": "EarningsPerShare",
+    "sign": null,
+    "text": "8.11"
+  },
+  {
+    "name": "ifrs-full:DilutedEarningsLossPerShare",
+    "context": "From20260401To20260630",
+    "scale": "0",
+    "unit": "EarningsPerShare",
+    "sign": null,
+    "text": "4.45"
+  },
+  {
+    "name": "ifrs-full:DilutedEarningsLossPerShare",
+    "context": "From20260101To20260630",
+    "scale": "0",
+    "unit": "EarningsPerShare",
+    "sign": null,
+    "text": "8.11"
+  },
+  {
+    "name": "ifrs-full:AdjustmentsForInterestExpense",
+    "context": "From20260101To20260630",
+    "scale": "3",
+    "unit": "TWD",
+    "sign": null,
+    "text": "13,441"
+  },
+  {
+    "name": "tifrs-notes:InterestExpense_n",
+    "context": "From20260401To20260630",
+    "scale": "3",
+    "unit": "TWD",
+    "sign": null,
+    "text": "6,623"
+  },
+  {
+    "name": "tifrs-notes:InterestExpense_n",
+    "context": "From20260101To20260630",
+    "scale": "3",
+    "unit": "TWD",
+    "sign": null,
+    "text": "11,366"
+  }
+]

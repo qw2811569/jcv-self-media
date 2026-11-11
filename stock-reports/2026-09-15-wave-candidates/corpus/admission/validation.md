@@ -1,0 +1,40 @@
+# 本次收錄驗證紀錄
+
+驗證日期：2026-11-12（星期四）。環境為指定 Herdr 工作樹，CPython 3.12.3、Node.js v24.13.1；共用環境檢查 PASS，revision 129。這是歷史收錄與可恢復性驗證，未重新採納投資結論。
+
+## 已完成
+
+|指令或核對|本輪結果|證明範圍|
+|---|---|---|
+|`python3 research/scripts/research/validate_ledger.py stock-reports/2026-09-15-wave-candidates/corpus`|PASS，23 筆|原案帳本格式、必填欄位與來源狀態|
+|同一指令對 `corpus/evidence-closure`|PASS，626 筆|證據閉環帳本格式，不升級原 claim 狀態|
+|`validate_ledger.py --datalock` 對上述兩份 `pipeline/data-lock.json`|均 PASS|資料鎖 schema 與 override 規則|
+|`validate_ledger.py --dates` 對本次 Markdown 與兩份根入口；歷史 `reviews.md` 依 PLAYBOOK 豁免|PASS|完整日期／星期核對，包含匯入文件|
+|`python3 research/scripts/research/test_validate_ledger.py`，包含在下列 research 檢查中|PASS|既有 validator 的正反例自測|
+|`npm run verify:research`|PASS；匯入前 main 基線亦 PASS|原 repo 的研究檢查；本次沒有改 gate 或增豁免。舊 wafer 等既有 KNOWN GAP 照原檢查揭露|
+|`node --test stock-reports/2026-09-15-wave-candidates/corpus/market-wide/pipeline/score-engine.test.mjs stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r91-q4-audit/catalyst-evidence.test.mjs`|18／18 PASS|本案既有計分與證據契約測試，不代表今日估值成立|
+|`python3 stock-reports/2026-09-15-wave-candidates/corpus/admission/archive.py`|PASS；687 個收錄來源檔、25 個 HTML 共 40 處遮罩|收錄版指紋、兩套帳本／資料鎖與本次回條|
+|同程式 `--restore-to .tmp/rs1/restored`|PASS；完整 1,832 檔、418,765,085 bytes，逐檔 Git blob 與 SHA-256 一致|不接觸退役資料的精確恢復|
+|同一恢復命令再跑|如預期拒絕，exit 1，`恢復目的地已存在`|防止覆寫現有恢復目錄|
+|恢復後執行 `pipeline/build-market.py --root <恢復的 market-wide> --output <該目錄>/rebuilt`|exit 0；1,975 檔、60 組|使用固定輸入重算歷史全市場描述統計|
+|`pipeline/verify-market.py --root <同上> --derived <同上>/rebuilt --receipt .tmp/rs1/market-verification.json`|PASS，144,122 checks、failure_count 0|既有獨立 Decimal 算式及來源驗證，`economic_assumptions_verified: false`|
+|本機瀏覽器開啟 `exports/valuation-lab.html`|桌面 1280×800、手機 390×844；輸入與重設正常，無整頁橫向溢出|本輪有限的報告呈現與互動抽查；預設 72.27×30＝2,168.10，修改 EPS 為 80 時顯示 2,400.00|
+
+實際指令輸出、截圖、來源比較與提交前秘密掃描／容量檢查放在本任務的 Proof artifact；這些暫存證據不進 Git。
+
+提交前對全部 staged 檔案內容執行 12 類秘密樣式掃描，命中數為 0；容量與修改範圍檢查通過。另做的 `git diff --cached --check` 因 50 份匯入來源原有的行尾空白等格式回 exit 2；為保留遮罩 HTML 與原始擷取文字，未清洗這些歷史 bytes。新寫的收錄工具、說明與根入口通過相同空白檢查；這項格式結果不冒稱全綠。
+
+## 重建差異，保留而不掩飾
+
+完整備份恢復逐位元組一致；重新執行程式產生的輸出則不能全部宣稱位元組一致。`stocks.json`、`stocks.csv`、`research-queue.json`、`all-industries.md` 這 4 份與歷史備份完全相同。
+
+其餘 3 份：`industries.json` 與 `industries.csv` 有浮點尾數差異，例如總成交額的 `1079169489.0499997` 與 `1079169489.05`；`manifest.json` 新增當前 raw 內既有 `source-manifest-supplement.json` 的 hash。獨立驗證器通過不代表這 3 份的所有 bytes 相同。本次沒有改寫舊輸出、改容差或把差異刪掉；精確歷史版本仍從固定備份恢復。
+
+## 尚未證明
+
+- 沒有刷新外部行情、籌碼、財報或券商原始假設；全部研究結論仍待重驗。
+- 沒有重跑全部追加輪次的模型、跨 repo producer、P3 節目或 P4 課程流程，也沒有更新其正式引用。
+- 沒有證明歷史網站／Notion／Artifact 現在的交付狀態；當年 PASS 只留作歷史證據。
+- 沒有使用本機 Python 版本冒充 `research/REPRODUCIBILITY.md` 所釘的 CPython 3.9.6 模型建置環境；本次僅執行明列的標準函式庫流程與既有測試。
+- 沒有觸碰退役工作樹或重新讀取未遮罩原檔；原檔位置以 APP-8 的前置 brief 為依據。
+- PR 合併前不宣稱已進 main；正式引用仍需本人接受合併後的完整 commit SHA。

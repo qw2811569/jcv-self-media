@@ -1,0 +1,71 @@
+{
+  "status": "CONDITIONAL_SENSITIVITY_ONLY",
+  "source_sha256": "617658be3d5ae164ab700c6e455d924cf9afd5c0e768597ac1051cc454afedc1",
+  "assumptions": "Q3 expenses at H1 ratio, nonop zero, Q1 tax; fixed issued shares, NCI not deducted; old 2027H1 8.32 retained. Not parent EPS or adopted fair value.",
+  "rows": [
+    {
+      "h2_consolidated_income_per_issued_share_not_parent_eps": 7.921833066639782,
+      "old_h1_2027_assumption": 8.32,
+      "conditional_value_at_35": 568.4641573323923
+    },
+    {
+      "h2_consolidated_income_per_issued_share_not_parent_eps": 9.18480266431766,
+      "old_h1_2027_assumption": 8.32,
+      "conditional_value_at_35": 612.6680932511181
+    },
+    {
+      "h2_consolidated_income_per_issued_share_not_parent_eps": 7.921833066639782,
+      "old_h1_2027_assumption": 8.32,
+      "conditional_value_at_35": 568.4641573323923
+    },
+    {
+      "h2_consolidated_income_per_issued_share_not_parent_eps": 9.18480266431766,
+      "old_h1_2027_assumption": 8.32,
+      "conditional_value_at_35": 612.6680932511181
+    },
+    {
+      "h2_consolidated_income_per_issued_share_not_parent_eps": 8.065094763351372,
+      "old_h1_2027_assumption": 8.32,
+      "conditional_value_at_35": 573.4783167172981
+    },
+    {
+      "h2_consolidated_income_per_issued_share_not_parent_eps": 9.350904424173272,
+      "old_h1_2027_assumption": 8.32,
+      "conditional_value_at_35": 618.4816548460645
+    },
+    {
+      "h2_consolidated_income_per_issued_share_not_parent_eps": 8.065094763351372,
+      "old_h1_2027_assumption": 8.32,
+      "conditional_value_at_35": 573.4783167172981
+    },
+    {
+      "h2_consolidated_income_per_issued_share_not_parent_eps": 9.350904424173272,
+      "old_h1_2027_assumption": 8.32,
+      "conditional_value_at_35": 618.4816548460645
+    },
+    {
+      "h2_consolidated_income_per_issued_share_not_parent_eps": 8.210999037695533,
+      "old_h1_2027_assumption": 8.32,
+      "conditional_value_at_35": 578.5849663193437
+    },
+    {
+      "h2_consolidated_income_per_issued_share_not_parent_eps": 9.520070065061995,
+      "old_h1_2027_assumption": 8.32,
+      "conditional_value_at_35": 624.4024522771698
+    },
+    {
+      "h2_consolidated_income_per_issued_share_not_parent_eps": 8.210999037695533,
+      "old_h1_2027_assumption": 8.32,
+      "conditional_value_at_35": 578.5849663193437
+    },
+    {
+      "h2_consolidated_income_per_issued_share_not_parent_eps": 9.520070065061995,
+      "old_h1_2027_assumption": 8.32,
+      "conditional_value_at_35": 624.4024522771698
+    }
+  ],
+  "range": [
+    568.4641573323923,
+    624.4024522771698
+  ]
+}

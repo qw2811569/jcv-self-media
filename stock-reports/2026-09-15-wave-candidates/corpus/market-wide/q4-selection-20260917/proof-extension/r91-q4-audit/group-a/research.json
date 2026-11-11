@@ -1,0 +1,240 @@
+{
+  "schema_version": "r91-q4-audit-group-a-1",
+  "as_of": "2026-09-18(Fri)",
+  "scope": "只研究6213聯茂、3017奇鋐的Q4事件：event具名事件、dated Q4時間窗、profitLink量價至獲利傳導；官方判斷與既有二手證據分開，不改score/map/課程。",
+  "coverage": {
+    "cutoff": "2026-09-18(Fri)",
+    "rule": "H2或2027不充Q4；例行財報／股利不充營運催化；市場缺口不等於公司自身缺貨。",
+    "read_range": "6213官方2026Q2簡報已保存兩檔官方web extraction，聯集實測L0-L513連續、P0-P25；這是文字抽取覆蓋，不等於逐頁視覺檢查。本機PDF bytes受Cloudflare阻擋，另存fetch-blocked notes且不當作PDF。3017官方2026Q2簡報保存PDF並逐頁讀取20/20頁。兩股Q2 MOPS HTML保存。"
+  },
+  "companies": [
+    {
+      "ticker": "6213",
+      "name": "聯茂",
+      "direction": "CCL",
+      "official_financial_snapshot": "2026Q2官方MOPS與公司簡報：Q2營收115.30億元、營業利益18.48億元、營業利益率16.03%、歸母淨利12.79億元、EPS 3.52元；H1營收206.73億元。簡報PDF P16（印刷第17頁）列上述Q2損益，MOPS為正式財報原件。",
+      "sources": [
+        {
+          "title": "聯茂2026Q2 MOPS合併財報",
+          "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6213&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+          "format": "HTML inline XBRL",
+          "local_file": "6213-2026q2-mops.html",
+          "sha256": "c42d27c97dc98c1893cd34f021b7925b2775605e76ab7908e46fa037ab85cdc6",
+          "location": "綜合損益表、財報日期段",
+          "short_translation": "Q2營收、營益、歸母淨利與EPS由官方MOPS核對。"
+        },
+        {
+          "title": "聯茂2026年第二季投資人簡報",
+          "url": "https://www.iteqcorp.com/wp-content/uploads/2026/08/2026-Aug_ITEQ_IR-Presentation-%E4%B8%AD%E6%96%87.pdf",
+          "format": "company IR PDF",
+          "local_file": "6213-official-web-extraction.txt",
+          "sha256": null,
+          "published_date": "2026-08-??(日期未載；月份可核對，日不捏造)",
+          "coverage": {
+            "pages_read": 26,
+            "pages_total": 26,
+            "method": "官方PDF web extraction兩檔聯集實測L0-L513連續、P0-P25；這是文字抽取覆蓋，不等於逐頁視覺檢查。",
+            "local_fulltext_available": false,
+            "notes_file": "6213-official-fetch-blocked.txt",
+            "fulltext_file": "6213-official-web-extraction.txt",
+            "fulltext_sha256": "675824cddb347835790e790de22563596ab2090b069ea77ef0c462dc3ed2caea",
+            "artifact_type": "web_extraction",
+            "notes_file_sha256": "1b1e91d359b36965498d5eda148379851d0b943679429b1a92d1793bd043070f",
+            "tail_file": "6213-official-web-tail.txt",
+            "tail_sha256": "21181fe1bccb4368a0922efc109068fbedd4f2bff9850528aff9d679c55e77a0",
+            "line_union": "L0-L513 contiguous with no missing labels across the two web-extraction artifacts",
+            "visual_inspection": false
+          },
+          "key_pages": [
+            11,
+            17,
+            19,
+            20,
+            21
+          ],
+          "short_translation": "官方web extraction兩檔聯集L0-L513可重查；PDF P10（印刷第11頁）為擴產規劃，P16（印刷第17頁）為Q2損益，P18（印刷第19頁）為營收與毛利率，P19（印刷第20頁）為產品組合與產品成長率，P20（印刷第21頁）為配息政策；文字抽取未見2026Q4具名量產日期。PDF原始bytes本機仍受Cloudflare阻擋，原PDF SHA保留null。",
+          "original_pdf_sha256": null,
+          "pdf_page_indices": [
+            10,
+            16,
+            18,
+            19,
+            20
+          ]
+        },
+        {
+          "title": "聯茂Q4產能二手報導",
+          "url": "https://money.udn.com/money/story/5607/9681787?from=edn_newestlist_cate_side",
+          "format": "secondary media HTML",
+          "local_file": "6213-secondary-udn.html",
+          "sha256": "066f5e26eebb7b8d8e7b068d11028a73fa90303bdfe31ec4eb802c8b170c3e30",
+          "published_date": "2026-08-10(Mon)",
+          "location": "報導內文",
+          "short_translation": "報導稱法人評估Q4 E-glass供給增加、稼動率由70-75%往上，泰國廠Q4加入每月30萬張；屬法人評估／公司既有擴產敘述，非公司Q4營收承諾。",
+          "date_basis": "article JSON-LD datePublished=2026-08-10T12:52:26+08:00; sidebar dates excluded"
+        }
+      ],
+      "prior_claim_review": {
+        "old_claim": "Q4月產能增30萬張、稼動率70-75%，event與dated true、profitLink false。",
+        "official_view": "官方簡報支持泰國廠擴產與產品升級，但未給Q4具名開出日或Q4獲利數字；本輪已保存官方web extraction與SHA，阻擋notes另列，不把notes當PDF。",
+        "combined_view": "保留二手報導的Q4窗口為dated true；event true（擴產事件具名），profitLink false（沒有公司量價到獲利指引）。"
+      },
+      "q4_audit": {
+        "official": {
+          "event": {
+            "checked": true,
+            "found": false,
+            "value": false,
+            "q4_qualifying": false,
+            "evidence": "官方26頁簡報文字抽取覆蓋P0-P25，未給2026Q4具名產品、量產或產能開出日期。"
+          },
+          "dated": {
+            "checked": true,
+            "found": false,
+            "value": false,
+            "q4_qualifying": false,
+            "evidence": "官方簡報文字抽取覆蓋P0-P25，只列泰國廠2025-26、新廠2027-29與泰國二期2028等年度／區間，不給Q4日。"
+          },
+          "profitLink": {
+            "checked": true,
+            "found": false,
+            "value": false,
+            "q4_qualifying": false,
+            "evidence": "官方Q2獲利與產品組合可核對，但沒有Q4事件連到營收、毛利、營益率或EPS。"
+          }
+        },
+        "combined": {
+          "event": {
+            "checked": true,
+            "found": true,
+            "value": true,
+            "q4_qualifying": true,
+            "evidence": "2026-08-10(Mon)二手報導具名泰國廠Q4新增每月30萬張產能；保留二手等級。"
+          },
+          "dated": {
+            "checked": true,
+            "found": true,
+            "value": true,
+            "q4_qualifying": true,
+            "evidence": "二手報導明確寫Q4；沒有具體日，故只判Q4窗口，不捏造日期。"
+          },
+          "profitLink": {
+            "checked": true,
+            "found": false,
+            "value": false,
+            "q4_qualifying": false,
+            "evidence": "報導是法人評估與產能／稼動率，不是公司Q4營收或獲利指引；不能湊profitLink。"
+          }
+        },
+        "conclusion": "官方原件不支持已定日期的Q4催化；既有二手報導仍提供Q4產能窗口，因此綜合判斷保留event／dated，profitLink維持false。"
+      },
+      "plain_story": "聯茂Q2獲利已改善，低損耗材料升級方向成立。Q4泰國擴產是法人轉述的窗口，官方簡報沒有給開出日或獲利數字，所以故事到產能與稼動率，還沒接上Q4 EPS。"
+    },
+    {
+      "ticker": "3017",
+      "name": "奇鋐",
+      "direction": "散熱",
+      "official_financial_snapshot": "2026Q2官方MOPS與法說簡報：Q2營收491.21億元、營益134.78億元、營益率27.44%、歸母淨利95.67億元、EPS24.37元；H1營收981.59億元、歸母淨利174.83億元、EPS44.54元。",
+      "sources": [
+        {
+          "title": "奇鋐2026Q2 MOPS合併財報",
+          "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3017&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+          "format": "HTML inline XBRL",
+          "local_file": "3017-2026q2-mops.html",
+          "sha256": "d85e06e1312417c7ae8839515c87275a193b543502aae9978af8296482debec7",
+          "location": "綜合損益表、財報日期段",
+          "short_translation": "Q2與H1獲利由官方MOPS核對。"
+        },
+        {
+          "title": "奇鋐2026年第二季法說簡報",
+          "url": "https://mops.twse.com.tw/nas/STR/301720260812M001.pdf",
+          "format": "company IR PDF via MOPS",
+          "local_file": "3017-2026q2-conference.pdf",
+          "sha256": "9818b747ccde7ebfd18d743e78f98f61d1dbcfabe96957a03dcb5c5dda1c0247",
+          "published_date": "2026-08-12(Wed)",
+          "coverage": {
+            "pages_read": 20,
+            "pages_total": 20,
+            "fulltext_file": "3017-2026q2-conference.fulltext.txt",
+            "fulltext_sha256": "1aa0af7f473486df2539f990dee5584ecaec6b8dbaa3c95208a0f947ee9677ed",
+            "method": "保存PDF並逐頁文字讀取20/20頁。"
+          },
+          "key_pages": [
+            3,
+            4,
+            13,
+            17,
+            19
+          ],
+          "short_translation": "第3-4頁核對Q2/H1獲利；第13頁伺服器Q2營收32.4十億元、占66%；未見Q4大批量或日期。"
+        },
+        {
+          "title": "奇鋐法說公司發言二手逐字報導",
+          "url": "https://gfemobile.cnyes.com/news/id/6573281",
+          "format": "secondary media HTML",
+          "local_file": "3017-secondary-cnyes.html",
+          "sha256": "76e4faee77c328ae0880fbbc6f620f54d3bebe50d60700b4c19356c2b58f3d19",
+          "published_date": "2026-08-12(Wed)",
+          "location": "內文段落",
+          "short_translation": "報導引述公司：GPU於Q3底逐步放量，ASIC水冷專案Q4有大批量生產並顯著貢獻營收；另稱水冷板月產能約100萬片。這是公司發言的二手保存，不是官方簡報原句。"
+        }
+      ],
+      "prior_claim_review": {
+        "old_claim": "公司法說訪談：ASIC水冷產品Q4大批量生產；event與dated true、profitLink false。",
+        "official_view": "官方20頁簡報未記Q4水冷量產日期或獲利傳導，僅有Q2財務與產品／應用組合。",
+        "combined_view": "二手報導明確給出Q4大批量生產與定性營收貢獻，保留event／dated；profitLink維持false，因沒有量價與獲利數字橋。"
+      },
+      "q4_audit": {
+        "official": {
+          "event": {
+            "checked": true,
+            "found": false,
+            "value": false,
+            "q4_qualifying": false,
+            "evidence": "官方法說20/20頁未找到Q4具名水冷量產事件。"
+          },
+          "dated": {
+            "checked": true,
+            "found": false,
+            "value": false,
+            "q4_qualifying": false,
+            "evidence": "官方簡報未給Q4具體日期。"
+          },
+          "profitLink": {
+            "checked": true,
+            "found": false,
+            "value": false,
+            "q4_qualifying": false,
+            "evidence": "官方原件沒有Q4事件到營收、毛利、營益率或EPS的數字橋。"
+          }
+        },
+        "combined": {
+          "event": {
+            "checked": true,
+            "found": true,
+            "value": true,
+            "q4_qualifying": true,
+            "evidence": "2026-08-12(Wed)二手報導引述公司稱ASIC水冷Q4大批量生產。"
+          },
+          "dated": {
+            "checked": true,
+            "found": true,
+            "value": true,
+            "q4_qualifying": true,
+            "evidence": "報導日期完整為2026-08-12(Wed)，內容給Q4窗口但沒有Q4日；dated指Q4窗口，不捏造日。"
+          },
+          "profitLink": {
+            "checked": true,
+            "found": false,
+            "value": false,
+            "q4_qualifying": false,
+            "evidence": "二手報導只有定性稱Q4大批量生產將顯著貢獻營收，未提供量、價、毛利率、營益率、EPS或可重算的獲利橋；依統一標準不能判profitLink true。"
+          },
+          "conclusion": "官方法說未載Q4催化；2026-08-12(Wed)二手公司發言仍支持ASIC水冷Q4大批量窗口，因此event／dated保留true，但定性營收貢獻沒有量價到獲利橋，profitLink維持false。"
+        },
+        "conclusion": "官方法說未載Q4催化；2026-08-12(Wed)二手公司發言支持ASIC水冷Q4大批量窗口，但定性營收貢獻沒有量價到獲利橋，綜合判斷為event=true、dated=true、profitLink=false。"
+      },
+      "plain_story": "奇鋐Q2獲利與伺服器營收已大幅上升。官方簡報沒寫Q4，但8月12日公司發言被媒體記錄為ASIC水冷Q4大批量、會貢獻營收；這是可追蹤的窗口，還沒有官方數字化 EPS 橋。"
+    }
+  ]
+}

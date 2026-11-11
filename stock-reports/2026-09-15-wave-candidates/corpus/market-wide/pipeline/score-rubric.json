@@ -1,0 +1,61 @@
+{
+  "version": "2026-09-20-R76",
+  "factorWeights": {
+    "轉": 20,
+    "缺": 16,
+    "漲": 14,
+    "財": 10
+  },
+  "levels": {
+    "0": "待驗、不適用、反作用",
+    "1": "具名產品或公司已發生；財依同口徑獲利改善規則",
+    "0.5": "具體具名展望或報導"
+  },
+  "valuation": {
+    "max": 20,
+    "bands": [
+      [
+        10,
+        8
+      ],
+      [
+        20,
+        12
+      ],
+      [
+        30,
+        16
+      ],
+      [
+        40,
+        20
+      ]
+    ],
+    "researchDeduction": 4,
+    "missing": 0,
+    "basis": "2026-09-16(Wed) price; comparable earnings window base; no optimistic headline",
+    "multipleQuality": {
+      "anchored": "具名同窗口外部定價倍數",
+      "research": "研究定價或自行選用同業倍數"
+    }
+  },
+  "catalyst": {
+    "event": 8,
+    "dated": 6,
+    "profitLink": 6
+  },
+  "priority": "no major gaps and valuation score > 0; highest total first",
+  "ties": "same score same rank; original numeric id orders display",
+  "interpretation": "研究優先序；四因子權重採奎叔轉缺漲財偏好，未作實證勝率校準",
+  "majorGaps": [
+    "缺同窗估值",
+    "缺Q4事件",
+    "基準估值低於現價",
+    "估值空間不足10%"
+  ],
+  "financialFactor": {
+    "nonFinancial": "一般公司比較相鄰單季同口徑營業利益：Q2金額高於Q1即為本業改善；營益率與EPS須另行揭露，不作為得分必要條件。",
+    "financial": "金融業比較相鄰單季同口徑淨收益與本期淨利；兩者Q2均高於Q1才算獲利改善，不套用一般公司的營業利益口徑。",
+    "periods": "2026Q1 ended 2026-03-31(Tue) versus 2026Q2 ended 2026-06-30(Tue)"
+  }
+}

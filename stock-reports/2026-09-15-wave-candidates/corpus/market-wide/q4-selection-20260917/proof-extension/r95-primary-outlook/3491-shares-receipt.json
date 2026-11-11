@@ -1,0 +1,11 @@
+{
+  "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_O",
+  "source_file": "../../tpex-company-basics-20260917.json",
+  "source_sha256": "c6a603df45a61366a61ca322ab564c23045761191c5e6ec4fa7a98699375f596",
+  "data_date": "2026-09-16(Wed)",
+  "stock_id": "3491",
+  "issued_shares": 68805125,
+  "par_value_text": "新台幣                 10.0000元",
+  "paid_in_capital_twd": 688051250,
+  "forecast_use": "Unchanged-issued-share scenario denominator only; not historical weighted-average shares or a forecast of CB conversion."
+}

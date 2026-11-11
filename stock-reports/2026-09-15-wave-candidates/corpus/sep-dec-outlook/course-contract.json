@@ -1,0 +1,66 @@
+{
+  "date": "2026-09-16(Wed)",
+  "timeframe": [
+    "2026-09-21",
+    "2026-12-31"
+  ],
+  "market_as_of": "2026-09-15(Tue)",
+  "owner_factors": [
+    "漲價",
+    "缺貨",
+    "轉機",
+    "財報"
+  ],
+  "owner_source": "podcast/ep51/ep51-逐字稿.md 15:11–16:03; later sequence is owner viewpoint, not proven universal rule",
+  "schedule": [
+    {
+      "id": "game",
+      "minutes": 15,
+      "clock": "14:00–14:15"
+    },
+    {
+      "id": "intro",
+      "minutes": 7,
+      "clock": "14:15–14:22"
+    },
+    {
+      "id": "outlook",
+      "minutes": 13,
+      "clock": "14:22–14:35"
+    },
+    {
+      "id": "chips",
+      "minutes": 5,
+      "clock": "14:35–14:40"
+    },
+    {
+      "id": "break1",
+      "minutes": 10,
+      "clock": "14:40–14:50"
+    },
+    {
+      "id": "valuation",
+      "minutes": 35,
+      "clock": "14:50–15:25"
+    },
+    {
+      "id": "handoff",
+      "minutes": 10,
+      "clock": "15:25–15:35"
+    }
+  ],
+  "speaking_minutes": 75,
+  "elapsed_minutes": 95,
+  "required_outputs": [
+    "first actual taught activity is full existing game",
+    "four owner factors connected to each near-term thesis",
+    "explicit current relative-strength industries and stocks",
+    "dated late-Sep through Dec catalysts/conditions/invalidation",
+    "at least3-5 cross-sector observation cases, not invented qualified recommendations",
+    "original ten-area map retained as optional reference",
+    "original exercises and saved notes preserved",
+    "private native Artifact actual update/readback, full Claude reply and normal exit",
+    "scheduled AI human-demand to product to Taiwan supplier introduction",
+    "each sector has differentiated pricing/profit mechanism; volume and mix are not same-product hikes"
+  ]
+}

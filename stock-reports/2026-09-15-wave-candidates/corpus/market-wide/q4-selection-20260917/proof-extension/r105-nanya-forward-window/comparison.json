@@ -1,0 +1,31 @@
+{
+  "price_date": "2026-09-18(Fri)",
+  "price": 238,
+  "external_annual_scenarios": [
+    {
+      "id": "jpm-ustv",
+      "broker": "摩根大通",
+      "eps_2026": 13.38,
+      "eps_2027": 24.18,
+      "target": 350,
+      "price_gap_pct": 47.058823529411775,
+      "target_divided_by_2027_eps": 14.474772539288669,
+      "ratio_is_broker_method": false,
+      "deadline": null
+    },
+    {
+      "id": "unnamed-ctimes",
+      "broker": null,
+      "eps_2026": 13.37,
+      "eps_2027": 17.47,
+      "target": 290,
+      "price_gap_pct": 21.84873949579831,
+      "target_divided_by_2027_eps": 16.599885518030913,
+      "ratio_is_broker_method": false,
+      "deadline": null
+    }
+  ],
+  "eps_2027_spread_pct": 38.40870062965082,
+  "ranking_effect": "none",
+  "same_window_eligibility": "not established"
+}

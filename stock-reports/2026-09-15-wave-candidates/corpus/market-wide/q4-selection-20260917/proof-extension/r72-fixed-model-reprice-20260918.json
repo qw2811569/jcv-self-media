@@ -1,0 +1,1739 @@
+{
+  "schema_version": 2,
+  "research_date": "2026-09-20(Sun)",
+  "reprice_date": "2026-09-18(Fri)",
+  "earnings_window": "2026H2–2027H1",
+  "method": "按code去重；較晚已採用base優先。固定原模型EPS/股數/倍數與直接target，只換9/18官方收盤；target缺則null，不由upside反推。",
+  "coverage": {
+    "rows": 33,
+    "direction_representatives": 20,
+    "original_ab": 8,
+    "r18_rows": 11,
+    "adopted_target_rows": 24,
+    "missing_target_rows": 9
+  },
+  "formula": "(target / 2026-09-18 close - 1) * 100",
+  "price_sources_20260916": {
+    "TWSE": {
+      "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/twse-20260916.json",
+      "returned_date": "20260916",
+      "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+      "raw_sha256": "dd50d0643280c00a256a7f105782ad8f2a420afc659f4c9ad5caa242bb3389ff"
+    },
+    "TPEx": {
+      "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/tpex-20260916.json",
+      "returned_date": "20260916",
+      "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+      "raw_sha256": "0021b274aea4addcee4dcb5128a5546732c0f93cdcc3d49e652aaea780ac2b58"
+    }
+  },
+  "price_sources_20260918": {
+    "TWSE": {
+      "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r89-observer/raw/twse-20260918.json",
+      "returned_date": "20260918",
+      "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+      "raw_sha256": "c983f0b81d790ad8f20bf83ce83986d3dd85b9eee3d9ad4dc4b6c6241d48dcd0"
+    },
+    "TPEx": {
+      "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r89-observer/raw/tpex-20260918.json",
+      "returned_date": "20260918",
+      "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+      "raw_sha256": "0acbb776858e35770553e50daf2bd723ecae59bbb5a5bc0584f45b7c76ee75f5"
+    }
+  },
+  "secondary_price_source_scope": "同一交易所不同官方端點，非獨立機構第二源。",
+  "source_inventory": [
+    {
+      "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/../../../../../../podcast/source-artifacts/2026-05-28-a-grade-doubler.md",
+      "exists": true,
+      "sha256": "2b5be2f9190699e84558a4b87da9990f65bbc41d31ff1cca1e7942bb6d587223"
+    },
+    {
+      "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/../cooling-ccl-valuation-inputs.json",
+      "exists": true,
+      "sha256": "ec6f2fe535c464f33d29bdaa7882d3bede4ee3a1dd9edd26133b7f52bb7d1944"
+    },
+    {
+      "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/pipeline/direction-score-inputs.json",
+      "exists": true,
+      "sha256": "24fe6ddf2bb91a5e63348bf774ca801db047a55b9e84852e439380900e1b5ede"
+    },
+    {
+      "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/asic-common-window.json",
+      "exists": true,
+      "sha256": "939a835d32a8adb28e78cdf9b8843525748034638719856f77c81505d6256da1"
+    },
+    {
+      "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/cooling-common-window.json",
+      "exists": true,
+      "sha256": "e2ea9958d939428cc412412929954f3ade1dc3d452a575a7429ca231a9e445a8"
+    },
+    {
+      "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/iteq-common-window.json",
+      "exists": true,
+      "sha256": "5bded72278d31c86f3c36c832a79952ae3557466a789d2d99a6c84f0cae31dfe"
+    },
+    {
+      "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/optical-common-window.json",
+      "exists": true,
+      "sha256": "1680a4247d590cd278fc35ab25322f5d8dd1bc7eab70484370e58aed85a0a8d6"
+    },
+    {
+      "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/challengers-models.json",
+      "exists": true,
+      "sha256": "9729672947a854e5bae01d264e3e227371b5f237ced21439a80d3c4d5088e128"
+    },
+    {
+      "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/conditional-candidate-basket-20260918.json",
+      "exists": true,
+      "sha256": "64744d6806772a6511afc777e21bcce092c27a1dbf98a41f4721771e560cb2fc"
+    },
+    {
+      "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/latest-comparison.json",
+      "exists": true,
+      "sha256": "3b1fbc49c3def50fb4761a59d4748a5cc08f20a467cb7418f40188692b82a331"
+    },
+    {
+      "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/original-candidate-bridge-20260918.json",
+      "exists": true,
+      "sha256": "1664f7115dc69dff002d13fa8031496e74af27860bd372500611532c469b9056"
+    },
+    {
+      "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+      "exists": true,
+      "sha256": "dc893484e1cf3354684e031006918a22fb2321207fff49d8b3f5f1971be3055b"
+    },
+    {
+      "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json",
+      "exists": true,
+      "sha256": "be45a84ec06f6860d18841db21852ac2e40c39d285a98cb747887325d00f0b47"
+    },
+    {
+      "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/tuc-forward-model.json",
+      "exists": true,
+      "sha256": "14ff6947eb7b728b982a34836d09f3f213ffd50182a375ac540bc4ec69ce384b"
+    },
+    {
+      "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/winbond-common-window.json",
+      "exists": true,
+      "sha256": "b4d6d8fc8fbeba4fefe32c58232785a7b121fb39c2938e804f9406484f77b07b"
+    },
+    {
+      "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/wistron-forward-model.json",
+      "exists": true,
+      "sha256": "5256b241f55094c6a441b8b5220d9178834d75559d10269d06534e3b7e22aa17"
+    },
+    {
+      "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r80-hantang-model.json",
+      "exists": true,
+      "sha256": "ebd41060a8b3dfab93fc6704779842fb0296b66bc74a14a294a8e651d61379aa"
+    },
+    {
+      "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/pec-common-window.json",
+      "exists": true,
+      "sha256": "bc73acc0823f6f33bfd39d7a79bf4cf1484955a691a17bb2c63434b38245cd40"
+    },
+    {
+      "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r82-yageo-zerone-contract.json",
+      "exists": true,
+      "sha256": "96d4fd4ce82d6fd4bdc6150d9f76846144cb5f66e3857a3e9a510f8415595d10"
+    }
+  ],
+  "conflict_resolution": [
+    {
+      "code": "3661",
+      "older": "r18 25× / 4783.96",
+      "adopted": "later base 20× / 3827.2",
+      "reason": "後續評分與conditional basket明定20倍保守基準；不得以25倍headline覆蓋"
+    },
+    {
+      "code": "2344",
+      "older": "未計CB 241.4078164422；CB區間235.4225–237.2945",
+      "adopted": "CB全轉低緣235.4224986792",
+      "reason": "按最新稀釋裁定採保守低緣"
+    },
+    {
+      "code": "6274",
+      "older": "外部2170／2032.5情境",
+      "adopted": "自建同窗base 1372.3189913467",
+      "reason": "較晚完整同窗模型優先於外部年度目標"
+    },
+    {
+      "code": "3443",
+      "older": "外部8600與算術multiple grid",
+      "adopted": "target=null",
+      "reason": "模型明示forward multiple未校準"
+    },
+    {
+      "code": "3324",
+      "older": "外部1850／1410／1353案例",
+      "adopted": "target=null",
+      "reason": "valuation input明示base_case_selected=null"
+    },
+    {
+      "code": "2376",
+      "older": "外部487／490",
+      "adopted": "低緣487",
+      "reason": "保留直接外部target低緣；倍數與期限仍未閉合"
+    },
+    {
+      "code": "8210",
+      "older": "H2敏感度1.0／1.25／1.5／2.0",
+      "adopted": "H1×1.25 base 1142.5175",
+      "reason": "不採1.5倍跨40 headline"
+    }
+  ],
+  "models": [
+    {
+      "code": "3231",
+      "name": "緯創",
+      "market": "TWSE",
+      "target": 269.1093106663464,
+      "eps": 17.94062071108976,
+      "shares": 3.70000925,
+      "multiple": 15,
+      "kind": "same_window_base",
+      "source": "wistron-forward-model.json#results.base.fair_price_plus_potential_shares",
+      "q4": [],
+      "gaps": [],
+      "new_price_date": "2026-09-18(Fri)",
+      "new_price": 186.5,
+      "new_upside_pct": 44.29453655031978,
+      "old_upside_pct": 47.05426812368656,
+      "candidate_ge_40": true,
+      "model_source_sha256": "5256b241f55094c6a441b8b5220d9178834d75559d10269d06534e3b7e22aa17",
+      "price_evidence": {
+        "old_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/twse-20260916.json",
+          "returned_date": "20260916",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "dd50d0643280c00a256a7f105782ad8f2a420afc659f4c9ad5caa242bb3389ff"
+        },
+        "new_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r89-observer/raw/twse-20260918.json",
+          "returned_date": "20260918",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "c983f0b81d790ad8f20bf83ce83986d3dd85b9eee3d9ad4dc4b6c6241d48dcd0"
+        },
+        "secondary_endpoint": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20260901&stockNo=3231&response=json",
+        "secondary_raw_sha256": "f99242f7bc1ad08de2d5005386a847034f424a6b07acdbaa208139baabd581c4",
+        "relation": "同一交易所、不同官方端點；非獨立機構第二源",
+        "matched": true
+      },
+      "coverage_roles": [
+        "direction_1_ODM／伺服器",
+        "original_grade_A"
+      ],
+      "old_price_date": "2026-09-16(Wed)",
+      "old_price": 183,
+      "target_class": "adopted_same_window_base",
+      "earnings_window": "2026H2–2027H1",
+      "comparison_source_sha256": "3b1fbc49c3def50fb4761a59d4748a5cc08f20a467cb7418f40188692b82a331"
+    },
+    {
+      "code": "2345",
+      "name": "智邦",
+      "market": "TWSE",
+      "target": 2564.770152452306,
+      "eps": 102.59080609809223,
+      "shares": 0.564,
+      "multiple": 25,
+      "kind": "same_window_base",
+      "source": "proof-extension/challengers-models.json#companies.2345.base",
+      "q4": [],
+      "gaps": [
+        "25倍為研究折讓"
+      ],
+      "new_price_date": "2026-09-18(Fri)",
+      "new_price": 1855,
+      "new_upside_pct": 38.26254191117553,
+      "old_upside_pct": 39.38968219849488,
+      "candidate_ge_40": false,
+      "model_source_sha256": "9729672947a854e5bae01d264e3e227371b5f237ced21439a80d3c4d5088e128",
+      "price_evidence": {
+        "old_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/twse-20260916.json",
+          "returned_date": "20260916",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "dd50d0643280c00a256a7f105782ad8f2a420afc659f4c9ad5caa242bb3389ff"
+        },
+        "new_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r89-observer/raw/twse-20260918.json",
+          "returned_date": "20260918",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "c983f0b81d790ad8f20bf83ce83986d3dd85b9eee3d9ad4dc4b6c6241d48dcd0"
+        },
+        "secondary_endpoint": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20260901&stockNo=2345&response=json",
+        "secondary_raw_sha256": "d1cbfcbff68718484734186e973c454af1b9f6cdfbe4bf74f6544716bd81c55c",
+        "relation": "同一交易所、不同官方端點；非獨立機構第二源",
+        "matched": true
+      },
+      "coverage_roles": [
+        "direction_2_高速交換器"
+      ],
+      "old_price_date": "2026-09-16(Wed)",
+      "old_price": 1840,
+      "target_class": "adopted_same_window_base",
+      "earnings_window": "2026H2–2027H1",
+      "comparison_source_sha256": "3b1fbc49c3def50fb4761a59d4748a5cc08f20a467cb7418f40188692b82a331"
+    },
+    {
+      "code": "2376",
+      "name": "技嘉",
+      "market": "TWSE",
+      "target": 487,
+      "eps": 31.21,
+      "shares": null,
+      "multiple": null,
+      "kind": "external_target_bridge",
+      "source": "proof-extension/original-candidate-bridge-20260918.json#2376.external_targets[0]",
+      "q4": [],
+      "gaps": [
+        "外部目標期限與倍數配對未閉合；不能視為同窗自建target"
+      ],
+      "new_price_date": "2026-09-18(Fri)",
+      "new_price": 356,
+      "new_upside_pct": 36.79775280898876,
+      "old_upside_pct": 39.142857142857146,
+      "candidate_ge_40": false,
+      "model_source_sha256": "1664f7115dc69dff002d13fa8031496e74af27860bd372500611532c469b9056",
+      "price_evidence": {
+        "old_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/twse-20260916.json",
+          "returned_date": "20260916",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "dd50d0643280c00a256a7f105782ad8f2a420afc659f4c9ad5caa242bb3389ff"
+        },
+        "new_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r89-observer/raw/twse-20260918.json",
+          "returned_date": "20260918",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "c983f0b81d790ad8f20bf83ce83986d3dd85b9eee3d9ad4dc4b6c6241d48dcd0"
+        },
+        "secondary_endpoint": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20260901&stockNo=2376&response=json",
+        "secondary_raw_sha256": "a54d78d97225785c6b255e3e7f8a9e7db6953358bf78244afda3b0b3f4f83240",
+        "relation": "同一交易所、不同官方端點；非獨立機構第二源",
+        "matched": true
+      },
+      "coverage_roles": [
+        "original_grade_A"
+      ],
+      "old_price_date": "2026-09-16(Wed)",
+      "old_price": 350,
+      "target_class": "external_target_reference"
+    },
+    {
+      "code": "6213",
+      "name": "聯茂",
+      "market": "TWSE",
+      "target": 689.1729725571884,
+      "eps": 27.566918902287536,
+      "shares": 0.363597218,
+      "multiple": 25,
+      "kind": "same_window_base",
+      "source": "iteq-common-window.json#scenarios.base",
+      "q4": [],
+      "gaps": [
+        "25倍為研究定價"
+      ],
+      "new_price_date": "2026-09-18(Fri)",
+      "new_price": 505,
+      "new_upside_pct": 36.46989555587887,
+      "old_upside_pct": 25.304176828579706,
+      "candidate_ge_40": false,
+      "model_source_sha256": "5bded72278d31c86f3c36c832a79952ae3557466a789d2d99a6c84f0cae31dfe",
+      "price_evidence": {
+        "old_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/twse-20260916.json",
+          "returned_date": "20260916",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "dd50d0643280c00a256a7f105782ad8f2a420afc659f4c9ad5caa242bb3389ff"
+        },
+        "new_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r89-observer/raw/twse-20260918.json",
+          "returned_date": "20260918",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "c983f0b81d790ad8f20bf83ce83986d3dd85b9eee3d9ad4dc4b6c6241d48dcd0"
+        },
+        "secondary_endpoint": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20260901&stockNo=6213&response=json",
+        "secondary_raw_sha256": "b79cc2240326f5d3eb9c0b4f581288de96d01b30c9aab17a77d7866482c45dac",
+        "relation": "同一交易所、不同官方端點；非獨立機構第二源",
+        "matched": true
+      },
+      "coverage_roles": [
+        "direction_5_CCL"
+      ],
+      "old_price_date": "2026-09-16(Wed)",
+      "old_price": 550,
+      "target_class": "adopted_same_window_base",
+      "earnings_window": "2026H2–2027H1",
+      "comparison_source_sha256": "3b1fbc49c3def50fb4761a59d4748a5cc08f20a467cb7418f40188692b82a331"
+    },
+    {
+      "code": "6781",
+      "name": "AES-KY",
+      "market": "TWSE",
+      "target": 1363.1467136428746,
+      "eps": 56.797779735119775,
+      "shares": 0.0856,
+      "multiple": 24,
+      "kind": "same_window_base",
+      "source": "proof-extension/challengers-models.json#companies.6781.base",
+      "q4": [
+        "缺具名Q4公司事件"
+      ],
+      "gaps": [
+        "24倍缺當期forward錨"
+      ],
+      "new_price_date": "2026-09-18(Fri)",
+      "new_price": 1010,
+      "new_upside_pct": 34.96502115275986,
+      "old_upside_pct": 35.63648891968902,
+      "candidate_ge_40": false,
+      "model_source_sha256": "9729672947a854e5bae01d264e3e227371b5f237ced21439a80d3c4d5088e128",
+      "price_evidence": {
+        "old_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/twse-20260916.json",
+          "returned_date": "20260916",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "dd50d0643280c00a256a7f105782ad8f2a420afc659f4c9ad5caa242bb3389ff"
+        },
+        "new_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r89-observer/raw/twse-20260918.json",
+          "returned_date": "20260918",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "c983f0b81d790ad8f20bf83ce83986d3dd85b9eee3d9ad4dc4b6c6241d48dcd0"
+        },
+        "secondary_endpoint": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20260901&stockNo=6781&response=json",
+        "secondary_raw_sha256": "8947d350ed8373fbe96ad2ca9fc9fee07449dd10ebe8bf8f87db850aa982fa2c",
+        "relation": "同一交易所、不同官方端點；非獨立機構第二源",
+        "matched": true
+      },
+      "coverage_roles": [
+        "direction_8_BBU備援電源"
+      ],
+      "old_price_date": "2026-09-16(Wed)",
+      "old_price": 1005,
+      "target_class": "adopted_same_window_base",
+      "earnings_window": "2026H2–2027H1",
+      "comparison_source_sha256": "3b1fbc49c3def50fb4761a59d4748a5cc08f20a467cb7418f40188692b82a331"
+    },
+    {
+      "code": "2344",
+      "name": "華邦電",
+      "market": "TWSE",
+      "target": 235.42249867915484,
+      "eps": 29.427812334894355,
+      "shares": 4.84,
+      "multiple": 8,
+      "kind": "same_window_cb_low",
+      "source": "proof-extension/latest-comparison.json#winbond_new_cb.rows[assumed_conversion_price=150]",
+      "q4": [
+        "缺具名Q4公司事件"
+      ],
+      "gaps": [
+        "新CB發行與轉換條款未定；採全額轉股低緣"
+      ],
+      "new_price_date": "2026-09-18(Fri)",
+      "new_price": 179.5,
+      "new_upside_pct": 31.154595364431657,
+      "old_upside_pct": 39.30325365630465,
+      "candidate_ge_40": false,
+      "model_source_sha256": "3e1a3d0ba0db28cfa12642d5b4a9b2d3a916d0fa776194cff8454ad1df31a94a",
+      "price_evidence": {
+        "old_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/twse-20260916.json",
+          "returned_date": "20260916",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "dd50d0643280c00a256a7f105782ad8f2a420afc659f4c9ad5caa242bb3389ff"
+        },
+        "new_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r89-observer/raw/twse-20260918.json",
+          "returned_date": "20260918",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "c983f0b81d790ad8f20bf83ce83986d3dd85b9eee3d9ad4dc4b6c6241d48dcd0"
+        },
+        "secondary_endpoint": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20260901&stockNo=2344&response=json",
+        "secondary_raw_sha256": "3f6cb2a0917991bd11b25df76e0c055d24344b9b3fad1cb00852d676bff2ec18",
+        "relation": "同一交易所、不同官方端點；非獨立機構第二源",
+        "matched": true
+      },
+      "coverage_roles": [
+        "direction_4_NOR／一般DRAM"
+      ],
+      "old_price_date": "2026-09-16(Wed)",
+      "old_price": 169,
+      "target_class": "adopted_same_window_base",
+      "earnings_window": "2026H2–2027H1",
+      "comparison_source_sha256": "3b1fbc49c3def50fb4761a59d4748a5cc08f20a467cb7418f40188692b82a331"
+    },
+    {
+      "code": "8210",
+      "name": "勤誠",
+      "market": "TWSE",
+      "target": 1142.5175,
+      "eps": 60.1325,
+      "shares": null,
+      "multiple": 19,
+      "kind": "conditional_sensitivity_base",
+      "source": "proof-extension/original-candidate-bridge-20260918.json#8210.conditional_h2_sensitivity[h2=1.25]",
+      "q4": [],
+      "gaps": [
+        "2026H2 EPS=H1×1.25為條件假設；股數未在橋接檔閉合"
+      ],
+      "new_price_date": "2026-09-18(Fri)",
+      "new_price": 902,
+      "new_upside_pct": 26.664911308203987,
+      "old_upside_pct": 29.39043035107587,
+      "candidate_ge_40": false,
+      "model_source_sha256": "1664f7115dc69dff002d13fa8031496e74af27860bd372500611532c469b9056",
+      "price_evidence": {
+        "old_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/twse-20260916.json",
+          "returned_date": "20260916",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "dd50d0643280c00a256a7f105782ad8f2a420afc659f4c9ad5caa242bb3389ff"
+        },
+        "new_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r89-observer/raw/twse-20260918.json",
+          "returned_date": "20260918",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "c983f0b81d790ad8f20bf83ce83986d3dd85b9eee3d9ad4dc4b6c6241d48dcd0"
+        },
+        "secondary_endpoint": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20260901&stockNo=8210&response=json",
+        "secondary_raw_sha256": "04c7a0f3546db5f15424c26bd54122646718a30ea2d89a2a34d3cbe0d5ba85cb",
+        "relation": "同一交易所、不同官方端點；非獨立機構第二源",
+        "matched": true
+      },
+      "coverage_roles": [
+        "original_grade_B"
+      ],
+      "old_price_date": "2026-09-16(Wed)",
+      "old_price": 883,
+      "target_class": "conditional_model"
+    },
+    {
+      "code": "3017",
+      "name": "奇鋐",
+      "market": "TWSE",
+      "target": 4071.4922527026197,
+      "eps": 135.71640842342066,
+      "shares": 0.4,
+      "multiple": 30,
+      "kind": "same_window_base",
+      "source": "cooling-common-window.json#results.base",
+      "q4": [],
+      "gaps": [
+        "30倍為研究定價"
+      ],
+      "new_price_date": "2026-09-18(Fri)",
+      "new_price": 3430,
+      "new_upside_pct": 18.70239803797724,
+      "old_upside_pct": 28.23597646307463,
+      "candidate_ge_40": false,
+      "model_source_sha256": "e2ea9958d939428cc412412929954f3ade1dc3d452a575a7429ca231a9e445a8",
+      "price_evidence": {
+        "old_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/twse-20260916.json",
+          "returned_date": "20260916",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "dd50d0643280c00a256a7f105782ad8f2a420afc659f4c9ad5caa242bb3389ff"
+        },
+        "new_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r89-observer/raw/twse-20260918.json",
+          "returned_date": "20260918",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "c983f0b81d790ad8f20bf83ce83986d3dd85b9eee3d9ad4dc4b6c6241d48dcd0"
+        },
+        "secondary_endpoint": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20260901&stockNo=3017&response=json",
+        "secondary_raw_sha256": "421c794241e22a32a94ffd35439dbc6b5eb19d5ab14cafe6a397ff867694472f",
+        "relation": "同一交易所、不同官方端點；非獨立機構第二源",
+        "matched": true
+      },
+      "coverage_roles": [
+        "direction_3_散熱"
+      ],
+      "old_price_date": "2026-09-16(Wed)",
+      "old_price": 3175,
+      "target_class": "adopted_same_window_base",
+      "earnings_window": "2026H2–2027H1",
+      "comparison_source_sha256": "3b1fbc49c3def50fb4761a59d4748a5cc08f20a467cb7418f40188692b82a331"
+    },
+    {
+      "code": "6442",
+      "name": "光聖",
+      "market": "TWSE",
+      "target": 1843.9936578350719,
+      "eps": 52.685533081002056,
+      "shares": 0.086817552,
+      "multiple": 35,
+      "kind": "same_window_base",
+      "source": "optical-common-window.json#cases.base",
+      "q4": [],
+      "gaps": [
+        "35倍為研究定價"
+      ],
+      "new_price_date": "2026-09-18(Fri)",
+      "new_price": 1575,
+      "new_upside_pct": 17.078962402226793,
+      "old_upside_pct": 17.078962402226793,
+      "candidate_ge_40": false,
+      "model_source_sha256": "1680a4247d590cd278fc35ab25322f5d8dd1bc7eab70484370e58aed85a0a8d6",
+      "price_evidence": {
+        "old_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/twse-20260916.json",
+          "returned_date": "20260916",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "dd50d0643280c00a256a7f105782ad8f2a420afc659f4c9ad5caa242bb3389ff"
+        },
+        "new_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r89-observer/raw/twse-20260918.json",
+          "returned_date": "20260918",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "c983f0b81d790ad8f20bf83ce83986d3dd85b9eee3d9ad4dc4b6c6241d48dcd0"
+        },
+        "secondary_endpoint": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20260901&stockNo=6442&response=json",
+        "secondary_raw_sha256": "3d2096208022f24f532c9c28ede459456e67502c6cd78a422a9b92ccb6a7b78c",
+        "relation": "同一交易所、不同官方端點；非獨立機構第二源",
+        "matched": true
+      },
+      "coverage_roles": [
+        "direction_6_光通訊／矽光子"
+      ],
+      "old_price_date": "2026-09-16(Wed)",
+      "old_price": 1575,
+      "target_class": "adopted_same_window_base",
+      "earnings_window": "2026H2–2027H1",
+      "comparison_source_sha256": "3b1fbc49c3def50fb4761a59d4748a5cc08f20a467cb7418f40188692b82a331"
+    },
+    {
+      "code": "2330",
+      "name": "台積電",
+      "market": "TWSE",
+      "target": 2778.28,
+      "eps": 111.13,
+      "shares": 25.9323701,
+      "multiple": 25,
+      "kind": "r18_conditional_model",
+      "source": "proof-extension/r18-unmodeled-directions-20260918.json#models[2330]",
+      "q4": [],
+      "gaps": [
+        "Q4 +5%、2027H1持平及正常化業外／歸母留存率皆為研究假設；25倍下未達40%"
+      ],
+      "coverage_roles": [
+        "r18_model",
+        "direction_10_先進封裝"
+      ],
+      "old_price_date": "2026-09-16(Wed)",
+      "old_price": 2380,
+      "new_price_date": "2026-09-18(Fri)",
+      "new_price": 2460,
+      "old_upside_pct": 16.734453781512613,
+      "new_upside_pct": 12.93821138211384,
+      "candidate_ge_40": false,
+      "price_evidence": {
+        "old_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/twse-20260916.json",
+          "returned_date": "20260916",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "dd50d0643280c00a256a7f105782ad8f2a420afc659f4c9ad5caa242bb3389ff"
+        },
+        "new_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r89-observer/raw/twse-20260918.json",
+          "returned_date": "20260918",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "c983f0b81d790ad8f20bf83ce83986d3dd85b9eee3d9ad4dc4b6c6241d48dcd0"
+        },
+        "secondary_endpoint": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20260901&stockNo=2330&response=json",
+        "secondary_raw_sha256": "68d6fb111d0864c2f71e941de652b3f7f867ff21e72c47267b8724574ef863cc",
+        "relation": "同一交易所、不同官方端點；非獨立機構第二源",
+        "matched": true
+      },
+      "model_source_sha256": "be45a84ec06f6860d18841db21852ac2e40c39d285a98cb747887325d00f0b47",
+      "target_class": "conditional_model"
+    },
+    {
+      "code": "3661",
+      "name": "世芯-KY",
+      "market": "TWSE",
+      "target": 3827.2,
+      "eps": 191.36,
+      "shares": null,
+      "multiple": 20,
+      "kind": "conditional_multiple_base",
+      "source": "proof-extension/conditional-candidate-basket-20260918.json#candidates[3661].base_condition_price",
+      "q4": [
+        "缺具名Q4公司事件"
+      ],
+      "gaps": [
+        "20倍為研究定價；股數未在條件籃子閉合"
+      ],
+      "new_price_date": "2026-09-18(Fri)",
+      "new_price": 3540,
+      "new_upside_pct": 8.112994350282477,
+      "old_upside_pct": 14.415545590433476,
+      "candidate_ge_40": false,
+      "model_source_sha256": "64744d6806772a6511afc777e21bcce092c27a1dbf98a41f4721771e560cb2fc",
+      "price_evidence": {
+        "old_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/twse-20260916.json",
+          "returned_date": "20260916",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "dd50d0643280c00a256a7f105782ad8f2a420afc659f4c9ad5caa242bb3389ff"
+        },
+        "new_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r89-observer/raw/twse-20260918.json",
+          "returned_date": "20260918",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "c983f0b81d790ad8f20bf83ce83986d3dd85b9eee3d9ad4dc4b6c6241d48dcd0"
+        },
+        "secondary_endpoint": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20260901&stockNo=3661&response=json",
+        "secondary_raw_sha256": "727bc60ed9d1b02598f38e64b4ed3c388587f43ca2909b297b607d4e5cc4dc3e",
+        "relation": "同一交易所、不同官方端點；非獨立機構第二源",
+        "matched": true
+      },
+      "coverage_roles": [
+        "direction_7_ASIC"
+      ],
+      "old_price_date": "2026-09-16(Wed)",
+      "old_price": 3345,
+      "target_class": "conditional_model"
+    },
+    {
+      "code": "2883",
+      "name": "凱基金",
+      "market": "TWSE",
+      "target": 40.26870405074239,
+      "eps": null,
+      "shares": null,
+      "multiple": 1.592907596943924,
+      "kind": "pb_comparable_base",
+      "source": "proof-extension/r103-financial-pb/comparison.json#rows[code=2882]",
+      "q4": [
+        "缺具名Q4事件"
+      ],
+      "gaps": [
+        "2026-09-18(Fri)同日國泰金PB（110.50／69.37）為研究比較倍數；不是獲利預估"
+      ],
+      "coverage_roles": [
+        "direction_16_金融"
+      ],
+      "old_price_date": "2026-09-16(Wed)",
+      "old_price": 39.15,
+      "new_price_date": "2026-09-18(Fri)",
+      "new_price": 39.3,
+      "old_upside_pct": 2.856984824883504,
+      "new_upside_pct": 2.4648958034157653,
+      "candidate_ge_40": false,
+      "price_evidence": {
+        "old_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/twse-20260916.json",
+          "returned_date": "20260916",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "dd50d0643280c00a256a7f105782ad8f2a420afc659f4c9ad5caa242bb3389ff"
+        },
+        "new_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r89-observer/raw/twse-20260918.json",
+          "returned_date": "20260918",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "c983f0b81d790ad8f20bf83ce83986d3dd85b9eee3d9ad4dc4b6c6241d48dcd0"
+        },
+        "secondary_endpoint": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20260901&stockNo=2883&response=json",
+        "secondary_raw_sha256": "877dbbc6fc91167092dadc45a9bad1ce1dfa1ef48b9dc351a4800693cd34b56e",
+        "relation": "同一交易所、不同官方端點；非獨立機構第二源",
+        "matched": true
+      },
+      "model_source_sha256": "dc893484e1cf3354684e031006918a22fb2321207fff49d8b3f5f1971be3055b",
+      "target_class": "adopted_comparable_base"
+    },
+    {
+      "code": "6274",
+      "name": "台燿",
+      "market": "TPEx",
+      "target": 1372.3189913467204,
+      "eps": 54.892759653868815,
+      "shares": 0.30612675966666664,
+      "multiple": 25,
+      "kind": "same_window_base",
+      "source": "tuc-forward-model.json#case_results.base",
+      "q4": [],
+      "gaps": [
+        "25倍為研究定價"
+      ],
+      "new_price_date": "2026-09-18(Fri)",
+      "new_price": 1370,
+      "new_upside_pct": 0.16926944136645972,
+      "old_upside_pct": -3.0163256998784194,
+      "candidate_ge_40": false,
+      "model_source_sha256": "14ff6947eb7b728b982a34836d09f3f213ffd50182a375ac540bc4ec69ce384b",
+      "price_evidence": {
+        "old_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/tpex-20260916.json",
+          "returned_date": "20260916",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "0021b274aea4addcee4dcb5128a5546732c0f93cdcc3d49e652aaea780ac2b58"
+        },
+        "new_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r89-observer/raw/tpex-20260918.json",
+          "returned_date": "20260918",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "0acbb776858e35770553e50daf2bd723ecae59bbb5a5bc0584f45b7c76ee75f5"
+        },
+        "secondary_endpoint": "https://www.tpex.org.tw/www/zh-tw/afterTrading/tradingStock?code=6274&date=2026%2F09%2F01&response=json",
+        "secondary_raw_sha256": "59feb1788b22e3cea67a5543e115d62f3cc36a338f83e3ef2372b5abf54fc7ed",
+        "relation": "同一交易所、不同官方端點；非獨立機構第二源",
+        "matched": true
+      },
+      "old_price_date": "2026-09-16(Wed)",
+      "old_price": 1415,
+      "coverage_roles": [],
+      "target_class": "adopted_same_window_base",
+      "earnings_window": "2026H2–2027H1",
+      "comparison_source_sha256": "3b1fbc49c3def50fb4761a59d4748a5cc08f20a467cb7418f40188692b82a331"
+    },
+    {
+      "code": "1519",
+      "name": "華城",
+      "market": "TWSE",
+      "target": 427.98,
+      "eps": 14.27,
+      "shares": 0.347468929,
+      "multiple": 30,
+      "kind": "r18_conditional_model",
+      "source": "proof-extension/r18-unmodeled-directions-20260918.json#models[1519]",
+      "q4": [],
+      "gaps": [
+        "12.5%成長與Q2淨利率外推為研究假設；工程認列時點不等於訂單能見度"
+      ],
+      "coverage_roles": [
+        "r18_model",
+        "direction_12_重電／電網"
+      ],
+      "old_price_date": "2026-09-16(Wed)",
+      "old_price": 706,
+      "new_price_date": "2026-09-18(Fri)",
+      "new_price": 721,
+      "old_upside_pct": -39.37960339943343,
+      "new_upside_pct": -40.640776699029125,
+      "candidate_ge_40": false,
+      "price_evidence": {
+        "old_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/twse-20260916.json",
+          "returned_date": "20260916",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "dd50d0643280c00a256a7f105782ad8f2a420afc659f4c9ad5caa242bb3389ff"
+        },
+        "new_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r89-observer/raw/twse-20260918.json",
+          "returned_date": "20260918",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "c983f0b81d790ad8f20bf83ce83986d3dd85b9eee3d9ad4dc4b6c6241d48dcd0"
+        },
+        "secondary_endpoint": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20260901&stockNo=1519&response=json",
+        "secondary_raw_sha256": "65b5b19b5f6b0b2269e0f46ec6e5cd4383957d259c25b98e48e07218ef040f69",
+        "relation": "同一交易所、不同官方端點；非獨立機構第二源",
+        "matched": true
+      },
+      "model_source_sha256": "be45a84ec06f6860d18841db21852ac2e40c39d285a98cb747887325d00f0b47",
+      "target_class": "conditional_model",
+      "share_correction": {
+        "effective_date": "2026-09-04(Fri)",
+        "original_shares": 315880844,
+        "stock_dividend_shares": 31588085,
+        "source": "https://www.moneydj.com/KMDJ/news/newsviewer.aspx?a=a36754f2-929a-45a8-9b33-2b692384a6b2",
+        "source_type": "2026-08-31(Mon) 公司公開資訊觀測站公告轉載；新股9/4上市，早於9/16估值日",
+        "correction": "R79修正舊分母315880800；營運假設與30倍研究倍數不變"
+      }
+    },
+    {
+      "code": "1560",
+      "name": "中砂",
+      "market": "TWSE",
+      "target": 538.0098296832001,
+      "eps": 17.933660989440003,
+      "shares": 0.154,
+      "multiple": 30,
+      "kind": "same_window_base",
+      "source": "proof-extension/challengers-models.json#companies.1560.base",
+      "q4": [],
+      "gaps": [
+        "30倍為研究定價；基準價低於現價"
+      ],
+      "new_price_date": "2026-09-18(Fri)",
+      "new_price": 896,
+      "new_upside_pct": -39.95426007999999,
+      "old_upside_pct": -27.39408506299593,
+      "candidate_ge_40": false,
+      "model_source_sha256": "9729672947a854e5bae01d264e3e227371b5f237ced21439a80d3c4d5088e128",
+      "price_evidence": {
+        "old_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/twse-20260916.json",
+          "returned_date": "20260916",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "dd50d0643280c00a256a7f105782ad8f2a420afc659f4c9ad5caa242bb3389ff"
+        },
+        "new_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r89-observer/raw/twse-20260918.json",
+          "returned_date": "20260918",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "c983f0b81d790ad8f20bf83ce83986d3dd85b9eee3d9ad4dc4b6c6241d48dcd0"
+        },
+        "secondary_endpoint": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20260901&stockNo=1560&response=json",
+        "secondary_raw_sha256": "734cc90dd601c776954acf8d9a733ed6e24781afa72217f6fc5d46edbf9883bc",
+        "relation": "同一交易所、不同官方端點；非獨立機構第二源",
+        "matched": true
+      },
+      "coverage_roles": [
+        "direction_9_半導體製程耗材"
+      ],
+      "old_price_date": "2026-09-16(Wed)",
+      "old_price": 741,
+      "target_class": "adopted_same_window_base",
+      "earnings_window": "2026H2–2027H1",
+      "comparison_source_sha256": "3b1fbc49c3def50fb4761a59d4748a5cc08f20a467cb7418f40188692b82a331"
+    },
+    {
+      "code": "3037",
+      "name": "欣興",
+      "market": "TWSE",
+      "target": 550.26,
+      "eps": 22.01,
+      "shares": 1.5913226,
+      "multiple": 25,
+      "kind": "r18_conditional_model",
+      "source": "proof-extension/r18-unmodeled-directions-20260918.json#models[3037]",
+      "q4": [],
+      "gaps": [
+        "Q3至Q4毛利26–27%與後續持平為研究假設；Q2 EPS含大額處分與評價收益"
+      ],
+      "coverage_roles": [
+        "r18_model",
+        "direction_11_ABF載板"
+      ],
+      "old_price_date": "2026-09-16(Wed)",
+      "old_price": 961,
+      "new_price_date": "2026-09-18(Fri)",
+      "new_price": 981,
+      "old_upside_pct": -42.74089490114464,
+      "new_upside_pct": -43.908256880733944,
+      "candidate_ge_40": false,
+      "price_evidence": {
+        "old_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/twse-20260916.json",
+          "returned_date": "20260916",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "dd50d0643280c00a256a7f105782ad8f2a420afc659f4c9ad5caa242bb3389ff"
+        },
+        "new_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r89-observer/raw/twse-20260918.json",
+          "returned_date": "20260918",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "c983f0b81d790ad8f20bf83ce83986d3dd85b9eee3d9ad4dc4b6c6241d48dcd0"
+        },
+        "secondary_endpoint": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20260901&stockNo=3037&response=json",
+        "secondary_raw_sha256": "54f295da2f741c4628e12c8349c642c14c4685b2ebaa48ad886df2448309029d",
+        "relation": "同一交易所、不同官方端點；非獨立機構第二源",
+        "matched": true
+      },
+      "model_source_sha256": "be45a84ec06f6860d18841db21852ac2e40c39d285a98cb747887325d00f0b47",
+      "target_class": "conditional_model"
+    },
+    {
+      "code": "3211",
+      "name": "順達",
+      "market": "TPEx",
+      "target": 176.35,
+      "eps": 7.35,
+      "shares": 0.154394021,
+      "multiple": 24,
+      "kind": "r18_conditional_model",
+      "source": "proof-extension/r18-unmodeled-directions-20260918.json#models[3211]",
+      "q4": [],
+      "gaps": [
+        "Q3至2027H1營收與6.5–7%淨利率為研究假設；24倍取自AES比較而非公司指引"
+      ],
+      "coverage_roles": [
+        "r18_model"
+      ],
+      "old_price_date": "2026-09-16(Wed)",
+      "old_price": 370,
+      "new_price_date": "2026-09-18(Fri)",
+      "new_price": 368,
+      "old_upside_pct": -52.33783783783784,
+      "new_upside_pct": -52.07880434782609,
+      "candidate_ge_40": false,
+      "price_evidence": {
+        "old_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/tpex-20260916.json",
+          "returned_date": "20260916",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "0021b274aea4addcee4dcb5128a5546732c0f93cdcc3d49e652aaea780ac2b58"
+        },
+        "new_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r89-observer/raw/tpex-20260918.json",
+          "returned_date": "20260918",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "0acbb776858e35770553e50daf2bd723ecae59bbb5a5bc0584f45b7c76ee75f5"
+        },
+        "secondary_endpoint": "https://www.tpex.org.tw/www/zh-tw/afterTrading/tradingStock?code=3211&date=2026%2F09%2F01&response=json",
+        "secondary_raw_sha256": "dad9c276b3aabbeef8eeb51d72d8eeebb351115f7c2784804c61739ea64cb675",
+        "relation": "同一交易所、不同官方端點；非獨立機構第二源",
+        "matched": true
+      },
+      "model_source_sha256": "be45a84ec06f6860d18841db21852ac2e40c39d285a98cb747887325d00f0b47",
+      "target_class": "conditional_model"
+    },
+    {
+      "code": "8227",
+      "name": "巨有科技",
+      "market": "TPEx",
+      "target": 117.96,
+      "eps": 3.93,
+      "shares": 0.039543,
+      "multiple": 30,
+      "kind": "r18_conditional_model",
+      "source": "proof-extension/r18-unmodeled-directions-20260918.json#models[8227]",
+      "q4": [],
+      "gaps": [
+        "Q4 4nm NRE時點、20%毛利率與2027營收皆為研究假設；Q2獲利59%來自業外"
+      ],
+      "coverage_roles": [
+        "r18_model"
+      ],
+      "old_price_date": "2026-09-16(Wed)",
+      "old_price": 272,
+      "new_price_date": "2026-09-18(Fri)",
+      "new_price": 279,
+      "old_upside_pct": -56.63235294117648,
+      "new_upside_pct": -57.72043010752688,
+      "candidate_ge_40": false,
+      "price_evidence": {
+        "old_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/tpex-20260916.json",
+          "returned_date": "20260916",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "0021b274aea4addcee4dcb5128a5546732c0f93cdcc3d49e652aaea780ac2b58"
+        },
+        "new_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r89-observer/raw/tpex-20260918.json",
+          "returned_date": "20260918",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "0acbb776858e35770553e50daf2bd723ecae59bbb5a5bc0584f45b7c76ee75f5"
+        },
+        "secondary_endpoint": "https://www.tpex.org.tw/www/zh-tw/afterTrading/tradingStock?code=8227&date=2026%2F09%2F01&response=json",
+        "secondary_raw_sha256": "aedfa24017e678a88a971c8b8282e1ca8acd7d3c41499eed044ef30130730bc4",
+        "relation": "同一交易所、不同官方端點；非獨立機構第二源",
+        "matched": true
+      },
+      "model_source_sha256": "be45a84ec06f6860d18841db21852ac2e40c39d285a98cb747887325d00f0b47",
+      "target_class": "conditional_model"
+    },
+    {
+      "code": "3491",
+      "name": "昇達科",
+      "market": "TPEx",
+      "target": 563.32,
+      "eps": 16.09,
+      "shares": 0.068805125,
+      "multiple": 35,
+      "kind": "r18_conditional_model",
+      "source": "proof-extension/r18-unmodeled-directions-20260918.json#models[3491]",
+      "q4": [],
+      "gaps": [
+        "Q4營收11億及2027H1成長20%為研究假設；巨頻少數股權未扣，模型偏樂觀"
+      ],
+      "coverage_roles": [
+        "r18_model",
+        "direction_20_低軌衛星"
+      ],
+      "old_price_date": "2026-09-16(Wed)",
+      "old_price": 1440,
+      "new_price_date": "2026-09-18(Fri)",
+      "new_price": 1565,
+      "old_upside_pct": -60.88055555555556,
+      "new_upside_pct": -64.00511182108626,
+      "candidate_ge_40": false,
+      "price_evidence": {
+        "old_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/tpex-20260916.json",
+          "returned_date": "20260916",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "0021b274aea4addcee4dcb5128a5546732c0f93cdcc3d49e652aaea780ac2b58"
+        },
+        "new_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r89-observer/raw/tpex-20260918.json",
+          "returned_date": "20260918",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "0acbb776858e35770553e50daf2bd723ecae59bbb5a5bc0584f45b7c76ee75f5"
+        },
+        "secondary_endpoint": "https://www.tpex.org.tw/www/zh-tw/afterTrading/tradingStock?code=3491&date=2026%2F09%2F01&response=json",
+        "secondary_raw_sha256": "b561150c535afac0802fef462fd5b2227017a8a90da3bc4ee0b1697989936899",
+        "relation": "同一交易所、不同官方端點；非獨立機構第二源",
+        "matched": true
+      },
+      "model_source_sha256": "be45a84ec06f6860d18841db21852ac2e40c39d285a98cb747887325d00f0b47",
+      "target_class": "conditional_model"
+    },
+    {
+      "code": "3081",
+      "name": "聯亞",
+      "market": "TPEx",
+      "target": 897.96,
+      "eps": 25.66,
+      "shares": 0.101769004,
+      "multiple": 35,
+      "kind": "r18_conditional_model",
+      "source": "proof-extension/r18-unmodeled-directions-20260918.json#models[3081]",
+      "q4": [],
+      "gaps": [
+        "Q4至2027Q2各季+10%為研究假設，35倍亦非公司指引；達+40%需約153倍"
+      ],
+      "coverage_roles": [
+        "r18_model"
+      ],
+      "old_price_date": "2026-09-16(Wed)",
+      "old_price": 2805,
+      "new_price_date": "2026-09-18(Fri)",
+      "new_price": 2880,
+      "old_upside_pct": -67.98716577540107,
+      "new_upside_pct": -68.82083333333333,
+      "candidate_ge_40": false,
+      "price_evidence": {
+        "old_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/tpex-20260916.json",
+          "returned_date": "20260916",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "0021b274aea4addcee4dcb5128a5546732c0f93cdcc3d49e652aaea780ac2b58"
+        },
+        "new_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r89-observer/raw/tpex-20260918.json",
+          "returned_date": "20260918",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "0acbb776858e35770553e50daf2bd723ecae59bbb5a5bc0584f45b7c76ee75f5"
+        },
+        "secondary_endpoint": "https://www.tpex.org.tw/www/zh-tw/afterTrading/tradingStock?code=3081&date=2026%2F09%2F01&response=json",
+        "secondary_raw_sha256": "9c5c7d2c97f7163a6a4303ab9b66f92c3e1511a58ced2a1a971e7db35c1651e8",
+        "relation": "同一交易所、不同官方端點；非獨立機構第二源",
+        "matched": true
+      },
+      "model_source_sha256": "be45a84ec06f6860d18841db21852ac2e40c39d285a98cb747887325d00f0b47",
+      "target_class": "conditional_model"
+    },
+    {
+      "code": "1303",
+      "name": "南亞",
+      "market": "TWSE",
+      "target": null,
+      "eps": null,
+      "shares": null,
+      "multiple": null,
+      "kind": "direction_representative_no_target",
+      "source": "proof-extension/r18-direction-evidence-matrix-20260918.json",
+      "q4": [
+        "缺具名Q4事件"
+      ],
+      "gaps": [
+        "個人舊交易非本輪估值"
+      ],
+      "coverage_roles": [
+        "direction_19_塑化"
+      ],
+      "old_price_date": "2026-09-16(Wed)",
+      "old_price": 224,
+      "new_price_date": "2026-09-18(Fri)",
+      "new_price": 238,
+      "old_upside_pct": null,
+      "new_upside_pct": null,
+      "candidate_ge_40": false,
+      "price_evidence": {
+        "old_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/twse-20260916.json",
+          "returned_date": "20260916",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "dd50d0643280c00a256a7f105782ad8f2a420afc659f4c9ad5caa242bb3389ff"
+        },
+        "new_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r89-observer/raw/twse-20260918.json",
+          "returned_date": "20260918",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "c983f0b81d790ad8f20bf83ce83986d3dd85b9eee3d9ad4dc4b6c6241d48dcd0"
+        },
+        "secondary_endpoint": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20260901&stockNo=1303&response=json",
+        "secondary_raw_sha256": "5e22a5c2b2763f3a4028af209bd5f318f2dd160ed4e5de90ace198a010abe9b2",
+        "relation": "同一交易所、不同官方端點；非獨立機構第二源",
+        "matched": true
+      },
+      "model_source_sha256": "dc893484e1cf3354684e031006918a22fb2321207fff49d8b3f5f1971be3055b",
+      "target_class": "target_missing"
+    },
+    {
+      "code": "2327",
+      "name": "國巨",
+      "market": "TWSE",
+      "target": 480.48694968699243,
+      "eps": 18.480267295653555,
+      "shares": 2.053641,
+      "multiple": 26,
+      "kind": "same_window_base",
+      "source": "proof-extension/r82-yageo-zerone-contract.json#companies[2327]",
+      "q4": [
+        "缺具名Q4事件"
+      ],
+      "gaps": [
+        "9/15凱美TTM 28.25倍取約8%研究折讓為26倍；國巨自身TTM 36.16倍只作交叉參考",
+        "基準target低於9/18現價"
+      ],
+      "coverage_roles": [
+        "direction_14_被動元件"
+      ],
+      "old_price_date": "2026-09-16(Wed)",
+      "old_price": 536,
+      "new_price_date": "2026-09-18(Fri)",
+      "new_price": 550,
+      "old_upside_pct": -10.356912371829774,
+      "new_upside_pct": -12.638736420546826,
+      "candidate_ge_40": false,
+      "price_evidence": {
+        "old_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/twse-20260916.json",
+          "returned_date": "20260916",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "dd50d0643280c00a256a7f105782ad8f2a420afc659f4c9ad5caa242bb3389ff"
+        },
+        "new_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r89-observer/raw/twse-20260918.json",
+          "returned_date": "20260918",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "c983f0b81d790ad8f20bf83ce83986d3dd85b9eee3d9ad4dc4b6c6241d48dcd0"
+        },
+        "secondary_endpoint": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20260901&stockNo=2327&response=json",
+        "secondary_raw_sha256": "2c1e9b6ce1ab01a4b45909943d6727b9491c7d19a2a9d299a71408b0fad057df",
+        "relation": "同一交易所、不同官方端點；非獨立機構第二源",
+        "matched": true
+      },
+      "model_source_sha256": "96d4fd4ce82d6fd4bdc6150d9f76846144cb5f66e3857a3e9a510f8415595d10",
+      "target_class": "adopted_same_window_base",
+      "earnings_window": "2026H2–2027H1",
+      "comparison_source_sha256": "3b1fbc49c3def50fb4761a59d4748a5cc08f20a467cb7418f40188692b82a331"
+    },
+    {
+      "code": "2356",
+      "name": "英業達",
+      "market": "TWSE",
+      "target": null,
+      "eps": null,
+      "shares": null,
+      "multiple": null,
+      "kind": "original_candidate_no_current_target",
+      "source": "../../../../../../podcast/source-artifacts/2026-05-28-a-grade-doubler.md",
+      "q4": [],
+      "gaps": [
+        "沒有已採用的2026H2–2027H1固定target模型"
+      ],
+      "coverage_roles": [
+        "original_grade_B"
+      ],
+      "old_price_date": "2026-09-16(Wed)",
+      "old_price": 61.7,
+      "new_price_date": "2026-09-18(Fri)",
+      "new_price": 61.7,
+      "old_upside_pct": null,
+      "new_upside_pct": null,
+      "candidate_ge_40": false,
+      "price_evidence": {
+        "old_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/twse-20260916.json",
+          "returned_date": "20260916",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "dd50d0643280c00a256a7f105782ad8f2a420afc659f4c9ad5caa242bb3389ff"
+        },
+        "new_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r89-observer/raw/twse-20260918.json",
+          "returned_date": "20260918",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "c983f0b81d790ad8f20bf83ce83986d3dd85b9eee3d9ad4dc4b6c6241d48dcd0"
+        },
+        "secondary_endpoint": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20260901&stockNo=2356&response=json",
+        "secondary_raw_sha256": "47a75f93784f93c2e2f7ddfb3a191d7334d2463f9c1968ce704986cf64ffa529",
+        "relation": "同一交易所、不同官方端點；非獨立機構第二源",
+        "matched": true
+      },
+      "model_source_sha256": "2b5be2f9190699e84558a4b87da9990f65bbc41d31ff1cca1e7942bb6d587223",
+      "target_class": "target_missing"
+    },
+    {
+      "code": "2404",
+      "name": "漢唐",
+      "market": "TWSE",
+      "target": 1152.0951575776558,
+      "eps": 62.30909451474612,
+      "shares": 0.190586698,
+      "multiple": 18.49,
+      "kind": "same_window_base",
+      "source": "proof-extension/latest-comparison.json#comparable_models[2404]",
+      "q4": [
+        "缺具名Q4事件"
+      ],
+      "gaps": [
+        "2026-09-16(Wed)官方同日PE；七家同業集合與中位數18.49倍為研究選擇"
+      ],
+      "coverage_roles": [
+        "direction_13_先進製程廠務"
+      ],
+      "old_price_date": "2026-09-16(Wed)",
+      "old_price": 1035,
+      "new_price_date": "2026-09-18(Fri)",
+      "new_price": 1125,
+      "old_upside_pct": 11.313541794942594,
+      "new_upside_pct": 2.408458451347184,
+      "candidate_ge_40": false,
+      "price_evidence": {
+        "old_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/twse-20260916.json",
+          "returned_date": "20260916",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "dd50d0643280c00a256a7f105782ad8f2a420afc659f4c9ad5caa242bb3389ff"
+        },
+        "new_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r89-observer/raw/twse-20260918.json",
+          "returned_date": "20260918",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "c983f0b81d790ad8f20bf83ce83986d3dd85b9eee3d9ad4dc4b6c6241d48dcd0"
+        },
+        "secondary_endpoint": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20260901&stockNo=2404&response=json",
+        "secondary_raw_sha256": "6cadc1614a51d2832f340ec2bf0ee4090a967f19b57e34aa62e323458022e1fc",
+        "relation": "同一交易所、不同官方端點；非獨立機構第二源",
+        "matched": true
+      },
+      "model_source_sha256": "ebd41060a8b3dfab93fc6704779842fb0296b66bc74a14a294a8e651d61379aa",
+      "target_class": "adopted_same_window_base",
+      "earnings_window": "2026H2–2027H1",
+      "comparison_source_sha256": "3b1fbc49c3def50fb4761a59d4748a5cc08f20a467cb7418f40188692b82a331"
+    },
+    {
+      "code": "2451",
+      "name": "創見",
+      "market": "TWSE",
+      "target": null,
+      "eps": null,
+      "shares": null,
+      "multiple": null,
+      "kind": "original_candidate_no_current_target",
+      "source": "../../../../../../podcast/source-artifacts/2026-05-28-a-grade-doubler.md",
+      "q4": [],
+      "gaps": [
+        "沒有已採用的2026H2–2027H1固定target模型"
+      ],
+      "coverage_roles": [
+        "original_grade_B"
+      ],
+      "old_price_date": "2026-09-16(Wed)",
+      "old_price": 282.5,
+      "new_price_date": "2026-09-18(Fri)",
+      "new_price": 283,
+      "old_upside_pct": null,
+      "new_upside_pct": null,
+      "candidate_ge_40": false,
+      "price_evidence": {
+        "old_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/twse-20260916.json",
+          "returned_date": "20260916",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "dd50d0643280c00a256a7f105782ad8f2a420afc659f4c9ad5caa242bb3389ff"
+        },
+        "new_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r89-observer/raw/twse-20260918.json",
+          "returned_date": "20260918",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "c983f0b81d790ad8f20bf83ce83986d3dd85b9eee3d9ad4dc4b6c6241d48dcd0"
+        },
+        "secondary_endpoint": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20260901&stockNo=2451&response=json",
+        "secondary_raw_sha256": "cc35d1805a44ca89ab0a21d11a744226609b52773eaa150b02408699b2e585c8",
+        "relation": "同一交易所、不同官方端點；非獨立機構第二源",
+        "matched": true
+      },
+      "model_source_sha256": "2b5be2f9190699e84558a4b87da9990f65bbc41d31ff1cca1e7942bb6d587223",
+      "target_class": "target_missing"
+    },
+    {
+      "code": "3029",
+      "name": "零壹",
+      "market": "TWSE",
+      "target": 124.26175363500603,
+      "eps": 7.352766487278464,
+      "shares": 0.166181,
+      "multiple": 16.9,
+      "kind": "same_window_base",
+      "source": "proof-extension/r82-yageo-zerone-contract.json#companies[3029]",
+      "q4": [
+        "缺具名Q4事件"
+      ],
+      "gaps": [
+        "9/15零壹自身TTM 16.90倍套同窗EPS；獲利窗口不同，屬研究假設",
+        "基準target低於9/18現價"
+      ],
+      "coverage_roles": [
+        "direction_17_資訊服務"
+      ],
+      "old_price_date": "2026-09-16(Wed)",
+      "old_price": 119.5,
+      "new_price_date": "2026-09-18(Fri)",
+      "new_price": 125,
+      "old_upside_pct": 3.984731075318848,
+      "new_upside_pct": -0.5905970919951709,
+      "candidate_ge_40": false,
+      "price_evidence": {
+        "old_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/twse-20260916.json",
+          "returned_date": "20260916",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "dd50d0643280c00a256a7f105782ad8f2a420afc659f4c9ad5caa242bb3389ff"
+        },
+        "new_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r89-observer/raw/twse-20260918.json",
+          "returned_date": "20260918",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "c983f0b81d790ad8f20bf83ce83986d3dd85b9eee3d9ad4dc4b6c6241d48dcd0"
+        },
+        "secondary_endpoint": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20260901&stockNo=3029&response=json",
+        "secondary_raw_sha256": "a5722372bc6b6dfb35f83cae1f2137224adc499fa8d1f79965eb867732437e72",
+        "relation": "同一交易所、不同官方端點；非獨立機構第二源",
+        "matched": true
+      },
+      "model_source_sha256": "96d4fd4ce82d6fd4bdc6150d9f76846144cb5f66e3857a3e9a510f8415595d10",
+      "target_class": "adopted_same_window_base",
+      "earnings_window": "2026H2–2027H1",
+      "comparison_source_sha256": "3b1fbc49c3def50fb4761a59d4748a5cc08f20a467cb7418f40188692b82a331"
+    },
+    {
+      "code": "3163",
+      "name": "波若威",
+      "market": "TPEx",
+      "target": null,
+      "eps": null,
+      "shares": 0.09463537,
+      "multiple": null,
+      "kind": "r18_unqualified_no_target",
+      "source": "proof-extension/r18-unmodeled-directions-20260918.json#models[3163]",
+      "q4": [],
+      "gaps": [
+        "H1 2026 報表 EPS 3.96 元，但營業利益只有 45.1 百萬元（H1 營收 1,247.9 百萬、營益率 3.6%）；稅前 346.5 百萬元裡 301.4 百萬元是業外（Q1 217.6、Q2 83.8，主要為金融資產評價）。本業 EPS 只有約 0.38 元／半年，業外評價不能往前推四季。分子是評價損益不是營運，所以不建同窗 PE 模型。"
+      ],
+      "coverage_roles": [
+        "r18_model"
+      ],
+      "old_price_date": "2026-09-16(Wed)",
+      "old_price": 663,
+      "new_price_date": "2026-09-18(Fri)",
+      "new_price": 665,
+      "old_upside_pct": null,
+      "new_upside_pct": null,
+      "candidate_ge_40": false,
+      "price_evidence": {
+        "old_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/tpex-20260916.json",
+          "returned_date": "20260916",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "0021b274aea4addcee4dcb5128a5546732c0f93cdcc3d49e652aaea780ac2b58"
+        },
+        "new_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r89-observer/raw/tpex-20260918.json",
+          "returned_date": "20260918",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "0acbb776858e35770553e50daf2bd723ecae59bbb5a5bc0584f45b7c76ee75f5"
+        },
+        "secondary_endpoint": "https://www.tpex.org.tw/www/zh-tw/afterTrading/tradingStock?code=3163&date=2026%2F09%2F01&response=json",
+        "secondary_raw_sha256": "0594ce51b0c94b603c969d8983e26e0065bf9e1e18b133e38f34c93a8aefed94",
+        "relation": "同一交易所、不同官方端點；非獨立機構第二源",
+        "matched": true
+      },
+      "model_source_sha256": "b29ad5bf800daf8e892ea911f9e908e283bc03541ab3c7d37186e02b4ee72e86",
+      "target_class": "target_missing"
+    },
+    {
+      "code": "3324",
+      "name": "雙鴻",
+      "market": "TPEx",
+      "target": null,
+      "eps": null,
+      "shares": null,
+      "multiple": null,
+      "kind": "external_cases_no_selected_base",
+      "source": "../cooling-ccl-valuation-inputs.json#companies[3324]",
+      "q4": [],
+      "gaps": [
+        "外部估值案例並存但base_case_selected=null"
+      ],
+      "coverage_roles": [
+        "original_grade_B"
+      ],
+      "old_price_date": "2026-09-16(Wed)",
+      "old_price": 1360,
+      "new_price_date": "2026-09-18(Fri)",
+      "new_price": 1480,
+      "old_upside_pct": null,
+      "new_upside_pct": null,
+      "candidate_ge_40": false,
+      "price_evidence": {
+        "old_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/tpex-20260916.json",
+          "returned_date": "20260916",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "0021b274aea4addcee4dcb5128a5546732c0f93cdcc3d49e652aaea780ac2b58"
+        },
+        "new_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r89-observer/raw/tpex-20260918.json",
+          "returned_date": "20260918",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "0acbb776858e35770553e50daf2bd723ecae59bbb5a5bc0584f45b7c76ee75f5"
+        },
+        "secondary_endpoint": "https://www.tpex.org.tw/www/zh-tw/afterTrading/tradingStock?code=3324&date=2026%2F09%2F01&response=json",
+        "secondary_raw_sha256": "e65a4b3910abcda61c01dd3ecf6bbe5785824b662d1a9113d3abfdc1c5f72691",
+        "relation": "同一交易所、不同官方端點；非獨立機構第二源",
+        "matched": true
+      },
+      "model_source_sha256": "ec6f2fe535c464f33d29bdaa7882d3bede4ee3a1dd9edd26133b7f52bb7d1944",
+      "target_class": "target_missing"
+    },
+    {
+      "code": "3363",
+      "name": "上詮",
+      "market": "TPEx",
+      "target": null,
+      "eps": null,
+      "shares": 0.113640567,
+      "multiple": null,
+      "kind": "r18_unqualified_no_target",
+      "source": "proof-extension/r18-unmodeled-directions-20260918.json#models[3363]",
+      "q4": [],
+      "gaps": [
+        "H1 2026 官方 EPS −1.20 元（Q1 −0.98、Q2 −0.22），Q2 毛利只剩 0.98 百萬元（GM 0.23%）；沒有正的獲利基底、沒有公司獲利指引，唯一外部 2026 EPS 2.69 元是 2025-12-31 匿名法人估計且已被 H1 虧損否證。用 PE 建同窗模型會是憑空造分子。"
+      ],
+      "coverage_roles": [
+        "r18_model"
+      ],
+      "old_price_date": "2026-09-16(Wed)",
+      "old_price": 684,
+      "new_price_date": "2026-09-18(Fri)",
+      "new_price": 683,
+      "old_upside_pct": null,
+      "new_upside_pct": null,
+      "candidate_ge_40": false,
+      "price_evidence": {
+        "old_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/tpex-20260916.json",
+          "returned_date": "20260916",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "0021b274aea4addcee4dcb5128a5546732c0f93cdcc3d49e652aaea780ac2b58"
+        },
+        "new_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r89-observer/raw/tpex-20260918.json",
+          "returned_date": "20260918",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "0acbb776858e35770553e50daf2bd723ecae59bbb5a5bc0584f45b7c76ee75f5"
+        },
+        "secondary_endpoint": "https://www.tpex.org.tw/www/zh-tw/afterTrading/tradingStock?code=3363&date=2026%2F09%2F01&response=json",
+        "secondary_raw_sha256": "5eb006a78d5ef92972c1fe14365bb49e5571b3af6ac8023dbf5458f8ed3a291e",
+        "relation": "同一交易所、不同官方端點；非獨立機構第二源",
+        "matched": true
+      },
+      "model_source_sha256": "b29ad5bf800daf8e892ea911f9e908e283bc03541ab3c7d37186e02b4ee72e86",
+      "target_class": "target_missing"
+    },
+    {
+      "code": "3443",
+      "name": "創意",
+      "market": "TWSE",
+      "target": null,
+      "eps": 58.2846491625655,
+      "shares": 0.13431788712229345,
+      "multiple": null,
+      "kind": "same_window_earnings_only",
+      "source": "asic-common-window.json#scenarios.base",
+      "q4": [],
+      "gaps": [
+        "前瞻倍數未校準，原模型沒有可採基準target"
+      ],
+      "new_price_date": "2026-09-18(Fri)",
+      "new_price": 7150,
+      "new_upside_pct": null,
+      "old_upside_pct": null,
+      "candidate_ge_40": false,
+      "model_source_sha256": "939a835d32a8adb28e78cdf9b8843525748034638719856f77c81505d6256da1",
+      "price_evidence": {
+        "old_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/twse-20260916.json",
+          "returned_date": "20260916",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "dd50d0643280c00a256a7f105782ad8f2a420afc659f4c9ad5caa242bb3389ff"
+        },
+        "new_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r89-observer/raw/twse-20260918.json",
+          "returned_date": "20260918",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "c983f0b81d790ad8f20bf83ce83986d3dd85b9eee3d9ad4dc4b6c6241d48dcd0"
+        },
+        "secondary_endpoint": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20260901&stockNo=3443&response=json",
+        "secondary_raw_sha256": "c16a23240d2367082e30fae5e14ed4269f3ef2b1a2fff94e22716cc1f3fbd541",
+        "relation": "同一交易所、不同官方端點；非獨立機構第二源",
+        "matched": true
+      },
+      "old_price_date": "2026-09-16(Wed)",
+      "old_price": 6170,
+      "coverage_roles": [],
+      "target_class": "target_missing"
+    },
+    {
+      "code": "6446",
+      "name": "藥華藥",
+      "market": "TWSE",
+      "target": 1143.8371245519597,
+      "eps": 28.59592811379899,
+      "shares": 0.422434636,
+      "multiple": 40,
+      "kind": "same_window_base",
+      "source": "proof-extension/latest-comparison.json#comparable_models[6446]",
+      "q4": [
+        "Q4事件已具名定日，獲利連結未量化"
+      ],
+      "gaps": [
+        "40倍研究定價；錨定2027FY，非2026H2–2027H1同窗券商估值；2027H1年增30%為研究假設",
+        "基準target低於9/18現價"
+      ],
+      "coverage_roles": [
+        "direction_15_藥品／CDMO",
+        "original_grade_B"
+      ],
+      "old_price_date": "2026-09-16(Wed)",
+      "old_price": 1205,
+      "new_price_date": "2026-09-18(Fri)",
+      "new_price": 1180,
+      "old_upside_pct": -5.075757298592554,
+      "new_upside_pct": -3.064650461698326,
+      "candidate_ge_40": false,
+      "price_evidence": {
+        "old_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/twse-20260916.json",
+          "returned_date": "20260916",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "dd50d0643280c00a256a7f105782ad8f2a420afc659f4c9ad5caa242bb3389ff"
+        },
+        "new_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r89-observer/raw/twse-20260918.json",
+          "returned_date": "20260918",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "c983f0b81d790ad8f20bf83ce83986d3dd85b9eee3d9ad4dc4b6c6241d48dcd0"
+        },
+        "secondary_endpoint": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20260901&stockNo=6446&response=json",
+        "secondary_raw_sha256": "931a113a4a9d47956666a3d8427067c56524b5635890411c7bbfb20ca725dd37",
+        "relation": "同一交易所、不同官方端點；非獨立機構第二源",
+        "matched": true
+      },
+      "model_source_sha256": "bc73acc0823f6f33bfd39d7a79bf4cf1484955a691a17bb2c63434b38245cd40",
+      "target_class": "adopted_same_window_base",
+      "earnings_window": "2026H2–2027H1",
+      "comparison_source_sha256": "3b1fbc49c3def50fb4761a59d4748a5cc08f20a467cb7418f40188692b82a331"
+    },
+    {
+      "code": "6782",
+      "name": "視陽",
+      "market": "TWSE",
+      "target": null,
+      "eps": null,
+      "shares": null,
+      "multiple": null,
+      "kind": "direction_representative_no_target",
+      "source": "proof-extension/r18-direction-evidence-matrix-20260918.json",
+      "q4": [
+        "缺具名Q4事件"
+      ],
+      "gaps": [
+        "缺同窗目標價與倍數"
+      ],
+      "coverage_roles": [
+        "direction_18_醫材／隱形眼鏡"
+      ],
+      "old_price_date": "2026-09-16(Wed)",
+      "old_price": 231.5,
+      "new_price_date": "2026-09-18(Fri)",
+      "new_price": 240,
+      "old_upside_pct": null,
+      "new_upside_pct": null,
+      "candidate_ge_40": false,
+      "price_evidence": {
+        "old_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/twse-20260916.json",
+          "returned_date": "20260916",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "dd50d0643280c00a256a7f105782ad8f2a420afc659f4c9ad5caa242bb3389ff"
+        },
+        "new_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r89-observer/raw/twse-20260918.json",
+          "returned_date": "20260918",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "c983f0b81d790ad8f20bf83ce83986d3dd85b9eee3d9ad4dc4b6c6241d48dcd0"
+        },
+        "secondary_endpoint": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20260901&stockNo=6782&response=json",
+        "secondary_raw_sha256": "a248f68ed210ee375794cb12d9f814f40b052619056eff162882ed700f59d12e",
+        "relation": "同一交易所、不同官方端點；非獨立機構第二源",
+        "matched": true
+      },
+      "model_source_sha256": "dc893484e1cf3354684e031006918a22fb2321207fff49d8b3f5f1971be3055b",
+      "target_class": "target_missing"
+    },
+    {
+      "code": "8086",
+      "name": "宏捷科",
+      "market": "TPEx",
+      "target": null,
+      "eps": null,
+      "shares": null,
+      "multiple": null,
+      "kind": "original_candidate_no_current_target",
+      "source": "../../../../../../podcast/source-artifacts/2026-05-28-a-grade-doubler.md",
+      "q4": [],
+      "gaps": [
+        "沒有已採用的2026H2–2027H1固定target模型"
+      ],
+      "coverage_roles": [
+        "original_grade_A"
+      ],
+      "old_price_date": "2026-09-16(Wed)",
+      "old_price": 107.5,
+      "new_price_date": "2026-09-18(Fri)",
+      "new_price": 111,
+      "old_upside_pct": null,
+      "new_upside_pct": null,
+      "candidate_ge_40": false,
+      "price_evidence": {
+        "old_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/raw/tpex-20260916.json",
+          "returned_date": "20260916",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "0021b274aea4addcee4dcb5128a5546732c0f93cdcc3d49e652aaea780ac2b58"
+        },
+        "new_primary": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r89-observer/raw/tpex-20260918.json",
+          "returned_date": "20260918",
+          "date_basis": "response_body.date（非snapshot時間戳或時區推算）",
+          "raw_sha256": "0acbb776858e35770553e50daf2bd723ecae59bbb5a5bc0584f45b7c76ee75f5"
+        },
+        "secondary_endpoint": "https://www.tpex.org.tw/www/zh-tw/afterTrading/tradingStock?code=8086&date=2026%2F09%2F01&response=json",
+        "secondary_raw_sha256": "565f6f90f0fce080e5a9c176a98b2a357325683a526805f8026a87625f7caa3c",
+        "relation": "同一交易所、不同官方端點；非獨立機構第二源",
+        "matched": true
+      },
+      "model_source_sha256": "2b5be2f9190699e84558a4b87da9990f65bbc41d31ff1cca1e7942bb6d587223",
+      "target_class": "target_missing"
+    }
+  ],
+  "candidates_ge_40": [
+    {
+      "code": "3231",
+      "name": "緯創",
+      "new_upside_pct": 44.29453655031978,
+      "q4_gaps": [],
+      "model_gaps": []
+    }
+  ]
+}

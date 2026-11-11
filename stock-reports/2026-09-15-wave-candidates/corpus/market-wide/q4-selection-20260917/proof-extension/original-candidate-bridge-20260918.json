@@ -1,0 +1,81 @@
+{
+  "research_date": "2026-09-18(Fri)",
+  "price_date": "2026-09-16(Wed)",
+  "window": "2026H2–2027H1",
+  "purpose": "Close the original-candidate bridge without converting external targets into base same-window models.",
+  "method_boundary": "Annual external EPS is bridged only as a labelled conditional scenario. No target price is used to solve EPS or PE; no scenario is eligible for the 2–3 month core gate unless a dated catalyst and same-window source are added.",
+  "prices": {
+    "2376": 350.0,
+    "8210": 883.0
+  },
+  "2376": {
+    "name": "技嘉",
+    "h1_eps_actual": 17.73,
+    "external_fy2026_eps": 30.84,
+    "external_fy2027_eps": 36.2,
+    "implied_h2_2026_eps": 13.11,
+    "assumed_h1_2027_share_of_fy2027": 0.5,
+    "implied_h1_2027_eps": 18.1,
+    "conditional_forward_eps": 31.21,
+    "external_targets": [
+      {
+        "target": 487,
+        "gap_pct": 39.142857142857146,
+        "implied_pe_on_bridge": 15.603973085549503
+      },
+      {
+        "target": 490,
+        "gap_pct": 39.99999999999999,
+        "implied_pe_on_bridge": 15.700096123037488
+      }
+    ],
+    "status": "conditional_external_annual_bridge_not_core_2_3_month_gate",
+    "why_not_core": "外部目標的到價期限、季節性與倍數配對未閉合；營益率已由7.06%降至5.63%，需Q3/Q4確認利潤而非只看營收。"
+  },
+  "8210": {
+    "name": "勤誠",
+    "h1_eps_actual": 21.83,
+    "external_fy2027_eps": 65.69,
+    "assumed_h1_2027_share_of_fy2027": 0.5,
+    "implied_h1_2027_eps": 32.845,
+    "external_target": 1450,
+    "external_pe": 19,
+    "conditional_h2_sensitivity": [
+      {
+        "h2_2026_vs_h1_multiplier": 1.0,
+        "forward_eps_inferred": 54.675,
+        "pe": 19,
+        "conditional_value": 1038.825,
+        "gap_pct": 17.647225368063424
+      },
+      {
+        "h2_2026_vs_h1_multiplier": 1.25,
+        "forward_eps_inferred": 60.13249999999999,
+        "pe": 19,
+        "conditional_value": 1142.5175,
+        "gap_pct": 29.39043035107587
+      },
+      {
+        "h2_2026_vs_h1_multiplier": 1.5,
+        "forward_eps_inferred": 65.59,
+        "pe": 19,
+        "conditional_value": 1246.21,
+        "gap_pct": 41.13363533408834
+      },
+      {
+        "h2_2026_vs_h1_multiplier": 2.0,
+        "forward_eps_inferred": 76.505,
+        "pe": 19,
+        "conditional_value": 1453.5949999999998,
+        "gap_pct": 64.62004530011323
+      }
+    ],
+    "status": "conditional_h2_sensitivity_not_core_2_3_month_gate",
+    "why_not_core": "同一19倍與2027估計下，約把2026H2 EPS假設拉到H1實績的1.5倍才剛跨40%；現有資料不足以把1.5倍假設當基準。"
+  },
+  "source_hashes": {
+    "original-candidates-inputs.json": "4a3c1c0c00a15aa5a14a27493df28cc056c1bbc0ce99b82a694345aba237a94b",
+    "original-candidates-evidence.md": "644def1fe01632f56e6c6ca256d657f434e3598ec6a2f41dedfaae2b7f3b4cd3",
+    "original-candidates-price-20260916.json": "219dac3020fd1038954fce1874358fadb0233d202019e3215f3ac74a7312a40b"
+  }
+}

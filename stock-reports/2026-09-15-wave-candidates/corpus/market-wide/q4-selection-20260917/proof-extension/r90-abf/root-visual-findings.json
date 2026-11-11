@@ -1,0 +1,25 @@
+{
+  "source": "303720260729M001.pdf",
+  "verified_pages": [
+    4,
+    7,
+    8
+  ],
+  "q2_product_mix_percent": {
+    "ABF": 52,
+    "BT": 9,
+    "HDI": 27,
+    "PCB": 9,
+    "FPC": 2,
+    "Other": 1
+  },
+  "q2_application_AI_Data_Center_percent": 61,
+  "q2_gross_margin_display_percent": 24.8,
+  "q1_eps_display": 3.28,
+  "findings": [
+    "研究JSON之PCB11/FPC1與原件2Q26欄不合，應PCB9/FPC2/Other1。",
+    "舊橋GM24.08與原件24.8不同。",
+    "產品分工占比與應用占比不同分母分類，不能相加。"
+  ],
+  "teaching_files_modified": false
+}

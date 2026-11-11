@@ -1,0 +1,78 @@
+{
+  "status": "RESEARCH_PROPOSAL_NOT_ADOPTED",
+  "price_date": "2026-09-18(Fri)",
+  "price": 238,
+  "window": [
+    "2026-07-01(Wed)",
+    "2027-06-30(Wed)"
+  ],
+  "proposed_reference_scenario": "flat",
+  "proposed_research_multiple": 15,
+  "multiple_is_broker_method": false,
+  "rationale": "Neutral carry-forward case, not most-likely forecast; proposed 15x needs method review; target/EPS ratios are arithmetic context only",
+  "external_implied_ratios": [
+    {
+      "id": "jpm-ustv",
+      "ratio": 14.474772539288669,
+      "not_reported_pe": true
+    },
+    {
+      "id": "unnamed-ctimes",
+      "ratio": 16.599885518030913,
+      "not_reported_pe": true
+    }
+  ],
+  "historical_operating_margin": 0.13577649988464005,
+  "scenarios": [
+    {
+      "id": "stress",
+      "label": "景氣深度回落",
+      "eps": 8.500355904241083,
+      "fy2026_eps_with_reported_h1": 10.919263933710402,
+      "price_at_research_15x": 127.50533856361625,
+      "gap_at_238_pct": -46.42632833461502,
+      "memory_income_share_of_eps_before_extra_tax": 0.5961621949812149
+    },
+    {
+      "id": "cooling",
+      "label": "景氣回落",
+      "eps": 10.76666677596905,
+      "fy2026_eps_with_reported_h1": 11.35953420902957,
+      "price_at_research_15x": 161.50000163953575,
+      "gap_at_238_pct": -32.14285645397658,
+      "memory_income_share_of_eps_before_extra_tax": 0.6121506848989557
+    },
+    {
+      "id": "flat",
+      "label": "Q3營收水準持平",
+      "eps": 16.01717628088236,
+      "fy2026_eps_with_reported_h1": 13.17858814044118,
+      "price_at_research_15x": 240.2576442132354,
+      "gap_at_238_pct": 0.9485900055610896,
+      "memory_income_share_of_eps_before_extra_tax": 0.6069255814882458
+    },
+    {
+      "id": "expansion",
+      "label": "持續成長",
+      "eps": 19.659658750798275,
+      "fy2026_eps_with_reported_h1": 14.73207058338624,
+      "price_at_research_15x": 294.89488126197415,
+      "gap_at_238_pct": 23.905412294947116,
+      "memory_income_share_of_eps_before_extra_tax": 0.6070005376460567
+    }
+  ],
+  "sources": [
+    {
+      "file": "r92-nanya-forward/scenario-results.json",
+      "sha256": "4006ba67ee9d2dd90fba09160b7aa580e732c254d8c9fcb56c9b05db33a63b8c"
+    },
+    {
+      "file": "r105-nanya-forward-window/external-earnings.json",
+      "sha256": "4b40b8f35af6d457898f6daec78810b34a46cc61c4cbffadd7ff564b8e489deb"
+    },
+    {
+      "file": "r92-nanya-forward/historical-bridge.json",
+      "sha256": "daeccacd2a95bae1942ec601a911c84b5d18a369970debdbe1f9d9fa4c3d422f"
+    }
+  ]
+}

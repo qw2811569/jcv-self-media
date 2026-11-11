@@ -1,0 +1,20 @@
+{
+  "scope": "R59 official-source and arithmetic checks; not economic assumptions or candidate selection",
+  "date": "2026-09-19(Sat)",
+  "sources": {
+    "presentation_source": {
+      "sha256": "2cb26bc6f977c4fe48323ec1f1ea6aea2085ae2297f8566ba46ae88f1abfa524",
+      "matches_packet": true
+    },
+    "reviewed_financial_source": {
+      "sha256": "3549d3be7d389935ce1bf357021a2454ab85a3d430582e3f36ce07ce1ae704de",
+      "matches_packet": true
+    }
+  },
+  "checks": {
+    "eps_numerator": true,
+    "eps_shares": true,
+    "eps_rounded": true,
+    "consolidated_segments": true
+  }
+}

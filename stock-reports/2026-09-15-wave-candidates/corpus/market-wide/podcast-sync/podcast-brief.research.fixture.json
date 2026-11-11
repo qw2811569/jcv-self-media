@@ -1,0 +1,523 @@
+{
+  "schema_version": "cowork-brief/v1",
+  "episode": "ep55",
+  "episode_number": 55,
+  "phase": "research",
+  "slot_type": "wed",
+  "air_date": "2026-09-09",
+  "post_close_witness": {
+    "status": "RECORDING_DATA_READY_RELEASE_BLOCKED",
+    "recording_lane_exit_code": 3,
+    "release_lane_exit_code": 1
+  },
+  "canonical_contract": {
+    "priority": "本 repo 的 episode-registry.json、tools/episode-types.json、episode-workflow.md 與 editorial-method.md 是本次工作的 current canonical；與外部 skill、舊提示或範例衝突時，以本 repo 為準。EP55 起另綁 cowork-workflow.md、production-guideline.md、ep-planning-checklist.md、EPISODE-PLAYBOOK.md、card-format-system.md、short-video-tagging.md、handoff-gate.md 共 7 份規範原件；它們是被鎖 SHA 的規範來源，位階在上列 current canonical 之下：同一件事兩邊講法不同時以上列為準，衝突寫進 review.md 回報 Code，不得依較舊的段落改分工、改課表或改錄音時刻。EP55 起另綁 voice-lexicon-奎叔.md、pre-write-transcript-review.md 共 2 份口吻校準原件；它們是口吻與回看程序的 current 落檔權威，不是舊對話的摘要：本次 session 無對話記憶，口吻一律以這兩份為準。",
+    "segment_count": 3,
+    "segments": [
+      {
+        "n": 1,
+        "role_id": "market_weekly",
+        "note": "大盤週報｜依本週盤勢原因與下週情境安排，無三分鐘或900字硬上限；週三含族群榜與數據支持的定調"
+      },
+      {
+        "n": 2,
+        "role_id": "tracking_deep_dive",
+        "note": "追蹤清單中場問責＋本集可反駁主張（12–18 分鐘，硬上限 20 分鐘）"
+      },
+      {
+        "n": 3,
+        "role_id": "holdings",
+        "note": "持倉動作（無交易 ≤15 秒；只有買進 ≤60 秒；有賣出 3–4 分鐘）"
+      }
+    ]
+  },
+  "task": {
+    "owner": "claude-cowork",
+    "goal": "建立可供廣播腳本使用的研究包；形成可反駁觀點、同業排序、歷史驗證與下一個 checkpoint，不寫成公開口播。",
+    "required_sections": [
+      "資料截點、來源台帳與互相矛盾的證據",
+      "第一段大盤走勢如何改變第二段主張的優先順序",
+      "本週族群榜與每週對帳單的關鍵變化",
+      "週三固定族群定調：至少兩個不同維度的當期數據支持（例如相對強度＋成員上漲廣度，或成交金額占比＋法人流向），研究包附來源、數據與窗口；同一股漲幅重述不算兩維。證據不足或矛盾未收斂，正文明講「這週沒有主軸」，保留個股強弱代表與續航條件；不得跳過定調。此LOCK不適用週五。",
+      "產業地圖進度、當週 chain、供應鏈傳導與現階段波段理由",
+      "本週課表安排（air_date 綁定，本週執行對象）：W01／25 · AI 伺服器（1/1）：誰在付錢、交付什麼 · 用途 first_pass · 本鏈首講，仍須回收前集原觀察。這一格是課表排定的本週題目，同時提供科普素材與可讀估值格：要講明它為什麼排在這個月、現在關注它的催化與相對理由；依據不足就寫課表待修與缺什麼，不得在口播念成課程進度，也不得只用「本月排這段」代替理由。",
+      "本週研究優先序（依月份課表執行，不由本週漲幅即興換題）：先回收原主線在這一週的新證據，明說維持／升級／降級／撤回；再講明課表把這一段排在這個月的依據——催化、現在價格與期待的關係，以及相對其他候補、同層競爭與現金的理由，具名到公司或同層位置，並附上帶完整西元年與星期的當期驗證窗。教學容易銜接或該月有財報都只是排課方便，單獨不足以證成布局時間；依據不足就直接寫「這一格課表待修、缺哪一項證據」，不得替既定課題倒找理由，也不得把月份本身當成證據。課表與本週題目由 Code 排定：要改本週題目一律回報 Code，由 Code 更新未播課綱與供料後才重寫，Cowork 不自行改課表、不換題，原料不足也不得繞過課表。連續追蹤必須具名回收：延續哪次判斷、這週新增什麼、原理由是否仍成立；候補事件先作比較，不因下個月到了就另開主線。",
+      "被選中的位置要交代價格與進退：現在這個價格對它的期待是什麼（只用固定價格的條件式獲利敏感度，不得用本專案未完成的具名未來共識 EPS）、什麼證據出現算開始兌現、什麼出現會降級或撤回，以及各自可驗的窗口。研究中的假設位置與本人已執行的成交分開寫，未持有者不得稱續抱；月份不強制換股。沒有每月固定新增兩三檔、分散兩三族群或月底換股的配置規則；研究名單不代表持倉。60交易日是研究成效觀察窗，不是最低持股期限，失效處理不等講完。",
+      "已錄進度只認 published actual transcript 與口播 anchor：staged 稿、rundown 與 draft 都不算講過。未來週維持教學計畫，不得填入尚未發生的行情。",
+      "接棒比較的估值與財務供料沿 revisit_of 保留原追蹤範圍，再加本週候補；聯集是備查原料，不是全部口播、全數持倉或必須輪買的清單。先講當時已採用的具名判斷及其新證據，只有影響選擇的候補值得展開。",
+      "估值三把尺（本週固定段）：預設打開 2317，範圍 ai-server；逐家逐尺可讀狀態：2317 鴻海：PE／PB。研究包／內部附錄須逐家逐尺記錄停用格（資料狀態，不是估值訊號；不要求口播）：整家停用：6669 緯穎（corporate-action-basis-unverified：減資基準待查。）。公司有資料但單尺停用（不得拿這把尺說話，也不得因此當整家沒資料）：2317 鴻海 PS：share-count-disagreement（股數口徑待對帳，P/S 暫不畫位置。）。",
+      "三條不可跨過的線：歷史中位不是合理價；歷史低段不是內在低估、高段也不是立即賣出；本專案未完成具名未來共識 EPS，因此不得寫「利多已反映幾成」，只能用固定價格的條件式獲利敏感度。",
+      "研究包／內部附錄的本週資料缺口（課表原文，不要求口播）：緯穎 6669 三尺全停。",
+      "龍頭、第二名或第三名的競爭力、替代關係與排序",
+      "漲價、缺貨、轉機、財報驗證與歷史數據的支持或反證",
+      "持倉事實、進出場條件與研究主題的界線",
+      "產業接棒研究採用與本週觀點修正",
+      "外部觀點、來源立場與反證",
+      "上次教訓、本次採用與下次驗證"
+    ],
+    "responsibility_boundary": "程式定時供原料；課表、月份機會理由與本週三主題由 Codex＋Claude Code 先排定並隨供料交付，Cowork 在這個已定範圍內自主研究、整稿、全稿自審、修訂與標題敘述；Code 平行反證、IG 圖卡與 Notion 稿件交付。一般寫作不等 root 逐次指令；新證據會動到本週主題或投資主張時回報 Code，不自行排課或換題。完整自審稿、實質互審、Notion 同步及正式可錄各自驗證。真音檔到位後才轉逐字稿與短影音。"
+  },
+  "guardrails": {
+    "obsolete_template_policy": "禁止套用過時 jiucai-podcast skill 的「拔韭甚歡／凡夫視角／狀態回報／下飯結尾」四段模板；本集固定服從 current repo 的三段 canonical。",
+    "staged_output_only": true,
+    "canonical_write_policy": "forbidden",
+    "forbidden_paths": [
+      "ep55/research-codex.md",
+      "ep55/research-claude.md",
+      "ep55/editorial-debate.md",
+      "ep55/editorial-thesis.md",
+      "ep55/research.md",
+      "ep55/rundown.md",
+      "ep55/draft.md",
+      "ep55/title-and-description.md",
+      "ep55/deliverables.json"
+    ],
+    "forbidden_path_baseline": [
+      {
+        "path": "ep55/research-codex.md",
+        "state": "absent"
+      },
+      {
+        "path": "ep55/research-claude.md",
+        "state": "absent"
+      },
+      {
+        "path": "ep55/editorial-debate.md",
+        "state": "absent"
+      },
+      {
+        "path": "ep55/editorial-thesis.md",
+        "state": "absent"
+      },
+      {
+        "path": "ep55/research.md",
+        "state": "absent"
+      },
+      {
+        "path": "ep55/rundown.md",
+        "state": "absent"
+      },
+      {
+        "path": "ep55/draft.md",
+        "state": "absent"
+      },
+      {
+        "path": "ep55/title-and-description.md",
+        "state": "absent"
+      },
+      {
+        "path": "ep55/deliverables.json",
+        "state": "absent"
+      }
+    ],
+    "source_policy": [
+      "shared_research 是本集凍結的跨產品研究記憶：先依 record 的原研究日、available_on、status 與窗口判讀，再用本集原料核對。公司研究不是推薦排名，週頻驗證不當60日勝率；採用或反駁時在既有 review 記 record ID、版本 source_sha、理由與下次檢查。gaps 是未取得的研究，不補造事實；不得改用最新版本覆蓋本集快照。",
+      "第一段依本週盤勢原因、關鍵矛盾與下週情境估時，沒有三分鐘或900字硬上限，不按每日拆講。核心判斷自然寫進正文，不要求MUST-SAY或OPTIONAL標籤；無標籤不能作為退稿理由。",
+      "週三固定族群定調：至少兩個不同維度的當期數據支持（例如相對強度＋成員上漲廣度，或成交金額占比＋法人流向），研究包附來源、數據與窗口；同一股漲幅重述不算兩維。證據不足或矛盾未收斂，正文明講「這週沒有主軸」，保留個股強弱代表與續航條件；不得跳過定調。此LOCK不適用週五。",
+      "口吻沿用本人與Cowork已完成的校準，不再重寫舊集測口吻。Code先確認完整原料並與本人核對當次主題，再由Cowork寫正式錄音稿；圖卡及真音檔後的逐字稿、短影音段落由Code負責。",
+      "產業地圖服務當季波段：月份課表是依產業機會研究排定的執行順序，本週照課表講這一段，並講明它排在這個月的催化、價格與相對理由。口播要給當期證據、同層相對比較、現在價格已經要求什麼，以及會改變判斷的進退條件與可驗窗口；課表要服務機會，月份本身不是證據——依據不足先指出課表哪一格待修、缺什麼證據，不替既定課題倒找理由，也不追三日漲幅即興換題。課表與本週題目由 Code 排定：要改題一律回報 Code，由 Code 更新未播課綱與供料後才重寫，Cowork 不自行改課表、不換題，原料不足也不得繞過課表。延續追蹤、研究機會與本人實際成交分清楚，未持有者不得稱續抱。每週具名回收延續的判斷與新證據；候補只有經 Code 比較採用後才升為主題，不按月份自動輪替。研究名單不代表持倉，沒有每月固定買兩三股的配置；60交易日是觀察窗，不是最低持股期限。資料缺口與停用估值格逐家逐尺記在研究包／內部附錄；公開正文只講有證據的判斷與條件，不逐家宣告查不到，也不念內部禁說清單。",
+      "產業接棒研究採用：依 editorial-method.md〈週三產業接棒研究：當季機會決定選題〉，讀取 industry_relay_* 已綁原件；回收原主線與本週證據差分，再區分教學主題、研究候補與本人已揭露持倉。60交易日期末前三、20日診斷與週五個股原窗口分開；探索比較不能當全市場或語意策略成功率，也不能當語意策略無效的證明。交代原判斷維持／升降級／撤回的理由及下一驗證點，未持有者不得稱續抱；月份和教材不觸發交易。歷史研究截點與本週市場截點分開，停用估值不轉低估；口播講本週判斷的影響，完整分母與限制留研究包，不硬念測試數。",
+      "課程與節目共用研究：讀 industry_map_roadmap 的〈9月20日課程轉入節目的講解素材〉，此正文已隨 roadmap 的 SHA/bytes 綁定。沿用 AI用途→實體設備→台灣分工→公司獲利、漲價／缺貨／轉機／財報、同層比較與反證；接續 EP53 載板承諾，不用課程五股觀察名單取代本週主題。2026-09-15(Tue) 課程切片與本集市場分開；1,975檔／60個市場×官方產業分組是廣搜覆蓋，不是逐家深查或全市場最強認證。散熱、ASIC、CCL是三條教學主線，五張比較題不是兩三個月40–50%合格名單。金融、資訊服務、健康、光通訊與記憶體等挑戰者同標準比較；以本集原料檢查原主線、其他產業候補及現金；比較價格、催化、獲利與共同風險，不能保證不被其他產業超越。估值依序由每股基礎×有依據倍數正算價格、比較現價、核兩三個月催化，不由40%倒推EPS；PE/PB/PS的股數、歸母與期間須同口徑，未驗EPS及倍數不得補造；正文只選當集必要的短段，延伸資料留課後頁。課後連結須經發布讀回確認才放節目描述，不把規劃網址當已上線。",
+      "觀點同時承接 voice_profile／audience_and_tone 的人設、research_news 的可追溯媒體線索、error_ledger／selection_validation_report 的已驗教訓；排名與媒體說法都不直接等於結論。",
+      "research_news 的 coverage／gaps 與 articles 分開讀：來源抓完不代表研究完整；RSS 標題或摘要不當完整觀點。補查原文須留下 URL、發布與取得時間、原句和採用理由，進同集 review，不能用取得時間冒充歷史公告。",
+      "cowork/review.md 是可讀寫的協作對話紀錄，不是自動核實的市場證據；其中新增事實須附可追溯原件，與 required inputs 分清。",
+      "新聞原料是來源提供的標題與摘要；只看到摘要時不能宣稱讀過全文或作者完整論證。針對主張補查的原連結、發布／取得时间與引文寫在研究包來源台帳，事實、媒體看法、自己的推論分開。",
+      "每週檢討保留原 call、期限、分母與績效；將新教訓和適用範圍列入本次研究，不倒改舊規則。正式策略變更沿既有四週檢討、新 policy 向後生效。",
+      "required_inputs 每一筆都是鎖定來源；寫作前逐筆核對 path、sha256 與 bytes。",
+      "input_dispositions 中 consumable=true 的 optional input 也是鎖定來源；使用前逐筆核對 path、sha256 與 bytes。",
+      "input_dispositions 中 consumable=false 的 path 不得讀取或引用；它只記錄不屬於本階段的邊界。",
+      "所有市場日期寫完整西元年與星期；不同來源矛盾時保留矛盾並標出重驗點，不得替可疑數據編故事。",
+      "來源身份、日期或完整性驗證失敗才停止並交程式修復；一般論點證據不足，Cowork 自主定點補讀、刪去不成立主張，或在本週已定主題內換一個有證據的切角，不等 root 逐次指令；換的是切角不是題目，改題與改課表仍回報 Code。缺件、課表待修與來源錯誤只寫進 review.md／研究包內部附錄，公開稿直接講判斷，不念流程自保旁白。",
+      "Cowork 負責最後整稿的敘事取捨與章節重排，範圍限於 Code 已排定的本週主題與課表格：一般敘述順序、素材取捨、定點查證自主決定，不自行選題、不改課表、不換本週題目。重要反證改變開場或角色時重構受影響章節，再從頭讀完整稿；反證若動到本週主題或投資主張本身，寫進 review.md 回報 Code，由 Code 決定是否改課表，本集稿不先斬後奏。review.md 的 cowork-self-review 區塊必須綁最後 research/script/title 三檔 SHA；writing check 只驗當版自審證據，不認證敘事好壞或 Notion 交付。",
+      "編輯回饋另可讀 ep50/cowork/review.md 的最近自審與 next_check；它與同集 review 一樣是可變協作紀錄，不列凍結 raw inputs，不作行情、交易或已驗投資主張。讀取後在本集自審記來源 path/SHA/原句/讀取時間、case_id、採用 change/evidence；缺檔或未有新版自審則沿 error_ledger，不自行補造。前集晚加 Notion 回執不能擋本集原料。普通編輯改善可向後試用，實錄到位再驗，策略仍按原四週檢討。",
+      "方法規範讀序（research）：先 ep_planning_checklist 的開工 gate（上一集與上個同型集、集型鎖定、主題 Ledger 防重講），再 episode_playbook 的工序與交付相依，最後 production_guideline 取族群榜 LOCK 與數據口徑的判準；研究階段只取判準，不在研究包裡寫成口播句。",
+      "六份方法規範裡的舊分工不得覆蓋現行分工：EPISODE-PLAYBOOK.md §4「研究與生產分工」的主寫者輪替、時刻表與「錄後才做標題」是 EP50–52 legacy，該檔開頭的〈EP53 起的工序覆蓋規則〉已宣告不適用新集；現行分工只認 episode-workflow.md、editorial-method.md 與 cowork-workflow.md。讀到衝突就照現行做，把衝突段落與檔名寫進 review.md 回報 Code，不自行改課表、不換主寫、不重排錄音時刻。",
+      "card_format_system、short_video_tagging、handoff_gate 是下游協作參照，不移轉主責：圖卡、短影音段落、逐字稿與最終發布 handoff 仍由 Code 負責；給你看是為了讓口播段落切得出短影音、口徑與圖卡一致。handoff_gate 只管錄後 HANDOFF READY 與發布成品，該檔自述「錄前口播稿以 check-recording-ready.mjs 的 DRAFT READY 交錄音，不必先等圖卡、標題、逐字稿或本表全綠」；release 紅燈不得倒灌成錄音 blocker。",
+      "口吻校準讀序（research）：依 cowork_workflow 的每階段讀序，本檔與 editorial_method 之後才讀這兩份。先讀 voice_lexicon 的 A 區四象限專名（週三稿不得借用）與 C 區裡本人已裁定的拒唸詞，避免研究包先把本人否決過的講法寫成既定用語；並讀 G 區的本人裁示及效力邊界。再讀 pre_write_transcript_review，知道寫稿階段會拿上一集實錄回頭比對什麼，研究包就把可能被跳過的段落與數字先標出來。研究階段只取判準與禁用詞，不在研究包裡寫成口播句；本集新詞候選只寫進 cowork/review.md，不回寫詞庫檔本身（v2 候選區是 E 區，D 區是歸屬備查；回看規範裡「更新詞庫／D 區」是舊操作，不直接執行）。",
+      "口吻結論只認落檔，不認記憶：本次 session 沒有任何先前對話，詞庫以 voice_lexicon 為準、寫稿前的比對程序以 pre_write_transcript_review 為準，完整裁決與證據見 review/ep53-full-replay-20260910/review.md §13.13、§13.18。不得宣稱「依原對話選定的口吻」或引用任何未落檔的口吻共識；找不到落檔依據就照這兩份做，並把缺口寫進 review.md。",
+      "voice_lexicon 與 pre_write_transcript_review 是被鎖 SHA 的口吻來源，位階與 voice_profile／audience_and_tone 並列，不覆寫也不被覆寫：voice-profile-奎叔.md 的維護權屬 Code，Cowork 不得直接改它；voice-lexicon-奎叔.md 與 pre-write-transcript-review.md 的維護權屬 Cowork，Code 只提反證與修訂工單。衝突時本人已落檔的裁決大於統計：稿錄落差只是人工核對的候選，不能直接當「拒唸」，也不能拿新統計自動覆蓋本人裁示（「先講清楚」稿錄皆有 1 集卻是本人親自否決的，就是這個方向的反例）。仲裁程序依 cowork_workflow，本 brief 不自行裁決；把衝突段落、檔名與本集採用哪一邊寫進 review.md 回報 Code；Cowork 在下一輪綁定前維護詞庫與回看規範，Code 在下一輪綁定前維護 voice-profile-奎叔.md；雙方都不中途改已綁 SHA。本集新詞候選只留在 cowork/review.md，綁定、測試與 gate 接線仍由 Code 維護。",
+      "完整裁決讀序：兩階段均先讀已綁 owner_rulings（decisions/owner-rulings.jsonl），再對照詞庫 G 區與方法規範。只有 owner_words_verbatim: true 且沒有 source_type 的 owner_words 可引用為本人原話；false 且沒有 source_type 是本人所選選項，不得冒充逐字原話。有 source_type 的推定、更正或協作提案不得引用為本人裁決，即使 verbatim 被標 true 也一樣。依後續 supersedes 追查更正關係，保留被更正原文與來源標記，不以舊 status: current 忽略後續更正，也不把編輯更正冒充新的本人原話。引用層級與更正層級分開：owner_words 保留原筆原文，作為當時說法的歷史引用，不因後續更正改寫；歷史原話可引用，不表示舊執行內容仍有效。operationalized 沿 supersedes 的反向更正關係追到鏈尾，以最後一筆為當前執行版本索引；帶 source_type 的更正筆不得引用為本人說過的話，但可以是 operationalized 的當前更正版本。例：R035 的 owner_words 仍是本人原話，其執行版本索引為 R040（R035 → R038 → R040）。更正可能只涵蓋部分內容，未被更正的目標與條件仍沿用原筆及中間更正；R040 未重述 R035 的目標，也未完整重述 R038 的清洗後基準，須回查前筆，不只讀鏈尾。不把更正擴大成撤銷本人目標或新增授權。分支、循環、缺失引用或更正範圍不明時記入 review 交 Code 核對，不自行選鏈尾。已落檔的本人裁決在其適用範圍內優先於舊方法轉述；不得放寬資料誠實、來源驗證或未授權寫入。衝突與採用的裁決 ID 寫進本集 cowork/review.md，規範修訂交各自維護者。本檔 append-only，雙方按來源責任記錄；當集消費時不改已綁 SHA，更新後須在下一輪重新綁定。",
+      "研究結論要分清產業長線、當週動能與可執行波段時間點；教學順序不能假裝成買點。",
+      "recording receipt 與 current SHA 只驗出處及一致性；editorial intake 另做 current 語意檢查，並未重新抓行情、重算 verdict 或認證研究結論。",
+      "intake_* 與 postclose_* 是實際市場／事件原料。candidate_financials 與其 source receipts 提供財務原件；按 period_basis、unit、retrieved_at 與 retro_collected 比較，累計半年不可當單季，後補資料不可冒充事前已知。",
+      "current_research_* 是本期決策與原始論證，source_research_mainline_issuance 是上一期原預測。分別標記 preclose captured_at、候選池截點及正式 issued_at；過時的 PENDING 不能蓋過較晚原件，也不能把收盤後決策倒填為盤前。"
+    ]
+  },
+  "required_inputs": [
+    {
+      "role": "audience_and_tone",
+      "path": "audience-and-tone.md",
+      "sha256": "c12b3daf4202aba29f879233ab89c9ee984b65c0d82f3ce9bfafdd7367622c44",
+      "bytes": 18,
+      "producer_lane": "none"
+    },
+    {
+      "role": "card_format_system",
+      "path": "card-format-system.md",
+      "sha256": "1a44e9ac29b86d24223131de748512b61744a73d5be52b9b56ec50e34272c9e8",
+      "bytes": 30,
+      "producer_lane": "none"
+    },
+    {
+      "role": "cowork_workflow",
+      "path": "cowork-workflow.md",
+      "sha256": "360d9dd9aea1b565b218b0b1a88507d89d412d5cf0961d3556532fac618116a2",
+      "bytes": 27,
+      "producer_lane": "none"
+    },
+    {
+      "role": "editorial_intake",
+      "path": "ep55/editorial-intake.preclose.json",
+      "sha256": "35ec21062833ae52003a583dbf7f4c7fea8009f81a5655a4099a7e8c37c874d4",
+      "bytes": 2563,
+      "producer_lane": "none"
+    },
+    {
+      "role": "editorial_intake_postclose",
+      "path": "ep55/editorial-intake.postclose-delta.json",
+      "sha256": "f7d6d68e6cfe6441aa30e78c2bf0e5417fc54ae50e248bf9a77c5813ac4085f8",
+      "bytes": 2882,
+      "producer_lane": "none"
+    },
+    {
+      "role": "editorial_method",
+      "path": "editorial-method.md",
+      "sha256": "144e2fdcea3f2625044205f70de67f622bcc18005147d0bdefccbeb3bd1b97db",
+      "bytes": 149,
+      "producer_lane": "none"
+    },
+    {
+      "role": "ep_planning_checklist",
+      "path": "ep-planning-checklist.md",
+      "sha256": "b816c5e63d113544bdbdd9ce8d3e6349be9e8002a14e08fb3f749e69e2ae8c5d",
+      "bytes": 33,
+      "producer_lane": "none"
+    },
+    {
+      "role": "episode_playbook",
+      "path": "EPISODE-PLAYBOOK.md",
+      "sha256": "87b62276a8f684d4387278be77369c093db0a8f43898ef0534cda6d5d9887cb9",
+      "bytes": 28,
+      "producer_lane": "none"
+    },
+    {
+      "role": "episode_registry",
+      "path": "episode-registry.json",
+      "sha256": "cdb016484992812acd2bfe3312fb1aa04a291822d49aac74c4f788a4b44e01c5",
+      "bytes": 520,
+      "producer_lane": "none"
+    },
+    {
+      "role": "episode_types",
+      "path": "tools/episode-types.json",
+      "sha256": "5593041fe7ee9486e938a9c7f109029dab43cc5d57dab8cc1d2f90268f1ea150",
+      "bytes": 5014,
+      "producer_lane": "none"
+    },
+    {
+      "role": "episode_workflow",
+      "path": "episode-workflow.md",
+      "sha256": "78c972964a7f5fd6765ae318353991def0d352b34c3455e4a57f30340b3954e2",
+      "bytes": 31,
+      "producer_lane": "none"
+    },
+    {
+      "role": "error_ledger",
+      "path": "review/error-ledger.jsonl",
+      "sha256": "f87e36736bef96e34781500ff92effb1f2c9399089f440788d966a61f684c62e",
+      "bytes": 18,
+      "producer_lane": "none"
+    },
+    {
+      "role": "handoff_gate",
+      "path": "handoff-gate.md",
+      "sha256": "6bfbdd33c47afbe29f608744b17b13ad66dfc6a330ba352846dd38e7a6e17dc0",
+      "bytes": 24,
+      "producer_lane": "none"
+    },
+    {
+      "role": "holdings_source",
+      "path": "ep55/holdings-source.md",
+      "sha256": "e2908086bb165d6bc137f399526cdb6cf68be24daf2cd6aeefac761d77cda6ac",
+      "bytes": 31,
+      "producer_lane": "none"
+    },
+    {
+      "role": "industry_chain",
+      "path": "產業地圖/data/chains/ai-server.json",
+      "sha256": "0f48b663c0a5cb67aa50fd7fecf6c5eb1beed847ac55d19bdfcb0c79a4192377",
+      "bytes": 51,
+      "producer_lane": "none"
+    },
+    {
+      "role": "industry_map_curriculum",
+      "path": "data/industry-map-curriculum.json",
+      "sha256": "2f4ff697fec8748f2d69a06042716823eff8c561d515b225b677ceff0ef2c361",
+      "bytes": 11217,
+      "producer_lane": "none"
+    },
+    {
+      "role": "industry_map_roadmap",
+      "path": "industry-map-roadmap.md",
+      "sha256": "9a9df18f4f9d84d1305f94c47b1b5749e39e407980e2e7fe40217af15b351ae9",
+      "bytes": 18279,
+      "producer_lane": "none"
+    },
+    {
+      "role": "industry_relay_context",
+      "path": "產業地圖/research/sector-relay-top3/results/fundamental-context.md",
+      "sha256": "97b91893128662bd2e494713591cac17279f7c7483d2c1ba8da58c086e8fb6a2",
+      "bytes": 92,
+      "producer_lane": "none"
+    },
+    {
+      "role": "industry_relay_findings",
+      "path": "產業地圖/research/sector-relay-top3/README.md",
+      "sha256": "ce891e6651ec1266e1d8f2b39ee525f34ab0a4fcf05f94389af10a1edfc7d27a",
+      "bytes": 71,
+      "producer_lane": "none"
+    },
+    {
+      "role": "industry_relay_quality",
+      "path": "產業地圖/research/sector-relay-top3/data-quality-findings.md",
+      "sha256": "19122ddd99a6a3f4931cdf777dc09a48667b24ffec350546abd95077ee6e061c",
+      "bytes": 86,
+      "producer_lane": "none"
+    },
+    {
+      "role": "industry_relay_report",
+      "path": "產業地圖/research/sector-relay-top3/results/six-chain-report.md",
+      "sha256": "1d85b0d6a059ad7a70c3b7bb1c669b25aa9068a0447acafe5c6d57102e4db974",
+      "bytes": 89,
+      "producer_lane": "none"
+    },
+    {
+      "role": "industry_relay_verification",
+      "path": "產業地圖/research/sector-relay-top3/results/verification-receipt.json",
+      "sha256": "2eb930d405707dca789429d497fd9f600623a8cee2746c40233305750db96e1c",
+      "bytes": 813,
+      "producer_lane": "none"
+    },
+    {
+      "role": "industry_series_state",
+      "path": "data/industry-map-series-state.json",
+      "sha256": "555e92232d365765a015e801378567b5ddbe3b23e562626b3c14aa75106dcb81",
+      "bytes": 426,
+      "producer_lane": "none"
+    },
+    {
+      "role": "industry_valuation",
+      "path": "產業地圖/data/valuation.json",
+      "sha256": "a095e678b7c753f51b4324dbb57632c77719b9f08051a3ddf700553a8b76f0f3",
+      "bytes": 1279,
+      "producer_lane": "none"
+    },
+    {
+      "role": "intake_mops_conferences_1",
+      "path": "ep55/editorial-intake-sources/preclose/mops-conferences-sii-202609.json",
+      "sha256": "fd6f0a639631f47b6aa5e48ffda26542ce14eee338795dad33f264324ec681a8",
+      "bytes": 22,
+      "producer_lane": "none"
+    },
+    {
+      "role": "intake_mops_conferences_2",
+      "path": "ep55/editorial-intake-sources/preclose/mops-conferences-otc-202609.json",
+      "sha256": "74fe5f688e1c8fe97e3ae239b584afe19c531e782fc26135ec58de653091bddf",
+      "bytes": 22,
+      "producer_lane": "none"
+    },
+    {
+      "role": "intake_preclose_sector_board",
+      "path": "ep55/editorial-intake-sources/preclose/sector-board.preclose.json",
+      "sha256": "499a0664b59ee4359c346b8461972351cd973c74636954fd221aabd0afb2841d",
+      "bytes": 19,
+      "producer_lane": "none"
+    },
+    {
+      "role": "intake_provisional_market_pack",
+      "path": "ep55/editorial-intake-sources/preclose/market-pack.provisional.json",
+      "sha256": "f59a1f019d05deaa09d84e32cf84558b26118e18e8fdf678e4a8b9df47e4f999",
+      "bytes": 33,
+      "producer_lane": "none"
+    },
+    {
+      "role": "intake_tracking_universe",
+      "path": "ep55/editorial-intake-sources/preclose/tracking-universe.snapshot.md",
+      "sha256": "e783becc260a32f2ab4f9d2bebafa3e95f710a80d833ce3585d8a5a9ef8cec8d",
+      "bytes": 18,
+      "producer_lane": "none"
+    },
+    {
+      "role": "market_pack",
+      "path": "ep55/market-pack.json",
+      "sha256": "77f34c5f143f1de8d7043c7a3011b50d19bfab3839f7b3c5159b8ae1c2951ee8",
+      "bytes": 45,
+      "producer_lane": "release"
+    },
+    {
+      "role": "owner_rulings",
+      "path": "decisions/owner-rulings.jsonl",
+      "sha256": "610df913e7a792b085963a478ac54b8b58f8ca8b85044400c66b9a0c64d9458a",
+      "bytes": 73,
+      "producer_lane": "none"
+    },
+    {
+      "role": "post_close_witness",
+      "path": ".tmp/post-close/latest.json",
+      "sha256": "e1319facef5012a67913ba4204c10fb12173ede7caaeacd62840cc9ecf9d431e",
+      "bytes": 577,
+      "producer_lane": "none"
+    },
+    {
+      "role": "postclose_current_market_pack",
+      "path": "ep55/editorial-intake-sources/postclose/market-pack.postclose.json",
+      "sha256": "4ddc3bcd91ed4e97a1acc785d7411ebb7c43cf7a6ee60a304a84a479a745db2a",
+      "bytes": 510,
+      "producer_lane": "none"
+    },
+    {
+      "role": "postclose_current_sector_board",
+      "path": "ep55/editorial-intake-sources/postclose/sector-board.postclose.json",
+      "sha256": "499a0664b59ee4359c346b8461972351cd973c74636954fd221aabd0afb2841d",
+      "bytes": 19,
+      "producer_lane": "none"
+    },
+    {
+      "role": "postclose_mops_conferences_1",
+      "path": "ep55/editorial-intake-sources/postclose/mops-conferences-sii-202609.json",
+      "sha256": "fd6f0a639631f47b6aa5e48ffda26542ce14eee338795dad33f264324ec681a8",
+      "bytes": 22,
+      "producer_lane": "none"
+    },
+    {
+      "role": "postclose_mops_conferences_2",
+      "path": "ep55/editorial-intake-sources/postclose/mops-conferences-otc-202609.json",
+      "sha256": "74fe5f688e1c8fe97e3ae239b584afe19c531e782fc26135ec58de653091bddf",
+      "bytes": 22,
+      "producer_lane": "none"
+    },
+    {
+      "role": "pre_write_transcript_review",
+      "path": "pre-write-transcript-review.md",
+      "sha256": "b322e777285c0e514046959b0243f2353a2cc46fb64f84af665e62f4216ad023",
+      "bytes": 39,
+      "producer_lane": "none"
+    },
+    {
+      "role": "prior_actual_transcript",
+      "path": "ep50/EP50.txt",
+      "sha256": "e45d4e7b2a20ed0e8a4dc7592c40f5267bb2b0d933f63afe021f416ddc0a8ffd",
+      "bytes": 28,
+      "producer_lane": "none"
+    },
+    {
+      "role": "production_guideline",
+      "path": "production-guideline.md",
+      "sha256": "2467ba8378431f26017a8c02fc62658fe6b83aeed44436b667965d3c33d9af2e",
+      "bytes": 32,
+      "producer_lane": "none"
+    },
+    {
+      "role": "research_news",
+      "path": "ep55/editorial-intake-sources/research/research-news.json",
+      "sha256": "7c95325d743c390769da268db28957ba7758da7e455c3907d5340e6a0fa2e3e2",
+      "bytes": 662,
+      "producer_lane": "none"
+    },
+    {
+      "role": "research_news_source_1",
+      "path": "data/raw/275799a76340a354bae42389d0d088d2be2eb48773344a35252ea9bae0aa0eb0.txt",
+      "sha256": "275799a76340a354bae42389d0d088d2be2eb48773344a35252ea9bae0aa0eb0",
+      "bytes": 31,
+      "producer_lane": "none"
+    },
+    {
+      "role": "sector_board",
+      "path": "ep55/sector-board.json",
+      "sha256": "77f34c5f143f1de8d7043c7a3011b50d19bfab3839f7b3c5159b8ae1c2951ee8",
+      "bytes": 45,
+      "producer_lane": "release"
+    },
+    {
+      "role": "shared_research",
+      "path": "ep55/cowork/shared-research.json",
+      "sha256": "2d212d5a7f553042a94a0927414c1706fd5174ab0e2051a7049ee8c40ec89eef",
+      "bytes": 248,
+      "producer_lane": "none"
+    },
+    {
+      "role": "short_video_tagging",
+      "path": "short-video-tagging.md",
+      "sha256": "4286760c7fc97f76cb4c741521b9f4c4732fa780868acafdac46e6f228212b24",
+      "bytes": 31,
+      "producer_lane": "none"
+    },
+    {
+      "role": "tracking_universe_snapshot",
+      "path": "data/cowork/tracking-universe.snapshot.json",
+      "sha256": "cfd221277ee231841f8a87343aa7698ef313f179d511332e470ef3630bfc6c29",
+      "bytes": 681,
+      "producer_lane": "none"
+    },
+    {
+      "role": "voice_lexicon",
+      "path": "voice-lexicon-奎叔.md",
+      "sha256": "e29f6d5df19512db9ad202bcd20ba78b74df4d03a525e88d398042ca1afc9109",
+      "bytes": 32,
+      "producer_lane": "none"
+    },
+    {
+      "role": "voice_profile",
+      "path": "voice-profile-奎叔.md",
+      "sha256": "a176a347c41031a485aff696d43e1570d9a0b131162c5b22d6243e51515f9fd2",
+      "bytes": 15,
+      "producer_lane": "none"
+    },
+    {
+      "role": "weekly_scorecard",
+      "path": "ep55/weekly-scorecard-2026-09-08-data.json",
+      "sha256": "1060045035281e821608a3dcf984cefc213707e2c999b635b28c581663e07060",
+      "bytes": 20,
+      "producer_lane": "release"
+    }
+  ],
+  "input_dispositions": {
+    "daily_analysis": {
+      "role": "daily_analysis",
+      "path": "data/cowork-daily/2026-09-09.md",
+      "requirement": "optional",
+      "state": "present",
+      "producer_lane": "none",
+      "consumable": true,
+      "sha256": "e287dc406d9d5a49c18da819d5d6570f314262f638d2bfb3794bc082e8a512f0",
+      "bytes": 90
+    }
+  },
+  "output_contract": {
+    "staged_path": "ep55/cowork/staged/research-pack.md",
+    "format": "markdown",
+    "direct_canonical_write": false,
+    "required_sections": [
+      "資料截點、來源台帳與互相矛盾的證據",
+      "第一段大盤走勢如何改變第二段主張的優先順序",
+      "本週族群榜與每週對帳單的關鍵變化",
+      "週三固定族群定調：至少兩個不同維度的當期數據支持（例如相對強度＋成員上漲廣度，或成交金額占比＋法人流向），研究包附來源、數據與窗口；同一股漲幅重述不算兩維。證據不足或矛盾未收斂，正文明講「這週沒有主軸」，保留個股強弱代表與續航條件；不得跳過定調。此LOCK不適用週五。",
+      "產業地圖進度、當週 chain、供應鏈傳導與現階段波段理由",
+      "本週課表安排（air_date 綁定，本週執行對象）：W01／25 · AI 伺服器（1/1）：誰在付錢、交付什麼 · 用途 first_pass · 本鏈首講，仍須回收前集原觀察。這一格是課表排定的本週題目，同時提供科普素材與可讀估值格：要講明它為什麼排在這個月、現在關注它的催化與相對理由；依據不足就寫課表待修與缺什麼，不得在口播念成課程進度，也不得只用「本月排這段」代替理由。",
+      "本週研究優先序（依月份課表執行，不由本週漲幅即興換題）：先回收原主線在這一週的新證據，明說維持／升級／降級／撤回；再講明課表把這一段排在這個月的依據——催化、現在價格與期待的關係，以及相對其他候補、同層競爭與現金的理由，具名到公司或同層位置，並附上帶完整西元年與星期的當期驗證窗。教學容易銜接或該月有財報都只是排課方便，單獨不足以證成布局時間；依據不足就直接寫「這一格課表待修、缺哪一項證據」，不得替既定課題倒找理由，也不得把月份本身當成證據。課表與本週題目由 Code 排定：要改本週題目一律回報 Code，由 Code 更新未播課綱與供料後才重寫，Cowork 不自行改課表、不換題，原料不足也不得繞過課表。連續追蹤必須具名回收：延續哪次判斷、這週新增什麼、原理由是否仍成立；候補事件先作比較，不因下個月到了就另開主線。",
+      "被選中的位置要交代價格與進退：現在這個價格對它的期待是什麼（只用固定價格的條件式獲利敏感度，不得用本專案未完成的具名未來共識 EPS）、什麼證據出現算開始兌現、什麼出現會降級或撤回，以及各自可驗的窗口。研究中的假設位置與本人已執行的成交分開寫，未持有者不得稱續抱；月份不強制換股。沒有每月固定新增兩三檔、分散兩三族群或月底換股的配置規則；研究名單不代表持倉。60交易日是研究成效觀察窗，不是最低持股期限，失效處理不等講完。",
+      "已錄進度只認 published actual transcript 與口播 anchor：staged 稿、rundown 與 draft 都不算講過。未來週維持教學計畫，不得填入尚未發生的行情。",
+      "接棒比較的估值與財務供料沿 revisit_of 保留原追蹤範圍，再加本週候補；聯集是備查原料，不是全部口播、全數持倉或必須輪買的清單。先講當時已採用的具名判斷及其新證據，只有影響選擇的候補值得展開。",
+      "估值三把尺（本週固定段）：預設打開 2317，範圍 ai-server；逐家逐尺可讀狀態：2317 鴻海：PE／PB。研究包／內部附錄須逐家逐尺記錄停用格（資料狀態，不是估值訊號；不要求口播）：整家停用：6669 緯穎（corporate-action-basis-unverified：減資基準待查。）。公司有資料但單尺停用（不得拿這把尺說話，也不得因此當整家沒資料）：2317 鴻海 PS：share-count-disagreement（股數口徑待對帳，P/S 暫不畫位置。）。",
+      "三條不可跨過的線：歷史中位不是合理價；歷史低段不是內在低估、高段也不是立即賣出；本專案未完成具名未來共識 EPS，因此不得寫「利多已反映幾成」，只能用固定價格的條件式獲利敏感度。",
+      "研究包／內部附錄的本週資料缺口（課表原文，不要求口播）：緯穎 6669 三尺全停。",
+      "龍頭、第二名或第三名的競爭力、替代關係與排序",
+      "漲價、缺貨、轉機、財報驗證與歷史數據的支持或反證",
+      "持倉事實、進出場條件與研究主題的界線",
+      "產業接棒研究採用與本週觀點修正",
+      "外部觀點、來源立場與反證",
+      "上次教訓、本次採用與下次驗證"
+    ],
+    "handoff": "研究包完成後，再以 writing phase brief 交給 Claude Cowork 寫廣播腳本。"
+  }
+}

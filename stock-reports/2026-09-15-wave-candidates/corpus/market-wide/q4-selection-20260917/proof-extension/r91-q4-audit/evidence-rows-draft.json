@@ -1,0 +1,430 @@
+{
+  "status": "DRAFT_NOT_ADOPTED",
+  "rows": [
+    {
+      "code": "3231",
+      "name": "緯創",
+      "direction": "ODM／伺服器",
+      "review_status": "PENDING",
+      "reviewer_decision": "",
+      "catalyst_tier": "qualitative_only",
+      "event_description": "Q4平台交貨有窗口，尚缺量價或利潤傳導",
+      "window": "2026Q4",
+      "counterfactual": null,
+      "magnitude_source": "researcher",
+      "event_to_assumption": "公司預期Q4系統與基板出貨向上；模型以Q4營收季增8%估計放量，按毛利、費用、稅與歸母比例算出季度獲利。",
+      "assumption_limit": "公司僅給Q4向上方向，8%為研究假設；保留模型參照，不用它取得獲利連結分。",
+      "model_last_evidence_update": "2026-09-17",
+      "event_evidence": {
+        "file": "proof-extension/r91-q4-audit/source-text/3231-moneydj-20260909.web.txt",
+        "sha256": "a3e11efd8db78c9e47d386206365ff125ab95f98118733a662a43e2e07f1b368",
+        "encoding": "utf-8",
+        "quote": "第四季將進一步優於第三季。且第四季無論基板或系統出貨均可望持續向上"
+      },
+      "source_published_date": "2026-09-09",
+      "source_date_basis": "MoneyDJ文章封存檔名日期 2026-09-09；文章標題與正文來源",
+      "event_source": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=11213422-bb4c-48bf-82dd-b8c9731639cc"
+    },
+    {
+      "code": "2345",
+      "name": "智邦",
+      "direction": "高速交換器",
+      "review_status": "PENDING",
+      "reviewer_decision": "",
+      "catalyst_tier": "no_event",
+      "event_description": "來源明列Q3放量；Q4延續是模型假設，未找到具名Q4新增事件。",
+      "window": null,
+      "counterfactual": null
+    },
+    {
+      "code": "3017",
+      "name": "奇鋐",
+      "direction": "散熱",
+      "review_status": "PENDING",
+      "reviewer_decision": "",
+      "catalyst_tier": "linked_research_bridge",
+      "event_description": "公司法說訪談：ASIC水冷產品Q4大批量生產",
+      "window": "2026Q4",
+      "counterfactual": null,
+      "inputs": [
+        {
+          "file": "cooling-common-window.json",
+          "pointer": "/assumptions/base/q4_qoq",
+          "sha256": "e2ea9958d939428cc412412929954f3ade1dc3d452a575a7429ca231a9e445a8",
+          "value": 0.2
+        },
+        {
+          "file": "cooling-common-window.json",
+          "pointer": "/sources/4/facts/q4_qoq",
+          "sha256": "e2ea9958d939428cc412412929954f3ade1dc3d452a575a7429ca231a9e445a8",
+          "value": 0.2
+        }
+      ],
+      "earnings": {
+        "file": "cooling-common-window.json",
+        "pointer": "/results/base/quarters/1/proforma_eps",
+        "sha256": "e2ea9958d939428cc412412929954f3ade1dc3d452a575a7429ca231a9e445a8",
+        "value": 34.169836601075616,
+        "quarter": "2026Q4",
+        "period_pointer": "/results/base/quarters/1/period"
+      },
+      "magnitude_source": "analyst",
+      "event_to_assumption": "ASIC水冷Q4放量；模型Q4營收季增20%取自具名大和媒體摘要，再以毛利與費用等假設算季度EPS。",
+      "assumption_limit": "20%是券商估計；季度毛利與歸母比例仍屬研究假設，不是公司獲利承諾。",
+      "model_last_evidence_update": "2026-09-17",
+      "event_evidence": {
+        "file": "proof-extension/claude-sources/daiwa-3017-20260910.html",
+        "sha256": "309f6b75ead4d0040e8c96d4bf781e4b095dda4df45d08f99f96ee40cc831346",
+        "encoding": "utf-8",
+        "quote": "預估第三季營收將季增 17.6%，第四季再季增 20%"
+      },
+      "source_published_date": "2026-09-10",
+      "source_date_basis": "TechNews HTML頁面日期 2026-09-10；大和法人估計",
+      "event_source": "https://finance.technews.tw/2026/09/10/avc-gb300-asic-cold-plate/"
+    },
+    {
+      "code": "2344",
+      "name": "華邦電",
+      "direction": "NOR／一般DRAM",
+      "review_status": "PENDING",
+      "reviewer_decision": "",
+      "catalyst_tier": "no_event",
+      "event_description": "未找到2026-10至12具名日期；法說p21為3Q contract pricing potential與H2-26/2027展望，p22的16nm capacity ramp實質貢獻自2027年。2026-09-16(Wed)收購公告交割預計2027年下半年。",
+      "window": null,
+      "counterfactual": null,
+      "coverage_note": "r90 group-a：官方法說31/31頁、收購公告HTML完整讀取。"
+    },
+    {
+      "code": "6213",
+      "name": "聯茂",
+      "direction": "CCL",
+      "review_status": "PENDING",
+      "reviewer_decision": "",
+      "catalyst_tier": "linked_research_bridge",
+      "event_description": "聯茂Q4月產能增30萬張、稼動率70–75%（法人預期）",
+      "window": "2026Q4",
+      "counterfactual": null,
+      "inputs": [
+        {
+          "file": "iteq-common-window.json",
+          "pointer": "/base_assumptions/volume_qoq/1",
+          "sha256": "5bded72278d31c86f3c36c832a79952ae3557466a789d2d99a6c84f0cae31dfe",
+          "value": 1.08
+        },
+        {
+          "file": "iteq-common-window.json",
+          "pointer": "/base_assumptions/asp_qoq/1",
+          "sha256": "5bded72278d31c86f3c36c832a79952ae3557466a789d2d99a6c84f0cae31dfe",
+          "value": 1.08
+        }
+      ],
+      "earnings": {
+        "file": "iteq-common-window.json",
+        "pointer": "/scenarios/base/quarters/1/eps",
+        "sha256": "5bded72278d31c86f3c36c832a79952ae3557466a789d2d99a6c84f0cae31dfe",
+        "value": 7.218737179331445,
+        "quarter": "2026Q4",
+        "period_pointer": "/scenarios/base/quarters/1/period"
+      },
+      "magnitude_source": "researcher",
+      "event_to_assumption": "泰國產能與稼動改善提供量增方向；模型Q4量與混合售價各增8%，扣成本與擴產費用後計算EPS。",
+      "assumption_limit": "新增30萬張是法人預期；兩個8%非公司指引，不把特定產品漲價直接套全公司。",
+      "model_last_evidence_update": "2026-09-17",
+      "event_evidence": {
+        "file": "proof-extension/r91-q4-audit/source-text/6213-secondary-udn.text.txt",
+        "sha256": "e99b502ec1356f06826ec4886cc02d7a5210949d5897935e7db01bf0065228e2",
+        "encoding": "utf-8",
+        "quote": "第4季在E-glass玻纖布產能逐漸開出下，聯茂稼動率可望由目前的70%至75%進一步往上提升，搭配泰國廠第4季加入30萬月新產能"
+      },
+      "source_published_date": "2026-08-10",
+      "source_date_basis": "經濟日報文章封存內容日期 2026-08-10 12:52:26；新聞正文",
+      "event_source": "https://money.udn.com/money/story/5607/9681787?from=edn_newestlist_cate_side"
+    },
+    {
+      "code": "6442",
+      "name": "光聖",
+      "direction": "光通訊／矽光子",
+      "review_status": "PENDING",
+      "reviewer_decision": "",
+      "catalyst_tier": "linked_research_bridge",
+      "event_description": "年底訂單大致在手，公司目標維持六成以上毛利",
+      "window": "2026Q4",
+      "counterfactual": null,
+      "inputs": [
+        {
+          "file": "optical-common-window.json",
+          "pointer": "/cases/base/revenue_bridges/0/passive_volume_factor",
+          "sha256": "1680a4247d590cd278fc35ab25322f5d8dd1bc7eab70484370e58aed85a0a8d6",
+          "value": 1.1
+        },
+        {
+          "file": "optical-common-window.json",
+          "pointer": "/cases/base/revenue_bridges/0/same_product_asp_factor",
+          "sha256": "1680a4247d590cd278fc35ab25322f5d8dd1bc7eab70484370e58aed85a0a8d6",
+          "value": 1.02
+        },
+        {
+          "file": "optical-common-window.json",
+          "pointer": "/cases/base/revenue_bridges/0/mix_value_factor",
+          "sha256": "1680a4247d590cd278fc35ab25322f5d8dd1bc7eab70484370e58aed85a0a8d6",
+          "value": 1.03
+        }
+      ],
+      "earnings": {
+        "file": "optical-common-window.json",
+        "pointer": "/cases/base/quarters/1/proforma_eps",
+        "sha256": "1680a4247d590cd278fc35ab25322f5d8dd1bc7eab70484370e58aed85a0a8d6",
+        "value": 13.10987919854459,
+        "quarter": "2026Q4",
+        "period_pointer": "/cases/base/quarters/1/quarter"
+      },
+      "magnitude_source": "researcher",
+      "event_to_assumption": "年底訂單與料源協調支持交貨情境；量、同品價與組合分開估計，再按61%毛利與30%費用率算EPS。",
+      "assumption_limit": "出貨量增10%是研究假設；公司毛利目標不是保證，缺料仍可能限制出貨。",
+      "model_last_evidence_update": "2026-09-17",
+      "event_evidence": {
+        "file": "proof-extension/r91-q4-audit/source-text/6442-year-end-order-20260912.text.txt",
+        "sha256": "43366302c1b71f4fe7e086b4797191e1d989f9abcaad29ef86529f4b13b011be",
+        "encoding": "utf-8",
+        "quote": "2026年底前訂單大致在手"
+      },
+      "source_published_date": "2026-09-12",
+      "source_date_basis": "Money-Link文章封存檔名日期 2026-09-12；新聞正文",
+      "event_source": "https://tweb.money-link.com.tw/RealtimeNews/NewsContent.aspx?PU=1002&SN=6300863001"
+    },
+    {
+      "code": "3661",
+      "name": "世芯-KY",
+      "direction": "ASIC",
+      "review_status": "PENDING",
+      "reviewer_decision": "",
+      "catalyst_tier": "no_event",
+      "event_description": "官方法說p9只確認N3加速器自2026Q3持續爬坡；未見2026Q4日期、量產數字或具名新事件。",
+      "window": null,
+      "counterfactual": null,
+      "coverage_note": "r90 group-a：官方法說10/10頁；IR頁列2026-08-14(Fri) Q2，未列Q3/Q4日期。"
+    },
+    {
+      "code": "6781",
+      "name": "AES-KY",
+      "direction": "BBU備援電源",
+      "review_status": "PENDING",
+      "reviewer_decision": "",
+      "catalyst_tier": "no_event",
+      "event_description": "官方法人說明會／IR頁截至查核只列2025；未取得可稽核2026Q4法說、產品、認證或出貨原件。",
+      "window": null,
+      "counterfactual": null,
+      "coverage_note": "r90 group-a：MOPS財報已保存；AES IR為停更／缺2026原件，三項不能由頁面沉默證明不存在。"
+    },
+    {
+      "code": "1560",
+      "name": "中砂",
+      "direction": "半導體製程耗材",
+      "review_status": "PENDING",
+      "reviewer_decision": "",
+      "catalyst_tier": "linked_research_bridge",
+      "event_description": "年底再生晶圓滿載與DBU月產能7萬顆",
+      "window": "2026Q4",
+      "counterfactual": null,
+      "inputs": [
+        {
+          "file": "proof-extension/challengers-assumptions.json",
+          "pointer": "/companies/1560/scenarios/base/subsequent_qoq/0",
+          "sha256": "40e51caf5330802d95c8ba104781c95dc50961a64728e525e7bb26216117d14c",
+          "value": 0.1
+        },
+        {
+          "file": "proof-extension/challengers-assumptions.json",
+          "pointer": "/companies/1560/scenarios/base/gross_margin_pct/1",
+          "sha256": "40e51caf5330802d95c8ba104781c95dc50961a64728e525e7bb26216117d14c",
+          "value": 42
+        }
+      ],
+      "earnings": {
+        "file": "proof-extension/challengers-models.json",
+        "pointer": "/companies/1560/base/quarters/1/EPS",
+        "sha256": "9729672947a854e5bae01d264e3e227371b5f237ced21439a80d3c4d5088e128",
+        "value": 4.409871312000001,
+        "quarter": "2026Q4",
+        "period_pointer": "/companies/1560/base/quarters/1/quarter"
+      },
+      "magnitude_source": "researcher",
+      "event_to_assumption": "DBU擴產、SBU满載與產品組合支持Q4總營收季增10%的情境，再按42%毛利率估EPS。",
+      "assumption_limit": "產能不等於出貨；10%是總體情境，沒有逐部門訂單拆分。",
+      "model_last_evidence_update": "2026-09-17",
+      "event_evidence": {
+        "file": "proof-extension/r91-q4-audit/source-text/1560-20260811-presentation.txt",
+        "sha256": "40e75d0e8278eb5ca632b0acc664e43c80a4036b7190238d739f0409b57f7e0d",
+        "encoding": "utf-8",
+        "quote": "2026年第四季產能目標7萬顆以上"
+      },
+      "source_published_date": "2026-08-11",
+      "source_date_basis": "MOPS簡報檔名日期 2026-08-11；PDF page 13",
+      "event_source": "https://mopsov.twse.com.tw/nas/STR/156020260811M001.pdf"
+    },
+    {
+      "code": "2330",
+      "name": "台積電",
+      "direction": "先進封裝",
+      "review_status": "PENDING",
+      "reviewer_decision": "",
+      "catalyst_tier": "no_event",
+      "event_description": "官方2Q26簡報p12的2026-10-08(Thu)是例行股利，不是催化；Transcript p3-4為3Q26指引與2026下半年2nm ramp，p12為封裝產能緊，均無2026Q4具名日期。",
+      "window": null,
+      "counterfactual": null,
+      "coverage_note": "r90 group-a：Transcript22/22頁、Presentation12/12頁完整讀取；財務日曆HTTP403。"
+    },
+    {
+      "code": "3037",
+      "name": "欣興",
+      "direction": "ABF載板",
+      "review_status": "PENDING",
+      "reviewer_decision": "",
+      "catalyst_tier": "no_event",
+      "event_description": "r90法說p7只證明2Q26 ABF產品平台占52%、p8 AI Data Center占61%；官方原件未給2026Q4具名客戶、產品、認證、產能或日期。",
+      "window": null,
+      "counterfactual": null,
+      "coverage_note": "r90-abf：官方中文／英文法說各9/9頁及2026Q2 MOPS HTML；產品占比與既有條件模型分開。"
+    },
+    {
+      "code": "1519",
+      "name": "華城",
+      "direction": "重電／電網",
+      "review_status": "PENDING",
+      "reviewer_decision": "",
+      "catalyst_tier": "no_event",
+      "event_description": "最新可得官方簡報寫3B廠預計2026年投產、台中擴建廠預計2027年第二季；沒有2026Q4日期。2026法說原件遭Incapsula攔截。",
+      "window": null,
+      "counterfactual": null,
+      "coverage_note": "r90 group-b：2025-12-12(Fri)歷史簡報背景；2026官方法說bytes未取得，coverage incomplete。"
+    },
+    {
+      "code": "2404",
+      "name": "漢唐",
+      "direction": "先進製程廠務",
+      "review_status": "PENDING",
+      "reviewer_decision": "",
+      "catalyst_tier": "no_event",
+      "event_description": "完整法說25/25頁未見2026-10至12具名新合約、產能啟用、客戶里程碑或日期；未認列在手合約約1,939億元、2026年內認列逾50%是全年背景。",
+      "window": null,
+      "counterfactual": null,
+      "coverage_note": "r90 group-b：官方法說逐頁25/25頁。"
+    },
+    {
+      "code": "2327",
+      "name": "國巨",
+      "direction": "被動元件",
+      "review_status": "PENDING",
+      "reviewer_decision": "",
+      "catalyst_tier": "no_event",
+      "event_description": "2026-07-29(Wed)法說只寫Q3利用率逾九成預期、下半年需求與成本反映；全文未見2026-10至12調價、客戶、產能或量產日期。",
+      "window": null,
+      "counterfactual": null,
+      "coverage_note": "r90 group-b：官方法說14/14頁；Q4/第四季命中皆為歷史欄位或雜訊，未當事件。"
+    },
+    {
+      "code": "6446",
+      "name": "藥華藥",
+      "direction": "藥品／CDMO",
+      "review_status": "PENDING",
+      "reviewer_decision": "",
+      "catalyst_tier": "qualitative_only",
+      "event_description": "公司法說簡報列中國ET預計2026.11取證（申請日期）；尚無公司Q4收入金額或認列時點，因此不給profitLink",
+      "window": "2026Q4",
+      "counterfactual": null,
+      "event_evidence": {
+        "file": "proof-extension/r91-q4-audit/source-text/6446-20260825-presentation.txt",
+        "sha256": "c4045cd99c9a7871e2dc346ad525404800d55a6a987cf14ceea51037878bc8f1",
+        "encoding": "utf-8",
+        "quote": "• 中國 – 2026.11 \n• 韓國 – 2026.12"
+      },
+      "source_published_date": "2026-08-25",
+      "source_date_basis": "MOPS簡報檔名日期 2026-08-25；PDF page 16 的預計取證時間",
+      "event_source": "https://mopsov.twse.com.tw/nas/STR/644620260825M001.pdf"
+    },
+    {
+      "code": "2883",
+      "name": "凱基金",
+      "direction": "金融",
+      "review_status": "PENDING",
+      "reviewer_decision": "",
+      "catalyst_tier": "qualitative_only",
+      "event_description": "中華開發資本的參號大健康基金與NexGen Fund II列2026 Q4籌資窗口；管理費與獲利貢獻未揭露。",
+      "window": "2026Q4",
+      "counterfactual": null,
+      "event_evidence": {
+        "file": "proof-extension/r91-q4-audit/source-text/2883-kgi-2026-h1-investor-presentation.txt",
+        "sha256": "3aa9c324e835f1742f57faae4f9fb1f5b85fa41cc4dbe5611beea7330362e3f4",
+        "encoding": "utf-8",
+        "quote": "參號大健康基金\n30.0 億元+\n籌資中2026.4Q"
+      },
+      "source_published_date": "2026-08-31",
+      "source_date_basis": "IRPro PDF URL檔名日期 2026-08-31；PDF page 35",
+      "event_source": "https://www.irpro.co/2883/events/231/CH/20260831140317-1.pdf"
+    },
+    {
+      "code": "3029",
+      "name": "零壹",
+      "direction": "資訊服務",
+      "review_status": "PENDING",
+      "reviewer_decision": "",
+      "catalyst_tier": "no_event",
+      "event_description": "官方2026H1法說23/23頁：Q4/4Q/第四季與10–12月字樣0次；p17只有2026 H2及2027廣泛需求展望。",
+      "window": null,
+      "counterfactual": null,
+      "coverage_note": "r90 group-c：法說23/23頁，Q4字樣與月份逐詞盤點；IR法說索引、2026月營收頁與MOPS財報入口均納入。"
+    },
+    {
+      "code": "6782",
+      "name": "視陽",
+      "direction": "醫材／隱形眼鏡",
+      "review_status": "PENDING",
+      "reviewer_decision": "",
+      "catalyst_tier": "no_event",
+      "event_description": "官方2026-08-21(Fri)法說10/10頁：Q4/第四季與10–12月0次；4Q僅p6歷史季度圖欄位，不是Q4事件。",
+      "window": null,
+      "counterfactual": null,
+      "coverage_note": "r90 group-c：法說10/10頁、IR索引、重大訊息索引與MOPS財報入口；不把歷史4Q欄位當事件。"
+    },
+    {
+      "code": "1303",
+      "name": "南亞",
+      "direction": "塑化",
+      "review_status": "PENDING",
+      "reviewer_decision": "",
+      "catalyst_tier": "qualitative_only",
+      "event_description": "公司列2026年10月離型膜兩套、軟質膠布預計投產；有事件與月份，新增獲利仍待量化。",
+      "window": "2026Q4",
+      "counterfactual": null,
+      "event_evidence": {
+        "file": "proof-extension/r91-q4-audit/source-text/1303-2026h1-presentation.txt",
+        "sha256": "a7511c3df03ff740597da80c9fb23af174cf458cd6bd5315224adfceea9ce3fa",
+        "encoding": "utf-8",
+        "quote": "離型膜(第5套)"
+      },
+      "source_published_date": "2026-09-10",
+      "source_date_basis": "南亞官方簡報檔名日期 2026-09-10；PDF page 14，該列投產日 2026/10",
+      "event_source": "https://www.npc.com.tw/npcfile/public/report/premat/20260910134353986.pdf"
+    },
+    {
+      "code": "3491",
+      "name": "昇達科",
+      "direction": "低軌衛星",
+      "review_status": "PENDING",
+      "reviewer_decision": "",
+      "catalyst_tier": "qualitative_only",
+      "event_description": "客戶衛星改版後訂單重啟，公司預期第四季為年內高峰；下半年毛利目標60%，尚未接入季度獲利模型。",
+      "window": "2026Q4",
+      "counterfactual": null,
+      "source_published_date": "2026-08-06",
+      "source_date_basis": "CNA本文JSON-LD datePublished=2026-08-06T20:52:00+08:00",
+      "event_source": "https://www.cna.com.tw/news/afe/202608060341.aspx",
+      "event_evidence": {
+        "file": "proof-extension/r91-q4-audit/group-a/raw/3491-cna-20260806.txt",
+        "sha256": "fd357da6e16b027810069e049bf3289cd92c55e4bcb8d8f7cc2a4a69ffafed36",
+        "encoding": "utf-8",
+        "quote": "第3季改款影響訂單重啟，第4季才是高點，可望帶動下半年毛利率達60%"
+      }
+    }
+  ]
+}

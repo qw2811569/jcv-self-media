@@ -1,0 +1,1160 @@
+{
+  "created_at": "2026-09-16T08:09:31.071068+00:00",
+  "as_of": "2026-09-15",
+  "dataset_scope": "Internal research raw packets; do not mirror publicly",
+  "packet_count": 144,
+  "entries": [
+    {
+      "file": "raw/adj-2026-06-22.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-06-22",
+      "retrieved_at": "2026-09-16T07:57:28.472559+00:00",
+      "sha256_json": "896023acbfb0a408609dbf97249debace6ea60531361d620c17103e0845a2761",
+      "sha256_gzip": "28d56480e980afaa752c877ccf4ce9f23fbcce6b3e718149b618ffedc8d06b7e",
+      "bytes_gzip": 108666
+    },
+    {
+      "file": "raw/adj-2026-06-23.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-06-23",
+      "retrieved_at": "2026-09-16T07:57:29.348455+00:00",
+      "sha256_json": "eb5b12f8a99d64d2abc9cfde9111d873f5c6bb2ed61017f2df31d0ef105bc305",
+      "sha256_gzip": "f68eea884c81bc89eb94c13fc65afef5be9673ee21b79cac84a28ec31612ae20",
+      "bytes_gzip": 107719
+    },
+    {
+      "file": "raw/adj-2026-06-24.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-06-24",
+      "retrieved_at": "2026-09-16T07:57:30.256540+00:00",
+      "sha256_json": "4d06eaa93569fd69cfe17c6f4950ea06b01e90e77b48ded48807b7e9c0816317",
+      "sha256_gzip": "c9e0a2630cb7401f97235a3c1cc3194928ae0be785b422431328afb591fce485",
+      "bytes_gzip": 106955
+    },
+    {
+      "file": "raw/adj-2026-06-25.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-06-25",
+      "retrieved_at": "2026-09-16T07:57:31.152369+00:00",
+      "sha256_json": "10b0f9884099794c213915fb1fe3f2706823a153b5985001c5214a556073e8a3",
+      "sha256_gzip": "02341798f09d902c216260087dbe9d932cc10619cd7b9562b5db82fd2b1831df",
+      "bytes_gzip": 106426
+    },
+    {
+      "file": "raw/adj-2026-06-26.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-06-26",
+      "retrieved_at": "2026-09-16T07:57:32.105113+00:00",
+      "sha256_json": "35ebaac2a522c3f7a4534e398e6b6e28368bb02511345f9b18617a36c8d18c59",
+      "sha256_gzip": "b8d66f6784db6094d1e8d8f54f43927eaea03c338d427605475b6eaf73cf0ef1",
+      "bytes_gzip": 106926
+    },
+    {
+      "file": "raw/adj-2026-06-29.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-06-29",
+      "retrieved_at": "2026-09-16T07:57:33.009993+00:00",
+      "sha256_json": "a40e559a41afef9700fdfb9f2cef96d959c96bd774b7b65f41c37b083004f4fb",
+      "sha256_gzip": "5a4d3b3cd128f08d2dcaab54c8f216f98b9ad3e21ebf469d886d53392547ff3f",
+      "bytes_gzip": 105541
+    },
+    {
+      "file": "raw/adj-2026-06-30.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-06-30",
+      "retrieved_at": "2026-09-16T07:57:33.952636+00:00",
+      "sha256_json": "67a7b6017b12173b7e1373f3faacd6dc274987b2a0fd490ddc3919a5b5772234",
+      "sha256_gzip": "c647226a902b63f037f43e47a289c23b8a8a4213d9afe4dc748de85e4b51d2a7",
+      "bytes_gzip": 105207
+    },
+    {
+      "file": "raw/adj-2026-07-01.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-07-01",
+      "retrieved_at": "2026-09-16T07:57:34.939884+00:00",
+      "sha256_json": "74f7e8ec9fe9004395c350370b5901b7defd94a3936cfd3b4e728a5dda3db433",
+      "sha256_gzip": "4b81da515a32c90a2e6422ccf4ad36dfac00ba99252ae02286fa428f6b40936e",
+      "bytes_gzip": 104933
+    },
+    {
+      "file": "raw/adj-2026-07-02.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-07-02",
+      "retrieved_at": "2026-09-16T07:57:35.846468+00:00",
+      "sha256_json": "36838226171f44e6cc71ab5c0b4edb227db60c51fd199888d0ee73f5ea12ecf9",
+      "sha256_gzip": "d7660e6401d8da46fc64068c2ea05be947abe8f9d45ddbf477c99b747b20fa85",
+      "bytes_gzip": 104422
+    },
+    {
+      "file": "raw/adj-2026-07-03.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-07-03",
+      "retrieved_at": "2026-09-16T07:57:36.790410+00:00",
+      "sha256_json": "e9466eb8c37309f5a0334b5fadf27a109091601979d6c39a6e1dcaa18e8c5647",
+      "sha256_gzip": "ac860925a61e783024292664bc935f4e5cac6f75493d913e337ab262d8117a9c",
+      "bytes_gzip": 104882
+    },
+    {
+      "file": "raw/adj-2026-07-06.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-07-06",
+      "retrieved_at": "2026-09-16T07:57:37.746947+00:00",
+      "sha256_json": "019144e3ceebb94602d49941e259626718dd5d65328a7bbfd24185d0cb82e11d",
+      "sha256_gzip": "cc4d30ea47fe08b88e50419b2668b8f37049b8375690136271b369a5edb3657e",
+      "bytes_gzip": 104220
+    },
+    {
+      "file": "raw/adj-2026-07-07.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-07-07",
+      "retrieved_at": "2026-09-16T07:57:38.854301+00:00",
+      "sha256_json": "ef06065741618ab039dec56a6082681fc2bc16b2c906d9e414e82f265dcee29e",
+      "sha256_gzip": "597b123b077a2859bdae63029a6b03e82391b1cdeb3c347011f524e78614db95",
+      "bytes_gzip": 104261
+    },
+    {
+      "file": "raw/adj-2026-07-08.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-07-08",
+      "retrieved_at": "2026-09-16T07:57:39.765974+00:00",
+      "sha256_json": "50d3a59cd47d358c11084ea2a879c6202ecac2fba4fd25a9255474b9c3f477aa",
+      "sha256_gzip": "f946ff5322f4792ceb7adcc7ffcffc8bafd86b45d5993085b94d4837169289a6",
+      "bytes_gzip": 103000
+    },
+    {
+      "file": "raw/adj-2026-07-09.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-07-09",
+      "retrieved_at": "2026-09-16T07:57:40.651864+00:00",
+      "sha256_json": "6515619f2aca8a2e196c3bfa251a0268329e3249c70e6eaa2381e15aa99502fb",
+      "sha256_gzip": "e1fa5d03000f16b8fef536d72a5c0405d57e8ce46abd3341b1e7367cdb66fc81",
+      "bytes_gzip": 101209
+    },
+    {
+      "file": "raw/adj-2026-07-13.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-07-13",
+      "retrieved_at": "2026-09-16T07:57:41.558742+00:00",
+      "sha256_json": "182bf9bdb4e66000c6553b362dcb716d8cbe141c6cfcec46d4330df97517213f",
+      "sha256_gzip": "53aca9c85d6e0868aca08ca0da9d83395150380d8e908194476c6ab8dd4e47d2",
+      "bytes_gzip": 101693
+    },
+    {
+      "file": "raw/adj-2026-07-14.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-07-14",
+      "retrieved_at": "2026-09-16T07:57:42.462163+00:00",
+      "sha256_json": "ecf398619c060a135e525456c2c89abe0e90b1724f349c9b1090723b597eff5c",
+      "sha256_gzip": "44ddeac1b979da1c8659e4be381258483eb49ae80f4ae2874b6b5a11f322ed1d",
+      "bytes_gzip": 101996
+    },
+    {
+      "file": "raw/adj-2026-07-15.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-07-15",
+      "retrieved_at": "2026-09-16T07:57:43.382766+00:00",
+      "sha256_json": "bf7b0186707c4c358e65db9edf5f5be5639544353865a2336c4910e565e38b4e",
+      "sha256_gzip": "ca70a719c2439823aa25cf6512bb87312166fcb92745ab59de0fcc424181a98c",
+      "bytes_gzip": 99996
+    },
+    {
+      "file": "raw/adj-2026-07-16.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-07-16",
+      "retrieved_at": "2026-09-16T07:57:44.274420+00:00",
+      "sha256_json": "787084a72393af99804faafd1535d053494d99e63c3401cc63a9f9540ea91d67",
+      "sha256_gzip": "7e89b0accc4b10ef9fcce77cd6471ae920dfa42830b233008efd99aa908d33e2",
+      "bytes_gzip": 98663
+    },
+    {
+      "file": "raw/adj-2026-07-17.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-07-17",
+      "retrieved_at": "2026-09-16T07:57:45.846547+00:00",
+      "sha256_json": "fc2de85fc8839afacca71e5537bdfdba251b53e30edbd1c3511bb30c9a41fdbe",
+      "sha256_gzip": "158addaedb783d14af842931fad21b51e575f9a5e0f5a0f5dbea8bf049649270",
+      "bytes_gzip": 100149
+    },
+    {
+      "file": "raw/adj-2026-07-20.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-07-20",
+      "retrieved_at": "2026-09-16T07:57:46.968273+00:00",
+      "sha256_json": "0c06f82dd3ddf1f8a765a2569ffa04293c37604d1b617aeefba58cba98069eb3",
+      "sha256_gzip": "5f4e255f0c1f138d46d814a76614d8fa8347df37bfe72304d26b89f7a59768ce",
+      "bytes_gzip": 99076
+    },
+    {
+      "file": "raw/adj-2026-07-21.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-07-21",
+      "retrieved_at": "2026-09-16T07:57:48.151212+00:00",
+      "sha256_json": "37d5a547de60d0e748dc107c49913be1492530ac878a2645f7c7e463e7bbe247",
+      "sha256_gzip": "0e33b8deb267c321cb1a335273e86024853ea70fbd5654eb82076c43f4f3d145",
+      "bytes_gzip": 97545
+    },
+    {
+      "file": "raw/adj-2026-07-22.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-07-22",
+      "retrieved_at": "2026-09-16T07:57:49.354310+00:00",
+      "sha256_json": "f345a5e06b65f242f70be9df68c6849d9572ac108d88821870aa726c8d705b56",
+      "sha256_gzip": "8ac912e4f2ad9f81320e6c28f65283d3727bdfe93c1a5fbd350d0ffd8841469a",
+      "bytes_gzip": 97542
+    },
+    {
+      "file": "raw/adj-2026-07-23.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-07-23",
+      "retrieved_at": "2026-09-16T07:57:50.566940+00:00",
+      "sha256_json": "fab126572501be70adbccd1c9744dcb27afb091a28f6d2b7057b062d4c2db99b",
+      "sha256_gzip": "b96163c46587c919f37cff45400c8787ea95f5b1d99621ff6ef862f16dd3e9a4",
+      "bytes_gzip": 96017
+    },
+    {
+      "file": "raw/adj-2026-07-24.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-07-24",
+      "retrieved_at": "2026-09-16T07:57:51.824764+00:00",
+      "sha256_json": "7518dc85ac01a92b6249258b4f3081bffbbfadaab0d3b41b171f01a35426ac22",
+      "sha256_gzip": "eb71365cd9abaea2c90c694e5e2818a3b9faa10884ec79f49db31f2ac3e79184",
+      "bytes_gzip": 96106
+    },
+    {
+      "file": "raw/adj-2026-07-27.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-07-27",
+      "retrieved_at": "2026-09-16T07:57:52.974540+00:00",
+      "sha256_json": "043a4d099979a428995a8ebcde84e497218c6fd2d88f20c441e5e542b66abe0f",
+      "sha256_gzip": "9e5d9342a84a36c059cb3b0a968f67e3888becaaf0ebfcfba503094005ea303e",
+      "bytes_gzip": 95209
+    },
+    {
+      "file": "raw/adj-2026-07-28.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-07-28",
+      "retrieved_at": "2026-09-16T07:57:53.867842+00:00",
+      "sha256_json": "f18c6df6bbb86ba5a33b910ab3a152dd27edb69ca9710f494fcd3d200cb21821",
+      "sha256_gzip": "4507832f9679a1a0c5bcd03f5bdc6c49910fc44cdaf60d43b3c3a723f5eaf978",
+      "bytes_gzip": 96333
+    },
+    {
+      "file": "raw/adj-2026-07-29.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-07-29",
+      "retrieved_at": "2026-09-16T07:57:54.773603+00:00",
+      "sha256_json": "be57057fd6ff83e437ae7b8017401965e15322cd959761ed3f5fc993f8a9c73b",
+      "sha256_gzip": "1f4480fc4b1e84f0fd82d5572b0464fdee9df12cb0513049dd28685aac7eca87",
+      "bytes_gzip": 97729
+    },
+    {
+      "file": "raw/adj-2026-07-30.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-07-30",
+      "retrieved_at": "2026-09-16T07:57:55.680089+00:00",
+      "sha256_json": "70e9e4bd438c6c0d4bdaacc23b45678274881432708f2612cb0fc67c28611765",
+      "sha256_gzip": "efe214c5ae55d4b7511b260528c49ccc2b88c5c848d51630dceba7d2aa1e0ebc",
+      "bytes_gzip": 95538
+    },
+    {
+      "file": "raw/adj-2026-07-31.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-07-31",
+      "retrieved_at": "2026-09-16T07:57:56.573105+00:00",
+      "sha256_json": "bf833b2b3a06cc71116e1e360f6a0b9ac4f4597fd7676f6801021a72f04e1c8f",
+      "sha256_gzip": "05739f7ef07d75f51be7951a0b4018bea0eb7e3a88412edbe8d5dd6b1f5ac833",
+      "bytes_gzip": 95079
+    },
+    {
+      "file": "raw/adj-2026-08-03.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-08-03",
+      "retrieved_at": "2026-09-16T07:57:57.450405+00:00",
+      "sha256_json": "ca1d84f68a7c2e4978535952c513e91bc012125aa1a8f98dd13a2b5ef308c54b",
+      "sha256_gzip": "f3cf8767d690690baf122fe0ad9810bffdd61f6d3cb707bcdd418d85cf7b6ae1",
+      "bytes_gzip": 94345
+    },
+    {
+      "file": "raw/adj-2026-08-04.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-08-04",
+      "retrieved_at": "2026-09-16T07:57:58.355239+00:00",
+      "sha256_json": "22e3e3dcfe7cbf743da0157f080e7061950828b774f3330b0dbb65a31bb953aa",
+      "sha256_gzip": "342ef8657e9eb1aa55fac4e91015d66372e0d111666274aa527e850af8e897d9",
+      "bytes_gzip": 94217
+    },
+    {
+      "file": "raw/adj-2026-08-05.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-08-05",
+      "retrieved_at": "2026-09-16T07:57:59.238583+00:00",
+      "sha256_json": "93dc9f13bfbee5b5b10371604a7462dfb8c2650440d0e68b2f703ca99cb7a38f",
+      "sha256_gzip": "67b8ba235d9a33e9e113a83db507d4de5f55d5b1c8cade855a68a2c85cc92fc8",
+      "bytes_gzip": 94513
+    },
+    {
+      "file": "raw/adj-2026-08-06.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-08-06",
+      "retrieved_at": "2026-09-16T07:58:00.142933+00:00",
+      "sha256_json": "8ecbc7f859ba2215bb613bc4b7d475cf3ae2e4f4310e3d122506554a5eed5b85",
+      "sha256_gzip": "01db7c42c0ef881b28049fd3cb3024a63770269bf885cafde9672751a81fb97c",
+      "bytes_gzip": 93753
+    },
+    {
+      "file": "raw/adj-2026-08-07.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-08-07",
+      "retrieved_at": "2026-09-16T07:58:01.050934+00:00",
+      "sha256_json": "6e326d7d4c355e6aced552829bef9e507d670334fa56c78e36fa5b0852573886",
+      "sha256_gzip": "95023593ec325e574ed0f471e5f0a96cad00e062405e155bf4d42e3546dd1964",
+      "bytes_gzip": 93540
+    },
+    {
+      "file": "raw/adj-2026-08-10.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-08-10",
+      "retrieved_at": "2026-09-16T07:58:01.949731+00:00",
+      "sha256_json": "54aae8070d369175784ef4a47be0f939529c55dedc53b77226169224fe995c81",
+      "sha256_gzip": "337ad32c8e2f644b245b605c962c3759db0edc273624dcb05abc3859489782d5",
+      "bytes_gzip": 93978
+    },
+    {
+      "file": "raw/adj-2026-08-11.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-08-11",
+      "retrieved_at": "2026-09-16T07:58:02.857834+00:00",
+      "sha256_json": "34c88ec69289bc60ca5de528b4c44758ede34c08a033495a94ec576f26af97d7",
+      "sha256_gzip": "4632b2950139e8c82e492ed56512be130eab2a850d6f2532ae8afa43cdb1602c",
+      "bytes_gzip": 93217
+    },
+    {
+      "file": "raw/adj-2026-08-12.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-08-12",
+      "retrieved_at": "2026-09-16T07:58:03.769696+00:00",
+      "sha256_json": "c2818317235be341402819ef1a3f8b5307fb906338d683c4bda828f4d174874c",
+      "sha256_gzip": "e6f593de7c7eaa2b57dfc4e4a3c2faf071e159c6163bb5ebe8c078063ef5fd11",
+      "bytes_gzip": 93138
+    },
+    {
+      "file": "raw/adj-2026-08-13.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-08-13",
+      "retrieved_at": "2026-09-16T07:58:04.663264+00:00",
+      "sha256_json": "d22b86b93857ba39fe2c09817c62f84772802f6b8bfce30abce412f45bbc4312",
+      "sha256_gzip": "1644c719a704edc967f711733888acf27e7ccd283baef002063955af02f870ee",
+      "bytes_gzip": 92919
+    },
+    {
+      "file": "raw/adj-2026-08-14.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-08-14",
+      "retrieved_at": "2026-09-16T07:58:05.704199+00:00",
+      "sha256_json": "61fdba1f72b4f69753c670f6d8d70229dd653e344ba06a07c8f90a34038c26e8",
+      "sha256_gzip": "ac12c2effb179864ed5f6bfc82a8d2487693e2ff7e6569f6048b38a1d7a10a05",
+      "bytes_gzip": 93011
+    },
+    {
+      "file": "raw/adj-2026-08-17.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-08-17",
+      "retrieved_at": "2026-09-16T07:58:06.610667+00:00",
+      "sha256_json": "ec2f76fa647927c6dcf1e4db5f67e7858da89cca3cf5239717a1175fb35a0c8a",
+      "sha256_gzip": "39111383a41f37cb65e2230e6bcb0125d529121edd295441621f78b6f5ff490f",
+      "bytes_gzip": 92455
+    },
+    {
+      "file": "raw/adj-2026-08-18.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-08-18",
+      "retrieved_at": "2026-09-16T07:58:07.519158+00:00",
+      "sha256_json": "f18795cd8f4b7fb6965e76032da97093c2232524f3ca710a9a694dc32ef9a611",
+      "sha256_gzip": "7dd2d37db026602b9106713311a075d079d6933b405db917633d69e524c129c3",
+      "bytes_gzip": 91778
+    },
+    {
+      "file": "raw/adj-2026-08-19.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-08-19",
+      "retrieved_at": "2026-09-16T07:58:08.420713+00:00",
+      "sha256_json": "6f2bee109165bf997a106a381fe9422cb8ad771a34abe99a2c0b803aa353cf84",
+      "sha256_gzip": "9b5e00feccb895cefd4bb527eacd54849c6a01de19c5557c73c6fb41e1e247c1",
+      "bytes_gzip": 91127
+    },
+    {
+      "file": "raw/adj-2026-08-20.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-08-20",
+      "retrieved_at": "2026-09-16T07:58:09.331089+00:00",
+      "sha256_json": "ff28b2f91d5ba86ec645f993d35e4565f9fae0993a013b6207ba7479b96aef7b",
+      "sha256_gzip": "dd004e2894e57ea0e95429683ed15960019da71a110d3b889f5148e75753f66f",
+      "bytes_gzip": 90400
+    },
+    {
+      "file": "raw/adj-2026-08-21.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-08-21",
+      "retrieved_at": "2026-09-16T07:58:10.252667+00:00",
+      "sha256_json": "1528397fb66ff1bdceb2f6d706cdd017c3f1006453c61326a3bee0f036d8a634",
+      "sha256_gzip": "9de8ab22d82075e8889f96dd0a50c54f068d41bf722fe52726ba3e7c17d76517",
+      "bytes_gzip": 90287
+    },
+    {
+      "file": "raw/adj-2026-08-24.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-08-24",
+      "retrieved_at": "2026-09-16T07:58:11.150459+00:00",
+      "sha256_json": "46189239c52e29ad7423d4473d696041c3a429395ce070bcd8b78da5414cc2c3",
+      "sha256_gzip": "cf8357a1abb2aab21ce2b1f5b9a28fa37f955e245299430f5df561ae04f31889",
+      "bytes_gzip": 89740
+    },
+    {
+      "file": "raw/adj-2026-08-25.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-08-25",
+      "retrieved_at": "2026-09-16T07:58:12.023090+00:00",
+      "sha256_json": "83b81edd523c87b4ad2434348437110c421fa1787f0a78f298f0c9058a5ce47f",
+      "sha256_gzip": "bbf2ffe8b826d951ada03b2ff8c6dc9c4c0028b25a6ef21bff56b42c0b5ec7ff",
+      "bytes_gzip": 89387
+    },
+    {
+      "file": "raw/adj-2026-08-26.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-08-26",
+      "retrieved_at": "2026-09-16T07:58:12.927672+00:00",
+      "sha256_json": "c1f69a4155589c3d94770bce4323097d4d56f8abfc541007068c7ce563c96c0d",
+      "sha256_gzip": "a85fa728d032411f70e721aa6a28d444ce869a1218d67a80e8bed742ec114af4",
+      "bytes_gzip": 90101
+    },
+    {
+      "file": "raw/adj-2026-08-27.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-08-27",
+      "retrieved_at": "2026-09-16T07:58:13.807781+00:00",
+      "sha256_json": "31f27769073247c2cc93ecd5eed7f0483496b23da0262aa1696ab0d90c2070cc",
+      "sha256_gzip": "373f8e1697bb362dbaf60d36edd56088490946f8c678a510866a223c39ad6ebb",
+      "bytes_gzip": 89033
+    },
+    {
+      "file": "raw/adj-2026-08-28.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-08-28",
+      "retrieved_at": "2026-09-16T07:58:14.700557+00:00",
+      "sha256_json": "8b10e3c52bcc8a535cdea46ea843c5006333534d60b394342b87a52ba849981d",
+      "sha256_gzip": "ee6cd1408845b03641470e3861b3c30e39dacf39bf9dfc531d2ec0291a0ed7a4",
+      "bytes_gzip": 89156
+    },
+    {
+      "file": "raw/adj-2026-08-31.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-08-31",
+      "retrieved_at": "2026-09-16T07:58:15.602372+00:00",
+      "sha256_json": "7de14c8d7a42d0307535c2e3039676f1477944a86d1ca6bf348363cbfdc19c58",
+      "sha256_gzip": "e46aa1c5994a26c8476de0d9c673e0b3b5cf321f508d8fd789fdf52753f48433",
+      "bytes_gzip": 88839
+    },
+    {
+      "file": "raw/adj-2026-09-01.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-09-01",
+      "retrieved_at": "2026-09-16T07:58:16.510345+00:00",
+      "sha256_json": "0ac59117a44bb3fa9fcad7bd28d1172971c505f80159fd732815e9df6f428a20",
+      "sha256_gzip": "9d7fba8f086dbe15159582478d0c00c95f1f64a474de011d5979e5e8fc66c14a",
+      "bytes_gzip": 88650
+    },
+    {
+      "file": "raw/adj-2026-09-02.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-09-02",
+      "retrieved_at": "2026-09-16T07:58:17.395487+00:00",
+      "sha256_json": "716e42ca24b7ab7b9b71938488ab07a7c1b23c22dd46d6b821f0b69ba69024e3",
+      "sha256_gzip": "2863a863908020831156b3712aceb7660cec712677cda590782c221ca3f82da0",
+      "bytes_gzip": 87734
+    },
+    {
+      "file": "raw/adj-2026-09-03.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-09-03",
+      "retrieved_at": "2026-09-16T07:58:18.303980+00:00",
+      "sha256_json": "c54e7bc6a595cc0c10b4278663039a7904bec008ca67ca1e824bb43a12e5b631",
+      "sha256_gzip": "6b7962b1822b202951b7ea127729fce566773f1c894fed09c809a198c4f7fabe",
+      "bytes_gzip": 87873
+    },
+    {
+      "file": "raw/adj-2026-09-04.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-09-04",
+      "retrieved_at": "2026-09-16T07:58:19.421109+00:00",
+      "sha256_json": "55d88155f18cb84bf8f8d3d584f878788130366eb5094e09744e0185ab433b5d",
+      "sha256_gzip": "00669a50106f8e89c2440cf6bb87d19581921b2096740f21940d766055d19445",
+      "bytes_gzip": 87463
+    },
+    {
+      "file": "raw/adj-2026-09-07.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-09-07",
+      "retrieved_at": "2026-09-16T07:58:20.316930+00:00",
+      "sha256_json": "53a9a535bedf482f6ecae869914ef245af2cc80ac1b2420f7009c777776451d7",
+      "sha256_gzip": "a9b6cf19aa67fdd938f011cb89ff61a4aa6c96d5d6f2c03f6182de8d234d08a6",
+      "bytes_gzip": 87877
+    },
+    {
+      "file": "raw/adj-2026-09-08.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-09-08",
+      "retrieved_at": "2026-09-16T07:58:21.201675+00:00",
+      "sha256_json": "f08ebc4744c26627b9e85cbc8ccb735c6e6cdb2c07fe2c3a8735af0e9b0f3ecf",
+      "sha256_gzip": "90489d8ab5fa9a1840793fcb88f451103e2cb17ea5453cf7c245e6f66b4feb13",
+      "bytes_gzip": 87693
+    },
+    {
+      "file": "raw/adj-2026-09-09.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-09-09",
+      "retrieved_at": "2026-09-16T07:58:22.101614+00:00",
+      "sha256_json": "ae56ed38396c7a377e3c1e3b385b8830637bef9ecdee412a9ec3d7540143a598",
+      "sha256_gzip": "e2db25de06b6dd8090a18a929904e52e8e9f572e8fc0c6f03e3e5f9b8009d8bd",
+      "bytes_gzip": 87110
+    },
+    {
+      "file": "raw/adj-2026-09-10.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-09-10",
+      "retrieved_at": "2026-09-16T07:58:23.018579+00:00",
+      "sha256_json": "7df9ab76b62bf49b04a4079abf460dc2eedd35830240fcdab63ce083bf2a9251",
+      "sha256_gzip": "039f0520af0b9d5b117e22a89e1addbc46f746f811ad4fd51b5cab5e835f406c",
+      "bytes_gzip": 86391
+    },
+    {
+      "file": "raw/adj-2026-09-11.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-09-11",
+      "retrieved_at": "2026-09-16T07:58:23.921944+00:00",
+      "sha256_json": "21614252b3ab4f24d3eca7f533811dfab3ec4aed82455fac7a2d65943c773b29",
+      "sha256_gzip": "61d46d70933dc947051defc6fc1cae84a4139ef2fcf0546ae41b8c9a54d73034",
+      "bytes_gzip": 86937
+    },
+    {
+      "file": "raw/adj-2026-09-14.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-09-14",
+      "retrieved_at": "2026-09-16T07:58:24.821296+00:00",
+      "sha256_json": "b4c692c228f9ff429163267dbe229e96a5c2a8e77976bc246c92ecdc48942c49",
+      "sha256_gzip": "a207a89efa15fa311a15d53512fee0c91a8205f9960338cd798f7346823c3ea6",
+      "bytes_gzip": 86267
+    },
+    {
+      "file": "raw/adj-2026-09-15.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-09-15",
+      "retrieved_at": "2026-09-16T07:58:25.715534+00:00",
+      "sha256_json": "74cd09396fd097dd7862e25e381a8755c7d8f81eed46209ac2792b2c11820fc7",
+      "sha256_gzip": "cd5082567c5825ac07af82658cf1484e7650f7289cbf29fe0f90f1108a4f64b0",
+      "bytes_gzip": 85860
+    },
+    {
+      "file": "raw/adj-2026-09-16.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-09-16",
+      "retrieved_at": "2026-09-16T07:56:34.005402+00:00",
+      "sha256_json": "0dc2481864598a0ea9889563d3927b73ec57be5645f05aa051c0cf9e488f7b92",
+      "sha256_gzip": "b4035e0789222d8e6d53d88984e918d6f9231cff0fba1fc6595855457666776e",
+      "bytes_gzip": 60
+    },
+    {
+      "file": "raw/benchmark-taiex-price.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=TAIEX&start_date=2026-06-22&end_date=2026-09-15",
+      "retrieved_at": "2026-09-16T07:59:01.299509+00:00",
+      "sha256_json": "d8b0f52d654a68a3538321e71f1d31fb893fce148a3bca3e0188f45585d04549",
+      "sha256_gzip": "5666f86bc9df8820469b1e28293a9bb0fc6b4c0fde9afcaa19e3167d2a1b5b88",
+      "bytes_gzip": 3291
+    },
+    {
+      "file": "raw/benchmark-tpex-price.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=TPEx&start_date=2026-06-22&end_date=2026-09-15",
+      "retrieved_at": "2026-09-16T07:59:01.502470+00:00",
+      "sha256_json": "a849ebf8e4a3865d4d08a661c3ab26bd077ec04d3416995109cef194c00d2203",
+      "sha256_gzip": "23e7e5a0c6468cc2d0b4e314b176f54e45265af71333f5758c215826f7defe8f",
+      "bytes_gzip": 2645
+    },
+    {
+      "file": "raw/benchmark-tpex-return.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockTotalReturnIndex&data_id=TPEx&start_date=2026-06-22&end_date=2026-09-15",
+      "retrieved_at": "2026-09-16T07:58:59.346177+00:00",
+      "sha256_json": "86ef48e6e38db9bdd27733f07b64b78c7e8b5677c70a936c235ae39e9d0c44a3",
+      "sha256_gzip": "ff83c8f7b8e6a5126b6bd855ebb56db9cc5fed2203f0b684a960fdb3724331af",
+      "bytes_gzip": 530
+    },
+    {
+      "file": "raw/calendar.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockTotalReturnIndex&data_id=TAIEX&start_date=2026-05-01&end_date=2026-09-16",
+      "retrieved_at": "2026-09-16T07:56:33.815796+00:00",
+      "sha256_json": "22e52e0626becda6ef763e24f3d46ada6386468616e377a66e04de6d3d5215ea",
+      "sha256_gzip": "9aa472dfd68b7db9aac70ffc867dc048c4f294b82740221c5dcb00abc95c8d59",
+      "bytes_gzip": 872
+    },
+    {
+      "file": "raw/close-listed.json.gz",
+      "source_url": "https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL",
+      "retrieved_at": "2026-09-16T07:56:23.863212+00:00",
+      "sha256_json": "d50e0a8ddabd90bd428210d30674560ca4ed394862b4af33c031dfcaa0154a9d",
+      "sha256_gzip": "4306ba94de864b8975b19b1586ce31ae0db28240771415248d9c2d0f448e0dde",
+      "bytes_gzip": 55687
+    },
+    {
+      "file": "raw/close-otc.json.gz",
+      "source_url": "https://www.tpex.org.tw/openapi/v1/tpex_mainboard_daily_close_quotes",
+      "retrieved_at": "2026-09-16T07:56:24.713344+00:00",
+      "sha256_json": "e8984368dc97d0cc5d0f26cdf97be893d05c0e701d20ee99d4b4630d1239c4be",
+      "sha256_gzip": "9d7bf126cd9e213e82962951819f11c12b1183bb886b17981138e2f66d2a2179",
+      "bytes_gzip": 423060
+    },
+    {
+      "file": "raw/companies-listed.json.gz",
+      "source_url": "https://openapi.twse.com.tw/v1/opendata/t187ap03_L",
+      "retrieved_at": "2026-09-16T07:56:22.285809+00:00",
+      "sha256_json": "0541d376c8673aaddd5647ac08411ee49f8e9a38423b4042633221a52bca8c30",
+      "sha256_gzip": "8c4bf437c405062af249f40b806c40342b4681ff8179cfd0e663d8758b430f28",
+      "bytes_gzip": 235719
+    },
+    {
+      "file": "raw/companies-otc.json.gz",
+      "source_url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_O",
+      "retrieved_at": "2026-09-16T07:56:22.713952+00:00",
+      "sha256_json": "c993df0d4d7d36cb3c19eb444d7423fb83f9f4320278e50d189538ffb8cd7561",
+      "sha256_gzip": "1f7d39c8cd66bab88b94bc48aac99c197e11e8012cd8bc6d22e56ad72b480f60",
+      "bytes_gzip": 177811
+    },
+    {
+      "file": "raw/delistings.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockDelisting&start_date=2026-06-22&end_date=2026-09-15",
+      "retrieved_at": "2026-09-16T07:59:54.650015+00:00",
+      "sha256_json": "f3eac56426d0960dc27fab458dbfb7f4f7b5a1e91f1ebb846602e2c4e67b5bd4",
+      "sha256_gzip": "6693cbeee6ddb03123fc8a3afa7416035b429ed17ac99e23f71a9cdf837ae6c1",
+      "bytes_gzip": 183
+    },
+    {
+      "file": "raw/isin-listed-decoded.json.gz",
+      "source_url": "https://isin.twse.com.tw/isin/C_public.jsp?strMode=2",
+      "retrieved_at": "2026-09-16T07:58:12.323782+00:00",
+      "sha256_json": "c5b3e1bd2043cec49d6ad31d0ecd1ac29bded72bcc659c9feafdedc096065fa5",
+      "sha256_gzip": "efbefa89104f2d62eed8d7605242b37d38ceb9215dc1365aae267eb428e72b8f",
+      "bytes_gzip": 491432
+    },
+    {
+      "file": "raw/isin-listed.json.gz",
+      "source_url": "https://isin.twse.com.tw/isin/C_public.jsp?strMode=2",
+      "retrieved_at": "2026-09-16T07:56:33.604228+00:00",
+      "sha256_json": "24019b03f9228d7682ce11eb4e49e9781a2d5273e5287df814e7efb694bdc59a",
+      "sha256_gzip": "21d647d86ee12ac54085713a7eb2a2746dcc5f3f9a8a43c970d8d75a90e68009",
+      "bytes_gzip": 460347
+    },
+    {
+      "file": "raw/isin-otc-decoded.json.gz",
+      "source_url": "https://isin.twse.com.tw/isin/C_public.jsp?strMode=4",
+      "retrieved_at": "2026-09-16T07:58:18.802356+00:00",
+      "sha256_json": "8fba5d22e5d0607f4c554eeb10d6c63fde6b987a226410b7f70236923981fd1d",
+      "sha256_gzip": "91e4ceb1ec28b5dd48a5af7c873e0e32e84e0fe61ad979578212fdbd56a23d3b",
+      "bytes_gzip": 153816
+    },
+    {
+      "file": "raw/isin-otc.json.gz",
+      "source_url": "https://isin.twse.com.tw/isin/C_public.jsp?strMode=4",
+      "retrieved_at": "2026-09-16T07:56:27.892401+00:00",
+      "sha256_json": "92f814ea198ae10003363d355837ecaa69078d004969e8d23bed648a000d0ee2",
+      "sha256_gzip": "d656fc6054dc31f3a07b14dab5cf3622cd2f459bcdb5d12d61f45d4caba5d3fa",
+      "bytes_gzip": 145538
+    },
+    {
+      "file": "raw/official-anchor-2330-202606.json.gz",
+      "source_url": "https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20260601&stockNo=2330",
+      "retrieved_at": "2026-09-16T08:03:08.043390+00:00",
+      "sha256_json": "a44128ce8b80e8edb6267a6e5e0496d0bd4befc119bc1f8996dbeabb62bd5e0b",
+      "sha256_gzip": "583c731e951f603e1867a8c6fddf77a8854db19625a1ece60db3f0aa76d5c597",
+      "bytes_gzip": 1394
+    },
+    {
+      "file": "raw/official-anchor-3324-202606.json.gz",
+      "source_url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/tradingStock?code=3324&date=2026/06/01&response=json",
+      "retrieved_at": "2026-09-16T08:03:08.131597+00:00",
+      "sha256_json": "1bf10226a72398c7a2136662bb1d2aa930dee7cf8aebdd514aba1a306f27a666",
+      "sha256_gzip": "e3bfd57e193507c311bea38c1dec3109a5a7e8c95017e5d614c5f63dba850847",
+      "bytes_gzip": 1084
+    },
+    {
+      "file": "raw/official-tpex-daily-20260622.json.gz",
+      "source_url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date=2026/06/22&response=json",
+      "retrieved_at": "2026-09-16T08:05:19.799053+00:00",
+      "sha256_json": "7cfe0a427f518dd0a587f07dc8b17beaa5056f04cfc2e17c104ff4d4a1ed6fd1",
+      "sha256_gzip": "d2219e3b73114b2f57f0932e47633c18cfa0437bf70cab1ee186046a7491d9a8",
+      "bytes_gzip": 342785
+    },
+    {
+      "file": "raw/price-2026-06-22.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-06-22",
+      "retrieved_at": "2026-09-16T08:02:24.557861+00:00",
+      "sha256_json": "675d38338bf806dafe5fc260701acea3d671369529c074110bb34d4def607834",
+      "sha256_gzip": "c2082ed3901ed129829a65d2a9fb36b2d95c9154de0b54b5a87e591ecfd70130",
+      "bytes_gzip": 607724
+    },
+    {
+      "file": "raw/price-2026-06-23.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-06-23",
+      "retrieved_at": "2026-09-16T08:03:04.591597+00:00",
+      "sha256_json": "d1ce36d1d0bbcf2e2b47a6d98078c4cdd224fc007fd20141533a9c81167859cd",
+      "sha256_gzip": "ea0062023d68d4b15c6ae67ff32c6432aebd0597d1eb54020bec10aacbad1a2a",
+      "bytes_gzip": 582596
+    },
+    {
+      "file": "raw/price-2026-06-24.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-06-24",
+      "retrieved_at": "2026-09-16T08:03:07.775505+00:00",
+      "sha256_json": "d60ede9eb980f08aa262e16d943a543a26692e0137680e003ced3f0530beb3b0",
+      "sha256_gzip": "9de5683ddff08b17303b7472d33b70b5544761b60e0e6b305a6af378f2cf84a9",
+      "bytes_gzip": 551017
+    },
+    {
+      "file": "raw/price-2026-06-25.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-06-25",
+      "retrieved_at": "2026-09-16T08:03:10.769088+00:00",
+      "sha256_json": "576c10aa738c26368ea0b8016d654fafadc5078258fb763aff563ad0bbf8be7e",
+      "sha256_gzip": "f6ec93ca7e19a912c377230a8acdc8b5134f14c2f3352be65b79dd546f59cc47",
+      "bytes_gzip": 551745
+    },
+    {
+      "file": "raw/price-2026-06-26.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-06-26",
+      "retrieved_at": "2026-09-16T08:03:14.280344+00:00",
+      "sha256_json": "0bd741315be84d3f5975f9f186be7ffdfc12a02abf64714a9430d72cd29ba009",
+      "sha256_gzip": "4f2ad54f81a189910e7cd1efe6f7adb938a362f2fd28b579880af93c11603d0f",
+      "bytes_gzip": 556373
+    },
+    {
+      "file": "raw/price-2026-06-29.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-06-29",
+      "retrieved_at": "2026-09-16T08:03:17.093623+00:00",
+      "sha256_json": "0dbdd65f8ae1aa5851d0e543686b4ef862bdd9c234849deb70f3d6df4f7116c8",
+      "sha256_gzip": "9107c69525a2aff69115a80c1ed02a5423d08382156dae8730e527ca1f779b78",
+      "bytes_gzip": 526354
+    },
+    {
+      "file": "raw/price-2026-06-30.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-06-30",
+      "retrieved_at": "2026-09-16T08:03:19.894945+00:00",
+      "sha256_json": "beff6cc9d1d169bc93015d7305502e9555c74f38d36f9943726531771c14338d",
+      "sha256_gzip": "ad1bc66909894b5a9680655414a8a109b02b79010e4472e3a12b20f5196a58d4",
+      "bytes_gzip": 564544
+    },
+    {
+      "file": "raw/price-2026-07-01.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-07-01",
+      "retrieved_at": "2026-09-16T08:03:22.635561+00:00",
+      "sha256_json": "5599f18d335756515568be3627b0fd5df3bfb62091e0e65ea0339ee6ecf2efac",
+      "sha256_gzip": "2a68767ba7cd720df80a9d13d010d79f2c9285e9f0a6d32d1e231dc4041715cb",
+      "bytes_gzip": 572631
+    },
+    {
+      "file": "raw/price-2026-07-02.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-07-02",
+      "retrieved_at": "2026-09-16T08:03:25.873255+00:00",
+      "sha256_json": "bd0311d8fe3bcd7b93c9261177bd73bc414a35541fbed12bdcd2fe2df93cd9e6",
+      "sha256_gzip": "1fffeb9ee5efa64bd9ce29158d413fa658932f9c90fdedcc6240436c78794985",
+      "bytes_gzip": 558147
+    },
+    {
+      "file": "raw/price-2026-07-03.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-07-03",
+      "retrieved_at": "2026-09-16T08:03:28.434154+00:00",
+      "sha256_json": "e24148cfa57486c0c3c8fe439019bd210145161d29bd402b395acefa346710d5",
+      "sha256_gzip": "f8e9bee6fb1d9807ff61d7c18907061b3e3008c99ab1586bc5859d020ffa6ca7",
+      "bytes_gzip": 560132
+    },
+    {
+      "file": "raw/price-2026-07-06.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-07-06",
+      "retrieved_at": "2026-09-16T08:03:33.767108+00:00",
+      "sha256_json": "e055c9ce1384b002322265b32528a7becb70db26716344cb4491f9a16ad1d0f9",
+      "sha256_gzip": "4071410ef812a86287828ba5a2b77766581dfa3c2a24c41814ebed69b375a134",
+      "bytes_gzip": 565824
+    },
+    {
+      "file": "raw/price-2026-07-07.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-07-07",
+      "retrieved_at": "2026-09-16T08:03:36.435790+00:00",
+      "sha256_json": "0ee78a7ea300440fe8b2e88a71b1fdbe366fd436b25d17f922e81c7232a14632",
+      "sha256_gzip": "6af939cb8806eb8eb0f2d1b5dce5504a79873a27a9d2778ebe6bbbd2ad4ea0e6",
+      "bytes_gzip": 560487
+    },
+    {
+      "file": "raw/price-2026-07-08.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-07-08",
+      "retrieved_at": "2026-09-16T08:03:42.162686+00:00",
+      "sha256_json": "d48e4a84524ff3d1c438af09198667051068fed8b780c781e82f130852b6d592",
+      "sha256_gzip": "6d4311dd216d0f27db0b8b1c3ed5b9ef5318eeea6004db3f0f0ab999243897b4",
+      "bytes_gzip": 530608
+    },
+    {
+      "file": "raw/price-2026-07-09.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-07-09",
+      "retrieved_at": "2026-09-16T08:03:45.704802+00:00",
+      "sha256_json": "3d45d1d30497f95dabe632eb7102b384d571b7f0cc4b5a5d9d46de66588a774a",
+      "sha256_gzip": "378973b0c48d940beb4a203876bd8dade06d0438545078bb43ae222090391aec",
+      "bytes_gzip": 542634
+    },
+    {
+      "file": "raw/price-2026-07-13.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-07-13",
+      "retrieved_at": "2026-09-16T08:03:48.342510+00:00",
+      "sha256_json": "b62ae5576949b73d4431cb790aa16fe53a7a45d51d65331fbb05923f54f457da",
+      "sha256_gzip": "11c9ebd0f4a7d0035e991fd2063e0b485cdca741faed02764dcfbb15b7d0818d",
+      "bytes_gzip": 541966
+    },
+    {
+      "file": "raw/price-2026-07-14.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-07-14",
+      "retrieved_at": "2026-09-16T08:03:51.235981+00:00",
+      "sha256_json": "97d08484c51f888d937c2f6ee82e0f190cead60d77f78b2026346a6b2ff1008f",
+      "sha256_gzip": "922fc0d843445174ffeca2b28a4c5c5d54b6c4cb816749783101eea841beb20d",
+      "bytes_gzip": 544820
+    },
+    {
+      "file": "raw/price-2026-07-15.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-07-15",
+      "retrieved_at": "2026-09-16T08:03:53.938443+00:00",
+      "sha256_json": "edcf38ef05ced6e5e3bcf75b780139bb091459ff17bc121be82c4f75dab8d14d",
+      "sha256_gzip": "c80ab55cda4667235a41c1fe1aea565ccf140a3f956b5fe7a77b6684434f5e22",
+      "bytes_gzip": 548313
+    },
+    {
+      "file": "raw/price-2026-07-16.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-07-16",
+      "retrieved_at": "2026-09-16T08:03:56.810271+00:00",
+      "sha256_json": "d40592b4b3b27b7cf920a5f7f58b76ab7b329bdef022d11a1b082603c8ab5db0",
+      "sha256_gzip": "c2b0073b73834dc87e69a3b1f33a94a9ba20b139b19296279f5a8cac90ec84a3",
+      "bytes_gzip": 535128
+    },
+    {
+      "file": "raw/price-2026-07-17.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-07-17",
+      "retrieved_at": "2026-09-16T08:03:59.595331+00:00",
+      "sha256_json": "4408f1932e751b2e4d27efe8402567c40f3fb527e462d92f46915d98cde69dfa",
+      "sha256_gzip": "d0850a7f9d58a1c59a409a2c99c04d40d373e2dadba5e89ab94b94d05544e956",
+      "bytes_gzip": 543656
+    },
+    {
+      "file": "raw/price-2026-07-20.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-07-20",
+      "retrieved_at": "2026-09-16T08:04:02.298368+00:00",
+      "sha256_json": "979ee516c441203308a631ddfd9c7ae7c8c37f97a24ebf67c71f38ecae463090",
+      "sha256_gzip": "1503d4eea7f6b612c15e73aea36f3aa97475eb52b4c082c2e43caabfe2e9a38d",
+      "bytes_gzip": 510646
+    },
+    {
+      "file": "raw/price-2026-07-21.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-07-21",
+      "retrieved_at": "2026-09-16T08:04:05.124619+00:00",
+      "sha256_json": "8704ba2f610165acf50e01212eedda28781c4f6400b50a83e01879ddf5fb3474",
+      "sha256_gzip": "993c15c6071546fe3a933ddb9d6a23a85fde37788e899182aff72d4543ed109a",
+      "bytes_gzip": 527743
+    },
+    {
+      "file": "raw/price-2026-07-22.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-07-22",
+      "retrieved_at": "2026-09-16T08:04:08.495339+00:00",
+      "sha256_json": "24d5c30e9615d67bd2545caf68c604d6ebe09fab1f92b3d04dc7272902114db2",
+      "sha256_gzip": "e61a409b0a2a1311ed77daa12564f2a86ee1916165e2cde0ff23c8efad3b517b",
+      "bytes_gzip": 560021
+    },
+    {
+      "file": "raw/price-2026-07-23.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-07-23",
+      "retrieved_at": "2026-09-16T08:04:11.240142+00:00",
+      "sha256_json": "52a2f7bda5c29d6c753df0d5d453578363aa10de7bc88f888190474cfd83774d",
+      "sha256_gzip": "60d2fb6b44abfc91db343fc20bdbe8e478ffe7aa31d3a6c99b72dca6d1a59ddd",
+      "bytes_gzip": 527787
+    },
+    {
+      "file": "raw/price-2026-07-24.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-07-24",
+      "retrieved_at": "2026-09-16T08:04:13.762277+00:00",
+      "sha256_json": "7ecd200551766a62fabdbcfd61896c4647a51b5158d30825bd1d01c3c05652ec",
+      "sha256_gzip": "89f8085cc07efc1ff6275858fa01e827e301644e729c94c146c2209e89261a6a",
+      "bytes_gzip": 518103
+    },
+    {
+      "file": "raw/price-2026-07-27.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-07-27",
+      "retrieved_at": "2026-09-16T08:04:16.901550+00:00",
+      "sha256_json": "439a1f427cc311d23efeeff87db61c2dff758ef1fa65fbf051a45fad1755fdff",
+      "sha256_gzip": "b59c09a9eb3c182a19a6736b78d875aa6cd395d4c94fd01f065b8a2670fce655",
+      "bytes_gzip": 501728
+    },
+    {
+      "file": "raw/price-2026-07-28.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-07-28",
+      "retrieved_at": "2026-09-16T08:04:19.527163+00:00",
+      "sha256_json": "cdd04781c8d42ab28454dce629cb34389fb2f505a9307b7462830770e8875ff1",
+      "sha256_gzip": "eed7c07032462b6a0cf2f9a2363bd52c794485880e809cd85c60e5dd63b7e5cd",
+      "bytes_gzip": 503343
+    },
+    {
+      "file": "raw/price-2026-07-29.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-07-29",
+      "retrieved_at": "2026-09-16T08:04:22.144700+00:00",
+      "sha256_json": "d8d63153d52adc13a97ce51b0da7e123c301293e5047ba3240329569f5bf67c4",
+      "sha256_gzip": "f87e24198b8b8f86256533d1d1825c2840e04cecfbb3ab669cb921d79d3d1691",
+      "bytes_gzip": 514820
+    },
+    {
+      "file": "raw/price-2026-07-30.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-07-30",
+      "retrieved_at": "2026-09-16T08:04:25.098143+00:00",
+      "sha256_json": "a9d8df2b62111c83f1e85de9895b74e9ed7e73ee989512ec1577dfedce89664d",
+      "sha256_gzip": "7baf0998622cc7ea18bca29d88dfc76882cabb9fa064c0de0cf1b6c8aa7d71d2",
+      "bytes_gzip": 505116
+    },
+    {
+      "file": "raw/price-2026-07-31.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-07-31",
+      "retrieved_at": "2026-09-16T08:04:27.999582+00:00",
+      "sha256_json": "c23d6c3484e4603a75de67926988a545dd531d5b29520f53478a72c6676ae277",
+      "sha256_gzip": "77d2b250290e13967ff1c4544bb3b05fa86a0329e921be8e6fd0b3cecf976169",
+      "bytes_gzip": 513282
+    },
+    {
+      "file": "raw/price-2026-08-03.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-08-03",
+      "retrieved_at": "2026-09-16T08:04:30.843192+00:00",
+      "sha256_json": "e7a5c999113358b7c07503b6619509c03cc9803be8d9916a443d5b4eb00ccbee",
+      "sha256_gzip": "2ee75404b5218018dd96f5977666d51d2f3fdfe36c78de01044b3734dc3ac053",
+      "bytes_gzip": 536811
+    },
+    {
+      "file": "raw/price-2026-08-04.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-08-04",
+      "retrieved_at": "2026-09-16T08:04:33.834102+00:00",
+      "sha256_json": "4fe9353bef77f478b297b5585948fde229ede3692f969c7c6ac12dabb37d441d",
+      "sha256_gzip": "25ef391327d596fad9ca1bbbc9ca96643a047b69558ddf48ea1b1cef8114dfa3",
+      "bytes_gzip": 560290
+    },
+    {
+      "file": "raw/price-2026-08-05.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-08-05",
+      "retrieved_at": "2026-09-16T08:04:36.827260+00:00",
+      "sha256_json": "610d38135681020c70900f350993a91157fd1915ad72cd84ea177d4e85b2d945",
+      "sha256_gzip": "ed74fb32987240cc52777eec744b0e908a176dcc684d108dc67159ea369de8ec",
+      "bytes_gzip": 593674
+    },
+    {
+      "file": "raw/price-2026-08-06.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-08-06",
+      "retrieved_at": "2026-09-16T08:04:41.466646+00:00",
+      "sha256_json": "6250d65cc34c5e49705d865e45db90ab2c138ce9bb1addfc671e4f7bf3678ac0",
+      "sha256_gzip": "db27e2497b4e79033d5335b703ba45eb3da3b2d8ccb831ecd00ea22a50eeeb7e",
+      "bytes_gzip": 570247
+    },
+    {
+      "file": "raw/price-2026-08-07.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-08-07",
+      "retrieved_at": "2026-09-16T08:04:44.032297+00:00",
+      "sha256_json": "b5a31f922fdb7bdf51524af6bef911e35f801ae8ae0c177b75683dcac9c14aa8",
+      "sha256_gzip": "e117dbe3e6589e35d0aa4244145ce7bea46bb84ffce391e1a693fcf6eca7f573",
+      "bytes_gzip": 543686
+    },
+    {
+      "file": "raw/price-2026-08-10.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-08-10",
+      "retrieved_at": "2026-09-16T08:04:46.730143+00:00",
+      "sha256_json": "bc020c6dd4ffe59e71556f6e1e4109d62f85edc7b0ac228999b80ed35404a850",
+      "sha256_gzip": "6de2f45fa04413f0328aee2093e5ffde74b2ab3f84f4d2951038bd8ef6881a77",
+      "bytes_gzip": 572099
+    },
+    {
+      "file": "raw/price-2026-08-11.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-08-11",
+      "retrieved_at": "2026-09-16T08:04:49.790600+00:00",
+      "sha256_json": "ba322d24d91e8b1374bcb6bd2ffdba3d58192d401f7555c1381cf32ee9608484",
+      "sha256_gzip": "7cf75da0fcd47d272405a3b48434d6f176ea67bcc6efb145e9d8923fd87f46e6",
+      "bytes_gzip": 558542
+    },
+    {
+      "file": "raw/price-2026-08-12.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-08-12",
+      "retrieved_at": "2026-09-16T08:04:52.486021+00:00",
+      "sha256_json": "763af0cec029259a2b5e7d975f1cd2a4492736ee6c90a55ca90e15e071d85d08",
+      "sha256_gzip": "88cf5dcc51e360d4d16c4a9d5558863d43237894cb0237e55c017e29cec8c696",
+      "bytes_gzip": 572744
+    },
+    {
+      "file": "raw/price-2026-08-13.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-08-13",
+      "retrieved_at": "2026-09-16T08:04:59.339943+00:00",
+      "sha256_json": "464db427e5ed96080171c622bac4816e0f03ca1378fde8b5817e0ddfdac71c8e",
+      "sha256_gzip": "3c3df22f1d07d1021fdee3aefe5705b628434d27bd3e3ebc938c97b454629d6d",
+      "bytes_gzip": 587958
+    },
+    {
+      "file": "raw/price-2026-08-14.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-08-14",
+      "retrieved_at": "2026-09-16T08:05:02.345250+00:00",
+      "sha256_json": "f9178e7d841bee57f8876d19dbe75ef12e8eb497c472be0af603812e5f43137a",
+      "sha256_gzip": "d99c6925460be167e3b674f64b480560af6869141d60d546033929e9811bf10d",
+      "bytes_gzip": 577473
+    },
+    {
+      "file": "raw/price-2026-08-17.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-08-17",
+      "retrieved_at": "2026-09-16T08:05:05.102669+00:00",
+      "sha256_json": "68bee1799322c8ad8a4a98daf0a8803cfcb8e6f3e45d92b2208c47cecc7c167e",
+      "sha256_gzip": "dbf9da2606a82117086793b53d3afe95bd83da7f4c6476ad16461cd3c66b2cda",
+      "bytes_gzip": 567159
+    },
+    {
+      "file": "raw/price-2026-08-18.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-08-18",
+      "retrieved_at": "2026-09-16T08:02:21.850938+00:00",
+      "sha256_json": "89bd022be9d52d6cf549c7c17b5fe5e2a53feb93e3b53c6809eef02b8ffbfe96",
+      "sha256_gzip": "5477dc1d3bd5f3784a01bb14e954a8f7e85861d7d41da6a380ced19507b88735",
+      "bytes_gzip": 568115
+    },
+    {
+      "file": "raw/price-2026-08-19.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-08-19",
+      "retrieved_at": "2026-09-16T08:05:08.577085+00:00",
+      "sha256_json": "1e4ade0b6e65070a549c9ffde90204fa8f6bedf2eda00472d1840aca8c470f4a",
+      "sha256_gzip": "b3f8ad7f94bf583519047501a625364a994dff24982c2ce7c9de8c744747ea9d",
+      "bytes_gzip": 561878
+    },
+    {
+      "file": "raw/price-2026-08-20.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-08-20",
+      "retrieved_at": "2026-09-16T08:05:11.251240+00:00",
+      "sha256_json": "ac8da70f5a016c1a1dde957d84b79bc6c2a50b806aec4ab567a33fa74b3c4f4c",
+      "sha256_gzip": "11c0da8927ccaa1de6f1556fe8c1697be2728fbe7de2b2820f4cb9a6ce51fb40",
+      "bytes_gzip": 564833
+    },
+    {
+      "file": "raw/price-2026-08-21.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-08-21",
+      "retrieved_at": "2026-09-16T08:05:14.296698+00:00",
+      "sha256_json": "d659b65eb6d9c9fbb8c1384a16a6ec6bbb3c7b103710a8ed0f765297366d654e",
+      "sha256_gzip": "ef64af26746e8aa16e65fed50c50c602cf51a4c6d69d4dac62a1136f06b31079",
+      "bytes_gzip": 550971
+    },
+    {
+      "file": "raw/price-2026-08-24.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-08-24",
+      "retrieved_at": "2026-09-16T08:05:17.620078+00:00",
+      "sha256_json": "a4a3e77888e7d87ea0f95a42c81e207538be59f4f6545579c2c5e23e3980b3cb",
+      "sha256_gzip": "9a042877bd03b01ed34e72fe51ea3e77605a4e73092d8a417a82f98211c9fda8",
+      "bytes_gzip": 555329
+    },
+    {
+      "file": "raw/price-2026-08-25.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-08-25",
+      "retrieved_at": "2026-09-16T08:05:20.716321+00:00",
+      "sha256_json": "ff25ee535195139f7b81dc786ee7ce107d7558595fc5286ae90178f30b138163",
+      "sha256_gzip": "d196a8d51be89bde46624c5e2f966cfac7d98cd0bab3460c6f207eef7a36ca3d",
+      "bytes_gzip": 565720
+    },
+    {
+      "file": "raw/price-2026-08-26.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-08-26",
+      "retrieved_at": "2026-09-16T08:05:23.948144+00:00",
+      "sha256_json": "ebab8d722f3b1a5535cea44ecb46f6e09f098f55de654a3013594de4f522cf12",
+      "sha256_gzip": "ecf9cbb049d40b44b030cd4be20462fd53ca22ad76a6c09cd12a1134ae6eb6ac",
+      "bytes_gzip": 620716
+    },
+    {
+      "file": "raw/price-2026-08-27.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-08-27",
+      "retrieved_at": "2026-09-16T08:05:27.139550+00:00",
+      "sha256_json": "a399c4b70eec5ee4776347b65268d8d3f370f1388bdaa0a24f214cc63c1b4cb3",
+      "sha256_gzip": "8141a851f7c056c69fe4b10282e3afdf9c2dbf3070aa00f222cd1179b5f9e1c3",
+      "bytes_gzip": 641937
+    },
+    {
+      "file": "raw/price-2026-08-28.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-08-28",
+      "retrieved_at": "2026-09-16T08:05:35.061860+00:00",
+      "sha256_json": "d81263d95b0f0ead22e4802d035b471b0a1936cb4cee694c5b67a530696270c0",
+      "sha256_gzip": "d347a5c5f2932ca7457118d178702821df5b9367dbf355e76a7cf334975fe50f",
+      "bytes_gzip": 632840
+    },
+    {
+      "file": "raw/price-2026-08-31.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-08-31",
+      "retrieved_at": "2026-09-16T08:05:39.029976+00:00",
+      "sha256_json": "2c7c64ba411c272d79f8f97061432bd7b6b99dbb09b2b076a403c0a470346826",
+      "sha256_gzip": "62ee2bd5e4433547a80edcc54c42ad05fa604a21e7dd2f02fb0ba8e22f2fa1a2",
+      "bytes_gzip": 616108
+    },
+    {
+      "file": "raw/price-2026-09-01.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-09-01",
+      "retrieved_at": "2026-09-16T08:05:43.724418+00:00",
+      "sha256_json": "f6a9ebc02884b7541e50a0e905bee7151a47a2ebc17e5037cc2c8773bc46997d",
+      "sha256_gzip": "43dd589a135f688a8f6d80284c11ca93b81a9c726033b6a083903d221e3a7363",
+      "bytes_gzip": 655211
+    },
+    {
+      "file": "raw/price-2026-09-02.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-09-02",
+      "retrieved_at": "2026-09-16T08:05:49.242797+00:00",
+      "sha256_json": "bfcc1480f6bd27f56413da6456d53e107089c7d1fe213357134948d066b3d761",
+      "sha256_gzip": "b5186fc989181d975979dc5a4608c8f3dd37e54cb206df1c5657750beedec3d4",
+      "bytes_gzip": 630336
+    },
+    {
+      "file": "raw/price-2026-09-03.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-09-03",
+      "retrieved_at": "2026-09-16T08:05:53.705714+00:00",
+      "sha256_json": "9f455bc761665d4ce4fc6bdc6a1486cca6467e2b6ed1a094e669403ed7f64bc4",
+      "sha256_gzip": "e783ead758c15c60647cd8b6ba6fde2c3d3d81e001c4730b2e45701715595ded",
+      "bytes_gzip": 606807
+    },
+    {
+      "file": "raw/price-2026-09-04.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-09-04",
+      "retrieved_at": "2026-09-16T08:05:58.895977+00:00",
+      "sha256_json": "42cd16de65159596f4c9a589ac5c1252196651ec6fb8685467af600ba9dd2d6c",
+      "sha256_gzip": "8f82daa925bc79e2c978ff5b93a24d199a6ad42eee964de7f81bb22cb915b9cb",
+      "bytes_gzip": 600565
+    },
+    {
+      "file": "raw/price-2026-09-07.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-09-07",
+      "retrieved_at": "2026-09-16T08:06:03.542264+00:00",
+      "sha256_json": "ad6b461d7332529840b8f02d45cf626821c5799ba275fc5094c658f60718c1ac",
+      "sha256_gzip": "8483cfd4153cddcef1edb8c70d65b53a285c5ec84576b6e22c5e372461d11708",
+      "bytes_gzip": 620918
+    },
+    {
+      "file": "raw/price-2026-09-08.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-09-08",
+      "retrieved_at": "2026-09-16T08:02:19.274365+00:00",
+      "sha256_json": "e5cac9acf3eb6a7723e6ad9ed85d39fe2223ee4bc524a34234dc392816298f39",
+      "sha256_gzip": "71fe82a0ba62a04708ae198a8bee7abcf1488a5e4377e14d7ea3b421533a6c51",
+      "bytes_gzip": 597913
+    },
+    {
+      "file": "raw/price-2026-09-09.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-09-09",
+      "retrieved_at": "2026-09-16T08:06:07.480806+00:00",
+      "sha256_json": "33502164fcffde3f6f16a021dcc581ba46373f89398514eeda8c4911fe873f3d",
+      "sha256_gzip": "c5aabf4c9a567cd2e7f3924b355223ff878af4a1da20441a7eb100fbfe564d4a",
+      "bytes_gzip": 597985
+    },
+    {
+      "file": "raw/price-2026-09-10.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-09-10",
+      "retrieved_at": "2026-09-16T08:06:10.814721+00:00",
+      "sha256_json": "4661632b8e5eb264f046034344296db40453e2bb8828bc1f662cb61a90625e0a",
+      "sha256_gzip": "90c10bc2fb05a06627c72757a0398dc9ed617b7157dc7f2ee1262bd5b052989b",
+      "bytes_gzip": 595122
+    },
+    {
+      "file": "raw/price-2026-09-11.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-09-11",
+      "retrieved_at": "2026-09-16T08:06:14.060714+00:00",
+      "sha256_json": "849fed6694181081b123b50ddd0a2e83cab3bdcad76854c9d03e144112b28213",
+      "sha256_gzip": "d6600add5651fd01eb1cf81a4b9418db6ba9ac49959b96d2d688385daa0c17b5",
+      "bytes_gzip": 592397
+    },
+    {
+      "file": "raw/price-2026-09-14.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-09-14",
+      "retrieved_at": "2026-09-16T08:06:17.116234+00:00",
+      "sha256_json": "058cc0c1d920028250275bb46802b6ed6df85a7e4173b25f60ad98e19df99294",
+      "sha256_gzip": "0ef8f57ecca68c9e47d12be22eac750b7b740372e2f70f7ef4657e3e7af27040",
+      "bytes_gzip": 593371
+    },
+    {
+      "file": "raw/price-2026-09-15.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-09-15",
+      "retrieved_at": "2026-09-16T07:58:28.853278+00:00",
+      "sha256_json": "18080fdb0b4a23557630df3da9896d9fc8b7b6ef9881af74a6d9874289308ebb",
+      "sha256_gzip": "2bd1b99894a8e9b12781c9b35b3f8ecb20edb293968442e3f1d99830d33defc6",
+      "bytes_gzip": 583735
+    },
+    {
+      "file": "raw/price-2026-09-16.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-09-16",
+      "retrieved_at": "2026-09-16T07:56:36.820722+00:00",
+      "sha256_json": "23633398c376500398944e8373db82a8f4fd5ead1d5831735797ea388fab2916",
+      "sha256_gzip": "02e6f3ce2d433d68c674b91e203cfbace518a88a11f97824dafe953657458d04",
+      "bytes_gzip": 597019
+    },
+    {
+      "file": "raw/provider-adjustment-method.json.gz",
+      "source_url": "https://finmind.github.io/tutor/TaiwanMarket/Technical/",
+      "retrieved_at": "2026-09-16T07:59:05.057507+00:00",
+      "sha256_json": "9446067a9b7e8b168ec7401724763c58f38129195463398a237ca18819a3b9c1",
+      "sha256_gzip": "86a3bf2414a187d413c9c48a5389fda4e5431982e4c1caf23b70f9f7559f220b",
+      "bytes_gzip": 50915
+    },
+    {
+      "file": "raw/revenue-listed.json.gz",
+      "source_url": "https://openapi.twse.com.tw/v1/opendata/t187ap05_L",
+      "retrieved_at": "2026-09-16T07:56:23.352023+00:00",
+      "sha256_json": "51221770efe30191007ccb89cd741d3d75ca4de7ff8b67ab71abc5d5c88099d3",
+      "sha256_gzip": "7609e3a7c7189e5fb7b093909c095f3a712f90265774e6ee8dec5f7ef9d27399",
+      "bytes_gzip": 98741
+    },
+    {
+      "file": "raw/revenue-otc.json.gz",
+      "source_url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap05_O",
+      "retrieved_at": "2026-09-16T07:56:23.623939+00:00",
+      "sha256_json": "21a71a642b35fea531814c2a49893000d6ecd36d8c4221386f5143de0e680d2c",
+      "sha256_gzip": "1887f3145fa5870afd2d38d631cf009868cf48732d2a32880d1bbf9902d2f039",
+      "bytes_gzip": 81140
+    },
+    {
+      "file": "raw/suspensions.json.gz",
+      "source_url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockSuspended&start_date=2026-06-22&end_date=2026-09-15",
+      "retrieved_at": "2026-09-16T07:59:54.455555+00:00",
+      "sha256_json": "62ca3db9a2fbdf9cd41a7cac4677148d8a07e8ab3c52c1fce881ffe536a6f104",
+      "sha256_gzip": "f8cb4f7001dca78aab469de95665256f2bfcd0dc32d675ccf2647c014a152b49",
+      "bytes_gzip": 528
+    }
+  ]
+}

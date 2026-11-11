@@ -1,0 +1,8 @@
+{
+  "status": "APPROVED_OBSERVER_PENDING_DISCLOSURE",
+  "files": {
+    "./disclosure.json": "84ea925f34a4bdd66a5d2d0ed3995b5a6fc10a65acbc946511fb0bb9545ab559",
+    "../r102-3491-acquisition/acquisition-facts.json": "c4809b8609d8c088be0225777af103f28ca795bdb71a04d4b91049cd24def54f",
+    "../r95-primary-outlook/3491-profit-bridge.md": "235498162ceeba2d2ecf732a7291b92c735791751c22d8e408e3ac05f674df03"
+  }
+}

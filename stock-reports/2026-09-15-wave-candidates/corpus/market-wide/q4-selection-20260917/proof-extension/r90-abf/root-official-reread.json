@@ -1,0 +1,26 @@
+{
+  "checked_at": "2026-09-20T06:33:35.826750+00:00",
+  "sources": [
+    {
+      "id": "q2-consolidated-financial-report",
+      "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3037&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+      "sha256": "b1667c9306cdb3307bad5f9fd178d90515f014a687181b2123b3987f431a3693",
+      "matches_archived": true,
+      "bytes": 1075196
+    },
+    {
+      "id": "q2-investor-presentation-zh",
+      "url": "https://mopsov.twse.com.tw/nas/STR/303720260729M001.pdf",
+      "sha256": "40f687bb762d92d66a867d504f968d769d3521b533cea291f7113e5ba1ec4bc4",
+      "matches_archived": true,
+      "bytes": 473300
+    },
+    {
+      "id": "q2-investor-presentation-en",
+      "url": "https://mopsov.twse.com.tw/nas/STR/303720260729E001.pdf",
+      "sha256": "69840c6f7ae1550b1e159b9421efefd1675857e79459ce396cb6a8f8b031e4fa",
+      "matches_archived": true,
+      "bytes": 398755
+    }
+  ]
+}

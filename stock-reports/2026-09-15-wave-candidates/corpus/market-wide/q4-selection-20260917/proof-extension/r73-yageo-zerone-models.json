@@ -1,0 +1,550 @@
+{
+  "schema_version": 3,
+  "produced_by": "claude-opus-5",
+  "research_date": "2026-09-20(Sun)",
+  "price_date": "2026-09-18(Fri)",
+  "price_source": {
+    "path": "docs/self-media/podcast/.cache/official/mi_20260918.json",
+    "internal_date_field": "20260918",
+    "sha256": "c983f0b81d790ad8f20bf83ce83986d3dd85b9eee3d9ad4dc4b6c6241d48dcd0",
+    "note": "以官方回傳的 date 欄位判定，非以抓取時間推論"
+  },
+  "earnings_window": "2026H2–2027H1",
+  "status": "REVIEWED_RESEARCH_SENSITIVITY",
+  "formula": {
+    "yageo": "同窗營收 = (7月+8月實際) + 4 × ((7月+8月)/2) × (1+g) + 2026H1 × (1+g)；EPS = 同窗營收 × 營益率 × (歸母÷營益) ÷ 加權平均股數",
+    "zerone": "同窗營收 = (2025H2 + 2026H1) × (1+g)；EPS = 同窗營收 × (毛利率 − 費用率) × (歸母÷營益) ÷ 股數"
+  },
+  "models": [
+    {
+      "code": "2327",
+      "name": "國巨",
+      "market": "上市",
+      "actuals": {
+        "H1_2026": {
+          "revenue_twd": 82621975000,
+          "operating_profit_twd": 21361624000,
+          "pretax_twd": 22547105000.0,
+          "tax_twd": 5053224000.0,
+          "net_income_total_twd": 17493881000.0,
+          "minority_twd": 74742000.0,
+          "net_income_attributable_twd": 17419139000.0,
+          "eps_basic": 8.48,
+          "note": "三條淨利列分開：本期淨利(合計) 17,493.881M／歸屬母公司 17,419.139M／少數股權 74.742M"
+        },
+        "Q1_2026": {
+          "revenue_twd": 38165648000.0,
+          "operating_profit_twd": 9612910000.0,
+          "attributable_twd": 8000823000.0,
+          "eps": 3.9
+        },
+        "Q2_2026": {
+          "revenue_twd": 44456327000.0,
+          "operating_profit_twd": 11748714000.0,
+          "attributable_twd": 9418316000.0,
+          "eps": 4.59,
+          "eps_ex_undistributed_earnings_tax": 4.81,
+          "source": "公司 2Q26 法說簡報：若排除認列未分配盈餘稅，第二季度每股盈餘將為4.81元"
+        },
+        "monthly_2026": {
+          "jul_twd": 16131370000.0,
+          "aug_twd": 16332000000.0,
+          "cum_jan_aug_twd": 115085370000.0,
+          "cum_yoy_pct": 34.9
+        },
+        "share_capital_twd": 5146826720,
+        "par_value_twd": 2.5,
+        "par_verification": "面額 2.5 元、實收資本額 5,146,826,720 元、已發行普通股 2,058,730,688 股 **直接引自 TWSE 公司基本資料**；官方 2026Q2 財報 p37 另列期末已發行 2,058,731 仟股、股本 5,146,827 仟元。**已刪除先前『面額 2.5 由淨利÷EPS 算術獨立確認』的論證**——淨利除以已四捨五入到小數二位的 EPS 不能當股數原件。",
+        "treasury_note": "期末發行股數 − H1 基本加權平均股數 = 5,089,688 股；期末庫藏股 = 3,833,324 股；兩者相減後仍差 1,256,364 股。財報另載 6/10 庫藏股註銷及限制員工權利新股收回註銷。**期末存量與半年時間加權分母本來就不是同一口徑，缺逐日權數時只能說差異包含庫藏股、註銷及期間加權影響，不得全歸庫藏股。**",
+        "cross_check": "Q1 歸母 8,000,823 + Q2 9,418,316 = 17,419,139 仟元，與 XBRL 歸母逐位元相符",
+        "shares_issued_period_end": 2058730688,
+        "basic_weighted_average_shares": 2053641000,
+        "diluted_weighted_average_shares": 2054991000,
+        "treasury_shares_period_end": 3833324,
+        "shares_source": "TWSE 公司基本資料（出表 1150918）＋ 官方 2026Q2 合併財報 p37/p42/p47"
+      },
+      "derived_ratios": {
+        "operating_margin_Q1": 0.25187336004356586,
+        "operating_margin_H1": 0.25854651864712747,
+        "operating_margin_Q2": 0.26427540898734164,
+        "attributable_over_operating": 0.8154407642415202,
+        "minority_share_of_net_income_H1": 0.0042725,
+        "minority_note": "0.43% 只證明 H1 當期佔比小，**不足以證明未來結構穩定**（先前『結構穩定』的說法已刪）"
+      },
+      "price_2026_09_18": 550.0,
+      "assumptions": {
+        "g": "套用於 9–12 月與 2027H1，三檔 −10%／0%／+10%，全部是情境不是預測",
+        "operating_margin": "三檔 25.19%(Q1實際)／25.86%(H1實際)／26.43%(Q2實際)，未外插",
+        "attributable_over_operating": "沿用H1歸母÷營益0.8154407642，作為未來獲利轉換假設。",
+        "shares": "沿用H1基本加權平均2,053,641,000股，未假設未来股數變動。"
+      },
+      "scenarios": [
+        {
+          "g_pct": -10,
+          "operating_margin_basis": "Q1",
+          "eps": 16.53,
+          "implied_pe_at_550": 33.28,
+          "eps_unrounded": 16.52762891626393
+        },
+        {
+          "g_pct": -10,
+          "operating_margin_basis": "H1",
+          "eps": 16.97,
+          "implied_pe_at_550": 32.42,
+          "eps_unrounded": 16.965513609905063
+        },
+        {
+          "g_pct": -10,
+          "operating_margin_basis": "Q2",
+          "eps": 17.34,
+          "implied_pe_at_550": 31.72,
+          "eps_unrounded": 17.341436548435173
+        },
+        {
+          "g_pct": 0,
+          "operating_margin_basis": "Q1",
+          "eps": 18.0,
+          "implied_pe_at_550": 30.55,
+          "eps_unrounded": 18.00328638194641
+        },
+        {
+          "g_pct": 0,
+          "operating_margin_basis": "H1",
+          "eps": 18.48,
+          "implied_pe_at_550": 29.76,
+          "eps_unrounded": 18.480267295653555
+        },
+        {
+          "g_pct": 0,
+          "operating_margin_basis": "Q2",
+          "eps": 18.89,
+          "implied_pe_at_550": 29.12,
+          "eps_unrounded": 18.889754243490366
+        },
+        {
+          "g_pct": 10,
+          "operating_margin_basis": "Q1",
+          "eps": 19.48,
+          "implied_pe_at_550": 28.24,
+          "eps_unrounded": 19.478943847628887
+        },
+        {
+          "g_pct": 10,
+          "operating_margin_basis": "H1",
+          "eps": 20.0,
+          "implied_pe_at_550": 27.51,
+          "eps_unrounded": 19.995020981402046
+        },
+        {
+          "g_pct": 10,
+          "operating_margin_basis": "Q2",
+          "eps": 20.44,
+          "implied_pe_at_550": 26.91,
+          "eps_unrounded": 20.438071938545562
+        }
+      ],
+      "eps_range": [
+        16.53,
+        20.44
+      ],
+      "target": null,
+      "target_decision": {
+        "verdict": "不採為同窗錨，理由是**年度與期限未對齊、且股數基準未確認**；**不主張這些目標價本身是錯的**",
+        "reconciliation_test": {
+          "close_20260918": 550.0,
+          "pre_crash_close_20260727": 625.0,
+          "implied_upside_vs_550": {
+            "Citi_1450": 163.6,
+            "GS_1280": 132.7,
+            "MS_1465": 166.4
+          },
+          "implied_upside_vs_625": {
+            "Citi_1450": 132.0,
+            "GS_1280": 104.8,
+            "MS_1465": 134.4
+          },
+          "if_pre_split_divide_4_vs_550": {
+            "Citi": -34.1,
+            "GS": -41.8,
+            "MS": -33.4
+          },
+          "conclusion": "未還原分割則隱含 +105%～+166%，還原 1:4 則隱含 −33%～−42%。**兩種解讀差異極大，代表我無法確定這組數字的股數基準**。這是「我無法對齊」，**不是「券商算錯」**——要判斷後者必須讀原始報告頁的 EPS 基準年度與股數基準。"
+        },
+        "my_own_error_retracted": "我在 R72 寫『Citi 目標價在 7/29 之後』、R73 改寫『2026-07-24』——**兩者矛盾，而且兩個日期都是我自己補的**。agent 原始回報只有『Citi (1500→1450)』，未附確切日期。兩個日期主張全部撤回，日期狀態為未確認。",
+        "also_retracted": "我先前用『發布於三個近跌停之前』當拒絕理由——**那是循環論證**：用股價下跌去否定目標價，等於假設市場永遠對。**股價跌本身不能否定目標價**，要看的是估值期間與假設有沒有因事件改變，而那需要讀原文。我沒讀到原文，所以不以此為由，也**不主張目標價一定錯**。",
+        "what_would_change_it": "取得任一份原始報告頁，確認 (1) 發布日 (2) EPS 基準年度與期限 (3) 股數基準是否已還原 1:4 分割。若三者齊備且期限對得上同窗，即可納入作為錨。"
+      },
+      "peer_ttm_reference": {
+        "caveat": "這些是 TTM 實績倍數，**不是 observed forward**。本檔把它們當成研究前瞻倍數的**參考基礎**並明列成長／風險差異（見 research_valuation.multiple_rationale），不直接等同前瞻倍數，也不冒稱券商預估。",
+        "source": "TWSE BWIBBU_ALL，Date=1150915（對應 9/15 收盤）",
+        "peers": [
+          {
+            "code": "2327",
+            "name": "國巨",
+            "pe_ttm": 36.16,
+            "pb": 6.24
+          },
+          {
+            "code": "2492",
+            "name": "華新科",
+            "pe_ttm": 33.71,
+            "pb": 2.19
+          },
+          {
+            "code": "3026",
+            "name": "禾伸堂",
+            "pe_ttm": 70.83,
+            "pb": 11.66
+          },
+          {
+            "code": "2375",
+            "name": "凱美",
+            "pe_ttm": 28.25,
+            "pb": 1.2
+          }
+        ],
+        "sector_note": "電子零組件業 n=82 中位 28.88x，國巨排第 55/82。**中位數只描述這 82 家當下的價，不是應有倍數**",
+        "business_similarity_verified": false,
+        "similarity_note": "四家同屬被動元件，但產品組合（MLCC/鉭質/電阻/磁性）與客戶結構未逐家核實"
+      },
+      "share_gap_note": "期末發行股數 − H1 基本加權平均股數 = 5,089,688 股；期末庫藏股 = 3,833,324 股；兩者相減後仍差 1,256,364 股。財報另載 6/10 庫藏股註銷及限制員工權利新股收回註銷。**期末存量與半年時間加權分母本來就不是同一口徑，缺逐日權數時只能說差異包含庫藏股、註銷及期間加權影響，不得全歸庫藏股。**",
+      "research_valuation": {
+        "price_20260918": 550.0,
+        "method": "EPS（同窗情境）× 研究倍數。每一格都可用本檔數字重算。",
+        "multiple_rationale": {
+          "anchor_points": "國巨 TTM 36.16x／華新科 33.71x／凱美 28.25x／禾伸堂 70.83x（TWSE BWIBBU_ALL, Date=1150915）",
+          "my_judgement": "基準26倍參考凱美9/15實際TTM28.25倍後取約8%折讓；這是研究假設。兩家公司產品與客戶組合未完整對齊，所以只作敏感度，不當正式排名基準。",
+          "withdrawn_claims": [
+            "撤回「TTM 乘 forward 會把成長算兩次」——那不是普遍定律，是我把一個判斷寫成了規則。",
+            "撤回「被動元件歷史上向 20x 靠攏」與「營益率接近循環高點」——**我沒有時間序列原件**，不得當事實陳述。22x 改標為**下修情境假設**。"
+          ],
+          "growth_risk_differential": "國巨官方Q2揭露AI營收占16%。仍需核對一般電子、車用與工業的需求變化；目前沒有完整同業差異量化。",
+          "basis_shift_note": "國巨 TTM PE 36.16 的分母是 TTM EPS 14.85，本檔同窗 EPS 高於它；**沿用同一倍數不等於評價不變**，因為分子的獲利窗口不同。倍數選擇一律描述為研究判斷。"
+        },
+        "cases": [
+          {
+            "case": "low",
+            "eps_unrounded": 16.52762891626393,
+            "eps": 16.53,
+            "multiple": 22.0,
+            "price": 363.61,
+            "upside_pct": -33.89,
+            "eps_basis": "g=−10%、營益率 25.187336%（Q1 官方精確值）",
+            "multiple_basis": "**下修情境假設**：若倍數收斂到 22x。我沒有被動元件的歷史倍數時間序列，不宣稱這是常態。"
+          },
+          {
+            "case": "base",
+            "eps_unrounded": 18.480267295653555,
+            "eps": 18.48,
+            "multiple": 26.0,
+            "price": 480.49,
+            "upside_pct": -12.64,
+            "eps_basis": "g=0%、營益率 25.854652%（H1 官方精確值）",
+            "multiple_basis": "凱美實際 TTM 28.25x 取約 8% 折讓。**折讓是我的判斷**，不是恆等式推導。"
+          },
+          {
+            "case": "high",
+            "eps_unrounded": 20.438071938545562,
+            "eps": 20.44,
+            "multiple": 30.0,
+            "price": 613.14,
+            "upside_pct": 11.48,
+            "eps_basis": "g=+10%、營益率 26.427541%（Q2 官方精確值）",
+            "multiple_basis": "30x 是**研究假設**。⚠ 先前寫「只有這格近似評價不變」**是錯的**：29.76x 是 550 ÷ 基準 EPS 18.48，而 30x 套的是樂觀 EPS 20.44，分母不同，不能稱評價不變。"
+          }
+        ],
+        "range_twd": [
+          363.61,
+          613.14
+        ],
+        "base_price_twd": 480.49,
+        "market_implied_forward_pe": 29.761474290437164,
+        "reading": "基準研究價 480.49 元**低於**現價 550.00。研究價對現價 = 480.49/550 − 1 = **−12.64%**（若反過來說，現價比研究價高 = 550/480.49 − 1 = +14.47%）。本檔一律用前者。三種情境只有樂觀情境高於現價。",
+        "falsifiable_by": "營益率跌破 25%、9–12 月營收月均低於 7+8 月的 162.32 億、或倍數收斂到 22x 以下",
+        "price_precision_note": "所有價格以**未捨入 EPS** × 倍數計算；與用四捨五入 EPS 相比差 0.01–0.06 元，腳本輸出中逐格列出。"
+      },
+      "status": "REVIEWED_RESEARCH_SENSITIVITY",
+      "implied_pe_range_at_550": [
+        26.91,
+        33.28
+      ],
+      "ranking_eligible": false,
+      "review_gate": {
+        "reviewer": "Codex",
+        "scope": "官方分母、精確實績、15格EPS與6格價格重新計算；倍數為假設，未調正式分數。"
+      }
+    },
+    {
+      "code": "3029",
+      "name": "零壹",
+      "market": "上市",
+      "actuals": {
+        "H1_2026": {
+          "revenue_twd": 14119278000,
+          "gross_profit_twd": 1741847000,
+          "opex_twd": 849091000,
+          "operating_profit_twd": 892756000,
+          "net_income_total_twd": 765000000.0,
+          "net_income_attributable_twd": 604049000,
+          "eps_basic": 3.63,
+          "note": "歸母604,049仟元，直接取官方H1財報；與合併淨利分開。"
+        },
+        "H1_2025": {
+          "revenue_twd": 12904760000,
+          "gross_profit_twd": 1463376000,
+          "opex_twd": 716000000.0,
+          "net_income_total_twd": 639000000.0,
+          "eps_basic": 3.21
+        },
+        "FY2025_revenue_twd": 24892372000,
+        "H2_2025_revenue_twd": 11987612000,
+        "monthly_2026_twd": [
+          2817324000.0,
+          1742006000.0,
+          2317450000.0,
+          2365355000.0,
+          2340238000.0,
+          2536904000.0,
+          3242008000.0,
+          3487591000.0
+        ],
+        "cum_jan_aug_twd": 20848877000.0,
+        "cum_yoy_pct": 20.13,
+        "share_capital_twd": 1670052120,
+        "par_value_twd": 10,
+        "shares_outstanding": 167005212,
+        "shares_source": "官方 2026Q2 合併財報 p31（基本／稀釋加權平均股數）；期末已發行股數為 TWSE 公司基本資料",
+        "shares_caveat": "⚠ **更正**：先前用 167,005,212（**期末已發行股數**）當 EPS 分母是錯的，比官方基本加權平均多 824,212 股（0.496%）。EPS 分母應為 **166,181,000**。兩者不得混稱。",
+        "minority_share_of_net_income": 0.2105,
+        "minority_note": "少數股權佔合併淨利 21.0%，2025H1 為 16.1%，**佔比在上升**，是本模型最脆弱的假設",
+        "service_gross_profit_share": {
+          "2026H1_pct": 12.6,
+          "2025H1_pct": 8.3,
+          "caveat": "p12 圖表標題寫「服務收入佔比」但長條是**服務貢獻的毛利金額**（26H1 2.20 億 ÷ 總毛利 17.42 億 = 12.63%），不是服務營收"
+        },
+        "revenue_mix_p19": {
+          "網路與資安韌性": 48,
+          "基建設備環境": 27,
+          "雲運算與服務": 21,
+          "人工智慧應用": 4,
+          "caveat": "該頁未標示口徑期間；且這是應用領域切分，不是「代理轉售 vs 自有服務」切分"
+        },
+        "h1_2026_precise_k": {
+          "revenue": 14119278,
+          "gross_profit": 1741847,
+          "opex": 849091,
+          "operating_profit": 892756,
+          "net_income_attributable": 604049
+        },
+        "h1_2025_precise_k": {
+          "revenue": 12904760,
+          "gross_profit": 1463376
+        },
+        "fy2025_revenue_k": 24892372,
+        "h2_2025_revenue_k": 11987612,
+        "basic_weighted_average_shares": 166181000,
+        "diluted_weighted_average_shares": 166451000,
+        "shares_issued_period_end": 167005212
+      },
+      "derived_ratios": {
+        "gross_margin_2025H1": 0.11339815695913756,
+        "gross_margin_2026H1": 0.12336657724283069,
+        "opex_ratio_2026H1": 0.06013699850658086,
+        "attributable_over_operating": 0.676611526553728
+      },
+      "price_2026_09_18": 125.0,
+      "price_move_note": "9/15 118.50 → 9/16 119.50 → 9/18 125.00（自 9/16 起 +4.60%）",
+      "assumptions": {
+        "g": "三檔 0%／+9.4%(H1 YoY實際)／+20.13%(1–8月 YoY實際)，全部取自已實現數字，非預測",
+        "gross_margin": "兩檔 11.34%(25H1)／12.34%(26H1)，公司無毛利率指引",
+        "opex_ratio": "沿用 6.01%，公司無費用指引",
+        "attributable_over_operating": "沿用H1精確值0.6766115266；未來業外、稅或非控制權益變化都可能改變轉換率。",
+        "shares": "沿用H1基本加權平均166,181,000股，未假設未來股數變動。"
+      },
+      "scenarios": [
+        {
+          "g_pct": 0,
+          "gross_margin_basis": "2025H1",
+          "eps": 5.66,
+          "implied_pe_at_125": 22.08,
+          "eps_unrounded": 5.661399100847574
+        },
+        {
+          "g_pct": 0,
+          "gross_margin_basis": "2026H1",
+          "eps": 6.72,
+          "implied_pe_at_125": 18.6,
+          "eps_unrounded": 6.7209931327956705
+        },
+        {
+          "g_pct": 9.4,
+          "gross_margin_basis": "2025H1",
+          "eps": 6.19,
+          "implied_pe_at_125": 20.18,
+          "eps_unrounded": 6.1935706163272455
+        },
+        {
+          "g_pct": 9.4,
+          "gross_margin_basis": "2026H1",
+          "eps": 7.35,
+          "implied_pe_at_125": 17.0,
+          "eps_unrounded": 7.352766487278464
+        },
+        {
+          "g_pct": 20.13,
+          "gross_margin_basis": "2025H1",
+          "eps": 6.8,
+          "implied_pe_at_125": 18.38,
+          "eps_unrounded": 6.80103873984819
+        },
+        {
+          "g_pct": 20.13,
+          "gross_margin_basis": "2026H1",
+          "eps": 8.07,
+          "implied_pe_at_125": 15.48,
+          "eps_unrounded": 8.07392905042744
+        }
+      ],
+      "eps_range": [
+        5.66,
+        8.07
+      ],
+      "target": null,
+      "target_decision": {
+        "verdict": "不採用任何目標價；查無具名機構 forward 估計",
+        "candidates_considered": [
+          {
+            "institution": "cmoney readmo / scribd 等彙整",
+            "adopt": false,
+            "reason": "次級轉述，無機構署名與報告日期，不符具名機構標準"
+          }
+        ],
+        "company_guidance": "無。官方 2026-08-24 法說 p17 的 25.9%／749億／22.6% 全是 IDC 與資策會 MIC 的**台灣市場**預測，頁尾自陳「數字為第三方市場預測，僅供參考」；公司對自己營收獲利零指引",
+        "what_would_change_it": "任何具名機構的同窗 EPS 或目標價"
+      },
+      "peer_ttm_reference": {
+        "caveat": "這些是 TTM 實績倍數，**不是 observed forward**。本檔把它們當成研究前瞻倍數的**參考基礎**並明列成長／風險差異（見 research_valuation.multiple_rationale），不直接等同前瞻倍數，也不冒稱券商預估。",
+        "source": "TWSE BWIBBU_ALL，Date=1150915（對應 9/15 收盤 118.5）",
+        "self_ttm": {
+          "pe_ttm": 16.9,
+          "pb": 3.74,
+          "implied_ttm_eps": 7.012
+        },
+        "peers": [
+          {
+            "code": "6112",
+            "name": "邁達特",
+            "pe_ttm": 14.86,
+            "pb": 2.09,
+            "business_similarity_verified": true,
+            "verification": "官網首頁設「代理品牌」專區，列 VMware／Seagate／MySQL／TmaxSoft／Pexip／ExaGrid，自述加值轉售商 — 與零壹同為代理＋VAR"
+          },
+          {
+            "code": "6214",
+            "name": "精誠",
+            "pe_ttm": 17.74,
+            "business_similarity_verified": false,
+            "note": "系統整合＋自有軟體比重較高"
+          },
+          {
+            "code": "2480",
+            "name": "敦陽科",
+            "pe_ttm": 18.38,
+            "business_similarity_verified": false,
+            "note": "系統整合為主"
+          },
+          {
+            "code": "2453",
+            "name": "凌群",
+            "pe_ttm": 16.96,
+            "business_similarity_verified": false,
+            "note": "軟體／SI"
+          }
+        ],
+        "not_obtained": [
+          {
+            "code": "3147",
+            "name": "大綜"
+          }
+        ],
+        "not_obtained_reason": "大綜為上櫃，不在 TWSE 上市倍數檔；本輪未取得 TPEx 對應倍數。",
+        "sector_note": "資訊服務業 n=11 中位 17.15x。**n 太小且混了 SI／軟體／平台／通路四種生意，不得當應有倍數**",
+        "code_correction": "⚠ **代碼錯配更正**：先前寫「精技 6199／上櫃」**兩處都錯**。官方公司基本資料：**精技電腦 = 2414，TWSE 上市**（上市日 2000-09-11）；**6199 是天品聯合企業，TPEx 上櫃**（2016-10-07）。『因上櫃而不在上市倍數檔』這個理由**不適用於精技**。"
+      },
+      "research_valuation": {
+        "price_20260918": 125.0,
+        "method": "EPS（同窗情境）× 研究倍數。每一格都可用本檔數字重算。",
+        "multiple_rationale": {
+          "anchor_points": "零壹自身 TTM 16.90x（分母為 TTM EPS 7.01）；邁達特 14.86x（唯一已核實業務相似的同業）",
+          "basis_shift_note": "將9/15自身TTM16.90倍套到2026H2–2027H1EPS，是研究假設；TTM與前瞻獲利期間不同。",
+          "growth_differential": "零壹 1–8 月營收 YoY +20.13%、服務毛利佔比一年由 8.3% 升至 12.6%（獲利品質改善）——支持不低於同業。",
+          "minority_note": "歸母已扣非控制權益；未來獲利轉換率變化列入EPS敏感度，未在倍數再次扣分。",
+          "net": "成長面支持不低於同業；少數股權**不再作為折讓理由**。基準採自身 16.90x（研究假設），低情境退到已核實同業 14.86x。"
+        },
+        "cases": [
+          {
+            "case": "low",
+            "eps_unrounded": 5.661399100847574,
+            "eps": 5.66,
+            "multiple": 14.86,
+            "price": 84.13,
+            "upside_pct": -32.7,
+            "eps_basis": "g=0%、毛利率 11.339816%（2025H1 官方精確值）",
+            "multiple_basis": "邁達特實際 TTM。服務組合改善若停滯，零壹就是同一種代理生意。"
+          },
+          {
+            "case": "base",
+            "eps_unrounded": 7.352766487278464,
+            "eps": 7.35,
+            "multiple": 16.9,
+            "price": 124.26,
+            "upside_pct": -0.59,
+            "eps_basis": "g=+9.4%、毛利率 12.336658%（2026H1 官方精確值）",
+            "multiple_basis": "自身 TTM 套到同窗前瞻 EPS，**研究假設**（分母的獲利窗口不同，非「不重評價」）。"
+          },
+          {
+            "case": "high",
+            "eps_unrounded": 8.07392905042744,
+            "eps": 8.07,
+            "multiple": 19.0,
+            "price": 153.4,
+            "upside_pct": 22.72,
+            "eps_basis": "g=+20.13%、毛利率 12.336658%",
+            "multiple_basis": "自身 TTM ×1.124。服務毛利佔比續升可帶來經常性收入與較高毛利——**判斷，非觀測值**。"
+          }
+        ],
+        "range_twd": [
+          84.13,
+          153.4
+        ],
+        "base_price_twd": 124.26,
+        "market_implied_forward_pe": 17.000403891007725,
+        "reading": "基準試算124.26元，對9/18收盤125元約−0.59%；這組營收、利潤率與倍數假設的價格接近現價。",
+        "falsifiable_by": "少數股權佔比再上升、毛利率退回 11.34%、或 9 月以後月營收 YoY 回落到個位數",
+        "price_precision_note": "所有價格以**未捨入 EPS** × 倍數計算；與用四捨五入 EPS 相比差 0.02–0.07 元。"
+      },
+      "status": "REVIEWED_RESEARCH_SENSITIVITY",
+      "implied_pe_range_at_125": [
+        15.48,
+        22.08
+      ],
+      "ranking_eligible": false,
+      "review_gate": {
+        "reviewer": "Codex",
+        "scope": "官方分母、精確實績、15格EPS與6格價格重新計算；倍數為假設，未調正式分數。"
+      }
+    }
+  ],
+  "known_limits": [
+    "兩檔的研究倍數由我判斷後採用，**不是任何機構的預估**；換一組倍數就換一個答案。",
+    "**我沒有被動元件或資訊服務業的歷史倍數時間序列**，任何「歷史上向 X 靠攏」的說法都已撤除。",
+    "沿用 TTM 倍數到同窗前瞻 EPS 是研究假設；分子的獲利窗口不同，不等於市場評價不變。",
+    "零壹的少數股權已在歸母分子扣除，不重複作為倍數折讓；只作為 0.6766 轉化率的前瞻敏感度。",
+    "國巨 0.43% 的少數股權佔比只證明 H1 當期佔比小，不證明未來結構穩定。",
+    "peer 倍數來源檔 Date=1150915（9/15），與價格日 9/18 不同日。",
+    "g 與利潤率全部取自已實現數字，但已實現不等於會延續。"
+  ],
+  "valuation_policy": "不以「缺券商同窗目標價」作為拒絕估值的理由——那等於只會抄券商。倍數由研究者論證後採用，明列成長／風險差異與採用理由；**歷史與同業的實際 TTM 倍數可作為前瞻倍數的參考基礎**，但不得冒稱 observed forward。所有價格皆可用檔內 EPS × 倍數重算。",
+  "recompute_script": "r73-recompute-models.py（可重跑；--json 輸出可貼片段；內含 manifest sha256 核對）",
+  "official_source_manifest": "raw/r73-yageo-zerone-official-source-manifest.json（7 檔，腳本實測 7/7 sha256 相符）"
+}

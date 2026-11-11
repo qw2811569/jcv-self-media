@@ -1,0 +1,252 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-09-20(Sun)",
+  "scope": "The seven directions still listed as unmodeled in the course research-model manifest.",
+  "consumer_wiring": {
+    "status": "SUPPLEMENTAL_VIEW",
+    "score_effect": "none",
+    "modeled_company_count_effect": "none",
+    "note": "Displayed as supplemental research progress after the scored overview. It does not change direction scores, rankings, the research-model manifest, or the existing 14-company model count. This is source wiring only and is not evidence of VM publication.",
+    "view": {
+      "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/pipeline/research-coverage-view.mjs",
+      "export": "renderResearchCoverage",
+      "coverage_source_literal": "../q4-selection-20260917/proof-extension/research-coverage-status.json"
+    },
+    "consumers": [
+      {
+        "path": "docs/self-media/lecture/新手投資講座/factor-status-view.mjs",
+        "import_literal": "../../stock-reports/2026-09-15-wave-candidates/corpus/market-wide/pipeline/research-coverage-view.mjs",
+        "call_literal": "renderResearchCoverage()",
+        "surface": "course factor status supplemental section"
+      },
+      {
+        "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/pipeline/build-observer.mjs",
+        "import_literal": "./research-coverage-view.mjs",
+        "call_literal": "renderResearchCoverage()",
+        "surface": "market observer supplemental section"
+      }
+    ]
+  },
+  "category_definitions": {
+    "operating_model": "Quarterly operating assumptions and EPS are mechanically reproducible from the cited model.",
+    "conditional_bridge": "A same-window EPS bridge exists, but source quality, company coverage, or acquisition/accounting decomposition remains incomplete.",
+    "annual_estimate_bridge": "Same-window EPS is derived from external annual estimates; this is not a quarterly operating model.",
+    "alternate_valuation": "The direction is evaluated with a non-EPS valuation method and does not count as an operating model.",
+    "unmodeled": "No reproducible same-window earnings numerator exists in the cited corpus."
+  },
+  "summary": {
+    "direction_count": 7,
+    "by_category": {
+      "operating_model": 0,
+      "conditional_bridge": 4,
+      "annual_estimate_bridge": 1,
+      "alternate_valuation": 1,
+      "unmodeled": 1
+    }
+  },
+  "directions": [
+    {
+      "direction": "先進封裝",
+      "representative": "台積電 2330",
+      "category": "conditional_bridge",
+      "coverage_claim": "The current direction representative and scored figure remain 台積電 2330 with an R18 conditional bridge. 日月光投控 3711 has an additional operating model in the same direction, but it is not the representative and must not add to the 2330 direction score.",
+      "eps": {
+        "value": 111.13,
+        "unit": "TWD/share",
+        "window": "2026H2-2027H1",
+        "source": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json",
+          "sha256": "be45a84ec06f6860d18841db21852ac2e40c39d285a98cb747887325d00f0b47",
+          "json_pointer": "/models/6/eps",
+          "identity_pointer": "/models/6/ticker",
+          "identity_value": "2330"
+        }
+      },
+      "representative_upside": {
+        "value_pct": 16.73,
+        "source": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json",
+          "sha256": "be45a84ec06f6860d18841db21852ac2e40c39d285a98cb747887325d00f0b47",
+          "json_pointer": "/models/6/upside",
+          "identity_pointer": "/models/6/ticker",
+          "identity_value": "2330"
+        }
+      },
+      "additional_company_models": [
+        {
+          "company": "日月光投控 3711",
+          "category": "operating_model",
+          "score_effect": "none",
+          "status": "same-direction additional company; not representative; not consumer-wired",
+          "eps": {
+            "value": 20.9316,
+            "unit": "TWD/share",
+            "window": "2026Q3-2027Q2",
+            "source": {
+              "path": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R82/research/ase/ase-model-output.json",
+              "sha256": "2b4eb943594ff8042ecb1db81c5d300c6915d6700b7479e28ae3b70c43e68840",
+              "json_pointer": "/scenarios/guide-mid/four_quarter_eps_diluted_q2_share_basis"
+            }
+          }
+        }
+      ],
+      "limitations": [
+        "The 2330 representative remains a conditional bridge at 111.13 EPS and +16.73%; the 3711 model cannot be substituted into that score.",
+        "The 3711 model has no selected forward PE and no current consumer contract."
+      ]
+    },
+    {
+      "direction": "ABF載板",
+      "representative": "欣興 3037",
+      "category": "conditional_bridge",
+      "coverage_claim": "R18 contains a quarterly same-window bridge for one representative; 南電 8046 and 景碩 3189 remain unmodeled.",
+      "eps": {
+        "value": 22.01,
+        "unit": "TWD/share",
+        "window": "2026H2-2027H1",
+        "source": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json",
+          "sha256": "be45a84ec06f6860d18841db21852ac2e40c39d285a98cb747887325d00f0b47",
+          "json_pointer": "/models/7/eps",
+          "identity_pointer": "/models/7/ticker",
+          "identity_value": "3037"
+        }
+      },
+      "limitations": [
+        "The 25x multiple is a research assumption.",
+        "The designated corpus does not preserve the 3037 official presentation and financial statement originals beside this bridge."
+      ]
+    },
+    {
+      "direction": "重電／電網",
+      "representative": "華城 1519",
+      "category": "conditional_bridge",
+      "coverage_claim": "R18 contains a one-company bridge. Its current EPS is 14.27 after the 2026-09-04 stock-dividend shares became effective; 15.69 is the stale pre-stock-dividend denominator result.",
+      "eps": {
+        "value": 14.27,
+        "unit": "TWD/share",
+        "window": "2026H2-2027H1",
+        "unrounded_recalculation": 14.266140470505773,
+        "source": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json",
+          "sha256": "be45a84ec06f6860d18841db21852ac2e40c39d285a98cb747887325d00f0b47",
+          "json_pointer": "/models/8/eps",
+          "identity_pointer": "/models/8/ticker",
+          "identity_value": "1519"
+        }
+      },
+      "share_denominator_resolution": {
+        "current_issued_shares": 347468929,
+        "current_shares_pointer": "/models/8/issued_shares",
+        "old_pre_dividend_shares": 315880844,
+        "old_result_using_current_earnings_and_old_shares": 15.692754544654179,
+        "stale_display_rounded": 15.69,
+        "formula": "sum(period revenue * (1021.3 / 5455.7) * 1e6 / issued shares)",
+        "period_revenue_ntd_million": [
+          5882.7,
+          9108.675,
+          11488.725
+        ],
+        "resolution": "Use 14.27. The stock-dividend shares were effective before the 2026-09-16 valuation date; the 15.69 direction-matrix prose retained the old denominator."
+      },
+      "stale_conflict_evidence": {
+        "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json",
+        "sha256": "dc893484e1cf3354684e031006918a22fb2321207fff49d8b3f5f1971be3055b",
+        "json_pointer": "/directions/11/financial",
+        "contains": "EPS15.69"
+      },
+      "limitations": [
+        "中興電 1513 and 亞力 1514 remain unmodeled.",
+        "Revenue recognition and net margin are explicit research assumptions, not Q3 actuals."
+      ]
+    },
+    {
+      "direction": "金融",
+      "representative": "凱基金 2883",
+      "category": "alternate_valuation",
+      "coverage_claim": "The existing research uses a PB comparison. It can support a direction score but does not count as an EPS operating model.",
+      "eps": null,
+      "evidence": {
+        "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json",
+        "sha256": "be45a84ec06f6860d18841db21852ac2e40c39d285a98cb747887325d00f0b47",
+        "json_pointer": "/directions_20/15/existing_evidence",
+        "equals": "PB 同口徑 +5–23%"
+      },
+      "limitations": [
+        "The cited corpus does not contain a standalone machine-readable 2883 PB contract.",
+        "No EPS model is claimed."
+      ]
+    },
+    {
+      "direction": "醫材／隱形眼鏡",
+      "representative": "視陽 6782",
+      "category": "annual_estimate_bridge",
+      "coverage_claim": "Two same-window EPS values are derived from separate named-broker annual estimates. They are kept separate and are not a quarterly operating model.",
+      "eps_scenarios": [
+        {
+          "name": "元大年度預估橋",
+          "value": 19.397277628032345,
+          "unit": "TWD/share",
+          "source": {
+            "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r84-visco/comparison.json",
+            "sha256": "5ec8dfe169f7160a0929f923a3a52ab92b2b73b1658490109ec1f546f5af0a82",
+            "json_pointer": "/scenarios/0/same_window_eps"
+          }
+        },
+        {
+          "name": "永豐年度預估橋",
+          "value": 20.984739084132055,
+          "unit": "TWD/share",
+          "source": {
+            "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r84-visco/comparison.json",
+            "sha256": "5ec8dfe169f7160a0929f923a3a52ab92b2b73b1658490109ec1f546f5af0a82",
+            "json_pointer": "/scenarios/1/same_window_eps"
+          }
+        }
+      ],
+      "limitations": [
+        "Quarterly revenue, margin, expense, tax, and share assumptions are not modeled.",
+        "The peer 11.93x is an observed historical TTM anchor, not a selected forward multiple for 6782."
+      ]
+    },
+    {
+      "direction": "塑化",
+      "representative": "南亞 1303",
+      "category": "unmodeled",
+      "coverage_claim": "No reproducible same-window earnings numerator or quarterly operating bridge exists in the designated corpus.",
+      "eps": null,
+      "evidence": {
+        "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json",
+        "sha256": "be45a84ec06f6860d18841db21852ac2e40c39d285a98cb747887325d00f0b47",
+        "json_pointer": "/directions_20/18/r18_addition",
+        "equals": "未補（報酬紀錄不是盈利證據）"
+      },
+      "limitations": [
+        "A historical personal trade return is not forward earnings evidence.",
+        "Official financial inputs and product-spread assumptions must be assembled before an operating bridge can be claimed."
+      ]
+    },
+    {
+      "direction": "低軌衛星",
+      "representative": "昇達科 3491",
+      "category": "conditional_bridge",
+      "coverage_claim": "R18 contains a same-window bridge, but organic versus acquired revenue, NCI, and post-acquisition profit decomposition remain incomplete.",
+      "eps": {
+        "value": 16.09,
+        "unit": "TWD/share",
+        "window": "2026H2-2027H1",
+        "source": {
+          "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json",
+          "sha256": "be45a84ec06f6860d18841db21852ac2e40c39d285a98cb747887325d00f0b47",
+          "json_pointer": "/models/9/eps",
+          "identity_pointer": "/models/9/ticker",
+          "identity_value": "3491"
+        }
+      },
+      "limitations": [
+        "The bridge does not fully separate 巨頻 consolidation from organic growth.",
+        "NCI and acquisition-period profit attribution remain incomplete."
+      ]
+    }
+  ]
+}

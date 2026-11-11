@@ -1,0 +1,183 @@
+{
+  "model_id": "6442-common-window-20260917-v1",
+  "period": "2026H2–2027H1",
+  "quarters": [
+    "2026Q3",
+    "2026Q4",
+    "2027Q1",
+    "2027Q2"
+  ],
+  "units": "TWD billion; shares million",
+  "freeze_note": "Assumptions specified before calculating valuation outputs. Price was already known; not a blinded exercise. None of the outputs is a probability-weighted forecast.",
+  "july_revenue": 1.229355,
+  "august_revenue": 1.628177,
+  "q3_normalized_revenue": 4.286298,
+  "initial_passive_mix": 0.8,
+  "issued_shares_million": 81.817552,
+  "share_date": "2026-09-16(Wed)",
+  "treasury_not_deducted_million": 0.2,
+  "gdr_assumed_new_shares_million": 5,
+  "gdr_status": "June 3 board authorization 4–5m shares. Final completion/price not verified. Model assumes upper limit outstanding in all quarters for comparability.",
+  "employee_extra_stress_million": 1,
+  "pe_anchor": "Gfortune original 2026-03-16 report explicitly used 50x2026EPS. It is old and not a verified current fair multiple. Own lower sensitivity choices 25/35/45 are 50/30/10 percent haircuts to that published anchor, not historically proven floors.",
+  "cases": {
+    "bear": {
+      "september_revenue": 1.1,
+      "passive_volume_qoq": [
+        0.95,
+        0.95,
+        1.05
+      ],
+      "same_product_asp_qoq": [
+        1,
+        1,
+        1
+      ],
+      "mix_value_qoq": [
+        1,
+        1,
+        1
+      ],
+      "other_revenue_qoq": [
+        0.95,
+        0.95,
+        1.05
+      ],
+      "gross_margin": [
+        0.58,
+        0.57,
+        0.57,
+        0.58
+      ],
+      "opex_ratio": [
+        0.31,
+        0.32,
+        0.32,
+        0.31
+      ],
+      "nonoperating_billion": [
+        -0.03,
+        -0.03,
+        -0.03,
+        -0.03
+      ],
+      "tax_rate": 0.26,
+      "nci_profit_billion": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pe": 25
+    },
+    "base": {
+      "september_revenue": 1.4,
+      "passive_volume_qoq": [
+        1.1,
+        1.0,
+        1.1
+      ],
+      "same_product_asp_qoq": [
+        1.02,
+        1,
+        1
+      ],
+      "mix_value_qoq": [
+        1.03,
+        1.02,
+        1.02
+      ],
+      "other_revenue_qoq": [
+        1.05,
+        1,
+        1.05
+      ],
+      "gross_margin": [
+        0.61,
+        0.61,
+        0.61,
+        0.61
+      ],
+      "opex_ratio": [
+        0.3,
+        0.3,
+        0.3,
+        0.3
+      ],
+      "nonoperating_billion": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "tax_rate": 0.245,
+      "nci_profit_billion": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pe": 35
+    },
+    "bull": {
+      "september_revenue": 1.7,
+      "passive_volume_qoq": [
+        1.2,
+        1.1,
+        1.12
+      ],
+      "same_product_asp_qoq": [
+        1.03,
+        1,
+        1
+      ],
+      "mix_value_qoq": [
+        1.05,
+        1.03,
+        1.03
+      ],
+      "other_revenue_qoq": [
+        1.1,
+        1.05,
+        1.1
+      ],
+      "gross_margin": [
+        0.625,
+        0.635,
+        0.64,
+        0.64
+      ],
+      "opex_ratio": [
+        0.3,
+        0.295,
+        0.29,
+        0.29
+      ],
+      "nonoperating_billion": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "tax_rate": 0.24,
+      "nci_profit_billion": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pe": 45
+    }
+  },
+  "joint_adverse": {
+    "relative_to": "base",
+    "future_revenue_factor": 0.85,
+    "gross_margin_pp_delta": -0.05,
+    "opex_ratio_pp_delta": 0.02,
+    "nonoperating_billion": -0.08,
+    "tax_rate": 0.27,
+    "extra_employee_shares_million": 1,
+    "pe": 25,
+    "note": "Jul-Aug actual revenue untouched; Sep and future quarter revenue -15%. Supply allocation shortfall + cost pass-through failure + FX loss + full GDR + potential employee issuance + multiple compression, all combined."
+  }
+}

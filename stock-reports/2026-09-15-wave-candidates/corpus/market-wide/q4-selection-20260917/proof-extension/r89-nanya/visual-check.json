@@ -1,0 +1,15 @@
+{
+  "method": "PDFKit actual render plus view_image inspection",
+  "pages": [
+    12,
+    14
+  ],
+  "images": {
+    "presentation-p12.png": "b4c38b12e0dd1d7c679005ea08102bd426804f944106017dc363e9743cef5240",
+    "presentation-p14.png": "855690659b4ea1fa437b4b0dc4a1c7753184f106bc807af1ab0b0cc0457f7a30"
+  },
+  "margin_columns_confirmed": true,
+  "capacity_columns_and_months_confirmed": true,
+  "reviewer": "Codex",
+  "not_a_forward_forecast": true
+}

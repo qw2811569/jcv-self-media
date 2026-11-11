@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "artifact_version": 11,
+  "ledger_entries": 626,
+  "market_stocks": 30,
+  "chip_stocks": 9,
+  "qualified_40_50_percent_candidates": 0,
+  "delivery_receipt": "../../../../../lecture/新手投資講座/完整備課網站驗收/2026-09-15-研究閉環/native-tool-evidence.json",
+  "scope": "source ledger, original-data independent recomputation, local browser tests and native tool readback; no authenticated viewer clicks",
+  "cmoney_paid_concentration": "not-read"
+}

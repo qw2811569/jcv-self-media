@@ -1,0 +1,253 @@
+{
+  "model_id": "6274-20260917-own-forward-v1",
+  "assumptions_file": "tuc-model-assumptions.json",
+  "assumptions_sha256": "ee31db94a305e3fc5cf8b18ae45984e09580aa41db455c1de88fc43e5f2b108a",
+  "price_as_of": "2026-09-15(Tue)",
+  "price_twd": 1370,
+  "earnings_period": "2026H2-2027H1",
+  "proforma_shares_million": 306.12675966666666,
+  "case_results": {
+    "bear": {
+      "quarters": [
+        {
+          "quarter": "2026Q3",
+          "revenue_billion": 17.322614,
+          "gross_profit_billion": 5.37001034,
+          "opex_billion": 1.1259699100000002,
+          "operating_profit_billion": 4.24404043,
+          "pretax_profit_billion": 4.19404043,
+          "parent_profit_billion": 2.8519474924,
+          "proforma_eps": 9.316230621280578
+        },
+        {
+          "quarter": "2026Q4",
+          "revenue_billion": 17.4,
+          "gross_profit_billion": 5.045999999999999,
+          "opex_billion": 1.1832,
+          "operating_profit_billion": 3.862799999999999,
+          "pretax_profit_billion": 3.8127999999999993,
+          "parent_profit_billion": 2.5927039999999995,
+          "proforma_eps": 8.469380471093498
+        },
+        {
+          "quarter": "2027Q1",
+          "revenue_billion": 16.53,
+          "gross_profit_billion": 4.628400000000001,
+          "opex_billion": 1.1571000000000002,
+          "operating_profit_billion": 3.4713000000000007,
+          "pretax_profit_billion": 3.421300000000001,
+          "parent_profit_billion": 2.326484,
+          "proforma_eps": 7.599740716993337
+        },
+        {
+          "quarter": "2027Q2",
+          "revenue_billion": 17.36,
+          "gross_profit_billion": 5.0344,
+          "opex_billion": 1.18048,
+          "operating_profit_billion": 3.8539199999999996,
+          "pretax_profit_billion": 3.8039199999999997,
+          "parent_profit_billion": 2.5866655999999995,
+          "proforma_eps": 8.449655308854904
+        }
+      ],
+      "revenue_billion": 68.61261400000001,
+      "parent_profit_billion": 10.357801092399999,
+      "proforma_eps": 33.835007118222315,
+      "pe": 20,
+      "conditional_value_twd": 676.7001423644463,
+      "price_gap_pct": -50.60582902449298,
+      "q3_profit_less_july_reported_billion": 1.5459474923999998,
+      "fy2026_proforma_eps": 29.551044483175364,
+      "same_pe25_value_twd": 845.8751779555579
+    },
+    "base": {
+      "quarters": [
+        {
+          "quarter": "2026Q3",
+          "revenue_billion": 17.822614,
+          "gross_profit_billion": 6.2379149,
+          "opex_billion": 1.06935684,
+          "operating_profit_billion": 5.16855806,
+          "pretax_profit_billion": 5.16855806,
+          "parent_profit_billion": 3.6179906419999996,
+          "proforma_eps": 11.81860300595588
+        },
+        {
+          "quarter": "2026Q4",
+          "revenue_billion": 20.4,
+          "gross_profit_billion": 7.139999999999999,
+          "opex_billion": 1.1832,
+          "operating_profit_billion": 5.9567999999999985,
+          "pretax_profit_billion": 5.9567999999999985,
+          "parent_profit_billion": 4.169759999999998,
+          "proforma_eps": 13.621024194488388
+        },
+        {
+          "quarter": "2027Q1",
+          "revenue_billion": 20.4,
+          "gross_profit_billion": 7.241999999999999,
+          "opex_billion": 1.1832,
+          "operating_profit_billion": 6.058799999999999,
+          "pretax_profit_billion": 6.058799999999999,
+          "parent_profit_billion": 4.241159999999999,
+          "proforma_eps": 13.854260910147437
+        },
+        {
+          "quarter": "2027Q2",
+          "revenue_billion": 22.44,
+          "gross_profit_billion": 8.0784,
+          "opex_billion": 1.2566400000000002,
+          "operating_profit_billion": 6.82176,
+          "pretax_profit_billion": 6.82176,
+          "parent_profit_billion": 4.775232,
+          "proforma_eps": 15.598871543277118
+        }
+      ],
+      "revenue_billion": 81.062614,
+      "parent_profit_billion": 16.804142641999995,
+      "proforma_eps": 54.892759653868815,
+      "pe": 25,
+      "conditional_value_twd": 1372.3189913467204,
+      "price_gap_pct": 0.16926944136645972,
+      "q3_profit_less_july_reported_billion": 2.3119906419999996,
+      "fy2026_proforma_eps": 37.205060591245555,
+      "same_pe25_value_twd": 1372.3189913467204
+    },
+    "bull": {
+      "quarters": [
+        {
+          "quarter": "2026Q3",
+          "revenue_billion": 18.322614,
+          "gross_profit_billion": 6.77936718,
+          "opex_billion": 1.0627116120000002,
+          "operating_profit_billion": 5.716655568,
+          "pretax_profit_billion": 5.716655568,
+          "parent_profit_billion": 4.11599200896,
+          "proforma_eps": 13.445384563707515
+        },
+        {
+          "quarter": "2026Q4",
+          "revenue_billion": 22.4,
+          "gross_profit_billion": 8.511999999999999,
+          "opex_billion": 1.2544,
+          "operating_profit_billion": 7.257599999999998,
+          "pretax_profit_billion": 7.257599999999998,
+          "parent_profit_billion": 5.225471999999999,
+          "proforma_eps": 17.069634832609463
+        },
+        {
+          "quarter": "2027Q1",
+          "revenue_billion": 24.64,
+          "gross_profit_billion": 9.6096,
+          "opex_billion": 1.33056,
+          "operating_profit_billion": 8.27904,
+          "pretax_profit_billion": 8.27904,
+          "parent_profit_billion": 5.9609088,
+          "proforma_eps": 19.472027883124873
+        },
+        {
+          "quarter": "2027Q2",
+          "revenue_billion": 27.104,
+          "gross_profit_billion": 10.70608,
+          "opex_billion": 1.409408,
+          "operating_profit_billion": 9.296672000000001,
+          "pretax_profit_billion": 9.296672000000001,
+          "parent_profit_billion": 6.693603840000001,
+          "proforma_eps": 21.865464643758976
+        }
+      ],
+      "revenue_billion": 92.466614,
+      "parent_profit_billion": 21.99597664896,
+      "proforma_eps": 71.85251192320082,
+      "pe": 30,
+      "conditional_value_twd": 2155.5753576960246,
+      "price_gap_pct": 57.34126698511128,
+      "q3_profit_less_july_reported_billion": 2.80999200896,
+      "fy2026_proforma_eps": 42.28045278711826,
+      "same_pe25_value_twd": 1796.3127980800205
+    }
+  },
+  "sources": [
+    {
+      "local_file": "tpex-company-basics-20260917.json",
+      "sha256": "c6a603df45a61366a61ca322ab564c23045761191c5e6ec4fa7a98699375f596"
+    },
+    {
+      "local_file": "../derived/stocks.json",
+      "sha256": "941c6d5bfceb6750372bd57b2a5ea708cb36a7c622f045318af84e212fa44873"
+    },
+    {
+      "local_file": "../raw-new/tpex-income.json",
+      "sha256": "c4eadc4cba3fa3eebdb6c25ad888b012b489d922054c275ae398c294ebcad3a8"
+    },
+    {
+      "local_file": "tuc-sources/2026q2-company.pptx",
+      "sha256": "a4e6277fb930d371af8205aa5df6b67af80fc894066402aae7b95b33048e2321"
+    }
+  ],
+  "base_sensitivity": {
+    "conversion_prices": [
+      {
+        "assumed_conversion_price": 1000,
+        "proforma_shares_million": 309.460093,
+        "eps": 54.301485141736826,
+        "value_pe25": 1357.5371285434207
+      },
+      {
+        "assumed_conversion_price": 1500,
+        "proforma_shares_million": 306.12675966666666,
+        "eps": 54.892759653868815,
+        "value_pe25": 1372.3189913467204
+      },
+      {
+        "assumed_conversion_price": 2000,
+        "proforma_shares_million": 304.460093,
+        "eps": 55.193252016775794,
+        "value_pe25": 1379.831300419395
+      }
+    ],
+    "margin_minus_1pp_effect_per_share": 1.8536056717742304,
+    "margin_minus_1pp_value_effect_at25": 46.34014179435576,
+    "tax_up_2pp_value_effect_at25": 39.209114038477736,
+    "pe25_to20_value_change": -274.46379826934407,
+    "unconverted_cb_2pct_effective_interest_aftertax_billion": 0.13999999999999999
+  },
+  "source_urls": [
+    {
+      "type": "exchange-primary",
+      "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_O",
+      "supports": "2026-09-16 current IssueShares299460093, not historical weighted EPS denominator"
+    },
+    {
+      "type": "company-primary",
+      "url": "https://www.tuc.com.tw/zh-tw/corporate/id/133",
+      "supports": "Q2 company slides income balance cashflow, reread images this turn"
+    },
+    {
+      "type": "secondary-named-research",
+      "url": "https://health.ftvnews.com.tw/news/detail/2026804W0188",
+      "supports": "Named Sinopac30x2027 EPS precedent; not this own period model target"
+    },
+    {
+      "type": "secondary-company-self-report",
+      "url": "https://www.yuanta.com.tw/eYuanta/Securities/News/GetAPItem?Type=StockTodayNews&id=202608110095659",
+      "supports": "July pretax1.865bn parent1.306bn; self-report, not audited quarterly"
+    },
+    {
+      "type": "secondary-industry-report",
+      "url": "https://www.yuanta.com.tw/eYuanta/Securities/News/GetAPItem?Type=StockTodayNews&id=202607300081726",
+      "supports": "Q4 Thailand increment; report not guarantee"
+    },
+    {
+      "type": "announcement-reprint",
+      "url": "https://www.ttv.com.tw/finance/view/?from=587&i=072026291912DC33FC81E437457996B21C08C52D3422E8BD",
+      "supports": "CBboardup-to10bn principal, issue>=110%,0coupon; conversion not yet verified"
+    }
+  ],
+  "not_probability_weighted": true,
+  "qualified_base_40pct": false,
+  "market_expectation_gap_proven": false,
+  "share_count_method": "Constant fully-converted pro-forma denominator; not statutory IAS33 dilutedEPS",
+  "model_valuation_status": "Own conditional valuation ready for independent review, not winner selection",
+  "base_arithmetic_gap_ge40": false
+}

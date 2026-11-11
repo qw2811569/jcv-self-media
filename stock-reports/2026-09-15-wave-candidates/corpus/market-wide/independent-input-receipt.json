@@ -1,0 +1,259 @@
+{
+  "status": "PASS",
+  "scope": "inputs-only",
+  "checks": 32,
+  "failures": [],
+  "failure_count": 0,
+  "official_anchors": [
+    {
+      "code": "2330",
+      "date": "2026-06-22",
+      "official": {
+        "close": 2510.0,
+        "Trading_Volume": 45207883.0,
+        "Trading_money": 112735082698.0
+      },
+      "source": "official-anchor-2330-202606.json.gz"
+    },
+    {
+      "code": "2330",
+      "date": "2026-09-15",
+      "official": {
+        "close": 2385.0,
+        "Trading_Volume": 15215752.0,
+        "Trading_money": 36376152215.0
+      },
+      "source": "close-listed.json.gz"
+    },
+    {
+      "code": "3324",
+      "date": "2026-06-22",
+      "official": {
+        "close": 1075.0,
+        "Trading_Volume": 2296215.0,
+        "Trading_money": 2495493520.0
+      },
+      "source": "official-tpex-daily-20260622.json.gz"
+    },
+    {
+      "code": "3324",
+      "date": "2026-09-15",
+      "official": {
+        "close": 1260.0,
+        "Trading_Volume": 4312127.0,
+        "Trading_money": 5597933310.0
+      },
+      "source": "close-otc.json.gz"
+    }
+  ],
+  "reviewer_five_stock_samples": [
+    {
+      "code": "2330",
+      "name": "台積電",
+      "market": "TWSE",
+      "windows": {
+        "5": {
+          "start_close": 2470.0,
+          "end_close": 2385.0,
+          "price_return_pct": -3.4412955465587043,
+          "own_price_excess_pp": -0.056806424417005494,
+          "common_taiex_price_excess_pp": -0.056806424417005494,
+          "provider_adjusted_change_pct": -3.4412955465587043,
+          "adjusted_minus_own_total_return_pp_sensitivity": -0.060728223874622435,
+          "adjustment_impact_pp": 0.0
+        },
+        "20": {
+          "start_close": 2380.0,
+          "end_close": 2385.0,
+          "price_return_pct": 0.21008403361344538,
+          "own_price_excess_pp": -0.23753439181850275,
+          "common_taiex_price_excess_pp": -0.23753439181850275,
+          "provider_adjusted_change_pct": 0.21008403361344538,
+          "adjusted_minus_own_total_return_pp_sensitivity": -0.3097483483707741,
+          "adjustment_impact_pp": 0.0
+        },
+        "60": {
+          "start_close": 2510.0,
+          "end_close": 2385.0,
+          "price_return_pct": -4.9800796812749,
+          "own_price_excess_pp": -0.3090502144649901,
+          "common_taiex_price_excess_pp": -0.3090502144649901,
+          "provider_adjusted_change_pct": -4.9800796812749,
+          "adjusted_minus_own_total_return_pp_sensitivity": -1.1979500077867022,
+          "adjustment_impact_pp": 0.0
+        }
+      }
+    },
+    {
+      "code": "2882",
+      "name": "國泰金",
+      "market": "TWSE",
+      "windows": {
+        "5": {
+          "start_close": 113.5,
+          "end_close": 110.0,
+          "price_return_pct": -3.0837004405286343,
+          "own_price_excess_pp": 0.3007886816130646,
+          "common_taiex_price_excess_pp": 0.3007886816130646,
+          "provider_adjusted_change_pct": -3.0837004405286343,
+          "adjusted_minus_own_total_return_pp_sensitivity": 0.29686688215544765,
+          "adjustment_impact_pp": 0.0
+        },
+        "20": {
+          "start_close": 99.2,
+          "end_close": 110.0,
+          "price_return_pct": 10.887096774193548,
+          "own_price_excess_pp": 10.4394783487616,
+          "common_taiex_price_excess_pp": 10.4394783487616,
+          "provider_adjusted_change_pct": 10.887096774193548,
+          "adjusted_minus_own_total_return_pp_sensitivity": 10.367264392209329,
+          "adjustment_impact_pp": 0.0
+        },
+        "60": {
+          "start_close": 113.0,
+          "end_close": 110.0,
+          "price_return_pct": -2.6548672566371683,
+          "own_price_excess_pp": 2.0161622101727423,
+          "common_taiex_price_excess_pp": 2.0161622101727423,
+          "provider_adjusted_change_pct": 0.8217448819765989,
+          "adjusted_minus_own_total_return_pp_sensitivity": 4.603874555464797,
+          "adjustment_impact_pp": 3.476612138613767
+        }
+      }
+    },
+    {
+      "code": "3324",
+      "name": "雙鴻",
+      "market": "TPEx",
+      "windows": {
+        "5": {
+          "start_close": 1340.0,
+          "end_close": 1260.0,
+          "price_return_pct": -5.970149253731344,
+          "own_price_excess_pp": -1.4366390987668305,
+          "common_taiex_price_excess_pp": -2.5856601315896444,
+          "provider_adjusted_change_pct": -5.970149253731344,
+          "adjusted_minus_own_total_return_pp_sensitivity": -1.4457765743883286,
+          "adjustment_impact_pp": 0.0
+        },
+        "20": {
+          "start_close": 978.0,
+          "end_close": 1260.0,
+          "price_return_pct": 28.834355828220858,
+          "own_price_excess_pp": 29.37167384372632,
+          "common_taiex_price_excess_pp": 28.38673740278891,
+          "provider_adjusted_change_pct": 28.834355828220858,
+          "adjusted_minus_own_total_return_pp_sensitivity": 29.224496168456323,
+          "adjustment_impact_pp": 0.0
+        },
+        "60": {
+          "start_close": 1075.0,
+          "end_close": 1260.0,
+          "price_return_pct": 17.209302325581394,
+          "own_price_excess_pp": 31.49155149867952,
+          "common_taiex_price_excess_pp": 21.880331792391306,
+          "provider_adjusted_change_pct": 17.209302325581394,
+          "adjusted_minus_own_total_return_pp_sensitivity": 30.456108588188254,
+          "adjustment_impact_pp": 0.0
+        }
+      }
+    },
+    {
+      "code": "4747",
+      "name": "強生*",
+      "market": "TPEx",
+      "windows": {
+        "5": {
+          "start_close": 25.25,
+          "end_close": 24.5,
+          "price_return_pct": -2.9702970297029703,
+          "own_price_excess_pp": 1.5632131252615427,
+          "common_taiex_price_excess_pp": 0.4141920924387287,
+          "provider_adjusted_change_pct": -2.9702970297029703,
+          "adjusted_minus_own_total_return_pp_sensitivity": 1.5540756496400443,
+          "adjustment_impact_pp": 0.0
+        },
+        "20": {
+          "start_close": 53.0,
+          "end_close": 24.5,
+          "price_return_pct": -53.77358490566038,
+          "own_price_excess_pp": -53.236266890154916,
+          "common_taiex_price_excess_pp": -54.221203331092326,
+          "provider_adjusted_change_pct": -7.547169811320755,
+          "adjusted_minus_own_total_return_pp_sensitivity": -7.157029471085292,
+          "adjustment_impact_pp": 46.22641509433962
+        },
+        "60": {
+          "start_close": 52.4,
+          "end_close": 24.5,
+          "price_return_pct": -53.2442748091603,
+          "own_price_excess_pp": -38.96202563606218,
+          "common_taiex_price_excess_pp": -48.5732453423504,
+          "provider_adjusted_change_pct": -4.490848118150045,
+          "adjusted_minus_own_total_return_pp_sensitivity": 8.755958144456814,
+          "adjustment_impact_pp": 48.75342669101026
+        }
+      }
+    },
+    {
+      "code": "5904",
+      "name": "寶雅*",
+      "market": "TPEx",
+      "windows": {
+        "5": {
+          "start_close": 71.7,
+          "end_close": 73.0,
+          "price_return_pct": 1.8131101813110182,
+          "own_price_excess_pp": 6.346620336275531,
+          "common_taiex_price_excess_pp": 5.1975993034527175,
+          "provider_adjusted_change_pct": 1.8131101813110182,
+          "adjusted_minus_own_total_return_pp_sensitivity": 6.337482860654033,
+          "adjustment_impact_pp": 0.0
+        },
+        "20": {
+          "start_close": 78.7,
+          "end_close": 73.0,
+          "price_return_pct": -7.242693773824651,
+          "own_price_excess_pp": -6.705375758319188,
+          "common_taiex_price_excess_pp": -7.690312199256598,
+          "provider_adjusted_change_pct": -7.242693773824651,
+          "adjusted_minus_own_total_return_pp_sensitivity": -6.852553433589188,
+          "adjustment_impact_pp": 0.0
+        },
+        "60": {
+          "start_close": 636.0,
+          "end_close": 73.0,
+          "price_return_pct": -88.52201257861635,
+          "own_price_excess_pp": -74.23976340551823,
+          "common_taiex_price_excess_pp": -83.85098311180644,
+          "provider_adjusted_change_pct": 19.272410195268378,
+          "adjusted_minus_own_total_return_pp_sensitivity": 32.51921645787524,
+          "adjustment_impact_pp": 107.79442277388473
+        }
+      }
+    }
+  ],
+  "formula": "Decimal (end - start) * 100 / start; no import from producer",
+  "economic_assumptions_verified": false,
+  "source_hashes": {
+    "raw/price-2026-08-18.json.gz": "5477dc1d3bd5f3784a01bb14e954a8f7e85861d7d41da6a380ced19507b88735",
+    "raw/adj-2026-06-22.json.gz": "28d56480e980afaa752c877ccf4ce9f23fbcce6b3e718149b618ffedc8d06b7e",
+    "raw/adj-2026-09-08.json.gz": "90489d8ab5fa9a1840793fcb88f451103e2cb17ea5453cf7c245e6f66b4feb13",
+    "coverage-data.json": "986e8eccf808b709f459308490320f0897cd2bf55ca637362a0570c8485b5603",
+    "raw/price-2026-09-15.json.gz": "2bd1b99894a8e9b12781c9b35b3f8ecb20edb293968442e3f1d99830d33defc6",
+    "raw/benchmark-taiex-price.json.gz": "5666f86bc9df8820469b1e28293a9bb0fc6b4c0fde9afcaa19e3167d2a1b5b88",
+    "raw/adj-2026-09-15.json.gz": "cd5082567c5825ac07af82658cf1484e7650f7289cbf29fe0f90f1108a4f64b0",
+    "raw/price-2026-09-08.json.gz": "71fe82a0ba62a04708ae198a8bee7abcf1488a5e4377e14d7ea3b421533a6c51",
+    "raw/benchmark-tpex-return.json.gz": "ff83c8f7b8e6a5126b6bd855ebb56db9cc5fed2203f0b684a960fdb3724331af",
+    "raw/calendar.json.gz": "9aa472dfd68b7db9aac70ffc867dc048c4f294b82740221c5dcb00abc95c8d59",
+    "raw/close-listed.json.gz": "4306ba94de864b8975b19b1586ce31ae0db28240771415248d9c2d0f448e0dde",
+    "raw/price-2026-06-22.json.gz": "c2082ed3901ed129829a65d2a9fb36b2d95c9154de0b54b5a87e591ecfd70130",
+    "raw/official-tpex-daily-20260622.json.gz": "d2219e3b73114b2f57f0932e47633c18cfa0437bf70cab1ee186046a7491d9a8",
+    "raw/close-otc.json.gz": "9d7bf126cd9e213e82962951819f11c12b1183bb886b17981138e2f66d2a2179",
+    "raw/window-plan.json": "f424e4762276565298d5c3e62cffa6043b2dca3a7dcce3120b908f468cbc2eb6",
+    "raw/adj-2026-08-18.json.gz": "7dd2d37db026602b9106713311a075d079d6933b405db917633d69e524c129c3",
+    "raw/official-anchor-2330-202606.json.gz": "583c731e951f603e1867a8c6fddf77a8854db19625a1ece60db3f0aa76d5c597",
+    "raw/benchmark-tpex-price.json.gz": "23e7e5a0c6468cc2d0b4e314b176f54e45265af71333f5758c215826f7defe8f"
+  },
+  "verifier_sha256": "af9c7566d6b7b616d9d12b4e710c5cb289b5d2b46268e08ad0c5d6fec0648389"
+}

@@ -1,0 +1,35 @@
+{
+  "scope": "Observer-only coverage wording; no model, score, or frozen teaching changes",
+  "status": "PENDING_REVIEW",
+  "sources": [
+    {
+      "path": "research-coverage-status.json",
+      "sha256": "619e6fefcab83f4663b6ab5608d54743b32e5f13c0082ad037f79cf39597f3e8"
+    },
+    {
+      "path": "r90-abf/research.json",
+      "sha256": "f29cb63b5b842b45380c88ac26dfeeb56f4190d0fc23937f9b470247909c9c1b"
+    },
+    {
+      "path": "r89-nanya/research.json",
+      "sha256": "6a3f43be6ab6d07badc08cbce760ca9afeae032bd91f6034c1fde7c5d156e668"
+    },
+    {
+      "path": "r18-unmodeled-directions-20260918.json",
+      "sha256": "be45a84ec06f6860d18841db21852ac2e40c39d285a98cb747887325d00f0b47"
+    }
+  ],
+  "corrections": {
+    "3037": {
+      "official_originals_archived": true,
+      "nonoperating_pct_of_pretax": 57.298132030182494,
+      "future_quarterly_nonoperating_assumption_twd_million": 300,
+      "category": "conditional_bridge"
+    },
+    "1303": {
+      "historical_financial_breakdown": "completed",
+      "forward_operating_model": "not_established",
+      "category": "unmodeled"
+    }
+  }
+}

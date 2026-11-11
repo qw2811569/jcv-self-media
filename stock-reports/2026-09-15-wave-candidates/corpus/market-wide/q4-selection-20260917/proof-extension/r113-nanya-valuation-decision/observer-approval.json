@@ -1,0 +1,11 @@
+{
+  "status": "APPROVED_CONDITIONAL_OBSERVER",
+  "files": {
+    "proposal.json": "87aaf7d9b4a6987d1b321637455157b8e4228018013e7f09263b50d916ec4194",
+    "method-approval.json": "c481c13e78f5ea0e2e121b058f58b5363dd3ac5396429009aee73b3492ccd359",
+    "root-method-decision.md": "cb3813b2c9253d34ffda228cc15282886e68d53da915898748c345fe56cdfcce",
+    "../r92-nanya-forward/scenario-results.json": "4006ba67ee9d2dd90fba09160b7aa580e732c254d8c9fcb56c9b05db33a63b8c",
+    "../r92-nanya-forward/valuation-reference/yahoo-020650069.html": "1b16f8d067fe416ee284c12a9ee3caa13a8842098f623d0d38ad7c2c280df0e0"
+  },
+  "scope": "1303 valuation only; 15x conditional reference, not probability forecast"
+}

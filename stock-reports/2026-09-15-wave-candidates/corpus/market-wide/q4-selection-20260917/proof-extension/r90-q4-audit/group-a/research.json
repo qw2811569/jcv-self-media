@@ -1,0 +1,310 @@
+{
+  "schema_version": "r90-q4-audit-group-a-1",
+  "as_of": "2026-09-20(Sun)",
+  "scope": "只判定2026年10–12月是否有官方可復核、具名、定日期且能連到獲利傳導的事件；不改score、排序、課程或發布，不重新估值。例行法說、財報與月營收揭露不直接視為產業催化。",
+  "companies": [
+    {
+      "ticker": "2344",
+      "name": "華邦電",
+      "official_financial_snapshot": "2026Q2官方MOPS合併財報：Q2營收59,843.265百萬元、營業利益28,979.336百萬元、歸母淨利24,317.032百萬元、基本EPS5.40元；H1營收98,096.329百萬元、營業利益41,529.830百萬元、歸母淨利34,431.342百萬元、基本EPS7.65元。財報於2026-08-06(Thu)董事會通過。",
+      "sources": [
+        {
+          "title": "Winbond 2026Q2 consolidated financial report",
+          "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2344&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+          "format": "HTML inline XBRL",
+          "local_file": "2344-2026q2-mops.html",
+          "sha256": "d750a866388d3995e9f9b024c21ae875999f9a845fc8e8605cc3fa8ec14c790c",
+          "location": "綜合損益表；董事會通過日期段",
+          "short_translation": "Q2與H1獲利均由官方XBRL原件核對。"
+        },
+        {
+          "title": "Winbond 2Q26 Investor Conference",
+          "url": "https://www.winbond.com/export/sites/winbond/about-winbond/investor/investor-conference/2Q26-investor-conference_EN_Final.pdf",
+          "format": "PDF",
+          "local_file": "2344-2026q2-conference.pdf",
+          "sha256": "80ced7faf0310ef72f183ee3a87afcce1394450ae0b73b964e8c9cf22857893c",
+          "pages": [
+            4,
+            7,
+            9,
+            21,
+            22
+          ],
+          "published_date": "2026-08-06(Thu)",
+          "coverage": {
+            "pages_read": 31,
+            "pages_total": 31,
+            "fulltext_file": "2344-2026q2-conference.fulltext.txt",
+            "fulltext_sha256": "f17b03395523b0a16d1e56bf80a06620d4b5e59b98a02a02ad524f98adf92ef7",
+            "visual_file": "2344-2026q2-conference-contactsheet.png",
+            "visual_sha256": "32e1ac89357b710dd07caefb35170c24c4f7ab45892adbd27bb9e90553c42bb4",
+            "method": "逐頁文字抽取31/31頁並以全頁縮圖目視檢查；pages是關鍵定位，不代表只讀那些頁。"
+          },
+          "short_translation": "第4頁列Q2財務；第21頁寫3Q contract pricing potential與H2-26/2027展望；第22頁寫16nm capacity ramp的實質貢獻預期自2027年開始。原件沒有『2026Q3公司產能爬坡』或2026Q4具名日期。"
+        },
+        {
+          "title": "Winbond to Acquire 100% Equity Interest in Infineon’s NOR Flash and F-RAM Business",
+          "url": "https://www.winbond.com/hq/about-winbond/news-and-events/news/news00590.html?__locale=en",
+          "format": "company IR HTML",
+          "local_file": "2344-infineon-acquisition.html",
+          "sha256": "d7c732c693dc14cca74c18b768106668379cc22a405dc9de9cb0d5721589908b",
+          "published_date": "2026-09-16(Wed)",
+          "location": "公告段落",
+          "short_translation": "公司公告以11.2億美元收購Infineon NOR/F-RAM業務；明載預計於2027年下半年完成，須待監管核准，故不是2026Q4事件。"
+        }
+      ],
+      "q4_audit": {
+        "event": {
+          "checked": true,
+          "found": true,
+          "value": true,
+          "evidence": "2026-09-16(Wed)有具名收購公告，但其預計交割在2027年下半年。",
+          "q4_qualifying": false
+        },
+        "dated": {
+          "checked": true,
+          "found": true,
+          "value": true,
+          "evidence": "官方公告日期為2026-09-16(Wed)；交割只給2027年下半年，沒有2026Q4日期。",
+          "q4_qualifying": false
+        },
+        "profitLink": {
+          "checked": true,
+          "found": false,
+          "value": false,
+          "evidence": "公告說明交易將擴大研發與供應能力，但未提供2026Q4營收、毛利、EPS或獲利貢獻指引；交割也不在Q4。",
+          "q4_qualifying": false
+        },
+        "conclusion": "未找到2026Q4具名且定日期的公司催化。收購是已公告事件，但官方明確把完成期放在2027年下半年，不能挪進Q4。"
+      }
+    },
+    {
+      "ticker": "3661",
+      "name": "世芯-KY",
+      "official_financial_snapshot": "2026Q2官方MOPS合併財報：Q2營收7,639.767百萬元、營業利益1,646.681百萬元、歸母淨利1,638.567百萬元、基本EPS20.01元；H1營收11,826.622百萬元、營業利益3,014.290百萬元、歸母淨利3,066.460百萬元、基本EPS37.57元。財報於2026-08-14(Fri)董事會通過。",
+      "sources": [
+        {
+          "title": "Alchip 2026Q2 consolidated financial report",
+          "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3661&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+          "format": "HTML inline XBRL",
+          "local_file": "3661-2026q2-mops.html",
+          "sha256": "51b46d93cfc01b75237068b494e73440138cbdc58e324bc8ca486b4060bfaa0d",
+          "location": "綜合損益表；董事會通過日期段",
+          "short_translation": "Q2與H1獲利數字由官方XBRL原件核對。"
+        },
+        {
+          "title": "Alchip 2026 Q2 Institutional Investor Meeting",
+          "url": "https://www.alchip.com/upload/2026_08_14/3_20260814141602cp238o1pY1.pdf",
+          "format": "PDF",
+          "local_file": "3661-2026q2-conference.pdf",
+          "sha256": "1025e1c67ef48a3aeaedb1226fd8428b7fe87b9bce9a563aaefbd5d116f43e86",
+          "pages": [
+            5,
+            9
+          ],
+          "published_date": "2026-08-14(Fri)",
+          "coverage": {
+            "pages_read": 10,
+            "pages_total": 10,
+            "fulltext_file": "3661-2026q2-conference.fulltext.txt",
+            "fulltext_sha256": "0f711a05bbb8b2707fa2ec3dc11a6d32628344ab2aa08183443a0aabe1134368",
+            "method": "逐頁文字抽取10/10頁；pages是關鍵定位，不代表只讀那些頁。"
+          },
+          "short_translation": "第5頁Q2損益；第9頁只明確寫N3加速器自5月出貨並在2026Q3持續爬坡，未寫Q4日期或Q4量產數字。"
+        },
+        {
+          "title": "Alchip official investment conference index",
+          "url": "https://www.alchip.com/en/Investors/financials/seminar",
+          "format": "company IR HTML",
+          "location": "Investment Conferences table",
+          "short_translation": "截至查核頁面列有2026-08-14(Fri) Q2、2026-05-08(Fri) Q1、2026-03-06(Fri) 2025Q4；未列2026Q3或2026Q4具名日期。"
+        }
+      ],
+      "q4_audit": {
+        "event": {
+          "checked": true,
+          "found": false,
+          "value": false,
+          "evidence": "完整10/10頁官方法說原件只確認N3在Q3持續爬坡；未找到2026Q4具名新事件。",
+          "q4_qualifying": false
+        },
+        "dated": {
+          "checked": true,
+          "found": false,
+          "value": false,
+          "evidence": "官方法說全文未見Q4日期；IR行事曆頁未列2026Q3/Q4法說日期。營運里程碑（tape-out／客戶量產）亦未在本次官方原件中給出Q4日期；兩者分開記錄，不把IR缺列等同於公司不存在。",
+          "q4_qualifying": false
+        },
+        "profitLink": {
+          "checked": true,
+          "found": false,
+          "value": false,
+          "evidence": "Q2財報可證明既有獲利，但官方未把一個2026Q4具名事件連到Q4營收、毛利或EPS。Q3爬坡不可挪成Q4事件。",
+          "q4_qualifying": false
+        },
+        "conclusion": "未找到2026Q4具名、定日期且有官方獲利傳導的事件；現有N3爬坡證據落在Q3。"
+      }
+    },
+    {
+      "ticker": "6781",
+      "name": "AES-KY",
+      "official_financial_snapshot": "2026Q2官方MOPS合併財報：Q2營收4,808.058百萬元、營業利益1,310.750百萬元、歸母淨利1,094.168百萬元、基本EPS12.81元；H1營收9,337.903百萬元、營業利益2,405.359百萬元、歸母淨利2,002.864百萬元、基本EPS23.45元。財報於2026-08-06(Thu)董事會通過。",
+      "sources": [
+        {
+          "title": "AES-KY 2026Q2 consolidated financial report",
+          "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6781&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+          "format": "HTML inline XBRL",
+          "local_file": "6781-2026q2-mops.html",
+          "sha256": "ad7d31de52825ec2daa68ec4a7e8de6c33ca675298d71389cc42021748097dbd",
+          "location": "綜合損益表；董事會通過日期段",
+          "short_translation": "Q2與H1獲利數字由官方XBRL原件核對。"
+        },
+        {
+          "title": "AES-KY official Investor Conference page",
+          "url": "https://www.advancedenergysolution.com.tw/download.php?lang=tw&tb=6&cid=-1",
+          "format": "company IR HTML",
+          "location": "法人說明會清單",
+          "short_translation": "截至查核頁面只列2025年度法說資料，未列2026Q2、Q3或Q4法人說明會日期與簡報。"
+        },
+        {
+          "title": "AES-KY official Financial Release page",
+          "url": "https://www.advancedenergysolution.com.tw/download.php?cid=-1&lang=en&tb=3",
+          "format": "company IR HTML",
+          "location": "Financial Release清單",
+          "short_translation": "公司IR頁可查營收與歷史財務資料，但截至查核未提供2026Q4具名產品、認證或出貨事件日期。"
+        }
+      ],
+      "q4_audit": {
+        "event": {
+          "checked": false,
+          "found": "unknown",
+          "value": null,
+          "evidence": "已保存的官方MOPS財報不涵蓋Q4事件；AES法人說明會頁只列2025，屬疑似停更管道。本輪沒有取得可稽核的2026Q4法說／產品原件，不能把頁面沉默寫成false。",
+          "q4_qualifying": "unknown"
+        },
+        "dated": {
+          "checked": false,
+          "found": "unknown",
+          "value": null,
+          "evidence": "未取得可稽核的2026Q4事件來源，月份空白不補日。",
+          "q4_qualifying": "unknown"
+        },
+        "profitLink": {
+          "checked": false,
+          "found": "unknown",
+          "value": null,
+          "evidence": "Q2財報只證明既有獲利；Q4事件管道未取得，不能宣稱已完成獲利傳導查核。",
+          "q4_qualifying": "unknown"
+        },
+        "conclusion": "本輪只能記錄『未取得可稽核的Q4證據管道』；不宣稱查完、不宣稱不存在。"
+      }
+    },
+    {
+      "ticker": "2330",
+      "name": "台積電",
+      "official_financial_snapshot": "2026Q2官方MOPS合併財報：Q2營收1,270,380.250百萬元、營業利益766,602.651百萬元、歸母淨利706,561.938百萬元、基本EPS27.25元；H1營收2,404,483.690百萬元、營業利益1,425,568.793百萬元、歸母淨利1,279,041.690百萬元、基本EPS49.33元。財報於2026-08-11(Tue)董事會核准並通過。",
+      "sources": [
+        {
+          "title": "TSMC 2026Q2 consolidated financial report",
+          "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2330&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+          "format": "HTML inline XBRL",
+          "local_file": "2330-2026q2-mops.html",
+          "sha256": "0a4924d8260707efc363b14bae7ff94d8d98fcae6b32431b18caaa69c0d632ab",
+          "location": "綜合損益表；通過財報日期及程序段",
+          "short_translation": "Q2與H1獲利數字由官方XBRL原件核對。"
+        },
+        {
+          "title": "TSMC 2026 Q2 Quarterly Results",
+          "url": "https://investor.tsmc.com/english/quarterly-results/2026/q2",
+          "format": "company IR HTML",
+          "location": "Guidance table",
+          "published_date": "2026-07-16(Thu)",
+          "short_translation": "官方Q2頁給3Q26營收44.6–45.8十億美元、毛利率65–67%、營益率56–58%；這是Q3指引，不能挪成Q4事件。"
+        },
+        {
+          "title": "TSMC 2Q26 Earnings Call Edited Transcript",
+          "url": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2026-08/3e494f0c14dd0890f897aa044415e21d93486cc4/TSMC%202Q26%20Transcript.pdf",
+          "format": "official investor PDF (LSEG edited transcript)",
+          "local_file": "2330-2026q2-transcript.fulltext.txt",
+          "sha256": "866ce4f11891c09e49a4b730b7f992d375d762ceae4367a5a304146167ce302b",
+          "original_pdf_sha256": null,
+          "published_date": "2026-07-16(Thu)",
+          "coverage": {
+            "pages_read": 22,
+            "pages_total": 22,
+            "fulltext_file": "2330-2026q2-transcript.fulltext.txt",
+            "method": "官方PDF URL以web讀取22/22頁；本機下載回HTTP 403，保存由該官方URL取得的全文轉錄文字與SHA，未冒充PDF雜湊。"
+          },
+          "key_pages": [
+            3,
+            4,
+            5,
+            12,
+            16
+          ],
+          "short_translation": "第3-4頁為3Q26指引及2026下半年2nm ramp、毛利率影響；第5頁A14風險生產2027、量產2028；第12頁CEO明說封裝產能緊但未給Q4日期；全文未見A16、N2P或2026Q4具名里程碑。"
+        },
+        {
+          "title": "TSMC 2Q26 Earnings Conference Presentation",
+          "url": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2026-07/0e4d9625c9ef46521afd54002f835e45a9035043/2Q26%20Presentation%20(E).pdf",
+          "format": "official investor PDF presentation",
+          "local_file": "2330-2026q2-presentation.fulltext.txt",
+          "sha256": "0119721fef6a461423a441ade90f1c3f31fe6dfc07ad9b439a489b1ddeed2336",
+          "original_pdf_sha256": null,
+          "published_date": "2026-07-16(Thu)",
+          "coverage": {
+            "pages_read": 12,
+            "pages_total": 12,
+            "fulltext_file": "2330-2026q2-presentation.fulltext.txt",
+            "method": "官方PDF URL以web讀取12/12頁；本機下載回HTTP 403，保存由該官方URL取得的全文文字與SHA，未冒充PDF雜湊。"
+          },
+          "key_pages": [
+            10,
+            11,
+            12
+          ],
+          "short_translation": "第10頁為3Q26指引；第11頁僅稱2026全年美元營收年增略高於40%；第12頁列2026-10-08(Thu)股利發放日，屬例行股利，不是產業催化。"
+        },
+        {
+          "title": "TSMC official financial calendar",
+          "url": "https://investor.tsmc.com/english/financial-calendar",
+          "format": "company IR HTML",
+          "location": "Upcoming Events",
+          "verified_this_round": false,
+          "sha256": null,
+          "short_translation": "本輪官方站回傳403，未取得可保存頁面；搜尋結果曾顯示2026-10-08(Thu)、2026-11-10(Tue)、2026-12-10(Thu)，但三日期標為unverified_this_round，不支撐Q4事件判定。"
+        }
+      ],
+      "q4_audit": {
+        "event": {
+          "checked": true,
+          "found": true,
+          "value": true,
+          "evidence": "官方2Q26簡報第12頁給出2026-10-08(Thu)股利發放日，但這是例行股利；Transcript／簡報未找到2026Q4具名製程、封裝或產品里程碑。",
+          "q4_qualifying": false
+        },
+        "dated": {
+          "checked": true,
+          "found": true,
+          "value": true,
+          "evidence": "官方簡報第12頁有2026-10-08(Thu)股利發放日；這補足一個可復核日期，但不等於Q4產業催化。2026下半年2nm ramp沒有Q4具名日期。",
+          "q4_qualifying": false
+        },
+        "profitLink": {
+          "checked": true,
+          "found": false,
+          "value": false,
+          "evidence": "Transcript第3-4頁將2nm ramp與下半年毛利率稀釋3–4個百分點相連，並給3Q26指引；未給2026Q4具名事件及Q4營收、毛利、營益率或EPS傳導。封裝產能緊亦未給Q4日期。",
+          "q4_qualifying": false
+        },
+        "conclusion": "官方Transcript 22/22頁與簡報12/12頁已補查。可核對的2026-10-08(Thu)是例行股利發放日；2nm在2026下半年爬坡與封裝產能緊是營運描述，沒有2026Q4具名、定日期且有獲利傳導的產業催化。"
+      }
+    }
+  ],
+  "coverage": {
+    "read_range": "四家公司2026Q2 MOPS合併財報；2344官方法說逐頁31/31並以全頁縮圖目視檢查；3661官方法說逐頁10/10；2330官方2Q26 Transcript逐頁22/22、Presentation逐頁12/12；2344收購公告HTML保存並讀取。",
+    "not_equivalent": "各source的pages僅是關鍵定位，不是閱讀範圍；法說全頁覆蓋另以sources[].coverage記錄。",
+    "search_boundary": "6781法人說明會／IR頁本輪未取得可稽核原件，Q4三項為checked=false、found=unknown；2330財務日曆回HTTP 403，但已補讀官方Transcript與Presentation，日期線索中11-10、12-10仍為unverified_this_round。",
+    "historical_preservation": "保留既有scoreInput與研究歷史；本檔只補官方證據狀態，不改排序或估值。"
+  }
+}

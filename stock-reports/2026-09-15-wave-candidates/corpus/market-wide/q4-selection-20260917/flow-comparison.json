@@ -1,0 +1,212 @@
+{
+  "flow20_window": "2026-08-19(Wed) to 2026-09-15(Tue)",
+  "flow5_window": "2026-09-09(Wed) to 2026-09-15(Tue)",
+  "holding_window": "2026-08-21(Fri) to 2026-09-11(Fri)",
+  "matched_flow_window": "2026-08-24(Mon) to 2026-09-11(Fri)",
+  "definitions": "Flows are shares; rendered table divides by 1000. Holding levels are account size, not investor identity. Missing means not obtained, not zero.",
+  "rows": [
+    {
+      "code": "2344",
+      "name": "華邦電",
+      "flow20_net_shares": -72156013,
+      "flow5_net_shares": -162811525,
+      "flow_weekly_aligned_net_shares": -23996934,
+      "flow20_sessions": 20,
+      "last_day_official_verified": true,
+      "holding_change": {
+        "source": "market-wide/q4-selection-20260917/raw-flow/2344-official-tdcc-history.json",
+        "from": "2026-08-21(Fri)",
+        "to": "2026-09-11(Fri)",
+        "gt_1000_lots_change_pp": -0.7091674447457166,
+        "le_5_lots_change_pp": -0.2389339260066201,
+        "registered_shares_change": 0
+      },
+      "holding_reconciliation_gaps": [],
+      "holding_adjustments": [
+        {
+          "date": "20260821",
+          "rows": [
+            {
+              "date": "20260821",
+              "stock_id": "2344",
+              "level": 16,
+              "label": "差異數調整（說明4）",
+              "holders": null,
+              "shares": -60000,
+              "percent": -0.0,
+              "is_adjustment": true
+            }
+          ]
+        },
+        {
+          "date": "20260911",
+          "rows": []
+        }
+      ]
+    },
+    {
+      "code": "2376",
+      "name": "技嘉",
+      "flow20_net_shares": -12064333,
+      "flow5_net_shares": -5263152,
+      "flow_weekly_aligned_net_shares": -6419128,
+      "flow20_sessions": 20,
+      "last_day_official_verified": true,
+      "holding_change": null
+    },
+    {
+      "code": "3017",
+      "name": "奇鋐",
+      "flow20_net_shares": 3235010,
+      "flow5_net_shares": 498861,
+      "flow_weekly_aligned_net_shares": 2969548,
+      "flow20_sessions": 20,
+      "last_day_official_verified": true,
+      "holding_change": {
+        "source": "market-wide/q4-selection-20260917/raw-flow/3017-official-tdcc-history.json",
+        "from": "2026-08-21(Fri)",
+        "to": "2026-09-11(Fri)",
+        "gt_1000_lots_change_pp": 0.048346053831259894,
+        "le_5_lots_change_pp": -0.41495461765779673,
+        "registered_shares_change": 0
+      },
+      "holding_reconciliation_gaps": [],
+      "holding_adjustments": [
+        {
+          "date": "20260821",
+          "rows": []
+        },
+        {
+          "date": "20260911",
+          "rows": [
+            {
+              "date": "20260911",
+              "stock_id": "3017",
+              "level": 16,
+              "label": "差異數調整（說明4）",
+              "holders": null,
+              "shares": -1000,
+              "percent": -0.0,
+              "is_adjustment": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "3231",
+      "name": "緯創",
+      "flow20_net_shares": -73444988,
+      "flow5_net_shares": -39271883,
+      "flow_weekly_aligned_net_shares": -43574751,
+      "flow20_sessions": 20,
+      "last_day_official_verified": true,
+      "holding_change": {
+        "source": "market-wide/q4-selection-20260917/raw-flow/3231-official-tdcc-history.json",
+        "from": "2026-08-21(Fri)",
+        "to": "2026-09-11(Fri)",
+        "gt_1000_lots_change_pp": -0.9053086470513136,
+        "le_5_lots_change_pp": 0.14240482998353166,
+        "registered_shares_change": 0
+      },
+      "holding_reconciliation_gaps": [],
+      "holding_adjustments": [
+        {
+          "date": "20260821",
+          "rows": []
+        },
+        {
+          "date": "20260911",
+          "rows": []
+        }
+      ]
+    },
+    {
+      "code": "3443",
+      "name": "創意",
+      "flow20_net_shares": 1856063,
+      "flow5_net_shares": 258599,
+      "flow_weekly_aligned_net_shares": 889775,
+      "flow20_sessions": 20,
+      "last_day_official_verified": true,
+      "holding_change": null
+    },
+    {
+      "code": "6274",
+      "name": "台燿",
+      "flow20_net_shares": -8566379,
+      "flow5_net_shares": -1471378,
+      "flow_weekly_aligned_net_shares": -7112799,
+      "flow20_sessions": 20,
+      "last_day_official_verified": false,
+      "holding_change": {
+        "source": "market-wide/q4-selection-20260917/raw-flow/6274-official-tdcc-history.json",
+        "from": "2026-08-21(Fri)",
+        "to": "2026-09-11(Fri)",
+        "gt_1000_lots_change_pp": -2.2236157479006167,
+        "le_5_lots_change_pp": 2.261350325130211,
+        "registered_shares_change": 33000
+      },
+      "holding_reconciliation_gaps": [],
+      "holding_adjustments": [
+        {
+          "date": "20260821",
+          "rows": [
+            {
+              "date": "20260821",
+              "stock_id": "6274",
+              "level": 16,
+              "label": "差異數調整（說明4）",
+              "holders": null,
+              "shares": -1000,
+              "percent": -0.0,
+              "is_adjustment": true
+            }
+          ]
+        },
+        {
+          "date": "20260911",
+          "rows": []
+        }
+      ]
+    },
+    {
+      "code": "6442",
+      "name": "光聖",
+      "flow20_net_shares": 1240557,
+      "flow5_net_shares": -64822,
+      "flow_weekly_aligned_net_shares": 782620,
+      "flow20_sessions": 20,
+      "last_day_official_verified": true,
+      "holding_change": {
+        "source": "evidence-closure/raw/6442-official-tdcc-history.json",
+        "from": "2026-08-21(Fri)",
+        "to": "2026-09-11(Fri)",
+        "gt_1000_lots_change_pp": 1.3137584463539085,
+        "le_5_lots_change_pp": -1.5743321188587984,
+        "registered_shares_change": 0
+      },
+      "holding_reconciliation_gaps": [],
+      "holding_adjustments": [
+        {
+          "date": "20260821",
+          "rows": []
+        },
+        {
+          "date": "20260911",
+          "rows": []
+        }
+      ]
+    },
+    {
+      "code": "8210",
+      "name": "勤誠",
+      "flow20_net_shares": -2081538,
+      "flow5_net_shares": -476704,
+      "flow_weekly_aligned_net_shares": -1365501,
+      "flow20_sessions": 20,
+      "last_day_official_verified": true,
+      "holding_change": null
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "checked_at": "2026-09-20T16:20:31.225694+00:00",
+  "baseline": "R88",
+  "sha256": {
+    "課堂主稿.json": "7e3e699249590633c865fd4237db11e3e5f08508c5ededb5f12768d535998f59",
+    "奎叔完整備課-2026-09-15.html": "751173779e3ad3425268e58f394e505bd190a7ccc2bbb36ef7476b4820bc6e7c",
+    "分享教材/classroom.html": "df0ab5d9206fbf72714e1edd407633a5e7627cead668bae514f7eecd6664739a"
+  },
+  "unchanged": true,
+  "scope": "local files only; no deployment or artifact mutation"
+}

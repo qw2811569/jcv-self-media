@@ -1,0 +1,22 @@
+{
+  "sources": [
+    {
+      "file": "1560-20260811.pdf",
+      "bytes": 7615688,
+      "sha256": "4c7efae2a9cd1ee85d4e2cde82c2af00f23c8250f03d61848f2e401e2f78027f",
+      "pages": 36,
+      "extractor": "PyMuPDF",
+      "source_url": "https://mopsov.twse.com.tw/nas/STR/156020260811M001.pdf"
+    },
+    {
+      "file": "3211-20260729.pdf",
+      "bytes": 1253809,
+      "sha256": "12b67af2219d875f99d3af71348cc8a1c76c81199d1903ae2cd2804dfa0cc802",
+      "pages": 12,
+      "extractor": "PyMuPDF",
+      "source_url": "https://mopsov.twse.com.tw/nas/STR/321120260729M001.pdf"
+    }
+  ],
+  "failed_url": "https://mopsov.twse.com.tw/nas/STR/349120260806M001.pdf",
+  "failed_status": 404
+}

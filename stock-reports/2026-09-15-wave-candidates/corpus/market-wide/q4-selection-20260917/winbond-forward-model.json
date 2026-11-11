@@ -1,0 +1,348 @@
+{
+  "status": "research_scenarios_not_company_guidance_not_reviewed",
+  "created": "2026-09-17(Thu)",
+  "price_asof": "2026-09-15(Tue)",
+  "price": 159.5,
+  "forecast_period": "2027-01-01(Fri)/2027-12-31(Fri)",
+  "share_assumption": "4.72bn fully converted ECB; no further capital raises",
+  "deadline": "Q4 2026 rerating requires Q3 report, Q4 price/order confirmation and visible 2027 durability",
+  "historical_facts": {
+    "q2_revenue_bn": 59.843265,
+    "q2_gross_margin": 0.662,
+    "q2_operating_margin": 0.484,
+    "q2_eps": 5.4,
+    "h1_eps": 7.65,
+    "q2_bvps": 36.67,
+    "july_revenue_bn": 26.773179,
+    "august_revenue_bn": 27.308717
+  },
+  "assumptions_notes": [
+    "No probabilities assigned to scenarios",
+    "No H1 annualization; 2027 modeled from Q3 observed revenue and explicit operating assumptions",
+    "Historical PER is trailing; it does not empirically validate a forward multiple",
+    "Other business and Q3 product mix assumptions need future disclosure validation",
+    "High-capacity NOR H2 increase cannot be applied to all company revenue or all Q4"
+  ],
+  "scenarios": {
+    "bear": {
+      "assumptions": {
+        "september": 25,
+        "cms_q4_bits": 0.98,
+        "cms_q4_asp": 0.95,
+        "flash_q4_bits": 1.0,
+        "flash_q4_asp": 1.03,
+        "cms_2027_bits": 1.05,
+        "cms_2027_asp": 0.7,
+        "flash_2027_bits": 1.05,
+        "flash_2027_asp": 0.8,
+        "gross_margin": 0.45,
+        "opex_ratio": 0.18,
+        "pe": 6
+      },
+      "q3_revenue_bn": 79.081896,
+      "q3_cms_bn": 43.71815683720931,
+      "q3_flash_bn": 27.2207391627907,
+      "q4_cms_bn": 40.70160401544186,
+      "q4_flash_bn": 28.037361337674422,
+      "q4_revenue_bn": 76.88196535311629,
+      "fy2027_cms_revenue_bn": 119.66271580539906,
+      "fy2027_flash_revenue_bn": 94.20553409458607,
+      "fy2027_revenue_bn": 246.44024989998513,
+      "gross_profit_bn": 110.89811245499331,
+      "operating_expenses_bn": 44.35924498199732,
+      "operating_profit_bn": 66.53886747299599,
+      "effective_tax_rate": 0.2,
+      "nonoperating_profit_bn": 0,
+      "noncontrolling_profit_bn": 0,
+      "attributable_profit_bn": 53.23109397839679,
+      "diluted_shares_bn": 4.72,
+      "fy2027_eps": 11.277774147965422,
+      "price": 67.66664488779253,
+      "return_pct": -57.57577123022413,
+      "price_sensitivity": {
+        "4": {
+          "price": 45.11109659186169,
+          "return_pct": -71.71718082014942
+        },
+        "6": {
+          "price": 67.66664488779253,
+          "return_pct": -57.57577123022413
+        },
+        "8": {
+          "price": 90.22219318372338,
+          "return_pct": -43.434361640298825
+        },
+        "10": {
+          "price": 112.77774147965422,
+          "return_pct": -29.292952050373522
+        }
+      }
+    },
+    "base": {
+      "assumptions": {
+        "september": 28,
+        "cms_q4_bits": 1.04,
+        "cms_q4_asp": 1.1,
+        "flash_q4_bits": 1.04,
+        "flash_q4_asp": 1.12,
+        "cms_2027_bits": 1.12,
+        "cms_2027_asp": 1.0,
+        "flash_2027_bits": 1.1,
+        "flash_2027_asp": 1.0,
+        "gross_margin": 0.6,
+        "opex_ratio": 0.16,
+        "pe": 8
+      },
+      "q3_revenue_bn": 82.081896,
+      "q3_cms_bn": 45.56699404651163,
+      "q3_flash_bn": 28.371901953488372,
+      "q4_cms_bn": 52.12864118920931,
+      "q4_flash_bn": 33.04759139542326,
+      "q4_revenue_bn": 93.31923258463257,
+      "fy2027_cms_revenue_bn": 233.53631252765774,
+      "fy2027_flash_revenue_bn": 145.40940213986235,
+      "fy2027_revenue_bn": 411.51771466752007,
+      "gross_profit_bn": 246.91062880051203,
+      "operating_expenses_bn": 65.84283434680322,
+      "operating_profit_bn": 181.0677944537088,
+      "effective_tax_rate": 0.2,
+      "nonoperating_profit_bn": 0,
+      "noncontrolling_profit_bn": 0,
+      "attributable_profit_bn": 144.85423556296706,
+      "diluted_shares_bn": 4.72,
+      "fy2027_eps": 30.689456687069296,
+      "price": 245.51565349655436,
+      "return_pct": 53.928309402228436,
+      "price_sensitivity": {
+        "4": {
+          "price": 122.75782674827718,
+          "return_pct": -23.035845298885782
+        },
+        "6": {
+          "price": 184.13674012241577,
+          "return_pct": 15.446232051671327
+        },
+        "8": {
+          "price": 245.51565349655436,
+          "return_pct": 53.928309402228436
+        },
+        "10": {
+          "price": 306.894566870693,
+          "return_pct": 92.41038675278557
+        }
+      }
+    },
+    "bull": {
+      "assumptions": {
+        "september": 30,
+        "cms_q4_bits": 1.07,
+        "cms_q4_asp": 1.2,
+        "flash_q4_bits": 1.07,
+        "flash_q4_asp": 1.22,
+        "cms_2027_bits": 1.2,
+        "cms_2027_asp": 1.1,
+        "flash_2027_bits": 1.15,
+        "flash_2027_asp": 1.1,
+        "gross_margin": 0.66,
+        "opex_ratio": 0.16,
+        "pe": 10
+      },
+      "q3_revenue_bn": 84.081896,
+      "q3_cms_bn": 46.79955218604651,
+      "q3_flash_bn": 29.139343813953488,
+      "q4_cms_bn": 60.09062500688372,
+      "q4_flash_bn": 38.03849941473488,
+      "q4_revenue_bn": 106.2721244216186,
+      "fy2027_cms_revenue_bn": 317.27850003634603,
+      "fy2027_flash_revenue_bn": 192.4748070385585,
+      "fy2027_revenue_bn": 542.3253070749046,
+      "gross_profit_bn": 357.93470266943706,
+      "operating_expenses_bn": 86.77204913198473,
+      "operating_profit_bn": 271.16265353745234,
+      "effective_tax_rate": 0.2,
+      "nonoperating_profit_bn": 0,
+      "noncontrolling_profit_bn": 0,
+      "attributable_profit_bn": 216.93012282996187,
+      "diluted_shares_bn": 4.72,
+      "fy2027_eps": 45.95977178600887,
+      "price": 459.5977178600887,
+      "return_pct": 188.14903941071393,
+      "price_sensitivity": {
+        "4": {
+          "price": 183.8390871440355,
+          "return_pct": 15.259615764285584
+        },
+        "6": {
+          "price": 275.75863071605323,
+          "return_pct": 72.88942364642837
+        },
+        "8": {
+          "price": 367.678174288071,
+          "return_pct": 130.51923152857117
+        },
+        "10": {
+          "price": 459.5977178600887,
+          "return_pct": 188.14903941071393
+        }
+      }
+    }
+  },
+  "historical_valuation": {
+    "2021": {
+      "PER": {
+        "positive_observations": 244,
+        "quantiles_nearest_rank": {
+          "0": 10.84,
+          "0.1": 12.76,
+          "0.25": 18.62,
+          "0.5": 44.07,
+          "0.75": 88.18,
+          "0.9": 139.21,
+          "1": 165.79
+        }
+      },
+      "PBR": {
+        "positive_observations": 244,
+        "quantiles_nearest_rank": {
+          "0": 1.25,
+          "0.1": 1.39,
+          "0.25": 1.57,
+          "0.5": 1.73,
+          "0.75": 1.93,
+          "0.9": 2.04,
+          "1": 2.34
+        }
+      }
+    },
+    "2022": {
+      "PER": {
+        "positive_observations": 246,
+        "quantiles_nearest_rank": {
+          "0": 4.02,
+          "0.1": 4.39,
+          "0.25": 4.81,
+          "0.5": 5.42,
+          "0.75": 8.34,
+          "0.9": 10.25,
+          "1": 13.59
+        }
+      },
+      "PBR": {
+        "positive_observations": 246,
+        "quantiles_nearest_rank": {
+          "0": 0.85,
+          "0.1": 0.9,
+          "0.25": 0.94,
+          "0.5": 1.09,
+          "0.75": 1.4,
+          "0.9": 1.61,
+          "1": 1.74
+        }
+      }
+    },
+    "2023": {
+      "PER": {
+        "positive_observations": 197,
+        "quantiles_nearest_rank": {
+          "0": 4.74,
+          "0.1": 5.44,
+          "0.25": 7.72,
+          "0.5": 14.68,
+          "0.75": 40.0,
+          "0.9": 41.88,
+          "1": 45.16
+        }
+      },
+      "PBR": {
+        "positive_observations": 239,
+        "quantiles_nearest_rank": {
+          "0": 0.86,
+          "0.1": 0.98,
+          "0.25": 1.07,
+          "0.5": 1.17,
+          "0.75": 1.23,
+          "0.9": 1.28,
+          "1": 1.41
+        }
+      }
+    },
+    "2024": {
+      "PER": {
+        "positive_observations": 103,
+        "quantiles_nearest_rank": {
+          "0": 76.05,
+          "0.1": 81.32,
+          "0.25": 92.63,
+          "0.5": 111.67,
+          "0.75": 118.89,
+          "0.9": 130.83,
+          "1": 134.44
+        }
+      },
+      "PBR": {
+        "positive_observations": 242,
+        "quantiles_nearest_rank": {
+          "0": 0.67,
+          "0.1": 0.77,
+          "0.25": 0.93,
+          "0.5": 1.13,
+          "0.75": 1.21,
+          "0.9": 1.25,
+          "1": 1.38
+        }
+      }
+    },
+    "2025": {
+      "PER": {
+        "positive_observations": 76,
+        "quantiles_nearest_rank": {
+          "0": 70.26,
+          "0.1": 74.21,
+          "0.25": 76.32,
+          "0.5": 121.15,
+          "0.75": 144.62,
+          "0.9": 156.54,
+          "1": 162.31
+        }
+      },
+      "PBR": {
+        "positive_observations": 243,
+        "quantiles_nearest_rank": {
+          "0": 0.62,
+          "0.1": 0.74,
+          "0.25": 0.86,
+          "0.5": 0.94,
+          "0.75": 1.87,
+          "0.9": 2.91,
+          "1": 3.97
+        }
+      }
+    },
+    "2026": {
+      "PER": {
+        "positive_observations": 141,
+        "quantiles_nearest_rank": {
+          "0": 17.59,
+          "0.1": 19.63,
+          "0.25": 34.87,
+          "0.5": 50.74,
+          "0.75": 103.52,
+          "0.9": 123.86,
+          "1": 145.45
+        }
+      },
+      "PBR": {
+        "positive_observations": 170,
+        "quantiles_nearest_rank": {
+          "0": 3.57,
+          "0.1": 3.88,
+          "0.25": 4.53,
+          "0.5": 4.93,
+          "0.75": 5.96,
+          "0.9": 6.93,
+          "1": 8.56
+        }
+      }
+    }
+  }
+}

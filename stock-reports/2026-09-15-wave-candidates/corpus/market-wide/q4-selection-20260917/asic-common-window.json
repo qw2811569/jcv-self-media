@@ -1,0 +1,1254 @@
+{
+ "schema_version": 1,
+ "research_date": "2026-09-17(Thu)",
+ "price": 6035.0,
+ "price_date": "2026-09-15(Tue)",
+ "price_second_source": "FinMind TaiwanStockPrice 3443 2026-09-15 close = 6035.0（與 comparison-facts 一致）",
+ "ticker": "3443",
+ "name": "創意",
+ "window": "2026H2-2027H1（四個會計季：2026Q3、2026Q4、2027Q1、2027Q2）",
+ "window_rationale": "與緯創、台燿及華邦電新版同為2026H2–2027H1，可按同窗口比較；華邦電舊版2027全年模型另列",
+ "method": "由營收分部（NRE&IP / Turnkey）→ 分部毛利 → 營業費用（固定+邊際）→ 業外 → 稅 → 股數 正算。禁 H1x2、禁 目標價÷PE 倒推、禁為湊 40% 調參。",
+ "actuals": {
+  "2025Q1": {
+   "revenue": 7023.644,
+   "nre": null,
+   "turnkey": null,
+   "gross_profit": 1972.615,
+   "opex": 877.978,
+   "operating_income": 1094.637,
+   "nonop": null,
+   "tax": null,
+   "net_income": 961.368,
+   "eps_basic": 7.17
+  },
+  "2025Q2": {
+   "revenue": 6104.577,
+   "nre": 2080.0,
+   "turnkey": 4024.0,
+   "gross_profit": 2033.918,
+   "opex": 1090.256,
+   "operating_income": 943.662,
+   "nonop": -15.0,
+   "tax": 146.0,
+   "net_income": 781.665,
+   "eps_basic": 5.84
+  },
+  "2025Q3": {
+   "revenue": 8613.108,
+   "nre": null,
+   "turnkey": null,
+   "gross_profit": 2086.067,
+   "opex": 1031.267,
+   "operating_income": 1054.8,
+   "nonop": null,
+   "tax": null,
+   "net_income": 866.875,
+   "eps_basic": 6.47
+  },
+  "2025Q4": {
+   "revenue": 12399.649,
+   "nre": null,
+   "turnkey": null,
+   "gross_profit": 2361.222,
+   "opex": 1104.705,
+   "operating_income": 1256.517,
+   "nonop": null,
+   "tax": null,
+   "net_income": 1159.658,
+   "eps_basic": 8.65
+  },
+  "2026Q1": {
+   "revenue": 11447.812,
+   "nre": 1643.0,
+   "turnkey": 9805.0,
+   "gross_profit": 3113.307,
+   "opex": 1289.129,
+   "operating_income": 1824.178,
+   "nonop": 101.0,
+   "tax": 279.0,
+   "net_income": 1646.24,
+   "eps_basic": 12.28
+  },
+  "2026Q2": {
+   "revenue": 13896.557,
+   "nre": 2310.0,
+   "turnkey": 11586.0,
+   "gross_profit": 2994.017,
+   "opex": 1317.671,
+   "operating_income": 1676.346,
+   "nonop": 79.0,
+   "tax": 200.0,
+   "net_income": 1555.257,
+   "eps_basic": 11.61
+  }
+ },
+ "monthly_2026": {
+  "1": 4235.842,
+  "2": 3351.5,
+  "3": 3860.47,
+  "4": 4294.033,
+  "5": 4674.012,
+  "6": 4928.512,
+  "7": 5769.17,
+  "8": 5840.094
+ },
+ "monthly_2025": {
+  "1": 2038.665,
+  "2": 2092.746,
+  "3": 2892.233,
+  "4": 1671.8,
+  "5": 2013.507,
+  "6": 2419.27,
+  "7": 2232.812,
+  "8": 2767.549,
+  "9": 3612.747,
+  "10": 3715.719,
+  "11": 3936.093,
+  "12": 4747.837
+ },
+ "monthly_2024_h2": {
+  "7": 2903.133,
+  "8": 1944.75,
+  "9": 1763.514,
+  "10": 1482.729,
+  "11": 1837.436,
+  "12": 2702.478
+ },
+ "observed_incremental_gross_margin": {
+  "2025Q2->2025Q3": {
+   "d_revenue": 2508.531,
+   "d_gross_profit": 52.149000000000115,
+   "incremental_gm": 0.020788660773974933
+  },
+  "2025Q3->2025Q4": {
+   "d_revenue": 3786.5409999999993,
+   "d_gross_profit": 275.1550000000002,
+   "incremental_gm": 0.07266658409350388
+  },
+  "2025Q4->2026Q1": {
+   "d_revenue": -951.8369999999995,
+   "d_gross_profit": 752.0849999999996,
+   "incremental_gm": -0.7901405387687177
+  },
+  "2026Q1->2026Q2": {
+   "d_revenue": 2448.745000000001,
+   "d_gross_profit": -119.28999999999996,
+   "incremental_gm": -0.048714749800407936
+  }
+ },
+ "implied_segment_margins": {
+  "nre_gm_0.5": {
+   "q1_26_tk_gm": 0.23373860275369707,
+   "q2_26_tk_gm": 0.15872751596754703,
+   "tk_gm_delta_pp": -7.501108678615004,
+   "tk_incremental_gm_under_attribution_A": -0.25423357664233576,
+   "attribution_warning": "此欄假設既有 turnkey 訂單毛利率維持 Q1 水準（歸因 A）。歸因 B（整本重新定價）同樣能重現已公布數字且得到正數。兩者不可識別，本欄不得單獨引用為『新增訂單毛利為負』。見 attribution_identifiability。"
+  },
+  "nre_gm_0.58": {
+   "q1_26_tk_gm": 0.22033319734829165,
+   "q2_26_tk_gm": 0.14277723114103227,
+   "tk_gm_delta_pp": -7.755596620725938,
+   "tk_incremental_gm_under_attribution_A": -0.28419427288040416,
+   "attribution_warning": "此欄假設既有 turnkey 訂單毛利率維持 Q1 水準（歸因 A）。歸因 B（整本重新定價）同樣能重現已公布數字且得到正數。兩者不可識別，本欄不得單獨引用為『新增訂單毛利為負』。見 attribution_identifiability。"
+  },
+  "nre_gm_0.65": {
+   "q1_26_tk_gm": 0.20860346761856194,
+   "q2_26_tk_gm": 0.12882073191783186,
+   "tk_gm_delta_pp": -7.978273570073008,
+   "tk_incremental_gm_under_attribution_A": -0.3104098820887142,
+   "attribution_warning": "此欄假設既有 turnkey 訂單毛利率維持 Q1 水準（歸因 A）。歸因 B（整本重新定價）同樣能重現已公布數字且得到正數。兩者不可識別，本欄不得單獨引用為『新增訂單毛利為負』。見 attribution_identifiability。"
+  }
+ },
+ "seasonality": {
+  "q4_over_q3_2024": 0.9109486240200066,
+  "q4_over_q3_2025": 1.4396253942247097,
+  "jul_to_aug_2026": 0.012293622826160533,
+  "jun_to_jul_2026": 0.17057034658736758,
+  "note": "創意沒有穩定季節性：2024 Q4/Q3=0.911、2025 Q4/Q3=1.440。Q4 只能用專案節奏推，不能用季節性推。"
+ },
+ "depreciation": {
+  "h1_26_total": 405.08299999999997,
+  "h1_25_total": 331.021,
+  "yoy": 0.2237380709985166,
+  "pct_of_1h26_revenue": 0.015983155863931748,
+  "in_cogs": 19.901,
+  "in_opex": 385.182,
+  "pct_of_1h26_opex": 0.14776047261009667,
+  "share_sitting_in_opex": 0.9508717966441447,
+  "treatment": "創意不擁有晶圓廠與封裝廠，折舊攤銷只佔營收 1.6%；95.1% 落在營業費用，已由 opex_fixed_qoq 的逐季成長承接。真正的資本佔用不是折舊，是資產負債表上的存貨 14,539.65 百萬與合約負債 13,214.722 百萬。"
+ },
+ "historical_net_margin": {
+  "2023": 0.1336839297282878,
+  "2024": 0.13779747644146303,
+  "2025": 0.11042441639084971,
+  "1H2026": 0.12631985432345938,
+  "coverage_note": "只有法說簡報 p7 揭露的 2023/2024/2025 與 1H26。不寫『史上最佳』——那個量詞我查不到底。",
+  "best_disclosed": 0.13779747644146303
+ },
+ "fy2026_base_revenue": 61763.63812,
+ "shares": {
+  "basic_k": 134011.0,
+  "bps": 100.47874028152617,
+  "pb_at_price": 60.062456825103965,
+  "capital_events": "2025H1 與 2026H1 分母同為 134,011 千股，期間無現金增資、無盈餘轉增資",
+  "dilution_source": "附註24：員工酬勞得以現金或股票給付，公司假設全部以股份給付並計入稀釋分母",
+  "dilution_scaling": "潛在股數隨獲利等比放大；未計股價上升會減少同額酬勞對應股數，故本模型的稀釋是偏保守（偏多算）"
+ },
+ "scenarios": {
+  "bear": {
+   "scenario": "bear",
+   "params": {
+    "sep26": 5400.0,
+    "q4_qoq": -0.05,
+    "q1_27_qoq": -0.15,
+    "q2_27_qoq": 0.05,
+    "nre_qoq": 0.01,
+    "tk_gm": 0.11,
+    "opex_var": 0.052,
+    "opex_fixed_qoq": 0.04,
+    "nonop_q": 50.0,
+    "tax": 0.18
+   },
+   "nre_gm": 0.58,
+   "quarters": [
+    "2026Q3E",
+    "2026Q4E",
+    "2027Q1E",
+    "2027Q2E"
+   ],
+   "revenue": [
+    17009.264,
+    16158.800799999999,
+    13734.980679999999,
+    14421.729714
+   ],
+   "q4_qoq": -0.05,
+   "nre": [
+    2333.1,
+    2356.431,
+    2379.9953100000002,
+    2403.7952631000003
+   ],
+   "turnkey": [
+    14676.163999999999,
+    13802.369799999999,
+    11354.985369999999,
+    12017.934450899998
+   ],
+   "gross_profit": [
+    2967.57604,
+    2884.9906579999997,
+    2629.4456705,
+    2716.174042197
+   ],
+   "gross_margin": [
+    0.1744682215526786,
+    0.17853989870337406,
+    0.19144152669459744,
+    0.18833899234432705
+   ],
+   "opex": [
+    1503.33376544,
+    1483.8637605376002,
+    1383.569359055104,
+    1446.0543233709082
+   ],
+   "opex_fixed": [
+    618.8520374400001,
+    643.6061189376002,
+    669.3503636951042,
+    696.1243782429084
+   ],
+   "operating_income": [
+    1464.24227456,
+    1401.1268974623995,
+    1245.8763114448957,
+    1270.1197188260917
+   ],
+   "operating_margin": [
+    0.08608498724930132,
+    0.08670983167651894,
+    0.09070826821468057,
+    0.0880698601356475
+   ],
+   "net_income": [
+    1241.6786651392001,
+    1189.9240559191676,
+    1062.6185753848144,
+    1082.4981694373953
+   ],
+   "window": {
+    "revenue": 61324.775194,
+    "gross_profit": 11198.186410696999,
+    "gross_margin": 0.18260460597322542,
+    "opex": 5816.821208403613,
+    "operating_income": 5381.3652022933875,
+    "operating_margin": 0.08775189448749743,
+    "net_income": 4576.719465880577,
+    "net_margin": 0.07463083967943127,
+    "turnkey_share": 0.8455221149505842
+   },
+   "dilution": {
+    "potential_shares_k": 179.40928664559502,
+    "pct_of_basic": 0.0013387653748244176,
+    "shares_diluted_k": 134190.4092866456
+   },
+   "eps_basic": 34.151819372145404,
+   "eps_diluted": 34.10615922710391,
+   "implied_pe_at_price": 176.94751143963555,
+   "pe_grid": {
+    "20": {
+     "price": 682.1231845420782,
+     "upside": -0.8869721318074435
+    },
+    "25": {
+     "price": 852.6539806775977,
+     "upside": -0.8587151647593044
+    },
+    "30": {
+     "price": 1023.1847768131173,
+     "upside": -0.8304581977111654
+    },
+    "35": {
+     "price": 1193.715572948637,
+     "upside": -0.8022012306630262
+    },
+    "40": {
+     "price": 1364.2463690841564,
+     "upside": -0.7739442636148871
+    },
+    "45": {
+     "price": 1534.777165219676,
+     "upside": -0.745687296566748
+    },
+    "50": {
+     "price": 1705.3079613551954,
+     "upside": -0.7174303295186089
+    },
+    "60": {
+     "price": 2046.3695536262346,
+     "upside": -0.6609163954223307
+    },
+    "80": {
+     "price": 2728.492738168313,
+     "upside": -0.5478885272297742
+    },
+    "100": {
+     "price": 3410.615922710391,
+     "upside": -0.4348606590372177
+    },
+    "120": {
+     "price": 4092.7391072524692,
+     "upside": -0.3218327908446613
+    },
+    "150": {
+     "price": 5115.923884065586,
+     "upside": -0.15229098855582668
+    }
+   },
+   "pe_for_plus40": 247.72651601548975,
+   "pe_for_flat": 176.94751143963555,
+   "multiple_arithmetic": {
+    "window_eps": 34.10615922710391,
+    "ttm_eps": 39.01,
+    "eps_growth_vs_ttm": -0.12570727436288365,
+    "forward_pe_implied_by_todays_price": 176.94751143963555,
+    "pe_needed_for_flat": 176.94751143963555,
+    "pe_needed_for_plus20": 212.33701372756263,
+    "pe_needed_for_plus40": 247.72651601548975,
+    "arithmetic_only": {
+     "label": "ARITHMETIC ONLY — trailing 倍數外推，非前瞻估值，不得引用為報酬或安全邊際",
+     "price_if_trailing_multiple_repeats": 5276.356599219997,
+     "pct_vs_price_if_trailing_multiple_repeats": -0.12570727436288365,
+     "pe_needed_for_plus40_as_pct_of_trailing": 1.601294347931111,
+     "price_if_valued_at_alchip_trailing_pe": 1583.75313781223,
+     "pct_if_valued_at_alchip_trailing_pe": -0.7375719738505004,
+     "alchip_note": "世芯 46.44 倍是**世芯自己的** trailing 倍數，來自和創意不同的營收與毛利軌跡（世芯營收 −27%、毛利率 +11.7pp；創意相反）。把它套到創意的前瞻 EPS 上只是算術，不構成『創意會收斂到世芯』的論據。上一版把 −55.2% 寫進下檔風險描述，本次降級為算術。"
+    },
+    "forward_pe_calibrated": false
+   },
+   "fy2026_eps_for_consensus_comparison": {
+    "net_income": 5633.099721058367,
+    "eps_basic": 42.03460701776994,
+    "h1_actual_eps": 23.89,
+    "note": "與 FactSet FY2026 共識同基礎；本窗口 EPS(2026H2-2027H1) 與 FY2026 不同期，不可互比"
+   }
+  },
+  "base": {
+   "scenario": "base",
+   "params": {
+    "sep26": 5900.0,
+    "q4_qoq": 0.08,
+    "q1_27_qoq": -0.05,
+    "q2_27_qoq": 0.12,
+    "nre_qoq": 0.04,
+    "tk_gm": 0.14,
+    "opex_var": 0.03,
+    "opex_fixed_qoq": 0.025,
+    "nonop_q": 90.0,
+    "tax": 0.15
+   },
+   "nre_gm": 0.58,
+   "quarters": [
+    "2026Q3E",
+    "2026Q4E",
+    "2027Q1E",
+    "2027Q2E"
+   ],
+   "revenue": [
+    17509.264,
+    18910.00512,
+    17964.504864000002,
+    20120.245447680005
+   ],
+   "q4_qoq": 0.08,
+   "nre": [
+    2402.4,
+    2498.496,
+    2598.43584,
+    2702.3732736
+   ],
+   "turnkey": [
+    15106.864,
+    16411.509120000002,
+    15366.069024000002,
+    17417.872174080003
+   ],
+   "gross_profit": [
+    3508.35296,
+    3746.738956800001,
+    3658.3424505600005,
+    4005.878603059201
+   ],
+   "gross_margin": [
+    0.20037124118980673,
+    0.19813526929388797,
+    0.20364282112173,
+    0.1990969053273207
+   ],
+   "opex": [
+    1448.57156725,
+    1513.67614203125,
+    1508.9705340620312,
+    1597.8936362759819
+   ],
+   "opex_fixed": [
+    923.2936472499999,
+    946.3759884312499,
+    970.035388142031,
+    994.2862728455817
+   ],
+   "operating_income": [
+    2059.78139275,
+    2233.0628147687507,
+    2149.3719164979693,
+    2407.984966783219
+   ],
+   "operating_margin": [
+    0.11763951887126725,
+    0.11808895876008893,
+    0.11964548607210469,
+    0.11967970137565472
+   ],
+   "net_income": [
+    1827.3141838375,
+    1974.603392553438,
+    1903.4661290232739,
+    2123.2872217657364
+   ],
+   "window": {
+    "revenue": 74504.01943168,
+    "gross_profit": 14919.312970419203,
+    "gross_margin": 0.20024843067829615,
+    "opex": 6069.111879619262,
+    "operating_income": 8850.20109079994,
+    "operating_margin": 0.11878823663890445,
+    "net_income": 7828.670927179948,
+    "net_margin": 0.10507716210343282,
+    "turnkey_share": 0.8630717484584179
+   },
+   "dilution": {
+    "potential_shares_k": 306.8871222934407,
+    "pct_of_basic": 0.0022900144189166613,
+    "shares_diluted_k": 134317.88712229344
+   },
+   "eps_basic": 58.41812184954927,
+   "eps_diluted": 58.2846491625655,
+   "implied_pe_at_price": 103.54355883943626,
+   "pe_grid": {
+    "20": {
+     "price": 1165.6929832513101,
+     "upside": -0.806844576097546
+    },
+    "25": {
+     "price": 1457.1162290641375,
+     "upside": -0.7585557201219325
+    },
+    "30": {
+     "price": 1748.539474876965,
+     "upside": -0.710266864146319
+    },
+    "35": {
+     "price": 2039.9627206897926,
+     "upside": -0.6619780081707054
+    },
+    "40": {
+     "price": 2331.3859665026202,
+     "upside": -0.6136891521950919
+    },
+    "45": {
+     "price": 2622.8092123154474,
+     "upside": -0.5654002962194784
+    },
+    "50": {
+     "price": 2914.232458128275,
+     "upside": -0.517111440243865
+    },
+    "60": {
+     "price": 3497.07894975393,
+     "upside": -0.4205337282926379
+    },
+    "80": {
+     "price": 4662.7719330052405,
+     "upside": -0.2273783043901838
+    },
+    "100": {
+     "price": 5828.46491625655,
+     "upside": -0.03422288048772992
+    },
+    "120": {
+     "price": 6994.15789950786,
+     "upside": 0.15893254341472418
+    },
+    "150": {
+     "price": 8742.697374384825,
+     "upside": 0.44866567926840517
+    }
+   },
+   "pe_for_plus40": 144.96098237521076,
+   "pe_for_flat": 103.54355883943626,
+   "multiple_arithmetic": {
+    "window_eps": 58.2846491625655,
+    "ttm_eps": 39.01,
+    "eps_growth_vs_ttm": 0.49409508235235844,
+    "forward_pe_implied_by_todays_price": 103.54355883943626,
+    "pe_needed_for_flat": 103.54355883943626,
+    "pe_needed_for_plus20": 124.25227060732351,
+    "pe_needed_for_plus40": 144.96098237521076,
+    "arithmetic_only": {
+     "label": "ARITHMETIC ONLY — trailing 倍數外推，非前瞻估值，不得引用為報酬或安全邊際",
+     "price_if_trailing_multiple_repeats": 9016.863821996483,
+     "pct_vs_price_if_trailing_multiple_repeats": 0.49409508235235844,
+     "pe_needed_for_plus40_as_pct_of_trailing": 0.9370220252621329,
+     "price_if_valued_at_alchip_trailing_pe": 2706.5051618049447,
+     "pct_if_valued_at_alchip_trailing_pe": -0.551531870454856,
+     "alchip_note": "世芯 46.44 倍是**世芯自己的** trailing 倍數，來自和創意不同的營收與毛利軌跡（世芯營收 −27%、毛利率 +11.7pp；創意相反）。把它套到創意的前瞻 EPS 上只是算術，不構成『創意會收斂到世芯』的論據。上一版把 −55.2% 寫進下檔風險描述，本次降級為算術。"
+    },
+    "forward_pe_calibrated": false
+   },
+   "fy2026_eps_for_consensus_comparison": {
+    "net_income": 7003.414576390938,
+    "eps_basic": 52.25999788368819,
+    "h1_actual_eps": 23.89,
+    "note": "與 FactSet FY2026 共識同基礎；本窗口 EPS(2026H2-2027H1) 與 FY2026 不同期，不可互比"
+   }
+  },
+  "bull": {
+   "scenario": "bull",
+   "params": {
+    "sep26": 6800.0,
+    "q4_qoq": null,
+    "q1_27_qoq": 0.05,
+    "q2_27_qoq": 0.15,
+    "nre_qoq": 0.06,
+    "tk_gm": 0.18,
+    "opex_var": 0.012,
+    "opex_fixed_qoq": 0.025,
+    "nonop_q": 130.0,
+    "tax": 0.13
+   },
+   "nre_gm": 0.58,
+   "quarters": [
+    "2026Q3E",
+    "2026Q4E",
+    "2027Q1E",
+    "2027Q2E"
+   ],
+   "revenue": [
+    18409.264,
+    21218.367000000006,
+    22279.285350000006,
+    25621.178152500004
+   ],
+   "q4_qoq": 0.15259181464288885,
+   "nre": [
+    2448.6,
+    2595.516,
+    2751.2469600000004,
+    2916.3217776000006
+   ],
+   "turnkey": [
+    15960.663999999999,
+    18622.851000000006,
+    19528.038390000005,
+    22704.856374900002
+   ],
+   "gross_profit": [
+    4293.10752,
+    4857.512460000001,
+    5110.770147000001,
+    5778.340778490001
+   ],
+   "gross_margin": [
+    0.23320364790249082,
+    0.22892960895624057,
+    0.2293956052320143,
+    0.22552986221385668
+   ],
+   "opex": [
+    1400.5962918999999,
+    1463.7976559974998,
+    1506.7581074974373,
+    1577.845988209873
+   ],
+   "opex_fixed": [
+    1179.6851238999998,
+    1209.1772519974998,
+    1239.4066832974372,
+    1270.391850379873
+   ],
+   "operating_income": [
+    2892.5112280999997,
+    3393.7148040025013,
+    3604.0120395025638,
+    4200.494790280128
+   ],
+   "operating_margin": [
+    0.15712258937130782,
+    0.15994231808708467,
+    0.1617651546216478,
+    0.16394619971331262
+   ],
+   "net_income": [
+    2629.5847684469995,
+    3065.631879482176,
+    3248.5904743672304,
+    3767.530467543711
+   ],
+   "window": {
+    "revenue": 87528.09450250003,
+    "gross_profit": 20039.730905490003,
+    "gross_margin": 0.22895198415312945,
+    "opex": 5948.998043604811,
+    "operating_income": 14090.732861885193,
+    "operating_margin": 0.16098525784178616,
+    "net_income": 12711.337589840117,
+    "net_margin": 0.1452258004940008,
+    "turnkey_share": 0.8776200396171763
+   },
+   "dilution": {
+    "potential_shares_k": 498.28966496764946,
+    "pct_of_basic": 0.0037182743578336812,
+    "shares_diluted_k": 134509.28966496765
+   },
+   "eps_basic": 94.85294184686418,
+   "eps_diluted": 94.50155912280258,
+   "implied_pe_at_price": 63.86138023561768,
+   "pe_grid": {
+    "20": {
+     "price": 1890.0311824560515,
+     "upside": -0.6868216764778705
+    },
+    "25": {
+     "price": 2362.5389780700643,
+     "upside": -0.6085270955973381
+    },
+    "30": {
+     "price": 2835.0467736840774,
+     "upside": -0.5302325147168057
+    },
+    "35": {
+     "price": 3307.55456929809,
+     "upside": -0.45193793383627345
+    },
+    "40": {
+     "price": 3780.062364912103,
+     "upside": -0.373643352955741
+    },
+    "45": {
+     "price": 4252.570160526116,
+     "upside": -0.2953487720752087
+    },
+    "50": {
+     "price": 4725.077956140129,
+     "upside": -0.21705419119467628
+    },
+    "60": {
+     "price": 5670.093547368155,
+     "upside": -0.06046502943361143
+    },
+    "80": {
+     "price": 7560.124729824206,
+     "upside": 0.25271329408851795
+    },
+    "100": {
+     "price": 9450.155912280257,
+     "upside": 0.5658916176106474
+    },
+    "120": {
+     "price": 11340.18709473631,
+     "upside": 0.8790699411327771
+    },
+    "150": {
+     "price": 14175.233868420386,
+     "upside": 1.348837426415971
+    }
+   },
+   "pe_for_plus40": 89.40593232986475,
+   "pe_for_flat": 63.86138023561768,
+   "multiple_arithmetic": {
+    "window_eps": 94.50155912280258,
+    "ttm_eps": 39.01,
+    "eps_growth_vs_ttm": 1.4224957478288278,
+    "forward_pe_implied_by_todays_price": 63.86138023561768,
+    "pe_needed_for_flat": 63.86138023561768,
+    "pe_needed_for_plus20": 76.63365628274121,
+    "pe_needed_for_plus40": 89.40593232986475,
+    "arithmetic_only": {
+     "label": "ARITHMETIC ONLY — trailing 倍數外推，非前瞻估值，不得引用為報酬或安全邊際",
+     "price_if_trailing_multiple_repeats": 14619.761838146977,
+     "pct_vs_price_if_trailing_multiple_repeats": 1.4224957478288278,
+     "pe_needed_for_plus40_as_pct_of_trailing": 0.5779163910833511,
+     "price_if_valued_at_alchip_trailing_pe": 4388.273091446404,
+     "pct_if_valued_at_alchip_trailing_pe": -0.27286278517872353,
+     "alchip_note": "世芯 46.44 倍是**世芯自己的** trailing 倍數，來自和創意不同的營收與毛利軌跡（世芯營收 −27%、毛利率 +11.7pp；創意相反）。把它套到創意的前瞻 EPS 上只是算術，不構成『創意會收斂到世芯』的論據。上一版把 −55.2% 寫進下檔風險描述，本次降級為算術。"
+    },
+    "forward_pe_calibrated": false
+   },
+   "fy2026_eps_for_consensus_comparison": {
+    "net_income": 8896.713647929175,
+    "eps_basic": 66.38793567639355,
+    "h1_actual_eps": 23.89,
+    "note": "與 FactSet FY2026 共識同基礎；本窗口 EPS(2026H2-2027H1) 與 FY2026 不同期，不可互比"
+   }
+  }
+ },
+ "nre_gm_sensitivity": {
+  "0.5": {
+   "eps_diluted": 53.13067354813539,
+   "implied_pe": 113.58786924717609
+  },
+  "0.58": {
+   "eps_diluted": 58.2846491625655,
+   "implied_pe": 103.54355883943626
+  },
+  "0.65": {
+   "eps_diluted": 62.792666182111574,
+   "implied_pe": 96.10994988646071
+  }
+ },
+ "joint_sensitivity": {
+  "tk_gm=0.110 | rev-10%": {
+   "window_revenue": 67053.61748851201,
+   "eps_diluted": 39.3001338548924,
+   "implied_pe_at_price": 153.5618179389156,
+   "price_at_100x": 3930.01338548924,
+   "upside_at_100x": -0.3487964564226611,
+   "price_at_150x": 5895.02007823386,
+   "upside_at_150x": -0.02319468463399177,
+   "pe_needed_for_plus40": 214.98654511448183,
+   "arithmetic_only_price_if_trailing_multiple_repeats": 6079.884845277509,
+   "arithmetic_only_pct_if_trailing_multiple_repeats": 0.007437422581194619,
+   "arithmetic_only_label": "ARITHMETIC ONLY — 每一格都預設 trailing 倍數重演；那個前提未經驗證，這張表不是報酬分布"
+  },
+  "tk_gm=0.110 | rev base": {
+   "window_revenue": 74504.01943168,
+   "eps_diluted": 46.09903539127398,
+   "implied_pe_at_price": 130.91380218212456,
+   "price_at_100x": 4609.903539127398,
+   "upside_at_100x": -0.23613860163589095,
+   "price_at_150x": 6914.855308691097,
+   "upside_at_150x": 0.1457920975461635,
+   "pe_needed_for_plus40": 183.27932305497436,
+   "arithmetic_only_price_if_trailing_multiple_repeats": 7131.701578732081,
+   "arithmetic_only_pct_if_trailing_multiple_repeats": 0.18172354245767708,
+   "arithmetic_only_label": "ARITHMETIC ONLY — 每一格都預設 trailing 倍數重演；那個前提未經驗證，這張表不是報酬分布"
+  },
+  "tk_gm=0.110 | rev+10%": {
+   "window_revenue": 81954.42137484803,
+   "eps_diluted": 52.894308221542886,
+   "implied_pe_at_price": 114.09545190992884,
+   "price_at_100x": 5289.430822154289,
+   "upside_at_100x": -0.1235408745394716,
+   "price_at_150x": 7934.146233231433,
+   "upside_at_150x": 0.31468868819079265,
+   "pe_needed_for_plus40": 159.7336326739004,
+   "arithmetic_only_price_if_trailing_multiple_repeats": 8182.956937118977,
+   "arithmetic_only_pct_if_trailing_multiple_repeats": 0.3559166424389357,
+   "arithmetic_only_label": "ARITHMETIC ONLY — 每一格都預設 trailing 倍數重演；那個前提未經驗證，這張表不是報酬分布"
+  },
+  "tk_gm=0.125 | rev-10%": {
+   "window_revenue": 67053.61748851201,
+   "eps_diluted": 44.78803277109692,
+   "implied_pe_at_price": 134.7458154914669,
+   "price_at_100x": 4478.803277109692,
+   "upside_at_100x": -0.2578619259138869,
+   "price_at_150x": 6718.204915664538,
+   "upside_at_150x": 0.11320711112916948,
+   "pe_needed_for_plus40": 188.6441416880537,
+   "arithmetic_only_price_if_trailing_multiple_repeats": 6928.884331544987,
+   "arithmetic_only_pct_if_trailing_multiple_repeats": 0.14811670779535824,
+   "arithmetic_only_label": "ARITHMETIC ONLY — 每一格都預設 trailing 倍數重演；那個前提未經驗證，這張表不是報酬分布"
+  },
+  "tk_gm=0.125 | rev base": {
+   "window_revenue": 74504.01943168,
+   "eps_diluted": 52.19330046956808,
+   "implied_pe_at_price": 115.6278669044656,
+   "price_at_100x": 5219.330046956808,
+   "upside_at_100x": -0.1351565787975464,
+   "price_at_150x": 7828.995070435212,
+   "upside_at_150x": 0.2972651318036805,
+   "pe_needed_for_plus40": 161.87901366625184,
+   "arithmetic_only_price_if_trailing_multiple_repeats": 8074.508288486115,
+   "arithmetic_only_pct_if_trailing_multiple_repeats": 0.33794669237549546,
+   "arithmetic_only_label": "ARITHMETIC ONLY — 每一格都預設 trailing 倍數重演；那個前提未經驗證，這張表不是報酬分布"
+  },
+  "tk_gm=0.125 | rev+10%": {
+   "window_revenue": 81954.42137484803,
+   "eps_diluted": 59.59426251492067,
+   "implied_pe_at_price": 101.26813799380454,
+   "price_at_100x": 5959.426251492067,
+   "upside_at_100x": -0.012522576389052631,
+   "price_at_150x": 8939.139377238102,
+   "upside_at_150x": 0.48121613541642105,
+   "pe_needed_for_plus40": 141.77539319132637,
+   "arithmetic_only_price_if_trailing_multiple_repeats": 9219.466144002723,
+   "arithmetic_only_pct_if_trailing_multiple_repeats": 0.5276663038944032,
+   "arithmetic_only_label": "ARITHMETIC ONLY — 每一格都預設 trailing 倍數重演；那個前提未經驗證，這張表不是報酬分布"
+  },
+  "tk_gm=0.140 | rev-10%": {
+   "window_revenue": 67053.61748851201,
+   "eps_diluted": 50.27356735319077,
+   "implied_pe_at_price": 120.04320197931945,
+   "price_at_100x": 5027.356735319077,
+   "upside_at_100x": -0.16696657244091506,
+   "price_at_150x": 7541.035102978615,
+   "upside_at_150x": 0.24955014133862718,
+   "pe_needed_for_plus40": 168.06048277104722,
+   "arithmetic_only_price_if_trailing_multiple_repeats": 7777.518046052455,
+   "arithmetic_only_pct_if_trailing_multiple_repeats": 0.28873538459858406,
+   "arithmetic_only_label": "ARITHMETIC ONLY — 每一格都預設 trailing 倍數重演；那個前提未經驗證，這張表不是報酬分布"
+  },
+  "tk_gm=0.140 | rev base": {
+   "window_revenue": 74504.01943168,
+   "eps_diluted": 58.2846491625655,
+   "implied_pe_at_price": 103.54355883943626,
+   "price_at_100x": 5828.46491625655,
+   "upside_at_100x": -0.03422288048772992,
+   "price_at_150x": 8742.697374384825,
+   "upside_at_150x": 0.44866567926840517,
+   "pe_needed_for_plus40": 144.96098237521076,
+   "arithmetic_only_price_if_trailing_multiple_repeats": 9016.863821996483,
+   "arithmetic_only_pct_if_trailing_multiple_repeats": 0.49409508235235844,
+   "arithmetic_only_label": "ARITHMETIC ONLY — 每一格都預設 trailing 倍數重演；那個前提未經驗證，這張表不是報酬分布"
+  },
+  "tk_gm=0.140 | rev+10%": {
+   "window_revenue": 81954.42137484803,
+   "eps_diluted": 66.29069105880664,
+   "implied_pe_at_price": 91.03842339863883,
+   "price_at_100x": 6629.069105880664,
+   "upside_at_100x": 0.09843730006307605,
+   "price_at_150x": 9943.603658820997,
+   "upside_at_150x": 0.6476559500946142,
+   "pe_needed_for_plus40": 127.45379275809435,
+   "arithmetic_only_price_if_trailing_multiple_repeats": 10255.429903611845,
+   "arithmetic_only_pct_if_trailing_multiple_repeats": 0.6993255846912749,
+   "arithmetic_only_label": "ARITHMETIC ONLY — 每一格都預設 trailing 倍數重演；那個前提未經驗證，這張表不是報酬分布"
+  },
+  "tk_gm=0.155 | rev-10%": {
+   "window_revenue": 67053.61748851201,
+   "eps_diluted": 55.75673912877271,
+   "implied_pe_at_price": 108.23803712878357,
+   "price_at_100x": 5575.673912877271,
+   "upside_at_100x": -0.07611037069142157,
+   "price_at_150x": 8363.510869315905,
+   "upside_at_150x": 0.3858344439628676,
+   "pe_needed_for_plus40": 151.533251980297,
+   "arithmetic_only_price_if_trailing_multiple_repeats": 8625.786225125437,
+   "arithmetic_only_pct_if_trailing_multiple_repeats": 0.4292934921500311,
+   "arithmetic_only_label": "ARITHMETIC ONLY — 每一格都預設 trailing 倍數重演；那個前提未經驗證，這張表不是報酬分布"
+  },
+  "tk_gm=0.155 | rev base": {
+   "window_revenue": 74504.01943168,
+   "eps_diluted": 64.3730835632016,
+   "implied_pe_at_price": 93.7503637537392,
+   "price_at_100x": 6437.308356320161,
+   "upside_at_100x": 0.06666252797351468,
+   "price_at_150x": 9655.96253448024,
+   "upside_at_150x": 0.5999937919602718,
+   "pe_needed_for_plus40": 131.25050925523487,
+   "arithmetic_only_price_if_trailing_multiple_repeats": 9958.768503048492,
+   "arithmetic_only_pct_if_trailing_multiple_repeats": 0.6501687660395181,
+   "arithmetic_only_label": "ARITHMETIC ONLY — 每一格都預設 trailing 倍數重演；那個前提未經驗證，這張表不是報酬分布"
+  },
+  "tk_gm=0.155 | rev+10%": {
+   "window_revenue": 81954.42137484803,
+   "eps_diluted": 72.98359663552715,
+   "implied_pe_at_price": 82.6898135774014,
+   "price_at_100x": 7298.359663552715,
+   "upside_at_100x": 0.2093388009200854,
+   "price_at_150x": 10947.539495329072,
+   "upside_at_150x": 0.814008201380128,
+   "pe_needed_for_plus40": 115.76573900836196,
+   "arithmetic_only_price_if_trailing_multiple_repeats": 11290.848646383141,
+   "arithmetic_only_pct_if_trailing_multiple_repeats": 0.8708945561529646,
+   "arithmetic_only_label": "ARITHMETIC ONLY — 每一格都預設 trailing 倍數重演；那個前提未經驗證，這張表不是報酬分布"
+  },
+  "tk_gm=0.180 | rev-10%": {
+   "window_revenue": 67053.61748851201,
+   "eps_diluted": 64.89011221847035,
+   "implied_pe_at_price": 93.00338362309374,
+   "price_at_100x": 6489.011221847035,
+   "upside_at_100x": 0.07522969707490224,
+   "price_at_150x": 9733.516832770552,
+   "upside_at_150x": 0.6128445456123532,
+   "pe_needed_for_plus40": 130.20473707233123,
+   "arithmetic_only_price_if_trailing_multiple_repeats": 10038.754863841797,
+   "arithmetic_only_pct_if_trailing_multiple_repeats": 0.6634225126498421,
+   "arithmetic_only_label": "ARITHMETIC ONLY — 每一格都預設 trailing 倍數重演；那個前提未經驗證，這張表不是報酬分布"
+  },
+  "tk_gm=0.180 | rev base": {
+   "window_revenue": 74504.01943168,
+   "eps_diluted": 74.51400370385359,
+   "implied_pe_at_price": 80.99148750596382,
+   "price_at_100x": 7451.400370385359,
+   "upside_at_100x": 0.23469765872168336,
+   "price_at_150x": 11177.100555578038,
+   "upside_at_150x": 0.8520464880825249,
+   "pe_needed_for_plus40": 113.38808250834936,
+   "arithmetic_only_price_if_trailing_multiple_repeats": 11527.608622218826,
+   "arithmetic_only_pct_if_trailing_multiple_repeats": 0.9101257037645114,
+   "arithmetic_only_label": "ARITHMETIC ONLY — 每一格都預設 trailing 倍數重演；那個前提未經驗證，這張表不是報酬分布"
+  },
+  "tk_gm=0.180 | rev+10%": {
+   "window_revenue": 81954.42137484803,
+   "eps_diluted": 84.13061799513474,
+   "implied_pe_at_price": 71.7336939133028,
+   "price_at_100x": 8413.061799513474,
+   "upside_at_100x": 0.3940450372019013,
+   "price_at_150x": 12619.592699270212,
+   "upside_at_150x": 1.091067555802852,
+   "pe_needed_for_plus40": 100.42717147862392,
+   "arithmetic_only_price_if_trailing_multiple_repeats": 13015.336570126587,
+   "arithmetic_only_pct_if_trailing_multiple_repeats": 1.1566423479911494,
+   "arithmetic_only_label": "ARITHMETIC ONLY — 每一格都預設 trailing 倍數重演；那個前提未經驗證，這張表不是報酬分布"
+  }
+ },
+ "external_estimates_consistency": {
+  "UBS_2026": {
+   "source": "CMoney 轉述 UBS，2026-09-15(Tue)，原報告未取得",
+   "fy26_revenue": 64972.0,
+   "fy26_eps": 58.01,
+   "implied_fy26_ni": 7773.978109999999,
+   "implied_fy26_net_margin": 0.11965120528843193,
+   "implied_2h26_revenue": 39627.631,
+   "implied_2h26_ni": 4572.481109999999,
+   "implied_2h26_net_margin": 0.11538618369591659,
+   "actual_1h26_net_margin": 0.12631985432345938,
+   "verdict": "內部一致：UBS 的 2026 數字等於『營收再上去、淨利率略降』，沒有偷偷假設毛利率回升",
+   "implied_2h26_monthly_run_rate": 6604.605166666667,
+   "actual_jul_aug_avg": 5804.632
+  },
+  "統一投顧_2027": {
+   "implied_net_income": 28745.3595,
+   "revenue_needed_at_best_disclosed_net_margin": 208605.8485418719,
+   "best_disclosed_net_margin": 0.13779747644146303,
+   "revenue_needed_at_20pct_net_margin": 143726.7975,
+   "x_of_2026_base_revenue": 3.377486412581032,
+   "is_falsification": false,
+   "note": "創意已揭露年度中最佳淨利率 13.78%(2024，法說 p7)。倒推所需營收＝條件推算：『若淨利率不超過過去最佳，這筆外部 EPS 需要多少營收』。用來衡量它離我的重建有多遠，不是宣告它與損益結構不相容——過去最佳不是未來上限（2026-09-17 更正）。不直接混入共同窗口分子；另建相應年度模型待核，不是價值否定。"
+  },
+  "里昂_2027": {
+   "implied_net_income": 13560.57309,
+   "revenue_needed_at_best_disclosed_net_margin": 98409.44435408866,
+   "best_disclosed_net_margin": 0.13779747644146303,
+   "revenue_needed_at_20pct_net_margin": 67802.86545,
+   "x_of_2026_base_revenue": 1.5933233104385764,
+   "is_falsification": false,
+   "note": "創意已揭露年度中最佳淨利率 13.78%(2024，法說 p7)。倒推所需營收＝條件推算：『若淨利率不超過過去最佳，這筆外部 EPS 需要多少營收』。用來衡量它離我的重建有多遠，不是宣告它與損益結構不相容——過去最佳不是未來上限（2026-09-17 更正）。不直接混入共同窗口分子；另建相應年度模型待核，不是價值否定。"
+  },
+  "統一投顧_2028": {
+   "implied_net_income": 52612.7186,
+   "revenue_needed_at_best_disclosed_net_margin": 381811.9167251231,
+   "best_disclosed_net_margin": 0.13779747644146303,
+   "revenue_needed_at_20pct_net_margin": 263063.593,
+   "x_of_2026_base_revenue": 6.181823615754374,
+   "is_falsification": false,
+   "note": "創意已揭露年度中最佳淨利率 13.78%(2024，法說 p7)。倒推所需營收＝條件推算：『若淨利率不超過過去最佳，這筆外部 EPS 需要多少營收』。用來衡量它離我的重建有多遠，不是宣告它與損益結構不相容——過去最佳不是未來上限（2026-09-17 更正）。不直接混入共同窗口分子；另建相應年度模型待核，不是價值否定。"
+  }
+ },
+ "peer_context": {
+  "note": "只描述市場現在付多少，不當作前瞻倍數的校準依據（期間不同）",
+  "guc_ttm_eps": 39.01,
+  "guc_price": 6035.0,
+  "alchip_ttm_eps": 72.25,
+  "alchip_price": 3355.0,
+  "alchip_2026q2_gross_margin": 0.34844269465286054,
+  "alchip_2026q2_revenue": 7639.767,
+  "alchip_2025q1_revenue": 10484.855,
+  "alchip_contrast": "世芯 2026Q2 營收比 2025Q1 少 27.1%，毛利率卻由 23.16% 升到 34.85%，EPS 反而上升；創意是反向（營收翻倍、毛利率下滑、邊際毛利率轉負）",
+  "guc_ttm_pe": 154.70392207126378,
+  "alchip_ttm_pe": 46.43598615916955,
+  "alchip_2025q1_gross_margin": 0.23164345143542758
+ },
+ "q4_binary_event": {
+  "Q4 額外高毛利 NRE 0 百萬": {
+   "delta_eps": 0.0,
+   "window_eps": 58.2846491625655,
+   "pct_of_window_eps": 0.0,
+   "q4_reported_gross_margin": 0.19813526929388797,
+   "q4_gross_margin_without": 0.19813526929388797,
+   "pe_needed_for_plus40": 144.96098237521076,
+   "arithmetic_only_price_if_trailing_multiple_repeats": 9016.863821996483,
+   "note": "EPS 影響 ≤9.5%，當季申報毛利率影響 +1.6~2.8pp。可以說的是：這一筆對『毛利率是否止穩』這個訊號的影響，大於它對盈利的影響。**不能**由此推論『創意的上檔由倍數決定』——那需要先知道市場會不會因此重估，而那件事沒有證據。上一版的該句已撤回。"
+  },
+  "Q4 額外高毛利 NRE 800 百萬": {
+   "delta_eps": 2.943041989090447,
+   "window_eps": 61.22769115165595,
+   "pct_of_window_eps": 0.05049429020121263,
+   "q4_reported_gross_margin": 0.21363459477376331,
+   "q4_gross_margin_without": 0.19813526929388797,
+   "pe_needed_for_plus40": 137.99311783736093,
+   "arithmetic_only_price_if_trailing_multiple_repeats": 9472.163960529188,
+   "note": "EPS 影響 ≤9.5%，當季申報毛利率影響 +1.6~2.8pp。可以說的是：這一筆對『毛利率是否止穩』這個訊號的影響，大於它對盈利的影響。**不能**由此推論『創意的上檔由倍數決定』——那需要先知道市場會不會因此重估，而那件事沒有證據。上一版的該句已撤回。"
+  },
+  "Q4 額外高毛利 NRE 1,500 百萬": {
+   "delta_eps": 5.518203729544589,
+   "window_eps": 63.80285289211009,
+   "pct_of_window_eps": 0.09467679412727369,
+   "q4_reported_gross_margin": 0.22619979415272193,
+   "q4_gross_margin_without": 0.19813526929388797,
+   "pe_needed_for_plus40": 132.42354560989875,
+   "arithmetic_only_price_if_trailing_multiple_repeats": 9870.551581745305,
+   "note": "EPS 影響 ≤9.5%，當季申報毛利率影響 +1.6~2.8pp。可以說的是：這一筆對『毛利率是否止穩』這個訊號的影響，大於它對盈利的影響。**不能**由此推論『創意的上檔由倍數決定』——那需要先知道市場會不會因此重估，而那件事沒有證據。上一版的該句已撤回。"
+  }
+ },
+ "sources": {
+  "guc_h1_2026": "https://www.guc-asic.com/upload/2026_07_30/8_202607301505036267hcvmS1.pdf (2026H1 合併財報，附註24 股數、附註25 折舊攤銷)",
+  "guc_q2_ir": "https://www.guc-asic.com/upload/2026_07_30/8_20260730150613pzdzkmEKs3.pdf (2026Q2 法說簡報 p6/p7 分季損益，全簡報無前瞻指引頁)",
+  "guc_q2_management": "https://www.guc-asic.com/upload/2026_07_30/8_20260730150614vk7g0sPpn4.pdf (NRE/Turnkey 拆分與毛利率下滑原因)",
+  "guc_monthly": "https://www.guc-asic.com/en/investor/financial (2026 月營收與財報行事曆)",
+  "finmind_monthly": "FinMind TaiwanStockMonthRevenue 3443，2024-01 起；與公司頁逐月一致（第二源）",
+  "finmind_price": "FinMind TaiwanStockPrice 3443 2026-09-15 close 6035.0（第二源，與 comparison-facts 一致）",
+  "finmind_fin_3443": "FinMind TaiwanStockFinancialStatements 3443；2025 四季合計 GP 8,453.8 / OpInc 4,349.6 / NI 3,769.6，與法說簡報 8,454 / 4,350 / 3,770 對得上",
+  "finmind_fin_3661": "FinMind TaiwanStockFinancialStatements 3661（世芯-KY 對照組）",
+  "ubs_via_cmoney": "https://cmnews.com.tw/article/cmoneyaicurator-f9720a2a-b0ab-11f1-b63a-898ece87035b (2026-09-15(Tue)，原報告未取得)",
+  "callmeeting_thirdparty": [
+   "https://vocus.cc/article/6a713f86fd897800012d9724 (2026-07-31(Fri) 法說整理)",
+   "https://cmnews.com.tw/article/cmoney-ca8d76f7-8cd9-11f1-8b1d-5ab9a071bf83 (2026-07-31(Fri) 20:17 法說整理)"
+  ],
+  "tier_note": "法說口頭內容全部為第三方轉述（tier 2）。原始逐字稿/webcast 未取得，本模型不把任何轉述句當公司指引使用，只當『存在一個 Q4 二元事件』的線索。媒體稱總經理具名證實 Google 次世代專案，原件未取得，本模型不給它任何營收。"
+ },
+ "multiple_frame": {
+  "ttm_eps": 39.01,
+  "ttm_pe": 154.70392207126378,
+  "alchip_ttm_pe": 46.43598615916955,
+  "forward_pe_calibrated": false,
+  "note": "154.70 倍與世芯的 46.44 倍都是 **trailing** 倍數（價格 ÷ 已實現四季 EPS）。兩者都不是前瞻倍數，因此都不得用來把本窗口的 EPS 換算成報酬、也不得用來宣告安全邊際。本模型輸出的是：(a) 盈利結論 eps_growth_vs_ttm，(b) 要達到 0%/+20%/+40% 各需要多少前瞻倍數。兩者之間的橋（合理前瞻倍數）沒有被驗明，見 external_forward_frame.forward_pe_calibrated=False。",
+  "withdrawn": [
+   "『創意的上檔不來自重估，來自 154.7 倍不縮水加盈利成長』——自相矛盾：基準情境 EPS 成長 49.4%，那正是盈利貢獻；倍數不變只是把盈利成長原封不動搬到價格上。正確說法是『報酬 = 盈利成長 × 倍數變化，而倍數那一項本模型算不出來』。",
+   "『安全邊際只有 6.3%』——那是 (今日 trailing 倍數 → +40% 所需倍數) 的距離，以一個未驗證的起點度量出來的距離，不是安全邊際。",
+   "『基準 +49.4%』作為報酬——已改為只宣告 EPS 成長 +49.4%，不宣告價格報酬。"
+  ]
+ },
+ "external_forward_frame": {
+  "rows": [
+   {
+    "source": "UBS，CMoney 轉述（../asic-valuation-inputs.json companies[0].external_estimates[0]）",
+    "url": "https://cmnews.com.tw/article/cmoneyaicurator-f9720a2a-b0ab-11f1-b63a-898ece87035b",
+    "published": "2026-09-15(Tue)",
+    "basis": "FY2026",
+    "eps_median": 58.01,
+    "eps_high": null,
+    "eps_low": null,
+    "consensus_target_price": 6700.0,
+    "caveat": "與價格基準同日，是本組最新的一筆。其 FY2026 EPS／營收已通過我的結構相容性檢查（見 §7.3），但轉述未載倍數，8,600/6,700 兩筆都不能當前瞻倍數校準。",
+    "rejection_reason": "倍數方法未公開，不採為倍數校準；其目標價 6,700 = +11.02%，本身不支持 +40%，但它是通過結構檢查的那一筆。",
+    "implied_multiple_from_their_target": 115.49732804688847,
+    "multiple_market_pays_today_on_their_eps": 104.03378727805551,
+    "their_target_vs_price_20260915_pct": 0.11019055509527753,
+    "my_model_fy2026_eps": {
+     "bear": 42.03460701776994,
+     "base": 52.25999788368819,
+     "bull": 66.38793567639355
+    },
+    "my_base_vs_their_eps_pct": -0.09912087771611455,
+    "target_vs_price_pct": 0.11019055509527753
+   },
+   {
+    "source": "統一投顧，SETN 轉述（../asic-valuation-inputs.json companies[0].external_estimates[1]）",
+    "url": null,
+    "published": "2026-09-08(Tue)",
+    "basis": "FY2027",
+    "eps_median": 214.5,
+    "eps_high": null,
+    "eps_low": null,
+    "eps_fy2026_same_source": 54.76,
+    "consensus_target_price": 8600.0,
+    "caveat": "未載其採用倍數。同來源的 FY2026 EPS 54.76 與我的基準 52.26 只差 4.8%。FY2027 的 214.5 我重建不出來：若淨利率停在已揭露最佳的 13.78%，需營收 208,606 百萬，為我 2026 基準營收的 3.38 倍。這是條件推算的距離，不是否證——13.78% 是過去最佳、不是未來上限（2026-09-17 更正，root-adoption-final.md 第 3 點）。",
+    "rejection_reason": "SEPARATE_WINDOW_PENDING，另建年度模型：(a) FY2027 全年與本檔窗口（2026H2-2027H1）分開估值，不直接混用分子；(b) 另以FY2027逐季收入、毛利、費用、稅與股數正算，核对原預估口徑及Q4採認理由；待核不等於投資價值被否定。『我不採用』不等於『不存在』，也不等於『它錯』——這是本表唯一跨 +40% 的具名目標價；本表更新的一筆是UBS。",
+    "implied_multiple_from_their_target": 40.09324009324009,
+    "multiple_market_pays_today_on_their_eps": 28.135198135198134,
+    "their_target_vs_price_20260915_pct": 0.4250207125103562,
+    "target_vs_price_pct": 0.4250207125103562
+   },
+   {
+    "source": "FactSet 分析師調查（17 位），鉅亨轉述",
+    "url": "https://news.cnyes.com/news/id/6537924",
+    "published": "2026-07-17(Fri) 10:14",
+    "basis": "FY2026",
+    "eps_median": 48.02,
+    "eps_high": 58.72,
+    "eps_low": 42.61,
+    "consensus_target_price": 5710.0,
+    "caveat": "調查日早於 2026-07-30(Thu) 的 Q2 財報，已過時一份財報；且『共識目標價』與『共識 EPS』未必來自同一組分析師的同一版模型，相除得到的倍數是我的算術，不是任何一家券商宣告的倍數。",
+    "implied_multiple_from_their_target": 118.90878800499792,
+    "multiple_market_pays_today_on_their_eps": 125.676801332778,
+    "their_target_vs_price_20260915_pct": -0.05385252692626341,
+    "my_model_fy2026_eps": {
+     "bear": 42.03460701776994,
+     "base": 52.25999788368819,
+     "bull": 66.38793567639355
+    },
+    "my_base_vs_their_eps_pct": 0.08829649903557257,
+    "target_vs_price_pct": -0.05385252692626341
+   },
+   {
+    "source": "里昂證券，經濟日報轉述",
+    "url": "https://money.udn.com/money/story/5607/9481690",
+    "published": "2026-05-04(Mon) 23:57",
+    "basis": "FY2027",
+    "eps_median": 101.19,
+    "eps_high": null,
+    "eps_low": null,
+    "consensus_target_price": 6000.0,
+    "caveat": "FY2027 EPS 101.19 來自另一篇 NOWnews 同日轉述；原報告未取得。媒體同時寫『48 倍』，但 101.19×48=4,857≠6,000，該轉述本身算術不自洽。",
+    "implied_multiple_from_their_target": 59.29439667951379,
+    "multiple_market_pays_today_on_their_eps": 59.640280660144285,
+    "their_target_vs_price_20260915_pct": -0.0057995028997513964,
+    "target_vs_price_pct": -0.0057995028997513964
+   },
+   {
+    "source": "台新投顧，CMoney 轉述",
+    "url": "https://readmo.cmoney.tw/article/c2ae1652-a431-4554-b932-4ae46a3b84c6",
+    "published": null,
+    "basis": "FY2026",
+    "eps_median": 48.54,
+    "eps_high": null,
+    "eps_low": null,
+    "consensus_target_price": 3920.0,
+    "caveat": "轉述文未載日期，亦未載其採用的倍數；3,920÷48.54=80.7 倍是我算的，不是台新宣告的。未載日期者本模型不採信其時效。",
+    "implied_multiple_from_their_target": 80.758137618459,
+    "multiple_market_pays_today_on_their_eps": 124.33044911413268,
+    "their_target_vs_price_20260915_pct": -0.3504556752278376,
+    "my_model_fy2026_eps": {
+     "bear": 42.03460701776994,
+     "base": 52.25999788368819,
+     "bull": 66.38793567639355
+    },
+    "my_base_vs_their_eps_pct": 0.07663778087532336,
+    "target_vs_price_pct": -0.3504556752278376
+   }
+  ],
+  "named_targets_above_price_20260915": [
+   "UBS，CMoney 轉述（../asic-valuation-inputs.json companies[0].external_estimates[0]）",
+   "統一投顧，SETN 轉述（../asic-valuation-inputs.json companies[0].external_estimates[1]）"
+  ],
+  "named_targets_at_or_above_plus40": [
+   {
+    "source": "統一投顧，SETN 轉述（../asic-valuation-inputs.json companies[0].external_estimates[1]）",
+    "published": "2026-09-08(Tue)",
+    "target": 8600.0,
+    "vs_price_pct": 0.4250207125103562,
+    "my_disposition": "SEPARATE_WINDOW_PENDING，另建年度模型：(a) FY2027 全年與本檔窗口（2026H2-2027H1）分開估值，不直接混用分子；(b) 另以FY2027逐季收入、毛利、費用、稅與股數正算，核对原預估口徑及Q4採認理由；待核不等於投資價值被否定。『我不採用』不等於『不存在』，也不等於『它錯』——這是本表唯一跨 +40% 的具名目標價；本表更新的一筆是UBS。"
+   }
+  ],
+  "absence_claim_forbidden": "禁止寫『沒有任何具名研究支持 +40%』：named_targets_at_or_above_plus40 非空。可以寫的是『有 N 筆，我因為 X 不採用』。",
+  "forward_pe_calibrated": false,
+  "calibration_status": "沒有任何一筆公開了前瞻倍數的推導方法；所有『隱含倍數』都是我用 目標價÷EPS 算的。因此本模型**不宣告**任何前瞻本益比，也不宣告目標價或報酬率。",
+  "divergence_note": "2026-09-17(Thu) 改寫。上一版寫『我沒有找到任何一份具名研究，其目標價支持從 6,035 再往上 40%』，**這句話是假的**：統一投顧 2026-09-08 的 8,600 元＝+42.50%，而且它一直在 ../asic-valuation-inputs.json 裡。改寫後可誠實講的分歧是：具名目標價在 6,035 上下都有，而**方向與日期高度相關**——兩筆在市價之上的（統一 8,600／UBS 6,700）都是 9 月的，四筆在市價之下的都是 7 月以前或未載日期。8,600與FY2027預估保留為單獨年度路徑，待核收入、利潤、股數及Q4採認理由，不混入本檔2026H2-2027H1分子，不是『不存在』，也不是『它錯』。表中 implied_pe 一欄是我用 目標價/該來源EPS 算的比值，不是任何一家公布的倍數方法，不得引用為券商倍數。"
+ },
+ "attribution_identifiability": {
+  "nre_gm_0.5": {
+   "nre_gm_assumed": 0.5,
+   "q1_implied_tk_gm": 0.23373860275369707,
+   "q2_implied_tk_gm": 0.15872751596754703,
+   "tk_gm_delta_pp": -7.501108678615004,
+   "incremental_tk_revenue": 1781.0,
+   "attribution_A_incremental_tk_gm": -0.25423357664233576,
+   "attribution_B_incremental_tk_gm": 0.15872751596754703,
+   "attribution_B_repricing_loss_on_existing_book": -735.4837059382012,
+   "reconstructed_q2_tk_gross_profit_A": 1839.0169999999998,
+   "reconstructed_q2_tk_gross_profit_B": 1839.0169999999998,
+   "both_reproduce_reported": true,
+   "identified": false,
+   "withdrawn_claim": "『創意多接的那一塊生意毛利是負的』——不可識別，撤回",
+   "withdrawn_claim_2": "『不是一次性，是結構』——三個放量季不足以宣告結構；2025Q4→2026Q1 是營收下滑而毛利上升，方向相反",
+   "what_would_identify": "公司揭露 NRE 與 Turnkey 各自的毛利率（或新舊專案別），或管理層明說新案毛利率區間。目前兩者都沒有。",
+   "management_report_wording": "2026Q2 管理報告：NRE 與 TK 的 GP% 都因產品組合下降（對整本書的水準陳述）"
+  },
+  "nre_gm_0.58": {
+   "nre_gm_assumed": 0.58,
+   "q1_implied_tk_gm": 0.22033319734829165,
+   "q2_implied_tk_gm": 0.14277723114103227,
+   "tk_gm_delta_pp": -7.755596620725938,
+   "incremental_tk_revenue": 1781.0,
+   "attribution_A_incremental_tk_gm": -0.28419427288040416,
+   "attribution_B_incremental_tk_gm": 0.14277723114103227,
+   "attribution_B_repricing_loss_on_existing_book": -760.4362486621782,
+   "reconstructed_q2_tk_gross_profit_A": 1654.2169999999999,
+   "reconstructed_q2_tk_gross_profit_B": 1654.2169999999999,
+   "both_reproduce_reported": true,
+   "identified": false,
+   "withdrawn_claim": "『創意多接的那一塊生意毛利是負的』——不可識別，撤回",
+   "withdrawn_claim_2": "『不是一次性，是結構』——三個放量季不足以宣告結構；2025Q4→2026Q1 是營收下滑而毛利上升，方向相反",
+   "what_would_identify": "公司揭露 NRE 與 Turnkey 各自的毛利率（或新舊專案別），或管理層明說新案毛利率區間。目前兩者都沒有。",
+   "management_report_wording": "2026Q2 管理報告：NRE 與 TK 的 GP% 都因產品組合下降（對整本書的水準陳述）"
+  },
+  "nre_gm_0.65": {
+   "nre_gm_assumed": 0.65,
+   "q1_implied_tk_gm": 0.20860346761856194,
+   "q2_implied_tk_gm": 0.12882073191783186,
+   "tk_gm_delta_pp": -7.978273570073008,
+   "incremental_tk_revenue": 1781.0,
+   "attribution_A_incremental_tk_gm": -0.3104098820887142,
+   "attribution_B_incremental_tk_gm": 0.12882073191783186,
+   "attribution_B_repricing_loss_on_existing_book": -782.2697235456584,
+   "reconstructed_q2_tk_gross_profit_A": 1492.5169999999998,
+   "reconstructed_q2_tk_gross_profit_B": 1492.517,
+   "both_reproduce_reported": true,
+   "identified": false,
+   "withdrawn_claim": "『創意多接的那一塊生意毛利是負的』——不可識別，撤回",
+   "withdrawn_claim_2": "『不是一次性，是結構』——三個放量季不足以宣告結構；2025Q4→2026Q1 是營收下滑而毛利上升，方向相反",
+   "what_would_identify": "公司揭露 NRE 與 Turnkey 各自的毛利率（或新舊專案別），或管理層明說新案毛利率區間。目前兩者都沒有。",
+   "management_report_wording": "2026Q2 管理報告：NRE 與 TK 的 GP% 都因產品組合下降（對整本書的水準陳述）"
+  }
+ },
+ "forbidden": [
+  "H1*2 年化",
+  "目標價 ÷ PE 反推 EPS",
+  "為湊 40% 調參",
+  "用 TTM 本益比分位校準前瞻倍數",
+  "把不同窗口的百分比直接排名"
+ ],
+ "open_gaps": [
+  "創意未公布可查證的 Q4 營收或毛利率展望；本模型的 Q4 完全是我的假設，不是公司指引",
+  "NRE / Turnkey 分部毛利率公司未揭露，58% 為宣告值；已附 0.50/0.58/0.65 敏感度",
+  "前瞻本益比沒有獨立錨。本檔只輸出倍數網格與『現價已隱含幾倍』，不宣告目標價",
+  "9 月營收 2026-10-05(Mon) 公布、Q3 營運報告 2026-10-29(Thu)，屆時 Q3 假設可被直接證偽",
+  "法說口頭指引只有第三方轉述，原始逐字稿未取得；『黑豹案年底前 tape-out』是本窗口唯一可查證的公司級二元事件，但來源是 tier 2",
+  "媒體轉述總經理具名證實 Google 次世代專案；原件未取得，本模型未給它任何營收，也不寫成已否定"
+ ],
+ "generated_at": "2026-09-17T09:51:28"
+}

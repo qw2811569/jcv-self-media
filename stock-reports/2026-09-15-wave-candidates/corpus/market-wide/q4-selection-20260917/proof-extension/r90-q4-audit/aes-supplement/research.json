@@ -1,0 +1,59 @@
+{
+  "schema_version": "r90-q4-audit-aes-supplement-1",
+  "ticker": "6781",
+  "company": "AES-KY",
+  "as_of": "2026-09-20(Sun)",
+  "scope": "只補查替代官方管道，確認截至查核日是否取得2026年10–12月具名法說、產品／產能里程碑或可接獲利的Q4事件；不重試已知停更公司IR，不修改group-a。",
+  "status": "EXPLICITLY_UNAVAILABLE_IN_CHECKED_OFFICIAL_PATHS",
+  "official_sources": [
+    {
+      "id": "twse-6781-company-profile",
+      "title": "TWSE 6781 AES-KY 個股資訊 PDF",
+      "url": "https://wwwc.twse.com.tw/pdf/ch/6781_ch.pdf",
+      "local_file": "raw/twse-6781-company-profile.pdf",
+      "sha256": "445b926bf7b7dc9569b0c1f3b9931aa7f11e7916a1da2d07f1d34fae8c63dd54",
+      "rendered_page": "raw/twse-6781-company-profile-p5.png",
+      "rendered_sha256": "d9d7eb411ff04e0df6ca1971be10ced8d61847d76b612321fb907cd41b528918",
+      "accessed_at": "2026-09-20(Sun)",
+      "coverage": {
+        "pages_read": 5,
+        "pages_total": 5,
+        "relevant_page": 5,
+        "evidence": "第5頁『重大訊息』列至2026-09-16(Wed) 18:25:19，包含資金貸與、衍生性商品申報更正、發言人及財務主管異動等公告；視覺複核同頁未列2026年10–12月法說、產品上市、產能開出或其他Q4里程碑。"
+      }
+    },
+    {
+      "id": "twse-webpro-index",
+      "title": "TWSE WebPro 法說／活動入口",
+      "url": "https://webpro.twse.com.tw/",
+      "local_file": "raw/twse-webpro-index.html",
+      "sha256": "5aa2855490945abe1a5571fd4808c248593434526911d309e23ab569d179f14c",
+      "accessed_at": "2026-09-20(Sun)",
+      "coverage": {
+        "search": "首頁原件全文檢索 6781、AES、法說、法人與2026；未取得6781／AES公司專屬活動或2026 Q4里程碑。",
+        "result": "未取得可保存的6781 2026法說或Q4產品／產能活動原件；首頁本身不是公司事件證據。"
+      }
+    }
+  ],
+  "paths_checked": [
+    {
+      "path": "TWSE個股資訊 PDF",
+      "result": "已取得並讀完5/5頁；第5頁官方重大訊息最新列到2026-09-16(Wed)，但未明列2026年10–12月事件。"
+    },
+    {
+      "path": "TWSE WebPro首頁",
+      "result": "已保存首頁原件並全文檢索；未取得6781/AES的2026法說或Q4活動原件。"
+    },
+    {
+      "path": "MOPS／公司公告替代入口",
+      "result": "TWSE個股資訊第5頁明示重大訊息詳情參考MOPS，並已用該官方彙整頁核對最新公告；本次新增可保存的官方替代原件只有TWSE個股PDF。未取得另一本可重現的6781 Q4里程碑原件。"
+    }
+  ],
+  "q4_assessment": {
+    "event": "not_found_in_checked_paths",
+    "dated": "not_found_in_checked_paths",
+    "profitLink": "not_found_in_checked_paths",
+    "not_found_statement": "在已保存且逐頁讀完的TWSE個股PDF、已保存的TWSE WebPro首頁，以及其指向MOPS的公告彙整範圍內，未取得明列2026年10–12月具名產品、產能、法說或客戶里程碑的官方原件；不把這個結果寫成公司不存在Q4事件。",
+    "excluded_observation": "2026-09-16(Wed)資金貸與公告是子公司因應營運需求的資金安排，公告沒有Q4產品／產能日期或獲利預測；不把它改寫成Q4催化。"
+  }
+}

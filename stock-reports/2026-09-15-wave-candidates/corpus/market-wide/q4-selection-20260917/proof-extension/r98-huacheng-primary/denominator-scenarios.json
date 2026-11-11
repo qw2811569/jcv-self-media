@@ -1,0 +1,32 @@
+{
+  "purpose": "股數對帳，非新EPS預測或目標價",
+  "historical_parent_profit_ntd": 2059763000,
+  "historical_basic_eps_published": 6.52,
+  "historical_diluted_eps_published": 6.51,
+  "original_issued_shares": 315880844,
+  "new_issued_shares": 347468929,
+  "arithmetic_profit_divided_by_old_issued": 6.5206961394594725,
+  "arithmetic_profit_divided_by_new_issued": 5.927905571090646,
+  "not_official_restatement": true,
+  "external_forecast_basis_known": false,
+  "external_FY2026_eps": [
+    16.39,
+    16.96
+  ],
+  "conditional_bridge_scenarios": [
+    {
+      "external_eps": 16.39,
+      "if_broker_used_old_share_basis_H2_old": 9.869303860540528,
+      "if_broker_used_old_share_basis_H2_converted_to_new": 8.972094403180435,
+      "if_broker_already_used_new_share_basis_H2_new": 10.462094428909355,
+      "assumptions": "同一歸母獲利範圍、普通股權利、無額外股數變動；發行股數僅算術示範，未取得券商加權股數。"
+    },
+    {
+      "external_eps": 16.96,
+      "if_broker_used_old_share_basis_H2_old": 10.439303860540528,
+      "if_broker_used_old_share_basis_H2_converted_to_new": 9.490276220467473,
+      "if_broker_already_used_new_share_basis_H2_new": 11.032094428909355,
+      "assumptions": "同一歸母獲利範圍、普通股權利、無額外股數變動；發行股數僅算術示範，未取得券商加權股數。"
+    }
+  ]
+}

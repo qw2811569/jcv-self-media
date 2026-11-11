@@ -1,0 +1,8 @@
+{
+  "source": "../research-coverage-status.json",
+  "previous_sha256": "ae4cee08e845d127eb6cda450eaf2a04bdeff0059241817acf4af30477389109",
+  "current_sha256": "619e6fefcab83f4663b6ab5608d54743b32e5f13c0082ad037f79cf39597f3e8",
+  "reason": "Status JSON was serialized while updating observer import metadata, then import metadata was restored. Retained classifications and values pass the existing pointer/value checker. Original byte layout was not recovered; this is a new local source pin, not a claim of byte-identical restoration.",
+  "publication_status": "NOT_PUBLISHED",
+  "review_required_before_deployment": true
+}

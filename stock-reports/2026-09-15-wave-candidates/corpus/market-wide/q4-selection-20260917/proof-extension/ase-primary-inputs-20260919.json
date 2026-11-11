@@ -1,0 +1,316 @@
+{
+  "status": "PRIMARY_INPUTS_VERIFIED_SCENARIO_PROTOTYPE_NOT_RANKING_READY",
+  "checked_date": "2026-09-19(Sat)",
+  "company": "3711 日月光投控",
+  "comparison_date": "2026-09-16(Wed)",
+  "forecast_window": "2026Q3–2027Q2",
+  "quarterly_source": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1122411/000095010326011351/dp250868_6k.htm",
+    "date": "2026-07-30(Thu)",
+    "retrieval": "web tool full page; direct curl 403, not archived raw HTML",
+    "scope": "unaudited 2026Q2; financial amounts NT$ million except EPS and shares"
+  },
+  "q2": {
+    "revenue": 191064,
+    "operating_income": 21134,
+    "nonoperating_income": 4566,
+    "net_interest": -1853,
+    "fx_gain": 738,
+    "financial_asset_liability_valuation_gain": 2899,
+    "equity_method_gain": 2298,
+    "other_nonoperating": 484,
+    "pretax": 25700,
+    "tax": 4172,
+    "noncontrolling": 460,
+    "attributable_income": 21068,
+    "eps_basic": 4.8,
+    "eps_diluted": 4.61,
+    "basic_weighted_shares": 4386711875,
+    "diluted_weighted_shares": 4505702583,
+    "atm_revenue": 126148,
+    "atm_operating_income": 19782,
+    "atm_gross_margin_pct": 27.3,
+    "ems_revenue": 65789,
+    "ems_operating_margin_pct": 2.4
+  },
+  "monthly_source": {
+    "url": "https://www.prnewswire.com/news-releases/ase-technology-holding-co-ltd-announces-monthly-net-revenues-302873068.html",
+    "date": "2026-09-09(Wed)",
+    "author": "ASE Technology Holding Co., Ltd.",
+    "scope": "company-issued unaudited release; NT$ million"
+  },
+  "monthly": {
+    "2026-07": {
+      "consolidated": 73784,
+      "atm": 47524
+    },
+    "2026-08": {
+      "consolidated": 82247,
+      "atm": 51287
+    }
+  },
+  "price_source": {
+    "path": "raw/twse-20260916.json",
+    "sha256": "dd50d0643280c00a256a7f105782ad8f2a420afc659f4c9ad5caa242bb3389ff",
+    "date": "20260916",
+    "record": {
+      "證券代號": "3711",
+      "證券名稱": "日月光投控",
+      "成交股數": "9,509,979",
+      "成交筆數": "11,747",
+      "成交金額": "5,743,004,885",
+      "開盤價": "599.00",
+      "最高價": "610.00",
+      "最低價": "597.00",
+      "收盤價": "605.00",
+      "漲跌(+/-)": "<p style= color:red>+</p>",
+      "漲跌價差": "13.00",
+      "最後揭示買價": "604.00",
+      "最後揭示買量": "80",
+      "最後揭示賣價": "605.00",
+      "最後揭示賣量": "25",
+      "本益比": "43.78"
+    }
+  },
+  "conflicting_third_party_price": {
+    "url": "https://istock88.com/stock/3711/quote",
+    "shown_date": "2026-09-16",
+    "shown_close": 612,
+    "rejected_reason": "matches local 2026-09-14 record; official 20260916 snapshot is 605; do not shift dates"
+  },
+  "remaining": [
+    "Build separate ATM/EMS quarterly forecasts, including 2027H1 assumptions",
+    "Normalize FX/valuation separately; equity-method income is not automatically nonrecurring",
+    "Choose and justify valuation multiple and window independently of desired 40%",
+    "Verify current issued shares and subsequent CB dilution; Q2 diluted numerator reconciliation is resolved",
+    "Complete second-model review before ranking or classroom insertion"
+  ],
+  "presentation_source": {
+    "url": "https://mopsov.twse.com.tw/nas/STR/371120260730M001.pdf",
+    "date": "2026-07-30(Thu)",
+    "retrieval": "urllib official PDF; pypdf full extraction; page14 image visually checked",
+    "sha256": "2cb26bc6f977c4fe48323ec1f1ea6aea2085ae2297f8566ba46ae88f1abfa524",
+    "pages": 17,
+    "raw_path": "3711/2026Q2-presentation.pdf"
+  },
+  "q3_guidance": {
+    "source_pages": [
+      14,
+      15
+    ],
+    "unit": "NTD unless indicated",
+    "usd_twd_assumption": 31.9,
+    "q2_usd_twd": 31.6,
+    "consolidated_revenue_qoq_pct": [
+      21,
+      22
+    ],
+    "consolidated_gross_margin_pct": [
+      20.5,
+      21.5
+    ],
+    "consolidated_operating_margin_pct": [
+      11.5,
+      12.5
+    ],
+    "atm_revenue_qoq_pct": [
+      11,
+      13
+    ],
+    "atm_gross_margin_pct": [
+      28,
+      29
+    ],
+    "ems_revenue_qoq_pct_approx": 40,
+    "ems_operating_margin_pct": [
+      3.2,
+      3.4
+    ],
+    "status": "company forecast, not actual results"
+  },
+  "q2_revenue_consolidation": {
+    "unit": "NTD million rounded",
+    "source_page": 5,
+    "atm_after_eliminations": 125069,
+    "ems_after_eliminations": 65411,
+    "other_after_eliminations": 584,
+    "total": 191064,
+    "atm_segment_before_eliminations": 126148,
+    "ems_segment_before_eliminations": 65789,
+    "warning": "Use post-elimination segments for consolidated revenue; segment margin denominators remain pre-elimination."
+  },
+  "annual_outlook": {
+    "source_page": 3,
+    "currency": "USD",
+    "atm_2026_yoy_pct": 35,
+    "general_business_2026_yoy_pct": 20,
+    "leap_2026_revenue_USD_billion_lower_bound": 3.5,
+    "status": "company forecast; does not specify quarterly 2027H1 revenue"
+  },
+  "resolved": [
+    "Q3 guidance verified directly from official MOPS presentation p14–15; GM lower bound is20.5, not12.5",
+    "Post-elimination segment revenue recovered from p5; three entries sum exactly to rounded consolidated revenue",
+    "Q2 diluted EPS reconciles to4.61 only after deducting subsidiary potential ordinary-share effect280880 NT$thousand; official reviewed financial note27 p51–52"
+  ],
+  "reviewed_financial_source": {
+    "url": "https://doc.twse.com.tw/server-java/t57sb01?step=9&kind=A&co_id=3711&filename=202602_3711_AI1.pdf",
+    "download_url": "https://doc.twse.com.tw/pdf/202602_3711_AI1_20260919_224332.pdf",
+    "sha256": "3549d3be7d389935ce1bf357021a2454ab85a3d430582e3f36ce07ce1ae704de",
+    "raw_path": "3711/2026Q2-financial.pdf",
+    "pages": 101,
+    "note": "Q2 reviewed consolidated financial statements; EPS note27 p51-52",
+    "board_approved_date": "2026-08-10(Mon)",
+    "approval_evidence_page": 11
+  },
+  "diluted_eps_reconciliation": {
+    "currency_unit": "NTD thousand",
+    "share_unit": "thousand shares",
+    "q2_attributable": 21067867,
+    "subsidiary_potential_shares_effect": -280880,
+    "diluted_numerator": 20786987,
+    "basic_weighted_shares": 4386712,
+    "employee_options": 108695,
+    "employee_compensation": 129,
+    "restricted_stock": 10167,
+    "diluted_weighted_shares": 4505703,
+    "recalculated_eps": 4.613483622866398,
+    "rounded_eps": 4.61,
+    "warning": "Do not use unadjusted attributable income as diluted EPS numerator; future numerator adjustment is not fixed by this historical reconciliation."
+  },
+  "q3_guidance_vs_known_months": {
+    "unit": "NTD million",
+    "calculation": "July30 company Q3 guidance applied to Q2 rounded revenue, minus July and August actuals disclosed September9. Arithmetic implications, not September forecasts.",
+    "rows": {
+      "consolidated": {
+        "guidance_q3_revenue_range": [
+          231187.44,
+          233098.08
+        ],
+        "july_august_actual": 156031,
+        "implied_september_range": [
+          75156.44,
+          77067.07999999999
+        ],
+        "implied_september_mom_pct": [
+          -8.621056087152112,
+          -6.298004790448298
+        ]
+      },
+      "atm": {
+        "guidance_q3_revenue_range": [
+          140024.28,
+          142547.24
+        ],
+        "july_august_actual": 98811,
+        "implied_september_range": [
+          41213.28,
+          43736.23999999999
+        ],
+        "implied_september_mom_pct": [
+          -19.641858560648895,
+          -14.722561272837186
+        ]
+      }
+    },
+    "interpretation": "July guidance implies September below August; do not substitute guidance midpoint mechanically without examining seasonality or subsequent management updates."
+  },
+  "subsequent_cb": {
+    "source": "reviewed_financial_source",
+    "source_page": 77,
+    "scope": "terms disclosed after June30 balance sheet; original announcement issue completion remains to check",
+    "face_value_usd": 1000000000,
+    "coupon_pct": 0,
+    "term_years": 5,
+    "conversion_price_ntd": 927.2,
+    "expected_issue_month": "2026-08",
+    "warning": "Not included in Q2 historical diluted denominator. Conversion price is not a target price. Need actual issuance/adjustment terms before future dilution model.",
+    "terms_original": {
+      "url": "https://links.sgx.com/FileOpen/ASE%20Technology%20Holding%20Co.%2C%20Ltd.%20-%20Offering%20Memorandum.ashx?App=Prospectus&FileID=70711",
+      "sha256": "b3f3ba04051cf6899f9716df4d31463c365fb8e724fdf1a3ede1061f815ec179",
+      "access": "public SGX filing; full document retained in local scratch only, not for redistribution",
+      "printed_pages": [
+        6,
+        28,
+        44,
+        45,
+        52
+      ]
+    },
+    "fixed_usd_twd": 32.388,
+    "conversion_start": "2026-11-11(Wed)",
+    "full_conversion_additional_shares_initial_terms": 34930974.97842968,
+    "calculation_scope": "Initial-term full-conversion sensitivity, not actual converted shares or an EPS denominator. Conversion-price adjustments, timing and diluted-numerator effects require separate handling.",
+    "historical_q2_diluted_denominator_addition_warning": "Do not add this number to Q2 weighted-average shares and call the result current issued shares."
+  },
+  "external_comparisons": [
+    {
+      "url": "https://gfemobile.cnyes.com/news/id/6598375",
+      "date": "2026-09-05(Sat)",
+      "origin": "FactSet via Anue; original dataset not obtained",
+      "eps_2026_median": 18.57,
+      "eps_2027_median": 28.81,
+      "revenue_2026_median_NTD_thousand": 836923590,
+      "revenue_2027_median_NTD_thousand": 1033964250,
+      "reported_target": 700,
+      "target_window": "not specified on page",
+      "role": "external cross-check only, not independent quarterly forecast",
+      "rejected_field": "Historical EPS row contains attributable net-income amounts; not EPS and must not be consumed."
+    }
+  ],
+  "equity_method_scope": {
+    "source": "reviewed_financial_source",
+    "source_pages": [
+      29,
+      30,
+      31
+    ],
+    "q2_income_NTD_thousand": 2297742,
+    "h1_income_NTD_thousand": 3026120,
+    "q2_oci_NTD_thousand": 15649447,
+    "holdings_examples": [
+      "焱元投資",
+      "宏璟建設",
+      "南茂",
+      "M-Universe",
+      "牧德",
+      "Chipletz",
+      "DECA"
+    ],
+    "disclosure_limit": "Q2 investment income is aggregate, not attributed by investee on these pages; OCI is excluded from EPS. Cannot classify all as recurring core operating income or all as one-off."
+  },
+  "review_status": {
+    "status": "SOURCE_FACTS_ACCEPTED_SCENARIO_ARITHMETIC_REPRODUCED_FORECAST_ASSUMPTIONS_PENDING",
+    "review_date": "2026-09-19(Sat)",
+    "model": "Claude Opus5 high",
+    "rejected_inferences": [
+      "ATM monthly disclosure absent: refuted by company-issued monthly release",
+      "Out-of-money CB automatically anti-dilutive: incorrect test for convertible debt",
+      "Associate OCI demonstrates all equity-method P&L is market revaluation: unsupported",
+      "Lack of official 2027 quarterly guidance prevents research forecasts: unjustified asymmetric criterion",
+      "Two prior years of September growth prove July guidance is stale: insufficient evidence"
+    ],
+    "classroom_changes": false,
+    "second_round_challenge": "3711/root-challenge-v2-20260919.md",
+    "reviewed_report": "3711/claude-research-reviewed-20260919.md",
+    "reviewed_report_sha256": "1829d08906ed856f3c406980755f6ef2f0ea75a12f16feef1a8ad194e242dc45",
+    "adjudication": "3711/root-adjudication-20260919.md",
+    "claude_response_complete": true
+  },
+  "renwu_capacity_primary_source": {
+    "url": "https://www.aseglobal.com/press-room/ase-breaks-ground-on-new-renwu-plant-to-build-hi-tech-testing-cluster",
+    "publication_date": "2026-04-10(Fri)",
+    "retrieved_date": "2026-09-19(Sat)",
+    "verification": "web tool opened company page, lines 118-133; direct urllib archival download timed out, no original HTML archived",
+    "issuer": "ASE",
+    "phase_1_planned_operation": "2027-04",
+    "phase_2_planned_operation": "2027-10",
+    "scope": "Joint semiconductor testing cluster with WinWay and HTT; announced schedule, not completed capacity or quarterly revenue.",
+    "forecast_boundary": "Full-operation project output cannot be allocated wholly to ASE or 2027H1; commissioning, ownership and ramp assumptions remain necessary."
+  },
+  "scenario_prototype": {
+    "script": "3711/ase-scenario-prototype.py",
+    "independent_calculation": "3711/root-scenario-recalculation.json",
+    "scope": "Three explicit sensitivity cases, not verified probability bounds or a selected base forecast. Fixed diluted share count excludes unresolved CB accounting.",
+    "q3_official_op_margin_deviation": "First two cases yield 10.92% and 11.44%, below company 11.5%-12.5% guidance. Must remain marked as deviations."
+  }
+}

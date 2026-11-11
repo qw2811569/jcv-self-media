@@ -1,0 +1,105 @@
+{
+  "as_of": "2026-09-17(Thu)",
+  "checks": [
+    {
+      "name": "2345 bear EPS bridge",
+      "ok": true
+    },
+    {
+      "name": "2345 bear price bridge",
+      "ok": true
+    },
+    {
+      "name": "2345 base EPS bridge",
+      "ok": true
+    },
+    {
+      "name": "2345 base price bridge",
+      "ok": true
+    },
+    {
+      "name": "2345 bull EPS bridge",
+      "ok": true
+    },
+    {
+      "name": "2345 bull price bridge",
+      "ok": true
+    },
+    {
+      "name": "2345 joint_stress EPS bridge",
+      "ok": true
+    },
+    {
+      "name": "2345 joint_stress price bridge",
+      "ok": true
+    },
+    {
+      "name": "6781 bear EPS bridge",
+      "ok": true
+    },
+    {
+      "name": "6781 bear price bridge",
+      "ok": true
+    },
+    {
+      "name": "6781 base EPS bridge",
+      "ok": true
+    },
+    {
+      "name": "6781 base price bridge",
+      "ok": true
+    },
+    {
+      "name": "6781 bull EPS bridge",
+      "ok": true
+    },
+    {
+      "name": "6781 bull price bridge",
+      "ok": true
+    },
+    {
+      "name": "6781 joint_stress EPS bridge",
+      "ok": true
+    },
+    {
+      "name": "6781 joint_stress price bridge",
+      "ok": true
+    },
+    {
+      "name": "1560 bear EPS bridge",
+      "ok": true
+    },
+    {
+      "name": "1560 bear price bridge",
+      "ok": true
+    },
+    {
+      "name": "1560 base EPS bridge",
+      "ok": true
+    },
+    {
+      "name": "1560 base price bridge",
+      "ok": true
+    },
+    {
+      "name": "1560 bull EPS bridge",
+      "ok": true
+    },
+    {
+      "name": "1560 bull price bridge",
+      "ok": true
+    },
+    {
+      "name": "1560 joint_stress EPS bridge",
+      "ok": true
+    },
+    {
+      "name": "1560 joint_stress price bridge",
+      "ok": true
+    }
+  ],
+  "all_arithmetic_checks_pass": true,
+  "manifest_files": 31,
+  "scope": "Arithmetic, saved source bytes, and consumption of root-verified prices only; no claim forecasts will occur.",
+  "independent_review": "Pending parent-arranged Claude review."
+}

@@ -1,0 +1,2182 @@
+{
+  "as_of": "2026-09-14",
+  "date_display": "2026-09-14(Mon)",
+  "windows": {
+    "20": {
+      "start": "2026-08-17",
+      "end": "2026-09-14",
+      "observations": 21
+    },
+    "60": {
+      "start": "2026-06-18",
+      "end": "2026-09-14",
+      "observations": 61
+    }
+  },
+  "benchmark_returns": {
+    "twse": {
+      "20": 0.08378202611889485,
+      "60": -0.3518751069648829
+    },
+    "tpex": {
+      "20": -0.7710308818158373,
+      "60": -10.653561336841067
+    }
+  },
+  "stocks": [
+    {
+      "stock_id": "2382",
+      "name": "廣達",
+      "group": "ODM",
+      "market": "twse",
+      "close": 332.5,
+      "returns": {
+        "20": {
+          "start": "2026-08-17",
+          "end": "2026-09-14",
+          "observations": 21,
+          "adjusted_change_pct": -0.2998500749625155,
+          "benchmark_change_pct": 0.08378202611889485,
+          "difference_pp": -0.3836321010814103
+        },
+        "60": {
+          "start": "2026-06-18",
+          "end": "2026-09-14",
+          "observations": 61,
+          "adjusted_change_pct": -7.793775879652642,
+          "benchmark_change_pct": -0.3518751069648829,
+          "difference_pp": -7.4419007726877595
+        }
+      },
+      "activity": {
+        "recent_average_ntd": 4866150367,
+        "prior_average_ntd": 8183903371,
+        "amount_ratio": 0.5946001738294473,
+        "max_day_share_pct": 12.064754774767525,
+        "interpretation": "Trading activity only; not proof of informed accumulation."
+      },
+      "august_revenue": {
+        "month": "2026-08",
+        "revenue_thousand_ntd": 423970932,
+        "yoy_pct": 177.453640698528,
+        "mom_pct": 15.752371011347568,
+        "ytd_yoy_pct": 102.62669045483766,
+        "note": "產品組合變更",
+        "filing_table": "official-twse-monthrev.json"
+      },
+      "corporate_actions_in_window": [
+        {
+          "kind": "cash",
+          "date": "2026-07-16",
+          "stock_dividend_per_share": 0.0,
+          "cash_dividend_per_share": 15.6
+        }
+      ]
+    },
+    {
+      "stock_id": "3231",
+      "name": "緯創",
+      "group": "ODM",
+      "market": "twse",
+      "close": 181.0,
+      "returns": {
+        "20": {
+          "start": "2026-08-17",
+          "end": "2026-09-14",
+          "observations": 21,
+          "adjusted_change_pct": -3.208556149732622,
+          "benchmark_change_pct": 0.08378202611889485,
+          "difference_pp": -3.292338175851517
+        },
+        "60": {
+          "start": "2026-06-18",
+          "end": "2026-09-14",
+          "observations": 61,
+          "adjusted_change_pct": 16.183694791827108,
+          "benchmark_change_pct": -0.3518751069648829,
+          "difference_pp": 16.53556989879199
+        }
+      },
+      "activity": {
+        "recent_average_ntd": 9840627911.95,
+        "prior_average_ntd": 19346404423.4,
+        "amount_ratio": 0.5086540990556102,
+        "max_day_share_pct": 11.6407878074419,
+        "interpretation": "Trading activity only; not proof of informed accumulation."
+      },
+      "august_revenue": {
+        "month": "2026-08",
+        "revenue_thousand_ntd": 460065063,
+        "yoy_pct": 166.4840985505344,
+        "mom_pct": 49.26554412746217,
+        "ytd_yoy_pct": 98.8701912579111,
+        "note": "主係客戶需求增加，較去年同期成長。",
+        "filing_table": "official-twse-monthrev.json"
+      },
+      "corporate_actions_in_window": [
+        {
+          "kind": "cash",
+          "date": "2026-07-08",
+          "stock_dividend_per_share": 0.0,
+          "cash_dividend_per_share": 5.50062263
+        }
+      ]
+    },
+    {
+      "stock_id": "6669",
+      "name": "緯穎",
+      "group": "ODM",
+      "market": "twse",
+      "close": 2270.0,
+      "returns": {
+        "20": {
+          "start": "2026-08-17",
+          "end": "2026-09-14",
+          "observations": 21,
+          "adjusted_change_pct": 2.280109115340112,
+          "benchmark_change_pct": 0.08378202611889485,
+          "difference_pp": 2.196327089221217
+        },
+        "60": {
+          "start": "2026-06-18",
+          "end": "2026-09-14",
+          "observations": 61,
+          "adjusted_change_pct": 35.80976679647259,
+          "benchmark_change_pct": -0.3518751069648829,
+          "difference_pp": 36.16164190343747
+        }
+      },
+      "activity": {
+        "recent_average_ntd": 11077888396.25,
+        "prior_average_ntd": 12093010724.8,
+        "amount_ratio": 0.9160571050790342,
+        "max_day_share_pct": 13.139225657777171,
+        "interpretation": "Trading activity only; not proof of informed accumulation."
+      },
+      "august_revenue": {
+        "month": "2026-08",
+        "revenue_thousand_ntd": 144311808,
+        "yoy_pct": 50.35813251850269,
+        "mom_pct": 22.62493783220418,
+        "ytd_yoy_pct": 42.79572821857782,
+        "note": "主要係客戶需求強勁",
+        "filing_table": "official-twse-monthrev.json"
+      },
+      "corporate_actions_in_window": [
+        {
+          "kind": "cash",
+          "date": "2026-06-22",
+          "stock_dividend_per_share": 0.0,
+          "cash_dividend_per_share": 144.39154497
+        },
+        {
+          "kind": "stock",
+          "date": "2026-09-02",
+          "stock_dividend_per_share": 19.827946,
+          "cash_dividend_per_share": 0.0
+        }
+      ]
+    },
+    {
+      "stock_id": "2330",
+      "name": "台積電",
+      "group": "先進封裝",
+      "market": "twse",
+      "close": 2380.0,
+      "returns": {
+        "20": {
+          "start": "2026-08-17",
+          "end": "2026-09-14",
+          "observations": 21,
+          "adjusted_change_pct": -0.8333333333333304,
+          "benchmark_change_pct": 0.08378202611889485,
+          "difference_pp": -0.9171153594522252
+        },
+        "60": {
+          "start": "2026-06-18",
+          "end": "2026-09-14",
+          "observations": 61,
+          "adjusted_change_pct": -1.2448132780082943,
+          "benchmark_change_pct": -0.3518751069648829,
+          "difference_pp": -0.8929381710434114
+        }
+      },
+      "activity": {
+        "recent_average_ntd": 49928149355.8,
+        "prior_average_ntd": 77791024442.2,
+        "amount_ratio": 0.641824037076378,
+        "max_day_share_pct": 7.86770143112399,
+        "interpretation": "Trading activity only; not proof of informed accumulation."
+      },
+      "august_revenue": {
+        "month": "2026-08",
+        "revenue_thousand_ntd": 514805337,
+        "yoy_pct": 53.320053714712955,
+        "mom_pct": 10.099818994181083,
+        "ytd_yoy_pct": 39.26370665798065,
+        "note": "因先進製程產品需求增加所致。",
+        "filing_table": "official-twse-monthrev.json"
+      },
+      "corporate_actions_in_window": []
+    },
+    {
+      "stock_id": "3711",
+      "name": "日月光投控",
+      "group": "先進封裝",
+      "market": "twse",
+      "close": 612.0,
+      "returns": {
+        "20": {
+          "start": "2026-08-17",
+          "end": "2026-09-14",
+          "observations": 21,
+          "adjusted_change_pct": -0.4878048780487809,
+          "benchmark_change_pct": 0.08378202611889485,
+          "difference_pp": -0.5715869041676758
+        },
+        "60": {
+          "start": "2026-06-18",
+          "end": "2026-09-14",
+          "observations": 61,
+          "adjusted_change_pct": 0.748733971160398,
+          "benchmark_change_pct": -0.3518751069648829,
+          "difference_pp": 1.1006090781252809
+        }
+      },
+      "activity": {
+        "recent_average_ntd": 10747507615,
+        "prior_average_ntd": 12980637601.85,
+        "amount_ratio": 0.8279645380029919,
+        "max_day_share_pct": 8.95479932255903,
+        "interpretation": "Trading activity only; not proof of informed accumulation."
+      },
+      "august_revenue": {
+        "month": "2026-08",
+        "revenue_thousand_ntd": 82247374,
+        "yoy_pct": 45.65918579706578,
+        "mom_pct": 11.470924994667861,
+        "ytd_yoy_pct": 27.977969181023816,
+        "note": "-",
+        "filing_table": "official-twse-monthrev.json"
+      },
+      "corporate_actions_in_window": [
+        {
+          "kind": "cash",
+          "date": "2026-07-03",
+          "stock_dividend_per_share": 0.0,
+          "cash_dividend_per_share": 6.58483862
+        }
+      ]
+    },
+    {
+      "stock_id": "3583",
+      "name": "辛耘",
+      "group": "先進封裝",
+      "market": "twse",
+      "close": 683.0,
+      "returns": {
+        "20": {
+          "start": "2026-08-17",
+          "end": "2026-09-14",
+          "observations": 21,
+          "adjusted_change_pct": -6.310013717421126,
+          "benchmark_change_pct": 0.08378202611889485,
+          "difference_pp": -6.393795743540021
+        },
+        "60": {
+          "start": "2026-06-18",
+          "end": "2026-09-14",
+          "observations": 61,
+          "adjusted_change_pct": -22.457868496117527,
+          "benchmark_change_pct": -0.3518751069648829,
+          "difference_pp": -22.105993389152644
+        }
+      },
+      "activity": {
+        "recent_average_ntd": 791836105.05,
+        "prior_average_ntd": 648843600.4,
+        "amount_ratio": 1.2203805424941354,
+        "max_day_share_pct": 9.259429152371156,
+        "interpretation": "Trading activity only; not proof of informed accumulation."
+      },
+      "august_revenue": {
+        "month": "2026-08",
+        "revenue_thousand_ntd": 1068346,
+        "yoy_pct": 18.057239217229007,
+        "mom_pct": 9.766687763539672,
+        "ytd_yoy_pct": 8.119315930762797,
+        "note": "-",
+        "filing_table": "official-twse-monthrev.json"
+      },
+      "corporate_actions_in_window": [
+        {
+          "kind": "cash",
+          "date": "2026-07-30",
+          "stock_dividend_per_share": 0.0,
+          "cash_dividend_per_share": 5.74761929
+        }
+      ]
+    },
+    {
+      "stock_id": "2383",
+      "name": "台光電",
+      "group": "CCL",
+      "market": "twse",
+      "close": 5345.0,
+      "returns": {
+        "20": {
+          "start": "2026-08-17",
+          "end": "2026-09-14",
+          "observations": 21,
+          "adjusted_change_pct": -15.442419017556253,
+          "benchmark_change_pct": 0.08378202611889485,
+          "difference_pp": -15.526201043675147
+        },
+        "60": {
+          "start": "2026-06-18",
+          "end": "2026-09-14",
+          "observations": 61,
+          "adjusted_change_pct": -4.117742995424201,
+          "benchmark_change_pct": -0.3518751069648829,
+          "difference_pp": -3.7658678884593177
+        }
+      },
+      "activity": {
+        "recent_average_ntd": 10762259153,
+        "prior_average_ntd": 12280323656.15,
+        "amount_ratio": 0.8763823702325833,
+        "max_day_share_pct": 9.005188803503625,
+        "interpretation": "Trading activity only; not proof of informed accumulation."
+      },
+      "august_revenue": {
+        "month": "2026-08",
+        "revenue_thousand_ntd": 20145589,
+        "yoy_pct": 129.84671742960728,
+        "mom_pct": 4.888351969713899,
+        "ytd_yoy_pct": 95.18081273476336,
+        "note": "受惠於AI伺服器成長力道",
+        "filing_table": "official-twse-monthrev.json"
+      },
+      "corporate_actions_in_window": [
+        {
+          "kind": "cash",
+          "date": "2026-08-28",
+          "stock_dividend_per_share": 0.0,
+          "cash_dividend_per_share": 25.0
+        }
+      ]
+    },
+    {
+      "stock_id": "6274",
+      "name": "台燿",
+      "group": "CCL",
+      "market": "tpex",
+      "close": 1410.0,
+      "returns": {
+        "20": {
+          "start": "2026-08-17",
+          "end": "2026-09-14",
+          "observations": 21,
+          "adjusted_change_pct": -11.875000000000002,
+          "benchmark_change_pct": -0.7710308818158373,
+          "difference_pp": -11.103969118184164
+        },
+        "60": {
+          "start": "2026-06-18",
+          "end": "2026-09-14",
+          "observations": 61,
+          "adjusted_change_pct": -23.16076294277929,
+          "benchmark_change_pct": -10.653561336841067,
+          "difference_pp": -12.507201605938222
+        }
+      },
+      "activity": {
+        "recent_average_ntd": 8302655789,
+        "prior_average_ntd": 7579406796.7,
+        "amount_ratio": 1.0954229020422674,
+        "max_day_share_pct": 7.964589922252406,
+        "interpretation": "Trading activity only; not proof of informed accumulation."
+      },
+      "august_revenue": {
+        "month": "2026-08",
+        "revenue_thousand_ntd": 5914540,
+        "yoy_pct": 132.48393122185607,
+        "mom_pct": 0.10944344976044647,
+        "ytd_yoy_pct": 97.0098143748561,
+        "note": "產品組合優化",
+        "filing_table": "official-tpex-monthrev.json"
+      },
+      "corporate_actions_in_window": []
+    },
+    {
+      "stock_id": "6213",
+      "name": "聯茂",
+      "group": "CCL",
+      "market": "twse",
+      "close": 515.0,
+      "returns": {
+        "20": {
+          "start": "2026-08-17",
+          "end": "2026-09-14",
+          "observations": 21,
+          "adjusted_change_pct": 7.068607068607058,
+          "benchmark_change_pct": 0.08378202611889485,
+          "difference_pp": 6.984825042488163
+        },
+        "60": {
+          "start": "2026-06-18",
+          "end": "2026-09-14",
+          "observations": 61,
+          "adjusted_change_pct": 85.47418945321223,
+          "benchmark_change_pct": -0.3518751069648829,
+          "difference_pp": 85.82606456017712
+        }
+      },
+      "activity": {
+        "recent_average_ntd": 8853796996.25,
+        "prior_average_ntd": 6131624035.4,
+        "amount_ratio": 1.443956274085617,
+        "max_day_share_pct": 11.73565012604295,
+        "interpretation": "Trading activity only; not proof of informed accumulation."
+      },
+      "august_revenue": {
+        "month": "2026-08",
+        "revenue_thousand_ntd": 5044034,
+        "yoy_pct": 97.92882458381861,
+        "mom_pct": 6.2086586004218836,
+        "ytd_yoy_pct": 42.24723210896934,
+        "note": "受惠於漲價效應和AI相關需求成長",
+        "filing_table": "official-twse-monthrev.json"
+      },
+      "corporate_actions_in_window": [
+        {
+          "kind": "cash",
+          "date": "2026-07-02",
+          "stock_dividend_per_share": 0.0,
+          "cash_dividend_per_share": 2.99892738
+        }
+      ]
+    },
+    {
+      "stock_id": "3037",
+      "name": "欣興",
+      "group": "ABF",
+      "market": "twse",
+      "close": 970.0,
+      "returns": {
+        "20": {
+          "start": "2026-08-17",
+          "end": "2026-09-14",
+          "observations": 21,
+          "adjusted_change_pct": -13.392857142857139,
+          "benchmark_change_pct": 0.08378202611889485,
+          "difference_pp": -13.476639168976034
+        },
+        "60": {
+          "start": "2026-06-18",
+          "end": "2026-09-14",
+          "observations": 61,
+          "adjusted_change_pct": 0.4117873943793482,
+          "benchmark_change_pct": -0.3518751069648829,
+          "difference_pp": 0.7636625013442311
+        }
+      },
+      "activity": {
+        "recent_average_ntd": 26113084297.9,
+        "prior_average_ntd": 21275323947.65,
+        "amount_ratio": 1.2273883284763973,
+        "max_day_share_pct": 17.277915578562414,
+        "interpretation": "Trading activity only; not proof of informed accumulation."
+      },
+      "august_revenue": {
+        "month": "2026-08",
+        "revenue_thousand_ntd": 17745519,
+        "yoy_pct": 56.25723917867715,
+        "mom_pct": 9.178757960449099,
+        "ytd_yoy_pct": 34.15926167073539,
+        "note": "產能及客戶需求增加",
+        "filing_table": "official-twse-monthrev.json"
+      },
+      "corporate_actions_in_window": [
+        {
+          "kind": "cash",
+          "date": "2026-07-06",
+          "stock_dividend_per_share": 0.0,
+          "cash_dividend_per_share": 1.98015311
+        }
+      ]
+    },
+    {
+      "stock_id": "8046",
+      "name": "南電",
+      "group": "ABF",
+      "market": "twse",
+      "close": 1055.0,
+      "returns": {
+        "20": {
+          "start": "2026-08-17",
+          "end": "2026-09-14",
+          "observations": 21,
+          "adjusted_change_pct": -18.532818532818528,
+          "benchmark_change_pct": 0.08378202611889485,
+          "difference_pp": -18.61660055893742
+        },
+        "60": {
+          "start": "2026-06-18",
+          "end": "2026-09-14",
+          "observations": 61,
+          "adjusted_change_pct": 20.96270712401345,
+          "benchmark_change_pct": -0.3518751069648829,
+          "difference_pp": 21.31458223097833
+        }
+      },
+      "activity": {
+        "recent_average_ntd": 13667906977.8,
+        "prior_average_ntd": 14258193890.55,
+        "amount_ratio": 0.958600162315002,
+        "max_day_share_pct": 9.475079989229277,
+        "interpretation": "Trading activity only; not proof of informed accumulation."
+      },
+      "august_revenue": {
+        "month": "2026-08",
+        "revenue_thousand_ntd": 5352700,
+        "yoy_pct": 40.59000155490278,
+        "mom_pct": -1.6002754537845574,
+        "ytd_yoy_pct": 39.56279377447245,
+        "note": "-",
+        "filing_table": "official-twse-monthrev.json"
+      },
+      "corporate_actions_in_window": [
+        {
+          "kind": "cash",
+          "date": "2026-06-25",
+          "stock_dividend_per_share": 0.0,
+          "cash_dividend_per_share": 2.0
+        }
+      ]
+    },
+    {
+      "stock_id": "3189",
+      "name": "景碩",
+      "group": "ABF",
+      "market": "twse",
+      "close": 798.0,
+      "returns": {
+        "20": {
+          "start": "2026-08-17",
+          "end": "2026-09-14",
+          "observations": 21,
+          "adjusted_change_pct": -11.8232044198895,
+          "benchmark_change_pct": 0.08378202611889485,
+          "difference_pp": -11.906986446008395
+        },
+        "60": {
+          "start": "2026-06-18",
+          "end": "2026-09-14",
+          "observations": 61,
+          "adjusted_change_pct": 10.409984496099911,
+          "benchmark_change_pct": -0.3518751069648829,
+          "difference_pp": 10.761859603064794
+        }
+      },
+      "activity": {
+        "recent_average_ntd": 16513244969.45,
+        "prior_average_ntd": 10830924020.5,
+        "amount_ratio": 1.5246386123838473,
+        "max_day_share_pct": 9.701808681236805,
+        "interpretation": "Trading activity only; not proof of informed accumulation."
+      },
+      "august_revenue": {
+        "month": "2026-08",
+        "revenue_thousand_ntd": 4809631,
+        "yoy_pct": 40.57567965225748,
+        "mom_pct": 5.7332946714025335,
+        "ytd_yoy_pct": 32.08590042030249,
+        "note": "-",
+        "filing_table": "official-twse-monthrev.json"
+      },
+      "corporate_actions_in_window": [
+        {
+          "kind": "cash",
+          "date": "2026-07-02",
+          "stock_dividend_per_share": 0.0,
+          "cash_dividend_per_share": 1.51756444
+        }
+      ]
+    },
+    {
+      "stock_id": "6442",
+      "name": "光聖",
+      "group": "光通訊",
+      "market": "twse",
+      "close": 1590.0,
+      "returns": {
+        "20": {
+          "start": "2026-08-17",
+          "end": "2026-09-14",
+          "observations": 21,
+          "adjusted_change_pct": -2.4539877300613466,
+          "benchmark_change_pct": 0.08378202611889485,
+          "difference_pp": -2.5377697561802415
+        },
+        "60": {
+          "start": "2026-06-18",
+          "end": "2026-09-14",
+          "observations": 61,
+          "adjusted_change_pct": -17.54589514101461,
+          "benchmark_change_pct": -0.3518751069648829,
+          "difference_pp": -17.19402003404973
+        }
+      },
+      "activity": {
+        "recent_average_ntd": 5102763081.75,
+        "prior_average_ntd": 3780078958.25,
+        "amount_ratio": 1.349909125737506,
+        "max_day_share_pct": 14.31163142008048,
+        "interpretation": "Trading activity only; not proof of informed accumulation."
+      },
+      "august_revenue": {
+        "month": "2026-08",
+        "revenue_thousand_ntd": 1628177,
+        "yoy_pct": 152.24399939889415,
+        "mom_pct": 32.44156488565142,
+        "ytd_yoy_pct": 42.59910628947854,
+        "note": "市場需求增加",
+        "filing_table": "official-twse-monthrev.json"
+      },
+      "corporate_actions_in_window": [
+        {
+          "kind": "cash",
+          "date": "2026-07-15",
+          "stock_dividend_per_share": 0.0,
+          "cash_dividend_per_share": 11.25866649
+        }
+      ]
+    },
+    {
+      "stock_id": "3163",
+      "name": "波若威",
+      "group": "光通訊",
+      "market": "tpex",
+      "close": 656.0,
+      "returns": {
+        "20": {
+          "start": "2026-08-17",
+          "end": "2026-09-14",
+          "observations": 21,
+          "adjusted_change_pct": -10.504774897680768,
+          "benchmark_change_pct": -0.7710308818158373,
+          "difference_pp": -9.73374401586493
+        },
+        "60": {
+          "start": "2026-06-18",
+          "end": "2026-09-14",
+          "observations": 61,
+          "adjusted_change_pct": -13.480429958423013,
+          "benchmark_change_pct": -10.653561336841067,
+          "difference_pp": -2.826868621581946
+        }
+      },
+      "activity": {
+        "recent_average_ntd": 2138539576.55,
+        "prior_average_ntd": 3363451903.4,
+        "amount_ratio": 0.6358169041716406,
+        "max_day_share_pct": 12.640266241230345,
+        "interpretation": "Trading activity only; not proof of informed accumulation."
+      },
+      "august_revenue": {
+        "month": "2026-08",
+        "revenue_thousand_ntd": 205091,
+        "yoy_pct": 9.69016916881047,
+        "mom_pct": -2.3673737527610634,
+        "ytd_yoy_pct": 17.729328183666418,
+        "note": "-",
+        "filing_table": "official-tpex-monthrev.json"
+      },
+      "corporate_actions_in_window": [
+        {
+          "kind": "cash",
+          "date": "2026-07-28",
+          "stock_dividend_per_share": 1.75,
+          "cash_dividend_per_share": 1.75
+        },
+        {
+          "kind": "stock",
+          "date": "2026-07-28",
+          "stock_dividend_per_share": 1.75,
+          "cash_dividend_per_share": 1.75
+        }
+      ]
+    },
+    {
+      "stock_id": "3081",
+      "name": "聯亞",
+      "group": "光通訊",
+      "market": "tpex",
+      "close": 2745.0,
+      "returns": {
+        "20": {
+          "start": "2026-08-17",
+          "end": "2026-09-14",
+          "observations": 21,
+          "adjusted_change_pct": -1.6129032258064502,
+          "benchmark_change_pct": -0.7710308818158373,
+          "difference_pp": -0.8418723439906128
+        },
+        "60": {
+          "start": "2026-06-18",
+          "end": "2026-09-14",
+          "observations": 61,
+          "adjusted_change_pct": 23.943351603102613,
+          "benchmark_change_pct": -10.653561336841067,
+          "difference_pp": 34.59691293994368
+        }
+      },
+      "activity": {
+        "recent_average_ntd": 13378468212,
+        "prior_average_ntd": 5998429173.5,
+        "amount_ratio": 2.2303286118812085,
+        "max_day_share_pct": 8.743181911519722,
+        "interpretation": "Trading activity only; not proof of informed accumulation."
+      },
+      "august_revenue": {
+        "month": "2026-08",
+        "revenue_thousand_ntd": 520469,
+        "yoy_pct": 180.9018539007475,
+        "mom_pct": 3.8425011472237185,
+        "ytd_yoy_pct": 129.03610801621684,
+        "note": "數據中心產品出貨量較同期增加",
+        "filing_table": "official-tpex-monthrev.json"
+      },
+      "corporate_actions_in_window": [
+        {
+          "kind": "cash",
+          "date": "2026-07-15",
+          "stock_dividend_per_share": 1.0,
+          "cash_dividend_per_share": 3.0
+        },
+        {
+          "kind": "stock",
+          "date": "2026-07-15",
+          "stock_dividend_per_share": 1.0,
+          "cash_dividend_per_share": 3.0
+        }
+      ]
+    },
+    {
+      "stock_id": "1519",
+      "name": "華城",
+      "group": "重電",
+      "market": "twse",
+      "close": 697.0,
+      "returns": {
+        "20": {
+          "start": "2026-08-17",
+          "end": "2026-09-14",
+          "observations": 21,
+          "adjusted_change_pct": -3.194444444444444,
+          "benchmark_change_pct": 0.08378202611889485,
+          "difference_pp": -3.278226470563339
+        },
+        "60": {
+          "start": "2026-06-18",
+          "end": "2026-09-14",
+          "observations": 61,
+          "adjusted_change_pct": -6.516948306266491,
+          "benchmark_change_pct": -0.3518751069648829,
+          "difference_pp": -6.165073199301608
+        }
+      },
+      "activity": {
+        "recent_average_ntd": 1533153998.2,
+        "prior_average_ntd": 934083906.45,
+        "amount_ratio": 1.641345052209255,
+        "max_day_share_pct": 15.15357494242355,
+        "interpretation": "Trading activity only; not proof of informed accumulation."
+      },
+      "august_revenue": {
+        "month": "2026-08",
+        "revenue_thousand_ntd": 1916427,
+        "yoy_pct": 12.500572357089773,
+        "mom_pct": -6.510420350820023,
+        "ytd_yoy_pct": -1.7697726969149943,
+        "note": "-",
+        "filing_table": "official-twse-monthrev.json"
+      },
+      "corporate_actions_in_window": [
+        {
+          "kind": "cash",
+          "date": "2026-08-05",
+          "stock_dividend_per_share": 1.0,
+          "cash_dividend_per_share": 11.0
+        },
+        {
+          "kind": "stock",
+          "date": "2026-08-05",
+          "stock_dividend_per_share": 1.0,
+          "cash_dividend_per_share": 11.0
+        }
+      ]
+    },
+    {
+      "stock_id": "1513",
+      "name": "中興電",
+      "group": "重電",
+      "market": "twse",
+      "close": 163.5,
+      "returns": {
+        "20": {
+          "start": "2026-08-17",
+          "end": "2026-09-14",
+          "observations": 21,
+          "adjusted_change_pct": -4.385964912280704,
+          "benchmark_change_pct": 0.08378202611889485,
+          "difference_pp": -4.469746938399599
+        },
+        "60": {
+          "start": "2026-06-18",
+          "end": "2026-09-14",
+          "observations": 61,
+          "adjusted_change_pct": -4.007086496302281,
+          "benchmark_change_pct": -0.3518751069648829,
+          "difference_pp": -3.6552113893373983
+        }
+      },
+      "activity": {
+        "recent_average_ntd": 367113517.8,
+        "prior_average_ntd": 626028075.6,
+        "amount_ratio": 0.5864170188344185,
+        "max_day_share_pct": 14.24704624428842,
+        "interpretation": "Trading activity only; not proof of informed accumulation."
+      },
+      "august_revenue": {
+        "month": "2026-08",
+        "revenue_thousand_ntd": 2502498,
+        "yoy_pct": 8.929055679006165,
+        "mom_pct": 3.8212472582249104,
+        "ytd_yoy_pct": 4.214029149541254,
+        "note": "-",
+        "filing_table": "official-twse-monthrev.json"
+      },
+      "corporate_actions_in_window": [
+        {
+          "kind": "cash",
+          "date": "2026-07-09",
+          "stock_dividend_per_share": 0.0,
+          "cash_dividend_per_share": 6.0
+        }
+      ]
+    },
+    {
+      "stock_id": "1514",
+      "name": "亞力",
+      "group": "重電",
+      "market": "twse",
+      "close": 100.0,
+      "returns": {
+        "20": {
+          "start": "2026-08-17",
+          "end": "2026-09-14",
+          "observations": 21,
+          "adjusted_change_pct": -1.9607843137254943,
+          "benchmark_change_pct": 0.08378202611889485,
+          "difference_pp": -2.044566339844389
+        },
+        "60": {
+          "start": "2026-06-18",
+          "end": "2026-09-14",
+          "observations": 61,
+          "adjusted_change_pct": -14.313072407955874,
+          "benchmark_change_pct": -0.3518751069648829,
+          "difference_pp": -13.96119730099099
+        }
+      },
+      "activity": {
+        "recent_average_ntd": 150380053.25,
+        "prior_average_ntd": 180275733.8,
+        "amount_ratio": 0.8341669179770661,
+        "max_day_share_pct": 21.553141357196587,
+        "interpretation": "Trading activity only; not proof of informed accumulation."
+      },
+      "august_revenue": {
+        "month": "2026-08",
+        "revenue_thousand_ntd": 773622,
+        "yoy_pct": -26.51613160609359,
+        "mom_pct": -13.55773120079378,
+        "ytd_yoy_pct": 7.942524398963939,
+        "note": "-",
+        "filing_table": "official-twse-monthrev.json"
+      },
+      "corporate_actions_in_window": [
+        {
+          "kind": "cash",
+          "date": "2026-07-30",
+          "stock_dividend_per_share": 0.1999999832,
+          "cash_dividend_per_share": 2.0
+        },
+        {
+          "kind": "stock",
+          "date": "2026-07-30",
+          "stock_dividend_per_share": 0.1999999832,
+          "cash_dividend_per_share": 2.0
+        }
+      ]
+    },
+    {
+      "stock_id": "2404",
+      "name": "漢唐",
+      "group": "2nm廠務",
+      "market": "twse",
+      "close": 1015.0,
+      "returns": {
+        "20": {
+          "start": "2026-08-17",
+          "end": "2026-09-14",
+          "observations": 21,
+          "adjusted_change_pct": -12.121212121212121,
+          "benchmark_change_pct": 0.08378202611889485,
+          "difference_pp": -12.204994147331016
+        },
+        "60": {
+          "start": "2026-06-18",
+          "end": "2026-09-14",
+          "observations": 61,
+          "adjusted_change_pct": -17.18494530854624,
+          "benchmark_change_pct": -0.3518751069648829,
+          "difference_pp": -16.833070201581357
+        }
+      },
+      "activity": {
+        "recent_average_ntd": 1284272002.25,
+        "prior_average_ntd": 2171931770.65,
+        "amount_ratio": 0.5913040269518468,
+        "max_day_share_pct": 9.641407683346543,
+        "interpretation": "Trading activity only; not proof of informed accumulation."
+      },
+      "august_revenue": {
+        "month": "2026-08",
+        "revenue_thousand_ntd": 9392377,
+        "yoy_pct": 59.050412994601615,
+        "mom_pct": -5.559907124229588,
+        "ytd_yoy_pct": 71.61194957406076,
+        "note": "營收較去年同期增加50%以上,係因本年累計正在投入進行的專案較去年同期增加所致。",
+        "filing_table": "official-twse-monthrev.json"
+      },
+      "corporate_actions_in_window": [
+        {
+          "kind": "cash",
+          "date": "2026-07-16",
+          "stock_dividend_per_share": 0.0,
+          "cash_dividend_per_share": 40.0
+        }
+      ]
+    },
+    {
+      "stock_id": "6196",
+      "name": "帆宣",
+      "group": "2nm廠務",
+      "market": "twse",
+      "close": 520.0,
+      "returns": {
+        "20": {
+          "start": "2026-08-17",
+          "end": "2026-09-14",
+          "observations": 21,
+          "adjusted_change_pct": 1.7612524461839474,
+          "benchmark_change_pct": 0.08378202611889485,
+          "difference_pp": 1.6774704200650525
+        },
+        "60": {
+          "start": "2026-06-18",
+          "end": "2026-09-14",
+          "observations": 61,
+          "adjusted_change_pct": -7.1826389952743375,
+          "benchmark_change_pct": -0.3518751069648829,
+          "difference_pp": -6.830763888309455
+        }
+      },
+      "activity": {
+        "recent_average_ntd": 734568978.9,
+        "prior_average_ntd": 760664126.95,
+        "amount_ratio": 0.9656942569979834,
+        "max_day_share_pct": 13.26122559597786,
+        "interpretation": "Trading activity only; not proof of informed accumulation."
+      },
+      "august_revenue": {
+        "month": "2026-08",
+        "revenue_thousand_ntd": 7219605,
+        "yoy_pct": 83.88589994276812,
+        "mom_pct": -3.976329003076118,
+        "ytd_yoy_pct": 51.719650821609626,
+        "note": "115年8月單月及累計合併營收較去年同期增加，主要係銷貨收入及工程收入增加所致。",
+        "filing_table": "official-twse-monthrev.json"
+      },
+      "corporate_actions_in_window": [
+        {
+          "kind": "cash",
+          "date": "2026-06-24",
+          "stock_dividend_per_share": 0.0,
+          "cash_dividend_per_share": 6.44878621
+        }
+      ]
+    },
+    {
+      "stock_id": "5536",
+      "name": "聖暉*",
+      "group": "2nm廠務",
+      "market": "tpex",
+      "close": 849.0,
+      "returns": {
+        "20": {
+          "start": "2026-08-17",
+          "end": "2026-09-14",
+          "observations": 21,
+          "adjusted_change_pct": -6.497797356828194,
+          "benchmark_change_pct": -0.7710308818158373,
+          "difference_pp": -5.726766475012356
+        },
+        "60": {
+          "start": "2026-06-18",
+          "end": "2026-09-14",
+          "observations": 61,
+          "adjusted_change_pct": -32.19787139697462,
+          "benchmark_change_pct": -10.653561336841067,
+          "difference_pp": -21.544310060133554
+        }
+      },
+      "activity": {
+        "recent_average_ntd": 926479126,
+        "prior_average_ntd": 1007784528.85,
+        "amount_ratio": 0.9193226324452718,
+        "max_day_share_pct": 16.61559292378488,
+        "interpretation": "Trading activity only; not proof of informed accumulation."
+      },
+      "august_revenue": {
+        "month": "2026-08",
+        "revenue_thousand_ntd": 4878663,
+        "yoy_pct": 44.54132881735161,
+        "mom_pct": 25.561042349602662,
+        "ytd_yoy_pct": 26.890969889756533,
+        "note": "-",
+        "filing_table": "official-tpex-monthrev.json"
+      },
+      "corporate_actions_in_window": [
+        {
+          "kind": "cash",
+          "date": "2026-07-06",
+          "stock_dividend_per_share": 0.0,
+          "cash_dividend_per_share": 14.5
+        }
+      ]
+    },
+    {
+      "stock_id": "3017",
+      "name": "奇鋐",
+      "group": "散熱",
+      "market": "twse",
+      "close": 3310.0,
+      "returns": {
+        "20": {
+          "start": "2026-08-17",
+          "end": "2026-09-14",
+          "observations": 21,
+          "adjusted_change_pct": 5.807347611094671,
+          "benchmark_change_pct": 0.08378202611889485,
+          "difference_pp": 5.723565584975776
+        },
+        "60": {
+          "start": "2026-06-18",
+          "end": "2026-09-14",
+          "observations": 61,
+          "adjusted_change_pct": 38.87214375898318,
+          "benchmark_change_pct": -0.3518751069648829,
+          "difference_pp": 39.22401886594806
+        }
+      },
+      "activity": {
+        "recent_average_ntd": 11301229000.25,
+        "prior_average_ntd": 13304235190,
+        "amount_ratio": 0.8494459725685292,
+        "max_day_share_pct": 9.059162096240614,
+        "interpretation": "Trading activity only; not proof of informed accumulation."
+      },
+      "august_revenue": {
+        "month": "2026-08",
+        "revenue_thousand_ntd": 19481068,
+        "yoy_pct": 54.340256925995845,
+        "mom_pct": 4.792408367613132,
+        "ytd_yoy_pct": 76.09653467608655,
+        "note": "因客戶需求增加,使營收成長",
+        "filing_table": "official-twse-monthrev.json"
+      },
+      "corporate_actions_in_window": [
+        {
+          "kind": "cash",
+          "date": "2026-08-19",
+          "stock_dividend_per_share": 0.0,
+          "cash_dividend_per_share": 20.88160417
+        }
+      ]
+    },
+    {
+      "stock_id": "3324",
+      "name": "雙鴻",
+      "group": "散熱",
+      "market": "tpex",
+      "close": 1305.0,
+      "returns": {
+        "20": {
+          "start": "2026-08-17",
+          "end": "2026-09-14",
+          "observations": 21,
+          "adjusted_change_pct": 29.850746268656714,
+          "benchmark_change_pct": -0.7710308818158373,
+          "difference_pp": 30.62177715047255
+        },
+        "60": {
+          "start": "2026-06-18",
+          "end": "2026-09-14",
+          "observations": 61,
+          "adjusted_change_pct": 21.962616822429904,
+          "benchmark_change_pct": -10.653561336841067,
+          "difference_pp": 32.61617815927097
+        }
+      },
+      "activity": {
+        "recent_average_ntd": 4387654918.5,
+        "prior_average_ntd": 2873527065,
+        "amount_ratio": 1.5269231224380342,
+        "max_day_share_pct": 17.82382370027763,
+        "interpretation": "Trading activity only; not proof of informed accumulation."
+      },
+      "august_revenue": {
+        "month": "2026-08",
+        "revenue_thousand_ntd": 3141249,
+        "yoy_pct": 67.17939465738924,
+        "mom_pct": -16.577416978403203,
+        "ytd_yoy_pct": 81.01348291098509,
+        "note": "成長動能來自AI伺服器液冷散熱系統市佔率持續攀升。",
+        "filing_table": "official-tpex-monthrev.json"
+      },
+      "corporate_actions_in_window": []
+    },
+    {
+      "stock_id": "3653",
+      "name": "健策",
+      "group": "散熱",
+      "market": "twse",
+      "close": 5820.0,
+      "returns": {
+        "20": {
+          "start": "2026-08-17",
+          "end": "2026-09-14",
+          "observations": 21,
+          "adjusted_change_pct": 8.98876404494382,
+          "benchmark_change_pct": 0.08378202611889485,
+          "difference_pp": 8.904982018824926
+        },
+        "60": {
+          "start": "2026-06-18",
+          "end": "2026-09-14",
+          "observations": 61,
+          "adjusted_change_pct": 47.69571285034833,
+          "benchmark_change_pct": -0.3518751069648829,
+          "difference_pp": 48.04758795731321
+        }
+      },
+      "activity": {
+        "recent_average_ntd": 7930107754.35,
+        "prior_average_ntd": 6634200822.95,
+        "amount_ratio": 1.195337308288439,
+        "max_day_share_pct": 11.562245226075804,
+        "interpretation": "Trading activity only; not proof of informed accumulation."
+      },
+      "august_revenue": {
+        "month": "2026-08",
+        "revenue_thousand_ntd": 3225888,
+        "yoy_pct": 90.90319995881177,
+        "mom_pct": 0.39577725555222554,
+        "ytd_yoy_pct": 42.93230357414348,
+        "note": "因客戶端需求成長，致本月較去年同期增加百分比達50%以上。",
+        "filing_table": "official-twse-monthrev.json"
+      },
+      "corporate_actions_in_window": [
+        {
+          "kind": "cash",
+          "date": "2026-07-22",
+          "stock_dividend_per_share": 0.0,
+          "cash_dividend_per_share": 21.72071283
+        }
+      ]
+    },
+    {
+      "stock_id": "2472",
+      "name": "立隆電",
+      "group": "被動元件電容",
+      "market": "twse",
+      "close": 210.5,
+      "returns": {
+        "20": {
+          "start": "2026-08-17",
+          "end": "2026-09-14",
+          "observations": 21,
+          "adjusted_change_pct": -11.329330914846803,
+          "benchmark_change_pct": 0.08378202611889485,
+          "difference_pp": -11.413112940965698
+        },
+        "60": {
+          "start": "2026-06-18",
+          "end": "2026-09-14",
+          "observations": 61,
+          "adjusted_change_pct": -46.841713276782635,
+          "benchmark_change_pct": -0.3518751069648829,
+          "difference_pp": -46.48983816981775
+        }
+      },
+      "activity": {
+        "recent_average_ntd": 529239521.5,
+        "prior_average_ntd": 951292178.95,
+        "amount_ratio": 0.5563375093487622,
+        "max_day_share_pct": 16.295498814141375,
+        "interpretation": "Trading activity only; not proof of informed accumulation."
+      },
+      "august_revenue": {
+        "month": "2026-08",
+        "revenue_thousand_ntd": 1310529,
+        "yoy_pct": 51.18935687397397,
+        "mom_pct": -1.301540656012038,
+        "ytd_yoy_pct": 24.37989170066266,
+        "note": "被動元件市場需求增加",
+        "filing_table": "official-twse-monthrev.json"
+      },
+      "corporate_actions_in_window": [
+        {
+          "kind": "cash",
+          "date": "2026-08-20",
+          "stock_dividend_per_share": 0.0,
+          "cash_dividend_per_share": 3.5
+        }
+      ]
+    },
+    {
+      "stock_id": "2327",
+      "name": "國巨*",
+      "group": "被動元件電容",
+      "market": "twse",
+      "close": 545.0,
+      "returns": {
+        "20": {
+          "start": "2026-08-17",
+          "end": "2026-09-14",
+          "observations": 21,
+          "adjusted_change_pct": -10.361842105263152,
+          "benchmark_change_pct": 0.08378202611889485,
+          "difference_pp": -10.445624131382047
+        },
+        "60": {
+          "start": "2026-06-18",
+          "end": "2026-09-14",
+          "observations": 61,
+          "adjusted_change_pct": -49.53703703703704,
+          "benchmark_change_pct": -0.3518751069648829,
+          "difference_pp": -49.185161930072155
+        }
+      },
+      "activity": {
+        "recent_average_ntd": 24409737074.25,
+        "prior_average_ntd": 34244551612.6,
+        "amount_ratio": 0.7128064443766476,
+        "max_day_share_pct": 9.941153152607477,
+        "interpretation": "Trading activity only; not proof of informed accumulation."
+      },
+      "august_revenue": {
+        "month": "2026-08",
+        "revenue_thousand_ntd": 16332196,
+        "yoy_pct": 51.799610560411935,
+        "mom_pct": 1.2460830535233982,
+        "ytd_yoy_pct": 34.94853667392253,
+        "note": "主要係因客戶需求強勁",
+        "filing_table": "official-twse-monthrev.json"
+      },
+      "corporate_actions_in_window": []
+    },
+    {
+      "stock_id": "2492",
+      "name": "華新科",
+      "group": "被動元件電容",
+      "market": "twse",
+      "close": 305.5,
+      "returns": {
+        "20": {
+          "start": "2026-08-17",
+          "end": "2026-09-14",
+          "observations": 21,
+          "adjusted_change_pct": 4.80274442538593,
+          "benchmark_change_pct": 0.08378202611889485,
+          "difference_pp": 4.718962399267035
+        },
+        "60": {
+          "start": "2026-06-18",
+          "end": "2026-09-14",
+          "observations": 61,
+          "adjusted_change_pct": -45.254573321393075,
+          "benchmark_change_pct": -0.3518751069648829,
+          "difference_pp": -44.90269821442819
+        }
+      },
+      "activity": {
+        "recent_average_ntd": 9716743475.2,
+        "prior_average_ntd": 5708628006.35,
+        "amount_ratio": 1.7021153706970515,
+        "max_day_share_pct": 9.600875959944988,
+        "interpretation": "Trading activity only; not proof of informed accumulation."
+      },
+      "august_revenue": {
+        "month": "2026-08",
+        "revenue_thousand_ntd": 4568665,
+        "yoy_pct": 45.54208446583508,
+        "mom_pct": 2.8056594288635734,
+        "ytd_yoy_pct": 22.102846217273182,
+        "note": "-",
+        "filing_table": "official-twse-monthrev.json"
+      },
+      "corporate_actions_in_window": [
+        {
+          "kind": "cash",
+          "date": "2026-07-09",
+          "stock_dividend_per_share": 0.0,
+          "cash_dividend_per_share": 2.50309147
+        }
+      ]
+    },
+    {
+      "stock_id": "2344",
+      "name": "華邦電",
+      "group": "NOR與DRAM比較",
+      "market": "twse",
+      "close": 160.0,
+      "returns": {
+        "20": {
+          "start": "2026-08-17",
+          "end": "2026-09-14",
+          "observations": 21,
+          "adjusted_change_pct": -11.845730027548207,
+          "benchmark_change_pct": 0.08378202611889485,
+          "difference_pp": -11.929512053667102
+        },
+        "60": {
+          "start": "2026-06-18",
+          "end": "2026-09-14",
+          "observations": 61,
+          "adjusted_change_pct": -26.773455377574372,
+          "benchmark_change_pct": -0.3518751069648829,
+          "difference_pp": -26.42158027060949
+        }
+      },
+      "activity": {
+        "recent_average_ntd": 24754377571,
+        "prior_average_ntd": 24277643603.15,
+        "amount_ratio": 1.0196367479333186,
+        "max_day_share_pct": 14.681900971356884,
+        "interpretation": "Trading activity only; not proof of informed accumulation."
+      },
+      "august_revenue": {
+        "month": "2026-08",
+        "revenue_thousand_ntd": 27308717,
+        "yoy_pct": 289.42756449599915,
+        "mom_pct": 2.000277964749722,
+        "ytd_yoy_pct": 177.3892901148317,
+        "note": "受市場供需影響。",
+        "filing_table": "official-twse-monthrev.json"
+      },
+      "corporate_actions_in_window": []
+    },
+    {
+      "stock_id": "2337",
+      "name": "旺宏",
+      "group": "NOR與DRAM比較",
+      "market": "twse",
+      "close": 116.0,
+      "returns": {
+        "20": {
+          "start": "2026-08-17",
+          "end": "2026-09-14",
+          "observations": 21,
+          "adjusted_change_pct": -10.424710424710426,
+          "benchmark_change_pct": 0.08378202611889485,
+          "difference_pp": -10.508492450829321
+        },
+        "60": {
+          "start": "2026-06-18",
+          "end": "2026-09-14",
+          "observations": 61,
+          "adjusted_change_pct": -31.360946745562135,
+          "benchmark_change_pct": -0.3518751069648829,
+          "difference_pp": -31.009071638597252
+        }
+      },
+      "activity": {
+        "recent_average_ntd": 4692205843.05,
+        "prior_average_ntd": 10525181705.55,
+        "amount_ratio": 0.44580758549524785,
+        "max_day_share_pct": 14.299501686265861,
+        "interpretation": "Trading activity only; not proof of informed accumulation."
+      },
+      "august_revenue": {
+        "month": "2026-08",
+        "revenue_thousand_ntd": 8145267,
+        "yoy_pct": 218.53271706735816,
+        "mom_pct": 5.444034937143434,
+        "ytd_yoy_pct": 149.14239152509919,
+        "note": "受市場需求增加影響。",
+        "filing_table": "official-twse-monthrev.json"
+      },
+      "corporate_actions_in_window": []
+    },
+    {
+      "stock_id": "2408",
+      "name": "南亞科",
+      "group": "NOR與DRAM比較",
+      "market": "twse",
+      "close": 473.0,
+      "returns": {
+        "20": {
+          "start": "2026-08-17",
+          "end": "2026-09-14",
+          "observations": 21,
+          "adjusted_change_pct": -9.732824427480914,
+          "benchmark_change_pct": 0.08378202611889485,
+          "difference_pp": -9.816606453599809
+        },
+        "60": {
+          "start": "2026-06-18",
+          "end": "2026-09-14",
+          "observations": 61,
+          "adjusted_change_pct": 3.2688167622939135,
+          "benchmark_change_pct": -0.3518751069648829,
+          "difference_pp": 3.6206918692587964
+        }
+      },
+      "activity": {
+        "recent_average_ntd": 38763544821.75,
+        "prior_average_ntd": 38795530874.75,
+        "amount_ratio": 0.99917552222437,
+        "max_day_share_pct": 13.397119349585711,
+        "interpretation": "Trading activity only; not proof of informed accumulation."
+      },
+      "august_revenue": {
+        "month": "2026-08",
+        "revenue_thousand_ntd": 44690268,
+        "yoy_pct": 560.8541425724004,
+        "mom_pct": 1.8753221767796826,
+        "ytd_yoy_pct": 638.1931640340957,
+        "note": "受市場需求成長影響。",
+        "filing_table": "official-twse-monthrev.json"
+      },
+      "corporate_actions_in_window": [
+        {
+          "kind": "cash",
+          "date": "2026-07-07",
+          "stock_dividend_per_share": 0.0,
+          "cash_dividend_per_share": 1.34714912
+        }
+      ]
+    }
+  ],
+  "chips": [
+    {
+      "stock_id": "2344",
+      "name": "華邦電",
+      "flow": {
+        "5": {
+          "start": "2026-09-08",
+          "end": "2026-09-14",
+          "days": 5,
+          "net_shares": -56588075,
+          "net_lots": -56588.075,
+          "volume_shares": 628777030,
+          "net_to_volume_pct": -8.999704553456732,
+          "by_category_shares": {
+            "Investment_Trust": -6984756,
+            "Dealer_Hedging": -1435355,
+            "Dealer_self": -3741741,
+            "Foreign_Investor": -44426223
+          },
+          "foreign_dealer_self_separate": 0
+        },
+        "20": {
+          "start": "2026-08-18",
+          "end": "2026-09-14",
+          "days": 20,
+          "net_shares": -63936186,
+          "net_lots": -63936.186,
+          "volume_shares": 2760099958,
+          "net_to_volume_pct": -2.3164445843595063,
+          "by_category_shares": {
+            "Investment_Trust": -48702690,
+            "Dealer_Hedging": -2654465,
+            "Dealer_self": -7405136,
+            "Foreign_Investor": -5173895
+          },
+          "foreign_dealer_self_separate": 0
+        },
+        "matched_holdings": {
+          "start": "2026-08-24",
+          "end": "2026-09-11",
+          "days": 15,
+          "net_shares": -23996934,
+          "net_lots": -23996.934,
+          "volume_shares": 2076343482,
+          "net_to_volume_pct": -1.1557304563542343,
+          "by_category_shares": {
+            "Investment_Trust": -19389609,
+            "Dealer_Hedging": -1680350,
+            "Dealer_self": -5705318,
+            "Foreign_Investor": 2778343
+          },
+          "foreign_dealer_self_separate": 0
+        }
+      },
+      "holdings": [
+        {
+          "date": "2026-08-21",
+          "custody_shares": 4720490802,
+          "above_1000_lots_shares": 3153270911,
+          "above_1000_lots_pct": 66.79964103868198,
+          "up_to_5_lots_shares": 571207573,
+          "up_to_5_lots_pct": 12.10059709803879,
+          "official_history_verified": true
+        },
+        {
+          "date": "2026-09-11",
+          "custody_shares": 4720490802,
+          "above_1000_lots_shares": 3119794727,
+          "above_1000_lots_pct": 66.09047359393627,
+          "up_to_5_lots_shares": 559928719,
+          "up_to_5_lots_pct": 11.86166317203217,
+          "official_history_verified": true
+        }
+      ],
+      "big_change_pp": -0.7091674447457166,
+      "small_change_pp": -0.2389339260066201,
+      "custody_share_change": 0
+    },
+    {
+      "stock_id": "6274",
+      "name": "台燿",
+      "flow": {
+        "5": {
+          "start": "2026-09-08",
+          "end": "2026-09-14",
+          "days": 5,
+          "net_shares": -1216873,
+          "net_lots": -1216.873,
+          "volume_shares": 30482743,
+          "net_to_volume_pct": -3.992006231197763,
+          "by_category_shares": {
+            "Investment_Trust": -4721000,
+            "Dealer_Hedging": -6960,
+            "Dealer_self": -47868,
+            "Foreign_Investor": 3558955
+          },
+          "foreign_dealer_self_separate": 0
+        },
+        "20": {
+          "start": "2026-08-18",
+          "end": "2026-09-14",
+          "days": 20,
+          "net_shares": -6860176,
+          "net_lots": -6860.176,
+          "volume_shares": 115397510,
+          "net_to_volume_pct": -5.944821513046512,
+          "by_category_shares": {
+            "Investment_Trust": -9546000,
+            "Dealer_Hedging": -216380,
+            "Dealer_self": -58905,
+            "Foreign_Investor": 2961109
+          },
+          "foreign_dealer_self_separate": 0
+        },
+        "matched_holdings": {
+          "start": "2026-08-24",
+          "end": "2026-09-11",
+          "days": 15,
+          "net_shares": -7112799,
+          "net_lots": -7112.799,
+          "volume_shares": 84959219,
+          "net_to_volume_pct": -8.372015519587109,
+          "by_category_shares": {
+            "Investment_Trust": -10851000,
+            "Dealer_Hedging": -52637,
+            "Dealer_self": 233132,
+            "Foreign_Investor": 3557706
+          },
+          "foreign_dealer_self_separate": 0
+        }
+      },
+      "holdings": [
+        {
+          "date": "2026-08-21",
+          "custody_shares": 299460093,
+          "above_1000_lots_shares": 162494123,
+          "above_1000_lots_pct": 54.26236309891215,
+          "up_to_5_lots_shares": 38929519,
+          "up_to_5_lots_pct": 12.99990212719262,
+          "official_history_verified": true
+        },
+        {
+          "date": "2026-09-11",
+          "custody_shares": 299493093,
+          "above_1000_lots_shares": 155852454,
+          "above_1000_lots_pct": 52.03874735101153,
+          "up_to_5_lots_shares": 45706397,
+          "up_to_5_lots_pct": 15.261252452322832,
+          "official_history_verified": true
+        }
+      ],
+      "big_change_pp": -2.2236157479006167,
+      "small_change_pp": 2.2613503251302127,
+      "custody_share_change": 33000
+    },
+    {
+      "stock_id": "6213",
+      "name": "聯茂",
+      "flow": {
+        "5": {
+          "start": "2026-09-08",
+          "end": "2026-09-14",
+          "days": 5,
+          "net_shares": 40975,
+          "net_lots": 40.975,
+          "volume_shares": 65312645,
+          "net_to_volume_pct": 0.06273670282377938,
+          "by_category_shares": {
+            "Investment_Trust": 31000,
+            "Dealer_Hedging": -18266,
+            "Dealer_self": -372041,
+            "Foreign_Investor": 400282
+          },
+          "foreign_dealer_self_separate": 0
+        },
+        "20": {
+          "start": "2026-08-18",
+          "end": "2026-09-14",
+          "days": 20,
+          "net_shares": -1432095,
+          "net_lots": -1432.095,
+          "volume_shares": 331136279,
+          "net_to_volume_pct": -0.4324790398457065,
+          "by_category_shares": {
+            "Investment_Trust": -5001200,
+            "Dealer_Hedging": -278671,
+            "Dealer_self": -650975,
+            "Foreign_Investor": 4498751
+          },
+          "foreign_dealer_self_separate": 0
+        },
+        "matched_holdings": {
+          "start": "2026-08-24",
+          "end": "2026-09-11",
+          "days": 15,
+          "net_shares": -7310927,
+          "net_lots": -7310.927,
+          "volume_shares": 272180719,
+          "net_to_volume_pct": -2.6860561713778117,
+          "by_category_shares": {
+            "Investment_Trust": -5834200,
+            "Dealer_Hedging": -174140,
+            "Dealer_self": -304538,
+            "Foreign_Investor": -998049
+          },
+          "foreign_dealer_self_separate": 0
+        }
+      },
+      "holdings": [
+        {
+          "date": "2026-08-21",
+          "custody_shares": 363617218,
+          "above_1000_lots_shares": 226321847,
+          "above_1000_lots_pct": 62.24178498610041,
+          "up_to_5_lots_shares": 43015755,
+          "up_to_5_lots_pct": 11.829955478070898,
+          "official_history_verified": true
+        },
+        {
+          "date": "2026-09-11",
+          "custody_shares": 363617218,
+          "above_1000_lots_shares": 216028497,
+          "above_1000_lots_pct": 59.41096469199651,
+          "up_to_5_lots_shares": 47897892,
+          "up_to_5_lots_pct": 13.17261384470523,
+          "official_history_verified": true
+        }
+      ],
+      "big_change_pp": -2.8308202941039013,
+      "small_change_pp": 1.342658366634332,
+      "custody_share_change": 0
+    },
+    {
+      "stock_id": "2472",
+      "name": "立隆電",
+      "flow": {
+        "5": {
+          "start": "2026-09-08",
+          "end": "2026-09-14",
+          "days": 5,
+          "net_shares": 111193,
+          "net_lots": 111.193,
+          "volume_shares": 9578614,
+          "net_to_volume_pct": 1.1608464439636046,
+          "by_category_shares": {
+            "Investment_Trust": -2641000,
+            "Dealer_Hedging": -33519,
+            "Dealer_self": -56287,
+            "Foreign_Investor": 2841999
+          },
+          "foreign_dealer_self_separate": 0
+        },
+        "20": {
+          "start": "2026-08-18",
+          "end": "2026-09-14",
+          "days": 20,
+          "net_shares": -1766662,
+          "net_lots": -1766.662,
+          "volume_shares": 47231379,
+          "net_to_volume_pct": -3.7404412858663303,
+          "by_category_shares": {
+            "Investment_Trust": -6180500,
+            "Dealer_Hedging": -53116,
+            "Dealer_self": -19506,
+            "Foreign_Investor": 4486460
+          },
+          "foreign_dealer_self_separate": 0
+        },
+        "matched_holdings": {
+          "start": "2026-08-24",
+          "end": "2026-09-11",
+          "days": 15,
+          "net_shares": -1701296,
+          "net_lots": -1701.296,
+          "volume_shares": 37106495,
+          "net_to_volume_pct": -4.584900837440992,
+          "by_category_shares": {
+            "Investment_Trust": -4046500,
+            "Dealer_Hedging": 2871,
+            "Dealer_self": -16506,
+            "Foreign_Investor": 2358839
+          },
+          "foreign_dealer_self_separate": 0
+        }
+      },
+      "holdings": [
+        {
+          "date": "2026-08-21",
+          "custody_shares": 164735137,
+          "above_1000_lots_shares": 81559933,
+          "above_1000_lots_pct": 49.50973695429652,
+          "up_to_5_lots_shares": 33345539,
+          "up_to_5_lots_pct": 20.241910503889645,
+          "official_history_verified": true
+        },
+        {
+          "date": "2026-09-11",
+          "custody_shares": 164735137,
+          "above_1000_lots_shares": 79919976,
+          "above_1000_lots_pct": 48.51422559596378,
+          "up_to_5_lots_shares": 34455786,
+          "up_to_5_lots_pct": 20.915869332721655,
+          "official_history_verified": true
+        }
+      ],
+      "big_change_pp": -0.9955113583327417,
+      "small_change_pp": 0.67395882883201,
+      "custody_share_change": 0
+    },
+    {
+      "stock_id": "2408",
+      "name": "南亞科",
+      "flow": {
+        "5": {
+          "start": "2026-09-08",
+          "end": "2026-09-14",
+          "days": 5,
+          "net_shares": 334160,
+          "net_lots": 334.16,
+          "volume_shares": 239598646,
+          "net_to_volume_pct": 0.13946656443125308,
+          "by_category_shares": {
+            "Investment_Trust": -4075147,
+            "Dealer_Hedging": -252431,
+            "Dealer_self": -981711,
+            "Foreign_Investor": 5643449
+          },
+          "foreign_dealer_self_separate": 0
+        },
+        "20": {
+          "start": "2026-08-18",
+          "end": "2026-09-14",
+          "days": 20,
+          "net_shares": -15962734,
+          "net_lots": -15962.734,
+          "volume_shares": 1495388240,
+          "net_to_volume_pct": -1.06746419244276,
+          "by_category_shares": {
+            "Investment_Trust": -7043894,
+            "Dealer_Hedging": -1146055,
+            "Dealer_self": -4382980,
+            "Foreign_Investor": -3389805
+          },
+          "foreign_dealer_self_separate": 0
+        },
+        "matched_holdings": {
+          "start": "2026-08-24",
+          "end": "2026-09-11",
+          "days": 15,
+          "net_shares": -25481510,
+          "net_lots": -25481.51,
+          "volume_shares": 1137991897,
+          "net_to_volume_pct": -2.239164449867783,
+          "by_category_shares": {
+            "Investment_Trust": -5610350,
+            "Dealer_Hedging": -750947,
+            "Dealer_self": -3442749,
+            "Foreign_Investor": -15677464
+          },
+          "foreign_dealer_self_separate": 0
+        }
+      },
+      "holdings": [
+        {
+          "date": "2026-08-21",
+          "custody_shares": 3450205894,
+          "above_1000_lots_shares": 2860383704,
+          "above_1000_lots_pct": 82.90472487379039,
+          "up_to_5_lots_shares": 205670156,
+          "up_to_5_lots_pct": 5.9610980422259985,
+          "official_history_verified": true
+        },
+        {
+          "date": "2026-09-11",
+          "custody_shares": 3450205894,
+          "above_1000_lots_shares": 2795925789,
+          "above_1000_lots_pct": 81.0364910065857,
+          "up_to_5_lots_shares": 222865781,
+          "up_to_5_lots_pct": 6.459492211394386,
+          "official_history_verified": true
+        }
+      ],
+      "big_change_pp": -1.8682338672046797,
+      "small_change_pp": 0.4983941691683871,
+      "custody_share_change": 0
+    },
+    {
+      "stock_id": "6442",
+      "name": "光聖",
+      "flow": {
+        "5": {
+          "start": "2026-09-08",
+          "end": "2026-09-14",
+          "days": 5,
+          "net_shares": -160694,
+          "net_lots": -160.694,
+          "volume_shares": 13235279,
+          "net_to_volume_pct": -1.2141338312550871,
+          "by_category_shares": {
+            "Investment_Trust": 271000,
+            "Dealer_Hedging": 11870,
+            "Dealer_self": -81574,
+            "Foreign_Investor": -361990
+          },
+          "foreign_dealer_self_separate": 0
+        },
+        "20": {
+          "start": "2026-08-18",
+          "end": "2026-09-14",
+          "days": 20,
+          "net_shares": 515099,
+          "net_lots": 515.099,
+          "volume_shares": 60498701,
+          "net_to_volume_pct": 0.8514215867213414,
+          "by_category_shares": {
+            "Investment_Trust": 559500,
+            "Dealer_Hedging": 67133,
+            "Dealer_self": 21340,
+            "Foreign_Investor": -132874
+          },
+          "foreign_dealer_self_separate": 0
+        },
+        "matched_holdings": {
+          "start": "2026-08-24",
+          "end": "2026-09-11",
+          "days": 15,
+          "net_shares": 782620,
+          "net_lots": 782.62,
+          "volume_shares": 47750358,
+          "net_to_volume_pct": 1.6389824763198633,
+          "by_category_shares": {
+            "Investment_Trust": 410500,
+            "Dealer_Hedging": 57341,
+            "Dealer_self": 87583,
+            "Foreign_Investor": 227196
+          },
+          "foreign_dealer_self_separate": 0
+        }
+      },
+      "holdings": [
+        {
+          "date": "2026-08-21",
+          "custody_shares": 81817552,
+          "above_1000_lots_shares": 29912653,
+          "above_1000_lots_pct": 36.56019065444539,
+          "up_to_5_lots_shares": 15710877,
+          "up_to_5_lots_pct": 19.20233081527543,
+          "official_history_verified": true
+        },
+        {
+          "date": "2026-09-11",
+          "custody_shares": 81817552,
+          "above_1000_lots_shares": 30987538,
+          "above_1000_lots_pct": 37.8739491007993,
+          "up_to_5_lots_shares": 14422797,
+          "up_to_5_lots_pct": 17.627998696416633,
+          "official_history_verified": true
+        }
+      ],
+      "big_change_pp": 1.3137584463539085,
+      "small_change_pp": -1.5743321188587984,
+      "custody_share_change": 0
+    },
+    {
+      "stock_id": "3017",
+      "name": "奇鋐",
+      "flow": {
+        "5": {
+          "start": "2026-09-08",
+          "end": "2026-09-14",
+          "days": 5,
+          "net_shares": -101906,
+          "net_lots": -101.906,
+          "volume_shares": 12616503,
+          "net_to_volume_pct": -0.8077198570792556,
+          "by_category_shares": {
+            "Investment_Trust": -701649,
+            "Dealer_Hedging": -54713,
+            "Dealer_self": -92295,
+            "Foreign_Investor": 746751
+          },
+          "foreign_dealer_self_separate": 0
+        },
+        "20": {
+          "start": "2026-08-18",
+          "end": "2026-09-14",
+          "days": 20,
+          "net_shares": 2995835,
+          "net_lots": 2995.835,
+          "volume_shares": 69446808,
+          "net_to_volume_pct": 4.313855577062664,
+          "by_category_shares": {
+            "Investment_Trust": 2032309,
+            "Dealer_Hedging": -81304,
+            "Dealer_self": -168309,
+            "Foreign_Investor": 1213139
+          },
+          "foreign_dealer_self_separate": 0
+        },
+        "matched_holdings": {
+          "start": "2026-08-24",
+          "end": "2026-09-11",
+          "days": 15,
+          "net_shares": 2969548,
+          "net_lots": 2969.548,
+          "volume_shares": 53900677,
+          "net_to_volume_pct": 5.5092962932543506,
+          "by_category_shares": {
+            "Investment_Trust": 2126107,
+            "Dealer_Hedging": 92020,
+            "Dealer_self": 12545,
+            "Foreign_Investor": 738876
+          },
+          "foreign_dealer_self_separate": 0
+        }
+      },
+      "holdings": [
+        {
+          "date": "2026-08-21",
+          "custody_shares": 394402407,
+          "above_1000_lots_shares": 215365869,
+          "above_1000_lots_pct": 54.605617302939024,
+          "up_to_5_lots_shares": 24566890,
+          "up_to_5_lots_pct": 6.228889470240986,
+          "official_history_verified": true
+        },
+        {
+          "date": "2026-09-11",
+          "custody_shares": 394402407,
+          "above_1000_lots_shares": 215556547,
+          "above_1000_lots_pct": 54.653963356770284,
+          "up_to_5_lots_shares": 22930299,
+          "up_to_5_lots_pct": 5.8139348525831895,
+          "official_history_verified": true
+        }
+      ],
+      "big_change_pp": 0.048346053831259894,
+      "small_change_pp": -0.41495461765779673,
+      "custody_share_change": 0
+    },
+    {
+      "stock_id": "3324",
+      "name": "雙鴻",
+      "flow": {
+        "5": {
+          "start": "2026-09-08",
+          "end": "2026-09-14",
+          "days": 5,
+          "net_shares": -334553,
+          "net_lots": -334.553,
+          "volume_shares": 6574846,
+          "net_to_volume_pct": -5.088377735387263,
+          "by_category_shares": {
+            "Investment_Trust": -681325,
+            "Dealer_Hedging": 297681,
+            "Dealer_self": 204930,
+            "Foreign_Investor": -155839
+          },
+          "foreign_dealer_self_separate": 0
+        },
+        "20": {
+          "start": "2026-08-18",
+          "end": "2026-09-14",
+          "days": 20,
+          "net_shares": 11110057,
+          "net_lots": 11110.057,
+          "volume_shares": 70784390,
+          "net_to_volume_pct": 15.695631480330622,
+          "by_category_shares": {
+            "Investment_Trust": 902556,
+            "Dealer_Hedging": 305739,
+            "Dealer_self": 456725,
+            "Foreign_Investor": 9445037
+          },
+          "foreign_dealer_self_separate": 0
+        },
+        "matched_holdings": {
+          "start": "2026-08-24",
+          "end": "2026-09-11",
+          "days": 15,
+          "net_shares": 11582746,
+          "net_lots": 11582.746,
+          "volume_shares": 64195181,
+          "net_to_volume_pct": 18.04301478642143,
+          "by_category_shares": {
+            "Investment_Trust": 903710,
+            "Dealer_Hedging": 438269,
+            "Dealer_self": 454718,
+            "Foreign_Investor": 9786049
+          },
+          "foreign_dealer_self_separate": 0
+        }
+      },
+      "holdings": [
+        {
+          "date": "2026-08-21",
+          "custody_shares": 93076837,
+          "above_1000_lots_shares": 26129678,
+          "above_1000_lots_pct": 28.073233730535986,
+          "up_to_5_lots_shares": 25026740,
+          "up_to_5_lots_pct": 26.888257923934393,
+          "official_history_verified": true
+        },
+        {
+          "date": "2026-09-11",
+          "custody_shares": 93574266,
+          "above_1000_lots_shares": 34811568,
+          "above_1000_lots_pct": 37.20207433954118,
+          "up_to_5_lots_shares": 14469698,
+          "up_to_5_lots_pct": 15.463330484473156,
+          "official_history_verified": true
+        }
+      ],
+      "big_change_pp": 9.128840609005191,
+      "small_change_pp": -11.424927439461237,
+      "custody_share_change": 497429
+    },
+    {
+      "stock_id": "3653",
+      "name": "健策",
+      "flow": {
+        "5": {
+          "start": "2026-09-08",
+          "end": "2026-09-14",
+          "days": 5,
+          "net_shares": 414690,
+          "net_lots": 414.69,
+          "volume_shares": 4555376,
+          "net_to_volume_pct": 9.103310023146278,
+          "by_category_shares": {
+            "Investment_Trust": 211888,
+            "Dealer_Hedging": -22962,
+            "Dealer_self": -45797,
+            "Foreign_Investor": 271561
+          },
+          "foreign_dealer_self_separate": 0
+        },
+        "20": {
+          "start": "2026-08-18",
+          "end": "2026-09-14",
+          "days": 20,
+          "net_shares": 2768455,
+          "net_lots": 2768.455,
+          "volume_shares": 28451184,
+          "net_to_volume_pct": 9.73054407858738,
+          "by_category_shares": {
+            "Investment_Trust": 912596,
+            "Dealer_Hedging": -139437,
+            "Dealer_self": -56546,
+            "Foreign_Investor": 2051842
+          },
+          "foreign_dealer_self_separate": 0
+        },
+        "matched_holdings": {
+          "start": "2026-08-24",
+          "end": "2026-09-11",
+          "days": 15,
+          "net_shares": 1001729,
+          "net_lots": 1001.729,
+          "volume_shares": 18011223,
+          "net_to_volume_pct": 5.561693395279155,
+          "by_category_shares": {
+            "Investment_Trust": -185769,
+            "Dealer_Hedging": -28888,
+            "Dealer_self": -40368,
+            "Foreign_Investor": 1256754
+          },
+          "foreign_dealer_self_separate": 0
+        }
+      },
+      "holdings": [
+        {
+          "date": "2026-08-21",
+          "custody_shares": 146732803,
+          "above_1000_lots_shares": 90486281,
+          "above_1000_lots_pct": 61.66738394549718,
+          "up_to_5_lots_shares": 5432585,
+          "up_to_5_lots_pct": 3.702365721180969,
+          "official_history_verified": true
+        },
+        {
+          "date": "2026-09-11",
+          "custody_shares": 146732803,
+          "above_1000_lots_shares": 94170004,
+          "above_1000_lots_pct": 64.17788120629032,
+          "up_to_5_lots_shares": 5152927,
+          "up_to_5_lots_pct": 3.511775754736996,
+          "official_history_verified": true
+        }
+      ],
+      "big_change_pp": 2.5104972607931444,
+      "small_change_pp": -0.19058996644397297,
+      "custody_share_change": 0
+    }
+  ],
+  "method": "Fixed representative cases, no sector-average ranking. Corporate-action-adjusted price change compared to corresponding exchange total-return index; descriptive differences, not expected returns. Data as-of is frozen."
+}

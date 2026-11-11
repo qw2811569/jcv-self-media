@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-09-18(Fri)",
+  "return_type": "unadjusted_close_to_close",
+  "formula": "(end_close / start_close - 1) * 100",
+  "selection_record": {
+    "report_date": "2026-05-28(Thu)",
+    "price_basis_date": "2026-05-27(Wed)",
+    "source": "docs/podcast/source-artifacts/2026-05-28-a-grade-doubler.md:1-9,19-25,43-63",
+    "note": "八檔由同一份2026-05-28報告分成A/B；報告明載資料基準為2026-05-27收盤，沒有各自不同選定日的證據。"
+  },
+  "official_price_sources": [
+    {
+      "date": "2026-05-27(Wed)",
+      "market": "TWSE",
+      "url": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20260527&type=ALLBUT0999&response=json",
+      "returned_date": "20260527",
+      "raw_sha256": "cb60f66a728c188c27c042349e6eec9202cef8027b5c16b8880142a7a92540a1",
+      "local_raw": null,
+      "archive_path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r71-sources/twse-mi-20260527.json.gz"
+    },
+    {
+      "date": "2026-05-27(Wed)",
+      "market": "TPEx",
+      "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date=2026%2F05%2F27&response=json",
+      "returned_date": "20260527",
+      "raw_sha256": "d20d9657e53d82ca0b78e238d0a2cbd33926f60f43f3d898f9ae90065fdb94f4",
+      "local_raw": null,
+      "archive_path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r71-sources/tpex-dailyquotes-20260527.json.gz"
+    },
+    {
+      "date": "2026-05-28(Thu)",
+      "market": "TWSE",
+      "url": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20260528&type=ALLBUT0999&response=json",
+      "returned_date": "20260528",
+      "raw_sha256": "7bf0d77db429fb4f9018d7883bd34a7a7f67499170ce3bae19f60da445a8d4c3",
+      "local_raw": null,
+      "archive_path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r71-sources/twse-mi-20260528.json.gz"
+    },
+    {
+      "date": "2026-05-28(Thu)",
+      "market": "TPEx",
+      "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?date=2026%2F05%2F28&response=json",
+      "returned_date": "20260528",
+      "raw_sha256": "1cfa68b4735ced0fe4135570054a3ba7a248611e6cd26b078c28a46e8f4d80e9",
+      "local_raw": null,
+      "archive_path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r71-sources/tpex-dailyquotes-20260528.json.gz"
+    },
+    {
+      "date": "2026-09-18(Fri)",
+      "market": "TWSE",
+      "path": "docs/self-media/podcast/.cache/official/mi_20260918.json",
+      "returned_date": "20260918",
+      "raw_sha256": "c983f0b81d790ad8f20bf83ce83986d3dd85b9eee3d9ad4dc4b6c6241d48dcd0"
+    },
+    {
+      "date": "2026-09-18(Fri)",
+      "market": "TPEx",
+      "path": "docs/self-media/podcast/.cache/official/tpexq_20260918.json",
+      "returned_date": "20260918",
+      "raw_sha256": "0acbb776858e35770553e50daf2bd723ecae59bbb5a5bc0584f45b7c76ee75f5"
+    }
+  ],
+  "stocks": [
+    {
+      "code": "2376",
+      "name": "技嘉",
+      "market": "TWSE",
+      "original_grade": "A",
+      "selection_price_date": "2026-05-27(Wed)",
+      "selection_close": 332.5,
+      "publication_date": "2026-05-28(Thu)",
+      "publication_close": 337.5,
+      "end_date": "2026-09-18(Fri)",
+      "end_close": 356.0,
+      "selection_basis_return_pct": 7.07,
+      "publication_day_return_pct": 5.48
+    },
+    {
+      "code": "3231",
+      "name": "緯創",
+      "market": "TWSE",
+      "original_grade": "A",
+      "selection_price_date": "2026-05-27(Wed)",
+      "selection_close": 145.0,
+      "publication_date": "2026-05-28(Thu)",
+      "publication_close": 144.5,
+      "end_date": "2026-09-18(Fri)",
+      "end_close": 186.5,
+      "selection_basis_return_pct": 28.62,
+      "publication_day_return_pct": 29.07
+    },
+    {
+      "code": "8086",
+      "name": "宏捷科",
+      "market": "TPEx",
+      "original_grade": "A",
+      "selection_price_date": "2026-05-27(Wed)",
+      "selection_close": 173.5,
+      "publication_date": "2026-05-28(Thu)",
+      "publication_close": 165.5,
+      "end_date": "2026-09-18(Fri)",
+      "end_close": 111.0,
+      "selection_basis_return_pct": -36.02,
+      "publication_day_return_pct": -32.93
+    },
+    {
+      "code": "2356",
+      "name": "英業達",
+      "market": "TWSE",
+      "original_grade": "B",
+      "selection_price_date": "2026-05-27(Wed)",
+      "selection_close": 62.0,
+      "publication_date": "2026-05-28(Thu)",
+      "publication_close": 63.9,
+      "end_date": "2026-09-18(Fri)",
+      "end_close": 61.7,
+      "selection_basis_return_pct": -0.48,
+      "publication_day_return_pct": -3.44
+    },
+    {
+      "code": "3324",
+      "name": "雙鴻",
+      "market": "TPEx",
+      "original_grade": "B",
+      "selection_price_date": "2026-05-27(Wed)",
+      "selection_close": 1035.0,
+      "publication_date": "2026-05-28(Thu)",
+      "publication_close": 1005.0,
+      "end_date": "2026-09-18(Fri)",
+      "end_close": 1480.0,
+      "selection_basis_return_pct": 43.0,
+      "publication_day_return_pct": 47.26
+    },
+    {
+      "code": "8210",
+      "name": "勤誠",
+      "market": "TWSE",
+      "original_grade": "B",
+      "selection_price_date": "2026-05-27(Wed)",
+      "selection_close": 1395.0,
+      "publication_date": "2026-05-28(Thu)",
+      "publication_close": 1325.0,
+      "end_date": "2026-09-18(Fri)",
+      "end_close": 902.0,
+      "selection_basis_return_pct": -35.34,
+      "publication_day_return_pct": -31.92
+    },
+    {
+      "code": "2451",
+      "name": "創見",
+      "market": "TWSE",
+      "original_grade": "B",
+      "selection_price_date": "2026-05-27(Wed)",
+      "selection_close": 321.0,
+      "publication_date": "2026-05-28(Thu)",
+      "publication_close": 322.0,
+      "end_date": "2026-09-18(Fri)",
+      "end_close": 283.0,
+      "selection_basis_return_pct": -11.84,
+      "publication_day_return_pct": -12.11
+    },
+    {
+      "code": "6446",
+      "name": "藥華藥",
+      "market": "TWSE",
+      "original_grade": "B",
+      "selection_price_date": "2026-05-27(Wed)",
+      "selection_close": 877.0,
+      "publication_date": "2026-05-28(Thu)",
+      "publication_close": 862.0,
+      "end_date": "2026-09-18(Fri)",
+      "end_close": 1180.0,
+      "selection_basis_return_pct": 34.55,
+      "publication_day_return_pct": 36.89
+    }
+  ],
+  "missing_or_limits": [
+    "原始研究只有單一報告日期2026-05-28與單一行情基準2026-05-27，沒有八檔各自不同的提名時間戳。",
+    "2026-05-27與2026-05-28官方回應因磁碟空間限制未另存raw檔；保留精確URL、回傳日期與raw SHA-256。",
+    "報酬為未還原收盤價差，未計現金股利、配股、稅費與交易成本。"
+  ],
+  "secondary_crosscheck": {
+    "scope": "same exchange, different endpoint; not an independent institution",
+    "path": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r71-sources/individual-monthly-crosscheck.json",
+    "result": "8/8 stocks × 3 dates matched primary closes"
+  }
+}

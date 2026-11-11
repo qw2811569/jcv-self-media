@@ -1,0 +1,9 @@
+{
+  "candidates": [
+    {"code":"3231","name":"緯創","space_label":"+47.05%","tier":"core_base","condition":"同窗 EPS 17.9406 × 15倍；Q3 利潤品質與 Q4 系統交貨延續","next_check":"Q3 營益率／歸母比例、Q4 平台交貨"},
+    {"code":"2344","name":"華邦電","space_label":"39.30–40.41%","tier":"conditional_base","condition":"同窗 EPS 30.176 × 8倍；CB 條款與轉換股數決定是否觸及上緣","next_check":"Q4 報價／成本、CB 發行與轉換條款"},
+    {"code":"3661","name":"世芯-KY","space_label":"+43.02%（25倍條件）","tier":"multiple_sensitive","condition":"條件 EPS 191.36 × 25倍；20倍只有約+14.4%","next_check":"9月營收、Q3 毛利21–27%、市場實際倍數"},
+    {"code":"2376","name":"技嘉","space_label":"+39.14–40.00%（外部橋）","tier":"external_bridge","condition":"年度 EPS 拆成條件窗口，外部目標期限尚未閉合","next_check":"Q3／Q4 營益率、伺服器組合與外部目標期限"},
+    {"code":"8210","name":"勤誠","space_label":"+41.13%（H2 1.5倍情境）","tier":"conditional_sensitivity","condition":"基準只有+29.39%；上行需2026H2 EPS達H1的1.5倍","next_check":"9月拉貨、CSP ASIC／水冷機櫃認列與Q4毛利"}
+  ]
+}

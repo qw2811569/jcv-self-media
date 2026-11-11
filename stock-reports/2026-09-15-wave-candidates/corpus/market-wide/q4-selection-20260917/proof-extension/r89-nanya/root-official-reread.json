@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-09-20T06:16:57.044600+00:00",
+  "sources": [
+    {
+      "url": "https://www.npc.com.tw/npcfile/public/report/finreport/20260814172944001.pdf",
+      "sha256": "e6841a45e67c30712ae0d811db3943131f1768ecf3f08d07eb3c3a6d79641cf2",
+      "bytes": 1570014,
+      "matches_archived_pdf": true
+    },
+    {
+      "url": "https://www.npc.com.tw/npcfile/public/report/premat/20260910134353986.pdf",
+      "sha256": "98ad1a7a6dfa6a89a33d1a757c9aa97358ce1cc3c13f0cae4cf94c5b43c8e0b6",
+      "bytes": 688692,
+      "matches_archived_pdf": true
+    }
+  ]
+}

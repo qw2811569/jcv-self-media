@@ -1,0 +1,107 @@
+[
+  {
+    "code": "2344",
+    "date": "20260821",
+    "url": "https://www.tdcc.com.tw/portal/zh/smWeb/qryStock",
+    "method": "POST",
+    "rows": 17,
+    "adjustments": [
+      {
+        "date": "20260821",
+        "stock_id": "2344",
+        "level": 16,
+        "label": "差異數調整（說明4）",
+        "holders": null,
+        "shares": -60000,
+        "percent": -0.0,
+        "is_adjustment": true
+      }
+    ],
+    "html": "2344-tdcc-20260821.html",
+    "response_sha256": "129b9df755a7c0a4476d9faf2d169bd07c64c4845e46c1e415a54b53dcbacc1b",
+    "saved_redacted_sha256": "b916a10b41f2e60e444bdfe507c5de8bdbfe522f366a5308256595691d6546d6",
+    "signed_share_reconciliation": "PASS"
+  },
+  {
+    "code": "2344",
+    "date": "20260911",
+    "url": "https://www.tdcc.com.tw/portal/zh/smWeb/qryStock",
+    "method": "POST",
+    "rows": 16,
+    "adjustments": [],
+    "html": "2344-tdcc-20260911.html",
+    "response_sha256": "f353d16e160575a660e8351854b79f0633bf19e47e17d99e3da7792a3b3c3ef1",
+    "saved_redacted_sha256": "5181d95de84fd90d6d7f56d55880fbe67d7cd4e4ff342d54e2f0e825a6091068",
+    "signed_share_reconciliation": "PASS"
+  },
+  {
+    "code": "6274",
+    "date": "20260821",
+    "url": "https://www.tdcc.com.tw/portal/zh/smWeb/qryStock",
+    "method": "POST",
+    "rows": 17,
+    "adjustments": [
+      {
+        "date": "20260821",
+        "stock_id": "6274",
+        "level": 16,
+        "label": "差異數調整（說明4）",
+        "holders": null,
+        "shares": -1000,
+        "percent": -0.0,
+        "is_adjustment": true
+      }
+    ],
+    "html": "6274-tdcc-20260821.html",
+    "response_sha256": "7dcc2c1369fec2a6751ca56210a07a23ca823100a68a04037ea7c91db23eab20",
+    "saved_redacted_sha256": "c54e767105a75e60a3df6872a9fbb1ca403fb1f027f793da714cfc32fffe2db0",
+    "signed_share_reconciliation": "PASS"
+  },
+  {
+    "code": "6274",
+    "date": "20260911",
+    "url": "https://www.tdcc.com.tw/portal/zh/smWeb/qryStock",
+    "method": "POST",
+    "rows": 16,
+    "adjustments": [],
+    "html": "6274-tdcc-20260911.html",
+    "response_sha256": "fb818aec6592b96d863bfeb79c08da79b43315a9b2103faadb5d6bb280d159a7",
+    "saved_redacted_sha256": "a10931802f079394dce7fc498a0e62a1bc1e0189a4a8cf49b923c043b2f35f6a",
+    "signed_share_reconciliation": "PASS"
+  },
+  {
+    "code": "3017",
+    "date": "20260821",
+    "url": "https://www.tdcc.com.tw/portal/zh/smWeb/qryStock",
+    "method": "POST",
+    "rows": 16,
+    "adjustments": [],
+    "html": "3017-tdcc-20260821.html",
+    "response_sha256": "89d9513e453e57a034200222455f9d41b09c07f1d4a15552e39fa66353fca4c6",
+    "saved_redacted_sha256": "e53135ccd21bb4c4745ce7a75f6608151e420a01e8a411a4a5b713858547319d",
+    "signed_share_reconciliation": "PASS"
+  },
+  {
+    "code": "3017",
+    "date": "20260911",
+    "url": "https://www.tdcc.com.tw/portal/zh/smWeb/qryStock",
+    "method": "POST",
+    "rows": 17,
+    "adjustments": [
+      {
+        "date": "20260911",
+        "stock_id": "3017",
+        "level": 16,
+        "label": "差異數調整（說明4）",
+        "holders": null,
+        "shares": -1000,
+        "percent": -0.0,
+        "is_adjustment": true
+      }
+    ],
+    "html": "3017-tdcc-20260911.html",
+    "response_sha256": "452fdc482f33d6571090814091018e0f5f5a0fea6f2773e42fdb56e116a6f03b",
+    "saved_redacted_sha256": "fdaba4487ee409810adfd5171ae6324f3e7e70ffb24a7d3d4bb7f22a60bd8f80",
+    "signed_share_reconciliation": "PASS"
+  }
+]

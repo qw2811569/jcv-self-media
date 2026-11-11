@@ -1,0 +1,23 @@
+{
+  "status": "HISTORICAL_INPUTS_REVIEWED_AND_CORRECTED_NOT_PUBLISHED",
+  "claude_review_completed": true,
+  "corrected_scripts_reexecuted_by_root": true,
+  "frozen_files_unchanged": {
+    "課堂主稿.json": true,
+    "奎叔完整備課-2026-09-15.html": true,
+    "分享教材/classroom.html": true
+  },
+  "files": {
+    "claude-review.md": "fffbc53e45a646d14d5a61d5ab8de39365322a18e8957e63c250706926ca095e",
+    "README.md": "a8cab5269114c045138267ed2d9511592df073198dc856a439d26da83468316d",
+    "root-response.md": "8c4a3b52a3eeed095a3355d7c59fcbb195cb05ff13939b61055574ebaee84e34",
+    "8046/README.md": "e182a09fc7f16c78c2087955af4d783e76009ad8161e5e39cfa06e0603dd24de",
+    "8046/inputs.json": "ba056d658099bff8f0ec1be0e62867c1c46a54e5df767ee4a7cad83972c6d7f0",
+    "8046/extract.py": "eecf3140f585ed832e6312e6828215206b6da1a10769ca40a844ee8dc2666cfc",
+    "8046/raw/8046-2026q2-mops.html": "f24dd4e28b20748cb921b1620d8589d466686521d36b968ff3496321c5f46b60",
+    "3491/inputs.json": "2ca6382bee3fea1fc0c6376ce61b000d72aea28b35d801515c4d14e302c4c6bd",
+    "3491/extract.py": "5908a5f93d62796d2b6e1c086863fa2e029ec7cbc05f69282e65dc98b46a0b38",
+    "3491/raw/3491-2026q2-mops.html": "c2c5b8531435447ef30a62a24fafd1825a2083daf330488749e102327409757b"
+  },
+  "remaining": "Forward quarterly assumptions and valuation adoption not completed; live map remains R93."
+}
