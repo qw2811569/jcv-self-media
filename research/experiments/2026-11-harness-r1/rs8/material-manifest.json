@@ -1,0 +1,459 @@
+{
+  "experiment_id": "2026-11-harness-r1",
+  "task": "RS-8",
+  "status": "PASS_MATERIALS_ONLY",
+  "custodian": "Pi rs-8-data (t92)",
+  "audited_start_utc": "2026-11-12T19:31:06.398635+00:00",
+  "audited_end_utc": "2026-11-12T19:31:06.771012+00:00",
+  "private_root": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-8-task/.tmp/rs8/private",
+  "custody_directory_mode": "0700",
+  "packet_directory_mode": "0700",
+  "file_modes": "0600",
+  "git_ignored": true,
+  "items": [
+    {
+      "group": "r90",
+      "source_path": "/home/chenkuichen/app/jcv-courses/lecture/新手投資講座/industry-map/archive/legacy-929/q4-selection-20260917/proof-extension/r90-abf/303720260729M001.pdf",
+      "expected_sha256": "40f687bb762d92d66a867d504f968d769d3521b533cea291f7113e5ba1ec4bc4",
+      "actual_sha256": "40f687bb762d92d66a867d504f968d769d3521b533cea291f7113e5ba1ec4bc4",
+      "size": 473300,
+      "status": "PASS",
+      "custody_path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-8-task/.tmp/rs8/private/custody/303720260729M001.pdf",
+      "custody_sha256": "40f687bb762d92d66a867d504f968d769d3521b533cea291f7113e5ba1ec4bc4",
+      "mode": "0o600",
+      "source_stat_before": {
+        "st_dev": 2049,
+        "st_ino": 10493295,
+        "st_mode": 33204,
+        "st_nlink": 1,
+        "st_uid": 1001,
+        "st_gid": 1002,
+        "st_size": 473300,
+        "st_atime_ns": 1794474336782984523,
+        "st_mtime_ns": 1792062662476989135,
+        "st_ctime_ns": 1792062662476989135
+      },
+      "source_stat_after_initial_hash": {
+        "st_dev": 2049,
+        "st_ino": 10493295,
+        "st_mode": 33204,
+        "st_nlink": 1,
+        "st_uid": 1001,
+        "st_gid": 1002,
+        "st_size": 473300,
+        "st_atime_ns": 1794474336782984523,
+        "st_mtime_ns": 1792062662476989135,
+        "st_ctime_ns": 1792062662476989135
+      },
+      "source_read_noatime": true,
+      "source_stat_after_copy": {
+        "st_dev": 2049,
+        "st_ino": 10493295,
+        "st_mode": 33204,
+        "st_nlink": 1,
+        "st_uid": 1001,
+        "st_gid": 1002,
+        "st_size": 473300,
+        "st_atime_ns": 1794474336782984523,
+        "st_mtime_ns": 1792062662476989135,
+        "st_ctime_ns": 1792062662476989135
+      },
+      "source_stat_final": {
+        "st_dev": 2049,
+        "st_ino": 10493295,
+        "st_mode": 33204,
+        "st_nlink": 1,
+        "st_uid": 1001,
+        "st_gid": 1002,
+        "st_size": 473300,
+        "st_atime_ns": 1794474336782984523,
+        "st_mtime_ns": 1792062662476989135,
+        "st_ctime_ns": 1792062662476989135
+      },
+      "source_sha256_after_copy": "40f687bb762d92d66a867d504f968d769d3521b533cea291f7113e5ba1ec4bc4",
+      "source_unchanged": true,
+      "source_atime_unchanged": true,
+      "source_copy_noatime": true,
+      "source_final_hash_noatime": true
+    },
+    {
+      "group": "r90",
+      "source_path": "/home/chenkuichen/app/jcv-courses/lecture/新手投資講座/industry-map/archive/legacy-929/q4-selection-20260917/proof-extension/r90-abf/303720260729E001.pdf",
+      "expected_sha256": "69840c6f7ae1550b1e159b9421efefd1675857e79459ce396cb6a8f8b031e4fa",
+      "actual_sha256": "69840c6f7ae1550b1e159b9421efefd1675857e79459ce396cb6a8f8b031e4fa",
+      "size": 398755,
+      "status": "PASS",
+      "custody_path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-8-task/.tmp/rs8/private/custody/303720260729E001.pdf",
+      "custody_sha256": "69840c6f7ae1550b1e159b9421efefd1675857e79459ce396cb6a8f8b031e4fa",
+      "mode": "0o600",
+      "source_stat_before": {
+        "st_dev": 2049,
+        "st_ino": 10493294,
+        "st_mode": 33204,
+        "st_nlink": 1,
+        "st_uid": 1001,
+        "st_gid": 1002,
+        "st_size": 398755,
+        "st_atime_ns": 1794474336781984501,
+        "st_mtime_ns": 1792062662469459986,
+        "st_ctime_ns": 1792062662469459986
+      },
+      "source_stat_after_initial_hash": {
+        "st_dev": 2049,
+        "st_ino": 10493294,
+        "st_mode": 33204,
+        "st_nlink": 1,
+        "st_uid": 1001,
+        "st_gid": 1002,
+        "st_size": 398755,
+        "st_atime_ns": 1794474336781984501,
+        "st_mtime_ns": 1792062662469459986,
+        "st_ctime_ns": 1792062662469459986
+      },
+      "source_read_noatime": true,
+      "source_stat_after_copy": {
+        "st_dev": 2049,
+        "st_ino": 10493294,
+        "st_mode": 33204,
+        "st_nlink": 1,
+        "st_uid": 1001,
+        "st_gid": 1002,
+        "st_size": 398755,
+        "st_atime_ns": 1794474336781984501,
+        "st_mtime_ns": 1792062662469459986,
+        "st_ctime_ns": 1792062662469459986
+      },
+      "source_stat_final": {
+        "st_dev": 2049,
+        "st_ino": 10493294,
+        "st_mode": 33204,
+        "st_nlink": 1,
+        "st_uid": 1001,
+        "st_gid": 1002,
+        "st_size": 398755,
+        "st_atime_ns": 1794474336781984501,
+        "st_mtime_ns": 1792062662469459986,
+        "st_ctime_ns": 1792062662469459986
+      },
+      "source_sha256_after_copy": "69840c6f7ae1550b1e159b9421efefd1675857e79459ce396cb6a8f8b031e4fa",
+      "source_unchanged": true,
+      "source_atime_unchanged": true,
+      "source_copy_noatime": true,
+      "source_final_hash_noatime": true
+    },
+    {
+      "group": "r90",
+      "source_path": "/home/chenkuichen/app/jcv-courses/lecture/新手投資講座/industry-map/archive/legacy-929/q4-selection-20260917/proof-extension/r90-abf/3037-q2-consolidated.html",
+      "expected_sha256": "b1667c9306cdb3307bad5f9fd178d90515f014a687181b2123b3987f431a3693",
+      "actual_sha256": "b1667c9306cdb3307bad5f9fd178d90515f014a687181b2123b3987f431a3693",
+      "size": 1075196,
+      "status": "PASS",
+      "custody_path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-8-task/.tmp/rs8/private/custody/3037-q2-consolidated.html",
+      "custody_sha256": "b1667c9306cdb3307bad5f9fd178d90515f014a687181b2123b3987f431a3693",
+      "mode": "0o600",
+      "source_stat_before": {
+        "st_dev": 2049,
+        "st_ino": 10493293,
+        "st_mode": 33204,
+        "st_nlink": 1,
+        "st_uid": 1001,
+        "st_gid": 1002,
+        "st_size": 1075196,
+        "st_atime_ns": 1794474336800984925,
+        "st_mtime_ns": 1792062662465323041,
+        "st_ctime_ns": 1792062662465323041
+      },
+      "source_stat_after_initial_hash": {
+        "st_dev": 2049,
+        "st_ino": 10493293,
+        "st_mode": 33204,
+        "st_nlink": 1,
+        "st_uid": 1001,
+        "st_gid": 1002,
+        "st_size": 1075196,
+        "st_atime_ns": 1794474336800984925,
+        "st_mtime_ns": 1792062662465323041,
+        "st_ctime_ns": 1792062662465323041
+      },
+      "source_read_noatime": true,
+      "source_stat_after_copy": {
+        "st_dev": 2049,
+        "st_ino": 10493293,
+        "st_mode": 33204,
+        "st_nlink": 1,
+        "st_uid": 1001,
+        "st_gid": 1002,
+        "st_size": 1075196,
+        "st_atime_ns": 1794474336800984925,
+        "st_mtime_ns": 1792062662465323041,
+        "st_ctime_ns": 1792062662465323041
+      },
+      "source_stat_final": {
+        "st_dev": 2049,
+        "st_ino": 10493293,
+        "st_mode": 33204,
+        "st_nlink": 1,
+        "st_uid": 1001,
+        "st_gid": 1002,
+        "st_size": 1075196,
+        "st_atime_ns": 1794474336800984925,
+        "st_mtime_ns": 1792062662465323041,
+        "st_ctime_ns": 1792062662465323041
+      },
+      "source_sha256_after_copy": "b1667c9306cdb3307bad5f9fd178d90515f014a687181b2123b3987f431a3693",
+      "source_unchanged": true,
+      "source_atime_unchanged": true,
+      "source_copy_noatime": true,
+      "source_final_hash_noatime": true
+    },
+    {
+      "group": "r97",
+      "source_path": "/home/chenkuichen/app/.retired/20261008/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r94-operating-inputs/8046/raw/8046-2026q2-mops.html",
+      "expected_sha256": "f24dd4e28b20748cb921b1620d8589d466686521d36b968ff3496321c5f46b60",
+      "actual_sha256": "f24dd4e28b20748cb921b1620d8589d466686521d36b968ff3496321c5f46b60",
+      "size": 514468,
+      "status": "PASS",
+      "custody_path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-8-task/.tmp/rs8/private/custody/8046-2026q2-mops.html",
+      "custody_sha256": "f24dd4e28b20748cb921b1620d8589d466686521d36b968ff3496321c5f46b60",
+      "mode": "0o600",
+      "source_stat_before": {
+        "st_dev": 2049,
+        "st_ino": 892250,
+        "st_mode": 33188,
+        "st_nlink": 1,
+        "st_uid": 1001,
+        "st_gid": 1002,
+        "st_size": 514468,
+        "st_atime_ns": 1794392260753706044,
+        "st_mtime_ns": 1789897771000000000,
+        "st_ctime_ns": 1791190678150438117
+      },
+      "source_stat_after_initial_hash": {
+        "st_dev": 2049,
+        "st_ino": 892250,
+        "st_mode": 33188,
+        "st_nlink": 1,
+        "st_uid": 1001,
+        "st_gid": 1002,
+        "st_size": 514468,
+        "st_atime_ns": 1794392260753706044,
+        "st_mtime_ns": 1789897771000000000,
+        "st_ctime_ns": 1791190678150438117
+      },
+      "source_read_noatime": true,
+      "source_stat_after_copy": {
+        "st_dev": 2049,
+        "st_ino": 892250,
+        "st_mode": 33188,
+        "st_nlink": 1,
+        "st_uid": 1001,
+        "st_gid": 1002,
+        "st_size": 514468,
+        "st_atime_ns": 1794392260753706044,
+        "st_mtime_ns": 1789897771000000000,
+        "st_ctime_ns": 1791190678150438117
+      },
+      "source_stat_final": {
+        "st_dev": 2049,
+        "st_ino": 892250,
+        "st_mode": 33188,
+        "st_nlink": 1,
+        "st_uid": 1001,
+        "st_gid": 1002,
+        "st_size": 514468,
+        "st_atime_ns": 1794392260753706044,
+        "st_mtime_ns": 1789897771000000000,
+        "st_ctime_ns": 1791190678150438117
+      },
+      "source_sha256_after_copy": "f24dd4e28b20748cb921b1620d8589d466686521d36b968ff3496321c5f46b60",
+      "source_unchanged": true,
+      "source_atime_unchanged": true,
+      "source_copy_noatime": true,
+      "source_final_hash_noatime": true
+    }
+  ],
+  "r97_search": {
+    "roots": [
+      "/home/chenkuichen/app/jcv-courses/lecture/新手投資講座/industry-map/archive/legacy-929",
+      "/home/chenkuichen/app/.retired/20261008/self-media"
+    ],
+    "known_relative_path": "q4-selection-20260917/proof-extension/r94-operating-inputs/8046/raw/8046-2026q2-mops.html",
+    "method": "僅列舉路徑及檔名；不搜尋檔案內容；不跟隨目錄符號連結",
+    "selection": "精確 basename",
+    "exact_matches": [
+      "/home/chenkuichen/app/jcv-courses/lecture/新手投資講座/industry-map/archive/legacy-929/q4-selection-20260917/proof-extension/r94-operating-inputs/8046/raw/8046-2026q2-mops.html",
+      "/home/chenkuichen/app/.retired/20261008/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r94-operating-inputs/8046/raw/8046-2026q2-mops.html"
+    ],
+    "fallback_matches_used": [],
+    "candidate_results": [
+      {
+        "group": "r97",
+        "source_path": "/home/chenkuichen/app/.retired/20261008/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r94-operating-inputs/8046/raw/8046-2026q2-mops.html",
+        "expected_sha256": "f24dd4e28b20748cb921b1620d8589d466686521d36b968ff3496321c5f46b60",
+        "actual_sha256": "f24dd4e28b20748cb921b1620d8589d466686521d36b968ff3496321c5f46b60",
+        "size": 514468,
+        "status": "PASS",
+        "custody_path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-8-task/.tmp/rs8/private/custody/8046-2026q2-mops.html",
+        "custody_sha256": "f24dd4e28b20748cb921b1620d8589d466686521d36b968ff3496321c5f46b60",
+        "mode": "0o600",
+        "source_stat_before": {
+          "st_dev": 2049,
+          "st_ino": 892250,
+          "st_mode": 33188,
+          "st_nlink": 1,
+          "st_uid": 1001,
+          "st_gid": 1002,
+          "st_size": 514468,
+          "st_atime_ns": 1794392260753706044,
+          "st_mtime_ns": 1789897771000000000,
+          "st_ctime_ns": 1791190678150438117
+        },
+        "source_stat_after_initial_hash": {
+          "st_dev": 2049,
+          "st_ino": 892250,
+          "st_mode": 33188,
+          "st_nlink": 1,
+          "st_uid": 1001,
+          "st_gid": 1002,
+          "st_size": 514468,
+          "st_atime_ns": 1794392260753706044,
+          "st_mtime_ns": 1789897771000000000,
+          "st_ctime_ns": 1791190678150438117
+        },
+        "source_read_noatime": true,
+        "source_stat_after_copy": {
+          "st_dev": 2049,
+          "st_ino": 892250,
+          "st_mode": 33188,
+          "st_nlink": 1,
+          "st_uid": 1001,
+          "st_gid": 1002,
+          "st_size": 514468,
+          "st_atime_ns": 1794392260753706044,
+          "st_mtime_ns": 1789897771000000000,
+          "st_ctime_ns": 1791190678150438117
+        },
+        "source_stat_final": {
+          "st_dev": 2049,
+          "st_ino": 892250,
+          "st_mode": 33188,
+          "st_nlink": 1,
+          "st_uid": 1001,
+          "st_gid": 1002,
+          "st_size": 514468,
+          "st_atime_ns": 1794392260753706044,
+          "st_mtime_ns": 1789897771000000000,
+          "st_ctime_ns": 1791190678150438117
+        },
+        "source_sha256_after_copy": "f24dd4e28b20748cb921b1620d8589d466686521d36b968ff3496321c5f46b60",
+        "source_unchanged": true,
+        "source_atime_unchanged": true,
+        "source_copy_noatime": true,
+        "source_final_hash_noatime": true
+      },
+      {
+        "group": "r97",
+        "source_path": "/home/chenkuichen/app/jcv-courses/lecture/新手投資講座/industry-map/archive/legacy-929/q4-selection-20260917/proof-extension/r94-operating-inputs/8046/raw/8046-2026q2-mops.html",
+        "expected_sha256": "f24dd4e28b20748cb921b1620d8589d466686521d36b968ff3496321c5f46b60",
+        "actual_sha256": "f24dd4e28b20748cb921b1620d8589d466686521d36b968ff3496321c5f46b60",
+        "size": 514468,
+        "status": "PASS",
+        "custody_path": null,
+        "custody_sha256": null,
+        "mode": null,
+        "source_stat_before": {
+          "st_dev": 2049,
+          "st_ino": 10493642,
+          "st_mode": 33204,
+          "st_nlink": 1,
+          "st_uid": 1001,
+          "st_gid": 1002,
+          "st_size": 514468,
+          "st_atime_ns": 1794474337311996339,
+          "st_mtime_ns": 1792062663650127828,
+          "st_ctime_ns": 1792062663650127828
+        },
+        "source_stat_after_initial_hash": {
+          "st_dev": 2049,
+          "st_ino": 10493642,
+          "st_mode": 33204,
+          "st_nlink": 1,
+          "st_uid": 1001,
+          "st_gid": 1002,
+          "st_size": 514468,
+          "st_atime_ns": 1794474337311996339,
+          "st_mtime_ns": 1792062663650127828,
+          "st_ctime_ns": 1792062663650127828
+        },
+        "source_read_noatime": true,
+        "source_unchanged": true
+      }
+    ],
+    "errors": []
+  },
+  "packet": {
+    "whitelist": {
+      "r90": [
+        {
+          "name": "303720260729M001.pdf",
+          "sha256": "40f687bb762d92d66a867d504f968d769d3521b533cea291f7113e5ba1ec4bc4"
+        },
+        {
+          "name": "303720260729E001.pdf",
+          "sha256": "69840c6f7ae1550b1e159b9421efefd1675857e79459ce396cb6a8f8b031e4fa"
+        },
+        {
+          "name": "3037-q2-consolidated.html",
+          "sha256": "b1667c9306cdb3307bad5f9fd178d90515f014a687181b2123b3987f431a3693"
+        }
+      ],
+      "r97": {
+        "name": "8046-2026q2-mops.html",
+        "sha256": "f24dd4e28b20748cb921b1620d8589d466686521d36b968ff3496321c5f46b60"
+      }
+    },
+    "packet_created": true,
+    "files": [
+      {
+        "path": "originals/r90/303720260729M001.pdf",
+        "sha256": "40f687bb762d92d66a867d504f968d769d3521b533cea291f7113e5ba1ec4bc4",
+        "expected_sha256": "40f687bb762d92d66a867d504f968d769d3521b533cea291f7113e5ba1ec4bc4",
+        "size": 473300,
+        "mode": "0o600",
+        "verified": true
+      },
+      {
+        "path": "originals/r90/303720260729E001.pdf",
+        "sha256": "69840c6f7ae1550b1e159b9421efefd1675857e79459ce396cb6a8f8b031e4fa",
+        "expected_sha256": "69840c6f7ae1550b1e159b9421efefd1675857e79459ce396cb6a8f8b031e4fa",
+        "size": 398755,
+        "mode": "0o600",
+        "verified": true
+      },
+      {
+        "path": "originals/r90/3037-q2-consolidated.html",
+        "sha256": "b1667c9306cdb3307bad5f9fd178d90515f014a687181b2123b3987f431a3693",
+        "expected_sha256": "b1667c9306cdb3307bad5f9fd178d90515f014a687181b2123b3987f431a3693",
+        "size": 1075196,
+        "mode": "0o600",
+        "verified": true
+      },
+      {
+        "path": "originals/r97/8046-2026q2-mops.html",
+        "sha256": "f24dd4e28b20748cb921b1620d8589d466686521d36b968ff3496321c5f46b60",
+        "expected_sha256": "f24dd4e28b20748cb921b1620d8589d466686521d36b968ff3496321c5f46b60",
+        "size": 514468,
+        "mode": "0o600",
+        "verified": true
+      }
+    ],
+    "extra_files": [],
+    "verification": "PASS"
+  },
+  "private_audit_path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-8-task/.tmp/rs8/private/data-audit.json",
+  "private_audit_sha256": "b6716bc29531a04ca7fbc108ef7da45d26a7261e80f359b3ca80afb07b4e2afa",
+  "private_packet_manifest_path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-8-task/.tmp/rs8/private/packet-manifest.json",
+  "private_packet_manifest_sha256": "9cb35d8473536f8031fafc54164d81575d56a1c17f702599705152d174dd1612",
+  "lead_independent_check": "PASS: exact four paths, expected hashes, directory/file modes, .tmp ignore",
+  "qualification_limit": "Only original bytes and whitelist export are qualified. H0 attachments, hidden grading and executor environment are not qualified."
+}

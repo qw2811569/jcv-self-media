@@ -1,0 +1,74 @@
+{
+  "experiment_id": "2026-11-harness-r1",
+  "snapshot_utc": "2026-11-12T19:35:53.485363+00:00",
+  "hard_limit_agent_minutes": 330,
+  "time_basis": "Conservative full terminal intervals, including startup, waiting, idle, failures, diagnostics and retries; overlapping intervals summed as agent budget, not calendar duration or active inference.",
+  "rs6": {
+    "charged_minutes": 58.01586666666667,
+    "basis": "Entire original snapshot-plus-reservations allowance remains charged. No subtraction after reading final proof.",
+    "source": "../cost-ledger.json snapshot_plus_reservations_upper_bound_minutes",
+    "final_proof_readback": {
+      "artifact": "proof-5ca2 v2",
+      "read_at_this_task": true,
+      "snapshot_utc": "2026-11-12T19:20:44.432000+00:00",
+      "snapshot_agent_minutes": 38.5217,
+      "reserved_not_spent": 10,
+      "with_reserve": 48.5217,
+      "private_readback_path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-8-task/.tmp/rs8/private/rs6-proof-readback.txt",
+      "sha256": "738bee310458a16e4047eb13a6593f280d7fc31e2a8c37117fbc9e91ae4a236a"
+    },
+    "exact_active_minutes": "unknown"
+  },
+  "rs8_roles": [
+    {
+      "role": "lead Codex",
+      "terminal": "t91",
+      "created_ms": 1794511647164,
+      "cutoff_utc": "2026-11-12T19:35:53.485363+00:00",
+      "charged_elapsed_minutes": 8.438689383951823,
+      "complete": false,
+      "model_requested": "gpt-6.1-sol xhigh",
+      "fixed_backend_version": "unknown"
+    },
+    {
+      "role": "Pi data custodian and mechanical cost snapshot",
+      "terminal": "t92",
+      "created_ms": 1794511734725,
+      "finished_ms": 1794512087228,
+      "charged_elapsed_minutes": 5.87505,
+      "complete": true,
+      "model_display": "gpt-6.1-sol medium",
+      "fixed_backend_version": "unknown",
+      "display_estimate_usd": 0.049,
+      "display_source": "hc read rs-8-data screen after turn 2; sub estimate, not invoice",
+      "billed_usd": "unknown"
+    }
+  ],
+  "rs8_elapsed_at_snapshot_minutes": 14.313739383951823,
+  "combined_charged_at_snapshot_minutes": 72.3296060506185,
+  "future_reserved_not_spent": [
+    {
+      "role": "Claude one fairness review",
+      "minutes": 15
+    },
+    {
+      "role": "lead wrap-up",
+      "minutes": 30
+    }
+  ],
+  "snapshot_plus_reservations_minutes": 117.3296060506185,
+  "executor_runs": 0,
+  "executor_minutes": 0,
+  "content_retries": 0,
+  "transport_retries": 0,
+  "diagnostic_attempts_included": 3,
+  "preparation_exact_active_minutes": "unknown",
+  "tokens": "unknown",
+  "billed_usd": "unknown",
+  "model_fixed_backend_versions": "unknown",
+  "calendar_experiment_timer_started": false,
+  "calendar_reason": "Complete isolation environment not accepted; task preparation elapsed still counted above.",
+  "final_supplement": "Final role intervals and reserve for tail will be attached to the proof, outside Git, so the sole reviewed commit stays unchanged.",
+  "pi_snapshot_path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-8-task/.tmp/rs8/private/cost-snapshot.json",
+  "pi_snapshot_sha256": "bc6fee6b7d352e4175f15092b1c3ccac73b196d792366ab9c93588d3185f22f2"
+}
