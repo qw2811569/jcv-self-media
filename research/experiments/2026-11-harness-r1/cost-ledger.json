@@ -1,0 +1,63 @@
+{
+  "status": "BLOCKED",
+  "snapshot_utc": "2026-11-12T19:10:16.216000+00:00",
+  "snapshot_ms": 1794510616216,
+  "time_source": "hc get t8s and hc get rs-6-data: parsed created_ms only; snapshot from local UTC clock",
+  "accounting_method": "Elapsed wall time since terminal creation, not measured active inference or verified vendor billing. Includes startup waiting, failed attempts and retries within each interval. Lead and Pi intervals overlap and must not be interpreted as distinct project wall time.",
+  "ledger": [
+    {
+      "role": "lead",
+      "terminal": "t8s",
+      "created_ms": 1794510229577,
+      "elapsed_seconds_at_snapshot": 386.639,
+      "conservative_billing_upper_bound_seconds": 446.639,
+      "upper_bound_basis": "Elapsed to snapshot plus 60 seconds conservatively allocated to final receipt writing and response; allowance is not claimed as already spent",
+      "tokens": "unknown",
+      "usd": "unknown"
+    },
+    {
+      "role": "Pi data custodian",
+      "terminal": "rs-6-data",
+      "created_ms": 1794510341903,
+      "elapsed_seconds_at_snapshot": 274.313,
+      "conservative_billing_upper_bound_seconds": 334.313,
+      "upper_bound_basis": "Terminal creation through snapshot includes startup waiting, original audit, stop interval, report corrections, failures and retries; add 60 seconds to cover writing this receipt and final response, not claimed as already spent",
+      "known_failed_tool_attempts": 1,
+      "known_corrective_tool_retries": 1,
+      "failure_note": "Ambiguous exact-text replacement failed without changing the report; retried with unique contexts. Both are included in elapsed time, not added again.",
+      "tokens": "unknown",
+      "usd": "unknown"
+    }
+  ],
+  "executor": 0,
+  "transport_retries": 0,
+  "combined_agent_elapsed_seconds_at_snapshot": 660.952,
+  "combined_agent_conservative_upper_bound_seconds": 780.952,
+  "upper_bound_cutoff_utc": "2026-11-12T19:11:16.216000+00:00",
+  "future_reservations_not_spent": [
+    {
+      "role": "Claude review",
+      "reserved_minutes": 15,
+      "reserved_seconds": 900
+    },
+    {
+      "role": "lead wrap-up",
+      "reserved_minutes": 30,
+      "reserved_seconds": 1800
+    }
+  ],
+  "tokens_total": "unknown",
+  "usd_total": "unknown",
+  "token_source": "unknown",
+  "usd_source": "unknown",
+  "limitations": "No trusted token, price or billing records available. The two terminal intervals include any failures/retries within their lifetimes; earlier or other-terminal activity is unknown. Reserved review and wrap-up time is excluded from elapsed totals. No original-file search resumed.",
+  "human_summary": "截至快照按terminal經過時間保守記帳；完整總帳含各角色，尚未發生的複審／收尾以預留上限分列。最終實際補充見proof；不以unknown冒充零。",
+  "hard_limit_agent_minutes": 330,
+  "planned_executor_runs": 10,
+  "actual_executor_runs": 0,
+  "snapshot_plus_reservations_upper_bound_minutes": 58.01586666666667,
+  "preparation_agent_minutes_exact": "unknown",
+  "calendar_experiment_timer_started": false,
+  "calendar_note": "隔離環境尚未驗收，設計的八小時實驗時計未啟動；任務前置時間照計入帳。",
+  "final_accounting_supplement": ".tmp/rs6/proof/cost-ledger-final.json；交件時由Pi補算，不進Git以保留受審head。"
+}
