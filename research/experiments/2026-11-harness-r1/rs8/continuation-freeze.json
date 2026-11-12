@@ -1,0 +1,35 @@
+{
+  "experiment_id": "2026-11-harness-r1",
+  "continuation_task": "RS-8",
+  "base_commit": "00752bc99fd6a6d81d0b84818303d91ba0d9c8bc",
+  "recorded_utc": "2026-11-12T19:30:08.107231+00:00",
+  "original_freeze": "../freeze.json",
+  "original_plan_sha256": "c9571a8ed89a58011bb8630c7c5f9d3f7831958db919f40374c7efe277eb9502",
+  "source_documents": [
+    {
+      "path": "research/docs/harness-evolution/final-design.md",
+      "sha256": "5d8558e3bb441bc390a94f2390ff20362823b69f268d45354557d38b287ec675"
+    },
+    {
+      "path": "research/docs/harness-evolution/review-of-proposals.md",
+      "sha256": "f3b1300a8192af6a72bd92d561c4e1f14ca9cb1a57c7d79e9db82aa3f4708d2c"
+    }
+  ],
+  "protocol_changed": false,
+  "latest_brief_clarification": "r90 三件合格後可獨立續行；r97 缺件／不符僅阻擋 r97。其餘角色、隔離、成功、停止與預算條件不變。",
+  "hard_limit_agent_minutes": 330,
+  "carry_forward_cost": "RS-6 cost-ledger.json 為快照加預留上界 58.01586666666667 分鐘；最終補充檔未定位，先全額占用，另追來源，不當成精確實耗。",
+  "executor_started": false,
+  "continuation_prerequisites": "PENDING",
+  "historical_files_immutable": [
+    "../freeze.json",
+    "../manifest.json",
+    "../failure-receipt.json",
+    "../cost-ledger.json",
+    "../runs.csv",
+    "../isolation-receipt.md"
+  ],
+  "private_root": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-8-task/.tmp/rs8/private",
+  "custodian_role": "Pi rs-8-data；主責不任 H1/H2/Hc 作者",
+  "note": "先提交續跑引用與預算邊界，不重寫 RS-6 判準，不宣稱前置已通過。"
+}
