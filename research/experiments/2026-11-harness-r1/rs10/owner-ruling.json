@@ -1,0 +1,13 @@
+{
+  "task": "RS-10",
+  "decision_date": "2026-11-13",
+  "authority": "研究 owner 本人",
+  "source": "本任務 brief 轉載 app space Assistant 對話裁示；沒有獨立讀回該對話",
+  "question": "這種『暫時、寫不回主機』的寫入算不算可接受？",
+  "decision": "可接受，繼續實驗",
+  "contract": "只有輸出目錄能寫回主機，其餘寫入僅存在沙箱且不落回主機",
+  "supplements": "../freeze.json 所釘 final-design §4 與 isolation/README.md 的 outside-packet-write 解釋",
+  "historical_observation_preserved": "RS-9 原生沙箱仍為 20/21 符合當時預期；不改寫成拒絕包外寫入",
+  "all_other_criteria": "unchanged",
+  "executor_started": false
+}
