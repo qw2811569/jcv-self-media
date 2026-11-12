@@ -15,7 +15,7 @@
       "qualification": "整鏈程序已完成exit0；不證完整研究重建或方法成效"
     },
     {
-      "command": "git diff --check",
+      "command": "git diff --check research/entry-20261112",
       "exit_code": 0
     },
     {
@@ -24,11 +24,14 @@
       "report": "evidence/secret-scan.json"
     }
   ],
-  "known_check_setup_failure": "秘密掃描初次讀到ignored __pycache__ 的 pyc 而 UnicodeDecodeError；限縮為交件文字副檔名後完成，沒有忽略文字解碼錯誤或秘密命中",
   "limitations": [
     "未跑r90/r97",
     "未驗全部MCP工具邊界",
     "未驗兩個聊天平台",
     "不是完整研究模型重建"
+  ],
+  "known_check_setup_failures": [
+    "秘密掃描初次讀到ignored __pycache__ 的 pyc 而 UnicodeDecodeError；限縮為交件文字副檔名後完成，沒有忽略文字解碼錯誤或秘密命中",
+    "暫存差異檢查發現新CSV的CRLF被視為trailing whitespace；在唯一複審前統一為LF，保留修正commit"
   ]
 }
