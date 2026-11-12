@@ -34,67 +34,67 @@ ALL PASS (1 組：收據對得上當前 producer，producer 自己不寫檔)
 > jcv-self-media@0.0.0 test:research-python
 > python3 research/scripts/research/test_validate_ledger.py && python3 research/scripts/research/test_report_guard.py && python3 research/scripts/research/test_check_module_names.py && python3 research/scripts/research/test_module_names_differential.py && python3 research/scripts/research/test_check_publication_contract.py && python3 research/scripts/research/test_output_sink.py && python3 research/scripts/research/test_validator_result.py && python3 research/scripts/research/test_publication_seam_checker.py && python3 research/scripts/research/test_input_freshness.py && python3 research/scripts/research/test_recompute_parity.py && python3 research/scripts/research/test_deterministic_xlsx.py && python3 research/scripts/research/test_check_raw_input_manifests.py && python3 .claude/skills/decision-calibration/scripts/test_validate_forecasts.py && python3 .claude/skills/decision-calibration/scripts/test_check_registry_commits.py
 
-PASS dates: 兩型皆驗且 PASS 
-PASS dates: 錯 weekday 抓到 
-PASS dates: 裸日期抓到 
-PASS dates: 空輸入=usage error 
-PASS ledger: 合規三筆 PASS 
-PASS ledger: confirmed 單源 FAIL 
-PASS ledger: confirmed 無一手源 FAIL 
-PASS ledger: type 缺 FAIL 
-PASS ledger: event 缺欄 FAIL 
-PASS ledger: sources.md 缺 FAIL 
-PASS ledger: 人機統計不一致 FAIL 
-PASS ledger: 無 anchored ledger_count FAIL 
-PASS ledger: origin 空白變體 FAIL 
-PASS ledger: claim_id 重複 FAIL 
-PASS ledger: corrected 缺修正欄 FAIL 
-PASS ledger: 空白 primary origin 不算一手 FAIL 
-PASS ledger: ledger_count 跨行 FAIL 
-PASS ledger: 零筆 FAIL 
-PASS ledger: verdict_ref 前綴碰撞 FAIL 
-PASS ledger: corroborator 空白 origin FAIL 
-PASS ledger: corroborator 非字串 origin FAIL 
-PASS ledger: corroborating_origins 非 list FAIL（一條訊息，不是逐字元） 
-PASS ledger: corroborating_origins 空 list PASS（不得誤擋） 
-PASS ledger: corroborating_origins = 空 dict（falsy 錯型別）FAIL 
-PASS ledger: corroborating_origins = 空字串（falsy 錯型別）FAIL 
-PASS ledger: corroborating_origins = 零（falsy 錯型別）FAIL 
-PASS ledger: corroborating_origins = False（falsy 錯型別）FAIL 
-PASS ledger: corroborating_origins 缺欄位 PASS（選填，不得誤擋） 
-PASS dates: 混合裸日期 FAIL 
-PASS dates: slug/URL 內日期放行 
-PASS dates: URL 外中文裸日期 FAIL 
-PASS dates: 零完整日期 FAIL 
-PASS datalock: 合規 PASS 
-PASS datalock: rerun_evidence 空 FAIL 
-PASS datalock: override key 孤兒 FAIL 
-PASS datalock: null root FAIL 
-PASS datalock: entry value = 空字串 FAIL 
-PASS datalock: entry value = 全空白 FAIL 
-PASS datalock: entry value = False FAIL 
-PASS datalock: entry value = True FAIL 
-PASS datalock: entry value = 空 list FAIL 
-PASS datalock: entry value = 空 dict FAIL 
-PASS datalock: 最後一筆 override 的 new_value 對不上 entry 現值 FAIL 
-PASS datalock: 相鄰 override 斷鏈（old_value 接不上前一筆 new_value）FAIL 
-PASS datalock: override old_value = 空 dict FAIL 
-PASS datalock: override old_value = 空字串 FAIL 
-PASS datalock: override new_value = 空 list FAIL 
-PASS datalock: new_value=True 不得因 True==1 被當成接上 entry value=1 
-PASS datalock: entry value = NaN FAIL 
-PASS datalock: entry value = Infinity FAIL 
-PASS datalock: 兩 key 交錯的合法鏈 PASS（不得誤擋） 
-PASS datalock: 完整 override 鏈 1→2→3 且尾端＝現值 PASS（不得誤擋） 
-PASS datalock: entry value = int PASS（不得誤擋） 
-PASS datalock: entry value = float PASS（不得誤擋） 
-PASS datalock: entry value = 字串 PASS（不得誤擋） 
-PASS datalock: entry value = 零 PASS（不得誤擋） 
-PASS datalock: artifacts scalar+空白 evidence FAIL 
-PASS datalock: lock_version=true FAIL 
-PASS datalock: asOf number FAIL 
-PASS datalock: entry 欄非字串 FAIL 
-PASS datalock: artifacts 元素/evidence 非字串 FAIL 
+PASS dates: 兩型皆驗且 PASS
+PASS dates: 錯 weekday 抓到
+PASS dates: 裸日期抓到
+PASS dates: 空輸入=usage error
+PASS ledger: 合規三筆 PASS
+PASS ledger: confirmed 單源 FAIL
+PASS ledger: confirmed 無一手源 FAIL
+PASS ledger: type 缺 FAIL
+PASS ledger: event 缺欄 FAIL
+PASS ledger: sources.md 缺 FAIL
+PASS ledger: 人機統計不一致 FAIL
+PASS ledger: 無 anchored ledger_count FAIL
+PASS ledger: origin 空白變體 FAIL
+PASS ledger: claim_id 重複 FAIL
+PASS ledger: corrected 缺修正欄 FAIL
+PASS ledger: 空白 primary origin 不算一手 FAIL
+PASS ledger: ledger_count 跨行 FAIL
+PASS ledger: 零筆 FAIL
+PASS ledger: verdict_ref 前綴碰撞 FAIL
+PASS ledger: corroborator 空白 origin FAIL
+PASS ledger: corroborator 非字串 origin FAIL
+PASS ledger: corroborating_origins 非 list FAIL（一條訊息，不是逐字元）
+PASS ledger: corroborating_origins 空 list PASS（不得誤擋）
+PASS ledger: corroborating_origins = 空 dict（falsy 錯型別）FAIL
+PASS ledger: corroborating_origins = 空字串（falsy 錯型別）FAIL
+PASS ledger: corroborating_origins = 零（falsy 錯型別）FAIL
+PASS ledger: corroborating_origins = False（falsy 錯型別）FAIL
+PASS ledger: corroborating_origins 缺欄位 PASS（選填，不得誤擋）
+PASS dates: 混合裸日期 FAIL
+PASS dates: slug/URL 內日期放行
+PASS dates: URL 外中文裸日期 FAIL
+PASS dates: 零完整日期 FAIL
+PASS datalock: 合規 PASS
+PASS datalock: rerun_evidence 空 FAIL
+PASS datalock: override key 孤兒 FAIL
+PASS datalock: null root FAIL
+PASS datalock: entry value = 空字串 FAIL
+PASS datalock: entry value = 全空白 FAIL
+PASS datalock: entry value = False FAIL
+PASS datalock: entry value = True FAIL
+PASS datalock: entry value = 空 list FAIL
+PASS datalock: entry value = 空 dict FAIL
+PASS datalock: 最後一筆 override 的 new_value 對不上 entry 現值 FAIL
+PASS datalock: 相鄰 override 斷鏈（old_value 接不上前一筆 new_value）FAIL
+PASS datalock: override old_value = 空 dict FAIL
+PASS datalock: override old_value = 空字串 FAIL
+PASS datalock: override new_value = 空 list FAIL
+PASS datalock: new_value=True 不得因 True==1 被當成接上 entry value=1
+PASS datalock: entry value = NaN FAIL
+PASS datalock: entry value = Infinity FAIL
+PASS datalock: 兩 key 交錯的合法鏈 PASS（不得誤擋）
+PASS datalock: 完整 override 鏈 1→2→3 且尾端＝現值 PASS（不得誤擋）
+PASS datalock: entry value = int PASS（不得誤擋）
+PASS datalock: entry value = float PASS（不得誤擋）
+PASS datalock: entry value = 字串 PASS（不得誤擋）
+PASS datalock: entry value = 零 PASS（不得誤擋）
+PASS datalock: artifacts scalar+空白 evidence FAIL
+PASS datalock: lock_version=true FAIL
+PASS datalock: asOf number FAIL
+PASS datalock: entry 欄非字串 FAIL
+PASS datalock: artifacts 元素/evidence 非字串 FAIL
 
 ALL PASS (61/61 executed)
 PASS 必要層齊全 → 放行

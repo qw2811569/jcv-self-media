@@ -22,6 +22,8 @@
 - `codex --help`／`codex exec --help` 沒有列 `--permission-profile`；本機 `codex sandbox --help` 才列 `-P, --permission-profile`。做題入口應由 home 內的 `default_permissions` 選政策，不能把 sandbox 子命令的旗標誤當 exec 旗標。
 - 完整自有設定：[config.toml](config.toml)。它沒有秘密或登入資料；除了封包及輸出，還必須讓 `:minimal` 系統工具與實際安裝的 Codex executable 可讀，否則連啟動都失敗。這些執行期例外已明列，不能稱「磁碟上只有兩個目錄可讀」。
 
+`.txt` help／檢查記錄只移除行尾空白；原始指紋見 [text-log-format.json](evidence/text-log-format.json)。原生驗收 JSON 保留原始 stdout／stderr，不做這項正規化。
+
 文件取回使用 `moli 1.1.19`；來源指紋與失敗網址在 [sources.json](sources.json)，沒有把整份網站文件納入 repo。
 
 ## 實跑與正負對照
