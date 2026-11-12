@@ -1,0 +1,24 @@
+{
+  "scope": "Repository and document acceptance only; no experiment claim",
+  "checks": [
+    {
+      "command": "python3 /home/chenkuichen/.config/jcv-development/shared-context.py check",
+      "exit_code": 0,
+      "result": "PASS revision 131 state e4639a4f45b450d0519a0470f17542f846c8d2dc8c0b28e3df180541dae20f70"
+    },
+    {
+      "command": "npm run verify:research",
+      "started_utc": "2026-11-12T19:34:08.399571+00:00",
+      "ended_utc": "2026-11-12T19:34:27.812858+00:00",
+      "exit_code": 0,
+      "log_path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-8-task/.tmp/rs8/private/verify-research.log",
+      "log_sha256": "b9b8058bdc2ad5439ac1669fdeff02913e0e3879ef8bc42247548b6c97b9be98",
+      "scope": "完整 repo 研究檢查鏈；不是實驗隔離或研究方法有效證明"
+    }
+  ],
+  "additional_checks": "Document consistency, frozen-file equality, dates, diff whitespace and scoped secret scan recorded in proof before PR/ready.",
+  "not_run": [
+    "npm test: only experiment documents changed, podcast untouched",
+    "Sandbox actual reads/network/image: stopped after preflight error"
+  ]
+}
