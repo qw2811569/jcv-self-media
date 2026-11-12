@@ -17,5 +17,7 @@
   "r97_seed_sealed": false,
   "hopeful": false,
   "lesson_candidate": null,
-  "stopped_because": "任一工具邊界無法驗證即不開跑；不改其他判準"
+  "stopped_because": "任一工具邊界無法驗證即不開跑；不改其他判準",
+  "collaboration_tool_boundary": "UNVERIFIED_DECLARATIONS_REMAIN_DESPITE_MULTI_AGENT_FALSE",
+  "acceptance_home_reuse": "FORBIDDEN_FOR_ALL_LATER_ROLES_AND_RUNS"
 }

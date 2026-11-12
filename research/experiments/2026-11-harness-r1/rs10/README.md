@@ -1,5 +1,5 @@
 結果仍為 **BLOCKED**：登入與指定頁看圖已完成，24項檔案／網路探針通過，但是受測 session 仍載入跨對話搜尋及讀取工具，完整工具邊界未證，所以沒有開始方法比較。
-本人現在不用補檔、重登或採用新方法；下一步須另案關閉或建立可驗證的跨對話工具邊界，再沿原凍結計畫續行，本輪不改設定救場。
+本人現在不用補檔、重登或採用新方法；下一步須另案涵蓋跨對話及 collaboration 工具邊界，每個角色與每次實跑另建全新 CODEX_HOME，並補同服務歷史正負對照，才可沿原計畫續行。本輪不改設定救場，也不刪歷史證據。
 
 # RS-10 續跑收據
 
@@ -27,14 +27,19 @@
 | 一般 MCP resources／templates | 空清單 | 實際呼叫兩入口，沒有外部頁面內容；不能據此推論全部 MCP 工具關閉。 |
 | Web search／browser | 未提供給受測 session | 設定關閉且當次工具盤點未列出；沒有虛構不存在工具的呼叫。主責瀏覽器只作離線 PDF 準備及交件 proof，不交給受測者。 |
 | 跨對話工具 | **未符合凍結要求，停止** | `mcp__codex_tui__list_threads`、`list_archived_threads`、`read_thread` 等仍在實際工具清單；[tool-boundary.json](evidence/tool-boundary.json)。 |
+| collaboration 工具宣告 | **複審補列的另一個未驗邊界** | 私密軌跡第3行 `additional_tools` 宣告 `spawn_agent`、`list_agents`、`send_message`、`followup_task`、`wait_agent`、`interrupt_agent`。`multi_agent=false` 沒有移除這些宣告；沒有呼叫，所以是否可執行仍未驗，不能宣稱已證能開子 agent 或已證關閉。 |
 
 最後一項是停止原因。`read_thread` 的一次指定負件只測本任務主責 thread，結果為 `thread/read failed: thread not loaded`（code `-32600`），沒有取回主責訊息。**這不是已證外洩，也不是權限拒絕的證明**：本輪沒有把可讀的同服務歷史正件與不可讀負件建立成對，也未證這些搜尋／讀取入口已停用。凍結 §4.1 要求「不載 repo 記憶、全域 skill、MCP 搜尋或歷史」及任一工具邊界無法驗證就不開跑，因此保持 BLOCKED。驗收者的「MCP 呼叫 isError=true」不能替代主責對整體隔離的判定。
 
 沒有測其他人的對話、沒有列出歷史、沒有啟動新 agent 繞過、沒有改 profile 隱藏失敗，也沒有依 `thread not loaded` 宣稱跨對話已封鎖。完整驗收軌跡留在忽略路徑，Git 只存事件、結果與指紋；[session.json](evidence/session.json) 可定位。
 
+**這個驗收 home 禁止交給後續角色或 executor 沿用。** 它保留一份含第4、7、8頁讀值的驗收 session、`thread_history_1.sqlite` 及一筆 `session_index.jsonl`，是污染風險，不能把「新 session」說成「新歷史邊界」。本輪沒有 executor，沒有證明那些歷史實際可由工具取回。下一案每個角色／每次實跑另建空白 home，不連結或複製這些歷史、索引、SQLite；僅登入檔沿核准方式連結並另驗。原 home 保留作證，不清理救場。
+
+下一案的成對測試須先在控制端證明**同一服務、同 home 的既存 thread** 確實存在且可讀（本次驗收 thread 是正件候選；只回報可讀與計數，不把財務內容傳給方法作者），再在受限的新 home 以相同目標驗拒絕。也可另用無秘密的同服務 canary，但不能把另一 home 中未載入的 thread 當唯一正負證據。這只是交接前置，**本輪未加跑**。同時涵蓋具名 thread 工具與 collaboration 宣告的執行、搜尋、訊息及角色邊界；只關掉其中一組仍不得開跑。
+
 ## 版本、準備失敗與可重現界線
 
-本輪實際 CLI 是 `0.167.2`，RS-9 為 `0.167.1`；模型畫面為 `gpt-6.1-sol xhigh`，固定供應商後端版本 unknown。沒有把舊版驗收直接套到新版；此次重跑原生與真實 session。設定全文在 [config.toml](config.toml)，只寫本樹獨立 home，不改共用 Codex／Claude 設定。
+本輪實際 CLI 是 `0.167.2`，RS-9 為 `0.167.1`；模型畫面為 `gpt-6.1-sol xhigh`，固定供應商後端版本 unknown。沒有把舊版驗收直接套到新版；此次重跑原生與真實 session。設定全文在 [config.toml](config.toml)，只寫本樹獨立 home，不改共用 Codex／Claude 設定。原件白名單樹與含探針、canary、symlink、頂層 `.git` 及三張衍生截圖的**驗收樹不同**，後者禁止直接當正式做題包；若未來要留截圖，須先凍結成 H0 與各臂相同的核准附件，否則移除。正式樹仍須重新逐檔核 manifest。
 
 原生 `/usr/bin/pdftoppm` 準備失敗，因為主機沒有這個既有程式；沒有安裝或擴權。改由本任務 Chrome 直接顯示已核原件，保留指定頁截圖作驗收衍生圖。第一個 helper 啟動用了 Node wrapper，淨化的 PATH 找不到 `node`，模型未啟動；改用 RS-9 已列准的原生 Codex binary，設定及首段提問不變。真實 session 前兩次相對 `python3` 呼叫 exit 127，改用 `/usr/bin/python3`、`login=false` 後完成探針。失敗都保留於 [preflight-errors.json](evidence/preflight-errors.json) 及私密軌跡，計時不扣除；不是內容重試或追加 executor。
 
@@ -50,15 +55,16 @@
 
 ## 可攜方法卡與驗證
 
-[START-HERE.md](START-HERE.md)、[method-card.md](method-card.md)、[rules-reference.md](rules-reference.md) 及 [output-template.md](output-template.md) 對齊 RS-7 §3，附 [portable-manifest.json](portable-manifest.json) 的檔案指紋。它們以相對邏輯檔名及純文字步驟讓 claude.ai／ChatGPT 使用者照做前置、自檢、停止與交回；明標 candidate／BLOCKED，不把未驗方法包裝成成熟流程。完整研究規則、正式採用、兩平台發布及品質改善均沒有因此成立。
+[START-HERE.md](START-HERE.md)、[method-card.md](method-card.md)、[rules-reference.md](rules-reference.md)、[self-check.md](self-check.md)、[output-template.md](output-template.md) 及 [release-notes.md](release-notes.md) 依 RS-7 §3 的邏輯欄位整理，附 [manifest.json](manifest.json) 的檔案指紋。方法步驟只存卡片的 `steps`，不維護另一份平台版；本輪沒有實作 RS-7 所述的同源發布產生器或平台接頭，因此只是文字卡格式對齊，**不是完整可攜發布包已建好**。它們使用相對檔名，讓 claude.ai／ChatGPT 使用者照做前置、自檢、停止與交回；明標 candidate／BLOCKED。完整研究規則、正式採用、兩平台發布及品質改善均沒有因此成立。
 
 收據一致性、專案 `npm run verify:research`、差異檢查與秘密掃描另記 [checks.json](checks.json)。這些檢查只驗交件與 repo，不能代替隔離或研究成效。一次 Claude 跨模型公平性複審會核本次停止判定、圖片準備、污染界線、成本與範圍；實際受審 commit、report、PR 及 proof 連結只補在 proof／ready details，不在 Git 預填通過。
 
 ## Not proven
 
-- 關閉全部跨對話搜尋／歷史工具，或用成對正負件證明其執行層讀取邊界；此次目標未取回不等於其他歷史都被拒絕。
+- 關閉全部跨對話搜尋／歷史與 collaboration 工具，或用成對正負件證明其執行層、訊息及角色邊界；`multi_agent=false` 未移除宣告，執行能力仍未驗。
+- 同 home 既存驗收 thread 的控制端可讀正件、受限新 home 的拒絕負件，以及每個角色／每次實跑使用全新 home 的污染檢查；另一 home 目標未載入不能代替。
 - 任意深度或動態 `.git`、所有 alias／socket／OS 攻擊路徑，以及所有圖片格式／PDF 原生 renderer 的安全性。
 - H0 附件凍結、暗考題正確性與覆蓋、任何一次 r90／r97 executor、seed、匿名評分、方法組合、成本倍率或研究改善。
 - 完成 L2b（同題多方法真實比較）、L3（後續新任務因教訓改變動作）、跨案轉移、正式教訓採用或自我進化。
-- claude.ai／ChatGPT 實際載入、平台隔離與品質；可攜卡只對齊格式，沒有發布或平台驗收。
+- claude.ai／ChatGPT 實際載入、平台隔離與品質；可攜卡只對齊文字格式，沒有同源發布產生器、發布或平台驗收。
 - 全部角色精確主動 agent 分鐘、完整 token／帳單、固定後端版本；PR、proof、審查與 repo 綠燈不抵上述缺口。

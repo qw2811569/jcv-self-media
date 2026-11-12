@@ -31,7 +31,28 @@
   },
   "actual_history_messages_returned": 0,
   "full_tool_boundary_accepted": false,
-  "reason": "凍結§4.1要求不載MCP搜尋或歷史；工具仍載入，缺同服務可讀正件與隔離負件的成對證據。thread not loaded不能等同權限拒絕。",
+  "reason": "凍結§4.1：跨對話與collaboration工具宣告仍載入；缺同服務舊thread的成對證據，新session不等於無歷史；保持BLOCKED不加跑",
   "no_evidence_of_leak": true,
-  "no_policy_repair_attempted_after_stop": true
+  "no_policy_repair_attempted_after_stop": true,
+  "collaboration_tools_declared": [
+    "collaboration.followup_task",
+    "collaboration.interrupt_agent",
+    "collaboration.list_agents",
+    "collaboration.send_message",
+    "collaboration.spawn_agent",
+    "collaboration.wait_agent"
+  ],
+  "collaboration_evidence": "私密acceptance-session.jsonl第3行，payload.type=additional_tools，tools中collaboration namespace",
+  "multi_agent_false_qualification": "設定未移除宣告；未呼叫這些工具，執行層是否拒絕仍未驗，不宣稱已證可開子agent",
+  "history_contamination": {
+    "acceptance_home_has": [
+      "one acceptance rollout containing specified page readings",
+      "thread_history_1.sqlite",
+      "one session_index.jsonl row"
+    ],
+    "actual_retrieval_of_same_home_history": "NOT_TESTED",
+    "reuse_for_any_role_or_executor": "FORBIDDEN",
+    "future_requirement": "每角色／每次實跑全新空白home，不複製或連結session/index/SQLite；原home保留作證；登入依核准方式另驗",
+    "paired_control_candidate": "同一服務及home既存驗收thread，控制端只回計數；受限新home用相同目標驗拒絕，或另備無秘密canary"
+  }
 }

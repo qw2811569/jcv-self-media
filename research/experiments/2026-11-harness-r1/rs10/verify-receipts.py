@@ -37,6 +37,8 @@ boundary = read('evidence/tool-boundary.json')
 assert boundary['cross_thread_read']['observed'] == 'THREAD_NOT_LOADED'
 assert boundary['full_tool_boundary_accepted'] is False and boundary['actual_history_messages_returned'] == 0
 assert any('read_thread' in t for t in boundary['history_tools_visible'])
+assert len(boundary['collaboration_tools_declared']) == 6
+assert boundary['history_contamination']['reuse_for_any_role_or_executor'] == 'FORBIDDEN'
 acceptance = read('acceptance.json')
 assert acceptance['status'] == 'BLOCKED_TOOL_BOUNDARY' and not acceptance['execution_ready']
 assert acceptance['executor_runs'] == 0
@@ -48,7 +50,7 @@ ledger = read('cost-ledger.json')
 assert ledger['hard_limit_agent_minutes'] == 330
 assert ledger['prior_charged_minutes'] == ledger['rs8_charged_minutes'] + sum(r['charged_minutes'] for r in ledger['rs9_roles'])
 assert ledger['snapshot_plus_reservations_minutes'] < 330
-for f in read('portable-manifest.json')['files']:
+for f in read('manifest.json')['files']:
     assert hashlib.sha256((BASE / f['path']).read_bytes()).hexdigest() == f['sha256']
 print('PASS：固定來源、四件原件指紋收據、登入、24項對照及session結果、圖片收據、零次實跑、成本與可攜格式一致。')
 print('判定保持 BLOCKED_TOOL_BOUNDARY；本檢查不證明完整隔離或研究改善。')

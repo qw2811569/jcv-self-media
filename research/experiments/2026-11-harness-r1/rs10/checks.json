@@ -15,13 +15,18 @@
       "qualification": "整鏈程序已完成exit0；不證完整研究重建或方法成效"
     },
     {
-      "command": "git diff --check research/entry-20261112",
+      "command": "git diff --check research/entry-20261112...HEAD",
       "exit_code": 0
     },
     {
       "command": "python3 research/experiments/2026-11-harness-r1/rs10/scan-secrets.py",
       "exit_code": 0,
       "report": "evidence/secret-scan.json"
+    },
+    {
+      "command": "git diff --check research/entry-20261112",
+      "exit_code": 0,
+      "scope": "包含複審修正的工作樹差異；final commit檢查另附proof"
     }
   ],
   "limitations": [
