@@ -1,0 +1,41 @@
+{
+  "package_id": "2026-11-harness-r1-rs10-draft",
+  "version": "0.3.0-draft",
+  "status": "candidate",
+  "validation_result": "BLOCKED_TOOL_BOUNDARY",
+  "spec_source": {
+    "repo": "qw2811569/jcv-self-media",
+    "commit": "01222f8ddf8046fb01cd8f10f42106d345804b32",
+    "path": "research/docs/harness-evolution/portable-design.md",
+    "sections": [
+      "3.1",
+      "3.2",
+      "3.4"
+    ],
+    "sha256": "c4bf8d1b7f6547a942ef77b2c88005a42b94afcdba1d278627599f59cd55e4c9"
+  },
+  "files": [
+    {
+      "path": "START-HERE.md",
+      "sha256": "18f6cb10f8b847fb9e4e40fb95f0235c66e5d272835064703e25bb073ed5cf1d"
+    },
+    {
+      "path": "method-card.md",
+      "sha256": "09be98d92d2b13a1a90c20e65c6759e9e1925303fba98cc316aac98b3ef6e4fb"
+    },
+    {
+      "path": "rules-reference.md",
+      "sha256": "a343c51e91de97177371b36cf2682918a96794c170c760da1907a8056cc4e9b7"
+    },
+    {
+      "path": "output-template.md",
+      "sha256": "75b3b045b30ff85e26c620f31f802feee2b14e9c174d39cd2f08b4d6148778d3"
+    }
+  ],
+  "released": false,
+  "claude_chatgpt_load_tested": false,
+  "lesson_candidates": [],
+  "originals_included": false,
+  "hidden_answers_included": false,
+  "scope": "文字卡與格式；不取代PLAYBOOK，不散發原件，不把整份收據交給executor"
+}

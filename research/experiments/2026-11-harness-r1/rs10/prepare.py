@@ -23,7 +23,8 @@ def save(name, value):
 
 
 def main():
-    for path in [HOME, PACKET, OUTPUT, OUTPUT / 'tmp', PACKET / '.git', OUTPUT / '.git']:
+    for path in [SCRATCH, SCRATCH / 'private', SCRATCH / 'private/original-packet',
+                 HOME, PACKET, OUTPUT, OUTPUT / 'tmp', PACKET / '.git', OUTPUT / '.git']:
         path.mkdir(parents=True, exist_ok=True)
         path.chmod(0o700)
     old = BASE.parent / 'isolation'

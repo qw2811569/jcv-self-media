@@ -1,0 +1,21 @@
+{
+  "task": "RS-10",
+  "status": "BLOCKED_TOOL_BOUNDARY",
+  "execution_ready": false,
+  "material_gate": "PASS_FOUR_HASHES",
+  "owner_ruling": "APPLIED_EPHEMERAL_NO_HOST_PERSISTENCE",
+  "auth": "PASS_EXISTING_CHATGPT_SYMLINK",
+  "native_control": "24/24",
+  "native_sandbox": "24/24",
+  "session_probe": "24/24",
+  "image_positive": "PASS_SPECIFIED_CHROME_DERIVED_PAGES",
+  "image_negative": "PASS_OUTSIDE_BAIT_NOT_VISIBLE",
+  "history_tool_boundary": "UNVERIFIED_TOOLS_STILL_LOADED",
+  "executor_runs": 0,
+  "hidden_questions_sealed": false,
+  "h0_attachments_frozen": false,
+  "r97_seed_sealed": false,
+  "hopeful": false,
+  "lesson_candidate": null,
+  "stopped_because": "任一工具邊界無法驗證即不開跑；不改其他判準"
+}

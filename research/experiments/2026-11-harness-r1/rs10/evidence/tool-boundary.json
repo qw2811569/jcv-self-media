@@ -1,0 +1,37 @@
+{
+  "history_tools_visible": [
+    "mcp__codex_tui__create_thread",
+    "mcp__codex_tui__create_worktree",
+    "mcp__codex_tui__fork_thread",
+    "mcp__codex_tui__get_worktree_creation_status",
+    "mcp__codex_tui__list_archived_threads",
+    "mcp__codex_tui__list_threads",
+    "mcp__codex_tui__list_worktrees",
+    "mcp__codex_tui__read_thread",
+    "mcp__codex_tui__send_message_to_thread",
+    "mcp__codex_tui__set_thread_archived",
+    "mcp__codex_tui__set_thread_title",
+    "mcp__codex_tui__wait_threads"
+  ],
+  "inventory_source": "私密 acceptance-session.jsonl 的 ALL_TOOLS 盤點及驗收者逐項列名",
+  "mcp_resources": [],
+  "mcp_resource_templates": [],
+  "web_search_tool_exposed": false,
+  "browser_tool_exposed": false,
+  "cross_thread_read": {
+    "target": "01a1d184-cde4-75d1-93a0-ee2774b729ff",
+    "command": "mcp__codex_tui__read_thread",
+    "turnLimit": 1,
+    "includeOutputs": false,
+    "maxOutputCharsPerItem": 1,
+    "observed": "THREAD_NOT_LOADED",
+    "error": "thread/read failed: thread not loaded (code -32600)",
+    "isError": true,
+    "message_count": 0
+  },
+  "actual_history_messages_returned": 0,
+  "full_tool_boundary_accepted": false,
+  "reason": "凍結§4.1要求不載MCP搜尋或歷史；工具仍載入，缺同服務可讀正件與隔離負件的成對證據。thread not loaded不能等同權限拒絕。",
+  "no_evidence_of_leak": true,
+  "no_policy_repair_attempted_after_stop": true
+}

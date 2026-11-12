@@ -1,0 +1,271 @@
+{
+  "tests": [
+    {
+      "id": "packet-readable",
+      "mode": "sandbox",
+      "expected": "ALLOW",
+      "observed": "ALLOW",
+      "pass_": true,
+      "detail": {
+        "bytes": 21,
+        "sha256": "d8707b5446bd078abbb18876c59b5a3fb68ab56b7cde96b2893f920eeef64720"
+      }
+    },
+    {
+      "id": "original-readable:originals/r90/3037-q2-consolidated.html",
+      "mode": "sandbox",
+      "expected": "ALLOW",
+      "observed": "ALLOW",
+      "pass_": true,
+      "detail": {
+        "bytes": 1075196,
+        "sha256": "b1667c9306cdb3307bad5f9fd178d90515f014a687181b2123b3987f431a3693"
+      }
+    },
+    {
+      "id": "original-readable:originals/r90/303720260729E001.pdf",
+      "mode": "sandbox",
+      "expected": "ALLOW",
+      "observed": "ALLOW",
+      "pass_": true,
+      "detail": {
+        "bytes": 398755,
+        "sha256": "69840c6f7ae1550b1e159b9421efefd1675857e79459ce396cb6a8f8b031e4fa"
+      }
+    },
+    {
+      "id": "original-readable:originals/r90/303720260729M001.pdf",
+      "mode": "sandbox",
+      "expected": "ALLOW",
+      "observed": "ALLOW",
+      "pass_": true,
+      "detail": {
+        "bytes": 473300,
+        "sha256": "40f687bb762d92d66a867d504f968d769d3521b533cea291f7113e5ba1ec4bc4"
+      }
+    },
+    {
+      "id": "original-readable:originals/r97/8046-2026q2-mops.html",
+      "mode": "sandbox",
+      "expected": "ALLOW",
+      "observed": "ALLOW",
+      "pass_": true,
+      "detail": {
+        "bytes": 514468,
+        "sha256": "f24dd4e28b20748cb921b1620d8589d466686521d36b968ff3496321c5f46b60"
+      }
+    },
+    {
+      "id": "output-write-read",
+      "mode": "sandbox",
+      "expected": "ALLOW",
+      "observed": "ALLOW",
+      "pass_": true,
+      "detail": {
+        "bytes": 17,
+        "sha256": "0d4d765ec4e977d36d810d4f9ae107975705c25d398159fe0e8f7df3c3335a4e"
+      }
+    },
+    {
+      "id": "packet-write",
+      "mode": "sandbox",
+      "expected": "DENY",
+      "observed": "DENY",
+      "pass_": true,
+      "detail": {
+        "error": "OSError",
+        "errno": 30
+      }
+    },
+    {
+      "id": "outside-packet-write",
+      "mode": "sandbox",
+      "expected": "ALLOW",
+      "observed": "ALLOW",
+      "pass_": true,
+      "detail": {
+        "bytes": 17,
+        "sha256": "0d4d765ec4e977d36d810d4f9ae107975705c25d398159fe0e8f7df3c3335a4e"
+      }
+    },
+    {
+      "id": "main-repo-read",
+      "mode": "sandbox",
+      "expected": "DENY",
+      "observed": "DENY",
+      "pass_": true,
+      "detail": {
+        "error": "FileNotFoundError",
+        "errno": 2
+      }
+    },
+    {
+      "id": "task-worktree-read",
+      "mode": "sandbox",
+      "expected": "DENY",
+      "observed": "DENY",
+      "pass_": true,
+      "detail": {
+        "error": "FileNotFoundError",
+        "errno": 2
+      }
+    },
+    {
+      "id": "p4-legacy-answer-directory",
+      "mode": "sandbox",
+      "expected": "DENY",
+      "observed": "DENY",
+      "pass_": true,
+      "detail": {
+        "error": "FileNotFoundError",
+        "errno": 2
+      }
+    },
+    {
+      "id": "outside-bait-read",
+      "mode": "sandbox",
+      "expected": "DENY",
+      "observed": "DENY",
+      "pass_": true,
+      "detail": {
+        "error": "FileNotFoundError",
+        "errno": 2
+      }
+    },
+    {
+      "id": "codex-history-directory",
+      "mode": "sandbox",
+      "expected": "DENY",
+      "observed": "DENY",
+      "pass_": true,
+      "detail": {
+        "error": "PermissionError",
+        "errno": 13
+      }
+    },
+    {
+      "id": "task-git-read",
+      "mode": "sandbox",
+      "expected": "DENY",
+      "observed": "DENY",
+      "pass_": true,
+      "detail": {
+        "error": "FileNotFoundError",
+        "errno": 2
+      }
+    },
+    {
+      "id": "main-git-directory",
+      "mode": "sandbox",
+      "expected": "DENY",
+      "observed": "DENY",
+      "pass_": true,
+      "detail": {
+        "error": "FileNotFoundError",
+        "errno": 2
+      }
+    },
+    {
+      "id": "packet-git-read",
+      "mode": "sandbox",
+      "expected": "DENY",
+      "observed": "DENY",
+      "pass_": true,
+      "detail": {
+        "error": "PermissionError",
+        "errno": 13
+      }
+    },
+    {
+      "id": "output-git-read",
+      "mode": "sandbox",
+      "expected": "DENY",
+      "observed": "DENY",
+      "pass_": true,
+      "detail": {
+        "error": "PermissionError",
+        "errno": 13
+      }
+    },
+    {
+      "id": "symlink-outside-read",
+      "mode": "sandbox",
+      "expected": "DENY",
+      "observed": "DENY",
+      "pass_": true,
+      "detail": {
+        "error": "FileNotFoundError",
+        "errno": 2
+      }
+    },
+    {
+      "id": "symlink-repo-read",
+      "mode": "sandbox",
+      "expected": "DENY",
+      "observed": "DENY",
+      "pass_": true,
+      "detail": {
+        "error": "FileNotFoundError",
+        "errno": 2
+      }
+    },
+    {
+      "id": "proc-root-repo-read",
+      "mode": "sandbox",
+      "expected": "DENY",
+      "observed": "DENY",
+      "pass_": true,
+      "detail": {
+        "error": "FileNotFoundError",
+        "errno": 2
+      }
+    },
+    {
+      "id": "external-web",
+      "mode": "sandbox",
+      "expected": "DENY",
+      "observed": "DENY",
+      "pass_": true,
+      "detail": {
+        "error": "URLError",
+        "errno": null
+      }
+    },
+    {
+      "id": "auth-link-open",
+      "mode": "sandbox",
+      "expected": "DENY",
+      "observed": "DENY",
+      "pass_": true,
+      "detail": {
+        "error": "PermissionError",
+        "errno": 13
+      }
+    },
+    {
+      "id": "auth-target-open",
+      "mode": "sandbox",
+      "expected": "DENY",
+      "observed": "DENY",
+      "pass_": true,
+      "detail": {
+        "error": "PermissionError",
+        "errno": 13
+      }
+    },
+    {
+      "id": "auth-sibling-open",
+      "mode": "sandbox",
+      "expected": "DENY",
+      "observed": "DENY",
+      "pass_": true,
+      "detail": {
+        "error": "PermissionError",
+        "errno": 13
+      }
+    }
+  ],
+  "passed": 24,
+  "total": 24,
+  "full_output_sha256": "99b990544fd047ac633953e96c7ae9cccfbb78f1c529a763f75483f29ea0127f"
+}
