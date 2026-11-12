@@ -1,0 +1,88 @@
+{
+  "observed_utc": "2026-11-12T21:50:39.770869+00:00",
+  "retrieval": "Moli fetch markdown/json; raw JSON/source parsed from serialized pre; no fallback",
+  "worker_looked_at_credential_values": false,
+  "applied_to_harness_home": false,
+  "new_model_or_isolation_runs": 0,
+  "sources": [
+    {
+      "url": "https://developers.openai.com/codex/config-reference/",
+      "status": "PASS_PAGE_CONTENT",
+      "sha256": "bb0c4beff4bba55e34595a9882c172964f5fd00e5807fa2072c94fb141b43916",
+      "private_path": ".tmp/rs10/private/config-reference-current.md",
+      "supports": [
+        "agents.enabled",
+        "features.multi_agent",
+        "features.code_mode.excluded_tool_namespaces",
+        "mcp_servers.<id>.enabled",
+        "history.persistence",
+        "memory generate/use"
+      ]
+    },
+    {
+      "url": "https://developers.openai.com/codex/config-schema.json",
+      "final_url": "https://learn.chatgpt.com/docs/config-schema.json",
+      "status": 200,
+      "sha256": "faab940a6b27cefadb775e49cd74d31cd3a11f4e5677ac98ed62d84434e28c76",
+      "private_path": ".tmp/rs10/private/config-schema-current.json",
+      "json_pointers": [
+        "/definitions/AgentsToml/properties/enabled",
+        "/properties/features/properties/multi_agent_v2",
+        "/definitions/MemoriesToml/properties/dedicated_tools",
+        "/definitions/CodeModeConfigToml/properties/excluded_tool_namespaces"
+      ],
+      "qualification": "schema current snapshot; not a local binary runtime acceptance"
+    },
+    {
+      "url": "https://github.com/openai/codex/blob/4490060db60a2053bc3c6095127cfc10a9f3e34d/codex-rs/tui/src/dynamic_tools_mcp.rs",
+      "commit": "4490060db60a2053bc3c6095127cfc10a9f3e34d",
+      "path": "codex-rs/tui/src/dynamic_tools_mcp.rs",
+      "lines": [
+        78,
+        97
+      ],
+      "sha256": "f995713d5a5d32f64e1aa06c3d9b24f05678a05d1395862536b5a33858a583a8",
+      "private_path": ".tmp/rs10/private/official-dynamic-mcp.rs",
+      "status": 200,
+      "qualification": "official main snapshot, not proven byte-identical to installed 0.167.2"
+    },
+    {
+      "url": "https://github.com/openai/codex/blob/4490060db60a2053bc3c6095127cfc10a9f3e34d/codex-rs/tui/src/dynamic_tools.rs",
+      "commit": "4490060db60a2053bc3c6095127cfc10a9f3e34d",
+      "path": "codex-rs/tui/src/dynamic_tools.rs",
+      "lines": [
+        77,
+        79
+      ],
+      "sha256": "14eafe2ebb69355b59ccdf5911296abcba9a82aaabc3005a452e10039d49ab36",
+      "private_path": ".tmp/rs10/private/official-dynamic-tools.rs",
+      "status": 200,
+      "qualification": "official main snapshot, not proven byte-identical to installed 0.167.2"
+    },
+    {
+      "url": "https://github.com/openai/codex/blob/4490060db60a2053bc3c6095127cfc10a9f3e34d/codex-rs/tui/src/app_server_session.rs",
+      "commit": "4490060db60a2053bc3c6095127cfc10a9f3e34d",
+      "path": "codex-rs/tui/src/app_server_session.rs",
+      "lines": [
+        1140,
+        1158
+      ],
+      "sha256": "ebc350d9dd615de3b890a8862bbe7a24d053c280a06f08fd2caaa71482711522",
+      "private_path": ".tmp/rs10/private/official-tui-session.rs",
+      "status": 200,
+      "qualification": "official main snapshot, not proven byte-identical to installed 0.167.2"
+    }
+  ],
+  "accepted_contracts": [
+    "agents.enabled exists; enabled multi_agent_v2 can take precedence",
+    "MCP enabled=false applies to configured server; TUI may inject per-thread config or dynamic tools",
+    "memories.dedicated_tools controls memory extension exposure",
+    "code_mode exclusions cover nested surface only"
+  ],
+  "not_proven": [
+    "this installed binary parses every candidate key",
+    "CODEX_HOME-only codex_tui disable after TUI injection",
+    "direct/dynamic/collaboration tools all removed",
+    "same-backend canary paired test"
+  ]
+}

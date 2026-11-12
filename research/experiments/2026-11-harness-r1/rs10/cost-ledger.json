@@ -1,0 +1,73 @@
+{
+  "snapshot_utc": "2026-11-12T21:05:00.132642+00:00",
+  "hard_limit_agent_minutes": 330,
+  "time_basis": "完整task或terminal經過時間保守占用，包含啟動、等待、閒置、失敗、重試；重疊加總，不等於精確主動推論或日曆時間",
+  "rs8_charged_minutes": 117.3296060506185,
+  "rs8_source": "../rs8/cost-ledger.json snapshot_plus_reservations_minutes; 全額沿用不下調",
+  "rs9_roles": [
+    {
+      "role": "RS-9 lead task interval upper bound",
+      "start_ms": 1794513293605,
+      "end_ms": 1794515328258,
+      "charged_minutes": 33.91088333333333,
+      "source": "herdr-task show RS-9 --json；started到ended_at，含工作及收尾"
+    },
+    {
+      "role": "RS-9 reviewer terminal",
+      "start_ms": 1794514331347,
+      "end_ms": 1794514941310,
+      "charged_minutes": 10.16605,
+      "source": "hc get rs-9-review --json"
+    }
+  ],
+  "prior_charged_minutes": 161.40653938395184,
+  "rs10_roles": [
+    {
+      "role": "RS-10 lead",
+      "start_ms": 1794516502536,
+      "end_ms": 1794517500132.642,
+      "charged_minutes": 16.626610701497395,
+      "complete": false
+    },
+    {
+      "role": "RS-10 acceptance",
+      "start_ms": 1794516860176,
+      "end_ms": 1794517217958,
+      "charged_minutes": 5.963033333333334,
+      "complete": true
+    },
+    {
+      "role": "RS-10 failed premodel startup",
+      "start_ms": 1794516835112,
+      "end_ms": 1794516835128,
+      "charged_minutes": 0.0002666666666666667,
+      "complete": true
+    }
+  ],
+  "charged_at_snapshot_minutes": 183.99645008544923,
+  "future_reserved_not_spent": [
+    {
+      "role": "Claude one fairness review",
+      "minutes": 15
+    },
+    {
+      "role": "lead wrap-up and proof",
+      "minutes": 25
+    }
+  ],
+  "snapshot_plus_reservations_minutes": 223.99645008544923,
+  "remaining_after_reservations_minutes": 106.00354991455077,
+  "preparation_agent_minutes_exact": "unknown",
+  "tokens_total": "unknown",
+  "billed_usd": "unknown",
+  "billing_source": "unknown",
+  "model_fixed_backend": "unknown",
+  "executor_runs": 0,
+  "executor_minutes": 0,
+  "content_retries": 0,
+  "transport_retries": 0,
+  "model_acceptance_sessions": 1,
+  "acceptance_user_messages": "完整見私密軌跡；均為能力與邊界驗收，不是內容補問",
+  "calendar_experiment_timer_started": false,
+  "final_supplement": "proof 中附各終端最終時間與收尾預留，不改唯一受審commit"
+}
