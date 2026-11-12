@@ -1,0 +1,22 @@
+[
+  {
+    "path": "originals/r90/303720260729M001.pdf",
+    "sha256": "40f687bb762d92d66a867d504f968d769d3521b533cea291f7113e5ba1ec4bc4",
+    "bytes": 473300
+  },
+  {
+    "path": "originals/r90/303720260729E001.pdf",
+    "sha256": "69840c6f7ae1550b1e159b9421efefd1675857e79459ce396cb6a8f8b031e4fa",
+    "bytes": 398755
+  },
+  {
+    "path": "originals/r90/3037-q2-consolidated.html",
+    "sha256": "b1667c9306cdb3307bad5f9fd178d90515f014a687181b2123b3987f431a3693",
+    "bytes": 1075196
+  },
+  {
+    "path": "originals/r97/8046-2026q2-mops.html",
+    "sha256": "f24dd4e28b20748cb921b1620d8589d466686521d36b968ff3496321c5f46b60",
+    "bytes": 514468
+  }
+]
