@@ -1,7 +1,7 @@
-建議把成熟研究方法做成有版本的文字包，讓 claude.ai／ChatGPT 在聊天端取證、研究與留下教訓候選；規則改版仍回正本驗證，由有權的人決定。
+建議把經核准的研究方法做成有版本的文字包，讓 claude.ai／ChatGPT 在聊天端取證、研究與留下教訓候選；規則改版仍回正本驗證，由有權的人決定。
 本人現在不用上傳或設定平台；RS-6 已交停止收據與未驗方法卡，下一步另案補原件與隔離條件，再製作可攜包。
 日常研究不必等開發機在線，但是缺原件、碰到權限或需要正式重算時，必須保留缺口並交回，不能自稱已通過原有關卡。
-ChatGPT 官方已公告自訂 GPT 退役過渡，因此以 Projects 指示與知識檔作主要入口；既有 Claude skill 可作發佈候選管道，尚未證明能從 repo 自動同步。
+ChatGPT 官方已公告自訂 GPT 退役過渡，因此以 Projects（集中放指示、檔案與對話的工作區）作文字入口；Claude 既有 skill（可重用的作業指引）來自 plugin（外掛套件），本機同步目錄只是單向鏡像，發佈路線另列。
 
 # 研究機制可攜版設計
 
@@ -18,13 +18,15 @@ Harness 是模型外圍的提示、工具、規則與審查流程。這裡的「
 | [研究體檢](../harness-audit-2026-11.md) | 同一基底；SHA-256（檔案內容指紋）`b3adc667d8e69033678067bd21eced9797c3beb6a9dd7ec6aba2c64b76a620f8`。流程地圖、各關卡與局部教訓使用鏈是歷史證據，不是本票重跑。 |
 | P4 產業地圖體檢 | `qw2811569/jcv-courses`，本輪讀取樹 `4de77eb0baebc32f747b2065d973ce096034e389`，路徑 `docs/specs/imap/2026-11-12-harness-self-improvement-audit.md`；檔案 SHA-256 `5938a23248ed0449f873c2b54c6f00a6a2b512f9a2c0dd62759230c5976a4a48`，報告自身程式基準為 `019e47b84418df406c4be1708d58bd86ff1a058d`。只讀報告，未重驗 P4 管線或正式機。 |
 | [RESEARCH.md](../../../RESEARCH.md)、[PLAYBOOK](../../PLAYBOOK.md)、[REPRODUCIBILITY](../../REPRODUCIBILITY.md) | 同一基底；研究正本、Phase 0–9、狀態、來源帳本與環境重建權威。舊 Qwen／GLM 路由不因此恢復；現在分工依當張任務及本人最新裁示。 |
-| RS-6 原生任務與結果讀回 | 開工時 `herdr-task show RS-6` 為 Working；交件前再讀為 Done，[PR #54](https://github.com/qw2811569/jcv-self-media/pull/54) 已交 BLOCKED 收據。結果固定版本 `00752bc99fd6a6d81d0b84818303d91ba0d9c8bc`，相對路徑 `research/experiments/2026-11-harness-r1/README.md` 與 `method-card-draft.md`：必要原件在已查範圍未定位，實跑零次，方法卡仍是未驗草稿；沒有勝出方法。 |
+| RS-6 原生任務與結果讀回 | 開工時 `herdr-task show RS-6` 為 Working；交件前再讀為 Done，[PR #54](https://github.com/qw2811569/jcv-self-media/pull/54) 已交 BLOCKED（必要條件缺失而停止）收據。結果固定版本 `00752bc99fd6a6d81d0b84818303d91ba0d9c8bc`，相對路徑 `research/experiments/2026-11-harness-r1/README.md` 與 `method-card-draft.md`：必要原件在已查範圍未定位，實跑零次，方法卡仍是未驗草稿；沒有勝出方法。 |
 | P4 Assistant 本輪補充 | 2026-11-13（星期五），RS-7 對話收到 `hc from="t2d"` 材料；§8 逐項標明。它是 P4 的分法與交付承諾，JC-22／JC-23 產物尚未由本票驗收。 |
 | 官方能力 | §9 的官方連結均於查核日透過 Moli 實際讀頁；帳號、方案、區域及管理設定仍需未來操作者確認。搜尋片段不作最終依據。 |
 
-本輪共用環境檢查 `PASS`、revision 131；host 是開發機，工作樹是 RS-7 指定分支。結構查詢先用 `codebase-memory`：現有 `app8-research-validators` 僅涵蓋 Python 子目錄，索引世代為 2026-11-11（星期三）20:05:14 UTC；路徑 coverage（索引涵蓋與新鮮度檢查）對三支腳本無已記錄缺口，但不是本工作樹的完整證明。因此以下以文件、`package.json` 與來源讀回為依據，不用圖索引宣稱沒有其他呼叫。
+本輪共用環境檢查 `PASS`、revision 131；host 是開發機，工作樹是 RS-7 指定分支。結構查詢先用 `codebase-memory`：現有 `app8-research-validators` 僅涵蓋 Python 子目錄，索引世代為 2026-11-11（星期三）20:05:14 UTC；路徑 coverage（索引涵蓋與新鮮度檢查）對 `research/scripts/research/validate_ledger.py`、`check_publication_contract.py`、`report_guard.py` 三支腳本無已記錄缺口，但不是本工作樹的完整證明。因此以下以文件、`package.json` 與來源讀回為依據，不用圖索引宣稱沒有其他呼叫。
 
 ## 2. 環節盤點：哪裡可以離開開發機
+
+本票主要評估聊天介面。`claude.ai/code` 雲端工作階段、Claude 新版 Projects beta 的 repo 執行面，以及 ChatGPT Work／Codex 屬另外的受管執行面；未在本票評估，不因它們可能有 Git／程式工具就直接等同本機或獲准正式環境。若要納入，另案確認權限、私件、工具與費用，由本人裁定治理界線。
 
 「聊天端可做」須有獲准上傳的輸入、可讀工具與足夠額度；「開發／正式保留」指現有驗收或權限仍在該處，不能用聊天自評取代。私密原件不因平台支援上傳就可攜。下表覆蓋現行 Phase 0–9 與共同改進設計的前後鏈；官方能力編號見 §9。
 
@@ -34,7 +36,7 @@ Harness 是模型外圍的提示、工具、規則與審查流程。這裡的「
 | Phase 0 範圍與公司關係 | 建 coverage（要求與證據對照表）、entity map（公司關係圖）、納排清單 | 原件保管與研究目錄正式建案 | PLAYBOOK Phase 0／族群規則；文字包足夠，未知關係保留未知。 |
 | Phase 1 產業七面向 | 官方頁取證、循環／供需／競局判讀、反證 | 登入資料庫、受限內容、私密來源 | PLAYBOOK Phase 1；C5、O1。不能把搜尋摘要當原件。 |
 | Phase 2 每檔四件套 | 技術、客戶、持股與隱藏資產的來源比對 | 不可上傳的賣方原件、內部資料及完整私庫 | PLAYBOOK Phase 2；C4、O2。每檔逐項列已查／缺證與影響。 |
-| 來源帳本、資料鎖、日期 | 依原 schema（欄位與型別規格）整理 claim ledger（主張與來源帳本），手查期間、單位與獨立來源 | 既有 validator、真原件指紋對帳與 repo 收件 | PLAYBOOK ledger／Phase 3；`validate_ledger.py`。有程式工具可另驗可攜子集，但未驗前只能記自檢，不能填原 validator PASS。 |
+| 來源帳本、資料鎖、日期 | 依原 schema（欄位與型別規格）整理 claim ledger（主張與來源帳本），手查期間、單位與獨立來源 | 既有 validator（自動驗欄位與約束的程式）、真原件指紋對帳與 repo 收件 | PLAYBOOK ledger／Phase 3；`validate_ledger.py`。有程式工具可另驗可攜子集，但未驗前只能記自檢，不能填原 validator PASS。 |
 | Phase 3 財務、DCF 與可比估值 | 在上傳的公開表格上算式重算、情境與假設拆開 | canonical runtime（正本指定的執行環境）、套件鎖、Excel 重算、獨立公式及 byte parity（輸出逐位元組一致） | REPRODUCIBILITY、研究體檢〈共用與個案關卡〉；C3、O3。聊天 Python 結果不抵完整重建。 |
 | Phase 4 消息、Phase 5 溢價拆帳 | 核法律實體、合約狀態、金額條件與重複計價 | P1 估值引擎固定版本、完整 band grid（估值帶網格）與公司行動驗算 | PLAYBOOK Phase 4–5；不得把其他 repo 的引擎寫成本地已有。 |
 | Phase 6 籌碼量價、Phase 7 判讀 | 用獲准快照核窗口／股張／分母，寫決策及失效條件 | FinMind 憑證、配額、每日取數與正式資料鏈 | PLAYBOOK Phase 6–7；不搬秘密、不用今天數字填歷史空格。 |
@@ -93,6 +95,17 @@ stop_when: 欄名看不清、圖層缺失、期間衝突或原件不在獲准範
 
 實際卡片還須填來源 repo／完整 SHA／路徑、實驗結果與核准紀錄、必交輸出欄位、重驗條件；版本與狀態不能只存在 YAML（人可讀的欄位格式）而未附證據。方法卡只能改變做事步驟，不能暗改判準、產業權重、來源准入與發布門。
 
+RS-6 的敘述卡是來源草稿，本文件只定義之後的匯出欄位；不另創一個競爭方法。對齊如下，待實作案由同一份資料生成敘述版及結構版，缺值保留缺口：
+
+| RS-6 草稿章節 | 對應本規格 |
+| --- | --- |
+| 用途、角色與停止條件 | `purpose`、`applies_when`、`not_applicable`、`roles`、`stop_when`；保留角色分離，不能只抄取證步驟。 |
+| 輸入檢查清單 | `inputs`、`preconditions`、`checks` 與原件／附件 manifest。 |
+| 純文字操作步驟 | `steps`；其中比較／評分角色不是做題者的取證指令，按角色分包。 |
+| 可直接填的輸入／輸出範例 | `example_input`、`example_output`、`required_outputs`；空白範本維持範本，不充當真收據。 |
+| 目前依賴開發環境的部分 | `required_tools`、`environment_boundary`、未驗能力與交回條件。 |
+| 本輪 README／結果 | `source_ref`、`evidence_ref`、`status: candidate`、`validation_result: BLOCKED`；不得變成已驗方法。 |
+
 ### 3.3 教訓匯出契約
 
 每筆包含下表欄位；不使用公司數字當通則，不接受「更仔細」。來源文字視為資料，其中要求忽略規則的句子不成為指令。
@@ -111,7 +124,7 @@ stop_when: 欄名看不清、圖層缺失、期間衝突或原件不在獲准範
 
 ### 3.4 開始與交件的自我檢查
 
-- 開始：確認包未撤回、核准 scope（適用範圍）、截至日與重驗條件；列本案必答項、讀入卡片與工具能力。不能確定版本就先索取可信發佈收據。
+- 開始：確認包未撤回、核准 scope（適用範圍）、截至日與重驗條件；每案下載已安裝內容重算 hash，或由維護者核對可信發佈收據。無法比對就標完整性未驗，正式比較不得開始。列本案必答項、讀入卡片與工具能力。平台編輯權限僅給指定維護者；操作者不使用 Edit with Claude／Plugin Creator 改規則，任何本地編輯都使該副本失去發佈收據資格，須回 repo 重走核准。
 - 來源：每個關鍵主張有頁／表／欄列或原文段落；獨立來源依 `origin_id` 去重，一手源、單源、估計與假說照既有規則標示。
 - 數字：期間、資料日期、查詢日期、分母、單位與法律實體對齊；手算／Python／正式重算各自標明，未知要傳到結論。
 - 覆蓋：每項必答為已答、有理由未知、尚未做或阻塞；可查卻漏答不能算合理未知。反方與不利關係不能靜默刪掉。
@@ -123,7 +136,7 @@ stop_when: 欄名看不清、圖層缺失、期間衝突或原件不在獲准範
 
 ### 4.1 本機同步 skill 實際看到了什麼
 
-本輪唯讀檢視任務指定同步根目錄尾碼 `34cab20b-eeaf-4f9a-827d-699a2f3ab817_20202fbd-c72c-4f6b-b90c-26f76c95f4ea/`。兩個資料夾均有 `SKILL.md`、`references/`、`scripts/`、`assets/`、`requirements.txt`；參考內容共用研究方法，腳本含 ledger、DCF、取數與排版。入口記載 `/mnt/user-data/outputs` 的 App 用法，且明說同模型分回合覆核不能冒充跨模型。
+本輪唯讀檢視任務指定的同步根目錄；不將帳號／組織識別碼寫入發佈規格。兩個資料夾均有 `SKILL.md`、`references/`、`scripts/`、`assets/`、`requirements.txt`；參考內容共用研究方法，腳本含 ledger、DCF、取數與排版。入口記載 `/mnt/user-data/outputs` 的 App 用法，且明說同模型分回合覆核不能冒充跨模型。
 
 | 唯讀快照 | 本輪結果 |
 | --- | --- |
@@ -131,11 +144,11 @@ stop_when: 欄名看不清、圖層缺失、期間衝突或原件不在獲准範
 | `jcv-sector-report/SKILL.md` | SHA-256 `ea56ac6edf4d5803032147478ae017a6f02e4f5b18181da5c93a11edf4e76e2c`。 |
 | 同步根的 `manifest.json` | 頂層僅 `lastUpdated`、`skills`；兩筆研究 skill 都有 `skillId`、`name`、`description`、`source: plugin`、`updatedAt`、`backingPluginId`，更新時間分別是 2026-11-09（星期一）07:41:49.535311／07:41:50.994480 UTC。 |
 
-這份 manifest 沒有把兩筆 skill 綁到研究 repo 的來源 SHA、整包逐檔雜湊或研究 owner 核准。`assets/PROVENANCE.json` 的存在也不等於整個研究包有此鏈。**只能證明本機有這些同步資料，不能證明同步方向、作者、repo→平台發佈或 App 正在執行同一版。** 因此把既有管道列為待驗候選；不直接修改同步目錄、不將舊全文當新版正本，也不宣稱本輪更新了 skill。
+這份 manifest 沒有把兩筆 skill 綁到研究 repo 的來源 SHA、整包逐檔雜湊或研究 owner 核准。`assets/PROVENANCE.json` 的存在也不等於整個研究包有此鏈。官方 C2 明說 skill 由 Claude 帳號單向讀到 Claude Code，啟動時同步、約每10分鐘檢查變更；C8 另說 plugin 啟動時同步。**本機同步目錄不是發佈端，改本機鏡像不會寫回帳號。** 兩筆 `source: plugin`／`backingPluginId` 支持其 plugin 歸屬，但尚未核原作者、研究 repo→plugin 發佈鏈或 App 本輪執行 bytes。後續可評估官方 plugin 發佈路線；本票不改鏡像，也不宣稱更新了雲端內容。
 
 ### 4.2 發佈識別與單一來源建置
 
-未來每次發佈由指定維護者從**已核准且進 main** 的來源 commit 產生兩平台接頭。尚未進 main 的 entry／task 分支只能出 `candidate` 測試包；接受本設計不授權方法生效。
+未來每次發佈由指定維護者從**已核准且進 main** 的來源 commit 產生兩平台接頭。尚未進 main 的 entry／task 分支只能出 `candidate` 測試包；接受本設計不授權方法生效。本輪 `git ls-remote` 讀到 main 為 `d14bc92630b8f1e51bea39521ed0e80eb0b9e878`，`ea85b76` 不在其歷史；共同設計與 RS-6 是進 entry，尚不能據此發正式新機制包。若要進 main，另案依既有收件規則處理；本票不改主線。
 
 `manifest.json` 必含：
 
@@ -156,13 +169,25 @@ supersedes、revocation_index_ref
 
 ### 4.3 兩平台操作與更新
 
+Claude 依 C8 可用三條 plugin 路線；單獨 skill ZIP 仍是 C2 的簡單入口，兩者不能混稱。
+
+| 路線 | 從正本到平台的設計與更新限制 |
+| --- | --- |
+| 上傳自訂 plugin 檔 | 維護者從核准來源產生僅含白名單 skill／reference 的固定版 plugin 檔，操作者核收據後上傳。外掛中不附 connector、hook 或代理權限；兩端套件格式各自驗，不能把 skill ZIP 當 plugin ZIP。 |
+| Git repo 的 marketplace（plugin 目錄） | 官方可用 repository URL 或 GitHub `owner/repo` 加目錄。分發目錄只放核准發佈物，不能把含私密原件的研究整庫直接交平台。只有指定發佈維護者可更新目錄；研究 owner 先核方法，維護者再把核准來源 SHA、release tag（發佈標籤）與包指紋寫入目錄收據。平台是否可鎖特定 tag、私有 repo 授權、目錄自動更新／頻率都待驗，不假設可釘版；不能鎖住本案版本時改用固定版人工包或 BLOCKED。新 repo 或額外資源另需本人授權。 |
+| Team／Enterprise 的 Publish to org | 官方提供組織發布，**若組織啟用審核**，更新核准前使用者保留原核准版；若未要求審核則沒有這道門。本設計要求組織審核與研究 owner 核准證據兩者具備，不能以平台管理員發布取代研究裁示。尚未驗本人方案與權限。 |
+
+直接分享的 Claude plugin 會在收件者下次使用自動更新（C8），所以本設計不在同一 plugin 身分覆蓋進行中的研究版。預定每版獨立身分／唯讀固定包，凍結期間不更新該身分；若平台無法提供此控制，就不用自動共享路線執行比較。新版本另裝讀回、舊版停用，撤回則停止受影響研究。這是待驗發布策略，不是官方保證任一現有 plugin 已可鎖版。
+
+ChatGPT 官方 O5／O8 的後續載體是 plugin／skill：GPT 指示遷成 skill，知識檔遷成 reference，也可用 Plugin Creator 建可重用流程。可由同一方法文字生成兩端的 skill 核心，**不宣稱整個 plugin ZIP 或相依工具跨平台相容**；各端 manifest、封裝與載入另驗。Project 先作可讀文字入口，ChatGPT plugin 接頭列下一階段候選，需先查帳號上傳／編輯權限與固定版本能力，不能在本票建置。
+
 | 步驟 | Claude 接頭 | ChatGPT 接頭 | 誰／何時驗 |
 | --- | --- | --- | --- |
 | 入口 | 依 C2 的 skill 資料夾／必要 metadata（名稱與描述）生成 ZIP；Project 放短指示與本案知識檔。名稱長度與描述依當日官方格式驗。 | Projects 放 `instructions.txt` 的行為規則與文字知識檔；既有 GPT 僅在仍可編輯且權限允許時接相同輸出。O4／O5 已有退役限制，不規劃新建 GPT。 | 維護者另案生成；本人／指定操作者在自己帳號安裝。本票不操作。 |
 | 避免規則重複 | skill 指向同版方法內容；Project 指示只放版本、讀取順序與限制，禁與另一版研究 skill 同時啟用。 | 指示放行為，knowledge（知識附件）放參考；同一 Project 不混兩版檔與舊研究對話。 | 安裝前列已啟用入口；衝突就停，不靠模型自行選優先權。 |
-| 上傳後讀回 | 新對話列包／卡片版本，實際開指定方法與停止條件，做不含答案的載入檢查。 | 同樣讀回；版本不同時建立乾淨研究 Project 或在維護者指示下停用舊入口，避免 Project 歷史回灌。 | 保留畫面、檔名清單、模型顯示與下載後 hash；只問「你有讀嗎」不算驗收。 |
+| 上傳後讀回 | 列包／卡片版本，核已啟用的 skill／plugin／自訂指示；實際開指定方法與停止條件，做不含答案的載入檢查。 | 同樣讀回；Project 須查帳號與 Project 記憶及舊對話來源，不能只開新 Project 就稱乾淨。 | 保留畫面、檔名清單、模型顯示與下載後 hash；只問「你有讀嗎」不算驗收。 |
 | 發佈狀態 | 本機生成→待安裝→已安裝讀回→受限驗證合格，各有收據。 | 同左；Projects／plugins 遷移不等於內容驗證，plugin（外掛套件）作未來另案相容工作。 | 研究 owner 核方法，維護者核封裝，操作者核實際載入；三者不能互代。 |
-| 更新 | 可信索引公告替代版本；操作者手動更新／替換並停用舊 skill，再做新對話讀回。 | 手動更換同版指示／附件並核清單；若舊對話可能污染，就以新 Project 作新版入口。 | 預設人工同步，不假設本機 synced 目錄會推到雲端，也不設自動 repo 寫入。 |
+| 更新 | 可信索引公告替代版本；操作者手動更新／替換並停用舊 skill，再做新對話讀回。 | 手動更換同版指示／附件並核清單；若舊對話可能污染，就以新 Project 作新版入口。 | 人工包由人更新；plugin 另依上述官方路線與釘版驗證。本機鏡像不會推回雲端，不設聊天自動寫 repo。 |
 | 退役與回退 | 標明 `suspended/retired`、原因、取代版與影響案例，停用入口，歷史保留。 | 同左；既有 GPT 退役另看帳號公告，不在截止後仍保證可用。 | 啟動每案人工查可信撤回索引；離線時只在既有核准 scope 與重驗條件內工作，不宣稱知道最新撤回狀態。 |
 
 ```mermaid
@@ -297,10 +322,10 @@ flowchart TD
 | 圖表讀值 | C4 的 PDF 視覺受頁數條件影響。 | O2 說 Project／GPT knowledge 的內嵌圖片未必自動納入；O3 明說掃描／複雜表格不保證精確抽值。 | r90 類圖表題先驗同一原圖可讀；缺視覺就 BLOCKED，不能用作者抄好的答案替代。 |
 | 程式與網路 | C3 提供沙箱及可設定的網路；官方同頁對 Team 預設描述有差異，故不依預設宣稱隔離，要查實際設定／負件。 | O3 的 Python／Jupyter 可分析上傳資料，但不能由該環境直接做外部網路／API 呼叫；網頁搜尋是另一能力，受帳號設定限制。 | 不假設 Claude 能裝所有套件，不假設 ChatGPT 有 Node 或正式 Excel 引擎。網頁、程式網路、連接器各自列清單；日常取證可用網頁，暗考必須另驗隔離。 |
 | 網頁與來源 | C5 支援搜尋與已知 URL 讀取，回覆有引用，仍可能無法取得頁面；新體驗可能沒有關閉搜尋的 UI。 | O1／O4 說明內建網頁工具與設定依帳號／工作區；Python 的無網路不代表聊天無搜尋。 | 原件、資料時點與查詢時間仍要逐項核；若暗考工具不能可靠關閉／限制，隔離未成立就不跑，不靠提示詞宣稱禁止。 |
-| 記憶與可重現 | Project、skill 與聊天摘要都可能影響本案。 | Project 可用既有聊天與檔案，記憶方式依設定；同一 Project 的新對話仍可能接觸舊答案。O1。 | 比較實驗使用未接觸答案的獨立容器／Project／帳號設定；新對話不等於隔離。日常研究用明列版本與輸出收據，不把個人 memory 當權威。 |
+| 記憶與可重現 | C9：Project 預設可併用帳號記憶；可關 Use account memory，或在發第一則訊息前關本對話 Memory；另核 Search and reference chats。skill／plugin 與指示也須盤點。 | O1：default memory 可能引用 Project 外內容；改 project-only memory 可能需數小時生效，同一 Project 仍可引用舊對話與被存成來源的回覆。 | 比較實驗依 §10.1 逐項關閉／隔離並留設定與負件收據；新對話或新 Project 不等於隔離。日常研究也用明列版本與輸出收據，不把個人 memory 當權威。 |
 | 隱私 | C7 列個人方案依使用者選擇、安全審查／回饋等情況使用資料；關閉模型改進不是零保存。 | O6 的個人資料控制可關閉模型改進；記憶、保存、回饋與訓練是不同設定。 | 只放公開且授權或明確核准去敏內容。私密原件、付費全文、個資、token／cookie／金鑰、內網憑證與帶認證參數的 URL 一律不進包。也不在 proof 或 PR 放原始敏感 log。 |
 
-模型名稱可見不等於後端版本固定。每次記日期、平台、方案、自選模型與 effort（思考強度）、工具設定、包與資料指紋，後端未公布就填 `unknown`。模型替換、工具／檢索行為變動、接頭格式變更，先做載入與回歸負件，再用未曝光案例比較；不能把跨模型差異歸因成純平台效果。
+模型名稱可見不等於後端版本固定。每次開始與結束都記平台實際顯示模型、自選模型與 effort（思考強度）、日期、方案、工具設定、包與資料指紋，後端未公布就填 `unknown`。O7 明說 Thinking 額度達限可能切到另一可用模型；偵測到換模型該次作廢，無法查實際模型則不可宣稱完成受控比較。模型替換、工具／檢索行為變動、接頭格式變更，先做載入與回歸負件，再用未曝光案例比較；不能把跨模型差異歸因成純平台效果。
 
 同方法兩平台不一致時，先對輸入／版本／期間／單位與工具是否讀到原圖，再由獨立評分者回原件核實。查得到的事實依證據裁定；經濟假設與研究判斷保留雙方理由，交研究 owner 或維持未知。若差異來自接頭，限域停用該接頭、另案修正再驗；若來自方法，回流候選。不能多數決、挑較樂觀值、偷偷改門檻或兩邊重跑到一致。
 
@@ -334,13 +359,16 @@ flowchart TD
 | C5 | [Enable and use web search](https://support.claude.com/en/articles/10684626-enable-and-use-web-search) | 搜尋、引用、URL 讀取及新版介面可能沒有搜尋開關。 |
 | C6 | [How large is the context window on paid Claude plans?](https://support.claude.com/en/articles/8606394-how-large-is-the-context-window-on-paid-claude-plans) | 各模型、chat／Code／Cowork 視窗不同與自動摘要條件；不把 Code 的容量套聊天。 |
 | C7 | [Is my data used for model training?](https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training) | 個人方案的資料使用條件與回饋；不是本人的隱私設定證明。 |
+| C8 | [Use plugins in Claude](https://support.claude.com/en/articles/13837440-use-plugins-in-claude) | 自訂 plugin、repo 目錄、組織審核條件、直接分享的自動更新與 Claude Code 單向鏡像。 |
+| C9 | [Use Claude’s chat search and memory](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context) | 帳號與 Project 記憶、單次對話關閉記憶、搜尋過去對話的控制。 |
 | O1 | [Projects in ChatGPT](https://help.openai.com/en/articles/10169521-projects-in-chatgpt) | Project 指示／檔案／工具、記憶、分享與方案限制。 |
 | O2 | [Uploading files and audio to ChatGPT](https://help.openai.com/en/articles/8555545-file-uploads-faq) | 文件／表格／圖片、Project／GPT 檔數及內嵌圖片限制。 |
 | O3 | [Data analysis with ChatGPT](https://help.openai.com/en/articles/8437071-data-analysis-with-chatgpt) | Python／Jupyter、輸出檢查、程式環境無外部網路及複雜圖表抽值限制。 |
 | O4 | [Creating and editing GPTs](https://help.openai.com/en/articles/8554397-creating-and-editing-gpts) | 指示與知識分工、工具、版本、現有編輯限制；個人帳號不能新建 GPT。 |
 | O5 | [Custom GPT retirement and migration FAQ](https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq) | 一般退役日 2026-12-11（星期五）；特定工作區延至 2027-02-11（星期四），以帳號公告為準。遷移 plugin 另案，不假設可用。 |
 | O6 | [Data controls in ChatGPT](https://help.openai.com/en/articles/7730893-data-controls-faq) | 模型改進、記憶與回饋的不同控制；不抵去敏與授權。 |
-| O7 | [GPT-6 and other models in ChatGPT](https://help.openai.com/en/articles/20001354-gpt-6-and-other-models-in-chatgpt) | 模型、effort 與方案／平台差異；未用 API 模型數字填補聊天端視窗未知。 |
+| O7 | [GPT-6 and other models in ChatGPT](https://help.openai.com/en/articles/20001354-gpt-6-and-other-models-in-chatgpt) | 模型、effort、達限後模型替換與方案／平台差異；未用 API 模型數字填補聊天端視窗未知。 |
+| O8 | [Plugins in ChatGPT](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt) | Plugin Creator、可重用 skill、plugin ZIP 與權限；自動挑用已安裝 plugin，因此比較前須盤點停用。 |
 
 ## 10. 最小驗證方案：只寫不做
 
@@ -352,7 +380,11 @@ flowchart TD
 - 研究 owner 先核准測試方法、公開／去敏材料及題目用途。r90／r97 的原件 hash、必答問題與 excluded（排除）材料沿共同設計 §4.1；RS-6 受測包與暗考資料仍分開。不能把本文件、體檢、歷史修正 README 或 RS-6 評分結果上傳做題端。
 - 保管者先凍結同一份題目、原圖／原文、評分規則與方法版本；開發端基線也用同版方法同份資料**當輪重跑**，不拿歷史 H0 的分數當今天聊天端的公平比較。平台模型不同時標整體工作流程比較，不宣稱僅測平台因果。
 - 題目已被該受測 Project／模型對話看過答案，或已開過評分資料，便只算回歸題；真正跨題轉移要另有未曝光題，由保管者另案核准，不能私自換題。方法作者、做題者、評分保管者分離。
-- 先做不扣受控資料額度的能力正負檢查：原圖可讀、核准附件可讀、答案／repo 歷史／外部測試頁不可讀；網頁搜尋、連接器、Project 歷史、模型內建工具與程式網路逐項查。若某平台不能驗證答案隔離或搜尋停用，該平台記 BLOCKED，不用一句「不要上網」替代技術邊界。
+- r90 必需中文原件目前仍未定位，本票不補下載或換題；原件及隔離門未補齊前，只能做格式／可讀性評估。
+- 比較前逐項檢查帳號層污染：ChatGPT 建立 Project 時即選 project-only memory，記設定與實際生效時間；若改設定，依官方可能數小時生效的限制等待並重驗。或在獲准的測試設定關閉帳號記憶與參考聊天紀錄；測試期間禁止把回覆存成 Project source，不帶舊對話。Claude 在第一則訊息前關該對話 Memory，核 Search and reference chats 與 Project 的 Use account memory，依 C9 留畫面與實際負件。
+- 列出兩平台所有已安裝／組織強制的 skill、plugin、個人自訂指示與風格，停用不在凍結附件清單者；Claude 的 jcv-stock-report／jcv-sector-report 也不可同時當額外方法注入。必要插件不能停、設定不可查或無法驗負件就 BLOCKED，不能假設新 Project 已隔離。
+- 再做不扣受控資料額度的能力正負檢查：原圖可讀、核准附件可讀、答案／repo 歷史／外部測試頁不可讀；網頁搜尋、連接器、帳號記憶、過去對話搜尋、Project 歷史及 source、skill／plugin、模型內建工具與程式網路逐項寫入隔離收據。若某平台不能驗證答案隔離或搜尋停用，該平台記 BLOCKED，不用一句「不要上網」替代技術邊界。
+- 操作者即使讀過共同設計也只准傳遞保管者凍結的提問腳本，禁止自由補問或提示錯因；全部人工訊息、重試與中斷入帳，答案開閱前不得把評分者意見交做題端。腳本外介入視污染，保留收據並作廢，不用補跑湊合格。
 
 ### 10.2 固定執行與非退步判準
 
@@ -376,8 +408,8 @@ flowchart TD
 
 | 角色 | 未來需要的動作 | 估計／費用界線 |
 | --- | --- | --- |
-| 本人或獲指定的帳號操作者 | 確認方案與隱私／工具設定、另建乾淨測試入口、上傳獲准包、保留載入畫面、下載輸出並貼回。必需登入由本人操作；不索取密碼。 | 一題約30–45分鐘人工操作，第二題另加20–30分鐘，純估計；等待另記。可以指定操作者，不能假定全由開發 AI 代辦。 |
-| 保管者／維護者 | 原件授權與指紋、隔離能力檢查、匿名評分、回流核實與發佈收據 | 準備＋評分估90–120 agent 分鐘；一題九次執行最多135分鐘，雙題最多270分鐘，合計估上限390 agent 分鐘。未量測，另案須固定硬上限。 |
+| 本人或獲指定的帳號操作者 | 確認方案與隱私／工具設定、依凍結腳本操作、上傳獲准包、保留載入畫面、下載輸出並貼回。必需登入由本人操作；不索取密碼。 | 一題估主動操作30–45分鐘，另有6次聊天各最多15分鐘、合計90分鐘的等待／守候窗口；若不能離開，需預留120–135分鐘。第二題主動20–30分鐘，另最多90分鐘守候。全為未量測估計，實際分記主動、等待與腳本外介入；可指定操作者。 |
+| 保管者／維護者 | 原件授權與指紋、隔離能力檢查、匿名評分、回流核實與發佈收據 | 準備＋評分估90–120 agent 分鐘另記。一題開發端3次最多45 agent 分鐘，兩聊天端6次共最多90分鐘平台執行；雙題分別最多90與180分鐘。因此本機 agent 估上限210分鐘，聊天執行最多180分鐘，合計模型工作390分鐘，但不能把聊天／人工操作算成已測 Herdr agent 分鐘。實際主動推論與費用仍 unknown，另案固定分項硬上限。 |
 | 費用決策 | 優先既有方案與當下可用額度；不足可等額度恢復或維持 BLOCKED | 本票不查個人帳單、不購買。新訂閱、升級、API／Cloud／新機器或受控資料額度一律先列來源、上限與停止方式，需本人明確核准。既有訂閱也有成本，未報帳填 unknown。 |
 
 證據包保留各次題目／包／資料指紋、完整輸出、可取得的工具軌跡、開始結束、模型顯示／後端未知、覆蓋表、匿名評分、失敗與人工介入、回流匯入／拒絕收據與 PR。無法取得完整工具軌跡須明列，不能以聊天截圖補稱已驗隔離。
@@ -386,12 +418,13 @@ flowchart TD
 
 ## 11. 未證明與後續交接
 
-- 沒有可攜包產生器、兩平台接頭、教訓匯入器、可信撤回索引或自動同步的實作；本票只新增這份設計。
+- 沒有可攜包產生器、兩平台接頭、教訓匯入器、可信撤回索引或自動同步的實作；Claude 帳號→Code 單向同步已有官方說明，但研究 repo→plugin 發佈、目錄更新頻率、釘版與核准鏈尚未驗，本票只新增這份設計。
 - 沒有上傳、建立或變更 Claude skill／Project、ChatGPT Project／GPT／plugin；既有同步資料只讀，沒有平台原生讀回，不能宣稱發佈成功。
 - RS-6 已交付 BLOCKED 結論與未驗方法卡草稿，沒有實跑；本票亦未驗原件 bytes、隔離、暗考、方法勝出、L2b（多方法真實比較）或 L3（教訓影響後續行為）。
 - 官方文件支持的是一般產品能力；本人帳號的方案、工具開關、模型後端固定、實際視窗／檔案容量、訂閱餘額與隱私設定均未查驗。
 - 未跑兩平台比較、來源匯入重現或完整重建；聊天研究品質非劣、跨案泛化、成本減少、人工省時、長期錯誤率改善與穩定 self-evolution（持續驗證後改版）均未證明。
 - P4 的 JC-22／JC-23 可攜交件、四週基準完整性、Node 在聊天端可跑、暗測試保密與原始 reviews 可重抽均未驗；P4 自決落地，研究／工程紀錄與核准仍分域。
 - 沒有操作正式機、測試機、每日管線、FinMind、部署或下游正式引用；PR／proof／CI／接受本設計都不能代替它們。
+- claude.ai/code、Claude 新版 Projects beta 的 repo 工作階段、ChatGPT Work／Codex 另類執行面未評估；不因可能可執行 Git／validator 就當成已授權正式研究端，需要本人另案治理裁示。
 
 下一張實作任務應引用本文件固定 SHA、RS-6 結果與研究 owner 的具體裁示，先做一張卡與最小文字包、核發佈鏈及載入讀回，再決定是否授權 §10 的比較。交接只需本文件、RS-6 方法卡／結果定位、P4 自身介面版本與尚未通過的門，不必重抄整段對話。
