@@ -1,0 +1,49 @@
+{
+  "experiment_id": "2026-11-harness-r1",
+  "status": "BLOCKED",
+  "gate": "stage-1-original-availability",
+  "observation_at_utc": "2026-11-12T19:08:00Z",
+  "reason": "指定中文原件在三個已查範圍未定位，無實際bytes可核指紋；停止後續準備及比較。",
+  "absence_scope": "僅已查範圍；不斷言全球缺件",
+  "source": "Pi helper rs-6-data (t8w), private audit linked by SHA in manifest.json",
+  "environment": {
+    "physical_cwd": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-6-task",
+    "branch": "task/6-task",
+    "initial_head": "ea85b76efe360544f196bc40ecfd7dbbed971a56",
+    "host": "jcv-code-dev.asia-east1-b.c.serious-courage-498515-g0.internal",
+    "shared_context_check": "PASS",
+    "revision": 131,
+    "state_sha256": "e4639a4f45b450d0519a0470f17542f846c8d2dc8c0b28e3df180541dae20f70"
+  },
+  "subsequent_material_work_stopped": true,
+  "executor_runs": 0,
+  "proposer_sessions": 0,
+  "composer_sessions": 0,
+  "grading_sessions": 0,
+  "prerequisites_not_run": [
+    "packet export and whitelist verification",
+    "H0 attachment freezing",
+    "sealed hidden questions and coverage",
+    "isolation positive/negative tests",
+    "image capability",
+    "r97 sealed seed"
+  ],
+  "not_evidence_for": [
+    "H0 correctness",
+    "method comparison",
+    "improvement",
+    "harm",
+    "transfer",
+    "L2b",
+    "L3",
+    "formal adoption"
+  ],
+  "retries": {
+    "executor_content": 0,
+    "transport": 0,
+    "custodian_report_edit": 1,
+    "note": "僅報告exact-text編輯失敗後校正，時間已含總帳；未重查原件"
+  },
+  "next_authorized_scope": "僅封存收據、方法卡草稿、既有repo檢查、一次Claude公平性複審及PR/proof交件；不重啟實驗",
+  "resume_dependency": "資料保管者另案定位既有快取及可信來源收據，另案驗收隔離／圖片能力；本輪不下載或建新環境。"
+}

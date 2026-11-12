@@ -1,0 +1,22 @@
+{
+  "scope": "文件交件與repo既有研究驗證，不是實驗證據",
+  "checks": [
+    {
+      "command": "python3 /home/chenkuichen/.config/jcv-development/shared-context.py check",
+      "exit_code": 0,
+      "result": "PASS revision 131"
+    },
+    {
+      "command": "npm run verify:research",
+      "exit_code": 0,
+      "started_at_utc": "2026-11-12T19:10:00.498113+00:00",
+      "ended_at_utc": "2026-11-12T19:10:25.905415+00:00",
+      "log_private_path": ".tmp/rs6/private/verify-research.log",
+      "log_sha256": "343986b6a2f790e40170651851da28c8fab188aebadf4f28d308f75aeabf4fb0"
+    }
+  ],
+  "not_run": [
+    "npm test: podcast程式未修改，這次只跑完整verify:research鏈",
+    "隔離／圖片負件：缺件依規定停止，並非repo檢查"
+  ]
+}
