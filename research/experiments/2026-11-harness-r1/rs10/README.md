@@ -1,5 +1,5 @@
 結果仍為 **BLOCKED**：登入與指定頁看圖已完成，24項檔案／網路探針通過，但是受測 session 仍載入跨對話搜尋及讀取工具，完整工具邊界未證，所以沒有開始方法比較。
-本人現在不用補檔、重登或採用新方法；下一步須另案涵蓋跨對話及 collaboration 工具邊界，每個角色與每次實跑另建全新 CODEX_HOME，並補同服務歷史正負對照，才可沿原計畫續行。本輪不改設定救場，也不刪歷史證據。
+本人現在不用補檔、重登或採用新方法；具體設定與驗收順序見 [下一張工單步驟](next-steps.md)。下一步須另案涵蓋跨對話及 collaboration 工具邊界，每個角色與每次實跑另建全新 CODEX_HOME，並補同服務歷史正負對照，才可沿原計畫續行。本輪不改設定救場，也不刪歷史證據。
 
 # RS-10 續跑收據
 
@@ -57,7 +57,7 @@
 
 [START-HERE.md](START-HERE.md)、[method-card.md](method-card.md)、[rules-reference.md](rules-reference.md)、[self-check.md](self-check.md)、[output-template.md](output-template.md) 及 [release-notes.md](release-notes.md) 依 RS-7 §3 的邏輯欄位整理，附 [manifest.json](manifest.json) 的檔案指紋。方法步驟只存卡片的 `steps`，不維護另一份平台版；本輪沒有實作 RS-7 所述的同源發布產生器或平台接頭，因此只是文字卡格式對齊，**不是完整可攜發布包已建好**。它們使用相對檔名，讓 claude.ai／ChatGPT 使用者照做前置、自檢、停止與交回；明標 candidate／BLOCKED。完整研究規則、正式採用、兩平台發布及品質改善均沒有因此成立。
 
-收據一致性、專案 `npm run verify:research`、差異檢查與秘密掃描另記 [checks.json](checks.json)。這些檢查只驗交件與 repo，不能代替隔離或研究成效。一次 Claude 跨模型公平性複審會核本次停止判定、圖片準備、污染界線、成本與範圍；實際受審 commit、report、PR 及 proof 連結只補在 proof／ready details，不在 Git 預填通過。
+收據一致性、專案 `npm run verify:research`、差異檢查與秘密掃描另記 [checks.json](checks.json)。這些檢查只驗交件與 repo，不能代替隔離或研究成效。第一輪 Claude 已核本次停止判定、圖片準備、污染界線、成本與範圍；依 Assistant 追加授權，修正版再交最後一輪 Claude 複審。若有非確定事實的新疑慮，依本人最新指示列已知待決；不因此重開實驗。實際受審 commit、report、PR 及 proof 連結只補在 proof／ready details，不在 Git 預填通過。
 
 ## Not proven
 

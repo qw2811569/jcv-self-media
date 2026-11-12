@@ -1,6 +1,6 @@
 # 第一輪 Claude 複審處理
 
-受審版本：`ff4b904898fe9e5c5bd65c96c8b92f08029b9929`。唯一一輪已記錄於 Herdr；原報告與最終時間在 proof。本修正版尚未再審，**不得 Ready**，只有 space Assistant 可增加輪次；不能把舊版的 review 記錄套到新 commit。
+第一輪受審版本：`ff4b904898fe9e5c5bd65c96c8b92f08029b9929`，已記錄於 Herdr；原報告與最終時間在 proof。2026-11-13（星期五）Assistant 已追加最後一輪（共兩輪），並指示維持 BLOCKED 也照常收件；新增疑慮只修確定事實錯誤，其餘列已知待決。本稿已補 [具體下一步](next-steps.md)，最後一輪結果與最終受審 commit 另記 Herdr／proof，不預填通過，也不把舊 review 套到新 commit。
 
 | Finding | 處理與限度 |
 | --- | --- |
