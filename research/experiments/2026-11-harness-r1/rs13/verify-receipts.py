@@ -16,13 +16,28 @@ assert read('rebuild-authorization.json')['cap_agent_minutes'] == 600
 assert read('failure-receipt.json')['status'] == 'BLOCKED'
 assert read('failure-receipt.json')['content_runs'] == 0
 assert read('preflight.json')['status'] == 'BLOCKED'
-assert read('preflight.json')['pdf_native_read'] == 'NOT_TESTED_WITHOUT_PAGES'
-assert read('preflight.json')['full_environment_matches_rs11'] is False
-assert len(read('preflight.json')['pdf_errors']) == 2
+assert read('preflight.json')['pdf_native_read'] == '2/2 PASS_NO_PAGES_DOCUMENT_ENTRANCE'
+assert read('preflight.json')['full_environment_matches_rs11'] is True
+assert read('preflight.json')['decoded_html_fulltext']['actual_returned_lines'] == 5600
+assert read('preflight.json')['decoded_html_fulltext']['unread_lines'] == 5501
 assert all(x['denied'] for x in read('preflight.json')['negative_reads'])
 assert all(x['denied'] for x in read('preflight.json')['negative_writes'])
 assert read('readbacks/dry-run.json')['status'] == 'BLOCKED'
 assert read('readbacks/dry-run-corrected.json')['status'] == 'BLOCKED'
+latest = read('readbacks/dry-run-no-pages.json')
+assert latest['status'] == 'BLOCKED'
+latest_invocation = read('invocations/dry-run-no-pages.json')
+assert latest_invocation['status'] == 'COMPLETE'
+successful_control = read('invocations/rs11-control-1.json')
+assert latest_invocation['env'] == dict(successful_control['env'], CLAUDE_CONFIG_DIR=latest_invocation['home'])
+assert latest_invocation['accepted_env_source_sha256'] == successful_control['accepted_env_source_sha256']
+assert latest_invocation['accepted_launcher_sha256'] == successful_control['accepted_launcher_sha256']
+for pdf in [row for row in latest['sources'] if row['path'].endswith('.pdf')]:
+    assert pdf['status'] == 'PASS'
+    assert all(not attempt['pages_argument_present'] for attempt in pdf['attempts'])
+full = next(row for row in latest['sources'] if row['path'].endswith('.utf8.txt'))
+assert full['actual_lines_seen'] == 5600 and full['missing_line_count'] == 5501
+
 correction = read('dry-run-correction.json')
 assert len(correction['pdf_calls']) == 2
 assert all(x['input']['pages'] == '1-20' for x in correction['pdf_calls'])
@@ -67,4 +82,4 @@ for p in [PRIVATE.parent, PRIVATE, *PRIVATE.rglob('*')]:
     if p.is_symlink():
         continue  # Existing auth targets must not be opened or modified.
     assert stat.S_IMODE(p.stat().st_mode) == (0o700 if p.is_dir() else 0o600), str(p)
-print('PASS: actual pages=1-20 and missing accepted env verified against unchanged trace/executed code; no-pages entrance NOT_TESTED, no content dispatch; immutable freezes/index/private modes; hidden contents not parsed.')
+print('PASS: prior pages/env defects preserved; final authorized no-pages PDFs2/2 and exact RS-11 argv/env verified; financial coverage5600/11101 incomplete, no content dispatch; private freezes/modes valid; hidden contents not parsed.')

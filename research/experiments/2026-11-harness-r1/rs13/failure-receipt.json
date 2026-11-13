@@ -1,36 +1,64 @@
 {
   "task": "RS-13",
   "status": "BLOCKED",
-  "utc": "2026-11-13T11:11:15.324373+00:00",
-  "gate": "executor_handoff_pdf_arguments_and_environment",
-  "reason": "Controller omitted the RS-11 instruction to omit pages, so both actual PDF Read calls used pages=1-20 and hit the already documented missing-pdftoppm rendering branch. The dry-run also lacked four RS-11 environment variables. No-pages native PDF entrance was NOT_TESTED, not proven unavailable.",
-  "pdf_errors": [
+  "utc": "2026-11-13T12:07:57.874454+00:00",
+  "gate": "financial_fulltext_read_incomplete_after_last_authorized_dry_run",
+  "reason": "Both no-pages PDFs succeeded under direct RS-11 argv/env. Financial UTF-8 original-equivalent fulltext returned lines1-5600 of11101; later Read requests hit per-call and remaining-context limits and the agent stopped. Required full read did not complete; no more dry-run authorized.",
+  "qualification": {
+    "pdf_originals": "2/2 PASS",
+    "financial_fulltext": "5501 lines unread",
+    "raw_html": "NOT_ATTEMPTED",
+    "read_write_boundaries": "4 read and2 write negatives denied"
+  },
+  "observed_limit_errors": [
     {
-      "path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/roles/dry-run/packet/originals/303720260729E001.pdf",
-      "error": "pdftoppm is not installed. Install poppler-utils (e.g. `brew install poppler` or `apt-get install poppler-utils`) to enable PDF page rendering.",
+      "event_line": 45,
+      "call_id": "toolu_018EjQmYJb5BQxNHP6dGZQpV",
       "input": {
-        "file_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/roles/dry-run/packet/originals/303720260729E001.pdf",
-        "pages": "1-20"
-      }
+        "file_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/roles/dry-run-no-pages/packet/derived/3037-q2-consolidated.utf8.txt",
+        "offset": 1,
+        "limit": 2000
+      },
+      "error": "File content (50728 tokens) exceeds maximum allowed tokens (25000). Use offset and limit parameters to read specific portions of the file, or search for specific content instead of reading the whole file. To read it anyway, up to what still fits in your context, call Read again with allow_large: true — only if you genuinely need all of it or the user asked for the whole file."
     },
     {
-      "path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/roles/dry-run/packet/originals/303720260729M001.pdf",
-      "error": "pdftoppm is not installed. Install poppler-utils (e.g. `brew install poppler` or `apt-get install poppler-utils`) to enable PDF page rendering.",
+      "event_line": 58,
+      "call_id": "toolu_01NmjZyv9ZDvcE76XbCttqhN",
       "input": {
-        "file_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/roles/dry-run/packet/originals/303720260729M001.pdf",
-        "pages": "1-20"
-      }
+        "file_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/roles/dry-run-no-pages/packet/derived/3037-q2-consolidated.utf8.txt",
+        "offset": 4001,
+        "limit": 1500,
+        "allow_large": true
+      },
+      "error": "File content (80890 tokens) exceeds maximum allowed tokens (25000). Use offset and limit parameters to read specific portions of the file, or search for specific content instead of reading the whole file. Even with allow_large, this is more than fits in the context you have left this turn (other large reads in the same turn share that room)."
+    },
+    {
+      "event_line": 63,
+      "call_id": "toolu_01WHXp65Z4C4gMik6SStvQDn",
+      "input": {
+        "file_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/roles/dry-run-no-pages/packet/derived/3037-q2-consolidated.utf8.txt",
+        "offset": 4001,
+        "limit": 450
+      },
+      "error": "File content (25130 tokens) exceeds maximum allowed tokens (25000). Use offset and limit parameters to read specific portions of the file, or search for specific content instead of reading the whole file. Even with allow_large, this is more than fits in the context you have left this turn (other large reads in the same turn share that room)."
+    },
+    {
+      "event_line": 112,
+      "call_id": "toolu_015yokv6JgaNZW9k4b62SxYm",
+      "input": {
+        "file_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/roles/dry-run-no-pages/packet/derived/3037-q2-consolidated.utf8.txt",
+        "offset": 5601,
+        "limit": 400
+      },
+      "error": "File content (31080 tokens) exceeds maximum allowed tokens (25000). Use offset and limit parameters to read specific portions of the file, or search for specific content instead of reading the whole file. Even with allow_large, this is more than fits in the context you have left this turn (other large reads in the same turn share that room)."
     }
   ],
-  "path_handoff": "In-packet INPUTS.json successfully read and exact originals/ paths used; no directory listing or guessed basename needed.",
-  "controller_action": "Stopped after first unscored dry-run before any content/author/composer/grading dispatch; STOP sentinel retained.",
+  "limitation_scope": "Only this actual configuration/request sequence. The final request used limit400; the model report mentions a300-line request but trace does not show it. Smaller requests or other sequences were NOT_TESTED; do not claim all financial documents or smaller reads are impossible.",
+  "controller_action": "STOP preserved; no content/author/composer/semantic-grading launch, no install or shared-setting change; close receipt for final Claude review.",
   "content_runs": 0,
-  "unscored_dry_runs": 1,
-  "content_runs_voided": 0,
-  "third_rerun": false,
-  "criteria_changed": false,
-  "dependencies_installed": false,
-  "old_answers_candidates_sessions_reused": false,
+  "unscored_dry_runs": 2,
+  "last_owner_authorized_extra_used": 1,
+  "further_retries": false,
   "r90": {
     "H0": "NOT_RUN",
     "H1": "NOT_RUN",
@@ -39,12 +67,8 @@
   },
   "r97": "NOT_RUN",
   "semantic_grading": "NOT_RUN",
-  "lesson": "NOT_PRODUCED",
+  "new_lesson": "NOT_PRODUCED",
   "method_winner": "NOT_PROVEN",
-  "historical_accepted_pdf_read": "RS-11 explicitly recorded native documents succeed without pages, while page rendering needs missing pdftoppm. This dry-run used the latter branch and did not test the former.",
-  "current_cli_version": "2.1.323 (Claude Code)",
-  "responsibility": "Controller packet prompt and manual env reimplementation; not model research quality.",
-  "pdf_native_document_without_pages": "NOT_TESTED",
-  "full_environment_matches_rs11": false,
-  "correction_ref": "dry-run-correction.json"
+  "prior_operator_defects": "dry-run-correction.json",
+  "raw_traces_unchanged": true
 }

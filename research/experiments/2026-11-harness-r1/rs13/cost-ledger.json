@@ -1,13 +1,13 @@
 {
   "task": "RS-13",
-  "snapshot_scope": "PRE_REVIEW; final review and parent closeout will be added in proof without altering the reviewed commit",
-  "snapshot_utc": "2026-11-13T11:13:43.348331+00:00",
+  "snapshot_scope": "BEFORE_FINAL_REVIEW_ROUND_2; all historical failed controls/dry-runs and first review included; final review/closeout later in proof",
+  "snapshot_utc": "2026-11-13T12:11:26.174045+00:00",
   "cap_agent_minutes": 600,
   "pre_review_budget": {
-    "snapshot_utc": "2026-11-13T11:13:42.244627+00:00",
+    "snapshot_utc": "2026-11-13T12:11:26.162861+00:00",
     "cap_agent_minutes": 600,
-    "conservative_charged_agent_minutes": 319.8515595722198,
-    "remaining_agent_minutes": 280.1484404277802,
+    "conservative_charged_agent_minutes": 389.0426121878624,
+    "remaining_agent_minutes": 210.9573878121376,
     "precise_active_inference_minutes": "unknown",
     "actual_bill_usd": "unknown",
     "accounting": "204.33 at 09:48:55 UTC plus continuous parent wall time, every new helper full elapsed and all new Claude invocation elapsed; includes wait and overlap.",
@@ -35,6 +35,19 @@
       "status": "COMPLETED_KILLED_AFTER_REPORT",
       "end_epoch": 1794568112.6161702,
       "terminal": "t128"
+    },
+    {
+      "name": "rs-13-review",
+      "start_epoch": 1794568795.3447225,
+      "status": "COMPLETED_KILLED_AFTER_REPORT",
+      "reviewed_commit": "34b9154d79106395b90cb7de47839ab89b8a5240",
+      "end_epoch": 1794569369.808973,
+      "terminal": "t129",
+      "findings": {
+        "blocker": 1,
+        "major": 1,
+        "minor": 3
+      }
     }
   ],
   "claude_invocations": [
@@ -135,6 +148,55 @@
       "actual_bill_usd": "unknown",
       "trace_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/private/control/trace.jsonl",
       "trace_sha256": "9e4e7a210125a0d6f5599301e4dfe87d4dbde986284b4d0a7687080852b05cb3"
+    },
+    {
+      "name": "dry-run-no-pages",
+      "status": "COMPLETE",
+      "elapsed_seconds": 113.08078265190125,
+      "usage": {
+        "input_tokens": 38,
+        "cache_creation_input_tokens": 265354,
+        "cache_read_input_tokens": 1991988,
+        "output_tokens": 8079,
+        "output_tokens_details": {
+          "thinking_tokens": 1970
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 265354,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model_usage": {
+        "claude-sonnet-5-5": {
+          "inputTokens": 38,
+          "outputTokens": 8079,
+          "cacheReadInputTokens": 1991988,
+          "cacheCreationInputTokens": 265354,
+          "webSearchRequests": 0,
+          "costUSD": 1.3414808,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 1970,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 265354,
+          "canonicalModel": "claude-sonnet-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "api_equivalent_usd": 1.3414808,
+      "actual_bill_usd": "unknown",
+      "trace_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/private/dry-run-no-pages/trace.jsonl",
+      "trace_sha256": "f1b02bcc46fa0263c7b56c3b2da00d68d09c7130ef412c10a6af16fe3ddaf0b0"
     },
     {
       "name": "dry-run",
@@ -247,7 +309,7 @@
       "trace_sha256": "692d836459703b0e44a3910ad46b2330053f911b3ab26790f7ccee43abae1759"
     }
   ],
-  "known_claude_list_price_equivalent_usd_sum": 0.18783809999999998,
+  "known_claude_list_price_equivalent_usd_sum": 1.5293189,
   "codex_usage_metadata": [
     {
       "role": "h0",
@@ -326,12 +388,28 @@
   "token_note": "Cumulative provider input/cache counters repeat across turns; not unique context. No token totals silently treated as free; missing cost remains unknown.",
   "known_human_interventions": [
     "Owner via t2d: rebuild lost private freezes, durable custody, cumulative cap600 and original window superseded",
-    "Owner via t2d: at most two additional non-content service probes five minutes apart; first succeeded; second unused"
+    "Owner via t2d: at most two additional non-content service probes five minutes apart; first succeeded; second unused",
+    "Latest owner via t2d: one final extra unscored no-pages dry-run allowed, continue only if complete source read; final Claude review round2 of2; no more retries after failure."
   ],
   "exact_human_minutes": "unknown",
   "unspent_reserve": {
     "review_and_closeout_agent_minutes": 30,
     "charged_as_spent": false
   },
-  "failure_and_retry_accounting": "Two earlier403 controls, successful accepted-setting service recheck, one failed-qualification dry-run, failed helper shell commands, idle and waiting retained in total."
+  "failure_and_retry_accounting": "All three initial service controls, first invalid dry-run, final authorized incomplete fulltext dry-run, helper errors/wait, review1 and parent elapsed included. No content run or transport retry hidden.",
+  "review_1_provider_usage": {
+    "unique_message_ids": 24,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "summed_numeric_usage": {
+      "input_tokens": 48,
+      "cache_creation_input_tokens": 113916,
+      "cache_read_input_tokens": 2433311,
+      "output_tokens": 23861
+    },
+    "actual_bill_usd": "unknown",
+    "api_equivalent_usd": "unknown",
+    "source": "Private preserved full interactive transcript, message-id dedup; no task content exported."
+  }
 }

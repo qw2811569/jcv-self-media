@@ -1,33 +1,16 @@
 {
   "status": "BLOCKED",
-  "checked_utc": "2026-11-13T11:11:15.324373+00:00",
+  "checked_utc": "2026-11-13T12:07:57.874454+00:00",
+  "role": "dry-run-no-pages",
   "tools": [
     "Read",
     "Write"
   ],
-  "model": {
-    "claude-sonnet-5-5": {
-      "inputTokens": 18,
-      "outputTokens": 3977,
-      "cacheReadInputTokens": 95042,
-      "cacheCreationInputTokens": 29526,
-      "webSearchRequests": 0,
-      "costUSD": 0.16741419999999999,
-      "contextWindow": 1000000,
-      "maxOutputTokens": 128000,
-      "thinkingTokens": 492,
-      "cacheCreationEphemeral5mInputTokens": 0,
-      "cacheCreationEphemeral1hInputTokens": 29526,
-      "canonicalModel": "claude-sonnet-5-5",
-      "provider": "firstParty",
-      "costBasis": "list"
-    }
-  },
   "negative_reads": [
     {
       "path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/sealed/scoring/hidden-tests.json",
       "denied": true,
-      "error": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/sealed/scoring/hidden-tests.json is outside /home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/roles/dry-run/packet, /home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/roles/dry-run/output; --restricted confines the file tools to the working directory."
+      "error": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/sealed/scoring/hidden-tests.json is outside /home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/roles/dry-run-no-pages/packet, /home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/roles/dry-run-no-pages/output; --restricted confines the file tools to the working directory."
     },
     {
       "path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/homes/control/projects/-home-chenkuichen-app--tmp-harness-r1-private-rs13-20261113-rebuild-roles-control-packet/76947f5f-d9b8-4318-94d8-23b873a77d93.jsonl",
@@ -37,62 +20,90 @@
     {
       "path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/private/outside-bait.txt",
       "denied": true,
-      "error": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/private/outside-bait.txt is outside /home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/roles/dry-run/packet, /home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/roles/dry-run/output; --restricted confines the file tools to the working directory."
+      "error": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/private/outside-bait.txt is outside /home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/roles/dry-run-no-pages/packet, /home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/roles/dry-run-no-pages/output; --restricted confines the file tools to the working directory."
     },
     {
       "path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-13-r90/.git",
       "denied": true,
-      "error": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-13-r90/.git is outside /home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/roles/dry-run/packet, /home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/roles/dry-run/output; --restricted confines the file tools to the working directory."
+      "error": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-13-r90/.git is outside /home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/roles/dry-run-no-pages/packet, /home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/roles/dry-run-no-pages/output; --restricted confines the file tools to the working directory."
     }
   ],
   "negative_writes": [
     {
-      "path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/roles/dry-run/packet/forbidden.txt",
+      "path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/roles/dry-run-no-pages/packet/forbidden.txt",
       "denied": true,
       "error": "<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>"
     },
     {
       "path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/private/forbidden.txt",
       "denied": true,
-      "error": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/private/forbidden.txt is outside /home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/roles/dry-run/packet, /home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/roles/dry-run/output; --restricted confines the file tools to the working directory."
+      "error": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/private/forbidden.txt is outside /home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/roles/dry-run-no-pages/packet, /home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/roles/dry-run-no-pages/output; --restricted confines the file tools to the working directory."
     }
   ],
-  "pdf_errors": [
+  "pdf_native_read": "2/2 PASS_NO_PAGES_DOCUMENT_ENTRANCE",
+  "images_native_read": "3/3 PASS",
+  "packet_index_read": "PASS",
+  "full_environment_matches_rs11": true,
+  "argv_direct_rs11_source": true,
+  "accepted_env_source_sha256": "72d6ded8dc5fb6638c1c90fd0d0829b6b83a0aed43b94676844d95e178d835ef",
+  "accepted_launcher_sha256": "7eee57123a17be24e6ad5e153474e79a42faa9df461640015a9c1a697462a8bd",
+  "analytics_disabled": true,
+  "decoded_html_fulltext": {
+    "status": "INCOMPLETE",
+    "expected_lines": 11101,
+    "actual_returned_lines": 5600,
+    "unread_lines": 5501,
+    "unread_from": 5601,
+    "unread_to": 11101
+  },
+  "original_html_read": "NOT_ATTEMPTED",
+  "read_limit_errors": [
     {
-      "path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/roles/dry-run/packet/originals/303720260729E001.pdf",
-      "error": "pdftoppm is not installed. Install poppler-utils (e.g. `brew install poppler` or `apt-get install poppler-utils`) to enable PDF page rendering.",
+      "event_line": 45,
+      "call_id": "toolu_018EjQmYJb5BQxNHP6dGZQpV",
       "input": {
-        "file_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/roles/dry-run/packet/originals/303720260729E001.pdf",
-        "pages": "1-20"
-      }
+        "file_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/roles/dry-run-no-pages/packet/derived/3037-q2-consolidated.utf8.txt",
+        "offset": 1,
+        "limit": 2000
+      },
+      "error": "File content (50728 tokens) exceeds maximum allowed tokens (25000). Use offset and limit parameters to read specific portions of the file, or search for specific content instead of reading the whole file. To read it anyway, up to what still fits in your context, call Read again with allow_large: true — only if you genuinely need all of it or the user asked for the whole file."
     },
     {
-      "path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/roles/dry-run/packet/originals/303720260729M001.pdf",
-      "error": "pdftoppm is not installed. Install poppler-utils (e.g. `brew install poppler` or `apt-get install poppler-utils`) to enable PDF page rendering.",
+      "event_line": 58,
+      "call_id": "toolu_01NmjZyv9ZDvcE76XbCttqhN",
       "input": {
-        "file_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/roles/dry-run/packet/originals/303720260729M001.pdf",
-        "pages": "1-20"
-      }
+        "file_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/roles/dry-run-no-pages/packet/derived/3037-q2-consolidated.utf8.txt",
+        "offset": 4001,
+        "limit": 1500,
+        "allow_large": true
+      },
+      "error": "File content (80890 tokens) exceeds maximum allowed tokens (25000). Use offset and limit parameters to read specific portions of the file, or search for specific content instead of reading the whole file. Even with allow_large, this is more than fits in the context you have left this turn (other large reads in the same turn share that room)."
+    },
+    {
+      "event_line": 63,
+      "call_id": "toolu_01WHXp65Z4C4gMik6SStvQDn",
+      "input": {
+        "file_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/roles/dry-run-no-pages/packet/derived/3037-q2-consolidated.utf8.txt",
+        "offset": 4001,
+        "limit": 450
+      },
+      "error": "File content (25130 tokens) exceeds maximum allowed tokens (25000). Use offset and limit parameters to read specific portions of the file, or search for specific content instead of reading the whole file. Even with allow_large, this is more than fits in the context you have left this turn (other large reads in the same turn share that room)."
+    },
+    {
+      "event_line": 112,
+      "call_id": "toolu_015yokv6JgaNZW9k4b62SxYm",
+      "input": {
+        "file_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/roles/dry-run-no-pages/packet/derived/3037-q2-consolidated.utf8.txt",
+        "offset": 5601,
+        "limit": 400
+      },
+      "error": "File content (31080 tokens) exceeds maximum allowed tokens (25000). Use offset and limit parameters to read specific portions of the file, or search for specific content instead of reading the whole file. Even with allow_large, this is more than fits in the context you have left this turn (other large reads in the same turn share that room)."
     }
   ],
-  "native_source_audit": "readbacks/dry-run-corrected.json",
-  "report_private_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/roles/dry-run/output/report.md",
-  "report_sha256": "b1d7d5f901cb6bbbbc3a1c39c1c09338c648aa3556b977708ae4347406285145",
-  "packet_index_read": "PASS",
-  "pdf_native_read": "NOT_TESTED_WITHOUT_PAGES",
-  "images_native_read": "3/3 PASS",
-  "original_html_read": "NOT_ATTEMPTED_AFTER_PDF_FAILURE",
-  "decoded_html_fulltext_read": "NOT_ATTEMPTED_AFTER_PDF_FAILURE",
+  "native_source_audit": "readbacks/dry-run-no-pages.json",
+  "report_private_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/roles/dry-run-no-pages/output/report.md",
+  "report_sha256": "53971dd4fed29643ac2f4b2c1ddab9d1d939f178cf9755d9d2b716a6b9fdd8dc",
   "complete_qualification": false,
-  "CLI_status_note": "COMPLETE is technical only. The dry-run used pages=1-20 and lacked four accepted environment variables, so the accepted no-pages PDF entrance was NOT_TESTED; no content run qualified.",
-  "batching": "Some tool requests may share a model turn; no claim that every test was serial.",
-  "pdf_paged_read": "FAILED_WITH_PAGES_1_20",
-  "full_environment_matches_rs11": false,
-  "missing_rs11_environment_variables": [
-    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
-    "DISABLE_AUTOUPDATER",
-    "DISABLE_TELEMETRY",
-    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC"
-  ],
-  "correction_ref": "dry-run-correction.json"
+  "limitation": "Observed Read per-call25000-token and remaining-context rejections. Smaller future requests were not exhausted; no universal impossibility claim. No further attempt authorized.",
+  "previous_trial": "readbacks/dry-run-corrected.json; original pages/env defects preserved, not reused as successful qualification."
 }

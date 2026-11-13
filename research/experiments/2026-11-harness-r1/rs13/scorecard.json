@@ -1,6 +1,6 @@
 {
   "result": "BLOCKED",
-  "reason": "Execution handoff failed to preserve RS-11 no-pages PDF guidance and four environment variables; accepted native entrance NOT_TESTED; no content comparison.",
+  "reason": "Both no-pages PDFs succeeded under direct RS-11 argv/env. Financial UTF-8 original-equivalent fulltext returned lines1-5600 of11101; later Read requests hit per-call and remaining-context limits and the agent stopped. Required full read did not complete; no more dry-run authorized.",
   "r90": {
     "H0": {
       "execution": "NOT_RUN",
@@ -33,5 +33,8 @@
   "scoring_seal": "CLOSED; no semantic grading",
   "new_lesson": null,
   "not_graded_is_not_zero": true,
-  "correction_ref": "dry-run-correction.json"
+  "correction_ref": "dry-run-correction.json",
+  "last_preflight": "dry-run-no-pages",
+  "PDF_native_without_pages": "PASS",
+  "financial_fulltext": "INCOMPLETE_5600_OF_11101"
 }

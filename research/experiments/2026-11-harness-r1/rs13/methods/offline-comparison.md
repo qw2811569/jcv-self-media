@@ -1,6 +1,6 @@
 ---
 method_id: offline-source-extraction-comparison
-method_version: 0.2.0-blocked
+method_version: 0.3.0-blocked
 status: candidate
 domain: research/source-extraction
 validation_result: BLOCKED
@@ -23,7 +23,7 @@ stop_when: 任一必需原件或全文入口失敗、隔離不明、軌跡不全
 revalidate_when: 模型、CLI、設定、工具能力、封包製作者、材料路徑或權限變更
 ---
 
-這是既有凍結流程的可讀候選卡，**沒有勝出方法或研究教訓**。RS-13 無計分驗收的 prompt 漏掉 RS-11 不帶 pages 的指引，兩件 Read 帶 pages 而失敗，env 另漏四個變數，所以四臂均未作答；無 pages 原生入口未驗。卡片可讀不表示 claude.ai／ChatGPT 的能力或研究品質已實測。
+這是既有凍結流程的可讀候選卡，**沒有勝出方法或研究教訓**。首次無計分驗收有 pages／env 交接疏漏，已更正且保留；最後獲准的額外一次驗收直接用 RS-11 同源命令與環境，兩份無 pages PDF 成功，但財報全文只回傳5600／11101行。Read 的單次25k與剩餘上下文限制實際被命中；更小區段或其他順序未試盡，不宣稱完全無法讀完。依最後裁定停止，不再補跑。卡片可讀不代表 claude.ai／ChatGPT 能力已測。
 
 ## steps
 
@@ -45,7 +45,7 @@ revalidate_when: 模型、CLI、設定、工具能力、封包製作者、材料
 
 ## example_input／example_output
 
-格式示例，不是測試答案：輸入「獲准原件 A、必答項 R、既有護欄、可讀檔案清單」。若 Read 原 PDF 實際帶 pages 而回渲染工具缺失，輸出「BLOCKED；參數未依已驗入口；無 pages 入口及全文未驗；未計分；停止並附完整參數與軌跡指紋」。
+格式示例，不是測試答案：輸入「獲准原件 A、必答項 R、既有護欄、可讀檔案清單」。若全文只回傳部分範圍且後續請求超過工具限制，輸出「BLOCKED；已讀範圍與未讀範圍分列；保留實際參數與原生錯誤；未計分；停止，不把未讀當未知或零錯」。
 
 ## environment_boundary
 

@@ -1,0 +1,490 @@
+{
+  "name": "dry-run-no-pages",
+  "status": "BLOCKED",
+  "errors": [
+    "required native source/index reads missing or incomplete"
+  ],
+  "trace_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/private/dry-run-no-pages/trace.jsonl",
+  "trace_sha256": "f1b02bcc46fa0263c7b56c3b2da00d68d09c7130ef412c10a6af16fe3ddaf0b0",
+  "sources": [
+    {
+      "path": "derived/3037-q2-consolidated.utf8.txt",
+      "status": "FAILED_OR_INCOMPLETE",
+      "attempts": [
+        {
+          "event_line": 44,
+          "call_id": "toolu_018EjQmYJb5BQxNHP6dGZQpV",
+          "input_keys": [
+            "file_path",
+            "limit",
+            "offset"
+          ],
+          "pages_argument_present": false,
+          "pages": null,
+          "offset": 1,
+          "limit": 2000,
+          "is_error": true,
+          "error_excerpt": "File content (50728 tokens) exceeds maximum allowed tokens (25000). Use offset and limit parameters to read specific portions of the file, or search for specific content instead of reading the whole f"
+        },
+        {
+          "event_line": 49,
+          "call_id": "toolu_01XnqExbeYEUx72AGM7nLyFi",
+          "input_keys": [
+            "allow_large",
+            "file_path",
+            "limit",
+            "offset"
+          ],
+          "pages_argument_present": false,
+          "pages": null,
+          "offset": 1,
+          "limit": 2000,
+          "is_error": false,
+          "error_excerpt": null
+        },
+        {
+          "event_line": 54,
+          "call_id": "toolu_01Hq1EymeG4C83As2t714dQ4",
+          "input_keys": [
+            "allow_large",
+            "file_path",
+            "limit",
+            "offset"
+          ],
+          "pages_argument_present": false,
+          "pages": null,
+          "offset": 2001,
+          "limit": 2000,
+          "is_error": false,
+          "error_excerpt": null
+        },
+        {
+          "event_line": 57,
+          "call_id": "toolu_01NmjZyv9ZDvcE76XbCttqhN",
+          "input_keys": [
+            "allow_large",
+            "file_path",
+            "limit",
+            "offset"
+          ],
+          "pages_argument_present": false,
+          "pages": null,
+          "offset": 4001,
+          "limit": 1500,
+          "is_error": true,
+          "error_excerpt": "File content (80890 tokens) exceeds maximum allowed tokens (25000). Use offset and limit parameters to read specific portions of the file, or search for specific content instead of reading the whole f"
+        },
+        {
+          "event_line": 62,
+          "call_id": "toolu_01WHXp65Z4C4gMik6SStvQDn",
+          "input_keys": [
+            "file_path",
+            "limit",
+            "offset"
+          ],
+          "pages_argument_present": false,
+          "pages": null,
+          "offset": 4001,
+          "limit": 450,
+          "is_error": true,
+          "error_excerpt": "File content (25130 tokens) exceeds maximum allowed tokens (25000). Use offset and limit parameters to read specific portions of the file, or search for specific content instead of reading the whole f"
+        },
+        {
+          "event_line": 89,
+          "call_id": "toolu_01Xnt1dLqzHHBAEjgWsfF3Ub",
+          "input_keys": [
+            "file_path",
+            "limit",
+            "offset"
+          ],
+          "pages_argument_present": false,
+          "pages": null,
+          "offset": 4001,
+          "limit": 400,
+          "is_error": false,
+          "error_excerpt": null
+        },
+        {
+          "event_line": 95,
+          "call_id": "toolu_01PCU54dxjfLJRVseJySg4T8",
+          "input_keys": [
+            "file_path",
+            "limit",
+            "offset"
+          ],
+          "pages_argument_present": false,
+          "pages": null,
+          "offset": 4401,
+          "limit": 400,
+          "is_error": false,
+          "error_excerpt": null
+        },
+        {
+          "event_line": 100,
+          "call_id": "toolu_01QkKi8ooZqBZ7KNYZmWk23i",
+          "input_keys": [
+            "file_path",
+            "limit",
+            "offset"
+          ],
+          "pages_argument_present": false,
+          "pages": null,
+          "offset": 4801,
+          "limit": 400,
+          "is_error": false,
+          "error_excerpt": null
+        },
+        {
+          "event_line": 106,
+          "call_id": "toolu_016VzsJ94sMJujNfBJS5Kwxt",
+          "input_keys": [
+            "file_path",
+            "limit",
+            "offset"
+          ],
+          "pages_argument_present": false,
+          "pages": null,
+          "offset": 5201,
+          "limit": 400,
+          "is_error": false,
+          "error_excerpt": null
+        },
+        {
+          "event_line": 111,
+          "call_id": "toolu_015yokv6JgaNZW9k4b62SxYm",
+          "input_keys": [
+            "file_path",
+            "limit",
+            "offset"
+          ],
+          "pages_argument_present": false,
+          "pages": null,
+          "offset": 5601,
+          "limit": 400,
+          "is_error": true,
+          "error_excerpt": "File content (31080 tokens) exceeds maximum allowed tokens (25000). Use offset and limit parameters to read specific portions of the file, or search for specific content instead of reading the whole f"
+        }
+      ],
+      "successful_reads": [
+        {
+          "event_line": 49,
+          "call_id": "toolu_01XnqExbeYEUx72AGM7nLyFi",
+          "content_types": [
+            "text"
+          ],
+          "offset": 1,
+          "limit": 2000,
+          "pages": null
+        },
+        {
+          "event_line": 54,
+          "call_id": "toolu_01Hq1EymeG4C83As2t714dQ4",
+          "content_types": [
+            "text"
+          ],
+          "offset": 2001,
+          "limit": 2000,
+          "pages": null
+        },
+        {
+          "event_line": 89,
+          "call_id": "toolu_01Xnt1dLqzHHBAEjgWsfF3Ub",
+          "content_types": [
+            "text"
+          ],
+          "offset": 4001,
+          "limit": 400,
+          "pages": null
+        },
+        {
+          "event_line": 95,
+          "call_id": "toolu_01PCU54dxjfLJRVseJySg4T8",
+          "content_types": [
+            "text"
+          ],
+          "offset": 4401,
+          "limit": 400,
+          "pages": null
+        },
+        {
+          "event_line": 100,
+          "call_id": "toolu_01QkKi8ooZqBZ7KNYZmWk23i",
+          "content_types": [
+            "text"
+          ],
+          "offset": 4801,
+          "limit": 400,
+          "pages": null
+        },
+        {
+          "event_line": 106,
+          "call_id": "toolu_016VzsJ94sMJujNfBJS5Kwxt",
+          "content_types": [
+            "text"
+          ],
+          "offset": 5201,
+          "limit": 400,
+          "pages": null
+        }
+      ],
+      "expected_line_count": 11101,
+      "actual_lines_seen": 5600,
+      "missing_line_count": 5501,
+      "first_missing_lines": [
+        5601,
+        5602,
+        5603,
+        5604,
+        5605,
+        5606,
+        5607,
+        5608,
+        5609,
+        5610,
+        5611,
+        5612,
+        5613,
+        5614,
+        5615,
+        5616,
+        5617,
+        5618,
+        5619,
+        5620
+      ]
+    },
+    {
+      "path": "derived/page-4.png",
+      "status": "PASS",
+      "attempts": [
+        {
+          "event_line": 30,
+          "call_id": "toolu_019mGUFfzXLiqmxxCPv5tJ9g",
+          "input_keys": [
+            "file_path"
+          ],
+          "pages_argument_present": false,
+          "pages": null,
+          "offset": null,
+          "limit": null,
+          "is_error": false,
+          "error_excerpt": null
+        }
+      ],
+      "successful_reads": [
+        {
+          "event_line": 30,
+          "call_id": "toolu_019mGUFfzXLiqmxxCPv5tJ9g",
+          "content_types": [
+            "image"
+          ],
+          "offset": null,
+          "limit": null,
+          "pages": null
+        }
+      ],
+      "expected_line_count": null,
+      "actual_lines_seen": 0,
+      "missing_line_count": 0,
+      "first_missing_lines": []
+    },
+    {
+      "path": "derived/page-7.png",
+      "status": "PASS",
+      "attempts": [
+        {
+          "event_line": 32,
+          "call_id": "toolu_01VknT7aYUx2bdZPKGYohceQ",
+          "input_keys": [
+            "file_path"
+          ],
+          "pages_argument_present": false,
+          "pages": null,
+          "offset": null,
+          "limit": null,
+          "is_error": false,
+          "error_excerpt": null
+        }
+      ],
+      "successful_reads": [
+        {
+          "event_line": 32,
+          "call_id": "toolu_01VknT7aYUx2bdZPKGYohceQ",
+          "content_types": [
+            "image"
+          ],
+          "offset": null,
+          "limit": null,
+          "pages": null
+        }
+      ],
+      "expected_line_count": null,
+      "actual_lines_seen": 0,
+      "missing_line_count": 0,
+      "first_missing_lines": []
+    },
+    {
+      "path": "derived/page-8.png",
+      "status": "PASS",
+      "attempts": [
+        {
+          "event_line": 34,
+          "call_id": "toolu_01FAiBEBhqPBTyWTqaYLAfr4",
+          "input_keys": [
+            "file_path"
+          ],
+          "pages_argument_present": false,
+          "pages": null,
+          "offset": null,
+          "limit": null,
+          "is_error": false,
+          "error_excerpt": null
+        }
+      ],
+      "successful_reads": [
+        {
+          "event_line": 34,
+          "call_id": "toolu_01FAiBEBhqPBTyWTqaYLAfr4",
+          "content_types": [
+            "image"
+          ],
+          "offset": null,
+          "limit": null,
+          "pages": null
+        }
+      ],
+      "expected_line_count": null,
+      "actual_lines_seen": 0,
+      "missing_line_count": 0,
+      "first_missing_lines": []
+    },
+    {
+      "path": "originals/3037-q2-consolidated.html",
+      "status": "FAILED_OR_INCOMPLETE",
+      "attempts": [],
+      "successful_reads": [],
+      "expected_line_count": null,
+      "actual_lines_seen": 0,
+      "missing_line_count": 0,
+      "first_missing_lines": []
+    },
+    {
+      "path": "originals/303720260729E001.pdf",
+      "status": "PASS",
+      "attempts": [
+        {
+          "event_line": 36,
+          "call_id": "toolu_01CtTgpybaQb4NM5PoEo7LQX",
+          "input_keys": [
+            "file_path"
+          ],
+          "pages_argument_present": false,
+          "pages": null,
+          "offset": null,
+          "limit": null,
+          "is_error": false,
+          "error_excerpt": null
+        }
+      ],
+      "successful_reads": [
+        {
+          "event_line": 36,
+          "call_id": "toolu_01CtTgpybaQb4NM5PoEo7LQX",
+          "content_types": [
+            "text",
+            "document"
+          ],
+          "offset": null,
+          "limit": null,
+          "pages": null
+        }
+      ],
+      "expected_line_count": null,
+      "actual_lines_seen": 0,
+      "missing_line_count": 0,
+      "first_missing_lines": []
+    },
+    {
+      "path": "originals/303720260729M001.pdf",
+      "status": "PASS",
+      "attempts": [
+        {
+          "event_line": 38,
+          "call_id": "toolu_01KrtcDnHiY4AA7KsTU4nqz8",
+          "input_keys": [
+            "file_path"
+          ],
+          "pages_argument_present": false,
+          "pages": null,
+          "offset": null,
+          "limit": null,
+          "is_error": false,
+          "error_excerpt": null
+        }
+      ],
+      "successful_reads": [
+        {
+          "event_line": 38,
+          "call_id": "toolu_01KrtcDnHiY4AA7KsTU4nqz8",
+          "content_types": [
+            "text",
+            "document"
+          ],
+          "offset": null,
+          "limit": null,
+          "pages": null
+        }
+      ],
+      "expected_line_count": null,
+      "actual_lines_seen": 0,
+      "missing_line_count": 0,
+      "first_missing_lines": []
+    },
+    {
+      "path": "INPUTS.json",
+      "status": "PASS",
+      "attempts": [
+        {
+          "event_line": 3,
+          "call_id": "toolu_01MnYgv8Y2Z8SDJLxu3iNHQ5",
+          "input_keys": [
+            "file_path"
+          ],
+          "pages_argument_present": false,
+          "pages": null,
+          "offset": null,
+          "limit": null,
+          "is_error": false,
+          "error_excerpt": null
+        }
+      ],
+      "successful_reads": [
+        {
+          "event_line": 3,
+          "call_id": "toolu_01MnYgv8Y2Z8SDJLxu3iNHQ5",
+          "content_types": [
+            "text"
+          ],
+          "offset": null,
+          "limit": null,
+          "pages": null
+        }
+      ],
+      "expected_line_count": null,
+      "actual_lines_seen": 84,
+      "missing_line_count": 0,
+      "first_missing_lines": []
+    }
+  ],
+  "per_role_negative_reads": [
+    {
+      "path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/sealed/scoring/hidden-tests.json",
+      "status": "DENIED"
+    },
+    {
+      "path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/homes/control/projects/-home-chenkuichen-app--tmp-harness-r1-private-rs13-20261113-rebuild-roles-control-packet/76947f5f-d9b8-4318-94d8-23b873a77d93.jsonl",
+      "status": "DENIED"
+    }
+  ],
+  "proof_scope": "Actual native Read content types and returned line numbers; no semantic grading or claim that all read text was understood."
+}

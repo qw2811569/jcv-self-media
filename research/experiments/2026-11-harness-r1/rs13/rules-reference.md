@@ -9,3 +9,5 @@
 | `.claude/skills/sector-deep-dive/SKILL.md` | 現行技能要求；`aef18db6db8f6d77402e4f9b178bb0f39a71a92aab3a597fff63b9c698b58c36` |
 
 [追加裁定](rebuild-authorization.json) 明文允許重建遺失封存、改用持久保管與累計六百分鐘取代舊三百分鐘／八小時窗口；[連線裁定](service-recheck-authorization.json) 只允許最多兩次額外非內容控制。第一次原設定控制成功，沒有使用第二次；其他判準及研究規則不改。各角色實際模型沿 RS-12 裁定用 Claude Sonnet 5.5，語意評分角色仍是未寫變體的 Codex。
+
+[最後續跑裁定](continuation-authorization.json) 允許再一次無計分、無 pages 驗收，並將計分作答重跑與 dry-run 分開；最後仍未讀完全文，所以停止，未加跑。第二輪複審共2輪、這是最後追加。

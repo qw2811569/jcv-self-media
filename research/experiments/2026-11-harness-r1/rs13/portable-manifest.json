@@ -1,5 +1,5 @@
 {
-  "version": "0.2.0-blocked",
+  "version": "0.3.0-blocked",
   "status": "candidate",
   "validation_result": "BLOCKED",
   "source_repo": "qw2811569/jcv-self-media",
@@ -7,19 +7,19 @@
   "files": [
     {
       "path": "START-HERE.md",
-      "sha256": "ca9fd78d9f58e6d2eb23f30d2eef1a31e9d6d5fe3726863ae7e67eed1a47d694"
+      "sha256": "0cf475f6577baba187c83d94b34f294405a10bafcb43414648ef3bf33d1be37d"
     },
     {
       "path": "methods/offline-comparison.md",
-      "sha256": "baeae7ae81a33c568dd6f5f2e634bae53e7e2ee739fba4e186296ca68705baee"
+      "sha256": "9373cdc2f7700962d02b968ac1e99dba8724a88e5ee4ac3ad8ff27f8b968218e"
     },
     {
       "path": "rules-reference.md",
-      "sha256": "16f4084c40b83e4b2ed1c0a236ffc22a0348ed261a727df32bfab2e42e508b37"
+      "sha256": "85d04cfc67e59a78de195889f4b1435664aeb44f13beb5d1fa0d0e8a398d473e"
     },
     {
       "path": "self-check.md",
-      "sha256": "c3c917de3625b18f34f472757a4e546db8eca99b4de0b796cb482e815b66e564"
+      "sha256": "b9793d58654c4f68d60ce8657e2c8f3d7e3d717ade29f17bdac94e86acdc9b1f"
     },
     {
       "path": "output-template.md",
@@ -27,7 +27,7 @@
     },
     {
       "path": "release-notes.md",
-      "sha256": "bcc1c3933868010fdf0381d74721f366cbe122811d4b523217ff8acedfa81090"
+      "sha256": "30135ffca89a16e99c4a7abcd869dd79c47fbc734754f025d93ee2f24e753801"
     }
   ],
   "private_materials_included": false,
