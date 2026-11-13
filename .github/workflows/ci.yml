@@ -61,6 +61,11 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          fetch-tags: true
+
+      # squash 不保留 task commit；明抓來源 tags，不能只靠主線可達的 tags。
+      - name: Fetch immutable portable source tags
+        run: git fetch --no-tags origin 'refs/tags/portable-src/*:refs/tags/portable-src/*'
 
       - name: Setup Node.js
         uses: actions/setup-node@v4

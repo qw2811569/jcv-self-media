@@ -4,17 +4,22 @@
 import argparse
 import hashlib
 import io
+import importlib.util
 import json
 from pathlib import Path, PurePosixPath
 import re
 import subprocess
+import sys
+import tempfile
 import zipfile
 
 
 ROOT = Path(__file__).resolve().parents[3]
 PREFIX = "research/improvement/portable/"
 PACKAGE_ID = "jcv-research-portable"
-VERSION = "0.1.2"
+VERSION = "0.1.3"
+MAINLINE = "refs/remotes/origin/research/entry-20261112"
+LEGACY_SOURCES = json.loads(Path(__file__).with_name("legacy-sources.json").read_bytes())
 SKILL = "jcv-research-candidate"
 CONTENT = (
     "START-HERE.md", "methods/preexisting-evidence.md",
@@ -60,6 +65,38 @@ def git(repo, *args):
     return subprocess.check_output(["git", "-C", str(repo), *args], stderr=subprocess.PIPE)
 
 
+def source_commit(repo, revision):
+    try:
+        commit = git(repo, "rev-parse", "--verify", "--end-of-options", f"{revision}^{{commit}}").decode().strip()
+    except subprocess.CalledProcessError:
+        raise ValueError("來源 commit 不可達或不存在；請先抓取研究主線與 portable-src/* tags") from None
+    if not re.fullmatch(r"[0-9a-f]{40}", commit):
+        raise ValueError("需要完整 commit SHA")
+    return commit
+
+
+def check_source(repo, revision, version, *, historical=False):
+    commit = source_commit(repo, revision)
+    tag = f"refs/tags/portable-src/{version}-candidate"
+    legacy = LEGACY_SOURCES.get(version) if historical else None
+    try:
+        if git(repo, "cat-file", "-t", tag).strip() != b"tag":
+            raise ValueError("來源 tag 必須是 annotated tag，不能是 lightweight tag")
+        if source_commit(repo, tag) != commit:
+            raise ValueError("來源 tag 與來源 commit 不符；禁止移動 tag，請升版")
+        if legacy and (commit != legacy["source_commit_sha"]
+                       or git(repo, "rev-parse", tag).decode().strip() != legacy["tag_object_sha"]):
+            raise ValueError("歷史來源 tag 物件指紋不符；禁止替換 tag")
+    except subprocess.CalledProcessError:
+        raise ValueError("缺少來源 annotated tag；請先建立並推送 portable-src/<版號>-candidate，再抓取 tags") from None
+    if not legacy:
+        try:
+            git(repo, "merge-base", "--is-ancestor", commit, MAINLINE)
+        except subprocess.CalledProcessError:
+            raise ValueError("來源 commit 不在研究主線可達歷史；請先合併來源，再抓取完整研究主線，禁止用 task commit 發佈") from None
+    return commit
+
+
 def read_source(repo, commit, path):
     safe_path(path)
     entry = git(repo, "ls-tree", "-z", commit, "--", path)
@@ -93,9 +130,7 @@ def archive(files):
 
 
 def materialize(repo, revision):
-    commit = git(repo, "rev-parse", "--verify", f"{revision}^{{commit}}").decode().strip()
-    if not re.fullmatch(r"[0-9a-f]{40}", commit):
-        raise ValueError("需要完整 commit SHA")
+    commit = check_source(repo, revision, VERSION)
     # 整個匯出器及文字來源都必須在同一固定版本；不讀工作樹或任意路徑。
     if read_source(repo, commit, PREFIX + "build.py") != Path(__file__).read_bytes():
         raise ValueError("建置程式與來源版本不同，請從該固定版本執行")
@@ -290,7 +325,21 @@ def verify_delivery(output, repo=ROOT):
     if output.is_symlink() or any(p.is_symlink() for p in output.rglob("*")):
         raise ValueError("交付物含 symlink")
     receipt = json.loads((output / "release-receipt.json").read_bytes())
-    expected = assemble(repo, receipt["source_commit_sha"])
+    commit = check_source(repo, receipt["source_commit_sha"], receipt["package_version"], historical=True)
+    if receipt["package_version"] in LEGACY_SOURCES:
+        # 僅三個已固定 tag 物件與 commit 的舊版可載入原 builder；不執行來件提供的程式。
+        with tempfile.TemporaryDirectory() as tmp:
+            script = Path(tmp) / PREFIX / "build.py"
+            script.parent.mkdir(parents=True)
+            script.write_bytes(read_source(repo, commit, PREFIX + "build.py"))
+            spec = importlib.util.spec_from_file_location("portable_legacy_build", script)
+            builder = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(builder)
+            expected = builder.assemble(repo, commit)
+    else:
+        if receipt["package_version"] != VERSION:
+            raise ValueError("建置程式版號不同，請用該來源版本的 builder 驗證")
+        expected = assemble(repo, commit)
     found = {p.relative_to(output).as_posix() for p in output.rglob("*") if p.is_file()}
     if found != set(expected):
         raise ValueError("交付物有缺檔或未列檔")
@@ -310,11 +359,15 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--verify", action="store_true", help="依包外收據重建，核逐檔指紋與未列檔")
     args = parser.parse_args()
-    if args.verify:
-        print(json.dumps(verify_delivery(args.output), ensure_ascii=False))
-        return
-    delivery = assemble(ROOT, args.source_commit)
-    write_delivery(delivery, args.output)
+    try:
+        if args.verify:
+            print(json.dumps(verify_delivery(args.output), ensure_ascii=False))
+            return 0
+        delivery = assemble(ROOT, args.source_commit)
+        write_delivery(delivery, args.output)
+    except ValueError as error:
+        print(f"製包／驗證失敗：{error}", file=sys.stderr)
+        return 1
     receipt = json.loads(delivery["release-receipt.json"])
     print(json.dumps({"status": "BUILT_CANDIDATE", "source_commit_sha": receipt["source_commit_sha"],
                       "package_sha256": receipt["package_sha256"],
@@ -322,4 +375,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
