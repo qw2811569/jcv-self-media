@@ -1,0 +1,60 @@
+{
+  "tests": [
+    {
+      "case": "existing-home-and-trace",
+      "refused_before_model": false,
+      "evidence_preserved": false,
+      "model_cli": "/usr/bin/false",
+      "real_model_started": false,
+      "credentials_read": false,
+      "version": "before"
+    },
+    {
+      "case": "home-only",
+      "refused_before_model": false,
+      "evidence_preserved": false,
+      "model_cli": "/usr/bin/false",
+      "real_model_started": false,
+      "credentials_read": false,
+      "version": "before"
+    },
+    {
+      "case": "orphan-trace",
+      "refused_before_model": false,
+      "evidence_preserved": false,
+      "model_cli": "/usr/bin/false",
+      "real_model_started": false,
+      "credentials_read": false,
+      "version": "before"
+    },
+    {
+      "case": "existing-home-and-trace",
+      "refused_before_model": true,
+      "evidence_preserved": true,
+      "model_cli": "/usr/bin/false",
+      "real_model_started": false,
+      "credentials_read": false,
+      "version": "after"
+    },
+    {
+      "case": "home-only",
+      "refused_before_model": true,
+      "evidence_preserved": true,
+      "model_cli": "/usr/bin/false",
+      "real_model_started": false,
+      "credentials_read": false,
+      "version": "after"
+    },
+    {
+      "case": "orphan-trace",
+      "refused_before_model": true,
+      "evidence_preserved": true,
+      "model_cli": "/usr/bin/false",
+      "real_model_started": false,
+      "credentials_read": false,
+      "version": "after"
+    }
+  ],
+  "result": "old 0/3 refusals, fixed 3/3 refusals with evidence preserved",
+  "scope": "Launcher control flow and synthetic file persistence only; not a model/isolation/vision rerun."
+}

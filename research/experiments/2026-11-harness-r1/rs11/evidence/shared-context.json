@@ -1,0 +1,10 @@
+{
+  "command": [
+    "python3",
+    "/home/chenkuichen/.config/jcv-development/shared-context.py",
+    "check"
+  ],
+  "exit_code": 0,
+  "stdout": "{\"status\": \"PASS\", \"revision\": 131, \"stateSha256\": \"e4639a4f45b450d0519a0470f17542f846c8d2dc8c0b28e3df180541dae20f70\", \"root\": \"/home/chenkuichen/.config/jcv-development\", \"verifiedAt\": \"2026-10-15T17:02:13.931312+00:00\"}\n",
+  "stderr": ""
+}

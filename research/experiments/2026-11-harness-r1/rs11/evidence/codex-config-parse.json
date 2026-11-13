@@ -1,0 +1,12 @@
+{
+  "command": [
+    "/home/chenkuichen/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+    "--no-daemon",
+    "--strict-config",
+    "features",
+    "list"
+  ],
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Error: `--strict-config` is not supported for `codex features`\n"
+}

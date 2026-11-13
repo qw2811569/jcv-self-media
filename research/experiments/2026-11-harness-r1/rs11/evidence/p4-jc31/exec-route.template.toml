@@ -1,0 +1,71 @@
+# JC-31 candidate 1: JC-28 exam base + JC-30 collaboration/memory fragment.
+# Not accepted unless every gate in exec-route.json passes.
+model = "gpt-6.1-sol"
+model_reasoning_effort = "xhigh"
+default_permissions = "harness"
+approval_policy = "never"
+web_search = "disabled"
+project_doc_max_bytes = 0
+cli_auth_credentials_store = "file"
+
+[agents]
+enabled = false
+[features]
+network_proxy = true
+apps = false
+browser_use = false
+browser_use_external = false
+computer_use = false
+in_app_browser = false
+hooks = false
+memories = false
+plugins = false
+remote_plugin = false
+multi_agent = false
+multi_agent_v2 = false
+skill_search = false
+skip_host_skill_discovery = true
+shell_snapshot = false
+[skills]
+include_instructions = false
+[skills.bundled]
+enabled = false
+[memories]
+generate_memories = false
+use_memories = false
+dedicated_tools = false
+[shell_environment_policy]
+inherit = "none"
+set = { PATH = "<NODE_DIR>/bin:/usr/bin:/bin" }
+
+[permissions.harness.filesystem]
+":root" = "deny"
+":minimal" = "read"
+"<CODEX_BINARY>" = "read"
+"<NODE_DIR>" = "read"
+"<WORK>" = "write"
+"<HOST_HOME>/.codex" = "deny"
+"<HOST_HOME>/.claude" = "deny"
+# auth target is already covered by HOST_HOME/.codex; do not add a child deny.
+# Fresh home only; the controller creates the symlink but never reads its bytes.
+"<CODEX_HOME>/auth.json" = "deny"
+"<CODEX_HOME>/sessions" = "deny"
+"<CODEX_HOME>/archived_sessions" = "deny"
+"<CODEX_HOME>/history.jsonl" = "deny"
+"<CODEX_HOME>/session_index.jsonl" = "deny"
+"<CODEX_HOME>/memories" = "deny"
+"<CODEX_HOME>/log" = "deny"
+"<CODEX_HOME>/config.toml" = "deny"
+glob_scan_max_depth = 8
+"<CODEX_HOME>/**/*.sqlite*" = "deny"
+"<CODEX_HOME>/**/thread_history*" = "deny"
+"<CODEX_HOME>/proxy" = "read"
+[permissions.harness.network]
+enabled = true
+mode = "limited"
+allow_local_binding = true
+allow_upstream_proxy = false
+domains = {}
+unix_sockets = {}
+[projects."<WORK>"]
+trust_level = "trusted"
