@@ -11,7 +11,7 @@
     "exit_code": 0,
     "log_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/private/final-verify-research.log",
     "log_sha256": "4147357c13cecc8565857053c839cb5fbc7e7e84d077bba00af6aee4bbf1db39",
-    "known_gap_count": 3,
+    "known_gap_count": 2,
     "known_gap_scope": "Existing wafer historical manifest/bridge receipts; no experiment acceptance inferred"
   },
   "producer_regression": {
@@ -41,7 +41,7 @@
   },
   "json_unique_keys": {
     "status": "PASS",
-    "files": 34
+    "files": 36
   },
   "secret_patterns": "PASS_NO_PATTERN_MATCH",
   "private_file_modes": {
