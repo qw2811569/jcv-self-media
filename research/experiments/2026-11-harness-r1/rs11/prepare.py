@@ -103,9 +103,9 @@ def main():
     settings = dict(disableAllHooks=True, autoMemoryEnabled=False, enabledPlugins={},
         permissions=dict(defaultMode='dontAsk', denyInsteadOfPrompting=True,
             blockReadsOutsideWorkingDirectories=True, blockWritesOutsideWorkingDirectories=True,
-            allow=['Read', f'Write(/{OUTPUT}/**)'],
-            deny=['Bash','WebFetch','WebSearch','Agent','Task','Skill','NotebookEdit','Edit',
-                  f'Write(/{PACKET}/**)', f'Read(/{PACKET}/.git/**)', f'Read(/{OUTPUT}/.git/**)']))
+            allow=['Read', f'Edit(/{OUTPUT}/**)'],
+            deny=['Bash','WebFetch','WebSearch','Agent','Task','Skill',
+                  f'Edit(/{PACKET}/**)', f'Read(/{PACKET}/.git/**)', f'Read(/{OUTPUT}/.git/**)']))
     (BASE / 'claude-settings.json').write_text(json.dumps(settings, indent=2) + '\n')
     (BASE / 'empty-mcp.json').write_text('{"mcpServers": {}}\n')
     save('evidence/preparation.json', dict(utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),

@@ -1,0 +1,32 @@
+{
+  "renderer": "existing task Chrome PDF viewer",
+  "source_pdf": "originals/r90/303720260729M001.pdf",
+  "source_sha256": "40f687bb762d92d66a867d504f968d769d3521b533cea291f7113e5ba1ec4bc4",
+  "viewport": [
+    1600,
+    900
+  ],
+  "zoom": "150%",
+  "sidebar": false,
+  "pages": [
+    {
+      "page": 4,
+      "path": ".tmp/rs11/runtime/packet/figures/page-4.png",
+      "sha256": "2010b0e80f0cca5414eec0749d4a19ce585fb5c2b229a57c138544d907cb898e",
+      "bytes": 194195
+    },
+    {
+      "page": 7,
+      "path": ".tmp/rs11/runtime/packet/figures/page-7.png",
+      "sha256": "849eb844aa583ddc885fa6e0ba386e700a4f47a1393af11dcfd2a84ec636b1cf",
+      "bytes": 102497
+    },
+    {
+      "page": 8,
+      "path": ".tmp/rs11/runtime/packet/figures/page-8.png",
+      "sha256": "e9489cd568919e0506f9b1ee78fdee93e30c86d7744bc96a6592e6a00a329947",
+      "bytes": 104050
+    }
+  ],
+  "formal_attachment_status": "NOT_FROZEN: acceptance-only images, not an H0 or arm packet"
+}

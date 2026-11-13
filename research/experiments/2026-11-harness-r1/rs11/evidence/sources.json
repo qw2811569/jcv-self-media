@@ -1,0 +1,23 @@
+{
+  "sources": [
+    {
+      "url": "https://code.claude.com/docs/en/settings",
+      "method": "moli fetch --dump markdown --wait-until done",
+      "sha256": "df48ee5f34cd20777963a5c619b916827cb659ea3c338b307f1be91d806fbabb",
+      "bytes": 50403
+    },
+    {
+      "url": "https://code.claude.com/docs/en/settings-reference",
+      "method": "moli fetch --dump markdown --wait-until done",
+      "sha256": "f307f49d13d55a68184ec0db66aed849c78ed12454259fa0d9eb2d39fea34f46",
+      "bytes": 442377
+    },
+    {
+      "url": "https://code.claude.com/docs/en/permissions",
+      "method": "moli fetch --dump markdown --wait-until done",
+      "sha256": "fe421290a836963607cc23d18b965e0c0ef4876a0f705b3737e09d6de5238d1a",
+      "bytes": 97240
+    }
+  ],
+  "scope": "Official docs supporting version-specific flags/settings; runtime results recorded separately"
+}

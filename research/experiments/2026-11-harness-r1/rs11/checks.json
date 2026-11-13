@@ -1,0 +1,43 @@
+{
+  "observed_utc": "2026-11-13T06:18:56.724402+00:00",
+  "checks": [
+    {
+      "command": "python3 /home/chenkuichen/.config/jcv-development/shared-context.py check",
+      "exit_code": 0
+    },
+    {
+      "command": "npm run verify:research",
+      "exit_code": 0,
+      "stdout_path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-11-codex-claude/.tmp/rs11/private/verify-research.log",
+      "stdout_sha256": "88f919559e0f9452364e5445960870af6a7edf3935833d374a7d46251f540cc3",
+      "tail": [
+        "",
+        "ALL PASS (1 份產出物 ＝ 拿釘住的輸入重算的結果)",
+        "",
+        "> jcv-self-media@0.0.0 check:research-raw-inputs",
+        "> python3 research/scripts/research/check_raw_input_manifests.py stock-reports/2026-07-20-ase-3711/corpus/pipeline/raw-inputs.lock.json stock-reports/2026-07-22-innolux-3481/corpus/pipeline/raw-inputs.lock.json stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/pipeline/raw-inputs.lock.json",
+        "",
+        "raw inputs: PASS (86 files across 3 manifests)",
+        "",
+        "> jcv-self-media@0.0.0 check:forecast-registry",
+        "> python3 .claude/skills/decision-calibration/scripts/check_registry_commits.py",
+        "",
+        "VALID append-only registry history: 0 forecast(s)"
+      ]
+    },
+    {
+      "command": "python3 research/experiments/2026-11-harness-r1/rs11/verify-receipts.py",
+      "exit_code": 0
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 research/experiments/2026-11-harness-r1/rs11/scan-secrets.py",
+      "exit_code": 0,
+      "scope": "task delivery text patterns only"
+    }
+  ],
+  "boundaries": "Project/receipt checks do not prove research quality, formal adoption, or permission to execute questions."
+}

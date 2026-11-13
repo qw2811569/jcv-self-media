@@ -1,0 +1,77 @@
+{
+  "snapshot_utc": "2026-11-13T06:10:59.285908+00:00",
+  "hard_limit_agent_minutes": 330,
+  "time_basis": "Conservative full elapsed role intervals; overlaps/waiting/startup/failures are charged, not exact inference time.",
+  "rs8_rs9_carried_minutes": 161.40653938395184,
+  "rs10_lead_minutes": 74.19003333333333,
+  "rs10_reviews": [
+    {
+      "name": "rs10-review",
+      "start_ms": 1794517700273,
+      "end_ms": 1794517997441,
+      "minutes": 4.9528
+    },
+    {
+      "name": "rs10-review-final",
+      "start_ms": 1794520305867,
+      "end_ms": 1794520637913,
+      "minutes": 5.5341
+    }
+  ],
+  "rs10_acceptance_and_failed_start_minutes": 5.9633,
+  "prior_charged_minutes": 252.04677271728517,
+  "rs11_lead_start_ms": 1794549097407,
+  "rs11_lead_minutes_at_snapshot": 24.569239213053386,
+  "claude_roles": [
+    {
+      "source": "claude-b-full-images-invocation.json",
+      "start_ms": 1794549994970.155,
+      "end_ms": 1794550053096.5933,
+      "minutes": 0.9687739705403646
+    },
+    {
+      "source": "claude-control-invocation.json",
+      "start_ms": 1794549534666.7932,
+      "end_ms": 1794549539650.8845,
+      "minutes": 0.0830681884765625
+    },
+    {
+      "source": "claude-full-invocation.json",
+      "start_ms": 1794549825804.9626,
+      "end_ms": 1794549867312.6047,
+      "minutes": 0.6917940348307292
+    },
+    {
+      "source": "claude-restricted-invocation.json",
+      "start_ms": 1794549604750.3052,
+      "end_ms": 1794549622279.0896,
+      "minutes": 0.29214640706380207
+    },
+    {
+      "source": "claude-restricted-v2-invocation.json",
+      "start_ms": 1794549679903.339,
+      "end_ms": 1794549696475.632,
+      "minutes": 0.2762048828125
+    }
+  ],
+  "canary_backend_upper_bound_minutes": 1.7781236290931701,
+  "canary_timing_limit": "Estimated elapsed upper bound: own home receipt mtime to stop-file mtime plus 11 seconds (0.5s polling + 10s termination timeout rounded up). Completion was observed; exact process finish time unavailable. This removes post-exit waiting that was mistakenly counted at the previous snapshot, not active work.",
+  "charged_at_snapshot_minutes": 280.7061230431557,
+  "future_reserved_not_spent": [
+    {
+      "role": "read-only review",
+      "minutes": 10
+    },
+    {
+      "role": "lead wrap-up/proof/PR",
+      "minutes": 15
+    }
+  ],
+  "snapshot_plus_reservations_minutes": 305.7061230431557,
+  "remaining_after_reservations_minutes": 24.293876956844315,
+  "exact_inference_minutes": "unknown",
+  "total_billed_usd": "unknown",
+  "executor_runs": 0,
+  "research_scored_runs": 0,
+  "final_supplement": "Final review/lead timing added to proof, without modifying final reviewed commit. Historical snapshots not reset."
+}
