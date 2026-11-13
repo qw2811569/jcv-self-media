@@ -10,6 +10,7 @@ import subprocess
 import tempfile
 import unittest
 import zipfile
+from unittest.mock import patch
 
 
 HERE = Path(__file__).resolve().parent
@@ -18,13 +19,39 @@ build = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(build)
 
 
+def fixture_commit(repo):
+    subprocess.run(["git", "-C", str(repo), "-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+                    "-c", "commit.gpgsign=false", "commit", "-qm", "fixture"], check=True)
+
+
+def retain_fixture_source(repo, version):
+    subprocess.run(["git", "-C", str(repo), "update-ref", build.MAINLINE, "HEAD"], check=True)
+    subprocess.run(["git", "-C", str(repo), "-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+                    "-c", "tag.gpgsign=false", "tag", "-a", f"portable-src/{version}-candidate",
+                    "-m", "fixture source"], check=True)
+
+
 class PortableBuildTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        receipt = HERE / f"releases/{build.VERSION}-candidate/release-receipt.json"
-        cls.revision = (json.loads(receipt.read_bytes())["source_commit_sha"]
-                        if receipt.exists() else "HEAD")
-        cls.delivery = build.assemble(build.ROOT, cls.revision)
+        cls.temporary = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(cls.temporary.cleanup)
+        cls.repo = Path(cls.temporary.name)
+        catalog = json.loads((HERE / "catalog.json").read_bytes())
+        paths = [e["path"] for e in catalog["sources"]] + [
+            build.PREFIX + p for p in ("build.py", "legacy-sources.json", "catalog.json",
+                                      "platform-limits.json", "official-sources.json")]
+        paths += [build.PREFIX + "content/" + p for p in build.CONTENT]
+        for path in paths:
+            target = cls.repo / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes((build.ROOT / path).read_bytes())
+        subprocess.run(["git", "init", "-q", str(cls.repo)], check=True)
+        subprocess.run(["git", "-C", str(cls.repo), "add", "."], check=True)
+        fixture_commit(cls.repo)
+        cls.revision = build.source_commit(cls.repo, "HEAD")
+        retain_fixture_source(cls.repo, build.VERSION)
+        cls.delivery = build.assemble(cls.repo, cls.revision)
         cls.manifest = json.loads(cls.delivery["payload/manifest.json"])
 
     def test_all_bytes_reproducible_across_timezone_and_umask(self):
@@ -32,7 +59,7 @@ class PortableBuildTests(unittest.TestCase):
         mask = os.umask(0o077)
         try:
             os.environ["TZ"] = "Pacific/Honolulu"
-            second = build.assemble(build.ROOT, self.revision)
+            second = build.assemble(self.repo, self.revision)
         finally:
             os.umask(mask)
             if previous_tz is None:
@@ -64,11 +91,11 @@ class PortableBuildTests(unittest.TestCase):
 
     def test_rule_excerpts_are_exact_and_have_full_provenance(self):
         commit = self.manifest["source_commit_sha"]
-        catalog = json.loads(build.read_source(build.ROOT, commit, build.PREFIX + "catalog.json"))
+        catalog = json.loads(build.read_source(self.repo, commit, build.PREFIX + "catalog.json"))
         reference = self.delivery["payload/rules-reference.md"].decode()
         self.assertEqual(len(commit), 40)
         for ex in catalog["excerpts"]:
-            original = build.read_source(build.ROOT, commit, ex["path"]).decode().splitlines(keepends=True)
+            original = build.read_source(self.repo, commit, ex["path"]).decode().splitlines(keepends=True)
             excerpt = "".join(original[ex["start_line"] - 1:ex["end_line"]])
             self.assertIn(excerpt, reference)
             self.assertEqual(build.sha(excerpt.encode()), ex["sha256"])
@@ -98,7 +125,7 @@ class PortableBuildTests(unittest.TestCase):
         self.assertEqual(feedback["backend_version"], "unknown")
         self.assertTrue(feedback["items"][0]["requires_dev_recheck"])
         self.assertEqual(feedback["usage"]["cost"], "unknown")
-        design = build.read_source(build.ROOT, self.manifest["source_commit_sha"],
+        design = build.read_source(self.repo, self.manifest["source_commit_sha"],
                                    "research/docs/harness-evolution/portable-design.md").decode()
         original = json.loads(design.split("### 5.1 ", 1)[1].split("```json\n", 1)[1].split("```", 1)[0])
         original.update(platform="unknown", exported_at="unknown")
@@ -143,7 +170,7 @@ class PortableBuildTests(unittest.TestCase):
 
     def test_rs10_blocker_matches_receipt_and_does_not_reverse_image_pass(self):
         commit = self.manifest["source_commit_sha"]
-        source = build.read_source(build.ROOT, commit,
+        source = build.read_source(self.repo, commit,
                                    "research/experiments/2026-11-harness-r1/rs10/README.md").decode()
         self.assertIn("| 圖片負件 | PASS |", source)
         self.assertIn("跨對話工具", source)
@@ -173,21 +200,21 @@ class PortableBuildTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "delivery"
             build.write_delivery(self.delivery, out)
-            self.assertEqual(build.verify_delivery(out)["status"], "VERIFIED_CANDIDATE")
+            self.assertEqual(build.verify_delivery(out, self.repo)["status"], "VERIFIED_CANDIDATE")
             target = out / "payload/START-HERE.md"
             original = target.read_bytes()
             target.write_bytes(original + b"changed")
             with self.assertRaisesRegex(ValueError, "指紋不符"):
-                build.verify_delivery(out)
+                build.verify_delivery(out, self.repo)
             target.write_bytes(original)
             extra = out / "payload/unlisted.md"
             extra.write_text("unlisted")
             with self.assertRaisesRegex(ValueError, "未列檔"):
-                build.verify_delivery(out)
+                build.verify_delivery(out, self.repo)
             extra.unlink()
             extra.symlink_to(target)
             with self.assertRaisesRegex(ValueError, "symlink"):
-                build.verify_delivery(out)
+                build.verify_delivery(out, self.repo)
             with self.assertRaisesRegex(ValueError, "已存在"):
                 build.write_delivery(self.delivery, out)
 
@@ -197,35 +224,109 @@ class PortableBuildTests(unittest.TestCase):
             repo = Path(tmp)
             subprocess.run(["git", "init", "-q", str(repo)], check=True)
             commit = self.manifest["source_commit_sha"]
-            catalog = json.loads(build.read_source(build.ROOT, commit, build.PREFIX + "catalog.json"))
+            catalog = json.loads(build.read_source(self.repo, commit, build.PREFIX + "catalog.json"))
             paths = [e["path"] for e in catalog["sources"]] + [
-                build.PREFIX + p for p in ("build.py", "catalog.json", "platform-limits.json", "official-sources.json")]
+                build.PREFIX + p for p in ("build.py", "legacy-sources.json", "catalog.json", "platform-limits.json", "official-sources.json")]
             paths += [build.PREFIX + "content/" + p for p in build.CONTENT]
             for path in paths:
                 target = repo / path
                 target.parent.mkdir(parents=True, exist_ok=True)
-                target.write_bytes(build.read_source(build.ROOT, commit, path))
+                target.write_bytes(build.read_source(self.repo, commit, path))
             canary = "PRIVATE_CANARY_NOT_AN_ORIGINAL_15"
             (repo / "unlisted-private.txt").write_text(canary)
             subprocess.run(["git", "-C", tmp, "add", "."], check=True)
-            def commit_fixture():
-                subprocess.run(["git", "-C", tmp, "-c", "user.name=Test", "-c", "user.email=test@example.invalid",
-                                "-c", "commit.gpgsign=false", "commit", "-qm", "fixture"], check=True)
-            commit_fixture()
+            fixture_commit(repo)
+            retain_fixture_source(repo, build.VERSION)
             first = build.assemble(repo, "HEAD")
             self.assertFalse(any(canary.encode() in data for data in first.values()))
             (repo / "research/PLAYBOOK.md").write_text("changed rules\n")
             subprocess.run(["git", "-C", tmp, "add", "."], check=True)
-            commit_fixture()
-            with self.assertRaisesRegex(ValueError, "來源漂移"):
+            fixture_commit(repo)
+            retain_fixture_source(repo, "0.1.4")
+            with patch.object(build, "VERSION", "0.1.4"), self.assertRaisesRegex(ValueError, "來源漂移"):
                 build.assemble(repo, "HEAD")
             target = repo / "research/PLAYBOOK.md"
             target.unlink()
             target.symlink_to(repo / "unlisted-private.txt")
             subprocess.run(["git", "-C", tmp, "add", "."], check=True)
-            commit_fixture()
-            with self.assertRaisesRegex(ValueError, "普通檔案"):
+            fixture_commit(repo)
+            retain_fixture_source(repo, "0.1.5")
+            with patch.object(build, "VERSION", "0.1.5"), self.assertRaisesRegex(ValueError, "普通檔案"):
                 build.assemble(repo, "HEAD")
+
+
+class SourceRetentionTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.repo = Path(tmp.name)
+        subprocess.run(["git", "init", "-q", str(self.repo)], check=True)
+        (self.repo / "marker").write_text("mainline")
+        subprocess.run(["git", "-C", str(self.repo), "add", "."], check=True)
+        fixture_commit(self.repo)
+        self.commit = build.source_commit(self.repo, "HEAD")
+
+    def test_mainline_and_annotated_tag_allow_build_source(self):
+        retain_fixture_source(self.repo, build.VERSION)
+        self.assertEqual(build.check_source(self.repo, "HEAD", build.VERSION), self.commit)
+
+    def test_missing_commit_gives_clear_error_in_build_and_verify(self):
+        with self.assertRaisesRegex(ValueError, "來源 commit 不可達或不存在"):
+            build.assemble(self.repo, "a" * 40)
+        output = self.repo / "delivery"
+        output.mkdir()
+        (output / "release-receipt.json").write_bytes(build.encoded({
+            "source_commit_sha": "a" * 40, "package_version": build.VERSION}))
+        with self.assertRaisesRegex(ValueError, "來源 commit 不可達或不存在"):
+            build.verify_delivery(output, self.repo)
+
+    def test_task_only_source_rejected_even_with_annotated_tag(self):
+        retain_fixture_source(self.repo, build.VERSION)
+        (self.repo / "marker").write_text("task")
+        subprocess.run(["git", "-C", str(self.repo), "add", "."], check=True)
+        fixture_commit(self.repo)
+        version = "9.0.0"
+        subprocess.run(["git", "-C", str(self.repo), "-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+                        "-c", "tag.gpgsign=false", "tag", "-a", f"portable-src/{version}-candidate",
+                        "-m", "task source"], check=True)
+        with patch.object(build, "VERSION", version), self.assertRaisesRegex(ValueError, "不在研究主線可達歷史"):
+            build.assemble(self.repo, "HEAD")
+        output = self.repo / "delivery"
+        output.mkdir()
+        (output / "release-receipt.json").write_bytes(build.encoded({
+            "source_commit_sha": build.source_commit(self.repo, "HEAD"), "package_version": version}))
+        with self.assertRaisesRegex(ValueError, "不在研究主線可達歷史"):
+            build.verify_delivery(output, self.repo)
+
+    def test_missing_lightweight_and_mismatched_tags_rejected(self):
+        with self.assertRaisesRegex(ValueError, "缺少來源 annotated tag"):
+            build.check_source(self.repo, "HEAD", build.VERSION)
+        subprocess.run(["git", "-C", str(self.repo), "-c", "tag.gpgsign=false", "tag",
+                        "portable-src/8.0.0-candidate"], check=True)
+        with self.assertRaisesRegex(ValueError, "必須是 annotated tag"):
+            build.check_source(self.repo, "HEAD", "8.0.0")
+        retain_fixture_source(self.repo, build.VERSION)
+        (self.repo / "marker").write_text("later")
+        subprocess.run(["git", "-C", str(self.repo), "add", "."], check=True)
+        fixture_commit(self.repo)
+        with self.assertRaisesRegex(ValueError, "tag 與來源 commit 不符"):
+            build.check_source(self.repo, "HEAD", build.VERSION)
+
+    def test_replaced_legacy_tag_object_rejected(self):
+        retain_fixture_source(self.repo, build.VERSION)
+        record = {build.VERSION: {"source_commit_sha": self.commit, "tag_object_sha": "0" * 40}}
+        with patch.object(build, "LEGACY_SOURCES", record), self.assertRaisesRegex(ValueError, "tag 物件指紋不符"):
+            build.check_source(self.repo, "HEAD", build.VERSION, historical=True)
+
+    def test_every_published_release_rebuilds_from_pinned_historical_builder(self):
+        releases = HERE / "releases"
+        self.assertEqual({p.parent.name.removesuffix("-candidate") for p in releases.glob("*/release-receipt.json")},
+                         set(build.LEGACY_SOURCES))
+        for version, entry in build.LEGACY_SOURCES.items():
+            with self.subTest(version=version):
+                self.assertEqual(entry["tag"], f"portable-src/{version}-candidate")
+                result = build.verify_delivery(releases / f"{version}-candidate", build.ROOT)
+                self.assertEqual(result["status"], "VERIFIED_CANDIDATE")
 
 
 if __name__ == "__main__":
