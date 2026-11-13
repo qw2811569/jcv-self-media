@@ -1,0 +1,9 @@
+{
+  "paths": [
+    "sections/0020.txt",
+    "sections/0044.txt",
+    "sections/0082.txt"
+  ],
+  "basis": "Only SECTIONS.md original headings: comprehensive income, significant accounting policies, non-operating income/expenses; hidden content never parsed",
+  "chosen_before_dry_run": true
+}
