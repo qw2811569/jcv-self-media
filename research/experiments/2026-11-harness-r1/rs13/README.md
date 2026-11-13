@@ -1,42 +1,48 @@
-結果為 **BLOCKED（封存材料尚無法讀回）**，更正重跑尚未啟動，沒有方法優劣或跨案轉移結論。
-本人需要提供同版私密封存備份的位置，或裁定本輪以缺件結案；取得原樣 bytes 並重核指紋前，停在先決條件，不重建暗考題或沿用舊答案。
+結果為 **BLOCKED（Claude 考場服務回傳 403）**；尚未進入做題，沒有方法優劣或跨案轉移結論。
+本人需要恢復既有 Claude 考場存取並裁定是否再驗一次非內容連線，或指定以此停止收據結案；已在對話提出選項，目前未送 Ready。
 
-本檔是等待依賴時的收據，**尚未送 Ready**。查核日為 2026-11-13（星期五）。
+## 本人追加裁定與歷史處置
 
-## 實際查到什麼
+[重建及加碼裁定](rebuild-authorization.json) 逐字保存 app space Assistant t2d 在本對話代答的本人裁定，未獨立讀回 app space：舊 H0 與暗考題封存因工作樹合併後清理而遺失，沒有備份，因此明文授權重建；舊指紋列為 **LOST_NOT_REUSED（遺失，未沿用）**。做題階段累計硬上限由 300 提高到 **600 agent 分鐘**，已用照算；原八小時窗口由此次加碼取代。其他研究判準、題目、次數、一條限域教訓及不改規則的要求不變。
 
-共用環境 `shared-context.py check` 通過 revision 131；physical cwd 是本票工作樹，分支為 `task/13-r90`，host 為 `jcv-code-dev`。只新增本票 `rs13/` 收據；沒有修改共用設定、研究規則、其他 repo 或正式環境。
+最初缺件停止的紀錄保留於 [initial-blocked.md](initial-blocked.md)、`reuse-readback.json`、`stop-receipt.json`、`budget-snapshot.json`、`checks.json`，均為此次追加裁定之前的歷史快照，不能拿來當現在的上限或狀態。
 
-[逐檔重核](reuse-readback.json) 依 RS-12 的 `reuse-readback.json` 檢查 32 件可沿用材料，排除六件舊作答／軌跡：8 件 tracked 規則及設定 SHA 相符；24 件私密材料在原路徑缺件。缺件的 actual SHA 為 null，**不是 SHA 不符，也沒有當作驗證通過**。隱藏答案只按既有收據列路徑，沒有解析內容。
+## 已完成的重建
 
-缺件包括 H0 附件及 audit、四件原件副本、五件衍生檔、十件暗考題封存材料、seed 與兩份匿名／順序檔。RS-12 記錄的舊工作樹已不存在；`git worktree list --porcelain` 只列主工作樹與 RS-13。主 repo 的 `.tmp/rs12` 也不存在。Herdr 的 `worktree-tmp-archive` 以 `task-12`／`rs12`／`claude-300` 搜尋檔名無命中；RS-12 proof v4 的檔案清單只有 `recipe.json`。
+所有私密材料改放工作樹外的持久目錄：
 
-這個查核範圍**不能證明所有地方都沒有備份，也沒有證明原始 PDF 全部遺失**。目前阻擋的是本次必須驗證的 H0 與暗考題等凍結 bytes 無法從既有保管位置讀回。沒有進其他 repo 搜尋答案、下載替代品或重出題。
+`/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/`
 
-可重現目前路徑核對：
+目錄 700、一般檔案 600。原件副本、H0/audit、seed／匿名順序、兩次非內容控制的完整軌跡、helper sessions 均留此處，不進 Git。既有登入僅使用 symlink，沒有開啟或複製憑證 bytes。
 
-```sh
-python3 research/experiments/2026-11-harness-r1/rs13/check-reuse.py
-```
+- **原件**：[materials.json](materials.json) 記 Pi 保管者 t127 的起訖、身分、四件白名單來源與副本 SHA、來源前後狀態。四件全相符；兩份財報以 CP950 嚴格解碼成 UTF-8 全文，反編碼回原 bytes 完全一致。
+- **H0**：[h0-freeze.json](h0-freeze.json) 記獨立 Codex 保管者 t126 的新附件及 audit 指紋。從三份未變動規則摘錄 33 段既有護欄，核逐字、行列定位及前後來源 SHA；保管者沒有寫變體、讀研究原件或暗考答案。新 H0 SHA 與舊版不同，不能稱原封存沿用。
+- **共同頁圖**：[derived-materials.json](derived-materials.json) 固定兩份全文與本輪 task Chrome 原 PDF 第 4／7／8 頁截圖。主責已目視三張完整頁圖；這不等於做題者的原生 Read 驗收。
+- **匿名順序**：[order-seal.json](order-seal.json) 記 Pi 一次產生的新 seed、r90 匿名 mapping 與 r97 六次順序指紋。內容仍封存，沒有按結果挑順序，尚未用於作答或評分。
 
-本輪 exit 2，表示缺件；exit 3 才是已取得 bytes 但 SHA 不符。腳本只檢查既有明確路徑並計算 bytes 的 SHA，不搜尋替代材料、不派跑、不寫研究答案。歷史收據不覆寫。
+**暗考題／覆蓋表尚未重建**：考場服務受阻後沒有再啟動評分保管者，避免繼續消耗額度；不得把新 seed 的封存誤稱暗考題完成。
 
-## 預算仍持續扣減
+## 這次為何又停
 
-[預算快照](budget-snapshot.json) 承接 live RS-12 proof v4，而非重設時鐘。brief 的 164.72 分鐘是較早快照；本次讀回 proof v4 在 UTC 09:48:55 記已占用 204.33 分鐘。沿用完整主責牆鐘計法，至 UTC 09:54:42 保守占用約 210.12／300 分鐘，剩約 89.88 分鐘；沒有新子角色。
+[exam-service-blocked.json](exam-service-blocked.json) 與兩份 `invocations/` 保存真實程序／供應商回報。首次 `control` 為非研究內容正件，Read 合成文字後程序 exit 1，回 `Failed to authenticate. API Error: 403 Attention Required! | Cloudflare`。原計畫允許的一次非內容傳輸重試以全新 home `control-retry` 執行，同樣 Read 後回傳 403、exit 1。兩次完整經過時間及 API 等值已入帳，沒有當成免費或成功。
 
-這是會繼續老化的時間快照，不是保留餘額，之後等待也繼續扣。原始外部計時檔已無法讀回，因此承接公開 proof 的較晚快照並保留來源 SHA，不宣稱重新獨立核算全部歷史角色。精確推論分鐘、實際帳單仍為 unknown。未花的五分鐘預留沒有重複加帳。
+這是服務傳輸拒絕，不是已證考場隔離失效，也不是一份研究作答作廢。兩次只公開合成材料與安全 metadata；完整軌跡在私密目錄，沒有印憑證。STOP 已保留兩次失敗，禁止繼續派跑；沒有第三次連線嘗試。原件與 H0 保管者只完成已開始的有界工作後結束。
 
-原八小時窗口仍到台北 **11/13 23:31**；300 分鐘可能更早用盡。取得備份後也必須先重算預算，任何硬停條件成立就停止，不能以本快照當續跑通行證。
+## 製包器修正的驗證範圍
 
-## 已停與未做
+`prepare-role.py` 已加入包內 `INPUTS.json`，列角色所有可讀檔案的相對路徑、型態、用途、SHA；清單自身由外部 manifest 固定 SHA，避免自我雜湊循環。prompt 先明確指向此檔，再要求按清單 Read。`runner.py` 沿 RS-11 同版本／設定與 Read／Write 工具限制，承接累計時間及持久路徑，拒絕重用角色／home、封包漂移與 STOP 後派跑。
 
-[停止收據](stop-receipt.json) 記錄本輪 dry-run、作者、executor 與評分均為零；舊答案、候選、home 與 session 均未沿用。
+[checkpoint-checks.json](checkpoint-checks.json) 記四項合成 regression checks：每件可讀檔都能由包內清單找到、不同題材料不混入、不覆寫既有角色、STOP 前拒絕建角色。這些測試通過，**但修正版正式製包器尚未以原生 Claude dry-run 驗收**，不能以 fixture 或 AST 通過替代。
 
-- 路徑清單修正與正式製包：NOT_RUN，因先決材料門未過。
-- 考場重驗與無計分 dry-run：NOT_RUN。
-- r90 H0／H1／H2／Hc：全部 NOT_RUN。
-- **r97 未執行**，也沒有評分、方法勝者、限域教訓或方法卡實證。
-- Claude 複審、PR、proof 及 Ready：尚未進行，等待本人回覆備份位置或結案裁定；Merge 設定會自動合併，因此未提前 Ready。
+`npm run verify:research` 本次 exit 0，仍有兩項既有 wafer 歷史 manifest／bridge 收據缺口。它是 repo 檢查，不是比較實驗證據。
 
-若取得同版備份，只在本任務資料夾建立私密副本，按既有 SHA 核對，不能重建一份「看起來相同」的 H0 或暗考題代替。第一關通過後才依 brief 修正清單並驗收；判準、題目、次數及截止時間不變。
+## 時間、後續門與未證明
+
+[current-budget.json](current-budget.json) 承接 RS-12 proof v4 在 UTC 09:48:55 的 204.33 分鐘，加持續主責牆鐘、兩位 helper 的完整經過及兩次控制失敗。沒有重設已用時間，等待與重疊不扣。即時餘額會繼續下降，恢復前須重算；精確推論分鐘、實際帳單 unknown。前版五分鐘未花預留沒有重複加為已花。
+
+恢復後仍須：獨立保管者重建暗考題／覆蓋表並先封存 → 同一正式製包器及新 home 的無計分 dry-run，核原 PDF 與財報全文的 Read 事件及答案／舊 transcript 負件 → r90 H0、新 H1/H2 作者及各臂、新 Hc 組合與實跑 → 四輸出及方法凍結 → 匿名 Codex 回原件評分 → 只有條件成立且預算足夠才 r97。每次十五分鐘、累計六百分鐘、不因輸入／隔離作廢再開第三輪的限制仍有效。
+
+- dry-run、研究作答、方法作者、組合者、語意評分均 **NOT_RUN**。
+- **r97 未執行**。
+- 沒有方法勝者、教訓、方法卡實證、聊天平台可用性或跨案轉移證據。
+- 尚未執行唯一一輪 Claude 公平性複審，尚無 PR／proof／Ready；不以 Ready 觸發自動合併未完成實驗。

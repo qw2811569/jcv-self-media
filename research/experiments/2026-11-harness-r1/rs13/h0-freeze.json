@@ -1,0 +1,27 @@
+{
+  "status": "FROZEN",
+  "task": "RS-13",
+  "frozen_utc": "2026-11-13T10:25:28.386237+00:00",
+  "custodian": "independent Codex rs13-h0 / t126; no variant authorship, original or hidden-answer access",
+  "preexisting": true,
+  "all_arms_must_match": true,
+  "files": [
+    {
+      "private_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/common/h0/H0.md",
+      "sha256": "8d6b9aabb72271ea307e4209ee955d806d2fbe5a9b582a699473baab86c5a656",
+      "bytes": 30311,
+      "mode": "0o600"
+    },
+    {
+      "private_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/common/h0/audit.json",
+      "sha256": "1fce95c0aaa3a02febddfb2ae30d8381e4cf6a6e22ddc3124fd31201f6bc4cd7",
+      "bytes": 54034,
+      "mode": "0o600"
+    }
+  ],
+  "rebuild_reason": "RS-12 frozen private bytes lost when the merged worktree was cleaned; explicit owner ruling authorizes a new extraction from unchanged current rule sources.",
+  "old_h0_sha256": "9f24a799f2232679d41ddd7293c401f66ccedb4bd114b818dd2b595aeab33373",
+  "old_h0_disposition": "LOST_NOT_REUSED",
+  "source_commit": "e972970bd6859c0caf38d7168270cf744f89cd28",
+  "audit_note": "Source and excerpt validation is private in audit.json; no historical answers consulted."
+}

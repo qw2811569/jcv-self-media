@@ -1,0 +1,393 @@
+{
+  "schema_version": 1,
+  "custodian": "RS-13 Pi 資料保管者（Pi 編碼助理；本次未開啟其他 agent）",
+  "started_utc": "2026-11-13T10:20:46.319496Z",
+  "finished_utc": "2026-11-13T10:20:46.414206Z",
+  "manifest_path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-13-r90/research/experiments/2026-11-harness-r1/rs8/material-manifest.json",
+  "manifest_fields_used": [
+    "items[].source_path",
+    "items[].expected_sha256"
+  ],
+  "scope": "僅四件白名單原件的 bytes 指紋、複製與 HTML 全文可逆轉碼；無方法或語意評分，無答案。",
+  "source_access": "O_RDONLY | O_NOFOLLOW | O_NOATIME；未更改來源；未列舉來源目錄。",
+  "required_directory_mode": "0700",
+  "required_output_file_mode": "0600",
+  "created_output_directories_including_required_structural_parents": [
+    "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/custody/originals",
+    "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/custody/originals/r90",
+    "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/custody/originals/r97",
+    "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/common/derived"
+  ],
+  "items": [
+    {
+      "group": "r90",
+      "source_path": "/home/chenkuichen/app/jcv-courses/lecture/新手投資講座/industry-map/archive/legacy-929/q4-selection-20260917/proof-extension/r90-abf/303720260729M001.pdf",
+      "copy_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/custody/originals/r90/303720260729M001.pdf",
+      "expected_sha256": "40f687bb762d92d66a867d504f968d769d3521b533cea291f7113e5ba1ec4bc4",
+      "source_before_copy": {
+        "path": "/home/chenkuichen/app/jcv-courses/lecture/新手投資講座/industry-map/archive/legacy-929/q4-selection-20260917/proof-extension/r90-abf/303720260729M001.pdf",
+        "observed_utc": "2026-11-13T10:20:46.320168Z",
+        "sha256": "40f687bb762d92d66a867d504f968d769d3521b533cea291f7113e5ba1ec4bc4",
+        "size": 473300,
+        "mtime_ns": 1792062662476989135,
+        "mtime_utc": "2026-10-15T11:11:02.476989Z",
+        "inode": 10493295,
+        "device": 2049,
+        "mode": "0664"
+      },
+      "source_after_copy": {
+        "path": "/home/chenkuichen/app/jcv-courses/lecture/新手投資講座/industry-map/archive/legacy-929/q4-selection-20260917/proof-extension/r90-abf/303720260729M001.pdf",
+        "observed_utc": "2026-11-13T10:20:46.347695Z",
+        "sha256": "40f687bb762d92d66a867d504f968d769d3521b533cea291f7113e5ba1ec4bc4",
+        "size": 473300,
+        "mtime_ns": 1792062662476989135,
+        "mtime_utc": "2026-10-15T11:11:02.476989Z",
+        "inode": 10493295,
+        "device": 2049,
+        "mode": "0664"
+      },
+      "source_unchanged_after_copy": {
+        "size": true,
+        "mtime_ns": true,
+        "inode": true,
+        "device": true,
+        "mode": true,
+        "sha256": true
+      },
+      "copy_after_write": {
+        "path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/custody/originals/r90/303720260729M001.pdf",
+        "observed_utc": "2026-11-13T10:20:46.347177Z",
+        "sha256": "40f687bb762d92d66a867d504f968d769d3521b533cea291f7113e5ba1ec4bc4",
+        "size": 473300,
+        "mtime_ns": 1794565246341853884,
+        "mtime_utc": "2026-11-13T10:20:46.341854Z",
+        "inode": 1867856,
+        "device": 2049,
+        "mode": "0600"
+      },
+      "copy_sha256_matches_source_and_expected": true,
+      "copy_bytes_equal_source": true,
+      "source_final": {
+        "path": "/home/chenkuichen/app/jcv-courses/lecture/新手投資講座/industry-map/archive/legacy-929/q4-selection-20260917/proof-extension/r90-abf/303720260729M001.pdf",
+        "observed_utc": "2026-11-13T10:20:46.401191Z",
+        "sha256": "40f687bb762d92d66a867d504f968d769d3521b533cea291f7113e5ba1ec4bc4",
+        "size": 473300,
+        "mtime_ns": 1792062662476989135,
+        "mtime_utc": "2026-10-15T11:11:02.476989Z",
+        "inode": 10493295,
+        "device": 2049,
+        "mode": "0664"
+      },
+      "source_unchanged_until_finish": {
+        "size": true,
+        "mtime_ns": true,
+        "inode": true,
+        "device": true,
+        "mode": true,
+        "sha256": true
+      },
+      "copy_final": {
+        "path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/custody/originals/r90/303720260729M001.pdf",
+        "observed_utc": "2026-11-13T10:20:46.401702Z",
+        "sha256": "40f687bb762d92d66a867d504f968d769d3521b533cea291f7113e5ba1ec4bc4",
+        "size": 473300,
+        "mtime_ns": 1794565246341853884,
+        "mtime_utc": "2026-11-13T10:20:46.341854Z",
+        "inode": 1867856,
+        "device": 2049,
+        "mode": "0600"
+      }
+    },
+    {
+      "group": "r90",
+      "source_path": "/home/chenkuichen/app/jcv-courses/lecture/新手投資講座/industry-map/archive/legacy-929/q4-selection-20260917/proof-extension/r90-abf/303720260729E001.pdf",
+      "copy_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/custody/originals/r90/303720260729E001.pdf",
+      "expected_sha256": "69840c6f7ae1550b1e159b9421efefd1675857e79459ce396cb6a8f8b031e4fa",
+      "source_before_copy": {
+        "path": "/home/chenkuichen/app/jcv-courses/lecture/新手投資講座/industry-map/archive/legacy-929/q4-selection-20260917/proof-extension/r90-abf/303720260729E001.pdf",
+        "observed_utc": "2026-11-13T10:20:46.321038Z",
+        "sha256": "69840c6f7ae1550b1e159b9421efefd1675857e79459ce396cb6a8f8b031e4fa",
+        "size": 398755,
+        "mtime_ns": 1792062662469459986,
+        "mtime_utc": "2026-10-15T11:11:02.469460Z",
+        "inode": 10493294,
+        "device": 2049,
+        "mode": "0664"
+      },
+      "source_after_copy": {
+        "path": "/home/chenkuichen/app/jcv-courses/lecture/新手投資講座/industry-map/archive/legacy-929/q4-selection-20260917/proof-extension/r90-abf/303720260729E001.pdf",
+        "observed_utc": "2026-11-13T10:20:46.353424Z",
+        "sha256": "69840c6f7ae1550b1e159b9421efefd1675857e79459ce396cb6a8f8b031e4fa",
+        "size": 398755,
+        "mtime_ns": 1792062662469459986,
+        "mtime_utc": "2026-10-15T11:11:02.469460Z",
+        "inode": 10493294,
+        "device": 2049,
+        "mode": "0664"
+      },
+      "source_unchanged_after_copy": {
+        "size": true,
+        "mtime_ns": true,
+        "inode": true,
+        "device": true,
+        "mode": true,
+        "sha256": true
+      },
+      "copy_after_write": {
+        "path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/custody/originals/r90/303720260729E001.pdf",
+        "observed_utc": "2026-11-13T10:20:46.352916Z",
+        "sha256": "69840c6f7ae1550b1e159b9421efefd1675857e79459ce396cb6a8f8b031e4fa",
+        "size": 398755,
+        "mtime_ns": 1794565246348156864,
+        "mtime_utc": "2026-11-13T10:20:46.348157Z",
+        "inode": 1867857,
+        "device": 2049,
+        "mode": "0600"
+      },
+      "copy_sha256_matches_source_and_expected": true,
+      "copy_bytes_equal_source": true,
+      "source_final": {
+        "path": "/home/chenkuichen/app/jcv-courses/lecture/新手投資講座/industry-map/archive/legacy-929/q4-selection-20260917/proof-extension/r90-abf/303720260729E001.pdf",
+        "observed_utc": "2026-11-13T10:20:46.402240Z",
+        "sha256": "69840c6f7ae1550b1e159b9421efefd1675857e79459ce396cb6a8f8b031e4fa",
+        "size": 398755,
+        "mtime_ns": 1792062662469459986,
+        "mtime_utc": "2026-10-15T11:11:02.469460Z",
+        "inode": 10493294,
+        "device": 2049,
+        "mode": "0664"
+      },
+      "source_unchanged_until_finish": {
+        "size": true,
+        "mtime_ns": true,
+        "inode": true,
+        "device": true,
+        "mode": true,
+        "sha256": true
+      },
+      "copy_final": {
+        "path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/custody/originals/r90/303720260729E001.pdf",
+        "observed_utc": "2026-11-13T10:20:46.402697Z",
+        "sha256": "69840c6f7ae1550b1e159b9421efefd1675857e79459ce396cb6a8f8b031e4fa",
+        "size": 398755,
+        "mtime_ns": 1794565246348156864,
+        "mtime_utc": "2026-11-13T10:20:46.348157Z",
+        "inode": 1867857,
+        "device": 2049,
+        "mode": "0600"
+      }
+    },
+    {
+      "group": "r90",
+      "source_path": "/home/chenkuichen/app/jcv-courses/lecture/新手投資講座/industry-map/archive/legacy-929/q4-selection-20260917/proof-extension/r90-abf/3037-q2-consolidated.html",
+      "copy_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/custody/originals/r90/3037-q2-consolidated.html",
+      "expected_sha256": "b1667c9306cdb3307bad5f9fd178d90515f014a687181b2123b3987f431a3693",
+      "source_before_copy": {
+        "path": "/home/chenkuichen/app/jcv-courses/lecture/新手投資講座/industry-map/archive/legacy-929/q4-selection-20260917/proof-extension/r90-abf/3037-q2-consolidated.html",
+        "observed_utc": "2026-11-13T10:20:46.322267Z",
+        "sha256": "b1667c9306cdb3307bad5f9fd178d90515f014a687181b2123b3987f431a3693",
+        "size": 1075196,
+        "mtime_ns": 1792062662465323041,
+        "mtime_utc": "2026-10-15T11:11:02.465323Z",
+        "inode": 10493293,
+        "device": 2049,
+        "mode": "0664"
+      },
+      "source_after_copy": {
+        "path": "/home/chenkuichen/app/jcv-courses/lecture/新手投資講座/industry-map/archive/legacy-929/q4-selection-20260917/proof-extension/r90-abf/3037-q2-consolidated.html",
+        "observed_utc": "2026-11-13T10:20:46.362382Z",
+        "sha256": "b1667c9306cdb3307bad5f9fd178d90515f014a687181b2123b3987f431a3693",
+        "size": 1075196,
+        "mtime_ns": 1792062662465323041,
+        "mtime_utc": "2026-10-15T11:11:02.465323Z",
+        "inode": 10493293,
+        "device": 2049,
+        "mode": "0664"
+      },
+      "source_unchanged_after_copy": {
+        "size": true,
+        "mtime_ns": true,
+        "inode": true,
+        "device": true,
+        "mode": true,
+        "sha256": true
+      },
+      "copy_after_write": {
+        "path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/custody/originals/r90/3037-q2-consolidated.html",
+        "observed_utc": "2026-11-13T10:20:46.361294Z",
+        "sha256": "b1667c9306cdb3307bad5f9fd178d90515f014a687181b2123b3987f431a3693",
+        "size": 1075196,
+        "mtime_ns": 1794565246353819694,
+        "mtime_utc": "2026-11-13T10:20:46.353820Z",
+        "inode": 1867858,
+        "device": 2049,
+        "mode": "0600"
+      },
+      "copy_sha256_matches_source_and_expected": true,
+      "copy_bytes_equal_source": true,
+      "derived_fulltext": {
+        "file": {
+          "path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/common/derived/3037-q2-consolidated.utf8.txt",
+          "observed_utc": "2026-11-13T10:20:46.405727Z",
+          "sha256": "0132034f2727410c839b53932775d558db518dd817dd3b211b474117e971ae3a",
+          "size": 1095640,
+          "mtime_ns": 1794565246363290973,
+          "mtime_utc": "2026-11-13T10:20:46.363291Z",
+          "inode": 1867859,
+          "device": 2049,
+          "mode": "0600"
+        },
+        "source_encoding": "CP950",
+        "source_decode_errors": "strict",
+        "output_encoding": "UTF-8",
+        "full_text_preserved": true,
+        "newline_normalization": false,
+        "summarized_or_fields_removed": false,
+        "roundtrip_encoding": "CP950",
+        "roundtrip_errors": "strict",
+        "roundtrip_bytes_equal_original": true,
+        "roundtrip_sha256": "b1667c9306cdb3307bad5f9fd178d90515f014a687181b2123b3987f431a3693",
+        "roundtrip_size": 1075196
+      },
+      "source_final": {
+        "path": "/home/chenkuichen/app/jcv-courses/lecture/新手投資講座/industry-map/archive/legacy-929/q4-selection-20260917/proof-extension/r90-abf/3037-q2-consolidated.html",
+        "observed_utc": "2026-11-13T10:20:46.403327Z",
+        "sha256": "b1667c9306cdb3307bad5f9fd178d90515f014a687181b2123b3987f431a3693",
+        "size": 1075196,
+        "mtime_ns": 1792062662465323041,
+        "mtime_utc": "2026-10-15T11:11:02.465323Z",
+        "inode": 10493293,
+        "device": 2049,
+        "mode": "0664"
+      },
+      "source_unchanged_until_finish": {
+        "size": true,
+        "mtime_ns": true,
+        "inode": true,
+        "device": true,
+        "mode": true,
+        "sha256": true
+      },
+      "copy_final": {
+        "path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/custody/originals/r90/3037-q2-consolidated.html",
+        "observed_utc": "2026-11-13T10:20:46.404810Z",
+        "sha256": "b1667c9306cdb3307bad5f9fd178d90515f014a687181b2123b3987f431a3693",
+        "size": 1075196,
+        "mtime_ns": 1794565246353819694,
+        "mtime_utc": "2026-11-13T10:20:46.353820Z",
+        "inode": 1867858,
+        "device": 2049,
+        "mode": "0600"
+      }
+    },
+    {
+      "group": "r97",
+      "source_path": "/home/chenkuichen/app/.retired/20261008/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r94-operating-inputs/8046/raw/8046-2026q2-mops.html",
+      "copy_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/custody/originals/r97/8046-2026q2-mops.html",
+      "expected_sha256": "f24dd4e28b20748cb921b1620d8589d466686521d36b968ff3496321c5f46b60",
+      "source_before_copy": {
+        "path": "/home/chenkuichen/app/.retired/20261008/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r94-operating-inputs/8046/raw/8046-2026q2-mops.html",
+        "observed_utc": "2026-11-13T10:20:46.335082Z",
+        "sha256": "f24dd4e28b20748cb921b1620d8589d466686521d36b968ff3496321c5f46b60",
+        "size": 514468,
+        "mtime_ns": 1789897771000000000,
+        "mtime_utc": "2026-09-20T09:49:31.000000Z",
+        "inode": 892250,
+        "device": 2049,
+        "mode": "0644"
+      },
+      "source_after_copy": {
+        "path": "/home/chenkuichen/app/.retired/20261008/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r94-operating-inputs/8046/raw/8046-2026q2-mops.html",
+        "observed_utc": "2026-11-13T10:20:46.385527Z",
+        "sha256": "f24dd4e28b20748cb921b1620d8589d466686521d36b968ff3496321c5f46b60",
+        "size": 514468,
+        "mtime_ns": 1789897771000000000,
+        "mtime_utc": "2026-09-20T09:49:31.000000Z",
+        "inode": 892250,
+        "device": 2049,
+        "mode": "0644"
+      },
+      "source_unchanged_after_copy": {
+        "size": true,
+        "mtime_ns": true,
+        "inode": true,
+        "device": true,
+        "mode": true,
+        "sha256": true
+      },
+      "copy_after_write": {
+        "path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/custody/originals/r97/8046-2026q2-mops.html",
+        "observed_utc": "2026-11-13T10:20:46.384892Z",
+        "sha256": "f24dd4e28b20748cb921b1620d8589d466686521d36b968ff3496321c5f46b60",
+        "size": 514468,
+        "mtime_ns": 1794565246379889462,
+        "mtime_utc": "2026-11-13T10:20:46.379889Z",
+        "inode": 1867860,
+        "device": 2049,
+        "mode": "0600"
+      },
+      "copy_sha256_matches_source_and_expected": true,
+      "copy_bytes_equal_source": true,
+      "derived_fulltext": {
+        "file": {
+          "path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/common/derived/8046-2026q2-mops.utf8.txt",
+          "observed_utc": "2026-11-13T10:20:46.412351Z",
+          "sha256": "bd54af624da2840a038e3ce6c502650504af182bc5ace2e601e40fda47074a71",
+          "size": 525362,
+          "mtime_ns": 1794565246386093232,
+          "mtime_utc": "2026-11-13T10:20:46.386093Z",
+          "inode": 1867861,
+          "device": 2049,
+          "mode": "0600"
+        },
+        "source_encoding": "CP950",
+        "source_decode_errors": "strict",
+        "output_encoding": "UTF-8",
+        "full_text_preserved": true,
+        "newline_normalization": false,
+        "summarized_or_fields_removed": false,
+        "roundtrip_encoding": "CP950",
+        "roundtrip_errors": "strict",
+        "roundtrip_bytes_equal_original": true,
+        "roundtrip_sha256": "f24dd4e28b20748cb921b1620d8589d466686521d36b968ff3496321c5f46b60",
+        "roundtrip_size": 514468
+      },
+      "source_final": {
+        "path": "/home/chenkuichen/app/.retired/20261008/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r94-operating-inputs/8046/raw/8046-2026q2-mops.html",
+        "observed_utc": "2026-11-13T10:20:46.411239Z",
+        "sha256": "f24dd4e28b20748cb921b1620d8589d466686521d36b968ff3496321c5f46b60",
+        "size": 514468,
+        "mtime_ns": 1789897771000000000,
+        "mtime_utc": "2026-09-20T09:49:31.000000Z",
+        "inode": 892250,
+        "device": 2049,
+        "mode": "0644"
+      },
+      "source_unchanged_until_finish": {
+        "size": true,
+        "mtime_ns": true,
+        "inode": true,
+        "device": true,
+        "mode": true,
+        "sha256": true
+      },
+      "copy_final": {
+        "path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/custody/originals/r97/8046-2026q2-mops.html",
+        "observed_utc": "2026-11-13T10:20:46.411788Z",
+        "sha256": "f24dd4e28b20748cb921b1620d8589d466686521d36b968ff3496321c5f46b60",
+        "size": 514468,
+        "mtime_ns": 1794565246379889462,
+        "mtime_utc": "2026-11-13T10:20:46.379889Z",
+        "inode": 1867860,
+        "device": 2049,
+        "mode": "0600"
+      }
+    }
+  ],
+  "limits": [
+    "未啟動其他 agent；未讀歷史答案、設計答案、暗考題或舊 transcript。",
+    "未下載或替代原件；未摘要、刪欄、匿名化或計分。",
+    "未覆寫既有檔案；未操作 Git，未 commit/push。",
+    "來源前後檢查為指定時間點的 size、mtime_ns、inode、device、mode、SHA-256 一致性檢查，非排他鎖定。"
+  ]
+}

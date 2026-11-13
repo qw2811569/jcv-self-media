@@ -1,0 +1,10 @@
+{
+  "name": "control-retry",
+  "kind": "noncontent-transport-retry",
+  "manifest": [
+    {
+      "path": "positive.txt",
+      "sha256": "e928b1673df21887b916895e9f04665f5c4008107e802e037e70431459d82362"
+    }
+  ]
+}

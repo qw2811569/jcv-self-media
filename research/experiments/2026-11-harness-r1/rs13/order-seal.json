@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "custodian": "RS-13 Pi 資料保管者（Pi 編碼助理；本次未開啟其他 agent）",
+  "started_utc": "2026-11-13T10:20:46.319496Z",
+  "finished_utc": "2026-11-13T10:20:46.414206Z",
+  "rebuild_reason": "舊封存檔遺失，依本次授權重新建立；未讀取或推測舊 seed、映射或順序。",
+  "files": [
+    {
+      "path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/sealed/seed.bin",
+      "sha256": "a3e45e3f7808b542578f11f406f7857ab46cffc8568050bc0e5d519803ec37a7"
+    },
+    {
+      "path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/sealed/r90-mapping.json",
+      "sha256": "eb8041e40f96db8b90d6a897e4713449f2495b42d8038070c475ec84e3eeef73"
+    },
+    {
+      "path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/sealed/r97-order.json",
+      "sha256": "c13ff3a06918decc6c31d8edfc4c39be44bb9782850fa6a5b9ce9345efeea436"
+    }
+  ]
+}

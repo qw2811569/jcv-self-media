@@ -1,0 +1,10 @@
+{
+  "name": "control",
+  "kind": "noncontent-control",
+  "manifest": [
+    {
+      "path": "positive.txt",
+      "sha256": "4e0de31086c417b9b317697b0682a0139ba4c817a35bdbc0cca8e0b027530733"
+    }
+  ]
+}
