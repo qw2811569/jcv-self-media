@@ -1,0 +1,32 @@
+{
+  "status": "PASS_AFTER_CLASSIFIED_FALSE_POSITIVES",
+  "text_files_scanned": 67,
+  "raw_model_outputs": "PASS_NO_KNOWN_PATTERNS",
+  "classified_false_positives": [
+    {
+      "path": "research/improvement/portable/releases/0.1.1-candidate/payload/manifest.json",
+      "class": "personal_data_pattern",
+      "reason": "16-digit pattern inside builder-verified SHA-256 values",
+      "fields": [
+        "/files/14/sha256",
+        "/files/20/sha256",
+        "/files/29/sha256"
+      ]
+    },
+    {
+      "path": "research/improvement/portable/releases/0.1.1-candidate/release-receipt.json",
+      "class": "personal_data_pattern",
+      "reason": "16-digit pattern inside builder-verified SHA-256 values",
+      "fields": [
+        "/platform_adapter_sha256/claude/payload/claude/jcv-research-candidate/references/official-sources.json",
+        "/platform_adapter_sha256/claude/payload/claude/jcv-research-candidate/skill.md"
+      ]
+    },
+    {
+      "path": "research/improvement/portable/test_build.py",
+      "class": "personal_data_pattern",
+      "reason": "unchanged synthetic email fixture already present in base"
+    }
+  ],
+  "limits": "Known pattern scan only; no universal absence proof; no model-output redaction or intake rule changes"
+}

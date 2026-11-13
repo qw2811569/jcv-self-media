@@ -70,6 +70,8 @@
 
 輸出原文與交件文字先經 intake 的已知秘密／個資樣式掃描才顯示、複製與提交；新包另過 builder 掃描。沒有命中不等於任意秘密或個資不存在。
 
+全檔加掃曾在新版 manifest／release receipt 的 SHA-256 數字串，以及原有測試假信箱命中個資樣式；已逐欄確認前者是 builder 重建核對的指紋、後者是 base 已存在的合成 fixture，另記 publication-scan.json，沒有修改 intake 規則或遮改模型輸出。兩份模型原文與 feedback 本身均無已知樣式命中。
+
 ## Not proven
 
 - claude.ai／ChatGPT 的上傳、Project／skill 載入、平台畫面、記憶設定、真實平台貼回與完整 received 收件。
@@ -77,3 +79,4 @@
 - 新版能穩定減少格式錯誤、付費效益、研究品質改善、公平比較、答案隔離重驗或新方法勝出。
 - 任意工具／OS／provider 的全稱隔離、隱藏 payload 內容、所有秘密／個資不存在、完整帳單。
 - 正式研究、原件取證、正式重算／validator、獨立研究覆核、教訓晉級、發布或正式採用。
+- 這次提交的 GitHub CI；本地全套通過不能代替 exact commit 的 CI。
