@@ -14,7 +14,7 @@
 | [portable README](../../improvement/portable/README.md)、[INTAKE](../../improvement/portable/INTAKE.md)、`build.py`、`intake.py` | 0.1.2-candidate 已有離線建包、指紋與候選收件；仍以人上傳／貼回為路徑。收件 `received` 不等於核實，`pr_eligible` 固定 false。v2 應重用這些檢查語意，另補遠端傳輸與身分，而非重新發明「收件＝採用」。 |
 | [RS-6～14 收據](../../experiments/2026-11-harness-r1/README.md)，尤其 [RS-13](../../experiments/2026-11-harness-r1/rs13/README.md)、[RS-14](../../experiments/2026-11-harness-r1/rs14/README.md) | 原件保管、工具隔離、上下文及作者啟動皆曾阻塞；四臂比較未完成，沒有勝出方法或跨題轉移證據。不可把候選卡叫成熟方法。 |
 | P1 本機 HEAD `a38a51d3def379b6cbe5bb451ae3464260559169`：`docs/runbooks/shared-research.md`、`api/_lib/shared-research.js`、`src/lib/brainRuntime.js`、`scripts/eval_brain.mjs` | 已有 `shared-research/v1`、來源指紋、固定版讀取與時間截點篩選；內容是不可信研究輸入，不直接改策略權重。`eval_brain` 目前是案例斷言，並非執行完整投資策略或交易回測。 |
-| P3 本機 HEAD `8ceef5a87eb070ff410f29fe7e4caf4b7f58f08a`：`podcast/editorial-method.md`、`cowork-workflow.md`、`tools/prepare-industry-map-week.mjs` | 已要求具名比較、傳導、失效條件、舊主張問責及雙方反證；已有週三系列狀態與實際口播定位。v2 增加可結算的研究候選，不能取代主筆、錄音／發布狀態或 Notion writer。 |
+| P3 本機 HEAD `8ceef5a87eb070ff410f29fe7e4caf4b7f58f08a`：`podcast/editorial-method.md`、`podcast/cowork-workflow.md`、`podcast/tools/prepare-industry-map-week.mjs` | 已要求具名比較、傳導、失效條件、舊主張問責及雙方反證；已有週三系列狀態與實際口播定位。v2 增加可結算的研究候選，不能取代主筆、錄音／發布狀態或 Notion writer。 |
 | P4 本機 HEAD `82376fc16024db93acbfdb5adb85622f4d0d1e09`：`docs/specs/2026-10-08-industry-map-autoupdate.md`；Assistant 同日提供的 `/home/chenkuichen/app/.tmp/harness-v2/p4-constraints.md` | 判斷正本留 P4 `lecture/新手投資講座/industry-map/research/`；IMAP-R003 要求 AI 只能提案、不能自簽。機械數字自動化、判斷逐欄核准。現行成功指標主要量運作，沒有完整的授課判斷準確度帳本。 |
 
 上述是本機原件與 P4 具名補充的讀回，不是正式機重驗。共用環境 `shared-context.py check` 通過，revision 131，physical cwd 是 RS-19 指定工作樹，host 是開發機 `jcv-code-dev`。圖索引先查 `codebase-memory` 與 coverage；P1 brain 與 P3 文件已變、P4 新規格未涵蓋，所以回讀來源，不建新索引、不把舊圖當完整現況。
@@ -258,7 +258,9 @@ P4 同日補充亦指出 JC-34／37／38 的地板效應：H0 三次皆 0/14，H
 
 ### E1. P1：shared packet 與 brain 回放
 
-研究正本核准後，由內部 adapter 投影成現有 `shared-research/v1`：保留 `as_of`、`sources`、`records`、`gaps`、`source_sha`，record 保留原研究日期、`available_at`、company／chain ID、status、原評估窗口與 next check。source hash 依現有 `JSON.stringify({as_of,sources,records,gaps})` 契約算，不能用 v2 manifest hash 冒充；兩者以引用連結。
+研究正本核准後，由內部 adapter 投影成現有 `shared-research/v1`：保留 `as_of`、`sources`、`records`、`gaps`、`source_sha`，record 保留原研究日期與現行必填欄位 `available_on`、company／chain ID、status、原評估窗口與 next check。source hash 依現有 `JSON.stringify({as_of,sources,records,gaps})` 契約算，不能用 v2 manifest hash 冒充；兩者以引用連結。
+
+`available_on` 必須是 `YYYY-MM-DD`：若 v2 有可信的首次可用時間 `available_at`，轉成台北日期；未知則顯式填本輪擷取日 `packet.as_of`，不可用原研究日期回填。必須滿足 `record.as_of ≤ available_on ≤ packet.as_of`，矛盾退補，不自行夾到合法日期。v1 只有日粒度，盤中回放還須由 adapter 先確認完整可用時間不晚於決策時點；沒有可核時間的當日資料排除或延到下一可用切面，不能用同日日期通過冒充沒有時間穿越。
 
 沿現有 immutable `shared-knowledge/<source_sha>.json` 與 compare-and-swap latest，發布後讀回 immutable／latest，再由 `api/research.js`／`api/cron/generate-daily-analysis.js` 的實際選入 ID／omissions 收據證明 consumed。固定 episode／回放 pin 不偷換 latest；未來可用的資料不得穿越 cutoff。新 schema 若必需另走版本協調，本案不改 v1。
 
