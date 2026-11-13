@@ -397,7 +397,7 @@ def receive(stream, forwarder, source_commit=None, repo=ROOT, *,
         # 即使缺欄位或隔離，也記可安全保留的宣稱；不把敏感值複製到收據。
         if isinstance(data, dict):
             package = data.get("package")
-            if (is_text(data.get("platform")) and isinstance(package, dict)
+            if (is_text(data.get("platform")) and not scan(data["platform"]) and isinstance(package, dict)
                     and matches(ID, package.get("id"))
                     and matches(r"\d+\.\d+\.\d+", package.get("version"))):
                 claim = {"platform": data["platform"], "package": {

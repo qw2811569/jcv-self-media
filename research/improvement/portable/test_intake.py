@@ -193,6 +193,22 @@ class IntakeTests(unittest.TestCase):
             self.assertEqual(self.candidates(result), [])
             self.assertNotIn(value, intake.encoded(result).decode())
 
+    def test_sensitive_model_platform_with_escaped_whitespace_never_enters_receipt(self):
+        for separator in ("\n", "\t", "\r\n"):
+            data = self.unknown_feedback()
+            value = "Bearer" + separator + "fake" * 10
+            data["platform"] = value
+            result = self.receive(data, platform="claude.ai", package_version=TRUSTED["package_version"])
+            self.assertEqual(result["disposition"], "quarantined")
+            self.assertFalse(result["claimed"] is not None)
+            self.assertEqual(result["candidate_count"], 0)
+            for filename in ("receipt.json", "receipt.txt", "candidates.jsonl"):
+                text = (self.store / result["receipt_id"] / filename).read_text()
+                self.assertFalse(value in text)
+            # 比解析後原值；只比 JSON 文字會被換行／tab 的跳脫形式繞過。
+            _, strings = intake.parse_feedback((self.store / result["receipt_id"] / "receipt.json").read_bytes())
+            self.assertFalse(value in strings)
+
     def test_malformed_supplements_and_tampered_release_fail_closed(self):
         for supplement in ({"platform": "CLI"}, {"package_version": "../0.1.0"},
                            {"received_at": "2026-11-14"}, {"received_at": "unknown"}):
