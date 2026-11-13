@@ -15,7 +15,7 @@ import re
 import stat
 import sys
 import unicodedata
-from urllib.parse import parse_qsl, urlsplit
+from urllib.parse import parse_qsl, unquote, urlsplit
 import uuid
 
 
@@ -29,19 +29,20 @@ CATEGORIES = ("當時錯", "之後新資訊", "方法改進", "工程／權限",
 SECRET_PATTERNS = (
     r"sk-[A-Za-z0-9_-]{16,}", r"gh[pousr]_[A-Za-z0-9]{20,}",
     r"github_pat_[A-Za-z0-9_]{20,}", r"AIza[A-Za-z0-9_-]{30,}",
-    r"\b(?:AKIA|ASIA)[A-Z0-9]{16}\b", r"-----BEGIN [A-Z ]*PRIVATE KEY-----",
+    r"(?<![A-Za-z0-9])(?:AKIA|ASIA)[A-Z0-9]{16}(?![A-Za-z0-9])", r"-----BEGIN [A-Z ]*PRIVATE KEY-----",
     r"(?i)Bearer\s+[A-Za-z0-9_.-]{12,}", r"xox[baprs]-[A-Za-z0-9-]{10,}",
     r"vercel_blob_[A-Za-z0-9_/-]{16,}",
-    r"\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}",
+    r"(?<![A-Za-z0-9_-])eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}",
     r'''(?i)(?:token|password|passwd|api[_-]?key|secret|密碼|金鑰)["']?\s*[=:：]\s*["']?[^\s"',}&]{4,}''',
-    r"(?i)https?://[^\s/]+:[^\s/]+@",
+    r"(?i)https?://[^\s/:@]+:[^\s/@]+@",
     r"(?i)[?&](?:access_token|api_key|key|token|password|signature|sig|credential|code)=[^\s&)]+",
 )
 PII_PATTERNS = (
-    r"(?i)\b[A-Z0-9._%+-]{1,64}@[A-Z0-9.-]{1,253}\.[A-Z]{2,63}\b",
+    r"(?i)(?<![A-Z0-9._%+-])[A-Z0-9._%+-]{1,64}@[A-Z0-9.-]{1,253}\.[A-Z]{2,63}(?![A-Z0-9-])",
     r"(?<!\d)(?:\+?886[- .]?9|09)\d{2}[- .]?\d{3}[- .]?\d{3}(?!\d)",
     r"(?<!\d)0[2-8][- .]?\d{3,4}[- .]?\d{4}(?!\d)",
-    r"\b[A-Z][12]\d{8}\b", r"\b\d{3}-\d{2}-\d{4}\b",
+    r"(?<![A-Za-z0-9])[A-Z][12]\d{8}(?![A-Za-z0-9])",
+    r"(?<![A-Za-z0-9])\d{3}-\d{2}-\d{4}(?![A-Za-z0-9])",
     r"(?<!\d)(?:\d[ -]?){15}\d(?!\d)",
 )
 
@@ -58,9 +59,12 @@ def fingerprint(value):
 def scan(text):
     """只回傳樣式類別，不回傳原值、位置、片段或檔名。"""
     text = unicodedata.normalize("NFKC", text)
+    # 自由文字也可能含 URL；百分號編碼與 JSON escape 都不能跳過去敏。
+    decoded = unicodedata.normalize("NFKC", unquote(text))
+    views = [text] if decoded == text else [text, decoded]
     return [name for name, patterns in (("secret_pattern", SECRET_PATTERNS),
                                         ("personal_data_pattern", PII_PATTERNS))
-            if any(re.search(pattern, text) for pattern in patterns)]
+            if any(re.search(pattern, view) for view in views for pattern in patterns)]
 
 
 def unique_object(pairs):
@@ -170,7 +174,7 @@ def public_url(value):
             return ipaddress.ip_address(host).is_global
         except ValueError:
             # 不做 DNS；拒絕數字主機、單段主機與常見私網名稱。
-            return ("." in host and not re.fullmatch(r"[0-9.]+|0x[0-9a-f]+", host)
+            return ("." in host and not all(re.fullmatch(r"[0-9]+|0x[0-9a-f]+", p) for p in host.split("."))
                     and not host.endswith((".local", ".internal", ".localhost", ".home", ".lan"))
                     and all(re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?", p)
                             for p in host.split(".")))
