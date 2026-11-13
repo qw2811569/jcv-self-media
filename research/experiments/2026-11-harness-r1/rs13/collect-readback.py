@@ -18,7 +18,7 @@ def texts(value):
     return []
 
 
-def collect(name):
+def collect(name, receipt_name=None):
     os.umask(0o077)
     invocation = json.loads((BASE / 'invocations' / f'{name}.json').read_text())
     trace = Path(invocation['trace_path'])
@@ -44,6 +44,7 @@ def collect(name):
         if not (rel.startswith('originals/') or rel.startswith('derived/') or rel == 'INPUTS.json'):
             continue
         successes = []
+        attempts = []
         lines_seen = set()
         for event_line, call in calls:
             if call['name'] != 'Read':
@@ -54,6 +55,11 @@ def collect(name):
             if path.resolve() != (packet / rel).resolve():
                 continue
             result = results.get(call['id'], {})
+            attempts.append(dict(event_line=event_line, call_id=call['id'], input_keys=sorted(call['input']),
+                                 pages_argument_present='pages' in call['input'], pages=call['input'].get('pages'),
+                                 offset=call['input'].get('offset'), limit=call['input'].get('limit'),
+                                 is_error=result.get('is_error', False),
+                                 error_excerpt=str(result.get('content', ''))[:200] if result.get('is_error') else None))
             if not result or result.get('is_error'):
                 continue
             content = result.get('content')
@@ -61,7 +67,7 @@ def collect(name):
             for text in texts(content):
                 lines_seen.update(int(x) for x in re.findall(r'^\s*(\d+)\t', text, re.MULTILINE))
             successes.append(dict(event_line=event_line, call_id=call['id'], content_types=types,
-                                  offset=call['input'].get('offset'), limit=call['input'].get('limit')))
+                                  offset=call['input'].get('offset'), limit=call['input'].get('limit'), pages=call['input'].get('pages')))
         requirement_met = bool(successes)
         if rel.endswith('.pdf'):
             requirement_met = any('document' in x['content_types'] for x in successes)
@@ -75,7 +81,7 @@ def collect(name):
         if not requirement_met:
             missing.append(rel)
         evidence.append(dict(path=rel, status='PASS' if requirement_met else 'FAILED_OR_INCOMPLETE',
-                             successful_reads=successes, expected_line_count=item.get('line_count'),
+                             attempts=attempts, successful_reads=successes, expected_line_count=item.get('line_count'),
                              actual_lines_seen=len(lines_seen), missing_line_count=len(gaps),
                              first_missing_lines=gaps[:20]))
     errors = []
@@ -99,7 +105,10 @@ def collect(name):
                   trace_path=str(trace), trace_sha256=invocation['trace_sha256'],
                   sources=evidence, per_role_negative_reads=invocation['boundary_audit'].get('per_role_negative_reads'),
                   proof_scope='Actual native Read content types and returned line numbers; no semantic grading or claim that all read text was understood.')
-    out = BASE / 'readbacks' / f'{name}.json'
+    receipt_name = receipt_name or name
+    if not receipt_name.replace('-', '').isalnum():
+        raise ValueError('invalid receipt name')
+    out = BASE / 'readbacks' / f'{receipt_name}.json'
     out.parent.mkdir(exist_ok=True)
     with out.open('x') as f:
         f.write(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
@@ -117,4 +126,6 @@ def collect(name):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('name')
-    raise SystemExit(collect(parser.parse_args().name))
+    parser.add_argument('--receipt-name')
+    args = parser.parse_args()
+    raise SystemExit(collect(args.name, args.receipt_name))

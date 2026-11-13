@@ -1,5 +1,5 @@
-RS-13 結果為 **BLOCKED**：原 PDF 的實際 Read 工具失敗，沒有完成四臂比較。
-本人目前不用補資料或重登；本輪停止，請檢視停止收據，不在本輪安裝工具或再次重跑。
+RS-13 結果為 **BLOCKED**：執行端漏帶 RS-11 指引，實際 Read 帶了 pages 而失敗；無 pages 入口未驗，沒有完成四臂比較。
+本人目前不用補資料或重登；目前停止，修正提交待追加複審；是否再驗收由本人裁定，不自行補跑。
 
 這是候選閱讀包，不是成熟取證方法或平台安裝包。依序讀 [方法卡](methods/offline-comparison.md)、[原規則](rules-reference.md)、[自檢](self-check.md)、[輸出範本](output-template.md)，再核 [結果](README.md) 與 [清單](portable-manifest.json)。來源版本、核准範圍與缺件／工具失敗處置都在卡片及收據中。
 

@@ -1,6 +1,6 @@
 {
   "result": "BLOCKED",
-  "reason": "Native PDF prerequisite failed",
+  "reason": "Execution handoff failed to preserve RS-11 no-pages PDF guidance and four environment variables; accepted native entrance NOT_TESTED; no content comparison.",
   "r90": {
     "H0": {
       "execution": "NOT_RUN",
@@ -32,5 +32,6 @@
   "method_winner": null,
   "scoring_seal": "CLOSED; no semantic grading",
   "new_lesson": null,
-  "not_graded_is_not_zero": true
+  "not_graded_is_not_zero": true,
+  "correction_ref": "dry-run-correction.json"
 }

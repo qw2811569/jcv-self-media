@@ -65,6 +65,7 @@ class PacketHandoff(unittest.TestCase):
                 self.assertEqual(row['sha256'], hashlib.sha256((packet / row['path']).read_bytes()).hexdigest())
         prompt = (producer.SCRATCH / 'private/unit-h0-prompt.txt').read_text()
         self.assertIn(str(packet / 'INPUTS.json'), prompt)
+        self.assertIn('不要提供 pages 參數', prompt)
         self.assertNotIn('NEVER_COPY_THIS', ''.join(p.read_text() for p in packet.rglob('*') if p.is_file()))
         print('Corrected producer same-fixture handoff check: PASS (all files indexed inside packet)')
 
@@ -79,6 +80,17 @@ class PacketHandoff(unittest.TestCase):
         with self.assertRaises(FileExistsError):
             self.prepare()
         self.assertEqual(before, (packet / 'INPUTS.json').read_bytes())
+
+    def test_launcher_environment_matches_successful_accepted_control(self):
+        runner_spec = importlib.util.spec_from_file_location('rs13_runner_test', BASE / 'runner.py')
+        runner = importlib.util.module_from_spec(runner_spec)
+        runner_spec.loader.exec_module(runner)
+        home = producer.SCRATCH / 'synthetic-fresh-home'
+        actual, source_sha = runner.accepted_environment(home)
+        control = json.loads((BASE / 'invocations/rs11-control-1.json').read_text())
+        expected = dict(control['env'], CLAUDE_CONFIG_DIR=str(home))
+        self.assertEqual(actual, expected)
+        self.assertEqual(source_sha, control['accepted_env_source_sha256'])
 
     def test_stop_prevents_new_role_creation(self):
         (producer.SCRATCH / 'private/STOP.json').write_text('{"reason":"synthetic stop"}')

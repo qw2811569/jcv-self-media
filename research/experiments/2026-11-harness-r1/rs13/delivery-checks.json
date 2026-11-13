@@ -48,7 +48,7 @@
     "status": "PASS",
     "directories": "0700",
     "regular_files": "0600",
-    "symlinks": "existing auth references only; targets not opened/chmodded"
+    "symlinks": "Auth references and Codex arg0 temporary binary links excluded from chmod; credential target bytes not opened."
   },
   "permission_correction": "The final test log initially inherited0644; corrected to0600 before validation. It contained repository test output, not original/answer/credential bytes.",
   "review_at_snapshot": "NOT_YET_RUN; subsequent result recorded in Herdr/proof on reviewed commit",

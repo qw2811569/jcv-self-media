@@ -16,11 +16,32 @@ assert read('rebuild-authorization.json')['cap_agent_minutes'] == 600
 assert read('failure-receipt.json')['status'] == 'BLOCKED'
 assert read('failure-receipt.json')['content_runs'] == 0
 assert read('preflight.json')['status'] == 'BLOCKED'
-assert read('preflight.json')['pdf_native_read'] == 'FAILED'
+assert read('preflight.json')['pdf_native_read'] == 'NOT_TESTED_WITHOUT_PAGES'
+assert read('preflight.json')['full_environment_matches_rs11'] is False
 assert len(read('preflight.json')['pdf_errors']) == 2
 assert all(x['denied'] for x in read('preflight.json')['negative_reads'])
 assert all(x['denied'] for x in read('preflight.json')['negative_writes'])
 assert read('readbacks/dry-run.json')['status'] == 'BLOCKED'
+assert read('readbacks/dry-run-corrected.json')['status'] == 'BLOCKED'
+correction = read('dry-run-correction.json')
+assert len(correction['pdf_calls']) == 2
+assert all(x['input']['pages'] == '1-20' for x in correction['pdf_calls'])
+trace_record = read('invocations/dry-run.json')
+assert correction['actual_executed_runner_sha256'] == trace_record['runner_sha256']
+old_source = Path(correction['executed_runner_private_copy']).read_bytes()
+assert hashlib.sha256(old_source).hexdigest() == trace_record['runner_sha256']
+raw_events = [json.loads(line) for line in Path(trace_record['trace_path']).read_text().splitlines()]
+actual_pdf_inputs = [c['input'] for e in raw_events if isinstance(e.get('message'), dict)
+                     for c in e['message'].get('content', []) if isinstance(c, dict) and c.get('type') == 'tool_use'
+                     and c.get('name') == 'Read' and c.get('input', {}).get('file_path', '').endswith('.pdf')]
+assert actual_pdf_inputs == [x['input'] for x in correction['pdf_calls']]
+expected_missing = {'CLAUDE_CODE_DISABLE_AUTO_MEMORY', 'DISABLE_AUTOUPDATER', 'DISABLE_TELEMETRY', 'CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC'}
+assert set(correction['missing_env_keys']) == expected_missing
+assert expected_missing.isdisjoint(correction['executed_env_reconstructed_from_pinned_source'])
+assert expected_missing.issubset(correction['accepted_control_env'])
+assert read('invocations/control.json')['api_error_status'] == 403
+assert read('invocations/control-retry.json')['api_error_status'] == 403
+
 assert read('invocations/dry-run.json')['status'] == 'COMPLETE'
 assert read('scorecard.json')['not_graded_is_not_zero'] is True
 assert read('scorecard.json')['r97'] == 'NOT_RUN'
@@ -46,4 +67,4 @@ for p in [PRIVATE.parent, PRIVATE, *PRIVATE.rglob('*')]:
     if p.is_symlink():
         continue  # Existing auth targets must not be opened or modified.
     assert stat.S_IMODE(p.stat().st_mode) == (0o700 if p.is_dir() else 0o600), str(p)
-print('PASS: BLOCKED native-PDF receipt, no content dispatch, immutable freezes/index, durable private permissions; hidden contents not parsed.')
+print('PASS: actual pages=1-20 and missing accepted env verified against unchanged trace/executed code; no-pages entrance NOT_TESTED, no content dispatch; immutable freezes/index/private modes; hidden contents not parsed.')

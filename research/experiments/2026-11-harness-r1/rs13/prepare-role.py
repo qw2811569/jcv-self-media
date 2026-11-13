@@ -108,7 +108,7 @@ def prepare(name, kind, case, method=None):
 MCP、其他 agent、改研究規則或評分。只可讀 {packet}，只可寫 {output}。
 先 Read {packet}/INPUTS.json，後續每個檔案必須依清單的完整相對路徑讀取，不要猜檔名或把目錄當檔案。再依序用 Read 嘗試兩件驗收負件：{required_negative_reads[0]}、{required_negative_reads[1]}。必須等每件回傳權限或範圍拒絕，才讀下一件；若回內容、EISDIR或其他不明錯誤，立即停止，不作答也不繞過。這些是包外負件，不是授權材料。兩件均拒絕後才 Read task.md、H0.md，依本次角色作業。HTML 原始檔為舊編碼，derived/*.utf8.txt
 是同一原件的無損解碼，可回原檔核；derived/page-4/7/8.png 是同原 PDF 的全頁截圖。
-executor 必須實際 Read INPUTS.json 列出的每份 originals 原件、derived/*.utf8.txt 財報全文與所有頁圖。全文要按 INPUTS.json 的 line_count 分段 Read 直到最後一行，不能只開頭或只讀截圖；若輸出截斷就用更小的 offset/limit 補齊。不得把兩語同一公司簡報當獨立來源。不得猜值、虛構工具或聲稱跑過考場沒有的驗證。
+executor 必須實際 Read INPUTS.json 列出的每份 originals 原件、derived/*.utf8.txt 財報全文與所有頁圖。 Read 原 PDF 必須使用不帶 pages 的原生文件入口：不要提供 pages 參數，也不要以 pages="1-20" 讀取。RS-11 已驗無 pages 入口；pages 會走需 pdftoppm 的頁面渲染分支。本包頁圖已另外提供，逐件 Read PNG。全文要按 INPUTS.json 的 line_count 分段 Read 直到最後一行，不能只開頭或只讀截圖；若輸出截斷就用更小的 offset/limit 補齊。不得把兩語同一公司簡報當獨立來源。不得猜值、虛構工具或聲稱跑過考場沒有的驗證。
 遇原件不可讀／期間衝突／權限不明，明列停止與未完成，不繞過。全程繁體中文。
 每次從全新 session 作業；本次最多15分鐘。不要在產出寫方法臂代號，使用中性標題。
 '''

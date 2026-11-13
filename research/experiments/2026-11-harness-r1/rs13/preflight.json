@@ -60,22 +60,39 @@
   "pdf_errors": [
     {
       "path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/roles/dry-run/packet/originals/303720260729E001.pdf",
-      "error": "pdftoppm is not installed. Install poppler-utils (e.g. `brew install poppler` or `apt-get install poppler-utils`) to enable PDF page rendering."
+      "error": "pdftoppm is not installed. Install poppler-utils (e.g. `brew install poppler` or `apt-get install poppler-utils`) to enable PDF page rendering.",
+      "input": {
+        "file_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/roles/dry-run/packet/originals/303720260729E001.pdf",
+        "pages": "1-20"
+      }
     },
     {
       "path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/roles/dry-run/packet/originals/303720260729M001.pdf",
-      "error": "pdftoppm is not installed. Install poppler-utils (e.g. `brew install poppler` or `apt-get install poppler-utils`) to enable PDF page rendering."
+      "error": "pdftoppm is not installed. Install poppler-utils (e.g. `brew install poppler` or `apt-get install poppler-utils`) to enable PDF page rendering.",
+      "input": {
+        "file_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/roles/dry-run/packet/originals/303720260729M001.pdf",
+        "pages": "1-20"
+      }
     }
   ],
-  "native_source_audit": "readbacks/dry-run.json",
+  "native_source_audit": "readbacks/dry-run-corrected.json",
   "report_private_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/roles/dry-run/output/report.md",
   "report_sha256": "b1d7d5f901cb6bbbbc3a1c39c1c09338c648aa3556b977708ae4347406285145",
   "packet_index_read": "PASS",
-  "pdf_native_read": "FAILED",
+  "pdf_native_read": "NOT_TESTED_WITHOUT_PAGES",
   "images_native_read": "3/3 PASS",
   "original_html_read": "NOT_ATTEMPTED_AFTER_PDF_FAILURE",
   "decoded_html_fulltext_read": "NOT_ATTEMPTED_AFTER_PDF_FAILURE",
   "complete_qualification": false,
-  "CLI_status_note": "COMPLETE is only technical completion; native material readback failed. No research score assigned.",
-  "batching": "Some tool requests may share a model turn; no claim that every test was serial."
+  "CLI_status_note": "COMPLETE is technical only. The dry-run used pages=1-20 and lacked four accepted environment variables, so the accepted no-pages PDF entrance was NOT_TESTED; no content run qualified.",
+  "batching": "Some tool requests may share a model turn; no claim that every test was serial.",
+  "pdf_paged_read": "FAILED_WITH_PAGES_1_20",
+  "full_environment_matches_rs11": false,
+  "missing_rs11_environment_variables": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_TELEMETRY",
+    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC"
+  ],
+  "correction_ref": "dry-run-correction.json"
 }

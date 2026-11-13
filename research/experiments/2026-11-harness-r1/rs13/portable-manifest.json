@@ -7,11 +7,11 @@
   "files": [
     {
       "path": "START-HERE.md",
-      "sha256": "f93e7ce752f437a2473726fcd5813ae688ac586b07155ede8ba0e67681d3e4fb"
+      "sha256": "ca9fd78d9f58e6d2eb23f30d2eef1a31e9d6d5fe3726863ae7e67eed1a47d694"
     },
     {
       "path": "methods/offline-comparison.md",
-      "sha256": "9d082e21cb7e40d62fd73573aca60494aa3c203743581f21f822de07182edfe0"
+      "sha256": "baeae7ae81a33c568dd6f5f2e634bae53e7e2ee739fba4e186296ca68705baee"
     },
     {
       "path": "rules-reference.md",
@@ -19,7 +19,7 @@
     },
     {
       "path": "self-check.md",
-      "sha256": "886b293f9a06f464d165c76305d0f75bb4a44e285dda4f265bc651621d03e47d"
+      "sha256": "c3c917de3625b18f34f472757a4e546db8eca99b4de0b796cb482e815b66e564"
     },
     {
       "path": "output-template.md",
@@ -27,7 +27,7 @@
     },
     {
       "path": "release-notes.md",
-      "sha256": "4a9f29ceae67258505dfd95d240c5d3d7e05fc1cc27133513e1589c6476c07ad"
+      "sha256": "bcc1c3933868010fdf0381d74721f366cbe122811d4b523217ff8acedfa81090"
     }
   ],
   "private_materials_included": false,

@@ -14,6 +14,7 @@ import shutil
 import signal
 import subprocess
 import time
+import types
 
 BASE = Path(__file__).resolve().parent
 ROOT = BASE.parents[3]
@@ -30,6 +31,14 @@ def write_new(path, value):
     path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
     with path.open('x') as f:
         f.write(json.dumps(value, ensure_ascii=False, indent=2) + '\n')
+
+
+def accepted_environment(home):
+    accepted_source = BASE.parent / 'rs11/prepare.py'
+    accepted = types.ModuleType('rs11_accepted_environment')
+    accepted.__file__ = str(accepted_source)
+    exec(compile(accepted_source.read_bytes(), str(accepted_source), 'exec'), accepted.__dict__)
+    return accepted.env(home, True), digest(accepted_source)
 
 
 def charged_minutes():
@@ -114,14 +123,12 @@ def launch(name, prompt, control=False):
     argv[argv.index('--mcp-config')+1] = str(mcp)
     argv[argv.index('--add-dir')+1] = str(output)
     argv[-1] = prompt
-    # Exactly RS-11 prepare.env(home, True); no additional flags or variables.
-    node_dir = Path(shutil.which('node')).resolve().parent.parent
-    env = dict(PATH=f'{node_dir}/bin:/usr/bin:/bin', HOME=str(Path.home()),
-               LANG='C.UTF-8', TERM='xterm-256color', CLAUDE_CONFIG_DIR=str(home))
+    # Execute the accepted environment function itself; no hand-maintained copy.
+    env, accepted_env_sha256 = accepted_environment(home)
     start = time.time()
     timeout = min(900, (600 - charged_minutes() - 30) * 60 / 2)
     write_new(private / 'started.json', dict(start_epoch=start, limit_seconds=timeout,
-              command=argv, packet_manifest=manifest, home=str(home)))
+              command=argv, packet_manifest=manifest, home=str(home), env=env, accepted_env_source_sha256=accepted_env_sha256))
     trace, stderr = private / 'trace.jsonl', private / 'stderr.txt'
     events = []
     stopped = None
@@ -224,13 +231,15 @@ def launch(name, prompt, control=False):
                   end_utc=dt.datetime.fromtimestamp(end, dt.timezone.utc).isoformat(),
                   elapsed_seconds=end-start, limit_seconds=timeout, exit_code=code,
                   home=str(home), fresh_home=True, initial_entries=[], auth='existing symlink only; credential bytes not read',
-                  packet_manifest=manifest, packet_unchanged=True, settings_sha256=digest(settings_path),
+                  packet_manifest=manifest, packet_unchanged=True, settings_sha256=digest(settings_path), env=env, accepted_env_source_sha256=accepted_env_sha256,
                   trace_path=str(trace), trace_sha256=digest(trace), prompt_path=str(private / 'prompt.txt'),
                   prompt_sha256=digest(private / 'prompt.txt'), init=inits,
                   boundary_audit=dict(errors=boundary_errors, complete_tool_results=len(tool_results)==len(tool_calls), per_role_negative_reads=negatives),
                   tool_counts={t: sum(c['name'] == t for c in tool_calls) for t in ['Read', 'Write']},
                   usage=result.get('usage', 'unknown'), model_usage=result.get('modelUsage', 'unknown'),
                   api_equivalent_usd=result.get('total_cost_usd', 'unknown'), actual_bill_usd='unknown',
+                  api_error_status=result.get('api_error_status'), terminal_reason=result.get('terminal_reason'),
+                  error='provider error; see private trace' if result.get('is_error') else None,
                   outputs=[dict(path=str(p), sha256=digest(p), bytes=p.stat().st_size)
                            for p in sorted(output.rglob('*')) if p.is_file()])
     # init contains no result text, but may include host paths and CLI metadata.

@@ -149,5 +149,13 @@
   },
   "api_equivalent_usd": 0.0059688,
   "actual_bill_usd": "unknown",
-  "outputs": []
+  "outputs": [],
+  "api_error_status": 403,
+  "terminal_reason": "api_error",
+  "error": "Failed to authenticate. API Error: 403 Attention Required! | Cloudflare",
+  "metadata_enriched_after_review": {
+    "utc": "2026-11-13T11:31:16.389316+00:00",
+    "finding": "m2",
+    "raw_trace_unchanged": true
+  }
 }
