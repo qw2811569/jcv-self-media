@@ -1,0 +1,146 @@
+{
+  "sources": [
+    {
+      "path": "research/PLAYBOOK.md",
+      "sha256": "2894f87b067ddc17cfbf15fcacd2adf4fe782a24f001bc18f80d002f93d54e6a",
+      "purpose": "狀態詞彙、橫切紀律、claim ledger、Phase 0／2"
+    },
+    {
+      "path": "RESEARCH.md",
+      "sha256": "862025cbfce303a84600946c91e5f994028f9890d0379994bd9072ded706a5d1",
+      "purpose": "現在的分工及正式引用邊界"
+    },
+    {
+      "path": ".claude/skills/sector-deep-dive/SKILL.md",
+      "sha256": "aef18db6db8f6d77402e4f9b178bb0f39a71a92aab3a597fff63b9c698b58c36",
+      "purpose": "Preflight 與 Final exit；只作來源，不變更 skill"
+    },
+    {
+      "path": "research/docs/harness-evolution/portable-design.md",
+      "sha256": "c4bf8d1b7f6547a942ef77b2c88005a42b94afcdba1d278627599f59cd55e4c9",
+      "purpose": "§3–7、§10.1；建置與回流契約"
+    },
+    {
+      "path": "research/docs/harness-evolution/final-design.md",
+      "sha256": "5d8558e3bb441bc390a94f2390ff20362823b69f268d45354557d38b287ec675",
+      "purpose": "§4 比較前置與停止；§5 教訓生命週期"
+    },
+    {
+      "path": "research/experiments/2026-11-harness-r1/README.md",
+      "sha256": "7615334acccea81d88524802f3bcc7fc3c8bc4083adb5df4f9108300ad18a2e8",
+      "purpose": "RS-6 必要原件不足，BLOCKED"
+    },
+    {
+      "path": "research/experiments/2026-11-harness-r1/rs8/README.md",
+      "sha256": "1d0d0c3641e07befb929af2dc38b61433c74e6e241953501a406d605bdfe118f",
+      "purpose": "材料已核、隔離未驗"
+    },
+    {
+      "path": "research/experiments/2026-11-harness-r1/rs10/README.md",
+      "sha256": "f04689d986524f9e1883b2c920348b454e0c2208747738469b1160fc075947d0",
+      "purpose": "跨對話歷史工具仍載入、collaboration 宣告未驗；圖片負件 PASS"
+    },
+    {
+      "path": "research/experiments/2026-11-harness-r1/rs11/README.md",
+      "sha256": "4be80e77b2becf1fcf65df59d776d270d0e80a98a5ce5914a6a329da5265bd44",
+      "purpose": "不帶 pages 的 PDF 入口與視覺驗收"
+    },
+    {
+      "path": "research/experiments/2026-11-harness-r1/rs12/README.md",
+      "sha256": "14c41398c8b38ef2e2fc10535cde6b02c4142a54424e0f13db787a79a14eaeaf",
+      "purpose": "正式封包缺逐檔可讀路徑"
+    },
+    {
+      "path": "research/experiments/2026-11-harness-r1/rs13/README.md",
+      "sha256": "3a666d156f628b95a29b08a2e7f0a4f51772888c3780dfece7012fe824eebcb6",
+      "purpose": "全文與上下文驗收失敗"
+    },
+    {
+      "path": "research/experiments/2026-11-harness-r1/rs14/README.md",
+      "sha256": "9109baf5e5373f342e4bc2a2da44d1a91dc87c9f57f4b6e0a731ff995869faf5",
+      "purpose": "切段目錄通過；作者啟動器失敗，停止比較"
+    }
+  ],
+  "excerpts": [
+    {
+      "id": "R-status",
+      "path": "research/PLAYBOOK.md",
+      "start_line": 17,
+      "end_line": 24,
+      "section": "狀態詞彙",
+      "sha256": "64d243ad495504527b921af64d862972e6d5ad214d59935b33311e4e8c0de98a"
+    },
+    {
+      "id": "R-enforcement",
+      "path": "research/PLAYBOOK.md",
+      "start_line": 25,
+      "end_line": 25,
+      "section": "橫切紀律總則",
+      "sha256": "03a72a78def360f763571f064bff1ec3838ec154749829833f65b46ecf1411d6"
+    },
+    {
+      "id": "R-review",
+      "path": "research/PLAYBOOK.md",
+      "start_line": 31,
+      "end_line": 50,
+      "section": "橫切紀律 #1b",
+      "sha256": "aa902c84e8e2fc2f3bb9bc8ce5ca5ac9b2e19d4546ebfa0a1233fd97e49c2c5f"
+    },
+    {
+      "id": "R-evidence",
+      "path": "research/PLAYBOOK.md",
+      "start_line": 51,
+      "end_line": 64,
+      "section": "橫切紀律 #2–9",
+      "sha256": "7fbe200e30fa702731f4cef7ad5e271b21de2764f14d64931eb0a057903d0317"
+    },
+    {
+      "id": "R-ledger",
+      "path": "research/PLAYBOOK.md",
+      "start_line": 67,
+      "end_line": 76,
+      "section": "claim ledger schema",
+      "sha256": "abe402311f73d8e53cdc40022e4d751a875d60ea4e093af189e323f538dcccee"
+    },
+    {
+      "id": "R-scope",
+      "path": "research/PLAYBOOK.md",
+      "start_line": 77,
+      "end_line": 86,
+      "section": "Phase 0",
+      "sha256": "ce334620508c4f0818263ce8d2c1c47792fd408527419c4dd06c998994154b13"
+    },
+    {
+      "id": "R-company",
+      "path": "research/PLAYBOOK.md",
+      "start_line": 93,
+      "end_line": 98,
+      "section": "Phase 2",
+      "sha256": "b44bac668a3d89d12d7fa850ca694338a28f7f71e45193da3378fb58c7e873c6"
+    },
+    {
+      "id": "R-preflight",
+      "path": ".claude/skills/sector-deep-dive/SKILL.md",
+      "start_line": 10,
+      "end_line": 18,
+      "section": "Preflight；完整基本面研究仍需兩份全文",
+      "sha256": "dee623ba2f1add3a74c3b08f34ed20909971244273aa44c2c5aa5743dc035dba"
+    },
+    {
+      "id": "R-current-routing",
+      "path": "RESEARCH.md",
+      "start_line": 54,
+      "end_line": 55,
+      "section": "目前分工，不恢復 Qwen／GLM",
+      "sha256": "c37ddbd5e359a813aa91e341b9209c18ccee79742cfdf4b74911ed17c206bbbf"
+    },
+    {
+      "id": "R-lessons",
+      "path": "research/docs/harness-evolution/final-design.md",
+      "start_line": 130,
+      "end_line": 140,
+      "section": "§5；設計契約，非本次效果證明",
+      "sha256": "b345b57496275eebc59c1b1631d1c6985d80dd8c99455fef5f21c3f51aa076c1"
+    }
+  ]
+}
