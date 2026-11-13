@@ -1,0 +1,77 @@
+{
+  "checked_at": "2026-11-13",
+  "sources": [
+    {
+      "id": "claude-upload",
+      "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude",
+      "accessed_at": "2026-11-13",
+      "retrieval": "moli v1.1.19 markdown, official body",
+      "bytes": 15745,
+      "sha256": "dd9c55e2fb92ac73bd60b988c74e468d1c82c2ad463662290c46bee3aa94880a"
+    },
+    {
+      "id": "claude-skill",
+      "url": "https://support.claude.com/en/articles/12512198-how-to-create-custom-skills",
+      "accessed_at": "2026-11-13",
+      "retrieval": "moli v1.1.19 markdown, official body",
+      "bytes": 17716,
+      "sha256": "10d414dec0bf90a490da15bab38fb5c2be621a811d070f0621f87c1330bbdeac"
+    },
+    {
+      "id": "claude-use",
+      "url": "https://support.claude.com/en/articles/12512180-use-skills-in-claude",
+      "accessed_at": "2026-11-13",
+      "retrieval": "moli v1.1.19 markdown, official body",
+      "bytes": 33812,
+      "sha256": "3da869972bfebf6cc4a80a8f5c3770e02153cd8cb5a842753df1cb5f4b1a21e4"
+    },
+    {
+      "id": "claude-memory",
+      "url": "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+      "accessed_at": "2026-11-13",
+      "retrieval": "moli v1.1.19 markdown, official body",
+      "bytes": 38846,
+      "sha256": "d684d09b6f85211b4265281c6fc95e3e9c8066f2943a3a9e9695321530709df1"
+    },
+    {
+      "id": "claude-privacy",
+      "url": "https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training",
+      "accessed_at": "2026-11-13",
+      "retrieval": "moli v1.1.19 markdown, official body",
+      "bytes": 6322,
+      "sha256": "3c0079b56f6228ce6d92b2266c0242c31fe5b901a8bdf4f7c3dfc128bb70b0d8"
+    },
+    {
+      "id": "openai-upload",
+      "url": "https://help.openai.com/en/articles/8555545-file-uploads-faq",
+      "accessed_at": "2026-11-13",
+      "retrieval": "moli v1.1.19 markdown, official body",
+      "bytes": 12521,
+      "sha256": "acba59d6a6efe5d74717ce1b6ebee0a9da86968bd648a748b30878362641660f"
+    },
+    {
+      "id": "openai-projects",
+      "url": "https://help.openai.com/en/articles/10169521-projects-in-chatgpt",
+      "accessed_at": "2026-11-13",
+      "retrieval": "moli v1.1.19 markdown, official body",
+      "bytes": 31262,
+      "sha256": "cbdacd889ebc6b1aa4b0213529b1cfe20c4a6335303400f71a3593f68c9c6c81"
+    },
+    {
+      "id": "openai-controls",
+      "url": "https://help.openai.com/en/articles/7730893-data-controls-faq",
+      "accessed_at": "2026-11-13",
+      "retrieval": "moli v1.1.19 markdown, official body",
+      "bytes": 8121,
+      "sha256": "7df47c3c5e0896f9bb10e7fcc6e35b46f0cdd57c77ce9819be1606496220aa58"
+    }
+  ],
+  "search_engines": [
+    "Brave",
+    "DuckDuckGo",
+    "Yahoo"
+  ],
+  "search_calls": 6,
+  "official_fetches": 8,
+  "claude_skill_numeric_zip_limit": "unknown"
+}
