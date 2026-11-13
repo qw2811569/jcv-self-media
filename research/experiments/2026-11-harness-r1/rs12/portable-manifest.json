@@ -1,0 +1,38 @@
+{
+  "version": "0.1.0-blocked",
+  "status": "candidate",
+  "validation_result": "BLOCKED",
+  "source_repo": "qw2811569/jcv-self-media",
+  "source_commit": "c3b1ec463ea37a309ac06faffe9ae85691d1039e",
+  "source_spec": "research/docs/harness-evolution/portable-design.md §3",
+  "files": [
+    {
+      "path": "START-HERE.md",
+      "sha256": "cb91ca81650eefd5a96fe1f8d34dae9ace63184cc3f0e7e9ab1ca360f6bb9e71"
+    },
+    {
+      "path": "methods/offline-comparison.md",
+      "sha256": "e247371c905f7bad69097a3a90e905c5c2ca12fad18c01367e05819546c6a559"
+    },
+    {
+      "path": "rules-reference.md",
+      "sha256": "c22edd33aafa1641aed5c2ae59b7f86350d9f0e52e8b5f6fef6c7ee6d4240e13"
+    },
+    {
+      "path": "self-check.md",
+      "sha256": "bc3d66d6e15bf898775a73b0d099e5da796b8154c6e08654745da74a69f73e2b"
+    },
+    {
+      "path": "output-template.md",
+      "sha256": "4d5161e68ffde7e9c296a94bef7c8aab385dfc0e0fefec9b00cb0236c00f5ec1"
+    },
+    {
+      "path": "release-notes.md",
+      "sha256": "1fe462c3d65b5a15bba96a67e70efaba8994cd484df4572d47e5fd7ed243f9a2"
+    }
+  ],
+  "platform_adapters": "NOT_IMPLEMENTED",
+  "platform_install_or_readback": "NOT_RUN",
+  "source_of_truth": "existing research rules; this is a receipt reading bundle, not a second PLAYBOOK",
+  "contains_originals_answers_or_full_traces": false
+}

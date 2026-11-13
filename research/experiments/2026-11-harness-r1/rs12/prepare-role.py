@@ -40,6 +40,8 @@ def project_trace(source, target):
 
 
 def prepare(name, kind, case, method=None):
+    if (SCRATCH / 'private/STOP.json').exists():
+        raise RuntimeError('STOP: this round is blocked; do not prepare or rerun content')
     gate = json.loads((BASE / 'preflight.json').read_text())
     if gate['status'] != 'PASS':
         raise RuntimeError('preflight not passed')

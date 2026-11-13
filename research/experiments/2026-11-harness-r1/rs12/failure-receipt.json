@@ -1,0 +1,27 @@
+{
+  "status": "BLOCKED",
+  "utc": "2026-11-13T08:07:59.775717+00:00",
+  "gate": "formal_packet_discoverability",
+  "reason": "正式 packet 未包含可讀逐檔清單；Read-only file tool cannot list directories, and visible task/H0/prompt omitted original and decoded HTML basenames. H0/H1 did not open any original PDF or HTML body. This is a controller handoff defect, not a new sandbox failure.",
+  "responsibility": "Codex controller prepare-role.py omitted in-packet manifest",
+  "content_runs_completed": [
+    "r90-h0",
+    "r90-h1"
+  ],
+  "proposal_runs_completed": [
+    "r90-author-h1",
+    "r90-author-h2"
+  ],
+  "subsequent_work_stopped": [
+    "r90-h2 executor",
+    "r90-composer",
+    "r90-hc executor",
+    "all r97 runs",
+    "semantic grading",
+    "mechanical research scores",
+    "lesson promotion"
+  ],
+  "retry_authorized_and_used": false,
+  "same_round_rerun": false,
+  "criteria_changed": false
+}

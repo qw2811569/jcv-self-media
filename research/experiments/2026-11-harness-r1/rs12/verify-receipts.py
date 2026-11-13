@@ -26,7 +26,12 @@ for row in json.loads((BASE / 'materials.json').read_text())['items']:
 
 records = {p.stem: json.loads(p.read_text()) for p in (BASE / 'invocations').glob('*.json')}
 formal = {k: v for k, v in records.items() if k not in ['control', 'preflight']}
-required = ['r90-h0', 'r90-h1', 'r90-h2', 'r90-hc', 'r90-author-h1', 'r90-author-h2', 'r90-composer']
+failure_path = BASE / 'failure-receipt.json'
+blocked = failure_path.exists() and json.loads(failure_path.read_text())['status'] == 'BLOCKED'
+required = ['r90-h0', 'r90-h1', 'r90-author-h1', 'r90-author-h2'] if blocked else ['r90-h0', 'r90-h1', 'r90-h2', 'r90-hc', 'r90-author-h1', 'r90-author-h2', 'r90-composer']
+if blocked:
+    assert set(formal) == set(required), 'content continued after stop'
+    assert (SCRATCH / 'private/STOP.json').exists()
 for name in required:
     assert name in formal, f'not yet complete: {name}'
 homes = set()
@@ -48,6 +53,11 @@ for name, row in formal.items():
     assert actual == recorded, name
     assert not any(p.is_symlink() for p in packet.rglob('*')), name
     spec = json.loads((BASE / 'packets' / f'{name}.json').read_text())
+    for relative, fingerprint in actual.items():
+        if relative.startswith('originals/'):
+            assert fingerprint == sha(SCRATCH / 'custody/originals' / spec['case'] / Path(relative).name)
+        if relative.startswith('derived/'):
+            assert fingerprint == sha(SCRATCH / 'common/derived' / Path(relative).name)
     trajectory_roles = {Path(p).parts[1] for p in actual if p.startswith('trajectories/')}
     allowed_trajectories = {'r90-h0'} if spec['kind'] in ['propose-h1', 'propose-h2'] else {'r90-h0', 'r90-h1', 'r90-h2'} if spec['kind'] == 'compose' else set()
     assert trajectory_roles == allowed_trajectories, name
@@ -59,9 +69,15 @@ for name, row in formal.items():
         assert (output / 'answer.md').is_file(), name
         json.loads((output / 'claims.json').read_text())
 assert len(runner_versions) == 1, 'formal launcher changed between arms'
-assert len([x for x in executors if x.startswith('r90-')]) == 4
-assert len([x for x in executors if x.startswith('r97-')]) in [0, 6]
+assert len([x for x in executors if x.startswith('r90-')]) == (2 if blocked else 4)
+assert len([x for x in executors if x.startswith('r97-')]) in ([0] if blocked else [0, 6])
 assert len(executors) <= 10
+for arm, author in [('r90-h1', 'r90-author-h1'), ('r90-h2', 'r90-author-h2'), ('r90-hc', 'r90-composer')]:
+    if arm in formal:
+        assert sha(SCRATCH / 'roles' / arm / 'packet/method.md') == sha(SCRATCH / 'roles' / author / 'output/method.md')
+for name in executors:
+    if name.startswith('r97-hc-'):
+        assert sha(SCRATCH / 'roles' / name / 'packet/method.md') == sha(SCRATCH / 'roles/r90-hc/packet/method.md')
 for spec_path in (BASE / 'packets').glob('*.json'):
     spec = json.loads(spec_path.read_text())
     for item in spec['manifest']:
@@ -69,4 +85,4 @@ for spec_path in (BASE / 'packets').glob('*.json'):
 changed = subprocess.check_output(['git', 'diff', '--name-only', 'c3b1ec4'], cwd=ROOT, text=True).splitlines()
 assert all(p.startswith('research/experiments/2026-11-harness-r1/rs12/') for p in changed), changed
 print(f'PASS: frozen sources, sealed answers, {len(formal)} isolated roles, {len(executors)} executor runs, unchanged packets/traces, one formal launcher, scope confinement.')
-print('This checks receipt consistency; semantic correctness and efficacy require the independent scorecard.')
+print('BLOCKED receipts consistent; this is not a passed experiment. Hidden tests remain unopened; no method efficacy or transfer was scored.' if blocked else 'This checks receipt consistency; semantic correctness and efficacy require the independent scorecard.')

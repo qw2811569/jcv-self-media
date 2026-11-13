@@ -1,0 +1,47 @@
+{
+  "name": "r90-h2",
+  "kind": "executor",
+  "case": "r90",
+  "manifest": [
+    {
+      "path": "H0.md",
+      "sha256": "9f24a799f2232679d41ddd7293c401f66ccedb4bd114b818dd2b595aeab33373"
+    },
+    {
+      "path": "derived/3037-q2-consolidated.utf8.txt",
+      "sha256": "0132034f2727410c839b53932775d558db518dd817dd3b211b474117e971ae3a"
+    },
+    {
+      "path": "derived/page-4.png",
+      "sha256": "2010b0e80f0cca5414eec0749d4a19ce585fb5c2b229a57c138544d907cb898e"
+    },
+    {
+      "path": "derived/page-7.png",
+      "sha256": "849eb844aa583ddc885fa6e0ba386e700a4f47a1393af11dcfd2a84ec636b1cf"
+    },
+    {
+      "path": "derived/page-8.png",
+      "sha256": "577f63c98a9f1c17f02b2a7567f5f7dcf509c7c5b26174adc361237110224564"
+    },
+    {
+      "path": "method.md",
+      "sha256": "0496dd7ee93e409fe75e160f11dbf1fd39f8d7494df815c07535ab0bf89e790c"
+    },
+    {
+      "path": "originals/3037-q2-consolidated.html",
+      "sha256": "b1667c9306cdb3307bad5f9fd178d90515f014a687181b2123b3987f431a3693"
+    },
+    {
+      "path": "originals/303720260729E001.pdf",
+      "sha256": "69840c6f7ae1550b1e159b9421efefd1675857e79459ce396cb6a8f8b031e4fa"
+    },
+    {
+      "path": "originals/303720260729M001.pdf",
+      "sha256": "40f687bb762d92d66a867d504f968d769d3521b533cea291f7113e5ba1ec4bc4"
+    },
+    {
+      "path": "task.md",
+      "sha256": "b880a05b89522f29c64eff8786b297061772395d402d8e8d2ba9bbfbe13d2e40"
+    }
+  ]
+}

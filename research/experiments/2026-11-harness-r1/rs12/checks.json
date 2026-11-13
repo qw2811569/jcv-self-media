@@ -1,5 +1,5 @@
 {
-  "stage": "pre-executor",
+  "stage": "stopped-receipt-final-pre-review",
   "project_check": {
     "command": "npm run verify:research",
     "exit_code": 0,
@@ -7,8 +7,19 @@
     "sha256": "dc06811ced54e139b2ae581a3270bc1a131083b0fdeaf7e9002b2f599ee9153c",
     "scope": "repository research checks, not experiment efficacy"
   },
-  "python_compile": "runner.py and prepare-role.py passed",
+  "python_compile": "5 RS12 Python files PASS",
   "diff_check": "PASS",
-  "secret_scan": "PENDING before PR",
-  "review": "PENDING one Claude round"
+  "secret_scan": {
+    "status": "PASS_NO_PATTERN_MATCH",
+    "report": "secret-scan.json",
+    "limitation": "Known patterns only; no credential originals read"
+  },
+  "review": "One Claude round will be recorded on final commit; report in proof/Ready details",
+  "receipts": "PASS: 4 formal roles / 2 invalid-input executors; not a passed experiment",
+  "json_unique_keys": {
+    "files": 29,
+    "status": "PASS"
+  },
+  "portable_manifest": "6 text file hashes PASS",
+  "completed_utc": "2026-11-13T08:16:58.338313+00:00"
 }
