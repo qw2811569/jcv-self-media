@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "export_id": "rs17-attempt2-export1",
+  "run_id": "rs17-attempt2-teaching-q2",
+  "package": {"id": "jcv-research-portable", "version": "0.1.1", "sha256": "unknown"},
+  "method_versions": ["preexisting-evidence 0.1.0", "reading-operations 0.1.0"],
+  "platform": "Claude Code CLI 本機彩排（非 claude.ai／ChatGPT；預期被收件工具退補）",
+  "model_display": "Sonnet 5.5",
+  "backend_version": "unknown",
+  "data_as_of": "unknown",
+  "exported_at": "unknown",
+  "tools_used": ["Read"],
+  "human_interventions": [],
+  "usage": {"elapsed_minutes": null, "tokens": "unknown", "cost": "unknown", "source": "unavailable"},
+  "items": []
+}

@@ -14,7 +14,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[3]
 PREFIX = "research/improvement/portable/"
 PACKAGE_ID = "jcv-research-portable"
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 SKILL = "jcv-research-candidate"
 CONTENT = (
     "START-HERE.md", "methods/preexisting-evidence.md",
@@ -23,10 +23,10 @@ CONTENT = (
     "release-notes.md", "HOW-TO-TRY.md", "platform-sources.md",
 )
 METHODS = [
-    {"id": "preexisting-evidence", "version": VERSION, "status": "preexisting"},
-    {"id": "offline-comparison", "version": VERSION, "status": "candidate",
+    {"id": "preexisting-evidence", "version": "0.1.0", "status": "preexisting"},
+    {"id": "offline-comparison", "version": "0.1.0", "status": "candidate",
      "validation_result": "BLOCKED"},
-    {"id": "reading-operations", "version": VERSION, "status": "candidate",
+    {"id": "reading-operations", "version": "0.1.0", "status": "candidate",
      "validation_result": "execution-observations-only"},
 ]
 SECRET_PATTERNS = (
@@ -148,10 +148,15 @@ def materialize(repo, revision):
     order = ["START-HERE.md", "rules-reference.md", *[p for p in CONTENT if p != "START-HERE.md"],
              "lessons.jsonl", "lessons-readable.md", "official-sources.json"]
     capsule = b"\n\n".join(f"<!-- FILE: {p} -->\n".encode() + payload[p] for p in order).rstrip(b"\n") + b"\n"
+    project_reading = (
+        "Project 只附 knowledge.md，檔名是其中的 <!-- FILE: 相對檔名 --> 段落標記，"
+        "不是可另開的獨立檔案；不要嘗試開那些分檔路徑。先實際讀 knowledge.md 中的 "
+        "START-HERE.md、rules-reference.md、選用方法、self-check.md、output-template.md 段落；"
+    )
     instructions = (
         f"使用 {PACKAGE_ID} {VERSION} candidate，來源 {commit}。\n"
         "只限公開／核准去敏材料的研究候選與格式試用。知識檔 knowledge.md 內含全部核心。\n"
-        "先實際開 START-HERE.md、rules-reference.md、選用方法、self-check.md、output-template.md；"
+        + project_reading +
         "列出版本、必讀檔、工具及各停止條件，漏載立即交回。\n"
         "preexisting 是既有規則摘錄；offline-comparison 為 BLOCKED／未證，禁止啟動比較；"
         "reading-operations 只是讀檔操作注意。不可自行改規則、核准或發布。\n"
@@ -160,6 +165,8 @@ def materialize(repo, revision):
     ).encode()
     skill_instructions = instructions.decode().replace(
         "知識檔 knowledge.md 內含全部核心。", "全部核心在 references/；以下指示使用完整相對路徑。")
+    skill_instructions = skill_instructions.replace(project_reading,
+        "先實際開 START-HERE.md、rules-reference.md、選用方法、self-check.md、output-template.md；")
     for path in sorted(payload, key=len, reverse=True):
         skill_instructions = skill_instructions.replace(path, "references/" + path)
     skill_text = (f"---\nname: {SKILL}\ndescription: 使用固定 candidate 研究包，閱讀既有取證規則，保留缺證並交回教訓候選；不啟動未驗比較或發布。\n---\n\n"

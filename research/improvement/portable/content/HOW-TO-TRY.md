@@ -1,6 +1,6 @@
 # 怎麼試：兩平台任選一個
 
-這個 `0.1.0 candidate` 包能拿去 claude.ai／ChatGPT 試讀與交回候選；尚未證明平台載入或研究品質。
+這個 `0.1.1 candidate` 包能拿去 claude.ai／ChatGPT 試讀與交回候選；尚未證明平台載入或研究品質。
 你若要試才需手動上傳；本案未替你建 Project／skill。先用下方虛構小題試格式，不帶任何實驗題、私件或付費全文。
 
 ## 上傳前
@@ -23,7 +23,7 @@ Settings → Data Controls 關閉 Improve the model for everyone，另核記憶�
 
 ## 複製這段小提問
 
-> 請使用 jcv-research-portable 0.1.0 candidate。先實際讀知識檔中的 START-HERE、rules-reference、preexisting-evidence、reading-operations、self-check 及 output-template，列包／來源 SHA、方法狀態、三項停止條件與一段精確摘錄；讀不到就停。接著只做 examples/teaching-only.md 的虛構 Q2 缺證例，不上網、不取行情、不替我建專案。依範本交結論、缺口、未做關卡、採用收據和 feedback JSON；沒有真實新發現就 items=[] 並說明理由，不補造教訓。模型後端、token、費用無可靠來源一律 unknown。
+> 請使用 jcv-research-portable 0.1.1 candidate。先實際讀知識檔中的 START-HERE、rules-reference、preexisting-evidence、reading-operations、self-check 及 output-template，列包／來源 SHA、方法狀態、三項停止條件與一段精確摘錄；讀不到就停。接著只做 examples/teaching-only.md 的虛構 Q2 缺證例，不上網、不取行情、不替我建專案。依範本交結論、缺口、未做關卡、採用收據和 feedback JSON；沒有真實新發現就 items=[] 並說明理由，不補造教訓。模型後端、token、費用無可靠來源一律 unknown。
 
 看它是否真的引用正確段落、保留 unknown、沒有宣布新法勝出或原流程 PASS；這只驗可讀性與格式，不是答案隔離或公平比較。記畫面模型／effort、日期、工具、實際經過與人工介入；換模型／漏載就保留失敗，不補跑到贏。
 

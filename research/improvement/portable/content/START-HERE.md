@@ -1,6 +1,6 @@
 # 先從這裡開始
 
-這個包可拿去 claude.ai／ChatGPT 試讀、整理公開證據並交回研究候選；版本 `0.1.0`、`release_channel: candidate`，尚未驗平台載入或研究效果。
+這個包可拿去 claude.ai／ChatGPT 試讀、整理公開證據並交回研究候選；版本 `0.1.1`、`release_channel: candidate`，尚未驗平台載入或研究效果。
 你若要試用才需依 HOW-TO-TRY.md 手動上傳；本案未替你建立任何平台入口。
 
 - 包名：`jcv-research-portable`；來源 repo：`qw2811569/jcv-self-media`；完整來源 commit：`{{SOURCE_COMMIT}}`。

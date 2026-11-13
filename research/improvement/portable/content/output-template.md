@@ -18,7 +18,14 @@ run_id、package／method／lesson versions、started_at、eligible、loaded_at�
 
 ## feedback.json：沿 portable-design §5.1 原格式
 
-尖括號換成真實資料或 unknown，items 範例不代表真有新教訓。沒有新發現時填 `items: []`，另在可讀摘要說明理由。聊天產生的項目只准 candidate／unverified，三種 kind 是 lesson_candidate／error_report／new_information；不填 active、核准人或已回寫。
+尖括號依下列型別說明換成實際資料；不能把說明文字直接放進受限欄位。items 範例不代表真有新教訓。沒有新發現時填 `items: []`，另在可讀摘要說明理由。聊天產生的項目只准 candidate／unverified，三種 kind 是 lesson_candidate／error_report／new_information；不填 active、核准人或已回寫。
+
+- `platform` 只接受精確的 `claude.ai` 或 `ChatGPT`，不是任選的描述文字。本機 CLI 彩排不屬於這兩個平台，必須如實填實際介面並說明會退補；不能為過收件冒稱平台實測。
+- `data_as_of` 只接受真實精度的 `YYYY`、`YYYY-MM`、`YYYY-MM-DD` 或 `unknown`；虛構題沒有資料截至日就填 `unknown`，理由另寫可讀摘要。
+- `exported_at` 要有可靠來源的 ISO 8601 日期、時間及時區，例如型別形狀是 `YYYY-MM-DDTHH:mm:ss+08:00`。不知道精確時間就保留 `unknown` 並列需操作者補件；工具會退補，不能猜零點或把日期加說明冒充時間。
+- `package.sha256` 沒有包外 ZIP／可信重算結果就填 `unknown`；不可用 knowledge.md 的檔案 hash 代替整包 hash。收件仍需補整包指紋。來源完整 commit 列可讀報告，交回者照該宣稱另送收件參數，不代填期望值。
+- `export_id`、`run_id` 使用英數字開頭及英數字、底線、連字號組成的本次識別碼；只用簡單 ID。各方法版本讀卡片 `method_version`，不能拿包版本代替。
+- 採用收據的 `acted_at` 只記動作時間或 unknown；「是否看過審查答案」另列，不能塞進時間欄位。自述時序仍待核，不會變成機械見證。
 
 ```json
 {{FEEDBACK_JSON}}

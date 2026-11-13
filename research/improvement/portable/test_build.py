@@ -21,7 +21,7 @@ spec.loader.exec_module(build)
 class PortableBuildTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        receipt = HERE / "releases/0.1.0-candidate/release-receipt.json"
+        receipt = HERE / f"releases/{build.VERSION}-candidate/release-receipt.json"
         cls.revision = (json.loads(receipt.read_bytes())["source_commit_sha"]
                         if receipt.exists() else "HEAD")
         cls.delivery = build.assemble(build.ROOT, cls.revision)
@@ -52,7 +52,15 @@ class PortableBuildTests(unittest.TestCase):
             self.assertEqual((len(data), build.sha(data)), (f["bytes"], f["sha256"]))
             self.assertFalse(data.endswith(b"\n\n"), f["path"])
         self.assertEqual(self.manifest["release_channel"], "candidate")
-        self.assertEqual(self.manifest["package_version"], "0.1.0")
+        self.assertEqual(self.manifest["package_version"], build.VERSION)
+
+    def test_project_instructions_distinguish_capsule_from_skill_files(self):
+        instructions = self.delivery['payload/claude/instructions.txt'].decode()
+        self.assertIn('<!-- FILE: 相對檔名 -->', instructions)
+        self.assertIn('不要嘗試開那些分檔路徑', instructions)
+        for method in self.manifest['method_ids_and_versions']:
+            card = self.delivery[f"payload/methods/{method['id']}.md"].decode()
+            self.assertIn(f"method_version: {method['version']}", card)
 
     def test_rule_excerpts_are_exact_and_have_full_provenance(self):
         commit = self.manifest["source_commit_sha"]
