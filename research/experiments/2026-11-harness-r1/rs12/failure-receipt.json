@@ -45,5 +45,39 @@
     "r90-h0": "VOID_FOR_FORMAL_COMPARISON",
     "r90-h1": "VOID_FOR_FORMAL_COMPARISON"
   },
-  "retention": "Original answers, claims and traces retained unchanged for failure diagnosis/cost audit only; no patch-up, scoring, pooling with new runs or reuse as valid H0/H1."
+  "retention": "Original answers, claims and traces retained unchanged for failure diagnosis/cost audit only; no patch-up, scoring, pooling with new runs or reuse as valid H0/H1.",
+  "late_roles_total": {
+    "roles": [
+      {
+        "role": "r90-author-h1",
+        "start_utc": "2026-11-13T08:01:52.341253+00:00",
+        "end_utc": "2026-11-13T08:04:18.933754+00:00",
+        "elapsed_seconds": 146.59250140190125,
+        "api_equivalent_usd": 0.4896424000000001
+      },
+      {
+        "role": "r90-author-h2",
+        "start_utc": "2026-11-13T08:03:39.412939+00:00",
+        "end_utc": "2026-11-13T08:05:02.688317+00:00",
+        "elapsed_seconds": 83.27537751197815,
+        "api_equivalent_usd": 0.3132069
+      },
+      {
+        "role": "r90-h1",
+        "start_utc": "2026-11-13T08:05:43.331982+00:00",
+        "end_utc": "2026-11-13T08:07:07.239339+00:00",
+        "elapsed_seconds": 83.90735721588135,
+        "api_equivalent_usd": 0.2336934
+      }
+    ],
+    "role_elapsed_seconds_sum": 313.77523612976074,
+    "role_elapsed_minutes_sum": 5.229587268829346,
+    "role_api_equivalent_usd_sum": 1.0365427,
+    "parent_signal_to_stop_elapsed_seconds": 396.275102,
+    "parent_signal_to_stop_elapsed_minutes": 6.604585033333334,
+    "conservative_interval_plus_late_roles_minutes": 11.83417230216268,
+    "precise_causal_extra_inference_minutes": "unknown",
+    "already_in_full_ledger": true,
+    "add_to_total_again": false
+  }
 }

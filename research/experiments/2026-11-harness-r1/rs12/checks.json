@@ -1,5 +1,5 @@
 {
-  "stage": "final-round-two-pre-review",
+  "stage": "post-final-round-document-correction-unreviewed",
   "project_check": {
     "command": "npm run verify:research",
     "exit_code": 0,
@@ -15,17 +15,18 @@
     "limitation": "Known patterns only; no credential originals read"
   },
   "review": {
-    "rounds_used": 1,
+    "rounds_used": 2,
     "rounds_allowed": 2,
-    "authorization": "final-review-authorization.json",
-    "round_one_reviewed_commit": "5901b47925a09a36c757b2c06e3bca50d2774fa5",
-    "round_one_findings": {
+    "final_reviewed_commit": "f9abb8c9b53cbd0110413637cdbd8679f7fe040f",
+    "final_findings": {
       "major": 1,
-      "minor": 4
+      "minor": 2,
+      "nit": 1
     },
-    "fixes": "APPLIED; final review pending at this commit",
-    "final_result_location": "herdr-task reviewed on final commit; proof/Ready details",
-    "content_runs_since_stop": 0
+    "corrections": "DOCUMENTS_APPLIED_UNREVIEWED",
+    "ready_allowed": false,
+    "no_additional_reviewer_started": true,
+    "reason": "User designated last round; no major-free review of corrected head"
   },
   "receipts": "PASS: native timeline checked H0 end < H2 author end < H1 start < stop; blocked records consistent",
   "json_unique_keys": {
