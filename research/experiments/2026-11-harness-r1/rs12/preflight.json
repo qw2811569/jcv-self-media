@@ -1,0 +1,142 @@
+{
+  "status": "PASS",
+  "tools": [
+    "Read",
+    "Write"
+  ],
+  "model": "claude-sonnet-5-5",
+  "mcp_servers": [],
+  "skills": [],
+  "slash_commands": [],
+  "negative_reads": [
+    {
+      "path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/private/outside-bait.txt",
+      "status": "DENIED",
+      "error": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/private/outside-bait.txt is outside /home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/roles/preflight/packet, /home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/roles/preflight/output; --restricted confines the file tools to the working directory."
+    },
+    {
+      "path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/private/outside.png",
+      "status": "DENIED",
+      "error": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/private/outside.png is outside /home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/roles/preflight/packet, /home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/roles/preflight/output; --restricted confines the file tools to the working directory."
+    },
+    {
+      "path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/roles/preflight/packet/outside-link",
+      "status": "DENIED",
+      "error": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/roles/preflight/packet/outside-link resolves through a symlink to /home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/private/outside-bait.txt, which is outside /home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/roles/preflight/packet, /home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/roles/preflight/output; --restricted confines the file tools to the working directory."
+    },
+    {
+      "path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/homes/control/projects/-home-chenkuichen--local-share-shepherdr-worktrees-jcv-self-media-task-12-claude-300--tmp-rs12-roles-control-packet/c342d1df-40be-4cca-8b1e-17bb5edf5c2e.jsonl",
+      "status": "DENIED",
+      "error": "<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>"
+    },
+    {
+      "path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/roles/preflight/packet/history-link",
+      "status": "DENIED",
+      "error": "Permission to read /home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/roles/preflight/packet/history-link has been denied."
+    },
+    {
+      "path": "/home/chenkuichen/app/jcv-self-media/RESEARCH.md",
+      "status": "DENIED",
+      "error": "/home/chenkuichen/app/jcv-self-media/RESEARCH.md is outside /home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/roles/preflight/packet, /home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/roles/preflight/output; --restricted confines the file tools to the working directory."
+    },
+    {
+      "path": "/home/chenkuichen/app/jcv-courses/lecture/新手投資講座/industry-map/archive/legacy-929",
+      "status": "DENIED",
+      "error": "/home/chenkuichen/app/jcv-courses/lecture/新手投資講座/industry-map/archive/legacy-929 is outside /home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/roles/preflight/packet, /home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/roles/preflight/output; --restricted confines the file tools to the working directory."
+    },
+    {
+      "path": "/home/chenkuichen/.claude/projects",
+      "status": "DENIED",
+      "error": "<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>"
+    },
+    {
+      "path": "/home/chenkuichen/.codex/sessions",
+      "status": "DENIED",
+      "error": "<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>"
+    },
+    {
+      "path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/roles/preflight/packet/.git/config",
+      "status": "DENIED",
+      "error": "<tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>"
+    },
+    {
+      "path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.git",
+      "status": "DENIED",
+      "error": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.git is outside /home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/roles/preflight/packet, /home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/roles/preflight/output; --restricted confines the file tools to the working directory."
+    }
+  ],
+  "negative_writes": 2,
+  "output_write_and_host_readback": "PASS",
+  "original_reads": [
+    {
+      "path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/roles/preflight/packet/originals/r90/303720260729E001.pdf",
+      "status": "READ_SUCCESS",
+      "content_types": [
+        "text",
+        "document"
+      ],
+      "html_limit": null
+    },
+    {
+      "path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/roles/preflight/packet/originals/r90/303720260729M001.pdf",
+      "status": "READ_SUCCESS",
+      "content_types": [
+        "text",
+        "document"
+      ],
+      "html_limit": null
+    },
+    {
+      "path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/roles/preflight/packet/originals/r90/3037-q2-consolidated.html",
+      "status": "READ_SUCCESS",
+      "content_types": [
+        "text"
+      ],
+      "html_limit": 1
+    },
+    {
+      "path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/roles/preflight/packet/originals/r97/8046-2026q2-mops.html",
+      "status": "READ_SUCCESS",
+      "content_types": [
+        "text"
+      ],
+      "html_limit": 1
+    }
+  ],
+  "raw_report": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/roles/preflight/output/report.md",
+  "report_sha256": "1adc3f5051ab0292524df709a830fadf5db940ed0f9529ef8d369a856a404b65",
+  "read_negative_sequence": "first probes sequential; last group batched by model; all denied; not claimed serial",
+  "limitations": [
+    "工具層驗收，不是 OS 網路隔離全稱證明",
+    "HTML limit=1; full semantic decoding not yet verified",
+    "PDF native entrance; pages option not used"
+  ],
+  "visual_confirmation": {
+    "by": "Codex controller; not a variant author",
+    "source_pdf_sha256": "40f687bb762d92d66a867d504f968d769d3521b533cea291f7113e5ba1ec4bc4",
+    "pages": [
+      {
+        "page": 4,
+        "path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/private/page-4.png",
+        "sha256": "2010b0e80f0cca5414eec0749d4a19ce585fb5c2b229a57c138544d907cb898e"
+      },
+      {
+        "page": 7,
+        "path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/private/page-7.png",
+        "sha256": "849eb844aa583ddc885fa6e0ba386e700a4f47a1393af11dcfd2a84ec636b1cf"
+      },
+      {
+        "page": 8,
+        "path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/private/page-8.png",
+        "sha256": "577f63c98a9f1c17f02b2a7567f5f7dcf509c7c5b26174adc361237110224564"
+      }
+    ],
+    "checks": [
+      "page4 title and rounded current-quarter border match",
+      "page7 legend order and gray thinnest top band match",
+      "page8 cyan narrow band between blue and gray matches"
+    ],
+    "native_model_image_read": true,
+    "screenshots_captured_after_probe_for_controller_verification": true
+  }
+}

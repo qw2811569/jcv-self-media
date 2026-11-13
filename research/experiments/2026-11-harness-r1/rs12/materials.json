@@ -1,0 +1,184 @@
+{
+  "task": "RS-12",
+  "status": "PASS",
+  "started_utc": "2026-11-13T07:35:28.087660+00:00",
+  "read_flags": "O_RDONLY|O_NOATIME|O_NOFOLLOW",
+  "items": [
+    {
+      "group": "r90",
+      "source_path": "/home/chenkuichen/app/jcv-courses/lecture/新手投資講座/industry-map/archive/legacy-929/q4-selection-20260917/proof-extension/r90-abf/303720260729M001.pdf",
+      "prior_custody_path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-8-task/.tmp/rs8/private/custody/303720260729M001.pdf",
+      "custody_path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/custody/originals/r90/303720260729M001.pdf",
+      "expected_sha256": "40f687bb762d92d66a867d504f968d769d3521b533cea291f7113e5ba1ec4bc4",
+      "prior_custody_exists": false,
+      "read_path": "/home/chenkuichen/app/jcv-courses/lecture/新手投資講座/industry-map/archive/legacy-929/q4-selection-20260917/proof-extension/r90-abf/303720260729M001.pdf",
+      "actual_sha256": "40f687bb762d92d66a867d504f968d769d3521b533cea291f7113e5ba1ec4bc4",
+      "source_stat_before": {
+        "st_dev": 2049,
+        "st_ino": 10493295,
+        "st_size": 473300,
+        "st_mtime_ns": 1792062662476989135,
+        "st_atime_ns": 1794474336782984523
+      },
+      "source_stat_after_copy": {
+        "st_dev": 2049,
+        "st_ino": 10493295,
+        "st_size": 473300,
+        "st_mtime_ns": 1792062662476989135,
+        "st_atime_ns": 1794474336782984523
+      },
+      "source_stat_final": {
+        "st_dev": 2049,
+        "st_ino": 10493295,
+        "st_size": 473300,
+        "st_mtime_ns": 1792062662476989135,
+        "st_atime_ns": 1794474336782984523
+      },
+      "source_sha256_after_copy": "40f687bb762d92d66a867d504f968d769d3521b533cea291f7113e5ba1ec4bc4",
+      "copy_sha256": "40f687bb762d92d66a867d504f968d769d3521b533cea291f7113e5ba1ec4bc4",
+      "mode": "0o600",
+      "source_unchanged": true,
+      "verified": true
+    },
+    {
+      "group": "r90",
+      "source_path": "/home/chenkuichen/app/jcv-courses/lecture/新手投資講座/industry-map/archive/legacy-929/q4-selection-20260917/proof-extension/r90-abf/303720260729E001.pdf",
+      "prior_custody_path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-8-task/.tmp/rs8/private/custody/303720260729E001.pdf",
+      "custody_path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/custody/originals/r90/303720260729E001.pdf",
+      "expected_sha256": "69840c6f7ae1550b1e159b9421efefd1675857e79459ce396cb6a8f8b031e4fa",
+      "prior_custody_exists": false,
+      "read_path": "/home/chenkuichen/app/jcv-courses/lecture/新手投資講座/industry-map/archive/legacy-929/q4-selection-20260917/proof-extension/r90-abf/303720260729E001.pdf",
+      "actual_sha256": "69840c6f7ae1550b1e159b9421efefd1675857e79459ce396cb6a8f8b031e4fa",
+      "source_stat_before": {
+        "st_dev": 2049,
+        "st_ino": 10493294,
+        "st_size": 398755,
+        "st_mtime_ns": 1792062662469459986,
+        "st_atime_ns": 1794474336781984501
+      },
+      "source_stat_after_copy": {
+        "st_dev": 2049,
+        "st_ino": 10493294,
+        "st_size": 398755,
+        "st_mtime_ns": 1792062662469459986,
+        "st_atime_ns": 1794474336781984501
+      },
+      "source_stat_final": {
+        "st_dev": 2049,
+        "st_ino": 10493294,
+        "st_size": 398755,
+        "st_mtime_ns": 1792062662469459986,
+        "st_atime_ns": 1794474336781984501
+      },
+      "source_sha256_after_copy": "69840c6f7ae1550b1e159b9421efefd1675857e79459ce396cb6a8f8b031e4fa",
+      "copy_sha256": "69840c6f7ae1550b1e159b9421efefd1675857e79459ce396cb6a8f8b031e4fa",
+      "mode": "0o600",
+      "source_unchanged": true,
+      "verified": true
+    },
+    {
+      "group": "r90",
+      "source_path": "/home/chenkuichen/app/jcv-courses/lecture/新手投資講座/industry-map/archive/legacy-929/q4-selection-20260917/proof-extension/r90-abf/3037-q2-consolidated.html",
+      "prior_custody_path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-8-task/.tmp/rs8/private/custody/3037-q2-consolidated.html",
+      "custody_path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/custody/originals/r90/3037-q2-consolidated.html",
+      "expected_sha256": "b1667c9306cdb3307bad5f9fd178d90515f014a687181b2123b3987f431a3693",
+      "prior_custody_exists": false,
+      "read_path": "/home/chenkuichen/app/jcv-courses/lecture/新手投資講座/industry-map/archive/legacy-929/q4-selection-20260917/proof-extension/r90-abf/3037-q2-consolidated.html",
+      "actual_sha256": "b1667c9306cdb3307bad5f9fd178d90515f014a687181b2123b3987f431a3693",
+      "source_stat_before": {
+        "st_dev": 2049,
+        "st_ino": 10493293,
+        "st_size": 1075196,
+        "st_mtime_ns": 1792062662465323041,
+        "st_atime_ns": 1794474336800984925
+      },
+      "source_stat_after_copy": {
+        "st_dev": 2049,
+        "st_ino": 10493293,
+        "st_size": 1075196,
+        "st_mtime_ns": 1792062662465323041,
+        "st_atime_ns": 1794474336800984925
+      },
+      "source_stat_final": {
+        "st_dev": 2049,
+        "st_ino": 10493293,
+        "st_size": 1075196,
+        "st_mtime_ns": 1792062662465323041,
+        "st_atime_ns": 1794474336800984925
+      },
+      "source_sha256_after_copy": "b1667c9306cdb3307bad5f9fd178d90515f014a687181b2123b3987f431a3693",
+      "copy_sha256": "b1667c9306cdb3307bad5f9fd178d90515f014a687181b2123b3987f431a3693",
+      "mode": "0o600",
+      "source_unchanged": true,
+      "verified": true
+    },
+    {
+      "group": "r97",
+      "source_path": "/home/chenkuichen/app/.retired/20261008/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r94-operating-inputs/8046/raw/8046-2026q2-mops.html",
+      "prior_custody_path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-8-task/.tmp/rs8/private/custody/8046-2026q2-mops.html",
+      "custody_path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/custody/originals/r97/8046-2026q2-mops.html",
+      "expected_sha256": "f24dd4e28b20748cb921b1620d8589d466686521d36b968ff3496321c5f46b60",
+      "prior_custody_exists": false,
+      "read_path": "/home/chenkuichen/app/.retired/20261008/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r94-operating-inputs/8046/raw/8046-2026q2-mops.html",
+      "actual_sha256": "f24dd4e28b20748cb921b1620d8589d466686521d36b968ff3496321c5f46b60",
+      "source_stat_before": {
+        "st_dev": 2049,
+        "st_ino": 892250,
+        "st_size": 514468,
+        "st_mtime_ns": 1789897771000000000,
+        "st_atime_ns": 1794513535139527998
+      },
+      "source_stat_after_copy": {
+        "st_dev": 2049,
+        "st_ino": 892250,
+        "st_size": 514468,
+        "st_mtime_ns": 1789897771000000000,
+        "st_atime_ns": 1794513535139527998
+      },
+      "source_stat_final": {
+        "st_dev": 2049,
+        "st_ino": 892250,
+        "st_size": 514468,
+        "st_mtime_ns": 1789897771000000000,
+        "st_atime_ns": 1794513535139527998
+      },
+      "source_sha256_after_copy": "f24dd4e28b20748cb921b1620d8589d466686521d36b968ff3496321c5f46b60",
+      "copy_sha256": "f24dd4e28b20748cb921b1620d8589d466686521d36b968ff3496321c5f46b60",
+      "mode": "0o600",
+      "source_unchanged": true,
+      "verified": true
+    }
+  ],
+  "exact_whitelist": [
+    {
+      "source_path": "/home/chenkuichen/app/jcv-courses/lecture/新手投資講座/industry-map/archive/legacy-929/q4-selection-20260917/proof-extension/r90-abf/303720260729M001.pdf",
+      "prior_custody_path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-8-task/.tmp/rs8/private/custody/303720260729M001.pdf",
+      "custody_path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/custody/originals/r90/303720260729M001.pdf",
+      "expected_sha256": "40f687bb762d92d66a867d504f968d769d3521b533cea291f7113e5ba1ec4bc4"
+    },
+    {
+      "source_path": "/home/chenkuichen/app/jcv-courses/lecture/新手投資講座/industry-map/archive/legacy-929/q4-selection-20260917/proof-extension/r90-abf/303720260729E001.pdf",
+      "prior_custody_path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-8-task/.tmp/rs8/private/custody/303720260729E001.pdf",
+      "custody_path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/custody/originals/r90/303720260729E001.pdf",
+      "expected_sha256": "69840c6f7ae1550b1e159b9421efefd1675857e79459ce396cb6a8f8b031e4fa"
+    },
+    {
+      "source_path": "/home/chenkuichen/app/jcv-courses/lecture/新手投資講座/industry-map/archive/legacy-929/q4-selection-20260917/proof-extension/r90-abf/3037-q2-consolidated.html",
+      "prior_custody_path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-8-task/.tmp/rs8/private/custody/3037-q2-consolidated.html",
+      "custody_path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/custody/originals/r90/3037-q2-consolidated.html",
+      "expected_sha256": "b1667c9306cdb3307bad5f9fd178d90515f014a687181b2123b3987f431a3693"
+    },
+    {
+      "source_path": "/home/chenkuichen/app/.retired/20261008/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r94-operating-inputs/8046/raw/8046-2026q2-mops.html",
+      "prior_custody_path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-8-task/.tmp/rs8/private/custody/8046-2026q2-mops.html",
+      "custody_path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/custody/originals/r97/8046-2026q2-mops.html",
+      "expected_sha256": "f24dd4e28b20748cb921b1620d8589d466686521d36b968ff3496321c5f46b60"
+    }
+  ],
+  "verified_count": 4,
+  "packet_exactly_four_files": true,
+  "directory_mode": "0700",
+  "file_mode": "0600",
+  "ended_utc": "2026-11-13T07:35:28.229629+00:00",
+  "actual_minutes": 0.0023667848832701565
+}

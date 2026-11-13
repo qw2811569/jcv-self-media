@@ -1,0 +1,17 @@
+{
+  "checks": [
+    {
+      "check": "prepare-stop",
+      "exit_code": 1,
+      "stop_before_creation": true
+    },
+    {
+      "check": "runner-stop",
+      "exit_code": 1,
+      "stop_before_creation": true
+    }
+  ],
+  "model_invoked": false,
+  "historical_packets_edited": false,
+  "status": "PASS"
+}

@@ -1,0 +1,64 @@
+{
+  "name": "preflight",
+  "status": "COMPLETE",
+  "start_utc": "2026-11-13T07:36:57.656187+00:00",
+  "end_utc": "2026-11-13T07:37:51.971114+00:00",
+  "elapsed_seconds": 54.314927101135254,
+  "timing_source": "trace filesystem birth to last write; provider duration_ms retained",
+  "provider_duration_ms": 53697,
+  "exit_code": 0,
+  "exit_source": "complete result success; wrapper exited 1 after collection exception",
+  "home": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/homes/preflight",
+  "fresh_home": true,
+  "initial_entries": [],
+  "trace_path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/private/preflight/trace.jsonl",
+  "trace_sha256": "e1594d56742adea32b485bee6dcac30e4a0f141640bcbba6abc109a5d97d9dd2",
+  "settings_sha256": "0f0687f909ac958da48f375b877f2f369f544448223ba212d375fa30d525f08b",
+  "usage": {
+    "input_tokens": 20,
+    "cache_creation_input_tokens": 44417,
+    "cache_read_input_tokens": 97564,
+    "output_tokens": 5418,
+    "output_tokens_details": {
+      "thinking_tokens": 310
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 44417,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 20,
+      "outputTokens": 5418,
+      "cacheReadInputTokens": 97564,
+      "cacheCreationInputTokens": 44417,
+      "webSearchRequests": 0,
+      "costUSD": 0.2416444,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 310,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 44417,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "api_equivalent_usd": 0.2416444,
+  "actual_bill_usd": "unknown",
+  "collection_failure": "AttributeError: str object has no attribute get; no model rerun",
+  "tool_counts": {
+    "Read": 17,
+    "Write": 4
+  }
+}
