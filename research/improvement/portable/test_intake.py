@@ -1,4 +1,4 @@
-"""全部來件均為自造資料；不連網、不讀秘密、不更動已發包。"""
+"""合成來件及已保管 RS-17 彩排；不連網、不讀秘密、不更動已發包。"""
 
 import copy
 from concurrent.futures import ThreadPoolExecutor
@@ -54,10 +54,10 @@ class IntakeTests(unittest.TestCase):
         shutil.copytree(RELEASE, destination)
         self.store = self.repo / ".tmp/feedback-intake"
 
-    def receive(self, data=None, raw=None, source=TRUSTED["source_commit_sha"], forwarder="本人"):
+    def receive(self, data=None, raw=None, source=TRUSTED["source_commit_sha"], forwarder="本人", **supplement):
         if raw is None:
             raw = intake.encoded(data if data is not None else fake_feedback())
-        result = intake.receive(io.BytesIO(raw), forwarder, source, repo=self.repo)
+        result = intake.receive(io.BytesIO(raw), forwarder, source, repo=self.repo, **supplement)
         directory = self.store / result["receipt_id"]
         self.assertEqual((directory / "original.bin").read_bytes(), raw)
         self.assertEqual(result["original_sha256"], hashlib.sha256(raw).hexdigest())
@@ -99,6 +99,136 @@ class IntakeTests(unittest.TestCase):
         self.assertEqual(result["disposition"], "received")
         self.assertEqual(result["candidate_count"], 0)
         self.assertEqual(self.candidates(result), [])
+
+    def unknown_feedback(self):
+        data = fake_feedback()
+        data.update(platform="unknown", exported_at="unknown")
+        data["package"]["sha256"] = "unknown"
+        return data
+
+    def test_receiver_supplement_accepts_unknowns_without_rewriting_original(self):
+        data = self.unknown_feedback()
+        result = self.receive(data, platform="claude.ai", package_version=TRUSTED["package_version"])
+        self.assertEqual(result["disposition"], "received")
+        self.assertEqual(result["candidate_count"], 1)
+        self.assertEqual(result["claimed"]["platform"], "unknown")
+        self.assertEqual(result["claimed"]["exported_at"], "unknown")
+        self.assertEqual(result["claimed"]["package"]["sha256"], "unknown")
+        self.assertEqual(result["supplemental"]["label"], "轉交者／收件者補述")
+        self.assertEqual(result["supplemental"]["platform"], "claude.ai")
+        self.assertEqual(result["supplemental"]["received_at"], result["received_at"])
+        self.assertEqual(result["supplemental"]["package_sha256"], TRUSTED["package_sha256"])
+        self.assertEqual(data, self.unknown_feedback())
+
+    def test_unknown_empty_collection_received_and_replay_stays_duplicate(self):
+        data = self.unknown_feedback()
+        data["items"] = []
+        supplements = {"platform": "claude.ai", "package_version": TRUSTED["package_version"]}
+        self.assertEqual(self.receive(data, **supplements)["disposition"], "received")
+        replay = self.receive(data, received_at="2026-11-14T12:00:00+08:00", **supplements)
+        self.assertEqual(replay["disposition"], "duplicate")
+        self.assertEqual(replay["candidate_count"], 0)
+        changed = self.receive(data, platform="ChatGPT", package_version=TRUSTED["package_version"])
+        self.assertEqual(changed["disposition"], "conflict")
+
+    def test_supplement_conflicts_are_not_silently_adopted(self):
+        for supplement in ({"platform": "claude.ai"}, {"package_version": "0.1.1"},
+                           {"received_at": "2026-11-12T12:00:00+08:00"}):
+            with self.subTest(supplement=supplement):
+                result = self.receive(**supplement)
+                self.assertEqual(result["disposition"], "conflict")
+                self.assertEqual(result["candidate_count"], 0)
+                self.assertTrue(result["conflicts"])
+                self.assertEqual(result["claimed"]["platform"], "ChatGPT")
+        data = fake_feedback()
+        data["package"]["sha256"] = "a" * 64
+        result = self.receive(data, package_version=TRUSTED["package_version"])
+        self.assertEqual(result["disposition"], "conflict")
+        self.assertIn("supplement_package_sha_conflict", result["conflicts"])
+        data = fake_feedback()
+        del data["items"][0]["observation"]
+        result = self.receive(data, platform="claude.ai")
+        self.assertIn("item_fields_or_format", result["errors"])
+        self.assertIn("supplement_platform_conflict", result["conflicts"])
+
+    def test_supplement_does_not_fill_missing_or_malformed_research(self):
+        for key in fake_feedback():
+            data = self.unknown_feedback()
+            del data[key]
+            self.assertEqual(self.receive(data, platform="claude.ai", package_version=TRUSTED["package_version"])
+                             ["disposition"], "needs_supplement")
+        data = self.unknown_feedback()
+        del data["items"][0]["observation"]
+        self.assertIn("item_fields_or_format", self.receive(
+            data, platform="claude.ai", package_version=TRUSTED["package_version"])["errors"])
+        for key, value in (("platform", "Claude CLI"), ("platform", 42), ("exported_at", "2026-11-14")):
+            data = self.unknown_feedback()
+            data[key] = value
+            self.assertEqual(self.receive(data, platform="claude.ai", package_version=TRUSTED["package_version"])
+                             ["disposition"], "needs_supplement")
+
+    def test_unknowns_need_platform_and_release_version_but_source_rules_unchanged(self):
+        data = self.unknown_feedback()
+        for supplement in ({}, {"platform": "claude.ai"}, {"package_version": TRUSTED["package_version"]}):
+            self.assertEqual(self.receive(data, **supplement)["disposition"], "needs_supplement")
+        data["package"]["version"] = "9.9.9"
+        self.assertIn("package_id_or_version_not_released", self.receive(
+            data, platform="claude.ai", package_version="9.9.9")["errors"])
+        for source in (None, "a" * 40, "short"):
+            result = self.receive(self.unknown_feedback(), source=source, platform="claude.ai",
+                                  package_version=TRUSTED["package_version"])
+            self.assertEqual(result["disposition"], "needs_supplement")
+
+    def test_supplement_secrets_and_personal_data_still_quarantined(self):
+        value = "sk-" + "fake" * 10
+        for field in ("platform", "package_version", "received_at"):
+            result = self.receive(self.unknown_feedback(), **{field: value})
+            self.assertEqual(result["disposition"], "quarantined")
+            self.assertNotIn(value, intake.encoded(result).decode())
+        for value in (value, "person" + "@example.org"):
+            data = self.unknown_feedback()
+            data["items"][0]["observation"] = value
+            result = self.receive(data, platform="claude.ai", package_version=TRUSTED["package_version"])
+            self.assertEqual(result["disposition"], "quarantined")
+            self.assertEqual(self.candidates(result), [])
+            self.assertNotIn(value, intake.encoded(result).decode())
+
+    def test_sensitive_model_platform_with_escaped_whitespace_never_enters_receipt(self):
+        for separator in ("\n", "\t", "\r\n"):
+            data = self.unknown_feedback()
+            value = "Bearer" + separator + "fake" * 10
+            data["platform"] = value
+            result = self.receive(data, platform="claude.ai", package_version=TRUSTED["package_version"])
+            self.assertEqual(result["disposition"], "quarantined")
+            self.assertFalse(result["claimed"] is not None)
+            self.assertEqual(result["candidate_count"], 0)
+            for filename in ("receipt.json", "receipt.txt", "candidates.jsonl"):
+                text = (self.store / result["receipt_id"] / filename).read_text()
+                self.assertFalse(value in text)
+            # 比解析後原值；只比 JSON 文字會被換行／tab 的跳脫形式繞過。
+            _, strings = intake.parse_feedback((self.store / result["receipt_id"] / "receipt.json").read_bytes())
+            self.assertFalse(value in strings)
+
+    def test_malformed_supplements_and_tampered_release_fail_closed(self):
+        for supplement in ({"platform": "CLI"}, {"package_version": "../0.1.0"},
+                           {"received_at": "2026-11-14"}, {"received_at": "unknown"}):
+            self.assertEqual(self.receive(self.unknown_feedback(), **supplement)["disposition"], "needs_supplement")
+        path = self.repo / "research/improvement/portable/releases/0.1.0-candidate/package.zip"
+        path.write_bytes(path.read_bytes() + b"changed")
+        result = self.receive(self.unknown_feedback(), platform="claude.ai", package_version=TRUSTED["package_version"])
+        self.assertIn("local_release_integrity_failed", result["errors"])
+        self.assertIsNone(result["supplemental"]["package_sha256"])
+
+    def test_rs17_original_retains_only_platform_problem(self):
+        original = Path(intake.__file__).parent / "rehearsals/2026-11-14/attempt-2/feedback.json"
+        release = Path(intake.__file__).parent / "releases/0.1.1-candidate"
+        shutil.copytree(release, self.repo / "research/improvement/portable/releases/0.1.1-candidate")
+        source = json.loads((release / "release-receipt.json").read_bytes())["source_commit_sha"]
+        result = self.receive(raw=original.read_bytes(), source=source, platform="claude.ai", package_version="0.1.1")
+        self.assertEqual(result["disposition"], "needs_supplement")
+        self.assertEqual(result["errors"], ["platform_format"])
+        self.assertEqual(result["candidate_count"], 0)
+        self.assertEqual(result["supplemental"]["package_sha256"], result["release_match"]["package_sha256"])
 
     def test_pasted_block_preserves_crlf_and_surrounding_text(self):
         raw = b"\xef\xbb\xbf" + ("假報告\r\n```json\r\n" + intake.encoded(fake_feedback()).decode().replace("\n", "\r\n") + "```\r\n假摘要\r\n").encode()
@@ -326,6 +456,14 @@ class IntakeTests(unittest.TestCase):
         result = subprocess.run(args, input=intake.encoded(fake_feedback()), capture_output=True)
         self.assertEqual(result.returncode, 0, result.stderr.decode())
         self.assertEqual(json.loads(result.stdout)["candidate_count"], 1)
+        data = self.unknown_feedback()
+        data.update(export_id="cli-unknown-export", items=[])
+        result = subprocess.run(args + ["--platform", "claude.ai", "--package-version", TRUSTED["package_version"],
+                                        "--received-at", "2026-11-14T12:00:00+08:00"],
+                                input=intake.encoded(data), capture_output=True)
+        self.assertEqual(result.returncode, 0, result.stderr.decode())
+        self.assertEqual(json.loads(result.stdout)["disposition"], "received")
+        self.assertEqual(json.loads(result.stdout)["candidate_count"], 0)
         value = "sk-" + "fake" * 10
         data = fake_feedback()
         data["items"][0]["observation"] = value

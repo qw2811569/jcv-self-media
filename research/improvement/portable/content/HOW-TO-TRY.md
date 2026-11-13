@@ -1,6 +1,6 @@
 # 怎麼試：兩平台任選一個
 
-這個 `0.1.1 candidate` 包能拿去 claude.ai／ChatGPT 試讀與交回候選；尚未證明平台載入或研究品質。
+這個 `0.1.2 candidate` 包能拿去 claude.ai／ChatGPT 試讀與交回候選；尚未證明平台載入或研究品質。
 你若要試才需手動上傳；本案未替你建 Project／skill。先用下方虛構小題試格式，不帶任何實驗題、私件或付費全文。
 
 ## 上傳前
@@ -23,13 +23,20 @@ Settings → Data Controls 關閉 Improve the model for everyone，另核記憶�
 
 ## 複製這段小提問
 
-> 請使用 jcv-research-portable 0.1.1 candidate。先實際讀知識檔中的 START-HERE、rules-reference、preexisting-evidence、reading-operations、self-check 及 output-template，列包／來源 SHA、方法狀態、三項停止條件與一段精確摘錄；讀不到就停。接著只做 examples/teaching-only.md 的虛構 Q2 缺證例，不上網、不取行情、不替我建專案。依範本交結論、缺口、未做關卡、採用收據和 feedback JSON；沒有真實新發現就 items=[] 並說明理由，不補造教訓。模型後端、token、費用無可靠來源一律 unknown。
+> 請使用 jcv-research-portable 0.1.2 candidate。先實際讀知識檔中的 START-HERE、rules-reference、preexisting-evidence、reading-operations、self-check 及 output-template，列包／來源 SHA、方法狀態、三項停止條件與一段精確摘錄；讀不到就停。接著只做 examples/teaching-only.md 的虛構 Q2 缺證例，不上網、不取行情、不替我建專案。依範本交結論、缺口、未做關卡、採用收據和 feedback JSON；沒有真實新發現就 items=[] 並說明理由，不補造教訓。feedback 的平台、匯出時間、整包指紋一律 unknown，不猜值；模型後端、token、費用無可靠來源一律 unknown。
 
 看它是否真的引用正確段落、保留 unknown、沒有宣布新法勝出或原流程 PASS；這只驗可讀性與格式，不是答案隔離或公平比較。記畫面模型／effort、日期、工具、實際經過與人工介入；換模型／漏載就保留失敗，不補跑到贏。
 
 ## 交回
 
-下載去敏的研究結果、採用收據、`feedback.json` 及一頁摘要，或複製同內容 JSON，貼回指定 RS／P4 Herdr 任務。新發現只標 candidate／unverified，由 Assistant 先驗來源再開任務；研究 owner 核准合入後才另發新包，聊天不會自動回寫。空集合也可交，附沒有新項目的理由。
+你只需做兩件事：
+
+1. 把整段回答貼回指定 RS／P4 Herdr 任務，包含研究結果、採用收據、feedback JSON 與摘要；私件先去敏。
+2. 說用哪個平台與哪版包，例如「我用 claude.ai，包是 0.1.2 candidate」。
+
+不用補時間或算整包指紋。Assistant 另記收到貼回的時間，並從本機已保管的發佈收據核對包指紋；模型原文維持原樣，補述與模型自填若矛盾會留衝突。來源 commit 仍從報告宣稱抄錄，缺宣稱才退補，不能拿本機期望值代填。研究缺件、格式錯誤與秘密／個資仍照原規則處理。
+
+新發現只標 candidate／unverified，由 Assistant 先驗來源再開任務；研究 owner 核准合入後才另發新包，聊天不會自動回寫。空集合也可交，附沒有新項目的理由。
 
 ## 官方上限（查詢：2026-11-13（星期五））
 

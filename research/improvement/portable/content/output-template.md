@@ -5,7 +5,7 @@
 ## 研究結果與可追查附件
 
 - run_id、目的、必答項與截至日：待填。
-- 包 id／version／SHA-256（實際值或 unknown）、來源 commit、所選方法版本、教訓版本：待填。
+- 包 id／version、來源 commit、所選方法版本、教訓版本：待填；整包 SHA-256 一律 unknown，由收件端另記。
 - 逐項結論、coverage、entity map、頁／表／欄列／原文段落定位、反方、缺口及影響：待填。
 - claim ledger：另交 sources.jsonl／sources.md，嚴格遵循 rules-reference.md 的 R-ledger；不能拿本回流格式取代 ledger。若無真實主張就明說沒有有效帳本，不填 validator PASS。
 - 讀值／計算／推論、公式及輸入，資料與新舊時點變更摘要：待填。
@@ -16,14 +16,14 @@
 
 run_id、package／method／lesson versions、started_at、eligible、loaded_at、實際開檔與段落、acted_refs、acted_at、是否看過審查答案、preexisting、不適用理由；時序只能自述時標 self-reported／待核，不能充當機械見證。只讀卡片不算採用，採用不算效果改善。
 
-## feedback.json：沿 portable-design §5.1 原格式
+## feedback.json：沿 portable-design §5.1 的研究欄位，交付資訊由收件端補述
 
 尖括號依下列型別說明換成實際資料；不能把說明文字直接放進受限欄位。items 範例不代表真有新教訓。沒有新發現時填 `items: []`，另在可讀摘要說明理由。聊天產生的項目只准 candidate／unverified，三種 kind 是 lesson_candidate／error_report／new_information；不填 active、核准人或已回寫。
 
-- `platform` 只接受精確的 `claude.ai` 或 `ChatGPT`，不是任選的描述文字。本機 CLI 彩排不屬於這兩個平台，必須如實填實際介面並說明會退補；不能為過收件冒稱平台實測。
+- `platform` 一律填 `unknown`，不要猜平台。本人交回時另告知 `claude.ai` 或 `ChatGPT`，由收件端標成「轉交者／收件者補述」；本機 CLI 彩排不能冒稱平台實測。
 - `data_as_of` 只接受真實精度的 `YYYY`、`YYYY-MM`、`YYYY-MM-DD` 或 `unknown`；虛構題沒有資料截至日就填 `unknown`，理由另寫可讀摘要。
-- `exported_at` 要有可靠來源的 ISO 8601 日期、時間及時區，例如型別形狀是 `YYYY-MM-DDTHH:mm:ss+08:00`。不知道精確時間就保留 `unknown` 並列需操作者補件；工具會退補，不能猜零點或把日期加說明冒充時間。
-- `package.sha256` 沒有包外 ZIP／可信重算結果就填 `unknown`；不可用 knowledge.md 的檔案 hash 代替整包 hash。收件仍需補整包指紋。來源完整 commit 列可讀報告，交回者照該宣稱另送收件參數，不代填期望值。
+- `exported_at` 一律填 `unknown`，不要猜時間。收件端預設以本機時鐘另記收到貼回的時間，不能把接收時間說成模型的匯出時間；本人不用找時鐘或補精確時刻。
+- `package.sha256` 一律填 `unknown`，不要猜整包指紋，也不可用 knowledge.md 的檔案 hash 代替。本人交回時說用哪版包，收件端核本機已保管的 release-receipt.json、manifest 與 ZIP 後另記指紋，不必請本人計算。來源完整 commit 仍列可讀報告，交回者照該宣稱另送收件參數，不代填期望值。
 - `export_id`、`run_id` 使用英數字開頭及英數字、底線、連字號組成的本次識別碼；只用簡單 ID。各方法版本讀卡片 `method_version`，不能拿包版本代替。
 - 採用收據的 `acted_at` 只記動作時間或 unknown；「是否看過審查答案」另列，不能塞進時間欄位。自述時序仍待核，不會變成機械見證。
 

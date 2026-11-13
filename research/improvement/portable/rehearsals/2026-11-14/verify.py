@@ -59,7 +59,9 @@ def main():
         assert invocation['source_commit_sha'] == receipt['source_commit_claim'] == release_receipt['source_commit_sha']
         assert invocation['source_commit_sha'] in report.decode()
         assert receipt['disposition'] == 'needs_supplement' and receipt['candidate_count'] == 0
-        assert receipt['errors'] == intake.validate(data) == ['feedback_fields_or_format']
+        # 歷史收據保留當時錯誤；RS-18 只改目前收件契約，不倒改舊收據。
+        assert receipt['errors'] == ['feedback_fields_or_format']
+        assert intake.validate(data) == (['feedback_fields_or_format'] if attempt == 1 else ['platform_format'])
         assert not receipt['rules_changed'] and receipt['pr_eligible'] is False
         assert receipt['scan_findings'] == []
         quoted = [line[2:] for line in report.decode().splitlines() if line.startswith('> ')]
