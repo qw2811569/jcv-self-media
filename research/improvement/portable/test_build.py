@@ -1,6 +1,5 @@
 """只測本機製包契約；不把合成負件當成平台載入或研究效果證明。"""
 
-import copy
 import importlib.util
 import io
 import json
@@ -156,7 +155,7 @@ class PortableBuildTests(unittest.TestCase):
             commit = self.manifest["source_commit_sha"]
             catalog = json.loads(build.read_source(build.ROOT, commit, build.PREFIX + "catalog.json"))
             paths = [e["path"] for e in catalog["sources"]] + [
-                build.PREFIX + p for p in ("catalog.json", "platform-limits.json", "official-sources.json")]
+                build.PREFIX + p for p in ("build.py", "catalog.json", "platform-limits.json", "official-sources.json")]
             paths += [build.PREFIX + "content/" + p for p in build.CONTENT]
             for path in paths:
                 target = repo / path

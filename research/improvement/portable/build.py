@@ -97,6 +97,8 @@ def materialize(repo, revision):
     if not re.fullmatch(r"[0-9a-f]{40}", commit):
         raise ValueError("需要完整 commit SHA")
     # 整個匯出器及文字來源都必須在同一固定版本；不讀工作樹或任意路徑。
+    if read_source(repo, commit, PREFIX + "build.py") != Path(__file__).read_bytes():
+        raise ValueError("建置程式與來源版本不同，請從該固定版本執行")
     catalog = json.loads(read_source(repo, commit, PREFIX + "catalog.json"))
     sources = {}
     for entry in catalog["sources"]:
