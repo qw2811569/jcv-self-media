@@ -4,7 +4,7 @@ method_version: 0.1.0
 status: candidate
 validation_result: BLOCKED
 source_repo: qw2811569/jcv-self-media
-source_commit_sha: f4de3f454f9a4ee6deedbbf98c146ef5fa5ac461
+source_commit_sha: 5c7b7831aa0231d4e247e3d3f832a6f3d0d237ed
 ---
 
 # 離線比較：BLOCKED／未證，禁止由本包啟動
@@ -17,7 +17,7 @@ source_commit_sha: f4de3f454f9a4ee6deedbbf98c146ef5fa5ac461
 | --- | --- |
 | RS-6（實驗根 README） | 必要原件不足，沒有比較結果。 |
 | RS-8 | 四件材料核驗不代表隔離通過，仍 BLOCKED。 |
-| RS-10 | 命令沙箱正負件通過不能抵消 session 圖片工具讀包外失敗。 |
+| RS-10 | 圖片負件 PASS；但是跨對話歷史工具仍載入、collaboration 宣告未驗，完整工具邊界未證，因此 BLOCKED。 |
 | RS-12 | 正式 packet 缺逐檔可讀路徑，輸入交接失格，作答不能算方法證據。 |
 | RS-13 | 全文驗收未完成，未開正式比較。 |
 | RS-14 | 切段目錄 dry-run 及一次 H0 完成但未評分；作者沙箱啟動失敗，因此比較停止。 |

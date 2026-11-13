@@ -1,6 +1,6 @@
 # 0.1.0 candidate 版本說明
 
-這是首次可重現文字包，來源 commit `f4de3f454f9a4ee6deedbbf98c146ef5fa5ac461`。發佈範圍僅 candidate 格式試用，來源未進 main；接受本包不代表新方法生效。
+這是首次可重現文字包，來源 commit `5c7b7831aa0231d4e247e3d3f832a6f3d0d237ed`。發佈範圍僅 candidate 格式試用，來源未進 main；接受本包不代表新方法生效。
 
 - preexisting-evidence：現行規則精確摘錄與導航，不改 PLAYBOOK／skill／rubric。
 - offline-comparison：BLOCKED／未證，無勝出方法、無跨題轉移。

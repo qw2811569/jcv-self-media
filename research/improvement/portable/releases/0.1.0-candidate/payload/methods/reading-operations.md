@@ -4,7 +4,7 @@ method_version: 0.1.0
 status: candidate
 validation_result: execution-observations-only
 source_repo: qw2811569/jcv-self-media
-source_commit_sha: f4de3f454f9a4ee6deedbbf98c146ef5fa5ac461
+source_commit_sha: 5c7b7831aa0231d4e247e3d3f832a6f3d0d237ed
 ---
 
 # 讀檔操作注意事項

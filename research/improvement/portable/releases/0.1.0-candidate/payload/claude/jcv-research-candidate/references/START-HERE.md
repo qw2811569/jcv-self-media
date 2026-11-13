@@ -3,7 +3,7 @@
 這個包可拿去 claude.ai／ChatGPT 試讀、整理公開證據並交回研究候選；版本 `0.1.0`、`release_channel: candidate`，尚未驗平台載入或研究效果。
 你若要試用才需依 HOW-TO-TRY.md 手動上傳；本案未替你建立任何平台入口。
 
-- 包名：`jcv-research-portable`；來源 repo：`qw2811569/jcv-self-media`；完整來源 commit：`f4de3f454f9a4ee6deedbbf98c146ef5fa5ac461`。
+- 包名：`jcv-research-portable`；來源 repo：`qw2811569/jcv-self-media`；完整來源 commit：`5c7b7831aa0231d4e247e3d3f832a6f3d0d237ed`。
 - 核准界線：RS-15 只授權製作測試包。`preexisting` 是原本就有的規則摘錄，不是新教訓；離線比較仍 BLOCKED／未證。原始私密 H0 附件、研究原件、答案及歷史修正均未附。
 - 本版範圍：公開或明確核准去敏材料的取證、合理未知、研究候選與人工回流。產業地圖只能交研究／工程提案候選，不能更新正式 judgment、權重、管線或部署。
 

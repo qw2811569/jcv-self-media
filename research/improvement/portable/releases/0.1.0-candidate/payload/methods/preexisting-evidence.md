@@ -4,7 +4,7 @@ method_version: 0.1.0
 status: preexisting
 validation_result: 原有規則摘錄，未證本包改善
 source_repo: qw2811569/jcv-self-media
-source_commit_sha: f4de3f454f9a4ee6deedbbf98c146ef5fa5ac461
+source_commit_sha: 5c7b7831aa0231d4e247e3d3f832a6f3d0d237ed
 ---
 
 # 既有取證規則卡

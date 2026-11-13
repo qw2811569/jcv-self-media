@@ -1,9 +1,9 @@
 {
   "approval_ref": "RS-15 brief：只授權 candidate 製包與格式試用；非新方法核准或正式採用",
-  "claude_skill_zip_bytes": 58813,
-  "claude_skill_zip_sha256": "cae13ad01ba14d05d2a65b2dd9607966682d9af2a6bcf4f3a80843c8ee277398",
+  "claude_skill_zip_bytes": 59305,
+  "claude_skill_zip_sha256": "868c4061ee5eeb63cea7b70c70e002e0de0187c5a1ebc0ab1208074cc2c6bf98",
   "limits_checked_at": "2026-11-13",
-  "manifest_sha256": "90aa331bf925dd0b9a79fc52522a038b8d670c14434c05504ce92c8e093d20a9",
+  "manifest_sha256": "7a85706f23d7f7147bb9a62924b25e1a923fa2b3cc45a3b1342d0d877668037e",
   "not_proven": [
     "平台上傳與原生載入",
     "skill ZIP 數值上限與帳號可用性",
@@ -12,25 +12,52 @@
     "可信撤回索引"
   ],
   "package_id": "jcv-research-portable",
-  "package_sha256": "7a0e37fa2705b1e84caf8bc0a3825f7c973ceb5b7ae026dec4ab2f6bca1ea6c6",
+  "package_sha256": "826097b6c0b97426fb0591ddd961ff358684e1ba70e31135bdd61424bda9142e",
   "package_version": "0.1.0",
   "platform_adapter_sha256": {
-    "chatgpt": "cae6ae9ad717750e21114a2a9bbe2047213291989473f7e6931806c95be8a3c0",
-    "claude": "7458f0b1d82d0e4c65b05f6d91e94e70f58ed7c1e43604f8a9db022ed00ad957"
+    "chatgpt": {
+      "payload/chatgpt/instructions.txt": "05ae567d3e95427d0e60b59464ae31f056b7a545160c5f740e2f2be7ec7b4c82",
+      "payload/chatgpt/knowledge-files.json": "ebdcc18793cf0b0445fb23f160166964aff6100eaee01bf76d17aa1f95966208",
+      "payload/chatgpt/knowledge.md": "1b8006b849e940d2e413829ad29c09d9d411b6e0c6a0440b8cfca948a79e0dd9"
+    },
+    "claude": {
+      "payload/claude/instructions.txt": "05ae567d3e95427d0e60b59464ae31f056b7a545160c5f740e2f2be7ec7b4c82",
+      "payload/claude/jcv-research-candidate/references/HOW-TO-TRY.md": "ee770a556a6ef6b271f28d5ab9260ab9e1d5263bd48210f49d78206c53cefd50",
+      "payload/claude/jcv-research-candidate/references/START-HERE.md": "695189e530b08042de5075c6a2244ab052fea1aa6a33c9707a3797b998050ea3",
+      "payload/claude/jcv-research-candidate/references/examples/teaching-only.md": "a746efef68a9b4c551b068dc07766aa5a4ee8c88855696ca29f4d5b1ec2a2173",
+      "payload/claude/jcv-research-candidate/references/lessons-readable.md": "feb826235a6c1584e49bb44c98b389421b99c26da2d2de09c087a7fb294abf35",
+      "payload/claude/jcv-research-candidate/references/lessons.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "payload/claude/jcv-research-candidate/references/methods/offline-comparison.md": "9b6ca53de4152143b8b0d33156974ed76a977cb1d15275efbb1a1042f7b99cc0",
+      "payload/claude/jcv-research-candidate/references/methods/preexisting-evidence.md": "91d610c922c8da4d46dbfdfca5ef7902a55388174f6e56bb1ab815b3a27597ca",
+      "payload/claude/jcv-research-candidate/references/methods/reading-operations.md": "b96d624aea756cd4cd36f52f82e7e4b2fc60f0e3e264da62a5bf55b703f6a785",
+      "payload/claude/jcv-research-candidate/references/official-sources.json": "e5f6d5e1ec9c906538dff3fcd2feb44857ad5bf743c87cd441b0749725700f20",
+      "payload/claude/jcv-research-candidate/references/output-template.md": "2c6befec69e47fd913bedda9bbec0f6a5f142d8505d6f063fd1b20e856065810",
+      "payload/claude/jcv-research-candidate/references/platform-sources.md": "3fe9000f6332b934c3fb9f94206e52af7ece675a238a289f3d1347dafa970117",
+      "payload/claude/jcv-research-candidate/references/release-notes.md": "81880ae8d552ecd2963a423f3c9ec3b451b38ee0de3eb27c9425c7eedc5e6e1d",
+      "payload/claude/jcv-research-candidate/references/rules-reference.md": "46d04d5d2e1528bc2e30d0d1d11bfab8b316632aa02f7d5713fa34cb9d9ac8e0",
+      "payload/claude/jcv-research-candidate/references/self-check.md": "9b192e104ce0d55a1939feea14a7f1b8028bd210c55b551819b00b1efb7fa7be",
+      "payload/claude/jcv-research-candidate/skill.md": "65d714b931ca03adfb0ba6bee7bee4c1f0577cf66cfeb1fce569ed38778f2798",
+      "payload/claude/knowledge-files.json": "ebde259e6257d9d887ed902cd3ed938a21f234e0cb6c70522fb4e1174c006c4d",
+      "payload/claude/knowledge.md": "1b8006b849e940d2e413829ad29c09d9d411b6e0c6a0440b8cfca948a79e0dd9"
+    }
   },
   "platform_project_limits": {
     "chatgpt": {
       "file_limit_bytes": 512000000,
       "files": 1,
-      "largest_bytes": 54995,
-      "min_file_limit": 5,
+      "largest_bytes": 55407,
+      "official_file_limit": 5,
+      "official_file_limit_note": "以 Free 5檔為所有方案最低上限",
+      "package_file_budget": 1,
       "status": "PASS_STATIC_PROJECT_LIMITS"
     },
     "claude": {
       "file_limit_bytes": 30000000,
       "files": 1,
-      "largest_bytes": 54995,
-      "min_file_limit": 1,
+      "largest_bytes": 55407,
+      "official_file_limit": null,
+      "official_file_limit_note": "官方無固定檔數上限，總內容受 context 容量約束",
+      "package_file_budget": 1,
       "status": "PASS_STATIC_PROJECT_LIMITS"
     }
   },
@@ -50,5 +77,5 @@
     "name_max": 64
   },
   "skill_upload_numeric_limit": "unknown：官方 chat skill 文件未列數值，未套用 Project 的 30MB",
-  "source_commit_sha": "f4de3f454f9a4ee6deedbbf98c146ef5fa5ac461"
+  "source_commit_sha": "5c7b7831aa0231d4e247e3d3f832a6f3d0d237ed"
 }
