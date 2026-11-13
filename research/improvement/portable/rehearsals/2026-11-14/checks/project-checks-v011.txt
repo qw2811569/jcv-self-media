@@ -1,0 +1,729 @@
+
+> jcv-self-media@0.0.0 verify:research
+> npm run check:research-reviews && npm run check:research-artifact-consistency && npm run check:research-module-names && npm run check:research-publication-contract && npm run check:research-publication-seam && npm run test:research-python && npm run test:wafer-legacy && npm run check:research-input-freshness && npm run check:research-recompute-parity && npm run check:research-raw-inputs && npm run check:forecast-registry && npm run test:research-portable
+
+
+> jcv-self-media@0.0.0 check:research-reviews
+> node research/scripts/check-research-reviews.mjs
+
+check-research-reviews: 3 份 reviews.md 全部乾淨
+
+> jcv-self-media@0.0.0 check:research-artifact-consistency
+> node research/scripts/check-research-artifact-consistency.mjs
+
+[check-research-artifact-consistency] KNOWN GAP: stock-reports/2026-07-19-wafer-silicon-sector/corpus/pipeline/verify_report.json: 這道 contract 上線前的產出物，沒有 manifest 可比
+[check-research-artifact-consistency] KNOWN GAP: stock-reports/2026-07-19-wafer-silicon-sector/corpus/pipeline/verify_report.json: 同目錄找不到宣告 verify_report_sha256 的 bridge 產出物
+check-research-artifact-consistency: 4 份 report、41 項比對通過（bridge↔report 交叉引用 + report 宣告的輸入逐檔 sha256）（另有 2 項無法驗證，見上方 KNOWN GAP）
+
+> jcv-self-media@0.0.0 check:research-module-names
+> python3 research/scripts/research/check_module_names.py
+
+check_module_names: 60 支 research .py 的 module 層名稱都綁定得到
+
+> jcv-self-media@0.0.0 check:research-publication-contract
+> python3 research/scripts/research/check_publication_contract.py
+
+check_publication_contract: 60 支 research .py 的門檻都由呼叫端自己定
+
+> jcv-self-media@0.0.0 check:research-publication-seam
+> python3 research/scripts/research/check_publication_seam.py
+
+ALL PASS (1 組：收據對得上當前 producer，producer 自己不寫檔)
+
+> jcv-self-media@0.0.0 test:research-python
+> python3 research/scripts/research/test_validate_ledger.py && python3 research/scripts/research/test_report_guard.py && python3 research/scripts/research/test_check_module_names.py && python3 research/scripts/research/test_module_names_differential.py && python3 research/scripts/research/test_check_publication_contract.py && python3 research/scripts/research/test_output_sink.py && python3 research/scripts/research/test_validator_result.py && python3 research/scripts/research/test_publication_seam_checker.py && python3 research/scripts/research/test_input_freshness.py && python3 research/scripts/research/test_recompute_parity.py && python3 research/scripts/research/test_deterministic_xlsx.py && python3 research/scripts/research/test_check_raw_input_manifests.py && python3 .claude/skills/decision-calibration/scripts/test_validate_forecasts.py && python3 .claude/skills/decision-calibration/scripts/test_check_registry_commits.py
+
+PASS dates: 兩型皆驗且 PASS 
+PASS dates: 錯 weekday 抓到 
+PASS dates: 裸日期抓到 
+PASS dates: 空輸入=usage error 
+PASS ledger: 合規三筆 PASS 
+PASS ledger: confirmed 單源 FAIL 
+PASS ledger: confirmed 無一手源 FAIL 
+PASS ledger: type 缺 FAIL 
+PASS ledger: event 缺欄 FAIL 
+PASS ledger: sources.md 缺 FAIL 
+PASS ledger: 人機統計不一致 FAIL 
+PASS ledger: 無 anchored ledger_count FAIL 
+PASS ledger: origin 空白變體 FAIL 
+PASS ledger: claim_id 重複 FAIL 
+PASS ledger: corrected 缺修正欄 FAIL 
+PASS ledger: 空白 primary origin 不算一手 FAIL 
+PASS ledger: ledger_count 跨行 FAIL 
+PASS ledger: 零筆 FAIL 
+PASS ledger: verdict_ref 前綴碰撞 FAIL 
+PASS ledger: corroborator 空白 origin FAIL 
+PASS ledger: corroborator 非字串 origin FAIL 
+PASS ledger: corroborating_origins 非 list FAIL（一條訊息，不是逐字元） 
+PASS ledger: corroborating_origins 空 list PASS（不得誤擋） 
+PASS ledger: corroborating_origins = 空 dict（falsy 錯型別）FAIL 
+PASS ledger: corroborating_origins = 空字串（falsy 錯型別）FAIL 
+PASS ledger: corroborating_origins = 零（falsy 錯型別）FAIL 
+PASS ledger: corroborating_origins = False（falsy 錯型別）FAIL 
+PASS ledger: corroborating_origins 缺欄位 PASS（選填，不得誤擋） 
+PASS dates: 混合裸日期 FAIL 
+PASS dates: slug/URL 內日期放行 
+PASS dates: URL 外中文裸日期 FAIL 
+PASS dates: 零完整日期 FAIL 
+PASS datalock: 合規 PASS 
+PASS datalock: rerun_evidence 空 FAIL 
+PASS datalock: override key 孤兒 FAIL 
+PASS datalock: null root FAIL 
+PASS datalock: entry value = 空字串 FAIL 
+PASS datalock: entry value = 全空白 FAIL 
+PASS datalock: entry value = False FAIL 
+PASS datalock: entry value = True FAIL 
+PASS datalock: entry value = 空 list FAIL 
+PASS datalock: entry value = 空 dict FAIL 
+PASS datalock: 最後一筆 override 的 new_value 對不上 entry 現值 FAIL 
+PASS datalock: 相鄰 override 斷鏈（old_value 接不上前一筆 new_value）FAIL 
+PASS datalock: override old_value = 空 dict FAIL 
+PASS datalock: override old_value = 空字串 FAIL 
+PASS datalock: override new_value = 空 list FAIL 
+PASS datalock: new_value=True 不得因 True==1 被當成接上 entry value=1 
+PASS datalock: entry value = NaN FAIL 
+PASS datalock: entry value = Infinity FAIL 
+PASS datalock: 兩 key 交錯的合法鏈 PASS（不得誤擋） 
+PASS datalock: 完整 override 鏈 1→2→3 且尾端＝現值 PASS（不得誤擋） 
+PASS datalock: entry value = int PASS（不得誤擋） 
+PASS datalock: entry value = float PASS（不得誤擋） 
+PASS datalock: entry value = 字串 PASS（不得誤擋） 
+PASS datalock: entry value = 零 PASS（不得誤擋） 
+PASS datalock: artifacts scalar+空白 evidence FAIL 
+PASS datalock: lock_version=true FAIL 
+PASS datalock: asOf number FAIL 
+PASS datalock: entry 欄非字串 FAIL 
+PASS datalock: artifacts 元素/evidence 非字串 FAIL 
+
+ALL PASS (61/61 executed)
+PASS 必要層齊全 → 放行
+PASS status keys 全刪 → 拒發（all([]) 是 True 的 vacuous pass）
+PASS 刪掉整層 → 拒發
+PASS 全 PASS → 放行
+PASS 巢狀 dict 裡 FAIL → 拒發
+PASS FAIL 藏在 list 裡 → 拒發
+PASS FAIL 藏在巢狀 list-of-list → 拒發
+PASS FAIL 藏在 tuple 裡 → 拒發
+PASS FAIL 藏在巢狀 tuple-of-tuple → 拒發
+PASS iter_statuses 走得到 list 內的 status
+PASS hash 全對 → 放行
+PASS 沒有 provenance 區塊 → 拒發
+PASS provenance 不是 dict → 拒發
+PASS 其中一個 hash 對不上 → 拒發
+PASS report 少了某個 hash 欄位 → 拒發
+PASS 正常數字 → 放行
+PASS 0 → 放行（falsy 但合法）
+PASS 負數 → 放行
+PASS 數值字串 → 放行
+PASS NaN → 拒發
+PASS Infinity → 拒發
+PASS -Infinity → 拒發
+PASS bool → 拒發（float(True) 是 1.0，會安靜變成數值）
+PASS None → 拒發
+PASS 非數值字串 → 拒發
+PASS list → 拒發
+PASS 乾淨 output → 放行
+PASS dict 裡的 NaN → 拒發
+PASS list 裡的 Infinity → 拒發
+PASS tuple 裡的 NaN → 拒發（json.load 不會產生，但程式組得出來）
+PASS set 裡的 NaN → 拒發
+PASS frozenset 裡的 NaN → 拒發（Qwen R9：列舉型別的白名單一定會漏）
+PASS 字串不逐字元遞迴
+PASS bytes 不逐 byte 遞迴
+PASS 重算一致 → 放行
+PASS 容差內的 rounding 差 → 放行
+PASS report 值被改成 9999 → 拒發
+PASS report 值 9999 + 呼叫端仍用自己的容差 → 拒發（容差不從 report 讀）
+PASS report 值 NaN → 拒發（abs(nan - x) > tol 是 False）
+PASS 重算值 NaN → 拒發
+PASS 容差是 NaN → 拒發
+PASS 容差是 Infinity → 拒發（否則等於沒有檢查）
+PASS 容差是負數 → 拒發
+PASS 容差是 bool → 拒發
+PASS 容差是字串 → 拒發
+PASS 容差 1e9 對上 per-share 373 → 拒發（恆真＝沒檢查）
+PASS 容差等於被比較的量 → 拒發
+PASS 容差 373 雖小於被比較的量，仍超過絕對上限 → 拒發
+PASS 容差 0.5 超過實際用量上限 0.01 → 拒發
+PASS 實際在用的 0.01 → 放行
+PASS B 在用的 5e-4 → 放行
+PASS TV 在用的 1e-6 → 放行
+PASS per-share 差 1.00、容差 1.0 → 拒發
+PASS 參數差 0.0009、容差 1e-3 → 拒發（實際用量 1e-9，寬了一百萬倍）
+PASS near-zero：錨取兩側較小，錯的一側不能自己灌大 scale
+PASS 被比較的量是 0 時不套相對判
+PASS 參數逐一相同 → 放行
+PASS Codex 的攻擊：只改 code 側某個參數 → 拒發
+PASS code 少一個參數 → 拒發（少比＝沒比）
+PASS code 多一個參數 → 拒發
+PASS 同名但長度不同 → 拒發
+PASS 空序列 → 拒發（零比較不是通過）
+PASS workbook 側 NaN → 拒發
+PASS code 側 Infinity → 拒發
+PASS 容差 Infinity → 拒發（否則等於沒檢查）
+PASS 參數容差 1e9 → 拒發（恆真）
+PASS 容差負數 → 拒發
+PASS 容差內的浮點誤差 → 放行
+PASS 兩邊 inventory 都空 → 拒發（vacuous）
+PASS workbook 側空 → 拒發
+PASS 兩邊同時漏同一個 key + required_keys → 拒發
+PASS required_keys 全部在 → 放行
+PASS required_keys 傳空 tuple → 拒發
+PASS 兩邊都多一個未宣告的 key → 拒發（subset 不夠，要 exact）
+PASS 容差 300 對上 per-share 373 → 拒發（絕對上限）
+PASS recomputed=0 時容差 1.0 → 拒發（零值不再豁免）
+PASS recomputed=0 時小容差 → 放行
+PASS 相對錨取兩側較小——任一側接近 0 都讓門檻收緊
+
+ALL PASS (78 executed)
+PASS 重構刪掉賦值但三處還在讀（2026-07-30 實際事故）
+PASS 賦值補回來就乾淨
+PASS 行號有跟著回報
+PASS function 內引用後面才定義的 global
+PASS lambda 內同上
+PASS class body 引用後面才定義的名字要報（實測 NameError）
+PASS class body 引用前面定義的名字不報
+PASS class body 內自己綁的名字不報
+PASS class body 內的 method body 仍不掃
+PASS class 內先用後綁要報
+PASS class 內先綁後用不報
+PASS method decorator 在後面才賦值要報
+PASS method decorator 在前面賦值不報
+PASS method default 引用後面的 class attribute 要報
+PASS method default 引用前面的不報
+PASS class base 未定義要報
+PASS for target
+PASS for tuple target
+PASS with as
+PASS except as
+PASS try/except import fallback
+PASS from import as
+PASS import 子模組
+PASS walrus
+PASS augmented assign
+PASS annotated assign
+PASS starred unpack
+PASS builtins
+PASS dunder
+PASS class 名可用
+PASS def 名可用
+PASS list comp 變數不外洩也不報
+PASS dict comp
+PASS set comp
+PASS generator
+PASS 巢狀 comp
+PASS comp 內引用未定義仍要報
+PASS comp 的 iterable 未定義仍要報
+PASS @未綁定的 decorator 要報（def 當下就求值）
+PASS @未綁定的 decorator on class 要報
+PASS @decorator 帶呼叫也要報
+PASS @有 import 的 decorator 不報
+PASS @本檔定義的 decorator 不報
+PASS 掃 decorator：後綁的 decorator 要報，body 仍不進
+PASS 先綁 decorator 再 def：不報，body 仍不進
+PASS metaclass keyword 未定義要報
+PASS metaclass 已定義不報
+PASS class body 的 comprehension 看不到 class local
+PASS comprehension 最外層 iterable 看得到 module 名字
+PASS nested class 看不到 outer class 的 local
+PASS nested class 自己的 local 可用
+PASS module 層 def 的 default 後綁要報
+PASS module 層 def 的 default 前綁不報
+PASS annotation-only 不算 binding
+PASS annotation 帶 value 算 binding
+PASS class 內 AugAssign 是 read-before-write
+PASS module 層 AugAssign 先綁不報
+PASS module 層 AnnAssign 無 value 不算 binding
+PASS module 層 AnnAssign 有 value 算 binding
+PASS module 層 AugAssign 先用要報
+PASS class base 後綁要報
+PASS class base 先綁不報
+PASS class metaclass 後綁要報
+PASS class decorator 後綁要報
+PASS if body 仍是 module 層
+PASS while body 仍是 module 層
+PASS module 層簡單 statement 後綁要報
+PASS module 層簡單 statement 前綁不報
+PASS 同一行先綁再讀不得誤報
+PASS 同一行先讀後綁要報（Codex R16 反例）
+PASS walrus 先綁後讀不得誤報
+PASS 有前置綁定的自我參照不報
+PASS walrus 先讀後綁：同句內不判（已知漏報）
+PASS 自我參照賦值：同句內不判（已知漏報）
+PASS 同句內先綁後 subscript 讀不得誤報（Codex R17）
+PASS for 的 iterable 先求值，`for x in x` 要報（Codex R17）
+PASS 讀在前、if body 才綁要報
+PASS 同一行綁 dict 再寫自己不報
+PASS 後定義的 function 被 module 層呼叫要報
+PASS 先定義的 function 被呼叫不報
+PASS 跨行 statement 的前向引用要報
+PASS 跨行 statement 的後向引用不報
+PASS for body 綁的名字之後才讀（已知限制·不報）
+PASS with body 綁的名字之後才讀（已知限制·不報）
+check_module_names: 60 支 research .py 的 module 層名稱都綁定得到
+PASS main 把全部 60 支都送進 analyzer
+PASS main 對全部 60 支的 finding 都有回報並 non-zero
+PASS 未驗過的 Python 版本會 fail closed（3.8／3.15 拒跑，3.9-3.14 放行）
+
+ALL PASS (87 executed)
+PASS read-before-bind · call-arg × assign · runtime=NameError
+PASS bind-before-read · call-arg × assign · runtime=clean
+PASS read-before-bind · call-arg × tuple-unpack · runtime=NameError
+PASS bind-before-read · call-arg × tuple-unpack · runtime=clean
+PASS read-before-bind · call-arg × annassign · runtime=NameError
+PASS bind-before-read · call-arg × annassign · runtime=clean
+PASS read-before-bind · call-arg × import · runtime=NameError
+PASS bind-before-read · call-arg × import · runtime=clean
+PASS read-before-bind · call-arg × from-import · runtime=NameError
+PASS bind-before-read · call-arg × from-import · runtime=clean
+PASS read-before-bind · call-arg × def · runtime=NameError
+PASS bind-before-read · call-arg × def · runtime=clean
+PASS read-before-bind · call-arg × class · runtime=NameError
+PASS bind-before-read · call-arg × class · runtime=clean
+PASS read-before-bind · call-arg × for-target · runtime=NameError
+PASS bind-before-read · call-arg × for-target · runtime=clean
+PASS read-before-bind · call-arg × if-body · runtime=NameError
+PASS bind-before-read · call-arg × if-body · runtime=clean
+PASS read-before-bind · call-arg × while-body · runtime=NameError
+PASS bind-before-read · call-arg × while-body · runtime=clean
+PASS read-before-bind · call-arg × try-body · runtime=NameError
+PASS bind-before-read · call-arg × try-body · runtime=clean
+PASS read-before-bind · call-arg × with-as · runtime=NameError
+PASS bind-before-read · call-arg × with-as · runtime=clean
+PASS read-before-bind · assign-rhs × assign · runtime=NameError
+PASS bind-before-read · assign-rhs × assign · runtime=clean
+PASS read-before-bind · assign-rhs × tuple-unpack · runtime=NameError
+PASS bind-before-read · assign-rhs × tuple-unpack · runtime=clean
+PASS read-before-bind · assign-rhs × annassign · runtime=NameError
+PASS bind-before-read · assign-rhs × annassign · runtime=clean
+PASS read-before-bind · assign-rhs × import · runtime=NameError
+PASS bind-before-read · assign-rhs × import · runtime=clean
+PASS read-before-bind · assign-rhs × from-import · runtime=NameError
+PASS bind-before-read · assign-rhs × from-import · runtime=clean
+PASS read-before-bind · assign-rhs × def · runtime=NameError
+PASS bind-before-read · assign-rhs × def · runtime=clean
+PASS read-before-bind · assign-rhs × class · runtime=NameError
+PASS bind-before-read · assign-rhs × class · runtime=clean
+PASS read-before-bind · assign-rhs × for-target · runtime=NameError
+PASS bind-before-read · assign-rhs × for-target · runtime=clean
+PASS read-before-bind · assign-rhs × if-body · runtime=NameError
+PASS bind-before-read · assign-rhs × if-body · runtime=clean
+PASS read-before-bind · assign-rhs × while-body · runtime=NameError
+PASS bind-before-read · assign-rhs × while-body · runtime=clean
+PASS read-before-bind · assign-rhs × try-body · runtime=NameError
+PASS bind-before-read · assign-rhs × try-body · runtime=clean
+PASS read-before-bind · assign-rhs × with-as · runtime=NameError
+PASS bind-before-read · assign-rhs × with-as · runtime=clean
+PASS read-before-bind · list-element × assign · runtime=NameError
+PASS bind-before-read · list-element × assign · runtime=clean
+PASS read-before-bind · list-element × tuple-unpack · runtime=NameError
+PASS bind-before-read · list-element × tuple-unpack · runtime=clean
+PASS read-before-bind · list-element × annassign · runtime=NameError
+PASS bind-before-read · list-element × annassign · runtime=clean
+PASS read-before-bind · list-element × import · runtime=NameError
+PASS bind-before-read · list-element × import · runtime=clean
+PASS read-before-bind · list-element × from-import · runtime=NameError
+PASS bind-before-read · list-element × from-import · runtime=clean
+PASS read-before-bind · list-element × def · runtime=NameError
+PASS bind-before-read · list-element × def · runtime=clean
+PASS read-before-bind · list-element × class · runtime=NameError
+PASS bind-before-read · list-element × class · runtime=clean
+PASS read-before-bind · list-element × for-target · runtime=NameError
+PASS bind-before-read · list-element × for-target · runtime=clean
+PASS read-before-bind · list-element × if-body · runtime=NameError
+PASS bind-before-read · list-element × if-body · runtime=clean
+PASS read-before-bind · list-element × while-body · runtime=NameError
+PASS bind-before-read · list-element × while-body · runtime=clean
+PASS read-before-bind · list-element × try-body · runtime=NameError
+PASS bind-before-read · list-element × try-body · runtime=clean
+PASS read-before-bind · list-element × with-as · runtime=NameError
+PASS bind-before-read · list-element × with-as · runtime=clean
+PASS read-before-bind · tuple-element × assign · runtime=NameError
+PASS bind-before-read · tuple-element × assign · runtime=clean
+PASS read-before-bind · tuple-element × tuple-unpack · runtime=NameError
+PASS bind-before-read · tuple-element × tuple-unpack · runtime=clean
+PASS read-before-bind · tuple-element × annassign · runtime=NameError
+PASS bind-before-read · tuple-element × annassign · runtime=clean
+PASS read-before-bind · tuple-element × import · runtime=NameError
+PASS bind-before-read · tuple-element × import · runtime=clean
+PASS read-before-bind · tuple-element × from-import · runtime=NameError
+PASS bind-before-read · tuple-element × from-import · runtime=clean
+PASS read-before-bind · tuple-element × def · runtime=NameError
+PASS bind-before-read · tuple-element × def · runtime=clean
+PASS read-before-bind · tuple-element × class · runtime=NameError
+PASS bind-before-read · tuple-element × class · runtime=clean
+PASS read-before-bind · tuple-element × for-target · runtime=NameError
+PASS bind-before-read · tuple-element × for-target · runtime=clean
+PASS read-before-bind · tuple-element × if-body · runtime=NameError
+PASS bind-before-read · tuple-element × if-body · runtime=clean
+PASS read-before-bind · tuple-element × while-body · runtime=NameError
+PASS bind-before-read · tuple-element × while-body · runtime=clean
+PASS read-before-bind · tuple-element × try-body · runtime=NameError
+PASS bind-before-read · tuple-element × try-body · runtime=clean
+PASS read-before-bind · tuple-element × with-as · runtime=NameError
+PASS bind-before-read · tuple-element × with-as · runtime=clean
+PASS read-before-bind · assert × assign · runtime=NameError
+PASS bind-before-read · assert × assign · runtime=clean
+PASS read-before-bind · assert × tuple-unpack · runtime=NameError
+PASS bind-before-read · assert × tuple-unpack · runtime=clean
+PASS read-before-bind · assert × annassign · runtime=NameError
+PASS bind-before-read · assert × annassign · runtime=clean
+PASS read-before-bind · assert × import · runtime=NameError
+PASS bind-before-read · assert × import · runtime=clean
+PASS read-before-bind · assert × from-import · runtime=NameError
+PASS bind-before-read · assert × from-import · runtime=clean
+PASS read-before-bind · assert × def · runtime=NameError
+PASS bind-before-read · assert × def · runtime=clean
+PASS read-before-bind · assert × class · runtime=NameError
+PASS bind-before-read · assert × class · runtime=clean
+PASS read-before-bind · assert × for-target · runtime=NameError
+PASS bind-before-read · assert × for-target · runtime=clean
+PASS read-before-bind · assert × if-body · runtime=NameError
+PASS bind-before-read · assert × if-body · runtime=clean
+PASS read-before-bind · assert × while-body · runtime=NameError
+PASS bind-before-read · assert × while-body · runtime=clean
+PASS read-before-bind · assert × try-body · runtime=NameError
+PASS bind-before-read · assert × try-body · runtime=clean
+PASS read-before-bind · assert × with-as · runtime=NameError
+PASS bind-before-read · assert × with-as · runtime=clean
+PASS header:for-iterable-self · runtime=NameError
+PASS header:while-test-self · runtime=NameError
+PASS header:if-test-self · runtime=NameError
+PASS header:with-context-self · runtime=NameError
+PASS header:for-body-bind-then-read · runtime=clean
+PASS path:boolop-short-circuit · runtime=NameError
+PASS path:boolop-first-operand · runtime=clean
+PASS path:boolop-or-skipped · runtime=NameError
+PASS path:lambda-body-deferred · runtime=NameError
+PASS path:lambda-default-eager · runtime=clean
+PASS path:plain-walrus · runtime=clean
+PASS path:ifexp-static-true · runtime=NameError
+PASS path:ifexp-static-false · runtime=clean
+PASS path:boolop-and-static-true · runtime=clean
+PASS path:boolop-or-static-false · runtime=clean
+PASS structural:multi-with-chain · runtime=clean
+PASS structural:class-tuple-unpack · runtime=clean
+PASS structural:class-starred-unpack · runtime=clean
+PASS lazy-annotation:annassign · runtime=clean
+PASS lazy-annotation:def-signature · runtime=clean
+PASS lazy-annotation:absent-still-eager · runtime=NameError
+KNOWN-FN intra:self-reference
+KNOWN-FN intra:walrus-read-then-bind
+PASS intra:walrus-bind-then-subscript-read · runtime=clean
+KNOWN-FN intra:ifexp-dynamic-test
+KNOWN-FN intra:empty-comprehension-walrus
+KNOWN-FN intra:deferred-genexpr-walrus
+
+ALL PASS (147 executed · 容許的已知漏報 5 條，全在 KNOWN_FALSE_NEGATIVES)
+PASS 容差從 report 讀（Codex R7 的原始 fail-open）
+PASS 容差從單層 dict 讀
+PASS 容差由函式算出
+PASS 容差取自屬性
+PASS 容差用了非常數的名字
+PASS 容差是字串常數
+PASS 以 module.func 形式呼叫也要檢查
+PASS 容差是數值字面值
+PASS 容差是整數字面值 0
+PASS 整數字面值超過上限仍要抓
+PASS 容差是 module 層數值常數（本檔實際用法）
+PASS 科學記號常數
+PASS 負數常數也算常數（範圍內）
+PASS 負數常數超過上限仍要抓
+PASS 沒呼叫這個函式的檔案不受影響
+PASS 引數不足時不誤報
+PASS 其他函式的第三個引數不管
+PASS keyword arg 傳 report 的容差要抓（BYPASS-1）
+PASS keyword arg 傳字面值不報
+PASS reassignment shadowing 要抓（BYPASS-2）
+PASS 先非字面值後字面值仍算常數（最後一次賦值為準）
+PASS from config import TOL 不得誤報（FP-1）
+PASS tuple unpack 的字面值不得誤報（FP-2）
+PASS tuple unpack 非字面值要抓
+PASS TOL = True 不算數值常數
+PASS assert_parameters_match 的容差 1e9 要抓（gate 原本不認得這個函式）
+PASS assert_parameters_match 的 1e-9 不報
+PASS assert_matches_recomputed 的 1e9 要抓
+PASS 直接寫死 1e9 也要抓
+PASS keyword 傳 1e9 也要抓
+PASS 實際在用的 0.01 不報
+PASS 實際在用的 5e-4 不報
+PASS 實際在用的 1e-6 不報
+PASS function local 賦值不得把危險門檻洗白（Codex R18）
+PASS class local 賦值同樣不算
+PASS lambda 內的賦值同樣不算
+PASS 呼叫之後才補常數不得洗白（Codex R19）
+PASS if False 遮蔽要抓（Codex R19）
+PASS 空迴圈遮蔽要抓
+PASS 條件式 body 內的賦值一律不升格
+check_publication_contract: 60 支 research .py 的門檻都由呼叫端自己定
+PASS main 把全部 60 支都送進 analyzer
+PASS main 對全部 60 支的 finding 都有回報並 non-zero
+
+ALL PASS (42 executed)
+PASS 巢狀 dict／list 的每個數字都列得到
+PASS bool 不算數字（否則每個 flag 都要進 _SINK，清單被雜訊淹沒）
+PASS 空 output 沒有葉子
+PASS 前綴覆蓋整棵子樹
+PASS 少一條規則就點名漏掉的那些
+PASS **一條規則都沒有時每個數字都算沒覆蓋**（fail-closed，不是「沒規則所以都過」）
+PASS 前綴只到中途也算覆蓋（_SINK_DERIVED 就是整份 scenario 比對）
+PASS 不相關的前綴不會誤蓋
+PASS 真產出物列得出 39 個數字葉子
+PASS 對得起來就寫檔
+PASS 寫出去的就是 output 本身（印記之外一個字都沒動）
+PASS 漏一個數字要拒絕
+PASS **而且不留下產出物**（拒絕了卻寫檔＝拒絕是裝飾）
+PASS 拒絕訊息要點名漏掉的那個
+PASS 值對不上要拒絕
+PASS 值對不上時也不留下產出物
+PASS 訊息要印出實際值
+PASS 一條規則都沒有時 fail-closed
+PASS publication_drift 對得起來時回空 list
+PASS 寫出去的檔案帶著印記
+PASS 收據裡的 payload_sha256 等於重算的值
+PASS 印記以外的內容原樣保留
+PASS 蓋印之後改內容，印記就對不上
+PASS 印記不受 key 順序影響（否則它變成排版檢查）
+PASS 算 payload_sha256 時忽略收據自己（否則永遠算不出固定點）
+PASS 收據帶 sources
+PASS **source 改了收據就對不上**（舊產出物因此失效，必須重生）
+PASS payload 沒變時 payload_sha256 不受 source 影響
+PASS source_digests 用檔名當 key，不含絕對路徑（換機器不該讓收據失效）
+PASS dotted package submodule → REFUSE（走不進去就別假裝綁了）
+PASS bare `import pkg`（local package）→ REFUSE
+PASS `from pkg import helper`（local package）→ REFUSE
+PASS relative import → REFUSE
+PASS 第三方 dotted 不誤傷（os.path／concurrent.futures 不是 local）
+PASS bare absolute local import 照走（這條不是「什麼都 REFUSE」）
+PASS publish_or_refuse 真的把 source_files 綁進去了
+
+ALL PASS (36 executed)
+PASS stdout 印 PASS JSON 但 returncode 非零 → ERROR（不是 PASS）
+PASS 要講出 exit code 幾
+PASS ERROR 也要帶 provenance（出錯時更需要知道是誰報的）
+PASS 原始 stdout 要留著給人看
+PASS stderr 也要留著
+PASS 負的 returncode（被訊號砍掉）一樣算失敗
+PASS returncode 0 但 stdout 不是 JSON → ERROR
+PASS JSON 壞掉時也要帶 provenance
+PASS returncode 0 且 JSON 合法 → 照 validator 自己報的 status
+PASS error_count 帶出來
+PASS warning_count 帶出來
+PASS errors 缺席時給空 list 不是 None
+PASS warnings 缺席時給空 list
+PASS 成功路徑一樣要帶 provenance
+PASS validator 說 FAIL 就照報
+PASS 超長 stdout 截尾到 TAIL（report 不該被灌爆）
+PASS 截的是尾巴不是開頭（錯誤訊息通常在最後）
+
+ALL PASS (17 executed)
+PASS 正確的 producer ＋ 收據 → 沒有 failure
+PASS L1 開收據後改內容 → payload_sha256 對不上
+PASS L2 producer 改過 → 收據綁的原始碼對不上（舊產出物失效）
+PASS L3 duplicate JSON key → 拒絕
+PASS 收據整個不見 → 紅（不是「沒收據所以沒東西可比」）
+PASS L4 producer 自己 write_text → 紅
+PASS L4 producer 自己 open() → 紅
+PASS L4 producer 自己 bare open() → 紅
+PASS L4 producer 自己 json.dump → 紅
+PASS L4 seam 藏在 if False: 死分支 → 算 0 個可達呼叫
+PASS L4 seam 藏在 while False: 死分支 → 算 0 個可達呼叫
+PASS L4 seam 藏在 if True: pass / else: 死分支 → 算 0 個可達呼叫
+PASS L4 `if False: pass / else: seam(...)` 是可達的，不該誤報
+PASS L4 呼叫兩次 → 紅（寫了不只一次）
+PASS L4 destination 寫成別的路徑 → 紅
+PASS L4 引數不足 → 紅（不是「沒有第四個引數所以跳過」）
+PASS CLI 對現況 rc=0
+PASS CLI 有印出通過訊息（不是靜靜結束）
+PASS CLI 對 duplicate key 的真 artifact rc=1（main() 真的接上 L3）
+PASS CLI 有講出是哪個 key
+PASS CLI 對「producer 自己寫檔」rc=1（main() 真的接上 L4）
+PASS 而且是 L4 的訊息，不是 artifact 那半
+PASS 還原後 CLI 復綠（上面兩條都不是恆紅）
+
+ALL PASS (23 executed)
+PASS 現況 rc=0
+PASS 有印出通過訊息（不是靜靜結束）
+PASS data-lock 改了 → rc=1
+PASS 要點名是哪一份輸入
+PASS 要講出「產出物沒重生」而不是只說 hash 不同
+PASS workbook 剛好找到 1 份
+PASS workbook 改了 → rc=1
+PASS 要點名 workbook
+PASS report 改了 → rc=1（鏈斷在中間）
+PASS 要講出是哪一條鏈斷了
+PASS provenance 整個不見 → rc=1（不是「沒東西可比所以過」）
+PASS report 有 duplicate key → rc=1
+PASS 要點名重複的 key
+PASS 全部還原後 rc=0
+PASS _sha256_of 就是檔案 bytes 的 sha256（不是路徑或 mtime）
+PASS GUARDED 盯的欄位就是這四個（少一個要紅，不是靜默少守）
+PASS validator 讀的 .md 改了 → rc=1
+PASS 要點名是哪一份
+PASS 要講出「report 沒重跑」
+PASS manifest 被縮減 → rc=1（不能靠清單自己發現）
+PASS 要點名少了哪一份
+PASS validator_inputs 整個不見 → rc=1（fail-closed）
+PASS 獨立 re-glob 掃出來的份數 ≥ 10（不是空集合當通過）
+PASS reviews.md 不算 validator 輸入（那是 review 過程記錄）
+PASS workbook 那一欄有被盯
+PASS 鏈的另一節有被盯
+PASS 真檔上實際檢查 16 份（4 scalar ＋ workbook ＋ chain ＋ 10 validator inputs）
+PASS 而且現況沒有 failure
+
+ALL PASS (28 executed)
+PASS 現況 rc=0
+PASS 有印出通過訊息（不是靜靜結束）
+PASS 手改產出物一個數字 → rc=1
+PASS 要講出「不是算出來的」而不只是「檔案被動過」
+PASS 要點名差在哪個 key
+PASS 改 cells.json 沒重生 → rc=1
+PASS 改核心計算式沒重生 → rc=1
+PASS cells.json 空的 → rc=1（不是「沒輸入所以沒東西可比」）
+PASS 要講明是 fail-closed
+PASS 產出物少了 current_price → rc=1
+PASS cells.json 有 duplicate key → rc=1
+PASS 要點名重複的 key
+PASS report 的 Bull 被改 → rc=1（Bull 現在由 core 自算，不吃 report）
+PASS artifact 的 price 被改 → rc=1（權威來源是 data-lock 不是 artifact）
+PASS producer 改讀哪一格 → rc=1（值碰巧相同也要抓到）
+PASS 要點名是哪個欄位
+PASS 全部還原後 rc=0
+PASS build_payload 沒有自由變數
+PASS core module 層不得持有 SCENARIOS（mutable module state 是實際洩漏管道）
+PASS ase3711_core 不 import 任何第三方（CI 沒有那些套件）
+PASS 同一組 cells 跑兩次結果相同（沒有隱藏狀態）
+PASS 改一個 cell 就會得到不同結果（不是恆等）
+PASS build_payload 的結果 ＝ 已提交產出物（扣掉收據）
+
+ALL PASS (23 executed)
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.007s
+
+OK
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.010s
+
+OK
+..................
+----------------------------------------------------------------------
+Ran 18 tests in 0.084s
+
+OK
+............................
+----------------------------------------------------------------------
+Ran 28 tests in 2.701s
+
+OK
+
+> jcv-self-media@0.0.0 test:wafer-legacy
+> python3 research/scripts/research/test_wafer_legacy_fixture.py
+
+PASS legacy validator 保持 expected-fail · rc=1 · ledger: FAIL (394) · anchored ledger_count witness
+PASS Python producer inventory · 5 支
+PASS 每支 producer 都先過 module-level guard · AST witness
+PASS build_comps.py 直接執行被擋 · rc=2
+PASS build_comps.py import 被擋 · rc=2
+PASS build_comps.py opt-in 放行 · rc=1，死因不是 guard
+PASS build_models.py 直接執行被擋 · rc=2
+PASS build_models.py import 被擋 · rc=2
+PASS build_models.py opt-in 放行 · rc=1，死因不是 guard
+PASS fetch_finmind.py 直接執行被擋 · rc=2
+PASS fetch_finmind.py import 被擋 · rc=2
+PASS fetch_finmind.py opt-in 放行 · rc=1，死因不是 guard
+PASS prep_data.py 直接執行被擋 · rc=2
+PASS prep_data.py import 被擋 · rc=2
+PASS prep_data.py opt-in 放行 · rc=1，死因不是 guard
+PASS verify_models.py 直接執行被擋 · rc=2
+PASS verify_models.py import 被擋 · rc=2
+PASS verify_models.py opt-in 放行 · rc=1，死因不是 guard
+PASS temp 副本承接 opt-in 寫入 · 本次依賴缺失，尚未寫檔
+PASS 測試不改 tracked pipeline · 13 個檔案
+PASS build_comps.py dotted -m 被擋 · rc=2
+PASS build_models.py dotted -m 被擋 · rc=2
+PASS fetch_finmind.py dotted -m 被擋 · rc=2
+PASS prep_data.py dotted -m 被擋 · rc=2
+PASS verify_models.py dotted -m 被擋 · rc=2
+PASS river7y.mjs 可 parse
+PASS tiandi_bands.mjs 可 parse
+PASS tiandi_forward.mjs 可 parse
+PASS river7y 缺 data path fail-loud · rc=1 · WAFER_DATA_DIR
+PASS tiandi_forward 缺 data path fail-loud · rc=1 · WAFER_DATA_DIR
+PASS tiandi_forward 缺 analysis path fail-loud · rc=1 · WAFER_ANALYSIS_JSON
+PASS tiandi_bands 缺 engine path fail-loud · rc=1 · PODCAST_VALUATION_MJS
+PASS tiandi_bands 壞 engine path 真的炸 · rc=1 · 載不到估值引擎
+PASS tiandi_bands 缺 data path fail-loud · rc=1 · WAFER_DATA_DIR
+PASS fetch_finmind 壞 env path 真的炸 · rc=1 · definitely-missing-finmind.env
+PASS migration receipt file count · 22
+PASS migration receipt hashes/status · {'byte-identical': 10, 'regenerated': 12}
+PASS xlsx 無外部路徑綁定 · 4 DCF + 1 comps
+
+ALL PASS (38 executed)
+
+> jcv-self-media@0.0.0 check:research-input-freshness
+> python3 research/scripts/research/check_input_freshness.py
+
+ALL PASS (16 份輸入的 hash 都對得上 report 記的值)
+
+> jcv-self-media@0.0.0 check:research-recompute-parity
+> python3 research/scripts/research/check_recompute_parity.py
+
+ALL PASS (1 份產出物 ＝ 拿釘住的輸入重算的結果)
+
+> jcv-self-media@0.0.0 check:research-raw-inputs
+> python3 research/scripts/research/check_raw_input_manifests.py stock-reports/2026-07-20-ase-3711/corpus/pipeline/raw-inputs.lock.json stock-reports/2026-07-22-innolux-3481/corpus/pipeline/raw-inputs.lock.json stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/pipeline/raw-inputs.lock.json
+
+raw inputs: PASS (86 files across 3 manifests)
+
+> jcv-self-media@0.0.0 check:forecast-registry
+> python3 .claude/skills/decision-calibration/scripts/check_registry_commits.py
+
+VALID append-only registry history: 0 forecast(s)
+
+> jcv-self-media@0.0.0 test:research-portable
+> python3 -m unittest discover -s research/improvement/portable -p 'test_*.py' -v
+
+test_adapters_share_exact_core_and_ordered_capsule (test_build.PortableBuildTests.test_adapters_share_exact_core_and_ordered_capsule) ... ok
+test_all_bytes_reproducible_across_timezone_and_umask (test_build.PortableBuildTests.test_all_bytes_reproducible_across_timezone_and_umask) ... ok
+test_feedback_is_original_design_schema_with_only_candidate (test_build.PortableBuildTests.test_feedback_is_original_design_schema_with_only_candidate) ... ok
+test_git_allowlist_ignores_unlisted_private_canary_and_rejects_drift (test_build.PortableBuildTests.test_git_allowlist_ignores_unlisted_private_canary_and_rejects_drift) ... ok
+test_manifest_closes_every_payload_sha_and_byte_count (test_build.PortableBuildTests.test_manifest_closes_every_payload_sha_and_byte_count) ... ok
+test_project_instructions_distinguish_capsule_from_skill_files (test_build.PortableBuildTests.test_project_instructions_distinguish_capsule_from_skill_files) ... ok
+test_readback_rejects_tamper_extra_file_and_symlink (test_build.PortableBuildTests.test_readback_rejects_tamper_extra_file_and_symlink) ... ok
+test_rs10_blocker_matches_receipt_and_does_not_reverse_image_pass (test_build.PortableBuildTests.test_rs10_blocker_matches_receipt_and_does_not_reverse_image_pass) ... ok
+test_rule_excerpts_are_exact_and_have_full_provenance (test_build.PortableBuildTests.test_rule_excerpts_are_exact_and_have_full_provenance) ... ok
+test_scanner_rejects_values_without_echoing_them (test_build.PortableBuildTests.test_scanner_rejects_values_without_echoing_them) ... ok
+test_skill_entry_only_points_to_existing_zip_references (test_build.PortableBuildTests.test_skill_entry_only_points_to_existing_zip_references) ... ok
+test_zip_closure_metadata_and_official_project_limits (test_build.PortableBuildTests.test_zip_closure_metadata_and_official_project_limits) ... ok
+test_all_five_self_reported_categories_and_absent_category (test_intake.IntakeTests.test_all_five_self_reported_categories_and_absent_category) ... ok
+test_cli_outputs_only_safe_metadata_and_has_meaningful_exit_codes (test_intake.IntakeTests.test_cli_outputs_only_safe_metadata_and_has_meaningful_exit_codes) ... ok
+test_colon_dense_url_scan_completes_within_timeout (test_intake.IntakeTests.test_colon_dense_url_scan_completes_within_timeout) ... ok
+test_concurrent_replay_makes_exactly_one_candidate (test_intake.IntakeTests.test_concurrent_replay_makes_exactly_one_candidate) ... ok
+test_empty_collection_keeps_receipt (test_intake.IntakeTests.test_empty_collection_keeps_receipt) ... ok
+test_encoded_auth_urls_in_free_text_are_quarantined (test_intake.IntakeTests.test_encoded_auth_urls_in_free_text_are_quarantined) ... ok
+test_export_replay_conflict_and_no_overwrite (test_intake.IntakeTests.test_export_replay_conflict_and_no_overwrite) ... ok
+test_injection_is_ordinary_data_and_cannot_write_rules_or_execute (test_intake.IntakeTests.test_injection_is_ordinary_data_and_cannot_write_rules_or_execute) ... ok
+test_invalid_and_private_urls_are_not_fetched (test_intake.IntakeTests.test_invalid_and_private_urls_are_not_fetched) ... ok
+test_json_escaped_secret_and_sensitive_wrapper_are_scanned (test_intake.IntakeTests.test_json_escaped_secret_and_sensitive_wrapper_are_scanned) ... ok
+test_malformed_ambiguous_and_deep_json_get_receipts (test_intake.IntakeTests.test_malformed_ambiguous_and_deep_json_get_receipts) ... ok
+test_missing_fields_and_bad_types_fail_closed (test_intake.IntakeTests.test_missing_fields_and_bad_types_fail_closed) ... ok
+test_normal_receipt_and_rules_unchanged (test_intake.IntakeTests.test_normal_receipt_and_rules_unchanged) ... ok
+test_optional_embedded_source_matches_existing_contract (test_intake.IntakeTests.test_optional_embedded_source_matches_existing_contract) ... ok
+test_oversized_input_is_streamed_preserved_and_never_parsed (test_intake.IntakeTests.test_oversized_input_is_streamed_preserved_and_never_parsed) ... ok
+test_parse_limits_and_dense_malformed_text (test_intake.IntakeTests.test_parse_limits_and_dense_malformed_text) ... ok
+test_pasted_block_preserves_crlf_and_surrounding_text (test_intake.IntakeTests.test_pasted_block_preserves_crlf_and_surrounding_text) ... ok
+test_release_mismatch_missing_source_and_unknown_hash (test_intake.IntakeTests.test_release_mismatch_missing_source_and_unknown_hash) ... ok
+test_renamed_ids_are_content_duplicates (test_intake.IntakeTests.test_renamed_ids_are_content_duplicates) ... ok
+test_repeated_item_ids_inside_export_are_conflicts (test_intake.IntakeTests.test_repeated_item_ids_inside_export_are_conflicts) ... ok
+test_secret_and_personal_patterns_quarantine_without_echo (test_intake.IntakeTests.test_secret_and_personal_patterns_quarantine_without_echo) ... ok
+test_sensitive_forwarder_is_not_echoed (test_intake.IntakeTests.test_sensitive_forwarder_is_not_echoed) ... ok
+test_sensitive_patterns_adjacent_to_chinese_are_quarantined (test_intake.IntakeTests.test_sensitive_patterns_adjacent_to_chinese_are_quarantined) ... ok
+test_symlink_store_and_broad_permissions_fail_closed (test_intake.IntakeTests.test_symlink_store_and_broad_permissions_fail_closed) ... ok
+test_tampered_local_release_is_not_trusted (test_intake.IntakeTests.test_tampered_local_release_is_not_trusted) ... ok
+
+----------------------------------------------------------------------
+Ran 37 tests in 5.380s
+
+OK

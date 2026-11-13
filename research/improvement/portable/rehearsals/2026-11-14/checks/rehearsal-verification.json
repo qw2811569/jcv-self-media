@@ -1,0 +1,41 @@
+{
+  "status": "VERIFIED_REHEARSAL_RECEIPTS",
+  "model_runs": 2,
+  "observations": [
+    {
+      "attempt": 1,
+      "package_version": "0.1.0",
+      "receipt_id": "r-7b949444fc0345ff86537b2e0e968f44",
+      "disposition": "needs_supplement",
+      "candidate_count": 0,
+      "read_calls": 3,
+      "read_errors": 2,
+      "exact_quote_substring": true,
+      "invalid_fields": {
+        "platform": true,
+        "data_as_of": true,
+        "exported_at": true
+      },
+      "package_hash_unknown": true,
+      "elapsed_seconds": 30.721587841006112
+    },
+    {
+      "attempt": 2,
+      "package_version": "0.1.1",
+      "receipt_id": "r-adae19421a0b4d5ebf12f41b9b9b87db",
+      "disposition": "needs_supplement",
+      "candidate_count": 0,
+      "read_calls": 1,
+      "read_errors": 0,
+      "exact_quote_substring": false,
+      "invalid_fields": {
+        "platform": true,
+        "data_as_of": false,
+        "exported_at": true
+      },
+      "package_hash_unknown": true,
+      "elapsed_seconds": 28.29210537399922
+    }
+  ],
+  "limitation": "receipt consistency only; does not turn model output or intake into acceptance"
+}

@@ -1,0 +1,34 @@
+{
+  "candidate_count": 0,
+  "claimed": null,
+  "disposition": "needs_supplement",
+  "errors": [
+    "feedback_fields_or_format"
+  ],
+  "export_fingerprint": null,
+  "export_id": null,
+  "forwarded_by": "彩排",
+  "item_results": [],
+  "not_proven": [
+    "來源內容與主張",
+    "實際平台與轉交者身分",
+    "平台安裝副本完整性",
+    "分類正確性、教訓效果及正式採用",
+    "任意秘密或個資不存在"
+  ],
+  "original_bytes": 677,
+  "original_sha256": "511154bf8ae96eb63f23f1247450acb5900e3a2db4fc7112eba157a31b96584b",
+  "pr_eligible": false,
+  "receipt_id": "r-adae19421a0b4d5ebf12f41b9b9b87db",
+  "received_at": "2026-11-13T17:40:07.100743+00:00",
+  "release_match": null,
+  "rules_changed": false,
+  "scan_findings": [],
+  "scan_status": "known_patterns_scanned",
+  "schema_version": "1.0",
+  "source_commit_claim": "c78676fec8fe34f195a913f5762f65ab59559655",
+  "status": "candidate",
+  "urls_fetched": false,
+  "verification": "unverified",
+  "verification_label": "未經核實"
+}
