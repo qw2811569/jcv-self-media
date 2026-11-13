@@ -124,7 +124,7 @@ def materialize(repo, revision):
         refs += [f"\n## {ex['id']} · {ex['section']}\n",
                  f"來源：`{ex['path']}`，commit `{commit}`，原文 L{ex['start_line']}–L{ex['end_line']}；狀態 `preexisting`。\n",
                  "<!-- 精確摘錄開始 -->\n" + selected + "<!-- 精確摘錄結束 -->\n"]
-    payload = {"rules-reference.md": ("\n".join(refs) + "\n").encode()}
+    payload = {"rules-reference.md": ("\n".join(refs).rstrip("\n") + "\n").encode()}
     design = sources["research/docs/harness-evolution/portable-design.md"].decode()
     feedback_section = design.split("### 5.1 ", 1)[1].split("### 5.2 ", 1)[0]
     feedback = feedback_section.split("```json\n", 1)[1].split("```", 1)[0].rstrip()
@@ -147,7 +147,7 @@ def materialize(repo, revision):
     # Project 只需一個知識檔，保留 Free 的檔數及日上傳額度。
     order = ["START-HERE.md", "rules-reference.md", *[p for p in CONTENT if p != "START-HERE.md"],
              "lessons.jsonl", "lessons-readable.md", "official-sources.json"]
-    capsule = b"\n\n".join(f"<!-- FILE: {p} -->\n".encode() + payload[p] for p in order) + b"\n"
+    capsule = b"\n\n".join(f"<!-- FILE: {p} -->\n".encode() + payload[p] for p in order).rstrip(b"\n") + b"\n"
     instructions = (
         f"使用 {PACKAGE_ID} {VERSION} candidate，來源 {commit}。\n"
         "只限公開／核准去敏材料的研究候選與格式試用。知識檔 knowledge.md 內含全部核心。\n"

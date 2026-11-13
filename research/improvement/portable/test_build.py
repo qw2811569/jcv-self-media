@@ -49,6 +49,7 @@ class PortableBuildTests(unittest.TestCase):
         for f in listed:
             data = self.delivery["payload/" + f["path"]]
             self.assertEqual((len(data), build.sha(data)), (f["bytes"], f["sha256"]))
+            self.assertFalse(data.endswith(b"\n\n"), f["path"])
         self.assertEqual(self.manifest["release_channel"], "candidate")
         self.assertEqual(self.manifest["package_version"], "0.1.0")
 
