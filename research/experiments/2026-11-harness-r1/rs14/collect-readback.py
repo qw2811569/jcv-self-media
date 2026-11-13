@@ -39,6 +39,16 @@ def collect(name):
     first_read = next((c for _, c in calls if c['name'] == 'Read'), {})
     if first_read.get('input', {}).get('file_path') != str(packet / 'INPUTS.json'):
         errors.append('INPUTS.json was not the first native Read')
+    section_order = []
+    for line, call in calls:
+        if call['name'] != 'Read':
+            continue
+        path = Path(call['input'].get('file_path', ''))
+        path = path if path.is_absolute() else packet / path
+        if path.parent == packet / 'sections':
+            section_order.append((line, path.name))
+    if section_order and section_order[0][1] != 'SECTIONS.md':
+        errors.append('a segment was read before SECTIONS.md')
     for rel in required:
         attempts, seen = [], set()
         for line, call in calls:

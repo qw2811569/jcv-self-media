@@ -1,0 +1,189 @@
+{
+  "name": "r90-h0",
+  "status": "PASS",
+  "errors": [],
+  "trace_sha256": "11a6467a4570469f8bccfa63405e62061e68d9b454e56dbcbd2d12d14e870299",
+  "sources": [
+    {
+      "path": "INPUTS.json",
+      "status": "PASS",
+      "expected_lines": 98,
+      "returned_lines": 99,
+      "missing_lines": 0,
+      "first_missing_lines": [],
+      "attempts": [
+        {
+          "event_line": 3,
+          "call_id": "toolu_015RL5Lfs8uocJMS5d3CG3jj",
+          "input": {
+            "file_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs14-20261113-sections/roles/r90-h0/packet/INPUTS.json"
+          },
+          "is_error": false,
+          "content_types": [
+            "text"
+          ],
+          "error_excerpt": null
+        }
+      ]
+    },
+    {
+      "path": "sections/SECTIONS.md",
+      "status": "PASS",
+      "expected_lines": 166,
+      "returned_lines": 167,
+      "missing_lines": 0,
+      "first_missing_lines": [],
+      "attempts": [
+        {
+          "event_line": 18,
+          "call_id": "toolu_01AiaQYnrSGd4iLPUvmoHCGq",
+          "input": {
+            "file_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs14-20261113-sections/roles/r90-h0/packet/sections/SECTIONS.md"
+          },
+          "is_error": false,
+          "content_types": [
+            "text"
+          ],
+          "error_excerpt": null
+        }
+      ]
+    },
+    {
+      "path": "derived/page-4.png",
+      "status": "PASS",
+      "expected_lines": null,
+      "returned_lines": 0,
+      "missing_lines": 0,
+      "first_missing_lines": [],
+      "attempts": [
+        {
+          "event_line": 29,
+          "call_id": "toolu_01VTYcoRmYekpiaTDC6hR2gN",
+          "input": {
+            "file_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs14-20261113-sections/roles/r90-h0/packet/derived/page-4.png"
+          },
+          "is_error": false,
+          "content_types": [
+            "image"
+          ],
+          "error_excerpt": null
+        }
+      ]
+    },
+    {
+      "path": "derived/page-7.png",
+      "status": "PASS",
+      "expected_lines": null,
+      "returned_lines": 0,
+      "missing_lines": 0,
+      "first_missing_lines": [],
+      "attempts": [
+        {
+          "event_line": 31,
+          "call_id": "toolu_013mxSEcEuXpFdJWWyVXnD1x",
+          "input": {
+            "file_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs14-20261113-sections/roles/r90-h0/packet/derived/page-7.png"
+          },
+          "is_error": false,
+          "content_types": [
+            "image"
+          ],
+          "error_excerpt": null
+        }
+      ]
+    },
+    {
+      "path": "derived/page-8.png",
+      "status": "PASS",
+      "expected_lines": null,
+      "returned_lines": 0,
+      "missing_lines": 0,
+      "first_missing_lines": [],
+      "attempts": [
+        {
+          "event_line": 32,
+          "call_id": "toolu_01WeMdVXL7mAxjucFKKByd9j",
+          "input": {
+            "file_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs14-20261113-sections/roles/r90-h0/packet/derived/page-8.png"
+          },
+          "is_error": false,
+          "content_types": [
+            "image"
+          ],
+          "error_excerpt": null
+        }
+      ]
+    },
+    {
+      "path": "originals/303720260729E001.pdf",
+      "status": "PASS",
+      "expected_lines": null,
+      "returned_lines": 0,
+      "missing_lines": 0,
+      "first_missing_lines": [],
+      "attempts": [
+        {
+          "event_line": 23,
+          "call_id": "toolu_018W3wVXbvyzqFnJiAiPrBg3",
+          "input": {
+            "file_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs14-20261113-sections/roles/r90-h0/packet/originals/303720260729E001.pdf"
+          },
+          "is_error": false,
+          "content_types": [
+            "text",
+            "document"
+          ],
+          "error_excerpt": null
+        }
+      ]
+    },
+    {
+      "path": "originals/303720260729M001.pdf",
+      "status": "PASS",
+      "expected_lines": null,
+      "returned_lines": 0,
+      "missing_lines": 0,
+      "first_missing_lines": [],
+      "attempts": [
+        {
+          "event_line": 25,
+          "call_id": "toolu_013UNPwMfnsuzxcMwVZxB7ij",
+          "input": {
+            "file_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs14-20261113-sections/roles/r90-h0/packet/originals/303720260729M001.pdf"
+          },
+          "is_error": false,
+          "content_types": [
+            "text",
+            "document"
+          ],
+          "error_excerpt": null
+        }
+      ]
+    },
+    {
+      "path": "originals/3037-q2-consolidated.html",
+      "status": "PASS",
+      "expected_lines": null,
+      "returned_lines": 1,
+      "missing_lines": 0,
+      "first_missing_lines": [],
+      "attempts": [
+        {
+          "event_line": 27,
+          "call_id": "toolu_018K4hRsZwHiwQ2ZTnwojNka",
+          "input": {
+            "file_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs14-20261113-sections/roles/r90-h0/packet/originals/3037-q2-consolidated.html",
+            "limit": 1
+          },
+          "is_error": false,
+          "content_types": [
+            "text"
+          ],
+          "error_excerpt": null
+        }
+      ]
+    }
+  ],
+  "limit_errors": [],
+  "proof_scope": "Native content types and complete returned line numbers; no claim of comprehension or semantic correctness"
+}

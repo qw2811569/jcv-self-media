@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "evidence": "readbacks/dry-run.json",
+  "sole_dry_run": true,
+  "comparative_runs": 0
+}
