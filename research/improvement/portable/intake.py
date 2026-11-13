@@ -197,9 +197,11 @@ def validate(data):
         "run_id": lambda v: matches(ID, v), "package": lambda v: fields(v, {
             "id": lambda x: matches(ID, x), "version": lambda x: matches(r"\d+\.\d+\.\d+", x),
             "sha256": lambda x: x == "unknown" or matches(SHA, x)}, ("source_commit_sha",)),
-        "method_versions": string_list, "platform": lambda v: v in ("claude.ai", "ChatGPT"),
+        # 平台另列錯誤，讓非聊天平台的舊件也能留下包與時間的核對結果。
+        "method_versions": string_list, "platform": lambda v: True,
         "model_display": is_text, "backend_version": is_text, "data_as_of": period,
-        "exported_at": timestamp, "tools_used": string_list, "human_interventions": string_list,
+        "exported_at": lambda v: v == "unknown" or timestamp(v),
+        "tools_used": string_list, "human_interventions": string_list,
         "usage": lambda v: fields(v, {
             "elapsed_minutes": lambda x: x is None or type(x) in (int, float) and 0 <= x <= 1e7,
             "tokens": lambda x: x == "unknown" or type(x) is int and x >= 0,
@@ -209,6 +211,8 @@ def validate(data):
     }
     if not fields(data, top, ("source_commit_sha", "empty_reason")):
         return ["feedback_fields_or_format"]
+    if data["platform"] not in ("claude.ai", "ChatGPT", "unknown"):
+        errors.append("platform_format")
     for place in (data, data["package"]):
         if "source_commit_sha" in place and not matches(COMMIT, place["source_commit_sha"]):
             errors.append("source_commit_format")
@@ -240,7 +244,7 @@ def validate(data):
     return sorted(set(errors))
 
 
-def release_check(repo, data, source_commit):
+def release_check(repo, data, source_commit, package_version=None):
     # 路徑只由本機固定發佈目錄決定，來件不能指定收據或讀取檔案。
     for path in sorted((repo / "research/improvement/portable/releases").glob("*/release-receipt.json")):
         receipt = json.loads(path.read_bytes())
@@ -254,7 +258,8 @@ def release_check(repo, data, source_commit):
                 or any(manifest[key] != receipt[key] for key in ("package_id", "package_version", "source_commit_sha"))):
             return ["local_release_integrity_failed"], None
         errors = []
-        if package["sha256"] != receipt["package_sha256"]:
+        if (package["sha256"] != receipt["package_sha256"]
+                and not (package["sha256"] == "unknown" and package_version == package["version"])):
             errors.append("package_sha_unknown_or_mismatch")
         claims = [v for v in (source_commit, data.get("source_commit_sha"), package.get("source_commit_sha")) if v]
         if not claims or any(v != receipt["source_commit_sha"] for v in claims):
@@ -315,7 +320,8 @@ def accepted_history(store):
     return exports, contents
 
 
-def receive(stream, forwarder, source_commit=None, repo=ROOT):
+def receive(stream, forwarder, source_commit=None, repo=ROOT, *,
+            platform=None, package_version=None, received_at=None):
     with locked_store(repo) as store:
         receipt_id = "r-" + uuid.uuid4().hex
         pending = store / (".pending-" + receipt_id)
@@ -341,12 +347,30 @@ def receive(stream, forwarder, source_commit=None, repo=ROOT):
                    "status": "candidate", "verification": "unverified", "verification_label": "未經核實",
                    "disposition": "needs_supplement", "errors": [], "scan_findings": [],
                    "claimed": None, "forwarded_by": None, "source_commit_claim": None,
-                   "release_match": None, "export_id": None, "export_fingerprint": None,
+                   "supplemental": {"label": "轉交者／收件者補述", "platform": None,
+                                    "received_at": None, "package_version": None, "package_sha256": None,
+                                    "sources": {"platform": "轉交者告知，收件者記錄",
+                                                "received_at": "收件者提供" if received_at is not None else "收件者本機時鐘",
+                                                "package_version": "轉交者告知，收件者記錄",
+                                                "package_sha256": "本機已保管 release-receipt.json，已核 manifest 與 ZIP"}},
+                   "conflicts": [], "release_match": None, "export_id": None, "export_fingerprint": None,
                    "item_results": [], "candidate_count": 0,
                    "urls_fetched": False, "rules_changed": False, "pr_eligible": False,
                    "not_proven": ["來源內容與主張", "實際平台與轉交者身分", "平台安裝副本完整性",
                                   "分類正確性、教訓效果及正式採用", "任意秘密或個資不存在"]}
-        metadata = [forwarder, source_commit or ""]
+        metadata = [forwarder, source_commit or "", platform or "", package_version or "", received_at or ""]
+        supplement = receipt["supplemental"]
+        supplement_errors = []
+        for key, value, valid in (("platform", platform, lambda v: v in ("claude.ai", "ChatGPT")),
+                                  ("package_version", package_version, lambda v: matches(r"\d+\.\d+\.\d+", v)),
+                                  ("received_at", received_at, timestamp)):
+            if value is not None:
+                if valid(value) and not scan(value):
+                    supplement[key] = value
+                else:
+                    supplement_errors.append("supplement_" + key + "_format")
+        if received_at is None:
+            supplement["received_at"] = receipt["received_at"]
         if is_text(forwarder) and not scan(forwarder):
             receipt["forwarded_by"] = forwarder
         if matches(COMMIT, source_commit) and not scan(source_commit):
@@ -373,31 +397,64 @@ def receive(stream, forwarder, source_commit=None, repo=ROOT):
         # 即使缺欄位或隔離，也記可安全保留的宣稱；不把敏感值複製到收據。
         if isinstance(data, dict):
             package = data.get("package")
-            if (data.get("platform") in ("claude.ai", "ChatGPT") and isinstance(package, dict)
+            if (is_text(data.get("platform")) and isinstance(package, dict)
                     and matches(ID, package.get("id"))
                     and matches(r"\d+\.\d+\.\d+", package.get("version"))):
                 claim = {"platform": data["platform"], "package": {
                     key: package[key] for key in ("id", "version")}}
+                for key in ("sha256", "source_commit_sha"):
+                    if key in package and is_text(package[key]) and not scan(package[key]):
+                        claim["package"][key] = package[key]
+                if is_text(data.get("exported_at")) and not scan(data["exported_at"]):
+                    claim["exported_at"] = data["exported_at"]
                 if not scan(encoded(claim).decode()):
                     receipt["claimed"] = claim
         candidates = []
         if data is not None and not findings:
             receipt["errors"].extend(validate(data))
+            receipt["errors"].extend(supplement_errors)
             if not is_text(forwarder):
                 receipt["errors"].append("forwarder_required")
             if source_commit and not matches(COMMIT, source_commit):
                 receipt["errors"].append("source_commit_format")
-            if not receipt["errors"]:
-                receipt["claimed"] = {"platform": data["platform"], "package": data["package"]}
+            # 即使研究欄位另有缺件，也不隱藏可安全判定的補述矛盾。
+            if isinstance(data, dict):
+                # 接收時間與模型匯出時間是兩個事件，不能互填或要求相等。
+                if data.get("platform") == "unknown" and supplement["platform"] is None:
+                    receipt["errors"].append("platform_unknown_without_supplement")
+                if (data.get("platform") in ("claude.ai", "ChatGPT") and supplement["platform"] is not None
+                        and data["platform"] != supplement["platform"]):
+                    receipt["conflicts"].append("supplement_platform_conflict")
+                if (isinstance(data.get("package"), dict) and matches(r"\d+\.\d+\.\d+", data["package"].get("version"))
+                        and supplement["package_version"] is not None
+                        and data["package"]["version"] != supplement["package_version"]):
+                    receipt["conflicts"].append("supplement_package_version_conflict")
+                if (timestamp(data.get("exported_at")) and supplement["received_at"] is not None
+                        and datetime.fromisoformat(data["exported_at"].replace("Z", "+00:00"))
+                        > datetime.fromisoformat(supplement["received_at"].replace("Z", "+00:00"))):
+                    receipt["conflicts"].append("exported_after_received_at")
+            if not (set(receipt["errors"]) - {"platform_format", "platform_unknown_without_supplement"}):
                 try:
-                    errors, release = release_check(repo, data, source_commit)
+                    errors, release = release_check(repo, data, source_commit, supplement["package_version"])
                 except (OSError, ValueError, KeyError, TypeError):
                     errors, release = ["local_release_unavailable"], None
                 receipt["errors"].extend(errors)
                 receipt["release_match"] = release
+                if release and supplement["package_version"] == release["package_version"]:
+                    supplement["package_sha256"] = release["package_sha256"]
+                    if (matches(SHA, data["package"]["sha256"])
+                            and data["package"]["sha256"] != supplement["package_sha256"]):
+                        receipt["conflicts"].append("supplement_package_sha_conflict")
+            if receipt["conflicts"]:
+                receipt["disposition"] = "conflict"
+                receipt["errors"].extend(receipt["conflicts"])
             if not receipt["errors"]:
                 exports, contents = accepted_history(store)
-                export_hash = fingerprint({"feedback": data, "source_commit": receipt["release_match"]["source_commit_sha"]})
+                identity = {"feedback": data, "source_commit": receipt["release_match"]["source_commit_sha"]}
+                # 舊版已知平台維持原去重指紋；unknown 的平台補述也屬身分，時間則不屬內容。
+                if data["platform"] == "unknown":
+                    identity["supplemented_platform"] = supplement["platform"]
+                export_hash = fingerprint(identity)
                 receipt.update(export_id=data["export_id"], export_fingerprint=export_hash)
                 previous = exports.get(data["export_id"])
                 ids = [item["id"] for item in data["items"]]
@@ -431,6 +488,7 @@ def receive(stream, forwarder, source_commit=None, repo=ROOT):
                     f"原件 SHA-256：{digest.hexdigest()}\n原件 bytes：{size}\n"
                     f"候選：{len(candidates)}；網址抓取：無；可直接進 PR：否。\n"
                     f"檢查代碼：{', '.join(receipt['errors'] + receipt['scan_findings']) or '無'}\n"
+                    "模型自填值見 claimed；轉交者／收件者補述見 supplemental，不覆寫原文。\n"
                     "原件及候選只留私密收件區；命中敏感樣式或超大來件隔離，勿開啟或貼入 PR。\n"
                     "分類僅為來件自稱，未經核實；請看 receipt.json 的 item_results。\n"
                     "下一步：另開獨立回原件核實任務，不得直接採用候選。\n")
@@ -449,16 +507,20 @@ def main():
     parser.add_argument("--input", required=True, help="本機普通檔案；- 從 stdin 接收")
     parser.add_argument("--forwarded-by", required=True, help="轉交者代稱，勿填 email／電話")
     parser.add_argument("--source-commit", help="來件報告所宣稱的來源完整 commit；不能代填期望值")
+    parser.add_argument("--platform", help="轉交者告知的平台：claude.ai／ChatGPT")
+    parser.add_argument("--package-version", help="轉交者告知的包版號，例如 0.1.2；指紋由本機收據帶出")
+    parser.add_argument("--received-at", help="收到貼回的含時區時間；預設用本機收件當下時間，不是模型匯出時間")
     args = parser.parse_args()
+    supplement = {"platform": args.platform, "package_version": args.package_version, "received_at": args.received_at}
     try:
         if args.input == "-":
-            receipt = receive(sys.stdin.buffer, args.forwarded_by, args.source_commit)
+            receipt = receive(sys.stdin.buffer, args.forwarded_by, args.source_commit, **supplement)
         else:
             fd = os.open(args.input, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
             with os.fdopen(fd, "rb") as stream:
                 if not stat.S_ISREG(os.fstat(stream.fileno()).st_mode):
                     raise ValueError("regular_file_required")
-                receipt = receive(stream, args.forwarded_by, args.source_commit)
+                receipt = receive(stream, args.forwarded_by, args.source_commit, **supplement)
     except (OSError, ValueError, KeyError, TypeError, RecursionError):
         print("收件未完成：本機輸入、私密收件區或歷史索引不可用；不顯示原值。", file=sys.stderr)
         return 1

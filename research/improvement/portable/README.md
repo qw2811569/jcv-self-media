@@ -1,4 +1,4 @@
-# 研究可攜包 0.1.1 candidate
+# 研究可攜包 0.1.2 candidate
 
 本目錄可離線產生供 claude.ai／ChatGPT 試用的文字包；只是候選，沒有上傳、正式採用或方法改善證據。
 本人要試才需依產物的 HOW-TO-TRY.md 手動上傳；日常使用不需要開發機在線，正式收件與規則晉級仍回原流程。
@@ -24,9 +24,9 @@ npm run verify:research
 - `claude-skill.zip`：單一 skill 根資料夾、metadata 及 references。
 - `release-receipt.json`：包外收據，保存整包／manifest／接頭／skill ZIP 指紋、大小、檢查及未證明項目。最終發佈 commit 由 PR／Herdr 記錄，不回填包本身。
 
-最新格式修正版見 `releases/0.1.1-candidate/release-receipt.json`；`0.1.0-candidate` 保持原樣。RS-17 兩次本機彩排、原文與收件退補原因見 `rehearsals/2026-11-14/README.md`，不是平台實測或正式採用。
+最新交回格式修正版見 `releases/0.1.2-candidate/release-receipt.json`；`0.1.0-candidate`、`0.1.1-candidate` 保持原樣。收件端補述的操作見 `INTAKE.md`；本人只需貼整段回答並說平台與包版號。RS-17 兩次本機彩排、原文與收件退補原因見 `rehearsals/2026-11-14/README.md`，不是平台實測或正式採用。
 
-重建時從該收據讀 `source_commit_sha`，用它取代上述 HEAD，輸出到新目錄，再逐檔比 SHA；不能用今天 HEAD 期待不同來源版本仍有相同 bytes。建置程式也必須來自該固定來源版本；目前的 0.1.1 builder 不能直接重建 0.1.0，須在該舊來源的獨立 checkout 用原版 builder。三張方法卡仍為 0.1.0，不能用包版號代替方法版本。
+重建時從該收據讀 `source_commit_sha`，用它取代上述 HEAD，輸出到新目錄，再逐檔比 SHA；不能用今天 HEAD 期待不同來源版本仍有相同 bytes。建置程式也必須來自該固定來源版本；目前的 0.1.2 builder 不能直接重建 0.1.0／0.1.1，須在該舊來源的獨立 checkout 用原版 builder。三張方法卡仍為 0.1.0，不能用包版號代替方法版本。
 
 ## 驗證界線
 

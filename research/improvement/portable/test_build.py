@@ -98,6 +98,13 @@ class PortableBuildTests(unittest.TestCase):
         self.assertEqual(feedback["backend_version"], "unknown")
         self.assertTrue(feedback["items"][0]["requires_dev_recheck"])
         self.assertEqual(feedback["usage"]["cost"], "unknown")
+        design = build.read_source(build.ROOT, self.manifest["source_commit_sha"],
+                                   "research/docs/harness-evolution/portable-design.md").decode()
+        original = json.loads(design.split("### 5.1 ", 1)[1].split("```json\n", 1)[1].split("```", 1)[0])
+        original.update(platform="unknown", exported_at="unknown")
+        original["package"]["sha256"] = "unknown"
+        self.assertEqual(feedback, original)
+        self.assertIn("一律填 unknown", self.delivery["payload/claude/instructions.txt"].decode())
 
     def test_zip_closure_metadata_and_official_project_limits(self):
         with zipfile.ZipFile(io.BytesIO(self.delivery["package.zip"])) as z:
