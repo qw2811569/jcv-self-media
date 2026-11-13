@@ -1,6 +1,7 @@
 """Read-only consistency checks for this run; no model invocation or answer output."""
 import hashlib
 import json
+import datetime as dt
 from pathlib import Path
 import subprocess
 
@@ -32,6 +33,16 @@ required = ['r90-h0', 'r90-h1', 'r90-author-h1', 'r90-author-h2'] if blocked els
 if blocked:
     assert set(formal) == set(required), 'content continued after stop'
     assert (SCRATCH / 'private/STOP.json').exists()
+    failure = json.loads(failure_path.read_text())
+    if failure.get('stop_loss_late'):
+        timeline = failure['stop_timeline']
+        assert timeline['h0_completed_utc'] == records['r90-h0']['end_utc']
+        assert timeline['h2_author_completed_utc'] == records['r90-author-h2']['end_utc']
+        assert timeline['h1_executor_started_utc'] == records['r90-h1']['start_utc']
+        ordered = [dt.datetime.fromisoformat(timeline[k]) for k in
+                   ['h0_completed_utc', 'h2_author_completed_utc', 'h1_executor_started_utc', 'controller_stop_utc']]
+        assert ordered == sorted(ordered), 'stop chronology contradicts native receipts'
+        assert failure['late_executor_elapsed_seconds'] == records['r90-h1']['elapsed_seconds']
 for name in required:
     assert name in formal, f'not yet complete: {name}'
 homes = set()

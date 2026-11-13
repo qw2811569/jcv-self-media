@@ -1,5 +1,5 @@
 {
-  "stage": "stopped-receipt-final-pre-review",
+  "stage": "post-round-one-correction-unreviewed",
   "project_check": {
     "command": "npm run verify:research",
     "exit_code": 0,
@@ -14,12 +14,23 @@
     "report": "secret-scan.json",
     "limitation": "Known patterns only; no credential originals read"
   },
-  "review": "One Claude round will be recorded on final commit; report in proof/Ready details",
-  "receipts": "PASS: 4 formal roles / 2 invalid-input executors; not a passed experiment",
+  "review": {
+    "rounds_used": 1,
+    "rounds_allowed": 1,
+    "reviewed_commit": "5901b47925a09a36c757b2c06e3bca50d2774fa5",
+    "findings": {
+      "major": 1,
+      "minor": 4
+    },
+    "fixes": "APPLIED_UNREVIEWED",
+    "ready_allowed": false,
+    "dependency": "Assistant must add one review round before latest commit can be reviewed"
+  },
+  "receipts": "PASS: native timeline checked H0 end < H2 author end < H1 start < stop; blocked records consistent",
   "json_unique_keys": {
     "files": 29,
     "status": "PASS"
   },
   "portable_manifest": "6 text file hashes PASS",
-  "completed_utc": "2026-11-13T08:16:58.338313+00:00"
+  "completed_utc": "2026-11-13T08:27:22.942631+00:00"
 }

@@ -127,5 +127,8 @@
   "not_a_new_exam_permission_failure": true,
   "not_a_method_result": true,
   "repair_in_this_round": "none; input packets unchanged; STOP blocks subsequent preparation and model runs",
-  "future_dependency": "另案先修正、重驗逐檔路徑交接；任何內容重跑須研究 owner 新授權，不沿本輪補跑。"
+  "future_dependency": "另案先修正、重驗逐檔路徑交接；任何內容重跑須研究 owner 新授權，不沿本輪補跑。",
+  "exposure_field_scope": "raw_and_decoded_basenames_exposed_in_instructions只核task/H0/prompt，不包含圖面；不宣稱檔名在所有可見payload皆不可知。",
+  "path_detail": "H0曾讀packet/303720260729M001.pdf；H1曾讀根目錄M001/E001.pdf，均缺originals/；H1 Read(packet/originals)回EISDIR。完整相對路徑及逐檔清單未交接，根因不變。",
+  "stop_loss_late": true
 }

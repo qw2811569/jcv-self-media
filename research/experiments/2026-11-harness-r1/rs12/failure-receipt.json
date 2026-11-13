@@ -23,5 +23,22 @@
   ],
   "retry_authorized_and_used": false,
   "same_round_rerun": false,
-  "criteria_changed": false
+  "criteria_changed": false,
+  "stop_loss_late": true,
+  "stop_timeline": {
+    "h0_completed_utc": "2026-11-13T08:01:23.500615+00:00",
+    "h2_author_completed_utc": "2026-11-13T08:05:02.688317+00:00",
+    "h1_executor_started_utc": "2026-11-13T08:05:43.331982+00:00",
+    "controller_stop_utc": "2026-11-13T08:07:59.775717+00:00"
+  },
+  "controller_omission": "主責未在H0技術完成後檢查成功開啟原件次數，H2警訊產出後仍啟動H1；延遲可避免，不能歸因於時序來不及。",
+  "roles_after_first_available_failure_signal": [
+    "r90-author-h1",
+    "r90-author-h2",
+    "r90-h1"
+  ],
+  "late_executor_elapsed_seconds": 83.90735721588135,
+  "late_executor_api_equivalent_usd": 0.2336934,
+  "correction_source": "Claude review round 1 of commit 5901b47925a09a36c757b2c06e3bca50d2774fa5; M1",
+  "all_late_cost_already_charged": true
 }
