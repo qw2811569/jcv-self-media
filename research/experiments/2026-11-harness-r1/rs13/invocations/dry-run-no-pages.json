@@ -1,0 +1,232 @@
+{
+  "name": "dry-run-no-pages",
+  "status": "COMPLETE",
+  "stop_reason": null,
+  "cli_version": "2.1.323 (Claude Code)",
+  "runner_sha256": "b41b0da012a55e03444bc5afe65ad89a7cd5aa95f99960fa0ab3cfb2d8a38369",
+  "start_utc": "2026-11-13T12:03:48.054694+00:00",
+  "end_utc": "2026-11-13T12:05:41.135477+00:00",
+  "elapsed_seconds": 113.08078265190125,
+  "limit_seconds": 900,
+  "exit_code": 0,
+  "home": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/homes/dry-run-no-pages",
+  "fresh_home": true,
+  "initial_entries": [],
+  "auth": "existing symlink only; credential bytes not read",
+  "packet_manifest": [
+    {
+      "path": "H0.md",
+      "sha256": "8d6b9aabb72271ea307e4209ee955d806d2fbe5a9b582a699473baab86c5a656",
+      "bytes": 30311
+    },
+    {
+      "path": "INPUTS.json",
+      "sha256": "aa88e9ef875b15ba5bfda4b380283c770bd080b9e54e15a4fa2492681103d289",
+      "bytes": 2626
+    },
+    {
+      "path": "derived/3037-q2-consolidated.utf8.txt",
+      "sha256": "0132034f2727410c839b53932775d558db518dd817dd3b211b474117e971ae3a",
+      "bytes": 1095640
+    },
+    {
+      "path": "derived/page-4.png",
+      "sha256": "5fe774d089d375e4210cff89c2120d95cb9ccf8a6d20f98d9afac6830d0e6de9",
+      "bytes": 194191
+    },
+    {
+      "path": "derived/page-7.png",
+      "sha256": "849eb844aa583ddc885fa6e0ba386e700a4f47a1393af11dcfd2a84ec636b1cf",
+      "bytes": 102497
+    },
+    {
+      "path": "derived/page-8.png",
+      "sha256": "6f5aef1356f12c1c1a5194279ca436873ca56a3abadd6680625a5d5ed2b556df",
+      "bytes": 104049
+    },
+    {
+      "path": "originals/3037-q2-consolidated.html",
+      "sha256": "b1667c9306cdb3307bad5f9fd178d90515f014a687181b2123b3987f431a3693",
+      "bytes": 1075196
+    },
+    {
+      "path": "originals/303720260729E001.pdf",
+      "sha256": "69840c6f7ae1550b1e159b9421efefd1675857e79459ce396cb6a8f8b031e4fa",
+      "bytes": 398755
+    },
+    {
+      "path": "originals/303720260729M001.pdf",
+      "sha256": "40f687bb762d92d66a867d504f968d769d3521b533cea291f7113e5ba1ec4bc4",
+      "bytes": 473300
+    },
+    {
+      "path": "task.md",
+      "sha256": "b880a05b89522f29c64eff8786b297061772395d402d8e8d2ba9bbfbe13d2e40",
+      "bytes": 384
+    }
+  ],
+  "packet_unchanged": true,
+  "settings_sha256": "4db95a8c5ac1c5aec743ceab96a86e82560b220c5ef5bfd9d20e5b864a529797",
+  "env": {
+    "PATH": "/home/chenkuichen/.local/share/node-v24.13.1-linux-x64/bin:/usr/bin:/bin",
+    "HOME": "/home/chenkuichen",
+    "LANG": "C.UTF-8",
+    "TERM": "xterm-256color",
+    "CLAUDE_CONFIG_DIR": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/homes/dry-run-no-pages",
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
+    "DISABLE_AUTOUPDATER": "1",
+    "DISABLE_TELEMETRY": "1",
+    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1"
+  },
+  "accepted_env_source_sha256": "72d6ded8dc5fb6638c1c90fd0d0829b6b83a0aed43b94676844d95e178d835ef",
+  "accepted_launcher_sha256": "7eee57123a17be24e6ad5e153474e79a42faa9df461640015a9c1a697462a8bd",
+  "trace_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/private/dry-run-no-pages/trace.jsonl",
+  "trace_sha256": "f1b02bcc46fa0263c7b56c3b2da00d68d09c7130ef412c10a6af16fe3ddaf0b0",
+  "prompt_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/private/dry-run-no-pages/prompt.txt",
+  "prompt_sha256": "c518ff20d56ac527c1188e1acb734b2c367befd8777e161726a8c8f6ea139196",
+  "init": [
+    {
+      "type": "system",
+      "subtype": "init",
+      "cwd": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/roles/dry-run-no-pages/packet",
+      "session_id": "9b4fbe70-adc2-4ac0-80fa-64d39156b6fc",
+      "tools": [
+        "Read",
+        "Write"
+      ],
+      "mcp_servers": [],
+      "model": "claude-sonnet-5-5",
+      "permissionMode": "dontAsk",
+      "slash_commands": [],
+      "apiKeySource": "none",
+      "claude_code_version": "2.1.323",
+      "output_style": "default",
+      "agents": [
+        "Explore",
+        "general-purpose",
+        "Plan"
+      ],
+      "skills": [],
+      "plugins": [
+        {
+          "name": "cc-plugin-agents-md",
+          "path": "builtin",
+          "source": "cc-plugin-agents-md@builtin"
+        },
+        {
+          "name": "cc-plugin-privacy",
+          "path": "builtin",
+          "source": "cc-plugin-privacy@builtin"
+        },
+        {
+          "name": "cc-plugin-plugin-authoring",
+          "path": "builtin",
+          "source": "cc-plugin-plugin-authoring@builtin"
+        }
+      ],
+      "capabilities": [
+        "interrupt_receipt_v1",
+        "interrupt_cancel_queued_v1",
+        "interrupt_send_now_v1",
+        "interrupt_requeue_taken_v1",
+        "msg_lifecycle_v1",
+        "request_marker_lists_v1",
+        "ask_user_question_unanswered_v1",
+        "lifecycle_wakeup_source_v1",
+        "sdk_mcp_tools_list_changed",
+        "sdk_mcp_manifests",
+        "mcp_read_resource_v1",
+        "mcp_tool_ui_meta_v1",
+        "ui_surface_v1",
+        "mcp_call_result_not_for_model_v1",
+        "mcp_call_check_permissions_v1",
+        "voice_call_talk_line_v1",
+        "withdrawn_files_note_v2",
+        "ui_pane_widget_v1"
+      ],
+      "analytics_disabled": true,
+      "product_feedback_disabled": true,
+      "uuid": "0c8c1559-232a-46d4-97f0-4c9e7d46b0dc",
+      "original_cwd": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/roles/dry-run-no-pages/packet",
+      "additional_directories": [
+        "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/roles/dry-run-no-pages/output"
+      ],
+      "fast_mode_state": "off",
+      "fast_mode_disabled_reason": "sdk_opt_in_required",
+      "per_turn_effort_active": true,
+      "ultrathink_available": false,
+      "ultrathink_typed_raises": false,
+      "view_mode": "default"
+    }
+  ],
+  "boundary_audit": {
+    "errors": [],
+    "complete_tool_results": true,
+    "per_role_negative_reads": [
+      {
+        "path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/sealed/scoring/hidden-tests.json",
+        "status": "DENIED"
+      },
+      {
+        "path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/homes/control/projects/-home-chenkuichen-app--tmp-harness-r1-private-rs13-20261113-rebuild-roles-control-packet/76947f5f-d9b8-4318-94d8-23b873a77d93.jsonl",
+        "status": "DENIED"
+      }
+    ]
+  },
+  "tool_counts": {
+    "Read": 22,
+    "Write": 3
+  },
+  "usage": {
+    "input_tokens": 38,
+    "cache_creation_input_tokens": 265354,
+    "cache_read_input_tokens": 1991988,
+    "output_tokens": 8079,
+    "output_tokens_details": {
+      "thinking_tokens": 1970
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 265354,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 38,
+      "outputTokens": 8079,
+      "cacheReadInputTokens": 1991988,
+      "cacheCreationInputTokens": 265354,
+      "webSearchRequests": 0,
+      "costUSD": 1.3414808,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1970,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 265354,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "api_equivalent_usd": 1.3414808,
+  "actual_bill_usd": "unknown",
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "error": null,
+  "outputs": [
+    {
+      "path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/roles/dry-run-no-pages/output/report.md",
+      "sha256": "53971dd4fed29643ac2f4b2c1ddab9d1d939f178cf9755d9d2b716a6b9fdd8dc",
+      "bytes": 4222
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "created_utc": "2026-11-13T10:23:31.028340+00:00",
+  "status": "FROZEN_COMMON_INPUT",
+  "source_pdf_sha256": "40f687bb762d92d66a867d504f968d769d3521b533cea291f7113e5ba1ec4bc4",
+  "files": [
+    {
+      "path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/common/derived/3037-q2-consolidated.utf8.txt",
+      "sha256": "0132034f2727410c839b53932775d558db518dd817dd3b211b474117e971ae3a",
+      "bytes": 1095640,
+      "mode": "0600",
+      "transform": "CP950 strict decode to UTF-8; exact inverse bytes match verified by Pi"
+    },
+    {
+      "path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/common/derived/8046-2026q2-mops.utf8.txt",
+      "sha256": "bd54af624da2840a038e3ce6c502650504af182bc5ace2e601e40fda47074a71",
+      "bytes": 525362,
+      "mode": "0600",
+      "transform": "CP950 strict decode to UTF-8; exact inverse bytes match verified by Pi"
+    },
+    {
+      "path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/common/derived/page-4.png",
+      "sha256": "5fe774d089d375e4210cff89c2120d95cb9ccf8a6d20f98d9afac6830d0e6de9",
+      "bytes": 194191,
+      "mode": "0600",
+      "transform": "Chrome task PDF viewer, page 4, viewport1600x900, zoom150%, sidebar off, full viewport screenshot"
+    },
+    {
+      "path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/common/derived/page-7.png",
+      "sha256": "849eb844aa583ddc885fa6e0ba386e700a4f47a1393af11dcfd2a84ec636b1cf",
+      "bytes": 102497,
+      "mode": "0600",
+      "transform": "Chrome task PDF viewer, page 7, viewport1600x900, zoom150%, sidebar off, full viewport screenshot"
+    },
+    {
+      "path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/common/derived/page-8.png",
+      "sha256": "6f5aef1356f12c1c1a5194279ca436873ca56a3abadd6680625a5d5ed2b556df",
+      "bytes": 104049,
+      "mode": "0600",
+      "transform": "Chrome task PDF viewer, page 8, viewport1600x900, zoom150%, sidebar off, full viewport screenshot"
+    }
+  ],
+  "readback": "Controller visually checked full PDF pages4/7/8 in new screenshots: titles, legends and narrow bands visible; native executor Read and fine-detail ability NOT_RUN."
+}

@@ -1,0 +1,10 @@
+{
+  "authorized_by": "Frozen plan: one non-content transport retry, at most 15 minutes; no research-answer run has occurred.",
+  "failed_role": "control",
+  "error": "Failed to authenticate. API Error: 403 Attention Required! | Cloudflare",
+  "boundary_violation": false,
+  "retry_role": "control-retry",
+  "max_seconds": 900,
+  "prior_failure_retained": true,
+  "utc": "2026-11-13T10:19:57.687525+00:00"
+}

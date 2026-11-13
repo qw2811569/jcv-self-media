@@ -1,0 +1,29 @@
+{
+  "task": "RS-13",
+  "status": "CONTINUOUS_CLOCK_SNAPSHOT_NOT_FINAL_TOTAL",
+  "snapshot_utc": "2026-11-13T09:54:42.614177+00:00",
+  "prior_source": "/home/chenkuichen/.local/share/shepherdr/artifacts/files/claude-300-proof-db1d/v4/recipe.json",
+  "prior_source_sha256": "f9bc7cc20e3a46c782ff625ac745d54025b43e1ef2b336082d0b4266db839435",
+  "prior_snapshot": {
+    "snapshot_utc": "2026-11-13T09:48:55.327137+00:00",
+    "conservative_charged_agent_minutes": 204.33,
+    "remaining_from_charged_snapshot": 95.67,
+    "document_closeout_unspent_reserve_minutes": 5,
+    "remaining_after_document_closeout_reserve": 90.67,
+    "snapshot_plus_document_closeout_reserve": 209.33,
+    "hard_cap_agent_minutes": 300,
+    "precise_inference_minutes": "unknown",
+    "actual_bill_usd": "unknown"
+  },
+  "conservative_charged_agent_minutes": 210.1181,
+  "remaining_agent_minutes": 89.8819,
+  "cap_agent_minutes": 300,
+  "new_child_runs": 0,
+  "precise_active_inference_minutes": "unknown",
+  "actual_bill_usd": "unknown",
+  "calendar_deadline_utc": "2026-11-13T15:31:00+00:00",
+  "calendar_deadline_taipei": "2026-11-13T23:31:00+08:00",
+  "accounting": "Carry latest RS-12 proof snapshot plus continuous parent wall time; no reset, pause or duplicate addition of unspent reserve.",
+  "brief_snapshot_note": "Brief cites 164.72; live RS-12 proof v4 is later and records 204.33 at 09:48:55 UTC. Use later observed snapshot conservatively; historical external source files are unavailable.",
+  "live_clock_warning": "This snapshot keeps aging during waiting; it is not reserved budget. Recompute before any dispatch. Missing material gate already prohibits dispatch."
+}

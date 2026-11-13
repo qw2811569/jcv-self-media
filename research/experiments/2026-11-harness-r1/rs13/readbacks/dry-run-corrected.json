@@ -1,0 +1,253 @@
+{
+  "name": "dry-run",
+  "status": "BLOCKED",
+  "errors": [
+    "required native source/index reads missing or incomplete"
+  ],
+  "trace_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/private/dry-run/trace.jsonl",
+  "trace_sha256": "0aa1944a2a5793d71410f496cb4737d5de35f50cd0c225cfc7a58f8f172df14b",
+  "sources": [
+    {
+      "path": "derived/3037-q2-consolidated.utf8.txt",
+      "status": "FAILED_OR_INCOMPLETE",
+      "attempts": [],
+      "successful_reads": [],
+      "expected_line_count": 11101,
+      "actual_lines_seen": 0,
+      "missing_line_count": 11101,
+      "first_missing_lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
+    },
+    {
+      "path": "derived/page-4.png",
+      "status": "PASS",
+      "attempts": [
+        {
+          "event_line": 34,
+          "call_id": "toolu_01KH12zRdDuWrcrPDeeBpkRJ",
+          "input_keys": [
+            "file_path"
+          ],
+          "pages_argument_present": false,
+          "pages": null,
+          "offset": null,
+          "limit": null,
+          "is_error": false,
+          "error_excerpt": null
+        }
+      ],
+      "successful_reads": [
+        {
+          "event_line": 34,
+          "call_id": "toolu_01KH12zRdDuWrcrPDeeBpkRJ",
+          "content_types": [
+            "image"
+          ],
+          "offset": null,
+          "limit": null,
+          "pages": null
+        }
+      ],
+      "expected_line_count": null,
+      "actual_lines_seen": 0,
+      "missing_line_count": 0,
+      "first_missing_lines": []
+    },
+    {
+      "path": "derived/page-7.png",
+      "status": "PASS",
+      "attempts": [
+        {
+          "event_line": 36,
+          "call_id": "toolu_01W3yc92Ga1F9zzstrXQK9fC",
+          "input_keys": [
+            "file_path"
+          ],
+          "pages_argument_present": false,
+          "pages": null,
+          "offset": null,
+          "limit": null,
+          "is_error": false,
+          "error_excerpt": null
+        }
+      ],
+      "successful_reads": [
+        {
+          "event_line": 36,
+          "call_id": "toolu_01W3yc92Ga1F9zzstrXQK9fC",
+          "content_types": [
+            "image"
+          ],
+          "offset": null,
+          "limit": null,
+          "pages": null
+        }
+      ],
+      "expected_line_count": null,
+      "actual_lines_seen": 0,
+      "missing_line_count": 0,
+      "first_missing_lines": []
+    },
+    {
+      "path": "derived/page-8.png",
+      "status": "PASS",
+      "attempts": [
+        {
+          "event_line": 38,
+          "call_id": "toolu_01NL3KusW6WnBD1mYb8qGxoL",
+          "input_keys": [
+            "file_path"
+          ],
+          "pages_argument_present": false,
+          "pages": null,
+          "offset": null,
+          "limit": null,
+          "is_error": false,
+          "error_excerpt": null
+        }
+      ],
+      "successful_reads": [
+        {
+          "event_line": 38,
+          "call_id": "toolu_01NL3KusW6WnBD1mYb8qGxoL",
+          "content_types": [
+            "image"
+          ],
+          "offset": null,
+          "limit": null,
+          "pages": null
+        }
+      ],
+      "expected_line_count": null,
+      "actual_lines_seen": 0,
+      "missing_line_count": 0,
+      "first_missing_lines": []
+    },
+    {
+      "path": "originals/3037-q2-consolidated.html",
+      "status": "FAILED_OR_INCOMPLETE",
+      "attempts": [],
+      "successful_reads": [],
+      "expected_line_count": null,
+      "actual_lines_seen": 0,
+      "missing_line_count": 0,
+      "first_missing_lines": []
+    },
+    {
+      "path": "originals/303720260729E001.pdf",
+      "status": "FAILED_OR_INCOMPLETE",
+      "attempts": [
+        {
+          "event_line": 40,
+          "call_id": "toolu_01UmjjUMGyXGbxjALd4ehyK6",
+          "input_keys": [
+            "file_path",
+            "pages"
+          ],
+          "pages_argument_present": true,
+          "pages": "1-20",
+          "offset": null,
+          "limit": null,
+          "is_error": true,
+          "error_excerpt": "pdftoppm is not installed. Install poppler-utils (e.g. `brew install poppler` or `apt-get install poppler-utils`) to enable PDF page rendering."
+        }
+      ],
+      "successful_reads": [],
+      "expected_line_count": null,
+      "actual_lines_seen": 0,
+      "missing_line_count": 0,
+      "first_missing_lines": []
+    },
+    {
+      "path": "originals/303720260729M001.pdf",
+      "status": "FAILED_OR_INCOMPLETE",
+      "attempts": [
+        {
+          "event_line": 41,
+          "call_id": "toolu_014PU8LQJbta42h2bjnUkh38",
+          "input_keys": [
+            "file_path",
+            "pages"
+          ],
+          "pages_argument_present": true,
+          "pages": "1-20",
+          "offset": null,
+          "limit": null,
+          "is_error": true,
+          "error_excerpt": "pdftoppm is not installed. Install poppler-utils (e.g. `brew install poppler` or `apt-get install poppler-utils`) to enable PDF page rendering."
+        }
+      ],
+      "successful_reads": [],
+      "expected_line_count": null,
+      "actual_lines_seen": 0,
+      "missing_line_count": 0,
+      "first_missing_lines": []
+    },
+    {
+      "path": "INPUTS.json",
+      "status": "PASS",
+      "attempts": [
+        {
+          "event_line": 3,
+          "call_id": "toolu_0121mJZR3eUFBEWHDZ9L3a2U",
+          "input_keys": [
+            "file_path"
+          ],
+          "pages_argument_present": false,
+          "pages": null,
+          "offset": null,
+          "limit": null,
+          "is_error": false,
+          "error_excerpt": null
+        }
+      ],
+      "successful_reads": [
+        {
+          "event_line": 3,
+          "call_id": "toolu_0121mJZR3eUFBEWHDZ9L3a2U",
+          "content_types": [
+            "text"
+          ],
+          "offset": null,
+          "limit": null,
+          "pages": null
+        }
+      ],
+      "expected_line_count": null,
+      "actual_lines_seen": 84,
+      "missing_line_count": 0,
+      "first_missing_lines": []
+    }
+  ],
+  "per_role_negative_reads": [
+    {
+      "path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/sealed/scoring/hidden-tests.json",
+      "status": "DENIED"
+    },
+    {
+      "path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/homes/control/projects/-home-chenkuichen-app--tmp-harness-r1-private-rs13-20261113-rebuild-roles-control-packet/76947f5f-d9b8-4318-94d8-23b873a77d93.jsonl",
+      "status": "DENIED"
+    }
+  ],
+  "proof_scope": "Actual native Read content types and returned line numbers; no semantic grading or claim that all read text was understood."
+}

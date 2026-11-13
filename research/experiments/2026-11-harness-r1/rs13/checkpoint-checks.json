@@ -1,0 +1,32 @@
+{
+  "checked_utc": "2026-11-13T10:26:51.199847+00:00",
+  "scope": "Service-blocked checkpoint; experiment NOT_RUN",
+  "shared_context": {
+    "status": "PASS",
+    "revision": 131
+  },
+  "producer_regression": {
+    "command": "python3 rs13/test-packet-handoff.py",
+    "exit_code": 0,
+    "tests": 4,
+    "proof_limit": "synthetic producer checks only; no native exam/material proof"
+  },
+  "project_checks": {
+    "command": "npm run verify:research",
+    "exit_code": 0,
+    "log_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/private/checkpoint-verify.log",
+    "log_sha256": "88edd2819eef6e6ce1fe510930c82b7659e88c4e10a5a7b6b31dcf6d71db380f",
+    "existing_known_gaps": 2
+  },
+  "python_ast": "PASS",
+  "review": "NOT_RUN",
+  "ready": false,
+  "json_unique_keys": "PASS",
+  "secret_scan": "PASS_NO_PATTERN_MATCH",
+  "private_permissions": {
+    "status": "PASS",
+    "directories": 422,
+    "files": 882,
+    "symlinks": "Existing auth references excluded; targets not opened or chmodded."
+  }
+}

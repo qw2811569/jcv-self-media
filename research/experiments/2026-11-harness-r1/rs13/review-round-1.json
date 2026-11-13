@@ -1,0 +1,20 @@
+{
+  "recorded_utc": "2026-11-13T11:29:29.809227+00:00",
+  "reviewed_commit": "34b9154d79106395b90cb7de47839ab89b8a5240",
+  "model": "Claude Opus 5.5, xhigh (TUI reported)",
+  "report_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/private/review-1-report.txt",
+  "report_sha256": "712022d5afbf47218a90be1eb6d93fe517f5d0f1e4c0dcf4acfc984a75b4aceb",
+  "complete_transcript_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/private/review-1-transcript.jsonl",
+  "complete_transcript_sha256": "5909920fcdaf6266598de9d75331c0c08c81a53a2e0d7e29d29fbc0774de3817",
+  "findings": {
+    "blocker": 1,
+    "major": 1,
+    "minor": 3
+  },
+  "all_must_fix_accepted": true,
+  "rounds_used": 1,
+  "rounds_allowed": 1,
+  "next_commit_review_required": true,
+  "disposition": "All five accepted; corrected code/receipts pending an added review round. No new model/content call.",
+  "ready_allowed": false
+}
