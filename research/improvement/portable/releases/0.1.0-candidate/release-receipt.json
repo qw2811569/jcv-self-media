@@ -1,0 +1,54 @@
+{
+  "approval_ref": "RS-15 brief：只授權 candidate 製包與格式試用；非新方法核准或正式採用",
+  "claude_skill_zip_bytes": 58814,
+  "claude_skill_zip_sha256": "e010b9c1afefa2d172a07f3b03e88ca63e21172388f20efc7a1d9889caea1687",
+  "limits_checked_at": "2026-11-13",
+  "manifest_sha256": "e7287b7c10b1d3eadca0fcf88645ef8a0212a602ae47de54180a1f5e8bd4afb4",
+  "not_proven": [
+    "平台上傳與原生載入",
+    "skill ZIP 數值上限與帳號可用性",
+    "完整研究／公平比較／品質改善",
+    "正式發布或教訓晉級",
+    "可信撤回索引"
+  ],
+  "package_id": "jcv-research-portable",
+  "package_sha256": "8155c0a6fc87f2b06f5a0fb971d477df8f444c68cad68a0c1d717f2bae97c1b3",
+  "package_version": "0.1.0",
+  "platform_adapter_sha256": {
+    "chatgpt": "2975ca50fac07fceda1e8a9b079e5cf97bf9c1dcf90c56346851dc0f216ba8f7",
+    "claude": "b5de5509dd6a54f38346ac60a0a5abd7e53c908d461c74b6cbd48ecaaf791ecc"
+  },
+  "platform_project_limits": {
+    "chatgpt": {
+      "file_limit_bytes": 512000000,
+      "files": 1,
+      "largest_bytes": 54997,
+      "min_file_limit": 5,
+      "status": "PASS_STATIC_PROJECT_LIMITS"
+    },
+    "claude": {
+      "file_limit_bytes": 30000000,
+      "files": 1,
+      "largest_bytes": 54997,
+      "min_file_limit": 1,
+      "status": "PASS_STATIC_PROJECT_LIMITS"
+    }
+  },
+  "release_channel": "candidate",
+  "release_commit_sha": "unknown：最終 Git commit 由包外 PR／Herdr 索引記錄",
+  "scan": {
+    "absolute_paths": "PASS",
+    "known_secret_patterns": "PASS",
+    "limits": "樣式掃描不證任意秘密不存在；未讀私密原件作內容比對",
+    "payload_files": 35,
+    "private_sources": "EXCLUDED_BY_GIT_ALLOWLIST"
+  },
+  "schema_version": "1.0",
+  "skill_metadata": {
+    "description_max": 200,
+    "name_chars": 22,
+    "name_max": 64
+  },
+  "skill_upload_numeric_limit": "unknown：官方 chat skill 文件未列數值，未套用 Project 的 30MB",
+  "source_commit_sha": "663e98e92241c8f814ccea050c0f4824b93d29a8"
+}

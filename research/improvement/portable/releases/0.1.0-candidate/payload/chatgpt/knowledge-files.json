@@ -1,0 +1,12 @@
+{
+  "files": [
+    {
+      "bytes": 54997,
+      "path": "knowledge.md",
+      "sha256": "fd1ba02174469a7d391402f7de9d6332d4795ba52f30baf454f6bbe3239bffc0"
+    }
+  ],
+  "instructions": "instructions.txt",
+  "platform": "ChatGPT Project",
+  "upload_only_listed_files": true
+}
