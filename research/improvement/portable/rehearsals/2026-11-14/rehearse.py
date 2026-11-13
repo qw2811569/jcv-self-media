@@ -1,4 +1,5 @@
 """RS-17 單次彩排；只用既有 Claude CLI 登入，不讀取憑證內容。"""
+import argparse
 import datetime
 import hashlib
 import importlib.util
@@ -13,7 +14,6 @@ BASE = Path(__file__).resolve().parent
 ROOT = BASE.parents[4]
 PORTABLE = ROOT / 'research/improvement/portable'
 RS11 = ROOT / 'research/experiments/2026-11-harness-r1/rs11'
-SCRATCH = ROOT / '.tmp/rs17/attempt-1'
 
 
 def sha(raw):
@@ -27,6 +27,10 @@ def save(path, value):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--attempt', type=int, choices=(1, 2), default=1)
+    args = parser.parse_args()
+    SCRATCH = ROOT / f'.tmp/rs17/attempt-{args.attempt}'
     # 包／題目固定；只要建立過考場，即使中途失敗也不允許覆用。
     SCRATCH.mkdir(parents=True, exist_ok=False, mode=0o700)
     packet, output = SCRATCH / 'runtime/packet', SCRATCH / 'runtime/output'
@@ -38,7 +42,8 @@ def main():
     assert credential.is_file(), 'existing approved login missing; no fallback'
     (home / '.credentials.json').symlink_to(credential)
 
-    release = PORTABLE / 'releases/0.1.0-candidate'
+    version = '0.1.0' if args.attempt == 1 else '0.1.1'
+    release = PORTABLE / f'releases/{version}-candidate'
     receipt = json.loads((release / 'release-receipt.json').read_text())
     assert sha((release / 'package.zip').read_bytes()) == receipt['package_sha256']
     files = {}
@@ -77,7 +82,7 @@ def main():
         '--output-format', 'stream-json', '--append-system-prompt',
         (packet / 'instructions.txt').read_text(), '-p', prompt]
     manifest = dict(
-        schema_version='1.0', task='RS-17', attempt=1, timeout_seconds=900,
+        schema_version='1.0', task='RS-17', attempt=args.attempt, timeout_seconds=900,
         started_at=datetime.datetime.now(datetime.timezone.utc).isoformat(),
         host=os.uname().nodename, cwd=str(packet), output=str(output),
         repository_commit=subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
