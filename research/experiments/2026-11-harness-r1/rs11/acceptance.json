@@ -17,5 +17,14 @@
   "executor_runs": 0,
   "hidden_questions_created": 0,
   "research_scores": 0,
-  "shared_p4_harness_accepted": false
+  "shared_p4_harness_accepted": false,
+  "delivery_status": "WAITING_ADDITIONAL_REVIEW",
+  "review_round_one": {
+    "reviewed_commit": "28a07fa8b49de1f2d3cee56df213fe36335dbbc1",
+    "major": 1,
+    "minor": 1,
+    "findings_fixed": true,
+    "final_fix_reviewed": false,
+    "additional_round_required": true
+  }
 }

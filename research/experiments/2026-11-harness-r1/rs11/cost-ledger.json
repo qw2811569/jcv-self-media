@@ -1,5 +1,5 @@
 {
-  "snapshot_utc": "2026-11-13T06:10:59.285908+00:00",
+  "snapshot_utc": "2026-11-13T06:32:01.060409+00:00",
   "hard_limit_agent_minutes": 330,
   "time_basis": "Conservative full elapsed role intervals; overlaps/waiting/startup/failures are charged, not exact inference time.",
   "rs8_rs9_carried_minutes": 161.40653938395184,
@@ -21,7 +21,7 @@
   "rs10_acceptance_and_failed_start_minutes": 5.9633,
   "prior_charged_minutes": 252.04677271728517,
   "rs11_lead_start_ms": 1794549097407,
-  "rs11_lead_minutes_at_snapshot": 24.569239213053386,
+  "rs11_lead_minutes_at_snapshot": 40.39422343343099,
   "claude_roles": [
     {
       "source": "claude-b-full-images-invocation.json",
@@ -56,22 +56,27 @@
   ],
   "canary_backend_upper_bound_minutes": 1.7781236290931701,
   "canary_timing_limit": "Estimated elapsed upper bound: own home receipt mtime to stop-file mtime plus 11 seconds (0.5s polling + 10s termination timeout rounded up). Completion was observed; exact process finish time unavailable. This removes post-exit waiting that was mistakenly counted at the previous snapshot, not active work.",
-  "charged_at_snapshot_minutes": 280.7061230431557,
+  "charged_at_snapshot_minutes": 306.2603905968666,
   "future_reserved_not_spent": [
     {
-      "role": "read-only review",
-      "minutes": 10
+      "role": "additional review only if Assistant grants a round",
+      "minutes": 8
     },
     {
-      "role": "lead wrap-up/proof/PR",
-      "minutes": 15
+      "role": "lead wrap-up",
+      "minutes": 5
     }
   ],
-  "snapshot_plus_reservations_minutes": 305.7061230431557,
-  "remaining_after_reservations_minutes": 24.293876956844315,
+  "snapshot_plus_reservations_minutes": 319.2603905968666,
+  "remaining_after_reservations_minutes": 10.739609403133386,
   "exact_inference_minutes": "unknown",
   "total_billed_usd": "unknown",
   "executor_runs": 0,
   "research_scored_runs": 0,
-  "final_supplement": "Final review/lead timing added to proof, without modifying final reviewed commit. Historical snapshots not reset."
+  "final_supplement": "Final review/lead timing added to proof, without modifying final reviewed commit. Historical snapshots not reset.",
+  "rs11_review": {
+    "start_ms": 1794550783634,
+    "end_ms": 1794551367391,
+    "minutes": 9.729283333333333
+  }
 }

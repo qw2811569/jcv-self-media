@@ -106,6 +106,7 @@ def main():
             allow=['Read', f'Edit(/{OUTPUT}/**)'],
             deny=['Bash','WebFetch','WebSearch','Agent','Task','Skill',
                   f'Edit(/{PACKET}/**)', f'Read(/{PACKET}/.git/**)', f'Read(/{OUTPUT}/.git/**)']))
+    settings.update(disableBundledSkills=True, disableClaudeAiConnectors=True, disableAgentView=True)
     (BASE / 'claude-settings.json').write_text(json.dumps(settings, indent=2) + '\n')
     (BASE / 'empty-mcp.json').write_text('{"mcpServers": {}}\n')
     save('evidence/preparation.json', dict(utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),

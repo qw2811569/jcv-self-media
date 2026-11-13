@@ -1,5 +1,5 @@
 Claude 路線 B 通過本輪考場驗收；Codex 路線 A 仍為 BLOCKED，因為 `codex exec` 不支援原定的同 app-server 負件。
-本人不用重登或補原件；若要開始做題，仍須由研究 owner 確認下面的模型／驗收判準變更，本張沒有開始做題。
+本人不用重登或補原件；交件尚待 Assistant 追加一輪修正複審，若要開始做題也仍須研究 owner 確認模型／驗收判準變更。
 
 2026-11-13，RS-11，開發機 `jcv-code-dev`。共用環境 check PASS，revision 131。只新增本目錄與本工作樹忽略的 `.tmp/rs11/`；沒有修改共用 Codex／Claude 設定、P4、正式機、系統套件或研究原計畫。沒有下載替代原件、取新行情、連 FinMind、建立帳號或使用新增付費 API；登入沿用核准的 credential symlink，主責沒有開啟、複製或 hash 憑證。
 
@@ -30,6 +30,14 @@ Claude 路線 B 通過本輪考場驗收；Codex 路線 A 仍為 BLOCKED，因�
 7. **看圖／交回：B PASS，A NOT_RUN。** [render](evidence/render.json) 綁原 PDF SHA、Chrome viewport／zoom 與三張新 PNG SHA；不是換原件，也未沿用 RS-10 驗收 home。第4頁表格標題與藍色圓角欄框、第7頁圖例順序／灰色最細帶、第8頁應用圖例／淺青細帶均與本輪截圖相符。完整原件、模型視覺讀值及交回報告保留在忽略路徑，Git 只留呼叫型態、hash 與有限視覺核對項，見[接受收據](evidence/claude-acceptance.json)。output 的固定標記由模型 Write、Read，控制端在程序結束後再次讀回一致。
 
 第8步沒有開始：沒有 H0 正式附件、暗考題、覆蓋表、方法作者、executor、研究評分或方法比較。既有失敗與 RS-10 的污染 home 均未刪除或改寫。
+
+## 複審修正：尚未 Ready
+
+唯一一輪 reviewer 已核對 `28a07fa` 的原始軌跡／PDF／圖片 payload 與收據，指出1項 major：`run-claude.py` 會沿用 home 並覆寫原始軌跡；以及1項 minor：`prepare.py` 少產生三個停用旗標。本輪實際 home 收據仍為全新，finding 針對未來重現入口，沒有把本輪隔離觀察改判失敗。
+
+兩項都已修正：簡式 launcher 在寫入／啟動前先拒絕既有軌跡、prompt、receipt，再由 `new_home` 建立空白 home；所有軌跡改用獨占建立。設定產生器補齊 `disableBundledSkills`、`disableClaudeAiConnectors`、`disableAgentView`。`check-launcher-guard.py` 以合成檔案與 `/usr/bin/false` 取代模型 CLI，重現舊版三種情況皆未拒絕，新版三種皆拒絕且保留證據；這只證 launcher 控制流程，不冒充模型隔離重驗。見 [before/after 收據](evidence/launcher-guard-regression.json) 與 [複審處理](review-disposition.md)。設定內容與已驗收候選相同，不重跑或改寫模型驗收紀錄。
+
+Brief 只允許一輪複審，該輪已記錄在舊 commit；修正版需要 Assistant 追加一輪後才能 Ready。沒有自行增加 review rounds，也未觸發自動合併。
 
 ## 保留的失敗與修正
 
