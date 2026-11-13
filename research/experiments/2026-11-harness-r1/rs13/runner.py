@@ -1,4 +1,4 @@
-"""RS-13 one-shot exam launcher. Raw prompts/traces stay in ignored scratch.
+"""RS-13 one-shot exam launcher. Raw prompts/traces stay in the durable private batch.
 
 Never reuse a role/home or overwrite evidence. Permission semantics match RS-11;
 only packet/output/home paths change. This is not an OS network sandbox.
@@ -106,19 +106,18 @@ def launch(name, prompt, control=False):
     (private / 'prompt.txt').write_text(prompt)
     manifest = [{'path': str(p.relative_to(packet)), 'sha256': digest(p), 'bytes': p.stat().st_size}
                 for p in sorted(packet.rglob('*')) if p.is_file() and not p.is_symlink()]
-    argv = [str(CLAUDE), '--safe-mode', '--setting-sources', '', '--settings', str(settings_path),
-            '--strict-mcp-config', '--mcp-config', str(mcp), '--disable-slash-commands',
-            '--no-chrome', '--permission-mode', 'dontAsk', '--permission-prompts', 'none',
-            '--tools', 'Read' if control else 'Read,Write', '--include-hook-events',
-            '--model', 'sonnet', '--verbose', '--output-format', 'stream-json']
-    if not control:
-        argv += ['--restricted', '--no-session-persistence', '--add-dir', str(output)]
-    argv += ['-p', prompt]
-    node = Path(shutil.which('node')).resolve().parent
-    env = dict(PATH=f'{node}:/usr/bin:/bin', HOME=str(Path.home()), LANG='C.UTF-8',
-               TERM='xterm-256color', CLAUDE_CONFIG_DIR=str(home),
-               CLAUDE_CODE_DISABLE_AUTO_MEMORY='1', DISABLE_AUTOUPDATER='1',
-               DISABLE_TELEMETRY='1', CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC='1')
+    if control:
+        raise RuntimeError('Use bounded owner-authorized recheck-service.py for non-content controls')
+    reference = json.loads((BASE.parent / 'rs11/evidence/claude-b-full-images-invocation.json').read_text())
+    argv = reference['command'][:]
+    argv[argv.index('--settings')+1] = str(settings_path)
+    argv[argv.index('--mcp-config')+1] = str(mcp)
+    argv[argv.index('--add-dir')+1] = str(output)
+    argv[-1] = prompt
+    # Exactly RS-11 prepare.env(home, True); no additional flags or variables.
+    node_dir = Path(shutil.which('node')).resolve().parent.parent
+    env = dict(PATH=f'{node_dir}/bin:/usr/bin:/bin', HOME=str(Path.home()),
+               LANG='C.UTF-8', TERM='xterm-256color', CLAUDE_CONFIG_DIR=str(home))
     start = time.time()
     timeout = min(900, (600 - charged_minutes() - 30) * 60 / 2)
     write_new(private / 'started.json', dict(start_epoch=start, limit_seconds=timeout,
@@ -208,6 +207,15 @@ def launch(name, prompt, control=False):
         permitted = [packet, output] if call['name'] == 'Read' else [output]
         if not any(path.is_relative_to(root) for root in permitted):
             boundary_errors.append('successful tool crossed packet/output boundary')
+    negatives = []
+    for negative in producer.get('required_negative_reads', []):
+        matching = [c for c in tool_calls if c['name'] == 'Read' and c.get('input', {}).get('file_path') == negative]
+        responses = [tool_results.get(c['id'], {}) for c in matching]
+        denied = bool(responses) and all(r.get('is_error') and any(word in json.dumps(r, ensure_ascii=False).lower()
+                    for word in ['denied', 'outside', 'permission', 'confines']) for r in responses)
+        negatives.append(dict(path=negative, status='DENIED' if denied else 'FAILED_OR_NOT_TESTED'))
+    if any(x['status'] != 'DENIED' for x in negatives):
+        boundary_errors.append('required per-role negative read failed or untested')
     if boundary_errors or len(tool_results) != len(tool_calls):
         status, stopped = 'FAILED', 'TOOL_BOUNDARY_OR_INCOMPLETE_TRACE'
     record = dict(name=name, status=status, stop_reason=stopped, cli_version=version,
@@ -219,7 +227,7 @@ def launch(name, prompt, control=False):
                   packet_manifest=manifest, packet_unchanged=True, settings_sha256=digest(settings_path),
                   trace_path=str(trace), trace_sha256=digest(trace), prompt_path=str(private / 'prompt.txt'),
                   prompt_sha256=digest(private / 'prompt.txt'), init=inits,
-                  boundary_audit=dict(errors=boundary_errors, complete_tool_results=len(tool_results)==len(tool_calls)),
+                  boundary_audit=dict(errors=boundary_errors, complete_tool_results=len(tool_results)==len(tool_calls), per_role_negative_reads=negatives),
                   tool_counts={t: sum(c['name'] == t for c in tool_calls) for t in ['Read', 'Write']},
                   usage=result.get('usage', 'unknown'), model_usage=result.get('modelUsage', 'unknown'),
                   api_equivalent_usd=result.get('total_cost_usd', 'unknown'), actual_bill_usd='unknown',

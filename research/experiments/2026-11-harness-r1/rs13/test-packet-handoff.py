@@ -25,8 +25,9 @@ class PacketHandoff(unittest.TestCase):
         producer.BASE.mkdir()
         (producer.BASE / 'packets').mkdir()
         (producer.BASE / 'preflight.json').write_text('{"status":"PASS"}')
-        for directory in ['common/h0', 'common/derived', 'custody/originals/r90', 'custody/originals/r97', 'private']:
+        for directory in ['common/h0', 'common/derived', 'custody/originals/r90', 'custody/originals/r97', 'private', 'homes/control/projects/synthetic']:
             (producer.SCRATCH / directory).mkdir(parents=True, exist_ok=True)
+        (producer.SCRATCH / 'homes/control/projects/synthetic/prior.jsonl').write_text('{}\n')
         for name in ['H0.md']:
             (producer.SCRATCH / 'common/h0' / name).write_text('synthetic preexisting guardrail')
         for name in ['source-cn.pdf', 'source-en.pdf', 'source.html']:
