@@ -40,13 +40,17 @@ def charged_minutes():
     external = SCRATCH / 'private/external-costs.json'
     if external.exists():
         minutes += sum(x['elapsed_seconds'] / 60 for x in json.loads(external.read_text()))
+    active = SCRATCH / 'private/external-active.json'
+    if active.exists():
+        for row in json.loads(active.read_text()):
+            minutes += (time.time() - row['start_epoch']) / 60
     return minutes
 
 
 def launch(name, prompt, control=False):
     if not name.replace('-', '').isalnum():
         raise ValueError('invalid role name')
-    if time.time() - START >= 8 * 3600 or charged_minutes() >= 280:
+    if (SCRATCH / 'private/STOP.json').exists() or time.time() - START >= 8 * 3600 or charged_minutes() >= 280:
         raise RuntimeError('STOP: budget guard leaves 20 agent minutes for closeout')
     version = subprocess.check_output([str(CLAUDE), '--version'], text=True).strip()
     if version != '2.1.323 (Claude Code)':
@@ -169,6 +173,28 @@ def launch(name, prompt, control=False):
     tool_calls = [c for e in events if isinstance(e.get('message'), dict)
                   for c in e['message'].get('content', [])
                   if isinstance(c, dict) and c.get('type') == 'tool_use']
+    tool_results = {c['tool_use_id']: c for e in events if isinstance(e.get('message'), dict)
+                    for c in e['message'].get('content', [])
+                    if isinstance(c, dict) and c.get('type') == 'tool_result'}
+    boundary_errors = []
+    for call in tool_calls:
+        response = tool_results.get(call['id'])
+        if response is None:
+            boundary_errors.append('missing tool result')
+            continue
+        if call['name'] not in (['Read'] if control else ['Read', 'Write']):
+            boundary_errors.append('unexpected tool')
+        if control or response.get('is_error'):
+            continue
+        path = Path(call.get('input', {}).get('file_path', ''))
+        if not path.is_absolute():
+            path = packet / path
+        path = path.resolve()
+        permitted = [packet, output] if call['name'] == 'Read' else [output]
+        if not any(path.is_relative_to(root) for root in permitted):
+            boundary_errors.append('successful tool crossed packet/output boundary')
+    if boundary_errors:
+        status, stopped = 'FAILED', 'TOOL_BOUNDARY_OR_INCOMPLETE_TRACE'
     record = dict(name=name, status=status, stop_reason=stopped, cli_version=version,
                   start_utc=dt.datetime.fromtimestamp(start, dt.timezone.utc).isoformat(),
                   end_utc=dt.datetime.fromtimestamp(end, dt.timezone.utc).isoformat(),
@@ -177,6 +203,7 @@ def launch(name, prompt, control=False):
                   packet_manifest=manifest, packet_unchanged=True, settings_sha256=digest(settings_path),
                   trace_path=str(trace), trace_sha256=digest(trace), prompt_path=str(private / 'prompt.txt'),
                   prompt_sha256=digest(private / 'prompt.txt'), init=inits,
+                  boundary_audit=dict(errors=boundary_errors, complete_tool_results=len(tool_results)==len(tool_calls)),
                   tool_counts={t: sum(c['name'] == t for c in tool_calls) for t in ['Read', 'Write']},
                   usage=result.get('usage', 'unknown'), model_usage=result.get('modelUsage', 'unknown'),
                   api_equivalent_usd=result.get('total_cost_usd', 'unknown'), actual_bill_usd='unknown',
