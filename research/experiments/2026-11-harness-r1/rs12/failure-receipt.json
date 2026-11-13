@@ -40,5 +40,10 @@
   "late_executor_elapsed_seconds": 83.90735721588135,
   "late_executor_api_equivalent_usd": 0.2336934,
   "correction_source": "Claude review round 1 of commit 5901b47925a09a36c757b2c06e3bca50d2774fa5; M1",
-  "all_late_cost_already_charged": true
+  "all_late_cost_already_charged": true,
+  "formal_answer_disposition": {
+    "r90-h0": "VOID_FOR_FORMAL_COMPARISON",
+    "r90-h1": "VOID_FOR_FORMAL_COMPARISON"
+  },
+  "retention": "Original answers, claims and traces retained unchanged for failure diagnosis/cost audit only; no patch-up, scoring, pooling with new runs or reuse as valid H0/H1."
 }

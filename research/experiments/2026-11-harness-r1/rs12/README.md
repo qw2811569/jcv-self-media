@@ -3,6 +3,8 @@
 
 # RS-12 停止收據
 
+本人要求的四項判斷集中於 [續跑判斷收據](continuation-receipt.md)：逐檔路徑缺口、兩次答案正式作廢、目前保守占用／剩餘預算、續跑步驟及可沿用材料。本票沒有重跑。
+
 查核日：2026-11-13（星期五）。研究交件與自有腳本輸出只寫指定工作樹的 `rs12/` 及忽略的 `.tmp/rs12/`；CLI、Herdr 與瀏覽器另維護自身 metadata，不宣稱全主機零寫入。共用環境 check PASS、revision 131，host 為開發機 `jcv-code-dev`。沒有修改全域 Codex／Claude 設定、其他 repo、正式機或任何研究規則，沒有上雲、建帳號、下載替代原件、取新行情、連 FinMind 或新增付費 API。
 
 ## 本人原文裁定與凍結來源
@@ -61,13 +63,13 @@ H1／H2 作者只收到原件、相同 H0、r90 任務與 H0 軌跡；彼此沒�
 
 [cost-ledger.json](cost-ledger.json) 是 Pi 的機械總帳：主責完整經過時間加各子角色完整經過時間，等待、重疊、失敗與閒置不扣除，作主動 agent 分鐘的保守上界；精確推論時間仍 unknown。開工以 UTC 07:31 保守起算，八小時日曆上限仍在；舊建考場時間只依本人本次裁定排除，舊帳不改。
 
-Git 總帳記快照及**尚未花的**收尾／Pi／Claude 複審預留，不把預留冒充實耗；最終實際補充、複審原文與 PR 位置放 proof／Ready details，避免唯一一輪複審後又改受審 commit。各 Claude `total_cost_usd` 是 API 等值；Codex／Pi 另保留原生 token metadata。訂閱不代表免費，實際帳單金額一律 unknown，累計 cache 讀取不是唯一 context 大小。
+[closeout-budget.json](closeout-budget.json) 補本次最後複審前的占用與剩餘，並明列含等待追加額度的保守算法。Git 總帳記快照及**尚未花的**收尾／Pi／Claude 複審預留，不把預留冒充實耗；最終實際補充、複審原文與 PR 位置放 proof／Ready details，避免最後一輪複審後又改受審 commit。各 Claude `total_cost_usd` 是 API 等值；Codex／Pi 另保留原生 token metadata。訂閱不代表免費，實際帳單金額一律 unknown，累計 cache 讀取不是唯一 context 大小。
 
 保留的非內容失敗包括：最初 Codex 附件保管者停在 trust 提示後改用任務獨立 home、preflight 收據整理遇到 `message` 是字串而非物件、HTML `read_text` 正規化換行造成驗證誤報、出題者初次使用缺少的 `python`／縮寫路徑及 PDF 字型解析器修正。全部在總經過時間內；preflight 原模型軌跡成功保存，只離線修收據整理，沒有模型重跑。[launcher-checks](launcher-checks.json) 保留同一真實串流的失敗重現及舊角色重用拒絕。executor 內容重跑及傳輸重試均為零。 歷史 runner 的 `initial_entries=[]` 與 `packet_unchanged=True` 是宣告欄位，不是獨立量測；啟動時已有登入 symlink，不能用空陣列宣稱啟動目錄全空。`packet_unchanged` 在偵測變更的失敗路徑也會寫 True，不能單憑此欄判未變。本輪以拒絕既有 home、實際工具事件及封包 SHA 前後核對補證；未改歷史收據或宣稱此序列化缺陷已修好。
 
 出題保管者的原計畫前置估時為四十分鐘。主責最初在 helper brief 自行估十五分鐘，後澄清按原表配置四十分鐘；這不是延長任何 executor 的十五分鐘硬限，也沒有更動三百總硬限或研究判準。
 
-專案 `npm run verify:research`、收據核對、Python compile、diff 與秘密模式掃描見 [checks](checks.json)。收據 PASS 只代表停止紀錄一致，不代表實驗通過。Claude 唯一一次方法／公平性複審將連同受審 commit 原文放 proof；因為未評分，不能宣稱「已驗證沒有同模型評分偏袒」。
+專案 `npm run verify:research`、收據核對、Python compile、diff 與秘密模式掃描見 [checks](checks.json)。收據 PASS 只代表停止紀錄一致，不代表實驗通過。Claude 第一輪發現時序 major，已修正；Assistant 依 [最後複審授權](final-review-authorization.json) 追加最後一輪。兩輪報告與各受審 commit 原文放 proof；因為未評分，不能宣稱「已驗證沒有同模型評分偏袒」。
 
 ## 可攜性與未證明
 

@@ -1,6 +1,6 @@
-# 唯一一輪複審與修正狀態
+# 第一輪複審與最後一輪授權
 
-Claude Opus 5.5 唯讀複審 `5901b47925a09a36c757b2c06e3bca50d2774fa5`，報告1項 major、4項 minor、沒有 blocker；原文與原始軌跡私密位置見 proof。本輪已由 `herdr-task reviewed` 記錄，額度1/1用完。
+Claude Opus 5.5 唯讀複審 `5901b47925a09a36c757b2c06e3bca50d2774fa5`，報告1項 major、4項 minor、沒有 blocker；原文與原始軌跡私密位置見 proof。本輪已由 `herdr-task reviewed` 記錄，當時額度1/1用完；本輪 Assistant 已用 review-more 追加最後一輪，native 回讀為1 of 2 used。
 
 | finding | 主責判斷與已做修正 | 複審狀態 |
 | --- | --- | --- |
@@ -10,4 +10,4 @@ Claude Opus 5.5 唯讀複審 `5901b47925a09a36c757b2c06e3bca50d2774fa5`，報告
 | m3：宣告欄位非量測 | 接受。README 限定 `initial_entries` 與 `packet_unchanged` 的宣告性質及失敗路徑缺陷，沒有改寫歷史收據或假稱 runner 已修好。 | 說明已套用，尚未重審 |
 | m4：source 與實際讀取媒介 | 接受。README 提醒兩份答案只讀截圖，source 列原 PDF 不等於直接回讀完成；只留失敗取證，不作研究答案或評分樣本。 | 說明已套用，尚未重審 |
 
-沒有追加內容執行、開暗考題、評分或變更研究規則。修正版的只讀一致性檢查不代替 fresh-eyes 複審；依本任務 Settings「Review rounds: at most 1」，須 Assistant 追加一輪才能覆核最新 commit 並送 Ready。這份文件不宣稱 major 已由 reviewer 簽結。
+沒有追加內容執行、開暗考題、評分或變更研究規則。修正版的只讀一致性檢查不代替 fresh-eyes 複審；Assistant 本輪已追加最後一輪，授權原文與四項收據要求見 final-review-authorization.json；補完收據後才提交最終版本受審。最後一輪結果會記錄在該 commit 與 proof，沒有 major 才送 Ready。這份受審前文件不預填 major 已由 reviewer 簽結。
