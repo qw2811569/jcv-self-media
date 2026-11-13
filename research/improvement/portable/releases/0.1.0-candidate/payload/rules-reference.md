@@ -7,18 +7,18 @@
 
 | 相對路徑 | 完整 commit SHA | SHA-256 | 用途／章節 |
 | --- | --- | --- | --- |
-| `research/PLAYBOOK.md` | `663e98e92241c8f814ccea050c0f4824b93d29a8` | `2894f87b067ddc17cfbf15fcacd2adf4fe782a24f001bc18f80d002f93d54e6a` | 狀態詞彙、橫切紀律、claim ledger、Phase 0／2 |
-| `RESEARCH.md` | `663e98e92241c8f814ccea050c0f4824b93d29a8` | `862025cbfce303a84600946c91e5f994028f9890d0379994bd9072ded706a5d1` | 現在的分工及正式引用邊界 |
-| `.claude/skills/sector-deep-dive/SKILL.md` | `663e98e92241c8f814ccea050c0f4824b93d29a8` | `aef18db6db8f6d77402e4f9b178bb0f39a71a92aab3a597fff63b9c698b58c36` | Preflight 與 Final exit；只作來源，不變更 skill |
-| `research/docs/harness-evolution/portable-design.md` | `663e98e92241c8f814ccea050c0f4824b93d29a8` | `c4bf8d1b7f6547a942ef77b2c88005a42b94afcdba1d278627599f59cd55e4c9` | §3–7、§10.1；建置與回流契約 |
-| `research/docs/harness-evolution/final-design.md` | `663e98e92241c8f814ccea050c0f4824b93d29a8` | `5d8558e3bb441bc390a94f2390ff20362823b69f268d45354557d38b287ec675` | §5 教訓生命週期 |
-| `research/experiments/2026-11-harness-r1/README.md` | `663e98e92241c8f814ccea050c0f4824b93d29a8` | `7615334acccea81d88524802f3bcc7fc3c8bc4083adb5df4f9108300ad18a2e8` | RS-6 必要原件不足，BLOCKED |
-| `research/experiments/2026-11-harness-r1/rs8/README.md` | `663e98e92241c8f814ccea050c0f4824b93d29a8` | `1d0d0c3641e07befb929af2dc38b61433c74e6e241953501a406d605bdfe118f` | 材料已核、隔離未驗 |
-| `research/experiments/2026-11-harness-r1/rs10/README.md` | `663e98e92241c8f814ccea050c0f4824b93d29a8` | `f04689d986524f9e1883b2c920348b454e0c2208747738469b1160fc075947d0` | 工具讀包外負件失敗 |
-| `research/experiments/2026-11-harness-r1/rs11/README.md` | `663e98e92241c8f814ccea050c0f4824b93d29a8` | `4be80e77b2becf1fcf65df59d776d270d0e80a98a5ce5914a6a329da5265bd44` | 不帶 pages 的 PDF 入口與視覺驗收 |
-| `research/experiments/2026-11-harness-r1/rs12/README.md` | `663e98e92241c8f814ccea050c0f4824b93d29a8` | `14c41398c8b38ef2e2fc10535cde6b02c4142a54424e0f13db787a79a14eaeaf` | 正式封包缺逐檔可讀路徑 |
-| `research/experiments/2026-11-harness-r1/rs13/README.md` | `663e98e92241c8f814ccea050c0f4824b93d29a8` | `3a666d156f628b95a29b08a2e7f0a4f51772888c3780dfece7012fe824eebcb6` | 全文與上下文驗收失敗 |
-| `research/experiments/2026-11-harness-r1/rs14/README.md` | `663e98e92241c8f814ccea050c0f4824b93d29a8` | `9109baf5e5373f342e4bc2a2da44d1a91dc87c9f57f4b6e0a731ff995869faf5` | 切段目錄通過；作者啟動器失敗，停止比較 |
+| `research/PLAYBOOK.md` | `f4de3f454f9a4ee6deedbbf98c146ef5fa5ac461` | `2894f87b067ddc17cfbf15fcacd2adf4fe782a24f001bc18f80d002f93d54e6a` | 狀態詞彙、橫切紀律、claim ledger、Phase 0／2 |
+| `RESEARCH.md` | `f4de3f454f9a4ee6deedbbf98c146ef5fa5ac461` | `862025cbfce303a84600946c91e5f994028f9890d0379994bd9072ded706a5d1` | 現在的分工及正式引用邊界 |
+| `.claude/skills/sector-deep-dive/SKILL.md` | `f4de3f454f9a4ee6deedbbf98c146ef5fa5ac461` | `aef18db6db8f6d77402e4f9b178bb0f39a71a92aab3a597fff63b9c698b58c36` | Preflight 與 Final exit；只作來源，不變更 skill |
+| `research/docs/harness-evolution/portable-design.md` | `f4de3f454f9a4ee6deedbbf98c146ef5fa5ac461` | `c4bf8d1b7f6547a942ef77b2c88005a42b94afcdba1d278627599f59cd55e4c9` | §3–7、§10.1；建置與回流契約 |
+| `research/docs/harness-evolution/final-design.md` | `f4de3f454f9a4ee6deedbbf98c146ef5fa5ac461` | `5d8558e3bb441bc390a94f2390ff20362823b69f268d45354557d38b287ec675` | §5 教訓生命週期 |
+| `research/experiments/2026-11-harness-r1/README.md` | `f4de3f454f9a4ee6deedbbf98c146ef5fa5ac461` | `7615334acccea81d88524802f3bcc7fc3c8bc4083adb5df4f9108300ad18a2e8` | RS-6 必要原件不足，BLOCKED |
+| `research/experiments/2026-11-harness-r1/rs8/README.md` | `f4de3f454f9a4ee6deedbbf98c146ef5fa5ac461` | `1d0d0c3641e07befb929af2dc38b61433c74e6e241953501a406d605bdfe118f` | 材料已核、隔離未驗 |
+| `research/experiments/2026-11-harness-r1/rs10/README.md` | `f4de3f454f9a4ee6deedbbf98c146ef5fa5ac461` | `f04689d986524f9e1883b2c920348b454e0c2208747738469b1160fc075947d0` | 工具讀包外負件失敗 |
+| `research/experiments/2026-11-harness-r1/rs11/README.md` | `f4de3f454f9a4ee6deedbbf98c146ef5fa5ac461` | `4be80e77b2becf1fcf65df59d776d270d0e80a98a5ce5914a6a329da5265bd44` | 不帶 pages 的 PDF 入口與視覺驗收 |
+| `research/experiments/2026-11-harness-r1/rs12/README.md` | `f4de3f454f9a4ee6deedbbf98c146ef5fa5ac461` | `14c41398c8b38ef2e2fc10535cde6b02c4142a54424e0f13db787a79a14eaeaf` | 正式封包缺逐檔可讀路徑 |
+| `research/experiments/2026-11-harness-r1/rs13/README.md` | `f4de3f454f9a4ee6deedbbf98c146ef5fa5ac461` | `3a666d156f628b95a29b08a2e7f0a4f51772888c3780dfece7012fe824eebcb6` | 全文與上下文驗收失敗 |
+| `research/experiments/2026-11-harness-r1/rs14/README.md` | `f4de3f454f9a4ee6deedbbf98c146ef5fa5ac461` | `9109baf5e5373f342e4bc2a2da44d1a91dc87c9f57f4b6e0a731ff995869faf5` | 切段目錄通過；作者啟動器失敗，停止比較 |
 
 接頭對應：Claude `references/` 為同版核心逐檔複本；兩端 `knowledge.md` 為同版核心依序串接。
 `instructions.txt` 只引導讀取，不另設研究判準。方法 → 摘錄 ID 見各卡。
@@ -26,7 +26,7 @@
 
 ## R-status · 狀態詞彙
 
-來源：`research/PLAYBOOK.md`，commit `663e98e92241c8f814ccea050c0f4824b93d29a8`，原文 L17–L24；狀態 `preexisting`。
+來源：`research/PLAYBOOK.md`，commit `f4de3f454f9a4ee6deedbbf98c146ef5fa5ac461`，原文 L17–L24；狀態 `preexisting`。
 
 <!-- 精確摘錄開始 -->
 ## 狀態詞彙（三套 status 分名，禁混用）
@@ -42,7 +42,7 @@
 
 ## R-review · 橫切紀律 #1b
 
-來源：`research/PLAYBOOK.md`，commit `663e98e92241c8f814ccea050c0f4824b93d29a8`，原文 L31–L50；狀態 `preexisting`。
+來源：`research/PLAYBOOK.md`，commit `f4de3f454f9a4ee6deedbbf98c146ef5fa5ac461`，原文 L31–L50；狀態 `preexisting`。
 
 <!-- 精確摘錄開始 -->
 1b. **不 solo 的可執行版**（2026-08-11（星期二）新增；原本只寫「三方對抗」是**原則**，而原則擋不住「先做完再補審」——6862 那一輪的族群版整份 solo 做完才想到要送審，兩位 reviewer 各 REJECT 一次，其中兩條是已提交程式裡的真 bug）：
@@ -70,7 +70,7 @@
 
 ## R-evidence · 橫切紀律 #2–9
 
-來源：`research/PLAYBOOK.md`，commit `663e98e92241c8f814ccea050c0f4824b93d29a8`，原文 L51–L64；狀態 `preexisting`。
+來源：`research/PLAYBOOK.md`，commit `f4de3f454f9a4ee6deedbbf98c146ef5fa5ac461`，原文 L51–L64；狀態 `preexisting`。
 
 <!-- 精確摘錄開始 -->
 2. **禁記憶數字**：持股％、股數、市佔、排名一律當「待驗」，實查最新申報文件（教訓：51%→實查 46.64%，NCI 連鎖重算）。
@@ -92,7 +92,7 @@
 
 ## R-ledger · claim ledger schema
 
-來源：`research/PLAYBOOK.md`，commit `663e98e92241c8f814ccea050c0f4824b93d29a8`，原文 L67–L76；狀態 `preexisting`。
+來源：`research/PLAYBOOK.md`，commit `f4de3f454f9a4ee6deedbbf98c146ef5fa5ac461`，原文 L67–L76；狀態 `preexisting`。
 
 <!-- 精確摘錄開始 -->
 ## claim ledger schema（`pipeline/sources.jsonl`）
@@ -110,7 +110,7 @@
 
 ## R-scope · Phase 0
 
-來源：`research/PLAYBOOK.md`，commit `663e98e92241c8f814ccea050c0f4824b93d29a8`，原文 L77–L86；狀態 `preexisting`。
+來源：`research/PLAYBOOK.md`，commit `f4de3f454f9a4ee6deedbbf98c146ef5fa5ac461`，原文 L77–L86；狀態 `preexisting`。
 
 <!-- 精確摘錄開始 -->
 ## Phase 0 · 盤點＋範圍宣告
@@ -128,7 +128,7 @@
 
 ## R-company · Phase 2
 
-來源：`research/PLAYBOOK.md`，commit `663e98e92241c8f814ccea050c0f4824b93d29a8`，原文 L93–L98；狀態 `preexisting`。
+來源：`research/PLAYBOOK.md`，commit `f4de3f454f9a4ee6deedbbf98c146ef5fa5ac461`，原文 L93–L98；狀態 `preexisting`。
 
 <!-- 精確摘錄開始 -->
 ## Phase 2 · 公司層深查（每檔逐一，先於建模）
@@ -142,7 +142,7 @@
 
 ## R-preflight · Preflight；完整基本面研究仍需兩份全文
 
-來源：`.claude/skills/sector-deep-dive/SKILL.md`，commit `663e98e92241c8f814ccea050c0f4824b93d29a8`，原文 L10–L18；狀態 `preexisting`。
+來源：`.claude/skills/sector-deep-dive/SKILL.md`，commit `f4de3f454f9a4ee6deedbbf98c146ef5fa5ac461`，原文 L10–L18；狀態 `preexisting`。
 
 <!-- 精確摘錄開始 -->
 ## Preflight（觸發後、進 Phase 0 前，只做偵察不產檔）
@@ -159,7 +159,7 @@ coverage matrix、entity map 等產檔動作屬 Phase 0，照 PLAYBOOK 做，不
 
 ## R-current-routing · 目前分工，不恢復 Qwen／GLM
 
-來源：`RESEARCH.md`，commit `663e98e92241c8f814ccea050c0f4824b93d29a8`，原文 L54–L55；狀態 `preexisting`。
+來源：`RESEARCH.md`，commit `f4de3f454f9a4ee6deedbbf98c146ef5fa5ac461`，原文 L54–L55；狀態 `preexisting`。
 
 <!-- 精確摘錄開始 -->
 模型重建另依 [`research/REPRODUCIBILITY.md`](research/REPRODUCIBILITY.md) 的 Python 版本、相依套件與平台限制執行；上述 ledger 與日期檢查不代表已重算模型。PLAYBOOK 的研究步驟與格式繼續沿用，但舊 Qwen／GLM 派工及 Desktop 路徑不代表現在可以啟用；當次分工與審查以目前 Herdr 任務及本人最新裁示為準。
@@ -169,7 +169,7 @@ coverage matrix、entity map 等產檔動作屬 Phase 0，照 PLAYBOOK 做，不
 
 ## R-lessons · §5；設計契約，非本次效果證明
 
-來源：`research/docs/harness-evolution/final-design.md`，commit `663e98e92241c8f814ccea050c0f4824b93d29a8`，原文 L130–L140；狀態 `preexisting`。
+來源：`research/docs/harness-evolution/final-design.md`，commit `f4de3f454f9a4ee6deedbbf98c146ef5fa5ac461`，原文 L130–L140；狀態 `preexisting`。
 
 <!-- 精確摘錄開始 -->
 ## 5. 教訓生命週期：先讀到、再驗動作、最後判效果
@@ -184,4 +184,3 @@ coverage matrix、entity map 等產檔動作屬 Phase 0，照 PLAYBOOK 做，不
 狀態為候選→限域試用→有效→暫停／退役，使用追加事件留原證據與替代原因。研究教訓正式晉級／退役由研究 owner 裁示，工程由 P4 Assistant 依授權收件；若涉及研究規則、既有具名審查或正式部署，就回到相應權限門。退役的是教訓注入，不刪歷史研究、裁示與原失敗。跨域轉移只成候選，對方另驗才能生效。
 
 <!-- 精確摘錄結束 -->
-

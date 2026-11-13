@@ -4,7 +4,7 @@ method_version: 0.1.0
 status: candidate
 validation_result: BLOCKED
 source_repo: qw2811569/jcv-self-media
-source_commit_sha: 663e98e92241c8f814ccea050c0f4824b93d29a8
+source_commit_sha: f4de3f454f9a4ee6deedbbf98c146ef5fa5ac461
 ---
 
 # 離線比較：BLOCKED／未證，禁止由本包啟動

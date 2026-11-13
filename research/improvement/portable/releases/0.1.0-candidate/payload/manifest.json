@@ -18,35 +18,35 @@
       "export_class": "approved-public-or-redacted",
       "path": "START-HERE.md",
       "role": "reference",
-      "sha256": "297fc0c2e0ff4becb3433423fae60dab47a2a72da7daa0b3fe7a10fd8b35b3d1"
+      "sha256": "70f1f221fe4c9f576388053e74e3f7787aa0fa5d7d12f48d8eb4f097ccc0c0e4"
     },
     {
       "bytes": 807,
       "export_class": "approved-public-or-redacted",
       "path": "chatgpt/instructions.txt",
       "role": "platform-adapter",
-      "sha256": "773424867c37412c620567e83add9b45e101936c66840c96bb079ac6d0b07027"
+      "sha256": "5d3abcd329834be8170f3d9678bfaa6af925537bae131897ec49f799c1c60e9c"
     },
     {
       "bytes": 275,
       "export_class": "approved-public-or-redacted",
       "path": "chatgpt/knowledge-files.json",
       "role": "platform-adapter",
-      "sha256": "3fceb1987e814ab9ba253f7d5d2941d4ee76f7dd86a94b4730a9703a0b990f18"
+      "sha256": "c51004bd5eb22ffca1cc901aaec22fef08f1941b2d79bd735ae50199cc105850"
     },
     {
-      "bytes": 54997,
+      "bytes": 54995,
       "export_class": "approved-public-or-redacted",
       "path": "chatgpt/knowledge.md",
       "role": "platform-adapter",
-      "sha256": "fd1ba02174469a7d391402f7de9d6332d4795ba52f30baf454f6bbe3239bffc0"
+      "sha256": "2a96641e99dcd07806fffb5c3960cc8066539ec53216a6570386a41f92ce8b9e"
     },
     {
       "bytes": 807,
       "export_class": "approved-public-or-redacted",
       "path": "claude/instructions.txt",
       "role": "platform-adapter",
-      "sha256": "773424867c37412c620567e83add9b45e101936c66840c96bb079ac6d0b07027"
+      "sha256": "5d3abcd329834be8170f3d9678bfaa6af925537bae131897ec49f799c1c60e9c"
     },
     {
       "bytes": 5847,
@@ -60,7 +60,7 @@
       "export_class": "approved-public-or-redacted",
       "path": "claude/jcv-research-candidate/references/START-HERE.md",
       "role": "platform-adapter",
-      "sha256": "297fc0c2e0ff4becb3433423fae60dab47a2a72da7daa0b3fe7a10fd8b35b3d1"
+      "sha256": "70f1f221fe4c9f576388053e74e3f7787aa0fa5d7d12f48d8eb4f097ccc0c0e4"
     },
     {
       "bytes": 1134,
@@ -88,21 +88,21 @@
       "export_class": "approved-public-or-redacted",
       "path": "claude/jcv-research-candidate/references/methods/offline-comparison.md",
       "role": "platform-adapter",
-      "sha256": "225fa28d3348dd6fc0e0ae8e271e10ddede1283294d7b94db94691c18b67e542"
+      "sha256": "a9fface731693346d95a0ba654251d2101692087f056343e37f1d9e6339f2d74"
     },
     {
       "bytes": 2513,
       "export_class": "approved-public-or-redacted",
       "path": "claude/jcv-research-candidate/references/methods/preexisting-evidence.md",
       "role": "platform-adapter",
-      "sha256": "c45ee3fa2ba78635efbc8b6b1badd8b09a925fa8cc98d32a15a74fe55a38dab1"
+      "sha256": "70a451547754d546c11f5f84d426890323e631ae63c78ef89b3e0a6983eed557"
     },
     {
       "bytes": 3353,
       "export_class": "approved-public-or-redacted",
       "path": "claude/jcv-research-candidate/references/methods/reading-operations.md",
       "role": "platform-adapter",
-      "sha256": "4bc6f250299baab74ece64947d5288d4764f3d3e27cea592e26790ccabfbd0d4"
+      "sha256": "9442bf821a5234039a75849f363ba5b99e2d243af2f2d813e1082dcf74bb621a"
     },
     {
       "bytes": 2869,
@@ -130,14 +130,14 @@
       "export_class": "approved-public-or-redacted",
       "path": "claude/jcv-research-candidate/references/release-notes.md",
       "role": "platform-adapter",
-      "sha256": "305172f323ca43a5567ba8b1b94bc1646601cc1b98dda36693b19a00df611f3e"
+      "sha256": "f2251fd3843014fde61b25e7bf4e680658a74f9bdb7cf74bc9556f25dc1a950e"
     },
     {
-      "bytes": 23203,
+      "bytes": 23202,
       "export_class": "approved-public-or-redacted",
       "path": "claude/jcv-research-candidate/references/rules-reference.md",
       "role": "platform-adapter",
-      "sha256": "16d86537cbf75d91b2c60b08293027f721c193793e4e0d2f854bd6a4ec160b44"
+      "sha256": "0a763a0728695cfcc3defefd02b0b4537482d1fce432e4c364b3144e7465c35d"
     },
     {
       "bytes": 2071,
@@ -151,21 +151,21 @@
       "export_class": "approved-public-or-redacted",
       "path": "claude/jcv-research-candidate/skill.md",
       "role": "platform-adapter",
-      "sha256": "eafa05dd7fd2554372acb0a9cab1144747c1a708816f93c7aacf87ca16acd06e"
+      "sha256": "15bbd30423306bffa16143108a2c3c19e5d98b4ab5fbcb7ec5e3524ff4a9ea60"
     },
     {
       "bytes": 277,
       "export_class": "approved-public-or-redacted",
       "path": "claude/knowledge-files.json",
       "role": "platform-adapter",
-      "sha256": "d11d6479e17a6791d3bf2620de6cf7ad603d72ad730abf76ef6bc6e3ec5063b1"
+      "sha256": "820fb3835e06aea885c4f0f50c1c3f7d0345d68d44a8228c5df4f70db7c4c989"
     },
     {
-      "bytes": 54997,
+      "bytes": 54995,
       "export_class": "approved-public-or-redacted",
       "path": "claude/knowledge.md",
       "role": "platform-adapter",
-      "sha256": "fd1ba02174469a7d391402f7de9d6332d4795ba52f30baf454f6bbe3239bffc0"
+      "sha256": "2a96641e99dcd07806fffb5c3960cc8066539ec53216a6570386a41f92ce8b9e"
     },
     {
       "bytes": 1134,
@@ -193,21 +193,21 @@
       "export_class": "approved-public-or-redacted",
       "path": "methods/offline-comparison.md",
       "role": "reference",
-      "sha256": "225fa28d3348dd6fc0e0ae8e271e10ddede1283294d7b94db94691c18b67e542"
+      "sha256": "a9fface731693346d95a0ba654251d2101692087f056343e37f1d9e6339f2d74"
     },
     {
       "bytes": 2513,
       "export_class": "approved-public-or-redacted",
       "path": "methods/preexisting-evidence.md",
       "role": "reference",
-      "sha256": "c45ee3fa2ba78635efbc8b6b1badd8b09a925fa8cc98d32a15a74fe55a38dab1"
+      "sha256": "70a451547754d546c11f5f84d426890323e631ae63c78ef89b3e0a6983eed557"
     },
     {
       "bytes": 3353,
       "export_class": "approved-public-or-redacted",
       "path": "methods/reading-operations.md",
       "role": "reference",
-      "sha256": "4bc6f250299baab74ece64947d5288d4764f3d3e27cea592e26790ccabfbd0d4"
+      "sha256": "9442bf821a5234039a75849f363ba5b99e2d243af2f2d813e1082dcf74bb621a"
     },
     {
       "bytes": 2869,
@@ -235,14 +235,14 @@
       "export_class": "approved-public-or-redacted",
       "path": "release-notes.md",
       "role": "reference",
-      "sha256": "305172f323ca43a5567ba8b1b94bc1646601cc1b98dda36693b19a00df611f3e"
+      "sha256": "f2251fd3843014fde61b25e7bf4e680658a74f9bdb7cf74bc9556f25dc1a950e"
     },
     {
-      "bytes": 23203,
+      "bytes": 23202,
       "export_class": "approved-public-or-redacted",
       "path": "rules-reference.md",
       "role": "reference",
-      "sha256": "16d86537cbf75d91b2c60b08293027f721c193793e4e0d2f854bd6a4ec160b44"
+      "sha256": "0a763a0728695cfcc3defefd02b0b4537482d1fce432e4c364b3144e7465c35d"
     },
     {
       "bytes": 2071,
@@ -252,7 +252,7 @@
       "sha256": "9b192e104ce0d55a1939feea14a7f1b8028bd210c55b551819b00b1efb7fa7be"
     }
   ],
-  "generated_at": "2026-11-13T21:23:34+08:00",
+  "generated_at": "2026-11-13T21:24:57+08:00",
   "method_ids_and_versions": [
     {
       "id": "preexisting-evidence",
@@ -298,7 +298,7 @@
   ],
   "revocation_index_ref": "unknown：尚無可信撤回索引，使用前交維護者確認",
   "schema_version": "1.0",
-  "source_commit_sha": "663e98e92241c8f814ccea050c0f4824b93d29a8",
+  "source_commit_sha": "f4de3f454f9a4ee6deedbbf98c146ef5fa5ac461",
   "source_repo": "qw2811569/jcv-self-media",
   "supersedes": []
 }

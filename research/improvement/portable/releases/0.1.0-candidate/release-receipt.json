@@ -1,9 +1,9 @@
 {
   "approval_ref": "RS-15 brief：只授權 candidate 製包與格式試用；非新方法核准或正式採用",
-  "claude_skill_zip_bytes": 58814,
-  "claude_skill_zip_sha256": "e010b9c1afefa2d172a07f3b03e88ca63e21172388f20efc7a1d9889caea1687",
+  "claude_skill_zip_bytes": 58813,
+  "claude_skill_zip_sha256": "cae13ad01ba14d05d2a65b2dd9607966682d9af2a6bcf4f3a80843c8ee277398",
   "limits_checked_at": "2026-11-13",
-  "manifest_sha256": "e7287b7c10b1d3eadca0fcf88645ef8a0212a602ae47de54180a1f5e8bd4afb4",
+  "manifest_sha256": "90aa331bf925dd0b9a79fc52522a038b8d670c14434c05504ce92c8e093d20a9",
   "not_proven": [
     "平台上傳與原生載入",
     "skill ZIP 數值上限與帳號可用性",
@@ -12,24 +12,24 @@
     "可信撤回索引"
   ],
   "package_id": "jcv-research-portable",
-  "package_sha256": "8155c0a6fc87f2b06f5a0fb971d477df8f444c68cad68a0c1d717f2bae97c1b3",
+  "package_sha256": "7a0e37fa2705b1e84caf8bc0a3825f7c973ceb5b7ae026dec4ab2f6bca1ea6c6",
   "package_version": "0.1.0",
   "platform_adapter_sha256": {
-    "chatgpt": "2975ca50fac07fceda1e8a9b079e5cf97bf9c1dcf90c56346851dc0f216ba8f7",
-    "claude": "b5de5509dd6a54f38346ac60a0a5abd7e53c908d461c74b6cbd48ecaaf791ecc"
+    "chatgpt": "cae6ae9ad717750e21114a2a9bbe2047213291989473f7e6931806c95be8a3c0",
+    "claude": "7458f0b1d82d0e4c65b05f6d91e94e70f58ed7c1e43604f8a9db022ed00ad957"
   },
   "platform_project_limits": {
     "chatgpt": {
       "file_limit_bytes": 512000000,
       "files": 1,
-      "largest_bytes": 54997,
+      "largest_bytes": 54995,
       "min_file_limit": 5,
       "status": "PASS_STATIC_PROJECT_LIMITS"
     },
     "claude": {
       "file_limit_bytes": 30000000,
       "files": 1,
-      "largest_bytes": 54997,
+      "largest_bytes": 54995,
       "min_file_limit": 1,
       "status": "PASS_STATIC_PROJECT_LIMITS"
     }
@@ -50,5 +50,5 @@
     "name_max": 64
   },
   "skill_upload_numeric_limit": "unknown：官方 chat skill 文件未列數值，未套用 Project 的 30MB",
-  "source_commit_sha": "663e98e92241c8f814ccea050c0f4824b93d29a8"
+  "source_commit_sha": "f4de3f454f9a4ee6deedbbf98c146ef5fa5ac461"
 }
