@@ -1,0 +1,17 @@
+{
+  "0.1.0": {
+    "source_commit_sha": "5c7b7831aa0231d4e247e3d3f832a6f3d0d237ed",
+    "tag": "portable-src/0.1.0-candidate",
+    "tag_object_sha": "3f72e1e3ee51a8a721806638dfba95415b76216b"
+  },
+  "0.1.1": {
+    "source_commit_sha": "c78676fec8fe34f195a913f5762f65ab59559655",
+    "tag": "portable-src/0.1.1-candidate",
+    "tag_object_sha": "27e5080f0eb764692d38322733143c91b8105ba5"
+  },
+  "0.1.2": {
+    "source_commit_sha": "e97575910a9db7c15bf55226ff0060248b5d63c9",
+    "tag": "portable-src/0.1.2-candidate",
+    "tag_object_sha": "b8e1dafa365226eaf39f814b684d7829e96dfdc2"
+  }
+}
