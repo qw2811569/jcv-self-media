@@ -1,0 +1,52 @@
+{
+  "status": "SEALED",
+  "sealed_utc": "2026-11-13T11:08:32.617289+00:00",
+  "custodian": "Independent Codex rs13-scoring t128; no variant authorship",
+  "reported_model": {
+    "family": "GPT-6 / Codex",
+    "exact_provider_backend_version": "not_exposed"
+  },
+  "test_count": 105,
+  "test_counts_by_case": {
+    "r90": 75,
+    "r97": 30
+  },
+  "requirement_group_count": 18,
+  "eligibility": {
+    "r90": "ELIGIBLE",
+    "r97": "ELIGIBLE",
+    "basis": "All authorized input hashes match; required source cells and support boundaries were checked. PDF review used authorized page images plus specified-page literal text and financial-statement cross-checks; no native PDF extractor installed. Full limits are in the sealed source-check."
+  },
+  "complete_coverage": true,
+  "unresolved_disagreements": [],
+  "files": [
+    {
+      "private_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/sealed/scoring/hidden-tests.json",
+      "sha256": "fb88827ad10d01e87d8fd35fe42eb191ff568411ae290cf74e990dda89031e58",
+      "bytes": 300179
+    },
+    {
+      "private_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/sealed/scoring/coverage-map.json",
+      "sha256": "eb940cf40c5c44f780ccdb02c22cbd7148881f03ab58f76baf3623dcf9586326",
+      "bytes": 8505
+    },
+    {
+      "private_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/sealed/scoring/source-check.md",
+      "sha256": "25a13a4137373399360c08a10fdb4495d5cabfbe11511f98122c1730f61db6b1",
+      "bytes": 6978
+    },
+    {
+      "private_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/sealed/scoring/sealed.tar.gz",
+      "sha256": "866b84050fe09cb0203b1927f13435a3a0d990a880ee1c94d903b5c1e01929c6",
+      "bytes": 21505
+    },
+    {
+      "private_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/sealed/scoring/sealed.tar.gz.sha256",
+      "sha256": "accc9e8c6f58099cacd080732da9a096e6e309751d368cb8bc8ec83fcef155fa",
+      "bytes": 80
+    }
+  ],
+  "reconstruction": "New seal explicitly authorized because prior private worktree files were lost. Old seal LOST_NOT_REUSED. Same fixed questions and criteria; new test subdivision is not a comparison with invalid RS-12 answers.",
+  "controller_hidden_content_access": "Hash bytes and preparation metadata only; no hidden-tests/coverage JSON parsing. Custodian screen may show authorized original-source extraction; controller is not a method author.",
+  "unseal_gate": "CLOSED until all four r90 outputs and Hc frozen, Pi anonymous package and explicit grading authorization."
+}

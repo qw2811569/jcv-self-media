@@ -1,0 +1,18 @@
+{
+  "utc": "2026-11-13T10:57:25.071333+00:00",
+  "state": "PREPARATION_IN_PROGRESS_AFTER_SERVICE_RESTORED",
+  "service": "rs11-control-1 COMPLETE",
+  "dry_run_packet": "same formal producer, 10 files; manifest/index agree; no native run yet",
+  "hidden_test_seal": "PENDING independent custodian",
+  "r90": {
+    "H0": "NOT_RUN",
+    "H1": "NOT_RUN",
+    "H2": "NOT_RUN",
+    "Hc": "NOT_RUN"
+  },
+  "r97": "NOT_RUN",
+  "semantic_grading": "NOT_RUN",
+  "review": "NOT_RUN",
+  "ready": false,
+  "prior_blocked_documents": "Historical checkpoints; current service gate has been superseded by explicit owner-authorized successful recheck."
+}
