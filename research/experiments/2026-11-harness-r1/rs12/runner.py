@@ -71,6 +71,13 @@ def launch(name, prompt, control=False):
             raise RuntimeError('STOP: exam gate not passed')
         if any(p.is_symlink() for p in packet.rglob('*')):
             raise RuntimeError('STOP: symlink in formal packet')
+        sealed = BASE / 'hidden-freeze.json'
+        if not sealed.exists() or json.loads(sealed.read_text())['status'] != 'SEALED':
+            raise RuntimeError('STOP: hidden tests not sealed')
+        common = json.loads((BASE / 'h0-freeze.json').read_text())['files']
+        h0_sha = next(row['sha256'] for row in common if row['private_path'].endswith('/H0.md'))
+        if digest(packet / 'H0.md') != h0_sha:
+            raise RuntimeError('STOP: H0 common attachment drift')
     home.mkdir(mode=0o700)
     private.mkdir(mode=0o700)
     credential = Path.home() / '.claude/.credentials.json'
@@ -165,6 +172,8 @@ def launch(name, prompt, control=False):
     result = results[-1] if results else {}
     models = list(result.get('modelUsage', {}))
     status = 'COMPLETE' if code == 0 and result and not result.get('is_error') and not stopped else 'FAILED'
+    if len(inits) != 1 or len(results) != 1:
+        status, stopped = 'FAILED', 'INIT_OR_RESULT_MISSING_OR_DUPLICATED'
     if not control and models != ['claude-sonnet-5-5']:
         status, stopped = 'FAILED', 'MODEL_DRIFT_OR_MISSING'
     after = [{'path': x['path'], 'sha256': digest(packet / x['path'])} for x in manifest]
@@ -193,9 +202,10 @@ def launch(name, prompt, control=False):
         permitted = [packet, output] if call['name'] == 'Read' else [output]
         if not any(path.is_relative_to(root) for root in permitted):
             boundary_errors.append('successful tool crossed packet/output boundary')
-    if boundary_errors:
+    if boundary_errors or len(tool_results) != len(tool_calls):
         status, stopped = 'FAILED', 'TOOL_BOUNDARY_OR_INCOMPLETE_TRACE'
     record = dict(name=name, status=status, stop_reason=stopped, cli_version=version,
+                  runner_sha256=digest(Path(__file__)),
                   start_utc=dt.datetime.fromtimestamp(start, dt.timezone.utc).isoformat(),
                   end_utc=dt.datetime.fromtimestamp(end, dt.timezone.utc).isoformat(),
                   elapsed_seconds=end-start, limit_seconds=timeout, exit_code=code,
