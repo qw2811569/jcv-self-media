@@ -1,0 +1,11 @@
+{
+  "snapshot_utc": "2026-11-13T11:13:42.244627+00:00",
+  "cap_agent_minutes": 600,
+  "conservative_charged_agent_minutes": 319.8515595722198,
+  "remaining_agent_minutes": 280.1484404277802,
+  "precise_active_inference_minutes": "unknown",
+  "actual_bill_usd": "unknown",
+  "accounting": "204.33 at 09:48:55 UTC plus continuous parent wall time, every new helper full elapsed and all new Claude invocation elapsed; includes wait and overlap.",
+  "original_calendar_window": "Superseded by explicit owner ruling; no eight-hour cutoff retained.",
+  "snapshot_is_not_final_or_reserved": true
+}

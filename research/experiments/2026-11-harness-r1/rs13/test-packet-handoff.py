@@ -46,6 +46,16 @@ class PacketHandoff(unittest.TestCase):
         return producer.SCRATCH / 'roles' / name / 'packet'
 
     def test_every_file_is_discoverable_and_index_is_inside_packet(self):
+        # Same synthetic inputs through the actual legacy producer reproduce the missing index.
+        legacy_spec = importlib.util.spec_from_file_location('legacy_rs12_producer', BASE.parent / 'rs12/prepare-role.py')
+        legacy = importlib.util.module_from_spec(legacy_spec)
+        legacy_spec.loader.exec_module(legacy)
+        legacy.BASE, legacy.ROOT, legacy.SCRATCH = producer.BASE, producer.ROOT, producer.SCRATCH
+        with contextlib.redirect_stdout(io.StringIO()):
+            legacy.prepare('legacy-before', 'executor', 'r90')
+        legacy_index = producer.SCRATCH / 'roles/legacy-before/packet/INPUTS.json'
+        self.assertFalse(legacy_index.exists())
+        print('Legacy producer same-fixture handoff check: FAIL (INPUTS.json missing; expected repro)')
         packet = self.prepare()
         inputs = json.loads((packet / 'INPUTS.json').read_text())['files']
         self.assertEqual({r['path'] for r in inputs}, {str(p.relative_to(packet)) for p in packet.rglob('*') if p.is_file()})
@@ -56,6 +66,7 @@ class PacketHandoff(unittest.TestCase):
         prompt = (producer.SCRATCH / 'private/unit-h0-prompt.txt').read_text()
         self.assertIn(str(packet / 'INPUTS.json'), prompt)
         self.assertNotIn('NEVER_COPY_THIS', ''.join(p.read_text() for p in packet.rglob('*') if p.is_file()))
+        print('Corrected producer same-fixture handoff check: PASS (all files indexed inside packet)')
 
     def test_case_input_selection_does_not_add_other_case(self):
         packet = self.prepare('unit-r97', 'r97')

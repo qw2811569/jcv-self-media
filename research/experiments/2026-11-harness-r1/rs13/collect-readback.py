@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 
@@ -18,6 +19,7 @@ def texts(value):
 
 
 def collect(name):
+    os.umask(0o077)
     invocation = json.loads((BASE / 'invocations' / f'{name}.json').read_text())
     trace = Path(invocation['trace_path'])
     if hashlib.sha256(trace.read_bytes()).hexdigest() != invocation['trace_sha256']:

@@ -1,0 +1,35 @@
+{
+  "version": "0.2.0-blocked",
+  "status": "candidate",
+  "validation_result": "BLOCKED",
+  "source_repo": "qw2811569/jcv-self-media",
+  "source_commit": "e972970bd6859c0caf38d7168270cf744f89cd28",
+  "files": [
+    {
+      "path": "START-HERE.md",
+      "sha256": "f93e7ce752f437a2473726fcd5813ae688ac586b07155ede8ba0e67681d3e4fb"
+    },
+    {
+      "path": "methods/offline-comparison.md",
+      "sha256": "9d082e21cb7e40d62fd73573aca60494aa3c203743581f21f822de07182edfe0"
+    },
+    {
+      "path": "rules-reference.md",
+      "sha256": "16f4084c40b83e4b2ed1c0a236ffc22a0348ed261a727df32bfab2e42e508b37"
+    },
+    {
+      "path": "self-check.md",
+      "sha256": "886b293f9a06f464d165c76305d0f75bb4a44e285dda4f265bc651621d03e47d"
+    },
+    {
+      "path": "output-template.md",
+      "sha256": "7839b9f924d1832f5f24df494fa39583dd2b7245d13d486e2dd08c9f82744306"
+    },
+    {
+      "path": "release-notes.md",
+      "sha256": "4a9f29ceae67258505dfd95d240c5d3d7e05fc1cc27133513e1589c6476c07ad"
+    }
+  ],
+  "private_materials_included": false,
+  "platform_adapters_tested": false
+}

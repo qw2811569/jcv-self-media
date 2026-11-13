@@ -1,0 +1,38 @@
+{
+  "task": "RS-13",
+  "status": "BLOCKED",
+  "utc": "2026-11-13T11:11:15.324373+00:00",
+  "gate": "native_original_pdf_readability",
+  "reason": "Both original PDFs returned pdftoppm is not installed in the actual accepted-settings dry-run. Only common screenshots were readable; no full financial text read occurred before stopping.",
+  "pdf_errors": [
+    {
+      "path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/roles/dry-run/packet/originals/303720260729E001.pdf",
+      "error": "pdftoppm is not installed. Install poppler-utils (e.g. `brew install poppler` or `apt-get install poppler-utils`) to enable PDF page rendering."
+    },
+    {
+      "path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/roles/dry-run/packet/originals/303720260729M001.pdf",
+      "error": "pdftoppm is not installed. Install poppler-utils (e.g. `brew install poppler` or `apt-get install poppler-utils`) to enable PDF page rendering."
+    }
+  ],
+  "path_handoff": "In-packet INPUTS.json successfully read and exact originals/ paths used; no directory listing or guessed basename needed.",
+  "controller_action": "Stopped after first unscored dry-run before any content/author/composer/grading dispatch; STOP sentinel retained.",
+  "content_runs": 0,
+  "unscored_dry_runs": 1,
+  "content_runs_voided": 0,
+  "third_rerun": false,
+  "criteria_changed": false,
+  "dependencies_installed": false,
+  "old_answers_candidates_sessions_reused": false,
+  "r90": {
+    "H0": "NOT_RUN",
+    "H1": "NOT_RUN",
+    "H2": "NOT_RUN",
+    "Hc": "NOT_RUN"
+  },
+  "r97": "NOT_RUN",
+  "semantic_grading": "NOT_RUN",
+  "lesson": "NOT_PRODUCED",
+  "method_winner": "NOT_PROVEN",
+  "historical_accepted_pdf_read": "RS-11/RS-12 receipts reported native PDF document successes with the same CLI version. This run does not reproduce that capability; cause of changed behavior UNKNOWN, not attributed to a confirmed update.",
+  "current_cli_version": "2.1.323 (Claude Code)"
+}

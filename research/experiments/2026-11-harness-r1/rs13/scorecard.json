@@ -1,0 +1,36 @@
+{
+  "result": "BLOCKED",
+  "reason": "Native PDF prerequisite failed",
+  "r90": {
+    "H0": {
+      "execution": "NOT_RUN",
+      "grade": "NOT_GRADED",
+      "serious_errors": null,
+      "coverage": null
+    },
+    "H1": {
+      "execution": "NOT_RUN",
+      "grade": "NOT_GRADED",
+      "serious_errors": null,
+      "coverage": null
+    },
+    "H2": {
+      "execution": "NOT_RUN",
+      "grade": "NOT_GRADED",
+      "serious_errors": null,
+      "coverage": null
+    },
+    "Hc": {
+      "execution": "NOT_RUN",
+      "grade": "NOT_GRADED",
+      "serious_errors": null,
+      "coverage": null
+    }
+  },
+  "r97": "NOT_RUN",
+  "development_gate": "NOT_EVALUATED",
+  "method_winner": null,
+  "scoring_seal": "CLOSED; no semantic grading",
+  "new_lesson": null,
+  "not_graded_is_not_zero": true
+}

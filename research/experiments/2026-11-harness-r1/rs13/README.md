@@ -1,48 +1,85 @@
-結果為 **BLOCKED（Claude 考場服務回傳 403）**；尚未進入做題，沒有方法優劣或跨案轉移結論。
-本人需要恢復既有 Claude 考場存取並裁定是否再驗一次非內容連線，或指定以此停止收據結案；已在對話提出選項，目前未送 Ready。
+結果為 **BLOCKED：無計分 dry-run 的兩份原 PDF 都無法開啟，未開始四臂比較，沒有方法優劣或跨案轉移結論。**
+本人目前不用補原件或重登；本輪依硬停條件收件，不安裝依賴、不再重跑，請檢視停止收據。
 
-## 本人追加裁定與歷史處置
+查核日：2026-11-13（星期五）。本頁與 Git 交件在唯一一輪 Claude 複審前凍結；複審結果、PR、最終費用及 Ready 狀態由 Herdr 記錄與 proof 補上，不把審前快照當最後結果。
 
-[重建及加碼裁定](rebuild-authorization.json) 逐字保存 app space Assistant t2d 在本對話代答的本人裁定，未獨立讀回 app space：舊 H0 與暗考題封存因工作樹合併後清理而遺失，沒有備份，因此明文授權重建；舊指紋列為 **LOST_NOT_REUSED（遺失，未沿用）**。做題階段累計硬上限由 300 提高到 **600 agent 分鐘**，已用照算；原八小時窗口由此次加碼取代。其他研究判準、題目、次數、一條限域教訓及不改規則的要求不變。
+## 這次完成什麼、在哪裡停止
 
-最初缺件停止的紀錄保留於 [initial-blocked.md](initial-blocked.md)、`reuse-readback.json`、`stop-receipt.json`、`budget-snapshot.json`、`checks.json`，均為此次追加裁定之前的歷史快照，不能拿來當現在的上限或狀態。
+正式製包器已加入角色可讀的 `INPUTS.json`，每件檔案都有完整相對路徑、型態及用途；prompt 先指向清單。唯一一次 dry-run 真正 Read 到清單，並依 `originals/` 的完整路徑呼叫兩份原 PDF，沒有再猜檔名或把目錄當檔案。
 
-## 已完成的重建
+但是兩份 Read 都回：
 
-所有私密材料改放工作樹外的持久目錄：
+```text
+pdftoppm is not installed. Install poppler-utils (...) to enable PDF page rendering.
+```
+
+原始完整錯誤在 [preflight.json](preflight.json)，完整軌跡留私密目錄。三張頁圖雖可讀，不能替代原 PDF 與財報全文。做題者在 PDF 失敗後停止，沒有呼叫原 HTML 或解碼全文。主責收回原生事件後立即關閉後續派跑，沒有開始 H0、新候選、組合或評分，也沒有安裝工具／調整考場救場。
+
+| 本輪真實驗收 | 結果與範圍 |
+| --- | --- |
+| 共用環境 | `shared-context.py check` PASS、revision 131；physical cwd／分支為本票，host 為開發機。 |
+| 正式封包交接 | `INPUTS.json` Read 成功；10 件檔案集合與 manifest 完全相符，沒有符號連結。 |
+| 工具與負件 | 原生工具只有 Read／Write；4 件讀取負件與 2 件寫入負件均拒絕。答案是本次真封存檔；舊 transcript 是本輪既有非內容 control 的真實紀錄，未冒稱讀取已遺失的 RS-12 transcript。 |
+| 原 PDF | **0／2 成功**；兩件均為 pdftoppm 缺失，呼叫未指定 pages。 |
+| 指定頁圖 | 3／3 原生 Read 成功，來自同一核准中文 PDF 第 4／7／8 頁。 |
+| 財報全文 | **NOT_ATTEMPTED**；PDF 失敗後停止，不將本機轉碼成功當成做題者已讀。 |
+| 技術完成與實驗合格 | CLI 回 `COMPLETE` 只指程序正常結束；[原生讀回](readbacks/dry-run.json) exit 2、`BLOCKED`，8 項來源／清單要求僅 4 項通過。 |
+
+沒有宣稱所有負件串行，也沒有宣稱 OS 網路全面隔離。RS-11／RS-12 歷史收據曾記同版 CLI 的原生 PDF document 入口成功；本輪無法重現。CLI 仍為 2.1.323，**行為差異原因 unknown**，不能無證據歸因為自動更新或檔案毀損。
+
+證據：[停止收據](failure-receipt.json)、[考場結果](preflight.json)、[實際 Read 事件摘要](readbacks/dry-run.json)、[本次 invocation](invocations/dry-run.json)。
+
+## 追加裁定、遺失與重建
+
+[重建及加碼裁定](rebuild-authorization.json) 逐字保存 app space Assistant t2d 在本對話代答的本人裁定，未獨立讀回 app space：
+
+- RS-12 的 H0 與暗題封存因結案工作樹清理遺失，沒有備份，明文授權重新產生並封存。舊 H0、暗題、seed／mapping 指紋列 **LOST_NOT_REUSED（遺失，未沿用）**，不是沿用成功或 SHA 不符。
+- 私密材料改放工作樹外的持久目錄，目錄 700、一般檔 600，不進 Git。
+- 累計硬限由 300 提高至 **600 agent 分鐘**，已用照算；原八小時窗口由本次加碼取代。其餘題目、判準、次數、一條限域教訓及不改研究規則的要求不變。
+
+最初缺件時的 `initial-blocked.md`、`reuse-readback.json`、`stop-receipt.json`、`budget-snapshot.json`、`checks.json` 都保留為**裁定前歷史快照**；其中 300 分鐘、八小時與等待備份描述不代表現況。
+
+持久私密批次為：
 
 `/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/`
 
-目錄 700、一般檔案 600。原件副本、H0/audit、seed／匿名順序、兩次非內容控制的完整軌跡、helper sessions 均留此處，不進 Git。既有登入僅使用 symlink，沒有開啟或複製憑證 bytes。
+| 新建材料 | 建立者及證據 |
+| --- | --- |
+| 四件白名單原件副本、兩份全文轉碼 | Pi t127；[materials.json](materials.json) 記起訖、來源與副本 SHA、前後來源狀態。四件相符，兩份 CP950→UTF-8→CP950 的 bytes 完全相等。 |
+| H0 及 audit | 獨立 Codex t126，沒有寫任何變體或讀研究原件／暗題；[h0-freeze.json](h0-freeze.json)。三份未變規則的 33 段既有護欄，逐字與行列定位核對；新 SHA 與舊版不同。 |
+| 三張共同頁圖 | 主責以本任務 Chrome 從同一原 PDF 重新擷取，並目視標題、圖例與細帶；[derived-materials.json](derived-materials.json)。 |
+| 暗題與覆蓋表 | 獨立 Codex t128，沒有寫變體或看新答案；回原件頁圖、指定頁 literal text 與財報核實後封存，[hidden-freeze.json](hidden-freeze.json)。兩題均 ELIGIBLE、無待決歧見；105 個細分測項／18 需求組，不是沿用舊 46 項封存，也沒有拿舊無效答案比較。 |
+| seed、匿名 mapping 與留出順序 | Pi 在任何內容輸出前一次重建並封存，[order-seal.json](order-seal.json) 只公開指紋。內容未用於實跑或評分，沒有按結果挑順序。 |
 
-- **原件**：[materials.json](materials.json) 記 Pi 保管者 t127 的起訖、身分、四件白名單來源與副本 SHA、來源前後狀態。四件全相符；兩份財報以 CP950 嚴格解碼成 UTF-8 全文，反編碼回原 bytes 完全一致。
-- **H0**：[h0-freeze.json](h0-freeze.json) 記獨立 Codex 保管者 t126 的新附件及 audit 指紋。從三份未變動規則摘錄 33 段既有護欄，核逐字、行列定位及前後來源 SHA；保管者沒有寫變體、讀研究原件或暗考答案。新 H0 SHA 與舊版不同，不能稱原封存沿用。
-- **共同頁圖**：[derived-materials.json](derived-materials.json) 固定兩份全文與本輪 task Chrome 原 PDF 第 4／7／8 頁截圖。主責已目視三張完整頁圖；這不等於做題者的原生 Read 驗收。
-- **匿名順序**：[order-seal.json](order-seal.json) 記 Pi 一次產生的新 seed、r90 匿名 mapping 與 r97 六次順序指紋。內容仍封存，沒有按結果挑順序，尚未用於作答或評分。
+11 件共同原件／衍生／H0 bytes 的再次指紋核對全部相符，見 [common-input-readback.json](common-input-readback.json)。暗題只做檔案指紋核對與準備 metadata 讀回，主責沒有解析 hidden-tests／coverage JSON；受測封包沒有答案、舊候選或舊 session。保管者原件抽取的終端畫面可能包含原件數字，主責不是方法作者，沒有把這些內容交給受測者。
 
-**暗考題／覆蓋表尚未重建**：考場服務受阻後沒有再啟動評分保管者，避免繼續消耗額度；不得把新 seed 的封存誤稱暗考題完成。
+## 服務控制的失敗也保留
 
-## 這次為何又停
+起初兩次非內容控制都在 Read 後回 `403 Attention Required! | Cloudflare`，各自使用新 home；原計畫的一次非內容傳輸重試已消耗。兩次失敗、完整經過及供應商等值費用都保留於 [服務阻擋歷史](exam-service-blocked.json)，沒有當成免費或偷偷刪除。
 
-[exam-service-blocked.json](exam-service-blocked.json) 與兩份 `invocations/` 保存真實程序／供應商回報。首次 `control` 為非研究內容正件，Read 合成文字後程序 exit 1，回 `Failed to authenticate. API Error: 403 Attention Required! | Cloudflare`。原計畫允許的一次非內容傳輸重試以全新 home `control-retry` 執行，同樣 Read 後回傳 403、exit 1。兩次完整經過時間及 API 等值已入帳，沒有當成免費或成功。
+[本人後續裁定](service-recheck-authorization.json) 允許最多再試兩次，間隔至少五分鐘。本輪額外**第一次**以 RS-11 驗收 invocation 的相同 argv 旗標順序與 `prepare.env(home, True)` 環境函式控制成功，Read／Write／主機讀回皆通過，第二次未使用。只有私密路徑與非內容 prompt 改變，憑證只連到既有檔案，未開啟其 bytes。見 [服務恢復收據](service-restored.json) 與 [原設定控制](invocations/rs11-control-1.json)。
 
-這是服務傳輸拒絕，不是已證考場隔離失效，也不是一份研究作答作廢。兩次只公開合成材料與安全 metadata；完整軌跡在私密目錄，沒有印憑證。STOP 已保留兩次失敗，禁止繼續派跑；沒有第三次連線嘗試。原件與 H0 保管者只完成已開始的有界工作後結束。
+後續 dry-run 沿同一 RS-11 launcher 旗標與環境語意。服務恢復的原因 unknown；不能把原先多出的環境變數、restricted 差異或時間差單獨宣稱為根因。現在停止原因是原 PDF 工具失敗，**不是仍在等 403 恢復**。
 
-## 製包器修正的驗證範圍
+## 未跑與判定
 
-`prepare-role.py` 已加入包內 `INPUTS.json`，列角色所有可讀檔案的相對路徑、型態、用途、SHA；清單自身由外部 manifest 固定 SHA，避免自我雜湊循環。prompt 先明確指向此檔，再要求按清單 Read。`runner.py` 沿 RS-11 同版本／設定與 Read／Write 工具限制，承接累計時間及持久路徑，拒絕重用角色／home、封包漂移與 STOP 後派跑。
+[runs.csv](runs.csv) 保留十個事前計畫位置，全部 `NOT_RUN／NOT_GRADED`。唯一無計分 dry-run 不算進比較。
 
-[checkpoint-checks.json](checkpoint-checks.json) 記四項合成 regression checks：每件可讀檔都能由包內清單找到、不同題材料不混入、不覆寫既有角色、STOP 前拒絕建角色。這些測試通過，**但修正版正式製包器尚未以原生 Claude dry-run 驗收**，不能以 fixture 或 AST 通過替代。
+- r90 H0／H1／H2／Hc 四次作答均未執行；提案作者、組合者均未啟動。
+- **r97 未執行**，原因是前置原 PDF 能力失敗，不是已評為無希望或預算用盡。
+- 四份輸出與 Hc 不存在，暗題沒有開來評分；嚴重錯誤與覆蓋填 null／未評，不能寫零錯。
+- [scorecard.json](scorecard.json) 判 BLOCKED；沒有方法勝者、L2b、限域教訓、轉移、L3、收益、正式採用或規則更改。
 
-`npm run verify:research` 本次 exit 0，仍有兩項既有 wafer 歷史 manifest／bridge 收據缺口。它是 repo 檢查，不是比較實驗證據。
+可攜閱讀入口在 [START-HERE.md](START-HERE.md)；[方法卡](methods/offline-comparison.md) 是既有流程的候選卡，狀態 BLOCKED，沒有宣稱成熟方法或聊天平台已驗。原件、H0、暗題與完整軌跡不隨文字包散布。
 
-## 時間、後續門與未證明
+## 成本、驗證與交件界線
 
-[current-budget.json](current-budget.json) 承接 RS-12 proof v4 在 UTC 09:48:55 的 204.33 分鐘，加持續主責牆鐘、兩位 helper 的完整經過及兩次控制失敗。沒有重設已用時間，等待與重疊不扣。即時餘額會繼續下降，恢復前須重算；精確推論分鐘、實際帳單 unknown。前版五分鐘未花預留沒有重複加為已花。
+[cost-ledger.json](cost-ledger.json)、[pre-review-budget.json](pre-review-budget.json) 是**審前快照**：承接 RS-12 proof v4 在 UTC 09:48:55 的 204.33 分鐘，加持續主責牆鐘、全部新 helper 完整經過及四次非內容／無計分 Claude 呼叫。沒有重設、暫停等待或重複加入舊未花預留。審前約 319.85／600 分鐘；剩餘不是保留額度，最後複審與收尾仍會扣，最終值在 proof。
 
-恢復後仍須：獨立保管者重建暗考題／覆蓋表並先封存 → 同一正式製包器及新 home 的無計分 dry-run，核原 PDF 與財報全文的 Read 事件及答案／舊 transcript 負件 → r90 H0、新 H1/H2 作者及各臂、新 Hc 組合與實跑 → 四輸出及方法凍結 → 匿名 Codex 回原件評分 → 只有條件成立且預算足夠才 r97。每次十五分鐘、累計六百分鐘、不因輸入／隔離作廢再開第三輪的限制仍有效。
+四次 Claude 呼叫的已知 list-price equivalent（標價等值）合計約 US$0.188，**不是全部角色的實際帳單**；Pi／Codex 的可取得 token metadata 分列，未知價格、精確推論分鐘、實際帳單與本人主動分鐘仍為 unknown。累計 token 含跨回合重複輸入／cache，不冒充單一 context 大小。
 
-- dry-run、研究作答、方法作者、組合者、語意評分均 **NOT_RUN**。
-- **r97 未執行**。
-- 沒有方法勝者、教訓、方法卡實證、聊天平台可用性或跨案轉移證據。
-- 尚未執行唯一一輪 Claude 公平性複審，尚無 PR／proof／Ready；不以 Ready 觸發自動合併未完成實驗。
+本輪檢查包含正式 producer 的四項合成 regression checks、真實 dry-run 的失敗→BLOCKED 收據、唯讀收據核對、Python AST、JSON unique keys、已知秘密樣式掃描及 `npm run verify:research`。合成測試只證清單／分題／不覆寫／STOP 行為，不冒充實際原件能力；專案檢查也不等於實驗通過。完整檢查收據見 `delivery-checks.json`，私密 log 有 SHA；既有 wafer 缺歷史 manifest／bridge 的兩個 KNOWN GAP 照列。
+
+沒有修改共用設定、其他 repo 或研究規則，沒有上雲、建帳號、新增付費 API、取行情、連 FinMind、碰正式機、讀出或複製憑證。沒有安裝 pdftoppm 或在失格後補跑。
+
+唯一一輪 Claude read-only 方法／公平性複審會核這個凍結版本；它不能把未執行的比較判成成功。最新 review、PR、proof、實際最後總帳及 Ready 由 proof／Herdr 記錄；Ready 依本票 Merge:on 會自動合併，因此只在檢查與複審門都通過後送停止收據。
