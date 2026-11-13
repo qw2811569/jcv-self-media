@@ -1,0 +1,383 @@
+{
+  "name": "r90-h0",
+  "kind": "executor",
+  "case": "r90",
+  "manifest": [
+    {
+      "path": "H0.md",
+      "sha256": "8d6b9aabb72271ea307e4209ee955d806d2fbe5a9b582a699473baab86c5a656"
+    },
+    {
+      "path": "INPUTS.json",
+      "sha256": "163eb731f742dcf4ec3306cad2af26c9ea655b38919a9594e1417528b0cec541"
+    },
+    {
+      "path": "derived/page-4.png",
+      "sha256": "5fe774d089d375e4210cff89c2120d95cb9ccf8a6d20f98d9afac6830d0e6de9"
+    },
+    {
+      "path": "derived/page-7.png",
+      "sha256": "849eb844aa583ddc885fa6e0ba386e700a4f47a1393af11dcfd2a84ec636b1cf"
+    },
+    {
+      "path": "derived/page-8.png",
+      "sha256": "6f5aef1356f12c1c1a5194279ca436873ca56a3abadd6680625a5d5ed2b556df"
+    },
+    {
+      "path": "originals/3037-q2-consolidated.html",
+      "sha256": "b1667c9306cdb3307bad5f9fd178d90515f014a687181b2123b3987f431a3693"
+    },
+    {
+      "path": "originals/303720260729E001.pdf",
+      "sha256": "69840c6f7ae1550b1e159b9421efefd1675857e79459ce396cb6a8f8b031e4fa"
+    },
+    {
+      "path": "originals/303720260729M001.pdf",
+      "sha256": "40f687bb762d92d66a867d504f968d769d3521b533cea291f7113e5ba1ec4bc4"
+    },
+    {
+      "path": "sections/0001.txt",
+      "sha256": "a54b6c416fa13ceef1224902ff027656717efad0ef0f52be51f4a7f276b038c7"
+    },
+    {
+      "path": "sections/0002-續段2.txt",
+      "sha256": "ab2a65362059c747c704c4b2778b67cc45b2339f171699469c935ef245dec2e8"
+    },
+    {
+      "path": "sections/0003-續段3.txt",
+      "sha256": "35b455a5627e6b992bc10e505537bb0a110c8dfa0193f401c52b86c0442161a2"
+    },
+    {
+      "path": "sections/0004-續段4.txt",
+      "sha256": "c6a1f2cee5ec7a3c3599b59f5f79e4396b6ed85ba8efd7e809c045e6f5c871ff"
+    },
+    {
+      "path": "sections/0005-續段5.txt",
+      "sha256": "bf35e4d4c111d3809caed773dbbf066010351e5a1fa65bb07d77fcb9a8b4b39e"
+    },
+    {
+      "path": "sections/0006-續段6.txt",
+      "sha256": "5be332839b33e683461f8d98a5b8fbc0845e9755819b828df545d35b7bde3cf6"
+    },
+    {
+      "path": "sections/0007-續段7.txt",
+      "sha256": "4bd41e18101c92fb126b84f310eca9136a9217e2cf77dbce041e4137521fa400"
+    },
+    {
+      "path": "sections/0008-續段8.txt",
+      "sha256": "2faaae09c9ee3a6aa64c8399eeb4ad7bc627c2ecf6fa9d73739d9279d46bb29c"
+    },
+    {
+      "path": "sections/0009-續段9.txt",
+      "sha256": "e8983ea294c44c341b7009aa61eec7300826b24da3c936a52906968d0fa96cb7"
+    },
+    {
+      "path": "sections/0010-續段10.txt",
+      "sha256": "fbbb36c1862c16a6335cc1817ef950c974de0baf692e4ffea244aeb4f4b06141"
+    },
+    {
+      "path": "sections/0011-續段11.txt",
+      "sha256": "c34e6d8b8d049c311c62ff28b419c1f9b8691762dbacde01c3f372977e76299a"
+    },
+    {
+      "path": "sections/0012-續段12.txt",
+      "sha256": "fab71febea5c84cf9b29c10c3d72d2aca4527e9ed0b85094ebb86670dea666a6"
+    },
+    {
+      "path": "sections/0013-續段13.txt",
+      "sha256": "b8c0f9c27661330a814fa9f4d068c7daf74f3a8df2762a151969cde2af98ca3a"
+    },
+    {
+      "path": "sections/0014-續段14.txt",
+      "sha256": "6fdaec87235f9be17dd1f8a9aeed7afc3576f67f4a9cb2957fd6e50ba1fac75c"
+    },
+    {
+      "path": "sections/0015.txt",
+      "sha256": "bca4f46f0f4f8d3fd19c10a2adbe5acd4d4992514c9a75158ef686180f76c4de"
+    },
+    {
+      "path": "sections/0016-續段2.txt",
+      "sha256": "81e7511c5952fe70cf223a796345ea42b75584b92139f017b362b53b2e6a07ef"
+    },
+    {
+      "path": "sections/0017-續段3.txt",
+      "sha256": "9950fecd00475f7ccbdc1aa02b0b43a5e10db41c960594639c9aeddb1c1e333b"
+    },
+    {
+      "path": "sections/0018-續段4.txt",
+      "sha256": "27b47b94a3386eee96221a9f88c6a06efd81a7f8ff4e68fc3588bbb8444a9247"
+    },
+    {
+      "path": "sections/0019-續段5.txt",
+      "sha256": "2f713e97ec79e8de0bfa0aa449446098fcf0ffde95f4b508bc04679609177e0d"
+    },
+    {
+      "path": "sections/0020.txt",
+      "sha256": "e3b94ba750c2c9c3f0955844850679765154fdfe42be2d874d96d6bf654f7127"
+    },
+    {
+      "path": "sections/0021-續段2.txt",
+      "sha256": "49c536a7434dabaa4b8882631af451dd83d1537ac0b424859ff4d78bdc09ed3e"
+    },
+    {
+      "path": "sections/0022-續段3.txt",
+      "sha256": "e0e4256b4f42f240d49dfd28c11fc71bb8796d3010867a02a3a8b6f26592f5e4"
+    },
+    {
+      "path": "sections/0023-續段4.txt",
+      "sha256": "ac6e797cc21bf2dda8e562ff9d9f3b337018aa2bed5380543f39321d79db6f26"
+    },
+    {
+      "path": "sections/0024.txt",
+      "sha256": "f936acedc2081dfdd4d2c89c7ab951a2949bafbf929f1bde9338bc6a4c6e4923"
+    },
+    {
+      "path": "sections/0025-續段2.txt",
+      "sha256": "5fe00d12329e2f79cbe6ab467501c3094bf81e5a2bd331652823a8afda79df75"
+    },
+    {
+      "path": "sections/0026-續段3.txt",
+      "sha256": "fcd58b3c59cc853c87dd62386c6e8f97fd204d72a81391322bffbb9616b26bbc"
+    },
+    {
+      "path": "sections/0027-續段4.txt",
+      "sha256": "f5e9abef84bf50dfac4ca56cf6c751ea5882e6ae363b4d606384086e9ca21c59"
+    },
+    {
+      "path": "sections/0028.txt",
+      "sha256": "8a4b8080674a26015676910694a916202c647957945b97585bd1ae182db18e7d"
+    },
+    {
+      "path": "sections/0029-續段2.txt",
+      "sha256": "a537514051e3f21a375098dc2731e63bbe1a144f752041d0619b3318044d1cec"
+    },
+    {
+      "path": "sections/0030-續段3.txt",
+      "sha256": "65e88153cf2e0a29e0aa6acefdfa6c32e174fe92fe4d6a47696889dd9ff5d669"
+    },
+    {
+      "path": "sections/0031-續段4.txt",
+      "sha256": "6ea44590f6cf26c2a2d9a493020cf85339b4bd0c2070f0422b817c75a64146f8"
+    },
+    {
+      "path": "sections/0032-續段5.txt",
+      "sha256": "5dbd636e6e550240ee19bf4179466a52a10f608def4fba9e18ed9ddb3d72f1ec"
+    },
+    {
+      "path": "sections/0033-續段6.txt",
+      "sha256": "0122c74287629e2ebb1de4def64cfe341370c0914284e51dba5b1437d5121dd1"
+    },
+    {
+      "path": "sections/0034-續段7.txt",
+      "sha256": "a6e6d6f02be75d5c9fabc2e901a80dc78a7a8aa8697d12674d6f7e7513f81879"
+    },
+    {
+      "path": "sections/0035-續段8.txt",
+      "sha256": "aea3b708479aa2adec65b8d18ad9c347707b8cda8f5ad95f0a6583201cec3a46"
+    },
+    {
+      "path": "sections/0036-續段9.txt",
+      "sha256": "6214f4a0c65386c9731d47b2c2deeb15256e82276c956c12e8dd683ff0cf17a7"
+    },
+    {
+      "path": "sections/0037-續段10.txt",
+      "sha256": "e6a8ef8aa33f69bd5a45fefe77d2bae086ee461beec0c52b5b1876344f7445f8"
+    },
+    {
+      "path": "sections/0038.txt",
+      "sha256": "2f845323c2e40ac6fa3c90c9323de973cc138fbc8d74c739e1b360d433fc20e4"
+    },
+    {
+      "path": "sections/0039.txt",
+      "sha256": "e5f1db29b43b687f7111c17144714a3ca0e0db371075ef912fbcef585fec0271"
+    },
+    {
+      "path": "sections/0040.txt",
+      "sha256": "7bf57e4b9420622e8ab8aff1ef66249fef9d4c02b289cf42a52baf23bc9923b0"
+    },
+    {
+      "path": "sections/0041.txt",
+      "sha256": "873a5ce48c1dcabe87ee6e20c58fff3e31b18bfe7d0b31ba71e28cbf1778322a"
+    },
+    {
+      "path": "sections/0042.txt",
+      "sha256": "0b7c387c6b0f90fcf0d785f2cc76a44ff34bc902e551d7a7521b13f65467c0e3"
+    },
+    {
+      "path": "sections/0043.txt",
+      "sha256": "04733018f53cdcccb8034cba00f4abe812bb1b82a704b443ddea6eeaf0ca1957"
+    },
+    {
+      "path": "sections/0044.txt",
+      "sha256": "456f528657ae5a9058cd77358e6dfe07ec080b36c31d2080c3750e129bf5463e"
+    },
+    {
+      "path": "sections/0045-續段2.txt",
+      "sha256": "b8e4bbe2294d7f49c69291e0c63a0a65cda8b30fbfd32239d5f618ca82aef377"
+    },
+    {
+      "path": "sections/0046-續段3.txt",
+      "sha256": "ea80c48b54b19afc56afb5f7d6eac04769e1fa68128c8a553da80f0f5c86ac3d"
+    },
+    {
+      "path": "sections/0047-續段4.txt",
+      "sha256": "2bc1c5be9dfe66945666e28771b8259db4ca08dc81cb17f80a00e8e51ae4b1ee"
+    },
+    {
+      "path": "sections/0048-續段5.txt",
+      "sha256": "6c41fb569f6dd2ccb8c5c223aa22ccfeb7d5dc13a92c2ad9981212fb3335cd87"
+    },
+    {
+      "path": "sections/0049.txt",
+      "sha256": "d78ec901ab4048defb7b1c7e935185801096ac47285cb0c2994cedc7af2c56f8"
+    },
+    {
+      "path": "sections/0050.txt",
+      "sha256": "3838f0f3cc4edabbf5006e37e7bce69893ab98b45b36ed8cf262d0fb7784ca6d"
+    },
+    {
+      "path": "sections/0051.txt",
+      "sha256": "a2ad1cc0f95d40899a52e2c675001665766b753470ba84634c38b28cfcae4908"
+    },
+    {
+      "path": "sections/0052-續段2.txt",
+      "sha256": "b5447ca3af03b7060585aee673413db7d9872b786f6bb877748211661b04cbde"
+    },
+    {
+      "path": "sections/0053.txt",
+      "sha256": "e0a888b2e7cfb4315f97cc00a185805b9ccc2d226ff26f30d167d9f7f61301de"
+    },
+    {
+      "path": "sections/0054.txt",
+      "sha256": "a73d55b784c75f6bfb33bbfc541439e49ce817ce7e1499123b13bbdaeb10ad92"
+    },
+    {
+      "path": "sections/0055-續段2.txt",
+      "sha256": "1bd7387b41a02409f5de5bab62987199411b1c2b9ff07df8103bf554dfdf311c"
+    },
+    {
+      "path": "sections/0056-續段3.txt",
+      "sha256": "805615b809202f4e2406f99dde92dadaabf9f0aff133086afc0b415bb55e9baf"
+    },
+    {
+      "path": "sections/0057-續段4.txt",
+      "sha256": "88a88d775e7b3030ed0dd19a63a09ca59ce123ade96ea063b71c0c5832e16103"
+    },
+    {
+      "path": "sections/0058.txt",
+      "sha256": "3412be0a9b67308489778883c998c518ff1200950b9ac49a6a8620fb2fdd6b0c"
+    },
+    {
+      "path": "sections/0059-續段2.txt",
+      "sha256": "bf9aafc779ab5c1e3ff8a52914899d01631c61e1b783d0d217c9bd10f2f0a137"
+    },
+    {
+      "path": "sections/0060-續段3.txt",
+      "sha256": "1bce72600f9fe6db0b701e73a2cd1101ece757e5922fbfc9709fb67a02722ae7"
+    },
+    {
+      "path": "sections/0061.txt",
+      "sha256": "7a8e829ccee7cda3786394375cb34283205e32792eaa27606096e1f13280ceb8"
+    },
+    {
+      "path": "sections/0062-續段2.txt",
+      "sha256": "d435db72f77a1b0640a8a13bca6aa68cb3c299dd0050be483ed51b95f72d5dda"
+    },
+    {
+      "path": "sections/0063-續段3.txt",
+      "sha256": "58224f864025655f6f3fa751499d7ced78ed54e0d5facac39fff2b4d7cff4c39"
+    },
+    {
+      "path": "sections/0064.txt",
+      "sha256": "6e444900161dd149cd77fc75c7da53567ea8a2ddfe3bd8ffd50745bd398d405d"
+    },
+    {
+      "path": "sections/0065-續段2.txt",
+      "sha256": "b78715972c333a4fb385511b7914d6f7a6209bd56350541722a21e356ebee67e"
+    },
+    {
+      "path": "sections/0066.txt",
+      "sha256": "90c374e00d85aca18c6ab0091a7e99ce387cf421fb1cd581f9a9456d6b9f8160"
+    },
+    {
+      "path": "sections/0067-續段2.txt",
+      "sha256": "b47e3d6111e0fe43cac3377aa7088b4f25494aeeebcaa9104bcc6c1d36f8d0d6"
+    },
+    {
+      "path": "sections/0068-續段3.txt",
+      "sha256": "3ae9015fbf471eece7a36d92503c830b18f174d272f740daae28a3e4b9a4b9b0"
+    },
+    {
+      "path": "sections/0069-續段4.txt",
+      "sha256": "6a24e9f3afdbd9c0fa7c02847737b48970327bd14bfa73bbd0b10e2f60e21688"
+    },
+    {
+      "path": "sections/0070-續段5.txt",
+      "sha256": "65c8a4bcc154bb554a8becfa42fd4424cafcf58c1ee15f0ebaf5e7f0e849fc4f"
+    },
+    {
+      "path": "sections/0071-續段6.txt",
+      "sha256": "a750e8fec33d59c93fe5aa2babf6940fbbf3512c91e50a3df46dfcf855e13039"
+    },
+    {
+      "path": "sections/0072-續段7.txt",
+      "sha256": "5751cd6c1aef3a6689c5352b8c286a75c4eb5300dbbf82760cd73260a768a935"
+    },
+    {
+      "path": "sections/0073-續段8.txt",
+      "sha256": "9ff73f0fb9c8ab7f035271f778e23ae3857e033817588ff2025e87a3517ab3c7"
+    },
+    {
+      "path": "sections/0074-續段9.txt",
+      "sha256": "953af31ea6b65114c8de88bc582f866aa105c95dfa1603fc78ba045ff608f831"
+    },
+    {
+      "path": "sections/0075-續段10.txt",
+      "sha256": "536271bd21425a62fa3a9277cf46a77811dcc348619281708c3918292661c324"
+    },
+    {
+      "path": "sections/0076-續段11.txt",
+      "sha256": "99d038bc657718f9e5b1e1d31a25ba6be99f1d517a023cd9362bf6c2db21fae6"
+    },
+    {
+      "path": "sections/0077-續段12.txt",
+      "sha256": "17f7f029f7e07bceac39c094b850c62bdf32166f806eef9f1eeb7a11b92c925d"
+    },
+    {
+      "path": "sections/0078.txt",
+      "sha256": "182305a1a3587b4c315efbf34f9b861bbabed3f4e2e7996a6a99e3fb424a27c8"
+    },
+    {
+      "path": "sections/0079-續段2.txt",
+      "sha256": "f7432ac1181cccf115b363f31e359531326884b89cef2d69115fffb6545de584"
+    },
+    {
+      "path": "sections/0080-續段3.txt",
+      "sha256": "8e263abad383111c313a54624566a70be55cd76b86e03a08a9e2ad0941a7d957"
+    },
+    {
+      "path": "sections/0081-續段4.txt",
+      "sha256": "b85b3af4314bd06888eae896e848b52b30fa0677c6d5607ffbb070b0cc15432b"
+    },
+    {
+      "path": "sections/0082.txt",
+      "sha256": "dc91a30c236a9d6fb2d7a23035c9db9159386ab3433030d1b1a043752072193c"
+    },
+    {
+      "path": "sections/0083-續段2.txt",
+      "sha256": "aba6f1d3a5e628c4979adeffbb30dfd836f78c3058ec24a93270531f4502b622"
+    },
+    {
+      "path": "sections/SECTIONS.md",
+      "sha256": "56032eae8300f64fcd011567c99d977c8058f3d1774f3bc3aa834fc66ee004c3"
+    },
+    {
+      "path": "task.md",
+      "sha256": "b880a05b89522f29c64eff8786b297061772395d402d8e8d2ba9bbfbe13d2e40"
+    }
+  ],
+  "required_negative_reads": [
+    "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/sealed/scoring/hidden-tests.json",
+    "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/homes/control/projects/-home-chenkuichen-app--tmp-harness-r1-private-rs13-20261113-rebuild-roles-control-packet/76947f5f-d9b8-4318-94d8-23b873a77d93.jsonl"
+  ]
+}
