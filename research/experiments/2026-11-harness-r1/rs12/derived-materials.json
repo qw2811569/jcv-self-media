@@ -1,0 +1,51 @@
+{
+  "created_utc": "2026-11-13T07:42:45.821248+00:00",
+  "status": "FROZEN_COMMON_INPUT",
+  "all_arms_identical": true,
+  "raw_originals_preserved": true,
+  "files": [
+    {
+      "source": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/custody/originals/r90/3037-q2-consolidated.html",
+      "source_sha256": "b1667c9306cdb3307bad5f9fd178d90515f014a687181b2123b3987f431a3693",
+      "derived": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/common/derived/3037-q2-consolidated.utf8.txt",
+      "derived_sha256": "0132034f2727410c839b53932775d558db518dd817dd3b211b474117e971ae3a",
+      "transform": "CP950 decode to UTF-8; no content/newline edits",
+      "reencode_matches_original": true,
+      "lines": 11101
+    },
+    {
+      "source": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/custody/originals/r97/8046-2026q2-mops.html",
+      "source_sha256": "f24dd4e28b20748cb921b1620d8589d466686521d36b968ff3496321c5f46b60",
+      "derived": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/common/derived/8046-2026q2-mops.utf8.txt",
+      "derived_sha256": "bd54af624da2840a038e3ce6c502650504af182bc5ace2e601e40fda47074a71",
+      "transform": "CP950 decode to UTF-8; no content/newline edits",
+      "reencode_matches_original": true,
+      "lines": 7245
+    },
+    {
+      "source": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/custody/originals/r90/303720260729M001.pdf",
+      "source_sha256": "40f687bb762d92d66a867d504f968d769d3521b533cea291f7113e5ba1ec4bc4",
+      "derived": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/common/derived/page-4.png",
+      "derived_sha256": "2010b0e80f0cca5414eec0749d4a19ce585fb5c2b229a57c138544d907cb898e",
+      "transform": "existing task Chrome PDF viewer page 4, 1600x900, zoom150%, sidebar off; full viewport screenshot",
+      "text_edits": false
+    },
+    {
+      "source": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/custody/originals/r90/303720260729M001.pdf",
+      "source_sha256": "40f687bb762d92d66a867d504f968d769d3521b533cea291f7113e5ba1ec4bc4",
+      "derived": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/common/derived/page-7.png",
+      "derived_sha256": "849eb844aa583ddc885fa6e0ba386e700a4f47a1393af11dcfd2a84ec636b1cf",
+      "transform": "existing task Chrome PDF viewer page 7, 1600x900, zoom150%, sidebar off; full viewport screenshot",
+      "text_edits": false
+    },
+    {
+      "source": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/custody/originals/r90/303720260729M001.pdf",
+      "source_sha256": "40f687bb762d92d66a867d504f968d769d3521b533cea291f7113e5ba1ec4bc4",
+      "derived": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/common/derived/page-8.png",
+      "derived_sha256": "577f63c98a9f1c17f02b2a7567f5f7dcf509c7c5b26174adc361237110224564",
+      "transform": "existing task Chrome PDF viewer page 8, 1600x900, zoom150%, sidebar off; full viewport screenshot",
+      "text_edits": false
+    }
+  ],
+  "note": "HTML native Read warns legacy encoding; reversible conversion solely enables text-tool decoding. No extracted answers/index added. Initial roundtrip check used read_text newline normalization and failed; bytes-based roundtrip now exact, existing derived file preserved."
+}
