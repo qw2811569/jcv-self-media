@@ -5,6 +5,7 @@ import io
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import tempfile
 import unittest
@@ -109,8 +110,35 @@ class PortableBuildTests(unittest.TestCase):
         for platform in ("claude", "chatgpt"):
             limit = receipt["platform_project_limits"][platform]
             self.assertLessEqual(limit["largest_bytes"], limit["file_limit_bytes"])
-            self.assertLessEqual(limit["files"], limit["min_file_limit"])
+            if limit["official_file_limit"] is not None:
+                self.assertLessEqual(limit["files"], limit["official_file_limit"])
+            self.assertLessEqual(limit["files"], limit["package_file_budget"])
+            for path, digest in receipt["platform_adapter_sha256"][platform].items():
+                self.assertEqual(digest, build.sha(self.delivery[path]))
         self.assertTrue(receipt["skill_upload_numeric_limit"].startswith("unknown"))
+
+    def test_skill_entry_only_points_to_existing_zip_references(self):
+        with zipfile.ZipFile(io.BytesIO(self.delivery["claude-skill.zip"])) as z:
+            entry = z.read(build.SKILL + "/skill.md").decode()
+            self.assertNotIn("knowledge.md", entry)
+            references = set(re.findall(r"references/[A-Za-z0-9._/-]+", entry))
+            self.assertGreater(len(references), 5)
+            for path in references:
+                self.assertIn(build.SKILL + "/" + path, z.namelist())
+
+    def test_rs10_blocker_matches_receipt_and_does_not_reverse_image_pass(self):
+        commit = self.manifest["source_commit_sha"]
+        source = build.read_source(build.ROOT, commit,
+                                   "research/experiments/2026-11-harness-r1/rs10/README.md").decode()
+        self.assertIn("| 圖片負件 | PASS |", source)
+        self.assertIn("跨對話工具", source)
+        card = self.delivery["payload/methods/offline-comparison.md"].decode()
+        reference = self.delivery["payload/rules-reference.md"].decode()
+        self.assertIn("圖片負件 PASS", card)
+        self.assertIn("跨對話歷史工具仍載入", card)
+        self.assertNotIn("圖片工具讀包外失敗", card)
+        self.assertNotIn("工具讀包外負件失敗", reference)
+        self.assertIn("橫切紀律（全程有效，違反=退回）", reference)
 
     def test_scanner_rejects_values_without_echoing_them(self):
         forbidden = ["/" + "home/example/file", ".." + "/../secret"]

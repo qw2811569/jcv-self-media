@@ -30,4 +30,6 @@ npm run verify:research
 
 測試會驗兩次建置相同、manifest 完整閉合、精確摘錄、接頭同源、空教訓、固定 ZIP metadata，以及漂移／路徑穿越／symlink／秘密樣式／額外檔案拒絕。兩端 Project 各一檔符合已查官方限制；Claude chat skill ZIP 的數值上限官方未列，保持 unknown。
 
+製包測試已接入 `npm run verify:research`，因此既有 CI 也會執行；CI 的 checkout 已設定 `fetch-depth: 0`，才能讀回 release 收據指定的來源 commit。接頭收據直接列已交付檔案的 SHA，操作者不用重建未交付的中間 ZIP。
+
 去敏靠明列來源與精確摘錄，加已知秘密／絕對路徑樣式掃描；不碰私密原件作反向比對，所以不把掃描說成任意秘密不存在的全稱證明。包內沒有開發執行程式、研究原件或暗考內容。正式隔離、平台原生載入、完整研究、教訓採用及改善均未證。

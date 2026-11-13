@@ -23,7 +23,7 @@
     {
       "path": "research/docs/harness-evolution/final-design.md",
       "sha256": "5d8558e3bb441bc390a94f2390ff20362823b69f268d45354557d38b287ec675",
-      "purpose": "§5 教訓生命週期"
+      "purpose": "§4 比較前置與停止；§5 教訓生命週期"
     },
     {
       "path": "research/experiments/2026-11-harness-r1/README.md",
@@ -38,7 +38,7 @@
     {
       "path": "research/experiments/2026-11-harness-r1/rs10/README.md",
       "sha256": "f04689d986524f9e1883b2c920348b454e0c2208747738469b1160fc075947d0",
-      "purpose": "工具讀包外負件失敗"
+      "purpose": "跨對話歷史工具仍載入、collaboration 宣告未驗；圖片負件 PASS"
     },
     {
       "path": "research/experiments/2026-11-harness-r1/rs11/README.md",
@@ -69,6 +69,14 @@
       "end_line": 24,
       "section": "狀態詞彙",
       "sha256": "64d243ad495504527b921af64d862972e6d5ad214d59935b33311e4e8c0de98a"
+    },
+    {
+      "id": "R-enforcement",
+      "path": "research/PLAYBOOK.md",
+      "start_line": 25,
+      "end_line": 25,
+      "section": "橫切紀律總則",
+      "sha256": "03a72a78def360f763571f064bff1ec3838ec154749829833f65b46ecf1411d6"
     },
     {
       "id": "R-review",
