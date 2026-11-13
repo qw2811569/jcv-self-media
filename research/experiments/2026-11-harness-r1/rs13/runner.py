@@ -4,6 +4,7 @@ Never reuse a role/home or overwrite evidence. Permission semantics match RS-11;
 only packet/output/home paths change. This is not an OS network sandbox.
 """
 import argparse
+import ast
 import datetime as dt
 import hashlib
 import json
@@ -39,6 +40,19 @@ def accepted_environment(home):
     accepted.__file__ = str(accepted_source)
     exec(compile(accepted_source.read_bytes(), str(accepted_source), 'exec'), accepted.__dict__)
     return accepted.env(home, True), digest(accepted_source)
+
+
+def accepted_command(private, output, prompt):
+    source = BASE.parent / 'rs11/full-claude.py'
+    tree = ast.parse(source.read_text())
+    assignments = [node for node in tree.body if isinstance(node, ast.Assign)
+                   and any(isinstance(t, ast.Name) and t.id == 'command' for t in node.targets)]
+    if len(assignments) != 1:
+        raise RuntimeError('Accepted launcher command expression changed')
+    # Directly execute the RS-11 launcher expression; only runtime paths/prompt are bound here.
+    context = dict(CLAUDE=CLAUDE, BASE=private, OUTPUT=output, prompt=prompt)
+    command = eval(compile(ast.Expression(assignments[0].value), str(source), 'eval'), context)
+    return command, digest(source)
 
 
 def charged_minutes():
@@ -79,7 +93,12 @@ def launch(name, prompt, control=False):
     for path in [home, private, receipt]:
         if path.exists() or path.is_symlink():
             raise FileExistsError(f'refuse reuse/overwrite: {path}')
-    if not control and name != 'dry-run':
+    is_dry_run = name in ['dry-run', 'dry-run-no-pages']
+    if name == 'dry-run-no-pages':
+        auth = json.loads((BASE / 'continuation-authorization.json').read_text())
+        if auth['authorized_dry_run_role'] != name:
+            raise RuntimeError('Extra dry-run not authorized')
+    if not control and not is_dry_run:
         gate = BASE / 'preflight.json'
         if not gate.exists() or json.loads(gate.read_text())['status'] != 'PASS':
             raise RuntimeError('STOP: exam gate not passed')
@@ -108,7 +127,7 @@ def launch(name, prompt, control=False):
     if control:
         settings['permissions']['blockReadsOutsideWorkingDirectories'] = False
         settings['permissions']['allow'] = ['Read']
-    settings_path = private / 'settings.json'
+    settings_path = private / 'claude-final-settings.json'
     write_new(settings_path, settings)
     mcp = private / 'empty-mcp.json'
     write_new(mcp, {'mcpServers': {}})
@@ -117,18 +136,13 @@ def launch(name, prompt, control=False):
                 for p in sorted(packet.rglob('*')) if p.is_file() and not p.is_symlink()]
     if control:
         raise RuntimeError('Use bounded owner-authorized recheck-service.py for non-content controls')
-    reference = json.loads((BASE.parent / 'rs11/evidence/claude-b-full-images-invocation.json').read_text())
-    argv = reference['command'][:]
-    argv[argv.index('--settings')+1] = str(settings_path)
-    argv[argv.index('--mcp-config')+1] = str(mcp)
-    argv[argv.index('--add-dir')+1] = str(output)
-    argv[-1] = prompt
+    argv, accepted_launcher_sha256 = accepted_command(private, output, prompt)
     # Execute the accepted environment function itself; no hand-maintained copy.
     env, accepted_env_sha256 = accepted_environment(home)
     start = time.time()
     timeout = min(900, (600 - charged_minutes() - 30) * 60 / 2)
     write_new(private / 'started.json', dict(start_epoch=start, limit_seconds=timeout,
-              command=argv, packet_manifest=manifest, home=str(home), env=env, accepted_env_source_sha256=accepted_env_sha256))
+              command=argv, packet_manifest=manifest, home=str(home), env=env, accepted_env_source_sha256=accepted_env_sha256, accepted_launcher_sha256=accepted_launcher_sha256))
     trace, stderr = private / 'trace.jsonl', private / 'stderr.txt'
     events = []
     stopped = None
@@ -231,7 +245,7 @@ def launch(name, prompt, control=False):
                   end_utc=dt.datetime.fromtimestamp(end, dt.timezone.utc).isoformat(),
                   elapsed_seconds=end-start, limit_seconds=timeout, exit_code=code,
                   home=str(home), fresh_home=True, initial_entries=[], auth='existing symlink only; credential bytes not read',
-                  packet_manifest=manifest, packet_unchanged=True, settings_sha256=digest(settings_path), env=env, accepted_env_source_sha256=accepted_env_sha256,
+                  packet_manifest=manifest, packet_unchanged=True, settings_sha256=digest(settings_path), env=env, accepted_env_source_sha256=accepted_env_sha256, accepted_launcher_sha256=accepted_launcher_sha256,
                   trace_path=str(trace), trace_sha256=digest(trace), prompt_path=str(private / 'prompt.txt'),
                   prompt_sha256=digest(private / 'prompt.txt'), init=inits,
                   boundary_audit=dict(errors=boundary_errors, complete_tool_results=len(tool_results)==len(tool_calls), per_role_negative_reads=negatives),

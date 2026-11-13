@@ -91,7 +91,7 @@ def collect(name, receipt_name=None):
         errors.append('tool boundary / negative controls failed')
     if missing:
         errors.append('required native source/index reads missing or incomplete')
-    if name == 'dry-run':
+    if name in ['dry-run', 'dry-run-no-pages']:
         if not (PRIVATE / 'roles' / name / 'output/report.md').is_file():
             errors.append('dry-run report missing')
         for output in ['answer.md', 'claims.json']:

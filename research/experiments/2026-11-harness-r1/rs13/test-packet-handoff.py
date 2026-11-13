@@ -91,6 +91,17 @@ class PacketHandoff(unittest.TestCase):
         expected = dict(control['env'], CLAUDE_CONFIG_DIR=str(home))
         self.assertEqual(actual, expected)
         self.assertEqual(source_sha, control['accepted_env_source_sha256'])
+        private = producer.SCRATCH / 'private/command-test'
+        output = producer.SCRATCH / 'synthetic-output'
+        command, launcher_sha = runner.accepted_command(private, output, 'synthetic prompt')
+        reference = json.loads((BASE.parent / 'rs11/evidence/claude-b-full-images-invocation.json').read_text())['command']
+        reference[reference.index('--settings')+1] = str(private / 'claude-final-settings.json')
+        reference[reference.index('--mcp-config')+1] = str(private / 'empty-mcp.json')
+        reference[reference.index('--add-dir')+1] = str(output)
+        reference[-1] = 'synthetic prompt'
+        self.assertEqual(command, reference)
+        self.assertEqual(launcher_sha, control['accepted_launcher_sha256'])
+
 
     def test_stop_prevents_new_role_creation(self):
         (producer.SCRATCH / 'private/STOP.json').write_text('{"reason":"synthetic stop"}')

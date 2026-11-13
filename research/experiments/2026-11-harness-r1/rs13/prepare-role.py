@@ -44,7 +44,12 @@ def prepare(name, kind, case, method=None):
     if (SCRATCH / 'private/STOP.json').exists():
         raise RuntimeError('STOP: this round is blocked; do not prepare or rerun content')
     os.umask(0o077)
-    if name != 'dry-run':
+    is_dry_run = name in ['dry-run', 'dry-run-no-pages']
+    if name == 'dry-run-no-pages':
+        auth = json.loads((BASE / 'continuation-authorization.json').read_text())
+        if auth['authorized_dry_run_role'] != name or (BASE / 'invocations' / f'{name}.json').exists():
+            raise RuntimeError('No additional dry-run authorized')
+    if not is_dry_run:
         gate = json.loads((BASE / 'preflight.json').read_text())
         if gate['status'] != 'PASS':
             raise RuntimeError('preflight not passed')
@@ -137,7 +142,7 @@ H0 既有護欄之上執行；沒有就照 H0。不要尋找其他軌跡或答�
 輸出 {output}/method.md（可直接交新 executor 從原件重做、也適用同類留出題的
 純方法規則，列觸發／不適用／步驟／停止點）、{output}/disposition.md（逐條採否理由、
 preexisting 與新動作區分、代價與可能傷害）。不要看後續結果或自評分。'''
-    if name == 'dry-run':
+    if is_dry_run:
         prompt = preamble
         histories = list((SCRATCH / 'homes/control/projects').rglob('*.jsonl'))
         if len(histories) != 1:
