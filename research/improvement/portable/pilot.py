@@ -128,7 +128,8 @@ def validate(item, known, repo, received_at):
             errors.append("claim_identity_or_purpose")
         frozen = {c["id"]: c for c in load(repo / AREA / "contracts.json")}
         if item != frozen.get(item["id"]):
-            errors.append("contract_not_frozen_version")
+            # 不合本票固定契約（含型別錯誤）先退補，不能再遍歷不可信欄位。
+            return errors + ["contract_not_frozen_version"]
         if (not all(intake.is_text(p[k]) for k in ("statement", "basis", "counterevidence", "baseline_ref", "difference_reason", "mechanism", "public_question", "minimal_summary"))
                 or not all(text_list(p[k]) for k in ("companies", "evidence_refs", "settlement_sources", "eligibility_reasons", "public_sources"))
                 or not p["companies"] or not p["evidence_refs"] or not p["settlement_sources"]
@@ -167,7 +168,8 @@ def validate(item, known, repo, received_at):
         elif any(c not in known or known[c]["kind"] != "claim" for c in p["affected_claims"]):
             errors.append("unknown_claim_id")
     elif kind == "correction":
-        if not exact(p, "target_id target_sha256 reason replacement_ref") or p.get("target_id") not in known:
+        if (not exact(p, "target_id target_sha256 reason replacement_ref")
+                or not intake.matches(intake.ID, p.get("target_id")) or p["target_id"] not in known):
             errors.append("correction_target")
         elif p["target_sha256"] != intake.fingerprint(known[p["target_id"]]):
             errors.append("correction_hash")

@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import shutil
 import tempfile
+from threading import Barrier
 import unittest
 from unittest.mock import patch
 
@@ -80,7 +81,15 @@ class PilotTests(unittest.TestCase):
 
     def test_concurrent_duplicate_creates_one_record(self):
         item = self.source_item()
-        with ThreadPoolExecutor(max_workers=2) as pool:
+        # 兩個真 mkdir 呼叫同時開始，固定重現第一次收件的初始化競爭。
+        barrier, mkdir = Barrier(2), Path.mkdir
+
+        def simultaneous_mkdir(path, *args, **kwargs):
+            if path == self.repo / ".tmp":
+                barrier.wait(timeout=10)
+            return mkdir(path, *args, **kwargs)
+
+        with patch.object(Path, "mkdir", simultaneous_mkdir), ThreadPoolExecutor(max_workers=2) as pool:
             results = list(pool.map(lambda _: pilot.receive(io.BytesIO(intake.encoded(item)), self.repo), range(2)))
         self.assertEqual(sorted(r["disposition"] for r in results), ["duplicate", "received"])
         self.assertEqual(len(pilot.records(pilot.read_events(self.repo))), 1)
@@ -175,6 +184,20 @@ class PilotTests(unittest.TestCase):
         receipt = self.receive(item)
         self.assertEqual(receipt["disposition"], "needs_supplement")
         self.assertEqual(receipt["errors"], ["envelope_fields_or_format"])
+
+    def test_malformed_contract_and_correction_always_leave_receipts(self):
+        self.seed()
+        for key, value in (("evidence_refs", None), ("evidence_refs", 7), ("public_sources", [None]), ("rule", {"id": []})):
+            item = copy.deepcopy(self.contracts[0])
+            item["payload"][key] = value
+            receipt = self.receive(item)
+            self.assertEqual(receipt["disposition"], "conflict")
+            self.assertIn("contract_not_frozen_version", receipt["errors"])
+        item = {"schema": "rs.pilot/v1", "kind": "correction", "id": "CORR-bad-target", "payload": {
+            "target_id": [], "target_sha256": "0" * 64, "reason": "錯型別負件", "replacement_ref": "無"}}
+        receipt = self.receive(item)
+        self.assertEqual(receipt["disposition"], "needs_supplement")
+        self.assertEqual(receipt["errors"], ["correction_target"])
 
 
 if __name__ == "__main__":
