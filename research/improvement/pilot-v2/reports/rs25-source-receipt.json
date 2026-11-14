@@ -1,9 +1,26 @@
 {
-  "schema": "rs.source-preparation-receipt/v1",
-  "task": "RS-25",
-  "recorded_at": "2026-11-14T05:53:22.198725+00:00",
-  "scope": "來源準備；不是可上傳版本或完整pilot完成",
-  "scope_authority": "本任務收到 Assistant t2d 的 hc 訊息：不在同張分兩段，改拆單；本張審完正常ready",
+  "checks": {
+    "regression": "同一新增測試：修正前兩方向均錯收、exit1；修正後拒絕改寫並接受原樣保留、exit0；合成Git repo工程測試。",
+    "review": "第1輪 dd21f35：major 1，父 findings 可遭改寫；本版已修正並以完整收件測試重現前失敗、後通過。第2輪由 Herdr reviewed 與 proof 記最終結果。",
+    "synthetic_only": true,
+    "verify_research": "exit0，80 portable tests（新增9、原71）；完整log留proof"
+  },
+  "cost_checkpoint": {
+    "finmind_requests": 0,
+    "market_data_requests": 0,
+    "measurement": "本機起訖時鐘＋開工前段1小時保守上界，含工具等待；不是provider usage",
+    "native_tokens": "unknown",
+    "new_market_data_purchases_twd": 0,
+    "new_model_purchases_twd": 0,
+    "new_service_purchases_twd": 0,
+    "other_week_tasks_total": "unknown",
+    "reviewer_agent_hours": "第1輪hc原生created/finished上界見上欄；第2輪待完成，最終合計記proof；非provider usage",
+    "reviewer_round1_upper_bound_hours": 0.152155,
+    "subscription_cost": "unknown",
+    "task_cap_agent_hours": 12,
+    "week_cap_agent_hours": 40,
+    "worker_hours_upper_bound": 2.453595
+  },
   "delivered": [
     "白名單同源投影builder來源",
     "checkpoint schema與intake分流來源",
@@ -11,19 +28,6 @@
     "雙向操作卡草稿",
     "來源保留與後續任務操作說明"
   ],
-  "successors": {
-    "RS-26": "合入entry後的tag、真製包／重建／指紋、checkpoint樣本讀回、本人操作腳本定稿",
-    "RS-27": "台北2026-11-15每日核對；Assistant告知當日20:00排程",
-    "RS-28": "台北2026-11-16每日核對；Assistant告知當日20:00排程"
-  },
-  "schedule_verification": "只記Assistant告知，未查排程服務、未操作timer，未預填結果",
-  "planned_projection": {
-    "id": "jcv-pilot-a",
-    "version": "0.1.0-candidate",
-    "source_tag": "portable-src/pilot-a-0.1.0-candidate",
-    "release_created": false,
-    "release_fingerprint": null
-  },
   "files": [
     {
       "path": "research/improvement/portable/intake.py",
@@ -31,51 +35,19 @@
     },
     {
       "path": "research/improvement/portable/pilot_projection.py",
-      "sha256": "900eff48340559d98b9f28aa7113ae5dc47c27169e518bf71476b19d65adb92f"
+      "sha256": "8ca46132bd5d433cbbf6d731e2cdd31c2fa9daa5b09f3f3e6c33ffb3f8a039cc"
     },
     {
       "path": "research/improvement/portable/test_pilot_projection.py",
-      "sha256": "6370ddeb3ed15ae79a1d72eb03161b7e017a11bf113042a177adf2c167980055"
+      "sha256": "b081f17d9bfdfa2f5c2410d940fa594fddcb00f2830756585ee4a5a5115188fd"
     }
   ],
   "git_source_check": {
-    "method": "已fetch的本機origin ref",
-    "ref": "refs/remotes/origin/research/entry-20261112",
     "commit": "121f5cf01bf40d22a21595a9259184a2a4aebcbe",
+    "limitation": "sandbox的git ls-remote無法解析GitHub；依Assistant裁示使用本機ref，不宣稱本次遠端查證",
     "live_remote_verified": false,
-    "limitation": "sandbox的git ls-remote無法解析GitHub；依Assistant裁示使用本機ref，不宣稱本次遠端查證"
-  },
-  "source_gate": {
-    "attempt_before_scope_split": "真build命令exit1；缺來源tag，未產生目的地",
-    "after_scope_split": "未製包、未建立或移動tag",
-    "gate_weakened": false
-  },
-  "checks": {
-    "verify_research": "exit0，79 portable tests（新增8、原71）；最新完整log留proof",
-    "synthetic_only": true,
-    "review": "pending；只在Herdr與proof記最終review結果"
-  },
-  "shared_context": {
-    "initial_check": "fail-closed: Read-only file system: .shared-context.lock",
-    "escalated_retry": "未取得完成結果，已取消等待；不宣稱PASS",
-    "facts_page_read": true,
-    "host": "jcv-code-dev",
-    "environment_operations": false
-  },
-  "cost_checkpoint": {
-    "worker_hours_upper_bound": 2.219405,
-    "measurement": "本機起訖時鐘＋開工前段1小時保守上界，含工具等待；不是provider usage",
-    "reviewer_agent_hours": "unknown;尚未成功啟動，最終用hc原生起訖記proof",
-    "task_cap_agent_hours": 12,
-    "week_cap_agent_hours": 40,
-    "other_week_tasks_total": "unknown",
-    "native_tokens": "unknown",
-    "subscription_cost": "unknown",
-    "new_model_purchases_twd": 0,
-    "new_service_purchases_twd": 0,
-    "new_market_data_purchases_twd": 0,
-    "finmind_requests": 0,
-    "market_data_requests": 0
+    "method": "已fetch的本機origin ref",
+    "ref": "refs/remotes/origin/research/entry-20261112"
   },
   "not_proven": [
     "真發佈版本與指紋",
@@ -85,5 +57,35 @@
     "官方原件、正式forecast與完整今日F/G",
     "人工／token／費用節省、研究品質與整體pilot成功",
     "本次共用環境check PASS、GitHub即時主線與排程服務實況"
-  ]
+  ],
+  "planned_projection": {
+    "id": "jcv-pilot-a",
+    "release_created": false,
+    "release_fingerprint": null,
+    "source_tag": "portable-src/pilot-a-0.1.0-candidate",
+    "version": "0.1.0-candidate"
+  },
+  "recorded_at": "2026-11-14T06:07:25.283029+00:00",
+  "schedule_verification": "只記Assistant告知，未查排程服務、未操作timer，未預填結果",
+  "schema": "rs.source-preparation-receipt/v1",
+  "scope": "來源準備；不是可上傳版本或完整pilot完成",
+  "scope_authority": "本任務收到 Assistant t2d 的 hc 訊息：不在同張分兩段，改拆單；本張審完正常ready",
+  "shared_context": {
+    "environment_operations": false,
+    "escalated_retry": "未取得完成結果，已取消等待；不宣稱PASS",
+    "facts_page_read": true,
+    "host": "jcv-code-dev",
+    "initial_check": "fail-closed: Read-only file system: .shared-context.lock"
+  },
+  "source_gate": {
+    "after_scope_split": "未製包、未建立或移動tag",
+    "attempt_before_scope_split": "真build命令exit1；缺來源tag，未產生目的地",
+    "gate_weakened": false
+  },
+  "successors": {
+    "RS-26": "合入entry後的tag、真製包／重建／指紋、checkpoint樣本讀回、本人操作腳本定稿",
+    "RS-27": "台北2026-11-15每日核對；Assistant告知當日20:00排程",
+    "RS-28": "台北2026-11-16每日核對；Assistant告知當日20:00排程"
+  },
+  "task": "RS-25"
 }

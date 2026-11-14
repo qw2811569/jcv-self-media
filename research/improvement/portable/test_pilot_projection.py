@@ -156,6 +156,32 @@ class PilotProjectionTests(unittest.TestCase):
         self.assertEqual(self.receive(data, platform="ChatGPT")["disposition"], "received")
         self.assertEqual(self.receive(data, platform="claude.ai")["disposition"], "conflict")
 
+    def test_resume_cannot_remove_or_replace_parent_findings(self):
+        for direction, source, target in (("claude-to-chatgpt", "claude.ai", "ChatGPT"),
+                                           ("chatgpt-to-claude", "ChatGPT", "claude.ai")):
+            with self.subTest(direction=direction):
+                first = self.checkpoint("local-pause-" + direction)
+                first["direction"] = direction
+                receipt = self.receive(first, platform=source)
+                self.assertEqual(receipt["disposition"], "received", receipt["errors"])
+                projection.export_state(receipt["receipt_id"], self.repo)
+                path = projection.AREA + "handoffs/" + first["checkpoint_id"]
+                git(self.repo, "add", path)
+                git(self.repo, "commit", "-qm", "commit parent with missing evidence", "--", path)
+                second = copy.deepcopy(first)
+                second.update(checkpoint_id="local-complete-" + direction,
+                              parent_checkpoint_id=first["checkpoint_id"], state="complete",
+                              read_ids=projection.CLAIMS, unread_ids=[], next_step=None)
+                second["findings"] += [{"claim_id": c, "observation": "已接讀摘要。", "limitation": "待補官方原件。"}
+                                       for c in projection.CLAIMS[3:]]
+                second["findings"][0].update(observation="合成負件宣稱已核原件。", limitation="無缺件。")
+                rejected = self.receive(second, platform=target)
+                self.assertEqual(rejected["disposition"], "needs_supplement", rejected["errors"])
+                self.assertIn("checkpoint_parent_findings_changed", rejected["errors"])
+                second["findings"][:3] = copy.deepcopy(first["findings"])
+                accepted = self.receive(second, platform=target)
+                self.assertEqual(accepted["disposition"], "received", accepted["errors"])
+
 
 if __name__ == "__main__":
     unittest.main()

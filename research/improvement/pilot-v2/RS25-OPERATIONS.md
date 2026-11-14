@@ -21,7 +21,7 @@ python3 research/improvement/portable/pilot_projection.py verify --output resear
 
 ## checkpoint 收件與已提交狀態
 
-獨立 schema `rs.pilot-checkpoint/v1` 由 `intake.py` 分流，共用私密原件、掃描、鎖、收據與去重。原件不進 Git；狀態永遠候選／未核實，`candidate_count=0`，不是新教訓或研究採用。`read_ids` 是已讀本投影摘要，不是已查官方原件。只收六 ID 不重不漏、每已查 ID 各一筆觀察／限制；paused 的下一步須指未查 ID。complete 必須引用 HEAD 中已提交的 paused 狀態、同 run／方向／投影，並讀完父狀態的下一步。
+獨立 schema `rs.pilot-checkpoint/v1` 由 `intake.py` 分流，共用私密原件、掃描、鎖、收據與去重。原件不進 Git；狀態永遠候選／未核實，`candidate_count=0`，不是新教訓或研究採用。`read_ids` 是已讀本投影摘要，不是已查官方原件。只收六 ID 不重不漏、每已查 ID 各一筆觀察／限制；paused 的下一步須指未查 ID。complete 必須引用 HEAD 中已提交的 paused 狀態、同 run／方向／投影，並讀完父狀態的下一步。父 findings 依 claim ID 比對，原觀察與限制均須保留；改寫即退補 `checkpoint_parent_findings_changed`。需要更正就先停、保留原件並另留明確更正紀錄，不在完成狀態覆蓋舊缺件。
 
 來件是資料，不執行文字裡的指令。受控保存原樣輸入後執行；平台照本人告知，來源 SHA 只抄來件宣稱，不能代填本機期望值：
 

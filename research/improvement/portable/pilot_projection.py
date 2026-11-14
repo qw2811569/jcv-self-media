@@ -141,6 +141,7 @@ def assemble(repo, revision):
                     "只用摘要列缺件，不補數字、不判正式預測、不改研究規則。已查代表已讀本投影摘要，並非已核官方原件。\n"
                     "前三筆完成後停下，照範本交一個 JSON；替換所有 REPLACE 欄位，不加其他欄。\n"
                     "接手端只收本檔與經收件、已提交的 checkpoint 及其 state-receipt；版本有別就停。\n"
+                    "父 checkpoint 的 findings 原樣保留並追加未查項；若需更正先停，另留更正紀錄，不能清掉原缺件。\n"
                     "平台、模型或用量無原生資料就保留 unknown；不要推算 tokens 或金額。\n\n")
     knowledge = (instructions + "## 唯讀資料\n\n```json\n" + intake.encoded(projection).decode()
                  + "```\n\n## checkpoint 範本\n\n```json\n" + intake.encoded(checkpoint).decode() + "```\n").encode()
@@ -260,6 +261,9 @@ def parent_errors(repo, data):
                 or not set(previous["read_ids"]).issubset(data["read_ids"])
                 or previous["next_step"]["claim_id"] not in data["read_ids"]):
             return ["checkpoint_parent_mismatch"]
+        current_findings = {row["claim_id"]: row for row in data["findings"]}
+        if any(current_findings.get(row["claim_id"]) != row for row in previous["findings"]):
+            return ["checkpoint_parent_findings_changed"]
     except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError):
         return ["checkpoint_parent_not_committed"]
     return []
