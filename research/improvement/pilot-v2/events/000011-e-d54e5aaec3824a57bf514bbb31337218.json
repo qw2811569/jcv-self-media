@@ -1,0 +1,86 @@
+{
+  "actor": "local-offline-writer",
+  "disposition": "received",
+  "errors": [],
+  "event_id": "e-d54e5aaec3824a57bf514bbb31337218",
+  "event_sha256": "d103e86989b06fdd674b5b49677990690ba80d1b4606fdea70008bd0001b5c0b",
+  "identity_assurance": "local-process-only",
+  "original_bytes": 2239,
+  "original_sha256": "dffe32f56e98ffe5b3a4557a1c81c8ce951726bea8d45cbeb6b0588b94d7ff7e",
+  "payload_sha256": "dffe32f56e98ffe5b3a4557a1c81c8ce951726bea8d45cbeb6b0588b94d7ff7e",
+  "pr_eligible": false,
+  "previous_sha256": "40e38039ff9ba6f091f9f946ecc1ae234c16845c5beff502e54c977334cac94b",
+  "receipt_id": "r-51c62e1165f749d882fabcc9513167c0",
+  "record": {
+    "id": "RS24-A-02",
+    "kind": "claim",
+    "payload": {
+      "baseline_ref": "同層比較3357／6862／3236，非市場共識",
+      "basis": "擬比較2025年度單一最大客戶／該年銷貨淨額；三集瑞原表所屬期別與三者分母待核。",
+      "cluster_key": "historical-diagnostic",
+      "companies": [
+        "臺慶科 3357",
+        "三集瑞-KY 6862",
+        "千如 3236"
+      ],
+      "consensus_ref": null,
+      "counterevidence": "任一家原表值、年度或分母不同即比較不成立；不替未具名客戶命名。",
+      "deadline_missing": null,
+      "difference_reason": "同時保留最高集中度風險；集中度不能直接證明成長或股價。",
+      "due_at": null,
+      "eligibility_reasons": [
+        "not_forecast",
+        "originals_pages_and_comparable_basis_missing"
+      ],
+      "evidence_refs": [
+        "S12"
+      ],
+      "holdout_assignment": "not_new_holdout_case",
+      "horizon_end": null,
+      "mechanism": "同口徑原件核實，不用摘要自證。",
+      "minimal_summary": "客戶未具名；先核原年報口徑，再討論集中風險，不能推定未來損失。",
+      "numeric_contract": {
+        "3236": "47.09",
+        "3357": "15.73",
+        "6862": "20.73",
+        "tolerance": "0",
+        "unit": "%"
+      },
+      "observation_end": "2025-12-31",
+      "p_internal": null,
+      "public_question": "三家公司最大客戶集中度能否用相同年度和分母比較？",
+      "public_sources": [
+        "https://mops.twse.com.tw/"
+      ],
+      "purpose": "fact-check",
+      "registered_at": null,
+      "registry_ref": null,
+      "rule": {
+        "id": "rs-customer-share-fact",
+        "parameters": {
+          "3236": "47.09",
+          "3357": "15.73",
+          "6862": "20.73",
+          "tolerance": "0",
+          "unit": "%"
+        },
+        "sha256": "054d25b249d724bd5ce4066b7cd573a3ba2632e91a93c1e73385efcf73863a3f",
+        "version": "1"
+      },
+      "settle_by": null,
+      "settlement_sources": [
+        "S12 §1／§2",
+        "三公司2025年報原件 bytes、頁碼與表欄缺件；6862定位未齊"
+      ],
+      "statement": "依既有2025年報摘要，最大客戶占銷貨淨額：臺慶科15.73%、三集瑞20.73%、千如47.09%。",
+      "window_start": null
+    },
+    "schema": "rs.pilot/v1"
+  },
+  "schema": "rs.pilot-event/v1",
+  "sequence": 11,
+  "server_received_at": "2026-11-14T02:59:25.376466+00:00",
+  "status": "candidate",
+  "urls_fetched": false,
+  "verification": "unverified"
+}

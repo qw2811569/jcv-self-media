@@ -1,0 +1,38 @@
+{
+  "actor": "local-offline-writer",
+  "disposition": "received",
+  "errors": [],
+  "event_id": "e-259a2ffb5c744e3eb8d918a92f70a1ce",
+  "event_sha256": "42571793514e7374affea666b426b1715dd62b255ad788512b52a8097f3a6d9a",
+  "identity_assurance": "local-process-only",
+  "original_bytes": 460,
+  "original_sha256": "04247496c1645d28d832da8d152c959db54e7fa4c28933934799f35c57730cb6",
+  "payload_sha256": "04247496c1645d28d832da8d152c959db54e7fa4c28933934799f35c57730cb6",
+  "pr_eligible": false,
+  "previous_sha256": "500aeedfdbf148a7362b5cff27e0c0f17e7f625dea01b4e78c3d9794922420c4",
+  "receipt_id": "r-8e303239a30d4297b77dcfb08f54972b",
+  "record": {
+    "id": "B-CUSTOMER",
+    "kind": "blindspot",
+    "payload": {
+      "affected_claims": [
+        "RS24-A-02",
+        "RS24-A-04"
+      ],
+      "expected_sources": [
+        "三家2025年報原表"
+      ],
+      "next_action": "另案回原年報核實，不替客戶命名。",
+      "owner": "RS owner",
+      "reason": "缺三家原年報 bytes／頁碼及三集瑞表期別；同口徑比較尚未證明。",
+      "status": "missing_inputs"
+    },
+    "schema": "rs.pilot/v1"
+  },
+  "schema": "rs.pilot-event/v1",
+  "sequence": 17,
+  "server_received_at": "2026-11-14T02:59:25.478490+00:00",
+  "status": "candidate",
+  "urls_fetched": false,
+  "verification": "unverified"
+}

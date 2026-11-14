@@ -1,0 +1,31 @@
+{
+  "actor": "local-offline-writer",
+  "disposition": "received",
+  "errors": [],
+  "event_id": "e-0cc0b59ba323430781886be6c6eedbb8",
+  "event_sha256": "cbd8f9485c3967dbca981c108d169776f80581d3cd0aedce4100931f0ebdaf91",
+  "identity_assurance": "local-process-only",
+  "original_bytes": 347,
+  "original_sha256": "9455e194e1a4e701e3c5aa50bf865dc0e7b785f688903734c6f93f8cc6e36f55",
+  "payload_sha256": "9455e194e1a4e701e3c5aa50bf865dc0e7b785f688903734c6f93f8cc6e36f55",
+  "pr_eligible": false,
+  "previous_sha256": "e53240668c93375aca03db8e285d8264c19eb15daad147d8251d390ded475d89",
+  "receipt_id": "r-54d9fb90ea274943bc14e88e2059a3e4",
+  "record": {
+    "id": "S10",
+    "kind": "source",
+    "payload": {
+      "export_class": "internal-only",
+      "path": "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/pipeline/raw/3357_income.json",
+      "public_locator": null,
+      "sha256": "17072b820992f81018ed51767be3debce9afc0bf26e47a9ce6575c957c1a698b"
+    },
+    "schema": "rs.pilot/v1"
+  },
+  "schema": "rs.pilot-event/v1",
+  "sequence": 7,
+  "server_received_at": "2026-11-14T02:59:25.317243+00:00",
+  "status": "candidate",
+  "urls_fetched": false,
+  "verification": "unverified"
+}
