@@ -1,0 +1,43 @@
+{
+  "external_witness": {
+    "provided_by": "本人親自在外層執行，由Assistant t2d訊息轉交；worker未直接連GitHub",
+    "research_mainline_ls_remote": "a5ecb2a327ee882eac588ad30da29fea9db61c80 refs/heads/research/entry-20261112",
+    "tag_create": "成功，無輸出；annotated tag",
+    "tag_ls_remote": [
+      "b94ec2d9297ed49ad995a9bb792f8576e5538916 refs/tags/portable-src/pilot-a-0.1.0-candidate",
+      "a5ecb2a327ee882eac588ad30da29fea9db61c80 refs/tags/portable-src/pilot-a-0.1.0-candidate^{}"
+    ],
+    "tag_push": "[new tag]"
+  },
+  "fetch_tags": {
+    "error": "cannot open FETCH_HEAD: Read-only file system",
+    "escalated_retry": "未取得執行結果，已取消；不宣稱fetch成功",
+    "resolution": "外層在同repo建立的tag已可直接讀到，逐物件與遠端證詞一致後用既有builder驗證",
+    "sandbox_exit_code": 255
+  },
+  "not_proven": [
+    "worker本輪直接GitHub讀回",
+    "shared-context check PASS",
+    "平台載入或研究採用"
+  ],
+  "recorded_at": "2026-11-14T07:16:31.702424+00:00",
+  "schema": "rs26.source-witness/v1",
+  "shared_context": {
+    "authority": "Assistant t2d指示照實記sandbox限制，使用外層ls-remote見證主線",
+    "check_passed": false,
+    "environment_operations": false,
+    "error": "shared-context: fail-closed: [Errno 30] Read-only file system: .shared-context.lock",
+    "sandbox_exit_code": 3
+  },
+  "source_commit_sha": "a5ecb2a327ee882eac588ad30da29fea9db61c80",
+  "source_tag": "portable-src/pilot-a-0.1.0-candidate",
+  "source_tag_object_sha": "b94ec2d9297ed49ad995a9bb792f8576e5538916",
+  "worker_branch_pushes": 0,
+  "worker_local_readback": {
+    "builder_mainline_gate_passed": true,
+    "origin_entry_ref_matches": true,
+    "tag_object_and_peeled_commit_match_external_witness": true,
+    "tag_type": "tag"
+  },
+  "worker_tag_pushes": 0
+}

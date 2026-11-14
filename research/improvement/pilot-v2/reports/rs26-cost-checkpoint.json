@@ -1,0 +1,38 @@
+{
+  "finmind_requests": 0,
+  "human_active_minutes": "unknown",
+  "human_interventions": [
+    "本人在外層核對主線、建立並push單一tag、提供遠端讀回"
+  ],
+  "market_data_requests": 0,
+  "measured_until": "2026-11-14T07:16:31.702424+00:00",
+  "measurement": "06:24:19 UTC起用本機時鐘，前段另加1小時保守上界；含工具與授權等待，非provider usage",
+  "native_tokens": "unknown",
+  "new_market_data_purchases_twd": 0,
+  "new_model_purchases_twd": 0,
+  "new_service_purchases_twd": 0,
+  "platform_operations": 0,
+  "previous_tasks": {
+    "RS-24": {
+      "cap_hours": 20,
+      "final_hours": "unknown",
+      "last_committed_checkpoint_hours": 1.45774
+    },
+    "RS-25": {
+      "cap_hours": 12,
+      "final_hours": "unknown",
+      "reviewer_round1_upper_hours": 0.152155,
+      "worker_last_upper_hours": 2.453595
+    }
+  },
+  "prior_tasks_caps_plus_current_upper_hours": 33.870195,
+  "reviewer_hours": "pending;最終記proof",
+  "schema": "rs26.cost-checkpoint/v1",
+  "stop_rule": "本張worker加reviewer保守上界達8 agent小時即停；不加購。最終成本續記proof。",
+  "subscription_cost": "unknown",
+  "task": "RS-26",
+  "task_cap_agent_hours": 8,
+  "week_cap_agent_hours": 40,
+  "week_total_actual_agent_hours": "unknown;缺其他任務最終收據，不以checkpoint冒充全週實數",
+  "worker_hours_upper_bound": 1.870195
+}
