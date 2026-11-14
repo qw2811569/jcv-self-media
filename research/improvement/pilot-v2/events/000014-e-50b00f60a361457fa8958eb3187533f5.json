@@ -1,0 +1,89 @@
+{
+  "actor": "local-offline-writer",
+  "disposition": "received",
+  "errors": [],
+  "event_id": "e-50b00f60a361457fa8958eb3187533f5",
+  "event_sha256": "20f7675785746a0e881772d7c108501113f7c0859a94304d341dc224b190c6ab",
+  "identity_assurance": "local-process-only",
+  "original_bytes": 2673,
+  "original_sha256": "ca021462021193780f445e17d102abf6c650d559fae6b4aac5349a77500f8002",
+  "payload_sha256": "ca021462021193780f445e17d102abf6c650d559fae6b4aac5349a77500f8002",
+  "pr_eligible": false,
+  "previous_sha256": "49766d828fd284b51e01804a75e131ef1df9b9a16e3723f665df709af9552019",
+  "receipt_id": "r-c11c5bf91412461483ec07e25455e938",
+  "record": {
+    "id": "RS24-A-05",
+    "kind": "claim",
+    "payload": {
+      "baseline_ref": "2026Q1 Revenue 471241仟元；H0為未超過前年同季，無合格歷史機率基準",
+      "basis": "與2026Q1同合併會計範圍之單季Revenue；不可用累計EPS、單月或正常化盈利替代。",
+      "cluster_key": "2027Q1-direct-revenue-common-window",
+      "companies": [
+        "三集瑞-KY 6862"
+      ],
+      "consensus_ref": null,
+      "counterevidence": "Revenue <=471241仟元為 miss；缺件／不可比不當miss。重編與會計範圍變動留更正鏈、不移門檻。",
+      "deadline_missing": "T=owner封存之正式公布期限；due_at=T，settle_by=T+7日曆日；目前T缺件，不猜法定日。",
+      "difference_reason": "押跨年營收修復，而非只延伸單月反彈；尚無訂單原件證明機制，也沒有具名同窗市場共識。",
+      "due_at": null,
+      "eligibility_reasons": [
+        "registry_main_github_witness_missing",
+        "direct_revenue_adoption_and_rule_approval_missing",
+        "announcement_deadline_missing",
+        "baseline_official_original_and_available_at_missing"
+      ],
+      "evidence_refs": [
+        "S05",
+        "S09"
+      ],
+      "holdout_assignment": "not_assigned_no_method_trial",
+      "horizon_end": "2027-03-31T23:59:59+08:00",
+      "mechanism": "待驗營收修復假說；不能宣稱AI訂單造成。",
+      "minimal_summary": "保留直接營收假說與反證；期限、正式登錄與未來結果未齊，目前不能計分。",
+      "numeric_contract": {
+        "baseline_raw_twd": "471241000",
+        "metric": "Revenue",
+        "operator": ">",
+        "threshold": "471241",
+        "tolerance": "0",
+        "unit": "TWD 仟元"
+      },
+      "observation_end": null,
+      "p_internal": null,
+      "public_question": "三集瑞的營收修復能否跨年維持？",
+      "public_sources": [
+        "https://mopsov.twse.com.tw/mops/web/t05st01"
+      ],
+      "purpose": "forecast",
+      "registered_at": null,
+      "registry_ref": null,
+      "rule": {
+        "id": "rs-revenue-above",
+        "parameters": {
+          "baseline_raw_twd": "471241000",
+          "metric": "Revenue",
+          "operator": ">",
+          "threshold": "471241",
+          "tolerance": "0",
+          "unit": "TWD 仟元"
+        },
+        "sha256": "a260928a081ae13287264e7b387ee144c92a2c557cdec3eeed0a87c084e28c98",
+        "version": "1"
+      },
+      "settle_by": null,
+      "settlement_sources": [
+        "未來公司／MOPS 2027Q1合併財報Revenue原件、表欄、hash及available_at",
+        "S09 2026Q1基準"
+      ],
+      "statement": "三集瑞2027Q1合併單季營收 >471241仟元。",
+      "window_start": "2027-01-01T00:00:00+08:00"
+    },
+    "schema": "rs.pilot/v1"
+  },
+  "schema": "rs.pilot-event/v1",
+  "sequence": 14,
+  "server_received_at": "2026-11-14T02:59:25.427492+00:00",
+  "status": "candidate",
+  "urls_fetched": false,
+  "verification": "unverified"
+}

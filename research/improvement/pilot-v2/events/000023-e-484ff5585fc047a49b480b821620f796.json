@@ -1,0 +1,29 @@
+{
+  "actor": "local-offline-producer",
+  "disposition": "received",
+  "errors": [],
+  "event_id": "e-484ff5585fc047a49b480b821620f796",
+  "event_sha256": "8c384a6363b9c5601f3ffeb54e5c2a14c8136423e2fbcf4b6841b7bdfedb08f2",
+  "identity_assurance": "local-process-only",
+  "previous_sha256": "c32acda23cd946d1276e13fd02507dd94c56a5cad0d875d420afecda0d3ac89d",
+  "record": {
+    "id": "PROBE-736b2ac877137fa6add7",
+    "kind": "request",
+    "payload": {
+      "evaluation_date": "2026-11-14",
+      "reason_codes": [
+        "stale_snapshot"
+      ],
+      "requested_scope": "same-day-full",
+      "result": null,
+      "snapshot_id": "S08",
+      "status": "needs_supplement"
+    },
+    "schema": "rs.pilot/v1"
+  },
+  "schema": "rs.pilot-event/v1",
+  "sequence": 23,
+  "server_received_at": "2026-11-14T02:59:28.201356+00:00",
+  "status": "diagnostic",
+  "verification": "scoped-check-only"
+}

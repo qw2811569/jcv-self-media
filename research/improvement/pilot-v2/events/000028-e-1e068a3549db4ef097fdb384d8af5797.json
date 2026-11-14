@@ -1,0 +1,32 @@
+{
+  "actor": "local-offline-producer",
+  "disposition": "received",
+  "errors": [],
+  "event_id": "e-1e068a3549db4ef097fdb384d8af5797",
+  "event_sha256": "65dd2e3b4438acdb08bf5861c71c1c6156a56a3ad54447f122bfbfcd6d02bf1b",
+  "identity_assurance": "local-process-only",
+  "previous_sha256": "1f92538e08332ad1ef6632c2070f830f63f2d071755f0c047a61ec5c98369b4a",
+  "record": {
+    "id": "CHECK-RS24-A-05-2026-11-14-ef439cd79af4",
+    "kind": "reconciliation",
+    "payload": {
+      "claim_id": "RS24-A-05",
+      "phase": "pending",
+      "reason_codes": [
+        "registry_main_github_witness_missing",
+        "direct_revenue_adoption_and_rule_approval_missing",
+        "announcement_deadline_missing",
+        "baseline_official_original_and_available_at_missing"
+      ],
+      "registered_at": null,
+      "result": null,
+      "status": "ineligible_candidate"
+    },
+    "schema": "rs.pilot/v1"
+  },
+  "schema": "rs.pilot-event/v1",
+  "sequence": 28,
+  "server_received_at": "2026-11-14T02:59:29.520034+00:00",
+  "status": "diagnostic",
+  "verification": "scoped-check-only"
+}

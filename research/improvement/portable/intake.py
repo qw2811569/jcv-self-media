@@ -291,8 +291,10 @@ def private_write(path, data):
 def locked_store(repo):
     # .tmp 已在 repo .gitignore 排除；不接受輸出路徑參數，無法寫到規則目錄。
     tmp = repo / ".tmp"
-    if not tmp.exists():
+    try:
         tmp.mkdir(mode=0o700)
+    except FileExistsError:
+        pass  # 首次並行收件也要繼續走安全檢查與同一把鎖。
     if tmp.is_symlink() or not tmp.is_dir():
         raise ValueError("unsafe_tmp_directory")
     store = tmp / "feedback-intake"

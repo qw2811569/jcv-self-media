@@ -1,0 +1,23 @@
+{
+  "actor": "local-offline-writer",
+  "disposition": "conflict",
+  "errors": [
+    "contract_not_frozen_version"
+  ],
+  "event_id": "e-df1104529bb94de9855fabb34391cbc2",
+  "event_sha256": "c85e31b9f1089eaebf2fdddf8c9b406714f65abe3423f3ab28fbae7fcc236ad6",
+  "identity_assurance": "local-process-only",
+  "original_bytes": 2156,
+  "original_sha256": "f9168607636570249e820be69b16a4c7ce4b19a07adab85ac2673abceada6070",
+  "payload_sha256": "f9168607636570249e820be69b16a4c7ce4b19a07adab85ac2673abceada6070",
+  "pr_eligible": false,
+  "previous_sha256": "728c8904f347389a04763f228ec0872eeef1eeb78392bd2242baf755455cd0d3",
+  "receipt_id": "r-0c2afe8e3e1c44b083492cbb98998b31",
+  "record": null,
+  "schema": "rs.pilot-event/v1",
+  "sequence": 33,
+  "server_received_at": "2026-11-14T03:12:19.077213+00:00",
+  "status": "candidate",
+  "urls_fetched": false,
+  "verification": "unverified"
+}

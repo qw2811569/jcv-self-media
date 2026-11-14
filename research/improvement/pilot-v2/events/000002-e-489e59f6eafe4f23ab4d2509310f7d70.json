@@ -1,0 +1,31 @@
+{
+  "actor": "local-offline-writer",
+  "disposition": "received",
+  "errors": [],
+  "event_id": "e-489e59f6eafe4f23ab4d2509310f7d70",
+  "event_sha256": "3faddb5eb644292e999522b7367ab44346c82bd4fe7ad26ab1bd00cfb0b6928a",
+  "identity_assurance": "local-process-only",
+  "original_bytes": 397,
+  "original_sha256": "77e1dca562ae4d5cc5145f9deb238c125ef60e4a14de674f318dc3563ff5f399",
+  "payload_sha256": "77e1dca562ae4d5cc5145f9deb238c125ef60e4a14de674f318dc3563ff5f399",
+  "pr_eligible": false,
+  "previous_sha256": "63eac9327d1ae5ed315876820f4d6b3f1709aec02ca7d5718469078c7500384d",
+  "receipt_id": "r-851524e5354c4865a418704e3ea7ebc9",
+  "record": {
+    "id": "S05",
+    "kind": "source",
+    "payload": {
+      "export_class": "internal-only",
+      "path": "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/pipeline/sources.jsonl",
+      "public_locator": "https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_115_7_1.html",
+      "sha256": "c4e8452400bff3ff241f2b0edba5ffcac5ed9c70fddac7fe37d542582ed19c11"
+    },
+    "schema": "rs.pilot/v1"
+  },
+  "schema": "rs.pilot-event/v1",
+  "sequence": 2,
+  "server_received_at": "2026-11-14T02:59:25.259852+00:00",
+  "status": "candidate",
+  "urls_fetched": false,
+  "verification": "unverified"
+}

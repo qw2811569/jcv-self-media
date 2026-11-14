@@ -1,0 +1,37 @@
+{
+  "actor": "local-offline-writer",
+  "disposition": "received",
+  "errors": [],
+  "event_id": "e-601f56acadf747349b92c4f187f848bc",
+  "event_sha256": "709468fd47bf21d37c1c150c719f0b3f2bc7ee88b55b1a6e3ce8fe891105133d",
+  "identity_assurance": "local-process-only",
+  "original_bytes": 624,
+  "original_sha256": "b8c0149ba2acff1c147125b5e32b1deda4da25e0592bafa3d2b0a26f3e6668a9",
+  "payload_sha256": "b8c0149ba2acff1c147125b5e32b1deda4da25e0592bafa3d2b0a26f3e6668a9",
+  "pr_eligible": false,
+  "previous_sha256": "a67a51df2db778f7a7350893a6b13b9678a56ee4459f68dee340057cbc07119a",
+  "receipt_id": "r-1cd1ed23d9114f69a2976d1ba9771ae9",
+  "record": {
+    "id": "B-P4-G-SOURCE-EXPIRY",
+    "kind": "blindspot",
+    "payload": {
+      "affected_claims": [],
+      "expected_sources": [
+        "每件必要來源validUntil",
+        "相同evaluationDate／filings與assembled對應",
+        "JC-44原生收據仍未證"
+      ],
+      "next_action": "另由P4保留每件必要來源有效期；本票不補抓、不改judgment或排程。",
+      "owner": "P4 via Assistant",
+      "reason": "JC-46 C6及RS獨立逐件確認：353件sources物件中，sources[].validUntil為0欄；父層有效期不能代替。",
+      "status": "independently_verified_missing"
+    },
+    "schema": "rs.pilot/v1"
+  },
+  "schema": "rs.pilot-event/v1",
+  "sequence": 38,
+  "server_received_at": "2026-11-14T04:03:56.319904+00:00",
+  "status": "candidate",
+  "urls_fetched": false,
+  "verification": "unverified"
+}
