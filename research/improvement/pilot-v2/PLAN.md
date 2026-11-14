@@ -48,7 +48,7 @@ RS-25 開工圖索引檢查確認 portable 在已安裝索引範圍外，所以�
 
 ## RS-26 製包與操作定稿計畫（2026-11-14）
 
-本張沿 RS-24／25 已接受的主題與分享裁定，只擁有本目錄的 release、合成 handoffs、報告與操作文件；不改 `portable/` builder、六契約、原事件或研究規則。RS-25 已由 PR #73 合入 entry，本機 HEAD 與 origin entry 均為 `a5ecb2a327ee882eac588ad30da29fea9db61c80`；遠端與 tag 的當次結果另留收據，不用本機 ref 冒充遠端見證。
+本張沿 RS-24／25 已接受的主題與分享裁定，只擁有本目錄的 release、合成 handoffs、報告與操作文件；不改 `portable/` builder、六契約、原事件或研究規則。RS-25 已由 PR #73 合入 entry，RS-26 開工時本機 HEAD 與 origin entry 均為 `a5ecb2a327ee882eac588ad30da29fea9db61c80`；遠端與 tag 的當次結果另留收據，不用本機 ref 冒充遠端見證。
 
 | 單位 | 檔案邊界、前提與行為 | 驗收與復原 |
 | --- | --- | --- |
