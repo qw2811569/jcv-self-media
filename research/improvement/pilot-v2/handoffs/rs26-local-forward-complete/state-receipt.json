@@ -1,0 +1,22 @@
+{
+  "checkpoint_id": "rs26-local-forward-complete",
+  "checkpoint_sha256": "140c43726c8c70ccaf2fff45917b19427066075ee17c4ff49fa170cc8b3c912f",
+  "not_proven": [
+    "平台真載入",
+    "內容正確",
+    "已提交狀態；須由包外 Git commit 證明"
+  ],
+  "origin": "local-example",
+  "original_sha256": "140c43726c8c70ccaf2fff45917b19427066075ee17c4ff49fa170cc8b3c912f",
+  "platform_identity": "unverified-self-report",
+  "projection": {
+    "id": "jcv-pilot-a",
+    "sha256": "3d0d2e90a943e7f98b8f876cb6dc86198fda9d295f243b3e4dc71cef8b06aaf5",
+    "source_commit_sha": "a5ecb2a327ee882eac588ad30da29fea9db61c80",
+    "version": "0.1.0"
+  },
+  "receipt_id": "r-eced952cd9374ed0b0a8a6da6070bb5c",
+  "received_at": "2026-11-14T07:13:58.714862+00:00",
+  "research_adoption": false,
+  "schema": "rs.pilot-state-receipt/v1"
+}
