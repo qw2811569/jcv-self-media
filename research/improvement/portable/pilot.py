@@ -336,6 +336,19 @@ def projection(repo=ROOT):
             "scope": "offline-candidate-only", "uploaded": False}
 
 
+def p4_check(repo=ROOT):
+    import p4_diagnostic
+    manifest = load(repo / AREA / "p4-f-input.json")
+    try:
+        result = p4_diagnostic.verify(manifest)
+    except (OSError, ValueError, KeyError, TypeError, StopIteration, ZeroDivisionError):
+        result = {"domain": "p4", "family": "F", "phase": "diagnostic", "result": None,
+                  "status": "needs_supplement", "reason_codes": ["p4_input_unavailable_or_incompatible"],
+                  "input_manifest_sha256": intake.fingerprint(manifest), "export_class": "internal-only"}
+    identifier = "P4-F-C6-" + intake.fingerprint(result)[:16]
+    return emit("reconciliation", identifier, result, repo)
+
+
 def source_status(repo, sources):
     results = []
     for s in sources:
@@ -375,6 +388,8 @@ def daily(repo=ROOT):
     policy, sources = config(repo)
     # 先驗全帳本；壞帳本不會被寫成綠色報告。
     known = records(read_events(repo))
+    p4 = [r for r in known.values() if r["kind"] == "reconciliation" and r["payload"].get("domain") == "p4"]
+    p4_verified = any(r["payload"].get("status") == "historical_F_diagnostic_matches" for r in p4)
     checks, statuses = historical_checks(repo, sources)
     rows = []
     for identifier in policy["claim_ids"]:
@@ -394,11 +409,13 @@ def daily(repo=ROOT):
         rows.append({"id": rid, **row})
     report = {"as_of_date": day, "timezone": "Asia/Taipei", "generated_at": generated,
               "report_status": "missing_inputs", "coverage": {"expected_claims": 6, "observed_claims": sum(c in known for c in policy["claim_ids"]), "formal_forecasts": 0},
-              "last_successful_full_run_at": None, "p4_status": "awaiting_JC46_JC44",
+              "last_successful_full_run_at": None,
+              "p4_status": "historical_F_verified_G_missing_JC44_unproven" if p4_verified else "awaiting_JC46_JC44",
+              "p4_diagnostics": [{"id": r["id"], "status": r["payload"]["status"], "data_date": r["payload"].get("data_date"), "formal_today": False} for r in p4],
               "source_status": statuses, "checks": rows,
-              "blindspots": [obj for obj in known.values() if obj["kind"] == "blindspot"],
+              "blindspots": [{**obj, "corrections": [r for r in known.values() if r["kind"] == "correction" and r["payload"]["target_id"] == obj["id"]]} for obj in known.values() if obj["kind"] == "blindspot"],
               "external_data_requests": 0, "model_calls": 0,
-              "not_proven": ["官方原件真實與同口徑", "正式預測登錄及任何到期結果", "P4 真 F/G 原生核對", "後兩天日報", "兩網站讀回／接手", "命中率、研究改善及成本節省"]}
+              "not_proven": ["官方原件真實與同口徑", "正式預測登錄及任何到期結果", "完整G、今日正式F/G及JC-44原生核對", "後兩天日報", "兩網站讀回／接手", "命中率、研究改善及成本節省"]}
     emit("daily", "DAILY-" + day + "-" + intake.fingerprint(report)[:12], report, repo)
     return report
 
@@ -430,6 +447,7 @@ def main():
     sub.add_parser("rebuild")
     sub.add_parser("daily")
     sub.add_parser("projection")
+    sub.add_parser("p4-f")
     check = sub.add_parser("probe")
     check.add_argument("--snapshot", required=True)
     check.add_argument("--evaluation-date", required=True, type=date.fromisoformat)
@@ -457,6 +475,10 @@ def main():
             result = daily()
         elif args.command == "projection":
             result = projection()
+        elif args.command == "p4-f":
+            result = p4_check()
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+            return 0 if result["payload"]["status"] == "historical_F_diagnostic_matches" else 2
         else:
             result = probe(args.snapshot, args.evaluation_date.isoformat())
         print(json.dumps(result, ensure_ascii=False, indent=2))

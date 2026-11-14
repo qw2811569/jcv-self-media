@@ -1,6 +1,6 @@
 # 主題 A 離線帳本
 
-六筆契約可用 ID 查詢：兩筆事實、兩筆算式、兩筆 forecast 候選；正式預測登錄尚未成立。本人現在不用操作平台；真 P4 F/G 核對等 JC-46／JC-44，後兩天每日核對交 RS-25。
+六筆契約可用 ID 查詢：兩筆事實、兩筆算式、兩筆 forecast 候選；正式預測登錄尚未成立。一組真 P4 歷史 F 已獨立重算通過，完整 G 缺件已核實。本人現在不用操作平台；後兩天每日核對交 RS-25。
 
 ## 固定內容與時間
 
@@ -33,6 +33,7 @@ python3 research/improvement/portable/pilot.py daily
 python3 research/improvement/portable/pilot.py probe --snapshot NO-SNAPSHOT --evaluation-date 2026-11-14
 python3 research/improvement/portable/pilot.py probe --snapshot S08 --evaluation-date 2026-11-14
 python3 research/improvement/portable/pilot.py projection
+python3 research/improvement/portable/pilot.py p4-f
 ```
 
 `get` 須給精確 ID；回一筆及它的核對／盲點／更正。`list` 只列 ID／種類，不倒整庫。`rebuild` 從事件重建記憶體 SQLite（結構化查詢索引），程序結束即刪；查詢每次都驗事件 SHA 鏈後重建，所以沒有第二份可回寫 DB。SQLite 不是可信時間來源，時間在 Git 事件中保留。
@@ -60,4 +61,8 @@ npm run verify:research
 
 RS-25 讀取已合入 entry 的同一事件正本，於後兩個台北日各執行一次 `daily`，保存實際命令輸出並提交新增事件；不修改今天報告、不事先填未來兩日、不設 timer。收不到 P4 full 時，保留 `last_successful_full_run_at=null` 與缺件。收到 JC-46／JC-44 後先核 hash、來源身分與批准鏈，不能用 preview／fixture 或影子歷史補成今日 full。
 
-目前未證明：真 P4 F/G 原生核對、任何正式 forecast 登錄／到期結果、官方原件獨立核實、連續三日、平台接手、閱讀量或 token／費用節省、研究效果／留出改善。狀態與成本以本票 events／reports 及 proof 收據為準；本檔不是完成聲明。
+`p4-f` 固定讀 JC-46 C6 的歷史真 full（2026-10-08），逐檔核 `p4-f-input.json` 中19個hash及批准／祖先引用，核對後重驗可變latest；漂移拒用、不更新pin。用Python有理數獨立核對選中 directionId=1 的24項F欄位，只把布林與值的hash存入相同writer，不輸出價格、估值、名單或原件。其餘19方向分數僅作frozen比較輸入。CI只跑合成規則／拒絕測試；真輸入本機收據在`reports/p4-f-diagnostic.json`，不把fixture當真證據。沒有資料時仍留needs_supplement事件。
+
+G缺口`B-P4-G-SOURCE-EXPIRY`已由RS直接核實：353件來源物件中，`sources[].validUntil`為0欄。舊B-P4-FG追加訂正，日報帶訂正與真F診斷ID；不能把父層有效期、歷史F或舊版本資料寫成今日正式F/G。外部原件依舊留P4；Git可重建已封存的結果與查詢，重新執行p4-f仍須P4保管原件與相同hash。
+
+目前未證明：完整G、今日正式F/G、JC-44原生核對、任何正式forecast登錄／到期結果、官方原件獨立核實、連續三日、平台接手、閱讀量或token／費用節省、研究效果／留出改善。狀態與成本以本票events／reports及proof收據為準。
