@@ -1,0 +1,161 @@
+"""合成來源 repo 的工程測試；不代表兩網站已實際載入或接手。"""
+
+import copy
+import io
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+import unittest
+
+import build
+import intake
+import pilot_projection as projection
+
+
+def git(repo, *args):
+    return subprocess.check_output(["git", "-C", str(repo), "-c", "user.name=Test",
+                                    "-c", "user.email=test@example.invalid", "-c", "commit.gpgsign=false",
+                                    "-c", "tag.gpgsign=false", *args], stderr=subprocess.PIPE).decode().strip()
+
+
+class PilotProjectionTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.base_tmp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(cls.base_tmp.cleanup)
+        cls.base = Path(cls.base_tmp.name)
+        paths = projection.CODE + [projection.AREA + n for n in ("policy.json", "sources.json", "contracts.json")]
+        paths += [p.relative_to(build.ROOT).as_posix() for p in (build.ROOT / projection.AREA / "events").glob("*.json")]
+        for path in paths:
+            target = cls.base / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes((build.ROOT / path).read_bytes())
+        git(cls.base, "init", "-q")
+        git(cls.base, "add", ".")
+        git(cls.base, "commit", "-qm", "fixture source")
+        cls.commit = git(cls.base, "rev-parse", "HEAD")
+        git(cls.base, "update-ref", build.MAINLINE, cls.commit)
+        git(cls.base, "tag", "-a", "portable-src/" + projection.SOURCE_VERSION + "-candidate", "-m", "fixture source")
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.repo = Path(self.tmp.name) / "repo"
+        shutil.copytree(self.base, self.repo)
+        self.delivery = projection.assemble(self.repo, self.commit)
+        self.release = self.repo / projection.AREA / "releases" / (projection.VERSION + "-candidate")
+        build.write_delivery(self.delivery, self.release)
+        self.data = json.loads(self.delivery["payload/projection.json"])
+
+    def checkpoint(self, identifier="local-pause"):
+        data = projection.template(self.data)
+        data.update(checkpoint_id=identifier, run_id="local-run", origin="local-example")
+        for finding in data["findings"]:
+            finding.update(observation="已讀此投影摘要。", limitation="尚未核官方原件。")
+        return data
+
+    def receive(self, data, **kwargs):
+        return intake.receive(io.BytesIO(intake.encoded(data)), "local-test", repo=self.repo,
+                              platform=kwargs.pop("platform", "claude.ai"), **kwargs)
+
+    def test_rebuild_is_identical_and_upload_is_one_common_file(self):
+        mask = os.umask(0o077)
+        try:
+            self.assertEqual(self.delivery, projection.assemble(self.repo, self.commit))
+        finally:
+            os.umask(mask)
+        self.assertEqual(projection.verify(self.release, self.repo)["projection_sha256"], intake.fingerprint(self.data))
+        self.assertEqual(len(self.data["claims"]), 6)
+        for row in self.data["claims"]:
+            self.assertEqual(set(row), projection.SHARE_FIELDS)
+        self.assertNotIn("numeric_contract", self.delivery["payload/pilot.md"].decode())
+        self.assertNotIn("internal_path", self.delivery["payload/pilot.md"].decode())
+
+    def test_missing_or_lightweight_tag_and_task_only_source_rejected(self):
+        tag = "portable-src/" + projection.SOURCE_VERSION + "-candidate"
+        git(self.repo, "tag", "-d", tag)
+        with self.assertRaises(ValueError):
+            projection.assemble(self.repo, self.commit)
+        git(self.repo, "tag", tag)
+        with self.assertRaises(ValueError):
+            projection.assemble(self.repo, self.commit)
+        git(self.repo, "tag", "-d", tag)
+        git(self.repo, "tag", "-a", tag, "-m", "source")
+        git(self.repo, "update-ref", "-d", build.MAINLINE)
+        with self.assertRaises(ValueError):
+            projection.assemble(self.repo, self.commit)
+
+    def test_modified_payload_or_extra_file_rejected(self):
+        (self.release / "payload/pilot.md").write_text("changed")
+        with self.assertRaises(ValueError):
+            projection.verify(self.release, self.repo)
+        (self.release / "payload/pilot.md").write_bytes(self.delivery["payload/pilot.md"])
+        (self.release / "extra").write_text("extra")
+        with self.assertRaises(ValueError):
+            projection.verify(self.release, self.repo)
+
+    def test_checkpoint_received_raw_preserved_duplicate_and_conflict(self):
+        data = self.checkpoint()
+        receipt = self.receive(data)
+        self.assertEqual(receipt["disposition"], "received", receipt["errors"])
+        self.assertEqual(receipt["candidate_count"], 0)
+        self.assertFalse(receipt["pr_eligible"])
+        original = self.repo / ".tmp/feedback-intake" / receipt["receipt_id"] / "original.bin"
+        self.assertEqual(original.read_bytes(), intake.encoded(data))
+        self.assertEqual(self.receive(data)["disposition"], "duplicate")
+        data["findings"][0]["observation"] = "同 ID 異內容。"
+        self.assertEqual(self.receive(data)["disposition"], "conflict")
+
+    def test_wrong_version_hash_unknown_field_overlap_missing_and_unsafe_text_rejected(self):
+        mutations = [
+            lambda d: d["projection"].update(version="0.2.0"),
+            lambda d: d["projection"].update(sha256="0" * 64),
+            lambda d: d.update(extra="unknown"),
+            lambda d: d["unread_ids"].append(d["read_ids"][0]),
+            lambda d: d["unread_ids"].pop(),
+            lambda d: d["next_step"].update(claim_id=d["read_ids"][0]),
+            lambda d: d["findings"][0].update(observation="/home/private/original.txt"),
+        ]
+        for mutate in mutations:
+            data = self.checkpoint()
+            mutate(data)
+            with self.subTest(mutate=mutate):
+                self.assertEqual(self.receive(data)["disposition"], "needs_supplement")
+
+    def test_sensitive_checkpoint_quarantined(self):
+        data = self.checkpoint()
+        data["findings"][0]["observation"] = "sk-" + "Z" * 24
+        result = self.receive(data)
+        self.assertEqual(result["disposition"], "quarantined")
+        self.assertIsNone(result.get("checkpoint_id"))
+
+    def test_resume_requires_committed_parent_of_same_version(self):
+        first = self.checkpoint()
+        receipt = self.receive(first)
+        projection.export_state(receipt["receipt_id"], self.repo)
+        second = copy.deepcopy(first)
+        second.update(checkpoint_id="local-resume", parent_checkpoint_id=first["checkpoint_id"],
+                      state="complete", read_ids=projection.CLAIMS, unread_ids=[], next_step=None)
+        second["findings"] += [{"claim_id": c, "observation": "已接讀摘要。", "limitation": "待補官方原件。"}
+                               for c in projection.CLAIMS[3:]]
+        self.assertIn("checkpoint_parent_not_committed", self.receive(second, platform="ChatGPT")["errors"])
+        path = projection.AREA + "handoffs/" + first["checkpoint_id"]
+        git(self.repo, "add", path)
+        git(self.repo, "commit", "-qm", "commit received state", "--", path)
+        result = self.receive(second, platform="ChatGPT")
+        self.assertEqual(result["disposition"], "received", result["errors"])
+        second["projection"]["sha256"] = "0" * 64
+        self.assertIn("checkpoint_parent_mismatch", self.receive(second, platform="ChatGPT")["errors"])
+
+    def test_reverse_direction_and_wrong_platform(self):
+        data = self.checkpoint()
+        data["direction"] = "chatgpt-to-claude"
+        self.assertEqual(self.receive(data, platform="ChatGPT")["disposition"], "received")
+        self.assertEqual(self.receive(data, platform="claude.ai")["disposition"], "conflict")
+
+
+if __name__ == "__main__":
+    unittest.main()
