@@ -45,3 +45,18 @@ RS-25 開工圖索引檢查確認 portable 在已安裝索引範圍外，所以�
 - **RS-27／RS-28**：分別在台北 11-15／11-16 的20:00排程核對。此處只記 Assistant 告知的排程安排；本張沒有查證排程服務實況，也沒有產生當日結果。
 
 完成條件：RS-25 來源範圍通過 checks 與獨立 reviewer，明列後續任務及未證明項目，proof 可在手機／桌面讀取，最終 commit 有 review 紀錄。實際平台讀回、三日連續、人工分鐘、閱讀量／token節省與整體 pilot 成功不在本張宣稱。環境或 GitHub 的即時狀態未驗時如實記錄；不因此操作其他環境或改寫來源規則。
+
+## RS-26 製包與操作定稿計畫（2026-11-14）
+
+本張沿 RS-24／25 已接受的主題與分享裁定，只擁有本目錄的 release、合成 handoffs、報告與操作文件；不改 `portable/` builder、六契約、原事件或研究規則。RS-25 已由 PR #73 合入 entry，本機 HEAD 與 origin entry 均為 `a5ecb2a327ee882eac588ad30da29fea9db61c80`；遠端與 tag 的當次結果另留收據，不用本機 ref 冒充遠端見證。
+
+| 單位 | 檔案邊界、前提與行為 | 驗收與復原 |
+| --- | --- | --- |
+| U9 固定來源製包 | `releases/0.1.0-candidate/`；RS-25 同版 builder、已合入 entry 的來源、全新 annotated `portable-src/pilot-a-0.1.0-candidate` | 只用既有 `pilot_projection.py`／`build.py`，另目錄重建逐 byte 比對、逐檔 hash、兩端單一附件；額外檔與漂移拒絕。不覆寫目的地、不移動既有 tag。 |
+| U10 合成樣本讀回 | `handoffs/rs26-local-*/`、`reports/rs26-*.json`；原 bytes 在忽略的 `.tmp/` | 正反向各一組 local-example 暫停／完成；intake 真收件、人工核對、提交父狀態後才收完成狀態；錯 hash、未提交父狀態及重送有收據。這些不是平台回件。錯誤只追加，不改既有收據。 |
+| U11 本人一頁腳本 | `TWO-PLATFORM.md`、本目錄 README；GitHub 固定來源附件與操作連結 | 四個新聊天、同一版附件、四段可直接貼的提示、每步交件與分鐘；本人只整段貼回並說平台與包版本。目標75分鐘，實際未證；平台登入／上傳由本人。 |
+| U12 驗證與交付 | 報告、成本；proof 與操作紀錄在 `.tmp/rs26/` 不入 Git | `npm run verify:research`、release verify／重建、秘密樣式掃描、分支＋PR、指定唯讀 reviewer 至多2輪、proof 手機／桌面。Herdr ready 依本張 Merge:on 設定自動合入 entry，本 agent 不合併。 |
+
+成本硬上限8 agent小時（含 reviewer），第一週40小時；新增購買0、不取行情、不連 FinMind。沿用既有成本收據，其他工作單完整總額缺件就記 unknown，不把 checkpoint 當最終費用。共用環境檢查沙箱因鎖檔唯讀失敗，已提出授權重試；未得到完成結果前不宣稱通過，也不做 VM／服務操作。程式圖索引的 portable 範圍 freshness=missing，已直接讀來源。
+
+完成只代表固定 candidate 包、真本機樣本收件、可用操作腳本與交付證據齊備；兩網站原生讀取／接手、本人分鐘、三日核對、節省或研究品質仍各自未證。11/15與11/16由 RS-27／28 當日處理，本張不代跑、不預填。
