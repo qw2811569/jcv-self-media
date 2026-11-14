@@ -1,6 +1,6 @@
 # 主題 A 離線帳本
 
-六筆契約可用 ID 查詢：兩筆事實、兩筆算式、兩筆 forecast 候選；正式預測登錄尚未成立。一組真 P4 歷史 F 已獨立重算通過，完整 G 缺件已核實。本人現在不用操作平台；後兩天每日核對交 RS-25。
+六筆契約可用 ID 查詢：兩筆事實、兩筆算式、兩筆 forecast 候選；正式預測登錄尚未成立。一組真 P4 歷史 F 已獨立重算通過，完整 G 缺件已核實。本人現在不用操作平台；依 Assistant 最新拆單，RS-25 只交來源準備，RS-26 製包與讀回，後兩日核對由 RS-27／RS-28 接續。交付邊界見 [RS-25 接續說明](RS25-OPERATIONS.md)。
 
 ## 固定內容與時間
 
@@ -59,7 +59,7 @@ npm run verify:research
 
 `verify:research` 已透過現有 `test:research-portable` 自動包含新測試，不改專案 gate。單元測試使用暫存副本與真 RS 已保管快照，只證工程邏輯；P4、平台或正式採用須另有真收據。
 
-RS-25 讀取已合入 entry 的同一事件正本，於後兩個台北日各執行一次 `daily`，保存實際命令輸出並提交新增事件；不修改今天報告、不事先填未來兩日、不設 timer。收不到 P4 full 時，保留 `last_successful_full_run_at=null` 與缺件。收到 JC-46／JC-44 後先核 hash、來源身分與批准鏈，不能用 preview／fixture 或影子歷史補成今日 full。
+依 Assistant 拆單裁示，RS-27／RS-28 讀取已合入 entry 的同一事件正本，於後兩個台北日各執行一次 `daily`，保存實際命令輸出並提交新增事件；不修改今天報告、不事先填未來兩日。本張不操作排程；Assistant 告知兩張已安排當天20:00。收不到 P4 full 時，保留 `last_successful_full_run_at=null` 與缺件。收到 JC-46／JC-44 後先核 hash、來源身分與批准鏈，不能用 preview／fixture 或影子歷史補成今日 full。
 
 `p4-f` 固定讀 JC-46 C6 的歷史真 full（2026-10-08），逐檔核 `p4-f-input.json` 中19個hash及批准／祖先引用，核對後重驗可變latest；漂移拒用、不更新pin。用Python有理數獨立核對選中 directionId=1 的24項F欄位，只把布林與值的hash存入相同writer，不輸出價格、估值、名單或原件。其餘19方向分數僅作frozen比較輸入。CI只跑合成規則／拒絕測試；真輸入本機收據在`reports/p4-f-diagnostic.json`，不把fixture當真證據。沒有資料時仍留needs_supplement事件。
 

@@ -13,6 +13,7 @@ import os
 from pathlib import Path
 import re
 import stat
+import subprocess
 import sys
 import unicodedata
 from urllib.parse import parse_qsl, unquote, urlsplit
@@ -322,6 +323,62 @@ def accepted_history(store):
     return exports, contents
 
 
+def receive_checkpoint(data, receipt, supplement, source_commit, repo, store):
+    """獨立 schema；共用原件保全、掃描、鎖與去重，不進教訓候選。"""
+    import pilot_projection
+    receipt["input_schema"] = pilot_projection.SCHEMA
+    errors = pilot_projection.checkpoint_errors(data)
+    receipt["errors"].extend(errors)
+    if errors:
+        return
+    p = data["projection"]
+    receipt["claimed"] = {"platform": data["platform"], "projection": p, "origin": data["origin"]}
+    receipt["checkpoint_id"] = data["checkpoint_id"]
+    if data["platform"] == "unknown" and supplement["platform"] is None:
+        receipt["errors"].append("platform_unknown_without_supplement")
+    if (data["platform"] != "unknown" and supplement["platform"] is not None
+            and data["platform"] != supplement["platform"]):
+        receipt["conflicts"].append("supplement_platform_conflict")
+    if supplement["package_version"] is not None and supplement["package_version"] != p["version"]:
+        receipt["conflicts"].append("supplement_package_version_conflict")
+    if source_commit is not None and source_commit != p["source_commit_sha"]:
+        receipt["conflicts"].append("source_commit_conflict")
+    actual = data["platform"] if data["platform"] != "unknown" else supplement["platform"]
+    expected = ("claude.ai" if data["direction"] == "claude-to-chatgpt" else "ChatGPT")
+    if data["state"] == "complete":
+        expected = "ChatGPT" if expected == "claude.ai" else "claude.ai"
+    if actual is not None and actual != expected:
+        receipt["conflicts"].append("checkpoint_direction_platform_conflict")
+    if receipt["conflicts"]:
+        receipt["disposition"] = "conflict"
+        receipt["errors"].extend(receipt["conflicts"])
+    if receipt["errors"]:
+        return
+    try:
+        errors, release = pilot_projection.release_match(repo, data)
+        receipt["errors"].extend(errors)
+        receipt["release_match"] = release
+        receipt["errors"].extend(pilot_projection.parent_errors(repo, data))
+    except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError):
+        receipt["errors"].append("local_pilot_release_unavailable")
+    if receipt["errors"]:
+        return
+    supplement["package_sha256"] = receipt["release_match"]["package_sha256"]
+    exports, _ = accepted_history(store)
+    identity = {"checkpoint": data, "supplemented_platform": actual}
+    export_hash = fingerprint(identity)
+    previous = exports.get(data["checkpoint_id"])
+    receipt.update(export_id=data["checkpoint_id"], export_fingerprint=export_hash,
+                   checkpoint_sha256=fingerprint(data), checkpoint_origin=data["origin"])
+    if previous and previous[0] != export_hash:
+        receipt["disposition"] = "conflict"
+        receipt["errors"] = ["same_id_different_content_or_repeated_item_id"]
+        receipt["conflicts_with"] = previous[1]
+    else:
+        receipt["disposition"] = "duplicate" if previous else "received"
+    receipt["not_proven"].append("checkpoint 的已查為投影摘要自述，不證官方原件已核實")
+
+
 def receive(stream, forwarder, source_commit=None, repo=ROOT, *,
             platform=None, package_version=None, received_at=None):
     with locked_store(repo) as store:
@@ -412,7 +469,12 @@ def receive(stream, forwarder, source_commit=None, repo=ROOT, *,
                 if not scan(encoded(claim).decode()):
                     receipt["claimed"] = claim
         candidates = []
-        if data is not None and not findings:
+        if isinstance(data, dict) and data.get("schema") == "rs.pilot-checkpoint/v1" and not findings:
+            receipt["errors"].extend(supplement_errors)
+            if not is_text(forwarder):
+                receipt["errors"].append("forwarder_required")
+            receive_checkpoint(data, receipt, supplement, source_commit, repo, store)
+        elif data is not None and not findings:
             receipt["errors"].extend(validate(data))
             receipt["errors"].extend(supplement_errors)
             if not is_text(forwarder):

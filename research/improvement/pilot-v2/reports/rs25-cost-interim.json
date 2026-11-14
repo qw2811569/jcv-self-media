@@ -1,0 +1,21 @@
+{
+  "task": "RS-25",
+  "measured_until": "2026-11-14T04:44:23.195465+00:00",
+  "worker_hours_upper_bound": 1.069682,
+  "measurement": "本機時鐘測量此檢查點後時間，另加開工前段1小時保守上界；非供應商usage",
+  "reviewer_agent_hours": 0,
+  "task_cap_agent_hours": 12,
+  "week_cap_agent_hours": 40,
+  "week_other_tasks_usage": "unknown; RS-24最後已提交checkpoint上界1.45774小時，尚缺其第二輪最終成本",
+  "native_tokens": "unknown",
+  "subscription_cost": "unknown",
+  "new_model_purchases_twd": 0,
+  "new_service_purchases_twd": 0,
+  "new_market_data_purchases_twd": 0,
+  "external_data_requests": 0,
+  "finmind_requests": 0,
+  "platform_operations": 0,
+  "human_active_minutes": "unknown;尚未操作平台",
+  "status": "interim;待後續醒來與reviewer追加",
+  "stop_rule": "本票worker加reviewer上界到12小時即停；第一週合計40小時，未取得其他工作單實數不宣稱合計已證"
+}
