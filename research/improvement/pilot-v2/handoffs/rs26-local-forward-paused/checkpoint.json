@@ -1,0 +1,57 @@
+{
+  "checkpoint_id": "rs26-local-forward-paused",
+  "direction": "claude-to-chatgpt",
+  "findings": [
+    {
+      "claim_id": "RS24-A-01",
+      "limitation": "只有公開摘要；官方原件與內容正確性仍未驗證。",
+      "observation": "本機合成格式樣本：已讀此筆投影摘要，沒有操作網站。"
+    },
+    {
+      "claim_id": "RS24-A-02",
+      "limitation": "只有公開摘要；官方原件與內容正確性仍未驗證。",
+      "observation": "本機合成格式樣本：已讀此筆投影摘要，沒有操作網站。"
+    },
+    {
+      "claim_id": "RS24-A-03",
+      "limitation": "只有公開摘要；官方原件與內容正確性仍未驗證。",
+      "observation": "本機合成格式樣本：已讀此筆投影摘要，沒有操作網站。"
+    }
+  ],
+  "human_interventions": [
+    "本機自造格式樣本，不是平台交回；platform 補述只測方向驗證。"
+  ],
+  "model_display": "unknown",
+  "next_step": {
+    "action": "read-summary-and-list-missing-evidence",
+    "claim_id": "RS24-A-04"
+  },
+  "origin": "local-example",
+  "parent_checkpoint_id": null,
+  "platform": "unknown",
+  "projection": {
+    "id": "jcv-pilot-a",
+    "sha256": "3d0d2e90a943e7f98b8f876cb6dc86198fda9d295f243b3e4dc71cef8b06aaf5",
+    "source_commit_sha": "a5ecb2a327ee882eac588ad30da29fea9db61c80",
+    "version": "0.1.0"
+  },
+  "read_ids": [
+    "RS24-A-01",
+    "RS24-A-02",
+    "RS24-A-03"
+  ],
+  "run_id": "rs26-local-forward",
+  "schema": "rs.pilot-checkpoint/v1",
+  "state": "paused",
+  "unread_ids": [
+    "RS24-A-04",
+    "RS24-A-05",
+    "RS24-A-06"
+  ],
+  "usage": {
+    "cost": "unknown",
+    "elapsed_minutes": null,
+    "source": "unknown",
+    "tokens": "unknown"
+  }
+}
