@@ -1,0 +1,39 @@
+{
+  "actor": "local-offline-producer",
+  "disposition": "received",
+  "errors": [],
+  "event_id": "e-353fcf3458f64d94893ab2b5b00b95cc",
+  "event_sha256": "5164b3b04d797215678d7847d352bc49b2604c23d7b81eff9f9f1f0b0eb039f7",
+  "identity_assurance": "local-process-only",
+  "previous_sha256": "1026f0e086e88493df1a8aff740f9784a132c8daed2968c086e9e676e2568424",
+  "record": {
+    "id": "CHECK-RS24-A-04-2026-11-15-6b29d5f1d05f",
+    "kind": "reconciliation",
+    "payload": {
+      "claim_id": "RS24-A-04",
+      "observations": [
+        "31.36"
+      ],
+      "phase": "diagnostic",
+      "reason_codes": [
+        "not_forecast",
+        "not_independently_verified"
+      ],
+      "result": null,
+      "source_hashes": [
+        "9889f3d7b701f5a09bf84ddb3425d0dadb8d08edee9a7e9abcc3e5ccf75c9cb6"
+      ],
+      "source_ids": [
+        "S12"
+      ],
+      "source_truth": "unverified_originals_and_basis_missing",
+      "status": "fixed_input_calculation_matches"
+    },
+    "schema": "rs.pilot/v1"
+  },
+  "schema": "rs.pilot-event/v1",
+  "sequence": 44,
+  "server_received_at": "2026-11-15T14:53:59.578413+00:00",
+  "status": "diagnostic",
+  "verification": "scoped-check-only"
+}
