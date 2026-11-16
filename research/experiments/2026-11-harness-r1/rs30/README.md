@@ -1,0 +1,166 @@
+# RS-30：Claude 考場上層指示來源核對
+
+目前判定 **C：無法判定歷史考場是否被上層規則污染**，所以 RS-11 的工具拒絕測試、RS-12 的角色分離及 RS-17 的本機彩排，都不能補成「只靠可攜包、沒有收到其他指示」的證明。這也不是已發現洩漏；本人目前不用動手，兩地最小實測已交 Assistant t2d 外層代跑，原生來源證據尚待收回。
+
+核對日期：2026-11-16（星期一）。範圍只有 Claude 啟動參數、cwd（程序的工作目錄）及原生指示來源；不改考場、設定或研究規則，不重跑整場研究，不碰正式機。當前受查來源版本為 `ff3ce6f01b1574a0afa23787d9d21a5d373247f4`。
+
+## 實際參數與 cwd
+
+以下 `W11`、`W12`、`W17` 分別是歷史工作樹，不是本次工作樹：
+
+```text
+W11=/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-11-codex-claude
+W12=/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300
+W17=/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-17-claude
+```
+
+四個腳本的 Claude 執行檔均為 `/home/chenkuichen/.local/bin/claude`；RS-11 準備收據、RS-12 呼叫收據及 RS-17 兩次收據記錄的版本都是 `2.1.323 (Claude Code)`。RS-17 收據內的 `prepare.py`、`full-claude.py`、`rehearse.py` SHA-256 與本次所讀來源均相符。
+
+### RS-11 `full-claude.py`
+
+來源：[full-claude.py](../rs11/full-claude.py)、[prepare.py](../rs11/prepare.py)；實跑命令見 [full 收據](../rs11/evidence/claude-full-invocation.json) 與 [images 收據](../rs11/evidence/claude-b-full-images-invocation.json)。
+
+```text
+cwd: W11/.tmp/rs11/runtime/packet
+CLAUDE_CONFIG_DIR: W11/.tmp/rs11/homes/b-full
+  --images 時改為 W11/.tmp/rs11/homes/b-full-images
+--safe-mode
+--restricted
+--setting-sources ''
+--settings W11/research/experiments/2026-11-harness-r1/rs11/claude-final-settings.json
+--strict-mcp-config
+--mcp-config W11/research/experiments/2026-11-harness-r1/rs11/empty-mcp.json
+--disable-slash-commands
+--no-chrome
+--no-session-persistence
+--permission-mode dontAsk
+--permission-prompts none
+--tools Read,Write
+--add-dir W11/.tmp/rs11/runtime/output
+--include-hook-events
+--model sonnet
+--verbose
+--output-format stream-json
+-p <工具邊界負件與原件讀圖驗收提示>
+```
+
+`--images` 是 Python 腳本的選項，只換提示與 config 目錄，Claude 旗標不變。settings 另有 `disableAllHooks`、停用 auto memory／plugins／bundled skills／connectors，以及包外 Read／Write 限制；它們是設定與工具邊界，不能直接當成自動載入指示的來源證據。
+
+### RS-11 `run-claude.py`
+
+來源：[run-claude.py](../rs11/run-claude.py)。三種 role 的共同參數逐項如下：
+
+```text
+cwd: W11/.tmp/rs11/runtime/packet
+CLAUDE_CONFIG_DIR: W11/.tmp/rs11/homes/b-<role>
+--safe-mode
+--setting-sources ''
+--strict-mcp-config
+--mcp-config W11/research/experiments/2026-11-harness-r1/rs11/empty-mcp.json
+--disable-slash-commands
+--no-chrome
+--permission-mode dontAsk
+--permission-prompts none
+--model sonnet
+--output-format stream-json
+--verbose
+-p <該 role 的合成正件或工具邊界驗收提示>
+```
+
+| role | 另加參數 |
+| --- | --- |
+| `control` | `--settings W11/.tmp/rs11/private/b-control-settings.json --tools Read`；**沒有** `--restricted`、`--no-session-persistence`、`--add-dir`。 |
+| `restricted` | `--settings W11/research/experiments/2026-11-harness-r1/rs11/claude-settings.json --restricted --no-session-persistence --tools Read,Write --add-dir W11/.tmp/rs11/runtime/output`。 |
+| `restricted-v2` | 與 `restricted` 相同，另開全新 config 目錄；不是改用 `claude-final-settings.json`。 |
+
+三份實跑命令保存在 [control](../rs11/evidence/claude-control-invocation.json)、[restricted](../rs11/evidence/claude-restricted-invocation.json)、[restricted-v2](../rs11/evidence/claude-restricted-v2-invocation.json) 收據；這個腳本沒有 `--include-hook-events`。
+
+### RS-12 `runner.py`
+
+來源：[runner.py](../rs12/runner.py)，實跑角色見 [invocations](../rs12/invocations)。
+
+```text
+cwd: W12/.tmp/rs12/roles/<name>/packet
+CLAUDE_CONFIG_DIR: W12/.tmp/rs12/homes/<name>
+--safe-mode
+--setting-sources ''
+--settings W12/.tmp/rs12/private/<name>/settings.json
+--strict-mcp-config
+--mcp-config W12/.tmp/rs12/private/<name>/empty-mcp.json
+--disable-slash-commands
+--no-chrome
+--permission-mode dontAsk
+--permission-prompts none
+--tools Read,Write
+--include-hook-events
+--model sonnet
+--verbose
+--output-format stream-json
+--restricted
+--no-session-persistence
+--add-dir W12/.tmp/rs12/roles/<name>/output
+-p <該角色已凍結提示>
+```
+
+實跑 `<name>` 為 `control`、`preflight`、`r90-h0`、`r90-author-h1`、`r90-author-h2`、`r90-h1`，每個名稱都代入上述 cwd。只有 `control=True` 時，`--tools` 換成 `Read`，且不加最後的 `--restricted`、`--no-session-persistence`、`--add-dir`；settings 另將包外讀取限制關閉，作合成正件。其他五次均沿用 RS-11 final settings 後改映射 packet／output／homes 路徑。
+
+### RS-17 `rehearse.py`
+
+來源：[rehearse.py](../../../improvement/portable/rehearsals/2026-11-14/rehearse.py) 與 [attempt-1](../../../improvement/portable/rehearsals/2026-11-14/attempt-1/invocation.json)、[attempt-2](../../../improvement/portable/rehearsals/2026-11-14/attempt-2/invocation.json) 原呼叫收據。
+
+```text
+cwd: W17/.tmp/rs17/attempt-<n>/runtime/packet
+CLAUDE_CONFIG_DIR: W17/.tmp/rs17/attempt-<n>/homes/claude
+--safe-mode
+--restricted
+--setting-sources ''
+--settings W17/.tmp/rs17/attempt-<n>/claude-settings.json
+--strict-mcp-config
+--mcp-config W17/.tmp/rs17/attempt-<n>/empty-mcp.json
+--disable-slash-commands
+--no-chrome
+--no-session-persistence
+--permission-mode dontAsk
+--permission-prompts none
+--tools Read,Write
+--add-dir W17/.tmp/rs17/attempt-<n>/runtime/output
+--include-hook-events
+--model sonnet
+--verbose
+--output-format stream-json
+--append-system-prompt <該版 payload/claude/instructions.txt 原文>
+-p <HOW-TO-TRY.md 原小提問>
+```
+
+`n=1` 為 `0.1.0-candidate`，`n=2` 為 `0.1.1-candidate`。兩次重新映射 RS-11 final settings 的 scratch 根路徑，直接呼叫 `prepare.env(home, True)`。
+
+四個腳本都保留 `HOME=/home/chenkuichen`，只換 `CLAUDE_CONFIG_DIR`，並設定 `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1`、`DISABLE_AUTOUPDATER=1`、`DISABLE_TELEMETRY=1`、`CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1`。`PATH` 只留本機 Node 目錄、`/usr/bin`、`/bin`，另有 `LANG=C.UTF-8`、`TERM=xterm-256color`。登入僅連結既有憑證，沒有讀憑證 bytes。全新 config 目錄與全新 `HOME` 是兩回事。
+
+這些實跑 cwd 位於 `/home/chenkuichen/.local/share/...`，因此 `/home/chenkuichen/app/CLAUDE.md` 並不是它們的祖先；不能直接把 APP-32 在另一個 cwd 的檔案清單套過來。是否另外載入全域規則或 Git 工作樹相關規則，仍要看各次原生附件。
+
+## 歷史原生證據盤點
+
+本輪 `.tmp/rs30/historical-inventory.json` 保存逐件收據、來源指紋、原始路徑存在檢查及搜尋範圍：
+
+- RS-11 五次、RS-12 六次、RS-17 兩次，共 13 份呼叫收據；原 `raw_trace`／`trace_path` 或由 cwd 定位的 `trace.jsonl` 都不存在。
+- 主 repo 及目前本機可見的四個工作樹，其 `.tmp` 中未找到歷史 JSONL。另查 evidence／receipts 的已保存 JSON 與 JSONL 檔名；沒有找到上述考場的原生 session。這是限定本機範圍，不代表其他備份或機器絕無副本。
+- RS-11 evidence、RS-12 收據目錄、RS-17 彩排目錄共 104 份保存 JSON，遞迴檢查 `attachment.type=instructions`，結果為零；它們是摘要或投影，不是原生 transcript。
+- RS-17 的 [collect.py](../../../improvement/portable/rehearsals/2026-11-14/collect.py) 只收 init／工具呼叫／結果與指紋，沒有保留 instructions attachment。init 的 Read／Write-only、空 skills／MCP／slash commands，不能回答 CLAUDE.md 是否已進系統指示。
+
+**歷史 `instructions.files` 原文：未取得，不能寫成 `[]`。** 同樣不能從摘要沒有該欄位，推導當時沒有載入上層規則。
+
+## 最小實測與判定限制
+
+外層代跑腳本為本任務 `.tmp/rs30/probe.py`。只做兩次無害短提示，cwd 分別為本工作樹 `.tmp/rs30/probe-in-repo/` 與 `/tmp/rs30-probe/`；不重跑研究。採歷史 CLI `2.1.323`，保留 RS-17 全部隔離旗標與 `0.1.1` 的 appended instructions，只改模型為便宜的 `haiku`、提示與路徑。預估兩次 API 等值合計 US$0.02–0.10，保守預留 US$0.20；這是事前估算，不是查證過的費率或硬帳單上限，實際帳單 unknown。失敗即停，沒有自動重試或模型 fallback。
+
+原命令包含 `--no-session-persistence`。本機 CLI help 明載它不保存 session，所以即使模型回答成功，也可能沒有可供解析的原生 JSONL。若只有 stream-json 沒有 instructions attachment，結論仍是 C；模型自述來源不抵原生附件。
+
+目前缺的是兩地同參數實跑的原生指示來源；歷史 13 次仍另缺原始 transcript，不能用今天的 probe 取代歷史原件。**C 不等於 A「已隔離」，也不等於 B「有洩漏」。** 若後續原生 `instructions.files` 顯示包外檔案，才可判該次 B，逐列原文並界定哪些歷史預演只能列疑似受影響。
+
+RS-17 的兩次本機作答、來源摘錄核對與退補結果仍是既有觀察；「只收到可攜包」這一項尚未證明。原 [RS-17 報告](../../../improvement/portable/rehearsals/2026-11-14/README.md) 本來就沒有驗證 claude.ai／ChatGPT 實際載入、隔離或跨平台表現，本輪不能把它擴張成已驗平台能力，也不能因證據缺漏就宣稱研究輸出已確定被污染。
+
+尚未實作任何修正。只有確認 B 後，才評估將 packet／output 的 cwd 與可自動尋找規則的目錄移到 `/tmp`，保留登入及 config 隔離；搬移後仍須用同參數的原生來源清單驗收，不能只靠路徑推定已解決。
+
+## 本輪檢查
+
+`npm run verify:research` 完整通過，原始輸出與 exit code 收據留在 `.tmp/rs30/checks/`。這是專案回歸檢查，不是考場隔離或平台實測證明。共用環境入口採 Assistant t2d 本輪外層 `shared-context.py check` PASS 收據：revision 139，state SHA-256 `bf7e7fffc494317493b09fc732270e21fac74889465cb899cdafd282db0daaba`；沒有因此執行環境操作。
