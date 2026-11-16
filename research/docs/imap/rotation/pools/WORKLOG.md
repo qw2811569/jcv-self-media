@@ -40,4 +40,8 @@
 - 本人後續確認FinMind為付費帳號；前述400是匿名請求未帶token而被視為免費，不能據此判斷本人帳號權限。已依指示用遮罩索取名稱 `FINMIND_TOKEN`，不讀P1的`.env`。`fetch_adjusted.py` 僅讀該環境變數並放Authorization標頭，只補40股既定期間還原價、成功檔核收據後重用、不重抓價格／指數；輸出限本工作樹`.tmp/rs35/`，每請求25秒上限、失敗即停，token及provider的token_tail不落檔。腳本syntax、真價格回應驗證正件與三個負件已通過；網路執行由外層Assistant代跑。
 - 第三批公開原件清單 `.tmp/rs35/fetch-queue-3.tsv` 共28條，補原代表業務原件、公司PDF及官方日行情；沒有再次排匿名還原價。
 
-候選結論、最新還原價核對與最終驗收仍待完成；不得以本紀錄冒稱已核准或可輪替。
+- 外層以秘密名稱代跑還原價腳本 exit0，40家全部取得，收據 `.tmp/rs35/fetch-paid-receipt.json`；只抓了還原價，未重抓已成功的價格與指數。40份均為完整原始HTTP回應，未出現需要刪除的auth metadata，原件已保存並綁SHA。
+- `python3 -B research/docs/imap/rotation/pools/verify.py --market-only --negative-checks` exit0：本輪40家公司、84份價格／還原價／指數原件、20／60日同市場窗口均齊；歷史40家亦讀回通過，800筆日成交額重算一致；改原件SHA與錯市場指數兩個負件均被拒收。仍沒有執行P4正式ingestion／官方critical抽樣／發布或輪替。
+- 業務原件已完成36家與2份身分原件保存；尚未定稿的PDF與剩餘來源不以常識補結論。智邦／欣興官網受阻，另依既有來源帳本定位到MOPS原始PDF，後續交件只使用實際讀到的原件。第四批 `.tmp/rs35/fetch-queue-4.tsv` 已增至10條，包含官方PDF解析工具與確定的原件URL，請外層依現版代抓。
+
+候選結論、PDF定位與最終驗收仍待完成；不得以本紀錄冒稱已核准或可輪替。

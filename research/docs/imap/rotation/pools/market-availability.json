@@ -87,8 +87,8 @@
       "code": "3231",
       "priceStatus": "available-current",
       "priceSourceId": "current-price-3231",
-      "adjustedStatus": "awaiting-paid-probe",
-      "adjustedSourceId": null,
+      "adjustedStatus": "available-current",
+      "adjustedSourceId": "current-adj-3231",
       "fiveEndpointDates": [
         "2026-08-17",
         "2026-10-15",
@@ -105,14 +105,19 @@
         "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
       },
       "historicalStatus": "raw-verified-2026-10-08",
-      "currentCompleteWindows": false
+      "currentCompleteWindows": true,
+      "market": "TWSE",
+      "benchmarkSourceIds": [
+        "current-benchmark-price-TWSE",
+        "current-benchmark-total-TWSE"
+      ]
     },
     {
       "code": "2382",
       "priceStatus": "available-current",
       "priceSourceId": "current-price-2382",
-      "adjustedStatus": "awaiting-paid-probe",
-      "adjustedSourceId": null,
+      "adjustedStatus": "available-current",
+      "adjustedSourceId": "current-adj-2382",
       "fiveEndpointDates": [
         "2026-08-17",
         "2026-10-15",
@@ -129,14 +134,19 @@
         "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
       },
       "historicalStatus": "raw-verified-2026-10-08",
-      "currentCompleteWindows": false
+      "currentCompleteWindows": true,
+      "market": "TWSE",
+      "benchmarkSourceIds": [
+        "current-benchmark-price-TWSE",
+        "current-benchmark-total-TWSE"
+      ]
     },
     {
       "code": "2345",
       "priceStatus": "available-current",
       "priceSourceId": "current-price-2345",
-      "adjustedStatus": "awaiting-paid-probe",
-      "adjustedSourceId": null,
+      "adjustedStatus": "available-current",
+      "adjustedSourceId": "current-adj-2345",
       "fiveEndpointDates": [
         "2026-08-17",
         "2026-10-15",
@@ -153,14 +163,19 @@
         "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
       },
       "historicalStatus": "raw-verified-2026-10-08",
-      "currentCompleteWindows": false
+      "currentCompleteWindows": true,
+      "market": "TWSE",
+      "benchmarkSourceIds": [
+        "current-benchmark-price-TWSE",
+        "current-benchmark-total-TWSE"
+      ]
     },
     {
       "code": "3380",
       "priceStatus": "available-current",
       "priceSourceId": "current-price-3380",
-      "adjustedStatus": "awaiting-paid-probe",
-      "adjustedSourceId": null,
+      "adjustedStatus": "available-current",
+      "adjustedSourceId": "current-adj-3380",
       "fiveEndpointDates": [
         "2026-08-17",
         "2026-10-15",
@@ -177,14 +192,19 @@
         "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
       },
       "historicalStatus": "raw-verified-2026-10-08",
-      "currentCompleteWindows": false
+      "currentCompleteWindows": true,
+      "market": "TWSE",
+      "benchmarkSourceIds": [
+        "current-benchmark-price-TWSE",
+        "current-benchmark-total-TWSE"
+      ]
     },
     {
       "code": "3017",
       "priceStatus": "available-current",
       "priceSourceId": "current-price-3017",
-      "adjustedStatus": "awaiting-paid-probe",
-      "adjustedSourceId": null,
+      "adjustedStatus": "available-current",
+      "adjustedSourceId": "current-adj-3017",
       "fiveEndpointDates": [
         "2026-08-17",
         "2026-10-15",
@@ -201,14 +221,19 @@
         "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
       },
       "historicalStatus": "raw-verified-2026-10-08",
-      "currentCompleteWindows": false
+      "currentCompleteWindows": true,
+      "market": "TWSE",
+      "benchmarkSourceIds": [
+        "current-benchmark-price-TWSE",
+        "current-benchmark-total-TWSE"
+      ]
     },
     {
       "code": "3324",
       "priceStatus": "available-current",
       "priceSourceId": "current-price-3324",
-      "adjustedStatus": "awaiting-paid-probe",
-      "adjustedSourceId": null,
+      "adjustedStatus": "available-current",
+      "adjustedSourceId": "current-adj-3324",
       "fiveEndpointDates": [
         "2026-08-17",
         "2026-10-15",
@@ -225,14 +250,19 @@
         "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
       },
       "historicalStatus": "raw-verified-2026-10-08",
-      "currentCompleteWindows": false
+      "currentCompleteWindows": true,
+      "market": "TPEx",
+      "benchmarkSourceIds": [
+        "current-benchmark-price-TPEx",
+        "current-benchmark-total-TPEx"
+      ]
     },
     {
       "code": "2344",
       "priceStatus": "available-current",
       "priceSourceId": "current-price-2344",
-      "adjustedStatus": "awaiting-paid-probe",
-      "adjustedSourceId": null,
+      "adjustedStatus": "available-current",
+      "adjustedSourceId": "current-adj-2344",
       "fiveEndpointDates": [
         "2026-08-17",
         "2026-10-15",
@@ -249,14 +279,19 @@
         "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
       },
       "historicalStatus": "raw-verified-2026-10-08",
-      "currentCompleteWindows": false
+      "currentCompleteWindows": true,
+      "market": "TWSE",
+      "benchmarkSourceIds": [
+        "current-benchmark-price-TWSE",
+        "current-benchmark-total-TWSE"
+      ]
     },
     {
       "code": "2337",
       "priceStatus": "available-current",
       "priceSourceId": "current-price-2337",
-      "adjustedStatus": "awaiting-paid-probe",
-      "adjustedSourceId": null,
+      "adjustedStatus": "available-current",
+      "adjustedSourceId": "current-adj-2337",
       "fiveEndpointDates": [
         "2026-08-17",
         "2026-10-15",
@@ -273,14 +308,19 @@
         "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
       },
       "historicalStatus": "raw-verified-2026-10-08",
-      "currentCompleteWindows": false
+      "currentCompleteWindows": true,
+      "market": "TWSE",
+      "benchmarkSourceIds": [
+        "current-benchmark-price-TWSE",
+        "current-benchmark-total-TWSE"
+      ]
     },
     {
       "code": "6213",
       "priceStatus": "available-current",
       "priceSourceId": "current-price-6213",
-      "adjustedStatus": "awaiting-paid-probe",
-      "adjustedSourceId": null,
+      "adjustedStatus": "available-current",
+      "adjustedSourceId": "current-adj-6213",
       "fiveEndpointDates": [
         "2026-08-17",
         "2026-10-15",
@@ -297,14 +337,19 @@
         "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
       },
       "historicalStatus": "raw-verified-2026-10-08",
-      "currentCompleteWindows": false
+      "currentCompleteWindows": true,
+      "market": "TWSE",
+      "benchmarkSourceIds": [
+        "current-benchmark-price-TWSE",
+        "current-benchmark-total-TWSE"
+      ]
     },
     {
       "code": "2383",
       "priceStatus": "available-current",
       "priceSourceId": "current-price-2383",
-      "adjustedStatus": "awaiting-paid-probe",
-      "adjustedSourceId": null,
+      "adjustedStatus": "available-current",
+      "adjustedSourceId": "current-adj-2383",
       "fiveEndpointDates": [
         "2026-08-17",
         "2026-10-15",
@@ -321,14 +366,19 @@
         "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
       },
       "historicalStatus": "raw-verified-2026-10-08",
-      "currentCompleteWindows": false
+      "currentCompleteWindows": true,
+      "market": "TWSE",
+      "benchmarkSourceIds": [
+        "current-benchmark-price-TWSE",
+        "current-benchmark-total-TWSE"
+      ]
     },
     {
       "code": "6442",
       "priceStatus": "available-current",
       "priceSourceId": "current-price-6442",
-      "adjustedStatus": "awaiting-paid-probe",
-      "adjustedSourceId": null,
+      "adjustedStatus": "available-current",
+      "adjustedSourceId": "current-adj-6442",
       "fiveEndpointDates": [
         "2026-08-17",
         "2026-10-15",
@@ -345,14 +395,19 @@
         "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
       },
       "historicalStatus": "raw-verified-2026-10-08",
-      "currentCompleteWindows": false
+      "currentCompleteWindows": true,
+      "market": "TWSE",
+      "benchmarkSourceIds": [
+        "current-benchmark-price-TWSE",
+        "current-benchmark-total-TWSE"
+      ]
     },
     {
       "code": "3363",
       "priceStatus": "available-current",
       "priceSourceId": "current-price-3363",
-      "adjustedStatus": "awaiting-paid-probe",
-      "adjustedSourceId": null,
+      "adjustedStatus": "available-current",
+      "adjustedSourceId": "current-adj-3363",
       "fiveEndpointDates": [
         "2026-08-17",
         "2026-10-15",
@@ -369,14 +424,19 @@
         "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
       },
       "historicalStatus": "raw-verified-2026-10-08",
-      "currentCompleteWindows": false
+      "currentCompleteWindows": true,
+      "market": "TPEx",
+      "benchmarkSourceIds": [
+        "current-benchmark-price-TPEx",
+        "current-benchmark-total-TPEx"
+      ]
     },
     {
       "code": "3661",
       "priceStatus": "available-current",
       "priceSourceId": "current-price-3661",
-      "adjustedStatus": "awaiting-paid-probe",
-      "adjustedSourceId": null,
+      "adjustedStatus": "available-current",
+      "adjustedSourceId": "current-adj-3661",
       "fiveEndpointDates": [
         "2026-08-17",
         "2026-10-15",
@@ -393,14 +453,19 @@
         "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
       },
       "historicalStatus": "raw-verified-2026-10-08",
-      "currentCompleteWindows": false
+      "currentCompleteWindows": true,
+      "market": "TWSE",
+      "benchmarkSourceIds": [
+        "current-benchmark-price-TWSE",
+        "current-benchmark-total-TWSE"
+      ]
     },
     {
       "code": "3443",
       "priceStatus": "available-current",
       "priceSourceId": "current-price-3443",
-      "adjustedStatus": "awaiting-paid-probe",
-      "adjustedSourceId": null,
+      "adjustedStatus": "available-current",
+      "adjustedSourceId": "current-adj-3443",
       "fiveEndpointDates": [
         "2026-08-17",
         "2026-10-15",
@@ -417,14 +482,19 @@
         "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
       },
       "historicalStatus": "raw-verified-2026-10-08",
-      "currentCompleteWindows": false
+      "currentCompleteWindows": true,
+      "market": "TWSE",
+      "benchmarkSourceIds": [
+        "current-benchmark-price-TWSE",
+        "current-benchmark-total-TWSE"
+      ]
     },
     {
       "code": "6781",
       "priceStatus": "available-current",
       "priceSourceId": "current-price-6781",
-      "adjustedStatus": "awaiting-paid-probe",
-      "adjustedSourceId": null,
+      "adjustedStatus": "available-current",
+      "adjustedSourceId": "current-adj-6781",
       "fiveEndpointDates": [
         "2026-08-17",
         "2026-10-15",
@@ -441,14 +511,19 @@
         "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
       },
       "historicalStatus": "raw-verified-2026-10-08",
-      "currentCompleteWindows": false
+      "currentCompleteWindows": true,
+      "market": "TWSE",
+      "benchmarkSourceIds": [
+        "current-benchmark-price-TWSE",
+        "current-benchmark-total-TWSE"
+      ]
     },
     {
       "code": "6121",
       "priceStatus": "available-current",
       "priceSourceId": "current-price-6121",
-      "adjustedStatus": "awaiting-paid-probe",
-      "adjustedSourceId": null,
+      "adjustedStatus": "available-current",
+      "adjustedSourceId": "current-adj-6121",
       "fiveEndpointDates": [
         "2026-08-17",
         "2026-10-15",
@@ -465,14 +540,19 @@
         "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
       },
       "historicalStatus": "raw-verified-2026-10-08",
-      "currentCompleteWindows": false
+      "currentCompleteWindows": true,
+      "market": "TPEx",
+      "benchmarkSourceIds": [
+        "current-benchmark-price-TPEx",
+        "current-benchmark-total-TPEx"
+      ]
     },
     {
       "code": "1560",
       "priceStatus": "available-current",
       "priceSourceId": "current-price-1560",
-      "adjustedStatus": "awaiting-paid-probe",
-      "adjustedSourceId": null,
+      "adjustedStatus": "available-current",
+      "adjustedSourceId": "current-adj-1560",
       "fiveEndpointDates": [
         "2026-08-17",
         "2026-10-15",
@@ -489,14 +569,19 @@
         "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
       },
       "historicalStatus": "raw-verified-2026-10-08",
-      "currentCompleteWindows": false
+      "currentCompleteWindows": true,
+      "market": "TWSE",
+      "benchmarkSourceIds": [
+        "current-benchmark-price-TWSE",
+        "current-benchmark-total-TWSE"
+      ]
     },
     {
       "code": "8028",
       "priceStatus": "available-current",
       "priceSourceId": "current-price-8028",
-      "adjustedStatus": "awaiting-paid-probe",
-      "adjustedSourceId": null,
+      "adjustedStatus": "available-current",
+      "adjustedSourceId": "current-adj-8028",
       "fiveEndpointDates": [
         "2026-08-17",
         "2026-10-15",
@@ -513,14 +598,19 @@
         "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
       },
       "historicalStatus": "raw-verified-2026-10-08",
-      "currentCompleteWindows": false
+      "currentCompleteWindows": true,
+      "market": "TWSE",
+      "benchmarkSourceIds": [
+        "current-benchmark-price-TWSE",
+        "current-benchmark-total-TWSE"
+      ]
     },
     {
       "code": "2330",
       "priceStatus": "available-current",
       "priceSourceId": "current-price-2330",
-      "adjustedStatus": "awaiting-paid-probe",
-      "adjustedSourceId": null,
+      "adjustedStatus": "available-current",
+      "adjustedSourceId": "current-adj-2330",
       "fiveEndpointDates": [
         "2026-08-17",
         "2026-10-15",
@@ -537,14 +627,19 @@
         "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
       },
       "historicalStatus": "raw-verified-2026-10-08",
-      "currentCompleteWindows": false
+      "currentCompleteWindows": true,
+      "market": "TWSE",
+      "benchmarkSourceIds": [
+        "current-benchmark-price-TWSE",
+        "current-benchmark-total-TWSE"
+      ]
     },
     {
       "code": "3711",
       "priceStatus": "available-current",
       "priceSourceId": "current-price-3711",
-      "adjustedStatus": "awaiting-paid-probe",
-      "adjustedSourceId": null,
+      "adjustedStatus": "available-current",
+      "adjustedSourceId": "current-adj-3711",
       "fiveEndpointDates": [
         "2026-08-17",
         "2026-10-15",
@@ -561,14 +656,19 @@
         "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
       },
       "historicalStatus": "raw-verified-2026-10-08",
-      "currentCompleteWindows": false
+      "currentCompleteWindows": true,
+      "market": "TWSE",
+      "benchmarkSourceIds": [
+        "current-benchmark-price-TWSE",
+        "current-benchmark-total-TWSE"
+      ]
     },
     {
       "code": "3037",
       "priceStatus": "available-current",
       "priceSourceId": "current-price-3037",
-      "adjustedStatus": "awaiting-paid-probe",
-      "adjustedSourceId": null,
+      "adjustedStatus": "available-current",
+      "adjustedSourceId": "current-adj-3037",
       "fiveEndpointDates": [
         "2026-08-17",
         "2026-10-15",
@@ -585,14 +685,19 @@
         "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
       },
       "historicalStatus": "raw-verified-2026-10-08",
-      "currentCompleteWindows": false
+      "currentCompleteWindows": true,
+      "market": "TWSE",
+      "benchmarkSourceIds": [
+        "current-benchmark-price-TWSE",
+        "current-benchmark-total-TWSE"
+      ]
     },
     {
       "code": "8046",
       "priceStatus": "available-current",
       "priceSourceId": "current-price-8046",
-      "adjustedStatus": "awaiting-paid-probe",
-      "adjustedSourceId": null,
+      "adjustedStatus": "available-current",
+      "adjustedSourceId": "current-adj-8046",
       "fiveEndpointDates": [
         "2026-08-17",
         "2026-10-15",
@@ -609,14 +714,19 @@
         "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
       },
       "historicalStatus": "raw-verified-2026-10-08",
-      "currentCompleteWindows": false
+      "currentCompleteWindows": true,
+      "market": "TWSE",
+      "benchmarkSourceIds": [
+        "current-benchmark-price-TWSE",
+        "current-benchmark-total-TWSE"
+      ]
     },
     {
       "code": "1519",
       "priceStatus": "available-current",
       "priceSourceId": "current-price-1519",
-      "adjustedStatus": "awaiting-paid-probe",
-      "adjustedSourceId": null,
+      "adjustedStatus": "available-current",
+      "adjustedSourceId": "current-adj-1519",
       "fiveEndpointDates": [
         "2026-08-17",
         "2026-10-15",
@@ -633,14 +743,19 @@
         "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
       },
       "historicalStatus": "raw-verified-2026-10-08",
-      "currentCompleteWindows": false
+      "currentCompleteWindows": true,
+      "market": "TWSE",
+      "benchmarkSourceIds": [
+        "current-benchmark-price-TWSE",
+        "current-benchmark-total-TWSE"
+      ]
     },
     {
       "code": "1503",
       "priceStatus": "available-current",
       "priceSourceId": "current-price-1503",
-      "adjustedStatus": "awaiting-paid-probe",
-      "adjustedSourceId": null,
+      "adjustedStatus": "available-current",
+      "adjustedSourceId": "current-adj-1503",
       "fiveEndpointDates": [
         "2026-08-17",
         "2026-10-15",
@@ -657,14 +772,19 @@
         "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
       },
       "historicalStatus": "raw-verified-2026-10-08",
-      "currentCompleteWindows": false
+      "currentCompleteWindows": true,
+      "market": "TWSE",
+      "benchmarkSourceIds": [
+        "current-benchmark-price-TWSE",
+        "current-benchmark-total-TWSE"
+      ]
     },
     {
       "code": "2404",
       "priceStatus": "available-current",
       "priceSourceId": "current-price-2404",
-      "adjustedStatus": "awaiting-paid-probe",
-      "adjustedSourceId": null,
+      "adjustedStatus": "available-current",
+      "adjustedSourceId": "current-adj-2404",
       "fiveEndpointDates": [
         "2026-08-17",
         "2026-10-15",
@@ -681,14 +801,19 @@
         "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
       },
       "historicalStatus": "raw-verified-2026-10-08",
-      "currentCompleteWindows": false
+      "currentCompleteWindows": true,
+      "market": "TWSE",
+      "benchmarkSourceIds": [
+        "current-benchmark-price-TWSE",
+        "current-benchmark-total-TWSE"
+      ]
     },
     {
       "code": "6196",
       "priceStatus": "available-current",
       "priceSourceId": "current-price-6196",
-      "adjustedStatus": "awaiting-paid-probe",
-      "adjustedSourceId": null,
+      "adjustedStatus": "available-current",
+      "adjustedSourceId": "current-adj-6196",
       "fiveEndpointDates": [
         "2026-08-17",
         "2026-10-15",
@@ -705,14 +830,19 @@
         "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
       },
       "historicalStatus": "raw-verified-2026-10-08",
-      "currentCompleteWindows": false
+      "currentCompleteWindows": true,
+      "market": "TWSE",
+      "benchmarkSourceIds": [
+        "current-benchmark-price-TWSE",
+        "current-benchmark-total-TWSE"
+      ]
     },
     {
       "code": "2327",
       "priceStatus": "available-current",
       "priceSourceId": "current-price-2327",
-      "adjustedStatus": "awaiting-paid-probe",
-      "adjustedSourceId": null,
+      "adjustedStatus": "available-current",
+      "adjustedSourceId": "current-adj-2327",
       "fiveEndpointDates": [
         "2026-08-17",
         "2026-10-15",
@@ -729,14 +859,19 @@
         "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
       },
       "historicalStatus": "raw-verified-2026-10-08",
-      "currentCompleteWindows": false
+      "currentCompleteWindows": true,
+      "market": "TWSE",
+      "benchmarkSourceIds": [
+        "current-benchmark-price-TWSE",
+        "current-benchmark-total-TWSE"
+      ]
     },
     {
       "code": "2492",
       "priceStatus": "available-current",
       "priceSourceId": "current-price-2492",
-      "adjustedStatus": "awaiting-paid-probe",
-      "adjustedSourceId": null,
+      "adjustedStatus": "available-current",
+      "adjustedSourceId": "current-adj-2492",
       "fiveEndpointDates": [
         "2026-08-17",
         "2026-10-15",
@@ -753,14 +888,19 @@
         "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
       },
       "historicalStatus": "raw-verified-2026-10-08",
-      "currentCompleteWindows": false
+      "currentCompleteWindows": true,
+      "market": "TWSE",
+      "benchmarkSourceIds": [
+        "current-benchmark-price-TWSE",
+        "current-benchmark-total-TWSE"
+      ]
     },
     {
       "code": "6446",
       "priceStatus": "available-current",
       "priceSourceId": "current-price-6446",
-      "adjustedStatus": "awaiting-paid-probe",
-      "adjustedSourceId": null,
+      "adjustedStatus": "available-current",
+      "adjustedSourceId": "current-adj-6446",
       "fiveEndpointDates": [
         "2026-08-17",
         "2026-10-15",
@@ -777,14 +917,19 @@
         "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
       },
       "historicalStatus": "raw-verified-2026-10-08",
-      "currentCompleteWindows": false
+      "currentCompleteWindows": true,
+      "market": "TWSE",
+      "benchmarkSourceIds": [
+        "current-benchmark-price-TWSE",
+        "current-benchmark-total-TWSE"
+      ]
     },
     {
       "code": "6472",
       "priceStatus": "available-current",
       "priceSourceId": "current-price-6472",
-      "adjustedStatus": "awaiting-paid-probe",
-      "adjustedSourceId": null,
+      "adjustedStatus": "available-current",
+      "adjustedSourceId": "current-adj-6472",
       "fiveEndpointDates": [
         "2026-08-17",
         "2026-10-15",
@@ -801,14 +946,19 @@
         "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
       },
       "historicalStatus": "raw-verified-2026-10-08",
-      "currentCompleteWindows": false
+      "currentCompleteWindows": true,
+      "market": "TWSE",
+      "benchmarkSourceIds": [
+        "current-benchmark-price-TWSE",
+        "current-benchmark-total-TWSE"
+      ]
     },
     {
       "code": "2883",
       "priceStatus": "available-current",
       "priceSourceId": "current-price-2883",
-      "adjustedStatus": "awaiting-paid-probe",
-      "adjustedSourceId": null,
+      "adjustedStatus": "available-current",
+      "adjustedSourceId": "current-adj-2883",
       "fiveEndpointDates": [
         "2026-08-17",
         "2026-10-15",
@@ -825,14 +975,19 @@
         "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
       },
       "historicalStatus": "raw-verified-2026-10-08",
-      "currentCompleteWindows": false
+      "currentCompleteWindows": true,
+      "market": "TWSE",
+      "benchmarkSourceIds": [
+        "current-benchmark-price-TWSE",
+        "current-benchmark-total-TWSE"
+      ]
     },
     {
       "code": "2882",
       "priceStatus": "available-current",
       "priceSourceId": "current-price-2882",
-      "adjustedStatus": "awaiting-paid-probe",
-      "adjustedSourceId": null,
+      "adjustedStatus": "available-current",
+      "adjustedSourceId": "current-adj-2882",
       "fiveEndpointDates": [
         "2026-08-17",
         "2026-10-15",
@@ -849,14 +1004,19 @@
         "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
       },
       "historicalStatus": "raw-verified-2026-10-08",
-      "currentCompleteWindows": false
+      "currentCompleteWindows": true,
+      "market": "TWSE",
+      "benchmarkSourceIds": [
+        "current-benchmark-price-TWSE",
+        "current-benchmark-total-TWSE"
+      ]
     },
     {
       "code": "3029",
       "priceStatus": "available-current",
       "priceSourceId": "current-price-3029",
-      "adjustedStatus": "awaiting-paid-probe",
-      "adjustedSourceId": null,
+      "adjustedStatus": "available-current",
+      "adjustedSourceId": "current-adj-3029",
       "fiveEndpointDates": [
         "2026-08-17",
         "2026-10-15",
@@ -873,14 +1033,19 @@
         "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
       },
       "historicalStatus": "raw-verified-2026-10-08",
-      "currentCompleteWindows": false
+      "currentCompleteWindows": true,
+      "market": "TWSE",
+      "benchmarkSourceIds": [
+        "current-benchmark-price-TWSE",
+        "current-benchmark-total-TWSE"
+      ]
     },
     {
       "code": "2453",
       "priceStatus": "available-current",
       "priceSourceId": "current-price-2453",
-      "adjustedStatus": "awaiting-paid-probe",
-      "adjustedSourceId": null,
+      "adjustedStatus": "available-current",
+      "adjustedSourceId": "current-adj-2453",
       "fiveEndpointDates": [
         "2026-08-17",
         "2026-10-15",
@@ -897,14 +1062,19 @@
         "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
       },
       "historicalStatus": "raw-verified-2026-10-08",
-      "currentCompleteWindows": false
+      "currentCompleteWindows": true,
+      "market": "TWSE",
+      "benchmarkSourceIds": [
+        "current-benchmark-price-TWSE",
+        "current-benchmark-total-TWSE"
+      ]
     },
     {
       "code": "6782",
       "priceStatus": "available-current",
       "priceSourceId": "current-price-6782",
-      "adjustedStatus": "awaiting-paid-probe",
-      "adjustedSourceId": null,
+      "adjustedStatus": "available-current",
+      "adjustedSourceId": "current-adj-6782",
       "fiveEndpointDates": [
         "2026-08-17",
         "2026-10-15",
@@ -921,14 +1091,19 @@
         "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
       },
       "historicalStatus": "raw-verified-2026-10-08",
-      "currentCompleteWindows": false
+      "currentCompleteWindows": true,
+      "market": "TWSE",
+      "benchmarkSourceIds": [
+        "current-benchmark-price-TWSE",
+        "current-benchmark-total-TWSE"
+      ]
     },
     {
       "code": "1565",
       "priceStatus": "available-current",
       "priceSourceId": "current-price-1565",
-      "adjustedStatus": "awaiting-paid-probe",
-      "adjustedSourceId": null,
+      "adjustedStatus": "available-current",
+      "adjustedSourceId": "current-adj-1565",
       "fiveEndpointDates": [
         "2026-08-17",
         "2026-10-15",
@@ -945,14 +1120,19 @@
         "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
       },
       "historicalStatus": "raw-verified-2026-10-08",
-      "currentCompleteWindows": false
+      "currentCompleteWindows": true,
+      "market": "TPEx",
+      "benchmarkSourceIds": [
+        "current-benchmark-price-TPEx",
+        "current-benchmark-total-TPEx"
+      ]
     },
     {
       "code": "1303",
       "priceStatus": "available-current",
       "priceSourceId": "current-price-1303",
-      "adjustedStatus": "awaiting-paid-probe",
-      "adjustedSourceId": null,
+      "adjustedStatus": "available-current",
+      "adjustedSourceId": "current-adj-1303",
       "fiveEndpointDates": [
         "2026-08-17",
         "2026-10-15",
@@ -969,14 +1149,19 @@
         "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
       },
       "historicalStatus": "raw-verified-2026-10-08",
-      "currentCompleteWindows": false
+      "currentCompleteWindows": true,
+      "market": "TWSE",
+      "benchmarkSourceIds": [
+        "current-benchmark-price-TWSE",
+        "current-benchmark-total-TWSE"
+      ]
     },
     {
       "code": "1301",
       "priceStatus": "available-current",
       "priceSourceId": "current-price-1301",
-      "adjustedStatus": "awaiting-paid-probe",
-      "adjustedSourceId": null,
+      "adjustedStatus": "available-current",
+      "adjustedSourceId": "current-adj-1301",
       "fiveEndpointDates": [
         "2026-08-17",
         "2026-10-15",
@@ -993,14 +1178,19 @@
         "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
       },
       "historicalStatus": "raw-verified-2026-10-08",
-      "currentCompleteWindows": false
+      "currentCompleteWindows": true,
+      "market": "TWSE",
+      "benchmarkSourceIds": [
+        "current-benchmark-price-TWSE",
+        "current-benchmark-total-TWSE"
+      ]
     },
     {
       "code": "3491",
       "priceStatus": "available-current",
       "priceSourceId": "current-price-3491",
-      "adjustedStatus": "awaiting-paid-probe",
-      "adjustedSourceId": null,
+      "adjustedStatus": "available-current",
+      "adjustedSourceId": "current-adj-3491",
       "fiveEndpointDates": [
         "2026-08-17",
         "2026-10-15",
@@ -1017,14 +1207,19 @@
         "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
       },
       "historicalStatus": "raw-verified-2026-10-08",
-      "currentCompleteWindows": false
+      "currentCompleteWindows": true,
+      "market": "TPEx",
+      "benchmarkSourceIds": [
+        "current-benchmark-price-TPEx",
+        "current-benchmark-total-TPEx"
+      ]
     },
     {
       "code": "6285",
       "priceStatus": "available-current",
       "priceSourceId": "current-price-6285",
-      "adjustedStatus": "awaiting-paid-probe",
-      "adjustedSourceId": null,
+      "adjustedStatus": "available-current",
+      "adjustedSourceId": "current-adj-6285",
       "fiveEndpointDates": [
         "2026-08-17",
         "2026-10-15",
@@ -1041,7 +1236,12 @@
         "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
       },
       "historicalStatus": "raw-verified-2026-10-08",
-      "currentCompleteWindows": false
+      "currentCompleteWindows": true,
+      "market": "TWSE",
+      "benchmarkSourceIds": [
+        "current-benchmark-price-TWSE",
+        "current-benchmark-total-TWSE"
+      ]
     }
   ]
 }
