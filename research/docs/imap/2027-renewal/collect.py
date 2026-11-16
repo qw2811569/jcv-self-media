@@ -12,7 +12,7 @@ from urllib.parse import urlsplit
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--group', choices=['legal', 'legal-primary', 'schedule', 'companies', 'all'], required=True)
+    parser.add_argument('--group', choices=['legal', 'legal-primary', 'capital', 'schedule', 'companies', 'all'], required=True)
     parser.add_argument('--output', type=Path)
     parser.add_argument('--plan', action='store_true', help='只核對種子並列數量，不上網、不寫檔')
     args = parser.parse_args()

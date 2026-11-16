@@ -2,6 +2,7 @@
 """唯讀核對 RS-29 盤點；不執行 P4 pipeline、不寫來源或共用索引。"""
 import argparse
 from collections import Counter
+from datetime import date, timedelta
 import hashlib
 import json
 from pathlib import Path
@@ -36,6 +37,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--p4-repo', type=Path, required=True, help='從sourceHeads固定commit讀取，不需舊工作樹')
     parser.add_argument('--collection-root', type=Path, help='選填：回驗Assistant收集的原Markdown')
+    parser.add_argument('--legal-root', type=Path, help='選填：法源搜尋及證交法36收據目錄')
+    parser.add_argument('--legal-primary-root', type=Path, help='選填：補充官方條文收據目錄')
     args = parser.parse_args()
     here = Path(__file__).resolve().parent
     data = json.loads((here / 'inventory.json').read_text())
@@ -84,6 +87,33 @@ def main():
     require({r['code'] for r in data['companies']} == companies, 'company source/deadline coverage')
     for row in data['companies']:
         require(row['officialSources'] and row['collectionCutoff'] and row['reviewCutoff'] and row['finalUseCutoff'] and row['recheckTrigger'], 'company sources or deadlines missing')
+    legal = data['legalSources']
+    require({row['id'] for row in legal} == {'L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'L7'}, 'official legal basis gap')
+    legal_pages = {row['id']: row for group in data['legalCollections'] for row in group['pages']}
+    for row in legal:
+        page = legal_pages[row['pageId']]
+        require(row['url'] == page['url'] and row['renderedSha256'] == page['sha256']
+                and page['readingStatus'] == 'official-article-read', 'legal source binding mismatch')
+    for group, root in zip(data['legalCollections'], [args.legal_root, args.legal_primary_root]):
+        if root:
+            for row in group['pages']:
+                raw = (root / row['bodyPath']).read_bytes()
+                require(digest(raw) == row['sha256'] and len(raw) == row['bytes'], 'legal capture drift')
+    require('capitalCollection' in data, 'official paid-capital snapshot missing; company annual deadline not complete')
+    capital = {row['code']: row for row in data['capitalCollection']['selectedCompanies']}
+    require(set(capital) == companies | {'2882'}, 'company/peer capital coverage gap')
+    all_companies = data['companies'] + data['peerDependencies']
+    require(len(all_companies) == 21, 'company/peer count mismatch')
+    annual_75 = (date(2026, 12, 31) + timedelta(days=75)).isoformat()
+    q1_base = date(2027, 3, 31) + timedelta(days=45)
+    require(q1_base.weekday() == 5, 'Q1 holiday premise changed')
+    q1_deadline = (q1_base + timedelta(days=2)).isoformat()
+    for row in all_companies:
+        amount = capital[row['code']]['paidCapitalTwd']
+        require(isinstance(amount, int) and amount > 0 and row['paidCapitalTwd'] == amount, 'paid-capital binding mismatch')
+        require(row['annualDeadline'] == (annual_75 if amount >= 10000000000 else '2027-03-31'), 'annual deadline formula mismatch')
+        require(row['q1BaseDeadline'] == q1_base.isoformat() and row['q1Deadline'] == q1_deadline
+                and '上午' in row['q1DeadlineTime'], 'Q1 deadline formula mismatch')
     if args.collection_root:
         for row in data['publicCollection']['pages']:
             raw = (args.collection_root / row['bodyPath']).read_bytes()
@@ -92,6 +122,7 @@ def main():
     print('PASS: 107 rule items, 480 expiry records, 80 company/version rows, 20 companies')
     print('PASS: ' + str(len(data['sourceFiles'])) + ' source files retain their recorded exact byte hashes')
     print('PASS: 11 JC55 dispositions; all company source and collection/review cutoff fields present')
+    print('PASS: 7 official legal sources; 21 company/peer annual and Q1 deadline formulas (actual dates remain unknown)')
     print('NOT PROVEN: new filings/events, owner approval, 2027 engineering adoption or production publishing')
 
 

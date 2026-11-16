@@ -8531,14 +8531,27 @@
       ],
       "actualAnnualFilingDate": null,
       "actualQ1FilingDate": null,
-      "legalDeadlineStatus": "pending-official-law-readback",
-      "annualDeadline": null,
-      "q1Deadline": null,
+      "legalDeadlineStatus": "official-law-read-profile-snapshot-provisional",
+      "annualDeadline": "2027-03-16",
+      "q1Deadline": "2027-05-17",
       "collectionCutoff": "2026-12-14",
       "reviewCutoff": "2026-12-15",
       "finalUseCutoff": "2027-01-04",
-      "recheckTrigger": "新公告／新財報／預定法說／來源更正即重查；使用前補官方原件；期限不是實際日期",
-      "firstCollectionReading": "TWSE列2026-11-11董事會通過Q3財報標題；不是完整核閱原件／實際申報日。2027時程未取得。"
+      "recheckTrigger": "新財報即重驗；2026年末及申報前重核資本額／特許展延；2027實際日期使用前補公告",
+      "firstCollectionReading": "TWSE列2026-11-11董事會通過Q3財報標題；不是完整核閱原件／實際申報日。2027時程未取得。",
+      "annualWindowByCapital": {
+        "atLeastTenBillionTwd": "2027-03-16",
+        "belowTenBillionTwd": "2027-03-31"
+      },
+      "paidCapitalTwd": 34298422500,
+      "paidCapitalSource": "company-3231",
+      "q1BaseDeadline": "2027-05-15",
+      "q1DeadlineTime": "上午（行政程序法48推算，2027個案公告另核）",
+      "legalSourceIds": [
+        "L1",
+        "L2",
+        "L6"
+      ]
     },
     {
       "code": "2345",
@@ -8553,14 +8566,27 @@
       ],
       "actualAnnualFilingDate": null,
       "actualQ1FilingDate": null,
-      "legalDeadlineStatus": "pending-official-law-readback",
+      "legalDeadlineStatus": "official-law-read-capital-threshold-pending",
       "annualDeadline": null,
-      "q1Deadline": null,
+      "q1Deadline": "2027-05-17",
       "collectionCutoff": "2026-12-14",
       "reviewCutoff": "2026-12-15",
       "finalUseCutoff": "2027-01-04",
-      "recheckTrigger": "新公告／新財報／預定法說／來源更正即重查；使用前補官方原件；期限不是實際日期",
-      "firstCollectionReading": "TWSE公司頁為空表；本輪沒有取得2027H1官方日期。"
+      "recheckTrigger": "新財報即重驗；2026年末及申報前重核資本額／特許展延；2027實際日期使用前補公告",
+      "firstCollectionReading": "TWSE公司頁為空表；本輪沒有取得2027H1官方日期。",
+      "annualWindowByCapital": {
+        "atLeastTenBillionTwd": "2027-03-16",
+        "belowTenBillionTwd": "2027-03-31"
+      },
+      "paidCapitalTwd": null,
+      "paidCapitalSource": null,
+      "q1BaseDeadline": "2027-05-15",
+      "q1DeadlineTime": "上午（行政程序法48推算，2027個案公告另核）",
+      "legalSourceIds": [
+        "L1",
+        "L2",
+        "L6"
+      ]
     },
     {
       "code": "3017",
@@ -8575,14 +8601,27 @@
       ],
       "actualAnnualFilingDate": null,
       "actualQ1FilingDate": null,
-      "legalDeadlineStatus": "pending-official-law-readback",
+      "legalDeadlineStatus": "official-law-read-capital-threshold-pending",
       "annualDeadline": null,
-      "q1Deadline": null,
+      "q1Deadline": "2027-05-17",
       "collectionCutoff": "2026-12-14",
       "reviewCutoff": "2026-12-15",
       "finalUseCutoff": "2027-01-04",
-      "recheckTrigger": "新公告／新財報／預定法說／來源更正即重查；使用前補官方原件；期限不是實際日期",
-      "firstCollectionReading": "TWSE公司頁為空表；本輪沒有取得2027H1官方日期。"
+      "recheckTrigger": "新財報即重驗；2026年末及申報前重核資本額／特許展延；2027實際日期使用前補公告",
+      "firstCollectionReading": "TWSE公司頁為空表；本輪沒有取得2027H1官方日期。",
+      "annualWindowByCapital": {
+        "atLeastTenBillionTwd": "2027-03-16",
+        "belowTenBillionTwd": "2027-03-31"
+      },
+      "paidCapitalTwd": null,
+      "paidCapitalSource": null,
+      "q1BaseDeadline": "2027-05-15",
+      "q1DeadlineTime": "上午（行政程序法48推算，2027個案公告另核）",
+      "legalSourceIds": [
+        "L1",
+        "L2",
+        "L6"
+      ]
     },
     {
       "code": "2344",
@@ -8597,14 +8636,27 @@
       ],
       "actualAnnualFilingDate": null,
       "actualQ1FilingDate": null,
-      "legalDeadlineStatus": "pending-official-law-readback",
+      "legalDeadlineStatus": "official-law-read-capital-threshold-pending",
       "annualDeadline": null,
-      "q1Deadline": null,
+      "q1Deadline": "2027-05-17",
       "collectionCutoff": "2026-12-14",
       "reviewCutoff": "2026-12-15",
       "finalUseCutoff": "2027-01-04",
-      "recheckTrigger": "新公告／新財報／預定法說／來源更正即重查；使用前補官方原件；期限不是實際日期",
-      "firstCollectionReading": "TWSE公司頁為空表；本輪沒有取得2027H1官方日期。"
+      "recheckTrigger": "新財報即重驗；2026年末及申報前重核資本額／特許展延；2027實際日期使用前補公告",
+      "firstCollectionReading": "TWSE公司頁為空表；本輪沒有取得2027H1官方日期。",
+      "annualWindowByCapital": {
+        "atLeastTenBillionTwd": "2027-03-16",
+        "belowTenBillionTwd": "2027-03-31"
+      },
+      "paidCapitalTwd": null,
+      "paidCapitalSource": null,
+      "q1BaseDeadline": "2027-05-15",
+      "q1DeadlineTime": "上午（行政程序法48推算，2027個案公告另核）",
+      "legalSourceIds": [
+        "L1",
+        "L2",
+        "L6"
+      ]
     },
     {
       "code": "6213",
@@ -8619,14 +8671,27 @@
       ],
       "actualAnnualFilingDate": null,
       "actualQ1FilingDate": null,
-      "legalDeadlineStatus": "pending-official-law-readback",
-      "annualDeadline": null,
-      "q1Deadline": null,
+      "legalDeadlineStatus": "official-law-read-profile-snapshot-provisional",
+      "annualDeadline": "2027-03-31",
+      "q1Deadline": "2027-05-17",
       "collectionCutoff": "2026-12-14",
       "reviewCutoff": "2026-12-15",
       "finalUseCutoff": "2027-01-04",
-      "recheckTrigger": "新公告／新財報／預定法說／來源更正即重查；使用前補官方原件；期限不是實際日期",
-      "firstCollectionReading": "TWSE列2026-11-06董事會通過Q3財報標題；需再取原件。2027時程未取得。"
+      "recheckTrigger": "新財報即重驗；2026年末及申報前重核資本額／特許展延；2027實際日期使用前補公告",
+      "firstCollectionReading": "TWSE列2026-11-06董事會通過Q3財報標題；需再取原件。2027時程未取得。",
+      "annualWindowByCapital": {
+        "atLeastTenBillionTwd": "2027-03-16",
+        "belowTenBillionTwd": "2027-03-31"
+      },
+      "paidCapitalTwd": 3635972180,
+      "paidCapitalSource": "company-6213",
+      "q1BaseDeadline": "2027-05-15",
+      "q1DeadlineTime": "上午（行政程序法48推算，2027個案公告另核）",
+      "legalSourceIds": [
+        "L1",
+        "L2",
+        "L6"
+      ]
     },
     {
       "code": "6442",
@@ -8641,14 +8706,27 @@
       ],
       "actualAnnualFilingDate": null,
       "actualQ1FilingDate": null,
-      "legalDeadlineStatus": "pending-official-law-readback",
+      "legalDeadlineStatus": "official-law-read-capital-threshold-pending",
       "annualDeadline": null,
-      "q1Deadline": null,
+      "q1Deadline": "2027-05-17",
       "collectionCutoff": "2026-12-14",
       "reviewCutoff": "2026-12-15",
       "finalUseCutoff": "2027-01-04",
-      "recheckTrigger": "新公告／新財報／預定法說／來源更正即重查；使用前補官方原件；期限不是實際日期",
-      "firstCollectionReading": "TWSE空表，不能推論公司未公告。"
+      "recheckTrigger": "新財報即重驗；2026年末及申報前重核資本額／特許展延；2027實際日期使用前補公告",
+      "firstCollectionReading": "TWSE空表，不能推論公司未公告。",
+      "annualWindowByCapital": {
+        "atLeastTenBillionTwd": "2027-03-16",
+        "belowTenBillionTwd": "2027-03-31"
+      },
+      "paidCapitalTwd": null,
+      "paidCapitalSource": null,
+      "q1BaseDeadline": "2027-05-15",
+      "q1DeadlineTime": "上午（行政程序法48推算，2027個案公告另核）",
+      "legalSourceIds": [
+        "L1",
+        "L2",
+        "L6"
+      ]
     },
     {
       "code": "3661",
@@ -8664,14 +8742,28 @@
       ],
       "actualAnnualFilingDate": null,
       "actualQ1FilingDate": null,
-      "legalDeadlineStatus": "pending-official-law-readback",
-      "annualDeadline": null,
-      "q1Deadline": null,
+      "legalDeadlineStatus": "official-law-read-profile-snapshot-provisional",
+      "annualDeadline": "2027-03-31",
+      "q1Deadline": "2027-05-17",
       "collectionCutoff": "2026-12-14",
       "reviewCutoff": "2026-12-15",
       "finalUseCutoff": "2027-01-04",
-      "recheckTrigger": "新公告／新財報／預定法說／來源更正即重查；使用前補官方原件；期限不是實際日期",
-      "firstCollectionReading": "TWSE列2026-11-06董事會通過Q3財報及法說預告；Newsroom頁未提供新H1日期。"
+      "recheckTrigger": "新財報即重驗；2026年末及申報前重核資本額／特許展延；2027實際日期使用前補公告",
+      "firstCollectionReading": "TWSE列2026-11-06董事會通過Q3財報及法說預告；Newsroom頁未提供新H1日期。",
+      "annualWindowByCapital": {
+        "atLeastTenBillionTwd": "2027-03-16",
+        "belowTenBillionTwd": "2027-03-31"
+      },
+      "paidCapitalTwd": 863835140,
+      "paidCapitalSource": "company-3661",
+      "q1BaseDeadline": "2027-05-15",
+      "q1DeadlineTime": "上午（行政程序法48推算，2027個案公告另核）",
+      "legalSourceIds": [
+        "L1",
+        "L2",
+        "L6",
+        "L3"
+      ]
     },
     {
       "code": "6781",
@@ -8687,14 +8779,28 @@
       ],
       "actualAnnualFilingDate": null,
       "actualQ1FilingDate": null,
-      "legalDeadlineStatus": "pending-official-law-readback",
+      "legalDeadlineStatus": "official-law-read-capital-threshold-pending",
       "annualDeadline": null,
-      "q1Deadline": null,
+      "q1Deadline": "2027-05-17",
       "collectionCutoff": "2026-12-14",
       "reviewCutoff": "2026-12-15",
       "finalUseCutoff": "2027-01-04",
-      "recheckTrigger": "新公告／新財報／預定法說／來源更正即重查；使用前補官方原件；期限不是實際日期",
-      "firstCollectionReading": "公司IR列2026-11-06法人說明會與舊季檔案；未取得2027財報／法說預定日。"
+      "recheckTrigger": "新財報即重驗；2026年末及申報前重核資本額／特許展延；2027實際日期使用前補公告",
+      "firstCollectionReading": "公司IR列2026-11-06法人說明會與舊季檔案；未取得2027財報／法說預定日。",
+      "annualWindowByCapital": {
+        "atLeastTenBillionTwd": "2027-03-16",
+        "belowTenBillionTwd": "2027-03-31"
+      },
+      "paidCapitalTwd": null,
+      "paidCapitalSource": null,
+      "q1BaseDeadline": "2027-05-15",
+      "q1DeadlineTime": "上午（行政程序法48推算，2027個案公告另核）",
+      "legalSourceIds": [
+        "L1",
+        "L2",
+        "L6",
+        "L3"
+      ]
     },
     {
       "code": "1560",
@@ -8710,14 +8816,27 @@
       ],
       "actualAnnualFilingDate": null,
       "actualQ1FilingDate": null,
-      "legalDeadlineStatus": "pending-official-law-readback",
+      "legalDeadlineStatus": "official-law-read-capital-threshold-pending",
       "annualDeadline": null,
-      "q1Deadline": null,
+      "q1Deadline": "2027-05-17",
       "collectionCutoff": "2026-12-14",
       "reviewCutoff": "2026-12-15",
       "finalUseCutoff": "2027-01-04",
-      "recheckTrigger": "新公告／新財報／預定法說／來源更正即重查；使用前補官方原件；期限不是實際日期",
-      "firstCollectionReading": "官網列2026-11月投資論壇及2026Q3簡報連結；2027H1日程未取得。"
+      "recheckTrigger": "新財報即重驗；2026年末及申報前重核資本額／特許展延；2027實際日期使用前補公告",
+      "firstCollectionReading": "官網列2026-11月投資論壇及2026Q3簡報連結；2027H1日程未取得。",
+      "annualWindowByCapital": {
+        "atLeastTenBillionTwd": "2027-03-16",
+        "belowTenBillionTwd": "2027-03-31"
+      },
+      "paidCapitalTwd": null,
+      "paidCapitalSource": null,
+      "q1BaseDeadline": "2027-05-15",
+      "q1DeadlineTime": "上午（行政程序法48推算，2027個案公告另核）",
+      "legalSourceIds": [
+        "L1",
+        "L2",
+        "L6"
+      ]
     },
     {
       "code": "2330",
@@ -8733,14 +8852,27 @@
       ],
       "actualAnnualFilingDate": null,
       "actualQ1FilingDate": null,
-      "legalDeadlineStatus": "pending-official-law-readback",
+      "legalDeadlineStatus": "official-law-read-capital-threshold-pending",
       "annualDeadline": null,
-      "q1Deadline": null,
+      "q1Deadline": "2027-05-17",
       "collectionCutoff": "2026-12-14",
       "reviewCutoff": "2026-12-15",
       "finalUseCutoff": "2027-01-04",
-      "recheckTrigger": "新公告／新財報／預定法說／來源更正即重查；使用前補官方原件；期限不是實際日期",
-      "firstCollectionReading": "官方日曆列2027-01-08 13:30十二月月營收；財報申報／2027法說日未取得，不當成催化加分。"
+      "recheckTrigger": "新財報即重驗；2026年末及申報前重核資本額／特許展延；2027實際日期使用前補公告",
+      "firstCollectionReading": "官方日曆列2027-01-08 13:30十二月月營收；財報申報／2027法說日未取得，不當成催化加分。",
+      "annualWindowByCapital": {
+        "atLeastTenBillionTwd": "2027-03-16",
+        "belowTenBillionTwd": "2027-03-31"
+      },
+      "paidCapitalTwd": null,
+      "paidCapitalSource": null,
+      "q1BaseDeadline": "2027-05-15",
+      "q1DeadlineTime": "上午（行政程序法48推算，2027個案公告另核）",
+      "legalSourceIds": [
+        "L1",
+        "L2",
+        "L6"
+      ]
     },
     {
       "code": "3037",
@@ -8755,14 +8887,27 @@
       ],
       "actualAnnualFilingDate": null,
       "actualQ1FilingDate": null,
-      "legalDeadlineStatus": "pending-official-law-readback",
+      "legalDeadlineStatus": "official-law-read-capital-threshold-pending",
       "annualDeadline": null,
-      "q1Deadline": null,
+      "q1Deadline": "2027-05-17",
       "collectionCutoff": "2026-12-14",
       "reviewCutoff": "2026-12-15",
       "finalUseCutoff": "2027-01-04",
-      "recheckTrigger": "新公告／新財報／預定法說／來源更正即重查；使用前補官方原件；期限不是實際日期",
-      "firstCollectionReading": "TWSE公司頁為空表；本輪沒有取得2027H1官方日期。"
+      "recheckTrigger": "新財報即重驗；2026年末及申報前重核資本額／特許展延；2027實際日期使用前補公告",
+      "firstCollectionReading": "TWSE公司頁為空表；本輪沒有取得2027H1官方日期。",
+      "annualWindowByCapital": {
+        "atLeastTenBillionTwd": "2027-03-16",
+        "belowTenBillionTwd": "2027-03-31"
+      },
+      "paidCapitalTwd": null,
+      "paidCapitalSource": null,
+      "q1BaseDeadline": "2027-05-15",
+      "q1DeadlineTime": "上午（行政程序法48推算，2027個案公告另核）",
+      "legalSourceIds": [
+        "L1",
+        "L2",
+        "L6"
+      ]
     },
     {
       "code": "1519",
@@ -8778,14 +8923,27 @@
       ],
       "actualAnnualFilingDate": null,
       "actualQ1FilingDate": null,
-      "legalDeadlineStatus": "pending-official-law-readback",
+      "legalDeadlineStatus": "official-law-read-capital-threshold-pending",
       "annualDeadline": null,
-      "q1Deadline": null,
+      "q1Deadline": "2027-05-17",
       "collectionCutoff": "2026-12-14",
       "reviewCutoff": "2026-12-15",
       "finalUseCutoff": "2027-01-04",
-      "recheckTrigger": "新公告／新財報／預定法說／來源更正即重查；使用前補官方原件；期限不是實際日期",
-      "firstCollectionReading": "IR有2026-11-03台中廠投資新聞澄清；未見可據以確認Q1/Q2投產日期的新證據。"
+      "recheckTrigger": "新財報即重驗；2026年末及申報前重核資本額／特許展延；2027實際日期使用前補公告",
+      "firstCollectionReading": "IR有2026-11-03台中廠投資新聞澄清；未見可據以確認Q1/Q2投產日期的新證據。",
+      "annualWindowByCapital": {
+        "atLeastTenBillionTwd": "2027-03-16",
+        "belowTenBillionTwd": "2027-03-31"
+      },
+      "paidCapitalTwd": null,
+      "paidCapitalSource": null,
+      "q1BaseDeadline": "2027-05-15",
+      "q1DeadlineTime": "上午（行政程序法48推算，2027個案公告另核）",
+      "legalSourceIds": [
+        "L1",
+        "L2",
+        "L6"
+      ]
     },
     {
       "code": "2404",
@@ -8801,14 +8959,27 @@
       ],
       "actualAnnualFilingDate": null,
       "actualQ1FilingDate": null,
-      "legalDeadlineStatus": "pending-official-law-readback",
+      "legalDeadlineStatus": "official-law-read-capital-threshold-pending",
       "annualDeadline": null,
-      "q1Deadline": null,
+      "q1Deadline": "2027-05-17",
       "collectionCutoff": "2026-12-14",
       "reviewCutoff": "2026-12-15",
       "finalUseCutoff": "2027-01-04",
-      "recheckTrigger": "新公告／新財報／預定法說／來源更正即重查；使用前補官方原件；期限不是實際日期",
-      "firstCollectionReading": "IR頁為導航，雖有2026法說連結，未讀下一層，不能當成H1日期證據。"
+      "recheckTrigger": "新財報即重驗；2026年末及申報前重核資本額／特許展延；2027實際日期使用前補公告",
+      "firstCollectionReading": "IR頁為導航，雖有2026法說連結，未讀下一層，不能當成H1日期證據。",
+      "annualWindowByCapital": {
+        "atLeastTenBillionTwd": "2027-03-16",
+        "belowTenBillionTwd": "2027-03-31"
+      },
+      "paidCapitalTwd": null,
+      "paidCapitalSource": null,
+      "q1BaseDeadline": "2027-05-15",
+      "q1DeadlineTime": "上午（行政程序法48推算，2027個案公告另核）",
+      "legalSourceIds": [
+        "L1",
+        "L2",
+        "L6"
+      ]
     },
     {
       "code": "2327",
@@ -8823,14 +8994,27 @@
       ],
       "actualAnnualFilingDate": null,
       "actualQ1FilingDate": null,
-      "legalDeadlineStatus": "pending-official-law-readback",
+      "legalDeadlineStatus": "official-law-read-capital-threshold-pending",
       "annualDeadline": null,
-      "q1Deadline": null,
+      "q1Deadline": "2027-05-17",
       "collectionCutoff": "2026-12-14",
       "reviewCutoff": "2026-12-15",
       "finalUseCutoff": "2027-01-04",
-      "recheckTrigger": "新公告／新財報／預定法說／來源更正即重查；使用前補官方原件；期限不是實際日期",
-      "firstCollectionReading": "TWSE公司頁為空表；本輪沒有取得2027H1官方日期。"
+      "recheckTrigger": "新財報即重驗；2026年末及申報前重核資本額／特許展延；2027實際日期使用前補公告",
+      "firstCollectionReading": "TWSE公司頁為空表；本輪沒有取得2027H1官方日期。",
+      "annualWindowByCapital": {
+        "atLeastTenBillionTwd": "2027-03-16",
+        "belowTenBillionTwd": "2027-03-31"
+      },
+      "paidCapitalTwd": null,
+      "paidCapitalSource": null,
+      "q1BaseDeadline": "2027-05-15",
+      "q1DeadlineTime": "上午（行政程序法48推算，2027個案公告另核）",
+      "legalSourceIds": [
+        "L1",
+        "L2",
+        "L6"
+      ]
     },
     {
       "code": "6446",
@@ -8845,14 +9029,27 @@
       ],
       "actualAnnualFilingDate": null,
       "actualQ1FilingDate": null,
-      "legalDeadlineStatus": "pending-official-law-readback",
+      "legalDeadlineStatus": "official-law-read-capital-threshold-pending",
       "annualDeadline": null,
-      "q1Deadline": null,
+      "q1Deadline": "2027-05-17",
       "collectionCutoff": "2026-12-14",
       "reviewCutoff": "2026-12-15",
       "finalUseCutoff": "2027-01-04",
-      "recheckTrigger": "新公告／新財報／預定法說／來源更正即重查；使用前補官方原件；期限不是實際日期",
-      "firstCollectionReading": "TWSE公司頁為空表；本輪沒有取得2027H1官方日期。"
+      "recheckTrigger": "新財報即重驗；2026年末及申報前重核資本額／特許展延；2027實際日期使用前補公告",
+      "firstCollectionReading": "TWSE公司頁為空表；本輪沒有取得2027H1官方日期。",
+      "annualWindowByCapital": {
+        "atLeastTenBillionTwd": "2027-03-16",
+        "belowTenBillionTwd": "2027-03-31"
+      },
+      "paidCapitalTwd": null,
+      "paidCapitalSource": null,
+      "q1BaseDeadline": "2027-05-15",
+      "q1DeadlineTime": "上午（行政程序法48推算，2027個案公告另核）",
+      "legalSourceIds": [
+        "L1",
+        "L2",
+        "L6"
+      ]
     },
     {
       "code": "2883",
@@ -8868,14 +9065,29 @@
       ],
       "actualAnnualFilingDate": null,
       "actualQ1FilingDate": null,
-      "legalDeadlineStatus": "pending-official-law-readback",
+      "legalDeadlineStatus": "official-law-read-capital-threshold-pending",
       "annualDeadline": null,
-      "q1Deadline": null,
+      "q1Deadline": "2027-05-17",
       "collectionCutoff": "2026-12-14",
       "reviewCutoff": "2026-12-15",
       "finalUseCutoff": "2027-01-04",
-      "recheckTrigger": "新公告／新財報／預定法說／來源更正即重查；使用前補官方原件；期限不是實際日期",
-      "firstCollectionReading": "IR已列2026Q3財報檔案連結；未讀PDF內容或核對申報日，2027日程未取得。"
+      "recheckTrigger": "新財報即重驗；2026年末及申報前重核資本額／特許展延；2027實際日期使用前補公告",
+      "firstCollectionReading": "IR已列2026Q3財報檔案連結；未讀PDF內容或核對申報日，2027日程未取得。",
+      "annualWindowByCapital": {
+        "atLeastTenBillionTwd": "2027-03-16",
+        "belowTenBillionTwd": "2027-03-31"
+      },
+      "paidCapitalTwd": null,
+      "paidCapitalSource": null,
+      "q1BaseDeadline": "2027-05-15",
+      "q1DeadlineTime": "上午（行政程序法48推算，2027個案公告另核）",
+      "legalSourceIds": [
+        "L1",
+        "L2",
+        "L6",
+        "L4",
+        "L5"
+      ]
     },
     {
       "code": "3029",
@@ -8890,14 +9102,27 @@
       ],
       "actualAnnualFilingDate": null,
       "actualQ1FilingDate": null,
-      "legalDeadlineStatus": "pending-official-law-readback",
+      "legalDeadlineStatus": "official-law-read-capital-threshold-pending",
       "annualDeadline": null,
-      "q1Deadline": null,
+      "q1Deadline": "2027-05-17",
       "collectionCutoff": "2026-12-14",
       "reviewCutoff": "2026-12-15",
       "finalUseCutoff": "2027-01-04",
-      "recheckTrigger": "新公告／新財報／預定法說／來源更正即重查；使用前補官方原件；期限不是實際日期",
-      "firstCollectionReading": "TWSE公司頁為空表；本輪沒有取得2027H1官方日期。"
+      "recheckTrigger": "新財報即重驗；2026年末及申報前重核資本額／特許展延；2027實際日期使用前補公告",
+      "firstCollectionReading": "TWSE公司頁為空表；本輪沒有取得2027H1官方日期。",
+      "annualWindowByCapital": {
+        "atLeastTenBillionTwd": "2027-03-16",
+        "belowTenBillionTwd": "2027-03-31"
+      },
+      "paidCapitalTwd": null,
+      "paidCapitalSource": null,
+      "q1BaseDeadline": "2027-05-15",
+      "q1DeadlineTime": "上午（行政程序法48推算，2027個案公告另核）",
+      "legalSourceIds": [
+        "L1",
+        "L2",
+        "L6"
+      ]
     },
     {
       "code": "6782",
@@ -8912,14 +9137,27 @@
       ],
       "actualAnnualFilingDate": null,
       "actualQ1FilingDate": null,
-      "legalDeadlineStatus": "pending-official-law-readback",
+      "legalDeadlineStatus": "official-law-read-capital-threshold-pending",
       "annualDeadline": null,
-      "q1Deadline": null,
+      "q1Deadline": "2027-05-17",
       "collectionCutoff": "2026-12-14",
       "reviewCutoff": "2026-12-15",
       "finalUseCutoff": "2027-01-04",
-      "recheckTrigger": "新公告／新財報／預定法說／來源更正即重查；使用前補官方原件；期限不是實際日期",
-      "firstCollectionReading": "TWSE公司頁為空表；本輪沒有取得2027H1官方日期。"
+      "recheckTrigger": "新財報即重驗；2026年末及申報前重核資本額／特許展延；2027實際日期使用前補公告",
+      "firstCollectionReading": "TWSE公司頁為空表；本輪沒有取得2027H1官方日期。",
+      "annualWindowByCapital": {
+        "atLeastTenBillionTwd": "2027-03-16",
+        "belowTenBillionTwd": "2027-03-31"
+      },
+      "paidCapitalTwd": null,
+      "paidCapitalSource": null,
+      "q1BaseDeadline": "2027-05-15",
+      "q1DeadlineTime": "上午（行政程序法48推算，2027個案公告另核）",
+      "legalSourceIds": [
+        "L1",
+        "L2",
+        "L6"
+      ]
     },
     {
       "code": "1303",
@@ -8935,14 +9173,27 @@
       ],
       "actualAnnualFilingDate": null,
       "actualQ1FilingDate": null,
-      "legalDeadlineStatus": "pending-official-law-readback",
+      "legalDeadlineStatus": "official-law-read-capital-threshold-pending",
       "annualDeadline": null,
-      "q1Deadline": null,
+      "q1Deadline": "2027-05-17",
       "collectionCutoff": "2026-12-14",
       "reviewCutoff": "2026-12-15",
       "finalUseCutoff": "2027-01-04",
-      "recheckTrigger": "新公告／新財報／預定法說／來源更正即重查；使用前補官方原件；期限不是實際日期",
-      "firstCollectionReading": "TWSE空表、公司IR0 bytes；本輪未取得可確認跨年投產的新原件。"
+      "recheckTrigger": "新財報即重驗；2026年末及申報前重核資本額／特許展延；2027實際日期使用前補公告",
+      "firstCollectionReading": "TWSE空表、公司IR0 bytes；本輪未取得可確認跨年投產的新原件。",
+      "annualWindowByCapital": {
+        "atLeastTenBillionTwd": "2027-03-16",
+        "belowTenBillionTwd": "2027-03-31"
+      },
+      "paidCapitalTwd": null,
+      "paidCapitalSource": null,
+      "q1BaseDeadline": "2027-05-15",
+      "q1DeadlineTime": "上午（行政程序法48推算，2027個案公告另核）",
+      "legalSourceIds": [
+        "L1",
+        "L2",
+        "L6"
+      ]
     },
     {
       "code": "3491",
@@ -8957,14 +9208,291 @@
       ],
       "actualAnnualFilingDate": null,
       "actualQ1FilingDate": null,
-      "legalDeadlineStatus": "pending-official-law-readback",
+      "legalDeadlineStatus": "official-law-read-capital-threshold-pending",
       "annualDeadline": null,
-      "q1Deadline": null,
+      "q1Deadline": "2027-05-17",
       "collectionCutoff": "2026-12-14",
       "reviewCutoff": "2026-12-15",
       "finalUseCutoff": "2027-01-04",
-      "recheckTrigger": "新公告／新財報／預定法說／來源更正即重查；使用前補官方原件；期限不是實際日期",
-      "firstCollectionReading": "TWSE空表；此股需另核TPEx／MOPS入口，不能把TWSE無資料當未公告。"
+      "recheckTrigger": "新財報即重驗；2026年末及申報前重核資本額／特許展延；2027實際日期使用前補公告",
+      "firstCollectionReading": "TWSE空表；此股需另核TPEx／MOPS入口，不能把TWSE無資料當未公告。",
+      "annualWindowByCapital": {
+        "atLeastTenBillionTwd": "2027-03-16",
+        "belowTenBillionTwd": "2027-03-31"
+      },
+      "paidCapitalTwd": null,
+      "paidCapitalSource": null,
+      "q1BaseDeadline": "2027-05-15",
+      "q1DeadlineTime": "上午（行政程序法48推算，2027個案公告另核）",
+      "legalSourceIds": [
+        "L1",
+        "L2",
+        "L6"
+      ]
+    }
+  ],
+  "legalCollections": [
+    {
+      "group": "legal-collection",
+      "receiptSha256": "586aa308161922c9fcc3a7ce4b7ba3eabd85c0a6ea78c038dfe1255d1c63ebb7",
+      "pages": [
+        {
+          "id": "legal-0-brave",
+          "url": "https://search.brave.com/search?q=site%3Alaw.moj.gov.tw%20%E8%AD%89%E5%88%B8%E4%BA%A4%E6%98%93%E6%B3%95%20%E7%AC%AC36%E6%A2%9D%20%E7%AC%AC%E4%B8%80%E4%B8%8A%E5%B8%82%20%E5%A4%96%E5%9C%8B%E5%85%AC%E5%8F%B8%20%E8%B2%A1%E5%8B%99%E5%A0%B1%E5%91%8A%20%E4%B8%89%E5%80%8B%E6%9C%88%20%E5%9B%9B%E5%8D%81%E4%BA%94%E6%97%A5",
+          "startedAt": "2026-11-16T03:59:36.036727+00:00",
+          "finishedAt": "2026-11-16T03:59:37.158964+00:00",
+          "exitCode": 0,
+          "bodyPath": "legal-0-brave-1.md",
+          "bytes": 35185,
+          "sha256": "ed15e41d989641d9bb1e3829f6ffa1c073f7e7ce7eb61a839e640c7518e7002c",
+          "shaMeaning": "rendered Markdown, not original HTTP bytes",
+          "readingStatus": "search-result-not-legal-authority"
+        },
+        {
+          "id": "legal-0-ddg",
+          "url": "https://html.duckduckgo.com/html/?q=site%3Alaw.moj.gov.tw%20%E8%AD%89%E5%88%B8%E4%BA%A4%E6%98%93%E6%B3%95%20%E7%AC%AC36%E6%A2%9D%20%E7%AC%AC%E4%B8%80%E4%B8%8A%E5%B8%82%20%E5%A4%96%E5%9C%8B%E5%85%AC%E5%8F%B8%20%E8%B2%A1%E5%8B%99%E5%A0%B1%E5%91%8A%20%E4%B8%89%E5%80%8B%E6%9C%88%20%E5%9B%9B%E5%8D%81%E4%BA%94%E6%97%A5",
+          "startedAt": "2026-11-16T03:59:37.159245+00:00",
+          "finishedAt": "2026-11-16T03:59:38.113837+00:00",
+          "exitCode": 0,
+          "bodyPath": "legal-0-ddg-1.md",
+          "bytes": 12709,
+          "sha256": "8dbe48754a3368c89f7b5e88f37511f7a81776b90d6b8fc9f7950c717282faab",
+          "shaMeaning": "rendered Markdown, not original HTTP bytes",
+          "readingStatus": "search-result-not-legal-authority"
+        },
+        {
+          "id": "legal-1-ddg",
+          "url": "https://html.duckduckgo.com/html/?q=site%3Alaw.fsc.gov.tw%20%E9%87%91%E8%9E%8D%E6%8E%A7%E8%82%A1%E5%85%AC%E5%8F%B8%20%E8%B2%A1%E5%8B%99%E5%A0%B1%E5%91%8A%20%E7%94%B3%E5%A0%B1%20%E4%B8%89%E5%80%8B%E6%9C%88%20%E5%9B%9B%E5%8D%81%E4%BA%94%E6%97%A5",
+          "startedAt": "2026-11-16T03:59:38.114238+00:00",
+          "finishedAt": "2026-11-16T03:59:38.451388+00:00",
+          "exitCode": 0,
+          "bodyPath": "legal-1-ddg-1.md",
+          "bytes": 1559,
+          "sha256": "8a205d8a33af43738688443a74f5698d15771b3101183fa739a7f1626b9b45d1",
+          "shaMeaning": "rendered Markdown, not original HTTP bytes",
+          "readingStatus": "search-result-not-legal-authority"
+        },
+        {
+          "id": "legal-1-yahoo",
+          "url": "https://search.yahoo.com/search?p=site%3Alaw.fsc.gov.tw%20%E9%87%91%E8%9E%8D%E6%8E%A7%E8%82%A1%E5%85%AC%E5%8F%B8%20%E8%B2%A1%E5%8B%99%E5%A0%B1%E5%91%8A%20%E7%94%B3%E5%A0%B1%20%E4%B8%89%E5%80%8B%E6%9C%88%20%E5%9B%9B%E5%8D%81%E4%BA%94%E6%97%A5",
+          "startedAt": "2026-11-16T03:59:38.451754+00:00",
+          "finishedAt": "2026-11-16T03:59:40.528520+00:00",
+          "exitCode": 0,
+          "bodyPath": "legal-1-yahoo-1.md",
+          "bytes": 16672,
+          "sha256": "687ed1e2b37d39b7fb92bfdd621bfd8cfc1fbd93c46ec79f135ea2a2d135dbad",
+          "shaMeaning": "rendered Markdown, not original HTTP bytes",
+          "readingStatus": "search-result-not-legal-authority"
+        },
+        {
+          "id": "legal-2-yahoo",
+          "url": "https://search.yahoo.com/search?p=site%3Atwse.com.tw%20%E7%AC%AC%E4%B8%80%E4%B8%8A%E5%B8%82%20KY%20%E8%B2%A1%E5%8B%99%E5%A0%B1%E5%91%8A%20%E7%94%B3%E5%A0%B1%20%E6%9C%9F%E9%99%90%2045%E6%97%A5%20%E4%BE%8B%E5%81%87%E6%97%A5",
+          "startedAt": "2026-11-16T03:59:40.529034+00:00",
+          "finishedAt": "2026-11-16T03:59:42.161488+00:00",
+          "exitCode": 0,
+          "bodyPath": "legal-2-yahoo-1.md",
+          "bytes": 8632,
+          "sha256": "d5d5b62d6149f7c3979f2cfb0b1a216b9a84f07c11aeb1ba3b91187dad0d8287",
+          "shaMeaning": "rendered Markdown, not original HTTP bytes",
+          "readingStatus": "search-result-not-legal-authority"
+        },
+        {
+          "id": "legal-2-brave",
+          "url": "https://search.brave.com/search?q=site%3Atwse.com.tw%20%E7%AC%AC%E4%B8%80%E4%B8%8A%E5%B8%82%20KY%20%E8%B2%A1%E5%8B%99%E5%A0%B1%E5%91%8A%20%E7%94%B3%E5%A0%B1%20%E6%9C%9F%E9%99%90%2045%E6%97%A5%20%E4%BE%8B%E5%81%87%E6%97%A5",
+          "startedAt": "2026-11-16T03:59:42.162054+00:00",
+          "finishedAt": "2026-11-16T03:59:43.091915+00:00",
+          "exitCode": 0,
+          "bodyPath": "legal-2-brave-1.md",
+          "bytes": 35977,
+          "sha256": "49adeba5ed28a74dc921ad61cc0888096e2c920ef896c75a8d0839ed0990de30",
+          "shaMeaning": "rendered Markdown, not original HTTP bytes",
+          "readingStatus": "search-result-not-legal-authority"
+        },
+        {
+          "id": "law-securities-36",
+          "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0400001&flno=36",
+          "startedAt": "2026-11-16T03:59:43.092373+00:00",
+          "finishedAt": "2026-11-16T03:59:43.814551+00:00",
+          "exitCode": 0,
+          "bodyPath": "law-securities-36-1.md",
+          "bytes": 7955,
+          "sha256": "9ad4011fe6d0fc4cd1e14802883f9aff6644ce74d5d23e76994190fefe65e6cf",
+          "shaMeaning": "rendered Markdown, not original HTTP bytes",
+          "readingStatus": "official-article-read"
+        }
+      ]
+    },
+    {
+      "group": "legal-primary",
+      "receiptSha256": "fa1656238c0129100abe6e378f95358ef34367ea83f3a32446f0e6b2100f23a4",
+      "pages": [
+        {
+          "id": "law-special-cases",
+          "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0400152",
+          "startedAt": "2026-11-16T05:00:35.612797+00:00",
+          "finishedAt": "2026-11-16T05:00:36.213743+00:00",
+          "exitCode": 0,
+          "bodyPath": "law-special-cases-1.md",
+          "bytes": 10632,
+          "sha256": "85836961cd7bc4397955713a4baa5026df2f4a71d3d19df92df182e3f5cce75e",
+          "shaMeaning": "rendered Markdown, not original HTTP bytes",
+          "readingStatus": "official-article-read"
+        },
+        {
+          "id": "law-foreign-165-1",
+          "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0400001&flno=165-1",
+          "startedAt": "2026-11-16T05:00:36.214074+00:00",
+          "finishedAt": "2026-11-16T05:00:37.116458+00:00",
+          "exitCode": 0,
+          "bodyPath": "law-foreign-165-1-1.md",
+          "bytes": 6824,
+          "sha256": "31048c03d3dde93bcacf0db75a33143796973d74c6da190302844633a9da8a51",
+          "shaMeaning": "rendered Markdown, not original HTTP bytes",
+          "readingStatus": "official-article-read"
+        },
+        {
+          "id": "law-fhc-report",
+          "url": "https://law.fsc.gov.tw/LawContent.aspx?id=FL022570",
+          "startedAt": "2026-11-16T05:00:37.116926+00:00",
+          "finishedAt": "2026-11-16T05:00:37.901032+00:00",
+          "exitCode": 0,
+          "bodyPath": "law-fhc-report-1.md",
+          "bytes": 69584,
+          "sha256": "161c6230f44b5811579ea510bebac80eddc601f2ab3cb7d792a360e36229b561",
+          "shaMeaning": "rendered Markdown, not original HTTP bytes",
+          "readingStatus": "official-article-read"
+        },
+        {
+          "id": "law-fhc-act",
+          "url": "https://law.fsc.gov.tw/LawContent.aspx?id=FL006621",
+          "startedAt": "2026-11-16T05:00:37.901454+00:00",
+          "finishedAt": "2026-11-16T05:00:38.335087+00:00",
+          "exitCode": 0,
+          "bodyPath": "law-fhc-act-1.md",
+          "bytes": 61765,
+          "sha256": "2b48b52e01cd9f2cd64f37fac61a46c7791bb520a41f312c720845cfdcb95dca",
+          "shaMeaning": "rendered Markdown, not original HTTP bytes",
+          "readingStatus": "official-article-read"
+        },
+        {
+          "id": "law-twse-filing",
+          "url": "https://twse-regulation.twse.com.tw/TW/law/DOC01_print.aspx?FLCODE=FL007250&FLNO=3",
+          "startedAt": "2026-11-16T05:00:38.335529+00:00",
+          "finishedAt": "2026-11-16T05:00:38.673611+00:00",
+          "exitCode": 0,
+          "bodyPath": "law-twse-filing-1.md",
+          "bytes": 51515,
+          "sha256": "204445ffd9a684493f343d07884ccca9ed3163427751a2184f84c98cff683b08",
+          "shaMeaning": "rendered Markdown, not original HTTP bytes",
+          "readingStatus": "official-article-read"
+        },
+        {
+          "id": "law-twse-quarter-guidance",
+          "url": "https://www.twse.com.tw/zh/news/newsDetail/?id=11852",
+          "startedAt": "2026-11-16T05:00:38.674075+00:00",
+          "finishedAt": "2026-11-16T05:00:39.264246+00:00",
+          "exitCode": 0,
+          "bodyPath": "law-twse-quarter-guidance-1.md",
+          "bytes": 3390,
+          "sha256": "6b2489960b8dc424b7de51f26408eea4c6d9fbc2f939c9297f8e7794ad933c32",
+          "shaMeaning": "rendered Markdown, not original HTTP bytes",
+          "readingStatus": "navigation-only-no-article"
+        },
+        {
+          "id": "law-procedure-48",
+          "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030055&flno=48",
+          "startedAt": "2026-11-16T05:00:39.264691+00:00",
+          "finishedAt": "2026-11-16T05:00:39.859488+00:00",
+          "exitCode": 0,
+          "bodyPath": "law-procedure-48-1.md",
+          "bytes": 6568,
+          "sha256": "435dd4cf6cca07687bf653b241a41fc9816376ee3e2dd6fc39cd3498c0a68100",
+          "shaMeaning": "rendered Markdown, not original HTTP bytes",
+          "readingStatus": "official-article-read"
+        }
+      ]
+    }
+  ],
+  "legalSources": [
+    {
+      "id": "L1",
+      "pageId": "law-securities-36",
+      "title": "證券交易法36",
+      "reading": "年度3個月、第一至第三季45日；特殊規則另核",
+      "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0400001&flno=36",
+      "renderedSha256": "9ad4011fe6d0fc4cd1e14802883f9aff6644ce74d5d23e76994190fefe65e6cf"
+    },
+    {
+      "id": "L2",
+      "pageId": "law-special-cases",
+      "title": "特殊適用範圍辦法2、3、4",
+      "reading": "上市櫃實收資本額達100億元年度75日；KY第二季2個月，不延首季；個案展延須另核",
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0400152",
+      "renderedSha256": "85836961cd7bc4397955713a4baa5026df2f4a71d3d19df92df182e3f5cce75e"
+    },
+    {
+      "id": "L3",
+      "pageId": "law-foreign-165-1",
+      "title": "證券交易法165-1",
+      "reading": "第一上市櫃準用35至43條，含36；不套第二上市半年期限",
+      "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0400001&flno=165-1",
+      "renderedSha256": "31048c03d3dde93bcacf0db75a33143796973d74c6da190302844633a9da8a51"
+    },
+    {
+      "id": "L4",
+      "pageId": "law-fhc-report",
+      "title": "金控財務報告編製準則1、31、32",
+      "reading": "第31條依證交法36申報；依32自115Q2施行，其他2028生效條文不移用到2027",
+      "url": "https://law.fsc.gov.tw/LawContent.aspx?id=FL022570",
+      "renderedSha256": "161c6230f44b5811579ea510bebac80eddc601f2ab3cb7d792a360e36229b561"
+    },
+    {
+      "id": "L5",
+      "pageId": "law-fhc-act",
+      "title": "金融控股公司法47",
+      "reading": "股東會後備查義務不替代上市證交法36期限",
+      "url": "https://law.fsc.gov.tw/LawContent.aspx?id=FL006621",
+      "renderedSha256": "2b48b52e01cd9f2cd64f37fac61a46c7791bb520a41f312c720845cfdcb95dca"
+    },
+    {
+      "id": "L6",
+      "pageId": "law-procedure-48",
+      "title": "行政程序法48",
+      "reading": "始日不計；星期六末日推次週一上午，2027個案特別規定須再查",
+      "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030055&flno=48",
+      "renderedSha256": "435dd4cf6cca07687bf653b241a41fc9816376ee3e2dd6fc39cd3498c0a68100"
+    },
+    {
+      "id": "L7",
+      "pageId": "law-twse-filing",
+      "title": "TWSE資訊申報作業辦法3",
+      "reading": "財報依各季法定期限；年度自結75日是另項，不當成查核財報",
+      "url": "https://twse-regulation.twse.com.tw/TW/law/DOC01_print.aspx?FLCODE=FL007250&FLNO=3",
+      "renderedSha256": "204445ffd9a684493f343d07884ccca9ed3163427751a2184f84c98cff683b08"
+    }
+  ],
+  "peerDependencies": [
+    {
+      "code": "2882",
+      "name": "國泰金",
+      "lawClass": "financial-holding",
+      "annualWindowByCapital": {
+        "atLeastTenBillionTwd": "2027-03-16",
+        "belowTenBillionTwd": "2027-03-31"
+      },
+      "paidCapitalTwd": null,
+      "annualDeadline": null,
+      "q1BaseDeadline": "2027-05-15",
+      "q1Deadline": "2027-05-17",
+      "q1DeadlineTime": "上午，個案公告另核",
+      "legalSourceIds": [
+        "L1",
+        "L2",
+        "L4",
+        "L5",
+        "L6"
+      ],
+      "role": "研究層查核PB依賴；不新增方向"
     }
   ]
 }
