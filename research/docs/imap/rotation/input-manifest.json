@@ -1,0 +1,22 @@
+{
+  "schema": "rs34.input-lock/v1",
+  "source": "RS-32 archival intermediate extraction, not adopted",
+  "observedOn": "2026-11-16",
+  "files": [
+    {
+      "archivePath": "financial-extracted-final/financial-inputs.json",
+      "sha256": "afc2332a99bd5e18736ca46ce6048c901a3c43454449c4724ececc0a72f8bad7",
+      "bytes": 418118
+    },
+    {
+      "archivePath": "financial-extracted-final/judgment-skeleton.json",
+      "sha256": "b1d083c2a9c30905de6774a1f636994c5c8386c92d6166ae70eded64caf972ee",
+      "bytes": 55326
+    },
+    {
+      "archivePath": "financial-extracted-final/collection-readings.json",
+      "sha256": "2079da635c6110988be0fc40983aabe901c8fd2c5e838b4c21f563e0c508d56c",
+      "bytes": 140792
+    }
+  ]
+}

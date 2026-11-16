@@ -1,0 +1,364 @@
+{
+  "schema": "rs34.source-lock/v1",
+  "checkedOn": "2026-11-17",
+  "p4Commit": "860f37c2c63dcac0fd1c06d72dc5bfc3bdec278a",
+  "jc60Commit": "217469dc6d78ab0c461ead8e594dda5d98a2f401",
+  "p4TrackedWorktreeClean": true,
+  "graph": {
+    "project": "jcv-courses",
+    "indexedAt": "2026-10-08T07:36:22Z",
+    "coverage": "material paths not_tracked; no graph completeness claim; direct git source read used"
+  },
+  "files": [
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/run-live.mjs",
+      "sha256": "cfcdd4fcf5be393e46c786eac990a5dcae5b194515796eebf3d0d91d4aa2d36d",
+      "bytes": 21887,
+      "symbols": [
+        {
+          "symbol": "runLive",
+          "line": 94
+        },
+        {
+          "symbol": "runLiveLocked",
+          "line": 135
+        }
+      ]
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/market-ingest.mjs",
+      "sha256": "f83cbeac131209ce2e9996e5e67ffccea332a50f694236913b6e92e0afe5f8cd",
+      "bytes": 45664,
+      "symbols": [
+        {
+          "symbol": "ingestMarket",
+          "line": 398
+        },
+        {
+          "symbol": "marketRequestPlan",
+          "line": 476
+        },
+        {
+          "symbol": "validateMarket",
+          "line": 199
+        },
+        {
+          "symbol": "admitOfficialMarket",
+          "line": 109
+        }
+      ]
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/filings.mjs",
+      "sha256": "85912adb025cbff5afc5595cfa1f5858716764aab8628646463f54bd92cb2235",
+      "bytes": 5274,
+      "symbols": [
+        {
+          "symbol": "FILINGS_SOURCES",
+          "line": 6
+        },
+        {
+          "symbol": "filingsFromResponses",
+          "line": 18
+        },
+        {
+          "symbol": "ingestFilings",
+          "line": 55
+        },
+        {
+          "symbol": "validateCarriedFilings",
+          "line": 62
+        }
+      ]
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/assemble.mjs",
+      "sha256": "ce48341c43f8d9401f16447a41cfe4c7cd76c388f0a3c25ac2197be7b32dcf82",
+      "bytes": 17985,
+      "symbols": [
+        {
+          "symbol": "calculateDirections",
+          "line": 47
+        },
+        {
+          "symbol": "validateFilings",
+          "line": 161
+        },
+        {
+          "symbol": "admitDiffIdentity",
+          "line": 120
+        },
+        {
+          "symbol": "applyDiff",
+          "line": 126
+        },
+        {
+          "symbol": "assemble",
+          "line": 176
+        }
+      ]
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/approval-gate.mjs",
+      "sha256": "fe6755c7c6f69c4bbeabdea74f0e2f662bf053c4a8afee911499670e1264402b",
+      "bytes": 9161,
+      "symbols": [
+        {
+          "symbol": "checkApproval",
+          "line": 25
+        }
+      ]
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/renewal-admission.mjs",
+      "sha256": "5660c31a24a1f2085c2d1e5656ef526c0f6f11bae2e37f43810fa529ecbe507a",
+      "bytes": 8952,
+      "symbols": [
+        {
+          "symbol": "checkRenewal",
+          "line": 24
+        }
+      ]
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/critical-codes.mjs",
+      "sha256": "9a8418c92f0ac0c288a517a20efd35038e2ae0ffe114abd70e7b49c569488986",
+      "bytes": 551,
+      "symbols": [
+        {
+          "symbol": "criticalCodes",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/filing-carry-policy.mjs",
+      "sha256": "a4b56b1942ba6f121986717275305145ec0635708c5ec70db98788c6915184cb",
+      "bytes": 9196,
+      "symbols": [
+        {
+          "symbol": "filingCarryContext",
+          "line": 53
+        },
+        {
+          "symbol": "carriedFiling",
+          "line": 108
+        },
+        {
+          "symbol": "filingPolicyBindings",
+          "line": 18
+        }
+      ]
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/publish.mjs",
+      "sha256": "dceacee72383bd31a2b8fa32e9eac41319f9ec0fc3d99ccf07cd1bc426e054a6",
+      "bytes": 17839,
+      "symbols": [
+        {
+          "symbol": "publish",
+          "line": 159
+        }
+      ]
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/official-actions.mjs",
+      "sha256": "2a4414a5a04c74b27f6f9ce8152925b6c80c7765c7e19ad8fc989bceac42d819",
+      "bytes": 4478,
+      "symbols": [
+        {
+          "symbol": "officialActionUrls",
+          "line": 12
+        }
+      ]
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/lib/judgment-validation.mjs",
+      "sha256": "289503bfad1a21873672351ac3eccf87cd2c2e6a93b8e66e2a93df3dcd54ef96",
+      "bytes": 2605,
+      "symbols": [
+        {
+          "symbol": "validateJudgment",
+          "line": 40
+        }
+      ]
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/lib/packet-projector.mjs",
+      "sha256": "0aa77642aad73934cba2d5a52d694ca26cda5e5d8d5fa9e8fac918227e667257",
+      "bytes": 9450,
+      "symbols": [
+        {
+          "symbol": "projectPacket",
+          "line": 196
+        }
+      ]
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/lib/valuation-math.mjs",
+      "sha256": "7ffb1dcc711369c0d68c1655c0220e6effd81ae6bd4894b98caf0cb1bf2b440e",
+      "bytes": 15372,
+      "symbols": [
+        {
+          "symbol": "computeValuation",
+          "line": 210
+        }
+      ]
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/ledger/accepted-snapshot.mjs",
+      "sha256": "c80448420f50ce090ceb3492e93e51b339cecdeac8ee932a5f93cb2762a96309",
+      "bytes": 4334,
+      "symbols": [
+        {
+          "symbol": "readAcceptedSnapshot",
+          "line": 8
+        }
+      ]
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/ledger/registration.mjs",
+      "sha256": "38d8c347f556b36fe0ba9ab2db9dd25698b8455e388b58f591f699a2d28f7179",
+      "bytes": 11372,
+      "symbols": [
+        {
+          "symbol": "captureAdoption",
+          "line": 53
+        },
+        {
+          "symbol": "registerDiagnostics",
+          "line": 81
+        }
+      ]
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/ledger/ranking.mjs",
+      "sha256": "0c5f78165bb578230448937015a59d2634a56182d79a086cdd8c9f41745d132a",
+      "bytes": 7808,
+      "symbols": [
+        {
+          "symbol": "registerRanking",
+          "line": 20
+        },
+        {
+          "symbol": "measureRanking",
+          "line": 61
+        },
+        {
+          "symbol": "rankingAccuracy",
+          "line": 72
+        }
+      ]
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/ledger/daily.mjs",
+      "sha256": "fec217d0bfcaf7ca5091cbf57d902eb5526ba2b7b1d67af9f7c9f8f05567f94b",
+      "bytes": 22831,
+      "symbols": [
+        {
+          "symbol": "reconcilePrediction",
+          "line": 26
+        },
+        {
+          "symbol": "runLedgerDaily",
+          "line": 93
+        }
+      ]
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/ledger/rules.mjs",
+      "sha256": "af0ab42a1295c7b17640c27efdddd57533d06bc12f2efa80d50088bdff20b20f",
+      "bytes": 3770,
+      "symbols": [
+        {
+          "symbol": "makeRule",
+          "line": 25
+        }
+      ]
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/ledger/intake-contracts.mjs",
+      "sha256": "ced6e991d9d19880717db296b0ebf1ef310ddcd28b5458c9af7401ad520de276",
+      "bytes": 7903,
+      "symbols": []
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/ledger/projection.mjs",
+      "sha256": "11c8030a30b93d21f4dc0966ba9a9494229cdf2ecfd1606529125a1af67526bc",
+      "bytes": 10089,
+      "symbols": []
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/render/page-v3.mjs",
+      "sha256": "f826d55835f844714d99f263fb23b1c23be9ea062a1e14d0b817550ecd1e192b",
+      "bytes": 27038,
+      "symbols": []
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/schema/judgment-v2.schema.json",
+      "sha256": "9d63863b7086e8cc51da581e16b0ee5c4d6e9cc82cd6a7763e620c2a8ffebaea",
+      "bytes": 10909,
+      "symbols": []
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/schema/market-v1.schema.json",
+      "sha256": "26d61f564037fe1d6c4493961e0da52184a7971a719325ace09083fbf943b3fe",
+      "bytes": 34947,
+      "symbols": []
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/schema/filings-v1.schema.json",
+      "sha256": "14982bef728cf62e25fa0dceb94e054277afe1ca69e96bd66cad560ab826846f",
+      "bytes": 3701,
+      "symbols": []
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/schema/assembled-v1.schema.json",
+      "sha256": "bfb847bd4815b2c65c898d0173449735c95eced5e2d3c9bae7099b2e48a679d1",
+      "bytes": 16704,
+      "symbols": []
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/schema/packet-v1.schema.json",
+      "sha256": "16de38512e35c377dd3552b554de423ee36f5b560fa8eab55ba4015d50d244d1",
+      "bytes": 16764,
+      "symbols": []
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/schema/prediction-v1.schema.json",
+      "sha256": "0a425f8f1f31aef8d842ce3c1be55e0ad680d34c805735ab50cf7222df5843ea",
+      "bytes": 16130,
+      "symbols": []
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/schema/filing-carry-policy-v1.schema.json",
+      "sha256": "4ae916cec28bd4828c86c0ab7b82e3ecf7abc5e27c830cd13f0b82e04fa9a58e",
+      "bytes": 4092,
+      "symbols": []
+    },
+    {
+      "path": "docs/specs/imap/2026-11-22-2027-adoption-chain.md",
+      "sha256": "4be81e24c196a9a2a6ef86c52b33eb37ff05baa1633979a040c7a1879b37cec5",
+      "bytes": 13864,
+      "symbols": []
+    },
+    {
+      "path": "docs/specs/imap/proposals/2026-11-filing-season-carry-forward/README.md",
+      "sha256": "bb2177828c688bb9cc9b2a941121201f92e60b1fe86f56c21b3753f921b0f165",
+      "bytes": 12096,
+      "symbols": []
+    },
+    {
+      "path": "docs/specs/imap/2026-11-14-prediction-ledger-intake.md",
+      "sha256": "e3670a3117b9b9d07d1caaab479c9bac84cc8dc28eedf34f2c26112f9247bbfb",
+      "bytes": 11005,
+      "symbols": []
+    },
+    {
+      "path": "docs/specs/imap/2026-11-14-prediction-ledger-v0a.md",
+      "sha256": "42c68e2794ccaed5c6239851882457f11980c0e8a504bedb31be370ad5595a35",
+      "bytes": 9726,
+      "symbols": []
+    }
+  ]
+}
