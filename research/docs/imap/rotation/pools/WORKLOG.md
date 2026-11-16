@@ -44,4 +44,14 @@
 - `python3 -B research/docs/imap/rotation/pools/verify.py --market-only --negative-checks` exit0：本輪40家公司、84份價格／還原價／指數原件、20／60日同市場窗口均齊；歷史40家亦讀回通過，800筆日成交額重算一致；改原件SHA與錯市場指數兩個負件均被拒收。仍沒有執行P4正式ingestion／官方critical抽樣／發布或輪替。
 - 業務原件已完成36家與2份身分原件保存；尚未定稿的PDF與剩餘來源不以常識補結論。智邦／欣興官網受阻，另依既有來源帳本定位到MOPS原始PDF，後續交件只使用實際讀到的原件。第四批 `.tmp/rs35/fetch-queue-4.tsv` 已增至10條，包含官方PDF解析工具與確定的原件URL，請外層依現版代抓。
 
-候選結論、PDF定位與最終驗收仍待完成；不得以本紀錄冒稱已核准或可輪替。
+## 本段交件與最終驗證
+
+- 20個方向各提出2家公司，共40家、相較原20個代表新增20家；沒有方向需以缺證據的公司湊數。所有方向id／direction／原代表保留，本人裁示／批准欄位全為null，autoCompetitionEnabled全為false。方向定義與異質限制一併交R1審，沒有代簽、估值、目標價、買賣建議或P4變更。
+- 40份業務原件與2份官方身分原件均完成，URL、資料日／未知說明、抓取UTC時間、原件SHA及保存檔SHA在evidence-manifest與SOURCES。多數官網未標產品資料日就明記未知；占比未公布則留空。HTML是Moli序列化DOM，PDF／下載JSON另標，沒有冒稱HTTP wire bytes。
+- 4份PDF已實際定位：緯創2025關係企業業務報告第2頁；智邦2024年報第71頁現有高速交換器產品（不是第72頁開發計畫）；欣興2026Q2法說第7頁ABF產品平台占該季營收52%；啟碁2025年報第100頁LEO終端及第5頁營運說明。智邦年報由MOPS step9下載頁給出的動態連結取得，Assistant回報抓取時間為2026-11-16（星期一）23:08 UTC分鐘精度，未推填實際秒數。
+- Moli曾把binary/octet-stream的pypdf wheel當HTML，不能當原始ZIP使用。外層按已授權curl替代下載，SHA與PyPI原件宣告一致；工具只留.tmp。pypdf7.1的ARC4 import路徑與主機cryptography41不同，本輪只在暫存解析程序中將同一ARC4類別接到新namespace，AES演算法及密碼檢查未變，未修改套件／環境／P4。公開年報以空白user password可開啟；原PDF bytes未改。原件與逐頁抽取文字各有SHA綁定，解析方法在manifest記明。
+- `verify.py --negative-checks` exit0：20方向／40候選／20新公司、42份業務與身分原件、84份最新行情原件、40個歷史行情讀回、800筆日成交額均核對通過；4負件（假本人批准、少方向、原件SHA改動、錯市場指數）均拒收。原件定位與SHA驗證不等於自動證明所有業務語意或未來可成交量。
+- `render.py --check`驗README／R1-SIGNOFF／SOURCES與JSON一致；本次Markdown日期lint驗56個完整日期通過；git diff --check通過。`npm run verify:research`最終再跑exit0，portable80項通過；原有wafer legacy預期失敗及既有KNOWN GAP依專案原契約保留。log與JSON結果在本任務.tmp/rs35，不進commit。
+- R1簽核表引用確定candidates.json SHA，逐方向列定義、待簽名單、不簽後果；40家公司仍沒有可直接用於本次輪替的完整已審切片。pharma/CDMO、再生晶圓／研磨耗材、foundry／OSAT等差異未被省略，也沒有因行情齊就開競賽。
+
+本段內容與本機驗證已備妥，接外層Herdr指定的最多2輪fresh read-only review、原生recipe proof與手機／桌面實看，最後由Herdr ready交本人接受。review／proof／ready的最終收據以Herdr為準；R1本人簽核、完整切片、P4工程與正式啟用仍未完成。本案沒有需要另寫持久規則的新增領域教訓，未修改memory／AGENTS／skills。

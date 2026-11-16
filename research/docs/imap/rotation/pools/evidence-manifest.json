@@ -1,404 +1,44 @@
 {
-  "status": "collection-in-progress",
+  "status": "complete",
   "sources": [
     {
-      "id": "business-2382",
+      "id": "business-1301",
       "role": "business",
       "companyCodes": [
-        "2382"
+        "1301"
       ],
-      "url": "https://www.quantatw.com/Quanta/chinese/product/qci_es.aspx",
-      "finalUrl": "https://www.quantatw.com/Quanta/chinese/product/qci_es.aspx",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st03?encodeURIComponent=1&step=1&firstin=1&off=1&co_id=1301&TYPEK=all",
+      "finalUrl": "https://mopsov.twse.com.tw/mops/web/ajax_t05st03?encodeURIComponent=1&step=1&firstin=1&off=1&co_id=1301&TYPEK=all",
       "httpStatus": 200,
-      "fetchedAtUtc": "2026-11-16T22:10:25.406854+00:00",
+      "fetchedAtUtc": "2026-11-16T22:35:53.216284+00:00",
       "dataDate": null,
       "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
       "kind": "rendered-html",
-      "path": "evidence/business-2382.html.gz",
-      "sha256": "900ecf805795e5583e8e97d98b3fffdd118bbfa75406d40f45eab62c638a0ef0",
-      "archiveSha256": "b685f93239072d6047f843902931ab2cf6eed38d06836144a69112d885143a77",
-      "bytes": 19350,
-      "captureSha256": "4c825e2049cae27c49b00c5365cb17dd92687864b657bbc0278b30e1973a08b7",
-      "captureNote": "公司官網產品／服務內容；HTML為Moli序列化DOM，非HTTP傳輸bytes"
+      "path": "evidence/business-1301.html.gz",
+      "sha256": "f03d371b6b37618ccd29e2f672b299f4b6274aa3bc19951c7d8315f97db8bb20",
+      "archiveSha256": "e09ef9b4c3af5870960c9bb9ba4912aa46542be78bb7ed15178f836268311952",
+      "bytes": 12174,
+      "captureSha256": "1410546e074f50dd415dffd74d5e333d11d5fce5be4481c973f966a5c4eb8763",
+      "captureNote": "公司自行申報主要經營業務，非交易所分類"
     },
     {
-      "id": "business-3380",
+      "id": "business-1303",
       "role": "business",
       "companyCodes": [
-        "3380"
+        "1303"
       ],
-      "url": "https://www.alphanetworks.com/product_detail/64c705bfbd03ea7a",
-      "finalUrl": "https://www.alphanetworks.com/product_detail/64c705bfbd03ea7a",
+      "url": "https://www.npc.com.tw/j2npc/zhtw/prodcate/Plastic%20Products",
+      "finalUrl": "https://www.npc.com.tw/j2npc/zhtw/prodcate/Plastic%20Products",
       "httpStatus": 200,
-      "fetchedAtUtc": "2026-11-16T22:10:25.725938+00:00",
+      "fetchedAtUtc": "2026-11-16T22:35:36.244194+00:00",
       "dataDate": null,
       "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
       "kind": "rendered-html",
-      "path": "evidence/business-3380.html.gz",
-      "sha256": "69b4cf02b8430a49e80cbd8a4a7f7a91373836f292821f481792cb393dd78eed",
-      "archiveSha256": "8b66d7edbe06612640227559a9bb3895edb541afd75e908d8eeb09f545574727",
-      "bytes": 50161,
-      "captureSha256": "1a3096a5c5fa97e8ebbf85a52ed79e5eef9fc2930362bb9879cc7686337629c3",
-      "captureNote": "公司官網產品／服務內容；HTML為Moli序列化DOM，非HTTP傳輸bytes"
-    },
-    {
-      "id": "business-3017",
-      "role": "business",
-      "companyCodes": [
-        "3017"
-      ],
-      "url": "https://www.avc.co/en-us/About-AVC/CompanyProfile",
-      "finalUrl": "https://www.avc.co/en-us/About-AVC/CompanyProfile",
-      "httpStatus": 200,
-      "fetchedAtUtc": "2026-11-16T22:10:26.234791+00:00",
-      "dataDate": null,
-      "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
-      "kind": "rendered-html",
-      "path": "evidence/business-3017.html.gz",
-      "sha256": "7c09f6140a8c142e00c505fe9ab23772a976d96d0a270d2e37a875bc5583539e",
-      "archiveSha256": "ddf2514a4bcc1dff78a3b4d41c701ab618b171bafa9bd8ba8e5c26fc76a00d22",
-      "bytes": 51298,
-      "captureSha256": "6a8ff9c1c044f73199913883b4f4c7d350f2c3ea98773f9919af7b4f2ff431b1",
-      "captureNote": "公司官網產品／服務內容；HTML為Moli序列化DOM，非HTTP傳輸bytes"
-    },
-    {
-      "id": "business-3324",
-      "role": "business",
-      "companyCodes": [
-        "3324"
-      ],
-      "url": "https://www.auras.com.tw/CmsApi/api/ProductCategory/getProductCategoryAsync?IsFront=true&IsPage=false&CurrentPage=1&PageSize=100&IsDesc=true",
-      "finalUrl": "https://www.auras.com.tw/CmsApi/api/ProductCategory/getProductCategoryAsync?IsFront=true&IsPage=false&CurrentPage=1&PageSize=100&IsDesc=true",
-      "httpStatus": 200,
-      "fetchedAtUtc": "2026-11-16T22:35:29.522008+00:00",
-      "dataDate": null,
-      "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
-      "kind": "rendered-html",
-      "path": "evidence/business-3324.html.gz",
-      "sha256": "59e093ecbe5ce5f53e0dc168b7dfe8934680302d67a7efe80943239112c1711f",
-      "archiveSha256": "e5abc3cf0314a1f366131956d933171e5f3290e9d4699fc5a73b0c115e41a900",
-      "bytes": 117242,
-      "captureSha256": "a01301775463b0cdc7166b14e555487d7c7d61f8d836ab88239ba5d650a11d96",
-      "captureNote": "公司官網產品／服務內容；HTML為Moli序列化DOM，非HTTP傳輸bytes"
-    },
-    {
-      "id": "business-2344",
-      "role": "business",
-      "companyCodes": [
-        "2344"
-      ],
-      "url": "https://www.winbond.com/hq/product/code-storage-flash-memory/serial-nor-flash/",
-      "finalUrl": "https://www.winbond.com/hq/product/code-storage-flash/qspi-nor/?__locale=en",
-      "httpStatus": 200,
-      "fetchedAtUtc": "2026-11-16T22:10:27.984721+00:00",
-      "dataDate": null,
-      "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
-      "kind": "rendered-html",
-      "path": "evidence/business-2344.html.gz",
-      "sha256": "2abe5f1b6adcb141ce6ca84478936c19f8a45c543bdf9bbdb602d93f0f885c73",
-      "archiveSha256": "ba12290f24ca7c587fa7351e689baa4669a96bb41c0cd6508ebd825c9c911185",
-      "bytes": 104101,
-      "captureSha256": "a886e92be7f5ff77f6ce31278b6f0cbb051e4ef8be9753c6fd6e6f624a286417",
-      "captureNote": "公司官網產品／服務內容；HTML為Moli序列化DOM，非HTTP傳輸bytes"
-    },
-    {
-      "id": "business-2337",
-      "role": "business",
-      "companyCodes": [
-        "2337"
-      ],
-      "url": "https://www.macronix.com/en-us/about/Pages/company-overview.aspx",
-      "finalUrl": "https://www.macronix.com/en-us/about/Pages/company-overview.aspx",
-      "httpStatus": 200,
-      "fetchedAtUtc": "2026-11-16T22:10:32.118137+00:00",
-      "dataDate": null,
-      "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
-      "kind": "rendered-html",
-      "path": "evidence/business-2337.html.gz",
-      "sha256": "2dd29fde9086468889f4a90784a9d654a2e6e3c073d661d3ccc534ef86cf41bd",
-      "archiveSha256": "f0f3c502d0bcd77a9c17f24c7395136ddf7f93ef38c837c13d1af58a8c85f375",
-      "bytes": 155894,
-      "captureSha256": "8cd1093d97ccb931f09c9e3f33fb52ac06911912e82449668d79597222d0136e",
-      "captureNote": "公司官網產品／服務內容；HTML為Moli序列化DOM，非HTTP傳輸bytes"
-    },
-    {
-      "id": "business-6213",
-      "role": "business",
-      "companyCodes": [
-        "6213"
-      ],
-      "url": "https://www.iteqcorp.com",
-      "finalUrl": "https://www.iteqcorp.com/",
-      "httpStatus": 200,
-      "fetchedAtUtc": "2026-11-16T21:54:51.139347+00:00",
-      "dataDate": null,
-      "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
-      "kind": "rendered-html",
-      "path": "evidence/business-6213.html.gz",
-      "sha256": "c5dcfeac7700e991f59247f67bc9f3b5c055d04e03188f04c832539321bc4434",
-      "archiveSha256": "a7d0a4d5f42166ace6506f2e35fd4561576c3637e6b71b24df5243048252565d",
-      "bytes": 198428,
-      "captureSha256": "8c1a4167e59da292f076a253a94cd80514ffcf2873b963ee213c3c044b2bd208",
-      "captureNote": "公司官網產品／服務內容；HTML為Moli序列化DOM，非HTTP傳輸bytes"
-    },
-    {
-      "id": "business-2383",
-      "role": "business",
-      "companyCodes": [
-        "2383"
-      ],
-      "url": "https://www.emctw.com",
-      "finalUrl": "https://www.emctw.com/en-global",
-      "httpStatus": 200,
-      "fetchedAtUtc": "2026-11-16T21:54:54.522846+00:00",
-      "dataDate": null,
-      "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
-      "kind": "rendered-html",
-      "path": "evidence/business-2383.html.gz",
-      "sha256": "d1fe677d0b141fe4c06c12c6d9490f2cee9226309163a746536bde106687c637",
-      "archiveSha256": "c0091e2a478a26f105fcf090aa739cd7cc00e737b69d58657f64a8116a4c1f0b",
-      "bytes": 120286,
-      "captureSha256": "592eff05e98b84a440785ae5238e2e626f8820c55112a66d6a2ca363da8462f0",
-      "captureNote": "公司官網產品／服務內容；HTML為Moli序列化DOM，非HTTP傳輸bytes"
-    },
-    {
-      "id": "business-6442",
-      "role": "business",
-      "companyCodes": [
-        "6442"
-      ],
-      "url": "https://www.ezconn.com",
-      "finalUrl": "https://www.ezconn.com/en",
-      "httpStatus": 200,
-      "fetchedAtUtc": "2026-11-16T21:54:56.660588+00:00",
-      "dataDate": null,
-      "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
-      "kind": "rendered-html",
-      "path": "evidence/business-6442.html.gz",
-      "sha256": "3a4cfbd49de0c5bc963174096c56dd7fd73f1cc8f8963e0c29a5e46bb83b6147",
-      "archiveSha256": "57ca5acc41a36cf651c21d6356f434fc0de9402681caa6f82e9a8edf07b0a946",
-      "bytes": 111313,
-      "captureSha256": "fba5d6b802e7ce997f351540b9c87a684456defc49ff3801e25143e44b6a6724",
-      "captureNote": "公司官網產品／服務內容；HTML為Moli序列化DOM，非HTTP傳輸bytes"
-    },
-    {
-      "id": "business-3363",
-      "role": "business",
-      "companyCodes": [
-        "3363"
-      ],
-      "url": "https://www.foci.com.tw/en-gb/product-category/2",
-      "finalUrl": "https://www.foci.com.tw/en-gb/product-category/2",
-      "httpStatus": 200,
-      "fetchedAtUtc": "2026-11-16T22:10:36.234610+00:00",
-      "dataDate": null,
-      "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
-      "kind": "rendered-html",
-      "path": "evidence/business-3363.html.gz",
-      "sha256": "60c4769b37436f50ee6a1eb2a99a542250439c2984ad6df7bc740530206dda99",
-      "archiveSha256": "220475267742de1e6d0ee89bf1cb972af3c7ae976e43273f16338d8d2e10e307",
-      "bytes": 47616,
-      "captureSha256": "426f8a4a8e0dc598047e22847ea1a05c540b4cf12efb957c77bb71f0c40deb06",
-      "captureNote": "公司官網產品／服務內容；HTML為Moli序列化DOM，非HTTP傳輸bytes"
-    },
-    {
-      "id": "business-3661",
-      "role": "business",
-      "companyCodes": [
-        "3661"
-      ],
-      "url": "https://www.alchip.com/tw/About_Alchip/company",
-      "finalUrl": "https://www.alchip.com/tw/About_Alchip/company",
-      "httpStatus": 200,
-      "fetchedAtUtc": "2026-11-16T22:54:49.440927+00:00",
-      "dataDate": null,
-      "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
-      "kind": "rendered-html",
-      "path": "evidence/business-3661.html.gz",
-      "sha256": "44f03daa6e4ccf5abd47242d7cbe622daf26e5ed6f1f2e5b20d623ca62642724",
-      "archiveSha256": "048d0084f2a21ddd2b2ef7ba95b64febb85719850d07a99ecd21f7ded778f9e8",
-      "bytes": 197819,
-      "captureSha256": "598c7e9d3d14add80191aef585f552f22ce13549eca0027542b50d7854adcb97",
-      "captureNote": "公司官網產品／服務內容；HTML為Moli序列化DOM，非HTTP傳輸bytes"
-    },
-    {
-      "id": "business-3443",
-      "role": "business",
-      "companyCodes": [
-        "3443"
-      ],
-      "url": "https://www.guc-asic.com/en/about/us",
-      "finalUrl": "https://www.guc-asic.com/en/about/us",
-      "httpStatus": 200,
-      "fetchedAtUtc": "2026-11-16T22:10:38.406829+00:00",
-      "dataDate": null,
-      "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
-      "kind": "rendered-html",
-      "path": "evidence/business-3443.html.gz",
-      "sha256": "0d2d31b8098beb6198077f8f77eedc56052311e4e28fd34fea4db1d66d7ab1e2",
-      "archiveSha256": "da6d7f84415ba244d6fb3c7c296a88e7cb37ee2e8678e0b56a56ccb754468547",
-      "bytes": 119944,
-      "captureSha256": "4f30fc2b46932191602534dd0e2a14514dbfbf6ca7c51c21632b4e6eb93ba5ae",
-      "captureNote": "公司官網產品／服務內容；HTML為Moli序列化DOM，非HTTP傳輸bytes"
-    },
-    {
-      "id": "business-6781",
-      "role": "business",
-      "companyCodes": [
-        "6781"
-      ],
-      "url": "https://www.advancedenergysolution.com.tw/article.php?lang=en&tb=2",
-      "finalUrl": "https://www.advancedenergysolution.com.tw/article.php?lang=en&tb=2",
-      "httpStatus": 200,
-      "fetchedAtUtc": "2026-11-16T22:10:39.151912+00:00",
-      "dataDate": null,
-      "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
-      "kind": "rendered-html",
-      "path": "evidence/business-6781.html.gz",
-      "sha256": "9e0705227151c90a367196133c7c405f27c2384352255b4923c6ed691ebf295a",
-      "archiveSha256": "d766068dc8646bc285e192161d701adbbb27bb6d36e764d858ff3c6b589a2a3e",
-      "bytes": 2167334,
-      "captureSha256": "424ff39887ab91c24989279935db7c81928a5db0afd7f2d0a9ff4c989fa3f913",
-      "captureNote": "公司官網產品／服務內容；HTML為Moli序列化DOM，非HTTP傳輸bytes"
-    },
-    {
-      "id": "business-6121",
-      "role": "business",
-      "companyCodes": [
-        "6121"
-      ],
-      "url": "https://www.simplo.com.tw/article_d.php?lang=tw&tb=2&id=696",
-      "finalUrl": "https://www.simplo.com.tw/article_d.php?lang=tw&tb=2&id=696",
-      "httpStatus": 200,
-      "fetchedAtUtc": "2026-11-16T22:10:45.690273+00:00",
-      "dataDate": null,
-      "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
-      "kind": "rendered-html",
-      "path": "evidence/business-6121.html.gz",
-      "sha256": "f1dc427ba889732fb8d3966362f101b4010385ff4e9937ecddcd4a8cc7401753",
-      "archiveSha256": "17b9b0107b00decd0c9f41cd15ea8a7847ebb51e3216ab37ced42a4df97243f3",
-      "bytes": 90863,
-      "captureSha256": "a8bf7a993a981a5cc76ec9d3ae89625051b67c5b00984c209a5cae620b8b7ace",
-      "captureNote": "公司官網產品／服務內容；HTML為Moli序列化DOM，非HTTP傳輸bytes"
-    },
-    {
-      "id": "business-1560",
-      "role": "business",
-      "companyCodes": [
-        "1560"
-      ],
-      "url": "https://www.kinik.com.tw/zh-tw/Products/ReclaimedWafer.html",
-      "finalUrl": "https://www.kinik.com.tw/zh-tw/Products/ReclaimedWafer.html",
-      "httpStatus": 200,
-      "fetchedAtUtc": "2026-11-16T22:35:31.184934+00:00",
-      "dataDate": null,
-      "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
-      "kind": "rendered-html",
-      "path": "evidence/business-1560.html.gz",
-      "sha256": "ca8d98f7944f4053dc75305c6297629b7bd838432e25b9e320b0826629be825d",
-      "archiveSha256": "aa453ec68eee9e542936d8906efedbec05610b0de8deddc0ca29bd6bdc91326a",
-      "bytes": 7828,
-      "captureSha256": "3944163e125d7040c74dcade8df374d88a3dfc414d6f1fc8751c4fc38291e40e",
-      "captureNote": "公司官網產品／服務內容；HTML為Moli序列化DOM，非HTTP傳輸bytes"
-    },
-    {
-      "id": "business-8028",
-      "role": "business",
-      "companyCodes": [
-        "8028"
-      ],
-      "url": "https://www.psi.com.tw",
-      "finalUrl": "https://www.psi.com.tw/",
-      "httpStatus": 200,
-      "fetchedAtUtc": "2026-11-16T21:55:20.407493+00:00",
-      "dataDate": null,
-      "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
-      "kind": "rendered-html",
-      "path": "evidence/business-8028.html.gz",
-      "sha256": "648286031782c9b990fac7a4c60896c230fa180ebdf33dbb87f8f611babe0b59",
-      "archiveSha256": "7ee4ca2567e95d892560297dea6b10b99a6cdc860934297ca696f82cf8c672ee",
-      "bytes": 17322,
-      "captureSha256": "3ea163f3e7bd7d15a0b968d08b4ca78f41d94ec3327497d38ebf0396bd0055b4",
-      "captureNote": "公司官網產品／服務內容；HTML為Moli序列化DOM，非HTTP傳輸bytes"
-    },
-    {
-      "id": "business-2330",
-      "role": "business",
-      "companyCodes": [
-        "2330"
-      ],
-      "url": "https://3dfabric.tsmc.com/english/dedicatedFoundry/technology/3DFabric.htm",
-      "finalUrl": "https://3dfabric.tsmc.com/english/dedicatedFoundry/technology/3DFabric.htm",
-      "httpStatus": 200,
-      "fetchedAtUtc": "2026-11-16T22:10:51.801183+00:00",
-      "dataDate": null,
-      "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
-      "kind": "rendered-html",
-      "path": "evidence/business-2330.html.gz",
-      "sha256": "259c4455bd5aaac2bac18a8987e7d61bc50383fa34d2028c99528c9222469c55",
-      "archiveSha256": "38b38cad1a50f0af2f7eae6824b0934aff32190ad09d2b2e39dc502757a008d6",
-      "bytes": 62818,
-      "captureSha256": "005470066096271d8c61ece9504731954836148655b52365b895cb32b3be42eb",
-      "captureNote": "公司官網產品／服務內容；HTML為Moli序列化DOM，非HTTP傳輸bytes"
-    },
-    {
-      "id": "business-3711",
-      "role": "business",
-      "companyCodes": [
-        "3711"
-      ],
-      "url": "https://ase.aseglobal.com/vipack/",
-      "finalUrl": "https://ase.aseglobal.com/vipack/",
-      "httpStatus": 200,
-      "fetchedAtUtc": "2026-11-16T22:35:39.400020+00:00",
-      "dataDate": null,
-      "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
-      "kind": "rendered-html",
-      "path": "evidence/business-3711.html.gz",
-      "sha256": "5729b670b6456532b5964f51b1a49b7dec179dcc9a69d0b183c2d16aef5d8022",
-      "archiveSha256": "08ce023aa6f94513b2820518c9f3fb72eaf13a855cc9ee822bca5793f6de8d73",
-      "bytes": 162761,
-      "captureSha256": "dcbfc96abadcddc6499aee15e45ea5e7d4184f79cb8320991ee683b9e8d1c5d7",
-      "captureNote": "公司官網產品／服務內容；HTML為Moli序列化DOM，非HTTP傳輸bytes"
-    },
-    {
-      "id": "business-8046",
-      "role": "business",
-      "companyCodes": [
-        "8046"
-      ],
-      "url": "https://www.nanyapcb.com.tw/nypcb/chinese/Technology/ABFSRoadmap",
-      "finalUrl": "https://www.nanyapcb.com.tw/nypcb/chinese/Technology/ABFSRoadmap",
-      "httpStatus": 200,
-      "fetchedAtUtc": "2026-11-16T22:35:38.655379+00:00",
-      "dataDate": null,
-      "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
-      "kind": "rendered-html",
-      "path": "evidence/business-8046.html.gz",
-      "sha256": "cd6b2f4428ca339621d4c1122538dd48afa2894e4363a8bcfc50af67fe9b3e7d",
-      "archiveSha256": "a73e2244e39d3e318ced32c9c5ac7f62a92eca03d8a512d4a9e982bf9aff03b7",
-      "bytes": 10265,
-      "captureSha256": "338e279952737937d11df096e908e1fe87917c3ecdbe133c04dcae236126523a",
-      "captureNote": "公司官網產品／服務內容；HTML為Moli序列化DOM，非HTTP傳輸bytes"
-    },
-    {
-      "id": "business-1519",
-      "role": "business",
-      "companyCodes": [
-        "1519"
-      ],
-      "url": "https://www.fortune.com.tw/tw/product_list.aspx?Type=1",
-      "finalUrl": "https://www.fortune.com.tw/tw/product_list.aspx?Type=1",
-      "httpStatus": 200,
-      "fetchedAtUtc": "2026-11-16T22:35:32.913141+00:00",
-      "dataDate": null,
-      "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
-      "kind": "rendered-html",
-      "path": "evidence/business-1519.html.gz",
-      "sha256": "252133251ad76872a72cfef968eeaa514de9afadd5484dd0fe04a7aaac5d23cb",
-      "archiveSha256": "1631a1406730b3b06b19598c4619a9eec992f2d1198fd856633150e1850cfda6",
-      "bytes": 108145,
-      "captureSha256": "dabac1f4c5e1cc1161c8c0814d6b82de8f7e36af8737bf1eea73701e639f687e",
+      "path": "evidence/business-1303.html.gz",
+      "sha256": "40e8d42fc806674e02ad8bb5d403ece046b141b73aeb7004d219259af48a56e5",
+      "archiveSha256": "79c827eab3c82f11406dc9cca7e31eb0f69bfe68b75ac409426a8cc2ab417355",
+      "bytes": 79134,
+      "captureSha256": "fb9f310239275e0b6a09c9ace94f0abb8b2c91cac27334af9a7fd9b86f1101eb",
       "captureNote": "公司官網產品／服務內容；HTML為Moli序列化DOM，非HTTP傳輸bytes"
     },
     {
@@ -422,43 +62,63 @@
       "captureNote": "公司官網產品／服務內容；HTML為Moli序列化DOM，非HTTP傳輸bytes"
     },
     {
-      "id": "business-2404",
+      "id": "business-1519",
       "role": "business",
       "companyCodes": [
-        "2404"
+        "1519"
       ],
-      "url": "https://www.uisco.com.tw/aboutus.html",
-      "finalUrl": "https://www.uisco.com.tw/aboutus.html",
+      "url": "https://www.fortune.com.tw/tw/product_list.aspx?Type=1",
+      "finalUrl": "https://www.fortune.com.tw/tw/product_list.aspx?Type=1",
       "httpStatus": 200,
-      "fetchedAtUtc": "2026-11-16T22:10:57.296711+00:00",
+      "fetchedAtUtc": "2026-11-16T22:35:32.913141+00:00",
       "dataDate": null,
       "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
       "kind": "rendered-html",
-      "path": "evidence/business-2404.html.gz",
-      "sha256": "3fda3494aeda46cad10082825e8ccd0e2a8bc4dffc054d61c567a1fef856b551",
-      "archiveSha256": "3df7a42fe7b08e4746bcb9e452c589fbb7952ae256ab2f4b734308e6d37027c1",
-      "bytes": 6815,
-      "captureSha256": "d14851f4c59d4f55de731e459bdf27cdb836d0a8ba50931abe7c406151589619",
+      "path": "evidence/business-1519.html.gz",
+      "sha256": "252133251ad76872a72cfef968eeaa514de9afadd5484dd0fe04a7aaac5d23cb",
+      "archiveSha256": "1631a1406730b3b06b19598c4619a9eec992f2d1198fd856633150e1850cfda6",
+      "bytes": 108145,
+      "captureSha256": "dabac1f4c5e1cc1161c8c0814d6b82de8f7e36af8737bf1eea73701e639f687e",
       "captureNote": "公司官網產品／服務內容；HTML為Moli序列化DOM，非HTTP傳輸bytes"
     },
     {
-      "id": "business-6196",
+      "id": "business-1560",
       "role": "business",
       "companyCodes": [
-        "6196"
+        "1560"
       ],
-      "url": "https://www.micb2b.com",
-      "finalUrl": "https://www.micb2b.com/",
+      "url": "https://www.kinik.com.tw/zh-tw/Products/ReclaimedWafer.html",
+      "finalUrl": "https://www.kinik.com.tw/zh-tw/Products/ReclaimedWafer.html",
       "httpStatus": 200,
-      "fetchedAtUtc": "2026-11-16T21:55:34.304700+00:00",
+      "fetchedAtUtc": "2026-11-16T22:35:31.184934+00:00",
       "dataDate": null,
       "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
       "kind": "rendered-html",
-      "path": "evidence/business-6196.html.gz",
-      "sha256": "2faf3c6b76960775fe1cb51f990d0dde9bb67accf5645645b4785ffa02657e68",
-      "archiveSha256": "48807b725c84fb83c3ddfacd8baad028e1491f2b206585569e6e382afb80d46b",
-      "bytes": 115370,
-      "captureSha256": "27acee61cbfa5b93cdcfb2b71f3d60d0cd4f8a21ecda672fcc70a9667acd2461",
+      "path": "evidence/business-1560.html.gz",
+      "sha256": "ca8d98f7944f4053dc75305c6297629b7bd838432e25b9e320b0826629be825d",
+      "archiveSha256": "aa453ec68eee9e542936d8906efedbec05610b0de8deddc0ca29bd6bdc91326a",
+      "bytes": 7828,
+      "captureSha256": "3944163e125d7040c74dcade8df374d88a3dfc414d6f1fc8751c4fc38291e40e",
+      "captureNote": "公司官網產品／服務內容；HTML為Moli序列化DOM，非HTTP傳輸bytes"
+    },
+    {
+      "id": "business-1565",
+      "role": "business",
+      "companyCodes": [
+        "1565"
+      ],
+      "url": "https://www.stshine.com.tw/",
+      "finalUrl": "https://www.stshine.com.tw/",
+      "httpStatus": 200,
+      "fetchedAtUtc": "2026-11-16T21:56:11.562487+00:00",
+      "dataDate": null,
+      "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
+      "kind": "rendered-html",
+      "path": "evidence/business-1565.html.gz",
+      "sha256": "25f59d36a4e2ecd911abfa0aa3e77ca91fd98fbff9ed0f24686357272d96ffb1",
+      "archiveSha256": "537d36ac599c6a633974b33be994aa301d99d0be65718d1a7b3361262a0ee75b",
+      "bytes": 112795,
+      "captureSha256": "a8f28e9950b7416f74a84eab271c6f5f67bd824656f471ebd0931b5c604bda09",
       "captureNote": "公司官網產品／服務內容；HTML為Moli序列化DOM，非HTTP傳輸bytes"
     },
     {
@@ -482,6 +142,176 @@
       "captureNote": "公司自行申報主要經營業務，非交易所分類"
     },
     {
+      "id": "business-2330",
+      "role": "business",
+      "companyCodes": [
+        "2330"
+      ],
+      "url": "https://3dfabric.tsmc.com/english/dedicatedFoundry/technology/3DFabric.htm",
+      "finalUrl": "https://3dfabric.tsmc.com/english/dedicatedFoundry/technology/3DFabric.htm",
+      "httpStatus": 200,
+      "fetchedAtUtc": "2026-11-16T22:10:51.801183+00:00",
+      "dataDate": null,
+      "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
+      "kind": "rendered-html",
+      "path": "evidence/business-2330.html.gz",
+      "sha256": "259c4455bd5aaac2bac18a8987e7d61bc50383fa34d2028c99528c9222469c55",
+      "archiveSha256": "38b38cad1a50f0af2f7eae6824b0934aff32190ad09d2b2e39dc502757a008d6",
+      "bytes": 62818,
+      "captureSha256": "005470066096271d8c61ece9504731954836148655b52365b895cb32b3be42eb",
+      "captureNote": "公司官網產品／服務內容；HTML為Moli序列化DOM，非HTTP傳輸bytes"
+    },
+    {
+      "id": "business-2337",
+      "role": "business",
+      "companyCodes": [
+        "2337"
+      ],
+      "url": "https://www.macronix.com/en-us/about/Pages/company-overview.aspx",
+      "finalUrl": "https://www.macronix.com/en-us/about/Pages/company-overview.aspx",
+      "httpStatus": 200,
+      "fetchedAtUtc": "2026-11-16T22:10:32.118137+00:00",
+      "dataDate": null,
+      "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
+      "kind": "rendered-html",
+      "path": "evidence/business-2337.html.gz",
+      "sha256": "2dd29fde9086468889f4a90784a9d654a2e6e3c073d661d3ccc534ef86cf41bd",
+      "archiveSha256": "f0f3c502d0bcd77a9c17f24c7395136ddf7f93ef38c837c13d1af58a8c85f375",
+      "bytes": 155894,
+      "captureSha256": "8cd1093d97ccb931f09c9e3f33fb52ac06911912e82449668d79597222d0136e",
+      "captureNote": "公司官網產品／服務內容；HTML為Moli序列化DOM，非HTTP傳輸bytes"
+    },
+    {
+      "id": "business-2344",
+      "role": "business",
+      "companyCodes": [
+        "2344"
+      ],
+      "url": "https://www.winbond.com/hq/product/code-storage-flash-memory/serial-nor-flash/",
+      "finalUrl": "https://www.winbond.com/hq/product/code-storage-flash/qspi-nor/?__locale=en",
+      "httpStatus": 200,
+      "fetchedAtUtc": "2026-11-16T22:10:27.984721+00:00",
+      "dataDate": null,
+      "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
+      "kind": "rendered-html",
+      "path": "evidence/business-2344.html.gz",
+      "sha256": "2abe5f1b6adcb141ce6ca84478936c19f8a45c543bdf9bbdb602d93f0f885c73",
+      "archiveSha256": "ba12290f24ca7c587fa7351e689baa4669a96bb41c0cd6508ebd825c9c911185",
+      "bytes": 104101,
+      "captureSha256": "a886e92be7f5ff77f6ce31278b6f0cbb051e4ef8be9753c6fd6e6f624a286417",
+      "captureNote": "公司官網產品／服務內容；HTML為Moli序列化DOM，非HTTP傳輸bytes"
+    },
+    {
+      "id": "business-2345",
+      "role": "business",
+      "companyCodes": [
+        "2345"
+      ],
+      "url": "https://doc.twse.com.tw/server-java/t57sb01?step=9&kind=F&co_id=2345&filename=2024_2345_20250612F04.pdf",
+      "finalUrl": "https://doc.twse.com.tw/pdf/2024_2345_20250612F04_20261117_070827.pdf",
+      "httpStatus": 200,
+      "fetchedAtUtc": "2026-11-16T23:08Z",
+      "fetchTimePrecision": "minute",
+      "dataDate": "2024",
+      "dataDateNote": "年報／公司業務報告的資料年度；不是本次抓取日",
+      "kind": "pdf",
+      "path": "evidence/business-2345.pdf.gz",
+      "sha256": "a314ffb6066124ff7ad30cae20b2cff0b340a9604a8b023415322d8911fb92c7",
+      "archiveSha256": "01d7cec821cb85d1f2a4ed844f0a20c6654c6c592f75c840d66ddef1c247d464",
+      "bytes": 2995983,
+      "captureSha256": "a314ffb6066124ff7ad30cae20b2cff0b340a9604a8b023415322d8911fb92c7",
+      "captureNote": "原始PDF；Assistant收據為分鐘精度，未推填實際秒數",
+      "textExtraction": {
+        "sourceSha256": "a314ffb6066124ff7ad30cae20b2cff0b340a9604a8b023415322d8911fb92c7",
+        "path": "evidence/business-2345-text.txt.gz",
+        "sha256": "29974ef9cb2bf897c500fc657e3116cf46c36b5712867f1c842e62e6cb9196c3",
+        "archiveSha256": "b41742c3756e312f2f7d990e57a9eea9a1fc183f1b3cafe461368eb5720b8180",
+        "bytes": 343261,
+        "parser": "pypdf 7.1.0; cryptography 41.0.7; ARC4 import-path alias for moved namespace only, no algorithm/password changes",
+        "parserWheelSha256": "47cca6b24bdcf4c4d65b5f7b8b972535c61710a061261e737688777cfd9a7bfb"
+      }
+    },
+    {
+      "id": "business-2382",
+      "role": "business",
+      "companyCodes": [
+        "2382"
+      ],
+      "url": "https://www.quantatw.com/Quanta/chinese/product/qci_es.aspx",
+      "finalUrl": "https://www.quantatw.com/Quanta/chinese/product/qci_es.aspx",
+      "httpStatus": 200,
+      "fetchedAtUtc": "2026-11-16T22:10:25.406854+00:00",
+      "dataDate": null,
+      "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
+      "kind": "rendered-html",
+      "path": "evidence/business-2382.html.gz",
+      "sha256": "900ecf805795e5583e8e97d98b3fffdd118bbfa75406d40f45eab62c638a0ef0",
+      "archiveSha256": "b685f93239072d6047f843902931ab2cf6eed38d06836144a69112d885143a77",
+      "bytes": 19350,
+      "captureSha256": "4c825e2049cae27c49b00c5365cb17dd92687864b657bbc0278b30e1973a08b7",
+      "captureNote": "公司官網產品／服務內容；HTML為Moli序列化DOM，非HTTP傳輸bytes"
+    },
+    {
+      "id": "business-2383",
+      "role": "business",
+      "companyCodes": [
+        "2383"
+      ],
+      "url": "https://www.emctw.com",
+      "finalUrl": "https://www.emctw.com/en-global",
+      "httpStatus": 200,
+      "fetchedAtUtc": "2026-11-16T21:54:54.522846+00:00",
+      "dataDate": null,
+      "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
+      "kind": "rendered-html",
+      "path": "evidence/business-2383.html.gz",
+      "sha256": "d1fe677d0b141fe4c06c12c6d9490f2cee9226309163a746536bde106687c637",
+      "archiveSha256": "c0091e2a478a26f105fcf090aa739cd7cc00e737b69d58657f64a8116a4c1f0b",
+      "bytes": 120286,
+      "captureSha256": "592eff05e98b84a440785ae5238e2e626f8820c55112a66d6a2ca363da8462f0",
+      "captureNote": "公司官網產品／服務內容；HTML為Moli序列化DOM，非HTTP傳輸bytes"
+    },
+    {
+      "id": "business-2404",
+      "role": "business",
+      "companyCodes": [
+        "2404"
+      ],
+      "url": "https://www.uisco.com.tw/aboutus.html",
+      "finalUrl": "https://www.uisco.com.tw/aboutus.html",
+      "httpStatus": 200,
+      "fetchedAtUtc": "2026-11-16T22:10:57.296711+00:00",
+      "dataDate": null,
+      "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
+      "kind": "rendered-html",
+      "path": "evidence/business-2404.html.gz",
+      "sha256": "3fda3494aeda46cad10082825e8ccd0e2a8bc4dffc054d61c567a1fef856b551",
+      "archiveSha256": "3df7a42fe7b08e4746bcb9e452c589fbb7952ae256ab2f4b734308e6d37027c1",
+      "bytes": 6815,
+      "captureSha256": "d14851f4c59d4f55de731e459bdf27cdb836d0a8ba50931abe7c406151589619",
+      "captureNote": "公司官網產品／服務內容；HTML為Moli序列化DOM，非HTTP傳輸bytes"
+    },
+    {
+      "id": "business-2453",
+      "role": "business",
+      "companyCodes": [
+        "2453"
+      ],
+      "url": "https://www.syscom.com.tw/SYS_Intro.aspx",
+      "finalUrl": "https://www.syscom.com.tw/SYS_Intro.aspx",
+      "httpStatus": 200,
+      "fetchedAtUtc": "2026-11-16T22:11:01.823057+00:00",
+      "dataDate": null,
+      "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
+      "kind": "rendered-html",
+      "path": "evidence/business-2453.html.gz",
+      "sha256": "4aef48562536483503aad270bae9241533ce029758c3347c9903940b8a5eaaf4",
+      "archiveSha256": "e434ebff176597306a6118ef7c116e804aeff3a7da9d09f3bbbd0d1551997d94",
+      "bytes": 18632,
+      "captureSha256": "2036c7f5100a859dc72c734ae191e243f059c444cf056b612e8a4c67639785db",
+      "captureNote": "公司官網產品／服務內容；HTML為Moli序列化DOM，非HTTP傳輸bytes"
+    },
+    {
       "id": "business-2492",
       "role": "business",
       "companyCodes": [
@@ -499,6 +329,396 @@
       "archiveSha256": "e82b811758f3c661cf9f8ab2c43f8e1b96c84461c529e4efa22f70614875318d",
       "bytes": 894126,
       "captureSha256": "f3b01150b57af27181641653068b05e9bcd5948aa974896320f93ca336be68bc",
+      "captureNote": "公司官網產品／服務內容；HTML為Moli序列化DOM，非HTTP傳輸bytes"
+    },
+    {
+      "id": "business-2882",
+      "role": "business",
+      "companyCodes": [
+        "2882"
+      ],
+      "url": "https://www.cathayholdings.com/holdings/about/subsidiaries",
+      "finalUrl": "https://www.cathayholdings.com/holdings/about/subsidiaries",
+      "httpStatus": 200,
+      "fetchedAtUtc": "2026-11-16T22:11:01.547817+00:00",
+      "dataDate": null,
+      "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
+      "kind": "rendered-html",
+      "path": "evidence/business-2882.html.gz",
+      "sha256": "8ff615c7bda305e3b243cc91f40962707bd5e37fa081e8a1fac892ba7e0f985a",
+      "archiveSha256": "156177483087a61f5916a79213bcf2e94e26e6abcb90ff4360b78f0d71403303",
+      "bytes": 86665,
+      "captureSha256": "ff953fe981b24229a5603db80d7b092d7e99e548090a20cecce9393d61930cb2",
+      "captureNote": "公司官網產品／服務內容；HTML為Moli序列化DOM，非HTTP傳輸bytes"
+    },
+    {
+      "id": "business-2883",
+      "role": "business",
+      "companyCodes": [
+        "2883"
+      ],
+      "url": "https://www.kgi.com/zh-tw/about-page",
+      "finalUrl": "https://www.kgi.com/zh-tw/about-page",
+      "httpStatus": 200,
+      "fetchedAtUtc": "2026-11-16T22:10:58.588064+00:00",
+      "dataDate": null,
+      "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
+      "kind": "rendered-html",
+      "path": "evidence/business-2883.html.gz",
+      "sha256": "d83fbd9bf50a08cf1fbb69951d7ea745271fa738149dcde832831707aba2eb8b",
+      "archiveSha256": "2624fe9c70c943cb5717bd8489a8b5427426d62f566aa7894e32321eeedd813e",
+      "bytes": 164841,
+      "captureSha256": "8a99efac69aece52673ce5fe0e9965af4e763b50312f43a1d646df72a70fe396",
+      "captureNote": "公司官網產品／服務內容；HTML為Moli序列化DOM，非HTTP傳輸bytes"
+    },
+    {
+      "id": "business-3017",
+      "role": "business",
+      "companyCodes": [
+        "3017"
+      ],
+      "url": "https://www.avc.co/en-us/About-AVC/CompanyProfile",
+      "finalUrl": "https://www.avc.co/en-us/About-AVC/CompanyProfile",
+      "httpStatus": 200,
+      "fetchedAtUtc": "2026-11-16T22:10:26.234791+00:00",
+      "dataDate": null,
+      "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
+      "kind": "rendered-html",
+      "path": "evidence/business-3017.html.gz",
+      "sha256": "7c09f6140a8c142e00c505fe9ab23772a976d96d0a270d2e37a875bc5583539e",
+      "archiveSha256": "ddf2514a4bcc1dff78a3b4d41c701ab618b171bafa9bd8ba8e5c26fc76a00d22",
+      "bytes": 51298,
+      "captureSha256": "6a8ff9c1c044f73199913883b4f4c7d350f2c3ea98773f9919af7b4f2ff431b1",
+      "captureNote": "公司官網產品／服務內容；HTML為Moli序列化DOM，非HTTP傳輸bytes"
+    },
+    {
+      "id": "business-3029",
+      "role": "business",
+      "companyCodes": [
+        "3029"
+      ],
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st03?encodeURIComponent=1&step=1&firstin=1&off=1&co_id=3029&TYPEK=all",
+      "finalUrl": "https://mopsov.twse.com.tw/mops/web/ajax_t05st03?encodeURIComponent=1&step=1&firstin=1&off=1&co_id=3029&TYPEK=all",
+      "httpStatus": 200,
+      "fetchedAtUtc": "2026-11-16T22:35:52.628627+00:00",
+      "dataDate": null,
+      "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
+      "kind": "rendered-html",
+      "path": "evidence/business-3029.html.gz",
+      "sha256": "ff27f5399e02995d61d183165eb08fed88d48083075fef08f22bf833332d20cb",
+      "archiveSha256": "c224284b7a584da6f403213a8d42a1eb7a91b976a45ffab58747181472ba7e2e",
+      "bytes": 12122,
+      "captureSha256": "4ab2642e73cb8b86bf25e37a1616b6eea11b954945abed8ab558e016ef4c3b48",
+      "captureNote": "公司自行申報主要經營業務，非交易所分類"
+    },
+    {
+      "id": "business-3037",
+      "role": "business",
+      "companyCodes": [
+        "3037"
+      ],
+      "url": "https://mopsov.twse.com.tw/nas/STR/303720260729M001.pdf",
+      "finalUrl": "https://mopsov.twse.com.tw/nas/STR/303720260729M001.pdf",
+      "httpStatus": 200,
+      "fetchedAtUtc": "2026-11-16T22:54:58.895623+00:00",
+      "fetchTimePrecision": "second",
+      "dataDate": "2026Q2",
+      "dataDateNote": "2026年第2季產品平台營收占比；法說日與抓取時間另列",
+      "kind": "pdf",
+      "path": "evidence/business-3037.pdf.gz",
+      "sha256": "40f687bb762d92d66a867d504f968d769d3521b533cea291f7113e5ba1ec4bc4",
+      "archiveSha256": "2bd78e1c287b6ab6397b1192c09838c93b9711114fab7b4a1d4389f1acb1a015",
+      "bytes": 473300,
+      "captureSha256": "c49c21fa017c931316669dae10bf347decb79e7ecc38f719e7dfb4c45db5c5b7",
+      "captureNote": "原始PDF；Moli下載原始body",
+      "textExtraction": {
+        "sourceSha256": "40f687bb762d92d66a867d504f968d769d3521b533cea291f7113e5ba1ec4bc4",
+        "path": "evidence/business-3037-text.txt.gz",
+        "sha256": "cc36ead91b392039c21b766b6d68a8a9cfd6849c11a454c3c794c487eb6fa085",
+        "archiveSha256": "159c6b00d5ca8da99b5eb4bec74e46fae1a320eb46565d5af452bd079eaed916",
+        "bytes": 5850,
+        "parser": "pypdf 7.1.0; cryptography 41.0.7; ARC4 import-path alias for moved namespace only, no algorithm/password changes",
+        "parserWheelSha256": "47cca6b24bdcf4c4d65b5f7b8b972535c61710a061261e737688777cfd9a7bfb"
+      }
+    },
+    {
+      "id": "business-3231",
+      "role": "business",
+      "companyCodes": [
+        "3231"
+      ],
+      "url": "https://esg.wistron.com/uploads/files/shares/Wistron%202025%20business%20report.pdf",
+      "finalUrl": "https://esg.wistron.com/uploads/files/shares/Wistron%202025%20business%20report.pdf",
+      "httpStatus": 200,
+      "fetchedAtUtc": "2026-11-16T22:35:27.659632+00:00",
+      "fetchTimePrecision": "second",
+      "dataDate": "2025",
+      "dataDateNote": "年報／公司業務報告的資料年度；不是本次抓取日",
+      "kind": "pdf",
+      "path": "evidence/business-3231.pdf.gz",
+      "sha256": "b4f6efae859e27471ebe05aaae98dfade30a1136e03953a9bd5719c7300e3e15",
+      "archiveSha256": "8e7d170db97fbabeb2fe690eeb21234afdb05c6b76af788409ade5972a51e421",
+      "bytes": 320099,
+      "captureSha256": "182863ddf49f0152235ffec5a256b20ef108cb0662ae3eabbf6cf5739b2f477f",
+      "captureNote": "原始PDF；Moli下載原始body",
+      "textExtraction": {
+        "sourceSha256": "b4f6efae859e27471ebe05aaae98dfade30a1136e03953a9bd5719c7300e3e15",
+        "path": "evidence/business-3231-text.txt.gz",
+        "sha256": "9a41f07f6e2533bfcafaa27480cc7a25a1543727b0226b7613bc15d9d16cd37a",
+        "archiveSha256": "be762af71e17523a25821cfc15af1fe4c812dd6056b138c9fa5fc59ee52f5ac6",
+        "bytes": 40972,
+        "parser": "pypdf 7.1.0; cryptography 41.0.7; ARC4 import-path alias for moved namespace only, no algorithm/password changes",
+        "parserWheelSha256": "47cca6b24bdcf4c4d65b5f7b8b972535c61710a061261e737688777cfd9a7bfb"
+      }
+    },
+    {
+      "id": "business-3324",
+      "role": "business",
+      "companyCodes": [
+        "3324"
+      ],
+      "url": "https://www.auras.com.tw/CmsApi/api/ProductCategory/getProductCategoryAsync?IsFront=true&IsPage=false&CurrentPage=1&PageSize=100&IsDesc=true",
+      "finalUrl": "https://www.auras.com.tw/CmsApi/api/ProductCategory/getProductCategoryAsync?IsFront=true&IsPage=false&CurrentPage=1&PageSize=100&IsDesc=true",
+      "httpStatus": 200,
+      "fetchedAtUtc": "2026-11-16T22:35:29.522008+00:00",
+      "dataDate": null,
+      "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
+      "kind": "rendered-html",
+      "path": "evidence/business-3324.html.gz",
+      "sha256": "59e093ecbe5ce5f53e0dc168b7dfe8934680302d67a7efe80943239112c1711f",
+      "archiveSha256": "e5abc3cf0314a1f366131956d933171e5f3290e9d4699fc5a73b0c115e41a900",
+      "bytes": 117242,
+      "captureSha256": "a01301775463b0cdc7166b14e555487d7c7d61f8d836ab88239ba5d650a11d96",
+      "captureNote": "公司官網產品／服務內容；HTML為Moli序列化DOM，非HTTP傳輸bytes"
+    },
+    {
+      "id": "business-3363",
+      "role": "business",
+      "companyCodes": [
+        "3363"
+      ],
+      "url": "https://www.foci.com.tw/en-gb/product-category/2",
+      "finalUrl": "https://www.foci.com.tw/en-gb/product-category/2",
+      "httpStatus": 200,
+      "fetchedAtUtc": "2026-11-16T22:10:36.234610+00:00",
+      "dataDate": null,
+      "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
+      "kind": "rendered-html",
+      "path": "evidence/business-3363.html.gz",
+      "sha256": "60c4769b37436f50ee6a1eb2a99a542250439c2984ad6df7bc740530206dda99",
+      "archiveSha256": "220475267742de1e6d0ee89bf1cb972af3c7ae976e43273f16338d8d2e10e307",
+      "bytes": 47616,
+      "captureSha256": "426f8a4a8e0dc598047e22847ea1a05c540b4cf12efb957c77bb71f0c40deb06",
+      "captureNote": "公司官網產品／服務內容；HTML為Moli序列化DOM，非HTTP傳輸bytes"
+    },
+    {
+      "id": "business-3380",
+      "role": "business",
+      "companyCodes": [
+        "3380"
+      ],
+      "url": "https://www.alphanetworks.com/product_detail/64c705bfbd03ea7a",
+      "finalUrl": "https://www.alphanetworks.com/product_detail/64c705bfbd03ea7a",
+      "httpStatus": 200,
+      "fetchedAtUtc": "2026-11-16T22:10:25.725938+00:00",
+      "dataDate": null,
+      "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
+      "kind": "rendered-html",
+      "path": "evidence/business-3380.html.gz",
+      "sha256": "69b4cf02b8430a49e80cbd8a4a7f7a91373836f292821f481792cb393dd78eed",
+      "archiveSha256": "8b66d7edbe06612640227559a9bb3895edb541afd75e908d8eeb09f545574727",
+      "bytes": 50161,
+      "captureSha256": "1a3096a5c5fa97e8ebbf85a52ed79e5eef9fc2930362bb9879cc7686337629c3",
+      "captureNote": "公司官網產品／服務內容；HTML為Moli序列化DOM，非HTTP傳輸bytes"
+    },
+    {
+      "id": "business-3443",
+      "role": "business",
+      "companyCodes": [
+        "3443"
+      ],
+      "url": "https://www.guc-asic.com/en/about/us",
+      "finalUrl": "https://www.guc-asic.com/en/about/us",
+      "httpStatus": 200,
+      "fetchedAtUtc": "2026-11-16T22:10:38.406829+00:00",
+      "dataDate": null,
+      "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
+      "kind": "rendered-html",
+      "path": "evidence/business-3443.html.gz",
+      "sha256": "0d2d31b8098beb6198077f8f77eedc56052311e4e28fd34fea4db1d66d7ab1e2",
+      "archiveSha256": "da6d7f84415ba244d6fb3c7c296a88e7cb37ee2e8678e0b56a56ccb754468547",
+      "bytes": 119944,
+      "captureSha256": "4f30fc2b46932191602534dd0e2a14514dbfbf6ca7c51c21632b4e6eb93ba5ae",
+      "captureNote": "公司官網產品／服務內容；HTML為Moli序列化DOM，非HTTP傳輸bytes"
+    },
+    {
+      "id": "business-3491",
+      "role": "business",
+      "companyCodes": [
+        "3491"
+      ],
+      "url": "https://www.umt-tw.com/",
+      "finalUrl": "https://www.umt-tw.com/",
+      "httpStatus": 200,
+      "fetchedAtUtc": "2026-11-16T21:56:14.723460+00:00",
+      "dataDate": null,
+      "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
+      "kind": "rendered-html",
+      "path": "evidence/business-3491.html.gz",
+      "sha256": "2f1af71864711e444e5ee27270a719793afc272343f7afc81064fc05aedf24dc",
+      "archiveSha256": "48e3028acf8d6b3ed61245f854ac27341874f2d25573c1e61488ea1bc2d0ea4a",
+      "bytes": 53314,
+      "captureSha256": "a881a12e3d54d5add9f50fb729412bb0563dd214d80c4307904f8552759cefb5",
+      "captureNote": "公司官網產品／服務內容；HTML為Moli序列化DOM，非HTTP傳輸bytes"
+    },
+    {
+      "id": "business-3661",
+      "role": "business",
+      "companyCodes": [
+        "3661"
+      ],
+      "url": "https://www.alchip.com/tw/About_Alchip/company",
+      "finalUrl": "https://www.alchip.com/tw/About_Alchip/company",
+      "httpStatus": 200,
+      "fetchedAtUtc": "2026-11-16T22:54:49.440927+00:00",
+      "dataDate": null,
+      "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
+      "kind": "rendered-html",
+      "path": "evidence/business-3661.html.gz",
+      "sha256": "44f03daa6e4ccf5abd47242d7cbe622daf26e5ed6f1f2e5b20d623ca62642724",
+      "archiveSha256": "048d0084f2a21ddd2b2ef7ba95b64febb85719850d07a99ecd21f7ded778f9e8",
+      "bytes": 197819,
+      "captureSha256": "598c7e9d3d14add80191aef585f552f22ce13549eca0027542b50d7854adcb97",
+      "captureNote": "公司官網產品／服務內容；HTML為Moli序列化DOM，非HTTP傳輸bytes"
+    },
+    {
+      "id": "business-3711",
+      "role": "business",
+      "companyCodes": [
+        "3711"
+      ],
+      "url": "https://ase.aseglobal.com/vipack/",
+      "finalUrl": "https://ase.aseglobal.com/vipack/",
+      "httpStatus": 200,
+      "fetchedAtUtc": "2026-11-16T22:35:39.400020+00:00",
+      "dataDate": null,
+      "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
+      "kind": "rendered-html",
+      "path": "evidence/business-3711.html.gz",
+      "sha256": "5729b670b6456532b5964f51b1a49b7dec179dcc9a69d0b183c2d16aef5d8022",
+      "archiveSha256": "08ce023aa6f94513b2820518c9f3fb72eaf13a855cc9ee822bca5793f6de8d73",
+      "bytes": 162761,
+      "captureSha256": "dcbfc96abadcddc6499aee15e45ea5e7d4184f79cb8320991ee683b9e8d1c5d7",
+      "captureNote": "公司官網產品／服務內容；HTML為Moli序列化DOM，非HTTP傳輸bytes"
+    },
+    {
+      "id": "business-6121",
+      "role": "business",
+      "companyCodes": [
+        "6121"
+      ],
+      "url": "https://www.simplo.com.tw/article_d.php?lang=tw&tb=2&id=696",
+      "finalUrl": "https://www.simplo.com.tw/article_d.php?lang=tw&tb=2&id=696",
+      "httpStatus": 200,
+      "fetchedAtUtc": "2026-11-16T22:10:45.690273+00:00",
+      "dataDate": null,
+      "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
+      "kind": "rendered-html",
+      "path": "evidence/business-6121.html.gz",
+      "sha256": "f1dc427ba889732fb8d3966362f101b4010385ff4e9937ecddcd4a8cc7401753",
+      "archiveSha256": "17b9b0107b00decd0c9f41cd15ea8a7847ebb51e3216ab37ced42a4df97243f3",
+      "bytes": 90863,
+      "captureSha256": "a8bf7a993a981a5cc76ec9d3ae89625051b67c5b00984c209a5cae620b8b7ace",
+      "captureNote": "公司官網產品／服務內容；HTML為Moli序列化DOM，非HTTP傳輸bytes"
+    },
+    {
+      "id": "business-6196",
+      "role": "business",
+      "companyCodes": [
+        "6196"
+      ],
+      "url": "https://www.micb2b.com",
+      "finalUrl": "https://www.micb2b.com/",
+      "httpStatus": 200,
+      "fetchedAtUtc": "2026-11-16T21:55:34.304700+00:00",
+      "dataDate": null,
+      "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
+      "kind": "rendered-html",
+      "path": "evidence/business-6196.html.gz",
+      "sha256": "2faf3c6b76960775fe1cb51f990d0dde9bb67accf5645645b4785ffa02657e68",
+      "archiveSha256": "48807b725c84fb83c3ddfacd8baad028e1491f2b206585569e6e382afb80d46b",
+      "bytes": 115370,
+      "captureSha256": "27acee61cbfa5b93cdcfb2b71f3d60d0cd4f8a21ecda672fcc70a9667acd2461",
+      "captureNote": "公司官網產品／服務內容；HTML為Moli序列化DOM，非HTTP傳輸bytes"
+    },
+    {
+      "id": "business-6213",
+      "role": "business",
+      "companyCodes": [
+        "6213"
+      ],
+      "url": "https://www.iteqcorp.com",
+      "finalUrl": "https://www.iteqcorp.com/",
+      "httpStatus": 200,
+      "fetchedAtUtc": "2026-11-16T21:54:51.139347+00:00",
+      "dataDate": null,
+      "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
+      "kind": "rendered-html",
+      "path": "evidence/business-6213.html.gz",
+      "sha256": "c5dcfeac7700e991f59247f67bc9f3b5c055d04e03188f04c832539321bc4434",
+      "archiveSha256": "a7d0a4d5f42166ace6506f2e35fd4561576c3637e6b71b24df5243048252565d",
+      "bytes": 198428,
+      "captureSha256": "8c1a4167e59da292f076a253a94cd80514ffcf2873b963ee213c3c044b2bd208",
+      "captureNote": "公司官網產品／服務內容；HTML為Moli序列化DOM，非HTTP傳輸bytes"
+    },
+    {
+      "id": "business-6285",
+      "role": "business",
+      "companyCodes": [
+        "6285"
+      ],
+      "url": "https://www.wnc.com.tw/uploads/files/shares/annual-reports/2025_WNC_Annual_Report_EN.pdf",
+      "finalUrl": "https://www.wnc.com.tw/uploads/files/shares/annual-reports/2025_WNC_Annual_Report_EN.pdf",
+      "httpStatus": 200,
+      "fetchedAtUtc": "2026-11-16T22:35:46.891575+00:00",
+      "fetchTimePrecision": "second",
+      "dataDate": "2025",
+      "dataDateNote": "年報／公司業務報告的資料年度；不是本次抓取日",
+      "kind": "pdf",
+      "path": "evidence/business-6285.pdf.gz",
+      "sha256": "44645e74fa84d0c33f0bdbb9a1c8131c9289327fd5bc8d7d8e266690d3cf6272",
+      "archiveSha256": "3a66acbbce407fbc1e343a0aa4d653f92a854c62c32fdb3411c6061e4290ffe1",
+      "bytes": 2287441,
+      "captureSha256": "398e9fce828fc22d6da1287249df13086d3058572d6a2f60b3e4b59246d9b816",
+      "captureNote": "原始PDF；Moli下載原始body",
+      "textExtraction": {
+        "sourceSha256": "44645e74fa84d0c33f0bdbb9a1c8131c9289327fd5bc8d7d8e266690d3cf6272",
+        "path": "evidence/business-6285-text.txt.gz",
+        "sha256": "21aa7ec6b096855944049f42aaecc278e018b5be1fd2627db7096be980137371",
+        "archiveSha256": "9d11e9691306f85b972fc1ba244fa2c9935c585b27a42a2f9d650770045be3d4",
+        "bytes": 367688,
+        "parser": "pypdf 7.1.0; cryptography 41.0.7; ARC4 import-path alias for moved namespace only, no algorithm/password changes",
+        "parserWheelSha256": "47cca6b24bdcf4c4d65b5f7b8b972535c61710a061261e737688777cfd9a7bfb"
+      }
+    },
+    {
+      "id": "business-6442",
+      "role": "business",
+      "companyCodes": [
+        "6442"
+      ],
+      "url": "https://www.ezconn.com",
+      "finalUrl": "https://www.ezconn.com/en",
+      "httpStatus": 200,
+      "fetchedAtUtc": "2026-11-16T21:54:56.660588+00:00",
+      "dataDate": null,
+      "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
+      "kind": "rendered-html",
+      "path": "evidence/business-6442.html.gz",
+      "sha256": "3a4cfbd49de0c5bc963174096c56dd7fd73f1cc8f8963e0c29a5e46bb83b6147",
+      "archiveSha256": "57ca5acc41a36cf651c21d6356f434fc0de9402681caa6f82e9a8edf07b0a946",
+      "bytes": 111313,
+      "captureSha256": "fba5d6b802e7ce997f351540b9c87a684456defc49ff3801e25143e44b6a6724",
       "captureNote": "公司官網產品／服務內容；HTML為Moli序列化DOM，非HTTP傳輸bytes"
     },
     {
@@ -542,83 +762,23 @@
       "captureNote": "公司官網產品／服務內容；HTML為Moli序列化DOM，非HTTP傳輸bytes"
     },
     {
-      "id": "business-2883",
+      "id": "business-6781",
       "role": "business",
       "companyCodes": [
-        "2883"
+        "6781"
       ],
-      "url": "https://www.kgi.com/zh-tw/about-page",
-      "finalUrl": "https://www.kgi.com/zh-tw/about-page",
+      "url": "https://www.advancedenergysolution.com.tw/article.php?lang=en&tb=2",
+      "finalUrl": "https://www.advancedenergysolution.com.tw/article.php?lang=en&tb=2",
       "httpStatus": 200,
-      "fetchedAtUtc": "2026-11-16T22:10:58.588064+00:00",
+      "fetchedAtUtc": "2026-11-16T22:10:39.151912+00:00",
       "dataDate": null,
       "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
       "kind": "rendered-html",
-      "path": "evidence/business-2883.html.gz",
-      "sha256": "d83fbd9bf50a08cf1fbb69951d7ea745271fa738149dcde832831707aba2eb8b",
-      "archiveSha256": "2624fe9c70c943cb5717bd8489a8b5427426d62f566aa7894e32321eeedd813e",
-      "bytes": 164841,
-      "captureSha256": "8a99efac69aece52673ce5fe0e9965af4e763b50312f43a1d646df72a70fe396",
-      "captureNote": "公司官網產品／服務內容；HTML為Moli序列化DOM，非HTTP傳輸bytes"
-    },
-    {
-      "id": "business-2882",
-      "role": "business",
-      "companyCodes": [
-        "2882"
-      ],
-      "url": "https://www.cathayholdings.com/holdings/about/subsidiaries",
-      "finalUrl": "https://www.cathayholdings.com/holdings/about/subsidiaries",
-      "httpStatus": 200,
-      "fetchedAtUtc": "2026-11-16T22:11:01.547817+00:00",
-      "dataDate": null,
-      "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
-      "kind": "rendered-html",
-      "path": "evidence/business-2882.html.gz",
-      "sha256": "8ff615c7bda305e3b243cc91f40962707bd5e37fa081e8a1fac892ba7e0f985a",
-      "archiveSha256": "156177483087a61f5916a79213bcf2e94e26e6abcb90ff4360b78f0d71403303",
-      "bytes": 86665,
-      "captureSha256": "ff953fe981b24229a5603db80d7b092d7e99e548090a20cecce9393d61930cb2",
-      "captureNote": "公司官網產品／服務內容；HTML為Moli序列化DOM，非HTTP傳輸bytes"
-    },
-    {
-      "id": "business-3029",
-      "role": "business",
-      "companyCodes": [
-        "3029"
-      ],
-      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st03?encodeURIComponent=1&step=1&firstin=1&off=1&co_id=3029&TYPEK=all",
-      "finalUrl": "https://mopsov.twse.com.tw/mops/web/ajax_t05st03?encodeURIComponent=1&step=1&firstin=1&off=1&co_id=3029&TYPEK=all",
-      "httpStatus": 200,
-      "fetchedAtUtc": "2026-11-16T22:35:52.628627+00:00",
-      "dataDate": null,
-      "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
-      "kind": "rendered-html",
-      "path": "evidence/business-3029.html.gz",
-      "sha256": "ff27f5399e02995d61d183165eb08fed88d48083075fef08f22bf833332d20cb",
-      "archiveSha256": "c224284b7a584da6f403213a8d42a1eb7a91b976a45ffab58747181472ba7e2e",
-      "bytes": 12122,
-      "captureSha256": "4ab2642e73cb8b86bf25e37a1616b6eea11b954945abed8ab558e016ef4c3b48",
-      "captureNote": "公司自行申報主要經營業務，非交易所分類"
-    },
-    {
-      "id": "business-2453",
-      "role": "business",
-      "companyCodes": [
-        "2453"
-      ],
-      "url": "https://www.syscom.com.tw/SYS_Intro.aspx",
-      "finalUrl": "https://www.syscom.com.tw/SYS_Intro.aspx",
-      "httpStatus": 200,
-      "fetchedAtUtc": "2026-11-16T22:11:01.823057+00:00",
-      "dataDate": null,
-      "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
-      "kind": "rendered-html",
-      "path": "evidence/business-2453.html.gz",
-      "sha256": "4aef48562536483503aad270bae9241533ce029758c3347c9903940b8a5eaaf4",
-      "archiveSha256": "e434ebff176597306a6118ef7c116e804aeff3a7da9d09f3bbbd0d1551997d94",
-      "bytes": 18632,
-      "captureSha256": "2036c7f5100a859dc72c734ae191e243f059c444cf056b612e8a4c67639785db",
+      "path": "evidence/business-6781.html.gz",
+      "sha256": "9e0705227151c90a367196133c7c405f27c2384352255b4923c6ed691ebf295a",
+      "archiveSha256": "d766068dc8646bc285e192161d701adbbb27bb6d36e764d858ff3c6b589a2a3e",
+      "bytes": 2167334,
+      "captureSha256": "424ff39887ab91c24989279935db7c81928a5db0afd7f2d0a9ff4c989fa3f913",
       "captureNote": "公司官網產品／服務內容；HTML為Moli序列化DOM，非HTTP傳輸bytes"
     },
     {
@@ -642,102 +802,44 @@
       "captureNote": "公司官網產品／服務內容；HTML為Moli序列化DOM，非HTTP傳輸bytes"
     },
     {
-      "id": "business-1565",
+      "id": "business-8028",
       "role": "business",
       "companyCodes": [
-        "1565"
+        "8028"
       ],
-      "url": "https://www.stshine.com.tw/",
-      "finalUrl": "https://www.stshine.com.tw/",
+      "url": "https://www.psi.com.tw",
+      "finalUrl": "https://www.psi.com.tw/",
       "httpStatus": 200,
-      "fetchedAtUtc": "2026-11-16T21:56:11.562487+00:00",
+      "fetchedAtUtc": "2026-11-16T21:55:20.407493+00:00",
       "dataDate": null,
       "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
       "kind": "rendered-html",
-      "path": "evidence/business-1565.html.gz",
-      "sha256": "25f59d36a4e2ecd911abfa0aa3e77ca91fd98fbff9ed0f24686357272d96ffb1",
-      "archiveSha256": "537d36ac599c6a633974b33be994aa301d99d0be65718d1a7b3361262a0ee75b",
-      "bytes": 112795,
-      "captureSha256": "a8f28e9950b7416f74a84eab271c6f5f67bd824656f471ebd0931b5c604bda09",
+      "path": "evidence/business-8028.html.gz",
+      "sha256": "648286031782c9b990fac7a4c60896c230fa180ebdf33dbb87f8f611babe0b59",
+      "archiveSha256": "7ee4ca2567e95d892560297dea6b10b99a6cdc860934297ca696f82cf8c672ee",
+      "bytes": 17322,
+      "captureSha256": "3ea163f3e7bd7d15a0b968d08b4ca78f41d94ec3327497d38ebf0396bd0055b4",
       "captureNote": "公司官網產品／服務內容；HTML為Moli序列化DOM，非HTTP傳輸bytes"
     },
     {
-      "id": "business-1303",
+      "id": "business-8046",
       "role": "business",
       "companyCodes": [
-        "1303"
+        "8046"
       ],
-      "url": "https://www.npc.com.tw/j2npc/zhtw/prodcate/Plastic%20Products",
-      "finalUrl": "https://www.npc.com.tw/j2npc/zhtw/prodcate/Plastic%20Products",
+      "url": "https://www.nanyapcb.com.tw/nypcb/chinese/Technology/ABFSRoadmap",
+      "finalUrl": "https://www.nanyapcb.com.tw/nypcb/chinese/Technology/ABFSRoadmap",
       "httpStatus": 200,
-      "fetchedAtUtc": "2026-11-16T22:35:36.244194+00:00",
+      "fetchedAtUtc": "2026-11-16T22:35:38.655379+00:00",
       "dataDate": null,
       "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
       "kind": "rendered-html",
-      "path": "evidence/business-1303.html.gz",
-      "sha256": "40e8d42fc806674e02ad8bb5d403ece046b141b73aeb7004d219259af48a56e5",
-      "archiveSha256": "79c827eab3c82f11406dc9cca7e31eb0f69bfe68b75ac409426a8cc2ab417355",
-      "bytes": 79134,
-      "captureSha256": "fb9f310239275e0b6a09c9ace94f0abb8b2c91cac27334af9a7fd9b86f1101eb",
+      "path": "evidence/business-8046.html.gz",
+      "sha256": "cd6b2f4428ca339621d4c1122538dd48afa2894e4363a8bcfc50af67fe9b3e7d",
+      "archiveSha256": "a73e2244e39d3e318ced32c9c5ac7f62a92eca03d8a512d4a9e982bf9aff03b7",
+      "bytes": 10265,
+      "captureSha256": "338e279952737937d11df096e908e1fe87917c3ecdbe133c04dcae236126523a",
       "captureNote": "公司官網產品／服務內容；HTML為Moli序列化DOM，非HTTP傳輸bytes"
-    },
-    {
-      "id": "business-1301",
-      "role": "business",
-      "companyCodes": [
-        "1301"
-      ],
-      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st03?encodeURIComponent=1&step=1&firstin=1&off=1&co_id=1301&TYPEK=all",
-      "finalUrl": "https://mopsov.twse.com.tw/mops/web/ajax_t05st03?encodeURIComponent=1&step=1&firstin=1&off=1&co_id=1301&TYPEK=all",
-      "httpStatus": 200,
-      "fetchedAtUtc": "2026-11-16T22:35:53.216284+00:00",
-      "dataDate": null,
-      "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
-      "kind": "rendered-html",
-      "path": "evidence/business-1301.html.gz",
-      "sha256": "f03d371b6b37618ccd29e2f672b299f4b6274aa3bc19951c7d8315f97db8bb20",
-      "archiveSha256": "e09ef9b4c3af5870960c9bb9ba4912aa46542be78bb7ed15178f836268311952",
-      "bytes": 12174,
-      "captureSha256": "1410546e074f50dd415dffd74d5e333d11d5fce5be4481c973f966a5c4eb8763",
-      "captureNote": "公司自行申報主要經營業務，非交易所分類"
-    },
-    {
-      "id": "business-3491",
-      "role": "business",
-      "companyCodes": [
-        "3491"
-      ],
-      "url": "https://www.umt-tw.com/",
-      "finalUrl": "https://www.umt-tw.com/",
-      "httpStatus": 200,
-      "fetchedAtUtc": "2026-11-16T21:56:14.723460+00:00",
-      "dataDate": null,
-      "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
-      "kind": "rendered-html",
-      "path": "evidence/business-3491.html.gz",
-      "sha256": "2f1af71864711e444e5ee27270a719793afc272343f7afc81064fc05aedf24dc",
-      "archiveSha256": "48e3028acf8d6b3ed61245f854ac27341874f2d25573c1e61488ea1bc2d0ea4a",
-      "bytes": 53314,
-      "captureSha256": "a881a12e3d54d5add9f50fb729412bb0563dd214d80c4307904f8552759cefb5",
-      "captureNote": "公司官網產品／服務內容；HTML為Moli序列化DOM，非HTTP傳輸bytes"
-    },
-    {
-      "id": "identity-TWSE",
-      "role": "identity",
-      "companyCodes": [],
-      "url": "https://openapi.twse.com.tw/v1/opendata/t187ap03_L",
-      "finalUrl": "https://openapi.twse.com.tw/v1/opendata/t187ap03_L",
-      "httpStatus": 200,
-      "fetchedAtUtc": "2026-11-16T22:36:26.576073+00:00",
-      "dataDate": "2026-11-15",
-      "dataDateNote": "官方出表日期，僅用於上市櫃與公司身分核對",
-      "kind": "json",
-      "path": "evidence/identity-TWSE.json.gz",
-      "sha256": "7395d34b2326e15a9353f1ed046fc3f01d74a877bc6564e005a29cba32f41657",
-      "archiveSha256": "94eeee1abd8becefdbe5067847c25307864d6dc4a54f341493e4e35704feb154",
-      "bytes": 1332395,
-      "captureSha256": "25cac6269fb3809fd305e89e7d9e1cc2c8279413cba5a6c0b913a3c6e148e7f4",
-      "captureNote": "原始API回應body"
     },
     {
       "id": "identity-TPEx",
@@ -755,6 +857,24 @@
       "archiveSha256": "bc44c09d9c03ef591151f43e9197704472867a35a01afa926f133cc931313020",
       "bytes": 1080660,
       "captureSha256": "825f6d7574646ac423daca1ff0ab7d9d12199c090cb33f136f62c8d89deead65",
+      "captureNote": "原始API回應body"
+    },
+    {
+      "id": "identity-TWSE",
+      "role": "identity",
+      "companyCodes": [],
+      "url": "https://openapi.twse.com.tw/v1/opendata/t187ap03_L",
+      "finalUrl": "https://openapi.twse.com.tw/v1/opendata/t187ap03_L",
+      "httpStatus": 200,
+      "fetchedAtUtc": "2026-11-16T22:36:26.576073+00:00",
+      "dataDate": "2026-11-16",
+      "dataDateNote": "官方出表日期，僅用於上市櫃與公司身分核對",
+      "kind": "json",
+      "path": "evidence/identity-TWSE.json.gz",
+      "sha256": "7395d34b2326e15a9353f1ed046fc3f01d74a877bc6564e005a29cba32f41657",
+      "archiveSha256": "94eeee1abd8becefdbe5067847c25307864d6dc4a54f341493e4e35704feb154",
+      "bytes": 1332395,
+      "captureSha256": "25cac6269fb3809fd305e89e7d9e1cc2c8279413cba5a6c0b913a3c6e148e7f4",
       "captureNote": "原始API回應body"
     }
   ]

@@ -19,9 +19,9 @@ def date(value):
     return value[:10] + "（星期" + "一二三四五六日"[parsed.weekday()] + "）"
 
 
-def fetched(value):
+def fetched(value, precision="second"):
     instant = datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(timezone.utc)
-    return date(instant.date().isoformat()) + " " + instant.strftime("%H:%M:%S UTC")
+    return date(instant.date().isoformat()) + " " + instant.strftime("%H:%M UTC" if precision == "minute" else "%H:%M:%S UTC")
 
 
 def cell(value):
@@ -50,7 +50,7 @@ def documents():
             source = by_id[company["business"]["evidence"][0]["sourceId"]]
             stock = availability[company["code"]]
             money = Decimal(stock["liquidity"]["meanDailyTradingMoneyTWD"]) / Decimal(1000000)
-            rows.append([f"{company['code']} {company['name']}（{'上市' if company['market']=='TWSE' else '上櫃'}；{'原代表' if company['isOriginalRepresentative'] else '新提名'}）", company["business"]["reason"], f"[原件]({source['url']})；[SHA與抓取時間](SOURCES.md#{source['id']})；資料日：{date(source['dataDate'])}", company["researchSlice"]["label"], f"價格／還原價／同市場指數齊；20日均成交額 {money:,.2f} 百萬元", "；".join(company["risks"])])
+            rows.append([f"{company['code']} {company['name']}（{'上市' if company['market']=='TWSE' else '上櫃'}；{'原代表' if company['isOriginalRepresentative'] else '新提名'}）", company["business"]["reason"], f"[原件]({source['url']})；[SHA與抓取時間](SOURCES.md#{source['id']})；資料日：{date(source['dataDate'])}", company["researchSlice"]["label"], f"價格／還原價／同市場指數齊；20日均成交額 {money:,.2f} 百萬元", " ".join(company["risks"])])
         main += [table(["公司與身分", "為什麼屬於此方向", "業務證據", "研究切片現況", "行情與流動性", "明顯風險／限制"], rows)]
         if direction["singleConclusion"]:
             main += [direction["singleConclusion"] + "。" + direction["singleReason"] + "\n"]
@@ -66,7 +66,7 @@ def documents():
     signoff = ["# R1：方向定義與候選名單待本人簽核\n", f"你可一次審本表 20 列，也可逐列退回。這份表沒有代填本人原話、裁示編號、簽核時間或批准狀態；Herdr 接受研究交件不等於 R1 已批准。候選池確定內容的 SHA256 是 `{sha(proposal_bytes)}`，對應 [candidates.json](candidates.json)。\n", "本表只處理 RS-34 R1。名單獲准後仍須補完整切片與審查，R2～R9／工程與啟用授權各自保留。異質方向的可比限制須一併審，不能因簽名單就直接啟動競賽。\n", table(["方向", "方向定義與需留意處", "建議名單（全部待簽）", "不簽的後果"], r1_rows), "本人裁示：待本人提供。\n"]
     source_doc = ["# 原件索引\n", "SHA256 鎖定本次保存內容；壓縮前原件與保存檔各有指紋。HTML 是 Moli 序列化頁面，PDF／下載型 JSON 為原始 body；未標日期的官網不猜日期。上市櫃身分來源另列，不拿它的產業分類作業務資格。\n"]
     for entry in evidence:
-        source_doc += [f"## {entry['id']}\n", f"- 用途：{entry['role']}；公司：{'、'.join(entry.get('companyCodes', [])) or '身分總表'}。\n- URL：[原始來源]({entry['url']})。\n- 資料日：{date(entry['dataDate'])}；{entry['dataDateNote']}。\n- 抓取時間：{fetched(entry['fetchedAtUtc'])}。\n- 類型：{entry['kind']}；{entry['captureNote']}。\n- 原件 SHA256：`{entry['sha256']}`。\n- 保存檔 SHA256：`{entry['archiveSha256']}`。\n- 保存位置：[{entry['path']}]({entry['path']})。\n"]
+        source_doc += [f"## {entry['id']}\n", f"- 用途：{entry['role']}；公司：{'、'.join(entry.get('companyCodes', [])) or '身分總表'}。\n- URL：[原始來源]({entry['url']})。\n- 資料日：{date(entry['dataDate'])}；{entry['dataDateNote']}。\n- 抓取時間：{fetched(entry['fetchedAtUtc'], entry.get('fetchTimePrecision', 'second'))}。\n- 類型：{entry['kind']}；{entry['captureNote']}。\n- 原件 SHA256：`{entry['sha256']}`。\n- 保存檔 SHA256：`{entry['archiveSha256']}`。\n- 保存位置：[{entry['path']}]({entry['path']})。\n"]
         if entry.get("textExtraction"):
             source_doc += [f"- PDF 文字抽取：[{entry['textExtraction']['path']}]({entry['textExtraction']['path']})；以原 PDF SHA 綁定，定位頁碼見 candidates.json，抽取文字不冒充原件。\n"]
     return {"README.md": "\n".join(main), "R1-SIGNOFF.md": "\n".join(signoff), "SOURCES.md": "\n".join(source_doc)}
