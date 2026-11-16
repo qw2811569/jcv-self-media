@@ -4,7 +4,8 @@
   "asOf": "2026-11-16",
   "sourceHeads": {
     "JC-55": "d7c62f8d92daa02d73a1d5ba08bc0b44a98a8797",
-    "JC-54": "f6eed9415c3c2782a88b4adc68371f70deb554d3"
+    "JC-54": "f6eed9415c3c2782a88b4adc68371f70deb554d3",
+    "JC-56": "4c98f3a2defe9b652a281ae5484b23968e1825fa"
   },
   "sourceFiles": [
     {
@@ -162,6 +163,96 @@
       "sha256": "5e534be7086049d6cfaa8ea949f32265cc8c58d4745571569d734059c7d038c8",
       "bytes": 3463,
       "rootLabel": "JC-54"
+    },
+    {
+      "path": "docs/specs/imap/proposals/2027-renewal/manifest.json",
+      "sha256": "06dd713ee59cbd9f760deb54d58e2d78265c9bf4c999f6e84568b58b72dcfd4a",
+      "bytes": 8784,
+      "rootLabel": "JC-55"
+    },
+    {
+      "path": "docs/specs/imap/proposals/2027-renewal/rubric-2026-09-27-legacy929.json",
+      "sha256": "a24d2e7cfb5a434f1b6bbe003f44bbf6c020036711ae5dc2dc0c20cf90ddfc4b",
+      "bytes": 437,
+      "rootLabel": "JC-55"
+    },
+    {
+      "path": "docs/specs/imap/proposals/2027-renewal/rubric-2026-10-09-negval.json",
+      "sha256": "abf8c6438f2fe0214c9047abb7c11ab9090eb48edb1e804541917e6d7e949867",
+      "bytes": 431,
+      "rootLabel": "JC-55"
+    },
+    {
+      "path": "docs/specs/imap/proposals/2027-renewal/approvals-2026-10-09-a-dates-v2.json",
+      "sha256": "389b6ed2ae08b48ee4b0000c6b649aa34fab8d3e05b6d073c091d72ed4406bcd",
+      "bytes": 444,
+      "rootLabel": "JC-55"
+    },
+    {
+      "path": "docs/specs/imap/proposals/2027-renewal/approvals-2026-10-09-a.json",
+      "sha256": "1b63fcc26eaa60c6af6de6139614575977940144bc5f3fa2b430e068ea1d9eff",
+      "bytes": 139,
+      "rootLabel": "JC-55"
+    },
+    {
+      "path": "docs/specs/imap/proposals/2027-renewal/approvals-2026-10-09-b-dates-v2.json",
+      "sha256": "9746e89e9debdccdd2fc73b76da132244eaf7285bac2a218a73d7f97f9bedc49",
+      "bytes": 444,
+      "rootLabel": "JC-55"
+    },
+    {
+      "path": "docs/specs/imap/proposals/2027-renewal/approvals-2026-10-09-b.json",
+      "sha256": "1939befebcb673c5c8ed47f8e761c918593becf8e3361e32d1ac845aea856405",
+      "bytes": 139,
+      "rootLabel": "JC-55"
+    },
+    {
+      "path": "docs/specs/imap/proposals/2027-renewal/approvals-2026-10-09-c.json",
+      "sha256": "93828985ecc97666f217b752ad31fe7204f6a72a388b829a85c40cfe7bab57c4",
+      "bytes": 426,
+      "rootLabel": "JC-55"
+    },
+    {
+      "path": "docs/specs/imap/proposals/2027-renewal/judgment-2026-10-08-legacy929.json",
+      "sha256": "59a2237a1adbf5f963ad5cd27d512e3774e7bb0f2983930d681d68fc68630f3f",
+      "bytes": 147,
+      "rootLabel": "JC-55"
+    },
+    {
+      "path": "docs/specs/imap/proposals/2027-renewal/judgment-2026-10-09-a.json",
+      "sha256": "3411b0aae3a092ac4abc6f8291b94419ba0ce184264f02284c1e676db48a68df",
+      "bytes": 139,
+      "rootLabel": "JC-55"
+    },
+    {
+      "path": "docs/specs/imap/proposals/2027-renewal/judgment-2026-10-09-b.json",
+      "sha256": "57699c09854dc166534adc4c60156c0426e77a624d17613767fdfabca9da540d",
+      "bytes": 139,
+      "rootLabel": "JC-55"
+    },
+    {
+      "path": "docs/specs/imap/proposals/2027-renewal/judgment-2026-10-09-c.json",
+      "sha256": "808ee3c867ac9363c8821f584172330f3c65ecba80132e142de7c2c749888f72",
+      "bytes": 139,
+      "rootLabel": "JC-55"
+    },
+    {
+      "path": "docs/specs/imap/2026-11-16-rubric-cross-year.md",
+      "sha256": "99b8059a46bb6748d851ca8f6ef8afda3d7f23f49356e0ffc04c8cf5d44aef64",
+      "bytes": 4917,
+      "rootLabel": "JC-56"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/schema/rubric-v1.schema.json",
+      "sha256": "ea6c8dd2118c7f718e49afdf151e68235546f1bacaf6a4bf265b83d898e5c393",
+      "bytes": 4794,
+      "rootLabel": "JC-56"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/schema/rubric-v2.schema.json",
+      "sha256": "dc07d1cec9e5187f73183931bf10efbae15cff93e0ddf14390d8ce2677245147",
+      "bytes": 8308,
+      "rootLabel": "JC-56"
     }
   ],
   "rules": [
@@ -173,7 +264,9 @@
       "reason": "2027用途必須新提內容，對應N案；legacy原件仍保留歷史，不續成2027現行版。",
       "candidate": null,
       "validityRecommendation": "歷史回查保留；2027現行採用不續期。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "historical-replay-only"
     },
     {
       "rubric": "2026-09-27-legacy929",
@@ -183,7 +276,9 @@
       "reason": "保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。",
       "candidate": null,
       "validityRecommendation": "歷史回查保留；2027現行採用不續期。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "historical-replay-only"
     },
     {
       "rubric": "2026-09-27-legacy929",
@@ -193,7 +288,9 @@
       "reason": "保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。",
       "candidate": null,
       "validityRecommendation": "歷史回查保留；2027現行採用不續期。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "historical-replay-only"
     },
     {
       "rubric": "2026-09-27-legacy929",
@@ -203,7 +300,9 @@
       "reason": "保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。",
       "candidate": null,
       "validityRecommendation": "歷史回查保留；2027現行採用不續期。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "historical-replay-only"
     },
     {
       "rubric": "2026-09-27-legacy929",
@@ -213,7 +312,9 @@
       "reason": "保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。",
       "candidate": null,
       "validityRecommendation": "歷史回查保留；2027現行採用不續期。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "historical-replay-only"
     },
     {
       "rubric": "2026-09-27-legacy929",
@@ -223,7 +324,9 @@
       "reason": "保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。",
       "candidate": null,
       "validityRecommendation": "歷史回查保留；2027現行採用不續期。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "historical-replay-only"
     },
     {
       "rubric": "2026-09-27-legacy929",
@@ -233,7 +336,9 @@
       "reason": "保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。",
       "candidate": null,
       "validityRecommendation": "歷史回查保留；2027現行採用不續期。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "historical-replay-only"
     },
     {
       "rubric": "2026-09-27-legacy929",
@@ -243,7 +348,9 @@
       "reason": "保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。",
       "candidate": null,
       "validityRecommendation": "歷史回查保留；2027現行採用不續期。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "historical-replay-only"
     },
     {
       "rubric": "2026-09-27-legacy929",
@@ -253,7 +360,9 @@
       "reason": "保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。",
       "candidate": null,
       "validityRecommendation": "歷史回查保留；2027現行採用不續期。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "historical-replay-only"
     },
     {
       "rubric": "2026-09-27-legacy929",
@@ -280,7 +389,9 @@
       "reason": "保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。",
       "candidate": null,
       "validityRecommendation": "歷史回查保留；2027現行採用不續期。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "historical-replay-only"
     },
     {
       "rubric": "2026-09-27-legacy929",
@@ -290,7 +401,9 @@
       "reason": "保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。",
       "candidate": null,
       "validityRecommendation": "歷史回查保留；2027現行採用不續期。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "historical-replay-only"
     },
     {
       "rubric": "2026-09-27-legacy929",
@@ -300,7 +413,9 @@
       "reason": "保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。",
       "candidate": null,
       "validityRecommendation": "歷史回查保留；2027現行採用不續期。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "historical-replay-only"
     },
     {
       "rubric": "2026-09-27-legacy929",
@@ -310,7 +425,9 @@
       "reason": "2027用途必須新提內容，對應N案；legacy原件仍保留歷史，不續成2027現行版。",
       "candidate": null,
       "validityRecommendation": "歷史回查保留；2027現行採用不續期。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "historical-replay-only"
     },
     {
       "rubric": "2026-09-27-legacy929",
@@ -320,7 +437,9 @@
       "reason": "保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。",
       "candidate": null,
       "validityRecommendation": "歷史回查保留；2027現行採用不續期。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "historical-replay-only"
     },
     {
       "rubric": "2026-09-27-legacy929",
@@ -330,7 +449,9 @@
       "reason": "保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。",
       "candidate": null,
       "validityRecommendation": "歷史回查保留；2027現行採用不續期。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "historical-replay-only"
     },
     {
       "rubric": "2026-09-27-legacy929",
@@ -340,7 +461,9 @@
       "reason": "保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。",
       "candidate": null,
       "validityRecommendation": "歷史回查保留；2027現行採用不續期。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "historical-replay-only"
     },
     {
       "rubric": "2026-09-27-legacy929",
@@ -350,7 +473,9 @@
       "reason": "保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。",
       "candidate": null,
       "validityRecommendation": "歷史回查保留；2027現行採用不續期。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "historical-replay-only"
     },
     {
       "rubric": "2026-09-27-legacy929",
@@ -360,7 +485,9 @@
       "reason": "保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。",
       "candidate": null,
       "validityRecommendation": "歷史回查保留；2027現行採用不續期。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "historical-replay-only"
     },
     {
       "rubric": "2026-09-27-legacy929",
@@ -370,7 +497,9 @@
       "reason": "保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。",
       "candidate": null,
       "validityRecommendation": "歷史回查保留；2027現行採用不續期。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "historical-replay-only"
     },
     {
       "rubric": "2026-09-27-legacy929",
@@ -380,7 +509,9 @@
       "reason": "保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。",
       "candidate": null,
       "validityRecommendation": "歷史回查保留；2027現行採用不續期。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "historical-replay-only"
     },
     {
       "rubric": "2026-09-27-legacy929",
@@ -390,7 +521,9 @@
       "reason": "保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。",
       "candidate": null,
       "validityRecommendation": "歷史回查保留；2027現行採用不續期。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "historical-replay-only"
     },
     {
       "rubric": "2026-09-27-legacy929",
@@ -405,7 +538,9 @@
       "reason": "2027用途必須新提內容，對應N案；legacy原件仍保留歷史，不續成2027現行版。",
       "candidate": null,
       "validityRecommendation": "歷史回查保留；2027現行採用不續期。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "historical-replay-only"
     },
     {
       "rubric": "2026-09-27-legacy929",
@@ -415,7 +550,9 @@
       "reason": "2027用途必須新提內容，對應N案；legacy原件仍保留歷史，不續成2027現行版。",
       "candidate": null,
       "validityRecommendation": "歷史回查保留；2027現行採用不續期。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "historical-replay-only"
     },
     {
       "rubric": "2026-09-27-legacy929",
@@ -425,7 +562,9 @@
       "reason": "2027用途必須新提內容，對應N案；legacy原件仍保留歷史，不續成2027現行版。",
       "candidate": null,
       "validityRecommendation": "歷史回查保留；2027現行採用不續期。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "historical-replay-only"
     },
     {
       "rubric": "2026-09-27-legacy929",
@@ -435,7 +574,9 @@
       "reason": "2027用途必須新提內容，對應N案；legacy原件仍保留歷史，不續成2027現行版。",
       "candidate": null,
       "validityRecommendation": "歷史回查保留；2027現行採用不續期。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "historical-replay-only"
     },
     {
       "rubric": "2026-09-27-legacy929",
@@ -445,7 +586,9 @@
       "reason": "2027用途必須新提內容，對應N案；legacy原件仍保留歷史，不續成2027現行版。",
       "candidate": null,
       "validityRecommendation": "歷史回查保留；2027現行採用不續期。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "historical-replay-only"
     },
     {
       "rubric": "2026-09-27-legacy929",
@@ -455,7 +598,9 @@
       "reason": "保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。",
       "candidate": null,
       "validityRecommendation": "歷史回查保留；2027現行採用不續期。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "historical-replay-only"
     },
     {
       "rubric": "2026-09-27-legacy929",
@@ -465,7 +610,9 @@
       "reason": "2027用途必須新提內容，對應N案；legacy原件仍保留歷史，不續成2027現行版。",
       "candidate": null,
       "validityRecommendation": "歷史回查保留；2027現行採用不續期。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "historical-replay-only"
     },
     {
       "rubric": "2026-09-27-legacy929",
@@ -475,7 +622,9 @@
       "reason": "2027用途必須新提內容，對應N案；legacy原件仍保留歷史，不續成2027現行版。",
       "candidate": null,
       "validityRecommendation": "歷史回查保留；2027現行採用不續期。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "historical-replay-only"
     },
     {
       "rubric": "2026-09-27-legacy929",
@@ -485,7 +634,9 @@
       "reason": "2027用途必須新提內容，對應N案；legacy原件仍保留歷史，不續成2027現行版。",
       "candidate": null,
       "validityRecommendation": "歷史回查保留；2027現行採用不續期。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "historical-replay-only"
     },
     {
       "rubric": "2026-09-27-legacy929",
@@ -495,7 +646,9 @@
       "reason": "保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。",
       "candidate": null,
       "validityRecommendation": "歷史回查保留；2027現行採用不續期。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "historical-replay-only"
     },
     {
       "rubric": "2026-09-27-legacy929",
@@ -505,7 +658,9 @@
       "reason": "保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。",
       "candidate": null,
       "validityRecommendation": "歷史回查保留；2027現行採用不續期。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "historical-replay-only"
     },
     {
       "rubric": "2026-09-27-legacy929",
@@ -515,7 +670,9 @@
       "reason": "保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。",
       "candidate": null,
       "validityRecommendation": "歷史回查保留；2027現行採用不續期。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "historical-replay-only"
     },
     {
       "rubric": "2026-09-27-legacy929",
@@ -542,7 +699,9 @@
       "reason": "保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。",
       "candidate": null,
       "validityRecommendation": "歷史回查保留；2027現行採用不續期。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "historical-replay-only"
     },
     {
       "rubric": "2026-09-27-legacy929",
@@ -552,7 +711,9 @@
       "reason": "保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。",
       "candidate": null,
       "validityRecommendation": "歷史回查保留；2027現行採用不續期。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "historical-replay-only"
     },
     {
       "rubric": "2026-09-27-legacy929",
@@ -562,7 +723,9 @@
       "reason": "保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。",
       "candidate": null,
       "validityRecommendation": "歷史回查保留；2027現行採用不續期。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "historical-replay-only"
     },
     {
       "rubric": "2026-09-27-legacy929",
@@ -572,7 +735,9 @@
       "reason": "保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。",
       "candidate": null,
       "validityRecommendation": "歷史回查保留；2027現行採用不續期。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "historical-replay-only"
     },
     {
       "rubric": "2026-09-27-legacy929",
@@ -582,7 +747,9 @@
       "reason": "保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。",
       "candidate": null,
       "validityRecommendation": "歷史回查保留；2027現行採用不續期。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "historical-replay-only"
     },
     {
       "rubric": "2026-09-27-legacy929",
@@ -592,7 +759,9 @@
       "reason": "保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。",
       "candidate": null,
       "validityRecommendation": "歷史回查保留；2027現行採用不續期。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "historical-replay-only"
     },
     {
       "rubric": "2026-09-27-legacy929",
@@ -602,7 +771,9 @@
       "reason": "保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。",
       "candidate": null,
       "validityRecommendation": "歷史回查保留；2027現行採用不續期。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "historical-replay-only"
     },
     {
       "rubric": "2026-09-27-legacy929",
@@ -612,7 +783,9 @@
       "reason": "保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。",
       "candidate": null,
       "validityRecommendation": "歷史回查保留；2027現行採用不續期。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "historical-replay-only"
     },
     {
       "rubric": "2026-09-27-legacy929",
@@ -622,7 +795,9 @@
       "reason": "保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。",
       "candidate": null,
       "validityRecommendation": "歷史回查保留；2027現行採用不續期。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "historical-replay-only"
     },
     {
       "rubric": "2026-09-27-legacy929",
@@ -632,7 +807,9 @@
       "reason": "保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。",
       "candidate": null,
       "validityRecommendation": "歷史回查保留；2027現行採用不續期。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "historical-replay-only"
     },
     {
       "rubric": "2026-09-27-legacy929",
@@ -645,7 +822,9 @@
       "reason": "保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。",
       "candidate": null,
       "validityRecommendation": "歷史回查保留；2027現行採用不續期。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "historical-replay-only"
     },
     {
       "rubric": "2026-09-27-legacy929",
@@ -655,7 +834,9 @@
       "reason": "保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。",
       "candidate": null,
       "validityRecommendation": "歷史回查保留；2027現行採用不續期。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "historical-replay-only"
     },
     {
       "rubric": "2026-09-27-legacy929",
@@ -665,7 +846,9 @@
       "reason": "保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。",
       "candidate": null,
       "validityRecommendation": "歷史回查保留；2027現行採用不續期。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "historical-replay-only"
     },
     {
       "rubric": "2026-09-27-legacy929",
@@ -675,7 +858,9 @@
       "reason": "保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。",
       "candidate": null,
       "validityRecommendation": "歷史回查保留；2027現行採用不續期。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "historical-replay-only"
     },
     {
       "rubric": "2026-09-27-legacy929",
@@ -685,7 +870,9 @@
       "reason": "保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。",
       "candidate": null,
       "validityRecommendation": "歷史回查保留；2027現行採用不續期。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "historical-replay-only"
     },
     {
       "rubric": "2026-09-27-legacy929",
@@ -699,7 +886,9 @@
       "reason": "保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。",
       "candidate": null,
       "validityRecommendation": "歷史回查保留；2027現行採用不續期。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "historical-replay-only"
     },
     {
       "rubric": "2026-10-09-negval",
@@ -708,8 +897,10 @@
       "decision": "更新",
       "reason": "舊版本／季度／效期不能表示2027Q1；新檔逐欄位候選，禁止覆寫原件。",
       "candidate": "2027-01-04-negval-q1-candidate",
-      "validityRecommendation": "僅建議新規則內沿用至2027-03-31；未批准。原件仍至2026-12-31。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "validityRecommendation": "新提案未批准；個別新欄位隨O4效期，新證據另定，不沿舊效期。",
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "2027Q1-content-proposal"
     },
     {
       "rubric": "2026-10-09-negval",
@@ -719,7 +910,9 @@
       "reason": "與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。",
       "candidate": 20,
       "validityRecommendation": "僅建議新規則內沿用至2027-03-31；未批准。原件仍至2026-12-31。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "2027Q1-content-proposal"
     },
     {
       "rubric": "2026-10-09-negval",
@@ -729,7 +922,9 @@
       "reason": "與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。",
       "candidate": 16,
       "validityRecommendation": "僅建議新規則內沿用至2027-03-31；未批准。原件仍至2026-12-31。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "2027Q1-content-proposal"
     },
     {
       "rubric": "2026-10-09-negval",
@@ -739,7 +934,9 @@
       "reason": "與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。",
       "candidate": 14,
       "validityRecommendation": "僅建議新規則內沿用至2027-03-31；未批准。原件仍至2026-12-31。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "2027Q1-content-proposal"
     },
     {
       "rubric": "2026-10-09-negval",
@@ -749,7 +946,9 @@
       "reason": "與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。",
       "candidate": 10,
       "validityRecommendation": "僅建議新規則內沿用至2027-03-31；未批准。原件仍至2026-12-31。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "2027Q1-content-proposal"
     },
     {
       "rubric": "2026-10-09-negval",
@@ -759,7 +958,9 @@
       "reason": "與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。",
       "candidate": "待驗、不適用、反作用",
       "validityRecommendation": "僅建議新規則內沿用至2027-03-31；未批准。原件仍至2026-12-31。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "2027Q1-content-proposal"
     },
     {
       "rubric": "2026-10-09-negval",
@@ -769,7 +970,9 @@
       "reason": "與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。",
       "candidate": "具名產品或公司已發生；財依同口徑獲利改善規則",
       "validityRecommendation": "僅建議新規則內沿用至2027-03-31；未批准。原件仍至2026-12-31。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "2027Q1-content-proposal"
     },
     {
       "rubric": "2026-10-09-negval",
@@ -779,7 +982,9 @@
       "reason": "與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。",
       "candidate": "具體具名展望或報導",
       "validityRecommendation": "僅建議新規則內沿用至2027-03-31；未批准。原件仍至2026-12-31。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "2027Q1-content-proposal"
     },
     {
       "rubric": "2026-10-09-negval",
@@ -789,7 +994,9 @@
       "reason": "與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。",
       "candidate": 20,
       "validityRecommendation": "僅建議新規則內沿用至2027-03-31；未批准。原件仍至2026-12-31。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "2027Q1-content-proposal"
     },
     {
       "rubric": "2026-10-09-negval",
@@ -833,7 +1040,9 @@
         ]
       ],
       "validityRecommendation": "僅建議新規則內沿用至2027-03-31；未批准。原件仍至2026-12-31。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "2027Q1-content-proposal"
     },
     {
       "rubric": "2026-10-09-negval",
@@ -843,7 +1052,9 @@
       "reason": "與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。",
       "candidate": 4,
       "validityRecommendation": "僅建議新規則內沿用至2027-03-31；未批准。原件仍至2026-12-31。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "2027Q1-content-proposal"
     },
     {
       "rubric": "2026-10-09-negval",
@@ -853,7 +1064,9 @@
       "reason": "與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。",
       "candidate": 0,
       "validityRecommendation": "僅建議新規則內沿用至2027-03-31；未批准。原件仍至2026-12-31。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "2027Q1-content-proposal"
     },
     {
       "rubric": "2026-10-09-negval",
@@ -862,8 +1075,10 @@
       "decision": "更新",
       "reason": "舊版本／季度／效期不能表示2027Q1；新檔逐欄位候選，禁止覆寫原件。",
       "candidate": "每日以評估日之當日收盤計算；EPS、BVPS、倍數與可比狀態只取有效且已採用的新判斷包。歷史重現仍讀原規則與原 bytes。",
-      "validityRecommendation": "僅建議新規則內沿用至2027-03-31；未批准。原件仍至2026-12-31。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "validityRecommendation": "新提案未批准；個別新欄位隨O4效期，新證據另定，不沿舊效期。",
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "2027Q1-content-proposal"
     },
     {
       "rubric": "2026-10-09-negval",
@@ -873,7 +1088,9 @@
       "reason": "與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。",
       "candidate": "具名同窗口外部定價倍數",
       "validityRecommendation": "僅建議新規則內沿用至2027-03-31；未批准。原件仍至2026-12-31。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "2027Q1-content-proposal"
     },
     {
       "rubric": "2026-10-09-negval",
@@ -883,7 +1100,9 @@
       "reason": "與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。",
       "candidate": "研究定價或自行選用同業倍數",
       "validityRecommendation": "僅建議新規則內沿用至2027-03-31；未批准。原件仍至2026-12-31。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "2027Q1-content-proposal"
     },
     {
       "rubric": "2026-10-09-negval",
@@ -893,7 +1112,9 @@
       "reason": "與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。",
       "candidate": -20,
       "validityRecommendation": "僅建議新規則內沿用至2027-03-31；未批准。原件仍至2026-12-31。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "2027Q1-content-proposal"
     },
     {
       "rubric": "2026-10-09-negval",
@@ -937,7 +1158,9 @@
         ]
       ],
       "validityRecommendation": "僅建議新規則內沿用至2027-03-31；未批准。原件仍至2026-12-31。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "2027Q1-content-proposal"
     },
     {
       "rubric": "2026-10-09-negval",
@@ -947,7 +1170,9 @@
       "reason": "與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。",
       "candidate": "u < e 時取最負的 e 對應分數；邊界值歸較好的一級；負分不分 anchored／research；不可比或無估值為 0",
       "validityRecommendation": "僅建議新規則內沿用至2027-03-31；未批准。原件仍至2026-12-31。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "2027Q1-content-proposal"
     },
     {
       "rubric": "2026-10-09-negval",
@@ -957,7 +1182,9 @@
       "reason": "與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。",
       "candidate": 8,
       "validityRecommendation": "僅建議新規則內沿用至2027-03-31；未批准。原件仍至2026-12-31。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "2027Q1-content-proposal"
     },
     {
       "rubric": "2026-10-09-negval",
@@ -967,7 +1194,9 @@
       "reason": "與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。",
       "candidate": 6,
       "validityRecommendation": "僅建議新規則內沿用至2027-03-31；未批准。原件仍至2026-12-31。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "2027Q1-content-proposal"
     },
     {
       "rubric": "2026-10-09-negval",
@@ -977,7 +1206,9 @@
       "reason": "與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。",
       "candidate": 6,
       "validityRecommendation": "僅建議新規則內沿用至2027-03-31；未批准。原件仍至2026-12-31。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "2027Q1-content-proposal"
     },
     {
       "rubric": "2026-10-09-negval",
@@ -987,7 +1218,9 @@
       "reason": "與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。",
       "candidate": "seatRule.priority（R119 絕對門檻）",
       "validityRecommendation": "僅建議新規則內沿用至2027-03-31；未批准。原件仍至2026-12-31。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "2027Q1-content-proposal"
     },
     {
       "rubric": "2026-10-09-negval",
@@ -997,7 +1230,9 @@
       "reason": "與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。",
       "candidate": "same score same rank; original numeric id orders display",
       "validityRecommendation": "僅建議新規則內沿用至2027-03-31；未批准。原件仍至2026-12-31。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "2027Q1-content-proposal"
     },
     {
       "rubric": "2026-10-09-negval",
@@ -1007,7 +1242,9 @@
       "reason": "與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。",
       "candidate": "研究優先序；四因子權重採奎叔轉缺漲財偏好，未作實證勝率校準；自 2026-10-08 行情日起負估值空間扣分（IMAP-R011）",
       "validityRecommendation": "僅建議新規則內沿用至2027-03-31；未批准。原件仍至2026-12-31。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "2027Q1-content-proposal"
     },
     {
       "rubric": "2026-10-09-negval",
@@ -1026,8 +1263,10 @@
         "基準估值低於現價",
         "估值空間不足10%"
       ],
-      "validityRecommendation": "僅建議新規則內沿用至2027-03-31；未批准。原件仍至2026-12-31。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "validityRecommendation": "新提案未批准；個別新欄位隨O4效期，新證據另定，不沿舊效期。",
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "2027Q1-content-proposal"
     },
     {
       "rubric": "2026-10-09-negval",
@@ -1036,8 +1275,10 @@
       "decision": "更新",
       "reason": "舊版本／季度／效期不能表示2027Q1；新檔逐欄位候選，禁止覆寫原件。",
       "candidate": "一般公司比較2026Q2與2026Q3單季同口徑營業利益：2026Q3金額高於2026Q2即為本業改善；營益率與EPS須另行揭露，不作為得分必要條件。",
-      "validityRecommendation": "僅建議新規則內沿用至2027-03-31；未批准。原件仍至2026-12-31。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "validityRecommendation": "新提案未批准；個別新欄位隨O4效期，新證據另定，不沿舊效期。",
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "2027Q1-content-proposal"
     },
     {
       "rubric": "2026-10-09-negval",
@@ -1046,8 +1287,10 @@
       "decision": "更新",
       "reason": "舊版本／季度／效期不能表示2027Q1；新檔逐欄位候選，禁止覆寫原件。",
       "candidate": "金融業比較2026Q2與2026Q3單季同口徑淨收益與本期淨利；兩者2026Q3均高於2026Q2才算獲利改善，不套用一般公司的營業利益口徑。",
-      "validityRecommendation": "僅建議新規則內沿用至2027-03-31；未批准。原件仍至2026-12-31。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "validityRecommendation": "新提案未批准；個別新欄位隨O4效期，新證據另定，不沿舊效期。",
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "2027Q1-content-proposal"
     },
     {
       "rubric": "2026-10-09-negval",
@@ -1056,8 +1299,10 @@
       "decision": "更新",
       "reason": "舊版本／季度／效期不能表示2027Q1；新檔逐欄位候選，禁止覆寫原件。",
       "candidate": "2026Q2",
-      "validityRecommendation": "僅建議新規則內沿用至2027-03-31；未批准。原件仍至2026-12-31。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "validityRecommendation": "新提案未批准；個別新欄位隨O4效期，新證據另定，不沿舊效期。",
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "2027Q1-content-proposal"
     },
     {
       "rubric": "2026-10-09-negval",
@@ -1066,8 +1311,10 @@
       "decision": "更新",
       "reason": "舊版本／季度／效期不能表示2027Q1；新檔逐欄位候選，禁止覆寫原件。",
       "candidate": "2026Q3",
-      "validityRecommendation": "僅建議新規則內沿用至2027-03-31；未批准。原件仍至2026-12-31。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "validityRecommendation": "新提案未批准；個別新欄位隨O4效期，新證據另定，不沿舊效期。",
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "2027Q1-content-proposal"
     },
     {
       "rubric": "2026-10-09-negval",
@@ -1077,7 +1324,9 @@
       "reason": "與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。",
       "candidate": "imap.rubric/v1",
       "validityRecommendation": "僅建議新規則內沿用至2027-03-31；未批准。原件仍至2026-12-31。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "2027Q1-content-proposal"
     },
     {
       "rubric": "2026-10-09-negval",
@@ -1086,8 +1335,10 @@
       "decision": "更新",
       "reason": "舊版本／季度／效期不能表示2027Q1；新檔逐欄位候選，禁止覆寫原件。",
       "candidate": "2027-01-04",
-      "validityRecommendation": "僅建議新規則內沿用至2027-03-31；未批准。原件仍至2026-12-31。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "validityRecommendation": "新提案未批准；個別新欄位隨O4效期，新證據另定，不沿舊效期。",
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "2027Q1-content-proposal"
     },
     {
       "rubric": "2026-10-09-negval",
@@ -1096,8 +1347,10 @@
       "decision": "更新",
       "reason": "舊版本／季度／效期不能表示2027Q1；新檔逐欄位候選，禁止覆寫原件。",
       "candidate": "2027-03-31",
-      "validityRecommendation": "僅建議新規則內沿用至2027-03-31；未批准。原件仍至2026-12-31。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "validityRecommendation": "新提案未批准；個別新欄位隨O4效期，新證據另定，不沿舊效期。",
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "2027Q1-content-proposal"
     },
     {
       "rubric": "2026-10-09-negval",
@@ -1106,8 +1359,10 @@
       "decision": "更新",
       "reason": "舊版本／季度／效期不能表示2027Q1；新檔逐欄位候選，禁止覆寫原件。",
       "candidate": "2027Q1",
-      "validityRecommendation": "僅建議新規則內沿用至2027-03-31；未批准。原件仍至2026-12-31。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "validityRecommendation": "新提案未批准；個別新欄位隨O4效期，新證據另定，不沿舊效期。",
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "2027Q1-content-proposal"
     },
     {
       "rubric": "2026-10-09-negval",
@@ -1117,7 +1372,9 @@
       "reason": "與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。",
       "candidate": "新引擎已改變營收與本業獲利結構",
       "validityRecommendation": "僅建議新規則內沿用至2027-03-31；未批准。原件仍至2026-12-31。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "2027Q1-content-proposal"
     },
     {
       "rubric": "2026-10-09-negval",
@@ -1127,7 +1384,9 @@
       "reason": "與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。",
       "candidate": "具體新方向但獲利尚未驗證",
       "validityRecommendation": "僅建議新規則內沿用至2027-03-31；未批准。原件仍至2026-12-31。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "2027Q1-content-proposal"
     },
     {
       "rubric": "2026-10-09-negval",
@@ -1137,7 +1396,9 @@
       "reason": "與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。",
       "candidate": "只有既有業務景氣、訂單或漲價",
       "validityRecommendation": "僅建議新規則內沿用至2027-03-31；未批准。原件仍至2026-12-31。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "2027Q1-content-proposal"
     },
     {
       "rubric": "2026-10-09-negval",
@@ -1181,7 +1442,9 @@
         ]
       ],
       "validityRecommendation": "僅建議新規則內沿用至2027-03-31；未批准。原件仍至2026-12-31。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "2027Q1-content-proposal"
     },
     {
       "rubric": "2026-10-09-negval",
@@ -1191,7 +1454,9 @@
       "reason": "與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。",
       "candidate": 4,
       "validityRecommendation": "僅建議新規則內沿用至2027-03-31；未批准。原件仍至2026-12-31。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "2027Q1-content-proposal"
     },
     {
       "rubric": "2026-10-09-negval",
@@ -1201,7 +1466,9 @@
       "reason": "與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。",
       "candidate": "exact-rational",
       "validityRecommendation": "僅建議新規則內沿用至2027-03-31；未批准。原件仍至2026-12-31。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "2027Q1-content-proposal"
     },
     {
       "rubric": "2026-10-09-negval",
@@ -1211,7 +1478,9 @@
       "reason": "與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。",
       "candidate": "toEngineUpsidePct",
       "validityRecommendation": "僅建議新規則內沿用至2027-03-31；未批准。原件仍至2026-12-31。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "2027Q1-content-proposal"
     },
     {
       "rubric": "2026-10-09-negval",
@@ -1221,7 +1490,9 @@
       "reason": "與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。",
       "candidate": "half-away-from-zero; display only",
       "validityRecommendation": "僅建議新規則內沿用至2027-03-31；未批准。原件仍至2026-12-31。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "2027Q1-content-proposal"
     },
     {
       "rubric": "2026-10-09-negval",
@@ -1231,7 +1502,9 @@
       "reason": "與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。",
       "candidate": "lower inclusive; upper exclusive",
       "validityRecommendation": "僅建議新規則內沿用至2027-03-31；未批准。原件仍至2026-12-31。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "2027Q1-content-proposal"
     },
     {
       "rubric": "2026-10-09-negval",
@@ -1241,7 +1514,9 @@
       "reason": "與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。",
       "candidate": 50,
       "validityRecommendation": "僅建議新規則內沿用至2027-03-31；未批准。原件仍至2026-12-31。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "2027Q1-content-proposal"
     },
     {
       "rubric": "2026-10-09-negval",
@@ -1251,7 +1526,9 @@
       "reason": "與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。",
       "candidate": 10,
       "validityRecommendation": "僅建議新規則內沿用至2027-03-31；未批准。原件仍至2026-12-31。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "2027Q1-content-proposal"
     },
     {
       "rubric": "2026-10-09-negval",
@@ -1261,7 +1538,9 @@
       "reason": "與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。",
       "candidate": true,
       "validityRecommendation": "僅建議新規則內沿用至2027-03-31；未批准。原件仍至2026-12-31。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "2027Q1-content-proposal"
     },
     {
       "rubric": "2026-10-09-negval",
@@ -1271,7 +1550,9 @@
       "reason": "與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。",
       "candidate": 0,
       "validityRecommendation": "僅建議新規則內沿用至2027-03-31；未批准。原件仍至2026-12-31。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "2027Q1-content-proposal"
     },
     {
       "rubric": "2026-10-09-negval",
@@ -1287,7 +1568,9 @@
         "epsWindowStale"
       ],
       "validityRecommendation": "僅建議新規則內沿用至2027-03-31；未批准。原件仍至2026-12-31。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "2027Q1-content-proposal"
     },
     {
       "rubric": "2026-10-09-negval",
@@ -1297,7 +1580,9 @@
       "reason": "與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。",
       "candidate": 40,
       "validityRecommendation": "僅建議新規則內沿用至2027-03-31；未批准。原件仍至2026-12-31。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "2027Q1-content-proposal"
     },
     {
       "rubric": "2026-10-09-negval",
@@ -1307,7 +1592,9 @@
       "reason": "與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。",
       "candidate": "暫不列入",
       "validityRecommendation": "僅建議新規則內沿用至2027-03-31；未批准。原件仍至2026-12-31。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "2027Q1-content-proposal"
     },
     {
       "rubric": "2026-10-09-negval",
@@ -1317,7 +1604,9 @@
       "reason": "與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。",
       "candidate": "same total same rank; display by id",
       "validityRecommendation": "僅建議新規則內沿用至2027-03-31；未批准。原件仍至2026-12-31。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "2027Q1-content-proposal"
     },
     {
       "rubric": "2026-10-09-negval",
@@ -1327,7 +1616,9 @@
       "reason": "與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。",
       "candidate": "all directions in the bundle",
       "validityRecommendation": "僅建議新規則內沿用至2027-03-31；未批准。原件仍至2026-12-31。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "2027Q1-content-proposal"
     },
     {
       "rubric": "2026-10-09-negval",
@@ -1338,10 +1629,16 @@
         "turnDefinitionSource": "lecture/新手投資講座/industry-map/archive/legacy-929/pipeline/build-observer-929.mjs#L105"
       },
       "decision": "保留",
-      "reason": "保留原檔的歷史關係；新檔另建直接前版引用、變更清單與新本人裁示，不能繼承舊核准身分。",
-      "candidate": null,
+      "reason": "新檔保留相同歷史源頭，直接前版另由derivedFrom指向；來源身份不代替新批准。",
+      "candidate": {
+        "path": "lecture/新手投資講座/industry-map/research/legacy-929/pipeline/score-rubric.json",
+        "sha256": "66270785f1fb3064ab04a571e1e33461545995dc28875126d13039cb6803efef",
+        "turnDefinitionSource": "lecture/新手投資講座/industry-map/archive/legacy-929/pipeline/build-observer-929.mjs#L105"
+      },
       "validityRecommendation": "原紀錄僅歷史回查；新身分另待真實裁示與工程契約。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "2027Q1-content-proposal"
     },
     {
       "rubric": "2026-10-09-negval",
@@ -1351,11 +1648,13 @@
         "path": "lecture/新手投資講座/industry-map/research/rubric/2026-09-27-legacy929.json",
         "sha256": "00a522e7c6a0027e2346e49ee4153b605114b3056354d9066d8ff75b90314ad5"
       },
-      "decision": "保留",
-      "reason": "保留原檔的歷史關係；新檔另建直接前版引用、變更清單與新本人裁示，不能繼承舊核准身分。",
+      "decision": "更新",
+      "reason": "原檔歷史保留；新檔須依N11～N13建立新來源／裁示／diff，禁止繼承舊採用身分。",
       "candidate": null,
-      "validityRecommendation": "原紀錄僅歷史回查；新身分另待真實裁示與工程契約。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "validityRecommendation": "新提案未批准；個別新欄位隨O4效期，新證據另定，不沿舊效期。",
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "2027Q1-content-proposal"
     },
     {
       "rubric": "2026-10-09-negval",
@@ -1399,7 +1698,9 @@
         ]
       ],
       "validityRecommendation": "僅建議新規則內沿用至2027-03-31；未批准。原件仍至2026-12-31。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "2027Q1-content-proposal"
     },
     {
       "rubric": "2026-10-09-negval",
@@ -1409,7 +1710,9 @@
       "reason": "與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。",
       "candidate": "可比且估值空間 u < 10 即列：u < 0「基準估值低於現價」，否則「估值空間不足10%」；不可比或無估值「缺同窗估值」",
       "validityRecommendation": "僅建議新規則內沿用至2027-03-31；未批准。原件仍至2026-12-31。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "2027Q1-content-proposal"
     },
     {
       "rubric": "2026-10-09-negval",
@@ -1425,17 +1728,21 @@
         100
       ],
       "validityRecommendation": "僅建議新規則內沿用至2027-03-31；未批准。原件仍至2026-12-31。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "2027Q1-content-proposal"
     },
     {
       "rubric": "2026-10-09-negval",
       "pointer": "/ownerRuling",
       "original": "IMAP-R011",
-      "decision": "保留",
-      "reason": "保留原檔的歷史關係；新檔另建直接前版引用、變更清單與新本人裁示，不能繼承舊核准身分。",
+      "decision": "更新",
+      "reason": "原檔歷史保留；新檔須依N11～N13建立新來源／裁示／diff，禁止繼承舊採用身分。",
       "candidate": null,
-      "validityRecommendation": "原紀錄僅歷史回查；新身分另待真實裁示與工程契約。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "validityRecommendation": "新提案未批准；個別新欄位隨O4效期，新證據另定，不沿舊效期。",
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "2027Q1-content-proposal"
     },
     {
       "rubric": "2026-10-09-negval",
@@ -1503,11 +1810,13 @@
           "reason": "本清單；除列出欄位外與 v1 相同"
         }
       ],
-      "decision": "保留",
-      "reason": "保留原檔的歷史關係；新檔另建直接前版引用、變更清單與新本人裁示，不能繼承舊核准身分。",
+      "decision": "更新",
+      "reason": "原檔歷史保留；新檔須依N11～N13建立新來源／裁示／diff，禁止繼承舊採用身分。",
       "candidate": null,
-      "validityRecommendation": "原紀錄僅歷史回查；新身分另待真實裁示與工程契約。",
-      "role": "研究整理；採用新規則=owner-only；格式相容=工程"
+      "validityRecommendation": "新提案未批准；個別新欄位隨O4效期，新證據另定，不沿舊效期。",
+      "role": "研究整理；採用新規則=owner-only；格式相容=工程",
+      "historicalDisposition": "保留原bytes供歷史回查",
+      "newUseScope": "2027Q1-content-proposal"
     }
   ],
   "evidence": [
@@ -7763,5 +8072,899 @@
     "owner approval",
     "engineering adoption chain",
     "formal publishing"
+  ],
+  "jc55Dispositions": [
+    {
+      "proposalId": "JC55-rubric-2026-09-27-legacy929",
+      "proposalPath": "docs/specs/imap/proposals/2027-renewal/rubric-2026-09-27-legacy929.json",
+      "target": "lecture/新手投資講座/industry-map/research/rubric/2026-09-27-legacy929.json",
+      "sourceSha256": "00a522e7c6a0027e2346e49ee4153b605114b3056354d9066d8ff75b90314ad5",
+      "rsDisposition": "建議關閉只改日期候選；以N01～N13新內容案取代；原件保留歷史",
+      "status": "recommendation-not-applied-to-P4",
+      "role": "owner-only：五個日期候選關閉及新規則採用；研究／工程依各表補件"
+    },
+    {
+      "proposalId": "JC55-rubric-2026-10-09-negval",
+      "proposalPath": "docs/specs/imap/proposals/2027-renewal/rubric-2026-10-09-negval.json",
+      "target": "lecture/新手投資講座/industry-map/research/rubric/2026-10-09-negval.json",
+      "sourceSha256": "a8dedafa389b69bcbd1ef42ac447cb53c6d47ad6c929b8d7f28a77dddd78e633",
+      "rsDisposition": "建議關閉只改日期候選；以N01～N13新內容案取代；原件保留歷史",
+      "status": "recommendation-not-applied-to-P4",
+      "role": "owner-only：五個日期候選關閉及新規則採用；研究／工程依各表補件"
+    },
+    {
+      "proposalId": "JC55-approvals-2026-10-09-a-dates-v2",
+      "proposalPath": "docs/specs/imap/proposals/2027-renewal/approvals-2026-10-09-a-dates-v2.json",
+      "target": "lecture/新手投資講座/industry-map/research/approvals/2026-10-09-a-dates-v2.json",
+      "sourceSha256": "f17a409aad1cd2076594c61a0acc912ccdf7c0a8c940c42cccc6e3a0a0bfae14",
+      "rsDisposition": "建議關閉只改日期候選；新規則／新判斷須新批准及審查，不將舊rubric SHA重綁",
+      "status": "recommendation-not-applied-to-P4",
+      "role": "owner-only：五個日期候選關閉及新規則採用；研究／工程依各表補件"
+    },
+    {
+      "proposalId": "JC55-approvals-2026-10-09-a",
+      "proposalPath": "docs/specs/imap/proposals/2027-renewal/approvals-2026-10-09-a.json",
+      "target": "lecture/新手投資講座/industry-map/research/approvals/2026-10-09-a.json",
+      "sourceSha256": "3a42119151220a1cde07a481d5a95db256186f0c16540acba57694015d868dae",
+      "rsDisposition": "同意不續被取代的歷史紀錄；不重簽，原bytes保全",
+      "status": "recommendation-not-applied-to-P4",
+      "role": "研究層整理；新內容Claude審；規則／成員本人簽"
+    },
+    {
+      "proposalId": "JC55-approvals-2026-10-09-b-dates-v2",
+      "proposalPath": "docs/specs/imap/proposals/2027-renewal/approvals-2026-10-09-b-dates-v2.json",
+      "target": "lecture/新手投資講座/industry-map/research/approvals/2026-10-09-b-dates-v2.json",
+      "sourceSha256": "459eed2a941c0fc6bc0782a36053fba4ce932baaa67c71ebca5f94b4d922ee48",
+      "rsDisposition": "建議關閉只改日期候選；新規則／新判斷須新批准及審查，不將舊rubric SHA重綁",
+      "status": "recommendation-not-applied-to-P4",
+      "role": "owner-only：五個日期候選關閉及新規則採用；研究／工程依各表補件"
+    },
+    {
+      "proposalId": "JC55-approvals-2026-10-09-b",
+      "proposalPath": "docs/specs/imap/proposals/2027-renewal/approvals-2026-10-09-b.json",
+      "target": "lecture/新手投資講座/industry-map/research/approvals/2026-10-09-b.json",
+      "sourceSha256": "23916497c08fee96d116cdac80b0002bc5a24ecdbb26bdcab80b57aed4d1edd0",
+      "rsDisposition": "同意不續被取代的歷史紀錄；不重簽，原bytes保全",
+      "status": "recommendation-not-applied-to-P4",
+      "role": "研究層整理；新內容Claude審；規則／成員本人簽"
+    },
+    {
+      "proposalId": "JC55-approvals-2026-10-09-c",
+      "proposalPath": "docs/specs/imap/proposals/2027-renewal/approvals-2026-10-09-c.json",
+      "target": "lecture/新手投資講座/industry-map/research/approvals/2026-10-09-c.json",
+      "sourceSha256": "b89442c2977be7c97a4cf750352337fad73b12ca637b1e9d05c7fabd2fa35837",
+      "rsDisposition": "建議關閉只改日期候選；新規則／新判斷須新批准及審查，不將舊rubric SHA重綁",
+      "status": "recommendation-not-applied-to-P4",
+      "role": "owner-only：五個日期候選關閉及新規則採用；研究／工程依各表補件"
+    },
+    {
+      "proposalId": "JC55-judgment-2026-10-08-legacy929",
+      "proposalPath": "docs/specs/imap/proposals/2027-renewal/judgment-2026-10-08-legacy929.json",
+      "target": "lecture/新手投資講座/industry-map/research/judgment/2026-10-08-legacy929.json",
+      "sourceSha256": "cb23f63d7f9c7417bb9ef426a7da4238d21e52891408cea0297a919d6319603c",
+      "rsDisposition": "同意不得展延；逐家重新取得證據，新版只選一條經批准採用鏈，原包歷史保留",
+      "status": "recommendation-not-applied-to-P4",
+      "role": "研究層整理；新內容Claude審；規則／成員本人簽"
+    },
+    {
+      "proposalId": "JC55-judgment-2026-10-09-a",
+      "proposalPath": "docs/specs/imap/proposals/2027-renewal/judgment-2026-10-09-a.json",
+      "target": "lecture/新手投資講座/industry-map/research/judgment/2026-10-09-a.json",
+      "sourceSha256": "9d627e527a60d6d48f5852c60f9a319773d7b93a26ba38689c7b7c66969cf6bc",
+      "rsDisposition": "同意不得展延；逐家重新取得證據，新版只選一條經批准採用鏈，原包歷史保留",
+      "status": "recommendation-not-applied-to-P4",
+      "role": "研究層整理；新內容Claude審；規則／成員本人簽"
+    },
+    {
+      "proposalId": "JC55-judgment-2026-10-09-b",
+      "proposalPath": "docs/specs/imap/proposals/2027-renewal/judgment-2026-10-09-b.json",
+      "target": "lecture/新手投資講座/industry-map/research/judgment/2026-10-09-b.json",
+      "sourceSha256": "149df2172374c78361d32e574218a2eb4851a3d5a8e9dbd2c930c2d72bfe36c7",
+      "rsDisposition": "同意不得展延；逐家重新取得證據，新版只選一條經批准採用鏈，原包歷史保留",
+      "status": "recommendation-not-applied-to-P4",
+      "role": "研究層整理；新內容Claude審；規則／成員本人簽"
+    },
+    {
+      "proposalId": "JC55-judgment-2026-10-09-c",
+      "proposalPath": "docs/specs/imap/proposals/2027-renewal/judgment-2026-10-09-c.json",
+      "target": "lecture/新手投資講座/industry-map/research/judgment/2026-10-09-c.json",
+      "sourceSha256": "52f78cfe2105177691e7e1c4b1fed60dd1893e2ed7bcca95fd253ca0ef6c4c9c",
+      "rsDisposition": "同意不得展延；逐家重新取得證據，新版只選一條經批准採用鏈，原包歷史保留",
+      "status": "recommendation-not-applied-to-P4",
+      "role": "研究層整理；新內容Claude審；規則／成員本人簽"
+    }
+  ],
+  "publicCollection": {
+    "executor": "Assistant t2d",
+    "receiptSha256": "fe2e9189d0e8e9542342bf80b4fbde81c3641629d181ffff336d801a80ecb96c",
+    "pages": [
+      {
+        "id": "company-3231",
+        "url": "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=3231",
+        "startedAt": "2026-11-15T21:03:29.885189+00:00",
+        "finishedAt": "2026-11-15T21:03:30.943706+00:00",
+        "exitCode": 0,
+        "bytes": 14278,
+        "sha256": "8237cf5449cc30f5fbd76900990819d9e3c7ade69f9a73348e1969e1f8e9a2e5",
+        "bodyPath": "company-3231-1.md",
+        "shaMeaning": "rendered Markdown, not HTTP raw bytes",
+        "readingStatus": "captured-needs-followup"
+      },
+      {
+        "id": "company-2345",
+        "url": "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=2345",
+        "startedAt": "2026-11-15T21:03:30.944025+00:00",
+        "finishedAt": "2026-11-15T21:03:31.273300+00:00",
+        "exitCode": 0,
+        "bytes": 2531,
+        "sha256": "1b9685a335d07a97826dc202ba1a9511472d82d238f3dc77f36c4c386e372b6b",
+        "bodyPath": "company-2345-1.md",
+        "shaMeaning": "rendered Markdown, not HTTP raw bytes",
+        "readingStatus": "empty-table-no-date-evidence"
+      },
+      {
+        "id": "company-3017",
+        "url": "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=3017",
+        "startedAt": "2026-11-15T21:03:31.273695+00:00",
+        "finishedAt": "2026-11-15T21:03:31.584063+00:00",
+        "exitCode": 0,
+        "bytes": 2531,
+        "sha256": "1b9685a335d07a97826dc202ba1a9511472d82d238f3dc77f36c4c386e372b6b",
+        "bodyPath": "company-3017-1.md",
+        "shaMeaning": "rendered Markdown, not HTTP raw bytes",
+        "readingStatus": "empty-table-no-date-evidence"
+      },
+      {
+        "id": "company-2344",
+        "url": "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=2344",
+        "startedAt": "2026-11-15T21:03:31.584454+00:00",
+        "finishedAt": "2026-11-15T21:03:31.913098+00:00",
+        "exitCode": 0,
+        "bytes": 2531,
+        "sha256": "1b9685a335d07a97826dc202ba1a9511472d82d238f3dc77f36c4c386e372b6b",
+        "bodyPath": "company-2344-1.md",
+        "shaMeaning": "rendered Markdown, not HTTP raw bytes",
+        "readingStatus": "empty-table-no-date-evidence"
+      },
+      {
+        "id": "company-6213",
+        "url": "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=6213",
+        "startedAt": "2026-11-15T21:03:31.913473+00:00",
+        "finishedAt": "2026-11-15T21:03:32.531304+00:00",
+        "exitCode": 0,
+        "bytes": 14316,
+        "sha256": "64391bc7b47cd638530c9cccd2d059c422b8d08924a38ac712231e8d0b7f170d",
+        "bodyPath": "company-6213-1.md",
+        "shaMeaning": "rendered Markdown, not HTTP raw bytes",
+        "readingStatus": "captured-needs-followup"
+      },
+      {
+        "id": "company-6442",
+        "url": "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=6442",
+        "startedAt": "2026-11-15T21:03:32.532393+00:00",
+        "finishedAt": "2026-11-15T21:03:33.005426+00:00",
+        "exitCode": 0,
+        "bytes": 4360,
+        "sha256": "8ee9e4fcdbca81d9f007282ede08176f9c450e968508124b14505eed34f21ce9",
+        "bodyPath": "company-6442-1.md",
+        "shaMeaning": "rendered Markdown, not HTTP raw bytes",
+        "readingStatus": "empty-table-no-date-evidence"
+      },
+      {
+        "id": "company-3661",
+        "url": "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=3661",
+        "startedAt": "2026-11-15T21:03:33.006095+00:00",
+        "finishedAt": "2026-11-15T21:03:33.601968+00:00",
+        "exitCode": 0,
+        "bytes": 13983,
+        "sha256": "4694728362441821a97f7e37feb33c339f136f90335ef3afeb6bbfdbc5c8f4a6",
+        "bodyPath": "company-3661-1.md",
+        "shaMeaning": "rendered Markdown, not HTTP raw bytes",
+        "readingStatus": "captured-needs-followup"
+      },
+      {
+        "id": "company-6781",
+        "url": "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=6781",
+        "startedAt": "2026-11-15T21:03:33.602480+00:00",
+        "finishedAt": "2026-11-15T21:03:33.937317+00:00",
+        "exitCode": 0,
+        "bytes": 2531,
+        "sha256": "1b9685a335d07a97826dc202ba1a9511472d82d238f3dc77f36c4c386e372b6b",
+        "bodyPath": "company-6781-1.md",
+        "shaMeaning": "rendered Markdown, not HTTP raw bytes",
+        "readingStatus": "empty-table-no-date-evidence"
+      },
+      {
+        "id": "company-1560",
+        "url": "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=1560",
+        "startedAt": "2026-11-15T21:03:33.937926+00:00",
+        "finishedAt": "2026-11-15T21:03:34.271747+00:00",
+        "exitCode": 0,
+        "bytes": 2531,
+        "sha256": "1b9685a335d07a97826dc202ba1a9511472d82d238f3dc77f36c4c386e372b6b",
+        "bodyPath": "company-1560-1.md",
+        "shaMeaning": "rendered Markdown, not HTTP raw bytes",
+        "readingStatus": "empty-table-no-date-evidence"
+      },
+      {
+        "id": "company-2330",
+        "url": "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=2330",
+        "startedAt": "2026-11-15T21:03:34.272487+00:00",
+        "finishedAt": "2026-11-15T21:03:34.620176+00:00",
+        "exitCode": 0,
+        "bytes": 2531,
+        "sha256": "1b9685a335d07a97826dc202ba1a9511472d82d238f3dc77f36c4c386e372b6b",
+        "bodyPath": "company-2330-1.md",
+        "shaMeaning": "rendered Markdown, not HTTP raw bytes",
+        "readingStatus": "empty-table-no-date-evidence"
+      },
+      {
+        "id": "company-3037",
+        "url": "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=3037",
+        "startedAt": "2026-11-15T21:03:34.621034+00:00",
+        "finishedAt": "2026-11-15T21:03:34.983639+00:00",
+        "exitCode": 0,
+        "bytes": 2531,
+        "sha256": "1b9685a335d07a97826dc202ba1a9511472d82d238f3dc77f36c4c386e372b6b",
+        "bodyPath": "company-3037-1.md",
+        "shaMeaning": "rendered Markdown, not HTTP raw bytes",
+        "readingStatus": "empty-table-no-date-evidence"
+      },
+      {
+        "id": "company-1519",
+        "url": "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=1519",
+        "startedAt": "2026-11-15T21:03:34.984410+00:00",
+        "finishedAt": "2026-11-15T21:03:35.326957+00:00",
+        "exitCode": 0,
+        "bytes": 2531,
+        "sha256": "1b9685a335d07a97826dc202ba1a9511472d82d238f3dc77f36c4c386e372b6b",
+        "bodyPath": "company-1519-1.md",
+        "shaMeaning": "rendered Markdown, not HTTP raw bytes",
+        "readingStatus": "empty-table-no-date-evidence"
+      },
+      {
+        "id": "company-2404",
+        "url": "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=2404",
+        "startedAt": "2026-11-15T21:03:35.327633+00:00",
+        "finishedAt": "2026-11-15T21:03:35.658631+00:00",
+        "exitCode": 0,
+        "bytes": 2531,
+        "sha256": "1b9685a335d07a97826dc202ba1a9511472d82d238f3dc77f36c4c386e372b6b",
+        "bodyPath": "company-2404-1.md",
+        "shaMeaning": "rendered Markdown, not HTTP raw bytes",
+        "readingStatus": "empty-table-no-date-evidence"
+      },
+      {
+        "id": "company-2327",
+        "url": "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=2327",
+        "startedAt": "2026-11-15T21:03:35.659261+00:00",
+        "finishedAt": "2026-11-15T21:03:36.012175+00:00",
+        "exitCode": 0,
+        "bytes": 2531,
+        "sha256": "1b9685a335d07a97826dc202ba1a9511472d82d238f3dc77f36c4c386e372b6b",
+        "bodyPath": "company-2327-1.md",
+        "shaMeaning": "rendered Markdown, not HTTP raw bytes",
+        "readingStatus": "empty-table-no-date-evidence"
+      },
+      {
+        "id": "company-6446",
+        "url": "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=6446",
+        "startedAt": "2026-11-15T21:03:36.012822+00:00",
+        "finishedAt": "2026-11-15T21:03:36.329403+00:00",
+        "exitCode": 0,
+        "bytes": 2531,
+        "sha256": "1b9685a335d07a97826dc202ba1a9511472d82d238f3dc77f36c4c386e372b6b",
+        "bodyPath": "company-6446-1.md",
+        "shaMeaning": "rendered Markdown, not HTTP raw bytes",
+        "readingStatus": "empty-table-no-date-evidence"
+      },
+      {
+        "id": "company-2883",
+        "url": "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=2883",
+        "startedAt": "2026-11-15T21:03:36.330107+00:00",
+        "finishedAt": "2026-11-15T21:03:36.654676+00:00",
+        "exitCode": 0,
+        "bytes": 2531,
+        "sha256": "1b9685a335d07a97826dc202ba1a9511472d82d238f3dc77f36c4c386e372b6b",
+        "bodyPath": "company-2883-1.md",
+        "shaMeaning": "rendered Markdown, not HTTP raw bytes",
+        "readingStatus": "empty-table-no-date-evidence"
+      },
+      {
+        "id": "company-3029",
+        "url": "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=3029",
+        "startedAt": "2026-11-15T21:03:36.655528+00:00",
+        "finishedAt": "2026-11-15T21:03:36.998737+00:00",
+        "exitCode": 0,
+        "bytes": 2531,
+        "sha256": "1b9685a335d07a97826dc202ba1a9511472d82d238f3dc77f36c4c386e372b6b",
+        "bodyPath": "company-3029-1.md",
+        "shaMeaning": "rendered Markdown, not HTTP raw bytes",
+        "readingStatus": "empty-table-no-date-evidence"
+      },
+      {
+        "id": "company-6782",
+        "url": "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=6782",
+        "startedAt": "2026-11-15T21:03:36.999413+00:00",
+        "finishedAt": "2026-11-15T21:03:37.358823+00:00",
+        "exitCode": 0,
+        "bytes": 2531,
+        "sha256": "1b9685a335d07a97826dc202ba1a9511472d82d238f3dc77f36c4c386e372b6b",
+        "bodyPath": "company-6782-1.md",
+        "shaMeaning": "rendered Markdown, not HTTP raw bytes",
+        "readingStatus": "empty-table-no-date-evidence"
+      },
+      {
+        "id": "company-1303",
+        "url": "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=1303",
+        "startedAt": "2026-11-15T21:03:37.359441+00:00",
+        "finishedAt": "2026-11-15T21:03:37.815737+00:00",
+        "exitCode": 0,
+        "bytes": 4360,
+        "sha256": "25ae14bb05e7d76b6368aec367422c896e72d7cd3786cc4299117c8f396ceea9",
+        "bodyPath": "company-1303-1.md",
+        "shaMeaning": "rendered Markdown, not HTTP raw bytes",
+        "readingStatus": "empty-table-no-date-evidence"
+      },
+      {
+        "id": "company-3491",
+        "url": "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=3491",
+        "startedAt": "2026-11-15T21:03:37.816581+00:00",
+        "finishedAt": "2026-11-15T21:03:38.416284+00:00",
+        "exitCode": 0,
+        "bytes": 4360,
+        "sha256": "fb6a901ff9766fa5a5ea1755a6e014d85ef70571c634f28e442541f19e0361d4",
+        "bodyPath": "company-3491-1.md",
+        "shaMeaning": "rendered Markdown, not HTTP raw bytes",
+        "readingStatus": "empty-table-no-date-evidence"
+      },
+      {
+        "id": "2330-calendar",
+        "url": "https://investor.tsmc.com/english/financial-calendar",
+        "startedAt": "2026-11-15T21:03:38.417257+00:00",
+        "finishedAt": "2026-11-15T21:03:40.247885+00:00",
+        "exitCode": 0,
+        "bytes": 65388,
+        "sha256": "97ac7f68ba5259b714b7e33357f10c510ebf50c6221f932d94824ab1172d121a",
+        "bodyPath": "2330-calendar-1.md",
+        "shaMeaning": "rendered Markdown, not HTTP raw bytes",
+        "readingStatus": "captured-needs-followup"
+      },
+      {
+        "id": "3661-news",
+        "url": "https://www.alchip.com/en/Newsroom",
+        "startedAt": "2026-11-15T21:03:40.248786+00:00",
+        "finishedAt": "2026-11-15T21:03:44.284420+00:00",
+        "exitCode": 0,
+        "bytes": 34548,
+        "sha256": "9c85406b88c2ecbd1bf54d858e439b0046f1eb6f0a96c4cb2a830ad7cd6e72f3",
+        "bodyPath": "3661-news-1.md",
+        "shaMeaning": "rendered Markdown, not HTTP raw bytes",
+        "readingStatus": "captured-needs-followup"
+      },
+      {
+        "id": "6781-ir",
+        "url": "https://www.advancedenergysolution.com.tw/download.php?lang=tw&tb=6",
+        "startedAt": "2026-11-15T21:03:44.285412+00:00",
+        "finishedAt": "2026-11-15T21:03:49.842185+00:00",
+        "exitCode": 0,
+        "bytes": 9989,
+        "sha256": "338238548a1ed8008aa537e1cd9f2a7657a87b72e1f579ea1d4ea7727b40f85c",
+        "bodyPath": "6781-ir-1.md",
+        "shaMeaning": "rendered Markdown, not HTTP raw bytes",
+        "readingStatus": "captured-needs-followup"
+      },
+      {
+        "id": "1560-ir",
+        "url": "https://www.kinik.com.tw/zh-tw/Investor/Conference.html",
+        "startedAt": "2026-11-15T21:03:49.842969+00:00",
+        "finishedAt": "2026-11-15T21:03:50.401185+00:00",
+        "exitCode": 0,
+        "bytes": 11744,
+        "sha256": "01650dcc80ea0463af36cea2fc55083837d2443cc39f553c664ae1f68910da60",
+        "bodyPath": "1560-ir-1.md",
+        "shaMeaning": "rendered Markdown, not HTTP raw bytes",
+        "readingStatus": "captured-needs-followup"
+      },
+      {
+        "id": "1519-ir",
+        "url": "https://www.fortune.com.tw/tw/Investor_news.aspx",
+        "startedAt": "2026-11-15T21:03:50.402167+00:00",
+        "finishedAt": "2026-11-15T21:03:51.756289+00:00",
+        "exitCode": 0,
+        "bytes": 453035,
+        "sha256": "85ac5c8165665041b5112f2f2da6c8693e4409c84e5e7f0acf9a7e1eef529c99",
+        "bodyPath": "1519-ir-1.md",
+        "shaMeaning": "rendered Markdown, not HTTP raw bytes",
+        "readingStatus": "captured-needs-followup"
+      },
+      {
+        "id": "2404-ir",
+        "url": "https://www.uisco.com.tw/left.htm",
+        "startedAt": "2026-11-15T21:03:51.757553+00:00",
+        "finishedAt": "2026-11-15T21:03:51.867988+00:00",
+        "exitCode": 0,
+        "bytes": 1645,
+        "sha256": "8598cbe53de6b02bfda32597e32acfb3421ff9f5e2e13cef4e18549e9513d8e0",
+        "bodyPath": "2404-ir-1.md",
+        "shaMeaning": "rendered Markdown, not HTTP raw bytes",
+        "readingStatus": "navigation-only"
+      },
+      {
+        "id": "2883-ir",
+        "url": "https://kgi.irpro.co/tw/index.php",
+        "startedAt": "2026-11-15T21:03:51.868739+00:00",
+        "finishedAt": "2026-11-15T21:03:53.178960+00:00",
+        "exitCode": 0,
+        "bytes": 8459,
+        "sha256": "2ac1b2f12808779fd0a875f8fc5ffef7dcbdf480fe09553fcb302f0375acd78d",
+        "bodyPath": "2883-ir-1.md",
+        "shaMeaning": "rendered Markdown, not HTTP raw bytes",
+        "readingStatus": "captured-needs-followup"
+      },
+      {
+        "id": "1303-ir",
+        "url": "https://www.npc.com.tw/j2npc/zhtw/investor",
+        "startedAt": "2026-11-15T21:03:53.179736+00:00",
+        "finishedAt": "2026-11-15T21:03:53.289294+00:00",
+        "exitCode": 0,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bodyPath": "1303-ir-1.md",
+        "shaMeaning": "rendered Markdown, not HTTP raw bytes",
+        "readingStatus": "empty-response"
+      }
+    ],
+    "notProven": "actual 2027H1 filing/conference dates; event profit bridge"
+  },
+  "companies": [
+    {
+      "code": "3231",
+      "name": "緯創",
+      "lawClass": "domestic-listed-or-otc",
+      "officialSources": [
+        "https://mops.twse.com.tw/",
+        "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=3231"
+      ],
+      "collectionPageIds": [
+        "company-3231"
+      ],
+      "actualAnnualFilingDate": null,
+      "actualQ1FilingDate": null,
+      "legalDeadlineStatus": "pending-official-law-readback",
+      "annualDeadline": null,
+      "q1Deadline": null,
+      "collectionCutoff": "2026-12-14",
+      "reviewCutoff": "2026-12-15",
+      "finalUseCutoff": "2027-01-04",
+      "recheckTrigger": "新公告／新財報／預定法說／來源更正即重查；使用前補官方原件；期限不是實際日期",
+      "firstCollectionReading": "TWSE列2026-11-11董事會通過Q3財報標題；不是完整核閱原件／實際申報日。2027時程未取得。"
+    },
+    {
+      "code": "2345",
+      "name": "智邦",
+      "lawClass": "domestic-listed-or-otc",
+      "officialSources": [
+        "https://mops.twse.com.tw/",
+        "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=2345"
+      ],
+      "collectionPageIds": [
+        "company-2345"
+      ],
+      "actualAnnualFilingDate": null,
+      "actualQ1FilingDate": null,
+      "legalDeadlineStatus": "pending-official-law-readback",
+      "annualDeadline": null,
+      "q1Deadline": null,
+      "collectionCutoff": "2026-12-14",
+      "reviewCutoff": "2026-12-15",
+      "finalUseCutoff": "2027-01-04",
+      "recheckTrigger": "新公告／新財報／預定法說／來源更正即重查；使用前補官方原件；期限不是實際日期",
+      "firstCollectionReading": "TWSE公司頁為空表；本輪沒有取得2027H1官方日期。"
+    },
+    {
+      "code": "3017",
+      "name": "奇鋐",
+      "lawClass": "domestic-listed-or-otc",
+      "officialSources": [
+        "https://mops.twse.com.tw/",
+        "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=3017"
+      ],
+      "collectionPageIds": [
+        "company-3017"
+      ],
+      "actualAnnualFilingDate": null,
+      "actualQ1FilingDate": null,
+      "legalDeadlineStatus": "pending-official-law-readback",
+      "annualDeadline": null,
+      "q1Deadline": null,
+      "collectionCutoff": "2026-12-14",
+      "reviewCutoff": "2026-12-15",
+      "finalUseCutoff": "2027-01-04",
+      "recheckTrigger": "新公告／新財報／預定法說／來源更正即重查；使用前補官方原件；期限不是實際日期",
+      "firstCollectionReading": "TWSE公司頁為空表；本輪沒有取得2027H1官方日期。"
+    },
+    {
+      "code": "2344",
+      "name": "華邦電",
+      "lawClass": "domestic-listed-or-otc",
+      "officialSources": [
+        "https://mops.twse.com.tw/",
+        "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=2344"
+      ],
+      "collectionPageIds": [
+        "company-2344"
+      ],
+      "actualAnnualFilingDate": null,
+      "actualQ1FilingDate": null,
+      "legalDeadlineStatus": "pending-official-law-readback",
+      "annualDeadline": null,
+      "q1Deadline": null,
+      "collectionCutoff": "2026-12-14",
+      "reviewCutoff": "2026-12-15",
+      "finalUseCutoff": "2027-01-04",
+      "recheckTrigger": "新公告／新財報／預定法說／來源更正即重查；使用前補官方原件；期限不是實際日期",
+      "firstCollectionReading": "TWSE公司頁為空表；本輪沒有取得2027H1官方日期。"
+    },
+    {
+      "code": "6213",
+      "name": "聯茂",
+      "lawClass": "domestic-listed-or-otc",
+      "officialSources": [
+        "https://mops.twse.com.tw/",
+        "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=6213"
+      ],
+      "collectionPageIds": [
+        "company-6213"
+      ],
+      "actualAnnualFilingDate": null,
+      "actualQ1FilingDate": null,
+      "legalDeadlineStatus": "pending-official-law-readback",
+      "annualDeadline": null,
+      "q1Deadline": null,
+      "collectionCutoff": "2026-12-14",
+      "reviewCutoff": "2026-12-15",
+      "finalUseCutoff": "2027-01-04",
+      "recheckTrigger": "新公告／新財報／預定法說／來源更正即重查；使用前補官方原件；期限不是實際日期",
+      "firstCollectionReading": "TWSE列2026-11-06董事會通過Q3財報標題；需再取原件。2027時程未取得。"
+    },
+    {
+      "code": "6442",
+      "name": "光聖",
+      "lawClass": "domestic-listed-or-otc",
+      "officialSources": [
+        "https://mops.twse.com.tw/",
+        "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=6442"
+      ],
+      "collectionPageIds": [
+        "company-6442"
+      ],
+      "actualAnnualFilingDate": null,
+      "actualQ1FilingDate": null,
+      "legalDeadlineStatus": "pending-official-law-readback",
+      "annualDeadline": null,
+      "q1Deadline": null,
+      "collectionCutoff": "2026-12-14",
+      "reviewCutoff": "2026-12-15",
+      "finalUseCutoff": "2027-01-04",
+      "recheckTrigger": "新公告／新財報／預定法說／來源更正即重查；使用前補官方原件；期限不是實際日期",
+      "firstCollectionReading": "TWSE空表，不能推論公司未公告。"
+    },
+    {
+      "code": "3661",
+      "name": "世芯-KY",
+      "lawClass": "KY",
+      "officialSources": [
+        "https://mops.twse.com.tw/",
+        "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=3661"
+      ],
+      "collectionPageIds": [
+        "company-3661",
+        "3661-news"
+      ],
+      "actualAnnualFilingDate": null,
+      "actualQ1FilingDate": null,
+      "legalDeadlineStatus": "pending-official-law-readback",
+      "annualDeadline": null,
+      "q1Deadline": null,
+      "collectionCutoff": "2026-12-14",
+      "reviewCutoff": "2026-12-15",
+      "finalUseCutoff": "2027-01-04",
+      "recheckTrigger": "新公告／新財報／預定法說／來源更正即重查；使用前補官方原件；期限不是實際日期",
+      "firstCollectionReading": "TWSE列2026-11-06董事會通過Q3財報及法說預告；Newsroom頁未提供新H1日期。"
+    },
+    {
+      "code": "6781",
+      "name": "AES-KY",
+      "lawClass": "KY",
+      "officialSources": [
+        "https://mops.twse.com.tw/",
+        "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=6781"
+      ],
+      "collectionPageIds": [
+        "company-6781",
+        "6781-ir"
+      ],
+      "actualAnnualFilingDate": null,
+      "actualQ1FilingDate": null,
+      "legalDeadlineStatus": "pending-official-law-readback",
+      "annualDeadline": null,
+      "q1Deadline": null,
+      "collectionCutoff": "2026-12-14",
+      "reviewCutoff": "2026-12-15",
+      "finalUseCutoff": "2027-01-04",
+      "recheckTrigger": "新公告／新財報／預定法說／來源更正即重查；使用前補官方原件；期限不是實際日期",
+      "firstCollectionReading": "公司IR列2026-11-06法人說明會與舊季檔案；未取得2027財報／法說預定日。"
+    },
+    {
+      "code": "1560",
+      "name": "中砂",
+      "lawClass": "domestic-listed-or-otc",
+      "officialSources": [
+        "https://mops.twse.com.tw/",
+        "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=1560"
+      ],
+      "collectionPageIds": [
+        "company-1560",
+        "1560-ir"
+      ],
+      "actualAnnualFilingDate": null,
+      "actualQ1FilingDate": null,
+      "legalDeadlineStatus": "pending-official-law-readback",
+      "annualDeadline": null,
+      "q1Deadline": null,
+      "collectionCutoff": "2026-12-14",
+      "reviewCutoff": "2026-12-15",
+      "finalUseCutoff": "2027-01-04",
+      "recheckTrigger": "新公告／新財報／預定法說／來源更正即重查；使用前補官方原件；期限不是實際日期",
+      "firstCollectionReading": "官網列2026-11月投資論壇及2026Q3簡報連結；2027H1日程未取得。"
+    },
+    {
+      "code": "2330",
+      "name": "台積電",
+      "lawClass": "domestic-listed-or-otc",
+      "officialSources": [
+        "https://mops.twse.com.tw/",
+        "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=2330"
+      ],
+      "collectionPageIds": [
+        "company-2330",
+        "2330-calendar"
+      ],
+      "actualAnnualFilingDate": null,
+      "actualQ1FilingDate": null,
+      "legalDeadlineStatus": "pending-official-law-readback",
+      "annualDeadline": null,
+      "q1Deadline": null,
+      "collectionCutoff": "2026-12-14",
+      "reviewCutoff": "2026-12-15",
+      "finalUseCutoff": "2027-01-04",
+      "recheckTrigger": "新公告／新財報／預定法說／來源更正即重查；使用前補官方原件；期限不是實際日期",
+      "firstCollectionReading": "官方日曆列2027-01-08 13:30十二月月營收；財報申報／2027法說日未取得，不當成催化加分。"
+    },
+    {
+      "code": "3037",
+      "name": "欣興",
+      "lawClass": "domestic-listed-or-otc",
+      "officialSources": [
+        "https://mops.twse.com.tw/",
+        "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=3037"
+      ],
+      "collectionPageIds": [
+        "company-3037"
+      ],
+      "actualAnnualFilingDate": null,
+      "actualQ1FilingDate": null,
+      "legalDeadlineStatus": "pending-official-law-readback",
+      "annualDeadline": null,
+      "q1Deadline": null,
+      "collectionCutoff": "2026-12-14",
+      "reviewCutoff": "2026-12-15",
+      "finalUseCutoff": "2027-01-04",
+      "recheckTrigger": "新公告／新財報／預定法說／來源更正即重查；使用前補官方原件；期限不是實際日期",
+      "firstCollectionReading": "TWSE公司頁為空表；本輪沒有取得2027H1官方日期。"
+    },
+    {
+      "code": "1519",
+      "name": "華城",
+      "lawClass": "domestic-listed-or-otc",
+      "officialSources": [
+        "https://mops.twse.com.tw/",
+        "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=1519"
+      ],
+      "collectionPageIds": [
+        "company-1519",
+        "1519-ir"
+      ],
+      "actualAnnualFilingDate": null,
+      "actualQ1FilingDate": null,
+      "legalDeadlineStatus": "pending-official-law-readback",
+      "annualDeadline": null,
+      "q1Deadline": null,
+      "collectionCutoff": "2026-12-14",
+      "reviewCutoff": "2026-12-15",
+      "finalUseCutoff": "2027-01-04",
+      "recheckTrigger": "新公告／新財報／預定法說／來源更正即重查；使用前補官方原件；期限不是實際日期",
+      "firstCollectionReading": "IR有2026-11-03台中廠投資新聞澄清；未見可據以確認Q1/Q2投產日期的新證據。"
+    },
+    {
+      "code": "2404",
+      "name": "漢唐",
+      "lawClass": "domestic-listed-or-otc",
+      "officialSources": [
+        "https://mops.twse.com.tw/",
+        "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=2404"
+      ],
+      "collectionPageIds": [
+        "company-2404",
+        "2404-ir"
+      ],
+      "actualAnnualFilingDate": null,
+      "actualQ1FilingDate": null,
+      "legalDeadlineStatus": "pending-official-law-readback",
+      "annualDeadline": null,
+      "q1Deadline": null,
+      "collectionCutoff": "2026-12-14",
+      "reviewCutoff": "2026-12-15",
+      "finalUseCutoff": "2027-01-04",
+      "recheckTrigger": "新公告／新財報／預定法說／來源更正即重查；使用前補官方原件；期限不是實際日期",
+      "firstCollectionReading": "IR頁為導航，雖有2026法說連結，未讀下一層，不能當成H1日期證據。"
+    },
+    {
+      "code": "2327",
+      "name": "國巨",
+      "lawClass": "domestic-listed-or-otc",
+      "officialSources": [
+        "https://mops.twse.com.tw/",
+        "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=2327"
+      ],
+      "collectionPageIds": [
+        "company-2327"
+      ],
+      "actualAnnualFilingDate": null,
+      "actualQ1FilingDate": null,
+      "legalDeadlineStatus": "pending-official-law-readback",
+      "annualDeadline": null,
+      "q1Deadline": null,
+      "collectionCutoff": "2026-12-14",
+      "reviewCutoff": "2026-12-15",
+      "finalUseCutoff": "2027-01-04",
+      "recheckTrigger": "新公告／新財報／預定法說／來源更正即重查；使用前補官方原件；期限不是實際日期",
+      "firstCollectionReading": "TWSE公司頁為空表；本輪沒有取得2027H1官方日期。"
+    },
+    {
+      "code": "6446",
+      "name": "藥華藥",
+      "lawClass": "domestic-listed-or-otc",
+      "officialSources": [
+        "https://mops.twse.com.tw/",
+        "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=6446"
+      ],
+      "collectionPageIds": [
+        "company-6446"
+      ],
+      "actualAnnualFilingDate": null,
+      "actualQ1FilingDate": null,
+      "legalDeadlineStatus": "pending-official-law-readback",
+      "annualDeadline": null,
+      "q1Deadline": null,
+      "collectionCutoff": "2026-12-14",
+      "reviewCutoff": "2026-12-15",
+      "finalUseCutoff": "2027-01-04",
+      "recheckTrigger": "新公告／新財報／預定法說／來源更正即重查；使用前補官方原件；期限不是實際日期",
+      "firstCollectionReading": "TWSE公司頁為空表；本輪沒有取得2027H1官方日期。"
+    },
+    {
+      "code": "2883",
+      "name": "凱基金",
+      "lawClass": "financial-holding",
+      "officialSources": [
+        "https://mops.twse.com.tw/",
+        "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=2883"
+      ],
+      "collectionPageIds": [
+        "company-2883",
+        "2883-ir"
+      ],
+      "actualAnnualFilingDate": null,
+      "actualQ1FilingDate": null,
+      "legalDeadlineStatus": "pending-official-law-readback",
+      "annualDeadline": null,
+      "q1Deadline": null,
+      "collectionCutoff": "2026-12-14",
+      "reviewCutoff": "2026-12-15",
+      "finalUseCutoff": "2027-01-04",
+      "recheckTrigger": "新公告／新財報／預定法說／來源更正即重查；使用前補官方原件；期限不是實際日期",
+      "firstCollectionReading": "IR已列2026Q3財報檔案連結；未讀PDF內容或核對申報日，2027日程未取得。"
+    },
+    {
+      "code": "3029",
+      "name": "零壹",
+      "lawClass": "domestic-listed-or-otc",
+      "officialSources": [
+        "https://mops.twse.com.tw/",
+        "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=3029"
+      ],
+      "collectionPageIds": [
+        "company-3029"
+      ],
+      "actualAnnualFilingDate": null,
+      "actualQ1FilingDate": null,
+      "legalDeadlineStatus": "pending-official-law-readback",
+      "annualDeadline": null,
+      "q1Deadline": null,
+      "collectionCutoff": "2026-12-14",
+      "reviewCutoff": "2026-12-15",
+      "finalUseCutoff": "2027-01-04",
+      "recheckTrigger": "新公告／新財報／預定法說／來源更正即重查；使用前補官方原件；期限不是實際日期",
+      "firstCollectionReading": "TWSE公司頁為空表；本輪沒有取得2027H1官方日期。"
+    },
+    {
+      "code": "6782",
+      "name": "視陽",
+      "lawClass": "domestic-listed-or-otc",
+      "officialSources": [
+        "https://mops.twse.com.tw/",
+        "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=6782"
+      ],
+      "collectionPageIds": [
+        "company-6782"
+      ],
+      "actualAnnualFilingDate": null,
+      "actualQ1FilingDate": null,
+      "legalDeadlineStatus": "pending-official-law-readback",
+      "annualDeadline": null,
+      "q1Deadline": null,
+      "collectionCutoff": "2026-12-14",
+      "reviewCutoff": "2026-12-15",
+      "finalUseCutoff": "2027-01-04",
+      "recheckTrigger": "新公告／新財報／預定法說／來源更正即重查；使用前補官方原件；期限不是實際日期",
+      "firstCollectionReading": "TWSE公司頁為空表；本輪沒有取得2027H1官方日期。"
+    },
+    {
+      "code": "1303",
+      "name": "南亞",
+      "lawClass": "domestic-listed-or-otc",
+      "officialSources": [
+        "https://mops.twse.com.tw/",
+        "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=1303"
+      ],
+      "collectionPageIds": [
+        "company-1303",
+        "1303-ir"
+      ],
+      "actualAnnualFilingDate": null,
+      "actualQ1FilingDate": null,
+      "legalDeadlineStatus": "pending-official-law-readback",
+      "annualDeadline": null,
+      "q1Deadline": null,
+      "collectionCutoff": "2026-12-14",
+      "reviewCutoff": "2026-12-15",
+      "finalUseCutoff": "2027-01-04",
+      "recheckTrigger": "新公告／新財報／預定法說／來源更正即重查；使用前補官方原件；期限不是實際日期",
+      "firstCollectionReading": "TWSE空表、公司IR0 bytes；本輪未取得可確認跨年投產的新原件。"
+    },
+    {
+      "code": "3491",
+      "name": "昇達科",
+      "lawClass": "domestic-listed-or-otc",
+      "officialSources": [
+        "https://mops.twse.com.tw/",
+        "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=3491"
+      ],
+      "collectionPageIds": [
+        "company-3491"
+      ],
+      "actualAnnualFilingDate": null,
+      "actualQ1FilingDate": null,
+      "legalDeadlineStatus": "pending-official-law-readback",
+      "annualDeadline": null,
+      "q1Deadline": null,
+      "collectionCutoff": "2026-12-14",
+      "reviewCutoff": "2026-12-15",
+      "finalUseCutoff": "2027-01-04",
+      "recheckTrigger": "新公告／新財報／預定法說／來源更正即重查；使用前補官方原件；期限不是實際日期",
+      "firstCollectionReading": "TWSE空表；此股需另核TPEx／MOPS入口，不能把TWSE無資料當未公告。"
+    }
   ]
 }

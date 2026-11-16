@@ -1,6 +1,6 @@
 # 產業地圖 2027 跨年重審回覆（RS-29）
 
-本人可把本案與 JC-54 合成 **6 項決策** 一次看完；其中新規則的季度、有效期、日曆與採用基準要本人親定，來源補查與一般證據重審由研究層處理，格式及採用鏈仍要等 P4 工程。這份文件只供簽核候選方案，沒有延長任何舊證據；**2027-06-30（星期三） 未批准，2027 流程尚不可宣稱可發布**。下方先列本人決策表，再列逐公司補件與逐規則判定。
+本人現在可一次審閱並簽 **O1～O5 共5項內容方向**；O6的實際遷移批准要等工程交exact bytes，所以6項還不能全部生效。工程對口已回覆，採用鏈仍待排。其中新規則的季度、有效期、日曆與採用基準要本人親定，來源補查與一般證據重審由研究層處理，格式及採用鏈仍要等 P4 工程。這份文件只供簽核候選方案，沒有延長任何舊證據；**2027-06-30（星期三） 未批准，2027 流程尚不可宣稱可發布**。下方先列本人決策表，再列逐公司補件與逐規則判定。
 
 查核截至：2026-11-16（星期一）。本任務不重算目標價、不給買賣建議，不把 2027 預定日期當成已發生；尚無一家公司取得可直接採用的 2027 新研究批准。
 
@@ -13,7 +13,7 @@ owner-only 指只有本人或本人書面指定的自然人能批准；本表全
 | O1 通則與歷史 | 建議保留四因子權重、正負估值級距、精度、席位及同分規則；兩份舊 rubric 原件與所有舊包原 bytes 留歷史，不改寫 legacy 重現、不再要求舊 a／b approval 重簽。 | 通則本身沿既有 R001／R011；把它們帶入新 rubric 的整包採用仍由本人決定。附錄 107 項含每項原值、定位與檔案 SHA。 |
 | O2 財因子季度 | 建議第一個新版本採 **2026Q2→2026Q3**，同口徑單季營業利益；金融業仍用單季淨收益及淨利雙條件。新年度財報尚未到齊時，不先填 2026Q4 或 2027Q1。 | 核准 N03～N06 的精確新文字與季度。後續換到 Q3→Q4、Q4→2027Q1 要另有逐欄位規則提案與本人簽核，不授權自動滾季。 |
 | O3 催化季度 | 建議先採 **2027Q1**，`majorGaps` 的「缺Q4事件」改「缺2027Q1事件」。2027Q2 另案；不把 H1 展望算成具名 Q1 日期。 | 核准 N07／N08；現有 20 項催化在四包共 80 筆都要重查，不直接複用原 true／false。例行法說與除息日期本身不代表獲利催化。 |
-| O4 新版本與效期 | 建議獨立新檔 `2027-01-04-negval-q1-candidate`，候選 `effectiveFrom=2027-01-04（星期一）`、`effectiveTo=2027-03-31（星期三）`；實際批准若較晚，起日不得早於可回查的新採用授權。**2027-03-31（星期三） 也未批准**，不把 2027-06-30（星期三） 當預設。 | 核准 N01／N02／N09～N13 的方案與實際新裁示；工程要先支援新 version、季度及效期。若本人選半年，仍須另補 Q2 規則與證據，不只把日期改長。 |
+| O4 新版本與效期 | 建議獨立新檔 `2027-01-04-negval-q1-candidate`，候選 `effectiveFrom=2027-01-04（星期一）`、`effectiveTo=2027-03-31（星期三）`；實際批准若較晚，起日不得早於可回查的新採用授權。**2027-03-31（星期三） 也未批准**，不把 2027-06-30（星期三） 當預設。 | 核准 N01／N02／N09～N13、逐證據效期取最早重驗點的政策建議，以及關閉JC-55五個只改日期候選；工程要先支援新 version、季度及效期。若本人選半年，仍須另補 Q2 規則與證據，不只把日期改長。 |
 | O5 JC-54 官方日曆 | 同次簽核 **JC-54-2027-calendar** 的 exact 提案；原件 3463 bytes，SHA `5e534be7086049d6cfaa8ea949f32265cc8c58d4745571569d734059c7d038c8`；日曆提案 SHA `96e176cbfe07092069095ff845366b6264f9d617ede03733ccc4bc0522228522`。 | 已讀 JC-54 的 source-verified 提案及 open 收據，並在本次重算 bytes/hash；這是本機回驗，不是本次重新上網取證。尚未 adopted；工程另做雙年日曆採用，不能連帶續研究。 |
 | O6 正式採用與例外 | 本次可決定「證據未齊保留待新財報、不得恢復 priority」，不核准部署。工程交出實際新 bundle／rubric／review／proposal／baseline 的完整 SHA 後，再把 **確定版本的遷移基準** 交本人批准。 | baseline exact bytes 尚缺，所以 O6 的採用子項目前**不能簽成已完成**。代表股／members／方向本次建議不改；若後續要換、或改華邦電分支、凱基金 PB、視陽／南亞的特殊估值選項，另列本人專屬決策。 |
 
@@ -23,9 +23,27 @@ owner-only 指只有本人或本人書面指定的自然人能批准；本表全
 
 本 repo 的 `RESEARCH.md` 明定到期資料待重驗、不得用 commit 日冒充資料日；`research/docs/harness-evolution/final-design.md:16–22` 明定模型不能自行改或採用 rubric／judgment。IMAP-R003 的例外仍把 IMAP 原判斷放 P4；所以本案只在 RS 寫回覆，不把 P4 frozen-inputs 或本文件升成第二份採用正本。
 
-P4 只讀快照：JC-55 HEAD `d7c62f8d92daa02d73a1d5ba08bc0b44a98a8797`；JC-54 HEAD `f6eed9415c3c2782a88b4adc68371f70deb554d3`。完整來源檔案 SHA、每條規則與全部 480 筆定位在 [inventory.json](inventory.json)，不是可匯入的 approval。來源改動須重讀，不能用任務名稱代替版本。
+P4 只讀快照：JC-55 HEAD `d7c62f8d92daa02d73a1d5ba08bc0b44a98a8797`；JC-54 HEAD `f6eed9415c3c2782a88b4adc68371f70deb554d3`。完整來源檔案 SHA、每條規則與全部 480 筆定位在 [inventory.json](inventory.json)，不是可匯入的 approval。原工作樹已在續接期間退役，因此查核改從P4 Git固定commit讀bytes；主線更新另記，不把歷史版本當目前契約。
 
 IMAP-R019 原文的可執行範圍是逐家財報更新、依 §4.5 每週二審核、不自動展延；「因子／催化／估值窗口走 Claude 審查檔；代表股、方向、規則仍本人專屬」。四個舊版本一律保留歷史。一般資料來源更新由研究層提出、獨立 Claude 審；新季度與新有效期是規則變更，不能當成研究層可自行決定。
+
+## JC-55 全部11份提案逐案回覆（未回寫P4）
+
+以下對應JC-55 manifest；5份只改日期候選建議關閉，4份判斷包改走新證據提案，2份被取代的歷史批准不續。這是RS的處置建議，不代表P4的open狀態已被改寫；O4請本人明確決定關閉5案，P4再依採用依賴另建新案。
+
+| JC-55 proposal ID／檔案 | 目標原件SHA256 | RS處置／角色 |
+| --- | --- | --- |
+| `JC55-rubric-2026-09-27-legacy929`／`rubric-2026-09-27-legacy929.json` | `00a522e7c6a0027e2346e49ee4153b605114b3056354d9066d8ff75b90314ad5` | 建議關閉只改日期候選；以N01～N13新內容案取代；原件保留歷史；owner-only：五個日期候選關閉及新規則採用；研究／工程依各表補件 |
+| `JC55-rubric-2026-10-09-negval`／`rubric-2026-10-09-negval.json` | `a8dedafa389b69bcbd1ef42ac447cb53c6d47ad6c929b8d7f28a77dddd78e633` | 建議關閉只改日期候選；以N01～N13新內容案取代；原件保留歷史；owner-only：五個日期候選關閉及新規則採用；研究／工程依各表補件 |
+| `JC55-approvals-2026-10-09-a-dates-v2`／`approvals-2026-10-09-a-dates-v2.json` | `f17a409aad1cd2076594c61a0acc912ccdf7c0a8c940c42cccc6e3a0a0bfae14` | 建議關閉只改日期候選；新規則／新判斷須新批准及審查，不將舊rubric SHA重綁；owner-only：五個日期候選關閉及新規則採用；研究／工程依各表補件 |
+| `JC55-approvals-2026-10-09-a`／`approvals-2026-10-09-a.json` | `3a42119151220a1cde07a481d5a95db256186f0c16540acba57694015d868dae` | 同意不續被取代的歷史紀錄；不重簽，原bytes保全；研究層整理；新內容Claude審；規則／成員本人簽 |
+| `JC55-approvals-2026-10-09-b-dates-v2`／`approvals-2026-10-09-b-dates-v2.json` | `459eed2a941c0fc6bc0782a36053fba4ce932baaa67c71ebca5f94b4d922ee48` | 建議關閉只改日期候選；新規則／新判斷須新批准及審查，不將舊rubric SHA重綁；owner-only：五個日期候選關閉及新規則採用；研究／工程依各表補件 |
+| `JC55-approvals-2026-10-09-b`／`approvals-2026-10-09-b.json` | `23916497c08fee96d116cdac80b0002bc5a24ecdbb26bdcab80b57aed4d1edd0` | 同意不續被取代的歷史紀錄；不重簽，原bytes保全；研究層整理；新內容Claude審；規則／成員本人簽 |
+| `JC55-approvals-2026-10-09-c`／`approvals-2026-10-09-c.json` | `b89442c2977be7c97a4cf750352337fad73b12ca637b1e9d05c7fabd2fa35837` | 建議關閉只改日期候選；新規則／新判斷須新批准及審查，不將舊rubric SHA重綁；owner-only：五個日期候選關閉及新規則採用；研究／工程依各表補件 |
+| `JC55-judgment-2026-10-08-legacy929`／`judgment-2026-10-08-legacy929.json` | `cb23f63d7f9c7417bb9ef426a7da4238d21e52891408cea0297a919d6319603c` | 同意不得展延；逐家重新取得證據，新版只選一條經批准採用鏈，原包歷史保留；研究層整理；新內容Claude審；規則／成員本人簽 |
+| `JC55-judgment-2026-10-09-a`／`judgment-2026-10-09-a.json` | `9d627e527a60d6d48f5852c60f9a319773d7b93a26ba38689c7b7c66969cf6bc` | 同意不得展延；逐家重新取得證據，新版只選一條經批准採用鏈，原包歷史保留；研究層整理；新內容Claude審；規則／成員本人簽 |
+| `JC55-judgment-2026-10-09-b`／`judgment-2026-10-09-b.json` | `149df2172374c78361d32e574218a2eb4851a3d5a8e9dbd2c930c2d72bfe36c7` | 同意不得展延；逐家重新取得證據，新版只選一條經批准採用鏈，原包歷史保留；研究層整理；新內容Claude審；規則／成員本人簽 |
+| `JC55-judgment-2026-10-09-c`／`judgment-2026-10-09-c.json` | `52f78cfe2105177691e7e1c4b1fed60dd1893e2ed7bcca95fd253ca0ef6c4c9c` | 同意不得展延；逐家重新取得證據，新版只選一條經批准採用鏈，原包歷史保留；研究層整理；新內容Claude審；規則／成員本人簽 |
 
 ## 新規則逐欄位候選（尚不是可採用 JSON）
 
@@ -51,11 +69,11 @@ IMAP-R019 原文的可執行範圍是逐家財報更新、依 §4.5 每週二審
 
 ### 2027 上半年財報窗口的處理
 
-這裡的窗口是「要比較哪一季、模型以哪一期資料為底」，不是公司實際申報日。所有公司的 **2027H1 實際財報申報／董事會日期與法說預定日均須官方補查**；不以去年的節奏、法定上限或市場推估補日期。
+這裡的窗口是「要比較哪一季、模型以哪一期資料為底」，不是公司實際申報日。所有公司的 **2027H1 實際財報申報／董事會日期與法說預定日均須官方補查**；不以去年的節奏或市場推估補實際日期；法定上限另列，不能冒充公司預定／實際申報日。
 
 | 階段 | 財因子候選窗口 | EPS／BVPS 與每家公司重審觸發 | 截止／角色 |
 | --- | --- | --- | --- |
-| 首個跨年版本 | 2026Q2→2026Q3 | EPS 由 Q3 原件重建同窗口模型；`periodEnd` 寫實際已用財報期末，數值、模型與倍數來源一起重驗。既有 H2→H1 情境不能改名成 2027 全年。PB 另核 2883 與同業的 BVPS 及同日市場口徑。 | 2026-12-29（星期二）建議最後常規審核；2027-01-04（星期一）使用前必齊。這是工作截止建議，不是公告日或新增 R019 裁示。 |
+| 首個跨年版本 | 2026Q2→2026Q3 | EPS 由 Q3 原件重建同窗口模型；`periodEnd` 寫實際已用財報期末，數值、模型與倍數來源一起重驗。既有 H2→H1 情境不能改名成 2027 全年。PB 另核 2883 與同業的 BVPS 及同日市場口徑。 | 2026-12-15（星期二）交確定候選內容給P4，12-29（星期二）再做使用前重查；2027-01-04（星期一）使用前必齊。這是工作截止建議，不是公告日或新增 R019 裁示。 |
 | 2026 年報出現後 | 另提 Q3→Q4；Q4＝全年減前三季，同會計／幣別／合併範圍 | 每家公司實際原件到手即重審；有新申報期末卻仍用 Q3 EPS 就依既有 stale 排除。不能直接把年累計當 Q4。 | 收件後最近週二審；若要在此前採用，另依既有授權排程，不由本案新增批次。季度規則本人簽。 |
 | 2027Q1 季報出現後 | 另提 2026Q4→2027Q1 | 仍檢查會計政策、股數／稀釋、一次性項目、幣別及預估／實際窗口；改 `periodEnd` 而沒有重建數值不算更新。 | 新來源使用前完成；Q2 版效期及催化另由本人核准。 |
 | 2027Q2／H1 結果 | 多數 H1 期末在上半年末；實際申報日未知 | 不把 2027-06-30（星期三） 的會計期末當成已取得半年報、也不把它當全面證據有效期。 | 來源公布後再提案；本案不保證在 H1 內取得 H1 結果。 |
@@ -68,30 +86,30 @@ IMAP-R019 原文的可執行範圍是逐家財報更新、依 §4.5 每週二審
 
 共 400 筆四因子／估值（每包 100）已在 2026-11-14（星期六）到期；80 筆催化（每包 20）到 2026-12-31（星期四），跨年不能沿用。**2027 有效原樣沿用＝0 筆；原 bytes 可保留歷史＝480 筆**。這是效期與研究處置判定，並非已取齊 480 份新證據。
 
-公司來源入口以 TWSE／MOPS 揭露、公司 IR、具名監管機關公告為主；表內網址是查核入口，不能以入口存在當成已公告。查不到保留缺口，不改為 false 或 0 來湊完整。財報、財務發布、董事會決議、法說會與產品／法規事件分開記錄。全部公司的補件截止建議相同：**2026-12-28（星期一）收件、12-29（星期二）審核；未齊則 2027-01-04（星期一）仍不得恢復 priority**。12-31 到期的催化須在跨年採用前完成重審；更早發生的事件在事件發生／更正時即提前重驗。
+公司來源入口以 TWSE／MOPS 揭露、公司 IR、具名監管機關公告為主；表內網址是查核入口，不能以入口存在當成已公告。查不到保留缺口，不改為 false 或 0 來湊完整。財報、財務發布、董事會決議、法說會與產品／法規事件分開記錄。全部公司的補件截止建議相同：**2026-12-14（星期一）收件、12-15（星期二）審核；未齊則 2027-01-04（星期一）仍不得恢復 priority**。12-31 到期的催化須在跨年採用前完成重審；更早發生的事件在事件發生／更正時即提前重驗。
 
 | 公司／方向 | 財報與估值窗口處置 | 舊催化（原包記載，非本次確認） | 2027必補內容／來源／截止 |
 | --- | --- | --- | --- |
-| 3231 緯創／ODM／伺服器 | 2027申報／法說日未知。首版Q2→Q3；原估值 pe／four-quarter，重新取數／建模，原件不續。 | Q4平台交貨有窗口，尚缺量價或利潤傳導 | 重取新平台實際交付、營收結構及2027Q1接續訂單；獲利橋原缺，不能沿舊true/true/false。 [TWSE揭露入口](https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=3231)、[MOPS](https://mops.twse.com.tw/)（公司3231，年度115／116）；12/28收件、12/29審核、1/4前未齊不入優先。研究層提、獨立Claude審；涉及O2～O4由本人。 |
-| 2345 智邦／高速交換器 | 2027申報／法說日未知。首版Q2→Q3；原估值 pe／four-quarter，重新取數／建模，原件不續。 | 來源明列Q3放量；Q4延續是模型假設，未找到具名Q4新增事件。 | 原Q4只是延續假設；重取800G具名客戶／出貨月份及利潤，不把2027需求總述當新事件。 [TWSE揭露入口](https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=2345)、[MOPS](https://mops.twse.com.tw/)（公司2345，年度115／116）；12/28收件、12/29審核、1/4前未齊不入優先。研究層提、獨立Claude審；涉及O2～O4由本人。 |
-| 3017 奇鋐／散熱 | 2027申報／法說日未知。首版Q2→Q3；原估值 pe／four-quarter，重新取數／建模，原件不續。 | 公司法說訪談：ASIC水冷產品Q4大批量生產 | 查ASIC水冷Q4量產是否完成／延後及2027Q1新增交付；重做量價與獲利連結。 [TWSE揭露入口](https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=3017)、[MOPS](https://mops.twse.com.tw/)（公司3017，年度115／116）；12/28收件、12/29審核、1/4前未齊不入優先。研究層提、獨立Claude審；涉及O2～O4由本人。 |
-| 2344 華邦電／NOR／一般DRAM | 2027申報／法說日未知。首版Q2→Q3；原估值 pe／four-quarter，重新取數／建模，原件不續。 | 未找到2026-10至12具名日期；法說p21為3Q contract pricing potential與H2-26/2027展望，p22的16nm capacity ramp實質貢獻自2027年。2026-09-16（星期三）(Wed)收購公告交割預計2027年下半年。 | 分開16nm產能、2027廣泛展望與收購交割；舊文稱交割在2027H2，不能挪到H1；收購時程須新官方公告。 [TWSE揭露入口](https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=2344)、[MOPS](https://mops.twse.com.tw/)（公司2344，年度115／116）；12/28收件、12/29審核、1/4前未齊不入優先。研究層提、獨立Claude審；涉及O2～O4由本人。 |
-| 6213 聯茂／CCL | 2027申報／法說日未知。首版Q2→Q3；原估值 pe／four-quarter，重新取數／建模，原件不續。 | 聯茂Q4月產能增30萬張、稼動率70–75%（法人預期） | 核Q4增產30萬張是否落實，2027Q1產能與稼動率需公司新證據；法人預估不能升公司已發生。 [TWSE揭露入口](https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=6213)、[MOPS](https://mops.twse.com.tw/)（公司6213，年度115／116）；12/28收件、12/29審核、1/4前未齊不入優先。研究層提、獨立Claude審；涉及O2～O4由本人。 |
-| 6442 光聖／光通訊／矽光子 | 2027申報／法說日未知。首版Q2→Q3；原估值 pe／four-quarter，重新取數／建模，原件不續。 | 年底訂單大致在手，公司目標維持六成以上毛利 | 年底在手訂單到期；重查2027Q1交付、毛利目標及實際利潤傳導，不沿六成毛利展望。 [TWSE揭露入口](https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=6442)、[MOPS](https://mops.twse.com.tw/)（公司6442，年度115／116）；12/28收件、12/29審核、1/4前未齊不入優先。研究層提、獨立Claude審；涉及O2～O4由本人。 |
-| 3661 世芯-KY／ASIC | 2027申報／法說日未知。首版Q2→Q3；原估值 pe／four-quarter，重新取數／建模，原件不續。 | 官方法說p9只確認N3加速器自2026Q3持續爬坡；未見2026Q4日期、量產數字或具名新事件。 | N3在2026Q3爬坡不是新Q1事件；重取2027Q1具名量產／客戶節點，量與獲利分開。 [TWSE揭露入口](https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=3661)、[MOPS](https://mops.twse.com.tw/)（公司3661，年度115／116）、[公司IR](https://www.alchip.com/en/Newsroom)；12/28收件、12/29審核、1/4前未齊不入優先。研究層提、獨立Claude審；涉及O2～O4由本人。 |
-| 6781 AES-KY／BBU備援電源 | 2027申報／法說日未知。首版Q2→Q3；原估值 pe／four-quarter，重新取數／建模，原件不續。 | 官方法人說明會／IR頁截至查核只列2025；未取得可稽核2026Q4法說、產品、認證或出貨原件。 | 舊IR只見2025是舊查核結果；重新查2026Q3及2027產品／認證／出貨原件，未取到就未知。 [TWSE揭露入口](https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=6781)、[MOPS](https://mops.twse.com.tw/)（公司6781，年度115／116）、[公司IR](https://www.advancedenergysolution.com.tw/download.php?lang=tw&tb=6)；12/28收件、12/29審核、1/4前未齊不入優先。研究層提、獨立Claude審；涉及O2～O4由本人。 |
-| 1560 中砂／半導體製程耗材 | 2027申報／法說日未知。首版Q2→Q3；原估值 pe／four-quarter，重新取數／建模，原件不續。 | 年底再生晶圓滿載與DBU月產能7萬顆 | 年底滿載及DBU7萬顆需核實完成日；2027Q1是否新增產能／交付及利潤另取證。 [TWSE揭露入口](https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=1560)、[MOPS](https://mops.twse.com.tw/)（公司1560，年度115／116）、[公司IR](https://www.kinik.com.tw/zh-tw/Investor/Conference.html)；12/28收件、12/29審核、1/4前未齊不入優先。研究層提、獨立Claude審；涉及O2～O4由本人。 |
-| 2330 台積電／先進封裝 | 2027申報／法說日未知。首版Q2→Q3；原估值 pe／normalized，重新取數／建模，原件不續。 | 官方2Q26簡報p12的2026-10-08（星期四）(Thu)是例行股利，不是催化；Transcript p3-4為3Q26指引與2026下半年2nm ramp，p12為封裝產能緊，均無2026Q4具名日期。 | 重查官方2027財報日曆與2nm／先進封裝具名交付；例行股利／法說日不可直接算催化。normalized EPS仍需拆假設。 [TWSE揭露入口](https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=2330)、[MOPS](https://mops.twse.com.tw/)（公司2330，年度115／116）、[公司IR](https://investor.tsmc.com/english/financial-calendar)；12/28收件、12/29審核、1/4前未齊不入優先。研究層提、獨立Claude審；涉及O2～O4由本人。 |
-| 3037 欣興／ABF載板 | 2027申報／法說日未知。首版Q2→Q3；原估值 pe／core-same-window，重新取數／建模，原件不續。 | r90法說p7只證明2Q26 ABF產品平台占52%、p8 AI Data Center占61%；官方原件未給2026Q4具名客戶、產品、認證、產能或日期。 | 重取2027Q1 ABF客戶／產能啟用時點；舊AI占比是觀測背景，不是新事件。core-same-window要重建本業口徑。 [TWSE揭露入口](https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=3037)、[MOPS](https://mops.twse.com.tw/)（公司3037，年度115／116）；12/28收件、12/29審核、1/4前未齊不入優先。研究層提、獨立Claude審；涉及O2～O4由本人。 |
-| 1519 華城／重電／電網 | 2027申報／法說日未知。首版Q2→Q3；原估值 pe／four-quarter，重新取數／建模，原件不續。 | 最新可得官方簡報寫3B廠預計2026年投產、台中擴建廠預計2027年第二季；沒有2026Q4日期。2026法說原件遭Incapsula攔截。 | 重取台中擴建廠2027Q2預定／實際啟用證據；Q2不算Q1事件。舊Incapsula失敗不是本次未公告證明。 [TWSE揭露入口](https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=1519)、[MOPS](https://mops.twse.com.tw/)（公司1519，年度115／116）、[公司IR](https://www.fortune.com.tw/tw/Investor_news.aspx)；12/28收件、12/29審核、1/4前未齊不入優先。研究層提、獨立Claude審；涉及O2～O4由本人。 |
-| 2404 漢唐／先進製程廠務 | 2027申報／法說日未知。首版Q2→Q3；原估值 pe／2026H2-2027H1-scenario，重新取數／建模，原件不續。 | 完整法說25/25頁未見2026-10至12具名新合約、產能啟用、客戶里程碑或日期；未認列在手合約約1,939億元、2026年內認列逾50%是全年背景。 | 重取具名新合約／工程認列里程碑與Q1日期；舊2026全年認列背景及H2→H1 EPS情境不能直接延用。 [TWSE揭露入口](https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=2404)、[MOPS](https://mops.twse.com.tw/)（公司2404，年度115／116）、[公司IR](https://www.uisco.com.tw/left.htm)；12/28收件、12/29審核、1/4前未齊不入優先。研究層提、獨立Claude審；涉及O2～O4由本人。 |
-| 2327 國巨／被動元件 | 2027申報／法說日未知。首版Q2→Q3；原估值 pe／2026H2-2027H1-scenario，重新取數／建模，原件不續。 | 2026-07-29（星期三）(Wed)法說只寫Q3利用率逾九成預期、下半年需求與成本反映；全文未見2026-10至12調價、客戶、產能或量產日期。 | 重取Q1調價、產品／客戶、稼動及毛利；Q3利用率展望不能跨年當已發生。EPS檢查股數／幣別可比。 [TWSE揭露入口](https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=2327)、[MOPS](https://mops.twse.com.tw/)（公司2327，年度115／116）；12/28收件、12/29審核、1/4前未齊不入優先。研究層提、獨立Claude審；涉及O2～O4由本人。 |
-| 6446 藥華藥／藥品／CDMO | 2027申報／法說日未知。首版Q2→Q3；原估值 pe／2026H2-2027H1-scenario，重新取數／建模，原件不續。 | 公司法說簡報列中國ET預計2026.11取證（申請日期）；尚無公司Q4收入金額或認列時點，因此不給profitLink | 中國ET舊預計2026.11與申請／取證要分開；重查監管核准／公司公告、Q1上市與收入時程，不以預計到日視為獲准。 [TWSE揭露入口](https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=6446)、[MOPS](https://mops.twse.com.tw/)（公司6446，年度115／116）；12/28收件、12/29審核、1/4前未齊不入優先。研究層提、獨立Claude審；涉及O2～O4由本人。 |
-| 2883 凱基金／金融 | 2027申報／法說日未知。首版Q2→Q3；原估值 pb／BVPS 2026-06-30（星期二），重新取數／建模，原件不續。 | 中華開發資本的參號大健康基金與NexGen Fund II列2026 Q4籌資窗口；管理費與獲利貢獻未揭露。 | 重取基金募資是否完成及Q1管理費／獲利；金融單季雙條件重算。BVPS與同業同日PB必人工重驗。 [TWSE揭露入口](https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=2883)、[MOPS](https://mops.twse.com.tw/)（公司2883，年度115／116）、[公司IR](https://kgi.irpro.co/tw/index.php)；12/28收件、12/29審核、1/4前未齊不入優先。研究層提、獨立Claude審；涉及O2～O4由本人。 |
-| 3029 零壹／資訊服務 | 2027申報／法說日未知。首版Q2→Q3；原估值 pe／2026H2-2027H1-scenario，重新取數／建模，原件不續。 | 官方2026H1法說23/23頁：Q4/4Q/第四季與10–12月字樣0次；p17只有2026 H2及2027廣泛需求展望。 | H2／2027廣泛需求不能當Q1事件；重取具名標案、產品交付／服務認列與時間，重新拆情境EPS。 [TWSE揭露入口](https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=3029)、[MOPS](https://mops.twse.com.tw/)（公司3029，年度115／116）；12/28收件、12/29審核、1/4前未齊不入優先。研究層提、獨立Claude審；涉及O2～O4由本人。 |
-| 6782 視陽／醫材／隱形眼鏡 | 2027申報／法說日未知。首版Q2→Q3；原估值 conditional／2026H2-2027H1-scenario，重新取數／建模，原件不續。 | 官方2026-08-21（星期五）(Fri)法說10/10頁：Q4/第四季與10–12月0次；4Q僅p6歷史季度圖欄位，不是Q4事件。 | 重取Q1新品／認證／客戶交付；舊圖表4Q不是事件。conditional可比條件須逐一重審，不能無條件採用。 [TWSE揭露入口](https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=6782)、[MOPS](https://mops.twse.com.tw/)（公司6782，年度115／116）；12/28收件、12/29審核、1/4前未齊不入優先。研究層提、獨立Claude審；涉及O2～O4由本人。 |
-| 1303 南亞／塑化 | 2027申報／法說日未知。首版Q2→Q3；原估值 conditional／2026H2-2027H1-scenario，重新取數／建模，原件不續。 | 公司列2026年10月離型膜兩套、軟質膠布預計投產；有事件與月份，新增獲利仍待量化。 | 核2026.10離型膜／膠布投產是否完成及Q1新增獲利；既有轉=1與conditional EPS要查本業及權益法／轉投資，不能互相代證。 [TWSE揭露入口](https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=1303)、[MOPS](https://mops.twse.com.tw/)（公司1303，年度115／116）、[公司IR](https://www.npc.com.tw/j2npc/zhtw/investor)；12/28收件、12/29審核、1/4前未齊不入優先。研究層提、獨立Claude審；涉及O2～O4由本人。 |
-| 3491 昇達科／低軌衛星 | 2027申報／法說日未知。首版Q2→Q3；原估值 none／無模型／無EPS，重新取數／建模，原件不續。 | 客戶衛星改版後訂單重啟，公司預期第四季為年內高峰；下半年毛利目標60%，尚未接入季度獲利模型。 | 核Q4訂單重啟／高峰是否發生，Q1具名衛星批次另取證；method=none且無EPS／BVPS，重查能否建立模型；未批准仍無估值，不臨造數字。 [TWSE揭露入口](https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=3491)、[MOPS](https://mops.twse.com.tw/)（公司3491，年度115／116）；12/28收件、12/29審核、1/4前未齊不入優先。研究層提、獨立Claude審；涉及O2～O4由本人。 |
+| 3231 緯創／ODM／伺服器 | TWSE列2026-11-11（星期三）董事會通過Q3財報標題；不是完整核閱原件／實際申報日。2027時程未取得。 首版候選Q2→Q3；舊模型重新取數／建模。 | Q4平台交貨有窗口，尚缺量價或利潤傳導 | 重取新平台實際交付、營收結構及2027Q1接續訂單；獲利橋原缺，不能沿舊true/true/false。 [TWSE揭露入口](https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=3231)、[MOPS](https://mops.twse.com.tw/)（公司3231，年度115／116）；12/14收件、12/15審核、1/4前未齊不入優先。研究層提、獨立Claude審；涉及O2～O4由本人。 |
+| 2345 智邦／高速交換器 | TWSE公司頁為空表；本輪沒有取得2027H1官方日期。 首版候選Q2→Q3；舊模型重新取數／建模。 | 來源明列Q3放量；Q4延續是模型假設，未找到具名Q4新增事件。 | 原Q4只是延續假設；重取800G具名客戶／出貨月份及利潤，不把2027需求總述當新事件。 [TWSE揭露入口](https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=2345)、[MOPS](https://mops.twse.com.tw/)（公司2345，年度115／116）；12/14收件、12/15審核、1/4前未齊不入優先。研究層提、獨立Claude審；涉及O2～O4由本人。 |
+| 3017 奇鋐／散熱 | TWSE公司頁為空表；本輪沒有取得2027H1官方日期。 首版候選Q2→Q3；舊模型重新取數／建模。 | 公司法說訪談：ASIC水冷產品Q4大批量生產 | 查ASIC水冷Q4量產是否完成／延後及2027Q1新增交付；重做量價與獲利連結。 [TWSE揭露入口](https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=3017)、[MOPS](https://mops.twse.com.tw/)（公司3017，年度115／116）；12/14收件、12/15審核、1/4前未齊不入優先。研究層提、獨立Claude審；涉及O2～O4由本人。 |
+| 2344 華邦電／NOR／一般DRAM | TWSE公司頁為空表；本輪沒有取得2027H1官方日期。 首版候選Q2→Q3；舊模型重新取數／建模。 | 未找到2026-10至12具名日期；法說p21為3Q contract pricing potential與H2-26/2027展望，p22的16nm capacity ramp實質貢獻自2027年。2026-09-16（星期三）(Wed)收購公告交割預計2027年下半年。 | 分開16nm產能、2027廣泛展望與收購交割；舊文稱交割在2027H2，不能挪到H1；收購時程須新官方公告。 [TWSE揭露入口](https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=2344)、[MOPS](https://mops.twse.com.tw/)（公司2344，年度115／116）；12/14收件、12/15審核、1/4前未齊不入優先。研究層提、獨立Claude審；涉及O2～O4由本人。 |
+| 6213 聯茂／CCL | TWSE列2026-11-06（星期五）董事會通過Q3財報標題；需再取原件。2027時程未取得。 首版候選Q2→Q3；舊模型重新取數／建模。 | 聯茂Q4月產能增30萬張、稼動率70–75%（法人預期） | 核Q4增產30萬張是否落實，2027Q1產能與稼動率需公司新證據；法人預估不能升公司已發生。 [TWSE揭露入口](https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=6213)、[MOPS](https://mops.twse.com.tw/)（公司6213，年度115／116）；12/14收件、12/15審核、1/4前未齊不入優先。研究層提、獨立Claude審；涉及O2～O4由本人。 |
+| 6442 光聖／光通訊／矽光子 | TWSE空表，不能推論公司未公告。 首版候選Q2→Q3；舊模型重新取數／建模。 | 年底訂單大致在手，公司目標維持六成以上毛利 | 年底在手訂單到期；重查2027Q1交付、毛利目標及實際利潤傳導，不沿六成毛利展望。 [TWSE揭露入口](https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=6442)、[MOPS](https://mops.twse.com.tw/)（公司6442，年度115／116）；12/14收件、12/15審核、1/4前未齊不入優先。研究層提、獨立Claude審；涉及O2～O4由本人。 |
+| 3661 世芯-KY／ASIC | TWSE列2026-11-06（星期五）董事會通過Q3財報及法說預告；Newsroom頁未提供新H1日期。 首版候選Q2→Q3；舊模型重新取數／建模。 | 官方法說p9只確認N3加速器自2026Q3持續爬坡；未見2026Q4日期、量產數字或具名新事件。 | N3在2026Q3爬坡不是新Q1事件；重取2027Q1具名量產／客戶節點，量與獲利分開。 [TWSE揭露入口](https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=3661)、[MOPS](https://mops.twse.com.tw/)（公司3661，年度115／116）、[公司IR](https://www.alchip.com/en/Newsroom)；12/14收件、12/15審核、1/4前未齊不入優先。研究層提、獨立Claude審；涉及O2～O4由本人。 |
+| 6781 AES-KY／BBU備援電源 | 公司IR列2026-11-06（星期五）法人說明會與舊季檔案；未取得2027財報／法說預定日。 首版候選Q2→Q3；舊模型重新取數／建模。 | 官方法人說明會／IR頁截至查核只列2025；未取得可稽核2026Q4法說、產品、認證或出貨原件。 | 舊IR只見2025是舊查核結果；重新查2026Q3及2027產品／認證／出貨原件，未取到就未知。 [TWSE揭露入口](https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=6781)、[MOPS](https://mops.twse.com.tw/)（公司6781，年度115／116）、[公司IR](https://www.advancedenergysolution.com.tw/download.php?lang=tw&tb=6)；12/14收件、12/15審核、1/4前未齊不入優先。研究層提、獨立Claude審；涉及O2～O4由本人。 |
+| 1560 中砂／半導體製程耗材 | 官網列2026-11月投資論壇及2026Q3簡報連結；2027H1日程未取得。 首版候選Q2→Q3；舊模型重新取數／建模。 | 年底再生晶圓滿載與DBU月產能7萬顆 | 年底滿載及DBU7萬顆需核實完成日；2027Q1是否新增產能／交付及利潤另取證。 [TWSE揭露入口](https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=1560)、[MOPS](https://mops.twse.com.tw/)（公司1560，年度115／116）、[公司IR](https://www.kinik.com.tw/zh-tw/Investor/Conference.html)；12/14收件、12/15審核、1/4前未齊不入優先。研究層提、獨立Claude審；涉及O2～O4由本人。 |
+| 2330 台積電／先進封裝 | 官方日曆列2027-01-08（星期五） 13:30十二月月營收；財報申報／2027法說日未取得，不當成催化加分。 首版候選Q2→Q3；舊模型重新取數／建模。 | 官方2Q26簡報p12的2026-10-08（星期四）(Thu)是例行股利，不是催化；Transcript p3-4為3Q26指引與2026下半年2nm ramp，p12為封裝產能緊，均無2026Q4具名日期。 | 重查官方2027財報日曆與2nm／先進封裝具名交付；例行股利／法說日不可直接算催化。normalized EPS仍需拆假設。 [TWSE揭露入口](https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=2330)、[MOPS](https://mops.twse.com.tw/)（公司2330，年度115／116）、[公司IR](https://investor.tsmc.com/english/financial-calendar)；12/14收件、12/15審核、1/4前未齊不入優先。研究層提、獨立Claude審；涉及O2～O4由本人。 |
+| 3037 欣興／ABF載板 | TWSE公司頁為空表；本輪沒有取得2027H1官方日期。 首版候選Q2→Q3；舊模型重新取數／建模。 | r90法說p7只證明2Q26 ABF產品平台占52%、p8 AI Data Center占61%；官方原件未給2026Q4具名客戶、產品、認證、產能或日期。 | 重取2027Q1 ABF客戶／產能啟用時點；舊AI占比是觀測背景，不是新事件。core-same-window要重建本業口徑。 [TWSE揭露入口](https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=3037)、[MOPS](https://mops.twse.com.tw/)（公司3037，年度115／116）；12/14收件、12/15審核、1/4前未齊不入優先。研究層提、獨立Claude審；涉及O2～O4由本人。 |
+| 1519 華城／重電／電網 | IR有2026-11-03（星期二）台中廠投資新聞澄清；未見可據以確認Q1/Q2投產日期的新證據。 首版候選Q2→Q3；舊模型重新取數／建模。 | 最新可得官方簡報寫3B廠預計2026年投產、台中擴建廠預計2027年第二季；沒有2026Q4日期。2026法說原件遭Incapsula攔截。 | 重取台中擴建廠2027Q2預定／實際啟用證據；Q2不算Q1事件。舊Incapsula失敗不是本次未公告證明。 [TWSE揭露入口](https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=1519)、[MOPS](https://mops.twse.com.tw/)（公司1519，年度115／116）、[公司IR](https://www.fortune.com.tw/tw/Investor_news.aspx)；12/14收件、12/15審核、1/4前未齊不入優先。研究層提、獨立Claude審；涉及O2～O4由本人。 |
+| 2404 漢唐／先進製程廠務 | IR頁為導航，雖有2026法說連結，未讀下一層，不能當成H1日期證據。 首版候選Q2→Q3；舊模型重新取數／建模。 | 完整法說25/25頁未見2026-10至12具名新合約、產能啟用、客戶里程碑或日期；未認列在手合約約1,939億元、2026年內認列逾50%是全年背景。 | 重取具名新合約／工程認列里程碑與Q1日期；舊2026全年認列背景及H2→H1 EPS情境不能直接延用。 [TWSE揭露入口](https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=2404)、[MOPS](https://mops.twse.com.tw/)（公司2404，年度115／116）、[公司IR](https://www.uisco.com.tw/left.htm)；12/14收件、12/15審核、1/4前未齊不入優先。研究層提、獨立Claude審；涉及O2～O4由本人。 |
+| 2327 國巨／被動元件 | TWSE公司頁為空表；本輪沒有取得2027H1官方日期。 首版候選Q2→Q3；舊模型重新取數／建模。 | 2026-07-29（星期三）(Wed)法說只寫Q3利用率逾九成預期、下半年需求與成本反映；全文未見2026-10至12調價、客戶、產能或量產日期。 | 重取Q1調價、產品／客戶、稼動及毛利；Q3利用率展望不能跨年當已發生。EPS檢查股數／幣別可比。 [TWSE揭露入口](https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=2327)、[MOPS](https://mops.twse.com.tw/)（公司2327，年度115／116）；12/14收件、12/15審核、1/4前未齊不入優先。研究層提、獨立Claude審；涉及O2～O4由本人。 |
+| 6446 藥華藥／藥品／CDMO | TWSE公司頁為空表；本輪沒有取得2027H1官方日期。 首版候選Q2→Q3；舊模型重新取數／建模。 | 公司法說簡報列中國ET預計2026.11取證（申請日期）；尚無公司Q4收入金額或認列時點，因此不給profitLink | 中國ET舊預計2026.11與申請／取證要分開；重查監管核准／公司公告、Q1上市與收入時程，不以預計到日視為獲准。 [TWSE揭露入口](https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=6446)、[MOPS](https://mops.twse.com.tw/)（公司6446，年度115／116）；12/14收件、12/15審核、1/4前未齊不入優先。研究層提、獨立Claude審；涉及O2～O4由本人。 |
+| 2883 凱基金／金融 | IR已列2026Q3財報檔案連結；未讀PDF內容或核對申報日，2027日程未取得。 首版候選Q2→Q3；舊模型重新取數／建模。 | 中華開發資本的參號大健康基金與NexGen Fund II列2026 Q4籌資窗口；管理費與獲利貢獻未揭露。 | 重取基金募資是否完成及Q1管理費／獲利；金融單季雙條件重算。BVPS與同業同日PB必人工重驗。 [TWSE揭露入口](https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=2883)、[MOPS](https://mops.twse.com.tw/)（公司2883，年度115／116）、[公司IR](https://kgi.irpro.co/tw/index.php)；12/14收件、12/15審核、1/4前未齊不入優先。研究層提、獨立Claude審；涉及O2～O4由本人。 |
+| 3029 零壹／資訊服務 | TWSE公司頁為空表；本輪沒有取得2027H1官方日期。 首版候選Q2→Q3；舊模型重新取數／建模。 | 官方2026H1法說23/23頁：Q4/4Q/第四季與10–12月字樣0次；p17只有2026 H2及2027廣泛需求展望。 | H2／2027廣泛需求不能當Q1事件；重取具名標案、產品交付／服務認列與時間，重新拆情境EPS。 [TWSE揭露入口](https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=3029)、[MOPS](https://mops.twse.com.tw/)（公司3029，年度115／116）；12/14收件、12/15審核、1/4前未齊不入優先。研究層提、獨立Claude審；涉及O2～O4由本人。 |
+| 6782 視陽／醫材／隱形眼鏡 | TWSE公司頁為空表；本輪沒有取得2027H1官方日期。 首版候選Q2→Q3；舊模型重新取數／建模。 | 官方2026-08-21（星期五）(Fri)法說10/10頁：Q4/第四季與10–12月0次；4Q僅p6歷史季度圖欄位，不是Q4事件。 | 重取Q1新品／認證／客戶交付；舊圖表4Q不是事件。conditional可比條件須逐一重審，不能無條件採用。 [TWSE揭露入口](https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=6782)、[MOPS](https://mops.twse.com.tw/)（公司6782，年度115／116）；12/14收件、12/15審核、1/4前未齊不入優先。研究層提、獨立Claude審；涉及O2～O4由本人。 |
+| 1303 南亞／塑化 | TWSE空表、公司IR0 bytes；本輪未取得可確認跨年投產的新原件。 首版候選Q2→Q3；舊模型重新取數／建模。 | 公司列2026年10月離型膜兩套、軟質膠布預計投產；有事件與月份，新增獲利仍待量化。 | 核2026.10離型膜／膠布投產是否完成及Q1新增獲利；既有轉=1與conditional EPS要查本業及權益法／轉投資，不能互相代證。 [TWSE揭露入口](https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=1303)、[MOPS](https://mops.twse.com.tw/)（公司1303，年度115／116）、[公司IR](https://www.npc.com.tw/j2npc/zhtw/investor)；12/14收件、12/15審核、1/4前未齊不入優先。研究層提、獨立Claude審；涉及O2～O4由本人。 |
+| 3491 昇達科／低軌衛星 | TWSE空表；此股需另核TPEx／MOPS入口，不能把TWSE無資料當未公告。 首版候選Q2→Q3；舊模型重新取數／建模。 | 客戶衛星改版後訂單重啟，公司預期第四季為年內高峰；下半年毛利目標60%，尚未接入季度獲利模型。 | 核Q4訂單重啟／高峰是否發生，Q1具名衛星批次另取證；method=none且無EPS／BVPS，重查能否建立模型；未批准仍無估值，不臨造數字。 [TWSE揭露入口](https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=3491)、[MOPS](https://mops.twse.com.tw/)（公司3491，年度115／116）；12/14收件、12/15審核、1/4前未齊不入優先。研究層提、獨立Claude審；涉及O2～O4由本人。 |
 
 ### 每家公司要交的逐欄位證據
 
@@ -196,7 +214,7 @@ IMAP-R019 原文的可執行範圍是逐家財報更新、依 §4.5 每週二審
 
 ## 工程依賴與禁止直接採用項目
 
-下表從 JC-55 工作樹原始碼與文件確認；沒有在本任務改 P4、部署、執行 preview／live 或取行情。JC-55 診斷含 SYNTHETIC review，只作其診斷負件的**既有收據**，不當成研究或批准證據；本任務沒有重跑／匯入該測試閉包。工程排程待 Assistant／P4 回覆，不能因研究文件 ready 就當作工程完成。
+下表先記JC-55固定版本的研究層程式核對，工程對口回覆及後續主線變化另列；沒有在本任務改 P4、部署、執行 preview／live 或取行情。JC-55 診斷含 SYNTHETIC review，只作其診斷負件的**既有收據**，不當成研究或批准證據；本任務沒有重跑／匯入該測試閉包。Assistant t2d 已轉達 P4 工程對口：JC-56處理日期格式；其餘三項待排，要等RS交確定新bytes，另開「2027續期採用鏈」，期限在2027-01-04（星期一）前；RS須12月中前交件。不能因研究文件ready就當作工程完成。
 
 | 依賴 | 本輪核對位置（相對 P4 industry-map） | 工程要交的結果與 owner 門 |
 | --- | --- | --- |
@@ -206,7 +224,18 @@ IMAP-R019 原文的可執行範圍是逐家財報更新、依 §4.5 每週二審
 | E4 遷移 baseline | `pipeline/baseline-admission.mjs:24–28` 要 owner 批准且 `judgment.basedOn.sha256` 與 baseline 判斷一致，規則變更時 directions 不變；`assemble.mjs:188–191` 的基準入口另驗。 | 不能把改季度＋新研究方向值一次塞入 rule-only migration，也不能清 baseline 繞過。需先規則遷移後資料更新或其他明確受審採用方案，提供 exact baseline 及重算回驗，再請本人批准。JC-55 原 c baseline 現況仍 **G-DIFF-01**。 |
 | E5 日曆與實際發布 | JC-54 的雙年日曆提案及多年份程式；JC-55 文件列 G-CAL-01、G-DATA-01～05 與 `expiredEvidence`／`epsWindowStale` 負件。 | 採用日曆後仍須所有真實來源、有效批准、allowlist／selector、部署封包及帳本一致。只修 schema／日曆不表示全流程通過；正式機、正式 selection 與部署均未驗。 |
 
-工程交接的正件是「新規則＋真實批准＋核准 baseline＋雙年日曆」同一固定版本的完整檢查；負件要保留過期／未來日期、錯 SHA、錯 scope、作者自簽、祖先失效、未知季度、過期證據、EPS stale、BVPS 人工缺口、錯 baseline。**G-ENG-01／G-DIFF-01 尚未解除**，本案沒有工程完成聲明。
+### 工程回覆與續接時的主線變化
+
+Assistant t2d於本輪回覆：schema日期常數由JC-56處理；supersedes／rubric SHA、c hash-bound review、遷移baseline三項待排，等RS提供確定新bytes後合為「2027續期採用鏈」。這是工程對口回覆，與上表研究層自行核對分開。
+
+續接時本次只讀查到P4主線 `4c98f3a2defe9b652a281ae5484b23968e1825fa` 已合入JC-56（PR #88）；其 `docs/specs/imap/2026-11-16-rubric-cross-year.md` 與兩份schema已納入inventory。JC-56只把 `effectiveTo` 常數改為合法日期格式，舊version、起日與季度常數仍保留。**JC-55「只改日期即G-ENG-01」是修改前收據，不能冒稱目前日期格式仍未修**；本案N01／N03～N10的新季度／版本仍須另外相容，G-DIFF-01仍待核准baseline。沒有把JC-56的SYNTHETIC測試當研究批准，也沒有宣稱明年可發布。
+
+| 新增依賴 | 已有證據／不能回答的事 | 接手與截止 |
+| --- | --- | --- |
+| D1 公開來源補查 | 首批28頁已收據回驗，17個TWSE公司頁是空表、南亞IR為0 bytes、漢唐IR只是導航；不能確認全部公司2027H1時程。法定期限另需一般／金控／KY的官方法源與例假日處理。 | Assistant t2d代跑保留的collect.py與collection-seeds.json；補法源與MOPS日程後由研究層逐頁判讀。12/14收件、12/15研究／P4交接；新公告即提前重查。 |
+| D2 確定新bytes | 本回覆有逐欄候選，尚無本人新裁示ID與新採用包SHA，故不能把O1～O5的內容方向簽核冒充O6的exact採用批准。 | 內容方向裁示→生成候選精確bytes→獨立審查→核准遷移／採用鏈；P4待排案最晚1/4前完成，RS在12月中前交確定內容。 |
+
+工程交接的正件是「新規則＋真實批准＋核准 baseline＋雙年日曆」同一固定版本的完整檢查；負件要保留過期／未來日期、錯 SHA、錯 scope、作者自簽、祖先失效、未知季度、過期證據、EPS stale、BVPS 人工缺口、錯 baseline。**JC-55的G-ENG-01／G-DIFF-01歷史負件保留；JC-56只解日期格式，新的季度／版本與G-DIFF-01採用依賴尚未解除**，本案沒有完整工程或發布完成聲明。
 
 ## 驗證、外部補查與未證明事項
 
@@ -215,29 +244,30 @@ IMAP-R019 原文的可執行範圍是逐家財報更新、依 §4.5 每週二審
 | 檢查 | 結果與證據界線 |
 | --- | --- |
 | `npm run verify:research` | 最終 exit 0；完整 log 留在忽略的 `.tmp/rs29/verify-research.log`。這是本 repo 的研究工具檢查，不證明財務結論或 P4 全流程。 |
-| 本目錄 `verify.py` | PASS：107 個規則項、480 筆效期、80 列公司／版本、20 家公司；26 份來源整檔 bytes/SHA 一致。來源漂移、缺欄或值不符會停止。 |
+| 本目錄 `verify.py` | PASS：107 個規則項、480 筆效期、80 列公司／版本、20 家公司；41 份來源整檔 bytes/SHA 一致。來源漂移、缺欄或值不符會停止。 |
 | 日期鐵律 | `validate_ledger.py --dates` PASS，驗算本文完整日期的年份與星期；原件 JSON 日期字串保留 ISO 格式。 |
-| 差異與秘密樣式 | `git diff --check` 無輸出；只掃本任務三檔，疑似秘密樣式命中 0，掃描只數不印值。未更動 P4。 |
+| 差異與秘密樣式 | `git diff --check` 無輸出；只掃本任務五檔，疑似秘密樣式命中 0，掃描只數不印值。未更動 P4。 |
 | Proof | recipe `2027-rubric-proof-8c7f` 已發布，並用本任務瀏覽器在手機 390×844、桌面 1280×800 真實截圖檢查；原圖與 recipe 不 commit。這不是正式產品畫面驗收。 |
-| 外部來源代跑 | `.tmp/rs29/collect.py` 與 `seeds.json` 已備好：28 個公開官方入口，Moli 預設等待逾時才用 `--wait domcontentloaded` 重試一次。交 Assistant t2d 的命令尚無回條，不能算已送達或取證成功；本文日期一律保留未知。需另外補查 2882 同業依賴及具名監管機關原件。 |
-| 指定獨立審查 | reviewer 啟動請求尚無回條；本次尚未有可記錄的正式 review round。不能把自查當成 fresh eyes，未 `herdr-task ready`。 |
+| 外部來源代跑 | Assistant t2d已代跑原28頁，exit 0；本輪逐檔重算渲染SHA／長度一致。結果分空表、導航、有效標題／日曆與0 bytes；沒有把rc=0當成日期已確認。補法源與MOPS日程見D1，原收集不重跑。 |
 
-可重跑的唯讀覆蓋查核，從本 repo 根目錄執行；兩個來源 root 必須指向本文件記錄版本或同 bytes 的工作樹：
+可重跑的唯讀覆蓋查核，從本 repo 根目錄執行；工具從P4 Git讀inventory.sourceHeads固定commit，不寫Git、不需已退役的Herdr工作樹；collection-root只回驗本機收到的渲染原件：
 
 ```bash
 python3 research/docs/imap/2027-renewal/verify.py \
-  --p4-root /home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-55-task \
-  --calendar-root /home/chenkuichen/.local/share/shepherdr/worktrees/jcv-courses/task-54-2027
+  --p4-repo /home/chenkuichen/app/jcv-courses \
+  --collection-root .tmp/rs29/public-collection
 python3 research/scripts/research/validate_ledger.py --dates research/docs/imap/2027-renewal/README.md
 ```
 
-Assistant t2d 的代跑交接：cwd 是 RS-29 本任務工作樹，指令 `python3 .tmp/rs29/collect.py`；讀取僅該腳本、`seeds.json` 與列出的公開 HTTPS 頁；寫入僅 `.tmp/rs29/public-collection/`，目的地已存在即停止。不用私人資料、憑證或付費 API，不寫 P4。各頁存 stdout、stderr、取得時間、exit code、SHA；Moli exit 0 仍需人工排除空表／錯頁／舊資料，不能直接認定日期已確認。這些是收集操作說明，沒有上網成功的主張。
+Assistant t2d的可持續補件指令，cwd為本repo任一保留checkout：`python3 research/docs/imap/2027-renewal/collect.py --group legal --output .tmp/rs29/legal-collection`；再依需要跑`--group schedule --output .tmp/rs29/schedule-collection`（42個MOPS公司日程／重大訊息查詢，含2882）。只讀受版控腳本、種子與公開HTTPS，原件只寫指定新`.tmp`目錄；已存在即停止，不覆寫舊收據。先用`--plan`可無網路列出範圍。MOPS若只有表單／空表，仍須取具體公告連結，不能拿空回覆當未公告；搜尋結果須再讀官方法源。原28頁collect.py不再重跑。
+
+[collect.py](collect.py)與[collection-seeds.json](collection-seeds.json)會隨本任務commit保留；85種子分legal 7、legal-primary 7、schedule 42、companies 29（原28加2882）。collector不是研究採用器，不讀`.env`、不呼叫FinMind、不自動抽日期或批准任何內容。
 
 尚未證明：所有公司 2027H1 實際申報／法說日期、2027Q1 催化原件及新獲利橋、重建模型與新方向分數、本人對新日期／季度的批准、正式有效採用鏈、P4 工程跨年相容、正式機發布。未知不等於未公告；截止清單完整不等於新研究已完成。
 
 ## 附錄：兩份 rubric 每條規則的保留／更新判定
 
-數組視為一條完整規則；`basedOn`／`derivedFrom` 是完整歷史來源紀錄；`changesFromPrevious` 是不可拆開重寫的舊變更清單。其餘物件逐 scalar 欄位展開，合計 107 項，沒有省略父物件的內部規則。表內日期附星期是閱讀註記，實際 JSON 日期仍為原 ISO 字串；exact 原值在 inventory 與原檔 SHA 中保全。原值 JSON 對應整檔 SHA＋JSON pointer，可由固定來源重取 exact bytes；長 provenance 只顯示定位，完整原值與來源 SHA 在 inventory。
+數組視為一條完整規則；`basedOn`／`derivedFrom` 是完整歷史來源紀錄；`changesFromPrevious` 是不可拆開重寫的舊變更清單。其餘物件逐 scalar 欄位展開，合計 107 項，沒有省略父物件的內部規則。表內日期附星期是閱讀註記，實際 JSON 日期仍為原 ISO 字串；exact 原值在 inventory 與原檔 SHA 中保全。判定分兩個維度：inventory.historicalDisposition 一律保留原bytes；newUseScope 明列 historical-replay-only 或 2027Q1-content-proposal，decision 則判斷該用途需保留或更新。原值 JSON 對應整檔 SHA＋JSON pointer，可由固定來源重取 exact bytes；長 provenance 只顯示定位，完整原值與來源 SHA 在 inventory。
 
 ### 2026-09-27-legacy929
 
@@ -245,55 +275,55 @@ Assistant t2d 的代跑交接：cwd 是 RS-29 本任務工作樹，指令 `pytho
 
 | JSON pointer／規則 | 原值閱讀版（完整 exact 值見 inventory） | 判定與理由 | 建議效期／角色 |
 | --- | --- | --- | --- |
-| `/version` | `"2026-09-27-legacy929"` | 更新；2027用途必須新提內容，對應N案；legacy原件仍保留歷史，不續成2027現行版。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/factorWeights/轉` | `20` | 保留；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/factorWeights/缺` | `16` | 保留；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/factorWeights/漲` | `14` | 保留；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/factorWeights/財` | `10` | 保留；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/levels/0` | `"待驗、不適用、反作用"` | 保留；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/levels/1` | `"具名產品或公司已發生；財依同口徑獲利改善規則"` | 保留；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/levels/0.5` | `"具體具名展望或報導"` | 保留；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/valuation/max` | `20` | 保留；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/valuation/bands` | `[[10,8],[20,12],[30,16],[40,20]]` | 保留；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/valuation/researchDeduction` | `4` | 保留；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/valuation/missing` | `0` | 保留；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/valuation/basis` | `"歷史重現用 2026-09-18（星期五）(Fri) 收盤；EPS 與倍數沿用已採用模型。"` | 更新；2027用途必須新提內容，對應N案；legacy原件仍保留歷史，不續成2027現行版。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/valuation/multipleQuality/anchored` | `"具名同窗口外部定價倍數"` | 保留；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/valuation/multipleQuality/research` | `"研究定價或自行選用同業倍數"` | 保留；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/catalyst/event` | `8` | 保留；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/catalyst/dated` | `6` | 保留；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/catalyst/profitLink` | `6` | 保留；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/priority` | `"seatRule.priority（R119 絕對門檻）"` | 保留；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/ties` | `"same score same rank; original numeric id orders display"` | 保留；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/interpretation` | `"研究優先序；四因子權重採奎叔轉缺漲財偏好，未作實證勝率校準"` | 保留；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/majorGaps` | `["缺同窗估值","缺Q4事件","基準估值低於現價","估值空間不足10%"]` | 更新；2027用途必須新提內容，對應N案；legacy原件仍保留歷史，不續成2027現行版。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/financialFactor/nonFinancial` | `"一般公司比較相鄰單季同口徑營業利益：Q2金額高於Q1即為本業改善；營益率與EPS須另行揭露，不作為得分必要條件。"` | 更新；2027用途必須新提內容，對應N案；legacy原件仍保留歷史，不續成2027現行版。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/financialFactor/financial` | `"金融業比較相鄰單季同口徑淨收益與本期淨利；兩者Q2均高於Q1才算獲利改善，不套用一般公司的營業利益口徑。"` | 更新；2027用途必須新提內容，對應N案；legacy原件仍保留歷史，不續成2027現行版。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/financialFactor/periods/from` | `"2026Q1"` | 更新；2027用途必須新提內容，對應N案；legacy原件仍保留歷史，不續成2027現行版。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/financialFactor/periods/to` | `"2026Q2"` | 更新；2027用途必須新提內容，對應N案；legacy原件仍保留歷史，不續成2027現行版。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/schema` | `"imap.rubric/v1"` | 保留；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/effectiveFrom` | `"2026-09-27（星期日）"` | 更新；2027用途必須新提內容，對應N案；legacy原件仍保留歷史，不續成2027現行版。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/effectiveTo` | `"2026-12-31（星期四）"` | 更新；2027用途必須新提內容，對應N案；legacy原件仍保留歷史，不續成2027現行版。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/catalystQuarter` | `"2026Q4"` | 更新；2027用途必須新提內容，對應N案；legacy原件仍保留歷史，不續成2027現行版。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/turnLevels/1` | `"新引擎已改變營收與本業獲利結構"` | 保留；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/turnLevels/0.5` | `"具體新方向但獲利尚未驗證"` | 保留；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/turnLevels/0` | `"只有既有業務景氣、訂單或漲價"` | 保留；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/valuationBands` | `[[10,8],[20,12],[30,16],[40,20]]` | 保留；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/researchDeduction` | `4` | 保留；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/precision/arithmetic` | `"exact-rational"` | 保留；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/precision/engineConversion` | `"toEngineUpsidePct"` | 保留；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/precision/displayRounding` | `"half-away-from-zero; display only"` | 保留；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/precision/bands` | `"lower inclusive; upper exclusive"` | 保留；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/seatRule/priority/minTotal` | `50` | 保留；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/seatRule/priority/minUpsidePct` | `10` | 保留；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/seatRule/priority/comparable` | `true` | 保留；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/seatRule/priority/maxMajorGaps` | `0` | 保留；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/seatRule/priority/excludeIf` | `["expiredEvidence","epsWindowStale"]` | 保留；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/seatRule/watch/minTotal` | `40` | 保留；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/seatRule/else` | `"暫不列入"` | 保留；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/seatRule/ties` | `"same total same rank; display by id"` | 保留；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/seatRule/population` | `"all directions in the bundle"` | 保留；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/basedOn` | `完整歷史紀錄；見 inventory 同 pointer，依本節整檔 SHA 回驗` | 保留；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/version` | `"2026-09-27-legacy929"` | 更新（原檔歷史保留）；2027用途必須新提內容，對應N案；legacy原件仍保留歷史，不續成2027現行版。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/factorWeights/轉` | `20` | 保留（原檔歷史保留）；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/factorWeights/缺` | `16` | 保留（原檔歷史保留）；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/factorWeights/漲` | `14` | 保留（原檔歷史保留）；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/factorWeights/財` | `10` | 保留（原檔歷史保留）；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/levels/0` | `"待驗、不適用、反作用"` | 保留（原檔歷史保留）；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/levels/1` | `"具名產品或公司已發生；財依同口徑獲利改善規則"` | 保留（原檔歷史保留）；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/levels/0.5` | `"具體具名展望或報導"` | 保留（原檔歷史保留）；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/valuation/max` | `20` | 保留（原檔歷史保留）；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/valuation/bands` | `[[10,8],[20,12],[30,16],[40,20]]` | 保留（原檔歷史保留）；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/valuation/researchDeduction` | `4` | 保留（原檔歷史保留）；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/valuation/missing` | `0` | 保留（原檔歷史保留）；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/valuation/basis` | `"歷史重現用 2026-09-18（星期五）(Fri) 收盤；EPS 與倍數沿用已採用模型。"` | 更新（原檔歷史保留）；2027用途必須新提內容，對應N案；legacy原件仍保留歷史，不續成2027現行版。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/valuation/multipleQuality/anchored` | `"具名同窗口外部定價倍數"` | 保留（原檔歷史保留）；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/valuation/multipleQuality/research` | `"研究定價或自行選用同業倍數"` | 保留（原檔歷史保留）；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/catalyst/event` | `8` | 保留（原檔歷史保留）；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/catalyst/dated` | `6` | 保留（原檔歷史保留）；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/catalyst/profitLink` | `6` | 保留（原檔歷史保留）；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/priority` | `"seatRule.priority（R119 絕對門檻）"` | 保留（原檔歷史保留）；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/ties` | `"same score same rank; original numeric id orders display"` | 保留（原檔歷史保留）；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/interpretation` | `"研究優先序；四因子權重採奎叔轉缺漲財偏好，未作實證勝率校準"` | 保留（原檔歷史保留）；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/majorGaps` | `["缺同窗估值","缺Q4事件","基準估值低於現價","估值空間不足10%"]` | 更新（原檔歷史保留）；2027用途必須新提內容，對應N案；legacy原件仍保留歷史，不續成2027現行版。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/financialFactor/nonFinancial` | `"一般公司比較相鄰單季同口徑營業利益：Q2金額高於Q1即為本業改善；營益率與EPS須另行揭露，不作為得分必要條件。"` | 更新（原檔歷史保留）；2027用途必須新提內容，對應N案；legacy原件仍保留歷史，不續成2027現行版。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/financialFactor/financial` | `"金融業比較相鄰單季同口徑淨收益與本期淨利；兩者Q2均高於Q1才算獲利改善，不套用一般公司的營業利益口徑。"` | 更新（原檔歷史保留）；2027用途必須新提內容，對應N案；legacy原件仍保留歷史，不續成2027現行版。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/financialFactor/periods/from` | `"2026Q1"` | 更新（原檔歷史保留）；2027用途必須新提內容，對應N案；legacy原件仍保留歷史，不續成2027現行版。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/financialFactor/periods/to` | `"2026Q2"` | 更新（原檔歷史保留）；2027用途必須新提內容，對應N案；legacy原件仍保留歷史，不續成2027現行版。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/schema` | `"imap.rubric/v1"` | 保留（原檔歷史保留）；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/effectiveFrom` | `"2026-09-27（星期日）"` | 更新（原檔歷史保留）；2027用途必須新提內容，對應N案；legacy原件仍保留歷史，不續成2027現行版。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/effectiveTo` | `"2026-12-31（星期四）"` | 更新（原檔歷史保留）；2027用途必須新提內容，對應N案；legacy原件仍保留歷史，不續成2027現行版。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/catalystQuarter` | `"2026Q4"` | 更新（原檔歷史保留）；2027用途必須新提內容，對應N案；legacy原件仍保留歷史，不續成2027現行版。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/turnLevels/1` | `"新引擎已改變營收與本業獲利結構"` | 保留（原檔歷史保留）；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/turnLevels/0.5` | `"具體新方向但獲利尚未驗證"` | 保留（原檔歷史保留）；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/turnLevels/0` | `"只有既有業務景氣、訂單或漲價"` | 保留（原檔歷史保留）；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/valuationBands` | `[[10,8],[20,12],[30,16],[40,20]]` | 保留（原檔歷史保留）；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/researchDeduction` | `4` | 保留（原檔歷史保留）；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/precision/arithmetic` | `"exact-rational"` | 保留（原檔歷史保留）；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/precision/engineConversion` | `"toEngineUpsidePct"` | 保留（原檔歷史保留）；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/precision/displayRounding` | `"half-away-from-zero; display only"` | 保留（原檔歷史保留）；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/precision/bands` | `"lower inclusive; upper exclusive"` | 保留（原檔歷史保留）；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/seatRule/priority/minTotal` | `50` | 保留（原檔歷史保留）；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/seatRule/priority/minUpsidePct` | `10` | 保留（原檔歷史保留）；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/seatRule/priority/comparable` | `true` | 保留（原檔歷史保留）；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/seatRule/priority/maxMajorGaps` | `0` | 保留（原檔歷史保留）；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/seatRule/priority/excludeIf` | `["expiredEvidence","epsWindowStale"]` | 保留（原檔歷史保留）；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/seatRule/watch/minTotal` | `40` | 保留（原檔歷史保留）；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/seatRule/else` | `"暫不列入"` | 保留（原檔歷史保留）；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/seatRule/ties` | `"same total same rank; display by id"` | 保留（原檔歷史保留）；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/seatRule/population` | `"all directions in the bundle"` | 保留（原檔歷史保留）；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/basedOn` | `完整歷史紀錄；見 inventory 同 pointer，依本節整檔 SHA 回驗` | 保留（原檔歷史保留）；保留歷史 exact bytes；IMAP-R011 要求 legacy 重現不改。相同通則可供新規則逐欄引用。 | 歷史回查保留；2027現行採用不續期。 研究整理；採用新規則=owner-only；格式相容=工程 |
 
 ### 2026-10-09-negval
 
@@ -301,64 +331,64 @@ Assistant t2d 的代跑交接：cwd 是 RS-29 本任務工作樹，指令 `pytho
 
 | JSON pointer／規則 | 原值閱讀版（完整 exact 值見 inventory） | 判定與理由 | 建議效期／角色 |
 | --- | --- | --- | --- |
-| `/version` | `"2026-10-09-negval"` | 更新；舊版本／季度／效期不能表示2027Q1；新檔逐欄位候選，禁止覆寫原件。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/factorWeights/轉` | `20` | 保留；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/factorWeights/缺` | `16` | 保留；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/factorWeights/漲` | `14` | 保留；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/factorWeights/財` | `10` | 保留；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/levels/0` | `"待驗、不適用、反作用"` | 保留；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/levels/1` | `"具名產品或公司已發生；財依同口徑獲利改善規則"` | 保留；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/levels/0.5` | `"具體具名展望或報導"` | 保留；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/valuation/max` | `20` | 保留；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/valuation/bands` | `[[10,8],[20,12],[30,16],[40,20]]` | 保留；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/valuation/researchDeduction` | `4` | 保留；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/valuation/missing` | `0` | 保留；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/valuation/basis` | `"自 2026-10-08（星期四） 行情日起每日以當日收盤計算；EPS 與倍數取已採用判斷包。歷史重現（9/29 課堂版）仍用 2026-09-27-legacy929。"` | 更新；舊版本／季度／效期不能表示2027Q1；新檔逐欄位候選，禁止覆寫原件。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/valuation/multipleQuality/anchored` | `"具名同窗口外部定價倍數"` | 保留；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/valuation/multipleQuality/research` | `"研究定價或自行選用同業倍數"` | 保留；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/valuation/min` | `-20` | 保留；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/valuation/negativeBands` | `[[-10,-8],[-20,-12],[-30,-16],[-40,-20]]` | 保留；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/valuation/negativeRule` | `"u < e 時取最負的 e 對應分數；邊界值歸較好的一級；負分不分 anchored／research；不可比或無估值為 0"` | 保留；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/catalyst/event` | `8` | 保留；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/catalyst/dated` | `6` | 保留；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/catalyst/profitLink` | `6` | 保留；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/priority` | `"seatRule.priority（R119 絕對門檻）"` | 保留；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/ties` | `"same score same rank; original numeric id orders display"` | 保留；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/interpretation` | `"研究優先序；四因子權重採奎叔轉缺漲財偏好，未作實證勝率校準；自 2026-10-08（星期四） 行情日起負估值空間扣分（IMAP-R011）"` | 保留；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/majorGaps` | `["缺同窗估值","缺Q4事件","基準估值低於現價","估值空間不足10%"]` | 更新；舊版本／季度／效期不能表示2027Q1；新檔逐欄位候選，禁止覆寫原件。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/financialFactor/nonFinancial` | `"一般公司比較相鄰單季同口徑營業利益：Q2金額高於Q1即為本業改善；營益率與EPS須另行揭露，不作為得分必要條件。"` | 更新；舊版本／季度／效期不能表示2027Q1；新檔逐欄位候選，禁止覆寫原件。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/financialFactor/financial` | `"金融業比較相鄰單季同口徑淨收益與本期淨利；兩者Q2均高於Q1才算獲利改善，不套用一般公司的營業利益口徑。"` | 更新；舊版本／季度／效期不能表示2027Q1；新檔逐欄位候選，禁止覆寫原件。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/financialFactor/periods/from` | `"2026Q1"` | 更新；舊版本／季度／效期不能表示2027Q1；新檔逐欄位候選，禁止覆寫原件。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/financialFactor/periods/to` | `"2026Q2"` | 更新；舊版本／季度／效期不能表示2027Q1；新檔逐欄位候選，禁止覆寫原件。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/schema` | `"imap.rubric/v1"` | 保留；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/effectiveFrom` | `"2026-10-08（星期四）"` | 更新；舊版本／季度／效期不能表示2027Q1；新檔逐欄位候選，禁止覆寫原件。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/effectiveTo` | `"2026-12-31（星期四）"` | 更新；舊版本／季度／效期不能表示2027Q1；新檔逐欄位候選，禁止覆寫原件。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/catalystQuarter` | `"2026Q4"` | 更新；舊版本／季度／效期不能表示2027Q1；新檔逐欄位候選，禁止覆寫原件。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/turnLevels/1` | `"新引擎已改變營收與本業獲利結構"` | 保留；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/turnLevels/0.5` | `"具體新方向但獲利尚未驗證"` | 保留；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/turnLevels/0` | `"只有既有業務景氣、訂單或漲價"` | 保留；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/valuationBands` | `[[10,8],[20,12],[30,16],[40,20]]` | 保留；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/researchDeduction` | `4` | 保留；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/precision/arithmetic` | `"exact-rational"` | 保留；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/precision/engineConversion` | `"toEngineUpsidePct"` | 保留；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/precision/displayRounding` | `"half-away-from-zero; display only"` | 保留；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/precision/bands` | `"lower inclusive; upper exclusive"` | 保留；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/seatRule/priority/minTotal` | `50` | 保留；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/seatRule/priority/minUpsidePct` | `10` | 保留；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/seatRule/priority/comparable` | `true` | 保留；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/seatRule/priority/maxMajorGaps` | `0` | 保留；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/seatRule/priority/excludeIf` | `["expiredEvidence","epsWindowStale"]` | 保留；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/seatRule/watch/minTotal` | `40` | 保留；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/seatRule/else` | `"暫不列入"` | 保留；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/seatRule/ties` | `"same total same rank; display by id"` | 保留；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/seatRule/population` | `"all directions in the bundle"` | 保留；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/basedOn` | `完整歷史紀錄；見 inventory 同 pointer，依本節整檔 SHA 回驗` | 保留；保留原檔的歷史關係；新檔另建直接前版引用、變更清單與新本人裁示，不能繼承舊核准身分。 | 原紀錄僅歷史回查；新身分另待真實裁示與工程契約。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/derivedFrom` | `完整歷史紀錄；見 inventory 同 pointer，依本節整檔 SHA 回驗` | 保留；保留原檔的歷史關係；新檔另建直接前版引用、變更清單與新本人裁示，不能繼承舊核准身分。 | 原紀錄僅歷史回查；新身分另待真實裁示與工程契約。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/negativeValuationBands` | `[[-10,-8],[-20,-12],[-30,-16],[-40,-20]]` | 保留；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/majorGapRule` | `"可比且估值空間 u < 10 即列：u < 0「基準估值低於現價」，否則「估值空間不足10%」；不可比或無估值「缺同窗估值」"` | 保留；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/totalRange` | `[-20,100]` | 保留；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/ownerRuling` | `"IMAP-R011"` | 保留；保留原檔的歷史關係；新檔另建直接前版引用、變更清單與新本人裁示，不能繼承舊核准身分。 | 原紀錄僅歷史回查；新身分另待真實裁示與工程契約。 研究整理；採用新規則=owner-only；格式相容=工程 |
-| `/changesFromPrevious` | `完整歷史紀錄；見 inventory 同 pointer，依本節整檔 SHA 回驗` | 保留；保留原檔的歷史關係；新檔另建直接前版引用、變更清單與新本人裁示，不能繼承舊核准身分。 | 原紀錄僅歷史回查；新身分另待真實裁示與工程契約。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/version` | `"2026-10-09-negval"` | 更新（原檔歷史保留）；舊版本／季度／效期不能表示2027Q1；新檔逐欄位候選，禁止覆寫原件。 | 新提案未批准；個別新欄位隨O4效期，新證據另定，不沿舊效期。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/factorWeights/轉` | `20` | 保留（原檔歷史保留）；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/factorWeights/缺` | `16` | 保留（原檔歷史保留）；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/factorWeights/漲` | `14` | 保留（原檔歷史保留）；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/factorWeights/財` | `10` | 保留（原檔歷史保留）；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/levels/0` | `"待驗、不適用、反作用"` | 保留（原檔歷史保留）；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/levels/1` | `"具名產品或公司已發生；財依同口徑獲利改善規則"` | 保留（原檔歷史保留）；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/levels/0.5` | `"具體具名展望或報導"` | 保留（原檔歷史保留）；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/valuation/max` | `20` | 保留（原檔歷史保留）；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/valuation/bands` | `[[10,8],[20,12],[30,16],[40,20]]` | 保留（原檔歷史保留）；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/valuation/researchDeduction` | `4` | 保留（原檔歷史保留）；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/valuation/missing` | `0` | 保留（原檔歷史保留）；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/valuation/basis` | `"自 2026-10-08（星期四） 行情日起每日以當日收盤計算；EPS 與倍數取已採用判斷包。歷史重現（9/29 課堂版）仍用 2026-09-27-legacy929。"` | 更新（原檔歷史保留）；舊版本／季度／效期不能表示2027Q1；新檔逐欄位候選，禁止覆寫原件。 | 新提案未批准；個別新欄位隨O4效期，新證據另定，不沿舊效期。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/valuation/multipleQuality/anchored` | `"具名同窗口外部定價倍數"` | 保留（原檔歷史保留）；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/valuation/multipleQuality/research` | `"研究定價或自行選用同業倍數"` | 保留（原檔歷史保留）；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/valuation/min` | `-20` | 保留（原檔歷史保留）；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/valuation/negativeBands` | `[[-10,-8],[-20,-12],[-30,-16],[-40,-20]]` | 保留（原檔歷史保留）；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/valuation/negativeRule` | `"u < e 時取最負的 e 對應分數；邊界值歸較好的一級；負分不分 anchored／research；不可比或無估值為 0"` | 保留（原檔歷史保留）；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/catalyst/event` | `8` | 保留（原檔歷史保留）；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/catalyst/dated` | `6` | 保留（原檔歷史保留）；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/catalyst/profitLink` | `6` | 保留（原檔歷史保留）；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/priority` | `"seatRule.priority（R119 絕對門檻）"` | 保留（原檔歷史保留）；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/ties` | `"same score same rank; original numeric id orders display"` | 保留（原檔歷史保留）；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/interpretation` | `"研究優先序；四因子權重採奎叔轉缺漲財偏好，未作實證勝率校準；自 2026-10-08（星期四） 行情日起負估值空間扣分（IMAP-R011）"` | 保留（原檔歷史保留）；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/majorGaps` | `["缺同窗估值","缺Q4事件","基準估值低於現價","估值空間不足10%"]` | 更新（原檔歷史保留）；舊版本／季度／效期不能表示2027Q1；新檔逐欄位候選，禁止覆寫原件。 | 新提案未批准；個別新欄位隨O4效期，新證據另定，不沿舊效期。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/financialFactor/nonFinancial` | `"一般公司比較相鄰單季同口徑營業利益：Q2金額高於Q1即為本業改善；營益率與EPS須另行揭露，不作為得分必要條件。"` | 更新（原檔歷史保留）；舊版本／季度／效期不能表示2027Q1；新檔逐欄位候選，禁止覆寫原件。 | 新提案未批准；個別新欄位隨O4效期，新證據另定，不沿舊效期。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/financialFactor/financial` | `"金融業比較相鄰單季同口徑淨收益與本期淨利；兩者Q2均高於Q1才算獲利改善，不套用一般公司的營業利益口徑。"` | 更新（原檔歷史保留）；舊版本／季度／效期不能表示2027Q1；新檔逐欄位候選，禁止覆寫原件。 | 新提案未批准；個別新欄位隨O4效期，新證據另定，不沿舊效期。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/financialFactor/periods/from` | `"2026Q1"` | 更新（原檔歷史保留）；舊版本／季度／效期不能表示2027Q1；新檔逐欄位候選，禁止覆寫原件。 | 新提案未批准；個別新欄位隨O4效期，新證據另定，不沿舊效期。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/financialFactor/periods/to` | `"2026Q2"` | 更新（原檔歷史保留）；舊版本／季度／效期不能表示2027Q1；新檔逐欄位候選，禁止覆寫原件。 | 新提案未批准；個別新欄位隨O4效期，新證據另定，不沿舊效期。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/schema` | `"imap.rubric/v1"` | 保留（原檔歷史保留）；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/effectiveFrom` | `"2026-10-08（星期四）"` | 更新（原檔歷史保留）；舊版本／季度／效期不能表示2027Q1；新檔逐欄位候選，禁止覆寫原件。 | 新提案未批准；個別新欄位隨O4效期，新證據另定，不沿舊效期。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/effectiveTo` | `"2026-12-31（星期四）"` | 更新（原檔歷史保留）；舊版本／季度／效期不能表示2027Q1；新檔逐欄位候選，禁止覆寫原件。 | 新提案未批准；個別新欄位隨O4效期，新證據另定，不沿舊效期。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/catalystQuarter` | `"2026Q4"` | 更新（原檔歷史保留）；舊版本／季度／效期不能表示2027Q1；新檔逐欄位候選，禁止覆寫原件。 | 新提案未批准；個別新欄位隨O4效期，新證據另定，不沿舊效期。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/turnLevels/1` | `"新引擎已改變營收與本業獲利結構"` | 保留（原檔歷史保留）；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/turnLevels/0.5` | `"具體新方向但獲利尚未驗證"` | 保留（原檔歷史保留）；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/turnLevels/0` | `"只有既有業務景氣、訂單或漲價"` | 保留（原檔歷史保留）；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/valuationBands` | `[[10,8],[20,12],[30,16],[40,20]]` | 保留（原檔歷史保留）；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/researchDeduction` | `4` | 保留（原檔歷史保留）；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/precision/arithmetic` | `"exact-rational"` | 保留（原檔歷史保留）；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/precision/engineConversion` | `"toEngineUpsidePct"` | 保留（原檔歷史保留）；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/precision/displayRounding` | `"half-away-from-zero; display only"` | 保留（原檔歷史保留）；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/precision/bands` | `"lower inclusive; upper exclusive"` | 保留（原檔歷史保留）；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/seatRule/priority/minTotal` | `50` | 保留（原檔歷史保留）；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/seatRule/priority/minUpsidePct` | `10` | 保留（原檔歷史保留）；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/seatRule/priority/comparable` | `true` | 保留（原檔歷史保留）；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/seatRule/priority/maxMajorGaps` | `0` | 保留（原檔歷史保留）；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/seatRule/priority/excludeIf` | `["expiredEvidence","epsWindowStale"]` | 保留（原檔歷史保留）；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/seatRule/watch/minTotal` | `40` | 保留（原檔歷史保留）；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/seatRule/else` | `"暫不列入"` | 保留（原檔歷史保留）；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/seatRule/ties` | `"same total same rank; display by id"` | 保留（原檔歷史保留）；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/seatRule/population` | `"all directions in the bundle"` | 保留（原檔歷史保留）；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/basedOn` | `完整歷史紀錄；見 inventory 同 pointer，依本節整檔 SHA 回驗` | 保留（原檔歷史保留）；新檔保留相同歷史源頭，直接前版另由derivedFrom指向；來源身份不代替新批准。 | 原紀錄僅歷史回查；新身分另待真實裁示與工程契約。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/derivedFrom` | `完整歷史紀錄；見 inventory 同 pointer，依本節整檔 SHA 回驗` | 更新（原檔歷史保留）；原檔歷史保留；新檔須依N11～N13建立新來源／裁示／diff，禁止繼承舊採用身分。 | 新提案未批准；個別新欄位隨O4效期，新證據另定，不沿舊效期。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/negativeValuationBands` | `[[-10,-8],[-20,-12],[-30,-16],[-40,-20]]` | 保留（原檔歷史保留）；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/majorGapRule` | `"可比且估值空間 u < 10 即列：u < 0「基準估值低於現價」，否則「估值空間不足10%」；不可比或無估值「缺同窗估值」"` | 保留（原檔歷史保留）；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/totalRange` | `[-20,100]` | 保留（原檔歷史保留）；與年份無關；承接既有裁示的計分／揭露契約，不宣稱已校準勝率。 | 僅建議新規則內沿用至2027-03-31（星期三）；未批准。原件仍至2026-12-31（星期四）。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/ownerRuling` | `"IMAP-R011"` | 更新（原檔歷史保留）；原檔歷史保留；新檔須依N11～N13建立新來源／裁示／diff，禁止繼承舊採用身分。 | 新提案未批准；個別新欄位隨O4效期，新證據另定，不沿舊效期。 研究整理；採用新規則=owner-only；格式相容=工程 |
+| `/changesFromPrevious` | `完整歷史紀錄；見 inventory 同 pointer，依本節整檔 SHA 回驗` | 更新（原檔歷史保留）；原檔歷史保留；新檔須依N11～N13建立新來源／裁示／diff，禁止繼承舊採用身分。 | 新提案未批准；個別新欄位隨O4效期，新證據另定，不沿舊效期。 研究整理；採用新規則=owner-only；格式相容=工程 |
 
 
 ## 任務範圍與執行單位
@@ -371,5 +401,3 @@ Assistant t2d 的代跑交接：cwd 是 RS-29 本任務工作樹，指令 `pytho
 | U2 逐家重審 | 本目錄的 20 家處置表；公開資料由 Assistant t2d 代跑，原檔只在 `.tmp/rs29/` | 每家公司分清財報實際申報、法說預定、模型窗口與催化；未知不得推估，已過期不得展延。 |
 | U3 簽核清單 | 本文件的逐欄位候選、owner-only 清單與工程依賴 | 本人可看到精確選項、先決條件與未批准日期；不生成 adopted approval，不套 SYNTHETIC 閉包，不改 P4。 |
 | U4 驗證交付 | 本目錄、忽略的 `.tmp/rs29/` proof | 跑專案 `npm run verify:research`、來源／覆蓋核對、秘密掃描、至多兩輪指定獨立 reviewer；recipe proof 手機與桌面預覽。Herdr ready 僅交候選文件，由外層依設定合併，agent 不 push／merge。 |
-
-開工時 physical cwd 是本任務工作樹，分支 `task/29-2027-rubric`，HEAD `ff3ce6f`，工作樹乾淨；host 為 `jcv-code-dev`。共用環境 revision 139 已讀，但 `shared-context.py check` 因唯讀 `.shared-context.lock` 失敗，沒有 PASS；本案不做 VM／服務操作。圖索引指向 P4 主工作樹的舊版本，相關路徑 freshness=not_tracked，因此直接讀本次 P4 工作樹來源，不改共享索引。

@@ -1,0 +1,526 @@
+[
+  {
+    "id": "company-3231",
+    "code": "3231",
+    "name": "緯創",
+    "url": "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=3231",
+    "group": "companies"
+  },
+  {
+    "id": "company-2345",
+    "code": "2345",
+    "name": "智邦",
+    "url": "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=2345",
+    "group": "companies"
+  },
+  {
+    "id": "company-3017",
+    "code": "3017",
+    "name": "奇鋐",
+    "url": "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=3017",
+    "group": "companies"
+  },
+  {
+    "id": "company-2344",
+    "code": "2344",
+    "name": "華邦電",
+    "url": "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=2344",
+    "group": "companies"
+  },
+  {
+    "id": "company-6213",
+    "code": "6213",
+    "name": "聯茂",
+    "url": "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=6213",
+    "group": "companies"
+  },
+  {
+    "id": "company-6442",
+    "code": "6442",
+    "name": "光聖",
+    "url": "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=6442",
+    "group": "companies"
+  },
+  {
+    "id": "company-3661",
+    "code": "3661",
+    "name": "世芯-KY",
+    "url": "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=3661",
+    "group": "companies"
+  },
+  {
+    "id": "company-6781",
+    "code": "6781",
+    "name": "AES-KY",
+    "url": "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=6781",
+    "group": "companies"
+  },
+  {
+    "id": "company-1560",
+    "code": "1560",
+    "name": "中砂",
+    "url": "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=1560",
+    "group": "companies"
+  },
+  {
+    "id": "company-2330",
+    "code": "2330",
+    "name": "台積電",
+    "url": "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=2330",
+    "group": "companies"
+  },
+  {
+    "id": "company-3037",
+    "code": "3037",
+    "name": "欣興",
+    "url": "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=3037",
+    "group": "companies"
+  },
+  {
+    "id": "company-1519",
+    "code": "1519",
+    "name": "華城",
+    "url": "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=1519",
+    "group": "companies"
+  },
+  {
+    "id": "company-2404",
+    "code": "2404",
+    "name": "漢唐",
+    "url": "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=2404",
+    "group": "companies"
+  },
+  {
+    "id": "company-2327",
+    "code": "2327",
+    "name": "國巨",
+    "url": "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=2327",
+    "group": "companies"
+  },
+  {
+    "id": "company-6446",
+    "code": "6446",
+    "name": "藥華藥",
+    "url": "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=6446",
+    "group": "companies"
+  },
+  {
+    "id": "company-2883",
+    "code": "2883",
+    "name": "凱基金",
+    "url": "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=2883",
+    "group": "companies"
+  },
+  {
+    "id": "company-3029",
+    "code": "3029",
+    "name": "零壹",
+    "url": "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=3029",
+    "group": "companies"
+  },
+  {
+    "id": "company-6782",
+    "code": "6782",
+    "name": "視陽",
+    "url": "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=6782",
+    "group": "companies"
+  },
+  {
+    "id": "company-1303",
+    "code": "1303",
+    "name": "南亞",
+    "url": "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=1303",
+    "group": "companies"
+  },
+  {
+    "id": "company-3491",
+    "code": "3491",
+    "name": "昇達科",
+    "url": "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=3491",
+    "group": "companies"
+  },
+  {
+    "id": "2330-calendar",
+    "code": "2330",
+    "url": "https://investor.tsmc.com/english/financial-calendar",
+    "group": "companies"
+  },
+  {
+    "id": "3661-news",
+    "code": "3661",
+    "url": "https://www.alchip.com/en/Newsroom",
+    "group": "companies"
+  },
+  {
+    "id": "6781-ir",
+    "code": "6781",
+    "url": "https://www.advancedenergysolution.com.tw/download.php?lang=tw&tb=6",
+    "group": "companies"
+  },
+  {
+    "id": "1560-ir",
+    "code": "1560",
+    "url": "https://www.kinik.com.tw/zh-tw/Investor/Conference.html",
+    "group": "companies"
+  },
+  {
+    "id": "1519-ir",
+    "code": "1519",
+    "url": "https://www.fortune.com.tw/tw/Investor_news.aspx",
+    "group": "companies"
+  },
+  {
+    "id": "2404-ir",
+    "code": "2404",
+    "url": "https://www.uisco.com.tw/left.htm",
+    "group": "companies"
+  },
+  {
+    "id": "2883-ir",
+    "code": "2883",
+    "url": "https://kgi.irpro.co/tw/index.php",
+    "group": "companies"
+  },
+  {
+    "id": "1303-ir",
+    "code": "1303",
+    "url": "https://www.npc.com.tw/j2npc/zhtw/investor",
+    "group": "companies"
+  },
+  {
+    "id": "company-2882",
+    "code": "2882",
+    "name": "國泰金（PB依賴）",
+    "group": "companies",
+    "url": "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=2882"
+  },
+  {
+    "id": "mops-conference-3231",
+    "code": "3231",
+    "group": "schedule",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=3231&year=116&month=01"
+  },
+  {
+    "id": "mops-announcements-3231",
+    "code": "3231",
+    "group": "schedule",
+    "url": "https://mops.twse.com.tw/mops/web/t05st01?firstin=true&step=1&TYPEK=all&co_id=3231&year=116&month=01"
+  },
+  {
+    "id": "mops-conference-2345",
+    "code": "2345",
+    "group": "schedule",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=2345&year=116&month=01"
+  },
+  {
+    "id": "mops-announcements-2345",
+    "code": "2345",
+    "group": "schedule",
+    "url": "https://mops.twse.com.tw/mops/web/t05st01?firstin=true&step=1&TYPEK=all&co_id=2345&year=116&month=01"
+  },
+  {
+    "id": "mops-conference-3017",
+    "code": "3017",
+    "group": "schedule",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=3017&year=116&month=01"
+  },
+  {
+    "id": "mops-announcements-3017",
+    "code": "3017",
+    "group": "schedule",
+    "url": "https://mops.twse.com.tw/mops/web/t05st01?firstin=true&step=1&TYPEK=all&co_id=3017&year=116&month=01"
+  },
+  {
+    "id": "mops-conference-2344",
+    "code": "2344",
+    "group": "schedule",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=2344&year=116&month=01"
+  },
+  {
+    "id": "mops-announcements-2344",
+    "code": "2344",
+    "group": "schedule",
+    "url": "https://mops.twse.com.tw/mops/web/t05st01?firstin=true&step=1&TYPEK=all&co_id=2344&year=116&month=01"
+  },
+  {
+    "id": "mops-conference-6213",
+    "code": "6213",
+    "group": "schedule",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=6213&year=116&month=01"
+  },
+  {
+    "id": "mops-announcements-6213",
+    "code": "6213",
+    "group": "schedule",
+    "url": "https://mops.twse.com.tw/mops/web/t05st01?firstin=true&step=1&TYPEK=all&co_id=6213&year=116&month=01"
+  },
+  {
+    "id": "mops-conference-6442",
+    "code": "6442",
+    "group": "schedule",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=6442&year=116&month=01"
+  },
+  {
+    "id": "mops-announcements-6442",
+    "code": "6442",
+    "group": "schedule",
+    "url": "https://mops.twse.com.tw/mops/web/t05st01?firstin=true&step=1&TYPEK=all&co_id=6442&year=116&month=01"
+  },
+  {
+    "id": "mops-conference-3661",
+    "code": "3661",
+    "group": "schedule",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=3661&year=116&month=01"
+  },
+  {
+    "id": "mops-announcements-3661",
+    "code": "3661",
+    "group": "schedule",
+    "url": "https://mops.twse.com.tw/mops/web/t05st01?firstin=true&step=1&TYPEK=all&co_id=3661&year=116&month=01"
+  },
+  {
+    "id": "mops-conference-6781",
+    "code": "6781",
+    "group": "schedule",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=6781&year=116&month=01"
+  },
+  {
+    "id": "mops-announcements-6781",
+    "code": "6781",
+    "group": "schedule",
+    "url": "https://mops.twse.com.tw/mops/web/t05st01?firstin=true&step=1&TYPEK=all&co_id=6781&year=116&month=01"
+  },
+  {
+    "id": "mops-conference-1560",
+    "code": "1560",
+    "group": "schedule",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=1560&year=116&month=01"
+  },
+  {
+    "id": "mops-announcements-1560",
+    "code": "1560",
+    "group": "schedule",
+    "url": "https://mops.twse.com.tw/mops/web/t05st01?firstin=true&step=1&TYPEK=all&co_id=1560&year=116&month=01"
+  },
+  {
+    "id": "mops-conference-2330",
+    "code": "2330",
+    "group": "schedule",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=2330&year=116&month=01"
+  },
+  {
+    "id": "mops-announcements-2330",
+    "code": "2330",
+    "group": "schedule",
+    "url": "https://mops.twse.com.tw/mops/web/t05st01?firstin=true&step=1&TYPEK=all&co_id=2330&year=116&month=01"
+  },
+  {
+    "id": "mops-conference-3037",
+    "code": "3037",
+    "group": "schedule",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=3037&year=116&month=01"
+  },
+  {
+    "id": "mops-announcements-3037",
+    "code": "3037",
+    "group": "schedule",
+    "url": "https://mops.twse.com.tw/mops/web/t05st01?firstin=true&step=1&TYPEK=all&co_id=3037&year=116&month=01"
+  },
+  {
+    "id": "mops-conference-1519",
+    "code": "1519",
+    "group": "schedule",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=1519&year=116&month=01"
+  },
+  {
+    "id": "mops-announcements-1519",
+    "code": "1519",
+    "group": "schedule",
+    "url": "https://mops.twse.com.tw/mops/web/t05st01?firstin=true&step=1&TYPEK=all&co_id=1519&year=116&month=01"
+  },
+  {
+    "id": "mops-conference-2404",
+    "code": "2404",
+    "group": "schedule",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=2404&year=116&month=01"
+  },
+  {
+    "id": "mops-announcements-2404",
+    "code": "2404",
+    "group": "schedule",
+    "url": "https://mops.twse.com.tw/mops/web/t05st01?firstin=true&step=1&TYPEK=all&co_id=2404&year=116&month=01"
+  },
+  {
+    "id": "mops-conference-2327",
+    "code": "2327",
+    "group": "schedule",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=2327&year=116&month=01"
+  },
+  {
+    "id": "mops-announcements-2327",
+    "code": "2327",
+    "group": "schedule",
+    "url": "https://mops.twse.com.tw/mops/web/t05st01?firstin=true&step=1&TYPEK=all&co_id=2327&year=116&month=01"
+  },
+  {
+    "id": "mops-conference-6446",
+    "code": "6446",
+    "group": "schedule",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=6446&year=116&month=01"
+  },
+  {
+    "id": "mops-announcements-6446",
+    "code": "6446",
+    "group": "schedule",
+    "url": "https://mops.twse.com.tw/mops/web/t05st01?firstin=true&step=1&TYPEK=all&co_id=6446&year=116&month=01"
+  },
+  {
+    "id": "mops-conference-2883",
+    "code": "2883",
+    "group": "schedule",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=2883&year=116&month=01"
+  },
+  {
+    "id": "mops-announcements-2883",
+    "code": "2883",
+    "group": "schedule",
+    "url": "https://mops.twse.com.tw/mops/web/t05st01?firstin=true&step=1&TYPEK=all&co_id=2883&year=116&month=01"
+  },
+  {
+    "id": "mops-conference-3029",
+    "code": "3029",
+    "group": "schedule",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=3029&year=116&month=01"
+  },
+  {
+    "id": "mops-announcements-3029",
+    "code": "3029",
+    "group": "schedule",
+    "url": "https://mops.twse.com.tw/mops/web/t05st01?firstin=true&step=1&TYPEK=all&co_id=3029&year=116&month=01"
+  },
+  {
+    "id": "mops-conference-6782",
+    "code": "6782",
+    "group": "schedule",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=6782&year=116&month=01"
+  },
+  {
+    "id": "mops-announcements-6782",
+    "code": "6782",
+    "group": "schedule",
+    "url": "https://mops.twse.com.tw/mops/web/t05st01?firstin=true&step=1&TYPEK=all&co_id=6782&year=116&month=01"
+  },
+  {
+    "id": "mops-conference-1303",
+    "code": "1303",
+    "group": "schedule",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=1303&year=116&month=01"
+  },
+  {
+    "id": "mops-announcements-1303",
+    "code": "1303",
+    "group": "schedule",
+    "url": "https://mops.twse.com.tw/mops/web/t05st01?firstin=true&step=1&TYPEK=all&co_id=1303&year=116&month=01"
+  },
+  {
+    "id": "mops-conference-3491",
+    "code": "3491",
+    "group": "schedule",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=3491&year=116&month=01"
+  },
+  {
+    "id": "mops-announcements-3491",
+    "code": "3491",
+    "group": "schedule",
+    "url": "https://mops.twse.com.tw/mops/web/t05st01?firstin=true&step=1&TYPEK=all&co_id=3491&year=116&month=01"
+  },
+  {
+    "id": "mops-conference-2882",
+    "code": "2882",
+    "group": "schedule",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=2882&year=116&month=01"
+  },
+  {
+    "id": "mops-announcements-2882",
+    "code": "2882",
+    "group": "schedule",
+    "url": "https://mops.twse.com.tw/mops/web/t05st01?firstin=true&step=1&TYPEK=all&co_id=2882&year=116&month=01"
+  },
+  {
+    "id": "legal-0-brave",
+    "group": "legal",
+    "query": "site:law.moj.gov.tw 證券交易法 第36條 第一上市 外國公司 財務報告 三個月 四十五日",
+    "url": "https://search.brave.com/search?q=site%3Alaw.moj.gov.tw%20%E8%AD%89%E5%88%B8%E4%BA%A4%E6%98%93%E6%B3%95%20%E7%AC%AC36%E6%A2%9D%20%E7%AC%AC%E4%B8%80%E4%B8%8A%E5%B8%82%20%E5%A4%96%E5%9C%8B%E5%85%AC%E5%8F%B8%20%E8%B2%A1%E5%8B%99%E5%A0%B1%E5%91%8A%20%E4%B8%89%E5%80%8B%E6%9C%88%20%E5%9B%9B%E5%8D%81%E4%BA%94%E6%97%A5"
+  },
+  {
+    "id": "legal-0-ddg",
+    "group": "legal",
+    "query": "site:law.moj.gov.tw 證券交易法 第36條 第一上市 外國公司 財務報告 三個月 四十五日",
+    "url": "https://html.duckduckgo.com/html/?q=site%3Alaw.moj.gov.tw%20%E8%AD%89%E5%88%B8%E4%BA%A4%E6%98%93%E6%B3%95%20%E7%AC%AC36%E6%A2%9D%20%E7%AC%AC%E4%B8%80%E4%B8%8A%E5%B8%82%20%E5%A4%96%E5%9C%8B%E5%85%AC%E5%8F%B8%20%E8%B2%A1%E5%8B%99%E5%A0%B1%E5%91%8A%20%E4%B8%89%E5%80%8B%E6%9C%88%20%E5%9B%9B%E5%8D%81%E4%BA%94%E6%97%A5"
+  },
+  {
+    "id": "legal-1-ddg",
+    "group": "legal",
+    "query": "site:law.fsc.gov.tw 金融控股公司 財務報告 申報 三個月 四十五日",
+    "url": "https://html.duckduckgo.com/html/?q=site%3Alaw.fsc.gov.tw%20%E9%87%91%E8%9E%8D%E6%8E%A7%E8%82%A1%E5%85%AC%E5%8F%B8%20%E8%B2%A1%E5%8B%99%E5%A0%B1%E5%91%8A%20%E7%94%B3%E5%A0%B1%20%E4%B8%89%E5%80%8B%E6%9C%88%20%E5%9B%9B%E5%8D%81%E4%BA%94%E6%97%A5"
+  },
+  {
+    "id": "legal-1-yahoo",
+    "group": "legal",
+    "query": "site:law.fsc.gov.tw 金融控股公司 財務報告 申報 三個月 四十五日",
+    "url": "https://search.yahoo.com/search?p=site%3Alaw.fsc.gov.tw%20%E9%87%91%E8%9E%8D%E6%8E%A7%E8%82%A1%E5%85%AC%E5%8F%B8%20%E8%B2%A1%E5%8B%99%E5%A0%B1%E5%91%8A%20%E7%94%B3%E5%A0%B1%20%E4%B8%89%E5%80%8B%E6%9C%88%20%E5%9B%9B%E5%8D%81%E4%BA%94%E6%97%A5"
+  },
+  {
+    "id": "legal-2-yahoo",
+    "group": "legal",
+    "query": "site:twse.com.tw 第一上市 KY 財務報告 申報 期限 45日 例假日",
+    "url": "https://search.yahoo.com/search?p=site%3Atwse.com.tw%20%E7%AC%AC%E4%B8%80%E4%B8%8A%E5%B8%82%20KY%20%E8%B2%A1%E5%8B%99%E5%A0%B1%E5%91%8A%20%E7%94%B3%E5%A0%B1%20%E6%9C%9F%E9%99%90%2045%E6%97%A5%20%E4%BE%8B%E5%81%87%E6%97%A5"
+  },
+  {
+    "id": "legal-2-brave",
+    "group": "legal",
+    "query": "site:twse.com.tw 第一上市 KY 財務報告 申報 期限 45日 例假日",
+    "url": "https://search.brave.com/search?q=site%3Atwse.com.tw%20%E7%AC%AC%E4%B8%80%E4%B8%8A%E5%B8%82%20KY%20%E8%B2%A1%E5%8B%99%E5%A0%B1%E5%91%8A%20%E7%94%B3%E5%A0%B1%20%E6%9C%9F%E9%99%90%2045%E6%97%A5%20%E4%BE%8B%E5%81%87%E6%97%A5"
+  },
+  {
+    "id": "law-securities-36",
+    "group": "legal",
+    "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0400001&flno=36",
+    "meaning": "待核對標題與現行條文；網址候選不是已查證法源"
+  },
+  {
+    "id": "law-special-cases",
+    "group": "legal-primary",
+    "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0400152"
+  },
+  {
+    "id": "law-foreign-165-1",
+    "group": "legal-primary",
+    "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0400001&flno=165-1"
+  },
+  {
+    "id": "law-fhc-report",
+    "group": "legal-primary",
+    "url": "https://law.fsc.gov.tw/LawContent.aspx?id=FL022570"
+  },
+  {
+    "id": "law-fhc-act",
+    "group": "legal-primary",
+    "url": "https://law.fsc.gov.tw/LawContent.aspx?id=FL006621"
+  },
+  {
+    "id": "law-twse-filing",
+    "group": "legal-primary",
+    "url": "https://twse-regulation.twse.com.tw/TW/law/DOC01_print.aspx?FLCODE=FL007250&FLNO=3"
+  },
+  {
+    "id": "law-twse-quarter-guidance",
+    "group": "legal-primary",
+    "url": "https://www.twse.com.tw/zh/news/newsDetail/?id=11852"
+  },
+  {
+    "id": "law-procedure-48",
+    "group": "legal-primary",
+    "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030055&flno=48"
+  }
+]
