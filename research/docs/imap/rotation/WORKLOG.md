@@ -1,47 +1,47 @@
-# RS-34 接手紀錄
+# RS-34 執行與接手紀錄
 
-更新：2026-11-17。狀態：研究查核中，尚未完成提案、模擬、review、proof 或 ready。本人提醒 Codex 週額度約剩 1%，本檔先保留可續做的邊界與步驟。
+更新：2026-11-17（星期二）。提案、P4 交接、固定來源與有限模擬已完成，正交 Herdr 獨立審查；最終 review／proof／ready 收據以 Herdr 本任務為準。這是設計交件，不是市場輪替已驗證或正式採用。
 
-## 目標與已定案邊界
+## 已定案邊界
 
-- brief：20 方向代表公司由固定改為依資料輪替；本人已選 B。只交設計提案，不改 P4 程式、正式資料、設定；JC-60 方案 A 止血另案。
-- 只可 commit `research/docs/imap/rotation/`。工作樹 `/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-34-p4`，branch `task/34-p4`，base `research/entry-20261112`。開工 git status 乾淨。
-- 交件回答候選池與指標／頻率遲滯／缺件隔離／owner-only 與 prediction ledger／≤10 項簽核／真資料模擬。README 第一段先寫一句規則、換手頻率、缺件處置、簽核項數。
-- RS-33 排 12/1 開工、12/15 交 exact bytes；本案須說明新增格式，但不代改 RS-33 brief。
-- 不 push、不手動 merge、不啟動研究 helper。只有 brief 指定的 read-only reviewer 可用 hc 啟動，最多 2 rounds，major 以上必修。Merge 設定為 Herdr ready 後自動合併，禁止手動合併。
+- 本人選 B：代表公司依資料輪替。只寫提案，不改 P4 程式、正式資料或設定；JC-60 A 止血另案。
+- 只 commit `research/docs/imap/rotation/`；branch `task/34-p4`，base `research/entry-20261112`。初始 git status 乾淨；開工接手計畫已以 `e1279b2` 保存。
+- 六問對照：README §2候選／指標、§3頻率／遲滯、§4缺件／A、§5判斷包／pin／ledger、§6九項簽核、§7有限模擬。P4-HANDOFF 列工程檔案、欄位、RS-33影響、正負驗收、回退。
+- 不 push、不手動 merge、不啟動研究helper。只有brief指定interactive read-only reviewer，最多2輪、major以上必修；Merge是Herdr ready後自動合併，與禁止手動合併相容。
+- 根目錄與本任務樹未找到 AGENTS.md／CLAUDE.md；已依 RESEARCH.md／research/PLAYBOOK.md 研究規則、RS-29 O1～O6與本次brief。舊Qwen／GLM或多agent規則不替代當次Herdr分工。
 
-## 已查核來源與環境
+## 環境與查核證據
 
-- physical cwd 與指定工作樹一致；hostname `jcv-code-dev.asia-east1-b.c.serious-courage-498515-g0.internal`。
-- 已讀 `/home/chenkuichen/.config/jcv-development/AI_CONTEXT.md` revision 139。sandbox check exit 3：`.shared-context.lock` read-only。外層 Assistant t2d 已代跑 PASS，revision 139，state SHA256 `bf7e7fffc494317493b09fc732270e21fac74889465cb899cdafd282db0daaba`；本人指示不用再補跑。這是外層收據，不是本機成功。
-- 根目錄沒有 AGENTS.md／CLAUDE.md，research／.agents／.claude 也未找到。待讀實際權威 `RESEARCH.md`、`research/PLAYBOOK.md`；不能因檔名缺失跳過研究規則。
-- 已讀 `research/docs/imap/2027-renewal/README.md` 的 O1–O6／N1–N13 與 rs32 README（工具輸出過長，重要細節需分段重讀）。O6 仍 owner-only，原提案不改代表股／members；本案另提授權，不宣稱原批准已涵蓋輪替。O2 不授權自動滾季。
-- RS-32 中間件：20 代表股＋2882 PB 依賴，Q2/Q3 查詢 42 份，40 份可抽，2883/2882 Q3 缺；158 個輸入、19 家財因子提案、其他因子仍未知；非完整可採用判斷包。多期日價／同方向競爭候選資料是否存在尚未查，不能先聲稱可做歷史換手回測。
-- `/mnt/data/jcv-archive/rs32-20261116/` 存在，含 financial-first、financial-extracted-final、company-first、ir-first 等。**尚未複製**；後續複製必要資料到本工作樹 `.tmp/rs34/`，唯讀原件並記 SHA，不 commit 原始大檔。
-- P4 `/home/chenkuichen/app/jcv-courses` 尚未實讀。待查 daily 更新的 producer/consumer、代表公司財報 gate、FinMind/MOPS datasets 與 JC-60 commit `217469d`、OPS-11 ledger。需固定 HEAD 與逐檔 SHA。
-- 已讀並宣告使用本機受限版 ce-plan、ce-work(mode:return-to-caller)、codebase-memory skills。圖工具已發現；首次 list_projects 與其他操作一起等待逾時，exec cell 3 已終止，未取得可用圖結果，不可聲稱圖查核完成；需再試有界查詢，失敗後明列 fallback 直接讀 source。
-- memory registry 只得到無關命中，沒有採用歷史記憶作結論。
+- physical cwd 是指定工作樹，hostname為jcv-code-dev；只在本機工作，不SSH、不呼叫P4 pipeline／正式機。
+- 已讀 AI_CONTEXT revision 139。sandbox check exit3為 `.shared-context.lock` read-only；外層Assistant t2d代跑PASS，revision139，stateSHA `bf7e7fffc494317493b09fc732270e21fac74889465cb899cdafd282db0daaba`；本人指示不再補跑。這是外層收據，不冒稱本機check成功。
+- 使用本機受限版ce-plan／ce-work(mode:return-to-caller)整理本任務計畫與交件，ce-code-review做當前差異自查；獨立review走Herdr外層。
+- codebase-memory `list_projects`／`index_status`／有界search及32路徑coverage已跑。P4圖世代2026-10-08（星期四），32路徑全為not_tracked，所以以固定Git原件查核，不以圖空結果推論沒有其他消費者，未重建索引。
+- P4固定HEAD `860f37c2c63dcac0fd1c06d72dc5bfc3bdec278a`，查核時tracked worktree乾淨。32份原件path／SHA／函式位置在sources.json；JC-60為`217469dc6d78ab0c461ead8e594dda5d98a2f401`。
+- 已核對 parser的found.length===1、assembler完整方向coverage、diff以code接baseline、owner-only gate、每日FinMind五端點窗口、JC-60整份ledger隔離、A依原code結算與F/G identity_change。
+- 沒有採用持久memory registry的歷史事實，沒有修改持久memory／規則／skills。
 
-## 工作單位與驗收計畫
+## 工作單位與結果
 
-| 單位 | 本任務產物 | 驗收／撤回 |
+| 單位 | 完成產物／驗收 | 範圍限制與回退 |
 | --- | --- | --- |
-| U1 現況查核 | README／來源索引（P4 exact SHA、實際檔案與函式） | 六問均有 source；檔案存在；只讀 P4；撤回本任務 commit 即可 |
-| U2 規則提案 | README／簽核清單／P4 工程交接 | 分開未批准建議與既有裁示；候選池有方向資格；資料新鮮度／估值與金融口徑／手動釘選／舊預測結算均定義 |
-| U3 真資料模擬 | 小腳本、輸入 SHA manifest、小結果 | 先複製 RS32；重跑結果一致；欠缺時間序列或候選池就逐方向標未驗證，不用重複單一快照冒充歷史 |
-| U4 交付 | checks／獨立 review／recipe proof（不 commit）／ready details | 跑專案 `npm run verify:research` 及相關腳本檢查；只 commit 本目錄；major 以上清零；final commit 有 reviewed 收據；proof 手機與桌面預覽截圖；最後 ready，不自行 done |
+| U1 現況查核 | sources.json固定32個P4原件及函式；verify.py逐檔讀固定commit核SHA | 直接source分析不是正式runtime證明；撤回本任務文件即可 |
+| U2 規則提案 | README及P4-HANDOFF；明定9項待簽、權重／門檻／週頻／冷卻／補位／pin／局部發布／帳本 | 所有新增參數待本人；未改P4，工程及採用仍另案 |
+| U3 真資料有限模擬 | 從archive複製3份財報中間件至.tmp/rs34/inputs；輸入SHA在input-manifest；結果JSON及逐方向表可重跑 | 每方向1候選、每日市場快照0，20方向換手次數／對象均null；非歷史零換手 |
+| U4 驗證與交付 | 專案檢查及正負件已跑，獨立review／recipe proof／ready由Herdr接續 | 原始大檔、log、proof均在.tmp，不commit；本人批准與正式啟用未完成 |
 
-## 接下來執行
+有限模擬：21家財報資料＝20候選＋2882 PB依賴；一般公司19家比較完整，16個改善／3個下降提案；金融2883缺Q3，留待補。所有研究效期／review仍待補，正式參賽資格未驗證。只對RS32固定抽取值重算，未在RS34重新抽全部原HTML。
 
-1. 分段讀 RESEARCH.md／PLAYBOOK、RS29 owner-only／RS32 skeleton；唯讀 P4 規格、程式、217469d、OPS11。
-2. 完成 U1 source 索引與 U2 具體規則。建議先討論每日計分、每週換手、分數差及連勝門檻、資料不足逐方向降級；**目前尚未選定參數，不可冒充本人批准**。
-3. 複製 RS32 必要資料到 `.tmp/rs34/inputs`，做涵蓋率盤點與可證明的有限模擬；產生 SHA manifest 與結果。原件不動，大檔不 commit。
-4. 寫 README（第一段白話）、短簽核表（含不簽後果）、P4 工程欄位與正負驗收。所有部分附未驗證範圍。
-5. checks、限定路徑 commit，依 brief 以 `hc run --bg` 啟動指定 codex interactive read-only reviewer（gpt-6.1-sol/max），讀 `~/.config/herdr-core/templates/reviewer.md`；每輪 reviewed，最多兩輪。
-6. `herdr-artifact guide` 後 recipe artifact，標真實命令輸出及 Not proven；`herdr-artifact preview` 用 task browser 在 390×844 與 1280×800 檢查截圖；ready 帶 proof id。
+## 已執行檢查
 
-## Herdr 操作備忘
+- `python3 -B research/docs/imap/rotation/verify.py --inputs .tmp/rs34/inputs --p4-repo /home/chenkuichen/app/jcv-courses`：PASS，32來源SHA與函式位置、2次結果bytes一致且與tracked交件相同；3個負件通過（輸入SHA變動、既有輸出、寫出.tmp邊界）。真實缺件方向保留，沒有填零。
+- `npm run verify:research`：exit0；包含portable80項通過。artifact-consistency仍列既有矽晶圓2個KNOWN GAP，沒有把它們稱為已驗證；legacy expected-fail照契約維持。
+- 日期lint最初抓到本檔裸日期1處，已補星期後PASS；git diff --check通過。最後commit前再核日期與秘密樣式，只報數量不印值。
+- logs：`.tmp/rs34/npm-verify-research.log`（保留首次取回後的完整後續輸出及exit）、`.tmp/rs34/verify-final.log`；真實模擬在`.tmp/rs34/run-final/`。初始run-1／run-2保留修正前summary（2882角色名稱修正），不作最後bytes證據，最後verify已比對修正後交件。
 
-所有 Herdr、artifact、git add/commit、hc run/wait/read/kill 從第一下即 `sandbox_permissions=require_escalated`，各自一條 plain command；不得 `&&` 或命令替換。工具完整路徑 `/home/chenkuichen/.local/bin/herdr-task`。status 每自然階段及至少 5 分鐘更新，附 done／left。最近 status：「核對規格與資料來源」2%，約 2h。
+## 接續入口
 
-ready／reviewed／status 均 `RS-34 --folder /home/chenkuichen/app/jcv-self-media`。reviewer 完整 CLI 與標籤照本對話 brief，不能換 `codex exec`。證據與 ready 尚未建立。
+1. 完成限定路徑commit後，以brief原CLI啟動RS-34 read-only reviewer；讀`~/.config/herdr-core/templates/reviewer.md`，diff對base，最多2輪。每輪用herdr-task reviewed記到它實際審過的commit；有major以上修正需新commit再審。
+2. `.tmp/rs34/proof/recipe.json`建立一份完整任務標題加「 · Proof」的recipe，真實命令輸出逐項caption及Not proven；不得拿示範公式當市場證據。
+3. publish後preview，task browser以390×844與1280×800實看及截圖。最後ready帶proof id及簡短details，不能自行done。若review消耗完而final commit未被審，停在status說明，由Assistant決定補輪，不能硬ready。
+
+所有Herdr／artifact／git add/commit／hc命令從第一下require_escalated、各一條plain command。herdr-task完整路徑 `/home/chenkuichen/.local/bin/herdr-task`，task `RS-34 --folder /home/chenkuichen/app/jcv-self-media`；status每自然階段及至少5分鐘更新，附done／left。
