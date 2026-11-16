@@ -207,18 +207,18 @@
       "companyCodes": [
         "3661"
       ],
-      "url": "https://www.alchip.com/tw/ASIC_Turnkey_Solutions/ASIC_Design_Services",
-      "finalUrl": "https://www.alchip.com/tw/ASIC_Turnkey_Solutions/ASIC_Design_Services",
+      "url": "https://www.alchip.com/tw/About_Alchip/company",
+      "finalUrl": "https://www.alchip.com/tw/About_Alchip/company",
       "httpStatus": 200,
-      "fetchedAtUtc": "2026-11-16T22:10:36.553890+00:00",
+      "fetchedAtUtc": "2026-11-16T22:54:49.440927+00:00",
       "dataDate": null,
       "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
       "kind": "rendered-html",
       "path": "evidence/business-3661.html.gz",
-      "sha256": "1b033d85be4c98f28fff348fffe13fd5e9a651a3811778dc392caa151945285c",
-      "archiveSha256": "742187a87e8f3d438bd4d1b004583579fe2c6d4e1f5663ad18254a9525a84786",
-      "bytes": 194278,
-      "captureSha256": "790e67e38ed7e1f2bb48bcb2a81b76a1e698f61adc7bb39088273b9ce6df2978",
+      "sha256": "44f03daa6e4ccf5abd47242d7cbe622daf26e5ed6f1f2e5b20d623ca62642724",
+      "archiveSha256": "048d0084f2a21ddd2b2ef7ba95b64febb85719850d07a99ecd21f7ded778f9e8",
+      "bytes": 197819,
+      "captureSha256": "598c7e9d3d14add80191aef585f552f22ce13549eca0027542b50d7854adcb97",
       "captureNote": "公司官網產品／服務內容；HTML為Moli序列化DOM，非HTTP傳輸bytes"
     },
     {
