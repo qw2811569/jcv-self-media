@@ -102,11 +102,11 @@ CLAUDE_CONFIG_DIR: W12/.tmp/rs12/homes/<name>
 -p <該角色已凍結提示>
 ```
 
-實跑 `<name>` 為 `control`、`preflight`、`r90-h0`、`r90-author-h1`、`r90-author-h2`、`r90-h1`，每個名稱都代入上述 cwd。只有 `control=True` 時，`--tools` 換成 `Read`，且不加最後的 `--restricted`、`--no-session-persistence`、`--add-dir`；settings 另將包外讀取限制關閉，作合成正件。其他五次均沿用 RS-11 final settings 後改映射 packet／output／homes 路徑。
+實跑 `<name>` 為 `control`、`preflight`、`r90-h0`、`r90-author-h1`、`r90-author-h2`、`r90-h1`，每個名稱都代入上述 cwd。只有入口加 `--control`（即 `control=True`）時，`--tools` 換成 `Read`，且不加最後的 `--restricted`、`--no-session-persistence`、`--add-dir`；settings 另將包外讀取限制關閉，作合成正件。其他五次均沿用 RS-11 final settings 後改映射 packet／output／homes 路徑。
 
 ### RS-17 `rehearse.py`
 
-來源：[rehearse.py](../../../improvement/portable/rehearsals/2026-11-14/rehearse.py) 與 [attempt-1](../../../improvement/portable/rehearsals/2026-11-14/attempt-1/invocation.json)、[attempt-2](../../../improvement/portable/rehearsals/2026-11-14/attempt-2/invocation.json) 原呼叫收據。
+來源：[rehearse.py](https://github.com/qw2811569/jcv-self-media/blob/ff3ce6f01b1574a0afa23787d9d21a5d373247f4/research/improvement/portable/rehearsals/2026-11-14/rehearse.py) 與 [attempt-1](https://github.com/qw2811569/jcv-self-media/blob/ff3ce6f01b1574a0afa23787d9d21a5d373247f4/research/improvement/portable/rehearsals/2026-11-14/attempt-1/invocation.json)、[attempt-2](https://github.com/qw2811569/jcv-self-media/blob/ff3ce6f01b1574a0afa23787d9d21a5d373247f4/research/improvement/portable/rehearsals/2026-11-14/attempt-2/invocation.json) 原呼叫收據。
 
 ```text
 cwd: W17/.tmp/rs17/attempt-<n>/runtime/packet
@@ -132,7 +132,7 @@ CLAUDE_CONFIG_DIR: W17/.tmp/rs17/attempt-<n>/homes/claude
 -p <HOW-TO-TRY.md 原小提問>
 ```
 
-`n=1` 為 `0.1.0-candidate`，`n=2` 為 `0.1.1-candidate`。兩次重新映射 RS-11 final settings 的 scratch 根路徑，直接呼叫 `prepare.env(home, True)`。
+入口以 `--attempt 1` 或 `--attempt 2` 選擇；`n=1` 為 `0.1.0-candidate`，`n=2` 為 `0.1.1-candidate`。兩次重新映射 RS-11 final settings 的 scratch 根路徑，直接呼叫 `prepare.env(home, True)`。
 
 四個腳本都保留 `HOME=/home/chenkuichen`，只換 `CLAUDE_CONFIG_DIR`，並設定 `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1`、`DISABLE_AUTOUPDATER=1`、`DISABLE_TELEMETRY=1`、`CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1`。`PATH` 只留本機 Node 目錄、`/usr/bin`、`/bin`，另有 `LANG=C.UTF-8`、`TERM=xterm-256color`。登入僅連結既有憑證，沒有讀憑證 bytes。全新 config 目錄與全新 `HOME` 是兩回事。
 
@@ -145,7 +145,7 @@ CLAUDE_CONFIG_DIR: W17/.tmp/rs17/attempt-<n>/homes/claude
 - RS-11 五次、RS-12 六次、RS-17 兩次，共 13 份呼叫收據；原 `raw_trace`／`trace_path` 或由 cwd 定位的 `trace.jsonl` 都不存在。
 - 主 repo 及目前本機可見的四個工作樹，其 `.tmp` 中未找到歷史 JSONL。另查 evidence／receipts 的已保存 JSON 與 JSONL 檔名；沒有找到上述考場的原生 session。這是限定本機範圍，不代表其他備份或機器絕無副本。
 - RS-11 evidence、RS-12 收據目錄、RS-17 彩排目錄共 104 份保存 JSON，遞迴檢查 `attachment.type=instructions`，結果為零；它們是摘要或投影，不是原生 transcript。
-- RS-17 的 [collect.py](../../../improvement/portable/rehearsals/2026-11-14/collect.py) 只收 init／工具呼叫／結果與指紋，沒有保留 instructions attachment。init 的 Read／Write-only、空 skills／MCP／slash commands，不能回答 CLAUDE.md 是否已進系統指示。
+- RS-17 的 [collect.py](https://github.com/qw2811569/jcv-self-media/blob/ff3ce6f01b1574a0afa23787d9d21a5d373247f4/research/improvement/portable/rehearsals/2026-11-14/collect.py) 只收 init／工具呼叫／結果與指紋，沒有保留 instructions attachment。init 的 Read／Write-only、空 skills／MCP／slash commands，不能回答 CLAUDE.md 是否已進系統指示。
 
 **歷史 `instructions.files` 原文：未取得，不能寫成 `[]`。** 同樣不能從摘要沒有該欄位，推導當時沒有載入上層規則。
 
@@ -153,11 +153,11 @@ CLAUDE_CONFIG_DIR: W17/.tmp/rs17/attempt-<n>/homes/claude
 
 外層代跑腳本為本任務 `.tmp/rs30/probe.py`。只做兩次無害短提示，cwd 分別為本工作樹 `.tmp/rs30/probe-in-repo/` 與 `/tmp/rs30-probe/`；不重跑研究。採歷史 CLI `2.1.323`，保留 RS-17 全部隔離旗標與 `0.1.1` 的 appended instructions，只改模型為便宜的 `haiku`、提示與路徑。預估兩次 API 等值合計 US$0.02–0.10，保守預留 US$0.20；這是事前估算，不是查證過的費率或硬帳單上限，實際帳單 unknown。失敗即停，沒有自動重試或模型 fallback。
 
-原命令包含 `--no-session-persistence`。本機 CLI help 明載它不保存 session，所以即使模型回答成功，也可能沒有可供解析的原生 JSONL。若只有 stream-json 沒有 instructions attachment，結論仍是 C；模型自述來源不抵原生附件。
+原命令包含 `--no-session-persistence`。本輪保存的同版 `2.1.323 --help` 明載它不保存 session，所以即使模型回答成功，也可能沒有可供解析的原生 JSONL。同一份 help 說 `--safe-mode` 會停用 CLAUDE.md，這是預期隔離的線索，仍不是原生實跑證據。若只有 stream-json 沒有 instructions attachment，結論仍是 C；模型自述來源不抵原生附件。
 
 目前缺的是兩地同參數實跑的原生指示來源；歷史 13 次仍另缺原始 transcript，不能用今天的 probe 取代歷史原件。**C 不等於 A「已隔離」，也不等於 B「有洩漏」。** 若後續原生 `instructions.files` 顯示包外檔案，才可判該次 B，逐列原文並界定哪些歷史預演只能列疑似受影響。
 
-RS-17 的兩次本機作答、來源摘錄核對與退補結果仍是既有觀察；「只收到可攜包」這一項尚未證明。原 [RS-17 報告](../../../improvement/portable/rehearsals/2026-11-14/README.md) 本來就沒有驗證 claude.ai／ChatGPT 實際載入、隔離或跨平台表現，本輪不能把它擴張成已驗平台能力，也不能因證據缺漏就宣稱研究輸出已確定被污染。
+RS-17 的兩次本機作答、來源摘錄核對與退補結果仍是既有觀察；「只收到可攜包」這一項尚未證明。原 [RS-17 報告](https://github.com/qw2811569/jcv-self-media/blob/ff3ce6f01b1574a0afa23787d9d21a5d373247f4/research/improvement/portable/rehearsals/2026-11-14/README.md) 本來就沒有驗證 claude.ai／ChatGPT 實際載入、隔離或跨平台表現，本輪不能把它擴張成已驗平台能力，也不能因證據缺漏就宣稱研究輸出已確定被污染。
 
 尚未實作任何修正。只有確認 B 後，才評估將 packet／output 的 cwd 與可自動尋找規則的目錄移到 `/tmp`，保留登入及 config 隔離；搬移後仍須用同參數的原生來源清單驗收，不能只靠路徑推定已解決。
 
