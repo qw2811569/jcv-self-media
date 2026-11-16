@@ -1,0 +1,1047 @@
+{
+  "schema": "rs35-market-availability/v1",
+  "evaluationDate": "2026-11-16",
+  "plannedDates": [
+    "2026-08-17",
+    "2026-08-18",
+    "2026-08-19",
+    "2026-08-20",
+    "2026-08-21",
+    "2026-08-24",
+    "2026-08-25",
+    "2026-08-26",
+    "2026-08-27",
+    "2026-08-28",
+    "2026-08-31",
+    "2026-09-01",
+    "2026-09-02",
+    "2026-09-03",
+    "2026-09-04",
+    "2026-09-07",
+    "2026-09-08",
+    "2026-09-09",
+    "2026-09-10",
+    "2026-09-11",
+    "2026-09-14",
+    "2026-09-15",
+    "2026-09-16",
+    "2026-09-17",
+    "2026-09-18",
+    "2026-09-21",
+    "2026-09-22",
+    "2026-09-23",
+    "2026-09-24",
+    "2026-09-29",
+    "2026-09-30",
+    "2026-10-01",
+    "2026-10-02",
+    "2026-10-05",
+    "2026-10-06",
+    "2026-10-07",
+    "2026-10-08",
+    "2026-10-12",
+    "2026-10-13",
+    "2026-10-14",
+    "2026-10-15",
+    "2026-10-16",
+    "2026-10-19",
+    "2026-10-20",
+    "2026-10-21",
+    "2026-10-22",
+    "2026-10-27",
+    "2026-10-28",
+    "2026-10-29",
+    "2026-10-30",
+    "2026-11-02",
+    "2026-11-03",
+    "2026-11-04",
+    "2026-11-05",
+    "2026-11-06",
+    "2026-11-09",
+    "2026-11-10",
+    "2026-11-11",
+    "2026-11-12",
+    "2026-11-13",
+    "2026-11-16"
+  ],
+  "fiveEndpointDates": [
+    "2026-08-17",
+    "2026-10-15",
+    "2026-11-09",
+    "2026-11-13",
+    "2026-11-16"
+  ],
+  "windows": {
+    "20": {
+      "start": "2026-10-15",
+      "end": "2026-11-16"
+    },
+    "60": {
+      "start": "2026-08-17",
+      "end": "2026-11-16"
+    }
+  },
+  "scope": "bounded provider availability only; not P4 official admission, publication, research approval or rotation",
+  "stocks": [
+    {
+      "code": "3231",
+      "priceStatus": "available-current",
+      "priceSourceId": "current-price-3231",
+      "adjustedStatus": "awaiting-paid-probe",
+      "adjustedSourceId": null,
+      "fiveEndpointDates": [
+        "2026-08-17",
+        "2026-10-15",
+        "2026-11-09",
+        "2026-11-13",
+        "2026-11-16"
+      ],
+      "evaluationDate": "2026-11-16",
+      "liquidity": {
+        "start": "2026-10-16",
+        "end": "2026-11-16",
+        "sessions": 20,
+        "meanDailyTradingMoneyTWD": "6443359613.45",
+        "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
+      },
+      "historicalStatus": "raw-verified-2026-10-08",
+      "currentCompleteWindows": false
+    },
+    {
+      "code": "2382",
+      "priceStatus": "available-current",
+      "priceSourceId": "current-price-2382",
+      "adjustedStatus": "awaiting-paid-probe",
+      "adjustedSourceId": null,
+      "fiveEndpointDates": [
+        "2026-08-17",
+        "2026-10-15",
+        "2026-11-09",
+        "2026-11-13",
+        "2026-11-16"
+      ],
+      "evaluationDate": "2026-11-16",
+      "liquidity": {
+        "start": "2026-10-16",
+        "end": "2026-11-16",
+        "sessions": 20,
+        "meanDailyTradingMoneyTWD": "4563721909.55",
+        "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
+      },
+      "historicalStatus": "raw-verified-2026-10-08",
+      "currentCompleteWindows": false
+    },
+    {
+      "code": "2345",
+      "priceStatus": "available-current",
+      "priceSourceId": "current-price-2345",
+      "adjustedStatus": "awaiting-paid-probe",
+      "adjustedSourceId": null,
+      "fiveEndpointDates": [
+        "2026-08-17",
+        "2026-10-15",
+        "2026-11-09",
+        "2026-11-13",
+        "2026-11-16"
+      ],
+      "evaluationDate": "2026-11-16",
+      "liquidity": {
+        "start": "2026-10-16",
+        "end": "2026-11-16",
+        "sessions": 20,
+        "meanDailyTradingMoneyTWD": "7322147834.25",
+        "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
+      },
+      "historicalStatus": "raw-verified-2026-10-08",
+      "currentCompleteWindows": false
+    },
+    {
+      "code": "3380",
+      "priceStatus": "available-current",
+      "priceSourceId": "current-price-3380",
+      "adjustedStatus": "awaiting-paid-probe",
+      "adjustedSourceId": null,
+      "fiveEndpointDates": [
+        "2026-08-17",
+        "2026-10-15",
+        "2026-11-09",
+        "2026-11-13",
+        "2026-11-16"
+      ],
+      "evaluationDate": "2026-11-16",
+      "liquidity": {
+        "start": "2026-10-16",
+        "end": "2026-11-16",
+        "sessions": 20,
+        "meanDailyTradingMoneyTWD": "62778226.4",
+        "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
+      },
+      "historicalStatus": "raw-verified-2026-10-08",
+      "currentCompleteWindows": false
+    },
+    {
+      "code": "3017",
+      "priceStatus": "available-current",
+      "priceSourceId": "current-price-3017",
+      "adjustedStatus": "awaiting-paid-probe",
+      "adjustedSourceId": null,
+      "fiveEndpointDates": [
+        "2026-08-17",
+        "2026-10-15",
+        "2026-11-09",
+        "2026-11-13",
+        "2026-11-16"
+      ],
+      "evaluationDate": "2026-11-16",
+      "liquidity": {
+        "start": "2026-10-16",
+        "end": "2026-11-16",
+        "sessions": 20,
+        "meanDailyTradingMoneyTWD": "9523608235.6",
+        "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
+      },
+      "historicalStatus": "raw-verified-2026-10-08",
+      "currentCompleteWindows": false
+    },
+    {
+      "code": "3324",
+      "priceStatus": "available-current",
+      "priceSourceId": "current-price-3324",
+      "adjustedStatus": "awaiting-paid-probe",
+      "adjustedSourceId": null,
+      "fiveEndpointDates": [
+        "2026-08-17",
+        "2026-10-15",
+        "2026-11-09",
+        "2026-11-13",
+        "2026-11-16"
+      ],
+      "evaluationDate": "2026-11-16",
+      "liquidity": {
+        "start": "2026-10-16",
+        "end": "2026-11-16",
+        "sessions": 20,
+        "meanDailyTradingMoneyTWD": "6075942382.5",
+        "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
+      },
+      "historicalStatus": "raw-verified-2026-10-08",
+      "currentCompleteWindows": false
+    },
+    {
+      "code": "2344",
+      "priceStatus": "available-current",
+      "priceSourceId": "current-price-2344",
+      "adjustedStatus": "awaiting-paid-probe",
+      "adjustedSourceId": null,
+      "fiveEndpointDates": [
+        "2026-08-17",
+        "2026-10-15",
+        "2026-11-09",
+        "2026-11-13",
+        "2026-11-16"
+      ],
+      "evaluationDate": "2026-11-16",
+      "liquidity": {
+        "start": "2026-10-16",
+        "end": "2026-11-16",
+        "sessions": 20,
+        "meanDailyTradingMoneyTWD": "9505100759.85",
+        "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
+      },
+      "historicalStatus": "raw-verified-2026-10-08",
+      "currentCompleteWindows": false
+    },
+    {
+      "code": "2337",
+      "priceStatus": "available-current",
+      "priceSourceId": "current-price-2337",
+      "adjustedStatus": "awaiting-paid-probe",
+      "adjustedSourceId": null,
+      "fiveEndpointDates": [
+        "2026-08-17",
+        "2026-10-15",
+        "2026-11-09",
+        "2026-11-13",
+        "2026-11-16"
+      ],
+      "evaluationDate": "2026-11-16",
+      "liquidity": {
+        "start": "2026-10-16",
+        "end": "2026-11-16",
+        "sessions": 20,
+        "meanDailyTradingMoneyTWD": "3878772766.2",
+        "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
+      },
+      "historicalStatus": "raw-verified-2026-10-08",
+      "currentCompleteWindows": false
+    },
+    {
+      "code": "6213",
+      "priceStatus": "available-current",
+      "priceSourceId": "current-price-6213",
+      "adjustedStatus": "awaiting-paid-probe",
+      "adjustedSourceId": null,
+      "fiveEndpointDates": [
+        "2026-08-17",
+        "2026-10-15",
+        "2026-11-09",
+        "2026-11-13",
+        "2026-11-16"
+      ],
+      "evaluationDate": "2026-11-16",
+      "liquidity": {
+        "start": "2026-10-16",
+        "end": "2026-11-16",
+        "sessions": 20,
+        "meanDailyTradingMoneyTWD": "12381799156.1",
+        "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
+      },
+      "historicalStatus": "raw-verified-2026-10-08",
+      "currentCompleteWindows": false
+    },
+    {
+      "code": "2383",
+      "priceStatus": "available-current",
+      "priceSourceId": "current-price-2383",
+      "adjustedStatus": "awaiting-paid-probe",
+      "adjustedSourceId": null,
+      "fiveEndpointDates": [
+        "2026-08-17",
+        "2026-10-15",
+        "2026-11-09",
+        "2026-11-13",
+        "2026-11-16"
+      ],
+      "evaluationDate": "2026-11-16",
+      "liquidity": {
+        "start": "2026-10-16",
+        "end": "2026-11-16",
+        "sessions": 20,
+        "meanDailyTradingMoneyTWD": "18150560212.4",
+        "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
+      },
+      "historicalStatus": "raw-verified-2026-10-08",
+      "currentCompleteWindows": false
+    },
+    {
+      "code": "6442",
+      "priceStatus": "available-current",
+      "priceSourceId": "current-price-6442",
+      "adjustedStatus": "awaiting-paid-probe",
+      "adjustedSourceId": null,
+      "fiveEndpointDates": [
+        "2026-08-17",
+        "2026-10-15",
+        "2026-11-09",
+        "2026-11-13",
+        "2026-11-16"
+      ],
+      "evaluationDate": "2026-11-16",
+      "liquidity": {
+        "start": "2026-10-16",
+        "end": "2026-11-16",
+        "sessions": 20,
+        "meanDailyTradingMoneyTWD": "2299062846.25",
+        "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
+      },
+      "historicalStatus": "raw-verified-2026-10-08",
+      "currentCompleteWindows": false
+    },
+    {
+      "code": "3363",
+      "priceStatus": "available-current",
+      "priceSourceId": "current-price-3363",
+      "adjustedStatus": "awaiting-paid-probe",
+      "adjustedSourceId": null,
+      "fiveEndpointDates": [
+        "2026-08-17",
+        "2026-10-15",
+        "2026-11-09",
+        "2026-11-13",
+        "2026-11-16"
+      ],
+      "evaluationDate": "2026-11-16",
+      "liquidity": {
+        "start": "2026-10-16",
+        "end": "2026-11-16",
+        "sessions": 20,
+        "meanDailyTradingMoneyTWD": "1309912722.5",
+        "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
+      },
+      "historicalStatus": "raw-verified-2026-10-08",
+      "currentCompleteWindows": false
+    },
+    {
+      "code": "3661",
+      "priceStatus": "available-current",
+      "priceSourceId": "current-price-3661",
+      "adjustedStatus": "awaiting-paid-probe",
+      "adjustedSourceId": null,
+      "fiveEndpointDates": [
+        "2026-08-17",
+        "2026-10-15",
+        "2026-11-09",
+        "2026-11-13",
+        "2026-11-16"
+      ],
+      "evaluationDate": "2026-11-16",
+      "liquidity": {
+        "start": "2026-10-16",
+        "end": "2026-11-16",
+        "sessions": 20,
+        "meanDailyTradingMoneyTWD": "8452794806.25",
+        "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
+      },
+      "historicalStatus": "raw-verified-2026-10-08",
+      "currentCompleteWindows": false
+    },
+    {
+      "code": "3443",
+      "priceStatus": "available-current",
+      "priceSourceId": "current-price-3443",
+      "adjustedStatus": "awaiting-paid-probe",
+      "adjustedSourceId": null,
+      "fiveEndpointDates": [
+        "2026-08-17",
+        "2026-10-15",
+        "2026-11-09",
+        "2026-11-13",
+        "2026-11-16"
+      ],
+      "evaluationDate": "2026-11-16",
+      "liquidity": {
+        "start": "2026-10-16",
+        "end": "2026-11-16",
+        "sessions": 20,
+        "meanDailyTradingMoneyTWD": "19046034976.65",
+        "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
+      },
+      "historicalStatus": "raw-verified-2026-10-08",
+      "currentCompleteWindows": false
+    },
+    {
+      "code": "6781",
+      "priceStatus": "available-current",
+      "priceSourceId": "current-price-6781",
+      "adjustedStatus": "awaiting-paid-probe",
+      "adjustedSourceId": null,
+      "fiveEndpointDates": [
+        "2026-08-17",
+        "2026-10-15",
+        "2026-11-09",
+        "2026-11-13",
+        "2026-11-16"
+      ],
+      "evaluationDate": "2026-11-16",
+      "liquidity": {
+        "start": "2026-10-16",
+        "end": "2026-11-16",
+        "sessions": 20,
+        "meanDailyTradingMoneyTWD": "307349179.8",
+        "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
+      },
+      "historicalStatus": "raw-verified-2026-10-08",
+      "currentCompleteWindows": false
+    },
+    {
+      "code": "6121",
+      "priceStatus": "available-current",
+      "priceSourceId": "current-price-6121",
+      "adjustedStatus": "awaiting-paid-probe",
+      "adjustedSourceId": null,
+      "fiveEndpointDates": [
+        "2026-08-17",
+        "2026-10-15",
+        "2026-11-09",
+        "2026-11-13",
+        "2026-11-16"
+      ],
+      "evaluationDate": "2026-11-16",
+      "liquidity": {
+        "start": "2026-10-16",
+        "end": "2026-11-16",
+        "sessions": 20,
+        "meanDailyTradingMoneyTWD": "303186017.25",
+        "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
+      },
+      "historicalStatus": "raw-verified-2026-10-08",
+      "currentCompleteWindows": false
+    },
+    {
+      "code": "1560",
+      "priceStatus": "available-current",
+      "priceSourceId": "current-price-1560",
+      "adjustedStatus": "awaiting-paid-probe",
+      "adjustedSourceId": null,
+      "fiveEndpointDates": [
+        "2026-08-17",
+        "2026-10-15",
+        "2026-11-09",
+        "2026-11-13",
+        "2026-11-16"
+      ],
+      "evaluationDate": "2026-11-16",
+      "liquidity": {
+        "start": "2026-10-16",
+        "end": "2026-11-16",
+        "sessions": 20,
+        "meanDailyTradingMoneyTWD": "1523354211.3",
+        "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
+      },
+      "historicalStatus": "raw-verified-2026-10-08",
+      "currentCompleteWindows": false
+    },
+    {
+      "code": "8028",
+      "priceStatus": "available-current",
+      "priceSourceId": "current-price-8028",
+      "adjustedStatus": "awaiting-paid-probe",
+      "adjustedSourceId": null,
+      "fiveEndpointDates": [
+        "2026-08-17",
+        "2026-10-15",
+        "2026-11-09",
+        "2026-11-13",
+        "2026-11-16"
+      ],
+      "evaluationDate": "2026-11-16",
+      "liquidity": {
+        "start": "2026-10-16",
+        "end": "2026-11-16",
+        "sessions": 20,
+        "meanDailyTradingMoneyTWD": "659532758.7",
+        "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
+      },
+      "historicalStatus": "raw-verified-2026-10-08",
+      "currentCompleteWindows": false
+    },
+    {
+      "code": "2330",
+      "priceStatus": "available-current",
+      "priceSourceId": "current-price-2330",
+      "adjustedStatus": "awaiting-paid-probe",
+      "adjustedSourceId": null,
+      "fiveEndpointDates": [
+        "2026-08-17",
+        "2026-10-15",
+        "2026-11-09",
+        "2026-11-13",
+        "2026-11-16"
+      ],
+      "evaluationDate": "2026-11-16",
+      "liquidity": {
+        "start": "2026-10-16",
+        "end": "2026-11-16",
+        "sessions": 20,
+        "meanDailyTradingMoneyTWD": "91647623108.15",
+        "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
+      },
+      "historicalStatus": "raw-verified-2026-10-08",
+      "currentCompleteWindows": false
+    },
+    {
+      "code": "3711",
+      "priceStatus": "available-current",
+      "priceSourceId": "current-price-3711",
+      "adjustedStatus": "awaiting-paid-probe",
+      "adjustedSourceId": null,
+      "fiveEndpointDates": [
+        "2026-08-17",
+        "2026-10-15",
+        "2026-11-09",
+        "2026-11-13",
+        "2026-11-16"
+      ],
+      "evaluationDate": "2026-11-16",
+      "liquidity": {
+        "start": "2026-10-16",
+        "end": "2026-11-16",
+        "sessions": 20,
+        "meanDailyTradingMoneyTWD": "14791869077.65",
+        "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
+      },
+      "historicalStatus": "raw-verified-2026-10-08",
+      "currentCompleteWindows": false
+    },
+    {
+      "code": "3037",
+      "priceStatus": "available-current",
+      "priceSourceId": "current-price-3037",
+      "adjustedStatus": "awaiting-paid-probe",
+      "adjustedSourceId": null,
+      "fiveEndpointDates": [
+        "2026-08-17",
+        "2026-10-15",
+        "2026-11-09",
+        "2026-11-13",
+        "2026-11-16"
+      ],
+      "evaluationDate": "2026-11-16",
+      "liquidity": {
+        "start": "2026-10-16",
+        "end": "2026-11-16",
+        "sessions": 20,
+        "meanDailyTradingMoneyTWD": "22981351231.55",
+        "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
+      },
+      "historicalStatus": "raw-verified-2026-10-08",
+      "currentCompleteWindows": false
+    },
+    {
+      "code": "8046",
+      "priceStatus": "available-current",
+      "priceSourceId": "current-price-8046",
+      "adjustedStatus": "awaiting-paid-probe",
+      "adjustedSourceId": null,
+      "fiveEndpointDates": [
+        "2026-08-17",
+        "2026-10-15",
+        "2026-11-09",
+        "2026-11-13",
+        "2026-11-16"
+      ],
+      "evaluationDate": "2026-11-16",
+      "liquidity": {
+        "start": "2026-10-16",
+        "end": "2026-11-16",
+        "sessions": 20,
+        "meanDailyTradingMoneyTWD": "11392022371.05",
+        "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
+      },
+      "historicalStatus": "raw-verified-2026-10-08",
+      "currentCompleteWindows": false
+    },
+    {
+      "code": "1519",
+      "priceStatus": "available-current",
+      "priceSourceId": "current-price-1519",
+      "adjustedStatus": "awaiting-paid-probe",
+      "adjustedSourceId": null,
+      "fiveEndpointDates": [
+        "2026-08-17",
+        "2026-10-15",
+        "2026-11-09",
+        "2026-11-13",
+        "2026-11-16"
+      ],
+      "evaluationDate": "2026-11-16",
+      "liquidity": {
+        "start": "2026-10-16",
+        "end": "2026-11-16",
+        "sessions": 20,
+        "meanDailyTradingMoneyTWD": "990418194.3",
+        "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
+      },
+      "historicalStatus": "raw-verified-2026-10-08",
+      "currentCompleteWindows": false
+    },
+    {
+      "code": "1503",
+      "priceStatus": "available-current",
+      "priceSourceId": "current-price-1503",
+      "adjustedStatus": "awaiting-paid-probe",
+      "adjustedSourceId": null,
+      "fiveEndpointDates": [
+        "2026-08-17",
+        "2026-10-15",
+        "2026-11-09",
+        "2026-11-13",
+        "2026-11-16"
+      ],
+      "evaluationDate": "2026-11-16",
+      "liquidity": {
+        "start": "2026-10-16",
+        "end": "2026-11-16",
+        "sessions": 20,
+        "meanDailyTradingMoneyTWD": "197155317.7",
+        "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
+      },
+      "historicalStatus": "raw-verified-2026-10-08",
+      "currentCompleteWindows": false
+    },
+    {
+      "code": "2404",
+      "priceStatus": "available-current",
+      "priceSourceId": "current-price-2404",
+      "adjustedStatus": "awaiting-paid-probe",
+      "adjustedSourceId": null,
+      "fiveEndpointDates": [
+        "2026-08-17",
+        "2026-10-15",
+        "2026-11-09",
+        "2026-11-13",
+        "2026-11-16"
+      ],
+      "evaluationDate": "2026-11-16",
+      "liquidity": {
+        "start": "2026-10-16",
+        "end": "2026-11-16",
+        "sessions": 20,
+        "meanDailyTradingMoneyTWD": "1047215284.35",
+        "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
+      },
+      "historicalStatus": "raw-verified-2026-10-08",
+      "currentCompleteWindows": false
+    },
+    {
+      "code": "6196",
+      "priceStatus": "available-current",
+      "priceSourceId": "current-price-6196",
+      "adjustedStatus": "awaiting-paid-probe",
+      "adjustedSourceId": null,
+      "fiveEndpointDates": [
+        "2026-08-17",
+        "2026-10-15",
+        "2026-11-09",
+        "2026-11-13",
+        "2026-11-16"
+      ],
+      "evaluationDate": "2026-11-16",
+      "liquidity": {
+        "start": "2026-10-16",
+        "end": "2026-11-16",
+        "sessions": 20,
+        "meanDailyTradingMoneyTWD": "625868825.2",
+        "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
+      },
+      "historicalStatus": "raw-verified-2026-10-08",
+      "currentCompleteWindows": false
+    },
+    {
+      "code": "2327",
+      "priceStatus": "available-current",
+      "priceSourceId": "current-price-2327",
+      "adjustedStatus": "awaiting-paid-probe",
+      "adjustedSourceId": null,
+      "fiveEndpointDates": [
+        "2026-08-17",
+        "2026-10-15",
+        "2026-11-09",
+        "2026-11-13",
+        "2026-11-16"
+      ],
+      "evaluationDate": "2026-11-16",
+      "liquidity": {
+        "start": "2026-10-16",
+        "end": "2026-11-16",
+        "sessions": 20,
+        "meanDailyTradingMoneyTWD": "19859586640.2",
+        "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
+      },
+      "historicalStatus": "raw-verified-2026-10-08",
+      "currentCompleteWindows": false
+    },
+    {
+      "code": "2492",
+      "priceStatus": "available-current",
+      "priceSourceId": "current-price-2492",
+      "adjustedStatus": "awaiting-paid-probe",
+      "adjustedSourceId": null,
+      "fiveEndpointDates": [
+        "2026-08-17",
+        "2026-10-15",
+        "2026-11-09",
+        "2026-11-13",
+        "2026-11-16"
+      ],
+      "evaluationDate": "2026-11-16",
+      "liquidity": {
+        "start": "2026-10-16",
+        "end": "2026-11-16",
+        "sessions": 20,
+        "meanDailyTradingMoneyTWD": "9918796985.35",
+        "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
+      },
+      "historicalStatus": "raw-verified-2026-10-08",
+      "currentCompleteWindows": false
+    },
+    {
+      "code": "6446",
+      "priceStatus": "available-current",
+      "priceSourceId": "current-price-6446",
+      "adjustedStatus": "awaiting-paid-probe",
+      "adjustedSourceId": null,
+      "fiveEndpointDates": [
+        "2026-08-17",
+        "2026-10-15",
+        "2026-11-09",
+        "2026-11-13",
+        "2026-11-16"
+      ],
+      "evaluationDate": "2026-11-16",
+      "liquidity": {
+        "start": "2026-10-16",
+        "end": "2026-11-16",
+        "sessions": 20,
+        "meanDailyTradingMoneyTWD": "4197322862.75",
+        "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
+      },
+      "historicalStatus": "raw-verified-2026-10-08",
+      "currentCompleteWindows": false
+    },
+    {
+      "code": "6472",
+      "priceStatus": "available-current",
+      "priceSourceId": "current-price-6472",
+      "adjustedStatus": "awaiting-paid-probe",
+      "adjustedSourceId": null,
+      "fiveEndpointDates": [
+        "2026-08-17",
+        "2026-10-15",
+        "2026-11-09",
+        "2026-11-13",
+        "2026-11-16"
+      ],
+      "evaluationDate": "2026-11-16",
+      "liquidity": {
+        "start": "2026-10-16",
+        "end": "2026-11-16",
+        "sessions": 20,
+        "meanDailyTradingMoneyTWD": "349526557.35",
+        "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
+      },
+      "historicalStatus": "raw-verified-2026-10-08",
+      "currentCompleteWindows": false
+    },
+    {
+      "code": "2883",
+      "priceStatus": "available-current",
+      "priceSourceId": "current-price-2883",
+      "adjustedStatus": "awaiting-paid-probe",
+      "adjustedSourceId": null,
+      "fiveEndpointDates": [
+        "2026-08-17",
+        "2026-10-15",
+        "2026-11-09",
+        "2026-11-13",
+        "2026-11-16"
+      ],
+      "evaluationDate": "2026-11-16",
+      "liquidity": {
+        "start": "2026-10-16",
+        "end": "2026-11-16",
+        "sessions": 20,
+        "meanDailyTradingMoneyTWD": "1632828248.6",
+        "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
+      },
+      "historicalStatus": "raw-verified-2026-10-08",
+      "currentCompleteWindows": false
+    },
+    {
+      "code": "2882",
+      "priceStatus": "available-current",
+      "priceSourceId": "current-price-2882",
+      "adjustedStatus": "awaiting-paid-probe",
+      "adjustedSourceId": null,
+      "fiveEndpointDates": [
+        "2026-08-17",
+        "2026-10-15",
+        "2026-11-09",
+        "2026-11-13",
+        "2026-11-16"
+      ],
+      "evaluationDate": "2026-11-16",
+      "liquidity": {
+        "start": "2026-10-16",
+        "end": "2026-11-16",
+        "sessions": 20,
+        "meanDailyTradingMoneyTWD": "3034807629.25",
+        "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
+      },
+      "historicalStatus": "raw-verified-2026-10-08",
+      "currentCompleteWindows": false
+    },
+    {
+      "code": "3029",
+      "priceStatus": "available-current",
+      "priceSourceId": "current-price-3029",
+      "adjustedStatus": "awaiting-paid-probe",
+      "adjustedSourceId": null,
+      "fiveEndpointDates": [
+        "2026-08-17",
+        "2026-10-15",
+        "2026-11-09",
+        "2026-11-13",
+        "2026-11-16"
+      ],
+      "evaluationDate": "2026-11-16",
+      "liquidity": {
+        "start": "2026-10-16",
+        "end": "2026-11-16",
+        "sessions": 20,
+        "meanDailyTradingMoneyTWD": "537734270.6",
+        "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
+      },
+      "historicalStatus": "raw-verified-2026-10-08",
+      "currentCompleteWindows": false
+    },
+    {
+      "code": "2453",
+      "priceStatus": "available-current",
+      "priceSourceId": "current-price-2453",
+      "adjustedStatus": "awaiting-paid-probe",
+      "adjustedSourceId": null,
+      "fiveEndpointDates": [
+        "2026-08-17",
+        "2026-10-15",
+        "2026-11-09",
+        "2026-11-13",
+        "2026-11-16"
+      ],
+      "evaluationDate": "2026-11-16",
+      "liquidity": {
+        "start": "2026-10-16",
+        "end": "2026-11-16",
+        "sessions": 20,
+        "meanDailyTradingMoneyTWD": "87260433.25",
+        "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
+      },
+      "historicalStatus": "raw-verified-2026-10-08",
+      "currentCompleteWindows": false
+    },
+    {
+      "code": "6782",
+      "priceStatus": "available-current",
+      "priceSourceId": "current-price-6782",
+      "adjustedStatus": "awaiting-paid-probe",
+      "adjustedSourceId": null,
+      "fiveEndpointDates": [
+        "2026-08-17",
+        "2026-10-15",
+        "2026-11-09",
+        "2026-11-13",
+        "2026-11-16"
+      ],
+      "evaluationDate": "2026-11-16",
+      "liquidity": {
+        "start": "2026-10-16",
+        "end": "2026-11-16",
+        "sessions": 20,
+        "meanDailyTradingMoneyTWD": "171618498.7",
+        "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
+      },
+      "historicalStatus": "raw-verified-2026-10-08",
+      "currentCompleteWindows": false
+    },
+    {
+      "code": "1565",
+      "priceStatus": "available-current",
+      "priceSourceId": "current-price-1565",
+      "adjustedStatus": "awaiting-paid-probe",
+      "adjustedSourceId": null,
+      "fiveEndpointDates": [
+        "2026-08-17",
+        "2026-10-15",
+        "2026-11-09",
+        "2026-11-13",
+        "2026-11-16"
+      ],
+      "evaluationDate": "2026-11-16",
+      "liquidity": {
+        "start": "2026-10-16",
+        "end": "2026-11-16",
+        "sessions": 20,
+        "meanDailyTradingMoneyTWD": "11908289.3",
+        "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
+      },
+      "historicalStatus": "raw-verified-2026-10-08",
+      "currentCompleteWindows": false
+    },
+    {
+      "code": "1303",
+      "priceStatus": "available-current",
+      "priceSourceId": "current-price-1303",
+      "adjustedStatus": "awaiting-paid-probe",
+      "adjustedSourceId": null,
+      "fiveEndpointDates": [
+        "2026-08-17",
+        "2026-10-15",
+        "2026-11-09",
+        "2026-11-13",
+        "2026-11-16"
+      ],
+      "evaluationDate": "2026-11-16",
+      "liquidity": {
+        "start": "2026-10-16",
+        "end": "2026-11-16",
+        "sessions": 20,
+        "meanDailyTradingMoneyTWD": "30891352588.85",
+        "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
+      },
+      "historicalStatus": "raw-verified-2026-10-08",
+      "currentCompleteWindows": false
+    },
+    {
+      "code": "1301",
+      "priceStatus": "available-current",
+      "priceSourceId": "current-price-1301",
+      "adjustedStatus": "awaiting-paid-probe",
+      "adjustedSourceId": null,
+      "fiveEndpointDates": [
+        "2026-08-17",
+        "2026-10-15",
+        "2026-11-09",
+        "2026-11-13",
+        "2026-11-16"
+      ],
+      "evaluationDate": "2026-11-16",
+      "liquidity": {
+        "start": "2026-10-16",
+        "end": "2026-11-16",
+        "sessions": 20,
+        "meanDailyTradingMoneyTWD": "2842457601",
+        "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
+      },
+      "historicalStatus": "raw-verified-2026-10-08",
+      "currentCompleteWindows": false
+    },
+    {
+      "code": "3491",
+      "priceStatus": "available-current",
+      "priceSourceId": "current-price-3491",
+      "adjustedStatus": "awaiting-paid-probe",
+      "adjustedSourceId": null,
+      "fiveEndpointDates": [
+        "2026-08-17",
+        "2026-10-15",
+        "2026-11-09",
+        "2026-11-13",
+        "2026-11-16"
+      ],
+      "evaluationDate": "2026-11-16",
+      "liquidity": {
+        "start": "2026-10-16",
+        "end": "2026-11-16",
+        "sessions": 20,
+        "meanDailyTradingMoneyTWD": "2350446890.75",
+        "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
+      },
+      "historicalStatus": "raw-verified-2026-10-08",
+      "currentCompleteWindows": false
+    },
+    {
+      "code": "6285",
+      "priceStatus": "available-current",
+      "priceSourceId": "current-price-6285",
+      "adjustedStatus": "awaiting-paid-probe",
+      "adjustedSourceId": null,
+      "fiveEndpointDates": [
+        "2026-08-17",
+        "2026-10-15",
+        "2026-11-09",
+        "2026-11-13",
+        "2026-11-16"
+      ],
+      "evaluationDate": "2026-11-16",
+      "liquidity": {
+        "start": "2026-10-16",
+        "end": "2026-11-16",
+        "sessions": 20,
+        "meanDailyTradingMoneyTWD": "1770108447.85",
+        "note": "mean of actual 20 rows, not five-endpoint estimate; disclosure only, no automatic threshold"
+      },
+      "historicalStatus": "raw-verified-2026-10-08",
+      "currentCompleteWindows": false
+    }
+  ]
+}

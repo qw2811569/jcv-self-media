@@ -35,4 +35,9 @@
 - `market_readback.py` 對40個查核代碼逐一從原始回應重算20／60日個股報酬及同市場指數報酬，核對端點、正價、還原口徑、唯一列及原快照值，實跑PASS；缺件不填零。結果在 `.tmp/rs35/market-historical-verification.json`。此為歷史可得性與原件讀回，不是今日P4完整採用或輪替證明。
 - `npm run verify:research` 已完成 exit0；portable80項通過，原有legacy預期失敗與既有缺口依原契約保留，詳 `.tmp/rs35/verify-research.log`。本案最終檔案仍須另跑覆蓋及SHA驗證。
 
-候選結論、最新逐股行情核對與最終驗收仍待完成；不得以本紀錄冒稱已核准或可輪替。
+- 第二批逐股查詢已確認40家公司皆有本輪五個價格端點，兩市場指數先前4件成功；44件來源已保存原擷取內容及雙SHA於 `current-market-sources.json`／`evidence/`。`market-availability.json` 此階段仍明列還原價待查，沒有宣稱窗口全齊。
+- 逐股價格回應實際有61個交易日資料，因此另以同一連續20交易日的真實 `Trading_money` 計算日均成交額，供候選流動性風險揭露；不是由五端點推估，也沒有新設自動門檻或修改P4第一版契約。40家均有完整20日，已逐家重算及核SHA；另驗SHA被改會拒收。
+- 本人後續確認FinMind為付費帳號；前述400是匿名請求未帶token而被視為免費，不能據此判斷本人帳號權限。已依指示用遮罩索取名稱 `FINMIND_TOKEN`，不讀P1的`.env`。`fetch_adjusted.py` 僅讀該環境變數並放Authorization標頭，只補40股既定期間還原價、成功檔核收據後重用、不重抓價格／指數；輸出限本工作樹`.tmp/rs35/`，每請求25秒上限、失敗即停，token及provider的token_tail不落檔。腳本syntax、真價格回應驗證正件與三個負件已通過；網路執行由外層Assistant代跑。
+- 第三批公開原件清單 `.tmp/rs35/fetch-queue-3.tsv` 共28條，補原代表業務原件、公司PDF及官方日行情；沒有再次排匿名還原價。
+
+候選結論、最新還原價核對與最終驗收仍待完成；不得以本紀錄冒稱已核准或可輪替。
