@@ -14,7 +14,7 @@ W12=/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-cl
 W17=/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-17-claude
 ```
 
-四個腳本的 Claude 執行檔均為 `/home/chenkuichen/.local/bin/claude`；RS-11 準備收據、RS-12 呼叫收據及 RS-17 兩次收據記錄的版本都是 `2.1.323 (Claude Code)`。RS-17 收據內的 `prepare.py`、`full-claude.py`、`rehearse.py` SHA-256 與本次所讀來源均相符。
+四個腳本的 Claude 執行檔均為 `/home/chenkuichen/.local/bin/claude`；RS-11 準備收據、RS-12 呼叫收據及 RS-17 兩次收據記錄的版本都是 `2.1.323 (Claude Code)`。RS-17 兩次收據內的 `prepare.py`、`full-claude.py` SHA-256 均與本次來源相符；`rehearse.py` 只有第二次相符。第一次是來源 commit `ebf80b5` 的舊腳本，launcher 指紋為 `ba4c1f75…`，與現行 `aeb760ca…` 不同；兩次實際 Claude 命令分別依各自收據核對。
 
 ### RS-11 `full-claude.py`
 
@@ -132,7 +132,7 @@ CLAUDE_CONFIG_DIR: W17/.tmp/rs17/attempt-<n>/homes/claude
 -p <HOW-TO-TRY.md 原小提問>
 ```
 
-入口以 `--attempt 1` 或 `--attempt 2` 選擇；`n=1` 為 `0.1.0-candidate`，`n=2` 為 `0.1.1-candidate`。兩次重新映射 RS-11 final settings 的 scratch 根路徑，直接呼叫 `prepare.env(home, True)`。
+首跑的[舊版腳本](https://github.com/qw2811569/jcv-self-media/blob/ebf80b59774dfdc215d9ec61417c1419041d8d93/research/improvement/portable/rehearsals/2026-11-14/rehearse.py)沒有 `--attempt` 選項，固定使用 `0.1.0-candidate` 與 `attempt-1`。修正版才新增 `--attempt`，第二次以 `--attempt 2` 使用 `0.1.1-candidate` 與 `attempt-2`。上列 `n=1/2` 是兩份收據路徑的記號，不代表首跑已有該選項；兩版 Claude 隔離旗標相同，都重新映射 RS-11 final settings 的 scratch 根路徑並直接呼叫 `prepare.env(home, True)`。
 
 四個腳本都保留 `HOME=/home/chenkuichen`，只換 `CLAUDE_CONFIG_DIR`，並設定 `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1`、`DISABLE_AUTOUPDATER=1`、`DISABLE_TELEMETRY=1`、`CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1`。`PATH` 只留本機 Node 目錄、`/usr/bin`、`/bin`，另有 `LANG=C.UTF-8`、`TERM=xterm-256color`。登入僅連結既有憑證，沒有讀憑證 bytes。全新 config 目錄與全新 `HOME` 是兩回事。
 
