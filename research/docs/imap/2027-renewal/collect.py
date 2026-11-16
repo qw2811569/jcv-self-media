@@ -10,6 +10,16 @@ import subprocess
 from urllib.parse import urlsplit
 
 
+def fetch_command(seed, wait=None):
+    mode = seed.get('dump', 'markdown')
+    if mode not in ['markdown', 'json']:
+        raise ValueError('unsupported output format')
+    command = ['/home/chenkuichen/.local/bin/moli', 'fetch', '--dump', mode, '--fail-with-body']
+    if wait:
+        command += ['--wait', wait]
+    return command + [seed['url']]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--group', choices=['legal', 'legal-primary', 'capital', 'schedule', 'companies', 'all'], required=True)
@@ -27,9 +37,11 @@ def main():
             raise ValueError('public HTTPS without credentials required')
         if '/' in seed['id'] or seed['id'] in ['.', '..']:
             raise ValueError('unsafe output name')
+        fetch_command(seed)
     chosen = [s for s in seeds if args.group == 'all' or s['group'] == args.group]
     if args.plan:
         print(json.dumps({'selected': len(chosen), 'groups': dict(Counter(s['group'] for s in chosen)),
+                          'outputFormats': dict(Counter(s.get('dump', 'markdown') for s in chosen)),
                           'networkExecuted': False, 'writes': False}, ensure_ascii=False))
         return
     if args.output is None:
@@ -41,10 +53,8 @@ def main():
     records = []
     for seed in chosen:
         for attempt, wait in enumerate((None, 'domcontentloaded'), 1):
-            command = ['/home/chenkuichen/.local/bin/moli', 'fetch', '--dump', 'markdown', '--fail-with-body']
-            if wait:
-                command += ['--wait', wait]
-            command += [seed['url']]
+            mode = seed.get('dump', 'markdown')
+            command = fetch_command(seed, wait)
             started = datetime.datetime.now(datetime.timezone.utc).isoformat()
             try:
                 result = subprocess.run(command, capture_output=True, timeout=90, check=False)
@@ -52,13 +62,15 @@ def main():
             except subprocess.TimeoutExpired as exc:
                 body, error, rc = exc.stdout or b'', exc.stderr or b'', 124
             name = seed['id'] + '-' + str(attempt)
-            (output / (name + '.md')).write_bytes(body)
+            body_path = name + ('.json' if mode == 'json' else '.md')
+            (output / body_path).write_bytes(body)
             (output / (name + '.stderr')).write_bytes(error)
             records.append({**seed, 'command': command, 'startedAt': started,
                             'finishedAt': datetime.datetime.now(datetime.timezone.utc).isoformat(),
-                            'exitCode': rc, 'bodyPath': name + '.md', 'bytes': len(body),
-                            'renderedMarkdownSha256': hashlib.sha256(body).hexdigest(),
-                            'meaning': 'unreviewed rendering; not raw HTTP bytes or a verified date'})
+                            'exitCode': rc, 'bodyPath': body_path, 'bytes': len(body), 'outputFormat': mode,
+                            'outputSha256': hashlib.sha256(body).hexdigest(),
+                            **({'renderedMarkdownSha256': hashlib.sha256(body).hexdigest()} if mode == 'markdown' else {}),
+                            'meaning': 'unreviewed Moli JSON wrapper' if mode == 'json' else 'unreviewed rendering; not raw HTTP bytes or a verified date'})
             (output / 'receipt.json').write_text(json.dumps(records, ensure_ascii=False, indent=2) + '\n')
             print(seed['id'], attempt, rc, len(body), flush=True)
             timed_out = rc == 124 or b'timeout' in error.lower() or b'timed out' in error.lower()

@@ -526,11 +526,13 @@
   {
     "id": "capital-twse",
     "group": "capital",
-    "url": "https://openapi.twse.com.tw/v1/opendata/t187ap03_L"
+    "url": "https://openapi.twse.com.tw/v1/opendata/t187ap03_L",
+    "dump": "json"
   },
   {
     "id": "capital-tpex",
     "group": "capital",
-    "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_O"
+    "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_O",
+    "dump": "json"
   }
 ]

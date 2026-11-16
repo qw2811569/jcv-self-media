@@ -8531,7 +8531,7 @@
       ],
       "actualAnnualFilingDate": null,
       "actualQ1FilingDate": null,
-      "legalDeadlineStatus": "official-law-read-profile-snapshot-provisional",
+      "legalDeadlineStatus": "official-law-formula-using-2026-11-15-capital-snapshot",
       "annualDeadline": "2027-03-16",
       "q1Deadline": "2027-05-17",
       "collectionCutoff": "2026-12-14",
@@ -8544,14 +8544,16 @@
         "belowTenBillionTwd": "2027-03-31"
       },
       "paidCapitalTwd": 34298422500,
-      "paidCapitalSource": "company-3231",
+      "paidCapitalSource": "capital-twse",
       "q1BaseDeadline": "2027-05-15",
-      "q1DeadlineTime": "上午（行政程序法48推算，2027個案公告另核）",
+      "q1DeadlineTime": "上午（依行政程序法48推算；特別公告另核）",
       "legalSourceIds": [
         "L1",
         "L2",
         "L6"
-      ]
+      ],
+      "capitalTableDate": "2026-11-15",
+      "market": "TWSE"
     },
     {
       "code": "2345",
@@ -8566,8 +8568,8 @@
       ],
       "actualAnnualFilingDate": null,
       "actualQ1FilingDate": null,
-      "legalDeadlineStatus": "official-law-read-capital-threshold-pending",
-      "annualDeadline": null,
+      "legalDeadlineStatus": "official-law-formula-using-2026-11-15-capital-snapshot",
+      "annualDeadline": "2027-03-31",
       "q1Deadline": "2027-05-17",
       "collectionCutoff": "2026-12-14",
       "reviewCutoff": "2026-12-15",
@@ -8578,15 +8580,17 @@
         "atLeastTenBillionTwd": "2027-03-16",
         "belowTenBillionTwd": "2027-03-31"
       },
-      "paidCapitalTwd": null,
-      "paidCapitalSource": null,
+      "paidCapitalTwd": 5611178970,
+      "paidCapitalSource": "capital-twse",
       "q1BaseDeadline": "2027-05-15",
-      "q1DeadlineTime": "上午（行政程序法48推算，2027個案公告另核）",
+      "q1DeadlineTime": "上午（依行政程序法48推算；特別公告另核）",
       "legalSourceIds": [
         "L1",
         "L2",
         "L6"
-      ]
+      ],
+      "capitalTableDate": "2026-11-15",
+      "market": "TWSE"
     },
     {
       "code": "3017",
@@ -8601,8 +8605,8 @@
       ],
       "actualAnnualFilingDate": null,
       "actualQ1FilingDate": null,
-      "legalDeadlineStatus": "official-law-read-capital-threshold-pending",
-      "annualDeadline": null,
+      "legalDeadlineStatus": "official-law-formula-using-2026-11-15-capital-snapshot",
+      "annualDeadline": "2027-03-31",
       "q1Deadline": "2027-05-17",
       "collectionCutoff": "2026-12-14",
       "reviewCutoff": "2026-12-15",
@@ -8613,15 +8617,17 @@
         "atLeastTenBillionTwd": "2027-03-16",
         "belowTenBillionTwd": "2027-03-31"
       },
-      "paidCapitalTwd": null,
-      "paidCapitalSource": null,
+      "paidCapitalTwd": 3926701070,
+      "paidCapitalSource": "capital-twse",
       "q1BaseDeadline": "2027-05-15",
-      "q1DeadlineTime": "上午（行政程序法48推算，2027個案公告另核）",
+      "q1DeadlineTime": "上午（依行政程序法48推算；特別公告另核）",
       "legalSourceIds": [
         "L1",
         "L2",
         "L6"
-      ]
+      ],
+      "capitalTableDate": "2026-11-15",
+      "market": "TWSE"
     },
     {
       "code": "2344",
@@ -8636,8 +8642,8 @@
       ],
       "actualAnnualFilingDate": null,
       "actualQ1FilingDate": null,
-      "legalDeadlineStatus": "official-law-read-capital-threshold-pending",
-      "annualDeadline": null,
+      "legalDeadlineStatus": "official-law-formula-using-2026-11-15-capital-snapshot",
+      "annualDeadline": "2027-03-16",
       "q1Deadline": "2027-05-17",
       "collectionCutoff": "2026-12-14",
       "reviewCutoff": "2026-12-15",
@@ -8648,15 +8654,17 @@
         "atLeastTenBillionTwd": "2027-03-16",
         "belowTenBillionTwd": "2027-03-31"
       },
-      "paidCapitalTwd": null,
-      "paidCapitalSource": null,
+      "paidCapitalTwd": 45000001930,
+      "paidCapitalSource": "capital-twse",
       "q1BaseDeadline": "2027-05-15",
-      "q1DeadlineTime": "上午（行政程序法48推算，2027個案公告另核）",
+      "q1DeadlineTime": "上午（依行政程序法48推算；特別公告另核）",
       "legalSourceIds": [
         "L1",
         "L2",
         "L6"
-      ]
+      ],
+      "capitalTableDate": "2026-11-15",
+      "market": "TWSE"
     },
     {
       "code": "6213",
@@ -8671,7 +8679,7 @@
       ],
       "actualAnnualFilingDate": null,
       "actualQ1FilingDate": null,
-      "legalDeadlineStatus": "official-law-read-profile-snapshot-provisional",
+      "legalDeadlineStatus": "official-law-formula-using-2026-11-15-capital-snapshot",
       "annualDeadline": "2027-03-31",
       "q1Deadline": "2027-05-17",
       "collectionCutoff": "2026-12-14",
@@ -8684,14 +8692,16 @@
         "belowTenBillionTwd": "2027-03-31"
       },
       "paidCapitalTwd": 3635972180,
-      "paidCapitalSource": "company-6213",
+      "paidCapitalSource": "capital-twse",
       "q1BaseDeadline": "2027-05-15",
-      "q1DeadlineTime": "上午（行政程序法48推算，2027個案公告另核）",
+      "q1DeadlineTime": "上午（依行政程序法48推算；特別公告另核）",
       "legalSourceIds": [
         "L1",
         "L2",
         "L6"
-      ]
+      ],
+      "capitalTableDate": "2026-11-15",
+      "market": "TWSE"
     },
     {
       "code": "6442",
@@ -8706,8 +8716,8 @@
       ],
       "actualAnnualFilingDate": null,
       "actualQ1FilingDate": null,
-      "legalDeadlineStatus": "official-law-read-capital-threshold-pending",
-      "annualDeadline": null,
+      "legalDeadlineStatus": "official-law-formula-using-2026-11-15-capital-snapshot",
+      "annualDeadline": "2027-03-31",
       "q1Deadline": "2027-05-17",
       "collectionCutoff": "2026-12-14",
       "reviewCutoff": "2026-12-15",
@@ -8718,15 +8728,17 @@
         "atLeastTenBillionTwd": "2027-03-16",
         "belowTenBillionTwd": "2027-03-31"
       },
-      "paidCapitalTwd": null,
-      "paidCapitalSource": null,
+      "paidCapitalTwd": 818175520,
+      "paidCapitalSource": "capital-twse",
       "q1BaseDeadline": "2027-05-15",
-      "q1DeadlineTime": "上午（行政程序法48推算，2027個案公告另核）",
+      "q1DeadlineTime": "上午（依行政程序法48推算；特別公告另核）",
       "legalSourceIds": [
         "L1",
         "L2",
         "L6"
-      ]
+      ],
+      "capitalTableDate": "2026-11-15",
+      "market": "TWSE"
     },
     {
       "code": "3661",
@@ -8742,7 +8754,7 @@
       ],
       "actualAnnualFilingDate": null,
       "actualQ1FilingDate": null,
-      "legalDeadlineStatus": "official-law-read-profile-snapshot-provisional",
+      "legalDeadlineStatus": "official-law-formula-using-2026-11-15-capital-snapshot",
       "annualDeadline": "2027-03-31",
       "q1Deadline": "2027-05-17",
       "collectionCutoff": "2026-12-14",
@@ -8755,15 +8767,17 @@
         "belowTenBillionTwd": "2027-03-31"
       },
       "paidCapitalTwd": 863835140,
-      "paidCapitalSource": "company-3661",
+      "paidCapitalSource": "capital-twse",
       "q1BaseDeadline": "2027-05-15",
-      "q1DeadlineTime": "上午（行政程序法48推算，2027個案公告另核）",
+      "q1DeadlineTime": "上午（依行政程序法48推算；特別公告另核）",
       "legalSourceIds": [
         "L1",
         "L2",
         "L6",
         "L3"
-      ]
+      ],
+      "capitalTableDate": "2026-11-15",
+      "market": "TWSE"
     },
     {
       "code": "6781",
@@ -8779,8 +8793,8 @@
       ],
       "actualAnnualFilingDate": null,
       "actualQ1FilingDate": null,
-      "legalDeadlineStatus": "official-law-read-capital-threshold-pending",
-      "annualDeadline": null,
+      "legalDeadlineStatus": "official-law-formula-using-2026-11-15-capital-snapshot",
+      "annualDeadline": "2027-03-31",
       "q1Deadline": "2027-05-17",
       "collectionCutoff": "2026-12-14",
       "reviewCutoff": "2026-12-15",
@@ -8791,16 +8805,18 @@
         "atLeastTenBillionTwd": "2027-03-16",
         "belowTenBillionTwd": "2027-03-31"
       },
-      "paidCapitalTwd": null,
-      "paidCapitalSource": null,
+      "paidCapitalTwd": 854187800,
+      "paidCapitalSource": "capital-twse",
       "q1BaseDeadline": "2027-05-15",
-      "q1DeadlineTime": "上午（行政程序法48推算，2027個案公告另核）",
+      "q1DeadlineTime": "上午（依行政程序法48推算；特別公告另核）",
       "legalSourceIds": [
         "L1",
         "L2",
         "L6",
         "L3"
-      ]
+      ],
+      "capitalTableDate": "2026-11-15",
+      "market": "TWSE"
     },
     {
       "code": "1560",
@@ -8816,8 +8832,8 @@
       ],
       "actualAnnualFilingDate": null,
       "actualQ1FilingDate": null,
-      "legalDeadlineStatus": "official-law-read-capital-threshold-pending",
-      "annualDeadline": null,
+      "legalDeadlineStatus": "official-law-formula-using-2026-11-15-capital-snapshot",
+      "annualDeadline": "2027-03-31",
       "q1Deadline": "2027-05-17",
       "collectionCutoff": "2026-12-14",
       "reviewCutoff": "2026-12-15",
@@ -8828,15 +8844,17 @@
         "atLeastTenBillionTwd": "2027-03-16",
         "belowTenBillionTwd": "2027-03-31"
       },
-      "paidCapitalTwd": null,
-      "paidCapitalSource": null,
+      "paidCapitalTwd": 1502894560,
+      "paidCapitalSource": "capital-twse",
       "q1BaseDeadline": "2027-05-15",
-      "q1DeadlineTime": "上午（行政程序法48推算，2027個案公告另核）",
+      "q1DeadlineTime": "上午（依行政程序法48推算；特別公告另核）",
       "legalSourceIds": [
         "L1",
         "L2",
         "L6"
-      ]
+      ],
+      "capitalTableDate": "2026-11-15",
+      "market": "TWSE"
     },
     {
       "code": "2330",
@@ -8852,8 +8870,8 @@
       ],
       "actualAnnualFilingDate": null,
       "actualQ1FilingDate": null,
-      "legalDeadlineStatus": "official-law-read-capital-threshold-pending",
-      "annualDeadline": null,
+      "legalDeadlineStatus": "official-law-formula-using-2026-11-15-capital-snapshot",
+      "annualDeadline": "2027-03-16",
       "q1Deadline": "2027-05-17",
       "collectionCutoff": "2026-12-14",
       "reviewCutoff": "2026-12-15",
@@ -8864,15 +8882,17 @@
         "atLeastTenBillionTwd": "2027-03-16",
         "belowTenBillionTwd": "2027-03-31"
       },
-      "paidCapitalTwd": null,
-      "paidCapitalSource": null,
+      "paidCapitalTwd": 259323700670,
+      "paidCapitalSource": "capital-twse",
       "q1BaseDeadline": "2027-05-15",
-      "q1DeadlineTime": "上午（行政程序法48推算，2027個案公告另核）",
+      "q1DeadlineTime": "上午（依行政程序法48推算；特別公告另核）",
       "legalSourceIds": [
         "L1",
         "L2",
         "L6"
-      ]
+      ],
+      "capitalTableDate": "2026-11-15",
+      "market": "TWSE"
     },
     {
       "code": "3037",
@@ -8887,8 +8907,8 @@
       ],
       "actualAnnualFilingDate": null,
       "actualQ1FilingDate": null,
-      "legalDeadlineStatus": "official-law-read-capital-threshold-pending",
-      "annualDeadline": null,
+      "legalDeadlineStatus": "official-law-formula-using-2026-11-15-capital-snapshot",
+      "annualDeadline": "2027-03-16",
       "q1Deadline": "2027-05-17",
       "collectionCutoff": "2026-12-14",
       "reviewCutoff": "2026-12-15",
@@ -8899,15 +8919,17 @@
         "atLeastTenBillionTwd": "2027-03-16",
         "belowTenBillionTwd": "2027-03-31"
       },
-      "paidCapitalTwd": null,
-      "paidCapitalSource": null,
+      "paidCapitalTwd": 16412915960,
+      "paidCapitalSource": "capital-twse",
       "q1BaseDeadline": "2027-05-15",
-      "q1DeadlineTime": "上午（行政程序法48推算，2027個案公告另核）",
+      "q1DeadlineTime": "上午（依行政程序法48推算；特別公告另核）",
       "legalSourceIds": [
         "L1",
         "L2",
         "L6"
-      ]
+      ],
+      "capitalTableDate": "2026-11-15",
+      "market": "TWSE"
     },
     {
       "code": "1519",
@@ -8923,8 +8945,8 @@
       ],
       "actualAnnualFilingDate": null,
       "actualQ1FilingDate": null,
-      "legalDeadlineStatus": "official-law-read-capital-threshold-pending",
-      "annualDeadline": null,
+      "legalDeadlineStatus": "official-law-formula-using-2026-11-15-capital-snapshot",
+      "annualDeadline": "2027-03-31",
       "q1Deadline": "2027-05-17",
       "collectionCutoff": "2026-12-14",
       "reviewCutoff": "2026-12-15",
@@ -8935,15 +8957,17 @@
         "atLeastTenBillionTwd": "2027-03-16",
         "belowTenBillionTwd": "2027-03-31"
       },
-      "paidCapitalTwd": null,
-      "paidCapitalSource": null,
+      "paidCapitalTwd": 3474689290,
+      "paidCapitalSource": "capital-twse",
       "q1BaseDeadline": "2027-05-15",
-      "q1DeadlineTime": "上午（行政程序法48推算，2027個案公告另核）",
+      "q1DeadlineTime": "上午（依行政程序法48推算；特別公告另核）",
       "legalSourceIds": [
         "L1",
         "L2",
         "L6"
-      ]
+      ],
+      "capitalTableDate": "2026-11-15",
+      "market": "TWSE"
     },
     {
       "code": "2404",
@@ -8959,8 +8983,8 @@
       ],
       "actualAnnualFilingDate": null,
       "actualQ1FilingDate": null,
-      "legalDeadlineStatus": "official-law-read-capital-threshold-pending",
-      "annualDeadline": null,
+      "legalDeadlineStatus": "official-law-formula-using-2026-11-15-capital-snapshot",
+      "annualDeadline": "2027-03-31",
       "q1Deadline": "2027-05-17",
       "collectionCutoff": "2026-12-14",
       "reviewCutoff": "2026-12-15",
@@ -8971,15 +8995,17 @@
         "atLeastTenBillionTwd": "2027-03-16",
         "belowTenBillionTwd": "2027-03-31"
       },
-      "paidCapitalTwd": null,
-      "paidCapitalSource": null,
+      "paidCapitalTwd": 1905866980,
+      "paidCapitalSource": "capital-twse",
       "q1BaseDeadline": "2027-05-15",
-      "q1DeadlineTime": "上午（行政程序法48推算，2027個案公告另核）",
+      "q1DeadlineTime": "上午（依行政程序法48推算；特別公告另核）",
       "legalSourceIds": [
         "L1",
         "L2",
         "L6"
-      ]
+      ],
+      "capitalTableDate": "2026-11-15",
+      "market": "TWSE"
     },
     {
       "code": "2327",
@@ -8994,8 +9020,8 @@
       ],
       "actualAnnualFilingDate": null,
       "actualQ1FilingDate": null,
-      "legalDeadlineStatus": "official-law-read-capital-threshold-pending",
-      "annualDeadline": null,
+      "legalDeadlineStatus": "official-law-formula-using-2026-11-15-capital-snapshot",
+      "annualDeadline": "2027-03-31",
       "q1Deadline": "2027-05-17",
       "collectionCutoff": "2026-12-14",
       "reviewCutoff": "2026-12-15",
@@ -9006,15 +9032,17 @@
         "atLeastTenBillionTwd": "2027-03-16",
         "belowTenBillionTwd": "2027-03-31"
       },
-      "paidCapitalTwd": null,
-      "paidCapitalSource": null,
+      "paidCapitalTwd": 5157821155,
+      "paidCapitalSource": "capital-twse",
       "q1BaseDeadline": "2027-05-15",
-      "q1DeadlineTime": "上午（行政程序法48推算，2027個案公告另核）",
+      "q1DeadlineTime": "上午（依行政程序法48推算；特別公告另核）",
       "legalSourceIds": [
         "L1",
         "L2",
         "L6"
-      ]
+      ],
+      "capitalTableDate": "2026-11-15",
+      "market": "TWSE"
     },
     {
       "code": "6446",
@@ -9029,8 +9057,8 @@
       ],
       "actualAnnualFilingDate": null,
       "actualQ1FilingDate": null,
-      "legalDeadlineStatus": "official-law-read-capital-threshold-pending",
-      "annualDeadline": null,
+      "legalDeadlineStatus": "official-law-formula-using-2026-11-15-capital-snapshot",
+      "annualDeadline": "2027-03-31",
       "q1Deadline": "2027-05-17",
       "collectionCutoff": "2026-12-14",
       "reviewCutoff": "2026-12-15",
@@ -9041,15 +9069,17 @@
         "atLeastTenBillionTwd": "2027-03-16",
         "belowTenBillionTwd": "2027-03-31"
       },
-      "paidCapitalTwd": null,
-      "paidCapitalSource": null,
+      "paidCapitalTwd": 4224346360,
+      "paidCapitalSource": "capital-twse",
       "q1BaseDeadline": "2027-05-15",
-      "q1DeadlineTime": "上午（行政程序法48推算，2027個案公告另核）",
+      "q1DeadlineTime": "上午（依行政程序法48推算；特別公告另核）",
       "legalSourceIds": [
         "L1",
         "L2",
         "L6"
-      ]
+      ],
+      "capitalTableDate": "2026-11-15",
+      "market": "TWSE"
     },
     {
       "code": "2883",
@@ -9065,8 +9095,8 @@
       ],
       "actualAnnualFilingDate": null,
       "actualQ1FilingDate": null,
-      "legalDeadlineStatus": "official-law-read-capital-threshold-pending",
-      "annualDeadline": null,
+      "legalDeadlineStatus": "official-law-formula-using-2026-11-15-capital-snapshot",
+      "annualDeadline": "2027-03-16",
       "q1Deadline": "2027-05-17",
       "collectionCutoff": "2026-12-14",
       "reviewCutoff": "2026-12-15",
@@ -9077,17 +9107,19 @@
         "atLeastTenBillionTwd": "2027-03-16",
         "belowTenBillionTwd": "2027-03-31"
       },
-      "paidCapitalTwd": null,
-      "paidCapitalSource": null,
+      "paidCapitalTwd": 185567548490,
+      "paidCapitalSource": "capital-twse",
       "q1BaseDeadline": "2027-05-15",
-      "q1DeadlineTime": "上午（行政程序法48推算，2027個案公告另核）",
+      "q1DeadlineTime": "上午（依行政程序法48推算；特別公告另核）",
       "legalSourceIds": [
         "L1",
         "L2",
         "L6",
         "L4",
         "L5"
-      ]
+      ],
+      "capitalTableDate": "2026-11-15",
+      "market": "TWSE"
     },
     {
       "code": "3029",
@@ -9102,8 +9134,8 @@
       ],
       "actualAnnualFilingDate": null,
       "actualQ1FilingDate": null,
-      "legalDeadlineStatus": "official-law-read-capital-threshold-pending",
-      "annualDeadline": null,
+      "legalDeadlineStatus": "official-law-formula-using-2026-11-15-capital-snapshot",
+      "annualDeadline": "2027-03-31",
       "q1Deadline": "2027-05-17",
       "collectionCutoff": "2026-12-14",
       "reviewCutoff": "2026-12-15",
@@ -9114,15 +9146,17 @@
         "atLeastTenBillionTwd": "2027-03-16",
         "belowTenBillionTwd": "2027-03-31"
       },
-      "paidCapitalTwd": null,
-      "paidCapitalSource": null,
+      "paidCapitalTwd": 1670052120,
+      "paidCapitalSource": "capital-twse",
       "q1BaseDeadline": "2027-05-15",
-      "q1DeadlineTime": "上午（行政程序法48推算，2027個案公告另核）",
+      "q1DeadlineTime": "上午（依行政程序法48推算；特別公告另核）",
       "legalSourceIds": [
         "L1",
         "L2",
         "L6"
-      ]
+      ],
+      "capitalTableDate": "2026-11-15",
+      "market": "TWSE"
     },
     {
       "code": "6782",
@@ -9137,8 +9171,8 @@
       ],
       "actualAnnualFilingDate": null,
       "actualQ1FilingDate": null,
-      "legalDeadlineStatus": "official-law-read-capital-threshold-pending",
-      "annualDeadline": null,
+      "legalDeadlineStatus": "official-law-formula-using-2026-11-15-capital-snapshot",
+      "annualDeadline": "2027-03-31",
       "q1Deadline": "2027-05-17",
       "collectionCutoff": "2026-12-14",
       "reviewCutoff": "2026-12-15",
@@ -9149,15 +9183,17 @@
         "atLeastTenBillionTwd": "2027-03-16",
         "belowTenBillionTwd": "2027-03-31"
       },
-      "paidCapitalTwd": null,
-      "paidCapitalSource": null,
+      "paidCapitalTwd": 630000000,
+      "paidCapitalSource": "capital-twse",
       "q1BaseDeadline": "2027-05-15",
-      "q1DeadlineTime": "上午（行政程序法48推算，2027個案公告另核）",
+      "q1DeadlineTime": "上午（依行政程序法48推算；特別公告另核）",
       "legalSourceIds": [
         "L1",
         "L2",
         "L6"
-      ]
+      ],
+      "capitalTableDate": "2026-11-15",
+      "market": "TWSE"
     },
     {
       "code": "1303",
@@ -9173,8 +9209,8 @@
       ],
       "actualAnnualFilingDate": null,
       "actualQ1FilingDate": null,
-      "legalDeadlineStatus": "official-law-read-capital-threshold-pending",
-      "annualDeadline": null,
+      "legalDeadlineStatus": "official-law-formula-using-2026-11-15-capital-snapshot",
+      "annualDeadline": "2027-03-16",
       "q1Deadline": "2027-05-17",
       "collectionCutoff": "2026-12-14",
       "reviewCutoff": "2026-12-15",
@@ -9185,15 +9221,17 @@
         "atLeastTenBillionTwd": "2027-03-16",
         "belowTenBillionTwd": "2027-03-31"
       },
-      "paidCapitalTwd": null,
-      "paidCapitalSource": null,
+      "paidCapitalTwd": 79308215890,
+      "paidCapitalSource": "capital-twse",
       "q1BaseDeadline": "2027-05-15",
-      "q1DeadlineTime": "上午（行政程序法48推算，2027個案公告另核）",
+      "q1DeadlineTime": "上午（依行政程序法48推算；特別公告另核）",
       "legalSourceIds": [
         "L1",
         "L2",
         "L6"
-      ]
+      ],
+      "capitalTableDate": "2026-11-15",
+      "market": "TWSE"
     },
     {
       "code": "3491",
@@ -9208,8 +9246,8 @@
       ],
       "actualAnnualFilingDate": null,
       "actualQ1FilingDate": null,
-      "legalDeadlineStatus": "official-law-read-capital-threshold-pending",
-      "annualDeadline": null,
+      "legalDeadlineStatus": "official-law-formula-using-2026-11-15-capital-snapshot",
+      "annualDeadline": "2027-03-31",
       "q1Deadline": "2027-05-17",
       "collectionCutoff": "2026-12-14",
       "reviewCutoff": "2026-12-15",
@@ -9220,15 +9258,17 @@
         "atLeastTenBillionTwd": "2027-03-16",
         "belowTenBillionTwd": "2027-03-31"
       },
-      "paidCapitalTwd": null,
-      "paidCapitalSource": null,
+      "paidCapitalTwd": 688751250,
+      "paidCapitalSource": "capital-tpex",
       "q1BaseDeadline": "2027-05-15",
-      "q1DeadlineTime": "上午（行政程序法48推算，2027個案公告另核）",
+      "q1DeadlineTime": "上午（依行政程序法48推算；特別公告另核）",
       "legalSourceIds": [
         "L1",
         "L2",
         "L6"
-      ]
+      ],
+      "capitalTableDate": "2026-11-15",
+      "market": "TPEx"
     }
   ],
   "legalCollections": [
@@ -9480,11 +9520,11 @@
         "atLeastTenBillionTwd": "2027-03-16",
         "belowTenBillionTwd": "2027-03-31"
       },
-      "paidCapitalTwd": null,
-      "annualDeadline": null,
+      "paidCapitalTwd": 162025101280,
+      "annualDeadline": "2027-03-16",
       "q1BaseDeadline": "2027-05-15",
       "q1Deadline": "2027-05-17",
-      "q1DeadlineTime": "上午，個案公告另核",
+      "q1DeadlineTime": "上午（依行政程序法48推算；特別公告另核）",
       "legalSourceIds": [
         "L1",
         "L2",
@@ -9492,7 +9532,427 @@
         "L5",
         "L6"
       ],
-      "role": "研究層查核PB依賴；不新增方向"
+      "role": "研究層查核PB依賴；不新增方向",
+      "paidCapitalSource": "capital-twse",
+      "capitalTableDate": "2026-11-15",
+      "market": "TWSE",
+      "legalDeadlineStatus": "official-law-formula-using-2026-11-15-capital-snapshot",
+      "actualAnnualFilingDate": null,
+      "actualQ1FilingDate": null
     }
-  ]
+  ],
+  "capitalCollection": {
+    "executor": "Assistant t2d; direct Moli JSON fallback",
+    "receiptSha256": "db1580283f1afa1341de312e9ec3be4ccd3b141fcb5d213739ea0d13902093b2",
+    "sourceFiles": [
+      {
+        "id": "capital-twse",
+        "market": "TWSE",
+        "url": "https://openapi.twse.com.tw/v1/opendata/t187ap03_L",
+        "finalUrl": "https://openapi.twse.com.tw/v1/opendata/t187ap03_L",
+        "httpStatus": 200,
+        "wrapperPath": "capital-twse.json",
+        "wrapperBytes": 1777466,
+        "wrapperSha256": "ead561e09151fbb7c0b5f9d904810376505df399bade432033cdb8ae678fe64f",
+        "rawBodyBytes": 1332377,
+        "rawBodySha256": "1a7214fd00ca87f9cba361be4329357e5219bea568010df8dd25241e4f94487d",
+        "acquiredAt": "2026-11-16T05:27:27Z",
+        "datasetRows": 1099,
+        "codeField": "公司代號",
+        "capitalField": "實收資本額",
+        "nameField": "公司名稱",
+        "dateField": "出表日期"
+      },
+      {
+        "id": "capital-tpex",
+        "market": "TPEx",
+        "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_O",
+        "finalUrl": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_O",
+        "httpStatus": 200,
+        "wrapperPath": "capital-tpex.json",
+        "wrapperBytes": 1440474,
+        "wrapperSha256": "68552c003ae68746a3963b8e11a11a8d497ed472e37097ab825f5571ab66df5f",
+        "rawBodyBytes": 1079447,
+        "rawBodySha256": "e4e69cf0369a125a89266646de4ed213f2f4d3935ca09a8e93a9ee7c5a89a9c9",
+        "acquiredAt": "2026-11-16T05:27:27Z",
+        "datasetRows": 897,
+        "codeField": "SecuritiesCompanyCode",
+        "capitalField": "Paidin.Capital.NTDollars",
+        "nameField": "CompanyName",
+        "dateField": "Date"
+      }
+    ],
+    "selectedCompanies": [
+      {
+        "code": "1303",
+        "companyName": "南亞塑膠工業股份有限公司",
+        "abbreviation": "南亞",
+        "market": "TWSE",
+        "sourceId": "capital-twse",
+        "paidCapitalTwd": 79308215890,
+        "sourceCapitalField": "實收資本額",
+        "sourceCapitalValue": "79308215890",
+        "sourceCodeField": "公司代號",
+        "sourceDateField": "出表日期",
+        "sourceDateValue": "1151115",
+        "tableDate": "2026-11-15",
+        "parValueRaw": "新台幣                 10.0000元",
+        "registrationRaw": "－"
+      },
+      {
+        "code": "1519",
+        "companyName": "華城電機股份有限公司",
+        "abbreviation": "華城",
+        "market": "TWSE",
+        "sourceId": "capital-twse",
+        "paidCapitalTwd": 3474689290,
+        "sourceCapitalField": "實收資本額",
+        "sourceCapitalValue": "3474689290",
+        "sourceCodeField": "公司代號",
+        "sourceDateField": "出表日期",
+        "sourceDateValue": "1151115",
+        "tableDate": "2026-11-15",
+        "parValueRaw": "新台幣                 10.0000元",
+        "registrationRaw": "－"
+      },
+      {
+        "code": "1560",
+        "companyName": "中國砂輪企業股份有限公司",
+        "abbreviation": "中砂",
+        "market": "TWSE",
+        "sourceId": "capital-twse",
+        "paidCapitalTwd": 1502894560,
+        "sourceCapitalField": "實收資本額",
+        "sourceCapitalValue": "1502894560",
+        "sourceCodeField": "公司代號",
+        "sourceDateField": "出表日期",
+        "sourceDateValue": "1151115",
+        "tableDate": "2026-11-15",
+        "parValueRaw": "新台幣                 10.0000元",
+        "registrationRaw": "－"
+      },
+      {
+        "code": "2327",
+        "companyName": "國巨股份有限公司",
+        "abbreviation": "國巨*",
+        "market": "TWSE",
+        "sourceId": "capital-twse",
+        "paidCapitalTwd": 5157821155,
+        "sourceCapitalField": "實收資本額",
+        "sourceCapitalValue": "5157821155",
+        "sourceCodeField": "公司代號",
+        "sourceDateField": "出表日期",
+        "sourceDateValue": "1151115",
+        "tableDate": "2026-11-15",
+        "parValueRaw": "新台幣                  2.5000元",
+        "registrationRaw": "－"
+      },
+      {
+        "code": "2330",
+        "companyName": "台灣積體電路製造股份有限公司",
+        "abbreviation": "台積電",
+        "market": "TWSE",
+        "sourceId": "capital-twse",
+        "paidCapitalTwd": 259323700670,
+        "sourceCapitalField": "實收資本額",
+        "sourceCapitalValue": "259323700670",
+        "sourceCodeField": "公司代號",
+        "sourceDateField": "出表日期",
+        "sourceDateValue": "1151115",
+        "tableDate": "2026-11-15",
+        "parValueRaw": "新台幣                 10.0000元",
+        "registrationRaw": "－"
+      },
+      {
+        "code": "2344",
+        "companyName": "華邦電子股份有限公司",
+        "abbreviation": "華邦電",
+        "market": "TWSE",
+        "sourceId": "capital-twse",
+        "paidCapitalTwd": 45000001930,
+        "sourceCapitalField": "實收資本額",
+        "sourceCapitalValue": "45000001930",
+        "sourceCodeField": "公司代號",
+        "sourceDateField": "出表日期",
+        "sourceDateValue": "1151115",
+        "tableDate": "2026-11-15",
+        "parValueRaw": "新台幣                 10.0000元",
+        "registrationRaw": "－"
+      },
+      {
+        "code": "2345",
+        "companyName": "智邦科技股份有限公司",
+        "abbreviation": "智邦",
+        "market": "TWSE",
+        "sourceId": "capital-twse",
+        "paidCapitalTwd": 5611178970,
+        "sourceCapitalField": "實收資本額",
+        "sourceCapitalValue": "5611178970",
+        "sourceCodeField": "公司代號",
+        "sourceDateField": "出表日期",
+        "sourceDateValue": "1151115",
+        "tableDate": "2026-11-15",
+        "parValueRaw": "新台幣                 10.0000元",
+        "registrationRaw": "－"
+      },
+      {
+        "code": "2404",
+        "companyName": "漢唐集成股份有限公司",
+        "abbreviation": "漢唐",
+        "market": "TWSE",
+        "sourceId": "capital-twse",
+        "paidCapitalTwd": 1905866980,
+        "sourceCapitalField": "實收資本額",
+        "sourceCapitalValue": "1905866980",
+        "sourceCodeField": "公司代號",
+        "sourceDateField": "出表日期",
+        "sourceDateValue": "1151115",
+        "tableDate": "2026-11-15",
+        "parValueRaw": "新台幣                 10.0000元",
+        "registrationRaw": "－"
+      },
+      {
+        "code": "2882",
+        "companyName": "國泰金融控股股份有限公司",
+        "abbreviation": "國泰金",
+        "market": "TWSE",
+        "sourceId": "capital-twse",
+        "paidCapitalTwd": 162025101280,
+        "sourceCapitalField": "實收資本額",
+        "sourceCapitalValue": "162025101280",
+        "sourceCodeField": "公司代號",
+        "sourceDateField": "出表日期",
+        "sourceDateValue": "1151115",
+        "tableDate": "2026-11-15",
+        "parValueRaw": "新台幣                 10.0000元",
+        "registrationRaw": "－"
+      },
+      {
+        "code": "2883",
+        "companyName": "凱基金融控股股份有限公司",
+        "abbreviation": "凱基金",
+        "market": "TWSE",
+        "sourceId": "capital-twse",
+        "paidCapitalTwd": 185567548490,
+        "sourceCapitalField": "實收資本額",
+        "sourceCapitalValue": "185567548490",
+        "sourceCodeField": "公司代號",
+        "sourceDateField": "出表日期",
+        "sourceDateValue": "1151115",
+        "tableDate": "2026-11-15",
+        "parValueRaw": "新台幣                 10.0000元",
+        "registrationRaw": "－"
+      },
+      {
+        "code": "3017",
+        "companyName": "奇鋐科技股份有限公司",
+        "abbreviation": "奇鋐",
+        "market": "TWSE",
+        "sourceId": "capital-twse",
+        "paidCapitalTwd": 3926701070,
+        "sourceCapitalField": "實收資本額",
+        "sourceCapitalValue": "3926701070",
+        "sourceCodeField": "公司代號",
+        "sourceDateField": "出表日期",
+        "sourceDateValue": "1151115",
+        "tableDate": "2026-11-15",
+        "parValueRaw": "新台幣                 10.0000元",
+        "registrationRaw": "－"
+      },
+      {
+        "code": "3029",
+        "companyName": "零壹科技股份有限公司",
+        "abbreviation": "零壹",
+        "market": "TWSE",
+        "sourceId": "capital-twse",
+        "paidCapitalTwd": 1670052120,
+        "sourceCapitalField": "實收資本額",
+        "sourceCapitalValue": "1670052120",
+        "sourceCodeField": "公司代號",
+        "sourceDateField": "出表日期",
+        "sourceDateValue": "1151115",
+        "tableDate": "2026-11-15",
+        "parValueRaw": "新台幣                 10.0000元",
+        "registrationRaw": "－"
+      },
+      {
+        "code": "3037",
+        "companyName": "欣興電子股份有限公司",
+        "abbreviation": "欣興",
+        "market": "TWSE",
+        "sourceId": "capital-twse",
+        "paidCapitalTwd": 16412915960,
+        "sourceCapitalField": "實收資本額",
+        "sourceCapitalValue": "16412915960",
+        "sourceCodeField": "公司代號",
+        "sourceDateField": "出表日期",
+        "sourceDateValue": "1151115",
+        "tableDate": "2026-11-15",
+        "parValueRaw": "新台幣                 10.0000元",
+        "registrationRaw": "－"
+      },
+      {
+        "code": "3231",
+        "companyName": "緯創資通股份有限公司",
+        "abbreviation": "緯創",
+        "market": "TWSE",
+        "sourceId": "capital-twse",
+        "paidCapitalTwd": 34298422500,
+        "sourceCapitalField": "實收資本額",
+        "sourceCapitalValue": "34298422500",
+        "sourceCodeField": "公司代號",
+        "sourceDateField": "出表日期",
+        "sourceDateValue": "1151115",
+        "tableDate": "2026-11-15",
+        "parValueRaw": "新台幣                 10.0000元",
+        "registrationRaw": "－"
+      },
+      {
+        "code": "3491",
+        "companyName": "昇達科技股份有限公司",
+        "abbreviation": "昇達科",
+        "market": "TPEx",
+        "sourceId": "capital-tpex",
+        "paidCapitalTwd": 688751250,
+        "sourceCapitalField": "Paidin.Capital.NTDollars",
+        "sourceCapitalValue": "688751250",
+        "sourceCodeField": "SecuritiesCompanyCode",
+        "sourceDateField": "Date",
+        "sourceDateValue": "1151115",
+        "tableDate": "2026-11-15",
+        "parValueRaw": "新台幣                 10.0000元",
+        "registrationRaw": "－"
+      },
+      {
+        "code": "3661",
+        "companyName": "世芯電子股份有限公司",
+        "abbreviation": "世芯-KY",
+        "market": "TWSE",
+        "sourceId": "capital-twse",
+        "paidCapitalTwd": 863835140,
+        "sourceCapitalField": "實收資本額",
+        "sourceCapitalValue": "863835140",
+        "sourceCodeField": "公司代號",
+        "sourceDateField": "出表日期",
+        "sourceDateValue": "1151115",
+        "tableDate": "2026-11-15",
+        "parValueRaw": "新台幣                 10.0000元",
+        "registrationRaw": "KY 開曼群島"
+      },
+      {
+        "code": "6213",
+        "companyName": "聯茂電子股份有限公司",
+        "abbreviation": "聯茂",
+        "market": "TWSE",
+        "sourceId": "capital-twse",
+        "paidCapitalTwd": 3635972180,
+        "sourceCapitalField": "實收資本額",
+        "sourceCapitalValue": "3635972180",
+        "sourceCodeField": "公司代號",
+        "sourceDateField": "出表日期",
+        "sourceDateValue": "1151115",
+        "tableDate": "2026-11-15",
+        "parValueRaw": "新台幣                 10.0000元",
+        "registrationRaw": "－"
+      },
+      {
+        "code": "6442",
+        "companyName": "光紅建聖股份有限公司",
+        "abbreviation": "光聖",
+        "market": "TWSE",
+        "sourceId": "capital-twse",
+        "paidCapitalTwd": 818175520,
+        "sourceCapitalField": "實收資本額",
+        "sourceCapitalValue": "818175520",
+        "sourceCodeField": "公司代號",
+        "sourceDateField": "出表日期",
+        "sourceDateValue": "1151115",
+        "tableDate": "2026-11-15",
+        "parValueRaw": "新台幣                 10.0000元",
+        "registrationRaw": "－"
+      },
+      {
+        "code": "6446",
+        "companyName": "藥華醫藥股份有限公司",
+        "abbreviation": "藥華藥",
+        "market": "TWSE",
+        "sourceId": "capital-twse",
+        "paidCapitalTwd": 4224346360,
+        "sourceCapitalField": "實收資本額",
+        "sourceCapitalValue": "4224346360",
+        "sourceCodeField": "公司代號",
+        "sourceDateField": "出表日期",
+        "sourceDateValue": "1151115",
+        "tableDate": "2026-11-15",
+        "parValueRaw": "新台幣                 10.0000元",
+        "registrationRaw": "－"
+      },
+      {
+        "code": "6781",
+        "companyName": "AES Holding Co., Ltd.",
+        "abbreviation": "AES-KY",
+        "market": "TWSE",
+        "sourceId": "capital-twse",
+        "paidCapitalTwd": 854187800,
+        "sourceCapitalField": "實收資本額",
+        "sourceCapitalValue": "854187800",
+        "sourceCodeField": "公司代號",
+        "sourceDateField": "出表日期",
+        "sourceDateValue": "1151115",
+        "tableDate": "2026-11-15",
+        "parValueRaw": "新台幣                 10.0000元",
+        "registrationRaw": "KY 開曼群島"
+      },
+      {
+        "code": "6782",
+        "companyName": "視陽光學股份有限公司",
+        "abbreviation": "視陽",
+        "market": "TWSE",
+        "sourceId": "capital-twse",
+        "paidCapitalTwd": 630000000,
+        "sourceCapitalField": "實收資本額",
+        "sourceCapitalValue": "630000000",
+        "sourceCodeField": "公司代號",
+        "sourceDateField": "出表日期",
+        "sourceDateValue": "1151115",
+        "tableDate": "2026-11-15",
+        "parValueRaw": "新台幣                 10.0000元",
+        "registrationRaw": "－"
+      }
+    ],
+    "failedMarkdownAttempts": [
+      {
+        "id": "capital-twse",
+        "exitCode": 1,
+        "bytes": 0,
+        "startedAt": "2026-11-16T05:27:13.250140+00:00",
+        "command": [
+          "/home/chenkuichen/.local/bin/moli",
+          "fetch",
+          "--dump",
+          "markdown",
+          "--fail-with-body",
+          "https://openapi.twse.com.tw/v1/opendata/t187ap03_L"
+        ],
+        "error": "Reason: raw download output only supports automatic output or --dump json"
+      },
+      {
+        "id": "capital-tpex",
+        "exitCode": 1,
+        "bytes": 0,
+        "startedAt": "2026-11-16T05:27:13.337753+00:00",
+        "command": [
+          "/home/chenkuichen/.local/bin/moli",
+          "fetch",
+          "--dump",
+          "markdown",
+          "--fail-with-body",
+          "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_O"
+        ],
+        "error": "Reason: raw download output only supports automatic output or --dump json"
+      }
+    ],
+    "correctedCollectorLiveRunProven": false,
+    "meaning": "Moli body_base64 decoded to original public JSON bytes; selected fields only, not all company basic data"
+  }
 }

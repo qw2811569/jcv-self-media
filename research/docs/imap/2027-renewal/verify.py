@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """唯讀核對 RS-29 盤點；不執行 P4 pipeline、不寫來源或共用索引。"""
 import argparse
+import base64
 from collections import Counter
 from datetime import date, timedelta
 import hashlib
@@ -39,6 +40,7 @@ def main():
     parser.add_argument('--collection-root', type=Path, help='選填：回驗Assistant收集的原Markdown')
     parser.add_argument('--legal-root', type=Path, help='選填：法源搜尋及證交法36收據目錄')
     parser.add_argument('--legal-primary-root', type=Path, help='選填：補充官方條文收據目錄')
+    parser.add_argument('--capital-root', type=Path, help='選填：Moli JSON包裝原檔目錄')
     args = parser.parse_args()
     here = Path(__file__).resolve().parent
     data = json.loads((here / 'inventory.json').read_text())
@@ -102,6 +104,30 @@ def main():
     require('capitalCollection' in data, 'official paid-capital snapshot missing; company annual deadline not complete')
     capital = {row['code']: row for row in data['capitalCollection']['selectedCompanies']}
     require(set(capital) == companies | {'2882'}, 'company/peer capital coverage gap')
+    if args.capital_root:
+        read_codes = set()
+        for source in data['capitalCollection']['sourceFiles']:
+            wrapper_bytes = (args.capital_root / source['wrapperPath']).read_bytes()
+            require(digest(wrapper_bytes) == source['wrapperSha256'] and len(wrapper_bytes) == source['wrapperBytes'], 'capital wrapper drift')
+            wrapper = json.loads(wrapper_bytes)
+            require(wrapper['status'] == 200 and wrapper['final_url'] == source['finalUrl'], 'capital HTTP/source mismatch')
+            raw = base64.b64decode(wrapper['body_base64'], validate=True)
+            require(digest(raw) == source['rawBodySha256'] and len(raw) == source['rawBodyBytes'], 'capital raw body drift')
+            rows = json.loads(raw)
+            require(len(rows) == source['datasetRows'], 'capital dataset row count mismatch')
+            for record in rows:
+                code = str(record[source['codeField']]).strip()
+                if code not in capital:
+                    continue
+                require(code not in read_codes, 'duplicate official company code')
+                read_codes.add(code)
+                selected = capital[code]
+                value = record[source['capitalField']]
+                require(selected['sourceId'] == source['id'] and selected['sourceCapitalValue'] == value
+                        and selected['paidCapitalTwd'] == int(str(value).replace(',', '').strip())
+                        and selected['companyName'] == record[source['nameField']]
+                        and selected['sourceDateValue'] == record[source['dateField']], 'capital selected-field mismatch')
+        require(read_codes == set(capital), 'official capital coverage incomplete')
     all_companies = data['companies'] + data['peerDependencies']
     require(len(all_companies) == 21, 'company/peer count mismatch')
     annual_75 = (date(2026, 12, 31) + timedelta(days=75)).isoformat()
@@ -123,6 +149,8 @@ def main():
     print('PASS: ' + str(len(data['sourceFiles'])) + ' source files retain their recorded exact byte hashes')
     print('PASS: 11 JC55 dispositions; all company source and collection/review cutoff fields present')
     print('PASS: 7 official legal sources; 21 company/peer annual and Q1 deadline formulas (actual dates remain unknown)')
+    if args.capital_root:
+        print('PASS: 2 HTTP-200 JSON wrappers and decoded raw bodies; all 21 official company capital fields matched')
     print('NOT PROVEN: new filings/events, owner approval, 2027 engineering adoption or production publishing')
 
 
