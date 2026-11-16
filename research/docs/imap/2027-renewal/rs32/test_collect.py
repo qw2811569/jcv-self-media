@@ -79,6 +79,32 @@ class CollectionTests(unittest.TestCase):
             self.assertNotEqual(collect.transport_status(0, raw)[0], 'transport-ok-unreviewed')
         self.assertEqual(collect.transport_status(22, b'{}')[0], 'fetch-failed')
 
+    def test_http_failure_keeps_real_status_for_retry_decision(self):
+        raw = b'{"status":502,"html":"Unreachable Server"}'
+        self.assertEqual(collect.transport_status(22, raw), ('fetch-failed', 502))
+
+    def test_gateway_error_retries_once_with_default_wait(self):
+        calls = []
+        def runner(command, **kwargs):
+            calls.append(command)
+            return response(rc=22, status=502, html='Unreachable Server')
+        rc, receipt = self.run_collect(runner)
+        self.assertEqual(rc, 2)
+        self.assertEqual(len(calls), 2)
+        self.assertTrue(all('--wait' not in command for command in calls))
+        self.assertTrue(all(x['httpStatus'] == 502 for x in receipt['entries']))
+        self.assertEqual(receipt['entries'][0]['retryReason'], 'http-502')
+
+    def test_permanent_http_error_does_not_retry(self):
+        calls = []
+        def runner(command, **kwargs):
+            calls.append(command)
+            return response(rc=22, status=403, html='denied')
+        rc, receipt = self.run_collect(runner)
+        self.assertEqual(rc, 2)
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(receipt['entries'][0]['httpStatus'], 403)
+
     def test_raw_download_and_rendered_html_hashes_remain_distinct(self):
         raw = b'%PDF-public-report'
         rc, receipt = self.run_collect(lambda *a, **k: response(status=200, body_base64=base64.b64encode(raw).decode()))

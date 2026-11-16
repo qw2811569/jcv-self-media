@@ -19,6 +19,14 @@
 
 本輪僅完成 U1 與 U2 的本機實作／測試。U3、U4 尚未完成。外網回件、未來公告與本人批准是不同的依賴，不以本機檢查取代。
 
+### 緯創公開財報 probe 回件
+
+t2d 於 2026-11-16（星期一）取得緯創 Q2 回件，本任務已比對 wrapper／渲染 HTML 的 SHA，核對公司 3231、報表標題 `2026Q2 Consolidated Financial Report` 及單季 context。確認是緯創 Q2 合併財報，**不是錯公司、錯季或空殼**；原單季欄涵蓋 2026-04-01（星期三）至 2026-06-30（星期二），與半年累計欄分開。
+
+實讀單季營益 33,447,284 仟元、營收 895,442,616 仟元、基本 EPS 4.72 元；前兩欄按原件 `scale=3` 還原為新臺幣元，EPS 按 `scale=0`。營益率另列同季營益／營收的精確分數，不從半年累計推算。抽取位置、context、單位及來源 SHA 在 [實讀紀錄](evidence/2026-11-16-3231-q2.json)，原 HTML 與失敗件仍留本任務 `.tmp/rs32/financial-probe/`。這是來源抽取紀錄，來源有效期與跨年採用尚未決定，沒有改寫已固定的初始骨架。
+
+Q3 原件回 HTTP 502、內文 `Unreachable Server`；只能證明這次查詢失敗，不能推論尚未申報或只是暫時性。舊收據不修改；新版收集器保留失敗 wrapper 的 HTTP status，502／503／504 最多再試一次，仍用預設等待；只有 readiness timeout 才改 `--wait domcontentloaded`。403 等其他錯誤不自動重試。Q3 同口徑原件未取得前，不給 Q2→Q3 財因子分數。
+
 ## 已固定與未固定的 bytes
 
 目前版本在 [`bytes/2026-11-16-initial/`](bytes/2026-11-16-initial/)。`manifest.json` 記來源及輸出整檔 SHA256；`SHA256SUMS` 包含全部 JSON（含 manifest），本身不自我雜湊。這些 SHA 識別**本輪草稿**，不代表最終可簽版本。
@@ -80,7 +88,7 @@ python3 -B research/docs/imap/2027-renewal/rs32/collect.py --group calendar --ou
 
 calendar 對 21 家各查 2027Q1 三個月，共 63 個入口；它只收法說查詢，不能代替具名產品／監管／交付事件。需連同 company／IR 原件，另追新官方事件文件。財報日或法說日也不自動等於獲利催化。
 
-每條指令只讀本包 seeds、Moli 程式與公開 HTTPS；不使用登入、私人資料、付費 API。只寫指定 `.tmp/rs32/` 新目錄的原 JSON wrapper、stderr、解碼 body 或渲染 HTML 及 `receipt.json`，不改 Git、候選 JSON、P4、服務或批准。所有收集串行；預設等待逾時才以 `--wait domcontentloaded` 重試一次，兩次結果均保留。Moli JSON wrapper SHA、下載原 body SHA、渲染 HTML SHA 分開標記。
+每條指令只讀本包 seeds、Moli 程式與公開 HTTPS；不使用登入、私人資料、付費 API。只寫指定 `.tmp/rs32/` 新目錄的原 JSON wrapper、stderr、解碼 body 或渲染 HTML 及 `receipt.json`，不改 Git、候選 JSON、P4、服務或批准。所有收集串行；預設等待逾時才以 `--wait domcontentloaded` 重試，502／503／504 則以預設等待重試；每個 seed 合計最多兩次，結果均保留。Moli JSON wrapper SHA、下載原 body SHA、渲染 HTML SHA 分開標記。
 
 回傳各目錄 `receipt.json` 路徑、指令 exit code，以及失敗 seed ID 即可，不貼整份 HTML／headers。exit 0 只代表全部取得可讀傳輸容器，**不代表內容已核驗**；exit 2 代表仍有傳輸／格式／逾時失敗，成功件及失敗件均保全。任何日期仍以原件發布／申報／事件日期各自辨識，不從 capturedAt 推定。
 
@@ -89,11 +97,12 @@ calendar 對 21 家各查 2027Q1 三個月，共 63 個入口；它只收法說�
 ```bash
 python3 -B research/docs/imap/2027-renewal/rs32/verify.py --p4-repo /home/chenkuichen/app/jcv-courses
 python3 -B research/docs/imap/2027-renewal/rs32/test_collect.py
+python3 -B research/docs/imap/2027-renewal/rs32/verify_probe.py --collection-root .tmp/rs32/financial-probe
 python3 -B research/docs/imap/2027-renewal/rs32/collect.py --group financial --periods 2026Q2 2026Q3 --codes 3231 --plan
 npm run verify:research
 ```
 
-驗證器讀 P4 固定 schema；本機舊版 jsonschema 會錯誤拼接相對 `$id`，所以僅在記憶體移除識別 metadata，全部驗證約束與本檔 `$ref` 不變。原 c 是同一 validator 的正件，骨架是負件；不能把「負件照預期拒收」寫成判斷包 schema 通過。六個 mock 測試只證明重試、保留失敗、下載雜湊及輸出邊界，不能作為真實財報或網站畫面的證明。
+驗證器讀 P4 固定 schema；本機舊版 jsonschema 會錯誤拼接相對 `$id`，所以僅在記憶體移除識別 metadata，全部驗證約束與本檔 `$ref` 不變。原 c 是同一 validator 的正件，骨架是負件；不能把「負件照預期拒收」寫成判斷包 schema 通過。九個 mock 測試只證明重試、保留失敗、下載雜湊及輸出邊界，不能作為真實財報或網站畫面的證明。新增的 HTTP status 與限次重試負件先在修改前失敗，修改後同一組九項通過，前後 log 留在 `.tmp/rs32/http-retry-before.log`／`.tmp/rs32/http-retry-after.log`。
 
 後續收到 U2 原件，先讀表頭及財務期間，再逐欄填新版本。一般公司比較 Q2／Q3 單季營業利益；金融業比較單季淨收益、淨利雙條件。若取累計，Q2＝H1－Q1、Q3＝前三季－H1，必須同幣別、單位、合併範圍；EPS 優先讀單季欄，不能在股數／稀釋不同時直接減累計 EPS。營益率另以同季營益／營收核對。每欄記原件 URL、SHA、定位、observedAt、validUntil 及取效期理由，未知仍待補。
 

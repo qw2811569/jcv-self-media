@@ -47,11 +47,12 @@ def timed_out(rc, stderr):
 
 
 def transport_status(rc, stdout):
-    if rc != 0:
-        return 'fetch-failed', None
     try:
         value = json.loads(stdout)
         status = value.get('status')
+        status = status if isinstance(status, int) else None
+        if rc != 0:
+            return 'fetch-failed', status
         content = value.get('body_base64') or value.get('html')
         if not isinstance(status, int) or not 200 <= status < 300 or not content:
             return 'empty-or-http-error', status
@@ -61,7 +62,7 @@ def transport_status(rc, stdout):
             base64.b64decode(value['body_base64'], validate=True)
         return 'transport-ok-unreviewed', status
     except (ValueError, AttributeError):
-        return 'invalid-moli-json', None
+        return ('fetch-failed' if rc != 0 else 'invalid-moli-json'), None
 
 
 def collect(seeds, output, runner=subprocess.run):
@@ -78,8 +79,9 @@ def collect(seeds, output, runner=subprocess.run):
                    entries=[])
     failed = 0
     for seed in seeds:
+        retry_uses_domcontentloaded = False
         for attempt in (1, 2):
-            command = fetch_command(seed, retry=attempt == 2)
+            command = fetch_command(seed, retry=retry_uses_domcontentloaded)
             start = datetime.now(timezone.utc).isoformat()
             try:
                 result = runner(command, capture_output=True, check=False, timeout=90)
@@ -89,6 +91,7 @@ def collect(seeds, output, runner=subprocess.run):
             status, http = transport_status(rc, stdout)
             # Moli 可能 rc=0 仍輸出 readiness timeout 警告；也保留第一次，不覆寫。
             timeout = timed_out(rc, stderr)
+            retry_reason = 'timeout' if timeout else f'http-{http}' if http in (502, 503, 504) else None
             prefix = f'{seed["id"]}-{attempt}'
             (output / (prefix + '.json')).write_bytes(stdout)
             (output / (prefix + '.stderr')).write_bytes(stderr)
@@ -96,6 +99,7 @@ def collect(seeds, output, runner=subprocess.run):
                          period=seed.get('period'), command=command, attempt=attempt,
                          startedAt=start, capturedAt=datetime.now(timezone.utc).isoformat(),
                          exitCode=rc, httpStatus=http, timedOut=timeout,
+                         retryReason=retry_reason,
                          status='readiness-timeout-unreviewed' if timeout else status,
                          bodyPath=prefix + '.json', bytes=len(stdout), wrapperSha256=digest(stdout),
                          stderrPath=prefix + '.stderr', stderrSha256=digest(stderr),
@@ -115,9 +119,10 @@ def collect(seeds, output, runner=subprocess.run):
             receipt['entries'].append(entry)
             (output / 'receipt.json').write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
             print(seed['id'], attempt, rc, len(stdout), entry['status'], flush=True)
-            if not timeout or attempt == 2:
+            if retry_reason is None or attempt == 2:
                 failed += int(status != 'transport-ok-unreviewed' or timeout)
                 break
+            retry_uses_domcontentloaded = timeout
     print(json.dumps(dict(selected=len(seeds), failed=failed, factsVerified=False,
                           receipt=str((output / 'receipt.json').relative_to(ROOT))), ensure_ascii=False))
     return 2 if failed else 0
