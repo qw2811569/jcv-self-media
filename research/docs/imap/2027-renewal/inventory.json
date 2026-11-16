@@ -3,8 +3,8 @@
   "status": "candidate-not-adopted",
   "asOf": "2026-11-16",
   "sourceHeads": {
-    "JC-55": "d7c62f8d92daa02d73a1d5ba08bc0b44a98a8797",
-    "JC-54": "f6eed9415c3c2782a88b4adc68371f70deb554d3",
+    "JC-55": "f511e1cf84dcb1360edba8a1e38c10b6d1b5ae89",
+    "JC-54": "cc4c3293e117dcc2a499f142d0c34cd9d05ce2bb",
     "JC-56": "4c98f3a2defe9b652a281ae5484b23968e1825fa"
   },
   "sourceFiles": [
@@ -9474,7 +9474,7 @@
       "id": "L3",
       "pageId": "law-foreign-165-1",
       "title": "證券交易法165-1",
-      "reading": "第一上市櫃準用35至43條，含36；不套第二上市半年期限",
+      "reading": "股票未在國外證券交易所交易、除主管機關另有規定外，首次在臺上市櫃準用第三十五條至第四十三條之八（含36）；不套第二上市半年期限",
       "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0400001&flno=165-1",
       "renderedSha256": "31048c03d3dde93bcacf0db75a33143796973d74c6da190302844633a9da8a51"
     },
@@ -9954,5 +9954,10 @@
     ],
     "correctedCollectorLiveRunProven": false,
     "meaning": "Moli body_base64 decoded to original public JSON bytes; selected fields only, not all company basic data"
-  }
+  },
+  "historicalBranchHeads": {
+    "JC-55": "d7c62f8d92daa02d73a1d5ba08bc0b44a98a8797",
+    "JC-54": "f6eed9415c3c2782a88b4adc68371f70deb554d3"
+  },
+  "sourceAnchorPolicy": "sourceHeads are mainline merge commits; historicalBranchHeads are informational only and must not be read for verification"
 }

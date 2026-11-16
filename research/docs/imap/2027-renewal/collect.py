@@ -7,7 +7,17 @@ import hashlib
 import json
 from pathlib import Path
 import subprocess
-from urllib.parse import urlsplit
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+from zoneinfo import ZoneInfo
+
+
+def schedule_seed(seed, year, month):
+    if seed['group'] != 'schedule':
+        return seed
+    url = urlsplit(seed['url'])
+    query = dict(parse_qsl(url.query))
+    query.update(year=str(year), month=month)
+    return {**seed, 'url': urlunsplit(url._replace(query=urlencode(query)))}
 
 
 def fetch_command(seed, wait=None):
@@ -25,7 +35,14 @@ def main():
     parser.add_argument('--group', choices=['legal', 'legal-primary', 'capital', 'schedule', 'companies', 'all'], required=True)
     parser.add_argument('--output', type=Path)
     parser.add_argument('--plan', action='store_true', help='只核對種子並列數量，不上網、不寫檔')
+    parser.add_argument('--year', type=int, help='MOPS查詢民國年，例如115；預設台北執行年')
+    parser.add_argument('--month', choices=[f'{m:02d}' for m in range(1, 13)], help='MOPS查詢月份，預設台北執行月')
     args = parser.parse_args()
+    today = datetime.datetime.now(ZoneInfo('Asia/Taipei'))
+    year = args.year if args.year is not None else today.year - 1911
+    month = args.month if args.month is not None else f'{today.month:02d}'
+    if not 1 <= year <= 999:
+        parser.error('--year must be a ROC year from 1 to 999, for example 115')
     here = Path(__file__).resolve().parent
     root = here.parents[3]
     seeds = json.loads((here / 'collection-seeds.json').read_text())
@@ -38,10 +55,11 @@ def main():
         if '/' in seed['id'] or seed['id'] in ['.', '..']:
             raise ValueError('unsafe output name')
         fetch_command(seed)
-    chosen = [s for s in seeds if args.group == 'all' or s['group'] == args.group]
+    chosen = [schedule_seed(s, year, month) for s in seeds if args.group == 'all' or s['group'] == args.group]
     if args.plan:
         print(json.dumps({'selected': len(chosen), 'groups': dict(Counter(s['group'] for s in chosen)),
                           'outputFormats': dict(Counter(s.get('dump', 'markdown') for s in chosen)),
+                          'scheduleWindow': {'rocYear': year, 'month': month} if any(s['group'] == 'schedule' for s in chosen) else None,
                           'networkExecuted': False, 'writes': False}, ensure_ascii=False))
         return
     if args.output is None:

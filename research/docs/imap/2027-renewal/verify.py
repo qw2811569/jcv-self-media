@@ -7,6 +7,7 @@ from datetime import date, timedelta
 import hashlib
 import json
 from pathlib import Path
+import re
 import subprocess
 
 
@@ -17,6 +18,11 @@ def require(condition, message):
 
 def digest(value):
     return hashlib.sha256(value).hexdigest()
+
+
+def check_source_anchor(repo, commit):
+    refs = subprocess.check_output(['git', '-C', str(repo), 'for-each-ref', '--contains', commit, '--format=%(refname)'], text=True)
+    require(refs.strip(), 'source commit has no retained ref: ' + commit)
 
 
 def pointer(value, path):
@@ -44,6 +50,8 @@ def main():
     args = parser.parse_args()
     here = Path(__file__).resolve().parent
     data = json.loads((here / 'inventory.json').read_text())
+    for commit in set(data['sourceHeads'].values()):
+        check_source_anchor(args.p4_repo, commit)
     sources = {}
     for record in data['sourceFiles']:
         label = record['rootLabel']
@@ -101,6 +109,17 @@ def main():
             for row in group['pages']:
                 raw = (root / row['bodyPath']).read_bytes()
                 require(digest(raw) == row['sha256'] and len(raw) == row['bytes'], 'legal capture drift')
+                terms = {
+                    'law-securities-36': ['三個月', '四十五日'],
+                    'law-special-cases': ['一百億元', '七十五日', '第二季終了後二個月'],
+                    'law-foreign-165-1': ['其股票未在國外證券交易所交易者', '除主管機關另有規定外', '第三十五條至第四十三條之八'],
+                    'law-fhc-report': ['證券交易法（以下簡稱本法）', '第三十一條自一百十五會計年度第二季施行'],
+                    'law-fhc-act': ['已符合證券交易法第三十六條規定者'],
+                    'law-procedure-48': ['星期六', '次星期一上午'],
+                    'law-twse-filing': ['年度自結財務資訊電子檔', '七十五日'],
+                }.get(row['id'], [])
+                normalized = re.sub(r'\s+', '', raw.decode('utf-8'))
+                require(all(term in normalized for term in terms), 'legal key clause missing: ' + row['id'])
     require('capitalCollection' in data, 'official paid-capital snapshot missing; company annual deadline not complete')
     capital = {row['code']: row for row in data['capitalCollection']['selectedCompanies']}
     require(set(capital) == companies | {'2882'}, 'company/peer capital coverage gap')
@@ -140,6 +159,22 @@ def main():
         require(row['annualDeadline'] == (annual_75 if amount >= 10000000000 else '2027-03-31'), 'annual deadline formula mismatch')
         require(row['q1BaseDeadline'] == q1_base.isoformat() and row['q1Deadline'] == q1_deadline
                 and '上午' in row['q1DeadlineTime'], 'Q1 deadline formula mismatch')
+    lines = document.splitlines()
+    start = next(i for i, line in enumerate(lines) if line.startswith('| 公司／適用類別 |'))
+    table = {}
+    for line in lines[start + 2:]:
+        if not line.startswith('|'):
+            break
+        cells = [cell.strip() for cell in line.strip('|').split('|')]
+        code = cells[0].split()[0]
+        require(code not in table, 'duplicate company deadline row')
+        table[code] = cells
+    require(set(table) == set(capital), 'README deadline company coverage mismatch')
+    for row in all_companies:
+        cells = table[row['code']]
+        require(f"{row['paidCapitalTwd']:,}" in cells[1] and row['annualDeadline'] in cells[2]
+                and row['q1BaseDeadline'] in cells[3] and row['q1Deadline'] in cells[3]
+                and '上午' in cells[3], 'README deadline table differs from inventory: ' + row['code'])
     if args.collection_root:
         for row in data['publicCollection']['pages']:
             raw = (args.collection_root / row['bodyPath']).read_bytes()
@@ -148,6 +183,7 @@ def main():
     print('PASS: 107 rule items, 480 expiry records, 80 company/version rows, 20 companies')
     print('PASS: ' + str(len(data['sourceFiles'])) + ' source files retain their recorded exact byte hashes')
     print('PASS: 11 JC55 dispositions; all company source and collection/review cutoff fields present')
+    print('PASS: all source anchors retain refs; README 21-company deadline table matches inventory')
     print('PASS: 7 official legal sources; 21 company/peer annual and Q1 deadline formulas (actual dates remain unknown)')
     if args.capital_root:
         print('PASS: 2 HTTP-200 JSON wrappers and decoded raw bodies; all 21 official company capital fields matched')

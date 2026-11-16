@@ -23,7 +23,7 @@ owner-only 指只有本人或本人書面指定的自然人能批准；本表全
 
 本 repo 的 `RESEARCH.md` 明定到期資料待重驗、不得用 commit 日冒充資料日；`research/docs/harness-evolution/final-design.md:16–22` 明定模型不能自行改或採用 rubric／judgment。IMAP-R003 的例外仍把 IMAP 原判斷放 P4；所以本案只在 RS 寫回覆，不把 P4 frozen-inputs 或本文件升成第二份採用正本。
 
-P4 只讀快照：JC-55 HEAD `d7c62f8d92daa02d73a1d5ba08bc0b44a98a8797`；JC-54 HEAD `f6eed9415c3c2782a88b4adc68371f70deb554d3`。完整來源檔案 SHA、每條規則與全部 480 筆定位在 [inventory.json](inventory.json)，不是可匯入的 approval。原工作樹已在續接期間退役，因此查核改從P4 Git固定commit讀bytes；主線更新另記，不把歷史版本當目前契約。
+P4查核以已合入主線的固定版本為錨點：JC-55 `f511e1cf84dcb1360edba8a1e38c10b6d1b5ae89`（PR #86合併）、JC-54 `cc4c3293e117dcc2a499f142d0c34cd9d05ce2bb`（PR #85合併）。原分支HEAD僅存inventory.historicalBranchHeads供歷史追溯，不作查核輸入；34份JC-55與4份JC-54檔案逐位元組比對一致，所有既有檔案SHA不變。完整來源檔案 SHA、每條規則與全部 480 筆定位在 [inventory.json](inventory.json)，不是可匯入的 approval。原工作樹已退役且分支HEAD無ref保留，所以查核改讀P4主線合併commit；工具另驗每個來源錨點至少仍有一個ref可達，拒收懸空commit。需要完整主線歷史；淺層clone若缺物件須先補歷史，不自動上網。主線更新另記，不把歷史版本當目前契約。
 
 IMAP-R019 原文的可執行範圍是逐家財報更新、依 §4.5 每週二審核、不自動展延；「因子／催化／估值窗口走 Claude 審查檔；代表股、方向、規則仍本人專屬」。四個舊版本一律保留歷史。一般資料來源更新由研究層提出、獨立 Claude 審；新季度與新有效期是規則變更，不能當成研究層可自行決定。
 
@@ -88,7 +88,7 @@ IMAP-R019 原文的可執行範圍是逐家財報更新、依 §4.5 每週二審
 | --- | --- |
 | L1 [證券交易法36](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0400001&flno=36) | 年度3個月、第一至第三季45日；特殊規則另核；渲染原件SHA見inventory.legalSources。 |
 | L2 [特殊適用範圍辦法2、3、4](https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0400152) | 上市櫃實收資本額達100億元年度75日；KY第二季2個月，不延首季；個案展延須另核；渲染原件SHA見inventory.legalSources。 |
-| L3 [證券交易法165-1](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0400001&flno=165-1) | 第一上市櫃準用35至43條，含36；不套第二上市半年期限；渲染原件SHA見inventory.legalSources。 |
+| L3 [證券交易法165-1](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0400001&flno=165-1) | 股票未在國外證券交易所交易、除主管機關另有規定外，首次在臺上市櫃準用第三十五條至第四十三條之八（含36）；不套第二上市半年期限；渲染原件SHA見inventory.legalSources。 |
 | L4 [金控財務報告編製準則1、31、32](https://law.fsc.gov.tw/LawContent.aspx?id=FL022570) | 第31條依證交法36申報；依32自115Q2施行，其他2028生效條文不移用到2027；渲染原件SHA見inventory.legalSources。 |
 | L5 [金融控股公司法47](https://law.fsc.gov.tw/LawContent.aspx?id=FL006621) | 股東會後備查義務不替代上市證交法36期限；渲染原件SHA見inventory.legalSources。 |
 | L6 [行政程序法48](https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030055&flno=48) | 始日不計；星期六末日推次週一上午，2027個案特別規定須再查；渲染原件SHA見inventory.legalSources。 |
@@ -276,7 +276,7 @@ L2第3條第4款優先：實收資本額達 **100億元＝10,000,000,000元** �
 
 Assistant t2d於本輪回覆：schema日期常數由JC-56處理；supersedes／rubric SHA、c hash-bound review、遷移baseline三項待排，等RS提供確定新bytes後合為「2027續期採用鏈」。這是工程對口回覆，與上表研究層自行核對分開。
 
-續接時本次只讀查到P4主線 `4c98f3a2defe9b652a281ae5484b23968e1825fa` 已合入JC-56（PR #88）；其 `docs/specs/imap/2026-11-16-rubric-cross-year.md` 與兩份schema已納入inventory。JC-56只把 `effectiveTo` 常數改為合法日期格式，舊version、起日與季度常數仍保留。**JC-55「只改日期即G-ENG-01」是修改前收據，不能冒稱目前日期格式仍未修**；本案N01／N03～N10的新季度／版本仍須另外相容，G-DIFF-01仍待核准baseline。沒有把JC-56的SYNTHETIC測試當研究批准，也沒有宣稱明年可發布。
+續接時本次只讀查到P4主線 `4c98f3a2defe9b652a281ae5484b23968e1825fa` 已合入JC-56（PR #88）；其 `docs/specs/imap/2026-11-16-rubric-cross-year.md` 與兩份schema已納入inventory。JC-56把 `effectiveTo` 常數改為合法日期格式，並保留／補上 `effectiveFrom <= effectiveTo` 的起訖先後檢查；舊version、起日與季度常數仍保留。其離線收據中，只改日期候選在缺2027日曆情境會前進到G-CAL-01，對既有c baseline仍G-DIFF-01；兩者不是研究或正式發布的通過收據。**JC-55「只改日期即G-ENG-01」是修改前收據，不能冒稱目前日期格式仍未修**；本案N01／N03～N10的新季度／版本仍須另外相容，G-DIFF-01仍待核准baseline。沒有把JC-56的SYNTHETIC測試當研究批准，也沒有宣稱明年可發布。
 
 | 新增依賴 | 已有證據／不能回答的事 | 接手與截止 |
 | --- | --- | --- |
@@ -291,8 +291,8 @@ Assistant t2d於本輪回覆：schema日期常數由JC-56處理；supersedes／r
 
 | 檢查 | 結果與證據界線 |
 | --- | --- |
-| `npm run verify:research` | 最終 exit 0；完整 log 留在忽略的 `.tmp/rs29/verify-research-final.log`。這是本 repo 的研究工具檢查，不證明財務結論或 P4 全流程。 |
-| 本目錄 `verify.py` | PASS：107 個規則項、480 筆效期、80 列公司／版本、20 家公司；41 份P4來源整檔bytes/SHA一致；7條官方法源與21家公司／同業的資本額、年度／Q1期限公式已核對。缺件／來源漂移拒收，Python最佳化模式也不跳過檢查。 |
+| `npm run verify:research` | 最終 exit 0；完整 log 留在忽略的 `.tmp/rs29/verify-research-after-r2-final.log`。這是本 repo 的研究工具檢查，不證明財務結論或 P4 全流程。 |
+| 本目錄 `verify.py` | PASS：107 個規則項、480 筆效期、80 列公司／版本、20 家公司；41 份P4來源整檔bytes/SHA一致；7條官方法源與21家公司／同業的資本額、年度／Q1期限公式已核對。缺件、來源漂移或無ref錨點拒收；另核官方條文關鍵句與README的21列期限表，Python最佳化模式也不跳過檢查。 |
 | 日期鐵律 | `validate_ledger.py --dates` PASS，驗算本文完整日期的年份與星期；原件 JSON 日期字串保留 ISO 格式。 |
 | 差異與秘密樣式 | `git diff --check` 無輸出；只掃本任務五檔，疑似秘密樣式命中 0，掃描只數不印值。未更動 P4。 |
 | Proof | recipe `2027-rubric-proof-8c7f` 保存本輪真實命令收據與未證明清單；最終手機／桌面預覽收據由Herdr ready details保留。原圖與recipe不commit，不代表正式產品驗收。 |
@@ -310,7 +310,7 @@ python3 research/docs/imap/2027-renewal/verify.py \
 python3 research/scripts/research/validate_ledger.py --dates research/docs/imap/2027-renewal/README.md
 ```
 
-Assistant t2d的可持續補件指令，cwd為本repo任一保留checkout：`python3 research/docs/imap/2027-renewal/collect.py --group legal --output .tmp/rs29/legal-collection`；再依需要跑`--group schedule --output .tmp/rs29/schedule-collection`（42個MOPS公司日程／重大訊息查詢，含2882）。只讀受版控腳本、種子與公開HTTPS，原件只寫指定新`.tmp`目錄；已存在即停止，不覆寫舊收據。先用`--plan`可無網路列出範圍。MOPS若只有表單／空表，仍須取具體公告連結，不能拿空回覆當未公告；搜尋結果須再讀官方法源。原28頁collect.py不再重跑。
+本輪法源與資本額已收完，不重跑原目錄。需要新增公告時，Assistant t2d可從本repo保留checkout分次執行：`python3 research/docs/imap/2027-renewal/collect.py --group schedule --year 115 --month 11 --output .tmp/rs29/schedule-11511`，以及同命令的`--year 115 --month 12 --output .tmp/rs29/schedule-11512`。這樣會涵蓋2026年11–12月發布、但可能指向2027Q1的公告；不能只查民國116年1月，排除跨年公告。年／月是查詢條件，預設用台北執行年月，並記在--plan結果；法說事件期如需另查，再指定對應年月。MOPS若僅回表單／空表，仍須取具體公告，不能當成未公告。法規真的變更時才用`--group legal --output .tmp/rs29/legal-recheck`開新收據；每次換未存在的新目錄，已存在即停止，不覆寫舊件。只讀腳本、種子與公開HTTPS，原檔只寫新.tmp；`--plan`不發網路。
 
 JSON端點的本輪失敗與更正：原`--dump markdown`兩次均rc=1、0 bytes，Moli回「raw download output only supports automatic output or --dump json」；失敗收據保留。Assistant改用`moli fetch --dump json --fail-with-body <url>`取得兩份HTTP 200回件。實際包裝欄位是`body_base64`，本輪解回原JSON並比對21筆；沒有把wrapper本身當公司列表。新版collector由種子`dump=json`選模式並存`.json`，其命令建構與既有回件解析已離線驗證；**未聲稱新版collector又上網重跑過兩端點**。
 
