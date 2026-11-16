@@ -1,0 +1,138 @@
+{
+  "snapshot": {
+    "path": "evidence/historical-market.json.gz",
+    "sha256": "edf2f60c4792872c579171d0ae2d2f43b7398f145f49429fad952ccc5f01a006",
+    "archiveSha256": "38f0268bfd49e7a825df64db678a6484523d0fc35e951730f608dbd23d852f2e",
+    "sourcePath": "~/.local/share/jcv-imap/runs/market.json",
+    "tradeDate": "2026-10-08",
+    "kind": "existing-p4-snapshot-not-new-live-proof"
+  },
+  "raw": [
+    {
+      "key": "adj-2026-07-14",
+      "path": "evidence/7db4332fc4a0fe9b01d906c61b214acf604a62716dcb9f64e5d970b64088b8a6.json.gz",
+      "sha256": "7db4332fc4a0fe9b01d906c61b214acf604a62716dcb9f64e5d970b64088b8a6",
+      "archiveSha256": "ece9f3f6a46241bb359eb0eb3a3c6245eca501de413fda95c0762d7d6b236bba",
+      "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-07-14&end_date=2026-07-14",
+      "fetchedAtUtc": "2026-10-08T19:04:18.107Z",
+      "bytes": 508740
+    },
+    {
+      "key": "adj-2026-09-08",
+      "path": "evidence/532ab5c4c6d5b1a0e3c478aa320d6e0ac25cb2ba5c34a90f643cf2c063a12d73.json.gz",
+      "sha256": "532ab5c4c6d5b1a0e3c478aa320d6e0ac25cb2ba5c34a90f643cf2c063a12d73",
+      "archiveSha256": "26246f1171159b6c08925b1325d56e6cb57d729093fd6ac22d9fc1b6a0354621",
+      "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-09-08&end_date=2026-09-08",
+      "fetchedAtUtc": "2026-10-08T19:04:22.079Z",
+      "bytes": 495899
+    },
+    {
+      "key": "adj-2026-10-01",
+      "path": "evidence/e0c9325502c369252e24293e0c5fd3fa3213b6d6b487ad0345da3318855cd52e.json.gz",
+      "sha256": "e0c9325502c369252e24293e0c5fd3fa3213b6d6b487ad0345da3318855cd52e",
+      "archiveSha256": "f5b6084dcd846894857fac81092a261c4d86af584e73482f58450df0cad8b9b1",
+      "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-10-01&end_date=2026-10-01",
+      "fetchedAtUtc": "2026-10-08T19:04:27.142Z",
+      "bytes": 491528
+    },
+    {
+      "key": "adj-2026-10-07",
+      "path": "evidence/e85096b22a693402808fdbb9026f4d46083c67a7f2815755c6c1c134fbf072d0.json.gz",
+      "sha256": "e85096b22a693402808fdbb9026f4d46083c67a7f2815755c6c1c134fbf072d0",
+      "archiveSha256": "125390ce9ea23300868c599f9f1523f769f601734d4d3bb37097adb5a50f8ce4",
+      "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-10-07&end_date=2026-10-07",
+      "fetchedAtUtc": "2026-10-08T19:04:31.643Z",
+      "bytes": 491215
+    },
+    {
+      "key": "adj-2026-10-08",
+      "path": "evidence/89cd6bb25215ca95f45d897f21b08ba69cd60b6dc3397f87d1309d30a004a8df.json.gz",
+      "sha256": "89cd6bb25215ca95f45d897f21b08ba69cd60b6dc3397f87d1309d30a004a8df",
+      "archiveSha256": "72b114cf9995c073e756a723009202df9329ab97edf3ddf78694bf02b20b562e",
+      "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPriceAdj&start_date=2026-10-08&end_date=2026-10-08",
+      "fetchedAtUtc": "2026-10-08T19:04:35.574Z",
+      "bytes": 491101
+    },
+    {
+      "key": "benchmark-price-TPEx",
+      "path": "evidence/cfefbd2ddddd598173cf2b4d1daa8976305bf79941ed22b6b96ae7a89c6466ba.json.gz",
+      "sha256": "cfefbd2ddddd598173cf2b4d1daa8976305bf79941ed22b6b96ae7a89c6466ba",
+      "archiveSha256": "3714c2873d5982ee3c155c36a1791bc9b777909b395c1e4bbf6ad7deab0dad56",
+      "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=TPEx&start_date=2026-07-14&end_date=2026-10-08",
+      "fetchedAtUtc": "2026-10-08T19:04:38.534Z",
+      "bytes": 11756
+    },
+    {
+      "key": "benchmark-price-TWSE",
+      "path": "evidence/2dbd87d1985ea0193f7ad2962e15f1d664f65a7ec8e9f4e7ff81c79976de60e5.json.gz",
+      "sha256": "2dbd87d1985ea0193f7ad2962e15f1d664f65a7ec8e9f4e7ff81c79976de60e5",
+      "archiveSha256": "b69f8b55e41f168c5c011f3f2cee8fa639f74adf7027ac1801fda4b5df76901c",
+      "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=TAIEX&start_date=2026-07-14&end_date=2026-10-08",
+      "fetchedAtUtc": "2026-10-08T19:04:38.345Z",
+      "bytes": 12541
+    },
+    {
+      "key": "benchmark-total-TPEx",
+      "path": "evidence/69c76fdc4d22b6c2bfb284eed060366debb6ca627ddb46e4a96019aa73976a58.json.gz",
+      "sha256": "69c76fdc4d22b6c2bfb284eed060366debb6ca627ddb46e4a96019aa73976a58",
+      "archiveSha256": "d28f37a78d2a2d5f2676c1c5f50b677d9c16e2767322239d41ca15694450e81c",
+      "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockTotalReturnIndex&data_id=TPEx&start_date=2026-07-14&end_date=2026-10-08",
+      "fetchedAtUtc": "2026-10-08T19:04:38.619Z",
+      "bytes": 3391
+    },
+    {
+      "key": "benchmark-total-TWSE",
+      "path": "evidence/c3b55b179d29ec227a3e77afa3fc8516bae6a674e28e82cca98cf5d61c3d5575.json.gz",
+      "sha256": "c3b55b179d29ec227a3e77afa3fc8516bae6a674e28e82cca98cf5d61c3d5575",
+      "archiveSha256": "f89e51c4ed41d0ad0308744cf64db86086f7554db8b654d1359cdd2013064cc8",
+      "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockTotalReturnIndex&data_id=TAIEX&start_date=2026-07-14&end_date=2026-10-08",
+      "fetchedAtUtc": "2026-10-08T19:04:38.422Z",
+      "bytes": 3622
+    },
+    {
+      "key": "price-2026-07-14",
+      "path": "evidence/315c0a848232816f01f2c53c9682b61164b7be971aada35ccf2bb02fb19a5e72.json.gz",
+      "sha256": "315c0a848232816f01f2c53c9682b61164b7be971aada35ccf2bb02fb19a5e72",
+      "archiveSha256": "674647e44525da6c61d200521aeffa5f65e4542f27070a3b309b08942d332aa9",
+      "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-07-14&end_date=2026-07-14",
+      "fetchedAtUtc": "2026-10-08T19:04:17.676Z",
+      "bytes": 6624283
+    },
+    {
+      "key": "price-2026-09-08",
+      "path": "evidence/13f56f0492e102fd2b6bad5c9438efd18adab23d7fba35e91427dffb9f6ffd11.json.gz",
+      "sha256": "13f56f0492e102fd2b6bad5c9438efd18adab23d7fba35e91427dffb9f6ffd11",
+      "archiveSha256": "7a2cf92c32bd51e8da41f569c7bd05f93a1ec6d06634fd7af83aee2c49c5713c",
+      "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-09-08&end_date=2026-09-08",
+      "fetchedAtUtc": "2026-10-08T19:04:21.568Z",
+      "bytes": 7441898
+    },
+    {
+      "key": "price-2026-10-01",
+      "path": "evidence/ae8222452a9ac20c16410e683a37397f2458930cf974d90ed6ae8ea29ae7e4e8.json.gz",
+      "sha256": "ae8222452a9ac20c16410e683a37397f2458930cf974d90ed6ae8ea29ae7e4e8",
+      "archiveSha256": "d096ce3ba31e7c641d4bc1b9f55a1481981399061d16e002c677c13b65751822",
+      "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-10-01&end_date=2026-10-01",
+      "fetchedAtUtc": "2026-10-08T19:04:26.685Z",
+      "bytes": 7877256
+    },
+    {
+      "key": "price-2026-10-07",
+      "path": "evidence/d982fc1ef2e34c855ca87fbb89e7c500ec5ec8adea6670f6cfef50e8064d72dc.json.gz",
+      "sha256": "d982fc1ef2e34c855ca87fbb89e7c500ec5ec8adea6670f6cfef50e8064d72dc",
+      "archiveSha256": "2c10a6a6b30c1c72c1d67d5a50a28d15597bd3edb82550b6dea3ad1e7e1aa624",
+      "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-10-07&end_date=2026-10-07",
+      "fetchedAtUtc": "2026-10-08T19:04:31.165Z",
+      "bytes": 8061421
+    },
+    {
+      "key": "price-2026-10-08",
+      "path": "evidence/9d9ba9bd5fa0af88e8f66f141604ea9fff6d05d4addbb456931d31fef142bd22.json.gz",
+      "sha256": "9d9ba9bd5fa0af88e8f66f141604ea9fff6d05d4addbb456931d31fef142bd22",
+      "archiveSha256": "3489a2b780381d3fdbdf9d4df8cd966059caf5fb3faf03501e521b729cb9f9ed",
+      "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&start_date=2026-10-08&end_date=2026-10-08",
+      "fetchedAtUtc": "2026-10-08T19:04:34.998Z",
+      "bytes": 8064619
+    }
+  ]
+}

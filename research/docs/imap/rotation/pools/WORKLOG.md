@@ -29,4 +29,10 @@
 - P4 模組直接匯入因 `ERR_MODULE_NOT_FOUND: ajv` 失敗；未安裝相依、未改 P4。依既有五端點算法及含額外休市日的日曆轉寫唯讀請求，以 2026-11-16（星期一）完整收盤日為核對日；此前 20／60 交易日起點分別為 2026-10-15（星期四）及 2026-08-17（星期一）。這不是 P4 ingestion 已實跑的證據。
 - `inspect_sources.py` 只讀保存的 Moli 封包與連結，無網路／寫入操作；搜尋結果只供發現來源，不作公司入池的業務證據。後續仍須讀公司原件再提名。
 
-業務原件、候選結論、逐股行情核對與最終驗收仍待完成；不得以本紀錄冒稱已核准或可輪替。
+- 首批代抓收據為 `.tmp/rs35/fetch-receipt.json`。已實讀公司頁與身分資料；403、空殼、連線失敗及搜尋結果不當業務合格證據。第二批 `.tmp/rs35/fetch-queue-2.tsv` 補31個產品／申報頁、12個單公司搜尋及80個逐股價格／還原價查詢，等外層代抓。
+- 已查明 FinMind 首批10個全市場價格／還原價請求回400，原文為 `Your level is free. Please update your user level.`；兩市場價格及總報酬指數4個請求成功。不是公司沒有行情。`herdr-secret list` 顯示沒有可用秘密，未要求或讀取任何秘密值。
+- 已從 P4 既存 `runs/market.json` 唯讀取回歷史快照與14份原始價格／還原價／指數回應，保留於本案 `evidence/`；原件及壓縮檔雙SHA在 `historical-market-sources.json`。資料日為2026-10-08（星期四），不冒稱最新行情。
+- `market_readback.py` 對40個查核代碼逐一從原始回應重算20／60日個股報酬及同市場指數報酬，核對端點、正價、還原口徑、唯一列及原快照值，實跑PASS；缺件不填零。結果在 `.tmp/rs35/market-historical-verification.json`。此為歷史可得性與原件讀回，不是今日P4完整採用或輪替證明。
+- `npm run verify:research` 已完成 exit0；portable80項通過，原有legacy預期失敗與既有缺口依原契約保留，詳 `.tmp/rs35/verify-research.log`。本案最終檔案仍須另跑覆蓋及SHA驗證。
+
+候選結論、最新逐股行情核對與最終驗收仍待完成；不得以本紀錄冒稱已核准或可輪替。
