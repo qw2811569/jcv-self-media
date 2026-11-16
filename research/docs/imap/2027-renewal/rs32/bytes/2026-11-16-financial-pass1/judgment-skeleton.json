@@ -1,0 +1,1682 @@
+{
+  "schema": "imap.judgment/v2",
+  "bundleId": "2026-11-16-rs32-2027q1-financial-01",
+  "rubricVersion": "2027-01-04-negval-q1-candidate",
+  "basedOn": {
+    "kind": "judgment-v2",
+    "path": "lecture/新手投資講座/industry-map/research/judgment/2026-10-09-c.json",
+    "sha256": "52f78cfe2105177691e7e1c4b1fed60dd1893e2ed7bcca95fd253ca0ef6c4c9c"
+  },
+  "directions": [
+    {
+      "id": 1,
+      "direction": "ODM／伺服器",
+      "status": "provisional",
+      "representative": {
+        "code": "3231",
+        "name": "緯創"
+      },
+      "members": [
+        "3231"
+      ],
+      "factors": {
+        "轉": {
+          "level": null,
+          "gapStatus": "pending",
+          "reason": "待補：須新原件，不沿用舊等級",
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null
+        },
+        "缺": {
+          "level": null,
+          "gapStatus": "pending",
+          "reason": "待補：須新原件，不沿用舊等級",
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null
+        },
+        "漲": {
+          "level": null,
+          "gapStatus": "pending",
+          "reason": "待補：須新原件，不沿用舊等級",
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null
+        },
+        "財": {
+          "level": 1,
+          "reason": "2026Q2 operatingProfit=33447284000 元；2026Q3=48671931000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動、來源效期及獨立審查仍待核。",
+          "sources": [
+            {
+              "label": "MOPS 3231 2026Q2 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3231&SYEAR=2026&SSEASON=2&REPORT_ID=C"
+            },
+            {
+              "label": "MOPS 3231 2026Q3 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3231&SYEAR=2026&SSEASON=3&REPORT_ID=C"
+            }
+          ],
+          "observedAt": "2026-11-16",
+          "validUntil": null
+        }
+      },
+      "valuation": {
+        "method": "pe",
+        "comparable": null,
+        "quality": null,
+        "sources": [],
+        "validUntil": null,
+        "legacyBasis": "同窗模型基準價：同窗EPS 17.94 × 15.00倍 ≈ 269.11元；269.11 ÷ 2026-09-18(Fri)收盤 186.50 − 1 ≈ 44.29%",
+        "eps": {
+          "value": null,
+          "window": "待補",
+          "periodEnd": null
+        },
+        "multiple": {
+          "value": null,
+          "sourceTier": "待補"
+        }
+      },
+      "catalyst": {
+        "event": null,
+        "dated": null,
+        "profitLink": null,
+        "reason": "待補：2027Q1 具名事件／日期／獲利連結各自查證",
+        "sources": [],
+        "validUntil": null
+      },
+      "headlineTemplate": "待補研究；收盤{close}，合理價{fairValue}，空間{upsidePct}",
+      "legacy": {
+        "headline": "新平台整櫃出貨接棒，基準估值空間44.29%（9/18）。"
+      }
+    },
+    {
+      "id": 2,
+      "direction": "高速交換器",
+      "status": "initial",
+      "representative": {
+        "code": "2345",
+        "name": "智邦"
+      },
+      "members": [
+        "2345"
+      ],
+      "factors": {
+        "轉": {
+          "level": null,
+          "gapStatus": "pending",
+          "reason": "待補：須新原件，不沿用舊等級",
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null
+        },
+        "缺": {
+          "level": null,
+          "gapStatus": "pending",
+          "reason": "待補：須新原件，不沿用舊等級",
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null
+        },
+        "漲": {
+          "level": null,
+          "gapStatus": "pending",
+          "reason": "待補：須新原件，不沿用舊等級",
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null
+        },
+        "財": {
+          "level": 1,
+          "reason": "2026Q2 operatingProfit=14331320000 元；2026Q3=16121935000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動、來源效期及獨立審查仍待核。",
+          "sources": [
+            {
+              "label": "MOPS 2345 2026Q2 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2345&SYEAR=2026&SSEASON=2&REPORT_ID=C"
+            },
+            {
+              "label": "MOPS 2345 2026Q3 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2345&SYEAR=2026&SSEASON=3&REPORT_ID=C"
+            }
+          ],
+          "observedAt": "2026-11-16",
+          "validUntil": null
+        }
+      },
+      "valuation": {
+        "method": "pe",
+        "comparable": null,
+        "quality": null,
+        "sources": [],
+        "validUntil": null,
+        "legacyBasis": "同窗模型基準價：同窗EPS 102.59 × 25.00倍 ≈ 2564.77元；2564.77 ÷ 2026-09-18(Fri)收盤 1855.00 − 1 ≈ 38.26%",
+        "eps": {
+          "value": null,
+          "window": "待補",
+          "periodEnd": null
+        },
+        "multiple": {
+          "value": null,
+          "sourceTier": "待補"
+        }
+      },
+      "catalyst": {
+        "event": null,
+        "dated": null,
+        "profitLink": null,
+        "reason": "待補：2027Q1 具名事件／日期／獲利連結各自查證",
+        "sources": [],
+        "validUntil": null
+      },
+      "headlineTemplate": "待補研究；收盤{close}，合理價{fairValue}，空間{upsidePct}",
+      "legacy": {
+        "headline": "800G新品已出貨、獲利走高，龜山產能接續放量。"
+      }
+    },
+    {
+      "id": 3,
+      "direction": "散熱",
+      "status": "initial",
+      "representative": {
+        "code": "3017",
+        "name": "奇鋐"
+      },
+      "members": [
+        "3017"
+      ],
+      "factors": {
+        "轉": {
+          "level": null,
+          "gapStatus": "pending",
+          "reason": "待補：須新原件，不沿用舊等級",
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null
+        },
+        "缺": {
+          "level": null,
+          "gapStatus": "pending",
+          "reason": "待補：須新原件，不沿用舊等級",
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null
+        },
+        "漲": {
+          "level": null,
+          "gapStatus": "pending",
+          "reason": "待補：須新原件，不沿用舊等級",
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null
+        },
+        "財": {
+          "level": 1,
+          "reason": "2026Q2 operatingProfit=13477619000 元；2026Q3=16855545000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動、來源效期及獨立審查仍待核。",
+          "sources": [
+            {
+              "label": "MOPS 3017 2026Q2 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3017&SYEAR=2026&SSEASON=2&REPORT_ID=C"
+            },
+            {
+              "label": "MOPS 3017 2026Q3 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3017&SYEAR=2026&SSEASON=3&REPORT_ID=C"
+            }
+          ],
+          "observedAt": "2026-11-16",
+          "validUntil": null
+        }
+      },
+      "valuation": {
+        "method": "pe",
+        "comparable": null,
+        "quality": null,
+        "sources": [],
+        "validUntil": null,
+        "legacyBasis": "同窗模型基準價：同窗EPS 135.72 × 30.00倍 ≈ 4071.49元；4071.49 ÷ 2026-09-18(Fri)收盤 3430.00 − 1 ≈ 18.70%",
+        "eps": {
+          "value": null,
+          "window": "待補",
+          "periodEnd": null
+        },
+        "multiple": {
+          "value": null,
+          "sourceTier": "待補"
+        }
+      },
+      "catalyst": {
+        "event": null,
+        "dated": null,
+        "profitLink": null,
+        "reason": "待補：2027Q1 具名事件／日期／獲利連結各自查證",
+        "sources": [],
+        "validUntil": null
+      },
+      "headlineTemplate": "待補研究；收盤{close}，合理價{fairValue}，空間{upsidePct}",
+      "legacy": {
+        "headline": "ASIC水冷接續放量，毛利與營益率已改善。"
+      }
+    },
+    {
+      "id": 4,
+      "direction": "NOR／一般DRAM",
+      "status": "initial",
+      "representative": {
+        "code": "2344",
+        "name": "華邦電"
+      },
+      "members": [
+        "2344"
+      ],
+      "factors": {
+        "轉": {
+          "level": null,
+          "gapStatus": "pending",
+          "reason": "待補：須新原件，不沿用舊等級",
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null
+        },
+        "缺": {
+          "level": null,
+          "gapStatus": "pending",
+          "reason": "待補：須新原件，不沿用舊等級",
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null
+        },
+        "漲": {
+          "level": null,
+          "gapStatus": "pending",
+          "reason": "待補：須新原件，不沿用舊等級",
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null
+        },
+        "財": {
+          "level": 1,
+          "reason": "2026Q2 operatingProfit=28979336000 元；2026Q3=43783669000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動、來源效期及獨立審查仍待核。",
+          "sources": [
+            {
+              "label": "MOPS 2344 2026Q2 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2344&SYEAR=2026&SSEASON=2&REPORT_ID=C"
+            },
+            {
+              "label": "MOPS 2344 2026Q3 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2344&SYEAR=2026&SSEASON=3&REPORT_ID=C"
+            }
+          ],
+          "observedAt": "2026-11-16",
+          "validUntil": null
+        }
+      },
+      "valuation": {
+        "method": "pe",
+        "comparable": null,
+        "quality": null,
+        "sources": [],
+        "validUntil": null,
+        "legacyBasis": "同窗模型基準價：同窗EPS 29.43 × 8.00倍 ≈ 235.42元；235.42 ÷ 2026-09-18(Fri)收盤 179.50 − 1 ≈ 31.15%",
+        "eps": {
+          "value": null,
+          "window": "待補",
+          "periodEnd": null
+        },
+        "multiple": {
+          "value": null,
+          "sourceTier": "待補"
+        }
+      },
+      "catalyst": {
+        "event": null,
+        "dated": null,
+        "profitLink": null,
+        "reason": "待補：2027Q1 具名事件／日期／獲利連結各自查證",
+        "sources": [],
+        "validUntil": null
+      },
+      "headlineTemplate": "待補研究；收盤{close}，合理價{fairValue}，空間{upsidePct}",
+      "legacy": {
+        "headline": "高容量NOR供給吃緊，報價回升接上獲利改善。"
+      }
+    },
+    {
+      "id": 5,
+      "direction": "CCL",
+      "status": "scored",
+      "representative": {
+        "code": "6213",
+        "name": "聯茂"
+      },
+      "members": [
+        "6213"
+      ],
+      "factors": {
+        "轉": {
+          "level": null,
+          "gapStatus": "pending",
+          "reason": "待補：須新原件，不沿用舊等級",
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null
+        },
+        "缺": {
+          "level": null,
+          "gapStatus": "pending",
+          "reason": "待補：須新原件，不沿用舊等級",
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null
+        },
+        "漲": {
+          "level": null,
+          "gapStatus": "pending",
+          "reason": "待補：須新原件，不沿用舊等級",
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null
+        },
+        "財": {
+          "level": 1,
+          "reason": "2026Q2 operatingProfit=1848093000 元；2026Q3=4334465000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動、來源效期及獨立審查仍待核。",
+          "sources": [
+            {
+              "label": "MOPS 6213 2026Q2 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6213&SYEAR=2026&SSEASON=2&REPORT_ID=C"
+            },
+            {
+              "label": "MOPS 6213 2026Q3 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6213&SYEAR=2026&SSEASON=3&REPORT_ID=C"
+            }
+          ],
+          "observedAt": "2026-11-16",
+          "validUntil": null
+        }
+      },
+      "valuation": {
+        "method": "pe",
+        "comparable": null,
+        "quality": null,
+        "sources": [],
+        "validUntil": null,
+        "legacyBasis": "同窗模型基準價：同窗EPS 27.57 × 25.00倍 ≈ 689.17元；689.17 ÷ 2026-09-18(Fri)收盤 505.00 − 1 ≈ 36.47%",
+        "eps": {
+          "value": null,
+          "window": "待補",
+          "periodEnd": null
+        },
+        "multiple": {
+          "value": null,
+          "sourceTier": "待補"
+        }
+      },
+      "catalyst": {
+        "event": null,
+        "dated": null,
+        "profitLink": null,
+        "reason": "待補：2027Q1 具名事件／日期／獲利連結各自查證",
+        "sources": [],
+        "validUntil": null
+      },
+      "headlineTemplate": "待補研究；收盤{close}，合理價{fairValue}，空間{upsidePct}",
+      "legacy": {
+        "headline": "AI板材需求加上調價，Q4擴產接力。"
+      }
+    },
+    {
+      "id": 6,
+      "direction": "光通訊／矽光子",
+      "status": "initial",
+      "representative": {
+        "code": "6442",
+        "name": "光聖"
+      },
+      "members": [
+        "6442"
+      ],
+      "factors": {
+        "轉": {
+          "level": null,
+          "gapStatus": "pending",
+          "reason": "待補：須新原件，不沿用舊等級",
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null
+        },
+        "缺": {
+          "level": null,
+          "gapStatus": "pending",
+          "reason": "待補：須新原件，不沿用舊等級",
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null
+        },
+        "漲": {
+          "level": null,
+          "gapStatus": "pending",
+          "reason": "待補：須新原件，不沿用舊等級",
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null
+        },
+        "財": {
+          "level": 1,
+          "reason": "2026Q2 operatingProfit=1179950000 元；2026Q3=1596057000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動、來源效期及獨立審查仍待核。",
+          "sources": [
+            {
+              "label": "MOPS 6442 2026Q2 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6442&SYEAR=2026&SSEASON=2&REPORT_ID=C"
+            },
+            {
+              "label": "MOPS 6442 2026Q3 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6442&SYEAR=2026&SSEASON=3&REPORT_ID=C"
+            }
+          ],
+          "observedAt": "2026-11-16",
+          "validUntil": null
+        }
+      },
+      "valuation": {
+        "method": "pe",
+        "comparable": null,
+        "quality": null,
+        "sources": [],
+        "validUntil": null,
+        "legacyBasis": "同窗模型基準價：同窗EPS 52.69 × 35.00倍 ≈ 1843.99元；1843.99 ÷ 2026-09-18(Fri)收盤 1575.00 − 1 ≈ 17.08%",
+        "eps": {
+          "value": null,
+          "window": "待補",
+          "periodEnd": null
+        },
+        "multiple": {
+          "value": null,
+          "sourceTier": "待補"
+        }
+      },
+      "catalyst": {
+        "event": null,
+        "dated": null,
+        "profitLink": null,
+        "reason": "待補：2027Q1 具名事件／日期／獲利連結各自查證",
+        "sources": [],
+        "validUntil": null
+      },
+      "headlineTemplate": "待補研究；收盤{close}，合理價{fairValue}，空間{upsidePct}",
+      "legacy": {
+        "headline": "光連接訂單增加，Q2淨利與利潤率同步走高。"
+      }
+    },
+    {
+      "id": 7,
+      "direction": "ASIC",
+      "status": "initial",
+      "representative": {
+        "code": "3661",
+        "name": "世芯-KY"
+      },
+      "members": [
+        "3661"
+      ],
+      "factors": {
+        "轉": {
+          "level": null,
+          "gapStatus": "pending",
+          "reason": "待補：須新原件，不沿用舊等級",
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null
+        },
+        "缺": {
+          "level": null,
+          "gapStatus": "pending",
+          "reason": "待補：須新原件，不沿用舊等級",
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null
+        },
+        "漲": {
+          "level": null,
+          "gapStatus": "pending",
+          "reason": "待補：須新原件，不沿用舊等級",
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null
+        },
+        "財": {
+          "level": 1,
+          "reason": "2026Q2 operatingProfit=1646681000 元；2026Q3=3629312000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動、來源效期及獨立審查仍待核。",
+          "sources": [
+            {
+              "label": "MOPS 3661 2026Q2 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3661&SYEAR=2026&SSEASON=2&REPORT_ID=C"
+            },
+            {
+              "label": "MOPS 3661 2026Q3 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3661&SYEAR=2026&SSEASON=3&REPORT_ID=C"
+            }
+          ],
+          "observedAt": "2026-11-16",
+          "validUntil": null
+        }
+      },
+      "valuation": {
+        "method": "pe",
+        "comparable": null,
+        "quality": null,
+        "sources": [],
+        "validUntil": null,
+        "legacyBasis": "條件模型價：同窗EPS 191.36 × 20.00倍 ≈ 3827.20元；3827.20 ÷ 2026-09-18(Fri)收盤 3540.00 − 1 ≈ 8.11%",
+        "eps": {
+          "value": null,
+          "window": "待補",
+          "periodEnd": null
+        },
+        "multiple": {
+          "value": null,
+          "sourceTier": "待補"
+        }
+      },
+      "catalyst": {
+        "event": null,
+        "dated": null,
+        "profitLink": null,
+        "reason": "待補：2027Q1 具名事件／日期／獲利連結各自查證",
+        "sources": [],
+        "validUntil": null
+      },
+      "headlineTemplate": "待補研究；收盤{close}，合理價{fairValue}，空間{upsidePct}",
+      "legacy": {
+        "headline": "量產ASIC有轉機，Q2獲利提高；基準估值空間8.11%（9/18）。"
+      }
+    },
+    {
+      "id": 8,
+      "direction": "BBU備援電源",
+      "status": "initial",
+      "representative": {
+        "code": "6781",
+        "name": "AES-KY"
+      },
+      "members": [
+        "6781"
+      ],
+      "factors": {
+        "轉": {
+          "level": null,
+          "gapStatus": "pending",
+          "reason": "待補：須新原件，不沿用舊等級",
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null
+        },
+        "缺": {
+          "level": null,
+          "gapStatus": "pending",
+          "reason": "待補：須新原件，不沿用舊等級",
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null
+        },
+        "漲": {
+          "level": null,
+          "gapStatus": "pending",
+          "reason": "待補：須新原件，不沿用舊等級",
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null
+        },
+        "財": {
+          "level": 0,
+          "gapStatus": "opposing",
+          "reason": "2026Q2 operatingProfit=1310750000 元；2026Q3=1285156000 元；未增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動、來源效期及獨立審查仍待核。 依 brief，11/30 後須再查補正；本版不是最終交件。",
+          "sources": [
+            {
+              "label": "MOPS 6781 2026Q2 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6781&SYEAR=2026&SSEASON=2&REPORT_ID=C"
+            },
+            {
+              "label": "MOPS 6781 2026Q3 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6781&SYEAR=2026&SSEASON=3&REPORT_ID=C"
+            }
+          ],
+          "observedAt": "2026-11-16",
+          "validUntil": null
+        }
+      },
+      "valuation": {
+        "method": "pe",
+        "comparable": null,
+        "quality": null,
+        "sources": [],
+        "validUntil": null,
+        "legacyBasis": "同窗模型基準價：同窗EPS 56.80 × 24.00倍 ≈ 1363.15元；1363.15 ÷ 2026-09-18(Fri)收盤 1010.00 − 1 ≈ 34.97%",
+        "eps": {
+          "value": null,
+          "window": "待補",
+          "periodEnd": null
+        },
+        "multiple": {
+          "value": null,
+          "sourceTier": "待補"
+        }
+      },
+      "catalyst": {
+        "event": null,
+        "dated": null,
+        "profitLink": null,
+        "reason": "待補：2027Q1 具名事件／日期／獲利連結各自查證",
+        "sources": [],
+        "validUntil": null
+      },
+      "headlineTemplate": "待補研究；收盤{close}，合理價{fairValue}，空間{upsidePct}",
+      "legacy": {
+        "headline": "BBU產品升級、Q2獲利改善；下一個Q4事件尚缺。"
+      }
+    },
+    {
+      "id": 9,
+      "direction": "半導體製程耗材",
+      "status": "initial",
+      "representative": {
+        "code": "1560",
+        "name": "中砂"
+      },
+      "members": [
+        "1560"
+      ],
+      "factors": {
+        "轉": {
+          "level": null,
+          "gapStatus": "pending",
+          "reason": "待補：須新原件，不沿用舊等級",
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null
+        },
+        "缺": {
+          "level": null,
+          "gapStatus": "pending",
+          "reason": "待補：須新原件，不沿用舊等級",
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null
+        },
+        "漲": {
+          "level": null,
+          "gapStatus": "pending",
+          "reason": "待補：須新原件，不沿用舊等級",
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null
+        },
+        "財": {
+          "level": 1,
+          "reason": "2026Q2 operatingProfit=603658000 元；2026Q3=726235000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動、來源效期及獨立審查仍待核。",
+          "sources": [
+            {
+              "label": "MOPS 1560 2026Q2 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=1560&SYEAR=2026&SSEASON=2&REPORT_ID=C"
+            },
+            {
+              "label": "MOPS 1560 2026Q3 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=1560&SYEAR=2026&SSEASON=3&REPORT_ID=C"
+            }
+          ],
+          "observedAt": "2026-11-16",
+          "validUntil": null
+        }
+      },
+      "valuation": {
+        "method": "pe",
+        "comparable": null,
+        "quality": null,
+        "sources": [],
+        "validUntil": null,
+        "legacyBasis": "同窗模型基準價：同窗EPS 17.93 × 30.00倍 ≈ 538.01元；538.01 ÷ 2026-09-18(Fri)收盤 896.00 − 1 ≈ -39.95%",
+        "eps": {
+          "value": null,
+          "window": "待補",
+          "periodEnd": null
+        },
+        "multiple": {
+          "value": null,
+          "sourceTier": "待補"
+        }
+      },
+      "catalyst": {
+        "event": null,
+        "dated": null,
+        "profitLink": null,
+        "reason": "待補：2027Q1 具名事件／日期／獲利連結各自查證",
+        "sources": [],
+        "validUntil": null
+      },
+      "headlineTemplate": "待補研究；收盤{close}，合理價{fairValue}，空間{upsidePct}",
+      "legacy": {
+        "headline": "中砂獲利改善與滿載展望成立，但基準估值為負。"
+      }
+    },
+    {
+      "id": 10,
+      "direction": "先進封裝",
+      "status": "initial",
+      "representative": {
+        "code": "2330",
+        "name": "台積電"
+      },
+      "members": [
+        "2330"
+      ],
+      "factors": {
+        "轉": {
+          "level": null,
+          "gapStatus": "pending",
+          "reason": "待補：須新原件，不沿用舊等級",
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null
+        },
+        "缺": {
+          "level": null,
+          "gapStatus": "pending",
+          "reason": "待補：須新原件，不沿用舊等級",
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null
+        },
+        "漲": {
+          "level": null,
+          "gapStatus": "pending",
+          "reason": "待補：須新原件，不沿用舊等級",
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null
+        },
+        "財": {
+          "level": 1,
+          "reason": "2026Q2 operatingProfit=766602651000 元；2026Q3=876445164000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動、來源效期及獨立審查仍待核。",
+          "sources": [
+            {
+              "label": "MOPS 2330 2026Q2 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2330&SYEAR=2026&SSEASON=2&REPORT_ID=C"
+            },
+            {
+              "label": "MOPS 2330 2026Q3 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2330&SYEAR=2026&SSEASON=3&REPORT_ID=C"
+            }
+          ],
+          "observedAt": "2026-11-16",
+          "validUntil": null
+        }
+      },
+      "valuation": {
+        "method": "pe",
+        "comparable": null,
+        "quality": null,
+        "sources": [],
+        "validUntil": null,
+        "legacyBasis": "條件模型價：同窗EPS 111.13 × 25.00倍 ≈ 2778.28元；2778.28 ÷ 2026-09-18(Fri)收盤 2460.00 − 1 ≈ 12.94%",
+        "eps": {
+          "value": null,
+          "window": "待補",
+          "periodEnd": null
+        },
+        "multiple": {
+          "value": null,
+          "sourceTier": "待補"
+        }
+      },
+      "catalyst": {
+        "event": null,
+        "dated": null,
+        "profitLink": null,
+        "reason": "待補：2027Q1 具名事件／日期／獲利連結各自查證",
+        "sources": [],
+        "validUntil": null
+      },
+      "headlineTemplate": "待補研究；收盤{close}，合理價{fairValue}，空間{upsidePct}",
+      "legacy": {
+        "headline": "公司正常化獲利改善，基準估值空間12.94%（9/18）。"
+      }
+    },
+    {
+      "id": 11,
+      "direction": "ABF載板",
+      "status": "initial",
+      "representative": {
+        "code": "3037",
+        "name": "欣興"
+      },
+      "members": [
+        "3037"
+      ],
+      "factors": {
+        "轉": {
+          "level": null,
+          "gapStatus": "pending",
+          "reason": "待補：須新原件，不沿用舊等級",
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null
+        },
+        "缺": {
+          "level": null,
+          "gapStatus": "pending",
+          "reason": "待補：須新原件，不沿用舊等級",
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null
+        },
+        "漲": {
+          "level": null,
+          "gapStatus": "pending",
+          "reason": "待補：須新原件，不沿用舊等級",
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null
+        },
+        "財": {
+          "level": 1,
+          "reason": "2026Q2 operatingProfit=6651152000 元；2026Q3=10527733000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動、來源效期及獨立審查仍待核。",
+          "sources": [
+            {
+              "label": "MOPS 3037 2026Q2 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3037&SYEAR=2026&SSEASON=2&REPORT_ID=C"
+            },
+            {
+              "label": "MOPS 3037 2026Q3 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3037&SYEAR=2026&SSEASON=3&REPORT_ID=C"
+            }
+          ],
+          "observedAt": "2026-11-16",
+          "validUntil": null
+        }
+      },
+      "valuation": {
+        "method": "pe",
+        "comparable": null,
+        "quality": null,
+        "sources": [],
+        "validUntil": null,
+        "legacyBasis": "條件模型價：同窗EPS 22.01 × 25.00倍 ≈ 550.26元；550.26 ÷ 2026-09-18(Fri)收盤 981.00 − 1 ≈ -43.91%",
+        "eps": {
+          "value": null,
+          "window": "待補",
+          "periodEnd": null
+        },
+        "multiple": {
+          "value": null,
+          "sourceTier": "待補"
+        }
+      },
+      "catalyst": {
+        "event": null,
+        "dated": null,
+        "profitLink": null,
+        "reason": "待補：2027Q1 具名事件／日期／獲利連結各自查證",
+        "sources": [],
+        "validUntil": null
+      },
+      "headlineTemplate": "待補研究；收盤{close}，合理價{fairValue}，空間{upsidePct}",
+      "legacy": {
+        "headline": "ABF有調價線索，基準估值已低於現價。"
+      }
+    },
+    {
+      "id": 12,
+      "direction": "重電／電網",
+      "status": "initial",
+      "representative": {
+        "code": "1519",
+        "name": "華城"
+      },
+      "members": [
+        "1519"
+      ],
+      "factors": {
+        "轉": {
+          "level": null,
+          "gapStatus": "pending",
+          "reason": "待補：須新原件，不沿用舊等級",
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null
+        },
+        "缺": {
+          "level": null,
+          "gapStatus": "pending",
+          "reason": "待補：須新原件，不沿用舊等級",
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null
+        },
+        "漲": {
+          "level": null,
+          "gapStatus": "pending",
+          "reason": "待補：須新原件，不沿用舊等級",
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null
+        },
+        "財": {
+          "level": 1,
+          "reason": "2026Q2 operatingProfit=1206081000 元；2026Q3=1798799000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動、來源效期及獨立審查仍待核。",
+          "sources": [
+            {
+              "label": "MOPS 1519 2026Q2 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=1519&SYEAR=2026&SSEASON=2&REPORT_ID=C"
+            },
+            {
+              "label": "MOPS 1519 2026Q3 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=1519&SYEAR=2026&SSEASON=3&REPORT_ID=C"
+            }
+          ],
+          "observedAt": "2026-11-16",
+          "validUntil": null
+        }
+      },
+      "valuation": {
+        "method": "pe",
+        "comparable": null,
+        "quality": null,
+        "sources": [],
+        "validUntil": null,
+        "legacyBasis": "條件模型價：同窗EPS 14.27 × 30.00倍 ≈ 427.98元；427.98 ÷ 2026-09-18(Fri)收盤 721.00 − 1 ≈ -40.64%",
+        "eps": {
+          "value": null,
+          "window": "待補",
+          "periodEnd": null
+        },
+        "multiple": {
+          "value": null,
+          "sourceTier": "待補"
+        }
+      },
+      "catalyst": {
+        "event": null,
+        "dated": null,
+        "profitLink": null,
+        "reason": "待補：2027Q1 具名事件／日期／獲利連結各自查證",
+        "sources": [],
+        "validUntil": null
+      },
+      "headlineTemplate": "待補研究；收盤{close}，合理價{fairValue}，空間{upsidePct}",
+      "legacy": {
+        "headline": "華城訂單與本業獲利改善；以增資後股數重算，基準估值低於現價。"
+      }
+    },
+    {
+      "id": 13,
+      "direction": "先進製程廠務",
+      "status": "initial",
+      "representative": {
+        "code": "2404",
+        "name": "漢唐"
+      },
+      "members": [
+        "2404"
+      ],
+      "factors": {
+        "轉": {
+          "level": null,
+          "gapStatus": "pending",
+          "reason": "待補：須新原件，不沿用舊等級",
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null
+        },
+        "缺": {
+          "level": null,
+          "gapStatus": "pending",
+          "reason": "待補：須新原件，不沿用舊等級",
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null
+        },
+        "漲": {
+          "level": null,
+          "gapStatus": "pending",
+          "reason": "待補：須新原件，不沿用舊等級",
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null
+        },
+        "財": {
+          "level": 1,
+          "reason": "2026Q2 operatingProfit=5205062000 元；2026Q3=6081326000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動、來源效期及獨立審查仍待核。",
+          "sources": [
+            {
+              "label": "MOPS 2404 2026Q2 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2404&SYEAR=2026&SSEASON=2&REPORT_ID=C"
+            },
+            {
+              "label": "MOPS 2404 2026Q3 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2404&SYEAR=2026&SSEASON=3&REPORT_ID=C"
+            }
+          ],
+          "observedAt": "2026-11-16",
+          "validUntil": null
+        }
+      },
+      "valuation": {
+        "method": "pe",
+        "comparable": null,
+        "quality": null,
+        "sources": [],
+        "validUntil": null,
+        "legacyBasis": "同窗模型基準價：同窗EPS 62.31 × 18.49倍 ≈ 1152.10元；1152.10 ÷ 2026-09-18(Fri)收盤 1125.00 − 1 ≈ 2.41%",
+        "eps": {
+          "value": null,
+          "window": "待補",
+          "periodEnd": null
+        },
+        "multiple": {
+          "value": null,
+          "sourceTier": "待補"
+        }
+      },
+      "catalyst": {
+        "event": null,
+        "dated": null,
+        "profitLink": null,
+        "reason": "待補：2027Q1 具名事件／日期／獲利連結各自查證",
+        "sources": [],
+        "validUntil": null
+      },
+      "headlineTemplate": "待補研究；收盤{close}，合理價{fairValue}，空間{upsidePct}",
+      "legacy": {
+        "headline": "漢唐本業改善、同窗情境空間2.41%（9/18），仍缺Q4具名事件。"
+      }
+    },
+    {
+      "id": 14,
+      "direction": "被動元件",
+      "status": "initial",
+      "representative": {
+        "code": "2327",
+        "name": "國巨"
+      },
+      "members": [
+        "2327"
+      ],
+      "factors": {
+        "轉": {
+          "level": null,
+          "gapStatus": "pending",
+          "reason": "待補：須新原件，不沿用舊等級",
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null
+        },
+        "缺": {
+          "level": null,
+          "gapStatus": "pending",
+          "reason": "待補：須新原件，不沿用舊等級",
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null
+        },
+        "漲": {
+          "level": null,
+          "gapStatus": "pending",
+          "reason": "待補：須新原件，不沿用舊等級",
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null
+        },
+        "財": {
+          "level": 1,
+          "reason": "2026Q2 operatingProfit=11748714000 元；2026Q3=14602894000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動、來源效期及獨立審查仍待核。 依 brief，11/30 後須再查補正；本版不是最終交件。",
+          "sources": [
+            {
+              "label": "MOPS 2327 2026Q2 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2327&SYEAR=2026&SSEASON=2&REPORT_ID=C"
+            },
+            {
+              "label": "MOPS 2327 2026Q3 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2327&SYEAR=2026&SSEASON=3&REPORT_ID=C"
+            }
+          ],
+          "observedAt": "2026-11-16",
+          "validUntil": null
+        }
+      },
+      "valuation": {
+        "method": "pe",
+        "comparable": null,
+        "quality": null,
+        "sources": [],
+        "validUntil": null,
+        "legacyBasis": "同窗模型基準價：同窗EPS 18.48 × 26.00倍 ≈ 480.49元；480.49 ÷ 2026-09-18(Fri)收盤 550.00 − 1 ≈ -12.64%",
+        "eps": {
+          "value": null,
+          "window": "待補",
+          "periodEnd": null
+        },
+        "multiple": {
+          "value": null,
+          "sourceTier": "待補"
+        }
+      },
+      "catalyst": {
+        "event": null,
+        "dated": null,
+        "profitLink": null,
+        "reason": "待補：2027Q1 具名事件／日期／獲利連結各自查證",
+        "sources": [],
+        "validUntil": null
+      },
+      "headlineTemplate": "待補研究；收盤{close}，合理價{fairValue}，空間{upsidePct}",
+      "legacy": {
+        "headline": "國巨同窗情境估值空間-12.64%（9/18），仍缺具名Q4事件。"
+      }
+    },
+    {
+      "id": 15,
+      "direction": "藥品／CDMO",
+      "status": "initial",
+      "representative": {
+        "code": "6446",
+        "name": "藥華藥"
+      },
+      "members": [
+        "6446"
+      ],
+      "factors": {
+        "轉": {
+          "level": null,
+          "gapStatus": "pending",
+          "reason": "待補：須新原件，不沿用舊等級",
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null
+        },
+        "缺": {
+          "level": null,
+          "gapStatus": "pending",
+          "reason": "待補：須新原件，不沿用舊等級",
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null
+        },
+        "漲": {
+          "level": null,
+          "gapStatus": "pending",
+          "reason": "待補：須新原件，不沿用舊等級",
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null
+        },
+        "財": {
+          "level": 0,
+          "gapStatus": "opposing",
+          "reason": "2026Q2 operatingProfit=3155413000 元；2026Q3=3128958000 元；未增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動、來源效期及獨立審查仍待核。",
+          "sources": [
+            {
+              "label": "MOPS 6446 2026Q2 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6446&SYEAR=2026&SSEASON=2&REPORT_ID=C"
+            },
+            {
+              "label": "MOPS 6446 2026Q3 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6446&SYEAR=2026&SSEASON=3&REPORT_ID=C"
+            }
+          ],
+          "observedAt": "2026-11-16",
+          "validUntil": null
+        }
+      },
+      "valuation": {
+        "method": "pe",
+        "comparable": null,
+        "quality": null,
+        "sources": [],
+        "validUntil": null,
+        "legacyBasis": "同窗模型基準價：同窗EPS 28.60 × 40.00倍 ≈ 1143.84元；1143.84 ÷ 2026-09-18(Fri)收盤 1180.00 − 1 ≈ -3.06%",
+        "eps": {
+          "value": null,
+          "window": "待補",
+          "periodEnd": null
+        },
+        "multiple": {
+          "value": null,
+          "sourceTier": "待補"
+        }
+      },
+      "catalyst": {
+        "event": null,
+        "dated": null,
+        "profitLink": null,
+        "reason": "待補：2027Q1 具名事件／日期／獲利連結各自查證",
+        "sources": [],
+        "validUntil": null
+      },
+      "headlineTemplate": "待補研究；收盤{close}，合理價{fairValue}，空間{upsidePct}",
+      "legacy": {
+        "headline": "藥華藥已有同窗研究模型：base估值低於9/18收盤價，Q4事件為公司預計11月中國ET取證。"
+      }
+    },
+    {
+      "id": 16,
+      "direction": "金融",
+      "status": "initial",
+      "representative": {
+        "code": "2883",
+        "name": "凱基金"
+      },
+      "members": [
+        "2883"
+      ],
+      "factors": {
+        "轉": {
+          "level": null,
+          "gapStatus": "pending",
+          "reason": "待補：須新原件，不沿用舊等級",
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null
+        },
+        "缺": {
+          "level": null,
+          "gapStatus": "pending",
+          "reason": "待補：須新原件，不沿用舊等級",
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null
+        },
+        "漲": {
+          "level": null,
+          "gapStatus": "pending",
+          "reason": "待補：須新原件，不沿用舊等級",
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null
+        },
+        "財": {
+          "level": null,
+          "gapStatus": "pending",
+          "reason": "待補：Q3 指定查詢回檔案不存在；不能據此判定未公告，不填金融雙條件分數",
+          "sources": [
+            {
+              "label": "MOPS 2883 2026Q2 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2883&SYEAR=2026&SSEASON=2&REPORT_ID=C"
+            }
+          ],
+          "observedAt": "2026-11-16",
+          "validUntil": null
+        }
+      },
+      "valuation": {
+        "method": "pb",
+        "comparable": null,
+        "quality": null,
+        "sources": [],
+        "validUntil": null,
+        "legacyBasis": "同日PB條件比較：凱基金Q2參考淨值25.28 × 國泰金股價110.50 ÷ 國泰金Q2參考淨值69.37 ≈ 40.27元，對2026-09-18(Fri)凱基收盤39.30為+2.46%。",
+        "bvps": {
+          "value": null,
+          "periodEnd": null
+        },
+        "pb": {
+          "mode": "peer-same-day",
+          "peer": {
+            "code": "2882",
+            "name": "國泰金"
+          },
+          "peerBvps": {
+            "value": null,
+            "periodEnd": null
+          }
+        }
+      },
+      "catalyst": {
+        "event": null,
+        "dated": null,
+        "profitLink": null,
+        "reason": "待補：2027Q1 具名事件／日期／獲利連結各自查證",
+        "sources": [],
+        "validUntil": null
+      },
+      "headlineTemplate": "待補研究；收盤{close}，合理價{fairValue}，空間{upsidePct}",
+      "legacy": {
+        "headline": "兩項基金籌資計畫落在Q4窗口；先看募資進度，再看管理費與收益貢獻。"
+      }
+    },
+    {
+      "id": 17,
+      "direction": "資訊服務",
+      "status": "initial",
+      "representative": {
+        "code": "3029",
+        "name": "零壹"
+      },
+      "members": [
+        "3029"
+      ],
+      "factors": {
+        "轉": {
+          "level": null,
+          "gapStatus": "pending",
+          "reason": "待補：須新原件，不沿用舊等級",
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null
+        },
+        "缺": {
+          "level": null,
+          "gapStatus": "pending",
+          "reason": "待補：須新原件，不沿用舊等級",
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null
+        },
+        "漲": {
+          "level": null,
+          "gapStatus": "pending",
+          "reason": "待補：須新原件，不沿用舊等級",
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null
+        },
+        "財": {
+          "level": 1,
+          "reason": "2026Q2 operatingProfit=507284000 元；2026Q3=513358000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動、來源效期及獨立審查仍待核。",
+          "sources": [
+            {
+              "label": "MOPS 3029 2026Q2 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3029&SYEAR=2026&SSEASON=2&REPORT_ID=C"
+            },
+            {
+              "label": "MOPS 3029 2026Q3 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3029&SYEAR=2026&SSEASON=3&REPORT_ID=C"
+            }
+          ],
+          "observedAt": "2026-11-16",
+          "validUntil": null
+        }
+      },
+      "valuation": {
+        "method": "pe",
+        "comparable": null,
+        "quality": null,
+        "sources": [],
+        "validUntil": null,
+        "legacyBasis": "同窗模型基準價：同窗EPS 7.35 × 16.90倍 ≈ 124.26元；124.26 ÷ 2026-09-18(Fri)收盤 125.00 − 1 ≈ -0.59%",
+        "eps": {
+          "value": null,
+          "window": "待補",
+          "periodEnd": null
+        },
+        "multiple": {
+          "value": null,
+          "sourceTier": "待補"
+        }
+      },
+      "catalyst": {
+        "event": null,
+        "dated": null,
+        "profitLink": null,
+        "reason": "待補：2027Q1 具名事件／日期／獲利連結各自查證",
+        "sources": [],
+        "validUntil": null
+      },
+      "headlineTemplate": "待補研究；收盤{close}，合理價{fairValue}，空間{upsidePct}",
+      "legacy": {
+        "headline": "零壹同窗情境估值空間-0.59%（9/18），仍缺具名Q4事件。"
+      }
+    },
+    {
+      "id": 18,
+      "direction": "醫材／隱形眼鏡",
+      "status": "initial",
+      "representative": {
+        "code": "6782",
+        "name": "視陽"
+      },
+      "members": [
+        "6782"
+      ],
+      "factors": {
+        "轉": {
+          "level": null,
+          "gapStatus": "pending",
+          "reason": "待補：須新原件，不沿用舊等級",
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null
+        },
+        "缺": {
+          "level": null,
+          "gapStatus": "pending",
+          "reason": "待補：須新原件，不沿用舊等級",
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null
+        },
+        "漲": {
+          "level": null,
+          "gapStatus": "pending",
+          "reason": "待補：須新原件，不沿用舊等級",
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null
+        },
+        "財": {
+          "level": 1,
+          "reason": "2026Q2 operatingProfit=379307000 元；2026Q3=400603000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動、來源效期及獨立審查仍待核。",
+          "sources": [
+            {
+              "label": "MOPS 6782 2026Q2 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6782&SYEAR=2026&SSEASON=2&REPORT_ID=C"
+            },
+            {
+              "label": "MOPS 6782 2026Q3 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6782&SYEAR=2026&SSEASON=3&REPORT_ID=C"
+            }
+          ],
+          "observedAt": "2026-11-16",
+          "validUntil": null
+        }
+      },
+      "valuation": {
+        "method": "conditional",
+        "comparable": null,
+        "quality": null,
+        "sources": [],
+        "validUntil": null,
+        "legacyBasis": "條件比較：2026H2＋2027H1 EPS20.9847×研究12.5倍＝262.31元，對240元+9.30%；2027H1比例沿用2026H1占年度預估比例。",
+        "eps": {
+          "value": null,
+          "window": "待補",
+          "periodEnd": null
+        },
+        "multiple": {
+          "value": null,
+          "sourceTier": "待補"
+        },
+        "scenario": {
+          "name": "待補：不平移舊情境",
+          "assumptions": [
+            "待補"
+          ]
+        }
+      },
+      "catalyst": {
+        "event": null,
+        "dated": null,
+        "profitLink": null,
+        "reason": "待補：2027Q1 具名事件／日期／獲利連結各自查證",
+        "sources": [],
+        "validUntil": null
+      },
+      "headlineTemplate": "待補研究；收盤{close}，合理價{fairValue}，空間{upsidePct}",
+      "legacy": {
+        "headline": "營益率由28.11%升至29.92%；年度預估橋的既有敏感度未達40%。"
+      }
+    },
+    {
+      "id": 19,
+      "direction": "塑化",
+      "status": "scored",
+      "representative": {
+        "code": "1303",
+        "name": "南亞"
+      },
+      "members": [
+        "1303"
+      ],
+      "factors": {
+        "轉": {
+          "level": null,
+          "gapStatus": "pending",
+          "reason": "待補：須新原件，不沿用舊等級",
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null
+        },
+        "缺": {
+          "level": null,
+          "gapStatus": "pending",
+          "reason": "待補：須新原件，不沿用舊等級",
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null
+        },
+        "漲": {
+          "level": null,
+          "gapStatus": "pending",
+          "reason": "待補：須新原件，不沿用舊等級",
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null
+        },
+        "財": {
+          "level": 1,
+          "reason": "2026Q2 operatingProfit=11357281000 元；2026Q3=18291183000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動、來源效期及獨立審查仍待核。",
+          "sources": [
+            {
+              "label": "MOPS 1303 2026Q2 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=1303&SYEAR=2026&SSEASON=2&REPORT_ID=C"
+            },
+            {
+              "label": "MOPS 1303 2026Q3 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=1303&SYEAR=2026&SSEASON=3&REPORT_ID=C"
+            }
+          ],
+          "observedAt": "2026-11-16",
+          "validUntil": null
+        }
+      },
+      "valuation": {
+        "method": "conditional",
+        "comparable": null,
+        "quality": null,
+        "sources": [],
+        "validUntil": null,
+        "legacyBasis": "條件比較：Q3營收持平情境四季EPS 16.0172 × 研究採用15倍 ≈ 240.26元，對2026-09-18(Fri)238元為+0.95%；中性比較起點，未分配機率。",
+        "eps": {
+          "value": null,
+          "window": "待補",
+          "periodEnd": null
+        },
+        "multiple": {
+          "value": null,
+          "sourceTier": "待補"
+        },
+        "scenario": {
+          "name": "待補：不平移舊情境",
+          "assumptions": [
+            "待補"
+          ]
+        }
+      },
+      "catalyst": {
+        "event": null,
+        "dated": null,
+        "profitLink": null,
+        "reason": "待補：2027Q1 具名事件／日期／獲利連結各自查證",
+        "sources": [],
+        "validUntil": null
+      },
+      "headlineTemplate": "待補研究；收盤{close}，合理價{fairValue}，空間{upsidePct}",
+      "legacy": {
+        "headline": "電子材料升級、Q2獲利改善；10月離型膜與軟質膠布計畫投產。"
+      }
+    },
+    {
+      "id": 20,
+      "direction": "低軌衛星",
+      "status": "initial",
+      "representative": {
+        "code": "3491",
+        "name": "昇達科"
+      },
+      "members": [
+        "3491"
+      ],
+      "factors": {
+        "轉": {
+          "level": null,
+          "gapStatus": "pending",
+          "reason": "待補：須新原件，不沿用舊等級",
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null
+        },
+        "缺": {
+          "level": null,
+          "gapStatus": "pending",
+          "reason": "待補：須新原件，不沿用舊等級",
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null
+        },
+        "漲": {
+          "level": null,
+          "gapStatus": "pending",
+          "reason": "待補：須新原件，不沿用舊等級",
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null
+        },
+        "財": {
+          "level": 0,
+          "gapStatus": "opposing",
+          "reason": "2026Q2 operatingProfit=241443000 元；2026Q3=195445000 元；未增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動、來源效期及獨立審查仍待核。",
+          "sources": [
+            {
+              "label": "MOPS 3491 2026Q2 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3491&SYEAR=2026&SSEASON=2&REPORT_ID=C"
+            },
+            {
+              "label": "MOPS 3491 2026Q3 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3491&SYEAR=2026&SSEASON=3&REPORT_ID=C"
+            }
+          ],
+          "observedAt": "2026-11-16",
+          "validUntil": null
+        }
+      },
+      "valuation": {
+        "method": "none",
+        "comparable": null,
+        "quality": null,
+        "sources": [],
+        "validUntil": null,
+        "legacyBasis": "同窗估值重估中。舊563.32元保留為歷史情境；Q3、Q4收入假設已更新。沿用舊2027H1假設與35倍時，敏感度仍低於2026-09-18(Fri)收盤1,565元；併購後歸母獲利、稀釋股數及2027H1尚待重建。",
+        "reason": "待補：沿原 method=none 留空，不臨造 EPS／BVPS"
+      },
+      "catalyst": {
+        "event": null,
+        "dated": null,
+        "profitLink": null,
+        "reason": "待補：2027Q1 具名事件／日期／獲利連結各自查證",
+        "sources": [],
+        "validUntil": null
+      },
+      "headlineTemplate": "待補研究；收盤{close}，合理價{fairValue}，空間{upsidePct}",
+      "legacy": {
+        "headline": "低軌衛星新單重啟；現價仍高於35倍研究情境，歸母估值待補。"
+      }
+    }
+  ]
+}

@@ -19,12 +19,21 @@ class Report(HTMLParser):
         self.context = None
         self.contexts = {}
         self.context_text = []
+        self.unit = None
+        self.unit_part = 'measures'
+        self.units = {}
 
     def handle_starttag(self, tag, attrs):
         attributes = dict(attrs)
         if tag == 'xbrli:context':
             self.context = attributes['id']
             self.context_text = []
+        if tag == 'xbrli:unit':
+            self.unit = attributes['id']
+            self.unit_part = 'measures'
+            self.units[self.unit] = dict(measures=[], numerator=[], denominator=[])
+        elif self.unit and tag in ('xbrli:unitnumerator', 'xbrli:unitdenominator'):
+            self.unit_part = 'numerator' if tag == 'xbrli:unitnumerator' else 'denominator'
         if tag == 'ix:nonfraction':
             self.fact = dict(attributes=attributes, parts=[])
             self.depth = 1
@@ -32,6 +41,10 @@ class Report(HTMLParser):
             self.depth += 1
 
     def handle_endtag(self, tag):
+        if tag == 'xbrli:unit':
+            self.unit = None
+        elif tag in ('xbrli:unitnumerator', 'xbrli:unitdenominator'):
+            self.unit_part = 'measures'
         if tag == 'xbrli:context':
             self.contexts[self.context] = self.context_text
             self.context = None
@@ -43,6 +56,8 @@ class Report(HTMLParser):
                 self.fact = None
 
     def handle_data(self, text):
+        if self.unit and text.strip():
+            self.units[self.unit][self.unit_part].append(text.strip())
         if self.fact:
             self.fact['parts'].append(text)
         if self.context and text.strip():
@@ -89,6 +104,8 @@ def verify(reading, root):
         attributes = fact['attributes']
         require(attributes['format'] == 'ixt:numdotdecimal', 'unsupported numeric format')
         require(attributes['unitref'] == ('EarningsPerShare' if metric == 'eps' else 'TWD'), 'wrong source unit')
+        expected_unit = dict(measures=[], numerator=['iso4217:TWD'], denominator=['xbrli:shares']) if metric == 'eps' else dict(measures=['iso4217:TWD'], numerator=[], denominator=[])
+        require(parser.units[attributes['unitref']] == expected_unit, 'wrong actual unit definition')
         require(field['unit'] == ('TWD/share' if metric == 'eps' else 'TWD'), 'wrong normalized unit')
         value = Decimal(fact['displayValue'].replace(',', '')) * Decimal(10) ** int(attributes['scale'])
         value *= -1 if attributes.get('sign') == '-' else 1
