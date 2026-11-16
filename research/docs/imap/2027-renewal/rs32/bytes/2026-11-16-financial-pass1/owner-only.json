@@ -1,0 +1,68 @@
+{
+  "status": "open-candidates-not-approved",
+  "items": [
+    {
+      "id": "O1",
+      "reference": "research/docs/imap/2027-renewal/README.md",
+      "status": "待本人簽核"
+    },
+    {
+      "id": "O2",
+      "reference": "research/docs/imap/2027-renewal/README.md",
+      "status": "待本人簽核"
+    },
+    {
+      "id": "O3",
+      "reference": "research/docs/imap/2027-renewal/README.md",
+      "status": "待本人簽核"
+    },
+    {
+      "id": "O4",
+      "reference": "research/docs/imap/2027-renewal/README.md",
+      "status": "待本人簽核"
+    },
+    {
+      "id": "O5",
+      "reference": "research/docs/imap/2027-renewal/README.md",
+      "status": "待本人簽核"
+    },
+    {
+      "id": "O6",
+      "reference": "research/docs/imap/2027-renewal/README.md",
+      "status": "待本人簽核"
+    }
+  ],
+  "identityChanges": [],
+  "specialDecisions": [
+    {
+      "code": "2344",
+      "status": "未提變更，保留待決",
+      "reason": "分支／口徑若改須本人"
+    },
+    {
+      "code": "2883",
+      "status": "未提變更，保留待決",
+      "reason": "PB／peer 分支若改須本人"
+    },
+    {
+      "code": "6782",
+      "status": "未提變更，保留待決",
+      "reason": "conditional 情境若改須本人"
+    },
+    {
+      "code": "1303",
+      "status": "未提變更，保留待決",
+      "reason": "conditional 情境若改須本人"
+    }
+  ],
+  "calendar": {
+    "proposalPath": "docs/specs/imap/proposals/2027-calendar/2027.json",
+    "sha256": "96e176cbfe07092069095ff845366b6264f9d617ede03733ccc4bc0522228522",
+    "status": "待本人另簽"
+  },
+  "notProven": [
+    "沒有本人新裁示、決定日、採用或發布",
+    "未取得當前 exact baseline，須 P4 工程確認歷史鏈",
+    "尚未取得普通研究 Claude 審查；本任務 Codex review 不能替代"
+  ]
+}
