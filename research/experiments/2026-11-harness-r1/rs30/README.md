@@ -1,6 +1,6 @@
 # RS-30：Claude 考場上層指示來源核對
 
-目前判定 **C：無法判定歷史考場是否被上層規則污染**，所以 RS-11 的工具拒絕測試、RS-12 的角色分離及 RS-17 的本機彩排，都不能補成「只靠可攜包、沒有收到其他指示」的證明。這也不是已發現洩漏；本人目前不用動手，兩地最小實測已交 Assistant t2d 外層代跑，原生來源證據尚待收回。
+目前判定 **C：無法判定歷史考場是否被上層規則污染**，所以 RS-11 的工具拒絕測試、RS-12 的角色分離及 RS-17 的本機彩排，都不能補成「只靠可攜包、沒有收到其他指示」的證明。這也不是已發現洩漏；本人目前不用動手；Assistant t2d 已代跑兩地最小實測，兩邊都沒有留下原生 transcript，模型自述也都無法確認來源，仍缺可查驗的實際輸入來源清單。
 
 核對日期：2026-11-16（星期一）。範圍只有 Claude 啟動參數、cwd（程序的工作目錄）及原生指示來源；不改考場、設定或研究規則，不重跑整場研究，不碰正式機。當前受查來源版本為 `ff3ce6f01b1574a0afa23787d9d21a5d373247f4`。
 
@@ -151,15 +151,31 @@ CLAUDE_CONFIG_DIR: W17/.tmp/rs17/attempt-<n>/homes/claude
 
 ## 最小實測與判定限制
 
-外層代跑腳本為本任務 `.tmp/rs30/probe.py`。只做兩次無害短提示，cwd 分別為本工作樹 `.tmp/rs30/probe-in-repo/` 與 `/tmp/rs30-probe/`；不重跑研究。採歷史 CLI `2.1.323`，保留 RS-17 全部隔離旗標與 `0.1.1` 的 appended instructions，只改模型為便宜的 `haiku`、提示與路徑。預估兩次 API 等值合計 US$0.02–0.10，保守預留 US$0.20；這是事前估算，不是查證過的費率或硬帳單上限，實際帳單 unknown。失敗即停，沒有自動重試或模型 fallback。
+Assistant t2d 已在本工作樹外層執行 `.tmp/rs30/probe.py`，只做兩次無害短提示，沒有重跑研究。採歷史 CLI `2.1.323`，保留 RS-17 全部 CLI 隔離旗標與 `0.1.1` 的 appended instructions，模型換成便宜的 `haiku`，並改提示與路徑。實際 init 解析為 `claude-haiku-5-5`；兩次 Read／Write-only、MCP／skills／slash commands 為空、沒有工具呼叫或子角色，最後均有 `RS30_DONE`。
 
-原命令包含 `--no-session-persistence`。本輪保存的同版 `2.1.323 --help` 明載它不保存 session，所以即使模型回答成功，也可能沒有可供解析的原生 JSONL。同一份 help 說 `--safe-mode` 會停用 CLAUDE.md，這是預期隔離的線索，仍不是原生實跑證據。若只有 stream-json 沒有 instructions attachment，結論仍是 C；模型自述來源不抵原生附件。
+| 本輪觀察 | repo 內 | `/tmp` |
+| --- | --- | --- |
+| cwd | 本工作樹 `.tmp/rs30/probe-in-repo/` | `/tmp/rs30-probe/` |
+| config | `.tmp/rs30/in-repo/home` | `.tmp/rs30/tmp/home` |
+| `--add-dir` | 本工作樹 `.tmp/rs30/in-repo/output` | 本工作樹 `.tmp/rs30/tmp/output` |
+| exit code／timeout | `0`／否 | `0`／否 |
+| 原生 JSONL／stream 中 instructions attachment | 均未取得 | 均未取得 |
+| 回答來源的原文 | 「我收到的系統指示沒有任何可辨識的來源檔名，因此來源檔名：unknown。」 | 「系統指示來源檔名：unknown」 |
+| CLI 回報 API 等值 | US$0.0012212 | US$0.00038169 |
 
-目前缺的是兩地同參數實跑的原生指示來源；歷史 13 次仍另缺原始 transcript，不能用今天的 probe 取代歷史原件。**C 不等於 A「已隔離」，也不等於 B「有洩漏」。** 若後續原生 `instructions.files` 顯示包外檔案，才可判該次 B，逐列原文並界定哪些歷史預演只能列疑似受影響。
+**兩次 `instructions.files` 原文均未取得，不是 `files=[]`。** `.tmp/rs30/{in-repo,tmp}/` 保存 invocation、stream 原文及 completion；`.tmp/rs30/probe-readback.json` 另外保存逐項讀回、完整回答與 stream SHA 核對，沒有將 credential 檔案讀進報告。init 仍列三個 builtin plugins 與三種內建 agent 名稱；這不等於實際啟動子角色，也不是已載入的 CLAUDE.md 清單。
+
+repo 內回答另說有系統提示、環境區塊及附加的 `gitStatus`；`/tmp` 回答只說指示是直接提供的文字、無法確認檔案。兩者都沒有列出本人全域規則或 repo 規則的可辨識來源，但**沒有提及不能證明沒收到**。repo 的分支背景差異也不能直接歸因於 CLAUDE.md，模型自述不抵實際來源紀錄。
+
+原命令包含 `--no-session-persistence`。本輪保存的同版 `2.1.323 --help` 明載它不保存 session，與這次沒有原生 JSONL 的觀察一致；help 另說 `--safe-mode` 會停用 CLAUDE.md，這是預期隔離的線索，仍不是原生實跑證據。本次 `/tmp` 測試的 `--add-dir` 仍在家目錄下，不能當成所有工作目錄都移出家目錄的對照；settings 的 homes deny 重映射為各 run 的 `homes/**`，實際 config 卻是 `home/`，因此也不宣稱完整重驗了 RS-17 的所有設定邊界。`--restricted` 仍限定檔案工具範圍，這次也沒有實際呼叫檔案工具。
+
+事前估計兩次 API 等值合計 US$0.02–0.10，保守預留 US$0.20；實際 CLI 回報合計 **US$0.00160289**，低於估計下限，實際帳單仍是 unknown。沒有自動重試或模型 fallback。
+
+因此結論仍為 **C**：歷史 13 次缺原始 transcript，兩次 probe 也沒有提供實際 instructions 來源清單。要升為 A 或 B，缺的是可查驗的原生 `instructions.files`，或能直接顯示實際送入模型之指示內容及來源的輸入紀錄；再問模型來源特徵字串，不能補成這項證明。今天的 probe 亦不能取代歷史原件。**C 不等於 A「已隔離」，也不等於 B「有洩漏」。**
 
 RS-17 的兩次本機作答、來源摘錄核對與退補結果仍是既有觀察；「只收到可攜包」這一項尚未證明。原 [RS-17 報告](https://github.com/qw2811569/jcv-self-media/blob/ff3ce6f01b1574a0afa23787d9d21a5d373247f4/research/improvement/portable/rehearsals/2026-11-14/README.md) 本來就沒有驗證 claude.ai／ChatGPT 實際載入、隔離或跨平台表現，本輪不能把它擴張成已驗平台能力，也不能因證據缺漏就宣稱研究輸出已確定被污染。
 
-尚未實作任何修正。只有確認 B 後，才評估將 packet／output 的 cwd 與可自動尋找規則的目錄移到 `/tmp`，保留登入及 config 隔離；搬移後仍須用同參數的原生來源清單驗收，不能只靠路徑推定已解決。
+本輪沒有確認 B，因此沒有可列為「已確定受污染」的歷史預演，也沒有實作修正。若另案取得包外來源的直接證據，才提出對應的最小修正並重驗；本輪不把搬到 `/tmp` 當成已解決。
 
 ## 本輪檢查
 
