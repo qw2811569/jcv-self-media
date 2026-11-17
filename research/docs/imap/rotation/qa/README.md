@@ -138,8 +138,9 @@ P4 原文可由[固定版本連結](https://github.com/qw2811569/jcv-courses/blo
 可直接採入契約：
 
 - 每方向每日只記一位最高合格挑戰者；新人資格先過再比 score。精確同分時現任優先，現任不在同分集合時依四碼 code 字典序升序。市場不同也用此鍵，不能以較少小數判同分。
-- 正常 `streakKey=(policySha,poolSha,directionId,incumbentCode,toCode,researchRefsSha,normal)`，須該股連續 gap≥8；補位 key 的尾項改 `replacement`，須同股連續 score≥60。`researchRefsSha` 綁當日參與資格／比較的兩股研究及必要 peer 版本；模式、現任、挑戰者、policy、pool 或該 refs 任一變更，舊 streak 歸零，當日若合格從 1 起算；新切片不能回填可用日前的勝日。
-- 單股 absent／ambiguous／stale／停牌即中斷，回 available 當天最多第 1 勝；缺全局 full 也中斷，下一次以官方交易日差偵測缺日。非交易日不歸零。pin 進入即清 streak，期間只有分數與提示，不累積；解除與到期同樣清零，首個未釘選且合格 full 最多第 1 勝。pin-invalid 仍受 pin 阻擋，不自選別股。
+- 正常 `streakKey=(policySha,poolSha,directionId,incumbentCode,toCode,researchRefsSha,normal)`，須該股連續 gap≥8；補位 key 的尾項改 `replacement`，須同股連續 score≥60。normal 的 `researchRefsSha` 綁兩股研究及必要 peer 版本；replacement 只綁新人及其必要 peer 版本，保留現任 code 與不可比較狀態作每日證據，**不要求缺件現任有有效研究**。模式、現任、挑戰者、policy、pool 或該路徑必需的研究 refs 任一變更，舊 streak 歸零，當日若合格從 1 起算；新切片不能回填可用日前的勝日。每日 inputSha 不放進 streakKey，否則每天都會歸零。
+- normal 路徑中，現任或該挑戰者的必要輸入 absent／ambiguous／stale／停牌即中斷 normal；現任因此轉不可比較時，改走 replacement、當日合格新人從第 1 勝起算。replacement 中，**現任持續不可比較不清除新人勝日**，現任缺件原因在上述狀態間改變也不重置；只有新人或其必要依賴失效、分數低於60、換領先者或其他 streakKey 變動才中斷。新人恢復 available 當天最多第 1 勝；現任恢復可比較則 replacement→normal 歸零、當日再驗 gap。其他非領先候選缺件不清除這位新人的 streak。
+- 缺全局 full 中斷兩種路徑，下一次以官方交易日差偵測缺日；非交易日不歸零。pin 進入即清 streak，期間只有分數與提示，不累積；解除與到期同樣清零，首個未釘選且合格 full 最多第 1 勝。pin-invalid 仍受 pin 阻擋，不自選別股。
 - 冷卻期間**照累積**，但 normal 決定日距最後 effectiveDate 少於 20 個官方交易日仍不得列換手名單；滿 20 日的週決定可直接用連續累積值，不再等額外 5 日。非週決定日滿 20 仍要等週決定。補位符合已簽 R4 才免冷卻。
 - 先排除 pin、未滿 5 勝及正常冷卻未滿者。全圖以 `(priority, −streakDays, −selectionMargin, directionId)` 排序，priority 補位=0、正常=1；補位 margin=`newScore−60`，正常 margin=`newScore−incumbentScore`。`gap=null` 與 `selectionMargin` 分欄保存，不把 null 轉 0。directionId 以數值升序；同一方向不占兩席。
 - 週決定取前兩席進 pending；未取者不重置，只要每日仍滿足同一條件就延續。Q5 次日若取消不遞補，不消耗成功換手計數，但該日已凍結的兩席不再分配。本人覆寫依 Q8 先保留額度。
@@ -150,7 +151,9 @@ P4 原文可由[固定版本連結](https://github.com/qw2811569/jcv-courses/blo
 | 3：現任無資料，新人 70 分，連 5 日 | 0／5／10；gap=null | 第 2 順位；連勝先於 margin，所以不超過方向 1。 |
 | 11：現任 60、新人 75，連 9 日且冷卻滿 | 1／9／15 | 第 3 順位，保留累積，不能壓過補位。 |
 
-其他邊界：兩個補位皆 6 日、皆 score=64，id=1 勝 id=3；方向內 3037 與 8046 同分，現任 3037 留席，兩者均非現任時 3037 優先。冷卻第 19 日即使 7 勝也不能週決定；第 20 日若是週決定且持續 8 勝即可決定。現任缺件恢復時 replacement→normal 歸零，新人當日 gap=8 則 normal 第 1 勝。carry 進入／退出同樣依模式清零，不能承接上季勝日。
+其他邊界：兩個補位皆 6 日、皆 score=64，id=1 勝 id=3；方向內 3037 與 8046 同分，現任 3037 留席，兩者均非現任時 3037 優先。冷卻第 19 日即使 7 勝也不能週決定；第 20 日若是週決定且持續 8 勝即可決定。現任缺件恢復時 replacement→normal 歸零，新人當日 gap=8 則 normal 第 1 勝。現任從可比較轉 carry 時 normal→replacement 歸零；carry 轉其他不可比較狀態仍是 replacement，不清合格新人的補位勝日。carry 現任自己不能累積上季勝日。
+
+連續五日標準答案：現任連續 5 個官方交易日 absent，同一合格新人每天 64 分、版本不變且沒有 pin，replacement 勝日依序為 **1、2、3、4、5**；第 5 日若是週決定日，即可依額度進 pending。若第 3 日只是現任 absent→stale，新人仍是 1、2、3、4、5；若第 3 日改為新人或其必要 peer 缺件，則為 **1、2、0、1、2**，第 5 日不能決定。第 6 日若現任恢復且新人 gap=8，改為 normal 第 1 勝，不能接補位的第 6 勝。
 
 ## Q10 影子試跑資料與通過標準的唯一建議
 
@@ -259,7 +262,7 @@ U8 提供 consumer 相容矩陣：新 assembler／packet validator／projector�
 | A1 §2「RS-32 每方向單股」、§7 單次資料限制 | RS-35 已有20方向各2家提名，但不使 RS-34 當時的模擬輸入變多，也不使名單已簽。 | 追加 Q1 現況與40／40不可直接輪替；2882 同時有新候選提名與既有peer依賴，兩種授權分開。R1；U1～U4。 |
 | A2 §2 未四捨五入值 | P4 八位 totalReturnPct 不符原值比較要求，須新增精確端點契約。 | 採 Q3 raw有理數重算、先截斷M、顯示half-up；舊快照不改。R2；U1／U3。 |
 | A3 §3「下一交易日發布顯示」 | 原文未分盤前、早版、full，也未說生效前失效怎辦。 | 採 Q5 pending／effective／cancelled、full提交、同日恢復與跨日不順延；週額度不遞補。R3／R9；U3／U4／U8。 |
-| A4 §3 排序、冷卻、§4 carry | 現任無分數不能有今日gap；冷卻勝日、模式／恢復與pin邊界未定。 | 採 Q6 route margin、冷卻照累積、模式與版本中斷重算；補位gap保留null。R3／R4／R6；U3。 |
+| A4 §3 排序、冷卻、§4 carry | 現任無分數不能有今日gap；冷卻勝日、模式／恢復與pin邊界未定。 | 採 Q6 route margin、冷卻照累積、模式與必要研究版本中斷重算；normal必要輸入失效中斷，replacement現任持續不可比較不清新人勝日，新人／其依賴失效才中斷，現任恢復轉normal歸零；補位gap保留null，五日例為1、2、3、4、5。R3／R4／R6；U3。 |
 | A5 §4 局部發布與上季顯示 | 局部發布與P4既有整版STOP實有衝突；舊A也沒有輪替新包綁定。 | 待本人Q4／Q7：建議新通道保留全局STOP、carry不計active，第一版不擴A；0／20與partial收件明確化。R5／R9；U0／U2／U5／U6。 |
 | A6 §5 pin／一次性覆寫 | 原文「最長20日」未定含首尾日，「立即」可能誤認盤中生效。 | 待本人Q8：建議含首尾≤20日、full生效、覆寫先占額度、exact單次超額，解除／到期同重算。R6／R4／R9；U3／U8。 |
 | A7 §5 預測帳本 | 原文僅說可望結算，還缺新版完整輸入適配及同日舊full盲點。 | 待本人／OPS-11 Q9：純關聯、舊規則指紋不變、保留原股窗口與全體到期分母，新增adapter須實驗。R7；U7。 |
