@@ -39,3 +39,4 @@ git diff --check
 - `.tmp/rs38/check-delivery.py` 的 17 組核對 PASS：四份原文件原文保留、qa 原提案只加狀態欄、15 項裁示定位、核准與停用欄位、94 個本機 Markdown 路徑、兩份 P4 來源、Python 語法、文稿及範圍。首次檢查腳本誤把另一表的分隔列當修訂表，已限縮到指定表後重驗，沒有為了通過改原提案。
 - `npm run verify:research` exit 0；最後 portable suite 80 tests OK。既有 wafer legacy 預期失敗與 KNOWN GAP 維持原揭露，不能當成本票新研究或 P4 runtime 通過。
 - 本次沒有新增需要持久規則的領域教訓，未執行會寫學習提案的 ce-compound。fresh review／proof／ready 的最終收據由 Herdr 保存，不把尚未發生的接受、合併或部署寫成完成。
+- 第一輪受審 `a39f87b48940d6a0bdfea80db7f5cf0996cc2ff4`：blocker 0、major 0、minor 1。reviewer 指出 U3「持續 carry 五勝」例與最多三曆日矛盾；接受此 finding，改成期限內 carry、到期仍缺件轉待補，而合格新人 replacement 繼續累積至五，不改三日上限或任何授權。reviewer 自行通過原文／SHA／94 路徑、pools 9 負件、render、22 日期及 diff 檢查；npm log 明列為施工者收據，未冒稱自行實跑。

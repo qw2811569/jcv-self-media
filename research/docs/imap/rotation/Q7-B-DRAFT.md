@@ -68,7 +68,7 @@ carry 不可新當選，也不新累積勝日。normal→carry 時舊 normal str
 | U0 契約 | 在新契約明訂獨立 carry 綁定、有限 target judgments、三股／三日上限及 carried／active，不能拿舊 schema 塞新欄位；exact 名稱由工程交。 | 未簽／空附件／未知版／額外欄位拒收，無政策四組 legacy 等價。 |
 | **U2 財報與 carry adapter** | `rotation/candidate-filings.mjs`、`rotation/carry-adapter.mjs` 需驗新 manifest、source／target judgment、逐股 raw、白名單／上限與期限；舊 `pipeline/filing-carry-policy.mjs` 只對照，不改舊閉包。 | 有效新綁定才顯示上季；舊批准跨包、2382／3324／8046 借權、第四股、非相鄰季、carried 作來源、多列、過期、缺當日價皆拒收；新季可驗立即停止。 |
 | **U4 委任採用鏈** | `rotation/admission.mjs`、transition／baseline 責任加入新 carry decision→manifest→exact target judgment 的驗證，不能只驗父 rotation policy 或沿 JC-60 舊 SHA。 | 任一 source／target／工程 SHA 改動即拒；selection 導出未列 judgment 不 carry，父 R9 未簽不採用；舊包 bytes 不變，拒絕不得前進 state。 |
-| U3 選擇狀態 | carried 排除 active／新當選；normal→replacement、恢復歸零與 pin 依已簽 Q6／Q8。 | 持續 carry 的新人勝日 1、2、3、4、5；新人缺件中斷；不把 carry 舊分設零參賽。 |
+| U3 選擇狀態 | carried 排除 active／新當選；normal→replacement、恢復歸零與 pin 依已簽 Q6／Q8。 | 期限內 carry，到期仍缺件則轉待補，合格新人 replacement 勝日繼續累積至五；新人缺件中斷；不把 carry 舊分設零參賽，也不為湊五日展期。 |
 | U5／U6 發布與畫面 | 分列 active／carried／其他待補，同提交附來源季與截止時間，不以 carried 填 active 或排名。 | 17 active＋3 carried 規格例、carry 到期、0 active、手機／桌面讀回；舊 full／early bytes 不變。 |
 | U7 帳本 | 維持 R7／Q9 A 的純關聯與整份 carry 拒收，不能因 B 放寬；adapter 等價仍交 OPS-11。 | 任一 carry 拒絕新預測／觀察；舊 A 原股原窗口，F/G identity_change，不改 rule SHA。 |
 | U8 整合與啟用交接 | 新工程閉包／consumers／監看／回退收據須納 R9；影子隔離，無授權預設關閉。 | 同 intent 重試不重複；跨日到期不續用；無批准或期限已過不得開跑 carry；合成不冒充真 20 日影子。 |
