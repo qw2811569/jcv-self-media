@@ -1,8 +1,12 @@
 {
   "schema": "rs35-pool-proposal/v1",
-  "status": "pending-owner-r1",
+  "status": "owner-r1-approved-rotation-off",
   "asOf": "2026-11-17",
-  "ownerApproval": null,
+  "ownerApproval": {
+    "approved": true,
+    "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+    "decidedAt": "2026-11-17"
+  },
   "scope": "業務資格提案與行情可得性；不是正式候選庫或研究採用包",
   "originalSkeleton": {
     "path": "research/docs/imap/2027-renewal/rs32/bytes/2026-11-16-financial-pass1/judgment-skeleton.json",
@@ -23,7 +27,11 @@
       "definition": "接受客戶委託設計、製造與整合伺服器及其系統，不把一般電腦零組件直接算成伺服器ODM。",
       "comparisonLimit": "以伺服器ODM／系統製造為共同業務；兩家公司都另有筆電等產品，資料中心／AI伺服器收入須各自補研究。",
       "signoffCaution": "完整切片與其他啟用關卡另行處理。",
-      "ownerDecision": null,
+      "ownerDecision": {
+        "approved": true,
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+        "decidedAt": "2026-11-17"
+      },
       "autoCompetitionEnabled": false,
       "candidates": [
         {
@@ -31,7 +39,11 @@
           "name": "緯創",
           "market": "TWSE",
           "isOriginalRepresentative": true,
-          "ownerApproval": null,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
           "identity": {
             "sourceId": "identity-TWSE",
             "officialAbbreviation": "緯創"
@@ -80,7 +92,11 @@
           "name": "廣達",
           "market": "TWSE",
           "isOriginalRepresentative": false,
-          "ownerApproval": null,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
           "identity": {
             "sourceId": "identity-TWSE",
             "officialAbbreviation": "廣達"
@@ -131,7 +147,11 @@
       "definition": "供應資料中心或企業網路使用的高速乙太網路交換器；與一般家用路由器分開。",
       "comparisonLimit": "共同產品是高速資料中心／企業乙太交換器；速率、客戶與交換器收入占比未完整拆分，不把目錄列示當成所有世代已量產。",
       "signoffCaution": "完整切片與其他啟用關卡另行處理。",
-      "ownerDecision": null,
+      "ownerDecision": {
+        "approved": true,
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+        "decidedAt": "2026-11-17"
+      },
       "autoCompetitionEnabled": false,
       "candidates": [
         {
@@ -139,7 +159,11 @@
           "name": "智邦",
           "market": "TWSE",
           "isOriginalRepresentative": true,
-          "ownerApproval": null,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
           "identity": {
             "sourceId": "identity-TWSE",
             "officialAbbreviation": "智邦"
@@ -189,7 +213,11 @@
           "name": "明泰",
           "market": "TWSE",
           "isOriginalRepresentative": false,
-          "ownerApproval": null,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
           "identity": {
             "sourceId": "identity-TWSE",
             "officialAbbreviation": "明泰"
@@ -240,7 +268,11 @@
       "definition": "供應電子設備使用的風扇、散熱模組、熱管、均熱板或液冷系統。",
       "comparisonLimit": "涵蓋風扇與氣冷、液冷等散熱產品；液冷／伺服器收入比重未逐家拆分，不把整家公司視為純液冷。",
       "signoffCaution": "完整切片與其他啟用關卡另行處理。",
-      "ownerDecision": null,
+      "ownerDecision": {
+        "approved": true,
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+        "decidedAt": "2026-11-17"
+      },
       "autoCompetitionEnabled": false,
       "candidates": [
         {
@@ -248,7 +280,11 @@
           "name": "奇鋐",
           "market": "TWSE",
           "isOriginalRepresentative": true,
-          "ownerApproval": null,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
           "identity": {
             "sourceId": "identity-TWSE",
             "officialAbbreviation": "奇鋐"
@@ -296,7 +332,11 @@
           "name": "雙鴻",
           "market": "TPEx",
           "isOriginalRepresentative": false,
-          "ownerApproval": null,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
           "identity": {
             "sourceId": "identity-TPEx",
             "officialAbbreviation": "雙鴻"
@@ -347,7 +387,11 @@
       "definition": "設計、製造並銷售NOR快閃記憶體或一般DRAM；NOR與DRAM的產品及景氣差異須揭露。",
       "comparisonLimit": "本輪兩股的共同業務是NOR；原方向仍保留一般DRAM字樣，但旺宏不是因DRAM而提名。若本人要求純DRAM池，須另簽定義與名單。",
       "signoffCaution": "本輪兩股的共同業務是NOR；原方向仍保留一般DRAM字樣，但旺宏不是因DRAM而提名。若本人要求純DRAM池，須另簽定義與名單。",
-      "ownerDecision": null,
+      "ownerDecision": {
+        "approved": true,
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+        "decidedAt": "2026-11-17"
+      },
       "autoCompetitionEnabled": false,
       "candidates": [
         {
@@ -355,7 +399,11 @@
           "name": "華邦電",
           "market": "TWSE",
           "isOriginalRepresentative": true,
-          "ownerApproval": null,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
           "identity": {
             "sourceId": "identity-TWSE",
             "officialAbbreviation": "華邦電"
@@ -403,7 +451,11 @@
           "name": "旺宏",
           "market": "TWSE",
           "isOriginalRepresentative": false,
-          "ownerApproval": null,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
           "identity": {
             "sourceId": "identity-TWSE",
             "officialAbbreviation": "旺宏"
@@ -453,7 +505,11 @@
       "definition": "製造印刷電路板使用的銅箔基板與黏合片，不把PCB板廠或銅箔廠直接當成CCL廠。",
       "comparisonLimit": "依CCL銅箔基板及膠片主要產品提名；材料等級與應用組合不同，型號不能直接換算成營收占比。",
       "signoffCaution": "完整切片與其他啟用關卡另行處理。",
-      "ownerDecision": null,
+      "ownerDecision": {
+        "approved": true,
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+        "decidedAt": "2026-11-17"
+      },
       "autoCompetitionEnabled": false,
       "candidates": [
         {
@@ -461,7 +517,11 @@
           "name": "聯茂",
           "market": "TWSE",
           "isOriginalRepresentative": true,
-          "ownerApproval": null,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
           "identity": {
             "sourceId": "identity-TWSE",
             "officialAbbreviation": "聯茂"
@@ -511,7 +571,11 @@
           "name": "台光電",
           "market": "TWSE",
           "isOriginalRepresentative": false,
-          "ownerApproval": null,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
           "identity": {
             "sourceId": "identity-TWSE",
             "officialAbbreviation": "台光電"
@@ -560,7 +624,11 @@
       "definition": "供應光纖連接、光通訊元件或模組；矽光子須有獨立量產業務證據，不因名稱自動認定。",
       "comparisonLimit": "先按光纖連接／光通訊元件資格提名；SiPh或CPO產品、量產與營收要分開確認，本輪不宣稱兩股皆有矽光子量產收入。",
       "signoffCaution": "先按光纖連接／光通訊元件資格提名；SiPh或CPO產品、量產與營收要分開確認，本輪不宣稱兩股皆有矽光子量產收入。",
-      "ownerDecision": null,
+      "ownerDecision": {
+        "approved": true,
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+        "decidedAt": "2026-11-17"
+      },
       "autoCompetitionEnabled": false,
       "candidates": [
         {
@@ -568,7 +636,11 @@
           "name": "光聖",
           "market": "TWSE",
           "isOriginalRepresentative": true,
-          "ownerApproval": null,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
           "identity": {
             "sourceId": "identity-TWSE",
             "officialAbbreviation": "光聖"
@@ -617,7 +689,11 @@
           "name": "上詮",
           "market": "TPEx",
           "isOriginalRepresentative": false,
-          "ownerApproval": null,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
           "identity": {
             "sourceId": "identity-TPEx",
             "officialAbbreviation": "上詮"
@@ -668,7 +744,11 @@
       "definition": "提供客製化積體電路的設計服務、NRE開發與量產交付；不把所有IC設計公司納入。",
       "comparisonLimit": "設計、NRE與量產交付的比例各異，未用同一份研究切片互代；創意與台積電有股權／供應交集，須揭露跨方向曝險。",
       "signoffCaution": "完整切片與其他啟用關卡另行處理。",
-      "ownerDecision": null,
+      "ownerDecision": {
+        "approved": true,
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+        "decidedAt": "2026-11-17"
+      },
       "autoCompetitionEnabled": false,
       "candidates": [
         {
@@ -676,7 +756,11 @@
           "name": "世芯-KY",
           "market": "TWSE",
           "isOriginalRepresentative": true,
-          "ownerApproval": null,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
           "identity": {
             "sourceId": "identity-TWSE",
             "officialAbbreviation": "世芯-KY"
@@ -726,7 +810,11 @@
           "name": "創意",
           "market": "TWSE",
           "isOriginalRepresentative": false,
-          "ownerApproval": null,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
           "identity": {
             "sourceId": "identity-TWSE",
             "officialAbbreviation": "創意"
@@ -776,7 +864,11 @@
       "definition": "供應以電池模組提供斷電備援的電源方案，涵蓋資料中心及工業應用。",
       "comparisonLimit": "定義精確化建議：電池模組斷電備援，涵蓋資料中心及工業應用；AES原件未拆資料中心BBU占比。新普與AES的集團／合併範圍須於完整切片核對，不視為獨立樣本。",
       "signoffCaution": "定義精確化建議：電池模組斷電備援，涵蓋資料中心及工業應用；AES原件未拆資料中心BBU占比。新普與AES的集團／合併範圍須於完整切片核對，不視為獨立樣本。",
-      "ownerDecision": null,
+      "ownerDecision": {
+        "approved": true,
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+        "decidedAt": "2026-11-17"
+      },
       "autoCompetitionEnabled": false,
       "candidates": [
         {
@@ -784,7 +876,11 @@
           "name": "AES-KY",
           "market": "TWSE",
           "isOriginalRepresentative": true,
-          "ownerApproval": null,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
           "identity": {
             "sourceId": "identity-TWSE",
             "officialAbbreviation": "AES-KY"
@@ -833,7 +929,11 @@
           "name": "新普",
           "market": "TPEx",
           "isOriginalRepresentative": false,
-          "ownerApproval": null,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
           "identity": {
             "sourceId": "identity-TPEx",
             "officialAbbreviation": "新普"
@@ -883,7 +983,11 @@
       "definition": "供應半導體製程耗用材料與監控／擋片晶圓再生加工服務，逐家區分不同產品範圍。",
       "comparisonLimit": "以兩家公司都實際提供的再生晶圓為共同業務；涵蓋監控／擋片晶圓的回收加工服務。中砂的鑽石碟、砂輪與昇陽的薄化不能混成同一產品。",
       "signoffCaution": "以兩家公司都實際提供的再生晶圓為共同業務；涵蓋監控／擋片晶圓的回收加工服務。中砂的鑽石碟、砂輪與昇陽的薄化不能混成同一產品。",
-      "ownerDecision": null,
+      "ownerDecision": {
+        "approved": true,
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+        "decidedAt": "2026-11-17"
+      },
       "autoCompetitionEnabled": false,
       "candidates": [
         {
@@ -891,7 +995,11 @@
           "name": "中砂",
           "market": "TWSE",
           "isOriginalRepresentative": true,
-          "ownerApproval": null,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
           "identity": {
             "sourceId": "identity-TWSE",
             "officialAbbreviation": "中砂"
@@ -939,7 +1047,11 @@
           "name": "昇陽半導體",
           "market": "TWSE",
           "isOriginalRepresentative": false,
-          "ownerApproval": null,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
           "identity": {
             "sourceId": "identity-TWSE",
             "officialAbbreviation": "昇陽半導體"
@@ -990,7 +1102,11 @@
       "definition": "提供晶片先進封裝的製造或整合服務；晶圓代工附屬封裝與專業封測的營運組合須分開揭露。",
       "comparisonLimit": "台積電的先進封裝與ASE投控的封測／EMS組合不同，不能拿公司總營收當純封裝收入；異質限制未解、完整切片未審前不開競賽。",
       "signoffCaution": "台積電的先進封裝與ASE投控的封測／EMS組合不同，不能拿公司總營收當純封裝收入；異質限制未解、完整切片未審前不開競賽。",
-      "ownerDecision": null,
+      "ownerDecision": {
+        "approved": true,
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+        "decidedAt": "2026-11-17"
+      },
       "autoCompetitionEnabled": false,
       "candidates": [
         {
@@ -998,7 +1114,11 @@
           "name": "台積電",
           "market": "TWSE",
           "isOriginalRepresentative": true,
-          "ownerApproval": null,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
           "identity": {
             "sourceId": "identity-TWSE",
             "officialAbbreviation": "台積電"
@@ -1047,7 +1167,11 @@
           "name": "日月光投控",
           "market": "TWSE",
           "isOriginalRepresentative": false,
-          "ownerApproval": null,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
           "identity": {
             "sourceId": "identity-TWSE",
             "officialAbbreviation": "日月光投控"
@@ -1103,7 +1227,11 @@
       "definition": "製造使用ABF介電材料的IC封裝載板；BT載板、一般PCB與ABF分開。",
       "comparisonLimit": "需要ABF明示原件；欣興法說按產品平台列ABF收入，南電有ABF現行能力表。BT、一般PCB與ABF不得混算，路線圖未來目標不當成已實現產能。",
       "signoffCaution": "完整切片與其他啟用關卡另行處理。",
-      "ownerDecision": null,
+      "ownerDecision": {
+        "approved": true,
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+        "decidedAt": "2026-11-17"
+      },
       "autoCompetitionEnabled": false,
       "candidates": [
         {
@@ -1111,7 +1239,11 @@
           "name": "欣興",
           "market": "TWSE",
           "isOriginalRepresentative": true,
-          "ownerApproval": null,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
           "identity": {
             "sourceId": "identity-TWSE",
             "officialAbbreviation": "欣興"
@@ -1162,7 +1294,11 @@
           "name": "南電",
           "market": "TWSE",
           "isOriginalRepresentative": false,
-          "ownerApproval": null,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
           "identity": {
             "sourceId": "identity-TWSE",
             "officialAbbreviation": "南電"
@@ -1213,7 +1349,11 @@
       "definition": "供應電網所需變壓器、開關設備或配電系統，不以一般電器銷售當成電網業務。",
       "comparisonLimit": "共同產品是變壓器及輸配電設備；電壓等級、專案與其他事業組合不同，並未把電器或全部集團收入當電網業務。",
       "signoffCaution": "完整切片與其他啟用關卡另行處理。",
-      "ownerDecision": null,
+      "ownerDecision": {
+        "approved": true,
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+        "decidedAt": "2026-11-17"
+      },
       "autoCompetitionEnabled": false,
       "candidates": [
         {
@@ -1221,7 +1361,11 @@
           "name": "華城",
           "market": "TWSE",
           "isOriginalRepresentative": true,
-          "ownerApproval": null,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
           "identity": {
             "sourceId": "identity-TWSE",
             "officialAbbreviation": "華城"
@@ -1270,7 +1414,11 @@
           "name": "士電",
           "market": "TWSE",
           "isOriginalRepresentative": false,
-          "ownerApproval": null,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
           "identity": {
             "sourceId": "identity-TWSE",
             "officialAbbreviation": "士電"
@@ -1320,7 +1468,11 @@
       "definition": "提供半導體／高科技廠房的無塵室、機電、中央監控與製程二次配等廠務系統工程。",
       "comparisonLimit": "定義精確化建議：按半導體／高科技廠房無塵室、機電與製程二次配統包認定本段資格；原件尚未按先進節點拆營收，完整切片仍須另核。",
       "signoffCaution": "定義精確化建議：按半導體／高科技廠房無塵室、機電與製程二次配統包認定本段資格；原件尚未按先進節點拆營收，完整切片仍須另核。",
-      "ownerDecision": null,
+      "ownerDecision": {
+        "approved": true,
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+        "decidedAt": "2026-11-17"
+      },
       "autoCompetitionEnabled": false,
       "candidates": [
         {
@@ -1328,7 +1480,11 @@
           "name": "漢唐",
           "market": "TWSE",
           "isOriginalRepresentative": true,
-          "ownerApproval": null,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
           "identity": {
             "sourceId": "identity-TWSE",
             "officialAbbreviation": "漢唐"
@@ -1377,7 +1533,11 @@
           "name": "帆宣",
           "market": "TWSE",
           "isOriginalRepresentative": false,
-          "ownerApproval": null,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
           "identity": {
             "sourceId": "identity-TWSE",
             "officialAbbreviation": "帆宣"
@@ -1428,7 +1588,11 @@
       "definition": "製造並銷售電阻、電容或電感等被動電子元件；產品組合不同須保留可比限制。",
       "comparisonLimit": "以電阻、電容等被動元件製造銷售為共同業務；國巨依公司自行申報的主要經營業務提名，不依電子零組件產業分類推定。",
       "signoffCaution": "完整切片與其他啟用關卡另行處理。",
-      "ownerDecision": null,
+      "ownerDecision": {
+        "approved": true,
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+        "decidedAt": "2026-11-17"
+      },
       "autoCompetitionEnabled": false,
       "candidates": [
         {
@@ -1436,7 +1600,11 @@
           "name": "國巨",
           "market": "TWSE",
           "isOriginalRepresentative": true,
-          "ownerApproval": null,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
           "identity": {
             "sourceId": "identity-TWSE",
             "officialAbbreviation": "國巨*"
@@ -1485,7 +1653,11 @@
           "name": "華新科",
           "market": "TWSE",
           "isOriginalRepresentative": false,
-          "ownerApproval": null,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
           "identity": {
             "sourceId": "identity-TWSE",
             "officialAbbreviation": "華新科"
@@ -1536,7 +1708,11 @@
       "definition": "從事已商業化藥品的研發、製造銷售或藥品委託開發製造服務；自有藥與CDMO不能假定是同質競爭。",
       "comparisonLimit": "藥華藥是自有生物藥，保瑞含CDMO與藥品銷售，符合原方向的兩個分支，但不是同質藥品競爭者。本人須連同此業務範圍審名單；同質分組／可比研究未解前，本方向不開自動競賽。",
       "signoffCaution": "藥華藥是自有生物藥，保瑞含CDMO與藥品銷售，符合原方向的兩個分支，但不是同質藥品競爭者。本人須連同此業務範圍審名單；同質分組／可比研究未解前，本方向不開自動競賽。",
-      "ownerDecision": null,
+      "ownerDecision": {
+        "approved": true,
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+        "decidedAt": "2026-11-17"
+      },
       "autoCompetitionEnabled": false,
       "candidates": [
         {
@@ -1544,7 +1720,11 @@
           "name": "藥華藥",
           "market": "TWSE",
           "isOriginalRepresentative": true,
-          "ownerApproval": null,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
           "identity": {
             "sourceId": "identity-TWSE",
             "officialAbbreviation": "藥華藥"
@@ -1593,7 +1773,11 @@
           "name": "保瑞",
           "market": "TWSE",
           "isOriginalRepresentative": false,
-          "ownerApproval": null,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
           "identity": {
             "sourceId": "identity-TWSE",
             "officialAbbreviation": "保瑞"
@@ -1644,7 +1828,11 @@
       "definition": "以金融控股公司為範圍，提供銀行、保險、證券等金融業務；各集團收入組合須另外揭露。",
       "comparisonLimit": "本輪將金融精確化為金融控股公司；壽險、銀行、證券等組合不同，沿金融專用財報口徑。2882先前只是PB依賴，本次提名仍待新的R1授權。",
       "signoffCaution": "本輪將金融精確化為金融控股公司；壽險、銀行、證券等組合不同，沿金融專用財報口徑。2882先前只是PB依賴，本次提名仍待新的R1授權。",
-      "ownerDecision": null,
+      "ownerDecision": {
+        "approved": true,
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+        "decidedAt": "2026-11-17"
+      },
       "autoCompetitionEnabled": false,
       "candidates": [
         {
@@ -1652,7 +1840,11 @@
           "name": "凱基金",
           "market": "TWSE",
           "isOriginalRepresentative": true,
-          "ownerApproval": null,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
           "identity": {
             "sourceId": "identity-TWSE",
             "officialAbbreviation": "凱基金"
@@ -1701,7 +1893,11 @@
           "name": "國泰金",
           "market": "TWSE",
           "isOriginalRepresentative": false,
-          "ownerApproval": null,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
           "identity": {
             "sourceId": "identity-TWSE",
             "officialAbbreviation": "國泰金"
@@ -1756,7 +1952,11 @@
       "definition": "向企業提供資訊產品代理、軟體、系統整合及維運服務；代理與專案服務的營運模式須區分。",
       "comparisonLimit": "共同範圍是企業IT產品與服務；零壹偏代理與平台，凌群偏系統整合，不能把兩者當純軟體或相同收入模式。",
       "signoffCaution": "完整切片與其他啟用關卡另行處理。",
-      "ownerDecision": null,
+      "ownerDecision": {
+        "approved": true,
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+        "decidedAt": "2026-11-17"
+      },
       "autoCompetitionEnabled": false,
       "candidates": [
         {
@@ -1764,7 +1964,11 @@
           "name": "零壹",
           "market": "TWSE",
           "isOriginalRepresentative": true,
-          "ownerApproval": null,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
           "identity": {
             "sourceId": "identity-TWSE",
             "officialAbbreviation": "零壹"
@@ -1812,7 +2016,11 @@
           "name": "凌群",
           "market": "TWSE",
           "isOriginalRepresentative": false,
-          "ownerApproval": null,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
           "identity": {
             "sourceId": "identity-TWSE",
             "officialAbbreviation": "凌群"
@@ -1863,7 +2071,11 @@
       "definition": "製造並銷售隱形眼鏡；其他醫材不因屬醫療器材產業分類而自動納入。",
       "comparisonLimit": "本輪以隱形眼鏡製造銷售為共同業務；不把所有醫材納入，也不把所有鏡片都當成矽水膠。",
       "signoffCaution": "完整切片與其他啟用關卡另行處理。",
-      "ownerDecision": null,
+      "ownerDecision": {
+        "approved": true,
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+        "decidedAt": "2026-11-17"
+      },
       "autoCompetitionEnabled": false,
       "candidates": [
         {
@@ -1871,7 +2083,11 @@
           "name": "視陽",
           "market": "TWSE",
           "isOriginalRepresentative": true,
-          "ownerApproval": null,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
           "identity": {
             "sourceId": "identity-TWSE",
             "officialAbbreviation": "視陽"
@@ -1919,7 +2135,11 @@
           "name": "精華",
           "market": "TPEx",
           "isOriginalRepresentative": false,
-          "ownerApproval": null,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
           "identity": {
             "sourceId": "identity-TPEx",
             "officialAbbreviation": "精華"
@@ -1969,7 +2189,11 @@
       "definition": "製造並銷售塑膠原料、石化中間原料或塑膠加工產品；電子材料營收不能全數當成塑化收入。",
       "comparisonLimit": "南亞偏塑膠加工等多角化產品，台塑包含PVC等樹脂／化工原料；產品階段不同，電子材料與其他集團收入不混入塑化占比。",
       "signoffCaution": "南亞偏塑膠加工等多角化產品，台塑包含PVC等樹脂／化工原料；產品階段不同，電子材料與其他集團收入不混入塑化占比。",
-      "ownerDecision": null,
+      "ownerDecision": {
+        "approved": true,
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+        "decidedAt": "2026-11-17"
+      },
       "autoCompetitionEnabled": false,
       "candidates": [
         {
@@ -1977,7 +2201,11 @@
           "name": "南亞",
           "market": "TWSE",
           "isOriginalRepresentative": true,
-          "ownerApproval": null,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
           "identity": {
             "sourceId": "identity-TWSE",
             "officialAbbreviation": "南亞"
@@ -2026,7 +2254,11 @@
           "name": "台塑",
           "market": "TWSE",
           "isOriginalRepresentative": false,
-          "ownerApproval": null,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
           "identity": {
             "sourceId": "identity-TWSE",
             "officialAbbreviation": "台塑"
@@ -2077,7 +2309,11 @@
       "definition": "供應低軌衛星通訊使用的射頻微波元件、地面用戶終端或網通設備；與衛星無關的產品不算。",
       "comparisonLimit": "微波元件與用戶終端位階不同；只把有LEO業務原件的部分作理由，一般衛星電視產品或僅有研發計畫不當成既有低軌營收。",
       "signoffCaution": "微波元件與用戶終端位階不同；只把有LEO業務原件的部分作理由，一般衛星電視產品或僅有研發計畫不當成既有低軌營收。",
-      "ownerDecision": null,
+      "ownerDecision": {
+        "approved": true,
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+        "decidedAt": "2026-11-17"
+      },
       "autoCompetitionEnabled": false,
       "candidates": [
         {
@@ -2085,7 +2321,11 @@
           "name": "昇達科",
           "market": "TPEx",
           "isOriginalRepresentative": true,
-          "ownerApproval": null,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
           "identity": {
             "sourceId": "identity-TPEx",
             "officialAbbreviation": "昇達科"
@@ -2134,7 +2374,11 @@
           "name": "啟碁",
           "market": "TWSE",
           "isOriginalRepresentative": false,
-          "ownerApproval": null,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
           "identity": {
             "sourceId": "identity-TWSE",
             "officialAbbreviation": "啟碁"

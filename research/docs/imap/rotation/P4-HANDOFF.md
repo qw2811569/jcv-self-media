@@ -68,3 +68,16 @@ P4後續應先實跑上述有界測試、舊版本golden bytes及關聯consumer�
 先補候選庫與歷史資料，凍結schema及委任邊界，再做離線正負件與影子跑；20交易日影子結果交本人，看換手頻率／待補比率／誤差後簽最終exact bytes，正式部署另案。若11/20前提案Ready但候選未齊，工程可先做介面與驗收，不得宣稱已實現各方向競爭輪替。
 
 回退先關閉輪替並凍結狀態與事件，回到最後已批准的單代表鏈；研究／行情仍須在有效期，不能因回退復活過期資料。保全所有選擇與預測事件，舊A照原契約結算、來源不足則undetermined。顯示回退前的歷史版需明示日期。JC-60啟用／移除照它自己的簽核，不由輪替回退順便改動。
+
+## RS-38 本人簽核後交接
+
+交接日期：2026-11-17（星期二）。本節更新簽核狀態，以上 RS-34 交接原文保留。P4 可續寫已簽規格與關閉狀態的工程；仍不可據此採用新 judgment、改正式資料／設定或啟用。合併後由 Assistant 轉 P4，本票未發送交接或修改 P4 repo。
+
+- **已簽**：R1 每方向由本人核准 2～5 家與定義，並核准 RS-35 原表全部 20 方向／40 股（含原代表）；R2 表現尺、R3 節奏、R4 額度／補位、R5／Q4 A 局部發布、R6／Q8 A full 生效、R7／Q9 A 只記關聯、R8 三試點 20 交易日；Q11 A 原採用先、輪替另啟用。
+- **Q7 選 B 已簽，B 的 exact 授權未簽**：以 [OWNER-RULINGS.md](OWNER-RULINGS.md) 的逐項原話及範圍為準；[Q7-B-DRAFT.md](Q7-B-DRAFT.md) 提議只限三試點原代表、全圖最多三股／同股相鄰上季、最多三曆日與有效期交集，這些細節本次都只是待簽草案。不可抄成 approved。
+- **U2 影響**：新增獨立 carry manifest 的 source／target judgment、工程閉包、白名單與期限雙向驗證，保留逐股缺列／歧義／stale，舊 A loader／原政策 bytes 不改。沒有新 exact 批准時輪替 carry 仍待補；carried 不計 active 或新人勝日，任何 carry 快照整份拒新帳本觀察。
+- **U4 影響**：父輪替委任之外另驗新 carry decision 與 manifest；target judgment 須在本人有限逐項批准清單，不能以「所有衍生包」代替。來源、目標、selection 或工程 SHA 不符就拒 carry，不修改舊批准／baseline，不前進生效 state。U0／U3／U5～U8 配套與正負件見草案表。
+- **R9 缺件**：確定 policy／pool／每股完整研究與獨立 review／工程閉包／逐方向 seed（含生效日、市場）／baseline／初始 state／calendar 的 path＋完整 SHA；R5 from/to 文件與新 schema／通道／consumers／監看／回退 SHA；R7 的 OPS-11 adapter 等價確認；R8 的真 20 日影子報告及缺件／恢復收據；可驗批准時間與起迄有效期、每次規則內免簽的明確委任。Q7-B 要用還須另簽填齊的綁定附件；不用則維持待補，不借舊 A。
+- **保留原門**：O1～O6 與 2027 原兩步採用先完成，原代表名單核准不代替 seed／研究採用；40 股 `usableForRotation=false`、20 方向 `autoCompetitionEnabled=false` 不變。資料來源／請求與費用額度、試跑日曆仍要補，R8 通則不是已跑影子或 R9／部署批准。
+
+工程依據沿 [RS-36 固定 JC-65 計畫](qa/README.md#來源邊界與交件方式) 的 U0～U8；該計畫路徑已在本輪本機唯讀確認存在，本票沒有對照現行 P4 runtime 或聲稱各 U 已完成。RS-34／RS-36 的來源 SHA 是各自歷史版本，新增附錄後不能把它們誤當新整檔 SHA。正式接手須引用合併後本 repo 的完整 commit，Herdr ready details 提供本票受審 commit；本票未替未來合併填造 SHA。
