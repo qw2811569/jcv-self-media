@@ -28,3 +28,9 @@
 | 20 低軌衛星 | 供應低軌衛星通訊使用的射頻微波元件、地面用戶終端或網通設備；與衛星無關的產品不算。 微波元件與用戶終端位階不同；只把有LEO業務原件的部分作理由，一般衛星電視產品或僅有研發計畫不當成既有低軌營收。 | 3491 昇達科（原）、6285 啟碁 | 新增名單不進池，維持 3491 昇達科。 |
 
 本人裁示：待本人提供。
+
+## RS-38 本人簽核附錄
+
+2026-11-17（星期二）Assistant 選項卡約 20:40（Asia/Taipei），本人選「20 方向全部照提名核准」。上文的待簽說明與 SHA 保留為 RS-35 當時提案原文；20 方向定義與 40 家建議名單（含原代表）已核准，提名與限制沒有改動。完整 [ownerRuling](../OWNER-RULINGS.md#r1-list) 記錄來源與日期精度。
+
+本輪含核准 metadata 的 [candidates.json](candidates.json) SHA256 是 `d4f43cb95ac44b416261e4f2048b3458f2bed4f344f4651929925aa207936792`；移除本輪核准 metadata 後仍須重現原提名 SHA256 `18a0f923f6546b2f843ba7da8caa448b8f8b363458e780bf988ffd0489ac9939`。`approved=true` 只核名單與定義；20 個 `autoCompetitionEnabled=false`、40 個 `usableForRotation=false` 保留，不代表已部署／已啟用，也不補 seed 生效基準、完整研究、Q7-B exact 綁定或 R9。Q7 本人選 B，詳 [待簽草案](../Q7-B-DRAFT.md)。

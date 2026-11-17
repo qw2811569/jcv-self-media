@@ -259,3 +259,9 @@ npm run verify:research
 ```
 
 離線驗證只讀版控原件，不需網路、秘密或 P4 在線；PDF 的原件與綁定文字抽取一起保存，SHA 檢查不冒稱能自動判斷所有業務語意。完整命令、結果與已知界線見 [WORKLOG.md](WORKLOG.md)；Herdr 獨立 review／proof／ready 以外層收據為準。
+
+## RS-38 本人簽核附錄
+
+2026-11-17（星期二）Assistant 選項卡約 20:40（Asia/Taipei），本人選「20 方向全部照提名核准」。上文的待簽說明與 SHA 保留為 RS-35 當時提案原文；20 方向定義與 40 家建議名單（含原代表）已核准，提名與限制沒有改動。完整 [ownerRuling](../OWNER-RULINGS.md#r1-list) 記錄來源與日期精度。
+
+本輪含核准 metadata 的 [candidates.json](candidates.json) SHA256 是 `d4f43cb95ac44b416261e4f2048b3458f2bed4f344f4651929925aa207936792`；移除本輪核准 metadata 後仍須重現原提名 SHA256 `18a0f923f6546b2f843ba7da8caa448b8f8b363458e780bf988ffd0489ac9939`。`approved=true` 只核名單與定義；20 個 `autoCompetitionEnabled=false`、40 個 `usableForRotation=false` 保留，不代表已部署／已啟用，也不補 seed 生效基準、完整研究、Q7-B exact 綁定或 R9。Q7 本人選 B，詳 [待簽草案](../Q7-B-DRAFT.md)。

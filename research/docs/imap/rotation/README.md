@@ -132,3 +132,11 @@ npm run verify:research
 工程檔案、格式、RS-33 欄位影響、正負驗收與回退見 [P4-HANDOFF.md](P4-HANDOFF.md)。本案是 RS-29 之後另提代表股委任政策；RS-33 不等金控補件也可先讀本提案，但不能把本次缺件研究補成已批准池。
 
 本提案的日期與效期只描述此次查核；P4 HEAD、研究切片、政策內容或來源變動時，採用前重新核對。每個數值自己的資料期與有效期另列，文件 commit 日不延長它們。執行紀錄與待件在 [WORKLOG.md](WORKLOG.md)；撤回本任務文件 commit 即可，不影響任何 runtime。
+
+## RS-38 本人簽核附錄
+
+2026-11-17（星期二）約 20:40，Asia/Taipei，Assistant 選項卡的本人逐題選擇已依本票原件記於 [OWNER-RULINGS.md](OWNER-RULINGS.md)。上文是 RS-34 當時待簽提案，原文不改；現在 R1 規則與 20 方向全部名單／定義、R2～R8 已簽，Q4=A、Q7=**B**、Q8=A、Q9=A、Q11=A。這些裁示只在各項明列範圍生效，不代表已部署／已啟用；R9 尚未簽。
+
+R1 的核准 metadata 已寫進 [candidates.json](pools/candidates.json)，提名內容與限制不變，研究可用性及自動競賽仍關閉。Q7 本人未採研究建議 A，改走「另簽輪替沿用」；新的 exact judgment／工程／白名單／期限尚未批准，見 [Q7-B 待簽草案](Q7-B-DRAFT.md)。不能把本附錄當沿用授權或用它展延 JC-60 舊 A。
+
+RS-36 修訂清單的逐項採用範圍見 [qa 附錄](qa/README.md#rs-38-簽核後的閱讀方式)，P4 接續見 [工程交接附錄](P4-HANDOFF.md#rs-38-本人簽核後交接)。本票驗證與回退邊界見 [RS38-WORKLOG.md](RS38-WORKLOG.md)。

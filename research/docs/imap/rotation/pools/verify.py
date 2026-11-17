@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify RS-35 evidence, owner-pending scope and price/benchmark coverage."""
+"""Verify RS-35 evidence and the narrowly bound RS-38 R1 approval overlay."""
 import argparse
 import copy
 import json
@@ -10,6 +10,7 @@ from urllib.parse import parse_qs, urlparse
 
 from evidence import HERE, read_bytes, sha, source_json, source_text
 from market_readback import verify as verify_history
+from owner_r1 import original_proposal
 
 REPO = HERE.parents[4]
 
@@ -92,6 +93,7 @@ def market_check(market, evidence):
 
 
 def proposal_check(proposal, business, market):
+    proposal, _ = original_proposal(proposal)
     require(proposal["status"] == "pending-owner-r1" and proposal["ownerApproval"] is None, "fake or premature owner approval")
     skeleton_ref = proposal["originalSkeleton"]
     path = (REPO / skeleton_ref["path"]).resolve()
@@ -161,11 +163,12 @@ def main():
     market = json.loads((HERE / "market-availability.json").read_bytes())
     rows = market_check(market, current_sources)
     history = verify_history(sorted(rows))
-    report = {"status": "PASS", "currentCompanies": len(rows), "currentRawSources": len(current_sources), "currentWindows": [20, 60], "historicalCompanies": len(history), "twentySessionLiquidityRows": len(rows) * 20, "scope": "business evidence and bounded market availability; owner approval, full research and rotation remain unproven"}
+    report = {"status": "PASS", "currentCompanies": len(rows), "currentRawSources": len(current_sources), "currentWindows": [20, 60], "historicalCompanies": len(history), "twentySessionLiquidityRows": len(rows) * 20, "scope": "business evidence and bounded market availability; R1 metadata checked separately; full research and rotation remain unproven"}
     if not args.market_only:
         business = sources("evidence-manifest.json")
         proposal = json.loads((HERE / "candidates.json").read_bytes())
         report["proposal"] = proposal_check(proposal, business, rows)
+        report["ownerR1Status"] = proposal["status"]
         report["businessAndIdentitySources"] = len(business)
         if args.negative_checks:
             bad = copy.deepcopy(proposal)
@@ -173,6 +176,17 @@ def main():
             missing = copy.deepcopy(proposal)
             missing["directions"].pop()
             report["negativeChecks"] = [expect_failure("fake-owner-approval", lambda: proposal_check(bad, business, rows)), expect_failure("missing-direction", lambda: proposal_check(missing, business, rows))]
+            mutations = {
+                "missing-candidate-owner-ref": lambda p: p["directions"][0]["candidates"][0].update(ownerApproval={"approved": True, "decidedAt": "2026-11-17"}),
+                "non-boolean-approved": lambda p: p.update(ownerApproval={"approved": 1, "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list", "decidedAt": "2026-11-17"}),
+                "changed-nomination": lambda p: p["directions"][0].update(definition="changed"),
+                "rotation-enabled": lambda p: p["directions"][0].update(autoCompetitionEnabled=True),
+                "research-made-usable": lambda p: p["directions"][0]["candidates"][0]["researchSlice"].update(usableForRotation=True),
+            }
+            for label, mutate in mutations.items():
+                altered = copy.deepcopy(proposal)
+                mutate(altered)
+                report["negativeChecks"].append(expect_failure(label, lambda: proposal_check(altered, business, rows)))
     if args.negative_checks:
         bad_source = copy.deepcopy(next(iter(current_sources.values())))
         bad_source["archiveSha256"] = "0" * 64
