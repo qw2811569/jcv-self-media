@@ -1,0 +1,61 @@
+{
+  "adoption": false,
+  "assertion_id": "X-OFFICIAL",
+  "assertion_type": "external_fact",
+  "blockers": [
+    "custody_snapshot_matches_only"
+  ],
+  "claimed_as_of": "2025-12-31",
+  "comparisons": [
+    {
+      "claimed": "15.73%|20.73%|47.09%",
+      "diff": null,
+      "field": "三家最大客戶占銷貨淨額（臺慶科|三集瑞|千如）",
+      "kind": "set",
+      "match": true,
+      "original": "15.73%|20.73%|47.09%"
+    }
+  ],
+  "conclusion": "unverified",
+  "independence": {
+    "class": "independent",
+    "code": "different_source"
+  },
+  "input_fingerprint": "b354766623cb528499624eed59fef253319e390c0f6780aeeeb0a012dcb710d4",
+  "missing": [
+    "三家公司 2025 年報原件與頁碼（B-CUSTOMER）",
+    "同年度、同分母的原文證據",
+    "S12 是內部整理，不是年報原件"
+  ],
+  "notes": "驗證者為 Claude Code 上的 agent，與來件（claude.ai 聊天）不同平台、不同 session，也沒有寫過來件；但同為 Claude 系列模型，本筆結論是 unverified，不倚賴獨立性。只讀本 repo 已保管的快照，沒有上網取官方原件。",
+  "order_id": "wo-754472ef9366768fcfead81cdc9e1e6e",
+  "original": {
+    "as_of": "2025-12-31",
+    "class_declared": "custody_snapshot",
+    "custody_id": "S12",
+    "evidence_level": "custody_snapshot",
+    "file_bytes": 15277,
+    "file_sha256": "9889f3d7b701f5a09bf84ddb3425d0dadb8d08edee9a7e9abcc3e5ccf75c9cb6",
+    "locator": "S12 peer-deep-dive 表（最大客戶占銷貨淨額）",
+    "published_at": null,
+    "publisher": null,
+    "retrieved_at": null,
+    "url": null
+  },
+  "period_alignment": "same_period",
+  "pr_eligible": false,
+  "prev_record_sha256": "4c0079f445ab23777e4bcd54b53fbce3554978a89b2be397b46f6b0bdf9d6aba",
+  "reason": "custody_snapshot_matches_only",
+  "record_id": "v-1212540d801d4c7484558eff7e27bedb",
+  "record_sha256": "a8fb1e3432e42f42cb357cc4c173dc4dc61a4c125eec607dece50df059b46f32",
+  "recorded_at": "2026-11-18T21:37:35.534102+00:00",
+  "schema": "rs.verification-record/v1",
+  "seq": 4,
+  "verifier": {
+    "handle": "rs40-claude-code-agent",
+    "kind": "agent",
+    "platform": "claude-code",
+    "relationship": "none",
+    "session_id": "cb4b33a6-e9df-41b6-962f-573c89044b2c"
+  }
+}

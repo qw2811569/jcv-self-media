@@ -1,0 +1,55 @@
+{
+  "adoption": false,
+  "assertion_id": "F-BLIND-B-P4-FG",
+  "assertion_type": "package_fidelity",
+  "blockers": [],
+  "claimed_as_of": null,
+  "comparisons": [
+    {
+      "claimed": "是",
+      "diff": null,
+      "field": "盲點 B-P4-FG 涵蓋 RS24-A-03",
+      "kind": "text",
+      "match": true,
+      "original": "是"
+    }
+  ],
+  "conclusion": "verified",
+  "independence": {
+    "class": "independent",
+    "code": "different_source"
+  },
+  "input_fingerprint": "4fd187ad178d991b958fc6b9e57d4e26e0bb747562f3006ad3c5b696271a772e",
+  "missing": [],
+  "notes": "固定包忠實度機械比對；只證 finding 引用與固定包相符，不證官方原件。",
+  "order_id": "wo-fbf5cb60147c713994111727de7c4d97",
+  "original": {
+    "as_of": null,
+    "class_declared": "release_payload",
+    "custody_id": null,
+    "evidence_level": "release_payload",
+    "file_bytes": 6058,
+    "file_sha256": "3d0d2e90a943e7f98b8f876cb6dc86198fda9d295f243b3e4dc71cef8b06aaf5",
+    "locator": "projection.json#blindspots[id=B-P4-FG].affected_claims",
+    "published_at": null,
+    "publisher": null,
+    "retrieved_at": null,
+    "url": null
+  },
+  "period_alignment": "not_applicable",
+  "pr_eligible": false,
+  "prev_record_sha256": "b5ae4634bfb7fe42b74b135fe121cdcd74f920bdc7986bf81097e53bcceb1413",
+  "reason": "verified_all_match",
+  "record_id": "v-082f930577d94f82a59ce15bdeef8c2b",
+  "record_sha256": "dd4b6aa49c3620e9f97b79b95ec6d433f6d7b06db5a91c5a65fa152c5ff07762",
+  "recorded_at": "2026-11-18T21:37:22.116217+00:00",
+  "schema": "rs.verification-record/v1",
+  "seq": 3,
+  "verifier": {
+    "handle": "rs-verification-autocheck",
+    "kind": "tool",
+    "platform": "none",
+    "relationship": "none",
+    "session_id": null
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "adoption": false,
+  "assertion_id": "X-OFFICIAL",
+  "assertion_type": "external_fact",
+  "blockers": [
+    "custody_snapshot_matches_only"
+  ],
+  "claimed_as_of": "2026-06-30",
+  "comparisons": [
+    {
+      "claimed": "911645",
+      "diff": null,
+      "field": "分子 2026H1（仟元）",
+      "kind": "number",
+      "match": true,
+      "original": "911645"
+    },
+    {
+      "claimed": "1259410",
+      "diff": null,
+      "field": "分母 2025H1（仟元）",
+      "kind": "number",
+      "match": true,
+      "original": "1259410"
+    },
+    {
+      "claimed": "-27.61",
+      "diff": null,
+      "field": "年減幅（%）",
+      "kind": "number",
+      "match": true,
+      "original": "-27.61"
+    }
+  ],
+  "conclusion": "unverified",
+  "independence": {
+    "class": "independent",
+    "code": "different_source"
+  },
+  "input_fingerprint": "cd37459ba93e7b850b1556e4697a3803ad3669e0ded48b4f432bfa6928d83453",
+  "missing": [
+    "官方 MOPS 營收原表 bytes 與首次可用時間（B-OFFICIAL-REV）",
+    "算術符合只證固定輸入，不證來源真值"
+  ],
+  "notes": "驗證者為 Claude Code 上的 agent，與來件（claude.ai 聊天）不同平台、不同 session，也沒有寫過來件；但同為 Claude 系列模型，本筆結論是 unverified，不倚賴獨立性。只讀本 repo 已保管的快照，沒有上網取官方原件。",
+  "order_id": "wo-fbf5cb60147c713994111727de7c4d97",
+  "original": {
+    "as_of": "2026-06",
+    "class_declared": "custody_snapshot",
+    "custody_id": "S08",
+    "evidence_level": "custody_snapshot",
+    "file_bytes": 3322,
+    "file_sha256": "a4d23f688470b49b76b86e07d68b5a261d3e740dd2d8dc2138fb53ba417227a6",
+    "locator": "S08 月營收快照加總後以 ROUND_HALF_UP 至 0.01 重算",
+    "published_at": null,
+    "publisher": null,
+    "retrieved_at": null,
+    "url": null
+  },
+  "period_alignment": "same_period",
+  "pr_eligible": false,
+  "prev_record_sha256": "dd4b6aa49c3620e9f97b79b95ec6d433f6d7b06db5a91c5a65fa152c5ff07762",
+  "reason": "custody_snapshot_matches_only",
+  "record_id": "v-122d349cd4ef49688de1500673f77650",
+  "record_sha256": "c199c6df7f5981f85d403661319cc63d89dac8b9dbe686e90256f400f89aa042",
+  "recorded_at": "2026-11-18T21:37:35.653277+00:00",
+  "schema": "rs.verification-record/v1",
+  "seq": 4,
+  "verifier": {
+    "handle": "rs40-claude-code-agent",
+    "kind": "agent",
+    "platform": "claude-code",
+    "relationship": "none",
+    "session_id": "cb4b33a6-e9df-41b6-962f-573c89044b2c"
+  }
+}
