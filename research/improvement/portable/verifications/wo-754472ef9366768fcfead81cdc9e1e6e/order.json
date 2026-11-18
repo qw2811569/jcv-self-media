@@ -24,6 +24,7 @@
     },
     {
       "assertion_id": "X-OFFICIAL",
+      "claim_statement": "依既有2025年報摘要，最大客戶占銷貨淨額：臺慶科15.73%、三集瑞20.73%、千如47.09%。",
       "claimed_as_of": "2025-12-31",
       "expected_original": {
         "custody_hints": [
@@ -45,15 +46,17 @@
     }
   ],
   "claim_key": "RS24-A-02",
-  "created_at": "2026-11-18T21:37:21.659572+00:00",
+  "created_at": "2026-11-18T21:47:04.245609+00:00",
   "not_proven": [
     "驗證者代稱與關係是驗證者自述；工具只檢查它與收據已知的來件身分是否衝突，不證實身分",
     "publisher_original 的『確實來自發行者』是驗證者聲明；工具只證檔案 SHA-256 與比對結果",
     "核實結果不等於採用；pr_eligible、研究規則與已發布包均未更動",
-    "custody_snapshot 只證本 repo 已保管快照；不證官方原件相同"
+    "custody_snapshot 只證本 repo 已保管快照；不證官方原件相同",
+    "外部事實的比對列由驗證者選；工具只檢查宣稱值確實出自該主張文字，不證已涵蓋主張的全部數字",
+    "鏈尾錨點只擋單方刪尾；能同時改紀錄與錨點的人只能靠 Git 歷史發現"
   ],
   "order_id": "wo-754472ef9366768fcfead81cdc9e1e6e",
-  "order_sha256": "c5cc4e75a2f84858552218ae585e7b06c093f5e3cb0d3b3392bb3c2cb98c63ba",
+  "order_sha256": "71b959ff663e698b888de2ae91187e915cd819ea000ad6582b85db6e2cbe175a",
   "package": {
     "claimed": {
       "origin": "platform-self-report",

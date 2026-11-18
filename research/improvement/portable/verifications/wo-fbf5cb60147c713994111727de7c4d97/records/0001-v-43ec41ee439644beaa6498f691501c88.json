@@ -1,17 +1,17 @@
 {
   "adoption": false,
-  "assertion_id": "F-STATUS-snapshot_matches_claim",
+  "assertion_id": "F-STATUS-calculation_matches",
   "assertion_type": "package_fidelity",
   "blockers": [],
   "claimed_as_of": null,
   "comparisons": [
     {
-      "claimed": "snapshot_matches_claim",
+      "claimed": "calculation_matches",
       "diff": null,
-      "field": "RS24-A-01 的 ledger 狀態",
+      "field": "RS24-A-03 的 ledger 狀態",
       "kind": "text",
       "match": true,
-      "original": "snapshot_matches_claim"
+      "original": "calculation_matches"
     }
   ],
   "conclusion": "verified",
@@ -19,10 +19,10 @@
     "class": "independent",
     "code": "different_source"
   },
-  "input_fingerprint": "75873aec12edee17c97d8a56a689568b51d01f2aa33e4d4a4ac26398b27c2579",
+  "input_fingerprint": "332c97a81c38d4e2b27d4ab04f85cd87a24bb748a9b013c3ce3f33babfe1103a",
   "missing": [],
   "notes": "固定包忠實度機械比對；只證 finding 引用與固定包相符，不證官方原件。",
-  "order_id": "wo-2be894b06dcb3a50d6ea7a759d8d5236",
+  "order_id": "wo-fbf5cb60147c713994111727de7c4d97",
   "original": {
     "as_of": null,
     "class_declared": "release_payload",
@@ -30,7 +30,7 @@
     "evidence_level": "release_payload",
     "file_bytes": 6058,
     "file_sha256": "3d0d2e90a943e7f98b8f876cb6dc86198fda9d295f243b3e4dc71cef8b06aaf5",
-    "locator": "projection.json#ledger_summary.checks[claim_id=RS24-A-01].status",
+    "locator": "projection.json#ledger_summary.checks[claim_id=RS24-A-03].status",
     "published_at": null,
     "publisher": null,
     "retrieved_at": null,
@@ -40,9 +40,9 @@
   "pr_eligible": false,
   "prev_record_sha256": null,
   "reason": "verified_all_match",
-  "record_id": "v-3009494d4d814a578185bf1cdb53b150",
-  "record_sha256": "91190eb30f06748b21a6ee6677e0036896e8c8359820b183f6a06a93b7c7c43a",
-  "recorded_at": "2026-11-18T21:37:21.854606+00:00",
+  "record_id": "v-43ec41ee439644beaa6498f691501c88",
+  "record_sha256": "291b787be4964d181540d2706fea0cc85c7c018d640388925dcb503ecb88f297",
+  "recorded_at": "2026-11-18T21:47:04.673839+00:00",
   "schema": "rs.verification-record/v1",
   "seq": 1,
   "verifier": {

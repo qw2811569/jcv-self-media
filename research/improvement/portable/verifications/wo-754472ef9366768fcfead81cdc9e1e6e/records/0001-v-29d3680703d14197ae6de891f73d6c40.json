@@ -40,9 +40,9 @@
   "pr_eligible": false,
   "prev_record_sha256": null,
   "reason": "verified_all_match",
-  "record_id": "v-f47ef56af42b4e7ab58ebf6c1c7dc140",
-  "record_sha256": "0e5bb2495c566759d51a5eb485511f547308c74a519a942c08d7ba451ca1e71a",
-  "recorded_at": "2026-11-18T21:37:21.964503+00:00",
+  "record_id": "v-29d3680703d14197ae6de891f73d6c40",
+  "record_sha256": "e0ebc9f7ed72dc42ad571cbded8de836e4a89018a5fe793e2ec131d39ebf5a58",
+  "recorded_at": "2026-11-18T21:47:04.552111+00:00",
   "schema": "rs.verification-record/v1",
   "seq": 1,
   "verifier": {

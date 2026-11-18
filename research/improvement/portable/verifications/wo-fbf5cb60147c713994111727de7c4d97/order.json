@@ -24,6 +24,7 @@
     },
     {
       "assertion_id": "X-OFFICIAL",
+      "claim_statement": "(911645/1259410-1)×100 以 ROUND_HALF_UP 至二位為 -27.61%。",
       "claimed_as_of": "2026-06-30",
       "expected_original": {
         "custody_hints": [
@@ -49,15 +50,17 @@
     }
   ],
   "claim_key": "RS24-A-03",
-  "created_at": "2026-11-18T21:37:21.668079+00:00",
+  "created_at": "2026-11-18T21:47:04.255009+00:00",
   "not_proven": [
     "驗證者代稱與關係是驗證者自述；工具只檢查它與收據已知的來件身分是否衝突，不證實身分",
     "publisher_original 的『確實來自發行者』是驗證者聲明；工具只證檔案 SHA-256 與比對結果",
     "核實結果不等於採用；pr_eligible、研究規則與已發布包均未更動",
-    "custody_snapshot 只證本 repo 已保管快照；不證官方原件相同"
+    "custody_snapshot 只證本 repo 已保管快照；不證官方原件相同",
+    "外部事實的比對列由驗證者選；工具只檢查宣稱值確實出自該主張文字，不證已涵蓋主張的全部數字",
+    "鏈尾錨點只擋單方刪尾；能同時改紀錄與錨點的人只能靠 Git 歷史發現"
   ],
   "order_id": "wo-fbf5cb60147c713994111727de7c4d97",
-  "order_sha256": "eb0e6013429a1161cd039bf3beec7769eba75c0d5c6bd5a9b6202f562bf80c6f",
+  "order_sha256": "cfdc9839580c4533f1119babfcf399da00950741c606c8b6bbac6bf7c20becc3",
   "package": {
     "claimed": {
       "origin": "platform-self-report",

@@ -106,7 +106,7 @@ class Base(unittest.TestCase):
         return str(caught.exception)
 
     def chain(self, order_id):
-        return verification.load_chain(self.repo / ".tmp/feedback-verification/records" / order_id, order_id)
+        return verification.private_chain(self.repo / ".tmp/feedback-verification", order_id)
 
 
 class OrderTests(Base):
@@ -265,10 +265,83 @@ class AutocheckTests(Base):
         self.assertEqual(self.refused(data), "conclusion_exceeds_evidence_verified")
 
 
+class FidelityBindingTests(Base):
+    def setUp(self):
+        super().setUp()
+        self.order = self.orders(self.checkpoint_receipt(), finding="RS24-A-01")[0]
+        self.oid = self.order["order_id"]
+        self.projection = self.repo / self.order["package_release_file"]["projection_path"]
+
+    def fidelity(self, rows, who=None, assertion="F-BLIND-B-P4-FG", conclusion="verified", reason="verified_all_match"):
+        orig = original(self.projection, "release_payload", url=None, publisher=None, retrieved_at=None, as_of=None)
+        return submission(self.oid, assertion, who or verifier("human-checker"), orig, rows, conclusion, reason)
+
+    def test_irrelevant_row_with_correct_file_cannot_verify_or_contradict(self):
+        row = {"field": "irrelevant", "kind": "text", "claimed": "x", "original": "x"}
+        self.assertEqual(self.refused(self.fidelity([row])), "comparison_not_bound_to_assertion")
+        odd = dict(row, original="y")
+        self.assertEqual(self.refused(self.fidelity([odd], conclusion="contradicted",
+                                                    reason="contradicted_same_period")),
+                         "comparison_not_bound_to_assertion")
+        self.assertEqual(self.chain(self.oid), [])
+
+    def test_tool_derived_row_is_the_only_accepted_row(self):
+        assertion = [a for a in self.order["assertions"] if a["assertion_id"] == "F-BLIND-B-P4-FG"][0]
+        derived = verification.fidelity_row(self.order, assertion, json.loads(self.projection.read_bytes()))
+        record = self.record(self.fidelity([derived]))
+        self.assertEqual(record["conclusion"], "verified")
+        self.assertEqual(record["comparisons"][0]["original"], "是")
+
+    def test_tool_kind_cannot_verify_external_facts(self):
+        row = {"field": "x", "kind": "text", "claimed": "911645", "original": "911645"}
+        data = submission(self.oid, "X-OFFICIAL", verifier("rs-verification-autocheck", "tool"),
+                          original(S08, "publisher_original", as_of="2026-06"), [row], "unverified",
+                          "verifier_judgment", ["官方原表"])
+        self.assertEqual(self.refused(data), "tool_not_allowed_for_external_fact")
+
+    def test_tampered_projection_copy_gets_no_release_level(self):
+        copy_path = self.file("projection.json", self.projection.read_bytes().replace(b"RS24-A-01", b"RS24-A-0X", 1))
+        orig = original(copy_path, "release_payload", url=None, publisher=None, retrieved_at=None, as_of=None)
+        data = submission(self.oid, "F-BLIND-B-P4-FG", verifier("human-checker"), orig, [], "unverified",
+                          "original_not_obtained", ["固定包原檔"])
+        self.assertEqual(self.record(data)["original"]["evidence_level"], "none")
+
+
+class PeriodAndIndependenceTests(unittest.TestCase):
+    def test_alignment_requires_matching_coverage(self):
+        a = verification.alignment
+        self.assertEqual(a("2026-11", "2026-11"), "same_period")
+        self.assertEqual(a("2026-06-30", "2026-06"), "same_period")  # 單日時點：只比截止日
+        self.assertEqual(a("2026-06-30", "2026H1"), "same_period")
+        self.assertEqual(a("2025", "2025Q4"), "unknown")  # 全年 ≠ 單季，即使截止日相同
+        self.assertEqual(a("2026H1", "2026-06"), "unknown")
+        self.assertEqual(a("2026Q1", "2026Q2"), "original_newer")
+        self.assertEqual(a("2026Q2", "2026Q1"), "original_older")
+        self.assertEqual(a("2026-11", "2026"), "original_newer")
+        self.assertEqual(a(None, "2026-11"), "unknown")
+        self.assertEqual(a("2026-02-30", "2026-11"), "unknown")
+
+    def test_platform_aliases_do_not_defeat_independence(self):
+        producer = {"platform": "ChatGPT", "run_id": "r", "export_or_checkpoint_id": "e"}
+        for name in ("chatgpt.com", "https://chatgpt.com/", "ChatGPT (web)", "chat.openai.com", "OpenAI", " CHATGPT "):
+            who = verifier("agent-x", "agent", name)
+            self.assertEqual(verification.classify_independence(who, producer)[0], "weak_same_platform", name)
+        claude = {"platform": "claude.ai", "run_id": "r", "export_or_checkpoint_id": "e"}
+        for name in ("Claude", "claude.com", "claude.ai/new", "Claude Web"):
+            self.assertEqual(verification.classify_independence(verifier("a", "agent", name), claude)[0],
+                             "weak_same_platform", name)
+        self.assertEqual(verification.classify_independence(verifier("a", "agent", "claude-code"), claude)[0],
+                         "independent")
+        self.assertEqual(verification.classify_independence(verifier("a", "agent", "codex"), producer)[0],
+                         "independent")
+
+
 class RecordTests(Base):
     def setUp(self):
         super().setUp()
-        (self.order,) = self.orders(self.feedback_receipt())
+        data = test_intake.fake_feedback()
+        data["items"][0]["observation"] = "假資料的欄名可能混淆，尚未核實；宣稱數字 100、911645、911646，指紋 " + "f" * 64 + "。"
+        (self.order,) = self.orders(self.feedback_receipt(data))
         self.oid = self.order["order_id"]
 
     def submit(self, who=None, orig=None, rows=None, conclusion="verified", reason="verified_all_match",
@@ -344,6 +417,38 @@ class RecordTests(Base):
         path = self.file()
         self.assertEqual(self.refused(self.submit(orig=original(path, as_of=None))), "conclusion_exceeds_evidence_verified")
         self.assertEqual(self.refused(self.submit(orig=original(path, as_of="unknown"))), "input_original")
+
+    def test_irrelevant_comparison_rows_are_refused_for_every_conclusion(self):
+        path = self.file()
+        bad = [{"field": "irrelevant", "kind": "text", "claimed": "xx", "original": "xx"}]
+        self.assertEqual(self.refused(self.submit(orig=original(path), rows=bad)), "comparison_not_bound_to_claim")
+        bad2 = [{"field": "irrelevant", "kind": "text", "claimed": "xx", "original": "yy"}]
+        self.assertEqual(self.refused(self.submit(orig=original(path), rows=bad2, conclusion="contradicted",
+                                                  reason="contradicted_same_period")), "comparison_not_bound_to_claim")
+        short = [number_row("1", "1")]  # 太短的宣稱值不算綁定
+        self.assertEqual(self.refused(self.submit(orig=original(path), rows=short)), "comparison_not_bound_to_claim")
+        parts = [{"field": "兩值", "kind": "set", "claimed": "100|無此值", "original": "100|無此值"}]
+        self.assertEqual(self.refused(self.submit(orig=original(path), rows=parts)), "comparison_not_bound_to_claim")
+        self.assertEqual(self.chain(self.oid), [])
+
+    def test_verified_cannot_carry_unresolved_missing_evidence(self):
+        path = self.file()
+        self.assertEqual(self.refused(self.submit(orig=original(path), missing=["尚未核查真正主張"])),
+                         "conclusion_exceeds_evidence_verified")
+
+    def test_verified_needs_notes_when_producer_declared_contradictions(self):
+        data = test_intake.fake_feedback()
+        data["export_id"] = "fake-export-2"
+        item = data["items"][0]
+        item.update(id="fake-item-2", contradictions=["來源 A 與來源 B 數字不同"],
+                    observation="宣稱數字 100，假資料。")
+        (order,) = self.orders(self.feedback_receipt(data))
+        path = self.file()
+        sub = submission(order["order_id"], "S1", verifier(), original(path), [number_row()], "verified",
+                         "verified_all_match")
+        self.assertEqual(self.refused(sub), "verified_needs_notes_on_declared_contradictions")
+        sub["notes"] = "已逐項處置：來源 B 為修訂版，與宣稱同期者為來源 A。"
+        self.assertEqual(self.record(sub)["conclusion"], "verified")
 
     def test_unavailable_original_stays_unverified_with_missing_list(self):
         self.assertEqual(self.refused(self.submit(orig=False)), "conclusion_exceeds_evidence_verified")
@@ -460,6 +565,34 @@ class RecordTests(Base):
         with self.assertRaises(ValueError):
             self.chain(self.oid)
 
+    def test_deleting_chain_tail_or_whole_chain_or_anchor_is_detected(self):
+        path = self.file()
+        self.record(self.submit(orig=original(path), conclusion="unverified", reason="verifier_judgment",
+                                missing=["第二來源"]))
+        self.record(self.submit(who=verifier("second-human"), orig=original(path), rows=[number_row("100", "7")],
+                                conclusion="contradicted", reason="contradicted_same_period"))
+        store = self.repo / ".tmp/feedback-verification"
+        directory, head = store / "records" / self.oid, store / "heads" / (self.oid + ".json")
+        last = sorted(directory.glob("*.json"))[-1]
+        saved, saved_head = last.read_bytes(), head.read_bytes()
+        last.unlink()  # 刪掉尾筆（矛盾紀錄），讓前面的 unverified 恢復有效
+        with self.assertRaises(ValueError):
+            self.chain(self.oid)
+        with self.assertRaises(ValueError):
+            verification.lookup(self.repo, claim="fake-claim")
+        last.write_bytes(saved)
+        shutil.rmtree(directory)
+        with self.assertRaises(ValueError):
+            self.chain(self.oid)
+        directory.mkdir(mode=0o700)
+        last.write_bytes(saved)
+        head.unlink()
+        with self.assertRaises(ValueError):
+            self.chain(self.oid)
+        head.write_bytes(saved_head)
+        with self.assertRaises(ValueError):  # 只剩尾筆：seq 不連續
+            self.chain(self.oid)
+
     def test_conflicting_independent_records_become_disputed_not_overwritten(self):
         path = self.file()
         self.record(self.submit(orig=original(path)))
@@ -524,7 +657,8 @@ class LookupAndExportTests(Base):
         self.record(submission(order["order_id"], "X-OFFICIAL", verifier("human-v"), None, [], "unverified",
                                "original_not_obtained", ["官方原件"]))
         again = verification.export_order(self.repo, order["order_id"])
-        self.assertEqual(len(again["new_files"]), 1)
+        self.assertEqual(len(again["new_files"]), 2)  # 新紀錄一筆＋前進的錨點
+        self.assertIn("head.json", again["new_files"])
         # 已匯出檔被改動：拒絕覆寫。
         target = next((directory / "records").glob("0001-*.json"))
         target.write_bytes(target.read_bytes() + b" ")
@@ -532,6 +666,29 @@ class LookupAndExportTests(Base):
             verification.export_order(self.repo, order["order_id"])
         with self.assertRaises(ValueError):
             verification.verify_export(directory)
+
+    def test_exported_chain_tail_deletion_and_anchor_rollback_are_detected(self):
+        order = self.orders(self.checkpoint_receipt(), finding="RS24-A-01")[0]
+        verification.autocheck(self.repo, order["order_id"])
+        directory = self.repo / verification.export_order(self.repo, order["order_id"])["directory"]
+        self.assertEqual(verification.verify_export(directory)[2]["counts"]["verified"], 3)
+        last = sorted((directory / "records").glob("*.json"))[-1]
+        saved = last.read_bytes()
+        last.unlink()
+        with self.assertRaises(ValueError):
+            verification.verify_export(directory)
+        last.write_bytes(saved)
+        head = directory / "head.json"
+        saved_head = head.read_bytes()
+        head.unlink()
+        with self.assertRaises(ValueError):
+            verification.verify_export(directory)
+        head.write_bytes(intake.encoded({"order_id": order["order_id"], "records": 9, "head_sha256": "0" * 64}))
+        with self.assertRaises(verification.Refused) as caught:
+            verification.export_order(self.repo, order["order_id"])
+        self.assertEqual(str(caught.exception), "export_rollback")
+        head.write_bytes(saved_head)
+        self.assertEqual(verification.verify_export(directory)[2]["counts"]["verified"], 3)
 
     def test_feedback_item_order_never_exports(self):
         (order,) = self.orders(self.feedback_receipt())

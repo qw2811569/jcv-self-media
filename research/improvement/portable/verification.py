@@ -48,6 +48,8 @@ NOT_PROVEN = [
     "publisher_original 的『確實來自發行者』是驗證者聲明；工具只證檔案 SHA-256 與比對結果",
     "核實結果不等於採用；pr_eligible、研究規則與已發布包均未更動",
     "custody_snapshot 只證本 repo 已保管快照；不證官方原件相同",
+    "外部事實的比對列由驗證者選；工具只檢查宣稱值確實出自該主張文字，不證已涵蓋主張的全部數字",
+    "鏈尾錨點只擋單方刪尾；能同時改紀錄與錨點的人只能靠 Git 歷史發現",
 ]
 MAX_FILE_BYTES = 256 * 1024 * 1024
 
@@ -56,13 +58,14 @@ class Refused(ValueError):
     """可對人說明的拒絕；訊息只含固定代碼，不含來件文字。"""
 
 
-HASH_TOKEN = re.compile(r"(?<![A-Za-z0-9_-])[0-9a-f]{32,64}(?![A-Za-z0-9_-])")
+HASH_TOKEN = re.compile(r"(?<![A-Za-z0-9_-])(?:(?:wo|v|r)-)?[0-9a-f]{32,64}(?![A-Za-z0-9_-])")
 
 
 def safe_scan(text):
     """intake.scan，但先遮掉獨立的 32～64 位十六進位指紋。
 
-    指紋偶爾會含連續 16 個數字而撞上卡號樣式（假陽性）；有前綴的字串（如 sk-…）不遮，仍會被攔。
+    指紋偶爾會含連續 16 個數字而撞上卡號樣式（假陽性）；工單、紀錄、收據 ID（wo-／v-／r- 加十六進位）一併遮；
+    其他前綴的字串（如 sk-…）不遮，仍會被攔。
     """
     return intake.scan(HASH_TOKEN.sub("HASH", text))
 
@@ -130,15 +133,18 @@ def valid_period(value):
 
 
 def alignment(claimed, original):
-    """比資料截止日（期間的迄日）；無法解析就如實回 unknown，不猜。
+    """新舊資料期間的關係；無法解析或涵蓋區間不同就如實回 unknown，不猜。
 
-    月、季、半年與累計值的『截至』都以迄日為準；涵蓋範圍是否一致交給逐欄比對。
+    兩邊都是區間時必須整段相同才算同期（全年 ≠ 單季）；任一邊是單日時點（如『截至 2026-06-30』
+    的累計值）只比截止日。
     """
     a, b = period_span(claimed), period_span(original)
     if a is None or b is None:
         return "unknown"
-    if a[1] == b[1]:
+    if a == b:
         return "same_period"
+    if a[1] == b[1]:
+        return "same_period" if (a[0] == a[1] or b[0] == b[1]) else "unknown"
     return "original_newer" if b[1] > a[1] else "original_older"
 
 
@@ -187,7 +193,7 @@ def locked_store(repo):
         raise ValueError("unsafe_tmp_directory")
     store = tmp / "feedback-verification"
     intake.private_dir(store)
-    for sub in ("orders", "records"):
+    for sub in ("orders", "records", "heads"):
         intake.private_dir(store / sub)
     fd = os.open(store / ".lock", os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o600)
     with os.fdopen(fd, "rb") as lock:
@@ -214,23 +220,52 @@ def record_digest(record):
     return intake.fingerprint(body)
 
 
-def load_chain(records_dir, order_id):
-    """逐筆驗 seq、前筆指紋、檔名與自身指紋；任何缺口或改動都 fail closed。"""
+def head_digest(order_id, chain):
+    return {"order_id": order_id, "records": len(chain), "head_sha256": chain[-1]["record_sha256"] if chain else None}
+
+
+def load_chain(records_dir, order_id, head=None, exact=False):
+    """逐筆驗 seq、前筆指紋、檔名與自身指紋；任何缺口或改動都 fail closed。
+
+    head 是另存的鏈尾錨點（筆數與鏈尾指紋）：少於錨點筆數＝尾端被刪或整條鏈消失，拒絕回退。
+    exact=True 用於已提交匯出，筆數必須與錨點完全相同；私密區允許比錨點多一筆（寫入中斷）。
+    """
     chain, previous = [], None
-    if not records_dir.exists():
-        return chain
     if records_dir.is_symlink():
         raise ValueError("unsafe_history")
-    for seq, path in enumerate(sorted(p for p in records_dir.glob("*.json")), 1):
-        record = read_json(path, canonical=True)
-        if (record.get("schema") != RECORD_SCHEMA or record.get("order_id") != order_id
-                or record.get("seq") != seq or record.get("prev_record_sha256") != previous
-                or record.get("record_sha256") != record_digest(record)
-                or path.name != f"{seq:04d}-{record['record_id']}.json"):
-            raise ValueError("record_chain_integrity")
-        chain.append(record)
-        previous = record["record_sha256"]
+    if records_dir.exists():
+        for seq, path in enumerate(sorted(p for p in records_dir.glob("*.json")), 1):
+            record = read_json(path, canonical=True)
+            if (record.get("schema") != RECORD_SCHEMA or record.get("order_id") != order_id
+                    or record.get("seq") != seq or record.get("prev_record_sha256") != previous
+                    or record.get("record_sha256") != record_digest(record)
+                    or path.name != f"{seq:04d}-{record['record_id']}.json"):
+                raise ValueError("record_chain_integrity")
+            chain.append(record)
+            previous = record["record_sha256"]
+    if head is not None:
+        if head.is_file():
+            anchor = read_json(head, canonical=True)
+            if (set(anchor) != {"order_id", "records", "head_sha256"} or anchor["order_id"] != order_id
+                    or type(anchor["records"]) is not int or not 0 <= anchor["records"] <= len(chain)
+                    or (exact and anchor["records"] != len(chain))):
+                raise ValueError("record_chain_rolled_back")
+            if anchor["records"] and chain[anchor["records"] - 1]["record_sha256"] != anchor["head_sha256"]:
+                raise ValueError("record_chain_rolled_back")
+        elif chain or exact:
+            raise ValueError("record_chain_head_missing")
     return chain
+
+
+def private_chain(store, order_id):
+    return load_chain(store / "records" / order_id, order_id, store / "heads" / (order_id + ".json"))
+
+
+def write_head(path, anchor):
+    """原子換新錨點；先寫暫存再 rename，鏈尾只會往前。"""
+    pending = path.with_name(path.name + ".pending-" + uuid.uuid4().hex)
+    intake.private_write(pending, intake.encoded(anchor))
+    os.replace(pending, path)
 
 
 def load_order(path):
@@ -359,6 +394,7 @@ def checkpoint_assertions(repo, receipt, data, finding):
         "assertion_id": "X-OFFICIAL", "type": "external_fact",
         "text": f"{claim_id} 的主張基礎須有公開官方原件支持：{claim['public_question']}",
         "claimed_as_of": observed if period_span(observed) else None,
+        "claim_statement": ledger.get("statement"),
         "expected_original": {"public_sources": claim["public_sources"],
                               "custody_hints": custody_hints(repo, ledger)},
         "package_blindspots": [b["summary"] for b in projection["blindspots"] if claim_id in b["affected_claims"]]})
@@ -483,6 +519,18 @@ def normalize_handle(value):
     return canon_text(value).casefold() if isinstance(value, str) else ""
 
 
+def platform_key(value):
+    """平台寫法正規化；chatgpt.com、ChatGPT (web) 都是同一平台。裸 claude 保守當 claude.ai。"""
+    text = canon_text(value).casefold() if isinstance(value, str) else ""
+    text = re.sub(r"^https?://", "", text).strip("/ ")
+    text = re.sub(r"^www\.", "", text)
+    if text in ("openai", "chat.openai.com") or text.startswith("chatgpt"):
+        return "chatgpt"
+    if text in ("claude", "claude.com", "claude web") or text.startswith("claude.ai"):
+        return "claude.ai"
+    return text
+
+
 def classify_independence(verifier, producer):
     """回 (class, code)。class: independent / weak_same_platform / rejected。"""
     ids = {normalize_handle(producer.get(k)) for k in ("run_id", "export_or_checkpoint_id")} - {""}
@@ -491,7 +539,7 @@ def classify_independence(verifier, producer):
     for key in ("handle", "session_id"):
         if normalize_handle(verifier.get(key)) in ids:
             return "rejected", "matches_producer_identity"
-    platform, known = normalize_handle(verifier["platform"]), normalize_handle(producer.get("platform"))
+    platform, known = platform_key(verifier["platform"]), platform_key(producer.get("platform"))
     if verifier["relationship"] == "same_platform_other_session" or (known and platform == known):
         return "weak_same_platform", "same_platform_other_session"
     if verifier["kind"] == "agent" and not known:
@@ -540,17 +588,74 @@ def validate_input(data):
     return data
 
 
+def bind_text(value):
+    return unicodedata.normalize("NFKC", value).replace(",", "").replace(" ", "")
+
+
+def claim_text(order, assertion):
+    """比對列的『宣稱值』必須出自這份主張文字；否則可用無關的 x==x 騙過逐項比對。"""
+    parts = [assertion.get("text") or "", assertion.get("claim_statement") or "",
+             order["subject"]["observation"], assertion.get("claimed_as_of") or ""]
+    todo = [assertion.get("expected_original")]
+    while todo:
+        node = todo.pop()
+        if isinstance(node, str):
+            parts.append(node)
+        elif isinstance(node, dict):
+            todo.extend(node.values())
+        elif isinstance(node, list):
+            todo.extend(node)
+    return bind_text("\n".join(parts))
+
+
+def rows_bound(rows, text):
+    for row in rows:
+        pieces = row["claimed"].split("|") if row["kind"] == "set" else [row["claimed"]]
+        if any(len(bind_text(piece)) < 2 or bind_text(piece) not in text for piece in pieces):
+            return False
+    return True
+
+
+def read_small(path, limit=8 * 1024 * 1024):
+    """固定包 projection 很小；讀位元組並以同一份位元組算 SHA，避免檢查後被換檔。"""
+    sha, size = sha_file(path, limit)
+    raw = Path(path).read_bytes()
+    if hashlib.sha256(raw).hexdigest() != sha or len(raw) != size:
+        raise Refused("original_file_changed_while_reading")
+    return raw, sha
+
+
+def fidelity_row(order, assertion, projection):
+    """固定包忠實度的唯一比對列：值由工具從固定包讀出，驗證者不能自填。"""
+    claim_id = order["subject"]["claim_id"]
+    try:
+        if assertion["assertion_id"].startswith("F-STATUS-"):
+            rows = [c for c in projection["ledger_summary"]["checks"] if c["claim_id"] == claim_id]
+            actual = rows[0]["status"] if len(rows) == 1 else "（包內無此筆）"
+            return {"field": f"{claim_id} 的 ledger 狀態", "kind": "text", "claimed": assertion["cited"],
+                    "original": actual}
+        spots = [b for b in projection["blindspots"] if b["id"] == assertion["cited"]]
+        if not spots:
+            actual = "否（包內無此盲點）"
+        else:
+            actual = "是" if claim_id in spots[0]["affected_claims"] else "否（包內 affected_claims 不含此筆）"
+        return {"field": f"盲點 {assertion['cited']} 涵蓋 {claim_id}", "kind": "text", "claimed": "是",
+                "original": actual}
+    except (KeyError, TypeError):
+        raise Refused("projection_unreadable")
+
+
 def evaluate(repo, order, assertion, data):
     """依證據算出『最多能下什麼結論』；驗證者的結論不得超過它。"""
     independence, code = classify_independence(data["verifier"], order["producer"])
     if independence == "rejected":  # 先擋自我核實，連原件都不碰
         raise Refused("verifier_not_independent_" + code)
+    if data["verifier"]["kind"] == "tool" and assertion["type"] != "package_fidelity":
+        raise Refused("tool_not_allowed_for_external_fact")
     original = data["original"]
     blockers, level, custody, file_sha, file_bytes = [], "none", None, None, None
+    submitted = [{k: r[k] for k in ("field", "kind", "claimed", "original")} for r in data["comparisons"]]
     rows = []
-    for row in data["comparisons"]:
-        match, diff = compare(row)
-        rows.append({**row, "match": match, "diff": diff})
     claimed_as_of = assertion.get("claimed_as_of")
     align = "not_applicable"
     if original is None:
@@ -596,6 +701,23 @@ def evaluate(repo, order, assertion, data):
                 blockers.append("original_older_than_claim")
             elif align == "unknown":
                 blockers.append("period_not_comparable")
+    if assertion["type"] == "package_fidelity":
+        if level == "release_payload":
+            raw, _ = read_small(original["file"])
+            try:
+                derived = fidelity_row(order, assertion, json.loads(raw))
+            except ValueError:
+                raise Refused("projection_unreadable")
+            if submitted != [derived]:
+                raise Refused("comparison_not_bound_to_assertion")
+            submitted = [derived]
+        else:
+            submitted = []  # 沒拿到固定包原檔，工具讀不出值；不收驗證者自填的列
+    elif not rows_bound(submitted, claim_text(order, assertion)):
+        raise Refused("comparison_not_bound_to_claim")
+    for row in submitted:
+        match, diff = compare(row)
+        rows.append({**row, "match": match, "diff": diff})
     if level != "none" and not rows:
         blockers.append("no_comparison")
     period_ok = align in ("same_period", "not_applicable")
@@ -603,7 +725,7 @@ def evaluate(repo, order, assertion, data):
     any_diff = any(not r["match"] for r in rows)
     can_contradict = level != "none" and period_ok and any_diff
     can_verify = (level in ("release_payload", "publisher_original") and period_ok and all_match
-                  and independence == "independent" and not blockers)
+                  and independence == "independent" and not blockers and not data["missing"])
     if level in ("release_payload", "publisher_original") and period_ok and all_match and independence != "independent":
         blockers.append("verifier_not_independent_enough")
     if level == "custody_snapshot" and period_ok and all_match and "custody_snapshot_matches_only" not in blockers:
@@ -639,6 +761,10 @@ def append_record(repo, data):
             raise Refused("conclusion_exceeds_evidence_contradicted")
         if conclusion == "unverified" and not data["missing"]:
             raise Refused("unverified_requires_missing")
+        if conclusion == "verified" and data["missing"]:
+            raise Refused("verified_with_unresolved_missing")
+        if conclusion == "verified" and order["subject"]["contradictions"] and not data["notes"]:
+            raise Refused("verified_needs_notes_on_declared_contradictions")
         if conclusion == "verified" and data["reason"] != "verified_all_match":
             raise Refused("reason_conclusion_mismatch")
         if conclusion == "contradicted" and data["reason"] != "contradicted_same_period":
@@ -647,7 +773,7 @@ def append_record(repo, data):
             raise Refused("reason_conclusion_mismatch")
         records_dir = store / "records" / order["order_id"]
         intake.private_dir(records_dir)
-        chain = load_chain(records_dir, order["order_id"])
+        chain = private_chain(store, order["order_id"])
         input_fp = intake.fingerprint({**data, "original": data["original"] and dict(data["original"], file=result["file_sha256"])})
         for old in chain:
             if old["input_fingerprint"] == input_fp:
@@ -673,6 +799,7 @@ def append_record(repo, data):
         }
         record["record_sha256"] = record_digest(record)
         intake.private_write(records_dir / f"{record['seq']:04d}-{record_id}.json", intake.encoded(record))
+        write_head(store / "heads" / (order["order_id"] + ".json"), head_digest(order["order_id"], chain + [record]))
         return record, True
 
 
@@ -687,7 +814,7 @@ def autocheck(repo, order_id):
     """
     with locked_store(repo) as store:
         order = load_order(store / "orders" / (order_id + ".json"))
-        chain = load_chain(store / "records" / order_id, order_id)
+        chain = private_chain(store, order_id)
     release = order.get("package_release_file")
     if not release:
         raise Refused("order_has_no_package_file")
@@ -699,17 +826,7 @@ def autocheck(repo, order_id):
     for assertion in order["assertions"]:
         if assertion["type"] != "package_fidelity" or assertion["assertion_id"] in done:
             continue
-        if assertion["assertion_id"].startswith("F-STATUS-"):
-            rows = [c for c in projection["ledger_summary"]["checks"] if c["claim_id"] == claim_id]
-            actual = rows[0]["status"] if len(rows) == 1 else "（包內無此筆）"
-            row = {"field": f"{claim_id} 的 ledger 狀態", "kind": "text", "claimed": assertion["cited"], "original": actual}
-        else:
-            spots = [b for b in projection["blindspots"] if b["id"] == assertion["cited"]]
-            if not spots:
-                actual = "否（包內無此盲點）"
-            else:
-                actual = "是" if claim_id in spots[0]["affected_claims"] else "否（包內 affected_claims 不含此筆）"
-            row = {"field": f"盲點 {assertion['cited']} 涵蓋 {claim_id}", "kind": "text", "claimed": "是", "original": actual}
+        row = fidelity_row(order, assertion, projection)
         match = row["claimed"] == row["original"]
         data = {"schema": INPUT_SCHEMA, "order_id": order_id, "assertion_id": assertion["assertion_id"],
                 "verifier": AUTOCHECK,
@@ -764,13 +881,14 @@ def iter_orders(repo):
     if (store / "orders").is_dir():
         for path in sorted((store / "orders").glob("wo-*.json")):
             order = load_order(path)
-            seen[order["order_id"]] = (order, load_chain(store / "records" / order["order_id"], order["order_id"]), "private")
+            seen[order["order_id"]] = (order, private_chain(store, order["order_id"]), "private")
     exported = repo / EXPORT_DIR
     if exported.is_dir():
         for directory in sorted(exported.glob("wo-*")):
             order = load_order_export(directory)
             if order["order_id"] not in seen:
-                seen[order["order_id"]] = (order, load_chain(directory / "records", order["order_id"]), "exported")
+                seen[order["order_id"]] = (order, load_chain(directory / "records", order["order_id"],
+                                                             directory / "head.json", exact=True), "exported")
     return list(seen.values())
 
 
@@ -812,7 +930,7 @@ def export_order(repo, order_id):
         raise Refused("order_id_format")
     with locked_store(repo) as store:
         order = load_order(store / "orders" / (order_id + ".json"))
-        chain = load_chain(store / "records" / order_id, order_id)
+        chain = private_chain(store, order_id)
     if order["subject"]["kind"] != "checkpoint_finding":
         raise Refused("export_only_committed_checkpoint")
     handoff = repo / PILOT_AREA / "handoffs" / order["subject"]["key"].split("#")[0] / "checkpoint.json"
@@ -824,6 +942,13 @@ def export_order(repo, order_id):
     if safe_scan("\n".join(v.decode() for v in payload.values())):
         raise Refused("export_sensitive_pattern")
     destination = repo / EXPORT_DIR / order_id
+    anchor = head_digest(order_id, chain)
+    head_file = destination / "head.json"
+    if head_file.is_file():  # 錨點只能往前：舊錨點必須仍是新鏈的前綴
+        old = read_json(head_file, canonical=True)
+        if (not isinstance(old.get("records"), int) or old["records"] > len(chain)
+                or (old["records"] and chain[old["records"] - 1]["record_sha256"] != old["head_sha256"])):
+            raise Refused("export_rollback")
     written = []
     for name, raw in sorted(payload.items()):
         target = destination / name
@@ -836,6 +961,12 @@ def export_order(repo, order_id):
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(raw)
         written.append(name)
+    anchor_raw = intake.encoded(anchor)
+    if not head_file.is_file() or head_file.read_bytes() != anchor_raw:
+        if head_file.is_symlink():
+            raise Refused("export_unsafe_target")
+        head_file.write_bytes(anchor_raw)
+        written.append("head.json")
     return {"order_id": order_id, "directory": destination.relative_to(repo).as_posix(),
             "new_files": written, "records": len(chain)}
 
@@ -844,7 +975,7 @@ def verify_export(directory):
     """驗已提交匯出：工單指紋、紀錄鏈、原件指紋與 handoff 一致；供測試與核對使用。"""
     directory = Path(directory)
     order = load_order_export(directory)
-    chain = load_chain(directory / "records", order["order_id"])
+    chain = load_chain(directory / "records", order["order_id"], directory / "head.json", exact=True)
     return order, chain, order_status(order, chain)
 
 
@@ -889,7 +1020,7 @@ def main(argv=None):
         elif args.command == "show":
             with locked_store(repo) as store:
                 o = load_order(store / "orders" / (args.order_id + ".json"))
-                chain = load_chain(store / "records" / o["order_id"], o["order_id"])
+                chain = private_chain(store, o["order_id"])
             out = {"order": o, "records": chain, "status": order_status(o, chain)}
         elif args.command == "record":
             if args.input == "-":

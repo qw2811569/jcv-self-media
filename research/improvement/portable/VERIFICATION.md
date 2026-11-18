@@ -13,7 +13,7 @@
    ```
 
    工作單固定列：收據 ID／原件 SHA／接收時間、固定包版本與來源 commit、來件自稱分類、候選 ID 與內容指紋、來件宣稱的缺證與矛盾、來件平台與 run、**待核的逐項主張（assertion）**。同一收據同一主題重開是冪等的，不改既有工單。
-2. **固定包忠實度先機械核**（只有 checkpoint 工單有）：`verification.py autocheck wo-…`。它讀固定包的 `projection.json`，核 finding 引用的 ledger 狀態與盲點代號是否真在包裡；相符記 `verified`、不符記 `contradicted`。這一層只證「來件引用的和固定包一致」，不證任何外部事實。
+2. **固定包忠實度先機械核**（只有 checkpoint 工單有）：`verification.py autocheck wo-…`。它讀固定包的 `projection.json`，核 finding 引用的 ledger 狀態與盲點代號是否真在包裡；相符記 `verified`、不符記 `contradicted`。這一層只證「來件引用的和固定包一致」，不證任何外部事實。比對列由工具從固定包讀出，驗證者自填的列（即使檔案正確）一律拒絕。
 3. **外部事實由驗證者回原件**：驗證者自己取得發行者原件，填一份 `rs.verification-input/v1` JSON（範本見下），再 `verification.py record --input 檔`。原件取不到就照實寫 `original: null`，結論只能是 `unverified`，並列缺什麼。
 4. **看狀態與跨來件查詢**：`show wo-…` 看工單、全部紀錄與有效狀態；`lookup --claim RS24-A-01`（或 `--fingerprint`）跨收據、跨來件查同一主張。同內容指紋的多張工單各自累計紀錄，**不會互相自動核實**。
 5. **匯出可提交的紀錄**（只限來源 checkpoint 已在 Git 的工單）：`export wo-…` 寫到 `research/improvement/portable/verifications/<工單ID>/`，再 `verify-export <目錄>` 驗指紋與紀錄鏈。feedback 候選一律留在 `.tmp/feedback-verification/`（已被 `.gitignore` 排除），不匯出、不進 PR。
@@ -33,24 +33,27 @@
 
 `original` 可為 `null`（原件不可得）。檔案路徑只用來算指紋，不寫進紀錄。字串含疑似秘密或個資就整筆拒絕、不入庫。
 
+外部事實的比對列由驗證者選，但**每列的 `claimed` 必須出自該主張的文字**（來件 observation、帳本陳述或來件引用的來源欄位，且至少兩個字元；`set` 的每個元素都要出現），否則整筆拒絕（`comparison_not_bound_to_claim`），避免用無關的「x＝x」湊出 `verified` 或 `contradicted`。工具不證比對列已涵蓋主張的全部數字，這由驗證者與複審負責。`tool` 類驗證者只能核固定包忠實度，不能核外部事實。
+
 ## 結論怎麼決定（工具強制，驗證者不能寫得比證據強）
 
 | 結論 | 條件 |
 | --- | --- |
-| `verified` | 證據等級夠（固定包忠實度要 `release_payload`、外部事實要 `publisher_original`）＋逐項比對全相符＋原件資料截止期間與來件宣稱**同期**＋驗證者獨立＋聲明完整（發行者、公開網址、定位、取得時間）。 |
+| `verified` | 證據等級夠（固定包忠實度要 `release_payload`、外部事實要 `publisher_original`）＋逐項比對全相符＋原件資料期間與來件宣稱**同期**＋驗證者獨立＋聲明完整（發行者、公開網址、定位、取得時間）＋`missing` 為空；來件若自報有矛盾，`notes` 必須逐項說明處置。 |
 | `contradicted` | 有原件（含已保管快照）且同期，但至少一項比對不符。**原件較新不算矛盾**：那是「之後新資訊」，只能 `unverified`（`original_newer_than_claim`），並保留新舊日期與數字差異。 |
 | `unverified` | 其餘都是。必填 `missing`，說明缺什麼。 |
 
 - 證據等級由工具判定，不由驗證者宣稱：檔案 SHA 在 `pilot-v2/sources.json`（RS-24 已保管的 S04–S12）就是 `custody_snapshot`，**即使自稱官方原件也最多留 `unverified`（`custody_snapshot_matches_only`）**；自稱保管但 SHA 不在登錄就當沒有證據。
-- 期間比的是資料截止日（月、季、半年、累計都以迄日為準）；任一邊無法解析就是 `period_not_comparable`，不能 `verified`。
+- 期間：兩邊都是區間（年、半年、季、月）時必須整段相同，全年與單季即使截止日相同也算 `period_not_comparable`；任一邊是單日時點（如「截至 2026-06-30」的累計值）只比截止日；任一邊無法解析同樣不能 `verified`。
 - 同一主張出現互相矛盾的獨立紀錄（有人 `verified`、有人 `contradicted`）狀態為 `disputed`，兩筆都留，不覆寫，交本人裁。
+- 紀錄只追加：每筆紀錄含前一筆的指紋，檔案必須是工具寫出的規範位元組（多一個空白都算改過）；另有鏈尾錨點（私密區 `heads/`、匯出目錄 `head.json`）記筆數與鏈尾指紋，刪掉尾端或整條鏈會被發現。錨點只擋單方刪尾；能同時改紀錄與錨點的人只能靠 Git 歷史發現。
 
 ## 「沒有寫來件的驗證者」怎麼檢查
 
 工單記來件平台（優先用轉交者補述，模型自稱 unknown 時不採用）、run／checkpoint ID；紀錄記驗證者代稱、類型、平台、session 與和來件的關係。
 
 - **拒絕（不留紀錄）**：關係自述為 `same_session`／`author_identity`；驗證者代稱或 session 等於來件的 run／checkpoint／export ID（忽略大小寫與空白）。
-- **弱獨立**：與來件同平台（不同 session），或來件平台未知而驗證者是 agent。只能留 `contradicted` 或 `unverified`，不能 `verified`。
+- **弱獨立**：與來件同平台（不同 session；平台寫法會正規化，`chatgpt.com`、`ChatGPT (web)` 都算 ChatGPT，裸 `Claude` 保守算 claude.ai），或來件平台未知而驗證者是 agent。只能留 `contradicted` 或 `unverified`，不能 `verified`。
 - **獨立**：其餘。`tool`（如 `autocheck`）只用於固定包忠實度。
 - 這些都是驗證者自述，工具只檢查它與收據已知身分是否衝突；**同家族模型跨平台核實仍算獨立，風險要在 `notes` 說明**，是否接受由本人裁。
 
@@ -69,7 +72,7 @@
 | 層 | 結果 |
 | --- | --- |
 | 固定包忠實度（3 筆 finding 引用的 ledger 狀態與盲點，共 9 項） | 9 項 `verified`（工具機械核，證據是固定包 `projection.json`） |
-| 外部事實（3 筆各 1 項） | 3 項維持 `unverified`：只有已保管快照（S08、S12）；S08 的 2026H1／2025H1 累計與年減幅重算符合、S12 的三個最大客戶占比符合，但**官方 MOPS 原表、三家年報原件頁碼與首次可用時間都沒有取得** |
+| 外部事實（3 筆各 1 項） | 3 項維持 `unverified`：只有已保管快照（S08、S12）；S08 的 2026H1／2025H1 累計與年減幅重算符合、S12 的三個最大客戶占比符合，但**官方 MOPS 原表、三家年報原件頁碼與首次可用時間都沒有取得**。S12 是內部整理，不是年報原件 |
 
 沒有任何一筆 `contradicted`。這不是研究採用，也不代表 claude.ai 的內容在官方原件層面正確。
 
@@ -77,6 +80,7 @@
 
 - 沒有上網讀任何官方原件；`publisher_original` 路徑只用合成資料與已保管檔案測過。
 - 驗證者身分與關係、「檔案確實來自發行者」都是驗證者自述。
+- 外部事實的比對列由驗證者選，工具只查宣稱值出自主張文字，不證已涵蓋全部數字。
 - 沒有證明聊天端真的讀了固定包（那是 L1 兩平台試用本身的問題）。
 - 沒有試過 ChatGPT 回件；兩平台的實際回件形狀以後可能需要補新的工單來源類型。
 - 工具尚未接進任何自動排程；每次由 Assistant 手動跑。
