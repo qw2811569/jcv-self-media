@@ -31,10 +31,10 @@ CARD = AREA / "TWO-PLATFORM.md"
 PLATFORM = {"claude": "claude-code-cli", "openai": "codex-cli"}
 # 步驟 2／4 需要前一步已提交的狀態檔當附件；其餘只附 pilot.md，與網頁版試用相同。
 STEPS = (
-    {"n": 1, "title": "正向停點", "side": "claude", "parent": False},
-    {"n": 2, "title": "正向接手", "side": "openai", "parent": True},
-    {"n": 3, "title": "反向停點", "side": "openai", "parent": False},
-    {"n": 4, "title": "反向接手", "side": "claude", "parent": True},
+    {"n": 1, "title": "正向停點", "side": "claude", "parent": False, "direction": "claude-to-chatgpt", "state": "paused"},
+    {"n": 2, "title": "正向接手", "side": "openai", "parent": True, "direction": "claude-to-chatgpt", "state": "complete"},
+    {"n": 3, "title": "反向停點", "side": "openai", "parent": False, "direction": "chatgpt-to-claude", "state": "paused"},
+    {"n": 4, "title": "反向接手", "side": "claude", "parent": True, "direction": "chatgpt-to-claude", "state": "complete"},
 )
 SYSTEM_PROMPT = (
     "你代替網頁聊天平台做唯讀接手試點。只根據使用者訊息內嵌的附件作答；不使用工具、不上網、不讀其他檔案、"
@@ -139,6 +139,17 @@ def plan(cfg, prompts, selected):
     return "\n".join(lines)
 
 
+def contract_error(step, data, parent, earlier_runs):
+    """通用收件 gate 只看合規與方向／平台；這裡再核「這一步該交什麼」，免得把重新開始報成完成接手。"""
+    if (data["direction"], data["state"]) != (step["direction"], step["state"]):
+        return f"expected_{step['direction']}_{step['state']}_got_{data['direction']}_{data['state']}"
+    if step["parent"] and data["parent_checkpoint_id"] != parent:
+        return "parent_is_not_the_attached_checkpoint"
+    if not step["parent"] and data["run_id"] in earlier_runs:
+        return "fresh_run_id_reused"
+    return None
+
+
 def gap_codes(data):
     """可追溯性指標：findings 的缺件是否帶 B- 缺口代碼；只是觀察，不是收件條件。"""
     rows = data.get("findings", [])
@@ -155,9 +166,9 @@ def run_flow(repo, cfg, selected):
     try:
         return flow(workdir, cfg, selected, tag, branch)
     except BaseException as error:
-        # 只拆「還沒產生任何來件」的空 worktree；已有收據或提交就保留，原件與失敗證據不能被清掉。
+        # 只拆「還沒產生任何來件」的空 worktree；收據、收件中的 .pending 原件或提交都算有來件，要保留，原件與失敗證據不能被清掉。
         if (git(workdir, "rev-parse", "HEAD") == git(repo, "rev-parse", cfg["base"])
-                and not any(workdir.glob(".tmp/feedback-intake/r-*"))):
+                and not any(p.name != ".lock" for p in workdir.glob(".tmp/feedback-intake/*"))):
             git(repo, "worktree", "remove", "--force", str(workdir))
             git(repo, "branch", "-D", branch)
             raise
@@ -169,7 +180,7 @@ def flow(workdir, cfg, selected, tag, branch):
     release = projection.verify(workdir / AREA / "releases" / (projection.VERSION + "-candidate"), workdir)
     pilot_md = (workdir / RELEASE).read_bytes()
     prompts = card_prompts((workdir / CARD).read_text())  # 以分支基準版的操作卡為準
-    results, parent = [], cfg["parent"]
+    results, parent, runs = [], cfg["parent"], set()
     for step in selected:
         if step["parent"] and parent is None:
             raise ValueError("parent_checkpoint_required")
@@ -195,6 +206,12 @@ def flow(workdir, cfg, selected, tag, branch):
             row["outcome"] = "intake_rejected"
             break
         data, _ = intake.parse_feedback((workdir / ".tmp/feedback-intake" / receipt["receipt_id"] / "original.bin").read_bytes())
+        mismatch = contract_error(step, data, parent, runs)
+        if mismatch:
+            # 已收件但不是這一步該交的東西：不匯出、不提交，原件留私密收件區供查。
+            row.update(outcome="step_contract_mismatch", detail=mismatch)
+            break
+        runs.add(data["run_id"])
         row["traceability"] = gap_codes(data)
         projection.export_state(receipt["receipt_id"], workdir)
         path = (AREA / "handoffs" / data["checkpoint_id"]).as_posix()
@@ -219,12 +236,12 @@ def git_identity(repo):
 
 def table(result):
     lines = [f"分支 {result['branch']}（本機，未 push）；工作樹 {result['worktree']}", ""]
-    lines.append("步驟 | 平台 | 秒數 | 收件 | 缺口代碼 | commit")
+    lines.append("步驟 | 平台 | 秒數 | 收件 | 結果 | 缺口代碼 | commit")
     for r in result["steps"]:
         trace = r.get("traceability")
         lines.append(" | ".join([
             f"{r['step']} {r['title']}", r["platform"], str(r.get("elapsed_seconds", "-")),
-            r.get("disposition") or r["outcome"] + (":" + r["detail"] if r.get("detail") else ""),
+            r.get("disposition") or "-", r["outcome"] + (":" + r["detail"] if r.get("detail") else ""),
             f"{trace['with_gap_code']}/{trace['findings']}" if trace else "-", (r.get("commit") or "-")[:8]]))
         if r.get("errors"):
             lines.append("   檢查代碼：" + ", ".join(r["errors"]))

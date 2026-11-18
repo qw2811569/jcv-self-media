@@ -33,12 +33,12 @@ python3 research/improvement/portable/pilot_autorun.py --tag 重跑代號  # 真
 結尾印一張表，再印一行 JSON。
 
 ```
-步驟 | 平台 | 秒數 | 收件 | 缺口代碼 | commit
-1 正向停點 | claude-code-cli | 16.3 | received | 3/3 | ff7c344e
+步驟 | 平台 | 秒數 | 收件 | 結果 | 缺口代碼 | commit
+1 正向停點 | claude-code-cli | 16.3 | received | committed | 3/3 | ff7c344e
 ```
 
 - 結束碼 0：所選步驟全部收件並提交；2：有步驟沒完成（看表最後一列）；1：沒開始（參數、基準、tag、worktree 衝突等，訊息在 stderr，不含來件內容）。
-- 「收件」欄是 `received`／`duplicate` 才算過。`engine_error:…` 是 CLI 沒跑成功（額度、登入、逾時，只記結束碼，不貼輸出）；收件欄顯示 `needs_supplement`／`conflict`／`quarantined` 時，下一行「檢查代碼」就是原因，常見的 `invalid_json_or_structure` 是回答沒有唯一一個可解析 JSON、`checkpoint_parent_findings_changed` 是接手時改了父的觀察、`checkpoint_direction_platform_conflict` 是平台與方向不符。
+- 「收件」欄是 `received`／`duplicate`、且「結果」欄是 `committed` 才算這一步過。`step_contract_mismatch:…` 是回件合規也收下了，但不是這一步該交的（例如第 2 步該交正向 complete 卻交了反向 paused、接手引用的父不是附件指定的那一份、全新停點重用了前面步驟的 run_id）：不匯出、不提交，原件留在私密收件區。`engine_error:…` 是 CLI 沒跑成功（額度、登入、逾時，只記結束碼，不貼輸出）；收件欄顯示 `needs_supplement`／`conflict`／`quarantined` 時，下一行「檢查代碼」就是原因，常見的 `invalid_json_or_structure` 是回答沒有唯一一個可解析 JSON、`checkpoint_parent_findings_changed` 是接手時改了父的觀察、`checkpoint_direction_platform_conflict` 是平台與方向不符。
 - 「缺口代碼」是 findings 中 limitation 帶 `B-…` 缺口代碼的筆數／總筆數。這只是可追溯性觀察，不是收件條件，也不評研究好壞；11/19 手動試用看過 ChatGPT 反向停點一筆都沒帶。
 - 收據在 worktree 的 `.tmp/feedback-intake/<收據>/`（私密，不開原件、不貼 PR）。被拒或隔離時原件仍保留。
 - 要留結果：照一般流程 push／開 PR 該分支；不要：`git worktree remove --force <工作樹路徑>` 加 `git branch -D <分支>`。還沒有任何來件就失敗時，程式自己拆掉空 worktree 與分支；已有收據或提交就保留工作樹並印出路徑，原件與失敗證據不會被清掉。

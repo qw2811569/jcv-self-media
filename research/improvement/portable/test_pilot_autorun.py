@@ -11,8 +11,10 @@ import subprocess
 import tempfile
 import textwrap
 import unittest
+from unittest import mock
 
 import build
+import intake
 import pilot_autorun as autorun
 import pilot_projection as projection
 
@@ -41,8 +43,8 @@ FAKE = textwrap.dedent('''\
     else:
         template = json.loads(re.search(r"## checkpoint 範本\\n\\n```json\\n(.*?)```", files["pilot.md"], re.S).group(1))
         tail = prompt.split("=== 附件結束：")[-1]  # 方向只看附件之後的原文 prompt，pilot.md 內也有兩個方向的字樣
-        direction = "chatgpt-to-claude" if "chatgpt-to-claude" in tail else "claude-to-chatgpt"
-        if "checkpoint.json" in files:
+        direction = "chatgpt-to-claude" if "chatgpt-to-claude" in tail or mode == "wrong" else "claude-to-chatgpt"
+        if "checkpoint.json" in files and mode != "wrong":
             data = json.loads(files["checkpoint.json"])
             parent = data["checkpoint_id"]
             data.update(checkpoint_id="fake-" + tag + "-" + parent, parent_checkpoint_id=parent, state="complete",
@@ -207,6 +209,45 @@ class AutorunTests(unittest.TestCase):
         # 原文沒有第二份無保護副本。
         self.assertFalse((workdir / ".tmp/incoming").exists())
         self.assertEqual(len([p for p in (workdir / ".tmp").rglob("*") if p.is_file() and "H-step" in p.name]), 0)
+
+    def test_commit_failure_before_receipt_rename_keeps_pending_original(self):
+        real = intake.private_write
+
+        def fail_on_receipt(path, data):
+            if Path(path).name == "receipt.json":
+                raise OSError("simulated failure before the pending directory is renamed")
+            return real(path, data)
+
+        with mock.patch.object(intake, "private_write", side_effect=fail_on_receipt):
+            code, _, err = self.run_main("--branch", "pilot-autorun/P", tag="P")
+        workdir = Path(self.tmp.name) / "wd-P"
+        self.assertEqual(code, 1)
+        self.assertIn("已保留工作樹", err)
+        self.assertEqual(len(list((workdir / ".tmp/feedback-intake").glob(".pending-r-*/original.bin"))), 1)
+
+    def test_answer_that_is_not_this_steps_deliverable_is_not_committed(self):
+        code, out, _ = self.run_main("--branch", "pilot-autorun/A", "--steps", "1", tag="A")
+        self.assertEqual(code, 0, out)
+        parent = json.loads(out.strip().splitlines()[-1])["steps"][0]["checkpoint_id"]
+        os.environ["FAKE_MODE"] = "wrong"  # 第 2 步應交正向 complete，假引擎改交反向 paused（通用 gate 看不出錯）
+        code, out, _ = self.run_main("--branch", "pilot-autorun/W", "--base", "pilot-autorun/A",
+                                     "--steps", "2", "--parent", parent, tag="W")
+        self.assertEqual(code, 2)
+        row = json.loads(out.strip().splitlines()[-1])["steps"][0]
+        self.assertEqual((row["disposition"], row["outcome"]), ("received", "step_contract_mismatch"))
+        self.assertIn("expected_claude-to-chatgpt_complete_got_chatgpt-to-claude_paused", row["detail"])
+        self.assertIn("step_contract_mismatch", out.splitlines()[3])  # 表格「結果」欄要看得到，不能顯示成功
+        self.assertEqual(git(self.repo, "rev-list", "--count", "pilot-autorun/A..pilot-autorun/W"), "0")
+
+    def test_step_contract_checks_direction_state_parent_and_fresh_run(self):
+        step1, step2 = autorun.STEPS[0], autorun.STEPS[1]
+        data = {"direction": "claude-to-chatgpt", "state": "paused", "parent_checkpoint_id": None, "run_id": "r1"}
+        self.assertIsNone(autorun.contract_error(step1, data, None, set()))
+        self.assertEqual(autorun.contract_error(step1, data, None, {"r1"}), "fresh_run_id_reused")
+        self.assertIn("got_claude-to-chatgpt_paused", autorun.contract_error(step2, data, "p", set()))
+        done = {**data, "state": "complete", "parent_checkpoint_id": "other"}
+        self.assertEqual(autorun.contract_error(step2, done, "p", set()), "parent_is_not_the_attached_checkpoint")
+        self.assertIsNone(autorun.contract_error(step2, {**done, "parent_checkpoint_id": "p"}, "p", set()))
 
 
 if __name__ == "__main__":
