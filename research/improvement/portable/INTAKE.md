@@ -17,7 +17,7 @@ python3 research/improvement/portable/intake.py --input /受控下載位置/feed
 
 ## 轉交者／收件者補述
 
-- `--platform` 與 `--package-version` 照本人告知填，版號形如 `0.1.2`，不帶 candidate 後綴；平台只收 `claude.ai`／`ChatGPT`，不從報告內容猜。
+- `--platform` 與 `--package-version` 照本人告知填，版號形如 `0.1.2`，不帶 candidate 後綴；平台只收 `claude.ai`／`ChatGPT`，不從報告內容猜；官方 CLI 代跑另填 `claude-code-cli`／`codex-cli`，收據與狀態檔標 `platform_identity=cli-proxy-run`，不冒充網頁版（見 `pilot-v2/AUTORUN.md`）。
 - `--received-at` 可填收到貼回時的 ISO 8601 含時區時間；省略時使用本機收件當下時間。這是接收時間，**不是模型匯出時間**；`exported_at=unknown` 仍保留 unknown。
 - 包版號與模型宣稱一致時，工具核對本機已保管的 `releases/<版號>-candidate/release-receipt.json`、manifest 與 ZIP，帶出整包指紋。不能用來件指定的收據、遠端下載或 knowledge.md 的指紋代替。
 - `original.bin` 不變；`claimed` 留模型自填的平台、匯出時間及包資訊，`supplemental` 明標「轉交者／收件者補述」，逐欄記來源；不把補述塞回模型 JSON。

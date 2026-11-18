@@ -1,5 +1,7 @@
 # 本人兩平台接手操作腳本
 
+> 2026-11-19 起，重複測試改由 Assistant 用官方 CLI 一條命令自動重跑，不再找本人手貼，見 [AUTORUN.md](AUTORUN.md)。本頁保留給「需要本人回網頁版人工測」的情況（條件列在該頁）。
+
 **RS-26 合入研究主線、下列下載連結可用後，你就能開始兩平台人工接手試點。**你只需下載同一份檔案、開四個新聊天，把每次整段回答貼回本任務並說「平台＋包版本」，預估75分鐘（含搬運與緩衝，實際另記）。不必裝工具或輸入 CLI。checkpoint 就是「做到哪裡、缺什麼、接著做什麼」的存檔。
 
 下載一次，四個聊天都用同一檔：[pilot.md（按 Download raw file）](https://github.com/qw2811569/jcv-self-media/blob/research/entry-20261112/research/improvement/pilot-v2/releases/0.1.0-candidate/payload/pilot.md)。版本 **jcv-pilot-a 0.1.0-candidate**；[版本／指紋收據](https://github.com/qw2811569/jcv-self-media/blob/research/entry-20261112/research/improvement/pilot-v2/releases/0.1.0-candidate/release-receipt.json)、[固定來源](https://github.com/qw2811569/jcv-self-media/commit/a5ecb2a327ee882eac588ad30da29fea9db61c80)。只上傳指定附件，不連接研究整庫、不上傳 ZIP 或原始資料；這輪只讀摘要、辨識缺件與接手，不查行情、不上網核原件。下載不存在、不能附檔或版本不同就停，貼回限制，不猜版本或改指紋。
