@@ -25,7 +25,7 @@ python3 research/improvement/portable/pilot_autorun.py --tag 重跑代號  # 真
 2. 附件與網頁版相同：步驟 1、3 只附 `releases/0.1.0-candidate/payload/pilot.md`；步驟 2、4 另加前一步已提交的 `checkpoint.json`、`state-receipt.json`。CLI 沒有上傳功能，所以逐檔內嵌在 prompt 裡。
 3. prompt 是 [TWO-PLATFORM.md](TWO-PLATFORM.md) 四段「整段貼」原文，程式執行時逐字讀取，不另抄；後面只加一行標明「自動重跑附註，非原文」的重跑代號，避免 ID 與舊紀錄重複。
 4. Claude 側：`claude -p --model opus --tools "" --strict-mcp-config --setting-sources "" --disable-slash-commands --no-session-persistence`，空的暫存工作目錄，固定 system prompt（唯讀、不上網、只輸出一個 JSON 區塊）。OpenAI 側：`codex exec --sandbox read-only --ephemeral --ignore-user-config --ignore-rules --skip-git-repo-check -c web_search="disabled"`，一樣空暫存目錄，固定指示放在 prompt 開頭（codex 沒有 system prompt 參數）。
-5. 回答原樣存到工作樹 `.tmp/incoming/`（不進 Git），交 `intake.py` 同一收件函式：平台補述 `claude-code-cli`／`codex-cli`，方向與平台不符（例如 Claude CLI 做了該 ChatGPT 做的接手）會被擋成 `conflict`。
+5. 回答原樣交 `intake.py` 同一收件函式（原件由它以私密權限存進工作樹 `.tmp/feedback-intake/<收據>/original.bin`，不進 Git，也沒有別的副本）：平台補述 `claude-code-cli`／`codex-cli`，方向與平台不符（例如 Claude CLI 做了該 ChatGPT 做的接手）會被擋成 `conflict`。
 6. 收到才 `export-state`，只提交該步的 `handoffs/<checkpoint_id>/` 兩個檔；下一步用這份已提交狀態當父。
 
 ## 結果怎麼看
@@ -41,7 +41,7 @@ python3 research/improvement/portable/pilot_autorun.py --tag 重跑代號  # 真
 - 「收件」欄是 `received`／`duplicate` 才算過。`engine_error:…` 是 CLI 沒跑成功（額度、登入、逾時，只記結束碼，不貼輸出）；收件欄顯示 `needs_supplement`／`conflict`／`quarantined` 時，下一行「檢查代碼」就是原因，常見的 `invalid_json_or_structure` 是回答沒有唯一一個可解析 JSON、`checkpoint_parent_findings_changed` 是接手時改了父的觀察、`checkpoint_direction_platform_conflict` 是平台與方向不符。
 - 「缺口代碼」是 findings 中 limitation 帶 `B-…` 缺口代碼的筆數／總筆數。這只是可追溯性觀察，不是收件條件，也不評研究好壞；11/19 手動試用看過 ChatGPT 反向停點一筆都沒帶。
 - 收據在 worktree 的 `.tmp/feedback-intake/<收據>/`（私密，不開原件、不貼 PR）。被拒或隔離時原件仍保留。
-- 要留結果：照一般流程 push／開 PR 該分支；不要：`git worktree remove --force <工作樹路徑>` 加 `git branch -D <分支>`。中途沒有任何提交就失敗時，程式自己拆掉空 worktree 與分支。
+- 要留結果：照一般流程 push／開 PR 該分支；不要：`git worktree remove --force <工作樹路徑>` 加 `git branch -D <分支>`。還沒有任何來件就失敗時，程式自己拆掉空 worktree 與分支；已有收據或提交就保留工作樹並印出路徑，原件與失敗證據不會被清掉。
 
 ## 什麼時候才需要本人回網頁版人工測
 

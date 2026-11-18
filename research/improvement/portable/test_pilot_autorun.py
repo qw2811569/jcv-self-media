@@ -192,6 +192,22 @@ class AutorunTests(unittest.TestCase):
         self.assertEqual((row["outcome"], row["disposition"]), ("intake_rejected", "needs_supplement"))
         self.assertEqual(git(self.repo, "rev-list", "--count", "HEAD..pilot-autorun/G"), "0")
 
+    def test_commit_failure_keeps_worktree_and_private_receipt(self):
+        hook = self.repo / ".git" / "hooks" / "pre-commit"
+        hook.write_text("#!/bin/sh\nexit 1\n")
+        hook.chmod(0o755)
+        code, out, err = self.run_main("--branch", "pilot-autorun/H", tag="H")
+        self.assertEqual(code, 1)
+        workdir = Path(self.tmp.name) / "wd-H"
+        self.assertIn("已保留工作樹", err)
+        self.assertTrue(workdir.is_dir())
+        receipts = list((workdir / ".tmp/feedback-intake").glob("r-*/original.bin"))
+        self.assertEqual(len(receipts), 1)
+        self.assertEqual(stat.S_IMODE(receipts[0].stat().st_mode), 0o600)
+        # 原文沒有第二份無保護副本。
+        self.assertFalse((workdir / ".tmp/incoming").exists())
+        self.assertEqual(len([p for p in (workdir / ".tmp").rglob("*") if p.is_file() and "H-step" in p.name]), 0)
+
 
 if __name__ == "__main__":
     unittest.main()

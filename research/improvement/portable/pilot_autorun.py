@@ -154,12 +154,14 @@ def run_flow(repo, cfg, selected):
     git(repo, "worktree", "add", "-b", branch, str(workdir), cfg["base"])
     try:
         return flow(workdir, cfg, selected, tag, branch)
-    except BaseException:
-        # 還沒有任何提交就中止：拆掉空的 worktree 與分支，不留殘骸；已有提交的保留給人查。
-        if git(workdir, "rev-parse", "HEAD") == git(repo, "rev-parse", cfg["base"]):
+    except BaseException as error:
+        # 只拆「還沒產生任何來件」的空 worktree；已有收據或提交就保留，原件與失敗證據不能被清掉。
+        if (git(workdir, "rev-parse", "HEAD") == git(repo, "rev-parse", cfg["base"])
+                and not any(workdir.glob(".tmp/feedback-intake/r-*"))):
             git(repo, "worktree", "remove", "--force", str(workdir))
             git(repo, "branch", "-D", branch)
-        raise
+            raise
+        raise ValueError(f"中止（{type(error).__name__}）；已保留工作樹 {workdir}，內有收據可查") from None
 
 
 def flow(workdir, cfg, selected, tag, branch):
@@ -183,9 +185,6 @@ def flow(workdir, cfg, selected, tag, branch):
         except RuntimeError as error:
             row.update(outcome="engine_error", detail=str(error))
             break
-        incoming = workdir / ".tmp" / "incoming"
-        incoming.mkdir(parents=True, exist_ok=True)
-        (incoming / f"{tag}-step{step['n']}-{platform}.txt").write_text(text)
         receipt = intake.receive(
             io.BytesIO(text.encode()), cfg["forwarded_by"], repo=workdir, platform=platform,
             package_version=projection.VERSION)
