@@ -51,7 +51,12 @@ def submission(order_id, assertion_id, who, orig, rows, conclusion, reason, miss
             "reason": reason, "missing": list(missing), "notes": notes}
 
 
-def number_row(claimed="100", found="100"):
+def good_rows():
+    """覆蓋假主張的全部有意義數字（1000 與 911645）。"""
+    return [number_row("1000", "1000"), number_row("911645", "911645")]
+
+
+def number_row(claimed="1000", found="1000"):
     return {"field": "假數字", "kind": "number", "claimed": claimed, "original": found}
 
 
@@ -340,14 +345,14 @@ class RecordTests(Base):
     def setUp(self):
         super().setUp()
         data = test_intake.fake_feedback()
-        data["items"][0]["observation"] = "假資料的欄名可能混淆，尚未核實；宣稱數字 100、911645、911646，指紋 " + "f" * 64 + "。"
+        data["items"][0]["observation"] = "假資料的欄名可能混淆，尚未核實；宣稱數字為 1000 與 911645。"
         (self.order,) = self.orders(self.feedback_receipt(data))
         self.oid = self.order["order_id"]
 
     def submit(self, who=None, orig=None, rows=None, conclusion="verified", reason="verified_all_match",
                missing=(), notes=None):
         return submission(self.oid, "S1", who or verifier(), orig if orig is not False else None,
-                          rows if rows is not None else [number_row()], conclusion, reason, missing, notes)
+                          rows if rows is not None else good_rows(), conclusion, reason, missing, notes)
 
     def test_independent_verifier_with_original_can_verify_and_tool_computes_sha(self):
         path = self.file()
@@ -382,9 +387,23 @@ class RecordTests(Base):
                                      reason="verifier_not_independent_enough", missing=["獨立驗證者"]))
         self.assertEqual(ok["independence"]["class"], "weak_same_platform")
         self.assertIn("verifier_not_independent_enough", ok["blockers"])
-        flagged = self.record(self.submit(who=weak, orig=original(path), rows=[number_row("100", "90")],
+        flagged = self.record(self.submit(who=weak, orig=original(path), rows=[number_row("1000", "900")],
                                           conclusion="contradicted", reason="contradicted_same_period"))
         self.assertEqual(flagged["conclusion"], "contradicted")
+
+    def test_platform_urls_hosts_and_unrecognized_names_cannot_claim_independence(self):
+        producer = {"platform": "claude.ai", "run_id": "r", "export_or_checkpoint_id": "e"}
+        for name in ("Claude (web)", "https://claude.com/new", "claude.ai/chat/abc", "www.claude.ai"):
+            self.assertEqual(verification.classify_independence(verifier("a", "agent", name), producer)[0],
+                             "weak_same_platform", name)
+        chat = {"platform": "ChatGPT", "run_id": "r", "export_or_checkpoint_id": "e"}
+        for name in ("https://chat.openai.com/c/session", "https://chatgpt.com/", "gpt via chatgpt.com"):
+            self.assertEqual(verification.classify_independence(verifier("a", "agent", name), chat)[0],
+                             "weak_same_platform", name)
+        self.assertEqual(verification.platform_key("Claude Code"), "claude-code")
+        mystery = verification.classify_independence(verifier("a", "agent", "mystery-bot"), chat)
+        self.assertEqual(mystery, ("weak_same_platform", "platform_unrecognized"))
+        self.assertEqual(verification.classify_independence(verifier("human", "human", "none"), chat)[0], "independent")
 
     def test_agent_on_unknown_producer_platform_is_weak(self):
         who, producer = verifier("agent-x", "agent", "codex"), {"platform": None, "run_id": "r", "export_or_checkpoint_id": "e"}
@@ -393,20 +412,20 @@ class RecordTests(Base):
 
     def test_mismatch_same_period_is_contradicted_with_numeric_diff(self):
         path = self.file()
-        record = self.record(self.submit(orig=original(path), rows=[number_row("100", "1,000")],
+        record = self.record(self.submit(orig=original(path), rows=[number_row("1000", "1,900"), number_row("911645")],
                                          conclusion="contradicted", reason="contradicted_same_period"))
         self.assertEqual(record["comparisons"][0]["match"], False)
         self.assertIn("差 900", record["comparisons"][0]["diff"])
-        self.assertEqual(self.refused(self.submit(orig=original(path), rows=[number_row("100", "1,000")])),
+        self.assertEqual(self.refused(self.submit(orig=original(path), rows=[number_row("1000", "1,900"), number_row("911645")])),
                          "conclusion_exceeds_evidence_verified")
 
     def test_newer_original_is_difference_not_contradiction(self):
         path = self.file()
         newer = original(path, as_of="2026-12")
-        self.assertEqual(self.refused(self.submit(orig=newer, rows=[number_row("100", "120")],
+        self.assertEqual(self.refused(self.submit(orig=newer, rows=[number_row("1000", "1200"), number_row("911645")],
                                                   conclusion="contradicted", reason="contradicted_same_period")),
                          "conclusion_exceeds_evidence_contradicted")
-        record = self.record(self.submit(orig=newer, rows=[number_row("100", "120")], conclusion="unverified",
+        record = self.record(self.submit(orig=newer, rows=[number_row("1000", "1200"), number_row("911645")], conclusion="unverified",
                                          reason="original_newer_than_claim", missing=["同期原件（2026-11）"]))
         self.assertEqual(record["period_alignment"], "original_newer")
         self.assertEqual(record["claimed_as_of"], "2026-11")
@@ -431,6 +450,83 @@ class RecordTests(Base):
         self.assertEqual(self.refused(self.submit(orig=original(path), rows=parts)), "comparison_not_bound_to_claim")
         self.assertEqual(self.chain(self.oid), [])
 
+    def test_source_metadata_and_number_fragments_cannot_bind(self):
+        path = self.file()
+        for row in ({"field": "網址", "kind": "text", "claimed": "https", "original": "https"},
+                    {"field": "片段", "kind": "number", "claimed": "91", "original": "91"},
+                    {"field": "片段", "kind": "number", "claimed": "9116", "original": "9116"},
+                    {"field": "日期", "kind": "text", "claimed": "2026-11", "original": "2026-11"},
+                    {"field": "來源", "kind": "text", "claimed": "假發行者", "original": "假發行者"}):
+            self.assertEqual(self.refused(self.submit(orig=original(path), rows=[row])),
+                             "comparison_not_bound_to_claim", row["field"])
+        self.assertEqual(self.chain(self.oid), [])
+
+    def test_verified_requires_every_significant_number_covered(self):
+        path = self.file()
+        partial = [number_row("1000", "1000")]  # 漏掉 911645
+        self.assertEqual(self.refused(self.submit(orig=original(path), rows=partial)),
+                         "conclusion_exceeds_evidence_verified")
+        record = self.record(self.submit(orig=original(path), rows=partial, conclusion="unverified",
+                                         reason="claim_values_not_covered", missing=["911645 尚未核對"]))
+        self.assertIn("claim_values_not_covered", record["blockers"])
+        self.assertEqual(self.record(self.submit(orig=original(path), rows=list(reversed(good_rows()))))["conclusion"],
+                         "verified")
+
+    def test_qualitative_claim_needs_a_bound_text_row(self):
+        data = test_intake.fake_feedback()
+        data["export_id"] = "fake-export-q"
+        data["items"][0].update(id="fake-item-q", observation="欄名在兩份表格之間可能混淆，尚未核實。")
+        (order,) = self.orders(self.feedback_receipt(data))
+        path = self.file()
+        text_row = {"field": "欄名說法", "kind": "text", "claimed": "欄名在兩份表格之間可能混淆", "original": "欄名在兩份表格之間可能混淆"}
+        sub = submission(order["order_id"], "S1", verifier(), original(path), [], "verified", "verified_all_match")
+        self.assertEqual(self.refused(sub), "conclusion_exceeds_evidence_verified")  # 沒有任何比對列
+        sub["comparisons"] = [text_row]
+        self.assertEqual(self.record(sub)["conclusion"], "verified")
+
+    def test_write_interrupted_before_anchor_is_recovered_not_lost(self):
+        path = self.file()
+        first = self.submit(orig=original(path), conclusion="unverified", reason="verifier_judgment", missing=["第二來源"])
+        with patch.object(verification, "write_head", side_effect=OSError("disk")):
+            with self.assertRaises(OSError):
+                verification.append_record(self.repo, first)
+        store = self.repo / ".tmp/feedback-verification"
+        self.assertTrue((store / "heads" / (self.oid + ".pending")).exists())
+        with self.assertRaises(ValueError):  # 第一筆：有紀錄、無錨點，讀取 fail closed
+            verification.private_chain(store, self.oid)
+        again, appended = verification.append_record(self.repo, first)  # 進鎖先補完，重送不重複
+        self.assertFalse(appended)
+        self.assertEqual(len(self.chain(self.oid)), 1)
+        self.assertFalse((store / "heads" / (self.oid + ".pending")).exists())
+        # 第二筆在錨點步驟中斷後，把未錨定的尾筆刪掉也無法讓前面的結論復活：下次進鎖會依意圖檔補回。
+        second = self.submit(who=verifier("second-human"), orig=original(path), rows=[number_row("1000", "7")],
+                             conclusion="contradicted", reason="contradicted_same_period")
+        with patch.object(verification, "write_head", side_effect=OSError("disk")):
+            with self.assertRaises(OSError):
+                verification.append_record(self.repo, second)
+        orphan = sorted((store / "records" / self.oid).glob("0002-*.json"))[0]
+        orphan.unlink()
+        found = verification.lookup(self.repo, claim="fake-claim")
+        self.assertEqual(found["matches"][0]["counts"]["unverified"] + found["matches"][0]["counts"]["contradicted"], 1)
+        self.assertEqual(len(self.chain(self.oid)), 2)
+        self.assertEqual(self.chain(self.oid)[-1]["conclusion"], "contradicted")
+
+    def test_write_interrupted_before_record_file_is_recovered_from_intent(self):
+        path = self.file()
+        real = verification.intake.private_write
+
+        def flaky(target, raw):
+            if Path(target).name.startswith("0001-"):
+                raise OSError("disk")
+            return real(target, raw)
+
+        data = self.submit(orig=original(path), conclusion="unverified", reason="verifier_judgment", missing=["x"])
+        with patch.object(verification.intake, "private_write", side_effect=flaky):
+            with self.assertRaises(OSError):
+                verification.append_record(self.repo, data)
+        self.assertEqual(verification.lookup(self.repo, claim="fake-claim")["matches"][0]["counts"]["unverified"], 1)
+        self.assertEqual(len(self.chain(self.oid)), 1)
+
     def test_verified_cannot_carry_unresolved_missing_evidence(self):
         path = self.file()
         self.assertEqual(self.refused(self.submit(orig=original(path), missing=["尚未核查真正主張"])),
@@ -441,10 +537,10 @@ class RecordTests(Base):
         data["export_id"] = "fake-export-2"
         item = data["items"][0]
         item.update(id="fake-item-2", contradictions=["來源 A 與來源 B 數字不同"],
-                    observation="宣稱數字 100，假資料。")
+                    observation="宣稱數字 1000，假資料。")
         (order,) = self.orders(self.feedback_receipt(data))
         path = self.file()
-        sub = submission(order["order_id"], "S1", verifier(), original(path), [number_row()], "verified",
+        sub = submission(order["order_id"], "S1", verifier(), original(path), [number_row("1000", "1000")], "verified",
                          "verified_all_match")
         self.assertEqual(self.refused(sub), "verified_needs_notes_on_declared_contradictions")
         sub["notes"] = "已逐項處置：來源 B 為修訂版，與宣稱同期者為來源 A。"
@@ -499,20 +595,29 @@ class RecordTests(Base):
         self.assertEqual(record["original"]["custody_id"], "S08")
         self.assertIn("custody_snapshot_matches_only", record["blockers"])
         # 快照層同期不符可留 contradicted；數字不符就是快照與宣稱不符。
-        off = self.record(self.submit(orig=orig, rows=[number_row("911646", "911645")], conclusion="contradicted",
+        off = self.record(self.submit(orig=orig, rows=[number_row("911645", "911646")], conclusion="contradicted",
                                       reason="contradicted_same_period"))
         self.assertEqual(off["original"]["evidence_level"], "custody_snapshot")
-        self.assertIn("差 -1", off["comparisons"][0]["diff"])
+        self.assertIn("差 1", off["comparisons"][0]["diff"])
 
     def test_rs17_rehearsal_original_hashes_to_receipt_value_but_is_not_registered(self):
         record = self.record(self.submit(orig=original(RS17_ORIGINAL), conclusion="unverified",
                                          reason="original_not_obtained", missing=["非保管來源"]))
         self.assertEqual(record["original"]["file_sha256"], RS17_SHA)
         self.assertEqual(record["original"]["evidence_level"], "publisher_original")  # 驗證者聲明，仍須完整聲明
+        # 來件自報的來源指紋與原件實際 SHA 不同：留下差異。
+        data = test_intake.fake_feedback()
+        data["export_id"] = "fake-export-sha"
+        data["items"][0].update(id="fake-item-sha", observation="宣稱數字 1000。")
+        data["items"][0]["sources"][0]["source_sha256"] = "f" * 64
+        (order,) = self.orders(self.feedback_receipt(data))
         sha_row = {"field": "source_sha256", "kind": "sha256", "claimed": "f" * 64, "original": RS17_SHA}
-        mismatch = self.record(self.submit(orig=original(RS17_ORIGINAL), rows=[sha_row], conclusion="contradicted",
-                                           reason="contradicted_same_period"))
+        sub = submission(order["order_id"], "S1", verifier(), original(RS17_ORIGINAL), [sha_row], "contradicted",
+                         "contradicted_same_period")
+        mismatch = self.record(sub)
         self.assertEqual(mismatch["comparisons"][0]["diff"], "指紋不同")
+        sub["comparisons"] = [dict(sha_row, claimed="e" * 64)]  # 不是來件宣稱的指紋就不綁定
+        self.assertEqual(self.refused(sub), "comparison_not_bound_to_claim")
 
     def test_conclusion_reason_consistency_and_schema_strictness(self):
         path = self.file()
@@ -569,7 +674,7 @@ class RecordTests(Base):
         path = self.file()
         self.record(self.submit(orig=original(path), conclusion="unverified", reason="verifier_judgment",
                                 missing=["第二來源"]))
-        self.record(self.submit(who=verifier("second-human"), orig=original(path), rows=[number_row("100", "7")],
+        self.record(self.submit(who=verifier("second-human"), orig=original(path), rows=[number_row("1000", "7")],
                                 conclusion="contradicted", reason="contradicted_same_period"))
         store = self.repo / ".tmp/feedback-verification"
         directory, head = store / "records" / self.oid, store / "heads" / (self.oid + ".json")
@@ -596,7 +701,7 @@ class RecordTests(Base):
     def test_conflicting_independent_records_become_disputed_not_overwritten(self):
         path = self.file()
         self.record(self.submit(orig=original(path)))
-        self.record(self.submit(who=verifier("second-human"), orig=original(path), rows=[number_row("100", "7")],
+        self.record(self.submit(who=verifier("second-human"), orig=original(path), rows=[number_row("1000", "7")],
                                 conclusion="contradicted", reason="contradicted_same_period"))
         status = verification.order_status(self.order, self.chain(self.oid))
         self.assertEqual(status["assertions"]["S1"]["status"], "disputed")
@@ -689,6 +794,29 @@ class LookupAndExportTests(Base):
         self.assertEqual(str(caught.exception), "export_rollback")
         head.write_bytes(saved_head)
         self.assertEqual(verification.verify_export(directory)[2]["counts"]["verified"], 3)
+
+    def test_export_holds_the_store_lock_while_publishing(self):
+        import fcntl
+        order = self.orders(self.checkpoint_receipt(), finding="RS24-A-01")[0]
+        verification.autocheck(self.repo, order["order_id"])
+        lock_path = self.repo / ".tmp/feedback-verification/.lock"
+        real, observed = verification.atomic_write, []
+
+        def probing(path, raw):
+            fd = os.open(lock_path, os.O_RDWR)
+            try:
+                with self.assertRaises(BlockingIOError):  # 其他匯出／寫入此時必須拿不到鎖
+                    fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                observed.append(path.name)
+            finally:
+                os.close(fd)
+            return real(path, raw)
+
+        with patch.object(verification, "atomic_write", side_effect=probing):
+            result = verification.export_order(self.repo, order["order_id"])
+        self.assertEqual(len(observed), len(result["new_files"]))
+        self.assertIn("head.json", observed)
+        self.assertEqual(verification.verify_export(self.repo / result["directory"])[2]["counts"]["verified"], 3)
 
     def test_feedback_item_order_never_exports(self):
         (order,) = self.orders(self.feedback_receipt())

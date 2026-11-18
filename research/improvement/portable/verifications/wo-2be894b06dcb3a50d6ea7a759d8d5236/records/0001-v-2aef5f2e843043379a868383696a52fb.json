@@ -1,17 +1,17 @@
 {
   "adoption": false,
-  "assertion_id": "F-BLIND-B-OFFICIAL-REV",
+  "assertion_id": "F-STATUS-snapshot_matches_claim",
   "assertion_type": "package_fidelity",
   "blockers": [],
   "claimed_as_of": null,
   "comparisons": [
     {
-      "claimed": "是",
+      "claimed": "snapshot_matches_claim",
       "diff": null,
-      "field": "盲點 B-OFFICIAL-REV 涵蓋 RS24-A-03",
+      "field": "RS24-A-01 的 ledger 狀態",
       "kind": "text",
       "match": true,
-      "original": "是"
+      "original": "snapshot_matches_claim"
     }
   ],
   "conclusion": "verified",
@@ -19,10 +19,10 @@
     "class": "independent",
     "code": "different_source"
   },
-  "input_fingerprint": "dc59a2610a30ada2420521a860ad98c15c4133fae01055f9a14b9c6d48bb9355",
+  "input_fingerprint": "75873aec12edee17c97d8a56a689568b51d01f2aa33e4d4a4ac26398b27c2579",
   "missing": [],
   "notes": "固定包忠實度機械比對；只證 finding 引用與固定包相符，不證官方原件。",
-  "order_id": "wo-fbf5cb60147c713994111727de7c4d97",
+  "order_id": "wo-2be894b06dcb3a50d6ea7a759d8d5236",
   "original": {
     "as_of": null,
     "class_declared": "release_payload",
@@ -30,7 +30,7 @@
     "evidence_level": "release_payload",
     "file_bytes": 6058,
     "file_sha256": "3d0d2e90a943e7f98b8f876cb6dc86198fda9d295f243b3e4dc71cef8b06aaf5",
-    "locator": "projection.json#blindspots[id=B-OFFICIAL-REV].affected_claims",
+    "locator": "projection.json#ledger_summary.checks[claim_id=RS24-A-01].status",
     "published_at": null,
     "publisher": null,
     "retrieved_at": null,
@@ -38,13 +38,13 @@
   },
   "period_alignment": "not_applicable",
   "pr_eligible": false,
-  "prev_record_sha256": "291b787be4964d181540d2706fea0cc85c7c018d640388925dcb503ecb88f297",
+  "prev_record_sha256": null,
   "reason": "verified_all_match",
-  "record_id": "v-a0b06041bba3423cbad4939a82525c0f",
-  "record_sha256": "2425d2d212f401fe2960115781fa4e8abf8392618a6469d64d3c54392b4895d4",
-  "recorded_at": "2026-11-18T21:47:04.684011+00:00",
+  "record_id": "v-2aef5f2e843043379a868383696a52fb",
+  "record_sha256": "cb1530370f1e27cd5561a013168b19fbcc95cadcf153c3374c63c74fdda1022b",
+  "recorded_at": "2026-11-18T21:56:19.657817+00:00",
   "schema": "rs.verification-record/v1",
-  "seq": 2,
+  "seq": 1,
   "verifier": {
     "handle": "rs-verification-autocheck",
     "kind": "tool",

@@ -19,6 +19,7 @@ import re
 import stat
 import sys
 import unicodedata
+from urllib.parse import urlsplit
 import uuid
 
 import intake
@@ -42,13 +43,14 @@ REASONS = (
     "verifier_not_independent_enough", "source_not_cited", "class_not_valid_for_assertion",
     "attestation_incomplete", "no_comparison", "verifier_judgment", "verified_all_match",
     "contradicted_same_period",
+    "claim_values_not_covered",
 )
 NOT_PROVEN = [
     "驗證者代稱與關係是驗證者自述；工具只檢查它與收據已知的來件身分是否衝突，不證實身分",
     "publisher_original 的『確實來自發行者』是驗證者聲明；工具只證檔案 SHA-256 與比對結果",
     "核實結果不等於採用；pr_eligible、研究規則與已發布包均未更動",
     "custody_snapshot 只證本 repo 已保管快照；不證官方原件相同",
-    "外部事實的比對列由驗證者選；工具只檢查宣稱值確實出自該主張文字，不證已涵蓋主張的全部數字",
+    "外部事實的數字主張須逐一被比對列涵蓋才可 verified；沒有數字的定性主張只要求至少一列出自主張文字的文字比對，列的選擇由驗證者負責",
     "鏈尾錨點只擋單方刪尾；能同時改紀錄與錨點的人只能靠 Git 歷史發現",
 ]
 MAX_FILE_BYTES = 256 * 1024 * 1024
@@ -201,6 +203,7 @@ def locked_store(repo):
         if not stat.S_ISREG(info.st_mode) or info.st_uid != os.geteuid() or info.st_mode & 0o077:
             raise ValueError("unsafe_lock")
         fcntl.flock(lock, fcntl.LOCK_EX)
+        recover_pending(store)  # 上次寫入中斷：先補完，後續讀寫才看得到一致的鏈
         yield store
 
 
@@ -255,6 +258,44 @@ def load_chain(records_dir, order_id, head=None, exact=False):
         elif chain or exact:
             raise ValueError("record_chain_head_missing")
     return chain
+
+
+def atomic_write(path, raw):
+    """先寫同目錄暫存檔、fsync，再 rename；讀者只會看到舊檔或完整新檔。"""
+    pending = path.with_name(path.name + ".tmp-" + uuid.uuid4().hex)
+    intake.private_write(pending, raw)
+    os.replace(pending, path)
+
+
+def recover_pending(store):
+    """append 先寫『意圖檔』（整筆紀錄＋新錨點），再寫紀錄檔、換錨點、刪意圖檔。
+
+    任何一步中斷，下次進鎖時依意圖檔補完；意圖檔與現有檔案矛盾就 fail closed。
+    """
+    heads = store / "heads"
+    for path in sorted(heads.glob("*.pending")):
+        if path.is_symlink():
+            raise ValueError("unsafe_history")
+        pending = read_json(path, canonical=True)
+        record, anchor = pending["record"], pending["head"]
+        order_id = record["order_id"]
+        if (set(pending) != {"record", "head"} or record.get("schema") != RECORD_SCHEMA
+                or record_digest(record) != record["record_sha256"] or path.name != order_id + ".pending"
+                or anchor != {"order_id": order_id, "records": record["seq"], "head_sha256": record["record_sha256"]}):
+            raise ValueError("pending_record_invalid")
+        directory = store / "records" / order_id
+        intake.private_dir(directory)
+        existing = load_chain(directory, order_id)
+        target = directory / f"{record['seq']:04d}-{record['record_id']}.json"
+        if len(existing) == record["seq"]:
+            if existing[-1] != record:
+                raise ValueError("pending_record_conflict")
+        elif len(existing) == record["seq"] - 1 and (not existing or record["prev_record_sha256"] == existing[-1]["record_sha256"]):
+            intake.private_write(target, intake.encoded(record))
+        else:
+            raise ValueError("pending_record_conflict")
+        write_head(heads / (order_id + ".json"), anchor)
+        path.unlink()
 
 
 def private_chain(store, order_id):
@@ -519,14 +560,25 @@ def normalize_handle(value):
     return canon_text(value).casefold() if isinstance(value, str) else ""
 
 
+KNOWN_PLATFORMS = ("chatgpt", "claude.ai", "claude-code", "codex", "gemini", "copilot", "pi")
+
+
 def platform_key(value):
-    """平台寫法正規化；chatgpt.com、ChatGPT (web) 都是同一平台。裸 claude 保守當 claude.ai。"""
+    """平台寫法正規化：網址取主機名；chatgpt.com、chat.openai.com、ChatGPT (web) 都是 chatgpt，
+    claude.ai、claude.com、Claude (web)、裸 Claude 都保守算 claude.ai；Claude Code 是另一個平台。"""
     text = canon_text(value).casefold() if isinstance(value, str) else ""
-    text = re.sub(r"^https?://", "", text).strip("/ ")
-    text = re.sub(r"^www\.", "", text)
-    if text in ("openai", "chat.openai.com") or text.startswith("chatgpt"):
+    if "/" in text or "://" in text:
+        try:
+            text = urlsplit(text if "://" in text else "//" + text).hostname or text
+        except ValueError:
+            pass
+    text = re.sub(r"^www\.", "", text.strip("/ "))
+    if text in ("openai", "openai.com") or text.endswith(".openai.com") or text == "chatgpt.com" or text.startswith("chatgpt"):
         return "chatgpt"
-    if text in ("claude", "claude.com", "claude web") or text.startswith("claude.ai"):
+    if text.startswith(("claude code", "claude-code")):
+        return "claude-code"
+    if text in ("claude", "claude.com", "anthropic.com") or text.endswith((".claude.com", ".claude.ai")) \
+            or text.startswith(("claude.ai", "claude ")):
         return "claude.ai"
     return text
 
@@ -544,6 +596,8 @@ def classify_independence(verifier, producer):
         return "weak_same_platform", "same_platform_other_session"
     if verifier["kind"] == "agent" and not known:
         return "weak_same_platform", "producer_platform_unknown"
+    if verifier["kind"] == "agent" and platform not in KNOWN_PLATFORMS:
+        return "weak_same_platform", "platform_unrecognized"  # 認不得的平台不當成獨立
     return "independent", "different_source"
 
 
@@ -592,28 +646,58 @@ def bind_text(value):
     return unicodedata.normalize("NFKC", value).replace(",", "").replace(" ", "")
 
 
-def claim_text(order, assertion):
-    """比對列的『宣稱值』必須出自這份主張文字；否則可用無關的 x==x 騙過逐項比對。"""
-    parts = [assertion.get("text") or "", assertion.get("claim_statement") or "",
-             order["subject"]["observation"], assertion.get("claimed_as_of") or ""]
-    todo = [assertion.get("expected_original")]
-    while todo:
-        node = todo.pop()
-        if isinstance(node, str):
-            parts.append(node)
-        elif isinstance(node, dict):
-            todo.extend(node.values())
-        elif isinstance(node, list):
-            todo.extend(node)
-    return bind_text("\n".join(parts))
+NUMBER_TOKEN = re.compile(r"(?<![A-Za-z0-9_.])\d[\d,]*(?:\.\d+)?(?![A-Za-z0-9_])")  # 只以 ASCII 字元斷詞；中文緊鄰數字仍算數字
 
 
-def rows_bound(rows, text):
+def claim_core(order, assertion):
+    """主張本身的文字：不含來源網址、日期、指紋等 metadata，避免拿它們湊『綁定』。"""
+    return bind_text("\n".join([assertion.get("text") or "", assertion.get("claim_statement") or "",
+                                order["subject"]["observation"]]))
+
+
+def to_number(value):
+    try:
+        return abs(Decimal(bind_text(value).replace("%", "")))
+    except InvalidOperation:
+        return None
+
+
+def claim_numbers(core):
+    return {to_number(m.group()) for m in NUMBER_TOKEN.finditer(core)} - {None}
+
+
+def significant_atoms(core):
+    """主張裡有意義的數字（至少 4 位有效數字，不含像年份的 19xx／20xx）；verified 時每個都要被某一列涵蓋。"""
+    return {to_number(m.group()) for m in NUMBER_TOKEN.finditer(core)
+            if len(re.sub(r"\D", "", m.group())) >= 4 and not re.fullmatch(r"(?:19|20)\d\d", m.group())} - {None}
+
+
+def row_bound(row, core, assertion):
+    kind, claimed = row["kind"], row["claimed"]
+    if kind == "number":
+        number = to_number(claimed)
+        return number is not None and number in claim_numbers(core)
+    if kind == "sha256":
+        expected = assertion.get("expected_original")
+        return isinstance(expected, dict) and claimed.strip().lower() == str(expected.get("source_sha256", "")).lower()
+    if kind == "date":
+        return claimed == assertion.get("claimed_as_of") or bind_text(claimed) in core
+    pieces = claimed.split("|") if kind == "set" else [claimed]
+    return all(len(bind_text(piece)) >= 4 and bind_text(piece) in core for piece in pieces)
+
+
+def claim_covered(rows, core):
+    """每個有意義的數字都有對應比對列；沒有數字的定性主張至少要有一列文字比對。"""
+    atoms = significant_atoms(core)
+    if not atoms:
+        return any(r["kind"] in ("text", "set") for r in rows)
+    values = set()
     for row in rows:
-        pieces = row["claimed"].split("|") if row["kind"] == "set" else [row["claimed"]]
-        if any(len(bind_text(piece)) < 2 or bind_text(piece) not in text for piece in pieces):
-            return False
-    return True
+        for piece in (row["claimed"].split("|") if row["kind"] == "set" else [row["claimed"]]):
+            number = to_number(piece)
+            if number is not None:
+                values.add(number)
+    return atoms <= values
 
 
 def read_small(path, limit=8 * 1024 * 1024):
@@ -654,6 +738,7 @@ def evaluate(repo, order, assertion, data):
         raise Refused("tool_not_allowed_for_external_fact")
     original = data["original"]
     blockers, level, custody, file_sha, file_bytes = [], "none", None, None, None
+    covered = True
     submitted = [{k: r[k] for k in ("field", "kind", "claimed", "original")} for r in data["comparisons"]]
     rows = []
     claimed_as_of = assertion.get("claimed_as_of")
@@ -713,8 +798,11 @@ def evaluate(repo, order, assertion, data):
             submitted = [derived]
         else:
             submitted = []  # 沒拿到固定包原檔，工具讀不出值；不收驗證者自填的列
-    elif not rows_bound(submitted, claim_text(order, assertion)):
-        raise Refused("comparison_not_bound_to_claim")
+    else:
+        core = claim_core(order, assertion)
+        if not all(row_bound(r, core, assertion) for r in submitted):
+            raise Refused("comparison_not_bound_to_claim")
+        covered = claim_covered(submitted, core)
     for row in submitted:
         match, diff = compare(row)
         rows.append({**row, "match": match, "diff": diff})
@@ -724,6 +812,8 @@ def evaluate(repo, order, assertion, data):
     all_match = bool(rows) and all(r["match"] for r in rows)
     any_diff = any(not r["match"] for r in rows)
     can_contradict = level != "none" and period_ok and any_diff
+    if level in ("release_payload", "publisher_original") and period_ok and all_match and not covered:
+        blockers.append("claim_values_not_covered")
     can_verify = (level in ("release_payload", "publisher_original") and period_ok and all_match
                   and independence == "independent" and not blockers and not data["missing"])
     if level in ("release_payload", "publisher_original") and period_ok and all_match and independence != "independent":
@@ -798,8 +888,11 @@ def append_record(repo, data):
             "pr_eligible": False, "adoption": False,
         }
         record["record_sha256"] = record_digest(record)
+        anchor = head_digest(order["order_id"], chain + [record])
+        atomic_write(store / "heads" / (order["order_id"] + ".pending"), intake.encoded({"record": record, "head": anchor}))
         intake.private_write(records_dir / f"{record['seq']:04d}-{record_id}.json", intake.encoded(record))
-        write_head(store / "heads" / (order["order_id"] + ".json"), head_digest(order["order_id"], chain + [record]))
+        write_head(store / "heads" / (order["order_id"] + ".json"), anchor)
+        (store / "heads" / (order["order_id"] + ".pending")).unlink()
         return record, True
 
 
@@ -903,6 +996,10 @@ def load_order_export(directory):
 
 def lookup(repo, claim=None, fingerprint=None):
     """跨來件查同一主張：依 claim／candidate ID 或內容指紋。"""
+    heads = repo / ".tmp" / "feedback-verification" / "heads"
+    if heads.is_dir() and any(heads.glob("*.pending")):
+        with locked_store(repo):  # 進鎖即補完中斷的寫入
+            pass
     rows = []
     for order, chain, where in iter_orders(repo):
         subject = order["subject"]
@@ -925,50 +1022,52 @@ def lookup(repo, claim=None, fingerprint=None):
 # ---------------------------------------------------------------- 匯出（可提交）
 
 def export_order(repo, order_id):
-    """只匯出來源已在 Git 的 checkpoint 工單；feedback 候選維持私密區，不入 PR。"""
+    """只匯出來源已在 Git 的 checkpoint 工單；feedback 候選維持私密區，不入 PR。
+
+    讀私密鏈、檢查回退、發布檔案與換錨點都在同一把鎖內，並行匯出不會把錨點寫回舊版。
+    """
     if not intake.matches(r"wo-[a-f0-9]{32}", order_id):
         raise Refused("order_id_format")
     with locked_store(repo) as store:
         order = load_order(store / "orders" / (order_id + ".json"))
         chain = private_chain(store, order_id)
-    if order["subject"]["kind"] != "checkpoint_finding":
-        raise Refused("export_only_committed_checkpoint")
-    handoff = repo / PILOT_AREA / "handoffs" / order["subject"]["key"].split("#")[0] / "checkpoint.json"
-    if handoff.is_symlink() or not handoff.is_file() or hashlib.sha256(handoff.read_bytes()).hexdigest() != order["source"]["original_sha256"]:
-        raise Refused("export_source_not_committed_or_changed")
-    payload = {"order.json": intake.encoded(order)}
-    for record in chain:
-        payload[f"records/{record['seq']:04d}-{record['record_id']}.json"] = intake.encoded(record)
-    if safe_scan("\n".join(v.decode() for v in payload.values())):
-        raise Refused("export_sensitive_pattern")
-    destination = repo / EXPORT_DIR / order_id
-    anchor = head_digest(order_id, chain)
-    head_file = destination / "head.json"
-    if head_file.is_file():  # 錨點只能往前：舊錨點必須仍是新鏈的前綴
-        old = read_json(head_file, canonical=True)
-        if (not isinstance(old.get("records"), int) or old["records"] > len(chain)
-                or (old["records"] and chain[old["records"] - 1]["record_sha256"] != old["head_sha256"])):
-            raise Refused("export_rollback")
-    written = []
-    for name, raw in sorted(payload.items()):
-        target = destination / name
-        if target.is_symlink():
-            raise Refused("export_unsafe_target")
-        if target.exists():
-            if target.read_bytes() != raw:
-                raise Refused("export_exists_with_different_content")  # 只追加，不覆寫
-            continue
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes(raw)
-        written.append(name)
-    anchor_raw = intake.encoded(anchor)
-    if not head_file.is_file() or head_file.read_bytes() != anchor_raw:
+        if order["subject"]["kind"] != "checkpoint_finding":
+            raise Refused("export_only_committed_checkpoint")
+        handoff = repo / PILOT_AREA / "handoffs" / order["subject"]["key"].split("#")[0] / "checkpoint.json"
+        if handoff.is_symlink() or not handoff.is_file() or hashlib.sha256(handoff.read_bytes()).hexdigest() != order["source"]["original_sha256"]:
+            raise Refused("export_source_not_committed_or_changed")
+        payload = {"order.json": intake.encoded(order)}
+        for record in chain:
+            payload[f"records/{record['seq']:04d}-{record['record_id']}.json"] = intake.encoded(record)
+        if safe_scan("\n".join(v.decode() for v in payload.values())):
+            raise Refused("export_sensitive_pattern")
+        destination = repo / EXPORT_DIR / order_id
+        anchor_raw = intake.encoded(head_digest(order_id, chain))
+        head_file = destination / "head.json"
         if head_file.is_symlink():
             raise Refused("export_unsafe_target")
-        head_file.write_bytes(anchor_raw)
-        written.append("head.json")
-    return {"order_id": order_id, "directory": destination.relative_to(repo).as_posix(),
-            "new_files": written, "records": len(chain)}
+        if head_file.is_file():  # 錨點只能往前：舊錨點必須仍是新鏈的前綴
+            old = read_json(head_file, canonical=True)
+            if (not isinstance(old.get("records"), int) or old["records"] > len(chain)
+                    or (old["records"] and chain[old["records"] - 1]["record_sha256"] != old["head_sha256"])):
+                raise Refused("export_rollback")
+        written = []
+        for name, raw in sorted(payload.items()):
+            target = destination / name
+            if target.is_symlink():
+                raise Refused("export_unsafe_target")
+            if target.exists():
+                if target.read_bytes() != raw:
+                    raise Refused("export_exists_with_different_content")  # 只追加，不覆寫
+                continue
+            target.parent.mkdir(parents=True, exist_ok=True)
+            atomic_write(target, raw)
+            written.append(name)
+        if not head_file.is_file() or head_file.read_bytes() != anchor_raw:
+            atomic_write(head_file, anchor_raw)
+            written.append("head.json")
+        return {"order_id": order_id, "directory": destination.relative_to(repo).as_posix(),
+                "new_files": written, "records": len(chain)}
 
 
 def verify_export(directory):

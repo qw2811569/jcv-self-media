@@ -8,7 +8,7 @@
     {
       "claimed": "是",
       "diff": null,
-      "field": "盲點 B-P4-FG 涵蓋 RS24-A-02",
+      "field": "盲點 B-P4-FG 涵蓋 RS24-A-01",
       "kind": "text",
       "match": true,
       "original": "是"
@@ -19,10 +19,10 @@
     "class": "independent",
     "code": "different_source"
   },
-  "input_fingerprint": "ea487659f5f9466a7bfcb009179b252e225010f005df53f951dc0a300d158412",
+  "input_fingerprint": "ab3c59f438584adf5d41fdf72407624d6ae46a5d2b7cfdfef49c1249af899e6e",
   "missing": [],
   "notes": "固定包忠實度機械比對；只證 finding 引用與固定包相符，不證官方原件。",
-  "order_id": "wo-754472ef9366768fcfead81cdc9e1e6e",
+  "order_id": "wo-2be894b06dcb3a50d6ea7a759d8d5236",
   "original": {
     "as_of": null,
     "class_declared": "release_payload",
@@ -38,11 +38,11 @@
   },
   "period_alignment": "not_applicable",
   "pr_eligible": false,
-  "prev_record_sha256": "490683d01c07b2ce6eb5b5494dc70802b560a3535152f680a23bea1155ca8076",
+  "prev_record_sha256": "7a2a5655a67e8c797a7e28516135fd7c53c6de3f68f8eed9511c01ea5a1e0aa6",
   "reason": "verified_all_match",
-  "record_id": "v-e3ae820e1b35475d950d5e4c3d9b879a",
-  "record_sha256": "5a161ab40ae73f6939dbb9054f4e25088926d38affd8a09145679e9ecf08bd41",
-  "recorded_at": "2026-11-18T21:47:04.569133+00:00",
+  "record_id": "v-d0a3e0889f4e4b829fc7718c9801674b",
+  "record_sha256": "1abca9b0ff9d51e09ae28452b2d9f3fbbd968177dc2bcf2e121e8f9bf0e97ab1",
+  "recorded_at": "2026-11-18T21:56:19.691339+00:00",
   "schema": "rs.verification-record/v1",
   "seq": 3,
   "verifier": {
