@@ -33,6 +33,7 @@ PILOT_AREA = Path("research/improvement/pilot-v2")
 DECIMAL = re.compile(r"-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?")
 ISO_DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
 HOST_LABEL = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?", re.ASCII | re.IGNORECASE)
+URL_COMPONENT = re.compile(r"(?:[A-Za-z0-9._~!$&'()*+,;=:@/?-]|%[0-9A-Fa-f]{2}|[^\x00-\x7f])*")
 # 會被當成「可執行內容」的欄名：frame 只收字面值，算式由固定 operation 決定。
 EXPRESSION_KEYS = {"expression", "expr", "formula", "eval", "code", "script", "sql", "query", "lambda"}
 PLACEHOLDERS = {"", "unknown", "未知", "tbd", "todo", "待補", "待查", "?", "？", "-", "—", "null", "none", "n/a?"}
@@ -249,7 +250,8 @@ def locator_status(value, repo, *, require_file=False):
         return "ok"
     if (url.scheme in ("http", "https") and url.username is None and url.password is None
             and valid_web_host(url)
-            and not any(c.isspace() for c in value.strip())):
+            and not any(c.isspace() or not c.isprintable() for c in value.strip())
+            and all(URL_COMPONENT.fullmatch(part) for part in (url.path, url.query, url.fragment))):
         try:
             return "ok" if url.port != 0 else "locator_format"
         except ValueError:
@@ -804,14 +806,15 @@ def claim_dependencies(item):
     return refs
 
 
-def unknown_claims(items, open_gaps, blocked_refs=()):
+def unknown_claims(items, open_gaps, blocked_refs=(), *, external_ids=()):
     """沿明列的依賴傳播。已降級的中間結論也會把限制繼續往下傳。"""
     claims = [i for i in items if i["frame"] in CLAIM_FRAMES]
     unknown = set(blocked_refs)
     unknown.update(ref for gap in open_gaps for ref in gap["affected_claims"])
     dependencies = [(i, claim_dependencies(i)) for i in claims]
-    for item in claims:
-        if (item.get("status") == "unverified" or item.get("downgrade") in DOWNGRADES
+    known = set(external_ids) | {ref for item in claims for ref in (item["id"], item["claim_id"])}
+    for item, refs in dependencies:
+        if (refs - known or item.get("status") == "unverified" or item.get("downgrade") in DOWNGRADES
                 or item.get("verification_status") in ("unverified", "contradicted")):
             unknown.update((item["id"], item["claim_id"]))
     while True:
@@ -832,7 +835,6 @@ def assess_f5(items, blocked_refs, incomplete_requirements):
     by_id = {item["id"]: item for item in claims
              if item["frame"] in LEDGER_FRAMES and item["status"] == "confirmed"
              and item.get("verification_status") == "verified"}
-    claim_refs = {ref for item in claims for ref in (item["id"], item["claim_id"])}
     blocked = set(blocked_refs)
     blocked.update(ref for item in claims if item.get("status") in ("refuted", "not-adopted")
                    for ref in (item["id"], item["claim_id"]))
@@ -841,8 +843,7 @@ def assess_f5(items, blocked_refs, incomplete_requirements):
         if gap["status"] != "closed" or gap["requirement_id"] in incomplete_requirements:
             continue
         evidence = by_id.get(gap["resolved_by"])
-        if (evidence is not None and gap["id"] in evidence.get("resolves", [])
-                and claim_dependencies(evidence) <= claim_refs):
+        if evidence is not None and gap["id"] in evidence.get("resolves", []):
             candidates[gap["id"]] = evidence
     while candidates:
         unknown = unknown_claims(items, open_gaps.values(), blocked)
@@ -859,8 +860,8 @@ def assess_f5(items, blocked_refs, incomplete_requirements):
     return open_gaps, issues
 
 
-def scan_g4(items, open_gaps):
-    unknown = unknown_claims(items, open_gaps)
+def scan_g4(items, open_gaps, external_ids=()):
+    unknown = unknown_claims(items, open_gaps, external_ids=external_ids)
     gaps = {}
     for gap in open_gaps:
         for claim in gap["affected_claims"]:
@@ -892,7 +893,7 @@ def check_batch(items, repo=ROOT, external_ids=(), *, incomplete_requirements=()
     references = scan_g3(items, external_ids, open_gaps, confirmed_fills=confirmed_fills,
                          completed_requirements=completed_requirements)
     raw = []
-    for finding in cross_checks + references + gap_issues + scan_g4(valid_items, open_gaps.values()):
+    for finding in cross_checks + references + gap_issues + scan_g4(valid_items, open_gaps.values(), external_ids):
         finding = dict(finding, ids=sorted({safe_id(i) or "(invalid-id)" for i in finding["ids"]}))
         if "ref" in finding:
             finding["ref"] = safe_id(finding["ref"])

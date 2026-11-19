@@ -82,7 +82,7 @@
     },
     {
       "path": "research/improvement/portable/FRAMES.md",
-      "sha256": "f04cbba5a0ee2e5df02bbb800fb0b92d53e615d4fcdacb0957adc718e4dff460",
+      "sha256": "664b318ba1a6e2dd321365da38d62f01996fdbefff813a616ed0a67b6fe5196d",
       "purpose": "0.2.0 卡驗證欄：F1～F3／G1～G3 代碼與 C084"
     }
   ],

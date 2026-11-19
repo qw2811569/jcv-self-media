@@ -16,12 +16,11 @@ PHASE_STATES = {"PASS", "ACCEPTED-PARTIAL", "BLOCKED", "PASS-for-P8-entry"}
 SUBJECT_HEADERS = {"對象", "公司", "subject", "entity"}
 SEPARATOR = re.compile(r":?-{3,}:?")
 UNREADABLE_DIGIT = "\ufffd"
-TALLY_NUMBER = re.compile(r"(?:([A-Za-z_\u3400-\u9fff][A-Za-z_ \u3400-\u9fff]*):[ \t]*)?([0-9]+)")
+TALLY_NUMBER = re.compile(r"(?:起建驗收(?::[ \t]*|\.[ \t]+))?([0-9]+)")
 LEDGER_TALLY = re.compile(r"筆\s+ledger\s+過\s+validator(?![A-Za-z0-9_])")
 TALLY_SEPARATOR = re.compile(r"[。;]")
 COUNT_DECLARATION = re.compile(r"(?<![A-Za-z0-9_])ledger_count[ \t]*:")
 PURE_COUNT = re.compile(r"[0-9]+")
-TALLY_QUALIFIER = re.compile(r"約|至少|超過|不到|不足")
 # 中文數量只辨認字面記號並交人工，沒有換算或自動認定相符的路徑。
 CJK_DIGITS = "零〇一二兩三四五六七八九十百千萬億兆半"
 CJK_SCALES = frozenset("十百千萬億兆")
@@ -163,10 +162,9 @@ def coverage_tally(evidence, req, ledger_rows, at):
         # 原矩陣的固定寫法可以帶欄名。核對整個分句，不能截取範圍或算式的最後一個數字。
         prefix = TALLY_SEPARATOR.split(normalized[:tally.start()])[-1].strip()
         match = TALLY_NUMBER.fullmatch(prefix)
-        label = (match[1] or "") if match else ""
-        if not match or TALLY_QUALIFIER.search(label) or any(char in CJK_DIGITS for char in label):
+        if not match:
             return finding("G6.coverage_ledger_count_review", [req], excerpt=visible_excerpt(evidence), actual=ledger_rows, **at)
-        declared.add(int(match[2]))
+        declared.add(int(match[1]))
     if len(declared) > 1:
         return finding("G6.coverage_ledger_count_review", [req], declared=sorted(declared), actual=ledger_rows, **at)
     if declared and ledger_rows not in declared:

@@ -642,6 +642,11 @@ class ResearchReportTests(unittest.TestCase):
                 ("verified", "", [gap["id"]]),
                 # RS-50 獨立 reviewer 用臺慶科原件定位重現：破損的主機仍被當成有效網址。
                 ("verified", original["sources"][1]["locator"].replace("mopsov.", "mopsov^."), [gap["id"]]),
+                # RS-50 第二輪：原站路徑的 %ZZ 不是有效編碼，同一缺口不能關閉。
+                ("verified", original["sources"][1]["locator"] + "%ZZ", [gap["id"]]),
+                ("verified", original["sources"][1]["locator"] + "?document=%ZZ", [gap["id"]]),
+                ("verified", original["sources"][1]["locator"] + "#%ZZ", [gap["id"]]),
+                ("verified", original["sources"][1]["locator"] + "%20", []),
                 ("verified", "https://example.invalid:not-a-port/original", [gap["id"]]),
                 ("verified", "repo://README-not-present.md", [gap["id"]]),
                 ("verified", f"repo://{CORPUS_6862.relative_to(ROOT).as_posix()}/pipeline/", [gap["id"]]),
@@ -677,6 +682,15 @@ class ResearchReportTests(unittest.TestCase):
                     self.assertIn("F5.verified_resolution_required", {finding["code"] for finding in result["scan"]})
                     self.assertIn({"check": "G4", "code": "G4.undowngraded_conclusion", "ids": ["C012"], "ref": "C011"},
                                   result["scan"])
+
+        # RS-50 第二輪：補件和直接依賴都標 verified，間接依賴缺件仍須擋結案、降級下游。
+        supporting = frames.from_ledger_row(dict(rows["C011"], verification_status="verified", depends_on=["missing-source"]))
+        downstream = frames.from_ledger_row(dict(rows["C013"], depends_on=["C012"]))
+        result = frames.check_batch([supporting, filled, downstream, gap], ROOT)
+        self.assertEqual(result["open_gaps"], [gap["id"]])
+        self.assertIn("F5.verified_resolution_required", {finding["code"] for finding in result["scan"]})
+        self.assertIn({"check": "G3", "code": "G3.dangling_ref", "ids": ["C011"], "ref": "missing-source"}, result["scan"])
+        self.assertIn({"check": "G4", "code": "G4.undowngraded_conclusion", "ids": ["C013"], "ref": "C012"}, result["scan"])
 
     def test_rs50_confirmed_event_without_a_source_locator_fails(self):
         # 同型重播，移除群創 C012 次來源的定位，保留另一來源和 confirmed。
@@ -937,12 +951,17 @@ class ResearchReportTests(unittest.TestCase):
                     self.assertEqual((tally["ids"], tally["declared"], tally["actual"]), (["R0e"], 53, 57))
             # 同一 R0e 的原寫法即使沒有 ledger_count 欄名，也不把含異體數字的筆數當成相符。
             # RS-50 獨立 reviewer 重播「53 至 57」、「５ 57」：尾數 57 原先會誤當整欄。
-            for candidate in ("5⁷", "5₇", "５７", "٥٧", "五十七", "57 / 57", "57.0", "53 至 57", "５ 57"):
+            # 第二輪重播「至多：57」、「伍拾參：57」：這兩個前綴不能當作欄名略過。
+            for candidate in ("5⁷", "5₇", "５７", "٥٧", "五十七", "57 / 57", "57.0", "53 至 57", "５ 57",
+                              "至多：57", "伍拾參：57"):
                 with self.subTest(candidate=candidate):
                     path.write_text(coverage.replace(old, candidate + " 筆 ledger 過 validator", 1))
                     issues, _, _, _ = report_frames.scan_coverage(path, None, 57)
                     review, = (row for row in issues if row["code"] == "G6.coverage_ledger_count_review")
                     self.assertEqual(review["ids"], ["R0e"])
+            path.write_text(coverage.replace(old, "起建驗收. 57 筆 ledger 過 validator", 1))
+            issues, _, _, _ = report_frames.scan_coverage(path, None, 57)
+            self.assertFalse(any(row["check"] == "G6" and row["ids"] == ["R0e"] for row in issues), issues)
 
     def test_real_6862_explicit_ledger_count_requires_one_integer(self):
         # 第四輪 reviewer 改寫 6862 R0e 的欄位，約 53 和 57 / 53 都曾誤過交件。
