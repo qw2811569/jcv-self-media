@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -27,7 +28,7 @@ class PilotProjectionTests(unittest.TestCase):
         cls.base_tmp = tempfile.TemporaryDirectory()
         cls.addClassCleanup(cls.base_tmp.cleanup)
         cls.base = Path(cls.base_tmp.name)
-        paths = projection.CODE + [projection.AREA + n for n in ("policy.json", "sources.json", "contracts.json")]
+        paths = projection.CODE + [build.PREFIX + "legacy-sources.json"] + [projection.AREA + n for n in ("policy.json", "sources.json", "contracts.json")]
         paths += [p.relative_to(build.ROOT).as_posix() for p in (build.ROOT / projection.AREA / "events").glob("*.json")]
         for path in paths:
             target = cls.base / path
@@ -181,6 +182,96 @@ class PilotProjectionTests(unittest.TestCase):
                 second["findings"][:3] = copy.deepcopy(first["findings"])
                 accepted = self.receive(second, platform=target)
                 self.assertEqual(accepted["disposition"], "received", accepted["errors"])
+
+    def commit_state(self, data, platform):
+        receipt = self.receive(data, platform=platform)
+        self.assertEqual(receipt["disposition"], "received", receipt["errors"])
+        projection.export_state(receipt["receipt_id"], self.repo)
+        path = projection.AREA + "handoffs/" + data["checkpoint_id"]
+        git(self.repo, "add", path)
+        git(self.repo, "commit", "-qm", "commit state", "--", path)
+        return receipt
+
+    def complete_from(self, first, identifier):
+        second = copy.deepcopy(first)
+        second.update(checkpoint_id=identifier, parent_checkpoint_id=first["checkpoint_id"], state="complete",
+                      read_ids=projection.CLAIMS, unread_ids=[], next_step=None)
+        second["findings"] += [{"claim_id": c, "observation": "已接讀摘要。", "limitation": "待補官方原件。"}
+                               for c in projection.CLAIMS[3:]]
+        return second
+
+    def test_cli_platform_accepted_and_labelled_as_proxy_run(self):
+        # 兩方向、暫停與完成各用 CLI 平台值走一遍；官方 CLI 代跑要在收據與狀態明標，不冒充網頁版。
+        for direction, first_cli, second_cli in (("claude-to-chatgpt", "claude-code-cli", "codex-cli"),
+                                                 ("chatgpt-to-claude", "codex-cli", "claude-code-cli")):
+            with self.subTest(direction=direction):
+                first = self.checkpoint("cli-pause-" + direction)
+                first["direction"] = direction
+                paused = self.commit_state(first, first_cli)
+                self.assertEqual(paused["platform_identity"], "cli-proxy-run")
+                self.assertEqual(paused["actual_platform"], first_cli)
+                self.assertTrue(any("CLI 代跑" in row for row in paused["not_proven"]))
+                state = json.loads((self.repo / projection.AREA / "handoffs" / first["checkpoint_id"]
+                                    / "state-receipt.json").read_bytes())
+                self.assertEqual((state["platform_identity"], state["platform"]), ("cli-proxy-run", first_cli))
+                self.assertTrue(any("非網頁版" in row for row in state["not_proven"]))
+                second = self.complete_from(first, "cli-complete-" + direction)
+                done = self.receive(second, platform=second_cli)
+                self.assertEqual(done["disposition"], "received", done["errors"])
+                self.assertEqual(done["platform_identity"], "cli-proxy-run")
+
+    def test_web_platform_receipts_unchanged_by_cli_support(self):
+        receipt = self.commit_state(self.checkpoint("web-pause"), "claude.ai")
+        self.assertNotIn("platform_identity", receipt)
+        state = json.loads((self.repo / projection.AREA / "handoffs/web-pause/state-receipt.json").read_bytes())
+        self.assertEqual(state["platform_identity"], "unverified-self-report")
+        self.assertNotIn("platform", state)
+        self.assertFalse(any("非網頁版" in row for row in state["not_proven"]))
+
+    def test_cli_platform_wrong_side_conflicts_and_unknown_value_rejected(self):
+        data = self.checkpoint("cli-wrong-side")  # claude-to-chatgpt 暫停只能由 Anthropic 側產出
+        self.assertEqual(self.receive(data, platform="codex-cli")["disposition"], "conflict")
+        unknown = self.receive(data, platform="gemini-cli")
+        self.assertEqual(unknown["disposition"], "needs_supplement")
+        self.assertIn("supplement_platform_format", unknown["errors"])
+        self.commit_state(data, "claude-code-cli")
+        done = self.complete_from(data, "cli-wrong-side-complete")
+        wrong = self.receive(done, platform="claude-code-cli")  # 完成接手應是 OpenAI 側
+        self.assertEqual(wrong["disposition"], "conflict")
+        self.assertIn("checkpoint_direction_platform_conflict", wrong["errors"])
+
+    def test_cli_supplement_conflicts_with_contradicting_self_report(self):
+        data = self.checkpoint("cli-self-report")
+        data["platform"] = "claude.ai"
+        receipt = self.receive(data, platform="claude-code-cli")
+        self.assertEqual(receipt["disposition"], "conflict")
+        self.assertIn("supplement_platform_conflict", receipt["errors"])
+
+    def test_release_verifies_after_builder_code_moves_on(self):
+        # 來源 commit 的 builder 與工作樹不同：新建仍拒絕（gate 不放寬），已發佈包改用固定 builder 驗證。
+        repo = Path(self.tmp.name) / "drift"
+        shutil.copytree(self.base, repo)
+        old = repo / build.PREFIX / "intake.py"
+        old.write_bytes(old.read_bytes() + "\n# 較早版本的 builder\n".encode())
+        git(repo, "add", ".")
+        git(repo, "commit", "-qm", "older builder")
+        commit = git(repo, "rev-parse", "HEAD")
+        git(repo, "update-ref", build.MAINLINE, commit)
+        tag = "portable-src/" + projection.SOURCE_VERSION + "-candidate"
+        git(repo, "tag", "-d", tag)
+        git(repo, "tag", "-a", tag, "-m", "older source")
+        with self.assertRaises(ValueError):
+            projection.assemble(repo, commit)
+        delivery = projection.assemble_pinned(repo, commit)
+        release = repo / projection.AREA / "releases" / (projection.VERSION + "-candidate")
+        build.write_delivery(delivery, release)
+        before = {name: sys.modules[name] for name in ("build", "intake", "pilot", "pilot_projection")}
+        self.assertEqual(projection.verify(release, repo)["source_commit_sha"], commit)
+        self.assertTrue(all(sys.modules[name] is module for name, module in before.items()))
+        (release / "payload/pilot.md").write_text("changed")
+        with self.assertRaises(ValueError):
+            projection.verify(release, repo)
+        self.assertTrue(all(sys.modules[name] is module for name, module in before.items()))
 
 
 if __name__ == "__main__":
