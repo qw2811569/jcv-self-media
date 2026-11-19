@@ -68,6 +68,16 @@ class PortableBuildTests(unittest.TestCase):
                 os.environ["TZ"] = previous_tz
         self.assertEqual(self.delivery, second)
 
+    def test_worktree_candidate_cannot_be_verified_as_a_tagged_release(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "candidate"
+            candidate = build.assemble(self.repo, self.revision, worktree_candidate=True)
+            build.write_delivery(candidate, output)
+            self.assertNotEqual(candidate["package.zip"], self.delivery["package.zip"])
+            self.assertEqual(build.verify_delivery(output, self.repo, worktree_candidate=True)["files"], len(candidate))
+            with self.assertRaisesRegex(ValueError, "工作樹候選"):
+                build.verify_delivery(output, self.repo)
+
     def test_manifest_closes_every_payload_sha_and_byte_count(self):
         listed = self.manifest["files"]
         expected = {p.removeprefix("payload/") for p in self.delivery
@@ -341,7 +351,7 @@ class SourceRetentionTests(unittest.TestCase):
         output.mkdir()
         (output / "release-receipt.json").write_bytes(build.encoded({
             "source_commit_sha": build.source_commit(self.repo, "HEAD"), "package_version": version}))
-        with self.assertRaisesRegex(ValueError, "不在研究主線可達歷史"):
+        with patch.object(build, "VERSION", version), self.assertRaisesRegex(ValueError, "不在研究主線可達歷史"):
             build.verify_delivery(output, self.repo)
 
     def test_missing_lightweight_and_mismatched_tags_rejected(self):

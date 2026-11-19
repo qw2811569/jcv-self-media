@@ -134,8 +134,11 @@ def read_pinned_file(repo, commit, entry):
     if shown.returncode != 0:
         raise Refused("P4_PATH_MISSING", f"P4 {commit[:12]} 沒有 {entry['path']}")
     raw = shown.stdout
-    if sha(raw) != entry["sha256"] or len(raw) != entry["bytes"]:
-        raise Refused("P4_SCHEMA_DRIFT", f"{entry['path']} 與固定 P4 指紋或長度不同")
+    actual_sha = sha(raw)
+    if actual_sha != entry["sha256"] or len(raw) != entry["bytes"]:
+        raise Refused("P4_SCHEMA_DRIFT",
+                      f"{entry['path']} 在 P4 {commit[:12]} 的 SHA {actual_sha}／{len(raw)} bytes 與 pin "
+                      f"{entry['sha256']}／{entry['bytes']} 不同；拒用，不自動更新 pin")
     return raw
 
 
@@ -185,7 +188,7 @@ def load_p4(repo, pin, requested_commit=None):
 
 
 def official_url(url):
-    if not isinstance(url, str) or url != url.strip() or any(c.isspace() for c in url):
+    if not isinstance(url, str) or any(c.isspace() or ord(c) < 32 or ord(c) == 127 for c in url):
         return False
     try:
         parsed = urlsplit(url)
@@ -222,7 +225,7 @@ def run_q7b_proposal(proposal, p4_repo=DEFAULT_P4_REPO, p4_commit=None):
         validator = Validator(strict_json(read_pinned_file(p4_repo, commit, pin["proposal"])))
     except Refused as error:
         return EXIT_REFUSED, dict(verdict="REFUSED", code=error.code, message=error.message, findings=[], notes=[])
-    except (OSError, ValueError, SchemaUnsupported) as error:
+    except (OSError, KeyError, TypeError, ValueError, SchemaUnsupported) as error:
         return EXIT_REFUSED, dict(verdict="REFUSED", code="Q7B_PIN_UNREADABLE", message=type(error).__name__, findings=[], notes=[])
 
     name = Path(proposal).name
@@ -850,7 +853,7 @@ def main(argv=None):
         args = parser.parse_args(argv)
     except SystemExit as error:
         return EXIT_USAGE if error.code else EXIT_PASS
-    if args.q7b_proposal:
+    if args.q7b_proposal is not None:
         if args.pin != str(DEFAULT_PIN) or args.judgment or args.require_claim_ids or args.claim_ledger:
             return EXIT_USAGE
         code, result = run_q7b_proposal(args.q7b_proposal, args.p4_repo, args.p4_commit)

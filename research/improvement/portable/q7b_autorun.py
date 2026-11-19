@@ -18,8 +18,12 @@ import intake
 from pilot_autorun import PLATFORM, embed
 
 
-HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(build.ROOT / "research/scripts/research"))
+from check_p4_handoff import Q7B_FIELDS, official_url, real_date  # noqa: E402
+
+
 RELEASE = Path(build.PREFIX) / "releases" / f"{build.VERSION}-candidate"
+CLAIM_IDS = {f"Q7B-{code}-{field}" for code in ("3231", "3017", "3037") for field in Q7B_FIELDS}
 CLAUDE_TOOLS = "WebSearch,WebFetch"
 CLAUDE_ALLOW = '{"permissions":{"allow":["WebSearch","WebFetch(domain:law.moj.gov.tw)","WebFetch(domain:*.twse.com.tw)","WebFetch(domain:*.tpex.org.tw)"]}}'
 SYSTEM = ("你正在執行 RS-51 公開原件查核。只可讀本訊息附件與公開官方來源。"
@@ -48,7 +52,7 @@ def work_input(repo, source, delivery, platform, tag):
             + f"\n自動重跑識別碼 Q7B-{tag}-{platform}。交回的 export_id、run_id 均包含此識別碼。\n")
 
 
-def execute(side, prompt, output, timeout):
+def execute(side, prompt, timeout):
     start = time.monotonic()
     started_at = datetime.now(timezone.utc).isoformat()
     with tempfile.TemporaryDirectory(prefix="rs51-cli-") as tmp:
@@ -65,37 +69,104 @@ def execute(side, prompt, output, timeout):
         answer_file = directory / "answer.txt"
         raw = (answer_file.read_bytes() if side == "openai" and answer_file.exists()
                else done.stdout if side == "claude" else b"")
-        # Full diagnostics are private. Only preserve them on failure for local diagnosis.
-        if done.returncode != 0 or not raw.strip():
-            intake.private_write(output / "engine-error.log", done.stderr + done.stdout)
         return raw or None, dict(exit_code=done.returncode, started_at=started_at,
                                  elapsed_seconds=round(time.monotonic() - start, 3),
-                                 answer_bytes=len(raw))
+                                 answer_bytes=len(raw), stderr_bytes=len(done.stderr))
+
+
+def check_contract(raw, run_id, repo):
+    """Check task scope after regular intake. Source meaning still requires RS-40."""
+    data, _ = intake.parse_feedback(raw)
+    items = data["items"]
+    errors = set()
+    if (len(items) != len(CLAIM_IDS) or {item["id"] for item in items} != CLAIM_IDS
+            or run_id not in data["export_id"] or run_id not in data["run_id"]
+            or f"industry-map {build.VERSION}-candidate" not in data["method_versions"]):
+        errors.add("q7b_scope_or_version")
+    gaps = []
+    for item in items:
+        claim = item["id"]
+        key, _, value = item["observation"].splitlines()[0].partition(": ")
+        sources = item["sources"]
+        if (item["domain"] != "imap-engineering" or item["kind"] != "new_information"
+                or item["claim_or_lesson_id"] != claim or key != "value" or not value.strip()):
+            errors.add("q7b_item_format")
+        if any(not official_url(source["url"]) for source in sources if source["url"] != "unknown"):
+            errors.add("q7b_nonofficial_source")
+        if value == "null":
+            gaps.append({"frame": "F5", "id": "GAP-" + claim, "affected_claims": [claim],
+                         "requirement_id": claim, "reason": "；".join(item["missing_evidence"]),
+                         "trigger": "補取得該欄適用的官方原件", "status": "open", "resolved_by": None, "value": None})
+        else:
+            if not any(source["access_status"] == "read" and official_url(source["url"]) for source in sources):
+                errors.add("q7b_value_requires_official_source")
+            if claim.endswith("-statutoryDeadlineDate") and real_date(value) is None:
+                errors.add("q7b_deadline_format")
+    gaps_report = frames.check_batch(gaps, repo, sorted(CLAIM_IDS))
+    return sorted(errors), gaps_report
+
+
+def trailing_answer(raw):
+    """A CLI may print a short progress line before its sole, unfenced JSON result."""
+    start = raw.find(b"\n{") + 1
+    prefix = raw[:start]
+    if not 0 < start <= 2048 or any(token in prefix for token in (b"{", b"}", b"```")):
+        return None
+    answer = raw[start:]
+    try:
+        data, _ = intake.parse_feedback(answer)
+        return (start, answer) if not intake.validate(data) else None
+    except (TypeError, ValueError):
+        return None
+
+
+def receive_result(raw, root, repo, platform, run_id, original_receipt=None):
+    def receive(answer):
+        return intake.receive(io.BytesIO(answer), "RS51 official CLI runner", repo=root,
+                              platform=platform, package_version=build.VERSION)
+
+    receipt = original_receipt if original_receipt is not None else receive(raw)
+    result = {}
+    if (receipt["disposition"] == "needs_supplement" and receipt["errors"] == ["invalid_json_or_structure"]
+            and not receipt["scan_findings"] and receipt["original_sha256"] == build.sha(raw)):
+        trailing = trailing_answer(raw)
+        if trailing is not None:
+            offset, raw = trailing
+            result["transport_original"] = {"receipt_id": receipt["receipt_id"], "disposition": receipt["disposition"],
+                                            "sha256": receipt["original_sha256"], "json_byte_offset": offset}
+            receipt = receive(raw)
+
+    result.update(receipt_id=receipt["receipt_id"], disposition=receipt["disposition"],
+                  candidate_count=receipt["candidate_count"], errors=receipt["errors"],
+                  original_sha256=receipt["original_sha256"])
+    if receipt["disposition"] in ("received", "duplicate"):
+        report = frames.intake_report(receipt["receipt_id"], root, repo)
+        intake.private_write(root / "frames.json", build.encoded(report))
+        errors, gaps = check_contract(raw, run_id, repo)
+        intake.private_write(root / "gaps.json", build.encoded(gaps))
+        result.update(frames_clean=report["summary"]["clean"] and gaps["summary"]["clean"],
+                      work_contract_errors=errors)
+    return result
 
 
 def run(repo, source, side, tag, timeout):
     root = repo / ".tmp" / "q7b-runs" / tag / side
+    if any(path.is_symlink() for path in (root, *root.parents)):
+        raise ValueError("run directory cannot traverse a symlink")
     root.mkdir(mode=0o700, parents=True, exist_ok=False)
     delivery = build.assemble(repo, source, worktree_candidate=True)
     build.write_delivery(delivery, root / RELEASE)
     build.verify_delivery(root / RELEASE, repo, worktree_candidate=True)
     platform = PLATFORM[side]
     prompt = work_input(repo, source, delivery, platform, tag)
-    raw, result = execute(side, prompt, root, timeout)
+    raw, result = execute(side, prompt, timeout)
     result.update(platform=platform, platform_identity="cli-proxy-run", source_commit=source,
                   packet_sha256=build.sha(prompt.encode()),
                   model="opus" if side == "claude" else "gpt-6.2-sol",
                   usage={"cost": "unknown", "tokens": "unknown", "source": "no usage receipt collected"})
+    intake.private_write(root / "engine.json", build.encoded(result))
     if raw is not None and result["exit_code"] == 0:
-        receipt, _ = intake.receive(io.BytesIO(raw), "RS51 official CLI runner", repo=root,
-                                    platform=platform, package_version=build.VERSION)
-        result.update(receipt_id=receipt["receipt_id"], disposition=receipt["disposition"],
-                      candidate_count=receipt["candidate_count"], errors=receipt["errors"],
-                      original_sha256=receipt["original_sha256"])
-        if receipt["disposition"] in ("received", "duplicate"):
-            report = frames.intake_report(receipt["receipt_id"], root, repo)
-            intake.private_write(root / "frames.json", build.encoded(report))
-            result["frames_clean"] = report["summary"]["clean"]
+        result.update(receive_result(raw, root, repo, platform, f"Q7B-{tag}-{platform}"))
     intake.private_write(root / "invocation.json", build.encoded(result))
     return result
 
@@ -117,7 +188,8 @@ def main():
         print(f"RS-51 run failed: {type(error).__name__}", file=sys.stderr)
         return 1
     print(json.dumps(result, ensure_ascii=False))
-    return 0 if result.get("disposition") in ("received", "duplicate") and result.get("frames_clean") else 2
+    return 0 if (result.get("disposition") in ("received", "duplicate") and result.get("frames_clean")
+                 and not result.get("work_contract_errors")) else 2
 
 
 if __name__ == "__main__":

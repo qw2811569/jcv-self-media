@@ -1,0 +1,131 @@
+{
+  "author": "RS-51",
+  "changes": [
+    {
+      "author": "RS-51",
+      "field": "/targets/0/legalWindow/companyCategory",
+      "from": null,
+      "id": "RS51-Q7B-3231-companyCategory",
+      "kind": "Q7-B-legal-window-candidate",
+      "requiredRole": "owner-ruling",
+      "schema": "imap.proposal/v1",
+      "status": "open",
+      "to": "本國一般上市"
+    },
+    {
+      "author": "RS-51",
+      "field": "/targets/0/legalWindow/officialRuleRef",
+      "from": null,
+      "id": "RS51-Q7B-3231-officialRuleRef",
+      "kind": "Q7-B-legal-window-candidate",
+      "requiredRole": "owner-ruling",
+      "schema": "imap.proposal/v1",
+      "status": "open",
+      "to": [
+        {
+          "article": "證券交易法第 36 條第 1 項第 1 款及第 2 項",
+          "retrievedAt": "2026-11-19T19:42:10.150670+00:00",
+          "sha256": "c9325c84debdd033fc7da7dbc6ace611f91786434621006642eb891d974d82c8",
+          "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0400001&flno=36"
+        },
+        {
+          "article": "公開發行公司財務報告及營運情形公告申報特殊適用範圍辦法第 3 條第 4 款、第 4 條",
+          "retrievedAt": "2026-11-19T19:42:10.179976+00:00",
+          "sha256": "1cc2ec15840f7918da263baaeee3ce232add51fe4f5be932da4715e936f302a4",
+          "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0400152"
+        },
+        {
+          "article": "行政程序法第 48 條第 2 至 4 項",
+          "retrievedAt": "2026-11-19T19:42:10.193635+00:00",
+          "sha256": "6a6d647e974a4b3229b0d2e34d7a735a63bbd5d71e90ce5d4a5f03cff1aed2cc",
+          "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030055&flno=48"
+        }
+      ]
+    },
+    {
+      "author": "RS-51",
+      "field": "/targets/1/legalWindow/companyCategory",
+      "from": null,
+      "id": "RS51-Q7B-3017-companyCategory",
+      "kind": "Q7-B-legal-window-candidate",
+      "requiredRole": "owner-ruling",
+      "schema": "imap.proposal/v1",
+      "status": "open",
+      "to": "本國一般上市"
+    },
+    {
+      "author": "RS-51",
+      "field": "/targets/1/legalWindow/officialRuleRef",
+      "from": null,
+      "id": "RS51-Q7B-3017-officialRuleRef",
+      "kind": "Q7-B-legal-window-candidate",
+      "requiredRole": "owner-ruling",
+      "schema": "imap.proposal/v1",
+      "status": "open",
+      "to": [
+        {
+          "article": "證券交易法第 36 條第 1 項第 1 款及第 2 項",
+          "retrievedAt": "2026-11-19T19:42:10.150670+00:00",
+          "sha256": "c9325c84debdd033fc7da7dbc6ace611f91786434621006642eb891d974d82c8",
+          "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0400001&flno=36"
+        },
+        {
+          "article": "公開發行公司財務報告及營運情形公告申報特殊適用範圍辦法第 3 條第 4 款、第 4 條",
+          "retrievedAt": "2026-11-19T19:42:10.179976+00:00",
+          "sha256": "1cc2ec15840f7918da263baaeee3ce232add51fe4f5be932da4715e936f302a4",
+          "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0400152"
+        },
+        {
+          "article": "行政程序法第 48 條第 2 至 4 項",
+          "retrievedAt": "2026-11-19T19:42:10.193635+00:00",
+          "sha256": "6a6d647e974a4b3229b0d2e34d7a735a63bbd5d71e90ce5d4a5f03cff1aed2cc",
+          "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030055&flno=48"
+        }
+      ]
+    },
+    {
+      "author": "RS-51",
+      "field": "/targets/2/legalWindow/companyCategory",
+      "from": null,
+      "id": "RS51-Q7B-3037-companyCategory",
+      "kind": "Q7-B-legal-window-candidate",
+      "requiredRole": "owner-ruling",
+      "schema": "imap.proposal/v1",
+      "status": "open",
+      "to": "本國一般上市"
+    },
+    {
+      "author": "RS-51",
+      "field": "/targets/2/legalWindow/officialRuleRef",
+      "from": null,
+      "id": "RS51-Q7B-3037-officialRuleRef",
+      "kind": "Q7-B-legal-window-candidate",
+      "requiredRole": "owner-ruling",
+      "schema": "imap.proposal/v1",
+      "status": "open",
+      "to": [
+        {
+          "article": "證券交易法第 36 條第 1 項第 1 款及第 2 項",
+          "retrievedAt": "2026-11-19T19:42:10.150670+00:00",
+          "sha256": "c9325c84debdd033fc7da7dbc6ace611f91786434621006642eb891d974d82c8",
+          "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0400001&flno=36"
+        },
+        {
+          "article": "公開發行公司財務報告及營運情形公告申報特殊適用範圍辦法第 3 條第 4 款、第 4 條",
+          "retrievedAt": "2026-11-19T19:42:10.179976+00:00",
+          "sha256": "1cc2ec15840f7918da263baaeee3ce232add51fe4f5be932da4715e936f302a4",
+          "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0400152"
+        },
+        {
+          "article": "行政程序法第 48 條第 2 至 4 項",
+          "retrievedAt": "2026-11-19T19:42:10.193635+00:00",
+          "sha256": "6a6d647e974a4b3229b0d2e34d7a735a63bbd5d71e90ce5d4a5f03cff1aed2cc",
+          "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030055&flno=48"
+        }
+      ]
+    }
+  ],
+  "id": "RS51-Q7-B-115",
+  "requiredRole": "owner-ruling",
+  "schema": "imap.proposal/v1"
+}

@@ -659,6 +659,8 @@ def platform_key(value):
         return "chatgpt"
     if text.startswith(("claude code", "claude-code")):
         return "claude-code"
+    if text in ("codex-cli", "codex cli"):
+        return "codex"
     if text in ("claude", "claude.com", "anthropic.com") or text.endswith((".claude.com", ".claude.ai")) \
             or text.startswith(("claude.ai", "claude ")):
         return "claude.ai"

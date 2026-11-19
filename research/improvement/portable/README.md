@@ -1,6 +1,8 @@
-# 研究可攜包（最新已發布 0.1.2 candidate；0.2.0 候選內容待正式製包）
+# 研究與產業地圖共同可攜包
 
 本目錄可離線產生供 claude.ai／ChatGPT 試用的文字包；只是候選，沒有上傳、正式採用或方法改善證據。
+
+RS-51 工作樹候選 `0.2.1` 加入 P4 審過的產業地圖方法卡，兩平台共用同一份文字。附件與第一份工作見 [Q7-B 工作單](q7b/README.md)。已發布包仍列在 `releases/`，最新為 `0.1.2-candidate`。
 本人要試才需依產物的 HOW-TO-TRY.md 手動上傳；日常使用不需要開發機在線，正式收件與規則晉級仍回原流程。
 
 ## 維護者建置
@@ -14,6 +16,8 @@ npm run verify:research
 ```
 
 來源版本必須已提交、由研究主線可達，且有同版 annotated tag（帶獨立物件與說明的 Git 標記），`catalog.json` 的固定來源指紋必須相符；來源漂移就停止，不能只更新 SHA 掩蓋語義變更。建置只從該 commit 的 Git blob 明列讀取，忽略工作樹未提交修改與包外資料。`generated_at` 使用來源 commit 時間；ZIP 固定時間／排序／權限，使用 STORE 避免壓縮器差異。同一來源 commit 的所有 bytes 相同。
+
+RS-51 可用 `--worktree-candidate` 從確定的任務 commit 離線製作試作附件。收據明標 `committed-worktree-candidate`，同一旗標才能驗證；預設的主線和 tag 來源檢查照常。試作收件只在該次重跑的私有區擺入包，日常收件仍查 `releases/`。
 
 `content/` 是唯一文字模板，`catalog.json` 是 repo 來源白名單及精確摘錄位置；不整檔複製收據、設計、PLAYBOOK 或舊研究。`official-sources.json` 保留當輪官方文件正文指紋與用途，`platform-limits.json` 保留官方上限。工具只在 repo 外接頭生成導覽與複本，不修改原規則或 skill。
 
@@ -46,7 +50,7 @@ RS-21 保留既有 commit／tree／包 bytes／receipt，另用下列 tags 保�
 
 `legacy-sources.json` 在包外固定 tag 物件 SHA 與來源 SHA；只對這三個舊版的驗證豁免主線祖先檢查，新建包沒有豁免。tags 已推到 origin，所以刪除 task 分支不會使來源成為無引用物件。禁止移動、覆寫或刪除這些 tags；抓取不帶 `+` 或 `--force`，本機已有異指紋 tag 就停止。annotated tag 本身不是伺服器端防刪鎖；本 repo 目前 GitHub 方案不支援私人 repo ruleset（查詢回 HTTP 403），因此這裡提供固定引用與替換偵測，不能宣稱管理員無法刪除。
 
-往後每一版（包含 candidate）都先將來源模板與 builder 合併進 `research/entry-20261112`，再從合併後的主線 commit 製包。**不能先在 task commit 製包，再期待 squash 保留來源。** RS-45 已把 builder 升為 `0.2.0`（方法卡 `0.2.0-candidate`，舊 0.1.0 卡原檔保留在 `content/methods/` 不讀），release-notes 已更新；只做到候選內容與本機 fixture tag 重建驗證，沒有打正式 tag、產生或發佈新版包，見 `PATTERN-CARDS.md`。
+正式發佈的新包（包含 candidate）先將模板與 builder 合併進 `research/entry-20261112`，再從合併後的主線 commit 製包，保留確定來源 tag。RS-45 做到三張 `0.2.0-candidate` 研究卡與本機重建，見 `PATTERN-CARDS.md`。RS-51 的 `0.2.1` 試作保留原件指紋，重建時需原任務來源 commit。正式發包時另用主線來源及可保留的版本。
 
 1. 更新版號及 `content/release-notes.md`，審核來源後合併。既有版號、包與 receipt 不重用、不覆寫。
 2. 抓取完整研究主線並確認來源是其祖先。builder 固定檢查 `refs/remotes/origin/research/entry-20261112`；缺少歷史或只有 task commit 都拒絕。

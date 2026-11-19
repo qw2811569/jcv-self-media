@@ -1,0 +1,317 @@
+{
+  "calculationNotes": [
+    "證交所開休市表上兩支試算日均未列休市，仍須核申報期間及臨時公告",
+    "證交所問答第一題第二款說明基準日，問答主題為年度自結。115 年度依據待 P4 重核",
+    "114 年度證交所原件支持 75 日申報實務，不以去年公告定今年期限"
+  ],
+  "conditionalDateBranches": [
+    {
+      "candidateDate": "2027-03-16",
+      "condition": "115 年度期末實收資本額達新臺幣 100 億元，且無其他適用例外或順延",
+      "rule": "期末日不計入，31＋28＋16＝75 個曆日"
+    },
+    {
+      "candidateDate": "2027-03-31",
+      "condition": "115 年度期末實收資本額未達新臺幣 100 億元，且無其他適用例外或順延",
+      "rule": "會計年度終了後 3 個曆月"
+    }
+  ],
+  "missing": [
+    "各股 115 年度終了日實收資本額官方原件",
+    "115 年度公告申報期限及逐股適用特例／核准展延",
+    "以經查核年度財報為主題且明列 100 億門檻資本額基準日的官方說明"
+  ],
+  "p4Draft": {
+    "bytes": 30418,
+    "commit": "968123e648c455639fadaecc30a411d4dbf00726",
+    "path": "docs/specs/imap/2026-11-18-q7b-r9-signing-draft.json",
+    "sha256": "c4135057dc077870e585b916f421e721d94197e18b3831c4ed3bc97df558de5d"
+  },
+  "period": "2026 annual / 115 年度財報",
+  "periodEnd": "2026-12-31",
+  "sources": {
+    "admin48": {
+      "bytes": 6572,
+      "locator": "行政程序法第 48 條第 2 至 4 項",
+      "representation": "markdown",
+      "retrieved_at": "2026-11-19T19:42:10.193635+00:00",
+      "sha256": "6a6d647e974a4b3229b0d2e34d7a735a63bbd5d71e90ce5d4a5f03cff1aed2cc",
+      "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030055&flno=48"
+    },
+    "companies": {
+      "bytes": 1331090,
+      "locator": "上市公司基本資料 t187ap03_L，出表日 1151118 的 3231、3017、3037 各公司列",
+      "representation": "json-api",
+      "retrieved_at": "2026-11-19T19:42:09.328713+00:00",
+      "sha256": "59f63997fe78a33f78f6ebba174b730ca5690d2f64342ba61a5ae37db1bec07d",
+      "url": "https://openapi.twse.com.tw/v1/opendata/t187ap03_L"
+    },
+    "holiday": {
+      "bytes": 3214,
+      "locator": "116 年市場開休市日期，3 月與 4 月間休市列",
+      "representation": "markdown",
+      "retrieved_at": "2026-11-19T19:42:09.518511+00:00",
+      "sha256": "275ba8cb482f95ca35b16f6ee62c8e4df03731e96b2815d37ed033a7ba965e15",
+      "url": "https://www.twse.com.tw/holidaySchedule/holidaySchedule?queryYear=116&response=html"
+    },
+    "law36": {
+      "bytes": 7958,
+      "locator": "證券交易法第 36 條第 1 項第 1 款及第 2 項",
+      "representation": "markdown",
+      "retrieved_at": "2026-11-19T19:42:10.150670+00:00",
+      "sha256": "c9325c84debdd033fc7da7dbc6ace611f91786434621006642eb891d974d82c8",
+      "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0400001&flno=36"
+    },
+    "special": {
+      "bytes": 10636,
+      "locator": "公開發行公司財務報告及營運情形公告申報特殊適用範圍辦法第 3 條第 4 款、第 4 條",
+      "representation": "markdown",
+      "retrieved_at": "2026-11-19T19:42:10.179976+00:00",
+      "sha256": "1cc2ec15840f7918da263baaeee3ce232add51fe4f5be932da4715e936f302a4",
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0400152"
+    },
+    "twse-filing114": {
+      "bytes": 138894,
+      "locator": "證交所 114 年度財務報告已完成申報說明，第 1 頁第 1 段",
+      "representation": "pdf",
+      "retrieved_at": "2026-11-19T19:42:09.980448+00:00",
+      "sha256": "6b6c372db4d76105e8c9628702966d376d05413912fca93d89876f347d4779f9",
+      "url": "https://www.twse.com.tw/staticFiles/news/news/tsecnews/8a8216d69c37647f019cf63d4c70024e.pdf"
+    },
+    "twse-qa": {
+      "bytes": 520782,
+      "locator": "證交所上市公司申報年度自結財務資訊問答第 1 頁第一題第二款",
+      "representation": "pdf",
+      "retrieved_at": "2026-11-19T19:42:09.844336+00:00",
+      "sha256": "6fe0a8c4df44ef0b1408efb856d3b7a9700d6d52f574d1019f466ecaba058e79",
+      "url": "https://dsp.twse.com.tw/public/static/downloads/listedCompany/%E4%B8%8A%E5%B8%82%E5%85%AC%E5%8F%B8%E7%94%B3%E5%A0%B1%E5%B9%B4%E5%BA%A6%E8%87%AA%E7%B5%90%E8%B2%A1%E5%8B%99%E8%B3%87%E8%A8%8A%E6%87%89%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A0%85%E5%8F%83%E8%80%83%E5%95%8F%E7%AD%94%E9%9B%86_20221223143028.pdf"
+    },
+    "twse-reg": {
+      "bytes": 50473,
+      "locator": "證交所上市公司資訊申報作業辦法第 3 條第 1 項第 1 款、第 2 款",
+      "representation": "markdown",
+      "retrieved_at": "2026-11-19T19:42:10.522719+00:00",
+      "sha256": "f8ea7904a046482f92f805c9907e9bf210a9ebb42f90a3977a174033f369d879",
+      "url": "https://twse-regulation.twse.com.tw/TW/law/DAT08_print.aspx?FLCODE=FL007250"
+    }
+  },
+  "status": "candidate",
+  "targets": [
+    {
+      "carriedFromQuarter": null,
+      "code": "3231",
+      "directionId": 1,
+      "evidence": {
+        "companyCategory": [
+          "companies"
+        ],
+        "exception": [
+          "companies",
+          "special",
+          "twse-qa"
+        ],
+        "officialRuleRef": [
+          "law36",
+          "special",
+          "admin48"
+        ],
+        "statutoryDeadlineDate": [
+          "law36",
+          "special",
+          "admin48",
+          "twse-qa",
+          "holiday",
+          "twse-filing114"
+        ]
+      },
+      "expectedQuarter": null,
+      "legalWindow": {
+        "calendarRef": null,
+        "companyCategory": "本國一般上市",
+        "effectiveFrom": null,
+        "effectiveUntil": null,
+        "exception": null,
+        "officialRuleRef": [
+          {
+            "article": "證券交易法第 36 條第 1 項第 1 款及第 2 項",
+            "retrievedAt": "2026-11-19T19:42:10.150670+00:00",
+            "sha256": "c9325c84debdd033fc7da7dbc6ace611f91786434621006642eb891d974d82c8",
+            "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0400001&flno=36"
+          },
+          {
+            "article": "公開發行公司財務報告及營運情形公告申報特殊適用範圍辦法第 3 條第 4 款、第 4 條",
+            "retrievedAt": "2026-11-19T19:42:10.179976+00:00",
+            "sha256": "1cc2ec15840f7918da263baaeee3ce232add51fe4f5be932da4715e936f302a4",
+            "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0400152"
+          },
+          {
+            "article": "行政程序法第 48 條第 2 至 4 項",
+            "retrievedAt": "2026-11-19T19:42:10.193635+00:00",
+            "sha256": "6a6d647e974a4b3229b0d2e34d7a735a63bbd5d71e90ce5d4a5f03cff1aed2cc",
+            "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030055&flno=48"
+          }
+        ],
+        "oldAEventRegisterRef": null,
+        "oldARef": null,
+        "originalFrom": null,
+        "originalUntil": null,
+        "provider": "RS 提逐股官方法定依據／類別／例外；維運提 calendar 與同事件舊 A 原件；工程驗證並重算絕對起迄",
+        "status": "pending",
+        "statutoryDeadlineDate": null
+      },
+      "market": "TWSE",
+      "name": "緯創資通股份有限公司",
+      "reportedCompanyData": {
+        "asOf": "2026-11-18",
+        "foreignIssuerRegistration": "－",
+        "industryCode": "25",
+        "listedOn": "20030819",
+        "paidInCapitalTwd": 34298422500
+      }
+    },
+    {
+      "carriedFromQuarter": null,
+      "code": "3017",
+      "directionId": 3,
+      "evidence": {
+        "companyCategory": [
+          "companies"
+        ],
+        "exception": [
+          "companies",
+          "special",
+          "twse-qa"
+        ],
+        "officialRuleRef": [
+          "law36",
+          "special",
+          "admin48"
+        ],
+        "statutoryDeadlineDate": [
+          "law36",
+          "special",
+          "admin48",
+          "twse-qa",
+          "holiday",
+          "twse-filing114"
+        ]
+      },
+      "expectedQuarter": null,
+      "legalWindow": {
+        "calendarRef": null,
+        "companyCategory": "本國一般上市",
+        "effectiveFrom": null,
+        "effectiveUntil": null,
+        "exception": null,
+        "officialRuleRef": [
+          {
+            "article": "證券交易法第 36 條第 1 項第 1 款及第 2 項",
+            "retrievedAt": "2026-11-19T19:42:10.150670+00:00",
+            "sha256": "c9325c84debdd033fc7da7dbc6ace611f91786434621006642eb891d974d82c8",
+            "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0400001&flno=36"
+          },
+          {
+            "article": "公開發行公司財務報告及營運情形公告申報特殊適用範圍辦法第 3 條第 4 款、第 4 條",
+            "retrievedAt": "2026-11-19T19:42:10.179976+00:00",
+            "sha256": "1cc2ec15840f7918da263baaeee3ce232add51fe4f5be932da4715e936f302a4",
+            "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0400152"
+          },
+          {
+            "article": "行政程序法第 48 條第 2 至 4 項",
+            "retrievedAt": "2026-11-19T19:42:10.193635+00:00",
+            "sha256": "6a6d647e974a4b3229b0d2e34d7a735a63bbd5d71e90ce5d4a5f03cff1aed2cc",
+            "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030055&flno=48"
+          }
+        ],
+        "oldAEventRegisterRef": null,
+        "oldARef": null,
+        "originalFrom": null,
+        "originalUntil": null,
+        "provider": "RS 提逐股官方法定依據／類別／例外；維運提 calendar 與同事件舊 A 原件；工程驗證並重算絕對起迄",
+        "status": "pending",
+        "statutoryDeadlineDate": null
+      },
+      "market": "TWSE",
+      "name": "奇鋐科技股份有限公司",
+      "reportedCompanyData": {
+        "asOf": "2026-11-18",
+        "foreignIssuerRegistration": "－",
+        "industryCode": "25",
+        "listedOn": "20020927",
+        "paidInCapitalTwd": 3926701070
+      }
+    },
+    {
+      "carriedFromQuarter": null,
+      "code": "3037",
+      "directionId": 11,
+      "evidence": {
+        "companyCategory": [
+          "companies"
+        ],
+        "exception": [
+          "companies",
+          "special",
+          "twse-qa"
+        ],
+        "officialRuleRef": [
+          "law36",
+          "special",
+          "admin48"
+        ],
+        "statutoryDeadlineDate": [
+          "law36",
+          "special",
+          "admin48",
+          "twse-qa",
+          "holiday",
+          "twse-filing114"
+        ]
+      },
+      "expectedQuarter": null,
+      "legalWindow": {
+        "calendarRef": null,
+        "companyCategory": "本國一般上市",
+        "effectiveFrom": null,
+        "effectiveUntil": null,
+        "exception": null,
+        "officialRuleRef": [
+          {
+            "article": "證券交易法第 36 條第 1 項第 1 款及第 2 項",
+            "retrievedAt": "2026-11-19T19:42:10.150670+00:00",
+            "sha256": "c9325c84debdd033fc7da7dbc6ace611f91786434621006642eb891d974d82c8",
+            "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0400001&flno=36"
+          },
+          {
+            "article": "公開發行公司財務報告及營運情形公告申報特殊適用範圍辦法第 3 條第 4 款、第 4 條",
+            "retrievedAt": "2026-11-19T19:42:10.179976+00:00",
+            "sha256": "1cc2ec15840f7918da263baaeee3ce232add51fe4f5be932da4715e936f302a4",
+            "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0400152"
+          },
+          {
+            "article": "行政程序法第 48 條第 2 至 4 項",
+            "retrievedAt": "2026-11-19T19:42:10.193635+00:00",
+            "sha256": "6a6d647e974a4b3229b0d2e34d7a735a63bbd5d71e90ce5d4a5f03cff1aed2cc",
+            "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=A0030055&flno=48"
+          }
+        ],
+        "oldAEventRegisterRef": null,
+        "oldARef": null,
+        "originalFrom": null,
+        "originalUntil": null,
+        "provider": "RS 提逐股官方法定依據／類別／例外；維運提 calendar 與同事件舊 A 原件；工程驗證並重算絕對起迄",
+        "status": "pending",
+        "statutoryDeadlineDate": null
+      },
+      "market": "TWSE",
+      "name": "欣興電子股份有限公司",
+      "reportedCompanyData": {
+        "asOf": "2026-11-18",
+        "foreignIssuerRegistration": "－",
+        "industryCode": "28",
+        "listedOn": "20020826",
+        "paidInCapitalTwd": 16412915960
+      }
+    }
+  ]
+}
