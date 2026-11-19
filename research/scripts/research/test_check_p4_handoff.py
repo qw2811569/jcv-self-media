@@ -643,6 +643,10 @@ class RealP4GateTests(unittest.TestCase):
             self.assertIn("Q7B_CANDIDATE_SCOPE", codes(gate.run_q7b_proposal(path)[1]))
         dump(path, {**proposal, "changes": [change, dict(change)]})
         self.assertIn("Q7B_CANDIDATE_SCOPE", codes(gate.run_q7b_proposal(path)[1]))
+        for field, value in (("exception", "none"), ("statutoryDeadlineDate", "2027-03-16")):
+            date_change = {**change, "field": f"/targets/0/legalWindow/{field}", "to": value}
+            dump(path, {**proposal, "changes": [date_change]})
+            self.assertIn("Q7B_YEAR_END_ORIGINAL_PENDING", codes(gate.run_q7b_proposal(path)[1]))
 
     def test_q7b_rule_reference_requires_official_origin_and_fingerprint(self):
         ref = {"url": "https://law.moj.gov.tw/article", "article": "第 36 條",

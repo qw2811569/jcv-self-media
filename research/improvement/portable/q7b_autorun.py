@@ -15,11 +15,12 @@ import time
 import build
 import frames
 import intake
+import verification
 from pilot_autorun import PLATFORM, embed
 
 
 sys.path.insert(0, str(build.ROOT / "research/scripts/research"))
-from check_p4_handoff import Q7B_FIELDS, official_url, real_date  # noqa: E402
+from check_p4_handoff import Q7B_FIELDS, Q7B_PENDING_FIELDS, official_url  # noqa: E402
 
 
 RELEASE = Path(build.PREFIX) / "releases" / f"{build.VERSION}-candidate"
@@ -86,6 +87,7 @@ def check_contract(raw, run_id, repo):
     gaps = []
     for item in items:
         claim = item["id"]
+        field = claim.rsplit("-", 1)[-1]
         key, _, value = item["observation"].splitlines()[0].partition(": ")
         sources = item["sources"]
         if (item["domain"] != "imap-engineering" or item["kind"] != "new_information"
@@ -100,8 +102,8 @@ def check_contract(raw, run_id, repo):
         else:
             if not any(source["access_status"] == "read" and official_url(source["url"]) for source in sources):
                 errors.add("q7b_value_requires_official_source")
-            if claim.endswith("-statutoryDeadlineDate") and real_date(value) is None:
-                errors.add("q7b_deadline_format")
+            if field in Q7B_PENDING_FIELDS:
+                errors.add("q7b_year_end_original_pending")
     gaps_report = frames.check_batch(gaps, repo, sorted(CLAIM_IDS))
     return sorted(errors), gaps_report
 
@@ -126,6 +128,8 @@ def receive_result(raw, root, repo, platform, run_id, original_receipt=None):
                               platform=platform, package_version=build.VERSION)
 
     receipt = original_receipt if original_receipt is not None else receive(raw)
+    if receipt["original_sha256"] != build.sha(raw) or receipt["original_bytes"] != len(raw):
+        raise ValueError("q7b_replay_receipt_raw_mismatch")
     result = {}
     if (receipt["disposition"] == "needs_supplement" and receipt["errors"] == ["invalid_json_or_structure"]
             and not receipt["scan_findings"] and receipt["original_sha256"] == build.sha(raw)):
@@ -140,9 +144,14 @@ def receive_result(raw, root, repo, platform, run_id, original_receipt=None):
                   candidate_count=receipt["candidate_count"], errors=receipt["errors"],
                   original_sha256=receipt["original_sha256"])
     if receipt["disposition"] in ("received", "duplicate"):
+        stored, stored_raw = verification.load_receipt(root, receipt["receipt_id"])
+        if stored != receipt or stored_raw != raw:
+            raise ValueError("q7b_replay_receipt_raw_mismatch")
         report = frames.intake_report(receipt["receipt_id"], root, repo)
+        if report["input"]["original_sha256"] != stored["original_sha256"]:
+            raise ValueError("q7b_replay_receipt_raw_mismatch")
+        errors, gaps = check_contract(stored_raw, run_id, repo)
         intake.private_write(root / "frames.json", build.encoded(report))
-        errors, gaps = check_contract(raw, run_id, repo)
         intake.private_write(root / "gaps.json", build.encoded(gaps))
         result.update(frames_clean=report["summary"]["clean"] and gaps["summary"]["clean"],
                       work_contract_errors=errors)

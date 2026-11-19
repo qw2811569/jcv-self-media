@@ -1,6 +1,7 @@
 """Q7-B case contract and the observed CLI preface failure, offline."""
 
 import unittest
+from pathlib import Path
 
 import build
 import intake
@@ -31,6 +32,21 @@ class Q7BAutorunTests(unittest.TestCase):
         self.assertFalse(runner.check_contract(intake.encoded(data), run_id, build.ROOT)[1]["summary"]["clean"])
         item["sources"] = fake_feedback()["items"][0]["sources"]
         self.assertIn("q7b_nonofficial_source", runner.check_contract(intake.encoded(data), run_id, build.ROOT)[0])
+
+        official = dict(item["sources"][0], url="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0400152",
+                        access_status="read")
+        for field, value in (("statutoryDeadlineDate", "2027-03-16"), ("exception", "none")):
+            pending_item = next(i for i in data["items"] if i["id"] == f"Q7B-3231-{field}")
+            pending_item.update(observation=f"value: {value}", sources=[official], missing_evidence=["年底股本"])
+            errors, _ = runner.check_contract(intake.encoded(data), run_id, build.ROOT)
+            self.assertIn("q7b_year_end_original_pending", errors)
+
+    def test_replay_cannot_attach_modified_raw_to_an_old_receipt(self):
+        raw = b'{"fixture":null}'
+        receipt = {"original_sha256": build.sha(raw), "original_bytes": len(raw)}
+        changed = b'{"fixture":true}'
+        with self.assertRaisesRegex(ValueError, "q7b_replay_receipt_raw_mismatch"):
+            runner.receive_result(changed, Path("unused"), build.ROOT, "codex-cli", "unused", receipt)
 
 
 if __name__ == "__main__":

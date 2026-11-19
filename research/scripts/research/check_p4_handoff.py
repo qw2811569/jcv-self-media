@@ -36,6 +36,8 @@ ROOT = HERE.parents[2]
 DEFAULT_PIN = HERE / "p4_handoff_pin.json"
 Q7B_PIN = HERE / "p4_q7b_pin.json"
 Q7B_FIELDS = ("companyCategory", "exception", "officialRuleRef", "statutoryDeadlineDate")
+# P4's 115-year draft still lacks the year-end capital and extension originals.
+Q7B_PENDING_FIELDS = {"exception", "statutoryDeadlineDate"}
 OFFICIAL_HOSTS = ("law.moj.gov.tw", "twse.com.tw", "tpex.org.tw")
 # 開發機的 P4 工作樹；別台機器用 RS_P4_REPO 指定（只換讀取位置，pin 不變）。
 DEFAULT_P4_REPO = Path(os.environ.get("RS_P4_REPO", "/home/chenkuichen/app/jcv-courses"))
@@ -245,11 +247,12 @@ def run_q7b_proposal(proposal, p4_repo=DEFAULT_P4_REPO, p4_commit=None):
                 field, original = expected.get(pointer, (None, None))
                 if field == "officialRuleRef":
                     valid_value = isinstance(value, list) and bool(value) and all(q7b_rule_ref(ref) for ref in value)
-                elif field == "statutoryDeadlineDate":
-                    valid_value = real_date(value) is not None
                 else:
                     valid_value = isinstance(value, str) and bool(value.strip()) and not MARKER.search(value)
-                if (not field or change["from"] != original or change["status"] != "open"
+                if field in Q7B_PENDING_FIELDS:
+                    report.add("P4RULE", "Q7B_YEAR_END_ORIGINAL_PENDING", name, f"/changes/{index}",
+                               "115 年度的期末股本與當期展延原件尚缺，例外與確定期限留在缺口表")
+                elif (not field or change["from"] != original or change["status"] != "open"
                         or change["requiredRole"] != "owner-ruling" or not valid_value
                         or pointer in fields or change["id"] in ids):
                     report.add("P4RULE", "Q7B_CANDIDATE_SCOPE", name, f"/changes/{index}",

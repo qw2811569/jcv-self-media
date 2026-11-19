@@ -70,6 +70,14 @@
       "sha256": "1cc2ec15840f7918da263baaeee3ce232add51fe4f5be932da4715e936f302a4",
       "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0400152"
     },
+    "twse-daily-list": {
+      "bytes": 184787,
+      "locator": "115 年 11 月 18 日上市每日收盤行情，3231、3017、3037 的證券名稱列。2237 列可見「華德動能-創」作對照",
+      "representation": "moli-markdown",
+      "retrieved_at": "2026-11-19T21:01:15.780638+00:00",
+      "sha256": "20d7b163407e92bac02a64294b8262713a12da54677e080b03cdf446083fa591",
+      "url": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261118&type=ALLBUT0999&response=html"
+    },
     "twse-filing114": {
       "bytes": 138894,
       "locator": "證交所 114 年度財務報告已完成申報說明，第 1 頁第 1 段",
@@ -77,6 +85,14 @@
       "retrieved_at": "2026-11-19T19:42:09.980448+00:00",
       "sha256": "6b6c372db4d76105e8c9628702966d376d05413912fca93d89876f347d4779f9",
       "url": "https://www.twse.com.tw/staticFiles/news/news/tsecnews/8a8216d69c37647f019cf63d4c70024e.pdf"
+    },
+    "twse-naming": {
+      "bytes": 174,
+      "locator": "各類證券簡稱命名原則第 1 頁一（一）與一（三），創新板股票簡稱註記規則",
+      "representation": "官方 PDF 第 1 頁可讀文字摘錄",
+      "retrieved_at": "2026-11-19T21:05:46Z",
+      "sha256": "5e8c8a320b0daa27d77d1ef45f3c5d4780b344e6aa12c1ea16ad3fee7ed88215",
+      "url": "https://twse-regulation.twse.com.tw/TW/GetFile.ashx?FILEID=0000381858"
     },
     "twse-qa": {
       "bytes": 520782,
@@ -103,7 +119,9 @@
       "directionId": 1,
       "evidence": {
         "companyCategory": [
-          "companies"
+          "companies",
+          "twse-daily-list",
+          "twse-naming"
         ],
         "exception": [
           "companies",
@@ -166,7 +184,8 @@
         "foreignIssuerRegistration": "－",
         "industryCode": "25",
         "listedOn": "20030819",
-        "paidInCapitalTwd": 34298422500
+        "paidInCapitalTwd": 34298422500,
+        "twseTradingShortName": "緯創"
       }
     },
     {
@@ -175,7 +194,9 @@
       "directionId": 3,
       "evidence": {
         "companyCategory": [
-          "companies"
+          "companies",
+          "twse-daily-list",
+          "twse-naming"
         ],
         "exception": [
           "companies",
@@ -238,7 +259,8 @@
         "foreignIssuerRegistration": "－",
         "industryCode": "25",
         "listedOn": "20020927",
-        "paidInCapitalTwd": 3926701070
+        "paidInCapitalTwd": 3926701070,
+        "twseTradingShortName": "奇鋐"
       }
     },
     {
@@ -247,7 +269,9 @@
       "directionId": 11,
       "evidence": {
         "companyCategory": [
-          "companies"
+          "companies",
+          "twse-daily-list",
+          "twse-naming"
         ],
         "exception": [
           "companies",
@@ -310,8 +334,326 @@
         "foreignIssuerRegistration": "－",
         "industryCode": "28",
         "listedOn": "20020826",
-        "paidInCapitalTwd": 16412915960
+        "paidInCapitalTwd": 16412915960,
+        "twseTradingShortName": "欣興"
       }
     }
-  ]
+  ],
+  "verification": {
+    "independentVerification": {
+      "claude": {
+        "receipt_id": "r-9d42715a26614321a5e497cdaf737573",
+        "records": [
+          {
+            "assertion_id": "S1",
+            "conclusion": "verified",
+            "independence": {
+              "class": "independent",
+              "code": "different_source"
+            },
+            "order_id": "wo-d65444ea7757d80a84f7b0ae366df9ef",
+            "original": {
+              "as_of": "2026-11-18",
+              "class_declared": "publisher_original",
+              "custody_id": null,
+              "evidence_level": "publisher_original",
+              "file_bytes": 1331090,
+              "file_sha256": "59f63997fe78a33f78f6ebba174b730ca5690d2f64342ba61a5ae37db1bec07d",
+              "locator": "上市公司基本資料出表 1151118 的 3231 列，含上市日期、產業別、外國企業註冊地國和實收股本",
+              "published_at": null,
+              "publisher": "臺灣證券交易所",
+              "retrieved_at": "2026-11-19T19:42:09.328713+00:00",
+              "url": "https://openapi.twse.com.tw/v1/opendata/t187ap03_L"
+            },
+            "record_id": "v-0960e8e91f3f4e999bb86d61ec1c2367",
+            "record_sha256": "f9474135e1991b60258125d7042a3fbd6e45a37dd3944dff3b265705d7196ece"
+          },
+          {
+            "assertion_id": "S2",
+            "conclusion": "contradicted",
+            "independence": {
+              "class": "independent",
+              "code": "different_source"
+            },
+            "order_id": "wo-df073e3bcfc5dc61a3e3b26d43fe472d",
+            "original": {
+              "as_of": "2025-07-01",
+              "class_declared": "publisher_original",
+              "custody_id": null,
+              "evidence_level": "publisher_original",
+              "file_bytes": 10636,
+              "file_sha256": "1cc2ec15840f7918da263baaeee3ce232add51fe4f5be932da4715e936f302a4",
+              "locator": "正式法規名稱、修正日 114 年 07 月 01 日及第 3 條第 4 款與第 4 條",
+              "published_at": "2025-07-01",
+              "publisher": "全國法規資料庫",
+              "retrieved_at": "2026-11-19T19:42:10.179976+00:00",
+              "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0400152"
+            },
+            "record_id": "v-75f5a49bb92e481b9f9d716f1a2a1965",
+            "record_sha256": "0debbf5b35004b8c4cec013b799f788caddba629f4930fa483334160f0c39247"
+          },
+          {
+            "assertion_id": "S1",
+            "conclusion": "verified",
+            "independence": {
+              "class": "independent",
+              "code": "different_source"
+            },
+            "order_id": "wo-2c4d7b7eddf9c4981bdf21715e40e540",
+            "original": {
+              "as_of": "2026-11-18",
+              "class_declared": "publisher_original",
+              "custody_id": null,
+              "evidence_level": "publisher_original",
+              "file_bytes": 1331090,
+              "file_sha256": "59f63997fe78a33f78f6ebba174b730ca5690d2f64342ba61a5ae37db1bec07d",
+              "locator": "上市公司基本資料出表 1151118 的 3017 列，含上市日期、產業別、外國企業註冊地國和實收股本",
+              "published_at": null,
+              "publisher": "臺灣證券交易所",
+              "retrieved_at": "2026-11-19T19:42:09.328713+00:00",
+              "url": "https://openapi.twse.com.tw/v1/opendata/t187ap03_L"
+            },
+            "record_id": "v-cda06d6604d945fea753cf3d551d98af",
+            "record_sha256": "bb6cdb5dfb2873eac7601280407d4c95b5481f9119a71d932a160b7ca18b09b6"
+          },
+          {
+            "assertion_id": "S2",
+            "conclusion": "contradicted",
+            "independence": {
+              "class": "independent",
+              "code": "different_source"
+            },
+            "order_id": "wo-c7b8014827c8161e571b7ad731e198f7",
+            "original": {
+              "as_of": "2025-07-01",
+              "class_declared": "publisher_original",
+              "custody_id": null,
+              "evidence_level": "publisher_original",
+              "file_bytes": 10636,
+              "file_sha256": "1cc2ec15840f7918da263baaeee3ce232add51fe4f5be932da4715e936f302a4",
+              "locator": "正式法規名稱、修正日 114 年 07 月 01 日及第 3 條第 4 款與第 4 條",
+              "published_at": "2025-07-01",
+              "publisher": "全國法規資料庫",
+              "retrieved_at": "2026-11-19T19:42:10.179976+00:00",
+              "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0400152"
+            },
+            "record_id": "v-5b727fb7d4a14cf5a5ad733a1262b787",
+            "record_sha256": "a1ff4e85861cbeb13fbb8308537be6370131906884b3d065f835b9e16da8a81a"
+          },
+          {
+            "assertion_id": "S1",
+            "conclusion": "verified",
+            "independence": {
+              "class": "independent",
+              "code": "different_source"
+            },
+            "order_id": "wo-b872eddedb0950fb3aebfd34bc630bd9",
+            "original": {
+              "as_of": "2026-11-18",
+              "class_declared": "publisher_original",
+              "custody_id": null,
+              "evidence_level": "publisher_original",
+              "file_bytes": 1331090,
+              "file_sha256": "59f63997fe78a33f78f6ebba174b730ca5690d2f64342ba61a5ae37db1bec07d",
+              "locator": "上市公司基本資料出表 1151118 的 3037 列，含上市日期、產業別、外國企業註冊地國和實收股本",
+              "published_at": null,
+              "publisher": "臺灣證券交易所",
+              "retrieved_at": "2026-11-19T19:42:09.328713+00:00",
+              "url": "https://openapi.twse.com.tw/v1/opendata/t187ap03_L"
+            },
+            "record_id": "v-19f63bfa91eb43ea829a067b18169dcf",
+            "record_sha256": "9f5400d915abd28175c976021795e5e3c2709322bdaead90c823152b076266b3"
+          },
+          {
+            "assertion_id": "S2",
+            "conclusion": "contradicted",
+            "independence": {
+              "class": "independent",
+              "code": "different_source"
+            },
+            "order_id": "wo-15814c7b375625f3e5cc24dd456d46ea",
+            "original": {
+              "as_of": "2025-07-01",
+              "class_declared": "publisher_original",
+              "custody_id": null,
+              "evidence_level": "publisher_original",
+              "file_bytes": 10636,
+              "file_sha256": "1cc2ec15840f7918da263baaeee3ce232add51fe4f5be932da4715e936f302a4",
+              "locator": "正式法規名稱、修正日 114 年 07 月 01 日及第 3 條第 4 款與第 4 條",
+              "published_at": "2025-07-01",
+              "publisher": "全國法規資料庫",
+              "retrieved_at": "2026-11-19T19:42:10.179976+00:00",
+              "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0400152"
+            },
+            "record_id": "v-275d2a5701074a7d9626dfbeac875a99",
+            "record_sha256": "6ad7a04fc46a076c8bb6a02be2c4c4433525ef5f41c5d22bb26abb17fb559829"
+          }
+        ]
+      },
+      "codex": {
+        "receipt_id": "r-d48318cf05914b77b2e014c9468dd403",
+        "records": [
+          {
+            "assertion_id": "S1",
+            "conclusion": "verified",
+            "independence": {
+              "class": "independent",
+              "code": "different_source"
+            },
+            "order_id": "wo-c94aece5cc36db31087c8fa706fcea68",
+            "original": {
+              "as_of": "2026-11-18",
+              "class_declared": "publisher_original",
+              "custody_id": null,
+              "evidence_level": "publisher_original",
+              "file_bytes": 1331090,
+              "file_sha256": "59f63997fe78a33f78f6ebba174b730ca5690d2f64342ba61a5ae37db1bec07d",
+              "locator": "上市公司基本資料出表 1151118 的 3231 列，含上市日期、產業別、外國企業註冊地國和實收股本",
+              "published_at": null,
+              "publisher": "臺灣證券交易所",
+              "retrieved_at": "2026-11-19T20:23:52Z",
+              "url": "https://openapi.twse.com.tw/v1/opendata/t187ap03_L"
+            },
+            "record_id": "v-4d6f98a7284b41138a95fa7955b8a9f9",
+            "record_sha256": "4787a4a2f1053609116da8af51bdb87b828a71c3d42181ff8a94734832b43963"
+          },
+          {
+            "assertion_id": "S2",
+            "conclusion": "verified",
+            "independence": {
+              "class": "independent",
+              "code": "different_source"
+            },
+            "order_id": "wo-4970877be6235b6bb5a22079c5b0a74a",
+            "original": {
+              "as_of": "2025-07-01",
+              "class_declared": "publisher_original",
+              "custody_id": null,
+              "evidence_level": "publisher_original",
+              "file_bytes": 10636,
+              "file_sha256": "1cc2ec15840f7918da263baaeee3ce232add51fe4f5be932da4715e936f302a4",
+              "locator": "正式法規名稱、修正日 114 年 07 月 01 日及第 3 條第 4 款與第 4 條",
+              "published_at": "2025-07-01",
+              "publisher": "全國法規資料庫",
+              "retrieved_at": "2026-11-19T19:42:10.179976+00:00",
+              "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0400152"
+            },
+            "record_id": "v-f848edb4bd8647999ca4b8a535041049",
+            "record_sha256": "8214b1234e77c19664aebe5640ed4c56e7f4ad58b6f95f089d14321c481e67fe"
+          },
+          {
+            "assertion_id": "S1",
+            "conclusion": "verified",
+            "independence": {
+              "class": "independent",
+              "code": "different_source"
+            },
+            "order_id": "wo-76bd653e1656f9a7e2468e107f7fd489",
+            "original": {
+              "as_of": "2026-11-18",
+              "class_declared": "publisher_original",
+              "custody_id": null,
+              "evidence_level": "publisher_original",
+              "file_bytes": 1331090,
+              "file_sha256": "59f63997fe78a33f78f6ebba174b730ca5690d2f64342ba61a5ae37db1bec07d",
+              "locator": "上市公司基本資料出表 1151118 的 3017 列，含上市日期、產業別、外國企業註冊地國和實收股本",
+              "published_at": null,
+              "publisher": "臺灣證券交易所",
+              "retrieved_at": "2026-11-19T20:23:52Z",
+              "url": "https://openapi.twse.com.tw/v1/opendata/t187ap03_L"
+            },
+            "record_id": "v-6e4f8339d3084ebeb20dc45d748c7eb4",
+            "record_sha256": "9c384e4ee2dfe77cabfdb6c69db32c4e6c09fa60a34906c4cafb0a71c1df6355"
+          },
+          {
+            "assertion_id": "S2",
+            "conclusion": "verified",
+            "independence": {
+              "class": "independent",
+              "code": "different_source"
+            },
+            "order_id": "wo-7895c5b0a7d9eca529fe855a9a8185a7",
+            "original": {
+              "as_of": "2025-07-01",
+              "class_declared": "publisher_original",
+              "custody_id": null,
+              "evidence_level": "publisher_original",
+              "file_bytes": 10636,
+              "file_sha256": "1cc2ec15840f7918da263baaeee3ce232add51fe4f5be932da4715e936f302a4",
+              "locator": "正式法規名稱、修正日 114 年 07 月 01 日及第 3 條第 4 款與第 4 條",
+              "published_at": "2025-07-01",
+              "publisher": "全國法規資料庫",
+              "retrieved_at": "2026-11-19T19:42:10.179976+00:00",
+              "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0400152"
+            },
+            "record_id": "v-ef54ab89feba43a9bcc6a866265df79e",
+            "record_sha256": "8b79530a1cafecec98ed246d3a508593ff239b2bcd80b25476fa5df79eff14b6"
+          },
+          {
+            "assertion_id": "S1",
+            "conclusion": "verified",
+            "independence": {
+              "class": "independent",
+              "code": "different_source"
+            },
+            "order_id": "wo-3fbb77a59c810c349db8a8965dc8ed2b",
+            "original": {
+              "as_of": "2026-11-18",
+              "class_declared": "publisher_original",
+              "custody_id": null,
+              "evidence_level": "publisher_original",
+              "file_bytes": 1331090,
+              "file_sha256": "59f63997fe78a33f78f6ebba174b730ca5690d2f64342ba61a5ae37db1bec07d",
+              "locator": "上市公司基本資料出表 1151118 的 3037 列，含上市日期、產業別、外國企業註冊地國和實收股本",
+              "published_at": null,
+              "publisher": "臺灣證券交易所",
+              "retrieved_at": "2026-11-19T20:23:52Z",
+              "url": "https://openapi.twse.com.tw/v1/opendata/t187ap03_L"
+            },
+            "record_id": "v-28e31c68f2df4632b927de6144c2d52a",
+            "record_sha256": "4fcb33eb7d62bb6af8a9faa3b66fd0a22578b8ef87833c7045194b8654c06f72"
+          },
+          {
+            "assertion_id": "S2",
+            "conclusion": "verified",
+            "independence": {
+              "class": "independent",
+              "code": "different_source"
+            },
+            "order_id": "wo-ce3512e73695d0dbe070d776d7efca9c",
+            "original": {
+              "as_of": "2025-07-01",
+              "class_declared": "publisher_original",
+              "custody_id": null,
+              "evidence_level": "publisher_original",
+              "file_bytes": 10636,
+              "file_sha256": "1cc2ec15840f7918da263baaeee3ce232add51fe4f5be932da4715e936f302a4",
+              "locator": "正式法規名稱、修正日 114 年 07 月 01 日及第 3 條第 4 款與第 4 條",
+              "published_at": "2025-07-01",
+              "publisher": "全國法規資料庫",
+              "retrieved_at": "2026-11-19T19:42:10.179976+00:00",
+              "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0400152"
+            },
+            "record_id": "v-e1e335a2d75246fab9803cc318124df6",
+            "record_sha256": "ff7621226eb75a2dfd470729a6ae1dc344856a1854540ff93d89fee8015e1bd4"
+          }
+        ]
+      }
+    },
+    "p4ApprovalScope": "允許原六欄作候選，整表及提案未簽",
+    "p4IndependentCompanyApi": {
+      "bytes": 1331090,
+      "dataAsOf": "2026-11-18",
+      "retrievedAt": "2026-11-19T20:23:52Z",
+      "sha256": "59f63997fe78a33f78f6ebba174b730ca5690d2f64342ba61a5ae37db1bec07d"
+    },
+    "p4IndependentLawView": {
+      "representation": "Moli Markdown",
+      "retrievedAt": "2026-11-19T20:24:00Z",
+      "sameBytesAsRsCapture": false,
+      "sameRevision": "2025-07-01",
+      "sha256": "ec84a643c31678954edfd89cf13ed8033da192ace0e1844ff94e67e2340790e8"
+    },
+    "p4Reviewer": "P4-Assistant-t64"
+  }
 }
