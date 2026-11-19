@@ -1,0 +1,55 @@
+{
+  "checkpoint_id": "jcv-pilot-a-rs49-1119a-reverse-step-3",
+  "direction": "chatgpt-to-claude",
+  "findings": [
+    {
+      "claim_id": "RS24-A-01",
+      "limitation": "B-OFFICIAL-REV 缺官方營收原表與首次可用時間。",
+      "observation": "投影摘要記載，既存歷史快照符合該筆主張。"
+    },
+    {
+      "claim_id": "RS24-A-02",
+      "limitation": "B-CUSTOMER 缺三家原年報頁碼與同年度、同分母證據。",
+      "observation": "投影摘要未具名最大客戶，三家公司的集中度能否同口徑比較仍待核實。"
+    },
+    {
+      "claim_id": "RS24-A-03",
+      "limitation": "B-OFFICIAL-REV 缺官方營收原表與首次可用時間，固定輸入值尚未與原表核對。",
+      "observation": "投影摘要記載，固定輸入的年減幅算術符合。"
+    }
+  ],
+  "human_interventions": [],
+  "model_display": "unknown",
+  "next_step": {
+    "action": "read-summary-and-list-missing-evidence",
+    "claim_id": "RS24-A-04"
+  },
+  "origin": "platform-self-report",
+  "parent_checkpoint_id": null,
+  "platform": "unknown",
+  "projection": {
+    "id": "jcv-pilot-a",
+    "sha256": "3d0d2e90a943e7f98b8f876cb6dc86198fda9d295f243b3e4dc71cef8b06aaf5",
+    "source_commit_sha": "a5ecb2a327ee882eac588ad30da29fea9db61c80",
+    "version": "0.1.0"
+  },
+  "read_ids": [
+    "RS24-A-01",
+    "RS24-A-02",
+    "RS24-A-03"
+  ],
+  "run_id": "jcv-pilot-a-rs49-1119a-reverse",
+  "schema": "rs.pilot-checkpoint/v1",
+  "state": "paused",
+  "unread_ids": [
+    "RS24-A-04",
+    "RS24-A-05",
+    "RS24-A-06"
+  ],
+  "usage": {
+    "cost": "unknown",
+    "elapsed_minutes": null,
+    "source": "unknown",
+    "tokens": "unknown"
+  }
+}
