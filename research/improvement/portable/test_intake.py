@@ -371,6 +371,36 @@ class IntakeTests(unittest.TestCase):
             self.assertEqual(result["candidate_count"], 0)
             self.assertNotIn(value, intake.encoded(result).decode())
 
+    def test_hex_fingerprints_are_not_personal_data_but_real_numbers_still_are(self):
+        # RS-43：隨機 commit／SHA-256 偶爾含像電話或卡號的數字段，曾讓研究 CI 偶發失敗。
+        landline, mobile, card = "02" + "23456789", "09" + "12345678", "4" + "1" * 15
+        fingerprints = ("ab" + landline + "c" * 28, "e" + mobile + "f" * 29,
+                        "d" + card + "a" * 47, "r-" + "b" + landline + "c" * 21,
+                        "DAILY-2026-11-19-" + "a" + landline + "b", "P4-F-C6-" + "e" + landline + "abcde",
+                        "PROBE-" + card + "abcd")
+        for value in fingerprints:
+            for text in (value, json.dumps({"source_commit_sha": value}), "來源 commit " + value + " 已核"):
+                with self.subTest(text=text):
+                    self.assertEqual(intake.scan(text), [])
+        data = fake_feedback()
+        data["items"][0]["observation"] = "來源 commit " + fingerprints[0] + "，SHA-256 " + fingerprints[2] + "。"
+        self.assertEqual(self.receive(data)["disposition"], "received")
+        # 真個資照攔：前後緊接中文、英文（含 a–f 字母）、太短或太長的十六進位串、大寫十六進位都不遮。
+        still_personal = ("電話" + landline + "待核", "手機" + mobile + "轉", "phone" + mobile, "fax" + landline,
+                          mobile + "abc", "卡號" + card + "止", "ab" + landline + "c" * 19,
+                          "ab" + landline + "c" * 53, ("AB" + landline + "C" * 28),
+                          "commit_" + "ab" + landline + "c" * 28, "電話 " + landline + " / " + "a" * 40,
+                          # 短尾碼只在大寫 ID 前綴後、含字母時才遮。
+                          "電話-" + "a" + landline + "b", "tel-" + "a" + landline + "b", "ID-" + card,
+                          "DAILY-" + "a" + landline)
+        for value in still_personal:
+            with self.subTest(value=value):
+                self.assertEqual(intake.scan(value), ["personal_data_pattern"])
+        # 秘密樣式仍掃原文，指紋形狀的憑證不因遮罩漏掉。
+        for value in ("Bearer " + "0a" * 20, "token=" + "0a" * 20, "https://example.org/?key=" + "0a" * 32):
+            with self.subTest(value=value):
+                self.assertIn("secret_pattern", intake.scan(value))
+
     def test_colon_dense_url_scan_completes_within_timeout(self):
         # 修正前 60 KB 就超過 1 秒；獨立 process 的期限可防回歸拖住測試。
         code = "import intake; intake.scan('https://' + 'a:' * 30000 + 'a')"
