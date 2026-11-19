@@ -39,13 +39,13 @@ python3 research/improvement/portable/pilot_autorun.py --tag 重跑代號  # 真
 
 - 結束碼 0 代表所選步驟全數收件並提交。CLI 執行失敗、收件被拒或回件不符當步要求時回 2，原因見結果表最後一列。命令列無法解析（例如 `--timeout` 填文字）也回 2，這時 stderr 有錯誤，沒有結果表。基準、工作樹或本機讀寫錯誤（例如 Git 提交失敗）造成流程中止時回 1，原因記在 stderr。
 - 「收件」欄是 `received`／`duplicate`、且「結果」欄是 `committed` 才算這一步過。`step_contract_mismatch:…` 是回件合規也收下了，但不是這一步該交的（例如第 2 步該交正向 complete 卻交了反向 paused、接手引用的父不是附件指定的那一份、全新停點重用了前面步驟的 run_id）：不匯出、不提交，原件留在私密收件區。`engine_error:…` 是 CLI 沒跑成功（額度、登入、逾時，只記結束碼，不貼輸出）；收件欄顯示 `needs_supplement`／`conflict`／`quarantined` 時，下一行「檢查代碼」就是原因，常見的 `invalid_json_or_structure` 是回答沒有唯一一個可解析 JSON、`checkpoint_parent_findings_changed` 是接手時改了父的觀察、`checkpoint_direction_platform_conflict` 是平台與方向不符。
-- 「缺口代碼」是 findings 中 `limitation` 含 `B-…` 的筆數／總筆數。要驗收 v2，還要回讀提交的 `checkpoint.json`，確認每筆新缺件開頭的代碼來自同版附件，且 `affected_claims` 包含該筆陳述 ID。承接舊存檔的更正保存在整段收件原文，表內只計 JSON 的 findings。
+- 「缺口代碼」是 findings 中 `limitation` 含 `B-…` 的筆數／總筆數。要驗收代碼格式，還要回讀提交的 `checkpoint.json`，確認每筆新缺件開頭的代碼來自同版附件，且 `affected_claims` 包含該筆陳述 ID。承接舊存檔的更正保存在整段收件原文，表內只計 JSON 的 findings。
 - 收據在 worktree 的 `.tmp/feedback-intake/<收據>/`（私密，不開原件、不貼 PR）。被拒或隔離時原件仍保留。
 - 要留結果：照一般流程 push／開 PR 該分支；不要：`git worktree remove --force <工作樹路徑>` 加 `git branch -D <分支>`。還沒有任何來件就失敗時，程式自己拆掉空 worktree 與分支；已有收據或提交就保留工作樹並印出路徑，原件與失敗證據不會被清掉。
 
 ## 提示詞版本
 
-2026-11-19 的 RS-49 把操作卡升到 v2。四段原文都要求新寫的 `limitation` 以 `pilot.md` 的缺口代碼開頭。若父存檔有缺碼，接手在 checkpoint JSON 區塊前另記更正，原 findings 照原樣帶下去。重跑時用包含 v2 操作卡的 commit 當基準。附件仍用 `jcv-pilot-a 0.1.0-candidate`。
+2026-11-19（星期四）的 RS-49 把操作卡升到 v2.1。四段原文都要求新寫的 `limitation` 以 `pilot.md` 的缺口代碼開頭。若父存檔有缺碼，接手在有起訖標記的唯一 checkpoint JSON 區塊前另記更正，原 findings 照原樣帶下去。真跑時用包含 v2.1 操作卡的 commit 當基準。乾跑的指紋取自目前工作樹，用 `--base` 指向其他版本時，要核對該基準的操作卡。附件仍用 `jcv-pilot-a 0.1.0-candidate`。
 
 ## RS-44 frames 的 F5 報告項
 
