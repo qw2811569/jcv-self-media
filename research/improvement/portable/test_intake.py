@@ -396,6 +396,10 @@ class IntakeTests(unittest.TestCase):
         for value in still_personal:
             with self.subTest(value=value):
                 self.assertEqual(intake.scan(value), ["personal_data_pattern"])
+        # 刻意接受的取捨（INTAKE.md 有寫）：號碼與小寫十六進位黏成一整段指紋時視為雜湊，不再當個資。
+        for value in ("A-" + mobile + "abc", "c" * 30 + mobile):
+            with self.subTest(accepted_tradeoff=value):
+                self.assertEqual(intake.scan(value), [])
         # 秘密樣式仍掃原文，指紋形狀的憑證不因遮罩漏掉。
         for value in ("Bearer " + "0a" * 20, "token=" + "0a" * 20, "https://example.org/?key=" + "0a" * 32):
             with self.subTest(value=value):
