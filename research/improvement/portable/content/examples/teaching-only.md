@@ -10,7 +10,7 @@
 
 Q2 項目甲 unknown，因為來源只給 Q1，不能外推成官方 Q2。定位是 S-demo／表甲／Q1欄／項目甲列；這是虛構單源示範，沒有正式 claim ledger 或已驗研究。必答項『Q2 項目甲』為缺證，請提供獲准可讀的 Q2 原件；受影響主張停止。
 
-採用收據示範：讀了 preexisting-evidence 0.1.0；動作是保留未知並列最小補件；屬 preexisting，自述時序待核。feedback.items=[]，理由是這只是測格式，沒有真實新教訓。
+採用收據示範：讀了 preexisting-evidence（版本照卡片 method_version）；動作是保留未知並列最小補件；屬 preexisting，自述時序待核。feedback.items=[]，理由是這只是測格式，沒有真實新教訓。
 
 ## 反例
 

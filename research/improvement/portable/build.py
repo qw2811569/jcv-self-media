@@ -17,7 +17,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[3]
 PREFIX = "research/improvement/portable/"
 PACKAGE_ID = "jcv-research-portable"
-VERSION = "0.1.3"
+VERSION = "0.2.0"
 MAINLINE = "refs/remotes/origin/research/entry-20261112"
 LEGACY_SOURCES = json.loads(Path(__file__).with_name("legacy-sources.json").read_bytes())
 SKILL = "jcv-research-candidate"
@@ -27,12 +27,17 @@ CONTENT = (
     "self-check.md", "output-template.md", "examples/teaching-only.md",
     "release-notes.md", "HOW-TO-TRY.md", "platform-sources.md",
 )
+# 0.2.0 的三張候選卡放獨立目錄；包內路徑不變，舊 0.1.0 卡（content/methods/）原樣保留不讀。
+CARD_DIR = "methods-0.2.0-candidate/"
+CONTENT_SOURCE = {f"methods/{m}.md": CARD_DIR + f"{m}.md"
+                  for m in ("preexisting-evidence", "offline-comparison", "reading-operations")}
 METHODS = [
-    {"id": "preexisting-evidence", "version": "0.1.0", "status": "preexisting"},
-    {"id": "offline-comparison", "version": "0.1.0", "status": "candidate",
-     "validation_result": "BLOCKED"},
-    {"id": "reading-operations", "version": "0.1.0", "status": "candidate",
-     "validation_result": "execution-observations-only"},
+    {"id": "preexisting-evidence", "version": "0.2.0-candidate", "status": "candidate",
+     "validation_result": "readback-comparison-only", "based_on": "0.1.0"},
+    {"id": "offline-comparison", "version": "0.2.0-candidate", "status": "candidate",
+     "validation_result": "BLOCKED", "based_on": "0.1.0"},
+    {"id": "reading-operations", "version": "0.2.0-candidate", "status": "candidate",
+     "validation_result": "readback-comparison-only", "based_on": "0.1.0"},
 ]
 SECRET_PATTERNS = (
     r"sk-(?:ant-|proj-)[A-Za-z0-9_-]{16,}",
@@ -44,6 +49,11 @@ SECRET_PATTERNS = (
     r"(?i)https?://[^\s/]+:[^\s/]+@",
     r"(?i)[?&](?:access_token|api_key|token|password|signature)=[^\s&)]+",
 )
+
+
+def content_source(path):
+    """包內路徑 → content/ 下的來源路徑。"""
+    return CONTENT_SOURCE.get(path, path)
 
 
 def encoded(value):
@@ -169,9 +179,10 @@ def materialize(repo, revision):
     feedback_data["exported_at"] = "unknown"
     feedback_data["package"]["sha256"] = "unknown"
     feedback = encoded(feedback_data).decode().rstrip()
-    replacements = {"{{SOURCE_COMMIT}}": commit, "{{FEEDBACK_JSON}}": feedback}
+    replacements = {"{{SOURCE_COMMIT}}": commit, "{{FEEDBACK_JSON}}": feedback,
+                    "{{PACKAGE_VERSION}}": VERSION}
     for path in CONTENT:
-        text = read_source(repo, commit, PREFIX + "content/" + path).decode()
+        text = read_source(repo, commit, PREFIX + "content/" + content_source(path)).decode()
         for key, value in replacements.items():
             text = text.replace(key, value)
         if re.search(r"\{\{[A-Z_]+\}\}", text):
@@ -236,7 +247,7 @@ def materialize(repo, revision):
         "schema_version": "1.0", "package_id": PACKAGE_ID, "package_version": VERSION,
         "release_channel": "candidate", "source_repo": "qw2811569/jcv-self-media",
         "source_commit_sha": commit, "method_ids_and_versions": METHODS,
-        "approval_ref": "RS-15 brief：只授權 candidate 製包與格式試用；非新方法核准或正式採用",
+        "approval_ref": "RS-15／RS-45 brief：只授權 candidate 內容、本機重建與讀回比較；正式 tag／製包另案，非新方法核准或正式採用",
         "approved_scope": ["公開／核准去敏文字研究候選", "人工回流候選", "兩端接頭格式試用"],
         "generated_at": generated,
         "revalidate_on": ["來源／指紋／權限衝突或撤回", "模型／工具／平台限制變更", "正式研究前補原有關卡"],

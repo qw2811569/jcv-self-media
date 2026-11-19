@@ -41,7 +41,7 @@ class PortableBuildTests(unittest.TestCase):
         paths = [e["path"] for e in catalog["sources"]] + [
             build.PREFIX + p for p in ("build.py", "legacy-sources.json", "catalog.json",
                                       "platform-limits.json", "official-sources.json")]
-        paths += [build.PREFIX + "content/" + p for p in build.CONTENT]
+        paths += [build.PREFIX + "content/" + build.content_source(p) for p in build.CONTENT]
         for path in paths:
             target = cls.repo / path
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -117,6 +117,49 @@ class PortableBuildTests(unittest.TestCase):
             listing = json.loads(self.delivery[f"payload/{platform}/knowledge-files.json"])
             self.assertEqual(len(listing["files"]), 1)
             self.assertEqual(listing["files"][0]["sha256"], build.sha(claude))
+
+    def test_old_0_1_0_cards_stay_byte_identical_to_released_source(self):
+        # RS-45：舊卡不改；以 0.1.2 已固定來源 tag 的 blob 為準。
+        tag = build.LEGACY_SOURCES["0.1.2"]["source_commit_sha"]
+        for method in ("preexisting-evidence", "offline-comparison", "reading-operations"):
+            path = f"{build.PREFIX}content/methods/{method}.md"
+            with self.subTest(method=method):
+                self.assertEqual((build.ROOT / path).read_bytes(), build.read_source(build.ROOT, tag, path))
+                self.assertIn(b"method_version: 0.1.0", (build.ROOT / path).read_bytes())
+
+    def test_candidate_cards_have_pattern_sections_and_hard_stop_block_first(self):
+        commit = self.manifest["source_commit_sha"]
+        for method in self.manifest["method_ids_and_versions"]:
+            card = self.delivery[f"payload/methods/{method['id']}.md"].decode()
+            with self.subTest(method=method["id"]):
+                self.assertEqual(method["version"], "0.2.0-candidate")
+                source = build.read_source(self.repo, commit, build.PREFIX + "content/"
+                                           + build.content_source(f"methods/{method['id']}.md")).decode()
+                self.assertEqual(card, source.replace("{{SOURCE_COMMIT}}", commit))
+                body = card.split("---", 2)[2]
+                headings = re.findall(r"^## (.+)$", body, re.M)
+                self.assertEqual(headings[0], "先做這段：必讀、停止、必答")
+                for needed in ("作用力（為什麼會拉扯）", "失敗樣態與反例（只取真實紀錄）",
+                               "驗證（交回後怎麼查）", "與其他卡的關係"):
+                    self.assertIn(needed, headings)
+                first = body.split("\n## ", 2)[1]
+                self.assertIn("**停止條件", first)
+                self.assertIn("**必讀", first)
+                self.assertLess(len(first), 900, "開頭必讀／停止段要短")
+
+    def test_candidate_card_evidence_paths_are_fingerprinted_sources(self):
+        # 失敗樣態引用的 repo 文件都要在 catalog 來源清單內，才受來源漂移 gate 保護。
+        commit = self.manifest["source_commit_sha"]
+        catalog = json.loads(build.read_source(self.repo, commit, build.PREFIX + "catalog.json"))
+        listed = {e["path"] for e in catalog["sources"]}
+        for method in self.manifest["method_ids_and_versions"]:
+            card = self.delivery[f"payload/methods/{method['id']}.md"].decode()
+            cited = set(re.findall(r"`(research/[^`\s]+\.md)`", card))
+            cited |= {"research/experiments/2026-11-harness-r1/" + p
+                      for p in re.findall(r"`(rs1[0-4]/README\.md)`", card)}
+            with self.subTest(method=method["id"]):
+                self.assertTrue(cited)
+                self.assertLessEqual(cited, listed)
 
     def test_feedback_is_original_design_schema_with_only_candidate(self):
         text = self.delivery["payload/output-template.md"].decode()
@@ -227,7 +270,7 @@ class PortableBuildTests(unittest.TestCase):
             catalog = json.loads(build.read_source(self.repo, commit, build.PREFIX + "catalog.json"))
             paths = [e["path"] for e in catalog["sources"]] + [
                 build.PREFIX + p for p in ("build.py", "legacy-sources.json", "catalog.json", "platform-limits.json", "official-sources.json")]
-            paths += [build.PREFIX + "content/" + p for p in build.CONTENT]
+            paths += [build.PREFIX + "content/" + build.content_source(p) for p in build.CONTENT]
             for path in paths:
                 target = repo / path
                 target.parent.mkdir(parents=True, exist_ok=True)
