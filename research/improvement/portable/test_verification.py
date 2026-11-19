@@ -56,6 +56,7 @@ def good_rows():
     return [number_row("1000", "1000"), number_row("911645", "911645")]
 
 
+DECLARER = "assistant-declarer"
 FIELDS = {"金額": "1000", "筆數": "911645"}  # 工單明確宣告的結構化主張欄位
 
 
@@ -360,7 +361,7 @@ class RecordTests(Base):
         super().setUp()
         data = test_intake.fake_feedback()
         data["items"][0]["observation"] = "假資料的欄名可能混淆，尚未核實；宣稱數字為 1000 與 911645。"
-        (self.order,) = self.orders(self.feedback_receipt(data), claim_fields=FIELDS)
+        (self.order,) = self.orders(self.feedback_receipt(data), claim_fields=FIELDS, declared_by=DECLARER)
         self.oid = self.order["order_id"]
 
     def submit(self, who=None, orig=None, rows=None, conclusion="verified", reason="verified_all_match",
@@ -499,7 +500,7 @@ class RecordTests(Base):
         data = test_intake.fake_feedback()
         data["export_id"] = "fake-export-other"
         data["items"][0].update(id="fake-item-other", observation="宣稱數字為 1000 與 911645。")
-        (other,) = self.orders(self.feedback_receipt(data), claim_fields=FIELDS)
+        (other,) = self.orders(self.feedback_receipt(data), claim_fields=FIELDS, declared_by=DECLARER)
         store = self.repo / ".tmp/feedback-verification"
         (store / "heads" / (self.oid + ".pending")).write_bytes(b"{half written")
         path = self.file()
@@ -537,7 +538,7 @@ class RecordTests(Base):
         data = test_intake.fake_feedback()
         data["export_id"] = "fake-export-exact"
         data["items"][0].update(id="fake-item-exact", observation="目標價 1500-1800 元；營收 100 億。")
-        (order,) = self.orders(self.feedback_receipt(data), claim_fields={"目標價": "1500-1800", "營收": "100"})
+        (order,) = self.orders(self.feedback_receipt(data), claim_fields={"目標價": "1500-1800", "營收": "100"}, declared_by=DECLARER)
         path = self.file()
 
         def row(field, claimed, kind="text"):
@@ -563,18 +564,51 @@ class RecordTests(Base):
             with self.assertRaises(verification.Refused) as caught:
                 verification.parse_claim_fields(bad)
             self.assertEqual(str(caught.exception), "claim_field_format")
-        fields = verification.parse_claim_fields(["金額= 1000 ", "筆數=1"])
-        self.assertEqual(fields, {"金額": "1000", "筆數": "1"})
-        (order,) = self.orders(receipt, claim_fields={"金額": "1000"})
-        self.assertEqual(order["assertions"][0]["claim_fields"], {"金額": "1000"})
+        self.assertEqual(verification.parse_claim_fields(["金額= 1000 ", "筆數=1"]), {"金額": "1000", "筆數": "1"})
+        (order,) = self.orders(receipt, claim_fields={"用語": "欄名"}, declared_by=DECLARER)
+        self.assertEqual(order["assertions"][0]["claim_fields"], {"用語": "欄名"})
+        self.assertEqual(order["claim_fields_declared_by"], DECLARER)
         self.assertFalse(order["assertions"][0]["manual_check_required"])
-        with self.assertRaises(verification.Refused) as caught:  # 工單一旦開出，欄位不能偷換
-            self.orders(receipt, claim_fields={"金額": "2000"})
-        self.assertEqual(str(caught.exception), "order_exists_with_different_content")
+        for kwargs in ({"claim_fields": {"用語": "假資料"}, "declared_by": DECLARER},  # 欄位偷換
+                       {"claim_fields": {"用語": "欄名"}, "declared_by": "someone-else"}):  # 宣告者偷換
+            with self.assertRaises(verification.Refused) as caught:
+                self.orders(receipt, **kwargs)
+            self.assertEqual(str(caught.exception), "order_exists_with_different_content")
         checkpoint = self.checkpoint_receipt()
         with self.assertRaises(verification.Refused) as caught:
-            self.orders(checkpoint, finding="RS24-A-01", claim_fields={"x": "1"})
+            self.orders(checkpoint, finding="RS24-A-01", claim_fields={"x": "1"}, declared_by=DECLARER)
         self.assertEqual(str(caught.exception), "claim_fields_not_allowed_here")
+
+    def test_declared_values_must_come_verbatim_from_the_incoming_text(self):
+        def attempt(export_id, observation, fields, declared_by=DECLARER, sources=True):
+            data = test_intake.fake_feedback()
+            data["export_id"] = export_id
+            data["items"][0].update(id=export_id + "-item", observation=observation)
+            if not sources:
+                data["items"][0]["sources"] = []
+            receipt = self.feedback_receipt(data)
+            try:
+                return self.orders(receipt, claim_fields=fields, declared_by=declared_by)[0]
+            except verification.Refused as error:
+                return str(error)
+
+        self.assertEqual(attempt("decl-a", "營收 100 億。", {"營收": "999"}), "claim_field_not_in_text")  # 手打的數字
+        self.assertEqual(attempt("decl-b", "營收 1000 億。", {"營收": "100"}), "claim_field_not_in_text")  # 100 撞 1000
+        self.assertEqual(attempt("decl-c", "營收 101 億。", {"營收": "101"}, declared_by=None), "declared_by_required")
+        self.assertEqual(attempt("decl-d", "營收 102 億。", None, declared_by=DECLARER), "declared_by_without_claim_fields")
+        self.assertEqual(attempt("decl-e", "營收 103 億。", {"營收": "103"}, sources=False), "claim_fields_need_a_source")
+        ok = attempt("decl-f", "營收 100 億，另有 1000 億。", {"營收": "100", "另有": "1000"})
+        self.assertEqual(ok["assertions"][0]["claim_fields"], {"營收": "100", "另有": "1000"})
+        self.assertEqual(attempt("decl-g", "全形１００億與 1,000。", {"金額": "100", "另": "1,000"})["claim_fields_declared_by"], DECLARER)
+
+    def test_the_person_who_declared_the_fields_cannot_verify_them(self):
+        path = self.file()
+        for handle in (DECLARER, "  " + DECLARER.upper()):
+            sub = submission(self.oid, "S1", verifier(handle), original(path), good_rows(), "verified", "verified_all_match")
+            self.assertEqual(self.refused(sub), "verifier_declared_the_claim_fields")
+        self.assertEqual(self.chain(self.oid), [])
+        sub = submission(self.oid, "S1", verifier("someone-else"), original(path), good_rows(), "verified", "verified_all_match")
+        self.assertEqual(self.record(sub)["conclusion"], "verified")
 
     def test_write_interrupted_before_anchor_is_recovered_not_lost(self):
         path = self.file()
@@ -630,7 +664,7 @@ class RecordTests(Base):
         item = data["items"][0]
         item.update(id="fake-item-2", contradictions=["來源 A 與來源 B 數字不同"],
                     observation="宣稱數字 1000，假資料。")
-        (order,) = self.orders(self.feedback_receipt(data), claim_fields={"金額": "1000"})
+        (order,) = self.orders(self.feedback_receipt(data), claim_fields={"金額": "1000"}, declared_by=DECLARER)
         path = self.file()
         sub = submission(order["order_id"], "S1", verifier(), original(path), [number_row("1000", "1000")], "verified",
                          "verified_all_match")
@@ -700,9 +734,9 @@ class RecordTests(Base):
         # 來件自報的來源指紋與原件實際 SHA 不同：留下差異。
         data = test_intake.fake_feedback()
         data["export_id"] = "fake-export-sha"
-        data["items"][0].update(id="fake-item-sha", observation="來源指紋如所附。")
+        data["items"][0].update(id="fake-item-sha", observation="來源指紋為 " + "f" * 64 + "。")
         data["items"][0]["sources"][0]["source_sha256"] = "f" * 64
-        (order,) = self.orders(self.feedback_receipt(data), claim_fields={"source_sha256": "f" * 64})
+        (order,) = self.orders(self.feedback_receipt(data), claim_fields={"source_sha256": "f" * 64}, declared_by=DECLARER)
         sha_row = {"field": "source_sha256", "kind": "sha256", "claimed": "f" * 64, "original": RS17_SHA}
         sub = submission(order["order_id"], "S1", verifier(), original(RS17_ORIGINAL), [sha_row], "contradicted",
                          "contradicted_same_period")

@@ -36,7 +36,8 @@
 **外部事實只核「明確宣告的結構化主張欄位」，工具不從自由文字猜數字。**
 
 - checkpoint 工單的欄位取自鎖定帳本的 `numeric_contract`（扣掉 `unit`、`tolerance`、`rounding`），例如 RS24-A-01 是 `2025H1=1259410`、`2026H1=911645`。
-- feedback 項目由開工單的人宣告：`order --item ID --claim-field 金額=1000 --claim-field 筆數=911645`（一次只能替一個項目宣告；工單開出後欄位不能改，要改就另案重開）。
+- feedback 項目由開工單的人宣告：`order --item ID --declared-by 代稱 --claim-field 金額=1000 --claim-field 筆數=911645`（一次只能替一個項目宣告，來件須有引用來源）。**每個宣告值必須逐字出現在來件 observation**（NFKC、空白正規化後；前後不能緊接數字，所以 `100` 對不上 `1000`），找不到就拒絕開單（`claim_field_not_in_text`），不能手打一個數字去核。工單記下宣告者代稱（checkpoint 為 `locked-ledger`），**宣告者本人不能當這張工單的驗證者**（`verifier_declared_the_claim_fields`）。
+- 工單開出後欄位與宣告者不能改：同一份收據同一主題再開、內容不同會被擋（`order_exists_with_different_content`）。宣告錯了要改，只能把原件重新收件成新收據再開新工單。
 - 驗證者的每一列必須用宣告的欄位名，且 `claimed` 與宣告值完全相同；欄位外的列、改過的值一律整筆拒絕（`comparison_not_bound_to_claim`）。要 `verified`，所有宣告欄位都要有列涵蓋，否則留 `claim_values_not_covered`。
 - **沒有宣告欄位的主張（自由文字）一律「需人工核對」**：工單列出原文片段（`claim_excerpt`），工具不收比對列、不能 `verified` 也不能 `contradicted`，只能 `unverified`（理由 `manual_check_required`）並把人工核對的缺口寫進 `missing`。短編號、區間、日期邊界、中文數量詞、正負號這些抓不準的寫法，都因此不會被工具自動算成涵蓋。
 - `tool` 類驗證者只能核固定包忠實度，不能核外部事實。
@@ -83,6 +84,15 @@
 | 外部事實（3 筆各 1 項） | 3 項維持 `unverified`：只有已保管快照（S08、S12）；S08 的 2026H1／2025H1 累計與年減幅重算符合、S12 的三個最大客戶占比符合，但**官方 MOPS 原表、三家年報原件頁碼與首次可用時間都沒有取得**。S12 是內部整理，不是年報原件 |
 
 沒有任何一筆 `contradicted`。這不是研究採用，也不代表 claude.ai 的內容在官方原件層面正確。
+
+## 已知的小缺口（不修，記在這裡）
+
+- 帳本 `numeric_contract` 裡不是字串的值會被略過，該欄位不必核；目前凍結的帳本全是字串。
+- 預測型帳本（RS24-A-05、A-06）的 operator、threshold 會被當成等值欄位；目前只因 `observation_end` 為 null、期間比對得到 unknown 而擋住，未來要先標為人工核對。
+- 重複欄位名檢查在去空白前比對，`a=1` 與 ` a=2` 不會被拒，後者蓋掉前者。
+- 來件沒有引用來源（S0）時，不能宣告欄位（會拒絕開單），只能人工核對。
+- 工單只有一個 `claimed_as_of`：單日截止日配季度原件會被判同期，若欄位是半年累計，可能被誤記成 contradicted。
+- 正負號、百分號由逐欄相等判定，工具不做單位換算。
 
 ## 不證明
 

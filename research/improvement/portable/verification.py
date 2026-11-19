@@ -500,7 +500,27 @@ def parse_claim_fields(raw):
     return fields
 
 
-def build_orders(repo, intake_root, receipt_id, finding=None, item=None, claim_fields=None):
+def parse_declared_by(value):
+    if value is None:
+        return None
+    if not intake.is_text(value) or len(value) > 64 or safe_scan(value):
+        raise Refused("declared_by_format")
+    return value.strip()
+
+
+def value_in_text(value, text):
+    """宣告值必須逐字（NFKC、空白正規化後）出現在來件原文，且前後不緊接數字（100 不能撞 1000）。"""
+    needle, haystack = canon_text(value), canon_text(text)
+    start = haystack.find(needle)
+    while start != -1:
+        before, after = haystack[start - 1:start] if start else "", haystack[start + len(needle):start + len(needle) + 1]
+        if not (before.isdigit() or after.isdigit()):
+            return True
+        start = haystack.find(needle, start + 1)
+    return False
+
+
+def build_orders(repo, intake_root, receipt_id, finding=None, item=None, claim_fields=None, declared_by=None):
     receipt, raw = load_receipt(intake_root, receipt_id)
     data, _ = intake.parse_feedback(raw)
     if receipt.get("input_schema") == pilot_projection.SCHEMA:
@@ -520,6 +540,16 @@ def build_orders(repo, intake_root, receipt_id, finding=None, item=None, claim_f
     if claim_fields and (receipt.get("input_schema") == pilot_projection.SCHEMA or len(subjects) != 1):
         # checkpoint 的主張欄位來自鎖定帳本；一次只能替一個 feedback 項目宣告
         raise Refused("claim_fields_not_allowed_here")
+    if claim_fields and declared_by is None:
+        raise Refused("declared_by_required")
+    if declared_by is not None and not claim_fields:
+        raise Refused("declared_by_without_claim_fields")
+    if claim_fields:
+        (_, only), = subjects
+        if not only["sources"]:
+            raise Refused("claim_fields_need_a_source")
+        if not all(value_in_text(v, only["observation"]) for v in claim_fields.values()):
+            raise Refused("claim_field_not_in_text")  # 宣告值必須出自來件原文，不能手打一個數字去核
     producer = producer_of(receipt, data)
     results = {r["item_id"]: r for r in receipt.get("item_results", [])}
     orders = []
@@ -566,6 +596,7 @@ def build_orders(repo, intake_root, receipt_id, finding=None, item=None, claim_f
             "package_release_file": release,
             "producer": producer,
             "subject": subject_block, "claim_key": claim_key,
+            "claim_fields_declared_by": declared_by if kind == "feedback_item" else "locked-ledger",
             "assertions": assertions,
             "verifier_rules": {
                 "must_not_be": "來件作者、同一 session、或與來件同一來源的自我核實",
@@ -580,15 +611,15 @@ def build_orders(repo, intake_root, receipt_id, finding=None, item=None, claim_f
     return orders
 
 
-def create_orders(repo, intake_root, receipt_id, finding=None, item=None, claim_fields=None):
-    orders = build_orders(repo, intake_root, receipt_id, finding, item, claim_fields)
+def create_orders(repo, intake_root, receipt_id, finding=None, item=None, claim_fields=None, declared_by=None):
+    orders = build_orders(repo, intake_root, receipt_id, finding, item, claim_fields, declared_by)
     with locked_store(repo) as store:
         created = []
         for order in orders:
             path = store / "orders" / (order["order_id"] + ".json")
             if path.exists():
                 old = load_order(path)  # 同收據同主題：冪等，不改既有工單
-                for key in ("source", "package", "producer", "subject", "assertions"):
+                for key in ("source", "package", "producer", "subject", "assertions", "claim_fields_declared_by"):
                     if old[key] != order[key]:
                         raise Refused("order_exists_with_different_content")
                 created.append((old, False))
@@ -720,6 +751,9 @@ def evaluate(repo, order, assertion, data):
     independence, code = classify_independence(data["verifier"], order["producer"])
     if independence == "rejected":  # 先擋自我核實，連原件都不碰
         raise Refused("verifier_not_independent_" + code)
+    declarer = order.get("claim_fields_declared_by")
+    if declarer and normalize_handle(data["verifier"]["handle"]) == normalize_handle(declarer):
+        raise Refused("verifier_declared_the_claim_fields")  # 自己定主張再自己核，等於自證
     if data["verifier"]["kind"] == "tool" and assertion["type"] != "package_fidelity":
         raise Refused("tool_not_allowed_for_external_fact")
     original = data["original"]
@@ -1093,6 +1127,7 @@ def main(argv=None):
     group = order.add_mutually_exclusive_group()
     group.add_argument("--finding", help="checkpoint 的 claim_id")
     group.add_argument("--item", help="feedback 項目 ID")
+    order.add_argument("--declared-by", help="宣告 --claim-field 的人的代稱；該人不能當這張工單的驗證者")
     order.add_argument("--claim-field", action="append", metavar="名稱=值",
                        help="宣告 feedback 項目要核的結構化主張欄位（可重複）；不宣告就只能人工核對")
     show = sub.add_parser("show", help="看工單、紀錄與有效狀態")
@@ -1113,7 +1148,7 @@ def main(argv=None):
     try:
         if args.command == "order":
             made = create_orders(repo, args.intake_root or repo, args.receipt_id, args.finding, args.item,
-                                 parse_claim_fields(args.claim_field))
+                                 parse_claim_fields(args.claim_field), parse_declared_by(args.declared_by))
             out = [{"order_id": o["order_id"], "new": new, "claim_key": o["claim_key"],
                     "assertions": [a["assertion_id"] for a in o["assertions"]],
                     "producer_platform": o["producer"]["platform"]} for o, new in made]
