@@ -1,17 +1,17 @@
 {
   "adoption": false,
-  "assertion_id": "F-BLIND-B-CUSTOMER",
+  "assertion_id": "F-STATUS-unverified",
   "assertion_type": "package_fidelity",
   "blockers": [],
   "claimed_as_of": null,
   "comparisons": [
     {
-      "claimed": "是",
+      "claimed": "unverified",
       "diff": null,
-      "field": "盲點 B-CUSTOMER 涵蓋 RS24-A-02",
+      "field": "RS24-A-02 的 ledger 狀態",
       "kind": "text",
       "match": true,
-      "original": "是"
+      "original": "unverified"
     }
   ],
   "conclusion": "verified",
@@ -19,7 +19,7 @@
     "class": "independent",
     "code": "different_source"
   },
-  "input_fingerprint": "cef1faa781a4d181babbe770e0033129ce7f5a84079cfc4a3995796e43a5aabe",
+  "input_fingerprint": "9a19880c5ef63f7cc11bd8a62ff98c566ff0d32682b9fc878d43ba206c9ca044",
   "missing": [],
   "notes": "固定包忠實度機械比對；只證 finding 引用與固定包相符，不證官方原件。",
   "order_id": "wo-754472ef9366768fcfead81cdc9e1e6e",
@@ -30,7 +30,7 @@
     "evidence_level": "release_payload",
     "file_bytes": 6058,
     "file_sha256": "3d0d2e90a943e7f98b8f876cb6dc86198fda9d295f243b3e4dc71cef8b06aaf5",
-    "locator": "projection.json#blindspots[id=B-CUSTOMER].affected_claims",
+    "locator": "projection.json#ledger_summary.checks[claim_id=RS24-A-02].status",
     "published_at": null,
     "publisher": null,
     "retrieved_at": null,
@@ -38,13 +38,13 @@
   },
   "period_alignment": "not_applicable",
   "pr_eligible": false,
-  "prev_record_sha256": "b435725cdacced006e8edde0e5c22768bc180c4dc675ac130d4d4792727ef30c",
+  "prev_record_sha256": null,
   "reason": "verified_all_match",
-  "record_id": "v-8961f3e3410f42b293ec91fba4c73cb5",
-  "record_sha256": "e9aa546695326e82ac344bab9f155d64a43b71ba1d21e5f80b6c5efdcc51dee7",
-  "recorded_at": "2026-11-18T21:56:19.873729+00:00",
+  "record_id": "v-38b8139e443d4d8f8c884f133116d8b2",
+  "record_sha256": "94e6efc42c05f2dbe274ad9287b543b7ebdaf4ec974efd5c5204b85e296f363c",
+  "recorded_at": "2026-11-19T02:40:07.439083+00:00",
   "schema": "rs.verification-record/v1",
-  "seq": 2,
+  "seq": 1,
   "verifier": {
     "handle": "rs-verification-autocheck",
     "kind": "tool",

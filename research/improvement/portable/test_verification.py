@@ -472,6 +472,47 @@ class RecordTests(Base):
         self.assertEqual(self.record(self.submit(orig=original(path), rows=list(reversed(good_rows()))))["conclusion"],
                          "verified")
 
+    def test_short_numbers_still_need_coverage_and_dates_do_not(self):
+        data = test_intake.fake_feedback()
+        data["export_id"] = "fake-export-short"
+        data["items"][0].update(id="fake-item-short", observation="毛利率 45.3%，營收 812 億，2050 億另計；資料截至 2026-06-30（2025年）。")
+        (order,) = self.orders(self.feedback_receipt(data))
+        path = self.file()
+        text_only = [{"field": "說法", "kind": "text", "claimed": "營收812億", "original": "營收812億"}]
+        sub = submission(order["order_id"], "S1", verifier(), original(path), text_only, "verified", "verified_all_match")
+        self.assertEqual(self.refused(sub), "conclusion_exceeds_evidence_verified")  # 45.3、812、2050 都沒被涵蓋
+        partial = [number_row("45.3", "45.3"), number_row("812", "812")]
+        sub["comparisons"] = partial
+        self.assertEqual(self.refused(sub), "conclusion_exceeds_evidence_verified")  # 漏 2050（不再當年份豁免）
+        sub["comparisons"] = partial + [number_row("2050", "2050")]
+        self.assertEqual(self.record(sub)["conclusion"], "verified")  # 日期 2026-06-30、2025年 不需要列
+
+    def test_incoming_original_or_package_projection_cannot_be_its_own_official_original(self):
+        path = self.repo / ".tmp/feedback-intake" / self.order["source"]["receipt_id"] / "original.bin"
+        record = self.record(self.submit(orig=original(path), conclusion="unverified", reason="verifier_judgment",
+                                         missing=["非來件本身的原件"]))
+        self.assertEqual(record["original"]["file_sha256"], self.order["source"]["original_sha256"])
+        self.assertEqual(record["original"]["evidence_level"], "none")
+        self.assertIn("self_referential_original", record["blockers"])
+        self.assertEqual(self.refused(self.submit(orig=original(path))), "conclusion_exceeds_evidence_verified")
+
+    def test_one_broken_pending_file_does_not_lock_other_orders(self):
+        data = test_intake.fake_feedback()
+        data["export_id"] = "fake-export-other"
+        data["items"][0].update(id="fake-item-other", observation="宣稱數字為 1000 與 911645。")
+        (other,) = self.orders(self.feedback_receipt(data))
+        store = self.repo / ".tmp/feedback-verification"
+        (store / "heads" / (self.oid + ".pending")).write_bytes(b"{half written")
+        path = self.file()
+        sub = submission(other["order_id"], "S1", verifier(), original(path), good_rows(), "verified", "verified_all_match")
+        self.assertEqual(self.record(sub)["conclusion"], "verified")  # 另一張工單照常寫入
+        with self.assertRaises(ValueError):
+            verification.private_chain(store, self.oid)  # 壞的那張 fail closed
+        (store / "heads" / (self.oid + ".pending")).unlink()
+        with verification.locked_store(self.repo):
+            pass
+        self.assertEqual(verification.private_chain(store, self.oid), [])
+
     def test_qualitative_claim_needs_a_bound_text_row(self):
         data = test_intake.fake_feedback()
         data["export_id"] = "fake-export-q"

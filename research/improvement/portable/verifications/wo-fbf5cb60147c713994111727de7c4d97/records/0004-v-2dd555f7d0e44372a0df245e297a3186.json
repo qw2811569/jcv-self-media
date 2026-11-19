@@ -10,7 +10,7 @@
     {
       "claimed": "911645",
       "diff": null,
-      "field": "2026H1 合併月營收累計（仟元）",
+      "field": "分子 2026H1（仟元）",
       "kind": "number",
       "match": true,
       "original": "911645"
@@ -18,10 +18,18 @@
     {
       "claimed": "1259410",
       "diff": null,
-      "field": "2025H1 合併月營收累計（仟元）",
+      "field": "分母 2025H1（仟元）",
       "kind": "number",
       "match": true,
       "original": "1259410"
+    },
+    {
+      "claimed": "-27.61",
+      "diff": null,
+      "field": "年減幅（%）",
+      "kind": "number",
+      "match": true,
+      "original": "-27.61"
     }
   ],
   "conclusion": "unverified",
@@ -29,13 +37,13 @@
     "class": "independent",
     "code": "different_source"
   },
-  "input_fingerprint": "60a26b91128e0d57899400592f53f99aaa3265a70882c277aa2266da9426427b",
+  "input_fingerprint": "cd37459ba93e7b850b1556e4697a3803ad3669e0ded48b4f432bfa6928d83453",
   "missing": [
-    "官方 MOPS 營收原表 bytes、列與首次可用時間（B-OFFICIAL-REV）",
-    "同口徑官方原表（含重編檢查）"
+    "官方 MOPS 營收原表 bytes 與首次可用時間（B-OFFICIAL-REV）",
+    "算術符合只證固定輸入，不證來源真值"
   ],
   "notes": "驗證者為 Claude Code 上的 agent，與來件（claude.ai 聊天）不同平台、不同 session，也沒有寫過來件；但同為 Claude 系列模型，本筆結論是 unverified，不倚賴獨立性。只讀本 repo 已保管的快照，沒有上網取官方原件。",
-  "order_id": "wo-2be894b06dcb3a50d6ea7a759d8d5236",
+  "order_id": "wo-fbf5cb60147c713994111727de7c4d97",
   "original": {
     "as_of": "2026-06",
     "class_declared": "custody_snapshot",
@@ -43,7 +51,7 @@
     "evidence_level": "custody_snapshot",
     "file_bytes": 3322,
     "file_sha256": "a4d23f688470b49b76b86e07d68b5a261d3e740dd2d8dc2138fb53ba417227a6",
-    "locator": "S08 月營收快照，revenue_year/revenue_month 1至6月加總÷1000",
+    "locator": "S08 月營收快照加總後以 ROUND_HALF_UP 至 0.01 重算",
     "published_at": null,
     "publisher": null,
     "retrieved_at": null,
@@ -51,11 +59,11 @@
   },
   "period_alignment": "same_period",
   "pr_eligible": false,
-  "prev_record_sha256": "1abca9b0ff9d51e09ae28452b2d9f3fbbd968177dc2bcf2e121e8f9bf0e97ab1",
+  "prev_record_sha256": "a0d14cb40dfc7bc0c83b2ea60bb8cdca94f0af654b448946f91ce772de2c788a",
   "reason": "custody_snapshot_matches_only",
-  "record_id": "v-c7c6a47f8686465a990655fb19802f54",
-  "record_sha256": "9b63a57b5f41dc22803ab5b21f237672e016155efc5bea4ebcda7cb066b90ccd",
-  "recorded_at": "2026-11-18T21:56:20.279589+00:00",
+  "record_id": "v-2dd555f7d0e44372a0df245e297a3186",
+  "record_sha256": "965e4bbe0036886b47561da74d824903a9920e0826eee88d6f6091b0bb8aa041",
+  "recorded_at": "2026-11-19T02:40:08.068361+00:00",
   "schema": "rs.verification-record/v1",
   "seq": 4,
   "verifier": {

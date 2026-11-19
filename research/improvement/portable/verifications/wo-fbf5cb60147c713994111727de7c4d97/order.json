@@ -50,17 +50,17 @@
     }
   ],
   "claim_key": "RS24-A-03",
-  "created_at": "2026-11-18T21:56:19.378741+00:00",
+  "created_at": "2026-11-19T02:40:07.046080+00:00",
   "not_proven": [
     "驗證者代稱與關係是驗證者自述；工具只檢查它與收據已知的來件身分是否衝突，不證實身分",
     "publisher_original 的『確實來自發行者』是驗證者聲明；工具只證檔案 SHA-256 與比對結果",
     "核實結果不等於採用；pr_eligible、研究規則與已發布包均未更動",
     "custody_snapshot 只證本 repo 已保管快照；不證官方原件相同",
-    "外部事實的數字主張須逐一被比對列涵蓋才可 verified；沒有數字的定性主張只要求至少一列出自主張文字的文字比對，列的選擇由驗證者負責",
+    "外部事實的每個數字（日期與編號除外）須逐一被比對列涵蓋才可 verified；完全沒有數字的定性主張只要求至少一列出自主張文字的文字比對，列的選擇由驗證者負責",
     "鏈尾錨點只擋單方刪尾；能同時改紀錄與錨點的人只能靠 Git 歷史發現"
   ],
   "order_id": "wo-fbf5cb60147c713994111727de7c4d97",
-  "order_sha256": "59d8afd3c0245b2a36067f31cd2ad69a171ae4ce62beb5dfee56cec8a837c7bf",
+  "order_sha256": "fe9814dea2fdae959b025c19144e08e4cd58dfbdd499b1d2582a3f5114bf8c74",
   "package": {
     "claimed": {
       "origin": "platform-self-report",

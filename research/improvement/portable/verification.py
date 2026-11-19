@@ -43,14 +43,14 @@ REASONS = (
     "verifier_not_independent_enough", "source_not_cited", "class_not_valid_for_assertion",
     "attestation_incomplete", "no_comparison", "verifier_judgment", "verified_all_match",
     "contradicted_same_period",
-    "claim_values_not_covered",
+    "claim_values_not_covered", "self_referential_original",
 )
 NOT_PROVEN = [
     "驗證者代稱與關係是驗證者自述；工具只檢查它與收據已知的來件身分是否衝突，不證實身分",
     "publisher_original 的『確實來自發行者』是驗證者聲明；工具只證檔案 SHA-256 與比對結果",
     "核實結果不等於採用；pr_eligible、研究規則與已發布包均未更動",
     "custody_snapshot 只證本 repo 已保管快照；不證官方原件相同",
-    "外部事實的數字主張須逐一被比對列涵蓋才可 verified；沒有數字的定性主張只要求至少一列出自主張文字的文字比對，列的選擇由驗證者負責",
+    "外部事實的每個數字（日期與編號除外）須逐一被比對列涵蓋才可 verified；完全沒有數字的定性主張只要求至少一列出自主張文字的文字比對，列的選擇由驗證者負責",
     "鏈尾錨點只擋單方刪尾；能同時改紀錄與錨點的人只能靠 Git 歷史發現",
 ]
 MAX_FILE_BYTES = 256 * 1024 * 1024
@@ -273,32 +273,51 @@ def recover_pending(store):
     任何一步中斷，下次進鎖時依意圖檔補完；意圖檔與現有檔案矛盾就 fail closed。
     """
     heads = store / "heads"
+    RECOVERY_FAILED.clear()
     for path in sorted(heads.glob("*.pending")):
-        if path.is_symlink():
-            raise ValueError("unsafe_history")
-        pending = read_json(path, canonical=True)
-        record, anchor = pending["record"], pending["head"]
-        order_id = record["order_id"]
-        if (set(pending) != {"record", "head"} or record.get("schema") != RECORD_SCHEMA
-                or record_digest(record) != record["record_sha256"] or path.name != order_id + ".pending"
-                or anchor != {"order_id": order_id, "records": record["seq"], "head_sha256": record["record_sha256"]}):
-            raise ValueError("pending_record_invalid")
-        directory = store / "records" / order_id
-        intake.private_dir(directory)
-        existing = load_chain(directory, order_id)
-        target = directory / f"{record['seq']:04d}-{record['record_id']}.json"
-        if len(existing) == record["seq"]:
-            if existing[-1] != record:
-                raise ValueError("pending_record_conflict")
-        elif len(existing) == record["seq"] - 1 and (not existing or record["prev_record_sha256"] == existing[-1]["record_sha256"]):
-            intake.private_write(target, intake.encoded(record))
-        else:
+        # 一張工單補不完只讓那張工單 fail closed，不鎖死整個私密區。
+        name = path.name[:-len(".pending")]
+        try:
+            recover_one(store, path)
+        except (OSError, ValueError, KeyError, TypeError):
+            RECOVERY_FAILED[name] = "pending_recovery_failed"
+
+
+def recover_one(store, path):
+    heads = store / "heads"
+    if path.is_symlink():
+        raise ValueError("unsafe_history")
+    pending = read_json(path, canonical=True)
+    if set(pending) != {"record", "head"}:
+        raise ValueError("pending_record_invalid")
+    record, anchor = pending["record"], pending["head"]
+    order_id = record["order_id"]
+    if (not intake.matches(r"wo-[a-f0-9]{32}", order_id) or path.name != order_id + ".pending"
+            or not (store / "orders" / (order_id + ".json")).is_file()
+            or record.get("schema") != RECORD_SCHEMA or record_digest(record) != record["record_sha256"]
+            or anchor != {"order_id": order_id, "records": record["seq"], "head_sha256": record["record_sha256"]}):
+        raise ValueError("pending_record_invalid")
+    directory = store / "records" / order_id
+    intake.private_dir(directory)
+    target = directory / f"{record['seq']:04d}-{record['record_id']}.json"
+    existing = load_chain(directory, order_id)
+    if len(existing) == record["seq"]:
+        if existing[-1] != record:
             raise ValueError("pending_record_conflict")
-        write_head(heads / (order_id + ".json"), anchor)
-        path.unlink()
+    elif len(existing) == record["seq"] - 1 and (not existing or record["prev_record_sha256"] == existing[-1]["record_sha256"]):
+        atomic_write(target, intake.encoded(record))
+    else:
+        raise ValueError("pending_record_conflict")
+    write_head(heads / (order_id + ".json"), anchor)
+    path.unlink()
+
+
+RECOVERY_FAILED = {}
 
 
 def private_chain(store, order_id):
+    if order_id in RECOVERY_FAILED:
+        raise ValueError(RECOVERY_FAILED[order_id])
     return load_chain(store / "records" / order_id, order_id, store / "heads" / (order_id + ".json"))
 
 
@@ -651,8 +670,14 @@ NUMBER_TOKEN = re.compile(r"(?<![A-Za-z0-9_.])\d[\d,]*(?:\.\d+)?(?![A-Za-z0-9_])
 
 def claim_core(order, assertion):
     """主張本身的文字：不含來源網址、日期、指紋等 metadata，避免拿它們湊『綁定』。"""
-    return bind_text("\n".join([assertion.get("text") or "", assertion.get("claim_statement") or "",
-                                order["subject"]["observation"]]))
+    text = "\n".join([assertion.get("text") or "", assertion.get("claim_statement") or "",
+                      order["subject"]["observation"]])
+    for identifier in (order["subject"].get("claim_id"), order["subject"].get("candidate_id")):
+        if identifier:
+            text = text.replace(identifier, " ")  # 編號不是主張的數字
+    # 工具能確定的日期寫法不算主張數字（ISO 日期、年月日、「2025年」）。
+    text = re.sub(r"\d{4}-\d{2}(?:-\d{2})?|\d{4}年(?:\d{1,2}月)?(?:\d{1,2}日)?|\d{1,2}月\d{1,2}日", " ", text)
+    return bind_text(text)
 
 
 def to_number(value):
@@ -667,9 +692,8 @@ def claim_numbers(core):
 
 
 def significant_atoms(core):
-    """主張裡有意義的數字（至少 4 位有效數字，不含像年份的 19xx／20xx）；verified 時每個都要被某一列涵蓋。"""
-    return {to_number(m.group()) for m in NUMBER_TOKEN.finditer(core)
-            if len(re.sub(r"\D", "", m.group())) >= 4 and not re.fullmatch(r"(?:19|20)\d\d", m.group())} - {None}
+    """主張裡的每個數字（日期與編號已先剔除）；verified 時每個都要被某一列涵蓋，不靠位數猜哪些重要。"""
+    return {to_number(m.group()) for m in NUMBER_TOKEN.finditer(core)} - {None}
 
 
 def row_bound(row, core, assertion):
@@ -687,7 +711,7 @@ def row_bound(row, core, assertion):
 
 
 def claim_covered(rows, core):
-    """每個有意義的數字都有對應比對列；沒有數字的定性主張至少要有一列文字比對。"""
+    """每個數字都有對應比對列；完全沒有數字的定性主張至少要有一列文字比對。"""
     atoms = significant_atoms(core)
     if not atoms:
         return any(r["kind"] in ("text", "set") for r in rows)
@@ -764,6 +788,9 @@ def evaluate(repo, order, assertion, data):
             else:
                 if original["class"] == "release_payload":
                     blockers.append("class_not_valid_for_assertion")
+                elif file_sha in (order["source"]["original_sha256"],
+                                  (order.get("package_release_file") or {}).get("projection_file_sha256")):
+                    blockers.append("self_referential_original")  # 被核的來件或固定包本身不能當它自己的原件
                 elif custody is not None:
                     level = "custody_snapshot"  # 已保管快照的 SHA 相符：最多是快照層，不因宣稱升級
                     if original["class"] == "publisher_original":
@@ -890,7 +917,7 @@ def append_record(repo, data):
         record["record_sha256"] = record_digest(record)
         anchor = head_digest(order["order_id"], chain + [record])
         atomic_write(store / "heads" / (order["order_id"] + ".pending"), intake.encoded({"record": record, "head": anchor}))
-        intake.private_write(records_dir / f"{record['seq']:04d}-{record_id}.json", intake.encoded(record))
+        atomic_write(records_dir / f"{record['seq']:04d}-{record_id}.json", intake.encoded(record))
         write_head(store / "heads" / (order["order_id"] + ".json"), anchor)
         (store / "heads" / (order["order_id"] + ".pending")).unlink()
         return record, True
