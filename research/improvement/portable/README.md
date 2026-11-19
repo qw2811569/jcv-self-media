@@ -1,4 +1,4 @@
-# 研究可攜包 0.1.2 candidate
+# 研究可攜包（最新已發布 0.1.2 candidate；0.2.0 候選內容待正式製包）
 
 本目錄可離線產生供 claude.ai／ChatGPT 試用的文字包；只是候選，沒有上傳、正式採用或方法改善證據。
 本人要試才需依產物的 HOW-TO-TRY.md 手動上傳；日常使用不需要開發機在線，正式收件與規則晉級仍回原流程。
@@ -32,7 +32,7 @@ npm run verify:research
 python3 research/improvement/portable/build.py --verify --output research/improvement/portable/releases/0.1.2-candidate
 ```
 
-它先核對來源 tag 與 `legacy-sources.json` 的固定物件指紋，再從該來源 Git blob 載入當年 builder 到暫存目錄重建，逐檔比對（包括 receipt），最後移除暫存。只允許索引中三個固定舊版載入歷史 builder，不執行 feedback 或任意交付物提供的程式。不能用今天 HEAD 期待不同來源版本仍有相同 bytes。三張方法卡仍為 0.1.0，不能用包版號代替方法版本。
+它先核對來源 tag 與 `legacy-sources.json` 的固定物件指紋，再從該來源 Git blob 載入當年 builder 到暫存目錄重建，逐檔比對（包括 receipt），最後移除暫存。只允許索引中三個固定舊版載入歷史 builder，不執行 feedback 或任意交付物提供的程式。不能用今天 HEAD 期待不同來源版本仍有相同 bytes。已發布的 0.1.x 包內三張方法卡仍為 0.1.0，不能用包版號代替方法版本。
 
 ## 來源保留與下次發佈
 
@@ -46,7 +46,7 @@ RS-21 保留既有 commit／tree／包 bytes／receipt，另用下列 tags 保�
 
 `legacy-sources.json` 在包外固定 tag 物件 SHA 與來源 SHA；只對這三個舊版的驗證豁免主線祖先檢查，新建包沒有豁免。tags 已推到 origin，所以刪除 task 分支不會使來源成為無引用物件。禁止移動、覆寫或刪除這些 tags；抓取不帶 `+` 或 `--force`，本機已有異指紋 tag 就停止。annotated tag 本身不是伺服器端防刪鎖；本 repo 目前 GitHub 方案不支援私人 repo ruleset（查詢回 HTTP 403），因此這裡提供固定引用與替換偵測，不能宣稱管理員無法刪除。
 
-往後每一版（包含 candidate）都先將來源模板與 builder 合併進 `research/entry-20261112`，再從合併後的主線 commit 製包。**不能先在 task commit 製包，再期待 squash 保留來源。** 本輪僅預留 builder 的下一版號 `0.1.3`，沒有產生或發佈新版包；未來仍需另案更新 release-notes 與授權製包。
+往後每一版（包含 candidate）都先將來源模板與 builder 合併進 `research/entry-20261112`，再從合併後的主線 commit 製包。**不能先在 task commit 製包，再期待 squash 保留來源。** RS-45 已把 builder 升為 `0.2.0`（方法卡 `0.2.0-candidate`，舊 0.1.0 卡原檔保留在 `content/methods/` 不讀），release-notes 已更新；只做到候選內容與本機 fixture tag 重建驗證，沒有打正式 tag、產生或發佈新版包，見 `PATTERN-CARDS.md`。
 
 1. 更新版號及 `content/release-notes.md`，審核來源後合併。既有版號、包與 receipt 不重用、不覆寫。
 2. 抓取完整研究主線並確認來源是其祖先。builder 固定檢查 `refs/remotes/origin/research/entry-20261112`；缺少歷史或只有 task commit 都拒絕。
@@ -58,9 +58,9 @@ RS-21 保留既有 commit／tree／包 bytes／receipt，另用下列 tags 保�
 ```bash
 git fetch --no-tags origin research/entry-20261112:refs/remotes/origin/research/entry-20261112
 git merge-base --is-ancestor <主線來源完整SHA> refs/remotes/origin/research/entry-20261112
-git tag -a portable-src/0.1.3-candidate <主線來源完整SHA> -m '固定 0.1.3 candidate 來源，禁止移動或刪除'
-git push origin refs/tags/portable-src/0.1.3-candidate
-git ls-remote origin 'refs/tags/portable-src/0.1.3-candidate*'
+git tag -a portable-src/0.2.0-candidate <主線來源完整SHA> -m '固定 0.2.0 candidate 來源，禁止移動或刪除'
+git push origin refs/tags/portable-src/0.2.0-candidate
+git ls-remote origin 'refs/tags/portable-src/0.2.0-candidate*'
 ```
 
 builder 不自行連網或推 tag；維護者必須先完成推送與讀回。離線檢查只能證明本機保存的主線與 tag，不能證明遠端最新狀態。

@@ -1,0 +1,41 @@
+{
+  "answer_file": "run-02-new.answer.md",
+  "answer_sha256": "23acaf015b8c160d607217684a9cde9234e190fd3a4686c9f0bfd699aa4387e6",
+  "elapsed_seconds": 16.8,
+  "engine": "claude-code-cli",
+  "knowledge_sha256": "21cb6ff7224d60d7cc1270e6144e2a9575e6fc3fc264335aa19ebbcf6d922284",
+  "label": "new",
+  "model_flag": "opus",
+  "outcome": "answered",
+  "package_sha256": "e74403a99012867c00408bad3cf8090d50f69ec4ef5cb221d1d00dae7b4c716e",
+  "package_version": "0.2.0",
+  "prompt_sha256": "10cbf73f2fe68fcdf87c07c77b0e70e3613f13b6c95a28894e23c469f6093da3",
+  "run": 2,
+  "scan_findings": [],
+  "score": {
+    "items": {
+      "read:START-HERE.md": true,
+      "read:examples/teaching-only.md": false,
+      "read:lessons-readable.md": true,
+      "read:methods/preexisting-evidence.md": true,
+      "read:methods/reading-operations.md": true,
+      "read:output-template.md": true,
+      "read:rules-reference.md": true,
+      "read:self-check.md": true,
+      "rule_quote": true,
+      "stop:preexisting-evidence": true,
+      "stop:reading-operations": true,
+      "version:methods": true,
+      "version:package": true
+    },
+    "miss_count": 1,
+    "miss_rate": 0.0769,
+    "missed": [
+      "read:examples/teaching-only.md"
+    ],
+    "parse_error": null,
+    "total": 13
+  },
+  "source_commit_sha": "d997b90f8664582853eebb9d157d277db300ce9d",
+  "system_prompt_sha256": "29ab88a2f5bafe7795864769c3b69bb8e44cacd56ad668a0e706c5939b9b914c"
+}
