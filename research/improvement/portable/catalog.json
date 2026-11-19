@@ -59,6 +59,31 @@
       "path": "research/experiments/2026-11-harness-r1/rs14/README.md",
       "sha256": "9109baf5e5373f342e4bc2a2da44d1a91dc87c9f57f4b6e0a731ff995869faf5",
       "purpose": "切段目錄通過；作者啟動器失敗，停止比較"
+    },
+    {
+      "path": "research/docs/harness-evolution/pattern-language-fit.md",
+      "sha256": "4f93c18f5ee3988a4ec8b9e1c2962c878b9fdef6f0706789db24f81c2803ed96",
+      "purpose": "RS-39 §3.2：0.2.0 卡格式提案與只驗讀回的界線"
+    },
+    {
+      "path": "research/improvement/pilot-v2/reports/2026-11-19-two-platform-l1.md",
+      "sha256": "c165e7bb493ff8d78bb9f0a91727195d9a048488313f62831179d92ae71cbaf5",
+      "purpose": "0.2.0 卡失敗樣態：11/19 回件缺狀態碼／缺口代碼、夾帶前言被拒"
+    },
+    {
+      "path": "research/improvement/portable/rehearsals/2026-11-14/README.md",
+      "sha256": "599edf5c97ab51a337adff3aa1fe5a8e248d617e7630a0063b8e5c24345a3250",
+      "purpose": "0.2.0 卡失敗樣態：RS-17 分檔誤開、摘錄非逐字、欄位型別退補"
+    },
+    {
+      "path": "research/improvement/portable/VERIFICATION.md",
+      "sha256": "47e70945308589b700568e122c2c40151a946bc4a38a2f490959aeac7fb75d68",
+      "purpose": "0.2.0 卡失敗樣態：RS-40 外部事實只能維持 unverified"
+    },
+    {
+      "path": "research/improvement/portable/FRAMES.md",
+      "sha256": "55a7d0acb2abbc5fc58fc7660f19d0a6b532080b480ea3849774cdc8c71c64db",
+      "purpose": "0.2.0 卡驗證欄：F1～F3／G1～G3 代碼與 C084"
     }
   ],
   "excerpts": [
