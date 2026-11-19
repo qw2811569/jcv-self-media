@@ -47,7 +47,11 @@ python3 research/improvement/portable/pilot_autorun.py --tag 重跑代號  # 真
 
 2026-11-19 的 RS-49 把操作卡升到 v2。四段原文都要求新寫的 `limitation` 以 `pilot.md` 的缺口代碼開頭。若父存檔有缺碼，接手在 checkpoint JSON 區塊前另記更正，原 findings 照原樣帶下去。重跑時用包含 v2 操作卡的 commit 當基準。附件仍用 `jcv-pilot-a 0.1.0-candidate`。
 
-缺碼交給 [frames 的 F5 報告項](../portable/FRAMES.md#f5-缺口報告項)追蹤。已提交的父存檔必須原樣接續，如果收件把同一條規則套在子存檔的所有 findings，舊父缺碼會連帶擋住接手。缺碼時先留原文與更正即可，省去本人回網頁重貼一輪。
+## RS-44 frames 的 F5 報告項
+
+RS-49 起，Assistant 在接手結果報告核對 `limitation` 開頭的代碼。逐筆用同版附件的 `blindspots[].id` 和 `affected_claims` 核對陳述 ID。報告列出合規筆數／總筆數，並以 checkpoint ID、claim ID 記下缺碼、開頭格式不符或代碼無法對應的筆。父存檔若原本缺碼，另外引用接手收件原文的更正紀錄，保留舊筆本身的缺碼記錄。
+
+F5 暫由 Assistant 在報告核對。[現行 G3](../portable/FRAMES.md) 會檢查已引用的缺口代碼，缺碼筆可照常收件。如果收件把同一條規則套在子存檔的所有 findings，舊父缺碼會連帶擋住接手。保留原文與更正，讓舊存檔能原樣接續，也省去本人回網頁重貼一輪。歷史對照可用 `1119b` 的反向停點 `93e58c8`，三筆都缺碼。代碼對應只確認能追到附件中的缺件，原件核實仍走 RS-40。
 
 ## 什麼時候才需要本人回網頁版人工測
 
