@@ -50,6 +50,12 @@ PII_PATTERNS = (
     r"(?<![A-Za-z0-9])\d{3}-\d{2}-\d{4}(?![A-Za-z0-9])",
     r"(?<!\d)(?:\d[ -]?){15}\d(?!\d)",
 )
+# 小寫十六進位指紋：獨立的 32～64 位（git commit、SHA-256、收據 ID 雜湊段），或接在「大寫英數-」後、
+# 含 a–f 字母的 12～31 位 ID 尾碼（DAILY-…-、PROBE-…）。隨機雜湊約 1～2% 會含「0[2-8]+7～9 位數字」或
+# 連續 16 位數字而撞上電話／卡號樣式；只在個資比對前遮掉整段，秘密樣式仍掃原文。
+# 前後必須不是英數字或底線，短尾碼另須大寫 ID 前綴與字母，所以「電話0912…」「phone0912…」、純數字照攔。
+HEX_FINGERPRINT = re.compile(r"(?<![A-Za-z0-9_])[0-9a-f]{32,64}(?![A-Za-z0-9_])"
+                             r"|(?<=[A-Z0-9]-)(?=[0-9]*[a-f])[0-9a-f]{12,31}(?![A-Za-z0-9_])")
 
 
 def encoded(value):
@@ -67,9 +73,10 @@ def scan(text):
     # 自由文字也可能含 URL；百分號編碼與 JSON escape 都不能跳過去敏。
     decoded = unicodedata.normalize("NFKC", unquote(text))
     views = [text] if decoded == text else [text, decoded]
-    return [name for name, patterns in (("secret_pattern", SECRET_PATTERNS),
-                                        ("personal_data_pattern", PII_PATTERNS))
-            if any(re.search(pattern, view) for view in views for pattern in patterns)]
+    masked = [HEX_FINGERPRINT.sub("HASH", view) for view in views]
+    return [name for name, patterns, targets in (("secret_pattern", SECRET_PATTERNS, views),
+                                                 ("personal_data_pattern", PII_PATTERNS, masked))
+            if any(re.search(pattern, view) for view in targets for pattern in patterns)]
 
 
 def unique_object(pairs):

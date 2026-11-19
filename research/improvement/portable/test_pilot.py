@@ -144,8 +144,11 @@ class PilotTests(unittest.TestCase):
 
     def test_true_historical_calculations_daily_forecasts_pending(self):
         self.seed()
-        with patch("socket.socket", side_effect=AssertionError("network forbidden")):
+        # RS-43：日報 ID 尾碼是含產生時間的指紋；固定時間讓它不隨每次執行變動，免得偶爾撞上卡號樣式。
+        with patch("socket.socket", side_effect=AssertionError("network forbidden")), \
+                patch("pilot.now", return_value="2026-11-19T04:00:00+00:00"):
             report = pilot.daily(self.repo)
+        self.assertEqual(report["generated_at"], "2026-11-19T04:00:00+00:00")
         self.assertEqual(report["coverage"]["formal_forecasts"], 0)
         rows = {r["claim_id"]: r for r in report["checks"]}
         self.assertEqual(rows["RS24-A-01"]["observations"], ["1259410", "911645"])

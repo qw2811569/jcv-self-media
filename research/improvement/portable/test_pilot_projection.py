@@ -75,6 +75,18 @@ class PilotProjectionTests(unittest.TestCase):
         self.assertNotIn("numeric_contract", self.delivery["payload/pilot.md"].decode())
         self.assertNotIn("internal_path", self.delivery["payload/pilot.md"].decode())
 
+    def test_payload_scan_ignores_phone_like_commit_and_projection_hash(self):
+        # RS-43：CI run 44451980181 第 1 次嘗試，隨機 commit 雜湊含電話樣式數字，assemble 掃描整包誤判。
+        colliding = {self.commit: "ab" + "02" + "23456789" + "c" * 28,
+                     intake.fingerprint(self.data): "d" + "4" + "1" * 15 + "a" * 47}
+        for path in ("payload/projection.json", "payload/pilot.md", "payload/checkpoint-template.json"):
+            text = self.delivery[path].decode()
+            for original, replacement in colliding.items():
+                text = text.replace(original, replacement)
+            with self.subTest(path=path):
+                self.assertIn(colliding[self.commit], text)
+                self.assertEqual(intake.scan(text), [])
+
     def test_missing_or_lightweight_tag_and_task_only_source_rejected(self):
         tag = "portable-src/" + projection.SOURCE_VERSION + "-candidate"
         git(self.repo, "tag", "-d", tag)
