@@ -1,0 +1,66 @@
+{
+  "checkpoint_id": "jcv-pilot-a-rs49-1119b-checkpoint-04-complete",
+  "direction": "chatgpt-to-claude",
+  "findings": [
+    {
+      "claim_id": "RS24-A-01",
+      "limitation": "B-OFFICIAL-REV 缺官方營收原表與首次可用時間。",
+      "observation": "摘要記載既存歷史快照符合主張。"
+    },
+    {
+      "claim_id": "RS24-A-02",
+      "limitation": "B-CUSTOMER 缺三家原年報頁碼與同年度、同分母證據。",
+      "observation": "摘要記載最大客戶未具名，三家公司的集中度能否用同一口徑比較仍待核實。"
+    },
+    {
+      "claim_id": "RS24-A-03",
+      "limitation": "B-OFFICIAL-REV 缺官方營收原表與首次可用時間，固定輸入值仍待原件核實。",
+      "observation": "摘要記載固定輸入的算術核對結果符合。"
+    },
+    {
+      "claim_id": "RS24-A-04",
+      "limitation": "B-CUSTOMER 缺千如與臺慶科原年報頁碼及同年度、同分母證據，原件期間與分母仍未核實。",
+      "observation": "摘要記載固定顯示值的百分點差算術符合；差值只表達集中度，不能解讀為流失率或未來損失。"
+    },
+    {
+      "claim_id": "RS24-A-05",
+      "limitation": "B-FORECAST 缺正式登錄見證、採用、公布期限與基準原件。",
+      "observation": "摘要記載此為不符資格的預測候選，保留直接營收假說與反證，目前不能計分。"
+    },
+    {
+      "claim_id": "RS24-A-06",
+      "limitation": "B-FORECAST 缺正式登錄見證、採用、公布期限與基準原件。",
+      "observation": "摘要記載此為不符資格的預測候選；相對比較保留零差也不算中的反證，集中度不是成長因果，缺一家公司就不能判定。"
+    }
+  ],
+  "human_interventions": [],
+  "model_display": "unknown",
+  "next_step": null,
+  "origin": "platform-self-report",
+  "parent_checkpoint_id": "jcv-pilot-a-rs49-1119b-checkpoint-03",
+  "platform": "unknown",
+  "projection": {
+    "id": "jcv-pilot-a",
+    "sha256": "3d0d2e90a943e7f98b8f876cb6dc86198fda9d295f243b3e4dc71cef8b06aaf5",
+    "source_commit_sha": "a5ecb2a327ee882eac588ad30da29fea9db61c80",
+    "version": "0.1.0"
+  },
+  "read_ids": [
+    "RS24-A-01",
+    "RS24-A-02",
+    "RS24-A-03",
+    "RS24-A-04",
+    "RS24-A-05",
+    "RS24-A-06"
+  ],
+  "run_id": "jcv-pilot-a-rs49-1119b-run",
+  "schema": "rs.pilot-checkpoint/v1",
+  "state": "complete",
+  "unread_ids": [],
+  "usage": {
+    "cost": "unknown",
+    "elapsed_minutes": null,
+    "source": "unknown",
+    "tokens": "unknown"
+  }
+}
