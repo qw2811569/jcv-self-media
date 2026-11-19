@@ -1,0 +1,106 @@
+{
+  "schema": "rs.lesson-loop/v1",
+  "procedure": "research/docs/harness-evolution/lesson-to-check-loop.md",
+  "optional_lesson_quota": {
+    "per_domain": 10,
+    "authority": {
+      "path": "research/docs/harness-evolution/v2-final-design.md",
+      "anchor": "有效可選教訓每領域最多10條，每案最多3條／1,200中文字"
+    },
+    "lesson_files": "research/improvement/portable/releases/*/payload/lessons.jsonl"
+  },
+  "loops": [
+    {
+      "id": "LL-001",
+      "title": "confirmed 的兩個來源同一定位，不能算兩個獨立來源（6862 C084）",
+      "kind": "gate_blind_spot",
+      "domain": "research",
+      "stage": "partially_synced",
+      "lesson": {
+        "text": "confirmed 至少要兩個獨立來源；兩個 origin_id 若指向同一定位（同網址或同內容指紋），機械上分不出是兩份文件，不能算兩個獨立來源。",
+        "provenance": [
+          {"path": "research/improvement/portable/FRAMES.md", "anchor": "剩下 **C084**（順絡電子資料中心營收占比，`confirmed`）"},
+          {"path": "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/pipeline/sources.jsonl", "anchor": "\"claim_id\": \"C084\""}
+        ]
+      },
+      "independent_check": {
+        "status": "done",
+        "note": "gate 盲點類的核實是「在 repo 真資料上重跑得出來」：lesson_loop.py show LL-001 --live 會重跑 frames ledger，C084 被 F1.confirmed_sources_not_distinct 擋下；任何人都能重跑，不靠寫件人的說法。"
+      },
+      "owner_ruling": {
+        "status": "not_required",
+        "ref": null,
+        "note": "PLAYBOOK claim ledger schema 已把 confirmed 准入寫成機器強制（≥2 個獨立 origin_id）；這次只是 gate 沒抓到既有強制規則的違反，不是把可選教訓升級。比既有機械檢查嚴的部分列在 sync_gaps，寫回 PLAYBOOK 要本人裁示。"
+      },
+      "authority": {
+        "path": "research/PLAYBOOK.md",
+        "anchor": "≥2 個獨立 `origin_id`"
+      },
+      "checks": [
+        {"path": "research/improvement/portable/frames.py", "code": "F1.confirmed_sources_not_distinct"}
+      ],
+      "negatives": [
+        {"path": "research/improvement/portable/test_frames.py", "name": "F1 兩來源同一定位", "expected": "F1.confirmed_sources_not_distinct"}
+      ],
+      "live_cases": [
+        {"kind": "ledger", "topic_dir": "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus", "id": "C084", "code": "F1.confirmed_sources_not_distinct"}
+      ],
+      "references": [
+        {"path": "research/improvement/portable/FRAMES.md", "anchor": "F1.confirmed_sources_not_distinct"}
+      ],
+      "sync_gaps": [
+        "pattern 文字：PLAYBOOK 寫的是 origin_id 經 strip 去重，以及「同一新聞稿／賣方報告的 N 家轉載＝同一 origin_id＝1 源」；F1 另外把「同定位／同內容指紋」和「只差全半形／大小寫」都當成同一來源，這兩點目前只寫在 FRAMES.md 的 F1 表，等於規則有第二處說法。要寫回 PLAYBOOK 需本人裁示，本票不改 PLAYBOOK。",
+        "固定檢查涵蓋面：validate_ledger.py 仍只比 origin_id（6862 帳本 0 錯），frames ledger 子指令沒接進 CI；所以 C084 只有在有人跑 frames ledger 時才會被擋。"
+      ],
+      "proposal": null
+    },
+    {
+      "id": "LL-002",
+      "title": "reviewer／工具一條路失敗，不等於能力不可得（PLAYBOOK 1b④）",
+      "kind": "rule_without_gate",
+      "domain": "research",
+      "stage": "awaiting_owner",
+      "lesson": {
+        "text": "一條路 403、逾時或回空，要換端點、換模型別名、換工具再試；至少試滿兩條替代路徑才可以寫「不可用」，並列出試過哪幾條、各自的失敗訊息；試滿兩條仍失敗就停，改標 explicitly-unavailable 交人工裁決。",
+        "provenance": [
+          {"path": "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/reviews.md", "anchor": "`[API Error: 403 Access to model denied.]` 模型端不可用"},
+          {"path": "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/reviews.md", "anchor": "403 的是 CLI 走的那個端點與模型別名，不是整個 Qwen"},
+          {"path": "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/reviews.md", "anchor": "**「工具回 403」不等於「這個能力不可得」。**"}
+        ]
+      },
+      "independent_check": {
+        "status": "partial",
+        "note": "原紀錄可讀（6862 reviews.md〈獨立 reviewer：一位到位，一位缺席〉的呼叫表，與〈Round 2 · 第二位獨立 reviewer（Qwen）〉換端點成功的呼叫表），但沒有「沒寫該輪的人」重跑過那幾條路徑；端點現況也沒重驗。"
+      },
+      "owner_ruling": {
+        "status": "pending",
+        "ref": null,
+        "note": "規則已是 PLAYBOOK 紀律（文字強制），但沒有 gate；補 gate 會改變誰被擋，必須本人明確裁示。決策單在 lesson-to-check-loop.md §8。"
+      },
+      "authority": {
+        "path": "research/PLAYBOOK.md",
+        "anchor": "**至少試滿兩條替代路徑**才可以寫「不可用」"
+      },
+      "checks": [],
+      "negatives": [],
+      "live_cases": [],
+      "references": [],
+      "sync_gaps": [],
+      "proposal": {
+        "target": "frames.py 第二批 F5 缺口 frame（FRAMES.md §7 預留的 check_gap 擴充點）：status=explicitly-unavailable 的缺口要附 attempts[]，每筆 {path, ran, error}；ran=true 且路徑不同的筆數 ≥3（原路徑＋兩條替代），否則擋。只管聊天端回流與手組批次，不碰既有研究的 coverage.md。",
+        "negative": "6862 reviews.md〈獨立 reviewer：一位到位，一位缺席〉的 R9c：Qwen CLI 403（ran=true）＋Gemini 缺金鑰（ran=false，沒真的跑）就寫成「沒有第二位 reviewer」；〈Round 2〉換 DashScope 相容端點 qwen3-max 就通了。",
+        "would_block": [
+          "只試一條路（例如 CLI 403）就把缺口標成 explicitly-unavailable。",
+          "把「沒設金鑰、沒真的跑」算成一次嘗試來湊數（6862 那一段的 Gemini）。",
+          "列了嘗試卻沒附失敗訊息。"
+        ],
+        "may_misblock": [
+          "資料本來就只有一個發行者、或要付費／登入，根本沒有第二、三條路：會被擋，需要一個「本人已裁示不可得」的例外欄位。",
+          "ran 是來件自述，工具分不出真跑還是假填；擋得到老實的漏報，擋不到刻意湊數。",
+          "「兩條替代路徑」解讀成原路徑之外再兩條（共 3 條）是本票照 PLAYBOOK 原文的解讀。門檻改成共 2 條，6862 那筆仍擋得到（Gemini 沒真的跑，不算，只剩 Qwen 1 筆）；但這樣只要多試一條就能標不可用，比 PLAYBOOK 原文寬，檢查會和正本不一致。",
+          "若之後擴大到既有研究的 coverage.md：3 份研究共 17 列表格列含 explicitly-unavailable，都是自由文字，沒有 attempts 欄位，會全部變紅，除非舊案豁免或逐格改寫。"
+        ]
+      }
+    }
+  ]
+}
