@@ -1,0 +1,24 @@
+{
+  "checkpoint_id": "jcv-pilot-a-ckpt-1119c-c2g-02",
+  "checkpoint_sha256": "07fbc51750b74c22b2e0c3e46af83bcf8d784b92451b95f94088b7ec94eb427b",
+  "not_proven": [
+    "平台真載入",
+    "內容正確",
+    "已提交狀態；須由包外 Git commit 證明",
+    "非網頁版 claude.ai／ChatGPT；網頁平台載入與接手另證"
+  ],
+  "origin": "platform-self-report",
+  "original_sha256": "06c7a595d4a74d70789862e535e1aaffb7939ff22a618f1b410f2ce40b577adc",
+  "platform": "codex-cli",
+  "platform_identity": "cli-proxy-run",
+  "projection": {
+    "id": "jcv-pilot-a",
+    "sha256": "3d0d2e90a943e7f98b8f876cb6dc86198fda9d295f243b3e4dc71cef8b06aaf5",
+    "source_commit_sha": "a5ecb2a327ee882eac588ad30da29fea9db61c80",
+    "version": "0.1.0"
+  },
+  "receipt_id": "r-4062707ad5884cbfa649cb27ada257aa",
+  "received_at": "2026-11-19T08:31:26.742045+00:00",
+  "research_adoption": false,
+  "schema": "rs.pilot-state-receipt/v1"
+}
