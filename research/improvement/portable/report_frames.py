@@ -16,8 +16,8 @@ PHASE_STATES = {"PASS", "ACCEPTED-PARTIAL", "BLOCKED", "PASS-for-P8-entry"}
 SUBJECT_HEADERS = {"對象", "公司", "subject", "entity"}
 SEPARATOR = re.compile(r":?-{3,}:?")
 TALLY_NUMBER = r"(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)"
-LEDGER_TALLY = re.compile(rf"(?<![A-Za-z0-9_.,+-])(?:({TALLY_NUMBER})\s*筆\s+ledger\s+過\s+validator"
-                          rf"|ledger_count\s*:\s*({TALLY_NUMBER}))(?![A-Za-z0-9_.,])")
+LEDGER_TALLY = re.compile(rf"(?<![A-Za-z0-9_.,+-])(?:({TALLY_NUMBER})\s*筆\s+ledger\s+過\s+validator(?![A-Za-z0-9_])"
+                          rf"|ledger_count\s*:\s*({TALLY_NUMBER})(?=$|[\s`*;。!?)，]|[.,](?![0-9])))")
 TALLY_QUALIFIER = re.compile(r"(?:約|至少|超過|不到|不足)\s*$")
 # 這些樣式只用來抓候選，不能因為數字出現在其他地方就放行。
 NUMERIC_TEXT = re.compile(r"\d|[零〇一二三四五六七八九十百千萬億兆兩半]+\s*(?:個|家|筆|檔|成|倍|％|%|元|股|張|台|顆|年|月|日|週|季|期|件)")
@@ -352,13 +352,19 @@ def scan_narrative(root, bodies, traces, unknown, values, scale):
         source = path.read_text(encoding="utf-8")
         if not source.strip():
             issues.append(finding("G5.empty_body", file=name))
-        for line, raw in enumerate(source.splitlines(), 1):
+        lines = source.splitlines()
+        for index, raw in enumerate(lines):
+            line = index + 1
+            previous = lines[index - 1].strip() if index else ""
+            following = lines[line].strip() if line < len(lines) else ""
+            context = "\n".join(part for part in (previous, raw.strip(), following) if part)
+            hidden = bool(intake.scan(context))
             # 每段保留原字串，包含同一行的多句。小數點不切開。
             fragments = list(narrative_fragments(raw))
             for fragment in fragments:
                 if not fragment:
                     continue
-                excerpt = visible_excerpt(fragment) if not intake.scan(raw) else visible_excerpt(raw)
+                excerpt = visible_excerpt(context if hidden else fragment)
                 at = {"file": name, "line": line, "excerpt": excerpt}
                 key = (name, line, fragment)
                 declared = indexed.get(key, [])
@@ -369,6 +375,11 @@ def scan_narrative(root, bodies, traces, unknown, values, scale):
                     continue
                 counts["fragments"] += 1
                 indexed.pop(key, None)
+                if declared and (previous or following):
+                    # 同段跨行可能改變正負號、分母或單位。保留鄰接原文，交人看整段。
+                    issues.append(finding("G5.manual_check_required", file=name, line=line,
+                                          excerpt=excerpt, context=visible_excerpt(context), reason="multiline_paragraph"))
+                    continue
                 if not declared or fragments.count(fragment) != 1:
                     issues.append(finding("G5.manual_check_required", **at))
                     continue

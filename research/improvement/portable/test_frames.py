@@ -665,8 +665,11 @@ class ResearchReportTests(unittest.TestCase):
         traces = [{"file": rel, "line": line, "fragment": fragment, "literal": fragment,
                    "source": {"table": table.relative_to(ROOT).as_posix(), "line": source_line, "column": 2}}]
         issues, counts = report_frames.scan_narrative(ROOT, [body], traces, set(), {}, frames.report_scale)
-        self.assertEqual(counts["matched_fragments"], 1)
-        self.assertFalse(any(issue["line"] == line for issue in issues))
+        self.assertIs(report_frames.compare_trace(ROOT, fragment, traces[0], {}, frames.report_scale), True)
+        self.assertEqual(counts["matched_fragments"], 0)
+        at = next(issue for issue in issues if issue["line"] == line)
+        self.assertEqual(at["reason"], "multiline_paragraph")
+        self.assertIn("收盤價", at["context"])
 
         # RS-47 唯讀 reviewer 用同一格重現：表頭明列元，來件把正文和宣告單位都寫成億元仍誤過。
         wrong_fragment = "146.0 億元"
@@ -679,6 +682,21 @@ class ResearchReportTests(unittest.TestCase):
         for ambiguous in ("收盤為 − 146.0 元", "( 146.0 元 )", "146.0 元 / 股"):
             with self.subTest(ambiguous=ambiguous):
                 self.assertIsNone(report_frames.compare_trace(ROOT, ambiguous, traces[0], {}, frames.report_scale))
+
+        # 第三輪 reviewer 用同一格重播，這些符號拆到下一行或前一行之後仍屬同一段。
+        with tempfile.TemporaryDirectory() as scratch:
+            root = Path(scratch)
+            (root / "table.md").write_bytes(table.read_bytes())
+            source = {"table": "table.md", "line": source_line, "column": 2}
+            for paragraph in ("收盤為 −\n146.0 元", "收盤為 (\n146.0 元\n)", "146.0 元\n/ 股"):
+                with self.subTest(paragraph=paragraph):
+                    (root / "body.md").write_text(paragraph + "\n", encoding="utf-8")
+                    line = paragraph.splitlines().index(fragment) + 1
+                    trace = dict(traces[0], file="body.md", line=line, source=source)
+                    found, counts = report_frames.scan_narrative(root, ["body.md"], [trace], set(), {}, frames.report_scale)
+                    self.assertEqual(counts["matched_fragments"], 0)
+                    self.assertEqual([(i["code"], i["context"]) for i in found],
+                                     [("G5.manual_check_required", paragraph)])
 
     def test_real_innolux_legacy_phase_exit_table_keeps_downgrade(self):
         # RS-47 唯讀 reviewer 抓到群創舊表頭被略過，使六筆已降級的要求被誤擋。
@@ -700,7 +718,7 @@ class ResearchReportTests(unittest.TestCase):
                    "literal": line_text, "source": "claim:C070"}]
         values = {"claim:C070": (report_frames.literal_number("146.0"), "元")}
         issues, _ = report_frames.scan_narrative(ROOT, [body], traces, {"C070"}, values, frames.report_scale)
-        at = [i for i in issues if i["line"] == line]
+        at = [i for i in issues if i["line"] == line and i["check"] == "G4"]
         self.assertEqual([(i["code"], i["ids"]) for i in at], [("G4.undowngraded_narrative", ["C070"])])
 
         # 第二輪 reviewer 重播 C070：前段同一 ID 已註明單源，後段宣稱本次已確認，且仍用它作對照。
@@ -709,16 +727,18 @@ class ResearchReportTests(unittest.TestCase):
         self.assertEqual(report_frames.unknown_trace_refs(unmarked + "〔單源〕", traces, {"C070"}), set())
 
     def test_real_6862_coverage_ledger_count_survives_evidence_prefix(self):
-        # 第二輪 reviewer 重播 6862 R0e：同一個實際舊值前加「起建驗收：」就逃過檢查。
+        # 第二／三輪 review 重播 R0e：同一筆舊值要能接前綴，也要能在英文句點結束。
         coverage = (CORPUS_6862 / "coverage.md").read_text()
         old = "53 筆 ledger 過 validator"
         self.assertIn(old, coverage)
         with tempfile.TemporaryDirectory() as scratch:
             path = Path(scratch) / "coverage.md"
-            path.write_text(coverage.replace(old, "起建驗收：" + old, 1))
-            issues, _, _ = report_frames.scan_coverage(path, None, 57)
-        tally, = [row for row in issues if row["code"] == "G6.coverage_ledger_count_mismatch"]
-        self.assertEqual((tally["ids"], tally["declared"], tally["actual"]), (["R0e"], 53, 57))
+            for punctuation in ("；", ". "):
+                with self.subTest(punctuation=punctuation):
+                    path.write_text(coverage.replace(old + "；", "起建驗收：" + old + punctuation, 1))
+                    issues, _, _ = report_frames.scan_coverage(path, None, 57)
+                    tally, = [row for row in issues if row["code"] == "G6.coverage_ledger_count_mismatch"]
+                    self.assertEqual((tally["ids"], tally["declared"], tally["actual"]), (["R0e"], 53, 57))
 
     def test_playbook_stale_ownership_sentence_fails_against_corrected_value(self):
         # PLAYBOOK #2／#9：INDEX 已改用實查 46.64%，舊 sector-overview 敘事還用 51%。
