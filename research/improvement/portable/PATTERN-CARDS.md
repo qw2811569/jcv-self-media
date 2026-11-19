@@ -58,8 +58,9 @@ README 規定來源要先合入研究主線、打 annotated tag 才能正式製�
 - 新卡開頭「必讀」清單沒列 `examples/teaching-only.md`，跟 START-HERE 必讀順序第 4 步不一致；下一版要嘛補進卡片必讀、要嘛在 START-HERE 標明它不是必讀，改完要重跑讀回。本票不改，因為改了就得再跑，而且有「改到分數好看」的嫌疑。
 - 讀回比較差異不只卡片：START-HERE 多一句提醒、版號字樣不同、教學範例版本字樣不同，三者混在一起。
 - CLI 代跑不是網頁版：多一份固定 system prompt；Claude Code 仍會放進帳號的 userEmail 區塊（AUTORUN.md 已記）；`--output-format text` 沒記 token 與費用。
-- 新版附件是本機 fixture 重建，source commit 不在主線；正式包的 bytes 會不同（commit SHA 與時間不同），但卡片文字相同。四次的停止條件引用可直接對 repo 內 `content/methods-0.2.0-candidate/` 與 0.1.2 已發布 payload 核對。
+- 新版附件是本機 fixture 重建，source commit 不在主線、也沒提交進 repo；照 §6 的指令重做，bytes 會不同（fixture commit 的 SHA 與時間不同），所以 `knowledge_sha256` 對不上，但卡片、START-HERE、rules-reference 文字相同，13 項分數可以用重做的附件重算。只想核引文的話，停止條件可直接對 repo 內 `content/methods-0.2.0-candidate/` 與 0.1.2 已發布 payload；包版本、方法版本兩項要看重做附件的 manifest。
 - 新加指紋的 5 份證據文件（含 FRAMES.md、VERIFICATION.md）以後只要一改，`test_build.py` 與正式製包都會以「來源漂移」擋下，要同步重審卡片並更新 catalog 指紋；這是刻意的 gate，跟 PLAYBOOK 既有的做法一樣，但會讓改這些文件的後續任務多一步。
+- 停止條件計分比字面寬：只要引文有 8 字以上逐字出現在「該張卡」就給分，不檢查那句是不是停止條件。舊版兩次引的「漏載或超限即停止完整遵循宣稱…」其實在 reading-operations 0.1.0 的「限制」表格欄，不在停止段，照樣得分（舊卡本來就沒有獨立的停止段）。所以這項分數只證「從對的卡逐字引到一句」，不證「讀到的是停止條件」。
 - 計分只看「讀不讀得回」，不看研究做得對不對；必讀清單用檔名比對，模型寫了檔名不代表真的讀過。
 
 ## 5. 本人日後若想在網頁版親測（可選，不是必要）
@@ -81,7 +82,33 @@ npm run verify:research
 python3 research/improvement/portable/readback.py --new-delivery <0.2.0 交付目錄> --dry-run   # 不呼叫 CLI
 ```
 
-真跑用 `--out <結果目錄> --run old|new`，同一個結果目錄最多 6 次（失敗也算一次），`--summary` 彙總。會花模型額度，本票 4 次已跑完，不要為了湊數重跑。
+真跑用 `--out <結果目錄> --run old|new`，`--summary` 彙總。程式只數同一個結果目錄裡的紀錄（最多 6 次，失敗也算一次），換目錄會從 0 算；但 brief 的上限是**本票總共** 6 次，所以要沿用 `readback/2026-11-19/`，不要換目錄重跑。本票已用 4 次，會花模型額度，不要為了湊數重跑。
+
+新版附件的本機 fixture 重建（只供讀回與離線驗證，tag 不推送、非正式）：
+
+```bash
+rev=<含 0.2.0 卡的 commit>; fx=$(mktemp -d); out=$(mktemp -d)/new
+python3 - "$fx" "$rev" <<'PY'
+import json, subprocess, sys
+from pathlib import Path
+sys.path.insert(0, 'research/improvement/portable'); import build
+out, rev = Path(sys.argv[1]), sys.argv[2]
+show = lambda p: subprocess.check_output(['git', 'show', f'{rev}:{p}'])
+cat = json.loads(show(build.PREFIX + 'catalog.json'))
+paths = [e['path'] for e in cat['sources']] + [build.PREFIX + p for p in (
+    'build.py', 'legacy-sources.json', 'catalog.json', 'platform-limits.json', 'official-sources.json')]
+paths += [build.PREFIX + 'content/' + build.content_source(p) for p in build.CONTENT]
+for p in paths:
+    (out / p).parent.mkdir(parents=True, exist_ok=True); (out / p).write_bytes(show(p))
+PY
+cd "$fx" && git init -q && git add . && git -c user.name=fixture -c user.email=fixture@example.invalid commit -qm fixture
+c=$(git rev-parse HEAD); git update-ref refs/remotes/origin/research/entry-20261112 "$c"
+git -c user.name=fixture -c user.email=fixture@example.invalid tag -a portable-src/0.2.0-candidate "$c" -m '本機 fixture，非正式'
+python3 research/improvement/portable/build.py --source-commit "$c" --output "$out"
+python3 research/improvement/portable/build.py --verify --output "$out"
+```
+
+第一段要在本 repo 根目錄執行（從 `rev` 讀檔），之後在 fixture 目錄打 tag 與製包；`$out` 就是 `readback.py --new-delivery` 要的目錄。
 
 環境入口沙箱跑不了，請 Assistant 外層代跑：
 
