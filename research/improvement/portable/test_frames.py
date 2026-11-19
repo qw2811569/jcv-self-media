@@ -635,6 +635,52 @@ class ResearchReportTests(unittest.TestCase):
         self.assertFalse(any("R1e" in issue["ids"] for issue in by_code["G4.undowngraded_narrative"]))
         self.assertTrue(any("249.5 元" in issue["excerpt"] for issue in by_code["G5.manual_check_required"]))
 
+    def test_real_6862_chinese_amounts_are_sent_to_manual_review(self):
+        # 第四輪 reviewer 用 6862 匯出原文重現：這兩筆中文金額先前沒有進入 G5。
+        body = CORPUS_6862.parent / "exports/report-text.txt"
+        lines = body.read_text().splitlines()
+        original = {"營業利益兩億，", "稅後淨利一萬七"}
+        expected = {(i, value.strip()) for i, value in enumerate(lines, 1) if value.strip() in original}
+        self.assertEqual(len(expected), 2)
+        issues, _ = report_frames.scan_narrative(ROOT, [body], [], set(), {}, frames.report_scale)
+        self.assertTrue(expected <= {(row["line"], row["excerpt"]) for row in issues
+                                     if row["code"] == "G5.manual_check_required"
+                                     and row.get("reason") == "cjk_quantity" and row["action"] == "需人工核對"})
+
+    def test_real_6862_f5_short_sample_cannot_close_gap(self):
+        # 第四輪 reviewer 用 R5a 與原帳 C071／C072 重現：未核實的 22 個月樣本被當成補齊七年。
+        path = CORPUS_6862 / "pipeline/sources.jsonl"
+        raw = {row["claim_id"]: row for row in map(json.loads, path.read_text().splitlines())}
+        sample = frames.from_ledger_row(raw["C071"])
+        downstream = frames.from_ledger_row(raw["C072"])
+        self.assertEqual(sample["status"], "unverified")
+        self.assertIn("22 個月", sample["methodology"])
+        self.assertTrue(any("R5a" in line and "84 個月" in line for line in (CORPUS_6862 / "coverage.md").read_text().splitlines()))
+        gap = {"frame": "F5", "id": "GAP-R5a", "requirement_id": "R5a", "affected_claims": ["C072"],
+               "reason": "有效歷史不足七年", "trigger": "取得完整 84 個月的資料並核實", "value": None,
+               "status": "closed", "resolved_by": "C071"}
+        result = frames.check_batch([sample, downstream, gap], ROOT)
+        self.assertEqual(result["open_gaps"], ["GAP-R5a"])
+        self.assertFalse(result["summary"]["clean"])
+        by_code = {row["code"]: row for row in result["scan"]}
+        self.assertEqual(by_code["F5.verified_resolution_required"]["ref"], "C071")
+        self.assertEqual(by_code["F5.verified_resolution_required"]["effective_status"], "open")
+        self.assertEqual(by_code["G4.undowngraded_conclusion"]["ids"], ["C072"])
+
+        # 原帳已確認的同業對照可補「同業對照」這一項，R5a 的樣本要求仍由原 coverage 決定。
+        peer_gap = dict(gap, id="peer-comparison", requirement_id="peer-comparison", affected_claims=["C071"],
+                        reason="待補同業比較", trigger="核實臺慶科的同日估值", resolved_by="C072")
+        evidence = dict(downstream, resolves=[peer_gap["id"]])
+        completed = frames.check_batch([sample, evidence, peer_gap], ROOT)
+        self.assertEqual(completed["open_gaps"], [])
+        self.assertTrue(completed["summary"]["clean"], completed)
+
+        _, partial, requirements = report_frames.scan_coverage(CORPUS_6862 / "coverage.md", None, 57)
+        incomplete = frames.check_batch([sample, evidence, dict(peer_gap, requirement_id="R5a")], ROOT,
+                                        incomplete_requirements=partial & requirements)
+        self.assertEqual(incomplete["open_gaps"], ["peer-comparison"])
+        self.assertIn("F5.verified_resolution_required", [issue["code"] for issue in incomplete["scan"]])
+
     def test_real_events_blindspots_and_known_downstream(self):
         corpus = ROOT / "stock-reports/2026-07-22-innolux-3481/corpus"
         events = [r for r in frames.ledger_report(corpus)["items"] if r["frame"] == "F4"]
@@ -739,6 +785,29 @@ class ResearchReportTests(unittest.TestCase):
                     issues, _, _ = report_frames.scan_coverage(path, None, 57)
                     tally, = [row for row in issues if row["code"] == "G6.coverage_ledger_count_mismatch"]
                     self.assertEqual((tally["ids"], tally["declared"], tally["actual"]), (["R0e"], 53, 57))
+
+    def test_real_6862_explicit_ledger_count_requires_one_integer(self):
+        # 第四輪 reviewer 改寫 6862 R0e 的欄位，約 53 和 57 / 53 都曾誤過交件。
+        lines = (CORPUS_6862 / "coverage.md").read_text().splitlines()
+        index = next(i for i, line in enumerate(lines) if line.startswith("| R0e |"))
+        cells = report_frames.table_cells(lines[index])
+        self.assertIn("53 筆 ledger", cells[5])
+        with tempfile.TemporaryDirectory() as scratch:
+            path = Path(scratch) / "coverage.md"
+            for candidate in ("約 53", "57 / 53", "57 筆", "57"):
+                with self.subTest(candidate=candidate):
+                    cells[5] = "ledger_count: " + candidate
+                    lines[index] = "| " + " | ".join(cells) + " |"
+                    path.write_text("\n".join(lines), encoding="utf-8")
+                    issues, _, _ = report_frames.scan_coverage(path, None, 57)
+                    found = [i for i in issues if i["check"] == "G6" and i["ids"] == ["R0e"]]
+                    if candidate == "57":
+                        self.assertEqual(found, [])
+                    else:
+                        review, = found
+                        self.assertEqual(review["code"], "G6.coverage_ledger_count_review")
+                        self.assertEqual(review["action"], "需人工核對")
+                        self.assertEqual(review["excerpt"], "ledger_count: " + candidate)
 
     def test_playbook_stale_ownership_sentence_fails_against_corrected_value(self):
         # PLAYBOOK #2／#9：INDEX 已改用實查 46.64%，舊 sector-overview 敘事還用 51%。

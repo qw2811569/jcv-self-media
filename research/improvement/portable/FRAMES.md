@@ -115,14 +115,16 @@ RS-44 原有 17 筆歷史漏網，留在 `NEGATIVES`。當時另有 17 筆規格
 | 檢查 | 怎麼判 |
 | --- | --- |
 | F4 事件 | F1 欄位加 `instrument / amount / conditions / stage / recognition`。欄位與 `intent / proposed / definitive / approved / closed / recognized` 沿用 `validate_ledger.py`。金額須填實值、揭露情況或適用性，單寫幣別或資料型別會報 `F4.amount_unit_only`。 |
-| F5 缺口 | `frame / id / requirement_id / affected_claims / reason / trigger / status / resolved_by / value`。未補齊用 `open` 配 `value: null` 和 `resolved_by: null`。確認補齊後用 `closed` 並填補件主張 ID。`affected_claims` 列受影響的主張；來源效期等沒有掛到任何主張的缺口須明寫 `scope: "non-claim"` 才可留空。第一批的 `gap` 仍可供 G3 重跑舊批次。 |
+| F5 缺口 | `frame / id / requirement_id / affected_claims / reason / trigger / status / resolved_by / value`。未補齊用 `open` 配 `value: null` 和 `resolved_by: null`。結案用 `closed`，`resolved_by` 指向同批通過來源檢查的 `confirmed` 事實或事件，補件的 `resolves` 要明列該缺口 ID。仍有不可得狀態、待核依賴或無法確認補件時，`F5.verified_resolution_required` 會要求人工核對，`open_gaps` 保留缺口，下游仍須降級。`affected_claims` 列受影響的主張，來源效期等未掛主張的缺口須明寫 `scope: "non-claim"` 才可留空。第一批的 `gap` 仍可供 G3 重跑舊批次。 |
 | G4 未知傳播 | `depends_on`、算式的輸入、預測的基準與 F5 的 `affected_claims` 都可把未知傳到下一筆。已降級的中間項仍會繼續傳。正文或 `claim:<id>` 對照引用 `unverified` 主張或未補齊的要求時，把 `〔單源〕`、`〔待確認〕` 等標記放在該次引用旁。`coverage.md` 的不可得格也要有對應的 F5，並將所屬 Phase 標為 `ACCEPTED-PARTIAL` 或 `BLOCKED`。舊矩陣的 `Phase / 終態` 表頭也可讀。 |
 | G5 敘事對表 | 以原句定位綁定數字、單位與一筆對照來源，才用精確數值比對。來源可用 `lock:<key>`、`claim:<id>` 的結構化值，或 Markdown 表指定格。表格單位讀欄名括號或格值，兩者矛盾時交人核對。確定不符報 `G5.narrative_value_mismatch`。沒有對照、其餘數字未對上、單位不能比，或命中複雜寫法，均報 `G5.manual_check_required`（需人工核對），同樣擋交件。 |
 | G6 覆蓋對帳 | `--scope` 裡的必答項逐一對 `coverage.md` 的 `req_id` 和對象。每格須有處置及證據或理由。讀 `sources.md` 的 `ledger_count` 對帳本筆數，也會報矩陣中的明列帳本筆數不符。缺獨立必答清單會報 `G6.requirement_inventory_missing`，因為只有矩陣無從知道哪一整列漏抄。 |
 
 數字與前後的負號、括號或複合單位一起判讀。宣告值附近若有可能改變數值或單位的符號，或單位後仍接著無法判讀的文字，列「需人工核對」。工具以空白行為段落邊界。同段跨行時，即使有對照也交人核對，輸出會附鄰接原文。同一段內多次引用同一未核主張，要在每次引用的數值旁標明狀態。
 
-證據欄裡明列的帳本筆數出現在欄位中間或英文句點前也會對帳。若列了不同筆數或使用「約」「至少」等寫法，會附欄位位置請人工核對。
+正文的中文數字金額或數量（如「兩億」、「一萬七」）一律列「需人工核對」，附原文與行號。一筆有阿拉伯數字和 `億元` 等單位的對照照常比對，仍須用完整的字面值和明確來源。
+
+證據欄裡明列的帳本筆數出現在欄位中間或英文句點前也會對帳。明寫 `ledger_count:` 時，欄值只收一個純整數。遇到「約」、斜線、多筆數字或單位，整個宣告列人工核對。
 
 `--body` 可重複。把本次要交的 Markdown 正文及 HTML／PDF 的實際純文字匯出都列入。路徑以 repo 根為準。正文每段若含數字就納入，日期、代號、範圍或中文數字仍可能需要人核，工具不會從別處出現相同數字就推成一致。
 
@@ -140,6 +142,7 @@ RS-44 原有 17 筆歷史漏網，留在 `NEGATIVES`。當時另有 17 筆規格
 - checkpoint finding 的自由文字只抽缺口代號；文字內容對不對（例如公司家數寫錯）frames 看不到，仍交人工與 RS-40 核實。
 - `G3.gap_filled_not_closed`、`G3.cites_closed_gap` 需要有補件事件或結案狀態才會出現。pilot 盲點對應 `missing_inputs`、`independently_verified_missing` 兩種未補齊狀態，其他狀態報 `F5.fields`。
 - `check` 子指令吃的是 Assistant 自組批次，`received_at`、`external_ids` 都是自填；它證格式與內部一致，不證時序或外部 ID 真的存在。
+- G5 跨行的人工核對通知會保留命中行的片段。鄰接原文顯示最多 240 字，前一行太長時可能截掉後續單位，請按通知的行號回原文看整段（第四輪 minor）。
 
 ## 9. 不證明
 

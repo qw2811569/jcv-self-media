@@ -679,7 +679,7 @@ def scan_g2(items):
     return findings
 
 
-def scan_g3(items, external_ids=()):
+def scan_g3(items, external_ids=(), open_gap_ids=()):
     findings = []
     claims = set()
     gaps = {}
@@ -722,7 +722,7 @@ def scan_g3(items, external_ids=()):
                     gap = gaps.get(ref)
                     if gap is None:
                         findings.append({"check": "G3", "code": "G3.dangling_gap_ref", "ids": [owner], "ref": ref})
-                    elif gap["status"] == "closed":
+                    elif gap["status"] == "closed" and ref not in open_gap_ids:
                         findings.append({"check": "G3", "code": "G3.cites_closed_gap", "ids": [owner], "ref": ref})
                     elif item["claim_id"] not in gap["affected_claims"]:
                         findings.append({"check": "G3", "code": "G3.gap_not_covering_claim", "ids": [owner], "ref": ref})
@@ -732,8 +732,8 @@ def scan_g3(items, external_ids=()):
                 gap = gaps.get(ref)
                 if gap is None:
                     findings.append({"check": "G3", "code": "G3.dangling_gap_ref", "ids": [owner], "ref": ref})
-                elif gap["status"] == "open":
-                    # 待補項已有東西補上，但 gap 還開著：前向參照沒清掉。
+                elif gap["frame"] == "gap" and gap["status"] == "open":
+                    # 第一批 gap 的前向參照檢查。F5 可先列補件，待核實後才結案。
                     findings.append({"check": "G3", "code": "G3.gap_filled_not_closed", "ids": [ref, owner]})
         except (KeyError, TypeError):
             continue
@@ -749,11 +749,11 @@ def claim_dependencies(item):
     return refs
 
 
-def unknown_claims(items):
+def unknown_claims(items, open_gaps, blocked_refs=()):
     """沿明列的依賴傳播。已降級的中間結論也會把限制繼續往下傳。"""
     claims = [i for i in items if i["frame"] in CLAIM_FRAMES]
-    unknown = {ref for i in items if i["frame"] == "F5" and i["status"] == "open"
-               for ref in i["affected_claims"]}
+    unknown = set(blocked_refs)
+    unknown.update(ref for gap in open_gaps for ref in gap["affected_claims"])
     dependencies = [(i, claim_dependencies(i)) for i in claims]
     for item in claims:
         if item.get("status") == "unverified" or item.get("downgrade") in DOWNGRADES:
@@ -767,13 +767,46 @@ def unknown_claims(items):
             return unknown
 
 
-def scan_g4(items):
-    unknown = unknown_claims(items)
+def assess_f5(items, blocked_refs, incomplete_requirements):
+    """先視為開啟。只有明確對應缺口、通過確認且不再受未知影響的補件可關閉。"""
+    open_gaps = {item["id"]: item for item in items if item["frame"] == "F5"}
+    if not open_gaps:
+        return open_gaps, []
+    claims = [item for item in items if item["frame"] in CLAIM_FRAMES]
+    by_id = {item["id"]: item for item in claims if item["frame"] in LEDGER_FRAMES and item["status"] == "confirmed"}
+    claim_refs = {ref for item in claims for ref in (item["id"], item["claim_id"])}
+    blocked = set(blocked_refs)
+    blocked.update(ref for item in claims if item.get("status") in ("refuted", "not-adopted")
+                   for ref in (item["id"], item["claim_id"]))
+    candidates = {}
+    for gap in open_gaps.values():
+        if gap["status"] != "closed" or gap["requirement_id"] in incomplete_requirements:
+            continue
+        evidence = by_id.get(gap["resolved_by"])
+        if (evidence is not None and gap["id"] in evidence.get("resolves", [])
+                and claim_dependencies(evidence) <= claim_refs):
+            candidates[gap["id"]] = evidence
+    while candidates:
+        unknown = unknown_claims(items, open_gaps.values(), blocked)
+        resolved = [gap_id for gap_id, evidence in candidates.items()
+                    if not {evidence["id"], evidence["claim_id"]} & unknown]
+        if not resolved:
+            break
+        for gap_id in resolved:
+            del candidates[gap_id]
+            del open_gaps[gap_id]
+    issues = [{"check": "F5", "code": "F5.verified_resolution_required", "ids": [gap["id"]],
+               "ref": gap["resolved_by"], "effective_status": "open", "action": "需人工核對"}
+              for gap in open_gaps.values() if gap["status"] == "closed"]
+    return open_gaps, issues
+
+
+def scan_g4(items, open_gaps):
+    unknown = unknown_claims(items, open_gaps)
     gaps = {}
-    for item in items:
-        if item["frame"] == "F5" and item["status"] == "open":
-            for claim in item["affected_claims"]:
-                gaps.setdefault(claim, set()).add(item["id"])
+    for gap in open_gaps:
+        for claim in gap["affected_claims"]:
+            gaps.setdefault(claim, set()).add(gap["id"])
     return [{"check": "G4", "code": "G4.undowngraded_conclusion", "ids": [item["id"]], "ref": ref}
             for item in items if item["frame"] in CLAIM_FRAMES and item.get("status") != "unverified"
             and item.get("downgrade") not in DOWNGRADES
@@ -781,7 +814,7 @@ def scan_g4(items):
                               | gaps.get(item["claim_id"], set()))]
 
 
-def check_batch(items, repo=ROOT, external_ids=()):
+def check_batch(items, repo=ROOT, external_ids=(), *, incomplete_requirements=()):
     results = [check_item(item, repo) for item in items]
     seen, duplicate = set(), []
     for row in results:
@@ -791,8 +824,12 @@ def check_batch(items, repo=ROOT, external_ids=()):
     scan, seen_findings = [], set()
 
     valid_items = [item for item, row in zip(items, results) if row["verdict"] == "pass"]
+    cross_checks = scan_g1(items) + scan_g2(items)
+    blocked_refs = set(duplicate) | {i for f in cross_checks for i in f["ids"]}
+    blocked_refs.update(row["id"] for row in results if row["verdict"] == "fail")
+    open_gaps, gap_issues = assess_f5(valid_items, blocked_refs, incomplete_requirements)
     raw = []
-    for finding in scan_g1(items) + scan_g2(items) + scan_g3(items, external_ids) + scan_g4(valid_items):
+    for finding in cross_checks + scan_g3(items, external_ids, open_gaps) + gap_issues + scan_g4(valid_items, open_gaps.values()):
         finding = dict(finding, ids=sorted({safe_id(i) or "(invalid-id)" for i in finding["ids"]}))
         if "ref" in finding:
             finding["ref"] = safe_id(finding["ref"])
@@ -805,7 +842,7 @@ def check_batch(items, repo=ROOT, external_ids=()):
     if duplicate:
         scan.append({"check": "G3", "code": "G3.duplicate_id", "ids": sorted(set(duplicate))})
     failed = [r for r in results if r["verdict"] == "fail"]
-    return {"schema": REPORT_SCHEMA, "items": results, "scan": scan,
+    return {"schema": REPORT_SCHEMA, "items": results, "scan": scan, "open_gaps": sorted(open_gaps),
             "summary": {"items": len(results), "frame_failed": len(failed), "scan_findings": len(scan),
                         "all_frames_pass": not failed, "clean": not failed and not scan},
             "boundary": "格式與內部一致；不證研究正確、官方原件或採用"}
@@ -1084,10 +1121,13 @@ def intake_report(receipt_id, intake_root, repo=ROOT):
 
 def ledger_report(topic_dir, repo=ROOT):
     """原樣執行帳本驗證，再掃 F1／F4 與跨筆關係。"""
-    return scan_ledger(topic_dir, repo, [])[0]
+    rows, ledger, findings = read_ledger(topic_dir)
+    report = check_batch(rows, repo)
+    attach_ledger(report, ledger, findings)
+    return report
 
 
-def scan_ledger(topic_dir, repo, extras):
+def read_ledger(topic_dir):
     import report_frames
     try:
         ledger_errors = len(validate_ledger.check_ledger(topic_dir))
@@ -1109,18 +1149,20 @@ def scan_ledger(topic_dir, repo, extras):
                 except (TypeError, ValueError):
                     pass
                 parse_findings.append(report_frames.finding("G6.ledger_row_unreadable", line=number))
-    report = check_batch(rows + extras, repo)
-    report["ledger"] = {"validate_ledger_errors": ledger_errors, "rows_checked": len(rows), "rows_observed": count}
     parse_findings.extend(report_frames.ledger_count_findings(path, count))
-    add_findings(report, parse_findings)
-    report["summary"]["clean"] = report["summary"]["clean"] and not ledger_errors
-    return report, rows + extras
+    return rows, {"validate_ledger_errors": ledger_errors, "rows_checked": len(rows), "rows_observed": count}, parse_findings
 
 
 def add_findings(report, findings):
     report["scan"].extend(findings)
     report["summary"]["scan_findings"] = len(report["scan"])
     report["summary"]["clean"] = report["summary"]["clean"] and not findings
+
+
+def attach_ledger(report, ledger, findings):
+    report["ledger"] = ledger
+    add_findings(report, findings)
+    report["summary"]["clean"] = report["summary"]["clean"] and not ledger["validate_ledger_errors"]
 
 
 def report_scale(value, unit):
@@ -1138,24 +1180,29 @@ def research_report(topic_dir, bodies, scope=None, repo=ROOT):
     for relative in ("pipeline/sources.jsonl", "pipeline/sources.md", "pipeline/data-lock.json", "coverage.md"):
         (topic_dir / relative).resolve().relative_to(topic_dir)
     required, gaps, traces = report_frames.load_scope(scope)
-    report, items = scan_ledger(topic_dir, repo, gaps)
-    valid = [item for item, row in zip(items, report["items"]) if row["verdict"] == "pass"]
-    unknown = {ref for ref in unknown_claims(valid) if safe_id(ref)}
-    unknown.update(item["id"] for item in items if item.get("status") == "unverified" and safe_id(item["id"]))
-
+    rows, ledger, ledger_findings = read_ledger(topic_dir)
     coverage_path = topic_dir / "coverage.md"
+    partial, requirements = set(), set()
     if coverage_path.is_file():
-        findings, partial, requirements = report_frames.scan_coverage(coverage_path, required, report["ledger"]["rows_observed"])
-        unknown.update(partial)
-        open_gaps = {item["requirement_id"] for item in valid if item["frame"] == "F5" and item["status"] == "open"}
-        for req in sorted((partial & requirements) - open_gaps):
-            findings.append(report_frames.finding("G4.coverage_gap_unlinked", [req]))
+        findings, partial, requirements = report_frames.scan_coverage(coverage_path, required, ledger["rows_observed"])
+    else:
+        findings = [report_frames.finding("G6.coverage_missing")]
+    items = rows + gaps
+    report = check_batch(items, repo, incomplete_requirements=partial & requirements)
+    attach_ledger(report, ledger, ledger_findings)
+    valid = [item for item, row in zip(items, report["items"]) if row["verdict"] == "pass"]
+    open_gaps = [item for item in valid if item["frame"] == "F5" and item["id"] in report["open_gaps"]]
+    unknown = {ref for ref in unknown_claims(valid, open_gaps) if safe_id(ref)}
+    unknown.update(item["id"] for item in items if item.get("status") == "unverified" and safe_id(item["id"]))
+    unknown.update(partial)
+    open_requirements = {item["requirement_id"] for item in open_gaps}
+    for req in sorted((partial & requirements) - open_requirements):
+        findings.append(report_frames.finding("G4.coverage_gap_unlinked", [req]))
+    if coverage_path.is_file():
         for gap in gaps:
             req = safe_id(gap.get("requirement_id"))
             if req and req not in requirements:
                 findings.append(report_frames.finding("G6.gap_requirement_missing", [req]))
-    else:
-        findings = [report_frames.finding("G6.coverage_missing")]
     values = report_frames.lock_values(topic_dir / "pipeline" / "data-lock.json")
     for item in valid:
         if item["frame"] in LEDGER_FRAMES and item["value"] is not None:

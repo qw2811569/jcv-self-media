@@ -16,11 +16,16 @@ PHASE_STATES = {"PASS", "ACCEPTED-PARTIAL", "BLOCKED", "PASS-for-P8-entry"}
 SUBJECT_HEADERS = {"對象", "公司", "subject", "entity"}
 SEPARATOR = re.compile(r":?-{3,}:?")
 TALLY_NUMBER = r"(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)"
-LEDGER_TALLY = re.compile(rf"(?<![A-Za-z0-9_.,+-])(?:({TALLY_NUMBER})\s*筆\s+ledger\s+過\s+validator(?![A-Za-z0-9_])"
-                          rf"|ledger_count\s*:\s*({TALLY_NUMBER})(?=$|[\s`*;。!?)，]|[.,](?![0-9])))")
+LEDGER_TALLY = re.compile(rf"(?<![A-Za-z0-9_.,+-])({TALLY_NUMBER})\s*筆\s+ledger\s+過\s+validator(?![A-Za-z0-9_])")
+COUNT_DECLARATION = re.compile(r"(?<![A-Za-z0-9_])ledger_count[ \t]*:")
+PURE_COUNT = re.compile(r"[0-9]+")
 TALLY_QUALIFIER = re.compile(r"(?:約|至少|超過|不到|不足)\s*$")
-# 這些樣式只用來抓候選，不能因為數字出現在其他地方就放行。
-NUMERIC_TEXT = re.compile(r"\d|[零〇一二三四五六七八九十百千萬億兆兩半]+\s*(?:個|家|筆|檔|成|倍|％|%|元|股|張|台|顆|年|月|日|週|季|期|件)")
+# 中文數量只辨認字面記號並交人工，沒有換算或自動認定相符的路徑。
+CJK_DIGITS = "零〇一二兩三四五六七八九十百千萬億兆半"
+CJK_SCALES = frozenset("十百千萬億兆")
+CJK_QUANTITY = re.compile(rf"(?P<coefficient>[{CJK_DIGITS}]+)\s*(?:萬|億|兆|元|圓|塊|股|張|台|顆|個|家|筆|檔|成|倍|％|%|年|月|日|週|季|期|件)"
+                          rf"|(?:百分之|千分之|萬分之)[ \t]*[{CJK_DIGITS}]+")
+DECIMAL_GLYPH = re.compile(r"\d")
 TRACE_LITERAL = re.compile(r"([+-]?(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)(?:\.[0-9]+)?)\s*([^\d\s.,+-].*)")
 UNIT_TEXT = re.compile(r"[A-Za-z\u3400-\u9fff%‰]+(?:[/· -][A-Za-z\u3400-\u9fff%‰]+){0,3}")
 UNIT_HEADER = re.compile(r"\(([^()]+)\)$")
@@ -38,7 +43,7 @@ REF = re.compile(r"(?<![A-Za-z0-9_.:-])[A-Za-z0-9][A-Za-z0-9_.:-]*(?![A-Za-z0-9_
 
 
 def finding(code, ids=(), **location):
-    if code in {"G5.manual_check_required", "G6.coverage_ledger_count_review"}:
+    if code in {"G5.manual_check_required", "G6.coverage_ledger_count_review", "G6.ledger_count_format"}:
         location["action"] = "需人工核對"
     return {"check": code[:2], "code": code, "ids": list(ids), **location}
 
@@ -54,11 +59,13 @@ def ledger_count_findings(ledger_path, count):
         issues.append(finding("G6.ledger_summary_missing"))
     else:
         # canonical check_ledger 仍是准入依據。此處沿用其 anchored 格式，附分項定位。
-        counts = re.findall(r"^ledger_count:[ \t]*(\d+)[ \t]*$", summary.read_text(encoding="utf-8"), re.M)
-        if len(counts) != 1:
+        count_lines = [line for line in summary.read_text(encoding="utf-8").splitlines()
+                       if COUNT_DECLARATION.match(unicodedata.normalize("NFKC", plain_cell(line)))]
+        anchored = re.fullmatch(r"ledger_count:[ \t]*([0-9]+)[ \t]*", count_lines[0]) if len(count_lines) == 1 else None
+        if anchored is None:
             issues.append(finding("G6.ledger_count_format", file="pipeline/sources.md"))
-        elif int(counts[0]) != count:
-            issues.append(finding("G6.ledger_count_mismatch", file="pipeline/sources.md", declared=int(counts[0]), actual=count))
+        elif int(anchored[1]) != count:
+            issues.append(finding("G6.ledger_count_mismatch", file="pipeline/sources.md", declared=int(anchored[1]), actual=count))
     return issues
 
 
@@ -71,6 +78,17 @@ def visible_excerpt(line):
     if intake.scan(line):
         return "片段含敏感樣式，請依行號在本機核對"
     return line if len(line) <= 240 else line[:240] + "…"
+
+
+def has_cjk_quantity(fragment):
+    for match in CJK_QUANTITY.finditer(fragment):
+        coefficient = match["coefficient"]
+        prefix = fragment[:match.start()].rstrip()
+        # 63.25 億元的「億」屬阿拉伯數值的單位，整筆仍須照原對表流程核對。
+        if coefficient and set(coefficient) <= CJK_SCALES and prefix and prefix[-1].isdecimal():
+            continue
+        return True
+    return False
 
 
 def local_path(root, name):
@@ -121,6 +139,24 @@ def coverage_rows(path):
             yield number, headers, cells
 
 
+def coverage_tally(evidence, req, ledger_rows, at):
+    normalized = unicodedata.normalize("NFKC", evidence)
+    explicit = list(COUNT_DECLARATION.finditer(normalized))
+    # 有欄名時只接受整個宣告是整數。不能從有歧義的欄位截出一個子數字。
+    literal = plain_cell(normalized[explicit[0].end():]) if len(explicit) == 1 else ""
+    if explicit and not PURE_COUNT.fullmatch(literal):
+        return finding("G6.coverage_ledger_count_review", [req], excerpt=visible_excerpt(evidence), actual=ledger_rows, **at)
+    tallies = list(LEDGER_TALLY.finditer(normalized))
+    declared = {int(match[1].replace(",", "")) for match in tallies}
+    if explicit:
+        declared.add(int(literal))
+    if len(declared) > 1 or any(TALLY_QUALIFIER.search(normalized[:match.start()]) for match in tallies):
+        return finding("G6.coverage_ledger_count_review", [req], declared=sorted(declared), actual=ledger_rows, **at)
+    if declared and ledger_rows not in declared:
+        return finding("G6.coverage_ledger_count_mismatch", [req], declared=declared.pop(), actual=ledger_rows, **at)
+    return None
+
+
 def scan_coverage(path, required, ledger_rows):
     issues, coverage, phases, partial_requirements = [], {}, {}, set()
     for number, headers, cells in coverage_rows(path):
@@ -154,15 +190,9 @@ def scan_coverage(path, required, ledger_rows):
         if disposition in {"explicitly-unavailable", "blocked", "BLOCKED"}:
             partial_requirements.add(req)
         coverage[key] = (phase_ids, disposition, number)
-        normalized = unicodedata.normalize("NFKC", evidence)
-        tallies = list(LEDGER_TALLY.finditer(normalized))
-        declared = sorted({int((match[1] or match[2]).replace(",", "")) for match in tallies})
-        if len(declared) > 1 or any(TALLY_QUALIFIER.search(normalized[:match.start()]) for match in tallies):
-            issues.append(finding("G6.coverage_ledger_count_review", [req], declared=declared, actual=ledger_rows,
-                                  **at))
-        elif declared and declared[0] != ledger_rows:
-            issues.append(finding("G6.coverage_ledger_count_mismatch", [req],
-                                  declared=declared[0], actual=ledger_rows, **at))
+        tally = coverage_tally(evidence, req, ledger_rows, at)
+        if tally is not None:
+            issues.append(tally)
 
     if not coverage:
         issues.append(finding("G6.coverage_rows_missing"))
@@ -371,10 +401,14 @@ def scan_narrative(root, bodies, traces, unknown, values, scale):
                 refs = unresolved_narrative_refs(fragment, unknown) | unknown_trace_refs(fragment, declared, unknown)
                 if refs:
                     issues.append(finding("G4.undowngraded_narrative", sorted(refs), **at))
-                if not NUMERIC_TEXT.search(fragment):
+                cjk_quantity = has_cjk_quantity(fragment)
+                if not cjk_quantity and not DECIMAL_GLYPH.search(fragment):
                     continue
                 counts["fragments"] += 1
                 indexed.pop(key, None)
+                if cjk_quantity:
+                    issues.append(finding("G5.manual_check_required", reason="cjk_quantity", **at))
+                    continue
                 if declared and (previous or following):
                     # 同段跨行可能改變正負號、分母或單位。保留鄰接原文，交人看整段。
                     issues.append(finding("G5.manual_check_required", file=name, line=line,
@@ -395,9 +429,10 @@ def scan_narrative(root, bodies, traces, unknown, values, scale):
                         residual = residual.replace(trace["literal"], " ", 1)
                 if False in verdicts:
                     issues.append(finding("G5.narrative_value_mismatch", **at))
-                if None in verdicts or NUMERIC_TEXT.search(residual):
+                has_unmatched_number = DECIMAL_GLYPH.search(residual) or has_cjk_quantity(residual)
+                if None in verdicts or has_unmatched_number:
                     issues.append(finding("G5.manual_check_required", **at))
-                if verdicts and all(verdicts) and not NUMERIC_TEXT.search(residual):
+                if verdicts and all(verdicts) and not has_unmatched_number:
                     counts["matched"] += 1
     for file, line, _ in indexed:
         issues.append(finding("G5.trace_fragment_missing", file=file, line=line))
