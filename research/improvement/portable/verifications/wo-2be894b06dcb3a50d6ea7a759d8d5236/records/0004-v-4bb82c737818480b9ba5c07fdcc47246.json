@@ -1,0 +1,68 @@
+{
+  "adoption": false,
+  "assertion_id": "X-OFFICIAL",
+  "assertion_type": "external_fact",
+  "blockers": [
+    "custody_snapshot_matches_only"
+  ],
+  "claimed_as_of": "2026-06-30",
+  "comparisons": [
+    {
+      "claimed": "911645",
+      "diff": null,
+      "field": "2026H1",
+      "kind": "number",
+      "match": true,
+      "original": "911645"
+    },
+    {
+      "claimed": "1259410",
+      "diff": null,
+      "field": "2025H1",
+      "kind": "number",
+      "match": true,
+      "original": "1259410"
+    }
+  ],
+  "conclusion": "unverified",
+  "independence": {
+    "class": "independent",
+    "code": "different_source"
+  },
+  "input_fingerprint": "878c8614b8b875ae5749fa62b61769045486c7b2df0dd223485da6afac1e53ac",
+  "missing": [
+    "官方 MOPS 營收原表 bytes、列與首次可用時間（B-OFFICIAL-REV）",
+    "同口徑官方原表（含重編檢查）"
+  ],
+  "notes": "驗證者為 Claude Code 上的 agent，與來件（claude.ai 聊天）不同平台、不同 session，也沒有寫過來件；但同為 Claude 系列模型，本筆結論是 unverified，不倚賴獨立性。只讀本 repo 已保管的快照，沒有上網取官方原件。 比對列的欄位名與宣稱值取自工單鎖定帳本宣告的 claim_fields。",
+  "order_id": "wo-2be894b06dcb3a50d6ea7a759d8d5236",
+  "original": {
+    "as_of": "2026-06",
+    "class_declared": "custody_snapshot",
+    "custody_id": "S08",
+    "evidence_level": "custody_snapshot",
+    "file_bytes": 3322,
+    "file_sha256": "a4d23f688470b49b76b86e07d68b5a261d3e740dd2d8dc2138fb53ba417227a6",
+    "locator": "S08 月營收快照，revenue_year/revenue_month 1至6月加總÷1000",
+    "published_at": null,
+    "publisher": null,
+    "retrieved_at": null,
+    "url": null
+  },
+  "period_alignment": "same_period",
+  "pr_eligible": false,
+  "prev_record_sha256": "c0f036c09497dcb2a48a99c06623439c784b1a3f676bf49d2d3f25c068282592",
+  "reason": "custody_snapshot_matches_only",
+  "record_id": "v-4bb82c737818480b9ba5c07fdcc47246",
+  "record_sha256": "f7e44cb4561850e99be19fcca1861964cc506a588578f3aa309adf0e95f21c8e",
+  "recorded_at": "2026-11-19T04:10:17.901555+00:00",
+  "schema": "rs.verification-record/v1",
+  "seq": 4,
+  "verifier": {
+    "handle": "rs40-claude-code-agent",
+    "kind": "agent",
+    "platform": "claude-code",
+    "relationship": "none",
+    "session_id": "cb4b33a6-e9df-41b6-962f-573c89044b2c"
+  }
+}

@@ -17,7 +17,7 @@ python3 research/improvement/portable/intake.py --input /受控下載位置/feed
 
 ## 轉交者／收件者補述
 
-- `--platform` 與 `--package-version` 照本人告知填，版號形如 `0.1.2`，不帶 candidate 後綴；平台只收 `claude.ai`／`ChatGPT`，不從報告內容猜。
+- `--platform` 與 `--package-version` 照本人告知填，版號形如 `0.1.2`，不帶 candidate 後綴；平台只收 `claude.ai`／`ChatGPT`，不從報告內容猜；官方 CLI 代跑另填 `claude-code-cli`／`codex-cli`，收據與狀態檔標 `platform_identity=cli-proxy-run`，不冒充網頁版（見 `pilot-v2/AUTORUN.md`）。
 - `--received-at` 可填收到貼回時的 ISO 8601 含時區時間；省略時使用本機收件當下時間。這是接收時間，**不是模型匯出時間**；`exported_at=unknown` 仍保留 unknown。
 - 包版號與模型宣稱一致時，工具核對本機已保管的 `releases/<版號>-candidate/release-receipt.json`、manifest 與 ZIP，帶出整包指紋。不能用來件指定的收據、遠端下載或 knowledge.md 的指紋代替。
 - `original.bin` 不變；`claimed` 留模型自填的平台、匯出時間及包資訊，`supplemental` 明標「轉交者／收件者補述」，逐欄記來源；不把補述塞回模型 JSON。
@@ -51,6 +51,6 @@ RS-17 的舊 CLI 彩排如實填了非聊天平台，原件重收仍只留平台
 
 已知樣式掃描涵蓋常見 API key／token／私鑰、認證 URL、email、台灣電話／身分證、SSN 與長卡號格式，掃原文、解析後的字串與一層百分號解碼文字，命中即整件隔離；個資前後緊接中文字也須攔下。這是保守篩檢，可能誤判，也不證明任意秘密、地址、姓名或其他國家個資不存在。超過 **1 MiB** 不解析、不宣稱已掃描，逐段保全完整原件後隔離；保全的磁碟用量等於來件大小，不裁切，交付者須避免無界資料流。最多 128 項、32 層巢狀；格式規格依 §5.1，未知欄位退補。
 
-下一張開「回流候選獨立回原件核實」：列收據 ID／原件 SHA、候選 ID／內容指紋、固定包版本及來源 SHA、來件自稱分類、缺證與矛盾；由**沒有寫來件的驗證者**依 portable-design §5.2 第 4 步回可信發布者讀原件，記新舊日期／段落／指紋與差異。原件不可得就維持 unverified；敏感件先隔離去敏，勿夾入任務或 PR。後續 PR、研究 owner 裁示與再發包另案，不在收件時執行。
+回流候選的下一步是獨立回原件核實，操作見 [VERIFICATION.md](VERIFICATION.md)（RS-40）：`verification.py` 由收據 ID 產核實工作單，列收據 ID／原件 SHA、候選 ID／內容指紋、固定包版本及來源 SHA、來件自稱分類、缺證與矛盾；由**沒有寫來件的驗證者**依 portable-design §5.2 第 4 步回可信發布者讀原件，紀錄只追加，記新舊日期／段落／指紋與差異，同一來源自我核實會被拒絕。原件不可得就維持 unverified；敏感件先隔離去敏，勿夾入任務或 PR。收件語意不因此改變；核實不改收據、不改 `pr_eligible`。後續 PR、研究 owner 裁示與再發包另案，不在收件或核實時執行。
 
 開發驗證：`python3 -m unittest discover -s research/improvement/portable -p 'test_*.py' -v`，以及 `npm run verify:research`（已包含同一組 portable 測試）。測試用合成資料及 RS-17 已保管的本機彩排原件；不證真實平台回流、來源正確、研究改善或正式採用。

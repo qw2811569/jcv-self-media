@@ -26,6 +26,10 @@ MAX_ITEMS = 128
 ID = r"[A-Za-z0-9][A-Za-z0-9._:-]{0,127}"
 SHA = r"[0-9a-f]{64}"
 COMMIT = r"[0-9a-f]{40}"
+# 網頁版語意不變；CLI 值只用在「官方 CLI 代跑」，收據與狀態標 cli-proxy-run，不冒充網頁版平台。
+WEB_PLATFORMS = ("claude.ai", "ChatGPT")
+CLI_PLATFORMS = ("claude-code-cli", "codex-cli")
+PLATFORM_FAMILY = {"claude.ai": "claude", "claude-code-cli": "claude", "ChatGPT": "openai", "codex-cli": "openai"}
 CATEGORIES = ("當時錯", "之後新資訊", "方法改進", "工程／權限", "風格")
 SECRET_PATTERNS = (
     r"sk-[A-Za-z0-9_-]{16,}", r"gh[pousr]_[A-Za-z0-9]{20,}",
@@ -344,11 +348,13 @@ def receive_checkpoint(data, receipt, supplement, source_commit, repo, store):
     if source_commit is not None and source_commit != p["source_commit_sha"]:
         receipt["conflicts"].append("source_commit_conflict")
     actual = data["platform"] if data["platform"] != "unknown" else supplement["platform"]
-    expected = ("claude.ai" if data["direction"] == "claude-to-chatgpt" else "ChatGPT")
+    # 方向只看平台家族：claude.ai／claude-code-cli 同屬 Anthropic 側，ChatGPT／codex-cli 同屬 OpenAI 側。
+    expected = "claude" if data["direction"] == "claude-to-chatgpt" else "openai"
     if data["state"] == "complete":
-        expected = "ChatGPT" if expected == "claude.ai" else "claude.ai"
-    if actual is not None and actual != expected:
+        expected = "openai" if expected == "claude" else "claude"
+    if actual is not None and PLATFORM_FAMILY.get(actual) != expected:
         receipt["conflicts"].append("checkpoint_direction_platform_conflict")
+    receipt["actual_platform"] = actual
     if receipt["conflicts"]:
         receipt["disposition"] = "conflict"
         receipt["errors"].extend(receipt["conflicts"])
@@ -420,7 +426,7 @@ def receive(stream, forwarder, source_commit=None, repo=ROOT, *,
         metadata = [forwarder, source_commit or "", platform or "", package_version or "", received_at or ""]
         supplement = receipt["supplemental"]
         supplement_errors = []
-        for key, value, valid in (("platform", platform, lambda v: v in ("claude.ai", "ChatGPT")),
+        for key, value, valid in (("platform", platform, lambda v: v in WEB_PLATFORMS + CLI_PLATFORMS),
                                   ("package_version", package_version, lambda v: matches(r"\d+\.\d+\.\d+", v)),
                                   ("received_at", received_at, timestamp)):
             if value is not None:
@@ -430,6 +436,9 @@ def receive(stream, forwarder, source_commit=None, repo=ROOT, *,
                     supplement_errors.append("supplement_" + key + "_format")
         if received_at is None:
             supplement["received_at"] = receipt["received_at"]
+        if supplement["platform"] in CLI_PLATFORMS:
+            receipt["platform_identity"] = "cli-proxy-run"
+            receipt["not_proven"].append("CLI 代跑不是網頁版 claude.ai／ChatGPT；網頁平台載入與接手仍未證明")
         if is_text(forwarder) and not scan(forwarder):
             receipt["forwarded_by"] = forwarder
         if matches(COMMIT, source_commit) and not scan(source_commit):
@@ -571,7 +580,7 @@ def main():
     parser.add_argument("--input", required=True, help="本機普通檔案；- 從 stdin 接收")
     parser.add_argument("--forwarded-by", required=True, help="轉交者代稱，勿填 email／電話")
     parser.add_argument("--source-commit", help="來件報告所宣稱的來源完整 commit；不能代填期望值")
-    parser.add_argument("--platform", help="轉交者告知的平台：claude.ai／ChatGPT")
+    parser.add_argument("--platform", help="轉交者告知的平台：claude.ai／ChatGPT；官方 CLI 代跑填 claude-code-cli／codex-cli")
     parser.add_argument("--package-version", help="轉交者告知的包版號，例如 0.1.2；指紋由本機收據帶出")
     parser.add_argument("--received-at", help="收到貼回的含時區時間；預設用本機收件當下時間，不是模型匯出時間")
     args = parser.parse_args()

@@ -3,6 +3,7 @@
 
 import argparse
 from datetime import date
+import importlib
 import json
 from pathlib import Path
 import re
@@ -168,6 +169,37 @@ def assemble(repo, revision):
             "package.zip": package, "release-receipt.json": intake.encoded(receipt)}
 
 
+def assemble_pinned(repo, revision):
+    """工作樹程式已前進（例如收件端新增平台值）時，改用來源 commit 內固定的 builder 重建。
+
+    與 build.verify_delivery 載入歷史 builder 同一作法：先過來源 tag／主線 gate，只從該 Git commit 的
+    普通檔案取四個 builder 檔，暫時換掉已載入模組，用完還原；不執行來件或交付物提供的程式。
+    """
+    commit = build.check_source(repo, revision, SOURCE_VERSION)
+    names = ("build", "intake", "pilot", "pilot_projection")
+    with tempfile.TemporaryDirectory() as tmp:
+        base = Path(tmp)
+        for path in CODE + [build.PREFIX + "legacy-sources.json"]:  # build.py 匯入時讀同目錄這份固定索引
+            target = base / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(build.read_source(repo, commit, path))
+        folder = str(base / build.PREFIX.rstrip("/"))
+        saved = {name: sys.modules.pop(name, None) for name in names}
+        sys.path.insert(0, folder)
+        try:
+            return importlib.import_module("pilot_projection").assemble(repo, commit)
+        finally:
+            sys.path.remove(folder)
+            for name in names:
+                sys.modules.pop(name, None)
+                if saved[name] is not None:
+                    sys.modules[name] = saved[name]
+
+
+def builder_drifted(repo, commit):
+    return any(build.read_source(repo, commit, path) != (ROOT / path).read_bytes() for path in CODE)
+
+
 def verify(directory, repo=ROOT):
     directory = Path(directory)
     if directory.is_symlink() or any(p.is_symlink() for p in directory.rglob("*")):
@@ -175,7 +207,9 @@ def verify(directory, repo=ROOT):
     receipt = json.loads((directory / "release-receipt.json").read_bytes())
     if (receipt["package_id"], receipt["package_version"]) != (PACKAGE, VERSION):
         raise ValueError("release_version")
-    expected = assemble(repo, receipt["source_commit_sha"])
+    # 新建包仍要求工作樹程式＝來源版本（assemble 的 gate 不放寬）；只有驗證已發佈的包才改用固定 builder。
+    commit = build.check_source(repo, receipt["source_commit_sha"], SOURCE_VERSION)
+    expected = (assemble_pinned if builder_drifted(repo, commit) else assemble)(repo, commit)
     if {p.relative_to(directory).as_posix() for p in directory.rglob("*") if p.is_file()} != set(expected):
         raise ValueError("release_files")
     if any((directory / p).read_bytes() != raw for p, raw in expected.items()):
@@ -292,6 +326,11 @@ def export_state(receipt_id, repo=ROOT):
                  "origin": data["origin"], "platform_identity": "unverified-self-report",
                  "projection": data["projection"], "research_adoption": False,
                  "not_proven": ["平台真載入", "內容正確", "已提交狀態；須由包外 Git commit 證明"]}
+        if receipt.get("platform_identity") == "cli-proxy-run":
+            # 官方 CLI 代跑：明標，不得讀成網頁版 claude.ai／ChatGPT 的真載入或本人操作。
+            state["platform_identity"] = "cli-proxy-run"
+            state["platform"] = receipt["actual_platform"]
+            state["not_proven"].append("非網頁版 claude.ai／ChatGPT；網頁平台載入與接手另證")
         destination = repo / AREA / "handoffs" / data["checkpoint_id"]
         build.write_delivery({"checkpoint.json": intake.encoded(data), "state-receipt.json": intake.encoded(state)}, destination)
         return {"checkpoint_id": data["checkpoint_id"], "checkpoint_sha256": state["checkpoint_sha256"],
