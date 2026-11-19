@@ -690,7 +690,12 @@ def check_batch(items, repo=ROOT, external_ids=()):
         if row["id"] in seen:
             duplicate.append(row["id"])
         seen.add(row["id"])
-    scan = scan_g1(items) + scan_g2(items) + scan_g3(items, external_ids)
+    scan, seen_findings = [], set()
+    for finding in scan_g1(items) + scan_g2(items) + scan_g3(items, external_ids):
+        marker = json.dumps(finding, sort_keys=True, ensure_ascii=False)
+        if marker not in seen_findings:
+            seen_findings.add(marker)
+            scan.append(finding)
     if duplicate:
         scan.append({"check": "G3", "code": "G3.duplicate_id", "ids": sorted(set(duplicate))})
     failed = [r for r in results if r["verdict"] == "fail"]
@@ -938,7 +943,9 @@ def intake_report(receipt_id, intake_root, repo=ROOT):
                               "methodology": "來源層檢查（主張為自由文字，交人工）", "as_of": "2000-01-01",
                               "value": None, "missing": ["自由文字主張，frame 不判值"],
                               "status": "unverified", "sources": sources})
-    report = check_batch(items, repo, sorted(registry))
+    # 缺口會引用 checkpoint 沒讀到的契約；它們在 pilot 正本裡存在，當已知參照，不當懸空。
+    claim_ids = [r["id"] for r in known.values() if r["kind"] == "claim"]
+    report = check_batch(items, repo, sorted(registry) + claim_ids)
     report["input"] = {"receipt_id": receipt_id, "kind": kind, "original_sha256": receipt["original_sha256"]}
     return report
 
