@@ -8,6 +8,7 @@ pilot／intake 接在既有驗證之後。report 加驗正文、缺口傳播與�
 import argparse
 from datetime import date, datetime
 from fractions import Fraction
+from ipaddress import IPv4Address
 import json
 import math
 from pathlib import Path, PurePosixPath
@@ -31,6 +32,7 @@ REPORT_SCHEMA = "rs.frame-report/v1"
 PILOT_AREA = Path("research/improvement/pilot-v2")
 DECIMAL = re.compile(r"-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?")
 ISO_DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
+HOST_LABEL = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?", re.ASCII | re.IGNORECASE)
 # 會被當成「可執行內容」的欄名：frame 只收字面值，算式由固定 operation 決定。
 EXPRESSION_KEYS = {"expression", "expr", "formula", "eval", "code", "script", "sql", "query", "lambda"}
 PLACEHOLDERS = {"", "unknown", "未知", "tbd", "todo", "待補", "待查", "?", "？", "-", "—", "null", "none", "n/a?"}
@@ -211,6 +213,23 @@ def repo_target(repo, relative):
     return None
 
 
+def valid_web_host(url):
+    host = url.hostname
+    if not host or "%" in host:
+        return False
+    if url.netloc.startswith("["):
+        # urlsplit 已檢查 IPv6 位址。此處確認右括號後只有選填的埠，沒有多餘字元。
+        return re.fullmatch(r"\[[0-9a-f:.]+\](?::[0-9]+)?", url.netloc, re.IGNORECASE) is not None
+    try:
+        host = host.encode("idna").decode("ascii").removesuffix(".")
+        labels = host.split(".")
+        if labels[-1].isdigit():
+            IPv4Address(host)
+        return len(host) <= 253 and all(HOST_LABEL.fullmatch(label) for label in labels)
+    except (UnicodeError, ValueError):
+        return False
+
+
 def locator_status(value, repo, *, require_file=False):
     """定位要對得上：公開 http(s) 網址（不帶帳密），或 repo:// 指向 repo 內真實存在的路徑。
     只做語法與本機路徑檢查，不連網；秘密參數掃描屬 intake，這裡不重判。"""
@@ -228,8 +247,8 @@ def locator_status(value, repo, *, require_file=False):
         if target is None or (require_file and not target.is_file()):
             return "locator_unresolved"
         return "ok"
-    if (url.scheme in ("http", "https") and url.hostname and url.hostname.rstrip(".")
-            and "%" not in url.hostname and url.username is None and url.password is None
+    if (url.scheme in ("http", "https") and url.username is None and url.password is None
+            and valid_web_host(url)
             and not any(c.isspace() for c in value.strip())):
         try:
             return "ok" if url.port != 0 else "locator_format"
@@ -792,7 +811,8 @@ def unknown_claims(items, open_gaps, blocked_refs=()):
     unknown.update(ref for gap in open_gaps for ref in gap["affected_claims"])
     dependencies = [(i, claim_dependencies(i)) for i in claims]
     for item in claims:
-        if item.get("status") == "unverified" or item.get("downgrade") in DOWNGRADES:
+        if (item.get("status") == "unverified" or item.get("downgrade") in DOWNGRADES
+                or item.get("verification_status") in ("unverified", "contradicted")):
             unknown.update((item["id"], item["claim_id"]))
     while True:
         size = len(unknown)
@@ -868,7 +888,7 @@ def check_batch(items, repo=ROOT, external_ids=(), *, incomplete_requirements=()
     open_gaps, gap_issues = assess_f5(valid_items, blocked_refs, incomplete_requirements)
     confirmed_fills = {item["id"] for item in valid_items
                        if item["frame"] in LEDGER_FRAMES and item["status"] == "confirmed"
-                       and item["id"] not in blocked_refs and item.get("downgrade") not in DOWNGRADES}
+                       and item["id"] not in blocked_refs}
     references = scan_g3(items, external_ids, open_gaps, confirmed_fills=confirmed_fills,
                          completed_requirements=completed_requirements)
     raw = []
