@@ -155,7 +155,7 @@ def canon_text(value):
 
 
 def canon_number(value):
-    cleaned = unicodedata.normalize("NFKC", value).replace(",", "").strip()
+    cleaned = unicodedata.normalize("NFKC", value).replace(",", "").replace("%", "").strip()
     return Decimal(cleaned)
 
 
@@ -673,10 +673,13 @@ def claim_core(order, assertion):
     text = "\n".join([assertion.get("text") or "", assertion.get("claim_statement") or "",
                       order["subject"]["observation"]])
     for identifier in (order["subject"].get("claim_id"), order["subject"].get("candidate_id")):
-        if identifier:
-            text = text.replace(identifier, " ")  # 編號不是主張的數字
-    # 工具能確定的日期寫法不算主張數字（ISO 日期、年月日、「2025年」）。
-    text = re.sub(r"\d{4}-\d{2}(?:-\d{2})?|\d{4}年(?:\d{1,2}月)?(?:\d{1,2}日)?|\d{1,2}月\d{1,2}日", " ", text)
+        # 編號不是主張的數字；只剔除前後有邊界、且含非數字字元的完整編號，純數字編號寧可多要求一列比對。
+        if identifier and re.search(r"\D", identifier):
+            text = re.sub(r"(?<![A-Za-z0-9])" + re.escape(identifier) + r"(?![A-Za-z0-9])", " ", text)
+    # 工具能確定的日期寫法不算主張數字：完整、有邊界、月日合理的日期；「2025年」（後面不是增／減）。
+    text = re.sub(r"(?<!\d)\d{4}[-/](?:0[1-9]|1[0-2])(?:[-/](?:0[1-9]|[12]\d|3[01]))?(?![\d-])"
+                  r"|(?<!\d)(?:19|20)\d\d年(?![增減])(?:\d{1,2}月)?(?:\d{1,2}日)?"
+                  r"|(?<!\d)\d{1,2}月\d{1,2}日", " ", text)
     return bind_text(text)
 
 
@@ -710,8 +713,15 @@ def row_bound(row, core, assertion):
     return all(len(bind_text(piece)) >= 4 and bind_text(piece) in core for piece in pieces)
 
 
+CHINESE_QUANTITY = re.compile(r"[零一二兩三四五六七八九十百千]+(?:成|倍|萬|億|分之[零一二兩三四五六七八九十百千]+)")
+
+
 def claim_covered(rows, core):
     """每個數字都有對應比對列；完全沒有數字的定性主張至少要有一列文字比對。"""
+    claimed_texts = [bind_text(p) for r in rows for p in (r["claimed"].split("|") if r["kind"] == "set" else [r["claimed"]])]
+    # 中文數量詞（三成、兩倍、五億…）沒有阿拉伯數字可核，必須有一列文字比對逐一涵蓋。
+    if any(not any(phrase in t for t in claimed_texts) for phrase in set(CHINESE_QUANTITY.findall(core))):
+        return False
     atoms = significant_atoms(core)
     if not atoms:
         return any(r["kind"] in ("text", "set") for r in rows)

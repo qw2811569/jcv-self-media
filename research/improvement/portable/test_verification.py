@@ -487,6 +487,40 @@ class RecordTests(Base):
         sub["comparisons"] = partial + [number_row("2050", "2050")]
         self.assertEqual(self.record(sub)["conclusion"], "verified")  # 日期 2026-06-30、2025年 不需要列
 
+    def probe_order(self, export_id, item_id, observation, claim_id="fake-claim"):
+        data = test_intake.fake_feedback()
+        data["export_id"] = export_id
+        data["items"][0].update(id=item_id, observation=observation, claim_or_lesson_id=claim_id)
+        (order,) = self.orders(self.feedback_receipt(data))
+        return order
+
+    def verdict(self, order, rows):
+        sub = submission(order["order_id"], "S1", verifier(), original(self.file()), rows, "verified", "verified_all_match")
+        try:
+            return self.record(sub)["conclusion"]
+        except verification.Refused as error:
+            return str(error)
+
+    def test_short_numeric_ids_cannot_hollow_out_claim_numbers(self):
+        order = self.probe_order("probe-id", "probe-item", "營收 100 億，毛利率 51%。", claim_id="1")
+        self.assertEqual(self.verdict(order, [number_row("0", "0"), number_row("5", "5")]), "comparison_not_bound_to_claim")
+        self.assertEqual(self.verdict(order, [number_row("100", "100"), number_row("51", "51")]), "verified")
+
+    def test_numeric_ranges_and_year_growth_are_not_swallowed_as_dates(self):
+        order = self.probe_order("probe-range", "probe-range-item", "目標價 1500-1800 元。")
+        self.assertEqual(self.verdict(order, [number_row("0", "0")]), "comparison_not_bound_to_claim")
+        self.assertEqual(self.verdict(order, [number_row("1500", "1500")]), "conclusion_exceeds_evidence_verified")
+        self.assertEqual(self.verdict(order, [number_row("1500", "1500"), number_row("1800", "1800")]), "verified")
+        order = self.probe_order("probe-growth", "probe-growth-item", "獲利3500年增20%，2026-06-30 資料。")
+        self.assertEqual(self.verdict(order, [number_row("3500", "3500")]), "conclusion_exceeds_evidence_verified")
+        self.assertEqual(self.verdict(order, [number_row("3500", "3500"), number_row("20", "20")]), "verified")
+
+    def test_chinese_quantities_need_a_text_row_and_percent_signs_parse(self):
+        order = self.probe_order("probe-cn", "probe-cn-item", "營收年減三成，毛利率 51%。")
+        self.assertEqual(self.verdict(order, [number_row("51%", "51%")]), "conclusion_exceeds_evidence_verified")
+        phrase = {"field": "年減幅度", "kind": "text", "claimed": "營收年減三成", "original": "營收年減三成"}
+        self.assertEqual(self.verdict(order, [number_row("51%", "51%"), phrase]), "verified")
+
     def test_incoming_original_or_package_projection_cannot_be_its_own_official_original(self):
         path = self.repo / ".tmp/feedback-intake" / self.order["source"]["receipt_id"] / "original.bin"
         record = self.record(self.submit(orig=original(path), conclusion="unverified", reason="verifier_judgment",

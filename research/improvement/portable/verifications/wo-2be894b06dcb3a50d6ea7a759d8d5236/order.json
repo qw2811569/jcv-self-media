@@ -50,7 +50,7 @@
     }
   ],
   "claim_key": "RS24-A-01",
-  "created_at": "2026-11-19T02:40:07.013563+00:00",
+  "created_at": "2026-11-19T02:57:09.488996+00:00",
   "not_proven": [
     "驗證者代稱與關係是驗證者自述；工具只檢查它與收據已知的來件身分是否衝突，不證實身分",
     "publisher_original 的『確實來自發行者』是驗證者聲明；工具只證檔案 SHA-256 與比對結果",
@@ -60,7 +60,7 @@
     "鏈尾錨點只擋單方刪尾；能同時改紀錄與錨點的人只能靠 Git 歷史發現"
   ],
   "order_id": "wo-2be894b06dcb3a50d6ea7a759d8d5236",
-  "order_sha256": "ace694a3854e268446e95ecef1d7139ea9cc87ebc0714c6006bf21e5cb7c4dc7",
+  "order_sha256": "ebc0a89890efaa3de1bf139c3d69c108352cd46e5d02b52e38aebf09bedf579d",
   "package": {
     "claimed": {
       "origin": "platform-self-report",

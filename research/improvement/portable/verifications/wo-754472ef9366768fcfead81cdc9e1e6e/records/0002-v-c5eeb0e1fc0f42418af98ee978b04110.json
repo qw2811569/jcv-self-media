@@ -1,6 +1,6 @@
 {
   "adoption": false,
-  "assertion_id": "F-BLIND-B-P4-FG",
+  "assertion_id": "F-BLIND-B-CUSTOMER",
   "assertion_type": "package_fidelity",
   "blockers": [],
   "claimed_as_of": null,
@@ -8,7 +8,7 @@
     {
       "claimed": "是",
       "diff": null,
-      "field": "盲點 B-P4-FG 涵蓋 RS24-A-02",
+      "field": "盲點 B-CUSTOMER 涵蓋 RS24-A-02",
       "kind": "text",
       "match": true,
       "original": "是"
@@ -19,7 +19,7 @@
     "class": "independent",
     "code": "different_source"
   },
-  "input_fingerprint": "ea487659f5f9466a7bfcb009179b252e225010f005df53f951dc0a300d158412",
+  "input_fingerprint": "cef1faa781a4d181babbe770e0033129ce7f5a84079cfc4a3995796e43a5aabe",
   "missing": [],
   "notes": "固定包忠實度機械比對；只證 finding 引用與固定包相符，不證官方原件。",
   "order_id": "wo-754472ef9366768fcfead81cdc9e1e6e",
@@ -30,7 +30,7 @@
     "evidence_level": "release_payload",
     "file_bytes": 6058,
     "file_sha256": "3d0d2e90a943e7f98b8f876cb6dc86198fda9d295f243b3e4dc71cef8b06aaf5",
-    "locator": "projection.json#blindspots[id=B-P4-FG].affected_claims",
+    "locator": "projection.json#blindspots[id=B-CUSTOMER].affected_claims",
     "published_at": null,
     "publisher": null,
     "retrieved_at": null,
@@ -38,13 +38,13 @@
   },
   "period_alignment": "not_applicable",
   "pr_eligible": false,
-  "prev_record_sha256": "8b9f137965409cbd0b5d94996a6c8136ad8ee04af64567829f73206a4a69c549",
+  "prev_record_sha256": "bb007a4873c193a9446483a1999526835106cb42e5446b56c34ec8d52a0b0c5e",
   "reason": "verified_all_match",
-  "record_id": "v-6aac63297f7a4470a8d1afd2dc35fc49",
-  "record_sha256": "07e3746e7af24ad51613ef241728b56a0122dbcc98127f81854375ab36318ce8",
-  "recorded_at": "2026-11-19T02:40:07.469408+00:00",
+  "record_id": "v-c5eeb0e1fc0f42418af98ee978b04110",
+  "record_sha256": "16e536eac5615cb2bdffbe7d4108c94b86b636a9b73ac4eac895afeb8913c555",
+  "recorded_at": "2026-11-19T02:57:10.005066+00:00",
   "schema": "rs.verification-record/v1",
-  "seq": 3,
+  "seq": 2,
   "verifier": {
     "handle": "rs-verification-autocheck",
     "kind": "tool",
