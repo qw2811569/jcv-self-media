@@ -1,5 +1,7 @@
 """Q7-B case contract and the observed CLI preface failure, offline."""
 
+import io
+from tempfile import TemporaryDirectory
 import unittest
 from pathlib import Path
 
@@ -47,6 +49,16 @@ class Q7BAutorunTests(unittest.TestCase):
         changed = b'{"fixture":true}'
         with self.assertRaisesRegex(ValueError, "q7b_replay_receipt_raw_mismatch"):
             runner.receive_result(changed, Path("unused"), build.ROOT, "codex-cli", "unused", receipt)
+
+    def test_supplement_replay_requires_the_persisted_receipt(self):
+        raw = b"Reading done.\n" + intake.encoded(fake_feedback())
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            receipt = intake.receive(io.BytesIO(raw), "fixture", repo=root)
+            self.assertEqual(receipt["errors"], ["invalid_json_or_structure"])
+            forged = {**receipt, "errors": []}
+            with self.assertRaisesRegex(ValueError, "q7b_replay_receipt_raw_mismatch"):
+                runner.receive_result(raw, root, build.ROOT, "codex-cli", "unused", forged)
 
 
 if __name__ == "__main__":

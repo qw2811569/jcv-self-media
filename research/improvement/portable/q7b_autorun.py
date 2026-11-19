@@ -130,6 +130,10 @@ def receive_result(raw, root, repo, platform, run_id, original_receipt=None):
     receipt = original_receipt if original_receipt is not None else receive(raw)
     if receipt["original_sha256"] != build.sha(raw) or receipt["original_bytes"] != len(raw):
         raise ValueError("q7b_replay_receipt_raw_mismatch")
+    if original_receipt is not None:
+        persisted, persisted_raw = verification.load_receipt_original(root, receipt["receipt_id"])
+        if persisted != receipt or persisted_raw != raw:
+            raise ValueError("q7b_replay_receipt_raw_mismatch")
     result = {}
     if (receipt["disposition"] == "needs_supplement" and receipt["errors"] == ["invalid_json_or_structure"]
             and not receipt["scan_findings"] and receipt["original_sha256"] == build.sha(raw)):
