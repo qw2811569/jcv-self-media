@@ -1,0 +1,136 @@
+{
+  "adoption": false,
+  "assertions": [
+    {
+      "assertion_id": "F-STATUS-calculation_matches",
+      "cited": "calculation_matches",
+      "locator": "projection.json#ledger_summary.checks[claim_id=RS24-A-03].status",
+      "text": "finding 引用 ledger 狀態 calculation_matches；固定包的 RS24-A-03 狀態應相同",
+      "type": "package_fidelity"
+    },
+    {
+      "assertion_id": "F-BLIND-B-OFFICIAL-REV",
+      "cited": "B-OFFICIAL-REV",
+      "locator": "projection.json#blindspots[id=B-OFFICIAL-REV].affected_claims",
+      "text": "finding 引用盲點 B-OFFICIAL-REV；固定包中它應涵蓋 RS24-A-03",
+      "type": "package_fidelity"
+    },
+    {
+      "assertion_id": "F-BLIND-B-P4-FG",
+      "cited": "B-P4-FG",
+      "locator": "projection.json#blindspots[id=B-P4-FG].affected_claims",
+      "text": "finding 引用盲點 B-P4-FG；固定包中它應涵蓋 RS24-A-03",
+      "type": "package_fidelity"
+    },
+    {
+      "assertion_id": "X-OFFICIAL",
+      "claim_fields": {
+        "denominator": "1259410",
+        "expected": "-27.61",
+        "numerator": "911645"
+      },
+      "claim_statement": "(911645/1259410-1)×100 以 ROUND_HALF_UP 至二位為 -27.61%。",
+      "claimed_as_of": "2026-06-30",
+      "expected_original": {
+        "custody_hints": [
+          {
+            "sha256": "c4e8452400bff3ff241f2b0edba5ffcac5ed9c70fddac7fe37d542582ed19c11",
+            "source_id": "S05"
+          },
+          {
+            "sha256": "a4d23f688470b49b76b86e07d68b5a261d3e740dd2d8dc2138fb53ba417227a6",
+            "source_id": "S08"
+          }
+        ],
+        "public_sources": [
+          "https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_115_7_1.html"
+        ]
+      },
+      "manual_check_required": false,
+      "package_blindspots": [
+        "缺官方營收原表與首次可用時間。",
+        "歷史 F 有診斷；完整 G、今日正式 F/G 與原生核對仍未證。"
+      ],
+      "text": "RS24-A-03 的主張基礎須有公開官方原件支持：年減幅的算式和顯示精度是否一致？",
+      "type": "external_fact"
+    }
+  ],
+  "claim_fields_declared_by": "locked-ledger",
+  "claim_key": "RS24-A-03",
+  "created_at": "2026-11-19T04:10:17.324695+00:00",
+  "not_proven": [
+    "驗證者代稱與關係是驗證者自述；工具只檢查它與收據已知的來件身分是否衝突，不證實身分",
+    "publisher_original 的『確實來自發行者』是驗證者聲明；工具只證檔案 SHA-256 與比對結果",
+    "核實結果不等於採用；pr_eligible、研究規則與已發布包均未更動",
+    "custody_snapshot 只證本 repo 已保管快照；不證官方原件相同",
+    "外部事實只核工單明確宣告的結構化主張欄位；自由文字主張一律需人工核對，工具不自動 verified／contradicted",
+    "鏈尾錨點只擋單方刪尾；能同時改紀錄與錨點的人只能靠 Git 歷史發現"
+  ],
+  "order_id": "wo-fbf5cb60147c713994111727de7c4d97",
+  "order_sha256": "0097e6b4d2aacd497a39730c2e1f60f79d9ea21f6edd5bc182514326f1962065",
+  "package": {
+    "claimed": {
+      "origin": "platform-self-report",
+      "platform": "unknown",
+      "projection": {
+        "id": "jcv-pilot-a",
+        "sha256": "3d0d2e90a943e7f98b8f876cb6dc86198fda9d295f243b3e4dc71cef8b06aaf5",
+        "source_commit_sha": "a5ecb2a327ee882eac588ad30da29fea9db61c80",
+        "version": "0.1.0"
+      }
+    },
+    "package_id": "jcv-pilot-a",
+    "package_sha256": "82f0454dd3e24b022b3ee888db29637bf20f85078d3a6b8fcb93cb79172b6f1c",
+    "package_version": "0.1.0",
+    "projection_sha256": "3d0d2e90a943e7f98b8f876cb6dc86198fda9d295f243b3e4dc71cef8b06aaf5",
+    "release_channel": "candidate",
+    "source_commit_sha": "a5ecb2a327ee882eac588ad30da29fea9db61c80"
+  },
+  "package_release_file": {
+    "projection_file_sha256": "3d0d2e90a943e7f98b8f876cb6dc86198fda9d295f243b3e4dc71cef8b06aaf5",
+    "projection_path": "research/improvement/pilot-v2/releases/0.1.0-candidate/payload/projection.json"
+  },
+  "pr_eligible": false,
+  "producer": {
+    "claimed_platform": "unknown",
+    "export_or_checkpoint_id": "ckpt-jcv-pilot-a-c2g-20261119T0514-01",
+    "forwarded_by": "本人",
+    "model_display": "unknown",
+    "origin": "platform-self-report",
+    "platform": "claude.ai",
+    "run_id": "run-jcv-pilot-a-c2g-20261119T0514-01"
+  },
+  "rules_changed": false,
+  "schema": "rs.verification-order/v1",
+  "source": {
+    "export_fingerprint": "3cd45b1158f102521921bcac01ab48e5204115f3fc690090b270b7deb3ad62d0",
+    "export_id": "ckpt-jcv-pilot-a-c2g-20261119T0514-01",
+    "input_schema": "rs.pilot-checkpoint/v1",
+    "intake_disposition": "duplicate",
+    "original_bytes": 2451,
+    "original_sha256": "29c3b365e237006342e8861a429ac0f9f59f238142d12cb74895f948f5d65fba",
+    "receipt_id": "r-21c4140f382b40dfad0a37cf74e59b49",
+    "received_at": "2026-11-18T21:17:39.082237+00:00"
+  },
+  "subject": {
+    "candidate_id": "ckpt-jcv-pilot-a-c2g-20261119T0514-01#RS24-A-03",
+    "claim_id": "RS24-A-03",
+    "content_fingerprint": "79b304c69bd1e78078cf7b536075215eb8cf3a6980bea139b52a50b3f60a1171",
+    "contradictions": [],
+    "fingerprint_basis": "checkpoint finding 的規範化 JSON；收據沒有逐筆指紋，此值由本工具計算",
+    "key": "ckpt-jcv-pilot-a-c2g-20261119T0514-01#RS24-A-03",
+    "kind": "checkpoint_finding",
+    "missing_evidence": [
+      "來源真值沒有用官方原件核實，也缺首次可用時間（B-OFFICIAL-REV）；完整 G、今日正式 F/G 與原生核對未證（B-P4-FG）。"
+    ],
+    "observation": "已讀本投影摘要：問三集瑞年減幅的算式和顯示精度是否一致；固定同一組輸入核對算術。ledger 狀態 calculation_matches，只代表固定輸入的算術符合，算對不能取代官方來源核實。",
+    "producer_limitation": "來源真值沒有用官方原件核實，也缺首次可用時間（B-OFFICIAL-REV）；完整 G、今日正式 F/G 與原生核對未證（B-P4-FG）。",
+    "self_reported_category": "未提供"
+  },
+  "verifier_rules": {
+    "must_not_be": "來件作者、同一 session、或與來件同一來源的自我核實",
+    "same_platform_other_session": "只能留 contradicted 或 unverified，不能 verified",
+    "sensitive_original": "先隔離去敏，勿夾入任務或 PR",
+    "unavailable_original": "維持 unverified，並列缺什麼"
+  }
+}
