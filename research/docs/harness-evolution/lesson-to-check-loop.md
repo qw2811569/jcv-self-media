@@ -48,10 +48,10 @@ PLAYBOOK 自己就寫過這件事：「規則沒有 gate 就會被違反，包�
 5. **一頁決策單**（只有要本人裁示的類型）：格式見 §5。
 6. **本人裁示**：本人回覆「採用／不採用／改範圍」。裁示紀錄的位置寫進登記檔的 `owner_ruling.ref`（Herdr 任務 ID 或 PR 連結）。沒有 `ref` 就算沒裁示。
 7. **三處同步**（同一張票、同一個 PR 內完成，見 §4）。
-8. **登記＋工具核對**：在 `lesson-loops.json` 補一筆或更新階段，跑 `lesson_loop.py check`。它會核對每個路徑、定位字串、檢查代碼、負件真的存在，負件真的登記在 `NEGATIVES`（不是只有規格出處的 `SPEC_GUARDS`）。
+8. **登記＋工具核對**：在 `lesson-loops.json` 補一筆或更新階段，跑 `lesson_loop.py check`。它會核對每個路徑、定位字串、檢查代碼（不算註解裡的）真的存在，負件真的登記在 `NEGATIVES`（不是只有規格出處的 `SPEC_GUARDS`），裁示紀錄是任務 ID 或本 repo 的 PR 連結（「TBD」不算），核實沒做完不能掛檢查。登記的每個負件另由 `test_lesson_loop.py` 在 CI 裡實際執行一次。
 9. **發包與讀回**：要讓聊天端也照新規則做，照 [portable-design §5.2](portable-design.md) 第 7 步另發新包、讀回、下一個新研究留 loaded／acted 收據。本程序不自動發包。
 
-**停止條件**：③ 原件取不到、⑥ 本人不採用、或同一條教訓兩次核實結論相反（`disputed`）就停，階段記 `rejected` 或維持 `awaiting_owner`，歷史不刪。模型（包括寫本程序的 agent）不得自己改 gate 規則來讓某條教訓過關；只有本人裁示後的票能改。
+**停止條件**：③ 原件取不到、⑥ 本人不採用、或同一條教訓兩次核實結論相反（`disputed`）就停，階段記 `rejected` 或維持 `awaiting_owner`，歷史不刪。模型（包括寫本程序的 agent）不得自己改 gate 規則來讓某條教訓過關；新增或放寬規則只有本人裁示後的票能做。唯一例外是 §2 的 `gate_blind_spot`：正本原文已經要求、gate 只是漏抓，可以在有範圍的票裡補，但要有可重跑的 `live_case`、核實狀態為 `done`，而且仍要過該票的 reviewer。
 
 ## 4. 三處同步，正本只有一處
 
@@ -100,7 +100,7 @@ python3 research/improvement/portable/lesson_loop.py show LL-001 --live   # 印�
 
 | 步驟 | 發生了什麼 | 可以去哪裡查 |
 | --- | --- | --- |
-| 漏網 | RS-44 拿 frames 掃 6862 帳本：第一版 F1 全綠，收尾掃描 G2 才發現 C084（順絡電子資料中心營收占比，`confirmed`）的兩個 origin（投資者關係紀錄、2025 年報）列的是同一個巨潮資訊網入口頁網址 | FRAMES.md §5 第三點；6862 `pipeline/sources.jsonl` 第 45 行 |
+| 漏網 | RS-44 拿 frames 掃 6862 帳本：第一次掃到 6 筆，其中 5 筆是 frames 自己誤擋（已修）；第一版 F1 沒擋 C084，收尾掃描 G2 才發現 C084（順絡電子資料中心營收占比，`confirmed`）的兩個 origin（投資者關係紀錄、2025 年報）列的是同一個巨潮資訊網入口頁網址 | FRAMES.md §5 第三點；6862 `pipeline/sources.jsonl` 第 45 行 |
 | 核實 | 不靠寫件人的說法：現在重跑 `frames.py --summary ledger` 掃 6862 帳本，57 列裡只有 C084 被擋，代碼 `F1.confirmed_sources_not_distinct` | `lesson_loop.py show LL-001 --live` |
 | 分類 | 正本 PLAYBOOK 的 claim ledger schema 已把 confirmed 准入寫成機器強制（≥2 個獨立 `origin_id`），所以是 gate 盲點，不是新規則 | PLAYBOOK〈claim ledger schema〉狀態機一條 |
 | ① 正本 | PLAYBOOK「≥2 個獨立 `origin_id`」 | `research/PLAYBOOK.md` |
@@ -109,7 +109,7 @@ python3 research/improvement/portable/lesson_loop.py show LL-001 --live   # 印�
 
 **走這一趟抓到的兩個未同步缺口**（照實記，本票不修）：
 
-1. **正本文字少一句**：PLAYBOOK 只寫 origin_id 經 strip 去重；「同定位／同指紋不算獨立」只寫在 FRAMES.md 的 F1 表。這違反 §4「正本只有一處」：讀 PLAYBOOK 的人不知道同網址會被擋。要把這句寫回 PLAYBOOK，需本人裁示（本票不改 PLAYBOOK）。
+1. **正本文字少兩句**：PLAYBOOK 寫的是 origin_id 經 strip 去重，以及「同一新聞稿／賣方報告的 N 家轉載＝同一 origin_id＝1 源」；F1 另外把「同定位／同內容指紋」和「只差全半形／大小寫」都當成同一來源，這兩點只寫在 FRAMES.md 的 F1 表。這違反 §4「正本只有一處」：讀 PLAYBOOK 的人不知道同網址會被擋。要把這句寫回 PLAYBOOK，需本人裁示（本票不改 PLAYBOOK）。
 2. **檢查涵蓋面不一致**：`validate_ledger.py` 仍只比 origin_id（6862 帳本 0 錯），frames 的 ledger 子指令沒有接進 CI。所以 C084 只有在有人手動跑 frames ledger 時才會被擋。
 
 這不表示 C084 的數字錯了。是定位不夠細，機械上證明不了兩份來源獨立；要不要補精確定位由該案研究 owner 決定，本票不改研究資料。
@@ -122,30 +122,30 @@ python3 research/improvement/portable/lesson_loop.py show LL-001 --live   # 印�
 
 **② 真實失敗案例**（6862 `corpus/reviews.md`）：
 
-- Round 1 呼叫表：Qwen 非互動模式回 `[API Error: 403 Access to model denied.]`，Gemini 回缺 `GEMINI_API_KEY`（沒真的跑），於是 R9c 被記成「沒有第二位 reviewer」、標 `explicitly-unavailable`。
-- Round 2：同一把金鑰換到 DashScope 相容端點的 `qwen3-max` 就通了（原文：「403 的是 CLI 走的那個端點與模型別名，不是整個 Qwen」）。
+- 〈獨立 reviewer：一位到位，一位缺席〉一段的呼叫表：Qwen 非互動模式回 `[API Error: 403 Access to model denied.]`，Gemini 回缺 `GEMINI_API_KEY`（沒真的跑），於是 R9c 被記成「沒有第二位 reviewer」、標 `explicitly-unavailable`。
+- 〈Round 2 · 第二位獨立 reviewer（Qwen）〉：同一把金鑰換到 DashScope 相容端點的 `qwen3-max` 就通了（原文：「403 的是 CLI 走的那個端點與模型別名，不是整個 Qwen」）。
 - 同輪教訓第 1 條：三格犯同一種錯（Qwen CLI 403、集保開放資料只有一週、關務署大類查不到），換一條路之後都拿到了。
 
 **③ 會擋掉什麼**（提案，未實作）：放在 `frames.py` 第二批的 F5 缺口 frame（FRAMES.md §7 預留的 `check_gap` 擴充點）。狀態為 `explicitly-unavailable` 的缺口要附 `attempts[]`，每筆寫路徑、有沒有真的執行、失敗訊息；真的執行過、路徑不同的筆數要 ≥3（原路徑加兩條替代），否則擋下。會擋：
 
 - 只試一條路（例如 CLI 403）就標不可用；
-- 把「沒設金鑰、沒真的跑」算成一次嘗試來湊數（6862 Round 1 的 Gemini）；
+- 把「沒設金鑰、沒真的跑」算成一次嘗試來湊數（6862 那一段的 Gemini）；
 - 列了嘗試卻沒附失敗訊息。
 
-負件會用 6862 Round 1 的 R9c 原紀錄。範圍只管聊天端回流與手組批次，不碰既有研究的 `coverage.md`。
+負件會用 6862 那一段 R9c 的原紀錄。範圍只管聊天端回流與手組批次，不碰既有研究的 `coverage.md`。
 
 **④ 可能誤擋／漏擋什麼**：
 
 - 資料本來就只有一個發行者，或要付費、要登入，根本沒有第二、三條路：會被擋，所以需要一個「本人已裁示不可得」的例外欄位。
 - 「有沒有真的執行」是來件自述，工具分不出真跑還是假填：擋得到老實的漏報，擋不到刻意湊數。
-- 「兩條替代路徑」本票解讀成原路徑之外再兩條（共 3 條）。若本人認為共 2 條就夠，門檻要改成 2，**6862 Round 1 那筆也就擋不到了**（Qwen 一條加 Gemini 一條剛好 2 筆）。
+- 「兩條替代路徑」本票照 PLAYBOOK 原文解讀成原路徑之外再兩條（共 3 條）。門檻改成共 2 條，6862 那筆**仍擋得到**（Gemini 沒真的跑，不算，只剩 Qwen 1 筆）；但這樣只要多試一條就能標不可用，比 PLAYBOOK 原文寬，檢查會和正本不一致，要嘛同時改正本（也要裁示），要嘛維持共 3 條。
 - 若之後擴大到既有研究的 `coverage.md`：3 份研究共 17 列表格列含 `explicitly-unavailable`，都是自由文字，沒有 `attempts` 欄位，會全部變紅，除非舊案豁免或逐格改寫。
 
 **要本人決定的三件事**：要不要補這個 gate；「兩條替代路徑」是共 3 條還是共 2 條；先只管聊天端回流（建議），還是也擴到既有研究的 coverage.md。採用後依 §4 在同一張票裡改三處，並把裁示紀錄寫進 `owner_ruling.ref`。
 
 ## 9. 已知缺口（不修，記在這裡）
 
-- 追溯工具核對的是「路徑、字串、代碼、負件存在而且能跑」，**不判斷規則寫得對不對**、也不判斷正本與檢查的語意是否完全一致；那仍要人讀。
+- 追溯工具核對的是「路徑、字串、代碼、負件存在」，負件能不能跑由測試執行；**不判斷規則寫得對不對**、也不判斷正本與檢查的語意是否完全一致；那仍要人讀。
 - 定位字串是逐字比對；正本改寫措辭後，登記檔要跟著改，否則 `check` 會紅。這是故意的：正本動了，追溯也要重看。
 - 負件目前只認 `test_frames.py` 的 `@negative`。`check_p4_handoff.py` 與 `validate_ledger.py` 的測試沒有同樣的「真實出處」登記格式；要讓那邊的檢查進登記檔，得先在那邊建同樣的出處格式（另案）。
 - `optional_to_mandatory` 類型還沒有真實案例（已發包的可選教訓是 0 筆），這條路徑只有規則與合成測試，沒有走過。

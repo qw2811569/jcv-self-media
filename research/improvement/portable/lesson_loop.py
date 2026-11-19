@@ -33,6 +33,8 @@ LOOP_KEYS = {"id", "title", "kind", "domain", "stage", "lesson", "independent_ch
              "authority", "checks", "negatives", "live_cases", "references", "sync_gaps", "proposal"}
 PROPOSAL_KEYS = {"target", "negative", "would_block", "may_misblock"}
 LOOP_ID = re.compile(r"LL-\d{3}")
+# 本人裁示紀錄只收 Herdr 任務 ID（如 RS-46）或本 repo 的 PR 連結；「TBD」這類字串不算裁示。
+RULING_REF = re.compile(r"[A-Z]{2,5}-\d+|https://github\.com/qw2811569/jcv-self-media/pull/\d+")
 ACTIVE_LESSON = {"trial", "active"}
 
 
@@ -99,7 +101,7 @@ def check_loop(loop, repo):
     ruling = loop["owner_ruling"]
     if not (isinstance(ruling, dict) and set(ruling) == {"status", "ref", "note"}
             and ruling["status"] in RULINGS and text(ruling["note"])
-            and (ruling["ref"] is None or text(ruling["ref"]))):
+            and (ruling["ref"] is None or isinstance(ruling["ref"], str))):
         errors.append("owner_ruling.fields")
         return sorted(set(errors))
     status = ruling["status"]
@@ -126,7 +128,7 @@ def check_loop(loop, repo):
         target = repo_file(item["path"], repo)
         if target is None:
             errors.append("checks.path_missing")
-        elif f'"{item["code"]}"' not in target.read_text(encoding="utf-8"):
+        elif not code_in_source(target, item["code"]):
             errors.append("checks.code_missing")
         codes.add(item["code"])
     for item in negatives:
@@ -144,14 +146,22 @@ def check_loop(loop, repo):
             errors.append("negatives.expected_not_a_check")
 
     landed = bool(checks or negatives)
+    ref_ok = isinstance(ruling["ref"], str) and RULING_REF.fullmatch(ruling["ref"]) is not None
     # 落成固定檢查＝強制：要嘛本人已裁示，要嘛是既有強制規則的 gate 盲點。
     if kind != "gate_blind_spot" and status == "not_required":
         errors.append("owner_ruling.required_for_kind")
-    if landed and not ((status == "approved" and text(ruling["ref"]))
+    if landed and not ((status == "approved" and ref_ok)
                        or (kind == "gate_blind_spot" and status == "not_required")):
         errors.append("landed_without_owner_ruling")
-    if status == "approved" and not text(ruling["ref"]):
+    if status == "approved" and not ref_ok:
         errors.append("owner_ruling.approved_without_ref")
+    if ruling["ref"] is not None and not ref_ok:
+        errors.append("owner_ruling.ref_format")
+    # 核實沒做完不能落地；gate 盲點的核實＝在 repo 真資料上重跑得出來，所以要有 live_case。
+    if landed and isinstance(check, dict) and check.get("status") != "done":
+        errors.append("landed_without_independent_check")
+    if landed and kind == "gate_blind_spot" and not loop["live_cases"]:
+        errors.append("blind_spot_without_live_case")
     if status == "pending" and stage not in ("candidate", "verified", "awaiting_owner"):
         errors.append("stage.ahead_of_ruling")
     if status == "rejected" and (stage != "rejected" or landed):
@@ -185,15 +195,25 @@ def check_loop(loop, repo):
     return sorted(set(errors))
 
 
+def code_in_source(path, code):
+    """檢查代碼要出現在非註解的程式行裡（帶引號），寫在 # 註解裡不算。"""
+    quoted = f'"{code}"'
+    return any(quoted in line and not line.lstrip().startswith("#")
+               for line in path.read_text(encoding="utf-8").splitlines())
+
+
 def count_optional_lessons(pattern, repo):
-    """每個發佈包各自算：trial／active 的可選教訓每領域筆數。"""
+    """每個發佈包各自算：trial／active 的可選教訓每領域筆數。讀不懂的檔回 None。"""
     counts = {}
     for name in sorted(glob.glob(str(repo / pattern))):
         per_domain = Counter()
-        for line in Path(name).read_text(encoding="utf-8").splitlines():
-            if not line.strip():
-                continue
-            row = json.loads(line)
+        try:
+            rows = [json.loads(line) for line in Path(name).read_text(encoding="utf-8").splitlines()
+                    if line.strip()]
+        except (OSError, ValueError):
+            counts[str(Path(name).relative_to(repo))] = None
+            continue
+        for row in rows:
             if isinstance(row, dict) and row.get("status") in ACTIVE_LESSON:
                 per_domain[str(row.get("domain"))] += 1
         counts[str(Path(name).relative_to(repo))] = dict(per_domain)
@@ -216,7 +236,9 @@ def check_registry(data, repo=ROOT):
     else:
         anchored(quota["authority"], repo, errors, "quota.authority")
         for counts in count_optional_lessons(quota["lesson_files"], repo).values():
-            if any(n > quota["per_domain"] for n in counts.values()):
+            if counts is None:
+                errors.append("quota.lesson_file_unreadable")
+            elif any(n > quota["per_domain"] for n in counts.values()):
                 errors.append("quota.domain_over_limit")
     loops = data["loops"]
     if not isinstance(loops, list):

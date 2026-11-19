@@ -44,6 +44,13 @@ class RealRegistryTests(unittest.TestCase):
         for negative in c084["negatives"]:
             self.assertIn(negative["expected"], lesson_loop.run_negative(negative))
 
+    def test_every_registered_negative_runs_and_is_caught(self):
+        # check 只比字串；這裡在 CI 裡把登記檔每個負件都實際跑一次。
+        for item in registry()["loops"]:
+            for negative in item["negatives"]:
+                with self.subTest(item["id"], negative=negative["name"]):
+                    self.assertIn(negative["expected"], lesson_loop.run_negative(negative) or [])
+
     def test_playbook_1b4_stops_at_owner_ruling(self):
         pending = loop(registry(), "LL-002")
         self.assertEqual(pending["owner_ruling"]["status"], "pending")
@@ -74,6 +81,44 @@ class RuleTests(unittest.TestCase):
         data = registry()
         loop(data, "LL-002")["owner_ruling"]["status"] = "approved"
         self.assertProblem(data, "LL-002", "owner_ruling.approved_without_ref")
+
+    def test_placeholder_ref_is_not_a_ruling(self):
+        # reviewer 第一輪 major：approved＋ref「TBD」不能掛檢查。
+        data = registry()
+        pending = loop(data, "LL-002")
+        pending["owner_ruling"].update(status="approved", ref="TBD")
+        pending["independent_check"]["status"] = "done"
+        pending["checks"] = copy.deepcopy(loop(data, "LL-001")["checks"])
+        loop(data, "LL-001")["checks"] = []
+        loop(data, "LL-001")["negatives"] = []
+        self.assertProblem(data, "LL-002", "landed_without_owner_ruling")
+        self.assertProblem(data, "LL-002", "owner_ruling.ref_format")
+        pending["owner_ruling"]["ref"] = "RS-99"
+        self.assertNotIn("landed_without_owner_ruling", problems(data).get("LL-002", []))
+
+    def test_landing_needs_finished_independent_check(self):
+        data = registry()
+        pending = loop(data, "LL-002")
+        pending["owner_ruling"].update(status="approved", ref="RS-99")
+        pending["stage"] = "approved"
+        pending["checks"] = [{"path": "research/improvement/portable/frames.py", "code": "F1.date_format"}]
+        self.assertProblem(data, "LL-002", "landed_without_independent_check")  # 狀態仍是 partial
+        data = registry()
+        loop(data, "LL-001")["independent_check"]["status"] = "pending"
+        self.assertProblem(data, "LL-001", "landed_without_independent_check")
+
+    def test_blind_spot_needs_live_case(self):
+        # reviewer 第一輪 major：自稱 gate 盲點免裁示，至少要能在 repo 真資料上重跑。
+        data = registry()
+        loop(data, "LL-001")["live_cases"] = []
+        self.assertProblem(data, "LL-001", "blind_spot_without_live_case")
+
+    def test_code_in_comment_does_not_count(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "gate.py"
+            path.write_text('# codes.append("F9.only_in_comment")\ncodes.append("F9.real")\n', encoding="utf-8")
+            self.assertFalse(lesson_loop.code_in_source(path, "F9.only_in_comment"))
+            self.assertTrue(lesson_loop.code_in_source(path, "F9.real"))
 
     def test_ruling_needed_for_non_blind_spot(self):
         data = registry()
@@ -186,6 +231,12 @@ class QuotaTests(unittest.TestCase):
         tmp, repo, data = self.build(rows)
         with tmp:
             self.assertEqual(problems(data, repo), {})
+
+    def test_broken_lesson_file_is_reported_not_crashed(self):
+        tmp, repo, data = self.build([])
+        with tmp:
+            (repo / "releases/9.9.9/payload/lessons.jsonl").write_text("{broken\n", encoding="utf-8")
+            self.assertIn("quota.lesson_file_unreadable", problems(data, repo).get("registry", []))
 
     def test_real_releases_are_within_quota(self):
         counts = lesson_loop.count_optional_lessons(REAL["optional_lesson_quota"]["lesson_files"], lesson_loop.ROOT)
