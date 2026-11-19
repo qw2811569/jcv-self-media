@@ -14,7 +14,7 @@ python3 research/improvement/portable/pilot_autorun.py --tag 重跑代號  # 真
 | 參數 | 用途 |
 | --- | --- |
 | `--steps 1,2` | 只跑指定步驟。步驟 2、4 要前一步已提交的狀態檔當附件 |
-| `--parent ID --base 分支` | 跑 2／4 而前一步不在這次時，指定已提交的父 checkpoint_id，並以含它的分支或 commit 當基準 |
+| `--parent ID --base 分支` | 跑第 2／4 步而對應的第 1／3 步未在本次執行時，指定已提交的父 checkpoint_id，並以含它的分支或 commit 當基準 |
 | `--branch 名稱` | 結果分支，必須是新的；預設 `pilot-autorun/<代號>` |
 | `--claude-model`／`--codex-model` | 預設 `opus`／codex 預設 |
 | `--timeout 秒` | 每步 CLI 上限，預設 900 |
@@ -23,9 +23,9 @@ python3 research/improvement/portable/pilot_autorun.py --tag 重跑代號  # 真
 
 1. 在拋棄式 git worktree（`.tmp/autorun/<代號>`，新分支）內工作，主 checkout 的分支與工作樹不動，也不 push。
 2. 附件與網頁版相同：步驟 1、3 只附 `releases/0.1.0-candidate/payload/pilot.md`；步驟 2、4 另加前一步已提交的 `checkpoint.json`、`state-receipt.json`。CLI 沒有上傳功能，所以逐檔內嵌在 prompt 裡。
-3. prompt 是 [TWO-PLATFORM.md](TWO-PLATFORM.md) 四段「整段貼」原文，程式執行時逐字讀取，不另抄；後面只加一行標明「自動重跑附註，非原文」的重跑代號，避免 ID 與舊紀錄重複。
+3. 程式逐字讀取 [TWO-PLATFORM.md](TWO-PLATFORM.md) 四段「整段貼」原文。後面的「自動重跑附註（非原文）」標示重跑代號和當步要交的方向、狀態。停點用新的 run_id 和 checkpoint_id。接手沿用父存檔的 run_id，另建 checkpoint_id，並確認唯一的 JSON 區塊交的是讀完六筆的 `complete` 存檔。
 4. Claude 側：`claude -p --model opus --tools "" --strict-mcp-config --setting-sources "" --disable-slash-commands --no-session-persistence`，空的暫存工作目錄，固定 system prompt（唯讀、不上網、只輸出一個 JSON 區塊）。OpenAI 側：`codex exec --sandbox read-only --ephemeral --ignore-user-config --ignore-rules --skip-git-repo-check -c web_search="disabled"`，一樣空暫存目錄，固定指示放在 prompt 開頭（codex 沒有 system prompt 參數）。
-5. 回答原樣交 `intake.py` 同一收件函式（原件由它以私密權限存進工作樹 `.tmp/feedback-intake/<收據>/original.bin`，不進 Git，也沒有別的副本）：平台補述 `claude-code-cli`／`codex-cli`，方向與平台不符（例如 Claude CLI 做了該 ChatGPT 做的接手）會被擋成 `conflict`。
+5. 回答原樣交 [`intake.py` 的收件流程](../portable/INTAKE.md)。自動重跑只收 checkpoint，若回件是一般研究回饋，留 `checkpoint_schema_required` 收據及私密原件，候選筆數為零。方向檢查把 `claude-code-cli` 算在 Claude 側，`codex-cli` 算在 OpenAI 側。收據和匯出的狀態檔保留 CLI 平台值，並標 `platform_identity=cli-proxy-run`。例如回件的方向是 `claude-to-chatgpt`，Claude 側交 `complete` 或 OpenAI 側交 `paused` 都會拒收為 `conflict`。
 6. 收到才 `export-state`，只提交該步的 `handoffs/<checkpoint_id>/` 兩個檔；下一步用這份已提交狀態當父。
 
 ## 結果怎麼看
@@ -37,7 +37,7 @@ python3 research/improvement/portable/pilot_autorun.py --tag 重跑代號  # 真
 1 正向停點 | claude-code-cli | 16.3 | received | committed | 3/3 | ff7c344e
 ```
 
-- 結束碼 0：所選步驟全部收件並提交；2：有步驟沒完成（看表最後一列）；1：沒開始（參數、基準、tag、worktree 衝突等，訊息在 stderr，不含來件內容）。
+- 結束碼 0 代表所選步驟全數收件並提交。CLI 執行失敗、收件被拒或回件不符當步要求時回 2，原因見結果表最後一列。命令列無法解析（例如 `--timeout` 填文字）也回 2，這時 stderr 有錯誤，沒有結果表。基準、工作樹或本機讀寫錯誤（例如 Git 提交失敗）造成流程中止時回 1，原因記在 stderr。
 - 「收件」欄是 `received`／`duplicate`、且「結果」欄是 `committed` 才算這一步過。`step_contract_mismatch:…` 是回件合規也收下了，但不是這一步該交的（例如第 2 步該交正向 complete 卻交了反向 paused、接手引用的父不是附件指定的那一份、全新停點重用了前面步驟的 run_id）：不匯出、不提交，原件留在私密收件區。`engine_error:…` 是 CLI 沒跑成功（額度、登入、逾時，只記結束碼，不貼輸出）；收件欄顯示 `needs_supplement`／`conflict`／`quarantined` 時，下一行「檢查代碼」就是原因，常見的 `invalid_json_or_structure` 是回答沒有唯一一個可解析 JSON、`checkpoint_parent_findings_changed` 是接手時改了父的觀察、`checkpoint_direction_platform_conflict` 是平台與方向不符。
 - 「缺口代碼」是 findings 中 limitation 帶 `B-…` 缺口代碼的筆數／總筆數。這只是可追溯性觀察，不是收件條件，也不評研究好壞；11/19 手動試用看過 ChatGPT 反向停點一筆都沒帶。
 - 收據在 worktree 的 `.tmp/feedback-intake/<收據>/`（私密，不開原件、不貼 PR）。被拒或隔離時原件仍保留。
@@ -57,7 +57,7 @@ CLI 代跑證明的是「收件 gate、父狀態保留、方向檢查、同一�
 
 - 隔離是實測過的最低限度：探針回報 `--setting-sources ""` 後看不到 CLAUDE.md、caveman、output style；但 Claude Code 仍把帳號的 `userEmail` 區塊放進 context（只送給同一個 Anthropic 帳號，不是外部服務）。11/19 手動第 4 步當時沒加 `--setting-sources ""`，全域 CLAUDE.md 可能有載入，那份結果要帶這個但書。
 - CLI 側多了一份固定 system prompt（要求唯一 JSON 區塊），網頁版沒有；不能說條件完全相同。
-- **Codex 側 2026-11-19 只做了乾跑**（命令只對照過 `codex exec --help`，codex-cli 0.167.2），`web_search="disabled"` 這個設定鍵與唯讀沙箱下的實際行為沒實測；額度預計 2026-11-24 03:12 重置後再真跑，第一次真跑請先 `--steps 2 --parent … --base …` 單步試，並核對結果表。
+- `1119a` 真跑時，Codex 第 2 步回傳了 `claude-to-chatgpt` 的 `paused`，且重用了第 1 步的 checkpoint_id，所以收件依正向停點規則拒絕了 OpenAI 側。遇到 `checkpoint_direction_platform_conflict` 時，平台、方向和狀態要一起核對。
 - 時間：收據的 `received_at` 是本機收件時鐘，不是 CLI 產出時間。
 - `candidate_count=0`、`research_adoption=false`、`pr_eligible=false` 全部不變；不改 PLAYBOOK、方法卡、rubric、skill 或已發布包。
 

@@ -17,6 +17,7 @@ import build
 import intake
 import pilot_autorun as autorun
 import pilot_projection as projection
+from test_intake import RELEASE as FEEDBACK_RELEASE, TRUSTED as FEEDBACK_RECEIPT, fake_feedback
 
 
 def git(repo, *args):
@@ -47,10 +48,11 @@ FAKE = textwrap.dedent('''\
         if "checkpoint.json" in files and mode != "wrong":
             data = json.loads(files["checkpoint.json"])
             parent = data["checkpoint_id"]
-            data.update(checkpoint_id="fake-" + tag + "-" + parent, parent_checkpoint_id=parent, state="complete",
-                        read_ids=template["read_ids"] + template["unread_ids"], unread_ids=[], next_step=None)
-            data["findings"] += [{"claim_id": c, "observation": "已接讀摘要。", "limitation": "缺官方原件（B-OFFICIAL-REV）。"}
-                                 for c in data["read_ids"][3:]]
+            if mode != "echo-parent":
+                data.update(checkpoint_id="fake-" + tag + "-" + parent, parent_checkpoint_id=parent, state="complete",
+                            read_ids=template["read_ids"] + template["unread_ids"], unread_ids=[], next_step=None)
+                data["findings"] += [{"claim_id": c, "observation": "已接讀摘要。", "limitation": "缺官方原件（B-OFFICIAL-REV）。"}
+                                     for c in data["read_ids"][3:]]
         else:
             data = template
             data.update(checkpoint_id="fake-" + tag + "-" + direction, run_id="run-" + tag + "-" + direction,
@@ -136,6 +138,28 @@ class AutorunTests(unittest.TestCase):
                        "--ephemeral", "web_search", "codex-cli", "claude-code-cli"):
             self.assertIn(needle, out)
 
+    def test_prompt_names_the_required_output_after_the_attachments(self):
+        prompts = autorun.card_prompts((build.ROOT / autorun.CARD).read_text())
+        for step in autorun.STEPS:
+            with self.subTest(step=step["n"]):
+                original = prompts[step["n"]]
+                files = [("pilot.md", b"input")]
+                if step["parent"]:
+                    files += [("checkpoint.json", b"parent"), ("state-receipt.json", b"receipt")]
+                prompt = autorun.build_prompt(step, original, "T1", files)
+                _, note = prompt.split("\n\n" + original + "\n\n", 1)
+                self.assertIn("direction=" + step["direction"], note)
+                self.assertIn("state=" + step["state"], note)
+                if step["parent"]:
+                    self.assertIn("run_id 沿用父存檔", note)
+                    self.assertIn("parent_checkpoint_id 填父存檔的 checkpoint_id", note)
+                    self.assertIn("新 checkpoint_id", note)
+                    self.assertIn("unread_ids=[]", note)
+                    self.assertNotIn("新 run_id", note)
+                else:
+                    self.assertIn("新 run_id", note)
+                    self.assertIn("parent_checkpoint_id=null", note)
+
     def test_four_steps_run_receive_export_and_commit_with_cli_labels(self):
         before = git(self.repo, "rev-parse", "HEAD")
         code, out, err = self.run_main("--branch", "pilot-autorun/T1")
@@ -171,6 +195,19 @@ class AutorunTests(unittest.TestCase):
         self.assertEqual(code, 0, out + err)
         self.assertEqual(json.loads(out.strip().splitlines()[-1])["steps"][0]["platform"], "codex-cli")
 
+    def test_mixed_steps_attach_the_given_reverse_parent(self):
+        code, out, err = self.run_main("--steps", "3", tag="R")
+        self.assertEqual((code, err), (0, ""), out)
+        parent = json.loads(out.strip().splitlines()[-1])["steps"][0]["checkpoint_id"]
+
+        code, out, err = self.run_main("--steps", "1,4", "--base", "pilot-autorun/R", "--parent", parent, tag="M")
+        self.assertEqual((code, err), (0, ""), out)
+        result = json.loads(out.strip().splitlines()[-1])
+        forward, resumed = result["steps"]
+        self.assertNotEqual(forward["checkpoint_id"], parent)
+        path = Path(result["worktree"]) / projection.AREA / "handoffs" / resumed["checkpoint_id"] / "checkpoint.json"
+        self.assertEqual(json.loads(path.read_bytes())["parent_checkpoint_id"], parent)
+
     def test_missing_parent_branch_exists_and_bad_steps_stop_before_any_cli_call(self):
         code, _, err = self.run_main("--branch", "pilot-autorun/C", "--steps", "2", tag="C")
         self.assertEqual(code, 1)
@@ -193,6 +230,52 @@ class AutorunTests(unittest.TestCase):
         row = json.loads(out.strip().splitlines()[-1])["steps"][0]
         self.assertEqual((row["outcome"], row["disposition"]), ("intake_rejected", "needs_supplement"))
         self.assertEqual(git(self.repo, "rev-list", "--count", "HEAD..pilot-autorun/G"), "0")
+
+    def test_codex_echoing_the_paused_parent_still_conflicts_and_exits_two(self):
+        # 1119a 第 2 步回了 schema 合規的正向停點，且沿用第 1 步的 checkpoint_id。
+        os.environ["FAKE_MODE"] = "echo-parent"
+        code, out, err = self.run_main()
+        self.assertEqual((code, err), (2, ""))
+        result = json.loads(out.strip().splitlines()[-1])
+        self.assertFalse(result["all_committed"])
+        first, rejected = result["steps"]
+        self.assertEqual(first["outcome"], "committed")
+        self.assertEqual(rejected["checkpoint_id"], first["checkpoint_id"])
+        self.assertEqual((rejected["platform"], rejected["disposition"], rejected["outcome"]),
+                         ("codex-cli", "conflict", "intake_rejected"))
+        self.assertEqual(rejected["errors"], ["checkpoint_direction_platform_conflict"])
+        self.assertEqual(len(self.calls()), 2)
+        self.assertEqual(git(self.repo, "rev-list", "--count", "HEAD..pilot-autorun/T1"), "1")
+
+    def test_feedback_instead_of_a_checkpoint_is_rejected_without_creating_a_candidate(self):
+        release_dir = self.repo / FEEDBACK_RELEASE.relative_to(build.ROOT)
+        shutil.copytree(FEEDBACK_RELEASE, release_dir)
+        git(self.repo, "add", str(release_dir))
+        git(self.repo, "commit", "-qm", "fixture feedback release", "--", str(release_dir))
+        feedback = fake_feedback()
+        feedback.update(platform="unknown", source_commit_sha=FEEDBACK_RECEIPT["source_commit_sha"])
+        raw = intake.encoded(feedback)
+        run_engine = autorun.run_engine
+
+        def answer(step, prompt, cfg):
+            if step["n"] == 2:
+                return raw.decode(), 0.1
+            return run_engine(step, prompt, cfg)
+
+        with mock.patch.object(autorun, "run_engine", side_effect=answer) as engine:
+            code, out, err = self.run_main()
+        self.assertEqual((code, err), (2, ""))
+        result = json.loads(out.strip().splitlines()[-1])
+        self.assertEqual([row["outcome"] for row in result["steps"]], ["committed", "intake_rejected"])
+        rejected = result["steps"][1]
+        self.assertEqual((rejected["disposition"], rejected["errors"]),
+                         ("needs_supplement", ["checkpoint_schema_required"]))
+        receipt_dir = Path(result["worktree"]) / ".tmp/feedback-intake" / rejected["receipt_id"]
+        receipt = json.loads((receipt_dir / "receipt.json").read_bytes())
+        self.assertEqual((receipt["platform_identity"], receipt["candidate_count"]), ("cli-proxy-run", 0))
+        self.assertEqual((receipt_dir / "candidates.jsonl").read_bytes(), b"")
+        self.assertEqual((receipt_dir / "original.bin").read_bytes(), raw)
+        self.assertEqual(engine.call_count, 2)
 
     def test_commit_failure_keeps_worktree_and_private_receipt(self):
         hook = self.repo / ".git" / "hooks" / "pre-commit"
