@@ -43,7 +43,7 @@ FACTORS = ("轉", "缺", "漲", "財")
 FIELDS = tuple(f"factors/{f}" for f in FACTORS) + ("valuation", "catalyst")
 # 歷史 provenance 原文，P4 規格說不參與計算；不拿現在的格式規則去掃它。
 HISTORY_KEYS = {"legacy", "legacyBasis"}
-DATE_KEYS = {"observedAt", "validUntil", "date", "periodEnd", "start", "end", "publicationDate"}
+DATE_KEYS = {"observedAt", "validUntil", "date", "periodEnd", "start", "end", "publicationDate", "effectiveFrom", "effectiveTo"}
 FINGERPRINT_KEYS = ("sha256", "renderedHtmlSha256", "wrapperSha256", "bodySha256", "rawSha256")
 # 前向參照／待補標記：交件 bytes 裡出現就是「懸空」。未知要用 schema 哨兵＋陳述已知事實的
 # reason＋到期重查日表達，而不是寫「待補」。
@@ -51,11 +51,13 @@ MARKER = re.compile(r"待補|待查|待取|待核|待定|後補查|PENDING|\bpen
 # gapStatus 的 "pending" 是 P4 schema 明定的未知哨兵，不是懸空標記。
 SENTINEL_KEYS = {"gapStatus"}
 SHA_RE = re.compile(r"^[0-9a-f]{64}$")
-DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$", re.ASCII)
+# 用 \Z 不用 $：Python 的 $ 會放過結尾多一個換行，P4 的 Ajv（JS RegExp）不會。
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}\Z", re.ASCII)
 
 GROUPS = OrderedDict([
     ("INTEGRITY", "交件 bytes 完整性（manifest／SHA）"),
     ("SCHEMA", "P4 固定 schema 不接受"),
+    ("P4RULE", "P4 收件程式在 schema 之外的硬拒收（judgment-validation.mjs）"),
     ("SENTINEL", "未知值的寫法不合法（null／false／0／空字串冒充）"),
     ("VALIDITY", "效期／觀測日缺漏或不合理"),
     ("TRACE", "欄位值回溯不到 RS 端來源"),
@@ -101,6 +103,14 @@ def strict_json(raw):
     return json.loads(raw.decode("utf-8"), object_pairs_hook=pairs, parse_constant=bad_constant)
 
 
+def obj(value):
+    return value if isinstance(value, dict) else {}
+
+
+def arr(value):
+    return value if isinstance(value, list) else []
+
+
 def real_date(text):
     if not isinstance(text, str) or not DATE_RE.match(text):
         return None
@@ -121,13 +131,13 @@ def load_pin(path):
         pin = strict_json(Path(path).read_bytes())
     except (OSError, ValueError) as error:
         raise Refused("PIN_UNREADABLE", f"pin 檔讀不到或不是合法 JSON：{error}")
-    entries = [pin.get("spec")] + list((pin.get("schemas") or {}).values())
+    entries = [pin.get("spec"), pin.get("rules")] + list((pin.get("schemas") or {}).values())
     ok = (isinstance(pin.get("commit"), str) and re.fullmatch(r"[0-9a-f]{40}", pin["commit"])
           and set(pin.get("schemas") or {}) == {"rubric", "judgment"}
           and all(isinstance(e, dict) and isinstance(e.get("path"), str) and SHA_RE.match(str(e.get("sha256")))
                   and isinstance(e.get("bytes"), int) for e in entries))
     if not ok:
-        raise Refused("PIN_MALFORMED", "pin 檔缺 commit（40 碼）、spec 或 rubric／judgment schema 的 path／sha256／bytes")
+        raise Refused("PIN_MALFORMED", "pin 檔缺 commit（40 碼）、spec、rules 或 rubric／judgment schema 的 path／sha256／bytes")
     return pin
 
 
@@ -143,7 +153,8 @@ def load_p4(repo, pin, requested_commit=None):
     if resolved.returncode != 0 or resolved.stdout.decode().strip() != commit:
         raise Refused("P4_COMMIT_MISSING", f"P4 repo 裡找不到 pin 的 commit {commit}（請在 P4 repo 唯讀 fetch，不要改 pin）")
     out = {"commit": commit, "repo": repo}
-    for name, entry in [("spec", pin["spec"])] + sorted(pin["schemas"].items()):
+    # rules＝P4 收件程式 judgment-validation.mjs：gate 照它補 schema 之外的硬拒收，它變了也要拒用。
+    for name, entry in [("spec", pin["spec"]), ("rules", pin["rules"])] + sorted(pin["schemas"].items()):
         shown = git(repo, "show", f"{commit}:{entry['path']}")
         if shown.returncode != 0:
             raise Refused("P4_PATH_MISSING", f"P4 {commit[:12]} 沒有 {entry['path']}")
@@ -152,7 +163,7 @@ def load_p4(repo, pin, requested_commit=None):
             raise Refused("P4_SCHEMA_DRIFT",
                           f"{entry['path']} 在 P4 {commit[:12]} 的 SHA {sha(raw)}／{len(raw)} bytes 與 pin "
                           f"{entry['sha256']}／{entry['bytes']} 不同；拒用，不自動更新 pin")
-        if name == "spec":
+        if name in ("spec", "rules"):
             continue
         try:
             out[name] = Validator(strict_json(raw))
@@ -219,6 +230,18 @@ def check_integrity(directory, files, pin, report):
     for role, item in files.items():
         if role != "manifest" and item["name"] not in listed:
             report.add("INTEGRITY", "UNLISTED_FILE", item["name"], "", "要交的檔案沒有列進 manifest.files，P4 收不到它的 SHA")
+    checked = {item["name"] for item in files.values()}
+    for path in listed:
+        target = directory / path
+        if path in checked or not path.endswith(".json") or not target.is_file():
+            continue
+        try:
+            kind = obj(strict_json(target.read_bytes())).get("schema")
+        except (UnicodeDecodeError, ValueError):
+            continue
+        if kind in ("imap.judgment/v2", "imap.rubric/v1"):
+            report.add("INTEGRITY", "UNCHECKED_DELIVERABLE", path, "",
+                       f"manifest 列了 {kind} 的檔案卻沒被檢查（檔名不是預設）；用 --judgment 指定或改名，不能只驗其他檔就給綠燈")
     sums = directory / "SHA256SUMS"
     if sums.is_file():
         for line in sums.read_text(encoding="utf-8").splitlines():
@@ -338,9 +361,9 @@ def check_sentinels(name, i, field, value, report):
         elif level == 0 and not isinstance(level, bool) and "gapStatus" not in value:
             report.add("SENTINEL", "ZERO_WITHOUT_GAPSTATUS", name, where,
                        "level 0 沒帶 gapStatus：P4 規格要求 0 必帶 gapStatus，否則分不出『查過是反作用』還是『沒查』")
-        elif gap == "pending" and level not in (0, None):
-            report.add("SENTINEL", "PENDING_WITH_LEVEL", name, where,
-                       f"gapStatus=pending 卻給 level {level!r}：待驗只能是 0，否則等於把未知算分")
+        elif level == 0.5 and not isinstance(level, bool) and "gapStatus" not in value:
+            report.add("SENTINEL", "HALF_WITHOUT_GAPSTATUS", name, where,
+                       "level 0.5 沒帶 gapStatus：P4 規格要求 0／0.5 保留 gapStatus（歷史判斷包一律帶 outlook 或 pending）")
         elif level == 0 and gap in ("opposing", "not_applicable", "outlook") and not value.get("sources"):
             report.add("SENTINEL", "ZERO_WITHOUT_EVIDENCE", name, where,
                        f"level 0／{gap} 是判定，卻沒有任何來源：沒查就寫 0 是冒充，未知請用 gapStatus pending")
@@ -381,6 +404,8 @@ def check_trace(jname, ename, i, code, field, value, entry, ctx, report):
     if entry is None:
         report.add("TRACE", "NO_EVIDENCE_ENTRY", ename, where, "field-evidence.json 沒有這個欄位的來源定位")
         return
+    if not isinstance(entry.get("status"), str) or not entry["status"].strip():
+        report.add("TRACE", "EVIDENCE_STATUS_MISSING", ename, where, "來源定位缺 status，看不出這筆查到什麼程度")
     if entry.get("code") != code:
         report.add("G1", "EVIDENCE_CODE_MISMATCH", ename, where,
                    f"來源定位的公司 {entry.get('code')!r} 與判斷包代表股 {code!r} 不同")
@@ -444,7 +469,7 @@ def check_trace(jname, ename, i, code, field, value, entry, ctx, report):
                    f"欄位效期 {until} 比最早到期的來源 {min(source_untils)} 還長；效期要取來源與最早重驗點")
     # 判斷包裡列的每份來源都要在 RS 端定位得到。
     bundle_keys = []
-    for j, source in enumerate(value.get("sources") or []):
+    for j, source in enumerate(arr(value.get("sources"))):
         key = source_key(source) if isinstance(source, dict) else None
         if key in bundle_keys:
             report.add("G2", "DUPLICATE_SOURCE", jname, f"{where}/sources/{j}", "判斷包同一欄位重複列同一來源")
@@ -476,8 +501,11 @@ def check_judgment(files, ctx, report):
         sweep_strings(ename, evidence["data"], report)
         if evidence["data"].get("bundleId") != data.get("bundleId"):
             report.add("G1", "BUNDLE_ID_MISMATCH", ename, "/bundleId", "來源定位的 bundleId 與判斷包不同")
-        for k, entry in enumerate(evidence["data"].get("entries") or []):
-            pointer = entry.get("pointer") if isinstance(entry, dict) else None
+        for k, entry in enumerate(arr(evidence["data"].get("entries"))):
+            if not isinstance(entry, dict):
+                report.add("TRACE", "EVIDENCE_MALFORMED", ename, f"/entries/{k}", "來源定位不是物件")
+                continue
+            pointer = entry.get("pointer")
             if pointer in entries:
                 report.add("G1", "DUPLICATE_POINTER", ename, f"/entries/{k}", f"{pointer} 有兩筆來源定位，不知道哪筆算數")
             entries.setdefault(pointer, entry)
@@ -490,12 +518,13 @@ def check_judgment(files, ctx, report):
                    f"判斷包綁 {data.get('rubricVersion')!r}，同包 rubric 是 {rubric.get('version')!r}")
     expected = set()
     directions = data.get("directions") if isinstance(data.get("directions"), list) else []
+    check_p4_rules(jname, data, report)
     for i, direction in enumerate(directions):
         if not isinstance(direction, dict):
             continue
-        code = (direction.get("representative") or {}).get("code")
+        code = obj(direction.get("representative")).get("code")
         for field in FIELDS:
-            node = direction.get("factors", {}).get(field.split("/")[1]) if field.startswith("factors/") else direction.get(field)
+            node = obj(direction.get("factors")).get(field.split("/")[1]) if field.startswith("factors/") else direction.get(field)
             if not isinstance(node, dict):
                 continue
             pointer = f"/directions/{i}/{field}"
@@ -507,6 +536,45 @@ def check_judgment(files, ctx, report):
             report.add("G3", "ORPHAN_EVIDENCE", ename, str(pointer), "來源定位指向判斷包裡不存在的欄位")
     check_based_on(data, jname, ctx, report)
     check_financial(files, directions, report)
+
+
+P4_DATE_KEYS = ("observedAt", "validUntil", "periodEnd", "date", "start", "end", "effectiveFrom", "effectiveTo")
+
+
+def check_p4_rules(name, data, report):
+    """照 P4 pin commit 的 judgment-validation.mjs，補 schema 之外的硬拒收（P4 收件時丟 TypeError／RangeError）。"""
+    for path, node in walk(data):
+        if not isinstance(node, dict):
+            continue
+        where = ptr(path) if path else ""
+        for key in P4_DATE_KEYS:
+            value = node.get(key)
+            if isinstance(value, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", value, re.ASCII) and real_date(value) is None:
+                report.add("P4RULE", "P4_INVALID_CALENDAR_DATE", name, f"{where}/{key}", f"{value} 不是存在的日期，P4 會丟 invalid calendar date")
+        pairs = (("observedAt", "validUntil", "observedAt 晚於 validUntil"), ("start", "end", "window start 晚於 end"),
+                 ("effectiveFrom", "effectiveTo", "effectiveFrom 晚於 effectiveTo"))
+        for a, b, message in pairs:
+            if node.get(a) and node.get(b) and isinstance(node[a], str) and isinstance(node[b], str) and node[a] > node[b]:
+                report.add("P4RULE", "P4_DATE_ORDER", name, where, message)
+        if isinstance(node.get("validUntil"), str) and node["validUntil"]:
+            for j, source in enumerate(arr(node.get("sources"))):
+                until = obj(source).get("validUntil")
+                if isinstance(until, str) and until and node["validUntil"] > until:
+                    report.add("P4RULE", "P4_PARENT_EXCEEDS_SOURCE", name, f"{where}/validUntil",
+                               f"欄位效期 {node['validUntil']} 晚於判斷包第 {j} 筆來源自己的效期 {until}，P4 會丟 parent validUntil exceeds source validity")
+    if not isinstance(data, dict) or data.get("schema") != "imap.judgment/v2":
+        return
+    seen = set()
+    for i, direction in enumerate(arr(data.get("directions"))):
+        direction = obj(direction)
+        ident = direction.get("id")
+        if ident in seen:
+            report.add("P4RULE", "P4_DUPLICATE_DIRECTION_ID", name, f"/directions/{i}/id", f"direction id {ident!r} 重複，P4 會拒收")
+        seen.add(ident)
+        code = obj(direction.get("representative")).get("code")
+        if code not in arr(direction.get("members")):
+            report.add("P4RULE", "P4_REPRESENTATIVE_NOT_MEMBER", name, f"/directions/{i}/representative",
+                       f"代表股 {code!r} 不在 members，P4 會拒收")
 
 
 def check_based_on(data, jname, ctx, report):
@@ -529,9 +597,11 @@ def check_financial(files, directions, report):
     sweep_strings(fname, fin["data"], report)
     periods = (((rubric or {}).get("financialFactor") or {}).get("periods") or {}) if isinstance(rubric, dict) else {}
     values = {}
-    for c, company in enumerate(fin["data"].get("companies") or []):
+    for c, company in enumerate(arr(fin["data"].get("companies"))):
+        company = obj(company)
         code = company.get("code")
-        for k, field in enumerate(company.get("fields") or []):
+        for k, field in enumerate(arr(company.get("fields"))):
+            field = obj(field)
             at = f"/companies/{c}/fields/{k}"
             if field.get("entity", code) != code:
                 report.add("G1", "ENTITY_MISMATCH", fname, at, f"欄位 entity {field.get('entity')!r} 與公司 {code!r} 不同")
@@ -556,8 +626,9 @@ def check_financial(files, directions, report):
             return None, None
 
     for i, direction in enumerate(directions):
-        code = (direction.get("representative") or {}).get("code")
-        factor = (direction.get("factors") or {}).get("財")
+        direction = obj(direction)
+        code = obj(direction.get("representative")).get("code")
+        factor = obj(direction.get("factors")).get("財")
         if not isinstance(factor, dict) or not any(k[0] == code for k in values):
             continue
         metrics = ("netRevenue", "netProfit") if (code, "netRevenue", p_from) in values else ("operatingProfit",)
@@ -594,6 +665,9 @@ def check_rubric(files, report):
         if isinstance(changes, list) else set()
     sweep_strings(r["name"], changes, report, exempt=exempt)
     ruling = r["data"].get("ownerRuling")
+    if isinstance(ruling, str) and not ruling.strip():
+        report.add("SENTINEL", "EMPTY_STRING", r["name"], "/ownerRuling", "ownerRuling 只有空白：P4 只允許本人裁示或待件標記")
+    check_p4_rules(r["name"], r["data"], report)
     if isinstance(ruling, str) and MARKER.search(ruling):
         report.notes.append(f"rubric.ownerRuling={ruling!r}：P4 規格允許候選留待件標記，由本人填入，不算懸空")
 
@@ -628,6 +702,10 @@ def run(package, p4_repo=DEFAULT_P4_REPO, pin_path=DEFAULT_PIN, p4_commit=None, 
         check_judgment(files, dict(p4=p4, require_claims=require_claim_ids, ledger=ledger), report)
     except Refused as refused:
         return EXIT_REFUSED, dict(verdict="REFUSED", code=refused.code, message=refused.message, findings=[], notes=[])
+    except Exception as error:  # noqa: BLE001 — 出錯不能被讀成「擋下」或「通過」
+        return EXIT_REFUSED, dict(verdict="REFUSED", code="GATE_INTERNAL_ERROR", findings=[], notes=[],
+                                  message=f"gate 處理交件時出錯（{type(error).__name__}: {error}）；沒有完成檢查，"
+                                          "先把交件結構修到 P4 schema 的形狀，仍出錯就回報 gate 問題")
     verdict = "REJECTED" if report.findings else "PASS"
     result = dict(verdict=verdict, p4Commit=pin["commit"], package=str(package),
                   checked=sorted(item["name"] for role, item in files.items() if role != "manifest"),

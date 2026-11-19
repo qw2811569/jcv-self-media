@@ -7,6 +7,12 @@
     "sha256": "4be81e24c196a9a2a6ef86c52b33eb37ff05baa1633979a040c7a1879b37cec5",
     "bytes": 13864
   },
+  "rules": {
+    "path": "lecture/新手投資講座/industry-map/lib/judgment-validation.mjs",
+    "sha256": "289503bfad1a21873672351ac3eccf87cd2c2e6a93b8e66e2a93df3dcd54ef96",
+    "bytes": 2605,
+    "note": "P4 收件程式；gate 照它補 schema 之外的硬拒收（日期、效期順序、來源效期、direction id 重複、代表股須在 members）"
+  },
   "schemas": {
     "rubric": {
       "path": "lecture/新手投資講座/industry-map/schema/rubric-2027-q1.schema.json",

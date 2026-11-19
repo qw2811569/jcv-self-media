@@ -11,7 +11,8 @@ JSON 語意要點：
 - `const`／`enum` 比較時 bool 與數字不同（Python 的 True == 1、False == 0，
   但 JSON 的 false 不等於 0；P4 的 level enum [0, 0.5, 1] 不能讓 false 混過）。
 - 1 與 1.0 視為相等（JSON number 沒有整數／浮點之分）。
-- `pattern` 用 re.ASCII，讓 `\\d` 只匹配 0-9（與 ECMA-262 相同）。
+- `pattern` 用 re.ASCII，讓 `\\d` 只匹配 0-9；`$` 換成 `\\Z`（見 js_anchor），與 P4 用的
+  Ajv（ECMA-262 RegExp）同語意。
 """
 
 import re
@@ -22,6 +23,30 @@ SUPPORTED = ANNOTATIONS | {
     "additionalProperties", "pattern", "minLength", "maxLength", "minItems", "maxItems",
     "items", "minimum", "maximum", "anyOf", "oneOf", "allOf", "not", "if", "then", "else",
 }
+
+
+def js_anchor(pattern):
+    """把未跳脫、不在字元類別裡的 `$` 換成 `\\Z`：JS（P4 的 Ajv）的 `$` 只認真正結尾，
+    Python 的 `$` 會放過結尾多一個換行（"3231\\n" 會符合 ^[0-9A-Z]{4,6}$）。"""
+    out, escaped, in_class = [], False, False
+    for char in pattern:
+        if escaped:
+            out.append(char)
+            escaped = False
+        elif char == "\\":
+            out.append(char)
+            escaped = True
+        elif in_class:
+            out.append(char)
+            in_class = char != "]"
+        elif char == "[":
+            out.append(char)
+            in_class = True
+        elif char == "$":
+            out.append("\\Z")
+        else:
+            out.append(char)
+    return "".join(out)
 
 
 class SchemaUnsupported(Exception):
@@ -95,7 +120,7 @@ class Validator:
                 raise SchemaUnsupported(f"{'/'.join(where)}: only local '#/...' $ref supported, got {ref!r}")
             self._resolve(ref)
         if "pattern" in schema:
-            re.compile(schema["pattern"], re.ASCII)
+            re.compile(js_anchor(schema["pattern"]), re.ASCII)
         if "type" in schema:
             for name in schema["type"] if isinstance(schema["type"], list) else [schema["type"]]:
                 is_type(None, name)
@@ -150,7 +175,7 @@ class Validator:
                 add("minLength", f"字串至少 {schema['minLength']} 字，實際 {len(value)}")
             if "maxLength" in schema and len(value) > schema["maxLength"]:
                 add("maxLength", f"字串至多 {schema['maxLength']} 字，實際 {len(value)}")
-            if "pattern" in schema and not re.search(schema["pattern"], value, re.ASCII):
+            if "pattern" in schema and not re.search(js_anchor(schema["pattern"]), value, re.ASCII):
                 add("pattern", f"格式不符 /{schema['pattern']}/，實際是 {short(value)}")
         if isinstance(value, (int, float)) and not isinstance(value, bool):
             if "minimum" in schema and value < schema["minimum"]:

@@ -200,6 +200,7 @@ def build_fake_p4(root):
         REAL_PIN["schemas"]["judgment"]["path"]: json.dumps(FAKE_JUDGMENT_SCHEMA).encode(),
         REAL_PIN["schemas"]["rubric"]["path"]: json.dumps(FAKE_RUBRIC_SCHEMA).encode(),
         "fake/based-on.json": b'{"fake": true}\n',
+        REAL_PIN["rules"]["path"]: b"// fake rules for gate tests\n",
     }
     for rel, raw in contents.items():
         (repo / rel).parent.mkdir(parents=True, exist_ok=True)
@@ -211,7 +212,7 @@ def build_fake_p4(root):
     def entry(rel):
         return dict(path=rel, sha256=sha(contents[rel]), bytes=len(contents[rel]))
 
-    pin = dict(pinVersion=1, commit=commit, spec=entry(REAL_PIN["spec"]["path"]),
+    pin = dict(pinVersion=1, commit=commit, spec=entry(REAL_PIN["spec"]["path"]), rules=entry(REAL_PIN["rules"]["path"]),
                schemas=dict(judgment=entry(REAL_PIN["schemas"]["judgment"]["path"]),
                             rubric=entry(REAL_PIN["schemas"]["rubric"]["path"])))
     pin_path = root / "fake-pin.json"
@@ -241,6 +242,13 @@ class ValidatorTests(unittest.TestCase):
 
     def test_pattern_digits_are_ascii_only(self):
         self.assertFalse(Validator({"type": "string", "pattern": r"^\d{4}$"}).is_valid("２０２７"))
+
+    def test_pattern_dollar_is_true_end_like_ajv(self):
+        # reviewer 抓到：Python 的 $ 會放過結尾換行，P4 的 Ajv 不會。
+        v = Validator({"type": "string", "pattern": r"^[0-9A-Z]{4,6}$"})
+        self.assertTrue(v.is_valid("3231"))
+        self.assertFalse(v.is_valid("3231\n"))
+        self.assertTrue(Validator({"type": "string", "pattern": r"^a[$]b$"}).is_valid("a$b"))
 
     def test_oneof_reports_closest_branch(self):
         v = Validator({"oneOf": [
@@ -368,6 +376,54 @@ class FakeP4GateTests(unittest.TestCase):
         edit(self.pkg, "judgment.json", mutate)
         code, result = self.run_gate()
         self.assertTrue({"ZERO_AS_UNKNOWN", "EMPTY_STRING"} <= codes(result), gate.render(result))
+
+    def test_half_without_gapstatus_rejected_but_half_pending_allowed(self):
+        # P4 歷史判斷包 c 有 8 筆 0.5＋pending，是合法寫法；0.5 不帶 gapStatus 則違反規格。
+        def mutate(j):
+            j["directions"][0]["factors"]["轉"].update(level=0.5, gapStatus="pending",
+                                                       sources=[dict(label="x", url=SYN_URL.format(code="3231", field="t"))])
+        edit(self.pkg, "judgment.json", mutate)
+        self.assertNotIn("HALF_WITHOUT_GAPSTATUS", codes(self.run_gate()[1]))
+        edit(self.pkg, "judgment.json", lambda j: j["directions"][0]["factors"]["轉"].pop("gapStatus"))
+        self.assertIn("HALF_WITHOUT_GAPSTATUS", codes(self.run_gate()[1]))
+
+    # --- P4 收件程式在 schema 之外的硬拒收（reviewer major 1） ---
+    def test_p4_hard_rules_duplicate_id_member_and_source_validity(self):
+        def mutate(j):
+            j["directions"][1]["id"] = j["directions"][0]["id"]
+            j["directions"][2]["members"] = ["9999"]
+            j["directions"][3]["catalyst"]["sources"][0]["validUntil"] = "2027-01-10"
+        edit(self.pkg, "judgment.json", mutate)
+        found = codes(self.run_gate()[1])
+        self.assertTrue({"P4_DUPLICATE_DIRECTION_ID", "P4_REPRESENTATIVE_NOT_MEMBER", "P4_PARENT_EXCEEDS_SOURCE"} <= found, found)
+
+    def test_wrong_shapes_do_not_crash_into_a_verdict(self):
+        def mutate(j):
+            j["directions"][0]["representative"] = "3231"
+            j["directions"][1]["factors"] = []
+        edit(self.pkg, "judgment.json", mutate)
+        edit(self.pkg, "financial-inputs.json", lambda f: f["companies"].append("bad"))
+        code, result = self.run_gate()
+        self.assertIn(code, (1, 2))
+        self.assertNotEqual(result["verdict"], "PASS")
+
+    def test_owner_ruling_blank_and_missing_status(self):
+        edit(self.pkg, "rubric.json", lambda r: r.update(ownerRuling="  "))
+        edit(self.pkg, "field-evidence.json", lambda e: e["entries"][0].pop("status"))
+        found = codes(self.run_gate()[1])
+        self.assertTrue({"EMPTY_STRING", "EVIDENCE_STATUS_MISSING"} <= found, found)
+
+    def test_renamed_judgment_is_not_silently_skipped(self):
+        (self.pkg / "judgment.json").rename(self.pkg / "research-judgment.json")
+        manifest = json.loads((self.pkg / "manifest.json").read_text(encoding="utf-8"))
+        for record in manifest["files"]:
+            if record["path"] == "judgment.json":
+                record["path"] = "research-judgment.json"
+        dump(self.pkg / "manifest.json", manifest)
+        code, result = self.run_gate()
+        self.assertEqual(code, 1)
+        self.assertIn("UNCHECKED_DELIVERABLE", codes(result))
+        self.assertEqual(self.run_gate(judgment_name="research-judgment.json")[0], 0)
 
     def test_opposing_zero_without_sources_is_rejected(self):
         def mutate(j):
@@ -531,6 +587,13 @@ class RealP4GateTests(unittest.TestCase):
         pkg = make_positive(self.tmp / "pkg")
         code, result = gate.run(pkg)
         self.assertEqual((code, result["findings"]), (0, []), gate.render(result))
+
+    def test_trailing_newline_rejected_like_ajv(self):
+        pkg = make_positive(self.tmp / "pkg")
+        edit(pkg, "judgment.json", lambda j: j.update(bundleId=j["bundleId"] + "\n"))
+        code, result = gate.run(pkg)
+        self.assertEqual(code, 1)
+        self.assertTrue(any(f["group"] == "SCHEMA" and f["path"] == "/bundleId" for f in result["findings"]), gate.render(result))
 
     def test_gate_catches_what_schema_lets_through(self):
         pkg = make_positive(self.tmp / "pkg")

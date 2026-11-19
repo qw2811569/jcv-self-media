@@ -22,6 +22,8 @@ python3 research/scripts/research/check_p4_handoff.py \
 
 P4 repo 預設讀 `/home/chenkuichen/app/jcv-courses`。別台機器可用 `RS_P4_REPO=<路徑>` 換位置，pin 不會跟著換。gate 只執行 `git rev-parse` 與 `git show <pin commit>:<path>`，不改 P4、不 fetch、不跑 P4 的 pipeline。
 
+P4 收件時實際做兩層檢查：先用 Ajv 跑 schema，再由 `lib/judgment-validation.mjs` 做 schema 之外的硬拒收。gate 兩層都比照：schema 用內建的標準庫子集跑，硬拒收照該檔在 pin commit 的內容逐條補上（輸出歸在 P4RULE 類別）。
+
 ## 交件目錄要有什麼
 
 | 檔案 | 必要性 | gate 怎麼用 |
@@ -37,14 +39,16 @@ P4 repo 預設讀 `/home/chenkuichen/app/jcv-courses`。別台機器可用 `RS_P
 
 ## 未知值怎麼寫才合法
 
-P4 schema 不收 null。下面的寫法依 P4 規格（`2026-11-22-2027-adoption-chain.md`「給研究層的確定交件格式」），除此之外的未知寫法都會被擋。
+P4 schema 不收 null。下面的寫法依 P4 規格（`2026-11-22-2027-adoption-chain.md`「給研究層的確定交件格式」）與 P4 歷史判斷包 `2026-10-09-c.json` 的實際寫法，除此之外的未知寫法都會被擋。
 
 | 欄位 | 未知的合法寫法 | 會被當成冒充而擋下的寫法 |
 | --- | --- | --- |
-| 因子（轉／缺／漲／財） | `level: 0` 加上 `gapStatus: "pending"`，reason 寫已查到什麼，observedAt、validUntil 填真實日期（validUntil 就是重查到期日） | `level: null`；`level: 0` 沒帶 gapStatus；`pending` 卻給 0.5／1；`opposing`／`not_applicable`／`outlook` 的 0 沒附來源 |
+| 因子（轉／缺／漲／財） | `level: 0` 加上 `gapStatus: "pending"`，reason 寫已查到什麼，observedAt、validUntil 填真實日期（validUntil 就是重查到期日） | `level: null`；`level: 0` 或 `0.5` 沒帶 gapStatus；`opposing`／`not_applicable`／`outlook` 的 0 沒附來源。`0.5` 加 `pending` 是合法的判定寫法（歷史判斷包有 8 筆），不算未知 |
 | valuation | `method: "none"`、`comparable: false`、`quality: null`、reason | 數字留 null、EPS 填 `"0"`、`comparable: null`、非 none 分支的 `comparable: false` 卻沒有任何來源 |
 | catalyst | **沒有未知哨兵**：event／dated／profitLink 必須查證後填 true／false | 填 null；填 false 卻沒有本輪查核來源（P4 會讀成「查過，確定沒有」） |
 | 任何文字欄 | 寫已知事實，例如「截至觀測日查無 2027Q1 具名原件」 | 空字串、只有空白；「待補」「待查」「待核」「PENDING」「TBD」「後補查」這類前向標記 |
+
+「待補」這類標記一律擋，這條比 P4 規格嚴：P4 規格「catalyst 與來源」那列寫「未知日期寫待補」，但 P4 schema 的日期欄只收 `YYYY-MM-DD`，寫不進「待補」。所以 gate 要求未知日期就不填該欄（來源的 `date` 是選填），把查核狀態寫進 reason。這一句是否要 P4 釐清，交 Assistant 轉 P4。
 
 唯一的例外是 `rubric.ownerRuling`，以及 `changesFromPrevious` 中 `field` 為 `ownerRuling` 的那一筆 `to`。P4 規格寫明這欄由本人真實裁示填入，候選可以留待件標記，所以 gate 只在輸出最後加一行註記，不擋。`legacy`、`legacyBasis` 是 9/29 歷史原文，P4 規格說不參與計算，gate 不掃。
 
@@ -61,11 +65,12 @@ P4 schema 不收 null。下面的寫法依 P4 規格（`2026-11-22-2027-adoption
 
 | 類別 | 常見代碼 | 怎麼修 |
 | --- | --- | --- |
-| INTEGRITY 完整性 | `BYTES_DRIFT`、`UNLISTED_FILE`、`MANIFEST_P4_SOURCE_MISMATCH` | 改過內容要重算 manifest SHA；要交的檔都列進 `files`；manifest 宣告的 P4 規格要是 pin 那一份 |
+| INTEGRITY 完整性 | `BYTES_DRIFT`、`UNLISTED_FILE`、`UNCHECKED_DELIVERABLE`、`MANIFEST_P4_SOURCE_MISMATCH` | 改過內容要重算 manifest SHA；要交的檔都列進 `files`；判斷包檔名不是預設就用 `--judgment` 指定；manifest 宣告的 P4 規格要是 pin 那一份 |
 | SCHEMA | `SCHEMA_TYPE`、`SCHEMA_ENUM`、`SCHEMA_ONEOF`… | 照訊息補 P4 必填欄或改型別。oneOf 會依最接近的估值分支列出缺口 |
+| P4RULE P4 收件硬拒收 | `P4_DUPLICATE_DIRECTION_ID`、`P4_REPRESENTATIVE_NOT_MEMBER`、`P4_PARENT_EXCEEDS_SOURCE`、`P4_DATE_ORDER`、`P4_INVALID_CALENDAR_DATE` | direction id 不重複；代表股要在 members；欄位效期不能晚於判斷包裡任何一份來源自己的 validUntil；observedAt 不晚於 validUntil |
 | SENTINEL 冒充 | `UNKNOWN_AS_NULL`、`ZERO_WITHOUT_GAPSTATUS`、`FALSY_WITHOUT_CHECK`、`ZERO_AS_UNKNOWN`、`EMPTY_STRING` | 改用上表的合法未知寫法；判定為 false／0 就附本輪查核來源 |
 | VALIDITY 效期 | `EMPTY_VALIDITY`、`SOURCE_VALIDITY_EMPTY`、`INVALID_DATE`、`VALIDITY_BEFORE_OBSERVED` | 欄位與每份來源都填真實日期；validUntil 不能早於觀測日 |
-| TRACE 回溯 | `NO_EVIDENCE_ENTRY`、`DETERMINED_WITHOUT_SOURCE`、`BUNDLE_SOURCE_UNTRACED`、`SOURCE_WITHOUT_FINGERPRINT`、`BASED_ON_MISSING` | 補 field-evidence 定位與原件指紋；basedOn 要指 P4 固定 commit 裡真的有的檔案 |
+| TRACE 回溯 | `NO_EVIDENCE_ENTRY`、`EVIDENCE_STATUS_MISSING`、`DETERMINED_WITHOUT_SOURCE`、`BUNDLE_SOURCE_UNTRACED`、`SOURCE_WITHOUT_FINGERPRINT`、`BASED_ON_MISSING` | 補 field-evidence 定位與原件指紋；basedOn 要指 P4 固定 commit 裡真的有的檔案 |
 | G1 口徑衝突 | `VALIDITY_MISMATCH`、`VALIDITY_EXCEEDS_SOURCE`、`FINANCIAL_FACTOR_CONFLICT`、`METRIC_CONFLICT`、`RUBRIC_VERSION_MISMATCH`、`EVIDENCE_CODE_MISMATCH` | 判斷包與定位檔的日期要一致；欄位效期不能比最早到期的來源長；財因子級別要符合同包財務輸入 |
 | G2 來源重複 | `DUPLICATE_SOURCE`、`SAME_BYTES_TWO_SOURCES` | 同一份原件只能算一次，換網址或轉載都不算第二個證據 |
 | G3 懸空 | `DANGLING_MARKER`、`DANGLING_INTERNAL_REF`、`ORPHAN_EVIDENCE`、`DANGLING_CLAIM_ID` | 把「待補」改成哨兵＋已知事實＋重查日；修掉找不到的 internalRef 與多出來的定位 |
@@ -85,10 +90,10 @@ rubric 本身通過 P4 schema，gate 沒有比 P4 更嚴。這和 RS-32 README�
 
 ## pin 與 P4 的界線
 
-- pin：P4 commit `40628ac954ebaa8eb59998205f5b9aa6d8d666a8`，規格 `docs/specs/imap/2026-11-22-2027-adoption-chain.md` 與兩份 schema 的 sha256／bytes，數值與 RS-32 manifest 相同。
+- pin：P4 commit `40628ac954ebaa8eb59998205f5b9aa6d8d666a8`，規格 `docs/specs/imap/2026-11-22-2027-adoption-chain.md` 與兩份 schema 的 sha256／bytes，數值與 RS-32 manifest 相同；另 pin 收件程式 `lib/judgment-validation.mjs`，它一變 gate 也拒用，因為 P4RULE 的規則就是照它寫的。
 - P4 之後就算換了 schema，gate 仍然只讀 pin 的那個 commit，不會自動跟到 P4 HEAD。指定別的 commit（`--p4-commit`），或 P4 端讀出來的 SHA 與 pin 不同，gate 都會拒用，而且從不寫回 pin。
 - 換 pin 要另開 RS 任務：附 P4 新 commit 的交件格式說明，重新檢查 gate 的哨兵規則是否還適用，再走審查。不能為了讓某一包通過而換 pin。
-- schema 驗證是 gate 內建的標準庫子集，只實作 P4 這兩份 schema 用到的關鍵字。遇到不認得的關鍵字、非本檔 `$ref` 或巢狀 `$id`，gate 會拒用，不會略過；本機有 jsonschema 時，測試會拿 RS-32 兩版與合成件做差分，確認判定一致。
+- schema 驗證是 gate 內建的標準庫子集，只實作 P4 這兩份 schema 用到的關鍵字。遇到不認得的關鍵字、非本檔 `$ref` 或巢狀 `$id`，gate 會拒用，不會略過。P4 用的是 Ajv，regex 是 JS 語意：`$` 只認真正結尾。gate 已把 pattern 的 `$` 換成同語意，所以結尾多一個換行（例如 `"3231\n"`）也會被擋。本機有 Python jsonschema 時，測試會拿 RS-32 兩版與合成件做差分；但 jsonschema 也是 Python regex，所以差分一致不等於與 Ajv 一致，換行這類差異另有負件。
 - P4 JC-89 的「候選包出貨前總掃描」管的是部署包，這張卡只管 RS 交給 P4 的研究內容。gate 不改 P4 程式。建議 P4 端收件時也用同一份 schema 對 RS 交件的 manifest 做反向比對（宣告的 schema SHA 等於 P4 當下 pin）。這是建議，由 Assistant 轉 P4 決定。
 
 ## claim_id（先留開關，預設關）
@@ -110,10 +115,10 @@ RS-39 的 frame 帳本（F1～F4）還不存在，所以這裡不發明帳本。
 
 ## 驗證
 
-`npm run test:p4-handoff-gate`（已接進 `npm run verify:research`）共 34 項：
+`npm run test:p4-handoff-gate`（已接進 `npm run verify:research`）共 41 項：
 
-- schema 子集 4 項：false 不等於 0；不認得的寫法拒用；`\d` 只認 ASCII 數字；oneOf 列出最接近分支的缺口。
-- 假 P4 repo 25 項，CI 也會跑，用的是測試自己寫的極小 schema，沒有複製 P4。內容是五種拒用情況（pin SHA 被改、指定未 pin 的 commit、commit 不存在、P4 repo 讀不到、schema 寫法不認得）、P4 HEAD 換了但 gate 仍讀 pin commit、RS-32 兩版中間件不靠 schema 也會被擋，以及哨兵、效期、G1～G3、完整性、claim_id 開關與 CLI 退出碼。
-- 真 P4 5 項，只在本機有 P4 時跑：RS-32 中間件被真 schema 拒收；合成完整件通過；P4 schema 允許的「0 不帶 gapStatus」被 gate 擋下；改 SHA 的 pin 與未 pin 的 commit 被拒用；與 jsonschema 的差分一致。
+- schema 子集 5 項：false 不等於 0；不認得的寫法拒用；`\d` 只認 ASCII 數字；`$` 不放過結尾換行；oneOf 列出最接近分支的缺口。
+- 假 P4 repo 30 項，CI 也會跑，用的是測試自己寫的極小 schema，沒有複製 P4。內容是五種拒用情況（pin SHA 被改、指定未 pin 的 commit、commit 不存在、P4 repo 讀不到、schema 寫法不認得）、P4 HEAD 換了但 gate 仍讀 pin commit、RS-32 兩版中間件不靠 schema 也會被擋，以及哨兵（含 0.5＋pending 不誤擋）、P4 收件硬拒收、效期、G1～G3、完整性（含判斷包改檔名不被略過）、型別錯誤不當掉、claim_id 開關與 CLI 退出碼。
+- 真 P4 6 項，只在本機有 P4 時跑：RS-32 中間件被真 schema 拒收；合成完整件通過；P4 schema 允許的「0 不帶 gapStatus」被 gate 擋下；bundleId 結尾換行被擋；改 SHA 的 pin 與未 pin 的 commit 被拒用；與 jsonschema 的差分一致。
 
 合成完整件是測試從 RS-32 中間件機械補出來的合規寫法，日期與查核來源都是合成值，不是研究結論。
