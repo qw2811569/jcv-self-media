@@ -24,7 +24,7 @@ npm run verify:research
 - `claude-skill.zip`：單一 skill 根資料夾、metadata 及 references。
 - `release-receipt.json`：包外收據，保存整包／manifest／接頭／skill ZIP 指紋、大小、檢查及未證明項目。最終發佈 commit 由 PR／Herdr 記錄，不回填包本身。
 
-最新交回格式修正版見 `releases/0.1.2-candidate/release-receipt.json`；`0.1.0-candidate`、`0.1.1-candidate` 保持原樣。收件端補述的操作見 `INTAKE.md`，收件後的獨立回原件核實見 `VERIFICATION.md`；本人只需貼整段回答並說平台與包版號。RS-17 兩次本機彩排、原文與收件退補原因見 `rehearsals/2026-11-14/README.md`，不是平台實測或正式採用。
+最新交回格式修正版見 `releases/0.1.2-candidate/release-receipt.json`；`0.1.0-candidate`、`0.1.1-candidate` 保持原樣。收件端補述的操作見 `INTAKE.md`，收件後依事實／算式／預測分 frame 檢查與整批掃描見 `FRAMES.md`（RS-44），獨立回原件核實見 `VERIFICATION.md`；本人只需貼整段回答並說平台與包版號。RS-17 兩次本機彩排、原文與收件退補原因見 `rehearsals/2026-11-14/README.md`，不是平台實測或正式採用。
 
 驗證舊包使用目前 builder 的 `--verify`，例如：
 

@@ -38,7 +38,7 @@ ISO_DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 # 會被當成「可執行內容」的欄名：frame 只收字面值，算式由固定 operation 決定。
 EXPRESSION_KEYS = {"expression", "expr", "formula", "eval", "code", "script", "sql", "query", "lambda"}
 PLACEHOLDERS = {"", "unknown", "未知", "tbd", "todo", "待補", "待查", "?", "？", "-", "—", "null", "none", "n/a?"}
-GAP_TOKEN = re.compile(r"(?<![A-Za-z0-9-])B-[A-Z0-9]+(?:-[A-Z0-9]+)*(?![A-Za-z0-9-])")
+GAP_CODE = re.compile(r"(?<![A-Za-z0-9-])B-[A-Z0-9]+(?:-[A-Z0-9]+)*(?![A-Za-z0-9-])")
 STOCK_CODE = re.compile(r"(?<![0-9A-Za-z])\d{4,6}(?![0-9A-Za-z])")
 
 F1_KEYS = ("frame id claim_id statement entity metric unit denominator period methodology "
@@ -814,7 +814,7 @@ def from_checkpoint(data):
     """checkpoint 的 finding 是自由文字：只抽它引用的 claim_id 與缺口代號給 G3，不從文字猜數字。"""
     return [{"frame": "finding", "id": f"{data['checkpoint_id']}:{f['claim_id']}", "claim_id": f["claim_id"],
              "checkpoint_id": data["checkpoint_id"],
-             "gap_refs": sorted(set(GAP_TOKEN.findall(unicodedata.normalize("NFKC", f["limitation"] + "\n" + f["observation"]))))}
+             "gap_refs": sorted(set(GAP_CODE.findall(unicodedata.normalize("NFKC", f["limitation"] + "\n" + f["observation"]))))}
             for f in data["findings"]]
 
 
