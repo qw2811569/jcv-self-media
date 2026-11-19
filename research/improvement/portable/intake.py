@@ -393,7 +393,7 @@ def receive_checkpoint(data, receipt, supplement, source_commit, repo, store):
 
 
 def receive(stream, forwarder, source_commit=None, repo=ROOT, *,
-            platform=None, package_version=None, received_at=None):
+            platform=None, package_version=None, received_at=None, checkpoint_only=False):
     with locked_store(repo) as store:
         receipt_id = "r-" + uuid.uuid4().hex
         pending = store / (".pending-" + receipt_id)
@@ -490,6 +490,8 @@ def receive(stream, forwarder, source_commit=None, repo=ROOT, *,
             if not is_text(forwarder):
                 receipt["errors"].append("forwarder_required")
             receive_checkpoint(data, receipt, supplement, source_commit, repo, store)
+        elif checkpoint_only and not findings and not receipt["errors"]:
+            receipt["errors"].append("checkpoint_schema_required")
         elif data is not None and not findings:
             receipt["errors"].extend(validate(data))
             receipt["errors"].extend(supplement_errors)

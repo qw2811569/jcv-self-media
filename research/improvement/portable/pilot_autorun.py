@@ -189,12 +189,14 @@ def flow(workdir, cfg, selected, tag, branch):
     release = projection.verify(workdir / AREA / "releases" / (projection.VERSION + "-candidate"), workdir)
     pilot_md = (workdir / RELEASE).read_bytes()
     prompts = card_prompts((workdir / CARD).read_text())  # 以分支基準版的操作卡為準
-    results, parent, runs = [], cfg["parent"], set()
+    results, checkpoints, runs = [], {}, set()
     for step in selected:
-        if step["parent"] and parent is None:
-            raise ValueError("parent_checkpoint_required")
         files = [("pilot.md", pilot_md)]
+        parent = None
         if step["parent"]:
+            parent = checkpoints.get(step["n"] - 1, cfg["parent"])
+            if parent is None:
+                raise ValueError("parent_checkpoint_required")
             base = workdir / AREA / "handoffs" / parent
             files += [(name, (base / name).read_bytes()) for name in ("checkpoint.json", "state-receipt.json")]
         platform = PLATFORM[step["side"]]
@@ -207,7 +209,7 @@ def flow(workdir, cfg, selected, tag, branch):
             break
         receipt = intake.receive(
             io.BytesIO(text.encode()), cfg["forwarded_by"], repo=workdir, platform=platform,
-            package_version=projection.VERSION)
+            package_version=projection.VERSION, checkpoint_only=True)
         row.update(elapsed_seconds=round(elapsed, 1), receipt_id=receipt["receipt_id"],
                    disposition=receipt["disposition"], errors=receipt["errors"] + receipt["scan_findings"],
                    checkpoint_id=receipt.get("checkpoint_id"))
@@ -230,7 +232,7 @@ def flow(workdir, cfg, selected, tag, branch):
             f"收據 {receipt['receipt_id']}；僅為 CLI 代跑的候選狀態，不是網頁版平台證據，也不是研究採用。",
             "--", path)
         row.update(outcome="committed", commit=git(workdir, "rev-parse", "HEAD"))
-        parent = data["checkpoint_id"]
+        checkpoints[step["n"]] = data["checkpoint_id"]
     return {"tag": tag, "branch": branch, "worktree": str(workdir), "base": cfg["base"],
             "package": release["package_version"], "steps": results,
             "all_committed": len(results) == len(selected) and all(r["outcome"] == "committed" for r in results)}
