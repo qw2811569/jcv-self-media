@@ -12,7 +12,7 @@ import validate_ledger
 
 
 DISPOSITIONS = {"done", "explicitly-unavailable", "out-of-scope-approved", "blocked", "BLOCKED"}
-PHASE_STATES = {"PASS", "ACCEPTED-PARTIAL", "BLOCKED"}
+PHASE_STATES = {"PASS", "ACCEPTED-PARTIAL", "BLOCKED", "PASS-for-P8-entry"}
 SUBJECT_HEADERS = {"對象", "公司", "subject", "entity"}
 SEPARATOR = re.compile(r":?-{3,}:?")
 LEDGER_TALLY = re.compile(r"([0-9]+) 筆 ledger 過 validator(?:[；;]|$)")
@@ -20,6 +20,7 @@ LEDGER_TALLY = re.compile(r"([0-9]+) 筆 ledger 過 validator(?:[；;]|$)")
 NUMERIC_TEXT = re.compile(r"\d|[零〇一二三四五六七八九十百千萬億兆兩半]+\s*(?:個|家|筆|檔|成|倍|％|%|元|股|張|台|顆|年|月|日|週|季|期|件)")
 TRACE_LITERAL = re.compile(r"([+-]?(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)(?:\.[0-9]+)?)\s*([^\d\s.,+-].*)")
 UNIT_TEXT = re.compile(r"[A-Za-z\u3400-\u9fff%‰]+(?:[/· -][A-Za-z\u3400-\u9fff%‰]+){0,3}")
+UNIT_HEADER = re.compile(r"\(([^()]+)\)$")
 MARKER = r"〔(?:單源|未核實|待確認|估計|假說|待補|待驗)〕"
 UNCERTAINTY = r"(?<![A-Za-z-])(?:ACCEPTED-PARTIAL|unverified|BLOCKED|(?:explicitly-)?unavailable)(?![A-Za-z-])|未公告|無公告|未揭露|待確認|待補"
 ADJACENT_MARKER = re.compile(rf"(?:{MARKER}|{UNCERTAINTY})(?:[\s`*]*〔[^〕]+〕)*[\s`*]*$")
@@ -28,6 +29,8 @@ REF = re.compile(r"(?<![A-Za-z0-9_.:-])[A-Za-z0-9][A-Za-z0-9_.:-]*(?![A-Za-z0-9_
 
 
 def finding(code, ids=(), **location):
+    if code == "G5.manual_check_required":
+        location["action"] = "需人工核對"
     return {"check": code[:2], "code": code, "ids": list(ids), **location}
 
 
@@ -97,6 +100,9 @@ def coverage_rows(path):
         if all(SEPARATOR.fullmatch(cell) for cell in cells):
             continue
         names = [plain_cell(cell) for cell in cells]
+        if {"Phase", "終態"} <= set(names):
+            legacy = {"Phase": "phase_id", "終態": "phase_exit_status"}
+            names = [legacy.get(name, name) for name in names]
         if {"req_id", "phase_id"} <= set(names) or {"phase_id", "phase_exit_status"} <= set(names):
             headers = names
         elif "req_id" in names:
@@ -196,7 +202,7 @@ def literal_number(value):
 
 
 def table_value(root, source):
-    if set(source) != {"table", "line", "column", "unit"}:
+    if set(source) != {"table", "line", "column"}:
         return None
     try:
         path, _ = local_path(root, source["table"])
@@ -205,7 +211,7 @@ def table_value(root, source):
         return None
     number, column = source["line"], source["column"]
     if (path.suffix.lower() != ".md" or type(number) is not int or not 3 <= number <= len(lines)
-            or type(column) is not int or column < 1 or not isinstance(source["unit"], str)):
+            or type(column) is not int or column < 1):
         return None
     cells = table_cells(lines[number - 1])
     if column > len(cells):
@@ -215,18 +221,23 @@ def table_value(root, source):
         if len(divider) != len(cells):
             return None
         if all(SEPARATOR.fullmatch(cell) for cell in divider):
-            if len(table_cells(lines[index - 1])) != len(divider):
+            headers = table_cells(lines[index - 1])
+            if len(headers) != len(divider):
                 return None
             break
     else:
         return None
-    cell = plain_cell(cells[column - 1])
+    heading = unicodedata.normalize("NFKC", plain_cell(headers[column - 1]))
+    unit_from_header = UNIT_HEADER.search(heading)
+    unit = unit_from_header[1].strip() if unit_from_header else None
+    cell = unicodedata.normalize("NFKC", plain_cell(cells[column - 1]))
     value = literal_number(cell)
     if value is None:
-        display = TRACE_LITERAL.fullmatch(unicodedata.normalize("NFKC", cell))
-        if display and display[2] == unicodedata.normalize("NFKC", source["unit"]):
+        display = TRACE_LITERAL.fullmatch(cell)
+        if display and (unit is None or display[2] == unit):
             value = literal_number(display[1])
-    return (value, source["unit"]) if value is not None else None
+            unit = display[2]
+    return (value, unit) if value is not None and unit and UNIT_TEXT.fullmatch(unit) else None
 
 
 def trace_indices(traces, body_files):
@@ -273,7 +284,27 @@ def unresolved_narrative_refs(fragment, unknown):
     for citation in CITATION.finditer(fragment):
         if ADJACENT_MARKER.search(fragment[:citation.start()]) or ADJACENT_MARKER.search(citation[1]):
             qualified.update(citation.start(1) + ref.start() for ref in REF.finditer(citation[1]))
-    return sorted({ref[0].rstrip(":.") for ref in REF.finditer(fragment) if ref.start() not in qualified} & unknown)
+    return {ref[0].rstrip(":.") for ref in REF.finditer(fragment) if ref.start() not in qualified} & unknown
+
+
+def unknown_trace_refs(fragment, declared, unknown):
+    """正文對照中的 claim:ID 也是依賴，即使正文沒有逐字寫出該 ID。"""
+    visible = {ref.rstrip(":.") for ref in REF.findall(fragment)}
+    refs = set()
+    for trace in declared:
+        source = trace["source"]
+        if not isinstance(source, str) or not source.startswith("claim:"):
+            continue
+        ref = source.removeprefix("claim:")
+        # 有寫出 ID 的引述由原文規則判定，不讓另一處的標記覆蓋漏標的引述。
+        if ref not in unknown or ref in visible:
+            continue
+        token = trace["literal"]
+        before, _, after = fragment.partition(token)
+        if fragment.count(token) != 1 or not (ADJACENT_MARKER.search(before)
+                                               or re.match(rf"^[\s`*]*{MARKER}", after)):
+            refs.add(ref)
+    return refs
 
 
 def narrative_fragments(line):
@@ -308,14 +339,15 @@ def scan_narrative(root, bodies, traces, unknown, values, scale):
                     continue
                 excerpt = visible_excerpt(fragment) if not intake.scan(raw) else visible_excerpt(raw)
                 at = {"file": name, "line": line, "excerpt": excerpt}
-                refs = unresolved_narrative_refs(fragment, unknown)
+                key = (name, line, fragment)
+                declared = indexed.get(key, [])
+                refs = unresolved_narrative_refs(fragment, unknown) | unknown_trace_refs(fragment, declared, unknown)
                 if refs:
-                    issues.append(finding("G4.undowngraded_narrative", refs, **at))
+                    issues.append(finding("G4.undowngraded_narrative", sorted(refs), **at))
                 if not NUMERIC_TEXT.search(fragment):
                     continue
                 counts["fragments"] += 1
-                key = (name, line, fragment)
-                declared = indexed.pop(key, [])
+                indexed.pop(key, None)
                 if not declared or fragments.count(fragment) != 1:
                     issues.append(finding("G5.manual_check_required", **at))
                     continue

@@ -404,8 +404,8 @@ def _():
                 if row["claim_id"] == "C020")
 
 
-@negative("F5 未知被填成零", "test_check_p4_handoff.py 的 RS-32 凱基金缺 Q3：test_zero_eps_and_blank_string_are_rejected",
-          "F5.unknown_filled")
+@guard("F5 未知被填成零", "RS-39 §3.1 F5 的格式要求；RS-32 凱基金 Q3 原件維持 null／pending",
+       "F5.unknown_filled")
 def _():
     return dict(item("B-CUSTOMER"), value=0)
 
@@ -603,14 +603,14 @@ class ResearchReportTests(unittest.TestCase):
                 "| req_id | 對象 | phase_id | coverage_status | evidence |\n"
                 "| --- | --- | --- | --- | --- |\n"
                 "| sale | 群創 | P4 | done | C012 |\n", encoding="utf-8")
-            (root / "table.md").write_text("| 交易額 |\n| --- |\n| 63.25 |\n", encoding="utf-8")
+            (root / "table.md").write_text("| 交易額（億元） |\n| --- |\n| 63.25 |\n", encoding="utf-8")
             fragment = "群創與矽品的南科廠房交易額為 63.25 億元"
             (root / "report.md").write_text(fragment + "。\n", encoding="utf-8")
             scope = root / "scope.json"
             scope.write_text(json.dumps({
                 "required": [{"requirement_id": "sale", "subject": "群創"}],
                 "traces": [{"file": "report.md", "line": 1, "fragment": fragment, "literal": "63.25 億元",
-                            "source": {"table": "table.md", "line": 3, "column": 1, "unit": "億元"}}],
+                            "source": {"table": "table.md", "line": 3, "column": 1}}],
             }), encoding="utf-8")
             result = frames.research_report(root, ["report.md"], scope, root)
         self.assertTrue(result["summary"]["clean"], result)
@@ -663,11 +663,40 @@ class ResearchReportTests(unittest.TestCase):
         source_line = next(i for i, line in enumerate(table.read_text().splitlines(), 1)
                            if line.startswith("| **三集瑞-KY（6862）** | **146.0**"))
         traces = [{"file": rel, "line": line, "fragment": fragment, "literal": fragment,
-                   "source": {"table": table.relative_to(ROOT).as_posix(), "line": source_line,
-                              "column": 2, "unit": "元"}}]
+                   "source": {"table": table.relative_to(ROOT).as_posix(), "line": source_line, "column": 2}}]
         issues, counts = report_frames.scan_narrative(ROOT, [body], traces, set(), {}, frames.report_scale)
         self.assertEqual(counts["matched_fragments"], 1)
         self.assertFalse(any(issue["line"] == line for issue in issues))
+
+        # RS-47 唯讀 reviewer 用同一格重現：表頭明列元，來件把正文和宣告單位都寫成億元仍誤過。
+        wrong_fragment = "146.0 億元"
+        wrong = dict(traces[0], literal=wrong_fragment)
+        self.assertIs(report_frames.compare_trace(ROOT, wrong_fragment, wrong, {}, frames.report_scale), False)
+        wrong["source"] = dict(wrong["source"], unit="億元")
+        self.assertIsNone(report_frames.compare_trace(ROOT, wrong_fragment, wrong, {}, frames.report_scale))
+
+    def test_real_innolux_legacy_phase_exit_table_keeps_downgrade(self):
+        # RS-47 唯讀 reviewer 抓到群創舊表頭被略過，使六筆已降級的要求被誤擋。
+        corpus = ROOT / "stock-reports/2026-07-22-innolux-3481/corpus"
+        issues, partial, _ = report_frames.scan_coverage(corpus / "coverage.md", None, 52)
+        self.assertTrue({"P2", "P3", "P4", "P5"} <= partial)
+        self.assertFalse(any(i["code"] in {"G4.coverage_phase_not_downgraded", "G6.phase_disposition"} for i in issues))
+
+    def test_real_6862_trace_reference_propagates_unverified_without_visible_claim_id(self):
+        # RS-47 reviewer 重現正文沒有 ID、對照卻明列單源，數字相符時不能漏報。
+        body = CORPUS_6862.parent / "exports/report-text.txt"
+        line_text = "146.0 元"
+        line = body.read_text().splitlines().index(line_text) + 1
+        ledger = CORPUS_6862 / "pipeline/sources.jsonl"
+        claim = next(r for r in map(json.loads, ledger.read_text().splitlines()) if r["claim_id"] == "C070")
+        self.assertEqual(claim["status"], "unverified")
+        self.assertIn(line_text, claim["methodology"])
+        traces = [{"file": body.relative_to(ROOT).as_posix(), "line": line, "fragment": line_text,
+                   "literal": line_text, "source": "claim:C070"}]
+        values = {"claim:C070": (report_frames.literal_number("146.0"), "元")}
+        issues, _ = report_frames.scan_narrative(ROOT, [body], traces, {"C070"}, values, frames.report_scale)
+        at = [i for i in issues if i["line"] == line]
+        self.assertEqual([(i["code"], i["ids"]) for i in at], [("G4.undowngraded_narrative", ["C070"])])
 
     def test_playbook_stale_ownership_sentence_fails_against_corrected_value(self):
         # PLAYBOOK #2／#9：INDEX 已改用實查 46.64%，舊 sector-overview 敘事還用 51%。

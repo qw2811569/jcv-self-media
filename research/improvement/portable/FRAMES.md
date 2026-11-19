@@ -108,7 +108,7 @@
 
 先修 gate（讓該屬的 frame 自己擋得到），再把真漏網存成負件（`test_frames.py` 的 `NEGATIVES`，必須寫真實出處）。不為湊覆蓋率寫沒有真實失敗來源的測試。G 掃描的發現不改單筆 frame 判定，另列在 `scan`。
 
-RS-44 原有 17 筆歷史漏網，留在 `NEGATIVES`。當時另有 17 筆規格守門測試，留在 `SPEC_GUARDS`。RS-47 新增的回歸都註明來源：F4 取 `test_validate_ledger.py` 的 E002 及 6862 的 C020；F5 用 RS-32 的 Q3 缺值拒收；G4 用 RS-40 演練與 6862 的真正文；G5 重播 PLAYBOOK 紀律 #9 的 51% 舊值及 RS-40 括號負數；G6 重跑歷輪 `ledger_count` 跨行漏網與 6862 真矩陣。多 Phase 與缺口附表也以原件驗證，避免再次把有效表格打回。
+RS-44 原有 17 筆歷史漏網，留在 `NEGATIVES`。當時另有 17 筆規格守門測試，留在 `SPEC_GUARDS`。RS-47 的 F4 負件取 `test_validate_ledger.py` E002 及 6862 C020。F5 零值屬 RS-39 規格守門，RS-32 原件是 `null`。G4 用 RS-40 演練及 6862 真正文，另有 reviewer 用 6862 與群創原件重現的漏判。G5 重播 PLAYBOOK 紀律 #9 的 51% 舊值、RS-40 括號負數，以及 reviewer 在 6862 原表重現的幣別尺度錯判。G6 重跑 `ledger_count` 跨行漏網與 6862 真矩陣，多 Phase 和缺口附表也以原件回驗。
 
 ## 7. RS-47 報告交件檢查
 
@@ -116,13 +116,13 @@ RS-44 原有 17 筆歷史漏網，留在 `NEGATIVES`。當時另有 17 筆規格
 | --- | --- |
 | F4 事件 | F1 欄位加 `instrument / amount / conditions / stage / recognition`。欄位與 `intent / proposed / definitive / approved / closed / recognized` 沿用 `validate_ledger.py`。金額須填實值、揭露情況或適用性，單寫幣別或資料型別會報 `F4.amount_unit_only`。 |
 | F5 缺口 | `frame / id / requirement_id / affected_claims / reason / trigger / status / resolved_by / value`。未補齊用 `open` 配 `value: null` 和 `resolved_by: null`。確認補齊後用 `closed` 並填補件主張 ID。`affected_claims` 列受影響的主張；來源效期等沒有掛到任何主張的缺口須明寫 `scope: "non-claim"` 才可留空。第一批的 `gap` 仍可供 G3 重跑舊批次。 |
-| G4 未知傳播 | `depends_on`、算式的輸入、預測的基準與 F5 的 `affected_claims` 都可把未知傳到下一筆。已降級的中間項仍會繼續傳。正文清楚引用 `unverified` 主張或尚未補齊的要求時，把 `〔單源〕`、`〔待確認〕` 等標記放在該次引用旁；工具會列出缺標記的段落。`coverage.md` 的不可得格也要有對應的 F5，並將所屬 Phase 標在 `ACCEPTED-PARTIAL` 或 `BLOCKED`。 |
-| G5 敘事對表 | 以原句定位綁定數字、單位與一筆對照來源，才用精確數值比對。來源可用 `lock:<key>`、`claim:<id>` 的結構化值，或 Markdown 表指定格。確定不符報 `G5.narrative_value_mismatch`。沒有對照、其餘數字未對上、單位不能比，或命中複雜寫法，均報 `G5.manual_check_required`（需人工核對），同樣擋交件。 |
+| G4 未知傳播 | `depends_on`、算式的輸入、預測的基準與 F5 的 `affected_claims` 都可把未知傳到下一筆。已降級的中間項仍會繼續傳。正文或 `claim:<id>` 對照引用 `unverified` 主張或未補齊的要求時，把 `〔單源〕`、`〔待確認〕` 等標記放在該次引用旁。`coverage.md` 的不可得格也要有對應的 F5，並將所屬 Phase 標為 `ACCEPTED-PARTIAL` 或 `BLOCKED`。舊矩陣的 `Phase / 終態` 表頭也可讀。 |
+| G5 敘事對表 | 以原句定位綁定數字、單位與一筆對照來源，才用精確數值比對。來源可用 `lock:<key>`、`claim:<id>` 的結構化值，或 Markdown 表指定格。表格單位讀欄名括號或格值，兩者矛盾時交人核對。確定不符報 `G5.narrative_value_mismatch`。沒有對照、其餘數字未對上、單位不能比，或命中複雜寫法，均報 `G5.manual_check_required`（需人工核對），同樣擋交件。 |
 | G6 覆蓋對帳 | `--scope` 裡的必答項逐一對 `coverage.md` 的 `req_id` 和對象。每格須有處置及證據或理由。讀 `sources.md` 的 `ledger_count` 對帳本筆數，也會報矩陣中的明列帳本筆數不符。缺獨立必答清單會報 `G6.requirement_inventory_missing`，因為只有矩陣無從知道哪一整列漏抄。 |
 
 `--body` 可重複。把本次要交的 Markdown 正文及 HTML／PDF 的實際純文字匯出都列入。路徑以 repo 根為準。正文每段若含數字就納入，日期、代號、範圍或中文數字仍可能需要人核，工具不會從別處出現相同數字就推成一致。
 
-`--scope` 是本案整理的 JSON。`required` 從開案要求抄 `requirement_id` 和 `subject`，例如 `{"requirement_id":"R4b","subject":"6862"}`；`gaps` 放 F5；`traces` 是正文對照。每筆 trace 填 repo 相對 `file`、從 1 起算的 `line`、該行原文片段 `fragment`、字面數值及單位 `literal` 和 `source`。如果用了表格，`source` 填 `{"table":"repo 相對路徑","line":表格行號,"column":欄序,"unit":"單位"}`，欄序也從 1 起算。句尾句號不屬於片段。每個數字各填一筆，有多個來源時按本案口徑選擇明確的對照。
+`--scope` 是本案整理的 JSON。`required` 從開案要求抄 `requirement_id` 和 `subject`，例如 `{"requirement_id":"R4b","subject":"6862"}`。`gaps` 放 F5。`traces` 是正文對照，每筆填 repo 相對 `file`、從 1 起算的 `line`、該行原文片段 `fragment`、字面數值及單位 `literal` 和 `source`。如果用了表格，`source` 填 `{"table":"repo 相對路徑","line":表格行號,"column":欄序}`，欄序也從 1 起算。句尾句號不屬於片段。每個數字各填一筆，有多個來源時按本案口徑選擇明確的對照。
 
 有確定差異或需人工核對時都會回傳 exit 2。人員依報告原件處置過後再交付，程式的 PASS 只涵蓋已指定的項目與可精確比對的內容。F6 的交 P4 判斷包與 F7 的 checkpoint 仍走各自的 `check_p4_handoff.py` 與 `pilot_projection.checkpoint_errors`。
 
