@@ -1,19 +1,15 @@
 #!/usr/bin/env python3
-"""研究主張分 frame 的固定驗證器與收尾全域掃描（RS-44 第一批）。
+"""研究主張 F1～F5 與收尾掃描 G1～G6。只讀、離線、標準庫。
 
-第一批只做 F1 事實、F2 算式、F3 forecast，以及跨主張的 G1 口徑衝突、G2 來源重複、
-G3 懸空參照。F4～F7、G4～G6 是第二批，只在 FRAMES.md 留介面。
-
-界線：這裡擋的是「格式與內部一致」，不是研究對不對；全綠不等於採用。
-本工具只讀、離線、標準庫，不改 intake／pilot／verification 的收據或規則；
-它接在既有收件 gate 之後跑，結論只能比既有 gate 多擋，不會放行既有 gate 擋下的東西。
-輸出只有 ID、frame、固定代碼與數字，不回顯來件自由文字。
+pilot／intake 接在既有驗證之後。report 加驗正文、缺口傳播與覆蓋對帳。
+只有指定的本機報告可輸出經敏感樣式檢查的正文片段。
 """
 
 import argparse
 from datetime import date, datetime
 from fractions import Fraction
 import json
+import math
 from pathlib import Path, PurePosixPath
 import re
 import sys
@@ -46,9 +42,15 @@ F1_KEYS = ("frame id claim_id statement entity metric unit denominator period me
 F2_KEYS = "frame id claim_id statement operation inputs rounding claimed tolerance".split()
 F3_KEYS = ("frame id claim_id statement entities metric operator threshold unit window baseline "
            "invalidation due_at settle_by deadline_missing probability registry_ref received_at").split()
+F4_KEYS = F1_KEYS + validate_ledger.EVENT_FIELDS
 GAP_KEYS = "frame id affected_claims status resolved_by".split()
+F5_KEYS = GAP_KEYS + "requirement_id reason trigger value".split()
+F5_NON_CLAIM = "non-claim"
 FINDING_KEYS = "frame id claim_id checkpoint_id gap_refs".split()
-OPTIONAL = {"resolves", "correction_ref"}
+OPTIONAL = {"resolves", "correction_ref", "depends_on", "downgrade"}
+CLAIM_FRAMES = ("F1", "F2", "F3", "F4")
+LEDGER_FRAMES = ("F1", "F4")
+DOWNGRADES = {"unverified", "ACCEPTED-PARTIAL", "BLOCKED"}
 SOURCE_KEYS = "origin_id source_tier locator sha256 path published_at upstream_origin access_status".split()
 INPUT_KEYS = "name value unit refs entity metric period".split()
 BASELINE_KEYS = "entity metric period value unit refs".split()
@@ -477,6 +479,45 @@ def check_gap(item):
     return [], []
 
 
+def check_event(item, repo):
+    if not exact(item, F4_KEYS):
+        return ["F4.fields"], []
+    codes, labels = check_f1({key: item[key] for key in F1_KEYS}, repo)
+    if not member(item["stage"], validate_ledger.STAGES):
+        codes.append("F4.stage")
+    for key in validate_ledger.EVENT_FIELDS:
+        value = item[key]
+        if key == "amount" and (type(value) is int or (type(value) is float and math.isfinite(value))):
+            continue
+        if key != "stage" and not stated(value):
+            codes.append(f"F4.{key}")
+    if (text(item["amount"]) and norm(item["amount"]) == norm(item["unit"])):
+        codes.append("F4.amount_unit_only")
+    return codes, labels
+
+
+def check_f5(item):
+    fields = F5_KEYS + (["scope"] if "scope" in item else [])
+    if not (exact(item, fields) and id_list(item["affected_claims"])
+            and safe_id(item["requirement_id"])
+            and stated(item["reason"]) and stated(item["trigger"])
+            and member(item["status"], ("open", "closed"))
+            and (item["resolved_by"] is None or intake.matches(intake.ID, item["resolved_by"]))):
+        return ["F5.fields"], []
+    if not item["affected_claims"] and item.get("scope") != F5_NON_CLAIM:
+        return ["F5.affected_claims_missing"], []
+    if "scope" in item and (item["scope"] != F5_NON_CLAIM or item["affected_claims"]):
+        return ["F5.fields"], []
+    if item["status"] == "open":
+        if item["value"] is not None:
+            return ["F5.unknown_filled"], []
+        if item["resolved_by"] is not None:
+            return ["F5.open_with_resolution"], []
+    elif item["resolved_by"] is None:
+        return ["F5.closed_without_resolution"], []
+    return [], []
+
+
 def check_finding(item):
     if not (exact(item, FINDING_KEYS) and intake.matches(intake.ID, item["claim_id"]) and id_list(item["gap_refs"])):
         return ["FINDING.fields"], []
@@ -486,6 +527,7 @@ def check_finding(item):
 def check_item(item, repo=ROOT):
     frame = item.get("frame") if isinstance(item, dict) else None
     checks = {"F1": lambda: check_f1(item, repo), "F2": lambda: check_f2(item), "F3": lambda: check_f3(item),
+              "F4": lambda: check_event(item, repo), "F5": lambda: check_f5(item),
               "gap": lambda: check_gap(item), "finding": lambda: check_finding(item)}
     if member(frame, checks):
         try:
@@ -497,11 +539,21 @@ def check_item(item, repo=ROOT):
         codes, labels = ["frame_unknown"], []
     if isinstance(item, dict) and "resolves" in item and not id_list(item["resolves"]):
         codes.append("resolves_format")
-    identifier = item.get("id") if isinstance(item, dict) and intake.matches(intake.ID, item.get("id")) else None
+    if frame in CLAIM_FRAMES and not safe_id(item.get("claim_id")):
+        codes.append("claim_id_format")
+    if isinstance(item, dict) and "depends_on" in item and not id_list(item["depends_on"]):
+        codes.append("depends_on_format")
+    if isinstance(item, dict) and "downgrade" in item and not member(item["downgrade"], DOWNGRADES):
+        codes.append("downgrade_format")
+    identifier = safe_id(item.get("id")) if isinstance(item, dict) else None
     if identifier is None:
         codes.append("id_format")
-    return {"id": identifier, "frame": frame if frame in ("F1", "F2", "F3", "gap", "finding") else None,
+    return {"id": identifier, "frame": frame if member(frame, checks) else None,
             "verdict": "fail" if codes else "pass", "codes": sorted(set(codes)), "labels": labels}
+
+
+def safe_id(value):
+    return value if intake.matches(intake.ID, value) and not intake.scan(value) else None
 
 
 # ---------- 收尾全域掃描 ----------
@@ -531,10 +583,10 @@ def collect_facts(items):
             continue
         frame = item.get("frame")
         try:
-            if frame == "F1":
+            if frame in LEDGER_FRAMES:
                 facts.append({"key": fact_key(item["entity"], item["metric"], item["period"]), "id": item["id"],
                               "value": item["value"], "unit": item["unit"], "denominator": item["denominator"],
-                              "methodology": item["methodology"], "frame": "F1"})
+                              "methodology": item["methodology"], "frame": frame})
             elif frame == "F2":
                 for row in item["inputs"]:
                     facts.append({"key": fact_key(row["entity"], row["metric"], row["period"]),
@@ -574,12 +626,12 @@ def scan_g1(items):
                 findings.append({"check": "G1", "code": "G1.value_conflict", "ids": sorted({f["id"] for f in valued})})
         elif len({amount for _, amount in normalized}) > 1:
             findings.append({"check": "G1", "code": "G1.value_conflict", "ids": sorted({f["id"] for f in valued})})
-        f1 = [f for f in facts if f["frame"] == "F1"]
-        if len({norm(f["denominator"]) for f in f1}) > 1:
-            findings.append({"check": "G1", "code": "G1.denominator_conflict", "ids": sorted({f["id"] for f in f1})})
-        f1_valued = [f for f in f1 if literal(f["value"])]
-        if len({norm(f["methodology"]) for f in f1_valued}) > 1:
-            findings.append({"check": "G1", "code": "G1.methodology_conflict", "ids": sorted({f["id"] for f in f1_valued})})
+        ledger_facts = [f for f in facts if f["frame"] in LEDGER_FRAMES]
+        if len({norm(f["denominator"]) for f in ledger_facts}) > 1:
+            findings.append({"check": "G1", "code": "G1.denominator_conflict", "ids": sorted({f["id"] for f in ledger_facts})})
+        ledger_valued = [f for f in ledger_facts if literal(f["value"])]
+        if len({norm(f["methodology"]) for f in ledger_valued}) > 1:
+            findings.append({"check": "G1", "code": "G1.methodology_conflict", "ids": sorted({f["id"] for f in ledger_valued})})
     return findings
 
 
@@ -603,12 +655,12 @@ def scan_g2(items):
     items = [i for i in items if isinstance(i, dict)]
     graph = Origins()
     for item in items:
-        if item.get("frame") == "F1" and isinstance(item.get("sources"), list):
+        if item.get("frame") in LEDGER_FRAMES and isinstance(item.get("sources"), list):
             for source in item["sources"]:
                 graph.add(source)
     findings = []
     for item in items:
-        if item.get("frame") != "F1" or not isinstance(item.get("sources"), list):
+        if item.get("frame") not in LEDGER_FRAMES or not isinstance(item.get("sources"), list):
             continue
         valid = [s for s in item["sources"] if isinstance(s, dict) and s.get("access_status") == "read"
                  and validate_ledger._valid_origin(s.get("origin_id"))]
@@ -634,11 +686,11 @@ def scan_g3(items, external_ids=()):
     for item in items:
         if not isinstance(item, dict) or not isinstance(item.get("id"), str):
             continue
-        if item.get("frame") in ("F1", "F2", "F3"):
+        if item.get("frame") in CLAIM_FRAMES:
             claims.add(item["id"])
             if isinstance(item.get("claim_id"), str):
                 claims.add(item["claim_id"])
-        elif item.get("frame") == "gap":
+        elif item.get("frame") in ("gap", "F5"):
             gaps[item["id"]] = item
     known = claims | set(external_ids)
 
@@ -659,7 +711,7 @@ def scan_g3(items, external_ids=()):
                 for row in item["baseline"]:
                     for ref in row["refs"]:
                         dangling(ref, owner)
-            elif frame == "gap":
+            elif frame in ("gap", "F5"):
                 for ref in item["affected_claims"]:
                     dangling(ref, owner)
                 if item["resolved_by"] is not None:
@@ -674,7 +726,9 @@ def scan_g3(items, external_ids=()):
                         findings.append({"check": "G3", "code": "G3.cites_closed_gap", "ids": [owner], "ref": ref})
                     elif item["claim_id"] not in gap["affected_claims"]:
                         findings.append({"check": "G3", "code": "G3.gap_not_covering_claim", "ids": [owner], "ref": ref})
-            for ref in item.get("resolves", []) if frame in ("F1", "F2", "F3") else []:
+            for ref in item.get("depends_on", []) if id_list(item.get("depends_on", [])) else []:
+                dangling(ref, owner)
+            for ref in item.get("resolves", []) if frame in CLAIM_FRAMES else []:
                 gap = gaps.get(ref)
                 if gap is None:
                     findings.append({"check": "G3", "code": "G3.dangling_gap_ref", "ids": [owner], "ref": ref})
@@ -686,24 +740,62 @@ def scan_g3(items, external_ids=()):
     return findings
 
 
+def claim_dependencies(item):
+    refs = item.get("depends_on", [])
+    refs = set(refs) if id_list(refs) else set()
+    if item["frame"] in ("F2", "F3"):
+        for operand in item["inputs" if item["frame"] == "F2" else "baseline"]:
+            refs.update(operand["refs"])
+    return refs
+
+
+def unknown_claims(items):
+    """沿明列的依賴傳播。已降級的中間結論也會把限制繼續往下傳。"""
+    claims = [i for i in items if i["frame"] in CLAIM_FRAMES]
+    unknown = {ref for i in items if i["frame"] == "F5" and i["status"] == "open"
+               for ref in i["affected_claims"]}
+    dependencies = [(i, claim_dependencies(i)) for i in claims]
+    for item in claims:
+        if item.get("status") == "unverified" or item.get("downgrade") in DOWNGRADES:
+            unknown.update((item["id"], item["claim_id"]))
+    while True:
+        size = len(unknown)
+        for item, refs in dependencies:
+            if unknown.intersection(refs | {item["id"], item["claim_id"]}):
+                unknown.update((item["id"], item["claim_id"]))
+        if size == len(unknown):
+            return unknown
+
+
+def scan_g4(items):
+    unknown = unknown_claims(items)
+    gaps = {}
+    for item in items:
+        if item["frame"] == "F5" and item["status"] == "open":
+            for claim in item["affected_claims"]:
+                gaps.setdefault(claim, set()).add(item["id"])
+    return [{"check": "G4", "code": "G4.undowngraded_conclusion", "ids": [item["id"]], "ref": ref}
+            for item in items if item["frame"] in CLAIM_FRAMES and item.get("status") != "unverified"
+            and item.get("downgrade") not in DOWNGRADES
+            for ref in sorted((claim_dependencies(item) & unknown) | gaps.get(item["id"], set())
+                              | gaps.get(item["claim_id"], set()))]
+
+
 def check_batch(items, repo=ROOT, external_ids=()):
     results = [check_item(item, repo) for item in items]
     seen, duplicate = set(), []
     for row in results:
-        if row["id"] in seen:
+        if row["id"] is not None and row["id"] in seen:
             duplicate.append(row["id"])
         seen.add(row["id"])
     scan, seen_findings = [], set()
 
-    def safe(value):
-        # 掃描輸出只放合格 ID；來件塞進 id／ref 的自由文字換成 null，不回顯。
-        return value if intake.matches(intake.ID, value) and not intake.scan(value) else None
-
+    valid_items = [item for item, row in zip(items, results) if row["verdict"] == "pass"]
     raw = []
-    for finding in scan_g1(items) + scan_g2(items) + scan_g3(items, external_ids):
-        finding = dict(finding, ids=sorted({str(safe(i)) if safe(i) else "(invalid-id)" for i in finding["ids"]}))
+    for finding in scan_g1(items) + scan_g2(items) + scan_g3(items, external_ids) + scan_g4(valid_items):
+        finding = dict(finding, ids=sorted({safe_id(i) or "(invalid-id)" for i in finding["ids"]}))
         if "ref" in finding:
-            finding["ref"] = safe(finding["ref"])
+            finding["ref"] = safe_id(finding["ref"])
         raw.append(finding)
     for finding in raw:
         marker = json.dumps(finding, sort_keys=True, ensure_ascii=False)
@@ -748,6 +840,7 @@ def from_contract(record, registry, received_at):
     refs = list(p["evidence_refs"])
     sources = [registry_source(registry[r]) for r in refs if r in registry]
     year = p["observation_end"][:4] if isinstance(p["observation_end"], str) else None
+    # pilot 契約的數值可離線重算，外部主張仍是未採用候選。
     base = {"claim_id": cid, "statement": p["statement"]}
     items = []
     if rule in RULE_FACTS:
@@ -813,6 +906,9 @@ def from_contract(record, registry, received_at):
                       "registry_ref": p["registry_ref"], "received_at": received_at})
     else:
         items.append({"frame": "unsupported-rule", "id": cid})
+    for item in items:
+        if item["frame"] in ("F2", "F3"):
+            item["downgrade"] = "unverified"
     return items
 
 
@@ -820,13 +916,20 @@ OPEN_BLINDSPOT_STATUSES = {"missing_inputs", "independently_verified_missing"}
 
 
 def from_blindspot(record):
-    """pilot 盲點 → gap。pilot 的盲點狀態都還沒補齊（missing_inputs／…_missing），所以都是 open；
+    """pilot 盲點 → F5。pilot 的盲點狀態都還沒補齊（missing_inputs／…_missing），所以都是 open；
     訂正（correction）只是部分補件說明，不當成關閉。"""
     p = record["payload"]
-    # 只把已知的「未補齊」狀態對成 open；看不懂的狀態不猜，讓 GAP.fields 擋下來給人看。
-    status = "open" if p.get("status") in OPEN_BLINDSPOT_STATUSES else "unmapped:" + str(p.get("status"))
-    return {"frame": "gap", "id": record["id"], "affected_claims": list(p["affected_claims"]),
-            "status": status, "resolved_by": None}
+    status = "open" if member(p.get("status"), OPEN_BLINDSPOT_STATUSES) else None
+    trigger = p.get("next_action")
+    expected = p.get("expected_sources")
+    if stated(trigger) and isinstance(expected, list) and expected and all(stated(source) for source in expected):
+        trigger = "待取得「" + "、".join(expected) + "」。" + trigger
+    item = {"frame": "F5", "id": record["id"], "requirement_id": record["id"],
+            "affected_claims": p.get("affected_claims"), "reason": p.get("reason"),
+            "trigger": trigger, "status": status, "resolved_by": None, "value": None}
+    if p.get("affected_claims") == []:
+        item["scope"] = F5_NON_CLAIM  # pilot 的 P4 來源效期缺口沒有指向本試點契約。
+    return item
 
 
 def from_checkpoint(data):
@@ -838,7 +941,7 @@ def from_checkpoint(data):
 
 
 def from_ledger_row(row):
-    """claim ledger 列 → F1（ledger 沒有值欄，值在敘述裡，故 value=null 並註明）。"""
+    """claim ledger 列 → F1／F4。自由文字的數值留給 G5 核對。"""
     sources = []
     for source in [row] + [c for c in (row.get("corroborating_origins") or []) if isinstance(c, dict)]:
         sources.append({"origin_id": source.get("origin_id"), "source_tier": source.get("source_tier"),
@@ -847,12 +950,18 @@ def from_ledger_row(row):
                         "upstream_origin": None, "access_status": "read"})
     as_of = row.get("as_of")
     day = full_date(as_of)
-    return {"frame": "F1", "id": str(row.get("claim_id")), "claim_id": str(row.get("claim_id")),
+    frame = "F4" if row.get("type") == "event" else "F1"
+    value = row.get("value")
+    item = {"frame": frame, "id": row.get("claim_id"), "claim_id": row.get("claim_id"),
             "statement": row.get("metric"), "entity": row.get("entity"), "metric": row.get("metric"),
             "unit": row.get("unit"), "denominator": row.get("denominator"),
             "period": day.isoformat() if day else as_of, "methodology": row.get("methodology"), "as_of": as_of,
-            "value": None, "missing": ["claim ledger 無獨立值欄；值在 methodology／敘述，交 G5 敘事對表（第二批）"],
+            "value": value, "missing": ["claim ledger 沒有結構化值，見 G5 敘事對表"] if value is None else [],
             "status": row.get("status"), "sources": sources}
+    if frame == "F4":
+        item.update({key: row.get(key) for key in validate_ledger.EVENT_FIELDS})
+    item.update({key: row[key] for key in ("depends_on", "downgrade", "resolves") if key in row})
+    return item
 
 
 # ---------- 載入既有正本 ----------
@@ -974,22 +1083,86 @@ def intake_report(receipt_id, intake_root, repo=ROOT):
 
 
 def ledger_report(topic_dir, repo=ROOT):
-    """包裝 validate_ledger.check_ledger 原樣執行，再對轉成 F1 的列加跑日期格式與 G1／G2。"""
-    ledger_errors = validate_ledger.check_ledger(topic_dir)
+    """原樣執行帳本驗證，再掃 F1／F4 與跨筆關係。"""
+    return scan_ledger(topic_dir, repo, [])[0]
+
+
+def scan_ledger(topic_dir, repo, extras):
+    import report_frames
+    try:
+        ledger_errors = len(validate_ledger.check_ledger(topic_dir))
+    except (TypeError, AttributeError):
+        ledger_errors = 1  # canonical validator 遇到某些壞列會拋例外，仍留報告與定位。
     rows = []
+    parse_findings = []
     path = Path(topic_dir) / "pipeline" / "sources.jsonl"
+    count = 0
     if path.is_file():
-        for line in path.read_text(encoding="utf-8").splitlines():
+        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
             if line.strip():
+                count += 1
                 try:
                     row = json.loads(line, object_pairs_hook=check_recompute_parity._reject_duplicate_keys)
-                except ValueError:
-                    continue
-                if isinstance(row, dict) and row.get("type") in validate_ledger.TYPES:
-                    rows.append(from_ledger_row(row))
-    report = check_batch(rows, repo)
-    report["ledger"] = {"validate_ledger_errors": len(ledger_errors), "rows_checked": len(rows)}
+                    if isinstance(row, dict) and member(row.get("type"), validate_ledger.TYPES):
+                        rows.append(from_ledger_row(row))
+                        continue
+                except (TypeError, ValueError):
+                    pass
+                parse_findings.append(report_frames.finding("G6.ledger_row_unreadable", line=number))
+    report = check_batch(rows + extras, repo)
+    report["ledger"] = {"validate_ledger_errors": ledger_errors, "rows_checked": len(rows), "rows_observed": count}
+    parse_findings.extend(report_frames.ledger_count_findings(path, count))
+    add_findings(report, parse_findings)
     report["summary"]["clean"] = report["summary"]["clean"] and not ledger_errors
+    return report, rows + extras
+
+
+def add_findings(report, findings):
+    report["scan"].extend(findings)
+    report["summary"]["scan_findings"] = len(report["scan"])
+    report["summary"]["clean"] = report["summary"]["clean"] and not findings
+
+
+def report_scale(value, unit):
+    key = re.sub(r"\s+", " ", unicodedata.normalize("NFKC", unit)).strip()
+    # 未登錄單位逐字對比，避免把 MW 與 mW 這類寫法當成同一尺度。
+    family, scale = UNIT_SCALES.get(key.casefold(), (key, 1))
+    return family, value * scale
+
+
+def research_report(topic_dir, bodies, scope=None, repo=ROOT):
+    import report_frames
+    repo = Path(repo).resolve()
+    topic_dir = (repo / topic_dir).resolve()
+    topic_dir.relative_to(repo)
+    for relative in ("pipeline/sources.jsonl", "pipeline/sources.md", "pipeline/data-lock.json", "coverage.md"):
+        (topic_dir / relative).resolve().relative_to(topic_dir)
+    required, gaps, traces = report_frames.load_scope(scope)
+    report, items = scan_ledger(topic_dir, repo, gaps)
+    valid = [item for item, row in zip(items, report["items"]) if row["verdict"] == "pass"]
+    unknown = {ref for ref in unknown_claims(valid) if safe_id(ref)}
+    unknown.update(item["id"] for item in items if item.get("status") == "unverified" and safe_id(item["id"]))
+
+    coverage_path = topic_dir / "coverage.md"
+    if coverage_path.is_file():
+        findings, partial, requirements = report_frames.scan_coverage(coverage_path, required, report["ledger"]["rows_observed"])
+        unknown.update(partial)
+        open_gaps = {item["requirement_id"] for item in valid if item["frame"] == "F5" and item["status"] == "open"}
+        for req in sorted((partial & requirements) - open_gaps):
+            findings.append(report_frames.finding("G4.coverage_gap_unlinked", [req]))
+        for gap in gaps:
+            req = safe_id(gap.get("requirement_id"))
+            if req and req not in requirements:
+                findings.append(report_frames.finding("G6.gap_requirement_missing", [req]))
+    else:
+        findings = [report_frames.finding("G6.coverage_missing")]
+    values = report_frames.lock_values(topic_dir / "pipeline" / "data-lock.json")
+    for item in valid:
+        if item["frame"] in LEDGER_FRAMES and item["value"] is not None:
+            values["claim:" + item["id"]] = (to_fraction(item["value"]), item["unit"])
+    narrative, counts = report_frames.scan_narrative(repo, bodies, traces, unknown, values, report_scale)
+    add_findings(report, findings + narrative)
+    report["narrative"] = counts
     return report
 
 
@@ -1006,27 +1179,35 @@ def load_batch(path):
 
 def main(argv=None):
     parser = intake.SafeParser(description=__doc__)
-    sub = parser.add_subparsers(dest="command", required=True)
+    sub = parser.add_subparsers(dest="command")
     check = sub.add_parser("check", help="驗一個 rs.frame-batch/v1 檔")
     check.add_argument("--input", required=True)
     sub.add_parser("pilot", help="RS-24 六契約＋已提交 checkpoint，附與既有 gate 的逐筆對照")
     receipt = sub.add_parser("intake", help="驗 intake 已收件的來件（checkpoint 或 feedback）")
     receipt.add_argument("--receipt-id", required=True)
     receipt.add_argument("--intake-root", default=str(ROOT))
-    ledger = sub.add_parser("ledger", help="包裝 validate_ledger，加跑 F1 日期與 G1／G2")
+    ledger = sub.add_parser("ledger", help="帳本模式：validate_ledger、F1／F4 與跨筆關係")
     ledger.add_argument("topic_dir")
+    research = sub.add_parser("report", help="交件前掃帳本、覆蓋表、正文與明列的缺口")
+    research.add_argument("topic_dir")
+    research.add_argument("--body", action="append", required=True, help="報告 Markdown 或匯出純文字，可重複")
+    research.add_argument("--scope", help="本案必答項、F5 缺口與正文數字對照 JSON")
     parser.add_argument("--summary", action="store_true", help="只印摘要與有問題的列")
     args = parser.parse_args(argv)
+    if args.command is None and not args.summary:
+        parser.error("command required")
     try:
         if args.command == "check":
             items, external = load_batch(args.input)
             report = check_batch(items, ROOT, external)
-        elif args.command == "pilot":
+        elif args.command in (None, "pilot"):
             report = pilot_report()
         elif args.command == "intake":
             report = intake_report(args.receipt_id, Path(args.intake_root))
-        else:
+        elif args.command == "ledger":
             report = ledger_report(args.topic_dir)
+        else:
+            report = research_report(args.topic_dir, args.body, args.scope)
     except Exception as error:  # noqa: BLE001 — 不回顯來件內容，只給類別
         code = error.args[0] if isinstance(error, ValueError) and error.args and isinstance(error.args[0], str) \
             and re.fullmatch(r"[a-z_]+", error.args[0]) else type(error).__name__

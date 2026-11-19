@@ -13,10 +13,12 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 import unittest
 
 import frames
 import intake
+import report_frames
 import test_intake
 import test_verification
 
@@ -31,6 +33,7 @@ RS26_SAMPLES = ["rs26-local-forward-paused", "rs26-local-forward-complete",
                 "rs26-local-reverse-paused", "rs26-local-reverse-complete"]
 ITEMS, CONSISTENCY, EXTERNAL = frames.pilot_batch()
 BY_ID = {i["id"]: i for i in ITEMS}
+CORPUS_6862 = ROOT / "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus"
 
 
 def item(identifier):
@@ -387,6 +390,26 @@ def _():
     return row
 
 
+@negative("F4 事件缺工具", "test_validate_ledger.py 的 E002／ledger: event 缺欄 FAIL",
+          "F4.instrument")
+def _():
+    return frames.from_ledger_row(ledger_row(claim_id="E002", type="event", stage="definitive"))
+
+
+@negative("F4 金額欄只有幣別", "6862 原帳 C020 在 amount 留 TWD，價格計算書的金額另在 methodology",
+          "F4.amount_unit_only")
+def _():
+    source = CORPUS_6862 / "pipeline/sources.jsonl"
+    return next(frames.from_ledger_row(row) for row in map(json.loads, source.read_text().splitlines())
+                if row["claim_id"] == "C020")
+
+
+@negative("F5 未知被填成零", "test_check_p4_handoff.py 的 RS-32 凱基金缺 Q3：test_zero_eps_and_blank_string_are_rejected",
+          "F5.unknown_filled")
+def _():
+    return dict(item("B-CUSTOMER"), value=0)
+
+
 class NegativeTests(unittest.TestCase):
     """驗收 2：每個負件都有真實出處，而且被它該屬的 frame 擋下。"""
 
@@ -448,7 +471,7 @@ class NegativeTests(unittest.TestCase):
 
     def test_unknown_blindspot_status_is_not_guessed_open(self):
         record = {"id": "B-X", "payload": {"affected_claims": ["RS24-A-01"], "status": "resolved"}}
-        self.assertEqual(codes(frames.from_blindspot(record)), ["GAP.fields"])
+        self.assertEqual(codes(frames.from_blindspot(record)), ["F5.fields"])
 
     def test_rounding_matches_p4_diagnostic_fixed(self):
         import p4_diagnostic
@@ -550,7 +573,10 @@ class ContradictionBatchTests(unittest.TestCase):
 
     def test_fixture_pilot_part_still_matches_adapters(self):
         batch, _ = frames.load_batch(FIXTURE)
-        current = [i for i in ITEMS if i["frame"] in ("F1", "F2", "F3", "gap")]
+        # RS-44 的負件凍結。比對同一批輸入在舊格式可表達的欄位。
+        current = [{k: v for k, v in i.items() if k != "downgrade"}
+                   if i["frame"] != "F5" else dict({k: i[k] for k in frames.GAP_KEYS}, frame="gap")
+                   for i in ITEMS if i["frame"] in (*frames.CLAIM_FRAMES, "F5")]
         self.assertEqual([i for i in batch if not i["id"].startswith("RS44-")], current)
 
     def test_cli_check_exit_two_without_echoing_statements(self):
@@ -559,6 +585,127 @@ class ContradictionBatchTests(unittest.TestCase):
         self.assertEqual(result.returncode, 2, result.stderr)
         self.assertNotIn("另一份來件", result.stdout)
         self.assertEqual(json.loads(result.stdout)["summary"]["scan_findings"], 7)
+
+
+class ResearchReportTests(unittest.TestCase):
+    def test_report_entry_point_can_clear_bound_numeric_text_and_required_scope(self):
+        # 保留 3481 C012 原帳與實際交易金額，縮成一份可獨立重跑的報告切片。
+        source = ROOT / "stock-reports/2026-07-22-innolux-3481/corpus/pipeline/sources.jsonl"
+        event = next(line for line in source.read_text().splitlines() if json.loads(line)["claim_id"] == "C012")
+        self.assertIn("63.25 億元", json.loads(event)["amount"])
+        with tempfile.TemporaryDirectory() as scratch:
+            root = Path(scratch)
+            pipeline = root / "pipeline"
+            pipeline.mkdir()
+            (pipeline / "sources.jsonl").write_text(event + "\n", encoding="utf-8")
+            (pipeline / "sources.md").write_text("ledger_count: 1\n", encoding="utf-8")
+            (root / "coverage.md").write_text(
+                "| req_id | 對象 | phase_id | coverage_status | evidence |\n"
+                "| --- | --- | --- | --- | --- |\n"
+                "| sale | 群創 | P4 | done | C012 |\n", encoding="utf-8")
+            (root / "table.md").write_text("| 交易額 |\n| --- |\n| 63.25 |\n", encoding="utf-8")
+            fragment = "群創與矽品的南科廠房交易額為 63.25 億元"
+            (root / "report.md").write_text(fragment + "。\n", encoding="utf-8")
+            scope = root / "scope.json"
+            scope.write_text(json.dumps({
+                "required": [{"requirement_id": "sale", "subject": "群創"}],
+                "traces": [{"file": "report.md", "line": 1, "fragment": fragment, "literal": "63.25 億元",
+                            "source": {"table": "table.md", "line": 3, "column": 1, "unit": "億元"}}],
+            }), encoding="utf-8")
+            result = frames.research_report(root, ["report.md"], scope, root)
+        self.assertTrue(result["summary"]["clean"], result)
+        self.assertEqual(result["narrative"]["matched_fragments"], 1)
+
+    def test_real_6862_report_findings_and_coverage_appendices(self):
+        body = CORPUS_6862 / "sector-overview.md"
+        report = frames.research_report(CORPUS_6862, [body])
+        events = {r["id"] for r in report["items"] if r["frame"] == "F4"}
+        self.assertEqual(events, {"C020", "C030", "C031", "C054"})
+        self.assertFalse(report["summary"]["clean"])
+        by_code = {}
+        for issue in report["scan"]:
+            by_code.setdefault(issue["code"], []).append(issue)
+        # R3a 的 P0/P3、以及四張 req_id 開頭的缺口附表曾被首版誤判為壞列。
+        self.assertNotIn("G6.coverage_row_format", by_code)
+        # 6862 的覆蓋表仍引了早期 53 筆，sources.md 與實際 JSONL 均為 57 筆。
+        tally, = by_code["G6.coverage_ledger_count_mismatch"]
+        self.assertEqual((tally["ids"], tally["declared"], tally["actual"]), (["R0e"], 53, 57))
+        self.assertNotIn("G6.ledger_count_mismatch", by_code)
+        self.assertTrue(any("C023" in issue["ids"] for issue in by_code["G4.undowngraded_narrative"]))
+        self.assertFalse(any("R1e" in issue["ids"] for issue in by_code["G4.undowngraded_narrative"]))
+        self.assertTrue(any("249.5 元" in issue["excerpt"] for issue in by_code["G5.manual_check_required"]))
+
+    def test_real_events_blindspots_and_known_downstream(self):
+        corpus = ROOT / "stock-reports/2026-07-22-innolux-3481/corpus"
+        events = [r for r in frames.ledger_report(corpus)["items"] if r["frame"] == "F4"]
+        self.assertEqual(len(events), 5)
+        self.assertTrue(all(r["verdict"] == "pass" for r in events))
+        gaps = [i for i in ITEMS if i["frame"] == "F5"]
+        self.assertEqual(len(gaps), 5)
+        self.assertTrue(all(not codes(i) and i["value"] is None for i in gaps))
+        self.assertEqual(item("B-P4-G-SOURCE-EXPIRY")["scope"], "non-claim")
+
+        # RS-40 演練中 A-01 的外部營收原件沒有取得。A-03 的年增幅依賴 A-01。
+        # 投影拿掉下游降級，重現「只驗算就升格」的條件。
+        upstream = item("RS24-A-01:2026H1")
+        downstream = dict(item("RS24-A-03"), depends_on=["RS24-A-01"])
+        del downstream["downgrade"]
+        found = frames.check_batch([upstream, downstream], ROOT, EXTERNAL)["scan"]
+        self.assertIn({"check": "G4", "code": "G4.undowngraded_conclusion", "ids": ["RS24-A-03"],
+                       "ref": "RS24-A-01"}, found)
+
+    def test_real_6862_narrative_trace_matches_table(self):
+        body = CORPUS_6862.parent / "exports/report-text.txt"
+        table = CORPUS_6862 / "sector-overview.md"
+        rel = body.relative_to(ROOT).as_posix()
+        fragment = "146.0 元"
+        line = body.read_text().splitlines().index(fragment) + 1
+        source_line = next(i for i, line in enumerate(table.read_text().splitlines(), 1)
+                           if line.startswith("| **三集瑞-KY（6862）** | **146.0**"))
+        traces = [{"file": rel, "line": line, "fragment": fragment, "literal": fragment,
+                   "source": {"table": table.relative_to(ROOT).as_posix(), "line": source_line,
+                              "column": 2, "unit": "元"}}]
+        issues, counts = report_frames.scan_narrative(ROOT, [body], traces, set(), {}, frames.report_scale)
+        self.assertEqual(counts["matched_fragments"], 1)
+        self.assertFalse(any(issue["line"] == line for issue in issues))
+
+    def test_playbook_stale_ownership_sentence_fails_against_corrected_value(self):
+        # PLAYBOOK #2／#9：INDEX 已改用實查 46.64%，舊 sector-overview 敘事還用 51%。
+        with tempfile.TemporaryDirectory() as scratch:
+            root = Path(scratch)
+            fragment = "中美晶持環球晶 51%"
+            (root / "sector-overview.md").write_text(fragment + "。\n", encoding="utf-8")
+            traces = [{"file": "sector-overview.md", "line": 1, "fragment": fragment,
+                       "literal": "51%", "source": "claim:ownership"}]
+            values = {"claim:ownership": (report_frames.literal_number("46.64"), "%")}
+            issues, counts = report_frames.scan_narrative(root, ["sector-overview.md"], traces, set(), values,
+                                                             frames.report_scale)
+        self.assertEqual(counts["matched_fragments"], 0)
+        self.assertEqual([(r["code"], r["excerpt"]) for r in issues], [("G5.narrative_value_mismatch", fragment)])
+
+    def test_note_from_rs40_parenthetical_sign_does_not_autopass(self):
+        # VERIFICATION.md 明列 (12) 這種括號負數曾被當成正值開工單。
+        with tempfile.TemporaryDirectory() as scratch:
+            root = Path(scratch)
+            fragment = "成長率 (12%)"
+            (root / "report.md").write_text(fragment + "\n", encoding="utf-8")
+            traces = [{"file": "report.md", "line": 1, "fragment": fragment, "literal": "12%", "source": "claim:C001"}]
+            values = {"claim:C001": (report_frames.literal_number("12"), "%")}
+            issues, counts = report_frames.scan_narrative(root, ["report.md"], traces, set(), values, frames.report_scale)
+        self.assertEqual(counts["matched_fragments"], 0)
+        self.assertEqual([r["code"] for r in issues], ["G5.manual_check_required"])
+
+    def test_ledger_count_keeps_historical_cross_line_rejection(self):
+        # test_validate_ledger.py R5-N4：上一行的欄名與下一行的數字不得合併。
+        with tempfile.TemporaryDirectory() as scratch:
+            root = Path(scratch)
+            pipeline = root / "pipeline"
+            pipeline.mkdir()
+            (pipeline / "sources.jsonl").write_text(json.dumps(ledger_row()) + "\n", encoding="utf-8")
+            (pipeline / "sources.md").write_text("ledger_count:\n1\nV001\n", encoding="utf-8")
+            result = frames.ledger_report(root)
+        self.assertGreater(result["ledger"]["validate_ledger_errors"], 0)
+        self.assertIn("G6.ledger_count_format", [r["code"] for r in result["scan"]])
 
 
 class IntakeReceiptTests(test_verification.Base):

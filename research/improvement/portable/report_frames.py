@@ -1,0 +1,352 @@
+"""RS-47 的報告收尾掃描。只處理明列的本機 Markdown／純文字與結構化對照。"""
+
+from collections import Counter
+from fractions import Fraction
+import json
+from pathlib import Path
+import re
+import unicodedata
+
+import intake
+import validate_ledger
+
+
+DISPOSITIONS = {"done", "explicitly-unavailable", "out-of-scope-approved", "blocked", "BLOCKED"}
+PHASE_STATES = {"PASS", "ACCEPTED-PARTIAL", "BLOCKED"}
+SUBJECT_HEADERS = {"對象", "公司", "subject", "entity"}
+SEPARATOR = re.compile(r":?-{3,}:?")
+LEDGER_TALLY = re.compile(r"([0-9]+) 筆 ledger 過 validator(?:[；;]|$)")
+# 這些樣式只用來抓候選，不能因為數字出現在其他地方就放行。
+NUMERIC_TEXT = re.compile(r"\d|[零〇一二三四五六七八九十百千萬億兆兩半]+\s*(?:個|家|筆|檔|成|倍|％|%|元|股|張|台|顆|年|月|日|週|季|期|件)")
+TRACE_LITERAL = re.compile(r"([+-]?(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)(?:\.[0-9]+)?)\s*([^\d\s.,+-].*)")
+UNIT_TEXT = re.compile(r"[A-Za-z\u3400-\u9fff%‰]+(?:[/· -][A-Za-z\u3400-\u9fff%‰]+){0,3}")
+MARKER = r"〔(?:單源|未核實|待確認|估計|假說|待補|待驗)〕"
+UNCERTAINTY = r"(?<![A-Za-z-])(?:ACCEPTED-PARTIAL|unverified|BLOCKED|(?:explicitly-)?unavailable)(?![A-Za-z-])|未公告|無公告|未揭露|待確認|待補"
+ADJACENT_MARKER = re.compile(rf"(?:{MARKER}|{UNCERTAINTY})(?:[\s`*]*〔[^〕]+〕)*[\s`*]*$")
+CITATION = re.compile(r"[（(]((?:[^（）()]|[（(][^（）()]*[）)])+)[）)]")
+REF = re.compile(r"(?<![A-Za-z0-9_.:-])[A-Za-z0-9][A-Za-z0-9_.:-]*(?![A-Za-z0-9_.:-])")
+
+
+def finding(code, ids=(), **location):
+    return {"check": code[:2], "code": code, "ids": list(ids), **location}
+
+
+def ledger_count_findings(ledger_path, count):
+    summary = ledger_path.with_name("sources.md")
+    issues = []
+    if not ledger_path.is_file():
+        issues.append(finding("G6.ledger_missing"))
+    elif not count:
+        issues.append(finding("G6.ledger_empty"))
+    if not summary.is_file():
+        issues.append(finding("G6.ledger_summary_missing"))
+    else:
+        # canonical check_ledger 仍是准入依據。此處沿用其 anchored 格式，附分項定位。
+        counts = re.findall(r"^ledger_count:[ \t]*(\d+)[ \t]*$", summary.read_text(encoding="utf-8"), re.M)
+        if len(counts) != 1:
+            issues.append(finding("G6.ledger_count_format", file="pipeline/sources.md"))
+        elif int(counts[0]) != count:
+            issues.append(finding("G6.ledger_count_mismatch", file="pipeline/sources.md", declared=int(counts[0]), actual=count))
+    return issues
+
+
+def identifier(value):
+    return value if intake.matches(intake.ID, value) and not intake.scan(value) else None
+
+
+def visible_excerpt(line):
+    # 檢查完整片段再截短，不因截短截斷秘密樣式。
+    if intake.scan(line):
+        return "片段含敏感樣式，請依行號在本機核對"
+    return line if len(line) <= 240 else line[:240] + "…"
+
+
+def local_path(root, name):
+    path = (root / name).resolve(strict=True)
+    relative = path.relative_to(root)
+    if not path.is_file() or intake.scan(relative.as_posix()):
+        raise ValueError("unsafe_report_path")
+    return path, relative.as_posix()
+
+
+def table_cells(line):
+    stripped = line.strip()
+    if not (stripped.startswith("|") and stripped.endswith("|")):
+        return []
+    return [cell.strip() for cell in re.split(r"(?<!\\)\|", stripped[1:-1])]
+
+
+def plain_cell(cell):
+    return cell.strip().strip("`*").strip()
+
+
+def named_status(value, options):
+    # 既有表格可在欄位狀態後附括號理由，例如 **done**（降口徑）。
+    prefix = re.split(r"[（(]", value, maxsplit=1)[0]
+    value = plain_cell(prefix)
+    return value if value in options else None
+
+
+def coverage_rows(path):
+    headers = []
+    for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        cells = table_cells(line)
+        if not cells:
+            headers = []
+            continue
+        if all(SEPARATOR.fullmatch(cell) for cell in cells):
+            continue
+        names = [plain_cell(cell) for cell in cells]
+        if {"req_id", "phase_id"} <= set(names) or {"phase_id", "phase_exit_status"} <= set(names):
+            headers = names
+        elif "req_id" in names:
+            # 只解析必答矩陣與 Phase 出口。6862 另有 req_id 開頭的缺口歷史附表。
+            headers = []
+        elif headers:
+            yield number, headers, cells
+
+
+def scan_coverage(path, required, ledger_rows):
+    issues, coverage, phases, partial_requirements = [], {}, {}, set()
+    for number, headers, cells in coverage_rows(path):
+        at = {"file": "coverage.md", "line": number}
+        if len(headers) != len(set(headers)) or len(headers) != len(cells):
+            issues.append(finding("G6.coverage_row_format", **at))
+            continue
+        row = dict(zip(headers, cells))
+        phase_ids = [identifier(phase.strip()) for phase in plain_cell(row.get("phase_id", "")).split("/")]
+        if "req_id" not in row:
+            status = named_status(row["phase_exit_status"], PHASE_STATES)
+            phase = phase_ids[0] if len(phase_ids) == 1 else None
+            if phase is None or status is None or phase in phases:
+                issues.append(finding("G6.phase_disposition", **at))
+            else:
+                phases[phase] = status
+            continue
+        req = identifier(plain_cell(row["req_id"]))
+        subjects = SUBJECT_HEADERS.intersection(row)
+        subject = next((plain_cell(row[key]) for key in sorted(subjects)), "")
+        if req is None or len(subjects) != 1 or not subject or None in phase_ids:
+            issues.append(finding("G6.coverage_row_format", **at))
+            continue
+        key = (req, subject)
+        disposition = named_status(row.get("coverage_status", ""), DISPOSITIONS)
+        if key in coverage:
+            issues.append(finding("G6.duplicate_requirement_row", [req], **at))
+        evidence = plain_cell(row.get("evidence", ""))
+        if disposition is None or evidence.casefold() in {"", "-", "—", "?", "未知", "待補", "unknown", "todo", "tbd"}:
+            issues.append(finding("G6.requirement_disposition", [req], **at))
+        if disposition in {"explicitly-unavailable", "blocked", "BLOCKED"}:
+            partial_requirements.add(req)
+        coverage[key] = (phase_ids, disposition, number)
+        tally = LEDGER_TALLY.match(evidence)
+        if tally and int(tally[1]) != ledger_rows:
+            issues.append(finding("G6.coverage_ledger_count_mismatch", [req],
+                                  declared=int(tally[1]), actual=ledger_rows, **at))
+
+    if not coverage:
+        issues.append(finding("G6.coverage_rows_missing"))
+    if required is None:
+        issues.append(finding("G6.requirement_inventory_missing"))
+    else:
+        for req, subject in required:
+            if (req, subject) not in coverage:
+                issues.append(finding("G6.required_item_missing", [req]))
+    for (req, _), (phase_ids, disposition, line) in coverage.items():
+        if disposition in {"explicitly-unavailable", "blocked", "BLOCKED"}:
+            for phase in phase_ids:
+                if phases.get(phase) not in {"ACCEPTED-PARTIAL", "BLOCKED"}:
+                    issues.append(finding("G4.coverage_phase_not_downgraded", [req, phase], file="coverage.md", line=line))
+    for phase, status in phases.items():
+        if status in {"ACCEPTED-PARTIAL", "BLOCKED"}:
+            partial_requirements.add(phase)
+    return issues, partial_requirements, {req for req, _ in coverage}
+
+
+def load_scope(path):
+    if path is None:
+        return None, [], []
+    scope = json.loads(Path(path).read_text(encoding="utf-8"), object_pairs_hook=intake.unique_object)
+    if not isinstance(scope, dict) or set(scope) - {"required", "gaps", "traces"}:
+        raise ValueError("report_scope_format")
+    required, gaps, traces = (scope.get(key, []) for key in ("required", "gaps", "traces"))
+    if not all(isinstance(value, list) for value in (required, gaps, traces)):
+        raise ValueError("report_scope_format")
+    keys = []
+    for row in required:
+        if (not isinstance(row, dict) or set(row) != {"requirement_id", "subject"}
+                or not identifier(row["requirement_id"]) or not isinstance(row["subject"], str)
+                or not row["subject"].strip()):
+            raise ValueError("report_scope_format")
+        keys.append((row["requirement_id"], row["subject"].strip()))
+    if len(set(keys)) != len(keys):
+        raise ValueError("report_scope_format")
+    if not all(isinstance(row, dict) and row.get("frame") == "F5" for row in gaps):
+        raise ValueError("report_scope_format")
+    return keys or None, gaps, traces
+
+
+def literal_number(value):
+    if isinstance(value, bool) or not isinstance(value, (str, int, float)):
+        return None
+    token = unicodedata.normalize("NFKC", str(value)).strip()
+    if not re.fullmatch(r"[+-]?(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)(?:\.[0-9]+)?", token):
+        return None
+    return Fraction(token.replace(",", ""))
+
+
+def table_value(root, source):
+    if set(source) != {"table", "line", "column", "unit"}:
+        return None
+    try:
+        path, _ = local_path(root, source["table"])
+        lines = path.read_text(encoding="utf-8").splitlines()
+    except (OSError, TypeError, ValueError):
+        return None
+    number, column = source["line"], source["column"]
+    if (path.suffix.lower() != ".md" or type(number) is not int or not 3 <= number <= len(lines)
+            or type(column) is not int or column < 1 or not isinstance(source["unit"], str)):
+        return None
+    cells = table_cells(lines[number - 1])
+    if column > len(cells):
+        return None
+    for index in range(number - 2, 0, -1):
+        divider = table_cells(lines[index])
+        if len(divider) != len(cells):
+            return None
+        if all(SEPARATOR.fullmatch(cell) for cell in divider):
+            if len(table_cells(lines[index - 1])) != len(divider):
+                return None
+            break
+    else:
+        return None
+    cell = plain_cell(cells[column - 1])
+    value = literal_number(cell)
+    if value is None:
+        display = TRACE_LITERAL.fullmatch(unicodedata.normalize("NFKC", cell))
+        if display and display[2] == unicodedata.normalize("NFKC", source["unit"]):
+            value = literal_number(display[1])
+    return (value, source["unit"]) if value is not None else None
+
+
+def trace_indices(traces, body_files):
+    indexed = {}
+    for trace in traces:
+        if (not isinstance(trace, dict) or set(trace) != {"file", "line", "fragment", "literal", "source"}
+                or not isinstance(trace["file"], str) or trace["file"] not in body_files
+                or type(trace["line"]) is not int or trace["line"] < 1
+                or not isinstance(trace["fragment"], str) or not trace["fragment"]
+                or not isinstance(trace["literal"], str) or not trace["literal"]
+                or not isinstance(trace["source"], (str, dict))):
+            raise ValueError("report_trace_format")
+        key = (trace["file"], trace["line"], trace["fragment"])
+        indexed.setdefault(key, []).append(trace)
+    return indexed
+
+
+def compare_trace(root, fragment, trace, values, scale):
+    token = trace["literal"]
+    if fragment.count(token) != 1:
+        return None
+    match = TRACE_LITERAL.fullmatch(unicodedata.normalize("NFKC", token))
+    if not match or not UNIT_TEXT.fullmatch(match[2]):
+        return None
+    start = fragment.index(token)
+    end = start + len(token)
+    # 附著於另一個數字、代碼、日期、範圍或正負號時，不猜測它是獨立值。
+    adjacent = fragment[max(0, start - 1):start] + fragment[end:end + 1]
+    if re.search(r"[0-9A-Za-z.,+()/~～−–—▼△-]", unicodedata.normalize("NFKC", adjacent)):
+        return None
+    expected = values.get(trace["source"]) if isinstance(trace["source"], str) else table_value(root, trace["source"])
+    if expected is None or not isinstance(expected[1], str):
+        return None
+    actual = scale(literal_number(match[1]), match[2])
+    canonical = scale(expected[0], expected[1])
+    if actual[0] != canonical[0] or not canonical[0]:
+        return None
+    return actual[1] == canonical[1]
+
+
+def unresolved_narrative_refs(fragment, unknown):
+    qualified = set()
+    # 降級標記只涵蓋緊接的這次引述。
+    for citation in CITATION.finditer(fragment):
+        if ADJACENT_MARKER.search(fragment[:citation.start()]) or ADJACENT_MARKER.search(citation[1]):
+            qualified.update(citation.start(1) + ref.start() for ref in REF.finditer(citation[1]))
+    return sorted({ref[0].rstrip(":.") for ref in REF.finditer(fragment) if ref.start() not in qualified} & unknown)
+
+
+def narrative_fragments(line):
+    start, depth = 0, 0
+    for index, char in enumerate(line):
+        if char in "(（":
+            depth += 1
+        elif char in ")）":
+            depth = max(depth - 1, 0)
+        if not depth and (char in "。！？；" or (char == "." and not line[index + 1:index + 2].strip())):
+            yield line[start:index].strip()
+            start = index + 1
+    yield line[start:].strip()
+
+
+def scan_narrative(root, bodies, traces, unknown, values, scale):
+    files = dict(local_path(root, path) for path in bodies)
+    if not files or len(files) != len(bodies) or any(p.suffix.lower() not in {".md", ".txt"} for p in files):
+        raise ValueError("report_body_format")
+    indexed = trace_indices(traces, set(files.values()))
+    issues = []
+    counts = Counter()
+    for path, name in files.items():
+        source = path.read_text(encoding="utf-8")
+        if not source.strip():
+            issues.append(finding("G5.empty_body", file=name))
+        for line, raw in enumerate(source.splitlines(), 1):
+            # 每段保留原字串，包含同一行的多句。小數點不切開。
+            fragments = list(narrative_fragments(raw))
+            for fragment in fragments:
+                if not fragment:
+                    continue
+                excerpt = visible_excerpt(fragment) if not intake.scan(raw) else visible_excerpt(raw)
+                at = {"file": name, "line": line, "excerpt": excerpt}
+                refs = unresolved_narrative_refs(fragment, unknown)
+                if refs:
+                    issues.append(finding("G4.undowngraded_narrative", refs, **at))
+                if not NUMERIC_TEXT.search(fragment):
+                    continue
+                counts["fragments"] += 1
+                key = (name, line, fragment)
+                declared = indexed.pop(key, [])
+                if not declared or fragments.count(fragment) != 1:
+                    issues.append(finding("G5.manual_check_required", **at))
+                    continue
+                residual = fragment
+                verdicts = []
+                for trace in declared:
+                    if residual.count(trace["literal"]) != 1:
+                        verdicts.append(None)
+                        continue
+                    verdict = compare_trace(root, fragment, trace, values, scale)
+                    verdicts.append(verdict)
+                    if verdict is not None:
+                        residual = residual.replace(trace["literal"], " ", 1)
+                if False in verdicts:
+                    issues.append(finding("G5.narrative_value_mismatch", **at))
+                if None in verdicts or NUMERIC_TEXT.search(residual):
+                    issues.append(finding("G5.manual_check_required", **at))
+                if verdicts and all(verdicts) and not NUMERIC_TEXT.search(residual):
+                    counts["matched"] += 1
+    for file, line, _ in indexed:
+        issues.append(finding("G5.trace_fragment_missing", file=file, line=line))
+    return issues, {"files": len(files), "numeric_fragments": counts["fragments"], "matched_fragments": counts["matched"]}
+
+
+def lock_values(path):
+    if not path.is_file() or validate_ledger.check_datalock(path):
+        return {}
+    doc = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=intake.unique_object)
+    values = {}
+    for entry in doc["entries"]:
+        value = literal_number(entry["value"])
+        if value is not None:
+            values["lock:" + entry["key"]] = (value, entry["unit"])
+    return values
