@@ -29,8 +29,8 @@ ROOT = intake.ROOT
 SCHEMA = "rs.frame-batch/v1"
 REPORT_SCHEMA = "rs.frame-report/v1"
 PILOT_AREA = Path("research/improvement/pilot-v2")
-DECIMAL = re.compile(r"-?(?:0|[1-9]\d*)(?:\.\d+)?")
-ISO_DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
+DECIMAL = re.compile(r"-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?")
+ISO_DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
 # 會被當成「可執行內容」的欄名：frame 只收字面值，算式由固定 operation 決定。
 EXPRESSION_KEYS = {"expression", "expr", "formula", "eval", "code", "script", "sql", "query", "lambda"}
 PLACEHOLDERS = {"", "unknown", "未知", "tbd", "todo", "待補", "待查", "?", "？", "-", "—", "null", "none", "n/a?"}
@@ -43,6 +43,7 @@ F2_KEYS = "frame id claim_id statement operation inputs rounding claimed toleran
 F3_KEYS = ("frame id claim_id statement entities metric operator threshold unit window baseline "
            "invalidation due_at settle_by deadline_missing probability registry_ref received_at").split()
 F4_KEYS = F1_KEYS + validate_ledger.EVENT_FIELDS
+VERIFICATION_STATUSES = {"verified", "unverified", "contradicted"}
 GAP_KEYS = "frame id affected_claims status resolved_by".split()
 F5_KEYS = GAP_KEYS + "requirement_id reason trigger value".split()
 F5_NON_CLAIM = "non-claim"
@@ -136,7 +137,7 @@ def published_date(value):
     """來源發布日：完整日、只有年／月（PLAYBOOK：月／季粒度不得猜日）、「精確日未公告」或 null。"""
     if value is None or value == "精確日未公告" or full_date(value):
         return True
-    return isinstance(value, str) and intake.period(value) and value != "unknown"
+    return isinstance(value, str) and value.isascii() and intake.period(value) and value != "unknown"
 
 
 def period_end(label):
@@ -144,6 +145,8 @@ def period_end(label):
     if not isinstance(label, str):
         return None
     value = label.strip().upper()
+    if not value.isascii():
+        return full_date(label)
 
     def month_end(year, month):
         first = date(year + (month == 12), month % 12 + 1, 1)
@@ -198,10 +201,20 @@ def show(value, places=6):
 
 # ---------- 單筆 frame ----------
 
-def locator_status(value, repo):
+def repo_target(repo, relative):
+    target = Path(repo) / relative
+    try:
+        if not target.is_symlink() and target.resolve(strict=True).is_relative_to(Path(repo).resolve()):
+            return target
+    except (OSError, RuntimeError, ValueError):
+        pass
+    return None
+
+
+def locator_status(value, repo, *, require_file=False):
     """定位要對得上：公開 http(s) 網址（不帶帳密），或 repo:// 指向 repo 內真實存在的路徑。
     只做語法與本機路徑檢查，不連網；秘密參數掃描屬 intake，這裡不重判。"""
-    if not text(value):
+    if not text(value) or any(ord(char) < 32 or char == "\\" for char in value):
         return "locator_format"
     try:
         url = urlsplit(value.strip())
@@ -211,11 +224,17 @@ def locator_status(value, repo):
         relative = PurePosixPath((url.netloc + url.path).rstrip("/"))
         if not relative.parts or relative.is_absolute() or ".." in relative.parts:
             return "locator_format"
-        target = Path(repo) / relative
-        return "ok" if target.exists() and not target.is_symlink() else "locator_unresolved"
-    if url.scheme in ("http", "https") and url.hostname and url.username is None and url.password is None \
-            and not any(c.isspace() for c in value.strip()):
+        target = repo_target(repo, relative)
+        if target is None or (require_file and not target.is_file()):
+            return "locator_unresolved"
         return "ok"
+    if (url.scheme in ("http", "https") and url.hostname and url.hostname.rstrip(".")
+            and "%" not in url.hostname and url.username is None and url.password is None
+            and not any(c.isspace() for c in value.strip())):
+        try:
+            return "ok" if url.port != 0 else "locator_format"
+        except ValueError:
+            return "locator_format"
     return "locator_format"
 
 
@@ -256,7 +275,7 @@ class Origins:
         return {self.find(self.node(s["origin_id"])) for s in sources}
 
 
-def check_sources(sources, codes, repo):
+def check_sources(sources, codes, repo, *, require_locator=False):
     """F1 的來源層：tier enum、定位語法、檔案 hash、日期格式、未知不得填成值。"""
     readable = []
     if not isinstance(sources, list) or not sources:
@@ -270,10 +289,13 @@ def check_sources(sources, codes, repo):
             codes.append("F1.source_origin")
         if source["source_tier"] is not None and not member(source["source_tier"], validate_ledger.TIERS):
             codes.append("F1.source_tier")
+        must_locate = require_locator and source["access_status"] == "read"
         if source["locator"] is not None:
-            located = locator_status(source["locator"], repo)
+            located = locator_status(source["locator"], repo, require_file=must_locate)
             if located != "ok":
                 codes.append("F1." + located)
+        elif must_locate and source["path"] is None:
+            codes.append("F1.locator_missing")
         if not published_date(source["published_at"]):
             codes.append("F1.date_format")
         if source["upstream_origin"] is not None and not validate_ledger._valid_origin(source["upstream_origin"]):
@@ -292,6 +314,8 @@ def check_sources(sources, codes, repo):
             if (relative is None or relative.is_absolute() or ".." in relative.parts or sha is None
                     or source["access_status"] != "read"):
                 codes.append("F1.source_path")
+            elif repo_target(repo, relative) is None:
+                codes.append("F1.source_missing")
             else:
                 status = pilot.source_status(repo, [{"id": source["origin_id"], "path": source["path"], "sha256": sha}])[0]
                 if status["status"] == "missing_snapshot":
@@ -305,8 +329,11 @@ def check_sources(sources, codes, repo):
 
 def check_f1(item, repo):
     codes, labels = [], []
-    if not exact(item, F1_KEYS):
+    keys = F1_KEYS + (["verification_status"] if "verification_status" in item else [])
+    if not exact(item, keys):
         return ["F1.fields"], labels
+    if "verification_status" in item and not member(item["verification_status"], VERIFICATION_STATUSES):
+        codes.append("F1.verification_status")
     if not all(stated(item[k]) for k in ("entity", "metric", "unit", "denominator", "period", "methodology")):
         codes.append("F1.six_tuple_missing")
     end = period_end(item["period"]) if text(item["period"]) else None
@@ -322,7 +349,7 @@ def check_f1(item, repo):
         codes.append("F1.status")
     if item["status"] == "corrected" and not text(item.get("correction_ref")):
         codes.append("F1.corrected_without_ref")
-    readable = check_sources(item["sources"], codes, repo)
+    readable = check_sources(item["sources"], codes, repo, require_locator=item["status"] == "confirmed")
     value = item["value"]
     if value is None:
         if not (isinstance(item["missing"], list) and item["missing"] and all(text(v) for v in item["missing"])):
@@ -480,9 +507,10 @@ def check_gap(item):
 
 
 def check_event(item, repo):
-    if not exact(item, F4_KEYS):
+    verification_keys = ["verification_status"] if "verification_status" in item else []
+    if not exact(item, F4_KEYS + verification_keys):
         return ["F4.fields"], []
-    codes, labels = check_f1({key: item[key] for key in F1_KEYS}, repo)
+    codes, labels = check_f1({key: item[key] for key in F1_KEYS + verification_keys}, repo)
     if not member(item["stage"], validate_ledger.STAGES):
         codes.append("F4.stage")
     for key in validate_ledger.EVENT_FIELDS:
@@ -679,7 +707,7 @@ def scan_g2(items):
     return findings
 
 
-def scan_g3(items, external_ids=(), open_gap_ids=()):
+def scan_g3(items, external_ids=(), open_gap_ids=(), *, confirmed_fills=(), completed_requirements=()):
     findings = []
     claims = set()
     gaps = {}
@@ -733,10 +761,18 @@ def scan_g3(items, external_ids=(), open_gap_ids=()):
                 if gap is None:
                     findings.append({"check": "G3", "code": "G3.dangling_gap_ref", "ids": [owner], "ref": ref})
                 elif gap["frame"] == "gap" and gap["status"] == "open":
-                    # 第一批 gap 的前向參照檢查。F5 可先列補件，待核實後才結案。
+                    # 第一批 gap 保留原有的前向參照檢查。
                     findings.append({"check": "G3", "code": "G3.gap_filled_not_closed", "ids": [ref, owner]})
+                elif ref in open_gap_ids and owner in confirmed_fills:
+                    findings.append({"check": "G3", "code": "G3.gap_filled_not_closed", "ids": [ref, owner],
+                                     "action": "請結案或說明"})
         except (KeyError, TypeError):
             continue
+    for gap_id in open_gap_ids:
+        req = gaps[gap_id].get("requirement_id")
+        if req in completed_requirements:
+            findings.append({"check": "G3", "code": "G3.gap_filled_not_closed", "ids": [gap_id],
+                             "ref": req, "file": "coverage.md", "action": "請結案或說明"})
     return findings
 
 
@@ -773,7 +809,9 @@ def assess_f5(items, blocked_refs, incomplete_requirements):
     if not open_gaps:
         return open_gaps, []
     claims = [item for item in items if item["frame"] in CLAIM_FRAMES]
-    by_id = {item["id"]: item for item in claims if item["frame"] in LEDGER_FRAMES and item["status"] == "confirmed"}
+    by_id = {item["id"]: item for item in claims
+             if item["frame"] in LEDGER_FRAMES and item["status"] == "confirmed"
+             and item.get("verification_status") == "verified"}
     claim_refs = {ref for item in claims for ref in (item["id"], item["claim_id"])}
     blocked = set(blocked_refs)
     blocked.update(ref for item in claims if item.get("status") in ("refuted", "not-adopted")
@@ -814,7 +852,7 @@ def scan_g4(items, open_gaps):
                               | gaps.get(item["claim_id"], set()))]
 
 
-def check_batch(items, repo=ROOT, external_ids=(), *, incomplete_requirements=()):
+def check_batch(items, repo=ROOT, external_ids=(), *, incomplete_requirements=(), completed_requirements=()):
     results = [check_item(item, repo) for item in items]
     seen, duplicate = set(), []
     for row in results:
@@ -828,8 +866,13 @@ def check_batch(items, repo=ROOT, external_ids=(), *, incomplete_requirements=()
     blocked_refs = set(duplicate) | {i for f in cross_checks for i in f["ids"]}
     blocked_refs.update(row["id"] for row in results if row["verdict"] == "fail")
     open_gaps, gap_issues = assess_f5(valid_items, blocked_refs, incomplete_requirements)
+    confirmed_fills = {item["id"] for item in valid_items
+                       if item["frame"] in LEDGER_FRAMES and item["status"] == "confirmed"
+                       and item["id"] not in blocked_refs and item.get("downgrade") not in DOWNGRADES}
+    references = scan_g3(items, external_ids, open_gaps, confirmed_fills=confirmed_fills,
+                         completed_requirements=completed_requirements)
     raw = []
-    for finding in cross_checks + scan_g3(items, external_ids, open_gaps) + gap_issues + scan_g4(valid_items, open_gaps.values()):
+    for finding in cross_checks + references + gap_issues + scan_g4(valid_items, open_gaps.values()):
         finding = dict(finding, ids=sorted({safe_id(i) or "(invalid-id)" for i in finding["ids"]}))
         if "ref" in finding:
             finding["ref"] = safe_id(finding["ref"])
@@ -997,6 +1040,8 @@ def from_ledger_row(row):
             "status": row.get("status"), "sources": sources}
     if frame == "F4":
         item.update({key: row.get(key) for key in validate_ledger.EVENT_FIELDS})
+    if "verification_status" in row:
+        item["verification_status"] = row["verification_status"]
     item.update({key: row[key] for key in ("depends_on", "downgrade", "resolves") if key in row})
     return item
 
@@ -1182,13 +1227,14 @@ def research_report(topic_dir, bodies, scope=None, repo=ROOT):
     required, gaps, traces = report_frames.load_scope(scope)
     rows, ledger, ledger_findings = read_ledger(topic_dir)
     coverage_path = topic_dir / "coverage.md"
-    partial, requirements = set(), set()
+    partial, requirements, completed = set(), set(), set()
     if coverage_path.is_file():
-        findings, partial, requirements = report_frames.scan_coverage(coverage_path, required, ledger["rows_observed"])
+        findings, partial, requirements, completed = report_frames.scan_coverage(
+            coverage_path, required, ledger["rows_observed"])
     else:
         findings = [report_frames.finding("G6.coverage_missing")]
     items = rows + gaps
-    report = check_batch(items, repo, incomplete_requirements=partial & requirements)
+    report = check_batch(items, repo, incomplete_requirements=partial & requirements, completed_requirements=completed)
     attach_ledger(report, ledger, ledger_findings)
     valid = [item for item, row in zip(items, report["items"]) if row["verdict"] == "pass"]
     open_gaps = [item for item in valid if item["frame"] == "F5" and item["id"] in report["open_gaps"]]

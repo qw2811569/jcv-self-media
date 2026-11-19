@@ -34,6 +34,7 @@ RS26_SAMPLES = ["rs26-local-forward-paused", "rs26-local-forward-complete",
 ITEMS, CONSISTENCY, EXTERNAL = frames.pilot_batch()
 BY_ID = {i["id"]: i for i in ITEMS}
 CORPUS_6862 = ROOT / "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus"
+CORPUS_INNOLUX = ROOT / "stock-reports/2026-07-22-innolux-3481/corpus"
 
 
 def item(identifier):
@@ -616,6 +617,126 @@ class ResearchReportTests(unittest.TestCase):
         self.assertTrue(result["summary"]["clean"], result)
         self.assertEqual(result["narrative"]["matched_fragments"], 1)
 
+    def test_rs47_round_five_6862_resolution_without_locators_stays_open(self):
+        # RS-47 第五輪 proof v7：移除 C072 的兩個原件定位，保留原帳的 confirmed。
+        rows = {row["claim_id"]: row for row in map(json.loads, (CORPUS_6862 / "pipeline/sources.jsonl").read_text().splitlines())}
+        evidence = frames.from_ledger_row(rows["C072"])
+        gap = {"frame": "F5", "id": "peer-comparison", "requirement_id": "peer-comparison",
+               "affected_claims": ["peer-conclusion"], "reason": "待補同業比較", "trigger": "核實臺慶科的同日估值",
+               "value": None, "status": "closed", "resolved_by": "C072"}
+        downstream = dict(copy.deepcopy(evidence), id="peer-conclusion", claim_id="peer-conclusion")
+        evidence["resolves"] = [gap["id"]]
+        for source in evidence["sources"]:
+            source["locator"] = None
+        report = frames.check_batch([evidence, downstream, gap], ROOT)
+        self.assertEqual(report["open_gaps"], [gap["id"]])
+        self.assertFalse(report["summary"]["clean"])
+        self.assertIn("F5.verified_resolution_required", {issue["code"] for issue in report["scan"]})
+        self.assertIn({"check": "G4", "code": "G4.undowngraded_conclusion", "ids": ["peer-conclusion"], "ref": gap["id"]},
+                      report["scan"])
+        original = frames.from_ledger_row(rows["C072"])
+        original["resolves"] = [gap["id"]]
+        for status, changed_locator, expected in (
+                (None, None, [gap["id"]]),
+                ("unverified", None, [gap["id"]]),
+                ("verified", "", [gap["id"]]),
+                ("verified", "https://example.invalid:not-a-port/original", [gap["id"]]),
+                ("verified", "repo://README-not-present.md", [gap["id"]]),
+                ("verified", f"repo://{CORPUS_6862.relative_to(ROOT).as_posix()}/pipeline/", [gap["id"]]),
+                ("verified", None, [])):
+            with self.subTest(status=status, locator=changed_locator):
+                supplement = copy.deepcopy(original)
+                if status:
+                    supplement["verification_status"] = status
+                if changed_locator is not None:
+                    supplement["sources"][1]["locator"] = changed_locator
+                result = frames.check_batch([supplement, downstream, gap], ROOT)
+                self.assertEqual(result["open_gaps"], expected)
+                self.assertEqual(result["summary"]["clean"], not expected, result)
+
+    def test_rs50_confirmed_event_without_a_source_locator_fails(self):
+        # 同型重播，移除群創 C012 次來源的定位，保留另一來源和 confirmed。
+        source = CORPUS_INNOLUX / "pipeline/sources.jsonl"
+        event = next(row for row in map(json.loads, source.read_text().splitlines()) if row["claim_id"] == "C012")
+        event["corroborating_origins"][0]["url"] = None
+        self.assertIn("F1.locator_missing", codes(frames.from_ledger_row(event)))
+
+    def test_rs50_rs24_calculation_does_not_accept_unicode_digits(self):
+        # RS-24 A-03 的真算式不變，只替換輸入一個數字的字形。
+        claim = item("RS24-A-03")
+        value = claim["inputs"][0]["value"]
+        claim["inputs"][0]["value"] = value[:-1] + "０１２３４５６７８９"[int(value[-1])]
+        self.assertIn("F2.value_format", codes(claim))
+
+    def test_rs50_g5_6862_trace_and_table_do_not_accept_superscripts(self):
+        # 6862 正文與原表同列的 146.0 元，將末位零換成上標，保留原對照。
+        body = CORPUS_6862.parent / "exports/report-text.txt"
+        table = CORPUS_6862 / "sector-overview.md"
+        fragment = "146.0 元"
+        line = next(i for i, row in enumerate(table.read_text().splitlines(), 1) if "146.0" in row and row.startswith("|"))
+        column = next(i for i, cell in enumerate(report_frames.table_cells(table.read_text().splitlines()[line - 1]), 1)
+                      if "146.0" in cell)
+        source = {"table": table.relative_to(ROOT).as_posix(), "line": line, "column": column}
+        self.assertIn(fragment, body.read_text())
+        changed = "146.⁰ 元"
+        trace = {"literal": changed, "source": source}
+        self.assertIsNone(report_frames.compare_trace(ROOT, changed, trace, {}, frames.report_scale))
+        self.assertIsNone(report_frames.literal_number("146.⁰"))
+        with tempfile.TemporaryDirectory() as scratch:
+            root = Path(scratch)
+            changed_table = root / "table.md"
+            changed_table.write_text(table.read_text().replace("146.0", "146.⁰"))
+            self.assertIsNone(report_frames.table_value(root, dict(source, table="table.md")))
+            body_slice = root / "body.txt"
+            body_slice.write_text("收盤價¹元\n")
+            issues, _ = report_frames.scan_narrative(root, ["body.txt"], [], set(), {}, frames.report_scale)
+            self.assertEqual([issue["code"] for issue in issues], ["G5.manual_check_required"])
+
+    def test_rs47_round_five_innolux_report_open_gap_after_fill(self):
+        # RS-47 第五輪 proof v7：保留群創 C012 原帳，在報告切片明列補件與覆蓋表。
+        source = CORPUS_INNOLUX / "pipeline/sources.jsonl"
+        event = next(row for row in map(json.loads, source.read_text().splitlines()) if row["claim_id"] == "C012")
+        self.assertEqual(event["status"], "confirmed")
+        gap = {"frame": "F5", "id": "sale-gap", "requirement_id": "sale", "affected_claims": [],
+               "scope": "non-claim", "reason": "待附南科廠房交易公告", "trigger": "核實雙方公告",
+               "value": None, "status": "open", "resolved_by": None}
+        for linked, disposition in ((True, "done"), (True, "out-of-scope-approved"),
+                                    (False, "done"), (False, "out-of-scope-approved")):
+            with self.subTest(linked=linked, disposition=disposition), tempfile.TemporaryDirectory() as scratch:
+                root = Path(scratch)
+                pipeline = root / "pipeline"
+                pipeline.mkdir()
+                row = dict(event, resolves=[gap["id"]]) if linked else event
+                (pipeline / "sources.jsonl").write_text(json.dumps(row, ensure_ascii=False) + "\n")
+                (pipeline / "sources.md").write_text("ledger_count: 1\n")
+                (root / "coverage.md").write_text(
+                    "| req_id | 對象 | phase_id | coverage_status | evidence |\n"
+                    "| --- | --- | --- | --- | --- |\n"
+                    f"| sale | 群創 | P4 | {disposition} | C012 |\n")
+                (root / "report.md").write_text("群創南科廠房交易公告。\n")
+                scope = root / "scope.json"
+                scope.write_text(json.dumps({"required": [{"requirement_id": "sale", "subject": "群創"}], "gaps": [gap]}))
+                result = frames.research_report(root, ["report.md"], scope, root)
+                self.assertEqual(result["open_gaps"], [gap["id"]])
+                findings = [i for i in result["scan"] if i["code"] == "G3.gap_filled_not_closed"]
+                self.assertEqual(result["summary"]["clean"], not (linked or disposition == "done"), result)
+                self.assertEqual(bool(findings), linked or disposition == "done", result)
+
+                # 第五輪同一份單筆報告在覆蓋表宣告 ¹，也曾被當成 1。
+                if not linked and disposition == "out-of-scope-approved":
+                    coverage = root / "coverage.md"
+                    coverage.write_text(coverage.read_text().replace("| C012 |", "| ledger_count: ¹ |"))
+                    result = frames.research_report(root, ["report.md"], scope, root)
+                    self.assertIn("G6.coverage_ledger_count_review", {i["code"] for i in result["scan"]})
+                if linked and disposition == "done":
+                    (pipeline / "sources.jsonl").write_text(
+                        json.dumps(dict(row, verification_status="verified"), ensure_ascii=False) + "\n")
+                    closed = dict(gap, status="closed", resolved_by="C012")
+                    scope.write_text(json.dumps({"required": [{"requirement_id": "sale", "subject": "群創"}], "gaps": [closed]}))
+                    result = frames.research_report(root, ["report.md"], scope, root)
+                    self.assertEqual(result["open_gaps"], [])
+                    self.assertTrue(result["summary"]["clean"], result)
+
     def test_real_6862_report_findings_and_coverage_appendices(self):
         body = CORPUS_6862 / "sector-overview.md"
         report = frames.research_report(CORPUS_6862, [body])
@@ -670,12 +791,12 @@ class ResearchReportTests(unittest.TestCase):
         # 原帳已確認的同業對照可補「同業對照」這一項，R5a 的樣本要求仍由原 coverage 決定。
         peer_gap = dict(gap, id="peer-comparison", requirement_id="peer-comparison", affected_claims=["C071"],
                         reason="待補同業比較", trigger="核實臺慶科的同日估值", resolved_by="C072")
-        evidence = dict(downstream, resolves=[peer_gap["id"]])
+        evidence = dict(downstream, resolves=[peer_gap["id"]], verification_status="verified")
         completed = frames.check_batch([sample, evidence, peer_gap], ROOT)
         self.assertEqual(completed["open_gaps"], [])
         self.assertTrue(completed["summary"]["clean"], completed)
 
-        _, partial, requirements = report_frames.scan_coverage(CORPUS_6862 / "coverage.md", None, 57)
+        _, partial, requirements, _ = report_frames.scan_coverage(CORPUS_6862 / "coverage.md", None, 57)
         incomplete = frames.check_batch([sample, evidence, dict(peer_gap, requirement_id="R5a")], ROOT,
                                         incomplete_requirements=partial & requirements)
         self.assertEqual(incomplete["open_gaps"], ["peer-comparison"])
@@ -747,7 +868,7 @@ class ResearchReportTests(unittest.TestCase):
     def test_real_innolux_legacy_phase_exit_table_keeps_downgrade(self):
         # RS-47 唯讀 reviewer 抓到群創舊表頭被略過，使六筆已降級的要求被誤擋。
         corpus = ROOT / "stock-reports/2026-07-22-innolux-3481/corpus"
-        issues, partial, _ = report_frames.scan_coverage(corpus / "coverage.md", None, 52)
+        issues, partial, _, _ = report_frames.scan_coverage(corpus / "coverage.md", None, 52)
         self.assertTrue({"P2", "P3", "P4", "P5"} <= partial)
         self.assertFalse(any(i["code"] in {"G4.coverage_phase_not_downgraded", "G6.phase_disposition"} for i in issues))
 
@@ -782,9 +903,16 @@ class ResearchReportTests(unittest.TestCase):
             for punctuation in ("；", ". "):
                 with self.subTest(punctuation=punctuation):
                     path.write_text(coverage.replace(old + "；", "起建驗收：" + old + punctuation, 1))
-                    issues, _, _ = report_frames.scan_coverage(path, None, 57)
+                    issues, _, _, _ = report_frames.scan_coverage(path, None, 57)
                     tally, = [row for row in issues if row["code"] == "G6.coverage_ledger_count_mismatch"]
                     self.assertEqual((tally["ids"], tally["declared"], tally["actual"]), (["R0e"], 53, 57))
+            # 同一 R0e 的原寫法即使沒有 ledger_count 欄名，也不把含異體數字的筆數當成相符。
+            for candidate in ("5⁷", "5₇", "５７", "٥٧", "五十七", "57 / 57", "57.0"):
+                with self.subTest(candidate=candidate):
+                    path.write_text(coverage.replace(old, candidate + " 筆 ledger 過 validator", 1))
+                    issues, _, _, _ = report_frames.scan_coverage(path, None, 57)
+                    review, = (row for row in issues if row["code"] == "G6.coverage_ledger_count_review")
+                    self.assertEqual(review["ids"], ["R0e"])
 
     def test_real_6862_explicit_ledger_count_requires_one_integer(self):
         # 第四輪 reviewer 改寫 6862 R0e 的欄位，約 53 和 57 / 53 都曾誤過交件。
@@ -794,16 +922,18 @@ class ResearchReportTests(unittest.TestCase):
         self.assertIn("53 筆 ledger", cells[5])
         with tempfile.TemporaryDirectory() as scratch:
             path = Path(scratch) / "coverage.md"
-            for candidate in ("約 53", "57 / 53", "57 筆", "57"):
+            # RS-47 第五輪的 5⁷ 及同型數字都保留原 R0e 欄位重播。
+            for candidate in ("約 53", "57 / 53", "57 筆", "57*", "**57**", "5⁷", "5₇", "５７", "٥٧", "57"):
                 with self.subTest(candidate=candidate):
                     cells[5] = "ledger_count: " + candidate
                     lines[index] = "| " + " | ".join(cells) + " |"
                     path.write_text("\n".join(lines), encoding="utf-8")
-                    issues, _, _ = report_frames.scan_coverage(path, None, 57)
+                    issues, _, _, _ = report_frames.scan_coverage(path, None, 57)
                     found = [i for i in issues if i["check"] == "G6" and i["ids"] == ["R0e"]]
                     if candidate == "57":
                         self.assertEqual(found, [])
                     else:
+                        self.assertEqual(len(found), 1, candidate)
                         review, = found
                         self.assertEqual(review["code"], "G6.coverage_ledger_count_review")
                         self.assertEqual(review["action"], "需人工核對")
