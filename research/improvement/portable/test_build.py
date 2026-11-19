@@ -132,7 +132,8 @@ class PortableBuildTests(unittest.TestCase):
         for method in self.manifest["method_ids_and_versions"]:
             card = self.delivery[f"payload/methods/{method['id']}.md"].decode()
             with self.subTest(method=method["id"]):
-                self.assertEqual(method["version"], "0.2.0-candidate")
+                version = "0.2.1-candidate" if method["id"] == "industry-map" else "0.2.0-candidate"
+                self.assertEqual(method["version"], version)
                 source = build.read_source(self.repo, commit, build.PREFIX + "content/"
                                            + build.content_source(f"methods/{method['id']}.md")).decode()
                 self.assertEqual(card, source.replace("{{SOURCE_COMMIT}}", commit))
@@ -158,7 +159,9 @@ class PortableBuildTests(unittest.TestCase):
             cited |= {"research/experiments/2026-11-harness-r1/" + p
                       for p in re.findall(r"`(rs1[0-4]/README\.md)`", card)}
             with self.subTest(method=method["id"]):
-                self.assertTrue(cited)
+                # 地圖卡的內容權威在 P4，官方法規另附公開連結。
+                if method["id"] != "industry-map":
+                    self.assertTrue(cited)
                 self.assertLessEqual(cited, listed)
 
     def test_feedback_is_original_design_schema_with_only_candidate(self):

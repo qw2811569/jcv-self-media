@@ -1,0 +1,13 @@
+{
+  "commit": "968123e648c455639fadaecc30a411d4dbf00726",
+  "draft": {
+    "path": "docs/specs/imap/2026-11-18-q7b-r9-signing-draft.json",
+    "sha256": "c4135057dc077870e585b916f421e721d94197e18b3831c4ed3bc97df558de5d",
+    "bytes": 30418
+  },
+  "proposal": {
+    "path": "lecture/新手投資講座/industry-map/schema/proposal-v1.schema.json",
+    "sha256": "766b8f8e3c19e129182780a93e7a7569a962624e3f52f846f8bbe0f753e64e0a",
+    "bytes": 1349
+  }
+}

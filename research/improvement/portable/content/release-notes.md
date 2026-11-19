@@ -1,6 +1,6 @@
-# 0.2.0 candidate 版本說明
+# 0.2.1 candidate 版本說明
 
-這是 RS-45 的方法卡 pattern 格式候選版，來源 commit `{{SOURCE_COMMIT}}`。發佈範圍僅 candidate 格式試用，接受本包不代表新方法生效。
+來源 commit `{{SOURCE_COMMIT}}`。RS-51 加入 `methods/industry-map.md`（`0.2.1-candidate`），供兩平台用同一張卡做逐股財報申報期限與代表公司候選研究。P4 審內容，候選需經原件核實與審查才可續辦。以下三張研究方法卡沿用 RS-45 的 `0.2.0-candidate`。
 
 相對 `0.1.2 candidate`：三張方法卡改用 `0.2.0-candidate`，每張開頭加一段短而硬的「必讀、停止、必答」，後面補「作用力（為什麼會拉扯）」「失敗樣態與反例（只取真實退補、審查發現與試用觀察）」「驗證（開發機收件端哪個 frame 檢查、哪些只能人工）」「與其他卡的關係」。START-HERE 的版本字樣改由 builder 填入，並提醒先照卡片開頭那段做；教學範例不再寫死方法版本。
 

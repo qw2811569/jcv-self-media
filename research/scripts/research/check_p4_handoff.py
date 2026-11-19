@@ -17,7 +17,7 @@
 
 import argparse
 from collections import OrderedDict
-from datetime import date
+from datetime import date, datetime
 from decimal import Decimal, InvalidOperation
 import hashlib
 import json
@@ -34,6 +34,9 @@ from json_schema_subset import SchemaUnsupported, Validator  # noqa: E402
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 DEFAULT_PIN = HERE / "p4_handoff_pin.json"
+Q7B_PIN = HERE / "p4_q7b_pin.json"
+Q7B_FIELDS = ("companyCategory", "exception", "officialRuleRef", "statutoryDeadlineDate")
+OFFICIAL_HOSTS = ("law.moj.gov.tw", "twse.com.tw", "tpex.org.tw")
 # 開發機的 P4 工作樹；別台機器用 RS_P4_REPO 指定（只換讀取位置，pin 不變）。
 DEFAULT_P4_REPO = Path(os.environ.get("RS_P4_REPO", "/home/chenkuichen/app/jcv-courses"))
 
@@ -126,6 +129,16 @@ def git(repo, *args):
     return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, check=False)
 
 
+def read_pinned_file(repo, commit, entry):
+    shown = git(repo, "show", f"{commit}:{entry['path']}")
+    if shown.returncode != 0:
+        raise Refused("P4_PATH_MISSING", f"P4 {commit[:12]} 沒有 {entry['path']}")
+    raw = shown.stdout
+    if sha(raw) != entry["sha256"] or len(raw) != entry["bytes"]:
+        raise Refused("P4_SCHEMA_DRIFT", f"{entry['path']} 與固定 P4 指紋或長度不同")
+    return raw
+
+
 def load_pin(path):
     try:
         pin = strict_json(Path(path).read_bytes())
@@ -159,14 +172,7 @@ def load_p4(repo, pin, requested_commit=None):
     out = {"commit": commit, "repo": repo}
     # rules＝P4 收件程式 judgment-validation.mjs：gate 照它補 schema 之外的硬拒收，它變了也要拒用。
     for name, entry in [("spec", pin["spec"]), ("rules", pin["rules"])] + sorted(pin["schemas"].items()):
-        shown = git(repo, "show", f"{commit}:{entry['path']}")
-        if shown.returncode != 0:
-            raise Refused("P4_PATH_MISSING", f"P4 {commit[:12]} 沒有 {entry['path']}")
-        raw = shown.stdout
-        if sha(raw) != entry["sha256"] or len(raw) != entry["bytes"]:
-            raise Refused("P4_SCHEMA_DRIFT",
-                          f"{entry['path']} 在 P4 {commit[:12]} 的 SHA {sha(raw)}／{len(raw)} bytes 與 pin "
-                          f"{entry['sha256']}／{entry['bytes']} 不同；拒用，不自動更新 pin")
+        raw = read_pinned_file(repo, commit, entry)
         if name in ("spec", "rules"):
             continue
         try:
@@ -176,6 +182,82 @@ def load_p4(repo, pin, requested_commit=None):
         except ValueError as error:
             raise Refused("SCHEMA_UNREADABLE", f"{entry['path']} 不是合法 JSON：{error}")
     return out
+
+
+def official_url(url):
+    if not isinstance(url, str) or url != url.strip() or any(c.isspace() for c in url):
+        return False
+    try:
+        parsed = urlsplit(url)
+        host = parsed.hostname or ""
+        return (parsed.scheme == "https" and parsed.username is None and parsed.password is None
+                and parsed.port in (None, 443) and any(host == d or host.endswith("." + d) for d in OFFICIAL_HOSTS))
+    except ValueError:
+        return False
+
+
+def q7b_rule_ref(ref):
+    if not isinstance(ref, dict) or set(ref) != {"url", "article", "retrievedAt", "sha256"}:
+        return False
+    try:
+        return (official_url(ref["url"]) and isinstance(ref["article"], str) and bool(ref["article"].strip())
+                and bool(SHA_RE.fullmatch(ref["sha256"]))
+                and datetime.fromisoformat(ref["retrievedAt"].replace("Z", "+00:00")).utcoffset() is not None)
+    except (AttributeError, TypeError, ValueError):
+        return False
+
+
+def run_q7b_proposal(proposal, p4_repo=DEFAULT_P4_REPO, p4_commit=None):
+    """RS-42 F6 for open Q7-B proposals. The original rubric/judgment gate stays on its own pin."""
+    report = Report()
+    try:
+        pin = strict_json(Q7B_PIN.read_bytes())
+        commit = pin["commit"]
+        if p4_commit and p4_commit != commit:
+            raise Refused("P4_COMMIT_NOT_PINNED", "Q7-B 提案須用固定 P4 版本")
+        resolved = git(p4_repo, "rev-parse", "--verify", f"{commit}^{{commit}}")
+        if resolved.returncode != 0 or resolved.stdout.decode().strip() != commit:
+            raise Refused("P4_COMMIT_MISSING", "找不到 Q7-B 固定 P4 commit")
+        draft = strict_json(read_pinned_file(p4_repo, commit, pin["draft"]))
+        validator = Validator(strict_json(read_pinned_file(p4_repo, commit, pin["proposal"])))
+    except Refused as error:
+        return EXIT_REFUSED, dict(verdict="REFUSED", code=error.code, message=error.message, findings=[], notes=[])
+    except (OSError, ValueError, SchemaUnsupported) as error:
+        return EXIT_REFUSED, dict(verdict="REFUSED", code="Q7B_PIN_UNREADABLE", message=type(error).__name__, findings=[], notes=[])
+
+    name = Path(proposal).name
+    try:
+        data = strict_json(Path(proposal).read_bytes())
+    except (OSError, ValueError):
+        report.add("INTEGRITY", "PROPOSAL_UNREADABLE", name, "/", "候選不是可讀的嚴格 JSON")
+    else:
+        for path, keyword, message in validator.errors(data):
+            report.add("SCHEMA", f"SCHEMA_{keyword.upper()}", name, path, message)
+        if not report.findings:
+            expected = {f"/targets/{index}/legalWindow/{field}": (field, target["legalWindow"][field])
+                        for index, target in enumerate(draft["targets"]) for field in Q7B_FIELDS}
+            fields, ids = set(), set()
+            for index, change in enumerate(data["changes"]):
+                pointer, value = change["field"], change["to"]
+                field, original = expected.get(pointer, (None, None))
+                if field == "officialRuleRef":
+                    valid_value = isinstance(value, list) and bool(value) and all(q7b_rule_ref(ref) for ref in value)
+                elif field == "statutoryDeadlineDate":
+                    valid_value = real_date(value) is not None
+                else:
+                    valid_value = isinstance(value, str) and bool(value.strip()) and not MARKER.search(value)
+                if (not field or change["from"] != original or change["status"] != "open"
+                        or change["requiredRole"] != "owner-ruling" or not valid_value
+                        or pointer in fields or change["id"] in ids):
+                    report.add("P4RULE", "Q7B_CANDIDATE_SCOPE", name, f"/changes/{index}",
+                               "必須為草稿四欄之一的唯一待審改動，且有合法候選值")
+                fields.add(pointer)
+                ids.add(change["id"])
+            if not fields:
+                report.add("P4RULE", "Q7B_EMPTY_PROPOSAL", name, "/changes", "全空只交缺口表，沒有可提議欄位")
+    verdict = "REJECTED" if report.findings else "PASS"
+    return (EXIT_REJECT if report.findings else EXIT_PASS), dict(
+        verdict=verdict, p4Commit=commit, checked=[name], findings=report.findings, notes=[])
 
 
 # ---------- 交件包 ----------
@@ -753,7 +835,9 @@ def render(result):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description="RS→P4 交件前置 gate（F6）")
-    parser.add_argument("--package", required=True, help="交件目錄（含 manifest.json、rubric.json、判斷包、field-evidence.json）")
+    inputs = parser.add_mutually_exclusive_group(required=True)
+    inputs.add_argument("--package", help="交件目錄（含 manifest.json、rubric.json、判斷包、field-evidence.json）")
+    inputs.add_argument("--q7b-proposal", help="Q7-B 逐股期限 imap.proposal/v1 候選")
     parser.add_argument("--p4-repo", default=str(DEFAULT_P4_REPO))
     parser.add_argument("--pin", default=str(DEFAULT_PIN))
     parser.add_argument("--p4-commit", help="只用來確認；與 pin 不同即拒用，不會換 pin")
@@ -766,6 +850,13 @@ def main(argv=None):
         args = parser.parse_args(argv)
     except SystemExit as error:
         return EXIT_USAGE if error.code else EXIT_PASS
+    if args.q7b_proposal:
+        if args.pin != str(DEFAULT_PIN) or args.judgment or args.require_claim_ids or args.claim_ledger:
+            return EXIT_USAGE
+        code, result = run_q7b_proposal(args.q7b_proposal, args.p4_repo, args.p4_commit)
+        print(json.dumps(result, ensure_ascii=False, indent=2) if args.json else
+              f"Q7-B F6 {result['verdict']} · P4 {result.get('p4Commit', '')} · {len(result['findings'])} findings")
+        return code
     code, result = run(args.package, args.p4_repo, args.pin, args.p4_commit, args.judgment,
                        args.require_claim_ids, args.claim_ledger)
     print(json.dumps(result, ensure_ascii=False, indent=2) if args.json else render(result))
