@@ -92,6 +92,11 @@ def exact(obj, keys):
     return isinstance(obj, dict) and set(keys) <= set(obj) <= set(keys) | OPTIONAL
 
 
+def member(value, options):
+    """只有字串才查成員；list／dict 這類不可雜湊的值直接當不合格，不讓整批崩潰。"""
+    return isinstance(value, str) and value in options
+
+
 def id_list(value):
     return isinstance(value, list) and all(intake.matches(intake.ID, v) for v in value)
 
@@ -261,7 +266,7 @@ def check_sources(sources, codes, repo):
             continue
         if not validate_ledger._valid_origin(source["origin_id"]):
             codes.append("F1.source_origin")
-        if source["source_tier"] is not None and source["source_tier"] not in validate_ledger.TIERS:
+        if source["source_tier"] is not None and not member(source["source_tier"], validate_ledger.TIERS):
             codes.append("F1.source_tier")
         if source["locator"] is not None:
             located = locator_status(source["locator"], repo)
@@ -271,7 +276,7 @@ def check_sources(sources, codes, repo):
             codes.append("F1.date_format")
         if source["upstream_origin"] is not None and not validate_ledger._valid_origin(source["upstream_origin"]):
             codes.append("F1.source_origin")
-        if source["access_status"] not in ("read", "unavailable"):
+        if not member(source["access_status"], ("read", "unavailable")):
             codes.append("F1.source_fields")
             continue
         sha = source["sha256"]
@@ -311,7 +316,7 @@ def check_f1(item, repo):
     elif end is not None and end != as_of:
         # 期間值的資料截止日必須是期間末；單日截止配季度原件會被誤判同期（RS-40 已知缺口）。
         codes.append("F1.period_as_of_mismatch")
-    if item["status"] not in validate_ledger.STATUSES:
+    if not member(item["status"], validate_ledger.STATUSES):
         codes.append("F1.status")
     if item["status"] == "corrected" and not text(item.get("correction_ref")):
         codes.append("F1.corrected_without_ref")
@@ -353,7 +358,7 @@ def check_f2(item):
     if not exact(item, F2_KEYS):
         return ["F2.fields"], labels
     operation = item["operation"]
-    if operation not in OPERATIONS:
+    if not member(operation, OPERATIONS):
         return ["F2.operation_not_allowed"], labels
     inputs = item["inputs"]
     if not isinstance(inputs, list) or not all(exact(i, INPUT_KEYS) for i in inputs):
@@ -420,7 +425,7 @@ def check_f3(item):
     if not (isinstance(item["entities"], list) and item["entities"] and all(stated(e) for e in item["entities"])
             and stated(item["metric"]) and stated(item["unit"])):
         codes.append("F3.subject_missing")
-    if item["operator"] not in OPERATORS:
+    if not member(item["operator"], OPERATORS):
         codes.append("F3.operator")
     if not literal(item["threshold"]):
         codes.append("F3.threshold_format")
@@ -452,12 +457,9 @@ def check_f3(item):
             codes.append("F3.deadline_order")
         if item["deadline_missing"] is not None:
             codes.append("F3.deadline_conflict")
-    probability = item["probability"]
-    if probability is not None:
-        if item["registry_ref"] is None:
-            codes.append("F3.probability_without_registry")
-        elif not (literal(probability) and 0 <= to_fraction(probability) <= 1):
-            codes.append("F3.probability_format")
+    if item["probability"] is not None or item["registry_ref"] is not None:
+        # 第一批照 pilot：機率與 registry 登錄都不收自填（正式登錄只從原 registry 投影）。
+        codes.append("F3.probability_without_registry")
     received = aware(item["received_at"])
     if received is None:
         codes.append("F3.received_at")
@@ -467,7 +469,7 @@ def check_f3(item):
 
 
 def check_gap(item):
-    if not (exact(item, GAP_KEYS) and id_list(item["affected_claims"]) and item["status"] in ("open", "closed")
+    if not (exact(item, GAP_KEYS) and id_list(item["affected_claims"]) and member(item["status"], ("open", "closed"))
             and (item["resolved_by"] is None or intake.matches(intake.ID, item["resolved_by"]))):
         return ["GAP.fields"], []
     if item["status"] == "closed" and item["resolved_by"] is None:
@@ -483,16 +485,14 @@ def check_finding(item):
 
 def check_item(item, repo=ROOT):
     frame = item.get("frame") if isinstance(item, dict) else None
-    if frame == "F1":
-        codes, labels = check_f1(item, repo)
-    elif frame == "F2":
-        codes, labels = check_f2(item)
-    elif frame == "F3":
-        codes, labels = check_f3(item)
-    elif frame == "gap":
-        codes, labels = check_gap(item)
-    elif frame == "finding":
-        codes, labels = check_finding(item)
+    checks = {"F1": lambda: check_f1(item, repo), "F2": lambda: check_f2(item), "F3": lambda: check_f3(item),
+              "gap": lambda: check_gap(item), "finding": lambda: check_finding(item)}
+    if member(frame, checks):
+        try:
+            codes, labels = checks[frame]()
+        except (KeyError, TypeError, AttributeError, ValueError, ZeroDivisionError):
+            # 型別怪到單筆規則沒預料的程度：這筆擋下，不讓整批跑不完。
+            codes, labels = [frame.upper() + ".fields"], []
     else:
         codes, labels = ["frame_unknown"], []
     if isinstance(item, dict) and "resolves" in item and not id_list(item["resolves"]):
@@ -527,6 +527,8 @@ def scaled(value, unit):
 def collect_facts(items):
     facts = []
     for item in items:
+        if not isinstance(item, dict):
+            continue
         frame = item.get("frame")
         try:
             if frame == "F1":
@@ -598,6 +600,7 @@ def normalize_url(value):
 
 def scan_g2(items):
     """跨整批建 origin 等價類；單筆 F1 只看得到自己列的來源，這裡看得到別筆揭露的轉載與同內容。"""
+    items = [i for i in items if isinstance(i, dict)]
     graph = Origins()
     for item in items:
         if item.get("frame") == "F1" and isinstance(item.get("sources"), list):
@@ -691,7 +694,18 @@ def check_batch(items, repo=ROOT, external_ids=()):
             duplicate.append(row["id"])
         seen.add(row["id"])
     scan, seen_findings = [], set()
+
+    def safe(value):
+        # 掃描輸出只放合格 ID；來件塞進 id／ref 的自由文字換成 null，不回顯。
+        return value if intake.matches(intake.ID, value) and not intake.scan(value) else None
+
+    raw = []
     for finding in scan_g1(items) + scan_g2(items) + scan_g3(items, external_ids):
+        finding = dict(finding, ids=sorted({str(safe(i)) if safe(i) else "(invalid-id)" for i in finding["ids"]}))
+        if "ref" in finding:
+            finding["ref"] = safe(finding["ref"])
+        raw.append(finding)
+    for finding in raw:
         marker = json.dumps(finding, sort_keys=True, ensure_ascii=False)
         if marker not in seen_findings:
             seen_findings.add(marker)
@@ -802,12 +816,17 @@ def from_contract(record, registry, received_at):
     return items
 
 
+OPEN_BLINDSPOT_STATUSES = {"missing_inputs", "independently_verified_missing"}
+
+
 def from_blindspot(record):
     """pilot 盲點 → gap。pilot 的盲點狀態都還沒補齊（missing_inputs／…_missing），所以都是 open；
     訂正（correction）只是部分補件說明，不當成關閉。"""
     p = record["payload"]
+    # 只把已知的「未補齊」狀態對成 open；看不懂的狀態不猜，讓 GAP.fields 擋下來給人看。
+    status = "open" if p.get("status") in OPEN_BLINDSPOT_STATUSES else "unmapped:" + str(p.get("status"))
     return {"frame": "gap", "id": record["id"], "affected_claims": list(p["affected_claims"]),
-            "status": "open", "resolved_by": None}
+            "status": status, "resolved_by": None}
 
 
 def from_checkpoint(data):
@@ -893,16 +912,20 @@ def pilot_report(repo=ROOT):
         for identifier in finding["ids"]:
             scan_ids.setdefault(identifier, []).append(finding["code"])
     for row in consistency:
+        if row["existing"] != "received":
+            # 既有 gate 退件的東西 frames 不跑（流程上只接在已收件之後），不算一致也不算不一致。
+            row.update(frame="not_run", frame_codes=[], scan_codes=[], agree=None)
+            continue
         rows = [by_id[i] for i in row["frame_items"]]
         frame_fail = sorted({c for r in rows for c in r["codes"]})
         scan_hit = sorted({c for i in row["frame_items"] for c in scan_ids.get(i, [])})
         row["frame"] = "fail" if frame_fail else "pass"
         row["frame_codes"] = frame_fail
         row["scan_codes"] = scan_hit
-        # 不比既有 gate 寬：既有退件 frame 不會轉成收件；不無故更嚴：既有收件而 frame 退，要有代碼。
-        row["agree"] = (row["existing"] == "received") == (row["frame"] == "pass")
+        # 不無故更嚴：既有收件而 frame 退，就是 frames 的問題，要停下來查。
+        row["agree"] = row["frame"] == "pass"
     report["consistency"] = consistency
-    report["summary"]["consistent"] = all(r["agree"] for r in consistency)
+    report["summary"]["consistent"] = all(r["agree"] is not False for r in consistency)
     return report
 
 

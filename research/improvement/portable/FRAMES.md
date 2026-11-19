@@ -12,7 +12,7 @@
 
 - frames 只在 intake／pilot **已收下**的東西上跑，所以**不會比既有 gate 寬**：既有 gate 退件的東西 frames 不會讓它變成收件。
 - frames 只多擋，不改 intake／pilot／verification 的收據、規則或 `pr_eligible`（仍是 false），也不寫任何檔案。
-- 輸出只有 ID、frame、固定代碼與重算數字；來件自由文字不回顯。
+- 輸出只有 ID、frame、固定代碼與重算數字；來件自由文字不回顯（掃描結果裡不合 ID 格式的 id／ref 換成 `(invalid-id)`／null）。
 
 ## 2. 收件後怎麼跑（Assistant 操作卡）
 
@@ -36,7 +36,7 @@
 | exit 2、`scan` 有東西 | 單筆都過但整批矛盾。`ids` 是牽涉的項目，`ref` 是懸空的參照。照 §5 原則處理。 |
 | `labels: ["deadline_missing"]` | forecast 缺到期／結算時間：照收、但**不能計分**（RS-24 A-05／A-06 就是這樣）。 |
 | `labels: ["value_unknown"]` | 值留 null 並寫了缺什麼；這是誠實的未知，不是錯。 |
-| `consistency[].agree=false`（只有 `pilot`） | frames 與 pilot／intake 結論不一致，表示 frames 本身有問題，先停下來查 frames。 |
+| `consistency[].agree=false`（只有 `pilot`） | 既有 gate 收下、frames 卻退件，表示 frames 本身有問題，先停下來查 frames。既有 gate 退件的列標 `frame: "not_run"`、`agree: null`，不參與判定。 |
 | exit 1 | 沒跑完（讀檔、收據、格式）；stderr 只有類別代碼。 |
 
 ## 3. frame 契約
@@ -53,7 +53,7 @@
 | `F1.period_format`、`F1.date_format`、`F1.period_as_of_mismatch` | 期間標籤要是 `YYYY`／`YYYYQn`／`YYYYHn`／`YYYY-MM`／完整日；`as_of` 要完整日（可帶（星期X），星期要對，沿用 `validate_ledger.DATE_RE`）且等於期間末。來源 `published_at` 另可只寫年／月或「精確日未公告」（PLAYBOOK 紀律 #4），但不能是說明句。 |
 | `F1.value_format`、`F1.unknown_without_reason`、`F1.value_without_readable_source`、`F1.unknown_filled` | 值只收十進位字面值；未知留 null 並在 `missing` 寫缺什麼；有值就要有 `access_status=read` 的來源；沒讀到原件卻填指紋＝未知被填成值。 |
 | `F1.source_tier`、`F1.locator_format`、`F1.locator_unresolved`、`F1.source_missing`、`F1.source_hash_mismatch` | tier 只收 `validate_ledger.TIERS` 或 null（null 永遠不算一手）；定位要是不帶帳密的 http(s)，或 `repo://` 指向 repo 內真實存在的路徑；有 `path` 就用 `pilot.source_status` 重算 hash。 |
-| `F1.single_source_confirmed`、`F1.confirmed_without_primary`、`F1.confirmed_sources_not_distinct` | `confirmed` 要 ≥2 個 strip 後不同的有效 origin、≥1 一手 tier（同 validate_ledger），而且這幾個來源不能同定位或同內容指紋。 |
+| `F1.single_source_confirmed`、`F1.confirmed_without_primary`、`F1.confirmed_sources_not_distinct` | `confirmed` 要 ≥2 個 strip 後不同的有效 origin、≥1 一手 tier（同 validate_ledger），而且這幾個來源不能同定位、同內容指紋，或只差全半形／大小寫（`TPEx-6182` 與 `tpex-6182` 算同一個；這點比 validate_ledger 只做 strip 嚴）。 |
 
 ### F2 算式
 
@@ -75,8 +75,8 @@
 | `F3.operator`、`F3.threshold_format`、`F3.expression_not_allowed` | operator 只收 `> >= < <=`；門檻是字面值；不能夾帶算式欄。 |
 | `F3.window`、`F3.baseline_missing`、`F3.invalidation_missing`、`F3.subject_missing` | 窗口兩端都是含時區時間且先後正確；基準要有數字、單位、期間、引用；失效條件要寫。 |
 | `deadline_missing`（標籤）、`F3.deadline_missing_unexplained`、`F3.deadline_incomplete`、`F3.deadline_order`、`F3.deadline_conflict` | `due_at`、`settle_by` 都缺 → 標 `deadline_missing`、不能計分，且要寫明缺什麼；只給一個、結算早於到期、到期早於窗口結束都擋。 |
-| `F3.probability_without_registry` | 機率預設 null；沒有原 registry 登錄就不能自填。 |
-| `F3.late` | 收件（登錄）時間不能晚於窗口開始。 |
+| `F3.probability_without_registry` | 機率與 `registry_ref` 預設 null，任一非 null 就擋（同 pilot `unsupported_registry_or_confidence`；正式登錄只從原 registry 投影）。 |
+| `F3.late` | 收件（登錄）時間不能晚於窗口開始。pilot／intake 路徑用的是 pilot 事件的伺服器收件時間；`check` 子指令的 `received_at` 是批次自填，**不證時序**。 |
 
 ### 收尾全域掃描
 
@@ -98,13 +98,15 @@
 
 ## 5. 這次的結果（2026-11-19（星期四）實跑）
 
-- **RS-24 六契約、RS-26 四份樣本、11/19 兩平台試用三份真回件**（`ckpt-jcv-pilot-a-c2g-20261119T0514-01`、`-02`、`06e80dd0-…`），加上 RS-41 三份 CLI 代跑，共 6 契約＋10 份 checkpoint：frame 結論與 `pilot.validate`／`pilot_projection.checkpoint_errors` **逐筆一致**，全部通過，整批掃描 0 筆。三份真回件引用的缺口代號都存在、也都涵蓋所引的 claim。也就是說，**這三份真回件沒抓到問題**；ChatGPT 反向停點一個缺口代號都沒帶，frames 不把「沒帶」當錯。
+- **RS-24 六契約、RS-26 四份樣本、11/19 兩平台試用三份真回件**（`ckpt-jcv-pilot-a-c2g-20261119T0514-01`、`-02`、`06e80dd0-…`），加上 RS-41 三份 CLI 代跑，共 6 契約＋10 份 checkpoint：frame 結論與 `pilot.validate`／`pilot_projection.checkpoint_errors` **逐筆一致**，全部通過，整批掃描 0 筆。「不比既有 gate 寬」靠的是流程設計（frames 只跑在已收件的東西上）；真資料裡沒有可重跑的退件內容（pilot 退件事件的 `record` 是 null），所以這一邊不是實測出來的。三份真回件引用的缺口代號都存在、也都涵蓋所引的 claim。也就是說，**這三份真回件沒抓到問題**；ChatGPT 反向停點一個缺口代號都沒帶，frames 不把「沒帶」當錯。
 - **矛盾批次 7 案**（每筆 frame 單獨全綠，G 全抓到）：同公司同期兩筆不同營收、forecast 基準與另一筆事實不同、兩筆宣稱獨立其實同一份新聞稿、兩個網址其實同內容、算式引用不存在的 claim、待補項已補但沒關、缺口代號掛錯 claim。拿掉這 7 案後 RS-24 正本零誤報。
 - **順手掃現有 4 份研究帳本**：ASE、群創全綠；矽晶圓舊帳本本來就不過 `validate_ledger`（舊 schema，未改）。6862 帳本第一次掃到 6 筆，其中 5 筆是 frames 自己誤擋（`repo://` 內部定位、經濟部網址的 `code=` 參數），已修；剩下 **C084**（順絡電子資料中心營收占比，`confirmed`）的兩個來源（投資者關係紀錄、2025 年報）列的是同一個巨潮資訊網入口頁，機械上分不出是兩份文件。第一版 F1 沒擋、G2 才抓到，依 RS-39 原則**先修 gate**：F1 加「confirmed 的來源不能同定位／同指紋」，並把這筆存成負件。這不是說 C084 錯了，是定位不夠細、無法機械證明兩源獨立；要不要補精確定位由該案研究 owner 決定，本票不改研究資料。
 
 ## 6. 原則：全綠後掃描仍抓到漏網
 
 先修 gate（讓該屬的 frame 自己擋得到），再把真漏網存成負件（`test_frames.py` 的 `NEGATIVES`，必須寫真實出處）。不為湊覆蓋率寫沒有真實失敗來源的測試。G 掃描的發現不改單筆 frame 判定，另列在 `scan`。
+
+目前 `NEGATIVES` 17 筆是真實歷史漏網（validate_ledger 歷輪對抗案例、RS-17 退補、RS-24 期限缺件與分母待核、RS-32 拒收、RS-40 已知缺口、PLAYBOOK 記載的事故、本票抓到的 C084）。brief 第 1 點列名、但找不到實際發生過的失敗的規則（例如 F3 不可含 expression、窗口顛倒），另列 `SPEC_GUARDS` 17 筆，出處寫規格原文，**不算歷史漏網**；日後真的漏了，就改列進 `NEGATIVES`。
 
 ## 7. 第二批介面（本票不做）
 
@@ -123,7 +125,9 @@
 - G2 只認得同 origin_id、同網址、同指紋或明確宣告的上游；publisher 欄寫「轉載…」這種文字不解析（例如 6862 C001 的 FinMind 轉載交易所資料，被記成 official 第三源；即使拿掉仍有兩個獨立官方源，所以不影響該筆）。入口頁網址（同一網址掛多份文件）會讓不同文件被併成同源，這是故意保守。
 - F2 只有四種 operation；A-06 那種「兩家年增率相減」只在 F3 檢查欄位，未來結果出來時的重算要另加 operation。
 - 契約 adapter 依賴六個凍結 rule id；新 rule 不會被猜，會被標成 `frame_unknown`。
-- checkpoint finding 的自由文字只抽缺口代號；「三家」寫成「兩家」這類內容錯誤 frames 看不到，仍交人工與 RS-40 核實（11/19 回件 c2g-02 的 A-04 寫「三家原年報」，但 A-04 只涉兩家，屬此類，frames 未判）。
+- checkpoint finding 的自由文字只抽缺口代號；文字內容對不對（例如公司家數寫錯）frames 看不到，仍交人工與 RS-40 核實。
+- `G3.gap_filled_not_closed`、`G3.cites_closed_gap` 目前只在手組批次上有作用：pilot 盲點沒有一個已補齊，adapter 也不產生 `resolves`。盲點狀態只認 `missing_inputs`、`independently_verified_missing` 兩種未補齊狀態；出現看不懂的狀態不猜成 open，會以 `GAP.fields` 擋下給人看。
+- `check` 子指令吃的是 Assistant 自組批次，`received_at`、`external_ids` 都是自填；它證格式與內部一致，不證時序或外部 ID 真的存在。
 
 ## 9. 不證明
 

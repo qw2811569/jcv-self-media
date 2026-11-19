@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """frames.py（RS-44）測試。
 
-負件一律取自真實歷史漏網，每筆在 PROVENANCE 寫出處；沒有真實失敗來源的假測試不寫。
+負件（NEGATIVES）取自真實歷史漏網，每筆寫出處；brief 列名但找不到歷史失敗的規則另列 SPEC_GUARDS，
+出處是規格原文，不冒充歷史漏網。
 正件用 RS-24 六契約、RS-26 樣本與 11/19 兩平台試用的真回件（已提交的 checkpoint）。
 """
 
@@ -106,13 +107,23 @@ class RealInputTests(unittest.TestCase):
         self.assertNotIn("附件的歷史快照", result.stdout)  # 回件自由文字不回顯
 
 
-# (名稱, 真實出處, 建構負件, 期望代碼)
+# (名稱, 出處, 建構負件, 期望代碼)
+# NEGATIVES：真實歷史漏網（brief 第 2 點）。SPEC_GUARDS：brief 第 1 點列名的規則（例如 F3 不可含 expression），
+# 找不到實際發生過的失敗，出處是規格或 gate 原文；分開列、不冒充歷史漏網（RS-44 審查第一輪 major）。
 NEGATIVES = []
+SPEC_GUARDS = []
 
 
 def negative(name, provenance, expected):
     def register(build):
         NEGATIVES.append((name, provenance, build, expected))
+        return build
+    return register
+
+
+def guard(name, provenance, expected):
+    def register(build):
+        SPEC_GUARDS.append((name, provenance, build, expected))
         return build
     return register
 
@@ -167,7 +178,7 @@ def _():
     return frames.from_ledger_row(ledger_row(as_of="2026-07-20（星期日）"))
 
 
-@negative("F1 未知被填成 0", "RS-32 README：凱基金缺 Q3 維持 null／pending，『沒有把未知事件填成 false』",
+@negative("F1 未知被填成 0", "RS-32：判斷包因仍有未知值被 P4 原 schema 拒收；凱基金缺 Q3 維持 null／pending，填 0 就會假裝通過",
           "F1.value_without_readable_source")
 def _():
     row = item("RS24-A-02:3236")
@@ -185,14 +196,14 @@ def _():
     return row
 
 
-@negative("F1 沒讀到原件卻填指紋", "VERIFICATION.md（RS-40）：原件取不到照實寫 null，不能填值", "F1.unknown_filled")
+@guard("F1 沒讀到原件卻填指紋", "VERIFICATION.md（RS-40）：原件取不到照實寫 null，不能填值", "F1.unknown_filled")
 def _():
     row = item("RS24-A-02:3236")
     row["sources"] = row["sources"] + [dict(row["sources"][0], origin_id="S12-copy", path=None, access_status="unavailable")]
     return row
 
 
-@negative("F1 來源檔被換過", "pilot.py source_status『source_revision』（RS-24 固定 S04–S12 hash）", "F1.source_hash_mismatch")
+@guard("F1 來源檔被換過", "pilot.py source_status『source_revision』（RS-24 固定 S04–S12 hash）", "F1.source_hash_mismatch")
 def _():
     row = item("RS24-A-01:2026H1")
     row["sources"][1]["sha256"] = "0" * 64
@@ -207,7 +218,7 @@ def _():
     return row
 
 
-@negative("F1 六元組分母未知", "validate_ledger BASE_FIELDS 缺/空欄位；PLAYBOOK 紀律 #5；RS-24 A-02『三者分母待核』",
+@negative("F1 六元組分母未知", "RS-24 A-02 的分母真的待核（basis『三者分母待核』）；PLAYBOOK 紀律 #5",
           "F1.six_tuple_missing")
 def _():
     row = item("RS24-A-02:3236")
@@ -241,7 +252,7 @@ def _():
     return row
 
 
-@negative("F2 不照宣告精度就不符", "RS-24 A-03：Decimal 精確比值後才顯示二位；精確值 -27.6136… ≠ -27.61",
+@guard("F2 不照宣告精度就不符", "RS-24 A-03：Decimal 精確比值後才顯示二位；精確值 -27.6136… ≠ -27.61",
           "F2.recompute_mismatch")
 def _():
     row = item("RS24-A-03")
@@ -259,7 +270,7 @@ def _():
     return row
 
 
-@negative("F2 百分比相減寫成 %", "11/19 回件 3b9f1c6e A-04：『應以百分點差表達』；RS-24 A-04 unit=percentage-point",
+@guard("F2 百分比相減寫成 %", "RS-24 A-04 凍結契約 unit=percentage-point（規格）",
           "F2.result_unit_mismatch")
 def _():
     row = item("RS24-A-04")
@@ -267,7 +278,7 @@ def _():
     return row
 
 
-@negative("F2 輸入少列", "RS-39 §3.1 F2『輸入全列』；RS-24 A-03 需分子分母兩項", "F2.inputs_incomplete")
+@guard("F2 輸入少列", "RS-39 §3.1 F2『輸入全列』；RS-24 A-03 需分子分母兩項", "F2.inputs_incomplete")
 def _():
     row = item("RS24-A-03")
     row["inputs"] = row["inputs"][:1]
@@ -282,21 +293,21 @@ def _():
     return row
 
 
-@negative("F2 輸入寫成算式", "pilot.py validate：『來件不能執行 expression、SQL 或 fetch』", "F2.expression_not_allowed")
+@guard("F2 輸入寫成算式", "pilot.py validate：『來件不能執行 expression、SQL 或 fetch』", "F2.expression_not_allowed")
 def _():
     row = item("RS24-A-03")
     row["inputs"][0]["value"] = "911645/1259410"
     return row
 
 
-@negative("F2 夾帶 formula 欄", "pilot.py validate：『來件不能執行 expression』；RS-39 §3.1", "F2.expression_not_allowed")
+@guard("F2 夾帶 formula 欄", "pilot.py validate：『來件不能執行 expression』；RS-39 §3.1", "F2.expression_not_allowed")
 def _():
     row = item("RS24-A-03")
     row["formula"] = "(current/base-1)*100"
     return row
 
 
-@negative("F2 未知填 0 當分母", "RS-32：未知不得填 0；填了會讓年增率分母為零", "F2.division_by_zero")
+@guard("F2 未知填 0 當分母", "推論自 RS-32『未知不得填 0』；沒有實際發生過分母填 0（規格守門）", "F2.division_by_zero")
 def _():
     row = item("RS24-A-03")
     row["inputs"][1]["value"] = "0"
@@ -311,21 +322,21 @@ def _():
     return row
 
 
-@negative("F3 只給 due_at", "RS-24 README：due_at=T，settle_by=T+7 日曆日，兩個要一起", "F3.deadline_incomplete")
+@guard("F3 只給 due_at", "RS-24 README：due_at=T，settle_by=T+7 日曆日，兩個要一起", "F3.deadline_incomplete")
 def _():
     row = item("RS24-A-05")
     row["due_at"], row["deadline_missing"] = "2027-05-15T23:59:59+08:00", None
     return row
 
 
-@negative("F3 結算早於到期", "RS-24 README：settle_by=T+7 日曆日，不能早於 due_at", "F3.deadline_order")
+@guard("F3 結算早於到期", "RS-24 README：settle_by=T+7 日曆日，不能早於 due_at", "F3.deadline_order")
 def _():
     row = item("RS24-A-05")
     row.update(due_at="2027-05-15T23:59:59+08:00", settle_by="2027-05-01T23:59:59+08:00", deadline_missing=None)
     return row
 
 
-@negative("F3 自填機率", "test_pilot.py p_internal=0.9 突變；pilot『unsupported_registry_or_confidence』",
+@guard("F3 自填機率", "test_pilot.py p_internal=0.9 突變；pilot『unsupported_registry_or_confidence』",
           "F3.probability_without_registry")
 def _():
     row = item("RS24-A-05")
@@ -333,35 +344,35 @@ def _():
     return row
 
 
-@negative("F3 窗口開始後才登錄", "pilot.py validate『late』（received_at ≥ window_start）", "F3.late")
+@guard("F3 窗口開始後才登錄", "pilot.py validate『late』（received_at ≥ window_start）", "F3.late")
 def _():
     row = item("RS24-A-05")
     row["received_at"] = "2027-01-02T00:00:00+08:00"
     return row
 
 
-@negative("F3 operator 塞算式", "pilot.py：rule 只收固定白名單；『不能執行 expression』", "F3.operator")
+@guard("F3 operator 塞算式", "pilot.py：rule 只收固定白名單；『不能執行 expression』", "F3.operator")
 def _():
     row = item("RS24-A-05")
     row["operator"] = "Revenue > 471241"
     return row
 
 
-@negative("F3 夾帶 expression 欄", "pilot.py validate：『來件不能執行 expression』", "F3.expression_not_allowed")
+@guard("F3 夾帶 expression 欄", "pilot.py validate：『來件不能執行 expression』", "F3.expression_not_allowed")
 def _():
     row = item("RS24-A-06")
     row["baseline"][0]["expression"] = "q1_2027/q1_2026-1"
     return row
 
 
-@negative("F3 沒寫失效條件", "pilot.py『claim_contract_format』要求 counterevidence 文字", "F3.invalidation_missing")
+@guard("F3 沒寫失效條件", "pilot.py『claim_contract_format』要求 counterevidence 文字", "F3.invalidation_missing")
 def _():
     row = item("RS24-A-05")
     row["invalidation"] = ""
     return row
 
 
-@negative("F3 基準只寫說明沒數字", "RS-24 A-05 baseline_ref『2026Q1 Revenue 471241仟元』；pilot『claim_contract_format』",
+@guard("F3 基準只寫說明沒數字", "RS-24 A-05 baseline_ref『2026Q1 Revenue 471241仟元』；pilot『claim_contract_format』",
           "F3.baseline_missing")
 def _():
     row = item("RS24-A-05")
@@ -369,7 +380,7 @@ def _():
     return row
 
 
-@negative("F3 窗口顛倒", "RS-39 §3.1 F3 window；pilot『forecast_window_or_deadline』", "F3.window")
+@guard("F3 窗口顛倒", "RS-39 §3.1 F3 window；pilot『forecast_window_or_deadline』", "F3.window")
 def _():
     row = item("RS24-A-06")
     row["window"] = {"start": row["window"]["end"], "end": row["window"]["start"]}
@@ -380,8 +391,9 @@ class NegativeTests(unittest.TestCase):
     """驗收 2：每個負件都有真實出處，而且被它該屬的 frame 擋下。"""
 
     def test_every_negative_has_provenance_and_is_caught(self):
-        self.assertGreaterEqual(len(NEGATIVES), 30)
-        for name, provenance, build, expected in NEGATIVES:
+        self.assertGreaterEqual(len(NEGATIVES), 15)
+        self.assertGreaterEqual(len(SPEC_GUARDS), 15)
+        for name, provenance, build, expected in NEGATIVES + SPEC_GUARDS:
             with self.subTest(name):
                 self.assertTrue(provenance.strip())
                 self.assertIn(expected, codes(build()), name)
@@ -410,6 +422,33 @@ class NegativeTests(unittest.TestCase):
         self.assertEqual(codes(row), [])
         row["sources"][0]["locator"] = "https://dmz26.moea.gov.tw/GA/common/Common.aspx?code=G&no=1"
         self.assertEqual(codes(row), [])
+
+    def test_registry_ref_cannot_unlock_probability(self):
+        # 審查第一輪 major：registry_ref 填任何非 null 值都不能讓自填機率過關（同 pilot）。
+        for ref, probability in (("", "0.9"), ("0", "0.9"), ("registry-x", None)):
+            row = item("RS24-A-05")
+            row["registry_ref"], row["probability"] = ref, probability
+            self.assertIn("F3.probability_without_registry", codes(row), (ref, probability))
+
+    def test_malformed_items_fail_alone_not_the_batch(self):
+        # 審查第一輪 minor：型別怪的單筆被擋下，整批仍跑完。
+        rows = [item("RS24-A-03"), "not-a-dict", dict(item("RS24-A-03"), id="bad-op", operation=["sum"]),
+                dict(item("RS24-A-05"), id="bad-operator", operator=[">"]),
+                dict(item("RS24-A-01:2026H1"), id="bad-status", status=["confirmed"])]
+        report = frames.check_batch(rows, ROOT, EXTERNAL)
+        verdicts = [r["verdict"] for r in report["items"]]
+        self.assertEqual(verdicts, ["pass", "fail", "fail", "fail", "fail"])
+
+    def test_scan_output_does_not_echo_free_text(self):
+        # 審查第一輪 minor：塞進 id／ref 的自由文字不回顯。
+        gap = {"frame": "gap", "id": "g", "affected_claims": ["任意 自由文字"], "status": "open", "resolved_by": None}
+        report = frames.check_batch([gap], ROOT)
+        self.assertNotIn("自由文字", json.dumps(report, ensure_ascii=False))
+        self.assertIn(None, [f.get("ref") for f in report["scan"]])
+
+    def test_unknown_blindspot_status_is_not_guessed_open(self):
+        record = {"id": "B-X", "payload": {"affected_claims": ["RS24-A-01"], "status": "resolved"}}
+        self.assertEqual(codes(frames.from_blindspot(record)), ["GAP.fields"])
 
     def test_rounding_matches_p4_diagnostic_fixed(self):
         import p4_diagnostic
