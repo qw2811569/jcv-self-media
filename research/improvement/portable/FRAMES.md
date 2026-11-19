@@ -118,6 +118,12 @@
 | F7 checkpoint | 已由 `pilot_projection.checkpoint_errors` 負責；frames 只用它的 finding 做 G3。 |
 | G4 未知傳播、G5 敘事對表、G6 覆蓋對帳 | 掃描函式照 `scan_g1(items)` 的形狀新增 `scan_g4…g6`，在 `check_batch` 串接；G5 需要 ledger 值欄或正文數字抽取，現在的 ledger adapter 已把 value 標成「交 G5」。 |
 
+### F5 缺口報告項
+
+RS-49 起，Assistant 在接手結果報告核對 `limitation` 開頭的代碼。逐筆用同版附件的 `blindspots[].id` 和 `affected_claims` 核對陳述 ID。報告列出合規筆數／總筆數，並以 checkpoint ID、claim ID 記下缺碼、開頭格式不符或代碼無法對應的筆。父存檔若原本缺碼，另外引用接手收件原文的更正紀錄，保留舊筆本身的缺碼記錄。
+
+F5 暫由 Assistant 在報告核對；現行 G3 會檢查已引用的缺口代碼，缺碼筆可照常收件。這樣已提交的舊父 findings 能原樣接續，本人也不用為了補代碼回網頁重交。歷史對照可用 `1119b` 的反向停點 `93e58c8`，三筆都缺碼。代碼對應只確認能追到附件中的缺件，原件核實仍走 RS-40。
+
 ## 8. 已知缺口（不修，記在這裡）
 
 - G1 只認寫死的單位尺度；`TWD 仟元` 與 `千元` 視為同尺度，但其他寫法（例如「新臺幣千元」）不認得就當單位衝突。metric 名稱要逐字相同才會被放在一起比，「Revenue」與「營收」不會互比。
