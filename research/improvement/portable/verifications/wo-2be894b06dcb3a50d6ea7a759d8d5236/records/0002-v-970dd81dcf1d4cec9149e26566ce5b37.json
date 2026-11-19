@@ -1,6 +1,6 @@
 {
   "adoption": false,
-  "assertion_id": "F-BLIND-B-P4-FG",
+  "assertion_id": "F-BLIND-B-OFFICIAL-REV",
   "assertion_type": "package_fidelity",
   "blockers": [],
   "claimed_as_of": null,
@@ -8,7 +8,7 @@
     {
       "claimed": "是",
       "diff": null,
-      "field": "盲點 B-P4-FG 涵蓋 RS24-A-02",
+      "field": "盲點 B-OFFICIAL-REV 涵蓋 RS24-A-01",
       "kind": "text",
       "match": true,
       "original": "是"
@@ -19,10 +19,10 @@
     "class": "independent",
     "code": "different_source"
   },
-  "input_fingerprint": "ea487659f5f9466a7bfcb009179b252e225010f005df53f951dc0a300d158412",
+  "input_fingerprint": "90255ba6cf426843eb2860ed96dc3c1ae7bb0e433e770f3f9109e1ce798a68b2",
   "missing": [],
   "notes": "固定包忠實度機械比對；只證 finding 引用與固定包相符，不證官方原件。",
-  "order_id": "wo-754472ef9366768fcfead81cdc9e1e6e",
+  "order_id": "wo-2be894b06dcb3a50d6ea7a759d8d5236",
   "original": {
     "as_of": null,
     "class_declared": "release_payload",
@@ -30,7 +30,7 @@
     "evidence_level": "release_payload",
     "file_bytes": 6058,
     "file_sha256": "3d0d2e90a943e7f98b8f876cb6dc86198fda9d295f243b3e4dc71cef8b06aaf5",
-    "locator": "projection.json#blindspots[id=B-P4-FG].affected_claims",
+    "locator": "projection.json#blindspots[id=B-OFFICIAL-REV].affected_claims",
     "published_at": null,
     "publisher": null,
     "retrieved_at": null,
@@ -38,13 +38,13 @@
   },
   "period_alignment": "not_applicable",
   "pr_eligible": false,
-  "prev_record_sha256": "16e536eac5615cb2bdffbe7d4108c94b86b636a9b73ac4eac895afeb8913c555",
+  "prev_record_sha256": "891f7e977310820c0665dc321a128be36a49bad6ce19ba8fb6ab5fde41b81f85",
   "reason": "verified_all_match",
-  "record_id": "v-4ad2cfa4f8874609a970b3a886b9773d",
-  "record_sha256": "8c6f7556fbee51dcb92e9a8d9deb7746623cb9af2c8526d397083fd0bce294f2",
-  "recorded_at": "2026-11-19T02:57:10.022329+00:00",
+  "record_id": "v-970dd81dcf1d4cec9149e26566ce5b37",
+  "record_sha256": "a1ad938bec5cb4dc7f428059a672f26f09240155e747f4062794599907b961f0",
+  "recorded_at": "2026-11-19T03:02:48.900669+00:00",
   "schema": "rs.verification-record/v1",
-  "seq": 3,
+  "seq": 2,
   "verifier": {
     "handle": "rs-verification-autocheck",
     "kind": "tool",

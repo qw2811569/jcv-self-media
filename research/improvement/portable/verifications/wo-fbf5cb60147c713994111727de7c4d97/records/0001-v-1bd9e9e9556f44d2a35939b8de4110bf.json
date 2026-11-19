@@ -1,17 +1,17 @@
 {
   "adoption": false,
-  "assertion_id": "F-STATUS-unverified",
+  "assertion_id": "F-STATUS-calculation_matches",
   "assertion_type": "package_fidelity",
   "blockers": [],
   "claimed_as_of": null,
   "comparisons": [
     {
-      "claimed": "unverified",
+      "claimed": "calculation_matches",
       "diff": null,
-      "field": "RS24-A-02 的 ledger 狀態",
+      "field": "RS24-A-03 的 ledger 狀態",
       "kind": "text",
       "match": true,
-      "original": "unverified"
+      "original": "calculation_matches"
     }
   ],
   "conclusion": "verified",
@@ -19,10 +19,10 @@
     "class": "independent",
     "code": "different_source"
   },
-  "input_fingerprint": "9a19880c5ef63f7cc11bd8a62ff98c566ff0d32682b9fc878d43ba206c9ca044",
+  "input_fingerprint": "332c97a81c38d4e2b27d4ab04f85cd87a24bb748a9b013c3ce3f33babfe1103a",
   "missing": [],
   "notes": "固定包忠實度機械比對；只證 finding 引用與固定包相符，不證官方原件。",
-  "order_id": "wo-754472ef9366768fcfead81cdc9e1e6e",
+  "order_id": "wo-fbf5cb60147c713994111727de7c4d97",
   "original": {
     "as_of": null,
     "class_declared": "release_payload",
@@ -30,7 +30,7 @@
     "evidence_level": "release_payload",
     "file_bytes": 6058,
     "file_sha256": "3d0d2e90a943e7f98b8f876cb6dc86198fda9d295f243b3e4dc71cef8b06aaf5",
-    "locator": "projection.json#ledger_summary.checks[claim_id=RS24-A-02].status",
+    "locator": "projection.json#ledger_summary.checks[claim_id=RS24-A-03].status",
     "published_at": null,
     "publisher": null,
     "retrieved_at": null,
@@ -40,9 +40,9 @@
   "pr_eligible": false,
   "prev_record_sha256": null,
   "reason": "verified_all_match",
-  "record_id": "v-21d16ee97182421cb18216f08d8a77ff",
-  "record_sha256": "bb007a4873c193a9446483a1999526835106cb42e5446b56c34ec8d52a0b0c5e",
-  "recorded_at": "2026-11-19T02:57:09.987271+00:00",
+  "record_id": "v-1bd9e9e9556f44d2a35939b8de4110bf",
+  "record_sha256": "caf898cd0dd924f98b0ac74b86f35af4157cf0f2bdc044bbd7a9349fa7ff4ebd",
+  "recorded_at": "2026-11-19T03:02:49.236906+00:00",
   "schema": "rs.verification-record/v1",
   "seq": 1,
   "verifier": {

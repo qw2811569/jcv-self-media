@@ -43,14 +43,14 @@ REASONS = (
     "verifier_not_independent_enough", "source_not_cited", "class_not_valid_for_assertion",
     "attestation_incomplete", "no_comparison", "verifier_judgment", "verified_all_match",
     "contradicted_same_period",
-    "claim_values_not_covered", "self_referential_original",
+    "claim_values_not_covered", "self_referential_original", "manual_check_required",
 )
 NOT_PROVEN = [
     "驗證者代稱與關係是驗證者自述；工具只檢查它與收據已知的來件身分是否衝突，不證實身分",
     "publisher_original 的『確實來自發行者』是驗證者聲明；工具只證檔案 SHA-256 與比對結果",
     "核實結果不等於採用；pr_eligible、研究規則與已發布包均未更動",
     "custody_snapshot 只證本 repo 已保管快照；不證官方原件相同",
-    "外部事實的每個數字（日期與編號除外）須逐一被比對列涵蓋才可 verified；完全沒有數字的定性主張只要求至少一列出自主張文字的文字比對，列的選擇由驗證者負責",
+    "外部事實只核工單明確宣告的結構化主張欄位；自由文字主張一律需人工核對，工具不自動 verified／contradicted",
     "鏈尾錨點只擋單方刪尾；能同時改紀錄與錨點的人只能靠 Git 歷史發現",
 ]
 MAX_FILE_BYTES = 256 * 1024 * 1024
@@ -430,6 +430,9 @@ def custody_hints(repo, payload):
         return []
 
 
+META = ("tolerance", "unit", "rounding")
+
+
 def checkpoint_assertions(repo, receipt, data, finding):
     projection, projection_file_sha, projection_path = release_projection(repo, receipt)
     claim_id = finding["claim_id"]
@@ -449,12 +452,15 @@ def checkpoint_assertions(repo, receipt, data, finding):
             "text": f"finding 引用盲點 {token}；固定包中它應涵蓋 {claim_id}",
             "cited": token, "locator": f"projection.json#blindspots[id={token}].affected_claims"})
     ledger = ledger_claim(repo, claim_id) or {}
+    contract = ledger.get("numeric_contract") if isinstance(ledger.get("numeric_contract"), dict) else {}
+    fields = {k: v for k, v in contract.items() if k not in META and isinstance(v, str)}
     observed = ledger.get("observation_end")
     assertions.append({
         "assertion_id": "X-OFFICIAL", "type": "external_fact",
         "text": f"{claim_id} 的主張基礎須有公開官方原件支持：{claim['public_question']}",
         "claimed_as_of": observed if period_span(observed) else None,
         "claim_statement": ledger.get("statement"),
+        "claim_fields": fields, "manual_check_required": not fields,
         "expected_original": {"public_sources": claim["public_sources"],
                               "custody_hints": custody_hints(repo, ledger)},
         "package_blindspots": [b["summary"] for b in projection["blindspots"] if claim_id in b["affected_claims"]]})
@@ -462,7 +468,7 @@ def checkpoint_assertions(repo, receipt, data, finding):
     return assertions, release
 
 
-def item_assertions(item):
+def item_assertions(item, claim_fields):
     assertions = []
     for index, source in enumerate(item["sources"], 1):
         as_of = next((v for v in (source["data_period"], source["published_at"]) if period_span(v)), None)
@@ -471,15 +477,30 @@ def item_assertions(item):
             "text": item["observation"], "claimed_as_of": as_of,
             "expected_original": {key: source[key] for key in (
                 "source_id", "publisher", "url", "locator", "published_at", "data_period",
-                "accessed_at", "source_sha256", "access_status")}})
+                "accessed_at", "source_sha256", "access_status")},
+            "claim_fields": dict(claim_fields), "manual_check_required": not claim_fields,
+            "claim_excerpt": item["observation"]})
     if not assertions:
         assertions.append({"assertion_id": "S0", "type": "external_fact", "text": item["observation"],
                            "claimed_as_of": None, "expected_original": None,
+                           "claim_fields": {}, "manual_check_required": True, "claim_excerpt": item["observation"],
                            "note": "來件沒有引用任何來源，無原件可回讀"})
     return assertions
 
 
-def build_orders(repo, intake_root, receipt_id, finding=None, item=None):
+def parse_claim_fields(raw):
+    """--claim-field NAME=VALUE：由開工單的人明確宣告『要核的結構化主張』；工具不從自由文字猜。"""
+    fields = {}
+    for entry in raw or []:
+        name, sep, value = entry.partition("=")
+        if (not sep or not intake.is_text(name) or not intake.is_text(value) or len(name) > 64
+                or name in fields or safe_scan(entry)):
+            raise Refused("claim_field_format")
+        fields[name.strip()] = value.strip()
+    return fields
+
+
+def build_orders(repo, intake_root, receipt_id, finding=None, item=None, claim_fields=None):
     receipt, raw = load_receipt(intake_root, receipt_id)
     data, _ = intake.parse_feedback(raw)
     if receipt.get("input_schema") == pilot_projection.SCHEMA:
@@ -495,6 +516,10 @@ def build_orders(repo, intake_root, receipt_id, finding=None, item=None):
         subjects = [("feedback_item", i) for i in data["items"] if item is None or i["id"] == item]
         if finding is not None or (item is not None and not subjects):
             raise Refused("subject_not_found")
+    claim_fields = claim_fields or {}
+    if claim_fields and (receipt.get("input_schema") == pilot_projection.SCHEMA or len(subjects) != 1):
+        # checkpoint 的主張欄位來自鎖定帳本；一次只能替一個 feedback 項目宣告
+        raise Refused("claim_fields_not_allowed_here")
     producer = producer_of(receipt, data)
     results = {r["item_id"]: r for r in receipt.get("item_results", [])}
     orders = []
@@ -511,7 +536,7 @@ def build_orders(repo, intake_root, receipt_id, finding=None, item=None):
                 "missing_evidence": [subject["limitation"]], "contradictions": []}
             claim_key = subject["claim_id"]
         else:
-            assertions, release = item_assertions(subject), None
+            assertions, release = item_assertions(subject, claim_fields), None
             content = intake.fingerprint({k: v for k, v in subject.items() if k != "id"})
             stored = results.get(subject["id"])
             if stored is None or stored["content_fingerprint"] != content:
@@ -555,8 +580,8 @@ def build_orders(repo, intake_root, receipt_id, finding=None, item=None):
     return orders
 
 
-def create_orders(repo, intake_root, receipt_id, finding=None, item=None):
-    orders = build_orders(repo, intake_root, receipt_id, finding, item)
+def create_orders(repo, intake_root, receipt_id, finding=None, item=None, claim_fields=None):
+    orders = build_orders(repo, intake_root, receipt_id, finding, item, claim_fields)
     with locked_store(repo) as store:
         created = []
         for order in orders:
@@ -661,79 +686,6 @@ def validate_input(data):
     return data
 
 
-def bind_text(value):
-    return unicodedata.normalize("NFKC", value).replace(",", "").replace(" ", "")
-
-
-NUMBER_TOKEN = re.compile(r"(?<![A-Za-z0-9_.])\d[\d,]*(?:\.\d+)?(?![A-Za-z0-9_])")  # 只以 ASCII 字元斷詞；中文緊鄰數字仍算數字
-
-
-def claim_core(order, assertion):
-    """主張本身的文字：不含來源網址、日期、指紋等 metadata，避免拿它們湊『綁定』。"""
-    text = "\n".join([assertion.get("text") or "", assertion.get("claim_statement") or "",
-                      order["subject"]["observation"]])
-    for identifier in (order["subject"].get("claim_id"), order["subject"].get("candidate_id")):
-        # 編號不是主張的數字；只剔除前後有邊界、且含非數字字元的完整編號，純數字編號寧可多要求一列比對。
-        if identifier and re.search(r"\D", identifier):
-            text = re.sub(r"(?<![A-Za-z0-9])" + re.escape(identifier) + r"(?![A-Za-z0-9])", " ", text)
-    # 工具能確定的日期寫法不算主張數字：完整、有邊界、月日合理的日期；「2025年」（後面不是增／減）。
-    text = re.sub(r"(?<!\d)\d{4}[-/](?:0[1-9]|1[0-2])(?:[-/](?:0[1-9]|[12]\d|3[01]))?(?![\d-])"
-                  r"|(?<!\d)(?:19|20)\d\d年(?![增減])(?:\d{1,2}月)?(?:\d{1,2}日)?"
-                  r"|(?<!\d)\d{1,2}月\d{1,2}日", " ", text)
-    return bind_text(text)
-
-
-def to_number(value):
-    try:
-        return abs(Decimal(bind_text(value).replace("%", "")))
-    except InvalidOperation:
-        return None
-
-
-def claim_numbers(core):
-    return {to_number(m.group()) for m in NUMBER_TOKEN.finditer(core)} - {None}
-
-
-def significant_atoms(core):
-    """主張裡的每個數字（日期與編號已先剔除）；verified 時每個都要被某一列涵蓋，不靠位數猜哪些重要。"""
-    return {to_number(m.group()) for m in NUMBER_TOKEN.finditer(core)} - {None}
-
-
-def row_bound(row, core, assertion):
-    kind, claimed = row["kind"], row["claimed"]
-    if kind == "number":
-        number = to_number(claimed)
-        return number is not None and number in claim_numbers(core)
-    if kind == "sha256":
-        expected = assertion.get("expected_original")
-        return isinstance(expected, dict) and claimed.strip().lower() == str(expected.get("source_sha256", "")).lower()
-    if kind == "date":
-        return claimed == assertion.get("claimed_as_of") or bind_text(claimed) in core
-    pieces = claimed.split("|") if kind == "set" else [claimed]
-    return all(len(bind_text(piece)) >= 4 and bind_text(piece) in core for piece in pieces)
-
-
-CHINESE_QUANTITY = re.compile(r"[零一二兩三四五六七八九十百千]+(?:成|倍|萬|億|分之[零一二兩三四五六七八九十百千]+)")
-
-
-def claim_covered(rows, core):
-    """每個數字都有對應比對列；完全沒有數字的定性主張至少要有一列文字比對。"""
-    claimed_texts = [bind_text(p) for r in rows for p in (r["claimed"].split("|") if r["kind"] == "set" else [r["claimed"]])]
-    # 中文數量詞（三成、兩倍、五億…）沒有阿拉伯數字可核，必須有一列文字比對逐一涵蓋。
-    if any(not any(phrase in t for t in claimed_texts) for phrase in set(CHINESE_QUANTITY.findall(core))):
-        return False
-    atoms = significant_atoms(core)
-    if not atoms:
-        return any(r["kind"] in ("text", "set") for r in rows)
-    values = set()
-    for row in rows:
-        for piece in (row["claimed"].split("|") if row["kind"] == "set" else [row["claimed"]]):
-            number = to_number(piece)
-            if number is not None:
-                values.add(number)
-    return atoms <= values
-
-
 def read_small(path, limit=8 * 1024 * 1024):
     """固定包 projection 很小；讀位元組並以同一份位元組算 SHA，避免檢查後被換檔。"""
     sha, size = sha_file(path, limit)
@@ -836,10 +788,18 @@ def evaluate(repo, order, assertion, data):
         else:
             submitted = []  # 沒拿到固定包原檔，工具讀不出值；不收驗證者自填的列
     else:
-        core = claim_core(order, assertion)
-        if not all(row_bound(r, core, assertion) for r in submitted):
-            raise Refused("comparison_not_bound_to_claim")
-        covered = claim_covered(submitted, core)
+        # 只認工單明確宣告的結構化主張欄位：列的欄位名須在宣告內、宣稱值須與宣告完全相同。
+        # 沒有宣告欄位的主張（自由文字）一律需人工核對，不接受比對列，也不能 verified／contradicted。
+        fields = assertion.get("claim_fields") or {}
+        if not fields:
+            if submitted:
+                raise Refused("comparison_not_bound_to_claim")
+            blockers.append("manual_check_required")
+        for row in submitted:
+            declared = fields.get(row["field"])
+            if declared is None or not compare({"kind": row["kind"], "claimed": row["claimed"], "original": declared})[0]:
+                raise Refused("comparison_not_bound_to_claim")
+        covered = bool(fields) and set(fields) <= {r["field"] for r in submitted}
     for row in submitted:
         match, diff = compare(row)
         rows.append({**row, "match": match, "diff": diff})
@@ -848,7 +808,8 @@ def evaluate(repo, order, assertion, data):
     period_ok = align in ("same_period", "not_applicable")
     all_match = bool(rows) and all(r["match"] for r in rows)
     any_diff = any(not r["match"] for r in rows)
-    can_contradict = level != "none" and period_ok and any_diff
+    can_contradict = (level != "none" and period_ok and any_diff
+                      and "manual_check_required" not in blockers)
     if level in ("release_payload", "publisher_original") and period_ok and all_match and not covered:
         blockers.append("claim_values_not_covered")
     can_verify = (level in ("release_payload", "publisher_original") and period_ok and all_match
@@ -1132,6 +1093,8 @@ def main(argv=None):
     group = order.add_mutually_exclusive_group()
     group.add_argument("--finding", help="checkpoint 的 claim_id")
     group.add_argument("--item", help="feedback 項目 ID")
+    order.add_argument("--claim-field", action="append", metavar="名稱=值",
+                       help="宣告 feedback 項目要核的結構化主張欄位（可重複）；不宣告就只能人工核對")
     show = sub.add_parser("show", help="看工單、紀錄與有效狀態")
     show.add_argument("order_id")
     record = sub.add_parser("record", help="追加一筆核實紀錄（驗證者提交 JSON）")
@@ -1149,7 +1112,8 @@ def main(argv=None):
     repo = args.repo
     try:
         if args.command == "order":
-            made = create_orders(repo, args.intake_root or repo, args.receipt_id, args.finding, args.item)
+            made = create_orders(repo, args.intake_root or repo, args.receipt_id, args.finding, args.item,
+                                 parse_claim_fields(args.claim_field))
             out = [{"order_id": o["order_id"], "new": new, "claim_key": o["claim_key"],
                     "assertions": [a["assertion_id"] for a in o["assertions"]],
                     "producer_platform": o["producer"]["platform"]} for o, new in made]

@@ -24,6 +24,11 @@
     },
     {
       "assertion_id": "X-OFFICIAL",
+      "claim_fields": {
+        "denominator": "1259410",
+        "expected": "-27.61",
+        "numerator": "911645"
+      },
       "claim_statement": "(911645/1259410-1)×100 以 ROUND_HALF_UP 至二位為 -27.61%。",
       "claimed_as_of": "2026-06-30",
       "expected_original": {
@@ -41,6 +46,7 @@
           "https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_115_7_1.html"
         ]
       },
+      "manual_check_required": false,
       "package_blindspots": [
         "缺官方營收原表與首次可用時間。",
         "歷史 F 有診斷；完整 G、今日正式 F/G 與原生核對仍未證。"
@@ -50,17 +56,17 @@
     }
   ],
   "claim_key": "RS24-A-03",
-  "created_at": "2026-11-19T02:57:09.517432+00:00",
+  "created_at": "2026-11-19T03:02:48.685579+00:00",
   "not_proven": [
     "驗證者代稱與關係是驗證者自述；工具只檢查它與收據已知的來件身分是否衝突，不證實身分",
     "publisher_original 的『確實來自發行者』是驗證者聲明；工具只證檔案 SHA-256 與比對結果",
     "核實結果不等於採用；pr_eligible、研究規則與已發布包均未更動",
     "custody_snapshot 只證本 repo 已保管快照；不證官方原件相同",
-    "外部事實的每個數字（日期與編號除外）須逐一被比對列涵蓋才可 verified；完全沒有數字的定性主張只要求至少一列出自主張文字的文字比對，列的選擇由驗證者負責",
+    "外部事實只核工單明確宣告的結構化主張欄位；自由文字主張一律需人工核對，工具不自動 verified／contradicted",
     "鏈尾錨點只擋單方刪尾；能同時改紀錄與錨點的人只能靠 Git 歷史發現"
   ],
   "order_id": "wo-fbf5cb60147c713994111727de7c4d97",
-  "order_sha256": "74d3ef9203777c8af7c11718a34e5fd43f0c99491a4d857e23a091a84a393cbf",
+  "order_sha256": "aa8ce27aec26d95df28b06910daabb101fbea495b1cc02fb0da524bc70f34e96",
   "package": {
     "claimed": {
       "origin": "platform-self-report",

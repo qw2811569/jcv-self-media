@@ -1,6 +1,6 @@
 {
   "adoption": false,
-  "assertion_id": "F-BLIND-B-OFFICIAL-REV",
+  "assertion_id": "F-BLIND-B-CUSTOMER",
   "assertion_type": "package_fidelity",
   "blockers": [],
   "claimed_as_of": null,
@@ -8,7 +8,7 @@
     {
       "claimed": "是",
       "diff": null,
-      "field": "盲點 B-OFFICIAL-REV 涵蓋 RS24-A-01",
+      "field": "盲點 B-CUSTOMER 涵蓋 RS24-A-02",
       "kind": "text",
       "match": true,
       "original": "是"
@@ -19,10 +19,10 @@
     "class": "independent",
     "code": "different_source"
   },
-  "input_fingerprint": "90255ba6cf426843eb2860ed96dc3c1ae7bb0e433e770f3f9109e1ce798a68b2",
+  "input_fingerprint": "cef1faa781a4d181babbe770e0033129ce7f5a84079cfc4a3995796e43a5aabe",
   "missing": [],
   "notes": "固定包忠實度機械比對；只證 finding 引用與固定包相符，不證官方原件。",
-  "order_id": "wo-2be894b06dcb3a50d6ea7a759d8d5236",
+  "order_id": "wo-754472ef9366768fcfead81cdc9e1e6e",
   "original": {
     "as_of": null,
     "class_declared": "release_payload",
@@ -30,7 +30,7 @@
     "evidence_level": "release_payload",
     "file_bytes": 6058,
     "file_sha256": "3d0d2e90a943e7f98b8f876cb6dc86198fda9d295f243b3e4dc71cef8b06aaf5",
-    "locator": "projection.json#blindspots[id=B-OFFICIAL-REV].affected_claims",
+    "locator": "projection.json#blindspots[id=B-CUSTOMER].affected_claims",
     "published_at": null,
     "publisher": null,
     "retrieved_at": null,
@@ -38,11 +38,11 @@
   },
   "period_alignment": "not_applicable",
   "pr_eligible": false,
-  "prev_record_sha256": "5bfd47623fbadbceeb68e23700bf0796d982e511a7f38622e42ec918323ba2d8",
+  "prev_record_sha256": "05f435b057e31123f5220c5a6d099b15dd78fc0e421ef4f1abcdae388729993f",
   "reason": "verified_all_match",
-  "record_id": "v-a9e0e01f422a442aba7184da8ba9171f",
-  "record_sha256": "05c1a5a1f1ad2ad5ba261e08a3ce2f9f78429847d76a9737215aa90aebc36ebd",
-  "recorded_at": "2026-11-19T02:57:09.808318+00:00",
+  "record_id": "v-c1c0c4ecc9a4473ab6f71c9acaf847c9",
+  "record_sha256": "fe2507ac62b80dde7cec89c1d377a80a5cdebab99a17a91913be6297edf69cd5",
+  "recorded_at": "2026-11-19T03:02:49.086964+00:00",
   "schema": "rs.verification-record/v1",
   "seq": 2,
   "verifier": {

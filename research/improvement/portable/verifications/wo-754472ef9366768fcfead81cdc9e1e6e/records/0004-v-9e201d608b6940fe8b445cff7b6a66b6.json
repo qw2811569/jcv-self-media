@@ -8,12 +8,28 @@
   "claimed_as_of": "2025-12-31",
   "comparisons": [
     {
-      "claimed": "15.73%|20.73%|47.09%",
+      "claimed": "15.73",
       "diff": null,
-      "field": "三家最大客戶占銷貨淨額（臺慶科|三集瑞|千如）",
-      "kind": "set",
+      "field": "3357",
+      "kind": "number",
       "match": true,
-      "original": "15.73%|20.73%|47.09%"
+      "original": "15.73"
+    },
+    {
+      "claimed": "20.73",
+      "diff": null,
+      "field": "6862",
+      "kind": "number",
+      "match": true,
+      "original": "20.73"
+    },
+    {
+      "claimed": "47.09",
+      "diff": null,
+      "field": "3236",
+      "kind": "number",
+      "match": true,
+      "original": "47.09"
     }
   ],
   "conclusion": "unverified",
@@ -21,13 +37,13 @@
     "class": "independent",
     "code": "different_source"
   },
-  "input_fingerprint": "b354766623cb528499624eed59fef253319e390c0f6780aeeeb0a012dcb710d4",
+  "input_fingerprint": "b8664e45657f8f42bca29af26969c6e2d41fee8d28f159edb5a5cb51e5811876",
   "missing": [
     "三家公司 2025 年報原件與頁碼（B-CUSTOMER）",
     "同年度、同分母的原文證據",
     "S12 是內部整理，不是年報原件"
   ],
-  "notes": "驗證者為 Claude Code 上的 agent，與來件（claude.ai 聊天）不同平台、不同 session，也沒有寫過來件；但同為 Claude 系列模型，本筆結論是 unverified，不倚賴獨立性。只讀本 repo 已保管的快照，沒有上網取官方原件。",
+  "notes": "驗證者為 Claude Code 上的 agent，與來件（claude.ai 聊天）不同平台、不同 session，也沒有寫過來件；但同為 Claude 系列模型，本筆結論是 unverified，不倚賴獨立性。只讀本 repo 已保管的快照，沒有上網取官方原件。 比對列的欄位名與宣稱值取自工單鎖定帳本宣告的 claim_fields。",
   "order_id": "wo-754472ef9366768fcfead81cdc9e1e6e",
   "original": {
     "as_of": "2025-12-31",
@@ -44,11 +60,11 @@
   },
   "period_alignment": "same_period",
   "pr_eligible": false,
-  "prev_record_sha256": "8c6f7556fbee51dcb92e9a8d9deb7746623cb9af2c8526d397083fd0bce294f2",
+  "prev_record_sha256": "2756a7b23a78c53dd3bfaea86eaf56c1ce2a10414d276174c7e5d63ed7556204",
   "reason": "custody_snapshot_matches_only",
-  "record_id": "v-64ac72d294534506aa22fcac5e8f12fe",
-  "record_sha256": "1040836739a5936274973cf2d2efc1a68000887922134d1b70ad4cd3a01a7733",
-  "recorded_at": "2026-11-19T02:57:10.628261+00:00",
+  "record_id": "v-9e201d608b6940fe8b445cff7b6a66b6",
+  "record_sha256": "142e32c8686427e396ea506e1f65c4f5463126d3e349eda7d5b44ccef256b944",
+  "recorded_at": "2026-11-19T03:02:49.534624+00:00",
   "schema": "rs.verification-record/v1",
   "seq": 4,
   "verifier": {

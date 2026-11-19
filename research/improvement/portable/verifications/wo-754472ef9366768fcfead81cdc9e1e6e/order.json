@@ -24,6 +24,11 @@
     },
     {
       "assertion_id": "X-OFFICIAL",
+      "claim_fields": {
+        "3236": "47.09",
+        "3357": "15.73",
+        "6862": "20.73"
+      },
       "claim_statement": "依既有2025年報摘要，最大客戶占銷貨淨額：臺慶科15.73%、三集瑞20.73%、千如47.09%。",
       "claimed_as_of": "2025-12-31",
       "expected_original": {
@@ -37,6 +42,7 @@
           "https://mops.twse.com.tw/"
         ]
       },
+      "manual_check_required": false,
       "package_blindspots": [
         "缺三家原年報頁碼與同年度、同分母證據。",
         "歷史 F 有診斷；完整 G、今日正式 F/G 與原生核對仍未證。"
@@ -46,17 +52,17 @@
     }
   ],
   "claim_key": "RS24-A-02",
-  "created_at": "2026-11-19T02:57:09.503371+00:00",
+  "created_at": "2026-11-19T03:02:48.676092+00:00",
   "not_proven": [
     "驗證者代稱與關係是驗證者自述；工具只檢查它與收據已知的來件身分是否衝突，不證實身分",
     "publisher_original 的『確實來自發行者』是驗證者聲明；工具只證檔案 SHA-256 與比對結果",
     "核實結果不等於採用；pr_eligible、研究規則與已發布包均未更動",
     "custody_snapshot 只證本 repo 已保管快照；不證官方原件相同",
-    "外部事實的每個數字（日期與編號除外）須逐一被比對列涵蓋才可 verified；完全沒有數字的定性主張只要求至少一列出自主張文字的文字比對，列的選擇由驗證者負責",
+    "外部事實只核工單明確宣告的結構化主張欄位；自由文字主張一律需人工核對，工具不自動 verified／contradicted",
     "鏈尾錨點只擋單方刪尾；能同時改紀錄與錨點的人只能靠 Git 歷史發現"
   ],
   "order_id": "wo-754472ef9366768fcfead81cdc9e1e6e",
-  "order_sha256": "e1fbf717c2f55a2fa2c2c87e75db4918e32fd850a403f8826367b78297b392f2",
+  "order_sha256": "c3740c1e7d0c28059b9b353ef843a28a07938065f338be5ad21383eb2a9f4aa5",
   "package": {
     "claimed": {
       "origin": "platform-self-report",

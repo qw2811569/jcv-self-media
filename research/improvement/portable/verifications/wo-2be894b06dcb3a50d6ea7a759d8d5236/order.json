@@ -24,6 +24,10 @@
     },
     {
       "assertion_id": "X-OFFICIAL",
+      "claim_fields": {
+        "2025H1": "1259410",
+        "2026H1": "911645"
+      },
       "claim_statement": "三集瑞 2026H1 合併月營收累計 911645 仟元，2025H1 為 1259410 仟元。",
       "claimed_as_of": "2026-06-30",
       "expected_original": {
@@ -41,6 +45,7 @@
           "https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_115_7_1.html"
         ]
       },
+      "manual_check_required": false,
       "package_blindspots": [
         "缺官方營收原表與首次可用時間。",
         "歷史 F 有診斷；完整 G、今日正式 F/G 與原生核對仍未證。"
@@ -50,17 +55,17 @@
     }
   ],
   "claim_key": "RS24-A-01",
-  "created_at": "2026-11-19T02:57:09.488996+00:00",
+  "created_at": "2026-11-19T03:02:48.665445+00:00",
   "not_proven": [
     "驗證者代稱與關係是驗證者自述；工具只檢查它與收據已知的來件身分是否衝突，不證實身分",
     "publisher_original 的『確實來自發行者』是驗證者聲明；工具只證檔案 SHA-256 與比對結果",
     "核實結果不等於採用；pr_eligible、研究規則與已發布包均未更動",
     "custody_snapshot 只證本 repo 已保管快照；不證官方原件相同",
-    "外部事實的每個數字（日期與編號除外）須逐一被比對列涵蓋才可 verified；完全沒有數字的定性主張只要求至少一列出自主張文字的文字比對，列的選擇由驗證者負責",
+    "外部事實只核工單明確宣告的結構化主張欄位；自由文字主張一律需人工核對，工具不自動 verified／contradicted",
     "鏈尾錨點只擋單方刪尾；能同時改紀錄與錨點的人只能靠 Git 歷史發現"
   ],
   "order_id": "wo-2be894b06dcb3a50d6ea7a759d8d5236",
-  "order_sha256": "ebc0a89890efaa3de1bf139c3d69c108352cd46e5d02b52e38aebf09bedf579d",
+  "order_sha256": "55c9cf8974a7d2550eebae3ea79ac551cb4be5fb0c3a20fb3f28d630c6e1fffd",
   "package": {
     "claimed": {
       "origin": "platform-self-report",
