@@ -13,10 +13,12 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 import unittest
 
 import frames
 import intake
+import report_frames
 import test_intake
 import test_verification
 
@@ -31,6 +33,7 @@ RS26_SAMPLES = ["rs26-local-forward-paused", "rs26-local-forward-complete",
                 "rs26-local-reverse-paused", "rs26-local-reverse-complete"]
 ITEMS, CONSISTENCY, EXTERNAL = frames.pilot_batch()
 BY_ID = {i["id"]: i for i in ITEMS}
+CORPUS_6862 = ROOT / "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus"
 
 
 def item(identifier):
@@ -387,6 +390,26 @@ def _():
     return row
 
 
+@negative("F4 事件缺工具", "test_validate_ledger.py 的 E002／ledger: event 缺欄 FAIL",
+          "F4.instrument")
+def _():
+    return frames.from_ledger_row(ledger_row(claim_id="E002", type="event", stage="definitive"))
+
+
+@negative("F4 金額欄只有幣別", "6862 原帳 C020 在 amount 留 TWD，價格計算書的金額另在 methodology",
+          "F4.amount_unit_only")
+def _():
+    source = CORPUS_6862 / "pipeline/sources.jsonl"
+    return next(frames.from_ledger_row(row) for row in map(json.loads, source.read_text().splitlines())
+                if row["claim_id"] == "C020")
+
+
+@guard("F5 未知被填成零", "RS-39 §3.1 F5 的格式要求；RS-32 凱基金 Q3 原件維持 null／pending",
+       "F5.unknown_filled")
+def _():
+    return dict(item("B-CUSTOMER"), value=0)
+
+
 class NegativeTests(unittest.TestCase):
     """驗收 2：每個負件都有真實出處，而且被它該屬的 frame 擋下。"""
 
@@ -448,7 +471,7 @@ class NegativeTests(unittest.TestCase):
 
     def test_unknown_blindspot_status_is_not_guessed_open(self):
         record = {"id": "B-X", "payload": {"affected_claims": ["RS24-A-01"], "status": "resolved"}}
-        self.assertEqual(codes(frames.from_blindspot(record)), ["GAP.fields"])
+        self.assertEqual(codes(frames.from_blindspot(record)), ["F5.fields"])
 
     def test_rounding_matches_p4_diagnostic_fixed(self):
         import p4_diagnostic
@@ -550,7 +573,10 @@ class ContradictionBatchTests(unittest.TestCase):
 
     def test_fixture_pilot_part_still_matches_adapters(self):
         batch, _ = frames.load_batch(FIXTURE)
-        current = [i for i in ITEMS if i["frame"] in ("F1", "F2", "F3", "gap")]
+        # RS-44 的負件凍結。比對同一批輸入在舊格式可表達的欄位。
+        current = [{k: v for k, v in i.items() if k != "downgrade"}
+                   if i["frame"] != "F5" else dict({k: i[k] for k in frames.GAP_KEYS}, frame="gap")
+                   for i in ITEMS if i["frame"] in (*frames.CLAIM_FRAMES, "F5")]
         self.assertEqual([i for i in batch if not i["id"].startswith("RS44-")], current)
 
     def test_cli_check_exit_two_without_echoing_statements(self):
@@ -559,6 +585,267 @@ class ContradictionBatchTests(unittest.TestCase):
         self.assertEqual(result.returncode, 2, result.stderr)
         self.assertNotIn("另一份來件", result.stdout)
         self.assertEqual(json.loads(result.stdout)["summary"]["scan_findings"], 7)
+
+
+class ResearchReportTests(unittest.TestCase):
+    def test_report_entry_point_can_clear_bound_numeric_text_and_required_scope(self):
+        # 保留 3481 C012 原帳與實際交易金額，縮成一份可獨立重跑的報告切片。
+        source = ROOT / "stock-reports/2026-07-22-innolux-3481/corpus/pipeline/sources.jsonl"
+        event = next(line for line in source.read_text().splitlines() if json.loads(line)["claim_id"] == "C012")
+        self.assertIn("63.25 億元", json.loads(event)["amount"])
+        with tempfile.TemporaryDirectory() as scratch:
+            root = Path(scratch)
+            pipeline = root / "pipeline"
+            pipeline.mkdir()
+            (pipeline / "sources.jsonl").write_text(event + "\n", encoding="utf-8")
+            (pipeline / "sources.md").write_text("ledger_count: 1\n", encoding="utf-8")
+            (root / "coverage.md").write_text(
+                "| req_id | 對象 | phase_id | coverage_status | evidence |\n"
+                "| --- | --- | --- | --- | --- |\n"
+                "| sale | 群創 | P4 | done | C012 |\n", encoding="utf-8")
+            (root / "table.md").write_text("| 交易額（億元） |\n| --- |\n| 63.25 |\n", encoding="utf-8")
+            fragment = "群創與矽品的南科廠房交易額為 63.25 億元"
+            (root / "report.md").write_text(fragment + "。\n", encoding="utf-8")
+            scope = root / "scope.json"
+            scope.write_text(json.dumps({
+                "required": [{"requirement_id": "sale", "subject": "群創"}],
+                "traces": [{"file": "report.md", "line": 1, "fragment": fragment, "literal": "63.25 億元",
+                            "source": {"table": "table.md", "line": 3, "column": 1}}],
+            }), encoding="utf-8")
+            result = frames.research_report(root, ["report.md"], scope, root)
+        self.assertTrue(result["summary"]["clean"], result)
+        self.assertEqual(result["narrative"]["matched_fragments"], 1)
+
+    def test_real_6862_report_findings_and_coverage_appendices(self):
+        body = CORPUS_6862 / "sector-overview.md"
+        report = frames.research_report(CORPUS_6862, [body])
+        events = {r["id"] for r in report["items"] if r["frame"] == "F4"}
+        self.assertEqual(events, {"C020", "C030", "C031", "C054"})
+        self.assertFalse(report["summary"]["clean"])
+        by_code = {}
+        for issue in report["scan"]:
+            by_code.setdefault(issue["code"], []).append(issue)
+        # R3a 的 P0/P3、以及四張 req_id 開頭的缺口附表曾被首版誤判為壞列。
+        self.assertNotIn("G6.coverage_row_format", by_code)
+        # 6862 的覆蓋表仍引了早期 53 筆，sources.md 與實際 JSONL 均為 57 筆。
+        tally, = by_code["G6.coverage_ledger_count_mismatch"]
+        self.assertEqual((tally["ids"], tally["declared"], tally["actual"]), (["R0e"], 53, 57))
+        self.assertNotIn("G6.ledger_count_mismatch", by_code)
+        self.assertTrue(any("C023" in issue["ids"] for issue in by_code["G4.undowngraded_narrative"]))
+        self.assertFalse(any("R1e" in issue["ids"] for issue in by_code["G4.undowngraded_narrative"]))
+        self.assertTrue(any("249.5 元" in issue["excerpt"] for issue in by_code["G5.manual_check_required"]))
+
+    def test_real_6862_chinese_amounts_are_sent_to_manual_review(self):
+        # 第四輪 reviewer 用 6862 匯出原文重現：這兩筆中文金額先前沒有進入 G5。
+        body = CORPUS_6862.parent / "exports/report-text.txt"
+        lines = body.read_text().splitlines()
+        original = {"營業利益兩億，", "稅後淨利一萬七"}
+        expected = {(i, value.strip()) for i, value in enumerate(lines, 1) if value.strip() in original}
+        self.assertEqual(len(expected), 2)
+        issues, _ = report_frames.scan_narrative(ROOT, [body], [], set(), {}, frames.report_scale)
+        self.assertTrue(expected <= {(row["line"], row["excerpt"]) for row in issues
+                                     if row["code"] == "G5.manual_check_required"
+                                     and row.get("reason") == "cjk_quantity" and row["action"] == "需人工核對"})
+
+    def test_real_6862_f5_short_sample_cannot_close_gap(self):
+        # 第四輪 reviewer 用 R5a 與原帳 C071／C072 重現：未核實的 22 個月樣本被當成補齊七年。
+        path = CORPUS_6862 / "pipeline/sources.jsonl"
+        raw = {row["claim_id"]: row for row in map(json.loads, path.read_text().splitlines())}
+        sample = frames.from_ledger_row(raw["C071"])
+        downstream = frames.from_ledger_row(raw["C072"])
+        self.assertEqual(sample["status"], "unverified")
+        self.assertIn("22 個月", sample["methodology"])
+        self.assertTrue(any("R5a" in line and "84 個月" in line for line in (CORPUS_6862 / "coverage.md").read_text().splitlines()))
+        gap = {"frame": "F5", "id": "GAP-R5a", "requirement_id": "R5a", "affected_claims": ["C072"],
+               "reason": "有效歷史不足七年", "trigger": "取得完整 84 個月的資料並核實", "value": None,
+               "status": "closed", "resolved_by": "C071"}
+        result = frames.check_batch([sample, downstream, gap], ROOT)
+        self.assertEqual(result["open_gaps"], ["GAP-R5a"])
+        self.assertFalse(result["summary"]["clean"])
+        by_code = {row["code"]: row for row in result["scan"]}
+        self.assertEqual(by_code["F5.verified_resolution_required"]["ref"], "C071")
+        self.assertEqual(by_code["F5.verified_resolution_required"]["effective_status"], "open")
+        self.assertEqual(by_code["G4.undowngraded_conclusion"]["ids"], ["C072"])
+
+        # 原帳已確認的同業對照可補「同業對照」這一項，R5a 的樣本要求仍由原 coverage 決定。
+        peer_gap = dict(gap, id="peer-comparison", requirement_id="peer-comparison", affected_claims=["C071"],
+                        reason="待補同業比較", trigger="核實臺慶科的同日估值", resolved_by="C072")
+        evidence = dict(downstream, resolves=[peer_gap["id"]])
+        completed = frames.check_batch([sample, evidence, peer_gap], ROOT)
+        self.assertEqual(completed["open_gaps"], [])
+        self.assertTrue(completed["summary"]["clean"], completed)
+
+        _, partial, requirements = report_frames.scan_coverage(CORPUS_6862 / "coverage.md", None, 57)
+        incomplete = frames.check_batch([sample, evidence, dict(peer_gap, requirement_id="R5a")], ROOT,
+                                        incomplete_requirements=partial & requirements)
+        self.assertEqual(incomplete["open_gaps"], ["peer-comparison"])
+        self.assertIn("F5.verified_resolution_required", [issue["code"] for issue in incomplete["scan"]])
+
+    def test_real_events_blindspots_and_known_downstream(self):
+        corpus = ROOT / "stock-reports/2026-07-22-innolux-3481/corpus"
+        events = [r for r in frames.ledger_report(corpus)["items"] if r["frame"] == "F4"]
+        self.assertEqual(len(events), 5)
+        self.assertTrue(all(r["verdict"] == "pass" for r in events))
+        gaps = [i for i in ITEMS if i["frame"] == "F5"]
+        self.assertEqual(len(gaps), 5)
+        self.assertTrue(all(not codes(i) and i["value"] is None for i in gaps))
+        self.assertEqual(item("B-P4-G-SOURCE-EXPIRY")["scope"], "non-claim")
+
+        # RS-40 演練中 A-01 的外部營收原件沒有取得。A-03 的年增幅依賴 A-01。
+        # 投影拿掉下游降級，重現「只驗算就升格」的條件。
+        upstream = item("RS24-A-01:2026H1")
+        downstream = dict(item("RS24-A-03"), depends_on=["RS24-A-01"])
+        del downstream["downgrade"]
+        found = frames.check_batch([upstream, downstream], ROOT, EXTERNAL)["scan"]
+        self.assertIn({"check": "G4", "code": "G4.undowngraded_conclusion", "ids": ["RS24-A-03"],
+                       "ref": "RS24-A-01"}, found)
+
+    def test_real_6862_narrative_trace_matches_table(self):
+        body = CORPUS_6862.parent / "exports/report-text.txt"
+        table = CORPUS_6862 / "sector-overview.md"
+        rel = body.relative_to(ROOT).as_posix()
+        fragment = "146.0 元"
+        line = body.read_text().splitlines().index(fragment) + 1
+        source_line = next(i for i, line in enumerate(table.read_text().splitlines(), 1)
+                           if line.startswith("| **三集瑞-KY（6862）** | **146.0**"))
+        traces = [{"file": rel, "line": line, "fragment": fragment, "literal": fragment,
+                   "source": {"table": table.relative_to(ROOT).as_posix(), "line": source_line, "column": 2}}]
+        issues, counts = report_frames.scan_narrative(ROOT, [body], traces, set(), {}, frames.report_scale)
+        self.assertIs(report_frames.compare_trace(ROOT, fragment, traces[0], {}, frames.report_scale), True)
+        self.assertEqual(counts["matched_fragments"], 0)
+        at = next(issue for issue in issues if issue["line"] == line)
+        self.assertEqual(at["reason"], "multiline_paragraph")
+        self.assertIn("收盤價", at["context"])
+
+        # RS-47 唯讀 reviewer 用同一格重現：表頭明列元，來件把正文和宣告單位都寫成億元仍誤過。
+        wrong_fragment = "146.0 億元"
+        wrong = dict(traces[0], literal=wrong_fragment)
+        self.assertIs(report_frames.compare_trace(ROOT, wrong_fragment, wrong, {}, frames.report_scale), False)
+        wrong["source"] = dict(wrong["source"], unit="億元")
+        self.assertIsNone(report_frames.compare_trace(ROOT, wrong_fragment, wrong, {}, frames.report_scale))
+
+        # 第二輪 reviewer 用原表同一格重播，空白讓日常寫法的正負號、括號與單位尾綴逃過舊規則。
+        for ambiguous in ("收盤為 − 146.0 元", "( 146.0 元 )", "146.0 元 / 股"):
+            with self.subTest(ambiguous=ambiguous):
+                self.assertIsNone(report_frames.compare_trace(ROOT, ambiguous, traces[0], {}, frames.report_scale))
+
+        # 第三輪 reviewer 用同一格重播，這些符號拆到下一行或前一行之後仍屬同一段。
+        with tempfile.TemporaryDirectory() as scratch:
+            root = Path(scratch)
+            (root / "table.md").write_bytes(table.read_bytes())
+            source = {"table": "table.md", "line": source_line, "column": 2}
+            for paragraph in ("收盤為 −\n146.0 元", "收盤為 (\n146.0 元\n)", "146.0 元\n/ 股"):
+                with self.subTest(paragraph=paragraph):
+                    (root / "body.md").write_text(paragraph + "\n", encoding="utf-8")
+                    line = paragraph.splitlines().index(fragment) + 1
+                    trace = dict(traces[0], file="body.md", line=line, source=source)
+                    found, counts = report_frames.scan_narrative(root, ["body.md"], [trace], set(), {}, frames.report_scale)
+                    self.assertEqual(counts["matched_fragments"], 0)
+                    self.assertEqual([(i["code"], i["context"]) for i in found],
+                                     [("G5.manual_check_required", paragraph)])
+
+    def test_real_innolux_legacy_phase_exit_table_keeps_downgrade(self):
+        # RS-47 唯讀 reviewer 抓到群創舊表頭被略過，使六筆已降級的要求被誤擋。
+        corpus = ROOT / "stock-reports/2026-07-22-innolux-3481/corpus"
+        issues, partial, _ = report_frames.scan_coverage(corpus / "coverage.md", None, 52)
+        self.assertTrue({"P2", "P3", "P4", "P5"} <= partial)
+        self.assertFalse(any(i["code"] in {"G4.coverage_phase_not_downgraded", "G6.phase_disposition"} for i in issues))
+
+    def test_real_6862_trace_reference_propagates_unverified_without_visible_claim_id(self):
+        # RS-47 reviewer 重現正文沒有 ID、對照卻明列單源，數字相符時不能漏報。
+        body = CORPUS_6862.parent / "exports/report-text.txt"
+        line_text = "146.0 元"
+        line = body.read_text().splitlines().index(line_text) + 1
+        ledger = CORPUS_6862 / "pipeline/sources.jsonl"
+        claim = next(r for r in map(json.loads, ledger.read_text().splitlines()) if r["claim_id"] == "C070")
+        self.assertEqual(claim["status"], "unverified")
+        self.assertIn(line_text, claim["methodology"])
+        traces = [{"file": body.relative_to(ROOT).as_posix(), "line": line, "fragment": line_text,
+                   "literal": line_text, "source": "claim:C070"}]
+        values = {"claim:C070": (report_frames.literal_number("146.0"), "元")}
+        issues, _ = report_frames.scan_narrative(ROOT, [body], traces, {"C070"}, values, frames.report_scale)
+        at = [i for i in issues if i["line"] == line and i["check"] == "G4"]
+        self.assertEqual([(i["code"], i["ids"]) for i in at], [("G4.undowngraded_narrative", ["C070"])])
+
+        # 第二輪 reviewer 重播 C070：前段同一 ID 已註明單源，後段宣稱本次已確認，且仍用它作對照。
+        unmarked = "先前紀錄〔單源〕（C070），本次已確認收盤為 146.0 元"
+        self.assertEqual(report_frames.unknown_trace_refs(unmarked, traces, {"C070"}), {"C070"})
+        self.assertEqual(report_frames.unknown_trace_refs(unmarked + "〔單源〕", traces, {"C070"}), set())
+
+    def test_real_6862_coverage_ledger_count_survives_evidence_prefix(self):
+        # 第二／三輪 review 重播 R0e：同一筆舊值要能接前綴，也要能在英文句點結束。
+        coverage = (CORPUS_6862 / "coverage.md").read_text()
+        old = "53 筆 ledger 過 validator"
+        self.assertIn(old, coverage)
+        with tempfile.TemporaryDirectory() as scratch:
+            path = Path(scratch) / "coverage.md"
+            for punctuation in ("；", ". "):
+                with self.subTest(punctuation=punctuation):
+                    path.write_text(coverage.replace(old + "；", "起建驗收：" + old + punctuation, 1))
+                    issues, _, _ = report_frames.scan_coverage(path, None, 57)
+                    tally, = [row for row in issues if row["code"] == "G6.coverage_ledger_count_mismatch"]
+                    self.assertEqual((tally["ids"], tally["declared"], tally["actual"]), (["R0e"], 53, 57))
+
+    def test_real_6862_explicit_ledger_count_requires_one_integer(self):
+        # 第四輪 reviewer 改寫 6862 R0e 的欄位，約 53 和 57 / 53 都曾誤過交件。
+        lines = (CORPUS_6862 / "coverage.md").read_text().splitlines()
+        index = next(i for i, line in enumerate(lines) if line.startswith("| R0e |"))
+        cells = report_frames.table_cells(lines[index])
+        self.assertIn("53 筆 ledger", cells[5])
+        with tempfile.TemporaryDirectory() as scratch:
+            path = Path(scratch) / "coverage.md"
+            for candidate in ("約 53", "57 / 53", "57 筆", "57"):
+                with self.subTest(candidate=candidate):
+                    cells[5] = "ledger_count: " + candidate
+                    lines[index] = "| " + " | ".join(cells) + " |"
+                    path.write_text("\n".join(lines), encoding="utf-8")
+                    issues, _, _ = report_frames.scan_coverage(path, None, 57)
+                    found = [i for i in issues if i["check"] == "G6" and i["ids"] == ["R0e"]]
+                    if candidate == "57":
+                        self.assertEqual(found, [])
+                    else:
+                        review, = found
+                        self.assertEqual(review["code"], "G6.coverage_ledger_count_review")
+                        self.assertEqual(review["action"], "需人工核對")
+                        self.assertEqual(review["excerpt"], "ledger_count: " + candidate)
+
+    def test_playbook_stale_ownership_sentence_fails_against_corrected_value(self):
+        # PLAYBOOK #2／#9：INDEX 已改用實查 46.64%，舊 sector-overview 敘事還用 51%。
+        with tempfile.TemporaryDirectory() as scratch:
+            root = Path(scratch)
+            fragment = "中美晶持環球晶 51%"
+            (root / "sector-overview.md").write_text(fragment + "。\n", encoding="utf-8")
+            traces = [{"file": "sector-overview.md", "line": 1, "fragment": fragment,
+                       "literal": "51%", "source": "claim:ownership"}]
+            values = {"claim:ownership": (report_frames.literal_number("46.64"), "%")}
+            issues, counts = report_frames.scan_narrative(root, ["sector-overview.md"], traces, set(), values,
+                                                             frames.report_scale)
+        self.assertEqual(counts["matched_fragments"], 0)
+        self.assertEqual([(r["code"], r["excerpt"]) for r in issues], [("G5.narrative_value_mismatch", fragment)])
+
+    def test_note_from_rs40_parenthetical_sign_does_not_autopass(self):
+        # VERIFICATION.md 明列 (12) 這種括號負數曾被當成正值開工單。
+        with tempfile.TemporaryDirectory() as scratch:
+            root = Path(scratch)
+            fragment = "成長率 (12%)"
+            (root / "report.md").write_text(fragment + "\n", encoding="utf-8")
+            traces = [{"file": "report.md", "line": 1, "fragment": fragment, "literal": "12%", "source": "claim:C001"}]
+            values = {"claim:C001": (report_frames.literal_number("12"), "%")}
+            issues, counts = report_frames.scan_narrative(root, ["report.md"], traces, set(), values, frames.report_scale)
+        self.assertEqual(counts["matched_fragments"], 0)
+        self.assertEqual([r["code"] for r in issues], ["G5.manual_check_required"])
+
+    def test_ledger_count_keeps_historical_cross_line_rejection(self):
+        # test_validate_ledger.py R5-N4：上一行的欄名與下一行的數字不得合併。
+        with tempfile.TemporaryDirectory() as scratch:
+            root = Path(scratch)
+            pipeline = root / "pipeline"
+            pipeline.mkdir()
+            (pipeline / "sources.jsonl").write_text(json.dumps(ledger_row()) + "\n", encoding="utf-8")
+            (pipeline / "sources.md").write_text("ledger_count:\n1\nV001\n", encoding="utf-8")
+            result = frames.ledger_report(root)
+        self.assertGreater(result["ledger"]["validate_ledger_errors"], 0)
+        self.assertIn("G6.ledger_count_format", [r["code"] for r in result["scan"]])
 
 
 class IntakeReceiptTests(test_verification.Base):

@@ -1,18 +1,19 @@
-# 研究主張分 frame 驗證＋收尾全域掃描（RS-44 第一批）
+# 研究主張分 frame 驗證與整批掃描
 
-**白話：** claude.ai／ChatGPT 交回的研究主張，現在收件後會照「事實／算式／預測」各用一套固定規則檢查，最後再把整批放在一起掃一次，找出「每筆單獨看都對、合起來卻互相打架」的地方。檢查的是格式與內部一致，**不是研究對不對；全綠不等於採用**。
+聊天端回件與本機研究報告都能跑分項驗證。交報告前，指定正文和必答項清單，程式會一起核對帳本、事件、缺口與正文。來源原件與研究結論仍須依現行流程核實。
 
 日期：2026-11-19（星期四）。來源提案：[RS-39 pattern-language-fit §3.1](../../docs/harness-evolution/pattern-language-fit.md)。工具：`frames.py`（標準庫、離線、只讀）；測試：`test_frames.py`；矛盾批次：`frames-fixtures/contradiction-batch.json`。
 
 ## 1. 它接在哪裡
 
 ```
-聊天端回件 → intake.py 收件（格式、敏感樣式、包指紋）→ frames.py（F1～F3＋G1～G3）→ verification.py 回原件核實（RS-40）→ 另案採用
+聊天端回件 → intake.py → frames.py intake → verification.py 回原件核實（RS-40）
+研究報告 → frames.py report → 修正有明確證據的問題、核對有疑義的原文 → 重跑
 ```
 
 - frames 只在 intake／pilot **已收下**的東西上跑，所以**不會比既有 gate 寬**：既有 gate 退件的東西 frames 不會讓它變成收件。
 - frames 只多擋，不改 intake／pilot／verification 的收據、規則或 `pr_eligible`（仍是 false），也不寫任何檔案。
-- 輸出只有 ID、frame、固定代碼與重算數字；來件自由文字不回顯（掃描結果裡不合 ID 格式的 id／ref 換成 `(invalid-id)`／null）。
+- `intake`、`pilot`、`check` 的掃描結果只列 ID、固定代碼與重算數字。`report` 另外列指定本機正文的行號與短片段，命中 `intake.scan` 敏感樣式的片段只留行號與提示。
 
 ## 2. 收件後怎麼跑（Assistant 操作卡）
 
@@ -24,6 +25,7 @@
 | RS-24 六契約＋所有已提交 checkpoint 全跑一次，附與既有 gate 的逐筆對照 | `python3 research/improvement/portable/frames.py --summary pilot`（`npm run check:research-frames` 同義） |
 | 自己組好的 frame 批次（`rs.frame-batch/v1`） | `python3 research/improvement/portable/frames.py --summary check --input 批次.json` |
 | 某份研究的 claim ledger | `python3 research/improvement/portable/frames.py --summary ledger stock-reports/<report-id>/corpus` |
+| 研究報告交件前 | `npm run verify:research -- report stock-reports/<report-id>/corpus --body 報告.md --scope 本案對照.json` |
 
 `intake` 子指令沿用 `verification.load_receipt`：收據不是 `received`／`duplicate`、原件指紋不符、有敏感樣式就拒絕（exit 1），不跑、不顯示內容。
 
@@ -33,7 +35,7 @@
 | --- | --- |
 | exit 0、`summary.clean=true` | 每筆 frame 都過、整批掃描沒抓到東西。只代表格式與內部一致，照常進 RS-40 回原件核實。 |
 | exit 2、`failed_items` | 單筆 frame 不過，看 `codes`（下表）。請本人／來件端補件重交；不要手改來件。 |
-| exit 2、`scan` 有東西 | 單筆都過但整批矛盾。`ids` 是牽涉的項目，`ref` 是懸空的參照。照 §5 原則處理。 |
+| exit 2、`scan` 有東西 | 整批或報告檢查有待處理事項。看 `code`、`ids` 和 `ref`。正文問題另附 `file`、`line` 和 `excerpt`。 |
 | `labels: ["deadline_missing"]` | forecast 缺到期／結算時間：照收、但**不能計分**（RS-24 A-05／A-06 就是這樣）。 |
 | `labels: ["value_unknown"]` | 值留 null 並寫了缺什麼；這是誠實的未知，不是錯。 |
 | `consistency[].agree=false`（只有 `pilot`） | 既有 gate 收下、frames 卻退件，表示 frames 本身有問題，先停下來查 frames。既有 gate 退件的列標 `frame: "not_run"`、`agree: null`，不參與判定。 |
@@ -41,7 +43,7 @@
 
 ## 3. frame 契約
 
-批次格式：`{"schema": "rs.frame-batch/v1", "batch_id": "…", "external_ids": ["S08", …], "items": [...]}`。每個 item 必有 `frame` 與唯一 `id`（`intake.ID` 字元集），欄位一個不能多、一個不能少（除了選填的 `resolves`、`correction_ref`）。`external_ids` 是批次外已知存在的 ID（例如 pilot 來源 S04–S12）。
+批次格式為 `{"schema": "rs.frame-batch/v1", "batch_id": "…", "external_ids": ["S08", …], "items": [...]}`。每個 item 必有 `frame` 與唯一 `id`（`intake.ID` 字元集）。選填欄位為 `resolves`、`correction_ref`、`depends_on`、`downgrade`。`external_ids` 是批次外已知存在的 ID，例如 pilot 來源 S04–S12。主張的 `depends_on` 指向上游 ID，`downgrade` 收 `unverified`、`ACCEPTED-PARTIAL` 或 `BLOCKED`。
 
 ### F1 事實
 
@@ -91,12 +93,12 @@
 | 來源 | 轉法 |
 | --- | --- |
 | RS-24 六契約（`rs.pilot/v1`） | 六個凍結 rule id 各有固定對照：兩筆事實拆成每期一筆 F1（`RS24-A-01:2026H1` 等），兩筆算式各一筆 F2，兩筆 forecast 各一筆 F3。輸入單位、期間與 metric 名是凍結規則的語意（例如 rs-h1-yoy 的輸入是前後年 H1 合併月營收累計，單位 TWD 仟元），不是新判斷。來源取自 `sources.json` 的路徑與 hash；契約沒有 tier，所以 tier 為 null。 |
-| pilot 盲點 | gap，狀態都是 open（pilot 盲點沒有一個已補齊）；訂正只是部分補件說明，不當關閉。 |
+| pilot 盲點 | 對應 F5，盲點 ID 作為 `requirement_id`，以 `expected_sources` 和 `next_action` 說明何時補查。訂正只是部分補件，缺口依原狀態保持 open。 |
 | checkpoint（`rs.pilot-checkpoint/v1`） | finding 是自由文字：只抽 claim_id 與文中的缺口代號（`B-…`）給 G3，**不從文字猜數字**；它引用的契約照上列跑 F1～F3。 |
 | intake feedback | 主張是自由文字（VERIFICATION.md：只能人工核對），只驗來源層（日期、定位、未知被填成值）與 G2。 |
-| claim ledger | `validate_ledger.check_ledger` 原樣跑；每列轉 F1（ledger 沒有值欄，value=null 並註明），加驗日期格式與 G1／G2。 |
+| claim ledger | 原樣執行 `validate_ledger.check_ledger`。`type=event` 轉 F4，其他主張轉 F1。自由文字裡的值交 G5，結構化 `value` 收十進位字面值。 |
 
-## 5. 這次的結果（2026-11-19（星期四）實跑）
+## 5. RS-44 實跑紀錄（2026-11-19（星期四））
 
 - **RS-24 六契約、RS-26 四份樣本、11/19 兩平台試用三份真回件**（`ckpt-jcv-pilot-a-c2g-20261119T0514-01`、`-02`、`06e80dd0-…`），加上 RS-41 三份 CLI 代跑，共 6 契約＋10 份 checkpoint：frame 結論與 `pilot.validate`／`pilot_projection.checkpoint_errors` **逐筆一致**，全部通過，整批掃描 0 筆。「不比既有 gate 寬」靠的是流程設計（frames 只跑在已收件的東西上）；真資料裡沒有可重跑的退件內容（pilot 退件事件的 `record` 是 null），所以這一邊不是實測出來的。三份真回件引用的缺口代號都存在、也都涵蓋所引的 claim。也就是說，**這三份真回件沒抓到問題**；ChatGPT 反向停點一個缺口代號都沒帶，frames 不把「沒帶」當錯。
 - **矛盾批次 7 案**（每筆 frame 單獨全綠，G 全抓到）：同公司同期兩筆不同營收、forecast 基準與另一筆事實不同、兩筆宣稱獨立其實同一份新聞稿、兩個網址其實同內容、算式引用不存在的 claim、待補項已補但沒關、缺口代號掛錯 claim。拿掉這 7 案後 RS-24 正本零誤報。
@@ -106,17 +108,29 @@
 
 先修 gate（讓該屬的 frame 自己擋得到），再把真漏網存成負件（`test_frames.py` 的 `NEGATIVES`，必須寫真實出處）。不為湊覆蓋率寫沒有真實失敗來源的測試。G 掃描的發現不改單筆 frame 判定，另列在 `scan`。
 
-目前 `NEGATIVES` 17 筆是真實歷史漏網（validate_ledger 歷輪對抗案例、RS-17 退補、RS-24 期限缺件與分母待核、RS-32 拒收、RS-40 已知缺口、PLAYBOOK 記載的事故、本票抓到的 C084）。brief 第 1 點列名、但找不到實際發生過的失敗的規則（例如 F3 不可含 expression、窗口顛倒），另列 `SPEC_GUARDS` 17 筆，出處寫規格原文，**不算歷史漏網**；日後真的漏了，就改列進 `NEGATIVES`。
+RS-44 原有 17 筆歷史漏網，留在 `NEGATIVES`。當時另有 17 筆規格守門測試，留在 `SPEC_GUARDS`。RS-47 的 F4 負件取 `test_validate_ledger.py` E002 及 6862 C020。F5 零值屬 RS-39 規格守門，RS-32 原件是 `null`。G4 用 RS-40 演練及 6862 真正文，另有 reviewer 用 6862 與群創原件重現的漏判。G5 重播 PLAYBOOK 紀律 #9 的 51% 舊值、RS-40 括號負數，以及 reviewer 在 6862 原表重現的幣別尺度錯判。G6 重跑 `ledger_count` 跨行漏網與 6862 真矩陣，多 Phase 和缺口附表也以原件回驗。
 
-## 7. 第二批介面（本票不做）
+## 7. RS-47 報告交件檢查
 
-| 項目 | 預留 |
+| 檢查 | 怎麼判 |
 | --- | --- |
-| F4 事件 | `frame: "F4"`；欄位沿用 validate_ledger event extension（instrument／amount／conditions／stage／recognition），stage 列舉 `validate_ledger.STAGES`。 |
-| F5 缺口 | 目前的 `gap` 只有 G3 需要的最小欄位（`affected_claims status resolved_by`）；F5 要補 requirement_id、補齊觸發條件與「未知不得填成 false／0」的內容檢查，`check_gap` 是擴充點。 |
-| F6 判斷包提案 | 交 P4 前的 rubric／judgment；接 RS-42 的 `check_p4_handoff.py`，不另抄 P4 schema。 |
-| F7 checkpoint | 已由 `pilot_projection.checkpoint_errors` 負責；frames 只用它的 finding 做 G3。 |
-| G4 未知傳播、G5 敘事對表、G6 覆蓋對帳 | 掃描函式照 `scan_g1(items)` 的形狀新增 `scan_g4…g6`，在 `check_batch` 串接；G5 需要 ledger 值欄或正文數字抽取，現在的 ledger adapter 已把 value 標成「交 G5」。 |
+| F4 事件 | F1 欄位加 `instrument / amount / conditions / stage / recognition`。欄位與 `intent / proposed / definitive / approved / closed / recognized` 沿用 `validate_ledger.py`。金額須填實值、揭露情況或適用性，單寫幣別或資料型別會報 `F4.amount_unit_only`。 |
+| F5 缺口 | `frame / id / requirement_id / affected_claims / reason / trigger / status / resolved_by / value`。未補齊用 `open` 配 `value: null` 和 `resolved_by: null`。結案用 `closed`，`resolved_by` 指向同批通過來源檢查的 `confirmed` 事實或事件，補件的 `resolves` 要明列該缺口 ID。仍有不可得狀態、待核依賴或無法確認補件時，`F5.verified_resolution_required` 會要求人工核對，`open_gaps` 保留缺口，下游仍須降級。`affected_claims` 列受影響的主張，來源效期等未掛主張的缺口須明寫 `scope: "non-claim"` 才可留空。第一批的 `gap` 仍可供 G3 重跑舊批次。 |
+| G4 未知傳播 | `depends_on`、算式的輸入、預測的基準與 F5 的 `affected_claims` 都可把未知傳到下一筆。已降級的中間項仍會繼續傳。正文或 `claim:<id>` 對照引用 `unverified` 主張或未補齊的要求時，把 `〔單源〕`、`〔待確認〕` 等標記放在該次引用旁。`coverage.md` 的不可得格也要有對應的 F5，並將所屬 Phase 標為 `ACCEPTED-PARTIAL` 或 `BLOCKED`。舊矩陣的 `Phase / 終態` 表頭也可讀。 |
+| G5 敘事對表 | 以原句定位綁定數字、單位與一筆對照來源，才用精確數值比對。來源可用 `lock:<key>`、`claim:<id>` 的結構化值，或 Markdown 表指定格。表格單位讀欄名括號或格值，兩者矛盾時交人核對。確定不符報 `G5.narrative_value_mismatch`。沒有對照、其餘數字未對上、單位不能比，或命中複雜寫法，均報 `G5.manual_check_required`（需人工核對），同樣擋交件。 |
+| G6 覆蓋對帳 | `--scope` 裡的必答項逐一對 `coverage.md` 的 `req_id` 和對象。每格須有處置及證據或理由。讀 `sources.md` 的 `ledger_count` 對帳本筆數，也會報矩陣中的明列帳本筆數不符。缺獨立必答清單會報 `G6.requirement_inventory_missing`，因為只有矩陣無從知道哪一整列漏抄。 |
+
+數字與前後的負號、括號或複合單位一起判讀。宣告值附近若有可能改變數值或單位的符號，或單位後仍接著無法判讀的文字，列「需人工核對」。工具以空白行為段落邊界。同段跨行時，即使有對照也交人核對，輸出會附鄰接原文。同一段內多次引用同一未核主張，要在每次引用的數值旁標明狀態。
+
+正文的中文數字金額或數量（如「兩億」、「一萬七」）一律列「需人工核對」，附原文與行號。一筆有阿拉伯數字和 `億元` 等單位的對照照常比對，仍須用完整的字面值和明確來源。
+
+證據欄裡明列的帳本筆數出現在欄位中間或英文句點前也會對帳。明寫 `ledger_count:` 時，欄值只收一個純整數。遇到「約」、斜線、多筆數字或單位，整個宣告列人工核對。
+
+`--body` 可重複。把本次要交的 Markdown 正文及 HTML／PDF 的實際純文字匯出都列入。路徑以 repo 根為準。正文每段若含數字就納入，日期、代號、範圍或中文數字仍可能需要人核，工具不會從別處出現相同數字就推成一致。
+
+`--scope` 是本案整理的 JSON。`required` 從開案要求抄 `requirement_id` 和 `subject`，例如 `{"requirement_id":"R4b","subject":"6862"}`。`gaps` 放 F5。`traces` 是正文對照，每筆填 repo 相對 `file`、從 1 起算的 `line`、該行原文片段 `fragment`、字面數值及單位 `literal` 和 `source`。如果用了表格，`source` 填 `{"table":"repo 相對路徑","line":表格行號,"column":欄序}`，欄序也從 1 起算。句尾句號不屬於片段。每個數字各填一筆，有多個來源時按本案口徑選擇明確的對照。
+
+有確定差異或需人工核對時都會回傳 exit 2。人員依報告原件處置過後再交付，程式的 PASS 只涵蓋已指定的項目與可精確比對的內容。F6 的交 P4 判斷包與 F7 的 checkpoint 仍走各自的 `check_p4_handoff.py` 與 `pilot_projection.checkpoint_errors`。
 
 ## 8. 已知缺口（不修，記在這裡）
 
@@ -126,15 +140,17 @@
 - F2 只有四種 operation；A-06 那種「兩家年增率相減」只在 F3 檢查欄位，未來結果出來時的重算要另加 operation。
 - 契約 adapter 依賴六個凍結 rule id；新 rule 不會被猜，會被標成 `frame_unknown`。
 - checkpoint finding 的自由文字只抽缺口代號；文字內容對不對（例如公司家數寫錯）frames 看不到，仍交人工與 RS-40 核實。
-- `G3.gap_filled_not_closed`、`G3.cites_closed_gap` 目前只在手組批次上有作用：pilot 盲點沒有一個已補齊，adapter 也不產生 `resolves`。盲點狀態只認 `missing_inputs`、`independently_verified_missing` 兩種未補齊狀態；出現看不懂的狀態不猜成 open，會以 `GAP.fields` 擋下給人看。
+- `G3.gap_filled_not_closed`、`G3.cites_closed_gap` 需要有補件事件或結案狀態才會出現。pilot 盲點對應 `missing_inputs`、`independently_verified_missing` 兩種未補齊狀態，其他狀態報 `F5.fields`。
 - `check` 子指令吃的是 Assistant 自組批次，`received_at`、`external_ids` 都是自填；它證格式與內部一致，不證時序或外部 ID 真的存在。
+- G5 跨行的人工核對通知會保留命中行的片段。鄰接原文顯示最多 240 字，前一行太長時可能截掉後續單位，請按通知的行號回原文看整段（第四輪 minor）。
 
 ## 9. 不證明
 
 - 研究內容正確、官方原件、同口徑：frames 只核格式與內部一致。
 - 聊天端真的照 frame 格式交件：目前回件是 checkpoint／feedback，frame 批次由 Assistant 用 adapter 產生；聊天端直接交 `rs.frame-batch/v1` 還沒試。
 - 任何候選可以入正本或採用：仍走 RS-40 核實與另案裁示。
-- 現有研究帳本全面掃描：只在本機順手跑了 4 份，沒有接進 CI（矽晶圓舊帳本會讓它永遠紅）。
+- 既有歷史研究全面驗收。預設 `npm run verify:research` 驗程式、真資料回歸與 pilot；指定 `report` 才對本次報告判准入。
+- G4 只沿明列關係核對。正文漏寫引用或語意上有未明列的依賴，研究審查仍須查原件。
 
 ## 10. 檢查
 
@@ -143,7 +159,7 @@ python3 -m unittest discover -s research/improvement/portable -p 'test_*.py' -v
 npm run verify:research   # 已含 test_frames.py 與 check:research-frames
 ```
 
-環境入口給 Assistant 外層代跑（本票在開發機 jcv-code-dev 本機跑過一次：PASS，revision 139，state SHA256 bf7e7fff…daaba）：
+共用環境入口（RS-47 由 Assistant 外層代跑，PASS，revision 139）：
 
 ```bash
 python3 /home/chenkuichen/.config/jcv-development/shared-context.py check
