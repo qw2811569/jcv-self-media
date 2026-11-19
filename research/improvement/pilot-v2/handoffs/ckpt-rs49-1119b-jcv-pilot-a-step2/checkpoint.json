@@ -1,0 +1,66 @@
+{
+  "checkpoint_id": "ckpt-rs49-1119b-jcv-pilot-a-step2",
+  "direction": "claude-to-chatgpt",
+  "findings": [
+    {
+      "claim_id": "RS24-A-01",
+      "limitation": "B-OFFICIAL-REV 缺官方營收原表與首次可用時間；同口徑累計僅有歷史快照，無法確認最新狀態或是否重編。",
+      "observation": "摘要要求先比較前後年同期累計，並保留衰退與重編的可能；帳本狀態為 snapshot_matches_claim，代表既存歷史快照符合陳述，但歷史快照不代表最新狀態。"
+    },
+    {
+      "claim_id": "RS24-A-02",
+      "limitation": "B-CUSTOMER 缺三家原年報頁碼與同年度、同分母證據；無法確認三家最大客戶集中度可直接比較。",
+      "observation": "摘要指出客戶未具名，應先核原年報口徑再討論集中風險，不能推定未來損失；帳本狀態為 unverified，缺官方原件，無法獨立核實。"
+    },
+    {
+      "claim_id": "RS24-A-03",
+      "limitation": "B-OFFICIAL-REV 缺官方營收原表與首次可用時間；固定輸入的來源真值未經官方原件核實。",
+      "observation": "摘要要求固定同一組輸入核對算術；帳本狀態為 calculation_matches，代表固定輸入下算式與顯示精度一致，但算對不能取代官方來源核實。"
+    },
+    {
+      "claim_id": "RS24-A-04",
+      "limitation": "B-CUSTOMER 缺原年報頁碼與同年度、同分母的證據，原件期間與分母仍待核實。",
+      "observation": "帳本狀態為 fixed_input_calculation_matches，固定顯示值的算術符合。摘要要求以百分點表達最大客戶占比差，不能據此推算流失率或未來損失。"
+    },
+    {
+      "claim_id": "RS24-A-05",
+      "limitation": "B-FORECAST 缺正式登錄見證、採用、公布期限與基準原件。B-OFFICIAL-REV 缺官方營收原表與首次可用時間。",
+      "observation": "帳本列為 ineligible_candidate。摘要保留三集瑞營收修復能否跨年維持的假說與反證，目前不能計分。"
+    },
+    {
+      "claim_id": "RS24-A-06",
+      "limitation": "B-FORECAST 缺正式登錄見證、採用、公布期限與基準原件。B-OFFICIAL-REV 缺官方營收原表與首次可用時間。",
+      "observation": "帳本列為 ineligible_candidate。摘要指出比較臺慶科與千如的營收成長時，差異為零也不算命中，缺任一家公司資料就不能判定，客戶集中度也不能用來推定成長因果。"
+    }
+  ],
+  "human_interventions": [],
+  "model_display": "unknown",
+  "next_step": null,
+  "origin": "platform-self-report",
+  "parent_checkpoint_id": "ckpt-rs49-1119b-jcv-pilot-a-step1",
+  "platform": "unknown",
+  "projection": {
+    "id": "jcv-pilot-a",
+    "sha256": "3d0d2e90a943e7f98b8f876cb6dc86198fda9d295f243b3e4dc71cef8b06aaf5",
+    "source_commit_sha": "a5ecb2a327ee882eac588ad30da29fea9db61c80",
+    "version": "0.1.0"
+  },
+  "read_ids": [
+    "RS24-A-01",
+    "RS24-A-02",
+    "RS24-A-03",
+    "RS24-A-04",
+    "RS24-A-05",
+    "RS24-A-06"
+  ],
+  "run_id": "run-rs49-1119b-jcv-pilot-a-claude-to-chatgpt",
+  "schema": "rs.pilot-checkpoint/v1",
+  "state": "complete",
+  "unread_ids": [],
+  "usage": {
+    "cost": "unknown",
+    "elapsed_minutes": null,
+    "source": "unknown",
+    "tokens": "unknown"
+  }
+}
