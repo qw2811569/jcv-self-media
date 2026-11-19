@@ -15,21 +15,30 @@ DISPOSITIONS = {"done", "explicitly-unavailable", "out-of-scope-approved", "bloc
 PHASE_STATES = {"PASS", "ACCEPTED-PARTIAL", "BLOCKED", "PASS-for-P8-entry"}
 SUBJECT_HEADERS = {"對象", "公司", "subject", "entity"}
 SEPARATOR = re.compile(r":?-{3,}:?")
-LEDGER_TALLY = re.compile(r"([0-9]+) 筆 ledger 過 validator(?:[；;]|$)")
+TALLY_NUMBER = r"(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)"
+LEDGER_TALLY = re.compile(rf"(?<![A-Za-z0-9_.,+-])(?:({TALLY_NUMBER})\s*筆\s+ledger\s+過\s+validator"
+                          rf"|ledger_count\s*:\s*({TALLY_NUMBER}))(?![A-Za-z0-9_.,])")
+TALLY_QUALIFIER = re.compile(r"(?:約|至少|超過|不到|不足)\s*$")
 # 這些樣式只用來抓候選，不能因為數字出現在其他地方就放行。
 NUMERIC_TEXT = re.compile(r"\d|[零〇一二三四五六七八九十百千萬億兆兩半]+\s*(?:個|家|筆|檔|成|倍|％|%|元|股|張|台|顆|年|月|日|週|季|期|件)")
 TRACE_LITERAL = re.compile(r"([+-]?(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)(?:\.[0-9]+)?)\s*([^\d\s.,+-].*)")
 UNIT_TEXT = re.compile(r"[A-Za-z\u3400-\u9fff%‰]+(?:[/· -][A-Za-z\u3400-\u9fff%‰]+){0,3}")
 UNIT_HEADER = re.compile(r"\(([^()]+)\)$")
 MARKER = r"〔(?:單源|未核實|待確認|估計|假說|待補|待驗)〕"
+SOURCE_LABEL = r"〔(?:申報文件|官方|多源|已失時效)〕"
+ANNOTATION = rf"(?:{MARKER}|{SOURCE_LABEL})"
 UNCERTAINTY = r"(?<![A-Za-z-])(?:ACCEPTED-PARTIAL|unverified|BLOCKED|(?:explicitly-)?unavailable)(?![A-Za-z-])|未公告|無公告|未揭露|待確認|待補"
 ADJACENT_MARKER = re.compile(rf"(?:{MARKER}|{UNCERTAINTY})(?:[\s`*]*〔[^〕]+〕)*[\s`*]*$")
+TRACE_MARKER_AFTER = re.compile(rf"^(?:[\s`*]|{SOURCE_LABEL})*{MARKER}")
+TRACE_MARKER_BEFORE = re.compile(rf"{MARKER}(?:[\s`*]|{SOURCE_LABEL})*$")
+TRAILING_ANNOTATIONS = re.compile(rf"(?:{ANNOTATION}[\s`*]*)+$")
+NUMERIC_SUFFIX = re.compile(rf"^(?:[\s`*]|{ANNOTATION})*(?:$|[、,。.;!?:|」』”\"])")
 CITATION = re.compile(r"[（(]((?:[^（）()]|[（(][^（）()]*[）)])+)[）)]")
 REF = re.compile(r"(?<![A-Za-z0-9_.:-])[A-Za-z0-9][A-Za-z0-9_.:-]*(?![A-Za-z0-9_.:-])")
 
 
 def finding(code, ids=(), **location):
-    if code == "G5.manual_check_required":
+    if code in {"G5.manual_check_required", "G6.coverage_ledger_count_review"}:
         location["action"] = "需人工核對"
     return {"check": code[:2], "code": code, "ids": list(ids), **location}
 
@@ -145,10 +154,15 @@ def scan_coverage(path, required, ledger_rows):
         if disposition in {"explicitly-unavailable", "blocked", "BLOCKED"}:
             partial_requirements.add(req)
         coverage[key] = (phase_ids, disposition, number)
-        tally = LEDGER_TALLY.match(evidence)
-        if tally and int(tally[1]) != ledger_rows:
+        normalized = unicodedata.normalize("NFKC", evidence)
+        tallies = list(LEDGER_TALLY.finditer(normalized))
+        declared = sorted({int((match[1] or match[2]).replace(",", "")) for match in tallies})
+        if len(declared) > 1 or any(TALLY_QUALIFIER.search(normalized[:match.start()]) for match in tallies):
+            issues.append(finding("G6.coverage_ledger_count_review", [req], declared=declared, actual=ledger_rows,
+                                  **at))
+        elif declared and declared[0] != ledger_rows:
             issues.append(finding("G6.coverage_ledger_count_mismatch", [req],
-                                  declared=int(tally[1]), actual=ledger_rows, **at))
+                                  declared=declared[0], actual=ledger_rows, **at))
 
     if not coverage:
         issues.append(finding("G6.coverage_rows_missing"))
@@ -262,11 +276,14 @@ def compare_trace(root, fragment, trace, values, scale):
     match = TRACE_LITERAL.fullmatch(unicodedata.normalize("NFKC", token))
     if not match or not UNIT_TEXT.fullmatch(match[2]):
         return None
-    start = fragment.index(token)
-    end = start + len(token)
-    # 附著於另一個數字、代碼、日期、範圍或正負號時，不猜測它是獨立值。
-    adjacent = fragment[max(0, start - 1):start] + fragment[end:end + 1]
-    if re.search(r"[0-9A-Za-z.,+()/~～−–—▼△-]", unicodedata.normalize("NFKC", adjacent)):
+    before, _, after = fragment.partition(token)
+    before, after = (unicodedata.normalize("NFKC", part) for part in (before, after))
+    # 空白與 Markdown 強調符號不會把正負號、括號或複合單位變成另一個數字。
+    prefix = TRAILING_ANNOTATIONS.sub("", before).rstrip(" \t`*")
+    if (re.search(r"[0-9A-Za-z_.,]$", before)
+            or (prefix and (prefix[-1] in "/\\~▼△負正"
+                            or unicodedata.category(prefix[-1]) in {"Cf", "Pd", "Sm", "Sc", "Ps", "Pe"}))
+            or not NUMERIC_SUFFIX.match(after)):
         return None
     expected = values.get(trace["source"]) if isinstance(trace["source"], str) else table_value(root, trace["source"])
     if expected is None or not isinstance(expected[1], str):
@@ -282,27 +299,31 @@ def unresolved_narrative_refs(fragment, unknown):
     qualified = set()
     # 降級標記只涵蓋緊接的這次引述。
     for citation in CITATION.finditer(fragment):
-        if ADJACENT_MARKER.search(fragment[:citation.start()]) or ADJACENT_MARKER.search(citation[1]):
+        if (ADJACENT_MARKER.search(fragment[:citation.start()]) or ADJACENT_MARKER.search(citation[1])
+                or TRACE_MARKER_AFTER.match(fragment[citation.end():])):
             qualified.update(citation.start(1) + ref.start() for ref in REF.finditer(citation[1]))
     return {ref[0].rstrip(":.") for ref in REF.finditer(fragment) if ref.start() not in qualified} & unknown
 
 
 def unknown_trace_refs(fragment, declared, unknown):
     """正文對照中的 claim:ID 也是依賴，即使正文沒有逐字寫出該 ID。"""
-    visible = {ref.rstrip(":.") for ref in REF.findall(fragment)}
     refs = set()
     for trace in declared:
         source = trace["source"]
         if not isinstance(source, str) or not source.startswith("claim:"):
             continue
         ref = source.removeprefix("claim:")
-        # 有寫出 ID 的引述由原文規則判定，不讓另一處的標記覆蓋漏標的引述。
-        if ref not in unknown or ref in visible:
+        if ref not in unknown:
             continue
         token = trace["literal"]
         before, _, after = fragment.partition(token)
-        if fragment.count(token) != 1 or not (ADJACENT_MARKER.search(before)
-                                               or re.match(rf"^[\s`*]*{MARKER}", after)):
+        # 必須在這個數值旁。標記引述同一主張的前段文字，不能替本次引述降級。
+        citation_tail = after.lstrip(" \t`*")
+        cite = CITATION.match(citation_tail)
+        marked_citation = (cite and ref in REF.findall(cite[1]) and
+                           (ADJACENT_MARKER.search(cite[1]) or TRACE_MARKER_AFTER.match(citation_tail[cite.end():])))
+        if fragment.count(token) != 1 or not (TRACE_MARKER_BEFORE.search(before)
+                                               or TRACE_MARKER_AFTER.match(after) or marked_citation):
             refs.add(ref)
     return refs
 

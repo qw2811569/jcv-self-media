@@ -675,6 +675,11 @@ class ResearchReportTests(unittest.TestCase):
         wrong["source"] = dict(wrong["source"], unit="億元")
         self.assertIsNone(report_frames.compare_trace(ROOT, wrong_fragment, wrong, {}, frames.report_scale))
 
+        # 第二輪 reviewer 用原表同一格重播，空白讓日常寫法的正負號、括號與單位尾綴逃過舊規則。
+        for ambiguous in ("收盤為 − 146.0 元", "( 146.0 元 )", "146.0 元 / 股"):
+            with self.subTest(ambiguous=ambiguous):
+                self.assertIsNone(report_frames.compare_trace(ROOT, ambiguous, traces[0], {}, frames.report_scale))
+
     def test_real_innolux_legacy_phase_exit_table_keeps_downgrade(self):
         # RS-47 唯讀 reviewer 抓到群創舊表頭被略過，使六筆已降級的要求被誤擋。
         corpus = ROOT / "stock-reports/2026-07-22-innolux-3481/corpus"
@@ -697,6 +702,23 @@ class ResearchReportTests(unittest.TestCase):
         issues, _ = report_frames.scan_narrative(ROOT, [body], traces, {"C070"}, values, frames.report_scale)
         at = [i for i in issues if i["line"] == line]
         self.assertEqual([(i["code"], i["ids"]) for i in at], [("G4.undowngraded_narrative", ["C070"])])
+
+        # 第二輪 reviewer 重播 C070：前段同一 ID 已註明單源，後段宣稱本次已確認，且仍用它作對照。
+        unmarked = "先前紀錄〔單源〕（C070），本次已確認收盤為 146.0 元"
+        self.assertEqual(report_frames.unknown_trace_refs(unmarked, traces, {"C070"}), {"C070"})
+        self.assertEqual(report_frames.unknown_trace_refs(unmarked + "〔單源〕", traces, {"C070"}), set())
+
+    def test_real_6862_coverage_ledger_count_survives_evidence_prefix(self):
+        # 第二輪 reviewer 重播 6862 R0e：同一個實際舊值前加「起建驗收：」就逃過檢查。
+        coverage = (CORPUS_6862 / "coverage.md").read_text()
+        old = "53 筆 ledger 過 validator"
+        self.assertIn(old, coverage)
+        with tempfile.TemporaryDirectory() as scratch:
+            path = Path(scratch) / "coverage.md"
+            path.write_text(coverage.replace(old, "起建驗收：" + old, 1))
+            issues, _, _ = report_frames.scan_coverage(path, None, 57)
+        tally, = [row for row in issues if row["code"] == "G6.coverage_ledger_count_mismatch"]
+        self.assertEqual((tally["ids"], tally["declared"], tally["actual"]), (["R0e"], 53, 57))
 
     def test_playbook_stale_ownership_sentence_fails_against_corrected_value(self):
         # PLAYBOOK #2／#9：INDEX 已改用實查 46.64%，舊 sector-overview 敘事還用 51%。
