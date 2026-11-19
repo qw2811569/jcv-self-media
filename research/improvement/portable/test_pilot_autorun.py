@@ -47,10 +47,11 @@ FAKE = textwrap.dedent('''\
         if "checkpoint.json" in files and mode != "wrong":
             data = json.loads(files["checkpoint.json"])
             parent = data["checkpoint_id"]
-            data.update(checkpoint_id="fake-" + tag + "-" + parent, parent_checkpoint_id=parent, state="complete",
-                        read_ids=template["read_ids"] + template["unread_ids"], unread_ids=[], next_step=None)
-            data["findings"] += [{"claim_id": c, "observation": "已接讀摘要。", "limitation": "缺官方原件（B-OFFICIAL-REV）。"}
-                                 for c in data["read_ids"][3:]]
+            if mode != "echo-parent":
+                data.update(checkpoint_id="fake-" + tag + "-" + parent, parent_checkpoint_id=parent, state="complete",
+                            read_ids=template["read_ids"] + template["unread_ids"], unread_ids=[], next_step=None)
+                data["findings"] += [{"claim_id": c, "observation": "已接讀摘要。", "limitation": "缺官方原件（B-OFFICIAL-REV）。"}
+                                     for c in data["read_ids"][3:]]
         else:
             data = template
             data.update(checkpoint_id="fake-" + tag + "-" + direction, run_id="run-" + tag + "-" + direction,
@@ -136,6 +137,28 @@ class AutorunTests(unittest.TestCase):
                        "--ephemeral", "web_search", "codex-cli", "claude-code-cli"):
             self.assertIn(needle, out)
 
+    def test_prompt_names_the_required_output_after_the_attachments(self):
+        prompts = autorun.card_prompts((build.ROOT / autorun.CARD).read_text())
+        for step in autorun.STEPS:
+            with self.subTest(step=step["n"]):
+                original = prompts[step["n"]]
+                files = [("pilot.md", b"input")]
+                if step["parent"]:
+                    files += [("checkpoint.json", b"parent"), ("state-receipt.json", b"receipt")]
+                prompt = autorun.build_prompt(step, original, "T1", files)
+                _, note = prompt.split("\n\n" + original + "\n\n", 1)
+                self.assertIn("direction=" + step["direction"], note)
+                self.assertIn("state=" + step["state"], note)
+                if step["parent"]:
+                    self.assertIn("run_id 沿用父存檔", note)
+                    self.assertIn("parent_checkpoint_id 填父存檔的 checkpoint_id", note)
+                    self.assertIn("新 checkpoint_id", note)
+                    self.assertIn("unread_ids=[]", note)
+                    self.assertNotIn("新 run_id", note)
+                else:
+                    self.assertIn("新 run_id", note)
+                    self.assertIn("parent_checkpoint_id=null", note)
+
     def test_four_steps_run_receive_export_and_commit_with_cli_labels(self):
         before = git(self.repo, "rev-parse", "HEAD")
         code, out, err = self.run_main("--branch", "pilot-autorun/T1")
@@ -193,6 +216,22 @@ class AutorunTests(unittest.TestCase):
         row = json.loads(out.strip().splitlines()[-1])["steps"][0]
         self.assertEqual((row["outcome"], row["disposition"]), ("intake_rejected", "needs_supplement"))
         self.assertEqual(git(self.repo, "rev-list", "--count", "HEAD..pilot-autorun/G"), "0")
+
+    def test_codex_echoing_the_paused_parent_still_conflicts_and_exits_two(self):
+        # 1119a 第 2 步回了 schema 合規的正向停點，且沿用第 1 步的 checkpoint_id。
+        os.environ["FAKE_MODE"] = "echo-parent"
+        code, out, err = self.run_main()
+        self.assertEqual((code, err), (2, ""))
+        result = json.loads(out.strip().splitlines()[-1])
+        self.assertFalse(result["all_committed"])
+        first, rejected = result["steps"]
+        self.assertEqual(first["outcome"], "committed")
+        self.assertEqual(rejected["checkpoint_id"], first["checkpoint_id"])
+        self.assertEqual((rejected["platform"], rejected["disposition"], rejected["outcome"]),
+                         ("codex-cli", "conflict", "intake_rejected"))
+        self.assertEqual(rejected["errors"], ["checkpoint_direction_platform_conflict"])
+        self.assertEqual(len(self.calls()), 2)
+        self.assertEqual(git(self.repo, "rev-list", "--count", "HEAD..pilot-autorun/T1"), "1")
 
     def test_commit_failure_keeps_worktree_and_private_receipt(self):
         hook = self.repo / ".git" / "hooks" / "pre-commit"

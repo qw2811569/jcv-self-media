@@ -72,9 +72,18 @@ def embed(files):
 
 
 def build_prompt(step, original, tag, files):
-    # 重跑代號只防 ID 與舊紀錄重複；與原文分開標示，不改原文。
-    note = (f"\n\n（自動重跑附註，非原文：本次重跑代號 {tag}。新 run_id／checkpoint_id 請含此代號，"
-            "避免與舊紀錄重複；其餘一律照上面原文。）")
+    # 父存檔與 pilot.md 都有 paused JSON。把本步要交的狀態寫在附件和操作卡原文之後。
+    note = (f"\n\n【自動重跑附註（非原文）】本次重跑代號 {tag}。"
+            f"唯一的 JSON 區塊須是步驟 {step['n']}「{step['title']}」的新存檔，"
+            f"direction={step['direction']}，state={step['state']}。")
+    if step["parent"]:
+        note += ("附件的 checkpoint.json 是已提交的父存檔，pilot.md 的 paused 範本也只供讀取。"
+                 "請接讀父存檔的 unread_ids。run_id 沿用父存檔，parent_checkpoint_id 填父存檔的 checkpoint_id，"
+                 "新 checkpoint_id 要含本次重跑代號，且與父存檔的 checkpoint_id 不同。"
+                 "原樣保留父 findings，再追加後三筆。送出前確認 read_ids 六筆、unread_ids=[]、next_step=null。")
+    else:
+        note += ("新 run_id 和新 checkpoint_id 都要含本次重跑代號。parent_checkpoint_id=null。"
+                 "只交前三筆的讀取結果，保留後三筆在 unread_ids，下一步指向第四筆。")
     return embed(files) + "\n\n" + original + note
 
 
