@@ -57,7 +57,7 @@
   ],
   "claim_fields_declared_by": "locked-ledger",
   "claim_key": "RS24-A-03",
-  "created_at": "2026-11-19T04:05:14.012016+00:00",
+  "created_at": "2026-11-19T04:10:17.324695+00:00",
   "not_proven": [
     "驗證者代稱與關係是驗證者自述；工具只檢查它與收據已知的來件身分是否衝突，不證實身分",
     "publisher_original 的『確實來自發行者』是驗證者聲明；工具只證檔案 SHA-256 與比對結果",
@@ -67,7 +67,7 @@
     "鏈尾錨點只擋單方刪尾；能同時改紀錄與錨點的人只能靠 Git 歷史發現"
   ],
   "order_id": "wo-fbf5cb60147c713994111727de7c4d97",
-  "order_sha256": "ae7f2e7b1bd8c190590e557f31ee0d5943b316495c81a0a5cf96039c28fb41c1",
+  "order_sha256": "0097e6b4d2aacd497a39730c2e1f60f79d9ea21f6edd5bc182514326f1962065",
   "package": {
     "claimed": {
       "origin": "platform-self-report",

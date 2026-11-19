@@ -503,18 +503,24 @@ def parse_claim_fields(raw):
 def parse_declared_by(value):
     if value is None:
         return None
-    if not intake.is_text(value) or len(value) > 64 or safe_scan(value):
-        raise Refused("declared_by_format")
+    if not intake.is_text(value) or len(value) > 64 or safe_scan(value) or normalize_handle(value) == "locked-ledger":
+        raise Refused("declared_by_format")  # locked-ledger 專指鎖定帳本，不能冒用
     return value.strip()
 
 
 def value_in_text(value, text):
-    """宣告值必須逐字（NFKC、空白正規化後）出現在來件原文，且前後不緊接數字（100 不能撞 1000）。"""
+    """宣告值必須逐字（NFKC、空白正規化後）出現在來件原文，且是完整的數字片段：
+    前後不緊接數字，也不是小數／千分位的一截（100 對不上 100.5、1,000,000），前面不接正負號（12 對不上 -12%）。"""
     needle, haystack = canon_text(value), canon_text(text)
     start = haystack.find(needle)
     while start != -1:
-        before, after = haystack[start - 1:start] if start else "", haystack[start + len(needle):start + len(needle) + 1]
-        if not (before.isdigit() or after.isdigit()):
+        end = start + len(needle)
+        before, before2 = haystack[start - 1:start] if start else "", haystack[start - 2:start - 1] if start > 1 else ""
+        after, after2 = haystack[end:end + 1], haystack[end + 1:end + 2]
+        clipped = (before.isdigit() or after.isdigit()
+                   or (before in ".," and before2.isdigit()) or (after in ".," and after2.isdigit())
+                   or before in ("-", "−", "+", "－", "＋") and not needle[:1] in ("-", "−", "+"))
+        if not clipped:
             return True
         start = haystack.find(needle, start + 1)
     return False
@@ -536,6 +542,7 @@ def build_orders(repo, intake_root, receipt_id, finding=None, item=None, claim_f
         subjects = [("feedback_item", i) for i in data["items"] if item is None or i["id"] == item]
         if finding is not None or (item is not None and not subjects):
             raise Refused("subject_not_found")
+    declared_by = parse_declared_by(declared_by)
     claim_fields = claim_fields or {}
     if claim_fields and (receipt.get("input_schema") == pilot_projection.SCHEMA or len(subjects) != 1):
         # checkpoint 的主張欄位來自鎖定帳本；一次只能替一個 feedback 項目宣告

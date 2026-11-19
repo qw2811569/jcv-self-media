@@ -597,6 +597,12 @@ class RecordTests(Base):
         self.assertEqual(attempt("decl-c", "營收 101 億。", {"營收": "101"}, declared_by=None), "declared_by_required")
         self.assertEqual(attempt("decl-d", "營收 102 億。", None, declared_by=DECLARER), "declared_by_without_claim_fields")
         self.assertEqual(attempt("decl-e", "營收 103 億。", {"營收": "103"}, sources=False), "claim_fields_need_a_source")
+        self.assertEqual(attempt("decl-h", "營收 100.5 億。", {"營收": "100"}), "claim_field_not_in_text")  # 小數截斷
+        self.assertEqual(attempt("decl-i", "金額 1,000,000 元。", {"金額": "1,000"}), "claim_field_not_in_text")  # 千分位截斷
+        self.assertEqual(attempt("decl-j", "成長 -12%。", {"成長": "12"}), "claim_field_not_in_text")  # 丟掉負號
+        self.assertEqual(attempt("decl-k", "營收 100.。", {"營收": "100"})["claim_fields_declared_by"], DECLARER)  # 句點結尾仍可
+        self.assertEqual(attempt("decl-l", "成長 -13%。", {"成長": "-13"})["claim_fields_declared_by"], DECLARER)
+        self.assertEqual(attempt("decl-m", "營收 104 億。", {"營收": "104"}, declared_by="Locked-Ledger"), "declared_by_format")
         ok = attempt("decl-f", "營收 100 億，另有 1000 億。", {"營收": "100", "另有": "1000"})
         self.assertEqual(ok["assertions"][0]["claim_fields"], {"營收": "100", "另有": "1000"})
         self.assertEqual(attempt("decl-g", "全形１００億與 1,000。", {"金額": "100", "另": "1,000"})["claim_fields_declared_by"], DECLARER)
