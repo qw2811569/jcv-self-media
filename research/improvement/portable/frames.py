@@ -1,0 +1,1018 @@
+#!/usr/bin/env python3
+"""研究主張分 frame 的固定驗證器與收尾全域掃描（RS-44 第一批）。
+
+第一批只做 F1 事實、F2 算式、F3 forecast，以及跨主張的 G1 口徑衝突、G2 來源重複、
+G3 懸空參照。F4～F7、G4～G6 是第二批，只在 FRAMES.md 留介面。
+
+界線：這裡擋的是「格式與內部一致」，不是研究對不對；全綠不等於採用。
+本工具只讀、離線、標準庫，不改 intake／pilot／verification 的收據或規則；
+它接在既有收件 gate 之後跑，結論只能比既有 gate 多擋，不會放行既有 gate 擋下的東西。
+輸出只有 ID、frame、固定代碼與數字，不回顯來件自由文字。
+"""
+
+import argparse
+from datetime import date, datetime
+from fractions import Fraction
+import json
+from pathlib import Path, PurePosixPath
+import re
+import sys
+import unicodedata
+from urllib.parse import parse_qsl, urlencode, urlsplit
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[1] / "scripts" / "research"))
+
+import intake  # noqa: E402
+import pilot  # noqa: E402
+import validate_ledger  # noqa: E402
+import check_recompute_parity  # noqa: E402
+
+
+ROOT = intake.ROOT
+SCHEMA = "rs.frame-batch/v1"
+REPORT_SCHEMA = "rs.frame-report/v1"
+PILOT_AREA = Path("research/improvement/pilot-v2")
+DECIMAL = re.compile(r"-?(?:0|[1-9]\d*)(?:\.\d+)?")
+ISO_DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
+# 會被當成「可執行內容」的欄名：frame 只收字面值，算式由固定 operation 決定。
+EXPRESSION_KEYS = {"expression", "expr", "formula", "eval", "code", "script", "sql", "query", "lambda"}
+PLACEHOLDERS = {"", "unknown", "未知", "tbd", "todo", "待補", "待查", "?", "？", "-", "—", "null", "none", "n/a?"}
+GAP_TOKEN = re.compile(r"(?<![A-Za-z0-9-])B-[A-Z0-9]+(?:-[A-Z0-9]+)*(?![A-Za-z0-9-])")
+STOCK_CODE = re.compile(r"(?<![0-9A-Za-z])\d{4,6}(?![0-9A-Za-z])")
+
+F1_KEYS = ("frame id claim_id statement entity metric unit denominator period methodology "
+           "as_of value missing status sources").split()
+F2_KEYS = "frame id claim_id statement operation inputs rounding claimed tolerance".split()
+F3_KEYS = ("frame id claim_id statement entities metric operator threshold unit window baseline "
+           "invalidation due_at settle_by deadline_missing probability registry_ref received_at").split()
+GAP_KEYS = "frame id affected_claims status resolved_by".split()
+FINDING_KEYS = "frame id claim_id checkpoint_id gap_refs".split()
+OPTIONAL = {"resolves", "correction_ref"}
+SOURCE_KEYS = "origin_id source_tier locator sha256 path published_at upstream_origin access_status".split()
+INPUT_KEYS = "name value unit refs entity metric period".split()
+BASELINE_KEYS = "entity metric period value unit refs".split()
+# 固定算式白名單；名字＝輸入欄位，None＝兩個以上同單位的任意名稱。
+OPERATIONS = {
+    "yoy_pct": ("current", "base"),
+    "ratio_pct": ("part", "whole"),
+    "difference": ("left", "right"),
+    "sum": None,
+}
+OPERATORS = {">", ">=", "<", "<="}
+# G1 才做的單位換算；只收寫死的已知尺度，其他單位文字不同就是口徑衝突。
+UNIT_SCALES = {
+    "twd": ("TWD", 1), "twd 元": ("TWD", 1), "元": ("TWD", 1), "新台幣元": ("TWD", 1),
+    "twd 仟元": ("TWD", 1000), "twd 千元": ("TWD", 1000), "仟元": ("TWD", 1000), "千元": ("TWD", 1000),
+    "twd 百萬元": ("TWD", 10 ** 6), "百萬元": ("TWD", 10 ** 6), "twd 億元": ("TWD", 10 ** 8), "億元": ("TWD", 10 ** 8),
+    "股": ("shares", 1), "shares": ("shares", 1), "張": ("shares", 1000),
+    "%": ("percent", 1), "percent": ("percent", 1),
+    "percentage-point": ("pp", 1), "百分點": ("pp", 1), "個百分點": ("pp", 1),
+}
+
+
+def norm(text):
+    return re.sub(r"\s+", " ", unicodedata.normalize("NFKC", str(text))).strip().casefold()
+
+
+def text(value):
+    return isinstance(value, str) and bool(value.strip()) and len(value) <= 16384
+
+
+def stated(value):
+    """六元組這類必答欄位：要有字，而且不是佔位詞。"""
+    return text(value) and norm(value) not in PLACEHOLDERS
+
+
+def literal(value):
+    return isinstance(value, str) and DECIMAL.fullmatch(value) is not None
+
+
+def exact(obj, keys):
+    return isinstance(obj, dict) and set(keys) <= set(obj) <= set(keys) | OPTIONAL
+
+
+def id_list(value):
+    return isinstance(value, list) and all(intake.matches(intake.ID, v) for v in value)
+
+
+def find_expression_keys(node, depth=0):
+    if depth > 32:
+        return True
+    if isinstance(node, dict):
+        return any(norm(k) in EXPRESSION_KEYS or find_expression_keys(v, depth + 1) for k, v in node.items())
+    if isinstance(node, list):
+        return any(find_expression_keys(v, depth + 1) for v in node)
+    return False
+
+
+# ---------- 日期與期間 ----------
+
+def full_date(value):
+    """完整日：YYYY-MM-DD，或帶（星期X）時星期要對；沿用 validate_ledger 的日期鐵律。"""
+    if not isinstance(value, str):
+        return None
+    match = validate_ledger.DATE_RE.fullmatch(value)
+    raw = match.group(1) if match else value
+    if not ISO_DATE.fullmatch(raw):
+        return None
+    try:
+        day = date.fromisoformat(raw)
+    except ValueError:
+        return None
+    if match and validate_ledger.WEEKDAYS[day.weekday()] != match.group(2):
+        return None
+    return day
+
+
+def published_date(value):
+    """來源發布日：完整日、只有年／月（PLAYBOOK：月／季粒度不得猜日）、「精確日未公告」或 null。"""
+    if value is None or value == "精確日未公告" or full_date(value):
+        return True
+    return isinstance(value, str) and intake.period(value) and value != "unknown"
+
+
+def period_end(label):
+    """期間標籤 → 截止日；None＝看不懂。YYYY-MM-DD 是單日時點。"""
+    if not isinstance(label, str):
+        return None
+    value = label.strip().upper()
+
+    def month_end(year, month):
+        first = date(year + (month == 12), month % 12 + 1, 1)
+        return date.fromordinal(first.toordinal() - 1)
+
+    try:
+        if re.fullmatch(r"\d{4}", value):
+            return date(int(value), 12, 31)
+        match = re.fullmatch(r"(\d{4})Q([1-4])", value)
+        if match:
+            return month_end(int(match.group(1)), int(match.group(2)) * 3)
+        match = re.fullmatch(r"(\d{4})H([12])", value)
+        if match:
+            return month_end(int(match.group(1)), int(match.group(2)) * 6)
+        match = re.fullmatch(r"(\d{4})-(\d{2})", value)
+        if match and 1 <= int(match.group(2)) <= 12:
+            return month_end(int(match.group(1)), int(match.group(2)))
+        return full_date(label)
+    except ValueError:
+        return None
+
+
+def aware(value):
+    if not intake.timestamp(value):
+        return None
+    return datetime.fromisoformat(value.replace("Z", "+00:00"))
+
+
+# ---------- 有理數重算 ----------
+
+def to_fraction(value):
+    return Fraction(value)
+
+
+def round_half_up(value, places):
+    """有理數直接整數進位（絕對值四捨五入），不經 float；p4_diagnostic.fixed 的通用版。"""
+    scale = 10 ** places
+    sign = -1 if value < 0 else 1
+    quotient, remainder = divmod(abs(value.numerator) * scale, value.denominator)
+    rounded = quotient + (2 * remainder >= value.denominator)
+    return Fraction(sign * rounded, scale)
+
+
+def show(value, places=6):
+    """固定精度顯示（只給人看，判定一律用 Fraction）。"""
+    rounded = round_half_up(value, places)
+    sign = "-" if rounded < 0 else ""
+    whole, part = divmod(abs(rounded.numerator) * (10 ** places) // rounded.denominator, 10 ** places)
+    digits = f"{part:0{places}d}".rstrip("0")
+    return sign + str(whole) + ("." + digits if digits else "")
+
+
+# ---------- 單筆 frame ----------
+
+def locator_status(value, repo):
+    """定位要對得上：公開 http(s) 網址（不帶帳密），或 repo:// 指向 repo 內真實存在的路徑。
+    只做語法與本機路徑檢查，不連網；秘密參數掃描屬 intake，這裡不重判。"""
+    if not text(value):
+        return "locator_format"
+    try:
+        url = urlsplit(value.strip())
+    except ValueError:
+        return "locator_format"
+    if url.scheme == "repo":
+        relative = PurePosixPath((url.netloc + url.path).rstrip("/"))
+        if not relative.parts or relative.is_absolute() or ".." in relative.parts:
+            return "locator_format"
+        target = Path(repo) / relative
+        return "ok" if target.exists() and not target.is_symlink() else "locator_unresolved"
+    if url.scheme in ("http", "https") and url.hostname and url.username is None and url.password is None \
+            and not any(c.isspace() for c in value.strip()):
+        return "ok"
+    return "locator_format"
+
+
+class Origins:
+    """origin 等價類：同 origin_id（strip、NFKC、忽略大小寫）、同正規化定位、同內容指紋、宣告的上游 origin。"""
+
+    def __init__(self):
+        self.parent = {}
+
+    def find(self, node):
+        self.parent.setdefault(node, node)
+        while self.parent[node] != node:
+            self.parent[node] = self.parent[self.parent[node]]
+            node = self.parent[node]
+        return node
+
+    def union(self, a, b):
+        self.parent[self.find(a)] = self.find(b)
+
+    @staticmethod
+    def node(origin_id):
+        return "origin:" + norm(origin_id)
+
+    def add(self, source):
+        if not isinstance(source, dict) or not validate_ledger._valid_origin(source.get("origin_id")):
+            return
+        node = self.node(source["origin_id"])
+        self.find(node)
+        url = normalize_url(source["locator"]) if isinstance(source.get("locator"), str) else None
+        if url:
+            self.union(node, "url:" + url)
+        if isinstance(source.get("sha256"), str) and intake.matches(intake.SHA, source["sha256"]):
+            self.union(node, "sha:" + source["sha256"])
+        if validate_ledger._valid_origin(source.get("upstream_origin")):
+            self.union(node, self.node(source["upstream_origin"]))
+
+    def classes(self, sources):
+        return {self.find(self.node(s["origin_id"])) for s in sources}
+
+
+def check_sources(sources, codes, repo):
+    """F1 的來源層：tier enum、定位語法、檔案 hash、日期格式、未知不得填成值。"""
+    readable = []
+    if not isinstance(sources, list) or not sources:
+        codes.append("F1.no_source")
+        return readable
+    for source in sources:
+        if not exact(source, SOURCE_KEYS):
+            codes.append("F1.source_fields")
+            continue
+        if not validate_ledger._valid_origin(source["origin_id"]):
+            codes.append("F1.source_origin")
+        if source["source_tier"] is not None and source["source_tier"] not in validate_ledger.TIERS:
+            codes.append("F1.source_tier")
+        if source["locator"] is not None:
+            located = locator_status(source["locator"], repo)
+            if located != "ok":
+                codes.append("F1." + located)
+        if not published_date(source["published_at"]):
+            codes.append("F1.date_format")
+        if source["upstream_origin"] is not None and not validate_ledger._valid_origin(source["upstream_origin"]):
+            codes.append("F1.source_origin")
+        if source["access_status"] not in ("read", "unavailable"):
+            codes.append("F1.source_fields")
+            continue
+        sha = source["sha256"]
+        if sha is not None and not intake.matches(intake.SHA, sha):
+            codes.append("F1.source_hash_format")
+        elif source["access_status"] == "unavailable" and sha is not None:
+            # 沒讀到原件卻填了指紋＝未知被填成值。
+            codes.append("F1.unknown_filled")
+        if source["path"] is not None:
+            relative = PurePosixPath(source["path"]) if isinstance(source["path"], str) else None
+            if (relative is None or relative.is_absolute() or ".." in relative.parts or sha is None
+                    or source["access_status"] != "read"):
+                codes.append("F1.source_path")
+            else:
+                status = pilot.source_status(repo, [{"id": source["origin_id"], "path": source["path"], "sha256": sha}])[0]
+                if status["status"] == "missing_snapshot":
+                    codes.append("F1.source_missing")
+                elif status["status"] != "hash_matched":
+                    codes.append("F1.source_hash_mismatch")
+        if source["access_status"] == "read":
+            readable.append(source)
+    return readable
+
+
+def check_f1(item, repo):
+    codes, labels = [], []
+    if not exact(item, F1_KEYS):
+        return ["F1.fields"], labels
+    if not all(stated(item[k]) for k in ("entity", "metric", "unit", "denominator", "period", "methodology")):
+        codes.append("F1.six_tuple_missing")
+    end = period_end(item["period"]) if text(item["period"]) else None
+    if end is None:
+        codes.append("F1.period_format")
+    as_of = full_date(item["as_of"])
+    if as_of is None:
+        codes.append("F1.date_format")
+    elif end is not None and end != as_of:
+        # 期間值的資料截止日必須是期間末；單日截止配季度原件會被誤判同期（RS-40 已知缺口）。
+        codes.append("F1.period_as_of_mismatch")
+    if item["status"] not in validate_ledger.STATUSES:
+        codes.append("F1.status")
+    if item["status"] == "corrected" and not text(item.get("correction_ref")):
+        codes.append("F1.corrected_without_ref")
+    readable = check_sources(item["sources"], codes, repo)
+    value = item["value"]
+    if value is None:
+        if not (isinstance(item["missing"], list) and item["missing"] and all(text(v) for v in item["missing"])):
+            codes.append("F1.unknown_without_reason")
+        labels.append("value_unknown")
+    else:
+        if not literal(value):
+            codes.append("F1.value_format")
+        if item["missing"] not in (None, []):
+            codes.append("F1.value_and_missing")
+        if not readable:
+            # RS-32：未知不得填成 0／false；值要有讀到的來源撐著。
+            codes.append("F1.value_without_readable_source")
+    if item["status"] == "confirmed":
+        valid = [s for s in readable if validate_ledger._valid_origin(s["origin_id"])]
+        origins = {s["origin_id"].strip() for s in valid}
+        if len(origins) < 2:
+            codes.append("F1.single_source_confirmed")
+        else:
+            local = Origins()
+            for source in valid:
+                local.add(source)
+            if len(local.classes(valid)) < 2:
+                # 兩個 origin_id 指向同一定位或同一內容指紋：分不出是兩份文件（6862 C084 真漏網，RS-44）。
+                codes.append("F1.confirmed_sources_not_distinct")
+        if not any(s["source_tier"] in validate_ledger.PRIMARY_TIERS for s in valid):
+            codes.append("F1.confirmed_without_primary")
+    return codes, labels
+
+
+def check_f2(item):
+    codes, labels = [], []
+    if find_expression_keys(item):
+        return ["F2.expression_not_allowed"], labels
+    if not exact(item, F2_KEYS):
+        return ["F2.fields"], labels
+    operation = item["operation"]
+    if operation not in OPERATIONS:
+        return ["F2.operation_not_allowed"], labels
+    inputs = item["inputs"]
+    if not isinstance(inputs, list) or not all(exact(i, INPUT_KEYS) for i in inputs):
+        return ["F2.fields"], labels
+    names = [norm(i["name"]) if isinstance(i["name"], str) else None for i in inputs]
+    expected = OPERATIONS[operation]
+    # 欄名去空白、NFKC 後比對；「a」與「 a」重複不能後者蓋前者（RS-40 已知缺口）。
+    if None in names or len(set(names)) != len(names) or (
+            set(names) != set(expected) if expected else len(names) < 2):
+        codes.append("F2.inputs_incomplete")
+    for row in inputs:
+        if not literal(row["value"]):
+            codes.append("F2.expression_not_allowed" if isinstance(row["value"], str) and re.search(r"[*/+()^]|\d\s*-\s*\d", row["value"])
+                         else "F2.value_format")
+        if not (stated(row["unit"]) and id_list(row["refs"]) and row["refs"]
+                and all(stated(row[k]) for k in ("entity", "metric", "period"))):
+            codes.append("F2.input_provenance")
+    units = {norm(r["unit"]) for r in inputs if isinstance(r["unit"], str)}
+    if len(units) > 1:
+        codes.append("F2.unit_mismatch")
+    claimed = item["claimed"]
+    if not (exact(claimed, ["value", "unit"]) and literal(claimed["value"]) and stated(claimed["unit"])):
+        codes.append("F2.claimed_format")
+    rounding = item["rounding"]
+    if rounding is not None and not (exact(rounding, ["mode", "places"]) and rounding["mode"] == "ROUND_HALF_UP"
+                                     and type(rounding["places"]) is int and 0 <= rounding["places"] <= 12):
+        codes.append("F2.rounding_format")
+    if not literal(item["tolerance"]) or item["tolerance"].startswith("-"):
+        codes.append("F2.tolerance_format")
+    if codes:
+        return sorted(set(codes)), labels
+    unit = units.pop()
+    result_unit = {"yoy_pct": "%", "ratio_pct": "%"}.get(operation)
+    if operation in ("difference", "sum"):
+        result_unit = "percentage-point" if operation == "difference" and unit in ("%", "percent") else unit
+    if norm(claimed["unit"]) != norm(result_unit):
+        codes.append("F2.result_unit_mismatch")
+    values = {norm(r["name"]): to_fraction(r["value"]) for r in inputs}
+    try:
+        if operation == "yoy_pct":
+            result = (values["current"] / values["base"] - 1) * 100
+        elif operation == "ratio_pct":
+            result = values["part"] / values["whole"] * 100
+        elif operation == "difference":
+            result = values["left"] - values["right"]
+        else:
+            result = sum(values.values(), Fraction(0))
+    except ZeroDivisionError:
+        return codes + ["F2.division_by_zero"], labels
+    if rounding is not None:
+        result = round_half_up(result, rounding["places"])
+    if abs(result - to_fraction(claimed["value"])) > to_fraction(item["tolerance"]):
+        codes.append("F2.recompute_mismatch")
+        labels.append("recomputed=" + show(result))
+    return codes, labels
+
+
+def check_f3(item):
+    codes, labels = [], []
+    if find_expression_keys(item):
+        return ["F3.expression_not_allowed"], labels
+    if not exact(item, F3_KEYS):
+        return ["F3.fields"], labels
+    if not (isinstance(item["entities"], list) and item["entities"] and all(stated(e) for e in item["entities"])
+            and stated(item["metric"]) and stated(item["unit"])):
+        codes.append("F3.subject_missing")
+    if item["operator"] not in OPERATORS:
+        codes.append("F3.operator")
+    if not literal(item["threshold"]):
+        codes.append("F3.threshold_format")
+    window = item["window"]
+    start = end = None
+    if exact(window, ["start", "end"]):
+        start, end = aware(window["start"]), aware(window["end"])
+    if start is None or end is None or start >= end:
+        codes.append("F3.window")
+    baseline = item["baseline"]
+    if not (isinstance(baseline, list) and baseline and all(
+            exact(b, BASELINE_KEYS) and literal(b["value"]) and id_list(b["refs"]) and b["refs"]
+            and all(stated(b[k]) for k in ("entity", "metric", "period", "unit")) and period_end(b["period"])
+            for b in baseline)):
+        codes.append("F3.baseline_missing")
+    if not stated(item["invalidation"]):
+        codes.append("F3.invalidation_missing")
+    due, settle = item["due_at"], item["settle_by"]
+    if due is None and settle is None:
+        # 期限缺件可以收，但標 deadline_missing、不能計分；要寫明缺什麼（RS-24 A-05／A-06）。
+        labels.append("deadline_missing")
+        if not stated(item["deadline_missing"]):
+            codes.append("F3.deadline_missing_unexplained")
+    elif due is None or settle is None:
+        codes.append("F3.deadline_incomplete")
+    else:
+        due_at, settle_by = aware(due), aware(settle)
+        if due_at is None or settle_by is None or (end is not None and due_at < end) or settle_by < due_at:
+            codes.append("F3.deadline_order")
+        if item["deadline_missing"] is not None:
+            codes.append("F3.deadline_conflict")
+    probability = item["probability"]
+    if probability is not None:
+        if item["registry_ref"] is None:
+            codes.append("F3.probability_without_registry")
+        elif not (literal(probability) and 0 <= to_fraction(probability) <= 1):
+            codes.append("F3.probability_format")
+    received = aware(item["received_at"])
+    if received is None:
+        codes.append("F3.received_at")
+    elif start is not None and received >= start:
+        codes.append("F3.late")
+    return codes, labels
+
+
+def check_gap(item):
+    if not (exact(item, GAP_KEYS) and id_list(item["affected_claims"]) and item["status"] in ("open", "closed")
+            and (item["resolved_by"] is None or intake.matches(intake.ID, item["resolved_by"]))):
+        return ["GAP.fields"], []
+    if item["status"] == "closed" and item["resolved_by"] is None:
+        return ["GAP.closed_without_resolution"], []
+    return [], []
+
+
+def check_finding(item):
+    if not (exact(item, FINDING_KEYS) and intake.matches(intake.ID, item["claim_id"]) and id_list(item["gap_refs"])):
+        return ["FINDING.fields"], []
+    return [], []
+
+
+def check_item(item, repo=ROOT):
+    frame = item.get("frame") if isinstance(item, dict) else None
+    if frame == "F1":
+        codes, labels = check_f1(item, repo)
+    elif frame == "F2":
+        codes, labels = check_f2(item)
+    elif frame == "F3":
+        codes, labels = check_f3(item)
+    elif frame == "gap":
+        codes, labels = check_gap(item)
+    elif frame == "finding":
+        codes, labels = check_finding(item)
+    else:
+        codes, labels = ["frame_unknown"], []
+    if isinstance(item, dict) and "resolves" in item and not id_list(item["resolves"]):
+        codes.append("resolves_format")
+    identifier = item.get("id") if isinstance(item, dict) and intake.matches(intake.ID, item.get("id")) else None
+    if identifier is None:
+        codes.append("id_format")
+    return {"id": identifier, "frame": frame if frame in ("F1", "F2", "F3", "gap", "finding") else None,
+            "verdict": "fail" if codes else "pass", "codes": sorted(set(codes)), "labels": labels}
+
+
+# ---------- 收尾全域掃描 ----------
+
+def entity_key(value):
+    codes = set(STOCK_CODE.findall(unicodedata.normalize("NFKC", str(value))))
+    return "code:" + codes.pop() if len(codes) == 1 else "name:" + norm(value)
+
+
+def fact_key(entity, metric, period):
+    return (entity_key(entity), norm(metric), norm(period).upper())
+
+
+def scaled(value, unit):
+    """(family, Fraction) 或 None（不在已知尺度表）。"""
+    key = norm(unit)
+    if key not in UNIT_SCALES or not literal(value):
+        return None
+    family, scale = UNIT_SCALES[key]
+    return family, to_fraction(value) * scale
+
+
+def collect_facts(items):
+    facts = []
+    for item in items:
+        frame = item.get("frame")
+        try:
+            if frame == "F1":
+                facts.append({"key": fact_key(item["entity"], item["metric"], item["period"]), "id": item["id"],
+                              "value": item["value"], "unit": item["unit"], "denominator": item["denominator"],
+                              "methodology": item["methodology"], "frame": "F1"})
+            elif frame == "F2":
+                for row in item["inputs"]:
+                    facts.append({"key": fact_key(row["entity"], row["metric"], row["period"]),
+                                  "id": item["id"] + ":" + str(row["name"]), "value": row["value"], "unit": row["unit"],
+                                  "frame": "F2"})
+            elif frame == "F3":
+                for n, row in enumerate(item["baseline"]):
+                    facts.append({"key": fact_key(row["entity"], row["metric"], row["period"]),
+                                  "id": f"{item['id']}:baseline{n}", "value": row["value"], "unit": row["unit"],
+                                  "frame": "F3"})
+        except (KeyError, TypeError):
+            continue  # 結構不對的已由單筆 frame 擋下，掃描不猜。
+    return facts
+
+
+def scan_g1(items):
+    """同一（entity、metric、period）出現不同值、不同單位、不同分母或不同方法即口徑衝突。
+    值只比有字面值的；沒有值的列（例如 claim ledger）只比單位與分母。"""
+    findings, groups = [], {}
+    for fact in collect_facts(items):
+        groups.setdefault(fact["key"], []).append(fact)
+    for key, facts in sorted(groups.items()):
+        if len(facts) < 2:
+            continue
+        ids = sorted({f["id"] for f in facts})
+        units = {norm(f["unit"]) for f in facts}
+        valued = [f for f in facts if literal(f["value"])]
+        normalized = [scaled(f["value"], f["unit"]) for f in valued]
+        known = [scaled("0", f["unit"]) for f in facts]
+        if len(units) > 1 and (any(k is None for k in known) or len({k[0] for k in known}) > 1):
+            # 尺度表外的單位文字不同，或已知單位但不同家族（元 vs 股）。
+            findings.append({"check": "G1", "code": "G1.unit_conflict", "ids": ids})
+        elif len(units) > 1 or any(n is None for n in normalized):
+            if all(n is not None for n in normalized) and len({amount for _, amount in normalized}) > 1:
+                findings.append({"check": "G1", "code": "G1.value_conflict", "ids": sorted({f["id"] for f in valued})})
+            elif any(n is None for n in normalized) and len({to_fraction(f["value"]) for f in valued}) > 1:
+                findings.append({"check": "G1", "code": "G1.value_conflict", "ids": sorted({f["id"] for f in valued})})
+        elif len({amount for _, amount in normalized}) > 1:
+            findings.append({"check": "G1", "code": "G1.value_conflict", "ids": sorted({f["id"] for f in valued})})
+        f1 = [f for f in facts if f["frame"] == "F1"]
+        if len({norm(f["denominator"]) for f in f1}) > 1:
+            findings.append({"check": "G1", "code": "G1.denominator_conflict", "ids": sorted({f["id"] for f in f1})})
+        f1_valued = [f for f in f1 if literal(f["value"])]
+        if len({norm(f["methodology"]) for f in f1_valued}) > 1:
+            findings.append({"check": "G1", "code": "G1.methodology_conflict", "ids": sorted({f["id"] for f in f1_valued})})
+    return findings
+
+
+def normalize_url(value):
+    """去 scheme／主機大小寫、www、預設埠、fragment、追蹤參數、結尾斜線；只做語法，不連網。"""
+    try:
+        url = urlsplit(value.strip())
+    except (AttributeError, ValueError):
+        return None
+    host = (url.hostname or "").lower().rstrip(".")
+    if not host:
+        return None
+    host = host[4:] if host.startswith("www.") else host
+    query = sorted((k, v) for k, v in parse_qsl(url.query, keep_blank_values=True)
+                   if not k.lower().startswith("utm_") and k.lower() not in ("fbclid", "gclid", "ref", "from"))
+    return host + (url.path.rstrip("/") or "/") + ("?" + urlencode(query) if query else "")
+
+
+def scan_g2(items):
+    """跨整批建 origin 等價類；單筆 F1 只看得到自己列的來源，這裡看得到別筆揭露的轉載與同內容。"""
+    graph = Origins()
+    for item in items:
+        if item.get("frame") == "F1" and isinstance(item.get("sources"), list):
+            for source in item["sources"]:
+                graph.add(source)
+    findings = []
+    for item in items:
+        if item.get("frame") != "F1" or not isinstance(item.get("sources"), list):
+            continue
+        valid = [s for s in item["sources"] if isinstance(s, dict) and s.get("access_status") == "read"
+                 and validate_ledger._valid_origin(s.get("origin_id"))]
+        local = Origins()
+        for source in valid:
+            local.add(source)
+        raw = {s["origin_id"].strip() for s in valid}
+        own, merged = len(local.classes(valid)), len(graph.classes(valid))
+        if item.get("status") == "confirmed":
+            # 單筆 F1 已擋「只有一個 origin」與「自己列的來源同定位／同指紋」；這裡只報整批才看得出的。
+            if own >= 2 and merged < 2:
+                findings.append({"check": "G2", "code": "G2.confirmed_shared_origin", "ids": [item["id"]]})
+        elif len(raw) >= 2 and merged < len(raw):
+            # 沒宣稱 confirmed，但把同一來源的轉載列成兩筆；不影響單筆判定，提醒別算成多源。
+            findings.append({"check": "G2", "code": "G2.duplicate_sources", "ids": [item["id"]]})
+    return findings
+
+
+def scan_g3(items, external_ids=()):
+    findings = []
+    claims = set()
+    gaps = {}
+    for item in items:
+        if not isinstance(item, dict) or not isinstance(item.get("id"), str):
+            continue
+        if item.get("frame") in ("F1", "F2", "F3"):
+            claims.add(item["id"])
+            if isinstance(item.get("claim_id"), str):
+                claims.add(item["claim_id"])
+        elif item.get("frame") == "gap":
+            gaps[item["id"]] = item
+    known = claims | set(external_ids)
+
+    def dangling(ref, owner, code="G3.dangling_ref"):
+        if ref not in known:
+            findings.append({"check": "G3", "code": code, "ids": [owner], "ref": ref})
+
+    for item in items:
+        if not isinstance(item, dict) or not isinstance(item.get("id"), str):
+            continue
+        frame, owner = item.get("frame"), item["id"]
+        try:
+            if frame == "F2":
+                for row in item["inputs"]:
+                    for ref in row["refs"]:
+                        dangling(ref, owner)
+            elif frame == "F3":
+                for row in item["baseline"]:
+                    for ref in row["refs"]:
+                        dangling(ref, owner)
+            elif frame == "gap":
+                for ref in item["affected_claims"]:
+                    dangling(ref, owner)
+                if item["resolved_by"] is not None:
+                    dangling(item["resolved_by"], owner)
+            elif frame == "finding":
+                dangling(item["claim_id"], owner)
+                for ref in item["gap_refs"]:
+                    gap = gaps.get(ref)
+                    if gap is None:
+                        findings.append({"check": "G3", "code": "G3.dangling_gap_ref", "ids": [owner], "ref": ref})
+                    elif gap["status"] == "closed":
+                        findings.append({"check": "G3", "code": "G3.cites_closed_gap", "ids": [owner], "ref": ref})
+                    elif item["claim_id"] not in gap["affected_claims"]:
+                        findings.append({"check": "G3", "code": "G3.gap_not_covering_claim", "ids": [owner], "ref": ref})
+            for ref in item.get("resolves", []) if frame in ("F1", "F2", "F3") else []:
+                gap = gaps.get(ref)
+                if gap is None:
+                    findings.append({"check": "G3", "code": "G3.dangling_gap_ref", "ids": [owner], "ref": ref})
+                elif gap["status"] == "open":
+                    # 待補項已有東西補上，但 gap 還開著：前向參照沒清掉。
+                    findings.append({"check": "G3", "code": "G3.gap_filled_not_closed", "ids": [ref, owner]})
+        except (KeyError, TypeError):
+            continue
+    return findings
+
+
+def check_batch(items, repo=ROOT, external_ids=()):
+    results = [check_item(item, repo) for item in items]
+    seen, duplicate = set(), []
+    for row in results:
+        if row["id"] in seen:
+            duplicate.append(row["id"])
+        seen.add(row["id"])
+    scan = scan_g1(items) + scan_g2(items) + scan_g3(items, external_ids)
+    if duplicate:
+        scan.append({"check": "G3", "code": "G3.duplicate_id", "ids": sorted(set(duplicate))})
+    failed = [r for r in results if r["verdict"] == "fail"]
+    return {"schema": REPORT_SCHEMA, "items": results, "scan": scan,
+            "summary": {"items": len(results), "frame_failed": len(failed), "scan_findings": len(scan),
+                        "all_frames_pass": not failed, "clean": not failed and not scan},
+            "boundary": "格式與內部一致；不證研究正確、官方原件或採用"}
+
+
+# ---------- 既有格式轉 frame（adapter） ----------
+
+# RS-24 六個凍結規則的語意對照：pilot.py 的白名單只有這六個，每個 rule id 對應固定的
+# metric／分母／輸入期間。這是把凍結規則寫成 frame，不是新增研究判斷。
+RULE_FACTS = {
+    "rs-h1-revenue-fact": ("合併月營收累計", "不適用（絕對值）"),
+    "rs-customer-share-fact": ("單一最大客戶占銷貨淨額", "當年度銷貨淨額"),
+}
+META = {"tolerance", "unit", "rounding", "expected", "metric", "operator", "threshold"}
+
+
+def company_for(code, companies):
+    matches = [c for c in companies if code in STOCK_CODE.findall(unicodedata.normalize("NFKC", c))]
+    return matches[0] if len(matches) == 1 else None
+
+
+def registry_source(entry):
+    return {"origin_id": entry["id"], "source_tier": None, "locator": entry["public_locator"],
+            "sha256": entry["sha256"], "path": entry["path"], "published_at": None, "upstream_origin": None,
+            "access_status": "read"}
+
+
+def from_contract(record, registry, received_at):
+    """`rs.pilot/v1` claim → frame items；規則外的 rule id 不轉（照收 frame_unknown）。"""
+    p, cid = record["payload"], record["id"]
+    rule, contract = p["rule"]["id"], p["numeric_contract"]
+    refs = list(p["evidence_refs"])
+    sources = [registry_source(registry[r]) for r in refs if r in registry]
+    year = p["observation_end"][:4] if isinstance(p["observation_end"], str) else None
+    base = {"claim_id": cid, "statement": p["statement"]}
+    items = []
+    if rule in RULE_FACTS:
+        metric, denominator = RULE_FACTS[rule]
+        for key, value in contract.items():
+            if key in META:
+                continue
+            if rule == "rs-h1-revenue-fact":
+                entity, period = p["companies"][0], key
+            else:
+                entity, period = company_for(key, p["companies"]), year
+            end = period_end(period)
+            items.append({"frame": "F1", "id": f"{cid}:{key}", **base, "entity": entity, "metric": metric,
+                          "unit": contract["unit"], "denominator": denominator, "period": period,
+                          "methodology": p["basis"], "as_of": end.isoformat() if end else None,
+                          "value": value, "missing": [], "status": "unverified", "sources": sources})
+    elif rule == "rs-h1-yoy":
+        metric = RULE_FACTS["rs-h1-revenue-fact"][0]
+        rounding = None
+        if "rounding" in contract:
+            mode, step = contract["rounding"].split(":")
+            rounding = {"mode": mode, "places": len(step.split(".")[1]) if "." in step else 0}
+        h1 = int(year)
+        items.append({"frame": "F2", "id": cid, **base, "operation": "yoy_pct", "inputs": [
+            {"name": "current", "value": contract["numerator"], "unit": "TWD 仟元", "refs": refs,
+             "entity": p["companies"][0], "metric": metric, "period": f"{h1}H1"},
+            {"name": "base", "value": contract["denominator"], "unit": "TWD 仟元", "refs": refs,
+             "entity": p["companies"][0], "metric": metric, "period": f"{h1 - 1}H1"}],
+            "rounding": rounding, "claimed": {"value": contract["expected"], "unit": contract["unit"]},
+            "tolerance": contract.get("tolerance", "0")})
+    elif rule == "rs-share-difference":
+        metric = RULE_FACTS["rs-customer-share-fact"][0]
+        items.append({"frame": "F2", "id": cid, **base, "operation": "difference", "inputs": [
+            {"name": "left", "value": contract["left"], "unit": "%", "refs": refs,
+             "entity": p["companies"][0], "metric": metric, "period": year},
+            {"name": "right", "value": contract["right"], "unit": "%", "refs": refs,
+             "entity": p["companies"][1], "metric": metric, "period": year}],
+            "rounding": None, "claimed": {"value": contract["expected"], "unit": contract["unit"]},
+            "tolerance": contract.get("tolerance", "0")})
+    elif rule in ("rs-revenue-above", "rs-yoy-difference"):
+        start = aware(p["window_start"])
+        quarter = f"{start.year - 1}Q{(start.month - 1) // 3 + 1}" if start else None
+        baseline = []
+        for key, value in contract.items():
+            if key in META:
+                continue
+            match = re.fullmatch(r"(\d{4,6})_(\d{4}Q[1-4])_TWD_thousand", key)
+            if match:
+                baseline.append({"entity": company_for(match.group(1), p["companies"]), "metric": "Revenue",
+                                 "period": match.group(2), "value": value, "unit": "TWD 仟元", "refs": refs})
+            elif key == "baseline_raw_twd":
+                baseline.append({"entity": p["companies"][0], "metric": "Revenue", "period": quarter,
+                                 "value": value, "unit": "TWD", "refs": refs})
+        if rule == "rs-revenue-above":
+            baseline.append({"entity": p["companies"][0], "metric": "Revenue", "period": quarter,
+                             "value": contract["threshold"], "unit": contract["unit"], "refs": refs})
+        items.append({"frame": "F3", "id": cid, **base, "entities": list(p["companies"]),
+                      "metric": contract["metric"], "operator": contract["operator"],
+                      "threshold": contract["threshold"], "unit": contract["unit"],
+                      "window": {"start": p["window_start"], "end": p["horizon_end"]}, "baseline": baseline,
+                      "invalidation": p["counterevidence"], "due_at": p["due_at"], "settle_by": p["settle_by"],
+                      "deadline_missing": p["deadline_missing"], "probability": p["p_internal"],
+                      "registry_ref": p["registry_ref"], "received_at": received_at})
+    else:
+        items.append({"frame": "unsupported-rule", "id": cid})
+    return items
+
+
+def from_blindspot(record):
+    """pilot 盲點 → gap。pilot 的盲點狀態都還沒補齊（missing_inputs／…_missing），所以都是 open；
+    訂正（correction）只是部分補件說明，不當成關閉。"""
+    p = record["payload"]
+    return {"frame": "gap", "id": record["id"], "affected_claims": list(p["affected_claims"]),
+            "status": "open", "resolved_by": None}
+
+
+def from_checkpoint(data):
+    """checkpoint 的 finding 是自由文字：只抽它引用的 claim_id 與缺口代號給 G3，不從文字猜數字。"""
+    return [{"frame": "finding", "id": f"{data['checkpoint_id']}:{f['claim_id']}", "claim_id": f["claim_id"],
+             "checkpoint_id": data["checkpoint_id"],
+             "gap_refs": sorted(set(GAP_TOKEN.findall(unicodedata.normalize("NFKC", f["limitation"] + "\n" + f["observation"]))))}
+            for f in data["findings"]]
+
+
+def from_ledger_row(row):
+    """claim ledger 列 → F1（ledger 沒有值欄，值在敘述裡，故 value=null 並註明）。"""
+    sources = []
+    for source in [row] + [c for c in (row.get("corroborating_origins") or []) if isinstance(c, dict)]:
+        sources.append({"origin_id": source.get("origin_id"), "source_tier": source.get("source_tier"),
+                        "locator": source.get("url"), "sha256": None, "path": None,
+                        "published_at": row.get("published_at") if source is row else None,
+                        "upstream_origin": None, "access_status": "read"})
+    as_of = row.get("as_of")
+    day = full_date(as_of)
+    return {"frame": "F1", "id": str(row.get("claim_id")), "claim_id": str(row.get("claim_id")),
+            "statement": row.get("metric"), "entity": row.get("entity"), "metric": row.get("metric"),
+            "unit": row.get("unit"), "denominator": row.get("denominator"),
+            "period": day.isoformat() if day else as_of, "methodology": row.get("methodology"), "as_of": as_of,
+            "value": None, "missing": ["claim ledger 無獨立值欄；值在 methodology／敘述，交 G5 敘事對表（第二批）"],
+            "status": row.get("status"), "sources": sources}
+
+
+# ---------- 載入既有正本 ----------
+
+def pilot_context(repo=ROOT):
+    """讀 pilot 事件正本（pilot.read_events 驗 hash 鏈）、來源登錄與已提交 checkpoint。"""
+    events = pilot.read_events(repo)
+    known = pilot.records(events)
+    received = {e["record"]["id"]: e["server_received_at"] for e in events if e["disposition"] == "received"}
+    _, sources = pilot.config(repo)
+    registry = {s["id"]: s for s in sources}
+    handoffs = []
+    directory = repo / PILOT_AREA / "handoffs"
+    for path in sorted(directory.glob("*/checkpoint.json")):
+        if path.is_symlink() or path.parent.is_symlink():
+            raise ValueError("unsafe_handoff")
+        state = path.parent / "state-receipt.json"
+        handoffs.append((check_recompute_parity._load(path),
+                         check_recompute_parity._load(state) if state.is_file() else None))
+    return known, received, registry, handoffs
+
+
+def pilot_batch(repo=ROOT):
+    """RS-24 六契約＋全部已提交 checkpoint 的 frame 批次，附與既有 gate 的逐筆對照。"""
+    import pilot_projection
+    known, received, registry, handoffs = pilot_context(repo)
+    items, consistency = [], []
+    for record in known.values():
+        if record["kind"] == "claim":
+            existing = pilot.validate(record, known, repo, received[record["id"]])
+            adapted = from_contract(record, registry, received[record["id"]])
+            items.extend(adapted)
+            consistency.append({"input": record["id"], "kind": "contract", "existing_gate": "pilot.validate",
+                                "existing": "received" if not existing else "rejected", "existing_codes": existing,
+                                "frame_items": [a["id"] for a in adapted]})
+        elif record["kind"] == "blindspot":
+            items.append(from_blindspot(record))
+    for data, state in handoffs:
+        existing = pilot_projection.checkpoint_errors(data)
+        adapted = from_checkpoint(data) if not existing else []
+        items.extend(adapted)
+        consistency.append({"input": data.get("checkpoint_id"), "kind": "checkpoint",
+                            "existing_gate": "pilot_projection.checkpoint_errors",
+                            "existing": "received" if not existing else "rejected", "existing_codes": existing,
+                            "origin": data.get("origin"),
+                            "platform": state.get("platform") if state else None,
+                            "frame_items": [a["id"] for a in adapted]})
+    return items, consistency, sorted(registry)
+
+
+def pilot_report(repo=ROOT):
+    items, consistency, external = pilot_batch(repo)
+    report = check_batch(items, repo, external)
+    by_id = {r["id"]: r for r in report["items"]}
+    scan_ids = {}
+    for finding in report["scan"]:
+        for identifier in finding["ids"]:
+            scan_ids.setdefault(identifier, []).append(finding["code"])
+    for row in consistency:
+        rows = [by_id[i] for i in row["frame_items"]]
+        frame_fail = sorted({c for r in rows for c in r["codes"]})
+        scan_hit = sorted({c for i in row["frame_items"] for c in scan_ids.get(i, [])})
+        row["frame"] = "fail" if frame_fail else "pass"
+        row["frame_codes"] = frame_fail
+        row["scan_codes"] = scan_hit
+        # 不比既有 gate 寬：既有退件 frame 不會轉成收件；不無故更嚴：既有收件而 frame 退，要有代碼。
+        row["agree"] = (row["existing"] == "received") == (row["frame"] == "pass")
+    report["consistency"] = consistency
+    report["summary"]["consistent"] = all(r["agree"] for r in consistency)
+    return report
+
+
+def intake_report(receipt_id, intake_root, repo=ROOT):
+    """intake 已收（received／duplicate）的來件：checkpoint 走 pilot 契約＋G3，feedback 走來源層＋G2。"""
+    import pilot_projection
+    import verification
+    receipt, raw = verification.load_receipt(intake_root, receipt_id)
+    data, _ = intake.parse_feedback(raw)
+    known, received, registry, handoffs = pilot_context(repo)
+    items = []
+    if receipt.get("input_schema") == pilot_projection.SCHEMA:
+        if pilot_projection.checkpoint_errors(data):
+            raise ValueError("checkpoint_revalidation_failed")
+        read = set(data["read_ids"])
+        for record in known.values():
+            if record["kind"] == "claim" and record["id"] in read:
+                items.extend(from_contract(record, registry, received[record["id"]]))
+            elif record["kind"] == "blindspot":
+                items.append(from_blindspot(record))
+        items.extend(from_checkpoint(data))
+        kind = "checkpoint"
+    else:
+        if intake.validate(data):
+            raise ValueError("feedback_revalidation_failed")
+        kind = "feedback"
+        for entry in data["items"]:
+            # feedback 的主張是自由文字（VERIFICATION.md：只能人工核對），這裡只驗來源層。
+            sources = [{"origin_id": s["source_id"], "source_tier": None,
+                        "locator": None if s["url"] == "unknown" else s["url"],
+                        "sha256": None if s["source_sha256"] == "unknown" else s["source_sha256"], "path": None,
+                        "published_at": None if s["published_at"] == "unknown" else s["published_at"],
+                        "upstream_origin": None, "access_status": s["access_status"]} for s in entry["sources"]]
+            if sources:
+                items.append({"frame": "F1", "id": entry["id"], "claim_id": entry["claim_or_lesson_id"],
+                              "statement": "feedback", "entity": "feedback-item", "metric": "source-layer-only",
+                              "unit": "n/a", "denominator": "n/a", "period": "2000-01-01",
+                              "methodology": "來源層檢查（主張為自由文字，交人工）", "as_of": "2000-01-01",
+                              "value": None, "missing": ["自由文字主張，frame 不判值"],
+                              "status": "unverified", "sources": sources})
+    report = check_batch(items, repo, sorted(registry))
+    report["input"] = {"receipt_id": receipt_id, "kind": kind, "original_sha256": receipt["original_sha256"]}
+    return report
+
+
+def ledger_report(topic_dir, repo=ROOT):
+    """包裝 validate_ledger.check_ledger 原樣執行，再對轉成 F1 的列加跑日期格式與 G1／G2。"""
+    ledger_errors = validate_ledger.check_ledger(topic_dir)
+    rows = []
+    path = Path(topic_dir) / "pipeline" / "sources.jsonl"
+    if path.is_file():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                try:
+                    row = json.loads(line, object_pairs_hook=check_recompute_parity._reject_duplicate_keys)
+                except ValueError:
+                    continue
+                if isinstance(row, dict) and row.get("type") in validate_ledger.TYPES:
+                    rows.append(from_ledger_row(row))
+    report = check_batch(rows, repo)
+    report["ledger"] = {"validate_ledger_errors": len(ledger_errors), "rows_checked": len(rows)}
+    report["summary"]["clean"] = report["summary"]["clean"] and not ledger_errors
+    return report
+
+
+def load_batch(path):
+    data = check_recompute_parity._load(Path(path))
+    if not (isinstance(data, dict) and data.get("schema") == SCHEMA and isinstance(data.get("items"), list)
+            and set(data) <= {"schema", "batch_id", "items", "external_ids"}):
+        raise ValueError("batch_format")
+    external = data.get("external_ids", [])
+    if not id_list(external):
+        raise ValueError("batch_format")
+    return data["items"], external
+
+
+def main(argv=None):
+    parser = intake.SafeParser(description=__doc__)
+    sub = parser.add_subparsers(dest="command", required=True)
+    check = sub.add_parser("check", help="驗一個 rs.frame-batch/v1 檔")
+    check.add_argument("--input", required=True)
+    sub.add_parser("pilot", help="RS-24 六契約＋已提交 checkpoint，附與既有 gate 的逐筆對照")
+    receipt = sub.add_parser("intake", help="驗 intake 已收件的來件（checkpoint 或 feedback）")
+    receipt.add_argument("--receipt-id", required=True)
+    receipt.add_argument("--intake-root", default=str(ROOT))
+    ledger = sub.add_parser("ledger", help="包裝 validate_ledger，加跑 F1 日期與 G1／G2")
+    ledger.add_argument("topic_dir")
+    parser.add_argument("--summary", action="store_true", help="只印摘要與有問題的列")
+    args = parser.parse_args(argv)
+    try:
+        if args.command == "check":
+            items, external = load_batch(args.input)
+            report = check_batch(items, ROOT, external)
+        elif args.command == "pilot":
+            report = pilot_report()
+        elif args.command == "intake":
+            report = intake_report(args.receipt_id, Path(args.intake_root))
+        else:
+            report = ledger_report(args.topic_dir)
+    except Exception as error:  # noqa: BLE001 — 不回顯來件內容，只給類別
+        code = error.args[0] if isinstance(error, ValueError) and error.args and isinstance(error.args[0], str) \
+            and re.fullmatch(r"[a-z_]+", error.args[0]) else type(error).__name__
+        print(f"frame 驗證沒有跑完：{code}", file=sys.stderr)
+        return 1
+    clean = report["summary"]["clean"] and report["summary"].get("consistent", True)
+    if args.summary:
+        failed = [r for r in report["items"] if r["verdict"] == "fail"]
+        report = {k: v for k, v in report.items() if k != "items"}
+        report["failed_items"] = failed
+        if "consistency" in report:
+            report["consistency"] = [{k: r[k] for k in ("input", "kind", "existing", "frame", "agree", "scan_codes")}
+                                     for r in report["consistency"]]
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    return 0 if clean else 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())
