@@ -15,17 +15,17 @@ DISPOSITIONS = {"done", "explicitly-unavailable", "out-of-scope-approved", "bloc
 PHASE_STATES = {"PASS", "ACCEPTED-PARTIAL", "BLOCKED", "PASS-for-P8-entry"}
 SUBJECT_HEADERS = {"對象", "公司", "subject", "entity"}
 SEPARATOR = re.compile(r":?-{3,}:?")
-TALLY_NUMBER = r"(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)"
-LEDGER_TALLY = re.compile(rf"(?<![A-Za-z0-9_.,+-])({TALLY_NUMBER})\s*筆\s+ledger\s+過\s+validator(?![A-Za-z0-9_])")
+UNREADABLE_DIGIT = "\ufffd"
+TALLY_NUMBER = re.compile(r"(?:起建驗收(?::[ \t]*|\.[ \t]+))?([0-9]+)")
+LEDGER_TALLY = re.compile(r"筆\s+ledger\s+過\s+validator(?![A-Za-z0-9_])")
+TALLY_SEPARATOR = re.compile(r"[。;]")
 COUNT_DECLARATION = re.compile(r"(?<![A-Za-z0-9_])ledger_count[ \t]*:")
 PURE_COUNT = re.compile(r"[0-9]+")
-TALLY_QUALIFIER = re.compile(r"(?:約|至少|超過|不到|不足)\s*$")
 # 中文數量只辨認字面記號並交人工，沒有換算或自動認定相符的路徑。
 CJK_DIGITS = "零〇一二兩三四五六七八九十百千萬億兆半"
 CJK_SCALES = frozenset("十百千萬億兆")
 CJK_QUANTITY = re.compile(rf"(?P<coefficient>[{CJK_DIGITS}]+)\s*(?:萬|億|兆|元|圓|塊|股|張|台|顆|個|家|筆|檔|成|倍|％|%|年|月|日|週|季|期|件)"
                           rf"|(?:百分之|千分之|萬分之)[ \t]*[{CJK_DIGITS}]+")
-DECIMAL_GLYPH = re.compile(r"\d")
 TRACE_LITERAL = re.compile(r"([+-]?(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)(?:\.[0-9]+)?)\s*([^\d\s.,+-].*)")
 UNIT_TEXT = re.compile(r"[A-Za-z\u3400-\u9fff%‰]+(?:[/· -][A-Za-z\u3400-\u9fff%‰]+){0,3}")
 UNIT_HEADER = re.compile(r"\(([^()]+)\)$")
@@ -78,6 +78,14 @@ def visible_excerpt(line):
     if intake.scan(line):
         return "片段含敏感樣式，請依行號在本機核對"
     return line if len(line) <= 240 else line[:240] + "…"
+
+
+def numeric_glyph(char):
+    return unicodedata.category(char).startswith("N")
+
+
+def has_non_ascii_number(value):
+    return any(not char.isascii() and numeric_glyph(char) for char in value)
 
 
 def has_cjk_quantity(fragment):
@@ -140,17 +148,24 @@ def coverage_rows(path):
 
 
 def coverage_tally(evidence, req, ledger_rows, at):
-    normalized = unicodedata.normalize("NFKC", evidence)
+    # 保留非 ASCII 數字的位置，只用來辨認需人工核對的筆數。
+    tally_text = "".join(UNREADABLE_DIGIT if not char.isascii() and numeric_glyph(char) else char for char in evidence)
+    normalized = unicodedata.normalize("NFKC", tally_text)
     explicit = list(COUNT_DECLARATION.finditer(normalized))
     # 有欄名時只接受整個宣告是整數。不能從有歧義的欄位截出一個子數字。
-    literal = plain_cell(normalized[explicit[0].end():]) if len(explicit) == 1 else ""
+    raw = list(COUNT_DECLARATION.finditer(evidence)) if explicit else []
+    literal = evidence[raw[0].end():].strip(" \t") if len(explicit) == len(raw) == 1 else ""
     if explicit and not PURE_COUNT.fullmatch(literal):
         return finding("G6.coverage_ledger_count_review", [req], excerpt=visible_excerpt(evidence), actual=ledger_rows, **at)
-    tallies = list(LEDGER_TALLY.finditer(normalized))
-    declared = {int(match[1].replace(",", "")) for match in tallies}
-    if explicit:
-        declared.add(int(literal))
-    if len(declared) > 1 or any(TALLY_QUALIFIER.search(normalized[:match.start()]) for match in tallies):
+    declared = {int(literal)} if explicit else set()
+    for tally in LEDGER_TALLY.finditer(normalized):
+        # 原矩陣的固定寫法可以帶欄名。核對整個分句，不能截取範圍或算式的最後一個數字。
+        prefix = TALLY_SEPARATOR.split(normalized[:tally.start()])[-1].strip()
+        match = TALLY_NUMBER.fullmatch(prefix)
+        if not match:
+            return finding("G6.coverage_ledger_count_review", [req], excerpt=visible_excerpt(evidence), actual=ledger_rows, **at)
+        declared.add(int(match[1]))
+    if len(declared) > 1:
         return finding("G6.coverage_ledger_count_review", [req], declared=sorted(declared), actual=ledger_rows, **at)
     if declared and ledger_rows not in declared:
         return finding("G6.coverage_ledger_count_mismatch", [req], declared=declared.pop(), actual=ledger_rows, **at)
@@ -190,7 +205,7 @@ def scan_coverage(path, required, ledger_rows):
         if disposition in {"explicitly-unavailable", "blocked", "BLOCKED"}:
             partial_requirements.add(req)
         coverage[key] = (phase_ids, disposition, number)
-        tally = coverage_tally(evidence, req, ledger_rows, at)
+        tally = coverage_tally(row.get("evidence", ""), req, ledger_rows, at)
         if tally is not None:
             issues.append(tally)
 
@@ -210,7 +225,10 @@ def scan_coverage(path, required, ledger_rows):
     for phase, status in phases.items():
         if status in {"ACCEPTED-PARTIAL", "BLOCKED"}:
             partial_requirements.add(phase)
-    return issues, partial_requirements, {req for req, _ in coverage}
+    requirements = {req for req, _ in coverage}
+    incomplete = {req for (req, _), (_, disposition, _) in coverage.items() if disposition != "done"}
+    incomplete.update(req for req, subject in (required or []) if (req, subject) not in coverage)
+    return issues, partial_requirements, requirements, requirements - incomplete
 
 
 def load_scope(path):
@@ -239,7 +257,10 @@ def load_scope(path):
 def literal_number(value):
     if isinstance(value, bool) or not isinstance(value, (str, int, float)):
         return None
-    token = unicodedata.normalize("NFKC", str(value)).strip()
+    token = str(value).strip()
+    if has_non_ascii_number(token):
+        return None
+    token = unicodedata.normalize("NFKC", token)
     if not re.fullmatch(r"[+-]?(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)(?:\.[0-9]+)?", token):
         return None
     return Fraction(token.replace(",", ""))
@@ -274,7 +295,10 @@ def table_value(root, source):
     heading = unicodedata.normalize("NFKC", plain_cell(headers[column - 1]))
     unit_from_header = UNIT_HEADER.search(heading)
     unit = unit_from_header[1].strip() if unit_from_header else None
-    cell = unicodedata.normalize("NFKC", plain_cell(cells[column - 1]))
+    cell = plain_cell(cells[column - 1])
+    if has_non_ascii_number(cell):
+        return None
+    cell = unicodedata.normalize("NFKC", cell)
     value = literal_number(cell)
     if value is None:
         display = TRACE_LITERAL.fullmatch(cell)
@@ -301,7 +325,7 @@ def trace_indices(traces, body_files):
 
 def compare_trace(root, fragment, trace, values, scale):
     token = trace["literal"]
-    if fragment.count(token) != 1:
+    if fragment.count(token) != 1 or has_non_ascii_number(token):
         return None
     match = TRACE_LITERAL.fullmatch(unicodedata.normalize("NFKC", token))
     if not match or not UNIT_TEXT.fullmatch(match[2]):
@@ -402,7 +426,7 @@ def scan_narrative(root, bodies, traces, unknown, values, scale):
                 if refs:
                     issues.append(finding("G4.undowngraded_narrative", sorted(refs), **at))
                 cjk_quantity = has_cjk_quantity(fragment)
-                if not cjk_quantity and not DECIMAL_GLYPH.search(fragment):
+                if not cjk_quantity and not any(map(numeric_glyph, fragment)):
                     continue
                 counts["fragments"] += 1
                 indexed.pop(key, None)
@@ -429,7 +453,7 @@ def scan_narrative(root, bodies, traces, unknown, values, scale):
                         residual = residual.replace(trace["literal"], " ", 1)
                 if False in verdicts:
                     issues.append(finding("G5.narrative_value_mismatch", **at))
-                has_unmatched_number = DECIMAL_GLYPH.search(residual) or has_cjk_quantity(residual)
+                has_unmatched_number = any(map(numeric_glyph, residual)) or has_cjk_quantity(residual)
                 if None in verdicts or has_unmatched_number:
                     issues.append(finding("G5.manual_check_required", **at))
                 if verdicts and all(verdicts) and not has_unmatched_number:

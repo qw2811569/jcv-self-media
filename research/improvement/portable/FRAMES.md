@@ -54,7 +54,7 @@
 | `F1.six_tuple_missing` | 六元組（entity／metric／unit／denominator／period／methodology，PLAYBOOK 紀律 #5）缺或是「未知、TBD、待補」等佔位詞；分母不適用要明寫（例如 `n/a`、`不適用（絕對值）`）。 |
 | `F1.period_format`、`F1.date_format`、`F1.period_as_of_mismatch` | 期間標籤要是 `YYYY`／`YYYYQn`／`YYYYHn`／`YYYY-MM`／完整日；`as_of` 要完整日（可帶（星期X），星期要對，沿用 `validate_ledger.DATE_RE`）且等於期間末。來源 `published_at` 另可只寫年／月或「精確日未公告」（PLAYBOOK 紀律 #4），但不能是說明句。 |
 | `F1.value_format`、`F1.unknown_without_reason`、`F1.value_without_readable_source`、`F1.unknown_filled` | 值只收十進位字面值；未知留 null 並在 `missing` 寫缺什麼；有值就要有 `access_status=read` 的來源；沒讀到原件卻填指紋＝未知被填成值。 |
-| `F1.source_tier`、`F1.locator_format`、`F1.locator_unresolved`、`F1.source_missing`、`F1.source_hash_mismatch` | tier 只收 `validate_ledger.TIERS` 或 null（null 永遠不算一手）；定位要是不帶帳密的 http(s)，或 `repo://` 指向 repo 內真實存在的路徑；有 `path` 就用 `pilot.source_status` 重算 hash。 |
+| `F1.source_tier`、`F1.locator_format`、`F1.locator_missing`、`F1.locator_unresolved`、`F1.source_missing`、`F1.source_hash_mismatch` | tier 只收 `validate_ledger.TIERS` 或 null（null 永遠不算一手）。F1 與 F4 的 `confirmed` 來源，凡標 `read` 都須有不帶帳密的 http(s) 網址、指向 repo 內檔案的 `repo://`，或可在 repo 內重算並核對 hash 的 `path`。 |
 | `F1.single_source_confirmed`、`F1.confirmed_without_primary`、`F1.confirmed_sources_not_distinct` | `confirmed` 要 ≥2 個 strip 後不同的有效 origin、≥1 一手 tier（同 validate_ledger），而且這幾個來源不能同定位、同內容指紋，或只差全半形／大小寫（`TPEx-6182` 與 `tpex-6182` 算同一個；這點比 validate_ledger 只做 strip 嚴）。 |
 
 ### F2 算式
@@ -86,7 +86,7 @@
 | --- | --- |
 | `G1.value_conflict`、`G1.unit_conflict`、`G1.denominator_conflict`、`G1.methodology_conflict` | 同一（entity、metric、period）在 F1 事實、F2 輸入、F3 基準之間出現不同值、不能換算的單位、不同分母或不同方法。entity 有股票代號就用代號對；已知尺度（元／仟元／百萬元、股／張）先換算再比。 |
 | `G2.confirmed_shared_origin`、`G2.duplicate_sources` | 跨整批把 origin 併成等價類（同 origin_id、同正規化網址〔去 www、fragment、utm 參數〕、同內容指紋、別筆宣告的上游 origin）；`confirmed` 併完不足兩類就報。單筆 F1 看得到的同定位已由 F1 擋，這裡只報整批才看得出的。 |
-| `G3.dangling_ref`、`G3.dangling_gap_ref`、`G3.gap_not_covering_claim`、`G3.cites_closed_gap`、`G3.gap_filled_not_closed`、`G3.duplicate_id` | 引用不存在的 claim／缺口；checkpoint finding 把缺口代號掛到該缺口沒涵蓋的 claim；引用已關閉的缺口；有項目 `resolves` 某缺口但缺口還開著（前向參照沒清掉）。 |
+| `G3.dangling_ref`、`G3.dangling_gap_ref`、`G3.gap_not_covering_claim`、`G3.cites_closed_gap`、`G3.gap_filled_not_closed`、`G3.duplicate_id` | 引用不存在的 claim／缺口、checkpoint finding 掛錯缺口代號，或引用已關閉的缺口。通過 frame 檢查的 `confirmed` 補件已用 `resolves` 指向 F5，或覆蓋表已把該必答項各對象都標成 `done`，缺口仍開著就要求結案或說明。 |
 
 ## 4. 既有格式怎麼轉成 frame（adapter）
 
@@ -110,13 +110,15 @@
 
 RS-44 原有 17 筆歷史漏網，留在 `NEGATIVES`。當時另有 17 筆規格守門測試，留在 `SPEC_GUARDS`。RS-47 的 F4 負件取 `test_validate_ledger.py` E002 及 6862 C020。F5 零值屬 RS-39 規格守門，RS-32 原件是 `null`。G4 用 RS-40 演練及 6862 真正文，另有 reviewer 用 6862 與群創原件重現的漏判。G5 重播 PLAYBOOK 紀律 #9 的 51% 舊值、RS-40 括號負數，以及 reviewer 在 6862 原表重現的幣別尺度錯判。G6 重跑 `ledger_count` 跨行漏網與 6862 真矩陣，多 Phase 和缺口附表也以原件回驗。
 
+RS-50 的三項負件取自 RS-47 第五輪 proof（`frame-f4-f5-g4-g5-g6-pro-65f3` v7）。`test_frames.py` 從原帳讀取 6862 C072、群創 C012 與 6862 覆蓋表，只在測試用的資料副本清除定位、替換筆數或加上補件對照。
+
 ## 7. RS-47 報告交件檢查
 
 | 檢查 | 怎麼判 |
 | --- | --- |
 | F4 事件 | F1 欄位加 `instrument / amount / conditions / stage / recognition`。欄位與 `intent / proposed / definitive / approved / closed / recognized` 沿用 `validate_ledger.py`。金額須填實值、揭露情況或適用性，單寫幣別或資料型別會報 `F4.amount_unit_only`。 |
-| F5 缺口 | `frame / id / requirement_id / affected_claims / reason / trigger / status / resolved_by / value`。未補齊用 `open` 配 `value: null` 和 `resolved_by: null`。結案用 `closed`，`resolved_by` 指向同批通過來源檢查的 `confirmed` 事實或事件，補件的 `resolves` 要明列該缺口 ID。仍有不可得狀態、待核依賴或無法確認補件時，`F5.verified_resolution_required` 會要求人工核對，`open_gaps` 保留缺口，下游仍須降級。`affected_claims` 列受影響的主張，來源效期等未掛主張的缺口須明寫 `scope: "non-claim"` 才可留空。第一批的 `gap` 仍可供 G3 重跑舊批次。 |
-| G4 未知傳播 | `depends_on`、算式的輸入、預測的基準與 F5 的 `affected_claims` 都可把未知傳到下一筆。已降級的中間項仍會繼續傳。正文或 `claim:<id>` 對照引用 `unverified` 主張或未補齊的要求時，把 `〔單源〕`、`〔待確認〕` 等標記放在該次引用旁。`coverage.md` 的不可得格也要有對應的 F5，並將所屬 Phase 標為 `ACCEPTED-PARTIAL` 或 `BLOCKED`。舊矩陣的 `Phase / 終態` 表頭也可讀。 |
+| F5 缺口 | `frame / id / requirement_id / affected_claims / reason / trigger / status / resolved_by / value`。未補齊用 `open` 配 `value: null` 和 `resolved_by: null`。結案用 `closed`，`resolved_by` 指向同批通過來源檢查的 `confirmed` 事實或事件，補件的 `resolves` 要明列該缺口 ID。回原件核實後，在補件的 F1／F4 或帳本列填 `verification_status: "verified"`。補件缺定位、缺核實狀態、有待核依賴，或覆蓋表仍標不可得時，`F5.verified_resolution_required` 會要求人工核對，`open_gaps` 保留缺口，下游仍須降級。`affected_claims` 列受影響的主張，來源效期等未掛主張的缺口須明寫 `scope: "non-claim"` 才可留空。第一批的 `gap` 可供 G3 重跑舊批次。 |
+| G4 未知傳播 | `depends_on`、算式的輸入、預測的基準與 F5 的 `affected_claims` 都可把未知傳到下一筆。明列 `verification_status: "unverified"` 或 `"contradicted"`、依賴缺件、已降級的中間項，都會讓依賴它的結論繼續降級。F5 結案沿整條依賴鏈檢查，僅宣告在批次外存在的 ID 不能補結案缺件。正文或 `claim:<id>` 對照引用 `unverified` 主張或未補齊的要求時，把 `〔單源〕`、`〔待確認〕` 等標記放在該次引用旁。`coverage.md` 的不可得格也要有對應的 F5，並將所屬 Phase 標為 `ACCEPTED-PARTIAL` 或 `BLOCKED`。舊矩陣的 `Phase / 終態` 表頭也可讀。 |
 | G5 敘事對表 | 以原句定位綁定數字、單位與一筆對照來源，才用精確數值比對。來源可用 `lock:<key>`、`claim:<id>` 的結構化值，或 Markdown 表指定格。表格單位讀欄名括號或格值，兩者矛盾時交人核對。確定不符報 `G5.narrative_value_mismatch`。沒有對照、其餘數字未對上、單位不能比，或命中複雜寫法，均報 `G5.manual_check_required`（需人工核對），同樣擋交件。 |
 | G6 覆蓋對帳 | `--scope` 裡的必答項逐一對 `coverage.md` 的 `req_id` 和對象。每格須有處置及證據或理由。讀 `sources.md` 的 `ledger_count` 對帳本筆數，也會報矩陣中的明列帳本筆數不符。缺獨立必答清單會報 `G6.requirement_inventory_missing`，因為只有矩陣無從知道哪一整列漏抄。 |
 
@@ -124,7 +126,7 @@ RS-44 原有 17 筆歷史漏網，留在 `NEGATIVES`。當時另有 17 筆規格
 
 正文的中文數字金額或數量（如「兩億」、「一萬七」）一律列「需人工核對」，附原文與行號。一筆有阿拉伯數字和 `億元` 等單位的對照照常比對，仍須用完整的字面值和明確來源。
 
-證據欄裡明列的帳本筆數出現在欄位中間或英文句點前也會對帳。明寫 `ledger_count:` 時，欄值只收一個純整數。遇到「約」、斜線、多筆數字或單位，整個宣告列人工核對。
+證據欄明寫 `ledger_count:` 時，冒號後只收一串 ASCII 數字 `0–9`。舊矩陣的「筆 ledger 過 validator」也會核對同一分句的筆數，放在證據欄中段時請以分號或中文句號分開。筆數前若有標籤，只認「起建驗收」加冒號或加英文句點與空格。遇到其他前綴、範圍、多個數字、上標、下標或全形數字就交人工。G5 的正文、表格和鎖定值也會保留數字原形，上標等非 ASCII 數字交人工處理。
 
 `--body` 可重複。把本次要交的 Markdown 正文及 HTML／PDF 的實際純文字匯出都列入。路徑以 repo 根為準。正文每段若含數字就納入，日期、代號、範圍或中文數字仍可能需要人核，工具不會從別處出現相同數字就推成一致。
 
@@ -140,7 +142,8 @@ RS-44 原有 17 筆歷史漏網，留在 `NEGATIVES`。當時另有 17 筆規格
 - F2 只有四種 operation；A-06 那種「兩家年增率相減」只在 F3 檢查欄位，未來結果出來時的重算要另加 operation。
 - 契約 adapter 依賴六個凍結 rule id；新 rule 不會被猜，會被標成 `frame_unknown`。
 - checkpoint finding 的自由文字只抽缺口代號；文字內容對不對（例如公司家數寫錯）frames 看不到，仍交人工與 RS-40 核實。
-- `G3.gap_filled_not_closed`、`G3.cites_closed_gap` 需要有補件事件或結案狀態才會出現。pilot 盲點對應 `missing_inputs`、`independently_verified_missing` 兩種未補齊狀態，其他狀態報 `F5.fields`。
+- F5 能檢查本機定位與指紋、網址格式和明列的 `verification_status`。網址目前能否開到同一份原件、原件有沒有完整滿足補齊條件，以及誰實際完成核實，須回原件與 RS-40 的核實紀錄確認。
+- G3 依 `resolves` 與覆蓋表明列的處置判斷。若補件只有寫在正文、或同一必答項各對象的覆蓋狀態不同，請人工核對哪個對象的缺口已補齊。pilot 盲點對應 `missing_inputs`、`independently_verified_missing` 兩種未補齊狀態，其他狀態報 `F5.fields`。
 - `check` 子指令吃的是 Assistant 自組批次，`received_at`、`external_ids` 都是自填；它證格式與內部一致，不證時序或外部 ID 真的存在。
 - G5 跨行的人工核對通知會保留命中行的片段。鄰接原文顯示最多 240 字，前一行太長時可能截掉後續單位，請按通知的行號回原文看整段（第四輪 minor）。
 
@@ -159,7 +162,7 @@ python3 -m unittest discover -s research/improvement/portable -p 'test_*.py' -v
 npm run verify:research   # 已含 test_frames.py 與 check:research-frames
 ```
 
-共用環境入口（RS-47 由 Assistant 外層代跑，PASS，revision 139）：
+RS-50 的沙箱無法跑共用環境檢查，請 Assistant 在沙箱外代跑下列指令並回填結果。RS-47 的代跑紀錄為 revision 139 PASS。
 
 ```bash
 python3 /home/chenkuichen/.config/jcv-development/shared-context.py check
