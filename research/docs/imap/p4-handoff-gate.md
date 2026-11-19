@@ -115,10 +115,10 @@ RS-39 的 frame 帳本（F1～F4）還不存在，所以這裡不發明帳本。
 
 ## 驗證
 
-`npm run test:p4-handoff-gate`（已接進 `npm run verify:research`）共 41 項：
+`npm run test:p4-handoff-gate`（已接進 `npm run verify:research`）共 42 項：
 
 - schema 子集 5 項：false 不等於 0；不認得的寫法拒用；`\d` 只認 ASCII 數字；`$` 不放過結尾換行；oneOf 列出最接近分支的缺口。
-- 假 P4 repo 30 項，CI 也會跑，用的是測試自己寫的極小 schema，沒有複製 P4。內容是五種拒用情況（pin SHA 被改、指定未 pin 的 commit、commit 不存在、P4 repo 讀不到、schema 寫法不認得）、P4 HEAD 換了但 gate 仍讀 pin commit、RS-32 兩版中間件不靠 schema 也會被擋，以及哨兵（含 0.5＋pending 不誤擋）、P4 收件硬拒收、效期、G1～G3、完整性（含判斷包改檔名不被略過）、型別錯誤不當掉、claim_id 開關與 CLI 退出碼。
+- 假 P4 repo 31 項，CI 也會跑，用的是測試自己寫的極小 schema，沒有複製 P4。內容是五種拒用情況（pin SHA 被改、指定未 pin 的 commit、commit 不存在、P4 repo 讀不到或沒權限、schema 寫法不認得）、P4 HEAD 換了但 gate 仍讀 pin commit、RS-32 兩版中間件不靠 schema 也會被擋，以及哨兵（含 0.5＋pending 不誤擋）、P4 收件硬拒收、效期、G1～G3、完整性（含判斷包改檔名不被略過）、型別錯誤不當掉、claim_id 開關與 CLI 退出碼。
 - 真 P4 6 項，只在本機有 P4 時跑：RS-32 中間件被真 schema 拒收；合成完整件通過；P4 schema 允許的「0 不帶 gapStatus」被 gate 擋下；bundleId 結尾換行被擋；改 SHA 的 pin 與未 pin 的 commit 被拒用；與 jsonschema 的差分一致。
 
 合成完整件是測試從 RS-32 中間件機械補出來的合規寫法，日期與查核來源都是合成值，不是研究結論。

@@ -147,7 +147,11 @@ def load_p4(repo, pin, requested_commit=None):
         raise Refused("P4_COMMIT_NOT_PINNED",
                       f"要求用 P4 commit {requested_commit}，但 pin 是 {commit}；gate 不自動換 pin，要換須另開任務審查")
     repo = Path(repo)
-    if not (repo / ".git").exists() and git(repo, "rev-parse", "--git-dir").returncode != 0:
+    try:
+        readable = (repo / ".git").exists() or git(repo, "rev-parse", "--git-dir").returncode == 0
+    except OSError:  # 例如路徑看得到但沒權限（CI runner 讀開發機家目錄）
+        readable = False
+    if not readable:
         raise Refused("P4_REPO_UNAVAILABLE", f"讀不到 P4 repo：{repo}（gate 不改用其他來源或快取）")
     resolved = git(repo, "rev-parse", "--verify", "--quiet", f"{commit}^{{commit}}")
     if resolved.returncode != 0 or resolved.stdout.decode().strip() != commit:

@@ -61,11 +61,15 @@ def codes(result):
 
 
 def real_p4_available():
+    # CI runner 看得到 /home/chenkuichen 卻沒權限進 P4 目錄：stat 會丟 PermissionError，當成沒有 P4。
     repo = gate.DEFAULT_P4_REPO
-    if not repo.is_dir():
+    try:
+        if not repo.is_dir():
+            return False
+        probe = subprocess.run(["git", "-C", str(repo), "cat-file", "-e", REAL_PIN["commit"] + "^{commit}"],
+                               capture_output=True)
+    except OSError:
         return False
-    probe = subprocess.run(["git", "-C", str(repo), "cat-file", "-e", REAL_PIN["commit"] + "^{commit}"],
-                           capture_output=True)
     return probe.returncode == 0
 
 
@@ -319,6 +323,17 @@ class FakeP4GateTests(unittest.TestCase):
 
     def test_missing_p4_repo_is_refused(self):
         code, result = self.run_gate(p4_repo=self.tmp / "no-such-repo")
+        self.assertEqual((code, result["code"]), (2, "P4_REPO_UNAVAILABLE"))
+
+    @unittest.skipIf(os.geteuid() == 0, "root 不受目錄權限限制")
+    def test_unreadable_p4_repo_is_refused_not_crashed(self):
+        locked = self.tmp / "locked"
+        (locked / "p4").mkdir(parents=True)
+        locked.chmod(0)
+        try:  # tearDown 的 rmtree 先於 addCleanup，權限要在這裡就還原
+            code, result = self.run_gate(p4_repo=locked / "p4")
+        finally:
+            locked.chmod(0o700)
         self.assertEqual((code, result["code"]), (2, "P4_REPO_UNAVAILABLE"))
 
     def test_unsupported_schema_is_refused_not_skipped(self):
