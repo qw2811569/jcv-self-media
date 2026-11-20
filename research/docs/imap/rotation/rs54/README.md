@@ -46,3 +46,5 @@ npm run verify:research
 ```
 
 本票工作樹與 canonical repo 根目錄均未找到 `CLAUDE.md` 或 `AGENTS.md`，依任務、`RESEARCH.md`、`research/PLAYBOOK.md` 和 RS-40。研究 Assistant 代跑 `shared-context.py check`，回報 exit 0、PASS、revision 139，state SHA256 `bf7e7fffc494317493b09fc732270e21fac74889465cb899cdafd282db0daaba`。
+
+P4 Assistant 於 05:43 用 JC-98 執行兩次固定收件，皆 exit 1、RETURN。P4 工作樹為 `8f6584a89b19f87b578efb06838f9870f8cf3f25`，對定版 `eddf6663bc495fbdbc68a5c05781b74c4251816b` 只有規格頁差異。原收據逐位元組相同，SHA256 為 `1a43b729d0e247264aa028abc035d363cd1df8c67d58dea30deaaa9646adf857`。缺證 159，漏列 0，已申報待補 264。這是中途版，下一版另存。 [P4 原收據](receipts/p4-v1.json)
