@@ -1,0 +1,22 @@
+{
+  "schema": "imap.expired-evidence-intake-receipt/v1",
+  "dispositionSchema": "imap.expired-evidence-disposition/v1",
+  "schemaSha256": "2202e7cf0f70aa2584374b5b60be9aa89e9814c6cbd2ef7b985fbf4baeccd4aa",
+  "dataClass": "RS_REVIEW",
+  "resultSha256": "91916cd100906ef88a13ff73d359b940a42f9345b30c0121f2ea7e24585e9a27",
+  "populationSha256": "4153fae66d5996356b1dac9eb39097e225383931a588772503dd7a3e0ab210ba",
+  "populationCount": 118,
+  "counts": {
+    "update": 3,
+    "withdraw": 2,
+    "await_source": 113
+  },
+  "unmatchedKeys": [],
+  "duplicateKeys": {
+    "disposition": [],
+    "population": []
+  },
+  "missingKeys": [],
+  "validationErrors": [],
+  "conclusion": "PASS"
+}
