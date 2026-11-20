@@ -80,10 +80,14 @@ def calendar_scenario(calendars):
     sessions = [(start + timedelta(days=i)).isoformat() for i in range((date(2027, 5, 30) - start).days)
                 if (start + timedelta(days=i)).weekday() < 5 and (start + timedelta(days=i)).isoformat() not in holidays]
     index = sessions.index('2026-12-01')
-    deadline = sessions.index('2027-03-31')
+    rubric = load(BASE / 'rubric.json')
+    starts_on, ends_on = rubric['effectiveFrom'], rubric['effectiveTo']
+    deadline = sessions.index(ends_on)
     return dict(status='conditional-calendar-example-only', assumption='2026-12-01 hypothetical first eligible warmup full',
                 earlierClose=sessions[index-1], warmup=sessions[index:index+60], shadow=sessions[index+60:index+80],
-                lastStartToFinishInQ1=sessions[deadline-79], q1RubricCandidateEndsOn='2027-03-31',
+                lastStartToFinishInQ1=sessions[deadline-79], q1RubricCandidateStartsOn=starts_on,
+                q1RubricCandidateEndsOn=ends_on,
+                q1RubricCandidateSessions=sum(starts_on <= session <= ends_on for session in sessions),
                 versionApproved=False)
 
 
