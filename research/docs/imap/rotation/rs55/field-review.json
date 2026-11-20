@@ -1,6 +1,16 @@
 {
   "schema": "rs.rs55-field-review/v1",
-  "recordFormat": "每筆 records[] 依 research/improvement/portable/VERIFICATION.md 的 rs.verification-input/v1 欄位填寫；RS-54 證據沒有收件收據，verification.py 開不了工作單，所以 order_id 為 null、這份紀錄未經該工具寫入。",
+  "recordFormat": "人工覆核紀錄（rs.rs55-manual-review/v1），不是 rs.verification-input/v1 正式輸入，verification.py 的 validate_input() 不收：RS-54 證據沒有收件收據，開不了工作單，所以 order_id 為 null；原件只留在覆核者暫存區、沒有提交，所以 original 記 sha256 而不是 file。欄位名沿用 RS-40 驗證者提交格式，對應見 rs40Correspondence。",
+  "rs40Correspondence": {
+    "assertion_id": "RS-40 assertion_id；這裡是「方向/代碼/欄位鍵」",
+    "verifier": "RS-40 verifier（handle、kind、platform、session_id、relationship 同義，另加 model）",
+    "original": "RS-40 original（class、publisher、url、locator、retrieved_at、as_of、published_at 同義；file 改記 sha256）",
+    "comparisons": "RS-40 comparisons（field、kind、claimed、original 同義，另加 match）",
+    "conclusion": "RS-40 conclusion：相符＝verified、不符＝contradicted、無法核＝unverified；reason、missing、notes 同義",
+    "recordedAt": "本筆覆核紀錄寫成的時間（RS-40 由工具記錄，這裡手填）",
+    "order_id": "無工作單，固定 null"
+  },
+  "recordedAt": "2026-11-21T07:10:04+08:00",
   "task": "RS-55",
   "appendOnly": "只追加：不改 RS-54 任何檔案；不符的欄位只列更正建議，不自己改值。",
   "target": {
@@ -32,22 +42,23 @@
   },
   "summary": {
     "counts": {
-      "相符": 12,
-      "不符": 4,
+      "相符": 11,
+      "不符": 5,
       "無法核": 0
     },
     "rs40": {
-      "verified": 12,
-      "contradicted": 4,
+      "verified": 11,
+      "contradicted": 5,
       "unverified": 0
     },
     "uniqueUrls": 16,
     "sha256MatchUrls": 12,
-    "line": "16 欄獨立覆核：12 欄相符、4 欄不符（已列更正：3 欄只差頁內定位、1 欄口徑寫寬且定位有誤）、0 欄無法核。"
+    "line": "16 欄獨立覆核：11 欄相符、5 欄不符（已列更正）、0 欄無法核。不符：2 欄只差頁內定位；日月光催化欄定位有誤且首季窗要標成有前提的推論；中砂轉因子把單一最大客戶寫成公司整體、定位也有誤；創意轉因子的理由把客戶晶片寫成 2 奈米，原件沒說。"
   },
   "records": [
     {
-      "schema": "rs.verification-input/v1",
+      "schema": "rs.rs55-manual-review/v1",
+      "recordedAt": "2026-11-21T07:10:04+08:00",
       "order_id": null,
       "assertion_id": "19/1303/factors/轉",
       "target": {
@@ -145,7 +156,8 @@
       "notes": "p.12 另列電子材料營業利益率 2Q26 19.9%→3Q26 30.9%，與 reason「本業營益同時增加」一致。"
     },
     {
-      "schema": "rs.verification-input/v1",
+      "schema": "rs.rs55-manual-review/v1",
+      "recordedAt": "2026-11-21T07:10:04+08:00",
       "order_id": null,
       "assertion_id": "4/2344/factors/轉",
       "target": {
@@ -222,7 +234,8 @@
       "notes": null
     },
     {
-      "schema": "rs.verification-input/v1",
+      "schema": "rs.rs55-manual-review/v1",
+      "recordedAt": "2026-11-21T07:10:04+08:00",
       "order_id": null,
       "assertion_id": "4/2344/factors/缺",
       "target": {
@@ -299,7 +312,8 @@
       "notes": "主張的內容與原件一致，差在需求圖的頁碼。與 carryover minor 2（華邦電 p.24 是 Flash 產品組合）相同，本覆核獨立確認正確頁為 p.29–30。"
     },
     {
-      "schema": "rs.verification-input/v1",
+      "schema": "rs.rs55-manual-review/v1",
+      "recordedAt": "2026-11-21T07:10:04+08:00",
       "order_id": null,
       "assertion_id": "4/2344/factors/漲",
       "target": {
@@ -369,7 +383,8 @@
       "notes": null
     },
     {
-      "schema": "rs.verification-input/v1",
+      "schema": "rs.rs55-manual-review/v1",
+      "recordedAt": "2026-11-21T07:10:04+08:00",
       "order_id": null,
       "assertion_id": "10/3711/factors/轉",
       "target": {
@@ -456,10 +471,11 @@
       "conclusionZh": "不符",
       "reason": "locator_mismatch",
       "missing": [],
-      "notes": "主張內容與兩份原件一致，差在八月技術文的段落定位。兩份網頁 SHA 與 RS-54 不同，但可見文字逐行相同（見 fetches）。"
+      "notes": "主張內容與兩份原件一致，差在八月技術文的段落定位。兩份網頁 SHA 與 RS-54 不同，但可見文字逐行相同（見本筆 sourceChecks）。"
     },
     {
-      "schema": "rs.verification-input/v1",
+      "schema": "rs.rs55-manual-review/v1",
+      "recordedAt": "2026-11-21T07:10:04+08:00",
       "order_id": null,
       "assertion_id": "15/6472/factors/轉",
       "target": {
@@ -543,7 +559,8 @@
       "notes": null
     },
     {
-      "schema": "rs.verification-input/v1",
+      "schema": "rs.rs55-manual-review/v1",
+      "recordedAt": "2026-11-21T07:10:04+08:00",
       "order_id": null,
       "assertion_id": "15/6472/factors/缺",
       "target": {
@@ -627,7 +644,8 @@
       "notes": "原件稀缺的主詞是罕病、免疫與個人化藥物所需的小批量 cGMP 產能，屬產業層級說法，同段引用 Spherical Insights 市場推估；不是保瑞自身的未交量（RS-54 reason 已寫待核）。carryover minor 1：dataPeriod 標 2026Q3 是來源報告期，observation 寫的 2026Q4／2027 時窗與原件一致，不影響值。"
     },
     {
-      "schema": "rs.verification-input/v1",
+      "schema": "rs.rs55-manual-review/v1",
+      "recordedAt": "2026-11-21T07:10:04+08:00",
       "order_id": null,
       "assertion_id": "15/6446/factors/轉",
       "target": {
@@ -724,7 +742,8 @@
       "notes": "加拿大案的申請人是子公司 FORUS Therapeutics Inc.（公司代子公司公告）。"
     },
     {
-      "schema": "rs.verification-input/v1",
+      "schema": "rs.rs55-manual-review/v1",
+      "recordedAt": "2026-11-21T07:10:04+08:00",
       "order_id": null,
       "assertion_id": "19/1303/catalyst",
       "target": {
@@ -849,7 +868,8 @@
       "notes": "投產階段：原件欄名是「預計投產日」，指擴建產能的預計投產，不是出貨或認列；月份粒度與 validUntil 2026-12-31 一致。"
     },
     {
-      "schema": "rs.verification-input/v1",
+      "schema": "rs.rs55-manual-review/v1",
+      "recordedAt": "2026-11-21T07:10:04+08:00",
       "order_id": null,
       "assertion_id": "1/3231/factors/轉",
       "target": {
@@ -926,7 +946,8 @@
       "notes": "carryover minor 1：80% 是 1–3Q26 累計，observation 寫前三季與原件一致；dataPeriod 2026Q3 是簡報期，不影響值。p.6 成長事業另含網通、企業、工業運算與客戶服務。"
     },
     {
-      "schema": "rs.verification-input/v1",
+      "schema": "rs.rs55-manual-review/v1",
+      "recordedAt": "2026-11-21T07:10:04+08:00",
       "order_id": null,
       "assertion_id": "4/2337/factors/缺",
       "target": {
@@ -1003,7 +1024,8 @@
       "notes": null
     },
     {
-      "schema": "rs.verification-input/v1",
+      "schema": "rs.rs55-manual-review/v1",
+      "recordedAt": "2026-11-21T07:10:04+08:00",
       "order_id": null,
       "assertion_id": "9/1560/factors/轉",
       "target": {
@@ -1093,7 +1115,8 @@
       "notes": "成長數字只對單一最大客戶成立，不能寫成全公司或全事業部；同頁全事業部數字是 DBU 3Q26 營收 8.7 億、季增 11.3%。與 carryover minor 2（中砂 p.9 限最大客戶、新砂輪在 p.12）相同，本覆核獨立確認。level 是否調整交研究端判斷。"
     },
     {
-      "schema": "rs.verification-input/v1",
+      "schema": "rs.rs55-manual-review/v1",
+      "recordedAt": "2026-11-21T07:10:04+08:00",
       "order_id": null,
       "assertion_id": "7/3661/factors/轉",
       "target": {
@@ -1177,7 +1200,8 @@
       "notes": null
     },
     {
-      "schema": "rs.verification-input/v1",
+      "schema": "rs.rs55-manual-review/v1",
+      "recordedAt": "2026-11-21T07:10:04+08:00",
       "order_id": null,
       "assertion_id": "7/3443/factors/轉",
       "target": {
@@ -1238,16 +1262,24 @@
           "claimed": "由客戶 AI ASIC 採用",
           "original": "同段：並已獲客戶 AI ASIC 採用",
           "match": true
+        },
+        {
+          "field": "客戶晶片製程（reason）",
+          "kind": "text",
+          "claimed": "已採用的客戶 2 奈米 ASIC",
+          "original": "原件只說 IP 採 N2P、並獲客戶 AI ASIC 採用，沒有揭露客戶晶片用哪個製程",
+          "match": false
         }
       ],
-      "conclusion": "verified",
-      "conclusionZh": "相符",
-      "reason": "all_fields_match",
+      "conclusion": "contradicted",
+      "conclusionZh": "不符",
+      "reason": "reason_stronger_than_source",
       "missing": [],
-      "notes": "reason 寫「已採用的客戶 2 奈米 ASIC」是推論：原件只說 IP 採 N2P 並獲客戶 AI ASIC 採用，沒寫客戶 ASIC 的製程；不影響 observation。網頁 SHA 與 RS-54 不同，可見文字逐行相同。"
+      "notes": "observation 的兩項事實（IP 完成設計定案、獲客戶 AI ASIC 採用）都核到；判不符是因為 reason 把客戶晶片寫成 2 奈米，原件沒這樣說，屬無法由原件證實的推論。網頁 SHA 與 RS-54 不同，可見文字逐行相同。"
     },
     {
-      "schema": "rs.verification-input/v1",
+      "schema": "rs.rs55-manual-review/v1",
+      "recordedAt": "2026-11-21T07:10:04+08:00",
       "order_id": null,
       "assertion_id": "9/8028/factors/轉",
       "target": {
@@ -1324,7 +1356,8 @@
       "notes": "原件限 8 吋。carryover minor 1：研發啟動時窗是 2026 年整年，dataPeriod 2026Q3 是簡報期，不影響值。"
     },
     {
-      "schema": "rs.verification-input/v1",
+      "schema": "rs.rs55-manual-review/v1",
+      "recordedAt": "2026-11-21T07:10:04+08:00",
       "order_id": null,
       "assertion_id": "10/3711/catalyst",
       "target": {
@@ -1455,16 +1488,16 @@
         {
           "field": "交集窗",
           "kind": "date",
-          "claimed": "2027-01-01～2027-03-31",
-          "original": "2027 上半年 ∩ 2027 第一季以前 ＝ 2027 第一季",
-          "match": true
+          "claimed": "2027-01-01～2027-03-31（RS-54 當成已確定的首季窗）",
+          "original": "只有在兩份文件講同一個里程碑時，2027 上半年 ∩ 2027 第一季以前才等於 2027 第一季；八月文沒說 begin production 就是五月稿官方中文版的「投入量產」，原件證明不了這個前提",
+          "match": false
         }
       ],
       "conclusion": "contradicted",
       "conclusionZh": "不符",
-      "reason": "locator_mismatch",
+      "reason": "locator_mismatch_and_conditional_window",
       "missing": [],
-      "notes": "是否同一里程碑：兩份原件講的是同一條 310 mm 自動化產線，用語都是開始生產（enter／begin production）；同一則五月新聞的官方中文版寫「預計將於 2027 年上半年投入量產」。八月文是具名作者的公司部落格，不是新聞稿，研究端可自行決定是否用它收窄期限。有無較新說法：日月光新聞室 2026 年列表八月後只有 10/13 PowerSiP 一則；產品頁（無日期）寫 expected to enter production in 2027；Q3 法說簡報未提。未查 MOPS 重大訊息全文。"
+      "notes": "是否同一里程碑：兩份原件講的是同一條 310 mm 自動化產線，用語都是開始生產（enter／begin production），同一則五月新聞的官方中文版寫「預計將於 2027 年上半年投入量產」；但八月文沒定義 begin production 是否等於量產，首季窗與效期都依附這個前提，應標成有前提的推論。八月文是具名作者的公司部落格，不是新聞稿。有無較新說法（查核範圍）：日月光新聞室 2026 年列表八月後只有 10/13 PowerSiP 一則；產品頁（無日期）寫 expected to enter production in 2027；Q3 法說簡報未提。未查 MOPS 重大訊息全文，所以「沒有較新說法」只限這三處。"
     }
   ],
   "corrections": [
@@ -1505,11 +1538,25 @@
       "basis": "p.12 近期重要事件；p.13 未提"
     },
     {
+      "assertion_id": "7/3443/factors/轉",
+      "item": "reason",
+      "current": "已採用的客戶 2 奈米 ASIC 未給出貨、收入認列或產品利潤。",
+      "proposed": "已採用的客戶 AI ASIC 未給出貨、收入認列或產品利潤（原件未揭露客戶晶片製程）。",
+      "basis": "2026-09-22 新聞稿首段只說 IP 採 N2P、獲客戶 AI ASIC 採用"
+    },
+    {
       "assertion_id": "10/3711/catalyst",
       "item": "sources[3711-ase-aug-direct].locator 與 judgment.sources 標籤",
       "current": "英文技術文章末兩段",
       "proposed": "英文技術文章正文第 4 段",
       "basis": "by the first quarter of 2027 在第 4 段"
+    },
+    {
+      "assertion_id": "10/3711/catalyst",
+      "item": "value.judgment.window 與 validityBounds 的說明",
+      "current": "取相同具名產線兩項公開規劃的交集，交首季範圍",
+      "proposed": "標成有前提的推論：只有八月文的 begin production 與五月稿（官方中文版「投入量產」）是同一個里程碑時，首季窗與 2026-12-31 效期才成立；原件沒有說明兩者是否相同",
+      "basis": "八月技術文正文第 4 段只寫 begin production by the first quarter of 2027；五月稿英文 enter production in the first half of 2027，官方中文版「投入量產」"
     }
   ],
   "supplementaryChecks": [
