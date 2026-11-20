@@ -1,0 +1,369 @@
+{
+  "approvedAt": null,
+  "authorizations": {
+    "R1": {
+      "ref": null,
+      "status": "pending"
+    },
+    "R2": {
+      "ref": null,
+      "status": "pending"
+    },
+    "R3": {
+      "ref": null,
+      "status": "pending"
+    },
+    "R4": {
+      "ref": null,
+      "status": "pending"
+    },
+    "R5": {
+      "ref": null,
+      "status": "pending"
+    },
+    "R6": {
+      "ref": null,
+      "status": "pending"
+    },
+    "R7": {
+      "ref": null,
+      "status": "pending"
+    },
+    "R8": {
+      "ref": null,
+      "status": "pending"
+    },
+    "R9": {
+      "ref": null,
+      "status": "pending"
+    }
+  },
+  "baselineRef": {
+    "path": "rotation-baseline.json",
+    "sha256": "dd76c0ec560bc56841355d55e5d0403e478f5b7b0baa913fd92cae877a6d5d06"
+  },
+  "implementationRef": {
+    "path": "research/docs/imap/rotation/rs53/p4-pins.json",
+    "sha256": "28eb8d10283aaf05cfd1cd138c941d2bc9a18ae58e7f4473b6390c4099fb305c"
+  },
+  "ownerRuling": null,
+  "parameters": {
+    "activation": {
+      "cancelOnEffectiveDayFailure": true,
+      "decisionPhase": "last-weekly-trading-session-successful-full",
+      "effectivePhase": "next-trading-session-successful-full-commit",
+      "firstCanonicalFullOnly": true,
+      "freezeChallengerAndRoute": true,
+      "freezeTwoSlotsAtDecision": true,
+      "refs": [
+        {
+          "path": "research/docs/imap/rotation/qa/README.md",
+          "sha256": "3db6d6975a6b60a206099680460a5d761444374cb8fb5f304f7ac876f7ff43a8"
+        }
+      ],
+      "retryMode": "same-day-same-commit-intent",
+      "revalidateAtEffectiveFull": true,
+      "rolloverAllowed": false,
+      "thirdRankReplacementAllowed": false,
+      "timeZone": "Asia/Taipei"
+    },
+    "cooldownSessions": 20,
+    "decisionCadence": "last-trading-session-of-week",
+    "effectiveSession": "next-trading-session",
+    "formula": "weighted-clamped-own-market-excess-return/v1",
+    "maxDirectionsPerEffectiveDate": 2,
+    "minLeadPoints": "8",
+    "missingDataStrategy": "isolate-stock-partial-directions",
+    "momentumMax": "100",
+    "momentumMin": "0",
+    "momentumOffset": "50",
+    "newWinner": {
+      "financialFactorMin": "0.5",
+      "requireComparable": true,
+      "requireFreshEpsWindow": true,
+      "upsidePctMin": "0"
+    },
+    "pinMaxSessions": 20,
+    "precision": {
+      "arithmetic": "reduced-rational",
+      "binaryFloatAllowed": false,
+      "clampBeforeWeighting": true,
+      "displayDigits": 2,
+      "displayRounding": "decimal-half-up",
+      "inputSource": "raw-endpoints",
+      "legacyReturnPurpose": "compatibility-only",
+      "normalizeNegativeZero": true,
+      "refs": [
+        {
+          "path": "research/docs/imap/rotation/qa/README.md",
+          "sha256": "3db6d6975a6b60a206099680460a5d761444374cb8fb5f304f7ac876f7ff43a8"
+        }
+      ],
+      "returnFormula": "100*(end/start-1)",
+      "status": "research-recommended",
+      "weightsExact": {
+        "long": "3/5",
+        "short": "2/5"
+      },
+      "windowRule": "same-market-D-minus-w-to-D"
+    },
+    "replacementMinScore": "60",
+    "shadow": {
+      "candidateCount": 6,
+      "candidateDayDenominator": 120,
+      "costCap": null,
+      "directionDayDenominator": 60,
+      "firstWindowClosePoints": 61,
+      "isolatedRootRequired": true,
+      "manifestRef": null,
+      "maxConsecutivePending": 1,
+      "maxTransitionsPerDay": 2,
+      "maxTransitionsPerDirection": 1,
+      "maxTrialTransitions": 3,
+      "minActiveDirectionDays": 57,
+      "minPerCandidateDays": 18,
+      "minQualifiedCandidateDays": 114,
+      "missingDaysReplaceable": false,
+      "noAutomaticActivation": true,
+      "pilotDirectionIds": [
+        1,
+        3,
+        11
+      ],
+      "plannedSessions": 20,
+      "plannedTradingDates": null,
+      "pointInTimeRequired": true,
+      "quotaRef": null,
+      "recommendationRef": {
+        "path": "research/docs/imap/rotation/qa/README.md",
+        "sha256": "3db6d6975a6b60a206099680460a5d761444374cb8fb5f304f7ac876f7ff43a8"
+      },
+      "recommendedPilotCodes": [
+        "3231",
+        "2382",
+        "3017",
+        "3324",
+        "3037",
+        "8046"
+      ],
+      "requestCap": null,
+      "sameInputRetryCountsOnce": true,
+      "status": "research-recommended",
+      "warmupCountsAsStreak": false,
+      "warmupSessions": 60,
+      "zeroTolerance": [
+        "unapproved",
+        "expired",
+        "future",
+        "earlyEffective",
+        "orphan",
+        "duplicate"
+      ]
+    },
+    "streak": {
+      "cooldownAccumulates": true,
+      "dailyInputInKey": false,
+      "effectiveHoldingDay": 0,
+      "normalMargin": "challenger-minus-incumbent",
+      "normalResearchScope": "incumbent-challenger-and-required-peers",
+      "order": [
+        "priority-asc",
+        "streak-desc",
+        "margin-desc",
+        "directionId-numeric-asc"
+      ],
+      "pinAccumulates": false,
+      "refs": [
+        {
+          "path": "research/docs/imap/rotation/qa/README.md",
+          "sha256": "3db6d6975a6b60a206099680460a5d761444374cb8fb5f304f7ac876f7ff43a8"
+        }
+      ],
+      "replacementGap": null,
+      "replacementIgnoresIncumbentAbsenceReason": true,
+      "replacementMargin": "challenger-minus-60",
+      "replacementResearchScope": "challenger-and-required-peers",
+      "resetEvents": [
+        "route",
+        "incumbent",
+        "challenger",
+        "policy",
+        "pool",
+        "required-research-version",
+        "global-full-gap",
+        "pin-enter",
+        "pin-release",
+        "pin-expiry"
+      ]
+    },
+    "weights": {
+      "long": "0.6",
+      "short": "0.4"
+    },
+    "windows": {
+      "long": 60,
+      "short": 20
+    },
+    "winningSessions": 5
+  },
+  "poolRef": {
+    "path": "candidate-library.json",
+    "sha256": "e10ae0ca132df7614ccb6b4a2a8ba551c135d3b71a8a9aa5d7d78f1adf2dbd53"
+  },
+  "provenance": "RESEARCH_CANDIDATE",
+  "questions": {
+    "Q1": {
+      "refs": [
+        {
+          "path": "research/docs/imap/rotation/qa/README.md",
+          "sha256": "3db6d6975a6b60a206099680460a5d761444374cb8fb5f304f7ac876f7ff43a8"
+        },
+        {
+          "path": "research/docs/imap/rotation/OWNER-RULINGS.md",
+          "sha256": "6d9f88adad996213d0efd011b12bd48f3ad2e2c709b1f3c089ecd7654cbba9fc"
+        }
+      ],
+      "status": "research-recommended"
+    },
+    "Q10": {
+      "refs": [
+        {
+          "path": "research/docs/imap/rotation/qa/README.md",
+          "sha256": "3db6d6975a6b60a206099680460a5d761444374cb8fb5f304f7ac876f7ff43a8"
+        },
+        {
+          "path": "research/docs/imap/rotation/OWNER-RULINGS.md",
+          "sha256": "6d9f88adad996213d0efd011b12bd48f3ad2e2c709b1f3c089ecd7654cbba9fc"
+        }
+      ],
+      "status": "research-recommended"
+    },
+    "Q11": {
+      "refs": [
+        {
+          "path": "research/docs/imap/rotation/qa/README.md",
+          "sha256": "3db6d6975a6b60a206099680460a5d761444374cb8fb5f304f7ac876f7ff43a8"
+        },
+        {
+          "path": "research/docs/imap/rotation/OWNER-RULINGS.md",
+          "sha256": "6d9f88adad996213d0efd011b12bd48f3ad2e2c709b1f3c089ecd7654cbba9fc"
+        }
+      ],
+      "status": "research-recommended"
+    },
+    "Q2": {
+      "refs": [
+        {
+          "path": "research/docs/imap/rotation/qa/README.md",
+          "sha256": "3db6d6975a6b60a206099680460a5d761444374cb8fb5f304f7ac876f7ff43a8"
+        },
+        {
+          "path": "research/docs/imap/rotation/OWNER-RULINGS.md",
+          "sha256": "6d9f88adad996213d0efd011b12bd48f3ad2e2c709b1f3c089ecd7654cbba9fc"
+        }
+      ],
+      "status": "pending"
+    },
+    "Q3": {
+      "refs": [
+        {
+          "path": "research/docs/imap/rotation/qa/README.md",
+          "sha256": "3db6d6975a6b60a206099680460a5d761444374cb8fb5f304f7ac876f7ff43a8"
+        },
+        {
+          "path": "research/docs/imap/rotation/OWNER-RULINGS.md",
+          "sha256": "6d9f88adad996213d0efd011b12bd48f3ad2e2c709b1f3c089ecd7654cbba9fc"
+        }
+      ],
+      "status": "research-recommended"
+    },
+    "Q4": {
+      "refs": [
+        {
+          "path": "research/docs/imap/rotation/qa/README.md",
+          "sha256": "3db6d6975a6b60a206099680460a5d761444374cb8fb5f304f7ac876f7ff43a8"
+        },
+        {
+          "path": "research/docs/imap/rotation/OWNER-RULINGS.md",
+          "sha256": "6d9f88adad996213d0efd011b12bd48f3ad2e2c709b1f3c089ecd7654cbba9fc"
+        }
+      ],
+      "status": "research-recommended"
+    },
+    "Q5": {
+      "refs": [
+        {
+          "path": "research/docs/imap/rotation/qa/README.md",
+          "sha256": "3db6d6975a6b60a206099680460a5d761444374cb8fb5f304f7ac876f7ff43a8"
+        },
+        {
+          "path": "research/docs/imap/rotation/OWNER-RULINGS.md",
+          "sha256": "6d9f88adad996213d0efd011b12bd48f3ad2e2c709b1f3c089ecd7654cbba9fc"
+        }
+      ],
+      "status": "research-recommended"
+    },
+    "Q6": {
+      "refs": [
+        {
+          "path": "research/docs/imap/rotation/qa/README.md",
+          "sha256": "3db6d6975a6b60a206099680460a5d761444374cb8fb5f304f7ac876f7ff43a8"
+        },
+        {
+          "path": "research/docs/imap/rotation/OWNER-RULINGS.md",
+          "sha256": "6d9f88adad996213d0efd011b12bd48f3ad2e2c709b1f3c089ecd7654cbba9fc"
+        }
+      ],
+      "status": "research-recommended"
+    },
+    "Q7": {
+      "refs": [
+        {
+          "path": "research/docs/imap/rotation/qa/README.md",
+          "sha256": "3db6d6975a6b60a206099680460a5d761444374cb8fb5f304f7ac876f7ff43a8"
+        },
+        {
+          "path": "research/docs/imap/rotation/OWNER-RULINGS.md",
+          "sha256": "6d9f88adad996213d0efd011b12bd48f3ad2e2c709b1f3c089ecd7654cbba9fc"
+        }
+      ],
+      "status": "pending"
+    },
+    "Q8": {
+      "refs": [
+        {
+          "path": "research/docs/imap/rotation/qa/README.md",
+          "sha256": "3db6d6975a6b60a206099680460a5d761444374cb8fb5f304f7ac876f7ff43a8"
+        },
+        {
+          "path": "research/docs/imap/rotation/OWNER-RULINGS.md",
+          "sha256": "6d9f88adad996213d0efd011b12bd48f3ad2e2c709b1f3c089ecd7654cbba9fc"
+        }
+      ],
+      "status": "research-recommended"
+    },
+    "Q9": {
+      "refs": [
+        {
+          "path": "research/docs/imap/rotation/qa/README.md",
+          "sha256": "3db6d6975a6b60a206099680460a5d761444374cb8fb5f304f7ac876f7ff43a8"
+        },
+        {
+          "path": "research/docs/imap/rotation/OWNER-RULINGS.md",
+          "sha256": "6d9f88adad996213d0efd011b12bd48f3ad2e2c709b1f3c089ecd7654cbba9fc"
+        }
+      ],
+      "status": "research-recommended"
+    }
+  },
+  "schema": "imap.rotation-policy/v1",
+  "specAmendmentRef": {
+    "path": "research/docs/imap/rotation/P4-HANDOFF.md",
+    "sha256": "5501b61ae8c5fcfb0643b7754f6e99bab645586143642c7aba0bbb6d93e584f8"
+  },
+  "status": "pending",
+  "timeZone": "Asia/Taipei",
+  "validFrom": null,
+  "validUntil": null,
+  "version": 1
+}

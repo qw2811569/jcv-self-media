@@ -1,0 +1,24 @@
+{
+  "codes": [
+    "3231",
+    "3017",
+    "3037"
+  ],
+  "enabledForShadow": false,
+  "exception": null,
+  "reason": "沿 RS-51 六個候選欄位與六個法律空欄，年底後取直接年度財報依據、期末股本或例外許可。",
+  "sources": [
+    {
+      "commit": "b75ae58b0806d3590d5751bb979178fe99fa8d8a",
+      "path": "research/improvement/portable/q7b/proposal.json",
+      "sha256": "d73ebff307f29d92d4f30a1b5dbe6714f17e5a245cff903c9d79013fd0c41990"
+    },
+    {
+      "commit": "b75ae58b0806d3590d5751bb979178fe99fa8d8a",
+      "path": "research/improvement/portable/q7b/legal-window-candidate.json",
+      "sha256": "dd08af62df521c4cb989ebdf26c7ced9c56d333d91a687d2e11e3573fd5e0994"
+    }
+  ],
+  "status": "pending-separate-attachment",
+  "statutoryDeadlineDate": null
+}

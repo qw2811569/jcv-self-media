@@ -1,0 +1,463 @@
+{
+  "candidateCount": 40,
+  "directionCount": 20,
+  "files": [
+    {
+      "path": "research/docs/imap/rotation/rs53/README.md",
+      "sha256": "88e89828b9c8abb9b727bfb43311f9d203bf82c45a95dafd00c17caf1cfbae42"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/baseline-proposal.json",
+      "sha256": "9f3520467fb8ce57ee8866bacd8de45a181f0b61782c5e55cd3b317679f4527e"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/field-evidence.json",
+      "sha256": "0f6d0be3c4ff8858d81a06a856a772686f76338ece187e88cb90907b1389ea5b"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/financial-captures.json",
+      "sha256": "b61ab5dae61b0c0d3fb71231ab7a26af335737ed332bede5f58eb82197714e93"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/frame-batch.json",
+      "sha256": "8fcee142c72435f4a4f2a128a017602ec3ae6826b01b774b2cab117f20bea9ea"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/intake/candidate-library.json",
+      "sha256": "e10ae0ca132df7614ccb6b4a2a8ba551c135d3b71a8a9aa5d7d78f1adf2dbd53"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/intake/field-evidence.json",
+      "sha256": "f7d9a38ef70f88e8e0289337bd0777dd8270ed84a8f522f30a7bd72f839950be"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/intake/manifest.json",
+      "sha256": "0e4df3f322afe66bb8f3270f34c575393f1537d02953fbed9092cf86ad054b69"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/intake/missing-evidence.json",
+      "sha256": "e8843c83b61ffe656d95b2429fb090a79f8f20e220a3237a23abb6a103bb5ec7"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/intake/pending-fields.json",
+      "sha256": "59835fa685bea6818c4f92a295020147cb39c0d97f4504f719597191ebf765a4"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/intake/rotation-baseline.json",
+      "sha256": "dd76c0ec560bc56841355d55e5d0403e478f5b7b0baa913fd92cae877a6d5d06"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/intake/rotation-policy.json",
+      "sha256": "7aa2d6bc7d216570f6c835ff0e2a18913526557a42f9273b658a93440561f8bc"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/intake/rotation-seed.json",
+      "sha256": "36b25109d39ff6c704ef522f3dde2563e605b29acbcc707805718198905ccc8c"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/intake/rotation-state.json",
+      "sha256": "486a672998ad4e985b2c14ccfc1ae2b68da00eddda5d6a0418a98cdaf87f085d"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/missing-evidence.json",
+      "sha256": "3d5e3dac32d52f65f56647d9378f349dfcd045dd5d399668846fa944f1ae1070"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/A-8028-2026Q2-48704814ef88a6a4.html.gz",
+      "sha256": "d42150717d23aefc15146f7e9b3d1e078974e9798173186a7ffab8333ca5ddb5"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/A-8028-2026Q3-ee3605d32f042a38.html.gz",
+      "sha256": "0c9b8f274893dc92371af1eb97a1adffd431d317c7bf96112ea659d120827ce7"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/B-8028-2026Q2-bddf14e1cd1dea87.html.gz",
+      "sha256": "5fe96b27ce03687c5f34f00e3a6c4232345ffcfd9c623b5a7e81b0379f1f0433"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/B-8028-2026Q3-bddf14e1cd1dea87.html.gz",
+      "sha256": "5fe96b27ce03687c5f34f00e3a6c4232345ffcfd9c623b5a7e81b0379f1f0433"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-1301-2026Q2-7ec67203fbf280f8.html.gz",
+      "sha256": "5a57266d669aeb687231ae64bb2c32b36a351168238eef4b12fce5edf7b0d022"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-1301-2026Q3-553dae24c1780416.html.gz",
+      "sha256": "f9c9935400ba488549f43bcada2c02033db73cd05b7da8ebb8b9fa5f43aa30d1"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-1303-2026Q2-d59f925427c4e409.html.gz",
+      "sha256": "7e9667a8f4abd8687495ff1c2c2338d4e7cd1572d6d2c319a8a2ed5f47660ca3"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-1303-2026Q3-aefb8f0e3575cd79.html.gz",
+      "sha256": "499381d98a9e8ea762cbd3204dd88f8632aa9bc8968b260073397b7a3106ae6f"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-1503-2026Q2-3d6984a15f695a10.html.gz",
+      "sha256": "427bd4a89c0efabbf6f1de4548258f33c1303b9eff112a5f78eb381428916858"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-1503-2026Q3-6ee3ee0624b89340.html.gz",
+      "sha256": "16524c6cf65407bffc4ba5d89c4a0cda48833e94b42f2e76b9601ab3440577e9"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-1519-2026Q2-80d0ad5c72905479.html.gz",
+      "sha256": "55791d40b180bc2b55549fe17eb66ac260b53199dc27a31047a58b12ef622dbb"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-1519-2026Q3-7de9d570dfdbfdfd.html.gz",
+      "sha256": "c65b6ed7e10ea97dd7f693d69b00b172b1a6e5081660585d272ee3b313fd6b18"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-1560-2026Q2-f89122ec0bd8284f.html.gz",
+      "sha256": "0bba4b2610865ce4e62bbce0cd7384393c374f2509fc8972cb5676d1b605fe64"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-1560-2026Q3-53308f8a98490efa.html.gz",
+      "sha256": "f62a661b9232e6da0d57344403eb8bf1c05341fb2690470b50c635ce7faf511e"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-1565-2026Q2-6ee48b8a20e34e79.html.gz",
+      "sha256": "7ab18ffcfbd75ea3605fa159c47fd57d2faa5f109f126e6b2aebb7e9e981b2d7"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-1565-2026Q3-fac207a1b7fffbdc.html.gz",
+      "sha256": "c0a673df4c909d695c91b8c48b8a8d01a8a16c4665ef9150577aa12cb67f42e9"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-2327-2026Q2-ac12b96e2dfc742b.html.gz",
+      "sha256": "34efef6df8b6eea35b4b7467a764643894af0ae31d48529550049a640b9a68a9"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-2327-2026Q3-9d06f0739de69e8a.html.gz",
+      "sha256": "288382479572ddba4845566116ecae9996e994992f96c0afb9e0ae07e601a316"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-2330-2026Q2-5deed6203d9fc3be.html.gz",
+      "sha256": "88c95a8600d51a961acc7481c739f4b6ebca21e729fe4a9b1cea8ad7a3532d2e"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-2330-2026Q3-78a7c45d3d3d8dd2.html.gz",
+      "sha256": "622818d68069ae2f9882cf410c820c9f8aad60b78ce54e41934542843712a161"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-2337-2026Q2-a9ee68b41934ffd1.html.gz",
+      "sha256": "cfacca22d9a91f809c1e1ee719e831bf2917df6e4e99db58855d79fed4e54bb7"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-2337-2026Q3-9801fecebbef0339.html.gz",
+      "sha256": "241744ec72d3e9495b8f17177ec039db460f03face94050dd70ff83b0bdc3689"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-2344-2026Q2-b7bd3f7dd6091f4a.html.gz",
+      "sha256": "7c18218215679b56fcb19dd6834ef4e664e401f2e94e20310c461b3135c7c0b3"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-2344-2026Q3-cdb1cbe91a50ff3f.html.gz",
+      "sha256": "4b94583527682fcb64c64f518a34609a1209153cd972ef531ff5f3f00cd4a266"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-2345-2026Q2-b20d15c237ead140.html.gz",
+      "sha256": "36c02e830ac27dd8da5a1b1354cae65e970468cd0608e54666bf1ef20e1eb560"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-2345-2026Q3-e2de69d5fbf6bcee.html.gz",
+      "sha256": "6f4f5a71b32f7b93ea06f50d3984ba520729575c1700499a6389e3f3cee52f04"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-2382-2026Q2-1bcd7c404bcb9c95.html.gz",
+      "sha256": "92bf80c0e2d3c88e73b165bc368fb4929e821d65405602ce716a49452cf82c82"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-2382-2026Q3-02b1a7d748104203.html.gz",
+      "sha256": "2cc4927757cc589f1f33836a7469eef49b5ab586a762c6b07868d124226f9741"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-2383-2026Q2-8cd93d7ed82644a0.html.gz",
+      "sha256": "d89df3d190945f06237eee7f4472f3e20f577a3f31bd71e20bd6f38d6075b231"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-2383-2026Q3-4390b0f91718fe01.html.gz",
+      "sha256": "6ec04613c4df1cb9b3eaf80807fb9edb1c0d555d846c95f12fe59688377e0dc0"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-2404-2026Q2-6f1a6d0a9daf8541.html.gz",
+      "sha256": "97cf58b1fe5fad96358e94a822f54f9fad4825d5155436ad096a034518184fbe"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-2404-2026Q3-449af41e45625715.html.gz",
+      "sha256": "7e608504f68fa385d27b937829854c258dc7e1136b48aecc01908f3d96702068"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-2453-2026Q2-0142aaa32a9787ca.html.gz",
+      "sha256": "5a821b711b08534c9256c925bdbf206c92ad9e5169c26d4f4827e4f58860f584"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-2453-2026Q3-efe7d95c8e680260.html.gz",
+      "sha256": "19b828171daa6360e2b741b7883a1a4907f44a63915447177b2cd02010d675e6"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-2492-2026Q2-59a1ecedbc3d6808.html.gz",
+      "sha256": "53815ed7b0ad21396dab9ca660e37d7f4ef6097f8a88af31bf0a6de9842fc622"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-2492-2026Q3-823d2dd07719374f.html.gz",
+      "sha256": "64754690f7563dcd6caaaf0239d78790a06549748a60600a4fb7f180dc0afa15"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-2882-2026Q2-e42b09ecc068d046.html.gz",
+      "sha256": "9e2294139edb92e3d3b319ec2308d96683fe1f7b9ce28d04868e69bb6ff488d5"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-2882-2026Q3-bddf14e1cd1dea87.html.gz",
+      "sha256": "5fe96b27ce03687c5f34f00e3a6c4232345ffcfd9c623b5a7e81b0379f1f0433"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-2883-2026Q2-1b28266cb75683a6.html.gz",
+      "sha256": "df312d6dae12e03bf2e2ec244109e4619c4a19a3b19a943d3a9675c8c9da5482"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-2883-2026Q3-bddf14e1cd1dea87.html.gz",
+      "sha256": "5fe96b27ce03687c5f34f00e3a6c4232345ffcfd9c623b5a7e81b0379f1f0433"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-3017-2026Q2-d8c0068b9ec25bc8.html.gz",
+      "sha256": "61448465b6fa338d4264abdcd8b5c28f58cc65e3ecf8b07813fa496f2bed72ca"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-3017-2026Q3-48e94c5277161fb5.html.gz",
+      "sha256": "e6dffabe11365a2df0d6e4cb780a202482cb6563ff118eaafd9302bfc46a06c4"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-3029-2026Q2-34d77d1e0fb86b63.html.gz",
+      "sha256": "35321638c8e9c8f22bae8351dd9d97c1e4ee5675032f0575c77cdd2df600a5a7"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-3029-2026Q3-f96b909dd65aff84.html.gz",
+      "sha256": "752bb08768a2e71b2e817527c0b568a656597b2153897e2b055e5890271f631f"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-3037-2026Q2-d4b6ce9c0fd6230b.html.gz",
+      "sha256": "5bc18a2c343e7aeb51a496ae48a09c19007141276089686c91060290a7764a01"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-3037-2026Q3-f4fb0a2d057f0b41.html.gz",
+      "sha256": "1612708a06f310e555ddb298c7d209141a180a5ae2d05cc8db936c803257cd4d"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-3231-2026Q2-c513fc0bcd7d8d12.html.gz",
+      "sha256": "51a6b96ac9a56d690eb0e608e8c733223a2dde0f12af4b9e0ba9e726b313f57c"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-3231-2026Q3-0d0fb44a4a1a01ce.html.gz",
+      "sha256": "c52d7461630105379954ec2c339eca78eadb1ea8b54a0e196c993b55d65deb46"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-3324-2026Q2-0dac22e5635d19b5.html.gz",
+      "sha256": "b49fffaaa0bed7a06622e4eee2d00844561b4c72f446b891f227b10f9ce348a5"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-3324-2026Q3-383db63e32236081.html.gz",
+      "sha256": "f711d350f3e8ab455e2384f45a3a5b10a6ae7229016d975133f5d1510d310807"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-3363-2026Q2-8c907cbf240b1bdd.html.gz",
+      "sha256": "9b1c0e8ff7c14b26597f811a25ff93e22f4dcb39b8397a92f7c6de7683ade232"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-3363-2026Q3-3189ae8b33946eee.html.gz",
+      "sha256": "2a1c70928b1cc207bd3f3a64907a18229737769a43316a8489566758b618bae1"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-3380-2026Q2-36186bb47d224f5e.html.gz",
+      "sha256": "ed06b115111e82ead3b4f17d28df6b0923052efde984b9d7d287d618064e885d"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-3380-2026Q3-7e978c192053c115.html.gz",
+      "sha256": "d9eb7259e0e06a964f23b8ea791e69439664683ab1fa54b93f326cb52528378f"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-3443-2026Q2-093fce59a1b74337.html.gz",
+      "sha256": "329bd5946d966947c308e8b26503c3a299317a7e271d9daa568845850277cdb1"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-3443-2026Q3-a8f79b389320fbbb.html.gz",
+      "sha256": "a652157f4d1b46f1c89c198c174d212646eb6b0f99e18d364e7dccbe48b71c8d"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-3491-2026Q2-70aac097a400c6f5.html.gz",
+      "sha256": "6eaee54429cc3a3ef740607d630233e2eed989e950ca60a7c40d74b62bdcdaf5"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-3491-2026Q3-82385f2fd981439d.html.gz",
+      "sha256": "9e94d7ddcf36b3bfea5b8139e150b690226b3c2907f6a794ae8dd62f68eeb61c"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-3661-2026Q2-3a1078e027628bff.html.gz",
+      "sha256": "8730c4634d5ca54bc7343794b5f53f42324efc4603090357d022391f7881fd4e"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-3661-2026Q3-dd862680c4ed6de7.html.gz",
+      "sha256": "50fa05ad2a179030f63e25c421bd7cc68657600fc82ca0d67afadda01a3f14df"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-3711-2026Q2-9eef52a39cb298c5.html.gz",
+      "sha256": "ed8d07a308b4d207eb403aaf743bc079a89dfa82468e891ad497f537a6e2b631"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-3711-2026Q3-a75e74420a3a040f.html.gz",
+      "sha256": "2c9649eca827b630ebac7c98212962003547401175e5134f583ea0f9c6020f1b"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-6121-2026Q2-bc3277b99e79ee88.html.gz",
+      "sha256": "0310d4679b0bf613f71289ca9f2a807d52654553bcb669090ac7668c663ed7d6"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-6121-2026Q3-fefce70cbc39ce2a.html.gz",
+      "sha256": "d99a99a835bb8fdcbe372eb14d1216457934333a156f95d6d2cb77be6b7cafa2"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-6196-2026Q2-6cc2803a2651ae14.html.gz",
+      "sha256": "e556a5e2f56de4726b6747bef5e4e02672d746074758d8f9fc2f8f3d0b96ab3d"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-6196-2026Q3-0dc3891bb445bd5b.html.gz",
+      "sha256": "dc95b4bcb97bd1b22131e8c5169ddb27910edecf13ed42b7a061e1defb5402b8"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-6213-2026Q2-69c85e8452ec8711.html.gz",
+      "sha256": "237e45878e25f2445f3e232c3e589ea05b45f9d7c15e0ac7f2149fac1fce2d21"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-6213-2026Q3-65413f43c45d6ba0.html.gz",
+      "sha256": "99736f68589a1739c8e5908e82f50d21f6aaffaca695a3b4ba4135a1928213be"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-6285-2026Q2-385e23fa1a028907.html.gz",
+      "sha256": "569139624064a9e38722f3b57d026c6560819d35a27391990c840142b476de23"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-6285-2026Q3-81475d01c4519c0d.html.gz",
+      "sha256": "c72178a0b2af5b9b602d866c7e295ad243676d969b83f7add4b13ca478955fa4"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-6442-2026Q2-df0dfad3253bbbe9.html.gz",
+      "sha256": "f9f99baedbf9ae71a442dcbf4a44d0246593d2b22a23c293a7a78975cca958cc"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-6442-2026Q3-25cf746d4795fd33.html.gz",
+      "sha256": "ec322d17232e5fc67e0549f6a78207c54eeba54fed23df9444e65c769894e774"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-6446-2026Q2-2e17c52b3709f2ce.html.gz",
+      "sha256": "e82edaeada46f8a155050d33956c1ee48b5d70b591cc9117098be8d2da28c7dd"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-6446-2026Q3-49b5917991e62c65.html.gz",
+      "sha256": "2333a4538eb2d32f41c5b05490055ab50e1772e219171b203730cd75450fb0c5"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-6472-2026Q2-22f1c49a0ad60d62.html.gz",
+      "sha256": "593f05634a62169a8141b67b4fa3235d9fe70c3bcce0f85ac0d8573e9ff4b5f1"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-6472-2026Q3-af810648978305fb.html.gz",
+      "sha256": "431d2dfbe560ec637f3632ee78bd3766e70447b275aea4c5182394baa6af5d7f"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-6781-2026Q2-af79f58b03be5f23.html.gz",
+      "sha256": "fe2514562fc6fe15fdd89ced6b2b1e33e8735a711eeb620cb661a6074cec3bdc"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-6781-2026Q3-3150f953c3ec6e4d.html.gz",
+      "sha256": "39299a38dd22f49fad40b74e2b22da21b110f14d5defd76ae98637357afb7036"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-6782-2026Q2-408547cba6fd79b0.html.gz",
+      "sha256": "c2621f329e68667dd1c9d42715b1fa13adcdaac0832a850dce66d71d1113ab69"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-6782-2026Q3-d84549b62d85cb97.html.gz",
+      "sha256": "70df50a889f3acc71414f4ef447eaae900f5f10683402899b61a5113354e0946"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-8028-2026Q2-bddf14e1cd1dea87.html.gz",
+      "sha256": "5fe96b27ce03687c5f34f00e3a6c4232345ffcfd9c623b5a7e81b0379f1f0433"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-8028-2026Q3-bddf14e1cd1dea87.html.gz",
+      "sha256": "5fe96b27ce03687c5f34f00e3a6c4232345ffcfd9c623b5a7e81b0379f1f0433"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-8046-2026Q2-39ef05de2bd0d4d0.html.gz",
+      "sha256": "23ce790b4afeedd696a414157ee5b1ad8845e598f6ee7c6905f94f1a722c29b4"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/financial-8046-2026Q3-02abc2539db9c377.html.gz",
+      "sha256": "342335c1d76a30d737711fb4118483a00c129f4fcf08aa0eccd7f06f29923b6d"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/ir-3231-q3-e047689e568c68a9.html.gz",
+      "sha256": "4013587e02920617b291735b5543b046e38b449408669c6e4a24803551a232c8"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/originals/ir-8046-ce328868069c59fe.html.gz",
+      "sha256": "106d9b8002dd58f5efb9fc2dfc0416c4398ae9d16cb69d4dbb20cea060cd694a"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/p4-pins.json",
+      "sha256": "28eb8d10283aaf05cfd1cd138c941d2bc9a18ae58e7f4473b6390c4099fb305c"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/pilot-source-notes.json",
+      "sha256": "6842ad40e7b0e665de1ee08b6553defce5a8c90bb460a4ac59985ace82b4ee60"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/q7b-proposal-ref.json",
+      "sha256": "7bcb716e247e2b47e9afced0441bf38f978b5f4de066b94df5f32a7cee2423a3"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/research-slices.json",
+      "sha256": "7b153baf214e2af041a66f527fed8c1d46cb327e6b39152fc2a7d09e9843c0f8"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/shadow-calendar-example.json",
+      "sha256": "d2862203e01a18c2c9578140af6fe76fa283f6b682713a5a0f751b75287cbba6"
+    }
+  ],
+  "readyCandidateCount": 0,
+  "schema": "rs.rotation-handoff-candidate/v1",
+  "sources": {
+    "files": [
+      {
+        "commit": "b5c7005494933289973dd400322a1d121eb79e1e",
+        "path": "research/docs/imap/rotation/pools/candidates.json",
+        "sha256": "d4f43cb95ac44b416261e4f2048b3458f2bed4f344f4651929925aa207936792"
+      },
+      {
+        "commit": "b5c7005494933289973dd400322a1d121eb79e1e",
+        "path": "research/docs/imap/rotation/OWNER-RULINGS.md",
+        "sha256": "6d9f88adad996213d0efd011b12bd48f3ad2e2c709b1f3c089ecd7654cbba9fc"
+      },
+      {
+        "commit": "b8228857fb7b0141aade4526c46a60694b1dfc5b",
+        "path": "research/docs/imap/2027-renewal/rs32/bytes/2026-11-16-financial-pass1/rubric.json",
+        "sha256": "d0818e591691a1a2757cdd201ff1135fac2e53e5845e1e33a779a17280d1127c"
+      },
+      {
+        "commit": "b75ae58b0806d3590d5751bb979178fe99fa8d8a",
+        "path": "research/improvement/portable/q7b/proposal.json",
+        "sha256": "d73ebff307f29d92d4f30a1b5dbe6714f17e5a245cff903c9d79013fd0c41990"
+      },
+      {
+        "commit": "b75ae58b0806d3590d5751bb979178fe99fa8d8a",
+        "path": "research/improvement/portable/q7b/legal-window-candidate.json",
+        "sha256": "dd08af62df521c4cb989ebdf26c7ced9c56d333d91a687d2e11e3573fd5e0994"
+      }
+    ],
+    "repo": "qw2811569/jcv-self-media"
+  },
+  "status": "pending"
+}
