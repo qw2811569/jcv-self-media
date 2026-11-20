@@ -4,11 +4,19 @@
   "files": [
     {
       "path": "research/docs/imap/rotation/rs53/README.md",
-      "sha256": "88e89828b9c8abb9b727bfb43311f9d203bf82c45a95dafd00c17caf1cfbae42"
+      "sha256": "dc28025398b28a1fc0490117c0faffbb7f0ee4dcd9b481fac937d0aa36ef3aa4"
     },
     {
       "path": "research/docs/imap/rotation/rs53/baseline-proposal.json",
       "sha256": "9f3520467fb8ce57ee8866bacd8de45a181f0b61782c5e55cd3b317679f4527e"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/build_evidence.py",
+      "sha256": "7f4d9d78378e3be3338cbbb10f7102bbfab4f7e5f3b23bcdf8db2563e206cab1"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs53/build_handoff.py",
+      "sha256": "c2cdd357f22ffbbe12f46acae8d887e190dabfdd5efa4a6fbd1f2ea9dbcde0b5"
     },
     {
       "path": "research/docs/imap/rotation/rs53/field-evidence.json",
@@ -427,6 +435,15 @@
       "sha256": "d2862203e01a18c2c9578140af6fe76fa283f6b682713a5a0f751b75287cbba6"
     }
   ],
+  "intakeBinding": {
+    "firstDeliveryCommit": "27cf798ffe2fd8719de8716bae73edfd97c417a9",
+    "manifest": {
+      "path": "research/docs/imap/rotation/rs53/intake/manifest.json",
+      "sha256": "0e4df3f322afe66bb8f3270f34c575393f1537d02953fbed9092cf86ad054b69"
+    },
+    "researchCommit": "453fd24c5921a36b75a4df065abc3b34037c1883",
+    "researchCommitMeaning": "固定逐股研究來源的 Git commit。交件 commit 另固定收件檔案本身。"
+  },
   "readyCandidateCount": 0,
   "schema": "rs.rotation-handoff-candidate/v1",
   "sources": {

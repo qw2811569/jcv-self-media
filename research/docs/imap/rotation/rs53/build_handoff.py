@@ -120,7 +120,7 @@ def pending_fields(policy, pool, state, seed, baseline):
             yield dict(file=file, jsonPointer=pointer, reason=reason, owner=owner, expectedBy=expected)
 
 
-def build(p4, research_commit):
+def build(p4, research_commit, delivery_commit):
     basis_path = ROTATION / 'pools/candidates.json'
     owner_path = ROTATION / 'OWNER-RULINGS.md'
     r1 = load(basis_path)
@@ -256,15 +256,27 @@ def build(p4, research_commit):
         save('missing-evidence.json', draft('missing-evidence', rows=per_company), INTAKE),
         save('pending-fields.json', draft('pending-fields', rows=pending), INTAKE),
     ]
-    save('manifest.json', draft('research-intake', status='pending', ownerRuling=None, researchCommit=research_commit,
-                                asOf=stamp, files={ref['path']:ref['sha256'] for ref in refs}), INTAKE)
+    intake_manifest = save('manifest.json', draft(
+        'research-intake', status='pending', ownerRuling=None, researchCommit=research_commit,
+        asOf=stamp, files={ref['path']:ref['sha256'] for ref in refs}), INTAKE)
+    intake_binding = dict(
+        manifest=path_ref(INTAKE / 'manifest.json'),
+        researchCommit=research_commit,
+        researchCommitMeaning='固定逐股研究來源的 Git commit。交件 commit 另固定收件檔案本身。',
+        firstDeliveryCommit=delivery_commit,
+    )
+    if delivery_commit:
+        for ref in [*refs, intake_manifest]:
+            relative = (INTAKE / ref['path']).relative_to(ROOT).as_posix()
+            _, pinned = fixed(ROOT, delivery_commit, relative)
+            require(pinned['sha256'] == ref['sha256'], 'first delivery bytes drift: ' + relative)
     for name in ['research-slices.json','field-evidence.json','missing-evidence.json','financial-captures.json','frame-batch.json']:
         require((HERE / name).is_file(), 'missing data file ' + name)
     data_paths = sorted(path for path in HERE.rglob('*') if path.is_file() and
-                        (path.suffix in ('.json','.gz') or path.name == 'README.md') and path != HERE / 'manifest.json')
+                        (path.suffix in ('.json','.gz','.py') or path.name == 'README.md') and path != HERE / 'manifest.json')
     save('manifest.json', dict(schema='rs.rotation-handoff-candidate/v1', status='pending', candidateCount=40,
                               directionCount=20, readyCandidateCount=0, sources={'repo':'qw2811569/jcv-self-media','files':source_refs},
-                              files=[path_ref(path) for path in data_paths]))
+                              intakeBinding=intake_binding, files=[path_ref(path) for path in data_paths]))
     print(f'RS-53 draft: {len(dirs)} directions, {len(slices)} candidates, {len(pending)} disclosed null fields')
 
 
@@ -272,7 +284,10 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--p4-repo', type=Path, default=Path('/home/chenkuichen/app/jcv-courses'))
     parser.add_argument('--research-commit', required=True, help='full SHA of the preserved research inputs')
+    parser.add_argument('--delivery-commit', help='full SHA of the commit that first delivered these intake bytes')
     args = parser.parse_args()
-    commit = subprocess.check_output(['git', 'rev-parse', '--verify', args.research_commit + '^{commit}'], cwd=ROOT, text=True).strip()
-    require(commit == args.research_commit, 'use full research commit SHA')
-    build(args.p4_repo, commit)
+    for commit in filter(None, (args.research_commit, args.delivery_commit)):
+        resolved = subprocess.check_output(
+            ['git', 'rev-parse', '--verify', commit + '^{commit}'], cwd=ROOT, text=True).strip()
+        require(resolved == commit, 'use full commit SHA')
+    build(args.p4_repo, args.research_commit, args.delivery_commit)
