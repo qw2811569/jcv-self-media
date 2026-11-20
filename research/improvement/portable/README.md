@@ -2,7 +2,7 @@
 
 本目錄可離線產生供 claude.ai／ChatGPT 試用的文字包；只是候選，沒有上傳、正式採用或方法改善證據。
 
-RS-51 工作樹候選 `0.2.1` 加入 P4 審過的產業地圖方法卡，兩平台共用同一份文字。附件與第一份工作見 [Q7-B 工作單](q7b/README.md)。已發布包仍列在 `releases/`，最新為 `0.1.2-candidate`。
+RS-51 工作樹候選 `0.2.2` 加入 P4 審過的產業地圖方法卡，兩平台共用同一份文字。附件與第一份工作見 [Q7-B 工作單](q7b/README.md)。已發布包仍列在 `releases/`，最新為 `0.1.2-candidate`。
 本人要試才需依產物的 HOW-TO-TRY.md 手動上傳；日常使用不需要開發機在線，正式收件與規則晉級仍回原流程。
 
 ## 維護者建置
@@ -50,7 +50,7 @@ RS-21 保留既有 commit／tree／包 bytes／receipt，另用下列 tags 保�
 
 `legacy-sources.json` 在包外固定 tag 物件 SHA 與來源 SHA；只對這三個舊版的驗證豁免主線祖先檢查，新建包沒有豁免。tags 已推到 origin，所以刪除 task 分支不會使來源成為無引用物件。禁止移動、覆寫或刪除這些 tags；抓取不帶 `+` 或 `--force`，本機已有異指紋 tag 就停止。annotated tag 本身不是伺服器端防刪鎖；本 repo 目前 GitHub 方案不支援私人 repo ruleset（查詢回 HTTP 403），因此這裡提供固定引用與替換偵測，不能宣稱管理員無法刪除。
 
-正式發佈的新包（包含 candidate）先將模板與 builder 合併進 `research/entry-20261112`，再從合併後的主線 commit 製包，保留確定來源 tag。RS-45 做到三張 `0.2.0-candidate` 研究卡與本機重建，見 `PATTERN-CARDS.md`。RS-51 的 `0.2.1` 試作保留原件指紋，重建時需原任務來源 commit。正式發包時另用主線來源及可保留的版本。
+正式發佈的新包（包含 candidate）先將模板與 builder 合併進 `research/entry-20261112`，再從合併後的主線 commit 製包，保留確定來源 tag。RS-45 做到三張 `0.2.0-candidate` 研究卡與本機重建，見 `PATTERN-CARDS.md`。RS-51 的工作樹候選保留原件指紋，無 tag 重建可用固定來源 commit 或工作單附的 Git 物件包。正式發包時另用主線來源及可保留的版本。
 
 1. 更新版號及 `content/release-notes.md`，審核來源後合併。既有版號、包與 receipt 不重用、不覆寫。
 2. 抓取完整研究主線並確認來源是其祖先。builder 固定檢查 `refs/remotes/origin/research/entry-20261112`；缺少歷史或只有 task commit 都拒絕。

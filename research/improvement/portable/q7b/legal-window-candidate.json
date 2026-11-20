@@ -346,7 +346,9 @@
         "records": [
           {
             "assertion_id": "S1",
-            "conclusion": "verified",
+            "claim_id": "Q7B-3231-companyCategory",
+            "conclusion": "unverified",
+            "corrects_record_id": "v-0960e8e91f3f4e999bb86d61ec1c2367",
             "independence": {
               "class": "independent",
               "code": "different_source"
@@ -359,17 +361,18 @@
               "evidence_level": "publisher_original",
               "file_bytes": 1331090,
               "file_sha256": "59f63997fe78a33f78f6ebba174b730ca5690d2f64342ba61a5ae37db1bec07d",
-              "locator": "上市公司基本資料出表 1151118 的 3231 列，含上市日期、產業別、外國企業註冊地國和實收股本",
+              "locator": "出表 1151118，3231 列的外國企業註冊地國與實收資本額",
               "published_at": null,
               "publisher": "臺灣證券交易所",
               "retrieved_at": "2026-11-19T19:42:09.328713+00:00",
               "url": "https://openapi.twse.com.tw/v1/opendata/t187ap03_L"
             },
-            "record_id": "v-0960e8e91f3f4e999bb86d61ec1c2367",
-            "record_sha256": "f9474135e1991b60258125d7042a3fbd6e45a37dd3944dff3b265705d7196ece"
+            "record_id": "v-82c606a3cf5c4b0db51b5fb0073cf939",
+            "record_sha256": "8d9342f173d1f6dfddf6c61b9946d6d8d85b23303443a8bd51284cb0d95fe007"
           },
           {
             "assertion_id": "S2",
+            "claim_id": "Q7B-3231-officialRuleRef",
             "conclusion": "contradicted",
             "independence": {
               "class": "independent",
@@ -394,7 +397,9 @@
           },
           {
             "assertion_id": "S1",
-            "conclusion": "verified",
+            "claim_id": "Q7B-3017-companyCategory",
+            "conclusion": "unverified",
+            "corrects_record_id": "v-cda06d6604d945fea753cf3d551d98af",
             "independence": {
               "class": "independent",
               "code": "different_source"
@@ -407,17 +412,18 @@
               "evidence_level": "publisher_original",
               "file_bytes": 1331090,
               "file_sha256": "59f63997fe78a33f78f6ebba174b730ca5690d2f64342ba61a5ae37db1bec07d",
-              "locator": "上市公司基本資料出表 1151118 的 3017 列，含上市日期、產業別、外國企業註冊地國和實收股本",
+              "locator": "出表 1151118，3017 列的外國企業註冊地國與實收資本額",
               "published_at": null,
               "publisher": "臺灣證券交易所",
               "retrieved_at": "2026-11-19T19:42:09.328713+00:00",
               "url": "https://openapi.twse.com.tw/v1/opendata/t187ap03_L"
             },
-            "record_id": "v-cda06d6604d945fea753cf3d551d98af",
-            "record_sha256": "bb6cdb5dfb2873eac7601280407d4c95b5481f9119a71d932a160b7ca18b09b6"
+            "record_id": "v-9eb1f7bea1ef4db9a5b4e6fa9108f82b",
+            "record_sha256": "8f5b8060ba9335c2192922cccc97651e62e474b9ca5d4f0fdf95b7ddffc265a2"
           },
           {
             "assertion_id": "S2",
+            "claim_id": "Q7B-3017-officialRuleRef",
             "conclusion": "contradicted",
             "independence": {
               "class": "independent",
@@ -442,7 +448,9 @@
           },
           {
             "assertion_id": "S1",
-            "conclusion": "verified",
+            "claim_id": "Q7B-3037-companyCategory",
+            "conclusion": "unverified",
+            "corrects_record_id": "v-19f63bfa91eb43ea829a067b18169dcf",
             "independence": {
               "class": "independent",
               "code": "different_source"
@@ -455,17 +463,18 @@
               "evidence_level": "publisher_original",
               "file_bytes": 1331090,
               "file_sha256": "59f63997fe78a33f78f6ebba174b730ca5690d2f64342ba61a5ae37db1bec07d",
-              "locator": "上市公司基本資料出表 1151118 的 3037 列，含上市日期、產業別、外國企業註冊地國和實收股本",
+              "locator": "出表 1151118，3037 列的外國企業註冊地國與實收資本額",
               "published_at": null,
               "publisher": "臺灣證券交易所",
               "retrieved_at": "2026-11-19T19:42:09.328713+00:00",
               "url": "https://openapi.twse.com.tw/v1/opendata/t187ap03_L"
             },
-            "record_id": "v-19f63bfa91eb43ea829a067b18169dcf",
-            "record_sha256": "9f5400d915abd28175c976021795e5e3c2709322bdaead90c823152b076266b3"
+            "record_id": "v-f7efbe0a36a14b28aa5f6d5b30db2c05",
+            "record_sha256": "b7e60a95c65f88fe5ce44648623b5484390021836697b093b5a3ffb940f56d8d"
           },
           {
             "assertion_id": "S2",
+            "claim_id": "Q7B-3037-officialRuleRef",
             "conclusion": "contradicted",
             "independence": {
               "class": "independent",
@@ -495,7 +504,9 @@
         "records": [
           {
             "assertion_id": "S1",
-            "conclusion": "verified",
+            "claim_id": "Q7B-3231-companyCategory",
+            "conclusion": "unverified",
+            "corrects_record_id": "v-4d6f98a7284b41138a95fa7955b8a9f9",
             "independence": {
               "class": "independent",
               "code": "different_source"
@@ -508,18 +519,20 @@
               "evidence_level": "publisher_original",
               "file_bytes": 1331090,
               "file_sha256": "59f63997fe78a33f78f6ebba174b730ca5690d2f64342ba61a5ae37db1bec07d",
-              "locator": "上市公司基本資料出表 1151118 的 3231 列，含上市日期、產業別、外國企業註冊地國和實收股本",
+              "locator": "出表 1151118，3231 列的外國企業註冊地國與實收資本額",
               "published_at": null,
               "publisher": "臺灣證券交易所",
               "retrieved_at": "2026-11-19T20:23:52Z",
               "url": "https://openapi.twse.com.tw/v1/opendata/t187ap03_L"
             },
-            "record_id": "v-4d6f98a7284b41138a95fa7955b8a9f9",
-            "record_sha256": "4787a4a2f1053609116da8af51bdb87b828a71c3d42181ff8a94734832b43963"
+            "record_id": "v-97d5ff2bb89e486995d8276047f0de8f",
+            "record_sha256": "f63f8009d784e2766b6fe4f4f193d7f21f0163c467a8ea299edaf307cb4ea0f2"
           },
           {
             "assertion_id": "S2",
+            "claim_id": "Q7B-3231-officialRuleRef",
             "conclusion": "verified",
+            "corrects_record_id": "v-f848edb4bd8647999ca4b8a535041049",
             "independence": {
               "class": "independent",
               "code": "different_source"
@@ -530,20 +543,22 @@
               "class_declared": "publisher_original",
               "custody_id": null,
               "evidence_level": "publisher_original",
-              "file_bytes": 10636,
-              "file_sha256": "1cc2ec15840f7918da263baaeee3ce232add51fe4f5be932da4715e936f302a4",
-              "locator": "正式法規名稱、修正日 114 年 07 月 01 日及第 3 條第 4 款與第 4 條",
+              "file_bytes": 10632,
+              "file_sha256": "ec84a643c31678954edfd89cf13ed8033da192ace0e1844ff94e67e2340790e8",
+              "locator": "P4 原 Moli Markdown 第 64–65、95 行及第 4 條",
               "published_at": "2025-07-01",
               "publisher": "全國法規資料庫",
-              "retrieved_at": "2026-11-19T19:42:10.179976+00:00",
+              "retrieved_at": "2026-11-19T20:24:00Z",
               "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0400152"
             },
-            "record_id": "v-f848edb4bd8647999ca4b8a535041049",
-            "record_sha256": "8214b1234e77c19664aebe5640ed4c56e7f4ad58b6f95f089d14321c481e67fe"
+            "record_id": "v-63c8e839bea24b20893f6dca571a3025",
+            "record_sha256": "f407a94c2948ded93a23879f403076026e5fe8f5ae5c523624dec2f40f9551d0"
           },
           {
             "assertion_id": "S1",
-            "conclusion": "verified",
+            "claim_id": "Q7B-3017-companyCategory",
+            "conclusion": "unverified",
+            "corrects_record_id": "v-6e4f8339d3084ebeb20dc45d748c7eb4",
             "independence": {
               "class": "independent",
               "code": "different_source"
@@ -556,18 +571,20 @@
               "evidence_level": "publisher_original",
               "file_bytes": 1331090,
               "file_sha256": "59f63997fe78a33f78f6ebba174b730ca5690d2f64342ba61a5ae37db1bec07d",
-              "locator": "上市公司基本資料出表 1151118 的 3017 列，含上市日期、產業別、外國企業註冊地國和實收股本",
+              "locator": "出表 1151118，3017 列的外國企業註冊地國與實收資本額",
               "published_at": null,
               "publisher": "臺灣證券交易所",
               "retrieved_at": "2026-11-19T20:23:52Z",
               "url": "https://openapi.twse.com.tw/v1/opendata/t187ap03_L"
             },
-            "record_id": "v-6e4f8339d3084ebeb20dc45d748c7eb4",
-            "record_sha256": "9c384e4ee2dfe77cabfdb6c69db32c4e6c09fa60a34906c4cafb0a71c1df6355"
+            "record_id": "v-1754f16d92c34b77bbc8d8add8b1a78a",
+            "record_sha256": "135e2e2efffba02351fba9ab987df670028a98fb710e3b6a1f20b3eb74986d35"
           },
           {
             "assertion_id": "S2",
+            "claim_id": "Q7B-3017-officialRuleRef",
             "conclusion": "verified",
+            "corrects_record_id": "v-ef54ab89feba43a9bcc6a866265df79e",
             "independence": {
               "class": "independent",
               "code": "different_source"
@@ -578,20 +595,22 @@
               "class_declared": "publisher_original",
               "custody_id": null,
               "evidence_level": "publisher_original",
-              "file_bytes": 10636,
-              "file_sha256": "1cc2ec15840f7918da263baaeee3ce232add51fe4f5be932da4715e936f302a4",
-              "locator": "正式法規名稱、修正日 114 年 07 月 01 日及第 3 條第 4 款與第 4 條",
+              "file_bytes": 10632,
+              "file_sha256": "ec84a643c31678954edfd89cf13ed8033da192ace0e1844ff94e67e2340790e8",
+              "locator": "P4 原 Moli Markdown 第 64–65、95 行及第 4 條",
               "published_at": "2025-07-01",
               "publisher": "全國法規資料庫",
-              "retrieved_at": "2026-11-19T19:42:10.179976+00:00",
+              "retrieved_at": "2026-11-19T20:24:00Z",
               "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0400152"
             },
-            "record_id": "v-ef54ab89feba43a9bcc6a866265df79e",
-            "record_sha256": "8b79530a1cafecec98ed246d3a508593ff239b2bcd80b25476fa5df79eff14b6"
+            "record_id": "v-398376ddf95d475b91979c22300fa54e",
+            "record_sha256": "cdbfe46e52565996a9300e8675178aaa85770dce7b379c8d28451cd936b9f076"
           },
           {
             "assertion_id": "S1",
-            "conclusion": "verified",
+            "claim_id": "Q7B-3037-companyCategory",
+            "conclusion": "unverified",
+            "corrects_record_id": "v-28e31c68f2df4632b927de6144c2d52a",
             "independence": {
               "class": "independent",
               "code": "different_source"
@@ -604,18 +623,20 @@
               "evidence_level": "publisher_original",
               "file_bytes": 1331090,
               "file_sha256": "59f63997fe78a33f78f6ebba174b730ca5690d2f64342ba61a5ae37db1bec07d",
-              "locator": "上市公司基本資料出表 1151118 的 3037 列，含上市日期、產業別、外國企業註冊地國和實收股本",
+              "locator": "出表 1151118，3037 列的外國企業註冊地國與實收資本額",
               "published_at": null,
               "publisher": "臺灣證券交易所",
               "retrieved_at": "2026-11-19T20:23:52Z",
               "url": "https://openapi.twse.com.tw/v1/opendata/t187ap03_L"
             },
-            "record_id": "v-28e31c68f2df4632b927de6144c2d52a",
-            "record_sha256": "4fcb33eb7d62bb6af8a9faa3b66fd0a22578b8ef87833c7045194b8654c06f72"
+            "record_id": "v-ab5650552bbc46f6a29090bad88dc06b",
+            "record_sha256": "f5c1a4379a608029d11f2bce5f2fe9508e61e58c6ce1694624062b0aaa7a47a9"
           },
           {
             "assertion_id": "S2",
+            "claim_id": "Q7B-3037-officialRuleRef",
             "conclusion": "verified",
+            "corrects_record_id": "v-e1e335a2d75246fab9803cc318124df6",
             "independence": {
               "class": "independent",
               "code": "different_source"
@@ -626,16 +647,16 @@
               "class_declared": "publisher_original",
               "custody_id": null,
               "evidence_level": "publisher_original",
-              "file_bytes": 10636,
-              "file_sha256": "1cc2ec15840f7918da263baaeee3ce232add51fe4f5be932da4715e936f302a4",
-              "locator": "正式法規名稱、修正日 114 年 07 月 01 日及第 3 條第 4 款與第 4 條",
+              "file_bytes": 10632,
+              "file_sha256": "ec84a643c31678954edfd89cf13ed8033da192ace0e1844ff94e67e2340790e8",
+              "locator": "P4 原 Moli Markdown 第 64–65、95 行及第 4 條",
               "published_at": "2025-07-01",
               "publisher": "全國法規資料庫",
-              "retrieved_at": "2026-11-19T19:42:10.179976+00:00",
+              "retrieved_at": "2026-11-19T20:24:00Z",
               "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0400152"
             },
-            "record_id": "v-e1e335a2d75246fab9803cc318124df6",
-            "record_sha256": "ff7621226eb75a2dfd470729a6ae1dc344856a1854540ff93d89fee8015e1bd4"
+            "record_id": "v-6b343e3ff72e4a8e9ad0a793081b509f",
+            "record_sha256": "b6eeab11a6abff3fc06470bef0f22ff593dfcb52c602baff6be305fc3cdb3380"
           }
         ]
       }
@@ -645,15 +666,37 @@
       "bytes": 1331090,
       "dataAsOf": "2026-11-18",
       "retrievedAt": "2026-11-19T20:23:52Z",
-      "sha256": "59f63997fe78a33f78f6ebba174b730ca5690d2f64342ba61a5ae37db1bec07d"
+      "scope": "本國上市、外國企業註冊地國、產業與當時股本；此 API 無一般板欄位",
+      "sha256": "59f63997fe78a33f78f6ebba174b730ca5690d2f64342ba61a5ae37db1bec07d",
+      "url": "https://openapi.twse.com.tw/v1/opendata/t187ap03_L"
     },
     "p4IndependentLawView": {
+      "bytes": 10632,
       "representation": "Moli Markdown",
       "retrievedAt": "2026-11-19T20:24:00Z",
       "sameBytesAsRsCapture": false,
       "sameRevision": "2025-07-01",
-      "sha256": "ec84a643c31678954edfd89cf13ed8033da192ace0e1844ff94e67e2340790e8"
+      "scope": "P4 原 Moli Markdown 已取得及驗指紋；可重讀法規名稱、修正日、第 3 條第 4 款及第 4 條",
+      "sha256": "ec84a643c31678954edfd89cf13ed8033da192ace0e1844ff94e67e2340790e8",
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0400152"
     },
-    "p4Reviewer": "P4-Assistant-t64"
+    "p4IndependentMarketList": {
+      "bytes": 248646,
+      "dataAsOf": "2026-11-18",
+      "locator": "115年11月18日 每日收盤行情(全部(不含權證、牛熊證、可展延牛熊證))",
+      "retrievedAt": "2026-11-20T12:15:25+08:00",
+      "scope": "P4 只獨立確認上市名單及證券簡稱。未核命名原則。",
+      "sha256": "c492acefb93de06c65e5a0864636f66d938b1dcff6fcf3acb6a3ef6f3c639f26",
+      "url": "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261118&type=ALLBUT0999&response=json"
+    },
+    "p4Reviewer": "P4-Assistant-t64",
+    "rsBoardCheck": {
+      "evidence": [
+        "twse-daily-list",
+        "twse-naming"
+      ],
+      "scope": "由 RS 比對同日成交表和證交所命名原則。三股證券簡稱均無創新板 -創 註記，同表有華德動能-創。獨立於 Claude CLI 來件，未歸給 P4 或算作 Codex CLI 的跨平台核實。",
+      "verifier": "rs51-codex-task"
+    }
   }
 }
