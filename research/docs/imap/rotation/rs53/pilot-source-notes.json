@@ -1,0 +1,40 @@
+[
+  {
+    "availableAt": "2026-11-20T19:24:14.288924+00:00",
+    "candidateCode": "3231",
+    "fetchedAt": "2026-11-20T19:24:14.288924+00:00",
+    "firstObservedAt": "2026-11-20T19:24:14.288924+00:00",
+    "locator": "Wistron announces Q3 financial results，第 2 項董事會議案",
+    "observation": "公司報告 2026Q3 合併營益約新台幣 486.7 億元，EPS 5.74 元。另通過墨西哥子公司 1,780 萬美元追加資本支出，用於伺服器產能。原文未給 2027Q1 啟用日期、出貨量或獲利影響。",
+    "observedAt": "2026-11-20T19:24:14.288924+00:00",
+    "originalSha256": "e047689e568c68a91c22a461d02a8ec7f0bdadc216c95408a53bd8c9b325a8ff",
+    "publishedAt": null,
+    "publishedDate": "2026-11-11",
+    "rawRef": {
+      "path": "research/docs/imap/rotation/rs53/originals/ir-3231-q3-e047689e568c68a9.html.gz",
+      "sha256": "4013587e02920617b291735b5543b046e38b449408669c6e4a24803551a232c8"
+    },
+    "sourceUrl": "https://www.wistron.com/en/Newsroom/2026-11-11",
+    "validFrom": null,
+    "validUntil": null
+  },
+  {
+    "availableAt": "2026-11-20T19:24:23.585272+00:00",
+    "candidateCode": "8046",
+    "fetchedAt": "2026-11-20T19:24:23.585272+00:00",
+    "firstObservedAt": "2026-11-20T19:24:23.585272+00:00",
+    "locator": "ABF Substrate Technology Roadmap，Products Roadmap/Development Schedule 表頭",
+    "observation": "原件列 ABF 載板技術規劃至 2027 年上半年。半年度資料無法定位 2027Q1 時點，技術規劃亦缺具名交付、收入、獲利傳導。",
+    "observedAt": "2026-11-20T19:24:23.585272+00:00",
+    "originalSha256": "ce328868069c59fe627b38223c687bb61dfdb20e228b72e445a831823639a082",
+    "publishedAt": null,
+    "publishedDate": null,
+    "rawRef": {
+      "path": "research/docs/imap/rotation/rs53/originals/ir-8046-ce328868069c59fe.html.gz",
+      "sha256": "106d9b8002dd58f5efb9fc2dfc0416c4398ae9d16cb69d4dbb20cea060cd694a"
+    },
+    "sourceUrl": "https://www.nanyapcb.com.tw/nypcb/chinese/Technology/ABFSRoadmap",
+    "validFrom": null,
+    "validUntil": null
+  }
+]
