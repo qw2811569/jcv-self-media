@@ -1,0 +1,1110 @@
+{
+  "asOf": "2026-11-21T05:59:39+08:00",
+  "evidence": [
+    {
+      "candidateCode": "1303",
+      "directionId": 19,
+      "field": "/factors/轉",
+      "nextEvidence": "查新季同分部口徑、原件更正及下一次確定重驗點。",
+      "reason": "以公司合併營運結構觀察轉型。電子材料占比及本業營益同時增加，電子材料金額與塑化方向的業務占比分別處理。",
+      "sources": [
+        {
+          "dataPeriod": "2026Q3",
+          "id": "1303-nanya-expansion",
+          "locator": "PDF p.10–12，稅前淨利、營收結構與產業別營益結構"
+        }
+      ],
+      "validityBounds": [],
+      "value": {
+        "level": 1,
+        "observation": "單季電子材料營收占比 Q2 52.6%、Q3 58.1%。電子材料營益季增 84.0 億元，簡報把權益法投資收益另列。"
+      }
+    },
+    {
+      "candidateCode": "2344",
+      "directionId": 4,
+      "field": "/factors/轉",
+      "nextEvidence": "取得 CUBE 出貨、單項營收、毛利與確切重驗點。",
+      "reason": "CUBE 是具名的新記憶體方向，提議展望級別，獲利結構待核。",
+      "sources": [
+        {
+          "dataPeriod": "2026Q3",
+          "id": "2344-winbond-q3",
+          "locator": "PDF p.22，市場與營運展望（2）"
+        }
+      ],
+      "validityBounds": [],
+      "value": {
+        "level": 0.5,
+        "observation": "CUBE 預計 2027 年進入量產，第三季簡報未分拆其營收與營益。"
+      }
+    },
+    {
+      "candidateCode": "2344",
+      "directionId": 4,
+      "field": "/factors/缺",
+      "nextEvidence": "取得同容量產品實際未交量、交期或供給對照。",
+      "reason": "原件具名高容量 NOR Flash，現只支持展望級別。待補該產品未交量或交期。",
+      "sources": [
+        {
+          "dataPeriod": "2026Q3",
+          "id": "2344-winbond-q3",
+          "locator": "PDF p.21、p.24，高容量 NOR Flash 展望及伺服器需求圖"
+        }
+      ],
+      "validityBounds": [],
+      "value": {
+        "level": 0.5,
+        "observation": "公司預期高容量 NOR Flash 供給偏緊，簡報的需求圖屬市場估計。"
+      }
+    },
+    {
+      "candidateCode": "2344",
+      "directionId": 4,
+      "field": "/factors/漲",
+      "nextEvidence": "取得同容量與規格的合約生效價，或相鄰期可比分產品售價。",
+      "reason": "具名產品的調價方向有公司展望，同規格生效價與合約待補，先提 0.5。",
+      "sources": [
+        {
+          "dataPeriod": "2026Q3",
+          "id": "2344-winbond-q3",
+          "locator": "PDF p.21，Code Storage Flash 展望"
+        }
+      ],
+      "validityBounds": [],
+      "value": {
+        "level": 0.5,
+        "observation": "公司預期高容量 NOR Flash 價格上行延續至 2027 年。"
+      }
+    },
+    {
+      "candidateCode": "3711",
+      "directionId": 10,
+      "field": "/factors/轉",
+      "nextEvidence": "取得同一新線量產訂單、良率、產能利用率、營收及營益。",
+      "reason": "面板級封裝是本方向具名新增製造能力，量產規模及單線獲利結構待核。",
+      "sources": [
+        {
+          "dataPeriod": "2026-05-26",
+          "id": "3711-ase-may",
+          "locator": "新聞稿首段及 310 mm 平台產能敘述"
+        },
+        {
+          "dataPeriod": "2026-08-27",
+          "id": "3711-ase-aug",
+          "locator": "技術文章末兩段，FOCoS 和 FOCoS-Bridge"
+        }
+      ],
+      "validityBounds": [],
+      "value": {
+        "level": 0.5,
+        "observation": "日月光已開發 310 mm × 310 mm 自動化面板級封裝線，支援 FOCoS 和 FOCoS-Bridge。"
+      }
+    },
+    {
+      "candidateCode": "6472",
+      "directionId": 15,
+      "field": "/factors/轉",
+      "nextEvidence": "取得 Rockville 及三址新案認列和分部營益，並固定重驗點。",
+      "reason": "公司揭露具名據點與生物藥委託開發製造的新服務能力，對營收與營益結構的已發生影響待核。",
+      "sources": [
+        {
+          "dataPeriod": "2026Q3",
+          "id": "6472-bora-q3",
+          "locator": "PDF p.1–3，CDMO 能力、整合與獲利展望"
+        }
+      ],
+      "validityBounds": [],
+      "value": {
+        "level": 0.5,
+        "observation": "Rockville 七月納入後串聯竹北、聖地牙哥，延伸至早期開發與商業生產。集團仍在整合三址。"
+      }
+    },
+    {
+      "candidateCode": "6472",
+      "directionId": 15,
+      "field": "/factors/缺",
+      "nextEvidence": "交叉核相同服務規格的待交量、可用產能與交期。",
+      "reason": "短缺範圍是符合商業規範的小批量生產，聖地牙哥新產能利用速度偏慢，保瑞本身的缺口仍待核。",
+      "sources": [
+        {
+          "dataPeriod": "2026Q3",
+          "id": "6472-bora-q3",
+          "locator": "PDF p.2–3，Global CDMO Operations 及 San Diego 利用狀況"
+        }
+      ],
+      "validityBounds": [],
+      "value": {
+        "level": 0.5,
+        "observation": "公司在 2026Q4 與 2027 展望稱，商業合規的小批量生物藥 CDMO 產能供給偏少。"
+      }
+    },
+    {
+      "candidateCode": "6446",
+      "directionId": 15,
+      "field": "/factors/轉",
+      "nextEvidence": "核新適應症批件、商轉落點與該適應症的收入及費用。",
+      "reason": "具名產品在這兩地有原 PV 適應症，新適應症拓展不同患者用途，尚無兩地核准、營收或營益結構證據。",
+      "sources": [
+        {
+          "dataPeriod": "2026-11-11",
+          "id": "6446-mops-20261111-1",
+          "locator": "公告第 5、6、8 項，加拿大 ET 新適應症"
+        },
+        {
+          "dataPeriod": "2026-11-18",
+          "id": "6446-mops-20261118-1",
+          "locator": "公告第 5、6、8 項，巴西 ET 新適應症"
+        }
+      ],
+      "validityBounds": [],
+      "value": {
+        "level": 0.5,
+        "observation": "公司在加拿大及巴西申請 BESREMi 的 ET 新適應症。把同一產品延伸到原發性血小板過多症患者，兩地仍待審核。"
+      }
+    },
+    {
+      "candidateCode": "1303",
+      "directionId": 19,
+      "field": "/catalyst",
+      "nextEvidence": "進入 2027 年 1 月後查實際投產、出貨及認列，若先公告變更即重查。",
+      "reason": "公司同口徑具名擴建原件列出 2027Q1 的投產月份。日期加分與獲利加分缺實績或確切時點。",
+      "sources": [
+        {
+          "dataPeriod": "2027-01",
+          "id": "1303-nanya-expansion",
+          "locator": "PDF p.14（印刷頁 12），擴建計畫「美國／軟質膠布」"
+        },
+        {
+          "dataPeriod": "2026-11-19",
+          "id": "1303-nanya-calendar",
+          "locator": "法人說明會資料，康和證券場次及同一 PDF 連結"
+        }
+      ],
+      "validityBounds": [
+        {
+          "basis": "美國軟質膠布列 2027 年 1 月預計投產。從計畫月份起重驗，月初是資料粒度邊界。",
+          "through": "2026-12-31"
+        }
+      ],
+      "value": {
+        "capacityIncreaseTonnesPerYear": 14000,
+        "exactStartDate": null,
+        "judgment": {
+          "dated": false,
+          "event": true,
+          "profitLink": false,
+          "reason": "美國軟質膠布擴建計畫列 2027 年 1 月預計投產，年產能增加 1.4 萬噸。原件只給月份，未揭露該項出貨量、售價、認列或獲利傳導，本版不給日期及獲利加分。",
+          "sources": [
+            {
+              "label": "南亞第三季營運概況 PDF p.14",
+              "url": "https://www.npc.com.tw/npcfile/public/report/premat/20261118164058210.pdf"
+            }
+          ],
+          "validUntil": "2026-12-31",
+          "window": {
+            "end": "2027-01-31",
+            "start": "2027-01-01"
+          }
+        },
+        "product": "美國軟質膠布",
+        "profitImpactTwd": null,
+        "projectedStartMonth": "2027-01",
+        "realizedShipmentTonnes": null
+      }
+    },
+    {
+      "candidateCode": "3231",
+      "directionId": 1,
+      "field": "/factors/轉",
+      "nextEvidence": "取同一期間伺服器出貨與營益拆分，拆開 AI 其他產品和集團合併影響。",
+      "reason": "公司已有具名 AI 伺服器／運算事業與營收占比，AI 占比涵蓋的範圍比單一伺服器產品大，缺可分離的營益。",
+      "sources": [
+        {
+          "dataPeriod": "2026Q3",
+          "id": "3231-deck-20261111m003",
+          "locator": "PDF p.4–6，轉型、前三季 AI 營收及核心／成長事業"
+        }
+      ],
+      "validityBounds": [],
+      "value": {
+        "level": 0.5,
+        "observation": "法說把伺服器及運算設備列為 AI 成長事業，並載 2026 年前三季公司 AI 營收貢獻占 80%。"
+      }
+    },
+    {
+      "candidateCode": "2337",
+      "directionId": 4,
+      "field": "/factors/缺",
+      "nextEvidence": "查同容量產品對車用及其他市場的供給承諾、實際未交量或交期。",
+      "reason": "具名規格方向及用途間配貨擠壓有發行者說明。不同用途的未交量、交期與分配缺口未揭露。",
+      "sources": [
+        {
+          "dataPeriod": "2026Q3",
+          "id": "2337-deck-20261027m001",
+          "locator": "PDF p.14–15，高容量 NOR Flash 與資料中心出貨密度指數"
+        }
+      ],
+      "validityBounds": [],
+      "value": {
+        "level": 0.5,
+        "observation": "公司說資料中心高容量 NOR Flash 需求影響供應其他用途，並披露資料中心出貨密度指數。"
+      }
+    },
+    {
+      "candidateCode": "1560",
+      "directionId": 9,
+      "field": "/factors/轉",
+      "nextEvidence": "11 月 25 日重查鑽石碟與先進封裝的產品營益或獲利橋。",
+      "reason": "具名產品已增加營收。事業部未拆這些產品的營業利益，鑽石碟與兩股共同的晶圓再生業務分列。",
+      "sources": [
+        {
+          "dataPeriod": "2026Q3",
+          "id": "1560-kinik-q3",
+          "locator": "PDF p.9、p.13，DIAMOND 事業部及產品展望"
+        },
+        {
+          "dataPeriod": "2026-11",
+          "id": "1560-ajax-calendar-115-11",
+          "locator": "中砂台新投資論壇列 11 月 25 日 15:15"
+        }
+      ],
+      "validityBounds": [
+        {
+          "basis": "MOPS 場次列 11 月 25 日 15:15，將最新業務法說設定為重驗點並於前日截止。",
+          "through": "2026-11-24"
+        }
+      ],
+      "value": {
+        "level": 0.5,
+        "observation": "公司說 2 奈米用鑽石碟與先進封裝業務營收增加。另列研發項目包含先進封裝鑽石砂輪。"
+      }
+    },
+    {
+      "candidateCode": "1560",
+      "directionId": 9,
+      "field": "/factors/漲",
+      "nextEvidence": "11 月 25 日重查品項、價格基期、客戶合約生效及兩季調價的範圍。",
+      "reason": "原件未給相同品項，Q3 與 Q4 說法保留各自的期間，只提展望級別。不能把 12 吋測試晶圓出貨與所有調價品項視為同一集合。",
+      "sources": [
+        {
+          "dataPeriod": "2026Q3",
+          "id": "1560-kinik-q3",
+          "locator": "PDF p.10、p.13，晶圓事業部 ASP 與 Q4 展望"
+        },
+        {
+          "dataPeriod": "2026-11",
+          "id": "1560-ajax-calendar-115-11",
+          "locator": "中砂台新投資論壇列 11 月 25 日 15:15"
+        }
+      ],
+      "validityBounds": [
+        {
+          "basis": "MOPS 場次列 11 月 25 日 15:15，將最新業務法說設定為重驗點並於前日截止。",
+          "through": "2026-11-24"
+        }
+      ],
+      "value": {
+        "level": 0.5,
+        "observation": "晶圓事業部稱 Q3 部分產品 ASP 調漲約一成，展望另列 Q4 起部分產品調價約一成。"
+      }
+    },
+    {
+      "candidateCode": "3661",
+      "directionId": 7,
+      "field": "/factors/轉",
+      "nextEvidence": "核下一季 N3 銷售及本業獲利。N2 專案須另查定案與交付期。",
+      "reason": "新製程加速器有具名量產與營收結構原件。整體毛利率與營益率變動無法分離出新產品獲利。",
+      "sources": [
+        {
+          "dataPeriod": "2026Q3",
+          "id": "3661-deck-20261106m001",
+          "locator": "PDF p.8–9，製程營收結構及 Q3 營運回顧"
+        }
+      ],
+      "validityBounds": [],
+      "value": {
+        "level": 0.5,
+        "observation": "Q3 營收 8.19 億美元，主因是 N3 加速器量產。公司說量產占比提高拉低整體毛利率，未拆 N3 營益。"
+      }
+    },
+    {
+      "candidateCode": "3443",
+      "directionId": 7,
+      "field": "/factors/轉",
+      "nextEvidence": "取該 AI ASIC 正式量產與交付期、授權或 NRE 入帳及營益。",
+      "reason": "具名新 IP 已完成設計，有初步商用導入。已採用的客戶 2 奈米 ASIC 未給出貨、收入認列或產品利潤。",
+      "sources": [
+        {
+          "dataPeriod": "2026-09-22",
+          "id": "3443-guc-0922",
+          "locator": "新聞稿首段，HBM4E PHY 與控制器的定案及導入"
+        }
+      ],
+      "validityBounds": [],
+      "value": {
+        "level": 0.5,
+        "observation": "創意宣布完成 2 奈米 HBM4E PHY／控制器 IP 設計，並由客戶 AI ASIC 採用。"
+      }
+    },
+    {
+      "candidateCode": "8028",
+      "directionId": 9,
+      "field": "/factors/轉",
+      "nextEvidence": "追 37.5 μm 達標、量產收入及營益；另核再生報表與合併範圍。",
+      "reason": "新規格具名但仍處研發，商用營收與獲利待核。薄化是昇陽的個別業務，其收入不可混進同方向共同比較的再生晶圓。",
+      "sources": [
+        {
+          "dataPeriod": "2026Q3",
+          "id": "8028-deck-20261118m001",
+          "locator": "PDF p.22，再生晶圓與晶圓薄化技術路線分欄"
+        }
+      ],
+      "validityBounds": [],
+      "value": {
+        "level": 0.5,
+        "observation": "公司在 2026 年啟動 37.5 μm 晶圓薄化研發，預計 2027 年完成，後續有 25 μm 路線。"
+      }
+    },
+    {
+      "candidateCode": "3711",
+      "directionId": 10,
+      "field": "/catalyst",
+      "nextEvidence": "投產計畫期開始前重取同線正式公告、日期與商業出貨、認列和獲利，若先有更正即重驗。",
+      "reason": "同產線的日期規劃可交叉收窄至 2027Q1，現在只做計畫候選。請核兩個英文原件指的生產階段是否相同，再追較新公告。",
+      "sources": [
+        {
+          "dataPeriod": "2027H1",
+          "id": "3711-ase-may",
+          "locator": "英文新聞稿首段的 2027 first half 預計投產"
+        },
+        {
+          "dataPeriod": "2027Q1",
+          "id": "3711-ase-aug-direct",
+          "locator": "英文技術文章末兩段，310 mm FOCoS／FOCoS-Bridge 的開始生產預期"
+        },
+        {
+          "dataPeriod": "2026Q3",
+          "id": "3711-deck-20261029m001",
+          "locator": "全份季度簡報；未提供該線更精細的計畫"
+        }
+      ],
+      "validityBounds": [
+        {
+          "basis": "2027Q1 計畫期開始前截止，跨季須查同線更新的投產資訊。",
+          "through": "2026-12-31"
+        }
+      ],
+      "value": {
+        "exactStartDate": null,
+        "interpretation": "研究把五月上半年與八月第一季期限當成同一產線開始生產的交集；獨立覆核須確認是否同一里程碑及有無較新說法。",
+        "judgment": {
+          "dated": false,
+          "event": true,
+          "profitLink": false,
+          "reason": "五月英文稿預計同一 310 mm 面板線在 2027 年上半年投入生產，八月技術文把目標寫為 by the first quarter of 2027。本版取相同具名產線兩項公開規劃的交集，交首季範圍。原件未給確切日期、訂單認列和獲利，日期與獲利不加分。",
+          "sources": [
+            {
+              "label": "ASE 五月英文新聞稿，首段",
+              "url": "https://www.aseglobal.com/press-room/310x310/"
+            },
+            {
+              "label": "ASE 八月技術文章，末兩段",
+              "url": "https://ase.aseglobal.com/blog/technology/panel-level-packaging-and-the-next-phase-of-scaling/"
+            }
+          ],
+          "validUntil": "2026-12-31",
+          "window": {
+            "end": "2027-03-31",
+            "start": "2027-01-01"
+          }
+        },
+        "product": "310 mm × 310 mm FOCoS／FOCoS-Bridge 自動化面板級封裝線",
+        "profitImpactTwd": null,
+        "projectedStartQuarter": "2027Q1",
+        "realizedShipment": null
+      }
+    }
+  ],
+  "groupEvidence": [
+    {
+      "code": "1303",
+      "directionId": 19,
+      "field": "catalyst",
+      "primarySource": "1303-nanya-expansion"
+    },
+    {
+      "code": "3711",
+      "directionId": 10,
+      "field": "catalyst",
+      "primarySource": "3711-ase-aug-direct"
+    }
+  ],
+  "retainedGaps": [
+    {
+      "candidateCode": "1303",
+      "directionId": 19,
+      "field": "/factors/缺",
+      "nextEvidence": "取美國軟質膠布的訂單、交期及供給原件，或化工產品到港與本公司曝險量橋接。",
+      "reason": "南亞的電子材料供需缺口有公司揭露。塑化方向需要軟質膠布、同規格塑膠加工或化工產品需求與供應缺口，不能直接套電子材料。",
+      "sourceReadings": [
+        "1303-nanya-expansion"
+      ]
+    },
+    {
+      "candidateCode": "1303",
+      "directionId": 19,
+      "field": "/factors/漲",
+      "nextEvidence": "重取公司同品項價量及營益橋。",
+      "reason": "公司分述電子材料調漲及乙二醇市場行情，缺美國軟質膠布或同規格化工品的公司成交價、生效日。",
+      "sourceReadings": [
+        "1303-nanya-expansion"
+      ]
+    },
+    {
+      "candidateCode": "1303",
+      "directionId": 19,
+      "field": "/valuation",
+      "nextEvidence": "用本期合併季報與發行者資料重建同窗 EPS、倍數與價格輸入，再判斷是否可比。",
+      "reason": "十一月法說已改用已揭露的 Q3 數字，舊情境仍需重建。缺獨立拆出權益法收益後的估值分母、同窗倍數及可比性。",
+      "sourceReadings": [
+        "1303-nanya-expansion"
+      ]
+    },
+    {
+      "candidateCode": "2383",
+      "directionId": 5,
+      "field": "/catalyst",
+      "nextEvidence": "查新版公司投產排程或管理層原件，再核投產月份與出貨認列。",
+      "reason": "七月簡報 p.12 有昆山及中山 Q1 產能規劃，十月新版 p.13 改用全年合計，下修 2027 月產能總數。十一月設備公告未確認新版的投產季度及獲利。",
+      "sourceReadings": [
+        "2383-emc-q2",
+        "2383-emc-q3",
+        "2383-mops-20261110-4",
+        "2383-mops-20261116-1"
+      ]
+    },
+    {
+      "candidateCode": "2344",
+      "directionId": 4,
+      "field": "/catalyst",
+      "nextEvidence": "追 CUBE 與高容量 NOR Flash 具名 Q1 時程及獲利傳導，分清取樣、可供貨與量產。",
+      "reason": "CUBE 量產只到年份。11 月公司新聞稿所指新 16 Gb DDR4／LPDDR4 產品量產排在 2027Q2。",
+      "sourceReadings": [
+        "2344-winbond-q3",
+        "2344-winbond-16nm"
+      ]
+    },
+    {
+      "candidateCode": "6472",
+      "directionId": 15,
+      "field": "/catalyst",
+      "nextEvidence": "取 Rockville／竹北／聖地牙哥實際整合與案別起迄，區分財報發布與獲利催化。",
+      "reason": "公司預期三址整合在未來兩季內完成，並列三項技術移轉排在 2027 年，缺可直接定位 Q1 的單案開始、完成或認列。",
+      "sourceReadings": [
+        "6472-bora-q3",
+        "6472-mops-nov"
+      ]
+    },
+    {
+      "candidateCode": "2330",
+      "directionId": 10,
+      "field": "/catalyst",
+      "nextEvidence": "取同一先進封裝平台 Q1 投產或交付期及其獲利連結。",
+      "reason": "公司財務日曆列十二月營收發布，Q3 問答談 CoWoS 與尺寸增加，缺 Q1 具名出貨或新增投產及獲利。",
+      "sourceReadings": [
+        "2330-tsmc-q3",
+        "2330-tsmc-calendar",
+        "2330-mops-nov"
+      ]
+    },
+    {
+      "candidateCode": "3231",
+      "directionId": 1,
+      "field": "/catalyst",
+      "nextEvidence": "取 WMX 對應產線和客戶平台的驗收、出貨期及獲利拆分。",
+      "reason": "最新董事會新聞稿揭露墨西哥伺服器追加資本支出，缺 Q1 投產、具名交付與獲利連結。",
+      "sourceReadings": [
+        "3231-wistron",
+        "3231-mops-nov"
+      ]
+    },
+    {
+      "candidateCode": "8046",
+      "directionId": 11,
+      "field": "/catalyst",
+      "nextEvidence": "向公司查同一 ABF 產品量產階段、第一季是否有特定節點。",
+      "reason": "公司技術路線圖只列 2027 年上半年，缺 Q1 具名交付、營收及獲利。",
+      "sourceReadings": [
+        "8046-nypcb",
+        "8046-mops-nov"
+      ]
+    },
+    {
+      "candidateCode": "6446",
+      "directionId": 15,
+      "field": "/catalyst",
+      "nextEvidence": "查相同案件的正式監管時點與公司上市、收入認列公告。",
+      "reason": "本月 MOPS 列加拿大、巴西 ET 新適應症申請及墨西哥 PV 核准，三事均屬 2026 年 11 月，缺 Q1 生效、商轉或獲利認列。",
+      "sourceReadings": [
+        "6446-mops-20261111-1",
+        "6446-mops-20261113-1",
+        "6446-mops-20261118-1"
+      ]
+    },
+    {
+      "candidateCode": "6213",
+      "directionId": 5,
+      "field": "/valuation",
+      "nextEvidence": "重開更正後 iXBRL 與 EPS 附註，另核加權股數、可比性、同窗倍數與價格。",
+      "reason": "公司更正 Q3 權益項下預收股款的約當發行股數，35,000 改為 20,000。此欄是資產負債表股數，不等同 EPS 加權平均股數。現仍缺估值所需同窗 EPS、倍數與可比性。",
+      "sourceReadings": [
+        "6213-mops-20261117-1"
+      ]
+    },
+    {
+      "candidateCode": "6213",
+      "directionId": 5,
+      "field": "/catalyst",
+      "nextEvidence": "取無錫具名產線投產、營收認列及公司所載獲利傳導。",
+      "reason": "公司追加無錫擴廠預算，總預算人民幣 22.4 億元，並說本次變動對公司財務業務無重大影響。公告缺第一批商用交貨季度。",
+      "sourceReadings": [
+        "6213-mops-20261106-2"
+      ]
+    },
+    {
+      "candidateCode": "2344",
+      "directionId": 4,
+      "field": "/valuation",
+      "nextEvidence": "依公司分產品現行報值與有效窗口壓測 EPS、可比轉換和倍數。",
+      "reason": "公司澄清 2026 年營收報導並表示公司不做財務預測。現有 Q3 報值無法支撐同窗預估 EPS 或估值倍數。",
+      "sourceReadings": [
+        "2344-mops-20261109-1",
+        "2344-winbond-q3"
+      ]
+    },
+    {
+      "candidateCode": "2383",
+      "directionId": 5,
+      "field": "/valuation",
+      "nextEvidence": "以該公司本期報表和已確認股數重建估值分母，補同窗原件、倍數與可比性。",
+      "reason": "公司最新財務簡報有季報，十一月澄清聲明說未公告財務預測。外部媒體報導缺公司原件核實。",
+      "sourceReadings": [
+        "2383-emc-q3",
+        "2383-mops-20261116-1"
+      ]
+    },
+    {
+      "candidateCode": "3363",
+      "directionId": 6,
+      "field": "/catalyst",
+      "nextEvidence": "取得同一支出所對應矽光產品、量產時程及結算條件。",
+      "reason": "公司董事會通過新增資本支出預算。公告未提供 Q1 具名矽光產線交付及獲利。",
+      "sourceReadings": [
+        "3363-mops-20261105-1"
+      ]
+    },
+    {
+      "candidateCode": "3324",
+      "directionId": 3,
+      "field": "/catalyst",
+      "nextEvidence": "取公司同場影音或正式簡報，核具名客戶、液冷模組量產粒度及獲利連結。",
+      "reason": "櫃買市場業績發表公告說明會引用已公開財務與經營績效。新聞所述客戶 Q1 量產仍缺公司逐字原件。",
+      "sourceReadings": [
+        "3324-mops-20261119-2"
+      ]
+    },
+    {
+      "candidateCode": "3231",
+      "directionId": 1,
+      "field": "/valuation",
+      "nextEvidence": "核對本股同窗 EPS 分母、股本事件、公司展望及可比倍數。Q2／Q3 單季報值見證據表。",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "sourceReadings": [
+        "3231-mops-nov"
+      ]
+    },
+    {
+      "candidateCode": "2382",
+      "directionId": 1,
+      "field": "/valuation",
+      "nextEvidence": "核對本股同窗 EPS 分母、股本事件、公司展望及可比倍數。Q2／Q3 單季報值見證據表。",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "sourceReadings": [
+        "2382-mops-nov"
+      ]
+    },
+    {
+      "candidateCode": "2345",
+      "directionId": 2,
+      "field": "/valuation",
+      "nextEvidence": "核對本股同窗 EPS 分母、股本事件、公司展望及可比倍數。Q2／Q3 單季報值見證據表。",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "sourceReadings": [
+        "2345-mops-nov"
+      ]
+    },
+    {
+      "candidateCode": "3380",
+      "directionId": 2,
+      "field": "/valuation",
+      "nextEvidence": "核對本股同窗 EPS 分母、股本事件、公司展望及可比倍數。Q2／Q3 單季報值見證據表。",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "sourceReadings": [
+        "3380-mops-nov"
+      ]
+    },
+    {
+      "candidateCode": "3017",
+      "directionId": 3,
+      "field": "/valuation",
+      "nextEvidence": "核對本股同窗 EPS 分母、股本事件、公司展望及可比倍數。Q2／Q3 單季報值見證據表。",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "sourceReadings": [
+        "3017-mops-nov"
+      ]
+    },
+    {
+      "candidateCode": "3324",
+      "directionId": 3,
+      "field": "/valuation",
+      "nextEvidence": "核對本股同窗 EPS 分母、股本事件、公司展望及可比倍數。Q2／Q3 單季報值見證據表。",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "sourceReadings": [
+        "3324-mops-nov"
+      ]
+    },
+    {
+      "candidateCode": "2337",
+      "directionId": 4,
+      "field": "/valuation",
+      "nextEvidence": "核對本股同窗 EPS 分母、股本事件、公司展望及可比倍數。Q2／Q3 單季報值見證據表。",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "sourceReadings": [
+        "2337-mops-nov"
+      ]
+    },
+    {
+      "candidateCode": "6442",
+      "directionId": 6,
+      "field": "/valuation",
+      "nextEvidence": "核對本股同窗 EPS 分母、股本事件、公司展望及可比倍數。Q2／Q3 單季報值見證據表。",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "sourceReadings": [
+        "6442-mops-nov"
+      ]
+    },
+    {
+      "candidateCode": "3363",
+      "directionId": 6,
+      "field": "/valuation",
+      "nextEvidence": "核對本股同窗 EPS 分母、股本事件、公司展望及可比倍數。Q2／Q3 單季報值見證據表。",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "sourceReadings": [
+        "3363-mops-nov"
+      ]
+    },
+    {
+      "candidateCode": "3661",
+      "directionId": 7,
+      "field": "/valuation",
+      "nextEvidence": "核對本股同窗 EPS 分母、股本事件、公司展望及可比倍數。Q2／Q3 單季報值見證據表。",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "sourceReadings": [
+        "3661-mops-nov"
+      ]
+    },
+    {
+      "candidateCode": "3443",
+      "directionId": 7,
+      "field": "/valuation",
+      "nextEvidence": "核對本股同窗 EPS 分母、股本事件、公司展望及可比倍數。Q2／Q3 單季報值見證據表。",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "sourceReadings": [
+        "3443-mops-nov"
+      ]
+    },
+    {
+      "candidateCode": "6781",
+      "directionId": 8,
+      "field": "/valuation",
+      "nextEvidence": "核對本股同窗 EPS 分母、股本事件、公司展望及可比倍數。Q2／Q3 單季報值見證據表。",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "sourceReadings": [
+        "6781-mops-nov"
+      ]
+    },
+    {
+      "candidateCode": "6121",
+      "directionId": 8,
+      "field": "/valuation",
+      "nextEvidence": "核對本股同窗 EPS 分母、股本事件、公司展望及可比倍數。Q2／Q3 單季報值見證據表。",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "sourceReadings": [
+        "6121-mops-nov"
+      ]
+    },
+    {
+      "candidateCode": "1560",
+      "directionId": 9,
+      "field": "/valuation",
+      "nextEvidence": "核對本股同窗 EPS 分母、股本事件、公司展望及可比倍數。Q2／Q3 單季報值見證據表。",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "sourceReadings": [
+        "1560-mops-nov"
+      ]
+    },
+    {
+      "candidateCode": "8028",
+      "directionId": 9,
+      "field": "/valuation",
+      "nextEvidence": "核對本股同窗 EPS 分母、股本事件、公司展望及可比倍數。Q2／Q3 單季報值見證據表。",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "sourceReadings": [
+        "8028-mops-nov"
+      ]
+    },
+    {
+      "candidateCode": "2330",
+      "directionId": 10,
+      "field": "/valuation",
+      "nextEvidence": "核對本股同窗 EPS 分母、股本事件、公司展望及可比倍數。Q2／Q3 單季報值見證據表。",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "sourceReadings": [
+        "2330-mops-nov"
+      ]
+    },
+    {
+      "candidateCode": "3711",
+      "directionId": 10,
+      "field": "/valuation",
+      "nextEvidence": "核對本股同窗 EPS 分母、股本事件、公司展望及可比倍數。Q2／Q3 單季報值見證據表。",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "sourceReadings": [
+        "3711-mops-nov"
+      ]
+    },
+    {
+      "candidateCode": "3037",
+      "directionId": 11,
+      "field": "/valuation",
+      "nextEvidence": "核對本股同窗 EPS 分母、股本事件、公司展望及可比倍數。Q2／Q3 單季報值見證據表。",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "sourceReadings": [
+        "3037-mops-nov"
+      ]
+    },
+    {
+      "candidateCode": "8046",
+      "directionId": 11,
+      "field": "/valuation",
+      "nextEvidence": "核對本股同窗 EPS 分母、股本事件、公司展望及可比倍數。Q2／Q3 單季報值見證據表。",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "sourceReadings": [
+        "8046-mops-nov"
+      ]
+    },
+    {
+      "candidateCode": "1519",
+      "directionId": 12,
+      "field": "/valuation",
+      "nextEvidence": "核對本股同窗 EPS 分母、股本事件、公司展望及可比倍數。Q2／Q3 單季報值見證據表。",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "sourceReadings": [
+        "1519-mops-nov"
+      ]
+    },
+    {
+      "candidateCode": "1503",
+      "directionId": 12,
+      "field": "/valuation",
+      "nextEvidence": "核對本股同窗 EPS 分母、股本事件、公司展望及可比倍數。Q2／Q3 單季報值見證據表。",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "sourceReadings": [
+        "1503-mops-nov"
+      ]
+    },
+    {
+      "candidateCode": "2404",
+      "directionId": 13,
+      "field": "/valuation",
+      "nextEvidence": "核對本股同窗 EPS 分母、股本事件、公司展望及可比倍數。Q2／Q3 單季報值見證據表。",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "sourceReadings": [
+        "2404-mops-nov"
+      ]
+    },
+    {
+      "candidateCode": "6196",
+      "directionId": 13,
+      "field": "/valuation",
+      "nextEvidence": "核對本股同窗 EPS 分母、股本事件、公司展望及可比倍數。Q2／Q3 單季報值見證據表。",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "sourceReadings": [
+        "6196-mops-nov"
+      ]
+    },
+    {
+      "candidateCode": "2327",
+      "directionId": 14,
+      "field": "/valuation",
+      "nextEvidence": "核對本股同窗 EPS 分母、股本事件、公司展望及可比倍數。Q2／Q3 單季報值見證據表。",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "sourceReadings": [
+        "2327-mops-nov"
+      ]
+    },
+    {
+      "candidateCode": "2492",
+      "directionId": 14,
+      "field": "/valuation",
+      "nextEvidence": "核對本股同窗 EPS 分母、股本事件、公司展望及可比倍數。Q2／Q3 單季報值見證據表。",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "sourceReadings": [
+        "2492-mops-nov"
+      ]
+    },
+    {
+      "candidateCode": "6446",
+      "directionId": 15,
+      "field": "/valuation",
+      "nextEvidence": "核對本股同窗 EPS 分母、股本事件、公司展望及可比倍數。Q2／Q3 單季報值見證據表。",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "sourceReadings": [
+        "6446-mops-nov"
+      ]
+    },
+    {
+      "candidateCode": "6472",
+      "directionId": 15,
+      "field": "/valuation",
+      "nextEvidence": "核對本股同窗 EPS 分母、股本事件、公司展望及可比倍數。Q2／Q3 單季報值見證據表。",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "sourceReadings": [
+        "6472-mops-nov"
+      ]
+    },
+    {
+      "candidateCode": "2883",
+      "directionId": 16,
+      "field": "/financial/2026Q3/netRevenue",
+      "nextEvidence": "11/30 後取合併單季淨收益、淨利、EPS 與同季 BVPS 原件。",
+      "reason": "金融股待 11/30 後回查 Q3 申報及補正。",
+      "sourceReadings": []
+    },
+    {
+      "candidateCode": "2883",
+      "directionId": 16,
+      "field": "/financial/2026Q3/netProfit",
+      "nextEvidence": "11/30 後取合併單季淨收益、淨利、EPS 與同季 BVPS 原件。",
+      "reason": "金融股待 11/30 後回查 Q3 申報及補正。",
+      "sourceReadings": []
+    },
+    {
+      "candidateCode": "2883",
+      "directionId": 16,
+      "field": "/financial/2026Q3/eps",
+      "nextEvidence": "11/30 後取合併單季淨收益、淨利、EPS 與同季 BVPS 原件。",
+      "reason": "金融股待 11/30 後回查 Q3 申報及補正。",
+      "sourceReadings": []
+    },
+    {
+      "candidateCode": "2883",
+      "directionId": 16,
+      "field": "/financial/2026Q3/bvps",
+      "nextEvidence": "11/30 後取合併單季淨收益、淨利、EPS 與同季 BVPS 原件。",
+      "reason": "金融股待 11/30 後回查 Q3 申報及補正。",
+      "sourceReadings": []
+    },
+    {
+      "candidateCode": "2883",
+      "directionId": 16,
+      "field": "/financial/post1130Recheck",
+      "nextEvidence": "11/30 後取合併單季淨收益、淨利、EPS 與同季 BVPS 原件。",
+      "reason": "金融股待 11/30 後回查 Q3 申報及補正。",
+      "sourceReadings": []
+    },
+    {
+      "candidateCode": "2882",
+      "directionId": 16,
+      "field": "/financial/2026Q3/netRevenue",
+      "nextEvidence": "11/30 後取合併單季淨收益、淨利、EPS 與同季 BVPS 原件。",
+      "reason": "金融股待 11/30 後回查 Q3 申報及補正。",
+      "sourceReadings": []
+    },
+    {
+      "candidateCode": "2882",
+      "directionId": 16,
+      "field": "/financial/2026Q3/netProfit",
+      "nextEvidence": "11/30 後取合併單季淨收益、淨利、EPS 與同季 BVPS 原件。",
+      "reason": "金融股待 11/30 後回查 Q3 申報及補正。",
+      "sourceReadings": []
+    },
+    {
+      "candidateCode": "2882",
+      "directionId": 16,
+      "field": "/financial/2026Q3/eps",
+      "nextEvidence": "11/30 後取合併單季淨收益、淨利、EPS 與同季 BVPS 原件。",
+      "reason": "金融股待 11/30 後回查 Q3 申報及補正。",
+      "sourceReadings": []
+    },
+    {
+      "candidateCode": "2882",
+      "directionId": 16,
+      "field": "/financial/2026Q3/bvps",
+      "nextEvidence": "11/30 後取合併單季淨收益、淨利、EPS 與同季 BVPS 原件。",
+      "reason": "金融股待 11/30 後回查 Q3 申報及補正。",
+      "sourceReadings": []
+    },
+    {
+      "candidateCode": "2882",
+      "directionId": 16,
+      "field": "/financial/post1130Recheck",
+      "nextEvidence": "11/30 後取合併單季淨收益、淨利、EPS 與同季 BVPS 原件。",
+      "reason": "金融股待 11/30 後回查 Q3 申報及補正。",
+      "sourceReadings": []
+    },
+    {
+      "candidateCode": "3029",
+      "directionId": 17,
+      "field": "/valuation",
+      "nextEvidence": "核對本股同窗 EPS 分母、股本事件、公司展望及可比倍數。Q2／Q3 單季報值見證據表。",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "sourceReadings": [
+        "3029-mops-nov"
+      ]
+    },
+    {
+      "candidateCode": "2453",
+      "directionId": 17,
+      "field": "/valuation",
+      "nextEvidence": "核對本股同窗 EPS 分母、股本事件、公司展望及可比倍數。Q2／Q3 單季報值見證據表。",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "sourceReadings": [
+        "2453-mops-nov"
+      ]
+    },
+    {
+      "candidateCode": "6782",
+      "directionId": 18,
+      "field": "/valuation",
+      "nextEvidence": "核對本股同窗 EPS 分母、股本事件、公司展望及可比倍數。Q2／Q3 單季報值見證據表。",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "sourceReadings": [
+        "6782-mops-nov"
+      ]
+    },
+    {
+      "candidateCode": "1565",
+      "directionId": 18,
+      "field": "/valuation",
+      "nextEvidence": "核對本股同窗 EPS 分母、股本事件、公司展望及可比倍數。Q2／Q3 單季報值見證據表。",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "sourceReadings": [
+        "1565-mops-nov"
+      ]
+    },
+    {
+      "candidateCode": "1301",
+      "directionId": 19,
+      "field": "/valuation",
+      "nextEvidence": "核對本股同窗 EPS 分母、股本事件、公司展望及可比倍數。Q2／Q3 單季報值見證據表。",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "sourceReadings": [
+        "1301-mops-nov"
+      ]
+    },
+    {
+      "candidateCode": "3491",
+      "directionId": 20,
+      "field": "/valuation",
+      "nextEvidence": "核對本股同窗 EPS 分母、股本事件、公司展望及可比倍數。Q2／Q3 單季報值見證據表。",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "sourceReadings": [
+        "3491-mops-nov"
+      ]
+    },
+    {
+      "candidateCode": "6285",
+      "directionId": 20,
+      "field": "/valuation",
+      "nextEvidence": "核對本股同窗 EPS 分母、股本事件、公司展望及可比倍數。Q2／Q3 單季報值見證據表。",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "sourceReadings": [
+        "6285-mops-nov"
+      ]
+    },
+    {
+      "candidateCode": "1560",
+      "directionId": 9,
+      "field": "/factors/缺",
+      "nextEvidence": "11 月 25 日法說查同規格訂單、實際交付、逾交期未交量。",
+      "reason": "12 吋再生晶圓月產能達 40 萬片且滿載，供給數字未對上同期未交量或訂單交期。",
+      "sourceReadings": [
+        "1560-kinik-q3",
+        "1560-ajax-calendar-115-11"
+      ]
+    },
+    {
+      "candidateCode": "1560",
+      "directionId": 9,
+      "field": "/catalyst",
+      "nextEvidence": "年底實績後查 2027Q1 是否新增具名產能或交付與獲利，依下一次公司更新追查。",
+      "reason": "中砂 12 吋再生擴產的簡報時間為 2027Q3，鑽石碟有 2026 年底及 2027 年底目標。",
+      "sourceReadings": [
+        "1560-kinik-q3",
+        "1560-ajax-calendar-115-11"
+      ]
+    },
+    {
+      "candidateCode": "3661",
+      "directionId": 7,
+      "field": "/catalyst",
+      "nextEvidence": "追下一次法說所列 N2 定案、量產或 N3 具名交付與同期獲利。",
+      "reason": "世芯 N3 加速器已大量出貨，2027 年仍預期為主要來源；N2 即將定案則沒有 Q1 公告日期。",
+      "sourceReadings": [
+        "3661-deck-20261106m001"
+      ]
+    },
+    {
+      "candidateCode": "8028",
+      "directionId": 9,
+      "field": "/catalyst",
+      "nextEvidence": "往下查 37.5 μm 和中港同一專案有無第一季的研發結案、交付及獲利原件。",
+      "reason": "2027 年薄化研發完成只給年份，中港新廠預計 2027 年底投產。",
+      "sourceReadings": [
+        "8028-deck-20261118m001"
+      ]
+    },
+    {
+      "candidateCode": "8028",
+      "directionId": 9,
+      "field": "/factors/財/level",
+      "nextEvidence": "讀同兩季發行者會計附註，確認公司是否沒有應合併子公司，再由獨立覆核者判定。",
+      "reason": "公司財報頁近年均標個別。RS-53 已取得 2026Q2／Q3 個別單季，尚無兩期合併範圍與同 rubric 的獨立確認。",
+      "sourceReadings": [
+        "8028-psi-financial"
+      ]
+    },
+    {
+      "candidateCode": "2382",
+      "directionId": 1,
+      "field": "/catalyst",
+      "nextEvidence": "11 月 23 日起的公開投資人行程後，找公司公布的 Q&A 或具名平台出貨時程。",
+      "reason": "廣達 MOPS 十一月簡報是財務成果，未確認 Vera Rubin 具名量產季度。媒體傳述仍待公司原件。",
+      "sourceReadings": [
+        "2382-deck-20261111m001"
+      ]
+    },
+    {
+      "candidateCode": "3017",
+      "directionId": 3,
+      "field": "/catalyst",
+      "nextEvidence": "11 月 26 日台新投資論壇後找公司新增簡報或影音，查 ASIC 液冷量產與獲利。",
+      "reason": "奇鋐 11 月公司簡報提供產品與應用營收及財報，未列出 2027Q1 具名液冷客戶交付驗收。",
+      "sourceReadings": [
+        "3017-deck-20261110m001"
+      ]
+    }
+  ]
+}
