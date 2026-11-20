@@ -1,0 +1,3910 @@
+{
+  "directions": [
+    {
+      "businessDefinition": "接受客戶委託設計、製造與整合伺服器及其系統，不把一般電腦零組件直接算成伺服器ODM。",
+      "candidates": [
+        {
+          "code": "3231",
+          "dependencyRefs": [
+            {
+              "path": "research/docs/imap/rotation/rs54/v2/missing-evidence.json",
+              "sha256": "7a43aef8e81a3e151177f56108bf2d855185772eebc77850ab8851f80fd4d766"
+            }
+          ],
+          "duplicateDirectionIds": [],
+          "evidenceRefs": [
+            {
+              "path": "research/docs/imap/rotation/pools/evidence/business-3231.pdf.gz",
+              "sha256": "8e7d170db97fbabeb2fe690eeb21234afdb05c6b76af788409ade5972a51e421"
+            }
+          ],
+          "exposureRefs": [],
+          "exposureStatus": "pending",
+          "market": "TWSE",
+          "name": "緯創",
+          "ownerPoolRuling": {
+            "ref": null,
+            "status": "pending"
+          },
+          "peerDependencies": {
+            "contractRef": {
+              "path": "research/docs/imap/rotation/qa/README.md",
+              "sha256": "3db6d6975a6b60a206099680460a5d761444374cb8fb5f304f7ac876f7ff43a8"
+            },
+            "peers": [],
+            "reason": "同窗估值分支及依賴待核。",
+            "status": "pending"
+          },
+          "qualification": "2025關係企業營業報告列緯創集團的伺服器及消費電子製造事業，包含WMX等製造據點，具備伺服器製造業務。",
+          "research": {
+            "approvedAt": null,
+            "availableAt": null,
+            "catalystRef": null,
+            "contractRef": {
+              "path": "research/docs/imap/rotation/P4-HANDOFF.md",
+              "sha256": "5501b61ae8c5fcfb0643b7754f6e99bab645586143642c7aba0bbb6d93e584f8"
+            },
+            "effectiveFrom": null,
+            "factorsRef": null,
+            "fieldEvidence": [],
+            "headlineTemplateRef": null,
+            "invalidatedAt": null,
+            "locator": null,
+            "missingFields": [
+              "/qualification/validUntil",
+              "/factors/缺",
+              "/factors/漲",
+              "/valuation",
+              "/catalyst",
+              "/headlineTemplate",
+              "/factors/財/validity",
+              "/independentReview",
+              "/researchApproval/approvedAt",
+              "/researchApproval/effectiveFrom",
+              "/availableAt",
+              "/peerDependencies"
+            ],
+            "producedAt": null,
+            "researchVersionSha": null,
+            "revalidationEvents": [
+              "新季財報",
+              "財報補正或重編",
+              "估值窗口不符",
+              "重大公司業務變動"
+            ],
+            "reviewAvailableAt": null,
+            "status": "pending",
+            "valuationInputsRef": null
+          },
+          "researchSliceRef": {
+            "path": "research/docs/imap/rotation/rs54/v2/research-slices.json",
+            "sha256": "6cfc3000f7b43bf1a00f87edd5c1daa33d7733f5b963739f0576e97d3c028480"
+          },
+          "reviewRefs": null,
+          "validity": null
+        },
+        {
+          "code": "2382",
+          "dependencyRefs": [
+            {
+              "path": "research/docs/imap/rotation/rs54/v2/missing-evidence.json",
+              "sha256": "7a43aef8e81a3e151177f56108bf2d855185772eebc77850ab8851f80fd4d766"
+            }
+          ],
+          "duplicateDirectionIds": [],
+          "evidenceRefs": [
+            {
+              "path": "research/docs/imap/rotation/pools/evidence/business-2382.html.gz",
+              "sha256": "b685f93239072d6047f843902931ab2cf6eed38d06836144a69112d885143a77"
+            }
+          ],
+          "exposureRefs": [],
+          "exposureStatus": "pending",
+          "market": "TWSE",
+          "name": "廣達",
+          "ownerPoolRuling": {
+            "ref": null,
+            "status": "pending"
+          },
+          "peerDependencies": {
+            "contractRef": {
+              "path": "research/docs/imap/rotation/qa/README.md",
+              "sha256": "3db6d6975a6b60a206099680460a5d761444374cb8fb5f304f7ac876f7ff43a8"
+            },
+            "peers": [],
+            "reason": "同窗估值分支及依賴待核。",
+            "status": "pending"
+          },
+          "qualification": "官網伺服器產品頁明列資料中心伺服器、儲存設備、網路交換機，並提供研發、製造與整合服務。",
+          "research": {
+            "approvedAt": null,
+            "availableAt": null,
+            "catalystRef": null,
+            "contractRef": {
+              "path": "research/docs/imap/rotation/P4-HANDOFF.md",
+              "sha256": "5501b61ae8c5fcfb0643b7754f6e99bab645586143642c7aba0bbb6d93e584f8"
+            },
+            "effectiveFrom": null,
+            "factorsRef": null,
+            "fieldEvidence": [],
+            "headlineTemplateRef": null,
+            "invalidatedAt": null,
+            "locator": null,
+            "missingFields": [
+              "/qualification/validUntil",
+              "/factors/轉",
+              "/factors/缺",
+              "/factors/漲",
+              "/valuation",
+              "/catalyst",
+              "/headlineTemplate",
+              "/factors/財/validity",
+              "/independentReview",
+              "/researchApproval/approvedAt",
+              "/researchApproval/effectiveFrom",
+              "/availableAt",
+              "/peerDependencies"
+            ],
+            "producedAt": null,
+            "researchVersionSha": null,
+            "revalidationEvents": [
+              "新季財報",
+              "財報補正或重編",
+              "估值窗口不符",
+              "重大公司業務變動"
+            ],
+            "reviewAvailableAt": null,
+            "status": "pending",
+            "valuationInputsRef": null
+          },
+          "researchSliceRef": {
+            "path": "research/docs/imap/rotation/rs54/v2/research-slices.json",
+            "sha256": "6cfc3000f7b43bf1a00f87edd5c1daa33d7733f5b963739f0576e97d3c028480"
+          },
+          "reviewRefs": null,
+          "validity": null
+        }
+      ],
+      "comparisonLimit": "以伺服器ODM／系統製造為共同業務；兩家公司都另有筆電等產品，資料中心／AI伺服器收入須各自補研究。",
+      "comparisonStatus": "pending",
+      "competition": "disabled",
+      "competitionReason": "逐股研究與採用仍缺。以伺服器ODM／系統製造為共同業務；兩家公司都另有筆電等產品，資料中心／AI伺服器收入須各自補研究。",
+      "definitionVersion": "b5c7005494933289973dd400322a1d121eb79e1e",
+      "directionId": 1,
+      "initialSeed": "3231",
+      "name": "ODM／伺服器",
+      "seed": {
+        "baselineRef": {
+          "path": "rotation-baseline.json",
+          "sha256": "dd76c0ec560bc56841355d55e5d0403e478f5b7b0baa913fd92cae877a6d5d06"
+        },
+        "code": "3231",
+        "effectiveFrom": null,
+        "market": "TWSE",
+        "ownerRef": null,
+        "status": "pending"
+      },
+      "seedRef": {
+        "path": "rotation-seed.json",
+        "sha256": "36b25109d39ff6c704ef522f3dde2563e605b29acbcc707805718198905ccc8c"
+      }
+    },
+    {
+      "businessDefinition": "供應資料中心或企業網路使用的高速乙太網路交換器；與一般家用路由器分開。",
+      "candidates": [
+        {
+          "code": "2345",
+          "dependencyRefs": [
+            {
+              "path": "research/docs/imap/rotation/rs54/v2/missing-evidence.json",
+              "sha256": "7a43aef8e81a3e151177f56108bf2d855185772eebc77850ab8851f80fd4d766"
+            }
+          ],
+          "duplicateDirectionIds": [],
+          "evidenceRefs": [
+            {
+              "path": "research/docs/imap/rotation/pools/evidence/business-2345.pdf.gz",
+              "sha256": "01d7cec821cb85d1f2a4ed844f0a20c6654c6c592f75c840d66ddef1c247d464"
+            }
+          ],
+          "exposureRefs": [],
+          "exposureStatus": "pending",
+          "market": "TWSE",
+          "name": "智邦",
+          "ownerPoolRuling": {
+            "ref": null,
+            "status": "pending"
+          },
+          "peerDependencies": {
+            "contractRef": {
+              "path": "research/docs/imap/rotation/qa/README.md",
+              "sha256": "3db6d6975a6b60a206099680460a5d761444374cb8fb5f304f7ac876f7ff43a8"
+            },
+            "peers": [],
+            "reason": "同窗估值分支及依賴待核。",
+            "status": "pending"
+          },
+          "qualification": "2024年報目前商品清單明列200G／400G／800G資料中心交換器，並說明高密度100G／400G產品擴產，具有高速交換器業務。",
+          "research": {
+            "approvedAt": null,
+            "availableAt": null,
+            "catalystRef": null,
+            "contractRef": {
+              "path": "research/docs/imap/rotation/P4-HANDOFF.md",
+              "sha256": "5501b61ae8c5fcfb0643b7754f6e99bab645586143642c7aba0bbb6d93e584f8"
+            },
+            "effectiveFrom": null,
+            "factorsRef": null,
+            "fieldEvidence": [],
+            "headlineTemplateRef": null,
+            "invalidatedAt": null,
+            "locator": null,
+            "missingFields": [
+              "/qualification/validUntil",
+              "/factors/轉",
+              "/factors/缺",
+              "/factors/漲",
+              "/valuation",
+              "/catalyst",
+              "/headlineTemplate",
+              "/factors/財/validity",
+              "/independentReview",
+              "/researchApproval/approvedAt",
+              "/researchApproval/effectiveFrom",
+              "/availableAt",
+              "/peerDependencies"
+            ],
+            "producedAt": null,
+            "researchVersionSha": null,
+            "revalidationEvents": [
+              "新季財報",
+              "財報補正或重編",
+              "估值窗口不符",
+              "重大公司業務變動"
+            ],
+            "reviewAvailableAt": null,
+            "status": "pending",
+            "valuationInputsRef": null
+          },
+          "researchSliceRef": {
+            "path": "research/docs/imap/rotation/rs54/v2/research-slices.json",
+            "sha256": "6cfc3000f7b43bf1a00f87edd5c1daa33d7733f5b963739f0576e97d3c028480"
+          },
+          "reviewRefs": null,
+          "validity": null
+        },
+        {
+          "code": "3380",
+          "dependencyRefs": [
+            {
+              "path": "research/docs/imap/rotation/rs54/v2/missing-evidence.json",
+              "sha256": "7a43aef8e81a3e151177f56108bf2d855185772eebc77850ab8851f80fd4d766"
+            }
+          ],
+          "duplicateDirectionIds": [],
+          "evidenceRefs": [
+            {
+              "path": "research/docs/imap/rotation/pools/evidence/business-3380.html.gz",
+              "sha256": "8b66d7edbe06612640227559a9bb3895edb541afd75e908d8eeb09f545574727"
+            }
+          ],
+          "exposureRefs": [],
+          "exposureStatus": "pending",
+          "market": "TWSE",
+          "name": "明泰",
+          "ownerPoolRuling": {
+            "ref": null,
+            "status": "pending"
+          },
+          "peerDependencies": {
+            "contractRef": {
+              "path": "research/docs/imap/rotation/qa/README.md",
+              "sha256": "3db6d6975a6b60a206099680460a5d761444374cb8fb5f304f7ac876f7ff43a8"
+            },
+            "peers": [],
+            "reason": "同窗估值分支及依賴待核。",
+            "status": "pending"
+          },
+          "qualification": "資料中心產品頁列出100G、400G及800G乙太交換器型號，具有同方向的交換器產品線。",
+          "research": {
+            "approvedAt": null,
+            "availableAt": null,
+            "catalystRef": null,
+            "contractRef": {
+              "path": "research/docs/imap/rotation/P4-HANDOFF.md",
+              "sha256": "5501b61ae8c5fcfb0643b7754f6e99bab645586143642c7aba0bbb6d93e584f8"
+            },
+            "effectiveFrom": null,
+            "factorsRef": null,
+            "fieldEvidence": [],
+            "headlineTemplateRef": null,
+            "invalidatedAt": null,
+            "locator": null,
+            "missingFields": [
+              "/qualification/validUntil",
+              "/factors/轉",
+              "/factors/缺",
+              "/factors/漲",
+              "/valuation",
+              "/catalyst",
+              "/headlineTemplate",
+              "/factors/財/validity",
+              "/independentReview",
+              "/researchApproval/approvedAt",
+              "/researchApproval/effectiveFrom",
+              "/availableAt",
+              "/peerDependencies"
+            ],
+            "producedAt": null,
+            "researchVersionSha": null,
+            "revalidationEvents": [
+              "新季財報",
+              "財報補正或重編",
+              "估值窗口不符",
+              "重大公司業務變動"
+            ],
+            "reviewAvailableAt": null,
+            "status": "pending",
+            "valuationInputsRef": null
+          },
+          "researchSliceRef": {
+            "path": "research/docs/imap/rotation/rs54/v2/research-slices.json",
+            "sha256": "6cfc3000f7b43bf1a00f87edd5c1daa33d7733f5b963739f0576e97d3c028480"
+          },
+          "reviewRefs": null,
+          "validity": null
+        }
+      ],
+      "comparisonLimit": "共同產品是高速資料中心／企業乙太交換器；速率、客戶與交換器收入占比未完整拆分，不把目錄列示當成所有世代已量產。",
+      "comparisonStatus": "pending",
+      "competition": "disabled",
+      "competitionReason": "逐股研究與採用仍缺。共同產品是高速資料中心／企業乙太交換器；速率、客戶與交換器收入占比未完整拆分，不把目錄列示當成所有世代已量產。",
+      "definitionVersion": "b5c7005494933289973dd400322a1d121eb79e1e",
+      "directionId": 2,
+      "initialSeed": "2345",
+      "name": "高速交換器",
+      "seed": {
+        "baselineRef": {
+          "path": "rotation-baseline.json",
+          "sha256": "dd76c0ec560bc56841355d55e5d0403e478f5b7b0baa913fd92cae877a6d5d06"
+        },
+        "code": "2345",
+        "effectiveFrom": null,
+        "market": "TWSE",
+        "ownerRef": null,
+        "status": "pending"
+      },
+      "seedRef": {
+        "path": "rotation-seed.json",
+        "sha256": "36b25109d39ff6c704ef522f3dde2563e605b29acbcc707805718198905ccc8c"
+      }
+    },
+    {
+      "businessDefinition": "供應電子設備使用的風扇、散熱模組、熱管、均熱板或液冷系統。",
+      "candidates": [
+        {
+          "code": "3017",
+          "dependencyRefs": [
+            {
+              "path": "research/docs/imap/rotation/rs54/v2/missing-evidence.json",
+              "sha256": "7a43aef8e81a3e151177f56108bf2d855185772eebc77850ab8851f80fd4d766"
+            }
+          ],
+          "duplicateDirectionIds": [],
+          "evidenceRefs": [
+            {
+              "path": "research/docs/imap/rotation/pools/evidence/business-3017.html.gz",
+              "sha256": "ddf2514a4bcc1dff78a3b4d41c701ab618b171bafa9bd8ba8e5c26fc76a00d22"
+            }
+          ],
+          "exposureRefs": [],
+          "exposureStatus": "pending",
+          "market": "TWSE",
+          "name": "奇鋐",
+          "ownerPoolRuling": {
+            "ref": null,
+            "status": "pending"
+          },
+          "peerDependencies": {
+            "contractRef": {
+              "path": "research/docs/imap/rotation/qa/README.md",
+              "sha256": "3db6d6975a6b60a206099680460a5d761444374cb8fb5f304f7ac876f7ff43a8"
+            },
+            "peers": [],
+            "reason": "同窗估值分支及依賴待核。",
+            "status": "pending"
+          },
+          "qualification": "公司自述為整體散熱方案供應者，提供散熱模擬、設計及製造，產品含風扇與散熱方案。",
+          "research": {
+            "approvedAt": null,
+            "availableAt": null,
+            "catalystRef": null,
+            "contractRef": {
+              "path": "research/docs/imap/rotation/P4-HANDOFF.md",
+              "sha256": "5501b61ae8c5fcfb0643b7754f6e99bab645586143642c7aba0bbb6d93e584f8"
+            },
+            "effectiveFrom": null,
+            "factorsRef": null,
+            "fieldEvidence": [],
+            "headlineTemplateRef": null,
+            "invalidatedAt": null,
+            "locator": null,
+            "missingFields": [
+              "/qualification/validUntil",
+              "/factors/轉",
+              "/factors/缺",
+              "/factors/漲",
+              "/valuation",
+              "/catalyst",
+              "/headlineTemplate",
+              "/factors/財/validity",
+              "/independentReview",
+              "/researchApproval/approvedAt",
+              "/researchApproval/effectiveFrom",
+              "/availableAt",
+              "/peerDependencies"
+            ],
+            "producedAt": null,
+            "researchVersionSha": null,
+            "revalidationEvents": [
+              "新季財報",
+              "財報補正或重編",
+              "估值窗口不符",
+              "重大公司業務變動"
+            ],
+            "reviewAvailableAt": null,
+            "status": "pending",
+            "valuationInputsRef": null
+          },
+          "researchSliceRef": {
+            "path": "research/docs/imap/rotation/rs54/v2/research-slices.json",
+            "sha256": "6cfc3000f7b43bf1a00f87edd5c1daa33d7733f5b963739f0576e97d3c028480"
+          },
+          "reviewRefs": null,
+          "validity": null
+        },
+        {
+          "code": "3324",
+          "dependencyRefs": [
+            {
+              "path": "research/docs/imap/rotation/rs54/v2/missing-evidence.json",
+              "sha256": "7a43aef8e81a3e151177f56108bf2d855185772eebc77850ab8851f80fd4d766"
+            }
+          ],
+          "duplicateDirectionIds": [],
+          "evidenceRefs": [
+            {
+              "path": "research/docs/imap/rotation/pools/evidence/business-3324.html.gz",
+              "sha256": "e5abc3cf0314a1f366131956d933171e5f3290e9d4699fc5a73b0c115e41a900"
+            }
+          ],
+          "exposureRefs": [],
+          "exposureStatus": "pending",
+          "market": "TPEx",
+          "name": "雙鴻",
+          "ownerPoolRuling": {
+            "ref": null,
+            "status": "pending"
+          },
+          "peerDependencies": {
+            "contractRef": {
+              "path": "research/docs/imap/rotation/qa/README.md",
+              "sha256": "3db6d6975a6b60a206099680460a5d761444374cb8fb5f304f7ac876f7ff43a8"
+            },
+            "peers": [],
+            "reason": "同窗估值分支及依賴待核。",
+            "status": "pending"
+          },
+          "qualification": "官方產品分類API列出AI GPU氣冷／水冷、散熱模組、熱管與均溫板等產品，屬散熱業務。",
+          "research": {
+            "approvedAt": null,
+            "availableAt": null,
+            "catalystRef": null,
+            "contractRef": {
+              "path": "research/docs/imap/rotation/P4-HANDOFF.md",
+              "sha256": "5501b61ae8c5fcfb0643b7754f6e99bab645586143642c7aba0bbb6d93e584f8"
+            },
+            "effectiveFrom": null,
+            "factorsRef": null,
+            "fieldEvidence": [],
+            "headlineTemplateRef": null,
+            "invalidatedAt": null,
+            "locator": null,
+            "missingFields": [
+              "/qualification/validUntil",
+              "/factors/轉",
+              "/factors/缺",
+              "/factors/漲",
+              "/valuation",
+              "/catalyst",
+              "/headlineTemplate",
+              "/factors/財/validity",
+              "/independentReview",
+              "/researchApproval/approvedAt",
+              "/researchApproval/effectiveFrom",
+              "/availableAt",
+              "/peerDependencies"
+            ],
+            "producedAt": null,
+            "researchVersionSha": null,
+            "revalidationEvents": [
+              "新季財報",
+              "財報補正或重編",
+              "估值窗口不符",
+              "重大公司業務變動"
+            ],
+            "reviewAvailableAt": null,
+            "status": "pending",
+            "valuationInputsRef": null
+          },
+          "researchSliceRef": {
+            "path": "research/docs/imap/rotation/rs54/v2/research-slices.json",
+            "sha256": "6cfc3000f7b43bf1a00f87edd5c1daa33d7733f5b963739f0576e97d3c028480"
+          },
+          "reviewRefs": null,
+          "validity": null
+        }
+      ],
+      "comparisonLimit": "涵蓋風扇與氣冷、液冷等散熱產品；液冷／伺服器收入比重未逐家拆分，不把整家公司視為純液冷。",
+      "comparisonStatus": "pending",
+      "competition": "disabled",
+      "competitionReason": "逐股研究與採用仍缺。涵蓋風扇與氣冷、液冷等散熱產品；液冷／伺服器收入比重未逐家拆分，不把整家公司視為純液冷。",
+      "definitionVersion": "b5c7005494933289973dd400322a1d121eb79e1e",
+      "directionId": 3,
+      "initialSeed": "3017",
+      "name": "散熱",
+      "seed": {
+        "baselineRef": {
+          "path": "rotation-baseline.json",
+          "sha256": "dd76c0ec560bc56841355d55e5d0403e478f5b7b0baa913fd92cae877a6d5d06"
+        },
+        "code": "3017",
+        "effectiveFrom": null,
+        "market": "TWSE",
+        "ownerRef": null,
+        "status": "pending"
+      },
+      "seedRef": {
+        "path": "rotation-seed.json",
+        "sha256": "36b25109d39ff6c704ef522f3dde2563e605b29acbcc707805718198905ccc8c"
+      }
+    },
+    {
+      "businessDefinition": "設計、製造並銷售NOR快閃記憶體或一般DRAM；NOR與DRAM的產品及景氣差異須揭露。",
+      "candidates": [
+        {
+          "code": "2344",
+          "dependencyRefs": [
+            {
+              "path": "research/docs/imap/rotation/rs54/v2/missing-evidence.json",
+              "sha256": "7a43aef8e81a3e151177f56108bf2d855185772eebc77850ab8851f80fd4d766"
+            }
+          ],
+          "duplicateDirectionIds": [],
+          "evidenceRefs": [
+            {
+              "path": "research/docs/imap/rotation/pools/evidence/business-2344.html.gz",
+              "sha256": "ba12290f24ca7c587fa7351e689baa4669a96bb41c0cd6508ebd825c9c911185"
+            }
+          ],
+          "exposureRefs": [],
+          "exposureStatus": "pending",
+          "market": "TWSE",
+          "name": "華邦電",
+          "ownerPoolRuling": {
+            "ref": null,
+            "status": "pending"
+          },
+          "peerDependencies": {
+            "contractRef": {
+              "path": "research/docs/imap/rotation/qa/README.md",
+              "sha256": "3db6d6975a6b60a206099680460a5d761444374cb8fb5f304f7ac876f7ff43a8"
+            },
+            "peers": [],
+            "reason": "同窗估值分支及依賴待核。",
+            "status": "pending"
+          },
+          "qualification": "官網有QSPI NOR快閃記憶體產品規格與型號；以NOR共同產品支持提名。",
+          "research": {
+            "approvedAt": null,
+            "availableAt": null,
+            "catalystRef": null,
+            "contractRef": {
+              "path": "research/docs/imap/rotation/P4-HANDOFF.md",
+              "sha256": "5501b61ae8c5fcfb0643b7754f6e99bab645586143642c7aba0bbb6d93e584f8"
+            },
+            "effectiveFrom": null,
+            "factorsRef": null,
+            "fieldEvidence": [],
+            "headlineTemplateRef": null,
+            "invalidatedAt": null,
+            "locator": null,
+            "missingFields": [
+              "/qualification/validUntil",
+              "/valuation",
+              "/catalyst",
+              "/headlineTemplate",
+              "/factors/財/validity",
+              "/independentReview",
+              "/researchApproval/approvedAt",
+              "/researchApproval/effectiveFrom",
+              "/availableAt",
+              "/peerDependencies"
+            ],
+            "producedAt": null,
+            "researchVersionSha": null,
+            "revalidationEvents": [
+              "新季財報",
+              "財報補正或重編",
+              "估值窗口不符",
+              "重大公司業務變動"
+            ],
+            "reviewAvailableAt": null,
+            "status": "pending",
+            "valuationInputsRef": null
+          },
+          "researchSliceRef": {
+            "path": "research/docs/imap/rotation/rs54/v2/research-slices.json",
+            "sha256": "6cfc3000f7b43bf1a00f87edd5c1daa33d7733f5b963739f0576e97d3c028480"
+          },
+          "reviewRefs": null,
+          "validity": null
+        },
+        {
+          "code": "2337",
+          "dependencyRefs": [
+            {
+              "path": "research/docs/imap/rotation/rs54/v2/missing-evidence.json",
+              "sha256": "7a43aef8e81a3e151177f56108bf2d855185772eebc77850ab8851f80fd4d766"
+            }
+          ],
+          "duplicateDirectionIds": [],
+          "evidenceRefs": [
+            {
+              "path": "research/docs/imap/rotation/pools/evidence/business-2337.html.gz",
+              "sha256": "f0f3c502d0bcd77a9c17f24c7395136ddf7f93ef38c837c13d1af58a8c85f375"
+            }
+          ],
+          "exposureRefs": [],
+          "exposureStatus": "pending",
+          "market": "TWSE",
+          "name": "旺宏",
+          "ownerPoolRuling": {
+            "ref": null,
+            "status": "pending"
+          },
+          "peerDependencies": {
+            "contractRef": {
+              "path": "research/docs/imap/rotation/qa/README.md",
+              "sha256": "3db6d6975a6b60a206099680460a5d761444374cb8fb5f304f7ac876f7ff43a8"
+            },
+            "peers": [],
+            "reason": "同窗估值分支及依賴待核。",
+            "status": "pending"
+          },
+          "qualification": "公司簡介明列自行研發與製造的NOR Flash、NAND Flash、ROM，與華邦電具有NOR共同業務。",
+          "research": {
+            "approvedAt": null,
+            "availableAt": null,
+            "catalystRef": null,
+            "contractRef": {
+              "path": "research/docs/imap/rotation/P4-HANDOFF.md",
+              "sha256": "5501b61ae8c5fcfb0643b7754f6e99bab645586143642c7aba0bbb6d93e584f8"
+            },
+            "effectiveFrom": null,
+            "factorsRef": null,
+            "fieldEvidence": [],
+            "headlineTemplateRef": null,
+            "invalidatedAt": null,
+            "locator": null,
+            "missingFields": [
+              "/qualification/validUntil",
+              "/factors/轉",
+              "/factors/漲",
+              "/valuation",
+              "/catalyst",
+              "/headlineTemplate",
+              "/factors/財/validity",
+              "/independentReview",
+              "/researchApproval/approvedAt",
+              "/researchApproval/effectiveFrom",
+              "/availableAt",
+              "/peerDependencies"
+            ],
+            "producedAt": null,
+            "researchVersionSha": null,
+            "revalidationEvents": [
+              "新季財報",
+              "財報補正或重編",
+              "估值窗口不符",
+              "重大公司業務變動"
+            ],
+            "reviewAvailableAt": null,
+            "status": "pending",
+            "valuationInputsRef": null
+          },
+          "researchSliceRef": {
+            "path": "research/docs/imap/rotation/rs54/v2/research-slices.json",
+            "sha256": "6cfc3000f7b43bf1a00f87edd5c1daa33d7733f5b963739f0576e97d3c028480"
+          },
+          "reviewRefs": null,
+          "validity": null
+        }
+      ],
+      "comparisonLimit": "本輪兩股的共同業務是NOR；原方向仍保留一般DRAM字樣，但旺宏不是因DRAM而提名。若本人要求純DRAM池，須另簽定義與名單。",
+      "comparisonStatus": "pending",
+      "competition": "disabled",
+      "competitionReason": "逐股研究與採用仍缺。本輪兩股的共同業務是NOR；原方向仍保留一般DRAM字樣，但旺宏不是因DRAM而提名。若本人要求純DRAM池，須另簽定義與名單。",
+      "definitionVersion": "b5c7005494933289973dd400322a1d121eb79e1e",
+      "directionId": 4,
+      "initialSeed": "2344",
+      "name": "NOR／一般DRAM",
+      "seed": {
+        "baselineRef": {
+          "path": "rotation-baseline.json",
+          "sha256": "dd76c0ec560bc56841355d55e5d0403e478f5b7b0baa913fd92cae877a6d5d06"
+        },
+        "code": "2344",
+        "effectiveFrom": null,
+        "market": "TWSE",
+        "ownerRef": null,
+        "status": "pending"
+      },
+      "seedRef": {
+        "path": "rotation-seed.json",
+        "sha256": "36b25109d39ff6c704ef522f3dde2563e605b29acbcc707805718198905ccc8c"
+      }
+    },
+    {
+      "businessDefinition": "製造印刷電路板使用的銅箔基板與黏合片，不把PCB板廠或銅箔廠直接當成CCL廠。",
+      "candidates": [
+        {
+          "code": "6213",
+          "dependencyRefs": [
+            {
+              "path": "research/docs/imap/rotation/rs54/v2/missing-evidence.json",
+              "sha256": "7a43aef8e81a3e151177f56108bf2d855185772eebc77850ab8851f80fd4d766"
+            }
+          ],
+          "duplicateDirectionIds": [],
+          "evidenceRefs": [
+            {
+              "path": "research/docs/imap/rotation/pools/evidence/business-6213.html.gz",
+              "sha256": "a7d0a4d5f42166ace6506f2e35fd4561576c3637e6b71b24df5243048252565d"
+            }
+          ],
+          "exposureRefs": [],
+          "exposureStatus": "pending",
+          "market": "TWSE",
+          "name": "聯茂",
+          "ownerPoolRuling": {
+            "ref": null,
+            "status": "pending"
+          },
+          "peerDependencies": {
+            "contractRef": {
+              "path": "research/docs/imap/rotation/qa/README.md",
+              "sha256": "3db6d6975a6b60a206099680460a5d761444374cb8fb5f304f7ac876f7ff43a8"
+            },
+            "peers": [],
+            "reason": "同窗估值分支及依賴待核。",
+            "status": "pending"
+          },
+          "qualification": "公司官網將自身定位為PCB基礎材料供應者，列出銅箔基板及膠片，以及伺服器用低損耗板材研發。",
+          "research": {
+            "approvedAt": null,
+            "availableAt": null,
+            "catalystRef": null,
+            "contractRef": {
+              "path": "research/docs/imap/rotation/P4-HANDOFF.md",
+              "sha256": "5501b61ae8c5fcfb0643b7754f6e99bab645586143642c7aba0bbb6d93e584f8"
+            },
+            "effectiveFrom": null,
+            "factorsRef": null,
+            "fieldEvidence": [],
+            "headlineTemplateRef": null,
+            "invalidatedAt": null,
+            "locator": null,
+            "missingFields": [
+              "/qualification/validUntil",
+              "/factors/轉",
+              "/factors/缺",
+              "/factors/漲",
+              "/valuation",
+              "/catalyst",
+              "/headlineTemplate",
+              "/factors/財/validity",
+              "/independentReview",
+              "/researchApproval/approvedAt",
+              "/researchApproval/effectiveFrom",
+              "/availableAt",
+              "/peerDependencies"
+            ],
+            "producedAt": null,
+            "researchVersionSha": null,
+            "revalidationEvents": [
+              "新季財報",
+              "財報補正或重編",
+              "估值窗口不符",
+              "重大公司業務變動"
+            ],
+            "reviewAvailableAt": null,
+            "status": "pending",
+            "valuationInputsRef": null
+          },
+          "researchSliceRef": {
+            "path": "research/docs/imap/rotation/rs54/v2/research-slices.json",
+            "sha256": "6cfc3000f7b43bf1a00f87edd5c1daa33d7733f5b963739f0576e97d3c028480"
+          },
+          "reviewRefs": null,
+          "validity": null
+        },
+        {
+          "code": "2383",
+          "dependencyRefs": [
+            {
+              "path": "research/docs/imap/rotation/rs54/v2/missing-evidence.json",
+              "sha256": "7a43aef8e81a3e151177f56108bf2d855185772eebc77850ab8851f80fd4d766"
+            }
+          ],
+          "duplicateDirectionIds": [],
+          "evidenceRefs": [
+            {
+              "path": "research/docs/imap/rotation/pools/evidence/business-2383.html.gz",
+              "sha256": "c0091e2a478a26f105fcf090aa739cd7cc00e737b69d58657f64a8116a4c1f0b"
+            }
+          ],
+          "exposureRefs": [],
+          "exposureStatus": "pending",
+          "market": "TWSE",
+          "name": "台光電",
+          "ownerPoolRuling": {
+            "ref": null,
+            "status": "pending"
+          },
+          "peerDependencies": {
+            "contractRef": {
+              "path": "research/docs/imap/rotation/qa/README.md",
+              "sha256": "3db6d6975a6b60a206099680460a5d761444374cb8fb5f304f7ac876f7ff43a8"
+            },
+            "peers": [],
+            "reason": "同窗估值分支及依賴待核。",
+            "status": "pending"
+          },
+          "qualification": "公司官網明列Copper Clad Laminates銅箔基板及各應用材料；與聯茂同屬CCL供應。",
+          "research": {
+            "approvedAt": null,
+            "availableAt": null,
+            "catalystRef": null,
+            "contractRef": {
+              "path": "research/docs/imap/rotation/P4-HANDOFF.md",
+              "sha256": "5501b61ae8c5fcfb0643b7754f6e99bab645586143642c7aba0bbb6d93e584f8"
+            },
+            "effectiveFrom": null,
+            "factorsRef": null,
+            "fieldEvidence": [],
+            "headlineTemplateRef": null,
+            "invalidatedAt": null,
+            "locator": null,
+            "missingFields": [
+              "/qualification/validUntil",
+              "/factors/轉",
+              "/factors/缺",
+              "/factors/漲",
+              "/valuation",
+              "/catalyst",
+              "/headlineTemplate",
+              "/factors/財/validity",
+              "/independentReview",
+              "/researchApproval/approvedAt",
+              "/researchApproval/effectiveFrom",
+              "/availableAt",
+              "/peerDependencies"
+            ],
+            "producedAt": null,
+            "researchVersionSha": null,
+            "revalidationEvents": [
+              "新季財報",
+              "財報補正或重編",
+              "估值窗口不符",
+              "重大公司業務變動"
+            ],
+            "reviewAvailableAt": null,
+            "status": "pending",
+            "valuationInputsRef": null
+          },
+          "researchSliceRef": {
+            "path": "research/docs/imap/rotation/rs54/v2/research-slices.json",
+            "sha256": "6cfc3000f7b43bf1a00f87edd5c1daa33d7733f5b963739f0576e97d3c028480"
+          },
+          "reviewRefs": null,
+          "validity": null
+        }
+      ],
+      "comparisonLimit": "依CCL銅箔基板及膠片主要產品提名；材料等級與應用組合不同，型號不能直接換算成營收占比。",
+      "comparisonStatus": "pending",
+      "competition": "disabled",
+      "competitionReason": "逐股研究與採用仍缺。依CCL銅箔基板及膠片主要產品提名；材料等級與應用組合不同，型號不能直接換算成營收占比。",
+      "definitionVersion": "b5c7005494933289973dd400322a1d121eb79e1e",
+      "directionId": 5,
+      "initialSeed": "6213",
+      "name": "CCL",
+      "seed": {
+        "baselineRef": {
+          "path": "rotation-baseline.json",
+          "sha256": "dd76c0ec560bc56841355d55e5d0403e478f5b7b0baa913fd92cae877a6d5d06"
+        },
+        "code": "6213",
+        "effectiveFrom": null,
+        "market": "TWSE",
+        "ownerRef": null,
+        "status": "pending"
+      },
+      "seedRef": {
+        "path": "rotation-seed.json",
+        "sha256": "36b25109d39ff6c704ef522f3dde2563e605b29acbcc707805718198905ccc8c"
+      }
+    },
+    {
+      "businessDefinition": "供應光纖連接、光通訊元件或模組；矽光子須有獨立量產業務證據，不因名稱自動認定。",
+      "candidates": [
+        {
+          "code": "6442",
+          "dependencyRefs": [
+            {
+              "path": "research/docs/imap/rotation/rs54/v2/missing-evidence.json",
+              "sha256": "7a43aef8e81a3e151177f56108bf2d855185772eebc77850ab8851f80fd4d766"
+            }
+          ],
+          "duplicateDirectionIds": [],
+          "evidenceRefs": [
+            {
+              "path": "research/docs/imap/rotation/pools/evidence/business-6442.html.gz",
+              "sha256": "57ca5acc41a36cf651c21d6356f434fc0de9402681caa6f82e9a8edf07b0a946"
+            }
+          ],
+          "exposureRefs": [],
+          "exposureStatus": "pending",
+          "market": "TWSE",
+          "name": "光聖",
+          "ownerPoolRuling": {
+            "ref": null,
+            "status": "pending"
+          },
+          "peerDependencies": {
+            "contractRef": {
+              "path": "research/docs/imap/rotation/qa/README.md",
+              "sha256": "3db6d6975a6b60a206099680460a5d761444374cb8fb5f304f7ac876f7ff43a8"
+            },
+            "peers": [],
+            "reason": "同窗估值分支及依賴待核。",
+            "status": "pending"
+          },
+          "qualification": "官網列有光纖通訊元件及800G QSFP-DD AOC光纜產品，屬光通訊連接與元件供應。",
+          "research": {
+            "approvedAt": null,
+            "availableAt": null,
+            "catalystRef": null,
+            "contractRef": {
+              "path": "research/docs/imap/rotation/P4-HANDOFF.md",
+              "sha256": "5501b61ae8c5fcfb0643b7754f6e99bab645586143642c7aba0bbb6d93e584f8"
+            },
+            "effectiveFrom": null,
+            "factorsRef": null,
+            "fieldEvidence": [],
+            "headlineTemplateRef": null,
+            "invalidatedAt": null,
+            "locator": null,
+            "missingFields": [
+              "/qualification/validUntil",
+              "/factors/轉",
+              "/factors/缺",
+              "/factors/漲",
+              "/valuation",
+              "/catalyst",
+              "/headlineTemplate",
+              "/factors/財/validity",
+              "/independentReview",
+              "/researchApproval/approvedAt",
+              "/researchApproval/effectiveFrom",
+              "/availableAt",
+              "/peerDependencies"
+            ],
+            "producedAt": null,
+            "researchVersionSha": null,
+            "revalidationEvents": [
+              "新季財報",
+              "財報補正或重編",
+              "估值窗口不符",
+              "重大公司業務變動"
+            ],
+            "reviewAvailableAt": null,
+            "status": "pending",
+            "valuationInputsRef": null
+          },
+          "researchSliceRef": {
+            "path": "research/docs/imap/rotation/rs54/v2/research-slices.json",
+            "sha256": "6cfc3000f7b43bf1a00f87edd5c1daa33d7733f5b963739f0576e97d3c028480"
+          },
+          "reviewRefs": null,
+          "validity": null
+        },
+        {
+          "code": "3363",
+          "dependencyRefs": [
+            {
+              "path": "research/docs/imap/rotation/rs54/v2/missing-evidence.json",
+              "sha256": "7a43aef8e81a3e151177f56108bf2d855185772eebc77850ab8851f80fd4d766"
+            }
+          ],
+          "duplicateDirectionIds": [],
+          "evidenceRefs": [
+            {
+              "path": "research/docs/imap/rotation/pools/evidence/business-3363.html.gz",
+              "sha256": "220475267742de1e6d0ee89bf1cb972af3c7ae976e43273f16338d8d2e10e307"
+            }
+          ],
+          "exposureRefs": [],
+          "exposureStatus": "pending",
+          "market": "TPEx",
+          "name": "上詮",
+          "ownerPoolRuling": {
+            "ref": null,
+            "status": "pending"
+          },
+          "peerDependencies": {
+            "contractRef": {
+              "path": "research/docs/imap/rotation/qa/README.md",
+              "sha256": "3db6d6975a6b60a206099680460a5d761444374cb8fb5f304f7ac876f7ff43a8"
+            },
+            "peers": [],
+            "reason": "同窗估值分支及依賴待核。",
+            "status": "pending"
+          },
+          "qualification": "公司被動光學產品頁列光纖陣列、連接、分光及SiPh晶片用FA方案，屬光通訊元件業務。",
+          "research": {
+            "approvedAt": null,
+            "availableAt": null,
+            "catalystRef": null,
+            "contractRef": {
+              "path": "research/docs/imap/rotation/P4-HANDOFF.md",
+              "sha256": "5501b61ae8c5fcfb0643b7754f6e99bab645586143642c7aba0bbb6d93e584f8"
+            },
+            "effectiveFrom": null,
+            "factorsRef": null,
+            "fieldEvidence": [],
+            "headlineTemplateRef": null,
+            "invalidatedAt": null,
+            "locator": null,
+            "missingFields": [
+              "/qualification/validUntil",
+              "/factors/轉",
+              "/factors/缺",
+              "/factors/漲",
+              "/valuation",
+              "/catalyst",
+              "/headlineTemplate",
+              "/factors/財/validity",
+              "/independentReview",
+              "/researchApproval/approvedAt",
+              "/researchApproval/effectiveFrom",
+              "/availableAt",
+              "/peerDependencies"
+            ],
+            "producedAt": null,
+            "researchVersionSha": null,
+            "revalidationEvents": [
+              "新季財報",
+              "財報補正或重編",
+              "估值窗口不符",
+              "重大公司業務變動"
+            ],
+            "reviewAvailableAt": null,
+            "status": "pending",
+            "valuationInputsRef": null
+          },
+          "researchSliceRef": {
+            "path": "research/docs/imap/rotation/rs54/v2/research-slices.json",
+            "sha256": "6cfc3000f7b43bf1a00f87edd5c1daa33d7733f5b963739f0576e97d3c028480"
+          },
+          "reviewRefs": null,
+          "validity": null
+        }
+      ],
+      "comparisonLimit": "先按光纖連接／光通訊元件資格提名；SiPh或CPO產品、量產與營收要分開確認，本輪不宣稱兩股皆有矽光子量產收入。",
+      "comparisonStatus": "pending",
+      "competition": "disabled",
+      "competitionReason": "逐股研究與採用仍缺。先按光纖連接／光通訊元件資格提名；SiPh或CPO產品、量產與營收要分開確認，本輪不宣稱兩股皆有矽光子量產收入。",
+      "definitionVersion": "b5c7005494933289973dd400322a1d121eb79e1e",
+      "directionId": 6,
+      "initialSeed": "6442",
+      "name": "光通訊／矽光子",
+      "seed": {
+        "baselineRef": {
+          "path": "rotation-baseline.json",
+          "sha256": "dd76c0ec560bc56841355d55e5d0403e478f5b7b0baa913fd92cae877a6d5d06"
+        },
+        "code": "6442",
+        "effectiveFrom": null,
+        "market": "TWSE",
+        "ownerRef": null,
+        "status": "pending"
+      },
+      "seedRef": {
+        "path": "rotation-seed.json",
+        "sha256": "36b25109d39ff6c704ef522f3dde2563e605b29acbcc707805718198905ccc8c"
+      }
+    },
+    {
+      "businessDefinition": "提供客製化積體電路的設計服務、NRE開發與量產交付；不把所有IC設計公司納入。",
+      "candidates": [
+        {
+          "code": "3661",
+          "dependencyRefs": [
+            {
+              "path": "research/docs/imap/rotation/rs54/v2/missing-evidence.json",
+              "sha256": "7a43aef8e81a3e151177f56108bf2d855185772eebc77850ab8851f80fd4d766"
+            }
+          ],
+          "duplicateDirectionIds": [],
+          "evidenceRefs": [
+            {
+              "path": "research/docs/imap/rotation/pools/evidence/business-3661.html.gz",
+              "sha256": "048d0084f2a21ddd2b2ef7ba95b64febb85719850d07a99ecd21f7ded778f9e8"
+            }
+          ],
+          "exposureRefs": [],
+          "exposureStatus": "pending",
+          "market": "TWSE",
+          "name": "世芯-KY",
+          "ownerPoolRuling": {
+            "ref": null,
+            "status": "pending"
+          },
+          "peerDependencies": {
+            "contractRef": {
+              "path": "research/docs/imap/rotation/qa/README.md",
+              "sha256": "3db6d6975a6b60a206099680460a5d761444374cb8fb5f304f7ac876f7ff43a8"
+            },
+            "peers": [],
+            "reason": "同窗估值分支及依賴待核。",
+            "status": "pending"
+          },
+          "qualification": "公司簡介明列ASIC晶片設計及製造服務，提供完整工程、物流與晶片交付方案，屬客製晶片服務。",
+          "research": {
+            "approvedAt": null,
+            "availableAt": null,
+            "catalystRef": null,
+            "contractRef": {
+              "path": "research/docs/imap/rotation/P4-HANDOFF.md",
+              "sha256": "5501b61ae8c5fcfb0643b7754f6e99bab645586143642c7aba0bbb6d93e584f8"
+            },
+            "effectiveFrom": null,
+            "factorsRef": null,
+            "fieldEvidence": [],
+            "headlineTemplateRef": null,
+            "invalidatedAt": null,
+            "locator": null,
+            "missingFields": [
+              "/qualification/validUntil",
+              "/factors/缺",
+              "/factors/漲",
+              "/valuation",
+              "/catalyst",
+              "/headlineTemplate",
+              "/factors/財/validity",
+              "/independentReview",
+              "/researchApproval/approvedAt",
+              "/researchApproval/effectiveFrom",
+              "/availableAt",
+              "/peerDependencies"
+            ],
+            "producedAt": null,
+            "researchVersionSha": null,
+            "revalidationEvents": [
+              "新季財報",
+              "財報補正或重編",
+              "估值窗口不符",
+              "重大公司業務變動"
+            ],
+            "reviewAvailableAt": null,
+            "status": "pending",
+            "valuationInputsRef": null
+          },
+          "researchSliceRef": {
+            "path": "research/docs/imap/rotation/rs54/v2/research-slices.json",
+            "sha256": "6cfc3000f7b43bf1a00f87edd5c1daa33d7733f5b963739f0576e97d3c028480"
+          },
+          "reviewRefs": null,
+          "validity": null
+        },
+        {
+          "code": "3443",
+          "dependencyRefs": [
+            {
+              "path": "research/docs/imap/rotation/rs54/v2/missing-evidence.json",
+              "sha256": "7a43aef8e81a3e151177f56108bf2d855185772eebc77850ab8851f80fd4d766"
+            }
+          ],
+          "duplicateDirectionIds": [],
+          "evidenceRefs": [
+            {
+              "path": "research/docs/imap/rotation/pools/evidence/business-3443.html.gz",
+              "sha256": "da6d7f84415ba244d6fb3c7c296a88e7cb37ee2e8678e0b56a56ccb754468547"
+            }
+          ],
+          "exposureRefs": [],
+          "exposureStatus": "pending",
+          "market": "TWSE",
+          "name": "創意",
+          "ownerPoolRuling": {
+            "ref": null,
+            "status": "pending"
+          },
+          "peerDependencies": {
+            "contractRef": {
+              "path": "research/docs/imap/rotation/qa/README.md",
+              "sha256": "3db6d6975a6b60a206099680460a5d761444374cb8fb5f304f7ac876f7ff43a8"
+            },
+            "peers": [],
+            "reason": "同窗估值分支及依賴待核。",
+            "status": "pending"
+          },
+          "qualification": "公司簡介明列ASIC設計、SoC整合、先進封裝及turn-key manufacturing，提供從設計到製造的客製晶片服務。",
+          "research": {
+            "approvedAt": null,
+            "availableAt": null,
+            "catalystRef": null,
+            "contractRef": {
+              "path": "research/docs/imap/rotation/P4-HANDOFF.md",
+              "sha256": "5501b61ae8c5fcfb0643b7754f6e99bab645586143642c7aba0bbb6d93e584f8"
+            },
+            "effectiveFrom": null,
+            "factorsRef": null,
+            "fieldEvidence": [],
+            "headlineTemplateRef": null,
+            "invalidatedAt": null,
+            "locator": null,
+            "missingFields": [
+              "/qualification/validUntil",
+              "/factors/缺",
+              "/factors/漲",
+              "/valuation",
+              "/catalyst",
+              "/headlineTemplate",
+              "/factors/財/validity",
+              "/independentReview",
+              "/researchApproval/approvedAt",
+              "/researchApproval/effectiveFrom",
+              "/availableAt",
+              "/peerDependencies"
+            ],
+            "producedAt": null,
+            "researchVersionSha": null,
+            "revalidationEvents": [
+              "新季財報",
+              "財報補正或重編",
+              "估值窗口不符",
+              "重大公司業務變動"
+            ],
+            "reviewAvailableAt": null,
+            "status": "pending",
+            "valuationInputsRef": null
+          },
+          "researchSliceRef": {
+            "path": "research/docs/imap/rotation/rs54/v2/research-slices.json",
+            "sha256": "6cfc3000f7b43bf1a00f87edd5c1daa33d7733f5b963739f0576e97d3c028480"
+          },
+          "reviewRefs": null,
+          "validity": null
+        }
+      ],
+      "comparisonLimit": "設計、NRE與量產交付的比例各異，未用同一份研究切片互代；創意與台積電有股權／供應交集，須揭露跨方向曝險。",
+      "comparisonStatus": "pending",
+      "competition": "disabled",
+      "competitionReason": "逐股研究與採用仍缺。設計、NRE與量產交付的比例各異，未用同一份研究切片互代；創意與台積電有股權／供應交集，須揭露跨方向曝險。",
+      "definitionVersion": "b5c7005494933289973dd400322a1d121eb79e1e",
+      "directionId": 7,
+      "initialSeed": "3661",
+      "name": "ASIC",
+      "seed": {
+        "baselineRef": {
+          "path": "rotation-baseline.json",
+          "sha256": "dd76c0ec560bc56841355d55e5d0403e478f5b7b0baa913fd92cae877a6d5d06"
+        },
+        "code": "3661",
+        "effectiveFrom": null,
+        "market": "TWSE",
+        "ownerRef": null,
+        "status": "pending"
+      },
+      "seedRef": {
+        "path": "rotation-seed.json",
+        "sha256": "36b25109d39ff6c704ef522f3dde2563e605b29acbcc707805718198905ccc8c"
+      }
+    },
+    {
+      "businessDefinition": "供應以電池模組提供斷電備援的電源方案，涵蓋資料中心及工業應用。",
+      "candidates": [
+        {
+          "code": "6781",
+          "dependencyRefs": [
+            {
+              "path": "research/docs/imap/rotation/rs54/v2/missing-evidence.json",
+              "sha256": "7a43aef8e81a3e151177f56108bf2d855185772eebc77850ab8851f80fd4d766"
+            }
+          ],
+          "duplicateDirectionIds": [],
+          "evidenceRefs": [
+            {
+              "path": "research/docs/imap/rotation/pools/evidence/business-6781.html.gz",
+              "sha256": "d766068dc8646bc285e192161d701adbbb27bb6d36e764d858ff3c6b589a2a3e"
+            }
+          ],
+          "exposureRefs": [
+            {
+              "path": "research/docs/imap/rotation/pools/candidates.json",
+              "sha256": "d4f43cb95ac44b416261e4f2048b3458f2bed4f344f4651929925aa207936792"
+            }
+          ],
+          "exposureStatus": "declared",
+          "market": "TWSE",
+          "name": "AES-KY",
+          "ownerPoolRuling": {
+            "ref": null,
+            "status": "pending"
+          },
+          "peerDependencies": {
+            "contractRef": {
+              "path": "research/docs/imap/rotation/qa/README.md",
+              "sha256": "3db6d6975a6b60a206099680460a5d761444374cb8fb5f304f7ac876f7ff43a8"
+            },
+            "peers": [],
+            "reason": "同窗估值分支及依賴待核。",
+            "status": "pending"
+          },
+          "qualification": "公司產品頁明列Industrial Energy Solution及Battery Backup Solution，且自述研發、製造與銷售鋰電池模組。",
+          "research": {
+            "approvedAt": null,
+            "availableAt": null,
+            "catalystRef": null,
+            "contractRef": {
+              "path": "research/docs/imap/rotation/P4-HANDOFF.md",
+              "sha256": "5501b61ae8c5fcfb0643b7754f6e99bab645586143642c7aba0bbb6d93e584f8"
+            },
+            "effectiveFrom": null,
+            "factorsRef": null,
+            "fieldEvidence": [],
+            "headlineTemplateRef": null,
+            "invalidatedAt": null,
+            "locator": null,
+            "missingFields": [
+              "/qualification/validUntil",
+              "/factors/轉",
+              "/factors/缺",
+              "/factors/漲",
+              "/valuation",
+              "/catalyst",
+              "/headlineTemplate",
+              "/factors/財/validity",
+              "/independentReview",
+              "/researchApproval/approvedAt",
+              "/researchApproval/effectiveFrom",
+              "/availableAt",
+              "/peerDependencies",
+              "/financial/post1130Recheck"
+            ],
+            "producedAt": null,
+            "researchVersionSha": null,
+            "revalidationEvents": [
+              "新季財報",
+              "財報補正或重編",
+              "估值窗口不符",
+              "重大公司業務變動"
+            ],
+            "reviewAvailableAt": null,
+            "status": "pending",
+            "valuationInputsRef": null
+          },
+          "researchSliceRef": {
+            "path": "research/docs/imap/rotation/rs54/v2/research-slices.json",
+            "sha256": "6cfc3000f7b43bf1a00f87edd5c1daa33d7733f5b963739f0576e97d3c028480"
+          },
+          "reviewRefs": null,
+          "validity": null
+        },
+        {
+          "code": "6121",
+          "dependencyRefs": [
+            {
+              "path": "research/docs/imap/rotation/rs54/v2/missing-evidence.json",
+              "sha256": "7a43aef8e81a3e151177f56108bf2d855185772eebc77850ab8851f80fd4d766"
+            }
+          ],
+          "duplicateDirectionIds": [],
+          "evidenceRefs": [
+            {
+              "path": "research/docs/imap/rotation/pools/evidence/business-6121.html.gz",
+              "sha256": "17b9b0107b00decd0c9f41cd15ea8a7847ebb51e3216ab37ced42a4df97243f3"
+            }
+          ],
+          "exposureRefs": [
+            {
+              "path": "research/docs/imap/rotation/pools/candidates.json",
+              "sha256": "d4f43cb95ac44b416261e4f2048b3458f2bed4f344f4651929925aa207936792"
+            }
+          ],
+          "exposureStatus": "declared",
+          "market": "TPEx",
+          "name": "新普",
+          "ownerPoolRuling": {
+            "ref": null,
+            "status": "pending"
+          },
+          "peerDependencies": {
+            "contractRef": {
+              "path": "research/docs/imap/rotation/qa/README.md",
+              "sha256": "3db6d6975a6b60a206099680460a5d761444374cb8fb5f304f7ac876f7ff43a8"
+            },
+            "peers": [],
+            "reason": "同窗估值分支及依賴待核。",
+            "status": "pending"
+          },
+          "qualification": "產品應用頁明列大型資料中心／BBU／備援電池，具有伺服器及資料中心備援產品業務。",
+          "research": {
+            "approvedAt": null,
+            "availableAt": null,
+            "catalystRef": null,
+            "contractRef": {
+              "path": "research/docs/imap/rotation/P4-HANDOFF.md",
+              "sha256": "5501b61ae8c5fcfb0643b7754f6e99bab645586143642c7aba0bbb6d93e584f8"
+            },
+            "effectiveFrom": null,
+            "factorsRef": null,
+            "fieldEvidence": [],
+            "headlineTemplateRef": null,
+            "invalidatedAt": null,
+            "locator": null,
+            "missingFields": [
+              "/qualification/validUntil",
+              "/factors/轉",
+              "/factors/缺",
+              "/factors/漲",
+              "/valuation",
+              "/catalyst",
+              "/headlineTemplate",
+              "/factors/財/validity",
+              "/independentReview",
+              "/researchApproval/approvedAt",
+              "/researchApproval/effectiveFrom",
+              "/availableAt",
+              "/peerDependencies"
+            ],
+            "producedAt": null,
+            "researchVersionSha": null,
+            "revalidationEvents": [
+              "新季財報",
+              "財報補正或重編",
+              "估值窗口不符",
+              "重大公司業務變動"
+            ],
+            "reviewAvailableAt": null,
+            "status": "pending",
+            "valuationInputsRef": null
+          },
+          "researchSliceRef": {
+            "path": "research/docs/imap/rotation/rs54/v2/research-slices.json",
+            "sha256": "6cfc3000f7b43bf1a00f87edd5c1daa33d7733f5b963739f0576e97d3c028480"
+          },
+          "reviewRefs": null,
+          "validity": null
+        }
+      ],
+      "comparisonLimit": "定義精確化建議：電池模組斷電備援，涵蓋資料中心及工業應用；AES原件未拆資料中心BBU占比。新普與AES的集團／合併範圍須於完整切片核對，不視為獨立樣本。",
+      "comparisonStatus": "pending",
+      "competition": "disabled",
+      "competitionReason": "逐股研究與採用仍缺。定義精確化建議：電池模組斷電備援，涵蓋資料中心及工業應用；AES原件未拆資料中心BBU占比。新普與AES的集團／合併範圍須於完整切片核對，不視為獨立樣本。",
+      "definitionVersion": "b5c7005494933289973dd400322a1d121eb79e1e",
+      "directionId": 8,
+      "initialSeed": "6781",
+      "name": "BBU備援電源",
+      "seed": {
+        "baselineRef": {
+          "path": "rotation-baseline.json",
+          "sha256": "dd76c0ec560bc56841355d55e5d0403e478f5b7b0baa913fd92cae877a6d5d06"
+        },
+        "code": "6781",
+        "effectiveFrom": null,
+        "market": "TWSE",
+        "ownerRef": null,
+        "status": "pending"
+      },
+      "seedRef": {
+        "path": "rotation-seed.json",
+        "sha256": "36b25109d39ff6c704ef522f3dde2563e605b29acbcc707805718198905ccc8c"
+      }
+    },
+    {
+      "businessDefinition": "供應半導體製程耗用材料與監控／擋片晶圓再生加工服務，逐家區分不同產品範圍。",
+      "candidates": [
+        {
+          "code": "1560",
+          "dependencyRefs": [
+            {
+              "path": "research/docs/imap/rotation/rs54/v2/missing-evidence.json",
+              "sha256": "7a43aef8e81a3e151177f56108bf2d855185772eebc77850ab8851f80fd4d766"
+            }
+          ],
+          "duplicateDirectionIds": [],
+          "evidenceRefs": [
+            {
+              "path": "research/docs/imap/rotation/pools/evidence/business-1560.html.gz",
+              "sha256": "aa453ec68eee9e542936d8906efedbec05610b0de8deddc0ca29bd6bdc91326a"
+            }
+          ],
+          "exposureRefs": [],
+          "exposureStatus": "pending",
+          "market": "TWSE",
+          "name": "中砂",
+          "ownerPoolRuling": {
+            "ref": null,
+            "status": "pending"
+          },
+          "peerDependencies": {
+            "contractRef": {
+              "path": "research/docs/imap/rotation/qa/README.md",
+              "sha256": "3db6d6975a6b60a206099680460a5d761444374cb8fb5f304f7ac876f7ff43a8"
+            },
+            "peers": [],
+            "reason": "同窗估值分支及依賴待核。",
+            "status": "pending"
+          },
+          "qualification": "公司再生晶圓產品頁列8吋及12吋再生晶圓；和昇陽共同業務是監控／擋片晶圓的回收加工服務。",
+          "research": {
+            "approvedAt": null,
+            "availableAt": null,
+            "catalystRef": null,
+            "contractRef": {
+              "path": "research/docs/imap/rotation/P4-HANDOFF.md",
+              "sha256": "5501b61ae8c5fcfb0643b7754f6e99bab645586143642c7aba0bbb6d93e584f8"
+            },
+            "effectiveFrom": null,
+            "factorsRef": null,
+            "fieldEvidence": [],
+            "headlineTemplateRef": null,
+            "invalidatedAt": null,
+            "locator": null,
+            "missingFields": [
+              "/qualification/validUntil",
+              "/factors/缺",
+              "/valuation",
+              "/catalyst",
+              "/headlineTemplate",
+              "/factors/財/validity",
+              "/independentReview",
+              "/researchApproval/approvedAt",
+              "/researchApproval/effectiveFrom",
+              "/availableAt",
+              "/peerDependencies"
+            ],
+            "producedAt": null,
+            "researchVersionSha": null,
+            "revalidationEvents": [
+              "新季財報",
+              "財報補正或重編",
+              "估值窗口不符",
+              "重大公司業務變動"
+            ],
+            "reviewAvailableAt": null,
+            "status": "pending",
+            "valuationInputsRef": null
+          },
+          "researchSliceRef": {
+            "path": "research/docs/imap/rotation/rs54/v2/research-slices.json",
+            "sha256": "6cfc3000f7b43bf1a00f87edd5c1daa33d7733f5b963739f0576e97d3c028480"
+          },
+          "reviewRefs": null,
+          "validity": null
+        },
+        {
+          "code": "8028",
+          "dependencyRefs": [
+            {
+              "path": "research/docs/imap/rotation/rs54/v2/missing-evidence.json",
+              "sha256": "7a43aef8e81a3e151177f56108bf2d855185772eebc77850ab8851f80fd4d766"
+            }
+          ],
+          "duplicateDirectionIds": [],
+          "evidenceRefs": [
+            {
+              "path": "research/docs/imap/rotation/pools/evidence/business-8028.html.gz",
+              "sha256": "7ee4ca2567e95d892560297dea6b10b99a6cdc860934297ca696f82cf8c672ee"
+            }
+          ],
+          "exposureRefs": [],
+          "exposureStatus": "pending",
+          "market": "TWSE",
+          "name": "昇陽半導體",
+          "ownerPoolRuling": {
+            "ref": null,
+            "status": "pending"
+          },
+          "peerDependencies": {
+            "contractRef": {
+              "path": "research/docs/imap/rotation/qa/README.md",
+              "sha256": "3db6d6975a6b60a206099680460a5d761444374cb8fb5f304f7ac876f7ff43a8"
+            },
+            "peers": [],
+            "reason": "同窗估值分支及依賴待核。",
+            "status": "pending"
+          },
+          "qualification": "公司自述以再生晶圓起家，現有晶圓加工與薄化兩項事業，並有再生晶圓工廠。",
+          "research": {
+            "approvedAt": null,
+            "availableAt": null,
+            "catalystRef": null,
+            "contractRef": {
+              "path": "research/docs/imap/rotation/P4-HANDOFF.md",
+              "sha256": "5501b61ae8c5fcfb0643b7754f6e99bab645586143642c7aba0bbb6d93e584f8"
+            },
+            "effectiveFrom": null,
+            "factorsRef": null,
+            "fieldEvidence": [],
+            "headlineTemplateRef": null,
+            "invalidatedAt": null,
+            "locator": null,
+            "missingFields": [
+              "/qualification/validUntil",
+              "/factors/缺",
+              "/factors/漲",
+              "/valuation",
+              "/catalyst",
+              "/headlineTemplate",
+              "/factors/財/validity",
+              "/independentReview",
+              "/researchApproval/approvedAt",
+              "/researchApproval/effectiveFrom",
+              "/availableAt",
+              "/peerDependencies",
+              "/factors/財/level"
+            ],
+            "producedAt": null,
+            "researchVersionSha": null,
+            "revalidationEvents": [
+              "新季財報",
+              "財報補正或重編",
+              "估值窗口不符",
+              "重大公司業務變動"
+            ],
+            "reviewAvailableAt": null,
+            "status": "pending",
+            "valuationInputsRef": null
+          },
+          "researchSliceRef": {
+            "path": "research/docs/imap/rotation/rs54/v2/research-slices.json",
+            "sha256": "6cfc3000f7b43bf1a00f87edd5c1daa33d7733f5b963739f0576e97d3c028480"
+          },
+          "reviewRefs": null,
+          "validity": null
+        }
+      ],
+      "comparisonLimit": "以兩家公司都實際提供的再生晶圓為共同業務；涵蓋監控／擋片晶圓的回收加工服務。中砂的鑽石碟、砂輪與昇陽的薄化不能混成同一產品。",
+      "comparisonStatus": "pending",
+      "competition": "disabled",
+      "competitionReason": "逐股研究與採用仍缺。以兩家公司都實際提供的再生晶圓為共同業務；涵蓋監控／擋片晶圓的回收加工服務。中砂的鑽石碟、砂輪與昇陽的薄化不能混成同一產品。",
+      "definitionVersion": "b5c7005494933289973dd400322a1d121eb79e1e",
+      "directionId": 9,
+      "initialSeed": "1560",
+      "name": "半導體製程耗材",
+      "seed": {
+        "baselineRef": {
+          "path": "rotation-baseline.json",
+          "sha256": "dd76c0ec560bc56841355d55e5d0403e478f5b7b0baa913fd92cae877a6d5d06"
+        },
+        "code": "1560",
+        "effectiveFrom": null,
+        "market": "TWSE",
+        "ownerRef": null,
+        "status": "pending"
+      },
+      "seedRef": {
+        "path": "rotation-seed.json",
+        "sha256": "36b25109d39ff6c704ef522f3dde2563e605b29acbcc707805718198905ccc8c"
+      }
+    },
+    {
+      "businessDefinition": "提供晶片先進封裝的製造或整合服務；晶圓代工附屬封裝與專業封測的營運組合須分開揭露。",
+      "candidates": [
+        {
+          "code": "2330",
+          "dependencyRefs": [
+            {
+              "path": "research/docs/imap/rotation/rs54/v2/missing-evidence.json",
+              "sha256": "7a43aef8e81a3e151177f56108bf2d855185772eebc77850ab8851f80fd4d766"
+            }
+          ],
+          "duplicateDirectionIds": [],
+          "evidenceRefs": [
+            {
+              "path": "research/docs/imap/rotation/pools/evidence/business-2330.html.gz",
+              "sha256": "38b38cad1a50f0af2f7eae6824b0934aff32190ad09d2b2e39dc502757a008d6"
+            }
+          ],
+          "exposureRefs": [],
+          "exposureStatus": "pending",
+          "market": "TWSE",
+          "name": "台積電",
+          "ownerPoolRuling": {
+            "ref": null,
+            "status": "pending"
+          },
+          "peerDependencies": {
+            "contractRef": {
+              "path": "research/docs/imap/rotation/qa/README.md",
+              "sha256": "3db6d6975a6b60a206099680460a5d761444374cb8fb5f304f7ac876f7ff43a8"
+            },
+            "peers": [],
+            "reason": "同窗估值分支及依賴待核。",
+            "status": "pending"
+          },
+          "qualification": "官方3DFabric頁明列3D堆疊與先進封裝，包含SoIC、CoWoS及InFO，具備先進封裝服務。",
+          "research": {
+            "approvedAt": null,
+            "availableAt": null,
+            "catalystRef": null,
+            "contractRef": {
+              "path": "research/docs/imap/rotation/P4-HANDOFF.md",
+              "sha256": "5501b61ae8c5fcfb0643b7754f6e99bab645586143642c7aba0bbb6d93e584f8"
+            },
+            "effectiveFrom": null,
+            "factorsRef": null,
+            "fieldEvidence": [],
+            "headlineTemplateRef": null,
+            "invalidatedAt": null,
+            "locator": null,
+            "missingFields": [
+              "/qualification/validUntil",
+              "/factors/轉",
+              "/factors/缺",
+              "/factors/漲",
+              "/valuation",
+              "/catalyst",
+              "/headlineTemplate",
+              "/factors/財/validity",
+              "/independentReview",
+              "/researchApproval/approvedAt",
+              "/researchApproval/effectiveFrom",
+              "/availableAt",
+              "/peerDependencies"
+            ],
+            "producedAt": null,
+            "researchVersionSha": null,
+            "revalidationEvents": [
+              "新季財報",
+              "財報補正或重編",
+              "估值窗口不符",
+              "重大公司業務變動"
+            ],
+            "reviewAvailableAt": null,
+            "status": "pending",
+            "valuationInputsRef": null
+          },
+          "researchSliceRef": {
+            "path": "research/docs/imap/rotation/rs54/v2/research-slices.json",
+            "sha256": "6cfc3000f7b43bf1a00f87edd5c1daa33d7733f5b963739f0576e97d3c028480"
+          },
+          "reviewRefs": null,
+          "validity": null
+        },
+        {
+          "code": "3711",
+          "dependencyRefs": [
+            {
+              "path": "research/docs/imap/rotation/rs54/v2/missing-evidence.json",
+              "sha256": "7a43aef8e81a3e151177f56108bf2d855185772eebc77850ab8851f80fd4d766"
+            }
+          ],
+          "duplicateDirectionIds": [],
+          "evidenceRefs": [
+            {
+              "path": "research/docs/imap/rotation/pools/evidence/business-3711.html.gz",
+              "sha256": "08ce023aa6f94513b2820518c9f3fb72eaf13a855cc9ee822bca5793f6de8d73"
+            }
+          ],
+          "exposureRefs": [],
+          "exposureStatus": "pending",
+          "market": "TWSE",
+          "name": "日月光投控",
+          "ownerPoolRuling": {
+            "ref": null,
+            "status": "pending"
+          },
+          "peerDependencies": {
+            "contractRef": {
+              "path": "research/docs/imap/rotation/qa/README.md",
+              "sha256": "3db6d6975a6b60a206099680460a5d761444374cb8fb5f304f7ac876f7ff43a8"
+            },
+            "peers": [],
+            "reason": "同窗估值分支及依賴待核。",
+            "status": "pending"
+          },
+          "qualification": "投控旗下ASE的官方VIPack平台列FOCoS、FOCoS-Bridge及TSV 2.5D／3D封裝，具備先進封裝服務。",
+          "research": {
+            "approvedAt": null,
+            "availableAt": null,
+            "catalystRef": {
+              "path": "research/docs/imap/rotation/rs54/v2/research-slices.json",
+              "sha256": "6cfc3000f7b43bf1a00f87edd5c1daa33d7733f5b963739f0576e97d3c028480"
+            },
+            "contractRef": {
+              "path": "research/docs/imap/rotation/P4-HANDOFF.md",
+              "sha256": "5501b61ae8c5fcfb0643b7754f6e99bab645586143642c7aba0bbb6d93e584f8"
+            },
+            "effectiveFrom": null,
+            "factorsRef": null,
+            "fieldEvidence": [
+              {
+                "candidateCode": "3711",
+                "dataPeriod": "2027Q1",
+                "directionId": 10,
+                "fetchedAt": "2026-11-21T05:26:38.835202+08:00",
+                "fieldKey": "catalyst",
+                "firstObservedAt": "2026-11-21T05:26:38.835202+08:00",
+                "invalidatedAt": null,
+                "jsonPointer": "/catalyst",
+                "locator": {
+                  "artifactRef": {
+                    "path": "research/docs/imap/rotation/rs54/v2/research-slices.json",
+                    "sha256": "6cfc3000f7b43bf1a00f87edd5c1daa33d7733f5b963739f0576e97d3c028480"
+                  },
+                  "commit": "0a33807aa5f4dc1e61864813e1fee33515123758",
+                  "jsonPointer": "/rows/19/catalyst",
+                  "repo": "qw2811569/jcv-self-media"
+                },
+                "observedAt": "2026-11-21T05:26:38.835202+08:00",
+                "publishedAt": "2026-08-27",
+                "rawRef": {
+                  "path": "research/docs/imap/rotation/rs54/v2/originals/3711-ase-aug.html",
+                  "sha256": "ed0d5f8ef3686f0ac560fa15421132262c18eba651e36114267a2ac1c2b2d8d9"
+                },
+                "reviewRef": null,
+                "sourceAvailableAt": "2026-11-21T05:26:38.835202+08:00",
+                "validFrom": "2026-11-21T05:51:48.860825+08:00",
+                "validUntil": "2026-12-31",
+                "valueRef": {
+                  "path": "research/docs/imap/rotation/rs54/v2/research-slices.json",
+                  "sha256": "6cfc3000f7b43bf1a00f87edd5c1daa33d7733f5b963739f0576e97d3c028480"
+                }
+              }
+            ],
+            "headlineTemplateRef": null,
+            "invalidatedAt": null,
+            "locator": {
+              "artifactRef": {
+                "path": "research/docs/imap/rotation/rs54/v2/research-slices.json",
+                "sha256": "6cfc3000f7b43bf1a00f87edd5c1daa33d7733f5b963739f0576e97d3c028480"
+              },
+              "commit": "0a33807aa5f4dc1e61864813e1fee33515123758",
+              "jsonPointer": "/rows/19",
+              "repo": "qw2811569/jcv-self-media"
+            },
+            "missingFields": [
+              "/qualification/validUntil",
+              "/factors/缺",
+              "/factors/漲",
+              "/valuation",
+              "/headlineTemplate",
+              "/factors/財/validity",
+              "/independentReview",
+              "/researchApproval/approvedAt",
+              "/researchApproval/effectiveFrom",
+              "/availableAt",
+              "/peerDependencies"
+            ],
+            "producedAt": "2026-11-21T05:59:39+08:00",
+            "researchVersionSha": "6cfc3000f7b43bf1a00f87edd5c1daa33d7733f5b963739f0576e97d3c028480",
+            "revalidationEvents": [
+              "新季財報",
+              "財報補正或重編",
+              "估值窗口不符",
+              "重大公司業務變動"
+            ],
+            "reviewAvailableAt": null,
+            "status": "pending",
+            "valuationInputsRef": null
+          },
+          "researchSliceRef": {
+            "path": "research/docs/imap/rotation/rs54/v2/research-slices.json",
+            "sha256": "6cfc3000f7b43bf1a00f87edd5c1daa33d7733f5b963739f0576e97d3c028480"
+          },
+          "reviewRefs": null,
+          "validity": null
+        }
+      ],
+      "comparisonLimit": "台積電的先進封裝與ASE投控的封測／EMS組合不同，不能拿公司總營收當純封裝收入；異質限制未解、完整切片未審前不開競賽。",
+      "comparisonStatus": "pending",
+      "competition": "disabled",
+      "competitionReason": "逐股研究與採用仍缺。台積電的先進封裝與ASE投控的封測／EMS組合不同，不能拿公司總營收當純封裝收入；異質限制未解、完整切片未審前不開競賽。",
+      "definitionVersion": "b5c7005494933289973dd400322a1d121eb79e1e",
+      "directionId": 10,
+      "initialSeed": "2330",
+      "name": "先進封裝",
+      "seed": {
+        "baselineRef": {
+          "path": "rotation-baseline.json",
+          "sha256": "dd76c0ec560bc56841355d55e5d0403e478f5b7b0baa913fd92cae877a6d5d06"
+        },
+        "code": "2330",
+        "effectiveFrom": null,
+        "market": "TWSE",
+        "ownerRef": null,
+        "status": "pending"
+      },
+      "seedRef": {
+        "path": "rotation-seed.json",
+        "sha256": "36b25109d39ff6c704ef522f3dde2563e605b29acbcc707805718198905ccc8c"
+      }
+    },
+    {
+      "businessDefinition": "製造使用ABF介電材料的IC封裝載板；BT載板、一般PCB與ABF分開。",
+      "candidates": [
+        {
+          "code": "3037",
+          "dependencyRefs": [
+            {
+              "path": "research/docs/imap/rotation/rs54/v2/missing-evidence.json",
+              "sha256": "7a43aef8e81a3e151177f56108bf2d855185772eebc77850ab8851f80fd4d766"
+            }
+          ],
+          "duplicateDirectionIds": [],
+          "evidenceRefs": [
+            {
+              "path": "research/docs/imap/rotation/pools/evidence/business-3037.pdf.gz",
+              "sha256": "2bd78e1c287b6ab6397b1192c09838c93b9711114fab7b4a1d4389f1acb1a015"
+            }
+          ],
+          "exposureRefs": [],
+          "exposureStatus": "pending",
+          "market": "TWSE",
+          "name": "欣興",
+          "ownerPoolRuling": {
+            "ref": null,
+            "status": "pending"
+          },
+          "peerDependencies": {
+            "contractRef": {
+              "path": "research/docs/imap/rotation/qa/README.md",
+              "sha256": "3db6d6975a6b60a206099680460a5d761444374cb8fb5f304f7ac876f7ff43a8"
+            },
+            "peers": [],
+            "reason": "同窗估值分支及依賴待核。",
+            "status": "pending"
+          },
+          "qualification": "公司2026Q2法說按產品平台列ABF占該季營收52%，與BT、HDI及一般PCB分開，具有實際ABF業務收入。",
+          "research": {
+            "approvedAt": null,
+            "availableAt": null,
+            "catalystRef": null,
+            "contractRef": {
+              "path": "research/docs/imap/rotation/P4-HANDOFF.md",
+              "sha256": "5501b61ae8c5fcfb0643b7754f6e99bab645586143642c7aba0bbb6d93e584f8"
+            },
+            "effectiveFrom": null,
+            "factorsRef": null,
+            "fieldEvidence": [],
+            "headlineTemplateRef": null,
+            "invalidatedAt": null,
+            "locator": null,
+            "missingFields": [
+              "/qualification/validUntil",
+              "/factors/轉",
+              "/factors/缺",
+              "/factors/漲",
+              "/valuation",
+              "/catalyst",
+              "/headlineTemplate",
+              "/factors/財/validity",
+              "/independentReview",
+              "/researchApproval/approvedAt",
+              "/researchApproval/effectiveFrom",
+              "/availableAt",
+              "/peerDependencies"
+            ],
+            "producedAt": null,
+            "researchVersionSha": null,
+            "revalidationEvents": [
+              "新季財報",
+              "財報補正或重編",
+              "估值窗口不符",
+              "重大公司業務變動"
+            ],
+            "reviewAvailableAt": null,
+            "status": "pending",
+            "valuationInputsRef": null
+          },
+          "researchSliceRef": {
+            "path": "research/docs/imap/rotation/rs54/v2/research-slices.json",
+            "sha256": "6cfc3000f7b43bf1a00f87edd5c1daa33d7733f5b963739f0576e97d3c028480"
+          },
+          "reviewRefs": null,
+          "validity": null
+        },
+        {
+          "code": "8046",
+          "dependencyRefs": [
+            {
+              "path": "research/docs/imap/rotation/rs54/v2/missing-evidence.json",
+              "sha256": "7a43aef8e81a3e151177f56108bf2d855185772eebc77850ab8851f80fd4d766"
+            }
+          ],
+          "duplicateDirectionIds": [],
+          "evidenceRefs": [
+            {
+              "path": "research/docs/imap/rotation/pools/evidence/business-8046.html.gz",
+              "sha256": "a73e2244e39d3e318ced32c9c5ac7f62a92eca03d8a512d4a9e982bf9aff03b7"
+            }
+          ],
+          "exposureRefs": [],
+          "exposureStatus": "pending",
+          "market": "TWSE",
+          "name": "南電",
+          "ownerPoolRuling": {
+            "ref": null,
+            "status": "pending"
+          },
+          "peerDependencies": {
+            "contractRef": {
+              "path": "research/docs/imap/rotation/qa/README.md",
+              "sha256": "3db6d6975a6b60a206099680460a5d761444374cb8fb5f304f7ac876f7ff43a8"
+            },
+            "peers": [],
+            "reason": "同窗估值分支及依賴待核。",
+            "status": "pending"
+          },
+          "qualification": "官方ABF載板技術路線圖列出現行產品能力及介電材料，配合覆晶載板產品頁，確認具有ABF產品線。",
+          "research": {
+            "approvedAt": null,
+            "availableAt": null,
+            "catalystRef": null,
+            "contractRef": {
+              "path": "research/docs/imap/rotation/P4-HANDOFF.md",
+              "sha256": "5501b61ae8c5fcfb0643b7754f6e99bab645586143642c7aba0bbb6d93e584f8"
+            },
+            "effectiveFrom": null,
+            "factorsRef": null,
+            "fieldEvidence": [],
+            "headlineTemplateRef": null,
+            "invalidatedAt": null,
+            "locator": null,
+            "missingFields": [
+              "/qualification/validUntil",
+              "/factors/轉",
+              "/factors/缺",
+              "/factors/漲",
+              "/valuation",
+              "/catalyst",
+              "/headlineTemplate",
+              "/factors/財/validity",
+              "/independentReview",
+              "/researchApproval/approvedAt",
+              "/researchApproval/effectiveFrom",
+              "/availableAt",
+              "/peerDependencies"
+            ],
+            "producedAt": null,
+            "researchVersionSha": null,
+            "revalidationEvents": [
+              "新季財報",
+              "財報補正或重編",
+              "估值窗口不符",
+              "重大公司業務變動"
+            ],
+            "reviewAvailableAt": null,
+            "status": "pending",
+            "valuationInputsRef": null
+          },
+          "researchSliceRef": {
+            "path": "research/docs/imap/rotation/rs54/v2/research-slices.json",
+            "sha256": "6cfc3000f7b43bf1a00f87edd5c1daa33d7733f5b963739f0576e97d3c028480"
+          },
+          "reviewRefs": null,
+          "validity": null
+        }
+      ],
+      "comparisonLimit": "需要ABF明示原件；欣興法說按產品平台列ABF收入，南電有ABF現行能力表。BT、一般PCB與ABF不得混算，路線圖未來目標不當成已實現產能。",
+      "comparisonStatus": "pending",
+      "competition": "disabled",
+      "competitionReason": "逐股研究與採用仍缺。需要ABF明示原件；欣興法說按產品平台列ABF收入，南電有ABF現行能力表。BT、一般PCB與ABF不得混算，路線圖未來目標不當成已實現產能。",
+      "definitionVersion": "b5c7005494933289973dd400322a1d121eb79e1e",
+      "directionId": 11,
+      "initialSeed": "3037",
+      "name": "ABF載板",
+      "seed": {
+        "baselineRef": {
+          "path": "rotation-baseline.json",
+          "sha256": "dd76c0ec560bc56841355d55e5d0403e478f5b7b0baa913fd92cae877a6d5d06"
+        },
+        "code": "3037",
+        "effectiveFrom": null,
+        "market": "TWSE",
+        "ownerRef": null,
+        "status": "pending"
+      },
+      "seedRef": {
+        "path": "rotation-seed.json",
+        "sha256": "36b25109d39ff6c704ef522f3dde2563e605b29acbcc707805718198905ccc8c"
+      }
+    },
+    {
+      "businessDefinition": "供應電網所需變壓器、開關設備或配電系統，不以一般電器銷售當成電網業務。",
+      "candidates": [
+        {
+          "code": "1519",
+          "dependencyRefs": [
+            {
+              "path": "research/docs/imap/rotation/rs54/v2/missing-evidence.json",
+              "sha256": "7a43aef8e81a3e151177f56108bf2d855185772eebc77850ab8851f80fd4d766"
+            }
+          ],
+          "duplicateDirectionIds": [],
+          "evidenceRefs": [
+            {
+              "path": "research/docs/imap/rotation/pools/evidence/business-1519.html.gz",
+              "sha256": "1631a1406730b3b06b19598c4619a9eec992f2d1198fd856633150e1850cfda6"
+            }
+          ],
+          "exposureRefs": [],
+          "exposureStatus": "pending",
+          "market": "TWSE",
+          "name": "華城",
+          "ownerPoolRuling": {
+            "ref": null,
+            "status": "pending"
+          },
+          "peerDependencies": {
+            "contractRef": {
+              "path": "research/docs/imap/rotation/qa/README.md",
+              "sha256": "3db6d6975a6b60a206099680460a5d761444374cb8fb5f304f7ac876f7ff43a8"
+            },
+            "peers": [],
+            "reason": "同窗估值分支及依賴待核。",
+            "status": "pending"
+          },
+          "qualification": "公司變壓器產品頁列電力、配電及模鑄式變壓器，並說明變壓器製造工廠與承製能力。",
+          "research": {
+            "approvedAt": null,
+            "availableAt": null,
+            "catalystRef": null,
+            "contractRef": {
+              "path": "research/docs/imap/rotation/P4-HANDOFF.md",
+              "sha256": "5501b61ae8c5fcfb0643b7754f6e99bab645586143642c7aba0bbb6d93e584f8"
+            },
+            "effectiveFrom": null,
+            "factorsRef": null,
+            "fieldEvidence": [],
+            "headlineTemplateRef": null,
+            "invalidatedAt": null,
+            "locator": null,
+            "missingFields": [
+              "/qualification/validUntil",
+              "/factors/轉",
+              "/factors/缺",
+              "/factors/漲",
+              "/valuation",
+              "/catalyst",
+              "/headlineTemplate",
+              "/factors/財/validity",
+              "/independentReview",
+              "/researchApproval/approvedAt",
+              "/researchApproval/effectiveFrom",
+              "/availableAt",
+              "/peerDependencies"
+            ],
+            "producedAt": null,
+            "researchVersionSha": null,
+            "revalidationEvents": [
+              "新季財報",
+              "財報補正或重編",
+              "估值窗口不符",
+              "重大公司業務變動"
+            ],
+            "reviewAvailableAt": null,
+            "status": "pending",
+            "valuationInputsRef": null
+          },
+          "researchSliceRef": {
+            "path": "research/docs/imap/rotation/rs54/v2/research-slices.json",
+            "sha256": "6cfc3000f7b43bf1a00f87edd5c1daa33d7733f5b963739f0576e97d3c028480"
+          },
+          "reviewRefs": null,
+          "validity": null
+        },
+        {
+          "code": "1503",
+          "dependencyRefs": [
+            {
+              "path": "research/docs/imap/rotation/rs54/v2/missing-evidence.json",
+              "sha256": "7a43aef8e81a3e151177f56108bf2d855185772eebc77850ab8851f80fd4d766"
+            }
+          ],
+          "duplicateDirectionIds": [],
+          "evidenceRefs": [
+            {
+              "path": "research/docs/imap/rotation/pools/evidence/business-1503.html.gz",
+              "sha256": "1ed71707e2dc064dcae44822f3b2793ecf82273ba3dda34d5466112b73783a1a"
+            }
+          ],
+          "exposureRefs": [],
+          "exposureStatus": "pending",
+          "market": "TWSE",
+          "name": "士電",
+          "ownerPoolRuling": {
+            "ref": null,
+            "status": "pending"
+          },
+          "peerDependencies": {
+            "contractRef": {
+              "path": "research/docs/imap/rotation/qa/README.md",
+              "sha256": "3db6d6975a6b60a206099680460a5d761444374cb8fb5f304f7ac876f7ff43a8"
+            },
+            "peers": [],
+            "reason": "同窗估值分支及依賴待核。",
+            "status": "pending"
+          },
+          "qualification": "公司重電產品頁列出電力設備與開關產品，屬輸配電及重電產品線。",
+          "research": {
+            "approvedAt": null,
+            "availableAt": null,
+            "catalystRef": null,
+            "contractRef": {
+              "path": "research/docs/imap/rotation/P4-HANDOFF.md",
+              "sha256": "5501b61ae8c5fcfb0643b7754f6e99bab645586143642c7aba0bbb6d93e584f8"
+            },
+            "effectiveFrom": null,
+            "factorsRef": null,
+            "fieldEvidence": [],
+            "headlineTemplateRef": null,
+            "invalidatedAt": null,
+            "locator": null,
+            "missingFields": [
+              "/qualification/validUntil",
+              "/factors/轉",
+              "/factors/缺",
+              "/factors/漲",
+              "/valuation",
+              "/catalyst",
+              "/headlineTemplate",
+              "/factors/財/validity",
+              "/independentReview",
+              "/researchApproval/approvedAt",
+              "/researchApproval/effectiveFrom",
+              "/availableAt",
+              "/peerDependencies"
+            ],
+            "producedAt": null,
+            "researchVersionSha": null,
+            "revalidationEvents": [
+              "新季財報",
+              "財報補正或重編",
+              "估值窗口不符",
+              "重大公司業務變動"
+            ],
+            "reviewAvailableAt": null,
+            "status": "pending",
+            "valuationInputsRef": null
+          },
+          "researchSliceRef": {
+            "path": "research/docs/imap/rotation/rs54/v2/research-slices.json",
+            "sha256": "6cfc3000f7b43bf1a00f87edd5c1daa33d7733f5b963739f0576e97d3c028480"
+          },
+          "reviewRefs": null,
+          "validity": null
+        }
+      ],
+      "comparisonLimit": "共同產品是變壓器及輸配電設備；電壓等級、專案與其他事業組合不同，並未把電器或全部集團收入當電網業務。",
+      "comparisonStatus": "pending",
+      "competition": "disabled",
+      "competitionReason": "逐股研究與採用仍缺。共同產品是變壓器及輸配電設備；電壓等級、專案與其他事業組合不同，並未把電器或全部集團收入當電網業務。",
+      "definitionVersion": "b5c7005494933289973dd400322a1d121eb79e1e",
+      "directionId": 12,
+      "initialSeed": "1519",
+      "name": "重電／電網",
+      "seed": {
+        "baselineRef": {
+          "path": "rotation-baseline.json",
+          "sha256": "dd76c0ec560bc56841355d55e5d0403e478f5b7b0baa913fd92cae877a6d5d06"
+        },
+        "code": "1519",
+        "effectiveFrom": null,
+        "market": "TWSE",
+        "ownerRef": null,
+        "status": "pending"
+      },
+      "seedRef": {
+        "path": "rotation-seed.json",
+        "sha256": "36b25109d39ff6c704ef522f3dde2563e605b29acbcc707805718198905ccc8c"
+      }
+    },
+    {
+      "businessDefinition": "提供半導體／高科技廠房的無塵室、機電、中央監控與製程二次配等廠務系統工程。",
+      "candidates": [
+        {
+          "code": "2404",
+          "dependencyRefs": [
+            {
+              "path": "research/docs/imap/rotation/rs54/v2/missing-evidence.json",
+              "sha256": "7a43aef8e81a3e151177f56108bf2d855185772eebc77850ab8851f80fd4d766"
+            }
+          ],
+          "duplicateDirectionIds": [],
+          "evidenceRefs": [
+            {
+              "path": "research/docs/imap/rotation/pools/evidence/business-2404.html.gz",
+              "sha256": "3df7a42fe7b08e4746bcb9e452c589fbb7952ae256ab2f4b734308e6d37027c1"
+            }
+          ],
+          "exposureRefs": [],
+          "exposureStatus": "pending",
+          "market": "TWSE",
+          "name": "漢唐",
+          "ownerPoolRuling": {
+            "ref": null,
+            "status": "pending"
+          },
+          "peerDependencies": {
+            "contractRef": {
+              "path": "research/docs/imap/rotation/qa/README.md",
+              "sha256": "3db6d6975a6b60a206099680460a5d761444374cb8fb5f304f7ac876f7ff43a8"
+            },
+            "peers": [],
+            "reason": "同窗估值分支及依賴待核。",
+            "status": "pending"
+          },
+          "qualification": "公司簡介提供高科技廠房無塵室、空調、電力、中央監控及二次配工程的系統整合統包。",
+          "research": {
+            "approvedAt": null,
+            "availableAt": null,
+            "catalystRef": null,
+            "contractRef": {
+              "path": "research/docs/imap/rotation/P4-HANDOFF.md",
+              "sha256": "5501b61ae8c5fcfb0643b7754f6e99bab645586143642c7aba0bbb6d93e584f8"
+            },
+            "effectiveFrom": null,
+            "factorsRef": null,
+            "fieldEvidence": [],
+            "headlineTemplateRef": null,
+            "invalidatedAt": null,
+            "locator": null,
+            "missingFields": [
+              "/qualification/validUntil",
+              "/factors/轉",
+              "/factors/缺",
+              "/factors/漲",
+              "/valuation",
+              "/catalyst",
+              "/headlineTemplate",
+              "/factors/財/validity",
+              "/independentReview",
+              "/researchApproval/approvedAt",
+              "/researchApproval/effectiveFrom",
+              "/availableAt",
+              "/peerDependencies"
+            ],
+            "producedAt": null,
+            "researchVersionSha": null,
+            "revalidationEvents": [
+              "新季財報",
+              "財報補正或重編",
+              "估值窗口不符",
+              "重大公司業務變動"
+            ],
+            "reviewAvailableAt": null,
+            "status": "pending",
+            "valuationInputsRef": null
+          },
+          "researchSliceRef": {
+            "path": "research/docs/imap/rotation/rs54/v2/research-slices.json",
+            "sha256": "6cfc3000f7b43bf1a00f87edd5c1daa33d7733f5b963739f0576e97d3c028480"
+          },
+          "reviewRefs": null,
+          "validity": null
+        },
+        {
+          "code": "6196",
+          "dependencyRefs": [
+            {
+              "path": "research/docs/imap/rotation/rs54/v2/missing-evidence.json",
+              "sha256": "7a43aef8e81a3e151177f56108bf2d855185772eebc77850ab8851f80fd4d766"
+            }
+          ],
+          "duplicateDirectionIds": [],
+          "evidenceRefs": [
+            {
+              "path": "research/docs/imap/rotation/pools/evidence/business-6196.html.gz",
+              "sha256": "48807b725c84fb83c3ddfacd8baad028e1491f2b206585569e6e382afb80d46b"
+            }
+          ],
+          "exposureRefs": [],
+          "exposureStatus": "pending",
+          "market": "TWSE",
+          "name": "帆宣",
+          "ownerPoolRuling": {
+            "ref": null,
+            "status": "pending"
+          },
+          "peerDependencies": {
+            "contractRef": {
+              "path": "research/docs/imap/rotation/qa/README.md",
+              "sha256": "3db6d6975a6b60a206099680460a5d761444374cb8fb5f304f7ac876f7ff43a8"
+            },
+            "peers": [],
+            "reason": "同窗估值分支及依賴待核。",
+            "status": "pending"
+          },
+          "qualification": "公司提供廠務工程及整廠統包，並服務半導體相關設備與技術需求。",
+          "research": {
+            "approvedAt": null,
+            "availableAt": null,
+            "catalystRef": null,
+            "contractRef": {
+              "path": "research/docs/imap/rotation/P4-HANDOFF.md",
+              "sha256": "5501b61ae8c5fcfb0643b7754f6e99bab645586143642c7aba0bbb6d93e584f8"
+            },
+            "effectiveFrom": null,
+            "factorsRef": null,
+            "fieldEvidence": [],
+            "headlineTemplateRef": null,
+            "invalidatedAt": null,
+            "locator": null,
+            "missingFields": [
+              "/qualification/validUntil",
+              "/factors/轉",
+              "/factors/缺",
+              "/factors/漲",
+              "/valuation",
+              "/catalyst",
+              "/headlineTemplate",
+              "/factors/財/validity",
+              "/independentReview",
+              "/researchApproval/approvedAt",
+              "/researchApproval/effectiveFrom",
+              "/availableAt",
+              "/peerDependencies"
+            ],
+            "producedAt": null,
+            "researchVersionSha": null,
+            "revalidationEvents": [
+              "新季財報",
+              "財報補正或重編",
+              "估值窗口不符",
+              "重大公司業務變動"
+            ],
+            "reviewAvailableAt": null,
+            "status": "pending",
+            "valuationInputsRef": null
+          },
+          "researchSliceRef": {
+            "path": "research/docs/imap/rotation/rs54/v2/research-slices.json",
+            "sha256": "6cfc3000f7b43bf1a00f87edd5c1daa33d7733f5b963739f0576e97d3c028480"
+          },
+          "reviewRefs": null,
+          "validity": null
+        }
+      ],
+      "comparisonLimit": "定義精確化建議：按半導體／高科技廠房無塵室、機電與製程二次配統包認定本段資格；原件尚未按先進節點拆營收，完整切片仍須另核。",
+      "comparisonStatus": "pending",
+      "competition": "disabled",
+      "competitionReason": "逐股研究與採用仍缺。定義精確化建議：按半導體／高科技廠房無塵室、機電與製程二次配統包認定本段資格；原件尚未按先進節點拆營收，完整切片仍須另核。",
+      "definitionVersion": "b5c7005494933289973dd400322a1d121eb79e1e",
+      "directionId": 13,
+      "initialSeed": "2404",
+      "name": "先進製程廠務",
+      "seed": {
+        "baselineRef": {
+          "path": "rotation-baseline.json",
+          "sha256": "dd76c0ec560bc56841355d55e5d0403e478f5b7b0baa913fd92cae877a6d5d06"
+        },
+        "code": "2404",
+        "effectiveFrom": null,
+        "market": "TWSE",
+        "ownerRef": null,
+        "status": "pending"
+      },
+      "seedRef": {
+        "path": "rotation-seed.json",
+        "sha256": "36b25109d39ff6c704ef522f3dde2563e605b29acbcc707805718198905ccc8c"
+      }
+    },
+    {
+      "businessDefinition": "製造並銷售電阻、電容或電感等被動電子元件；產品組合不同須保留可比限制。",
+      "candidates": [
+        {
+          "code": "2327",
+          "dependencyRefs": [
+            {
+              "path": "research/docs/imap/rotation/rs54/v2/missing-evidence.json",
+              "sha256": "7a43aef8e81a3e151177f56108bf2d855185772eebc77850ab8851f80fd4d766"
+            }
+          ],
+          "duplicateDirectionIds": [],
+          "evidenceRefs": [
+            {
+              "path": "research/docs/imap/rotation/pools/evidence/business-2327.html.gz",
+              "sha256": "38ec736df99ac40e6ca0341f34d949c091ac7e8fd236bb49fcc32ab36a8f65f1"
+            }
+          ],
+          "exposureRefs": [],
+          "exposureStatus": "pending",
+          "market": "TWSE",
+          "name": "國巨",
+          "ownerPoolRuling": {
+            "ref": null,
+            "status": "pending"
+          },
+          "peerDependencies": {
+            "contractRef": {
+              "path": "research/docs/imap/rotation/qa/README.md",
+              "sha256": "3db6d6975a6b60a206099680460a5d761444374cb8fb5f304f7ac876f7ff43a8"
+            },
+            "peers": [],
+            "reason": "同窗估值分支及依賴待核。",
+            "status": "pending"
+          },
+          "qualification": "公司在MOPS自行申報的主要經營業務包含被動元件、電阻原料半成品及零件製造銷售；不是使用交易所產業分類作理由。",
+          "research": {
+            "approvedAt": null,
+            "availableAt": null,
+            "catalystRef": null,
+            "contractRef": {
+              "path": "research/docs/imap/rotation/P4-HANDOFF.md",
+              "sha256": "5501b61ae8c5fcfb0643b7754f6e99bab645586143642c7aba0bbb6d93e584f8"
+            },
+            "effectiveFrom": null,
+            "factorsRef": null,
+            "fieldEvidence": [],
+            "headlineTemplateRef": null,
+            "invalidatedAt": null,
+            "locator": null,
+            "missingFields": [
+              "/qualification/validUntil",
+              "/factors/轉",
+              "/factors/缺",
+              "/factors/漲",
+              "/valuation",
+              "/catalyst",
+              "/headlineTemplate",
+              "/factors/財/validity",
+              "/independentReview",
+              "/researchApproval/approvedAt",
+              "/researchApproval/effectiveFrom",
+              "/availableAt",
+              "/peerDependencies",
+              "/financial/post1130Recheck"
+            ],
+            "producedAt": null,
+            "researchVersionSha": null,
+            "revalidationEvents": [
+              "新季財報",
+              "財報補正或重編",
+              "估值窗口不符",
+              "重大公司業務變動"
+            ],
+            "reviewAvailableAt": null,
+            "status": "pending",
+            "valuationInputsRef": null
+          },
+          "researchSliceRef": {
+            "path": "research/docs/imap/rotation/rs54/v2/research-slices.json",
+            "sha256": "6cfc3000f7b43bf1a00f87edd5c1daa33d7733f5b963739f0576e97d3c028480"
+          },
+          "reviewRefs": null,
+          "validity": null
+        },
+        {
+          "code": "2492",
+          "dependencyRefs": [
+            {
+              "path": "research/docs/imap/rotation/rs54/v2/missing-evidence.json",
+              "sha256": "7a43aef8e81a3e151177f56108bf2d855185772eebc77850ab8851f80fd4d766"
+            }
+          ],
+          "duplicateDirectionIds": [],
+          "evidenceRefs": [
+            {
+              "path": "research/docs/imap/rotation/pools/evidence/business-2492.html.gz",
+              "sha256": "e82b811758f3c661cf9f8ab2c43f8e1b96c84461c529e4efa22f70614875318d"
+            }
+          ],
+          "exposureRefs": [],
+          "exposureStatus": "pending",
+          "market": "TWSE",
+          "name": "華新科",
+          "ownerPoolRuling": {
+            "ref": null,
+            "status": "pending"
+          },
+          "peerDependencies": {
+            "contractRef": {
+              "path": "research/docs/imap/rotation/qa/README.md",
+              "sha256": "3db6d6975a6b60a206099680460a5d761444374cb8fb5f304f7ac876f7ff43a8"
+            },
+            "peers": [],
+            "reason": "同窗估值分支及依賴待核。",
+            "status": "pending"
+          },
+          "qualification": "公司自述為被動元件製造商，產品包含MLCC、晶片電阻、RF元件及其他保護元件。",
+          "research": {
+            "approvedAt": null,
+            "availableAt": null,
+            "catalystRef": null,
+            "contractRef": {
+              "path": "research/docs/imap/rotation/P4-HANDOFF.md",
+              "sha256": "5501b61ae8c5fcfb0643b7754f6e99bab645586143642c7aba0bbb6d93e584f8"
+            },
+            "effectiveFrom": null,
+            "factorsRef": null,
+            "fieldEvidence": [],
+            "headlineTemplateRef": null,
+            "invalidatedAt": null,
+            "locator": null,
+            "missingFields": [
+              "/qualification/validUntil",
+              "/factors/轉",
+              "/factors/缺",
+              "/factors/漲",
+              "/valuation",
+              "/catalyst",
+              "/headlineTemplate",
+              "/factors/財/validity",
+              "/independentReview",
+              "/researchApproval/approvedAt",
+              "/researchApproval/effectiveFrom",
+              "/availableAt",
+              "/peerDependencies"
+            ],
+            "producedAt": null,
+            "researchVersionSha": null,
+            "revalidationEvents": [
+              "新季財報",
+              "財報補正或重編",
+              "估值窗口不符",
+              "重大公司業務變動"
+            ],
+            "reviewAvailableAt": null,
+            "status": "pending",
+            "valuationInputsRef": null
+          },
+          "researchSliceRef": {
+            "path": "research/docs/imap/rotation/rs54/v2/research-slices.json",
+            "sha256": "6cfc3000f7b43bf1a00f87edd5c1daa33d7733f5b963739f0576e97d3c028480"
+          },
+          "reviewRefs": null,
+          "validity": null
+        }
+      ],
+      "comparisonLimit": "以電阻、電容等被動元件製造銷售為共同業務；國巨依公司自行申報的主要經營業務提名，不依電子零組件產業分類推定。",
+      "comparisonStatus": "pending",
+      "competition": "disabled",
+      "competitionReason": "逐股研究與採用仍缺。以電阻、電容等被動元件製造銷售為共同業務；國巨依公司自行申報的主要經營業務提名，不依電子零組件產業分類推定。",
+      "definitionVersion": "b5c7005494933289973dd400322a1d121eb79e1e",
+      "directionId": 14,
+      "initialSeed": "2327",
+      "name": "被動元件",
+      "seed": {
+        "baselineRef": {
+          "path": "rotation-baseline.json",
+          "sha256": "dd76c0ec560bc56841355d55e5d0403e478f5b7b0baa913fd92cae877a6d5d06"
+        },
+        "code": "2327",
+        "effectiveFrom": null,
+        "market": "TWSE",
+        "ownerRef": null,
+        "status": "pending"
+      },
+      "seedRef": {
+        "path": "rotation-seed.json",
+        "sha256": "36b25109d39ff6c704ef522f3dde2563e605b29acbcc707805718198905ccc8c"
+      }
+    },
+    {
+      "businessDefinition": "從事已商業化藥品的研發、製造銷售或藥品委託開發製造服務；自有藥與CDMO不能假定是同質競爭。",
+      "candidates": [
+        {
+          "code": "6446",
+          "dependencyRefs": [
+            {
+              "path": "research/docs/imap/rotation/rs54/v2/missing-evidence.json",
+              "sha256": "7a43aef8e81a3e151177f56108bf2d855185772eebc77850ab8851f80fd4d766"
+            }
+          ],
+          "duplicateDirectionIds": [],
+          "evidenceRefs": [
+            {
+              "path": "research/docs/imap/rotation/pools/evidence/business-6446.html.gz",
+              "sha256": "420d40b9140516d4c0ea1fc7eb0f17da798115a875124fc63bd7d21e4f907e1e"
+            }
+          ],
+          "exposureRefs": [],
+          "exposureStatus": "pending",
+          "market": "TWSE",
+          "name": "藥華藥",
+          "ownerPoolRuling": {
+            "ref": null,
+            "status": "pending"
+          },
+          "peerDependencies": {
+            "contractRef": {
+              "path": "research/docs/imap/rotation/qa/README.md",
+              "sha256": "3db6d6975a6b60a206099680460a5d761444374cb8fb5f304f7ac876f7ff43a8"
+            },
+            "peers": [],
+            "reason": "同窗估值分支及依賴待核。",
+            "status": "pending"
+          },
+          "qualification": "公司明列已核准的BESREMi藥品與全球商業營運，屬自有生物藥研發及銷售。",
+          "research": {
+            "approvedAt": null,
+            "availableAt": null,
+            "catalystRef": null,
+            "contractRef": {
+              "path": "research/docs/imap/rotation/P4-HANDOFF.md",
+              "sha256": "5501b61ae8c5fcfb0643b7754f6e99bab645586143642c7aba0bbb6d93e584f8"
+            },
+            "effectiveFrom": null,
+            "factorsRef": null,
+            "fieldEvidence": [],
+            "headlineTemplateRef": null,
+            "invalidatedAt": null,
+            "locator": null,
+            "missingFields": [
+              "/qualification/validUntil",
+              "/factors/缺",
+              "/factors/漲",
+              "/valuation",
+              "/catalyst",
+              "/headlineTemplate",
+              "/factors/財/validity",
+              "/independentReview",
+              "/researchApproval/approvedAt",
+              "/researchApproval/effectiveFrom",
+              "/availableAt",
+              "/peerDependencies"
+            ],
+            "producedAt": null,
+            "researchVersionSha": null,
+            "revalidationEvents": [
+              "新季財報",
+              "財報補正或重編",
+              "估值窗口不符",
+              "重大公司業務變動"
+            ],
+            "reviewAvailableAt": null,
+            "status": "pending",
+            "valuationInputsRef": null
+          },
+          "researchSliceRef": {
+            "path": "research/docs/imap/rotation/rs54/v2/research-slices.json",
+            "sha256": "6cfc3000f7b43bf1a00f87edd5c1daa33d7733f5b963739f0576e97d3c028480"
+          },
+          "reviewRefs": null,
+          "validity": null
+        },
+        {
+          "code": "6472",
+          "dependencyRefs": [
+            {
+              "path": "research/docs/imap/rotation/rs54/v2/missing-evidence.json",
+              "sha256": "7a43aef8e81a3e151177f56108bf2d855185772eebc77850ab8851f80fd4d766"
+            }
+          ],
+          "duplicateDirectionIds": [],
+          "evidenceRefs": [
+            {
+              "path": "research/docs/imap/rotation/pools/evidence/business-6472.html.gz",
+              "sha256": "69e7238661528bd839138901864ad75c86d6836cff628b048bcef333042cb97f"
+            }
+          ],
+          "exposureRefs": [],
+          "exposureStatus": "pending",
+          "market": "TWSE",
+          "name": "保瑞",
+          "ownerPoolRuling": {
+            "ref": null,
+            "status": "pending"
+          },
+          "peerDependencies": {
+            "contractRef": {
+              "path": "research/docs/imap/rotation/qa/README.md",
+              "sha256": "3db6d6975a6b60a206099680460a5d761444374cb8fb5f304f7ac876f7ff43a8"
+            },
+            "peers": [],
+            "reason": "同窗估值分支及依賴待核。",
+            "status": "pending"
+          },
+          "qualification": "公司自述提供CDMO服務，另有Pharma Sales與自有／授權藥品業務，符合原方向文字中的CDMO。",
+          "research": {
+            "approvedAt": null,
+            "availableAt": null,
+            "catalystRef": null,
+            "contractRef": {
+              "path": "research/docs/imap/rotation/P4-HANDOFF.md",
+              "sha256": "5501b61ae8c5fcfb0643b7754f6e99bab645586143642c7aba0bbb6d93e584f8"
+            },
+            "effectiveFrom": null,
+            "factorsRef": null,
+            "fieldEvidence": [],
+            "headlineTemplateRef": null,
+            "invalidatedAt": null,
+            "locator": null,
+            "missingFields": [
+              "/qualification/validUntil",
+              "/factors/漲",
+              "/valuation",
+              "/catalyst",
+              "/headlineTemplate",
+              "/factors/財/validity",
+              "/independentReview",
+              "/researchApproval/approvedAt",
+              "/researchApproval/effectiveFrom",
+              "/availableAt",
+              "/peerDependencies"
+            ],
+            "producedAt": null,
+            "researchVersionSha": null,
+            "revalidationEvents": [
+              "新季財報",
+              "財報補正或重編",
+              "估值窗口不符",
+              "重大公司業務變動"
+            ],
+            "reviewAvailableAt": null,
+            "status": "pending",
+            "valuationInputsRef": null
+          },
+          "researchSliceRef": {
+            "path": "research/docs/imap/rotation/rs54/v2/research-slices.json",
+            "sha256": "6cfc3000f7b43bf1a00f87edd5c1daa33d7733f5b963739f0576e97d3c028480"
+          },
+          "reviewRefs": null,
+          "validity": null
+        }
+      ],
+      "comparisonLimit": "藥華藥是自有生物藥，保瑞含CDMO與藥品銷售，符合原方向的兩個分支，但不是同質藥品競爭者。本人須連同此業務範圍審名單；同質分組／可比研究未解前，本方向不開自動競賽。",
+      "comparisonStatus": "pending",
+      "competition": "disabled",
+      "competitionReason": "逐股研究與採用仍缺。藥華藥是自有生物藥，保瑞含CDMO與藥品銷售，符合原方向的兩個分支，但不是同質藥品競爭者。本人須連同此業務範圍審名單；同質分組／可比研究未解前，本方向不開自動競賽。",
+      "definitionVersion": "b5c7005494933289973dd400322a1d121eb79e1e",
+      "directionId": 15,
+      "initialSeed": "6446",
+      "name": "藥品／CDMO",
+      "seed": {
+        "baselineRef": {
+          "path": "rotation-baseline.json",
+          "sha256": "dd76c0ec560bc56841355d55e5d0403e478f5b7b0baa913fd92cae877a6d5d06"
+        },
+        "code": "6446",
+        "effectiveFrom": null,
+        "market": "TWSE",
+        "ownerRef": null,
+        "status": "pending"
+      },
+      "seedRef": {
+        "path": "rotation-seed.json",
+        "sha256": "36b25109d39ff6c704ef522f3dde2563e605b29acbcc707805718198905ccc8c"
+      }
+    },
+    {
+      "businessDefinition": "以金融控股公司為範圍，提供銀行、保險、證券等金融業務；各集團收入組合須另外揭露。",
+      "candidates": [
+        {
+          "code": "2883",
+          "dependencyRefs": [
+            {
+              "path": "research/docs/imap/rotation/rs54/v2/missing-evidence.json",
+              "sha256": "7a43aef8e81a3e151177f56108bf2d855185772eebc77850ab8851f80fd4d766"
+            }
+          ],
+          "duplicateDirectionIds": [],
+          "evidenceRefs": [
+            {
+              "path": "research/docs/imap/rotation/pools/evidence/business-2883.html.gz",
+              "sha256": "2624fe9c70c943cb5717bd8489a8b5427426d62f566aa7894e32321eeedd813e"
+            }
+          ],
+          "exposureRefs": [],
+          "exposureStatus": "pending",
+          "market": "TWSE",
+          "name": "凱基金",
+          "ownerPoolRuling": {
+            "ref": null,
+            "status": "pending"
+          },
+          "peerDependencies": {
+            "contractRef": {
+              "path": "research/docs/imap/rotation/qa/README.md",
+              "sha256": "3db6d6975a6b60a206099680460a5d761444374cb8fb5f304f7ac876f7ff43a8"
+            },
+            "peers": [],
+            "reason": "RS-32 歷史骨架為 2882 同日 PB，仍缺新季 BVPS、同窗價與可比審查。",
+            "status": "pending"
+          },
+          "qualification": "金控官網明列壽險、銀行、證券、投信與私募股權／資產管理五大事業，屬多元金融控股。",
+          "research": {
+            "approvedAt": null,
+            "availableAt": null,
+            "catalystRef": null,
+            "contractRef": {
+              "path": "research/docs/imap/rotation/P4-HANDOFF.md",
+              "sha256": "5501b61ae8c5fcfb0643b7754f6e99bab645586143642c7aba0bbb6d93e584f8"
+            },
+            "effectiveFrom": null,
+            "factorsRef": null,
+            "fieldEvidence": [],
+            "headlineTemplateRef": null,
+            "invalidatedAt": null,
+            "locator": null,
+            "missingFields": [
+              "/qualification/validUntil",
+              "/factors/轉",
+              "/factors/缺",
+              "/factors/漲",
+              "/valuation",
+              "/catalyst",
+              "/headlineTemplate",
+              "/factors/財/validity",
+              "/independentReview",
+              "/researchApproval/approvedAt",
+              "/researchApproval/effectiveFrom",
+              "/availableAt",
+              "/peerDependencies",
+              "/financial/2026Q3/netRevenue",
+              "/financial/2026Q3/netProfit",
+              "/financial/2026Q3/eps",
+              "/financial/2026Q3/bvps",
+              "/factors/財/level",
+              "/financial/post1130Recheck"
+            ],
+            "producedAt": null,
+            "researchVersionSha": null,
+            "revalidationEvents": [
+              "新季財報",
+              "財報補正或重編",
+              "估值窗口不符",
+              "重大公司業務變動"
+            ],
+            "reviewAvailableAt": null,
+            "status": "pending",
+            "valuationInputsRef": null
+          },
+          "researchSliceRef": {
+            "path": "research/docs/imap/rotation/rs54/v2/research-slices.json",
+            "sha256": "6cfc3000f7b43bf1a00f87edd5c1daa33d7733f5b963739f0576e97d3c028480"
+          },
+          "reviewRefs": null,
+          "validity": null
+        },
+        {
+          "code": "2882",
+          "dependencyRefs": [
+            {
+              "path": "research/docs/imap/rotation/rs54/v2/missing-evidence.json",
+              "sha256": "7a43aef8e81a3e151177f56108bf2d855185772eebc77850ab8851f80fd4d766"
+            }
+          ],
+          "duplicateDirectionIds": [],
+          "evidenceRefs": [
+            {
+              "path": "research/docs/imap/rotation/pools/evidence/business-2882.html.gz",
+              "sha256": "156177483087a61f5916a79213bcf2e94e26e6abcb90ff4360b78f0d71403303"
+            }
+          ],
+          "exposureRefs": [],
+          "exposureStatus": "pending",
+          "market": "TWSE",
+          "name": "國泰金",
+          "ownerPoolRuling": {
+            "ref": null,
+            "status": "pending"
+          },
+          "peerDependencies": {
+            "contractRef": {
+              "path": "research/docs/imap/rotation/qa/README.md",
+              "sha256": "3db6d6975a6b60a206099680460a5d761444374cb8fb5f304f7ac876f7ff43a8"
+            },
+            "peers": [],
+            "reason": "同窗估值分支及依賴待核。",
+            "status": "pending"
+          },
+          "qualification": "金控集團頁明列國泰人壽、國泰世華銀行、產險、證券及投信，具有獨立的金融業務證據。",
+          "research": {
+            "approvedAt": null,
+            "availableAt": null,
+            "catalystRef": null,
+            "contractRef": {
+              "path": "research/docs/imap/rotation/P4-HANDOFF.md",
+              "sha256": "5501b61ae8c5fcfb0643b7754f6e99bab645586143642c7aba0bbb6d93e584f8"
+            },
+            "effectiveFrom": null,
+            "factorsRef": null,
+            "fieldEvidence": [],
+            "headlineTemplateRef": null,
+            "invalidatedAt": null,
+            "locator": null,
+            "missingFields": [
+              "/qualification/validUntil",
+              "/factors/轉",
+              "/factors/缺",
+              "/factors/漲",
+              "/valuation",
+              "/catalyst",
+              "/headlineTemplate",
+              "/factors/財/validity",
+              "/independentReview",
+              "/researchApproval/approvedAt",
+              "/researchApproval/effectiveFrom",
+              "/availableAt",
+              "/peerDependencies",
+              "/financial/2026Q3/netRevenue",
+              "/financial/2026Q3/netProfit",
+              "/financial/2026Q3/eps",
+              "/financial/2026Q3/bvps",
+              "/factors/財/level",
+              "/financial/post1130Recheck"
+            ],
+            "producedAt": null,
+            "researchVersionSha": null,
+            "revalidationEvents": [
+              "新季財報",
+              "財報補正或重編",
+              "估值窗口不符",
+              "重大公司業務變動"
+            ],
+            "reviewAvailableAt": null,
+            "status": "pending",
+            "valuationInputsRef": null
+          },
+          "researchSliceRef": {
+            "path": "research/docs/imap/rotation/rs54/v2/research-slices.json",
+            "sha256": "6cfc3000f7b43bf1a00f87edd5c1daa33d7733f5b963739f0576e97d3c028480"
+          },
+          "reviewRefs": null,
+          "validity": null
+        }
+      ],
+      "comparisonLimit": "本輪將金融精確化為金融控股公司；壽險、銀行、證券等組合不同，沿金融專用財報口徑。2882先前只是PB依賴，本次提名仍待新的R1授權。",
+      "comparisonStatus": "pending",
+      "competition": "disabled",
+      "competitionReason": "逐股研究與採用仍缺。本輪將金融精確化為金融控股公司；壽險、銀行、證券等組合不同，沿金融專用財報口徑。2882先前只是PB依賴，本次提名仍待新的R1授權。",
+      "definitionVersion": "b5c7005494933289973dd400322a1d121eb79e1e",
+      "directionId": 16,
+      "initialSeed": "2883",
+      "name": "金融",
+      "seed": {
+        "baselineRef": {
+          "path": "rotation-baseline.json",
+          "sha256": "dd76c0ec560bc56841355d55e5d0403e478f5b7b0baa913fd92cae877a6d5d06"
+        },
+        "code": "2883",
+        "effectiveFrom": null,
+        "market": "TWSE",
+        "ownerRef": null,
+        "status": "pending"
+      },
+      "seedRef": {
+        "path": "rotation-seed.json",
+        "sha256": "36b25109d39ff6c704ef522f3dde2563e605b29acbcc707805718198905ccc8c"
+      }
+    },
+    {
+      "businessDefinition": "向企業提供資訊產品代理、軟體、系統整合及維運服務；代理與專案服務的營運模式須區分。",
+      "candidates": [
+        {
+          "code": "3029",
+          "dependencyRefs": [
+            {
+              "path": "research/docs/imap/rotation/rs54/v2/missing-evidence.json",
+              "sha256": "7a43aef8e81a3e151177f56108bf2d855185772eebc77850ab8851f80fd4d766"
+            }
+          ],
+          "duplicateDirectionIds": [],
+          "evidenceRefs": [
+            {
+              "path": "research/docs/imap/rotation/pools/evidence/business-3029.html.gz",
+              "sha256": "c224284b7a584da6f403213a8d42a1eb7a91b976a45ffab58747181472ba7e2e"
+            }
+          ],
+          "exposureRefs": [],
+          "exposureStatus": "pending",
+          "market": "TWSE",
+          "name": "零壹",
+          "ownerPoolRuling": {
+            "ref": null,
+            "status": "pending"
+          },
+          "peerDependencies": {
+            "contractRef": {
+              "path": "research/docs/imap/rotation/qa/README.md",
+              "sha256": "3db6d6975a6b60a206099680460a5d761444374cb8fb5f304f7ac876f7ff43a8"
+            },
+            "peers": [],
+            "reason": "同窗估值分支及依賴待核。",
+            "status": "pending"
+          },
+          "qualification": "公司在MOPS自行申報網路軟硬體產品代理、製造與開發，產品涵蓋資安、IT基礎架構、雲平台與大數據。",
+          "research": {
+            "approvedAt": null,
+            "availableAt": null,
+            "catalystRef": null,
+            "contractRef": {
+              "path": "research/docs/imap/rotation/P4-HANDOFF.md",
+              "sha256": "5501b61ae8c5fcfb0643b7754f6e99bab645586143642c7aba0bbb6d93e584f8"
+            },
+            "effectiveFrom": null,
+            "factorsRef": null,
+            "fieldEvidence": [],
+            "headlineTemplateRef": null,
+            "invalidatedAt": null,
+            "locator": null,
+            "missingFields": [
+              "/qualification/validUntil",
+              "/factors/轉",
+              "/factors/缺",
+              "/factors/漲",
+              "/valuation",
+              "/catalyst",
+              "/headlineTemplate",
+              "/factors/財/validity",
+              "/independentReview",
+              "/researchApproval/approvedAt",
+              "/researchApproval/effectiveFrom",
+              "/availableAt",
+              "/peerDependencies"
+            ],
+            "producedAt": null,
+            "researchVersionSha": null,
+            "revalidationEvents": [
+              "新季財報",
+              "財報補正或重編",
+              "估值窗口不符",
+              "重大公司業務變動"
+            ],
+            "reviewAvailableAt": null,
+            "status": "pending",
+            "valuationInputsRef": null
+          },
+          "researchSliceRef": {
+            "path": "research/docs/imap/rotation/rs54/v2/research-slices.json",
+            "sha256": "6cfc3000f7b43bf1a00f87edd5c1daa33d7733f5b963739f0576e97d3c028480"
+          },
+          "reviewRefs": null,
+          "validity": null
+        },
+        {
+          "code": "2453",
+          "dependencyRefs": [
+            {
+              "path": "research/docs/imap/rotation/rs54/v2/missing-evidence.json",
+              "sha256": "7a43aef8e81a3e151177f56108bf2d855185772eebc77850ab8851f80fd4d766"
+            }
+          ],
+          "duplicateDirectionIds": [],
+          "evidenceRefs": [
+            {
+              "path": "research/docs/imap/rotation/pools/evidence/business-2453.html.gz",
+              "sha256": "e434ebff176597306a6118ef7c116e804aeff3a7da9d09f3bbbd0d1551997d94"
+            }
+          ],
+          "exposureRefs": [],
+          "exposureStatus": "pending",
+          "market": "TWSE",
+          "name": "凌群",
+          "ownerPoolRuling": {
+            "ref": null,
+            "status": "pending"
+          },
+          "peerDependencies": {
+            "contractRef": {
+              "path": "research/docs/imap/rotation/qa/README.md",
+              "sha256": "3db6d6975a6b60a206099680460a5d761444374cb8fb5f304f7ac876f7ff43a8"
+            },
+            "peers": [],
+            "reason": "同窗估值分支及依賴待核。",
+            "status": "pending"
+          },
+          "qualification": "公司簡介明列以系統整合為核心，提供軟體、雲端、資安與資料治理等企業及政府服務。",
+          "research": {
+            "approvedAt": null,
+            "availableAt": null,
+            "catalystRef": null,
+            "contractRef": {
+              "path": "research/docs/imap/rotation/P4-HANDOFF.md",
+              "sha256": "5501b61ae8c5fcfb0643b7754f6e99bab645586143642c7aba0bbb6d93e584f8"
+            },
+            "effectiveFrom": null,
+            "factorsRef": null,
+            "fieldEvidence": [],
+            "headlineTemplateRef": null,
+            "invalidatedAt": null,
+            "locator": null,
+            "missingFields": [
+              "/qualification/validUntil",
+              "/factors/轉",
+              "/factors/缺",
+              "/factors/漲",
+              "/valuation",
+              "/catalyst",
+              "/headlineTemplate",
+              "/factors/財/validity",
+              "/independentReview",
+              "/researchApproval/approvedAt",
+              "/researchApproval/effectiveFrom",
+              "/availableAt",
+              "/peerDependencies"
+            ],
+            "producedAt": null,
+            "researchVersionSha": null,
+            "revalidationEvents": [
+              "新季財報",
+              "財報補正或重編",
+              "估值窗口不符",
+              "重大公司業務變動"
+            ],
+            "reviewAvailableAt": null,
+            "status": "pending",
+            "valuationInputsRef": null
+          },
+          "researchSliceRef": {
+            "path": "research/docs/imap/rotation/rs54/v2/research-slices.json",
+            "sha256": "6cfc3000f7b43bf1a00f87edd5c1daa33d7733f5b963739f0576e97d3c028480"
+          },
+          "reviewRefs": null,
+          "validity": null
+        }
+      ],
+      "comparisonLimit": "共同範圍是企業IT產品與服務；零壹偏代理與平台，凌群偏系統整合，不能把兩者當純軟體或相同收入模式。",
+      "comparisonStatus": "pending",
+      "competition": "disabled",
+      "competitionReason": "逐股研究與採用仍缺。共同範圍是企業IT產品與服務；零壹偏代理與平台，凌群偏系統整合，不能把兩者當純軟體或相同收入模式。",
+      "definitionVersion": "b5c7005494933289973dd400322a1d121eb79e1e",
+      "directionId": 17,
+      "initialSeed": "3029",
+      "name": "資訊服務",
+      "seed": {
+        "baselineRef": {
+          "path": "rotation-baseline.json",
+          "sha256": "dd76c0ec560bc56841355d55e5d0403e478f5b7b0baa913fd92cae877a6d5d06"
+        },
+        "code": "3029",
+        "effectiveFrom": null,
+        "market": "TWSE",
+        "ownerRef": null,
+        "status": "pending"
+      },
+      "seedRef": {
+        "path": "rotation-seed.json",
+        "sha256": "36b25109d39ff6c704ef522f3dde2563e605b29acbcc707805718198905ccc8c"
+      }
+    },
+    {
+      "businessDefinition": "製造並銷售隱形眼鏡；其他醫材不因屬醫療器材產業分類而自動納入。",
+      "candidates": [
+        {
+          "code": "6782",
+          "dependencyRefs": [
+            {
+              "path": "research/docs/imap/rotation/rs54/v2/missing-evidence.json",
+              "sha256": "7a43aef8e81a3e151177f56108bf2d855185772eebc77850ab8851f80fd4d766"
+            }
+          ],
+          "duplicateDirectionIds": [],
+          "evidenceRefs": [
+            {
+              "path": "research/docs/imap/rotation/pools/evidence/business-6782.html.gz",
+              "sha256": "f054d1328ddb3004880e980b4bd3c50d48a63f0e23167f44f276d7f76b96255b"
+            }
+          ],
+          "exposureRefs": [],
+          "exposureStatus": "pending",
+          "market": "TWSE",
+          "name": "視陽",
+          "ownerPoolRuling": {
+            "ref": null,
+            "status": "pending"
+          },
+          "peerDependencies": {
+            "contractRef": {
+              "path": "research/docs/imap/rotation/qa/README.md",
+              "sha256": "3db6d6975a6b60a206099680460a5d761444374cb8fb5f304f7ac876f7ff43a8"
+            },
+            "peers": [],
+            "reason": "同窗估值分支及依賴待核。",
+            "status": "pending"
+          },
+          "qualification": "公司官網明列矽水膠隱形眼鏡製造與產品線，屬隱形眼鏡製造業務。",
+          "research": {
+            "approvedAt": null,
+            "availableAt": null,
+            "catalystRef": null,
+            "contractRef": {
+              "path": "research/docs/imap/rotation/P4-HANDOFF.md",
+              "sha256": "5501b61ae8c5fcfb0643b7754f6e99bab645586143642c7aba0bbb6d93e584f8"
+            },
+            "effectiveFrom": null,
+            "factorsRef": null,
+            "fieldEvidence": [],
+            "headlineTemplateRef": null,
+            "invalidatedAt": null,
+            "locator": null,
+            "missingFields": [
+              "/qualification/validUntil",
+              "/factors/轉",
+              "/factors/缺",
+              "/factors/漲",
+              "/valuation",
+              "/catalyst",
+              "/headlineTemplate",
+              "/factors/財/validity",
+              "/independentReview",
+              "/researchApproval/approvedAt",
+              "/researchApproval/effectiveFrom",
+              "/availableAt",
+              "/peerDependencies"
+            ],
+            "producedAt": null,
+            "researchVersionSha": null,
+            "revalidationEvents": [
+              "新季財報",
+              "財報補正或重編",
+              "估值窗口不符",
+              "重大公司業務變動"
+            ],
+            "reviewAvailableAt": null,
+            "status": "pending",
+            "valuationInputsRef": null
+          },
+          "researchSliceRef": {
+            "path": "research/docs/imap/rotation/rs54/v2/research-slices.json",
+            "sha256": "6cfc3000f7b43bf1a00f87edd5c1daa33d7733f5b963739f0576e97d3c028480"
+          },
+          "reviewRefs": null,
+          "validity": null
+        },
+        {
+          "code": "1565",
+          "dependencyRefs": [
+            {
+              "path": "research/docs/imap/rotation/rs54/v2/missing-evidence.json",
+              "sha256": "7a43aef8e81a3e151177f56108bf2d855185772eebc77850ab8851f80fd4d766"
+            }
+          ],
+          "duplicateDirectionIds": [],
+          "evidenceRefs": [
+            {
+              "path": "research/docs/imap/rotation/pools/evidence/business-1565.html.gz",
+              "sha256": "537d36ac599c6a633974b33be994aa301d99d0be65718d1a7b3361262a0ee75b"
+            }
+          ],
+          "exposureRefs": [],
+          "exposureStatus": "pending",
+          "market": "TPEx",
+          "name": "精華",
+          "ownerPoolRuling": {
+            "ref": null,
+            "status": "pending"
+          },
+          "peerDependencies": {
+            "contractRef": {
+              "path": "research/docs/imap/rotation/qa/README.md",
+              "sha256": "3db6d6975a6b60a206099680460a5d761444374cb8fb5f304f7ac876f7ff43a8"
+            },
+            "peers": [],
+            "reason": "同窗估值分支及依賴待核。",
+            "status": "pending"
+          },
+          "qualification": "公司自述從事隱形眼鏡代工製造及銷售，且有製造工廠與品質系統。",
+          "research": {
+            "approvedAt": null,
+            "availableAt": null,
+            "catalystRef": null,
+            "contractRef": {
+              "path": "research/docs/imap/rotation/P4-HANDOFF.md",
+              "sha256": "5501b61ae8c5fcfb0643b7754f6e99bab645586143642c7aba0bbb6d93e584f8"
+            },
+            "effectiveFrom": null,
+            "factorsRef": null,
+            "fieldEvidence": [],
+            "headlineTemplateRef": null,
+            "invalidatedAt": null,
+            "locator": null,
+            "missingFields": [
+              "/qualification/validUntil",
+              "/factors/轉",
+              "/factors/缺",
+              "/factors/漲",
+              "/valuation",
+              "/catalyst",
+              "/headlineTemplate",
+              "/factors/財/validity",
+              "/independentReview",
+              "/researchApproval/approvedAt",
+              "/researchApproval/effectiveFrom",
+              "/availableAt",
+              "/peerDependencies"
+            ],
+            "producedAt": null,
+            "researchVersionSha": null,
+            "revalidationEvents": [
+              "新季財報",
+              "財報補正或重編",
+              "估值窗口不符",
+              "重大公司業務變動"
+            ],
+            "reviewAvailableAt": null,
+            "status": "pending",
+            "valuationInputsRef": null
+          },
+          "researchSliceRef": {
+            "path": "research/docs/imap/rotation/rs54/v2/research-slices.json",
+            "sha256": "6cfc3000f7b43bf1a00f87edd5c1daa33d7733f5b963739f0576e97d3c028480"
+          },
+          "reviewRefs": null,
+          "validity": null
+        }
+      ],
+      "comparisonLimit": "本輪以隱形眼鏡製造銷售為共同業務；不把所有醫材納入，也不把所有鏡片都當成矽水膠。",
+      "comparisonStatus": "pending",
+      "competition": "disabled",
+      "competitionReason": "逐股研究與採用仍缺。本輪以隱形眼鏡製造銷售為共同業務；不把所有醫材納入，也不把所有鏡片都當成矽水膠。",
+      "definitionVersion": "b5c7005494933289973dd400322a1d121eb79e1e",
+      "directionId": 18,
+      "initialSeed": "6782",
+      "name": "醫材／隱形眼鏡",
+      "seed": {
+        "baselineRef": {
+          "path": "rotation-baseline.json",
+          "sha256": "dd76c0ec560bc56841355d55e5d0403e478f5b7b0baa913fd92cae877a6d5d06"
+        },
+        "code": "6782",
+        "effectiveFrom": null,
+        "market": "TWSE",
+        "ownerRef": null,
+        "status": "pending"
+      },
+      "seedRef": {
+        "path": "rotation-seed.json",
+        "sha256": "36b25109d39ff6c704ef522f3dde2563e605b29acbcc707805718198905ccc8c"
+      }
+    },
+    {
+      "businessDefinition": "製造並銷售塑膠原料、石化中間原料或塑膠加工產品；電子材料營收不能全數當成塑化收入。",
+      "candidates": [
+        {
+          "code": "1303",
+          "dependencyRefs": [
+            {
+              "path": "research/docs/imap/rotation/rs54/v2/missing-evidence.json",
+              "sha256": "7a43aef8e81a3e151177f56108bf2d855185772eebc77850ab8851f80fd4d766"
+            }
+          ],
+          "duplicateDirectionIds": [],
+          "evidenceRefs": [
+            {
+              "path": "research/docs/imap/rotation/pools/evidence/business-1303.html.gz",
+              "sha256": "79c827eab3c82f11406dc9cca7e31eb0f69bfe68b75ac409426a8cc2ab417355"
+            }
+          ],
+          "exposureRefs": [],
+          "exposureStatus": "pending",
+          "market": "TWSE",
+          "name": "南亞",
+          "ownerPoolRuling": {
+            "ref": null,
+            "status": "pending"
+          },
+          "peerDependencies": {
+            "contractRef": {
+              "path": "research/docs/imap/rotation/qa/README.md",
+              "sha256": "3db6d6975a6b60a206099680460a5d761444374cb8fb5f304f7ac876f7ff43a8"
+            },
+            "peers": [],
+            "reason": "同窗估值分支及依賴待核。",
+            "status": "pending"
+          },
+          "qualification": "官方塑膠製品頁列PVC膠布、硬布、射出製品與PET膜等具體產品；提名依據是塑膠加工業務。",
+          "research": {
+            "approvedAt": null,
+            "availableAt": null,
+            "catalystRef": {
+              "path": "research/docs/imap/rotation/rs54/v2/research-slices.json",
+              "sha256": "6cfc3000f7b43bf1a00f87edd5c1daa33d7733f5b963739f0576e97d3c028480"
+            },
+            "contractRef": {
+              "path": "research/docs/imap/rotation/P4-HANDOFF.md",
+              "sha256": "5501b61ae8c5fcfb0643b7754f6e99bab645586143642c7aba0bbb6d93e584f8"
+            },
+            "effectiveFrom": null,
+            "factorsRef": null,
+            "fieldEvidence": [
+              {
+                "candidateCode": "1303",
+                "dataPeriod": "2027-01",
+                "directionId": 19,
+                "fetchedAt": "2026-11-21T05:26:34.687934+08:00",
+                "fieldKey": "catalyst",
+                "firstObservedAt": "2026-11-21T05:26:34.687934+08:00",
+                "invalidatedAt": null,
+                "jsonPointer": "/catalyst",
+                "locator": {
+                  "artifactRef": {
+                    "path": "research/docs/imap/rotation/rs54/v2/research-slices.json",
+                    "sha256": "6cfc3000f7b43bf1a00f87edd5c1daa33d7733f5b963739f0576e97d3c028480"
+                  },
+                  "commit": "0a33807aa5f4dc1e61864813e1fee33515123758",
+                  "jsonPointer": "/rows/36/catalyst",
+                  "repo": "qw2811569/jcv-self-media"
+                },
+                "observedAt": "2026-11-21T05:26:34.687934+08:00",
+                "publishedAt": null,
+                "rawRef": {
+                  "path": "research/docs/imap/rotation/rs54/originals/1303-nanya-expansion.pdf",
+                  "sha256": "ea74c4d95b399c0b987873807f0775cf481ed4112b1ec1f8e6e83b6b38d8f428"
+                },
+                "reviewRef": null,
+                "sourceAvailableAt": "2026-11-21T05:26:34.687934+08:00",
+                "validFrom": "2026-11-21T05:29:50.023263+08:00",
+                "validUntil": "2026-12-31",
+                "valueRef": {
+                  "path": "research/docs/imap/rotation/rs54/v2/research-slices.json",
+                  "sha256": "6cfc3000f7b43bf1a00f87edd5c1daa33d7733f5b963739f0576e97d3c028480"
+                }
+              }
+            ],
+            "headlineTemplateRef": null,
+            "invalidatedAt": null,
+            "locator": {
+              "artifactRef": {
+                "path": "research/docs/imap/rotation/rs54/v2/research-slices.json",
+                "sha256": "6cfc3000f7b43bf1a00f87edd5c1daa33d7733f5b963739f0576e97d3c028480"
+              },
+              "commit": "0a33807aa5f4dc1e61864813e1fee33515123758",
+              "jsonPointer": "/rows/36",
+              "repo": "qw2811569/jcv-self-media"
+            },
+            "missingFields": [
+              "/qualification/validUntil",
+              "/factors/缺",
+              "/factors/漲",
+              "/valuation",
+              "/headlineTemplate",
+              "/factors/財/validity",
+              "/independentReview",
+              "/researchApproval/approvedAt",
+              "/researchApproval/effectiveFrom",
+              "/availableAt",
+              "/peerDependencies"
+            ],
+            "producedAt": "2026-11-21T05:59:39+08:00",
+            "researchVersionSha": "6cfc3000f7b43bf1a00f87edd5c1daa33d7733f5b963739f0576e97d3c028480",
+            "revalidationEvents": [
+              "新季財報",
+              "財報補正或重編",
+              "估值窗口不符",
+              "重大公司業務變動"
+            ],
+            "reviewAvailableAt": null,
+            "status": "pending",
+            "valuationInputsRef": null
+          },
+          "researchSliceRef": {
+            "path": "research/docs/imap/rotation/rs54/v2/research-slices.json",
+            "sha256": "6cfc3000f7b43bf1a00f87edd5c1daa33d7733f5b963739f0576e97d3c028480"
+          },
+          "reviewRefs": null,
+          "validity": null
+        },
+        {
+          "code": "1301",
+          "dependencyRefs": [
+            {
+              "path": "research/docs/imap/rotation/rs54/v2/missing-evidence.json",
+              "sha256": "7a43aef8e81a3e151177f56108bf2d855185772eebc77850ab8851f80fd4d766"
+            }
+          ],
+          "duplicateDirectionIds": [],
+          "evidenceRefs": [
+            {
+              "path": "research/docs/imap/rotation/pools/evidence/business-1301.html.gz",
+              "sha256": "e09ef9b4c3af5870960c9bb9ba4912aa46542be78bb7ed15178f836268311952"
+            }
+          ],
+          "exposureRefs": [],
+          "exposureStatus": "pending",
+          "market": "TWSE",
+          "name": "台塑",
+          "ownerPoolRuling": {
+            "ref": null,
+            "status": "pending"
+          },
+          "peerDependencies": {
+            "contractRef": {
+              "path": "research/docs/imap/rotation/qa/README.md",
+              "sha256": "3db6d6975a6b60a206099680460a5d761444374cb8fb5f304f7ac876f7ff43a8"
+            },
+            "peers": [],
+            "reason": "同窗估值分支及依賴待核。",
+            "status": "pending"
+          },
+          "qualification": "公司在MOPS自行申報的主要業務明列PVC、聚丙烯、聚乙烯等樹脂及化工原料，屬塑化製造業務。",
+          "research": {
+            "approvedAt": null,
+            "availableAt": null,
+            "catalystRef": null,
+            "contractRef": {
+              "path": "research/docs/imap/rotation/P4-HANDOFF.md",
+              "sha256": "5501b61ae8c5fcfb0643b7754f6e99bab645586143642c7aba0bbb6d93e584f8"
+            },
+            "effectiveFrom": null,
+            "factorsRef": null,
+            "fieldEvidence": [],
+            "headlineTemplateRef": null,
+            "invalidatedAt": null,
+            "locator": null,
+            "missingFields": [
+              "/qualification/validUntil",
+              "/factors/轉",
+              "/factors/缺",
+              "/factors/漲",
+              "/valuation",
+              "/catalyst",
+              "/headlineTemplate",
+              "/factors/財/validity",
+              "/independentReview",
+              "/researchApproval/approvedAt",
+              "/researchApproval/effectiveFrom",
+              "/availableAt",
+              "/peerDependencies"
+            ],
+            "producedAt": null,
+            "researchVersionSha": null,
+            "revalidationEvents": [
+              "新季財報",
+              "財報補正或重編",
+              "估值窗口不符",
+              "重大公司業務變動"
+            ],
+            "reviewAvailableAt": null,
+            "status": "pending",
+            "valuationInputsRef": null
+          },
+          "researchSliceRef": {
+            "path": "research/docs/imap/rotation/rs54/v2/research-slices.json",
+            "sha256": "6cfc3000f7b43bf1a00f87edd5c1daa33d7733f5b963739f0576e97d3c028480"
+          },
+          "reviewRefs": null,
+          "validity": null
+        }
+      ],
+      "comparisonLimit": "南亞偏塑膠加工等多角化產品，台塑包含PVC等樹脂／化工原料；產品階段不同，電子材料與其他集團收入不混入塑化占比。",
+      "comparisonStatus": "pending",
+      "competition": "disabled",
+      "competitionReason": "逐股研究與採用仍缺。南亞偏塑膠加工等多角化產品，台塑包含PVC等樹脂／化工原料；產品階段不同，電子材料與其他集團收入不混入塑化占比。",
+      "definitionVersion": "b5c7005494933289973dd400322a1d121eb79e1e",
+      "directionId": 19,
+      "initialSeed": "1303",
+      "name": "塑化",
+      "seed": {
+        "baselineRef": {
+          "path": "rotation-baseline.json",
+          "sha256": "dd76c0ec560bc56841355d55e5d0403e478f5b7b0baa913fd92cae877a6d5d06"
+        },
+        "code": "1303",
+        "effectiveFrom": null,
+        "market": "TWSE",
+        "ownerRef": null,
+        "status": "pending"
+      },
+      "seedRef": {
+        "path": "rotation-seed.json",
+        "sha256": "36b25109d39ff6c704ef522f3dde2563e605b29acbcc707805718198905ccc8c"
+      }
+    },
+    {
+      "businessDefinition": "供應低軌衛星通訊使用的射頻微波元件、地面用戶終端或網通設備；與衛星無關的產品不算。",
+      "candidates": [
+        {
+          "code": "3491",
+          "dependencyRefs": [
+            {
+              "path": "research/docs/imap/rotation/rs54/v2/missing-evidence.json",
+              "sha256": "7a43aef8e81a3e151177f56108bf2d855185772eebc77850ab8851f80fd4d766"
+            }
+          ],
+          "duplicateDirectionIds": [],
+          "evidenceRefs": [
+            {
+              "path": "research/docs/imap/rotation/pools/evidence/business-3491.html.gz",
+              "sha256": "48e3028acf8d6b3ed61245f854ac27341874f2d25573c1e61488ea1bc2d0ea4a"
+            }
+          ],
+          "exposureRefs": [],
+          "exposureStatus": "pending",
+          "market": "TPEx",
+          "name": "昇達科",
+          "ownerPoolRuling": {
+            "ref": null,
+            "status": "pending"
+          },
+          "peerDependencies": {
+            "contractRef": {
+              "path": "research/docs/imap/rotation/qa/README.md",
+              "sha256": "3db6d6975a6b60a206099680460a5d761444374cb8fb5f304f7ac876f7ff43a8"
+            },
+            "peers": [],
+            "reason": "同窗估值分支及依賴待核。",
+            "status": "pending"
+          },
+          "qualification": "公司自述設計製造微波被動元件，服務市場明列Satcom & LEO，屬衛星通訊元件供應。",
+          "research": {
+            "approvedAt": null,
+            "availableAt": null,
+            "catalystRef": null,
+            "contractRef": {
+              "path": "research/docs/imap/rotation/P4-HANDOFF.md",
+              "sha256": "5501b61ae8c5fcfb0643b7754f6e99bab645586143642c7aba0bbb6d93e584f8"
+            },
+            "effectiveFrom": null,
+            "factorsRef": null,
+            "fieldEvidence": [],
+            "headlineTemplateRef": null,
+            "invalidatedAt": null,
+            "locator": null,
+            "missingFields": [
+              "/qualification/validUntil",
+              "/factors/轉",
+              "/factors/缺",
+              "/factors/漲",
+              "/valuation",
+              "/catalyst",
+              "/headlineTemplate",
+              "/factors/財/validity",
+              "/independentReview",
+              "/researchApproval/approvedAt",
+              "/researchApproval/effectiveFrom",
+              "/availableAt",
+              "/peerDependencies"
+            ],
+            "producedAt": null,
+            "researchVersionSha": null,
+            "revalidationEvents": [
+              "新季財報",
+              "財報補正或重編",
+              "估值窗口不符",
+              "重大公司業務變動"
+            ],
+            "reviewAvailableAt": null,
+            "status": "pending",
+            "valuationInputsRef": null
+          },
+          "researchSliceRef": {
+            "path": "research/docs/imap/rotation/rs54/v2/research-slices.json",
+            "sha256": "6cfc3000f7b43bf1a00f87edd5c1daa33d7733f5b963739f0576e97d3c028480"
+          },
+          "reviewRefs": null,
+          "validity": null
+        },
+        {
+          "code": "6285",
+          "dependencyRefs": [
+            {
+              "path": "research/docs/imap/rotation/rs54/v2/missing-evidence.json",
+              "sha256": "7a43aef8e81a3e151177f56108bf2d855185772eebc77850ab8851f80fd4d766"
+            }
+          ],
+          "duplicateDirectionIds": [],
+          "evidenceRefs": [
+            {
+              "path": "research/docs/imap/rotation/pools/evidence/business-6285.pdf.gz",
+              "sha256": "3a66acbbce407fbc1e343a0aa4d653f92a854c62c32fdb3411c6061e4290ffe1"
+            }
+          ],
+          "exposureRefs": [],
+          "exposureStatus": "pending",
+          "market": "TWSE",
+          "name": "啟碁",
+          "ownerPoolRuling": {
+            "ref": null,
+            "status": "pending"
+          },
+          "peerDependencies": {
+            "contractRef": {
+              "path": "research/docs/imap/rotation/qa/README.md",
+              "sha256": "3db6d6975a6b60a206099680460a5d761444374cb8fb5f304f7ac876f7ff43a8"
+            },
+            "peers": [],
+            "reason": "同窗估值分支及依賴待核。",
+            "status": "pending"
+          },
+          "qualification": "2025年報目前產品明列低軌衛星寬頻終端；營運報告亦提及LEO相關產品持續成長，屬已營運的低軌終端業務。",
+          "research": {
+            "approvedAt": null,
+            "availableAt": null,
+            "catalystRef": null,
+            "contractRef": {
+              "path": "research/docs/imap/rotation/P4-HANDOFF.md",
+              "sha256": "5501b61ae8c5fcfb0643b7754f6e99bab645586143642c7aba0bbb6d93e584f8"
+            },
+            "effectiveFrom": null,
+            "factorsRef": null,
+            "fieldEvidence": [],
+            "headlineTemplateRef": null,
+            "invalidatedAt": null,
+            "locator": null,
+            "missingFields": [
+              "/qualification/validUntil",
+              "/factors/轉",
+              "/factors/缺",
+              "/factors/漲",
+              "/valuation",
+              "/catalyst",
+              "/headlineTemplate",
+              "/factors/財/validity",
+              "/independentReview",
+              "/researchApproval/approvedAt",
+              "/researchApproval/effectiveFrom",
+              "/availableAt",
+              "/peerDependencies"
+            ],
+            "producedAt": null,
+            "researchVersionSha": null,
+            "revalidationEvents": [
+              "新季財報",
+              "財報補正或重編",
+              "估值窗口不符",
+              "重大公司業務變動"
+            ],
+            "reviewAvailableAt": null,
+            "status": "pending",
+            "valuationInputsRef": null
+          },
+          "researchSliceRef": {
+            "path": "research/docs/imap/rotation/rs54/v2/research-slices.json",
+            "sha256": "6cfc3000f7b43bf1a00f87edd5c1daa33d7733f5b963739f0576e97d3c028480"
+          },
+          "reviewRefs": null,
+          "validity": null
+        }
+      ],
+      "comparisonLimit": "微波元件與用戶終端位階不同；只把有LEO業務原件的部分作理由，一般衛星電視產品或僅有研發計畫不當成既有低軌營收。",
+      "comparisonStatus": "pending",
+      "competition": "disabled",
+      "competitionReason": "逐股研究與採用仍缺。微波元件與用戶終端位階不同；只把有LEO業務原件的部分作理由，一般衛星電視產品或僅有研發計畫不當成既有低軌營收。",
+      "definitionVersion": "b5c7005494933289973dd400322a1d121eb79e1e",
+      "directionId": 20,
+      "initialSeed": "3491",
+      "name": "低軌衛星",
+      "seed": {
+        "baselineRef": {
+          "path": "rotation-baseline.json",
+          "sha256": "dd76c0ec560bc56841355d55e5d0403e478f5b7b0baa913fd92cae877a6d5d06"
+        },
+        "code": "3491",
+        "effectiveFrom": null,
+        "market": "TPEx",
+        "ownerRef": null,
+        "status": "pending"
+      },
+      "seedRef": {
+        "path": "rotation-seed.json",
+        "sha256": "36b25109d39ff6c704ef522f3dde2563e605b29acbcc707805718198905ccc8c"
+      }
+    }
+  ],
+  "ownerPoolRuling": {
+    "ref": null,
+    "status": "pending"
+  },
+  "poolVersion": "RS-54-v2-R1-research-pending",
+  "provenance": "RESEARCH_CANDIDATE",
+  "schema": "imap.rotation-pool/v1",
+  "version": 1
+}

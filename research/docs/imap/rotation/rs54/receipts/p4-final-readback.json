@@ -1,0 +1,23 @@
+{
+  "canonicalReaderCommit": "eddf6663bc495fbdbc68a5c05781b74c4251816b",
+  "exitCodes": [
+    1,
+    1
+  ],
+  "forwardedBy": "研究 Assistant t1h0",
+  "manifestSha256": "4dd3dca75391d86780e8018442f28be85f10d8321f8f0ff53379dcde2a794fd3",
+  "matchesLocalReadback": true,
+  "missingEvidence": 158,
+  "nativeReadAt": "2026-11-21T06:27+08:00",
+  "p4Commit": "b102f89ba7cf31eb77dde11eacbcb3c0c4d6fb70",
+  "pendingFields": 265,
+  "receipt": "p4-final.json",
+  "receiptSha256": "276ad3c513fdbb078d99163756eb5666e39faa0e99a9dc92e9142a78da4054f1",
+  "researchCommit": "dbd095e2b68d7eadc4eef333ed5ea8ae3ecfe4b6",
+  "result": "RETURN",
+  "runner": "P4 Assistant t64",
+  "schema": "rs.rotation-p4-readback/v1",
+  "scriptSha256": "6bf2c8ec97ae47fa96fa9cffa22f0a31a12cc7b18948c804ae7c202a28218874",
+  "uncovered": 0,
+  "verifiedLocallyAt": "2026-11-21T06:27:57+08:00"
+}

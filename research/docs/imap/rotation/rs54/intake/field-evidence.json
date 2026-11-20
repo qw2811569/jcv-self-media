@@ -1,0 +1,41 @@
+{
+  "provenance": "RESEARCH_CANDIDATE",
+  "rows": [
+    {
+      "code": "1303",
+      "directionId": 19,
+      "fetchedAt": "2026-11-21T05:26:34.687934+08:00",
+      "field": "catalyst",
+      "sourceSha256": "ea74c4d95b399c0b987873807f0775cf481ed4112b1ec1f8e6e83b6b38d8f428",
+      "sourceUrl": "https://www.npc.com.tw/npcfile/public/report/premat/20261118164058210.pdf",
+      "validFrom": "2026-11-21T05:29:50.023263+08:00",
+      "validUntil": "2026-12-31",
+      "value": {
+        "dated": false,
+        "event": true,
+        "profitLink": false,
+        "reason": "美國軟質膠布擴建計畫列 2027 年 1 月預計投產，年產能增加 1.4 萬噸。原件只給月份，未揭露該項出貨量、售價、認列或獲利傳導，本版不給日期及獲利加分。",
+        "sources": [
+          {
+            "label": "南亞第三季營運概況 PDF p.14",
+            "url": "https://www.npc.com.tw/npcfile/public/report/premat/20261118164058210.pdf"
+          }
+        ],
+        "validUntil": "2026-12-31",
+        "window": {
+          "end": "2027-01-31",
+          "start": "2027-01-01"
+        }
+      }
+    }
+  ],
+  "schema": "imap.rotation-field-evidence/v1",
+  "sources": [
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/1303-nanya-expansion.pdf",
+      "sha256": "ea74c4d95b399c0b987873807f0775cf481ed4112b1ec1f8e6e83b6b38d8f428",
+      "url": "https://www.npc.com.tw/npcfile/public/report/premat/20261118164058210.pdf"
+    }
+  ],
+  "version": 1
+}
