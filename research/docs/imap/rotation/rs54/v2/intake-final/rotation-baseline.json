@@ -1,0 +1,194 @@
+{
+  "calendarRef": {
+    "path": "docs/specs/imap/proposals/2027-calendar/2027.json",
+    "sha256": "96e176cbfe07092069095ff845366b6264f9d617ede03733ccc4bc0522228522"
+  },
+  "date": null,
+  "directions": [
+    {
+      "code": "3231",
+      "directionId": 1,
+      "market": "TWSE",
+      "sourceRef": {
+        "path": "lecture/新手投資講座/industry-map/research/judgment/2026-10-09-c.json",
+        "sha256": "52f78cfe2105177691e7e1c4b1fed60dd1893e2ed7bcca95fd253ca0ef6c4c9c"
+      }
+    },
+    {
+      "code": "2345",
+      "directionId": 2,
+      "market": "TWSE",
+      "sourceRef": {
+        "path": "lecture/新手投資講座/industry-map/research/judgment/2026-10-09-c.json",
+        "sha256": "52f78cfe2105177691e7e1c4b1fed60dd1893e2ed7bcca95fd253ca0ef6c4c9c"
+      }
+    },
+    {
+      "code": "3017",
+      "directionId": 3,
+      "market": "TWSE",
+      "sourceRef": {
+        "path": "lecture/新手投資講座/industry-map/research/judgment/2026-10-09-c.json",
+        "sha256": "52f78cfe2105177691e7e1c4b1fed60dd1893e2ed7bcca95fd253ca0ef6c4c9c"
+      }
+    },
+    {
+      "code": "2344",
+      "directionId": 4,
+      "market": "TWSE",
+      "sourceRef": {
+        "path": "lecture/新手投資講座/industry-map/research/judgment/2026-10-09-c.json",
+        "sha256": "52f78cfe2105177691e7e1c4b1fed60dd1893e2ed7bcca95fd253ca0ef6c4c9c"
+      }
+    },
+    {
+      "code": "6213",
+      "directionId": 5,
+      "market": "TWSE",
+      "sourceRef": {
+        "path": "lecture/新手投資講座/industry-map/research/judgment/2026-10-09-c.json",
+        "sha256": "52f78cfe2105177691e7e1c4b1fed60dd1893e2ed7bcca95fd253ca0ef6c4c9c"
+      }
+    },
+    {
+      "code": "6442",
+      "directionId": 6,
+      "market": "TWSE",
+      "sourceRef": {
+        "path": "lecture/新手投資講座/industry-map/research/judgment/2026-10-09-c.json",
+        "sha256": "52f78cfe2105177691e7e1c4b1fed60dd1893e2ed7bcca95fd253ca0ef6c4c9c"
+      }
+    },
+    {
+      "code": "3661",
+      "directionId": 7,
+      "market": "TWSE",
+      "sourceRef": {
+        "path": "lecture/新手投資講座/industry-map/research/judgment/2026-10-09-c.json",
+        "sha256": "52f78cfe2105177691e7e1c4b1fed60dd1893e2ed7bcca95fd253ca0ef6c4c9c"
+      }
+    },
+    {
+      "code": "6781",
+      "directionId": 8,
+      "market": "TWSE",
+      "sourceRef": {
+        "path": "lecture/新手投資講座/industry-map/research/judgment/2026-10-09-c.json",
+        "sha256": "52f78cfe2105177691e7e1c4b1fed60dd1893e2ed7bcca95fd253ca0ef6c4c9c"
+      }
+    },
+    {
+      "code": "1560",
+      "directionId": 9,
+      "market": "TWSE",
+      "sourceRef": {
+        "path": "lecture/新手投資講座/industry-map/research/judgment/2026-10-09-c.json",
+        "sha256": "52f78cfe2105177691e7e1c4b1fed60dd1893e2ed7bcca95fd253ca0ef6c4c9c"
+      }
+    },
+    {
+      "code": "2330",
+      "directionId": 10,
+      "market": "TWSE",
+      "sourceRef": {
+        "path": "lecture/新手投資講座/industry-map/research/judgment/2026-10-09-c.json",
+        "sha256": "52f78cfe2105177691e7e1c4b1fed60dd1893e2ed7bcca95fd253ca0ef6c4c9c"
+      }
+    },
+    {
+      "code": "3037",
+      "directionId": 11,
+      "market": "TWSE",
+      "sourceRef": {
+        "path": "lecture/新手投資講座/industry-map/research/judgment/2026-10-09-c.json",
+        "sha256": "52f78cfe2105177691e7e1c4b1fed60dd1893e2ed7bcca95fd253ca0ef6c4c9c"
+      }
+    },
+    {
+      "code": "1519",
+      "directionId": 12,
+      "market": "TWSE",
+      "sourceRef": {
+        "path": "lecture/新手投資講座/industry-map/research/judgment/2026-10-09-c.json",
+        "sha256": "52f78cfe2105177691e7e1c4b1fed60dd1893e2ed7bcca95fd253ca0ef6c4c9c"
+      }
+    },
+    {
+      "code": "2404",
+      "directionId": 13,
+      "market": "TWSE",
+      "sourceRef": {
+        "path": "lecture/新手投資講座/industry-map/research/judgment/2026-10-09-c.json",
+        "sha256": "52f78cfe2105177691e7e1c4b1fed60dd1893e2ed7bcca95fd253ca0ef6c4c9c"
+      }
+    },
+    {
+      "code": "2327",
+      "directionId": 14,
+      "market": "TWSE",
+      "sourceRef": {
+        "path": "lecture/新手投資講座/industry-map/research/judgment/2026-10-09-c.json",
+        "sha256": "52f78cfe2105177691e7e1c4b1fed60dd1893e2ed7bcca95fd253ca0ef6c4c9c"
+      }
+    },
+    {
+      "code": "6446",
+      "directionId": 15,
+      "market": "TWSE",
+      "sourceRef": {
+        "path": "lecture/新手投資講座/industry-map/research/judgment/2026-10-09-c.json",
+        "sha256": "52f78cfe2105177691e7e1c4b1fed60dd1893e2ed7bcca95fd253ca0ef6c4c9c"
+      }
+    },
+    {
+      "code": "2883",
+      "directionId": 16,
+      "market": "TWSE",
+      "sourceRef": {
+        "path": "lecture/新手投資講座/industry-map/research/judgment/2026-10-09-c.json",
+        "sha256": "52f78cfe2105177691e7e1c4b1fed60dd1893e2ed7bcca95fd253ca0ef6c4c9c"
+      }
+    },
+    {
+      "code": "3029",
+      "directionId": 17,
+      "market": "TWSE",
+      "sourceRef": {
+        "path": "lecture/新手投資講座/industry-map/research/judgment/2026-10-09-c.json",
+        "sha256": "52f78cfe2105177691e7e1c4b1fed60dd1893e2ed7bcca95fd253ca0ef6c4c9c"
+      }
+    },
+    {
+      "code": "6782",
+      "directionId": 18,
+      "market": "TWSE",
+      "sourceRef": {
+        "path": "lecture/新手投資講座/industry-map/research/judgment/2026-10-09-c.json",
+        "sha256": "52f78cfe2105177691e7e1c4b1fed60dd1893e2ed7bcca95fd253ca0ef6c4c9c"
+      }
+    },
+    {
+      "code": "1303",
+      "directionId": 19,
+      "market": "TWSE",
+      "sourceRef": {
+        "path": "lecture/新手投資講座/industry-map/research/judgment/2026-10-09-c.json",
+        "sha256": "52f78cfe2105177691e7e1c4b1fed60dd1893e2ed7bcca95fd253ca0ef6c4c9c"
+      }
+    },
+    {
+      "code": "3491",
+      "directionId": 20,
+      "market": "TPEx",
+      "sourceRef": {
+        "path": "lecture/新手投資講座/industry-map/research/judgment/2026-10-09-c.json",
+        "sha256": "52f78cfe2105177691e7e1c4b1fed60dd1893e2ed7bcca95fd253ca0ef6c4c9c"
+      }
+    }
+  ],
+  "ownerRuling": null,
+  "provenance": "RESEARCH_CANDIDATE",
+  "schema": "imap.rotation-baseline-proposal/v1",
+  "status": "pending",
+  "version": 1
+}

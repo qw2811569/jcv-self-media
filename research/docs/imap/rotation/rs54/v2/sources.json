@@ -1667,6 +1667,23 @@
       "responseSha256": "ce4290cf0bfc35cb576c2f2f59d53601ff7c908680babb02d7d026206bd16fe8",
       "sourceTier": "company",
       "url": "https://ase.aseglobal.com/blog/technology/panel-level-packaging-and-the-next-phase-of-scaling/"
+    },
+    {
+      "fetchedAt": "2026-11-21T06:24:58.416188+08:00",
+      "firstObservedAt": "2026-11-21T06:24:58.416188+08:00",
+      "id": "defs-fsc-issuer-reports-20250319",
+      "originalSha256": "28715b0529b5d0bc06d7b164f000172bb0be975d2831dc3f4d9d6dceaf523381",
+      "publishedAt": null,
+      "publishedDate": "2025-03-19",
+      "publisher": "金管會／全國法規資料庫",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/v2/originals/defs-fsc-issuer-reports-20250319.html.gz",
+        "sha256": "b0595e49740b6890970f0f482fb3752fae526c28ed6fb9e593030f24ace047ff"
+      },
+      "representation": "html",
+      "responseSha256": "dfe7924a2f7ca3dceec2d15343132f0ad0ca1a3a3f0a508f1d187a0a239f0b53",
+      "sourceTier": "official",
+      "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=G0400050&lnndate=20250319&lser=001"
     }
   ]
 }

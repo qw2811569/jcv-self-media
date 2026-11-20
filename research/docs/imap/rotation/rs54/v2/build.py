@@ -78,16 +78,31 @@ def stamp(value):
     return result
 
 
-def source_for(registry, binding):
-    row = registry[binding["id"]]
-    relative = Path(row["rawRef"]["path"])
+def check_original(capture, original_sha):
+    relative = Path(capture["path"])
     path = (ROOT / relative).resolve()
     need(any(path.is_relative_to(parent / "originals") for parent in (PREVIOUS, HERE)),
          f"not a frozen RS-54 original: {relative}")
     data = path.read_bytes()
     original = gzip.decompress(data) if path.suffix == ".gz" else data
-    need(sha(data) == row["rawRef"]["sha256"] and sha(original) == row["originalSha256"],
+    need(sha(data) == capture["sha256"] and sha(original) == original_sha,
          f"source bytes changed: {relative}")
+
+
+def check_mops_archive():
+    collection = load(HERE / "collection.json")
+    calendar = collection["calendarReadbacks"]
+    decks = [row for row in collection["otherReadbacks"] if row["kind"] == "pdf" and row["usable"]]
+    need(len(calendar) == 152 and len(decks) == 34, "incomplete MOPS archive index")
+    for row in calendar:
+        check_original(row["captureRef"], row["renderedHtmlSha256"])
+    for row in decks:
+        check_original(row["captureRef"], row["attempts"][-1]["responseSha256"])
+
+
+def source_for(registry, binding):
+    row = registry[binding["id"]]
+    check_original(row["rawRef"], row["originalSha256"])
     first = stamp(row["firstObservedAt"])
     fetched = stamp(row["fetchedAt"])
     published = stamp(row["publishedAt"]) if row["publishedAt"] else None
@@ -291,6 +306,7 @@ def frames_for(docs):
 
 
 if __name__ == "__main__":
+    check_mops_archive()
     docs, decisions = research_documents()
     if len(sys.argv) == 1:
         for name, document in docs.items():

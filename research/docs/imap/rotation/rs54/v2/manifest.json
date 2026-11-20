@@ -11,50 +11,58 @@
     "uniqueMopsDeckResponses": 27
   },
   "details": {
-    "missing": 518,
-    "newEvidence": 17
+    "missing": 519,
+    "newEvidence": 16
   },
   "directionCount": 20,
   "files": [
     {
+      "path": "research/docs/imap/rotation/rs54/receipts/p4-final-readback.json",
+      "sha256": "9a1f749f74fac471d489fa890f79b35722f573c01da948236acdbd893e3a38bc"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/receipts/p4-final.json",
+      "sha256": "276ad3c513fdbb078d99163756eb5666e39faa0e99a9dc92e9142a78da4054f1"
+    },
+    {
       "path": "research/docs/imap/rotation/rs54/v2/README.md",
-      "sha256": "0c10b5224d60bfbefc240c58c6ea91945d878add756237360bd5dc0add3512bb"
+      "sha256": "147174d598e928b313516e66dc79b520df198a3cbd8c997017114311835543c4"
     },
     {
       "path": "research/docs/imap/rotation/rs54/v2/build.py",
-      "sha256": "7564adc37a467ad3ac65a7c4212f2ad07cd80ce5ea5ce0c73bd231a27c6a6ae9"
+      "sha256": "de6a71fb957e9a74df42422a460f70e439aa9ccf526d17996cb11de54b9dbf36"
     },
     {
       "path": "research/docs/imap/rotation/rs54/v2/collection.json",
-      "sha256": "346962c4f657d0fe2b83f000f110eaf0dac90a8186ef212450b2c68dcfe8e8ab"
+      "sha256": "69d1e328278a0489c1b4afce9c5dcd0c740f94683f31a16a4219aa672bcec716"
     },
     {
       "path": "research/docs/imap/rotation/rs54/v2/coverage.json",
-      "sha256": "ca320af73115a0b5894c22735e21a55016d67684333e00ab92217d34ba76a96a"
+      "sha256": "eb486c504a03bbc84b3f374bed7d5191920067d20c071aec66dca5efb9535de6"
     },
     {
       "path": "research/docs/imap/rotation/rs54/v2/coverage.md",
-      "sha256": "a32dec049de9678c21ba9d5652920519d3d635b63795c6c68a50028b2b555b1d"
+      "sha256": "ac619d473e34c6df5099235502242a47e24e1fb40af603e596f2bbc29d6f780b"
     },
     {
       "path": "research/docs/imap/rotation/rs54/v2/decisions.json",
-      "sha256": "b64b91389842c09adff949aae2b14c98dfff49d190ec6a4c5cb9b8d4710b4473"
+      "sha256": "5f7e162bb93ed52c15dc1d9c269f1214a65c431e1125f2e0c965767b480a22de"
     },
     {
       "path": "research/docs/imap/rotation/rs54/v2/disclosure-limits.md",
-      "sha256": "f957566f435ee8b089adf2cee962b494d648da5c0f75c3f6e70e04bd3a64ef11"
+      "sha256": "b60e8405d918fd7fd02bcc206b3b0c35e066cf6455a077893d815cb5d0c3f371"
     },
     {
       "path": "research/docs/imap/rotation/rs54/v2/field-evidence.json",
-      "sha256": "e64611a0fd60f1c411bd0332a8d9155650865338b803ac98c91093f802267d34"
+      "sha256": "4d0037d0dea972d9ac9d81cba19547ee6dc5aac3f37a543dab3b750c2b173079"
     },
     {
       "path": "research/docs/imap/rotation/rs54/v2/frame-batch.json",
-      "sha256": "fbed70a784c8a1b3f5ba4c5259ff9ad94d5dd6c68d441f09c2c6a79a804f663d"
+      "sha256": "380d8f2477e7446a7d3aa6721031f558865367f2f9eae3e6393190af0a8a74b9"
     },
     {
       "path": "research/docs/imap/rotation/rs54/v2/independent-review.json",
-      "sha256": "874b019d3290f9209eb549389983ddb2af2b5d6cc76b676ee0efa3a5d69ba084"
+      "sha256": "c0ea217941d441070b96d20f32628a1e34c3d1344cfd54f133e9ac2d6067fd61"
     },
     {
       "path": "research/docs/imap/rotation/rs54/v2/intake/candidate-library.json",
@@ -93,12 +101,56 @@
       "sha256": "113a2ff87390ad3d6ed374d6076e8db49bbc64b40c3e797a46bc60a4dc80d0a5"
     },
     {
+      "path": "research/docs/imap/rotation/rs54/v2/intake-final/candidate-library.json",
+      "sha256": "ed3ef4fe52e6b5f3ff8c3768cebcbcc370fa2620259ee0e07b001196e8b3b82b"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/intake-final/field-evidence.json",
+      "sha256": "ab10213b050b892dbe55b057469dce23e289065865624390d58bc2147450cb82"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/intake-final/manifest.json",
+      "sha256": "4dd3dca75391d86780e8018442f28be85f10d8321f8f0ff53379dcde2a794fd3"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/intake-final/missing-evidence.json",
+      "sha256": "6d238491a9382343595eaab137d8a00cfd3f775de2b949fc046f8252c1b2049f"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/intake-final/pending-fields.json",
+      "sha256": "8ecd668b3bd1ae30682aa6ee7e3b01b1f16be19c1b7b00f15226a9e273513325"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/intake-final/rotation-baseline.json",
+      "sha256": "dd76c0ec560bc56841355d55e5d0403e478f5b7b0baa913fd92cae877a6d5d06"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/intake-final/rotation-policy.json",
+      "sha256": "397221f0b858aaddb7af730ea889568f8a3a0035644a1b671bd2de699e1e52da"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/intake-final/rotation-seed.json",
+      "sha256": "36b25109d39ff6c704ef522f3dde2563e605b29acbcc707805718198905ccc8c"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/intake-final/rotation-state.json",
+      "sha256": "633d5094f83e8f1c552d7100349dbc318f3f09e1235cfad4c7b553b4d6ee319d"
+    },
+    {
       "path": "research/docs/imap/rotation/rs54/v2/missing-evidence.json",
-      "sha256": "7a43aef8e81a3e151177f56108bf2d855185772eebc77850ab8851f80fd4d766"
+      "sha256": "e2ff3b59ce7a8e839544c755a5cb77e9613190a9ba7d82f8a69081666036b55a"
     },
     {
       "path": "research/docs/imap/rotation/rs54/v2/originals/.gitattributes",
       "sha256": "7be060d148dfb01755334ad532eeacf33ed83728586addf5ea2c63885211503d"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/originals/1303-ajax-calendar-115-11.html.gz",
+      "sha256": "6f6c0ecfcca185052c51d68f3f7145b9ed1561462ae9ddf8d29508e1dc8e4c0a"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/originals/1303-deck-20261106m001.pdf",
+      "sha256": "bc9c2968296d5f716a973976a4f03c9e337377727f7286e738195b0535a9507b"
     },
     {
       "path": "research/docs/imap/rotation/rs54/v2/originals/1560-ajax-calendar-115-11.html.gz",
@@ -109,40 +161,104 @@
       "sha256": "79cab23a8d0052231c4eb0ffc35272c548375e988a213151a6be89185226c2a6"
     },
     {
+      "path": "research/docs/imap/rotation/rs54/v2/originals/2327-ajax-calendar-115-11.html.gz",
+      "sha256": "02194bceedc81d1a679769caf139f8b26aea2639043fdcc78aed45a81af60666"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/originals/2327-deck-20261102m001.pdf",
+      "sha256": "dac2cf040baae0903841553ff29e1949c72366827bf967dcb6d06bc86f287804"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/originals/2330-ajax-calendar-115-11.html.gz",
+      "sha256": "86d2223822edcc9d19db75e850e37d1a91401c6fa0a79dc6b980849d64d76460"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/originals/2330-deck-20261015m001.pdf",
+      "sha256": "0b03b9182d823a087475e2ea35867146623ad6bb874e84dcaab4bf6485b6c327"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/originals/2337-ajax-calendar-115-11.html.gz",
+      "sha256": "a5d56f5fbaa9b275807107d81f09c9ff81a3d07309b4bece89f94b3fdda39228"
+    },
+    {
       "path": "research/docs/imap/rotation/rs54/v2/originals/2337-deck-20261027m001.pdf",
       "sha256": "1f69784d08bbb3948d13d9e3df1930805614608c4d860b9cc6cf3772f712bae7"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/originals/2344-ajax-calendar-115-11.html.gz",
+      "sha256": "7dcadb5fe53bc794ab2f905008931440e42379373d3cccd6c71415b102c6a1de"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/originals/2382-ajax-calendar-115-11.html.gz",
+      "sha256": "6204af223b6c73480950c7d08ed0c7e290d82d233383d0f76b2a20a91ecbb976"
     },
     {
       "path": "research/docs/imap/rotation/rs54/v2/originals/2382-deck-20261111m001.pdf",
       "sha256": "ec262e42c983a457f5209c70c09392ea431712f8247dfbabcea3fd69dd53b6a4"
     },
     {
+      "path": "research/docs/imap/rotation/rs54/v2/originals/2383-ajax-calendar-115-11.html.gz",
+      "sha256": "ea1d13935b48083bd2de010db52b59c138f591c75e5fb858533aaa8f2a935cd9"
+    },
+    {
       "path": "research/docs/imap/rotation/rs54/v2/originals/2383-emc-calendar.html.gz",
       "sha256": "1215c3e577956c19567c61333d6e6da8f4ecddc090ddd2559b27cd72ff6c97df"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/originals/3017-ajax-calendar-115-11.html.gz",
+      "sha256": "3c449550878d69ec298123b4f23eca44d3295faa85d137e36ed0d0d5f442dea1"
     },
     {
       "path": "research/docs/imap/rotation/rs54/v2/originals/3017-deck-20261110m001.pdf",
       "sha256": "55434dc19237508325ab135eb68c596ce6f387417d1d592929f369a138a143cf"
     },
     {
+      "path": "research/docs/imap/rotation/rs54/v2/originals/3037-ajax-calendar-115-11.html.gz",
+      "sha256": "145e29d834a84c22755a9e4e0239b33a69c19dd2aab8b2e9106abcbb4c8b83fb"
+    },
+    {
       "path": "research/docs/imap/rotation/rs54/v2/originals/3037-deck-20261111m001.pdf",
       "sha256": "9ecaa4b0ca1aa6aa56073045eafb605915704fb09b232cae78a086d33a09e2b6"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/originals/3231-ajax-calendar-115-11.html.gz",
+      "sha256": "839faffc7e017adc8a78f64c6e6e4ae75220e65076fe817f83539a419eeee1d5"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/originals/3231-ajax-calendar-116-01.html.gz",
+      "sha256": "65cb166825a35d94ad389c596defd697f9e4f844c9b8ced322f7c6ead821f50c"
     },
     {
       "path": "research/docs/imap/rotation/rs54/v2/originals/3231-deck-20261111m003.pdf",
       "sha256": "e5b57e6cdfd1d48a7a833005572844b8708180df29e94bb1fa883b6426c1f51d"
     },
     {
+      "path": "research/docs/imap/rotation/rs54/v2/originals/3324-ajax-calendar-115-11.html.gz",
+      "sha256": "8582d8d4692613b323935980e67456b111ee7e2cd7e334cf1d8e8031e1fe2a33"
+    },
+    {
       "path": "research/docs/imap/rotation/rs54/v2/originals/3324-deck-20261114m001.pdf",
       "sha256": "630b6c15741d3aef5cfb9d6470f66084f5a31197f1db13abc4fdf452063a932a"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/originals/3380-ajax-calendar-115-11.html.gz",
+      "sha256": "288d656597392158c4e6fa318941836c5a48a1219a8e2b50cf21c29c8dc9011e"
     },
     {
       "path": "research/docs/imap/rotation/rs54/v2/originals/3443-guc-0922.html.gz",
       "sha256": "64891f103b638ebbe103a45d63bb2cdee0e971bf7d15806aa2b3d2740863106e"
     },
     {
+      "path": "research/docs/imap/rotation/rs54/v2/originals/3661-ajax-calendar-115-11.html.gz",
+      "sha256": "3986565198ccdb9165d445fd28d0a6947869e37f8cb946e9a457fa5846b24180"
+    },
+    {
       "path": "research/docs/imap/rotation/rs54/v2/originals/3661-deck-20261106m001.pdf",
       "sha256": "5e1e02f71f716ba514d35821ddfe5bd9ea87cc3ae49817ab92b522703d7f7281"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/originals/3711-ajax-calendar-115-11.html.gz",
+      "sha256": "c69c27c6f078d81470c4a11b0b790600ee41d507d19b9a2b0ba25d4c8b7f1182"
     },
     {
       "path": "research/docs/imap/rotation/rs54/v2/originals/3711-ase-aug.html",
@@ -153,20 +269,88 @@
       "sha256": "746067d6b0282c8e18332a6ec188939bea7d2f4560e4718c94fb4b7aff88193e"
     },
     {
+      "path": "research/docs/imap/rotation/rs54/v2/originals/6121-ajax-calendar-115-11.html.gz",
+      "sha256": "25d148791da402c800a49dd62d93053e4531b2ecc3a99cdb606ffddcfee5c89b"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/originals/6121-deck-20261109m001.pdf",
+      "sha256": "8d8d2f1063d3cf3badec1839c35051e291b676dff61b81230ec4574e36549738"
+    },
+    {
       "path": "research/docs/imap/rotation/rs54/v2/originals/6196-mic-prediction.html.gz",
       "sha256": "beaa6fb6cb2fbd29c5cea7bfabaf6d8c04b5ab1cef052ae142f632eedd4a5ed2"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/originals/6213-ajax-calendar-115-11.html.gz",
+      "sha256": "7406ccf82bad4493a7b0aaf6f1104a036c69198d4e606ea979adfc2cd66be3cc"
     },
     {
       "path": "research/docs/imap/rotation/rs54/v2/originals/6213-deck-20261117m001.pdf",
       "sha256": "eb441e96e5a613773f18ecfd72e387b76d8606014837b7d0dd9bd9ded2945738"
     },
     {
+      "path": "research/docs/imap/rotation/rs54/v2/originals/6285-ajax-calendar-115-11.html.gz",
+      "sha256": "71cf446c83066a25257d345c4def9dd920f13e41bb5668b2c51f3abc10ae970f"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/originals/6285-deck-20261104m001.pdf",
+      "sha256": "5fab7f93d97c9c663bf7791dd96265a630e0071b5d2e3d55b4bf6e9af624430f"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/originals/6285-deck-20261119m001.pdf",
+      "sha256": "327bcc0bb5b9953226c75a6e517a189dc8ae4511722fa02807bcc6c10f21a399"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/originals/6442-ajax-calendar-115-11.html.gz",
+      "sha256": "1e1590acecfb718e90c730031921dafb21bc7ec313518f1123c7ca6bba1d2c7b"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/originals/6446-ajax-calendar-115-11.html.gz",
+      "sha256": "a5e7957bcaeee3f36bc3418fb1bde39391e1db6995148b9814e2e4632c208e98"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/originals/6446-deck-20261111m001.pdf",
+      "sha256": "d222827291c93b96bf66eced4d0536fe3562f3df6c6ab7360e7f172c2aecfe10"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/originals/6446-deck-20261113m001.pdf",
+      "sha256": "d8353a776a83467528e573bc72055de4c85fee298819626f106eb8ec20dd5adf"
+    },
+    {
       "path": "research/docs/imap/rotation/rs54/v2/originals/6446-deck-20261116m001.pdf",
       "sha256": "20c6c8832a42860f1d63673f343aa3d1cb056afc7ff6e697eda384e97ebb00e2"
     },
     {
+      "path": "research/docs/imap/rotation/rs54/v2/originals/6472-ajax-calendar-115-11.html.gz",
+      "sha256": "6742a2790ea2bc3d0e6680249109582e212383917ac016105abcfaa17eafcd60"
+    },
+    {
       "path": "research/docs/imap/rotation/rs54/v2/originals/6472-deck-20261113m001.pdf",
       "sha256": "e6e2b88193a90fff4bcdd3c6a76cab5f1273eb5105137dfa00ca44a91a7c4506"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/originals/6781-ajax-calendar-115-11.html.gz",
+      "sha256": "22d5233428acb972c3a9cb2dcd4650d210e7556270d4508ebfa4bc7ddcf5b4b9"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/originals/6781-deck-20261105m001.pdf",
+      "sha256": "c2a3d188ad6f0da8dd895a2f4d0afdba06d6da476b1c47baafa163d046c31cb9"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/originals/6782-ajax-calendar-115-11.html.gz",
+      "sha256": "51e8ba1310266c63f85a4ac2c2129ec55f6d6b40da3857926109287414301929"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/originals/6782-deck-20261118m001.pdf",
+      "sha256": "f3325fe9b109b0292105faff26329d837abc7edada9afd7cd6dc19f5a87a5fd6"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/originals/8028-ajax-calendar-115-11.html.gz",
+      "sha256": "87f1f0995307f297681bebec4d82d6a025d62a9ff202a4ad1d18d057aac4351d"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/originals/8028-deck-20261114m001.pdf",
+      "sha256": "43389d3f169230ab2d434626c25747d2708eb0f519682e338e8a8b6ba562e4db"
     },
     {
       "path": "research/docs/imap/rotation/rs54/v2/originals/8028-deck-20261118m001.pdf",
@@ -175,6 +359,10 @@
     {
       "path": "research/docs/imap/rotation/rs54/v2/originals/8028-psi-financial.html.gz",
       "sha256": "ae971f9710f2456e544960aa06ae895c4d45cf771c959f153420986d88d181f4"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/originals/defs-fsc-issuer-reports-20250319.html.gz",
+      "sha256": "b0595e49740b6890970f0f482fb3752fae526c28ed6fb9e593030f24ace047ff"
     },
     {
       "path": "research/docs/imap/rotation/rs54/v2/originals/defs-fsc-issuer-reports.html.gz",
@@ -198,11 +386,11 @@
     },
     {
       "path": "research/docs/imap/rotation/rs54/v2/research-slices.json",
-      "sha256": "6cfc3000f7b43bf1a00f87edd5c1daa33d7733f5b963739f0576e97d3c028480"
+      "sha256": "abf51d4c7903355144ba461cca4547d704cab161bfc502451ac3d359bf3a757c"
     },
     {
       "path": "research/docs/imap/rotation/rs54/v2/sources.json",
-      "sha256": "a33e617064fbf7ee1d9de372a51e5ad22f97759d24e986262206a0493fafa9c3"
+      "sha256": "de790a020a98065c9e568290f2b97bc73328c8a5a04428ccf0cdb3d7faaf1517"
     },
     {
       "path": "research/docs/imap/rotation/rs54/v2/valuation-context.json",
@@ -216,19 +404,19 @@
   "intakeBinding": {
     "asOf": "2026-11-21T05:59:39+08:00",
     "manifest": {
-      "path": "research/docs/imap/rotation/rs54/v2/intake/manifest.json",
-      "sha256": "5e203816cf342d4d197f1b188b4dcda5f00d75e3be33ef9e4204b0bb8965dd4d"
+      "path": "research/docs/imap/rotation/rs54/v2/intake-final/manifest.json",
+      "sha256": "4dd3dca75391d86780e8018442f28be85f10d8321f8f0ff53379dcde2a794fd3"
     },
-    "researchCommit": "0a33807aa5f4dc1e61864813e1fee33515123758"
+    "researchCommit": "dbd095e2b68d7eadc4eef333ed5ea8ae3ecfe4b6"
   },
   "p4Readback": {
     "receipt": {
-      "path": "research/docs/imap/rotation/rs54/receipts/p4-v2.json",
-      "sha256": "09388f7a8309984d22958e0c210283be030b9fb4a6d8570821fdd1343a9bc204"
+      "path": "research/docs/imap/rotation/rs54/receipts/p4-final.json",
+      "sha256": "276ad3c513fdbb078d99163756eb5666e39faa0e99a9dc92e9142a78da4054f1"
     },
     "verification": {
-      "path": "research/docs/imap/rotation/rs54/receipts/p4-v2-readback.json",
-      "sha256": "8859fe99799994dd0567882c4c097dca19ca06f6ef29af801a25b94ed0606aa2"
+      "path": "research/docs/imap/rotation/rs54/receipts/p4-final-readback.json",
+      "sha256": "9a1f749f74fac471d489fa890f79b35722f573c01da948236acdbd893e3a38bc"
     }
   },
   "p4Reader": {
@@ -262,6 +450,24 @@
     "researchManifest": {
       "path": "research/docs/imap/rotation/rs54/manifest.json",
       "sha256": "6b0d67628754685e41aeeda05dab421ddf87288784fbe1c1d51e7d4ec526fd6a"
+    }
+  },
+  "priorIntakeBinding": {
+    "asOf": "2026-11-21T05:59:39+08:00",
+    "manifest": {
+      "path": "research/docs/imap/rotation/rs54/v2/intake/manifest.json",
+      "sha256": "5e203816cf342d4d197f1b188b4dcda5f00d75e3be33ef9e4204b0bb8965dd4d"
+    },
+    "researchCommit": "0a33807aa5f4dc1e61864813e1fee33515123758"
+  },
+  "priorP4Readback": {
+    "receipt": {
+      "path": "research/docs/imap/rotation/rs54/receipts/p4-v2.json",
+      "sha256": "09388f7a8309984d22958e0c210283be030b9fb4a6d8570821fdd1343a9bc204"
+    },
+    "verification": {
+      "path": "research/docs/imap/rotation/rs54/receipts/p4-v2-readback.json",
+      "sha256": "8859fe99799994dd0567882c4c097dca19ca06f6ef29af801a25b94ed0606aa2"
     }
   },
   "readyCandidateCount": 0,
