@@ -1285,6 +1285,13 @@
     {
       "expectedBy": "種子及基準日期獲批准後",
       "file": "rotation-state.json",
+      "jsonPointer": "/directions/0/eligibleHoldingSessions",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
       "jsonPointer": "/directions/0/lastEvaluatedDate",
       "owner": "P4",
       "reason": "待依已批准的 seed 與同版日曆重建。"
@@ -1293,6 +1300,13 @@
       "expectedBy": "種子及基準日期獲批准後",
       "file": "rotation-state.json",
       "jsonPointer": "/directions/0/selectedAt",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/1/eligibleHoldingSessions",
       "owner": "P4",
       "reason": "待依已批准的 seed 與同版日曆重建。"
     },
@@ -1313,6 +1327,13 @@
     {
       "expectedBy": "種子及基準日期獲批准後",
       "file": "rotation-state.json",
+      "jsonPointer": "/directions/10/eligibleHoldingSessions",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
       "jsonPointer": "/directions/10/lastEvaluatedDate",
       "owner": "P4",
       "reason": "待依已批准的 seed 與同版日曆重建。"
@@ -1321,6 +1342,13 @@
       "expectedBy": "種子及基準日期獲批准後",
       "file": "rotation-state.json",
       "jsonPointer": "/directions/10/selectedAt",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/11/eligibleHoldingSessions",
       "owner": "P4",
       "reason": "待依已批准的 seed 與同版日曆重建。"
     },
@@ -1341,6 +1369,13 @@
     {
       "expectedBy": "種子及基準日期獲批准後",
       "file": "rotation-state.json",
+      "jsonPointer": "/directions/12/eligibleHoldingSessions",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
       "jsonPointer": "/directions/12/lastEvaluatedDate",
       "owner": "P4",
       "reason": "待依已批准的 seed 與同版日曆重建。"
@@ -1349,6 +1384,13 @@
       "expectedBy": "種子及基準日期獲批准後",
       "file": "rotation-state.json",
       "jsonPointer": "/directions/12/selectedAt",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/13/eligibleHoldingSessions",
       "owner": "P4",
       "reason": "待依已批准的 seed 與同版日曆重建。"
     },
@@ -1369,6 +1411,13 @@
     {
       "expectedBy": "種子及基準日期獲批准後",
       "file": "rotation-state.json",
+      "jsonPointer": "/directions/14/eligibleHoldingSessions",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
       "jsonPointer": "/directions/14/lastEvaluatedDate",
       "owner": "P4",
       "reason": "待依已批准的 seed 與同版日曆重建。"
@@ -1377,6 +1426,13 @@
       "expectedBy": "種子及基準日期獲批准後",
       "file": "rotation-state.json",
       "jsonPointer": "/directions/14/selectedAt",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/15/eligibleHoldingSessions",
       "owner": "P4",
       "reason": "待依已批准的 seed 與同版日曆重建。"
     },
@@ -1397,6 +1453,13 @@
     {
       "expectedBy": "種子及基準日期獲批准後",
       "file": "rotation-state.json",
+      "jsonPointer": "/directions/16/eligibleHoldingSessions",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
       "jsonPointer": "/directions/16/lastEvaluatedDate",
       "owner": "P4",
       "reason": "待依已批准的 seed 與同版日曆重建。"
@@ -1405,6 +1468,13 @@
       "expectedBy": "種子及基準日期獲批准後",
       "file": "rotation-state.json",
       "jsonPointer": "/directions/16/selectedAt",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/17/eligibleHoldingSessions",
       "owner": "P4",
       "reason": "待依已批准的 seed 與同版日曆重建。"
     },
@@ -1425,6 +1495,13 @@
     {
       "expectedBy": "種子及基準日期獲批准後",
       "file": "rotation-state.json",
+      "jsonPointer": "/directions/18/eligibleHoldingSessions",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
       "jsonPointer": "/directions/18/lastEvaluatedDate",
       "owner": "P4",
       "reason": "待依已批准的 seed 與同版日曆重建。"
@@ -1433,6 +1510,13 @@
       "expectedBy": "種子及基準日期獲批准後",
       "file": "rotation-state.json",
       "jsonPointer": "/directions/18/selectedAt",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/19/eligibleHoldingSessions",
       "owner": "P4",
       "reason": "待依已批准的 seed 與同版日曆重建。"
     },
@@ -1453,6 +1537,13 @@
     {
       "expectedBy": "種子及基準日期獲批准後",
       "file": "rotation-state.json",
+      "jsonPointer": "/directions/2/eligibleHoldingSessions",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
       "jsonPointer": "/directions/2/lastEvaluatedDate",
       "owner": "P4",
       "reason": "待依已批准的 seed 與同版日曆重建。"
@@ -1461,6 +1552,13 @@
       "expectedBy": "種子及基準日期獲批准後",
       "file": "rotation-state.json",
       "jsonPointer": "/directions/2/selectedAt",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/3/eligibleHoldingSessions",
       "owner": "P4",
       "reason": "待依已批准的 seed 與同版日曆重建。"
     },
@@ -1481,6 +1579,13 @@
     {
       "expectedBy": "種子及基準日期獲批准後",
       "file": "rotation-state.json",
+      "jsonPointer": "/directions/4/eligibleHoldingSessions",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
       "jsonPointer": "/directions/4/lastEvaluatedDate",
       "owner": "P4",
       "reason": "待依已批准的 seed 與同版日曆重建。"
@@ -1489,6 +1594,13 @@
       "expectedBy": "種子及基準日期獲批准後",
       "file": "rotation-state.json",
       "jsonPointer": "/directions/4/selectedAt",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/5/eligibleHoldingSessions",
       "owner": "P4",
       "reason": "待依已批准的 seed 與同版日曆重建。"
     },
@@ -1509,6 +1621,13 @@
     {
       "expectedBy": "種子及基準日期獲批准後",
       "file": "rotation-state.json",
+      "jsonPointer": "/directions/6/eligibleHoldingSessions",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
       "jsonPointer": "/directions/6/lastEvaluatedDate",
       "owner": "P4",
       "reason": "待依已批准的 seed 與同版日曆重建。"
@@ -1517,6 +1636,13 @@
       "expectedBy": "種子及基準日期獲批准後",
       "file": "rotation-state.json",
       "jsonPointer": "/directions/6/selectedAt",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/7/eligibleHoldingSessions",
       "owner": "P4",
       "reason": "待依已批准的 seed 與同版日曆重建。"
     },
@@ -1537,6 +1663,13 @@
     {
       "expectedBy": "種子及基準日期獲批准後",
       "file": "rotation-state.json",
+      "jsonPointer": "/directions/8/eligibleHoldingSessions",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
       "jsonPointer": "/directions/8/lastEvaluatedDate",
       "owner": "P4",
       "reason": "待依已批准的 seed 與同版日曆重建。"
@@ -1545,6 +1678,13 @@
       "expectedBy": "種子及基準日期獲批准後",
       "file": "rotation-state.json",
       "jsonPointer": "/directions/8/selectedAt",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/9/eligibleHoldingSessions",
       "owner": "P4",
       "reason": "待依已批准的 seed 與同版日曆重建。"
     },

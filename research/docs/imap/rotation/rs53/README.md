@@ -1,6 +1,6 @@
 # RS-53 代表公司輪替研究候選
 
-R1 核准的 40 個候選裡，目前 **0 個可輪替、40 個仍缺證**。本包交逐股業務資格、78 份財報原件與缺件，以及政策、候選池和初始基準建議。78 份中有 76 份合併報表及兩份 8028 個別報表。P4 已讀入全數 20 方向、40 股，因 160 筆缺證退回。影子開跑、研究採用與啟用均未決定。
+R1 核准的 40 個候選裡，目前 **0 個可輪替、40 個仍缺證**。本包交逐股業務資格、78 份財報原件與缺件，以及政策、候選池和初始基準建議。78 份中有 76 份合併報表及兩份 8028 個別報表。P4 初版已讀入全數 20 方向、40 股，因 160 筆缺證退回。影子開跑、研究採用與啟用均未決定。
 
 ## 確定的範圍與接續
 
@@ -36,7 +36,7 @@ R1 核准的 40 個候選裡，目前 **0 個可輪替、40 個仍缺證**。本
 | --- | --- |
 | [候選池](intake/candidate-library.json) | 採原 R1 各方向及兩家公司。所有方向 competition=disabled，研究切片全數 usableForRotation=false。 |
 | [政策](intake/rotation-policy.json) | 沿 R2～R8。20／60 日同市場相對報酬、40%／60% 加權。至少領先八分且連續五日，週最後 full 決定，次交易日成功 full 生效，正常冷卻 20 日。每日最高兩方向，無資料補位至少 60 分。R9 待簽。 |
-| [seed](intake/rotation-seed.json) | 20 方向沿原代表。三試點的起始代表為 3231、3017、3037，皆 TWSE。建議在 S1 前最後可重建 full 凍結初始資料，由本人固定生效日。種子持有與連勝從 0 起算。 |
+| [seed](intake/rotation-seed.json) | 20 方向沿原代表。三試點的起始代表為 3231、3017、3037，皆 TWSE。建議在 S1 前最後可重建 full 凍結初始資料，由本人固定生效日。連勝從 0 起算，持有交易日待定日後按日曆重算。 |
 | [baseline](baseline-proposal.json) 與 [初始狀態](intake/rotation-state.json) | 建議以前次已採用的完整單代表 full 當隔離基準，綁當時行情、日曆、rubric、批准及輸出指紋。歷史 judgment 只提供原身分定位。P4 在日期及基準批准後重建狀態，先保留無 challenger、pin 或待生效換手。 |
 | [逐欄待補](intake/pending-fields.json) 與 [manifest](manifest.json) | 草稿 null 逐欄列位置、原因、補件方與預計時機。manifest 固定本版每個交付資料檔及外部原件的 commit／路徑／SHA。 |
 
@@ -50,7 +50,7 @@ R1 核准的 40 個候選裡，目前 **0 個可輪替、40 個仍缺證**。本
 
 P4 Assistant 在 JC-98 工作樹 commit `82c56f1f695602d4fcebb6cacc1aac8a73978c25` 對同一份九檔輸入讀了兩次。兩次都是 exit 1、`RETURN`，原收據逐位元組相同，SHA256 為 `7e55249c26e90d98cc8164bb76ea9578803a0f31ffd203c6fe335c2442a9edcd`。讀到 20 方向、40 股，243 個草稿空欄皆有聲明，未覆蓋欄位 0，唯一原因為 `MISSING_EVIDENCE` 共 160 筆。收件工具這版仍待 P4 審查合併；獨立內容覆核未取得。
 
-[收件 manifest](intake/manifest.json) 的 `researchCommit` 為研究原件基準 `453fd24c5921a36b75a4df065abc3b34037c1883`。第一次固定九檔收件包的是其後的交件 commit `27cf798ffe2fd8719de8716bae73edfd97c417a9`，其 manifest SHA256 為 `0e4df3f322afe66bb8f3270f34c575393f1537d02953fbed9092cf86ad054b69`。本節與外層 manifest 只補版本說明，P4 讀到的九檔仍是同一份內容。
+[收件 manifest](intake/manifest.json) 的 `researchCommit` 為研究原件基準 `453fd24c5921a36b75a4df065abc3b34037c1883`。上一版九檔由交件 commit `27cf798ffe2fd8719de8716bae73edfd97c417a9` 固定，前版 manifest SHA256 為 `0e4df3f322afe66bb8f3270f34c575393f1537d02953fbed9092cf86ad054b69`。JC-98 後續版本要求未確定日期時，持有交易日一併留空。本版 20 個方向的初始持有日都依新規格聲明為待補。沿用同一研究原件，收件目錄內容已更新，前版收據只供追溯。
 
 ## 檢查
 

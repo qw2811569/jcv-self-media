@@ -66,6 +66,12 @@ def verify():
     require(not any(expected_pilot.values()), 'pilot source capture lineage differs')
 
     for field in load(HERE / 'field-evidence.json')['entries']:
+        available = datetime.fromisoformat(field['availableAt'])
+        source_times = [datetime.fromisoformat(source['availableAt']) for source in field['sources']]
+        require(available.utcoffset() is not None and source_times
+                and all(stamp.utcoffset() is not None for stamp in source_times)
+                and available == max(source_times),
+                'field availableAt differs from latest source: ' + field['candidateCode'] + field['field'])
         if field['field'].startswith('/financial/') or field['field'] == '/factors/財/level':
             for s in field['sources']:
                 ref = s['rawRef']

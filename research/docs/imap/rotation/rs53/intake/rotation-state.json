@@ -11,7 +11,7 @@
     {
       "challenger": null,
       "directionId": 1,
-      "eligibleHoldingSessions": 0,
+      "eligibleHoldingSessions": null,
       "incumbent": "3231",
       "lastEvaluatedDate": null,
       "pendingDecision": null,
@@ -26,7 +26,7 @@
     {
       "challenger": null,
       "directionId": 2,
-      "eligibleHoldingSessions": 0,
+      "eligibleHoldingSessions": null,
       "incumbent": "2345",
       "lastEvaluatedDate": null,
       "pendingDecision": null,
@@ -41,7 +41,7 @@
     {
       "challenger": null,
       "directionId": 3,
-      "eligibleHoldingSessions": 0,
+      "eligibleHoldingSessions": null,
       "incumbent": "3017",
       "lastEvaluatedDate": null,
       "pendingDecision": null,
@@ -56,7 +56,7 @@
     {
       "challenger": null,
       "directionId": 4,
-      "eligibleHoldingSessions": 0,
+      "eligibleHoldingSessions": null,
       "incumbent": "2344",
       "lastEvaluatedDate": null,
       "pendingDecision": null,
@@ -71,7 +71,7 @@
     {
       "challenger": null,
       "directionId": 5,
-      "eligibleHoldingSessions": 0,
+      "eligibleHoldingSessions": null,
       "incumbent": "6213",
       "lastEvaluatedDate": null,
       "pendingDecision": null,
@@ -86,7 +86,7 @@
     {
       "challenger": null,
       "directionId": 6,
-      "eligibleHoldingSessions": 0,
+      "eligibleHoldingSessions": null,
       "incumbent": "6442",
       "lastEvaluatedDate": null,
       "pendingDecision": null,
@@ -101,7 +101,7 @@
     {
       "challenger": null,
       "directionId": 7,
-      "eligibleHoldingSessions": 0,
+      "eligibleHoldingSessions": null,
       "incumbent": "3661",
       "lastEvaluatedDate": null,
       "pendingDecision": null,
@@ -116,7 +116,7 @@
     {
       "challenger": null,
       "directionId": 8,
-      "eligibleHoldingSessions": 0,
+      "eligibleHoldingSessions": null,
       "incumbent": "6781",
       "lastEvaluatedDate": null,
       "pendingDecision": null,
@@ -131,7 +131,7 @@
     {
       "challenger": null,
       "directionId": 9,
-      "eligibleHoldingSessions": 0,
+      "eligibleHoldingSessions": null,
       "incumbent": "1560",
       "lastEvaluatedDate": null,
       "pendingDecision": null,
@@ -146,7 +146,7 @@
     {
       "challenger": null,
       "directionId": 10,
-      "eligibleHoldingSessions": 0,
+      "eligibleHoldingSessions": null,
       "incumbent": "2330",
       "lastEvaluatedDate": null,
       "pendingDecision": null,
@@ -161,7 +161,7 @@
     {
       "challenger": null,
       "directionId": 11,
-      "eligibleHoldingSessions": 0,
+      "eligibleHoldingSessions": null,
       "incumbent": "3037",
       "lastEvaluatedDate": null,
       "pendingDecision": null,
@@ -176,7 +176,7 @@
     {
       "challenger": null,
       "directionId": 12,
-      "eligibleHoldingSessions": 0,
+      "eligibleHoldingSessions": null,
       "incumbent": "1519",
       "lastEvaluatedDate": null,
       "pendingDecision": null,
@@ -191,7 +191,7 @@
     {
       "challenger": null,
       "directionId": 13,
-      "eligibleHoldingSessions": 0,
+      "eligibleHoldingSessions": null,
       "incumbent": "2404",
       "lastEvaluatedDate": null,
       "pendingDecision": null,
@@ -206,7 +206,7 @@
     {
       "challenger": null,
       "directionId": 14,
-      "eligibleHoldingSessions": 0,
+      "eligibleHoldingSessions": null,
       "incumbent": "2327",
       "lastEvaluatedDate": null,
       "pendingDecision": null,
@@ -221,7 +221,7 @@
     {
       "challenger": null,
       "directionId": 15,
-      "eligibleHoldingSessions": 0,
+      "eligibleHoldingSessions": null,
       "incumbent": "6446",
       "lastEvaluatedDate": null,
       "pendingDecision": null,
@@ -236,7 +236,7 @@
     {
       "challenger": null,
       "directionId": 16,
-      "eligibleHoldingSessions": 0,
+      "eligibleHoldingSessions": null,
       "incumbent": "2883",
       "lastEvaluatedDate": null,
       "pendingDecision": null,
@@ -251,7 +251,7 @@
     {
       "challenger": null,
       "directionId": 17,
-      "eligibleHoldingSessions": 0,
+      "eligibleHoldingSessions": null,
       "incumbent": "3029",
       "lastEvaluatedDate": null,
       "pendingDecision": null,
@@ -266,7 +266,7 @@
     {
       "challenger": null,
       "directionId": 18,
-      "eligibleHoldingSessions": 0,
+      "eligibleHoldingSessions": null,
       "incumbent": "6782",
       "lastEvaluatedDate": null,
       "pendingDecision": null,
@@ -281,7 +281,7 @@
     {
       "challenger": null,
       "directionId": 19,
-      "eligibleHoldingSessions": 0,
+      "eligibleHoldingSessions": null,
       "incumbent": "1303",
       "lastEvaluatedDate": null,
       "pendingDecision": null,
@@ -296,7 +296,7 @@
     {
       "challenger": null,
       "directionId": 20,
-      "eligibleHoldingSessions": 0,
+      "eligibleHoldingSessions": null,
       "incumbent": "3491",
       "lastEvaluatedDate": null,
       "pendingDecision": null,

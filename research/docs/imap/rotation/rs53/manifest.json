@@ -4,7 +4,7 @@
   "files": [
     {
       "path": "research/docs/imap/rotation/rs53/README.md",
-      "sha256": "c52c2a759db9ad9176da9d0ae41ef89e18486e9717ad017f26dee5b497bb3b9e"
+      "sha256": "47745d15fbf8a4c32f351a9800542972086f42eb7d98379f79c9ff804fa1b65d"
     },
     {
       "path": "research/docs/imap/rotation/rs53/baseline-proposal.json",
@@ -16,7 +16,7 @@
     },
     {
       "path": "research/docs/imap/rotation/rs53/build_handoff.py",
-      "sha256": "98981eccd4da94c2a7d019375bc8f5d299b05d5d3319f83e0f4f191fe1d2a147"
+      "sha256": "8c578022598038e525a3f5d1eb878453aaa367ccb2be9c0bee04400e48b60a7a"
     },
     {
       "path": "research/docs/imap/rotation/rs53/collection-originals.json",
@@ -48,7 +48,7 @@
     },
     {
       "path": "research/docs/imap/rotation/rs53/intake/manifest.json",
-      "sha256": "0e4df3f322afe66bb8f3270f34c575393f1537d02953fbed9092cf86ad054b69"
+      "sha256": "742e8715eef86b4b83443a958193e69efb4f8078a2954e501e658b817eb6d43f"
     },
     {
       "path": "research/docs/imap/rotation/rs53/intake/missing-evidence.json",
@@ -56,7 +56,7 @@
     },
     {
       "path": "research/docs/imap/rotation/rs53/intake/pending-fields.json",
-      "sha256": "59835fa685bea6818c4f92a295020147cb39c0d97f4504f719597191ebf765a4"
+      "sha256": "967a305f1bb604fa738293b1568b881f347a123f998eb8d10b2e6ca547013c7d"
     },
     {
       "path": "research/docs/imap/rotation/rs53/intake/rotation-baseline.json",
@@ -72,7 +72,7 @@
     },
     {
       "path": "research/docs/imap/rotation/rs53/intake/rotation-state.json",
-      "sha256": "486a672998ad4e985b2c14ccfc1ae2b68da00eddda5d6a0418a98cdaf87f085d"
+      "sha256": "5277cd35985524023160e85a812666a2059526ec3c88e1a774650aa4752588b9"
     },
     {
       "path": "research/docs/imap/rotation/rs53/missing-evidence.json",
@@ -444,12 +444,17 @@
     },
     {
       "path": "research/docs/imap/rotation/rs53/verify_captures.py",
-      "sha256": "9631312f2d3be900471d537af41175e108a667c8e12ca76092126f0a6b389df0"
+      "sha256": "c6a22c20e1138e23dd4ed077eaa0c776c9c50150ad701a5893dda7e14233be6c"
     }
   ],
   "intakeBinding": {
-    "firstDeliveryCommit": "27cf798ffe2fd8719de8716bae73edfd97c417a9",
+    "firstDeliveryCommit": null,
     "manifest": {
+      "path": "research/docs/imap/rotation/rs53/intake/manifest.json",
+      "sha256": "742e8715eef86b4b83443a958193e69efb4f8078a2954e501e658b817eb6d43f"
+    },
+    "priorIntakeManifest": {
+      "commit": "27cf798ffe2fd8719de8716bae73edfd97c417a9",
       "path": "research/docs/imap/rotation/rs53/intake/manifest.json",
       "sha256": "0e4df3f322afe66bb8f3270f34c575393f1537d02953fbed9092cf86ad054b69"
     },

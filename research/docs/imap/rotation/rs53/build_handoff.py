@@ -16,6 +16,7 @@ RS51_COMMIT = 'b75ae58b0806d3590d5751bb979178fe99fa8d8a'
 P4_IMAP = 'lecture/新手投資講座/industry-map'
 P4_SCHEMA = P4_IMAP + '-rotation/schema'
 P4_SPECS = 'docs/specs/imap'
+FIRST_INTAKE_COMMIT = '27cf798ffe2fd8719de8716bae73edfd97c417a9'
 PILOT = (1, 3, 11)
 HEADER = {'version': 1, 'provenance': 'RESEARCH_CANDIDATE'}
 INTAKE = HERE / 'intake'
@@ -110,7 +111,9 @@ def pending_fields(policy, pool, state, seed, baseline):
             p for p in null_paths(pool)
             if p.endswith(('/seed/effectiveFrom', '/validity', '/reviewRefs', '/research/reviewAvailableAt', '/research/availableAt'))
         },
-        'rotation-state.json': {p for p in null_paths(state) if p.endswith(('/selectedAt', '/lastEvaluatedDate'))},
+        'rotation-state.json': {
+            p for p in null_paths(state) if p.endswith(('/selectedAt', '/lastEvaluatedDate', '/eligibleHoldingSessions'))
+        },
         'rotation-seed.json': {p for p in null_paths(seed) if p.endswith('/effectiveFrom')},
     }
     for file, pointers in by_file.items():
@@ -249,7 +252,7 @@ def build(p4, research_commit, delivery_commit):
                   priorStateRef=None, seedRef=seeds_ref, calendarRef=calendar_ref,
                   inputRefs=[policy_ref, pool_ref, calendar_ref], selectionRef=None, canonicalInputRef=pool_ref,
                   directions=[
-                      dict(directionId=s['directionId'], incumbent=s['code'], selectedAt=None, eligibleHoldingSessions=0,
+                      dict(directionId=s['directionId'], incumbent=s['code'], selectedAt=None, eligibleHoldingSessions=None,
                            challenger=None, streak=0, lastEvaluatedDate=None, pinRef=None, pendingDecisionRef=None,
                            route='none', streakKey=None, streakKeySha=None, pendingDecision=None) for s in seeds])
     state_ref = save('rotation-state.json', state, INTAKE)
@@ -269,6 +272,8 @@ def build(p4, research_commit, delivery_commit):
         researchCommitMeaning='固定逐股研究來源的 Git commit。交件 commit 另固定收件檔案本身。',
         firstDeliveryCommit=delivery_commit,
     )
+    _, original_intake = fixed(ROOT, FIRST_INTAKE_COMMIT, (INTAKE / 'manifest.json').relative_to(ROOT).as_posix())
+    intake_binding['priorIntakeManifest'] = original_intake
     if delivery_commit:
         for ref in [*refs, intake_manifest]:
             relative = (INTAKE / ref['path']).relative_to(ROOT).as_posix()
