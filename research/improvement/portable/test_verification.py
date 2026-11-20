@@ -416,6 +416,9 @@ class RecordTests(Base):
             self.assertEqual(verification.classify_independence(verifier("a", "agent", name), chat)[0],
                              "weak_same_platform", name)
         self.assertEqual(verification.platform_key("Claude Code"), "claude-code")
+        codex_cli = {**producer, "platform": "codex-cli"}
+        self.assertEqual(verification.classify_independence(verifier("a", "agent", "Codex"), codex_cli)[0],
+                         "weak_same_platform")
         mystery = verification.classify_independence(verifier("a", "agent", "mystery-bot"), chat)
         self.assertEqual(mystery, ("weak_same_platform", "platform_unrecognized"))
         self.assertEqual(verification.classify_independence(verifier("human", "human", "none"), chat)[0], "independent")

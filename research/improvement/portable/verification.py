@@ -339,8 +339,8 @@ def load_order(path):
 
 # ---------------------------------------------------------------- 讀收據（唯讀）
 
-def load_receipt(intake_root, receipt_id):
-    """不取 intake 的寫鎖、不建立目錄；收件區是 rename 發布，讀已完成目錄安全。"""
+def load_receipt_original(intake_root, receipt_id):
+    """只核並回讀私有收據和原始 bytes，包含待補件。"""
     if not intake.matches(r"r-[a-f0-9]{32}", receipt_id):
         raise Refused("receipt_id_format")
     store = Path(intake_root) / ".tmp" / "feedback-intake"
@@ -352,12 +352,20 @@ def load_receipt(intake_root, receipt_id):
         if info.st_uid != os.geteuid() or info.st_mode & 0o077:
             raise Refused("receipt_store_permissions")
     receipt = read_json(directory / "receipt.json")
+    if receipt["receipt_id"] != receipt_id:
+        raise Refused("receipt_id_mismatch")
     raw_path = directory / "original.bin"
     if raw_path.is_symlink() or not raw_path.is_file():
         raise Refused("original_missing")
     raw = raw_path.read_bytes()
     if hashlib.sha256(raw).hexdigest() != receipt["original_sha256"] or len(raw) != receipt["original_bytes"]:
         raise Refused("original_sha_mismatch")
+    return receipt, raw
+
+
+def load_receipt(intake_root, receipt_id):
+    """只讀已保全且通過去敏的來件，供 frame 與獨立核實。"""
+    receipt, raw = load_receipt_original(intake_root, receipt_id)
     if (receipt["disposition"] not in ("received", "duplicate") or receipt["errors"] or receipt["conflicts"]
             or receipt["scan_findings"]):
         # 退補、衝突、隔離件不能開工單；敏感件須先隔離去敏，不夾入任務或 PR。
@@ -659,6 +667,8 @@ def platform_key(value):
         return "chatgpt"
     if text.startswith(("claude code", "claude-code")):
         return "claude-code"
+    if text in ("codex-cli", "codex cli"):
+        return "codex"
     if text in ("claude", "claude.com", "anthropic.com") or text.endswith((".claude.com", ".claude.ai")) \
             or text.startswith(("claude.ai", "claude ")):
         return "claude.ai"

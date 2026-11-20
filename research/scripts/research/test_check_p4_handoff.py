@@ -628,6 +628,34 @@ class RealP4GateTests(unittest.TestCase):
         code, result = gate.run(PASS1, p4_commit="0" * 40)
         self.assertEqual((code, result["code"]), (2, "P4_COMMIT_NOT_PINNED"))
 
+    def test_q7b_proposal_accepts_open_field_and_rejects_other_paths(self):
+        path = self.tmp / "q7b.json"
+        change = {"schema": "imap.proposal/v1", "id": "TEST", "author": "TEST",
+                  "requiredRole": "owner-ruling", "field": "/targets/0/legalWindow/companyCategory",
+                  "from": None, "to": "合成一般上市", "status": "open"}
+        proposal = {"schema": "imap.proposal/v1", "changes": [change]}
+        dump(path, proposal)
+        self.assertEqual(gate.run_q7b_proposal(path)[0], 0)
+        self.assertEqual(gate.run_q7b_proposal(path, p4_commit="0" * 40)[1]["code"], "P4_COMMIT_NOT_PINNED")
+        for update in ({"field": "/targets/0/legalWindow/effectiveFrom"}, {"status": "adopted"},
+                       {"from": "old"}, {"to": None}, {"field": "/targets/3/legalWindow/companyCategory"}):
+            dump(path, {**proposal, "changes": [{**change, **update}]})
+            self.assertIn("Q7B_CANDIDATE_SCOPE", codes(gate.run_q7b_proposal(path)[1]))
+        dump(path, {**proposal, "changes": [change, dict(change)]})
+        self.assertIn("Q7B_CANDIDATE_SCOPE", codes(gate.run_q7b_proposal(path)[1]))
+        for field, value in (("exception", "none"), ("statutoryDeadlineDate", "2027-03-16")):
+            date_change = {**change, "field": f"/targets/0/legalWindow/{field}", "to": value}
+            dump(path, {**proposal, "changes": [date_change]})
+            self.assertIn("Q7B_YEAR_END_ORIGINAL_PENDING", codes(gate.run_q7b_proposal(path)[1]))
+
+    def test_q7b_rule_reference_requires_official_origin_and_fingerprint(self):
+        ref = {"url": "https://law.moj.gov.tw/article", "article": "第 36 條",
+               "retrievedAt": "2026-11-20T08:00:00+08:00", "sha256": SYN_SHA}
+        self.assertTrue(gate.q7b_rule_ref(ref))
+        for update in ({"url": "https://twse.com.tw.example.org/article"}, {"sha256": "unknown"},
+                       {"retrievedAt": "2026-11-20T08:00:00"}, {"article": ""}):
+            self.assertFalse(gate.q7b_rule_ref({**ref, **update}))
+
     def test_differential_against_jsonschema_when_installed(self):
         try:
             from jsonschema import Draft202012Validator

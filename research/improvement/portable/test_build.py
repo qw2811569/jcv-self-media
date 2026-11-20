@@ -68,6 +68,16 @@ class PortableBuildTests(unittest.TestCase):
                 os.environ["TZ"] = previous_tz
         self.assertEqual(self.delivery, second)
 
+    def test_worktree_candidate_cannot_be_verified_as_a_tagged_release(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "candidate"
+            candidate = build.assemble(self.repo, self.revision, worktree_candidate=True)
+            build.write_delivery(candidate, output)
+            self.assertNotEqual(candidate["package.zip"], self.delivery["package.zip"])
+            self.assertEqual(build.verify_delivery(output, self.repo, worktree_candidate=True)["files"], len(candidate))
+            with self.assertRaisesRegex(ValueError, "工作樹候選"):
+                build.verify_delivery(output, self.repo)
+
     def test_manifest_closes_every_payload_sha_and_byte_count(self):
         listed = self.manifest["files"]
         expected = {p.removeprefix("payload/") for p in self.delivery
@@ -132,7 +142,8 @@ class PortableBuildTests(unittest.TestCase):
         for method in self.manifest["method_ids_and_versions"]:
             card = self.delivery[f"payload/methods/{method['id']}.md"].decode()
             with self.subTest(method=method["id"]):
-                self.assertEqual(method["version"], "0.2.0-candidate")
+                version = "0.2.2-candidate" if method["id"] == "industry-map" else "0.2.0-candidate"
+                self.assertEqual(method["version"], version)
                 source = build.read_source(self.repo, commit, build.PREFIX + "content/"
                                            + build.content_source(f"methods/{method['id']}.md")).decode()
                 self.assertEqual(card, source.replace("{{SOURCE_COMMIT}}", commit))
@@ -158,7 +169,9 @@ class PortableBuildTests(unittest.TestCase):
             cited |= {"research/experiments/2026-11-harness-r1/" + p
                       for p in re.findall(r"`(rs1[0-4]/README\.md)`", card)}
             with self.subTest(method=method["id"]):
-                self.assertTrue(cited)
+                # 地圖卡的內容權威在 P4，官方法規另附公開連結。
+                if method["id"] != "industry-map":
+                    self.assertTrue(cited)
                 self.assertLessEqual(cited, listed)
 
     def test_feedback_is_original_design_schema_with_only_candidate(self):
@@ -338,7 +351,7 @@ class SourceRetentionTests(unittest.TestCase):
         output.mkdir()
         (output / "release-receipt.json").write_bytes(build.encoded({
             "source_commit_sha": build.source_commit(self.repo, "HEAD"), "package_version": version}))
-        with self.assertRaisesRegex(ValueError, "不在研究主線可達歷史"):
+        with patch.object(build, "VERSION", version), self.assertRaisesRegex(ValueError, "不在研究主線可達歷史"):
             build.verify_delivery(output, self.repo)
 
     def test_missing_lightweight_and_mismatched_tags_rejected(self):
