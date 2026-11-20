@@ -4,13 +4,13 @@
   "rs40Correspondence": {
     "assertion_id": "RS-40 assertion_id；這裡是「方向/代碼/欄位鍵」",
     "verifier": "RS-40 verifier（handle、kind、platform、session_id、relationship 同義，另加 model）",
-    "original": "RS-40 original（class、publisher、url、locator、retrieved_at、as_of、published_at 同義；file 改記 sha256）",
+    "original": "RS-40 original（class、publisher、url、locator、retrieved_at、as_of、published_at 同義；file 改記 sha256；as_of 只記原件資料期間，兩個催化欄另以 eventPeriod 記 RS-54 填的事件預計期間）",
     "comparisons": "RS-40 comparisons（field、kind、claimed、original 同義，另加 match）",
     "conclusion": "RS-40 conclusion：相符＝verified、不符＝contradicted、無法核＝unverified；reason、missing、notes 同義",
     "recordedAt": "本筆覆核紀錄寫成的時間（RS-40 由工具記錄，這裡手填）",
     "order_id": "無工作單，固定 null"
   },
-  "recordedAt": "2026-11-21T07:10:04+08:00",
+  "recordedAt": "2026-11-21T07:19:18+08:00",
   "task": "RS-55",
   "appendOnly": "只追加：不改 RS-54 任何檔案；不符的欄位只列更正建議，不自己改值。",
   "target": {
@@ -58,7 +58,7 @@
   "records": [
     {
       "schema": "rs.rs55-manual-review/v1",
-      "recordedAt": "2026-11-21T07:10:04+08:00",
+      "recordedAt": "2026-11-21T07:19:18+08:00",
       "order_id": null,
       "assertion_id": "19/1303/factors/轉",
       "target": {
@@ -157,7 +157,7 @@
     },
     {
       "schema": "rs.rs55-manual-review/v1",
-      "recordedAt": "2026-11-21T07:10:04+08:00",
+      "recordedAt": "2026-11-21T07:19:18+08:00",
       "order_id": null,
       "assertion_id": "4/2344/factors/轉",
       "target": {
@@ -235,7 +235,7 @@
     },
     {
       "schema": "rs.rs55-manual-review/v1",
-      "recordedAt": "2026-11-21T07:10:04+08:00",
+      "recordedAt": "2026-11-21T07:19:18+08:00",
       "order_id": null,
       "assertion_id": "4/2344/factors/缺",
       "target": {
@@ -313,7 +313,7 @@
     },
     {
       "schema": "rs.rs55-manual-review/v1",
-      "recordedAt": "2026-11-21T07:10:04+08:00",
+      "recordedAt": "2026-11-21T07:19:18+08:00",
       "order_id": null,
       "assertion_id": "4/2344/factors/漲",
       "target": {
@@ -384,7 +384,7 @@
     },
     {
       "schema": "rs.rs55-manual-review/v1",
-      "recordedAt": "2026-11-21T07:10:04+08:00",
+      "recordedAt": "2026-11-21T07:19:18+08:00",
       "order_id": null,
       "assertion_id": "10/3711/factors/轉",
       "target": {
@@ -429,7 +429,7 @@
           "retrievedBytes": 127725,
           "rs54OriginalSha256": "eb68b23d89553ba8f511ac7be764c89c14b4f40d4f4d27de62f8fa7632e67bda",
           "sha256Match": false,
-          "contentNote": "可見文字 245 行逐行相同；差異只在 <html> 的 Webflow 執行期 class（w-mod-ix），屬頁面腳本每次載入產生的值。"
+          "contentNote": "可見文字 245 行逐行相同；差異在 <html> 的 Webflow 執行期 class（w-mod-ix），以及本票取得版多一個 ShareThis 追蹤 script（帶隨機 rnd 參數），都是頁面腳本每次載入產生的。"
         },
         {
           "sourceId": "3711-ase-aug",
@@ -475,7 +475,7 @@
     },
     {
       "schema": "rs.rs55-manual-review/v1",
-      "recordedAt": "2026-11-21T07:10:04+08:00",
+      "recordedAt": "2026-11-21T07:19:18+08:00",
       "order_id": null,
       "assertion_id": "15/6472/factors/轉",
       "target": {
@@ -560,7 +560,7 @@
     },
     {
       "schema": "rs.rs55-manual-review/v1",
-      "recordedAt": "2026-11-21T07:10:04+08:00",
+      "recordedAt": "2026-11-21T07:19:18+08:00",
       "order_id": null,
       "assertion_id": "15/6472/factors/缺",
       "target": {
@@ -645,7 +645,7 @@
     },
     {
       "schema": "rs.rs55-manual-review/v1",
-      "recordedAt": "2026-11-21T07:10:04+08:00",
+      "recordedAt": "2026-11-21T07:19:18+08:00",
       "order_id": null,
       "assertion_id": "15/6446/factors/轉",
       "target": {
@@ -724,7 +724,7 @@
           "field": "審核狀態",
           "kind": "text",
           "claimed": "兩地仍待審核",
-          "original": "兩則第 6 項：下一階段為主管機關受理／審核；巴西一般審查 180 天，優先審查 60 天",
+          "original": "兩則第 6 項：下一階段為主管機關受理／審核，預計完成時間依主管機關程序（巴西寫一般 180 天、優先 60 天，不含補件時間，ANVISA 最多可再延長三分之一，實際以正式通知為準）",
           "match": true
         },
         {
@@ -743,7 +743,7 @@
     },
     {
       "schema": "rs.rs55-manual-review/v1",
-      "recordedAt": "2026-11-21T07:10:04+08:00",
+      "recordedAt": "2026-11-21T07:19:18+08:00",
       "order_id": null,
       "assertion_id": "19/1303/catalyst",
       "target": {
@@ -794,7 +794,9 @@
         "url": "https://www.npc.com.tw/npcfile/public/report/premat/20261118164058210.pdf",
         "locator": "PDF p.14（印刷頁 12）擴建計畫表；法人說明會頁 2026/11/19 列",
         "retrieved_at": "2026-11-21T06:47:07.099+08:00",
-        "as_of": "2027-01",
+        "as_of": "2026Q3",
+        "eventPeriod": "2027-01",
+        "eventPeriodNote": "RS-54 dataPeriod 2027-01 是擴建表的預計投產月，不是原件資料期間；原件是 2026 年第三季營運概況",
         "published_at": null,
         "sha256": "ea74c4d95b399c0b987873807f0775cf481ed4112b1ec1f8e6e83b6b38d8f428"
       },
@@ -869,7 +871,7 @@
     },
     {
       "schema": "rs.rs55-manual-review/v1",
-      "recordedAt": "2026-11-21T07:10:04+08:00",
+      "recordedAt": "2026-11-21T07:19:18+08:00",
       "order_id": null,
       "assertion_id": "1/3231/factors/轉",
       "target": {
@@ -947,7 +949,7 @@
     },
     {
       "schema": "rs.rs55-manual-review/v1",
-      "recordedAt": "2026-11-21T07:10:04+08:00",
+      "recordedAt": "2026-11-21T07:19:18+08:00",
       "order_id": null,
       "assertion_id": "4/2337/factors/缺",
       "target": {
@@ -1025,7 +1027,7 @@
     },
     {
       "schema": "rs.rs55-manual-review/v1",
-      "recordedAt": "2026-11-21T07:10:04+08:00",
+      "recordedAt": "2026-11-21T07:19:18+08:00",
       "order_id": null,
       "assertion_id": "9/1560/factors/轉",
       "target": {
@@ -1116,7 +1118,7 @@
     },
     {
       "schema": "rs.rs55-manual-review/v1",
-      "recordedAt": "2026-11-21T07:10:04+08:00",
+      "recordedAt": "2026-11-21T07:19:18+08:00",
       "order_id": null,
       "assertion_id": "7/3661/factors/轉",
       "target": {
@@ -1201,7 +1203,7 @@
     },
     {
       "schema": "rs.rs55-manual-review/v1",
-      "recordedAt": "2026-11-21T07:10:04+08:00",
+      "recordedAt": "2026-11-21T07:19:18+08:00",
       "order_id": null,
       "assertion_id": "7/3443/factors/轉",
       "target": {
@@ -1279,7 +1281,7 @@
     },
     {
       "schema": "rs.rs55-manual-review/v1",
-      "recordedAt": "2026-11-21T07:10:04+08:00",
+      "recordedAt": "2026-11-21T07:19:18+08:00",
       "order_id": null,
       "assertion_id": "9/8028/factors/轉",
       "target": {
@@ -1357,7 +1359,7 @@
     },
     {
       "schema": "rs.rs55-manual-review/v1",
-      "recordedAt": "2026-11-21T07:10:04+08:00",
+      "recordedAt": "2026-11-21T07:19:18+08:00",
       "order_id": null,
       "assertion_id": "10/3711/catalyst",
       "target": {
@@ -1413,7 +1415,9 @@
         "url": "https://www.aseglobal.com/press-room/310x310/",
         "locator": "五月英文稿首段末句；八月技術文正文第 4 段；Q3 簡報全份",
         "retrieved_at": "2026-11-21T06:47:12.968+08:00",
-        "as_of": "2027H1",
+        "as_of": "2026-05-26",
+        "eventPeriod": "2027H1",
+        "eventPeriodNote": "RS-54 dataPeriod 2027H1 是五月稿的投產展望，不是原件資料期間；原件是 2026-05-26 新聞稿",
         "published_at": "2026-05-26",
         "sha256": "4136e87f91b8850608a831014b142ed26d8551da7021d90073a51b5b250f5efc"
       },
@@ -1428,7 +1432,7 @@
           "retrievedBytes": 127725,
           "rs54OriginalSha256": "eb68b23d89553ba8f511ac7be764c89c14b4f40d4f4d27de62f8fa7632e67bda",
           "sha256Match": false,
-          "contentNote": "可見文字 245 行逐行相同；差異只在 <html> 的 Webflow 執行期 class（w-mod-ix），屬頁面腳本每次載入產生的值。"
+          "contentNote": "可見文字 245 行逐行相同；差異在 <html> 的 Webflow 執行期 class（w-mod-ix），以及本票取得版多一個 ShareThis 追蹤 script（帶隨機 rnd 參數），都是頁面腳本每次載入產生的。"
         },
         {
           "sourceId": "3711-ase-aug-direct",
@@ -1488,7 +1492,7 @@
         {
           "field": "交集窗",
           "kind": "date",
-          "claimed": "2027-01-01～2027-03-31（RS-54 當成已確定的首季窗）",
+          "claimed": "2027-01-01～2027-03-31（RS-54 取兩項規劃交集，填入 judgment.window 與 projectedStartQuarter 2027Q1；RS-54 已註明只做計畫候選，並請覆核是否同一生產階段）",
           "original": "只有在兩份文件講同一個里程碑時，2027 上半年 ∩ 2027 第一季以前才等於 2027 第一季；八月文沒說 begin production 就是五月稿官方中文版的「投入量產」，原件證明不了這個前提",
           "match": false
         }
@@ -1553,9 +1557,9 @@
     },
     {
       "assertion_id": "10/3711/catalyst",
-      "item": "value.judgment.window 與 validityBounds 的說明",
-      "current": "取相同具名產線兩項公開規劃的交集，交首季範圍",
-      "proposed": "標成有前提的推論：只有八月文的 begin production 與五月稿（官方中文版「投入量產」）是同一個里程碑時，首季窗與 2026-12-31 效期才成立；原件沒有說明兩者是否相同",
+      "item": "value.projectedStartQuarter、value.judgment.window、value.judgment.reason、validityBounds 與外層 reason",
+      "current": "projectedStartQuarter 2027Q1；window 2027-01-01～2027-03-31；judgment.reason「取相同具名產線兩項公開規劃的交集，交首季範圍」；外層 reason「同產線的日期規劃可交叉收窄至 2027Q1」",
+      "proposed": "分開保留兩項原件規劃（五月稿：2027 上半年投入生產／官方中文版「投入量產」；八月文：by the first quarter of 2027 開始生產），合併後的 2027Q1 窗與 2026-12-31 效期標成有前提的推論：只有八月文的 begin production 與五月稿是同一個里程碑時才成立；原件沒有說明兩者是否相同",
       "basis": "八月技術文正文第 4 段只寫 begin production by the first quarter of 2027；五月稿英文 enter production in the first half of 2027，官方中文版「投入量產」"
     }
   ],

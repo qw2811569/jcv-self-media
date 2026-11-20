@@ -11,7 +11,7 @@
 | 結果 | 網址數 | 說明 |
 | --- | ---: | --- |
 | SHA-256 與 RS-54 相同 | 12 | 9 份 PDF 與 3 頁 HTML（南亞法說頁、藥華藥兩則 MOPS 公告）逐位元組相同 |
-| SHA-256 不同、內容相同 | 4 | 日月光五月稿、八月技術文、創意新聞稿、MOPS 中砂 11 月法說列表。去掉 script／style 後可見文字逐行相同，差的只是每次載入都會換的值（Webflow class、Cloudflare 參數、CSRF token、CSV 檔名時間戳） |
+| SHA-256 不同、內容相同 | 4 | 日月光五月稿、八月技術文、創意新聞稿、MOPS 中砂 11 月法說列表。去掉 script／style 後可見文字逐行相同，差的只是每次載入都會換的值（Webflow class 與一個帶隨機參數的 ShareThis 追蹤 script、Cloudflare 參數、CSRF token、CSV 檔名時間戳） |
 | 取不到 | 0 | |
 
 ## 逐欄結論
@@ -44,7 +44,7 @@
 | 9／1560 轉 | 公司說 2 奈米用鑽石碟與先進封裝業務營收增加 | 單一最大客戶 2nm 鑽石碟營收 +13.5%、先進封裝營收 +57.3% | p.9 註明「資料對象為單一最大客戶」；同頁全事業部是 DBU 營收 8.7 億、季增 11.3% |
 | 9／1560 轉 | 另列研發項目含先進封裝鑽石砂輪（p.13） | 11/10 董事會通過購買新北市土地廠房，用於擴增鑽石碟產能與開發先進封裝鑽石砂輪新產品（p.12） | p.13 沒提鑽石砂輪新產品 |
 | 10／3711 催化 | 八月技術文「末兩段」 | 正文第 4 段 | by the first quarter of 2027 在第 4 段 |
-| 10／3711 催化 | 取兩項規劃的交集，交首季範圍 | 標成有前提的推論：八月文的 begin production 與五月稿的「投入量產」是同一里程碑時，首季窗與效期才成立 | 八月文沒說 begin production 是否等於量產 |
+| 10／3711 催化 | `projectedStartQuarter` 2027Q1、`judgment.window` 首季、`judgment.reason` 與外層 reason「可交叉收窄至 2027Q1」 | 分開保留五月稿（2027 上半年，中文版「投入量產」）與八月文（by the first quarter of 2027）兩項規劃；合併後的首季窗與效期標成有前提的推論，前提是兩份講同一個里程碑 | 八月文沒說 begin production 是否等於量產 |
 | 7／3443 轉 | 理由：已採用的客戶 2 奈米 ASIC | 已採用的客戶 AI ASIC（原件未揭露客戶晶片製程） | 新聞稿首段只說 IP 採 N2P、獲客戶 AI ASIC 採用 |
 
 2344 缺欄另有一條可選的用語修正：「市場估計」可改寫成「華邦內部蒐集與估計」，比較貼近原件標示。
@@ -63,6 +63,7 @@
 
 ## 紀錄格式與界線
 
+- 兩個催化欄的 `original.as_of` 記原件本身的資料期間（南亞 2026Q3、日月光 2026-05-26（星期二）），RS-54 填的預計投產期另記在 `eventPeriod`。
 - `records[]` 是人工覆核紀錄（`rs.rs55-manual-review/v1`），不是 [RS-40](../../../../improvement/portable/VERIFICATION.md) 的正式輸入 `rs.verification-input/v1`，`verification.py` 不收。欄位名沿用 RS-40 驗證者提交格式（驗證者、原件、比對列、結論），對應寫在 JSON 的 `rs40Correspondence`；另加 `target` 指回 RS-54 的那一欄與原值、`sourceChecks` 記每個來源的取得時刻與 SHA、`recordedAt` 記紀錄寫成的時間。
 - 結論對應：相符＝`verified`、不符＝`contradicted`、無法核＝`unverified`。RS-54 證據沒有收件收據，`verification.py` 開不了工作單，所以 `order_id` 是 null；原件沒有提交，`original` 記 SHA 而不是檔案路徑。這份紀錄是人工逐欄核對，沒經過該工具的狀態檢查。
 - 原件只存在本票的暫存區，沒有提交；要重驗就照 JSON 的網址重抓，再比 SHA。
