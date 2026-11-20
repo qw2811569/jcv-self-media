@@ -7,10 +7,15 @@ import hashlib
 import json
 from pathlib import Path
 import subprocess
+import sys
 
 
 HERE = Path(__file__).resolve().parent
 IMAP = HERE.parents[1]
+PORTABLE = HERE.parents[3] / 'improvement/portable'
+sys.path.insert(0, str(PORTABLE))
+from verification import classify_independence
+
 RS32 = IMAP / '2027-renewal/rs32/bytes/2026-11-16-financial-pass1'
 P4_COMMIT = 'f511e1cf84dcb1360edba8a1e38c10b6d1b5ae89'
 P4_INPUTS = 'lecture/新手投資講座/industry-map/research'
@@ -23,7 +28,6 @@ RUBRIC_PATH = f'{P4_INPUTS}/rubric/2026-10-09-negval.json'
 RUBRIC_SHA = 'a8dedafa389b69bcbd1ef42ac447cb53c6d47ad6c929b8d7f28a77dddd78e633'
 FACTORS = {'轉', '缺', '漲'}
 PE_FIELDS = {'valuation', 'valuation.eps'}
-NEXT_REVIEW = '2026-11-24'
 NANYA_MODEL = ('lecture/新手投資講座/industry-map/archive/legacy-929/'
                'q4-selection-20260917/proof-extension/r92-nanya-forward/scenario-results.json')
 NANYA_MODEL_SHA = '4006ba67ee9d2dd90fba09160b7aa580e732c254d8c9fcb56c9b05db33a63b8c'
@@ -269,23 +273,38 @@ def nanya_valuation_review(repo, record, facts):
     }
 
 
-def source_update(record, level, reason, recheck):
+def verified_source(record, acquirer):
     verifier = record['independentVerification']
-    if verifier['sha256'] != record['sha256'] or verifier['relationship'] != 'none':
+    if verifier['sha256'] != record['sha256']:
         raise ValueError('Independent retrieval receipt does not bind the original')
+    independence, code = classify_independence(verifier, acquirer)
+    if verifier['kind'] != 'agent' or independence != 'independent':
+        raise ValueError(f'Source was not independently verified: {code}')
+    return record
+
+
+def source_update(record, level, reason, recheck, proposed_expiry):
+    # The research recheck is this row's proposal. An earlier source limit wins.
+    source_expiry = record['validUntil'] or proposed_expiry
+    valid_until = min(proposed_expiry, source_expiry)
+    if valid_until < record['observedAt']:
+        raise ValueError('Source ended before observation')
+    availability = f'原件已讀。逐筆提議 {proposed_expiry} 週二重驗，候選效期待簽核，遇更正或新具名原件提早重驗。'
+    if source_expiry < proposed_expiry:
+        availability += f' 來源先到期，須於 {source_expiry} 重驗。'
     value = {'level': level, 'reason': reason, 'observedAt': record['observedAt']}
     if level == 0.5:
         value['gapStatus'] = 'outlook'
     return {
         'disposition': 'update',
         'latestOriginal': record['id'],
-        'independentVerifier': verifier['handle'],
+        'independentVerifier': record['independentVerification']['handle'],
         'newValue': value,
-        'validUntil': NEXT_REVIEW,
+        'validUntil': valid_until,
         'dispositionReason': reason,
         'requiredOriginal': None,
         'nextAction': recheck,
-        'expectedAvailability': '原件已讀；候選安排 2026-11-24 週二重驗，遇更正或新具名原件提早重驗。',
+        'expectedAvailability': availability,
     }
 
 
@@ -304,24 +323,27 @@ def build(p4_repo, batch, archive, population_raw):
             fresh_by_key[record['code'], field].append(record['id'])
     directions = {d['id']: (index, d) for index, d in enumerate(judgment['directions'])}
     old_financial, old_valuation = historical_sources(p4_repo, {r['code'] for r in population['rows']})
-    nanya = fresh_records['nanya-q3-operations']
+    nanya = verified_source(fresh_records['nanya-q3-operations'], fresh['acquirer'])
     nanya_withdrawal = nanya_valuation_review(p4_repo, nanya, facts['1303'])
-    winbond = fresh_records['winbond-q3-investor-conference']
+    winbond = verified_source(fresh_records['winbond-q3-investor-conference'], fresh['acquirer'])
     source_updates = {
         ('1303', 'factors.轉'): source_update(
             nanya, 1,
             '公司 Q3 自結：電子材料營收占比由 52.6% 升至 58.1%，單季營業利益增加 84.2 億元；權益法投資收益另列。兩項已實現的結構變化支持轉因子 1。',
-            '簡報為未經會計師查核自結，效期只到下一個擬排的週二研究重驗，回對正式財報可取得的相同分部口徑、公司補正及新揭露。'
+            '簡報為未經會計師查核自結，效期只到下一個擬排的週二研究重驗，回對正式財報可取得的相同分部口徑、公司補正及新揭露。',
+            '2026-11-24',
         ),
         ('2344', 'factors.缺'): source_update(
             winbond, 0.5,
             '公司 Q3 法說稱高容量 NOR Flash 供給維持吃緊，營收與出貨占比創新高。具名客戶未交量或具體缺口仍缺，維持展望 0.5。',
-            '市場與營運展望只用到擬排的下一個週二重驗，遇新的同容量交付量、訂單或交期就提前回查。'
+            '市場與營運展望只用到擬排的下一個週二重驗，遇新的同容量交付量、訂單或交期就提前回查。',
+            '2026-11-24',
         ),
         ('2344', 'factors.漲'): source_update(
             winbond, 0.5,
             '公司 Q3 法說預期高容量 NOR Flash 價格上行。原引用的 256Mb 以上漲幅 90–110% 不帶入，沒有同規格成交價幅度，維持展望 0.5。',
-            '市場與營運展望只用到擬排的下一個週二重驗，遇同容量合約或公司更正，提前核實實際成交價。'
+            '市場與營運展望只用到擬排的下一個週二重驗，遇同容量合約或公司更正，提前核實實際成交價。',
+            '2026-11-24',
         ),
     }
 
@@ -398,6 +420,7 @@ def build(p4_repo, batch, archive, population_raw):
             'catalog': sources,
             'freshChecksPath': 'fresh-source-checks.json',
             'freshChecksSha256': digest((HERE / 'fresh-source-checks.json').read_bytes()),
+            'freshAcquirer': fresh['acquirer'],
             'freshChecks': fresh_records,
         },
         'dispositionCounts': {disposition: counts[disposition] for disposition in ('update', 'withdraw', 'await_source')},
@@ -425,7 +448,7 @@ def disposition_table(review):
             row['sources'].append(source)
         if row['disposition'] == 'update':
             row.update({'newValue': assessment['newValue'], 'validUntil': assessment['validUntil']})
-            source['validUntil'] = assessment['validUntil']
+            source['validUntil'] = evidence['validUntil'] or assessment['validUntil']
         rows.append(row)
     return {'schema': 'imap.expired-evidence-disposition/v1', 'dataClass': 'RS_REVIEW',
             'populationSha256': review['candidateSha256'], 'rows': rows}

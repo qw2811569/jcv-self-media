@@ -556,7 +556,12 @@
       }
     },
     "freshChecksPath": "fresh-source-checks.json",
-    "freshChecksSha256": "db6c8d1f1d491e8f22ce4c3f7a5e0138507fe7010516bf7af30548db7d942e51",
+    "freshChecksSha256": "d2fbc4b1135282209118d4dcd2ccbaaa5111c6c3e6b454cc21648024d7a96c64",
+    "freshAcquirer": {
+      "run_id": "RS-52 Codex",
+      "export_or_checkpoint_id": "t20n",
+      "platform": "codex-cli"
+    },
     "freshChecks": {
       "nanya-q3-operations": {
         "id": "nanya-q3-operations",
@@ -581,6 +586,8 @@
         "limits": "Q3 為公司自結，投影片註記尚未經會計師查核。營業利益與權益法分開，不拿這份簡報代替核閱季報。",
         "independentVerification": {
           "handle": "APP Assistant t1h0",
+          "kind": "agent",
+          "session_id": "t1h0",
           "platform": "Claude Code",
           "model": "Opus 5.5",
           "relationship": "none",
@@ -609,6 +616,8 @@
         "reading": "公司披露高容量 NOR Flash 營收與出貨占比創新高，並在展望說供給偏緊與價格上行。256Mb 僅見於產品組合和內部需求估計，沒有同規格成交價幅度或具名客戶未交量。",
         "independentVerification": {
           "handle": "APP Assistant t1h0",
+          "kind": "agent",
+          "session_id": "t1h0",
           "platform": "Claude Code",
           "model": "Opus 5.5",
           "relationship": "none",
@@ -1893,7 +1902,7 @@
       "dispositionReason": "公司 Q3 法說預期高容量 NOR Flash 價格上行。原引用的 256Mb 以上漲幅 90–110% 不帶入，沒有同規格成交價幅度，維持展望 0.5。",
       "requiredOriginal": null,
       "nextAction": "市場與營運展望只用到擬排的下一個週二重驗，遇同容量合約或公司更正，提前核實實際成交價。",
-      "expectedAvailability": "原件已讀；候選安排 2026-11-24 週二重驗，遇更正或新具名原件提早重驗。",
+      "expectedAvailability": "原件已讀。逐筆提議 2026-11-24 週二重驗，候選效期待簽核，遇更正或新具名原件提早重驗。",
       "impact": "可供 P4 逐欄審查 華邦電 的當期因子。",
       "newValue": {
         "level": 0.5,
@@ -1946,7 +1955,7 @@
       "dispositionReason": "公司 Q3 法說稱高容量 NOR Flash 供給維持吃緊，營收與出貨占比創新高。具名客戶未交量或具體缺口仍缺，維持展望 0.5。",
       "requiredOriginal": null,
       "nextAction": "市場與營運展望只用到擬排的下一個週二重驗，遇新的同容量交付量、訂單或交期就提前回查。",
-      "expectedAvailability": "原件已讀；候選安排 2026-11-24 週二重驗，遇更正或新具名原件提早重驗。",
+      "expectedAvailability": "原件已讀。逐筆提議 2026-11-24 週二重驗，候選效期待簽核，遇更正或新具名原件提早重驗。",
       "impact": "可供 P4 逐欄審查 華邦電 的當期因子。",
       "newValue": {
         "level": 0.5,
@@ -7772,7 +7781,7 @@
       "dispositionReason": "公司 Q3 自結：電子材料營收占比由 52.6% 升至 58.1%，單季營業利益增加 84.2 億元；權益法投資收益另列。兩項已實現的結構變化支持轉因子 1。",
       "requiredOriginal": null,
       "nextAction": "簡報為未經會計師查核自結，效期只到下一個擬排的週二研究重驗，回對正式財報可取得的相同分部口徑、公司補正及新揭露。",
-      "expectedAvailability": "原件已讀；候選安排 2026-11-24 週二重驗，遇更正或新具名原件提早重驗。",
+      "expectedAvailability": "原件已讀。逐筆提議 2026-11-24 週二重驗，候選效期待簽核，遇更正或新具名原件提早重驗。",
       "impact": "可供 P4 逐欄審查 南亞 的當期因子。",
       "newValue": {
         "level": 1,

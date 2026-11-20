@@ -1,5 +1,9 @@
 {
-  "acquirer": "RS-52 Codex",
+  "acquirer": {
+    "run_id": "RS-52 Codex",
+    "export_or_checkpoint_id": "t20n",
+    "platform": "codex-cli"
+  },
   "captureRoot": ".tmp/rs52/sources",
   "records": [
     {
@@ -19,6 +23,8 @@
       "limits": "Q3 為公司自結，投影片註記尚未經會計師查核。營業利益與權益法分開，不拿這份簡報代替核閱季報。",
       "independentVerification": {
         "handle": "APP Assistant t1h0",
+        "kind": "agent",
+        "session_id": "t1h0",
         "platform": "Claude Code",
         "model": "Opus 5.5",
         "relationship": "none",
@@ -44,6 +50,8 @@
       "reading": "公司披露高容量 NOR Flash 營收與出貨占比創新高，並在展望說供給偏緊與價格上行。256Mb 僅見於產品組合和內部需求估計，沒有同規格成交價幅度或具名客戶未交量。",
       "independentVerification": {
         "handle": "APP Assistant t1h0",
+        "kind": "agent",
+        "session_id": "t1h0",
         "platform": "Claude Code",
         "model": "Opus 5.5",
         "relationship": "none",
