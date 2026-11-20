@@ -1,0 +1,260 @@
+{
+  "candidateCount": 40,
+  "coverage": {
+    "availableDeckIssuers": 22,
+    "firstQuarterQueryReadback": {
+      "query-no-rows": 114
+    },
+    "issuerCount": 38,
+    "monthQueries": 38,
+    "mopsDeckDownloads": 34,
+    "uniqueMopsDeckResponses": 27
+  },
+  "details": {
+    "missing": 518,
+    "newEvidence": 17
+  },
+  "directionCount": 20,
+  "files": [
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/README.md",
+      "sha256": "def8505634deea7d4aaa07f798161852fdf8425dd802039eb09d90bb897831f3"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/build.py",
+      "sha256": "7564adc37a467ad3ac65a7c4212f2ad07cd80ce5ea5ce0c73bd231a27c6a6ae9"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/collection.json",
+      "sha256": "346962c4f657d0fe2b83f000f110eaf0dac90a8186ef212450b2c68dcfe8e8ab"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/coverage.json",
+      "sha256": "ca320af73115a0b5894c22735e21a55016d67684333e00ab92217d34ba76a96a"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/coverage.md",
+      "sha256": "a32dec049de9678c21ba9d5652920519d3d635b63795c6c68a50028b2b555b1d"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/decisions.json",
+      "sha256": "b64b91389842c09adff949aae2b14c98dfff49d190ec6a4c5cb9b8d4710b4473"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/disclosure-limits.md",
+      "sha256": "f957566f435ee8b089adf2cee962b494d648da5c0f75c3f6e70e04bd3a64ef11"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/field-evidence.json",
+      "sha256": "e64611a0fd60f1c411bd0332a8d9155650865338b803ac98c91093f802267d34"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/frame-batch.json",
+      "sha256": "fbed70a784c8a1b3f5ba4c5259ff9ad94d5dd6c68d441f09c2c6a79a804f663d"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/independent-review.json",
+      "sha256": "874b019d3290f9209eb549389983ddb2af2b5d6cc76b676ee0efa3a5d69ba084"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/intake/candidate-library.json",
+      "sha256": "25af25dbfbd8c308f6d44bbc1485ca6461e70a94d558a92f8f8684cc5d96f7f0"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/intake/field-evidence.json",
+      "sha256": "ab10213b050b892dbe55b057469dce23e289065865624390d58bc2147450cb82"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/intake/manifest.json",
+      "sha256": "5e203816cf342d4d197f1b188b4dcda5f00d75e3be33ef9e4204b0bb8965dd4d"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/intake/missing-evidence.json",
+      "sha256": "6d238491a9382343595eaab137d8a00cfd3f775de2b949fc046f8252c1b2049f"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/intake/pending-fields.json",
+      "sha256": "8ecd668b3bd1ae30682aa6ee7e3b01b1f16be19c1b7b00f15226a9e273513325"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/intake/rotation-baseline.json",
+      "sha256": "dd76c0ec560bc56841355d55e5d0403e478f5b7b0baa913fd92cae877a6d5d06"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/intake/rotation-policy.json",
+      "sha256": "376ba8692f985b4fe9891c475425cc19b2fc9e2a07686fb45dbc643004582898"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/intake/rotation-seed.json",
+      "sha256": "36b25109d39ff6c704ef522f3dde2563e605b29acbcc707805718198905ccc8c"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/intake/rotation-state.json",
+      "sha256": "113a2ff87390ad3d6ed374d6076e8db49bbc64b40c3e797a46bc60a4dc80d0a5"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/missing-evidence.json",
+      "sha256": "7a43aef8e81a3e151177f56108bf2d855185772eebc77850ab8851f80fd4d766"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/originals/.gitattributes",
+      "sha256": "7be060d148dfb01755334ad532eeacf33ed83728586addf5ea2c63885211503d"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/originals/1560-ajax-calendar-115-11.html.gz",
+      "sha256": "a571a4e66db8aae7c93baa02a6bf41903d144dfd358fde3a16fb7ca2f90c21d4"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/originals/1560-kinik-q3.pdf",
+      "sha256": "79cab23a8d0052231c4eb0ffc35272c548375e988a213151a6be89185226c2a6"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/originals/2337-deck-20261027m001.pdf",
+      "sha256": "1f69784d08bbb3948d13d9e3df1930805614608c4d860b9cc6cf3772f712bae7"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/originals/2382-deck-20261111m001.pdf",
+      "sha256": "ec262e42c983a457f5209c70c09392ea431712f8247dfbabcea3fd69dd53b6a4"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/originals/2383-emc-calendar.html.gz",
+      "sha256": "1215c3e577956c19567c61333d6e6da8f4ecddc090ddd2559b27cd72ff6c97df"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/originals/3017-deck-20261110m001.pdf",
+      "sha256": "55434dc19237508325ab135eb68c596ce6f387417d1d592929f369a138a143cf"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/originals/3037-deck-20261111m001.pdf",
+      "sha256": "9ecaa4b0ca1aa6aa56073045eafb605915704fb09b232cae78a086d33a09e2b6"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/originals/3231-deck-20261111m003.pdf",
+      "sha256": "e5b57e6cdfd1d48a7a833005572844b8708180df29e94bb1fa883b6426c1f51d"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/originals/3324-deck-20261114m001.pdf",
+      "sha256": "630b6c15741d3aef5cfb9d6470f66084f5a31197f1db13abc4fdf452063a932a"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/originals/3443-guc-0922.html.gz",
+      "sha256": "64891f103b638ebbe103a45d63bb2cdee0e971bf7d15806aa2b3d2740863106e"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/originals/3661-deck-20261106m001.pdf",
+      "sha256": "5e1e02f71f716ba514d35821ddfe5bd9ea87cc3ae49817ab92b522703d7f7281"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/originals/3711-ase-aug.html",
+      "sha256": "ed0d5f8ef3686f0ac560fa15421132262c18eba651e36114267a2ac1c2b2d8d9"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/originals/3711-deck-20261029m001.pdf",
+      "sha256": "746067d6b0282c8e18332a6ec188939bea7d2f4560e4718c94fb4b7aff88193e"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/originals/6196-mic-prediction.html.gz",
+      "sha256": "beaa6fb6cb2fbd29c5cea7bfabaf6d8c04b5ab1cef052ae142f632eedd4a5ed2"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/originals/6213-deck-20261117m001.pdf",
+      "sha256": "eb441e96e5a613773f18ecfd72e387b76d8606014837b7d0dd9bd9ded2945738"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/originals/6446-deck-20261116m001.pdf",
+      "sha256": "20c6c8832a42860f1d63673f343aa3d1cb056afc7ff6e697eda384e97ebb00e2"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/originals/6472-deck-20261113m001.pdf",
+      "sha256": "e6e2b88193a90fff4bcdd3c6a76cab5f1273eb5105137dfa00ca44a91a7c4506"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/originals/8028-deck-20261118m001.pdf",
+      "sha256": "a8ccc773c139c4d34a6d4017de155fa677ed773cb581295f65686b3ec9d88206"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/originals/8028-psi-financial.html.gz",
+      "sha256": "ae971f9710f2456e544960aa06ae895c4d45cf771c959f153420986d88d181f4"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/originals/defs-fsc-issuer-reports.html.gz",
+      "sha256": "5035c884f6d4a637ad67bc73311e0174bfd1d9fab911a62ea145dfa97a3aad24"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/originals/defs-ifrs15.html.gz",
+      "sha256": "ba7cfbfab811e30984187a4b4b91062e0c03dae82b7c456c0641b2603f87734b"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/originals/defs-ifrs8.html.gz",
+      "sha256": "adcce02fbef65a8675c3655d789bd32b880c792258690f0e9af60163f9cac65c"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/originals/market-tpex-pe.html.gz",
+      "sha256": "afacb6aa1932d7ff6a83874f585d0ac838123cf32f54c9a641caec6267e612d8"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/originals/market-twse-pe.html.gz",
+      "sha256": "303c8031fabe25696493b95bfbde069ebeb23e0545c6a749677fb6d3503edcdc"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/research-slices.json",
+      "sha256": "6cfc3000f7b43bf1a00f87edd5c1daa33d7733f5b963739f0576e97d3c028480"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/sources.json",
+      "sha256": "a33e617064fbf7ee1d9de372a51e5ad22f97759d24e986262206a0493fafa9c3"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/valuation-context.json",
+      "sha256": "7a74c8e21292e3b1a18c240e8dcbcfb4c18723ab243708b1263eff53a6039788"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/valuation_context.py",
+      "sha256": "84618f598d2836daccf3939ee3cdc1be888336e8bab556b3821caf828c87da08"
+    }
+  ],
+  "intakeBinding": {
+    "asOf": "2026-11-21T05:59:39+08:00",
+    "manifest": {
+      "path": "research/docs/imap/rotation/rs54/v2/intake/manifest.json",
+      "sha256": "5e203816cf342d4d197f1b188b4dcda5f00d75e3be33ef9e4204b0bb8965dd4d"
+    },
+    "researchCommit": "0a33807aa5f4dc1e61864813e1fee33515123758"
+  },
+  "p4Reader": {
+    "commit": "eddf6663bc495fbdbc68a5c05781b74c4251816b",
+    "files": [
+      {
+        "path": "scripts/imap/rotation-research-intake.mjs",
+        "sha256": "6bf2c8ec97ae47fa96fa9cffa22f0a31a12cc7b18948c804ae7c202a28218874"
+      },
+      {
+        "path": "scripts/imap/rotation-research-intake-v1.schema.json",
+        "sha256": "f9aa44913b9c8acf209ba8f7e000d1449fc8577cd374ca8205a65d291fc5cd72"
+      },
+      {
+        "path": "scripts/imap/rotation-research-intake-r1.json",
+        "sha256": "a04c98ed0baf6d73dd1aa66c777e82b7ca04f59313979d7016e2ace24d8a7003"
+      }
+    ],
+    "repo": "qw2811569/jcv-courses"
+  },
+  "previous": {
+    "commit": "1598fd9",
+    "intakeManifest": {
+      "path": "research/docs/imap/rotation/rs54/intake/manifest.json",
+      "sha256": "0c922e687dd19d5669cea6b8d9562378d53190cc0411277ed71e016a483ea1d7"
+    },
+    "p4Readback": {
+      "path": "research/docs/imap/rotation/rs54/receipts/p4-v1.json",
+      "sha256": "1a43b729d0e247264aa028abc035d363cd1df8c67d58dea30deaaa9646adf857"
+    },
+    "researchManifest": {
+      "path": "research/docs/imap/rotation/rs54/manifest.json",
+      "sha256": "6b0d67628754685e41aeeda05dab421ddf87288784fbe1c1d51e7d4ec526fd6a"
+    }
+  },
+  "readyCandidateCount": 0,
+  "schema": "rs.rotation-handoff-candidate/v1",
+  "status": "pending"
+}
