@@ -52,6 +52,8 @@ P4 Assistant 在 JC-98 工作樹 commit `82c56f1f695602d4fcebb6cacc1aac8a73978c2
 
 [收件 manifest](intake/manifest.json) 的 `researchCommit` 為研究原件基準 `453fd24c5921a36b75a4df065abc3b34037c1883`。上一版九檔由交件 commit `27cf798ffe2fd8719de8716bae73edfd97c417a9` 固定，前版 manifest SHA256 為 `0e4df3f322afe66bb8f3270f34c575393f1537d02953fbed9092cf86ad054b69`。JC-98 後續版本要求未確定日期時，持有交易日一併留空。本版 20 個方向的初始持有日都依新規格聲明為待補。沿用同一研究原件，收件目錄內容已更新，前版收據只供追溯。
 
+新版九檔由 commit `0d72aa64ec225a06799807c54398970e8fd78bab` 固定，收件 manifest SHA256 為 `742e8715eef86b4b83443a958193e69efb4f8078a2954e501e658b817eb6d43f`。研究端用 P4 工作樹 `27a773afd3a25c604260a040550200989b42cbd1` 的固定讀入程式唯讀重跑兩次，結果都為 exit 1、`RETURN`。讀到 20 方向、40 股和 263 個已聲明空欄，未覆蓋欄位 0，僅因 160 筆 `MISSING_EVIDENCE` 退回。兩次輸出 SHA256 均為 `1cf698af2e295a33864adf083eb35c143a46c5ec3079f46d573769ed0939b5d6`。P4 Assistant 新版讀回由外層收件。
+
 ## 檢查
 
 - [財報欄位重建](build_evidence.py) 沿 RS-32 抽取器，[草稿重建](build_handoff.py) 用固定 R1 與 P4 commit。兩者不連外。另固定 [原始收件與回應索引](collection-originals.json)，其中列六批原始收件清單 SHA、保留的原始回應和封存指紋。工作樹暫存清掉後，仍可用 [verify_captures.py](verify_captures.py) 直接重開封存，驗財報來源的回應、HTML 與可用時間。

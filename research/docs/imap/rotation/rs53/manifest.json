@@ -4,7 +4,7 @@
   "files": [
     {
       "path": "research/docs/imap/rotation/rs53/README.md",
-      "sha256": "47745d15fbf8a4c32f351a9800542972086f42eb7d98379f79c9ff804fa1b65d"
+      "sha256": "ab3823d2aff13d81f50491d4fa210b6e9ffc1cdc7b88a0455534a3320442d01e"
     },
     {
       "path": "research/docs/imap/rotation/rs53/baseline-proposal.json",
@@ -448,7 +448,7 @@
     }
   ],
   "intakeBinding": {
-    "firstDeliveryCommit": null,
+    "firstDeliveryCommit": "0d72aa64ec225a06799807c54398970e8fd78bab",
     "manifest": {
       "path": "research/docs/imap/rotation/rs53/intake/manifest.json",
       "sha256": "742e8715eef86b4b83443a958193e69efb4f8078a2954e501e658b817eb6d43f"
