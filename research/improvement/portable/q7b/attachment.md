@@ -15,8 +15,10 @@ P4 固定核對版 `968123e648c455639fadaecc30a411d4dbf00726`。草稿路徑 `do
 | `companyCategory` | 本國一般上市、金融保險、外國第一或第二上市等分類。另在證據敘明官方市場、行業代碼及實收資本額和日期。 |
 | `exception` | 寫適用門檻、條款及個別展延。能依所查原件確認該期無適用例外時用 `none`。期末資料或必要公告未取得時留 `null`。 |
 | `officialRuleRef` | 寫出所查規則的條項款（文字）；`sources` 列官方 URL、定位、擷取時間及可重算的原件 SHA-256。沒有可保存 bytes 的工具時填 `unknown`，由收件端獨立擷取。 |
-| `statutoryDeadlineDate` | `YYYY-MM-DD` 或 `null`。陳述計算輸入、條款和假日依據。會計年度尚未終了或年末資本額未確認時，依現況試算的日期只放在說明，並列出重查條件。 |
+| `statutoryDeadlineDate` | `YYYY-MM-DD` 或 `null`。陳述計算輸入、條款和假日依據。經查核年度財報的門檻基準日或對應時點股本未確認時，只在說明列兩支試算及重查條件。 |
 
 `calendarRef`、`oldAEventRegisterRef`、`oldARef`、`originalFrom`、`originalUntil`、`effectiveFrom`、`effectiveUntil` 由維運或 P4 工程補，全部保持 `null`。`status` 保持 `pending`。本案不逐股計算第一至第三季，也不判斷已申報或准予沿用。
 
 來源入口包括全國法規資料庫、證交所上市公司基本資料、上市公司申報期程、公開資訊觀測站的公司基本資料與財務報告。期限以現行適用規則逐股計算。網站可能同時列年度自結和經查核年度財報，查閱時須確認是哪一種。兩者都有 75 日字樣的情況，不可只看日期就當成同一條規則。
+
+這份工作單固定保留 `exception` 與 `statutoryDeadlineDate` 為 `null`。2026-12-31 目前僅供兩支試算使用。有了基準日直接依據、對應時點的股本、當期申報條件和個別展延查核結果，再另開工作單重算。

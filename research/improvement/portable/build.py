@@ -17,7 +17,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[3]
 PREFIX = "research/improvement/portable/"
 PACKAGE_ID = "jcv-research-portable"
-VERSION = "0.2.1"
+VERSION = "0.2.2"
 WORKTREE_SOURCE = "committed-worktree-candidate"
 MAINLINE = "refs/remotes/origin/research/entry-20261112"
 LEGACY_SOURCES = json.loads(Path(__file__).with_name("legacy-sources.json").read_bytes())
@@ -32,7 +32,7 @@ CONTENT = (
 CARD_DIR = "methods-0.2.0-candidate/"
 CONTENT_SOURCE = {f"methods/{m}.md": CARD_DIR + f"{m}.md"
                   for m in ("preexisting-evidence", "offline-comparison", "reading-operations")}
-CONTENT_SOURCE["methods/industry-map.md"] = "methods-0.2.1-candidate/industry-map.md"
+CONTENT_SOURCE["methods/industry-map.md"] = f"methods-{VERSION}-candidate/industry-map.md"
 METHODS = [
     {"id": "preexisting-evidence", "version": "0.2.0-candidate", "status": "candidate",
      "validation_result": "readback-comparison-only", "based_on": "0.1.0"},
@@ -40,7 +40,7 @@ METHODS = [
      "validation_result": "BLOCKED", "based_on": "0.1.0"},
     {"id": "reading-operations", "version": "0.2.0-candidate", "status": "candidate",
      "validation_result": "readback-comparison-only", "based_on": "0.1.0"},
-    {"id": "industry-map", "version": "0.2.1-candidate", "status": "candidate",
+    {"id": "industry-map", "version": f"{VERSION}-candidate", "status": "candidate",
      "validation_result": "P4-content-review-required"},
 ]
 SECRET_PATTERNS = (
@@ -79,10 +79,12 @@ def git(repo, *args):
     return subprocess.check_output(["git", "-C", str(repo), *args], stderr=subprocess.PIPE)
 
 
-def source_commit(repo, revision):
+def source_commit(repo, revision, *, worktree_candidate=False):
     try:
         commit = git(repo, "rev-parse", "--verify", "--end-of-options", f"{revision}^{{commit}}").decode().strip()
     except subprocess.CalledProcessError:
+        if worktree_candidate:
+            raise ValueError("找不到候選來源 commit；請依 q7b/README.md 從 source.pack 復原") from None
         raise ValueError("來源 commit 不可達或不存在；請先抓取研究主線與 portable-src/* tags") from None
     if not re.fullmatch(r"[0-9a-f]{40}", commit):
         raise ValueError("需要完整 commit SHA")
@@ -144,7 +146,7 @@ def archive(files):
 
 
 def materialize(repo, revision, *, worktree_candidate=False):
-    commit = (source_commit(repo, revision) if worktree_candidate
+    commit = (source_commit(repo, revision, worktree_candidate=True) if worktree_candidate
               else check_source(repo, revision, VERSION))
     # 整個匯出器及文字來源都必須在同一固定版本；不讀工作樹或任意路徑。
     if read_source(repo, commit, PREFIX + "build.py") != Path(__file__).read_bytes():

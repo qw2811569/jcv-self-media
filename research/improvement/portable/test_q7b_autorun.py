@@ -23,6 +23,7 @@ class Q7BAutorunTests(unittest.TestCase):
         data = fake_feedback()
         run_id = "Q7B-test-claude-code-cli"
         data.update(export_id=run_id, run_id=run_id, method_versions=[f"industry-map {build.VERSION}-candidate"])
+        data["package"]["version"] = build.VERSION
         data["items"] = [dict(data["items"][0], id=claim, claim_or_lesson_id=claim, domain="imap-engineering",
                               kind="new_information", observation="value: null", sources=[])
                          for claim in sorted(runner.CLAIM_IDS)]
@@ -59,6 +60,17 @@ class Q7BAutorunTests(unittest.TestCase):
             forged = {**receipt, "errors": []}
             with self.assertRaisesRegex(ValueError, "q7b_replay_receipt_raw_mismatch"):
                 runner.receive_result(raw, root, build.ROOT, "codex-cli", "unused", forged)
+
+    def test_supplement_replay_cannot_reassign_the_receipt_platform(self):
+        raw = b"Reading done.\n" + intake.encoded(fake_feedback())
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            receipt = intake.receive(io.BytesIO(raw), "fixture", repo=root,
+                                     platform="claude-code-cli", package_version="0.2.1")
+            with self.assertRaisesRegex(ValueError, "q7b_replay_receipt_platform_mismatch"):
+                runner.receive_result(raw, root, build.ROOT, "codex-cli", "unused", receipt)
+            self.assertEqual(list((root / ".tmp/feedback-intake").glob("r-*")),
+                             [root / ".tmp/feedback-intake" / receipt["receipt_id"]])
 
 
 if __name__ == "__main__":

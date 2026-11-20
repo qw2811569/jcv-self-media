@@ -142,7 +142,7 @@ class PortableBuildTests(unittest.TestCase):
         for method in self.manifest["method_ids_and_versions"]:
             card = self.delivery[f"payload/methods/{method['id']}.md"].decode()
             with self.subTest(method=method["id"]):
-                version = "0.2.1-candidate" if method["id"] == "industry-map" else "0.2.0-candidate"
+                version = "0.2.2-candidate" if method["id"] == "industry-map" else "0.2.0-candidate"
                 self.assertEqual(method["version"], version)
                 source = build.read_source(self.repo, commit, build.PREFIX + "content/"
                                            + build.content_source(f"methods/{method['id']}.md")).decode()
