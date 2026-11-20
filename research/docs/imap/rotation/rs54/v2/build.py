@@ -12,6 +12,9 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[5]
+sys.path.insert(0, str(ROOT / "research" / "improvement" / "portable"))
+from frames import period_end  # noqa: E402
+
 PREVIOUS = HERE.parent
 BASE = PREVIOUS.with_name("rs53")
 BASE_COMMIT = "d22f212"
@@ -168,12 +171,12 @@ def install_intake(docs, decisions, commit):
             ["git", "show", f"{commit}:{path.relative_to(ROOT).as_posix()}"], cwd=ROOT
         )
         need(pinned == path.read_bytes() == encoded(obj), f"research commit differs: {filename}")
-    intake = HERE / "intake"
+    intake = HERE / "intake-final"
     intake.mkdir(exist_ok=True)
     manifest = base_file("intake/manifest.json")
     package = {name: base_file(f"intake/{name}") for name in manifest["files"]}
     pool = package["candidate-library.json"]
-    pool["poolVersion"] = "RS-54-v2-R1-research-pending"
+    pool["poolVersion"] = "RS-54-v2-final-R1-research-pending"
     slices = docs["research-slices.json"]["rows"]
     positions = {(r["directionId"], r["candidateCode"]): i for i, r in enumerate(slices)}
     details = index(docs["field-evidence.json"]["entries"])
@@ -269,14 +272,17 @@ def frames_for(docs):
                  sha256=s["rawRef"]["sha256"], path=s["rawRef"]["path"],
                  published_at=s["publishedDate"], upstream_origin=None, access_status="read") for s in row["sources"]
         ]
-        observation = stamp(row["availableAt"]).date().isoformat()
         value = row["value"]
+        period = value.get("projectedStartMonth") or value.get("projectedStartQuarter") or row["sources"][0]["dataPeriod"]
+        period = {"RS54-3711-turn": "2026-08-27", "RS54-6446-turn": "2026-11"}.get(claim, period)
+        observation = period_end(period)
+        need(observation is not None, f"invalid claim period: {claim}")
         level = value["level"] if "level" in value else int(value["judgment"]["event"])
         items.append(dict(frame="F1", id=claim, claim_id=claim, statement=row["reason"], entity=code, metric=field,
                           unit="rubric level" if field.startswith("/factors/") else "event flag",
-                          denominator="issuer and published scope", period=observation,
-                          methodology="RS-32／33 候選 rubric 與所列發行者原件的觀測日",
-                          as_of=observation, value=str(level), missing=[], status="unverified", sources=sources))
+                          denominator="issuer and published scope", period=period,
+                          methodology="依 RS-32／33 候選 rubric；期別為主張所屬資料期，催化為原件支持的計畫期間。",
+                          as_of=observation.isoformat(), value=str(level), missing=[], status="unverified", sources=sources))
     for i, row in enumerate(docs["missing-evidence.json"]["entries"], 1):
         items.append(dict(frame="F5", id=f"RS54-G-{i}", requirement_id=f"RS54-REQ-{i}",
                           affected_claims=[], status="open", resolved_by=None,

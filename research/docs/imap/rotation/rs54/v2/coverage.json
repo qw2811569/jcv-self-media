@@ -845,12 +845,12 @@
       "factors": {
         "availableLevels": [
           "轉",
-          "漲",
           "財"
         ],
         "groupStatus": "pending",
         "missingLevels": [
-          "缺"
+          "缺",
+          "漲"
         ]
       },
       "name": "中砂",

@@ -19270,69 +19270,6 @@
       }
     },
     {
-      "availableAt": "2026-11-21T05:49:45.550978+08:00",
-      "candidateCode": "1560",
-      "directionId": 9,
-      "field": "/factors/漲",
-      "nextEvidence": "11 月 25 日重查品項、價格基期、客戶合約生效及兩季調價的範圍。",
-      "reason": "原件未給相同品項，Q3 與 Q4 說法保留各自的期間，只提展望級別。不能把 12 吋測試晶圓出貨與所有調價品項視為同一集合。",
-      "sources": [
-        {
-          "availableAt": "2026-11-21T05:49:37.597589+08:00",
-          "dataPeriod": "2026Q3",
-          "fetchedAt": "2026-11-21T05:49:37.597589+08:00",
-          "firstObservedAt": "2026-11-21T05:49:37.597589+08:00",
-          "id": "1560-kinik-q3",
-          "locator": "PDF p.10、p.13，晶圓事業部 ASP 與 Q4 展望",
-          "originalSha256": "79cab23a8d0052231c4eb0ffc35272c548375e988a213151a6be89185226c2a6",
-          "publishedAt": null,
-          "publishedDate": null,
-          "publisher": "中國砂輪",
-          "rawRef": {
-            "path": "research/docs/imap/rotation/rs54/v2/originals/1560-kinik-q3.pdf",
-            "sha256": "79cab23a8d0052231c4eb0ffc35272c548375e988a213151a6be89185226c2a6"
-          },
-          "representation": "pdf",
-          "responseSha256": "79cab23a8d0052231c4eb0ffc35272c548375e988a213151a6be89185226c2a6",
-          "sourceTier": "company",
-          "url": "https://www.kinik.com.tw/upload/Investors/Conference/2026Q3%20KINIK%20%E4%B8%AD%E7%A0%82%E5%85%AC%E5%8F%B8%E6%B3%95%E8%AA%AA%E6%9C%83.pdf"
-        },
-        {
-          "availableAt": "2026-11-21T05:49:45.550978+08:00",
-          "dataPeriod": "2026-11",
-          "fetchedAt": "2026-11-21T05:49:45.550978+08:00",
-          "firstObservedAt": "2026-11-21T05:49:45.550978+08:00",
-          "id": "1560-ajax-calendar-115-11",
-          "locator": "中砂台新投資論壇列 11 月 25 日 15:15",
-          "originalSha256": "1929b479b87b8312e156c23430024e7edebe29fdb8d638a3cebed2e521daa790",
-          "publishedAt": null,
-          "publishedDate": null,
-          "publisher": "公開資訊觀測站",
-          "rawRef": {
-            "path": "research/docs/imap/rotation/rs54/v2/originals/1560-ajax-calendar-115-11.html.gz",
-            "sha256": "a571a4e66db8aae7c93baa02a6bf41903d144dfd358fde3a16fb7ca2f90c21d4"
-          },
-          "representation": "html",
-          "responseSha256": "43004c10045c27ffe85c4d92f134ef7014b437348bee788a1d2847d3a1d24870",
-          "sourceTier": "official",
-          "url": "https://mopsov.twse.com.tw/mops/web/ajax_t100sb02_1?encodeURIComponent=1&firstin=true&step=1&TYPEK=all&co_id=1560&year=115&month=11"
-        }
-      ],
-      "status": "pending-independent-review",
-      "validFrom": "2026-11-21T05:49:45.550978+08:00",
-      "validUntil": "2026-11-24",
-      "validityBounds": [
-        {
-          "basis": "MOPS 場次列 11 月 25 日 15:15，將最新業務法說設定為重驗點並於前日截止。",
-          "through": "2026-11-24"
-        }
-      ],
-      "value": {
-        "level": 0.5,
-        "observation": "晶圓事業部稱 Q3 部分產品 ASP 調漲約一成，展望另列 Q4 起部分產品調價約一成。"
-      }
-    },
-    {
       "availableAt": "2026-11-21T05:51:49.396619+08:00",
       "candidateCode": "3661",
       "directionId": 7,

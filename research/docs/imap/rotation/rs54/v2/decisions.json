@@ -281,35 +281,6 @@
       }
     },
     {
-      "candidateCode": "1560",
-      "directionId": 9,
-      "field": "/factors/漲",
-      "nextEvidence": "11 月 25 日重查品項、價格基期、客戶合約生效及兩季調價的範圍。",
-      "reason": "原件未給相同品項，Q3 與 Q4 說法保留各自的期間，只提展望級別。不能把 12 吋測試晶圓出貨與所有調價品項視為同一集合。",
-      "sources": [
-        {
-          "dataPeriod": "2026Q3",
-          "id": "1560-kinik-q3",
-          "locator": "PDF p.10、p.13，晶圓事業部 ASP 與 Q4 展望"
-        },
-        {
-          "dataPeriod": "2026-11",
-          "id": "1560-ajax-calendar-115-11",
-          "locator": "中砂台新投資論壇列 11 月 25 日 15:15"
-        }
-      ],
-      "validityBounds": [
-        {
-          "basis": "MOPS 場次列 11 月 25 日 15:15，將最新業務法說設定為重驗點並於前日截止。",
-          "through": "2026-11-24"
-        }
-      ],
-      "value": {
-        "level": 0.5,
-        "observation": "晶圓事業部稱 Q3 部分產品 ASP 調漲約一成，展望另列 Q4 起部分產品調價約一成。"
-      }
-    },
-    {
       "candidateCode": "3661",
       "directionId": 7,
       "field": "/factors/轉",
@@ -1104,6 +1075,17 @@
       "reason": "奇鋐 11 月公司簡報提供產品與應用營收及財報，未列出 2027Q1 具名液冷客戶交付驗收。",
       "sourceReadings": [
         "3017-deck-20261110m001"
+      ]
+    },
+    {
+      "candidateCode": "1560",
+      "directionId": 9,
+      "field": "/factors/漲",
+      "nextEvidence": "11 月 25 日 15:15 法說後重查具名品項、價格基期、客戶合約及生效日。",
+      "reason": "中砂 Q3 法說 p.10、p.13 各提部分產品平均售價或調價幅度約一成，但未明列同規格品項與生效期，兩期觀測也不能接成同一筆漲價。",
+      "sourceReadings": [
+        "1560-kinik-q3",
+        "1560-ajax-calendar-115-11"
       ]
     }
   ]

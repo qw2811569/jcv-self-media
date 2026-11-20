@@ -937,8 +937,7 @@
         "/financial/2026Q3/eps",
         "/financial/2026Q3/operatingMargin",
         "/factors/財/level",
-        "/factors/轉",
-        "/factors/漲"
+        "/factors/轉"
       ],
       "independentReview": {
         "availableAt": null,
@@ -949,6 +948,7 @@
       "missingFields": [
         "/qualification/validUntil",
         "/factors/缺",
+        "/factors/漲",
         "/valuation",
         "/catalyst",
         "/headlineTemplate",

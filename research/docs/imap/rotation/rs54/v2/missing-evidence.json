@@ -1721,6 +1721,18 @@
     {
       "candidateCode": "1560",
       "directionId": 9,
+      "field": "/factors/漲",
+      "nextEvidence": "11 月 25 日 15:15 法說後重查具名品項、價格基期、客戶合約及生效日。",
+      "reason": "中砂 Q3 法說 p.10、p.13 各提部分產品平均售價或調價幅度約一成，但未明列同規格品項與生效期，兩期觀測也不能接成同一筆漲價。",
+      "sourceReadings": [
+        "1560-kinik-q3",
+        "1560-ajax-calendar-115-11"
+      ],
+      "value": null
+    },
+    {
+      "candidateCode": "1560",
+      "directionId": 9,
       "field": "/valuation",
       "nextEvidence": "核對本股同窗 EPS 分母、股本事件、公司展望及可比倍數。Q2／Q3 單季報值見證據表。",
       "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
