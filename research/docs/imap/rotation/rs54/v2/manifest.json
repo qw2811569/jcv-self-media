@@ -18,7 +18,7 @@
   "files": [
     {
       "path": "research/docs/imap/rotation/rs54/v2/README.md",
-      "sha256": "def8505634deea7d4aaa07f798161852fdf8425dd802039eb09d90bb897831f3"
+      "sha256": "0c10b5224d60bfbefc240c58c6ea91945d878add756237360bd5dc0add3512bb"
     },
     {
       "path": "research/docs/imap/rotation/rs54/v2/build.py",
@@ -220,6 +220,16 @@
       "sha256": "5e203816cf342d4d197f1b188b4dcda5f00d75e3be33ef9e4204b0bb8965dd4d"
     },
     "researchCommit": "0a33807aa5f4dc1e61864813e1fee33515123758"
+  },
+  "p4Readback": {
+    "receipt": {
+      "path": "research/docs/imap/rotation/rs54/receipts/p4-v2.json",
+      "sha256": "09388f7a8309984d22958e0c210283be030b9fb4a6d8570821fdd1343a9bc204"
+    },
+    "verification": {
+      "path": "research/docs/imap/rotation/rs54/receipts/p4-v2-readback.json",
+      "sha256": "8859fe99799994dd0567882c4c097dca19ca06f6ef29af801a25b94ed0606aa2"
+    }
   },
   "p4Reader": {
     "commit": "eddf6663bc495fbdbc68a5c05781b74c4251816b",
