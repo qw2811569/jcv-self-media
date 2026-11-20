@@ -1,0 +1,90 @@
+{
+  "files": [
+    {
+      "commit": "bc52a60090878faab23e60632e8a429f38e628d4",
+      "path": "lecture/新手投資講座/industry-map-rotation/schema/rotation-pool-v1.schema.json",
+      "sha256": "2d6b403f4dcdc0c229b9bba83f66dd9c5a3e097c6d41555e07c73c1fcd8f83d6"
+    },
+    {
+      "commit": "bc52a60090878faab23e60632e8a429f38e628d4",
+      "path": "lecture/新手投資講座/industry-map-rotation/schema/rotation-policy-v1.schema.json",
+      "sha256": "661c23d89643ab137fc2282d34790187ad3ef7e435c48bdb80b179d287bca5ef"
+    },
+    {
+      "commit": "bc52a60090878faab23e60632e8a429f38e628d4",
+      "path": "lecture/新手投資講座/industry-map-rotation/schema/rotation-state-v1.schema.json",
+      "sha256": "7c9e1253565a364a98b0dc5d88773e739ef181cbe4bb10336187b3992da7d2fa"
+    },
+    {
+      "commit": "bc52a60090878faab23e60632e8a429f38e628d4",
+      "path": "lecture/新手投資講座/industry-map-rotation/rotation/admission.mjs",
+      "sha256": "89770ba6f1462339527f22f7572cf5ecc71b2d43e4a6d543f4ad2eb524ccac96"
+    },
+    {
+      "commit": "bc52a60090878faab23e60632e8a429f38e628d4",
+      "path": "lecture/新手投資講座/industry-map-rotation/rotation/contracts.mjs",
+      "sha256": "6d9621cc4ef7f49b73ff41fd522cc90229ef87707e646a58df944609912b7f2f"
+    },
+    {
+      "commit": "bc52a60090878faab23e60632e8a429f38e628d4",
+      "path": "lecture/新手投資講座/industry-map-rotation/rotation/select.mjs",
+      "sha256": "07a54eef56205effbda5c95df3fecab3d9d06b96b4b7ccaecf8c8023fcbea582"
+    },
+    {
+      "commit": "bc52a60090878faab23e60632e8a429f38e628d4",
+      "path": "lecture/新手投資講座/industry-map-rotation/rotation/state.mjs",
+      "sha256": "e54fd59639d8197224830cd5757d1253e7ffe15e8eed499cb63819695b279799"
+    },
+    {
+      "commit": "bc52a60090878faab23e60632e8a429f38e628d4",
+      "path": "lecture/新手投資講座/industry-map-rotation/rotation/shadow.mjs",
+      "sha256": "6eef62e4ad3a01d464ccc5944d9381a7065c3cbcc5358e9e8a306eb23e427199"
+    },
+    {
+      "commit": "bc52a60090878faab23e60632e8a429f38e628d4",
+      "path": "docs/specs/imap/2026-11-18-rotation-u8-closure.json",
+      "sha256": "0b988d3f489c76ff790b55b3c4e59edcff14a25af29a563bcbe5b6168847c644"
+    },
+    {
+      "commit": "bc52a60090878faab23e60632e8a429f38e628d4",
+      "path": "docs/specs/imap/2026-11-18-rotation-u8-shadow.md",
+      "sha256": "73da2f9017d64bd85eb382191f1038dbf265099bd262177f58c2830a25dd2714"
+    },
+    {
+      "commit": "bc52a60090878faab23e60632e8a429f38e628d4",
+      "path": "docs/specs/imap/2026-11-18-rotation-u8-handoff.md",
+      "sha256": "e26e0920822728c8856d258d1b3b5feec4b2a808ce63a55f9564cfb24accd5ac"
+    },
+    {
+      "commit": "bc52a60090878faab23e60632e8a429f38e628d4",
+      "path": "docs/specs/imap/2026-11-18-q7b-r9-signing-draft.md",
+      "sha256": "8c43cd70fd9df51aa755439c741093108a23e6de761b2c6e30737d7cfd0cd658"
+    },
+    {
+      "commit": "bc52a60090878faab23e60632e8a429f38e628d4",
+      "path": "docs/specs/imap/2026-11-18-q7b-r9-signing-draft.json",
+      "sha256": "c4135057dc077870e585b916f421e721d94197e18b3831c4ed3bc97df558de5d"
+    },
+    {
+      "commit": "bc52a60090878faab23e60632e8a429f38e628d4",
+      "path": "lecture/新手投資講座/industry-map/research/calendar/2026.json",
+      "sha256": "a3bfd9f91eab39979fbc2f252a7248229813189e314e39f9b1ef07d7bf93ee73"
+    },
+    {
+      "commit": "bc52a60090878faab23e60632e8a429f38e628d4",
+      "path": "docs/specs/imap/proposals/2027-calendar/2027.json",
+      "sha256": "96e176cbfe07092069095ff845366b6264f9d617ede03733ccc4bc0522228522"
+    },
+    {
+      "commit": "bc52a60090878faab23e60632e8a429f38e628d4",
+      "path": "lecture/新手投資講座/industry-map/research/judgment/2026-10-09-c.json",
+      "sha256": "52f78cfe2105177691e7e1c4b1fed60dd1893e2ed7bcca95fd253ca0ef6c4c9c"
+    },
+    {
+      "commit": "bc52a60090878faab23e60632e8a429f38e628d4",
+      "path": "lecture/新手投資講座/industry-map/research/approvals/2026-10-09-c.json",
+      "sha256": "b89442c2977be7c97a4cf750352337fad73b12ca637b1e9d05c7fabd2fa35837"
+    }
+  ],
+  "repo": "qw2811569/jcv-courses"
+}

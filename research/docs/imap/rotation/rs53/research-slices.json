@@ -1,0 +1,2294 @@
+{
+  "r1Ref": {
+    "path": "research/docs/imap/rotation/pools/candidates.json",
+    "sha256": "d4f43cb95ac44b416261e4f2048b3458f2bed4f344f4651929925aa207936792"
+  },
+  "rows": [
+    {
+      "availableAt": null,
+      "candidateCode": "3231",
+      "directionId": 1,
+      "fieldPointers": [
+        "/identity",
+        "/qualification",
+        "/financial/2026Q2/operatingProfit",
+        "/financial/2026Q2/revenue",
+        "/financial/2026Q2/eps",
+        "/financial/2026Q2/operatingMargin",
+        "/financial/2026Q3/operatingProfit",
+        "/financial/2026Q3/revenue",
+        "/financial/2026Q3/eps",
+        "/financial/2026Q3/operatingMargin",
+        "/factors/財/level"
+      ],
+      "independentReview": {
+        "availableAt": null,
+        "reviewRef": null,
+        "status": "pending"
+      },
+      "market": "TWSE",
+      "missingFields": [
+        "/qualification/validUntil",
+        "/factors/轉",
+        "/factors/缺",
+        "/factors/漲",
+        "/valuation",
+        "/catalyst",
+        "/headlineTemplate",
+        "/factors/財/validity",
+        "/independentReview",
+        "/researchApproval/approvedAt",
+        "/researchApproval/effectiveFrom",
+        "/availableAt",
+        "/peerDependencies"
+      ],
+      "name": "緯創",
+      "producedAt": null,
+      "r1": {
+        "approved": true,
+        "decidedAt": "2026-11-17",
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list"
+      },
+      "r1Approved": true,
+      "researchApproval": {
+        "approvedAt": null,
+        "effectiveFrom": null,
+        "status": "pending"
+      },
+      "status": "pending",
+      "supplementalSourceReadings": [
+        {
+          "availableAt": "2026-11-20T19:24:14.288924+00:00",
+          "candidateCode": "3231",
+          "fetchedAt": "2026-11-20T19:24:14.288924+00:00",
+          "firstObservedAt": "2026-11-20T19:24:14.288924+00:00",
+          "locator": "Wistron announces Q3 financial results，第 2 項董事會議案",
+          "observation": "公司報告 2026Q3 合併營益約新台幣 486.7 億元，EPS 5.74 元。另通過墨西哥子公司 1,780 萬美元追加資本支出，用於伺服器產能。原文未給 2027Q1 啟用日期、出貨量或獲利影響。",
+          "observedAt": "2026-11-20T19:24:14.288924+00:00",
+          "originalSha256": "e047689e568c68a91c22a461d02a8ec7f0bdadc216c95408a53bd8c9b325a8ff",
+          "publishedAt": null,
+          "publishedDate": "2026-11-11",
+          "rawRef": {
+            "path": "research/docs/imap/rotation/rs53/originals/ir-3231-q3-e047689e568c68a9.html.gz",
+            "sha256": "4013587e02920617b291735b5543b046e38b449408669c6e4a24803551a232c8"
+          },
+          "sourceUrl": "https://www.wistron.com/en/Newsroom/2026-11-11",
+          "validFrom": null,
+          "validUntil": null
+        }
+      ],
+      "usableForRotation": false,
+      "validUntil": null
+    },
+    {
+      "availableAt": null,
+      "candidateCode": "2382",
+      "directionId": 1,
+      "fieldPointers": [
+        "/identity",
+        "/qualification",
+        "/financial/2026Q2/operatingProfit",
+        "/financial/2026Q2/revenue",
+        "/financial/2026Q2/eps",
+        "/financial/2026Q2/operatingMargin",
+        "/financial/2026Q3/operatingProfit",
+        "/financial/2026Q3/revenue",
+        "/financial/2026Q3/eps",
+        "/financial/2026Q3/operatingMargin",
+        "/factors/財/level"
+      ],
+      "independentReview": {
+        "availableAt": null,
+        "reviewRef": null,
+        "status": "pending"
+      },
+      "market": "TWSE",
+      "missingFields": [
+        "/qualification/validUntil",
+        "/factors/轉",
+        "/factors/缺",
+        "/factors/漲",
+        "/valuation",
+        "/catalyst",
+        "/headlineTemplate",
+        "/factors/財/validity",
+        "/independentReview",
+        "/researchApproval/approvedAt",
+        "/researchApproval/effectiveFrom",
+        "/availableAt",
+        "/peerDependencies"
+      ],
+      "name": "廣達",
+      "producedAt": null,
+      "r1": {
+        "approved": true,
+        "decidedAt": "2026-11-17",
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list"
+      },
+      "r1Approved": true,
+      "researchApproval": {
+        "approvedAt": null,
+        "effectiveFrom": null,
+        "status": "pending"
+      },
+      "status": "pending",
+      "supplementalSourceReadings": [],
+      "usableForRotation": false,
+      "validUntil": null
+    },
+    {
+      "availableAt": null,
+      "candidateCode": "2345",
+      "directionId": 2,
+      "fieldPointers": [
+        "/identity",
+        "/qualification",
+        "/financial/2026Q2/operatingProfit",
+        "/financial/2026Q2/revenue",
+        "/financial/2026Q2/eps",
+        "/financial/2026Q2/operatingMargin",
+        "/financial/2026Q3/operatingProfit",
+        "/financial/2026Q3/revenue",
+        "/financial/2026Q3/eps",
+        "/financial/2026Q3/operatingMargin",
+        "/factors/財/level"
+      ],
+      "independentReview": {
+        "availableAt": null,
+        "reviewRef": null,
+        "status": "pending"
+      },
+      "market": "TWSE",
+      "missingFields": [
+        "/qualification/validUntil",
+        "/factors/轉",
+        "/factors/缺",
+        "/factors/漲",
+        "/valuation",
+        "/catalyst",
+        "/headlineTemplate",
+        "/factors/財/validity",
+        "/independentReview",
+        "/researchApproval/approvedAt",
+        "/researchApproval/effectiveFrom",
+        "/availableAt",
+        "/peerDependencies"
+      ],
+      "name": "智邦",
+      "producedAt": null,
+      "r1": {
+        "approved": true,
+        "decidedAt": "2026-11-17",
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list"
+      },
+      "r1Approved": true,
+      "researchApproval": {
+        "approvedAt": null,
+        "effectiveFrom": null,
+        "status": "pending"
+      },
+      "status": "pending",
+      "supplementalSourceReadings": [],
+      "usableForRotation": false,
+      "validUntil": null
+    },
+    {
+      "availableAt": null,
+      "candidateCode": "3380",
+      "directionId": 2,
+      "fieldPointers": [
+        "/identity",
+        "/qualification",
+        "/financial/2026Q2/operatingProfit",
+        "/financial/2026Q2/revenue",
+        "/financial/2026Q2/eps",
+        "/financial/2026Q2/operatingMargin",
+        "/financial/2026Q3/operatingProfit",
+        "/financial/2026Q3/revenue",
+        "/financial/2026Q3/eps",
+        "/financial/2026Q3/operatingMargin",
+        "/factors/財/level"
+      ],
+      "independentReview": {
+        "availableAt": null,
+        "reviewRef": null,
+        "status": "pending"
+      },
+      "market": "TWSE",
+      "missingFields": [
+        "/qualification/validUntil",
+        "/factors/轉",
+        "/factors/缺",
+        "/factors/漲",
+        "/valuation",
+        "/catalyst",
+        "/headlineTemplate",
+        "/factors/財/validity",
+        "/independentReview",
+        "/researchApproval/approvedAt",
+        "/researchApproval/effectiveFrom",
+        "/availableAt",
+        "/peerDependencies"
+      ],
+      "name": "明泰",
+      "producedAt": null,
+      "r1": {
+        "approved": true,
+        "decidedAt": "2026-11-17",
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list"
+      },
+      "r1Approved": true,
+      "researchApproval": {
+        "approvedAt": null,
+        "effectiveFrom": null,
+        "status": "pending"
+      },
+      "status": "pending",
+      "supplementalSourceReadings": [],
+      "usableForRotation": false,
+      "validUntil": null
+    },
+    {
+      "availableAt": null,
+      "candidateCode": "3017",
+      "directionId": 3,
+      "fieldPointers": [
+        "/identity",
+        "/qualification",
+        "/financial/2026Q2/operatingProfit",
+        "/financial/2026Q2/revenue",
+        "/financial/2026Q2/eps",
+        "/financial/2026Q2/operatingMargin",
+        "/financial/2026Q3/operatingProfit",
+        "/financial/2026Q3/revenue",
+        "/financial/2026Q3/eps",
+        "/financial/2026Q3/operatingMargin",
+        "/factors/財/level"
+      ],
+      "independentReview": {
+        "availableAt": null,
+        "reviewRef": null,
+        "status": "pending"
+      },
+      "market": "TWSE",
+      "missingFields": [
+        "/qualification/validUntil",
+        "/factors/轉",
+        "/factors/缺",
+        "/factors/漲",
+        "/valuation",
+        "/catalyst",
+        "/headlineTemplate",
+        "/factors/財/validity",
+        "/independentReview",
+        "/researchApproval/approvedAt",
+        "/researchApproval/effectiveFrom",
+        "/availableAt",
+        "/peerDependencies"
+      ],
+      "name": "奇鋐",
+      "producedAt": null,
+      "r1": {
+        "approved": true,
+        "decidedAt": "2026-11-17",
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list"
+      },
+      "r1Approved": true,
+      "researchApproval": {
+        "approvedAt": null,
+        "effectiveFrom": null,
+        "status": "pending"
+      },
+      "status": "pending",
+      "supplementalSourceReadings": [],
+      "usableForRotation": false,
+      "validUntil": null
+    },
+    {
+      "availableAt": null,
+      "candidateCode": "3324",
+      "directionId": 3,
+      "fieldPointers": [
+        "/identity",
+        "/qualification",
+        "/financial/2026Q2/operatingProfit",
+        "/financial/2026Q2/revenue",
+        "/financial/2026Q2/eps",
+        "/financial/2026Q2/operatingMargin",
+        "/financial/2026Q3/operatingProfit",
+        "/financial/2026Q3/revenue",
+        "/financial/2026Q3/eps",
+        "/financial/2026Q3/operatingMargin",
+        "/factors/財/level"
+      ],
+      "independentReview": {
+        "availableAt": null,
+        "reviewRef": null,
+        "status": "pending"
+      },
+      "market": "TPEx",
+      "missingFields": [
+        "/qualification/validUntil",
+        "/factors/轉",
+        "/factors/缺",
+        "/factors/漲",
+        "/valuation",
+        "/catalyst",
+        "/headlineTemplate",
+        "/factors/財/validity",
+        "/independentReview",
+        "/researchApproval/approvedAt",
+        "/researchApproval/effectiveFrom",
+        "/availableAt",
+        "/peerDependencies"
+      ],
+      "name": "雙鴻",
+      "producedAt": null,
+      "r1": {
+        "approved": true,
+        "decidedAt": "2026-11-17",
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list"
+      },
+      "r1Approved": true,
+      "researchApproval": {
+        "approvedAt": null,
+        "effectiveFrom": null,
+        "status": "pending"
+      },
+      "status": "pending",
+      "supplementalSourceReadings": [],
+      "usableForRotation": false,
+      "validUntil": null
+    },
+    {
+      "availableAt": null,
+      "candidateCode": "2344",
+      "directionId": 4,
+      "fieldPointers": [
+        "/identity",
+        "/qualification",
+        "/financial/2026Q2/operatingProfit",
+        "/financial/2026Q2/revenue",
+        "/financial/2026Q2/eps",
+        "/financial/2026Q2/operatingMargin",
+        "/financial/2026Q3/operatingProfit",
+        "/financial/2026Q3/revenue",
+        "/financial/2026Q3/eps",
+        "/financial/2026Q3/operatingMargin",
+        "/factors/財/level"
+      ],
+      "independentReview": {
+        "availableAt": null,
+        "reviewRef": null,
+        "status": "pending"
+      },
+      "market": "TWSE",
+      "missingFields": [
+        "/qualification/validUntil",
+        "/factors/轉",
+        "/factors/缺",
+        "/factors/漲",
+        "/valuation",
+        "/catalyst",
+        "/headlineTemplate",
+        "/factors/財/validity",
+        "/independentReview",
+        "/researchApproval/approvedAt",
+        "/researchApproval/effectiveFrom",
+        "/availableAt",
+        "/peerDependencies"
+      ],
+      "name": "華邦電",
+      "producedAt": null,
+      "r1": {
+        "approved": true,
+        "decidedAt": "2026-11-17",
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list"
+      },
+      "r1Approved": true,
+      "researchApproval": {
+        "approvedAt": null,
+        "effectiveFrom": null,
+        "status": "pending"
+      },
+      "status": "pending",
+      "supplementalSourceReadings": [],
+      "usableForRotation": false,
+      "validUntil": null
+    },
+    {
+      "availableAt": null,
+      "candidateCode": "2337",
+      "directionId": 4,
+      "fieldPointers": [
+        "/identity",
+        "/qualification",
+        "/financial/2026Q2/operatingProfit",
+        "/financial/2026Q2/revenue",
+        "/financial/2026Q2/eps",
+        "/financial/2026Q2/operatingMargin",
+        "/financial/2026Q3/operatingProfit",
+        "/financial/2026Q3/revenue",
+        "/financial/2026Q3/eps",
+        "/financial/2026Q3/operatingMargin",
+        "/factors/財/level"
+      ],
+      "independentReview": {
+        "availableAt": null,
+        "reviewRef": null,
+        "status": "pending"
+      },
+      "market": "TWSE",
+      "missingFields": [
+        "/qualification/validUntil",
+        "/factors/轉",
+        "/factors/缺",
+        "/factors/漲",
+        "/valuation",
+        "/catalyst",
+        "/headlineTemplate",
+        "/factors/財/validity",
+        "/independentReview",
+        "/researchApproval/approvedAt",
+        "/researchApproval/effectiveFrom",
+        "/availableAt",
+        "/peerDependencies"
+      ],
+      "name": "旺宏",
+      "producedAt": null,
+      "r1": {
+        "approved": true,
+        "decidedAt": "2026-11-17",
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list"
+      },
+      "r1Approved": true,
+      "researchApproval": {
+        "approvedAt": null,
+        "effectiveFrom": null,
+        "status": "pending"
+      },
+      "status": "pending",
+      "supplementalSourceReadings": [],
+      "usableForRotation": false,
+      "validUntil": null
+    },
+    {
+      "availableAt": null,
+      "candidateCode": "6213",
+      "directionId": 5,
+      "fieldPointers": [
+        "/identity",
+        "/qualification",
+        "/financial/2026Q2/operatingProfit",
+        "/financial/2026Q2/revenue",
+        "/financial/2026Q2/eps",
+        "/financial/2026Q2/operatingMargin",
+        "/financial/2026Q3/operatingProfit",
+        "/financial/2026Q3/revenue",
+        "/financial/2026Q3/eps",
+        "/financial/2026Q3/operatingMargin",
+        "/factors/財/level"
+      ],
+      "independentReview": {
+        "availableAt": null,
+        "reviewRef": null,
+        "status": "pending"
+      },
+      "market": "TWSE",
+      "missingFields": [
+        "/qualification/validUntil",
+        "/factors/轉",
+        "/factors/缺",
+        "/factors/漲",
+        "/valuation",
+        "/catalyst",
+        "/headlineTemplate",
+        "/factors/財/validity",
+        "/independentReview",
+        "/researchApproval/approvedAt",
+        "/researchApproval/effectiveFrom",
+        "/availableAt",
+        "/peerDependencies"
+      ],
+      "name": "聯茂",
+      "producedAt": null,
+      "r1": {
+        "approved": true,
+        "decidedAt": "2026-11-17",
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list"
+      },
+      "r1Approved": true,
+      "researchApproval": {
+        "approvedAt": null,
+        "effectiveFrom": null,
+        "status": "pending"
+      },
+      "status": "pending",
+      "supplementalSourceReadings": [],
+      "usableForRotation": false,
+      "validUntil": null
+    },
+    {
+      "availableAt": null,
+      "candidateCode": "2383",
+      "directionId": 5,
+      "fieldPointers": [
+        "/identity",
+        "/qualification",
+        "/financial/2026Q2/operatingProfit",
+        "/financial/2026Q2/revenue",
+        "/financial/2026Q2/eps",
+        "/financial/2026Q2/operatingMargin",
+        "/financial/2026Q3/operatingProfit",
+        "/financial/2026Q3/revenue",
+        "/financial/2026Q3/eps",
+        "/financial/2026Q3/operatingMargin",
+        "/factors/財/level"
+      ],
+      "independentReview": {
+        "availableAt": null,
+        "reviewRef": null,
+        "status": "pending"
+      },
+      "market": "TWSE",
+      "missingFields": [
+        "/qualification/validUntil",
+        "/factors/轉",
+        "/factors/缺",
+        "/factors/漲",
+        "/valuation",
+        "/catalyst",
+        "/headlineTemplate",
+        "/factors/財/validity",
+        "/independentReview",
+        "/researchApproval/approvedAt",
+        "/researchApproval/effectiveFrom",
+        "/availableAt",
+        "/peerDependencies"
+      ],
+      "name": "台光電",
+      "producedAt": null,
+      "r1": {
+        "approved": true,
+        "decidedAt": "2026-11-17",
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list"
+      },
+      "r1Approved": true,
+      "researchApproval": {
+        "approvedAt": null,
+        "effectiveFrom": null,
+        "status": "pending"
+      },
+      "status": "pending",
+      "supplementalSourceReadings": [],
+      "usableForRotation": false,
+      "validUntil": null
+    },
+    {
+      "availableAt": null,
+      "candidateCode": "6442",
+      "directionId": 6,
+      "fieldPointers": [
+        "/identity",
+        "/qualification",
+        "/financial/2026Q2/operatingProfit",
+        "/financial/2026Q2/revenue",
+        "/financial/2026Q2/eps",
+        "/financial/2026Q2/operatingMargin",
+        "/financial/2026Q3/operatingProfit",
+        "/financial/2026Q3/revenue",
+        "/financial/2026Q3/eps",
+        "/financial/2026Q3/operatingMargin",
+        "/factors/財/level"
+      ],
+      "independentReview": {
+        "availableAt": null,
+        "reviewRef": null,
+        "status": "pending"
+      },
+      "market": "TWSE",
+      "missingFields": [
+        "/qualification/validUntil",
+        "/factors/轉",
+        "/factors/缺",
+        "/factors/漲",
+        "/valuation",
+        "/catalyst",
+        "/headlineTemplate",
+        "/factors/財/validity",
+        "/independentReview",
+        "/researchApproval/approvedAt",
+        "/researchApproval/effectiveFrom",
+        "/availableAt",
+        "/peerDependencies"
+      ],
+      "name": "光聖",
+      "producedAt": null,
+      "r1": {
+        "approved": true,
+        "decidedAt": "2026-11-17",
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list"
+      },
+      "r1Approved": true,
+      "researchApproval": {
+        "approvedAt": null,
+        "effectiveFrom": null,
+        "status": "pending"
+      },
+      "status": "pending",
+      "supplementalSourceReadings": [],
+      "usableForRotation": false,
+      "validUntil": null
+    },
+    {
+      "availableAt": null,
+      "candidateCode": "3363",
+      "directionId": 6,
+      "fieldPointers": [
+        "/identity",
+        "/qualification",
+        "/financial/2026Q2/operatingProfit",
+        "/financial/2026Q2/revenue",
+        "/financial/2026Q2/eps",
+        "/financial/2026Q2/operatingMargin",
+        "/financial/2026Q3/operatingProfit",
+        "/financial/2026Q3/revenue",
+        "/financial/2026Q3/eps",
+        "/financial/2026Q3/operatingMargin",
+        "/factors/財/level"
+      ],
+      "independentReview": {
+        "availableAt": null,
+        "reviewRef": null,
+        "status": "pending"
+      },
+      "market": "TPEx",
+      "missingFields": [
+        "/qualification/validUntil",
+        "/factors/轉",
+        "/factors/缺",
+        "/factors/漲",
+        "/valuation",
+        "/catalyst",
+        "/headlineTemplate",
+        "/factors/財/validity",
+        "/independentReview",
+        "/researchApproval/approvedAt",
+        "/researchApproval/effectiveFrom",
+        "/availableAt",
+        "/peerDependencies"
+      ],
+      "name": "上詮",
+      "producedAt": null,
+      "r1": {
+        "approved": true,
+        "decidedAt": "2026-11-17",
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list"
+      },
+      "r1Approved": true,
+      "researchApproval": {
+        "approvedAt": null,
+        "effectiveFrom": null,
+        "status": "pending"
+      },
+      "status": "pending",
+      "supplementalSourceReadings": [],
+      "usableForRotation": false,
+      "validUntil": null
+    },
+    {
+      "availableAt": null,
+      "candidateCode": "3661",
+      "directionId": 7,
+      "fieldPointers": [
+        "/identity",
+        "/qualification",
+        "/financial/2026Q2/operatingProfit",
+        "/financial/2026Q2/revenue",
+        "/financial/2026Q2/eps",
+        "/financial/2026Q2/operatingMargin",
+        "/financial/2026Q3/operatingProfit",
+        "/financial/2026Q3/revenue",
+        "/financial/2026Q3/eps",
+        "/financial/2026Q3/operatingMargin",
+        "/factors/財/level"
+      ],
+      "independentReview": {
+        "availableAt": null,
+        "reviewRef": null,
+        "status": "pending"
+      },
+      "market": "TWSE",
+      "missingFields": [
+        "/qualification/validUntil",
+        "/factors/轉",
+        "/factors/缺",
+        "/factors/漲",
+        "/valuation",
+        "/catalyst",
+        "/headlineTemplate",
+        "/factors/財/validity",
+        "/independentReview",
+        "/researchApproval/approvedAt",
+        "/researchApproval/effectiveFrom",
+        "/availableAt",
+        "/peerDependencies"
+      ],
+      "name": "世芯-KY",
+      "producedAt": null,
+      "r1": {
+        "approved": true,
+        "decidedAt": "2026-11-17",
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list"
+      },
+      "r1Approved": true,
+      "researchApproval": {
+        "approvedAt": null,
+        "effectiveFrom": null,
+        "status": "pending"
+      },
+      "status": "pending",
+      "supplementalSourceReadings": [],
+      "usableForRotation": false,
+      "validUntil": null
+    },
+    {
+      "availableAt": null,
+      "candidateCode": "3443",
+      "directionId": 7,
+      "fieldPointers": [
+        "/identity",
+        "/qualification",
+        "/financial/2026Q2/operatingProfit",
+        "/financial/2026Q2/revenue",
+        "/financial/2026Q2/eps",
+        "/financial/2026Q2/operatingMargin",
+        "/financial/2026Q3/operatingProfit",
+        "/financial/2026Q3/revenue",
+        "/financial/2026Q3/eps",
+        "/financial/2026Q3/operatingMargin",
+        "/factors/財/level"
+      ],
+      "independentReview": {
+        "availableAt": null,
+        "reviewRef": null,
+        "status": "pending"
+      },
+      "market": "TWSE",
+      "missingFields": [
+        "/qualification/validUntil",
+        "/factors/轉",
+        "/factors/缺",
+        "/factors/漲",
+        "/valuation",
+        "/catalyst",
+        "/headlineTemplate",
+        "/factors/財/validity",
+        "/independentReview",
+        "/researchApproval/approvedAt",
+        "/researchApproval/effectiveFrom",
+        "/availableAt",
+        "/peerDependencies"
+      ],
+      "name": "創意",
+      "producedAt": null,
+      "r1": {
+        "approved": true,
+        "decidedAt": "2026-11-17",
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list"
+      },
+      "r1Approved": true,
+      "researchApproval": {
+        "approvedAt": null,
+        "effectiveFrom": null,
+        "status": "pending"
+      },
+      "status": "pending",
+      "supplementalSourceReadings": [],
+      "usableForRotation": false,
+      "validUntil": null
+    },
+    {
+      "availableAt": null,
+      "candidateCode": "6781",
+      "directionId": 8,
+      "fieldPointers": [
+        "/identity",
+        "/qualification",
+        "/financial/2026Q2/operatingProfit",
+        "/financial/2026Q2/revenue",
+        "/financial/2026Q2/eps",
+        "/financial/2026Q2/operatingMargin",
+        "/financial/2026Q3/operatingProfit",
+        "/financial/2026Q3/revenue",
+        "/financial/2026Q3/eps",
+        "/financial/2026Q3/operatingMargin",
+        "/factors/財/level"
+      ],
+      "independentReview": {
+        "availableAt": null,
+        "reviewRef": null,
+        "status": "pending"
+      },
+      "market": "TWSE",
+      "missingFields": [
+        "/qualification/validUntil",
+        "/factors/轉",
+        "/factors/缺",
+        "/factors/漲",
+        "/valuation",
+        "/catalyst",
+        "/headlineTemplate",
+        "/factors/財/validity",
+        "/independentReview",
+        "/researchApproval/approvedAt",
+        "/researchApproval/effectiveFrom",
+        "/availableAt",
+        "/peerDependencies",
+        "/financial/post1130Recheck"
+      ],
+      "name": "AES-KY",
+      "producedAt": null,
+      "r1": {
+        "approved": true,
+        "decidedAt": "2026-11-17",
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list"
+      },
+      "r1Approved": true,
+      "researchApproval": {
+        "approvedAt": null,
+        "effectiveFrom": null,
+        "status": "pending"
+      },
+      "status": "pending",
+      "supplementalSourceReadings": [],
+      "usableForRotation": false,
+      "validUntil": null
+    },
+    {
+      "availableAt": null,
+      "candidateCode": "6121",
+      "directionId": 8,
+      "fieldPointers": [
+        "/identity",
+        "/qualification",
+        "/financial/2026Q2/operatingProfit",
+        "/financial/2026Q2/revenue",
+        "/financial/2026Q2/eps",
+        "/financial/2026Q2/operatingMargin",
+        "/financial/2026Q3/operatingProfit",
+        "/financial/2026Q3/revenue",
+        "/financial/2026Q3/eps",
+        "/financial/2026Q3/operatingMargin",
+        "/factors/財/level"
+      ],
+      "independentReview": {
+        "availableAt": null,
+        "reviewRef": null,
+        "status": "pending"
+      },
+      "market": "TPEx",
+      "missingFields": [
+        "/qualification/validUntil",
+        "/factors/轉",
+        "/factors/缺",
+        "/factors/漲",
+        "/valuation",
+        "/catalyst",
+        "/headlineTemplate",
+        "/factors/財/validity",
+        "/independentReview",
+        "/researchApproval/approvedAt",
+        "/researchApproval/effectiveFrom",
+        "/availableAt",
+        "/peerDependencies"
+      ],
+      "name": "新普",
+      "producedAt": null,
+      "r1": {
+        "approved": true,
+        "decidedAt": "2026-11-17",
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list"
+      },
+      "r1Approved": true,
+      "researchApproval": {
+        "approvedAt": null,
+        "effectiveFrom": null,
+        "status": "pending"
+      },
+      "status": "pending",
+      "supplementalSourceReadings": [],
+      "usableForRotation": false,
+      "validUntil": null
+    },
+    {
+      "availableAt": null,
+      "candidateCode": "1560",
+      "directionId": 9,
+      "fieldPointers": [
+        "/identity",
+        "/qualification",
+        "/financial/2026Q2/operatingProfit",
+        "/financial/2026Q2/revenue",
+        "/financial/2026Q2/eps",
+        "/financial/2026Q2/operatingMargin",
+        "/financial/2026Q3/operatingProfit",
+        "/financial/2026Q3/revenue",
+        "/financial/2026Q3/eps",
+        "/financial/2026Q3/operatingMargin",
+        "/factors/財/level"
+      ],
+      "independentReview": {
+        "availableAt": null,
+        "reviewRef": null,
+        "status": "pending"
+      },
+      "market": "TWSE",
+      "missingFields": [
+        "/qualification/validUntil",
+        "/factors/轉",
+        "/factors/缺",
+        "/factors/漲",
+        "/valuation",
+        "/catalyst",
+        "/headlineTemplate",
+        "/factors/財/validity",
+        "/independentReview",
+        "/researchApproval/approvedAt",
+        "/researchApproval/effectiveFrom",
+        "/availableAt",
+        "/peerDependencies"
+      ],
+      "name": "中砂",
+      "producedAt": null,
+      "r1": {
+        "approved": true,
+        "decidedAt": "2026-11-17",
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list"
+      },
+      "r1Approved": true,
+      "researchApproval": {
+        "approvedAt": null,
+        "effectiveFrom": null,
+        "status": "pending"
+      },
+      "status": "pending",
+      "supplementalSourceReadings": [],
+      "usableForRotation": false,
+      "validUntil": null
+    },
+    {
+      "availableAt": null,
+      "candidateCode": "8028",
+      "directionId": 9,
+      "fieldPointers": [
+        "/identity",
+        "/qualification",
+        "/financial/2026Q2/operatingProfit",
+        "/financial/2026Q2/revenue",
+        "/financial/2026Q2/eps",
+        "/financial/2026Q2/operatingMargin",
+        "/financial/2026Q3/operatingProfit",
+        "/financial/2026Q3/revenue",
+        "/financial/2026Q3/eps",
+        "/financial/2026Q3/operatingMargin"
+      ],
+      "independentReview": {
+        "availableAt": null,
+        "reviewRef": null,
+        "status": "pending"
+      },
+      "market": "TWSE",
+      "missingFields": [
+        "/qualification/validUntil",
+        "/factors/轉",
+        "/factors/缺",
+        "/factors/漲",
+        "/valuation",
+        "/catalyst",
+        "/headlineTemplate",
+        "/factors/財/validity",
+        "/independentReview",
+        "/researchApproval/approvedAt",
+        "/researchApproval/effectiveFrom",
+        "/availableAt",
+        "/peerDependencies",
+        "/factors/財/level"
+      ],
+      "name": "昇陽半導體",
+      "producedAt": null,
+      "r1": {
+        "approved": true,
+        "decidedAt": "2026-11-17",
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list"
+      },
+      "r1Approved": true,
+      "researchApproval": {
+        "approvedAt": null,
+        "effectiveFrom": null,
+        "status": "pending"
+      },
+      "status": "pending",
+      "supplementalSourceReadings": [],
+      "usableForRotation": false,
+      "validUntil": null
+    },
+    {
+      "availableAt": null,
+      "candidateCode": "2330",
+      "directionId": 10,
+      "fieldPointers": [
+        "/identity",
+        "/qualification",
+        "/financial/2026Q2/operatingProfit",
+        "/financial/2026Q2/revenue",
+        "/financial/2026Q2/eps",
+        "/financial/2026Q2/operatingMargin",
+        "/financial/2026Q3/operatingProfit",
+        "/financial/2026Q3/revenue",
+        "/financial/2026Q3/eps",
+        "/financial/2026Q3/operatingMargin",
+        "/factors/財/level"
+      ],
+      "independentReview": {
+        "availableAt": null,
+        "reviewRef": null,
+        "status": "pending"
+      },
+      "market": "TWSE",
+      "missingFields": [
+        "/qualification/validUntil",
+        "/factors/轉",
+        "/factors/缺",
+        "/factors/漲",
+        "/valuation",
+        "/catalyst",
+        "/headlineTemplate",
+        "/factors/財/validity",
+        "/independentReview",
+        "/researchApproval/approvedAt",
+        "/researchApproval/effectiveFrom",
+        "/availableAt",
+        "/peerDependencies"
+      ],
+      "name": "台積電",
+      "producedAt": null,
+      "r1": {
+        "approved": true,
+        "decidedAt": "2026-11-17",
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list"
+      },
+      "r1Approved": true,
+      "researchApproval": {
+        "approvedAt": null,
+        "effectiveFrom": null,
+        "status": "pending"
+      },
+      "status": "pending",
+      "supplementalSourceReadings": [],
+      "usableForRotation": false,
+      "validUntil": null
+    },
+    {
+      "availableAt": null,
+      "candidateCode": "3711",
+      "directionId": 10,
+      "fieldPointers": [
+        "/identity",
+        "/qualification",
+        "/financial/2026Q2/operatingProfit",
+        "/financial/2026Q2/revenue",
+        "/financial/2026Q2/eps",
+        "/financial/2026Q2/operatingMargin",
+        "/financial/2026Q3/operatingProfit",
+        "/financial/2026Q3/revenue",
+        "/financial/2026Q3/eps",
+        "/financial/2026Q3/operatingMargin",
+        "/factors/財/level"
+      ],
+      "independentReview": {
+        "availableAt": null,
+        "reviewRef": null,
+        "status": "pending"
+      },
+      "market": "TWSE",
+      "missingFields": [
+        "/qualification/validUntil",
+        "/factors/轉",
+        "/factors/缺",
+        "/factors/漲",
+        "/valuation",
+        "/catalyst",
+        "/headlineTemplate",
+        "/factors/財/validity",
+        "/independentReview",
+        "/researchApproval/approvedAt",
+        "/researchApproval/effectiveFrom",
+        "/availableAt",
+        "/peerDependencies"
+      ],
+      "name": "日月光投控",
+      "producedAt": null,
+      "r1": {
+        "approved": true,
+        "decidedAt": "2026-11-17",
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list"
+      },
+      "r1Approved": true,
+      "researchApproval": {
+        "approvedAt": null,
+        "effectiveFrom": null,
+        "status": "pending"
+      },
+      "status": "pending",
+      "supplementalSourceReadings": [],
+      "usableForRotation": false,
+      "validUntil": null
+    },
+    {
+      "availableAt": null,
+      "candidateCode": "3037",
+      "directionId": 11,
+      "fieldPointers": [
+        "/identity",
+        "/qualification",
+        "/financial/2026Q2/operatingProfit",
+        "/financial/2026Q2/revenue",
+        "/financial/2026Q2/eps",
+        "/financial/2026Q2/operatingMargin",
+        "/financial/2026Q3/operatingProfit",
+        "/financial/2026Q3/revenue",
+        "/financial/2026Q3/eps",
+        "/financial/2026Q3/operatingMargin",
+        "/factors/財/level"
+      ],
+      "independentReview": {
+        "availableAt": null,
+        "reviewRef": null,
+        "status": "pending"
+      },
+      "market": "TWSE",
+      "missingFields": [
+        "/qualification/validUntil",
+        "/factors/轉",
+        "/factors/缺",
+        "/factors/漲",
+        "/valuation",
+        "/catalyst",
+        "/headlineTemplate",
+        "/factors/財/validity",
+        "/independentReview",
+        "/researchApproval/approvedAt",
+        "/researchApproval/effectiveFrom",
+        "/availableAt",
+        "/peerDependencies"
+      ],
+      "name": "欣興",
+      "producedAt": null,
+      "r1": {
+        "approved": true,
+        "decidedAt": "2026-11-17",
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list"
+      },
+      "r1Approved": true,
+      "researchApproval": {
+        "approvedAt": null,
+        "effectiveFrom": null,
+        "status": "pending"
+      },
+      "status": "pending",
+      "supplementalSourceReadings": [],
+      "usableForRotation": false,
+      "validUntil": null
+    },
+    {
+      "availableAt": null,
+      "candidateCode": "8046",
+      "directionId": 11,
+      "fieldPointers": [
+        "/identity",
+        "/qualification",
+        "/financial/2026Q2/operatingProfit",
+        "/financial/2026Q2/revenue",
+        "/financial/2026Q2/eps",
+        "/financial/2026Q2/operatingMargin",
+        "/financial/2026Q3/operatingProfit",
+        "/financial/2026Q3/revenue",
+        "/financial/2026Q3/eps",
+        "/financial/2026Q3/operatingMargin",
+        "/factors/財/level"
+      ],
+      "independentReview": {
+        "availableAt": null,
+        "reviewRef": null,
+        "status": "pending"
+      },
+      "market": "TWSE",
+      "missingFields": [
+        "/qualification/validUntil",
+        "/factors/轉",
+        "/factors/缺",
+        "/factors/漲",
+        "/valuation",
+        "/catalyst",
+        "/headlineTemplate",
+        "/factors/財/validity",
+        "/independentReview",
+        "/researchApproval/approvedAt",
+        "/researchApproval/effectiveFrom",
+        "/availableAt",
+        "/peerDependencies"
+      ],
+      "name": "南電",
+      "producedAt": null,
+      "r1": {
+        "approved": true,
+        "decidedAt": "2026-11-17",
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list"
+      },
+      "r1Approved": true,
+      "researchApproval": {
+        "approvedAt": null,
+        "effectiveFrom": null,
+        "status": "pending"
+      },
+      "status": "pending",
+      "supplementalSourceReadings": [
+        {
+          "availableAt": "2026-11-20T19:24:23.585272+00:00",
+          "candidateCode": "8046",
+          "fetchedAt": "2026-11-20T19:24:23.585272+00:00",
+          "firstObservedAt": "2026-11-20T19:24:23.585272+00:00",
+          "locator": "ABF Substrate Technology Roadmap，Products Roadmap/Development Schedule 表頭",
+          "observation": "原件列 ABF 載板技術規劃至 2027 年上半年。半年度資料無法定位 2027Q1 時點，技術規劃亦缺具名交付、收入、獲利傳導。",
+          "observedAt": "2026-11-20T19:24:23.585272+00:00",
+          "originalSha256": "ce328868069c59fe627b38223c687bb61dfdb20e228b72e445a831823639a082",
+          "publishedAt": null,
+          "publishedDate": null,
+          "rawRef": {
+            "path": "research/docs/imap/rotation/rs53/originals/ir-8046-ce328868069c59fe.html.gz",
+            "sha256": "106d9b8002dd58f5efb9fc2dfc0416c4398ae9d16cb69d4dbb20cea060cd694a"
+          },
+          "sourceUrl": "https://www.nanyapcb.com.tw/nypcb/chinese/Technology/ABFSRoadmap",
+          "validFrom": null,
+          "validUntil": null
+        }
+      ],
+      "usableForRotation": false,
+      "validUntil": null
+    },
+    {
+      "availableAt": null,
+      "candidateCode": "1519",
+      "directionId": 12,
+      "fieldPointers": [
+        "/identity",
+        "/qualification",
+        "/financial/2026Q2/operatingProfit",
+        "/financial/2026Q2/revenue",
+        "/financial/2026Q2/eps",
+        "/financial/2026Q2/operatingMargin",
+        "/financial/2026Q3/operatingProfit",
+        "/financial/2026Q3/revenue",
+        "/financial/2026Q3/eps",
+        "/financial/2026Q3/operatingMargin",
+        "/factors/財/level"
+      ],
+      "independentReview": {
+        "availableAt": null,
+        "reviewRef": null,
+        "status": "pending"
+      },
+      "market": "TWSE",
+      "missingFields": [
+        "/qualification/validUntil",
+        "/factors/轉",
+        "/factors/缺",
+        "/factors/漲",
+        "/valuation",
+        "/catalyst",
+        "/headlineTemplate",
+        "/factors/財/validity",
+        "/independentReview",
+        "/researchApproval/approvedAt",
+        "/researchApproval/effectiveFrom",
+        "/availableAt",
+        "/peerDependencies"
+      ],
+      "name": "華城",
+      "producedAt": null,
+      "r1": {
+        "approved": true,
+        "decidedAt": "2026-11-17",
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list"
+      },
+      "r1Approved": true,
+      "researchApproval": {
+        "approvedAt": null,
+        "effectiveFrom": null,
+        "status": "pending"
+      },
+      "status": "pending",
+      "supplementalSourceReadings": [],
+      "usableForRotation": false,
+      "validUntil": null
+    },
+    {
+      "availableAt": null,
+      "candidateCode": "1503",
+      "directionId": 12,
+      "fieldPointers": [
+        "/identity",
+        "/qualification",
+        "/financial/2026Q2/operatingProfit",
+        "/financial/2026Q2/revenue",
+        "/financial/2026Q2/eps",
+        "/financial/2026Q2/operatingMargin",
+        "/financial/2026Q3/operatingProfit",
+        "/financial/2026Q3/revenue",
+        "/financial/2026Q3/eps",
+        "/financial/2026Q3/operatingMargin",
+        "/factors/財/level"
+      ],
+      "independentReview": {
+        "availableAt": null,
+        "reviewRef": null,
+        "status": "pending"
+      },
+      "market": "TWSE",
+      "missingFields": [
+        "/qualification/validUntil",
+        "/factors/轉",
+        "/factors/缺",
+        "/factors/漲",
+        "/valuation",
+        "/catalyst",
+        "/headlineTemplate",
+        "/factors/財/validity",
+        "/independentReview",
+        "/researchApproval/approvedAt",
+        "/researchApproval/effectiveFrom",
+        "/availableAt",
+        "/peerDependencies"
+      ],
+      "name": "士電",
+      "producedAt": null,
+      "r1": {
+        "approved": true,
+        "decidedAt": "2026-11-17",
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list"
+      },
+      "r1Approved": true,
+      "researchApproval": {
+        "approvedAt": null,
+        "effectiveFrom": null,
+        "status": "pending"
+      },
+      "status": "pending",
+      "supplementalSourceReadings": [],
+      "usableForRotation": false,
+      "validUntil": null
+    },
+    {
+      "availableAt": null,
+      "candidateCode": "2404",
+      "directionId": 13,
+      "fieldPointers": [
+        "/identity",
+        "/qualification",
+        "/financial/2026Q2/operatingProfit",
+        "/financial/2026Q2/revenue",
+        "/financial/2026Q2/eps",
+        "/financial/2026Q2/operatingMargin",
+        "/financial/2026Q3/operatingProfit",
+        "/financial/2026Q3/revenue",
+        "/financial/2026Q3/eps",
+        "/financial/2026Q3/operatingMargin",
+        "/factors/財/level"
+      ],
+      "independentReview": {
+        "availableAt": null,
+        "reviewRef": null,
+        "status": "pending"
+      },
+      "market": "TWSE",
+      "missingFields": [
+        "/qualification/validUntil",
+        "/factors/轉",
+        "/factors/缺",
+        "/factors/漲",
+        "/valuation",
+        "/catalyst",
+        "/headlineTemplate",
+        "/factors/財/validity",
+        "/independentReview",
+        "/researchApproval/approvedAt",
+        "/researchApproval/effectiveFrom",
+        "/availableAt",
+        "/peerDependencies"
+      ],
+      "name": "漢唐",
+      "producedAt": null,
+      "r1": {
+        "approved": true,
+        "decidedAt": "2026-11-17",
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list"
+      },
+      "r1Approved": true,
+      "researchApproval": {
+        "approvedAt": null,
+        "effectiveFrom": null,
+        "status": "pending"
+      },
+      "status": "pending",
+      "supplementalSourceReadings": [],
+      "usableForRotation": false,
+      "validUntil": null
+    },
+    {
+      "availableAt": null,
+      "candidateCode": "6196",
+      "directionId": 13,
+      "fieldPointers": [
+        "/identity",
+        "/qualification",
+        "/financial/2026Q2/operatingProfit",
+        "/financial/2026Q2/revenue",
+        "/financial/2026Q2/eps",
+        "/financial/2026Q2/operatingMargin",
+        "/financial/2026Q3/operatingProfit",
+        "/financial/2026Q3/revenue",
+        "/financial/2026Q3/eps",
+        "/financial/2026Q3/operatingMargin",
+        "/factors/財/level"
+      ],
+      "independentReview": {
+        "availableAt": null,
+        "reviewRef": null,
+        "status": "pending"
+      },
+      "market": "TWSE",
+      "missingFields": [
+        "/qualification/validUntil",
+        "/factors/轉",
+        "/factors/缺",
+        "/factors/漲",
+        "/valuation",
+        "/catalyst",
+        "/headlineTemplate",
+        "/factors/財/validity",
+        "/independentReview",
+        "/researchApproval/approvedAt",
+        "/researchApproval/effectiveFrom",
+        "/availableAt",
+        "/peerDependencies"
+      ],
+      "name": "帆宣",
+      "producedAt": null,
+      "r1": {
+        "approved": true,
+        "decidedAt": "2026-11-17",
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list"
+      },
+      "r1Approved": true,
+      "researchApproval": {
+        "approvedAt": null,
+        "effectiveFrom": null,
+        "status": "pending"
+      },
+      "status": "pending",
+      "supplementalSourceReadings": [],
+      "usableForRotation": false,
+      "validUntil": null
+    },
+    {
+      "availableAt": null,
+      "candidateCode": "2327",
+      "directionId": 14,
+      "fieldPointers": [
+        "/identity",
+        "/qualification",
+        "/financial/2026Q2/operatingProfit",
+        "/financial/2026Q2/revenue",
+        "/financial/2026Q2/eps",
+        "/financial/2026Q2/operatingMargin",
+        "/financial/2026Q3/operatingProfit",
+        "/financial/2026Q3/revenue",
+        "/financial/2026Q3/eps",
+        "/financial/2026Q3/operatingMargin",
+        "/factors/財/level"
+      ],
+      "independentReview": {
+        "availableAt": null,
+        "reviewRef": null,
+        "status": "pending"
+      },
+      "market": "TWSE",
+      "missingFields": [
+        "/qualification/validUntil",
+        "/factors/轉",
+        "/factors/缺",
+        "/factors/漲",
+        "/valuation",
+        "/catalyst",
+        "/headlineTemplate",
+        "/factors/財/validity",
+        "/independentReview",
+        "/researchApproval/approvedAt",
+        "/researchApproval/effectiveFrom",
+        "/availableAt",
+        "/peerDependencies",
+        "/financial/post1130Recheck"
+      ],
+      "name": "國巨",
+      "producedAt": null,
+      "r1": {
+        "approved": true,
+        "decidedAt": "2026-11-17",
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list"
+      },
+      "r1Approved": true,
+      "researchApproval": {
+        "approvedAt": null,
+        "effectiveFrom": null,
+        "status": "pending"
+      },
+      "status": "pending",
+      "supplementalSourceReadings": [],
+      "usableForRotation": false,
+      "validUntil": null
+    },
+    {
+      "availableAt": null,
+      "candidateCode": "2492",
+      "directionId": 14,
+      "fieldPointers": [
+        "/identity",
+        "/qualification",
+        "/financial/2026Q2/operatingProfit",
+        "/financial/2026Q2/revenue",
+        "/financial/2026Q2/eps",
+        "/financial/2026Q2/operatingMargin",
+        "/financial/2026Q3/operatingProfit",
+        "/financial/2026Q3/revenue",
+        "/financial/2026Q3/eps",
+        "/financial/2026Q3/operatingMargin",
+        "/factors/財/level"
+      ],
+      "independentReview": {
+        "availableAt": null,
+        "reviewRef": null,
+        "status": "pending"
+      },
+      "market": "TWSE",
+      "missingFields": [
+        "/qualification/validUntil",
+        "/factors/轉",
+        "/factors/缺",
+        "/factors/漲",
+        "/valuation",
+        "/catalyst",
+        "/headlineTemplate",
+        "/factors/財/validity",
+        "/independentReview",
+        "/researchApproval/approvedAt",
+        "/researchApproval/effectiveFrom",
+        "/availableAt",
+        "/peerDependencies"
+      ],
+      "name": "華新科",
+      "producedAt": null,
+      "r1": {
+        "approved": true,
+        "decidedAt": "2026-11-17",
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list"
+      },
+      "r1Approved": true,
+      "researchApproval": {
+        "approvedAt": null,
+        "effectiveFrom": null,
+        "status": "pending"
+      },
+      "status": "pending",
+      "supplementalSourceReadings": [],
+      "usableForRotation": false,
+      "validUntil": null
+    },
+    {
+      "availableAt": null,
+      "candidateCode": "6446",
+      "directionId": 15,
+      "fieldPointers": [
+        "/identity",
+        "/qualification",
+        "/financial/2026Q2/operatingProfit",
+        "/financial/2026Q2/revenue",
+        "/financial/2026Q2/eps",
+        "/financial/2026Q2/operatingMargin",
+        "/financial/2026Q3/operatingProfit",
+        "/financial/2026Q3/revenue",
+        "/financial/2026Q3/eps",
+        "/financial/2026Q3/operatingMargin",
+        "/factors/財/level"
+      ],
+      "independentReview": {
+        "availableAt": null,
+        "reviewRef": null,
+        "status": "pending"
+      },
+      "market": "TWSE",
+      "missingFields": [
+        "/qualification/validUntil",
+        "/factors/轉",
+        "/factors/缺",
+        "/factors/漲",
+        "/valuation",
+        "/catalyst",
+        "/headlineTemplate",
+        "/factors/財/validity",
+        "/independentReview",
+        "/researchApproval/approvedAt",
+        "/researchApproval/effectiveFrom",
+        "/availableAt",
+        "/peerDependencies"
+      ],
+      "name": "藥華藥",
+      "producedAt": null,
+      "r1": {
+        "approved": true,
+        "decidedAt": "2026-11-17",
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list"
+      },
+      "r1Approved": true,
+      "researchApproval": {
+        "approvedAt": null,
+        "effectiveFrom": null,
+        "status": "pending"
+      },
+      "status": "pending",
+      "supplementalSourceReadings": [],
+      "usableForRotation": false,
+      "validUntil": null
+    },
+    {
+      "availableAt": null,
+      "candidateCode": "6472",
+      "directionId": 15,
+      "fieldPointers": [
+        "/identity",
+        "/qualification",
+        "/financial/2026Q2/operatingProfit",
+        "/financial/2026Q2/revenue",
+        "/financial/2026Q2/eps",
+        "/financial/2026Q2/operatingMargin",
+        "/financial/2026Q3/operatingProfit",
+        "/financial/2026Q3/revenue",
+        "/financial/2026Q3/eps",
+        "/financial/2026Q3/operatingMargin",
+        "/factors/財/level"
+      ],
+      "independentReview": {
+        "availableAt": null,
+        "reviewRef": null,
+        "status": "pending"
+      },
+      "market": "TWSE",
+      "missingFields": [
+        "/qualification/validUntil",
+        "/factors/轉",
+        "/factors/缺",
+        "/factors/漲",
+        "/valuation",
+        "/catalyst",
+        "/headlineTemplate",
+        "/factors/財/validity",
+        "/independentReview",
+        "/researchApproval/approvedAt",
+        "/researchApproval/effectiveFrom",
+        "/availableAt",
+        "/peerDependencies"
+      ],
+      "name": "保瑞",
+      "producedAt": null,
+      "r1": {
+        "approved": true,
+        "decidedAt": "2026-11-17",
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list"
+      },
+      "r1Approved": true,
+      "researchApproval": {
+        "approvedAt": null,
+        "effectiveFrom": null,
+        "status": "pending"
+      },
+      "status": "pending",
+      "supplementalSourceReadings": [],
+      "usableForRotation": false,
+      "validUntil": null
+    },
+    {
+      "availableAt": null,
+      "candidateCode": "2883",
+      "directionId": 16,
+      "fieldPointers": [
+        "/identity",
+        "/qualification",
+        "/financial/2026Q2/netRevenue",
+        "/financial/2026Q2/netProfit",
+        "/financial/2026Q2/eps"
+      ],
+      "independentReview": {
+        "availableAt": null,
+        "reviewRef": null,
+        "status": "pending"
+      },
+      "market": "TWSE",
+      "missingFields": [
+        "/qualification/validUntil",
+        "/factors/轉",
+        "/factors/缺",
+        "/factors/漲",
+        "/valuation",
+        "/catalyst",
+        "/headlineTemplate",
+        "/factors/財/validity",
+        "/independentReview",
+        "/researchApproval/approvedAt",
+        "/researchApproval/effectiveFrom",
+        "/availableAt",
+        "/peerDependencies",
+        "/financial/2026Q3/netRevenue",
+        "/financial/2026Q3/netProfit",
+        "/financial/2026Q3/eps",
+        "/financial/2026Q3/bvps",
+        "/factors/財/level",
+        "/financial/post1130Recheck"
+      ],
+      "name": "凱基金",
+      "producedAt": null,
+      "r1": {
+        "approved": true,
+        "decidedAt": "2026-11-17",
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list"
+      },
+      "r1Approved": true,
+      "researchApproval": {
+        "approvedAt": null,
+        "effectiveFrom": null,
+        "status": "pending"
+      },
+      "status": "pending",
+      "supplementalSourceReadings": [],
+      "usableForRotation": false,
+      "validUntil": null
+    },
+    {
+      "availableAt": null,
+      "candidateCode": "2882",
+      "directionId": 16,
+      "fieldPointers": [
+        "/identity",
+        "/qualification",
+        "/financial/2026Q2/netRevenue",
+        "/financial/2026Q2/netProfit",
+        "/financial/2026Q2/eps"
+      ],
+      "independentReview": {
+        "availableAt": null,
+        "reviewRef": null,
+        "status": "pending"
+      },
+      "market": "TWSE",
+      "missingFields": [
+        "/qualification/validUntil",
+        "/factors/轉",
+        "/factors/缺",
+        "/factors/漲",
+        "/valuation",
+        "/catalyst",
+        "/headlineTemplate",
+        "/factors/財/validity",
+        "/independentReview",
+        "/researchApproval/approvedAt",
+        "/researchApproval/effectiveFrom",
+        "/availableAt",
+        "/peerDependencies",
+        "/financial/2026Q3/netRevenue",
+        "/financial/2026Q3/netProfit",
+        "/financial/2026Q3/eps",
+        "/financial/2026Q3/bvps",
+        "/factors/財/level",
+        "/financial/post1130Recheck"
+      ],
+      "name": "國泰金",
+      "producedAt": null,
+      "r1": {
+        "approved": true,
+        "decidedAt": "2026-11-17",
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list"
+      },
+      "r1Approved": true,
+      "researchApproval": {
+        "approvedAt": null,
+        "effectiveFrom": null,
+        "status": "pending"
+      },
+      "status": "pending",
+      "supplementalSourceReadings": [],
+      "usableForRotation": false,
+      "validUntil": null
+    },
+    {
+      "availableAt": null,
+      "candidateCode": "3029",
+      "directionId": 17,
+      "fieldPointers": [
+        "/identity",
+        "/qualification",
+        "/financial/2026Q2/operatingProfit",
+        "/financial/2026Q2/revenue",
+        "/financial/2026Q2/eps",
+        "/financial/2026Q2/operatingMargin",
+        "/financial/2026Q3/operatingProfit",
+        "/financial/2026Q3/revenue",
+        "/financial/2026Q3/eps",
+        "/financial/2026Q3/operatingMargin",
+        "/factors/財/level"
+      ],
+      "independentReview": {
+        "availableAt": null,
+        "reviewRef": null,
+        "status": "pending"
+      },
+      "market": "TWSE",
+      "missingFields": [
+        "/qualification/validUntil",
+        "/factors/轉",
+        "/factors/缺",
+        "/factors/漲",
+        "/valuation",
+        "/catalyst",
+        "/headlineTemplate",
+        "/factors/財/validity",
+        "/independentReview",
+        "/researchApproval/approvedAt",
+        "/researchApproval/effectiveFrom",
+        "/availableAt",
+        "/peerDependencies"
+      ],
+      "name": "零壹",
+      "producedAt": null,
+      "r1": {
+        "approved": true,
+        "decidedAt": "2026-11-17",
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list"
+      },
+      "r1Approved": true,
+      "researchApproval": {
+        "approvedAt": null,
+        "effectiveFrom": null,
+        "status": "pending"
+      },
+      "status": "pending",
+      "supplementalSourceReadings": [],
+      "usableForRotation": false,
+      "validUntil": null
+    },
+    {
+      "availableAt": null,
+      "candidateCode": "2453",
+      "directionId": 17,
+      "fieldPointers": [
+        "/identity",
+        "/qualification",
+        "/financial/2026Q2/operatingProfit",
+        "/financial/2026Q2/revenue",
+        "/financial/2026Q2/eps",
+        "/financial/2026Q2/operatingMargin",
+        "/financial/2026Q3/operatingProfit",
+        "/financial/2026Q3/revenue",
+        "/financial/2026Q3/eps",
+        "/financial/2026Q3/operatingMargin",
+        "/factors/財/level"
+      ],
+      "independentReview": {
+        "availableAt": null,
+        "reviewRef": null,
+        "status": "pending"
+      },
+      "market": "TWSE",
+      "missingFields": [
+        "/qualification/validUntil",
+        "/factors/轉",
+        "/factors/缺",
+        "/factors/漲",
+        "/valuation",
+        "/catalyst",
+        "/headlineTemplate",
+        "/factors/財/validity",
+        "/independentReview",
+        "/researchApproval/approvedAt",
+        "/researchApproval/effectiveFrom",
+        "/availableAt",
+        "/peerDependencies"
+      ],
+      "name": "凌群",
+      "producedAt": null,
+      "r1": {
+        "approved": true,
+        "decidedAt": "2026-11-17",
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list"
+      },
+      "r1Approved": true,
+      "researchApproval": {
+        "approvedAt": null,
+        "effectiveFrom": null,
+        "status": "pending"
+      },
+      "status": "pending",
+      "supplementalSourceReadings": [],
+      "usableForRotation": false,
+      "validUntil": null
+    },
+    {
+      "availableAt": null,
+      "candidateCode": "6782",
+      "directionId": 18,
+      "fieldPointers": [
+        "/identity",
+        "/qualification",
+        "/financial/2026Q2/operatingProfit",
+        "/financial/2026Q2/revenue",
+        "/financial/2026Q2/eps",
+        "/financial/2026Q2/operatingMargin",
+        "/financial/2026Q3/operatingProfit",
+        "/financial/2026Q3/revenue",
+        "/financial/2026Q3/eps",
+        "/financial/2026Q3/operatingMargin",
+        "/factors/財/level"
+      ],
+      "independentReview": {
+        "availableAt": null,
+        "reviewRef": null,
+        "status": "pending"
+      },
+      "market": "TWSE",
+      "missingFields": [
+        "/qualification/validUntil",
+        "/factors/轉",
+        "/factors/缺",
+        "/factors/漲",
+        "/valuation",
+        "/catalyst",
+        "/headlineTemplate",
+        "/factors/財/validity",
+        "/independentReview",
+        "/researchApproval/approvedAt",
+        "/researchApproval/effectiveFrom",
+        "/availableAt",
+        "/peerDependencies"
+      ],
+      "name": "視陽",
+      "producedAt": null,
+      "r1": {
+        "approved": true,
+        "decidedAt": "2026-11-17",
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list"
+      },
+      "r1Approved": true,
+      "researchApproval": {
+        "approvedAt": null,
+        "effectiveFrom": null,
+        "status": "pending"
+      },
+      "status": "pending",
+      "supplementalSourceReadings": [],
+      "usableForRotation": false,
+      "validUntil": null
+    },
+    {
+      "availableAt": null,
+      "candidateCode": "1565",
+      "directionId": 18,
+      "fieldPointers": [
+        "/identity",
+        "/qualification",
+        "/financial/2026Q2/operatingProfit",
+        "/financial/2026Q2/revenue",
+        "/financial/2026Q2/eps",
+        "/financial/2026Q2/operatingMargin",
+        "/financial/2026Q3/operatingProfit",
+        "/financial/2026Q3/revenue",
+        "/financial/2026Q3/eps",
+        "/financial/2026Q3/operatingMargin",
+        "/factors/財/level"
+      ],
+      "independentReview": {
+        "availableAt": null,
+        "reviewRef": null,
+        "status": "pending"
+      },
+      "market": "TPEx",
+      "missingFields": [
+        "/qualification/validUntil",
+        "/factors/轉",
+        "/factors/缺",
+        "/factors/漲",
+        "/valuation",
+        "/catalyst",
+        "/headlineTemplate",
+        "/factors/財/validity",
+        "/independentReview",
+        "/researchApproval/approvedAt",
+        "/researchApproval/effectiveFrom",
+        "/availableAt",
+        "/peerDependencies"
+      ],
+      "name": "精華",
+      "producedAt": null,
+      "r1": {
+        "approved": true,
+        "decidedAt": "2026-11-17",
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list"
+      },
+      "r1Approved": true,
+      "researchApproval": {
+        "approvedAt": null,
+        "effectiveFrom": null,
+        "status": "pending"
+      },
+      "status": "pending",
+      "supplementalSourceReadings": [],
+      "usableForRotation": false,
+      "validUntil": null
+    },
+    {
+      "availableAt": null,
+      "candidateCode": "1303",
+      "directionId": 19,
+      "fieldPointers": [
+        "/identity",
+        "/qualification",
+        "/financial/2026Q2/operatingProfit",
+        "/financial/2026Q2/revenue",
+        "/financial/2026Q2/eps",
+        "/financial/2026Q2/operatingMargin",
+        "/financial/2026Q3/operatingProfit",
+        "/financial/2026Q3/revenue",
+        "/financial/2026Q3/eps",
+        "/financial/2026Q3/operatingMargin",
+        "/factors/財/level"
+      ],
+      "independentReview": {
+        "availableAt": null,
+        "reviewRef": null,
+        "status": "pending"
+      },
+      "market": "TWSE",
+      "missingFields": [
+        "/qualification/validUntil",
+        "/factors/轉",
+        "/factors/缺",
+        "/factors/漲",
+        "/valuation",
+        "/catalyst",
+        "/headlineTemplate",
+        "/factors/財/validity",
+        "/independentReview",
+        "/researchApproval/approvedAt",
+        "/researchApproval/effectiveFrom",
+        "/availableAt",
+        "/peerDependencies"
+      ],
+      "name": "南亞",
+      "producedAt": null,
+      "r1": {
+        "approved": true,
+        "decidedAt": "2026-11-17",
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list"
+      },
+      "r1Approved": true,
+      "researchApproval": {
+        "approvedAt": null,
+        "effectiveFrom": null,
+        "status": "pending"
+      },
+      "status": "pending",
+      "supplementalSourceReadings": [],
+      "usableForRotation": false,
+      "validUntil": null
+    },
+    {
+      "availableAt": null,
+      "candidateCode": "1301",
+      "directionId": 19,
+      "fieldPointers": [
+        "/identity",
+        "/qualification",
+        "/financial/2026Q2/operatingProfit",
+        "/financial/2026Q2/revenue",
+        "/financial/2026Q2/eps",
+        "/financial/2026Q2/operatingMargin",
+        "/financial/2026Q3/operatingProfit",
+        "/financial/2026Q3/revenue",
+        "/financial/2026Q3/eps",
+        "/financial/2026Q3/operatingMargin",
+        "/factors/財/level"
+      ],
+      "independentReview": {
+        "availableAt": null,
+        "reviewRef": null,
+        "status": "pending"
+      },
+      "market": "TWSE",
+      "missingFields": [
+        "/qualification/validUntil",
+        "/factors/轉",
+        "/factors/缺",
+        "/factors/漲",
+        "/valuation",
+        "/catalyst",
+        "/headlineTemplate",
+        "/factors/財/validity",
+        "/independentReview",
+        "/researchApproval/approvedAt",
+        "/researchApproval/effectiveFrom",
+        "/availableAt",
+        "/peerDependencies"
+      ],
+      "name": "台塑",
+      "producedAt": null,
+      "r1": {
+        "approved": true,
+        "decidedAt": "2026-11-17",
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list"
+      },
+      "r1Approved": true,
+      "researchApproval": {
+        "approvedAt": null,
+        "effectiveFrom": null,
+        "status": "pending"
+      },
+      "status": "pending",
+      "supplementalSourceReadings": [],
+      "usableForRotation": false,
+      "validUntil": null
+    },
+    {
+      "availableAt": null,
+      "candidateCode": "3491",
+      "directionId": 20,
+      "fieldPointers": [
+        "/identity",
+        "/qualification",
+        "/financial/2026Q2/operatingProfit",
+        "/financial/2026Q2/revenue",
+        "/financial/2026Q2/eps",
+        "/financial/2026Q2/operatingMargin",
+        "/financial/2026Q3/operatingProfit",
+        "/financial/2026Q3/revenue",
+        "/financial/2026Q3/eps",
+        "/financial/2026Q3/operatingMargin",
+        "/factors/財/level"
+      ],
+      "independentReview": {
+        "availableAt": null,
+        "reviewRef": null,
+        "status": "pending"
+      },
+      "market": "TPEx",
+      "missingFields": [
+        "/qualification/validUntil",
+        "/factors/轉",
+        "/factors/缺",
+        "/factors/漲",
+        "/valuation",
+        "/catalyst",
+        "/headlineTemplate",
+        "/factors/財/validity",
+        "/independentReview",
+        "/researchApproval/approvedAt",
+        "/researchApproval/effectiveFrom",
+        "/availableAt",
+        "/peerDependencies"
+      ],
+      "name": "昇達科",
+      "producedAt": null,
+      "r1": {
+        "approved": true,
+        "decidedAt": "2026-11-17",
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list"
+      },
+      "r1Approved": true,
+      "researchApproval": {
+        "approvedAt": null,
+        "effectiveFrom": null,
+        "status": "pending"
+      },
+      "status": "pending",
+      "supplementalSourceReadings": [],
+      "usableForRotation": false,
+      "validUntil": null
+    },
+    {
+      "availableAt": null,
+      "candidateCode": "6285",
+      "directionId": 20,
+      "fieldPointers": [
+        "/identity",
+        "/qualification",
+        "/financial/2026Q2/operatingProfit",
+        "/financial/2026Q2/revenue",
+        "/financial/2026Q2/eps",
+        "/financial/2026Q2/operatingMargin",
+        "/financial/2026Q3/operatingProfit",
+        "/financial/2026Q3/revenue",
+        "/financial/2026Q3/eps",
+        "/financial/2026Q3/operatingMargin",
+        "/factors/財/level"
+      ],
+      "independentReview": {
+        "availableAt": null,
+        "reviewRef": null,
+        "status": "pending"
+      },
+      "market": "TWSE",
+      "missingFields": [
+        "/qualification/validUntil",
+        "/factors/轉",
+        "/factors/缺",
+        "/factors/漲",
+        "/valuation",
+        "/catalyst",
+        "/headlineTemplate",
+        "/factors/財/validity",
+        "/independentReview",
+        "/researchApproval/approvedAt",
+        "/researchApproval/effectiveFrom",
+        "/availableAt",
+        "/peerDependencies"
+      ],
+      "name": "啟碁",
+      "producedAt": null,
+      "r1": {
+        "approved": true,
+        "decidedAt": "2026-11-17",
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list"
+      },
+      "r1Approved": true,
+      "researchApproval": {
+        "approvedAt": null,
+        "effectiveFrom": null,
+        "status": "pending"
+      },
+      "status": "pending",
+      "supplementalSourceReadings": [],
+      "usableForRotation": false,
+      "validUntil": null
+    }
+  ],
+  "rubricRef": {
+    "path": "research/docs/imap/2027-renewal/rs32/bytes/2026-11-16-financial-pass1/rubric.json",
+    "sha256": "d0818e591691a1a2757cdd201ff1135fac2e53e5845e1e33a779a17280d1127c"
+  }
+}
