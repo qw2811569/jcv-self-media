@@ -1,0 +1,1562 @@
+{
+  "schema": "rs.rs55-field-review/v1",
+  "recordFormat": "每筆 records[] 依 research/improvement/portable/VERIFICATION.md 的 rs.verification-input/v1 欄位填寫；RS-54 證據沒有收件收據，verification.py 開不了工作單，所以 order_id 為 null、這份紀錄未經該工具寫入。",
+  "task": "RS-55",
+  "appendOnly": "只追加：不改 RS-54 任何檔案；不符的欄位只列更正建議，不自己改值。",
+  "target": {
+    "path": "research/docs/imap/rotation/rs54/v2/independent-review.json",
+    "sha256": "c0ea217941d441070b96d20f32628a1e34c3d1344cfd54f133e9ac2d6067fd61",
+    "commit": "ed14985",
+    "acquirer": "RS-54 Codex CLI",
+    "rows": 16
+  },
+  "verifier": {
+    "handle": "RS-55 Claude Code agent",
+    "kind": "agent",
+    "platform": "Claude Code",
+    "model": "claude-opus-5-5",
+    "session_id": "herdr:RS-55",
+    "relationship": "none",
+    "independence": "RS-54 取證者是 Codex CLI；本覆核者是另一平台、另一模型家族的 agent，未參與 RS-54 取證。"
+  },
+  "method": {
+    "fetchTool": "Moli 1.1.19（moli fetch --fail，預設等待；PDF 原樣寫出，HTML 為渲染後序列化）",
+    "pdfText": "pdfjs-dist 4.10.38 逐頁抽文字；欄位歸屬有疑義時以文字座標確認",
+    "htmlText": "去除 script／style 後的可見文字",
+    "shaBasis": "取得檔案的 SHA-256 對 RS-54 originalSha256（PDF 為原始位元組，HTML 為渲染後序列化）",
+    "rs54CopiesUsed": "未用 RS-54 存檔代替取得；只在 SHA 不同時拿來比對差在哪裡",
+    "fetchWindow": [
+      "2026-11-21T06:47:06.510+08:00",
+      "2026-11-21T06:47:22.876+08:00"
+    ]
+  },
+  "summary": {
+    "counts": {
+      "相符": 12,
+      "不符": 4,
+      "無法核": 0
+    },
+    "rs40": {
+      "verified": 12,
+      "contradicted": 4,
+      "unverified": 0
+    },
+    "uniqueUrls": 16,
+    "sha256MatchUrls": 12,
+    "line": "16 欄獨立覆核：12 欄相符、4 欄不符（已列更正：3 欄只差頁內定位、1 欄口徑寫寬且定位有誤）、0 欄無法核。"
+  },
+  "records": [
+    {
+      "schema": "rs.verification-input/v1",
+      "order_id": null,
+      "assertion_id": "19/1303/factors/轉",
+      "target": {
+        "directionId": 19,
+        "candidateCode": "1303",
+        "field": "/factors/轉",
+        "rs54Value": {
+          "level": 1,
+          "observation": "單季電子材料營收占比 Q2 52.6%、Q3 58.1%。電子材料營益季增 84.0 億元，簡報把權益法投資收益另列。"
+        },
+        "rs54SourceIds": [
+          "1303-nanya-expansion"
+        ]
+      },
+      "verifier": {
+        "handle": "RS-55 Claude Code agent",
+        "kind": "agent",
+        "platform": "Claude Code",
+        "model": "claude-opus-5-5",
+        "session_id": "herdr:RS-55",
+        "relationship": "none"
+      },
+      "original": {
+        "class": "publisher_original",
+        "publisher": "南亞塑膠",
+        "url": "https://www.npc.com.tw/npcfile/public/report/premat/20261118164058210.pdf",
+        "locator": "PDF p.10–12（印刷頁 8–10）",
+        "retrieved_at": "2026-11-21T06:47:07.099+08:00",
+        "as_of": "2026Q3",
+        "published_at": null,
+        "sha256": "ea74c4d95b399c0b987873807f0775cf481ed4112b1ec1f8e6e83b6b38d8f428"
+      },
+      "sourceChecks": [
+        {
+          "sourceId": "1303-nanya-expansion",
+          "url": "https://www.npc.com.tw/npcfile/public/report/premat/20261118164058210.pdf",
+          "publisher": "南亞塑膠",
+          "representation": "pdf",
+          "retrievedAt": "2026-11-21T06:47:07.099+08:00",
+          "retrievedSha256": "ea74c4d95b399c0b987873807f0775cf481ed4112b1ec1f8e6e83b6b38d8f428",
+          "retrievedBytes": 672481,
+          "rs54OriginalSha256": "ea74c4d95b399c0b987873807f0775cf481ed4112b1ec1f8e6e83b6b38d8f428",
+          "sha256Match": true,
+          "contentNote": null
+        }
+      ],
+      "comparisons": [
+        {
+          "field": "電子材料單季營收占比 2026Q2",
+          "kind": "number",
+          "claimed": "52.6%",
+          "original": "52.6%（PDF p.11＝印刷頁 9，2026 年第二季營業收入結構）",
+          "match": true
+        },
+        {
+          "field": "電子材料單季營收占比 2026Q3",
+          "kind": "number",
+          "claimed": "58.1%",
+          "original": "58.1%（同頁，2026 年第三季營業收入結構）",
+          "match": true
+        },
+        {
+          "field": "電子材料營業利益季增",
+          "kind": "number",
+          "claimed": "84.0 億元",
+          "original": "84.0 億元（PDF p.10＝印刷頁 8：營業利益增加 69.3 億元，主要是電子材料增加 84.0 億元）",
+          "match": true
+        },
+        {
+          "field": "權益法投資收益另列",
+          "kind": "text",
+          "claimed": "簡報把權益法投資收益另列",
+          "original": "p.10 第 2 點另列權益法投資收益增加 103.2 億元（南亞科 +99.2、台塑化 +12.7）",
+          "match": true
+        },
+        {
+          "field": "期間",
+          "kind": "text",
+          "claimed": "2026Q3（對 2026Q2）",
+          "original": "2026 年第三季對第二季",
+          "match": true
+        },
+        {
+          "field": "定位",
+          "kind": "text",
+          "claimed": "PDF p.10–12",
+          "original": "PDF 頁序 p.10–12（印刷頁 8–10）",
+          "match": true
+        }
+      ],
+      "conclusion": "verified",
+      "conclusionZh": "相符",
+      "reason": "all_fields_match",
+      "missing": [],
+      "notes": "p.12 另列電子材料營業利益率 2Q26 19.9%→3Q26 30.9%，與 reason「本業營益同時增加」一致。"
+    },
+    {
+      "schema": "rs.verification-input/v1",
+      "order_id": null,
+      "assertion_id": "4/2344/factors/轉",
+      "target": {
+        "directionId": 4,
+        "candidateCode": "2344",
+        "field": "/factors/轉",
+        "rs54Value": {
+          "level": 0.5,
+          "observation": "CUBE 預計 2027 年進入量產，第三季簡報未分拆其營收與營益。"
+        },
+        "rs54SourceIds": [
+          "2344-winbond-q3"
+        ]
+      },
+      "verifier": {
+        "handle": "RS-55 Claude Code agent",
+        "kind": "agent",
+        "platform": "Claude Code",
+        "model": "claude-opus-5-5",
+        "session_id": "herdr:RS-55",
+        "relationship": "none"
+      },
+      "original": {
+        "class": "publisher_original",
+        "publisher": "華邦電子",
+        "url": "https://www.winbond.com.tw/export/sites/winbond/about-winbond/investor/investor-conference/3Q26-investor-conference_CH_Final.pdf",
+        "locator": "PDF p.22 市場與營運展望(2)",
+        "retrieved_at": "2026-11-21T06:47:10.282+08:00",
+        "as_of": "2026Q3",
+        "published_at": null,
+        "sha256": "d2d72227b9f1c85376303ff243d25c397cd883dbd5f06cf6e7f93c28e762196a"
+      },
+      "sourceChecks": [
+        {
+          "sourceId": "2344-winbond-q3",
+          "url": "https://www.winbond.com.tw/export/sites/winbond/about-winbond/investor/investor-conference/3Q26-investor-conference_CH_Final.pdf",
+          "publisher": "華邦電子",
+          "representation": "pdf",
+          "retrievedAt": "2026-11-21T06:47:10.282+08:00",
+          "retrievedSha256": "d2d72227b9f1c85376303ff243d25c397cd883dbd5f06cf6e7f93c28e762196a",
+          "retrievedBytes": 1528465,
+          "rs54OriginalSha256": "d2d72227b9f1c85376303ff243d25c397cd883dbd5f06cf6e7f93c28e762196a",
+          "sha256Match": true,
+          "contentNote": null
+        }
+      ],
+      "comparisons": [
+        {
+          "field": "CUBE 量產時點",
+          "kind": "text",
+          "claimed": "CUBE 預計 2027 年進入量產",
+          "original": "p.22：CUBE進度如期，並預計於2027年進入量產",
+          "match": true
+        },
+        {
+          "field": "未分拆營收與營益",
+          "kind": "text",
+          "claimed": "第三季簡報未分拆其營收與營益",
+          "original": "全份 33 頁只有 p.22 提到 CUBE，沒有 CUBE 的營收或營益數字",
+          "match": true
+        },
+        {
+          "field": "定位",
+          "kind": "text",
+          "claimed": "PDF p.22，市場與營運展望（2）",
+          "original": "PDF p.22「市場與營運展望(2)」",
+          "match": true
+        }
+      ],
+      "conclusion": "verified",
+      "conclusionZh": "相符",
+      "reason": "all_fields_match",
+      "missing": [],
+      "notes": null
+    },
+    {
+      "schema": "rs.verification-input/v1",
+      "order_id": null,
+      "assertion_id": "4/2344/factors/缺",
+      "target": {
+        "directionId": 4,
+        "candidateCode": "2344",
+        "field": "/factors/缺",
+        "rs54Value": {
+          "level": 0.5,
+          "observation": "公司預期高容量 NOR Flash 供給偏緊，簡報的需求圖屬市場估計。"
+        },
+        "rs54SourceIds": [
+          "2344-winbond-q3"
+        ]
+      },
+      "verifier": {
+        "handle": "RS-55 Claude Code agent",
+        "kind": "agent",
+        "platform": "Claude Code",
+        "model": "claude-opus-5-5",
+        "session_id": "herdr:RS-55",
+        "relationship": "none"
+      },
+      "original": {
+        "class": "publisher_original",
+        "publisher": "華邦電子",
+        "url": "https://www.winbond.com.tw/export/sites/winbond/about-winbond/investor/investor-conference/3Q26-investor-conference_CH_Final.pdf",
+        "locator": "PDF p.21、p.29–30",
+        "retrieved_at": "2026-11-21T06:47:10.282+08:00",
+        "as_of": "2026Q3",
+        "published_at": null,
+        "sha256": "d2d72227b9f1c85376303ff243d25c397cd883dbd5f06cf6e7f93c28e762196a"
+      },
+      "sourceChecks": [
+        {
+          "sourceId": "2344-winbond-q3",
+          "url": "https://www.winbond.com.tw/export/sites/winbond/about-winbond/investor/investor-conference/3Q26-investor-conference_CH_Final.pdf",
+          "publisher": "華邦電子",
+          "representation": "pdf",
+          "retrievedAt": "2026-11-21T06:47:10.282+08:00",
+          "retrievedSha256": "d2d72227b9f1c85376303ff243d25c397cd883dbd5f06cf6e7f93c28e762196a",
+          "retrievedBytes": 1528465,
+          "rs54OriginalSha256": "d2d72227b9f1c85376303ff243d25c397cd883dbd5f06cf6e7f93c28e762196a",
+          "sha256Match": true,
+          "contentNote": null
+        }
+      ],
+      "comparisons": [
+        {
+          "field": "高容量 NOR 供給",
+          "kind": "text",
+          "claimed": "公司預期高容量 NOR Flash 供給偏緊",
+          "original": "p.21：高容量NOR Flash供給維持吃緊",
+          "match": true
+        },
+        {
+          "field": "需求圖性質",
+          "kind": "text",
+          "claimed": "簡報的需求圖屬市場估計",
+          "original": "p.29「Server NOR Flash 需求預測 (2025–2028)」與 p.30「2027 年 Server NOR Flash 容量組合」皆標 Source: Winbond Internal Collected and Estimated，是華邦自行蒐集與估計的需求預測",
+          "match": true
+        },
+        {
+          "field": "定位",
+          "kind": "text",
+          "claimed": "PDF p.21、p.24，高容量 NOR Flash 展望及伺服器需求圖",
+          "original": "需求圖在 PDF p.29–30；p.24 是「華邦 Flash 產品組合」（各容量 NOR／NAND 產品線），沒有需求圖",
+          "match": false
+        }
+      ],
+      "conclusion": "contradicted",
+      "conclusionZh": "不符",
+      "reason": "locator_mismatch",
+      "missing": [],
+      "notes": "主張的內容與原件一致，差在需求圖的頁碼。與 carryover minor 2（華邦電 p.24 是 Flash 產品組合）相同，本覆核獨立確認正確頁為 p.29–30。"
+    },
+    {
+      "schema": "rs.verification-input/v1",
+      "order_id": null,
+      "assertion_id": "4/2344/factors/漲",
+      "target": {
+        "directionId": 4,
+        "candidateCode": "2344",
+        "field": "/factors/漲",
+        "rs54Value": {
+          "level": 0.5,
+          "observation": "公司預期高容量 NOR Flash 價格上行延續至 2027 年。"
+        },
+        "rs54SourceIds": [
+          "2344-winbond-q3"
+        ]
+      },
+      "verifier": {
+        "handle": "RS-55 Claude Code agent",
+        "kind": "agent",
+        "platform": "Claude Code",
+        "model": "claude-opus-5-5",
+        "session_id": "herdr:RS-55",
+        "relationship": "none"
+      },
+      "original": {
+        "class": "publisher_original",
+        "publisher": "華邦電子",
+        "url": "https://www.winbond.com.tw/export/sites/winbond/about-winbond/investor/investor-conference/3Q26-investor-conference_CH_Final.pdf",
+        "locator": "PDF p.21 市場與營運展望(1)",
+        "retrieved_at": "2026-11-21T06:47:10.282+08:00",
+        "as_of": "2026Q3",
+        "published_at": null,
+        "sha256": "d2d72227b9f1c85376303ff243d25c397cd883dbd5f06cf6e7f93c28e762196a"
+      },
+      "sourceChecks": [
+        {
+          "sourceId": "2344-winbond-q3",
+          "url": "https://www.winbond.com.tw/export/sites/winbond/about-winbond/investor/investor-conference/3Q26-investor-conference_CH_Final.pdf",
+          "publisher": "華邦電子",
+          "representation": "pdf",
+          "retrievedAt": "2026-11-21T06:47:10.282+08:00",
+          "retrievedSha256": "d2d72227b9f1c85376303ff243d25c397cd883dbd5f06cf6e7f93c28e762196a",
+          "retrievedBytes": 1528465,
+          "rs54OriginalSha256": "d2d72227b9f1c85376303ff243d25c397cd883dbd5f06cf6e7f93c28e762196a",
+          "sha256Match": true,
+          "contentNote": null
+        }
+      ],
+      "comparisons": [
+        {
+          "field": "價格展望",
+          "kind": "text",
+          "claimed": "公司預期高容量 NOR Flash 價格上行延續至 2027 年",
+          "original": "p.21：高容量NOR Flash供給維持吃緊，市場需求暢旺帶動價格上行趨勢延續至2027年",
+          "match": true
+        },
+        {
+          "field": "定位",
+          "kind": "text",
+          "claimed": "PDF p.21，Code Storage Flash 展望",
+          "original": "PDF p.21「市場與營運展望(1)」Code Storage Flash 項",
+          "match": true
+        }
+      ],
+      "conclusion": "verified",
+      "conclusionZh": "相符",
+      "reason": "all_fields_match",
+      "missing": [],
+      "notes": null
+    },
+    {
+      "schema": "rs.verification-input/v1",
+      "order_id": null,
+      "assertion_id": "10/3711/factors/轉",
+      "target": {
+        "directionId": 10,
+        "candidateCode": "3711",
+        "field": "/factors/轉",
+        "rs54Value": {
+          "level": 0.5,
+          "observation": "日月光已開發 310 mm × 310 mm 自動化面板級封裝線，支援 FOCoS 和 FOCoS-Bridge。"
+        },
+        "rs54SourceIds": [
+          "3711-ase-may",
+          "3711-ase-aug"
+        ]
+      },
+      "verifier": {
+        "handle": "RS-55 Claude Code agent",
+        "kind": "agent",
+        "platform": "Claude Code",
+        "model": "claude-opus-5-5",
+        "session_id": "herdr:RS-55",
+        "relationship": "none"
+      },
+      "original": {
+        "class": "publisher_original",
+        "publisher": "日月光投控",
+        "url": "https://www.aseglobal.com/press-room/310x310/",
+        "locator": "五月英文稿首段與第 3 段；八月技術文正文第 2、4 段",
+        "retrieved_at": "2026-11-21T06:47:12.968+08:00",
+        "as_of": "2026-05-26",
+        "published_at": "2026-05-26",
+        "sha256": "4136e87f91b8850608a831014b142ed26d8551da7021d90073a51b5b250f5efc"
+      },
+      "sourceChecks": [
+        {
+          "sourceId": "3711-ase-may",
+          "url": "https://www.aseglobal.com/press-room/310x310/",
+          "publisher": "日月光投控",
+          "representation": "html",
+          "retrievedAt": "2026-11-21T06:47:12.968+08:00",
+          "retrievedSha256": "4136e87f91b8850608a831014b142ed26d8551da7021d90073a51b5b250f5efc",
+          "retrievedBytes": 127725,
+          "rs54OriginalSha256": "eb68b23d89553ba8f511ac7be764c89c14b4f40d4f4d27de62f8fa7632e67bda",
+          "sha256Match": false,
+          "contentNote": "可見文字 245 行逐行相同；差異只在 <html> 的 Webflow 執行期 class（w-mod-ix），屬頁面腳本每次載入產生的值。"
+        },
+        {
+          "sourceId": "3711-ase-aug",
+          "url": "https://ase.aseglobal.com/blog/technology/panel-level-packaging-and-the-next-phase-of-scaling/",
+          "publisher": "日月光半導體",
+          "representation": "html",
+          "retrievedAt": "2026-11-21T06:47:15.946+08:00",
+          "retrievedSha256": "b49c581b3fcb42983ffea4017d2886f5a3be528212e2ae2ca5fed97d1a048a91",
+          "retrievedBytes": 142570,
+          "rs54OriginalSha256": "ed0d5f8ef3686f0ac560fa15421132262c18eba651e36114267a2ac1c2b2d8d9",
+          "sha256Match": false,
+          "contentNote": "可見文字 218 行逐行相同；差異只在 Cloudflare 與 Google 腳本的隨機參數（共 6 行原始碼）。"
+        }
+      ],
+      "comparisons": [
+        {
+          "field": "產線",
+          "kind": "text",
+          "claimed": "日月光已開發 310 mm × 310 mm 自動化面板級封裝線",
+          "original": "五月英文稿首段：announced the development of an industry-first automated 310mm × 310mm panel-level packaging production line",
+          "match": true
+        },
+        {
+          "field": "平台",
+          "kind": "text",
+          "claimed": "支援 FOCoS 和 FOCoS-Bridge",
+          "original": "五月稿第 3 段 compatible with … FOCoS and FOCoS-Bridge；八月技術文正文第 2 段 platform supporting FOCoS and FOCoS-Bridge",
+          "match": true
+        },
+        {
+          "field": "八月技術文定位",
+          "kind": "text",
+          "claimed": "技術文章末兩段，FOCoS 和 FOCoS-Bridge",
+          "original": "正文共 8 段，310 mm 與 FOCoS／FOCoS-Bridge 在第 2 段與第 4 段；末兩段（第 7、8 段）談封裝擴展，未提 310 mm 或 FOCoS",
+          "match": false
+        }
+      ],
+      "conclusion": "contradicted",
+      "conclusionZh": "不符",
+      "reason": "locator_mismatch",
+      "missing": [],
+      "notes": "主張內容與兩份原件一致，差在八月技術文的段落定位。兩份網頁 SHA 與 RS-54 不同，但可見文字逐行相同（見 fetches）。"
+    },
+    {
+      "schema": "rs.verification-input/v1",
+      "order_id": null,
+      "assertion_id": "15/6472/factors/轉",
+      "target": {
+        "directionId": 15,
+        "candidateCode": "6472",
+        "field": "/factors/轉",
+        "rs54Value": {
+          "level": 0.5,
+          "observation": "Rockville 七月納入後串聯竹北、聖地牙哥，延伸至早期開發與商業生產。集團仍在整合三址。"
+        },
+        "rs54SourceIds": [
+          "6472-bora-q3"
+        ]
+      },
+      "verifier": {
+        "handle": "RS-55 Claude Code agent",
+        "kind": "agent",
+        "platform": "Claude Code",
+        "model": "claude-opus-5-5",
+        "session_id": "herdr:RS-55",
+        "relationship": "none"
+      },
+      "original": {
+        "class": "publisher_original",
+        "publisher": "保瑞藥業",
+        "url": "https://bora-corp.com/wp-content/uploads/2026/11/20261113_Bora-3Q26-financial-results_EN_final.pdf",
+        "locator": "PDF p.1、p.3",
+        "retrieved_at": "2026-11-21T06:47:17.417+08:00",
+        "as_of": "2026Q3",
+        "published_at": "2026-11-13",
+        "sha256": "2e454e9a37eaf46748c24af6355e0b01f6d41cf9be1415f494c40efc1b30eb24"
+      },
+      "sourceChecks": [
+        {
+          "sourceId": "6472-bora-q3",
+          "url": "https://bora-corp.com/wp-content/uploads/2026/11/20261113_Bora-3Q26-financial-results_EN_final.pdf",
+          "publisher": "保瑞藥業",
+          "representation": "pdf",
+          "retrievedAt": "2026-11-21T06:47:17.417+08:00",
+          "retrievedSha256": "2e454e9a37eaf46748c24af6355e0b01f6d41cf9be1415f494c40efc1b30eb24",
+          "retrievedBytes": 396602,
+          "rs54OriginalSha256": "2e454e9a37eaf46748c24af6355e0b01f6d41cf9be1415f494c40efc1b30eb24",
+          "sha256Match": true,
+          "contentNote": null
+        }
+      ],
+      "comparisons": [
+        {
+          "field": "Rockville 納入",
+          "kind": "text",
+          "claimed": "Rockville 七月納入",
+          "original": "p.3：Rockville, which joined the Group in July",
+          "match": true
+        },
+        {
+          "field": "三址串聯",
+          "kind": "text",
+          "claimed": "串聯竹北、聖地牙哥，延伸至早期開發與商業生產",
+          "original": "p.3：connecting Tanvex's Zhubei and San Diego sites into a tri-site network … from early development to commercial supply",
+          "match": true
+        },
+        {
+          "field": "仍在整合",
+          "kind": "text",
+          "claimed": "集團仍在整合三址",
+          "original": "p.3：we expect it [realignment] to be completed within the next 2 quarters",
+          "match": true
+        },
+        {
+          "field": "定位",
+          "kind": "text",
+          "claimed": "PDF p.1–3",
+          "original": "PDF p.1（獲利展望 2H27）至 p.3（生物藥資產整合）",
+          "match": true
+        }
+      ],
+      "conclusion": "verified",
+      "conclusionZh": "相符",
+      "reason": "all_fields_match",
+      "missing": [],
+      "notes": null
+    },
+    {
+      "schema": "rs.verification-input/v1",
+      "order_id": null,
+      "assertion_id": "15/6472/factors/缺",
+      "target": {
+        "directionId": 15,
+        "candidateCode": "6472",
+        "field": "/factors/缺",
+        "rs54Value": {
+          "level": 0.5,
+          "observation": "公司在 2026Q4 與 2027 展望稱，商業合規的小批量生物藥 CDMO 產能供給偏少。"
+        },
+        "rs54SourceIds": [
+          "6472-bora-q3"
+        ]
+      },
+      "verifier": {
+        "handle": "RS-55 Claude Code agent",
+        "kind": "agent",
+        "platform": "Claude Code",
+        "model": "claude-opus-5-5",
+        "session_id": "herdr:RS-55",
+        "relationship": "none"
+      },
+      "original": {
+        "class": "publisher_original",
+        "publisher": "保瑞藥業",
+        "url": "https://bora-corp.com/wp-content/uploads/2026/11/20261113_Bora-3Q26-financial-results_EN_final.pdf",
+        "locator": "PDF p.2–3",
+        "retrieved_at": "2026-11-21T06:47:17.417+08:00",
+        "as_of": "2026Q3",
+        "published_at": "2026-11-13",
+        "sha256": "2e454e9a37eaf46748c24af6355e0b01f6d41cf9be1415f494c40efc1b30eb24"
+      },
+      "sourceChecks": [
+        {
+          "sourceId": "6472-bora-q3",
+          "url": "https://bora-corp.com/wp-content/uploads/2026/11/20261113_Bora-3Q26-financial-results_EN_final.pdf",
+          "publisher": "保瑞藥業",
+          "representation": "pdf",
+          "retrievedAt": "2026-11-21T06:47:17.417+08:00",
+          "retrievedSha256": "2e454e9a37eaf46748c24af6355e0b01f6d41cf9be1415f494c40efc1b30eb24",
+          "retrievedBytes": 396602,
+          "rs54OriginalSha256": "2e454e9a37eaf46748c24af6355e0b01f6d41cf9be1415f494c40efc1b30eb24",
+          "sha256Match": true,
+          "contentNote": null
+        }
+      ],
+      "comparisons": [
+        {
+          "field": "時窗",
+          "kind": "text",
+          "claimed": "公司在 2026Q4 與 2027 展望稱",
+          "original": "p.2：Looking into 4Q26 and 2027",
+          "match": true
+        },
+        {
+          "field": "短缺範圍",
+          "kind": "text",
+          "claimed": "商業合規的小批量生物藥 CDMO 產能供給偏少",
+          "original": "p.2 生物藥需求段：rare-disease, immunotherapy and personalized medicines need lower volumes, yet commercially compliant cGMP capacity at that scale remains scarce",
+          "match": true
+        },
+        {
+          "field": "聖地牙哥利用",
+          "kind": "text",
+          "claimed": "聖地牙哥新產能利用速度偏慢（reason）",
+          "original": "p.3：slower-than-planned uptake of new capacity in San Diego",
+          "match": true
+        },
+        {
+          "field": "定位",
+          "kind": "text",
+          "claimed": "PDF p.2–3，Global CDMO Operations 及 San Diego 利用狀況",
+          "original": "PDF p.2 Global CDMO Operations、p.3 生物藥整合段",
+          "match": true
+        }
+      ],
+      "conclusion": "verified",
+      "conclusionZh": "相符",
+      "reason": "all_fields_match",
+      "missing": [],
+      "notes": "原件稀缺的主詞是罕病、免疫與個人化藥物所需的小批量 cGMP 產能，屬產業層級說法，同段引用 Spherical Insights 市場推估；不是保瑞自身的未交量（RS-54 reason 已寫待核）。carryover minor 1：dataPeriod 標 2026Q3 是來源報告期，observation 寫的 2026Q4／2027 時窗與原件一致，不影響值。"
+    },
+    {
+      "schema": "rs.verification-input/v1",
+      "order_id": null,
+      "assertion_id": "15/6446/factors/轉",
+      "target": {
+        "directionId": 15,
+        "candidateCode": "6446",
+        "field": "/factors/轉",
+        "rs54Value": {
+          "level": 0.5,
+          "observation": "公司在加拿大及巴西申請 BESREMi 的 ET 新適應症。把同一產品延伸到原發性血小板過多症患者，兩地仍待審核。"
+        },
+        "rs54SourceIds": [
+          "6446-mops-20261111-1",
+          "6446-mops-20261118-1"
+        ]
+      },
+      "verifier": {
+        "handle": "RS-55 Claude Code agent",
+        "kind": "agent",
+        "platform": "Claude Code",
+        "model": "claude-opus-5-5",
+        "session_id": "herdr:RS-55",
+        "relationship": "none"
+      },
+      "original": {
+        "class": "publisher_original",
+        "publisher": "公開資訊觀測站（發行者公告）",
+        "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&firstin=true&step=2&off=1&year=115&month=11&seq_no=1&spoke_time=144037&spoke_date=20261111&co_id=6446&TYPEK=sii",
+        "locator": "兩則公告第 5、6、8 項",
+        "retrieved_at": "2026-11-21T06:47:17.831+08:00",
+        "as_of": "2026-11-11",
+        "published_at": "2026-11-11T14:40:37+08:00",
+        "sha256": "aabc81b71f105360dc5d8e2010b9902d0803e77b6034f3e64b480082192bdbb5"
+      },
+      "sourceChecks": [
+        {
+          "sourceId": "6446-mops-20261111-1",
+          "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&firstin=true&step=2&off=1&year=115&month=11&seq_no=1&spoke_time=144037&spoke_date=20261111&co_id=6446&TYPEK=sii",
+          "publisher": "公開資訊觀測站（發行者公告）",
+          "representation": "html",
+          "retrievedAt": "2026-11-21T06:47:17.831+08:00",
+          "retrievedSha256": "aabc81b71f105360dc5d8e2010b9902d0803e77b6034f3e64b480082192bdbb5",
+          "retrievedBytes": 8744,
+          "rs54OriginalSha256": "aabc81b71f105360dc5d8e2010b9902d0803e77b6034f3e64b480082192bdbb5",
+          "sha256Match": true,
+          "contentNote": null
+        },
+        {
+          "sourceId": "6446-mops-20261118-1",
+          "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&firstin=true&step=2&off=1&year=115&month=11&seq_no=1&spoke_time=224153&spoke_date=20261118&co_id=6446&TYPEK=sii",
+          "publisher": "公開資訊觀測站（發行者公告）",
+          "representation": "html",
+          "retrievedAt": "2026-11-21T06:47:18.194+08:00",
+          "retrievedSha256": "65aab5399de63cd493f3146a52ece42ba024dd244cc762d6911b61916b971661",
+          "retrievedBytes": 9218,
+          "rs54OriginalSha256": "65aab5399de63cd493f3146a52ece42ba024dd244cc762d6911b61916b971661",
+          "sha256Match": true,
+          "contentNote": null
+        }
+      ],
+      "comparisons": [
+        {
+          "field": "加拿大申請",
+          "kind": "text",
+          "claimed": "加拿大申請 BESREMi 的 ET 新適應症",
+          "original": "115/11/11 14:40:37 公告第 5 項：子公司 FORUS Therapeutics Inc. 已完成向加拿大衛生部申請 BESREMi 新增適應症 ET",
+          "match": true
+        },
+        {
+          "field": "巴西申請",
+          "kind": "text",
+          "claimed": "巴西申請 BESREMi 的 ET 新適應症",
+          "original": "115/11/18 22:41:53 公告第 5 項：已完成向巴西 ANVISA 申請新增適應症 ET",
+          "match": true
+        },
+        {
+          "field": "審核狀態",
+          "kind": "text",
+          "claimed": "兩地仍待審核",
+          "original": "兩則第 6 項：下一階段為主管機關受理／審核；巴西一般審查 180 天，優先審查 60 天",
+          "match": true
+        },
+        {
+          "field": "原 PV 適應症",
+          "kind": "text",
+          "claimed": "具名產品在這兩地有原 PV 適應症（reason）",
+          "original": "第 8 項：加拿大 2026 年 7 月、巴西 2025 年 3 月已核准用於 PV",
+          "match": true
+        }
+      ],
+      "conclusion": "verified",
+      "conclusionZh": "相符",
+      "reason": "all_fields_match",
+      "missing": [],
+      "notes": "加拿大案的申請人是子公司 FORUS Therapeutics Inc.（公司代子公司公告）。"
+    },
+    {
+      "schema": "rs.verification-input/v1",
+      "order_id": null,
+      "assertion_id": "19/1303/catalyst",
+      "target": {
+        "directionId": 19,
+        "candidateCode": "1303",
+        "field": "/catalyst",
+        "rs54Value": {
+          "capacityIncreaseTonnesPerYear": 14000,
+          "exactStartDate": null,
+          "judgment": {
+            "dated": false,
+            "event": true,
+            "profitLink": false,
+            "reason": "美國軟質膠布擴建計畫列 2027 年 1 月預計投產，年產能增加 1.4 萬噸。原件只給月份，未揭露該項出貨量、售價、認列或獲利傳導，本版不給日期及獲利加分。",
+            "sources": [
+              {
+                "label": "南亞第三季營運概況 PDF p.14",
+                "url": "https://www.npc.com.tw/npcfile/public/report/premat/20261118164058210.pdf"
+              }
+            ],
+            "validUntil": "2026-12-31",
+            "window": {
+              "end": "2027-01-31",
+              "start": "2027-01-01"
+            }
+          },
+          "product": "美國軟質膠布",
+          "profitImpactTwd": null,
+          "projectedStartMonth": "2027-01",
+          "realizedShipmentTonnes": null
+        },
+        "rs54SourceIds": [
+          "1303-nanya-expansion",
+          "1303-nanya-calendar"
+        ]
+      },
+      "verifier": {
+        "handle": "RS-55 Claude Code agent",
+        "kind": "agent",
+        "platform": "Claude Code",
+        "model": "claude-opus-5-5",
+        "session_id": "herdr:RS-55",
+        "relationship": "none"
+      },
+      "original": {
+        "class": "publisher_original",
+        "publisher": "南亞塑膠",
+        "url": "https://www.npc.com.tw/npcfile/public/report/premat/20261118164058210.pdf",
+        "locator": "PDF p.14（印刷頁 12）擴建計畫表；法人說明會頁 2026/11/19 列",
+        "retrieved_at": "2026-11-21T06:47:07.099+08:00",
+        "as_of": "2027-01",
+        "published_at": null,
+        "sha256": "ea74c4d95b399c0b987873807f0775cf481ed4112b1ec1f8e6e83b6b38d8f428"
+      },
+      "sourceChecks": [
+        {
+          "sourceId": "1303-nanya-expansion",
+          "url": "https://www.npc.com.tw/npcfile/public/report/premat/20261118164058210.pdf",
+          "publisher": "南亞塑膠",
+          "representation": "pdf",
+          "retrievedAt": "2026-11-21T06:47:07.099+08:00",
+          "retrievedSha256": "ea74c4d95b399c0b987873807f0775cf481ed4112b1ec1f8e6e83b6b38d8f428",
+          "retrievedBytes": 672481,
+          "rs54OriginalSha256": "ea74c4d95b399c0b987873807f0775cf481ed4112b1ec1f8e6e83b6b38d8f428",
+          "sha256Match": true,
+          "contentNote": null
+        },
+        {
+          "sourceId": "1303-nanya-calendar",
+          "url": "https://www.npc.com.tw/j2npc/zhtw/investor/Earnings%20Conference",
+          "publisher": "南亞塑膠",
+          "representation": "html",
+          "retrievedAt": "2026-11-21T06:47:09.679+08:00",
+          "retrievedSha256": "5b3a6ec0b6d49a1032f3ed079d58d4ddd0be40678040022833185510a9423314",
+          "retrievedBytes": 80531,
+          "rs54OriginalSha256": "5b3a6ec0b6d49a1032f3ed079d58d4ddd0be40678040022833185510a9423314",
+          "sha256Match": true,
+          "contentNote": null
+        }
+      ],
+      "comparisons": [
+        {
+          "field": "產品與地區",
+          "kind": "text",
+          "claimed": "美國軟質膠布",
+          "original": "PDF p.14（印刷頁 12）擴建計畫：美國／軟質膠布",
+          "match": true
+        },
+        {
+          "field": "年產能增加",
+          "kind": "number",
+          "claimed": "14000 噸／年",
+          "original": "擴建 14 千噸（目前 48 千噸，增加 29%）",
+          "match": true
+        },
+        {
+          "field": "預計投產",
+          "kind": "date",
+          "claimed": "2027-01",
+          "original": "預計投產日 2027/1",
+          "match": true
+        },
+        {
+          "field": "確切日期",
+          "kind": "text",
+          "claimed": "exactStartDate null",
+          "original": "原件只給年月，沒有日",
+          "match": true
+        },
+        {
+          "field": "法說場次",
+          "kind": "text",
+          "claimed": "法人說明會資料，康和證券場次及同一 PDF 連結",
+          "original": "南亞法人說明會頁 2026/11/19「法說會簡報-2026年第3季營運概況(受邀參加康和證券法人說明會)」，連結即同一 PDF",
+          "match": true
+        }
+      ],
+      "conclusion": "verified",
+      "conclusionZh": "相符",
+      "reason": "all_fields_match",
+      "missing": [],
+      "notes": "投產階段：原件欄名是「預計投產日」，指擴建產能的預計投產，不是出貨或認列；月份粒度與 validUntil 2026-12-31 一致。"
+    },
+    {
+      "schema": "rs.verification-input/v1",
+      "order_id": null,
+      "assertion_id": "1/3231/factors/轉",
+      "target": {
+        "directionId": 1,
+        "candidateCode": "3231",
+        "field": "/factors/轉",
+        "rs54Value": {
+          "level": 0.5,
+          "observation": "法說把伺服器及運算設備列為 AI 成長事業，並載 2026 年前三季公司 AI 營收貢獻占 80%。"
+        },
+        "rs54SourceIds": [
+          "3231-deck-20261111m003"
+        ]
+      },
+      "verifier": {
+        "handle": "RS-55 Claude Code agent",
+        "kind": "agent",
+        "platform": "Claude Code",
+        "model": "claude-opus-5-5",
+        "session_id": "herdr:RS-55",
+        "relationship": "none"
+      },
+      "original": {
+        "class": "publisher_original",
+        "publisher": "緯創資通",
+        "url": "https://mopsov.twse.com.tw/nas/STR/323120261111M003.pdf",
+        "locator": "PDF p.5–6",
+        "retrieved_at": "2026-11-21T06:47:18.582+08:00",
+        "as_of": "2026Q3",
+        "published_at": null,
+        "sha256": "e5b57e6cdfd1d48a7a833005572844b8708180df29e94bb1fa883b6426c1f51d"
+      },
+      "sourceChecks": [
+        {
+          "sourceId": "3231-deck-20261111m003",
+          "url": "https://mopsov.twse.com.tw/nas/STR/323120261111M003.pdf",
+          "publisher": "緯創資通",
+          "representation": "pdf",
+          "retrievedAt": "2026-11-21T06:47:18.582+08:00",
+          "retrievedSha256": "e5b57e6cdfd1d48a7a833005572844b8708180df29e94bb1fa883b6426c1f51d",
+          "retrievedBytes": 1518212,
+          "rs54OriginalSha256": "e5b57e6cdfd1d48a7a833005572844b8708180df29e94bb1fa883b6426c1f51d",
+          "sha256Match": true,
+          "contentNote": null
+        }
+      ],
+      "comparisons": [
+        {
+          "field": "成長事業",
+          "kind": "text",
+          "claimed": "法說把伺服器及運算設備列為 AI 成長事業",
+          "original": "p.6「成長事業」欄（依文字座標確認欄位）：人工智慧運算：AI伺服器及運算設備",
+          "match": true
+        },
+        {
+          "field": "AI 營收貢獻",
+          "kind": "number",
+          "claimed": "2026 年前三季 AI 營收貢獻 80%",
+          "original": "p.5：80% 1-3Q26 AI Revenue Contribution",
+          "match": true
+        },
+        {
+          "field": "定位",
+          "kind": "text",
+          "claimed": "PDF p.4–6",
+          "original": "PDF p.4（轉型歷程）至 p.6（核心／成長事業）",
+          "match": true
+        }
+      ],
+      "conclusion": "verified",
+      "conclusionZh": "相符",
+      "reason": "all_fields_match",
+      "missing": [],
+      "notes": "carryover minor 1：80% 是 1–3Q26 累計，observation 寫前三季與原件一致；dataPeriod 2026Q3 是簡報期，不影響值。p.6 成長事業另含網通、企業、工業運算與客戶服務。"
+    },
+    {
+      "schema": "rs.verification-input/v1",
+      "order_id": null,
+      "assertion_id": "4/2337/factors/缺",
+      "target": {
+        "directionId": 4,
+        "candidateCode": "2337",
+        "field": "/factors/缺",
+        "rs54Value": {
+          "level": 0.5,
+          "observation": "公司說資料中心高容量 NOR Flash 需求影響供應其他用途，並披露資料中心出貨密度指數。"
+        },
+        "rs54SourceIds": [
+          "2337-deck-20261027m001"
+        ]
+      },
+      "verifier": {
+        "handle": "RS-55 Claude Code agent",
+        "kind": "agent",
+        "platform": "Claude Code",
+        "model": "claude-opus-5-5",
+        "session_id": "herdr:RS-55",
+        "relationship": "none"
+      },
+      "original": {
+        "class": "publisher_original",
+        "publisher": "旺宏電子",
+        "url": "https://mopsov.twse.com.tw/nas/STR/233720261027M001.pdf",
+        "locator": "PDF p.14–15（印刷頁 13–14）",
+        "retrieved_at": "2026-11-21T06:47:18.885+08:00",
+        "as_of": "2026Q3",
+        "published_at": null,
+        "sha256": "1f69784d08bbb3948d13d9e3df1930805614608c4d860b9cc6cf3772f712bae7"
+      },
+      "sourceChecks": [
+        {
+          "sourceId": "2337-deck-20261027m001",
+          "url": "https://mopsov.twse.com.tw/nas/STR/233720261027M001.pdf",
+          "publisher": "旺宏電子",
+          "representation": "pdf",
+          "retrievedAt": "2026-11-21T06:47:18.885+08:00",
+          "retrievedSha256": "1f69784d08bbb3948d13d9e3df1930805614608c4d860b9cc6cf3772f712bae7",
+          "retrievedBytes": 1334176,
+          "rs54OriginalSha256": "1f69784d08bbb3948d13d9e3df1930805614608c4d860b9cc6cf3772f712bae7",
+          "sha256Match": true,
+          "contentNote": null
+        }
+      ],
+      "comparisons": [
+        {
+          "field": "配貨擠壓",
+          "kind": "text",
+          "claimed": "資料中心高容量 NOR Flash 需求影響供應其他用途",
+          "original": "p.15：Datacenter 需求成長強勁，影響供貨予其他應用領域；p.14：Datacenter 帶動的高容量 NOR 需求持續強勁",
+          "match": true
+        },
+        {
+          "field": "出貨密度指數",
+          "kind": "text",
+          "claimed": "披露資料中心出貨密度指數",
+          "original": "p.15：NOR Flash by Datacenter Density shipment Index: 1Q23 =100",
+          "match": true
+        },
+        {
+          "field": "定位",
+          "kind": "text",
+          "claimed": "PDF p.14–15",
+          "original": "PDF p.14–15（印刷頁 13–14）",
+          "match": true
+        }
+      ],
+      "conclusion": "verified",
+      "conclusionZh": "相符",
+      "reason": "all_fields_match",
+      "missing": [],
+      "notes": null
+    },
+    {
+      "schema": "rs.verification-input/v1",
+      "order_id": null,
+      "assertion_id": "9/1560/factors/轉",
+      "target": {
+        "directionId": 9,
+        "candidateCode": "1560",
+        "field": "/factors/轉",
+        "rs54Value": {
+          "level": 0.5,
+          "observation": "公司說 2 奈米用鑽石碟與先進封裝業務營收增加。另列研發項目包含先進封裝鑽石砂輪。"
+        },
+        "rs54SourceIds": [
+          "1560-kinik-q3",
+          "1560-ajax-calendar-115-11"
+        ]
+      },
+      "verifier": {
+        "handle": "RS-55 Claude Code agent",
+        "kind": "agent",
+        "platform": "Claude Code",
+        "model": "claude-opus-5-5",
+        "session_id": "herdr:RS-55",
+        "relationship": "none"
+      },
+      "original": {
+        "class": "publisher_original",
+        "publisher": "中國砂輪",
+        "url": "https://www.kinik.com.tw/upload/Investors/Conference/2026Q3%20KINIK%20%E4%B8%AD%E7%A0%82%E5%85%AC%E5%8F%B8%E6%B3%95%E8%AA%AA%E6%9C%83.pdf",
+        "locator": "PDF p.9、p.12；MOPS 115 年 11 月法說會列表",
+        "retrieved_at": "2026-11-21T06:47:20.823+08:00",
+        "as_of": "2026Q3",
+        "published_at": null,
+        "sha256": "79cab23a8d0052231c4eb0ffc35272c548375e988a213151a6be89185226c2a6"
+      },
+      "sourceChecks": [
+        {
+          "sourceId": "1560-kinik-q3",
+          "url": "https://www.kinik.com.tw/upload/Investors/Conference/2026Q3%20KINIK%20%E4%B8%AD%E7%A0%82%E5%85%AC%E5%8F%B8%E6%B3%95%E8%AA%AA%E6%9C%83.pdf",
+          "publisher": "中國砂輪",
+          "representation": "pdf",
+          "retrievedAt": "2026-11-21T06:47:20.823+08:00",
+          "retrievedSha256": "79cab23a8d0052231c4eb0ffc35272c548375e988a213151a6be89185226c2a6",
+          "retrievedBytes": 6827133,
+          "rs54OriginalSha256": "79cab23a8d0052231c4eb0ffc35272c548375e988a213151a6be89185226c2a6",
+          "sha256Match": true,
+          "contentNote": null
+        },
+        {
+          "sourceId": "1560-ajax-calendar-115-11",
+          "url": "https://mopsov.twse.com.tw/mops/web/ajax_t100sb02_1?encodeURIComponent=1&firstin=true&step=1&TYPEK=all&co_id=1560&year=115&month=11",
+          "publisher": "公開資訊觀測站",
+          "representation": "html",
+          "retrievedAt": "2026-11-21T06:47:21.355+08:00",
+          "retrievedSha256": "266e6f577d0d5b34125569699ad4e7ec7935abb72dafbd729aba400e137137d6",
+          "retrievedBytes": 12086,
+          "rs54OriginalSha256": "1929b479b87b8312e156c23430024e7edebe29fdb8d638a3cebed2e521daa790",
+          "sha256Match": false,
+          "contentNote": "可見文字 60 行逐行相同；差異只在隱藏欄位的 CSV 檔名時間戳（t100sb02_1_20261121_054945117 → _06472117）。"
+        }
+      ],
+      "comparisons": [
+        {
+          "field": "營收增加的口徑",
+          "kind": "text",
+          "claimed": "公司說 2 奈米用鑽石碟與先進封裝業務營收增加",
+          "original": "p.9 註「資料對象為單一最大客戶」：單一最大客戶 2nm 鑽石碟營收增加 13.5%，先進封裝營收增加 57.3%",
+          "match": false
+        },
+        {
+          "field": "先進封裝鑽石砂輪定位",
+          "kind": "text",
+          "claimed": "另列研發項目包含先進封裝鑽石砂輪（PDF p.13）",
+          "original": "p.12 近期重要事件：11/10 董事會通過購買新北市土地廠房，以擴增鑽石碟產能及開發先進封裝之鑽石砂輪新產品；p.13 未提鑽石砂輪新產品",
+          "match": false
+        },
+        {
+          "field": "重驗點",
+          "kind": "date",
+          "claimed": "11 月 25 日 15:15 法說",
+          "original": "MOPS 115 年 11 月法說會：115/11/25 15:15 台新 2026 年第四季全球投資論壇",
+          "match": true
+        }
+      ],
+      "conclusion": "contradicted",
+      "conclusionZh": "不符",
+      "reason": "scope_and_locator_mismatch",
+      "missing": [],
+      "notes": "成長數字只對單一最大客戶成立，不能寫成全公司或全事業部；同頁全事業部數字是 DBU 3Q26 營收 8.7 億、季增 11.3%。與 carryover minor 2（中砂 p.9 限最大客戶、新砂輪在 p.12）相同，本覆核獨立確認。level 是否調整交研究端判斷。"
+    },
+    {
+      "schema": "rs.verification-input/v1",
+      "order_id": null,
+      "assertion_id": "7/3661/factors/轉",
+      "target": {
+        "directionId": 7,
+        "candidateCode": "3661",
+        "field": "/factors/轉",
+        "rs54Value": {
+          "level": 0.5,
+          "observation": "Q3 營收 8.19 億美元，主因是 N3 加速器量產。公司說量產占比提高拉低整體毛利率，未拆 N3 營益。"
+        },
+        "rs54SourceIds": [
+          "3661-deck-20261106m001"
+        ]
+      },
+      "verifier": {
+        "handle": "RS-55 Claude Code agent",
+        "kind": "agent",
+        "platform": "Claude Code",
+        "model": "claude-opus-5-5",
+        "session_id": "herdr:RS-55",
+        "relationship": "none"
+      },
+      "original": {
+        "class": "publisher_original",
+        "publisher": "世芯電子",
+        "url": "https://mopsov.twse.com.tw/nas/STR/366120261106M001.pdf",
+        "locator": "PDF p.8–9",
+        "retrieved_at": "2026-11-21T06:47:21.518+08:00",
+        "as_of": "2026Q3",
+        "published_at": null,
+        "sha256": "5e1e02f71f716ba514d35821ddfe5bd9ea87cc3ae49817ab92b522703d7f7281"
+      },
+      "sourceChecks": [
+        {
+          "sourceId": "3661-deck-20261106m001",
+          "url": "https://mopsov.twse.com.tw/nas/STR/366120261106M001.pdf",
+          "publisher": "世芯電子",
+          "representation": "pdf",
+          "retrievedAt": "2026-11-21T06:47:21.518+08:00",
+          "retrievedSha256": "5e1e02f71f716ba514d35821ddfe5bd9ea87cc3ae49817ab92b522703d7f7281",
+          "retrievedBytes": 447697,
+          "rs54OriginalSha256": "5e1e02f71f716ba514d35821ddfe5bd9ea87cc3ae49817ab92b522703d7f7281",
+          "sha256Match": true,
+          "contentNote": null
+        }
+      ],
+      "comparisons": [
+        {
+          "field": "Q3 營收",
+          "kind": "number",
+          "claimed": "8.19 億美元",
+          "original": "p.9：3Q26 營收達 US$819M",
+          "match": true
+        },
+        {
+          "field": "主因",
+          "kind": "text",
+          "claimed": "主因是 N3 加速器量產",
+          "original": "p.9：主要受惠於 N3 加速器量產出貨大幅放量",
+          "match": true
+        },
+        {
+          "field": "毛利率",
+          "kind": "text",
+          "claimed": "量產占比提高拉低整體毛利率",
+          "original": "p.9：因量產業務營收占比較高，3Q26 毛利率明顯下降，惟營業利益率降幅相對有限",
+          "match": true
+        },
+        {
+          "field": "未拆 N3 營益",
+          "kind": "text",
+          "claimed": "未拆 N3 營益",
+          "original": "p.8–9 只有製程營收占比與質性說明，沒有 N3 營益",
+          "match": true
+        }
+      ],
+      "conclusion": "verified",
+      "conclusionZh": "相符",
+      "reason": "all_fields_match",
+      "missing": [],
+      "notes": null
+    },
+    {
+      "schema": "rs.verification-input/v1",
+      "order_id": null,
+      "assertion_id": "7/3443/factors/轉",
+      "target": {
+        "directionId": 7,
+        "candidateCode": "3443",
+        "field": "/factors/轉",
+        "rs54Value": {
+          "level": 0.5,
+          "observation": "創意宣布完成 2 奈米 HBM4E PHY／控制器 IP 設計，並由客戶 AI ASIC 採用。"
+        },
+        "rs54SourceIds": [
+          "3443-guc-0922"
+        ]
+      },
+      "verifier": {
+        "handle": "RS-55 Claude Code agent",
+        "kind": "agent",
+        "platform": "Claude Code",
+        "model": "claude-opus-5-5",
+        "session_id": "herdr:RS-55",
+        "relationship": "none"
+      },
+      "original": {
+        "class": "publisher_original",
+        "publisher": "創意電子",
+        "url": "https://www.guc-asic.com/tw/news/all/PR_20260922",
+        "locator": "新聞稿首段",
+        "retrieved_at": "2026-11-21T06:47:22.391+08:00",
+        "as_of": "2026-09-22",
+        "published_at": "2026-09-22",
+        "sha256": "b038e32f11158de3e257181b16083d3069d3352cf91318e18d456204999ca02a"
+      },
+      "sourceChecks": [
+        {
+          "sourceId": "3443-guc-0922",
+          "url": "https://www.guc-asic.com/tw/news/all/PR_20260922",
+          "publisher": "創意電子",
+          "representation": "html",
+          "retrievedAt": "2026-11-21T06:47:22.391+08:00",
+          "retrievedSha256": "b038e32f11158de3e257181b16083d3069d3352cf91318e18d456204999ca02a",
+          "retrievedBytes": 110313,
+          "rs54OriginalSha256": "0f10dc17d3c2b5a89ff9aeea7bc4df58ca694fc3d1ee8a532a9244456fa16e3e",
+          "sha256Match": false,
+          "contentNote": "可見文字 473 行逐行相同；差異只在 CSRF token 與靜態資源 cache-busting 參數。"
+        }
+      ],
+      "comparisons": [
+        {
+          "field": "完成設計",
+          "kind": "text",
+          "claimed": "完成 2 奈米 HBM4E PHY／控制器 IP 設計",
+          "original": "2026-09-22 新聞稿首段：HBM4E PHY 與 Controller IP 已完成設計定案…採用台積電 N2P 製程",
+          "match": true
+        },
+        {
+          "field": "客戶採用",
+          "kind": "text",
+          "claimed": "由客戶 AI ASIC 採用",
+          "original": "同段：並已獲客戶 AI ASIC 採用",
+          "match": true
+        }
+      ],
+      "conclusion": "verified",
+      "conclusionZh": "相符",
+      "reason": "all_fields_match",
+      "missing": [],
+      "notes": "reason 寫「已採用的客戶 2 奈米 ASIC」是推論：原件只說 IP 採 N2P 並獲客戶 AI ASIC 採用，沒寫客戶 ASIC 的製程；不影響 observation。網頁 SHA 與 RS-54 不同，可見文字逐行相同。"
+    },
+    {
+      "schema": "rs.verification-input/v1",
+      "order_id": null,
+      "assertion_id": "9/8028/factors/轉",
+      "target": {
+        "directionId": 9,
+        "candidateCode": "8028",
+        "field": "/factors/轉",
+        "rs54Value": {
+          "level": 0.5,
+          "observation": "公司在 2026 年啟動 37.5 μm 晶圓薄化研發，預計 2027 年完成，後續有 25 μm 路線。"
+        },
+        "rs54SourceIds": [
+          "8028-deck-20261118m001"
+        ]
+      },
+      "verifier": {
+        "handle": "RS-55 Claude Code agent",
+        "kind": "agent",
+        "platform": "Claude Code",
+        "model": "claude-opus-5-5",
+        "session_id": "herdr:RS-55",
+        "relationship": "none"
+      },
+      "original": {
+        "class": "publisher_original",
+        "publisher": "昇陽國際半導體",
+        "url": "https://mopsov.twse.com.tw/nas/STR/802820261118M001.pdf",
+        "locator": "PDF p.22 晶圓薄化欄",
+        "retrieved_at": "2026-11-21T06:47:22.681+08:00",
+        "as_of": "2026Q3",
+        "published_at": null,
+        "sha256": "a8ccc773c139c4d34a6d4017de155fa677ed773cb581295f65686b3ec9d88206"
+      },
+      "sourceChecks": [
+        {
+          "sourceId": "8028-deck-20261118m001",
+          "url": "https://mopsov.twse.com.tw/nas/STR/802820261118M001.pdf",
+          "publisher": "昇陽國際半導體",
+          "representation": "pdf",
+          "retrievedAt": "2026-11-21T06:47:22.681+08:00",
+          "retrievedSha256": "a8ccc773c139c4d34a6d4017de155fa677ed773cb581295f65686b3ec9d88206",
+          "retrievedBytes": 1182355,
+          "rs54OriginalSha256": "a8ccc773c139c4d34a6d4017de155fa677ed773cb581295f65686b3ec9d88206",
+          "sha256Match": true,
+          "contentNote": null
+        }
+      ],
+      "comparisons": [
+        {
+          "field": "研發時程",
+          "kind": "text",
+          "claimed": "2026 年啟動 37.5 μm 晶圓薄化研發，預計 2027 年完成",
+          "original": "p.22 晶圓薄化欄：8 吋 AI 晶圓技術藍圖 2026 年啟動 37.5 μm 研發，預計 2027 年完成",
+          "match": true
+        },
+        {
+          "field": "後續路線",
+          "kind": "text",
+          "claimed": "後續有 25 μm 路線",
+          "original": "同欄：2028 年規劃研發下一代 25 μm 晶圓",
+          "match": true
+        },
+        {
+          "field": "定位",
+          "kind": "text",
+          "claimed": "PDF p.22，再生晶圓與晶圓薄化技術路線分欄",
+          "original": "PDF p.22「技術優勢」左欄再生晶圓、右欄晶圓薄化",
+          "match": true
+        }
+      ],
+      "conclusion": "verified",
+      "conclusionZh": "相符",
+      "reason": "all_fields_match",
+      "missing": [],
+      "notes": "原件限 8 吋。carryover minor 1：研發啟動時窗是 2026 年整年，dataPeriod 2026Q3 是簡報期，不影響值。"
+    },
+    {
+      "schema": "rs.verification-input/v1",
+      "order_id": null,
+      "assertion_id": "10/3711/catalyst",
+      "target": {
+        "directionId": 10,
+        "candidateCode": "3711",
+        "field": "/catalyst",
+        "rs54Value": {
+          "exactStartDate": null,
+          "interpretation": "研究把五月上半年與八月第一季期限當成同一產線開始生產的交集；獨立覆核須確認是否同一里程碑及有無較新說法。",
+          "judgment": {
+            "dated": false,
+            "event": true,
+            "profitLink": false,
+            "reason": "五月英文稿預計同一 310 mm 面板線在 2027 年上半年投入生產，八月技術文把目標寫為 by the first quarter of 2027。本版取相同具名產線兩項公開規劃的交集，交首季範圍。原件未給確切日期、訂單認列和獲利，日期與獲利不加分。",
+            "sources": [
+              {
+                "label": "ASE 五月英文新聞稿，首段",
+                "url": "https://www.aseglobal.com/press-room/310x310/"
+              },
+              {
+                "label": "ASE 八月技術文章，末兩段",
+                "url": "https://ase.aseglobal.com/blog/technology/panel-level-packaging-and-the-next-phase-of-scaling/"
+              }
+            ],
+            "validUntil": "2026-12-31",
+            "window": {
+              "end": "2027-03-31",
+              "start": "2027-01-01"
+            }
+          },
+          "product": "310 mm × 310 mm FOCoS／FOCoS-Bridge 自動化面板級封裝線",
+          "profitImpactTwd": null,
+          "projectedStartQuarter": "2027Q1",
+          "realizedShipment": null
+        },
+        "rs54SourceIds": [
+          "3711-ase-may",
+          "3711-ase-aug-direct",
+          "3711-deck-20261029m001"
+        ]
+      },
+      "verifier": {
+        "handle": "RS-55 Claude Code agent",
+        "kind": "agent",
+        "platform": "Claude Code",
+        "model": "claude-opus-5-5",
+        "session_id": "herdr:RS-55",
+        "relationship": "none"
+      },
+      "original": {
+        "class": "publisher_original",
+        "publisher": "日月光投控",
+        "url": "https://www.aseglobal.com/press-room/310x310/",
+        "locator": "五月英文稿首段末句；八月技術文正文第 4 段；Q3 簡報全份",
+        "retrieved_at": "2026-11-21T06:47:12.968+08:00",
+        "as_of": "2027H1",
+        "published_at": "2026-05-26",
+        "sha256": "4136e87f91b8850608a831014b142ed26d8551da7021d90073a51b5b250f5efc"
+      },
+      "sourceChecks": [
+        {
+          "sourceId": "3711-ase-may",
+          "url": "https://www.aseglobal.com/press-room/310x310/",
+          "publisher": "日月光投控",
+          "representation": "html",
+          "retrievedAt": "2026-11-21T06:47:12.968+08:00",
+          "retrievedSha256": "4136e87f91b8850608a831014b142ed26d8551da7021d90073a51b5b250f5efc",
+          "retrievedBytes": 127725,
+          "rs54OriginalSha256": "eb68b23d89553ba8f511ac7be764c89c14b4f40d4f4d27de62f8fa7632e67bda",
+          "sha256Match": false,
+          "contentNote": "可見文字 245 行逐行相同；差異只在 <html> 的 Webflow 執行期 class（w-mod-ix），屬頁面腳本每次載入產生的值。"
+        },
+        {
+          "sourceId": "3711-ase-aug-direct",
+          "url": "https://ase.aseglobal.com/blog/technology/panel-level-packaging-and-the-next-phase-of-scaling/",
+          "publisher": "日月光半導體",
+          "representation": "html",
+          "retrievedAt": "2026-11-21T06:47:15.946+08:00",
+          "retrievedSha256": "b49c581b3fcb42983ffea4017d2886f5a3be528212e2ae2ca5fed97d1a048a91",
+          "retrievedBytes": 142570,
+          "rs54OriginalSha256": "ed0d5f8ef3686f0ac560fa15421132262c18eba651e36114267a2ac1c2b2d8d9",
+          "sha256Match": false,
+          "contentNote": "可見文字 218 行逐行相同；差異只在 Cloudflare 與 Google 腳本的隨機參數（共 6 行原始碼）。",
+          "sameFetchAs": "3711-ase-aug"
+        },
+        {
+          "sourceId": "3711-deck-20261029m001",
+          "url": "https://mopsov.twse.com.tw/nas/STR/371120261029M001.pdf",
+          "publisher": "日月光投控",
+          "representation": "pdf",
+          "retrievedAt": "2026-11-21T06:47:22.876+08:00",
+          "retrievedSha256": "746067d6b0282c8e18332a6ec188939bea7d2f4560e4718c94fb4b7aff88193e",
+          "retrievedBytes": 632725,
+          "rs54OriginalSha256": "746067d6b0282c8e18332a6ec188939bea7d2f4560e4718c94fb4b7aff88193e",
+          "sha256Match": true,
+          "contentNote": null
+        }
+      ],
+      "comparisons": [
+        {
+          "field": "五月稿時點",
+          "kind": "text",
+          "claimed": "2027 first half 預計投產",
+          "original": "五月英文稿首段末句：The new panel line is expected to enter production in the first half of 2027.",
+          "match": true
+        },
+        {
+          "field": "八月技術文時點",
+          "kind": "text",
+          "claimed": "by the first quarter of 2027",
+          "original": "八月技術文正文第 4 段：The fully automated production line is expected to begin production by the first quarter of 2027.",
+          "match": true
+        },
+        {
+          "field": "八月技術文定位",
+          "kind": "text",
+          "claimed": "英文技術文章末兩段",
+          "original": "正文第 4 段（共 8 段）；末兩段未提時點",
+          "match": false
+        },
+        {
+          "field": "季度簡報",
+          "kind": "text",
+          "claimed": "全份季度簡報；未提供該線更精細的計畫",
+          "original": "2026Q3 法說簡報全份 15 頁未提面板級封裝或 310 mm",
+          "match": true
+        },
+        {
+          "field": "交集窗",
+          "kind": "date",
+          "claimed": "2027-01-01～2027-03-31",
+          "original": "2027 上半年 ∩ 2027 第一季以前 ＝ 2027 第一季",
+          "match": true
+        }
+      ],
+      "conclusion": "contradicted",
+      "conclusionZh": "不符",
+      "reason": "locator_mismatch",
+      "missing": [],
+      "notes": "是否同一里程碑：兩份原件講的是同一條 310 mm 自動化產線，用語都是開始生產（enter／begin production）；同一則五月新聞的官方中文版寫「預計將於 2027 年上半年投入量產」。八月文是具名作者的公司部落格，不是新聞稿，研究端可自行決定是否用它收窄期限。有無較新說法：日月光新聞室 2026 年列表八月後只有 10/13 PowerSiP 一則；產品頁（無日期）寫 expected to enter production in 2027；Q3 法說簡報未提。未查 MOPS 重大訊息全文。"
+    }
+  ],
+  "corrections": [
+    {
+      "assertion_id": "4/2344/factors/缺",
+      "item": "sources[0].locator",
+      "current": "PDF p.21、p.24，高容量 NOR Flash 展望及伺服器需求圖",
+      "proposed": "PDF p.21（高容量 NOR Flash 展望）、p.29–30（伺服器 NOR Flash 需求預測與 2027 容量組合）",
+      "basis": "p.24 是華邦 Flash 產品組合；需求圖在 p.29–30"
+    },
+    {
+      "assertion_id": "4/2344/factors/缺",
+      "item": "value.observation 用語",
+      "current": "簡報的需求圖屬市場估計",
+      "proposed": "簡報的伺服器 NOR 需求圖是華邦內部蒐集與估計（Winbond Internal Collected and Estimated）",
+      "basis": "p.29、p.30 來源標示",
+      "optional": true
+    },
+    {
+      "assertion_id": "10/3711/factors/轉",
+      "item": "sources[3711-ase-aug].locator",
+      "current": "技術文章末兩段，FOCoS 和 FOCoS-Bridge",
+      "proposed": "技術文章正文第 2 段與第 4 段，310 mm 平台支援 FOCoS 和 FOCoS-Bridge",
+      "basis": "正文共 8 段，末兩段未提 310 mm 或 FOCoS"
+    },
+    {
+      "assertion_id": "9/1560/factors/轉",
+      "item": "value.observation 口徑",
+      "current": "公司說 2 奈米用鑽石碟與先進封裝業務營收增加。",
+      "proposed": "公司說單一最大客戶的 2nm 鑽石碟營收增加 13.5%、先進封裝營收增加 57.3%（p.9 註明資料對象為單一最大客戶）。",
+      "basis": "p.9 備註"
+    },
+    {
+      "assertion_id": "9/1560/factors/轉",
+      "item": "value.observation 與 sources[0].locator",
+      "current": "另列研發項目包含先進封裝鑽石砂輪（定位 p.13）",
+      "proposed": "11/10 董事會通過購買新北市土地廠房，用於擴增鑽石碟產能及開發先進封裝鑽石砂輪新產品（PDF p.12）",
+      "basis": "p.12 近期重要事件；p.13 未提"
+    },
+    {
+      "assertion_id": "10/3711/catalyst",
+      "item": "sources[3711-ase-aug-direct].locator 與 judgment.sources 標籤",
+      "current": "英文技術文章末兩段",
+      "proposed": "英文技術文章正文第 4 段",
+      "basis": "by the first quarter of 2027 在第 4 段"
+    }
+  ],
+  "supplementaryChecks": [
+    {
+      "purpose": "查日月光 310 mm 產線有無較新說法",
+      "url": "https://ase.aseglobal.com/310x310/",
+      "retrievedAt": "2026-11-21T06:52:10+08:00",
+      "retrievedSha256": "96b82d7e832d58fcd900a3e4f50c448e9426fb4f5ee1bb0825a6b1167de0804e",
+      "finding": "產品頁無日期，寫 The new panel line is expected to enter production in 2027."
+    },
+    {
+      "purpose": "五月新聞官方中文版",
+      "url": "https://www.aseglobal.com/press-room-ch/310x310/",
+      "retrievedAt": "2026-11-21T06:52:13+08:00",
+      "retrievedSha256": "a031a0834d4b53cd3e664830b44845535f7db89ff2d03890f880b3be026c73a2",
+      "finding": "全新面板封裝產線預計將於 2027 年上半年投入量產。"
+    },
+    {
+      "purpose": "查日月光新聞室有無八月後的新稿",
+      "url": "https://www.aseglobal.com/press-room/",
+      "retrievedAt": "2026-11-21T06:52:16+08:00",
+      "retrievedSha256": "087e01017a6924e6d44b22e0c93e643d880b4d1b4589d9b471499bbb68639fe4",
+      "finding": "2026 年列表八月後只有 10/13 ASE Expands PowerSiP Platform 一則，與 310 mm 產線無關。"
+    }
+  ],
+  "carryoverCheck": [
+    {
+      "item": "minor 1：緯創前三季、昇陽薄化研發啟動、保瑞 Q4／2027 短缺用原件時窗，F1 標籤沿用 Q3",
+      "affects": [
+        "1/3231/factors/轉",
+        "9/8028/factors/轉",
+        "15/6472/factors/缺"
+      ],
+      "finding": "三欄 observation 寫的時窗（1–3Q26、2026 年、2026Q4 與 2027）都與原件一致；dataPeriod 2026Q3 是來源報告期。不改變值，不列不符；研究端若要讓標籤也帶主張時窗，可另加欄位。"
+    },
+    {
+      "item": "minor 2：華邦電 p.24 是 Flash 產品組合；中砂 p.9 營收敘述限最大客戶，新砂輪研發在 p.12",
+      "affects": [
+        "4/2344/factors/缺",
+        "9/1560/factors/轉"
+      ],
+      "finding": "兩點都回原件獨立確認屬實，是這兩欄判不符的原因之一；華邦需求圖正確頁為 p.29–30。"
+    },
+    {
+      "item": "minor 3：JC-100 引用條號與格式八之一屬個體財報",
+      "affects": [],
+      "finding": "16 欄都不引用 JC-100 或財報編製規定，不影響任何一欄。"
+    }
+  ]
+}
