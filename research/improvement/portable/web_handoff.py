@@ -85,7 +85,7 @@ def load_release(root=build.ROOT):
             "release_sha256": build.sha(receipt_raw), "package_sha256": build.sha(package)}
 
 
-def validate_checkpoint(data, release, step, actual, parent=None, *, replay_a03=()):
+def validate_checkpoint(data, release, step, actual, parent=None):
     errors = projection.checkpoint_errors(data)
     require(not errors, errors[0] if errors else "")
     require(data["projection"] == release["stamp"], "checkpoint_release_mismatch")
@@ -110,9 +110,6 @@ def validate_checkpoint(data, release, step, actual, parent=None, *, replay_a03=
         require(data["parent_checkpoint_id"] is None, "checkpoint_paused_parent")
         require(data["next_step"]["claim_id"] == projection.CLAIMS[3], "checkpoint_next_step")
 
-    row_a03 = data["findings"][2]
-    require(row_a03 == release["a03"] or intake.fingerprint(row_a03) in replay_a03,
-            "a03_attachment_attribution")
     for row in data["findings"]:
         code, sep, text = row["limitation"].partition(" ")
         gap = release["gaps"].get(code)
@@ -120,7 +117,17 @@ def validate_checkpoint(data, release, step, actual, parent=None, *, replay_a03=
                 and row["claim_id"] in gap["affected_claims"], "checkpoint_gap_code:" + row["claim_id"])
 
 
-def validate_pair(files, release, step, actual, parent=None, *, replay_a03=(), historical=False):
+def validate_a03(data, release, *, historical=False):
+    row = data["findings"][2]
+    # 舊回件可用當時已核對的算術表述。網站出件仍固定使用同版帳本原句。
+    historical_wording = historical and (
+        row["observation"], row["limitation"]
+    ) == ("摘要記載固定輸入的算術核對結果符合。",
+          "B-OFFICIAL-REV 缺官方營收原表與首次可用時間，固定輸入值仍待原件核實。")
+    require(row == release["a03"] or historical_wording, "a03_attachment_attribution")
+
+
+def validate_pair(files, release, step, actual, parent=None, *, historical=False):
     checkpoint, state = (decoded(files[name]) for name in PAIR)
     fields = ("schema checkpoint_id receipt_id checkpoint_sha256 original_sha256 received_at origin "
               "platform_identity projection research_adoption not_proven")
@@ -134,11 +141,12 @@ def validate_pair(files, release, step, actual, parent=None, *, replay_a03=(), h
             and bool(state["not_proven"]) and intake.timestamp(state["received_at"])
             and intake.matches(r"r-[a-f0-9]{32}", state["receipt_id"])
             and intake.matches(intake.SHA, state["original_sha256"]), "state_receipt_metadata")
-    validate_checkpoint(checkpoint, release, step, actual, parent, replay_a03=replay_a03)
+    validate_checkpoint(checkpoint, release, step, actual, parent)
     require(state["checkpoint_sha256"] == intake.fingerprint(checkpoint)
             and all(state[key] == checkpoint[key] for key in ("checkpoint_id", "projection", "origin")),
             "state_receipt_checkpoint_mismatch")
     if not historical:
+        validate_a03(checkpoint, release)
         require(checkpoint["platform"] == actual and state["original_sha256"] == build.sha(files[PAIR[0]])
                 and intake.encoded(checkpoint) == files[PAIR[0]] and intake.encoded(state) == files[PAIR[1]],
                 "state_receipt_not_candidate_bytes")
@@ -212,6 +220,7 @@ def make_delivery(release, step, run_id, findings, parent):
         checkpoint.update(parent_checkpoint_id=parent["checkpoint"]["checkpoint_id"],
                           read_ids=projection.CLAIMS, unread_ids=[], next_step=None)
     validate_checkpoint(checkpoint, release, step, checkpoint["platform"], parent["checkpoint"] if parent else None)
+    validate_a03(checkpoint, release)
     raw = intake.encoded(checkpoint)
     state = {"schema": STATE_SCHEMA, "checkpoint_id": checkpoint["checkpoint_id"],
              "receipt_id": "r-" + uuid.uuid4().hex, "checkpoint_sha256": build.sha(raw),
@@ -230,8 +239,12 @@ def run(args):
     require(args.platform == PLATFORM[step["side"]], "checkpoint_direction_platform_conflict")
     require(intake.matches(RUN_ID, args.run_id), "handoff_run_id")
     require(bool(args.parent) == step["parent"], "checkpoint_parent_required" if step["parent"] else "checkpoint_paused_parent")
+    require(intake.matches(intake.SHA, args.parent_expect) if args.parent else args.parent_expect is None,
+            "parent_fingerprint_required" if args.parent else "checkpoint_paused_parent")
     parent = verify_slot(args.parent.read_bytes(), release, pilot_autorun.STEPS[args.step - 2],
                          args.run_id) if args.parent else None
+    if parent:
+        require(parent["witness"]["delivery_sha256"] == args.parent_expect, "handoff_parent_readback_mismatch")
     if args.command == "inspect":
         build.write_delivery({"pilot.md": release["pilot_bytes"]}, args.out)
         return {"status": "inspected", "candidate": CANDIDATE,
@@ -253,7 +266,6 @@ def run(args):
         require(prior is not None, "checkpoint_findings_required")
     if prior:
         result = prior
-    if args.expect:
         require(result["witness"]["delivery_sha256"] == args.expect, "handoff_readback_mismatch")
     if not prior:
         require(args.out is not None, "new_output_directory_required")
@@ -275,12 +287,14 @@ def main():
     parser.add_argument("--run-id", required=True)
     for option in ("parent", "prior", "findings", "out"):
         parser.add_argument("--" + option, type=Path)
+    parser.add_argument("--parent-expect")
     parser.add_argument("--expect")
     args = parser.parse_args()
     try:
         if args.command == "inspect":
             require(args.out is not None and not (args.prior or args.findings or args.expect), "inspect_arguments")
-        require(not args.expect or (args.prior and intake.matches(intake.SHA, args.expect)), "readback_arguments")
+        require(intake.matches(intake.SHA, args.expect) if args.prior else args.expect is None,
+                "readback_fingerprint_required" if args.prior else "readback_arguments")
         print(intake.encoded(run(args)).decode(), end="")
     except ValueError as exc:
         # 錯誤輸出只留穩定代碼，來件文字與本機路徑保留在原處。

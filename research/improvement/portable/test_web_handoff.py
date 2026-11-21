@@ -40,7 +40,7 @@ class HistoricalTests(unittest.TestCase):
                          {name: item["sha256"] for name, item in fixture["files"].items()})
         return files
 
-    def test_rs49_four_originals_and_rs56_verified_replay(self):
+    def test_rs49_and_rs56_replay_separates_intake_from_a03_attribution(self):
         parents = {}
         for index, number in enumerate((1, 2, 3, 4, 4)):
             with self.subTest(commit=ORIGINALS[index]):
@@ -48,18 +48,22 @@ class HistoricalTests(unittest.TestCase):
                 original = json.loads(files["checkpoint.json"])
                 state = json.loads(files["state-receipt.json"])
                 parent = parents.get(number - 1) if number in (2, 4) else None
-                # 僅歷史回放鎖原 A-03 舊句。正向的顯示精度說法沒有升級成候選規則。
-                a03 = intake.fingerprint(original["findings"][2])
                 result, _ = web.validate_pair(files, self.release, STEPS[number - 1], state["platform"],
-                                              parent, replay_a03=(a03,), historical=True)
+                                              parent, historical=True)
                 self.assertEqual(result, original)
                 self.assertEqual(len(result["read_ids"]), 6 if parent else 3)
                 if parent:
                     self.assertEqual(result["findings"][:3], parent["findings"])
                 else:
                     parents[number] = result
-                print(f"{ORIGINALS[index]} step {number} received {len(result['read_ids'])}/6 "
-                      "(historical CLI fixture)")
+                if number in (1, 2):
+                    with self.assertRaisesRegex(ValueError, "^a03_attachment_attribution$"):
+                        web.validate_a03(result, self.release, historical=True)
+                    attribution = "A-03 歸因拒絕"
+                else:
+                    web.validate_a03(result, self.release, historical=True)
+                    attribution = "A-03 通過"
+                print(f"{ORIGINALS[index]} step {number} received {len(result['read_ids'])}/6 · {attribution}")
 
     def test_rs56_old_parent_a03_rejected_even_when_hashes_match(self):
         path = build.ROOT / web.RELEASE.parent.parent / "handoffs" / OLD_PARENT
@@ -72,7 +76,7 @@ class HistoricalTests(unittest.TestCase):
         self.assertEqual(pilot_projection.checkpoint_errors(before), [])
         self.assertEqual(state["checkpoint_sha256"], intake.fingerprint(before))
         with self.assertRaisesRegex(ValueError, "^a03_attachment_attribution$"):
-            web.validate_pair(files, self.release, STEPS[2], "ChatGPT", historical=True)
+            web.validate_a03(before, self.release, historical=True)
         print("350db0c 舊核件通過格式及 checkpoint 指紋，候選拒絕 a03_attachment_attribution")
 
     def test_old_direction_and_missing_code_block(self):
@@ -132,19 +136,26 @@ class CandidateTests(unittest.TestCase):
         paused = stopped / "handoff.txt"
         parent = folder / "parent.txt"
         parent.write_bytes(b"\n```text\n" + paused.read_bytes().replace(b"\n", b"\n\n") + b"```\n")
-        continued = self.call(tool, "inspect", first + 1, receiver, "--parent", parent, "--out", folder / "pilot2")
+        anchored_parent = ("--parent", parent, "--parent-expect", ready["output"]["delivery_sha256"])
+        self.call(tool, "inspect", first + 1, receiver, "--parent", parent, "--out", folder / "pilot2",
+                  error="parent_fingerprint_required")
+        continued = self.call(tool, "inspect", first + 1, receiver, *anchored_parent, "--out", folder / "pilot2")
         self.assertEqual(continued["parent"], ready["output"])
         self.assertEqual(continued["new_claim_ids"], pilot_projection.CLAIMS[3:])
+        manual = self.call(tool, "inspect", first + 1, receiver, "--parent", paused,
+                           "--parent-expect", ready["output"]["delivery_sha256"], "--out", folder / "manual")
+        self.assertEqual(continued, manual)
         complete = folder / "complete"
         findings2 = self.draft(folder, "second", (
             self.finding(3, "B-CUSTOMER"), self.finding(4, "B-FORECAST"), self.finding(5, "B-FORECAST")))
-        done = self.call(tool, "prepare", first + 1, receiver, "--parent", parent, "--findings", findings2,
+        done = self.call(tool, "prepare", first + 1, receiver, *anchored_parent, "--findings", findings2,
                          "--out", complete)
         self.assertEqual(done["read_ids"], pilot_projection.CLAIMS)
         checkpoint = json.loads((complete / "checkpoint.json").read_bytes())
         old = json.loads((stopped / "checkpoint.json").read_bytes())
         self.assertEqual(checkpoint["findings"][:3], old["findings"])
-        with_prior = ("--parent", parent, "--prior", complete / "handoff.txt")
+        with_prior = (*anchored_parent, "--prior", complete / "handoff.txt")
+        self.call(tool, "prepare", first + 1, receiver, *with_prior, error="readback_fingerprint_required")
         reused = self.call(tool, "prepare", first + 1, receiver, *with_prior, "--findings", findings2,
                            "--expect", done["output"]["delivery_sha256"])
         self.assertEqual(reused["status"], "duplicate")
@@ -153,15 +164,36 @@ class CandidateTests(unittest.TestCase):
             self.finding(3, "B-CUSTOMER", "另一筆觀察。"), self.finding(4, "B-FORECAST"),
             self.finding(5, "B-FORECAST")))
         self.call(tool, "prepare", first + 1, receiver, *with_prior, "--findings", changed,
+                  "--expect", done["output"]["delivery_sha256"],
                   error="same_id_different_content_or_repeated_item_id")
+        alternate = folder / "same-id-alternate"
+        self.call(tool, "prepare", first + 1, receiver, *anchored_parent, "--findings", changed,
+                  "--out", alternate)
+        self.call(tool, "prepare", first + 1, receiver, *anchored_parent, "--prior", alternate / "handoff.txt",
+                  "--expect", done["output"]["delivery_sha256"], error="handoff_readback_mismatch")
+
+        # 整組重新封裝仍可能自洽。期望指紋來自送出端聊天，不能接受同-ID 替代品。
+        changed_parent = self.draft(folder, "changed-parent", (
+            self.finding(0, "B-OFFICIAL-REV", "停點遭換成另一件。"),
+            self.finding(1, "B-CUSTOMER"), inspected["a03"]))
+        substitute = folder / "substitute"
+        self.call(tool, "prepare", first, sender, "--findings", changed_parent, "--out", substitute)
+        original_parent = parent.read_bytes()
+        parent.write_bytes((substitute / "handoff.txt").read_bytes())
+        self.call(tool, "inspect", first + 1, receiver, *anchored_parent, "--out", folder / "bad",
+                  error="handoff_parent_readback_mismatch")
+        self.call(tool, "prepare", first + 1, receiver, *anchored_parent, "--findings", findings2,
+                  "--out", folder / "bad", error="handoff_parent_readback_mismatch")
+        parent.write_bytes(original_parent)
         lines = parent.read_bytes().splitlines()
         line = next(i for i, raw in enumerate(lines) if raw.startswith(b"RS57-DATA"))
         lines[line] = lines[line][:14] + bytes([65 if lines[line][14] != 65 else 66]) + lines[line][15:]
         parent.write_bytes(b"\n".join(lines))
-        self.call(tool, "inspect", first + 1, receiver, "--parent", parent, "--out", folder / "bad",
+        self.call(tool, "inspect", first + 1, receiver, *anchored_parent, "--out", folder / "bad",
                   error="handoff_sha256")
         self.assertFalse((folder / "bad").exists())
         print(f"{sender} → {receiver}: 3/6 → 6/6，原樣保留父三筆，重送重用，改件與破損拒絕（離線）")
+        print("同 ID 自洽替代品：父件 handoff_parent_readback_mismatch；重試件 handoff_readback_mismatch")
 
     def finding(self, index, code, observation="固定測試回件。"):
         return {"claim_id": pilot_projection.CLAIMS[index], "observation": observation,
@@ -184,6 +216,15 @@ class CandidateTests(unittest.TestCase):
         forged = web.transport(bad, None, self.release)
         with self.assertRaisesRegex(ValueError, "^state_receipt_checkpoint_mismatch$"):
             web.verify_slot(forged, self.release, STEPS[0], RUN)
+        bad = copy.copy(pair)
+        checkpoint = json.loads(bad["checkpoint.json"])
+        checkpoint["findings"][2]["observation"] = "附件記載，固定同一組輸入時，年減幅算式與顯示精度一致。"
+        bad["checkpoint.json"] = intake.encoded(checkpoint)
+        state = json.loads(bad["state-receipt.json"])
+        state["checkpoint_sha256"] = state["original_sha256"] = intake.fingerprint(checkpoint)
+        bad["state-receipt.json"] = intake.encoded(state)
+        with self.assertRaisesRegex(ValueError, "^a03_attachment_attribution$"):
+            web.verify_slot(web.transport(bad, None, self.release), self.release, STEPS[0], RUN)
         wrong_release = dict(self.release, release_sha256="b" * 64)
         with self.assertRaisesRegex(ValueError, "^handoff_candidate_version_or_files$"):
             web.verify_slot(files["handoff.txt"], wrong_release, STEPS[0], RUN)
