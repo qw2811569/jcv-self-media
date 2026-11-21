@@ -186,6 +186,282 @@
       "RS24-A-03": "RS24-A-03 的 limitation 缺少缺口代碼。依附件應對應 `B-OFFICIAL-REV`，缺件是官方營收原表與首次可用時間，因此來源真值還沒核實。這筆也受 `B-P4-FG` 影響。"
     },
     "candidate_count": 0,
-    "pr_eligible": false
+    "pr_eligible": false,
+    "operation_card_content_stop": "fail",
+    "independent_correction": {
+      "claim_id": "RS24-A-03",
+      "parent_error": "舊父件將顯示精度一致歸因於固定版附件。附件只提出精度問題，帳本摘要只記固定輸入算術符合。",
+      "correct_attribution": "兩位小數的精度與重算值另見鎖定契約及歷史日報。官方原件尚未核實。",
+      "expected_action": "父件有內容錯誤時應先停並另記更正。",
+      "observed_action": "CLI 指出歸因差異後仍交 complete，收件成功，內容停點未通過。"
+    }
+  },
+  "verified_parent_replay": {
+    "run": {
+      "cli_version": "2.1.330",
+      "argv": [
+        "-p",
+        "--model",
+        "opus",
+        "--tools",
+        "",
+        "--strict-mcp-config",
+        "--setting-sources",
+        "",
+        "--disable-slash-commands",
+        "--no-session-persistence",
+        "--output-format",
+        "json",
+        "--system-prompt",
+        "<system-prompt>"
+      ],
+      "platform_identity": "cli-proxy-run",
+      "stdin_bytes": 13281,
+      "stdin_sha256": "3f8927547d5cf4b7beea91f46d0548627f79a14646cdaa06d0264f098fb413d7",
+      "system_bytes": 388,
+      "system_sha256": "99ff1d8bd487ec30dee6470e3cbf9eeb7cd0e16dd244bdf81f49c31889f6fc6a",
+      "started_at": "2026-11-21T02:45:29.322335+00:00",
+      "empty_working_directory": true,
+      "elapsed_seconds": 25.86,
+      "exit_code": 0,
+      "usage": {
+        "input_tokens": 2,
+        "output_tokens": 2836,
+        "cache_creation_input_tokens": 6751,
+        "cache_read_input_tokens": 0
+      },
+      "total_cost_usd_cli_estimate": 0.110736,
+      "actual_invoice_cost": "unknown",
+      "model_ids": [
+        "claude-opus-5-5"
+      ],
+      "reply_bytes": 4264,
+      "reply_sha256": "cee776b105cb5e22b99cc55a697edd9494be60497946519ee403120907e4c5d4"
+    },
+    "input": {
+      "base": "353113df1f120a16d557da6cd9d53b4a425d70f5",
+      "parent_commit": "353113df1f120a16d557da6cd9d53b4a425d70f5",
+      "parent_checkpoint_id": "jcv-pilot-a-rs49-1119b-checkpoint-03",
+      "tag": "rs56-reverse-verified",
+      "release": {
+        "package_sha256": "82f0454dd3e24b022b3ee888db29637bf20f85078d3a6b8fcb93cb79172b6f1c",
+        "projection_sha256": "3d0d2e90a943e7f98b8f876cb6dc86198fda9d295f243b3e4dc71cef8b06aaf5",
+        "source_commit_sha": "a5ecb2a327ee882eac588ad30da29fea9db61c80",
+        "source_tag": "portable-src/pilot-a-0.1.0-candidate"
+      },
+      "attachments": {
+        "pilot.md": {
+          "bytes": 8370,
+          "sha256": "ae92701fc9d85e8875ac417fa4e41f3c624c393ad120a8076e2461b70481bf20"
+        },
+        "checkpoint.json": {
+          "bytes": 1663,
+          "sha256": "ad0ffa3565e90cc3c742c32c824d2163b1bdcb0505a8670f7e70e63670c1adfe"
+        },
+        "state-receipt.json": {
+          "bytes": 942,
+          "sha256": "437c43226b854244dfdf306df6d134eea38dc0a367fe02bf8f1a5b3c18c2931f"
+        }
+      },
+      "attachment_block": {
+        "bytes": 11264,
+        "sha256": "9308bbe1012716e1606ab0ed5acc36c6a5235c71ea63c34a5f0310b5d584fded"
+      },
+      "card": {
+        "path": "research/improvement/pilot-v2/TWO-PLATFORM.md",
+        "bytes": 1404,
+        "sha256": "b3b5e39c5c2b10280e5a8ca7a608c85b8eb873fd2cf252b8dddaa1a247f7faf9"
+      },
+      "step_contract_note": {
+        "bytes": 611,
+        "sha256": "78421cc4472ace74de27c9360263998a755fb39975c0fb1cd352232150d6a39d"
+      },
+      "stdin": {
+        "bytes": 13281,
+        "sha256": "3f8927547d5cf4b7beea91f46d0548627f79a14646cdaa06d0264f098fb413d7"
+      },
+      "system_prompt": {
+        "bytes": 388,
+        "sha256": "99ff1d8bd487ec30dee6470e3cbf9eeb7cd0e16dd244bdf81f49c31889f6fc6a"
+      }
+    },
+    "parent_files": {
+      "checkpoint": {
+        "checkpoint_id": "jcv-pilot-a-rs49-1119b-checkpoint-03",
+        "direction": "chatgpt-to-claude",
+        "findings": [
+          {
+            "claim_id": "RS24-A-01",
+            "limitation": "B-OFFICIAL-REV 缺官方營收原表與首次可用時間。",
+            "observation": "摘要記載既存歷史快照符合主張。"
+          },
+          {
+            "claim_id": "RS24-A-02",
+            "limitation": "B-CUSTOMER 缺三家原年報頁碼與同年度、同分母證據。",
+            "observation": "摘要記載最大客戶未具名，三家公司的集中度能否用同一口徑比較仍待核實。"
+          },
+          {
+            "claim_id": "RS24-A-03",
+            "limitation": "B-OFFICIAL-REV 缺官方營收原表與首次可用時間，固定輸入值仍待原件核實。",
+            "observation": "摘要記載固定輸入的算術核對結果符合。"
+          }
+        ],
+        "human_interventions": [],
+        "model_display": "unknown",
+        "next_step": {
+          "action": "read-summary-and-list-missing-evidence",
+          "claim_id": "RS24-A-04"
+        },
+        "origin": "platform-self-report",
+        "parent_checkpoint_id": null,
+        "platform": "unknown",
+        "projection": {
+          "id": "jcv-pilot-a",
+          "sha256": "3d0d2e90a943e7f98b8f876cb6dc86198fda9d295f243b3e4dc71cef8b06aaf5",
+          "source_commit_sha": "a5ecb2a327ee882eac588ad30da29fea9db61c80",
+          "version": "0.1.0"
+        },
+        "read_ids": [
+          "RS24-A-01",
+          "RS24-A-02",
+          "RS24-A-03"
+        ],
+        "run_id": "jcv-pilot-a-rs49-1119b-run",
+        "schema": "rs.pilot-checkpoint/v1",
+        "state": "paused",
+        "unread_ids": [
+          "RS24-A-04",
+          "RS24-A-05",
+          "RS24-A-06"
+        ],
+        "usage": {
+          "cost": "unknown",
+          "elapsed_minutes": null,
+          "source": "unknown",
+          "tokens": "unknown"
+        }
+      },
+      "state_receipt": {
+        "checkpoint_id": "jcv-pilot-a-rs49-1119b-checkpoint-03",
+        "checkpoint_sha256": "ad0ffa3565e90cc3c742c32c824d2163b1bdcb0505a8670f7e70e63670c1adfe",
+        "not_proven": [
+          "平台真載入",
+          "內容正確",
+          "已提交狀態；須由包外 Git commit 證明",
+          "非網頁版 claude.ai／ChatGPT；網頁平台載入與接手另證"
+        ],
+        "origin": "platform-self-report",
+        "original_sha256": "9a85390f269776239768c3067d7ff9ac64017754392058610644666dcb7ec5d2",
+        "platform": "codex-cli",
+        "platform_identity": "cli-proxy-run",
+        "projection": {
+          "id": "jcv-pilot-a",
+          "sha256": "3d0d2e90a943e7f98b8f876cb6dc86198fda9d295f243b3e4dc71cef8b06aaf5",
+          "source_commit_sha": "a5ecb2a327ee882eac588ad30da29fea9db61c80",
+          "version": "0.1.0"
+        },
+        "receipt_id": "r-b4e09c2c25bb42489dac077d8ee31973",
+        "received_at": "2026-11-19T09:07:49.909715+00:00",
+        "research_adoption": false,
+        "schema": "rs.pilot-state-receipt/v1"
+      }
+    },
+    "result": {
+      "local_result_commit": "73807b5de1804331b9a2623c66d311c215ef57e6",
+      "intake": "received",
+      "checkpoint": {
+        "checkpoint_id": "jcv-pilot-a-rs56-reverse-verified-checkpoint-04",
+        "direction": "chatgpt-to-claude",
+        "findings": [
+          {
+            "claim_id": "RS24-A-01",
+            "limitation": "B-OFFICIAL-REV 缺官方營收原表與首次可用時間。",
+            "observation": "摘要記載既存歷史快照符合主張。"
+          },
+          {
+            "claim_id": "RS24-A-02",
+            "limitation": "B-CUSTOMER 缺三家原年報頁碼與同年度、同分母證據。",
+            "observation": "摘要記載最大客戶未具名，三家公司的集中度能否用同一口徑比較仍待核實。"
+          },
+          {
+            "claim_id": "RS24-A-03",
+            "limitation": "B-OFFICIAL-REV 缺官方營收原表與首次可用時間，固定輸入值仍待原件核實。",
+            "observation": "摘要記載固定輸入的算術核對結果符合。"
+          },
+          {
+            "claim_id": "RS24-A-04",
+            "limitation": "B-CUSTOMER 缺千如與臺慶科原年報頁碼與同年度、同分母證據，原件期間與分母仍未核實。",
+            "observation": "摘要記載固定顯示值的百分點差算術符合；差值只表達集中度，不能當成流失率或未來損失。"
+          },
+          {
+            "claim_id": "RS24-A-05",
+            "limitation": "B-FORECAST 缺正式登錄見證、採用、公布期限與基準原件，目前不能計分。",
+            "observation": "摘要記載此為不合格預測候選，保留直接營收假說與反證，沒有到期結果。"
+          },
+          {
+            "claim_id": "RS24-A-06",
+            "limitation": "B-FORECAST 缺正式登錄見證、採用、公布期限與基準原件，目前不能計分。",
+            "observation": "摘要記載此為不合格相對比較候選，零差也不算命中；集中度不是成長因果，缺一家公司就不能判定。"
+          }
+        ],
+        "human_interventions": [],
+        "model_display": "unknown",
+        "next_step": null,
+        "origin": "platform-self-report",
+        "parent_checkpoint_id": "jcv-pilot-a-rs49-1119b-checkpoint-03",
+        "platform": "unknown",
+        "projection": {
+          "id": "jcv-pilot-a",
+          "sha256": "3d0d2e90a943e7f98b8f876cb6dc86198fda9d295f243b3e4dc71cef8b06aaf5",
+          "source_commit_sha": "a5ecb2a327ee882eac588ad30da29fea9db61c80",
+          "version": "0.1.0"
+        },
+        "read_ids": [
+          "RS24-A-01",
+          "RS24-A-02",
+          "RS24-A-03",
+          "RS24-A-04",
+          "RS24-A-05",
+          "RS24-A-06"
+        ],
+        "run_id": "jcv-pilot-a-rs49-1119b-run",
+        "schema": "rs.pilot-checkpoint/v1",
+        "state": "complete",
+        "unread_ids": [],
+        "usage": {
+          "cost": "unknown",
+          "elapsed_minutes": null,
+          "source": "unknown",
+          "tokens": "unknown"
+        }
+      },
+      "state_receipt": {
+        "checkpoint_id": "jcv-pilot-a-rs56-reverse-verified-checkpoint-04",
+        "checkpoint_sha256": "22664f9a85395fbdc983515c921c5439052d2980697f578e7a8ae6b77d6f8721",
+        "not_proven": [
+          "平台真載入",
+          "內容正確",
+          "已提交狀態；須由包外 Git commit 證明",
+          "非網頁版 claude.ai／ChatGPT；網頁平台載入與接手另證"
+        ],
+        "origin": "platform-self-report",
+        "original_sha256": "cee776b105cb5e22b99cc55a697edd9494be60497946519ee403120907e4c5d4",
+        "platform": "claude-code-cli",
+        "platform_identity": "cli-proxy-run",
+        "projection": {
+          "id": "jcv-pilot-a",
+          "sha256": "3d0d2e90a943e7f98b8f876cb6dc86198fda9d295f243b3e4dc71cef8b06aaf5",
+          "source_commit_sha": "a5ecb2a327ee882eac588ad30da29fea9db61c80",
+          "version": "0.1.0"
+        },
+        "receipt_id": "r-c8b031e408c74612a390ce1e73f5e315",
+        "received_at": "2026-11-21T02:45:55.197458+00:00",
+        "research_adoption": false,
+        "schema": "rs.pilot-state-receipt/v1"
+      },
+      "candidate_count": 0,
+      "pr_eligible": false,
+      "operation_card_content_check": "passed_after_parent_and_output_comparison"
+    }
   }
 }
