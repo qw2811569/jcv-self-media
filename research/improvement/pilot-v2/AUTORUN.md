@@ -1,5 +1,7 @@
 # 兩平台試用自動重跑操作卡（RS-41）
 
+> RS-57 的網站交接候選見 [Google Drive 收件匣操作卡](web-inbox/README.md)。本頁供歷史 CLI 工程回放。
+
 之後重複測試不再找本人手貼：Assistant 一條命令，用本機官方 CLI 把[四步試用](TWO-PLATFORM.md)重跑一遍，每步收件、匯出、提交到一條新的本機分支。CLI 代跑不是網頁版，結果全部標 `cli-proxy-run`，只能當工程與流程證據，不能當 claude.ai／ChatGPT 平台真載入或本人操作的證據。不用程式操作 claude.ai／chatgpt.com 網頁（兩家條款不允許），只用官方 CLI。
 
 ## 一條命令
