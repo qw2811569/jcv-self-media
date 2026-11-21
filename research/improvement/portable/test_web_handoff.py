@@ -171,6 +171,25 @@ class CandidateTests(unittest.TestCase):
                   "--out", alternate)
         self.call(tool, "prepare", first + 1, receiver, *anchored_parent, "--prior", alternate / "handoff.txt",
                   "--expect", done["output"]["delivery_sha256"], error="handoff_readback_mismatch")
+        # 舊 Drive 件查不到時，重送只能用原檔及原指紋，不能再跑草稿或產檔。
+        for step, platform, ancestry, delivery, audit in (
+            (first, sender, (), stopped, ready), (first + 1, receiver, anchored_parent, complete, done),
+        ):
+            expected = ("--expect", audit["output"]["delivery_sha256"])
+            original = ("--original", delivery / "handoff.txt")
+            before = (delivery / "handoff.txt").read_bytes()
+            resent = self.call(tool, "resend", step, platform, *ancestry, *original, *expected)
+            self.assertEqual(resent["status"], "resend_verified")
+            self.assertEqual(resent["output"], audit["output"])
+            self.assertEqual((delivery / "handoff.txt").read_bytes(), before)
+            self.call(tool, "resend", step, platform, *ancestry, *expected,
+                      error="resend_original_required_without_draft_or_output")
+            self.call(tool, "resend", step, platform, *ancestry, *original, *expected, "--findings", changed,
+                      error="resend_original_required_without_draft_or_output")
+            self.call(tool, "resend", step, platform, *ancestry, *original,
+                      error="readback_fingerprint_required")
+        self.call(tool, "resend", first + 1, receiver, *anchored_parent, "--original", alternate / "handoff.txt",
+                  "--expect", done["output"]["delivery_sha256"], error="handoff_readback_mismatch")
 
         # 整組重新封裝仍可能自洽。期望指紋來自送出端聊天，不能接受同-ID 替代品。
         changed_parent = self.draft(folder, "changed-parent", (
@@ -194,6 +213,7 @@ class CandidateTests(unittest.TestCase):
         self.assertFalse((folder / "bad").exists())
         print(f"{sender} → {receiver}: 3/6 → 6/6，原樣保留父三筆，重送重用，改件與破損拒絕（離線）")
         print("同 ID 自洽替代品：父件 handoff_parent_readback_mismatch；重試件 handoff_readback_mismatch")
+        print("找不到舊件：只重送原交接檔，無原檔、無原指紋、帶新稿均拒絕")
 
     def finding(self, index, code, observation="固定測試回件。"):
         return {"claim_id": pilot_projection.CLAIMS[index], "observation": observation,

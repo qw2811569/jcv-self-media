@@ -251,7 +251,10 @@ def run(args):
                 "new_claim_ids": projection.CLAIMS[3:] if parent else projection.CLAIMS[:3],
                 "a03": None if parent else release["a03"], "parent": parent["witness"] if parent else None,
                 "pilot_sha256": build.sha(release["pilot_bytes"]), "projection": release["stamp"]}
-    prior = verify_slot(args.prior.read_bytes(), release, step, args.run_id, parent) if args.prior else None
+    prior_path = args.original if args.command == "resend" else args.prior
+    prior = verify_slot(prior_path.read_bytes(), release, step, args.run_id, parent) if prior_path else None
+    if prior:
+        require(prior["witness"]["delivery_sha256"] == args.expect, "handoff_readback_mismatch")
     draft = decoded(args.findings.read_bytes()) if args.findings else None
     if args.findings:
         require(pilot.exact(draft, "findings") and isinstance(draft["findings"], list),
@@ -266,11 +269,12 @@ def run(args):
         require(prior is not None, "checkpoint_findings_required")
     if prior:
         result = prior
-        require(result["witness"]["delivery_sha256"] == args.expect, "handoff_readback_mismatch")
-    if not prior:
+        status = "resend_verified" if args.command == "resend" else "duplicate"
+    else:
         require(args.out is not None, "new_output_directory_required")
         build.write_delivery(files, args.out)
-    return {"status": "duplicate" if prior else "prepared", "candidate": CANDIDATE,
+        status = "prepared"
+    return {"status": status, "candidate": CANDIDATE,
             "step": step["n"], "run_id": args.run_id, "platform": args.platform,
             "projection": release["stamp"], "pilot_sha256": build.sha(release["pilot_bytes"]),
             "package_sha256": release["package_sha256"], "release_receipt_sha256": release["release_sha256"],
@@ -281,11 +285,11 @@ def run(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("inspect", "prepare"))
+    parser.add_argument("command", choices=("inspect", "prepare", "resend"))
     parser.add_argument("--step", type=int, choices=range(1, 5), required=True)
     parser.add_argument("--platform", choices=intake.WEB_PLATFORMS, required=True)
     parser.add_argument("--run-id", required=True)
-    for option in ("parent", "prior", "findings", "out"):
+    for option in ("parent", "prior", "original", "findings", "out"):
         parser.add_argument("--" + option, type=Path)
     parser.add_argument("--parent-expect")
     parser.add_argument("--expect")
@@ -293,8 +297,14 @@ def main():
     try:
         if args.command == "inspect":
             require(args.out is not None and not (args.prior or args.findings or args.expect), "inspect_arguments")
-        require(intake.matches(intake.SHA, args.expect) if args.prior else args.expect is None,
-                "readback_fingerprint_required" if args.prior else "readback_arguments")
+        if args.command == "resend":
+            require(args.original is not None and not (args.prior or args.findings or args.out),
+                    "resend_original_required_without_draft_or_output")
+        else:
+            require(args.original is None, "original_only_for_resend")
+        fingerprint_required = bool(args.prior or args.original)
+        require(intake.matches(intake.SHA, args.expect) if fingerprint_required else args.expect is None,
+                "readback_fingerprint_required" if fingerprint_required else "readback_arguments")
         print(intake.encoded(run(args)).decode(), end="")
     except ValueError as exc:
         # 錯誤輸出只留穩定代碼，來件文字與本機路徑保留在原處。

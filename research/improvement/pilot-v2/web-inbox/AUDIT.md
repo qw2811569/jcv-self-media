@@ -10,7 +10,7 @@
   "website": "<claude.ai 或 ChatGPT>",
   "model_display": "unknown",
   "used_route": "<google_doc 或 manual_file>",
-  "result": "<read_back、reused、manual_file、blocked>",
+  "result": "<read_back、reused、resent、manual_file、blocked>",
   "blocked_reason": null,
   "started_at": "unknown",
   "finished_at": "unknown",
@@ -36,7 +36,7 @@
 }
 ```
 
-`parent` 和 `output` 都包含 checkpoint ID、checkpoint canonical JSON 指紋、解出的交接內容指紋，以及 `checkpoint.json`、`state-receipt.json` 兩個附件各自的原始 bytes 指紋。`parent_expected_delivery_sha256` 從送出端原聊天取得。`prewrite_delivery_sha256` 從本次寫前工具回傳取得。只有官方連接器讀回同一文件並跑 `--expect` 成功，才填 `readback_delivery_sha256`。手搬保留接手端核父件的輸出和原生失敗原因，寫入欄留空。曾中斷的回件連同原因留存，別用下一次成功覆蓋。
+`parent` 和 `output` 都包含 checkpoint ID、checkpoint canonical JSON 指紋、解出的交接內容指紋，以及 `checkpoint.json`、`state-receipt.json` 兩個附件各自的原始 bytes 指紋。`parent_expected_delivery_sha256` 從送出端原聊天取得。`prewrite_delivery_sha256` 從原寫前工具回傳取得。只有官方連接器讀回同一文件並跑 `--expect` 成功，才填 `readback_delivery_sha256`。重送另外保留 `resend_verified` 和原檔定位。手搬保留接手端核父件的輸出和原生失敗原因，寫入欄留空。曾中斷的回件連同原因留存，別用下一次成功覆蓋。
 
 Assistant **事後**才抽查。拿到同版候選、接手原始輸入、父件和文件讀回原文，再按操作指示用 `prepare --prior` 與 `--expect` 重算。接手另加 `--parent`、`--parent-expect`，用原聊天獨立保留的指紋對照實際工具回傳與父三筆內容。抽查才發現錯誤時另記修正並停用該候選件。任何原件或原生操作紀錄缺失，保留 `unknown`。若要送進研究正本，另外走 [INTAKE](../../portable/INTAKE.md) 與 [RS-40 原件核實](../../portable/VERIFICATION.md)，沿用原版審查與採用權。
 
