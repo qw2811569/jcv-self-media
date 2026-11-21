@@ -72,3 +72,15 @@ RS-25 開工圖索引檢查確認 portable 在已安裝索引範圍外，所以�
 | U15 交裁示及查核 | 在既有 README 提供入口，收尾報告列 L1～L4、兩種操作的時間／搬運／成本、D6–7 門檻與可選方案。沿用 RS-40 的獨立核實，沒有可採候選就交空集合。跑專案檢查與獨立複審，交單一 proof。 |
 
 本票只加收尾報告與新回放收據，更新 PLAN 與 README。舊包、鎖定事件及歷史回件保留原樣。CLI 受阻就保留失敗收據，網頁登入、上傳與補驗由本人依裁示操作。工作樹的 shared-context 檢查遇到唯讀鎖，交 Assistant 外層代跑。
+
+## RS-57 網頁交接候選
+
+本人於 2026-11-21（星期六）否決以開發機代跑作日常交接。網站用各自的程式環境核件，再經官方連接器把候選存檔寫回私密收件匣。開發機只做開發、固定樣本驗證和事後抽查。
+
+| 單位 | 檔案與行為 | 驗收和退回方式 |
+| --- | --- | --- |
+| U16 查讀寫與交接入口 | `web-inbox/PLATFORMS.md` 查方案、Google Drive、Notion、GitHub 與專案檔案。以 Google Drive 裡的 Google 文件傳同一份可驗文字。 | 官方文件附讀取日。帳號、權限、完整文字進程式及雙向寫後讀回留一次實測。缺能力時用同一個可下載檔搬一次。 |
+| U17 自核及出件 | `portable/web_handoff.py`、候選包與操作卡。沿用 intake、投影及 autorun 規格。驗放在同個收件匣的父件、指定方向與版次、分母、缺口代碼及父 findings，再出同 schema 存檔和收據。 | 同件重送讀回原件，同一交接步另有內容、父件漂移或核件失敗就停。固定包、舊回件、鎖定事件不動，撤回時停用候選操作卡。 |
+| U18 本機回放與交付 | 固定用 RS-49／56 回件及負件跑候選邏輯，做本人操作卡、Assistant 抽查格式及 Herdr proof。 | 重播好件、A-03 錯誤歸因、錯方向、缺碼，並跑 `npm run verify:research`。用本機證據交指定 reviewer，實際平台及本人搬運時間仍待驗。 |
+
+操作卡候選入口見 [web-inbox/README.md](web-inbox/README.md)。發布前請 Assistant 外層代跑 `python3 /home/chenkuichen/.config/jcv-development/shared-context.py check`，回填 revision 與結果，工作樹沙箱無法取得共用鎖。

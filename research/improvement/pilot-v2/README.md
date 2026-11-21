@@ -1,6 +1,6 @@
 # 主題 A 離線帳本
 
-日常入口與 v2 試點結果見 [RS-56 裁示表](reports/rs56-closeout.md)。要重跑可從 [官方 CLI 操作卡](AUTORUN.md) 開始。需要網站原生證據時，依裁示表只補缺證步驟。
+本人已否決日常使用開發機代跑。網站接手的新版試用入口見 [RS-57 Google Drive 收件匣操作卡](web-inbox/README.md)。v2 歷史試點結果見 [RS-56 收尾報告](reports/rs56-closeout.md)，需要回放歷史對照時可查 [官方 CLI 操作卡](AUTORUN.md)。
 
 六筆契約可用 ID 查詢：兩筆事實、兩筆算式、兩筆 forecast 候選；正式預測登錄尚未成立。一組真 P4 歷史 F 已獨立重算通過，完整 G 缺件已核實。RS-26 已製作固定來源的 `jcv-pilot-a 0.1.0-candidate`，完成兩方向本機樣本收件與提交讀回。包、指紋、樣本及限制見 [RS-26 交付索引](RS26-DELIVERY.md)；來源準備歷程見 [RS-25 接續說明](RS25-OPERATIONS.md)。
 
