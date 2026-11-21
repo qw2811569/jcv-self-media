@@ -142,13 +142,18 @@ class CandidateTests(unittest.TestCase):
         continued = self.call(tool, "inspect", first + 1, receiver, *anchored_parent, "--out", folder / "pilot2")
         self.assertEqual(continued["parent"], ready["output"])
         self.assertEqual(continued["new_claim_ids"], pilot_projection.CLAIMS[3:])
-        manual = self.call(tool, "inspect", first + 1, receiver, "--parent", paused,
-                           "--parent-expect", ready["output"]["delivery_sha256"], "--out", folder / "manual")
+        truncated = folder / "drive-summary.txt"
+        truncated.write_text("連接器只回摘要。", encoding="utf-8")
+        self.call(tool, "inspect", first + 1, receiver, "--parent", truncated,
+                  "--parent-expect", ready["output"]["delivery_sha256"], "--out", folder / "manual",
+                  error="handoff_missing")
+        manual_parent = ("--parent", paused, "--parent-expect", ready["output"]["delivery_sha256"])
+        manual = self.call(tool, "inspect", first + 1, receiver, *manual_parent, "--out", folder / "manual")
         self.assertEqual(continued, manual)
         complete = folder / "complete"
         findings2 = self.draft(folder, "second", (
             self.finding(3, "B-CUSTOMER"), self.finding(4, "B-FORECAST"), self.finding(5, "B-FORECAST")))
-        done = self.call(tool, "prepare", first + 1, receiver, *anchored_parent, "--findings", findings2,
+        done = self.call(tool, "prepare", first + 1, receiver, *manual_parent, "--findings", findings2,
                          "--out", complete)
         self.assertEqual(done["read_ids"], pilot_projection.CLAIMS)
         checkpoint = json.loads((complete / "checkpoint.json").read_bytes())
@@ -182,6 +187,13 @@ class CandidateTests(unittest.TestCase):
             self.assertEqual(resent["status"], "resend_verified")
             self.assertEqual(resent["output"], audit["output"])
             self.assertEqual((delivery / "handoff.txt").read_bytes(), before)
+            decorated = delivery / "decorated.txt"
+            decorated.write_bytes(b"Extra formatting before the envelope.\n" + before)
+            self.call(tool, "resend", step, platform, *ancestry, "--original", decorated, *expected,
+                      error="handoff_original_bytes_mismatch")
+            readback = self.call(tool, "prepare", step, platform, *ancestry, "--prior", decorated, *expected)
+            self.assertEqual(readback["status"], "duplicate")
+            self.assertEqual(readback["output"], audit["output"])
             self.call(tool, "resend", step, platform, *ancestry, *expected,
                       error="resend_original_required_without_draft_or_output")
             self.call(tool, "resend", step, platform, *ancestry, *original, *expected, "--findings", changed,
@@ -214,6 +226,8 @@ class CandidateTests(unittest.TestCase):
         print(f"{sender} → {receiver}: 3/6 → 6/6，原樣保留父三筆，重送重用，改件與破損拒絕（離線）")
         print("同 ID 自洽替代品：父件 handoff_parent_readback_mismatch；重試件 handoff_readback_mismatch")
         print("找不到舊件：只重送原交接檔，無原檔、無原指紋、帶新稿均拒絕")
+        print("同一父件：Drive 摘要阻擋，換備援原檔後可首次出件")
+        print("重送拒收外層加字的檔案，Drive 讀回仍容許外層排版")
 
     def finding(self, index, code, observation="固定測試回件。"):
         return {"claim_id": pilot_projection.CLAIMS[index], "observation": observation,

@@ -197,13 +197,15 @@ def unpack(raw, release):
     return files, envelope["parent"], header[1]
 
 
-def verify_slot(raw, release, step, run_id, parent=None):
+def verify_slot(raw, release, step, run_id, parent=None, *, exact_file=False):
     files, parent_witness, digest = unpack(raw, release)
     require(parent_witness == (parent["witness"] if parent else None), "handoff_parent_fingerprints")
     checkpoint, state = validate_pair(files, release, step, PLATFORM[step["side"]],
                                       parent["checkpoint"] if parent else None)
     require(checkpoint["run_id"] == run_id and checkpoint["checkpoint_id"] == run_id + "-" + step["state"]
             and checkpoint["origin"] == "platform-self-report", "handoff_wrong_run")
+    if exact_file:
+        require(raw == transport(files, parent_witness, release), "handoff_original_bytes_mismatch")
     witness = {"checkpoint_id": checkpoint["checkpoint_id"], "checkpoint_sha256": state["checkpoint_sha256"],
                "delivery_sha256": digest, "attachments": attachment_hashes(files)}
     return {"checkpoint": checkpoint, "state": state, "witness": witness}
@@ -252,7 +254,8 @@ def run(args):
                 "a03": None if parent else release["a03"], "parent": parent["witness"] if parent else None,
                 "pilot_sha256": build.sha(release["pilot_bytes"]), "projection": release["stamp"]}
     prior_path = args.original if args.command == "resend" else args.prior
-    prior = verify_slot(prior_path.read_bytes(), release, step, args.run_id, parent) if prior_path else None
+    prior = verify_slot(prior_path.read_bytes(), release, step, args.run_id, parent,
+                        exact_file=args.command == "resend") if prior_path else None
     if prior:
         require(prior["witness"]["delivery_sha256"] == args.expect, "handoff_readback_mismatch")
     draft = decoded(args.findings.read_bytes()) if args.findings else None
