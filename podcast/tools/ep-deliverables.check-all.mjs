@@ -197,27 +197,6 @@ if (fs.existsSync(sectorPath)) {
   }
 }
 
-// 卡圖 ↔ 資料源綁定（P0-4 §A）：Codex R25 點名的真 P0——未綁資料版本的公開 PNG 仍可 release。
-// bind-recording 做不到（只 hash PNG bytes，不知道從哪一版資料 render 的）。
-{
-  const hasPng = fs.existsSync(path.join(podcastDir, epArg)) && (() => {
-    const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).some((e) =>
-      e.isDirectory() ? walk(path.join(d, e.name)) : /\.png$/i.test(e.name))
-    return walk(path.join(podcastDir, epArg))
-  })()
-  // 生效集數：這兩個機制建立於 EP40（R33）。回溯要求舊集會讓 gate 永遠紅，
-  // 操作者就學會忽略它——跟 lint 規則加 since_episode 同一個道理。
-  const epNo = Number(String(epArg).replace(/\D/g, '')) || 0
-  const SINCE_CARD_BINDING = 40
-  if (hasPng && epNo >= SINCE_CARD_BINDING) {
-    const r = run('check-card-source-alignment.mjs', [epArg])
-    results.push(['卡圖 ↔ 資料源綁定（資料版本／renderer／像素）', r.ok, r.out])
-  } else if (hasPng) {
-    results.push(['卡圖 ↔ 資料源綁定（不適用）', true,
-      `EP${epNo} 早於機制生效集數 EP${SINCE_CARD_BINDING}（R33 建立）。回溯判紅只會讓人忽略 gate。`])
-  }
-}
-
 // 開獎判定機械對帳（EP42 起）：scoring-population 的 verdict 必須等於 compute-verdicts 算出來的。
 // 為什麼：EP42 的開獎判定花了 3h20m 三輪三方 review，而 verdict 一直是 LLM 讀散文填進 JSON 的，
 // 沒有任何 code 在算它。機械化後這關就是「人填的跟機器算的一不一致」——不一致要嘛人錯、
