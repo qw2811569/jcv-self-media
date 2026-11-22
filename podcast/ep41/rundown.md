@@ -88,6 +88,7 @@ node tools/lint-deliverable.mjs ep41/title-and-description.md      # 單檔跑�
 node tools/lint-deliverable.mjs ep41/EP41-本週族群榜-2026-07-29.html --profile card
 node tools/lint-deliverable.mjs ep41/EP41-每週對帳單-2026-07-28.html --profile card
 node tools/check-card-qa.mjs ep41                                   # §8.1 中文日期誤報：以 verify 的 complete_date_weekday_labels 為準
+node tools/check-card-source-alignment.mjs ep41
 node tools/check-visual-signoff.mjs ep41 --sign <人> --note "<看到什麼>"
 node tools/run-negative-fixtures.mjs
 node tools/ep-deliverables.check-all.mjs ep41 --slot wed            # 逐行讀，「（不適用）」「尚未接上」不算驗過
