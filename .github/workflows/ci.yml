@@ -8,7 +8,8 @@ name: CI
 # 沒有 CI，那些 gate 搬過來就等於降級成裝飾——replacement PR 也就無法宣稱
 # 與原本主 repo 的 gate 等價。所以 CI 是遷移的前置條件，不是附帶工作。
 #
-# runner 選擇：hosted。
+# runner：CI_HOSTED_AVAILABLE=true 才用 hosted；平常用 Mac 虛擬機的 self-hosted runner（jcv-code-dev-ci 標籤）。
+# 以下是舊的決定紀錄（已不適用：GitHub 付費額度設為 $0，hosted job 會被擋）。
 # 姊妹 repo portfolio-dashboard 當初把全部 job 搬去 self-hosted，是因為它每月
 # 用掉約 6000 分鐘、超過 private repo 免費額度 2000 分鐘而被 billing 擋。
 # 那件事**不適用這裡**：portfolio-dashboard 現在 100% 跑 self-hosted，hosted
@@ -42,7 +43,7 @@ concurrency:
 
 jobs:
   forecast-registry:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.CI_HOSTED_AVAILABLE == 'true' && 'ubuntu-latest' || fromJSON('["self-hosted","jcv-code-dev-ci"]') }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -55,7 +56,7 @@ jobs:
           python3 .claude/skills/decision-calibration/scripts/check_registry_commits.py
 
   test:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.CI_HOSTED_AVAILABLE == 'true' && 'ubuntu-latest' || fromJSON('["self-hosted","jcv-code-dev-ci"]') }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
