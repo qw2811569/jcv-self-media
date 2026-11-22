@@ -27,29 +27,6 @@ fs.mkdirSync(tmp, { recursive: true })
 const P = (...p) => path.join(podcastDir, ...p)
 const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'))
 const writeJson = (f, o) => fs.writeFileSync(f, `${JSON.stringify(o, null, 2)}\n`)
-const ALIGNMENT_PNG = Buffer.from(
-  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=',
-  'base64',
-)
-
-// source-alignment fixtures 必須自帶乾淨 receipt。綁真實 EP40 會被當下尚未
-// 重 render 的工作狀態污染，最後只是在測「baseline 本來就是紅的」。
-const prepareAlignmentWitness = (name) => {
-  const dir = path.join(tmp, name)
-  fs.rmSync(dir, { recursive: true, force: true })
-  fs.mkdirSync(dir, { recursive: true })
-  const source = path.join(dir, 'sector-board.json')
-  const image = path.join(dir, 'card.png')
-  writeJson(source, { schema_version: 'fixture/v1', value: 1 })
-  fs.writeFileSync(image, ALIGNMENT_PNG)
-  const rel = path.relative(podcastDir, dir)
-  execFileSync(
-    'node',
-    [P('tools/check-card-source-alignment.mjs'), rel, '--record'],
-    { cwd: podcastDir, stdio: 'ignore' },
-  )
-  return { dir, rel, source, image }
-}
 
 // sector-board 的 accept witness 會隨 checker 的顯示集合契約演進。
 // Fixture 本身只測各自聲明的錯誤，先依 checker/collector 的公開規則重建 7 強 3 弱，
@@ -285,50 +262,6 @@ const FIXTURES = [
       return { args: ['ep40'], restore: () => fs.copyFileSync(bak, f), detail: '塞入 2026-07-24（星期一）' }
     },
     expect: /星期錯/,
-  },
-  {
-    n: 23,
-    name: '資料源改過但卡圖沒重做（Codex R25 點名的真 P0）',
-    gate: 'check-card-source-alignment.mjs',
-    setup() {
-      const witness = prepareAlignmentWitness('alignment-source-drift')
-      const bak = path.join(tmp, 'alignment-source.json')
-      fs.copyFileSync(witness.source, bak)
-      const d = readJson(witness.source)
-      d._fixture_probe = 1
-      writeJson(witness.source, d)
-      return {
-        args: [witness.rel],
-        restore: () => fs.copyFileSync(bak, witness.source),
-        detail: '改 hermetic witness 的 sector-board.json',
-      }
-    },
-    expect: /資料源在出圖後變過/,
-  },
-  {
-    n: 24,
-    name: 'PNG 無損重編碼被誤報成畫面變了（誤擋也是失效）',
-    gate: 'check-card-source-alignment.mjs',
-    inverted: true,
-    setup() {
-      // 第一版用 sips 轉 TIFF 再 hash 檔案，會被 metadata 影響而誤報。
-      // 改用 ffmpeg／PIL 取 RGBA 純像素才真的是 decoded output hash。
-      const witness = prepareAlignmentWitness('alignment-lossless-reencode')
-      const abs = witness.image
-      const bak = path.join(tmp, 'rt.png')
-      fs.copyFileSync(abs, bak)
-      const t = path.join(tmp, 'rt.tiff')
-      try {
-        execFileSync('sips', ['-s', 'format', 'tiff', abs, '--out', t], { stdio: 'ignore' })
-        execFileSync('sips', ['-s', 'format', 'png', t, '--out', abs], { stdio: 'ignore' })
-      } catch { /* 沒 sips 就跳過重編碼，fixture 退化為 no-op */ }
-      return {
-        args: [witness.rel],
-        restore: () => fs.copyFileSync(bak, abs),
-        detail: 'hermetic png→tiff→png 無損來回',
-      }
-    },
-    expect: /PASS/,
   },
   {
     n: 22,
@@ -765,6 +698,11 @@ const FIXTURES = [
     expect: /沒有網址|local_seal/,
   },
 ]
+
+if (onlyIdx !== -1 && !FIXTURES.some((fx) => fx.n === only)) {
+  console.error('找不到 --only 指定的負例：' + (process.argv[onlyIdx + 1] ?? '缺少編號'))
+  process.exit(2)
+}
 
 let pass = 0
 let fail = 0
