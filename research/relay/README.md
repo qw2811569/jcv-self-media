@@ -28,12 +28,15 @@ python3 research/relay/relay.py run --packet 包.json --chains advanced-packagin
 python3 research/relay/relay.py run --packet 包.json --mode replay --cutoff 2026-10-02  # 重播（不計入命中率）
 herdr-secret run FINMIND_TOKEN -- python3 research/relay/relay.py resolve             # 判到期題（或 --prices 本機資料夾）
 python3 research/relay/relay.py score                          # 命中率與 Brier
+python3 research/relay/relay.py adjudicate --prediction P-… --outcome 0|1|void --reason '…' --by 代稱   # 人工判定
+python3 research/relay/relay.py repair                         # 登記到一半當掉時，照收據補登記
 python3 research/relay/relay.py export-research --run 輪次 --packet 父包.json --p1-repo /home/chenkuichen/app/test
 python3 research/relay/relay.py export-map --run 輪次
 python3 research/relay/relay.py map-retract --run 輪次 --reason '為什麼'   # 或 --row 列、--to-version 版本
-python3 research/relay/relay.py trigger --finmind-us NVDA --date 2026-11-20 --out 觸發.json
-python3 research/relay/relay.py run --packet 包.json --trigger 觸發.json
+python3 research/relay/relay.py trigger --finmind-us NVDA --out 觸發.json   # 只判斷，不寫已觸發
+python3 research/relay/relay.py run --packet 包.json --trigger 觸發.json     # 該輪成功才記成已觸發
 npm run test:research-relay                                    # 離線測試
+RELAY_REQUIRE_P1=1 RELAY_REQUIRE_PACKETS=1 npm run test:research-relay      # 開發機：加跑 P1 真驗證器與 P3 真包
 ```
 
 結束碼：0 成功；2 被程式擋下（印固定代碼）；3 這輪沒有任何可用主張（留失敗收據，可重跑）。
@@ -44,10 +47,12 @@ npm run test:research-relay                                    # 離線測試
 
 | 名稱 | 怎麼叫 | 限制 |
 | --- | --- | --- |
-| claude-cli | `claude -p --output-format json --json-schema …`，`--tools ""`、不載使用者設定／MCP／技能、不留 session | 空目錄、環境變數白名單 |
-| codex-cli | `codex exec -s read-only --output-schema …`，關掉 shell、plugins、apps、hooks、memories 等功能 | 事件流裡出現任何工具動作就整份不收 |
+| claude-cli | `claude -p --output-format json --json-schema …`，`--tools ""`、不載使用者設定／MCP／技能、不留 session | 暫存目錄、環境變數白名單；登入變數只給自己 |
+| codex-cli | `codex exec -s read-only --output-schema …`，關掉 shell、plugins、apps、hooks、memories 等功能 | 事件流只准出現回答、推理、錯誤三種；其他一律當動了工具，整份不收 |
 | ollama | `POST http://127.0.0.1:11434/api/chat`，關思考、帶 schema | 只准 loopback；content 空（只有思考）或被截斷算失敗 |
 | openrouter-free | 只留設定位，打開也只回略過 | 沒有金鑰、沒有連線程式 |
+
+claude-cli、codex-cli 開著就必須寫完整模型名；`sonnet` 這種別名會跟著官方換代，命中率就混到不同模型。認人用 CLI 回報的實際模型，沒回報才用設定值。
 
 不在這四種裡的類型、Gemini、Vertex、`google/*`、Ollama 的 `-cloud` 模型，建立時就拒絕。
 
@@ -55,30 +60,43 @@ npm run test:research-relay                                    # 離線測試
 
 ## 幾個刻意的規則
 
-- **引文**：只容許空白與全半形標點不同。另外要求頭尾落在標點邊界，因為中文截一段就能把「不會供不應求」變成「會供不應求」、把「5.3%」變成「5」。導出一律用資料包的原文，不用模型打的版本。
-- **短天期**：每家至少要交一題七天內到期、行情可判的題目，否則整份退。
+- **引文**：只容許空白與全半形標點不同，而且要是原文裡完整的一句（或連續幾句）。只比子字串不夠：截一段就能把「不會供不應求」變成「會供不應求」、拿掉「若客戶延後」的條件、或把「公司否認『…』」裡那句單獨拿出來。提示詞直接給切好的整句，導出一律用資料包的原文。
+- **自己不能當證據**：中繼導出過的紀錄不會再進小包，否則模型會引用自己上一輪的話。
+- **短天期**：每家至少要交一題七天內到期、行情可判的題目，否則整份退。這裡看的是有沒有出題；那題之後引文被作廢，不會連累同份其他題。
 - **同意**：要兩個**不同模型**各自盲寫同方向才算。審查者點頭不算，因為他看過主張；同一個模型開兩個轉接器也只算一票。
-- **判定**：報酬用最後已知收盤（15:00 前登記用前一日）到到期日前最後交易日；沒看到到期日的大盤行情就不判；期間有除權息、單日跳動超過 10.5%、缺價超過十天，都轉人工，不猜。
-- **機率**：只留在登記簿。decision-calibration 規定沒有當日封存進 main 就不能對外報機率，所以導出檔只寫命中率分母與「樣本不足／未正式封存」。這本登記簿不是 `research/forecasts/registry`，不能拿來宣稱已校準。
+- **判定**：報酬從登記當日（含）的最後收盤算到到期日前最後交易日。不用前一日當起點，因為盤中登記時模型可能已經看到當天大跌。沒看到到期日的大盤行情、沒查過除權息就先不判；期間有除權息、單日跳動超過 10.5%、缺價超過十天才轉人工，用 `adjudicate` 判。程式判過的不准改。
+- **計分**：同一個模型、同一天、同一題只計一次，先登記的算；審查時另外登記的同題不重複進帳。
+- **機率**：只留在登記簿，模型寫進主張文字就整條作廢。decision-calibration 規定沒有當日封存進 main 就不能對外報機率，所以導出檔在滿 20 題前只寫題數與「樣本不足」，滿了才寫命中數與 Brier，並標 `not-formally-sealed`。這本登記簿不是 `research/forecasts/registry`，不能拿來宣稱已校準。命中率會被簡單題灌水，比較模型時要一起看題型與 Brier。
+- **登記簿防竄改的範圍**：改一行、刪尾、刪 HEAD、整本刪掉都會被抓到（`score`、`resolve` 會跟每輪收據對）。有寫檔權限的人把整條鏈和收據一起重算，抓不到。
 - **重跑**：指紋＝小包＋轉接器設定＋提示版本＋日期＋模式。同指紋不再叫模型、不再寫檔；中途當掉會補登記，補的也是零重複。要同日重跑用 `--attempt 2`。
 - **每日上限**：先記帳再叫；額度用完當天不再叫那一家；帳本壞掉就全部不准叫。
-- **不可信資料**：資料與模型輸出都不當指令；去控制字元與雙向覆寫字元、限長度、疑似金鑰整份不收；log 只有代碼與數字。
+- **不可信資料**：資料與模型輸出都不當指令；模型文字去控制字元與雙向覆寫字元、壓成一行、限長度，疑似金鑰整份不收；資料裡的 `<` 會跳脫，偽造不出結束標籤。錯誤只印固定代碼；`trigger` 會印新聞標題原文。
 
 ## 出口
 
+重播（`--mode replay`）只是測試：兩個出口都改寫到 `exports/samples/`、`map-samples/`，日期用真正跑程式那天，不會混進可用的資料夾。
+
 **研究層**：`exports/research/<輪次>.merged.json`，是「父包全部 records＋本輪候選」。不能只發中繼那幾筆，因為 P1 發布會換掉 `latest`，看板會少掉原本的研究。`--p1-repo` 會用 P1 自己的 `publish-shared-research.mjs --dry-run` 驗，不連網、不寫入。未來到期日不放 `window`（P1 規定不能晚於 `as_of`），寫在 `next_check`。
 
-**產業地圖**：`map-candidates/candidate-evidence.json`，每列照 `schema/map-candidate-evidence-v1.schema.json`，指向 `factors.轉／缺／漲／財`、`valuation`、`catalyst`，帶出處（模型、版本、指紋）、是否衝突、命中率、P4 當時的值與判斷包指紋。**沒有等級、分數或 from/to**，`scoreChange` 固定 null。`changes.jsonl` 只增不改並有雜湊鏈，可退一列、退一輪、退到某版；退過的列重跑不會自己回來。P4 目前沒有吃這個格式的程式。
+**產業地圖**：`map-candidates/candidate-evidence.json`，每列照 `schema/map-candidate-evidence-v1.schema.json`，指向 `factors.轉／缺／漲／財`、`valuation`、`catalyst`，帶出處（模型、版本、指紋）、是否衝突、命中率、P4 判斷包指紋，以及 `basedOn.current`（P4 當時的值，只供對照）。**不含建議等級、分數或 from/to**，`scoreChange` 固定 null。列的身分＝輪次＋主張＋欄位，P4 換判斷包也不會長出新列。`changes.jsonl` 只增不改並有雜湊鏈，可退一列、退一輪、退到某版；退過的列重跑不會自己回來。P4 目前沒有吃這個格式的程式。
 
 兩邊要採用都得先過 RS-40 獨立回原件核實，再走 P1／P4 自己的匯入與批准。
 
 ## P4 快照
 
-`pins/p4-map.json` 是 `relay.py pin-map` 用 `git show` 從 P4 讀的唯讀快照（20 方向、代表股、已核准候選池、當時的值）。P4 換判斷包時要重取；`relaylib/pins.py` 的 `JUDGMENT` 路徑也要跟著改。
+`pins/p4-map.json` 是 `relay.py pin-map` 用 `git show` 從 P4 讀的唯讀快照（20 方向、代表股、當時的值），加上本 repo `research/docs/imap/rotation/pools/candidates.json` 的已核准候選池。每輪會把當時的快照一起存下來。P4 換判斷包時要重取；`relaylib/pins.py` 的 `JUDGMENT` 路徑也要跟著改。
 
 ## 觸發
 
-`triggers.json`：台股單日 7%、美股 8%、大盤 3%，加新聞關鍵字與公司別名。只判斷與列範圍，不排程。對不到公司的新聞列在 `unmapped_events` 給人看。門檻與「輝達對到哪些方向」是開發段初值，待研究 owner 核。
+`triggers.json`：台股單日 7%、美股 8%、大盤 3%，加新聞關鍵字。公司名認設定檔的別名，加上地圖代表股與候選池的代號和名稱；「創意」「南亞」這種會撞詞的只認代號。只判斷與列範圍，不排程。
+
+- 行情看每檔最後一個交易日（最多落後四天），所以台北早上抓得到美股昨晚的大跌；同一件事靠事件編號只觸發一次。
+- 新聞時間先轉台北；沒帶時區的略過並計數。
+- 對不到公司的新聞列在 `needs_human`，不開輪、不占每日輪；看過用 `--seen` 標。
+- 事件輪與每日輪分開記；該輪成功才記成已觸發，失敗的下次還會出現。
+- 只有大盤大跌這類沒有特定方向的事件，照每日輪替挑方向。
+
+門檻與「輝達對到哪些方向」是開發段初值，待研究 owner 核。
 
 ## 部署正式機要另外核准
 

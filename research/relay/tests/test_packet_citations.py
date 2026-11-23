@@ -118,13 +118,13 @@ class Packet(unittest.TestCase):
 
 
 TEXT = ("先進封裝產能到年底仍不會供不應求，毛利率 5.3% 持平。若客戶延後拉貨，營收將下滑。\n"
-        "營收 1 200 億元，年增 5%~10%；CoWoS 產能達每月 10 萬片（估）。公司否認「明年產能全數售罄。下半年漲價。」的說法。")
+        "營收 1 200 億元，年增 5%~10%；CoWoS 產能達每月 10 萬片（估）。公司否認「明年產能全數售罄。下半年全面漲價一成。」的說法。")
 
 
 class Citations(unittest.TestCase):
     def test_whole_sentence_with_space_and_width_changes(self):
         for quote in ("若客戶延後拉貨，營收將下滑。", "若客戶延後拉貨,營收將下滑", "先進封裝產能到年底仍不會供不應求,毛利率5.3％持平",
-                      "CoWoS產能達每月10萬片(估)", "營收 1 200 億元，年增 5%~10%；", "公司否認「明年產能全數售罄。下半年漲價。」的說法",
+                      "CoWoS產能達每月10萬片(估)", "營收 1 200 億元，年增 5%~10%；", "公司否認「明年產能全數售罄。下半年全面漲價一成。」的說法",
                       "先進封裝產能到年底仍不會供不應求，毛利率 5.3% 持平。若客戶延後拉貨，營收將下滑。"):
             self.assertTrue(citations.find(quote, TEXT)["ok"], quote)
 
@@ -143,7 +143,7 @@ class Citations(unittest.TestCase):
         for quote in ("會供不應求，毛利率 5.3% 持平。", "先進封裝產能到年底仍不會供不應求", "毛利率 5.3% 持平。", "營收將下滑。\n營收 1 200 億元",
                       "營收 1 200 億元，年增 5%", "明年產能全數售罄。", "3% 持平。若客戶延後拉貨，營收將下滑。"):
             self.assertIn(citations.find(quote, TEXT)["code"], ("quote_not_whole_sentence", "quote_not_found"), quote)
-        for quote in ("毛利率 5.3% 持平。", "明年產能全數售罄。", "營收 1 200 億元，年增 5%"):
+        for quote in ("毛利率 5.3% 持平。", "明年產能全數售罄。", "下半年全面漲價一成。", "營收 1 200 億元，年增 5%"):
             self.assertEqual(citations.find(quote, TEXT)["code"], "quote_not_whole_sentence", quote)
 
     def test_every_offered_sentence_is_quotable(self):
