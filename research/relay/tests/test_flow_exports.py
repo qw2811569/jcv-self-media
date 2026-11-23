@@ -419,9 +419,10 @@ class Triggers(StateCase):
 
     def test_index_move_and_outcome_lists_do_not_spread(self):
         index = [{"stock_id": "TAIEX", "date": "2026-11-19", "close": 100}, {"stock_id": "TAIEX", "date": "2026-11-20", "close": 94}]
-        got = self.decide("2026-11-20", price_rows=index, parent=make_packet())
-        self.assertEqual((got["kind"], got["directions"], got["codes"]), ("event", [], None))
         base = make_packet()["records"][0]
+        talk = make_packet(records=[dict(base, text="和 TAIEX 同期相比，公司營收持平。")])
+        got = self.decide("2026-11-20", price_rows=index, parent=talk)
+        self.assertEqual((got["kind"], got["directions"], got["codes"]), ("event", [], None))
         listed = dict(base, id="TEST:outcome", kind="selection_outcome", stock_codes=["1303"], text="清單提到 NVIDIA。")
         got = self.decide("2026-11-20", price_rows=NVDA, parent=make_packet(records=[base, listed]))
         self.assertNotIn("1303", got["codes"])
