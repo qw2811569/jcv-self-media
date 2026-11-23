@@ -76,7 +76,7 @@ claude-cli、codex-cli 開著就必須寫完整模型名；`sonnet` 這種別名
 
 重播（`--mode replay`）只是測試：兩個出口都改寫到 `exports/samples/`、`map-samples/`，日期用真正跑程式那天，不會混進可用的資料夾。
 
-**研究層**：`exports/research/<輪次>.merged.json`，是「父包全部 records＋本輪候選」。不能只發中繼那幾筆，因為 P1 發布會換掉 `latest`，看板會少掉原本的研究。`--p1-repo` 會用 P1 自己的 `publish-shared-research.mjs --dry-run` 驗，不連網、不寫入。未來到期日不放 `window`（P1 規定不能晚於 `as_of`），寫在 `next_check`。
+**研究層**：`exports/research/<輪次>.merged.json`，是「資料包全部 records＋本輪候選」。不能只發中繼那幾筆，因為 P1 發布會換掉 `latest`，看板會少掉原本的研究；同理要併在當下最新的包上，該輪引用過的紀錄在新包裡必須一字不差，否則拒絕導出、要重跑。`--p1-repo` 會用 P1 自己的 `publish-shared-research.mjs --dry-run` 驗，不連網、不寫入。未來到期日不放 `window`（P1 規定不能晚於 `as_of`），寫在 `next_check`。
 
 **產業地圖**：`map-candidates/candidate-evidence.json`，每列照 `schema/map-candidate-evidence-v1.schema.json`，指向 `factors.轉／缺／漲／財`、`valuation`、`catalyst`，帶出處（模型、版本、指紋）、是否衝突、命中率、P4 判斷包指紋，以及 `basedOn.current`（P4 當時的值，只供對照）。**不含建議等級、分數或 from/to**，`scoreChange` 固定 null。列的身分＝輪次＋主張＋欄位，P4 換判斷包也不會長出新列。`changes.jsonl` 只增不改並有雜湊鏈，可退一列、退一輪、退到某版；退過的列重跑不會自己回來。P4 目前沒有吃這個格式的程式。
 
@@ -92,7 +92,7 @@ claude-cli、codex-cli 開著就必須寫完整模型名；`sonnet` 這種別名
 
 - 行情看每檔最後一個交易日（最多落後四天），所以台北早上抓得到美股昨晚的大跌；同一件事靠事件編號只觸發一次。
 - 新聞時間先轉台北；沒帶時區的略過並計數。
-- 對不到公司的新聞列在 `needs_human`，不開輪、不占每日輪；看過用 `--seen` 標。
+- 對不到公司的新聞、不在地圖上的個股大漲跌列在 `needs_human`，不開輪、不占每日輪；看過用 `--seen` 標。
 - 事件輪與每日輪分開記；該輪成功才記成已觸發，失敗的下次還會出現。
 - 只有大盤大跌這類沒有特定方向的事件，照每日輪替挑方向。
 

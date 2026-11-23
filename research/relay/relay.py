@@ -214,7 +214,7 @@ def parser():
     item.add_argument("--by", required=True, help="判定者代稱，不寫個資")
     item = add("export-research", cmd_export_research, "產研究層包檔；給 --p1-repo 就做 P1 dry-run")
     item.add_argument("--run", required=True)
-    item.add_argument("--packet", required=True, help="該輪使用的父包")
+    item.add_argument("--packet", required=True, help="要併在哪一份資料包上；發布前用當下最新的那份")
     item.add_argument("--delta", action="store_true", help="只出中繼 records（審閱用，不可拿去發布）")
     item.add_argument("--p1-repo")
     item = add("export-map", cmd_export_map, "產產業地圖候選證據列")

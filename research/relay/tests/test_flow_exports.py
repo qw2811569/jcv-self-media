@@ -215,7 +215,6 @@ class Research(StateCase):
         # 已經併過的父包再併一次也不會長出重複紀錄。
         merged = packet.load(one["path"])
         receipt, files = exporters.load_run(self.state, self.run_id)
-        receipt["run"]["packet_source_sha"] = merged["source_sha"]
         again = exporters.research_packet(receipt, files, merged)
         self.assertEqual(len(again["records"]), len(merged["records"]))
 
@@ -234,11 +233,22 @@ class Research(StateCase):
         self.assertIn("命中 15／20", exporters.hit_text(dict(hit, n=20, note="未正式封存，僅供描述")))
 
     def test_wrong_parent_or_tampered_run(self):
-        other = make_packet()
-        other["gaps"].append("x")
-        other["source_sha"] = packet.source_sha(other)
-        with self.assertRaises(RelayError):
-            exporters.export_research(self.state, self.run_id, other)
+        def changed(edit):
+            value = make_packet()
+            edit(value)
+            value["source_sha"] = packet.source_sha(value)
+            return value
+
+        # 比該輪更新的包可以併（新紀錄要留著）；引用過的紀錄被改過就不行。
+        extra = dict(make_packet()["records"][0], id="TEST:newer")
+        out = exporters.export_research(self.state, self.run_id, changed(lambda v: v["records"].append(extra)))
+        self.assertIn("TEST:newer", [r["id"] for r in packet.load(out["path"])["records"]])
+        for edit, want in ((lambda v: v["records"][1].update(text="載板交期縮短了。"), "cited_record_changed"),
+                           (lambda v: v["records"].pop(1), "cited_record_changed"),
+                           (lambda v: v["sources"][1].update(sha256="c" * 64), "cited_source_changed")):
+            with self.assertRaises(RelayError) as caught:
+                exporters.export_research(self.state, self.run_id, changed(edit))
+            self.assertEqual(caught.exception.code, want)
         target = self.state / "runs" / self.run_id / "claims.json"
         target.write_text(target.read_text().replace("先進封裝", "記憶體"))
         with self.assertRaises(RelayError) as caught:
@@ -625,6 +635,9 @@ class Triggers(StateCase):
         news = [{"title": t, "published_at": "2026-11-20"} for t in ("某公司執行長辭職", "另一家公司執行長辭職")]
         got = self.decide("2026-11-20", news_rows=news, state_dir=self.state)
         self.assertEqual((got["kind"], len(got["needs_human"])), ("daily", 2))
+        # 不在地圖上的個股大跌也一樣：只列給人看。
+        off_map = [{"stock_id": "9999", "date": "2026-11-19", "close": 100}, {"stock_id": "9999", "date": "2026-11-20", "close": 91}]
+        self.assertEqual([e["entities"] for e in self.decide("2026-11-20", price_rows=off_map)["needs_human"]], [["9999"]])
         triggers.commit(self.state, got)
         got = self.decide("2026-11-20", news_rows=news, state_dir=self.state)
         self.assertEqual((got["fire"], got["kind"], len(got["needs_human"])), (False, "none", 2))

@@ -203,8 +203,9 @@ def decide(config, pin, date, price_rows=(), news_rows=(), parent=None, state_di
     else:
         fired = {"daily": [], "events": {}}
     fresh = [e for e in unique.values() if e["event_id"] not in fired["events"]]
-    human = [e for e in fresh if not e["entities"]]
-    usable = [e for e in fresh if e["entities"]]
+    # 對得到地圖方向（或是大盤）的才算事件；不在地圖上的個股大漲跌、對不到公司的新聞，列給人看就好。
+    usable = [e for e in fresh if BENCHMARK in e["entities"] or affected(e["entities"], config, pin, parent)["directions"]]
+    human = [e for e in fresh if e not in usable]
     scope = affected(sorted({x for e in usable for x in e["entities"]}), config, pin, parent)
     if usable and not scope["directions"]:
         # 只有大盤大跌這類沒有特定方向的事件：照每日輪替挑幾個方向看。

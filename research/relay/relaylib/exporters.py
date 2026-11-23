@@ -74,11 +74,21 @@ def record_text(claim, run):
 
 
 def research_packet(receipt, files, parent, delta=False):
+    """parent 可以是比該輪更新的資料包，但該輪引用過的紀錄在裡面必須一字不差。
+
+    發布會換掉 P1 的 latest，所以要併在「當下最新」的包上；併在舊包上會把新紀錄蓋掉。
+    """
     run = receipt["run"]
-    if parent["source_sha"] != run["packet_source_sha"]:
-        raise RelayError("parent_packet_mismatch")
     body, size, digest = files["claims.json"]
     run_packet = files["packet.json"][0]
+    current = {record["id"]: record for record in parent["records"]}
+    cited_ids = {cite["record_id"] for claim in body["claims"] for cite in claim["citations"]}
+    for record in run_packet["records"]:
+        plain = {key: value for key, value in record.items() if key != "ref"}
+        if record["id"] in cited_ids and current.get(record["id"]) != plain:
+            raise RelayError("cited_record_changed", record["id"])
+    if any(source not in parent["sources"] for source in run_packet["sources"]):
+        raise RelayError("cited_source_changed")
     available = made_on(run)
     as_of = max(parent["as_of"], available)
     relay_source = {"id": "relay/%s/claims.json" % run["run_id"], "path": "relay-state/runs/%s/claims.json" % run["run_id"],
@@ -151,7 +161,7 @@ def export_research(state_dir, run_id, parent, delta=False):
     action = write_once(path, jsjson.pretty(packet))
     return {"path": str(path), "action": action, "source_sha": packet["source_sha"], "records": len(packet["records"]),
             "added": len(packet["records"]) - (0 if delta else len(parent["records"])), "sources": len(packet["sources"]),
-            "sample_only": sample, "publish_allowed": False, "required_gate": GATE}
+            "base_source_sha": parent["source_sha"], "sample_only": sample, "publish_allowed": False, "required_gate": GATE}
 
 
 def p1_dry_run(path, p1_repo, node=None):
