@@ -70,6 +70,9 @@ class Flow(StateCase):
         a = FakeAdapter("a", {"claims": [claim(metric="excess_return_pct", due_date="2026-12-31"), claim(due_date="2026-11-26")]})
         b = FakeAdapter("b", {"claims": [dict(fact, due_date="2026-12-31"), claim(stock_code="3711")]})
         self.assertEqual(run(self, [a, b])["reconcile"], {"agree": 0, "conflict": 0, "only_one": 4})
+        other = dict(fact, map_field="漲", condition="公司揭露報價")
+        fields = [FakeAdapter("a", {"claims": [claim(), fact]}), FakeAdapter("b", {"claims": [claim(stock_code="3711"), other]})]
+        self.assertEqual(run(self, fields, attempt=3)["reconcile"], {"agree": 0, "conflict": 0, "only_one": 4})
         both = [FakeAdapter("a", {"claims": [claim(), fact]}), FakeAdapter("b", {"claims": [claim(), fact]})]
         self.assertEqual(run(self, both, attempt=2)["reconcile"], {"agree": 4, "conflict": 0, "only_one": 0})
 
@@ -428,6 +431,8 @@ class Resolve(StateCase):
         self.start(claim(), claim(metric="manual", threshold=None))
         self.assertEqual(self.book.resolve(prices(self.UP), at("2026-11-26"))["pending"], {"manual_question": 1})
         by_metric = {p["metric"]: p["prediction_id"] for p in self.book.read()[0]}
+        late = {"prediction_id": by_metric["close_return_pct"], "status": "resolved", "outcome": 0}
+        self.assertEqual(self.book._record([late]), [])  # 兩個程序同時判，晚到的不覆蓋
         with self.assertRaises(RelayError):  # 程式判過的不准人改
             self.book.adjudicate(by_metric["close_return_pct"], 0, "TEST", "t", at("2026-11-26"))
         with self.assertRaises(RelayError):
