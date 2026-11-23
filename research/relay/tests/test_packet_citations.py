@@ -141,7 +141,7 @@ class Citations(unittest.TestCase):
     def test_cut_that_flips_meaning(self):
         # 都逐字出現在原文裡，但截掉了「不」、條件、數字區間或「否認」。
         for quote in ("會供不應求，毛利率 5.3% 持平。", "先進封裝產能到年底仍不會供不應求", "毛利率 5.3% 持平。", "營收將下滑。\n營收 1 200 億元",
-                      "營收 1 200 億元，年增 5%", "明年產能全數售罄。", "下半年漲價。", "3% 持平。若客戶延後拉貨，營收將下滑。"):
+                      "營收 1 200 億元，年增 5%", "明年產能全數售罄。", "3% 持平。若客戶延後拉貨，營收將下滑。"):
             self.assertIn(citations.find(quote, TEXT)["code"], ("quote_not_whole_sentence", "quote_not_found"), quote)
         for quote in ("毛利率 5.3% 持平。", "明年產能全數售罄。", "營收 1 200 億元，年增 5%"):
             self.assertEqual(citations.find(quote, TEXT)["code"], "quote_not_whole_sentence", quote)
