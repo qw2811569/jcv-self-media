@@ -5,11 +5,12 @@
 
 from __future__ import annotations
 
+import datetime as dt
 from fractions import Fraction
 
 from . import jsjson, pins
 from .common import TW_CODE, RelayError, clean_text, is_iso_date, locked, safe_dir, write_atomic
-from .prices import _close
+from .prices import BENCHMARK, _close
 
 
 def _series(rows):
@@ -29,6 +30,10 @@ def affected(entities, config, pin, parent=None):
     links = {row["entity"]: row for row in config.get("entities", [])}
     directions, codes, chains, basis = set(), set(), set(), []
     for entity in entities:
+        if entity == BENCHMARK:
+            # 大盤事件沒有特定方向：不從資料包找提到大盤的紀錄，否則會帶出一大串不相干的股票。
+            basis.append({"entity": entity, "via": "market_wide"})
+            continue
         if entity in by_code:
             directions.update(by_code[entity])
             codes.add(entity)
@@ -41,7 +46,8 @@ def affected(entities, config, pin, parent=None):
         # 資料包裡提到這家公司的紀錄，也一併帶出它們的代號。
         aliases = [entity] + (row or {}).get("aliases", [])
         for record in (parent or {}).get("records", []):
-            if any(mentions(alias, record["text"] + " " + str(record.get("title") or "")) for alias in aliases):
+            # 只看公司與產業研究；選股結果、教訓會列一長串代號，不代表跟事件有關。
+            if record["kind"] in ("company_research", "industry_research") and any(mentions(alias, record["text"] + " " + str(record.get("title") or "")) for alias in aliases):
                 codes.update(str(c) for c in record["stock_codes"] if TW_CODE.match(str(c)))
                 chains.update(str(c) for c in record["chain_ids"])
                 basis.append({"entity": entity, "via": "packet:" + record["id"]})
@@ -52,6 +58,20 @@ def affected(entities, config, pin, parent=None):
               for i in sorted(directions) if i in table]
     codes.update(d["representative"]["code"] for d in picked)
     return {"directions": picked, "codes": sorted(codes), "chains": sorted(chains), "basis": basis}
+
+
+def daily_scope(date, config, pin, parent=None):
+    """每日一輪：沒有事件時按日期輪著看幾個方向；資料包沒有料的方向跳過，不空轉。"""
+    kinds = ("company_research", "industry_research")
+    have = {str(c) for r in (parent or {}).get("records", []) if r["kind"] in kinds for c in r["stock_codes"]}
+    pools = {d["id"]: {d["representative"]["code"], *d["members"], *[c["code"] for c in d["pool"]]} for d in pin["directions"]}
+    usable = [d for d in pin["directions"] if parent is None or pools[d["id"]] & have]
+    size = min(int(config.get("daily_directions", 3)), len(usable))
+    start = dt.date.fromisoformat(date).toordinal() * size
+    picked = [usable[(start + i) % len(usable)] for i in range(size)]
+    codes = set().union(*[pools[d["id"]] for d in picked]) if picked else set()
+    return {"directions": [{"id": d["id"], "direction": d["direction"], "representative": d["representative"]} for d in picked],
+            "codes": sorted(codes), "chains": [], "basis": [{"entity": None, "via": "daily_rotation"}]}
 
 
 def mentions(alias, text):
@@ -77,7 +97,7 @@ def price_events(rows, config, date):
             continue
         change = (Fraction(series[days[-1]]) / Fraction(series[days[-2]]) - 1) * 100
         limits = config["price_move_pct"]
-        limit = limits["index"] if code == "TAIEX" else limits["tw"] if TW_CODE.match(code) else limits["us"]
+        limit = limits["index"] if code == BENCHMARK else limits["tw"] if TW_CODE.match(code) else limits["us"]
         if abs(change) >= Fraction(str(limit)):
             out.append({"kind": "price_move", "entity": code, "date": date, "change_pct": round(float(change), 2),
                         "from": {days[-2]: series[days[-2]]}, "to": {days[-1]: series[days[-1]]}, "limit_pct": limit})
@@ -135,7 +155,8 @@ def decide(config, pin, date, price_rows=(), news_rows=(), parent=None, state_di
         fresh = [e for e in events if e["event_id"] not in fired["events"]]
         daily = date not in fired["daily"]
         entities = sorted({x for e in fresh for x in (e.get("entities") or [e["entity"]]) if x})
-        scope = affected(entities, config, pin, parent)
+        scope = affected(entities, config, pin, parent) if fresh else (
+            daily_scope(date, config, pin, parent) if daily else affected([], config, pin))
         mapped = [e for e in fresh if (e.get("entities") or [e["entity"]])[0:1] != [None] and (e.get("entities") or e["entity"])]
         decision = {
             "schema": "relay-trigger/v1", "date": date, "fire": bool(fresh) or daily,

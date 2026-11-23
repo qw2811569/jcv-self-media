@@ -1,0 +1,96 @@
+import contextlib
+import io
+import json
+import os
+from pathlib import Path
+import stat
+import sys
+import tempfile
+import unittest
+
+from helpers import AREA, bear, claim, make_packet
+from relaylib import jsjson
+from relaylib.common import add_days, taipei_now
+
+sys.path.insert(0, str(AREA))
+import relay  # noqa: E402
+
+# 真的起子程序的假 CLI：看提示詞決定交盲寫還是審查，行為跟官方 CLI 的輸出格式一致。
+FAKE = '''#!{python}
+import json, sys
+args, text = sys.argv[1:], sys.stdin.read() if "--version" not in sys.argv else ""
+if "--version" in args:
+    print("fake 1.0"); sys.exit(0)
+if "\\n<CLAIMS>\\n" in text:
+    rows = [json.loads(x) for x in text.split("\\n<CLAIMS>\\n")[1].split("\\n</CLAIMS>")[0].splitlines()]
+    body = {{"reviews": [{{"claim": r["claim"], "logic": "gap", "verdict": "disagree", "probability": 0.2, "reason": "TEST"}} for r in rows]}}
+else:
+    body = json.loads({claims!r})
+if "-o" in args:
+    open(args[args.index("-o") + 1], "w").write(json.dumps(body))
+    print(json.dumps({{"type": "turn.completed", "usage": {{"input_tokens": 1}}}}))
+else:
+    print(json.dumps({{"is_error": False, "result": "", "structured_output": body, "usage": {{}}, "modelUsage": {{"fake-model": {{}}}}}}))
+'''
+
+
+class Cli(unittest.TestCase):
+    def setUp(self):
+        holder = tempfile.TemporaryDirectory()
+        self.addCleanup(holder.cleanup)
+        self.dir = Path(holder.name)
+        today = taipei_now().date().isoformat()
+        due = add_days(today, 5)
+        (self.dir / "packet.json").write_text(json.dumps(make_packet(as_of=min(today, "2026-11-20"))))
+        for name, row in (("claude", claim(due_date=due)), ("codex", bear(due_date=due))):
+            path = self.dir / name
+            path.write_text(FAKE.format(python=sys.executable, claims=json.dumps({"claims": [row]})))
+            path.chmod(path.stat().st_mode | stat.S_IEXEC)
+        config = jsjson.loads((AREA / "config.json").read_bytes())
+        config["adapters"] = [
+            {"name": "claude", "type": "claude-cli", "enabled": True, "model": "m", "binary": str(self.dir / "claude")},
+            {"name": "chatgpt", "type": "codex-cli", "enabled": True, "model": None, "binary": str(self.dir / "codex")},
+            {"name": "gemma", "type": "ollama", "enabled": True, "model": "gemma4-64k", "url": "http://127.0.0.1:9"},
+            {"name": "openrouter", "type": "openrouter-free", "enabled": False}]
+        (self.dir / "config.json").write_text(json.dumps(config))
+
+    def call(self, *args):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = relay.main(["--config", str(self.dir / "config.json"), "--state", str(self.dir / "state"), *args])
+        return code, json.loads(out.getvalue())
+
+    def test_whole_chain_with_subprocess_clis(self):
+        source = str(self.dir / "packet.json")
+        self.assertEqual(self.call("doctor")[0], 0)
+        code, got = self.call("run", "--packet", source, "--cutoff", "2026-11-19")
+        self.assertEqual((code, got["status"], got["claims"], got["reconcile"]["conflict"]), (0, "complete", 2, 2))
+        stages = {(s["stage"], s["adapter"]): (s["status"], s["reason"]) for s in got["stages"]}
+        self.assertEqual(stages[("propose", "gemma")], ("skipped", "offline"))
+        self.assertEqual(stages[("propose", "openrouter")], ("skipped", "disabled"))
+        self.assertEqual(stages[("review", "chatgpt")], ("ok", None))
+        self.assertTrue(self.call("run", "--packet", source, "--cutoff", "2026-11-19")[1]["duplicate"])
+        run_id = got["run_id"]
+        code, research = self.call("export-research", "--run", run_id, "--packet", source)
+        self.assertEqual((code, research["added"], research["publish_allowed"]), (0, 2, False))
+        self.assertEqual(self.call("export-map", "--run", run_id)[1]["added"], 2)
+        self.assertEqual(self.call("export-map", "--run", run_id)[1]["added"], 0)
+        self.assertEqual(len(self.call("map-retract", "--run", run_id, "--reason", "TEST")[1]["changes"]), 2)
+        self.assertEqual({r["registered"] for r in self.call("score")[1]["rows"]}, {2})
+
+    def test_errors_are_codes(self):
+        self.assertEqual(self.call("run", "--packet", "/no/such.json"), (2, {"ok": False, "code": "packet_file", "detail": ""}))
+        code, got = self.call("run", "--packet", str(self.dir / "packet.json"), "--mode", "replay")
+        self.assertEqual((code, got["code"]), (2, "replay_needs_cutoff"))
+        code, got = self.call("run", "--packet", str(self.dir / "packet.json"), "--mode", "replay", "--cutoff", "2099-01-01")
+        self.assertEqual((code, got["code"]), (2, "replay_future"))
+        env = dict(os.environ)
+        os.environ.pop("FINMIND_TOKEN", None)
+        self.addCleanup(os.environ.update, env)
+        self.assertEqual(self.call("resolve")[1]["code"], "finmind_token_missing")
+        code, got = self.call("resolve", "--prices", str(self.dir), "--now", "2099-01-01T00:00:00+08:00")
+        self.assertEqual(got["code"], "now_in_future")
+
+
+if __name__ == "__main__":
+    unittest.main()

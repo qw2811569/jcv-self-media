@@ -378,6 +378,23 @@ class Triggers(StateCase):
         rows = [{"stock_id": "3017", "date": "2026-11-19", "close": 100}, {"stock_id": "3017", "date": "2026-11-20", "close": 92}]
         self.assertEqual([d["id"] for d in self.decide("2026-11-20", price_rows=rows)["directions"]], [3])
 
+    def test_daily_rotates_over_directions_with_material(self):
+        days = ["2026-11-%02d" % d for d in range(1, 11)]
+        picked = [tuple(d["id"] for d in self.decide(day)["directions"]) for day in days]
+        self.assertTrue(all(len(p) == 3 for p in picked))
+        self.assertEqual({i for p in picked for i in p}, set(range(1, 21)))
+        # 測試包只有 2330／3711 的料，對到「先進封裝」一個方向。
+        self.assertEqual([d["id"] for d in self.decide(days[0], parent=make_packet())["directions"]], [10])
+
+    def test_index_move_and_outcome_lists_do_not_spread(self):
+        index = [{"stock_id": "TAIEX", "date": "2026-11-19", "close": 100}, {"stock_id": "TAIEX", "date": "2026-11-20", "close": 94}]
+        got = self.decide("2026-11-20", price_rows=index, parent=make_packet())
+        self.assertEqual((got["kind"], got["directions"], got["codes"]), ("event", [], None))
+        base = make_packet()["records"][0]
+        listed = dict(base, id="TEST:outcome", kind="selection_outcome", stock_codes=["1303"], text="清單提到 NVIDIA。")
+        got = self.decide("2026-11-20", price_rows=NVDA, parent=make_packet(records=[base, listed]))
+        self.assertNotIn("1303", got["codes"])
+
     def test_quiet_unmapped_and_word_boundaries(self):
         quiet = [{"stock_id": "2330", "date": "2026-11-19", "close": 100}, {"stock_id": "2330", "date": "2026-11-20", "close": 101}]
         got = self.decide("2026-11-20", price_rows=quiet, news_rows=[{"title": "公司說明會", "published_at": "2026-11-20"},
