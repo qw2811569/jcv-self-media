@@ -1,0 +1,224 @@
+"""一輪中繼：讀包→盲寫→核引文→匿名互審→對帳→登記。只有這裡寫檔，模型不寫。"""
+
+from __future__ import annotations
+
+from concurrent.futures import ThreadPoolExecutor
+import os
+from pathlib import Path
+import shutil
+import tempfile
+
+from . import contract, jsjson, ledger as ledger_mod, packet as packet_mod, pins, reconcile
+from .common import SECRET_LIKE, RelayError, add_days, day_gap, locked, parse_time, safe_dir, sha256, write_atomic
+
+TRANSPORT_OK = "ok"
+
+
+def adapter_card(adapter):
+    """進指紋的轉接器設定：換模型或換參數就是另一輪。"""
+    keep = ("type", "name", "model", "enabled", "think", "temperature", "num_predict", "seed")
+    return {key: adapter.settings[key] for key in keep if key in adapter.settings}
+
+
+def fingerprint(run_packet, adapters, mode, as_of_date, roles, attempt, trigger):
+    return jsjson.fingerprint({"packet": run_packet["run_packet_sha"], "adapters": [adapter_card(a) for a in adapters],
+                               "prompt": contract.PROMPT_VERSION, "mode": mode, "date": as_of_date, "roles": roles,
+                               "attempt": attempt, "trigger": (trigger or {}).get("fingerprint")})
+
+
+def allowed_codes(run_packet, pin):
+    found = {str(code) for record in run_packet["records"] for code in record["stock_codes"]}
+    return found | set(pins.codes(pin))
+
+
+def _parallel(jobs):
+    if not jobs:
+        return []
+    with ThreadPoolExecutor(max_workers=len(jobs)) as pool:
+        return [f.result() for f in [pool.submit(job) for job in jobs]]
+
+
+def _stage(adapter, got):
+    row = {key: got[key] for key in ("status", "reason", "elapsed", "usage", "model_reported", "raw_sha256", "raw_bytes")}
+    return dict(row, adapter=adapter.name, kind=adapter.kind, model=adapter.model)
+
+
+def _usable(got):
+    """模型整份回覆含疑似秘密就不收、不存。"""
+    if got["status"] == "ok" and SECRET_LIKE.search(jsjson.canonical(got["payload"])):
+        got.update(status="failed", reason="secret_like", payload=None)
+    return got["status"] == "ok"
+
+
+def run_round(parent, adapters, config, state_dir, as_of, mode="live", cutoff=None, pin=None, trigger=None, attempt=1,
+              selection=None):
+    if mode not in ("live", "replay"):
+        raise RelayError("mode")
+    pin = pin or pins.load()
+    state_dir = safe_dir(state_dir)
+    as_of_date = as_of.date().isoformat()
+    cutoff = cutoff or as_of_date
+    if cutoff > as_of_date:
+        raise RelayError("cutoff_after_as_of")
+    selection = dict(selection or {})
+    if trigger:
+        selection.setdefault("codes", trigger.get("codes"))
+        selection.setdefault("chains", trigger.get("chains"))
+    limits = config.get("packet", {})
+    run_packet, excluded = packet_mod.select(
+        parent, cutoff, selection.get("codes"), selection.get("chains"), selection.get("records"),
+        int(limits.get("max_records", 8)), int(limits.get("max_chars", 5000)))
+    roles = list(config.get("review_roles", ["bear", "bull"]))
+    if not roles or any(role not in contract.ROLE_TEXT for role in roles):
+        raise RelayError("review_roles")
+    digest = fingerprint(run_packet, adapters, mode, as_of_date, roles, attempt, trigger)
+    run_id = "run-" + digest[:16]
+    runs = safe_dir(state_dir / "runs")
+    final = runs / run_id
+    book = ledger_mod.Ledger(state_dir)
+    with locked(runs, "round"):
+        if final.exists():
+            # 同一份輸入已經跑過：不再叫模型，只把登記補齊（補登記本身也是重跑零新增）。
+            return dict(_read_receipt(final), duplicate=True, newly_registered=len(_register(book, final)))
+        with tempfile.TemporaryDirectory(prefix=".pending-", dir=str(runs)) as temp:
+            work = Path(temp) / run_id
+            work.mkdir(mode=0o700)
+            receipt = _execute(work, run_packet, excluded, parent, adapters, config, book, pin, trigger,
+                               {"run_id": run_id, "run_fingerprint": digest, "mode": mode, "cutoff": cutoff,
+                                "registered_at": as_of.isoformat(), "attempt": attempt}, roles)
+            if receipt["status"] == "failed":
+                # 一家都沒交出可用主張：留一份失敗收據供查，不占用這個指紋，之後可重跑。
+                kept = runs / ("failed-%s-%s" % (run_id, sha256(os.urandom(16))[:8]))
+                shutil.move(str(work), str(kept))
+                return dict(receipt, duplicate=False, newly_registered=0)
+            os.rename(str(work), str(final))
+        return dict(receipt, duplicate=False, newly_registered=len(_register(book, final)))
+
+
+def _read_receipt(run_dir):
+    return jsjson.loads((run_dir / "receipt.json").read_bytes())
+
+
+def _register(book, run_dir):
+    return book.register(jsjson.loads((run_dir / "predictions.json").read_bytes()))
+
+
+def _execute(work, run_packet, excluded, parent, adapters, config, book, pin, trigger, meta, roles):
+    registered_on = parse_time(meta["registered_at"]).date().isoformat()
+    packet = {"run": run_packet, "pin": pin, "registered_on": registered_on}
+    codes = allowed_codes(run_packet, pin)
+    run = dict(meta, packet_source_sha=run_packet["parent_source_sha"], run_packet_sha=run_packet["run_packet_sha"])
+
+    # 盲寫：每家拿同一個 packet，彼此看不到；平行送出。
+    answers = _parallel([lambda a=a: a.propose(packet) for a in adapters])
+    claims, stages, voided = [], [], []
+    for adapter, got in zip(adapters, answers):
+        usable = _usable(got)
+        row = dict(_stage(adapter, got), stage="propose", claims=0, voided=0)
+        if usable:
+            write_atomic(work / ("answer-%s-propose.json" % adapter.name), jsjson.pretty(got["payload"]))
+            try:
+                good, void = contract.parse_propose(got["payload"], run_packet, pin, registered_on, codes)
+            except RelayError as error:
+                row.update(status="failed", reason=error.code)
+                good, void = [], []
+            row.update(claims=len(good), voided=len(void))
+            voided += [dict(item, adapter=adapter.name) for item in void]
+            author = {"adapter": adapter.name, "kind": adapter.kind, "model": adapter.model, "identity": adapter.identity(),
+                      "model_reported": got["model_reported"], "version": adapter.version()}
+            for claim in good:
+                claim_id = "K-" + jsjson.fingerprint([run["run_id"], adapter.name, claim])[:16]
+                claims.append(dict(claim, claim_id=claim_id, author=author, reviews=[],
+                                   question=contract.condition_text(claim),
+                                   question_type=contract.question_type(claim, registered_on)))
+        stages.append(row)
+
+    # 匿名互審一輪：只審別家的，順序打散、編號重排、不給作者與作者的機率。
+    data_text = contract.data_block(run_packet)
+    jobs, plans = [], []
+    for index, (adapter, got) in enumerate(zip(adapters, answers)):
+        if got["status"] != "ok":
+            continue
+        others = sorted((c for c in claims if c["author"]["adapter"] != adapter.name),
+                        key=lambda c: sha256(run["run_id"] + adapter.name + c["claim_id"]))
+        role = roles[(index + int(run["run_id"][-4:], 16)) % len(roles)]
+        labels = {"C%02d" % (i + 1): c for i, c in enumerate(others)}
+        items = [{"claim": label, "text": contract.anonymize(c["claim"], data_text), "condition": c["question"],
+                  "citations": [{"record": q["record"], "quote": q["quote"]} for q in c["citations"]]}
+                 for label, c in labels.items()]
+        plans.append((adapter, role, labels, items))
+        if items:
+            jobs.append(lambda a=adapter, i=items, r=role: a.review(packet, {"items": i, "role": r}))
+    replies = iter(_parallel(jobs))
+    for adapter, role, labels, items in plans:
+        if not items:
+            stages.append({"adapter": adapter.name, "kind": adapter.kind, "model": adapter.model, "stage": "review",
+                           "status": "skipped", "reason": "nothing_to_review", "role": role, "reviews": 0})
+            continue
+        got = next(replies)
+        usable = _usable(got)
+        row = dict(_stage(adapter, got), stage="review", role=role, reviews=0)
+        if usable:
+            write_atomic(work / ("answer-%s-review.json" % adapter.name), jsjson.pretty(got["payload"]))
+            try:
+                parsed = contract.parse_review(got["payload"], labels)
+            except RelayError as error:
+                row.update(status="failed", reason=error.code)
+                parsed = {}
+            row["reviews"] = len(parsed)
+            for label, verdict in parsed.items():
+                labels[label]["reviews"].append(dict(
+                    verdict, label=label, role=role, reviewer={"adapter": adapter.name, "kind": adapter.kind,
+                                                               "model": adapter.model, "identity": adapter.identity(),
+                                                               "model_reported": got["model_reported"],
+                                                               "version": adapter.version()},
+                    same_model=adapter.identity() == labels[label]["author"]["identity"]))
+        stages.append(row)
+
+    summary = reconcile.run(claims, registered_on)
+    predictions = []
+    for claim in claims:
+        claim["hit_rate"] = book.hit_rate(claim["author"]["identity"], claim["question_type"])
+        conflict = claim["state"] == "conflict"
+        predictions.append(book.make(run, claim, claim["author"], "author", claim["probability"], conflict))
+        if not conflict:
+            continue
+        # 衝突不湊共識：每個別家審查者用自己的機率另外登記同一題。
+        for review in claim["reviews"]:
+            if review["same_model"]:
+                continue
+            review["hit_rate"] = book.hit_rate(review["reviewer"]["identity"], claim["question_type"])
+            predictions.append(book.make(run, claim, review["reviewer"], "reviewer", review["probability"], True))
+
+    body = {"schema": "relay-claims/v1", "run": run, "claims": claims, "voided": voided}
+    hashes = {}
+    for name, value in (("packet.json", run_packet), ("claims.json", body), ("predictions.json", predictions)):
+        hashes[name] = write_atomic(work / name, jsjson.pretty(value))
+    codes_count = {}
+    for item in voided:
+        for code in item["codes"]:
+            codes_count[code] = codes_count.get(code, 0) + 1
+    budget = next((a.budget for a in adapters if a.budget is not None), None)
+    receipt = {
+        "schema": "relay-receipt/v1", "status": "complete" if claims else "failed", "run": run,
+        "prompt_version": contract.PROMPT_VERSION, "p4_pin": {"commit": pin["p4_commit"], "bundleId": pin["judgment"]["bundleId"]},
+        "packet": {"parent_source_sha": run_packet["parent_source_sha"], "parent_as_of": run_packet["parent_as_of"],
+                   "age_days": day_gap(run_packet["parent_as_of"], registered_on),
+                   "records": [r["id"] for r in run_packet["records"]], "excluded": _count(excluded)},
+        "stages": stages, "claims": len(claims), "voided": codes_count, "reconcile": summary,
+        "predictions": len(predictions), "trigger": trigger, "files": hashes,
+        "budget": budget.snapshot() if budget is not None else None,
+        "due_first": min((c["due_date"] for c in claims), default=None),
+        "short_horizon_claims": sum(1 for c in claims if c["metric"] != "manual"
+                                    and c["due_date"] <= add_days(registered_on, contract.SHORT_DAYS)),
+        "state": "candidate-unverified", "calibration": ledger_mod.CALIBRATION,
+    }
+    write_atomic(work / "receipt.json", jsjson.pretty(receipt))
+    return receipt
+
+
+def _count(rows):
+    out = {}
+    for row in rows:
+        out[row["reason"]] = out.get(row["reason"], 0) + 1
+    return out

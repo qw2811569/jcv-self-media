@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "relay-map-candidate-evidence/v1",
+  "description": "RS-59 產業地圖候選證據列。只有證據，沒有等級、分數或 from/to；P4 採用照自己的提案與批准流程。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "rowId", "status", "provenance", "verification", "directionId", "direction", "representative", "code",
+               "codeInDirection", "field", "effect", "claim", "condition", "dueDate", "citations", "origin", "reconcile",
+               "hitRate", "observedAt", "validUntil", "basedOn", "scoreChange", "requiredGate"],
+  "properties": {
+    "schema": {"const": "relay-map-candidate-evidence/v1"},
+    "rowId": {"type": "string", "pattern": "^M-[0-9a-f]{24}$"},
+    "status": {"const": "candidate"},
+    "provenance": {"const": "RESEARCH_CANDIDATE"},
+    "verification": {"const": "unverified"},
+    "directionId": {"type": "integer", "minimum": 1, "maximum": 20},
+    "direction": {"type": "string", "minLength": 1},
+    "representative": {"$ref": "#/$defs/stock"},
+    "code": {"anyOf": [{"type": "string", "pattern": "^[0-9]{4,6}[A-Z]?$"}, {"type": "null"}]},
+    "codeInDirection": {"type": "boolean"},
+    "field": {"enum": ["factors.轉", "factors.缺", "factors.漲", "factors.財", "valuation", "catalyst"]},
+    "effect": {"enum": ["supports", "weakens"]},
+    "claim": {"type": "string", "minLength": 1, "maxLength": 400},
+    "condition": {"type": "string", "minLength": 1},
+    "dueDate": {"$ref": "#/$defs/date"},
+    "citations": {"type": "array", "minItems": 1, "maxItems": 4, "items": {
+      "type": "object", "additionalProperties": false,
+      "required": ["recordId", "quote", "fullSentence", "recordAsOf", "availableOn", "sources"],
+      "properties": {
+        "recordId": {"type": "string", "minLength": 1},
+        "quote": {"type": "string", "minLength": 1},
+        "fullSentence": {"type": "boolean"},
+        "recordAsOf": {"$ref": "#/$defs/date"},
+        "availableOn": {"$ref": "#/$defs/date"},
+        "sources": {"type": "array", "minItems": 1, "items": {
+          "type": "object", "additionalProperties": false, "required": ["id", "path", "sha256"],
+          "properties": {"id": {"type": "string"}, "path": {"type": "string"}, "sha256": {"$ref": "#/$defs/sha256"}}}}
+      }}},
+    "origin": {
+      "type": "object", "additionalProperties": false,
+      "required": ["adapter", "model", "modelReported", "version", "identity", "runId", "runFingerprint", "packetSourceSha",
+                   "claimId", "mode"],
+      "properties": {
+        "adapter": {"type": "string"}, "model": {"type": "string"},
+        "modelReported": {"type": ["string", "null"]}, "version": {"type": ["string", "null"]},
+        "identity": {"type": "string"}, "runId": {"type": "string", "pattern": "^run-[0-9a-f]{16}$"},
+        "runFingerprint": {"$ref": "#/$defs/sha256"}, "packetSourceSha": {"$ref": "#/$defs/sha256"},
+        "claimId": {"type": "string"}, "mode": {"enum": ["live", "replay"]}
+      }},
+    "reconcile": {
+      "type": "object", "additionalProperties": false,
+      "required": ["state", "conflict", "reasons", "conflictWith", "reviewSupport", "reviewGap", "reviews"],
+      "properties": {
+        "state": {"enum": ["agree", "conflict", "only_one"]}, "conflict": {"type": "boolean"},
+        "reasons": {"type": "array", "items": {"type": "string"}},
+        "conflictWith": {"type": "array", "items": {"type": "string"}},
+        "reviewSupport": {"type": "integer", "minimum": 0}, "reviewGap": {"type": "integer", "minimum": 0},
+        "reviews": {"type": "array", "items": {
+          "type": "object", "additionalProperties": false, "required": ["identity", "sameModel", "logic", "verdict"],
+          "properties": {"identity": {"type": "string"}, "sameModel": {"type": "boolean"},
+                         "logic": {"enum": ["holds", "gap", "contradicts"]},
+                         "verdict": {"enum": ["agree", "disagree", "unsure"]}}}}
+      }},
+    "hitRate": {
+      "type": "object", "additionalProperties": false,
+      "required": ["questionType", "n", "hits", "rate", "brier", "note", "calibration"],
+      "properties": {
+        "questionType": {"type": "string"}, "n": {"type": "integer", "minimum": 0}, "hits": {"type": "integer", "minimum": 0},
+        "rate": {"type": ["number", "null"]}, "brier": {"type": ["number", "null"]}, "note": {"type": "string"},
+        "calibration": {"const": "not-formally-sealed"}
+      }},
+    "observedAt": {"$ref": "#/$defs/date"},
+    "validUntil": {"$ref": "#/$defs/date"},
+    "basedOn": {
+      "type": "object", "additionalProperties": false,
+      "required": ["p4Commit", "bundleId", "judgmentPath", "judgmentSha256", "current"],
+      "properties": {
+        "p4Commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"}, "bundleId": {"type": "string"},
+        "judgmentPath": {"type": "string"}, "judgmentSha256": {"$ref": "#/$defs/sha256"}, "current": {"type": "object"}
+      }},
+    "scoreChange": {"type": "null"},
+    "requiredGate": {"type": "string", "minLength": 1}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "stock": {"type": "object", "additionalProperties": false, "required": ["code", "name"],
+              "properties": {"code": {"type": "string"}, "name": {"type": "string"}}}
+  }
+}
