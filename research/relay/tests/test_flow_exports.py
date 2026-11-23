@@ -255,8 +255,13 @@ class Map(StateCase):
         exporters.export_map(self.state, self.make(), PIN, at().isoformat())
         row = self.view()["rows"][0]
         for change in ({"scoreChange": 5}, {"level": 1}, {"status": "adopted"}, {"field": "total"}, {"effect": "none"}):
-            with self.assertRaises(RelayError):
-                exporters.check_row(dict(row, **change))
+            # 連 rowId 都重算過，才證明擋的是 schema 而不是指紋。
+            body = dict(row, **change)
+            body.pop("rowId")
+            body["rowId"] = "M-" + jsjson.fingerprint(body)[:24]
+            with self.assertRaises(RelayError) as caught:
+                exporters.check_row(body)
+            self.assertEqual(caught.exception.code, "map_row_schema")
         with self.assertRaises(RelayError):
             exporters.check_row(dict(row, claim="改過"))
         path = self.state / "map-candidates" / "changes.jsonl"
