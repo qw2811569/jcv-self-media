@@ -35,8 +35,15 @@ def loads(raw):
     def constant(_):
         raise RelayError("json_constant")
 
+    def number(text):
+        # 1e999 在 Python 會變成無限大，之後寫檔才爆；一開始就拒收。
+        value = float(text)
+        if not math.isfinite(value):
+            raise RelayError("json_constant")
+        return value
+
     try:
-        return json.loads(raw, object_pairs_hook=pairs, parse_constant=constant)
+        return json.loads(raw, object_pairs_hook=pairs, parse_constant=constant, parse_float=number)
     except (ValueError, RecursionError):
         raise RelayError("json_invalid") from None
 

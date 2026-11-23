@@ -20,11 +20,12 @@ from urllib import error as urlerror, parse, request
 
 from . import contract, jsjson
 from .common import RelayError, sha256, well_formed
+from .prices import NoRedirect
 
 MAX_OUTPUT = 2 * 1024 * 1024
-# 只帶登入與執行必需的變數；FINMIND_TOKEN 之類的秘密不會進到模型子程序。
-ENV_ALLOW = ("HOME", "PATH", "LANG", "LC_ALL", "TMPDIR", "USER", "LOGNAME", "SHELL", "XDG_CONFIG_HOME",
-             "CLAUDE_CONFIG_DIR", "CLAUDE_CODE_OAUTH_TOKEN", "CODEX_HOME", "SSL_CERT_FILE", "NODE_EXTRA_CA_CERTS")
+# 只帶執行必需的變數；各家的登入變數只給自己，FINMIND_TOKEN 之類的秘密不進任何子程序。
+ENV_BASE = ("HOME", "PATH", "LANG", "LC_ALL", "TMPDIR", "USER", "LOGNAME", "SHELL", "XDG_CONFIG_HOME",
+            "SSL_CERT_FILE", "NODE_EXTRA_CA_CERTS")
 QUOTA = re.compile(r"usage[ _-]?limit|session limit|weekly limit|rate[ _-]?limit|hit your (?:\w+ )?limit|quota|\b429\b"
                    r"|too many requests|insufficient_quota|out of credits", re.IGNORECASE)
 LOGIN = re.compile(r"not logged in|please (?:run )?/?log ?in|/login|invalid api key|authentication[_ ](?:error|failed)"
@@ -32,9 +33,10 @@ LOGIN = re.compile(r"not logged in|please (?:run )?/?log ?in|/login|invalid api 
 CODEX_OFF = ("shell_tool", "unified_exec", "apps", "browser_use", "browser_use_external", "computer_use",
              "image_generation", "plugins", "multi_agent", "memories", "hooks", "view_image", "goals",
              "code_mode_host", "skill_search", "workspace_dependencies", "tool_suggest", "sleep_tool")
-# 這些事件代表模型動了工具；沒有工具的節點不該出現，出現就整份不收。
-CODEX_TOOL_ITEMS = {"command_execution", "file_change", "mcp_tool_call", "web_search", "patch_apply", "image_generation",
-                    "collab_tool_call", "dynamic_tool_call"}
+# 沒有工具的節點只該有這幾種事件；出現名單以外的就當成動了工具，整份不收。
+CODEX_ALLOWED_ITEMS = {"agent_message", "reasoning", "error"}
+# 別名會跟著官方換代，命中率就把不同模型混在一起；設定一律寫完整模型名。
+ALIASES = {"", "default", "sonnet", "opus", "haiku", "fable", "cli-default", "latest"}
 GOOGLE = re.compile(r"gemini|google/|vertex|generativelanguage|-cloud\b|:cloud\b", re.IGNORECASE)
 
 
@@ -46,19 +48,28 @@ def result(status, reason=None, payload=None, **extra):
     return base
 
 
-def run_process(command, stdin, timeout, cwd, env):
-    """回 (exit code, stdout, stderr)；逾時殺整個程序群組並丟 RelayError('timeout')。"""
-    out_path, err_path = Path(cwd) / ".stdout", Path(cwd) / ".stderr"
-    with open(out_path, "wb") as out, open(err_path, "wb") as err:
+def run_process(command, stdin, timeout, cwd, env, watch=()):
+    """回 (exit code, stdout, stderr)；逾時或輸出過大就殺整個程序群組。watch 是子程序會寫的其他檔。"""
+    in_path, out_path, err_path = (Path(cwd) / name for name in (".stdin", ".stdout", ".stderr"))
+    in_path.write_bytes(stdin.encode("utf-8"))
+    with open(in_path, "rb") as source, open(out_path, "wb") as out, open(err_path, "wb") as err:
         try:
-            child = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=out, stderr=err, cwd=cwd, env=env,
+            child = subprocess.Popen(command, stdin=source, stdout=out, stderr=err, cwd=cwd, env=env,
                                      start_new_session=True)
         except OSError:
             raise RelayError("cli_not_started") from None
+        deadline = time.monotonic() + timeout
         try:
-            child.communicate(stdin.encode("utf-8"), timeout=timeout)
-        except subprocess.TimeoutExpired:
-            raise RelayError("timeout") from None
+            while True:
+                try:
+                    child.wait(timeout=0.2)
+                    break
+                except subprocess.TimeoutExpired:
+                    pass
+                if any(p.exists() and p.stat().st_size > MAX_OUTPUT for p in (out_path, err_path, *map(Path, watch))):
+                    raise RelayError("output_too_large")
+                if time.monotonic() > deadline:
+                    raise RelayError("timeout")
         finally:
             # 不論成敗都收掉整組子程序，不留背景程序。
             try:
@@ -66,15 +77,15 @@ def run_process(command, stdin, timeout, cwd, env):
             except (ProcessLookupError, PermissionError):
                 pass
             child.wait()
-    if out_path.stat().st_size > MAX_OUTPUT:
+    if any(p.exists() and p.stat().st_size > MAX_OUTPUT for p in (out_path, *map(Path, watch))):
         raise RelayError("output_too_large")
     with open(err_path, "rb") as stream:
         tail = stream.read(200000)
     return child.returncode, out_path.read_bytes().decode("utf-8", "replace"), tail.decode("utf-8", "replace")
 
 
-def clean_env():
-    return {key: os.environ[key] for key in ENV_ALLOW if key in os.environ}
+def clean_env(extra=()):
+    return {key: os.environ[key] for key in (*ENV_BASE, *extra) if key in os.environ}
 
 
 def parse_answer(text):
@@ -119,9 +130,10 @@ class Adapter:
     def version(self):
         return None
 
-    def identity(self):
-        """同一個模型開兩個轉接器只算一個人，對帳用這個認。"""
-        return self.kind + ":" + self.model
+    def identity(self, reported=None):
+        """同一個模型開兩個轉接器只算一個人，對帳與命中率都用這個認；有回報的實際模型就以它為準。"""
+        name = (reported or self.model).lower()
+        return name[:-len(":latest")] if name.endswith(":latest") else name
 
     def propose(self, packet):
         return self.call(contract.propose_prompt(packet["run"], packet["pin"], packet["registered_on"]),
@@ -178,7 +190,8 @@ class ClaudeCli(Adapter):
 
     def ask(self, system, prompt, schema):
         with tempfile.TemporaryDirectory(prefix="relay-claude-") as clean:
-            code, out, err = self.runner(self.command(system, schema), prompt, self.timeout, clean, clean_env())
+            code, out, err = self.runner(self.command(system, schema), prompt, self.timeout, clean,
+                                         clean_env(("CLAUDE_CONFIG_DIR", "CLAUDE_CODE_OAUTH_TOKEN")))
         try:
             envelope = jsjson.loads(out)
         except RelayError:
@@ -201,8 +214,9 @@ class ClaudeCli(Adapter):
         if isinstance(envelope.get("total_cost_usd"), (int, float)):
             numbers["list_price_usd"] = envelope["total_cost_usd"]
         models = envelope.get("modelUsage")
-        reported = sorted(models)[0] if isinstance(models, dict) and len(models) == 1 else (
-            "+".join(sorted(models)) if isinstance(models, dict) and models else None)
+        names = sorted(models) if isinstance(models, dict) else []
+        # CLI 可能順手用小模型做雜務；認設定的那一個，認不出來才全列。
+        reported = next((n for n in names if n.startswith(self.model)), "+".join(names) or None)
         return result("ok", payload=payload, usage=numbers, model_reported=reported,
                       raw_sha256=sha256(raw), raw_bytes=len(raw.encode("utf-8")))
 
@@ -222,9 +236,7 @@ class CodexCli(Adapter):
                    "-c", 'web_search="disabled"', "--output-schema", schema_path, "-o", out_path]
         for feature in self.settings.get("disable_features", CODEX_OFF):
             command += ["--disable", feature]
-        if self.settings.get("model"):
-            command += ["-m", self.settings["model"]]
-        return command + ["-"]
+        return command + ["-m", self.model, "-"]
 
     def ask(self, system, prompt, schema):
         with tempfile.TemporaryDirectory(prefix="relay-codex-") as clean:
@@ -235,7 +247,7 @@ class CodexCli(Adapter):
             schema_path.write_text(json.dumps(schema, ensure_ascii=True))
             text_in = "【固定指示】" + system + "\n\n【任務】\n" + prompt
             code, out, err = self.runner(self.command(str(work), str(schema_path), str(out_path)), text_in,
-                                         self.timeout, clean, clean_env())
+                                         self.timeout, clean, clean_env(("CODEX_HOME",)), (out_path,))
             text = out_path.read_text(errors="replace") if out_path.is_file() else ""
         usage, tools, problems = {}, False, []
         for line in out.splitlines():
@@ -246,7 +258,7 @@ class CodexCli(Adapter):
             if not isinstance(event, dict):
                 continue
             item = event.get("item") if isinstance(event.get("item"), dict) else {}
-            tools = tools or item.get("type") in CODEX_TOOL_ITEMS
+            tools = tools or (bool(item) and item.get("type") not in CODEX_ALLOWED_ITEMS)
             if event.get("type") == "turn.completed" and isinstance(event.get("usage"), dict):
                 usage = {k: v for k, v in event["usage"].items() if isinstance(v, int)}
             if event.get("type") in ("error", "turn.failed") or item.get("type") == "error":
@@ -260,13 +272,6 @@ class CodexCli(Adapter):
 
     def version(self):
         return cli_version(self.settings.get("binary", "codex"))
-
-
-class NoRedirect(request.HTTPRedirectHandler):
-    """本機服務不該把資料轉去別處。"""
-
-    def redirect_request(self, *args, **kwargs):
-        return None
 
 
 class Ollama(Adapter):
@@ -378,6 +383,8 @@ def build(config, budget=None, **inject):
         if not re.match(r"^[a-z0-9][a-z0-9-]{0,30}$", str(row.get("name"))) or row["name"] in names:
             raise RelayError("adapter_name")
         names.add(row["name"])
+        if row.get("enabled") and row["type"] in ("claude-cli", "codex-cli") and str(row.get("model") or "") in ALIASES:
+            raise RelayError("adapter_model_required", row["name"])
         if row["type"] != "ollama" and GOOGLE.search(str(row.get("model") or "")):
             raise RelayError("google_cloud_model_forbidden")
         made.append(KINDS[row["type"]](row["name"], row, budget, **inject.get(row["name"], {})))

@@ -11,12 +11,12 @@ from pathlib import Path
 import shutil
 import subprocess
 
-from . import jsjson, packet as packet_mod, pins
+from . import jsjson, packet as packet_mod, pins, runs
 from .adapters import clean_env
 from .common import RelayError, add_days, locked, parse_time, safe_dir, write_atomic
-from .ledger import CALIBRATION, ChainFile
+from .ledger import CALIBRATION, ENOUGH, ChainFile
 
-STATUS = "relay-candidate-unverified"
+STATUS = packet_mod.RELAY_STATUS
 MAP_SCHEMA = "relay-map-candidate-evidence/v1"
 FIELD_POINTER = {"轉": "factors.轉", "缺": "factors.缺", "漲": "factors.漲", "財": "factors.財",
                  "估值": "valuation", "催化": "catalyst"}
@@ -25,18 +25,12 @@ STATE_TEXT = {"agree": "同意（兩個以上模型各自盲寫同方向）", "c
 GATE = "RS-40 獨立回原件核實；P1／P4 各自的匯入流程與批准"
 
 
-def load_run(state_dir, run_id):
-    run_dir = Path(state_dir) / "runs" / run_id
-    if not run_id.startswith("run-") or "/" in run_id or not run_dir.is_dir():
-        raise RelayError("run_unknown")
-    receipt = jsjson.loads((run_dir / "receipt.json").read_bytes())
-    loaded = {}
-    for name, digest in receipt["files"].items():
-        raw = (run_dir / name).read_bytes()
-        if packet_mod.sha256(raw) != digest:
-            raise RelayError("run_file_changed", name)
-        loaded[name] = (jsjson.loads(raw), len(raw), digest)
-    return receipt, loaded
+load_run = runs.load
+
+
+def made_on(run):
+    """真正跑程式的那天。重播的登記日是假裝的截止日，不能拿來當資料可用日。"""
+    return parse_time(run["executed_at"]).date().isoformat()
 
 
 def origin(claim, run):
@@ -47,11 +41,18 @@ def origin(claim, run):
             "claimId": claim["claim_id"], "mode": run["mode"]}
 
 
+def public_hit(hit):
+    """對外只給分母；滿 ENOUGH 題才給命中數與 Brier，而且仍標未正式封存。"""
+    enough = hit["n"] >= ENOUGH
+    return {"n": hit["n"], "hits": hit["hits"] if enough else None, "rate": hit["hit_rate"] if enough else None,
+            "brier": hit["brier"] if enough else None, "note": hit["note"], "calibration": CALIBRATION}
+
+
 def hit_text(hit):
-    if not hit["n"]:
-        return "無樣本"
-    rate = "—" if hit["hit_rate"] is None else "%d／%d" % (hit["hits"], hit["n"] - hit["no_call"])
-    return "命中 %s，平均 Brier %.4f；%s" % (rate, hit["brier"], hit["note"])
+    shown = public_hit(hit)
+    if shown["hits"] is None:
+        return shown["note"]
+    return "命中 %d／%d，平均 Brier %.4f；%s" % (shown["hits"], hit["n"] - hit["no_call"], shown["brier"], shown["note"])
 
 
 def record_text(claim, run):
@@ -78,8 +79,8 @@ def research_packet(receipt, files, parent, delta=False):
         raise RelayError("parent_packet_mismatch")
     body, size, digest = files["claims.json"]
     run_packet = files["packet.json"][0]
-    registered_on = parse_time(run["registered_at"]).date().isoformat()
-    as_of = max(parent["as_of"], registered_on)
+    available = made_on(run)
+    as_of = max(parent["as_of"], available)
     relay_source = {"id": "relay/%s/claims.json" % run["run_id"], "path": "relay-state/runs/%s/claims.json" % run["run_id"],
                     "sha256": digest, "bytes": size}
     by_id = {record["id"]: record for record in run_packet["records"]}
@@ -96,7 +97,7 @@ def research_packet(receipt, files, parent, delta=False):
             "kind": kind,
             # 內容的資料日期是引用資料的最新日期，不是跑程式那天；可用日才是跑程式那天。
             "as_of": max(record["as_of"] for record in cited),
-            "available_on": registered_on,
+            "available_on": available,
             "stock_codes": codes,
             "chain_ids": sorted({str(c) for record in cited for c in record["chain_ids"]}),
             "status": STATUS,
@@ -143,12 +144,14 @@ def write_once(path, text):
 def export_research(state_dir, run_id, parent, delta=False):
     receipt, files = load_run(state_dir, run_id)
     packet = research_packet(receipt, files, parent, delta)
-    out = safe_dir(safe_dir(Path(state_dir) / "exports") / "research")
+    # 重播只是測試：另放 samples，不會混進可拿去發布的資料夾。
+    sample = receipt["run"]["mode"] != "live"
+    out = safe_dir(safe_dir(Path(state_dir) / "exports") / ("samples" if sample else "research"))
     path = out / ("%s.%s.json" % (run_id, "delta" if delta else "merged"))
     action = write_once(path, jsjson.pretty(packet))
     return {"path": str(path), "action": action, "source_sha": packet["source_sha"], "records": len(packet["records"]),
             "added": len(packet["records"]) - (0 if delta else len(parent["records"])), "sources": len(packet["sources"]),
-            "publish_allowed": False, "required_gate": GATE}
+            "sample_only": sample, "publish_allowed": False, "required_gate": GATE}
 
 
 def p1_dry_run(path, p1_repo, node=None):
@@ -157,25 +160,32 @@ def p1_dry_run(path, p1_repo, node=None):
     node = node or shutil.which("node")
     if not script.is_file() or not node:
         raise RelayError("p1_unavailable")
-    done = subprocess.run([node, str(script), "--packet", str(Path(path).resolve()), "--dry-run"], cwd=str(p1_repo),
-                          capture_output=True, text=True, timeout=120, env=clean_env(), stdin=subprocess.DEVNULL)
+    try:
+        done = subprocess.run([node, str(script), "--packet", str(Path(path).resolve()), "--dry-run"], cwd=str(p1_repo),
+                              capture_output=True, text=True, timeout=120, env=clean_env(), stdin=subprocess.DEVNULL)
+    except (OSError, subprocess.SubprocessError):
+        raise RelayError("p1_unavailable") from None
     if done.returncode != 0:
         line = (done.stderr.strip().splitlines() or [""])[-1][:200]
         raise RelayError("p1_rejected", line)
-    receipt = json.loads(done.stdout.strip().splitlines()[-1])
-    if receipt.get("dryRun") is not True:
+    try:
+        receipt = json.loads(done.stdout.strip().splitlines()[-1])
+    except (ValueError, IndexError):
+        raise RelayError("p1_bad_receipt") from None
+    if not isinstance(receipt, dict) or receipt.get("dryRun") is not True:
         raise RelayError("p1_not_dry_run")
     return receipt
 
 
-def map_rows(receipt, files, pin):
+def map_rows(receipt, files):
     run = receipt["run"]
+    pin = files["pin.json"][0]
     body = files["claims.json"][0]
     run_packet = files["packet.json"][0]
     by_id = {record["id"]: record for record in run_packet["records"]}
     sources = {source["id"]: source for source in run_packet["sources"]}
     directions = {d["id"]: d for d in pin["directions"]}
-    registered_on = parse_time(run["registered_at"]).date().isoformat()
+    observed = made_on(run)
     rows = []
     for claim in body["claims"]:
         if claim["direction_id"] is None:
@@ -186,7 +196,7 @@ def map_rows(receipt, files, pin):
         cites = []
         for cite in claim["citations"]:
             record = by_id[cite["record_id"]]
-            cites.append({"recordId": cite["record_id"], "quote": cite["quote"], "fullSentence": cite["full_sentence"],
+            cites.append({"recordId": cite["record_id"], "quote": cite["quote"],
                           "recordAsOf": record["as_of"], "availableOn": record["available_on"],
                           "sources": [{"id": s, "path": sources[s]["path"], "sha256": sources[s]["sha256"]}
                                       for s in record["source_ids"]]})
@@ -212,30 +222,44 @@ def map_rows(receipt, files, pin):
                           "reviewSupport": claim["review_support"], "reviewGap": claim["review_gap"],
                           "reviews": [{"identity": r["reviewer"]["identity"], "sameModel": r["same_model"], "logic": r["logic"],
                                        "verdict": r["verdict"]} for r in claim["reviews"]]},
-            "hitRate": {"questionType": claim["question_type"], "n": claim["hit_rate"]["n"], "hits": claim["hit_rate"]["hits"],
-                        "rate": claim["hit_rate"]["hit_rate"], "brier": claim["hit_rate"]["brier"],
-                        "note": claim["hit_rate"]["note"], "calibration": CALIBRATION},
-            "observedAt": registered_on,
+            "hitRate": dict({"questionType": claim["question_type"]}, **public_hit(claim["hit_rate"])),
+            "observedAt": observed,
             # 候選列的效期到題目到期為止，最短七天；到期後要重跑，不沿用。
-            "validUntil": max(claim["due_date"], add_days(registered_on, 7)),
+            "validUntil": max(claim["due_date"], add_days(observed, 7)),
             "basedOn": {"p4Commit": pin["p4_commit"], "bundleId": pin["judgment"]["bundleId"],
                         "judgmentPath": pin["judgment"]["path"], "judgmentSha256": pin["judgment"]["sha256"],
                         "current": direction["current"][pointer]},
             "scoreChange": None,
             "requiredGate": GATE,
         }
-        row["rowId"] = "M-" + jsjson.fingerprint(row)[:24]
-        rows.append(row)
+        rows.append(seal_row(row))
     return rows
+
+
+def row_key(row):
+    """同一輪、同一條主張、同一欄就是同一列；其他內容怎麼變都不會變成新列。"""
+    return "M-" + jsjson.fingerprint([row["origin"]["runId"], row["origin"]["claimId"], row["field"]])[:24]
+
+
+def seal_row(row):
+    body = {key: value for key, value in row.items() if key not in ("rowId", "contentSha")}
+    return dict(body, rowId=row_key(row), contentSha=jsjson.fingerprint(body))
 
 
 class MapCandidates:
     """只增的變更紀錄（add／retract）＋由它重建的目前檢視檔。"""
 
-    def __init__(self, state_dir):
-        self.dir = safe_dir(safe_dir(state_dir) / "map-candidates")
+    def __init__(self, state_dir, sample=False):
+        self.dir = safe_dir(safe_dir(state_dir) / ("map-samples" if sample else "map-candidates"))
         self.log = ChainFile(self.dir, "changes")
         self.view = self.dir / "candidate-evidence.json"
+
+    def _changes(self):
+        changes, _ = self.log.read()
+        # 整本紀錄被刪掉時，檢視檔還留著它的版本號。
+        if self.view.exists() and jsjson.loads(self.view.read_bytes())["version"] > len(changes):
+            raise RelayError("map_log_truncated")
+        return changes
 
     def _active(self, changes):
         rows, retracted = {}, {}
@@ -249,7 +273,7 @@ class MapCandidates:
 
     def _apply(self, changes, at):
         """呼叫端已拿鎖。編號連續，所以 changeId 同時是版本號。"""
-        old, _ = self.log.read()
+        old = self._changes()
         rows = []
         for i, change in enumerate(changes):
             rows.append(dict(change, changeId="X-%06d" % (len(old) + i + 1), at=at))
@@ -269,7 +293,7 @@ class MapCandidates:
         for row in rows:
             check_row(row)
         with locked(self.dir, "map"):
-            changes, _ = self.log.read()
+            changes = self._changes()
             seen = {change["rowId"] for change in changes}
             # 加過的（不管現在還在不在）都不重加：重跑不會把已回退的列又帶回來。
             fresh = [{"op": "add", "rowId": row["rowId"], "row": row, "reason": "run " + row["origin"]["runId"],
@@ -281,7 +305,7 @@ class MapCandidates:
         if sum(x is not None for x in (row_id, run_id, to_version)) != 1 or not str(reason).strip():
             raise RelayError("retract_arguments")
         with locked(self.dir, "map"):
-            changes, _ = self.log.read()
+            changes = self._changes()
             rows, _ = self._active(changes)
             new = []
             if to_version is not None:
@@ -314,16 +338,15 @@ def check_row(row):
     errors = Validator(row_schema()).errors(row)
     if errors:
         raise RelayError("map_row_schema", str(errors[0])[:200])
-    body = dict(row)
-    row_id = body.pop("rowId")
-    if row_id != "M-" + jsjson.fingerprint(body)[:24]:
+    if row != seal_row(row):
         raise RelayError("map_row_id")
 
 
-def export_map(state_dir, run_id, pin, at):
+def export_map(state_dir, run_id, at):
     receipt, files = load_run(state_dir, run_id)
-    rows = map_rows(receipt, files, pin)
-    store = MapCandidates(state_dir)
+    rows = map_rows(receipt, files)
+    sample = receipt["run"]["mode"] != "live"
+    store = MapCandidates(state_dir, sample)
     added = store.add(rows, at)
     return {"path": str(store.view), "rows_in_run": len(rows), "added": len(added),
-            "changes": [c["changeId"] for c in added], "score_changed": False, "required_gate": GATE}
+            "sample_only": sample, "changes": [c["changeId"] for c in added], "score_changed": False, "required_gate": GATE}

@@ -23,7 +23,7 @@ def cli(kind, reply, name="x", budget=None, **settings):
     """reply：(exit, stdout, stderr) 或例外代碼；codex 另用 -o 檔。"""
     calls = []
 
-    def runner(command, stdin, timeout, cwd, env):
+    def runner(command, stdin, timeout, cwd, env, watch=()):
         calls.append({"command": command, "stdin": stdin, "env": env, "cwd": cwd})
         if isinstance(reply, str):
             raise RelayError(reply)
@@ -62,6 +62,10 @@ class Claude(unittest.TestCase):
                                           "CLAUDE_CODE_OAUTH_TOKEN": "keep"}):
             made, calls = cli("claude-cli", (0, envelope(), ""))
             made.call("p", SCHEMA)
+            other, seen = cli("codex-cli", (0, Codex.EVENTS, "", json.dumps(GOOD)))
+            other.call("p", SCHEMA)
+            self.assertNotIn("CLAUDE_CODE_OAUTH_TOKEN", seen[0]["env"])  # 一家的登入不給另一家
+            self.assertNotIn("CLAUDE_CODE_OAUTH_TOKEN", adapters.clean_env())  # P1 dry-run、--version 用這份
         env = calls[0]["env"]
         self.assertEqual(env.get("CLAUDE_CODE_OAUTH_TOKEN"), "keep")
         for name in ("FINMIND_TOKEN", "ANTHROPIC_API_KEY", "OPENAI_API_KEY"):
@@ -121,9 +125,10 @@ class Codex(unittest.TestCase):
         self.assertNotIn("資料", " ".join(command))
 
     def test_tool_use_is_refused(self):
-        events = self.EVENTS + "\n" + json.dumps({"type": "item.completed", "item": {"type": "command_execution"}})
-        made, _ = cli("codex-cli", (0, events, "", json.dumps(GOOD)))
-        self.assertEqual(made.call("p", SCHEMA)["reason"], "tool_used")
+        for kind in ("command_execution", "mcp_tool_call", "some_future_tool"):
+            events = self.EVENTS + "\n" + json.dumps({"type": "item.completed", "item": {"type": kind}})
+            made, _ = cli("codex-cli", (0, events, "", json.dumps(GOOD)))
+            self.assertEqual(made.call("p", SCHEMA)["reason"], "tool_used")
 
     def test_failures(self):
         quota = json.dumps({"type": "error", "message": "You've hit your usage limit. Try again at 3:52 PM."})
@@ -150,6 +155,36 @@ class Codex(unittest.TestCase):
 
         walk(contract.PROPOSE_SCHEMA)
         walk(contract.REVIEW_SCHEMA)
+
+
+class Prices(unittest.TestCase):
+    def test_finmind_does_not_follow_redirects_or_leak_token(self):
+        from relaylib import prices
+        made = prices.FinMindPrices("tok")
+        names = [type(h).__name__ for h in made.opener.__self__.handlers]
+        self.assertIn("NoRedirect", names)
+        self.assertNotIn("HTTPRedirectHandler", names)
+
+        def refuse(req, timeout=None):
+            self.assertNotIn("tok", req.full_url)
+            raise urlerror.URLError("tok")
+
+        with self.assertRaises(RelayError) as caught:
+            prices.FinMindPrices("tok", refuse).series("2330", "2026-11-01", "2026-11-20")
+        self.assertNotIn("tok", str(caught.exception))
+
+    def test_local_actions_must_declare_their_range(self):
+        from relaylib import prices
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "p.json").write_text(json.dumps([{"stock_id": "2330", "date": "2026-11-20", "close": 100}]))
+            self.assertIsNone(prices.LocalPrices(root).series("2330", "2026-11-06", "2026-11-26")["actions"])
+            for start, want in (("2026-11-10", None), ("2026-11-01", ["2026-11-24"])):
+                (root / "a.json").write_text(json.dumps({
+                    "dataset": "TaiwanStockDividendResult", "stock_id": "2330", "start": start, "end": "2026-12-31",
+                    "data": [{"date": "2026-11-24", "stock_id": "2330", "before_price": 1}]}))
+                got = prices.LocalPrices(root).series("2330", "2026-11-06", "2026-11-26")
+                self.assertEqual((got["actions"], got["rows"]), (want, {"2026-11-20": "100"}))
 
 
 class FakeHttp:
@@ -218,6 +253,20 @@ class Rules(StateCase):
             build(type="codex-cli", name="../x")
         self.assertEqual(len(build(type="ollama", model="gemma4-64k")), 1)
 
+    def test_enabled_cli_needs_a_full_model_name(self):
+        for model in (None, "", "sonnet", "cli-default"):
+            with self.assertRaises(RelayError) as caught:
+                adapters.build({"adapters": [{"name": "a", "type": "codex-cli", "enabled": True, "model": model}]})
+            self.assertEqual(caught.exception.code, "adapter_model_required")
+        shipped = json.loads((Path(adapters.__file__).parents[1] / "config.json").read_text())
+        self.assertEqual(len(adapters.build(shipped)), 4)
+
+    def test_identity_is_the_real_model(self):
+        made, _ = cli("claude-cli", (0, envelope(modelUsage={"small-helper": {}, "m-20260901": {}}), ""))
+        self.assertEqual(made.call("p", SCHEMA)["model_reported"], "m-20260901")
+        self.assertEqual(made.identity("M-20260901"), "m-20260901")
+        self.assertEqual(ollama({})[0].identity("gemma4-64k:latest"), ollama({})[0].identity())
+
     def test_openrouter_stays_off(self):
         made = adapters.build({"adapters": [{"name": "o", "type": "openrouter-free", "enabled": True, "model": "x/y:free"}]})[0]
         self.assertEqual(made.call("p", SCHEMA)["reason"], "not_implemented_no_key")
@@ -266,6 +315,14 @@ class Process(unittest.TestCase):
             with mock.patch.object(adapters, "MAX_OUTPUT", 10), self.assertRaises(RelayError) as caught:
                 adapters.run_process(["/bin/cat"], "x" * 11, 20, cwd, adapters.clean_env())
             self.assertEqual(caught.exception.code, "output_too_large")
+            # 一直吐的程式要在執行中就被砍，不是等它結束；它自己寫的檔也算。
+            side = Path(cwd) / "last.txt"
+            for script, watch in (("yes", ()), ("yes > '%s'" % side, (side,))):
+                started = time.monotonic()
+                with self.assertRaises(RelayError) as caught:
+                    adapters.run_process(["/bin/sh", "-c", script], "", 60, cwd, adapters.clean_env(), watch)
+                self.assertEqual(caught.exception.code, "output_too_large")
+                self.assertLess(time.monotonic() - started, 30)
 
     def test_fake_cli_end_to_end(self):
         with tempfile.TemporaryDirectory() as home:

@@ -49,7 +49,7 @@ class Cli(unittest.TestCase):
         config = jsjson.loads((AREA / "config.json").read_bytes())
         config["adapters"] = [
             {"name": "claude", "type": "claude-cli", "enabled": True, "model": "m", "binary": str(self.dir / "claude")},
-            {"name": "chatgpt", "type": "codex-cli", "enabled": True, "model": None, "binary": str(self.dir / "codex")},
+            {"name": "chatgpt", "type": "codex-cli", "enabled": True, "model": "gpt-test", "binary": str(self.dir / "codex")},
             {"name": "gemma", "type": "ollama", "enabled": True, "model": "gemma4-64k", "url": "http://127.0.0.1:9"},
             {"name": "openrouter", "type": "openrouter-free", "enabled": False}]
         (self.dir / "config.json").write_text(json.dumps(config))
@@ -77,6 +77,33 @@ class Cli(unittest.TestCase):
         self.assertEqual(self.call("export-map", "--run", run_id)[1]["added"], 0)
         self.assertEqual(len(self.call("map-retract", "--run", run_id, "--reason", "TEST")[1]["changes"]), 2)
         self.assertEqual({r["registered"] for r in self.call("score")[1]["rows"]}, {2})
+        self.assertEqual(self.call("repair")[1]["registered"], {run_id: 0})
+        # 登記簿整本不見：計分拒絕，補登記後恢復。
+        import shutil
+        shutil.rmtree(self.dir / "state" / "ledger")
+        self.assertEqual(self.call("score")[1]["code"], "ledger_missing_run")
+        self.assertEqual(self.call("repair")[1]["registered"], {run_id: 4})
+        self.assertEqual(self.call("score")[0], 0)
+
+    def test_trigger_is_committed_only_after_a_successful_round(self):
+        prices = self.dir / "prices.json"
+        prices.write_text(json.dumps([{"stock_id": "3711", "date": "2026-11-18", "close": 100},
+                                      {"stock_id": "3711", "date": "2026-11-19", "close": 91}]))
+        ask = ("trigger", "--date", "2026-11-19", "--prices", str(prices), "--out", str(self.dir / "t.json"))
+        for _ in range(2):  # 只判斷不會記成已觸發
+            self.assertEqual(self.call(*ask)[1]["kind"], "event")
+        source = ("run", "--packet", str(self.dir / "packet.json"), "--trigger", str(self.dir / "t.json"))
+        broken = json.loads((self.dir / "config.json").read_text())
+        good = json.dumps(broken)
+        for row in broken["adapters"]:
+            row["enabled"] = False
+        (self.dir / "config.json").write_text(json.dumps(broken))
+        self.assertEqual(self.call(*source)[0], 3)
+        self.assertEqual(self.call(*ask)[1]["kind"], "event")  # 失敗的輪不算
+        (self.dir / "config.json").write_text(good)
+        code, got = self.call(*source)
+        self.assertEqual((code, got["status"]), (0, "complete"))
+        self.assertEqual(self.call(*ask)[1]["events"], [])
 
     def test_errors_are_codes(self):
         self.assertEqual(self.call("run", "--packet", "/no/such.json"), (2, {"ok": False, "code": "packet_file", "detail": ""}))

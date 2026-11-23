@@ -11,7 +11,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from relaylib import adapters, exporters, flow, jsjson, ledger, packet, pins, prices, triggers  # noqa: E402
+from relaylib import adapters, exporters, flow, jsjson, ledger, packet, pins, prices, runs, triggers  # noqa: E402
 from relaylib.budget import Budget  # noqa: E402
 from relaylib.common import TAIPEI, RelayError, is_iso_date, parse_time, taipei_now  # noqa: E402
 
@@ -78,6 +78,9 @@ def cmd_run(args):
     selection = {"codes": args.codes, "chains": args.chains, "records": args.records}
     receipt = flow.run_round(parent, made, config, args.state, as_of, args.mode, args.cutoff, pins.load(), trigger,
                              args.attempt, {k: v for k, v in selection.items() if v})
+    if trigger is not None and receipt["status"] == "complete":
+        # 該輪成功才把事件記成已觸發；失敗的下次還會再出現。
+        triggers.commit(args.state, trigger)
     if args.full:
         return receipt
     keep = ("status", "duplicate", "newly_registered", "claims", "voided", "reconcile", "predictions", "short_horizon_claims",
@@ -95,11 +98,26 @@ def cmd_resolve(args):
     now = parse_time(args.now) if args.now else taipei_now()
     if now > taipei_now():
         raise RelayError("now_in_future")
-    return ledger.Ledger(args.state).resolve(source_of(args), now)
+    book = ledger.Ledger(args.state)
+    book.check_runs()
+    return book.resolve(source_of(args), now)
 
 
 def cmd_score(args):
-    return ledger.Ledger(args.state).scoreboard(args.mode)
+    book = ledger.Ledger(args.state)
+    book.check_runs()
+    return book.scoreboard(args.mode)
+
+
+def cmd_repair(args):
+    """登記到一半當掉時，照每輪收據補登記；只補缺的，不改舊的。"""
+    book = ledger.Ledger(args.state)
+    return {"registered": {run_id: len(flow.register(book, args.state, run_id)) for run_id in runs.ids(args.state)}}
+
+
+def cmd_adjudicate(args):
+    outcome = {"0": 0, "1": 1, "void": None}[args.outcome]
+    return ledger.Ledger(args.state).adjudicate(args.prediction, outcome, args.reason, args.by, taipei_now())
 
 
 def cmd_export_research(args):
@@ -113,7 +131,7 @@ def cmd_export_research(args):
 
 
 def cmd_export_map(args):
-    return exporters.export_map(args.state, args.run, pins.load(), taipei_now().isoformat())
+    return exporters.export_map(args.state, args.run, taipei_now().isoformat())
 
 
 def cmd_map_retract(args):
@@ -140,7 +158,9 @@ def cmd_trigger(args):
             rows += [{"stock_id": code, "date": d, "close": c} for d, c in client.series(code, start, date)["rows"].items()]
     news = read_json(args.news) if args.news else []
     parent = packet.load(args.packet) if args.packet else None
-    decision = triggers.decide(config, pins.load(), date, rows, news, parent, args.state, args.commit)
+    decision = triggers.decide(config, pins.load(), date, rows, news, parent, args.state)
+    if args.seen:
+        triggers.commit(args.state, decision, human=True)
     if args.out:
         exporters.write_once(args.out, jsjson.pretty(decision))
     return decision
@@ -186,6 +206,12 @@ def parser():
     item.add_argument("--now")
     item = add("score", cmd_score, "命中率與 Brier")
     item.add_argument("--mode", choices=("live", "replay"), default="live")
+    add("repair", cmd_repair, "照收據補登記")
+    item = add("adjudicate", cmd_adjudicate, "人工判定（人工題、轉人工的題）")
+    item.add_argument("--prediction", required=True)
+    item.add_argument("--outcome", choices=("0", "1", "void"), required=True)
+    item.add_argument("--reason", required=True)
+    item.add_argument("--by", required=True, help="判定者代稱，不寫個資")
     item = add("export-research", cmd_export_research, "產研究層包檔；給 --p1-repo 就做 P1 dry-run")
     item.add_argument("--run", required=True)
     item.add_argument("--packet", required=True, help="該輪使用的父包")
@@ -206,7 +232,7 @@ def parser():
     item.add_argument("--finmind-tw", nargs="+")
     item.add_argument("--news")
     item.add_argument("--packet")
-    item.add_argument("--commit", action="store_true", help="記成已觸發")
+    item.add_argument("--seen", action="store_true", help="把 needs_human 裡的事件標成人看過")
     item.add_argument("--out")
     item = add("pin-map", cmd_pin_map, "重取 P4 地圖唯讀快照（維護用）")
     item.add_argument("--p4-repo", default="/home/chenkuichen/app/jcv-courses")

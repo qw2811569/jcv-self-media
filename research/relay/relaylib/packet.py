@@ -90,6 +90,14 @@ def load(path, today=None):
     return validate(jsjson.loads(path.read_bytes()), today)
 
 
+# 中繼自己導出的紀錄。絕不能當下一輪的證據，否則模型會逐字引用自己上一輪的話。
+RELAY_STATUS = "relay-candidate-unverified"
+
+
+def is_relay_record(record):
+    return record.get("status") == RELAY_STATUS or record["id"].startswith("relay:")
+
+
 def late_reason(record, cutoff):
     """截止日之後才有的東西一律不給模型看；回排除原因或 None。"""
     if record["as_of"] > cutoff:
@@ -115,7 +123,7 @@ def select(packet, cutoff, codes=None, chains=None, record_ids=None, max_records
     newest = sorted(pool, key=lambda r: r["as_of"], reverse=True)
     pool = sorted(newest, key=lambda r: (order.get(r["id"], len(order)), rank[r["kind"]]))
     for record in pool:
-        reason = late_reason(record, cutoff)
+        reason = "relay_candidate" if is_relay_record(record) else late_reason(record, cutoff)
         if reason is None and record_ids and record["id"] not in order:
             reason = "not_selected"
         if reason is None and (codes or chains) and not record_ids:

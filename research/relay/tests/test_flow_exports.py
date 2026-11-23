@@ -4,6 +4,7 @@ from pathlib import Path
 import shutil
 import threading
 import unittest
+import unittest.mock
 
 from helpers import AREA, CONFIG, PIN, TODAY, FakeAdapter, FakePrices, StateCase, at, bear, claim, labels_in, make_packet, reviewer
 from relaylib import exporters, flow, jsjson, ledger, packet, triggers
@@ -99,6 +100,18 @@ class Flow(StateCase):
         self.assertEqual((got["bad"], got["good"]), ("adapter_error_ZeroDivisionError", None))
         self.assertNotIn("內部細節", json.dumps(receipt, ensure_ascii=False))
 
+    def test_infinite_number_in_one_answer(self):
+        receipt = run(self, [FakeAdapter("inf", {"claims": [claim(probability=float("inf"))]}),
+                             FakeAdapter("good", {"claims": [claim()]}, reviewer())])
+        got = {s["adapter"]: s["reason"] for s in receipt["stages"] if s["stage"] == "propose"}
+        self.assertEqual((receipt["status"], got["inf"]), ("complete", "json_invalid"))
+
+    def test_manual_condition_is_anonymized_too(self):
+        a = FakeAdapter("alpha", {"claims": [claim(), claim(metric="manual", threshold=None, condition="作為 Claude 我看公司會公告")]})
+        b = FakeAdapter("beta", {"claims": [claim(stock_code="3711")]}, reviewer())
+        run(self, [a, b])
+        self.assertNotIn("Claude", [p for kind, p in b.prompts if kind == "review"][0].split("<DATA>")[0])
+
     def test_all_failed_keeps_receipt_and_can_rerun(self):
         receipt = run(self, [FakeAdapter("a", "timeout")])
         self.assertEqual((receipt["status"], receipt["newly_registered"]), ("failed", 0))
@@ -181,6 +194,20 @@ class Research(StateCase):
         again = exporters.research_packet(receipt, files, merged)
         self.assertEqual(len(again["records"]), len(merged["records"]))
 
+    def test_replay_is_dated_by_execution_and_kept_apart(self):
+        receipt = run(self, [FakeAdapter("a", {"claims": [claim(due_date="2026-11-25")]})], mode="replay", executed_at=at("2026-11-24"))
+        out = exporters.export_research(self.state, receipt["run"]["run_id"], make_packet())
+        self.assertTrue(out["sample_only"])
+        self.assertIn("/samples/", out["path"])
+        value = jsjson.loads(Path(out["path"]).read_bytes())
+        self.assertEqual({r["available_on"] for r in value["records"] if r["id"].startswith("relay:")}, {"2026-11-24"})
+
+    def test_small_samples_export_only_the_denominator(self):
+        hit = {"n": 19, "hits": 15, "no_call": 0, "hit_rate": 0.79, "brier": 0.1, "note": "樣本不足（19 題），不可當勝率"}
+        self.assertEqual(exporters.hit_text(hit), "樣本不足（19 題），不可當勝率")
+        self.assertEqual([exporters.public_hit(hit)[k] for k in ("n", "hits", "rate", "brier")], [19, None, None, None])
+        self.assertIn("命中 15／20", exporters.hit_text(dict(hit, n=20, note="未正式封存，僅供描述")))
+
     def test_wrong_parent_or_tampered_run(self):
         other = make_packet()
         other["gaps"].append("x")
@@ -197,10 +224,8 @@ class Research(StateCase):
                 exporters.load_run(self.state, bad)
 
     def test_p1_accepts(self):
-        if not (P1 / "scripts" / "publish-shared-research.mjs").is_file() or not shutil.which("node"):
-            if os.environ.get("RELAY_REQUIRE_P1") == "1":
-                self.fail("RELAY_REQUIRE_P1=1 但找不到 P1 或 node")
-            self.skipTest("本機沒有 P1 repo")
+        if os.environ.get("RELAY_REQUIRE_P1") != "1":
+            self.skipTest("開發機才有 P1；設 RELAY_REQUIRE_P1=1 才跑")
         for delta in (False, True):
             out = exporters.export_research(self.state, self.run_id, make_packet(), delta)
             got = exporters.p1_dry_run(out["path"], P1)
@@ -224,7 +249,7 @@ class Map(StateCase):
         return jsjson.loads((self.state / "map-candidates" / "candidate-evidence.json").read_bytes())
 
     def test_rows_have_provenance_and_no_score(self):
-        out = exporters.export_map(self.state, self.make(), PIN, at().isoformat())
+        out = exporters.export_map(self.state, self.make(), at().isoformat())
         self.assertEqual((out["rows_in_run"], out["added"], out["score_changed"]), (2, 2, False))
         row = [r for r in self.view()["rows"] if r["origin"]["adapter"] == "alpha"][0]
         self.assertEqual((row["directionId"], row["field"], row["effect"], row["code"], row["codeInDirection"]),
@@ -236,24 +261,52 @@ class Map(StateCase):
 
     def test_rerun_adds_nothing_and_retract_sticks(self):
         run_id = self.make()
-        exporters.export_map(self.state, run_id, PIN, at().isoformat())
+        exporters.export_map(self.state, run_id, at().isoformat())
         before = (self.state / "map-candidates" / "changes.jsonl").read_bytes()
-        self.assertEqual(exporters.export_map(self.state, run_id, PIN, at("2026-11-21").isoformat())["added"], 0)
+        self.assertEqual(exporters.export_map(self.state, run_id, at("2026-11-21").isoformat())["added"], 0)
         self.assertEqual((self.state / "map-candidates" / "changes.jsonl").read_bytes(), before)
         store = exporters.MapCandidates(self.state)
         target = self.view()["rows"][0]["rowId"]
         store.retract(at().isoformat(), "TEST 引文過期", row_id=target)
         self.assertEqual((len(self.view()["rows"]), self.view()["retracted"]), (1, [target]))
         # 回退後重跑同一輪，不會把它帶回來。
-        self.assertEqual(exporters.export_map(self.state, run_id, PIN, at().isoformat())["added"], 0)
+        self.assertEqual(exporters.export_map(self.state, run_id, at().isoformat())["added"], 0)
         self.assertEqual(len(self.view()["rows"]), 1)
         store.retract(at().isoformat(), "TEST 誤退", to_version=2)
         self.assertEqual((len(self.view()["rows"]), self.view()["version"]), (2, 4))
 
+    def test_new_p4_snapshot_does_not_duplicate_or_revive(self):
+        run_id = self.make()
+        exporters.export_map(self.state, run_id, at().isoformat())
+        target = self.view()["rows"][0]["rowId"]
+        exporters.MapCandidates(self.state).retract(at().isoformat(), "TEST", row_id=target)
+        newer = dict(PIN, p4_commit="f" * 40)
+        with unittest.mock.patch.object(exporters.pins, "load", lambda *a: newer):
+            self.assertEqual(exporters.export_map(self.state, run_id, at().isoformat())["added"], 0)
+        receipt, files = exporters.load_run(self.state, run_id)
+        files["pin.json"] = (newer,) + files["pin.json"][1:]
+        self.assertEqual(exporters.MapCandidates(self.state).add(exporters.map_rows(receipt, files), at().isoformat()), [])
+        self.assertEqual(len(self.view()["rows"]), 1)
+
+    def test_replay_goes_to_samples_only(self):
+        out = exporters.export_map(self.state, self.make(mode="replay"), at().isoformat())
+        self.assertTrue(out["sample_only"])
+        self.assertIn("map-samples", out["path"])
+        self.assertFalse((self.state / "map-candidates").exists())
+
+    def test_deleted_change_log_is_noticed(self):
+        run_id = self.make()
+        exporters.export_map(self.state, run_id, at().isoformat())
+        for name in ("changes.jsonl", "changes.head.json"):
+            (self.state / "map-candidates" / name).unlink()
+        with self.assertRaises(RelayError) as caught:
+            exporters.export_map(self.state, run_id, at().isoformat())
+        self.assertEqual(caught.exception.code, "map_log_truncated")
+
     def test_retract_whole_run_and_same_day_second_run(self):
         one, two = self.make(), self.make(attempt=2)
         for run_id in (one, two):
-            exporters.export_map(self.state, run_id, PIN, at().isoformat())
+            exporters.export_map(self.state, run_id, at().isoformat())
         self.assertEqual(len(self.view()["rows"]), 4)
         exporters.MapCandidates(self.state).retract(at().isoformat(), "TEST", run_id=one)
         self.assertEqual({r["origin"]["runId"] for r in self.view()["rows"]}, {two})
@@ -262,15 +315,13 @@ class Map(StateCase):
                 exporters.MapCandidates(self.state).retract(at().isoformat(), "TEST", **kwargs)
 
     def test_tampered_log_and_bad_row_refused(self):
-        exporters.export_map(self.state, self.make(), PIN, at().isoformat())
+        exporters.export_map(self.state, self.make(), at().isoformat())
         row = self.view()["rows"][0]
-        for change in ({"scoreChange": 5}, {"level": 1}, {"status": "adopted"}, {"field": "total"}, {"effect": "none"}):
+        current = dict(row["basedOn"], current={"from": 0, "to": 1})
+        for change in ({"basedOn": current}, {"scoreChange": 5}, {"level": 1}, {"status": "adopted"}, {"field": "total"}, {"effect": "none"}):
             # 連 rowId 都重算過，才證明擋的是 schema 而不是指紋。
-            body = dict(row, **change)
-            body.pop("rowId")
-            body["rowId"] = "M-" + jsjson.fingerprint(body)[:24]
             with self.assertRaises(RelayError) as caught:
-                exporters.check_row(body)
+                exporters.check_row(exporters.seal_row(dict(row, **change)))
             self.assertEqual(caught.exception.code, "map_row_schema")
         with self.assertRaises(RelayError):
             exporters.check_row(dict(row, claim="改過"))
@@ -303,13 +354,13 @@ class Resolve(StateCase):
         self.assertAlmostEqual(row["brier"], (0.16 + 0.09) / 2)
         self.assertIn("樣本不足", row["note"])
         self.assertEqual(self.book.resolve(prices(self.UP), at("2026-11-27"))["resolved"], 0)  # 只判一次
-        got = self.book.hit_rate("fake:a", "close_return_pct:<=7d")
+        got = self.book.hit_rate("a", "close_return_pct:<=7d")
         self.assertEqual((got["n"], got["hits"]), (2, 2))
 
     def test_exact_threshold_and_excess(self):
         self.start(claim(threshold=2.0), claim(metric="excess_return_pct", threshold=1.5))
         self.book.resolve(prices(self.UP, ["100", "100", "100", "100", "100", "101", "101"]), at("2026-11-26"))
-        outcomes = {o["prediction_id"]: o for o in self.book.read()[1]}
+        outcomes = self.book.read()[1]
         by_metric = {p["metric"]: outcomes[p["prediction_id"]] for p in self.book.read()[0]}
         self.assertEqual((by_metric["close_return_pct"]["outcome"], by_metric["excess_return_pct"]["outcome"]), (1, 0))
         self.assertEqual(by_metric["close_return_pct"]["base_session"], "2026-11-20")
@@ -331,55 +382,133 @@ class Resolve(StateCase):
 
     def test_corporate_action_and_jump_go_to_human(self):
         for source, reason in ((FakePrices(prices(self.UP).rows, [("2330", "2026-11-24")]), "corporate_action"),
-                               (FakePrices(prices(self.UP).rows, None), "corporate_action_unknown"),
                                (prices(["100", "100", "50", "50", "50", "50", "50"]), "abnormal_jump")):
             self.assertEqual(ledger.judge(self.book.make(
                 {"registered_at": at().isoformat(), "run_id": "run-x", "mode": "live", "packet_source_sha": "x"},
                 dict(claim(), claim_id="K", citations=[]), {"adapter": "a", "identity": "i"}, "author", 0.6, False),
                 source, at("2026-11-26"))["reason"], reason)
 
-    def test_base_before_close_uses_previous_day(self):
-        self.assertEqual(ledger.base_date(at("2026-11-20", 9)), "2026-11-19")
-        self.assertEqual(ledger.base_date(at("2026-11-20", 15)), "2026-11-20")
+    def test_base_is_registration_day_so_same_day_drop_is_not_credited(self):
+        # 11/20 盤中登記，當天已大跌 8%；之後持平。「一週內跌 3%」不能因為當天的跌幅算中。
+        for hour in (9, 14, 20):
+            self.start(bear(threshold=-3.0, probability=0.9), as_of=at("2026-11-20", hour), attempt=hour)
+        self.book.resolve(prices(["100", "92", "92", "92", "92", "92", "92"]), at("2026-11-26"))
+        _, outcomes = self.book.read()
+        self.assertEqual({(o["base_session"], o["outcome"]) for o in outcomes.values()}, {("2026-11-20", 0)})
 
-    def test_manual_never_auto(self):
+    def test_unknown_corporate_action_waits_instead_of_locking(self):
+        self.start()
+        blind = FakePrices(prices(self.UP).rows, None)
+        self.assertEqual(self.book.resolve(blind, at("2026-11-26"))["pending"], {"corporate_action_unknown": 1})
+        self.assertEqual(self.book.resolve(prices(self.UP), at("2026-11-26"))["resolved"], 1)
+
+    def test_manual_never_auto_and_human_can_settle_it(self):
         self.start(claim(), claim(metric="manual", threshold=None))
         self.assertEqual(self.book.resolve(prices(self.UP), at("2026-11-26"))["pending"], {"manual_question": 1})
+        by_metric = {p["metric"]: p["prediction_id"] for p in self.book.read()[0]}
+        with self.assertRaises(RelayError):  # 程式判過的不准人改
+            self.book.adjudicate(by_metric["close_return_pct"], 0, "TEST", "t", at("2026-11-26"))
+        with self.assertRaises(RelayError):
+            self.book.adjudicate(by_metric["manual"], 1, "TEST", "t", at("2026-11-25"))
+        self.book.adjudicate(by_metric["manual"], 1, "TEST", "t", at("2026-11-26"))
+        with self.assertRaises(RelayError):
+            self.book.adjudicate(by_metric["manual"], 0, "TEST", "t", at("2026-11-26"))
+        self.assertEqual([r["n"] for r in self.book.scoreboard()["rows"] if r["question_type"] == "ALL"], [2])
+
+    def test_human_settles_corporate_action(self):
+        self.start()
+        self.book.resolve(FakePrices(prices(self.UP).rows, [("2330", "2026-11-24")]), at("2026-11-26"))
+        one = self.book.read()[0][0]["prediction_id"]
+        self.assertEqual(self.book.scoreboard()["rows"][0]["manual_review"], 1)
+        self.book.adjudicate(one, None, "TEST 除息，判不了", "t", at("2026-11-27"))
+        self.assertEqual((self.book.scoreboard()["rows"][0]["void"], self.book.scoreboard()["rows"][0]["n"]), (1, 0))
+
+    def test_same_model_same_question_counts_once(self):
+        two = [FakeAdapter("a", {"claims": [claim()]}, reviewer("disagree", "gap", 0.3)),
+               FakeAdapter("b", {"claims": [claim()]}, reviewer("disagree", "gap", 0.3))]
+        receipt = run(self, two)
+        self.assertEqual((receipt["reconcile"]["conflict"], receipt["newly_registered"]), (2, 2))
+        self.assertEqual({(p["role"], p["probability"]) for p in self.book.read()[0]}, {("author", 0.6)})
+        run(self, [FakeAdapter("a", {"claims": [claim(probability=0.9)]})], attempt=2)
+        self.assertEqual(len(self.book.read()[0]), 2)
 
     def test_replay_does_not_touch_live_rate(self):
         self.start(mode="replay")
         self.book.resolve(prices(self.UP), at("2026-11-26"))
         self.assertEqual(self.book.scoreboard()["rows"], [])
-        self.assertEqual(self.book.hit_rate("fake:a", "close_return_pct:<=7d")["n"], 0)
+        self.assertEqual(self.book.hit_rate("a", "close_return_pct:<=7d")["n"], 0)
         self.assertEqual(self.book.scoreboard("replay")["rows"][0]["n"], 1)
 
     def test_tamper_truncate_and_duplicate(self):
         self.start(claim(), claim(stock_code="3711"))
-        path = self.state / "ledger" / "predictions.jsonl"
-        good = path.read_text()
-        for bad in (good.replace('"probability":0.6', '"probability":0.9'), good.splitlines()[0] + "\n", ""):
+        path, head = (self.state / "ledger" / name for name in ("predictions.jsonl", "predictions.head.json"))
+        good, top = path.read_text(), head.read_bytes()
+        for bad in (good.replace('"probability":0.6', '"probability":0.9'), good.splitlines()[0] + "\n", "", good + "\n",
+                    good.rstrip("\n")):
             path.write_text(bad)
             with self.assertRaises(RelayError):
                 self.book.read()
+        # 刪尾再把 HEAD 改小、或刪掉 HEAD，都過不了。
+        path.write_text(good.splitlines()[0] + "\n")
+        for fake in (b'{"count":0,"sha":""}', None):
+            head.unlink() if fake is None else head.write_bytes(fake)
+            with self.assertRaises(RelayError):
+                self.book.read()
         path.write_text(good)
+        head.write_bytes(top)
         self.assertEqual(len(self.book.read()[0]), 2)
         self.assertEqual(self.book.register(self.book.read()[0]), [])
 
-    def test_crash_before_head_is_written_recovers(self):
+    def test_whole_ledger_deleted_is_noticed(self):
         self.start(claim())
-        head = self.state / "ledger" / "predictions.head.json"
-        old = head.read_bytes()
-        self.start(claim(stock_code="3711"), attempt=2)
-        head.write_bytes(old)
-        self.assertEqual(len(self.book.read()[0]), 2)
-        self.start(claim(stock_code="3711", threshold=2.0), attempt=3)
-        self.assertEqual(jsjson.loads(head.read_bytes())["count"], 3)
-        head.unlink()
-        self.assertEqual(len(self.book.read()[0]), 3)
-        (self.state / "ledger" / "predictions.jsonl").unlink()
-        head.write_bytes(old)
+        self.book.check_runs()
+        shutil.rmtree(self.state / "ledger")
+        with self.assertRaises(RelayError) as caught:
+            ledger.Ledger(self.state).check_runs()
+        self.assertEqual(caught.exception.code, "ledger_missing_run")
+
+    def test_changed_prediction_file_is_not_registered(self):
+        receipt = run(self, [FakeAdapter("a", {"claims": [claim()]})])
+        shutil.rmtree(self.state / "ledger")
+        target = self.state / "runs" / receipt["run"]["run_id"] / "predictions.json"
+        target.write_text(target.read_text().replace('"probability": 0.6', '"probability": 0.9'))
+        with self.assertRaises(RelayError) as caught:
+            run(self, [FakeAdapter("a", {"claims": [claim()]})])
+        self.assertEqual(caught.exception.code, "run_file_changed")
+
+    def test_crash_at_any_write_recovers(self):
+        self.start(claim())
+        head, path = (self.state / "ledger" / name for name in ("predictions.head.json", "predictions.jsonl"))
+        real, writes = ledger.write_atomic, []
+
+        def crash(target, data):
+            if len(writes) == stop:
+                raise OSError("TEST crash")
+            writes.append(target)
+            return real(target, data)
+
+        for stop in (0, 1, 2):
+            writes.clear()
+            with unittest.mock.patch.object(ledger, "write_atomic", crash), self.assertRaises(OSError):
+                self.start(claim(threshold=2.0 + stop), attempt=10 + stop)
+            self.assertIn(len(self.book.read()[0]), (1 + stop, 2 + stop))
+            self.start(claim(threshold=2.0 + stop), attempt=10 + stop)  # 重跑補登記
+            self.assertEqual(len(self.book.read()[0]), 2 + stop)
+        self.assertEqual(jsjson.loads(head.read_bytes())["count"], path.read_text().count("\n"))
+
+    def test_broken_ledger_stops_before_calling_models(self):
+        self.start(claim())
+        (self.state / "ledger" / "predictions.head.json").unlink()
+        made = FakeAdapter("a", {"claims": [claim()]})
         with self.assertRaises(RelayError):
-            self.book.read()
+            run(self, [made], attempt=2)
+        self.assertEqual(made.prompts, [])
+
+    def test_odd_line_separators_do_not_break_the_log(self):
+        log = ledger.ChainFile(self.state / "x", "log")
+        for i in range(3):
+            log.append([{"id": i, "text": "甲\u2028乙\u2029丙\x85丁\x0b"}], "id")
+        self.assertEqual(len(log.read()[0]), 3)
 
 
 NVDA = [{"stock_id": "NVDA", "date": "2026-11-19", "Close": 145.98}, {"stock_id": "NVDA", "date": "2026-11-20", "Close": 125.53}]
@@ -420,29 +549,70 @@ class Triggers(StateCase):
     def test_index_move_and_outcome_lists_do_not_spread(self):
         index = [{"stock_id": "TAIEX", "date": "2026-11-19", "close": 100}, {"stock_id": "TAIEX", "date": "2026-11-20", "close": 94}]
         base = make_packet()["records"][0]
-        talk = make_packet(records=[dict(base, text="和 TAIEX 同期相比，公司營收持平。")])
+        talk = make_packet(records=[dict(base, stock_codes=["1303"], text="和 TAIEX 同期相比，公司營收持平。"),
+                                    dict(base, id="TEST:two")])
         got = self.decide("2026-11-20", price_rows=index, parent=talk)
-        self.assertEqual((got["kind"], got["directions"], got["codes"]), ("event", [], None))
+        # 大盤事件不從「提到大盤」的紀錄擴散，改照每日輪替挑方向。
+        self.assertEqual((got["kind"], got["basis"][0]["via"], got["basis"][-1]["via"]), ("event", "market_wide", "daily_rotation"))
         listed = dict(base, id="TEST:outcome", kind="selection_outcome", stock_codes=["1303"], text="清單提到 NVIDIA。")
-        got = self.decide("2026-11-20", price_rows=NVDA, parent=make_packet(records=[base, listed]))
+        mine = dict(base, id="relay:x", status="relay-candidate-unverified", stock_codes=["1303"], text="候選提到 NVIDIA。")
+        got = self.decide("2026-11-20", price_rows=NVDA, parent=make_packet(records=[base, listed, mine]))
         self.assertNotIn("1303", got["codes"])
 
-    def test_quiet_unmapped_and_word_boundaries(self):
+    def test_quiet_day_and_word_boundaries(self):
         quiet = [{"stock_id": "2330", "date": "2026-11-19", "close": 100}, {"stock_id": "2330", "date": "2026-11-20", "close": 101}]
         got = self.decide("2026-11-20", price_rows=quiet, news_rows=[{"title": "公司說明會", "published_at": "2026-11-20"},
                                                                      {"title": "輝達辭職", "published_at": "2026-11-19"}])
         self.assertEqual((got["kind"], got["events"]), ("daily", []))
-        got = self.decide("2026-11-20", news_rows=[{"title": "某公司執行長辭職", "published_at": "2026-11-20"}])
-        self.assertEqual((got["kind"], len(got["unmapped_events"]), got["directions"]), ("event", 1, []))
         self.assertFalse(triggers.mentions("MU", "MULTI sanction"))
         self.assertFalse(triggers.mentions("2330", "12330 張"))
         self.assertTrue(triggers.mentions("MU", "美光（MU）"))
 
-    def test_fires_once_per_day(self):
-        one = self.decide("2026-11-20", price_rows=NVDA, state_dir=self.state, commit=True)
-        two = self.decide("2026-11-20", price_rows=NVDA, state_dir=self.state, commit=True)
-        self.assertEqual((one["fire"], two["fire"], two["kind"], len(two["already_fired"])), (True, False, "none", 1))
-        self.assertEqual(self.decide("2026-11-21", state_dir=self.state, commit=True)["kind"], "daily")
+    def test_us_close_is_seen_next_morning_once(self):
+        # 台北 11/21 早上才看得到美股 11/20 收盤；週末再問也還是同一個事件。
+        one = self.decide("2026-11-21", price_rows=NVDA, state_dir=self.state)
+        self.assertEqual((one["kind"], one["events"][0]["date"]), ("event", "2026-11-20"))
+        triggers.commit(self.state, one)
+        for date in ("2026-11-21", "2026-11-22", "2026-11-23"):
+            self.assertEqual(self.decide(date, price_rows=NVDA, state_dir=self.state)["events"], [])
+        self.assertEqual(self.decide("2026-11-30", price_rows=NVDA)["events"], [])  # 太舊的不算
+
+    def test_news_time_is_taipei(self):
+        row = {"title": "輝達財測下修", "published_at": "2026-11-19T20:00:00Z"}
+        self.assertEqual(self.decide("2026-11-20", news_rows=[row])["kind"], "event")
+        self.assertEqual(self.decide("2026-11-19", news_rows=[row])["events"], [])
+        got = self.decide("2026-11-20", news_rows=[dict(row, published_at="2026-11-20T08:00:00"), "x", {"title": 1}])
+        self.assertEqual((got["events"], got["ignored_news"]), ([], 3))
+
+    def test_map_names_in_news(self):
+        got = self.decide("2026-11-20", news_rows=[{"title": t, "published_at": "2026-11-20"} for t in ("緯創財測下修", "奇鋐財測下修")])
+        self.assertEqual([e["entities"] for e in got["events"]], [["3231"], ["3017"]])
+        self.assertEqual([d["id"] for d in got["directions"]], [1, 3])
+        # 會撞詞的名字只認代號。
+        got = self.decide("2026-11-20", news_rows=[{"title": "這個創意因關稅停擺", "published_at": "2026-11-20"}])
+        self.assertEqual((got["events"], len(got["needs_human"])), ([], 1))
+        got = self.decide("2026-11-20", news_rows=[{"title": "創意（3443）財測下修", "published_at": "2026-11-20"}])
+        self.assertEqual(got["events"][0]["entities"], ["3443"])
+
+    def test_unmapped_news_neither_fires_nor_eats_the_daily_round(self):
+        news = [{"title": t, "published_at": "2026-11-20"} for t in ("某公司執行長辭職", "另一家公司執行長辭職")]
+        got = self.decide("2026-11-20", news_rows=news, state_dir=self.state)
+        self.assertEqual((got["kind"], len(got["needs_human"])), ("daily", 2))
+        triggers.commit(self.state, got)
+        got = self.decide("2026-11-20", news_rows=news, state_dir=self.state)
+        self.assertEqual((got["fire"], got["kind"], len(got["needs_human"])), (False, "none", 2))
+        triggers.commit(self.state, got, human=True)
+        self.assertEqual(self.decide("2026-11-20", news_rows=news, state_dir=self.state)["needs_human"], [])
+
+    def test_event_and_daily_are_separate_and_fire_once(self):
+        one = self.decide("2026-11-20", price_rows=NVDA, state_dir=self.state)
+        self.assertEqual(self.decide("2026-11-20", price_rows=NVDA, state_dir=self.state)["kind"], "event")  # 還沒 commit
+        triggers.commit(self.state, one)
+        two = self.decide("2026-11-20", price_rows=NVDA, state_dir=self.state)
+        self.assertEqual((two["kind"], len(two["already_fired"])), ("daily", 1))  # 事件輪不占每日輪
+        triggers.commit(self.state, two)
+        self.assertFalse(self.decide("2026-11-20", price_rows=NVDA, state_dir=self.state)["fire"])
+        self.assertEqual(self.decide("2026-11-21", state_dir=self.state)["kind"], "daily")
 
     def test_dry_decision_does_not_write(self):
         self.decide("2026-11-20", price_rows=NVDA, state_dir=self.state)

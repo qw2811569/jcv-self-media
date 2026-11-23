@@ -6,6 +6,7 @@ import contextlib
 import datetime as dt
 import fcntl
 import hashlib
+import math
 import os
 from pathlib import Path
 import re
@@ -68,7 +69,9 @@ def day_gap(start, end):
 
 
 def well_formed(value):
-    """JSON 值裡沒有孤立代理字元（寫不成 UTF-8 的字）。"""
+    """JSON 值寫得成標準 JSON：沒有孤立代理字元、沒有無限大或 NaN。"""
+    if isinstance(value, float):
+        return math.isfinite(value)
     if isinstance(value, str):
         return not any(0xD800 <= ord(ch) <= 0xDFFF for ch in value)
     if isinstance(value, dict):

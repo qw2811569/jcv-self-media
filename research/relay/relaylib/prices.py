@@ -40,14 +40,18 @@ def rows_to_series(rows, code):
 
 
 class LocalPrices:
-    """讀一個資料夾裡的 JSON 列檔；價格列與除權息列都認欄位，不認檔名。"""
+    """讀一個資料夾裡的 JSON 列檔；價格列認欄位，不認檔名。
+
+    除權息檔一定要自己宣告查的是哪一檔、哪段期間：`{"dataset":"TaiwanStockDividendResult","stock_id","start","end","data"}`。
+    沒宣告、或期間蓋不到，就當成沒查過（actions=None），不會把「沒資料」當成「沒除權息」。
+    """
 
     name = "local-files"
 
     def __init__(self, directory):
         self.rows = []
         self.files = []
-        self.action_codes = set()
+        self.actions = []
         directory = Path(directory)
         if not directory.is_dir():
             raise RelayError("price_dir")
@@ -56,25 +60,31 @@ class LocalPrices:
                 continue
             raw = path.read_bytes()
             data = jsjson.loads(raw)
-            declared = data.get("stock_id") if isinstance(data, dict) else None
+            self.files.append([path.name, jsjson.fingerprint(data)])
             if isinstance(data, dict):
-                kind, data = data.get("dataset"), data.get("data")
-                # 空的除權息檔也算「查過、沒有」，前提是檔內自己講明查的是哪一檔。
-                if kind == "TaiwanStockDividendResult" and declared:
-                    self.action_codes.add(str(declared))
+                if data.get("dataset") == "TaiwanStockDividendResult":
+                    if is_iso_date(data.get("start")) and is_iso_date(data.get("end")) and isinstance(data.get("data"), list):
+                        self.actions.append(data)
+                    continue
+                data = data.get("data")
             if not isinstance(data, list):
                 continue
-            self.files.append([path.name, jsjson.fingerprint(data)])
             self.rows += [row for row in data if isinstance(row, dict)]
         self.fingerprint = jsjson.fingerprint(self.files)
 
     def series(self, code, start, end):
         mine = [row for row in self.rows if str(row.get("stock_id")) == code and start <= str(row.get("date"))[:10] <= end]
-        actions = [str(row["date"])[:10] for row in mine if "before_price" in row]
-        known = code == BENCHMARK or code in self.action_codes or any("before_price" in row for row in self.rows
-                                                                      if str(row.get("stock_id")) == code)
+        actions = [] if code == BENCHMARK else None
+        for item in self.actions:
+            if str(item.get("stock_id")) == code and item["start"] <= start and end <= item["end"]:
+                actions = sorted({str(row.get("date"))[:10] for row in item["data"] if isinstance(row, dict)})
         return {"rows": rows_to_series([row for row in mine if "before_price" not in row], code),
-                "actions": sorted(set(actions)) if known else None, "source": self.name, "fingerprint": self.fingerprint}
+                "actions": actions, "source": self.name, "fingerprint": self.fingerprint}
+
+
+class NoRedirect(request.HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        return None
 
 
 class FinMindPrices:
@@ -87,7 +97,8 @@ class FinMindPrices:
         self.token = token or os.environ.get("FINMIND_TOKEN")
         if not self.token:
             raise RelayError("finmind_token_missing")
-        self.opener = opener or request.urlopen
+        # 不跟轉址：urllib 會把 Authorization 一起帶去新網址。
+        self.opener = opener or request.build_opener(NoRedirect()).open
         self.cache = {}
 
     def _get(self, dataset, code, start, end):
