@@ -6,6 +6,7 @@
 
 from __future__ import annotations
 
+from http.client import HTTPException
 import json
 import os
 from pathlib import Path
@@ -18,7 +19,7 @@ import time
 from urllib import error as urlerror, parse, request
 
 from . import contract, jsjson
-from .common import RelayError, sha256
+from .common import RelayError, sha256, well_formed
 
 MAX_OUTPUT = 2 * 1024 * 1024
 # 只帶登入與執行必需的變數；FINMIND_TOKEN 之類的秘密不會進到模型子程序。
@@ -84,8 +85,11 @@ def parse_answer(text):
         body = fence.group(1)
     if not body:
         raise RelayError("empty_content")
-    value = jsjson.loads(body)
-    if not isinstance(value, dict):
+    return usable_payload(jsjson.loads(body))
+
+
+def usable_payload(value):
+    if not isinstance(value, dict) or not well_formed(value):
         raise RelayError("json_invalid")
     return value
 
@@ -145,6 +149,8 @@ class Adapter:
                 got = result("skipped", error.code)
             else:
                 got = result("failed", error.code)
+        except Exception as error:  # noqa: BLE001 - 一家壞掉不能讓整輪停；只留型別名，不留內容
+            got = result("failed", "adapter_error_" + type(error).__name__)
         got["elapsed"] = round(self.clock() - started, 1)
         return got
 
@@ -187,10 +193,7 @@ class ClaudeCli(Adapter):
         if envelope.get("permission_denials"):
             raise RelayError("tool_used")
         payload = envelope.get("structured_output")
-        if payload is None:
-            payload = parse_answer(text)
-        if not isinstance(payload, dict):
-            raise RelayError("json_invalid")
+        payload = parse_answer(text) if payload is None else usable_payload(payload)
         raw = jsjson.canonical(payload)
         usage = envelope.get("usage") if isinstance(envelope.get("usage"), dict) else {}
         numbers = {key: usage[key] for key in ("input_tokens", "output_tokens", "cache_read_input_tokens",
@@ -259,6 +262,13 @@ class CodexCli(Adapter):
         return cli_version(self.settings.get("binary", "codex"))
 
 
+class NoRedirect(request.HTTPRedirectHandler):
+    """本機服務不該把資料轉去別處。"""
+
+    def redirect_request(self, *args, **kwargs):
+        return None
+
+
 class Ollama(Adapter):
     kind = "ollama"
 
@@ -271,7 +281,7 @@ class Ollama(Adapter):
         if GOOGLE.search(self.model):
             raise RelayError("google_cloud_model_forbidden")
         # 不走系統 proxy，資料只在本機。
-        self.opener = opener or request.build_opener(request.ProxyHandler({})).open
+        self.opener = opener or request.build_opener(request.ProxyHandler({}), NoRedirect()).open
         self.digest = None
 
     def _get(self, path, body=None, timeout=10):
@@ -285,9 +295,10 @@ class Ollama(Adapter):
 
     def probe(self):
         try:
-            tags = self._get("/api/tags", timeout=5)
-            models = tags["models"]
-        except (OSError, urlerror.URLError, RelayError, KeyError, TypeError):
+            models = self._get("/api/tags", timeout=15)["models"]
+        except (OSError, HTTPException, RelayError, KeyError, TypeError):
+            return "offline"
+        if not isinstance(models, list):
             return "offline"
         for row in models:
             if isinstance(row, dict) and row.get("name") in (self.model, self.model + ":latest"):
@@ -302,13 +313,13 @@ class Ollama(Adapter):
                             "num_predict": int(self.settings.get("num_predict", 3000)),
                             "seed": int(self.settings.get("seed", 59))}}
         if self.settings.get("num_ctx"):
-            # 開發機記憶體有限：只要裝得下本輪提示就好，不用模型預設的 64k。
+            # 可選。開發機 Ollama 是共用的：跟別人用不同的 num_ctx 會逼服務重載模型（約六分鐘），所以預設不設。
             body["options"]["num_ctx"] = int(self.settings["num_ctx"])
         try:
             reply = self._get("/api/chat", body, self.timeout)
         except urlerror.HTTPError:
             raise RelayError("http_error") from None
-        except (TimeoutError, OSError) as error:
+        except (OSError, HTTPException) as error:
             timed_out = isinstance(error, TimeoutError) or isinstance(getattr(error, "reason", None), TimeoutError)
             raise RelayError("timeout" if timed_out else "offline") from None
         message = reply.get("message") if isinstance(reply, dict) else None

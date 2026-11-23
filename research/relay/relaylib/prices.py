@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
+from http.client import HTTPException
 import json
 import os
 from pathlib import Path
 import re
-from urllib import error as urlerror, parse, request
+from urllib import parse, request
 
 from . import jsjson
 from .common import RelayError, is_iso_date
@@ -97,7 +98,7 @@ class FinMindPrices:
             try:
                 with self.opener(req, timeout=60) as response:
                     body = json.loads(response.read().decode("utf-8"))
-            except (urlerror.URLError, OSError, ValueError):
+            except (OSError, HTTPException, ValueError):
                 raise RelayError("price_source_unavailable") from None
             if not isinstance(body, dict) or body.get("status") != 200 or not isinstance(body.get("data"), list):
                 raise RelayError("price_source_unavailable")

@@ -89,6 +89,16 @@ class Flow(StateCase):
         stored = "".join(p.read_text() for p in (self.state / "runs").rglob("*.json"))
         self.assertNotIn("sk-ant-", stored)
 
+    def test_unexpected_crash_in_one_adapter(self):
+        def boom(_):
+            raise ZeroDivisionError("內部細節")
+
+        receipt = run(self, [FakeAdapter("bad", boom), FakeAdapter("odd", {"claims": [claim(claim="\ud800壞字")]}),
+                             FakeAdapter("good", {"claims": [claim()]}, reviewer())])
+        got = {s["adapter"]: s["reason"] for s in receipt["stages"] if s["stage"] == "propose"}
+        self.assertEqual((got["bad"], got["good"]), ("adapter_error_ZeroDivisionError", None))
+        self.assertNotIn("內部細節", json.dumps(receipt, ensure_ascii=False))
+
     def test_all_failed_keeps_receipt_and_can_rerun(self):
         receipt = run(self, [FakeAdapter("a", "timeout")])
         self.assertEqual((receipt["status"], receipt["newly_registered"]), ("failed", 0))
@@ -354,6 +364,22 @@ class Resolve(StateCase):
         path.write_text(good)
         self.assertEqual(len(self.book.read()[0]), 2)
         self.assertEqual(self.book.register(self.book.read()[0]), [])
+
+    def test_crash_before_head_is_written_recovers(self):
+        self.start(claim())
+        head = self.state / "ledger" / "predictions.head.json"
+        old = head.read_bytes()
+        self.start(claim(stock_code="3711"), attempt=2)
+        head.write_bytes(old)
+        self.assertEqual(len(self.book.read()[0]), 2)
+        self.start(claim(stock_code="3711", threshold=2.0), attempt=3)
+        self.assertEqual(jsjson.loads(head.read_bytes())["count"], 3)
+        head.unlink()
+        self.assertEqual(len(self.book.read()[0]), 3)
+        (self.state / "ledger" / "predictions.jsonl").unlink()
+        head.write_bytes(old)
+        with self.assertRaises(RelayError):
+            self.book.read()
 
 
 NVDA = [{"stock_id": "NVDA", "date": "2026-11-19", "Close": 145.98}, {"stock_id": "NVDA", "date": "2026-11-20", "Close": 125.53}]

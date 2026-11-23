@@ -67,6 +67,22 @@ def day_gap(start, end):
     return (dt.date.fromisoformat(end) - dt.date.fromisoformat(start)).days
 
 
+def well_formed(value):
+    """JSON 值裡沒有孤立代理字元（寫不成 UTF-8 的字）。"""
+    if isinstance(value, str):
+        return not any(0xD800 <= ord(ch) <= 0xDFFF for ch in value)
+    if isinstance(value, dict):
+        return all(well_formed(k) and well_formed(v) for k, v in value.items())
+    if isinstance(value, (list, tuple)):
+        return all(well_formed(item) for item in value)
+    return True
+
+
+def clean_line(value, limit):
+    """壓成一行：模型不能靠換行在導出文字裡偽造「對帳：同意」這種欄位。"""
+    return " ".join(clean_text(value, limit).split())
+
+
 def clean_text(value, limit):
     """模型文字當不可信資料：去掉控制字元與雙向覆寫字元，限制長度。"""
     if not isinstance(value, str):

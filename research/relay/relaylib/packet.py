@@ -11,7 +11,7 @@ from pathlib import Path
 import re
 
 from . import jsjson
-from .common import RelayError, is_iso_date, sha256, taipei_now
+from .common import RelayError, is_iso_date, sha256, taipei_now, well_formed
 
 SCHEMA = "shared-research/v1"
 KINDS = ("company_research", "industry_research", "lesson", "selection_outcome", "reference")
@@ -32,6 +32,7 @@ def _need(ok, code, detail=""):
 def validate(packet, today=None):
     today = today or taipei_now().date().isoformat()
     _need(isinstance(packet, dict), "packet_not_object")
+    _need(well_formed(packet), "packet_surrogate")
     _need(packet.get("schema_version") == SCHEMA, "packet_schema_version")
     _need(is_iso_date(packet.get("as_of")), "packet_as_of")
     _need(packet["as_of"] <= today, "packet_as_of_future")

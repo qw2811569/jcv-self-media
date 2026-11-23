@@ -9,7 +9,8 @@ import shutil
 import tempfile
 
 from . import contract, jsjson, ledger as ledger_mod, packet as packet_mod, pins, reconcile
-from .common import SECRET_LIKE, RelayError, add_days, day_gap, locked, parse_time, safe_dir, sha256, write_atomic
+from .common import (SECRET_LIKE, RelayError, add_days, day_gap, locked, parse_time, safe_dir, sha256, well_formed,
+                     write_atomic)
 
 TRANSPORT_OK = "ok"
 
@@ -44,7 +45,9 @@ def _stage(adapter, got):
 
 
 def _usable(got):
-    """模型整份回覆含疑似秘密就不收、不存。"""
+    """寫不成 UTF-8、或含疑似秘密的回覆，整份不收、不存。"""
+    if got["status"] == "ok" and not well_formed(got["payload"]):
+        got.update(status="failed", reason="json_invalid", payload=None)
     if got["status"] == "ok" and SECRET_LIKE.search(jsjson.canonical(got["payload"])):
         got.update(status="failed", reason="secret_like", payload=None)
     return got["status"] == "ok"
@@ -119,8 +122,8 @@ def _execute(work, run_packet, excluded, parent, adapters, config, book, pin, tr
             write_atomic(work / ("answer-%s-propose.json" % adapter.name), jsjson.pretty(got["payload"]))
             try:
                 good, void = contract.parse_propose(got["payload"], run_packet, pin, registered_on, codes)
-            except RelayError as error:
-                row.update(status="failed", reason=error.code)
+            except (RelayError, TypeError, ValueError, KeyError, RecursionError) as error:
+                row.update(status="failed", reason=getattr(error, "code", "answer_malformed"))
                 good, void = [], []
             row.update(claims=len(good), voided=len(void))
             voided += [dict(item, adapter=adapter.name) for item in void]
@@ -162,8 +165,8 @@ def _execute(work, run_packet, excluded, parent, adapters, config, book, pin, tr
             write_atomic(work / ("answer-%s-review.json" % adapter.name), jsjson.pretty(got["payload"]))
             try:
                 parsed = contract.parse_review(got["payload"], labels)
-            except RelayError as error:
-                row.update(status="failed", reason=error.code)
+            except (RelayError, TypeError, ValueError, KeyError, RecursionError) as error:
+                row.update(status="failed", reason=getattr(error, "code", "answer_malformed"))
                 parsed = {}
             row["reviews"] = len(parsed)
             for label, verdict in parsed.items():

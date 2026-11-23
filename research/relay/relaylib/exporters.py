@@ -68,7 +68,7 @@ def record_text(claim, run):
         "同題型命中率：" + hit_text(claim["hit_rate"]),
     ]
     for cite in claim["citations"]:
-        lines.append("引文（%s）：%s" % (cite["record_id"], cite["quote"]))
+        lines.append("引文（%s）：%s" % (cite["record_id"], " ".join(cite["quote"].split())))
     return "\n".join(lines)
 
 

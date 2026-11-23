@@ -7,11 +7,10 @@ wire schema 只用三家都收的子集（型別、enum、required、additionalP
 from __future__ import annotations
 
 import json
-import math
 import re
 
 from . import citations
-from .common import RelayError, TW_CODE, add_days, clean_text, day_gap, is_iso_date
+from .common import RelayError, TW_CODE, add_days, clean_line, clean_text, day_gap, is_iso_date
 
 PROMPT_VERSION = "rs59-1"
 METRICS = ("close_return_pct", "excess_return_pct", "close_price", "manual")
@@ -165,7 +164,8 @@ def implied_stance(claim):
 
 
 def _finite(value, low, high, code):
-    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or not low <= value <= high:
+    # 先比大小再轉浮點：超大整數轉 float 會爆掉，不能讓它把整輪弄停。
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or value != value or not low <= value <= high:
         raise RelayError(code)
     return value
 
@@ -179,7 +179,7 @@ def validate_claim(raw, run, pin, registered_on, allowed_codes):
     """一條主張的格式與一致性；失敗丟固定代碼。引文另外核。"""
     item = PROPOSE_SCHEMA["properties"]["claims"]["items"]
     _keys(raw, item, "claim_keys")
-    claim = {"claim": clean_text(raw["claim"], 400), "condition": clean_text(raw["condition"], 400)}
+    claim = {"claim": clean_line(raw["claim"], 400), "condition": clean_line(raw["condition"], 400)}
     if not claim["claim"] or not claim["condition"]:
         raise RelayError("claim_empty")
     for key, options in (("stance", STANCES), ("metric", METRICS), ("op", (">=", "<=")), ("map_effect", EFFECTS)):
@@ -212,7 +212,7 @@ def validate_claim(raw, run, pin, registered_on, allowed_codes):
         claim["threshold"] = float(_finite(raw["threshold"], limit[0], limit[1], "claim_threshold"))
     direction, field = raw["direction_id"], raw["map_field"]
     ids = {d["id"] for d in pin["directions"]}
-    if direction is not None and (isinstance(direction, bool) or direction not in ids):
+    if direction is not None and (type(direction) is not int or direction not in ids):
         raise RelayError("claim_direction")
     if field is not None and field not in FIELDS:
         raise RelayError("claim_map_field")
@@ -257,13 +257,19 @@ def parse_propose(payload, run, pin, registered_on, allowed_codes):
         raise RelayError("answer_no_claims")
     if len(rows) > MAX_CLAIMS:
         raise RelayError("answer_too_many_claims")
-    good, void, short = [], [], False
+    good, void, short, asked = [], [], False, set()
     for index, raw in enumerate(rows):
         try:
             claim = validate_claim(raw, run, pin, registered_on, allowed_codes)
         except RelayError as error:
             void.append({"index": index, "stage": "contract", "codes": [error.code]})
             continue
+        # 同一題問兩次會讓命中率重複計分。
+        key = condition_text(claim)
+        if key in asked:
+            void.append({"index": index, "stage": "contract", "codes": ["claim_duplicate"]})
+            continue
+        asked.add(key)
         # 短天期以「有寫出合格題目」計；之後引文被作廢不算模型沒出題。
         short = short or (claim["metric"] != "manual" and day_gap(registered_on, claim["due_date"]) <= SHORT_DAYS)
         checked, failed = check_citations(claim, run)
@@ -295,7 +301,7 @@ def parse_review(payload, labels):
         if (raw["verdict"] == "agree" and probability < 0.5) or (raw["verdict"] == "disagree" and probability > 0.5):
             raise RelayError("review_probability_conflict")
         out[label] = {"logic": raw["logic"], "verdict": raw["verdict"], "probability": probability,
-                      "reason": clean_text(raw["reason"], 400)}
+                      "reason": clean_line(raw["reason"], 400)}
     if set(out) != set(labels):
         raise RelayError("review_incomplete")
     return out

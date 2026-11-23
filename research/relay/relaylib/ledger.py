@@ -32,19 +32,27 @@ class ChainFile:
     def read(self):
         if not self.path.exists() and not self.head.exists():
             return [], ""
+        if not self.head.exists() and self.path.exists():
+            # 第一筆剛寫完就當掉：視同 HEAD 停在 0。
+            head = {"count": 0, "sha": ""}
+        else:
+            head = None
         try:
-            head = jsjson.loads(self.head.read_bytes())
+            head = head or jsjson.loads(self.head.read_bytes())
             lines = self.path.read_bytes().decode("utf-8").splitlines()
-            prev, bodies = "", []
+            prev, bodies, shas = "", [], [""]
             for line in lines:
                 row = jsjson.loads(line)
                 if row["prev"] != prev or row["sha"] != sha256(prev + jsjson.canonical(row["body"])):
                     raise RelayError("ledger_tampered")
                 prev = row["sha"]
                 bodies.append(row["body"])
+                shas.append(prev)
         except (OSError, KeyError, TypeError, UnicodeDecodeError):
             raise RelayError("ledger_tampered") from None
-        if head != {"count": len(bodies), "sha": prev}:
+        # HEAD 可以落後（寫完內容、還沒寫 HEAD 就當掉），但它指的那一行必須對得上；行數變少就是被截。
+        count = head.get("count") if isinstance(head, dict) else None
+        if type(count) is not int or not 0 <= count < len(shas) or head.get("sha") != shas[count]:
             raise RelayError("ledger_tampered")
         return bodies, prev
 
