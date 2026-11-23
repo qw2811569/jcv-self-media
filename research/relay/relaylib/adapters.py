@@ -301,6 +301,9 @@ class Ollama(Adapter):
                 "options": {"temperature": float(self.settings.get("temperature", 0)),
                             "num_predict": int(self.settings.get("num_predict", 3000)),
                             "seed": int(self.settings.get("seed", 59))}}
+        if self.settings.get("num_ctx"):
+            # 開發機記憶體有限：只要裝得下本輪提示就好，不用模型預設的 64k。
+            body["options"]["num_ctx"] = int(self.settings["num_ctx"])
         try:
             reply = self._get("/api/chat", body, self.timeout)
         except urlerror.HTTPError:

@@ -16,7 +16,7 @@ TRANSPORT_OK = "ok"
 
 def adapter_card(adapter):
     """進指紋的轉接器設定：換模型或換參數就是另一輪。"""
-    keep = ("type", "name", "model", "enabled", "think", "temperature", "num_predict", "seed")
+    keep = ("type", "name", "model", "enabled", "think", "temperature", "num_ctx", "num_predict", "seed")
     return {key: adapter.settings[key] for key in keep if key in adapter.settings}
 
 
