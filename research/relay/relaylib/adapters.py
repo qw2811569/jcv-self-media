@@ -326,7 +326,7 @@ class Ollama(Adapter):
             raise RelayError("http_error") from None
         except (OSError, HTTPException) as error:
             timed_out = isinstance(error, TimeoutError) or isinstance(getattr(error, "reason", None), TimeoutError)
-            raise RelayError("timeout" if timed_out else "offline") from None
+            raise RelayError("timeout" if timed_out else "connection_lost") from None
         message = reply.get("message") if isinstance(reply, dict) else None
         content = message.get("content") if isinstance(message, dict) else None
         if not isinstance(content, str) or not content.strip():

@@ -225,7 +225,7 @@ class Ollama(unittest.TestCase):
         for chat, want in (({"message": {"content": json.dumps(GOOD)}, "done_reason": "length"}, "truncated"),
                            ({"message": {"content": "{"}}, "json_invalid"), ({"error": "x"}, "empty_content"),
                            (TimeoutError(), "timeout"), (urlerror.URLError(TimeoutError()), "timeout"),
-                           (urlerror.HTTPError("u", 500, "x", {}, None), "http_error"), (ConnectionResetError(), "offline")):
+                           (urlerror.HTTPError("u", 500, "x", {}, None), "http_error"), (ConnectionResetError(), "connection_lost")):
             self.assertEqual(ollama(chat)[0].call("p", SCHEMA)["reason"], want)
 
     def test_offline_or_missing_is_skipped(self):

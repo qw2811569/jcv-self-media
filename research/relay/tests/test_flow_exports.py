@@ -64,6 +64,28 @@ class Flow(StateCase):
         two = [FakeAdapter("a1", {"claims": [claim()]}, reviewer()), FakeAdapter("a2", {"claims": [claim()]}, reviewer())]
         self.assertEqual(run(self, two)["reconcile"], {"agree": 2, "conflict": 0, "only_one": 0})
 
+    def test_different_questions_on_one_stock_are_not_agreement(self):
+        # 2026-11-24 真模型：一個出股價題、一個出事實題，舊版湊成「同意」。
+        fact = claim(metric="manual", threshold=None, condition="公司揭露 CoWoS 路線圖")
+        a = FakeAdapter("a", {"claims": [claim(metric="excess_return_pct", due_date="2026-12-31"), claim(due_date="2026-11-26")]})
+        b = FakeAdapter("b", {"claims": [dict(fact, due_date="2026-12-31"), claim(stock_code="3711")]})
+        self.assertEqual(run(self, [a, b])["reconcile"], {"agree": 0, "conflict": 0, "only_one": 4})
+        both = [FakeAdapter("a", {"claims": [claim(), fact]}), FakeAdapter("b", {"claims": [claim(), fact]})]
+        self.assertEqual(run(self, both, attempt=2)["reconcile"], {"agree": 4, "conflict": 0, "only_one": 0})
+
+    def test_opposite_effect_on_one_map_field_is_conflict(self):
+        a = FakeAdapter("a", {"claims": [claim()]})
+        b = FakeAdapter("b", {"claims": [claim(stock_code="3711", map_effect="weakens")]})
+        receipt = run(self, [a, b])
+        self.assertEqual(receipt["reconcile"]["conflict"], 2)
+        self.assertEqual({r for c in claims_of(self, receipt) for r in c["conflict_reasons"]}, {"map_opposite"})
+
+    def test_two_reviewers_take_different_roles(self):
+        made = [FakeAdapter("a", {"claims": [claim()]}, reviewer()), FakeAdapter("x", offline="offline"),
+                FakeAdapter("b", {"claims": [claim(stock_code="3711")]}, reviewer())]
+        roles = [s["role"] for s in run(self, made)["stages"] if s["stage"] == "review"]
+        self.assertEqual(sorted(roles), ["bear", "bull"])
+
     def test_reviewer_nod_is_not_agreement(self):
         a = FakeAdapter("alpha", {"claims": [claim()]}, reviewer())
         b = FakeAdapter("beta", {"claims": [claim(stock_code="3711")]}, reviewer("agree"))

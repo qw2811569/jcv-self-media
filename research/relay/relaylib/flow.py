@@ -149,12 +149,13 @@ def _execute(work, run_packet, excluded, parent, adapters, config, book, pin, tr
     # 匿名互審一輪：只審別家的，順序打散、編號重排、不給作者與作者的機率。
     data_text = contract.data_block(run_packet)
     jobs, plans = [], []
-    for index, (adapter, got) in enumerate(zip(adapters, answers)):
+    for adapter, got in zip(adapters, answers):
         if got["status"] != "ok":
             continue
         others = sorted((c for c in claims if c["author"]["adapter"] != adapter.name),
                         key=lambda c: sha256(run["run_id"] + adapter.name + c["claim_id"]))
-        role = roles[(index + int(run["run_id"][-4:], 16)) % len(roles)]
+        # 用「第幾個審查者」輪角色，不用設定檔裡的位置，中間有人缺席也不會全站同一邊。
+        role = roles[(len(plans) + int(run["run_id"][-4:], 16)) % len(roles)]
         labels = {"C%02d" % (i + 1): c for i, c in enumerate(others)}
         items = [{"claim": label, "text": contract.anonymize(c["claim"], data_text),
                   "condition": contract.anonymize(c["question"], data_text),
