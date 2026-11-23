@@ -12,7 +12,7 @@ import re
 from . import citations
 from .common import RelayError, TW_CODE, add_days, clean_line, clean_text, day_gap, is_iso_date
 
-PROMPT_VERSION = "rs59-1"
+PROMPT_VERSION = "rs59-2"
 METRICS = ("close_return_pct", "excess_return_pct", "close_price", "manual")
 FIELDS = ("轉", "缺", "漲", "財", "估值", "催化")
 EFFECTS = ("supports", "weakens", "none")
@@ -95,8 +95,10 @@ def propose_prompt(run, pin, registered_on):
         "- metric：判定用的量。close_return_pct＝該股收盤報酬率%；excess_return_pct＝該股報酬率減同期加權指數%；"
         "close_price＝收盤價；manual＝行情判不了、要人看的事實題。",
         "- stock_code：四碼台股代號；metric 不是 manual 時必填，且要出現在資料或下面的方向表裡。",
-        "- op 與 threshold：到期時 metric 要 >= 或 <= 的數字；manual 時 threshold 填 null、op 填 >=。",
-        "- due_date：到期日 YYYY-MM-DD，要晚於 %s、不晚於 %s。**至少一條要在 %s（含）以前到期，而且 metric 不是 manual**。"
+        "- op 與 threshold：到期時 metric 要 >= 或 <= 的數字；只有 manual 可以填 null（op 填 >=），其他一律要填數字。"
+        "資料沒給現價就不要用 close_price，改用報酬率：例如預期七天內漲 2% 以上，就是 close_return_pct、>=、2；"
+        "預期跌 3% 以上，就是 close_return_pct、<=、-3。",
+        "- due_date：到期日 YYYY-MM-DD，要晚於 %s、不晚於 %s。**至少一條要在 %s（含）以前到期，metric 用報酬率、threshold 有數字；缺這一條整份作廢**。"
         % (registered_on, add_days(registered_on, MAX_HORIZON_DAYS), short),
         "- condition：用一句白話寫判定條件，跟 metric／op／threshold／due_date 一致。",
         "- probability：你認為判定條件成立的機率，0 到 1。",
