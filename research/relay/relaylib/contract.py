@@ -12,7 +12,7 @@ import re
 from . import citations
 from .common import RelayError, TW_CODE, add_days, clean_line, clean_text, day_gap, is_iso_date
 
-PROMPT_VERSION = "rs59-3"
+PROMPT_VERSION = "rs59-4"
 METRICS = ("close_return_pct", "excess_return_pct", "close_price", "manual")
 FIELDS = ("轉", "缺", "漲", "財", "估值", "催化")
 EFFECTS = ("supports", "weakens", "none")
@@ -95,6 +95,8 @@ def propose_prompt(run, pin, registered_on):
     return "\n".join([
         "任務：讀 <DATA>，獨立提出 2 到 %d 條可被行情或事實判對錯的主張。" % MAX_CLAIMS,
         "資料截止日 %s，今天是 %s。不得使用截止日之後的知識，也不要補資料裡沒有的事實或數字。" % (run["cutoff"], registered_on),
+        "第 1 條必須是七天內的報酬率題：metric 填 close_return_pct 或 excess_return_pct，threshold 填數字，due_date 在 %s（含）以前。"
+        "缺這一條整份作廢。manual 題最多一條。主張要往前推一步（會怎樣），不要把資料原文換句話再說一次。" % short,
         "",
         "每條主張的欄位：",
         "- claim：一句話主張（不超過 120 字）。",
@@ -105,8 +107,7 @@ def propose_prompt(run, pin, registered_on):
         "- op 與 threshold：到期時 metric 要 >= 或 <= 的數字；只有 manual 可以填 null（op 填 >=），其他一律要填數字。"
         "資料沒給現價就不要用 close_price，改用報酬率：例如預期七天內漲 2% 以上，就是 close_return_pct、>=、2；"
         "預期跌 3% 以上，就是 close_return_pct、<=、-3。",
-        "- due_date：到期日 YYYY-MM-DD，要晚於 %s、不晚於 %s。**至少一條要在 %s（含）以前到期，metric 用報酬率、threshold 有數字；缺這一條整份作廢**。"
-        % (registered_on, add_days(registered_on, MAX_HORIZON_DAYS), short),
+        "- due_date：到期日 YYYY-MM-DD，要晚於 %s、不晚於 %s。" % (registered_on, add_days(registered_on, MAX_HORIZON_DAYS)),
         "- condition：用一句白話寫判定條件，跟 metric／op／threshold／due_date 一致。",
         "- probability：你認為判定條件成立的機率，0 到 1。只寫在這一欄，claim 和 condition 裡不要寫機率。",
         "- direction_id、map_field、map_effect：若這條主張跟產業地圖有關，填方向編號、欄位（轉／缺／漲／財／估值／催化）、"
