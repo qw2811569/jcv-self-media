@@ -167,7 +167,7 @@ class Citations(unittest.TestCase):
 
     def test_every_offered_sentence_is_quotable(self):
         texts = [TEXT, "Revenue grew 5.3% vs. 2025. Gross margin was flat. U.S. demand rose", "沒有句號的一行\n下一行，也沒有",
-                 "營收 YoY 35\nEPS 12.5 元創新高。\n\nGM 40 percent flat", "長" * 700 + "。短短的一句話。", "他說 12\" 晶圓滿載。下一句。"]
+                 "營收 YoY 35\nEPS 12.5 元創新高。\n\nGM 40 percent flat", "營收 YoY 35\n\nEPS 12.5 元創新高。", "長" * 700 + "。短短的一句話。", "他說 12\" 晶圓滿載。下一句。"]
         for path in sorted(glob.glob(REAL_PACKETS))[:2] if os.environ.get("RELAY_REQUIRE_PACKETS") == "1" else []:
             texts += [r["text"] for r in packet.load(path)["records"]]
         for text in texts:
@@ -175,6 +175,7 @@ class Citations(unittest.TestCase):
             self.assertTrue(offered, text)
             for sentence in offered:
                 self.assertTrue(citations.find(sentence, text)["ok"], sentence)
+                self.assertLessEqual(len(sentence), 600)  # 契約的引文上限；超過的給了也交不回來
 
     def test_short_and_unknown(self):
         self.assertEqual(citations.find("持平。", TEXT)["code"], "quote_too_short")
