@@ -116,7 +116,8 @@ def research_packet(receipt, files, parent, delta=False):
             "source_ids": sorted({sid for record in cited for sid in record["source_ids"]}) + [relay_source["id"]],
             # 到期日在未來，P1 規則不准 window 晚於 as_of，所以只寫在 next_check。
             "window": None,
-            "next_check": "%s 到期由程式用行情判定；採用前須過 %s。" % (claim["due_date"], GATE),
+            "next_check": "%s 到期%s；採用前須過 %s。" % (
+                claim["due_date"], "由人工判定" if claim["metric"] == "manual" else "由程式用行情判定", GATE),
         })
     gaps = ["中繼輪次 %s 的 records 全部是未核實候選，未過 RS-40，不得當正式研究引用。" % run["run_id"]]
     if run["mode"] != "live":

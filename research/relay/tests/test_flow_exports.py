@@ -203,6 +203,7 @@ class Research(StateCase):
             self.assertIn("同題型命中率：無樣本", record["text"])
             self.assertIn("relay/%s/claims.json" % self.run_id, record["source_ids"])
             self.assertNotIn("機率", record["text"])
+            self.assertIn("由人工判定" if "人工判定" in record["text"] else "由程式用行情判定", record["next_check"])
             self.assertIn("衝突" if "2330" in record["stock_codes"] and record["kind"] == "company_research" else "對帳",
                           record["text"])
         self.assertTrue(any("away 盲寫 未採用：skipped（offline）" == g for g in value["gaps"]))
