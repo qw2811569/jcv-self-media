@@ -1,6 +1,7 @@
 import json
 import os
 from pathlib import Path
+import random
 import shutil
 import threading
 import unittest
@@ -87,11 +88,17 @@ class Flow(StateCase):
         one = run(self, [FakeAdapter("a", {"claims": [claim(), fact, dict(fact, stock_code="3711")]})], attempt=3)
         self.assertEqual((one["claims"], one["voided"]), (3, {}))
         # 沒說在講誰的，不跟別人比。
-        vague = dict(fact, stock_code=None, stance="neutral")
+        vague = dict(fact, stock_code=None, stance="neutral", direction_id=10, map_field="缺", map_effect="supports")
         for attempt, chance in enumerate((0.6, 0.2)):
             made = [FakeAdapter(n, {"claims": [claim(stock_code=c), dict(vague, probability=p)]})
                     for n, c, p in (("a", "2382", 0.6), ("b", "3711", chance))]
             self.assertEqual(run(self, made, attempt=4 + attempt)["reconcile"], {"agree": 0, "conflict": 0, "only_one": 4})
+        # 審查者登記的是他審的那一題，不會被自己的同字題吃掉。
+        made = [FakeAdapter(n, {"claims": [claim(stock_code=c), vague]}, reviewer("disagree", "gap", 0.2))
+                for n, c in (("c", "2382"), ("d", "3711"))]
+        run(self, made, attempt=9)
+        rows = [p for p in ledger.Ledger(self.state).read()[0] if p["forecaster"]["adapter"] == "c" and "未指定" in p["question"]]
+        self.assertEqual(sorted(p["role"] for p in rows), ["author", "reviewer"])
 
     def test_same_question_opposite_answer_is_conflict(self):
         # 同一題一個說會、一個說不會；模型自填的 stance 一樣也不能算同意。
@@ -205,7 +212,7 @@ class Flow(StateCase):
             run(self, [FakeAdapter("b", {"claims": [claim(probability=chance)]})], as_of=at(hour=hour), attempt=10 + hour)
         shutil.rmtree(self.state / "ledger")
         book = ledger.Ledger(self.state)
-        flow.repair(book, self.state)
+        self.assertEqual(flow.repair(book, self.state), 2)
         self.assertEqual(sorted(p["probability"] for p in book.read()[0]), [0.6, 0.8])
 
     def test_cutoff_not_after_today(self):
@@ -595,6 +602,82 @@ class Resolve(StateCase):
         del gap.rows["TAIEX"]["2026-11-20"]
         self.assertEqual(self.book.resolve(gap, at("2026-11-26"))["pending"], {"base_session_missing": 1})
 
+    def test_duplicate_rows_written_directly_are_noticed(self):
+        self.start(claim(), as_of=at(hour=9))
+        self.start(claim(probability=0.9), as_of=at(hour=20), attempt=2)
+        first = self.book.read()[0][0]
+        later = [p for d in (self.state / "runs").iterdir() if d.name.startswith("run-")
+                 for p in jsjson.loads((d / "predictions.json").read_bytes()) if p["probability"] == 0.9][0]
+        chain = ledger.ChainFile(self.state / "ledger", "predictions")
+        for rows in ([first, first], [later, first], [first, later]):
+            prev, lines = "", []
+            for body in rows:  # 不經過 append，直接照格式寫出一條合法的鏈
+                digest = ledger.sha256(prev + jsjson.canonical(body))
+                lines.append(jsjson.canonical({"prev": prev, "sha": digest, "body": body}))
+                prev = digest
+            chain.path.write_text("\n".join(lines) + "\n")
+            chain.head.write_text(jsjson.canonical({"count": len(rows), "sha": prev}))
+            self.assertEqual(len(self.book.read()[0]), 2)
+            with self.assertRaises(RelayError) as caught:
+                self.book.check_runs()
+            self.assertEqual(caught.exception.code, "ledger_duplicate_question")
+
+    def test_random_rewrites_of_the_ledger_are_noticed(self):
+        # 隨機刪、重複、改欄位、換成別輪的列，重寫成一條合法的鏈：只要內容跟原本不同就一定被抓到。
+        rng = random.Random(59)
+        for i, hour in enumerate((8, 9, 10, 11)):
+            self.start(claim(probability=0.5 + hour / 100), claim(stock_code=("3711", "2382", "3037", "3231")[i]), as_of=at(hour=hour),
+                       attempt=hour)
+        chain = ledger.ChainFile(self.state / "ledger", "predictions")
+        good = chain.read()[0]
+        spare = [p for d in (self.state / "runs").iterdir() if d.name.startswith("run-")
+                 for p in jsjson.loads((d / "predictions.json").read_bytes()) if p not in good]
+        self.assertTrue(len(good) >= 5 and spare)
+        for _ in range(300):
+            rows = list(good)
+            for _ in range(rng.randint(1, 3)):
+                at_row = rng.randrange(len(rows)) if rows else 0
+                kind = rng.choice(("drop", "copy", "edit", "swap", "add"))
+                if kind == "add" or not rows:
+                    rows.insert(at_row, rng.choice(spare))
+                elif kind == "drop":
+                    rows.pop(at_row)
+                elif kind == "copy":
+                    rows.insert(rng.randrange(len(rows) + 1), rows[at_row])
+                elif kind == "swap":
+                    rows[at_row] = rng.choice(spare)
+                else:
+                    field, value = rng.choice((("probability", 0.99), ("threshold", -50.0), ("run_id", "run-" + "0" * 16),
+                                               ("prediction_id", "P-x"), ("question_key", "x"), ("mode", "replay"), ("due_date", "2027-01-01")))
+                    rows[at_row] = dict(rows[at_row], **{field: value})
+            prev, lines = "", []
+            for body in rows:
+                digest = ledger.sha256(prev + jsjson.canonical(body))
+                lines.append(jsjson.canonical({"prev": prev, "sha": digest, "body": body}))
+                prev = digest
+            chain.path.write_text("\n".join(lines) + "\n" if lines else "")
+            chain.head.write_text(jsjson.canonical({"count": len(rows), "sha": prev}))
+            same = sorted(map(jsjson.canonical, rows)) == sorted(map(jsjson.canonical, good))
+            if same:
+                self.book.check_runs()
+            else:
+                with self.assertRaises(RelayError):
+                    self.book.check_runs()
+
+    def test_missing_run_file_is_a_code(self):
+        receipt = run(self, [FakeAdapter("a", {"claims": [claim()]})])
+        (self.state / "runs" / receipt["run"]["run_id"] / "pin.json").unlink()
+        with self.assertRaises(RelayError) as caught:
+            run(self, [FakeAdapter("a", {"claims": [claim()]})], attempt=2)
+        self.assertEqual((caught.exception.code, caught.exception.detail), ("run_file_missing", receipt["run"]["run_id"]))
+
+    def test_live_time_is_taken_after_the_lock(self):
+        made = [at(hour=10), at(hour=11)]
+        with unittest.mock.patch.object(flow, "taipei_now", lambda: made[0]):
+            receipt = flow.run_round(make_packet(), [FakeAdapter("a", {"claims": [claim()]})], CONFIG, self.state, None,
+                                     cutoff="2026-11-19")
+        self.assertEqual(receipt["run"]["registered_at"], at(hour=10).isoformat())
+
     def test_later_answer_cannot_replace_the_first(self):
         self.start(claim(), as_of=at(hour=9))
         self.start(claim(probability=0.9), as_of=at(hour=20), attempt=2)
@@ -806,16 +889,29 @@ class Triggers(StateCase):
         for i, title in enumerate(("輝達執行長請辭", "輝達財測下修", "輝達停產")):
             got = self.decide("2026-11-20", news_rows=[{"title": title, "published_at": "2026-11-20"}], state_dir=self.state)
             self.assertEqual(got["kind"], "event" if i < 2 else "daily")
+            triggers.count_round(self.state, got)
             triggers.commit(self.state, got)
-        self.assertEqual(len(got["deferred"]), 1)
-        # 沒處理的隔天還看得到。
+            triggers.commit(self.state, got)  # 重複記沒有副作用
+        self.assertEqual([e["title"] for e in got["deferred"]], ["輝達停產"])
+        # 舊格式沒有 rounds 也讀得動。
+        path = self.state / "triggers" / "fired.json"
+        old = jsjson.loads(path.read_bytes())
+        old.pop("rounds")
+        path.write_text(json.dumps(old))
+        self.assertEqual(self.decide("2026-11-20", state_dir=self.state)["kind"], "none")
+        # 沒處理的、還在時窗內的，隔天看得到。
         late = self.decide("2026-11-21", news_rows=[{"title": "輝達停產", "published_at": "2026-11-20"}], state_dir=self.state)
         self.assertEqual(late["kind"], "event")
 
     def test_record_too_long_for_the_packet_is_not_material(self):
         rows = [{"stock_id": "3711", "date": "2026-11-19", "close": 100}, {"stock_id": "3711", "date": "2026-11-20", "close": 90}]
         long = make_packet(records=[dict(make_packet()["records"][1], text="長" * 5000)])
-        self.assertEqual(self.decide("2026-11-20", price_rows=rows, parent=long)["kind"], "event")
+        self.assertEqual(self.decide("2026-11-20", price_rows=rows, parent=make_packet())["kind"], "event")
+        wordy = make_packet(records=[dict(make_packet()["records"][1], text="短句一句在這裡。" * 600)])
+        self.assertEqual(self.decide("2026-11-20", price_rows=rows, parent=wordy)["kind"], "event")
+        self.assertFalse(self.decide("2026-11-20", price_rows=rows, parent=wordy, max_chars=4000)["fire"])
+        # 整篇沒有一句能引的，模型寫了也會全部作廢，一樣不算有料。
+        self.assertFalse(self.decide("2026-11-20", price_rows=rows, parent=long)["fire"])
         got = self.decide("2026-11-20", price_rows=rows, parent=long, max_chars=4000)
         self.assertEqual((got["fire"], len(got["needs_human"])), (False, 1))
 

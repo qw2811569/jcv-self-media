@@ -13,7 +13,7 @@ from fractions import Fraction
 
 from . import jsjson, prices as price_mod, runs
 from .common import RelayError, add_days, day_gap, is_iso_date, locked, parse_time, safe_dir, sha256, write_atomic
-from .contract import condition_text, question_type
+from .contract import condition_text, question_type, subject
 
 CALIBRATION = "not-formally-sealed"
 ENOUGH = 20
@@ -113,7 +113,8 @@ class Ledger:
             "role": role,
             "forecaster": forecaster,
             "claim_id": claim["claim_id"],
-            "question": condition_text(claim),
+            # 沒說在講誰的題目不跟別人共用：加上主張編號，審查者登記的是他審的那一題。
+            "question": condition_text(claim) + ("" if subject(claim) else "（%s）" % claim["claim_id"]),
             "question_type": question_type(claim, registered.date().isoformat()),
             "stock_code": claim["stock_code"],
             "metric": claim["metric"],
@@ -156,6 +157,8 @@ class Ledger:
         with locked(self.dir, "ledger"):
             rows = self.predictions.read()[0]
             by_key, history, known = {body["question_key"]: body for body in rows}, self.outcomes.history(), {}
+            if len(by_key) != len(rows):
+                raise RelayError("ledger_duplicate_question")  # 同題兩列會重複計分
             for run_id in runs.ids(self.state):
                 receipt, files = runs.load(self.state, run_id)
                 for body in files["predictions.json"][0]:

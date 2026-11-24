@@ -59,12 +59,17 @@ def _usable(got):
     return bad is None
 
 
-def run_round(parent, adapters, config, state_dir, as_of, mode="live", cutoff=None, pin=None, trigger=None, attempt=1,
+def run_round(parent, adapters, config, state_dir, as_of=None, mode="live", cutoff=None, pin=None, trigger=None, attempt=1,
               selection=None, executed_at=None):
     if mode not in ("live", "replay"):
         raise RelayError("mode")
-    pin = pin or pins.load()
-    state_dir = safe_dir(state_dir)
+    runs = safe_dir(safe_dir(state_dir) / "runs")
+    with locked(runs, "round"):
+        return _locked_round(parent, adapters, config, state_dir, as_of or taipei_now(), mode, cutoff, pin or pins.load(), trigger,
+                             attempt, selection, executed_at)
+
+
+def _locked_round(parent, adapters, config, state_dir, as_of, mode, cutoff, pin, trigger, attempt, selection, executed_at):
     as_of_date = as_of.date().isoformat()
     cutoff = cutoff or as_of_date
     if cutoff > as_of_date:
@@ -82,30 +87,29 @@ def run_round(parent, adapters, config, state_dir, as_of, mode="live", cutoff=No
         raise RelayError("review_roles")
     digest = fingerprint(run_packet, adapters, mode, as_of_date, roles, attempt, trigger, pin)
     run_id = "run-" + digest[:16]
-    runs = safe_dir(state_dir / "runs")
+    runs = safe_dir(state_dir) / "runs"
     final = runs / run_id
     book = ledger_mod.Ledger(state_dir)
     book.read()  # 登記簿壞了就先停，不要叫完模型才發現
-    with locked(runs, "round"):
-        # 上次可能登記到一半當掉：先補齊，才不會讓後來的輪搶走同一題的「最早」。
-        repair(book, state_dir)
-        if final.exists():
-            # 同一份輸入已經跑過：不再叫模型，只把登記補齊（補登記本身也是重跑零新增）。
-            return dict(_read_receipt(final), duplicate=True, newly_registered=len(register(book, state_dir, run_id)))
-        with tempfile.TemporaryDirectory(prefix=".pending-", dir=str(runs)) as temp:
-            work = Path(temp) / run_id
-            work.mkdir(mode=0o700)
-            receipt = _execute(work, run_packet, excluded, parent, adapters, config, book, pin, trigger,
-                               {"run_id": run_id, "run_fingerprint": digest, "mode": mode, "cutoff": cutoff,
-                                "registered_at": as_of.isoformat(), "attempt": attempt,
-                                "executed_at": (executed_at or taipei_now()).isoformat()}, roles)
-            if receipt["status"] == "failed":
-                # 一家都沒交出可用主張：留一份失敗收據供查，不占用這個指紋，之後可重跑。
-                kept = runs / ("failed-%s-%s" % (run_id, sha256(os.urandom(16))[:8]))
-                shutil.move(str(work), str(kept))
-                return dict(receipt, duplicate=False, newly_registered=0)
-            os.rename(str(work), str(final))
-        return dict(receipt, duplicate=False, newly_registered=len(register(book, state_dir, run_id)))
+    # 上次可能登記到一半當掉：先補齊，才不會讓後來的輪搶走同一題的「最早」。
+    repair(book, state_dir)
+    if final.exists():
+        # 同一份輸入已經跑過：不再叫模型，只把登記補齊（補登記本身也是重跑零新增）。
+        return dict(_read_receipt(final), duplicate=True, newly_registered=len(register(book, state_dir, run_id)))
+    with tempfile.TemporaryDirectory(prefix=".pending-", dir=str(runs)) as temp:
+        work = Path(temp) / run_id
+        work.mkdir(mode=0o700)
+        receipt = _execute(work, run_packet, excluded, parent, adapters, config, book, pin, trigger,
+                           {"run_id": run_id, "run_fingerprint": digest, "mode": mode, "cutoff": cutoff,
+                            "registered_at": as_of.isoformat(), "attempt": attempt,
+                            "executed_at": (executed_at or taipei_now()).isoformat()}, roles)
+        if receipt["status"] == "failed":
+            # 一家都沒交出可用主張：留一份失敗收據供查，不占用這個指紋，之後可重跑。
+            kept = runs / ("failed-%s-%s" % (run_id, sha256(os.urandom(16))[:8]))
+            shutil.move(str(work), str(kept))
+            return dict(receipt, duplicate=False, newly_registered=0)
+        os.rename(str(work), str(final))
+    return dict(receipt, duplicate=False, newly_registered=len(register(book, state_dir, run_id)))
 
 
 def _read_receipt(run_dir):
@@ -113,10 +117,10 @@ def _read_receipt(run_dir):
 
 
 def repair(book, state_dir):
-    """照登記時間先後補登記；已經在帳上的不動。回每輪新增筆數。"""
-    loaded = [(run_id,) + runs_mod.load(state_dir, run_id) for run_id in runs_mod.ids(state_dir)]
-    loaded.sort(key=lambda row: (row[1]["run"]["registered_at"], row[0]))
-    return {run_id: len(book.register(files["predictions.json"][0])) for run_id, _, files in loaded}
+    """照登記時間先後補登記；已經在帳上的不動。回補了幾筆。任一輪的檔被改過就停，不跳過。"""
+    rows = [body for run_id in runs_mod.ids(state_dir) for body in runs_mod.load(state_dir, run_id)[1]["predictions.json"][0]]
+    rows.sort(key=lambda body: body["registered_at"])
+    return len(book.register(rows))
 
 
 def register(book, state_dir, run_id):

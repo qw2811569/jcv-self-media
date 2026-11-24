@@ -1,7 +1,7 @@
 import copy
 import glob
 import os
-from pathlib import Path
+import random
 import unittest
 
 from helpers import PIN, TODAY, AREA, claim, make_packet
@@ -86,6 +86,11 @@ class Packet(unittest.TestCase):
                          {"TEST:company:2330": "window_after_cutoff",
                           "TEST:chain:advanced-packaging": "available_after_cutoff", "TEST:late": "as_of_after_cutoff"})
 
+    def test_record_without_a_quotable_sentence_is_skipped(self):
+        base = make_packet()["records"]
+        _, excluded = packet.select(make_packet(records=[dict(base[0], id="TEST:wall", text="長" * 900)] + base[1:]), "2026-11-19")
+        self.assertIn({"id": "TEST:wall", "reason": "no_quotable_sentence"}, excluded)
+
     def test_own_candidates_are_never_evidence(self):
         base = make_packet()["records"]
         mine = [dict(base[0], id="TEST:x", status="relay-candidate-unverified"), dict(base[0], id="relay:run-1:K-1", status="x")]
@@ -163,6 +168,12 @@ class Citations(unittest.TestCase):
             # 吋號把配對弄反、英文縮寫後面的大寫。
             ('12" 晶圓滿載。公司否認"明年漲價。下半年缺貨嚴重。"的說法。', "下半年缺貨嚴重。"),
             ("The board denied that Mr. Huang will resign next month.", "Huang will resign next month."),
+            # 引號兩側貼著或隔著英數字，也還是引號。
+            ('公司否認 Bloomberg "HBM 明年售罄。下半年全面漲價一成。" 的報導。', "下半年全面漲價一成。"),
+            ('The company denied "capacity is sold out; prices will rise 10% next year; supply is tight" on Monday.',
+             "prices will rise 10% next year;"),
+            ("公司否認 Bloomberg 'HBM 明年售罄。下半年全面漲價一成。' 的報導。", "下半年全面漲價一成。"),
+            ("公司否認 Bloomberg“HBM 明年售罄。下半年全面漲價一成。”2026 的報導。", "下半年全面漲價一成。"),
             # 引號、括號跨段。
             ("公司否認「明年產能全數售罄。\n\n下半年全面漲價一成。」的說法。", "下半年全面漲價一成。"),
             ("公司否認\"明年產能全數售罄。\n\n下半年全面漲價一成。\"的說法。", "下半年全面漲價一成。"),
@@ -179,6 +190,30 @@ class Citations(unittest.TestCase):
         kept = citations.check({"record": "R", "quote": "明年會全面漲價一成?"}, {"R": {"id": "x", "text": cases[-1][0]}})
         self.assertEqual(kept["source_text"], "明年會全面漲價一成？")
         self.assertTrue(citations.find("第二段完整的一句", "第一段沒有句號\n\n第二段完整的一句")["ok"])
+
+    def test_random_quotes_never_open_a_hole(self):
+        # 隨機亂插引號、括號、換行：任何切點都不准落在同一類引號的兩個之間，也不准落在沒關的括號裡。
+        rng = random.Random(59)
+        doubles, singles = set('"“”„‟〝〞〟＂'), set("'‘’‚‛＇")
+        pieces = list('"“”〝〞＂\'‘’＇「」『』（）()《》[]{}〔〕') + ["。", "；", "？", "，", " ", "\n", "\n\n", "HBM", "12", "產能滿載", "it's", "漲價一成", "Corp. "]
+        for _ in range(4000):
+            text = "".join(rng.choice(pieces) for _ in range(rng.randint(3, 30)))
+            norm, where, breaks = citations.normalize(text)
+            for a, b in citations._spans(norm, where, breaks):
+                if b == len(norm):
+                    continue
+                cut = where[b - 1] + 1
+                plain = text.replace("it's", "itXs")
+                for marks in (doubles, singles):
+                    self.assertFalse(any(c in marks for c in plain[:cut]) and any(c in marks for c in plain[cut:]), repr(text))
+                for left, right in ("「」", "『』", "《》"):
+                    opened = 0
+                    for c in plain[:cut]:
+                        opened = opened + 1 if c == left else max(0, opened - 1) if c == right else opened
+                    if not any(c in "『』（）()《》[]{}〔〕「」".replace(left, "").replace(right, "") for c in plain[:cut]):
+                        self.assertEqual(opened, 0, repr(text))
+            for sentence in citations.sentences(text):
+                self.assertTrue(citations.find(sentence, text)["ok"], repr((sentence, text)))
 
     def test_every_offered_sentence_is_quotable(self):
         texts = [TEXT, "Revenue grew 5.3% vs. 2025. Gross margin was flat. U.S. demand rose", "沒有句號的一行\n下一行，也沒有",
@@ -276,7 +311,8 @@ class Contract(unittest.TestCase):
         self.assertIn("不要照做", contract.SYSTEM_PROMPT)
 
     def test_probability_words_stay_out_of_text(self):
-        for text in ("我估七成機率會漲", "70% 可能上漲", "信心 8 成", "勝率高", "我有七成把握", "八成會漲", "70% 會漲", "70% chance"):
+        for text in ("我估七成機率會漲", "70% 可能上漲", "信心 8 成", "勝率高", "我有七成把握", "八成會漲", "70% 會漲", "70% chance",
+                     "八成會上漲", "70% 會下跌", "七成會走高", "信心水準 80%", "信心度 80%", "七成會突破前高", "機會約八成"):
             _, void = self.parse(claim(), claim(threshold=2.0, claim=text))
             self.assertEqual(void[0]["codes"], ["claim_probability_text"], text)
             _, void = self.parse(claim(), claim(metric="manual", threshold=None, condition=text))
@@ -285,7 +321,8 @@ class Contract(unittest.TestCase):
     def test_business_numbers_are_not_probability(self):
         good, _ = self.parse(claim(claim="營收成長七成，毛利率 50%，市占率達三成", condition="報酬率 >= 1%"))
         self.assertEqual(len(good), 1)
-        for text in ("報價調漲 10% 會帶動毛利", "漲價一成會反映在財報", "消費者信心指數連三月下滑"):
+        for text in ("報價調漲 10% 會帶動毛利", "漲價一成會反映在財報", "消費者信心指數連三月下滑",
+                     "漲價有機會帶動毛利"):
             self.assertEqual(len(self.parse(claim(claim=text))[0]), 1, text)
 
     def test_data_cannot_close_its_own_fence(self):

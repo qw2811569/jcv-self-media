@@ -9,7 +9,7 @@ from __future__ import annotations
 import datetime as dt
 from fractions import Fraction
 
-from . import jsjson, pins
+from . import citations, jsjson, pins
 from .common import TW_CODE, RelayError, add_days, clean_text, is_iso_date, locked, parse_time, safe_dir, write_atomic
 from .packet import is_relay_record
 from .prices import BENCHMARK, _close
@@ -32,9 +32,10 @@ def _series(rows):
 
 
 def research_records(parent, max_chars=None):
-    """只看公司與產業研究；選股結果會列一長串代號，中繼自己的候選不能當線索，長到塞不進小包的也不算有料。"""
+    """只看公司與產業研究；選股結果會列一長串代號，中繼自己的候選不能當線索；塞不進小包、切不出可引句子的不算有料。"""
     return [r for r in (parent or {}).get("records", []) if r["kind"] in KINDS and not is_relay_record(r)
-            and (max_chars is None or len(r["text"]) + len(str(r.get("title") or "")) <= max_chars)]
+            and (max_chars is None or len(r["text"]) + len(str(r.get("title") or "")) <= max_chars)
+            and citations.sentences(r["text"])]
 
 
 def affected(entities, config, pin, parent=None):
@@ -195,8 +196,10 @@ def _fired(directory):
     if not path.exists():
         return {"daily": [], "events": {}, "rounds": {}}
     data = jsjson.loads(path.read_bytes())
+    if isinstance(data, dict):
+        data.setdefault("rounds", {})
     if not isinstance(data, dict) or not isinstance(data.get("daily"), list) or not isinstance(data.get("events"), dict) \
-            or not isinstance(data.get("rounds"), dict):
+            or not isinstance(data["rounds"], dict):
         raise RelayError("trigger_state_corrupt")
     return data
 
@@ -204,7 +207,7 @@ def _fired(directory):
 def decide(config, pin, date, price_rows=(), news_rows=(), parent=None, state_dir=None, max_chars=None):
     """回一份決定，不寫檔。事件輪與每日輪分開記；對不到公司的只列給人看，不開輪、不占每日輪。
 
-    事件輪一天有上限：額度要留給每日輪，超過的留在 deferred，隔天還看得到就再處理。
+    事件輪一天有上限（真的叫了模型就算，不管成敗）：額度要留給每日輪，超過的列在 deferred 給人看。
     """
     validate_config(config)
     if not is_iso_date(date):
@@ -239,7 +242,7 @@ def decide(config, pin, date, price_rows=(), news_rows=(), parent=None, state_di
     decision = {
         "schema": "relay-trigger/v1", "date": date, "fire": fire,
         "kind": ("event" if usable else "daily") if fire else "none",
-        "events": usable, "needs_human": human, "deferred": sorted(e["event_id"] for e in deferred), "ignored_news": ignored,
+        "events": usable, "needs_human": human, "deferred": deferred, "ignored_news": ignored,
         "already_fired": sorted(key for key in unique if key in fired["events"]),
         "directions": scope["directions"], "codes": scope["codes"] or None, "chains": scope["chains"] or None,
         "basis": scope["basis"],
@@ -249,15 +252,24 @@ def decide(config, pin, date, price_rows=(), news_rows=(), parent=None, state_di
     return decision
 
 
+def count_round(state_dir, decision):
+    """一輪真的叫了模型才呼叫（同指紋重跑不算）；失敗的也算，免得壞事件整天重跑把額度吃光。"""
+    if decision["kind"] != "event":
+        return
+    directory = _store(state_dir)
+    with locked(directory, "fired"):
+        fired = _fired(directory)
+        fired["rounds"][decision["date"]] = fired["rounds"].get(decision["date"], 0) + 1
+        write_atomic(directory / "fired.json", jsjson.pretty(fired))
+
+
 def commit(state_dir, decision, human=False):
-    """把決定記成已處理。跑輪成功後呼叫；human=True 只把「給人看」的那些標成看過。"""
+    """把決定記成已處理（重複呼叫結果一樣）。跑輪成功後呼叫；human=True 只把「給人看」的那些標成看過。"""
     directory = _store(state_dir)
     with locked(directory, "fired"):
         fired = _fired(directory)
         rows = decision["needs_human"] if human else decision["events"]
         fired["events"].update({e["event_id"]: decision["date"] for e in rows})
-        if not human and decision["kind"] == "event":
-            fired["rounds"][decision["date"]] = fired["rounds"].get(decision["date"], 0) + 1
         if not human and decision["kind"] == "daily" and decision["date"] not in fired["daily"]:
             fired["daily"].append(decision["date"])
         write_atomic(directory / "fired.json", jsjson.pretty(fired))

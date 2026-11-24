@@ -48,13 +48,13 @@ def normalize(text):
     return "".join(chars), where, breaks
 
 
-def _spans(norm, breaks):
+def _spans(norm, where, breaks):
     """正規化字串裡每一句的 (起, 迄)。引號、括號裡的句號不算句尾。
 
     句界只有兩種：句尾標點、空行。換行本身不是（硬換行會把一句切兩半）。引號跨段也不切；
     括號沒關好就整段到底當一句，寧可少幾句能引，不放過截句。
     """
-    quoted, spans, start, stack = _quoted(norm), [], 0, []
+    quoted, spans, start, stack = _quoted(norm, where), [], 0, []
     for i, ch in enumerate(norm):
         if stack and ch == stack[-1]:
             stack.pop()
@@ -62,7 +62,7 @@ def _spans(norm, breaks):
             stack.append(PAIRS[ch])
         last = i + 1 == len(norm)
         ends = not last and (breaks[i + 1] >= 2 or (ch in SENTENCE and norm[i + 1] not in SENTENCE))
-        if last or (ends and not stack and not any(a < i < b for a, b in quoted)):
+        if last or (ends and not stack and not any(a <= i < b for a, b in quoted)):
             spans.append((start, i + 1))
             start = i + 1
     out = []
@@ -74,12 +74,23 @@ def _spans(norm, breaks):
     return out
 
 
-def _quoted(norm):
-    """每一類引號從第一個到最後一個的範圍。夾在兩個英數字中間的 ' 是縮寫（it's），不算。"""
+def _apostrophe(norm, where, i):
+    """it's、don't 這種英文縮寫的撇號：前面緊貼字母、後面緊貼固定字尾。其他一律當引號。"""
+    if not 0 < i < len(norm) - 1 or where[i] - where[i - 1] != 1 or not norm[i - 1].isascii() or not norm[i - 1].isalpha():
+        return False
+    tail, k = "", i + 1
+    while k < len(norm) and where[k] - where[k - 1] == 1 and norm[k].isascii() and norm[k].isalpha():
+        tail += norm[k].lower()
+        k += 1
+    return tail in ("s", "t", "re", "ve", "ll", "d", "m")
+
+
+def _quoted(norm, where):
+    """每一類引號從第一個到最後一個的範圍；只有單引號那類要排除英文縮寫。"""
+    double, single = QUOTES
     out = []
-    for marks in QUOTES:
-        at = [i for i, ch in enumerate(norm) if ch in marks and not (
-            0 < i < len(norm) - 1 and _ascii_word(norm[i - 1]) and _ascii_word(norm[i + 1]))]
+    for at in ([i for i, ch in enumerate(norm) if ch in double],
+               [i for i, ch in enumerate(norm) if ch in single and not _apostrophe(norm, where, i)]):
         if len(at) > 1:
             out.append((at[0], at[-1]))
     return out
@@ -92,7 +103,7 @@ def _content(norm):
 def sentences(text):
     """把原文切成可引用的整句（原文 bytes，不改字）；給提示詞用，每一句都保證核得過。"""
     norm, where, breaks = normalize(text)
-    out = [text[where[a]:where[b - 1] + 1] for a, b in _spans(norm, breaks) if _content(norm[a:b]) >= MIN_CHARS]
+    out = [text[where[a]:where[b - 1] + 1] for a, b in _spans(norm, where, breaks) if _content(norm[a:b]) >= MIN_CHARS]
     return [sentence for sentence in out if len(sentence) <= MAX_CHARS]
 
 
@@ -102,7 +113,7 @@ def find(quote, text):
     if _content(needle) < MIN_CHARS:
         return {"ok": False, "code": "quote_too_short"}
     hay, where, breaks = normalize(text)
-    spans = _spans(hay, breaks)
+    spans = _spans(hay, where, breaks)
     starts = {a for a, _ in spans}
     ends = {}
     for a, b in spans:

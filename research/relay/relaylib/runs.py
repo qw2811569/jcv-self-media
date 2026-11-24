@@ -15,13 +15,16 @@ def load(state_dir, run_id):
     run_dir = Path(state_dir) / "runs" / run_id
     if not RUN_ID.match(run_id) or not run_dir.is_dir():
         raise RelayError("run_unknown")
-    receipt = jsjson.loads((run_dir / "receipt.json").read_bytes())
     loaded = {}
-    for name, digest in receipt["files"].items():
-        raw = (run_dir / name).read_bytes()
-        if sha256(raw) != digest:
-            raise RelayError("run_file_changed", name)
-        loaded[name] = (jsjson.loads(raw), len(raw), digest)
+    try:
+        receipt = jsjson.loads((run_dir / "receipt.json").read_bytes())
+        for name, digest in receipt["files"].items():
+            raw = (run_dir / name).read_bytes()
+            if sha256(raw) != digest:
+                raise RelayError("run_file_changed", run_id + "/" + name)
+            loaded[name] = (jsjson.loads(raw), len(raw), digest)
+    except OSError:
+        raise RelayError("run_file_missing", run_id) from None
     return receipt, loaded
 
 

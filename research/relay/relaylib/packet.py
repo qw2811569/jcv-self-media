@@ -10,7 +10,7 @@ import math
 from pathlib import Path
 import re
 
-from . import jsjson
+from . import citations, jsjson
 from .common import RelayError, is_iso_date, sha256, taipei_now, well_formed
 
 SCHEMA = "shared-research/v1"
@@ -129,6 +129,8 @@ def select(packet, cutoff, codes=None, chains=None, record_ids=None, max_records
         if reason is None and (codes or chains) and not record_ids:
             if not (codes & set(map(str, record["stock_codes"])) or chains & set(map(str, record["chain_ids"]))):
                 reason = "not_selected"
+        if reason is None and not citations.sentences(record["text"]):
+            reason = "no_quotable_sentence"
         size = len(record["text"]) + len(str(record.get("title") or ""))
         if reason is None and len(kept) >= max_records:
             reason = "max_records"

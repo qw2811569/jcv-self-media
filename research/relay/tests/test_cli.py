@@ -78,12 +78,12 @@ class Cli(unittest.TestCase):
         self.assertEqual(self.call("export-map", "--run", run_id)[1]["added"], 0)
         self.assertEqual(len(self.call("map-retract", "--run", run_id, "--reason", "TEST")[1]["changes"]), 2)
         self.assertEqual({r["registered"] for r in self.call("score")[1]["rows"]}, {2})
-        self.assertEqual(self.call("repair")[1]["registered"], {run_id: 0})
+        self.assertEqual(self.call("repair")[1]["registered"], 0)
         # 登記簿整本不見：計分拒絕，補登記後恢復。
         import shutil
         shutil.rmtree(self.dir / "state" / "ledger")
         self.assertEqual(self.call("score")[1]["code"], "ledger_missing_run")
-        self.assertEqual(self.call("repair")[1]["registered"], {run_id: 4})
+        self.assertEqual(self.call("repair")[1]["registered"], 4)
         self.assertEqual(self.call("score")[0], 0)
 
     def test_trigger_is_committed_only_after_a_successful_round(self):
@@ -107,9 +107,37 @@ class Cli(unittest.TestCase):
         self.assertEqual(self.call("run", "--packet", str(self.dir / "packet.json"), "--mode", "replay", "--cutoff", self.yesterday,
                                    "--trigger", str(self.dir / "t.json"))[1].get("status"), "complete")
         self.assertEqual(self.call(*ask)[1]["kind"], "event")
+        fired_by = (self.dir / "t.json").read_bytes()
         code, got = self.call(*source)
         self.assertEqual((code, got["status"]), (0, "complete"))
         self.assertEqual(self.call(*ask)[1]["events"], [])
+        # 同一份觸發檔重跑：不叫模型，也不多吃事件輪名額。
+        fired = self.dir / "state" / "triggers" / "fired.json"
+        before = fired.read_bytes()
+        (self.dir / "t.json").write_bytes(fired_by)
+        self.assertTrue(self.call(*source)[1]["duplicate"])
+        self.assertEqual(fired.read_bytes(), before)
+        self.assertEqual(json.loads(before)["rounds"], {"2026-11-19": 1})  # 全關的那次沒叫模型、重播，都不算
+
+    def test_failing_event_cannot_starve_the_daily_round(self):
+        prices = self.dir / "prices.json"
+        prices.write_text(json.dumps([{"stock_id": "3711", "date": "2026-11-18", "close": 100},
+                                      {"stock_id": "3711", "date": "2026-11-19", "close": 91}]))
+        (self.dir / "claude").write_text("#!/bin/sh\necho broken\n")
+        (self.dir / "codex").write_text("#!/bin/sh\necho broken\n")
+        kinds = []
+        for _ in range(3):
+            kinds.append(self.call("trigger", "--date", "2026-11-19", "--prices", str(prices), "--packet",
+                                   str(self.dir / "packet.json"), "--out", str(self.dir / "t.json"))[1]["kind"])
+            self.call("run", "--packet", str(self.dir / "packet.json"), "--trigger", str(self.dir / "t.json"))
+        self.assertEqual(kinds, ["event", "event", "daily"])
+
+    def test_shipped_budget_leaves_room_for_the_daily_round(self):
+        config, trigger = (jsjson.loads((AREA / name).read_bytes()) for name in ("config.json", "triggers.json"))
+        rounds = trigger["max_event_rounds_per_day"] + 1
+        on = sum(1 for row in config["adapters"] if row["enabled"])
+        self.assertGreaterEqual(config["daily_calls"]["per_adapter"], 2 * rounds)
+        self.assertGreaterEqual(config["daily_calls"]["total"], 2 * rounds * on)
 
     def test_errors_are_codes(self):
         (self.dir / "bad.json").write_text("[]")

@@ -1,6 +1,6 @@
 {
   "schema": "relay-config/v1",
-  "daily_calls": {"per_adapter": 6, "total": 16},
+  "daily_calls": {"per_adapter": 6, "total": 18},
   "packet": {"max_records": 8, "max_chars": 4000},
   "review_roles": ["bear", "bull"],
   "adapters": [

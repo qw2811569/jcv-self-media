@@ -69,7 +69,7 @@ def cmd_run(args):
         if as_of > now:
             raise RelayError("replay_future")
     else:
-        as_of = now
+        as_of = None  # 正式輪：拿到鎖才定登記時間，先後順序才跟帳一致
     made = adapters.build(config, budget_of(config, args.state, now))
     parent = packet.load(args.packet)
     trigger = read_json(args.trigger) if args.trigger else None
@@ -78,6 +78,9 @@ def cmd_run(args):
     selection = {"codes": args.codes, "chains": args.chains, "records": args.records}
     receipt = flow.run_round(parent, made, config, args.state, as_of, args.mode, args.cutoff, pins.load(), trigger,
                              args.attempt, {k: v for k, v in selection.items() if v})
+    called = any(stage["status"] != "skipped" for stage in receipt["stages"]) and not receipt["duplicate"]
+    if trigger is not None and args.mode == "live" and called:
+        triggers.count_round(args.state, trigger)
     if trigger is not None and receipt["status"] == "complete" and args.mode == "live":
         # 該輪成功才把事件記成已觸發；失敗的下次還會再出現。重播只是測試，不記。
         triggers.commit(args.state, trigger)
