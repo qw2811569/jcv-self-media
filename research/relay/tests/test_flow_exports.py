@@ -70,11 +70,24 @@ class Flow(StateCase):
         a = FakeAdapter("a", {"claims": [claim(metric="excess_return_pct", due_date="2026-12-31"), claim(due_date="2026-11-26")]})
         b = FakeAdapter("b", {"claims": [dict(fact, due_date="2026-12-31"), claim(stock_code="3711")]})
         self.assertEqual(run(self, [a, b])["reconcile"], {"agree": 0, "conflict": 0, "only_one": 4})
-        other = dict(fact, map_field="漲", condition="公司揭露報價")
+        other = dict(fact, condition="測試機台交期拉長到 20 週")  # 同一檔、同一欄位，但不是同一題
         fields = [FakeAdapter("a", {"claims": [claim(), fact]}), FakeAdapter("b", {"claims": [claim(stock_code="3711"), other]})]
         self.assertEqual(run(self, fields, attempt=3)["reconcile"], {"agree": 0, "conflict": 0, "only_one": 4})
         both = [FakeAdapter("a", {"claims": [claim(), fact]}), FakeAdapter("b", {"claims": [claim(), fact]})]
         self.assertEqual(run(self, both, attempt=2)["reconcile"], {"agree": 4, "conflict": 0, "only_one": 0})
+
+    def test_same_question_opposite_answer_is_conflict(self):
+        # 同一題一個說會、一個說不會；模型自填的 stance 一樣也不能算同意。
+        for attempt, pair in enumerate(((claim(), claim(probability=0.4)),
+                                        (claim(metric="manual", threshold=None), claim(metric="manual", threshold=None, probability=0.3)),
+                                        (claim(metric="close_price", threshold=900.0), claim(metric="close_price", threshold=900.0, probability=0.2)))):
+            rows = [[row] if row["metric"] != "manual" else [row, claim(stock_code=code)] for row, code in zip(pair, ("3711", "2382"))]
+            made = [FakeAdapter(n, {"claims": r}) for n, r in zip("ab", rows)]
+            states = {c["question"]: c["state"] for c in claims_of(self, run(self, made, attempt=attempt + 1))}
+            self.assertEqual(states[[q for q in states if "2330" in q or "人工" in q][0]], "conflict", pair)
+        # 推不出方向的不算同意票。
+        vague = [FakeAdapter(n, {"claims": [claim(op=">=", threshold=-3.0)]}) for n in "ab"]
+        self.assertEqual(run(self, vague, attempt=9)["reconcile"], {"agree": 0, "conflict": 0, "only_one": 2})
 
     def test_opposite_effect_on_one_map_field_is_conflict(self):
         a = FakeAdapter("a", {"claims": [claim()]})
@@ -152,6 +165,8 @@ class Flow(StateCase):
         self.assertEqual((two["duplicate"], two["newly_registered"], again.prompts), (True, 0, []))
         self.assertEqual(two["run"]["run_id"], one["run"]["run_id"])
         self.assertEqual(before, {p: p.read_bytes() for p in self.state.rglob("*") if p.is_file() and "lock" not in p.name})
+        # P4 快照換了也是另一輪。
+        self.assertFalse(run(self, [FakeAdapter("a", {"claims": [claim()]})], pin=dict(PIN, p4_commit="f" * 40))["duplicate"])
         # 換模型、換截止日、換日期都是另一輪。
         self.assertFalse(run(self, [FakeAdapter("a", {"claims": [claim()]}, model="other")])["duplicate"])
         self.assertFalse(run(self, [FakeAdapter("a", {"claims": [claim()]})], cutoff="2026-11-20")["duplicate"])
@@ -505,6 +520,40 @@ class Resolve(StateCase):
             ledger.Ledger(self.state).check_runs()
         self.assertEqual(caught.exception.code, "ledger_missing_run")
 
+    def test_rewritten_ledgers_are_noticed(self):
+        def rebuild(name, edit):
+            chain = ledger.ChainFile(self.state / "ledger", name)
+            bodies = edit(chain.read()[0])
+            for path in (chain.path, chain.head):
+                path.unlink()
+            chain.append(bodies, "question_key" if name == "predictions" else "outcome_id")
+
+        self.start(claim())
+        self.book.resolve(prices(self.UP), at("2026-11-26"))
+        self.start(claim(stock_code="3711", due_date="2026-12-03"), as_of=at("2026-11-27"))
+        self.book.check_runs()
+        # 整條鏈重算、收據沒動：改機率、刪結果帳都抓得到。
+        rebuild("predictions", lambda rows: [dict(r, probability=0.9) for r in rows])
+        with self.assertRaises(RelayError) as caught:
+            self.book.check_runs()
+        self.assertEqual(caught.exception.code, "ledger_differs_from_run")
+        rebuild("predictions", lambda rows: [dict(r, probability=0.6) for r in rows])
+        self.book.check_runs()
+        rebuild("outcomes", lambda rows: [dict(r, outcome=0) for r in rows])
+        with self.assertRaises(RelayError) as caught:
+            self.book.check_runs()
+        self.assertEqual(caught.exception.code, "outcomes_truncated")
+        for name in ("outcomes.jsonl", "outcomes.head.json"):
+            (self.state / "ledger" / name).unlink()
+        with self.assertRaises(RelayError):
+            self.book.check_runs()
+
+    def test_index_gap_does_not_move_the_base_back(self):
+        self.start()
+        gap = prices(self.UP)
+        del gap.rows["TAIEX"]["2026-11-20"]
+        self.assertEqual(self.book.resolve(gap, at("2026-11-26"))["pending"], {"base_session_missing": 1})
+
     def test_changed_prediction_file_is_not_registered(self):
         receipt = run(self, [FakeAdapter("a", {"claims": [claim()]})])
         shutil.rmtree(self.state / "ledger")
@@ -600,7 +649,7 @@ class Triggers(StateCase):
     def test_quiet_day_and_word_boundaries(self):
         quiet = [{"stock_id": "2330", "date": "2026-11-19", "close": 100}, {"stock_id": "2330", "date": "2026-11-20", "close": 101}]
         got = self.decide("2026-11-20", price_rows=quiet, news_rows=[{"title": "公司說明會", "published_at": "2026-11-20"},
-                                                                     {"title": "輝達辭職", "published_at": "2026-11-19"}])
+                                                                     {"title": "輝達辭職", "published_at": "2026-11-18"}])
         self.assertEqual((got["kind"], got["events"]), ("daily", []))
         self.assertFalse(triggers.mentions("MU", "MULTI sanction"))
         self.assertFalse(triggers.mentions("2330", "12330 張"))
@@ -645,6 +694,32 @@ class Triggers(StateCase):
         triggers.commit(self.state, got, human=True)
         self.assertEqual(self.decide("2026-11-20", news_rows=news, state_dir=self.state)["needs_human"], [])
 
+    def test_event_without_material_does_not_block_the_daily_round(self):
+        # 資料包只有 2330／3711 的料；1519 大跌對得到方向但沒料，不能一直卡著每日輪。
+        rows = [{"stock_id": "1519", "date": "2026-11-19", "close": 100}, {"stock_id": "1519", "date": "2026-11-20", "close": 90}]
+        got = self.decide("2026-11-20", price_rows=rows, parent=make_packet(), state_dir=self.state)
+        self.assertEqual((got["kind"], [e["entities"] for e in got["needs_human"]]), ("daily", [["1519"]]))
+        self.assertEqual(self.decide("2026-11-20", price_rows=rows)["kind"], "event")
+
+    def test_synonyms_are_the_same_event(self):
+        def news(title, day="2026-11-20"):
+            return [{"title": title, "published_at": day}]
+
+        one = self.decide("2026-11-20", news_rows=news("輝達執行長辭職"), state_dir=self.state)
+        triggers.commit(self.state, one)
+        for title in ("輝達執行長請辭", "NVIDIA CEO steps down"):
+            self.assertEqual(self.decide("2026-11-20", news_rows=news(title), state_dir=self.state)["events"], [])
+        # 昨天最後一次檢查之後才出的新聞，今天還看得到；已處理的不會再來。
+        self.assertEqual(self.decide("2026-11-21", news_rows=news("輝達執行長辭職"), state_dir=self.state)["events"], [])
+        late = self.decide("2026-11-21", news_rows=news("輝達財測下修"), state_dir=self.state)
+        self.assertEqual((late["kind"], late["events"][0]["date"]), ("event", "2026-11-20"))
+
+    def test_place_names_do_not_look_like_companies(self):
+        got = self.decide("2026-11-20", news_rows=[{"title": "市長因京華城案請辭", "published_at": "2026-11-20"}])
+        self.assertEqual((got["events"], len(got["needs_human"])), ([], 1))
+        got = self.decide("2026-11-20", news_rows=[{"title": "世芯財測下修", "published_at": "2026-11-20"}])
+        self.assertEqual(got["events"][0]["entities"], ["3661"])
+
     def test_event_and_daily_are_separate_and_fire_once(self):
         one = self.decide("2026-11-20", price_rows=NVDA, state_dir=self.state)
         self.assertEqual(self.decide("2026-11-20", price_rows=NVDA, state_dir=self.state)["kind"], "event")  # 還沒 commit
@@ -669,7 +744,7 @@ class Triggers(StateCase):
     def test_bad_input(self):
         self.assertEqual(self.decide("2026-11-20", price_rows=["x", {"stock_id": "NVDA", "date": "bad", "Close": 1}, {
             "stock_id": "NVDA", "date": "2026-11-20", "Close": "nan"}])["events"], [])
-        for change in ({"price_move_pct": {}}, {"news_keywords": [""]}):
+        for change in ({"price_move_pct": {}}, {"news_keywords": ["辭職"]}, {"news_keywords": {"x": [""]}}):
             with self.assertRaises(RelayError):
                 triggers.decide(dict(self.config, **change), PIN, "2026-11-20")
 

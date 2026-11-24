@@ -15,6 +15,7 @@ from .packet import is_relay_record
 from .prices import BENCHMARK, _close
 
 KINDS = ("company_research", "industry_research")
+NEWS_LAG_DAYS = 1  # 昨天最後一次檢查之後才出的新聞，今天還要看得到；靠事件編號去重
 # 美股收盤在台北隔天清晨，週末、假日也沒有新行情：最後交易日在幾天內都算「還沒處理的最新行情」，靠事件編號去重。
 LAG_DAYS = 4
 
@@ -69,6 +70,13 @@ def affected(entities, config, pin, parent=None):
     return {"directions": picked, "codes": sorted(codes), "chains": sorted(chains), "basis": basis}
 
 
+def workable(scope, parent):
+    if not scope["directions"]:
+        return False
+    return parent is None or any(set(scope["codes"]) & {str(c) for c in r["stock_codes"]}
+                                 or set(scope["chains"]) & {str(c) for c in r["chain_ids"]} for r in research_records(parent))
+
+
 def card(direction):
     return {"id": direction["id"], "direction": direction["direction"], "representative": direction["representative"]}
 
@@ -109,9 +117,10 @@ def watched(config, pin):
         for code in [*d["members"], *[s["code"] for s in stocks]]:
             out.setdefault(code, [code])
         for stock in stocks:
-            # 「創意」「精華」「南亞」這種名字會撞到一般詞或別家公司，只認代號。
-            if stock["name"] not in needs_code and stock["name"] not in out[stock["code"]]:
-                out[stock["code"]].append(stock["name"])
+            # 「創意」「精華」「華城」這種名字會撞到一般詞或別的東西，只認代號。世芯-KY 這類另認去掉 -KY 的簡稱。
+            for name in {stock["name"], stock["name"].replace("-KY", "")}:
+                if name not in needs_code and name not in out[stock["code"]]:
+                    out[stock["code"]].append(name)
     return out
 
 
@@ -142,16 +151,17 @@ def news_events(rows, config, pin, date):
     out, ignored, names = [], 0, watched(config, pin)
     for row in rows:
         try:
-            title = clean_text(row["title"], 500)
-            if news_date(row["published_at"]) != date:
+            title, day = clean_text(row["title"], 500), news_date(row["published_at"])
+            if not add_days(date, -NEWS_LAG_DAYS) <= day <= date:
                 continue
         except (RelayError, TypeError, KeyError):
             ignored += 1
             continue
-        hits = sorted(word for word in config["news_keywords"] if word.lower() in title.lower())
+        # 「辭職」「請辭」是同一件事：事件用類別認，不用字面認。
+        hits = sorted(group for group, words in config["news_keywords"].items() if any(w.lower() in title.lower() for w in words))
         if hits:
             found = sorted(entity for entity, aliases in names.items() if any(mentions(a, title) for a in aliases))
-            out.append({"kind": "news_keyword", "entities": found, "date": date, "keywords": hits, "title": title,
+            out.append({"kind": "news_keyword", "entities": found, "date": day, "topics": hits, "title": title,
                         "source": str(row.get("source") or "")[:120]})
     return out, ignored
 
@@ -159,14 +169,15 @@ def news_events(rows, config, pin, date):
 def event_id(event):
     # 指紋只看「哪天、哪家、什麼事」，同一件事換標題不會變新事件；對不到公司的才把標題算進去，避免互相吃掉。
     extra = event.get("title") if not event["entities"] else None
-    return "E-" + jsjson.fingerprint([event["kind"], event["date"], event["entities"], event.get("keywords"), extra])[:16]
+    return "E-" + jsjson.fingerprint([event["kind"], event["date"], event["entities"], event.get("topics"), extra])[:16]
 
 
 def validate_config(config):
-    ok = (isinstance(config.get("price_move_pct"), dict) and isinstance(config.get("news_keywords"), list)
+    ok = (isinstance(config.get("price_move_pct"), dict) and isinstance(config.get("news_keywords"), dict)
           and all(isinstance(config["price_move_pct"].get(k), (int, float)) and config["price_move_pct"][k] > 0
                   for k in ("tw", "us", "index"))
-          and all(isinstance(w, str) and len(w) >= 2 for w in config["news_keywords"]))
+          and all(isinstance(words, list) and words and all(isinstance(w, str) and len(w) >= 2 for w in words)
+                  for words in config["news_keywords"].values()))
     if not ok:
         raise RelayError("trigger_config")
     return config
@@ -203,8 +214,9 @@ def decide(config, pin, date, price_rows=(), news_rows=(), parent=None, state_di
     else:
         fired = {"daily": [], "events": {}}
     fresh = [e for e in unique.values() if e["event_id"] not in fired["events"]]
-    # 對得到地圖方向（或是大盤）的才算事件；不在地圖上的個股大漲跌、對不到公司的新聞，列給人看就好。
-    usable = [e for e in fresh if BENCHMARK in e["entities"] or affected(e["entities"], config, pin, parent)["directions"]]
+    # 對得到地圖方向、而且資料包裡有料（或是大盤）的才算事件。其他的列給人看就好：不然那輪一定跑不成、
+    # 記不成已觸發，每日輪會被卡住好幾天。
+    usable = [e for e in fresh if BENCHMARK in e["entities"] or workable(affected(e["entities"], config, pin, parent), parent)]
     human = [e for e in fresh if e not in usable]
     scope = affected(sorted({x for e in usable for x in e["entities"]}), config, pin, parent)
     if usable and not scope["directions"]:

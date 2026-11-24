@@ -21,8 +21,8 @@ def adapter_card(adapter):
     return {key: adapter.settings[key] for key in keep if key in adapter.settings}
 
 
-def fingerprint(run_packet, adapters, mode, as_of_date, roles, attempt, trigger):
-    return jsjson.fingerprint({"packet": run_packet["run_packet_sha"], "adapters": [adapter_card(a) for a in adapters],
+def fingerprint(run_packet, adapters, mode, as_of_date, roles, attempt, trigger, pin):
+    return jsjson.fingerprint({"pin": jsjson.fingerprint(pin), "packet": run_packet["run_packet_sha"], "adapters": [adapter_card(a) for a in adapters],
                                "prompt": contract.PROMPT_VERSION, "mode": mode, "date": as_of_date, "roles": roles,
                                "attempt": attempt, "trigger": (trigger or {}).get("fingerprint")})
 
@@ -80,7 +80,7 @@ def run_round(parent, adapters, config, state_dir, as_of, mode="live", cutoff=No
     roles = list(config.get("review_roles", ["bear", "bull"]))
     if not roles or any(role not in contract.ROLE_TEXT for role in roles):
         raise RelayError("review_roles")
-    digest = fingerprint(run_packet, adapters, mode, as_of_date, roles, attempt, trigger)
+    digest = fingerprint(run_packet, adapters, mode, as_of_date, roles, attempt, trigger, pin)
     run_id = "run-" + digest[:16]
     runs = safe_dir(state_dir / "runs")
     final = runs / run_id
@@ -225,7 +225,7 @@ def _execute(work, run_packet, excluded, parent, adapters, config, book, pin, tr
                    "age_days": day_gap(run_packet["parent_as_of"], registered_on),
                    "records": [r["id"] for r in run_packet["records"]], "excluded": _count(excluded)},
         "stages": stages, "claims": len(claims), "voided": codes_count, "reconcile": summary,
-        "predictions": len(predictions), "trigger": trigger, "files": hashes,
+        "predictions": len(predictions), "trigger": trigger, "files": hashes, "outcomes_version": book.outcomes.version(),
         "budget": budget.snapshot() if budget is not None else None,
         "due_first": min((c["due_date"] for c in claims), default=None),
         "short_horizon_claims": sum(1 for c in claims if c["metric"] != "manual"

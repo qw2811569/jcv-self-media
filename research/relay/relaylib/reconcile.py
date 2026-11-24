@@ -7,31 +7,35 @@ from .contract import implied_stance
 
 
 def topic_key(claim, registered_on):
-    """什麼算「同一題」：行情題要同一檔、同一個量、同一天期；人工題要同一檔、同一地圖方向與欄位。
+    """什麼算「同一題」：行情題要同一檔、同一個量、同一天期；人工題要判定條件一字不差。
 
-    放寬成「同一檔就算」會把股價題和事實題湊成假同意（2026-11-24 真模型跑出來過）。
+    放寬成「同一檔就算」「同一地圖欄位就算」都會把不同的題目湊成假同意。
     """
+    if claim["metric"] == "manual":
+        return "question:" + claim["question"]
     gap = day_gap(registered_on, claim["due_date"])
     bucket = "<=7d" if gap <= 7 else "<=31d" if gap <= 31 else ">31d"
-    if claim["metric"] != "manual":
-        return "price:%s:%s:%s" % (claim["stock_code"], claim["metric"], bucket)
-    if claim["direction_id"] is not None:
-        return "map:%d:%s:%s:%s" % (claim["direction_id"], claim["map_field"], claim["stock_code"], bucket)
-    return "single:" + claim["claim_id"]
+    return "price:%s:%s:%s" % (claim["stock_code"], claim["metric"], bucket)
+
+
+def answer(claim):
+    """它認為自己的判定條件會不會成立；剛好 0.5 等於沒表態。"""
+    return None if claim["probability"] == 0.5 else claim["probability"] > 0.5
 
 
 def side(claim):
-    """行情題看判定條件推出的方向；人工題看它支持還是削弱那個地圖欄位。"""
-    if claim["metric"] == "manual" and claim["direction_id"] is not None:
-        return {"supports": "bull", "weakens": "bear"}[claim["map_effect"]]
-    return implied_stance(claim) or claim["stance"]
+    """推得出方向才有票：人工題看會不會成立，行情題看判定條件加機率。模型自填的 stance 不當票。"""
+    if claim["metric"] == "manual":
+        return {True: "bull", False: "bear", None: None}[answer(claim)]
+    return implied_stance(claim)
 
 
 def run(claims, registered_on):
     """在每條主張上加 topic、state、conflict_reasons、conflict_with、review_support、review_gap。"""
-    topics, fields = {}, {}
+    topics, fields, asked = {}, {}, {}
     for claim in claims:
         topics.setdefault(topic_key(claim, registered_on), []).append(claim)
+        asked.setdefault(claim["question"], []).append(claim)
         if claim["direction_id"] is not None:
             fields.setdefault((claim["direction_id"], claim["map_field"]), []).append(claim)
     summary = {"agree": 0, "conflict": 0, "only_one": 0}
@@ -44,6 +48,8 @@ def run(claims, registered_on):
         for claim in group:
             mine = side(claim)
             against = [c for c in group if {side(c), mine} == {"bull", "bear"}]
+            # 一字不差的同一題，一個說會、一個說不會，就算推不出多空也是衝突。
+            against += [c for c in asked[claim["question"]] if c not in against and {answer(c), answer(claim)} == {True, False}]
             # 題目不同，但對同一個地圖欄位一個說支持、一個說削弱，也要標出來。
             opposite = [c for c in fields.get((claim["direction_id"], claim["map_field"]), [])
                         if {c["map_effect"], claim["map_effect"]} == {"supports", "weakens"}]

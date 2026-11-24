@@ -57,6 +57,18 @@ class ChainFile:
             raise RelayError("ledger_tampered", self.name) from None
         return bodies, prev
 
+    def holds(self, head):
+        """這本帳是不是某個舊版本的延續（筆數夠、那一行的指紋對得上）。"""
+        bodies, _ = self.read()
+        prev = ""
+        for body in bodies[:head["count"]]:
+            prev = sha256(prev + jsjson.canonical(body))
+        return len(bodies) >= head["count"] and prev == head["sha"]
+
+    def version(self):
+        bodies, sha = self.read()
+        return {"count": len(bodies), "sha": sha}
+
     def append(self, bodies, key):
         """只加沒出現過的；回新增的列。呼叫端要先拿鎖。"""
         old, prev = self.read()
@@ -140,12 +152,19 @@ class Ledger:
         return predictions, {row["prediction_id"]: row for row in outcomes}
 
     def check_runs(self):
-        """每輪收據裡的預測都要在登記簿裡；整本被刪、或登記到一半當掉，都會在這裡被看到。"""
-        known = {body["question_key"] for body in self.read()[0]}
-        for run_id in runs.ids(self.state):
-            _, files = runs.load(self.state, run_id)
-            if any(body["question_key"] not in known for body in files["predictions.json"][0]):
-                raise RelayError("ledger_missing_run", run_id)
+        """跟每輪收據對：預測整筆要在而且一字不差；結果帳要是該輪當時那一版的延續。"""
+        with locked(self.dir, "ledger"):
+            rows = self.predictions.read()[0]
+            keys, by_id = {body["question_key"] for body in rows}, {body["prediction_id"]: body for body in rows}
+            for run_id in runs.ids(self.state):
+                receipt, files = runs.load(self.state, run_id)
+                for body in files["predictions.json"][0]:
+                    if body["question_key"] not in keys:
+                        raise RelayError("ledger_missing_run", run_id)
+                    if by_id.get(body["prediction_id"], body) != body:
+                        raise RelayError("ledger_differs_from_run", run_id)
+                if not self.outcomes.holds(receipt["outcomes_version"]):
+                    raise RelayError("outcomes_truncated", run_id)
 
     def _record(self, rows):
         """呼叫端給 prediction_id 與 status；編號連續，已判定的不准再改。"""
@@ -268,6 +287,9 @@ def judge(body, source, now):
         return pending("calendar_not_covering")
     bases = [d for d in calendar if d <= body["base_date"]]
     if not bases:
+        return pending("base_session_missing")
+    if any(bases[-1] < d <= body["base_date"] for d in stock["rows"]):
+        # 個股在起點之後、登記日之前有價，大盤卻沒有：大盤缺日，不能把起點往前挪。
         return pending("base_session_missing")
     sessions = [d for d in calendar if bases[-1] < d <= due]
     if not sessions:

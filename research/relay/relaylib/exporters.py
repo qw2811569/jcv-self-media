@@ -87,7 +87,8 @@ def research_packet(receipt, files, parent, delta=False):
         plain = {key: value for key, value in record.items() if key != "ref"}
         if record["id"] in cited_ids and current.get(record["id"]) != plain:
             raise RelayError("cited_record_changed", record["id"])
-    if any(source not in parent["sources"] for source in run_packet["sources"]):
+    cited_sources = {sid for record in run_packet["records"] if record["id"] in cited_ids for sid in record["source_ids"]}
+    if any(s["id"] in cited_sources and s not in parent["sources"] for s in run_packet["sources"]):
         raise RelayError("cited_source_changed")
     available = made_on(run)
     as_of = max(parent["as_of"], available)

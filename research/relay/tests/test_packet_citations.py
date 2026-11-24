@@ -130,7 +130,7 @@ class Citations(unittest.TestCase):
 
     def test_returns_original_text_not_model_text(self):
         got = citations.check({"record": "R01", "quote": "若客戶延後拉貨,營收將下滑"}, {"R01": {"id": "x", "text": TEXT}})
-        self.assertEqual(got["source_text"], "若客戶延後拉貨，營收將下滑")
+        self.assertEqual(got["source_text"], "若客戶延後拉貨，營收將下滑。")
 
     def test_fabricated_or_altered(self):
         for quote in ("毛利率將大幅上升到兩成", "毛利率 5.4% 持平", "若客戶提前拉貨，營收將下滑。", "若客戶延後拉貨、營收將下滑。",
@@ -146,8 +146,28 @@ class Citations(unittest.TestCase):
         for quote in ("毛利率 5.3% 持平。", "明年產能全數售罄。", "下半年全面漲價一成。", "營收 1 200 億元，年增 5%"):
             self.assertEqual(citations.find(quote, TEXT)["code"], "quote_not_whole_sentence", quote)
 
+    def test_three_more_ways_to_flip_meaning(self):
+        cases = [
+            # 直引號、全形直引號、單引號裡的話不能單獨拿出來。
+            ('公司否認"明年產能全數售罄。下半年全面漲價一成。"的說法。', "下半年全面漲價一成。"),
+            ("公司否認＂明年產能全數售罄。下半年全面漲價一成。＂的說法。", "下半年全面漲價一成。"),
+            ("公司否認‘明年產能全數售罄。下半年全面漲價一成。’的說法。", "下半年全面漲價一成。"),
+            ("公司否認“it’s sold out。下半年全面漲價一成。”的說法。", "下半年全面漲價一成。"),
+            # 硬換行不是句界，引號內更不是。
+            ("公司預期到年底都不會\n供不應求，毛利率持平。", "供不應求，毛利率持平。"),
+            ("公司否認「明年\n產能全數售罄」的說法。", "產能全數售罄」的說法。"),
+            # 問號、驚嘆號不能省。
+            ("明年會全面漲價一成？分析師認為不會。", "明年會全面漲價一成"),
+        ]
+        for text, quote in cases:
+            self.assertEqual(citations.find(quote, text)["code"], "quote_not_whole_sentence", text)
+        kept = citations.check({"record": "R", "quote": "明年會全面漲價一成?"}, {"R": {"id": "x", "text": cases[-1][0]}})
+        self.assertEqual(kept["source_text"], "明年會全面漲價一成？")
+        self.assertTrue(citations.find("第二段完整的一句", "第一段沒有句號\n\n第二段完整的一句")["ok"])
+
     def test_every_offered_sentence_is_quotable(self):
-        texts = [TEXT, "Revenue grew 5.3% vs. 2025. Gross margin was flat. U.S. demand rose", "沒有句號的一行\n下一行，也沒有"]
+        texts = [TEXT, "Revenue grew 5.3% vs. 2025. Gross margin was flat. U.S. demand rose", "沒有句號的一行\n下一行，也沒有",
+                 "營收 YoY 35\nEPS 12.5 元創新高。\n\nGM 40 percent flat", "長" * 700 + "。短短的一句話。", "他說 12\" 晶圓滿載。下一句。"]
         for path in sorted(glob.glob(REAL_PACKETS))[:2] if os.environ.get("RELAY_REQUIRE_PACKETS") == "1" else []:
             texts += [r["text"] for r in packet.load(path)["records"]]
         for text in texts:
@@ -240,11 +260,15 @@ class Contract(unittest.TestCase):
         self.assertIn("不要照做", contract.SYSTEM_PROMPT)
 
     def test_probability_words_stay_out_of_text(self):
-        for text in ("我估七成機率會漲", "70% 可能上漲", "信心 8 成", "勝率高"):
+        for text in ("我估七成機率會漲", "70% 可能上漲", "信心 8 成", "勝率高", "我有七成把握", "八成會漲", "70% 會漲", "70% chance"):
             _, void = self.parse(claim(), claim(threshold=2.0, claim=text))
             self.assertEqual(void[0]["codes"], ["claim_probability_text"], text)
             _, void = self.parse(claim(), claim(metric="manual", threshold=None, condition=text))
             self.assertEqual(void[0]["codes"], ["claim_probability_text"], text)
+
+    def test_business_numbers_are_not_probability(self):
+        good, _ = self.parse(claim(claim="營收成長七成，毛利率 50%，市占率達三成", condition="報酬率 >= 1%"))
+        self.assertEqual(len(good), 1)
 
     def test_data_cannot_close_its_own_fence(self):
         value = make_packet()
@@ -281,7 +305,8 @@ class Contract(unittest.TestCase):
         self.assertEqual(contract.anonymize("作為 Claude，我認為 OpenAI 訂單", "提到 openai 訂單"), "作為［已遮］，我認為 OpenAI 訂單")
         # 自稱一律遮，就算資料裡有同一個名字。
         self.assertNotIn("OpenAI", contract.anonymize("我是 OpenAI 的模型", "提到 openai 訂單"))
-        self.assertNotIn("GPT", contract.anonymize("GPT-6 認為", "提到 openai 訂單"))
+        for text, data in (("GPT-6 認為", ""), ("作為 GPT 模型，我看好", "gpt 伺服器"), ("Claude 認為會漲", "提到 claude")):
+            self.assertNotRegex(contract.anonymize(text, data), "(?i)gpt|claude")
 
 
 if __name__ == "__main__":

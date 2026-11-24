@@ -78,8 +78,8 @@ def cmd_run(args):
     selection = {"codes": args.codes, "chains": args.chains, "records": args.records}
     receipt = flow.run_round(parent, made, config, args.state, as_of, args.mode, args.cutoff, pins.load(), trigger,
                              args.attempt, {k: v for k, v in selection.items() if v})
-    if trigger is not None and receipt["status"] == "complete":
-        # 該輪成功才把事件記成已觸發；失敗的下次還會再出現。
+    if trigger is not None and receipt["status"] == "complete" and args.mode == "live":
+        # 該輪成功才把事件記成已觸發；失敗的下次還會再出現。重播只是測試，不記。
         triggers.commit(args.state, trigger)
     if args.full:
         return receipt
@@ -157,7 +157,7 @@ def cmd_trigger(args):
         for code in args.finmind_tw:
             rows += [{"stock_id": code, "date": d, "close": c} for d, c in client.series(code, start, date)["rows"].items()]
     news = read_json(args.news) if args.news else []
-    parent = packet.load(args.packet) if args.packet else None
+    parent = packet.load(args.packet)
     decision = triggers.decide(config, pins.load(), date, rows, news, parent, args.state)
     if args.seen:
         triggers.commit(args.state, decision, human=True)
@@ -231,7 +231,7 @@ def parser():
     item.add_argument("--finmind-us", nargs="+")
     item.add_argument("--finmind-tw", nargs="+")
     item.add_argument("--news")
-    item.add_argument("--packet")
+    item.add_argument("--packet", required=True, help="用來判斷受影響的方向有沒有料")
     item.add_argument("--seen", action="store_true", help="把 needs_human 裡的事件標成人看過")
     item.add_argument("--out")
     item = add("pin-map", cmd_pin_map, "重取 P4 地圖唯讀快照（維護用）")
@@ -245,6 +245,9 @@ def main(argv=None):
         out = args.func(args)
     except RelayError as error:
         print(jsjson.pretty({"ok": False, "code": error.code, "detail": error.detail}), end="")
+        return 2
+    except Exception as error:  # noqa: BLE001 - 只印型別，不把檔案內容或秘密帶進 log
+        print(jsjson.pretty({"ok": False, "code": "internal_error", "detail": type(error).__name__}), end="")
         return 2
     print(jsjson.pretty(out), end="")
     return 3 if isinstance(out, dict) and out.get("status") == "failed" else 0

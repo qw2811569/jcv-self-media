@@ -40,6 +40,7 @@ class Cli(unittest.TestCase):
         self.addCleanup(holder.cleanup)
         self.dir = Path(holder.name)
         today = taipei_now().date().isoformat()
+        self.yesterday = add_days(today, -1)
         due = add_days(today, 5)
         (self.dir / "packet.json").write_text(json.dumps(make_packet(as_of=min(today, "2026-11-20"))))
         for name, row in (("claude", claim(due_date=due)), ("codex", bear(due_date=due))):
@@ -48,8 +49,8 @@ class Cli(unittest.TestCase):
             path.chmod(path.stat().st_mode | stat.S_IEXEC)
         config = jsjson.loads((AREA / "config.json").read_bytes())
         config["adapters"] = [
-            {"name": "claude", "type": "claude-cli", "enabled": True, "model": "m", "binary": str(self.dir / "claude")},
-            {"name": "chatgpt", "type": "codex-cli", "enabled": True, "model": "gpt-test", "binary": str(self.dir / "codex")},
+            {"name": "claude", "type": "claude-cli", "enabled": True, "model": "claude-0-test", "binary": str(self.dir / "claude")},
+            {"name": "chatgpt", "type": "codex-cli", "enabled": True, "model": "gpt-0-test", "binary": str(self.dir / "codex")},
             {"name": "gemma", "type": "ollama", "enabled": True, "model": "gemma4-64k", "url": "http://127.0.0.1:9"},
             {"name": "openrouter", "type": "openrouter-free", "enabled": False}]
         (self.dir / "config.json").write_text(json.dumps(config))
@@ -89,7 +90,8 @@ class Cli(unittest.TestCase):
         prices = self.dir / "prices.json"
         prices.write_text(json.dumps([{"stock_id": "3711", "date": "2026-11-18", "close": 100},
                                       {"stock_id": "3711", "date": "2026-11-19", "close": 91}]))
-        ask = ("trigger", "--date", "2026-11-19", "--prices", str(prices), "--out", str(self.dir / "t.json"))
+        ask = ("trigger", "--date", "2026-11-19", "--prices", str(prices), "--packet", str(self.dir / "packet.json"),
+               "--out", str(self.dir / "t.json"))
         for _ in range(2):  # 只判斷不會記成已觸發
             self.assertEqual(self.call(*ask)[1]["kind"], "event")
         source = ("run", "--packet", str(self.dir / "packet.json"), "--trigger", str(self.dir / "t.json"))
@@ -101,11 +103,20 @@ class Cli(unittest.TestCase):
         self.assertEqual(self.call(*source)[0], 3)
         self.assertEqual(self.call(*ask)[1]["kind"], "event")  # 失敗的輪不算
         (self.dir / "config.json").write_text(good)
+        # 重播成功也不算：它只是測試。
+        self.assertEqual(self.call("run", "--packet", str(self.dir / "packet.json"), "--mode", "replay", "--cutoff", self.yesterday,
+                                   "--trigger", str(self.dir / "t.json"))[1].get("status"), "complete")
+        self.assertEqual(self.call(*ask)[1]["kind"], "event")
         code, got = self.call(*source)
         self.assertEqual((code, got["status"]), (0, "complete"))
         self.assertEqual(self.call(*ask)[1]["events"], [])
 
     def test_errors_are_codes(self):
+        (self.dir / "bad.json").write_text("[]")
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(relay.main(["--config", str(self.dir / "bad.json"), "doctor"]), 2)
+        self.assertEqual(json.loads(out.getvalue())["code"], "internal_error")
         self.assertEqual(self.call("run", "--packet", "/no/such.json"), (2, {"ok": False, "code": "packet_file", "detail": ""}))
         code, got = self.call("run", "--packet", str(self.dir / "packet.json"), "--mode", "replay")
         self.assertEqual((code, got["code"]), (2, "replay_needs_cutoff"))

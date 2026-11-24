@@ -130,6 +130,12 @@ class Codex(unittest.TestCase):
             made, _ = cli("codex-cli", (0, events, "", json.dumps(GOOD)))
             self.assertEqual(made.call("p", SCHEMA)["reason"], "tool_used")
 
+    def test_unreadable_events_are_not_skipped(self):
+        tool = json.dumps({"type": "item.completed", "item": {"type": "command_execution", "text": "a\u2028b"}}, ensure_ascii=False)
+        for extra, want in ((tool, "tool_used"), ("{broken", "events_unreadable"), ("[1]", "events_unreadable")):
+            made, _ = cli("codex-cli", (0, self.EVENTS + "\n" + extra, "", json.dumps(GOOD)))
+            self.assertEqual(made.call("p", SCHEMA)["reason"], want)
+
     def test_failures(self):
         quota = json.dumps({"type": "error", "message": "You've hit your usage limit. Try again at 3:52 PM."})
         for reply, want in (((1, quota, ""), ("skipped", "quota_exhausted")),
@@ -254,7 +260,7 @@ class Rules(StateCase):
         self.assertEqual(len(build(type="ollama", model="gemma4-64k")), 1)
 
     def test_enabled_cli_needs_a_full_model_name(self):
-        for model in (None, "", "sonnet", "cli-default"):
+        for model in (None, "", "sonnet", "Sonnet", "sonnet[1m]", "opusplan", "cli-default"):
             with self.assertRaises(RelayError) as caught:
                 adapters.build({"adapters": [{"name": "a", "type": "codex-cli", "enabled": True, "model": model}]})
             self.assertEqual(caught.exception.code, "adapter_model_required")
