@@ -36,7 +36,7 @@ CODEX_OFF = ("shell_tool", "unified_exec", "apps", "browser_use", "browser_use_e
 # 沒有工具的節點只該有這幾種事件；出現名單以外的就當成動了工具，整份不收。
 CODEX_ALLOWED_ITEMS = {"agent_message", "reasoning", "error"}
 # 別名會跟著官方換代，命中率就把不同模型混在一起；設定一律寫完整模型名。
-FULL_MODEL = re.compile(r"[a-z]+-[a-z0-9.-]*\d[a-z0-9.-]*\Z")
+FULL_MODEL = re.compile(r"(?!.*latest)[a-z]+-[a-z0-9.-]*\d[a-z0-9.-]*\Z")
 GOOGLE = re.compile(r"gemini|google/|vertex|generativelanguage|-cloud\b|:cloud\b", re.IGNORECASE)
 
 

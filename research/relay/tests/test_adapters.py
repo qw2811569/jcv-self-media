@@ -260,7 +260,7 @@ class Rules(StateCase):
         self.assertEqual(len(build(type="ollama", model="gemma4-64k")), 1)
 
     def test_enabled_cli_needs_a_full_model_name(self):
-        for model in (None, "", "sonnet", "Sonnet", "sonnet[1m]", "opusplan", "cli-default"):
+        for model in (None, "", "sonnet", "Sonnet", "sonnet[1m]", "opusplan", "claude-3-5-sonnet-latest", "cli-default"):
             with self.assertRaises(RelayError) as caught:
                 adapters.build({"adapters": [{"name": "a", "type": "codex-cli", "enabled": True, "model": model}]})
             self.assertEqual(caught.exception.code, "adapter_model_required")

@@ -9,10 +9,13 @@ from __future__ import annotations
 # 全形 ASCII 標點（U+FF01–FF5E 中的標點）與半形 CJK 標點；字母、數字不轉，避免把內容也正規化掉。
 _PUNCT = {cp: chr(cp - 0xFEE0) for cp in range(0xFF01, 0xFF5F) if not chr(cp - 0xFEE0).isalnum()}
 _PUNCT.update({0xFF61: "。", 0xFF62: "「", 0xFF63: "」", 0xFF64: "、", 0xFF65: "・"})
+# 英文句點不算句界：縮寫（Mr.、Corp.）分不乾淨，寧可整段當一句。
 SENTENCE = set("。!?;")
 # 句尾標點只准省略這幾個；問號、驚嘆號省掉會把問句變成肯定句。
 OMIT = set("。;.")
-PAIRS = {"「": "」", "『": "』", "(": ")", "《": "》", "〈": "〉", "【": "】", "[": "]", "“": "”", "‘": "’", '"': '"'}
+PAIRS = {"「": "」", "『": "』", "(": ")", "《": "》", "〈": "〉", "【": "】", "[": "]", "{": "}", "〔": "〕", "〖": "〗", "«": "»", "‹": "›"}
+# 這些引號開與關常常打成同一個字，配對會配錯；改成「第一個到最後一個」之間都不准切。
+QUOTES = (set('"“”„‟〝〞〟'), set("'‘’‚‛"))
 MIN_CHARS, MAX_CHARS = 6, 600
 
 
@@ -45,24 +48,21 @@ def normalize(text):
     return "".join(chars), where, breaks
 
 
-def _spans(norm, where, breaks):
+def _spans(norm, breaks):
     """正規化字串裡每一句的 (起, 迄)。引號、括號裡的句號不算句尾。
 
-    換行本身不是句界（硬換行會把一句切兩半），要前一行已經收尾、或隔了空行才切。
+    句界只有兩種：句尾標點、空行。換行本身不是（硬換行會把一句切兩半）。引號跨段也不切；
+    括號沒關好就整段到底當一句，寧可少幾句能引，不放過截句。
     """
-    spans, start, stack = [], 0, []
+    quoted, spans, start, stack = _quoted(norm), [], 0, []
     for i, ch in enumerate(norm):
-        if i > start and (breaks[i] >= 2 or (breaks[i] and not stack and norm[i - 1] in SENTENCE | {"."})):
-            spans.append((start, i))
-            start, stack = i, []
         if stack and ch == stack[-1]:
             stack.pop()
         elif ch in PAIRS:
             stack.append(PAIRS[ch])
         last = i + 1 == len(norm)
-        # 英文句號：後面真的有空白、而且下一個字是大寫才算，小數點與縮寫不算。
-        period = ch == "." and not last and where[i + 1] - where[i] > 1 and norm[i + 1].isupper()
-        if last or ((ch in SENTENCE or period) and not stack and norm[i + 1] not in SENTENCE):
+        ends = not last and (breaks[i + 1] >= 2 or (ch in SENTENCE and norm[i + 1] not in SENTENCE))
+        if last or (ends and not stack and not any(a < i < b for a, b in quoted)):
             spans.append((start, i + 1))
             start = i + 1
     out = []
@@ -74,6 +74,17 @@ def _spans(norm, where, breaks):
     return out
 
 
+def _quoted(norm):
+    """每一類引號從第一個到最後一個的範圍。夾在兩個英數字中間的 ' 是縮寫（it's），不算。"""
+    out = []
+    for marks in QUOTES:
+        at = [i for i, ch in enumerate(norm) if ch in marks and not (
+            0 < i < len(norm) - 1 and _ascii_word(norm[i - 1]) and _ascii_word(norm[i + 1]))]
+        if len(at) > 1:
+            out.append((at[0], at[-1]))
+    return out
+
+
 def _content(norm):
     return sum(1 for ch in norm if ch.isalnum())
 
@@ -81,7 +92,7 @@ def _content(norm):
 def sentences(text):
     """把原文切成可引用的整句（原文 bytes，不改字）；給提示詞用，每一句都保證核得過。"""
     norm, where, breaks = normalize(text)
-    out = [text[where[a]:where[b - 1] + 1] for a, b in _spans(norm, where, breaks) if _content(norm[a:b]) >= MIN_CHARS]
+    out = [text[where[a]:where[b - 1] + 1] for a, b in _spans(norm, breaks) if _content(norm[a:b]) >= MIN_CHARS]
     return [sentence for sentence in out if len(sentence) <= MAX_CHARS]
 
 
@@ -91,7 +102,7 @@ def find(quote, text):
     if _content(needle) < MIN_CHARS:
         return {"ok": False, "code": "quote_too_short"}
     hay, where, breaks = normalize(text)
-    spans = _spans(hay, where, breaks)
+    spans = _spans(hay, breaks)
     starts = {a for a, _ in spans}
     ends = {}
     for a, b in spans:

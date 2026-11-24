@@ -57,13 +57,12 @@ class ChainFile:
             raise RelayError("ledger_tampered", self.name) from None
         return bodies, prev
 
-    def holds(self, head):
-        """這本帳是不是某個舊版本的延續（筆數夠、那一行的指紋對得上）。"""
-        bodies, _ = self.read()
-        prev = ""
-        for body in bodies[:head["count"]]:
-            prev = sha256(prev + jsjson.canonical(body))
-        return len(bodies) >= head["count"] and prev == head["sha"]
+    def history(self):
+        """每一個筆數對應的指紋；拿來判斷這本帳是不是某個舊版本的延續。"""
+        shas = [""]
+        for body in self.read()[0]:
+            shas.append(sha256(shas[-1] + jsjson.canonical(body)))
+        return shas
 
     def version(self):
         bodies, sha = self.read()
@@ -152,19 +151,32 @@ class Ledger:
         return predictions, {row["prediction_id"]: row for row in outcomes}
 
     def check_runs(self):
-        """跟每輪收據對：預測整筆要在而且一字不差；結果帳要是該輪當時那一版的延續。"""
+        """帳和每輪收據兩邊對：收據裡的題都要在帳上；帳上每一列都要在它那輪裡一字不差，而且是同題最早的那筆；
+        結果帳要是每輪當時那一版的延續。"""
         with locked(self.dir, "ledger"):
             rows = self.predictions.read()[0]
-            keys, by_id = {body["question_key"] for body in rows}, {body["prediction_id"]: body for body in rows}
+            by_key, history, known = {body["question_key"]: body for body in rows}, self.outcomes.history(), {}
             for run_id in runs.ids(self.state):
                 receipt, files = runs.load(self.state, run_id)
                 for body in files["predictions.json"][0]:
-                    if body["question_key"] not in keys:
+                    kept = by_key.get(body["question_key"])
+                    if kept is None:
                         raise RelayError("ledger_missing_run", run_id)
-                    if by_id.get(body["prediction_id"], body) != body:
+                    if kept["registered_at"] > body["registered_at"]:
                         raise RelayError("ledger_differs_from_run", run_id)
-                if not self.outcomes.holds(receipt["outcomes_version"]):
+                    known[(run_id, body["prediction_id"])] = body
+                head = receipt.get("outcomes_version")
+                if not isinstance(head, dict):
+                    raise RelayError("receipt_old_format", run_id)
+                if not 0 <= head["count"] < len(history) or history[head["count"]] != head["sha"]:
                     raise RelayError("outcomes_truncated", run_id)
+            for body in rows:
+                if known.get((body["run_id"], body["prediction_id"])) != body:
+                    raise RelayError("ledger_differs_from_run", body["run_id"])
+
+    def outcomes_version(self):
+        with locked(self.dir, "ledger"):
+            return self.outcomes.version()
 
     def _record(self, rows):
         """呼叫端給 prediction_id 與 status；編號連續，已判定的不准再改。"""
@@ -204,7 +216,9 @@ class Ledger:
             raise RelayError("adjudicate_arguments")
         if now.date().isoformat() < body["due_date"]:
             raise RelayError("not_due")
-        if before["status"] != "manual_review" if before else body["metric"] != "manual":
+        # 人工題、轉人工的題，以及到期超過十天還判不了（例如行情源一直缺那天）的題。
+        stuck = before is None and (body["metric"] == "manual" or day_gap(body["due_date"], now.date().isoformat()) >= 10)
+        if not stuck and not (before is not None and before["status"] == "manual_review"):
             raise RelayError("adjudicate_not_allowed")
         row = {"prediction_id": prediction_id, "status": "void" if outcome is None else "resolved", "reason": "human",
                "outcome": outcome, "note": str(reason)[:400], "by": str(by)[:60], "resolved_at": now.isoformat()}
@@ -292,6 +306,8 @@ def judge(body, source, now):
         # 個股在起點之後、登記日之前有價，大盤卻沒有：大盤缺日，不能把起點往前挪。
         return pending("base_session_missing")
     sessions = [d for d in calendar if bases[-1] < d <= due]
+    if any((sessions or bases)[-1] < d <= due for d in stock["rows"]):
+        return pending("market_session_missing")  # 同理：大盤缺到期日，不能拿前一天判
     if not sessions:
         return manual("no_session_in_window")
     first, last = bases[-1], sessions[-1]

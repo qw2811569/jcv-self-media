@@ -2,6 +2,7 @@
   "schema": "relay-trigger-config/v1",
   "note": "門檻與輝達對照是開發段初值，待研究 owner 核；改這個檔就生效，不用改程式。",
   "daily_directions": 3,
+  "max_event_rounds_per_day": 2,
   "name_needs_code": [
     "創意",
     "精華",
@@ -11,7 +12,8 @@
     "智邦",
     "新普",
     "漢唐",
-    "華城"
+    "華城",
+    "AES"
   ],
   "price_move_pct": {
     "tw": 7,
@@ -51,18 +53,24 @@
       "cut guidance",
       "lowers guidance"
     ],
-    "停產召回": [
-      "停產",
+    "違約": [
+      "違約"
+    ],
+    "停產": [
+      "停產"
+    ],
+    "召回": [
       "召回",
       "recall"
     ],
-    "供需價格": [
-      "減產",
-      "漲價",
-      "缺貨"
+    "減產": [
+      "減產"
     ],
-    "違約": [
-      "違約"
+    "漲價": [
+      "漲價"
+    ],
+    "缺貨": [
+      "缺貨"
     ]
   },
   "entities": [

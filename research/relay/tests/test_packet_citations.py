@@ -153,6 +153,19 @@ class Citations(unittest.TestCase):
             ("公司否認＂明年產能全數售罄。下半年全面漲價一成。＂的說法。", "下半年全面漲價一成。"),
             ("公司否認‘明年產能全數售罄。下半年全面漲價一成。’的說法。", "下半年全面漲價一成。"),
             ("公司否認“it’s sold out。下半年全面漲價一成。”的說法。", "下半年全面漲價一成。"),
+            # 直單引號、全形單引號、其他引號與括號。
+            ("公司否認'明年產能全數售罄。下半年全面漲價一成。'的說法。", "下半年全面漲價一成。"),
+            ("公司否認＇明年產能全數售罄。下半年全面漲價一成。＇的說法。", "下半年全面漲價一成。"),
+            ("公司否認〝明年產能全數售罄。下半年全面漲價一成。〞的說法。", "下半年全面漲價一成。"),
+            ("公司否認”明年產能全數售罄。下半年全面漲價一成。”的說法。", "下半年全面漲價一成。"),
+            ("公司否認〔明年產能全數售罄。下半年全面漲價一成。〕的說法。", "下半年全面漲價一成。"),
+            ("公司否認{明年產能全數售罄。下半年全面漲價一成。}的說法。", "下半年全面漲價一成。"),
+            # 吋號把配對弄反、英文縮寫後面的大寫。
+            ('12" 晶圓滿載。公司否認"明年漲價。下半年缺貨嚴重。"的說法。', "下半年缺貨嚴重。"),
+            ("The board denied that Mr. Huang will resign next month.", "Huang will resign next month."),
+            # 引號、括號跨段。
+            ("公司否認「明年產能全數售罄。\n\n下半年全面漲價一成。」的說法。", "下半年全面漲價一成。"),
+            ("公司否認\"明年產能全數售罄。\n\n下半年全面漲價一成。\"的說法。", "下半年全面漲價一成。"),
             # 硬換行不是句界，引號內更不是。
             ("公司預期到年底都不會\n供不應求，毛利率持平。", "供不應求，毛利率持平。"),
             ("公司否認「明年\n產能全數售罄」的說法。", "產能全數售罄」的說法。"),
@@ -161,6 +174,8 @@ class Citations(unittest.TestCase):
         ]
         for text, quote in cases:
             self.assertEqual(citations.find(quote, text)["code"], "quote_not_whole_sentence", text)
+        # 縮寫的 ' 不會把整段黏成一句。
+        self.assertTrue(citations.find("下一句完整的話。", "It's fine。下一句完整的話。It's ok。")["ok"])
         kept = citations.check({"record": "R", "quote": "明年會全面漲價一成?"}, {"R": {"id": "x", "text": cases[-1][0]}})
         self.assertEqual(kept["source_text"], "明年會全面漲價一成？")
         self.assertTrue(citations.find("第二段完整的一句", "第一段沒有句號\n\n第二段完整的一句")["ok"])
@@ -270,6 +285,8 @@ class Contract(unittest.TestCase):
     def test_business_numbers_are_not_probability(self):
         good, _ = self.parse(claim(claim="營收成長七成，毛利率 50%，市占率達三成", condition="報酬率 >= 1%"))
         self.assertEqual(len(good), 1)
+        for text in ("報價調漲 10% 會帶動毛利", "漲價一成會反映在財報", "消費者信心指數連三月下滑"):
+            self.assertEqual(len(self.parse(claim(claim=text))[0]), 1, text)
 
     def test_data_cannot_close_its_own_fence(self):
         value = make_packet()

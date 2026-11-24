@@ -87,6 +87,8 @@ def run_round(parent, adapters, config, state_dir, as_of, mode="live", cutoff=No
     book = ledger_mod.Ledger(state_dir)
     book.read()  # 登記簿壞了就先停，不要叫完模型才發現
     with locked(runs, "round"):
+        # 上次可能登記到一半當掉：先補齊，才不會讓後來的輪搶走同一題的「最早」。
+        repair(book, state_dir)
         if final.exists():
             # 同一份輸入已經跑過：不再叫模型，只把登記補齊（補登記本身也是重跑零新增）。
             return dict(_read_receipt(final), duplicate=True, newly_registered=len(register(book, state_dir, run_id)))
@@ -108,6 +110,13 @@ def run_round(parent, adapters, config, state_dir, as_of, mode="live", cutoff=No
 
 def _read_receipt(run_dir):
     return jsjson.loads((run_dir / "receipt.json").read_bytes())
+
+
+def repair(book, state_dir):
+    """照登記時間先後補登記；已經在帳上的不動。回每輪新增筆數。"""
+    loaded = [(run_id,) + runs_mod.load(state_dir, run_id) for run_id in runs_mod.ids(state_dir)]
+    loaded.sort(key=lambda row: (row[1]["run"]["registered_at"], row[0]))
+    return {run_id: len(book.register(files["predictions.json"][0])) for run_id, _, files in loaded}
 
 
 def register(book, state_dir, run_id):
@@ -225,7 +234,7 @@ def _execute(work, run_packet, excluded, parent, adapters, config, book, pin, tr
                    "age_days": day_gap(run_packet["parent_as_of"], registered_on),
                    "records": [r["id"] for r in run_packet["records"]], "excluded": _count(excluded)},
         "stages": stages, "claims": len(claims), "voided": codes_count, "reconcile": summary,
-        "predictions": len(predictions), "trigger": trigger, "files": hashes, "outcomes_version": book.outcomes.version(),
+        "predictions": len(predictions), "trigger": trigger, "files": hashes, "outcomes_version": book.outcomes_version(),
         "budget": budget.snapshot() if budget is not None else None,
         "due_first": min((c["due_date"] for c in claims), default=None),
         "short_horizon_claims": sum(1 for c in claims if c["metric"] != "manual"

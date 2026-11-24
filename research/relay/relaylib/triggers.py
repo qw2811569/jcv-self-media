@@ -31,9 +31,10 @@ def _series(rows):
     return out
 
 
-def research_records(parent):
-    """只看公司與產業研究；選股結果會列一長串代號，中繼自己的候選不能當線索。"""
-    return [r for r in (parent or {}).get("records", []) if r["kind"] in KINDS and not is_relay_record(r)]
+def research_records(parent, max_chars=None):
+    """只看公司與產業研究；選股結果會列一長串代號，中繼自己的候選不能當線索，長到塞不進小包的也不算有料。"""
+    return [r for r in (parent or {}).get("records", []) if r["kind"] in KINDS and not is_relay_record(r)
+            and (max_chars is None or len(r["text"]) + len(str(r.get("title") or "")) <= max_chars)]
 
 
 def affected(entities, config, pin, parent=None):
@@ -70,20 +71,20 @@ def affected(entities, config, pin, parent=None):
     return {"directions": picked, "codes": sorted(codes), "chains": sorted(chains), "basis": basis}
 
 
-def workable(scope, parent):
+def workable(scope, parent, max_chars=None):
     if not scope["directions"]:
         return False
     return parent is None or any(set(scope["codes"]) & {str(c) for c in r["stock_codes"]}
-                                 or set(scope["chains"]) & {str(c) for c in r["chain_ids"]} for r in research_records(parent))
+                                 or set(scope["chains"]) & {str(c) for c in r["chain_ids"]} for r in research_records(parent, max_chars))
 
 
 def card(direction):
     return {"id": direction["id"], "direction": direction["direction"], "representative": direction["representative"]}
 
 
-def daily_scope(date, config, pin, parent=None):
+def daily_scope(date, config, pin, parent=None, max_chars=None):
     """每日一輪：按日期輪著看幾個方向；資料包沒有料的方向跳過，不空轉。"""
-    have = {str(c) for r in research_records(parent) for c in r["stock_codes"]}
+    have = {str(c) for r in research_records(parent, max_chars) for c in r["stock_codes"]}
     pools = {d["id"]: {d["representative"]["code"], *d["members"], *[c["code"] for c in d["pool"]]} for d in pin["directions"]}
     usable = [d for d in pin["directions"] if parent is None or pools[d["id"]] & have]
     size = min(int(config.get("daily_directions", 3)), len(usable))
@@ -159,15 +160,17 @@ def news_events(rows, config, pin, date):
             continue
         # 「辭職」「請辭」是同一件事：事件用類別認，不用字面認。
         hits = sorted(group for group, words in config["news_keywords"].items() if any(w.lower() in title.lower() for w in words))
-        if hits:
-            found = sorted(entity for entity, aliases in names.items() if any(mentions(a, title) for a in aliases))
-            out.append({"kind": "news_keyword", "entities": found, "date": day, "topics": hits, "title": title,
-                        "source": str(row.get("source") or "")[:120]})
+        found = sorted(entity for entity, aliases in names.items() if any(mentions(a, title) for a in aliases))
+        # 一則新聞拆成「公司 × 類別」一個一個事件；標題多帶一家公司，不會讓原本那家再觸發一次。
+        for topic in hits:
+            for entity in found or [None]:
+                out.append({"kind": "news_keyword", "entities": [entity] if entity else [], "date": day, "topics": [topic],
+                            "title": title, "source": str(row.get("source") or "")[:120]})
     return out, ignored
 
 
 def event_id(event):
-    # 指紋只看「哪天、哪家、什麼事」，同一件事換標題不會變新事件；對不到公司的才把標題算進去，避免互相吃掉。
+    # 指紋只看「哪天、哪家、哪一類事」，換標題、換同義詞不會變新事件；對不到公司的才把標題算進去，避免互相吃掉。
     extra = event.get("title") if not event["entities"] else None
     return "E-" + jsjson.fingerprint([event["kind"], event["date"], event["entities"], event.get("topics"), extra])[:16]
 
@@ -190,15 +193,19 @@ def _store(state_dir):
 def _fired(directory):
     path = directory / "fired.json"
     if not path.exists():
-        return {"daily": [], "events": {}}
+        return {"daily": [], "events": {}, "rounds": {}}
     data = jsjson.loads(path.read_bytes())
-    if not isinstance(data, dict) or not isinstance(data.get("daily"), list) or not isinstance(data.get("events"), dict):
+    if not isinstance(data, dict) or not isinstance(data.get("daily"), list) or not isinstance(data.get("events"), dict) \
+            or not isinstance(data.get("rounds"), dict):
         raise RelayError("trigger_state_corrupt")
     return data
 
 
-def decide(config, pin, date, price_rows=(), news_rows=(), parent=None, state_dir=None):
-    """回一份決定，不寫檔。事件輪與每日輪分開記；對不到公司的只列給人看，不開輪、不占每日輪。"""
+def decide(config, pin, date, price_rows=(), news_rows=(), parent=None, state_dir=None, max_chars=None):
+    """回一份決定，不寫檔。事件輪與每日輪分開記；對不到公司的只列給人看，不開輪、不占每日輪。
+
+    事件輪一天有上限：額度要留給每日輪，超過的留在 deferred，隔天還看得到就再處理。
+    """
     validate_config(config)
     if not is_iso_date(date):
         raise RelayError("trigger_date")
@@ -212,24 +219,27 @@ def decide(config, pin, date, price_rows=(), news_rows=(), parent=None, state_di
         with locked(directory, "fired"):
             fired = _fired(directory)
     else:
-        fired = {"daily": [], "events": {}}
+        fired = {"daily": [], "events": {}, "rounds": {}}
     fresh = [e for e in unique.values() if e["event_id"] not in fired["events"]]
     # 對得到地圖方向、而且資料包裡有料（或是大盤）的才算事件。其他的列給人看就好：不然那輪一定跑不成、
     # 記不成已觸發，每日輪會被卡住好幾天。
-    usable = [e for e in fresh if BENCHMARK in e["entities"] or workable(affected(e["entities"], config, pin, parent), parent)]
+    usable = [e for e in fresh if BENCHMARK in e["entities"] or workable(affected(e["entities"], config, pin, parent), parent, max_chars)]
     human = [e for e in fresh if e not in usable]
+    deferred = []
+    if fired["rounds"].get(date, 0) >= int(config.get("max_event_rounds_per_day", 2)):
+        usable, deferred = [], usable
     scope = affected(sorted({x for e in usable for x in e["entities"]}), config, pin, parent)
     if usable and not scope["directions"]:
         # 只有大盤大跌這類沒有特定方向的事件：照每日輪替挑幾個方向看。
-        scope = dict(daily_scope(date, config, pin, parent), basis=scope["basis"] + [{"entity": None, "via": "daily_rotation"}])
+        scope = dict(daily_scope(date, config, pin, parent, max_chars), basis=scope["basis"] + [{"entity": None, "via": "daily_rotation"}])
     daily = date not in fired["daily"]
     if not usable and daily:
-        scope = daily_scope(date, config, pin, parent)
+        scope = daily_scope(date, config, pin, parent, max_chars)
     fire = bool(scope["codes"]) and (bool(usable) or daily)
     decision = {
         "schema": "relay-trigger/v1", "date": date, "fire": fire,
         "kind": ("event" if usable else "daily") if fire else "none",
-        "events": usable, "needs_human": human, "ignored_news": ignored,
+        "events": usable, "needs_human": human, "deferred": sorted(e["event_id"] for e in deferred), "ignored_news": ignored,
         "already_fired": sorted(key for key in unique if key in fired["events"]),
         "directions": scope["directions"], "codes": scope["codes"] or None, "chains": scope["chains"] or None,
         "basis": scope["basis"],
@@ -246,6 +256,8 @@ def commit(state_dir, decision, human=False):
         fired = _fired(directory)
         rows = decision["needs_human"] if human else decision["events"]
         fired["events"].update({e["event_id"]: decision["date"] for e in rows})
+        if not human and decision["kind"] == "event":
+            fired["rounds"][decision["date"]] = fired["rounds"].get(decision["date"], 0) + 1
         if not human and decision["kind"] == "daily" and decision["date"] not in fired["daily"]:
             fired["daily"].append(decision["date"])
         write_atomic(directory / "fired.json", jsjson.pretty(fired))

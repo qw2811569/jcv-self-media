@@ -3,19 +3,24 @@
 from __future__ import annotations
 
 from .common import day_gap
-from .contract import implied_stance
+from .contract import implied_stance, subject
 
 
 def topic_key(claim, registered_on):
-    """什麼算「同一題」：行情題要同一檔、同一個量、同一天期；人工題要判定條件一字不差。
+    """什麼算「同一題」：行情題要同一檔、同一個量、同一天期；人工題要同一個對象、判定條件一字不差；
+    沒說在講誰的人工題不跟別人比。
 
     放寬成「同一檔就算」「同一地圖欄位就算」都會把不同的題目湊成假同意。
     """
     if claim["metric"] == "manual":
-        return "question:" + claim["question"]
+        return "question:" + claim["question"] if subject(claim) else "single:" + claim["claim_id"]
     gap = day_gap(registered_on, claim["due_date"])
     bucket = "<=7d" if gap <= 7 else "<=31d" if gap <= 31 else ">31d"
     return "price:%s:%s:%s" % (claim["stock_code"], claim["metric"], bucket)
+
+
+def ask_key(claim):
+    return claim["question"] if subject(claim) else claim["claim_id"]
 
 
 def answer(claim):
@@ -35,7 +40,7 @@ def run(claims, registered_on):
     topics, fields, asked = {}, {}, {}
     for claim in claims:
         topics.setdefault(topic_key(claim, registered_on), []).append(claim)
-        asked.setdefault(claim["question"], []).append(claim)
+        asked.setdefault(ask_key(claim), []).append(claim)
         if claim["direction_id"] is not None:
             fields.setdefault((claim["direction_id"], claim["map_field"]), []).append(claim)
     summary = {"agree": 0, "conflict": 0, "only_one": 0}
@@ -49,7 +54,7 @@ def run(claims, registered_on):
             mine = side(claim)
             against = [c for c in group if {side(c), mine} == {"bull", "bear"}]
             # 一字不差的同一題，一個說會、一個說不會，就算推不出多空也是衝突。
-            against += [c for c in asked[claim["question"]] if c not in against and {answer(c), answer(claim)} == {True, False}]
+            against += [c for c in asked[ask_key(claim)] if c not in against and {answer(c), answer(claim)} == {True, False}]
             # 題目不同，但對同一個地圖欄位一個說支持、一個說削弱，也要標出來。
             opposite = [c for c in fields.get((claim["direction_id"], claim["map_field"]), [])
                         if {c["map_effect"], claim["map_effect"]} == {"supports", "weakens"}]

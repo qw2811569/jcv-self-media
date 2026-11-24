@@ -11,7 +11,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from relaylib import adapters, exporters, flow, jsjson, ledger, packet, pins, prices, runs, triggers  # noqa: E402
+from relaylib import adapters, exporters, flow, jsjson, ledger, packet, pins, prices, triggers  # noqa: E402
 from relaylib.budget import Budget  # noqa: E402
 from relaylib.common import TAIPEI, RelayError, is_iso_date, parse_time, taipei_now  # noqa: E402
 
@@ -111,8 +111,7 @@ def cmd_score(args):
 
 def cmd_repair(args):
     """登記到一半當掉時，照每輪收據補登記；只補缺的，不改舊的。"""
-    book = ledger.Ledger(args.state)
-    return {"registered": {run_id: len(flow.register(book, args.state, run_id)) for run_id in runs.ids(args.state)}}
+    return {"registered": flow.repair(ledger.Ledger(args.state), args.state)}
 
 
 def cmd_adjudicate(args):
@@ -158,7 +157,9 @@ def cmd_trigger(args):
             rows += [{"stock_id": code, "date": d, "close": c} for d, c in client.series(code, start, date)["rows"].items()]
     news = read_json(args.news) if args.news else []
     parent = packet.load(args.packet)
-    decision = triggers.decide(config, pins.load(), date, rows, news, parent, args.state)
+    # 跟跑輪用同一個字數上限判斷有沒有料。
+    decision = triggers.decide(config, pins.load(), date, rows, news, parent, args.state,
+                               config_of(args)["packet"]["max_chars"])
     if args.seen:
         triggers.commit(args.state, decision, human=True)
     if args.out:
