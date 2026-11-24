@@ -88,8 +88,10 @@ class Flow(StateCase):
         self.assertEqual((one["claims"], one["voided"]), (3, {}))
         # 沒說在講誰的，不跟別人比。
         vague = dict(fact, stock_code=None, stance="neutral")
-        made = [FakeAdapter(n, {"claims": [claim(stock_code=c), vague]}) for n, c in (("a", "2382"), ("b", "3711"))]
-        self.assertEqual(run(self, made, attempt=4)["reconcile"], {"agree": 0, "conflict": 0, "only_one": 4})
+        for attempt, chance in enumerate((0.6, 0.2)):
+            made = [FakeAdapter(n, {"claims": [claim(stock_code=c), dict(vague, probability=p)]})
+                    for n, c, p in (("a", "2382", 0.6), ("b", "3711", chance))]
+            self.assertEqual(run(self, made, attempt=4 + attempt)["reconcile"], {"agree": 0, "conflict": 0, "only_one": 4})
 
     def test_same_question_opposite_answer_is_conflict(self):
         # 同一題一個說會、一個說不會；模型自填的 stance 一樣也不能算同意。
@@ -199,6 +201,12 @@ class Flow(StateCase):
         book = ledger.Ledger(self.state)
         self.assertEqual([p["probability"] for p in book.read()[0]], [0.6])
         book.check_runs()
+        for hour, chance in ((7, 0.55), (6, 0.8)):  # 兩輪都沒登記到：補的時候照時間先後，不照檔名
+            run(self, [FakeAdapter("b", {"claims": [claim(probability=chance)]})], as_of=at(hour=hour), attempt=10 + hour)
+        shutil.rmtree(self.state / "ledger")
+        book = ledger.Ledger(self.state)
+        flow.repair(book, self.state)
+        self.assertEqual(sorted(p["probability"] for p in book.read()[0]), [0.6, 0.8])
 
     def test_cutoff_not_after_today(self):
         with self.assertRaises(RelayError):
@@ -788,6 +796,8 @@ class Triggers(StateCase):
         triggers.commit(self.state, self.decide("2026-11-20", news_rows=news("輝達執行長請辭"), state_dir=self.state))
         got = self.decide("2026-11-20", news_rows=news("輝達執行長請辭 台積電早盤重挫", "輝達執行長請辭，財測下修"), state_dir=self.state)
         self.assertEqual(sorted((e["entities"][0], e["topics"][0]) for e in got["events"]), [("2330", "人事異動"), ("NVDA", "財測下修")])
+        two = self.decide("2026-11-20", news_rows=news("輝達、台積電都受出口管制影響"))
+        self.assertEqual(sorted(e["entities"][0] for e in two["events"]), ["2330", "NVDA"])
         # 不同類別不會互相吞掉。
         one = self.decide("2026-11-20", news_rows=news("美光減產", "美光調漲價格漲價"))
         self.assertEqual(sorted(e["topics"][0] for e in one["events"]), ["減產", "漲價"])
