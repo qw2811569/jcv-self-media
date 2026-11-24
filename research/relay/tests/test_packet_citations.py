@@ -174,6 +174,7 @@ class Citations(unittest.TestCase):
              "prices will rise 10% next year;"),
             ("公司否認 Bloomberg 'HBM 明年售罄。下半年全面漲價一成。' 的報導。", "下半年全面漲價一成。"),
             ("公司否認 Bloomberg“HBM 明年售罄。下半年全面漲價一成。”2026 的報導。", "下半年全面漲價一成。"),
+            ("The board denied 's class sold out。下半年全面漲價一成。' today。", "下半年全面漲價一成。"),
             # 引號、括號跨段。
             ("公司否認「明年產能全數售罄。\n\n下半年全面漲價一成。」的說法。", "下半年全面漲價一成。"),
             ("公司否認\"明年產能全數售罄。\n\n下半年全面漲價一成。\"的說法。", "下半年全面漲價一成。"),
