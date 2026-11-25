@@ -1046,7 +1046,9 @@ class ResearchReportTests(unittest.TestCase):
                     issues, _, _, _ = report_frames.scan_coverage(path, None, 58)
                     self.assertIn("G6.coverage_ledger_count_mismatch", {row["code"] for row in issues if row["ids"] == ["R0e"]})
             # 句點緊接數字、沒有空格，或前面就是數字，可能是小數或範圍，仍交人工。
-            for candidate in ("已通過檢查.57", "53. 57", "53 . 57", "約. 5 至 57"):
+            for candidate in ("已通過檢查.57", "53. 57", "53 . 57", "約. 5 至 57",
+                              # RS-60 第 1 輪審查：縮寫與範圍用語後面的句點不是分句。
+                              "53 vs. 57", "共 53 筆。vs. 57", "approx. 57", "至多. 57", "約. 57", "伍拾參. 57", "６８６２ 檢查. 57"):
                 with self.subTest(candidate=candidate):
                     path.write_text(coverage.replace(old, candidate + " 筆 ledger 過 validator", 1))
                     issues, _, _, _ = report_frames.scan_coverage(path, None, 57)
