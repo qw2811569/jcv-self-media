@@ -12,8 +12,9 @@ import { createHash } from 'node:crypto'
 import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path, { join } from 'node:path'
+import { after as afterAll, before as beforeAll, describe, it } from 'node:test'
 
-import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { expect } from '../expect.mjs'
 
 import {
   REPORT_PATHSPEC,
@@ -231,7 +232,7 @@ describe('check-research-artifact-consistency', () => {
       mkdirSync(join(repo, 'scripts'), { recursive: true })
       writeFileSync(
         join(repo, 'scripts/check-research-artifact-consistency.mjs'),
-        execFileSync('cat', [join(REPO, 'scripts/check-research-artifact-consistency.mjs')], {
+        execFileSync('cat', [join(REPO, 'research/scripts/check-research-artifact-consistency.mjs')], {
           encoding: 'utf8',
         })
       )
@@ -272,7 +273,7 @@ describe('check-research-artifact-consistency', () => {
       mkdirSync(join(repo, 'scripts'), { recursive: true })
       writeFileSync(
         join(repo, 'scripts/check-research-artifact-consistency.mjs'),
-        execFileSync('cat', [join(REPO, 'scripts/check-research-artifact-consistency.mjs')], {
+        execFileSync('cat', [join(REPO, 'research/scripts/check-research-artifact-consistency.mjs')], {
           encoding: 'utf8',
         })
       )
@@ -318,7 +319,7 @@ describe('check-research-artifact-consistency', () => {
       const real = join(repo, 'scripts/check-research-artifact-consistency.mjs')
       writeFileSync(
         real,
-        execFileSync('cat', [join(REPO, 'scripts/check-research-artifact-consistency.mjs')], {
+        execFileSync('cat', [join(REPO, 'research/scripts/check-research-artifact-consistency.mjs')], {
           encoding: 'utf8',
         })
       )
@@ -351,14 +352,14 @@ describe('check-research-artifact-consistency', () => {
     }
   })
 
-  it('掛在 verify:local:static 上，且掃描範圍涵蓋 legacy corpus', async () => {
+  it('掛在 verify:research 上，且掃描範圍涵蓋 legacy corpus', async () => {
     const pkg = JSON.parse(execFileSync('cat', [join(REPO, 'package.json')], { encoding: 'utf8' }))
     expect(pkg.scripts['check:research-artifact-consistency']).toBe(
-      'node scripts/check-research-artifact-consistency.mjs'
+      'node research/scripts/check-research-artifact-consistency.mjs'
     )
     expect(
-      pkg.scripts['verify:local:static'],
-      'gate 存在但沒接上 static 鏈＝本機與 CI 都不會跑到'
+      pkg.scripts['verify:research'],
+      'gate 存在但沒接上研究檢查鏈＝本機與 CI 都不會跑到'
     ).toContain('npm run check:research-artifact-consistency')
 
     // 歸檔不等於退出守備範圍；新家必須仍在 corpus pathspec 裡。

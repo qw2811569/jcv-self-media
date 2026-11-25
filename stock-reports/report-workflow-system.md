@@ -1,6 +1,6 @@
 # 個股深度報告 · 工作流規範（self-media）
 
-> ⚠️ **local-only · 不進 git / 不上 VM**（用戶 2026-06-20）。本檔是自媒體**內容規劃**，已 gitignore、不寫進 `docs/decisions/`。用專案能力（FinMind / tracking / render / 多輪）產出，內容留本機。入口：`docs/self-media/INDEX.md`。
+> **收在 private repo `qw2811569/jcv-self-media`，進 git**（2026-08-04（星期二）、2026-08-05（星期三）裁定，見 [RESEARCH.md](../RESEARCH.md)）。下面 2026-06-20（星期六）寫的「local-only、不進 git」已被這個裁定取代；產品 repo `portfolio-dashboard` 仍不收這些內容。入口：[INDEX.md](../INDEX.md)。研究流程與 gate 以 [`research/PLAYBOOK.md`](../research/PLAYBOOK.md) 為準，本檔只管對外報告的形狀。
 > 多輪收斂（覆核 結構/流程 + QA 自媒體/受眾 + 主筆 仲裁）2026-06-20。提案彙整：`.tmp/stock-report-system/proposals.md`。範例＝神達×泰谷報告。
 
 ## 0. git/VM 三層邊界（覆核 覆核 主筆 solo 邊界後修正）
@@ -8,12 +8,12 @@
 | 層 | 進 git / 上 VM？ | 例子 | 判準 |
 |---|---|---|---|
 | **能力 capability** | ✅ tracked | FinMind/TWSE adapters、generic `render-template.mjs`+slot schema、cron、tracking-universe/validation-spec | 不含單篇內容，可重複生產 |
-| **內容 content** | ❌ local-only（gitignore） | 個股報告 research/JPG/PDF/Notion 紀錄、podcast 草稿圖卡、內容規範本身 | 奎叔自媒體成品與編輯規劃 |
+| **內容 content** | ✅ 本 private repo；❌ 產品 repo、❌ VM | 個股報告 research/JPG/PDF/Notion 紀錄、podcast 草稿圖卡、內容規範本身 | 奎叔自媒體成品與編輯規劃 |
 | **暫存 scratch** | ❌ .tmp（可丟） | `.tmp/stock-report-system/`、多輪 log、一次性 render debug | 不當 canonical |
 
-- 舊 memory「repo 留 `docs/<topic>-report/`」**重新解釋**＝「留在 working tree 的 local-only 路徑方便引用」，**不是 tracked into GitHub**。新邊界優先。
+- 「內容留 working tree、不 tracked」是 2026-06-20（星期六）的舊邊界，已不適用；新報告的底稿、來源與輸出都 commit 在本 repo。
 - ignore 規則放 **tracked root `.gitignore`**（guardrail 不是內容；untracked `docs/.gitignore` 會被 webhook `git stash -u` 掃走 → 不穩）。
-- ⚠️ **未解的資產風險（待用戶拍板）**：純 local-only 若硬碟壞/Notion 鎖＝內容歸零（QA 指出）。解法候選：另開**獨立私人備份 repo / 雲端備份**（非本專案 repo，不污染進度）。見 §11。
+- 當時的資產風險（硬碟壞就歸零）已由本 private repo 解決；更新後照任務流程 commit、推送備份。
 
 ## 1. Trigger 與多輪 Round
 
@@ -86,7 +86,7 @@ DB `韭菜之聲·個股深度報告`，data_source `c6a4fc11-727a-4577-b6b4-6ae
 ## 9. 檔案結構（新報告照這放，別再散成 docs/feigu-report/）
 
 ```
-docs/self-media/stock-reports/
+stock-reports/
   INDEX.md
   report-workflow-system.md            ← 本檔
   <report_id>/                         例 2026-06-19-3706-3339-feigu/
@@ -97,12 +97,12 @@ docs/self-media/stock-reports/
     notion.md
 ```
 - **能力**（建議 tracked，待拍板）：`scripts/content-render/render-template.mjs` + `schemas/*.json`（generic renderer，抽自 `.tmp/threads-output|feigu` 的可複用部分）。
-- **local-only**：上面整個 `docs/self-media/**`、品牌私圖 `docs/self-media/assets/brand/`（slide-10/11 從 `.tmp/feigu/assets/` 移來保存）。
+- **內容**：`stock-reports/<report-id>/` 整套進本 repo；研究底稿放 `corpus/`（格式依 PLAYBOOK），輸出放 `exports/`。品牌私圖仍只放本機，不進 git。
 - **legacy path**（已 gitignore，新報告不再用）：`docs/feigu-report/`、`docs/ep28-圖卡/`、`docs/ep29-圖卡/`、`docs/ep30-podcast/`。
 
 ## 11. 待奎叔拍板
 
-1. **資產備份（最關鍵·與「不放 git/vm」有張力）**：純 local-only 接受資產歸零風險？還是要**獨立私人備份 repo / 雲端**（非本專案 repo）保命？
+1. ~~資產備份~~：已解，內容收在本 private repo（2026-08-04（星期二）裁定）。
 2. 小市值防火牆門檻：30 億 / 50 億 / 其他？
 3. 「未命中復盤」公開嗎？（公開短期掉粉、長期養鐵粉信任）。
 4. 分級詞彙鎖 `A/B/C/D` 還是允許 `A−/B+`？（神達已用 A−/B+；不鎖會結論漂移，但鎖太硬少彈性）。

@@ -9,7 +9,7 @@ from relaylib import citations, contract, jsjson, packet
 from relaylib.common import RelayError, clean_text
 
 REAL_PACKETS = os.environ.get("RELAY_PACKET_GLOB",
-                              "/home/chenkuichen/app/jcv-podcast-formal/podcast/data/shared-research/versions/*.json")
+                              "/home/chenkuichen/app/jcv-podcast/podcast/data/shared-research/versions/*.json")
 
 
 def code(func, *args, **kwargs):
@@ -313,7 +313,16 @@ class Contract(unittest.TestCase):
 
     def test_probability_words_stay_out_of_text(self):
         for text in ("我估七成機率會漲", "70% 可能上漲", "信心 8 成", "勝率高", "我有七成把握", "八成會漲", "70% 會漲", "70% chance",
-                     "八成會上漲", "70% 會下跌", "七成會走高", "信心水準 80%", "信心度 80%", "七成會突破前高", "機會約八成"):
+                     "八成會上漲", "70% 會下跌", "七成會走高", "信心水準 80%", "信心度 80%", "七成會突破前高", "機會約八成",
+                     "上漲機會：70%", "可能性達 80%", "信心水準約 95%", "漲 2% 以上，七成會成立", "漲 2% 七成會成立",
+                     "營收年增 20% 有七成把握", "有把握", "70% 的可能", "八成機會", "達標機會只有三成", "信心指數 70%",
+                     # RS-60 第 1 輪審查：前面有幅度字、但數字講的是機率。
+                     "股價上漲有七成機會", "七天內上漲有 70% 可能", "聯準會降息有八成機會", "突破前高有六成機會",
+                     "達標有七成機會", "跌深後八成會上漲", "上漲 70% 可能", "下跌有 60% 機會", "股價七成會漲", "升息七成會發生",
+                     "看多信心（70%）", "我有信心 80%", "信心大於 70%", "信心接近 80%", "信心落在 70%", "達成可能性低於 30%",
+                     # RS-60 第 2 輪審查。
+                     "上漲機會六到七成", "上漲機會約六到七成", "上漲機會 60～70%", "上漲機會 6～7 成", "上漲機會仍有七成",
+                     "有信心約 80%", "勝算七成", "六到七成會上漲", "股價上漲約有七成機會", "有可能性 70%"):
             _, void = self.parse(claim(), claim(threshold=2.0, claim=text))
             self.assertEqual(void[0]["codes"], ["claim_probability_text"], text)
             _, void = self.parse(claim(), claim(metric="manual", threshold=None, condition=text))
@@ -323,7 +332,21 @@ class Contract(unittest.TestCase):
         good, _ = self.parse(claim(claim="營收成長七成，毛利率 50%，市占率達三成", condition="報酬率 >= 1%"))
         self.assertEqual(len(good), 1)
         for text in ("報價調漲 10% 會帶動毛利", "漲價一成會反映在財報", "消費者信心指數連三月下滑",
-                     "漲價有機會帶動毛利"):
+                     "漲價有機會帶動毛利",
+                     # RS-59 第五輪審查重現的誤殺，外加同一類寫法。
+                     "有機會上漲 2%", "營收有機會年增 20%", "缺貨有機會帶動 Q4 成長", "信心指數下滑 5%",
+                     "季增 10% 會突破 8000 億", "市占有機會達 3 成", "營收季增 10% 可能優於預期", "毛利率 50% 可能下修",
+                     "產能利用率八成會實現", "有意把握 AI 商機", "漲價三成的機會來自缺貨",
+                     "十分可能延後量產", "信心十分充足", "毛利率上看 50% 會實現", "營收衰退約 10% 可能是谷底", "這個機會帶動 5% 成長",
+                     "有上漲 2% 的機會", "公司有信心達成 20% 成長", "持有 30% 可能轉列長投",
+                     # RS-60 第 2 輪審查。
+                     "訂單增加 20% 可能帶動營收", "庫存減少 20% 可能見底", "費用降低 5% 可能優於預期",
+                     "毛利率低於 50% 可能下修目標價", "毛利率跌破 50% 可能引發賣壓", "毛利率接近 50% 可能優於預期",
+                     "殖利率高於 5% 可能吸引買盤", "營收年增僅 5% 可能不如預期", "報酬率高於 2% 的機會較大", "漲幅大於 2% 的機會較大",
+                     "季增 3～5% 可能優於預期", "毛利率 50%～55% 可能是高點", "營收的 30% 可能來自 AI",
+                     "公司有信心達到 50% 毛利率", "公司有信心守住 50% 毛利率", "管理層有信心實現 20% 成長", "公司有信心做到 20% 成長",
+                     "台積電有信心拿下 60% 市占", "有信心突破 30% 市占", "有信心超越 20% 目標",
+                     "這個機會有 30% 成長空間", "機會為 20% 上行空間", "短線機會在 3% 以內"):
             self.assertEqual(len(self.parse(claim(claim=text))[0]), 1, text)
 
     def test_data_cannot_close_its_own_fence(self):

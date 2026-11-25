@@ -692,6 +692,84 @@ class ResearchReportTests(unittest.TestCase):
         self.assertIn({"check": "G3", "code": "G3.dangling_ref", "ids": ["C011"], "ref": "missing-source"}, result["scan"])
         self.assertIn({"check": "G4", "code": "G4.undowngraded_conclusion", "ids": ["C013"], "ref": "C012"}, result["scan"])
 
+    def test_rs60_everything_after_an_invalid_fill_must_downgrade(self):
+        # RS-50 第三輪 Not proven：失效補件的直接下游漏報；缺件列成批次外編號時整條下游漏報。
+        rows = {row["claim_id"]: row for row in
+                map(json.loads, (CORPUS_INNOLUX / "pipeline/sources.jsonl").read_text().splitlines())}
+        gap = {"frame": "F5", "id": "sale-gap", "requirement_id": "sale", "affected_claims": [],
+               "scope": "non-claim", "reason": "待附南科廠房交易公告", "trigger": "核實雙方公告",
+               "value": None, "status": "closed", "resolved_by": "C012"}
+        filled = frames.from_ledger_row(dict(rows["C012"], verification_status="verified", resolves=[gap["id"]]))
+        direct = frames.from_ledger_row(dict(rows["C013"], depends_on=["C012"]))
+
+        def g4(items, external=()):
+            result = frames.check_batch(items, ROOT, external)
+            self.assertEqual(result["open_gaps"], [gap["id"]])
+            return {(f["ids"][0], f["ref"]) for f in result["scan"] if f["code"] == "G4.undowngraded_conclusion"}
+
+        broken = copy.deepcopy(filled)
+        for source in broken["sources"]:
+            source["locator"] = None  # 補件自己沒過單筆檢查
+        refuted = dict(copy.deepcopy(filled), status="refuted")
+        unverified = {key: value for key, value in filled.items() if key != "verification_status"}
+        for label, fill in (("frame 不過", broken), ("已被推翻", refuted), ("沒有核實狀態", unverified)):
+            with self.subTest(label):
+                self.assertEqual(g4([fill, direct, gap]), {("C013", "C012")})
+                self.assertEqual(g4([fill, dict(direct, downgrade="ACCEPTED-PARTIAL"), gap]), set())
+        # 補件站得住、只是沒指回缺口：缺口照樣不能關，但引用它的結論不用降級。
+        self.assertEqual(g4([{key: value for key, value in filled.items() if key != "resolves"}, direct, gap]), set())
+
+        # 缺件在批次外：C011 靠 missing-source，C012（補件）靠 C011，C013 靠 C012。
+        supporting = frames.from_ledger_row(dict(rows["C011"], verification_status="verified", depends_on=["missing-source"]))
+        chained = dict(filled, depends_on=["C011"])
+        want = {("C011", "missing-source"), ("C012", "C011"), ("C013", "C012")}
+        self.assertEqual(g4([supporting, chained, direct, gap], ("missing-source",)), want)
+        # 跟失效補件無關的批次外來源照常視為已知。
+        other = frames.from_ledger_row(dict(rows["C014"], depends_on=["S08"]))
+        self.assertEqual(g4([supporting, chained, direct, other, gap], ("missing-source", "S08")), want)
+        # 無關的主張引用同一個批次外編號，也不被連帶點名（RS-60 第 1 輪審查）。
+        other = frames.from_ledger_row(dict(rows["C014"], depends_on=["missing-source"]))
+        self.assertEqual(g4([supporting, chained, direct, other, gap], ("missing-source",)), want)
+
+    def test_rs60_narrative_citing_an_invalid_fill_needs_a_marker(self):
+        # RS-60 第 1 輪審查：正文直接引用失效補件，要在引用旁標明狀態；補件核實後不用。
+        source = CORPUS_INNOLUX / "pipeline/sources.jsonl"
+        event = next(row for row in map(json.loads, source.read_text().splitlines()) if row["claim_id"] == "C012")
+        gap = {"frame": "F5", "id": "sale-gap", "requirement_id": "sale", "affected_claims": [], "scope": "non-claim",
+               "reason": "待附南科廠房交易公告", "trigger": "核實雙方公告", "value": None, "status": "closed", "resolved_by": "C012"}
+        for status, flagged in (("unverified", True), (None, True), ("verified", False)):
+            with self.subTest(status=status), tempfile.TemporaryDirectory() as scratch:
+                root = Path(scratch)
+                (root / "pipeline").mkdir()
+                row = dict(event, resolves=[gap["id"]], **({"verification_status": status} if status else {}))
+                (root / "pipeline/sources.jsonl").write_text(json.dumps(row, ensure_ascii=False) + "\n")
+                (root / "pipeline/sources.md").write_text("ledger_count: 1\n")
+                (root / "coverage.md").write_text("| req_id | 對象 | phase_id | coverage_status | evidence |\n"
+                                                  "| --- | --- | --- | --- | --- |\n| sale | 群創 | P4 | done | C012 |\n")
+                (root / "report.md").write_text("群創南科廠房已出售（C012）。\n")
+                (root / "scope.json").write_text(json.dumps({"required": [{"requirement_id": "sale", "subject": "群創"}],
+                                                             "gaps": [gap], "traces": []}))
+                result = frames.research_report(root, ["report.md"], root / "scope.json", root)
+                found = {i for f in result["scan"] if f["code"] == "G4.undowngraded_narrative" for i in f["ids"]}
+                self.assertEqual("C012" in found, flagged, result["scan"])
+
+    def test_rs60_pending_or_contradicted_fill_is_not_reported_as_filled(self):
+        # RS-50 第三輪 Not proven：覆蓋表未標完成時，明列待核或有矛盾的補件被誤報已補齊。
+        rows = {row["claim_id"]: row for row in
+                map(json.loads, (CORPUS_INNOLUX / "pipeline/sources.jsonl").read_text().splitlines())}
+        gap = {"frame": "F5", "id": "sale-gap", "requirement_id": "sale", "affected_claims": [],
+               "scope": "non-claim", "reason": "待附南科廠房交易公告", "trigger": "核實雙方公告",
+               "value": None, "status": "open", "resolved_by": None}
+        for status, reported in (("unverified", False), ("contradicted", False), ("verified", True), (None, True)):
+            with self.subTest(status=status):
+                extra = {"verification_status": status} if status else {}
+                fill = frames.from_ledger_row(dict(rows["C012"], resolves=[gap["id"]], **extra))
+                result = frames.check_batch([fill, gap], ROOT)
+                self.assertEqual("G3.gap_filled_not_closed" in {f["code"] for f in result["scan"]}, reported)
+                # 覆蓋表真的標完成時，仍要點名缺口沒結案。
+                done = frames.check_batch([fill, gap], ROOT, completed_requirements=("sale",))
+                self.assertIn("G3.gap_filled_not_closed", {f["code"] for f in done["scan"]})
+
     def test_rs50_confirmed_event_without_a_source_locator_fails(self):
         # 同型重播，移除群創 C012 次來源的定位，保留另一來源和 confirmed。
         source = CORPUS_INNOLUX / "pipeline/sources.jsonl"
@@ -959,9 +1037,23 @@ class ResearchReportTests(unittest.TestCase):
                     issues, _, _, _ = report_frames.scan_coverage(path, None, 57)
                     review, = (row for row in issues if row["code"] == "G6.coverage_ledger_count_review")
                     self.assertEqual(review["ids"], ["R0e"])
-            path.write_text(coverage.replace(old, "起建驗收. 57 筆 ledger 過 validator", 1))
-            issues, _, _, _ = report_frames.scan_coverage(path, None, 57)
-            self.assertFalse(any(row["check"] == "G6" and row["ids"] == ["R0e"] for row in issues), issues)
+            # RS-50 第三輪 Not proven：一般英文句點加空格就是分句，後面的合法筆數不該送人工。
+            for candidate in ("起建驗收. 57", "已通過檢查. 57", "起建驗收：57", "checked by validator. 57"):
+                with self.subTest(candidate=candidate):
+                    path.write_text(coverage.replace(old, candidate + " 筆 ledger 過 validator", 1))
+                    issues, _, _, _ = report_frames.scan_coverage(path, None, 57)
+                    self.assertFalse(any(row["check"] == "G6" and row["ids"] == ["R0e"] for row in issues), issues)
+                    issues, _, _, _ = report_frames.scan_coverage(path, None, 58)
+                    self.assertIn("G6.coverage_ledger_count_mismatch", {row["code"] for row in issues if row["ids"] == ["R0e"]})
+            # 句點緊接數字、沒有空格，或前面就是數字，可能是小數或範圍，仍交人工。
+            for candidate in ("已通過檢查.57", "53. 57", "53 . 57", "約. 5 至 57",
+                              # RS-60 第 1 輪審查：縮寫與範圍用語後面的句點不是分句。
+                              "53 vs. 57", "共 53 筆。vs. 57", "approx. 57", "至多. 57", "約. 57", "伍拾參. 57", "６８６２ 檢查. 57",
+                              "檢查vs. 57", "more than. 57"):
+                with self.subTest(candidate=candidate):
+                    path.write_text(coverage.replace(old, candidate + " 筆 ledger 過 validator", 1))
+                    issues, _, _, _ = report_frames.scan_coverage(path, None, 57)
+                    self.assertIn("G6.coverage_ledger_count_review", {row["code"] for row in issues if row["ids"] == ["R0e"]})
 
     def test_real_6862_explicit_ledger_count_requires_one_integer(self):
         # 第四輪 reviewer 改寫 6862 R0e 的欄位，約 53 和 57 / 53 都曾誤過交件。

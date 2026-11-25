@@ -2,7 +2,9 @@
 
 import copy
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
 import io
+import itertools
 import json
 from pathlib import Path
 import shutil
@@ -24,6 +26,12 @@ class PilotTests(unittest.TestCase):
         area.mkdir(parents=True)
         for name in ("policy.json", "sources.json", "contracts.json"):
             shutil.copyfile(pilot.ROOT / pilot.AREA / name, area / name)
+        # 六契約的預測窗口 2027-01-01 開始，之後收件會被正確判成 late；測試用固定時鐘，不隨日曆變紅。
+        self.clock = datetime(2026, 11, 14, tzinfo=timezone.utc)
+        ticks = itertools.count(1)
+        clock = patch.object(pilot, "now", side_effect=lambda: (self.clock + timedelta(seconds=next(ticks))).isoformat())
+        clock.start()
+        self.addCleanup(clock.stop)
         self.policy, self.sources = pilot.config(self.repo)
         self.contracts = pilot.load(area / "contracts.json")
         for source in self.sources:
@@ -50,6 +58,16 @@ class PilotTests(unittest.TestCase):
             self.assertEqual(self.receive(self.source_item(i))["disposition"], "received")
         for c in self.contracts:
             self.assertEqual(self.receive(c)["disposition"], "received")
+
+    def test_forecast_received_after_window_start_is_late(self):
+        for i in range(len(self.sources)):
+            self.receive(self.source_item(i))
+        self.clock = datetime(2027, 1, 1, tzinfo=timezone.utc)
+        for contract in self.contracts:
+            receipt = self.receive(contract)
+            late = contract["id"] in ("RS24-A-05", "RS24-A-06")
+            self.assertEqual(receipt["disposition"], "needs_supplement" if late else "received", contract["id"])
+            self.assertEqual("late" in receipt["errors"], late, contract["id"])
 
     def test_real_sources_six_contracts_query_and_rebuild(self):
         with patch("socket.socket", side_effect=AssertionError("network forbidden")):

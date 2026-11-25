@@ -1,6 +1,6 @@
 ---
 name: podcast-episode
-description: Codex 用的韭菜之聲單集製作 discovery adapter。用戶說「做今天的 podcast」「做這週韭菜之聲」「做 EP42」「寫本週 podcast」「整理成節目稿」「做族群榜」「做誰先表態」時必用；完整操作流程只維護在 .claude/skills/podcast-episode/SKILL.md。
+description: Codex 用的韭菜之聲歷史集數 discovery adapter。本 repo 的 podcast/ 已停更；要做新節目（「做今天的 podcast」「做這週韭菜之聲」「寫本週 podcast」「整理成節目稿」「做族群榜」「做誰先表態」）請到 P3 jcv-podcast，不要在這裡做。只有追溯歷史集數時才讀 .claude/skills/podcast-episode/SKILL.md。
 ---
 
 # 韭菜之聲 · Codex discovery adapter

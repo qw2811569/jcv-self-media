@@ -413,6 +413,12 @@ class Map(StateCase):
             with self.assertRaises(RelayError) as caught:
                 exporters.check_row(exporters.seal_row(dict(row, **change)))
             self.assertEqual(caught.exception.code, "map_row_schema")
+        # 錯誤只印定位與規則名，不帶欄位值（模型寫的字不進錯誤訊息）。
+        for change, where in (({"status": "祕密文字XYZ"}, "/status "), ({"claim": "", "condition": "祕密文字XYZ", "dueDate": "祕密文字XYZ"}, "/")):
+            with self.assertRaises(RelayError) as caught:
+                exporters.check_row(exporters.seal_row(dict(row, **change)))
+            self.assertTrue(caught.exception.detail.startswith(where), caught.exception.detail)
+            self.assertNotIn("XYZ", caught.exception.detail)
         with self.assertRaises(RelayError):
             exporters.check_row(dict(row, claim="改過"))
         path = self.state / "map-candidates" / "changes.jsonl"
@@ -523,6 +529,19 @@ class Resolve(StateCase):
         self.assertEqual({(p["role"], p["probability"]) for p in self.book.read()[0]}, {("author", 0.6)})
         run(self, [FakeAdapter("a", {"claims": [claim(probability=0.9)]})], attempt=2)
         self.assertEqual(len(self.book.read()[0]), 2)
+
+    def test_question_without_code_counts_once_per_model_per_day(self):
+        # 沒代號的人工題：同一個模型同一天重跑，同一句只算一題；別家寫同一句、審查者各審各的，仍是不同題。
+        vague = claim(metric="manual", threshold=None, stock_code=None, condition="三星宣布停供", stance="neutral")
+        for attempt, chance in ((1, 0.6), (2, 0.9)):
+            run(self, [FakeAdapter("a", {"claims": [claim(), dict(vague, probability=chance)]})], attempt=attempt)
+        rows = [p for p in self.book.read()[0] if p["metric"] == "manual"]
+        self.assertEqual([p["probability"] for p in rows], [0.6])
+        self.book.check_runs()
+        run(self, [FakeAdapter("b", {"claims": [claim(stock_code="2382"), vague]})], attempt=3)
+        rows = [p for p in self.book.read()[0] if p["metric"] == "manual"]
+        self.assertEqual({p["forecaster"]["adapter"] for p in rows}, {"a", "b"})
+        self.assertEqual(len({p["question"] for p in rows}), 2)
 
     def test_replay_does_not_touch_live_rate(self):
         self.start(mode="replay")
@@ -670,6 +689,24 @@ class Resolve(StateCase):
         with self.assertRaises(RelayError) as caught:
             run(self, [FakeAdapter("a", {"claims": [claim()]})], attempt=2)
         self.assertEqual((caught.exception.code, caught.exception.detail), ("run_file_missing", receipt["run"]["run_id"]))
+
+    def test_every_file_of_a_round_is_checked_including_raw_answers(self):
+        two = [FakeAdapter("a", {"claims": [claim()]}, reviewer()), FakeAdapter("b", {"claims": [claim(stock_code="2382")]}, reviewer())]
+        receipt = run(self, two)
+        folder = self.state / "runs" / receipt["run"]["run_id"]
+        names = sorted(p.name for p in folder.iterdir() if p.name != "receipt.json")
+        self.assertEqual(names, sorted(receipt["files"]))
+        self.assertEqual([n for n in names if n.startswith("answer-")],
+                         ["answer-a-propose.json", "answer-a-review.json", "answer-b-propose.json", "answer-b-review.json"])
+        for name in names:
+            raw = (folder / name).read_bytes()
+            for damage, want in ((lambda f: f.write_bytes(raw + b" "), "run_file_changed"), (lambda f: f.unlink(), "run_file_missing")):
+                damage(folder / name)
+                with self.assertRaises(RelayError) as caught:
+                    run(self, [FakeAdapter("c", {"claims": [claim()]})], attempt=2)
+                self.assertEqual(caught.exception.code, want, name)
+                (folder / name).write_bytes(raw)
+        self.assertFalse(run(self, [FakeAdapter("c", {"claims": [claim()]})], attempt=2)["duplicate"])
 
     def test_live_time_is_taken_after_the_lock(self):
         made = [at(hour=10), at(hour=11)]

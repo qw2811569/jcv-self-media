@@ -14,6 +14,8 @@ from unittest.mock import patch
 
 
 HERE = Path(__file__).resolve().parent
+# macOS 的暫存目錄在 /var → /private/var 這種 symlink 底下，製包工具會拒收；測試一律用實際路徑。
+tempfile.tempdir = os.path.realpath(tempfile.gettempdir())
 spec = importlib.util.spec_from_file_location("portable_build", HERE / "build.py")
 build = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(build)
@@ -77,6 +79,12 @@ class PortableBuildTests(unittest.TestCase):
             self.assertEqual(build.verify_delivery(output, self.repo, worktree_candidate=True)["files"], len(candidate))
             with self.assertRaisesRegex(ValueError, "工作樹候選"):
                 build.verify_delivery(output, self.repo)
+
+    def test_try_guide_names_the_version_it_ships_in(self):
+        # 本人照操作卡念版號；寫死舊版號，收件端會判版本衝突退件。
+        guide = self.delivery["payload/HOW-TO-TRY.md"].decode()
+        self.assertEqual(set(re.findall(r"(\d+\.\d+\.\d+) candidate", guide)), {build.VERSION})
+        self.assertGreaterEqual(guide.count(build.VERSION + " candidate"), 3)
 
     def test_manifest_closes_every_payload_sha_and_byte_count(self):
         listed = self.manifest["files"]

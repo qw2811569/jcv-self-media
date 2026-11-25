@@ -349,7 +349,8 @@ def check_row(row):
     from json_schema_subset import Validator
     errors = Validator(row_schema()).errors(row)
     if errors:
-        raise RelayError("map_row_schema", str(errors[0])[:200])
+        where, rule, _ = errors[0]  # 第三欄帶欄位值（模型寫的字），不放進錯誤訊息
+        raise RelayError("map_row_schema", "%s %s" % (where, rule))
     if row != seal_row(row):
         raise RelayError("map_row_id")
 

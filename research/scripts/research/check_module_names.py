@@ -228,8 +228,8 @@ def _target_names(target) -> set:
     return names
 
 
-def _walrus_bound(node) -> set:
-    """`node` 這棵**運算式**裡**一定會執行到**的 walrus 綁到的名字。
+def _walrus_bound(node, *, may=False) -> set:
+    """`node` 這棵**運算式**裡**一定會執行到**的 walrus 綁到的名字；`may=True` 連不一定會跑到的也算。
 
     三種不算（Codex review R18）：
       - lambda body：延後求值（`f = lambda: (q := 1)` 不綁 q）
@@ -241,7 +241,7 @@ def _walrus_bound(node) -> set:
     def visit(sub):
         if isinstance(sub, ast.NamedExpr) and isinstance(sub.target, ast.Name):
             names.add(sub.target.id)
-        live = _live_branches(sub, unknown_takes_all=False)
+        live = _live_branches(sub, unknown_takes_all=may)
         for child in live if live is not None else ast.iter_child_nodes(sub):
             visit(child)
 
@@ -292,7 +292,16 @@ def _statement_bindings(statement) -> set:
     elif isinstance(statement, (ast.Import, ast.ImportFrom)):
         for alias in statement.names:
             names.add(alias.asname or alias.name.split(".")[0])
+    if isinstance(statement, ORDERED_MODULE_STATEMENTS):
+        # class body 裡的 walrus 綁在 class 自己的 namespace（issue #47）：
+        # `class C: a = (q := 1); b = q` 合法，原本被誤報。
+        names |= _walrus_bound(statement)
     return names
+
+
+def _type_params(node) -> set:
+    """PEP 695 的型別參數名（3.12+ 才有這個欄位）。只在這個 def／class／type 自己的 annotation 裡看得到。"""
+    return {param.name for param in getattr(node, "type_params", [])}
 
 
 # module body 裡**求值時機明確**的簡單 statement：沒有自己的 body、
@@ -368,7 +377,7 @@ def _module_level_loads(tree: ast.Module, lazy_annotations: bool = False):
                 if child.value is not None:
                     walk_expr(child.value, scoped, child_before, enclosing_class_locals)
                 continue
-            if isinstance(child, ast.Lambda):
+            if isinstance(child, (ast.Lambda, TYPE_ALIAS)):
                 continue
             if isinstance(child, COMPREHENSIONS):
                 # comprehension 的 inner scope **看不到 class locals**
@@ -388,20 +397,25 @@ def _module_level_loads(tree: ast.Module, lazy_annotations: bool = False):
             walk(child, scoped, child_before, enclosing_class_locals)
 
     def walk_expr(node, scoped, must_bind_before=None, enclosing_class_locals=frozenset()):
+        if isinstance(node, TYPE_ALIAS):
+            return  # PEP 695 `type X = …` 的右邊延後求值，module 層不會爆
         if isinstance(node, ast.ClassDef):
             # nested class 走同一套：fresh scope（不繼承外層 class locals）+ 逐 statement。
             # 沒有這一段的話，`walk_expr` 會直接掉進 `walk`，而 ClassDef 的處理
             # 寫在 `walk` 的 child 迴圈裡，nested 的那層就整個繞過了（Codex review R13）。
             for decorator in node.decorator_list:
                 walk_expr(decorator, scoped, must_bind_before, enclosing_class_locals)
+            generic = set(scoped) | _type_params(node)
             for base in node.bases:
-                walk_expr(base, scoped, must_bind_before, enclosing_class_locals)
+                walk_expr(base, generic, must_bind_before, enclosing_class_locals)
             for keyword in node.keywords:
-                walk_expr(keyword.value, scoped, must_bind_before, enclosing_class_locals)
-            inner_scope = set(scoped) - set(enclosing_class_locals)
+                walk_expr(keyword.value, generic, must_bind_before, enclosing_class_locals)
+            inner_scope = (set(scoped) - set(enclosing_class_locals)) | _type_params(node)
             inner_own = set()
             for statement in node.body:
-                walk_expr(statement, inner_scope, must_bind_before, inner_own)
+                # 同一句裡 walrus 綁的名字不判順序（跟 module 層一樣）；`x = x + 1` 這種照舊要報。
+                own = _walrus_bound(statement, may=True) if isinstance(statement, ORDERED_MODULE_STATEMENTS) else set()
+                walk_expr(statement, inner_scope | own, must_bind_before, inner_own | own)
                 bound_here = _statement_bindings(statement)
                 inner_scope |= bound_here
                 inner_own |= bound_here
@@ -425,12 +439,13 @@ def _module_level_loads(tree: ast.Module, lazy_annotations: bool = False):
             for default in [*node.args.defaults, *(d for d in node.args.kw_defaults if d)]:
                 walk_expr(default, scoped, must_bind_before, enclosing_class_locals)
             if not lazy_annotations:
+                generic = set(scoped) | _type_params(node)
                 for annotation in [
                     a.annotation for a in ast.walk(node.args) if isinstance(a, ast.arg) and a.annotation
                 ]:
-                    walk_expr(annotation, scoped, must_bind_before, enclosing_class_locals)
+                    walk_expr(annotation, generic, must_bind_before, enclosing_class_locals)
                 if node.returns is not None:
-                    walk_expr(node.returns, scoped, must_bind_before, enclosing_class_locals)
+                    walk_expr(node.returns, generic, must_bind_before, enclosing_class_locals)
             return
         if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Load):
             if node.id not in scoped:
@@ -471,9 +486,12 @@ def _module_level_loads(tree: ast.Module, lazy_annotations: bool = False):
                     frozenset(carried | _walrus_bound(item.context_expr)),
                     index,
                 )
+                carried |= _walrus_bound(item.context_expr)
                 if item.optional_vars is not None:
-                    walk_expr(item.optional_vars, frozenset(carried), None)
+                    # `as box[q]` 在進 body 前就求值，所以跟 context 一樣判順序；
+                    # 同一個 target 自己綁的名字（`as (q, box[q])`）不判。
                     carried |= _target_names(item.optional_vars)
+                    walk_expr(item.optional_vars, frozenset(carried), index)
             for inner in statement.body:
                 walk_expr(inner, frozenset(), None)
             return

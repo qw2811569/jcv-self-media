@@ -16,9 +16,15 @@ PHASE_STATES = {"PASS", "ACCEPTED-PARTIAL", "BLOCKED", "PASS-for-P8-entry"}
 SUBJECT_HEADERS = {"對象", "公司", "subject", "entity"}
 SEPARATOR = re.compile(r":?-{3,}:?")
 UNREADABLE_DIGIT = "\ufffd"
-TALLY_NUMBER = re.compile(r"(?:起建驗收(?::[ \t]*|\.[ \t]+))?([0-9]+)")
+TALLY_NUMBER = re.compile(r"(?:起建驗收:[ \t]*)?([0-9]+)")
 LEDGER_TALLY = re.compile(r"筆\s+ledger\s+過\s+validator(?![A-Za-z0-9_])")
 TALLY_SEPARATOR = re.compile(r"[。;]")
+TALLY_PERIOD = re.compile(r"\.[ \t]+")
+# 英文句點前面有數字，或是縮寫、範圍用語，就可能是「53 vs. 57」「approx. 57」，不當分句，整段交人工。
+TALLY_NOT_A_SENTENCE = re.compile(
+    r"[0-9\ufffd]|[零〇一二兩三四五六七八九十百千萬壹貳參肆伍陸柒捌玖拾佰仟]{2,}"
+    r"|(?:(?<![A-Za-z])(?:vs|approx|ca|cf|est|no|nos|min|max|avg|incl|excl|etc|over|under|about|up to|at least|at most|more than|less than|between)|[至約近逾]|至多|至少|超過|不到|上限|下限)\s*\Z",
+    re.IGNORECASE)
 COUNT_DECLARATION = re.compile(r"(?<![A-Za-z0-9_])ledger_count[ \t]*:")
 PURE_COUNT = re.compile(r"[0-9]+")
 # 中文數量只辨認字面記號並交人工，沒有換算或自動認定相符的路徑。
@@ -100,6 +106,8 @@ def has_cjk_quantity(fragment):
 
 
 def local_path(root, name):
+    # 兩邊都取實際路徑才比得起來：根目錄在 symlink 底下（例如 macOS 的 /var）時，只解一邊會把合法檔案判成越界。
+    root = root.resolve(strict=True)
     path = (root / name).resolve(strict=True)
     relative = path.relative_to(root)
     if not path.is_file() or intake.scan(relative.as_posix()):
@@ -161,6 +169,9 @@ def coverage_tally(evidence, req, ledger_rows, at):
     for tally in LEDGER_TALLY.finditer(normalized):
         # 原矩陣的固定寫法可以帶欄名。核對整個分句，不能截取範圍或算式的最後一個數字。
         prefix = TALLY_SEPARATOR.split(normalized[:tally.start()])[-1].strip()
+        periods = list(TALLY_PERIOD.finditer(prefix))
+        if periods and not TALLY_NOT_A_SENTENCE.search(prefix[:periods[-1].start()]):
+            prefix = prefix[periods[-1].end():].strip()
         match = TALLY_NUMBER.fullmatch(prefix)
         if not match:
             return finding("G6.coverage_ledger_count_review", [req], excerpt=visible_excerpt(evidence), actual=ledger_rows, **at)

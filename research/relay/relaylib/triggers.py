@@ -207,7 +207,7 @@ def _fired(directory):
 def decide(config, pin, date, price_rows=(), news_rows=(), parent=None, state_dir=None, max_chars=None):
     """回一份決定，不寫檔。事件輪與每日輪分開記；對不到公司的只列給人看，不開輪、不占每日輪。
 
-    事件輪一天有上限（真的叫了模型就算，不管成敗）：額度要留給每日輪，超過的列在 deferred 給人看。
+    事件輪一天有上限（叫模型前先記，不管成敗；全部略過才退回）：額度要留給每日輪，超過的列在 deferred 給人看。
     """
     validate_config(config)
     if not is_iso_date(date):
@@ -252,14 +252,17 @@ def decide(config, pin, date, price_rows=(), news_rows=(), parent=None, state_di
     return decision
 
 
-def count_round(state_dir, decision):
-    """一輪真的叫了模型才呼叫（同指紋重跑不算）；失敗的也算，免得壞事件整天重跑把額度吃光。"""
+def count_round(state_dir, decision, step=1):
+    """叫模型之前先記一次（同指紋重跑不算）；失敗、叫到一半當掉的也算，免得壞事件整天重跑把額度吃光。
+
+    結果一家都沒真的叫到（全關、全略過）才用 step=-1 退回。
+    """
     if decision["kind"] != "event":
         return
     directory = _store(state_dir)
     with locked(directory, "fired"):
         fired = _fired(directory)
-        fired["rounds"][decision["date"]] = fired["rounds"].get(decision["date"], 0) + 1
+        fired["rounds"][decision["date"]] = max(0, fired["rounds"].get(decision["date"], 0) + step)
         write_atomic(directory / "fired.json", jsjson.pretty(fired))
 
 

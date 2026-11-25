@@ -7,7 +7,7 @@
     },
     {
       "path": "RESEARCH.md",
-      "sha256": "862025cbfce303a84600946c91e5f994028f9890d0379994bd9072ded706a5d1",
+      "sha256": "e415f766f15701daea55250ad72a097bed5763cf364ab5a0a69eaff03f228056",
       "purpose": "現在的分工及正式引用邊界"
     },
     {
@@ -82,7 +82,7 @@
     },
     {
       "path": "research/improvement/portable/FRAMES.md",
-      "sha256": "664b318ba1a6e2dd321365da38d62f01996fdbefff813a616ed0a67b6fe5196d",
+      "sha256": "34bbfcc501fc739b33cad0e0097f4ad3c9a0ba8251231a5b57f37488f88cfbe2",
       "purpose": "0.2.0 卡驗證欄：F1～F3／G1～G3 代碼與 C084"
     }
   ],

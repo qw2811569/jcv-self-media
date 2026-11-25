@@ -1,27 +1,16 @@
 # 合併 PR
 
-本 repo 共用外層 `portfolio-dashboard` 的 stale-green merge guard，但指令必須從
-`jcv-self-media` worktree 執行。package script 會保留這個 cwd，並固定傳入
-`--repo qw2811569/jcv-self-media`；runner 會再驗 `origin`，避免拿錯 repo 的
-`origin/<base>` 做 ancestor 判定。
+Herdr 任務（`RS-*`）做完用 `herdr-task ready` 交件，由 Herdr 併進任務的基底分支，不用這支指令。
 
-在 canonical 巢狀 checkout（`portfolio-dashboard/docs/self-media`）執行：
-
-```sh
-npm run pr:merge -- --pr <number> --require test --wait
-```
-
-只檢查、不合併：
+要自己合併（例如把研究主線併回 `main`）時，用外層 `portfolio-dashboard` 的 stale-green merge guard。
+指令從本 repo 的 checkout 或工作樹執行，用 `PORTFOLIO_DASHBOARD_ROOT` 指出那份工具在哪裡
+（開發機是 `/home/chenkuichen/app/test`）；沒設會直接停下並說明。package script 會保留目前的 cwd，
+並固定傳入 `--repo qw2811569/jcv-self-media`；runner 會再驗 `origin`，避免拿錯 repo 的 `origin/<base>` 做 ancestor 判定。
 
 ```sh
-npm run pr:merge -- --pr <number> --require test --check-only
-```
-
-若 self-media 是獨立 worktree，明確指定外層工具所在的 checkout：
-
-```sh
-PORTFOLIO_DASHBOARD_ROOT=/path/to/portfolio-dashboard \
-  npm run pr:merge -- --pr <number> --require test --check-only
+export PORTFOLIO_DASHBOARD_ROOT=/path/to/portfolio-dashboard
+npm run pr:merge -- --pr <number> --require test --wait         # 等綠燈後合併
+npm run pr:merge -- --pr <number> --require test --check-only   # 只檢查、不合併
 ```
 
 `--require test` 在本 repo 是必填，不是範例選項。self-media 是個人免費方案的
