@@ -30,6 +30,7 @@
 | [`stock-reports/2026-07-22-innolux-3481/`](stock-reports/2026-07-22-innolux-3481/) | 群創 3481 | 已歸檔 |
 | [`stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/`](stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/INDEX.md) | 三集瑞-KY 6862 · 高功率電感／AI 伺服器供電族群 | 已歸檔 · **ACCEPTED-PARTIAL**（兩位獨立 reviewer 到齊、open P0/P1＝0；8 格資料缺口為公司未揭露或申報期未到） |
 | [`stock-reports/2026-08-10-6862-3357-power-inductor/`](stock-reports/2026-08-10-6862-3357-power-inductor/report.html) | 高功率電感／AI 伺服器供電 · **族群／主題 Sector**（核心 4 檔＋代理 1） | 已歸檔 · 12 頁 · 四檔各一本 DCF、各一個籌碼判定、四件套 11/12 格（[peer-deep-dive.md](stock-reports/2026-08-10-6862-3357-power-inductor/peer-deep-dive.md)）；估值與 ledger 與上一列共用，不另建 corpus |
+| [`stock-reports/2026-09-15-wave-candidates/`](stock-reports/2026-09-15-wave-candidates/corpus/INDEX.md) | 波段候選、全市場篩選與追加模型 | 歷史研究歸檔；合併 main 後才是正式引用版本。資料待重驗，不新增全案 PASS；[來源盤點與恢復方式](stock-reports/2026-09-15-wave-candidates/corpus/admission/README.md)、[本次驗證範圍](stock-reports/2026-09-15-wave-candidates/corpus/admission/validation.md) |
 
 ## 導流漏斗（QA）
 
