@@ -313,7 +313,9 @@ class Contract(unittest.TestCase):
 
     def test_probability_words_stay_out_of_text(self):
         for text in ("我估七成機率會漲", "70% 可能上漲", "信心 8 成", "勝率高", "我有七成把握", "八成會漲", "70% 會漲", "70% chance",
-                     "八成會上漲", "70% 會下跌", "七成會走高", "信心水準 80%", "信心度 80%", "七成會突破前高", "機會約八成"):
+                     "八成會上漲", "70% 會下跌", "七成會走高", "信心水準 80%", "信心度 80%", "七成會突破前高", "機會約八成",
+                     "上漲機會：70%", "可能性達 80%", "信心水準約 95%", "漲 2% 以上，七成會成立", "漲 2% 七成會成立",
+                     "營收年增 20% 有七成把握", "有把握", "70% 的可能", "八成機會", "達標機會只有三成", "信心指數 70%"):
             _, void = self.parse(claim(), claim(threshold=2.0, claim=text))
             self.assertEqual(void[0]["codes"], ["claim_probability_text"], text)
             _, void = self.parse(claim(), claim(metric="manual", threshold=None, condition=text))
@@ -323,7 +325,11 @@ class Contract(unittest.TestCase):
         good, _ = self.parse(claim(claim="營收成長七成，毛利率 50%，市占率達三成", condition="報酬率 >= 1%"))
         self.assertEqual(len(good), 1)
         for text in ("報價調漲 10% 會帶動毛利", "漲價一成會反映在財報", "消費者信心指數連三月下滑",
-                     "漲價有機會帶動毛利"):
+                     "漲價有機會帶動毛利",
+                     # RS-59 第五輪審查重現的誤殺，外加同一類寫法。
+                     "有機會上漲 2%", "營收有機會年增 20%", "缺貨有機會帶動 Q4 成長", "信心指數下滑 5%",
+                     "季增 10% 會突破 8000 億", "市占有機會達 3 成", "營收季增 10% 可能優於預期", "毛利率 50% 可能下修",
+                     "產能利用率八成會實現", "有意把握 AI 商機", "漲價三成的機會來自缺貨"):
             self.assertEqual(len(self.parse(claim(claim=text))[0]), 1, text)
 
     def test_data_cannot_close_its_own_fence(self):
