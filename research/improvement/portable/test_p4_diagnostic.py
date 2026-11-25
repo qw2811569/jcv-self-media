@@ -2,7 +2,10 @@
 
 import copy
 from fractions import Fraction
+import os
 from pathlib import Path
+import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -31,6 +34,16 @@ def sample():
 
 
 class P4DiagnosticTests(unittest.TestCase):
+    def test_paths_can_be_moved_to_another_machine(self):
+        code = "import p4_diagnostic as d; print(d.P4_REPO, d.P4_RUNTIME)"
+        here = Path(p4.__file__).parent
+        for extra, want in (({}, "/home/chenkuichen/app/jcv-courses /home/chenkuichen/.local/share/jcv-imap"),
+                            ({"RS_P4_REPO": "/x/p4", "RS_P4_RUNTIME": "/x/run"}, "/x/p4 /x/run")):
+            env = {k: v for k, v in os.environ.items() if k not in ("RS_P4_REPO", "RS_P4_RUNTIME")}
+            out = subprocess.run([sys.executable, "-B", "-c", code], cwd=here, env=dict(env, **extra),
+                                 capture_output=True, text=True, check=True).stdout
+            self.assertEqual(out.strip(), want)
+
     def test_exact_equality_is_inclusive_and_no_values_exported(self):
         inputs, assembled = sample()
         result = p4.calculate(inputs, assembled, 1)

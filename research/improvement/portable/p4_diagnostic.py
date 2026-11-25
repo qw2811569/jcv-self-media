@@ -3,13 +3,15 @@
 from fractions import Fraction
 import hashlib
 import json
+import os
 from pathlib import Path, PurePosixPath
 
 import intake
 
 
-P4_REPO = Path("/home/chenkuichen/app/jcv-courses")
-P4_RUNTIME = Path("/home/chenkuichen/.local/share/jcv-imap")
+# 換機器（例如 Mac mini）用環境變數指路徑；RS_P4_REPO 跟 check_p4_handoff.py 同一個。
+P4_REPO = Path(os.environ.get("RS_P4_REPO", "/home/chenkuichen/app/jcv-courses"))
+P4_RUNTIME = Path(os.environ.get("RS_P4_RUNTIME", "/home/chenkuichen/.local/share/jcv-imap"))
 
 
 def require(condition, reason="p4_binding_mismatch"):
