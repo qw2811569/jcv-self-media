@@ -78,6 +78,7 @@ INTRA_STATEMENT = [
     # 常見寫法變誤報，那個交換不划算（Codex review R19 點名的清單外漏報）。
     ("_xs = [(q := 1) for _ in []]\nprint(q)\n", "intra:empty-comprehension-walrus"),
     ("_g = ((q := 1) for _ in [1])\nprint(q)\n", "intra:deferred-genexpr-walrus"),
+    ("class C:\n    _a = q + (q := 1)\n", "intra:class-walrus-read-then-bind"),
 ]
 
 # path-sensitive / deferred binding：語法上出現過 ≠ 執行時一定綁好。
@@ -122,6 +123,9 @@ CLASS_WALRUS = [
     ("class C:\n    _a = q\n    _b = (q := 1)\n", "class-walrus:read-before-bind"),
     ("class C:\n    _a = (q := 1)\nprint(q)\n", "class-walrus:not-a-module-name"),
     ("class C:\n    _a = [q := 1, q]\n", "class-walrus:same-statement"),
+    ("class C:\n    _a = int(True) and (q := 1) and q\n", "class-walrus:same-statement-dynamic"),
+    ("class C:\n    q = 1\n    _a = q + (q := 2)\n", "class-walrus:bound-before"),
+    ("class C:\n    q = q + 1\n", "class-walrus:plain-self-reference"),
     ("class C:\n    _a = lambda: (q := 1)\n    _b = q\n", "class-walrus:deferred-lambda"),
     ("class C:\n    _a = False and (q := 1)\n    _b = q\n", "class-walrus:short-circuit"),
     ("class C:\n    _a = (q := 1)\n    _b = [q for _ in [1]]\n", "class-walrus:comprehension-cannot-see-it"),

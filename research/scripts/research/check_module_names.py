@@ -228,8 +228,8 @@ def _target_names(target) -> set:
     return names
 
 
-def _walrus_bound(node) -> set:
-    """`node` 這棵**運算式**裡**一定會執行到**的 walrus 綁到的名字。
+def _walrus_bound(node, *, may=False) -> set:
+    """`node` 這棵**運算式**裡**一定會執行到**的 walrus 綁到的名字；`may=True` 連不一定會跑到的也算。
 
     三種不算（Codex review R18）：
       - lambda body：延後求值（`f = lambda: (q := 1)` 不綁 q）
@@ -241,7 +241,7 @@ def _walrus_bound(node) -> set:
     def visit(sub):
         if isinstance(sub, ast.NamedExpr) and isinstance(sub.target, ast.Name):
             names.add(sub.target.id)
-        live = _live_branches(sub, unknown_takes_all=False)
+        live = _live_branches(sub, unknown_takes_all=may)
         for child in live if live is not None else ast.iter_child_nodes(sub):
             visit(child)
 
@@ -413,8 +413,8 @@ def _module_level_loads(tree: ast.Module, lazy_annotations: bool = False):
             inner_scope = (set(scoped) - set(enclosing_class_locals)) | _type_params(node)
             inner_own = set()
             for statement in node.body:
-                # 同一句之內一律不判順序，跟 module 層同一個界線
-                own = _walrus_bound(statement) if isinstance(statement, ORDERED_MODULE_STATEMENTS) else set()
+                # 同一句裡 walrus 綁的名字不判順序（跟 module 層一樣）；`x = x + 1` 這種照舊要報。
+                own = _walrus_bound(statement, may=True) if isinstance(statement, ORDERED_MODULE_STATEMENTS) else set()
                 walk_expr(statement, inner_scope | own, must_bind_before, inner_own | own)
                 bound_here = _statement_bindings(statement)
                 inner_scope |= bound_here
