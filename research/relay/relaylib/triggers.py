@@ -207,7 +207,7 @@ def _fired(directory):
 def decide(config, pin, date, price_rows=(), news_rows=(), parent=None, state_dir=None, max_chars=None):
     """回一份決定，不寫檔。事件輪與每日輪分開記；對不到公司的只列給人看，不開輪、不占每日輪。
 
-    事件輪一天有上限（真的叫了模型就算，不管成敗）：額度要留給每日輪，超過的列在 deferred 給人看。
+    事件輪一天有上限（叫模型前先記，不管成敗；全部略過才退回）：額度要留給每日輪，超過的列在 deferred 給人看。
     """
     validate_config(config)
     if not is_iso_date(date):
