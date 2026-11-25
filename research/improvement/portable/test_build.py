@@ -14,6 +14,8 @@ from unittest.mock import patch
 
 
 HERE = Path(__file__).resolve().parent
+# macOS 的暫存目錄在 /var → /private/var 這種 symlink 底下，製包工具會拒收；測試一律用實際路徑。
+tempfile.tempdir = os.path.realpath(tempfile.gettempdir())
 spec = importlib.util.spec_from_file_location("portable_build", HERE / "build.py")
 build = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(build)

@@ -100,6 +100,8 @@ def has_cjk_quantity(fragment):
 
 
 def local_path(root, name):
+    # 兩邊都取實際路徑才比得起來：根目錄在 symlink 底下（例如 macOS 的 /var）時，只解一邊會把合法檔案判成越界。
+    root = root.resolve(strict=True)
     path = (root / name).resolve(strict=True)
     relative = path.relative_to(root)
     if not path.is_file() or intake.scan(relative.as_posix()):

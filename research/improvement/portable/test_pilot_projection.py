@@ -16,6 +16,10 @@ import intake
 import pilot_projection as projection
 
 
+# macOS 的暫存目錄在 /var → /private/var 這種 symlink 底下，製包工具會拒收；測試一律用實際路徑。
+tempfile.tempdir = os.path.realpath(tempfile.gettempdir())
+
+
 def git(repo, *args):
     return subprocess.check_output(["git", "-C", str(repo), "-c", "user.name=Test",
                                     "-c", "user.email=test@example.invalid", "-c", "commit.gpgsign=false",

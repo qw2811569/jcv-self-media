@@ -4,6 +4,7 @@ import base64
 import copy
 import io
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -18,6 +19,9 @@ import pilot_autorun
 import pilot_projection
 import web_handoff as web
 
+
+# macOS 的暫存目錄在 /var → /private/var 這種 symlink 底下，製包工具會拒收；測試一律用實際路徑。
+tempfile.tempdir = os.path.realpath(tempfile.gettempdir())
 
 HISTORY = build_web_inbox.OUT.parent / "fixtures" / "rs49-rs56.json"
 OLD_PARENT = "06e80dd0-099a-495c-949e-f3baa99668f3"
