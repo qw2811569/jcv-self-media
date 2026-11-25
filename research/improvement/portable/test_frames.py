@@ -728,6 +728,23 @@ class ResearchReportTests(unittest.TestCase):
         other = frames.from_ledger_row(dict(rows["C014"], depends_on=["S08"]))
         self.assertEqual(g4([supporting, chained, direct, other, gap], ("missing-source", "S08")), want)
 
+    def test_rs60_pending_or_contradicted_fill_is_not_reported_as_filled(self):
+        # RS-50 第三輪 Not proven：覆蓋表未標完成時，明列待核或有矛盾的補件被誤報已補齊。
+        rows = {row["claim_id"]: row for row in
+                map(json.loads, (CORPUS_INNOLUX / "pipeline/sources.jsonl").read_text().splitlines())}
+        gap = {"frame": "F5", "id": "sale-gap", "requirement_id": "sale", "affected_claims": [],
+               "scope": "non-claim", "reason": "待附南科廠房交易公告", "trigger": "核實雙方公告",
+               "value": None, "status": "open", "resolved_by": None}
+        for status, reported in (("unverified", False), ("contradicted", False), ("verified", True), (None, True)):
+            with self.subTest(status=status):
+                extra = {"verification_status": status} if status else {}
+                fill = frames.from_ledger_row(dict(rows["C012"], resolves=[gap["id"]], **extra))
+                result = frames.check_batch([fill, gap], ROOT)
+                self.assertEqual("G3.gap_filled_not_closed" in {f["code"] for f in result["scan"]}, reported)
+                # 覆蓋表真的標完成時，仍要點名缺口沒結案。
+                done = frames.check_batch([fill, gap], ROOT, completed_requirements=("sale",))
+                self.assertIn("G3.gap_filled_not_closed", {f["code"] for f in done["scan"]})
+
     def test_rs50_confirmed_event_without_a_source_locator_fails(self):
         # 同型重播，移除群創 C012 次來源的定位，保留另一來源和 confirmed。
         source = CORPUS_INNOLUX / "pipeline/sources.jsonl"

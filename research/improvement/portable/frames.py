@@ -904,8 +904,10 @@ def check_batch(items, repo=ROOT, external_ids=(), *, incomplete_requirements=()
     blocked_refs = set(duplicate) | {i for f in cross_checks for i in f["ids"]}
     blocked_refs.update(row["id"] for row in results if row["verdict"] == "fail")
     open_gaps, gap_issues, invalid_fills = assess_f5(valid_items, blocked_refs, incomplete_requirements)
+    # 明列待核或有矛盾的補件還不算補齊。
     confirmed_fills = {item["id"] for item in valid_items
                        if item["frame"] in LEDGER_FRAMES and item["status"] == "confirmed"
+                       and item.get("verification_status") not in ("unverified", "contradicted")
                        and item["id"] not in blocked_refs}
     references = scan_g3(items, external_ids, open_gaps, confirmed_fills=confirmed_fills,
                          completed_requirements=completed_requirements)
