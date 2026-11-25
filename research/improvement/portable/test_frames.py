@@ -692,6 +692,42 @@ class ResearchReportTests(unittest.TestCase):
         self.assertIn({"check": "G3", "code": "G3.dangling_ref", "ids": ["C011"], "ref": "missing-source"}, result["scan"])
         self.assertIn({"check": "G4", "code": "G4.undowngraded_conclusion", "ids": ["C013"], "ref": "C012"}, result["scan"])
 
+    def test_rs60_everything_after_an_invalid_fill_must_downgrade(self):
+        # RS-50 第三輪 Not proven：失效補件的直接下游漏報；缺件列成批次外編號時整條下游漏報。
+        rows = {row["claim_id"]: row for row in
+                map(json.loads, (CORPUS_INNOLUX / "pipeline/sources.jsonl").read_text().splitlines())}
+        gap = {"frame": "F5", "id": "sale-gap", "requirement_id": "sale", "affected_claims": [],
+               "scope": "non-claim", "reason": "待附南科廠房交易公告", "trigger": "核實雙方公告",
+               "value": None, "status": "closed", "resolved_by": "C012"}
+        filled = frames.from_ledger_row(dict(rows["C012"], verification_status="verified", resolves=[gap["id"]]))
+        direct = frames.from_ledger_row(dict(rows["C013"], depends_on=["C012"]))
+
+        def g4(items, external=()):
+            result = frames.check_batch(items, ROOT, external)
+            self.assertEqual(result["open_gaps"], [gap["id"]])
+            return {(f["ids"][0], f["ref"]) for f in result["scan"] if f["code"] == "G4.undowngraded_conclusion"}
+
+        broken = copy.deepcopy(filled)
+        for source in broken["sources"]:
+            source["locator"] = None  # 補件自己沒過單筆檢查
+        refuted = dict(copy.deepcopy(filled), status="refuted")
+        unverified = {key: value for key, value in filled.items() if key != "verification_status"}
+        for label, fill in (("frame 不過", broken), ("已被推翻", refuted), ("沒有核實狀態", unverified)):
+            with self.subTest(label):
+                self.assertEqual(g4([fill, direct, gap]), {("C013", "C012")})
+                self.assertEqual(g4([fill, dict(direct, downgrade="ACCEPTED-PARTIAL"), gap]), set())
+        # 補件站得住、只是沒指回缺口：缺口照樣不能關，但引用它的結論不用降級。
+        self.assertEqual(g4([{key: value for key, value in filled.items() if key != "resolves"}, direct, gap]), set())
+
+        # 缺件在批次外：C011 靠 missing-source，C012（補件）靠 C011，C013 靠 C012。
+        supporting = frames.from_ledger_row(dict(rows["C011"], verification_status="verified", depends_on=["missing-source"]))
+        chained = dict(filled, depends_on=["C011"])
+        want = {("C011", "missing-source"), ("C012", "C011"), ("C013", "C012")}
+        self.assertEqual(g4([supporting, chained, direct, gap], ("missing-source",)), want)
+        # 跟失效補件無關的批次外來源照常視為已知。
+        other = frames.from_ledger_row(dict(rows["C014"], depends_on=["S08"]))
+        self.assertEqual(g4([supporting, chained, direct, other, gap], ("missing-source", "S08")), want)
+
     def test_rs50_confirmed_event_without_a_source_locator_fails(self):
         # 同型重播，移除群創 C012 次來源的定位，保留另一來源和 confirmed。
         source = CORPUS_INNOLUX / "pipeline/sources.jsonl"

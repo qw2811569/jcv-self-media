@@ -827,10 +827,13 @@ def unknown_claims(items, open_gaps, blocked_refs=(), *, external_ids=()):
 
 
 def assess_f5(items, blocked_refs, incomplete_requirements):
-    """先視為開啟。只有明確對應缺口、通過確認且不再受未知影響的補件可關閉。"""
+    """先視為開啟。只有明確對應缺口、通過確認且不再受未知影響的補件可關閉。
+
+    第三個回傳值是失效補件，加上它一路依賴、沒能核實的編號；G4 拿來要求下游降級。
+    """
     open_gaps = {item["id"]: item for item in items if item["frame"] == "F5"}
     if not open_gaps:
-        return open_gaps, []
+        return open_gaps, [], set()
     claims = [item for item in items if item["frame"] in CLAIM_FRAMES]
     by_id = {item["id"]: item for item in claims
              if item["frame"] in LEDGER_FRAMES and item["status"] == "confirmed"
@@ -857,11 +860,25 @@ def assess_f5(items, blocked_refs, incomplete_requirements):
     issues = [{"check": "F5", "code": "F5.verified_resolution_required", "ids": [gap["id"]],
                "ref": gap["resolved_by"], "effective_status": "open", "action": "需人工核對"}
               for gap in open_gaps.values() if gap["status"] == "closed"]
-    return open_gaps, issues
+    # 這裡不認批次外編號（跟結案同一個標準），所以只往失效補件的上游追，不影響其他引用批次外來源的主張。
+    strict = unknown_claims(items, open_gaps.values(), blocked)
+    by_ref = {ref: item for item in claims for ref in (item["id"], item["claim_id"])}
+    # 補件本身站得住、只是沒指回缺口或覆蓋表還沒改，不算失效。
+    invalid, queue = set(), [issue["ref"] for issue in issues if issue["ref"] not in by_id or issue["ref"] in strict]
+    while queue:
+        ref = queue.pop()
+        if ref in invalid:
+            continue
+        invalid.add(ref)
+        item = by_ref.get(ref)
+        if item is not None:
+            invalid.update((item["id"], item["claim_id"]))
+            queue += [up for up in claim_dependencies(item) if up in strict or up not in by_ref]
+    return open_gaps, issues, invalid
 
 
-def scan_g4(items, open_gaps, external_ids=()):
-    unknown = unknown_claims(items, open_gaps, external_ids=external_ids)
+def scan_g4(items, open_gaps, external_ids=(), invalid=()):
+    unknown = unknown_claims(items, open_gaps, invalid, external_ids=external_ids)
     gaps = {}
     for gap in open_gaps:
         for claim in gap["affected_claims"]:
@@ -886,14 +903,14 @@ def check_batch(items, repo=ROOT, external_ids=(), *, incomplete_requirements=()
     cross_checks = scan_g1(items) + scan_g2(items)
     blocked_refs = set(duplicate) | {i for f in cross_checks for i in f["ids"]}
     blocked_refs.update(row["id"] for row in results if row["verdict"] == "fail")
-    open_gaps, gap_issues = assess_f5(valid_items, blocked_refs, incomplete_requirements)
+    open_gaps, gap_issues, invalid_fills = assess_f5(valid_items, blocked_refs, incomplete_requirements)
     confirmed_fills = {item["id"] for item in valid_items
                        if item["frame"] in LEDGER_FRAMES and item["status"] == "confirmed"
                        and item["id"] not in blocked_refs}
     references = scan_g3(items, external_ids, open_gaps, confirmed_fills=confirmed_fills,
                          completed_requirements=completed_requirements)
     raw = []
-    for finding in cross_checks + references + gap_issues + scan_g4(valid_items, open_gaps.values(), external_ids):
+    for finding in cross_checks + references + gap_issues + scan_g4(valid_items, open_gaps.values(), external_ids, invalid_fills):
         finding = dict(finding, ids=sorted({safe_id(i) or "(invalid-id)" for i in finding["ids"]}))
         if "ref" in finding:
             finding["ref"] = safe_id(finding["ref"])
