@@ -2,7 +2,7 @@
 
 `qw2811569/jcv-self-media` 是個股與族群研究的唯一正本。新研究、更新與研究證據都在這裡維護；P3 節目與 P4 課程引用同一份研究，不另養一份底稿。
 
-本機工作資料夾是 `/home/chenkuichen/app/jcv-self-media`，Herdr 任務前綴為 `RS`，新任務使用獨立工作樹。`main` 是正式分支；研究分支與 PR（待審查的變更提案）尚未合併前，都只是候選版本。2026-11-12（星期四）之後的任務都併進研究主線 `research/entry-20261112`，目前還沒併回 `main`，所以照候選處理；反過來，`stock-reports/2026-09-15-wave-candidates/` 目前只在 `main`，這條分支上的連結要等兩邊合併才打得開；遠端這條分支和 `portable-src/*` tags 不可刪，製包與檢查靠它們驗來源。日常維護要跑什麼見 [維護頁](docs/maintenance.md)。
+本機工作資料夾是 `/home/chenkuichen/app/jcv-self-media`，Herdr 任務前綴為 `RS`，新任務使用獨立工作樹。`main` 是正式分支；研究分支與 PR（待審查的變更提案）尚未合併前，都只是候選版本。2026-11-12（星期四）之後的 `RS` 任務都併進研究主線 `research/entry-20261112`（`main` 另收過 #49 波段研究、#107 資料封存索引、#108 CI 設定），還沒併回 `main`，所以照候選處理；反過來，`stock-reports/2026-09-15-wave-candidates/` 目前只在 `main`，這條分支上的連結要等兩邊合併才打得開；遠端這條分支和 `portable-src/*` tags 不可刪，製包與檢查靠它們驗來源。日常維護要跑什麼見 [維護頁](docs/maintenance.md)。
 
 本入口更新於 2026-11-12（星期四），落實本人於 2026-11-11（星期三）選定的方案 A；原始歸屬決議見 [P1 研究歸屬決議](https://github.com/qw2811569/portfolio-dashboard/blob/main/docs/decisions/2026-08-04-research-corpus-belongs-to-self-media.md)。舊研究區 `test-research` 待另案退役，本次沒有搬移或刪除資料。
 

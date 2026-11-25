@@ -23,6 +23,8 @@
 
 ## 已完成的個股／族群完整研究
 
+`2026-09-15-wave-candidates` 那列的檔案目前只在 `main`，在研究主線 `research/entry-20261112` 上要等兩邊合併才打得開。
+
 | 報告 | 標的 | 狀態 |
 | --- | --- | --- |
 | [`stock-reports/2026-07-19-wafer-silicon-sector/`](stock-reports/2026-07-19-wafer-silicon-sector/) | 矽晶圓四檔 | 首戰，v1.2 schema 之前 |
