@@ -49,7 +49,7 @@
 
 ## 待整理 / 待拍板
 
-見 `stock-reports/report-workflow-system.md §11`（資產備份、小市值門檻、復盤公開、分級鎖法、renderer 進 git、umbrella 命名）。
+見 `stock-reports/report-workflow-system.md §11`（小市值門檻、復盤公開、分級鎖法、renderer 進 git、umbrella 命名）。
 
 ## 備份 remote（異地備份）
 
