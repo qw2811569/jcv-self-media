@@ -727,6 +727,31 @@ class ResearchReportTests(unittest.TestCase):
         # 跟失效補件無關的批次外來源照常視為已知。
         other = frames.from_ledger_row(dict(rows["C014"], depends_on=["S08"]))
         self.assertEqual(g4([supporting, chained, direct, other, gap], ("missing-source", "S08")), want)
+        # 無關的主張引用同一個批次外編號，也不被連帶點名（RS-60 第 1 輪審查）。
+        other = frames.from_ledger_row(dict(rows["C014"], depends_on=["missing-source"]))
+        self.assertEqual(g4([supporting, chained, direct, other, gap], ("missing-source",)), want)
+
+    def test_rs60_narrative_citing_an_invalid_fill_needs_a_marker(self):
+        # RS-60 第 1 輪審查：正文直接引用失效補件，要在引用旁標明狀態；補件核實後不用。
+        source = CORPUS_INNOLUX / "pipeline/sources.jsonl"
+        event = next(row for row in map(json.loads, source.read_text().splitlines()) if row["claim_id"] == "C012")
+        gap = {"frame": "F5", "id": "sale-gap", "requirement_id": "sale", "affected_claims": [], "scope": "non-claim",
+               "reason": "待附南科廠房交易公告", "trigger": "核實雙方公告", "value": None, "status": "closed", "resolved_by": "C012"}
+        for status, flagged in (("unverified", True), (None, True), ("verified", False)):
+            with self.subTest(status=status), tempfile.TemporaryDirectory() as scratch:
+                root = Path(scratch)
+                (root / "pipeline").mkdir()
+                row = dict(event, resolves=[gap["id"]], **({"verification_status": status} if status else {}))
+                (root / "pipeline/sources.jsonl").write_text(json.dumps(row, ensure_ascii=False) + "\n")
+                (root / "pipeline/sources.md").write_text("ledger_count: 1\n")
+                (root / "coverage.md").write_text("| req_id | 對象 | phase_id | coverage_status | evidence |\n"
+                                                  "| --- | --- | --- | --- | --- |\n| sale | 群創 | P4 | done | C012 |\n")
+                (root / "report.md").write_text("群創南科廠房已出售（C012）。\n")
+                (root / "scope.json").write_text(json.dumps({"required": [{"requirement_id": "sale", "subject": "群創"}],
+                                                             "gaps": [gap], "traces": []}))
+                result = frames.research_report(root, ["report.md"], root / "scope.json", root)
+                found = {i for f in result["scan"] if f["code"] == "G4.undowngraded_narrative" for i in f["ids"]}
+                self.assertEqual("C012" in found, flagged, result["scan"])
 
     def test_rs60_pending_or_contradicted_fill_is_not_reported_as_filled(self):
         # RS-50 第三輪 Not proven：覆蓋表未標完成時，明列待核或有矛盾的補件被誤報已補齊。
