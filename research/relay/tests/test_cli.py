@@ -7,6 +7,7 @@ import stat
 import sys
 import tempfile
 import unittest
+import unittest.mock
 
 from helpers import AREA, bear, claim, make_packet
 from relaylib import jsjson
@@ -118,6 +119,22 @@ class Cli(unittest.TestCase):
         self.assertTrue(self.call(*source)[1]["duplicate"])
         self.assertEqual(fired.read_bytes(), before)
         self.assertEqual(json.loads(before)["rounds"], {"2026-11-19": 1})  # 全關的那次沒叫模型、重播，都不算
+
+    def test_crash_after_calling_models_still_uses_the_event_slot(self):
+        prices = self.dir / "prices.json"
+        prices.write_text(json.dumps([{"stock_id": "3711", "date": "2026-11-18", "close": 100},
+                                      {"stock_id": "3711", "date": "2026-11-19", "close": 91}]))
+        ask = ("trigger", "--date", "2026-11-19", "--prices", str(prices), "--packet", str(self.dir / "packet.json"),
+               "--out", str(self.dir / "t.json"))
+        kinds = []
+        for _ in range(3):
+            kinds.append(self.call(*ask)[1]["kind"])
+            with unittest.mock.patch.object(relay.flow.reconcile, "run", side_effect=KeyboardInterrupt), \
+                    self.assertRaises(KeyboardInterrupt):  # 模型都叫完了，對帳時當掉
+                self.call("run", "--packet", str(self.dir / "packet.json"), "--trigger", str(self.dir / "t.json"))
+        self.assertEqual(kinds, ["event", "event", "daily"])
+        fired = json.loads((self.dir / "state" / "triggers" / "fired.json").read_text())
+        self.assertEqual((fired["rounds"], fired["events"]), ({"2026-11-19": 2}, {}))
 
     def test_failing_event_cannot_starve_the_daily_round(self):
         prices = self.dir / "prices.json"
