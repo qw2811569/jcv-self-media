@@ -413,6 +413,12 @@ class Map(StateCase):
             with self.assertRaises(RelayError) as caught:
                 exporters.check_row(exporters.seal_row(dict(row, **change)))
             self.assertEqual(caught.exception.code, "map_row_schema")
+        # 錯誤只印定位與規則名，不帶欄位值（模型寫的字不進錯誤訊息）。
+        for change, where in (({"status": "祕密文字XYZ"}, "/status "), ({"claim": "", "condition": "祕密文字XYZ", "dueDate": "祕密文字XYZ"}, "/")):
+            with self.assertRaises(RelayError) as caught:
+                exporters.check_row(exporters.seal_row(dict(row, **change)))
+            self.assertTrue(caught.exception.detail.startswith(where), caught.exception.detail)
+            self.assertNotIn("XYZ", caught.exception.detail)
         with self.assertRaises(RelayError):
             exporters.check_row(dict(row, claim="改過"))
         path = self.state / "map-candidates" / "changes.jsonl"
