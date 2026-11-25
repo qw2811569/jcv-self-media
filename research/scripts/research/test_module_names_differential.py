@@ -116,6 +116,42 @@ LAZY_ANNOTATION = [
     ("_x: q = None\n\n\nclass q:\n    pass\n", "lazy-annotation:absent-still-eager"),
 ]
 
+# issue #47 的 bounded 清單：class body 的 walrus、with 的綁定形狀、PEP 695 的 type 敘述。
+CLASS_WALRUS = [
+    ("class C:\n    _a = (q := 1)\n    _b = q\n", "class-walrus:bind-then-read"),
+    ("class C:\n    _a = q\n    _b = (q := 1)\n", "class-walrus:read-before-bind"),
+    ("class C:\n    _a = (q := 1)\nprint(q)\n", "class-walrus:not-a-module-name"),
+    ("class C:\n    _a = [q := 1, q]\n", "class-walrus:same-statement"),
+    ("class C:\n    _a = lambda: (q := 1)\n    _b = q\n", "class-walrus:deferred-lambda"),
+    ("class C:\n    _a = False and (q := 1)\n    _b = q\n", "class-walrus:short-circuit"),
+    ("class C:\n    _a = (q := 1)\n    _b = [q for _ in [1]]\n", "class-walrus:comprehension-cannot-see-it"),
+]
+WITH_BINDING = [
+    ("from contextlib import nullcontext\nwith nullcontext(1) as q:\n    pass\nprint(q)\n", "with:as-then-read"),
+    ("from contextlib import nullcontext\nprint(q)\nwith nullcontext(1) as q:\n    pass\n", "with:read-before-as"),
+    ("from contextlib import nullcontext\nwith nullcontext((1, 2)) as (q, _r):\n    pass\nprint(q)\n", "with:tuple-target"),
+    ("from contextlib import nullcontext\nwith nullcontext((1, 2)) as (q, *_r):\n    pass\nprint(q)\n", "with:starred-target"),
+    ("from contextlib import nullcontext\nbox = {}\nwith nullcontext(1) as box[q]:\n    pass\nq = 1\n", "with:subscript-target-reads"),
+    ("from contextlib import nullcontext\nwith nullcontext(q := 1) as _r:\n    pass\nprint(q)\n", "with:context-walrus"),
+    ("from contextlib import nullcontext\nwith nullcontext(1) as q:\n    print(q)\n", "with:body-reads-target"),
+    ("from contextlib import nullcontext\nwith nullcontext(1):\n    q = 1\nprint(q)\n", "with:body-bind-then-read"),
+    ("from contextlib import nullcontext\nbox = {}\nwith nullcontext((1, 2)) as (q, box[q]):\n    pass\n", "with:target-reads-own-name"),
+    ("from contextlib import nullcontext\nbox = {}\nwith nullcontext(q := 1) as box[q]:\n    pass\n", "with:target-reads-context-walrus"),
+    ("from contextlib import nullcontext\nbox = {}\nq = 1\nwith nullcontext(1) as box[q]:\n    pass\n", "with:subscript-target-bound-before"),
+]
+# `type X = …` 的右邊延後求值：右邊提到後面才綁的名字不會在 module 層爆。3.12 才有這個語法。
+TYPE_ALIAS = [] if sys.version_info < (3, 12) else [
+    ("type q = int\nprint(q)\n", "type-alias:bind-then-read"),
+    ("print(q)\ntype q = int\n", "type-alias:read-before-bind"),
+    ("type _A = q\nq = 1\n", "type-alias:lazy-right-side"),
+    ("type _A[q] = list[q]\n", "type-alias:own-type-param"),
+    ("def _f[q](_a: q) -> q:\n    return _a\n", "type-param:function"),
+    ("class _C[q]:\n    pass\n", "type-param:class"),
+    ("class _C[q](list[q]):\n    _x: q\n", "type-param:class-base"),
+    ("def _f[q](_a=q):\n    return _a\n", "type-param:default-is-outside"),
+    ("def _f[q](_a: q):\n    return _a\nprint(q)\n", "type-param:not-a-module-name"),
+]
+
 KNOWN_FALSE_NEGATIVES = {label for _, label in INTRA_STATEMENT}
 
 executed = 0
@@ -194,7 +230,7 @@ for source, label in [
     differential(source, label)
 
 # --- path-sensitive / deferred / 結構性 / lazy annotation ---------------------
-for source, label in [*PATH_SENSITIVE, *STRUCTURAL, *LAZY_ANNOTATION]:
+for source, label in [*PATH_SENSITIVE, *STRUCTURAL, *LAZY_ANNOTATION, *CLASS_WALRUS, *WITH_BINDING, *TYPE_ALIAS]:
     differential(source, label)
 
 # --- 同一句之內 --------------------------------------------------------------
