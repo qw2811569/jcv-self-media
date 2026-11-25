@@ -524,6 +524,19 @@ class Resolve(StateCase):
         run(self, [FakeAdapter("a", {"claims": [claim(probability=0.9)]})], attempt=2)
         self.assertEqual(len(self.book.read()[0]), 2)
 
+    def test_question_without_code_counts_once_per_model_per_day(self):
+        # 沒代號的人工題：同一個模型同一天重跑，同一句只算一題；別家寫同一句、審查者各審各的，仍是不同題。
+        vague = claim(metric="manual", threshold=None, stock_code=None, condition="三星宣布停供", stance="neutral")
+        for attempt, chance in ((1, 0.6), (2, 0.9)):
+            run(self, [FakeAdapter("a", {"claims": [claim(), dict(vague, probability=chance)]})], attempt=attempt)
+        rows = [p for p in self.book.read()[0] if p["metric"] == "manual"]
+        self.assertEqual([p["probability"] for p in rows], [0.6])
+        self.book.check_runs()
+        run(self, [FakeAdapter("b", {"claims": [claim(stock_code="2382"), vague]})], attempt=3)
+        rows = [p for p in self.book.read()[0] if p["metric"] == "manual"]
+        self.assertEqual({p["forecaster"]["adapter"] for p in rows}, {"a", "b"})
+        self.assertEqual(len({p["question"] for p in rows}), 2)
+
     def test_replay_does_not_touch_live_rate(self):
         self.start(mode="replay")
         self.book.resolve(prices(self.UP), at("2026-11-26"))

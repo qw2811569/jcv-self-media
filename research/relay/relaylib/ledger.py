@@ -113,8 +113,9 @@ class Ledger:
             "role": role,
             "forecaster": forecaster,
             "claim_id": claim["claim_id"],
-            # 沒說在講誰的題目不跟別人共用：加上主張編號，審查者登記的是他審的那一題。
-            "question": condition_text(claim) + ("" if subject(claim) else "（%s）" % claim["claim_id"]),
+            # 沒說在講誰的題目不跟別人共用：加上出題的模型，審查者登記的是他審的那一題。
+            # 不用主張編號：編號每輪都變，同一個模型同日重跑同一句會重複計分。
+            "question": condition_text(claim) + ("" if subject(claim) else "（%s）" % claim["author"]["identity"]),
             "question_type": question_type(claim, registered.date().isoformat()),
             "stock_code": claim["stock_code"],
             "metric": claim["metric"],
