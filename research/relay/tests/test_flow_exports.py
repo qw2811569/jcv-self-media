@@ -684,6 +684,24 @@ class Resolve(StateCase):
             run(self, [FakeAdapter("a", {"claims": [claim()]})], attempt=2)
         self.assertEqual((caught.exception.code, caught.exception.detail), ("run_file_missing", receipt["run"]["run_id"]))
 
+    def test_every_file_of_a_round_is_checked_including_raw_answers(self):
+        two = [FakeAdapter("a", {"claims": [claim()]}, reviewer()), FakeAdapter("b", {"claims": [claim(stock_code="2382")]}, reviewer())]
+        receipt = run(self, two)
+        folder = self.state / "runs" / receipt["run"]["run_id"]
+        names = sorted(p.name for p in folder.iterdir() if p.name != "receipt.json")
+        self.assertEqual(names, sorted(receipt["files"]))
+        self.assertEqual([n for n in names if n.startswith("answer-")],
+                         ["answer-a-propose.json", "answer-a-review.json", "answer-b-propose.json", "answer-b-review.json"])
+        for name in names:
+            raw = (folder / name).read_bytes()
+            for damage, want in ((lambda f: f.write_bytes(raw + b" "), "run_file_changed"), (lambda f: f.unlink(), "run_file_missing")):
+                damage(folder / name)
+                with self.assertRaises(RelayError) as caught:
+                    run(self, [FakeAdapter("c", {"claims": [claim()]})], attempt=2)
+                self.assertEqual(caught.exception.code, want, name)
+                (folder / name).write_bytes(raw)
+        self.assertFalse(run(self, [FakeAdapter("c", {"claims": [claim()]})], attempt=2)["duplicate"])
+
     def test_live_time_is_taken_after_the_lock(self):
         made = [at(hour=10), at(hour=11)]
         with unittest.mock.patch.object(flow, "taipei_now", lambda: made[0]):

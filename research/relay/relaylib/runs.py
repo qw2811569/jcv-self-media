@@ -22,7 +22,9 @@ def load(state_dir, run_id):
             raw = (run_dir / name).read_bytes()
             if sha256(raw) != digest:
                 raise RelayError("run_file_changed", run_id + "/" + name)
-            loaded[name] = (jsjson.loads(raw), len(raw), digest)
+            # 各家原始回覆只核指紋：內容不可信，後面的步驟也不讀它。
+            if not name.startswith("answer-"):
+                loaded[name] = (jsjson.loads(raw), len(raw), digest)
     except OSError:
         raise RelayError("run_file_missing", run_id) from None
     return receipt, loaded

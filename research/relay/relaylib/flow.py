@@ -137,12 +137,13 @@ def _execute(work, run_packet, excluded, parent, adapters, config, book, pin, tr
 
     # 盲寫：每家拿同一個 packet，彼此看不到；平行送出。
     answers = _parallel([lambda a=a: a.propose(packet) for a in adapters])
-    claims, stages, voided = [], [], []
+    claims, stages, voided, hashes = [], [], [], {}
     for adapter, got in zip(adapters, answers):
         usable = _usable(got)
         row = dict(_stage(adapter, got), stage="propose", claims=0, voided=0)
         if usable:
-            write_atomic(work / ("answer-%s-propose.json" % adapter.name), jsjson.pretty(got["payload"]))
+            name = "answer-%s-propose.json" % adapter.name
+            hashes[name] = write_atomic(work / name, jsjson.pretty(got["payload"]))
             try:
                 good, void = contract.parse_propose(got["payload"], run_packet, pin, registered_on, codes)
             except (RelayError, TypeError, ValueError, KeyError, RecursionError) as error:
@@ -187,7 +188,8 @@ def _execute(work, run_packet, excluded, parent, adapters, config, book, pin, tr
         usable = _usable(got)
         row = dict(_stage(adapter, got), stage="review", role=role, reviews=0)
         if usable:
-            write_atomic(work / ("answer-%s-review.json" % adapter.name), jsjson.pretty(got["payload"]))
+            name = "answer-%s-review.json" % adapter.name
+            hashes[name] = write_atomic(work / name, jsjson.pretty(got["payload"]))
             try:
                 parsed = contract.parse_review(got["payload"], labels)
             except (RelayError, TypeError, ValueError, KeyError, RecursionError) as error:
@@ -221,7 +223,6 @@ def _execute(work, run_packet, excluded, parent, adapters, config, book, pin, tr
     predictions = [p for p in predictions if not (p["question_key"] in seen or seen.add(p["question_key"]))]
 
     body = {"schema": "relay-claims/v1", "run": run, "claims": claims, "voided": voided}
-    hashes = {}
     # 快照跟著這一輪存：之後 P4 換判斷包，這輪導出的列還是對當時那一版。
     for name, value in (("packet.json", run_packet), ("pin.json", pin), ("claims.json", body),
                         ("predictions.json", predictions)):
