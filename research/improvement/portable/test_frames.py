@@ -1012,9 +1012,20 @@ class ResearchReportTests(unittest.TestCase):
                     issues, _, _, _ = report_frames.scan_coverage(path, None, 57)
                     review, = (row for row in issues if row["code"] == "G6.coverage_ledger_count_review")
                     self.assertEqual(review["ids"], ["R0e"])
-            path.write_text(coverage.replace(old, "起建驗收. 57 筆 ledger 過 validator", 1))
-            issues, _, _, _ = report_frames.scan_coverage(path, None, 57)
-            self.assertFalse(any(row["check"] == "G6" and row["ids"] == ["R0e"] for row in issues), issues)
+            # RS-50 第三輪 Not proven：一般英文句點加空格就是分句，後面的合法筆數不該送人工。
+            for candidate in ("起建驗收. 57", "已通過檢查. 57", "起建驗收：57", "checked by validator. 57"):
+                with self.subTest(candidate=candidate):
+                    path.write_text(coverage.replace(old, candidate + " 筆 ledger 過 validator", 1))
+                    issues, _, _, _ = report_frames.scan_coverage(path, None, 57)
+                    self.assertFalse(any(row["check"] == "G6" and row["ids"] == ["R0e"] for row in issues), issues)
+                    issues, _, _, _ = report_frames.scan_coverage(path, None, 58)
+                    self.assertIn("G6.coverage_ledger_count_mismatch", {row["code"] for row in issues if row["ids"] == ["R0e"]})
+            # 句點緊接數字、沒有空格，或前面就是數字，可能是小數或範圍，仍交人工。
+            for candidate in ("已通過檢查.57", "53. 57", "53 . 57", "約. 5 至 57"):
+                with self.subTest(candidate=candidate):
+                    path.write_text(coverage.replace(old, candidate + " 筆 ledger 過 validator", 1))
+                    issues, _, _, _ = report_frames.scan_coverage(path, None, 57)
+                    self.assertIn("G6.coverage_ledger_count_review", {row["code"] for row in issues if row["ids"] == ["R0e"]})
 
     def test_real_6862_explicit_ledger_count_requires_one_integer(self):
         # 第四輪 reviewer 改寫 6862 R0e 的欄位，約 53 和 57 / 53 都曾誤過交件。

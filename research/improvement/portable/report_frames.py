@@ -16,9 +16,10 @@ PHASE_STATES = {"PASS", "ACCEPTED-PARTIAL", "BLOCKED", "PASS-for-P8-entry"}
 SUBJECT_HEADERS = {"對象", "公司", "subject", "entity"}
 SEPARATOR = re.compile(r":?-{3,}:?")
 UNREADABLE_DIGIT = "\ufffd"
-TALLY_NUMBER = re.compile(r"(?:起建驗收(?::[ \t]*|\.[ \t]+))?([0-9]+)")
+TALLY_NUMBER = re.compile(r"(?:起建驗收:[ \t]*)?([0-9]+)")
 LEDGER_TALLY = re.compile(r"筆\s+ledger\s+過\s+validator(?![A-Za-z0-9_])")
-TALLY_SEPARATOR = re.compile(r"[。;]")
+# 英文句點要接空白、前面不是數字才算分句；「53. 57」可能是小數或範圍，留給人工。
+TALLY_SEPARATOR = re.compile(r"[。;]|(?<![\s0-9])\.[ \t]+")
 COUNT_DECLARATION = re.compile(r"(?<![A-Za-z0-9_])ledger_count[ \t]*:")
 PURE_COUNT = re.compile(r"[0-9]+")
 # 中文數量只辨認字面記號並交人工，沒有換算或自動認定相符的路徑。

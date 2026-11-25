@@ -86,7 +86,7 @@
 | --- | --- |
 | `G1.value_conflict`、`G1.unit_conflict`、`G1.denominator_conflict`、`G1.methodology_conflict` | 同一（entity、metric、period）在 F1 事實、F2 輸入、F3 基準之間出現不同值、不能換算的單位、不同分母或不同方法。entity 有股票代號就用代號對；已知尺度（元／仟元／百萬元、股／張）先換算再比。 |
 | `G2.confirmed_shared_origin`、`G2.duplicate_sources` | 跨整批把 origin 併成等價類（同 origin_id、同正規化網址〔去 www、fragment、utm 參數〕、同內容指紋、別筆宣告的上游 origin）；`confirmed` 併完不足兩類就報。單筆 F1 看得到的同定位已由 F1 擋，這裡只報整批才看得出的。 |
-| `G3.dangling_ref`、`G3.dangling_gap_ref`、`G3.gap_not_covering_claim`、`G3.cites_closed_gap`、`G3.gap_filled_not_closed`、`G3.duplicate_id` | 引用不存在的 claim／缺口、checkpoint finding 掛錯缺口代號，或引用已關閉的缺口。通過 frame 檢查的 `confirmed` 補件已用 `resolves` 指向 F5，或覆蓋表已把該必答項各對象都標成 `done`，缺口仍開著就要求結案或說明。 |
+| `G3.dangling_ref`、`G3.dangling_gap_ref`、`G3.gap_not_covering_claim`、`G3.cites_closed_gap`、`G3.gap_filled_not_closed`、`G3.duplicate_id` | 引用不存在的 claim／缺口、checkpoint finding 掛錯缺口代號，或引用已關閉的缺口。通過 frame 檢查、沒有標明待核或有矛盾的 `confirmed` 補件已用 `resolves` 指向 F5，或覆蓋表已把該必答項各對象都標成 `done`，缺口仍開著就要求結案或說明。 |
 
 ## 4. 既有格式怎麼轉成 frame（adapter）
 
@@ -118,7 +118,7 @@ RS-50 的三項負件取自 RS-47 第五輪 proof（`frame-f4-f5-g4-g5-g6-pro-65
 | --- | --- |
 | F4 事件 | F1 欄位加 `instrument / amount / conditions / stage / recognition`。欄位與 `intent / proposed / definitive / approved / closed / recognized` 沿用 `validate_ledger.py`。金額須填實值、揭露情況或適用性，單寫幣別或資料型別會報 `F4.amount_unit_only`。 |
 | F5 缺口 | `frame / id / requirement_id / affected_claims / reason / trigger / status / resolved_by / value`。未補齊用 `open` 配 `value: null` 和 `resolved_by: null`。結案用 `closed`，`resolved_by` 指向同批通過來源檢查的 `confirmed` 事實或事件，補件的 `resolves` 要明列該缺口 ID。回原件核實後，在補件的 F1／F4 或帳本列填 `verification_status: "verified"`。補件缺定位、缺核實狀態、有待核依賴，或覆蓋表仍標不可得時，`F5.verified_resolution_required` 會要求人工核對，`open_gaps` 保留缺口，下游仍須降級。`affected_claims` 列受影響的主張，來源效期等未掛主張的缺口須明寫 `scope: "non-claim"` 才可留空。第一批的 `gap` 可供 G3 重跑舊批次。 |
-| G4 未知傳播 | `depends_on`、算式的輸入、預測的基準與 F5 的 `affected_claims` 都可把未知傳到下一筆。明列 `verification_status: "unverified"` 或 `"contradicted"`、依賴缺件、已降級的中間項，都會讓依賴它的結論繼續降級。F5 結案沿整條依賴鏈檢查，僅宣告在批次外存在的 ID 不能補結案缺件。正文或 `claim:<id>` 對照引用 `unverified` 主張或未補齊的要求時，把 `〔單源〕`、`〔待確認〕` 等標記放在該次引用旁。`coverage.md` 的不可得格也要有對應的 F5，並將所屬 Phase 標為 `ACCEPTED-PARTIAL` 或 `BLOCKED`。舊矩陣的 `Phase / 終態` 表頭也可讀。 |
+| G4 未知傳播 | `depends_on`、算式的輸入、預測的基準與 F5 的 `affected_claims` 都可把未知傳到下一筆。明列 `verification_status: "unverified"` 或 `"contradicted"`、依賴缺件、已降級的中間項，都會讓依賴它的結論繼續降級。F5 結案沿整條依賴鏈檢查，僅宣告在批次外存在的 ID 不能補結案缺件。補件沒過單筆檢查、被推翻、沒核實或靠批次外缺件撐著時，引用它的結論和它一路依賴的那幾筆都要降級；補件本身站得住、只是沒指回缺口的不算。正文或 `claim:<id>` 對照引用 `unverified` 主張或未補齊的要求時，把 `〔單源〕`、`〔待確認〕` 等標記放在該次引用旁。`coverage.md` 的不可得格也要有對應的 F5，並將所屬 Phase 標為 `ACCEPTED-PARTIAL` 或 `BLOCKED`。舊矩陣的 `Phase / 終態` 表頭也可讀。 |
 | G5 敘事對表 | 以原句定位綁定數字、單位與一筆對照來源，才用精確數值比對。來源可用 `lock:<key>`、`claim:<id>` 的結構化值，或 Markdown 表指定格。表格單位讀欄名括號或格值，兩者矛盾時交人核對。確定不符報 `G5.narrative_value_mismatch`。沒有對照、其餘數字未對上、單位不能比，或命中複雜寫法，均報 `G5.manual_check_required`（需人工核對），同樣擋交件。 |
 | G6 覆蓋對帳 | `--scope` 裡的必答項逐一對 `coverage.md` 的 `req_id` 和對象。每格須有處置及證據或理由。讀 `sources.md` 的 `ledger_count` 對帳本筆數，也會報矩陣中的明列帳本筆數不符。缺獨立必答清單會報 `G6.requirement_inventory_missing`，因為只有矩陣無從知道哪一整列漏抄。 |
 
@@ -126,7 +126,7 @@ RS-50 的三項負件取自 RS-47 第五輪 proof（`frame-f4-f5-g4-g5-g6-pro-65
 
 正文的中文數字金額或數量（如「兩億」、「一萬七」）一律列「需人工核對」，附原文與行號。一筆有阿拉伯數字和 `億元` 等單位的對照照常比對，仍須用完整的字面值和明確來源。
 
-證據欄明寫 `ledger_count:` 時，冒號後只收一串 ASCII 數字 `0–9`。舊矩陣的「筆 ledger 過 validator」也會核對同一分句的筆數，放在證據欄中段時請以分號或中文句號分開。筆數前若有標籤，只認「起建驗收」加冒號或加英文句點與空格。遇到其他前綴、範圍、多個數字、上標、下標或全形數字就交人工。G5 的正文、表格和鎖定值也會保留數字原形，上標等非 ASCII 數字交人工處理。
+證據欄明寫 `ledger_count:` 時，冒號後只收一串 ASCII 數字 `0–9`。舊矩陣的「筆 ledger 過 validator」也會核對同一分句的筆數，放在證據欄中段時請以分號、中文句號，或英文句點加空格分開；英文句點前面若是數字（像「53. 57」），可能是小數或範圍，不當分句。筆數前若有標籤，只認「起建驗收」加冒號。遇到其他前綴、範圍、多個數字、上標、下標或全形數字就交人工。G5 的正文、表格和鎖定值也會保留數字原形，上標等非 ASCII 數字交人工處理。
 
 `--body` 可重複。把本次要交的 Markdown 正文及 HTML／PDF 的實際純文字匯出都列入。路徑以 repo 根為準。正文每段若含數字就納入，日期、代號、範圍或中文數字仍可能需要人核，工具不會從別處出現相同數字就推成一致。
 
