@@ -23,7 +23,7 @@ TALLY_PERIOD = re.compile(r"\.[ \t]+")
 # 英文句點前面有數字，或是縮寫、範圍用語，就可能是「53 vs. 57」「approx. 57」，不當分句，整段交人工。
 TALLY_NOT_A_SENTENCE = re.compile(
     r"[0-9\ufffd]|[零〇一二兩三四五六七八九十百千萬壹貳參肆伍陸柒捌玖拾佰仟]{2,}"
-    r"|(?:\b(?:vs|approx|ca|cf|est|no|nos|min|max|avg|incl|excl|etc|over|under|about|up to|at least|at most)|[至約近逾]|至多|至少|超過|不到|上限|下限)\s*\Z",
+    r"|(?:(?<![A-Za-z])(?:vs|approx|ca|cf|est|no|nos|min|max|avg|incl|excl|etc|over|under|about|up to|at least|at most|more than|less than|between)|[至約近逾]|至多|至少|超過|不到|上限|下限)\s*\Z",
     re.IGNORECASE)
 COUNT_DECLARATION = re.compile(r"(?<![A-Za-z0-9_])ledger_count[ \t]*:")
 PURE_COUNT = re.compile(r"[0-9]+")
