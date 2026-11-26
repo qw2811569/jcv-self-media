@@ -100,6 +100,10 @@ class AutorunTests(unittest.TestCase):
         cls.fake = str(fake)
 
     def setUp(self):
+        # 假 CLI 用的是合成新包，不是已交付的 0.1.0。
+        published = mock.patch.object(projection, "PUBLISHED_SOURCES", {})
+        published.start()
+        self.addCleanup(published.stop)
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.repo = Path(self.tmp.name) / "repo"

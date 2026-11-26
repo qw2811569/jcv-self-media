@@ -21,6 +21,11 @@ AREA = "research/improvement/pilot-v2/"
 PACKAGE = "jcv-pilot-a"
 VERSION = "0.1.0"
 SOURCE_VERSION = "pilot-a-" + VERSION
+PUBLISHED_SOURCES = {
+    "0.1.0": ("a5ecb2a327ee882eac588ad30da29fea9db61c80",
+              "b94ec2d9297ed49ad995a9bb792f8576e5538916"),
+}
+HISTORICAL_MAINLINE = "refs/remotes/origin/research/entry-20261112"
 SCHEMA = "rs.pilot-checkpoint/v1"
 CLAIMS = [f"RS24-A-{i:02d}" for i in range(1, 7)]
 SHARE_FIELDS = {"id", "purpose", "companies", "public_question", "public_sources", "minimal_summary"}
@@ -77,7 +82,7 @@ def template(projection, *, direction="claude-to-chatgpt"):
 
 def assemble(repo, revision):
     commit = build.check_source(repo, revision, SOURCE_VERSION)
-    # 與通用 builder 一樣：匯出程式與模板必須先進 entry，再從同一版執行。
+    # 與通用 builder 一樣：新匯出程式與模板必須先進 main，再從同一版執行。
     for path in CODE:
         if build.read_source(repo, commit, path) != (ROOT / path).read_bytes():
             raise ValueError("builder_source_version_mismatch")
@@ -169,13 +174,37 @@ def assemble(repo, revision):
             "package.zip": package, "release-receipt.json": intake.encoded(receipt)}
 
 
+def check_published_source(repo, receipt):
+    version = receipt["package_version"]
+    commit, tag_object = PUBLISHED_SOURCES[version]
+    tag = f"portable-src/pilot-a-{version}-candidate"
+    ref = f"refs/tags/{tag}"
+    if (receipt["source_commit_sha"], receipt["source_tag"], receipt["source_tag_object_sha"]) != (commit, tag, tag_object):
+        raise ValueError("published_source_mismatch")
+    try:
+        if (build.git(repo, "cat-file", "-t", ref).strip() != b"tag"
+                or build.git(repo, "rev-parse", ref).decode().strip() != tag_object
+                or build.source_commit(repo, ref) != commit):
+            raise ValueError("published_source_mismatch")
+    except subprocess.CalledProcessError:
+        raise ValueError("published_source_tag_missing") from None
+    try:
+        build.git(repo, "merge-base", "--is-ancestor", commit, HISTORICAL_MAINLINE)
+    except subprocess.CalledProcessError:
+        raise ValueError(f"published_source_not_on_historical_mainline: {HISTORICAL_MAINLINE}") from None
+    return commit
+
+
 def assemble_pinned(repo, revision):
+    return _rebuild_from_source(repo, build.check_source(repo, revision, SOURCE_VERSION))
+
+
+def _rebuild_from_source(repo, commit):
     """工作樹程式已前進（例如收件端新增平台值）時，改用來源 commit 內固定的 builder 重建。
 
     與 build.verify_delivery 載入歷史 builder 同一作法：先過來源 tag／主線 gate，只從該 Git commit 的
     普通檔案取四個 builder 檔，暫時換掉已載入模組，用完還原；不執行來件或交付物提供的程式。
     """
-    commit = build.check_source(repo, revision, SOURCE_VERSION)
     names = ("build", "intake", "pilot", "pilot_projection")
     with tempfile.TemporaryDirectory() as tmp:
         base = Path(tmp)
@@ -205,11 +234,15 @@ def verify(directory, repo=ROOT):
     if directory.is_symlink() or any(p.is_symlink() for p in directory.rglob("*")):
         raise ValueError("release_symlink")
     receipt = json.loads((directory / "release-receipt.json").read_bytes())
-    if (receipt["package_id"], receipt["package_version"]) != (PACKAGE, VERSION):
+    version = receipt["package_version"]
+    if receipt["package_id"] != PACKAGE or (version != VERSION and version not in PUBLISHED_SOURCES):
         raise ValueError("release_version")
-    # 新建包仍要求工作樹程式＝來源版本（assemble 的 gate 不放寬）；只有驗證已發佈的包才改用固定 builder。
-    commit = build.check_source(repo, receipt["source_commit_sha"], SOURCE_VERSION)
-    expected = (assemble_pinned if builder_drifted(repo, commit) else assemble)(repo, commit)
+    if version in PUBLISHED_SOURCES:
+        # 舊包保留原主線檢查；不另外要求該來源已進現在的 main。
+        expected = _rebuild_from_source(repo, check_published_source(repo, receipt))
+    else:
+        commit = build.check_source(repo, receipt["source_commit_sha"], SOURCE_VERSION)
+        expected = (_rebuild_from_source if builder_drifted(repo, commit) else assemble)(repo, commit)
     if {p.relative_to(directory).as_posix() for p in directory.rglob("*") if p.is_file()} != set(expected):
         raise ValueError("release_files")
     if any((directory / p).read_bytes() != raw for p, raw in expected.items()):

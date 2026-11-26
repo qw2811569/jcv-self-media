@@ -10,6 +10,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import build
 import intake
@@ -46,6 +47,10 @@ class PilotProjectionTests(unittest.TestCase):
         git(cls.base, "tag", "-a", "portable-src/" + projection.SOURCE_VERSION + "-candidate", "-m", "fixture source")
 
     def setUp(self):
+        # 合成測試不是已交付的 0.1.0，驗證走新包的 origin/main 路徑。
+        published = patch.object(projection, "PUBLISHED_SOURCES", {})
+        published.start()
+        self.addCleanup(published.stop)
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.repo = Path(self.tmp.name) / "repo"
@@ -288,6 +293,31 @@ class PilotProjectionTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             projection.verify(release, repo)
         self.assertTrue(all(sys.modules[name] is module for name, module in before.items()))
+
+
+class PublishedPilotTests(unittest.TestCase):
+    def test_verify_published_release_requires_historical_ref_even_with_main_and_correct_tag(self):
+        release = build.ROOT / projection.AREA / "releases/0.1.0-candidate"
+        receipt = json.loads((release / "release-receipt.json").read_bytes())
+        tag = "refs/tags/" + receipt["source_tag"]
+        old_ref = "refs/remotes/origin/research/entry-20261112"
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            git(repo, "init", "-q")
+            # 用整併工作樹的 HEAD 模擬合併後的 main，只匯入 main 與正確 tag。
+            git(repo, "fetch", "-q", "--no-tags", str(build.ROOT), "HEAD:refs/remotes/origin/main", f"{tag}:{tag}")
+            git(repo, "merge-base", "--is-ancestor", receipt["source_commit_sha"], "refs/remotes/origin/main")
+            self.assertEqual(git(repo, "rev-parse", tag), receipt["source_tag_object_sha"])
+            self.assertEqual(git(repo, "for-each-ref", "--format=%(refname)", "refs/remotes"), "refs/remotes/origin/main")
+            with self.assertRaisesRegex(ValueError, "published_source_not_on_historical_mainline"):
+                projection.verify(release, repo)
+            git(repo, "fetch", "-q", "--no-tags", str(build.ROOT), f"{old_ref}:{old_ref}")
+            git(repo, "update-ref", "-d", "refs/remotes/origin/main")
+            self.assertEqual(projection.verify(release, repo), receipt)
+            git(repo, "tag", "-d", receipt["source_tag"])
+            git(repo, "tag", "-a", receipt["source_tag"], "-m", "replacement", receipt["source_commit_sha"])
+            with self.assertRaisesRegex(ValueError, "published_source_mismatch"):
+                projection.verify(release, repo)
 
 
 if __name__ == "__main__":

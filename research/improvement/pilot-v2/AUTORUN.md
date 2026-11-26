@@ -6,7 +6,16 @@
 
 ## 一條命令
 
-在含研究層的 `main` checkout 根目錄執行；`claude`、`codex` 已登入，`portable-src/pilot-a-0.1.0-candidate` tag 與完整的 `origin/main` 歷史已抓取（缺了收件 gate 會拒絕，不要補假的）。若使用 RS-61 前的 checkout 重播，須抓取該版 builder 檢查的舊研究分支。
+在含研究層的 `main` checkout 根目錄執行，`claude`、`codex` 須已登入。已發布的 `jcv-pilot-a 0.1.0` 仍用舊研究分支驗證來源；只抓 `main` 和 tag 不夠，CLI 重跑與 checkpoint 收件都需要下列舊 ref。新 pilot 製包則用 `origin/main`。
+
+```bash
+if [ "$(git rev-parse --is-shallow-repository)" = true ]; then
+  git fetch --unshallow origin
+fi
+git fetch --no-tags origin refs/heads/research/entry-20261112:refs/remotes/origin/research/entry-20261112
+git fetch --no-tags origin refs/tags/portable-src/pilot-a-0.1.0-candidate:refs/tags/portable-src/pilot-a-0.1.0-candidate
+python3 research/improvement/portable/pilot_projection.py verify --output research/improvement/pilot-v2/releases/0.1.0-candidate
+```
 
 ```bash
 python3 research/improvement/portable/pilot_autorun.py --dry-run     # 先看將執行的命令，不呼叫任何 CLI、不寫檔

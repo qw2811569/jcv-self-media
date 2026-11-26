@@ -60,6 +60,9 @@ RS-21 保留既有 commit／tree／包 bytes／receipt，另用下列 tags 保�
 以另案核准的下一版為例，以下 `<主線來源完整SHA>` 必須替換為步驟一的實際來源：
 
 ```bash
+if [ "$(git rev-parse --is-shallow-repository)" = true ]; then
+  git fetch --unshallow origin
+fi
 git fetch --no-tags origin refs/heads/main:refs/remotes/origin/main
 git merge-base --is-ancestor <主線來源完整SHA> refs/remotes/origin/main
 git tag -a portable-src/0.2.0-candidate <主線來源完整SHA> -m '固定 0.2.0 candidate 來源，禁止移動或刪除'
@@ -75,6 +78,6 @@ builder 不自行連網或推 tag；維護者必須先完成推送與讀回。�
 
 製包測試已接入 `npm run verify:research`，因此既有 CI 也會執行；CI 的 checkout 設定 `fetch-depth: 0`，並明確抓 `refs/tags/portable-src/*`，才能取得主線之外的舊來源；不能只用主線全歷史推論它包含 task commit。
 
-從 shallow clone 模擬 CI 時，若 `git rev-parse --is-shallow-repository` 為 `true`，先跑 `git fetch --unshallow origin`。完整 `verify:research` 的 forecast registry gate 需要完整歷史，製包測試也會從固定的 RS-57 commit 重建已交付的網站附件。再跑 `git fetch --no-tags origin 'refs/tags/portable-src/*:refs/tags/portable-src/*'`，確保取得舊版固定來源。接頭收據直接列已交付檔案的 SHA，操作者不用重建未交付的中間 ZIP。
+從 shallow clone 模擬 CI 時，若 `git rev-parse --is-shallow-repository` 為 `true`，先跑 `git fetch --unshallow origin`。接著明抓 `git fetch --no-tags origin refs/heads/main:refs/remotes/origin/main`，因為單分支 clone 補完歷史也不一定會取得 `origin/main`。完整 `verify:research` 的 forecast registry gate 需要完整歷史，製包測試也會從固定的 RS-57 commit 重建已交付的網站附件。再跑 `git fetch --no-tags origin 'refs/tags/portable-src/*:refs/tags/portable-src/*'`，並依 [CLI 重跑操作卡](../pilot-v2/AUTORUN.md)明抓舊研究分支，供已發布的 `jcv-pilot-a 0.1.0` 驗證。接頭收據直接列已交付檔案的 SHA，操作者不用重建未交付的中間 ZIP。
 
 去敏靠明列來源與精確摘錄，加已知秘密／絕對路徑樣式掃描；不碰私密原件作反向比對，所以不把掃描說成任意秘密不存在的全稱證明。包內沒有開發執行程式、研究原件或暗考內容。正式隔離、平台原生載入、完整研究、教訓採用及改善均未證。
