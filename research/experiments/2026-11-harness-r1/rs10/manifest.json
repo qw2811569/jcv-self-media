@@ -1,0 +1,49 @@
+{
+  "package_id": "2026-11-harness-r1-rs10-draft",
+  "version": "0.3.0-draft",
+  "status": "candidate",
+  "validation_result": "BLOCKED_TOOL_BOUNDARY",
+  "spec_source": {
+    "repo": "qw2811569/jcv-self-media",
+    "commit": "01222f8ddf8046fb01cd8f10f42106d345804b32",
+    "path": "research/docs/harness-evolution/portable-design.md",
+    "sections": [
+      "3.1",
+      "3.2",
+      "3.4"
+    ],
+    "sha256": "c4bf8d1b7f6547a942ef77b2c88005a42b94afcdba1d278627599f59cd55e4c9"
+  },
+  "files": [
+    {
+      "path": "START-HERE.md",
+      "sha256": "636668afcef6523983398dbae2885eab7dd2d829421c019ba848c289c7ff1066"
+    },
+    {
+      "path": "method-card.md",
+      "sha256": "63d459d148f02a2c16222b1e4909d42d647a15d9830997f9449f1cd4456ecf5f"
+    },
+    {
+      "path": "rules-reference.md",
+      "sha256": "a343c51e91de97177371b36cf2682918a96794c170c760da1907a8056cc4e9b7"
+    },
+    {
+      "path": "self-check.md",
+      "sha256": "e95a115eb03d325484f6b43c1de08359f2f80df07419321bf5a8debde6fcde92"
+    },
+    {
+      "path": "output-template.md",
+      "sha256": "75b3b045b30ff85e26c620f31f802feee2b14e9c174d39cd2f08b4d6148778d3"
+    },
+    {
+      "path": "release-notes.md",
+      "sha256": "e254c4287cd612e6b57de733128b264cc2cba8b59e002ad6d5256b0e01ccd76b"
+    }
+  ],
+  "released": false,
+  "claude_chatgpt_load_tested": false,
+  "lesson_candidates": [],
+  "originals_included": false,
+  "hidden_answers_included": false,
+  "scope": "候選文字卡邏輯格式；無同源發布器／平台接頭；不取代PLAYBOOK、不散發原件、不將收據交給executor"
+}

@@ -1,0 +1,1305 @@
+[
+  {
+    "id": "financial-3231-2026Q1",
+    "group": "financial",
+    "code": "3231",
+    "period": "2026Q1",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3231&SYEAR=2026&SSEASON=1&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "financial-3231-2026Q2",
+    "group": "financial",
+    "code": "3231",
+    "period": "2026Q2",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3231&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "financial-3231-2026Q3",
+    "group": "financial",
+    "code": "3231",
+    "period": "2026Q3",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3231&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "company-3231",
+    "group": "company",
+    "code": "3231",
+    "dump": "json",
+    "url": "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=3231",
+    "status": "lookup-only-not-evidence"
+  },
+  {
+    "id": "calendar-3231-11601",
+    "group": "calendar",
+    "code": "3231",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=3231&year=116&month=01"
+  },
+  {
+    "id": "calendar-3231-11602",
+    "group": "calendar",
+    "code": "3231",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=3231&year=116&month=02"
+  },
+  {
+    "id": "calendar-3231-11603",
+    "group": "calendar",
+    "code": "3231",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=3231&year=116&month=03"
+  },
+  {
+    "id": "financial-2345-2026Q1",
+    "group": "financial",
+    "code": "2345",
+    "period": "2026Q1",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2345&SYEAR=2026&SSEASON=1&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "financial-2345-2026Q2",
+    "group": "financial",
+    "code": "2345",
+    "period": "2026Q2",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2345&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "financial-2345-2026Q3",
+    "group": "financial",
+    "code": "2345",
+    "period": "2026Q3",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2345&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "company-2345",
+    "group": "company",
+    "code": "2345",
+    "dump": "json",
+    "url": "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=2345",
+    "status": "lookup-only-not-evidence"
+  },
+  {
+    "id": "calendar-2345-11601",
+    "group": "calendar",
+    "code": "2345",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=2345&year=116&month=01"
+  },
+  {
+    "id": "calendar-2345-11602",
+    "group": "calendar",
+    "code": "2345",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=2345&year=116&month=02"
+  },
+  {
+    "id": "calendar-2345-11603",
+    "group": "calendar",
+    "code": "2345",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=2345&year=116&month=03"
+  },
+  {
+    "id": "financial-3017-2026Q1",
+    "group": "financial",
+    "code": "3017",
+    "period": "2026Q1",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3017&SYEAR=2026&SSEASON=1&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "financial-3017-2026Q2",
+    "group": "financial",
+    "code": "3017",
+    "period": "2026Q2",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3017&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "financial-3017-2026Q3",
+    "group": "financial",
+    "code": "3017",
+    "period": "2026Q3",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3017&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "company-3017",
+    "group": "company",
+    "code": "3017",
+    "dump": "json",
+    "url": "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=3017",
+    "status": "lookup-only-not-evidence"
+  },
+  {
+    "id": "calendar-3017-11601",
+    "group": "calendar",
+    "code": "3017",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=3017&year=116&month=01"
+  },
+  {
+    "id": "calendar-3017-11602",
+    "group": "calendar",
+    "code": "3017",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=3017&year=116&month=02"
+  },
+  {
+    "id": "calendar-3017-11603",
+    "group": "calendar",
+    "code": "3017",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=3017&year=116&month=03"
+  },
+  {
+    "id": "financial-2344-2026Q1",
+    "group": "financial",
+    "code": "2344",
+    "period": "2026Q1",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2344&SYEAR=2026&SSEASON=1&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "financial-2344-2026Q2",
+    "group": "financial",
+    "code": "2344",
+    "period": "2026Q2",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2344&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "financial-2344-2026Q3",
+    "group": "financial",
+    "code": "2344",
+    "period": "2026Q3",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2344&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "company-2344",
+    "group": "company",
+    "code": "2344",
+    "dump": "json",
+    "url": "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=2344",
+    "status": "lookup-only-not-evidence"
+  },
+  {
+    "id": "calendar-2344-11601",
+    "group": "calendar",
+    "code": "2344",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=2344&year=116&month=01"
+  },
+  {
+    "id": "calendar-2344-11602",
+    "group": "calendar",
+    "code": "2344",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=2344&year=116&month=02"
+  },
+  {
+    "id": "calendar-2344-11603",
+    "group": "calendar",
+    "code": "2344",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=2344&year=116&month=03"
+  },
+  {
+    "id": "financial-6213-2026Q1",
+    "group": "financial",
+    "code": "6213",
+    "period": "2026Q1",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6213&SYEAR=2026&SSEASON=1&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "financial-6213-2026Q2",
+    "group": "financial",
+    "code": "6213",
+    "period": "2026Q2",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6213&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "financial-6213-2026Q3",
+    "group": "financial",
+    "code": "6213",
+    "period": "2026Q3",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6213&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "company-6213",
+    "group": "company",
+    "code": "6213",
+    "dump": "json",
+    "url": "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=6213",
+    "status": "lookup-only-not-evidence"
+  },
+  {
+    "id": "calendar-6213-11601",
+    "group": "calendar",
+    "code": "6213",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=6213&year=116&month=01"
+  },
+  {
+    "id": "calendar-6213-11602",
+    "group": "calendar",
+    "code": "6213",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=6213&year=116&month=02"
+  },
+  {
+    "id": "calendar-6213-11603",
+    "group": "calendar",
+    "code": "6213",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=6213&year=116&month=03"
+  },
+  {
+    "id": "financial-6442-2026Q1",
+    "group": "financial",
+    "code": "6442",
+    "period": "2026Q1",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6442&SYEAR=2026&SSEASON=1&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "financial-6442-2026Q2",
+    "group": "financial",
+    "code": "6442",
+    "period": "2026Q2",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6442&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "financial-6442-2026Q3",
+    "group": "financial",
+    "code": "6442",
+    "period": "2026Q3",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6442&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "company-6442",
+    "group": "company",
+    "code": "6442",
+    "dump": "json",
+    "url": "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=6442",
+    "status": "lookup-only-not-evidence"
+  },
+  {
+    "id": "calendar-6442-11601",
+    "group": "calendar",
+    "code": "6442",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=6442&year=116&month=01"
+  },
+  {
+    "id": "calendar-6442-11602",
+    "group": "calendar",
+    "code": "6442",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=6442&year=116&month=02"
+  },
+  {
+    "id": "calendar-6442-11603",
+    "group": "calendar",
+    "code": "6442",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=6442&year=116&month=03"
+  },
+  {
+    "id": "financial-3661-2026Q1",
+    "group": "financial",
+    "code": "3661",
+    "period": "2026Q1",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3661&SYEAR=2026&SSEASON=1&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "financial-3661-2026Q2",
+    "group": "financial",
+    "code": "3661",
+    "period": "2026Q2",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3661&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "financial-3661-2026Q3",
+    "group": "financial",
+    "code": "3661",
+    "period": "2026Q3",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3661&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "company-3661",
+    "group": "company",
+    "code": "3661",
+    "dump": "json",
+    "url": "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=3661",
+    "status": "lookup-only-not-evidence"
+  },
+  {
+    "id": "calendar-3661-11601",
+    "group": "calendar",
+    "code": "3661",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=3661&year=116&month=01"
+  },
+  {
+    "id": "calendar-3661-11602",
+    "group": "calendar",
+    "code": "3661",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=3661&year=116&month=02"
+  },
+  {
+    "id": "calendar-3661-11603",
+    "group": "calendar",
+    "code": "3661",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=3661&year=116&month=03"
+  },
+  {
+    "id": "financial-6781-2026Q1",
+    "group": "financial",
+    "code": "6781",
+    "period": "2026Q1",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6781&SYEAR=2026&SSEASON=1&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "financial-6781-2026Q2",
+    "group": "financial",
+    "code": "6781",
+    "period": "2026Q2",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6781&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "financial-6781-2026Q3",
+    "group": "financial",
+    "code": "6781",
+    "period": "2026Q3",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6781&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "company-6781",
+    "group": "company",
+    "code": "6781",
+    "dump": "json",
+    "url": "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=6781",
+    "status": "lookup-only-not-evidence"
+  },
+  {
+    "id": "calendar-6781-11601",
+    "group": "calendar",
+    "code": "6781",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=6781&year=116&month=01"
+  },
+  {
+    "id": "calendar-6781-11602",
+    "group": "calendar",
+    "code": "6781",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=6781&year=116&month=02"
+  },
+  {
+    "id": "calendar-6781-11603",
+    "group": "calendar",
+    "code": "6781",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=6781&year=116&month=03"
+  },
+  {
+    "id": "financial-1560-2026Q1",
+    "group": "financial",
+    "code": "1560",
+    "period": "2026Q1",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=1560&SYEAR=2026&SSEASON=1&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "financial-1560-2026Q2",
+    "group": "financial",
+    "code": "1560",
+    "period": "2026Q2",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=1560&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "financial-1560-2026Q3",
+    "group": "financial",
+    "code": "1560",
+    "period": "2026Q3",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=1560&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "company-1560",
+    "group": "company",
+    "code": "1560",
+    "dump": "json",
+    "url": "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=1560",
+    "status": "lookup-only-not-evidence"
+  },
+  {
+    "id": "calendar-1560-11601",
+    "group": "calendar",
+    "code": "1560",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=1560&year=116&month=01"
+  },
+  {
+    "id": "calendar-1560-11602",
+    "group": "calendar",
+    "code": "1560",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=1560&year=116&month=02"
+  },
+  {
+    "id": "calendar-1560-11603",
+    "group": "calendar",
+    "code": "1560",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=1560&year=116&month=03"
+  },
+  {
+    "id": "financial-2330-2026Q1",
+    "group": "financial",
+    "code": "2330",
+    "period": "2026Q1",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2330&SYEAR=2026&SSEASON=1&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "financial-2330-2026Q2",
+    "group": "financial",
+    "code": "2330",
+    "period": "2026Q2",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2330&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "financial-2330-2026Q3",
+    "group": "financial",
+    "code": "2330",
+    "period": "2026Q3",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2330&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "company-2330",
+    "group": "company",
+    "code": "2330",
+    "dump": "json",
+    "url": "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=2330",
+    "status": "lookup-only-not-evidence"
+  },
+  {
+    "id": "calendar-2330-11601",
+    "group": "calendar",
+    "code": "2330",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=2330&year=116&month=01"
+  },
+  {
+    "id": "calendar-2330-11602",
+    "group": "calendar",
+    "code": "2330",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=2330&year=116&month=02"
+  },
+  {
+    "id": "calendar-2330-11603",
+    "group": "calendar",
+    "code": "2330",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=2330&year=116&month=03"
+  },
+  {
+    "id": "financial-3037-2026Q1",
+    "group": "financial",
+    "code": "3037",
+    "period": "2026Q1",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3037&SYEAR=2026&SSEASON=1&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "financial-3037-2026Q2",
+    "group": "financial",
+    "code": "3037",
+    "period": "2026Q2",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3037&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "financial-3037-2026Q3",
+    "group": "financial",
+    "code": "3037",
+    "period": "2026Q3",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3037&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "company-3037",
+    "group": "company",
+    "code": "3037",
+    "dump": "json",
+    "url": "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=3037",
+    "status": "lookup-only-not-evidence"
+  },
+  {
+    "id": "calendar-3037-11601",
+    "group": "calendar",
+    "code": "3037",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=3037&year=116&month=01"
+  },
+  {
+    "id": "calendar-3037-11602",
+    "group": "calendar",
+    "code": "3037",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=3037&year=116&month=02"
+  },
+  {
+    "id": "calendar-3037-11603",
+    "group": "calendar",
+    "code": "3037",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=3037&year=116&month=03"
+  },
+  {
+    "id": "financial-1519-2026Q1",
+    "group": "financial",
+    "code": "1519",
+    "period": "2026Q1",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=1519&SYEAR=2026&SSEASON=1&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "financial-1519-2026Q2",
+    "group": "financial",
+    "code": "1519",
+    "period": "2026Q2",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=1519&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "financial-1519-2026Q3",
+    "group": "financial",
+    "code": "1519",
+    "period": "2026Q3",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=1519&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "company-1519",
+    "group": "company",
+    "code": "1519",
+    "dump": "json",
+    "url": "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=1519",
+    "status": "lookup-only-not-evidence"
+  },
+  {
+    "id": "calendar-1519-11601",
+    "group": "calendar",
+    "code": "1519",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=1519&year=116&month=01"
+  },
+  {
+    "id": "calendar-1519-11602",
+    "group": "calendar",
+    "code": "1519",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=1519&year=116&month=02"
+  },
+  {
+    "id": "calendar-1519-11603",
+    "group": "calendar",
+    "code": "1519",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=1519&year=116&month=03"
+  },
+  {
+    "id": "financial-2404-2026Q1",
+    "group": "financial",
+    "code": "2404",
+    "period": "2026Q1",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2404&SYEAR=2026&SSEASON=1&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "financial-2404-2026Q2",
+    "group": "financial",
+    "code": "2404",
+    "period": "2026Q2",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2404&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "financial-2404-2026Q3",
+    "group": "financial",
+    "code": "2404",
+    "period": "2026Q3",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2404&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "company-2404",
+    "group": "company",
+    "code": "2404",
+    "dump": "json",
+    "url": "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=2404",
+    "status": "lookup-only-not-evidence"
+  },
+  {
+    "id": "calendar-2404-11601",
+    "group": "calendar",
+    "code": "2404",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=2404&year=116&month=01"
+  },
+  {
+    "id": "calendar-2404-11602",
+    "group": "calendar",
+    "code": "2404",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=2404&year=116&month=02"
+  },
+  {
+    "id": "calendar-2404-11603",
+    "group": "calendar",
+    "code": "2404",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=2404&year=116&month=03"
+  },
+  {
+    "id": "financial-2327-2026Q1",
+    "group": "financial",
+    "code": "2327",
+    "period": "2026Q1",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2327&SYEAR=2026&SSEASON=1&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "financial-2327-2026Q2",
+    "group": "financial",
+    "code": "2327",
+    "period": "2026Q2",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2327&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "financial-2327-2026Q3",
+    "group": "financial",
+    "code": "2327",
+    "period": "2026Q3",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2327&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "company-2327",
+    "group": "company",
+    "code": "2327",
+    "dump": "json",
+    "url": "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=2327",
+    "status": "lookup-only-not-evidence"
+  },
+  {
+    "id": "calendar-2327-11601",
+    "group": "calendar",
+    "code": "2327",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=2327&year=116&month=01"
+  },
+  {
+    "id": "calendar-2327-11602",
+    "group": "calendar",
+    "code": "2327",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=2327&year=116&month=02"
+  },
+  {
+    "id": "calendar-2327-11603",
+    "group": "calendar",
+    "code": "2327",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=2327&year=116&month=03"
+  },
+  {
+    "id": "financial-6446-2026Q1",
+    "group": "financial",
+    "code": "6446",
+    "period": "2026Q1",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6446&SYEAR=2026&SSEASON=1&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "financial-6446-2026Q2",
+    "group": "financial",
+    "code": "6446",
+    "period": "2026Q2",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6446&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "financial-6446-2026Q3",
+    "group": "financial",
+    "code": "6446",
+    "period": "2026Q3",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6446&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "company-6446",
+    "group": "company",
+    "code": "6446",
+    "dump": "json",
+    "url": "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=6446",
+    "status": "lookup-only-not-evidence"
+  },
+  {
+    "id": "calendar-6446-11601",
+    "group": "calendar",
+    "code": "6446",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=6446&year=116&month=01"
+  },
+  {
+    "id": "calendar-6446-11602",
+    "group": "calendar",
+    "code": "6446",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=6446&year=116&month=02"
+  },
+  {
+    "id": "calendar-6446-11603",
+    "group": "calendar",
+    "code": "6446",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=6446&year=116&month=03"
+  },
+  {
+    "id": "financial-2883-2026Q1",
+    "group": "financial",
+    "code": "2883",
+    "period": "2026Q1",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2883&SYEAR=2026&SSEASON=1&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "financial-2883-2026Q2",
+    "group": "financial",
+    "code": "2883",
+    "period": "2026Q2",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2883&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "financial-2883-2026Q3",
+    "group": "financial",
+    "code": "2883",
+    "period": "2026Q3",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2883&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "company-2883",
+    "group": "company",
+    "code": "2883",
+    "dump": "json",
+    "url": "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=2883",
+    "status": "lookup-only-not-evidence"
+  },
+  {
+    "id": "calendar-2883-11601",
+    "group": "calendar",
+    "code": "2883",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=2883&year=116&month=01"
+  },
+  {
+    "id": "calendar-2883-11602",
+    "group": "calendar",
+    "code": "2883",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=2883&year=116&month=02"
+  },
+  {
+    "id": "calendar-2883-11603",
+    "group": "calendar",
+    "code": "2883",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=2883&year=116&month=03"
+  },
+  {
+    "id": "financial-3029-2026Q1",
+    "group": "financial",
+    "code": "3029",
+    "period": "2026Q1",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3029&SYEAR=2026&SSEASON=1&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "financial-3029-2026Q2",
+    "group": "financial",
+    "code": "3029",
+    "period": "2026Q2",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3029&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "financial-3029-2026Q3",
+    "group": "financial",
+    "code": "3029",
+    "period": "2026Q3",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3029&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "company-3029",
+    "group": "company",
+    "code": "3029",
+    "dump": "json",
+    "url": "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=3029",
+    "status": "lookup-only-not-evidence"
+  },
+  {
+    "id": "calendar-3029-11601",
+    "group": "calendar",
+    "code": "3029",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=3029&year=116&month=01"
+  },
+  {
+    "id": "calendar-3029-11602",
+    "group": "calendar",
+    "code": "3029",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=3029&year=116&month=02"
+  },
+  {
+    "id": "calendar-3029-11603",
+    "group": "calendar",
+    "code": "3029",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=3029&year=116&month=03"
+  },
+  {
+    "id": "financial-6782-2026Q1",
+    "group": "financial",
+    "code": "6782",
+    "period": "2026Q1",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6782&SYEAR=2026&SSEASON=1&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "financial-6782-2026Q2",
+    "group": "financial",
+    "code": "6782",
+    "period": "2026Q2",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6782&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "financial-6782-2026Q3",
+    "group": "financial",
+    "code": "6782",
+    "period": "2026Q3",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6782&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "company-6782",
+    "group": "company",
+    "code": "6782",
+    "dump": "json",
+    "url": "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=6782",
+    "status": "lookup-only-not-evidence"
+  },
+  {
+    "id": "calendar-6782-11601",
+    "group": "calendar",
+    "code": "6782",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=6782&year=116&month=01"
+  },
+  {
+    "id": "calendar-6782-11602",
+    "group": "calendar",
+    "code": "6782",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=6782&year=116&month=02"
+  },
+  {
+    "id": "calendar-6782-11603",
+    "group": "calendar",
+    "code": "6782",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=6782&year=116&month=03"
+  },
+  {
+    "id": "financial-1303-2026Q1",
+    "group": "financial",
+    "code": "1303",
+    "period": "2026Q1",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=1303&SYEAR=2026&SSEASON=1&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "financial-1303-2026Q2",
+    "group": "financial",
+    "code": "1303",
+    "period": "2026Q2",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=1303&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "financial-1303-2026Q3",
+    "group": "financial",
+    "code": "1303",
+    "period": "2026Q3",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=1303&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "company-1303",
+    "group": "company",
+    "code": "1303",
+    "dump": "json",
+    "url": "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=1303",
+    "status": "lookup-only-not-evidence"
+  },
+  {
+    "id": "calendar-1303-11601",
+    "group": "calendar",
+    "code": "1303",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=1303&year=116&month=01"
+  },
+  {
+    "id": "calendar-1303-11602",
+    "group": "calendar",
+    "code": "1303",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=1303&year=116&month=02"
+  },
+  {
+    "id": "calendar-1303-11603",
+    "group": "calendar",
+    "code": "1303",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=1303&year=116&month=03"
+  },
+  {
+    "id": "financial-3491-2026Q1",
+    "group": "financial",
+    "code": "3491",
+    "period": "2026Q1",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3491&SYEAR=2026&SSEASON=1&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "financial-3491-2026Q2",
+    "group": "financial",
+    "code": "3491",
+    "period": "2026Q2",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3491&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "financial-3491-2026Q3",
+    "group": "financial",
+    "code": "3491",
+    "period": "2026Q3",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3491&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "company-3491",
+    "group": "company",
+    "code": "3491",
+    "dump": "json",
+    "url": "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=3491",
+    "status": "lookup-only-not-evidence"
+  },
+  {
+    "id": "calendar-3491-11601",
+    "group": "calendar",
+    "code": "3491",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=3491&year=116&month=01"
+  },
+  {
+    "id": "calendar-3491-11602",
+    "group": "calendar",
+    "code": "3491",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=3491&year=116&month=02"
+  },
+  {
+    "id": "calendar-3491-11603",
+    "group": "calendar",
+    "code": "3491",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=3491&year=116&month=03"
+  },
+  {
+    "id": "financial-2882-2026Q1",
+    "group": "financial",
+    "code": "2882",
+    "period": "2026Q1",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2882&SYEAR=2026&SSEASON=1&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "financial-2882-2026Q2",
+    "group": "financial",
+    "code": "2882",
+    "period": "2026Q2",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2882&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "financial-2882-2026Q3",
+    "group": "financial",
+    "code": "2882",
+    "period": "2026Q3",
+    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2882&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence"
+  },
+  {
+    "id": "company-2882",
+    "group": "company",
+    "code": "2882",
+    "dump": "json",
+    "url": "https://wwwc.twse.com.tw/IIH2/zh/company/information.html?code=2882",
+    "status": "lookup-only-not-evidence"
+  },
+  {
+    "id": "calendar-2882-11601",
+    "group": "calendar",
+    "code": "2882",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=2882&year=116&month=01"
+  },
+  {
+    "id": "calendar-2882-11602",
+    "group": "calendar",
+    "code": "2882",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=2882&year=116&month=02"
+  },
+  {
+    "id": "calendar-2882-11603",
+    "group": "calendar",
+    "code": "2882",
+    "dump": "json",
+    "status": "unverified-query-entry-not-evidence",
+    "url": "https://mops.twse.com.tw/mops/web/t100sb02_1?firstin=true&step=1&TYPEK=all&co_id=2882&year=116&month=03"
+  },
+  {
+    "id": "2330-calendar",
+    "code": "2330",
+    "url": "https://investor.tsmc.com/english/financial-calendar",
+    "group": "ir",
+    "dump": "json",
+    "status": "lookup-only-not-evidence"
+  },
+  {
+    "id": "3661-news",
+    "code": "3661",
+    "url": "https://www.alchip.com/en/Newsroom",
+    "group": "ir",
+    "dump": "json",
+    "status": "lookup-only-not-evidence"
+  },
+  {
+    "id": "6781-ir",
+    "code": "6781",
+    "url": "https://www.advancedenergysolution.com.tw/download.php?lang=tw&tb=6",
+    "group": "ir",
+    "dump": "json",
+    "status": "lookup-only-not-evidence"
+  },
+  {
+    "id": "1560-ir",
+    "code": "1560",
+    "url": "https://www.kinik.com.tw/zh-tw/Investor/Conference.html",
+    "group": "ir",
+    "dump": "json",
+    "status": "lookup-only-not-evidence"
+  },
+  {
+    "id": "1519-ir",
+    "code": "1519",
+    "url": "https://www.fortune.com.tw/tw/Investor_news.aspx",
+    "group": "ir",
+    "dump": "json",
+    "status": "lookup-only-not-evidence"
+  },
+  {
+    "id": "2404-ir",
+    "code": "2404",
+    "url": "https://www.uisco.com.tw/left.htm",
+    "group": "ir",
+    "dump": "json",
+    "status": "lookup-only-not-evidence"
+  },
+  {
+    "id": "2883-ir",
+    "code": "2883",
+    "url": "https://kgi.irpro.co/tw/index.php",
+    "group": "ir",
+    "dump": "json",
+    "status": "lookup-only-not-evidence"
+  },
+  {
+    "id": "1303-ir",
+    "code": "1303",
+    "url": "https://www.npc.com.tw/j2npc/zhtw/investor",
+    "group": "ir",
+    "dump": "json",
+    "status": "lookup-only-not-evidence"
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "source": "actual preflight stream; no model rerun",
+  "old_collector_reproduced_attribute_error": true,
+  "fixed_collector_tool_calls": 21,
+  "all_tool_calls_have_results": true,
+  "existing_role_refused_before_model": true,
+  "evidence_hashes_unchanged": true,
+  "attempt_exit": 1,
+  "all_checks_passed": true,
+  "initial_check_assertion": "incorrect hard-coded call count removed; full tool-use/result identity sets checked instead"
+}

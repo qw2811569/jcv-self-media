@@ -1,0 +1,11 @@
+{
+  "command": "npm run verify:research",
+  "exit_code": 0,
+  "session_id": 3574,
+  "utc": "2026-11-13T12:43:33.146661+00:00",
+  "known_gaps": [
+    "legacy wafer report missing manifest",
+    "legacy wafer bridge receipt absent"
+  ],
+  "scope": "project checks; not semantic grading"
+}

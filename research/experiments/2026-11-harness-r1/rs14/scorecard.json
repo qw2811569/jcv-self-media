@@ -1,0 +1,17 @@
+{
+  "status": "BLOCKED",
+  "semantic_grading": "NOT_RUN",
+  "r90_executor_runs": 1,
+  "r90_required": 4,
+  "r90_scored": 0,
+  "r97_executed": 0,
+  "errors": "unknown",
+  "coverage": "NOT_GRADED",
+  "method_winner": "NOT_DETERMINED",
+  "transfer": "NOT_PROVEN",
+  "hc_cost_ratio": "NOT_COMPUTABLE",
+  "unsealed_hidden_tests": false,
+  "anonymous_mapping_used": false,
+  "limited_trial_proposed": false,
+  "execution_note": "Dry-run and H0 source gates PASS; they do not grade financial claims"
+}

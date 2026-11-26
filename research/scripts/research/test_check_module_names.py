@@ -262,9 +262,30 @@ def check_unsupported_python_fails_closed():
         print("PASS 未驗過的 Python 版本會 fail closed（3.8／3.15 拒跑，3.9-3.14 放行）")
 
 
+def check_main_calls_the_python_guard():
+    """`main()` 真的會叫版本 gate（issue #47）：上面那條只驗函式本身，拿掉呼叫不會變紅。"""
+    global executed
+    executed += 1
+    keep = gate.SUPPORTED_PYTHON
+    gate.SUPPORTED_PYTHON = ((9, 0), (9, 0))
+    try:
+        gate.main(analyzer=lambda _source: [])
+        refused = ""
+    except SystemExit as error:
+        refused = str(error)
+    finally:
+        gate.SUPPORTED_PYTHON = keep
+    if "沒驗過" in refused:
+        print("PASS main 會先過 Python 版本 gate")
+    else:
+        failed.append(f"main 沒有叫版本 gate（{refused!r}）")
+        print(f"FAIL main 沒有叫版本 gate · {refused!r}")
+
+
 check_main_scans_every_target()
 check_main_reports_every_finding()
 check_unsupported_python_fails_closed()
+check_main_calls_the_python_guard()
 
 print()
 if failed:

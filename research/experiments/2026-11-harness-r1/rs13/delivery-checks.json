@@ -1,0 +1,56 @@
+{
+  "snapshot_utc": "2026-11-13T11:18:09.593751+00:00",
+  "scope": "PRE_REVIEW_DELIVERY_CHECKPOINT",
+  "snapshot_only": true,
+  "shared_context": {
+    "status": "PASS",
+    "revision": 131
+  },
+  "project_checks": {
+    "command": "npm run verify:research",
+    "exit_code": 0,
+    "log_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/private/final-verify-research.log",
+    "log_sha256": "4147357c13cecc8565857053c839cb5fbc7e7e84d077bba00af6aee4bbf1db39",
+    "known_gap_count": 2,
+    "known_gap_scope": "Existing wafer historical manifest/bridge receipts; no experiment acceptance inferred"
+  },
+  "producer_regression": {
+    "command": "python3 rs13/test-packet-handoff.py",
+    "exit_code": 0,
+    "tests": 4,
+    "actual_legacy_producer_same_fixture": "missing readable index reproduced",
+    "actual_corrected_producer_same_fixture": "all files indexed",
+    "log_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/private/final-producer-tests.log",
+    "log_sha256": "e25a45ed01ba7a0427d9607547aeda481a7fe21a8f99e29e6a36f92739bedca3",
+    "limits": "Synthetic input and producer only; not native PDF capability"
+  },
+  "receipt_verifier": {
+    "command": "python3 -I rs13/verify-receipts.py",
+    "exit_code": 0,
+    "scope": "Read-only; hash hidden bytes without parsing answers"
+  },
+  "native_readback": {
+    "command": "python3 rs13/collect-readback.py dry-run",
+    "exit_code": 2,
+    "status": "BLOCKED",
+    "expected_for_this_stop_receipt": true
+  },
+  "python_ast": {
+    "status": "PASS",
+    "files": 8
+  },
+  "json_unique_keys": {
+    "status": "PASS",
+    "files": 36
+  },
+  "secret_patterns": "PASS_NO_PATTERN_MATCH",
+  "private_file_modes": {
+    "status": "PASS",
+    "directories": "0700",
+    "regular_files": "0600",
+    "symlinks": "Auth references and Codex arg0 temporary binary links excluded from chmod; credential target bytes not opened."
+  },
+  "permission_correction": "The final test log initially inherited0644; corrected to0600 before validation. It contained repository test output, not original/answer/credential bytes.",
+  "review_at_snapshot": "NOT_YET_RUN; subsequent result recorded in Herdr/proof on reviewed commit",
+  "task_ready_at_snapshot": false
+}

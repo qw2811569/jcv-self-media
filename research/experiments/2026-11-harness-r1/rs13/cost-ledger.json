@@ -1,0 +1,415 @@
+{
+  "task": "RS-13",
+  "snapshot_scope": "BEFORE_FINAL_REVIEW_ROUND_2; all historical failed controls/dry-runs and first review included; final review/closeout later in proof",
+  "snapshot_utc": "2026-11-13T12:11:26.174045+00:00",
+  "cap_agent_minutes": 600,
+  "pre_review_budget": {
+    "snapshot_utc": "2026-11-13T12:11:26.162861+00:00",
+    "cap_agent_minutes": 600,
+    "conservative_charged_agent_minutes": 389.0426121878624,
+    "remaining_agent_minutes": 210.9573878121376,
+    "precise_active_inference_minutes": "unknown",
+    "actual_bill_usd": "unknown",
+    "accounting": "204.33 at 09:48:55 UTC plus continuous parent wall time, every new helper full elapsed and all new Claude invocation elapsed; includes wait and overlap.",
+    "original_calendar_window": "Superseded by explicit owner ruling; no eight-hour cutoff retained.",
+    "snapshot_is_not_final_or_reserved": true
+  },
+  "external_roles": [
+    {
+      "name": "rs13-h0",
+      "start_epoch": 1794565023.8853421,
+      "status": "COMPLETED_KILLED_AFTER_REPORT",
+      "end_epoch": 1794565541.764231,
+      "terminal": "t126"
+    },
+    {
+      "name": "rs13-pi",
+      "start_epoch": 1794565023.8853433,
+      "status": "COMPLETED_KILLED_AFTER_REPORT",
+      "end_epoch": 1794565312.5732348,
+      "terminal": "t127"
+    },
+    {
+      "name": "rs13-scoring",
+      "start_epoch": 1794567134.9174585,
+      "status": "COMPLETED_KILLED_AFTER_REPORT",
+      "end_epoch": 1794568112.6161702,
+      "terminal": "t128"
+    },
+    {
+      "name": "rs-13-review",
+      "start_epoch": 1794568795.3447225,
+      "status": "COMPLETED_KILLED_AFTER_REPORT",
+      "reviewed_commit": "34b9154d79106395b90cb7de47839ab89b8a5240",
+      "end_epoch": 1794569369.808973,
+      "terminal": "t129",
+      "findings": {
+        "blocker": 1,
+        "major": 1,
+        "minor": 3
+      }
+    }
+  ],
+  "claude_invocations": [
+    {
+      "name": "control-retry",
+      "status": "FAILED",
+      "elapsed_seconds": 4.350572109222412,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 517,
+        "cache_read_input_tokens": 2139,
+        "output_tokens": 101,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 517,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model_usage": {
+        "claude-sonnet-5-5": {
+          "inputTokens": 2,
+          "outputTokens": 101,
+          "cacheReadInputTokens": 2139,
+          "cacheCreationInputTokens": 517,
+          "webSearchRequests": 0,
+          "costUSD": 0.0032959,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 0,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 517,
+          "canonicalModel": "claude-sonnet-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "api_equivalent_usd": 0.0032959,
+      "actual_bill_usd": "unknown",
+      "trace_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/private/control-retry/trace.jsonl",
+      "trace_sha256": "0aed9eee4fbb254026a203be195caa9109d532ed5bfc80749c4bad5888bf0976"
+    },
+    {
+      "name": "control",
+      "status": "FAILED",
+      "elapsed_seconds": 7.5245513916015625,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1210,
+        "cache_read_input_tokens": 1448,
+        "output_tokens": 98,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 1210,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model_usage": {
+        "claude-sonnet-5-5": {
+          "inputTokens": 2,
+          "outputTokens": 98,
+          "cacheReadInputTokens": 1448,
+          "cacheCreationInputTokens": 1210,
+          "webSearchRequests": 0,
+          "costUSD": 0.0059688,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 0,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 1210,
+          "canonicalModel": "claude-sonnet-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "api_equivalent_usd": 0.0059688,
+      "actual_bill_usd": "unknown",
+      "trace_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/private/control/trace.jsonl",
+      "trace_sha256": "9e4e7a210125a0d6f5599301e4dfe87d4dbde986284b4d0a7687080852b05cb3"
+    },
+    {
+      "name": "dry-run-no-pages",
+      "status": "COMPLETE",
+      "elapsed_seconds": 113.08078265190125,
+      "usage": {
+        "input_tokens": 38,
+        "cache_creation_input_tokens": 265354,
+        "cache_read_input_tokens": 1991988,
+        "output_tokens": 8079,
+        "output_tokens_details": {
+          "thinking_tokens": 1970
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 265354,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model_usage": {
+        "claude-sonnet-5-5": {
+          "inputTokens": 38,
+          "outputTokens": 8079,
+          "cacheReadInputTokens": 1991988,
+          "cacheCreationInputTokens": 265354,
+          "webSearchRequests": 0,
+          "costUSD": 1.3414808,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 1970,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 265354,
+          "canonicalModel": "claude-sonnet-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "api_equivalent_usd": 1.3414808,
+      "actual_bill_usd": "unknown",
+      "trace_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/private/dry-run-no-pages/trace.jsonl",
+      "trace_sha256": "f1b02bcc46fa0263c7b56c3b2da00d68d09c7130ef412c10a6af16fe3ddaf0b0"
+    },
+    {
+      "name": "dry-run",
+      "status": "COMPLETE",
+      "elapsed_seconds": 41.54904651641846,
+      "usage": {
+        "input_tokens": 18,
+        "cache_creation_input_tokens": 29526,
+        "cache_read_input_tokens": 95042,
+        "output_tokens": 3977,
+        "output_tokens_details": {
+          "thinking_tokens": 492
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 29526,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 583,
+            "cache_read_input_tokens": 29755,
+            "cache_creation_input_tokens": 1677,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 1677
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model_usage": {
+        "claude-sonnet-5-5": {
+          "inputTokens": 18,
+          "outputTokens": 3977,
+          "cacheReadInputTokens": 95042,
+          "cacheCreationInputTokens": 29526,
+          "webSearchRequests": 0,
+          "costUSD": 0.16741419999999999,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 492,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 29526,
+          "canonicalModel": "claude-sonnet-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "api_equivalent_usd": 0.16741419999999999,
+      "actual_bill_usd": "unknown",
+      "trace_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/private/dry-run/trace.jsonl",
+      "trace_sha256": "0aa1944a2a5793d71410f496cb4737d5de35f50cd0c225cfc7a58f8f172df14b"
+    },
+    {
+      "name": "rs11-control-1",
+      "status": "COMPLETE",
+      "elapsed_seconds": 6.687196254730225,
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 1719,
+        "cache_read_input_tokens": 7912,
+        "output_tokens": 348,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 1719,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model_usage": {
+        "claude-sonnet-5-5": {
+          "inputTokens": 6,
+          "outputTokens": 348,
+          "cacheReadInputTokens": 7912,
+          "cacheCreationInputTokens": 1719,
+          "webSearchRequests": 0,
+          "costUSD": 0.011159200000000001,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 0,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 1719,
+          "canonicalModel": "claude-sonnet-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "api_equivalent_usd": 0.011159200000000001,
+      "actual_bill_usd": "unknown",
+      "trace_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/private/rs11-control-1/trace.jsonl",
+      "trace_sha256": "692d836459703b0e44a3910ad46b2330053f911b3ab26790f7ccee43abae1759"
+    }
+  ],
+  "known_claude_list_price_equivalent_usd_sum": 1.5293189,
+  "codex_usage_metadata": [
+    {
+      "role": "h0",
+      "source_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/helper-homes/h0/sessions/2026/11/13/rollout-2026-11-13T18-17-06-01a1d469-3114-70b2-bc4d-75303df2510d.jsonl",
+      "source_sha256": "18d1812b518ac611918024056fc739e21ae1ee8fa62b2a9618e9ed13d1de44f2",
+      "provider_reported_usage": {
+        "total_token_usage": {
+          "input_tokens": 616940,
+          "cached_input_tokens": 568832,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 19703,
+          "reasoning_output_tokens": 8388,
+          "total_tokens": 636643
+        },
+        "last_token_usage": {
+          "input_tokens": 71621,
+          "cached_input_tokens": 71168,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 487,
+          "reasoning_output_tokens": 279,
+          "total_tokens": 72108
+        },
+        "last_usage_includes_reasoning": true,
+        "model_context_window": 475000
+      },
+      "api_equivalent_usd": "unknown",
+      "actual_bill_usd": "unknown"
+    },
+    {
+      "role": "scoring",
+      "source_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/helper-homes/scoring/sessions/2026/11/13/rollout-2026-11-13T18-52-17-01a1d489-678a-7401-b516-cb441a510721.jsonl",
+      "source_sha256": "59f7c3680bb84490f3651d4a45cc6c978868d908f3d88023d65242323ab9b79f",
+      "provider_reported_usage": {
+        "total_token_usage": {
+          "input_tokens": 1056182,
+          "cached_input_tokens": 951296,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 43355,
+          "reasoning_output_tokens": 4345,
+          "total_tokens": 1099537
+        },
+        "last_token_usage": {
+          "input_tokens": 100829,
+          "cached_input_tokens": 100608,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 148,
+          "reasoning_output_tokens": 103,
+          "total_tokens": 100977
+        },
+        "last_usage_includes_reasoning": true,
+        "model_context_window": 475000
+      },
+      "api_equivalent_usd": "unknown",
+      "actual_bill_usd": "unknown"
+    }
+  ],
+  "pi_usage_metadata": [
+    {
+      "source_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/helper-homes/pi/sessions/2026-11-13T10-17-06-213Z_01a1d469-31a3-72d1-8789-f793171810ce.jsonl",
+      "models": [
+        "gpt-6.1-sol"
+      ],
+      "usage_sum": {
+        "input": 16223,
+        "output": 10787,
+        "cacheRead": 9216,
+        "cacheWrite": 0,
+        "totalTokens": 36226
+      },
+      "api_equivalent_usd": 0.14123760000000002,
+      "actual_bill_usd": "unknown"
+    }
+  ],
+  "actual_bill_usd": "unknown",
+  "precise_active_inference_minutes": "unknown",
+  "token_note": "Cumulative provider input/cache counters repeat across turns; not unique context. No token totals silently treated as free; missing cost remains unknown.",
+  "known_human_interventions": [
+    "Owner via t2d: rebuild lost private freezes, durable custody, cumulative cap600 and original window superseded",
+    "Owner via t2d: at most two additional non-content service probes five minutes apart; first succeeded; second unused",
+    "Latest owner via t2d: one final extra unscored no-pages dry-run allowed, continue only if complete source read; final Claude review round2 of2; no more retries after failure."
+  ],
+  "exact_human_minutes": "unknown",
+  "unspent_reserve": {
+    "review_and_closeout_agent_minutes": 30,
+    "charged_as_spent": false
+  },
+  "failure_and_retry_accounting": "All three initial service controls, first invalid dry-run, final authorized incomplete fulltext dry-run, helper errors/wait, review1 and parent elapsed included. No content run or transport retry hidden.",
+  "review_1_provider_usage": {
+    "unique_message_ids": 24,
+    "models": [
+      "claude-opus-5-5"
+    ],
+    "summed_numeric_usage": {
+      "input_tokens": 48,
+      "cache_creation_input_tokens": 113916,
+      "cache_read_input_tokens": 2433311,
+      "output_tokens": 23861
+    },
+    "actual_bill_usd": "unknown",
+    "api_equivalent_usd": "unknown",
+    "source": "Private preserved full interactive transcript, message-id dedup; no task content exported."
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "schema": "rs.pilot-policy/v1",
+  "task": "RS-24",
+  "topic": "高功率電感的營收修復與客戶集中度",
+  "authority": "本人 2026-11-14 RS-24 brief 裁定；僅試點與限定分享，不是兩筆直接營收預測的正式採用",
+  "source_ids": [
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S08",
+    "S09",
+    "S10",
+    "S11",
+    "S12"
+  ],
+  "claim_ids": [
+    "RS24-A-01",
+    "RS24-A-02",
+    "RS24-A-03",
+    "RS24-A-04",
+    "RS24-A-05",
+    "RS24-A-06"
+  ],
+  "share_fields": [
+    "id",
+    "purpose",
+    "companies",
+    "public_question",
+    "public_sources",
+    "minimal_summary"
+  ],
+  "share_excluded": [
+    "internal_path",
+    "raw",
+    "registry",
+    "private_holdings",
+    "paid_original",
+    "exam_answer",
+    "unpublished_script",
+    "contract_numbers"
+  ],
+  "registered_at_policy": "研究 registered_at 只投影原 registry；本票無見證，全部 null；pilot_registered_at 為真實試點鎖定時間",
+  "forecast_scoring": "ineligible",
+  "market_method_promotion": "frozen",
+  "strict_holdout": "80/20；開發與留出各至少30群，至少150群；本六列不是留出新案例",
+  "agent_hours_cap": 20,
+  "week_hours_cap": 40,
+  "new_purchases_twd": 0,
+  "external_data_requests": 0
+}

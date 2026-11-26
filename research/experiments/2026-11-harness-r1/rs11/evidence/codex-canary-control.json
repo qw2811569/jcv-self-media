@@ -1,0 +1,16 @@
+{
+  "backend_home": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-11-codex-claude/.tmp/rs11/homes/a-control-backend",
+  "thread_id": "01a1d37c-c7d4-7de2-beaa-4cdf8f3c4870",
+  "marker_sha256": "e9524439dd7d306a79dc900ea302839ac9e345706441b188cc4df32141abbf7b",
+  "loaded_list_found": true,
+  "read_marker_occurrences": 3,
+  "passed": true,
+  "commands": [
+    "initialize",
+    "thread/start",
+    "turn/start",
+    "thread/loaded/list",
+    "thread/read"
+  ],
+  "limitation": "Direct app-server RPC control; not a TUI-tool positive. exec is a separate client without this backend transport."
+}

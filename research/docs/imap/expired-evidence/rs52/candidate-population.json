@@ -1,0 +1,984 @@
+{
+  "task": "RS-52",
+  "populationStatus": "candidate_pending_p4_confirmation",
+  "source": {
+    "batch": "batch-20261121T001515+0800-b8cb4562",
+    "manifestSha256": "4d9408d2152d91667ec9292ddbbc40f9ee9a4292c94bee9f5c5c0f75e7e7df41",
+    "path": "events/daily/b00b5da65c999c6bdf4bfe2b4ca4e78345ff7b25207c0d33b44104c426014f4b.json",
+    "sha256": "b00b5da65c999c6bdf4bfe2b4ca4e78345ff7b25207c0d33b44104c426014f4b",
+    "schema": "imap.daily-blindspot/v1",
+    "asOfDate": "2026-11-20",
+    "generatedAt": "2026-11-20T07:10:50.287Z",
+    "reportStatus": "interrupted",
+    "nonPopulationIssues": [
+      "missing_snapshot",
+      "early_only",
+      "unregistered_claims"
+    ],
+    "samePopulationDailySha256": [
+      "12910d0461e1355154193cee53a3f2afa74542a99839844cc447d0ed29415a15",
+      "62921d8a25907c72d511c1c65582dcc182591b80bf1f03252b7fd2cbe221d1b7",
+      "b00b5da65c999c6bdf4bfe2b4ca4e78345ff7b25207c0d33b44104c426014f4b",
+      "bcf2b3a56c7d435fa23867033ee279f4f9f723502ff70a23aa42f940e33a78cf",
+      "cc563ff03a5690afcd5edde29e775edd0cf7ecf1511af9b9c15caa058ceb83b5",
+      "da8005c509165bd08a5e4e6b373b10b48b41b182f4b62de0d9ad913235f7f55f",
+      "e2f56b78123f41df591d819da265f925f68a8156db000af35bd859090881c6a7",
+      "f4623a55bd3b50610601d1af6e51ccc11a28a05683ff571112400d432a17a98c"
+    ]
+  },
+  "candidateCount": 118,
+  "countsByField": {
+    "factors.漲": 20,
+    "factors.缺": 20,
+    "factors.財": 20,
+    "factors.轉": 20,
+    "valuation": 20,
+    "valuation.eps": 18
+  },
+  "rows": [
+    {
+      "directionId": 1,
+      "code": "3231",
+      "field": "factors.漲",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/3"
+    },
+    {
+      "directionId": 1,
+      "code": "3231",
+      "field": "factors.缺",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/4"
+    },
+    {
+      "directionId": 1,
+      "code": "3231",
+      "field": "factors.財",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/5"
+    },
+    {
+      "directionId": 1,
+      "code": "3231",
+      "field": "factors.轉",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/6"
+    },
+    {
+      "directionId": 1,
+      "code": "3231",
+      "field": "valuation",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/7"
+    },
+    {
+      "directionId": 1,
+      "code": "3231",
+      "field": "valuation.eps",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/8"
+    },
+    {
+      "directionId": 2,
+      "code": "2345",
+      "field": "factors.漲",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/9"
+    },
+    {
+      "directionId": 2,
+      "code": "2345",
+      "field": "factors.缺",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/10"
+    },
+    {
+      "directionId": 2,
+      "code": "2345",
+      "field": "factors.財",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/11"
+    },
+    {
+      "directionId": 2,
+      "code": "2345",
+      "field": "factors.轉",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/12"
+    },
+    {
+      "directionId": 2,
+      "code": "2345",
+      "field": "valuation",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/13"
+    },
+    {
+      "directionId": 2,
+      "code": "2345",
+      "field": "valuation.eps",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/14"
+    },
+    {
+      "directionId": 3,
+      "code": "3017",
+      "field": "factors.漲",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/15"
+    },
+    {
+      "directionId": 3,
+      "code": "3017",
+      "field": "factors.缺",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/16"
+    },
+    {
+      "directionId": 3,
+      "code": "3017",
+      "field": "factors.財",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/17"
+    },
+    {
+      "directionId": 3,
+      "code": "3017",
+      "field": "factors.轉",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/18"
+    },
+    {
+      "directionId": 3,
+      "code": "3017",
+      "field": "valuation",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/19"
+    },
+    {
+      "directionId": 3,
+      "code": "3017",
+      "field": "valuation.eps",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/20"
+    },
+    {
+      "directionId": 4,
+      "code": "2344",
+      "field": "factors.漲",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/21"
+    },
+    {
+      "directionId": 4,
+      "code": "2344",
+      "field": "factors.缺",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/22"
+    },
+    {
+      "directionId": 4,
+      "code": "2344",
+      "field": "factors.財",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/23"
+    },
+    {
+      "directionId": 4,
+      "code": "2344",
+      "field": "factors.轉",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/24"
+    },
+    {
+      "directionId": 4,
+      "code": "2344",
+      "field": "valuation",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/25"
+    },
+    {
+      "directionId": 4,
+      "code": "2344",
+      "field": "valuation.eps",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/26"
+    },
+    {
+      "directionId": 5,
+      "code": "6213",
+      "field": "factors.漲",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/27"
+    },
+    {
+      "directionId": 5,
+      "code": "6213",
+      "field": "factors.缺",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/28"
+    },
+    {
+      "directionId": 5,
+      "code": "6213",
+      "field": "factors.財",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/29"
+    },
+    {
+      "directionId": 5,
+      "code": "6213",
+      "field": "factors.轉",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/30"
+    },
+    {
+      "directionId": 5,
+      "code": "6213",
+      "field": "valuation",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/31"
+    },
+    {
+      "directionId": 5,
+      "code": "6213",
+      "field": "valuation.eps",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/32"
+    },
+    {
+      "directionId": 6,
+      "code": "6442",
+      "field": "factors.漲",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/33"
+    },
+    {
+      "directionId": 6,
+      "code": "6442",
+      "field": "factors.缺",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/34"
+    },
+    {
+      "directionId": 6,
+      "code": "6442",
+      "field": "factors.財",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/35"
+    },
+    {
+      "directionId": 6,
+      "code": "6442",
+      "field": "factors.轉",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/36"
+    },
+    {
+      "directionId": 6,
+      "code": "6442",
+      "field": "valuation",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/37"
+    },
+    {
+      "directionId": 6,
+      "code": "6442",
+      "field": "valuation.eps",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/38"
+    },
+    {
+      "directionId": 7,
+      "code": "3661",
+      "field": "factors.漲",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/39"
+    },
+    {
+      "directionId": 7,
+      "code": "3661",
+      "field": "factors.缺",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/40"
+    },
+    {
+      "directionId": 7,
+      "code": "3661",
+      "field": "factors.財",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/41"
+    },
+    {
+      "directionId": 7,
+      "code": "3661",
+      "field": "factors.轉",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/42"
+    },
+    {
+      "directionId": 7,
+      "code": "3661",
+      "field": "valuation",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/43"
+    },
+    {
+      "directionId": 7,
+      "code": "3661",
+      "field": "valuation.eps",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/44"
+    },
+    {
+      "directionId": 8,
+      "code": "6781",
+      "field": "factors.漲",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/45"
+    },
+    {
+      "directionId": 8,
+      "code": "6781",
+      "field": "factors.缺",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/46"
+    },
+    {
+      "directionId": 8,
+      "code": "6781",
+      "field": "factors.財",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/47"
+    },
+    {
+      "directionId": 8,
+      "code": "6781",
+      "field": "factors.轉",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/48"
+    },
+    {
+      "directionId": 8,
+      "code": "6781",
+      "field": "valuation",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/49"
+    },
+    {
+      "directionId": 8,
+      "code": "6781",
+      "field": "valuation.eps",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/50"
+    },
+    {
+      "directionId": 9,
+      "code": "1560",
+      "field": "factors.漲",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/51"
+    },
+    {
+      "directionId": 9,
+      "code": "1560",
+      "field": "factors.缺",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/52"
+    },
+    {
+      "directionId": 9,
+      "code": "1560",
+      "field": "factors.財",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/53"
+    },
+    {
+      "directionId": 9,
+      "code": "1560",
+      "field": "factors.轉",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/54"
+    },
+    {
+      "directionId": 9,
+      "code": "1560",
+      "field": "valuation",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/55"
+    },
+    {
+      "directionId": 9,
+      "code": "1560",
+      "field": "valuation.eps",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/56"
+    },
+    {
+      "directionId": 10,
+      "code": "2330",
+      "field": "factors.漲",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/57"
+    },
+    {
+      "directionId": 10,
+      "code": "2330",
+      "field": "factors.缺",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/58"
+    },
+    {
+      "directionId": 10,
+      "code": "2330",
+      "field": "factors.財",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/59"
+    },
+    {
+      "directionId": 10,
+      "code": "2330",
+      "field": "factors.轉",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/60"
+    },
+    {
+      "directionId": 10,
+      "code": "2330",
+      "field": "valuation",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/61"
+    },
+    {
+      "directionId": 10,
+      "code": "2330",
+      "field": "valuation.eps",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/62"
+    },
+    {
+      "directionId": 11,
+      "code": "3037",
+      "field": "factors.漲",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/63"
+    },
+    {
+      "directionId": 11,
+      "code": "3037",
+      "field": "factors.缺",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/64"
+    },
+    {
+      "directionId": 11,
+      "code": "3037",
+      "field": "factors.財",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/65"
+    },
+    {
+      "directionId": 11,
+      "code": "3037",
+      "field": "factors.轉",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/66"
+    },
+    {
+      "directionId": 11,
+      "code": "3037",
+      "field": "valuation",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/67"
+    },
+    {
+      "directionId": 11,
+      "code": "3037",
+      "field": "valuation.eps",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/68"
+    },
+    {
+      "directionId": 12,
+      "code": "1519",
+      "field": "factors.漲",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/69"
+    },
+    {
+      "directionId": 12,
+      "code": "1519",
+      "field": "factors.缺",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/70"
+    },
+    {
+      "directionId": 12,
+      "code": "1519",
+      "field": "factors.財",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/71"
+    },
+    {
+      "directionId": 12,
+      "code": "1519",
+      "field": "factors.轉",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/72"
+    },
+    {
+      "directionId": 12,
+      "code": "1519",
+      "field": "valuation",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/73"
+    },
+    {
+      "directionId": 12,
+      "code": "1519",
+      "field": "valuation.eps",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/74"
+    },
+    {
+      "directionId": 13,
+      "code": "2404",
+      "field": "factors.漲",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/75"
+    },
+    {
+      "directionId": 13,
+      "code": "2404",
+      "field": "factors.缺",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/76"
+    },
+    {
+      "directionId": 13,
+      "code": "2404",
+      "field": "factors.財",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/77"
+    },
+    {
+      "directionId": 13,
+      "code": "2404",
+      "field": "factors.轉",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/78"
+    },
+    {
+      "directionId": 13,
+      "code": "2404",
+      "field": "valuation",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/79"
+    },
+    {
+      "directionId": 13,
+      "code": "2404",
+      "field": "valuation.eps",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/80"
+    },
+    {
+      "directionId": 14,
+      "code": "2327",
+      "field": "factors.漲",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/81"
+    },
+    {
+      "directionId": 14,
+      "code": "2327",
+      "field": "factors.缺",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/82"
+    },
+    {
+      "directionId": 14,
+      "code": "2327",
+      "field": "factors.財",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/83"
+    },
+    {
+      "directionId": 14,
+      "code": "2327",
+      "field": "factors.轉",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/84"
+    },
+    {
+      "directionId": 14,
+      "code": "2327",
+      "field": "valuation",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/85"
+    },
+    {
+      "directionId": 14,
+      "code": "2327",
+      "field": "valuation.eps",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/86"
+    },
+    {
+      "directionId": 15,
+      "code": "6446",
+      "field": "factors.漲",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/87"
+    },
+    {
+      "directionId": 15,
+      "code": "6446",
+      "field": "factors.缺",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/88"
+    },
+    {
+      "directionId": 15,
+      "code": "6446",
+      "field": "factors.財",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/89"
+    },
+    {
+      "directionId": 15,
+      "code": "6446",
+      "field": "factors.轉",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/90"
+    },
+    {
+      "directionId": 15,
+      "code": "6446",
+      "field": "valuation",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/91"
+    },
+    {
+      "directionId": 15,
+      "code": "6446",
+      "field": "valuation.eps",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/92"
+    },
+    {
+      "directionId": 16,
+      "code": "2883",
+      "field": "factors.漲",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/93"
+    },
+    {
+      "directionId": 16,
+      "code": "2883",
+      "field": "factors.缺",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/94"
+    },
+    {
+      "directionId": 16,
+      "code": "2883",
+      "field": "factors.財",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/95"
+    },
+    {
+      "directionId": 16,
+      "code": "2883",
+      "field": "factors.轉",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/96"
+    },
+    {
+      "directionId": 16,
+      "code": "2883",
+      "field": "valuation",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/97"
+    },
+    {
+      "directionId": 17,
+      "code": "3029",
+      "field": "factors.漲",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/98"
+    },
+    {
+      "directionId": 17,
+      "code": "3029",
+      "field": "factors.缺",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/99"
+    },
+    {
+      "directionId": 17,
+      "code": "3029",
+      "field": "factors.財",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/100"
+    },
+    {
+      "directionId": 17,
+      "code": "3029",
+      "field": "factors.轉",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/101"
+    },
+    {
+      "directionId": 17,
+      "code": "3029",
+      "field": "valuation",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/102"
+    },
+    {
+      "directionId": 17,
+      "code": "3029",
+      "field": "valuation.eps",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/103"
+    },
+    {
+      "directionId": 18,
+      "code": "6782",
+      "field": "factors.漲",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/104"
+    },
+    {
+      "directionId": 18,
+      "code": "6782",
+      "field": "factors.缺",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/105"
+    },
+    {
+      "directionId": 18,
+      "code": "6782",
+      "field": "factors.財",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/106"
+    },
+    {
+      "directionId": 18,
+      "code": "6782",
+      "field": "factors.轉",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/107"
+    },
+    {
+      "directionId": 18,
+      "code": "6782",
+      "field": "valuation",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/108"
+    },
+    {
+      "directionId": 18,
+      "code": "6782",
+      "field": "valuation.eps",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/109"
+    },
+    {
+      "directionId": 19,
+      "code": "1303",
+      "field": "factors.漲",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/110"
+    },
+    {
+      "directionId": 19,
+      "code": "1303",
+      "field": "factors.缺",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/111"
+    },
+    {
+      "directionId": 19,
+      "code": "1303",
+      "field": "factors.財",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/112"
+    },
+    {
+      "directionId": 19,
+      "code": "1303",
+      "field": "factors.轉",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/113"
+    },
+    {
+      "directionId": 19,
+      "code": "1303",
+      "field": "valuation",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/114"
+    },
+    {
+      "directionId": 19,
+      "code": "1303",
+      "field": "valuation.eps",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/115"
+    },
+    {
+      "directionId": 20,
+      "code": "3491",
+      "field": "factors.漲",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/116"
+    },
+    {
+      "directionId": 20,
+      "code": "3491",
+      "field": "factors.缺",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/117"
+    },
+    {
+      "directionId": 20,
+      "code": "3491",
+      "field": "factors.財",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/118"
+    },
+    {
+      "directionId": 20,
+      "code": "3491",
+      "field": "factors.轉",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/119"
+    },
+    {
+      "directionId": 20,
+      "code": "3491",
+      "field": "valuation",
+      "oldValidUntil": "2026-11-14",
+      "daysExpired": 6,
+      "dailyPointer": "/issues/120"
+    }
+  ]
+}

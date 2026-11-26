@@ -1,0 +1,13 @@
+{
+  "schema": "relay-config/v1",
+  "daily_calls": {"per_adapter": 6, "total": 18},
+  "packet": {"max_records": 8, "max_chars": 4000},
+  "review_roles": ["bear", "bull"],
+  "adapters": [
+    {"name": "claude", "type": "claude-cli", "enabled": true, "model": "claude-sonnet-5-5", "timeout_seconds": 600},
+    {"name": "chatgpt", "type": "codex-cli", "enabled": true, "model": "gpt-6.1-sol", "timeout_seconds": 600},
+    {"name": "gemma", "type": "ollama", "enabled": true, "model": "gemma4-64k", "url": "http://127.0.0.1:11434",
+     "think": false, "temperature": 0, "num_predict": 3000, "seed": 59, "timeout_seconds": 1800},
+    {"name": "openrouter", "type": "openrouter-free", "enabled": false, "model": null, "timeout_seconds": 300}
+  ]
+}

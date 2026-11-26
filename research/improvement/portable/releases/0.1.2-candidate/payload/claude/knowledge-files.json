@@ -1,0 +1,12 @@
+{
+  "files": [
+    {
+      "bytes": 58199,
+      "path": "knowledge.md",
+      "sha256": "b713183b1157529c3c165a8de8d634825b814edfaca1cdf6afd82c4a1036e595"
+    }
+  ],
+  "instructions": "instructions.txt",
+  "platform": "claude.ai Project",
+  "upload_only_listed_files": true
+}

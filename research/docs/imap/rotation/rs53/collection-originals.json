@@ -1,0 +1,45 @@
+{
+  "archive": "collection-originals.tar.gz",
+  "archiveSha256": "3de3a42bf05c795206d566118f1a5e66d4e4b7c421ee050fb9bf94151373cd3c",
+  "collections": [
+    {
+      "archivedAttempts": 42,
+      "directory": "financial-first",
+      "pilotIds": [],
+      "receiptSha256": "223aaa2ed4e8194a0801e817d5d8f3a3ae75d782ed770776922a5b40adb7d91c"
+    },
+    {
+      "archivedAttempts": 38,
+      "directory": "rs53-new-candidates",
+      "pilotIds": [],
+      "receiptSha256": "4c06f5c20949a1cb0dafcd6f254bd3f45795ecf451f41ddef4bee8f137a51482"
+    },
+    {
+      "archivedAttempts": 38,
+      "directory": "rs53-new-candidates-native",
+      "pilotIds": [],
+      "receiptSha256": "688e9e1bc4eb09f71507b33d3e2ab1c4d6a240e0602a746a30100f14c6ddc09e"
+    },
+    {
+      "archivedAttempts": 2,
+      "directory": "rs53-pilot-mops",
+      "pilotIds": [],
+      "receiptSha256": "b7281c29fc8a0e3260f8440368a16f503dac69d368bdfdc3d6e01267528e4673"
+    },
+    {
+      "archivedAttempts": 4,
+      "directory": "rs53-8028-scope",
+      "pilotIds": [],
+      "receiptSha256": "5c13427580b4d6508b5e5ba798322091cc08f00e9a8f122317a448852ae0ded9"
+    },
+    {
+      "archivedAttempts": 2,
+      "directory": "rs53-pilot-ir",
+      "pilotIds": [
+        "ir-3231-q3",
+        "ir-8046"
+      ],
+      "receiptSha256": "9ea4f86ffd93aa118bcb313c8d6711c332e03ae62737d8e58b65a95ca9466232"
+    }
+  ]
+}

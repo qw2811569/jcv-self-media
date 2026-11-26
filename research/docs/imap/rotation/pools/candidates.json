@@ -1,0 +1,2433 @@
+{
+  "schema": "rs35-pool-proposal/v1",
+  "status": "owner-r1-approved-rotation-off",
+  "asOf": "2026-11-17",
+  "ownerApproval": {
+    "approved": true,
+    "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+    "decidedAt": "2026-11-17"
+  },
+  "scope": "業務資格提案與行情可得性；不是正式候選庫或研究採用包",
+  "originalSkeleton": {
+    "path": "research/docs/imap/2027-renewal/rs32/bytes/2026-11-16-financial-pass1/judgment-skeleton.json",
+    "sha256": "2d3a8de2a1cb758fed703a09546ea856592f4c22a075511ad73f7efafb55485c"
+  },
+  "summary": {
+    "directions": 20,
+    "withMultipleCandidates": 20,
+    "singleDirections": 0,
+    "uniqueProposedCompanies": 40,
+    "newUniqueCompanies": 20
+  },
+  "directions": [
+    {
+      "id": 1,
+      "direction": "ODM／伺服器",
+      "originalRepresentativeCode": "3231",
+      "definition": "接受客戶委託設計、製造與整合伺服器及其系統，不把一般電腦零組件直接算成伺服器ODM。",
+      "comparisonLimit": "以伺服器ODM／系統製造為共同業務；兩家公司都另有筆電等產品，資料中心／AI伺服器收入須各自補研究。",
+      "signoffCaution": "完整切片與其他啟用關卡另行處理。",
+      "ownerDecision": {
+        "approved": true,
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+        "decidedAt": "2026-11-17"
+      },
+      "autoCompetitionEnabled": false,
+      "candidates": [
+        {
+          "code": "3231",
+          "name": "緯創",
+          "market": "TWSE",
+          "isOriginalRepresentative": true,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
+          "identity": {
+            "sourceId": "identity-TWSE",
+            "officialAbbreviation": "緯創"
+          },
+          "business": {
+            "reason": "2025關係企業營業報告列緯創集團的伺服器及消費電子製造事業，包含WMX等製造據點，具備伺服器製造業務。",
+            "revenueSharePct": null,
+            "revenueShareNote": "原件未按此方向揭露完整營收占比；依主要產品／服務證據提名，不推估比例。",
+            "evidence": [
+              {
+                "sourceId": "business-3231",
+                "url": "https://esg.wistron.com/uploads/files/shares/Wistron%202025%20business%20report.pdf",
+                "sha256": "b4f6efae859e27471ebe05aaae98dfade30a1136e03953a9bd5719c7300e3e15",
+                "dataDate": "2025",
+                "dataDateNote": "年報／公司業務報告的資料年度；不是本次抓取日",
+                "fetchedAtUtc": "2026-11-16T22:35:27.659632+00:00",
+                "anchors": [
+                  "Server and consumer electronics product"
+                ],
+                "locator": "PDF第2頁：集團各公司主要業務／產品；不是單一伺服器營收占比",
+                "page": 2
+              }
+            ]
+          },
+          "researchSlice": {
+            "status": "rs32-partial",
+            "label": "RS-32待補骨架；完整輪替切片未齊",
+            "usableForRotation": false,
+            "refs": [
+              {
+                "path": "research/docs/imap/2027-renewal/rs32/bytes/2026-11-16-financial-pass1/judgment-skeleton.json",
+                "sha256": "2d3a8de2a1cb758fed703a09546ea856592f4c22a075511ad73f7efafb55485c",
+                "pointer": "/directions/0"
+              }
+            ],
+            "scope": "本次查核RS-32包與既有stock-reports索引，不宣稱搜盡外部研究"
+          },
+          "risks": [
+            "原件按集團公司列主業，沒有拆公司伺服器／AI伺服器收入占比；伺服器製造據點屬集團範圍，不把所有資訊產品或集團營收都算成伺服器。"
+          ],
+          "duplicateDirectionIds": [],
+          "marketAvailabilityRef": "3231"
+        },
+        {
+          "code": "2382",
+          "name": "廣達",
+          "market": "TWSE",
+          "isOriginalRepresentative": false,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
+          "identity": {
+            "sourceId": "identity-TWSE",
+            "officialAbbreviation": "廣達"
+          },
+          "business": {
+            "reason": "官網伺服器產品頁明列資料中心伺服器、儲存設備、網路交換機，並提供研發、製造與整合服務。",
+            "revenueSharePct": null,
+            "revenueShareNote": "原件未按此方向揭露完整營收占比；依主要產品／服務證據提名，不推估比例。",
+            "evidence": [
+              {
+                "sourceId": "business-2382",
+                "url": "https://www.quantatw.com/Quanta/chinese/product/qci_es.aspx",
+                "sha256": "900ecf805795e5583e8e97d98b3fffdd118bbfa75406d40f45eab62c638a0ef0",
+                "dataDate": null,
+                "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
+                "fetchedAtUtc": "2026-11-16T22:10:25.406854+00:00",
+                "anchors": [
+                  "QuantaGrid",
+                  "伺服器、儲存設備及網路交換機"
+                ],
+                "locator": "主要產品／服務正文；MOPS則為公司自行申報的「主要經營業務」欄"
+              }
+            ]
+          },
+          "researchSlice": {
+            "status": "not-found-in-scanned-packages",
+            "label": "本包僅業務證據；未找到可直接用的本方向完整切片",
+            "usableForRotation": false,
+            "refs": [],
+            "scope": "僅RS-32包與本repo stock-reports索引，非全市場窮盡查核"
+          },
+          "risks": [
+            "同時經營筆電與其他資料中心設備；本頁沒有單獨揭露伺服器或AI伺服器營收占比。",
+            "同一20日平均成交額較本方向另一家小，見同表比較；未設定剔除門檻。"
+          ],
+          "duplicateDirectionIds": [],
+          "marketAvailabilityRef": "2382"
+        }
+      ],
+      "consideredNotProposed": [],
+      "singleConclusion": null,
+      "singleReason": null
+    },
+    {
+      "id": 2,
+      "direction": "高速交換器",
+      "originalRepresentativeCode": "2345",
+      "definition": "供應資料中心或企業網路使用的高速乙太網路交換器；與一般家用路由器分開。",
+      "comparisonLimit": "共同產品是高速資料中心／企業乙太交換器；速率、客戶與交換器收入占比未完整拆分，不把目錄列示當成所有世代已量產。",
+      "signoffCaution": "完整切片與其他啟用關卡另行處理。",
+      "ownerDecision": {
+        "approved": true,
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+        "decidedAt": "2026-11-17"
+      },
+      "autoCompetitionEnabled": false,
+      "candidates": [
+        {
+          "code": "2345",
+          "name": "智邦",
+          "market": "TWSE",
+          "isOriginalRepresentative": true,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
+          "identity": {
+            "sourceId": "identity-TWSE",
+            "officialAbbreviation": "智邦"
+          },
+          "business": {
+            "reason": "2024年報目前商品清單明列200G／400G／800G資料中心交換器，並說明高密度100G／400G產品擴產，具有高速交換器業務。",
+            "revenueSharePct": null,
+            "revenueShareNote": "原件未按此方向揭露完整營收占比；依主要產品／服務證據提名，不推估比例。",
+            "evidence": [
+              {
+                "sourceId": "business-2345",
+                "url": "https://doc.twse.com.tw/server-java/t57sb01?step=9&kind=F&co_id=2345&filename=2024_2345_20250612F04.pdf",
+                "sha256": "a314ffb6066124ff7ad30cae20b2cff0b340a9604a8b023415322d8911fb92c7",
+                "dataDate": "2024",
+                "dataDateNote": "年報／公司業務報告的資料年度；不是本次抓取日",
+                "fetchedAtUtc": "2026-11-16T23:08Z",
+                "anchors": [
+                  "200G/400G/800G",
+                  "Data Center Switch"
+                ],
+                "locator": "PDF第71頁：目前商品／服務項目；第5頁：營運報告，不把第72頁計畫開發新品當成既有業務",
+                "page": 71
+              }
+            ]
+          },
+          "researchSlice": {
+            "status": "rs32-partial",
+            "label": "RS-32待補骨架；完整輪替切片未齊",
+            "usableForRotation": false,
+            "refs": [
+              {
+                "path": "research/docs/imap/2027-renewal/rs32/bytes/2026-11-16-financial-pass1/judgment-skeleton.json",
+                "sha256": "2d3a8de2a1cb758fed703a09546ea856592f4c22a075511ad73f7efafb55485c",
+                "pointer": "/directions/1"
+              }
+            ],
+            "scope": "本次查核RS-32包與既有stock-reports索引，不宣稱搜盡外部研究"
+          },
+          "risks": [
+            "業務原件為2024年報，不當作2026當期營收比例；各交換器世代與後續產品組合須在完整切片重驗。"
+          ],
+          "duplicateDirectionIds": [],
+          "marketAvailabilityRef": "2345"
+        },
+        {
+          "code": "3380",
+          "name": "明泰",
+          "market": "TWSE",
+          "isOriginalRepresentative": false,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
+          "identity": {
+            "sourceId": "identity-TWSE",
+            "officialAbbreviation": "明泰"
+          },
+          "business": {
+            "reason": "資料中心產品頁列出100G、400G及800G乙太交換器型號，具有同方向的交換器產品線。",
+            "revenueSharePct": null,
+            "revenueShareNote": "原件未按此方向揭露完整營收占比；依主要產品／服務證據提名，不推估比例。",
+            "evidence": [
+              {
+                "sourceId": "business-3380",
+                "url": "https://www.alphanetworks.com/product_detail/64c705bfbd03ea7a",
+                "sha256": "69b4cf02b8430a49e80cbd8a4a7f7a91373836f292821f481792cb393dd78eed",
+                "dataDate": null,
+                "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
+                "fetchedAtUtc": "2026-11-16T22:10:25.725938+00:00",
+                "anchors": [
+                  "100G Data Center Switch",
+                  "400G Data Center Switch"
+                ],
+                "locator": "主要產品／服務正文；MOPS則為公司自行申報的「主要經營業務」欄"
+              }
+            ]
+          },
+          "researchSlice": {
+            "status": "not-found-in-scanned-packages",
+            "label": "本包僅業務證據；未找到可直接用的本方向完整切片",
+            "usableForRotation": false,
+            "refs": [],
+            "scope": "僅RS-32包與本repo stock-reports索引，非全市場窮盡查核"
+          },
+          "risks": [
+            "另有寬頻、無線與多媒體業務；官網型號不等於各世代已量產或有指定營收占比。",
+            "同一20日平均成交額較本方向另一家小，見同表比較；未設定剔除門檻。"
+          ],
+          "duplicateDirectionIds": [],
+          "marketAvailabilityRef": "3380"
+        }
+      ],
+      "consideredNotProposed": [],
+      "singleConclusion": null,
+      "singleReason": null
+    },
+    {
+      "id": 3,
+      "direction": "散熱",
+      "originalRepresentativeCode": "3017",
+      "definition": "供應電子設備使用的風扇、散熱模組、熱管、均熱板或液冷系統。",
+      "comparisonLimit": "涵蓋風扇與氣冷、液冷等散熱產品；液冷／伺服器收入比重未逐家拆分，不把整家公司視為純液冷。",
+      "signoffCaution": "完整切片與其他啟用關卡另行處理。",
+      "ownerDecision": {
+        "approved": true,
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+        "decidedAt": "2026-11-17"
+      },
+      "autoCompetitionEnabled": false,
+      "candidates": [
+        {
+          "code": "3017",
+          "name": "奇鋐",
+          "market": "TWSE",
+          "isOriginalRepresentative": true,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
+          "identity": {
+            "sourceId": "identity-TWSE",
+            "officialAbbreviation": "奇鋐"
+          },
+          "business": {
+            "reason": "公司自述為整體散熱方案供應者，提供散熱模擬、設計及製造，產品含風扇與散熱方案。",
+            "revenueSharePct": null,
+            "revenueShareNote": "原件未按此方向揭露完整營收占比；依主要產品／服務證據提名，不推估比例。",
+            "evidence": [
+              {
+                "sourceId": "business-3017",
+                "url": "https://www.avc.co/en-us/About-AVC/CompanyProfile",
+                "sha256": "7c09f6140a8c142e00c505fe9ab23772a976d96d0a270d2e37a875bc5583539e",
+                "dataDate": null,
+                "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
+                "fetchedAtUtc": "2026-11-16T22:10:26.234791+00:00",
+                "anchors": [
+                  "Total Thermal Solution Provider"
+                ],
+                "locator": "主要產品／服務正文；MOPS則為公司自行申報的「主要經營業務」欄"
+              }
+            ]
+          },
+          "researchSlice": {
+            "status": "rs32-partial",
+            "label": "RS-32待補骨架；完整輪替切片未齊",
+            "usableForRotation": false,
+            "refs": [
+              {
+                "path": "research/docs/imap/2027-renewal/rs32/bytes/2026-11-16-financial-pass1/judgment-skeleton.json",
+                "sha256": "2d3a8de2a1cb758fed703a09546ea856592f4c22a075511ad73f7efafb55485c",
+                "pointer": "/directions/2"
+              }
+            ],
+            "scope": "本次查核RS-32包與既有stock-reports索引，不宣稱搜盡外部研究"
+          },
+          "risks": [
+            "產品也包含機構件等業務；資料中心液冷占比未在此頁拆出。"
+          ],
+          "duplicateDirectionIds": [],
+          "marketAvailabilityRef": "3017"
+        },
+        {
+          "code": "3324",
+          "name": "雙鴻",
+          "market": "TPEx",
+          "isOriginalRepresentative": false,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
+          "identity": {
+            "sourceId": "identity-TPEx",
+            "officialAbbreviation": "雙鴻"
+          },
+          "business": {
+            "reason": "官方產品分類API列出AI GPU氣冷／水冷、散熱模組、熱管與均溫板等產品，屬散熱業務。",
+            "revenueSharePct": null,
+            "revenueShareNote": "原件未按此方向揭露完整營收占比；依主要產品／服務證據提名，不推估比例。",
+            "evidence": [
+              {
+                "sourceId": "business-3324",
+                "url": "https://www.auras.com.tw/CmsApi/api/ProductCategory/getProductCategoryAsync?IsFront=true&IsPage=false&CurrentPage=1&PageSize=100&IsDesc=true",
+                "sha256": "59e093ecbe5ce5f53e0dc168b7dfe8934680302d67a7efe80943239112c1711f",
+                "dataDate": null,
+                "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
+                "fetchedAtUtc": "2026-11-16T22:35:29.522008+00:00",
+                "anchors": [
+                  "AI GPU (氣冷+水冷)",
+                  "雙鴻提供優良的散熱模組效能"
+                ],
+                "locator": "主要產品／服務正文；MOPS則為公司自行申報的「主要經營業務」欄"
+              }
+            ]
+          },
+          "researchSlice": {
+            "status": "not-found-in-scanned-packages",
+            "label": "本包僅業務證據；未找到可直接用的本方向完整切片",
+            "usableForRotation": false,
+            "refs": [],
+            "scope": "僅RS-32包與本repo stock-reports索引，非全市場窮盡查核"
+          },
+          "risks": [
+            "伺服器、筆電及液冷等產品組合須分開，不以媒體概念股標籤認定業務。",
+            "同一20日平均成交額較本方向另一家小，見同表比較；未設定剔除門檻。"
+          ],
+          "duplicateDirectionIds": [],
+          "marketAvailabilityRef": "3324"
+        }
+      ],
+      "consideredNotProposed": [],
+      "singleConclusion": null,
+      "singleReason": null
+    },
+    {
+      "id": 4,
+      "direction": "NOR／一般DRAM",
+      "originalRepresentativeCode": "2344",
+      "definition": "設計、製造並銷售NOR快閃記憶體或一般DRAM；NOR與DRAM的產品及景氣差異須揭露。",
+      "comparisonLimit": "本輪兩股的共同業務是NOR；原方向仍保留一般DRAM字樣，但旺宏不是因DRAM而提名。若本人要求純DRAM池，須另簽定義與名單。",
+      "signoffCaution": "本輪兩股的共同業務是NOR；原方向仍保留一般DRAM字樣，但旺宏不是因DRAM而提名。若本人要求純DRAM池，須另簽定義與名單。",
+      "ownerDecision": {
+        "approved": true,
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+        "decidedAt": "2026-11-17"
+      },
+      "autoCompetitionEnabled": false,
+      "candidates": [
+        {
+          "code": "2344",
+          "name": "華邦電",
+          "market": "TWSE",
+          "isOriginalRepresentative": true,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
+          "identity": {
+            "sourceId": "identity-TWSE",
+            "officialAbbreviation": "華邦電"
+          },
+          "business": {
+            "reason": "官網有QSPI NOR快閃記憶體產品規格與型號；以NOR共同產品支持提名。",
+            "revenueSharePct": null,
+            "revenueShareNote": "原件未按此方向揭露完整營收占比；依主要產品／服務證據提名，不推估比例。",
+            "evidence": [
+              {
+                "sourceId": "business-2344",
+                "url": "https://www.winbond.com/hq/product/code-storage-flash-memory/serial-nor-flash/",
+                "sha256": "2abe5f1b6adcb141ce6ca84478936c19f8a45c543bdf9bbdb602d93f0f885c73",
+                "dataDate": null,
+                "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
+                "fetchedAtUtc": "2026-11-16T22:10:27.984721+00:00",
+                "anchors": [
+                  "QSPI NOR"
+                ],
+                "locator": "主要產品／服務正文；MOPS則為公司自行申報的「主要經營業務」欄"
+              }
+            ]
+          },
+          "researchSlice": {
+            "status": "rs32-partial",
+            "label": "RS-32待補骨架；完整輪替切片未齊",
+            "usableForRotation": false,
+            "refs": [
+              {
+                "path": "research/docs/imap/2027-renewal/rs32/bytes/2026-11-16-financial-pass1/judgment-skeleton.json",
+                "sha256": "2d3a8de2a1cb758fed703a09546ea856592f4c22a075511ad73f7efafb55485c",
+                "pointer": "/directions/3"
+              }
+            ],
+            "scope": "本次查核RS-32包與既有stock-reports索引，不宣稱搜盡外部研究"
+          },
+          "risks": [
+            "華邦電另有DRAM等記憶體；不能把另一候選旺宏當成DRAM供應商。"
+          ],
+          "duplicateDirectionIds": [],
+          "marketAvailabilityRef": "2344"
+        },
+        {
+          "code": "2337",
+          "name": "旺宏",
+          "market": "TWSE",
+          "isOriginalRepresentative": false,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
+          "identity": {
+            "sourceId": "identity-TWSE",
+            "officialAbbreviation": "旺宏"
+          },
+          "business": {
+            "reason": "公司簡介明列自行研發與製造的NOR Flash、NAND Flash、ROM，與華邦電具有NOR共同業務。",
+            "revenueSharePct": null,
+            "revenueShareNote": "原件未按此方向揭露完整營收占比；依主要產品／服務證據提名，不推估比例。",
+            "evidence": [
+              {
+                "sourceId": "business-2337",
+                "url": "https://www.macronix.com/en-us/about/Pages/company-overview.aspx",
+                "sha256": "2dd29fde9086468889f4a90784a9d654a2e6e3c073d661d3ccc534ef86cf41bd",
+                "dataDate": null,
+                "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
+                "fetchedAtUtc": "2026-11-16T22:10:32.118137+00:00",
+                "anchors": [
+                  "NOR Flash, NAND Flash, and ROM products"
+                ],
+                "locator": "主要產品／服務正文；MOPS則為公司自行申報的「主要經營業務」欄"
+              }
+            ]
+          },
+          "researchSlice": {
+            "status": "not-found-in-scanned-packages",
+            "label": "本包僅業務證據；未找到可直接用的本方向完整切片",
+            "usableForRotation": false,
+            "refs": [],
+            "scope": "僅RS-32包與本repo stock-reports索引，非全市場窮盡查核"
+          },
+          "risks": [
+            "同屬方向的依據是NOR，並非一般DRAM；NAND／ROM組合與華邦電不同。",
+            "同一20日平均成交額較本方向另一家小，見同表比較；未設定剔除門檻。"
+          ],
+          "duplicateDirectionIds": [],
+          "marketAvailabilityRef": "2337"
+        }
+      ],
+      "consideredNotProposed": [],
+      "singleConclusion": null,
+      "singleReason": null
+    },
+    {
+      "id": 5,
+      "direction": "CCL",
+      "originalRepresentativeCode": "6213",
+      "definition": "製造印刷電路板使用的銅箔基板與黏合片，不把PCB板廠或銅箔廠直接當成CCL廠。",
+      "comparisonLimit": "依CCL銅箔基板及膠片主要產品提名；材料等級與應用組合不同，型號不能直接換算成營收占比。",
+      "signoffCaution": "完整切片與其他啟用關卡另行處理。",
+      "ownerDecision": {
+        "approved": true,
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+        "decidedAt": "2026-11-17"
+      },
+      "autoCompetitionEnabled": false,
+      "candidates": [
+        {
+          "code": "6213",
+          "name": "聯茂",
+          "market": "TWSE",
+          "isOriginalRepresentative": true,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
+          "identity": {
+            "sourceId": "identity-TWSE",
+            "officialAbbreviation": "聯茂"
+          },
+          "business": {
+            "reason": "公司官網將自身定位為PCB基礎材料供應者，列出銅箔基板及膠片，以及伺服器用低損耗板材研發。",
+            "revenueSharePct": null,
+            "revenueShareNote": "原件未按此方向揭露完整營收占比；依主要產品／服務證據提名，不推估比例。",
+            "evidence": [
+              {
+                "sourceId": "business-6213",
+                "url": "https://www.iteqcorp.com",
+                "sha256": "c5dcfeac7700e991f59247f67bc9f3b5c055d04e03188f04c832539321bc4434",
+                "dataDate": null,
+                "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
+                "fetchedAtUtc": "2026-11-16T21:54:51.139347+00:00",
+                "anchors": [
+                  "銅箔基板及膠片",
+                  "印刷電路板基礎材料"
+                ],
+                "locator": "主要產品／服務正文；MOPS則為公司自行申報的「主要經營業務」欄"
+              }
+            ]
+          },
+          "researchSlice": {
+            "status": "rs32-partial",
+            "label": "RS-32待補骨架；完整輪替切片未齊",
+            "usableForRotation": false,
+            "refs": [
+              {
+                "path": "research/docs/imap/2027-renewal/rs32/bytes/2026-11-16-financial-pass1/judgment-skeleton.json",
+                "sha256": "2d3a8de2a1cb758fed703a09546ea856592f4c22a075511ad73f7efafb55485c",
+                "pointer": "/directions/4"
+              }
+            ],
+            "scope": "本次查核RS-32包與既有stock-reports索引，不宣稱搜盡外部研究"
+          },
+          "risks": [
+            "另有散熱材料與軟性基板；高階伺服器材料占比未於本頁拆出。",
+            "同一20日平均成交額較本方向另一家小，見同表比較；未設定剔除門檻。"
+          ],
+          "duplicateDirectionIds": [],
+          "marketAvailabilityRef": "6213"
+        },
+        {
+          "code": "2383",
+          "name": "台光電",
+          "market": "TWSE",
+          "isOriginalRepresentative": false,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
+          "identity": {
+            "sourceId": "identity-TWSE",
+            "officialAbbreviation": "台光電"
+          },
+          "business": {
+            "reason": "公司官網明列Copper Clad Laminates銅箔基板及各應用材料；與聯茂同屬CCL供應。",
+            "revenueSharePct": null,
+            "revenueShareNote": "原件未按此方向揭露完整營收占比；依主要產品／服務證據提名，不推估比例。",
+            "evidence": [
+              {
+                "sourceId": "business-2383",
+                "url": "https://www.emctw.com",
+                "sha256": "d1fe677d0b141fe4c06c12c6d9490f2cee9226309163a746536bde106687c637",
+                "dataDate": null,
+                "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
+                "fetchedAtUtc": "2026-11-16T21:54:54.522846+00:00",
+                "anchors": [
+                  "Copper Clad Laminates"
+                ],
+                "locator": "主要產品／服務正文；MOPS則為公司自行申報的「主要經營業務」欄"
+              }
+            ]
+          },
+          "researchSlice": {
+            "status": "not-found-in-scanned-packages",
+            "label": "本包僅業務證據；未找到可直接用的本方向完整切片",
+            "usableForRotation": false,
+            "refs": [],
+            "scope": "僅RS-32包與本repo stock-reports索引，非全市場窮盡查核"
+          },
+          "risks": [
+            "各材料等級與應用組合不同，不能把高階材料宣傳直接換成收入占比。"
+          ],
+          "duplicateDirectionIds": [],
+          "marketAvailabilityRef": "2383"
+        }
+      ],
+      "consideredNotProposed": [],
+      "singleConclusion": null,
+      "singleReason": null
+    },
+    {
+      "id": 6,
+      "direction": "光通訊／矽光子",
+      "originalRepresentativeCode": "6442",
+      "definition": "供應光纖連接、光通訊元件或模組；矽光子須有獨立量產業務證據，不因名稱自動認定。",
+      "comparisonLimit": "先按光纖連接／光通訊元件資格提名；SiPh或CPO產品、量產與營收要分開確認，本輪不宣稱兩股皆有矽光子量產收入。",
+      "signoffCaution": "先按光纖連接／光通訊元件資格提名；SiPh或CPO產品、量產與營收要分開確認，本輪不宣稱兩股皆有矽光子量產收入。",
+      "ownerDecision": {
+        "approved": true,
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+        "decidedAt": "2026-11-17"
+      },
+      "autoCompetitionEnabled": false,
+      "candidates": [
+        {
+          "code": "6442",
+          "name": "光聖",
+          "market": "TWSE",
+          "isOriginalRepresentative": true,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
+          "identity": {
+            "sourceId": "identity-TWSE",
+            "officialAbbreviation": "光聖"
+          },
+          "business": {
+            "reason": "官網列有光纖通訊元件及800G QSFP-DD AOC光纜產品，屬光通訊連接與元件供應。",
+            "revenueSharePct": null,
+            "revenueShareNote": "原件未按此方向揭露完整營收占比；依主要產品／服務證據提名，不推估比例。",
+            "evidence": [
+              {
+                "sourceId": "business-6442",
+                "url": "https://www.ezconn.com",
+                "sha256": "3a4cfbd49de0c5bc963174096c56dd7fd73f1cc8f8963e0c29a5e46bb83b6147",
+                "dataDate": null,
+                "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
+                "fetchedAtUtc": "2026-11-16T21:54:56.660588+00:00",
+                "anchors": [
+                  "800G QSFP-DD AOC",
+                  "Fiber Optics Products"
+                ],
+                "locator": "主要產品／服務正文；MOPS則為公司自行申報的「主要經營業務」欄"
+              }
+            ]
+          },
+          "researchSlice": {
+            "status": "rs32-partial",
+            "label": "RS-32待補骨架；完整輪替切片未齊",
+            "usableForRotation": false,
+            "refs": [
+              {
+                "path": "research/docs/imap/2027-renewal/rs32/bytes/2026-11-16-financial-pass1/judgment-skeleton.json",
+                "sha256": "2d3a8de2a1cb758fed703a09546ea856592f4c22a075511ad73f7efafb55485c",
+                "pointer": "/directions/5"
+              }
+            ],
+            "scope": "本次查核RS-32包與既有stock-reports索引，不宣稱搜盡外部研究"
+          },
+          "risks": [
+            "同時有RF、寬頻等產品；本證據不證明矽光子或CPO已有量產營收。"
+          ],
+          "duplicateDirectionIds": [],
+          "marketAvailabilityRef": "6442"
+        },
+        {
+          "code": "3363",
+          "name": "上詮",
+          "market": "TPEx",
+          "isOriginalRepresentative": false,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
+          "identity": {
+            "sourceId": "identity-TPEx",
+            "officialAbbreviation": "上詮"
+          },
+          "business": {
+            "reason": "公司被動光學產品頁列光纖陣列、連接、分光及SiPh晶片用FA方案，屬光通訊元件業務。",
+            "revenueSharePct": null,
+            "revenueShareNote": "原件未按此方向揭露完整營收占比；依主要產品／服務證據提名，不推估比例。",
+            "evidence": [
+              {
+                "sourceId": "business-3363",
+                "url": "https://www.foci.com.tw/en-gb/product-category/2",
+                "sha256": "60c4769b37436f50ee6a1eb2a99a542250439c2984ad6df7bc740530206dda99",
+                "dataDate": null,
+                "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
+                "fetchedAtUtc": "2026-11-16T22:10:36.234610+00:00",
+                "anchors": [
+                  "FA solutions for SiPh Chip",
+                  "Fiber array"
+                ],
+                "locator": "主要產品／服務正文；MOPS則為公司自行申報的「主要經營業務」欄"
+              }
+            ]
+          },
+          "researchSlice": {
+            "status": "not-found-in-scanned-packages",
+            "label": "本包僅業務證據；未找到可直接用的本方向完整切片",
+            "usableForRotation": false,
+            "refs": [],
+            "scope": "僅RS-32包與本repo stock-reports索引，非全市場窮盡查核"
+          },
+          "risks": [
+            "光纖陣列與光聖產品層級不同；產品頁不能單獨證明矽光子方案的量產或營收占比。",
+            "同一20日平均成交額較本方向另一家小，見同表比較；未設定剔除門檻。"
+          ],
+          "duplicateDirectionIds": [],
+          "marketAvailabilityRef": "3363"
+        }
+      ],
+      "consideredNotProposed": [],
+      "singleConclusion": null,
+      "singleReason": null
+    },
+    {
+      "id": 7,
+      "direction": "ASIC",
+      "originalRepresentativeCode": "3661",
+      "definition": "提供客製化積體電路的設計服務、NRE開發與量產交付；不把所有IC設計公司納入。",
+      "comparisonLimit": "設計、NRE與量產交付的比例各異，未用同一份研究切片互代；創意與台積電有股權／供應交集，須揭露跨方向曝險。",
+      "signoffCaution": "完整切片與其他啟用關卡另行處理。",
+      "ownerDecision": {
+        "approved": true,
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+        "decidedAt": "2026-11-17"
+      },
+      "autoCompetitionEnabled": false,
+      "candidates": [
+        {
+          "code": "3661",
+          "name": "世芯-KY",
+          "market": "TWSE",
+          "isOriginalRepresentative": true,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
+          "identity": {
+            "sourceId": "identity-TWSE",
+            "officialAbbreviation": "世芯-KY"
+          },
+          "business": {
+            "reason": "公司簡介明列ASIC晶片設計及製造服務，提供完整工程、物流與晶片交付方案，屬客製晶片服務。",
+            "revenueSharePct": null,
+            "revenueShareNote": "原件未按此方向揭露完整營收占比；依主要產品／服務證據提名，不推估比例。",
+            "evidence": [
+              {
+                "sourceId": "business-3661",
+                "url": "https://www.alchip.com/tw/About_Alchip/company",
+                "sha256": "44f03daa6e4ccf5abd47242d7cbe622daf26e5ed6f1f2e5b20d623ca62642724",
+                "dataDate": null,
+                "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
+                "fetchedAtUtc": "2026-11-16T22:54:49.440927+00:00",
+                "anchors": [
+                  "ASIC技術夥伴",
+                  "晶片設計、製造服務"
+                ],
+                "locator": "主要產品／服務正文；MOPS則為公司自行申報的「主要經營業務」欄"
+              }
+            ]
+          },
+          "researchSlice": {
+            "status": "rs32-partial",
+            "label": "RS-32待補骨架；完整輪替切片未齊",
+            "usableForRotation": false,
+            "refs": [
+              {
+                "path": "research/docs/imap/2027-renewal/rs32/bytes/2026-11-16-financial-pass1/judgment-skeleton.json",
+                "sha256": "2d3a8de2a1cb758fed703a09546ea856592f4c22a075511ad73f7efafb55485c",
+                "pointer": "/directions/6"
+              }
+            ],
+            "scope": "本次查核RS-32包與既有stock-reports索引，不宣稱搜盡外部研究"
+          },
+          "risks": [
+            "開發服務與量產交付組合未拆，不把設計中的案子當成已實現收入。",
+            "同一20日平均成交額較本方向另一家小，見同表比較；未設定剔除門檻。"
+          ],
+          "duplicateDirectionIds": [],
+          "marketAvailabilityRef": "3661"
+        },
+        {
+          "code": "3443",
+          "name": "創意",
+          "market": "TWSE",
+          "isOriginalRepresentative": false,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
+          "identity": {
+            "sourceId": "identity-TWSE",
+            "officialAbbreviation": "創意"
+          },
+          "business": {
+            "reason": "公司簡介明列ASIC設計、SoC整合、先進封裝及turn-key manufacturing，提供從設計到製造的客製晶片服務。",
+            "revenueSharePct": null,
+            "revenueShareNote": "原件未按此方向揭露完整營收占比；依主要產品／服務證據提名，不推估比例。",
+            "evidence": [
+              {
+                "sourceId": "business-3443",
+                "url": "https://www.guc-asic.com/en/about/us",
+                "sha256": "0d2d31b8098beb6198077f8f77eedc56052311e4e28fd34fea4db1d66d7ab1e2",
+                "dataDate": null,
+                "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
+                "fetchedAtUtc": "2026-11-16T22:10:38.406829+00:00",
+                "anchors": [
+                  "turn-key manufacturing",
+                  "ASIC"
+                ],
+                "locator": "主要產品／服務正文；MOPS則為公司自行申報的「主要經營業務」欄"
+              }
+            ]
+          },
+          "researchSlice": {
+            "status": "not-found-in-scanned-packages",
+            "label": "本包僅業務證據；未找到可直接用的本方向完整切片",
+            "usableForRotation": false,
+            "refs": [],
+            "scope": "僅RS-32包與本repo stock-reports索引，非全市場窮盡查核"
+          },
+          "risks": [
+            "NRE與量產收入組合須另補；與台積電有持股及供應關係，和先進封裝方向有重複產業曝險。"
+          ],
+          "duplicateDirectionIds": [],
+          "marketAvailabilityRef": "3443"
+        }
+      ],
+      "consideredNotProposed": [],
+      "singleConclusion": null,
+      "singleReason": null
+    },
+    {
+      "id": 8,
+      "direction": "BBU備援電源",
+      "originalRepresentativeCode": "6781",
+      "definition": "供應以電池模組提供斷電備援的電源方案，涵蓋資料中心及工業應用。",
+      "comparisonLimit": "定義精確化建議：電池模組斷電備援，涵蓋資料中心及工業應用；AES原件未拆資料中心BBU占比。新普與AES的集團／合併範圍須於完整切片核對，不視為獨立樣本。",
+      "signoffCaution": "定義精確化建議：電池模組斷電備援，涵蓋資料中心及工業應用；AES原件未拆資料中心BBU占比。新普與AES的集團／合併範圍須於完整切片核對，不視為獨立樣本。",
+      "ownerDecision": {
+        "approved": true,
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+        "decidedAt": "2026-11-17"
+      },
+      "autoCompetitionEnabled": false,
+      "candidates": [
+        {
+          "code": "6781",
+          "name": "AES-KY",
+          "market": "TWSE",
+          "isOriginalRepresentative": true,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
+          "identity": {
+            "sourceId": "identity-TWSE",
+            "officialAbbreviation": "AES-KY"
+          },
+          "business": {
+            "reason": "公司產品頁明列Industrial Energy Solution及Battery Backup Solution，且自述研發、製造與銷售鋰電池模組。",
+            "revenueSharePct": null,
+            "revenueShareNote": "原件未按此方向揭露完整營收占比；依主要產品／服務證據提名，不推估比例。",
+            "evidence": [
+              {
+                "sourceId": "business-6781",
+                "url": "https://www.advancedenergysolution.com.tw/article.php?lang=en&tb=2",
+                "sha256": "9e0705227151c90a367196133c7c405f27c2384352255b4923c6ed691ebf295a",
+                "dataDate": null,
+                "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
+                "fetchedAtUtc": "2026-11-16T22:10:39.151912+00:00",
+                "anchors": [
+                  "Battery Backup Solution",
+                  "manufacture and sale of lithium battery"
+                ],
+                "locator": "主要產品／服務正文；MOPS則為公司自行申報的「主要經營業務」欄"
+              }
+            ]
+          },
+          "researchSlice": {
+            "status": "rs32-partial",
+            "label": "RS-32待補骨架；完整輪替切片未齊",
+            "usableForRotation": false,
+            "refs": [
+              {
+                "path": "research/docs/imap/2027-renewal/rs32/bytes/2026-11-16-financial-pass1/judgment-skeleton.json",
+                "sha256": "2d3a8de2a1cb758fed703a09546ea856592f4c22a075511ad73f7efafb55485c",
+                "pointer": "/directions/7"
+              }
+            ],
+            "scope": "本次查核RS-32包與既有stock-reports索引，不宣稱搜盡外部研究"
+          },
+          "risks": [
+            "另有輕型電動車電池；本頁沒有拆資料中心BBU的營收占比或具體型號。 新普與AES-KY的集團／合併範圍仍須於完整切片核對，不視為獨立需求樣本。"
+          ],
+          "duplicateDirectionIds": [],
+          "marketAvailabilityRef": "6781"
+        },
+        {
+          "code": "6121",
+          "name": "新普",
+          "market": "TPEx",
+          "isOriginalRepresentative": false,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
+          "identity": {
+            "sourceId": "identity-TPEx",
+            "officialAbbreviation": "新普"
+          },
+          "business": {
+            "reason": "產品應用頁明列大型資料中心／BBU／備援電池，具有伺服器及資料中心備援產品業務。",
+            "revenueSharePct": null,
+            "revenueShareNote": "原件未按此方向揭露完整營收占比；依主要產品／服務證據提名，不推估比例。",
+            "evidence": [
+              {
+                "sourceId": "business-6121",
+                "url": "https://www.simplo.com.tw/article_d.php?lang=tw&tb=2&id=696",
+                "sha256": "f1dc427ba889732fb8d3966362f101b4010385ff4e9937ecddcd4a8cc7401753",
+                "dataDate": null,
+                "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
+                "fetchedAtUtc": "2026-11-16T22:10:45.690273+00:00",
+                "anchors": [
+                  "大型資料中心/BBU/備援電池"
+                ],
+                "locator": "主要產品／服務正文；MOPS則為公司自行申報的「主要經營業務」欄"
+              }
+            ]
+          },
+          "researchSlice": {
+            "status": "not-found-in-scanned-packages",
+            "label": "本包僅業務證據；未找到可直接用的本方向完整切片",
+            "usableForRotation": false,
+            "refs": [],
+            "scope": "僅RS-32包與本repo stock-reports索引，非全市場窮盡查核"
+          },
+          "risks": [
+            "另有筆電、手機、車用與儲能；不能把集團全部電池營收當成BBU。 與AES-KY的集團／合併範圍仍須核對，不視為獨立需求樣本。",
+            "同一20日平均成交額較本方向另一家小，見同表比較；未設定剔除門檻。"
+          ],
+          "duplicateDirectionIds": [],
+          "marketAvailabilityRef": "6121"
+        }
+      ],
+      "consideredNotProposed": [],
+      "singleConclusion": null,
+      "singleReason": null
+    },
+    {
+      "id": 9,
+      "direction": "半導體製程耗材",
+      "originalRepresentativeCode": "1560",
+      "definition": "供應半導體製程耗用材料與監控／擋片晶圓再生加工服務，逐家區分不同產品範圍。",
+      "comparisonLimit": "以兩家公司都實際提供的再生晶圓為共同業務；涵蓋監控／擋片晶圓的回收加工服務。中砂的鑽石碟、砂輪與昇陽的薄化不能混成同一產品。",
+      "signoffCaution": "以兩家公司都實際提供的再生晶圓為共同業務；涵蓋監控／擋片晶圓的回收加工服務。中砂的鑽石碟、砂輪與昇陽的薄化不能混成同一產品。",
+      "ownerDecision": {
+        "approved": true,
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+        "decidedAt": "2026-11-17"
+      },
+      "autoCompetitionEnabled": false,
+      "candidates": [
+        {
+          "code": "1560",
+          "name": "中砂",
+          "market": "TWSE",
+          "isOriginalRepresentative": true,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
+          "identity": {
+            "sourceId": "identity-TWSE",
+            "officialAbbreviation": "中砂"
+          },
+          "business": {
+            "reason": "公司再生晶圓產品頁列8吋及12吋再生晶圓；和昇陽共同業務是監控／擋片晶圓的回收加工服務。",
+            "revenueSharePct": null,
+            "revenueShareNote": "原件未按此方向揭露完整營收占比；依主要產品／服務證據提名，不推估比例。",
+            "evidence": [
+              {
+                "sourceId": "business-1560",
+                "url": "https://www.kinik.com.tw/zh-tw/Products/ReclaimedWafer.html",
+                "sha256": "ca8d98f7944f4053dc75305c6297629b7bd838432e25b9e320b0826629be825d",
+                "dataDate": null,
+                "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
+                "fetchedAtUtc": "2026-11-16T22:35:31.184934+00:00",
+                "anchors": [
+                  "8吋及12吋再生晶圓"
+                ],
+                "locator": "主要產品／服務正文；MOPS則為公司自行申報的「主要經營業務」欄"
+              }
+            ]
+          },
+          "researchSlice": {
+            "status": "rs32-partial",
+            "label": "RS-32待補骨架；完整輪替切片未齊",
+            "usableForRotation": false,
+            "refs": [
+              {
+                "path": "research/docs/imap/2027-renewal/rs32/bytes/2026-11-16-financial-pass1/judgment-skeleton.json",
+                "sha256": "2d3a8de2a1cb758fed703a09546ea856592f4c22a075511ad73f7efafb55485c",
+                "pointer": "/directions/8"
+              }
+            ],
+            "scope": "本次查核RS-32包與既有stock-reports索引，不宣稱搜盡外部研究"
+          },
+          "risks": [
+            "鑽石碟、砂輪、再生晶圓在營運組合中不同；尚未拆本共同業務占比。"
+          ],
+          "duplicateDirectionIds": [],
+          "marketAvailabilityRef": "1560"
+        },
+        {
+          "code": "8028",
+          "name": "昇陽半導體",
+          "market": "TWSE",
+          "isOriginalRepresentative": false,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
+          "identity": {
+            "sourceId": "identity-TWSE",
+            "officialAbbreviation": "昇陽半導體"
+          },
+          "business": {
+            "reason": "公司自述以再生晶圓起家，現有晶圓加工與薄化兩項事業，並有再生晶圓工廠。",
+            "revenueSharePct": null,
+            "revenueShareNote": "原件未按此方向揭露完整營收占比；依主要產品／服務證據提名，不推估比例。",
+            "evidence": [
+              {
+                "sourceId": "business-8028",
+                "url": "https://www.psi.com.tw",
+                "sha256": "648286031782c9b990fac7a4c60896c230fa180ebdf33dbb87f8f611babe0b59",
+                "dataDate": null,
+                "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
+                "fetchedAtUtc": "2026-11-16T21:55:20.407493+00:00",
+                "anchors": [
+                  "再生晶圓",
+                  "晶圓加工及晶圓薄化"
+                ],
+                "locator": "主要產品／服務正文；MOPS則為公司自行申報的「主要經營業務」欄"
+              }
+            ]
+          },
+          "researchSlice": {
+            "status": "not-found-in-scanned-packages",
+            "label": "本包僅業務證據；未找到可直接用的本方向完整切片",
+            "usableForRotation": false,
+            "refs": [],
+            "scope": "僅RS-32包與本repo stock-reports索引，非全市場窮盡查核"
+          },
+          "risks": [
+            "晶圓再生與薄化服務並存；和中砂共同範圍是再生晶圓，不是鑽石碟。",
+            "同一20日平均成交額較本方向另一家小，見同表比較；未設定剔除門檻。"
+          ],
+          "duplicateDirectionIds": [],
+          "marketAvailabilityRef": "8028"
+        }
+      ],
+      "consideredNotProposed": [],
+      "singleConclusion": null,
+      "singleReason": null
+    },
+    {
+      "id": 10,
+      "direction": "先進封裝",
+      "originalRepresentativeCode": "2330",
+      "definition": "提供晶片先進封裝的製造或整合服務；晶圓代工附屬封裝與專業封測的營運組合須分開揭露。",
+      "comparisonLimit": "台積電的先進封裝與ASE投控的封測／EMS組合不同，不能拿公司總營收當純封裝收入；異質限制未解、完整切片未審前不開競賽。",
+      "signoffCaution": "台積電的先進封裝與ASE投控的封測／EMS組合不同，不能拿公司總營收當純封裝收入；異質限制未解、完整切片未審前不開競賽。",
+      "ownerDecision": {
+        "approved": true,
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+        "decidedAt": "2026-11-17"
+      },
+      "autoCompetitionEnabled": false,
+      "candidates": [
+        {
+          "code": "2330",
+          "name": "台積電",
+          "market": "TWSE",
+          "isOriginalRepresentative": true,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
+          "identity": {
+            "sourceId": "identity-TWSE",
+            "officialAbbreviation": "台積電"
+          },
+          "business": {
+            "reason": "官方3DFabric頁明列3D堆疊與先進封裝，包含SoIC、CoWoS及InFO，具備先進封裝服務。",
+            "revenueSharePct": null,
+            "revenueShareNote": "原件未按此方向揭露完整營收占比；依主要產品／服務證據提名，不推估比例。",
+            "evidence": [
+              {
+                "sourceId": "business-2330",
+                "url": "https://3dfabric.tsmc.com/english/dedicatedFoundry/technology/3DFabric.htm",
+                "sha256": "259c4455bd5aaac2bac18a8987e7d61bc50383fa34d2028c99528c9222469c55",
+                "dataDate": null,
+                "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
+                "fetchedAtUtc": "2026-11-16T22:10:51.801183+00:00",
+                "anchors": [
+                  "advanced packaging solutions",
+                  "CoWoS"
+                ],
+                "locator": "主要產品／服務正文；MOPS則為公司自行申報的「主要經營業務」欄"
+              }
+            ]
+          },
+          "researchSlice": {
+            "status": "rs32-partial",
+            "label": "RS-32待補骨架；完整輪替切片未齊",
+            "usableForRotation": false,
+            "refs": [
+              {
+                "path": "research/docs/imap/2027-renewal/rs32/bytes/2026-11-16-financial-pass1/judgment-skeleton.json",
+                "sha256": "2d3a8de2a1cb758fed703a09546ea856592f4c22a075511ad73f7efafb55485c",
+                "pointer": "/directions/9"
+              }
+            ],
+            "scope": "本次查核RS-32包與既有stock-reports索引，不宣稱搜盡外部研究"
+          },
+          "risks": [
+            "公司整體以晶圓代工為主；不能把整體財報當成純封裝業務，亦不能和OSAT直接視為同質。"
+          ],
+          "duplicateDirectionIds": [],
+          "marketAvailabilityRef": "2330"
+        },
+        {
+          "code": "3711",
+          "name": "日月光投控",
+          "market": "TWSE",
+          "isOriginalRepresentative": false,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
+          "identity": {
+            "sourceId": "identity-TWSE",
+            "officialAbbreviation": "日月光投控"
+          },
+          "business": {
+            "reason": "投控旗下ASE的官方VIPack平台列FOCoS、FOCoS-Bridge及TSV 2.5D／3D封裝，具備先進封裝服務。",
+            "revenueSharePct": null,
+            "revenueShareNote": "原件未按此方向揭露完整營收占比；依主要產品／服務證據提名，不推估比例。",
+            "evidence": [
+              {
+                "sourceId": "business-3711",
+                "url": "https://ase.aseglobal.com/vipack/",
+                "sha256": "5729b670b6456532b5964f51b1a49b7dec179dcc9a69d0b183c2d16aef5d8022",
+                "dataDate": null,
+                "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
+                "fetchedAtUtc": "2026-11-16T22:35:39.400020+00:00",
+                "anchors": [
+                  "VIPack",
+                  "FOCoS-Bridge"
+                ],
+                "locator": "主要產品／服務正文；MOPS則為公司自行申報的「主要經營業務」欄"
+              }
+            ]
+          },
+          "researchSlice": {
+            "status": "historical-study-needs-refresh",
+            "label": "有較早個股研究；須重驗並補本方向切片",
+            "usableForRotation": false,
+            "refs": [
+              {
+                "path": "stock-reports/2026-07-20-ase-3711/corpus/INDEX.md",
+                "sha256": "29f99d6f6580d62036b82d3feb5e30586a0e400ec8e2083b56d0d297eaee4911"
+              }
+            ],
+            "scope": "歷史個股研究不是本次輪替有效切片"
+          },
+          "risks": [
+            "提名主體是日月光投控3711；服務頁可能由子公司發布，需揭露集團合併範圍與電子製造服務等其他業務。",
+            "同一20日平均成交額較本方向另一家小，見同表比較；未設定剔除門檻。"
+          ],
+          "duplicateDirectionIds": [],
+          "marketAvailabilityRef": "3711"
+        }
+      ],
+      "consideredNotProposed": [],
+      "singleConclusion": null,
+      "singleReason": null
+    },
+    {
+      "id": 11,
+      "direction": "ABF載板",
+      "originalRepresentativeCode": "3037",
+      "definition": "製造使用ABF介電材料的IC封裝載板；BT載板、一般PCB與ABF分開。",
+      "comparisonLimit": "需要ABF明示原件；欣興法說按產品平台列ABF收入，南電有ABF現行能力表。BT、一般PCB與ABF不得混算，路線圖未來目標不當成已實現產能。",
+      "signoffCaution": "完整切片與其他啟用關卡另行處理。",
+      "ownerDecision": {
+        "approved": true,
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+        "decidedAt": "2026-11-17"
+      },
+      "autoCompetitionEnabled": false,
+      "candidates": [
+        {
+          "code": "3037",
+          "name": "欣興",
+          "market": "TWSE",
+          "isOriginalRepresentative": true,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
+          "identity": {
+            "sourceId": "identity-TWSE",
+            "officialAbbreviation": "欣興"
+          },
+          "business": {
+            "reason": "公司2026Q2法說按產品平台列ABF占該季營收52%，與BT、HDI及一般PCB分開，具有實際ABF業務收入。",
+            "revenueSharePct": 52,
+            "revenueShareNote": "2026Q2產品平台營收占比52%，分母為該季公司營收；不是先進封裝總市場份額。",
+            "evidence": [
+              {
+                "sourceId": "business-3037",
+                "url": "https://mopsov.twse.com.tw/nas/STR/303720260729M001.pdf",
+                "sha256": "40f687bb762d92d66a867d504f968d769d3521b533cea291f7113e5ba1ec4bc4",
+                "dataDate": "2026Q2",
+                "dataDateNote": "2026年第2季產品平台營收占比；法說日與抓取時間另列",
+                "fetchedAtUtc": "2026-11-16T22:54:58.895623+00:00",
+                "anchors": [
+                  "ABF",
+                  "2Q26",
+                  "52%"
+                ],
+                "locator": "PDF第7頁：營收分類－依產品平台，2Q26欄",
+                "page": 7
+              }
+            ]
+          },
+          "researchSlice": {
+            "status": "rs32-partial",
+            "label": "RS-32待補骨架；完整輪替切片未齊",
+            "usableForRotation": false,
+            "refs": [
+              {
+                "path": "research/docs/imap/2027-renewal/rs32/bytes/2026-11-16-financial-pass1/judgment-skeleton.json",
+                "sha256": "2d3a8de2a1cb758fed703a09546ea856592f4c22a075511ad73f7efafb55485c",
+                "pointer": "/directions/10"
+              }
+            ],
+            "scope": "本次查核RS-32包與既有stock-reports索引，不宣稱搜盡外部研究"
+          },
+          "risks": [
+            "同時有BT、HDI、PCB及其他平台；本季ABF占比不自動沿用到後續季度，未把AI資料中心應用占比和ABF占比相加。"
+          ],
+          "duplicateDirectionIds": [],
+          "marketAvailabilityRef": "3037"
+        },
+        {
+          "code": "8046",
+          "name": "南電",
+          "market": "TWSE",
+          "isOriginalRepresentative": false,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
+          "identity": {
+            "sourceId": "identity-TWSE",
+            "officialAbbreviation": "南電"
+          },
+          "business": {
+            "reason": "官方ABF載板技術路線圖列出現行產品能力及介電材料，配合覆晶載板產品頁，確認具有ABF產品線。",
+            "revenueSharePct": null,
+            "revenueShareNote": "原件未按此方向揭露完整營收占比；依主要產品／服務證據提名，不推估比例。",
+            "evidence": [
+              {
+                "sourceId": "business-8046",
+                "url": "https://www.nanyapcb.com.tw/nypcb/chinese/Technology/ABFSRoadmap",
+                "sha256": "cd6b2f4428ca339621d4c1122538dd48afa2894e4363a8bcfc50af67fe9b3e7d",
+                "dataDate": null,
+                "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
+                "fetchedAtUtc": "2026-11-16T22:35:38.655379+00:00",
+                "anchors": [
+                  "ABF Substrate Technology Roadmap",
+                  "CurrentCapability"
+                ],
+                "locator": "主要產品／服務正文；MOPS則為公司自行申報的「主要經營業務」欄"
+              }
+            ]
+          },
+          "researchSlice": {
+            "status": "not-found-in-scanned-packages",
+            "label": "本包僅業務證據；未找到可直接用的本方向完整切片",
+            "usableForRotation": false,
+            "refs": [],
+            "scope": "僅RS-32包與本repo stock-reports索引，非全市場窮盡查核"
+          },
+          "risks": [
+            "覆晶載板不必然都是ABF；需有ABF明示證據，不能只用封裝方法推定。",
+            "同一20日平均成交額較本方向另一家小，見同表比較；未設定剔除門檻。"
+          ],
+          "duplicateDirectionIds": [],
+          "marketAvailabilityRef": "8046"
+        }
+      ],
+      "consideredNotProposed": [],
+      "singleConclusion": null,
+      "singleReason": null
+    },
+    {
+      "id": 12,
+      "direction": "重電／電網",
+      "originalRepresentativeCode": "1519",
+      "definition": "供應電網所需變壓器、開關設備或配電系統，不以一般電器銷售當成電網業務。",
+      "comparisonLimit": "共同產品是變壓器及輸配電設備；電壓等級、專案與其他事業組合不同，並未把電器或全部集團收入當電網業務。",
+      "signoffCaution": "完整切片與其他啟用關卡另行處理。",
+      "ownerDecision": {
+        "approved": true,
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+        "decidedAt": "2026-11-17"
+      },
+      "autoCompetitionEnabled": false,
+      "candidates": [
+        {
+          "code": "1519",
+          "name": "華城",
+          "market": "TWSE",
+          "isOriginalRepresentative": true,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
+          "identity": {
+            "sourceId": "identity-TWSE",
+            "officialAbbreviation": "華城"
+          },
+          "business": {
+            "reason": "公司變壓器產品頁列電力、配電及模鑄式變壓器，並說明變壓器製造工廠與承製能力。",
+            "revenueSharePct": null,
+            "revenueShareNote": "原件未按此方向揭露完整營收占比；依主要產品／服務證據提名，不推估比例。",
+            "evidence": [
+              {
+                "sourceId": "business-1519",
+                "url": "https://www.fortune.com.tw/tw/product_list.aspx?Type=1",
+                "sha256": "252133251ad76872a72cfef968eeaa514de9afadd5484dd0fe04a7aaac5d23cb",
+                "dataDate": null,
+                "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
+                "fetchedAtUtc": "2026-11-16T22:35:32.913141+00:00",
+                "anchors": [
+                  "電力變壓器",
+                  "配電變壓器"
+                ],
+                "locator": "主要產品／服務正文；MOPS則為公司自行申報的「主要經營業務」欄"
+              }
+            ]
+          },
+          "researchSlice": {
+            "status": "rs32-partial",
+            "label": "RS-32待補骨架；完整輪替切片未齊",
+            "usableForRotation": false,
+            "refs": [
+              {
+                "path": "research/docs/imap/2027-renewal/rs32/bytes/2026-11-16-financial-pass1/judgment-skeleton.json",
+                "sha256": "2d3a8de2a1cb758fed703a09546ea856592f4c22a075511ad73f7efafb55485c",
+                "pointer": "/directions/11"
+              }
+            ],
+            "scope": "本次查核RS-32包與既有stock-reports索引，不宣稱搜盡外部研究"
+          },
+          "risks": [
+            "電壓等級、內外銷及專案組合不同，不能把所有充電樁業務等同電網。"
+          ],
+          "duplicateDirectionIds": [],
+          "marketAvailabilityRef": "1519"
+        },
+        {
+          "code": "1503",
+          "name": "士電",
+          "market": "TWSE",
+          "isOriginalRepresentative": false,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
+          "identity": {
+            "sourceId": "identity-TWSE",
+            "officialAbbreviation": "士電"
+          },
+          "business": {
+            "reason": "公司重電產品頁列出電力設備與開關產品，屬輸配電及重電產品線。",
+            "revenueSharePct": null,
+            "revenueShareNote": "原件未按此方向揭露完整營收占比；依主要產品／服務證據提名，不推估比例。",
+            "evidence": [
+              {
+                "sourceId": "business-1503",
+                "url": "https://www.seec.com.tw/Content/Goods/List.aspx?SiteID=10&MmmID=655575436061073254&CatId=2015120316211340323",
+                "sha256": "9cc41ead792207850c2502baf76e0bb0be5c3186b048f9bac01957c8ecd4ea91",
+                "dataDate": null,
+                "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
+                "fetchedAtUtc": "2026-11-16T22:10:56.633591+00:00",
+                "anchors": [
+                  "重電產品"
+                ],
+                "locator": "主要產品／服務正文；MOPS則為公司自行申報的「主要經營業務」欄"
+              }
+            ]
+          },
+          "researchSlice": {
+            "status": "not-found-in-scanned-packages",
+            "label": "本包僅業務證據；未找到可直接用的本方向完整切片",
+            "usableForRotation": false,
+            "refs": [],
+            "scope": "僅RS-32包與本repo stock-reports索引，非全市場窮盡查核"
+          },
+          "risks": [
+            "另有工控、汽車電裝等事業；集團整體收入不是純重電。",
+            "同一20日平均成交額較本方向另一家小，見同表比較；未設定剔除門檻。"
+          ],
+          "duplicateDirectionIds": [],
+          "marketAvailabilityRef": "1503"
+        }
+      ],
+      "consideredNotProposed": [],
+      "singleConclusion": null,
+      "singleReason": null
+    },
+    {
+      "id": 13,
+      "direction": "先進製程廠務",
+      "originalRepresentativeCode": "2404",
+      "definition": "提供半導體／高科技廠房的無塵室、機電、中央監控與製程二次配等廠務系統工程。",
+      "comparisonLimit": "定義精確化建議：按半導體／高科技廠房無塵室、機電與製程二次配統包認定本段資格；原件尚未按先進節點拆營收，完整切片仍須另核。",
+      "signoffCaution": "定義精確化建議：按半導體／高科技廠房無塵室、機電與製程二次配統包認定本段資格；原件尚未按先進節點拆營收，完整切片仍須另核。",
+      "ownerDecision": {
+        "approved": true,
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+        "decidedAt": "2026-11-17"
+      },
+      "autoCompetitionEnabled": false,
+      "candidates": [
+        {
+          "code": "2404",
+          "name": "漢唐",
+          "market": "TWSE",
+          "isOriginalRepresentative": true,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
+          "identity": {
+            "sourceId": "identity-TWSE",
+            "officialAbbreviation": "漢唐"
+          },
+          "business": {
+            "reason": "公司簡介提供高科技廠房無塵室、空調、電力、中央監控及二次配工程的系統整合統包。",
+            "revenueSharePct": null,
+            "revenueShareNote": "原件未按此方向揭露完整營收占比；依主要產品／服務證據提名，不推估比例。",
+            "evidence": [
+              {
+                "sourceId": "business-2404",
+                "url": "https://www.uisco.com.tw/aboutus.html",
+                "sha256": "3fda3494aeda46cad10082825e8ccd0e2a8bc4dffc054d61c567a1fef856b551",
+                "dataDate": null,
+                "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
+                "fetchedAtUtc": "2026-11-16T22:10:57.296711+00:00",
+                "anchors": [
+                  "高科技廠房無塵室",
+                  "二次配管路工程"
+                ],
+                "locator": "主要產品／服務正文；MOPS則為公司自行申報的「主要經營業務」欄"
+              }
+            ]
+          },
+          "researchSlice": {
+            "status": "rs32-partial",
+            "label": "RS-32待補骨架；完整輪替切片未齊",
+            "usableForRotation": false,
+            "refs": [
+              {
+                "path": "research/docs/imap/2027-renewal/rs32/bytes/2026-11-16-financial-pass1/judgment-skeleton.json",
+                "sha256": "2d3a8de2a1cb758fed703a09546ea856592f4c22a075511ad73f7efafb55485c",
+                "pointer": "/directions/12"
+              }
+            ],
+            "scope": "本次查核RS-32包與既有stock-reports索引，不宣稱搜盡外部研究"
+          },
+          "risks": [
+            "本頁沒有按製程節點拆營收；不能推定所有高科技廠務都是先進邏輯製程。"
+          ],
+          "duplicateDirectionIds": [],
+          "marketAvailabilityRef": "2404"
+        },
+        {
+          "code": "6196",
+          "name": "帆宣",
+          "market": "TWSE",
+          "isOriginalRepresentative": false,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
+          "identity": {
+            "sourceId": "identity-TWSE",
+            "officialAbbreviation": "帆宣"
+          },
+          "business": {
+            "reason": "公司提供廠務工程及整廠統包，並服務半導體相關設備與技術需求。",
+            "revenueSharePct": null,
+            "revenueShareNote": "原件未按此方向揭露完整營收占比；依主要產品／服務證據提名，不推估比例。",
+            "evidence": [
+              {
+                "sourceId": "business-6196",
+                "url": "https://www.micb2b.com",
+                "sha256": "2faf3c6b76960775fe1cb51f990d0dde9bb67accf5645645b4785ffa02657e68",
+                "dataDate": null,
+                "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
+                "fetchedAtUtc": "2026-11-16T21:55:34.304700+00:00",
+                "anchors": [
+                  "廠務工程",
+                  "整廠統包"
+                ],
+                "locator": "主要產品／服務正文；MOPS則為公司自行申報的「主要經營業務」欄"
+              }
+            ]
+          },
+          "researchSlice": {
+            "status": "not-found-in-scanned-packages",
+            "label": "本包僅業務證據；未找到可直接用的本方向完整切片",
+            "usableForRotation": false,
+            "refs": [],
+            "scope": "僅RS-32包與本repo stock-reports索引，非全市場窮盡查核"
+          },
+          "risks": [
+            "另有代理銷售與設備製造；需另核廠務收入及工程範圍，不把全部營收當成先進廠務。",
+            "同一20日平均成交額較本方向另一家小，見同表比較；未設定剔除門檻。"
+          ],
+          "duplicateDirectionIds": [],
+          "marketAvailabilityRef": "6196"
+        }
+      ],
+      "consideredNotProposed": [],
+      "singleConclusion": null,
+      "singleReason": null
+    },
+    {
+      "id": 14,
+      "direction": "被動元件",
+      "originalRepresentativeCode": "2327",
+      "definition": "製造並銷售電阻、電容或電感等被動電子元件；產品組合不同須保留可比限制。",
+      "comparisonLimit": "以電阻、電容等被動元件製造銷售為共同業務；國巨依公司自行申報的主要經營業務提名，不依電子零組件產業分類推定。",
+      "signoffCaution": "完整切片與其他啟用關卡另行處理。",
+      "ownerDecision": {
+        "approved": true,
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+        "decidedAt": "2026-11-17"
+      },
+      "autoCompetitionEnabled": false,
+      "candidates": [
+        {
+          "code": "2327",
+          "name": "國巨",
+          "market": "TWSE",
+          "isOriginalRepresentative": true,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
+          "identity": {
+            "sourceId": "identity-TWSE",
+            "officialAbbreviation": "國巨*"
+          },
+          "business": {
+            "reason": "公司在MOPS自行申報的主要經營業務包含被動元件、電阻原料半成品及零件製造銷售；不是使用交易所產業分類作理由。",
+            "revenueSharePct": null,
+            "revenueShareNote": "原件未按此方向揭露完整營收占比；依主要產品／服務證據提名，不推估比例。",
+            "evidence": [
+              {
+                "sourceId": "business-2327",
+                "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st03?encodeURIComponent=1&step=1&firstin=1&off=1&co_id=2327&TYPEK=all",
+                "sha256": "7e7feb58e768c9bdc666b4fc0d760b3a9bfeb42265f30d04a382f2866c74d3c2",
+                "dataDate": null,
+                "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
+                "fetchedAtUtc": "2026-11-16T22:35:52.316016+00:00",
+                "anchors": [
+                  "主要經營業務",
+                  "被動元件、電阻原料半成品"
+                ],
+                "locator": "主要產品／服務正文；MOPS則為公司自行申報的「主要經營業務」欄"
+              }
+            ]
+          },
+          "researchSlice": {
+            "status": "rs32-partial",
+            "label": "RS-32待補骨架；完整輪替切片未齊",
+            "usableForRotation": false,
+            "refs": [
+              {
+                "path": "research/docs/imap/2027-renewal/rs32/bytes/2026-11-16-financial-pass1/judgment-skeleton.json",
+                "sha256": "2d3a8de2a1cb758fed703a09546ea856592f4c22a075511ad73f7efafb55485c",
+                "pointer": "/directions/13"
+              }
+            ],
+            "scope": "本次查核RS-32包與既有stock-reports索引，不宣稱搜盡外部研究"
+          },
+          "risks": [
+            "併購品牌與產品組合多元，須區分電容、電阻、電感與感測器。"
+          ],
+          "duplicateDirectionIds": [],
+          "marketAvailabilityRef": "2327"
+        },
+        {
+          "code": "2492",
+          "name": "華新科",
+          "market": "TWSE",
+          "isOriginalRepresentative": false,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
+          "identity": {
+            "sourceId": "identity-TWSE",
+            "officialAbbreviation": "華新科"
+          },
+          "business": {
+            "reason": "公司自述為被動元件製造商，產品包含MLCC、晶片電阻、RF元件及其他保護元件。",
+            "revenueSharePct": null,
+            "revenueShareNote": "原件未按此方向揭露完整營收占比；依主要產品／服務證據提名，不推估比例。",
+            "evidence": [
+              {
+                "sourceId": "business-2492",
+                "url": "https://www.passivecomponent.com",
+                "sha256": "bb12333617ff9143964172c9934943341f2735b4d05d5fd63588e585cf139221",
+                "dataDate": null,
+                "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
+                "fetchedAtUtc": "2026-11-16T21:55:37.040070+00:00",
+                "anchors": [
+                  "manufacturer of passive components",
+                  "MLCC"
+                ],
+                "locator": "主要產品／服務正文；MOPS則為公司自行申報的「主要經營業務」欄"
+              }
+            ]
+          },
+          "researchSlice": {
+            "status": "not-found-in-scanned-packages",
+            "label": "本包僅業務證據；未找到可直接用的本方向完整切片",
+            "usableForRotation": false,
+            "refs": [],
+            "scope": "僅RS-32包與本repo stock-reports索引，非全市場窮盡查核"
+          },
+          "risks": [
+            "各元件與應用組合不同；不能只用被動元件產業分類推定可比。",
+            "同一20日平均成交額較本方向另一家小，見同表比較；未設定剔除門檻。"
+          ],
+          "duplicateDirectionIds": [],
+          "marketAvailabilityRef": "2492"
+        }
+      ],
+      "consideredNotProposed": [],
+      "singleConclusion": null,
+      "singleReason": null
+    },
+    {
+      "id": 15,
+      "direction": "藥品／CDMO",
+      "originalRepresentativeCode": "6446",
+      "definition": "從事已商業化藥品的研發、製造銷售或藥品委託開發製造服務；自有藥與CDMO不能假定是同質競爭。",
+      "comparisonLimit": "藥華藥是自有生物藥，保瑞含CDMO與藥品銷售，符合原方向的兩個分支，但不是同質藥品競爭者。本人須連同此業務範圍審名單；同質分組／可比研究未解前，本方向不開自動競賽。",
+      "signoffCaution": "藥華藥是自有生物藥，保瑞含CDMO與藥品銷售，符合原方向的兩個分支，但不是同質藥品競爭者。本人須連同此業務範圍審名單；同質分組／可比研究未解前，本方向不開自動競賽。",
+      "ownerDecision": {
+        "approved": true,
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+        "decidedAt": "2026-11-17"
+      },
+      "autoCompetitionEnabled": false,
+      "candidates": [
+        {
+          "code": "6446",
+          "name": "藥華藥",
+          "market": "TWSE",
+          "isOriginalRepresentative": true,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
+          "identity": {
+            "sourceId": "identity-TWSE",
+            "officialAbbreviation": "藥華藥"
+          },
+          "business": {
+            "reason": "公司明列已核准的BESREMi藥品與全球商業營運，屬自有生物藥研發及銷售。",
+            "revenueSharePct": null,
+            "revenueShareNote": "原件未按此方向揭露完整營收占比；依主要產品／服務證據提名，不推估比例。",
+            "evidence": [
+              {
+                "sourceId": "business-6446",
+                "url": "https://www.PharmaEssentia.com",
+                "sha256": "b8fecb628bc800826dff03b58796185073b323294c0ddb2d70fc068d7f5226cf",
+                "dataDate": null,
+                "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
+                "fetchedAtUtc": "2026-11-16T21:55:54.487948+00:00",
+                "anchors": [
+                  "BESREMi",
+                  "commercial operations"
+                ],
+                "locator": "主要產品／服務正文；MOPS則為公司自行申報的「主要經營業務」欄"
+              }
+            ]
+          },
+          "researchSlice": {
+            "status": "rs32-partial",
+            "label": "RS-32待補骨架；完整輪替切片未齊",
+            "usableForRotation": false,
+            "refs": [
+              {
+                "path": "research/docs/imap/2027-renewal/rs32/bytes/2026-11-16-financial-pass1/judgment-skeleton.json",
+                "sha256": "2d3a8de2a1cb758fed703a09546ea856592f4c22a075511ad73f7efafb55485c",
+                "pointer": "/directions/14"
+              }
+            ],
+            "scope": "本次查核RS-32包與既有stock-reports索引，不宣稱搜盡外部研究"
+          },
+          "risks": [
+            "單一核心藥物與適應症曝險高；與代工製藥CDMO的收入模式不同。"
+          ],
+          "duplicateDirectionIds": [],
+          "marketAvailabilityRef": "6446"
+        },
+        {
+          "code": "6472",
+          "name": "保瑞",
+          "market": "TWSE",
+          "isOriginalRepresentative": false,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
+          "identity": {
+            "sourceId": "identity-TWSE",
+            "officialAbbreviation": "保瑞"
+          },
+          "business": {
+            "reason": "公司自述提供CDMO服務，另有Pharma Sales與自有／授權藥品業務，符合原方向文字中的CDMO。",
+            "revenueSharePct": null,
+            "revenueShareNote": "原件未按此方向揭露完整營收占比；依主要產品／服務證據提名，不推估比例。",
+            "evidence": [
+              {
+                "sourceId": "business-6472",
+                "url": "https://bora-corp.com/",
+                "sha256": "cc9db249ef2c20facf395af891719c6494f015080b89db917fa6e20ee57513a1",
+                "dataDate": null,
+                "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
+                "fetchedAtUtc": "2026-11-16T21:55:55.750341+00:00",
+                "anchors": [
+                  "premium CDMO services",
+                  "Pharma Sales"
+                ],
+                "locator": "主要產品／服務正文；MOPS則為公司自行申報的「主要經營業務」欄"
+              }
+            ]
+          },
+          "researchSlice": {
+            "status": "not-found-in-scanned-packages",
+            "label": "本包僅業務證據；未找到可直接用的本方向完整切片",
+            "usableForRotation": false,
+            "refs": [],
+            "scope": "僅RS-32包與本repo stock-reports索引，非全市場窮盡查核"
+          },
+          "risks": [
+            "CDMO代工、自有／授權藥品與藥華藥自有生物藥的收入模式不同；R1可審名單，但同質分組與可比研究未解前，不開此方向自動競賽。",
+            "同一20日平均成交額較本方向另一家小，見同表比較；未設定剔除門檻。"
+          ],
+          "duplicateDirectionIds": [],
+          "marketAvailabilityRef": "6472"
+        }
+      ],
+      "consideredNotProposed": [],
+      "singleConclusion": null,
+      "singleReason": null
+    },
+    {
+      "id": 16,
+      "direction": "金融",
+      "originalRepresentativeCode": "2883",
+      "definition": "以金融控股公司為範圍，提供銀行、保險、證券等金融業務；各集團收入組合須另外揭露。",
+      "comparisonLimit": "本輪將金融精確化為金融控股公司；壽險、銀行、證券等組合不同，沿金融專用財報口徑。2882先前只是PB依賴，本次提名仍待新的R1授權。",
+      "signoffCaution": "本輪將金融精確化為金融控股公司；壽險、銀行、證券等組合不同，沿金融專用財報口徑。2882先前只是PB依賴，本次提名仍待新的R1授權。",
+      "ownerDecision": {
+        "approved": true,
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+        "decidedAt": "2026-11-17"
+      },
+      "autoCompetitionEnabled": false,
+      "candidates": [
+        {
+          "code": "2883",
+          "name": "凱基金",
+          "market": "TWSE",
+          "isOriginalRepresentative": true,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
+          "identity": {
+            "sourceId": "identity-TWSE",
+            "officialAbbreviation": "凱基金"
+          },
+          "business": {
+            "reason": "金控官網明列壽險、銀行、證券、投信與私募股權／資產管理五大事業，屬多元金融控股。",
+            "revenueSharePct": null,
+            "revenueShareNote": "原件未按此方向揭露完整營收占比；依主要產品／服務證據提名，不推估比例。",
+            "evidence": [
+              {
+                "sourceId": "business-2883",
+                "url": "https://www.kgi.com/zh-tw/about-page",
+                "sha256": "d83fbd9bf50a08cf1fbb69951d7ea745271fa738149dcde832831707aba2eb8b",
+                "dataDate": null,
+                "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
+                "fetchedAtUtc": "2026-11-16T22:10:58.588064+00:00",
+                "anchors": [
+                  "壽險、銀行、證券、投信、私募股權/資產管理"
+                ],
+                "locator": "主要產品／服務正文；MOPS則為公司自行申報的「主要經營業務」欄"
+              }
+            ]
+          },
+          "researchSlice": {
+            "status": "rs32-partial",
+            "label": "RS-32待補骨架；完整輪替切片未齊",
+            "usableForRotation": false,
+            "refs": [
+              {
+                "path": "research/docs/imap/2027-renewal/rs32/bytes/2026-11-16-financial-pass1/judgment-skeleton.json",
+                "sha256": "2d3a8de2a1cb758fed703a09546ea856592f4c22a075511ad73f7efafb55485c",
+                "pointer": "/directions/15"
+              }
+            ],
+            "scope": "本次查核RS-32包與既有stock-reports索引，不宣稱搜盡外部研究"
+          },
+          "risks": [
+            "保險及其他金融業收入定義與一般工業不同，須沿用金融專用財報口徑。",
+            "同一20日平均成交額較本方向另一家小，見同表比較；未設定剔除門檻。"
+          ],
+          "duplicateDirectionIds": [],
+          "marketAvailabilityRef": "2883"
+        },
+        {
+          "code": "2882",
+          "name": "國泰金",
+          "market": "TWSE",
+          "isOriginalRepresentative": false,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
+          "identity": {
+            "sourceId": "identity-TWSE",
+            "officialAbbreviation": "國泰金"
+          },
+          "business": {
+            "reason": "金控集團頁明列國泰人壽、國泰世華銀行、產險、證券及投信，具有獨立的金融業務證據。",
+            "revenueSharePct": null,
+            "revenueShareNote": "原件未按此方向揭露完整營收占比；依主要產品／服務證據提名，不推估比例。",
+            "evidence": [
+              {
+                "sourceId": "business-2882",
+                "url": "https://www.cathayholdings.com/holdings/about/subsidiaries",
+                "sha256": "8ff615c7bda305e3b243cc91f40962707bd5e37fa081e8a1fac892ba7e0f985a",
+                "dataDate": null,
+                "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
+                "fetchedAtUtc": "2026-11-16T22:11:01.547817+00:00",
+                "anchors": [
+                  "國泰人壽保險股份有限公司",
+                  "國泰世華商業銀行股份有限公司"
+                ],
+                "locator": "主要產品／服務正文；MOPS則為公司自行申報的「主要經營業務」欄"
+              }
+            ]
+          },
+          "researchSlice": {
+            "status": "financial-peer-only",
+            "label": "僅既有財務／PB依賴；不是已批准候選切片",
+            "usableForRotation": false,
+            "refs": [
+              {
+                "path": "research/docs/imap/2027-renewal/rs32/bytes/2026-11-16-financial-pass1/financial-inputs.json",
+                "sha256": "9c8927ccc79119aeb066b1640241bcbaa1d78064d3afb75e4a6d1db233b5a224"
+              }
+            ],
+            "scope": "原RS-32財務收件"
+          },
+          "risks": [
+            "先前只是PB同業依賴，本次才提名為待本人簽的候選；不能沿用依賴身分當成候選授權。"
+          ],
+          "duplicateDirectionIds": [],
+          "marketAvailabilityRef": "2882"
+        }
+      ],
+      "consideredNotProposed": [],
+      "singleConclusion": null,
+      "singleReason": null
+    },
+    {
+      "id": 17,
+      "direction": "資訊服務",
+      "originalRepresentativeCode": "3029",
+      "definition": "向企業提供資訊產品代理、軟體、系統整合及維運服務；代理與專案服務的營運模式須區分。",
+      "comparisonLimit": "共同範圍是企業IT產品與服務；零壹偏代理與平台，凌群偏系統整合，不能把兩者當純軟體或相同收入模式。",
+      "signoffCaution": "完整切片與其他啟用關卡另行處理。",
+      "ownerDecision": {
+        "approved": true,
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+        "decidedAt": "2026-11-17"
+      },
+      "autoCompetitionEnabled": false,
+      "candidates": [
+        {
+          "code": "3029",
+          "name": "零壹",
+          "market": "TWSE",
+          "isOriginalRepresentative": true,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
+          "identity": {
+            "sourceId": "identity-TWSE",
+            "officialAbbreviation": "零壹"
+          },
+          "business": {
+            "reason": "公司在MOPS自行申報網路軟硬體產品代理、製造與開發，產品涵蓋資安、IT基礎架構、雲平台與大數據。",
+            "revenueSharePct": null,
+            "revenueShareNote": "原件未按此方向揭露完整營收占比；依主要產品／服務證據提名，不推估比例。",
+            "evidence": [
+              {
+                "sourceId": "business-3029",
+                "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st03?encodeURIComponent=1&step=1&firstin=1&off=1&co_id=3029&TYPEK=all",
+                "sha256": "ff27f5399e02995d61d183165eb08fed88d48083075fef08f22bf833332d20cb",
+                "dataDate": null,
+                "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
+                "fetchedAtUtc": "2026-11-16T22:35:52.628627+00:00",
+                "anchors": [
+                  "網路軟體.硬體產品之代理製造及開發"
+                ],
+                "locator": "主要產品／服務正文；MOPS則為公司自行申報的「主要經營業務」欄"
+              }
+            ]
+          },
+          "researchSlice": {
+            "status": "rs32-partial",
+            "label": "RS-32待補骨架；完整輪替切片未齊",
+            "usableForRotation": false,
+            "refs": [
+              {
+                "path": "research/docs/imap/2027-renewal/rs32/bytes/2026-11-16-financial-pass1/judgment-skeleton.json",
+                "sha256": "2d3a8de2a1cb758fed703a09546ea856592f4c22a075511ad73f7efafb55485c",
+                "pointer": "/directions/16"
+              }
+            ],
+            "scope": "本次查核RS-32包與既有stock-reports索引，不宣稱搜盡外部研究"
+          },
+          "risks": [
+            "代理銷售與軟體／整合專案收入性質不同，不把代理商當成純軟體公司。"
+          ],
+          "duplicateDirectionIds": [],
+          "marketAvailabilityRef": "3029"
+        },
+        {
+          "code": "2453",
+          "name": "凌群",
+          "market": "TWSE",
+          "isOriginalRepresentative": false,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
+          "identity": {
+            "sourceId": "identity-TWSE",
+            "officialAbbreviation": "凌群"
+          },
+          "business": {
+            "reason": "公司簡介明列以系統整合為核心，提供軟體、雲端、資安與資料治理等企業及政府服務。",
+            "revenueSharePct": null,
+            "revenueShareNote": "原件未按此方向揭露完整營收占比；依主要產品／服務證據提名，不推估比例。",
+            "evidence": [
+              {
+                "sourceId": "business-2453",
+                "url": "https://www.syscom.com.tw/SYS_Intro.aspx",
+                "sha256": "4aef48562536483503aad270bae9241533ce029758c3347c9903940b8a5eaaf4",
+                "dataDate": null,
+                "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
+                "fetchedAtUtc": "2026-11-16T22:11:01.823057+00:00",
+                "anchors": [
+                  "系統整合為核心",
+                  "軟體開發、雲端服務"
+                ],
+                "locator": "主要產品／服務正文；MOPS則為公司自行申報的「主要經營業務」欄"
+              }
+            ]
+          },
+          "researchSlice": {
+            "status": "not-found-in-scanned-packages",
+            "label": "本包僅業務證據；未找到可直接用的本方向完整切片",
+            "usableForRotation": false,
+            "refs": [],
+            "scope": "僅RS-32包與本repo stock-reports索引，非全市場窮盡查核"
+          },
+          "risks": [
+            "專案與維運模式不同於零壹代理分銷，尚未拆服務及代理收入組合。",
+            "同一20日平均成交額較本方向另一家小，見同表比較；未設定剔除門檻。"
+          ],
+          "duplicateDirectionIds": [],
+          "marketAvailabilityRef": "2453"
+        }
+      ],
+      "consideredNotProposed": [],
+      "singleConclusion": null,
+      "singleReason": null
+    },
+    {
+      "id": 18,
+      "direction": "醫材／隱形眼鏡",
+      "originalRepresentativeCode": "6782",
+      "definition": "製造並銷售隱形眼鏡；其他醫材不因屬醫療器材產業分類而自動納入。",
+      "comparisonLimit": "本輪以隱形眼鏡製造銷售為共同業務；不把所有醫材納入，也不把所有鏡片都當成矽水膠。",
+      "signoffCaution": "完整切片與其他啟用關卡另行處理。",
+      "ownerDecision": {
+        "approved": true,
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+        "decidedAt": "2026-11-17"
+      },
+      "autoCompetitionEnabled": false,
+      "candidates": [
+        {
+          "code": "6782",
+          "name": "視陽",
+          "market": "TWSE",
+          "isOriginalRepresentative": true,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
+          "identity": {
+            "sourceId": "identity-TWSE",
+            "officialAbbreviation": "視陽"
+          },
+          "business": {
+            "reason": "公司官網明列矽水膠隱形眼鏡製造與產品線，屬隱形眼鏡製造業務。",
+            "revenueSharePct": null,
+            "revenueShareNote": "原件未按此方向揭露完整營收占比；依主要產品／服務證據提名，不推估比例。",
+            "evidence": [
+              {
+                "sourceId": "business-6782",
+                "url": "https://www.viscovision.com.tw",
+                "sha256": "879456d0429d134e30f9575afa28be8217155391a56949c8bddcb2f8209bc24c",
+                "dataDate": null,
+                "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
+                "fetchedAtUtc": "2026-11-16T21:56:10.908543+00:00",
+                "anchors": [
+                  "矽水膠隱形眼鏡製造商"
+                ],
+                "locator": "主要產品／服務正文；MOPS則為公司自行申報的「主要經營業務」欄"
+              }
+            ]
+          },
+          "researchSlice": {
+            "status": "rs32-partial",
+            "label": "RS-32待補骨架；完整輪替切片未齊",
+            "usableForRotation": false,
+            "refs": [
+              {
+                "path": "research/docs/imap/2027-renewal/rs32/bytes/2026-11-16-financial-pass1/judgment-skeleton.json",
+                "sha256": "2d3a8de2a1cb758fed703a09546ea856592f4c22a075511ad73f7efafb55485c",
+                "pointer": "/directions/17"
+              }
+            ],
+            "scope": "本次查核RS-32包與既有stock-reports索引，不宣稱搜盡外部研究"
+          },
+          "risks": [
+            "各鏡片材料、拋棄週期、品牌與代工組合不同；不採用官網排名宣傳作資格理由。"
+          ],
+          "duplicateDirectionIds": [],
+          "marketAvailabilityRef": "6782"
+        },
+        {
+          "code": "1565",
+          "name": "精華",
+          "market": "TPEx",
+          "isOriginalRepresentative": false,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
+          "identity": {
+            "sourceId": "identity-TPEx",
+            "officialAbbreviation": "精華"
+          },
+          "business": {
+            "reason": "公司自述從事隱形眼鏡代工製造及銷售，且有製造工廠與品質系統。",
+            "revenueSharePct": null,
+            "revenueShareNote": "原件未按此方向揭露完整營收占比；依主要產品／服務證據提名，不推估比例。",
+            "evidence": [
+              {
+                "sourceId": "business-1565",
+                "url": "https://www.stshine.com.tw/",
+                "sha256": "25f59d36a4e2ecd911abfa0aa3e77ca91fd98fbff9ed0f24686357272d96ffb1",
+                "dataDate": null,
+                "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
+                "fetchedAtUtc": "2026-11-16T21:56:11.562487+00:00",
+                "anchors": [
+                  "隱形眼鏡製造及銷售服務廠商"
+                ],
+                "locator": "主要產品／服務正文；MOPS則為公司自行申報的「主要經營業務」欄"
+              }
+            ]
+          },
+          "researchSlice": {
+            "status": "not-found-in-scanned-packages",
+            "label": "本包僅業務證據；未找到可直接用的本方向完整切片",
+            "usableForRotation": false,
+            "refs": [],
+            "scope": "僅RS-32包與本repo stock-reports索引，非全市場窮盡查核"
+          },
+          "risks": [
+            "鏡片材料與客戶組合和視陽不同，醫材資格也不等於所有產品可比。",
+            "同一20日平均成交額較本方向另一家小，見同表比較；未設定剔除門檻。"
+          ],
+          "duplicateDirectionIds": [],
+          "marketAvailabilityRef": "1565"
+        }
+      ],
+      "consideredNotProposed": [],
+      "singleConclusion": null,
+      "singleReason": null
+    },
+    {
+      "id": 19,
+      "direction": "塑化",
+      "originalRepresentativeCode": "1303",
+      "definition": "製造並銷售塑膠原料、石化中間原料或塑膠加工產品；電子材料營收不能全數當成塑化收入。",
+      "comparisonLimit": "南亞偏塑膠加工等多角化產品，台塑包含PVC等樹脂／化工原料；產品階段不同，電子材料與其他集團收入不混入塑化占比。",
+      "signoffCaution": "南亞偏塑膠加工等多角化產品，台塑包含PVC等樹脂／化工原料；產品階段不同，電子材料與其他集團收入不混入塑化占比。",
+      "ownerDecision": {
+        "approved": true,
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+        "decidedAt": "2026-11-17"
+      },
+      "autoCompetitionEnabled": false,
+      "candidates": [
+        {
+          "code": "1303",
+          "name": "南亞",
+          "market": "TWSE",
+          "isOriginalRepresentative": true,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
+          "identity": {
+            "sourceId": "identity-TWSE",
+            "officialAbbreviation": "南亞"
+          },
+          "business": {
+            "reason": "官方塑膠製品頁列PVC膠布、硬布、射出製品與PET膜等具體產品；提名依據是塑膠加工業務。",
+            "revenueSharePct": null,
+            "revenueShareNote": "原件未按此方向揭露完整營收占比；依主要產品／服務證據提名，不推估比例。",
+            "evidence": [
+              {
+                "sourceId": "business-1303",
+                "url": "https://www.npc.com.tw/j2npc/zhtw/prodcate/Plastic%20Products",
+                "sha256": "40e8d42fc806674e02ad8bb5d403ece046b141b73aeb7004d219259af48a56e5",
+                "dataDate": null,
+                "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
+                "fetchedAtUtc": "2026-11-16T22:35:36.244194+00:00",
+                "anchors": [
+                  "PVC木紋膠布",
+                  "PVC硬布"
+                ],
+                "locator": "主要產品／服務正文；MOPS則為公司自行申報的「主要經營業務」欄"
+              }
+            ]
+          },
+          "researchSlice": {
+            "status": "rs32-partial",
+            "label": "RS-32待補骨架；完整輪替切片未齊",
+            "usableForRotation": false,
+            "refs": [
+              {
+                "path": "research/docs/imap/2027-renewal/rs32/bytes/2026-11-16-financial-pass1/judgment-skeleton.json",
+                "sha256": "2d3a8de2a1cb758fed703a09546ea856592f4c22a075511ad73f7efafb55485c",
+                "pointer": "/directions/18"
+              }
+            ],
+            "scope": "本次查核RS-32包與既有stock-reports索引，不宣稱搜盡外部研究"
+          },
+          "risks": [
+            "電子材料與機電也是公司業務，不能將南亞全部營收當成塑化。"
+          ],
+          "duplicateDirectionIds": [],
+          "marketAvailabilityRef": "1303"
+        },
+        {
+          "code": "1301",
+          "name": "台塑",
+          "market": "TWSE",
+          "isOriginalRepresentative": false,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
+          "identity": {
+            "sourceId": "identity-TWSE",
+            "officialAbbreviation": "台塑"
+          },
+          "business": {
+            "reason": "公司在MOPS自行申報的主要業務明列PVC、聚丙烯、聚乙烯等樹脂及化工原料，屬塑化製造業務。",
+            "revenueSharePct": null,
+            "revenueShareNote": "原件未按此方向揭露完整營收占比；依主要產品／服務證據提名，不推估比例。",
+            "evidence": [
+              {
+                "sourceId": "business-1301",
+                "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st03?encodeURIComponent=1&step=1&firstin=1&off=1&co_id=1301&TYPEK=all",
+                "sha256": "f03d371b6b37618ccd29e2f672b299f4b6274aa3bc19951c7d8315f97db8bb20",
+                "dataDate": null,
+                "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
+                "fetchedAtUtc": "2026-11-16T22:35:53.216284+00:00",
+                "anchors": [
+                  "聚氯乙烯(PVC)",
+                  "聚丙烯"
+                ],
+                "locator": "主要產品／服務正文；MOPS則為公司自行申報的「主要經營業務」欄"
+              }
+            ]
+          },
+          "researchSlice": {
+            "status": "not-found-in-scanned-packages",
+            "label": "本包僅業務證據；未找到可直接用的本方向完整切片",
+            "usableForRotation": false,
+            "refs": [],
+            "scope": "僅RS-32包與本repo stock-reports索引，非全市場窮盡查核"
+          },
+          "risks": [
+            "樹脂種類與原料組合不同，不能把台塑集團全部業務視為本公司營收。",
+            "同一20日平均成交額較本方向另一家小，見同表比較；未設定剔除門檻。"
+          ],
+          "duplicateDirectionIds": [],
+          "marketAvailabilityRef": "1301"
+        }
+      ],
+      "consideredNotProposed": [],
+      "singleConclusion": null,
+      "singleReason": null
+    },
+    {
+      "id": 20,
+      "direction": "低軌衛星",
+      "originalRepresentativeCode": "3491",
+      "definition": "供應低軌衛星通訊使用的射頻微波元件、地面用戶終端或網通設備；與衛星無關的產品不算。",
+      "comparisonLimit": "微波元件與用戶終端位階不同；只把有LEO業務原件的部分作理由，一般衛星電視產品或僅有研發計畫不當成既有低軌營收。",
+      "signoffCaution": "微波元件與用戶終端位階不同；只把有LEO業務原件的部分作理由，一般衛星電視產品或僅有研發計畫不當成既有低軌營收。",
+      "ownerDecision": {
+        "approved": true,
+        "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+        "decidedAt": "2026-11-17"
+      },
+      "autoCompetitionEnabled": false,
+      "candidates": [
+        {
+          "code": "3491",
+          "name": "昇達科",
+          "market": "TPEx",
+          "isOriginalRepresentative": true,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
+          "identity": {
+            "sourceId": "identity-TPEx",
+            "officialAbbreviation": "昇達科"
+          },
+          "business": {
+            "reason": "公司自述設計製造微波被動元件，服務市場明列Satcom & LEO，屬衛星通訊元件供應。",
+            "revenueSharePct": null,
+            "revenueShareNote": "原件未按此方向揭露完整營收占比；依主要產品／服務證據提名，不推估比例。",
+            "evidence": [
+              {
+                "sourceId": "business-3491",
+                "url": "https://www.umt-tw.com/",
+                "sha256": "2f1af71864711e444e5ee27270a719793afc272343f7afc81064fc05aedf24dc",
+                "dataDate": null,
+                "dataDateNote": "產品／主要業務頁未標確切資料日；抓取時間另列，不以版權年份或抓取日冒充資料日",
+                "fetchedAtUtc": "2026-11-16T21:56:14.723460+00:00",
+                "anchors": [
+                  "Satcom & LEO",
+                  "designer and manufacturer"
+                ],
+                "locator": "主要產品／服務正文；MOPS則為公司自行申報的「主要經營業務」欄"
+              }
+            ]
+          },
+          "researchSlice": {
+            "status": "rs32-partial",
+            "label": "RS-32待補骨架；完整輪替切片未齊",
+            "usableForRotation": false,
+            "refs": [
+              {
+                "path": "research/docs/imap/2027-renewal/rs32/bytes/2026-11-16-financial-pass1/judgment-skeleton.json",
+                "sha256": "2d3a8de2a1cb758fed703a09546ea856592f4c22a075511ad73f7efafb55485c",
+                "pointer": "/directions/19"
+              }
+            ],
+            "scope": "本次查核RS-32包與既有stock-reports索引，不宣稱搜盡外部研究"
+          },
+          "risks": [
+            "微波元件也用於5G等市場；衛星與低軌衛星占比未在此頁拆出。"
+          ],
+          "duplicateDirectionIds": [],
+          "marketAvailabilityRef": "3491"
+        },
+        {
+          "code": "6285",
+          "name": "啟碁",
+          "market": "TWSE",
+          "isOriginalRepresentative": false,
+          "ownerApproval": {
+            "approved": true,
+            "ownerRef": "research/docs/imap/rotation/OWNER-RULINGS.md#r1-list",
+            "decidedAt": "2026-11-17"
+          },
+          "identity": {
+            "sourceId": "identity-TWSE",
+            "officialAbbreviation": "啟碁"
+          },
+          "business": {
+            "reason": "2025年報目前產品明列低軌衛星寬頻終端；營運報告亦提及LEO相關產品持續成長，屬已營運的低軌終端業務。",
+            "revenueSharePct": null,
+            "revenueShareNote": "原件未按此方向揭露完整營收占比；依主要產品／服務證據提名，不推估比例。",
+            "evidence": [
+              {
+                "sourceId": "business-6285",
+                "url": "https://www.wnc.com.tw/uploads/files/shares/annual-reports/2025_WNC_Annual_Report_EN.pdf",
+                "sha256": "44645e74fa84d0c33f0bdbb9a1c8131c9289327fd5bc8d7d8e266690d3cf6272",
+                "dataDate": "2025",
+                "dataDateNote": "年報／公司業務報告的資料年度；不是本次抓取日",
+                "fetchedAtUtc": "2026-11-16T22:35:46.891575+00:00",
+                "anchors": [
+                  "Low Earth Orbit (LEO)",
+                  "satellite broadband terminal"
+                ],
+                "locator": "PDF第100頁：目前產品；第5頁：LEO相關產品營運說明，與第101頁計畫開發新品分開",
+                "page": 100
+              }
+            ]
+          },
+          "researchSlice": {
+            "status": "not-found-in-scanned-packages",
+            "label": "本包僅業務證據；未找到可直接用的本方向完整切片",
+            "usableForRotation": false,
+            "refs": [],
+            "scope": "僅RS-32包與本repo stock-reports索引，非全市場窮盡查核"
+          },
+          "risks": [
+            "用戶終端與昇達科微波元件位階不同；原件確認LEO產品營運，但沒有拆LEO占全公司收入比，不能把其他衛星／網通產品都算成低軌。",
+            "同一20日平均成交額較本方向另一家小，見同表比較；未設定剔除門檻。"
+          ],
+          "duplicateDirectionIds": [],
+          "marketAvailabilityRef": "6285"
+        }
+      ],
+      "consideredNotProposed": [],
+      "singleConclusion": null,
+      "singleReason": null
+    }
+  ],
+  "scopeLimits": [
+    "沒有估值、目標價、買賣建議或完整四因子／催化切片",
+    "沒有本人新裁示、正式批准、P4變更、發布、部署或輪替啟用",
+    "業務與主要產品原件不等於各產品量產、收入占比或同質可比性均已證明",
+    "本輪資料僅鎖定查核時點；新財報、業務處分、產品變動與RS-33開工前需重驗"
+  ]
+}

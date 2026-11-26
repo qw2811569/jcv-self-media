@@ -1,0 +1,216 @@
+{
+  "files": [
+    {
+      "bytes": 1359,
+      "path": "checkpoint-template.json",
+      "sha256": "47fcbd5c802bc90d998d2ee2d66a5607b5695eb326363bcd8f14bbb26a09277f"
+    },
+    {
+      "bytes": 8370,
+      "path": "pilot.md",
+      "sha256": "ae92701fc9d85e8875ac417fa4e41f3c624c393ad120a8076e2461b70481bf20"
+    },
+    {
+      "bytes": 6058,
+      "path": "projection.json",
+      "sha256": "3d0d2e90a943e7f98b8f876cb6dc86198fda9d295f243b3e4dc71cef8b06aaf5"
+    }
+  ],
+  "generated_at": "2026-11-14T14:19:38+08:00",
+  "package_id": "jcv-pilot-a",
+  "package_version": "0.1.0",
+  "schema": "rs.pilot-manifest/v1",
+  "source_commit_sha": "a5ecb2a327ee882eac588ad30da29fea9db61c80",
+  "source_files": [
+    {
+      "path": "research/improvement/portable/build.py",
+      "sha256": "749cb52ff643231053ad1dbb2e51304025d259c2fe80f565825e7d548c90d048"
+    },
+    {
+      "path": "research/improvement/portable/intake.py",
+      "sha256": "d758f11516a38f49c194fdb58eab67be37db8289fb2b4581b71def610e0e1579"
+    },
+    {
+      "path": "research/improvement/portable/pilot.py",
+      "sha256": "3d7132721ed974696c6aba36fe1414ecc8d467546ffb4f741d07dc572e7ae38a"
+    },
+    {
+      "path": "research/improvement/portable/pilot_projection.py",
+      "sha256": "8ca46132bd5d433cbbf6d731e2cdd31c2fa9daa5b09f3f3e6c33ffb3f8a039cc"
+    },
+    {
+      "path": "research/improvement/pilot-v2/policy.json",
+      "sha256": "14d342cf722462a97e018d237ebae92627beb66525f77c9211f6294cacf6ab29"
+    },
+    {
+      "path": "research/improvement/pilot-v2/sources.json",
+      "sha256": "7a6b4e1e6a9454bcf5fcd01dfdaf38e6aefc0748bbcdd7ec541a6e577555b221"
+    },
+    {
+      "path": "research/improvement/pilot-v2/contracts.json",
+      "sha256": "5624c3606a04bbe2c4d564511a7d9a67fa3828d252e787b09a0a986a37dd6648"
+    },
+    {
+      "path": "research/improvement/pilot-v2/events/000001-e-218596a82013484fbb50472ba3a4dabc.json",
+      "sha256": "d1d1338adbe02855ad03064c5daf4a7d90d0265b5b8d67cc0b69f5f587755c6d"
+    },
+    {
+      "path": "research/improvement/pilot-v2/events/000002-e-489e59f6eafe4f23ab4d2509310f7d70.json",
+      "sha256": "fa2d13f556ae7357250e2394868a99ac0f9fd2ae0f05862cb213aeb25b33b7bb"
+    },
+    {
+      "path": "research/improvement/pilot-v2/events/000003-e-abe6968b308d4d3e9231f1598c3d9b4a.json",
+      "sha256": "61650b423acc2731471e8bb473fc98182d21e8e6add642af266fe95ef3454fab"
+    },
+    {
+      "path": "research/improvement/pilot-v2/events/000004-e-950abe9dcd0144c5bc67a7b24bc662f6.json",
+      "sha256": "8876fdea26eb94ba582433fe913d77226e0620587a3d43ae29e7c7e4cf15b787"
+    },
+    {
+      "path": "research/improvement/pilot-v2/events/000005-e-83ac5ab722de45a580e149128d896a3b.json",
+      "sha256": "0224fb86038e90d2af6caba47d1f861d39066b6148dc37804c3d45be4b3e985e"
+    },
+    {
+      "path": "research/improvement/pilot-v2/events/000006-e-3c3cbeda57834764a9e946f3a6c8c54d.json",
+      "sha256": "fae94ca07e54f9940b4e9eeed2a383e2c65820fe288416f9df2641f2df7d7091"
+    },
+    {
+      "path": "research/improvement/pilot-v2/events/000007-e-0cc0b59ba323430781886be6c6eedbb8.json",
+      "sha256": "6810633a2cfc6a005e6ab2c63aab38dd8ea7e0a98305283cf0a20d92204ac561"
+    },
+    {
+      "path": "research/improvement/pilot-v2/events/000008-e-4cf96a5db2374e77b1a3783ac577e892.json",
+      "sha256": "498f9beea4849f3ea2316be443a129f6df771d55ba38273735f8403c72cd3f08"
+    },
+    {
+      "path": "research/improvement/pilot-v2/events/000009-e-c50f532513ec406896bde8521d640087.json",
+      "sha256": "5e0b883d3868681c297729ed78ee349e79fdb4cfac27a2329efd65940245edc9"
+    },
+    {
+      "path": "research/improvement/pilot-v2/events/000010-e-0f044a672ffc4778919fbabc89795a4e.json",
+      "sha256": "d49875c4bfc80cc99ba2dc09f8f4359ab37bf6f2054ebc851baeb9180a0918c4"
+    },
+    {
+      "path": "research/improvement/pilot-v2/events/000011-e-d54e5aaec3824a57bf514bbb31337218.json",
+      "sha256": "960715cab051344f610f10feee1190014f156097602885621aa2e987f33637c4"
+    },
+    {
+      "path": "research/improvement/pilot-v2/events/000012-e-acf4e835dbf049c9ba9829b6e8b5bbed.json",
+      "sha256": "c8b559417c5fda8766e4905492219158f347c2b72ea13d54de592b2f6a0c1d8c"
+    },
+    {
+      "path": "research/improvement/pilot-v2/events/000013-e-529af5bb789a44bfa5506b048fffb0b4.json",
+      "sha256": "f2d9edfcb20ada38c5adbb3c8c40769c797f59478d7b0bcf648fb402c35bf06a"
+    },
+    {
+      "path": "research/improvement/pilot-v2/events/000014-e-50b00f60a361457fa8958eb3187533f5.json",
+      "sha256": "a170c159bc39909bf2b507cce44a2932f0558d3dafef3e725c3737f781f137ff"
+    },
+    {
+      "path": "research/improvement/pilot-v2/events/000015-e-8c8767260f91487486264aedcdd46da0.json",
+      "sha256": "9a9c8c2bdef978b4056d2c0b4329e847b4bc5cf1368b39c5c3b794ff740c7adf"
+    },
+    {
+      "path": "research/improvement/pilot-v2/events/000016-e-bf7a324a4cf4474388d912c3dbccb143.json",
+      "sha256": "b6f2f5021c5f8f7fb7f20b4b7d25e807dfe8f1da589bc62cb6e83d43a2aeed73"
+    },
+    {
+      "path": "research/improvement/pilot-v2/events/000017-e-259a2ffb5c744e3eb8d918a92f70a1ce.json",
+      "sha256": "fe865930a7c125173ffaa94e5c45624fceafda82b1e9622bfcc33bc8d6ecb169"
+    },
+    {
+      "path": "research/improvement/pilot-v2/events/000018-e-0b9f316f8cd04ca9973911992a4990ba.json",
+      "sha256": "c4ae4edeb3b59479570bdffa562d8ba15abdc19ad77b35f81e06cc80b9e1f72b"
+    },
+    {
+      "path": "research/improvement/pilot-v2/events/000019-e-5db022dafd39499a902de9eb062f95b4.json",
+      "sha256": "81b3f799a9fdd5b715368ceeb908858fc9e5a190f8ef62dacad7758d2ad9a7e9"
+    },
+    {
+      "path": "research/improvement/pilot-v2/events/000020-e-27fd96978990418a90f4f0f3eda10241.json",
+      "sha256": "fbd5665e207c077eb3774cff521172afd9d045295b875a4694a86e6655fe84aa"
+    },
+    {
+      "path": "research/improvement/pilot-v2/events/000021-e-f1a5e599a4244cba9fb97a4f1b54c988.json",
+      "sha256": "bfdf9b11beb8e1875a67ee5e1805c35114c8d8333166499db842382f8f0e11bf"
+    },
+    {
+      "path": "research/improvement/pilot-v2/events/000022-e-3e35cb87aff94930a1fdef4d3867a9f0.json",
+      "sha256": "e3b71383cb0561349cb49215660e89a0a518f712298cb73e51dfcf347a91986b"
+    },
+    {
+      "path": "research/improvement/pilot-v2/events/000023-e-484ff5585fc047a49b480b821620f796.json",
+      "sha256": "54b68f7cab7e5a031936e3d035111873b8b1bf27f534e03a28f681a96a665fb5"
+    },
+    {
+      "path": "research/improvement/pilot-v2/events/000024-e-688f60f7946a4a8eb7693863cd33e71b.json",
+      "sha256": "3b7b840f99c071218a6abbe2c40fcc68ed79ead2f08eab640ef37833ba7f3bd0"
+    },
+    {
+      "path": "research/improvement/pilot-v2/events/000025-e-fbbb6db61ad9412fa69a7e32b7429e16.json",
+      "sha256": "9c58064e6bd5ca97454af2dbc7861a280228bd707182076070dba9be03fd6ede"
+    },
+    {
+      "path": "research/improvement/pilot-v2/events/000026-e-f82e6622d00843e4b0e52b09ac12622c.json",
+      "sha256": "977c8a3e81c86bf886137540c0571da62e63beb2c4e77290dec8b89e527b9824"
+    },
+    {
+      "path": "research/improvement/pilot-v2/events/000027-e-7c41d0636e8247f7a47ea86537a639e7.json",
+      "sha256": "af2d45ad46bf3e137acd49cc0f825f099c64d7649099c86f5cea8e6c805816bf"
+    },
+    {
+      "path": "research/improvement/pilot-v2/events/000028-e-1e068a3549db4ef097fdb384d8af5797.json",
+      "sha256": "3b2e4f2e4055f3cfd32008f329b9ca0838ffe1a7f6877cf751697b6d866abde7"
+    },
+    {
+      "path": "research/improvement/pilot-v2/events/000029-e-5d77e9ff591e4a3589788a6aebedf636.json",
+      "sha256": "19fcbf28bf4767bd10b82b19357ba29e12637c70593a954ebf992269090583b8"
+    },
+    {
+      "path": "research/improvement/pilot-v2/events/000030-e-a2cba1b6bb6d463b95913fc40b4bec4e.json",
+      "sha256": "d1bc00f1e72f468283a888dc228a41a2bba6d9c781f89142d90f7870cf414484"
+    },
+    {
+      "path": "research/improvement/pilot-v2/events/000031-e-bafafcafa25e46c5af8380b22476363a.json",
+      "sha256": "97c394aad28cbbd19584d5b6571582a59e62a5431e8d7183b338ea0d6b2e6b00"
+    },
+    {
+      "path": "research/improvement/pilot-v2/events/000032-e-12d78836062b411192988eaeee793cd1.json",
+      "sha256": "2a688fc3ec5c959f6bd63b35a6beaf664db4ed37c86603b37e2135a38df0cf45"
+    },
+    {
+      "path": "research/improvement/pilot-v2/events/000033-e-df1104529bb94de9855fabb34391cbc2.json",
+      "sha256": "d1a4ba2a49838f845c23caa8e1bed12b7e165e20787b304ee5bdb5a8f7a1eef7"
+    },
+    {
+      "path": "research/improvement/pilot-v2/events/000034-e-3c6e470215b24f7b96f6eaf52e5d4be2.json",
+      "sha256": "5af9e46195a731f1d140a49e518b809cd0a313e625b3e0593bf830b4eecd6a78"
+    },
+    {
+      "path": "research/improvement/pilot-v2/events/000035-e-f627e7399b7145e4afcf8710b6afdfa4.json",
+      "sha256": "c87b09d51a1dfab52b9c24cbf78b3dd8f3dbdd0f2684a309e50ea7482f00eb21"
+    },
+    {
+      "path": "research/improvement/pilot-v2/events/000036-e-0fc6b0f1bba343168f637005f1bf3269.json",
+      "sha256": "fcb3e2052f451c1175c0628f4ae89fd362b71055c282e2ec72fb5fbe2bb9f220"
+    },
+    {
+      "path": "research/improvement/pilot-v2/events/000037-e-243ce2476cdc4da2b40928646034a878.json",
+      "sha256": "b02e2c150cbc42cee560e4ceba046797516f9a6cb86b340d7e28f4a6b06eae09"
+    },
+    {
+      "path": "research/improvement/pilot-v2/events/000038-e-601f56acadf747349b92c4f187f848bc.json",
+      "sha256": "daf17ce62a35b3b46ce32c463d590527eb35e9176519a0f2d6d75a16193c3dfe"
+    },
+    {
+      "path": "research/improvement/pilot-v2/events/000039-e-4774123314c04367bfaf8b1014988fda.json",
+      "sha256": "cf14ca234e3d7c8511335e45ab793b6e15a4107c759e79ecad3636ad9dd07093"
+    },
+    {
+      "path": "research/improvement/pilot-v2/events/000040-e-dc38d66d19484e33b5cd0187e1334307.json",
+      "sha256": "6bc50ab6b9650502879a3a9c35ed1a5cbd4a0ea768c6ac8c44a6f3b3b0fa7416"
+    }
+  ],
+  "source_tag": "portable-src/pilot-a-0.1.0-candidate",
+  "source_tag_object_sha": "b94ec2d9297ed49ad995a9bb792f8576e5538916"
+}

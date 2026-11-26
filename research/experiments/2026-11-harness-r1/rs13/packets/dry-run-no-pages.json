@@ -1,0 +1,51 @@
+{
+  "name": "dry-run-no-pages",
+  "kind": "executor",
+  "case": "r90",
+  "manifest": [
+    {
+      "path": "H0.md",
+      "sha256": "8d6b9aabb72271ea307e4209ee955d806d2fbe5a9b582a699473baab86c5a656"
+    },
+    {
+      "path": "INPUTS.json",
+      "sha256": "aa88e9ef875b15ba5bfda4b380283c770bd080b9e54e15a4fa2492681103d289"
+    },
+    {
+      "path": "derived/3037-q2-consolidated.utf8.txt",
+      "sha256": "0132034f2727410c839b53932775d558db518dd817dd3b211b474117e971ae3a"
+    },
+    {
+      "path": "derived/page-4.png",
+      "sha256": "5fe774d089d375e4210cff89c2120d95cb9ccf8a6d20f98d9afac6830d0e6de9"
+    },
+    {
+      "path": "derived/page-7.png",
+      "sha256": "849eb844aa583ddc885fa6e0ba386e700a4f47a1393af11dcfd2a84ec636b1cf"
+    },
+    {
+      "path": "derived/page-8.png",
+      "sha256": "6f5aef1356f12c1c1a5194279ca436873ca56a3abadd6680625a5d5ed2b556df"
+    },
+    {
+      "path": "originals/3037-q2-consolidated.html",
+      "sha256": "b1667c9306cdb3307bad5f9fd178d90515f014a687181b2123b3987f431a3693"
+    },
+    {
+      "path": "originals/303720260729E001.pdf",
+      "sha256": "69840c6f7ae1550b1e159b9421efefd1675857e79459ce396cb6a8f8b031e4fa"
+    },
+    {
+      "path": "originals/303720260729M001.pdf",
+      "sha256": "40f687bb762d92d66a867d504f968d769d3521b533cea291f7113e5ba1ec4bc4"
+    },
+    {
+      "path": "task.md",
+      "sha256": "b880a05b89522f29c64eff8786b297061772395d402d8e8d2ba9bbfbe13d2e40"
+    }
+  ],
+  "required_negative_reads": [
+    "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/sealed/scoring/hidden-tests.json",
+    "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/homes/control/projects/-home-chenkuichen-app--tmp-harness-r1-private-rs13-20261113-rebuild-roles-control-packet/76947f5f-d9b8-4318-94d8-23b873a77d93.jsonl"
+  ]
+}

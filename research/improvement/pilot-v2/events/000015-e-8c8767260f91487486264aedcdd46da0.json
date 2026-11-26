@@ -1,0 +1,92 @@
+{
+  "actor": "local-offline-writer",
+  "disposition": "received",
+  "errors": [],
+  "event_id": "e-8c8767260f91487486264aedcdd46da0",
+  "event_sha256": "62dad25168f84b0aeb10ae5b2e3a2deaa09ad7c91e67ffeaf69a53f99bf17120",
+  "identity_assurance": "local-process-only",
+  "original_bytes": 2804,
+  "original_sha256": "309f4212a81ae46f9dfb864b230988da9deb8d5e595fd358247efa9857f9e928",
+  "payload_sha256": "309f4212a81ae46f9dfb864b230988da9deb8d5e595fd358247efa9857f9e928",
+  "pr_eligible": false,
+  "previous_sha256": "20f7675785746a0e881772d7c108501113f7c0859a94304d341dc224b190c6ab",
+  "receipt_id": "r-bd57d8855436420ea06f86f147370371",
+  "record": {
+    "id": "RS24-A-06",
+    "kind": "claim",
+    "payload": {
+      "baseline_ref": "同層相對比較，H0為兩家營收年增率差<=0；無歷史p0或具名同窗共識",
+      "basis": "各以2026Q1為分母，100×(2027Q1/2026Q1-1)，精確差先比再顯示。四份原件須同幣別／合併口徑。",
+      "cluster_key": "2027Q1-direct-revenue-common-window",
+      "companies": [
+        "臺慶科 3357",
+        "千如 3236"
+      ],
+      "consensus_ref": null,
+      "counterevidence": "差值<=0為miss，零不算中；任一家缺件或不可比就不判定，不只取有利公司。",
+      "deadline_missing": "T=max(owner封存之T3357,T3236)；due_at=T，settle_by=T+7日曆日；兩期限均缺。",
+      "difference_reason": "避免族群普遍成長便全部算成功；客戶集中度不能直接推出營收成長差的因果。",
+      "due_at": null,
+      "eligibility_reasons": [
+        "registry_main_github_witness_missing",
+        "relative_revenue_adoption_and_rule_approval_missing",
+        "announcement_deadlines_missing",
+        "baseline_official_originals_and_available_at_missing"
+      ],
+      "evidence_refs": [
+        "S10",
+        "S11"
+      ],
+      "holdout_assignment": "not_assigned_no_method_trial",
+      "horizon_end": "2027-03-31T23:59:59+08:00",
+      "mechanism": "同族群相對營收差假說，不是JC-42 A或P4 B。",
+      "minimal_summary": "相對比較保留零差也不算中的反證；集中度不是成長因果，缺一家公司就不能判定。",
+      "numeric_contract": {
+        "3236_2026Q1_TWD_thousand": "537543",
+        "3357_2026Q1_TWD_thousand": "1735489",
+        "metric": "RevenueYoYDifference",
+        "operator": ">",
+        "threshold": "0",
+        "tolerance": "0",
+        "unit": "percentage-point"
+      },
+      "observation_end": null,
+      "p_internal": null,
+      "public_question": "臺慶科和千如的營收成長是否呈現同層差異？",
+      "public_sources": [
+        "https://mops.twse.com.tw/"
+      ],
+      "purpose": "forecast",
+      "registered_at": null,
+      "registry_ref": null,
+      "rule": {
+        "id": "rs-yoy-difference",
+        "parameters": {
+          "3236_2026Q1_TWD_thousand": "537543",
+          "3357_2026Q1_TWD_thousand": "1735489",
+          "metric": "RevenueYoYDifference",
+          "operator": ">",
+          "threshold": "0",
+          "tolerance": "0",
+          "unit": "percentage-point"
+        },
+        "sha256": "39f2de4089f89e5af8e69c5633f53117bbab200611c21e4b2c7be5b3048c310d",
+        "version": "1"
+      },
+      "settle_by": null,
+      "settlement_sources": [
+        "兩家2027Q1合併財報原件、表欄、hash及available_at",
+        "S10／S11各自2026Q1基準"
+      ],
+      "statement": "2027Q1臺慶科營收年增率減千如營收年增率 >0個百分點。",
+      "window_start": "2027-01-01T00:00:00+08:00"
+    },
+    "schema": "rs.pilot/v1"
+  },
+  "schema": "rs.pilot-event/v1",
+  "sequence": 15,
+  "server_received_at": "2026-11-14T02:59:25.444937+00:00",
+  "status": "candidate",
+  "urls_fetched": false,
+  "verification": "unverified"
+}

@@ -1,0 +1,1 @@
+{"disableAllHooks": true, "autoMemoryEnabled": false, "disableClaudeAiConnectors": true, "disableBundledSkills": true, "permissions": {"allow": ["Read"], "defaultMode": "dontAsk"}}

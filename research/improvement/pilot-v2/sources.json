@@ -1,0 +1,65 @@
+[
+  {
+    "export_class": "internal-only",
+    "id": "S04",
+    "path": "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/INDEX.md",
+    "public_locator": null,
+    "sha256": "a3ef566221157e0385a4fc08c72d11b88730686d3022398588c104de2cab6e0b"
+  },
+  {
+    "export_class": "internal-only",
+    "id": "S05",
+    "path": "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/pipeline/sources.jsonl",
+    "public_locator": "https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_115_7_1.html",
+    "sha256": "c4e8452400bff3ff241f2b0edba5ffcac5ed9c70fddac7fe37d542582ed19c11"
+  },
+  {
+    "export_class": "internal-only",
+    "id": "S06",
+    "path": "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/pipeline/analysis.json",
+    "public_locator": null,
+    "sha256": "19dbd4fb2f6fde94279f08b39b4c66f30e5ad5a99006e5f58f0db5f2a318bb73"
+  },
+  {
+    "export_class": "internal-only",
+    "id": "S07",
+    "path": "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/pipeline/raw-inputs.lock.json",
+    "public_locator": null,
+    "sha256": "500a6fbd595b7795cf2e2e9a5e78fbd303d248e6801a4615cd3e0485ece8f016"
+  },
+  {
+    "export_class": "internal-only",
+    "id": "S08",
+    "path": "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/pipeline/raw/6862_monthrev.json",
+    "public_locator": null,
+    "sha256": "a4d23f688470b49b76b86e07d68b5a261d3e740dd2d8dc2138fb53ba417227a6"
+  },
+  {
+    "export_class": "internal-only",
+    "id": "S09",
+    "path": "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/pipeline/raw/6862_income.json",
+    "public_locator": null,
+    "sha256": "d3d168f6bff5f89981405ebf72eb62b1063717a24abc32f4e9a626f2d54f6973"
+  },
+  {
+    "export_class": "internal-only",
+    "id": "S10",
+    "path": "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/pipeline/raw/3357_income.json",
+    "public_locator": null,
+    "sha256": "17072b820992f81018ed51767be3debce9afc0bf26e47a9ce6575c957c1a698b"
+  },
+  {
+    "export_class": "internal-only",
+    "id": "S11",
+    "path": "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/pipeline/raw/3236_income.json",
+    "public_locator": null,
+    "sha256": "c4ceafcb6ce439be33a3d3b924227ecba017be7929f228fcfd9eece10c62e85c"
+  },
+  {
+    "export_class": "internal-only",
+    "id": "S12",
+    "path": "stock-reports/2026-08-10-6862-3357-power-inductor/peer-deep-dive.md",
+    "public_locator": "https://mops.twse.com.tw/",
+    "sha256": "9889f3d7b701f5a09bf84ddb3425d0dadb8d08edee9a7e9abcc3e5ccf75c9cb6"
+  }
+]

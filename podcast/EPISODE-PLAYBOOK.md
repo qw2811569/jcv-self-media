@@ -12,6 +12,8 @@
 
 最後更新：2026-07-28（初版 · EP41 現況為基準）
 
+RS-58 已退役歷史圖卡的像素比對與專用收據。已錄音集數的 rundown、驗收輸出與交付備註仍保留當時的紀錄，其中的像素比對指令不用再跑。
+
 ---
 
 ## 0. 開工前現在就會撞到的牆（2026-07-28 實測，**每次開工先重跑確認是否已解**）
@@ -257,7 +259,6 @@ Preflight 產出一份 `.tmp/ep<N>/brief.md`（實體檔，禁 process substitut
   node tools/check-tracking-universe.mjs                 # 上游：30 天門檻／content_hash／event horizon
   node tools/verify-weekly-scorecard.mjs --episode ep<N>
   node tools/check-card-qa.mjs ep<N>                     # 見 §8.1 已知誤報
-  node tools/check-card-source-alignment.mjs ep<N> --record
   node tools/check-visual-signoff.mjs ep<N> --sign <人> --note "<看到什麼>"
   ```
   人眼：`window.completeness` 必須是 `full`（`partial` 卡面與 verify 都不會警告）；crop 原圖底部確認 footer 沒被切、留 ≥25px。
@@ -279,7 +280,6 @@ Preflight 產出一份 `.tmp/ep<N>/brief.md`（實體檔，禁 process substitut
   node tools/check-sector-board.mjs ep<N> --market-pack ep<N>/market-pack.json
   node tools/check-predicate-parity.mjs
   node tools/check-card-qa.mjs ep<N>
-  node tools/check-card-source-alignment.mjs ep<N> --record
   node tools/check-visual-signoff.mjs ep<N> --sign <人>
   node tools/check-ep-return-basis.mjs --scan <cfg.scan> --footer "<cfg.footer>" [--candidate-source ...]
   ```
@@ -296,8 +296,7 @@ Preflight 產出一份 `.tmp/ep<N>/brief.md`（實體檔，禁 process substitut
 | `market-pack.json` | Codex | `§2.1`、`§2.2` | `collect-market-pack.mjs` | `check-market-pack.mjs` → `promote-draft.mjs ep<N> market-pack` | 無 |
 | `sector-board.json` | Codex | `§2.1`、`card-format §4.1` | `collect-sector-board.mjs` | `check-sector-board.mjs` → `promote-draft.mjs ep<N> sector-board` | market-pack |
 | `return-basis.config.json` | Codex | `§2.2.2`、`§2.2.3` | 無（宣告 scan 路徑與 footer 字串） | 週三集缺這檔 `check-all` 直接判 FAIL | 有 scan 輸出 |
-| `card-render-receipt.json` | Codex | `card-format §4.5 E` | 無 | `check-card-source-alignment.mjs ep<N> --record` 產、不帶 `--record` 驗 | 卡 PNG/JPG 已 render |
-| `visual-signoff.json` | 奎叔／Claude | `handoff-gate.md D 區` | 無 | `check-visual-signoff.mjs ep<N> --sign <人>` | receipt 已產（重 render 會失效要重簽） |
+| `visual-signoff.json` | 奎叔／Claude | `handoff-gate.md D 區` | 無 | `check-visual-signoff.mjs ep<N> --sign <人>` | 卡 PNG/JPG 已 render（重 render 後要重簽） |
 | `recording-binding.json` | Codex | 無 | 音檔 | `node tools/bind-recording.mjs ep<N> --audio <mp3> --by <人>`，之後 `--verify` | 錄音完成 |
 
 ### 5.3 週三工序（相依鏈；同層可並行）
@@ -334,7 +333,7 @@ Preflight(P1-P6) ─► deliverables.json
                                      ├─► W4 rundown.md
                                      └─► W1 draft.md ─► W2 title-and-description.md
                                                    │
-                     卡 QA 鏈：check-card-qa ─► check-card-source-alignment --record ─► check-visual-signoff --sign
+                     卡 QA 鏈：check-card-qa ─► check-visual-signoff --sign
                                                    │
                              ─► node tools/ep-deliverables.check-all.mjs ep<N> --slot wed   （總 gate）
                                                    │
@@ -342,7 +341,7 @@ Preflight(P1-P6) ─► deliverables.json
 ```
 
 **可並行**：[A] 與 [B] 完全獨立；Qwen 的 audit 與 Claude 的 rundown 骨架可同時進行。
-**必須序列**：collect→check→promote（未過 checker 不得留下可被下游誤吃的 canonical）；research→rundown→draft→title；卡 render→receipt→signoff（重 render 會讓簽核自動失效）。
+**必須序列**：collect→check→promote（未過 checker 不得留下可被下游誤吃的 canonical）；research→rundown→draft→title；卡 render→signoff（重 render 會讓簽核自動失效）。
 
 ---
 
@@ -460,7 +459,6 @@ manifest 一件、四個角色，**角色不可消失、頁序鎖死**。
   node ep<N>/下週族群風向/shot.mjs                      # render＋episode-local 斷言（浮水印/角色/分數/總數/禁「手」比喻/全名/footer 反洩）
   node tools/lint-deliverable.mjs ep<N>/下週族群風向/*.html --profile card
   node tools/check-card-qa.mjs ep<N>
-  node tools/check-card-source-alignment.mjs ep<N> --record
   node tools/check-visual-signoff.mjs ep<N> --sign <人>
   node tools/check-roster-coverage.mjs
   grep -c 'pp' ep<N>/下週族群風向/*.html                # 必須 0（無 gate，只能 grep）
@@ -478,7 +476,7 @@ manifest 一件、四個角色，**角色不可消失、頁序鎖死**。
 | `scoring-population.json` | Codex 填（逐檔 evidence）／Claude 裁 verdict | `§2.2.6` | `ep<N-2>/published-calls.json` ＋ N−2 逐字稿（ASR 原檔優先，諧音變體要人工通讀並記時間碼） | `node tools/check-scoring-population.mjs ep<N>/scoring-population.json` | definition-lock PASS |
 | `forecast-contracts.json` | Claude（判準）／Codex（欄位） | `§2.2.6` | 無新資料；profile 選 `q2-high-hold@1` / `q3-flow-out@1` / `q4-divergence-avoid@1` | `node tools/check-forecast-contracts.mjs ep<N>` | published-calls 已 freeze |
 | `published-calls.json` | Codex 跑 freeze | `§2.2.6` | 卡 HTML/PNG | `node tools/freeze-published-calls.mjs ep<N>` → `node tools/verify-published-calls.mjs ep<N>` | 四卡 render 定版 |
-| `card-render-receipt.json` / `visual-signoff.json` | Codex / 奎叔 | `card-format §4.5 E`、`handoff-gate D` | 無 | `check-card-source-alignment --record` / `check-visual-signoff --sign` | 卡 PNG 已 render |
+| `visual-signoff.json` | 奎叔 | `handoff-gate D` | 無 | `check-visual-signoff --sign` | 卡 PNG 已 render |
 | `review/error-ledger.jsonl` | 三方各記（非主持人單方） | `§2.2.5` | 失準／翻轉 call 的 primary_type | `node tools/review-error-ledger.mjs`（report-only、恆 exit 0） | 開獎判定完成 |
 | `recording-binding.json` | Codex | 無 | 音檔 | `bind-recording.mjs ep<N> --audio <mp3>` → `--verify` | 錄音完成 |
 
@@ -512,7 +510,7 @@ T 日 15:01 自動觸發 run-slot（兩線並行，needs 都是 []）
         ─► 四卡 HTML ─► shot.mjs render ─► lint --profile card ─► check-card-qa
                      ─► freeze-published-calls ─► verify-published-calls
                      ─► forecast-contracts.json ─► check-forecast-contracts
-                     ─► check-card-source-alignment --record ─► check-visual-signoff --sign
+                     ─► check-visual-signoff --sign
         │
         ─► node tools/ep-deliverables.check-all.mjs ep<N> --slot fri   （總 gate）
         ─► handoff-gate 全表
@@ -598,7 +596,7 @@ T 日 15:01 自動觸發 run-slot（兩線並行，needs 都是 []）
 只在「該集目錄下找得到 `.html`」且集號 ≥40 才跑；卡在別處 render、只把 PNG 搬進 `ep<N>/`，整條視覺 QA 靜默跳過卻報綠。→ **卡的 HTML 一律留在 `ep<N>/` 內**。
 
 ### 8.3 週五四卡沒有 generator
-`gen-sector-card` / `gen-weekly-scorecard` 只服務週三。四卡 HTML 手寫，`check-card-source-alignment` 只綁 hash 不比對數值，**抄錯數字沒有任何 gate 會抓**。→ 逐格對數字是 F7 的明確工作項（Codex 產、Qwen 複核，兩人各自對一次）。
+`gen-sector-card` / `gen-weekly-scorecard` 只服務週三。四卡 HTML 手寫，F7 要求 Codex 和 Qwen 各自核對一次抄入的數字。
 
 ### 8.4 週五不產 market-pack
 週五第一段大盤數字目前仍是人工抄進 `research.md`，`check-all` 會印「大盤 pack（尚未接上）✅」。→ 週五大盤數字由 Codex 附 source＋as-of 表，Qwen 交叉重算一次，兩人數字不一致就停。

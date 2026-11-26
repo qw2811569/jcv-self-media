@@ -1,0 +1,20 @@
+{
+  "external_data_requests": 0,
+  "finmind_requests": 0,
+  "human_operation_minutes": "unknown",
+  "measured_until": "2026-11-14T03:01:00.739885+00:00",
+  "measurement_source": "本票第一個functions.exec開始之本機時鐘；單一worker wall-clock，含工具等待；非供應商計費usage",
+  "native_tokens": "unknown",
+  "new_market_data_purchase_twd": 0,
+  "new_model_purchase_twd": 0,
+  "new_service_purchase_twd": 0,
+  "remaining_worker_hours_at_checkpoint": 19.754795,
+  "reviewer_agent_hours": "unknown_not_started",
+  "scope": "RS-24目前截點；P4 JC-46/JC-44獨立票成本不冒稱已含；第一週其他票用量unknown",
+  "started_at": "2026-11-14T02:46:18.001000+00:00",
+  "stop_rule": "worker與reviewer合計達20 agent小時即停並留收據；原生實帳無資料不估造",
+  "subscription_cost": "unknown",
+  "task_agent_hours_cap": 20,
+  "week_agent_hours_cap": 40,
+  "worker_agent_hours": 0.245205
+}

@@ -1,0 +1,29 @@
+[
+  {
+    "case": "evidence_refs_null",
+    "disposition": "conflict",
+    "errors": [
+      "contract_not_frozen_version"
+    ],
+    "receipt_id": "r-48b3e9a6c9654945825c949403f803f0",
+    "server_received_at": "2026-11-14T03:12:19.054087+00:00"
+  },
+  {
+    "case": "public_sources_null",
+    "disposition": "conflict",
+    "errors": [
+      "contract_not_frozen_version"
+    ],
+    "receipt_id": "r-0c2afe8e3e1c44b083492cbb98998b31",
+    "server_received_at": "2026-11-14T03:12:19.077213+00:00"
+  },
+  {
+    "case": "correction_target_list",
+    "disposition": "needs_supplement",
+    "errors": [
+      "correction_target"
+    ],
+    "receipt_id": "r-96991d37442c4153b02b43529bc0ead2",
+    "server_received_at": "2026-11-14T03:12:19.101168+00:00"
+  }
+]

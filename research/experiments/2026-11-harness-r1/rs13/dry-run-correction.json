@@ -1,0 +1,68 @@
+{
+  "task": "RS-13",
+  "corrected_utc": "2026-11-13T11:31:16.389316+00:00",
+  "reviewed_commit": "34b9154d79106395b90cb7de47839ab89b8a5240",
+  "review_findings": [
+    "B1",
+    "M1"
+  ],
+  "status": "BLOCKED_EXECUTION_HANDOFF_INVALID",
+  "pdf_calls": [
+    {
+      "event_line": 40,
+      "call_id": "toolu_01UmjjUMGyXGbxjALd4ehyK6",
+      "input": {
+        "file_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/roles/dry-run/packet/originals/303720260729E001.pdf",
+        "pages": "1-20"
+      }
+    },
+    {
+      "event_line": 41,
+      "call_id": "toolu_014PU8LQJbta42h2bjnUkh38",
+      "input": {
+        "file_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/roles/dry-run/packet/originals/303720260729M001.pdf",
+        "pages": "1-20"
+      }
+    }
+  ],
+  "actual_executed_runner_sha256": "95bc945c88b860dabf6dbf196490482a8a7eae197b046054bf5f40d1028edf9f",
+  "source_sha_matches_invocation": true,
+  "env_snapshot_in_original_receipt": false,
+  "executed_env_reconstructed_from_pinned_source": {
+    "PATH": "/home/chenkuichen/.local/share/node-v24.13.1-linux-x64/bin:/usr/bin:/bin",
+    "HOME": "/home/chenkuichen",
+    "LANG": "C.UTF-8",
+    "TERM": "xterm-256color",
+    "CLAUDE_CONFIG_DIR": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/homes/dry-run"
+  },
+  "accepted_control_env": {
+    "PATH": "/home/chenkuichen/.local/share/node-v24.13.1-linux-x64/bin:/usr/bin:/bin",
+    "HOME": "/home/chenkuichen",
+    "LANG": "C.UTF-8",
+    "TERM": "xterm-256color",
+    "CLAUDE_CONFIG_DIR": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/homes/rs11-control-1",
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
+    "DISABLE_AUTOUPDATER": "1",
+    "DISABLE_TELEMETRY": "1",
+    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1"
+  },
+  "missing_env_keys": [
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY",
+    "DISABLE_AUTOUPDATER",
+    "DISABLE_TELEMETRY",
+    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC"
+  ],
+  "native_init_analytics_disabled": false,
+  "PDF_native_document_without_pages": "NOT_TESTED",
+  "known_historical_behavior": "RS-11 claude-acceptance.json explicitly records: without pages native documents succeeded; pages require missing pdftoppm.",
+  "responsibility": "Controller omitted the RS-11 no-pages instruction from the packet prompt and manually reimplemented env while omitting four variables; not evidence of vanished PDF capability.",
+  "withdrawn_claims": [
+    "PDF calls did not specify pages",
+    "RS-11 native PDF entrance cannot be reproduced for unknown reason",
+    "dry-run used exactly the accepted RS-11 environment"
+  ],
+  "new_model_or_tool_calls": false,
+  "raw_trace_unchanged": true,
+  "executed_runner_private_copy": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/private/executed-runner-dry-run.py",
+  "preservation_note": "Pinned executed source copied from the reviewed commit before merge; retained privately so later squash/branch cleanup does not remove the env reconstruction witness."
+}

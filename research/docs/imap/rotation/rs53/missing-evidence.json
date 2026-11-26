@@ -1,0 +1,4284 @@
+{
+  "entries": [
+    {
+      "candidateCode": "3231",
+      "directionId": 1,
+      "field": "/qualification/validUntil",
+      "nextEvidence": "影子資料凍結前",
+      "reason": "須複查業務及上市櫃身分，並固定業務來源的有效期。",
+      "value": null
+    },
+    {
+      "candidateCode": "3231",
+      "directionId": 1,
+      "field": "/factors/轉",
+      "nextEvidence": "取具名新引擎及財務影響原件",
+      "reason": "公司業務資格原件不足以確認新引擎是否改變營收或本業獲利。",
+      "value": null
+    },
+    {
+      "candidateCode": "3231",
+      "directionId": 1,
+      "field": "/factors/缺",
+      "nextEvidence": "取當期供需與公司原件",
+      "reason": "待核該方向產品或服務的實際缺口、供需證據與公司曝險。",
+      "value": null
+    },
+    {
+      "candidateCode": "3231",
+      "directionId": 1,
+      "field": "/factors/漲",
+      "nextEvidence": "取當期公司公告或合約原件",
+      "reason": "待核具名產品或服務的調價／合約及生效期間。",
+      "value": null
+    },
+    {
+      "candidateCode": "3231",
+      "directionId": 1,
+      "field": "/valuation",
+      "nextEvidence": "依原分支核 EPS／BVPS、倍數與同窗價",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "3231",
+      "directionId": 1,
+      "field": "/catalyst",
+      "nextEvidence": "官方公告、法說或具名交付事證取得後",
+      "reason": "缺 2027Q1 具名事件及日期與獲利傳導的逐欄判定。",
+      "value": null
+    },
+    {
+      "candidateCode": "3231",
+      "directionId": 1,
+      "field": "/headlineTemplate",
+      "nextEvidence": "四因子、估值及催化完成後",
+      "reason": "缺研究結論及對應的合法顯示欄位。",
+      "value": null
+    },
+    {
+      "candidateCode": "3231",
+      "directionId": 1,
+      "field": "/factors/財/validity",
+      "nextEvidence": "各股財報附註及後續補正核對後",
+      "reason": "須確認會計政策、重編、合併範圍、補正與最早重驗點。",
+      "value": null
+    },
+    {
+      "candidateCode": "3231",
+      "directionId": 1,
+      "field": "/independentReview",
+      "nextEvidence": "研究完整後由獨立覆核者留具名原件",
+      "reason": "尚缺非取證者從發行者原件核實的同版逐欄審查。",
+      "value": null
+    },
+    {
+      "candidateCode": "3231",
+      "directionId": 1,
+      "field": "/researchApproval/approvedAt",
+      "nextEvidence": "內容審查後依 P4 採用鏈",
+      "reason": "RS-38 核准名單與方向，研究切片尚缺確定採用。",
+      "value": null
+    },
+    {
+      "candidateCode": "3231",
+      "directionId": 1,
+      "field": "/researchApproval/effectiveFrom",
+      "nextEvidence": "有效期交集與確定採用備妥後",
+      "reason": "尚無逐股確定生效日。",
+      "value": null
+    },
+    {
+      "candidateCode": "3231",
+      "directionId": 1,
+      "field": "/availableAt",
+      "nextEvidence": "取必需來源、研究交件及覆核可用時間最大值",
+      "reason": "完整研究版完成、逐欄來源與獨立覆核時間尚未齊。",
+      "value": null
+    },
+    {
+      "candidateCode": "3231",
+      "directionId": 1,
+      "field": "/peerDependencies",
+      "nextEvidence": "同窗估值完成後明列依賴或確認無依賴",
+      "reason": "尚未核估值分支是否需要同業，或固定同業依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "2382",
+      "directionId": 1,
+      "field": "/qualification/validUntil",
+      "nextEvidence": "影子資料凍結前",
+      "reason": "須複查業務及上市櫃身分，並固定業務來源的有效期。",
+      "value": null
+    },
+    {
+      "candidateCode": "2382",
+      "directionId": 1,
+      "field": "/factors/轉",
+      "nextEvidence": "取具名新引擎及財務影響原件",
+      "reason": "公司業務資格原件不足以確認新引擎是否改變營收或本業獲利。",
+      "value": null
+    },
+    {
+      "candidateCode": "2382",
+      "directionId": 1,
+      "field": "/factors/缺",
+      "nextEvidence": "取當期供需與公司原件",
+      "reason": "待核該方向產品或服務的實際缺口、供需證據與公司曝險。",
+      "value": null
+    },
+    {
+      "candidateCode": "2382",
+      "directionId": 1,
+      "field": "/factors/漲",
+      "nextEvidence": "取當期公司公告或合約原件",
+      "reason": "待核具名產品或服務的調價／合約及生效期間。",
+      "value": null
+    },
+    {
+      "candidateCode": "2382",
+      "directionId": 1,
+      "field": "/valuation",
+      "nextEvidence": "依原分支核 EPS／BVPS、倍數與同窗價",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "2382",
+      "directionId": 1,
+      "field": "/catalyst",
+      "nextEvidence": "官方公告、法說或具名交付事證取得後",
+      "reason": "缺 2027Q1 具名事件及日期與獲利傳導的逐欄判定。",
+      "value": null
+    },
+    {
+      "candidateCode": "2382",
+      "directionId": 1,
+      "field": "/headlineTemplate",
+      "nextEvidence": "四因子、估值及催化完成後",
+      "reason": "缺研究結論及對應的合法顯示欄位。",
+      "value": null
+    },
+    {
+      "candidateCode": "2382",
+      "directionId": 1,
+      "field": "/factors/財/validity",
+      "nextEvidence": "各股財報附註及後續補正核對後",
+      "reason": "須確認會計政策、重編、合併範圍、補正與最早重驗點。",
+      "value": null
+    },
+    {
+      "candidateCode": "2382",
+      "directionId": 1,
+      "field": "/independentReview",
+      "nextEvidence": "研究完整後由獨立覆核者留具名原件",
+      "reason": "尚缺非取證者從發行者原件核實的同版逐欄審查。",
+      "value": null
+    },
+    {
+      "candidateCode": "2382",
+      "directionId": 1,
+      "field": "/researchApproval/approvedAt",
+      "nextEvidence": "內容審查後依 P4 採用鏈",
+      "reason": "RS-38 核准名單與方向，研究切片尚缺確定採用。",
+      "value": null
+    },
+    {
+      "candidateCode": "2382",
+      "directionId": 1,
+      "field": "/researchApproval/effectiveFrom",
+      "nextEvidence": "有效期交集與確定採用備妥後",
+      "reason": "尚無逐股確定生效日。",
+      "value": null
+    },
+    {
+      "candidateCode": "2382",
+      "directionId": 1,
+      "field": "/availableAt",
+      "nextEvidence": "取必需來源、研究交件及覆核可用時間最大值",
+      "reason": "完整研究版完成、逐欄來源與獨立覆核時間尚未齊。",
+      "value": null
+    },
+    {
+      "candidateCode": "2382",
+      "directionId": 1,
+      "field": "/peerDependencies",
+      "nextEvidence": "同窗估值完成後明列依賴或確認無依賴",
+      "reason": "尚未核估值分支是否需要同業，或固定同業依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "2345",
+      "directionId": 2,
+      "field": "/qualification/validUntil",
+      "nextEvidence": "影子資料凍結前",
+      "reason": "須複查業務及上市櫃身分，並固定業務來源的有效期。",
+      "value": null
+    },
+    {
+      "candidateCode": "2345",
+      "directionId": 2,
+      "field": "/factors/轉",
+      "nextEvidence": "取具名新引擎及財務影響原件",
+      "reason": "公司業務資格原件不足以確認新引擎是否改變營收或本業獲利。",
+      "value": null
+    },
+    {
+      "candidateCode": "2345",
+      "directionId": 2,
+      "field": "/factors/缺",
+      "nextEvidence": "取當期供需與公司原件",
+      "reason": "待核該方向產品或服務的實際缺口、供需證據與公司曝險。",
+      "value": null
+    },
+    {
+      "candidateCode": "2345",
+      "directionId": 2,
+      "field": "/factors/漲",
+      "nextEvidence": "取當期公司公告或合約原件",
+      "reason": "待核具名產品或服務的調價／合約及生效期間。",
+      "value": null
+    },
+    {
+      "candidateCode": "2345",
+      "directionId": 2,
+      "field": "/valuation",
+      "nextEvidence": "依原分支核 EPS／BVPS、倍數與同窗價",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "2345",
+      "directionId": 2,
+      "field": "/catalyst",
+      "nextEvidence": "官方公告、法說或具名交付事證取得後",
+      "reason": "缺 2027Q1 具名事件及日期與獲利傳導的逐欄判定。",
+      "value": null
+    },
+    {
+      "candidateCode": "2345",
+      "directionId": 2,
+      "field": "/headlineTemplate",
+      "nextEvidence": "四因子、估值及催化完成後",
+      "reason": "缺研究結論及對應的合法顯示欄位。",
+      "value": null
+    },
+    {
+      "candidateCode": "2345",
+      "directionId": 2,
+      "field": "/factors/財/validity",
+      "nextEvidence": "各股財報附註及後續補正核對後",
+      "reason": "須確認會計政策、重編、合併範圍、補正與最早重驗點。",
+      "value": null
+    },
+    {
+      "candidateCode": "2345",
+      "directionId": 2,
+      "field": "/independentReview",
+      "nextEvidence": "研究完整後由獨立覆核者留具名原件",
+      "reason": "尚缺非取證者從發行者原件核實的同版逐欄審查。",
+      "value": null
+    },
+    {
+      "candidateCode": "2345",
+      "directionId": 2,
+      "field": "/researchApproval/approvedAt",
+      "nextEvidence": "內容審查後依 P4 採用鏈",
+      "reason": "RS-38 核准名單與方向，研究切片尚缺確定採用。",
+      "value": null
+    },
+    {
+      "candidateCode": "2345",
+      "directionId": 2,
+      "field": "/researchApproval/effectiveFrom",
+      "nextEvidence": "有效期交集與確定採用備妥後",
+      "reason": "尚無逐股確定生效日。",
+      "value": null
+    },
+    {
+      "candidateCode": "2345",
+      "directionId": 2,
+      "field": "/availableAt",
+      "nextEvidence": "取必需來源、研究交件及覆核可用時間最大值",
+      "reason": "完整研究版完成、逐欄來源與獨立覆核時間尚未齊。",
+      "value": null
+    },
+    {
+      "candidateCode": "2345",
+      "directionId": 2,
+      "field": "/peerDependencies",
+      "nextEvidence": "同窗估值完成後明列依賴或確認無依賴",
+      "reason": "尚未核估值分支是否需要同業，或固定同業依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "3380",
+      "directionId": 2,
+      "field": "/qualification/validUntil",
+      "nextEvidence": "影子資料凍結前",
+      "reason": "須複查業務及上市櫃身分，並固定業務來源的有效期。",
+      "value": null
+    },
+    {
+      "candidateCode": "3380",
+      "directionId": 2,
+      "field": "/factors/轉",
+      "nextEvidence": "取具名新引擎及財務影響原件",
+      "reason": "公司業務資格原件不足以確認新引擎是否改變營收或本業獲利。",
+      "value": null
+    },
+    {
+      "candidateCode": "3380",
+      "directionId": 2,
+      "field": "/factors/缺",
+      "nextEvidence": "取當期供需與公司原件",
+      "reason": "待核該方向產品或服務的實際缺口、供需證據與公司曝險。",
+      "value": null
+    },
+    {
+      "candidateCode": "3380",
+      "directionId": 2,
+      "field": "/factors/漲",
+      "nextEvidence": "取當期公司公告或合約原件",
+      "reason": "待核具名產品或服務的調價／合約及生效期間。",
+      "value": null
+    },
+    {
+      "candidateCode": "3380",
+      "directionId": 2,
+      "field": "/valuation",
+      "nextEvidence": "依原分支核 EPS／BVPS、倍數與同窗價",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "3380",
+      "directionId": 2,
+      "field": "/catalyst",
+      "nextEvidence": "官方公告、法說或具名交付事證取得後",
+      "reason": "缺 2027Q1 具名事件及日期與獲利傳導的逐欄判定。",
+      "value": null
+    },
+    {
+      "candidateCode": "3380",
+      "directionId": 2,
+      "field": "/headlineTemplate",
+      "nextEvidence": "四因子、估值及催化完成後",
+      "reason": "缺研究結論及對應的合法顯示欄位。",
+      "value": null
+    },
+    {
+      "candidateCode": "3380",
+      "directionId": 2,
+      "field": "/factors/財/validity",
+      "nextEvidence": "各股財報附註及後續補正核對後",
+      "reason": "須確認會計政策、重編、合併範圍、補正與最早重驗點。",
+      "value": null
+    },
+    {
+      "candidateCode": "3380",
+      "directionId": 2,
+      "field": "/independentReview",
+      "nextEvidence": "研究完整後由獨立覆核者留具名原件",
+      "reason": "尚缺非取證者從發行者原件核實的同版逐欄審查。",
+      "value": null
+    },
+    {
+      "candidateCode": "3380",
+      "directionId": 2,
+      "field": "/researchApproval/approvedAt",
+      "nextEvidence": "內容審查後依 P4 採用鏈",
+      "reason": "RS-38 核准名單與方向，研究切片尚缺確定採用。",
+      "value": null
+    },
+    {
+      "candidateCode": "3380",
+      "directionId": 2,
+      "field": "/researchApproval/effectiveFrom",
+      "nextEvidence": "有效期交集與確定採用備妥後",
+      "reason": "尚無逐股確定生效日。",
+      "value": null
+    },
+    {
+      "candidateCode": "3380",
+      "directionId": 2,
+      "field": "/availableAt",
+      "nextEvidence": "取必需來源、研究交件及覆核可用時間最大值",
+      "reason": "完整研究版完成、逐欄來源與獨立覆核時間尚未齊。",
+      "value": null
+    },
+    {
+      "candidateCode": "3380",
+      "directionId": 2,
+      "field": "/peerDependencies",
+      "nextEvidence": "同窗估值完成後明列依賴或確認無依賴",
+      "reason": "尚未核估值分支是否需要同業，或固定同業依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "3017",
+      "directionId": 3,
+      "field": "/qualification/validUntil",
+      "nextEvidence": "影子資料凍結前",
+      "reason": "須複查業務及上市櫃身分，並固定業務來源的有效期。",
+      "value": null
+    },
+    {
+      "candidateCode": "3017",
+      "directionId": 3,
+      "field": "/factors/轉",
+      "nextEvidence": "取具名新引擎及財務影響原件",
+      "reason": "公司業務資格原件不足以確認新引擎是否改變營收或本業獲利。",
+      "value": null
+    },
+    {
+      "candidateCode": "3017",
+      "directionId": 3,
+      "field": "/factors/缺",
+      "nextEvidence": "取當期供需與公司原件",
+      "reason": "待核該方向產品或服務的實際缺口、供需證據與公司曝險。",
+      "value": null
+    },
+    {
+      "candidateCode": "3017",
+      "directionId": 3,
+      "field": "/factors/漲",
+      "nextEvidence": "取當期公司公告或合約原件",
+      "reason": "待核具名產品或服務的調價／合約及生效期間。",
+      "value": null
+    },
+    {
+      "candidateCode": "3017",
+      "directionId": 3,
+      "field": "/valuation",
+      "nextEvidence": "依原分支核 EPS／BVPS、倍數與同窗價",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "3017",
+      "directionId": 3,
+      "field": "/catalyst",
+      "nextEvidence": "官方公告、法說或具名交付事證取得後",
+      "reason": "缺 2027Q1 具名事件及日期與獲利傳導的逐欄判定。",
+      "value": null
+    },
+    {
+      "candidateCode": "3017",
+      "directionId": 3,
+      "field": "/headlineTemplate",
+      "nextEvidence": "四因子、估值及催化完成後",
+      "reason": "缺研究結論及對應的合法顯示欄位。",
+      "value": null
+    },
+    {
+      "candidateCode": "3017",
+      "directionId": 3,
+      "field": "/factors/財/validity",
+      "nextEvidence": "各股財報附註及後續補正核對後",
+      "reason": "須確認會計政策、重編、合併範圍、補正與最早重驗點。",
+      "value": null
+    },
+    {
+      "candidateCode": "3017",
+      "directionId": 3,
+      "field": "/independentReview",
+      "nextEvidence": "研究完整後由獨立覆核者留具名原件",
+      "reason": "尚缺非取證者從發行者原件核實的同版逐欄審查。",
+      "value": null
+    },
+    {
+      "candidateCode": "3017",
+      "directionId": 3,
+      "field": "/researchApproval/approvedAt",
+      "nextEvidence": "內容審查後依 P4 採用鏈",
+      "reason": "RS-38 核准名單與方向，研究切片尚缺確定採用。",
+      "value": null
+    },
+    {
+      "candidateCode": "3017",
+      "directionId": 3,
+      "field": "/researchApproval/effectiveFrom",
+      "nextEvidence": "有效期交集與確定採用備妥後",
+      "reason": "尚無逐股確定生效日。",
+      "value": null
+    },
+    {
+      "candidateCode": "3017",
+      "directionId": 3,
+      "field": "/availableAt",
+      "nextEvidence": "取必需來源、研究交件及覆核可用時間最大值",
+      "reason": "完整研究版完成、逐欄來源與獨立覆核時間尚未齊。",
+      "value": null
+    },
+    {
+      "candidateCode": "3017",
+      "directionId": 3,
+      "field": "/peerDependencies",
+      "nextEvidence": "同窗估值完成後明列依賴或確認無依賴",
+      "reason": "尚未核估值分支是否需要同業，或固定同業依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "3324",
+      "directionId": 3,
+      "field": "/qualification/validUntil",
+      "nextEvidence": "影子資料凍結前",
+      "reason": "須複查業務及上市櫃身分，並固定業務來源的有效期。",
+      "value": null
+    },
+    {
+      "candidateCode": "3324",
+      "directionId": 3,
+      "field": "/factors/轉",
+      "nextEvidence": "取具名新引擎及財務影響原件",
+      "reason": "公司業務資格原件不足以確認新引擎是否改變營收或本業獲利。",
+      "value": null
+    },
+    {
+      "candidateCode": "3324",
+      "directionId": 3,
+      "field": "/factors/缺",
+      "nextEvidence": "取當期供需與公司原件",
+      "reason": "待核該方向產品或服務的實際缺口、供需證據與公司曝險。",
+      "value": null
+    },
+    {
+      "candidateCode": "3324",
+      "directionId": 3,
+      "field": "/factors/漲",
+      "nextEvidence": "取當期公司公告或合約原件",
+      "reason": "待核具名產品或服務的調價／合約及生效期間。",
+      "value": null
+    },
+    {
+      "candidateCode": "3324",
+      "directionId": 3,
+      "field": "/valuation",
+      "nextEvidence": "依原分支核 EPS／BVPS、倍數與同窗價",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "3324",
+      "directionId": 3,
+      "field": "/catalyst",
+      "nextEvidence": "官方公告、法說或具名交付事證取得後",
+      "reason": "缺 2027Q1 具名事件及日期與獲利傳導的逐欄判定。",
+      "value": null
+    },
+    {
+      "candidateCode": "3324",
+      "directionId": 3,
+      "field": "/headlineTemplate",
+      "nextEvidence": "四因子、估值及催化完成後",
+      "reason": "缺研究結論及對應的合法顯示欄位。",
+      "value": null
+    },
+    {
+      "candidateCode": "3324",
+      "directionId": 3,
+      "field": "/factors/財/validity",
+      "nextEvidence": "各股財報附註及後續補正核對後",
+      "reason": "須確認會計政策、重編、合併範圍、補正與最早重驗點。",
+      "value": null
+    },
+    {
+      "candidateCode": "3324",
+      "directionId": 3,
+      "field": "/independentReview",
+      "nextEvidence": "研究完整後由獨立覆核者留具名原件",
+      "reason": "尚缺非取證者從發行者原件核實的同版逐欄審查。",
+      "value": null
+    },
+    {
+      "candidateCode": "3324",
+      "directionId": 3,
+      "field": "/researchApproval/approvedAt",
+      "nextEvidence": "內容審查後依 P4 採用鏈",
+      "reason": "RS-38 核准名單與方向，研究切片尚缺確定採用。",
+      "value": null
+    },
+    {
+      "candidateCode": "3324",
+      "directionId": 3,
+      "field": "/researchApproval/effectiveFrom",
+      "nextEvidence": "有效期交集與確定採用備妥後",
+      "reason": "尚無逐股確定生效日。",
+      "value": null
+    },
+    {
+      "candidateCode": "3324",
+      "directionId": 3,
+      "field": "/availableAt",
+      "nextEvidence": "取必需來源、研究交件及覆核可用時間最大值",
+      "reason": "完整研究版完成、逐欄來源與獨立覆核時間尚未齊。",
+      "value": null
+    },
+    {
+      "candidateCode": "3324",
+      "directionId": 3,
+      "field": "/peerDependencies",
+      "nextEvidence": "同窗估值完成後明列依賴或確認無依賴",
+      "reason": "尚未核估值分支是否需要同業，或固定同業依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "2344",
+      "directionId": 4,
+      "field": "/qualification/validUntil",
+      "nextEvidence": "影子資料凍結前",
+      "reason": "須複查業務及上市櫃身分，並固定業務來源的有效期。",
+      "value": null
+    },
+    {
+      "candidateCode": "2344",
+      "directionId": 4,
+      "field": "/factors/轉",
+      "nextEvidence": "取具名新引擎及財務影響原件",
+      "reason": "公司業務資格原件不足以確認新引擎是否改變營收或本業獲利。",
+      "value": null
+    },
+    {
+      "candidateCode": "2344",
+      "directionId": 4,
+      "field": "/factors/缺",
+      "nextEvidence": "取當期供需與公司原件",
+      "reason": "待核該方向產品或服務的實際缺口、供需證據與公司曝險。",
+      "value": null
+    },
+    {
+      "candidateCode": "2344",
+      "directionId": 4,
+      "field": "/factors/漲",
+      "nextEvidence": "取當期公司公告或合約原件",
+      "reason": "待核具名產品或服務的調價／合約及生效期間。",
+      "value": null
+    },
+    {
+      "candidateCode": "2344",
+      "directionId": 4,
+      "field": "/valuation",
+      "nextEvidence": "依原分支核 EPS／BVPS、倍數與同窗價",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "2344",
+      "directionId": 4,
+      "field": "/catalyst",
+      "nextEvidence": "官方公告、法說或具名交付事證取得後",
+      "reason": "缺 2027Q1 具名事件及日期與獲利傳導的逐欄判定。",
+      "value": null
+    },
+    {
+      "candidateCode": "2344",
+      "directionId": 4,
+      "field": "/headlineTemplate",
+      "nextEvidence": "四因子、估值及催化完成後",
+      "reason": "缺研究結論及對應的合法顯示欄位。",
+      "value": null
+    },
+    {
+      "candidateCode": "2344",
+      "directionId": 4,
+      "field": "/factors/財/validity",
+      "nextEvidence": "各股財報附註及後續補正核對後",
+      "reason": "須確認會計政策、重編、合併範圍、補正與最早重驗點。",
+      "value": null
+    },
+    {
+      "candidateCode": "2344",
+      "directionId": 4,
+      "field": "/independentReview",
+      "nextEvidence": "研究完整後由獨立覆核者留具名原件",
+      "reason": "尚缺非取證者從發行者原件核實的同版逐欄審查。",
+      "value": null
+    },
+    {
+      "candidateCode": "2344",
+      "directionId": 4,
+      "field": "/researchApproval/approvedAt",
+      "nextEvidence": "內容審查後依 P4 採用鏈",
+      "reason": "RS-38 核准名單與方向，研究切片尚缺確定採用。",
+      "value": null
+    },
+    {
+      "candidateCode": "2344",
+      "directionId": 4,
+      "field": "/researchApproval/effectiveFrom",
+      "nextEvidence": "有效期交集與確定採用備妥後",
+      "reason": "尚無逐股確定生效日。",
+      "value": null
+    },
+    {
+      "candidateCode": "2344",
+      "directionId": 4,
+      "field": "/availableAt",
+      "nextEvidence": "取必需來源、研究交件及覆核可用時間最大值",
+      "reason": "完整研究版完成、逐欄來源與獨立覆核時間尚未齊。",
+      "value": null
+    },
+    {
+      "candidateCode": "2344",
+      "directionId": 4,
+      "field": "/peerDependencies",
+      "nextEvidence": "同窗估值完成後明列依賴或確認無依賴",
+      "reason": "尚未核估值分支是否需要同業，或固定同業依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "2337",
+      "directionId": 4,
+      "field": "/qualification/validUntil",
+      "nextEvidence": "影子資料凍結前",
+      "reason": "須複查業務及上市櫃身分，並固定業務來源的有效期。",
+      "value": null
+    },
+    {
+      "candidateCode": "2337",
+      "directionId": 4,
+      "field": "/factors/轉",
+      "nextEvidence": "取具名新引擎及財務影響原件",
+      "reason": "公司業務資格原件不足以確認新引擎是否改變營收或本業獲利。",
+      "value": null
+    },
+    {
+      "candidateCode": "2337",
+      "directionId": 4,
+      "field": "/factors/缺",
+      "nextEvidence": "取當期供需與公司原件",
+      "reason": "待核該方向產品或服務的實際缺口、供需證據與公司曝險。",
+      "value": null
+    },
+    {
+      "candidateCode": "2337",
+      "directionId": 4,
+      "field": "/factors/漲",
+      "nextEvidence": "取當期公司公告或合約原件",
+      "reason": "待核具名產品或服務的調價／合約及生效期間。",
+      "value": null
+    },
+    {
+      "candidateCode": "2337",
+      "directionId": 4,
+      "field": "/valuation",
+      "nextEvidence": "依原分支核 EPS／BVPS、倍數與同窗價",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "2337",
+      "directionId": 4,
+      "field": "/catalyst",
+      "nextEvidence": "官方公告、法說或具名交付事證取得後",
+      "reason": "缺 2027Q1 具名事件及日期與獲利傳導的逐欄判定。",
+      "value": null
+    },
+    {
+      "candidateCode": "2337",
+      "directionId": 4,
+      "field": "/headlineTemplate",
+      "nextEvidence": "四因子、估值及催化完成後",
+      "reason": "缺研究結論及對應的合法顯示欄位。",
+      "value": null
+    },
+    {
+      "candidateCode": "2337",
+      "directionId": 4,
+      "field": "/factors/財/validity",
+      "nextEvidence": "各股財報附註及後續補正核對後",
+      "reason": "須確認會計政策、重編、合併範圍、補正與最早重驗點。",
+      "value": null
+    },
+    {
+      "candidateCode": "2337",
+      "directionId": 4,
+      "field": "/independentReview",
+      "nextEvidence": "研究完整後由獨立覆核者留具名原件",
+      "reason": "尚缺非取證者從發行者原件核實的同版逐欄審查。",
+      "value": null
+    },
+    {
+      "candidateCode": "2337",
+      "directionId": 4,
+      "field": "/researchApproval/approvedAt",
+      "nextEvidence": "內容審查後依 P4 採用鏈",
+      "reason": "RS-38 核准名單與方向，研究切片尚缺確定採用。",
+      "value": null
+    },
+    {
+      "candidateCode": "2337",
+      "directionId": 4,
+      "field": "/researchApproval/effectiveFrom",
+      "nextEvidence": "有效期交集與確定採用備妥後",
+      "reason": "尚無逐股確定生效日。",
+      "value": null
+    },
+    {
+      "candidateCode": "2337",
+      "directionId": 4,
+      "field": "/availableAt",
+      "nextEvidence": "取必需來源、研究交件及覆核可用時間最大值",
+      "reason": "完整研究版完成、逐欄來源與獨立覆核時間尚未齊。",
+      "value": null
+    },
+    {
+      "candidateCode": "2337",
+      "directionId": 4,
+      "field": "/peerDependencies",
+      "nextEvidence": "同窗估值完成後明列依賴或確認無依賴",
+      "reason": "尚未核估值分支是否需要同業，或固定同業依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "6213",
+      "directionId": 5,
+      "field": "/qualification/validUntil",
+      "nextEvidence": "影子資料凍結前",
+      "reason": "須複查業務及上市櫃身分，並固定業務來源的有效期。",
+      "value": null
+    },
+    {
+      "candidateCode": "6213",
+      "directionId": 5,
+      "field": "/factors/轉",
+      "nextEvidence": "取具名新引擎及財務影響原件",
+      "reason": "公司業務資格原件不足以確認新引擎是否改變營收或本業獲利。",
+      "value": null
+    },
+    {
+      "candidateCode": "6213",
+      "directionId": 5,
+      "field": "/factors/缺",
+      "nextEvidence": "取當期供需與公司原件",
+      "reason": "待核該方向產品或服務的實際缺口、供需證據與公司曝險。",
+      "value": null
+    },
+    {
+      "candidateCode": "6213",
+      "directionId": 5,
+      "field": "/factors/漲",
+      "nextEvidence": "取當期公司公告或合約原件",
+      "reason": "待核具名產品或服務的調價／合約及生效期間。",
+      "value": null
+    },
+    {
+      "candidateCode": "6213",
+      "directionId": 5,
+      "field": "/valuation",
+      "nextEvidence": "依原分支核 EPS／BVPS、倍數與同窗價",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "6213",
+      "directionId": 5,
+      "field": "/catalyst",
+      "nextEvidence": "官方公告、法說或具名交付事證取得後",
+      "reason": "缺 2027Q1 具名事件及日期與獲利傳導的逐欄判定。",
+      "value": null
+    },
+    {
+      "candidateCode": "6213",
+      "directionId": 5,
+      "field": "/headlineTemplate",
+      "nextEvidence": "四因子、估值及催化完成後",
+      "reason": "缺研究結論及對應的合法顯示欄位。",
+      "value": null
+    },
+    {
+      "candidateCode": "6213",
+      "directionId": 5,
+      "field": "/factors/財/validity",
+      "nextEvidence": "各股財報附註及後續補正核對後",
+      "reason": "須確認會計政策、重編、合併範圍、補正與最早重驗點。",
+      "value": null
+    },
+    {
+      "candidateCode": "6213",
+      "directionId": 5,
+      "field": "/independentReview",
+      "nextEvidence": "研究完整後由獨立覆核者留具名原件",
+      "reason": "尚缺非取證者從發行者原件核實的同版逐欄審查。",
+      "value": null
+    },
+    {
+      "candidateCode": "6213",
+      "directionId": 5,
+      "field": "/researchApproval/approvedAt",
+      "nextEvidence": "內容審查後依 P4 採用鏈",
+      "reason": "RS-38 核准名單與方向，研究切片尚缺確定採用。",
+      "value": null
+    },
+    {
+      "candidateCode": "6213",
+      "directionId": 5,
+      "field": "/researchApproval/effectiveFrom",
+      "nextEvidence": "有效期交集與確定採用備妥後",
+      "reason": "尚無逐股確定生效日。",
+      "value": null
+    },
+    {
+      "candidateCode": "6213",
+      "directionId": 5,
+      "field": "/availableAt",
+      "nextEvidence": "取必需來源、研究交件及覆核可用時間最大值",
+      "reason": "完整研究版完成、逐欄來源與獨立覆核時間尚未齊。",
+      "value": null
+    },
+    {
+      "candidateCode": "6213",
+      "directionId": 5,
+      "field": "/peerDependencies",
+      "nextEvidence": "同窗估值完成後明列依賴或確認無依賴",
+      "reason": "尚未核估值分支是否需要同業，或固定同業依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "2383",
+      "directionId": 5,
+      "field": "/qualification/validUntil",
+      "nextEvidence": "影子資料凍結前",
+      "reason": "須複查業務及上市櫃身分，並固定業務來源的有效期。",
+      "value": null
+    },
+    {
+      "candidateCode": "2383",
+      "directionId": 5,
+      "field": "/factors/轉",
+      "nextEvidence": "取具名新引擎及財務影響原件",
+      "reason": "公司業務資格原件不足以確認新引擎是否改變營收或本業獲利。",
+      "value": null
+    },
+    {
+      "candidateCode": "2383",
+      "directionId": 5,
+      "field": "/factors/缺",
+      "nextEvidence": "取當期供需與公司原件",
+      "reason": "待核該方向產品或服務的實際缺口、供需證據與公司曝險。",
+      "value": null
+    },
+    {
+      "candidateCode": "2383",
+      "directionId": 5,
+      "field": "/factors/漲",
+      "nextEvidence": "取當期公司公告或合約原件",
+      "reason": "待核具名產品或服務的調價／合約及生效期間。",
+      "value": null
+    },
+    {
+      "candidateCode": "2383",
+      "directionId": 5,
+      "field": "/valuation",
+      "nextEvidence": "依原分支核 EPS／BVPS、倍數與同窗價",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "2383",
+      "directionId": 5,
+      "field": "/catalyst",
+      "nextEvidence": "官方公告、法說或具名交付事證取得後",
+      "reason": "缺 2027Q1 具名事件及日期與獲利傳導的逐欄判定。",
+      "value": null
+    },
+    {
+      "candidateCode": "2383",
+      "directionId": 5,
+      "field": "/headlineTemplate",
+      "nextEvidence": "四因子、估值及催化完成後",
+      "reason": "缺研究結論及對應的合法顯示欄位。",
+      "value": null
+    },
+    {
+      "candidateCode": "2383",
+      "directionId": 5,
+      "field": "/factors/財/validity",
+      "nextEvidence": "各股財報附註及後續補正核對後",
+      "reason": "須確認會計政策、重編、合併範圍、補正與最早重驗點。",
+      "value": null
+    },
+    {
+      "candidateCode": "2383",
+      "directionId": 5,
+      "field": "/independentReview",
+      "nextEvidence": "研究完整後由獨立覆核者留具名原件",
+      "reason": "尚缺非取證者從發行者原件核實的同版逐欄審查。",
+      "value": null
+    },
+    {
+      "candidateCode": "2383",
+      "directionId": 5,
+      "field": "/researchApproval/approvedAt",
+      "nextEvidence": "內容審查後依 P4 採用鏈",
+      "reason": "RS-38 核准名單與方向，研究切片尚缺確定採用。",
+      "value": null
+    },
+    {
+      "candidateCode": "2383",
+      "directionId": 5,
+      "field": "/researchApproval/effectiveFrom",
+      "nextEvidence": "有效期交集與確定採用備妥後",
+      "reason": "尚無逐股確定生效日。",
+      "value": null
+    },
+    {
+      "candidateCode": "2383",
+      "directionId": 5,
+      "field": "/availableAt",
+      "nextEvidence": "取必需來源、研究交件及覆核可用時間最大值",
+      "reason": "完整研究版完成、逐欄來源與獨立覆核時間尚未齊。",
+      "value": null
+    },
+    {
+      "candidateCode": "2383",
+      "directionId": 5,
+      "field": "/peerDependencies",
+      "nextEvidence": "同窗估值完成後明列依賴或確認無依賴",
+      "reason": "尚未核估值分支是否需要同業，或固定同業依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "6442",
+      "directionId": 6,
+      "field": "/qualification/validUntil",
+      "nextEvidence": "影子資料凍結前",
+      "reason": "須複查業務及上市櫃身分，並固定業務來源的有效期。",
+      "value": null
+    },
+    {
+      "candidateCode": "6442",
+      "directionId": 6,
+      "field": "/factors/轉",
+      "nextEvidence": "取具名新引擎及財務影響原件",
+      "reason": "公司業務資格原件不足以確認新引擎是否改變營收或本業獲利。",
+      "value": null
+    },
+    {
+      "candidateCode": "6442",
+      "directionId": 6,
+      "field": "/factors/缺",
+      "nextEvidence": "取當期供需與公司原件",
+      "reason": "待核該方向產品或服務的實際缺口、供需證據與公司曝險。",
+      "value": null
+    },
+    {
+      "candidateCode": "6442",
+      "directionId": 6,
+      "field": "/factors/漲",
+      "nextEvidence": "取當期公司公告或合約原件",
+      "reason": "待核具名產品或服務的調價／合約及生效期間。",
+      "value": null
+    },
+    {
+      "candidateCode": "6442",
+      "directionId": 6,
+      "field": "/valuation",
+      "nextEvidence": "依原分支核 EPS／BVPS、倍數與同窗價",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "6442",
+      "directionId": 6,
+      "field": "/catalyst",
+      "nextEvidence": "官方公告、法說或具名交付事證取得後",
+      "reason": "缺 2027Q1 具名事件及日期與獲利傳導的逐欄判定。",
+      "value": null
+    },
+    {
+      "candidateCode": "6442",
+      "directionId": 6,
+      "field": "/headlineTemplate",
+      "nextEvidence": "四因子、估值及催化完成後",
+      "reason": "缺研究結論及對應的合法顯示欄位。",
+      "value": null
+    },
+    {
+      "candidateCode": "6442",
+      "directionId": 6,
+      "field": "/factors/財/validity",
+      "nextEvidence": "各股財報附註及後續補正核對後",
+      "reason": "須確認會計政策、重編、合併範圍、補正與最早重驗點。",
+      "value": null
+    },
+    {
+      "candidateCode": "6442",
+      "directionId": 6,
+      "field": "/independentReview",
+      "nextEvidence": "研究完整後由獨立覆核者留具名原件",
+      "reason": "尚缺非取證者從發行者原件核實的同版逐欄審查。",
+      "value": null
+    },
+    {
+      "candidateCode": "6442",
+      "directionId": 6,
+      "field": "/researchApproval/approvedAt",
+      "nextEvidence": "內容審查後依 P4 採用鏈",
+      "reason": "RS-38 核准名單與方向，研究切片尚缺確定採用。",
+      "value": null
+    },
+    {
+      "candidateCode": "6442",
+      "directionId": 6,
+      "field": "/researchApproval/effectiveFrom",
+      "nextEvidence": "有效期交集與確定採用備妥後",
+      "reason": "尚無逐股確定生效日。",
+      "value": null
+    },
+    {
+      "candidateCode": "6442",
+      "directionId": 6,
+      "field": "/availableAt",
+      "nextEvidence": "取必需來源、研究交件及覆核可用時間最大值",
+      "reason": "完整研究版完成、逐欄來源與獨立覆核時間尚未齊。",
+      "value": null
+    },
+    {
+      "candidateCode": "6442",
+      "directionId": 6,
+      "field": "/peerDependencies",
+      "nextEvidence": "同窗估值完成後明列依賴或確認無依賴",
+      "reason": "尚未核估值分支是否需要同業，或固定同業依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "3363",
+      "directionId": 6,
+      "field": "/qualification/validUntil",
+      "nextEvidence": "影子資料凍結前",
+      "reason": "須複查業務及上市櫃身分，並固定業務來源的有效期。",
+      "value": null
+    },
+    {
+      "candidateCode": "3363",
+      "directionId": 6,
+      "field": "/factors/轉",
+      "nextEvidence": "取具名新引擎及財務影響原件",
+      "reason": "公司業務資格原件不足以確認新引擎是否改變營收或本業獲利。",
+      "value": null
+    },
+    {
+      "candidateCode": "3363",
+      "directionId": 6,
+      "field": "/factors/缺",
+      "nextEvidence": "取當期供需與公司原件",
+      "reason": "待核該方向產品或服務的實際缺口、供需證據與公司曝險。",
+      "value": null
+    },
+    {
+      "candidateCode": "3363",
+      "directionId": 6,
+      "field": "/factors/漲",
+      "nextEvidence": "取當期公司公告或合約原件",
+      "reason": "待核具名產品或服務的調價／合約及生效期間。",
+      "value": null
+    },
+    {
+      "candidateCode": "3363",
+      "directionId": 6,
+      "field": "/valuation",
+      "nextEvidence": "依原分支核 EPS／BVPS、倍數與同窗價",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "3363",
+      "directionId": 6,
+      "field": "/catalyst",
+      "nextEvidence": "官方公告、法說或具名交付事證取得後",
+      "reason": "缺 2027Q1 具名事件及日期與獲利傳導的逐欄判定。",
+      "value": null
+    },
+    {
+      "candidateCode": "3363",
+      "directionId": 6,
+      "field": "/headlineTemplate",
+      "nextEvidence": "四因子、估值及催化完成後",
+      "reason": "缺研究結論及對應的合法顯示欄位。",
+      "value": null
+    },
+    {
+      "candidateCode": "3363",
+      "directionId": 6,
+      "field": "/factors/財/validity",
+      "nextEvidence": "各股財報附註及後續補正核對後",
+      "reason": "須確認會計政策、重編、合併範圍、補正與最早重驗點。",
+      "value": null
+    },
+    {
+      "candidateCode": "3363",
+      "directionId": 6,
+      "field": "/independentReview",
+      "nextEvidence": "研究完整後由獨立覆核者留具名原件",
+      "reason": "尚缺非取證者從發行者原件核實的同版逐欄審查。",
+      "value": null
+    },
+    {
+      "candidateCode": "3363",
+      "directionId": 6,
+      "field": "/researchApproval/approvedAt",
+      "nextEvidence": "內容審查後依 P4 採用鏈",
+      "reason": "RS-38 核准名單與方向，研究切片尚缺確定採用。",
+      "value": null
+    },
+    {
+      "candidateCode": "3363",
+      "directionId": 6,
+      "field": "/researchApproval/effectiveFrom",
+      "nextEvidence": "有效期交集與確定採用備妥後",
+      "reason": "尚無逐股確定生效日。",
+      "value": null
+    },
+    {
+      "candidateCode": "3363",
+      "directionId": 6,
+      "field": "/availableAt",
+      "nextEvidence": "取必需來源、研究交件及覆核可用時間最大值",
+      "reason": "完整研究版完成、逐欄來源與獨立覆核時間尚未齊。",
+      "value": null
+    },
+    {
+      "candidateCode": "3363",
+      "directionId": 6,
+      "field": "/peerDependencies",
+      "nextEvidence": "同窗估值完成後明列依賴或確認無依賴",
+      "reason": "尚未核估值分支是否需要同業，或固定同業依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "3661",
+      "directionId": 7,
+      "field": "/qualification/validUntil",
+      "nextEvidence": "影子資料凍結前",
+      "reason": "須複查業務及上市櫃身分，並固定業務來源的有效期。",
+      "value": null
+    },
+    {
+      "candidateCode": "3661",
+      "directionId": 7,
+      "field": "/factors/轉",
+      "nextEvidence": "取具名新引擎及財務影響原件",
+      "reason": "公司業務資格原件不足以確認新引擎是否改變營收或本業獲利。",
+      "value": null
+    },
+    {
+      "candidateCode": "3661",
+      "directionId": 7,
+      "field": "/factors/缺",
+      "nextEvidence": "取當期供需與公司原件",
+      "reason": "待核該方向產品或服務的實際缺口、供需證據與公司曝險。",
+      "value": null
+    },
+    {
+      "candidateCode": "3661",
+      "directionId": 7,
+      "field": "/factors/漲",
+      "nextEvidence": "取當期公司公告或合約原件",
+      "reason": "待核具名產品或服務的調價／合約及生效期間。",
+      "value": null
+    },
+    {
+      "candidateCode": "3661",
+      "directionId": 7,
+      "field": "/valuation",
+      "nextEvidence": "依原分支核 EPS／BVPS、倍數與同窗價",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "3661",
+      "directionId": 7,
+      "field": "/catalyst",
+      "nextEvidence": "官方公告、法說或具名交付事證取得後",
+      "reason": "缺 2027Q1 具名事件及日期與獲利傳導的逐欄判定。",
+      "value": null
+    },
+    {
+      "candidateCode": "3661",
+      "directionId": 7,
+      "field": "/headlineTemplate",
+      "nextEvidence": "四因子、估值及催化完成後",
+      "reason": "缺研究結論及對應的合法顯示欄位。",
+      "value": null
+    },
+    {
+      "candidateCode": "3661",
+      "directionId": 7,
+      "field": "/factors/財/validity",
+      "nextEvidence": "各股財報附註及後續補正核對後",
+      "reason": "須確認會計政策、重編、合併範圍、補正與最早重驗點。",
+      "value": null
+    },
+    {
+      "candidateCode": "3661",
+      "directionId": 7,
+      "field": "/independentReview",
+      "nextEvidence": "研究完整後由獨立覆核者留具名原件",
+      "reason": "尚缺非取證者從發行者原件核實的同版逐欄審查。",
+      "value": null
+    },
+    {
+      "candidateCode": "3661",
+      "directionId": 7,
+      "field": "/researchApproval/approvedAt",
+      "nextEvidence": "內容審查後依 P4 採用鏈",
+      "reason": "RS-38 核准名單與方向，研究切片尚缺確定採用。",
+      "value": null
+    },
+    {
+      "candidateCode": "3661",
+      "directionId": 7,
+      "field": "/researchApproval/effectiveFrom",
+      "nextEvidence": "有效期交集與確定採用備妥後",
+      "reason": "尚無逐股確定生效日。",
+      "value": null
+    },
+    {
+      "candidateCode": "3661",
+      "directionId": 7,
+      "field": "/availableAt",
+      "nextEvidence": "取必需來源、研究交件及覆核可用時間最大值",
+      "reason": "完整研究版完成、逐欄來源與獨立覆核時間尚未齊。",
+      "value": null
+    },
+    {
+      "candidateCode": "3661",
+      "directionId": 7,
+      "field": "/peerDependencies",
+      "nextEvidence": "同窗估值完成後明列依賴或確認無依賴",
+      "reason": "尚未核估值分支是否需要同業，或固定同業依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "3443",
+      "directionId": 7,
+      "field": "/qualification/validUntil",
+      "nextEvidence": "影子資料凍結前",
+      "reason": "須複查業務及上市櫃身分，並固定業務來源的有效期。",
+      "value": null
+    },
+    {
+      "candidateCode": "3443",
+      "directionId": 7,
+      "field": "/factors/轉",
+      "nextEvidence": "取具名新引擎及財務影響原件",
+      "reason": "公司業務資格原件不足以確認新引擎是否改變營收或本業獲利。",
+      "value": null
+    },
+    {
+      "candidateCode": "3443",
+      "directionId": 7,
+      "field": "/factors/缺",
+      "nextEvidence": "取當期供需與公司原件",
+      "reason": "待核該方向產品或服務的實際缺口、供需證據與公司曝險。",
+      "value": null
+    },
+    {
+      "candidateCode": "3443",
+      "directionId": 7,
+      "field": "/factors/漲",
+      "nextEvidence": "取當期公司公告或合約原件",
+      "reason": "待核具名產品或服務的調價／合約及生效期間。",
+      "value": null
+    },
+    {
+      "candidateCode": "3443",
+      "directionId": 7,
+      "field": "/valuation",
+      "nextEvidence": "依原分支核 EPS／BVPS、倍數與同窗價",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "3443",
+      "directionId": 7,
+      "field": "/catalyst",
+      "nextEvidence": "官方公告、法說或具名交付事證取得後",
+      "reason": "缺 2027Q1 具名事件及日期與獲利傳導的逐欄判定。",
+      "value": null
+    },
+    {
+      "candidateCode": "3443",
+      "directionId": 7,
+      "field": "/headlineTemplate",
+      "nextEvidence": "四因子、估值及催化完成後",
+      "reason": "缺研究結論及對應的合法顯示欄位。",
+      "value": null
+    },
+    {
+      "candidateCode": "3443",
+      "directionId": 7,
+      "field": "/factors/財/validity",
+      "nextEvidence": "各股財報附註及後續補正核對後",
+      "reason": "須確認會計政策、重編、合併範圍、補正與最早重驗點。",
+      "value": null
+    },
+    {
+      "candidateCode": "3443",
+      "directionId": 7,
+      "field": "/independentReview",
+      "nextEvidence": "研究完整後由獨立覆核者留具名原件",
+      "reason": "尚缺非取證者從發行者原件核實的同版逐欄審查。",
+      "value": null
+    },
+    {
+      "candidateCode": "3443",
+      "directionId": 7,
+      "field": "/researchApproval/approvedAt",
+      "nextEvidence": "內容審查後依 P4 採用鏈",
+      "reason": "RS-38 核准名單與方向，研究切片尚缺確定採用。",
+      "value": null
+    },
+    {
+      "candidateCode": "3443",
+      "directionId": 7,
+      "field": "/researchApproval/effectiveFrom",
+      "nextEvidence": "有效期交集與確定採用備妥後",
+      "reason": "尚無逐股確定生效日。",
+      "value": null
+    },
+    {
+      "candidateCode": "3443",
+      "directionId": 7,
+      "field": "/availableAt",
+      "nextEvidence": "取必需來源、研究交件及覆核可用時間最大值",
+      "reason": "完整研究版完成、逐欄來源與獨立覆核時間尚未齊。",
+      "value": null
+    },
+    {
+      "candidateCode": "3443",
+      "directionId": 7,
+      "field": "/peerDependencies",
+      "nextEvidence": "同窗估值完成後明列依賴或確認無依賴",
+      "reason": "尚未核估值分支是否需要同業，或固定同業依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "6781",
+      "directionId": 8,
+      "field": "/qualification/validUntil",
+      "nextEvidence": "影子資料凍結前",
+      "reason": "須複查業務及上市櫃身分，並固定業務來源的有效期。",
+      "value": null
+    },
+    {
+      "candidateCode": "6781",
+      "directionId": 8,
+      "field": "/factors/轉",
+      "nextEvidence": "取具名新引擎及財務影響原件",
+      "reason": "公司業務資格原件不足以確認新引擎是否改變營收或本業獲利。",
+      "value": null
+    },
+    {
+      "candidateCode": "6781",
+      "directionId": 8,
+      "field": "/factors/缺",
+      "nextEvidence": "取當期供需與公司原件",
+      "reason": "待核該方向產品或服務的實際缺口、供需證據與公司曝險。",
+      "value": null
+    },
+    {
+      "candidateCode": "6781",
+      "directionId": 8,
+      "field": "/factors/漲",
+      "nextEvidence": "取當期公司公告或合約原件",
+      "reason": "待核具名產品或服務的調價／合約及生效期間。",
+      "value": null
+    },
+    {
+      "candidateCode": "6781",
+      "directionId": 8,
+      "field": "/valuation",
+      "nextEvidence": "依原分支核 EPS／BVPS、倍數與同窗價",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "6781",
+      "directionId": 8,
+      "field": "/catalyst",
+      "nextEvidence": "官方公告、法說或具名交付事證取得後",
+      "reason": "缺 2027Q1 具名事件及日期與獲利傳導的逐欄判定。",
+      "value": null
+    },
+    {
+      "candidateCode": "6781",
+      "directionId": 8,
+      "field": "/headlineTemplate",
+      "nextEvidence": "四因子、估值及催化完成後",
+      "reason": "缺研究結論及對應的合法顯示欄位。",
+      "value": null
+    },
+    {
+      "candidateCode": "6781",
+      "directionId": 8,
+      "field": "/factors/財/validity",
+      "nextEvidence": "各股財報附註及後續補正核對後",
+      "reason": "須確認會計政策、重編、合併範圍、補正與最早重驗點。",
+      "value": null
+    },
+    {
+      "candidateCode": "6781",
+      "directionId": 8,
+      "field": "/independentReview",
+      "nextEvidence": "研究完整後由獨立覆核者留具名原件",
+      "reason": "尚缺非取證者從發行者原件核實的同版逐欄審查。",
+      "value": null
+    },
+    {
+      "candidateCode": "6781",
+      "directionId": 8,
+      "field": "/researchApproval/approvedAt",
+      "nextEvidence": "內容審查後依 P4 採用鏈",
+      "reason": "RS-38 核准名單與方向，研究切片尚缺確定採用。",
+      "value": null
+    },
+    {
+      "candidateCode": "6781",
+      "directionId": 8,
+      "field": "/researchApproval/effectiveFrom",
+      "nextEvidence": "有效期交集與確定採用備妥後",
+      "reason": "尚無逐股確定生效日。",
+      "value": null
+    },
+    {
+      "candidateCode": "6781",
+      "directionId": 8,
+      "field": "/availableAt",
+      "nextEvidence": "取必需來源、研究交件及覆核可用時間最大值",
+      "reason": "完整研究版完成、逐欄來源與獨立覆核時間尚未齊。",
+      "value": null
+    },
+    {
+      "candidateCode": "6781",
+      "directionId": 8,
+      "field": "/peerDependencies",
+      "nextEvidence": "同窗估值完成後明列依賴或確認無依賴",
+      "reason": "尚未核估值分支是否需要同業，或固定同業依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "6781",
+      "directionId": 8,
+      "field": "/financial/post1130Recheck",
+      "nextEvidence": "2026-11-30 後重查，缺件繼續拒收",
+      "reason": "保留現已取得的報值，補正後的原件版本尚待核。",
+      "value": null
+    },
+    {
+      "candidateCode": "6121",
+      "directionId": 8,
+      "field": "/qualification/validUntil",
+      "nextEvidence": "影子資料凍結前",
+      "reason": "須複查業務及上市櫃身分，並固定業務來源的有效期。",
+      "value": null
+    },
+    {
+      "candidateCode": "6121",
+      "directionId": 8,
+      "field": "/factors/轉",
+      "nextEvidence": "取具名新引擎及財務影響原件",
+      "reason": "公司業務資格原件不足以確認新引擎是否改變營收或本業獲利。",
+      "value": null
+    },
+    {
+      "candidateCode": "6121",
+      "directionId": 8,
+      "field": "/factors/缺",
+      "nextEvidence": "取當期供需與公司原件",
+      "reason": "待核該方向產品或服務的實際缺口、供需證據與公司曝險。",
+      "value": null
+    },
+    {
+      "candidateCode": "6121",
+      "directionId": 8,
+      "field": "/factors/漲",
+      "nextEvidence": "取當期公司公告或合約原件",
+      "reason": "待核具名產品或服務的調價／合約及生效期間。",
+      "value": null
+    },
+    {
+      "candidateCode": "6121",
+      "directionId": 8,
+      "field": "/valuation",
+      "nextEvidence": "依原分支核 EPS／BVPS、倍數與同窗價",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "6121",
+      "directionId": 8,
+      "field": "/catalyst",
+      "nextEvidence": "官方公告、法說或具名交付事證取得後",
+      "reason": "缺 2027Q1 具名事件及日期與獲利傳導的逐欄判定。",
+      "value": null
+    },
+    {
+      "candidateCode": "6121",
+      "directionId": 8,
+      "field": "/headlineTemplate",
+      "nextEvidence": "四因子、估值及催化完成後",
+      "reason": "缺研究結論及對應的合法顯示欄位。",
+      "value": null
+    },
+    {
+      "candidateCode": "6121",
+      "directionId": 8,
+      "field": "/factors/財/validity",
+      "nextEvidence": "各股財報附註及後續補正核對後",
+      "reason": "須確認會計政策、重編、合併範圍、補正與最早重驗點。",
+      "value": null
+    },
+    {
+      "candidateCode": "6121",
+      "directionId": 8,
+      "field": "/independentReview",
+      "nextEvidence": "研究完整後由獨立覆核者留具名原件",
+      "reason": "尚缺非取證者從發行者原件核實的同版逐欄審查。",
+      "value": null
+    },
+    {
+      "candidateCode": "6121",
+      "directionId": 8,
+      "field": "/researchApproval/approvedAt",
+      "nextEvidence": "內容審查後依 P4 採用鏈",
+      "reason": "RS-38 核准名單與方向，研究切片尚缺確定採用。",
+      "value": null
+    },
+    {
+      "candidateCode": "6121",
+      "directionId": 8,
+      "field": "/researchApproval/effectiveFrom",
+      "nextEvidence": "有效期交集與確定採用備妥後",
+      "reason": "尚無逐股確定生效日。",
+      "value": null
+    },
+    {
+      "candidateCode": "6121",
+      "directionId": 8,
+      "field": "/availableAt",
+      "nextEvidence": "取必需來源、研究交件及覆核可用時間最大值",
+      "reason": "完整研究版完成、逐欄來源與獨立覆核時間尚未齊。",
+      "value": null
+    },
+    {
+      "candidateCode": "6121",
+      "directionId": 8,
+      "field": "/peerDependencies",
+      "nextEvidence": "同窗估值完成後明列依賴或確認無依賴",
+      "reason": "尚未核估值分支是否需要同業，或固定同業依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "1560",
+      "directionId": 9,
+      "field": "/qualification/validUntil",
+      "nextEvidence": "影子資料凍結前",
+      "reason": "須複查業務及上市櫃身分，並固定業務來源的有效期。",
+      "value": null
+    },
+    {
+      "candidateCode": "1560",
+      "directionId": 9,
+      "field": "/factors/轉",
+      "nextEvidence": "取具名新引擎及財務影響原件",
+      "reason": "公司業務資格原件不足以確認新引擎是否改變營收或本業獲利。",
+      "value": null
+    },
+    {
+      "candidateCode": "1560",
+      "directionId": 9,
+      "field": "/factors/缺",
+      "nextEvidence": "取當期供需與公司原件",
+      "reason": "待核該方向產品或服務的實際缺口、供需證據與公司曝險。",
+      "value": null
+    },
+    {
+      "candidateCode": "1560",
+      "directionId": 9,
+      "field": "/factors/漲",
+      "nextEvidence": "取當期公司公告或合約原件",
+      "reason": "待核具名產品或服務的調價／合約及生效期間。",
+      "value": null
+    },
+    {
+      "candidateCode": "1560",
+      "directionId": 9,
+      "field": "/valuation",
+      "nextEvidence": "依原分支核 EPS／BVPS、倍數與同窗價",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "1560",
+      "directionId": 9,
+      "field": "/catalyst",
+      "nextEvidence": "官方公告、法說或具名交付事證取得後",
+      "reason": "缺 2027Q1 具名事件及日期與獲利傳導的逐欄判定。",
+      "value": null
+    },
+    {
+      "candidateCode": "1560",
+      "directionId": 9,
+      "field": "/headlineTemplate",
+      "nextEvidence": "四因子、估值及催化完成後",
+      "reason": "缺研究結論及對應的合法顯示欄位。",
+      "value": null
+    },
+    {
+      "candidateCode": "1560",
+      "directionId": 9,
+      "field": "/factors/財/validity",
+      "nextEvidence": "各股財報附註及後續補正核對後",
+      "reason": "須確認會計政策、重編、合併範圍、補正與最早重驗點。",
+      "value": null
+    },
+    {
+      "candidateCode": "1560",
+      "directionId": 9,
+      "field": "/independentReview",
+      "nextEvidence": "研究完整後由獨立覆核者留具名原件",
+      "reason": "尚缺非取證者從發行者原件核實的同版逐欄審查。",
+      "value": null
+    },
+    {
+      "candidateCode": "1560",
+      "directionId": 9,
+      "field": "/researchApproval/approvedAt",
+      "nextEvidence": "內容審查後依 P4 採用鏈",
+      "reason": "RS-38 核准名單與方向，研究切片尚缺確定採用。",
+      "value": null
+    },
+    {
+      "candidateCode": "1560",
+      "directionId": 9,
+      "field": "/researchApproval/effectiveFrom",
+      "nextEvidence": "有效期交集與確定採用備妥後",
+      "reason": "尚無逐股確定生效日。",
+      "value": null
+    },
+    {
+      "candidateCode": "1560",
+      "directionId": 9,
+      "field": "/availableAt",
+      "nextEvidence": "取必需來源、研究交件及覆核可用時間最大值",
+      "reason": "完整研究版完成、逐欄來源與獨立覆核時間尚未齊。",
+      "value": null
+    },
+    {
+      "candidateCode": "1560",
+      "directionId": 9,
+      "field": "/peerDependencies",
+      "nextEvidence": "同窗估值完成後明列依賴或確認無依賴",
+      "reason": "尚未核估值分支是否需要同業，或固定同業依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "8028",
+      "directionId": 9,
+      "field": "/qualification/validUntil",
+      "nextEvidence": "影子資料凍結前",
+      "reason": "須複查業務及上市櫃身分，並固定業務來源的有效期。",
+      "value": null
+    },
+    {
+      "candidateCode": "8028",
+      "directionId": 9,
+      "field": "/factors/轉",
+      "nextEvidence": "取具名新引擎及財務影響原件",
+      "reason": "公司業務資格原件不足以確認新引擎是否改變營收或本業獲利。",
+      "value": null
+    },
+    {
+      "candidateCode": "8028",
+      "directionId": 9,
+      "field": "/factors/缺",
+      "nextEvidence": "取當期供需與公司原件",
+      "reason": "待核該方向產品或服務的實際缺口、供需證據與公司曝險。",
+      "value": null
+    },
+    {
+      "candidateCode": "8028",
+      "directionId": 9,
+      "field": "/factors/漲",
+      "nextEvidence": "取當期公司公告或合約原件",
+      "reason": "待核具名產品或服務的調價／合約及生效期間。",
+      "value": null
+    },
+    {
+      "candidateCode": "8028",
+      "directionId": 9,
+      "field": "/valuation",
+      "nextEvidence": "依原分支核 EPS／BVPS、倍數與同窗價",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "8028",
+      "directionId": 9,
+      "field": "/catalyst",
+      "nextEvidence": "官方公告、法說或具名交付事證取得後",
+      "reason": "缺 2027Q1 具名事件及日期與獲利傳導的逐欄判定。",
+      "value": null
+    },
+    {
+      "candidateCode": "8028",
+      "directionId": 9,
+      "field": "/headlineTemplate",
+      "nextEvidence": "四因子、估值及催化完成後",
+      "reason": "缺研究結論及對應的合法顯示欄位。",
+      "value": null
+    },
+    {
+      "candidateCode": "8028",
+      "directionId": 9,
+      "field": "/factors/財/validity",
+      "nextEvidence": "各股財報附註及後續補正核對後",
+      "reason": "須確認會計政策、重編、合併範圍、補正與最早重驗點。",
+      "value": null
+    },
+    {
+      "candidateCode": "8028",
+      "directionId": 9,
+      "field": "/independentReview",
+      "nextEvidence": "研究完整後由獨立覆核者留具名原件",
+      "reason": "尚缺非取證者從發行者原件核實的同版逐欄審查。",
+      "value": null
+    },
+    {
+      "candidateCode": "8028",
+      "directionId": 9,
+      "field": "/researchApproval/approvedAt",
+      "nextEvidence": "內容審查後依 P4 採用鏈",
+      "reason": "RS-38 核准名單與方向，研究切片尚缺確定採用。",
+      "value": null
+    },
+    {
+      "candidateCode": "8028",
+      "directionId": 9,
+      "field": "/researchApproval/effectiveFrom",
+      "nextEvidence": "有效期交集與確定採用備妥後",
+      "reason": "尚無逐股確定生效日。",
+      "value": null
+    },
+    {
+      "candidateCode": "8028",
+      "directionId": 9,
+      "field": "/availableAt",
+      "nextEvidence": "取必需來源、研究交件及覆核可用時間最大值",
+      "reason": "完整研究版完成、逐欄來源與獨立覆核時間尚未齊。",
+      "value": null
+    },
+    {
+      "candidateCode": "8028",
+      "directionId": 9,
+      "field": "/peerDependencies",
+      "nextEvidence": "同窗估值完成後明列依賴或確認無依賴",
+      "reason": "尚未核估值分支是否需要同業，或固定同業依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "8028",
+      "directionId": 9,
+      "field": "/factors/財/level",
+      "nextEvidence": "獨立覆核後確認個別報表可否代入統一 rubric",
+      "reason": "已讀 Q2、Q3 個別單季報表，須覆核兩期範圍及個別口徑是否可作此方向財因子。",
+      "value": null
+    },
+    {
+      "candidateCode": "2330",
+      "directionId": 10,
+      "field": "/qualification/validUntil",
+      "nextEvidence": "影子資料凍結前",
+      "reason": "須複查業務及上市櫃身分，並固定業務來源的有效期。",
+      "value": null
+    },
+    {
+      "candidateCode": "2330",
+      "directionId": 10,
+      "field": "/factors/轉",
+      "nextEvidence": "取具名新引擎及財務影響原件",
+      "reason": "公司業務資格原件不足以確認新引擎是否改變營收或本業獲利。",
+      "value": null
+    },
+    {
+      "candidateCode": "2330",
+      "directionId": 10,
+      "field": "/factors/缺",
+      "nextEvidence": "取當期供需與公司原件",
+      "reason": "待核該方向產品或服務的實際缺口、供需證據與公司曝險。",
+      "value": null
+    },
+    {
+      "candidateCode": "2330",
+      "directionId": 10,
+      "field": "/factors/漲",
+      "nextEvidence": "取當期公司公告或合約原件",
+      "reason": "待核具名產品或服務的調價／合約及生效期間。",
+      "value": null
+    },
+    {
+      "candidateCode": "2330",
+      "directionId": 10,
+      "field": "/valuation",
+      "nextEvidence": "依原分支核 EPS／BVPS、倍數與同窗價",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "2330",
+      "directionId": 10,
+      "field": "/catalyst",
+      "nextEvidence": "官方公告、法說或具名交付事證取得後",
+      "reason": "缺 2027Q1 具名事件及日期與獲利傳導的逐欄判定。",
+      "value": null
+    },
+    {
+      "candidateCode": "2330",
+      "directionId": 10,
+      "field": "/headlineTemplate",
+      "nextEvidence": "四因子、估值及催化完成後",
+      "reason": "缺研究結論及對應的合法顯示欄位。",
+      "value": null
+    },
+    {
+      "candidateCode": "2330",
+      "directionId": 10,
+      "field": "/factors/財/validity",
+      "nextEvidence": "各股財報附註及後續補正核對後",
+      "reason": "須確認會計政策、重編、合併範圍、補正與最早重驗點。",
+      "value": null
+    },
+    {
+      "candidateCode": "2330",
+      "directionId": 10,
+      "field": "/independentReview",
+      "nextEvidence": "研究完整後由獨立覆核者留具名原件",
+      "reason": "尚缺非取證者從發行者原件核實的同版逐欄審查。",
+      "value": null
+    },
+    {
+      "candidateCode": "2330",
+      "directionId": 10,
+      "field": "/researchApproval/approvedAt",
+      "nextEvidence": "內容審查後依 P4 採用鏈",
+      "reason": "RS-38 核准名單與方向，研究切片尚缺確定採用。",
+      "value": null
+    },
+    {
+      "candidateCode": "2330",
+      "directionId": 10,
+      "field": "/researchApproval/effectiveFrom",
+      "nextEvidence": "有效期交集與確定採用備妥後",
+      "reason": "尚無逐股確定生效日。",
+      "value": null
+    },
+    {
+      "candidateCode": "2330",
+      "directionId": 10,
+      "field": "/availableAt",
+      "nextEvidence": "取必需來源、研究交件及覆核可用時間最大值",
+      "reason": "完整研究版完成、逐欄來源與獨立覆核時間尚未齊。",
+      "value": null
+    },
+    {
+      "candidateCode": "2330",
+      "directionId": 10,
+      "field": "/peerDependencies",
+      "nextEvidence": "同窗估值完成後明列依賴或確認無依賴",
+      "reason": "尚未核估值分支是否需要同業，或固定同業依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "3711",
+      "directionId": 10,
+      "field": "/qualification/validUntil",
+      "nextEvidence": "影子資料凍結前",
+      "reason": "須複查業務及上市櫃身分，並固定業務來源的有效期。",
+      "value": null
+    },
+    {
+      "candidateCode": "3711",
+      "directionId": 10,
+      "field": "/factors/轉",
+      "nextEvidence": "取具名新引擎及財務影響原件",
+      "reason": "公司業務資格原件不足以確認新引擎是否改變營收或本業獲利。",
+      "value": null
+    },
+    {
+      "candidateCode": "3711",
+      "directionId": 10,
+      "field": "/factors/缺",
+      "nextEvidence": "取當期供需與公司原件",
+      "reason": "待核該方向產品或服務的實際缺口、供需證據與公司曝險。",
+      "value": null
+    },
+    {
+      "candidateCode": "3711",
+      "directionId": 10,
+      "field": "/factors/漲",
+      "nextEvidence": "取當期公司公告或合約原件",
+      "reason": "待核具名產品或服務的調價／合約及生效期間。",
+      "value": null
+    },
+    {
+      "candidateCode": "3711",
+      "directionId": 10,
+      "field": "/valuation",
+      "nextEvidence": "依原分支核 EPS／BVPS、倍數與同窗價",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "3711",
+      "directionId": 10,
+      "field": "/catalyst",
+      "nextEvidence": "官方公告、法說或具名交付事證取得後",
+      "reason": "缺 2027Q1 具名事件及日期與獲利傳導的逐欄判定。",
+      "value": null
+    },
+    {
+      "candidateCode": "3711",
+      "directionId": 10,
+      "field": "/headlineTemplate",
+      "nextEvidence": "四因子、估值及催化完成後",
+      "reason": "缺研究結論及對應的合法顯示欄位。",
+      "value": null
+    },
+    {
+      "candidateCode": "3711",
+      "directionId": 10,
+      "field": "/factors/財/validity",
+      "nextEvidence": "各股財報附註及後續補正核對後",
+      "reason": "須確認會計政策、重編、合併範圍、補正與最早重驗點。",
+      "value": null
+    },
+    {
+      "candidateCode": "3711",
+      "directionId": 10,
+      "field": "/independentReview",
+      "nextEvidence": "研究完整後由獨立覆核者留具名原件",
+      "reason": "尚缺非取證者從發行者原件核實的同版逐欄審查。",
+      "value": null
+    },
+    {
+      "candidateCode": "3711",
+      "directionId": 10,
+      "field": "/researchApproval/approvedAt",
+      "nextEvidence": "內容審查後依 P4 採用鏈",
+      "reason": "RS-38 核准名單與方向，研究切片尚缺確定採用。",
+      "value": null
+    },
+    {
+      "candidateCode": "3711",
+      "directionId": 10,
+      "field": "/researchApproval/effectiveFrom",
+      "nextEvidence": "有效期交集與確定採用備妥後",
+      "reason": "尚無逐股確定生效日。",
+      "value": null
+    },
+    {
+      "candidateCode": "3711",
+      "directionId": 10,
+      "field": "/availableAt",
+      "nextEvidence": "取必需來源、研究交件及覆核可用時間最大值",
+      "reason": "完整研究版完成、逐欄來源與獨立覆核時間尚未齊。",
+      "value": null
+    },
+    {
+      "candidateCode": "3711",
+      "directionId": 10,
+      "field": "/peerDependencies",
+      "nextEvidence": "同窗估值完成後明列依賴或確認無依賴",
+      "reason": "尚未核估值分支是否需要同業，或固定同業依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "3037",
+      "directionId": 11,
+      "field": "/qualification/validUntil",
+      "nextEvidence": "影子資料凍結前",
+      "reason": "須複查業務及上市櫃身分，並固定業務來源的有效期。",
+      "value": null
+    },
+    {
+      "candidateCode": "3037",
+      "directionId": 11,
+      "field": "/factors/轉",
+      "nextEvidence": "取具名新引擎及財務影響原件",
+      "reason": "公司業務資格原件不足以確認新引擎是否改變營收或本業獲利。",
+      "value": null
+    },
+    {
+      "candidateCode": "3037",
+      "directionId": 11,
+      "field": "/factors/缺",
+      "nextEvidence": "取當期供需與公司原件",
+      "reason": "待核該方向產品或服務的實際缺口、供需證據與公司曝險。",
+      "value": null
+    },
+    {
+      "candidateCode": "3037",
+      "directionId": 11,
+      "field": "/factors/漲",
+      "nextEvidence": "取當期公司公告或合約原件",
+      "reason": "待核具名產品或服務的調價／合約及生效期間。",
+      "value": null
+    },
+    {
+      "candidateCode": "3037",
+      "directionId": 11,
+      "field": "/valuation",
+      "nextEvidence": "依原分支核 EPS／BVPS、倍數與同窗價",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "3037",
+      "directionId": 11,
+      "field": "/catalyst",
+      "nextEvidence": "官方公告、法說或具名交付事證取得後",
+      "reason": "缺 2027Q1 具名事件及日期與獲利傳導的逐欄判定。",
+      "value": null
+    },
+    {
+      "candidateCode": "3037",
+      "directionId": 11,
+      "field": "/headlineTemplate",
+      "nextEvidence": "四因子、估值及催化完成後",
+      "reason": "缺研究結論及對應的合法顯示欄位。",
+      "value": null
+    },
+    {
+      "candidateCode": "3037",
+      "directionId": 11,
+      "field": "/factors/財/validity",
+      "nextEvidence": "各股財報附註及後續補正核對後",
+      "reason": "須確認會計政策、重編、合併範圍、補正與最早重驗點。",
+      "value": null
+    },
+    {
+      "candidateCode": "3037",
+      "directionId": 11,
+      "field": "/independentReview",
+      "nextEvidence": "研究完整後由獨立覆核者留具名原件",
+      "reason": "尚缺非取證者從發行者原件核實的同版逐欄審查。",
+      "value": null
+    },
+    {
+      "candidateCode": "3037",
+      "directionId": 11,
+      "field": "/researchApproval/approvedAt",
+      "nextEvidence": "內容審查後依 P4 採用鏈",
+      "reason": "RS-38 核准名單與方向，研究切片尚缺確定採用。",
+      "value": null
+    },
+    {
+      "candidateCode": "3037",
+      "directionId": 11,
+      "field": "/researchApproval/effectiveFrom",
+      "nextEvidence": "有效期交集與確定採用備妥後",
+      "reason": "尚無逐股確定生效日。",
+      "value": null
+    },
+    {
+      "candidateCode": "3037",
+      "directionId": 11,
+      "field": "/availableAt",
+      "nextEvidence": "取必需來源、研究交件及覆核可用時間最大值",
+      "reason": "完整研究版完成、逐欄來源與獨立覆核時間尚未齊。",
+      "value": null
+    },
+    {
+      "candidateCode": "3037",
+      "directionId": 11,
+      "field": "/peerDependencies",
+      "nextEvidence": "同窗估值完成後明列依賴或確認無依賴",
+      "reason": "尚未核估值分支是否需要同業，或固定同業依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "8046",
+      "directionId": 11,
+      "field": "/qualification/validUntil",
+      "nextEvidence": "影子資料凍結前",
+      "reason": "須複查業務及上市櫃身分，並固定業務來源的有效期。",
+      "value": null
+    },
+    {
+      "candidateCode": "8046",
+      "directionId": 11,
+      "field": "/factors/轉",
+      "nextEvidence": "取具名新引擎及財務影響原件",
+      "reason": "公司業務資格原件不足以確認新引擎是否改變營收或本業獲利。",
+      "value": null
+    },
+    {
+      "candidateCode": "8046",
+      "directionId": 11,
+      "field": "/factors/缺",
+      "nextEvidence": "取當期供需與公司原件",
+      "reason": "待核該方向產品或服務的實際缺口、供需證據與公司曝險。",
+      "value": null
+    },
+    {
+      "candidateCode": "8046",
+      "directionId": 11,
+      "field": "/factors/漲",
+      "nextEvidence": "取當期公司公告或合約原件",
+      "reason": "待核具名產品或服務的調價／合約及生效期間。",
+      "value": null
+    },
+    {
+      "candidateCode": "8046",
+      "directionId": 11,
+      "field": "/valuation",
+      "nextEvidence": "依原分支核 EPS／BVPS、倍數與同窗價",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "8046",
+      "directionId": 11,
+      "field": "/catalyst",
+      "nextEvidence": "官方公告、法說或具名交付事證取得後",
+      "reason": "缺 2027Q1 具名事件及日期與獲利傳導的逐欄判定。",
+      "value": null
+    },
+    {
+      "candidateCode": "8046",
+      "directionId": 11,
+      "field": "/headlineTemplate",
+      "nextEvidence": "四因子、估值及催化完成後",
+      "reason": "缺研究結論及對應的合法顯示欄位。",
+      "value": null
+    },
+    {
+      "candidateCode": "8046",
+      "directionId": 11,
+      "field": "/factors/財/validity",
+      "nextEvidence": "各股財報附註及後續補正核對後",
+      "reason": "須確認會計政策、重編、合併範圍、補正與最早重驗點。",
+      "value": null
+    },
+    {
+      "candidateCode": "8046",
+      "directionId": 11,
+      "field": "/independentReview",
+      "nextEvidence": "研究完整後由獨立覆核者留具名原件",
+      "reason": "尚缺非取證者從發行者原件核實的同版逐欄審查。",
+      "value": null
+    },
+    {
+      "candidateCode": "8046",
+      "directionId": 11,
+      "field": "/researchApproval/approvedAt",
+      "nextEvidence": "內容審查後依 P4 採用鏈",
+      "reason": "RS-38 核准名單與方向，研究切片尚缺確定採用。",
+      "value": null
+    },
+    {
+      "candidateCode": "8046",
+      "directionId": 11,
+      "field": "/researchApproval/effectiveFrom",
+      "nextEvidence": "有效期交集與確定採用備妥後",
+      "reason": "尚無逐股確定生效日。",
+      "value": null
+    },
+    {
+      "candidateCode": "8046",
+      "directionId": 11,
+      "field": "/availableAt",
+      "nextEvidence": "取必需來源、研究交件及覆核可用時間最大值",
+      "reason": "完整研究版完成、逐欄來源與獨立覆核時間尚未齊。",
+      "value": null
+    },
+    {
+      "candidateCode": "8046",
+      "directionId": 11,
+      "field": "/peerDependencies",
+      "nextEvidence": "同窗估值完成後明列依賴或確認無依賴",
+      "reason": "尚未核估值分支是否需要同業，或固定同業依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "1519",
+      "directionId": 12,
+      "field": "/qualification/validUntil",
+      "nextEvidence": "影子資料凍結前",
+      "reason": "須複查業務及上市櫃身分，並固定業務來源的有效期。",
+      "value": null
+    },
+    {
+      "candidateCode": "1519",
+      "directionId": 12,
+      "field": "/factors/轉",
+      "nextEvidence": "取具名新引擎及財務影響原件",
+      "reason": "公司業務資格原件不足以確認新引擎是否改變營收或本業獲利。",
+      "value": null
+    },
+    {
+      "candidateCode": "1519",
+      "directionId": 12,
+      "field": "/factors/缺",
+      "nextEvidence": "取當期供需與公司原件",
+      "reason": "待核該方向產品或服務的實際缺口、供需證據與公司曝險。",
+      "value": null
+    },
+    {
+      "candidateCode": "1519",
+      "directionId": 12,
+      "field": "/factors/漲",
+      "nextEvidence": "取當期公司公告或合約原件",
+      "reason": "待核具名產品或服務的調價／合約及生效期間。",
+      "value": null
+    },
+    {
+      "candidateCode": "1519",
+      "directionId": 12,
+      "field": "/valuation",
+      "nextEvidence": "依原分支核 EPS／BVPS、倍數與同窗價",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "1519",
+      "directionId": 12,
+      "field": "/catalyst",
+      "nextEvidence": "官方公告、法說或具名交付事證取得後",
+      "reason": "缺 2027Q1 具名事件及日期與獲利傳導的逐欄判定。",
+      "value": null
+    },
+    {
+      "candidateCode": "1519",
+      "directionId": 12,
+      "field": "/headlineTemplate",
+      "nextEvidence": "四因子、估值及催化完成後",
+      "reason": "缺研究結論及對應的合法顯示欄位。",
+      "value": null
+    },
+    {
+      "candidateCode": "1519",
+      "directionId": 12,
+      "field": "/factors/財/validity",
+      "nextEvidence": "各股財報附註及後續補正核對後",
+      "reason": "須確認會計政策、重編、合併範圍、補正與最早重驗點。",
+      "value": null
+    },
+    {
+      "candidateCode": "1519",
+      "directionId": 12,
+      "field": "/independentReview",
+      "nextEvidence": "研究完整後由獨立覆核者留具名原件",
+      "reason": "尚缺非取證者從發行者原件核實的同版逐欄審查。",
+      "value": null
+    },
+    {
+      "candidateCode": "1519",
+      "directionId": 12,
+      "field": "/researchApproval/approvedAt",
+      "nextEvidence": "內容審查後依 P4 採用鏈",
+      "reason": "RS-38 核准名單與方向，研究切片尚缺確定採用。",
+      "value": null
+    },
+    {
+      "candidateCode": "1519",
+      "directionId": 12,
+      "field": "/researchApproval/effectiveFrom",
+      "nextEvidence": "有效期交集與確定採用備妥後",
+      "reason": "尚無逐股確定生效日。",
+      "value": null
+    },
+    {
+      "candidateCode": "1519",
+      "directionId": 12,
+      "field": "/availableAt",
+      "nextEvidence": "取必需來源、研究交件及覆核可用時間最大值",
+      "reason": "完整研究版完成、逐欄來源與獨立覆核時間尚未齊。",
+      "value": null
+    },
+    {
+      "candidateCode": "1519",
+      "directionId": 12,
+      "field": "/peerDependencies",
+      "nextEvidence": "同窗估值完成後明列依賴或確認無依賴",
+      "reason": "尚未核估值分支是否需要同業，或固定同業依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "1503",
+      "directionId": 12,
+      "field": "/qualification/validUntil",
+      "nextEvidence": "影子資料凍結前",
+      "reason": "須複查業務及上市櫃身分，並固定業務來源的有效期。",
+      "value": null
+    },
+    {
+      "candidateCode": "1503",
+      "directionId": 12,
+      "field": "/factors/轉",
+      "nextEvidence": "取具名新引擎及財務影響原件",
+      "reason": "公司業務資格原件不足以確認新引擎是否改變營收或本業獲利。",
+      "value": null
+    },
+    {
+      "candidateCode": "1503",
+      "directionId": 12,
+      "field": "/factors/缺",
+      "nextEvidence": "取當期供需與公司原件",
+      "reason": "待核該方向產品或服務的實際缺口、供需證據與公司曝險。",
+      "value": null
+    },
+    {
+      "candidateCode": "1503",
+      "directionId": 12,
+      "field": "/factors/漲",
+      "nextEvidence": "取當期公司公告或合約原件",
+      "reason": "待核具名產品或服務的調價／合約及生效期間。",
+      "value": null
+    },
+    {
+      "candidateCode": "1503",
+      "directionId": 12,
+      "field": "/valuation",
+      "nextEvidence": "依原分支核 EPS／BVPS、倍數與同窗價",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "1503",
+      "directionId": 12,
+      "field": "/catalyst",
+      "nextEvidence": "官方公告、法說或具名交付事證取得後",
+      "reason": "缺 2027Q1 具名事件及日期與獲利傳導的逐欄判定。",
+      "value": null
+    },
+    {
+      "candidateCode": "1503",
+      "directionId": 12,
+      "field": "/headlineTemplate",
+      "nextEvidence": "四因子、估值及催化完成後",
+      "reason": "缺研究結論及對應的合法顯示欄位。",
+      "value": null
+    },
+    {
+      "candidateCode": "1503",
+      "directionId": 12,
+      "field": "/factors/財/validity",
+      "nextEvidence": "各股財報附註及後續補正核對後",
+      "reason": "須確認會計政策、重編、合併範圍、補正與最早重驗點。",
+      "value": null
+    },
+    {
+      "candidateCode": "1503",
+      "directionId": 12,
+      "field": "/independentReview",
+      "nextEvidence": "研究完整後由獨立覆核者留具名原件",
+      "reason": "尚缺非取證者從發行者原件核實的同版逐欄審查。",
+      "value": null
+    },
+    {
+      "candidateCode": "1503",
+      "directionId": 12,
+      "field": "/researchApproval/approvedAt",
+      "nextEvidence": "內容審查後依 P4 採用鏈",
+      "reason": "RS-38 核准名單與方向，研究切片尚缺確定採用。",
+      "value": null
+    },
+    {
+      "candidateCode": "1503",
+      "directionId": 12,
+      "field": "/researchApproval/effectiveFrom",
+      "nextEvidence": "有效期交集與確定採用備妥後",
+      "reason": "尚無逐股確定生效日。",
+      "value": null
+    },
+    {
+      "candidateCode": "1503",
+      "directionId": 12,
+      "field": "/availableAt",
+      "nextEvidence": "取必需來源、研究交件及覆核可用時間最大值",
+      "reason": "完整研究版完成、逐欄來源與獨立覆核時間尚未齊。",
+      "value": null
+    },
+    {
+      "candidateCode": "1503",
+      "directionId": 12,
+      "field": "/peerDependencies",
+      "nextEvidence": "同窗估值完成後明列依賴或確認無依賴",
+      "reason": "尚未核估值分支是否需要同業，或固定同業依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "2404",
+      "directionId": 13,
+      "field": "/qualification/validUntil",
+      "nextEvidence": "影子資料凍結前",
+      "reason": "須複查業務及上市櫃身分，並固定業務來源的有效期。",
+      "value": null
+    },
+    {
+      "candidateCode": "2404",
+      "directionId": 13,
+      "field": "/factors/轉",
+      "nextEvidence": "取具名新引擎及財務影響原件",
+      "reason": "公司業務資格原件不足以確認新引擎是否改變營收或本業獲利。",
+      "value": null
+    },
+    {
+      "candidateCode": "2404",
+      "directionId": 13,
+      "field": "/factors/缺",
+      "nextEvidence": "取當期供需與公司原件",
+      "reason": "待核該方向產品或服務的實際缺口、供需證據與公司曝險。",
+      "value": null
+    },
+    {
+      "candidateCode": "2404",
+      "directionId": 13,
+      "field": "/factors/漲",
+      "nextEvidence": "取當期公司公告或合約原件",
+      "reason": "待核具名產品或服務的調價／合約及生效期間。",
+      "value": null
+    },
+    {
+      "candidateCode": "2404",
+      "directionId": 13,
+      "field": "/valuation",
+      "nextEvidence": "依原分支核 EPS／BVPS、倍數與同窗價",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "2404",
+      "directionId": 13,
+      "field": "/catalyst",
+      "nextEvidence": "官方公告、法說或具名交付事證取得後",
+      "reason": "缺 2027Q1 具名事件及日期與獲利傳導的逐欄判定。",
+      "value": null
+    },
+    {
+      "candidateCode": "2404",
+      "directionId": 13,
+      "field": "/headlineTemplate",
+      "nextEvidence": "四因子、估值及催化完成後",
+      "reason": "缺研究結論及對應的合法顯示欄位。",
+      "value": null
+    },
+    {
+      "candidateCode": "2404",
+      "directionId": 13,
+      "field": "/factors/財/validity",
+      "nextEvidence": "各股財報附註及後續補正核對後",
+      "reason": "須確認會計政策、重編、合併範圍、補正與最早重驗點。",
+      "value": null
+    },
+    {
+      "candidateCode": "2404",
+      "directionId": 13,
+      "field": "/independentReview",
+      "nextEvidence": "研究完整後由獨立覆核者留具名原件",
+      "reason": "尚缺非取證者從發行者原件核實的同版逐欄審查。",
+      "value": null
+    },
+    {
+      "candidateCode": "2404",
+      "directionId": 13,
+      "field": "/researchApproval/approvedAt",
+      "nextEvidence": "內容審查後依 P4 採用鏈",
+      "reason": "RS-38 核准名單與方向，研究切片尚缺確定採用。",
+      "value": null
+    },
+    {
+      "candidateCode": "2404",
+      "directionId": 13,
+      "field": "/researchApproval/effectiveFrom",
+      "nextEvidence": "有效期交集與確定採用備妥後",
+      "reason": "尚無逐股確定生效日。",
+      "value": null
+    },
+    {
+      "candidateCode": "2404",
+      "directionId": 13,
+      "field": "/availableAt",
+      "nextEvidence": "取必需來源、研究交件及覆核可用時間最大值",
+      "reason": "完整研究版完成、逐欄來源與獨立覆核時間尚未齊。",
+      "value": null
+    },
+    {
+      "candidateCode": "2404",
+      "directionId": 13,
+      "field": "/peerDependencies",
+      "nextEvidence": "同窗估值完成後明列依賴或確認無依賴",
+      "reason": "尚未核估值分支是否需要同業，或固定同業依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "6196",
+      "directionId": 13,
+      "field": "/qualification/validUntil",
+      "nextEvidence": "影子資料凍結前",
+      "reason": "須複查業務及上市櫃身分，並固定業務來源的有效期。",
+      "value": null
+    },
+    {
+      "candidateCode": "6196",
+      "directionId": 13,
+      "field": "/factors/轉",
+      "nextEvidence": "取具名新引擎及財務影響原件",
+      "reason": "公司業務資格原件不足以確認新引擎是否改變營收或本業獲利。",
+      "value": null
+    },
+    {
+      "candidateCode": "6196",
+      "directionId": 13,
+      "field": "/factors/缺",
+      "nextEvidence": "取當期供需與公司原件",
+      "reason": "待核該方向產品或服務的實際缺口、供需證據與公司曝險。",
+      "value": null
+    },
+    {
+      "candidateCode": "6196",
+      "directionId": 13,
+      "field": "/factors/漲",
+      "nextEvidence": "取當期公司公告或合約原件",
+      "reason": "待核具名產品或服務的調價／合約及生效期間。",
+      "value": null
+    },
+    {
+      "candidateCode": "6196",
+      "directionId": 13,
+      "field": "/valuation",
+      "nextEvidence": "依原分支核 EPS／BVPS、倍數與同窗價",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "6196",
+      "directionId": 13,
+      "field": "/catalyst",
+      "nextEvidence": "官方公告、法說或具名交付事證取得後",
+      "reason": "缺 2027Q1 具名事件及日期與獲利傳導的逐欄判定。",
+      "value": null
+    },
+    {
+      "candidateCode": "6196",
+      "directionId": 13,
+      "field": "/headlineTemplate",
+      "nextEvidence": "四因子、估值及催化完成後",
+      "reason": "缺研究結論及對應的合法顯示欄位。",
+      "value": null
+    },
+    {
+      "candidateCode": "6196",
+      "directionId": 13,
+      "field": "/factors/財/validity",
+      "nextEvidence": "各股財報附註及後續補正核對後",
+      "reason": "須確認會計政策、重編、合併範圍、補正與最早重驗點。",
+      "value": null
+    },
+    {
+      "candidateCode": "6196",
+      "directionId": 13,
+      "field": "/independentReview",
+      "nextEvidence": "研究完整後由獨立覆核者留具名原件",
+      "reason": "尚缺非取證者從發行者原件核實的同版逐欄審查。",
+      "value": null
+    },
+    {
+      "candidateCode": "6196",
+      "directionId": 13,
+      "field": "/researchApproval/approvedAt",
+      "nextEvidence": "內容審查後依 P4 採用鏈",
+      "reason": "RS-38 核准名單與方向，研究切片尚缺確定採用。",
+      "value": null
+    },
+    {
+      "candidateCode": "6196",
+      "directionId": 13,
+      "field": "/researchApproval/effectiveFrom",
+      "nextEvidence": "有效期交集與確定採用備妥後",
+      "reason": "尚無逐股確定生效日。",
+      "value": null
+    },
+    {
+      "candidateCode": "6196",
+      "directionId": 13,
+      "field": "/availableAt",
+      "nextEvidence": "取必需來源、研究交件及覆核可用時間最大值",
+      "reason": "完整研究版完成、逐欄來源與獨立覆核時間尚未齊。",
+      "value": null
+    },
+    {
+      "candidateCode": "6196",
+      "directionId": 13,
+      "field": "/peerDependencies",
+      "nextEvidence": "同窗估值完成後明列依賴或確認無依賴",
+      "reason": "尚未核估值分支是否需要同業，或固定同業依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "2327",
+      "directionId": 14,
+      "field": "/qualification/validUntil",
+      "nextEvidence": "影子資料凍結前",
+      "reason": "須複查業務及上市櫃身分，並固定業務來源的有效期。",
+      "value": null
+    },
+    {
+      "candidateCode": "2327",
+      "directionId": 14,
+      "field": "/factors/轉",
+      "nextEvidence": "取具名新引擎及財務影響原件",
+      "reason": "公司業務資格原件不足以確認新引擎是否改變營收或本業獲利。",
+      "value": null
+    },
+    {
+      "candidateCode": "2327",
+      "directionId": 14,
+      "field": "/factors/缺",
+      "nextEvidence": "取當期供需與公司原件",
+      "reason": "待核該方向產品或服務的實際缺口、供需證據與公司曝險。",
+      "value": null
+    },
+    {
+      "candidateCode": "2327",
+      "directionId": 14,
+      "field": "/factors/漲",
+      "nextEvidence": "取當期公司公告或合約原件",
+      "reason": "待核具名產品或服務的調價／合約及生效期間。",
+      "value": null
+    },
+    {
+      "candidateCode": "2327",
+      "directionId": 14,
+      "field": "/valuation",
+      "nextEvidence": "依原分支核 EPS／BVPS、倍數與同窗價",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "2327",
+      "directionId": 14,
+      "field": "/catalyst",
+      "nextEvidence": "官方公告、法說或具名交付事證取得後",
+      "reason": "缺 2027Q1 具名事件及日期與獲利傳導的逐欄判定。",
+      "value": null
+    },
+    {
+      "candidateCode": "2327",
+      "directionId": 14,
+      "field": "/headlineTemplate",
+      "nextEvidence": "四因子、估值及催化完成後",
+      "reason": "缺研究結論及對應的合法顯示欄位。",
+      "value": null
+    },
+    {
+      "candidateCode": "2327",
+      "directionId": 14,
+      "field": "/factors/財/validity",
+      "nextEvidence": "各股財報附註及後續補正核對後",
+      "reason": "須確認會計政策、重編、合併範圍、補正與最早重驗點。",
+      "value": null
+    },
+    {
+      "candidateCode": "2327",
+      "directionId": 14,
+      "field": "/independentReview",
+      "nextEvidence": "研究完整後由獨立覆核者留具名原件",
+      "reason": "尚缺非取證者從發行者原件核實的同版逐欄審查。",
+      "value": null
+    },
+    {
+      "candidateCode": "2327",
+      "directionId": 14,
+      "field": "/researchApproval/approvedAt",
+      "nextEvidence": "內容審查後依 P4 採用鏈",
+      "reason": "RS-38 核准名單與方向，研究切片尚缺確定採用。",
+      "value": null
+    },
+    {
+      "candidateCode": "2327",
+      "directionId": 14,
+      "field": "/researchApproval/effectiveFrom",
+      "nextEvidence": "有效期交集與確定採用備妥後",
+      "reason": "尚無逐股確定生效日。",
+      "value": null
+    },
+    {
+      "candidateCode": "2327",
+      "directionId": 14,
+      "field": "/availableAt",
+      "nextEvidence": "取必需來源、研究交件及覆核可用時間最大值",
+      "reason": "完整研究版完成、逐欄來源與獨立覆核時間尚未齊。",
+      "value": null
+    },
+    {
+      "candidateCode": "2327",
+      "directionId": 14,
+      "field": "/peerDependencies",
+      "nextEvidence": "同窗估值完成後明列依賴或確認無依賴",
+      "reason": "尚未核估值分支是否需要同業，或固定同業依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "2327",
+      "directionId": 14,
+      "field": "/financial/post1130Recheck",
+      "nextEvidence": "2026-11-30 後重查，缺件繼續拒收",
+      "reason": "保留現已取得的報值，補正後的原件版本尚待核。",
+      "value": null
+    },
+    {
+      "candidateCode": "2492",
+      "directionId": 14,
+      "field": "/qualification/validUntil",
+      "nextEvidence": "影子資料凍結前",
+      "reason": "須複查業務及上市櫃身分，並固定業務來源的有效期。",
+      "value": null
+    },
+    {
+      "candidateCode": "2492",
+      "directionId": 14,
+      "field": "/factors/轉",
+      "nextEvidence": "取具名新引擎及財務影響原件",
+      "reason": "公司業務資格原件不足以確認新引擎是否改變營收或本業獲利。",
+      "value": null
+    },
+    {
+      "candidateCode": "2492",
+      "directionId": 14,
+      "field": "/factors/缺",
+      "nextEvidence": "取當期供需與公司原件",
+      "reason": "待核該方向產品或服務的實際缺口、供需證據與公司曝險。",
+      "value": null
+    },
+    {
+      "candidateCode": "2492",
+      "directionId": 14,
+      "field": "/factors/漲",
+      "nextEvidence": "取當期公司公告或合約原件",
+      "reason": "待核具名產品或服務的調價／合約及生效期間。",
+      "value": null
+    },
+    {
+      "candidateCode": "2492",
+      "directionId": 14,
+      "field": "/valuation",
+      "nextEvidence": "依原分支核 EPS／BVPS、倍數與同窗價",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "2492",
+      "directionId": 14,
+      "field": "/catalyst",
+      "nextEvidence": "官方公告、法說或具名交付事證取得後",
+      "reason": "缺 2027Q1 具名事件及日期與獲利傳導的逐欄判定。",
+      "value": null
+    },
+    {
+      "candidateCode": "2492",
+      "directionId": 14,
+      "field": "/headlineTemplate",
+      "nextEvidence": "四因子、估值及催化完成後",
+      "reason": "缺研究結論及對應的合法顯示欄位。",
+      "value": null
+    },
+    {
+      "candidateCode": "2492",
+      "directionId": 14,
+      "field": "/factors/財/validity",
+      "nextEvidence": "各股財報附註及後續補正核對後",
+      "reason": "須確認會計政策、重編、合併範圍、補正與最早重驗點。",
+      "value": null
+    },
+    {
+      "candidateCode": "2492",
+      "directionId": 14,
+      "field": "/independentReview",
+      "nextEvidence": "研究完整後由獨立覆核者留具名原件",
+      "reason": "尚缺非取證者從發行者原件核實的同版逐欄審查。",
+      "value": null
+    },
+    {
+      "candidateCode": "2492",
+      "directionId": 14,
+      "field": "/researchApproval/approvedAt",
+      "nextEvidence": "內容審查後依 P4 採用鏈",
+      "reason": "RS-38 核准名單與方向，研究切片尚缺確定採用。",
+      "value": null
+    },
+    {
+      "candidateCode": "2492",
+      "directionId": 14,
+      "field": "/researchApproval/effectiveFrom",
+      "nextEvidence": "有效期交集與確定採用備妥後",
+      "reason": "尚無逐股確定生效日。",
+      "value": null
+    },
+    {
+      "candidateCode": "2492",
+      "directionId": 14,
+      "field": "/availableAt",
+      "nextEvidence": "取必需來源、研究交件及覆核可用時間最大值",
+      "reason": "完整研究版完成、逐欄來源與獨立覆核時間尚未齊。",
+      "value": null
+    },
+    {
+      "candidateCode": "2492",
+      "directionId": 14,
+      "field": "/peerDependencies",
+      "nextEvidence": "同窗估值完成後明列依賴或確認無依賴",
+      "reason": "尚未核估值分支是否需要同業，或固定同業依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "6446",
+      "directionId": 15,
+      "field": "/qualification/validUntil",
+      "nextEvidence": "影子資料凍結前",
+      "reason": "須複查業務及上市櫃身分，並固定業務來源的有效期。",
+      "value": null
+    },
+    {
+      "candidateCode": "6446",
+      "directionId": 15,
+      "field": "/factors/轉",
+      "nextEvidence": "取具名新引擎及財務影響原件",
+      "reason": "公司業務資格原件不足以確認新引擎是否改變營收或本業獲利。",
+      "value": null
+    },
+    {
+      "candidateCode": "6446",
+      "directionId": 15,
+      "field": "/factors/缺",
+      "nextEvidence": "取當期供需與公司原件",
+      "reason": "待核該方向產品或服務的實際缺口、供需證據與公司曝險。",
+      "value": null
+    },
+    {
+      "candidateCode": "6446",
+      "directionId": 15,
+      "field": "/factors/漲",
+      "nextEvidence": "取當期公司公告或合約原件",
+      "reason": "待核具名產品或服務的調價／合約及生效期間。",
+      "value": null
+    },
+    {
+      "candidateCode": "6446",
+      "directionId": 15,
+      "field": "/valuation",
+      "nextEvidence": "依原分支核 EPS／BVPS、倍數與同窗價",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "6446",
+      "directionId": 15,
+      "field": "/catalyst",
+      "nextEvidence": "官方公告、法說或具名交付事證取得後",
+      "reason": "缺 2027Q1 具名事件及日期與獲利傳導的逐欄判定。",
+      "value": null
+    },
+    {
+      "candidateCode": "6446",
+      "directionId": 15,
+      "field": "/headlineTemplate",
+      "nextEvidence": "四因子、估值及催化完成後",
+      "reason": "缺研究結論及對應的合法顯示欄位。",
+      "value": null
+    },
+    {
+      "candidateCode": "6446",
+      "directionId": 15,
+      "field": "/factors/財/validity",
+      "nextEvidence": "各股財報附註及後續補正核對後",
+      "reason": "須確認會計政策、重編、合併範圍、補正與最早重驗點。",
+      "value": null
+    },
+    {
+      "candidateCode": "6446",
+      "directionId": 15,
+      "field": "/independentReview",
+      "nextEvidence": "研究完整後由獨立覆核者留具名原件",
+      "reason": "尚缺非取證者從發行者原件核實的同版逐欄審查。",
+      "value": null
+    },
+    {
+      "candidateCode": "6446",
+      "directionId": 15,
+      "field": "/researchApproval/approvedAt",
+      "nextEvidence": "內容審查後依 P4 採用鏈",
+      "reason": "RS-38 核准名單與方向，研究切片尚缺確定採用。",
+      "value": null
+    },
+    {
+      "candidateCode": "6446",
+      "directionId": 15,
+      "field": "/researchApproval/effectiveFrom",
+      "nextEvidence": "有效期交集與確定採用備妥後",
+      "reason": "尚無逐股確定生效日。",
+      "value": null
+    },
+    {
+      "candidateCode": "6446",
+      "directionId": 15,
+      "field": "/availableAt",
+      "nextEvidence": "取必需來源、研究交件及覆核可用時間最大值",
+      "reason": "完整研究版完成、逐欄來源與獨立覆核時間尚未齊。",
+      "value": null
+    },
+    {
+      "candidateCode": "6446",
+      "directionId": 15,
+      "field": "/peerDependencies",
+      "nextEvidence": "同窗估值完成後明列依賴或確認無依賴",
+      "reason": "尚未核估值分支是否需要同業，或固定同業依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "6472",
+      "directionId": 15,
+      "field": "/qualification/validUntil",
+      "nextEvidence": "影子資料凍結前",
+      "reason": "須複查業務及上市櫃身分，並固定業務來源的有效期。",
+      "value": null
+    },
+    {
+      "candidateCode": "6472",
+      "directionId": 15,
+      "field": "/factors/轉",
+      "nextEvidence": "取具名新引擎及財務影響原件",
+      "reason": "公司業務資格原件不足以確認新引擎是否改變營收或本業獲利。",
+      "value": null
+    },
+    {
+      "candidateCode": "6472",
+      "directionId": 15,
+      "field": "/factors/缺",
+      "nextEvidence": "取當期供需與公司原件",
+      "reason": "待核該方向產品或服務的實際缺口、供需證據與公司曝險。",
+      "value": null
+    },
+    {
+      "candidateCode": "6472",
+      "directionId": 15,
+      "field": "/factors/漲",
+      "nextEvidence": "取當期公司公告或合約原件",
+      "reason": "待核具名產品或服務的調價／合約及生效期間。",
+      "value": null
+    },
+    {
+      "candidateCode": "6472",
+      "directionId": 15,
+      "field": "/valuation",
+      "nextEvidence": "依原分支核 EPS／BVPS、倍數與同窗價",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "6472",
+      "directionId": 15,
+      "field": "/catalyst",
+      "nextEvidence": "官方公告、法說或具名交付事證取得後",
+      "reason": "缺 2027Q1 具名事件及日期與獲利傳導的逐欄判定。",
+      "value": null
+    },
+    {
+      "candidateCode": "6472",
+      "directionId": 15,
+      "field": "/headlineTemplate",
+      "nextEvidence": "四因子、估值及催化完成後",
+      "reason": "缺研究結論及對應的合法顯示欄位。",
+      "value": null
+    },
+    {
+      "candidateCode": "6472",
+      "directionId": 15,
+      "field": "/factors/財/validity",
+      "nextEvidence": "各股財報附註及後續補正核對後",
+      "reason": "須確認會計政策、重編、合併範圍、補正與最早重驗點。",
+      "value": null
+    },
+    {
+      "candidateCode": "6472",
+      "directionId": 15,
+      "field": "/independentReview",
+      "nextEvidence": "研究完整後由獨立覆核者留具名原件",
+      "reason": "尚缺非取證者從發行者原件核實的同版逐欄審查。",
+      "value": null
+    },
+    {
+      "candidateCode": "6472",
+      "directionId": 15,
+      "field": "/researchApproval/approvedAt",
+      "nextEvidence": "內容審查後依 P4 採用鏈",
+      "reason": "RS-38 核准名單與方向，研究切片尚缺確定採用。",
+      "value": null
+    },
+    {
+      "candidateCode": "6472",
+      "directionId": 15,
+      "field": "/researchApproval/effectiveFrom",
+      "nextEvidence": "有效期交集與確定採用備妥後",
+      "reason": "尚無逐股確定生效日。",
+      "value": null
+    },
+    {
+      "candidateCode": "6472",
+      "directionId": 15,
+      "field": "/availableAt",
+      "nextEvidence": "取必需來源、研究交件及覆核可用時間最大值",
+      "reason": "完整研究版完成、逐欄來源與獨立覆核時間尚未齊。",
+      "value": null
+    },
+    {
+      "candidateCode": "6472",
+      "directionId": 15,
+      "field": "/peerDependencies",
+      "nextEvidence": "同窗估值完成後明列依賴或確認無依賴",
+      "reason": "尚未核估值分支是否需要同業，或固定同業依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "2883",
+      "directionId": 16,
+      "field": "/qualification/validUntil",
+      "nextEvidence": "影子資料凍結前",
+      "reason": "須複查業務及上市櫃身分，並固定業務來源的有效期。",
+      "value": null
+    },
+    {
+      "candidateCode": "2883",
+      "directionId": 16,
+      "field": "/factors/轉",
+      "nextEvidence": "取具名新引擎及財務影響原件",
+      "reason": "公司業務資格原件不足以確認新引擎是否改變營收或本業獲利。",
+      "value": null
+    },
+    {
+      "candidateCode": "2883",
+      "directionId": 16,
+      "field": "/factors/缺",
+      "nextEvidence": "取當期供需與公司原件",
+      "reason": "待核該方向產品或服務的實際缺口、供需證據與公司曝險。",
+      "value": null
+    },
+    {
+      "candidateCode": "2883",
+      "directionId": 16,
+      "field": "/factors/漲",
+      "nextEvidence": "取當期公司公告或合約原件",
+      "reason": "待核具名產品或服務的調價／合約及生效期間。",
+      "value": null
+    },
+    {
+      "candidateCode": "2883",
+      "directionId": 16,
+      "field": "/valuation",
+      "nextEvidence": "依原分支核 EPS／BVPS、倍數與同窗價",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "2883",
+      "directionId": 16,
+      "field": "/catalyst",
+      "nextEvidence": "官方公告、法說或具名交付事證取得後",
+      "reason": "缺 2027Q1 具名事件及日期與獲利傳導的逐欄判定。",
+      "value": null
+    },
+    {
+      "candidateCode": "2883",
+      "directionId": 16,
+      "field": "/headlineTemplate",
+      "nextEvidence": "四因子、估值及催化完成後",
+      "reason": "缺研究結論及對應的合法顯示欄位。",
+      "value": null
+    },
+    {
+      "candidateCode": "2883",
+      "directionId": 16,
+      "field": "/factors/財/validity",
+      "nextEvidence": "各股財報附註及後續補正核對後",
+      "reason": "須確認會計政策、重編、合併範圍、補正與最早重驗點。",
+      "value": null
+    },
+    {
+      "candidateCode": "2883",
+      "directionId": 16,
+      "field": "/independentReview",
+      "nextEvidence": "研究完整後由獨立覆核者留具名原件",
+      "reason": "尚缺非取證者從發行者原件核實的同版逐欄審查。",
+      "value": null
+    },
+    {
+      "candidateCode": "2883",
+      "directionId": 16,
+      "field": "/researchApproval/approvedAt",
+      "nextEvidence": "內容審查後依 P4 採用鏈",
+      "reason": "RS-38 核准名單與方向，研究切片尚缺確定採用。",
+      "value": null
+    },
+    {
+      "candidateCode": "2883",
+      "directionId": 16,
+      "field": "/researchApproval/effectiveFrom",
+      "nextEvidence": "有效期交集與確定採用備妥後",
+      "reason": "尚無逐股確定生效日。",
+      "value": null
+    },
+    {
+      "candidateCode": "2883",
+      "directionId": 16,
+      "field": "/availableAt",
+      "nextEvidence": "取必需來源、研究交件及覆核可用時間最大值",
+      "reason": "完整研究版完成、逐欄來源與獨立覆核時間尚未齊。",
+      "value": null
+    },
+    {
+      "candidateCode": "2883",
+      "directionId": 16,
+      "field": "/peerDependencies",
+      "nextEvidence": "同窗估值完成後明列依賴或確認無依賴",
+      "reason": "尚未核估值分支是否需要同業，或固定同業依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "2883",
+      "directionId": 16,
+      "field": "/financial/2026Q3/netRevenue",
+      "nextEvidence": "補可讀官方原件",
+      "reason": "等 11/30 補正後核同口徑金控 Q3 與 BVPS。",
+      "value": null
+    },
+    {
+      "candidateCode": "2883",
+      "directionId": 16,
+      "field": "/financial/2026Q3/netProfit",
+      "nextEvidence": "補可讀官方原件",
+      "reason": "等 11/30 補正後核同口徑金控 Q3 與 BVPS。",
+      "value": null
+    },
+    {
+      "candidateCode": "2883",
+      "directionId": 16,
+      "field": "/financial/2026Q3/eps",
+      "nextEvidence": "補可讀官方原件",
+      "reason": "等 11/30 補正後核同口徑金控 Q3 與 BVPS。",
+      "value": null
+    },
+    {
+      "candidateCode": "2883",
+      "directionId": 16,
+      "field": "/financial/2026Q3/bvps",
+      "nextEvidence": "補可讀官方原件",
+      "reason": "等 11/30 補正後核同口徑金控 Q3 與 BVPS。",
+      "value": null
+    },
+    {
+      "candidateCode": "2883",
+      "directionId": 16,
+      "field": "/factors/財/level",
+      "nextEvidence": "補原件後依相同 rubric 比較",
+      "reason": "缺相鄰兩季同口徑原始數字。",
+      "value": null
+    },
+    {
+      "candidateCode": "2883",
+      "directionId": 16,
+      "field": "/financial/post1130Recheck",
+      "nextEvidence": "2026-11-30 後重查，缺件繼續拒收",
+      "reason": "保留現已取得的報值，補正後的原件版本尚待核。",
+      "value": null
+    },
+    {
+      "candidateCode": "2882",
+      "directionId": 16,
+      "field": "/qualification/validUntil",
+      "nextEvidence": "影子資料凍結前",
+      "reason": "須複查業務及上市櫃身分，並固定業務來源的有效期。",
+      "value": null
+    },
+    {
+      "candidateCode": "2882",
+      "directionId": 16,
+      "field": "/factors/轉",
+      "nextEvidence": "取具名新引擎及財務影響原件",
+      "reason": "公司業務資格原件不足以確認新引擎是否改變營收或本業獲利。",
+      "value": null
+    },
+    {
+      "candidateCode": "2882",
+      "directionId": 16,
+      "field": "/factors/缺",
+      "nextEvidence": "取當期供需與公司原件",
+      "reason": "待核該方向產品或服務的實際缺口、供需證據與公司曝險。",
+      "value": null
+    },
+    {
+      "candidateCode": "2882",
+      "directionId": 16,
+      "field": "/factors/漲",
+      "nextEvidence": "取當期公司公告或合約原件",
+      "reason": "待核具名產品或服務的調價／合約及生效期間。",
+      "value": null
+    },
+    {
+      "candidateCode": "2882",
+      "directionId": 16,
+      "field": "/valuation",
+      "nextEvidence": "依原分支核 EPS／BVPS、倍數與同窗價",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "2882",
+      "directionId": 16,
+      "field": "/catalyst",
+      "nextEvidence": "官方公告、法說或具名交付事證取得後",
+      "reason": "缺 2027Q1 具名事件及日期與獲利傳導的逐欄判定。",
+      "value": null
+    },
+    {
+      "candidateCode": "2882",
+      "directionId": 16,
+      "field": "/headlineTemplate",
+      "nextEvidence": "四因子、估值及催化完成後",
+      "reason": "缺研究結論及對應的合法顯示欄位。",
+      "value": null
+    },
+    {
+      "candidateCode": "2882",
+      "directionId": 16,
+      "field": "/factors/財/validity",
+      "nextEvidence": "各股財報附註及後續補正核對後",
+      "reason": "須確認會計政策、重編、合併範圍、補正與最早重驗點。",
+      "value": null
+    },
+    {
+      "candidateCode": "2882",
+      "directionId": 16,
+      "field": "/independentReview",
+      "nextEvidence": "研究完整後由獨立覆核者留具名原件",
+      "reason": "尚缺非取證者從發行者原件核實的同版逐欄審查。",
+      "value": null
+    },
+    {
+      "candidateCode": "2882",
+      "directionId": 16,
+      "field": "/researchApproval/approvedAt",
+      "nextEvidence": "內容審查後依 P4 採用鏈",
+      "reason": "RS-38 核准名單與方向，研究切片尚缺確定採用。",
+      "value": null
+    },
+    {
+      "candidateCode": "2882",
+      "directionId": 16,
+      "field": "/researchApproval/effectiveFrom",
+      "nextEvidence": "有效期交集與確定採用備妥後",
+      "reason": "尚無逐股確定生效日。",
+      "value": null
+    },
+    {
+      "candidateCode": "2882",
+      "directionId": 16,
+      "field": "/availableAt",
+      "nextEvidence": "取必需來源、研究交件及覆核可用時間最大值",
+      "reason": "完整研究版完成、逐欄來源與獨立覆核時間尚未齊。",
+      "value": null
+    },
+    {
+      "candidateCode": "2882",
+      "directionId": 16,
+      "field": "/peerDependencies",
+      "nextEvidence": "同窗估值完成後明列依賴或確認無依賴",
+      "reason": "尚未核估值分支是否需要同業，或固定同業依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "2882",
+      "directionId": 16,
+      "field": "/financial/2026Q3/netRevenue",
+      "nextEvidence": "補可讀官方原件",
+      "reason": "等 11/30 補正後核同口徑金控 Q3 與 BVPS。",
+      "value": null
+    },
+    {
+      "candidateCode": "2882",
+      "directionId": 16,
+      "field": "/financial/2026Q3/netProfit",
+      "nextEvidence": "補可讀官方原件",
+      "reason": "等 11/30 補正後核同口徑金控 Q3 與 BVPS。",
+      "value": null
+    },
+    {
+      "candidateCode": "2882",
+      "directionId": 16,
+      "field": "/financial/2026Q3/eps",
+      "nextEvidence": "補可讀官方原件",
+      "reason": "等 11/30 補正後核同口徑金控 Q3 與 BVPS。",
+      "value": null
+    },
+    {
+      "candidateCode": "2882",
+      "directionId": 16,
+      "field": "/financial/2026Q3/bvps",
+      "nextEvidence": "補可讀官方原件",
+      "reason": "等 11/30 補正後核同口徑金控 Q3 與 BVPS。",
+      "value": null
+    },
+    {
+      "candidateCode": "2882",
+      "directionId": 16,
+      "field": "/factors/財/level",
+      "nextEvidence": "補原件後依相同 rubric 比較",
+      "reason": "缺相鄰兩季同口徑原始數字。",
+      "value": null
+    },
+    {
+      "candidateCode": "2882",
+      "directionId": 16,
+      "field": "/financial/post1130Recheck",
+      "nextEvidence": "2026-11-30 後重查，缺件繼續拒收",
+      "reason": "保留現已取得的報值，補正後的原件版本尚待核。",
+      "value": null
+    },
+    {
+      "candidateCode": "3029",
+      "directionId": 17,
+      "field": "/qualification/validUntil",
+      "nextEvidence": "影子資料凍結前",
+      "reason": "須複查業務及上市櫃身分，並固定業務來源的有效期。",
+      "value": null
+    },
+    {
+      "candidateCode": "3029",
+      "directionId": 17,
+      "field": "/factors/轉",
+      "nextEvidence": "取具名新引擎及財務影響原件",
+      "reason": "公司業務資格原件不足以確認新引擎是否改變營收或本業獲利。",
+      "value": null
+    },
+    {
+      "candidateCode": "3029",
+      "directionId": 17,
+      "field": "/factors/缺",
+      "nextEvidence": "取當期供需與公司原件",
+      "reason": "待核該方向產品或服務的實際缺口、供需證據與公司曝險。",
+      "value": null
+    },
+    {
+      "candidateCode": "3029",
+      "directionId": 17,
+      "field": "/factors/漲",
+      "nextEvidence": "取當期公司公告或合約原件",
+      "reason": "待核具名產品或服務的調價／合約及生效期間。",
+      "value": null
+    },
+    {
+      "candidateCode": "3029",
+      "directionId": 17,
+      "field": "/valuation",
+      "nextEvidence": "依原分支核 EPS／BVPS、倍數與同窗價",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "3029",
+      "directionId": 17,
+      "field": "/catalyst",
+      "nextEvidence": "官方公告、法說或具名交付事證取得後",
+      "reason": "缺 2027Q1 具名事件及日期與獲利傳導的逐欄判定。",
+      "value": null
+    },
+    {
+      "candidateCode": "3029",
+      "directionId": 17,
+      "field": "/headlineTemplate",
+      "nextEvidence": "四因子、估值及催化完成後",
+      "reason": "缺研究結論及對應的合法顯示欄位。",
+      "value": null
+    },
+    {
+      "candidateCode": "3029",
+      "directionId": 17,
+      "field": "/factors/財/validity",
+      "nextEvidence": "各股財報附註及後續補正核對後",
+      "reason": "須確認會計政策、重編、合併範圍、補正與最早重驗點。",
+      "value": null
+    },
+    {
+      "candidateCode": "3029",
+      "directionId": 17,
+      "field": "/independentReview",
+      "nextEvidence": "研究完整後由獨立覆核者留具名原件",
+      "reason": "尚缺非取證者從發行者原件核實的同版逐欄審查。",
+      "value": null
+    },
+    {
+      "candidateCode": "3029",
+      "directionId": 17,
+      "field": "/researchApproval/approvedAt",
+      "nextEvidence": "內容審查後依 P4 採用鏈",
+      "reason": "RS-38 核准名單與方向，研究切片尚缺確定採用。",
+      "value": null
+    },
+    {
+      "candidateCode": "3029",
+      "directionId": 17,
+      "field": "/researchApproval/effectiveFrom",
+      "nextEvidence": "有效期交集與確定採用備妥後",
+      "reason": "尚無逐股確定生效日。",
+      "value": null
+    },
+    {
+      "candidateCode": "3029",
+      "directionId": 17,
+      "field": "/availableAt",
+      "nextEvidence": "取必需來源、研究交件及覆核可用時間最大值",
+      "reason": "完整研究版完成、逐欄來源與獨立覆核時間尚未齊。",
+      "value": null
+    },
+    {
+      "candidateCode": "3029",
+      "directionId": 17,
+      "field": "/peerDependencies",
+      "nextEvidence": "同窗估值完成後明列依賴或確認無依賴",
+      "reason": "尚未核估值分支是否需要同業，或固定同業依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "2453",
+      "directionId": 17,
+      "field": "/qualification/validUntil",
+      "nextEvidence": "影子資料凍結前",
+      "reason": "須複查業務及上市櫃身分，並固定業務來源的有效期。",
+      "value": null
+    },
+    {
+      "candidateCode": "2453",
+      "directionId": 17,
+      "field": "/factors/轉",
+      "nextEvidence": "取具名新引擎及財務影響原件",
+      "reason": "公司業務資格原件不足以確認新引擎是否改變營收或本業獲利。",
+      "value": null
+    },
+    {
+      "candidateCode": "2453",
+      "directionId": 17,
+      "field": "/factors/缺",
+      "nextEvidence": "取當期供需與公司原件",
+      "reason": "待核該方向產品或服務的實際缺口、供需證據與公司曝險。",
+      "value": null
+    },
+    {
+      "candidateCode": "2453",
+      "directionId": 17,
+      "field": "/factors/漲",
+      "nextEvidence": "取當期公司公告或合約原件",
+      "reason": "待核具名產品或服務的調價／合約及生效期間。",
+      "value": null
+    },
+    {
+      "candidateCode": "2453",
+      "directionId": 17,
+      "field": "/valuation",
+      "nextEvidence": "依原分支核 EPS／BVPS、倍數與同窗價",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "2453",
+      "directionId": 17,
+      "field": "/catalyst",
+      "nextEvidence": "官方公告、法說或具名交付事證取得後",
+      "reason": "缺 2027Q1 具名事件及日期與獲利傳導的逐欄判定。",
+      "value": null
+    },
+    {
+      "candidateCode": "2453",
+      "directionId": 17,
+      "field": "/headlineTemplate",
+      "nextEvidence": "四因子、估值及催化完成後",
+      "reason": "缺研究結論及對應的合法顯示欄位。",
+      "value": null
+    },
+    {
+      "candidateCode": "2453",
+      "directionId": 17,
+      "field": "/factors/財/validity",
+      "nextEvidence": "各股財報附註及後續補正核對後",
+      "reason": "須確認會計政策、重編、合併範圍、補正與最早重驗點。",
+      "value": null
+    },
+    {
+      "candidateCode": "2453",
+      "directionId": 17,
+      "field": "/independentReview",
+      "nextEvidence": "研究完整後由獨立覆核者留具名原件",
+      "reason": "尚缺非取證者從發行者原件核實的同版逐欄審查。",
+      "value": null
+    },
+    {
+      "candidateCode": "2453",
+      "directionId": 17,
+      "field": "/researchApproval/approvedAt",
+      "nextEvidence": "內容審查後依 P4 採用鏈",
+      "reason": "RS-38 核准名單與方向，研究切片尚缺確定採用。",
+      "value": null
+    },
+    {
+      "candidateCode": "2453",
+      "directionId": 17,
+      "field": "/researchApproval/effectiveFrom",
+      "nextEvidence": "有效期交集與確定採用備妥後",
+      "reason": "尚無逐股確定生效日。",
+      "value": null
+    },
+    {
+      "candidateCode": "2453",
+      "directionId": 17,
+      "field": "/availableAt",
+      "nextEvidence": "取必需來源、研究交件及覆核可用時間最大值",
+      "reason": "完整研究版完成、逐欄來源與獨立覆核時間尚未齊。",
+      "value": null
+    },
+    {
+      "candidateCode": "2453",
+      "directionId": 17,
+      "field": "/peerDependencies",
+      "nextEvidence": "同窗估值完成後明列依賴或確認無依賴",
+      "reason": "尚未核估值分支是否需要同業，或固定同業依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "6782",
+      "directionId": 18,
+      "field": "/qualification/validUntil",
+      "nextEvidence": "影子資料凍結前",
+      "reason": "須複查業務及上市櫃身分，並固定業務來源的有效期。",
+      "value": null
+    },
+    {
+      "candidateCode": "6782",
+      "directionId": 18,
+      "field": "/factors/轉",
+      "nextEvidence": "取具名新引擎及財務影響原件",
+      "reason": "公司業務資格原件不足以確認新引擎是否改變營收或本業獲利。",
+      "value": null
+    },
+    {
+      "candidateCode": "6782",
+      "directionId": 18,
+      "field": "/factors/缺",
+      "nextEvidence": "取當期供需與公司原件",
+      "reason": "待核該方向產品或服務的實際缺口、供需證據與公司曝險。",
+      "value": null
+    },
+    {
+      "candidateCode": "6782",
+      "directionId": 18,
+      "field": "/factors/漲",
+      "nextEvidence": "取當期公司公告或合約原件",
+      "reason": "待核具名產品或服務的調價／合約及生效期間。",
+      "value": null
+    },
+    {
+      "candidateCode": "6782",
+      "directionId": 18,
+      "field": "/valuation",
+      "nextEvidence": "依原分支核 EPS／BVPS、倍數與同窗價",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "6782",
+      "directionId": 18,
+      "field": "/catalyst",
+      "nextEvidence": "官方公告、法說或具名交付事證取得後",
+      "reason": "缺 2027Q1 具名事件及日期與獲利傳導的逐欄判定。",
+      "value": null
+    },
+    {
+      "candidateCode": "6782",
+      "directionId": 18,
+      "field": "/headlineTemplate",
+      "nextEvidence": "四因子、估值及催化完成後",
+      "reason": "缺研究結論及對應的合法顯示欄位。",
+      "value": null
+    },
+    {
+      "candidateCode": "6782",
+      "directionId": 18,
+      "field": "/factors/財/validity",
+      "nextEvidence": "各股財報附註及後續補正核對後",
+      "reason": "須確認會計政策、重編、合併範圍、補正與最早重驗點。",
+      "value": null
+    },
+    {
+      "candidateCode": "6782",
+      "directionId": 18,
+      "field": "/independentReview",
+      "nextEvidence": "研究完整後由獨立覆核者留具名原件",
+      "reason": "尚缺非取證者從發行者原件核實的同版逐欄審查。",
+      "value": null
+    },
+    {
+      "candidateCode": "6782",
+      "directionId": 18,
+      "field": "/researchApproval/approvedAt",
+      "nextEvidence": "內容審查後依 P4 採用鏈",
+      "reason": "RS-38 核准名單與方向，研究切片尚缺確定採用。",
+      "value": null
+    },
+    {
+      "candidateCode": "6782",
+      "directionId": 18,
+      "field": "/researchApproval/effectiveFrom",
+      "nextEvidence": "有效期交集與確定採用備妥後",
+      "reason": "尚無逐股確定生效日。",
+      "value": null
+    },
+    {
+      "candidateCode": "6782",
+      "directionId": 18,
+      "field": "/availableAt",
+      "nextEvidence": "取必需來源、研究交件及覆核可用時間最大值",
+      "reason": "完整研究版完成、逐欄來源與獨立覆核時間尚未齊。",
+      "value": null
+    },
+    {
+      "candidateCode": "6782",
+      "directionId": 18,
+      "field": "/peerDependencies",
+      "nextEvidence": "同窗估值完成後明列依賴或確認無依賴",
+      "reason": "尚未核估值分支是否需要同業，或固定同業依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "1565",
+      "directionId": 18,
+      "field": "/qualification/validUntil",
+      "nextEvidence": "影子資料凍結前",
+      "reason": "須複查業務及上市櫃身分，並固定業務來源的有效期。",
+      "value": null
+    },
+    {
+      "candidateCode": "1565",
+      "directionId": 18,
+      "field": "/factors/轉",
+      "nextEvidence": "取具名新引擎及財務影響原件",
+      "reason": "公司業務資格原件不足以確認新引擎是否改變營收或本業獲利。",
+      "value": null
+    },
+    {
+      "candidateCode": "1565",
+      "directionId": 18,
+      "field": "/factors/缺",
+      "nextEvidence": "取當期供需與公司原件",
+      "reason": "待核該方向產品或服務的實際缺口、供需證據與公司曝險。",
+      "value": null
+    },
+    {
+      "candidateCode": "1565",
+      "directionId": 18,
+      "field": "/factors/漲",
+      "nextEvidence": "取當期公司公告或合約原件",
+      "reason": "待核具名產品或服務的調價／合約及生效期間。",
+      "value": null
+    },
+    {
+      "candidateCode": "1565",
+      "directionId": 18,
+      "field": "/valuation",
+      "nextEvidence": "依原分支核 EPS／BVPS、倍數與同窗價",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "1565",
+      "directionId": 18,
+      "field": "/catalyst",
+      "nextEvidence": "官方公告、法說或具名交付事證取得後",
+      "reason": "缺 2027Q1 具名事件及日期與獲利傳導的逐欄判定。",
+      "value": null
+    },
+    {
+      "candidateCode": "1565",
+      "directionId": 18,
+      "field": "/headlineTemplate",
+      "nextEvidence": "四因子、估值及催化完成後",
+      "reason": "缺研究結論及對應的合法顯示欄位。",
+      "value": null
+    },
+    {
+      "candidateCode": "1565",
+      "directionId": 18,
+      "field": "/factors/財/validity",
+      "nextEvidence": "各股財報附註及後續補正核對後",
+      "reason": "須確認會計政策、重編、合併範圍、補正與最早重驗點。",
+      "value": null
+    },
+    {
+      "candidateCode": "1565",
+      "directionId": 18,
+      "field": "/independentReview",
+      "nextEvidence": "研究完整後由獨立覆核者留具名原件",
+      "reason": "尚缺非取證者從發行者原件核實的同版逐欄審查。",
+      "value": null
+    },
+    {
+      "candidateCode": "1565",
+      "directionId": 18,
+      "field": "/researchApproval/approvedAt",
+      "nextEvidence": "內容審查後依 P4 採用鏈",
+      "reason": "RS-38 核准名單與方向，研究切片尚缺確定採用。",
+      "value": null
+    },
+    {
+      "candidateCode": "1565",
+      "directionId": 18,
+      "field": "/researchApproval/effectiveFrom",
+      "nextEvidence": "有效期交集與確定採用備妥後",
+      "reason": "尚無逐股確定生效日。",
+      "value": null
+    },
+    {
+      "candidateCode": "1565",
+      "directionId": 18,
+      "field": "/availableAt",
+      "nextEvidence": "取必需來源、研究交件及覆核可用時間最大值",
+      "reason": "完整研究版完成、逐欄來源與獨立覆核時間尚未齊。",
+      "value": null
+    },
+    {
+      "candidateCode": "1565",
+      "directionId": 18,
+      "field": "/peerDependencies",
+      "nextEvidence": "同窗估值完成後明列依賴或確認無依賴",
+      "reason": "尚未核估值分支是否需要同業，或固定同業依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "1303",
+      "directionId": 19,
+      "field": "/qualification/validUntil",
+      "nextEvidence": "影子資料凍結前",
+      "reason": "須複查業務及上市櫃身分，並固定業務來源的有效期。",
+      "value": null
+    },
+    {
+      "candidateCode": "1303",
+      "directionId": 19,
+      "field": "/factors/轉",
+      "nextEvidence": "取具名新引擎及財務影響原件",
+      "reason": "公司業務資格原件不足以確認新引擎是否改變營收或本業獲利。",
+      "value": null
+    },
+    {
+      "candidateCode": "1303",
+      "directionId": 19,
+      "field": "/factors/缺",
+      "nextEvidence": "取當期供需與公司原件",
+      "reason": "待核該方向產品或服務的實際缺口、供需證據與公司曝險。",
+      "value": null
+    },
+    {
+      "candidateCode": "1303",
+      "directionId": 19,
+      "field": "/factors/漲",
+      "nextEvidence": "取當期公司公告或合約原件",
+      "reason": "待核具名產品或服務的調價／合約及生效期間。",
+      "value": null
+    },
+    {
+      "candidateCode": "1303",
+      "directionId": 19,
+      "field": "/valuation",
+      "nextEvidence": "依原分支核 EPS／BVPS、倍數與同窗價",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "1303",
+      "directionId": 19,
+      "field": "/catalyst",
+      "nextEvidence": "官方公告、法說或具名交付事證取得後",
+      "reason": "缺 2027Q1 具名事件及日期與獲利傳導的逐欄判定。",
+      "value": null
+    },
+    {
+      "candidateCode": "1303",
+      "directionId": 19,
+      "field": "/headlineTemplate",
+      "nextEvidence": "四因子、估值及催化完成後",
+      "reason": "缺研究結論及對應的合法顯示欄位。",
+      "value": null
+    },
+    {
+      "candidateCode": "1303",
+      "directionId": 19,
+      "field": "/factors/財/validity",
+      "nextEvidence": "各股財報附註及後續補正核對後",
+      "reason": "須確認會計政策、重編、合併範圍、補正與最早重驗點。",
+      "value": null
+    },
+    {
+      "candidateCode": "1303",
+      "directionId": 19,
+      "field": "/independentReview",
+      "nextEvidence": "研究完整後由獨立覆核者留具名原件",
+      "reason": "尚缺非取證者從發行者原件核實的同版逐欄審查。",
+      "value": null
+    },
+    {
+      "candidateCode": "1303",
+      "directionId": 19,
+      "field": "/researchApproval/approvedAt",
+      "nextEvidence": "內容審查後依 P4 採用鏈",
+      "reason": "RS-38 核准名單與方向，研究切片尚缺確定採用。",
+      "value": null
+    },
+    {
+      "candidateCode": "1303",
+      "directionId": 19,
+      "field": "/researchApproval/effectiveFrom",
+      "nextEvidence": "有效期交集與確定採用備妥後",
+      "reason": "尚無逐股確定生效日。",
+      "value": null
+    },
+    {
+      "candidateCode": "1303",
+      "directionId": 19,
+      "field": "/availableAt",
+      "nextEvidence": "取必需來源、研究交件及覆核可用時間最大值",
+      "reason": "完整研究版完成、逐欄來源與獨立覆核時間尚未齊。",
+      "value": null
+    },
+    {
+      "candidateCode": "1303",
+      "directionId": 19,
+      "field": "/peerDependencies",
+      "nextEvidence": "同窗估值完成後明列依賴或確認無依賴",
+      "reason": "尚未核估值分支是否需要同業，或固定同業依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "1301",
+      "directionId": 19,
+      "field": "/qualification/validUntil",
+      "nextEvidence": "影子資料凍結前",
+      "reason": "須複查業務及上市櫃身分，並固定業務來源的有效期。",
+      "value": null
+    },
+    {
+      "candidateCode": "1301",
+      "directionId": 19,
+      "field": "/factors/轉",
+      "nextEvidence": "取具名新引擎及財務影響原件",
+      "reason": "公司業務資格原件不足以確認新引擎是否改變營收或本業獲利。",
+      "value": null
+    },
+    {
+      "candidateCode": "1301",
+      "directionId": 19,
+      "field": "/factors/缺",
+      "nextEvidence": "取當期供需與公司原件",
+      "reason": "待核該方向產品或服務的實際缺口、供需證據與公司曝險。",
+      "value": null
+    },
+    {
+      "candidateCode": "1301",
+      "directionId": 19,
+      "field": "/factors/漲",
+      "nextEvidence": "取當期公司公告或合約原件",
+      "reason": "待核具名產品或服務的調價／合約及生效期間。",
+      "value": null
+    },
+    {
+      "candidateCode": "1301",
+      "directionId": 19,
+      "field": "/valuation",
+      "nextEvidence": "依原分支核 EPS／BVPS、倍數與同窗價",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "1301",
+      "directionId": 19,
+      "field": "/catalyst",
+      "nextEvidence": "官方公告、法說或具名交付事證取得後",
+      "reason": "缺 2027Q1 具名事件及日期與獲利傳導的逐欄判定。",
+      "value": null
+    },
+    {
+      "candidateCode": "1301",
+      "directionId": 19,
+      "field": "/headlineTemplate",
+      "nextEvidence": "四因子、估值及催化完成後",
+      "reason": "缺研究結論及對應的合法顯示欄位。",
+      "value": null
+    },
+    {
+      "candidateCode": "1301",
+      "directionId": 19,
+      "field": "/factors/財/validity",
+      "nextEvidence": "各股財報附註及後續補正核對後",
+      "reason": "須確認會計政策、重編、合併範圍、補正與最早重驗點。",
+      "value": null
+    },
+    {
+      "candidateCode": "1301",
+      "directionId": 19,
+      "field": "/independentReview",
+      "nextEvidence": "研究完整後由獨立覆核者留具名原件",
+      "reason": "尚缺非取證者從發行者原件核實的同版逐欄審查。",
+      "value": null
+    },
+    {
+      "candidateCode": "1301",
+      "directionId": 19,
+      "field": "/researchApproval/approvedAt",
+      "nextEvidence": "內容審查後依 P4 採用鏈",
+      "reason": "RS-38 核准名單與方向，研究切片尚缺確定採用。",
+      "value": null
+    },
+    {
+      "candidateCode": "1301",
+      "directionId": 19,
+      "field": "/researchApproval/effectiveFrom",
+      "nextEvidence": "有效期交集與確定採用備妥後",
+      "reason": "尚無逐股確定生效日。",
+      "value": null
+    },
+    {
+      "candidateCode": "1301",
+      "directionId": 19,
+      "field": "/availableAt",
+      "nextEvidence": "取必需來源、研究交件及覆核可用時間最大值",
+      "reason": "完整研究版完成、逐欄來源與獨立覆核時間尚未齊。",
+      "value": null
+    },
+    {
+      "candidateCode": "1301",
+      "directionId": 19,
+      "field": "/peerDependencies",
+      "nextEvidence": "同窗估值完成後明列依賴或確認無依賴",
+      "reason": "尚未核估值分支是否需要同業，或固定同業依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "3491",
+      "directionId": 20,
+      "field": "/qualification/validUntil",
+      "nextEvidence": "影子資料凍結前",
+      "reason": "須複查業務及上市櫃身分，並固定業務來源的有效期。",
+      "value": null
+    },
+    {
+      "candidateCode": "3491",
+      "directionId": 20,
+      "field": "/factors/轉",
+      "nextEvidence": "取具名新引擎及財務影響原件",
+      "reason": "公司業務資格原件不足以確認新引擎是否改變營收或本業獲利。",
+      "value": null
+    },
+    {
+      "candidateCode": "3491",
+      "directionId": 20,
+      "field": "/factors/缺",
+      "nextEvidence": "取當期供需與公司原件",
+      "reason": "待核該方向產品或服務的實際缺口、供需證據與公司曝險。",
+      "value": null
+    },
+    {
+      "candidateCode": "3491",
+      "directionId": 20,
+      "field": "/factors/漲",
+      "nextEvidence": "取當期公司公告或合約原件",
+      "reason": "待核具名產品或服務的調價／合約及生效期間。",
+      "value": null
+    },
+    {
+      "candidateCode": "3491",
+      "directionId": 20,
+      "field": "/valuation",
+      "nextEvidence": "依原分支核 EPS／BVPS、倍數與同窗價",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "3491",
+      "directionId": 20,
+      "field": "/catalyst",
+      "nextEvidence": "官方公告、法說或具名交付事證取得後",
+      "reason": "缺 2027Q1 具名事件及日期與獲利傳導的逐欄判定。",
+      "value": null
+    },
+    {
+      "candidateCode": "3491",
+      "directionId": 20,
+      "field": "/headlineTemplate",
+      "nextEvidence": "四因子、估值及催化完成後",
+      "reason": "缺研究結論及對應的合法顯示欄位。",
+      "value": null
+    },
+    {
+      "candidateCode": "3491",
+      "directionId": 20,
+      "field": "/factors/財/validity",
+      "nextEvidence": "各股財報附註及後續補正核對後",
+      "reason": "須確認會計政策、重編、合併範圍、補正與最早重驗點。",
+      "value": null
+    },
+    {
+      "candidateCode": "3491",
+      "directionId": 20,
+      "field": "/independentReview",
+      "nextEvidence": "研究完整後由獨立覆核者留具名原件",
+      "reason": "尚缺非取證者從發行者原件核實的同版逐欄審查。",
+      "value": null
+    },
+    {
+      "candidateCode": "3491",
+      "directionId": 20,
+      "field": "/researchApproval/approvedAt",
+      "nextEvidence": "內容審查後依 P4 採用鏈",
+      "reason": "RS-38 核准名單與方向，研究切片尚缺確定採用。",
+      "value": null
+    },
+    {
+      "candidateCode": "3491",
+      "directionId": 20,
+      "field": "/researchApproval/effectiveFrom",
+      "nextEvidence": "有效期交集與確定採用備妥後",
+      "reason": "尚無逐股確定生效日。",
+      "value": null
+    },
+    {
+      "candidateCode": "3491",
+      "directionId": 20,
+      "field": "/availableAt",
+      "nextEvidence": "取必需來源、研究交件及覆核可用時間最大值",
+      "reason": "完整研究版完成、逐欄來源與獨立覆核時間尚未齊。",
+      "value": null
+    },
+    {
+      "candidateCode": "3491",
+      "directionId": 20,
+      "field": "/peerDependencies",
+      "nextEvidence": "同窗估值完成後明列依賴或確認無依賴",
+      "reason": "尚未核估值分支是否需要同業，或固定同業依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "6285",
+      "directionId": 20,
+      "field": "/qualification/validUntil",
+      "nextEvidence": "影子資料凍結前",
+      "reason": "須複查業務及上市櫃身分，並固定業務來源的有效期。",
+      "value": null
+    },
+    {
+      "candidateCode": "6285",
+      "directionId": 20,
+      "field": "/factors/轉",
+      "nextEvidence": "取具名新引擎及財務影響原件",
+      "reason": "公司業務資格原件不足以確認新引擎是否改變營收或本業獲利。",
+      "value": null
+    },
+    {
+      "candidateCode": "6285",
+      "directionId": 20,
+      "field": "/factors/缺",
+      "nextEvidence": "取當期供需與公司原件",
+      "reason": "待核該方向產品或服務的實際缺口、供需證據與公司曝險。",
+      "value": null
+    },
+    {
+      "candidateCode": "6285",
+      "directionId": 20,
+      "field": "/factors/漲",
+      "nextEvidence": "取當期公司公告或合約原件",
+      "reason": "待核具名產品或服務的調價／合約及生效期間。",
+      "value": null
+    },
+    {
+      "candidateCode": "6285",
+      "directionId": 20,
+      "field": "/valuation",
+      "nextEvidence": "依原分支核 EPS／BVPS、倍數與同窗價",
+      "reason": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "value": null
+    },
+    {
+      "candidateCode": "6285",
+      "directionId": 20,
+      "field": "/catalyst",
+      "nextEvidence": "官方公告、法說或具名交付事證取得後",
+      "reason": "缺 2027Q1 具名事件及日期與獲利傳導的逐欄判定。",
+      "value": null
+    },
+    {
+      "candidateCode": "6285",
+      "directionId": 20,
+      "field": "/headlineTemplate",
+      "nextEvidence": "四因子、估值及催化完成後",
+      "reason": "缺研究結論及對應的合法顯示欄位。",
+      "value": null
+    },
+    {
+      "candidateCode": "6285",
+      "directionId": 20,
+      "field": "/factors/財/validity",
+      "nextEvidence": "各股財報附註及後續補正核對後",
+      "reason": "須確認會計政策、重編、合併範圍、補正與最早重驗點。",
+      "value": null
+    },
+    {
+      "candidateCode": "6285",
+      "directionId": 20,
+      "field": "/independentReview",
+      "nextEvidence": "研究完整後由獨立覆核者留具名原件",
+      "reason": "尚缺非取證者從發行者原件核實的同版逐欄審查。",
+      "value": null
+    },
+    {
+      "candidateCode": "6285",
+      "directionId": 20,
+      "field": "/researchApproval/approvedAt",
+      "nextEvidence": "內容審查後依 P4 採用鏈",
+      "reason": "RS-38 核准名單與方向，研究切片尚缺確定採用。",
+      "value": null
+    },
+    {
+      "candidateCode": "6285",
+      "directionId": 20,
+      "field": "/researchApproval/effectiveFrom",
+      "nextEvidence": "有效期交集與確定採用備妥後",
+      "reason": "尚無逐股確定生效日。",
+      "value": null
+    },
+    {
+      "candidateCode": "6285",
+      "directionId": 20,
+      "field": "/availableAt",
+      "nextEvidence": "取必需來源、研究交件及覆核可用時間最大值",
+      "reason": "完整研究版完成、逐欄來源與獨立覆核時間尚未齊。",
+      "value": null
+    },
+    {
+      "candidateCode": "6285",
+      "directionId": 20,
+      "field": "/peerDependencies",
+      "nextEvidence": "同窗估值完成後明列依賴或確認無依賴",
+      "reason": "尚未核估值分支是否需要同業，或固定同業依賴。",
+      "value": null
+    }
+  ]
+}

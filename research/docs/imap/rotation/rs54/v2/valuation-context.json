@@ -1,0 +1,2758 @@
+{
+  "rows": [
+    {
+      "candidateCode": "3231",
+      "directionId": 1,
+      "filingSource": {
+        "availableAt": "2026-11-16T13:13:14.670313+00:00",
+        "dataPeriod": "2026Q3",
+        "fetchedAt": "2026-11-16T13:13:14.670313+00:00",
+        "firstObservedAt": "2026-11-16T13:13:14.670313+00:00",
+        "id": "financial-3231-2026Q3",
+        "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+        "originalSha256": "0d0fb44a4a1a01ceaceede18db1484d96bac6e011f39246fcd0bf4e2c6184d26",
+        "publishedAt": null,
+        "rawRef": {
+          "path": "research/docs/imap/rotation/rs53/originals/financial-3231-2026Q3-0d0fb44a4a1a01ce.html.gz",
+          "sha256": "c52d7461630105379954ec2c339eca78eadb1ea8b54a0e196c993b55d65deb46"
+        },
+        "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3231&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+        "validUntil": null
+      },
+      "nextEvidence": "核同窗模型 EPS、稀釋及可比倍數。",
+      "observedMarket": {
+        "dataPeriod": "2026-11-20",
+        "marketPb": "1.89",
+        "marketPe": "9.88",
+        "row": [
+          "3231",
+          "緯創",
+          "147.00",
+          "3.74",
+          "114",
+          "9.88",
+          "1.89",
+          "115/3"
+        ],
+        "sourceId": "market-twse-pe"
+      },
+      "reportedEps": [
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-3231-2026Q3",
+          "unit": "TWD/share",
+          "value": "5.74"
+        },
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-3231-2026Q3",
+          "unit": "TWD/share",
+          "value": "5.32"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-3231-2026Q3",
+          "unit": "TWD/share",
+          "value": "13.54"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-3231-2026Q3",
+          "unit": "TWD/share",
+          "value": "12.55"
+        }
+      ],
+      "sameWindowValuation": null,
+      "scope": "consolidated"
+    },
+    {
+      "candidateCode": "2382",
+      "directionId": 1,
+      "filingSource": {
+        "availableAt": "2026-11-20T19:07:25.470367+00:00",
+        "dataPeriod": "2026Q3",
+        "fetchedAt": "2026-11-20T19:07:25.470367+00:00",
+        "firstObservedAt": "2026-11-20T19:07:25.470367+00:00",
+        "id": "financial-2382-2026Q3",
+        "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+        "originalSha256": "02b1a7d7481042036b7b14c9d9faf8349deb8534934dc08937684b6651543d38",
+        "publishedAt": null,
+        "rawRef": {
+          "path": "research/docs/imap/rotation/rs53/originals/financial-2382-2026Q3-02b1a7d748104203.html.gz",
+          "sha256": "2cc4927757cc589f1f33836a7469eef49b5ab586a762c6b07868d124226f9741"
+        },
+        "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2382&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+        "validUntil": null
+      },
+      "nextEvidence": "核同窗模型 EPS、稀釋及可比倍數。",
+      "observedMarket": {
+        "dataPeriod": "2026-11-20",
+        "marketPb": "3.00",
+        "marketPe": "10.28",
+        "row": [
+          "2382",
+          "廣達",
+          "252.00",
+          "6.19",
+          "114",
+          "10.28",
+          "3.00",
+          "115/3"
+        ],
+        "sourceId": "market-twse-pe"
+      },
+      "reportedEps": [
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-2382-2026Q3",
+          "unit": "TWD/share",
+          "value": "7.08"
+        },
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-2382-2026Q3",
+          "unit": "TWD/share",
+          "value": "6.82"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-2382-2026Q3",
+          "unit": "TWD/share",
+          "value": "20.03"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-2382-2026Q3",
+          "unit": "TWD/share",
+          "value": "19.12"
+        }
+      ],
+      "sameWindowValuation": null,
+      "scope": "consolidated"
+    },
+    {
+      "candidateCode": "2345",
+      "directionId": 2,
+      "filingSource": {
+        "availableAt": "2026-11-16T13:13:28.473314+00:00",
+        "dataPeriod": "2026Q3",
+        "fetchedAt": "2026-11-16T13:13:28.473314+00:00",
+        "firstObservedAt": "2026-11-16T13:13:28.473314+00:00",
+        "id": "financial-2345-2026Q3",
+        "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+        "originalSha256": "e2de69d5fbf6bcee92bb07bbe964c389c610b601b90aea4bc7528a988d3369f1",
+        "publishedAt": null,
+        "rawRef": {
+          "path": "research/docs/imap/rotation/rs53/originals/financial-2345-2026Q3-e2de69d5fbf6bcee.html.gz",
+          "sha256": "6f4f5a71b32f7b93ea06f50d3984ba520729575c1700499a6389e3f3cee52f04"
+        },
+        "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2345&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+        "validUntil": null
+      },
+      "nextEvidence": "核同窗模型 EPS、稀釋及可比倍數。",
+      "observedMarket": {
+        "dataPeriod": "2026-11-20",
+        "marketPb": "8.38",
+        "marketPe": "16.84",
+        "row": [
+          "2345",
+          "智邦",
+          "1,230.00",
+          "1.22",
+          "114",
+          "16.84",
+          "8.38",
+          "115/3"
+        ],
+        "sourceId": "market-twse-pe"
+      },
+      "reportedEps": [
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-2345-2026Q3",
+          "unit": "TWD/share",
+          "value": "23.39"
+        },
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-2345-2026Q3",
+          "unit": "TWD/share",
+          "value": "23.27"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-2345-2026Q3",
+          "unit": "TWD/share",
+          "value": "58.09"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-2345-2026Q3",
+          "unit": "TWD/share",
+          "value": "57.72"
+        }
+      ],
+      "sameWindowValuation": null,
+      "scope": "consolidated"
+    },
+    {
+      "candidateCode": "3380",
+      "directionId": 2,
+      "filingSource": {
+        "availableAt": "2026-11-20T19:07:32.438152+00:00",
+        "dataPeriod": "2026Q3",
+        "fetchedAt": "2026-11-20T19:07:32.438152+00:00",
+        "firstObservedAt": "2026-11-20T19:07:32.438152+00:00",
+        "id": "financial-3380-2026Q3",
+        "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+        "originalSha256": "7e978c192053c115da2b0a73ba7cabd37ad1b2363a3f63eb4a55021f5d1932d6",
+        "publishedAt": null,
+        "rawRef": {
+          "path": "research/docs/imap/rotation/rs53/originals/financial-3380-2026Q3-7e978c192053c115.html.gz",
+          "sha256": "d9eb7259e0e06a964f23b8ea791e69439664683ab1fa54b93f326cb52528378f"
+        },
+        "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3380&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+        "validUntil": null
+      },
+      "nextEvidence": "核同窗模型 EPS、稀釋及可比倍數。",
+      "observedMarket": {
+        "dataPeriod": "2026-11-20",
+        "marketPb": "1.43",
+        "marketPe": "186.54",
+        "row": [
+          "3380",
+          "明泰",
+          "24.25",
+          "2.06",
+          "114",
+          "186.54",
+          "1.43",
+          "115/3"
+        ],
+        "sourceId": "market-twse-pe"
+      },
+      "reportedEps": [
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-3380-2026Q3",
+          "unit": "TWD/share",
+          "value": "0.00"
+        },
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-3380-2026Q3",
+          "unit": "TWD/share",
+          "value": "0.00"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-3380-2026Q3",
+          "unit": "TWD/share",
+          "value": "0.11"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-3380-2026Q3",
+          "unit": "TWD/share",
+          "value": "0.11"
+        }
+      ],
+      "sameWindowValuation": null,
+      "scope": "consolidated"
+    },
+    {
+      "candidateCode": "3017",
+      "directionId": 3,
+      "filingSource": {
+        "availableAt": "2026-11-16T13:13:38.693047+00:00",
+        "dataPeriod": "2026Q3",
+        "fetchedAt": "2026-11-16T13:13:38.693047+00:00",
+        "firstObservedAt": "2026-11-16T13:13:38.693047+00:00",
+        "id": "financial-3017-2026Q3",
+        "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+        "originalSha256": "48e94c5277161fb5282eee228ee0b57c4ed2733ca818ae3ad50378bc8082f1bb",
+        "publishedAt": null,
+        "rawRef": {
+          "path": "research/docs/imap/rotation/rs53/originals/financial-3017-2026Q3-48e94c5277161fb5.html.gz",
+          "sha256": "e6dffabe11365a2df0d6e4cb780a202482cb6563ff118eaafd9302bfc46a06c4"
+        },
+        "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3017&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+        "validUntil": null
+      },
+      "nextEvidence": "核同窗模型 EPS、稀釋及可比倍數。",
+      "observedMarket": {
+        "dataPeriod": "2026-11-20",
+        "marketPb": "12.93",
+        "marketPe": "24.38",
+        "row": [
+          "3017",
+          "奇鋐",
+          "2,205.00",
+          "0.95",
+          "114",
+          "24.38",
+          "12.93",
+          "115/3"
+        ],
+        "sourceId": "market-twse-pe"
+      },
+      "reportedEps": [
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-3017-2026Q3",
+          "unit": "TWD/share",
+          "value": "29.32"
+        },
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-3017-2026Q3",
+          "unit": "TWD/share",
+          "value": "29.09"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-3017-2026Q3",
+          "unit": "TWD/share",
+          "value": "73.86"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-3017-2026Q3",
+          "unit": "TWD/share",
+          "value": "72.82"
+        }
+      ],
+      "sameWindowValuation": null,
+      "scope": "consolidated"
+    },
+    {
+      "candidateCode": "3324",
+      "directionId": 3,
+      "filingSource": {
+        "availableAt": "2026-11-20T19:07:27.773053+00:00",
+        "dataPeriod": "2026Q3",
+        "fetchedAt": "2026-11-20T19:07:27.773053+00:00",
+        "firstObservedAt": "2026-11-20T19:07:27.773053+00:00",
+        "id": "financial-3324-2026Q3",
+        "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+        "originalSha256": "383db63e32236081b56c78da0f15b57cd0f1eeb26bf21e2ca0c46a2e3b6985fd",
+        "publishedAt": null,
+        "rawRef": {
+          "path": "research/docs/imap/rotation/rs53/originals/financial-3324-2026Q3-383db63e32236081.html.gz",
+          "sha256": "f711d350f3e8ab455e2384f45a3a5b10a6ae7229016d975133f5d1510d310807"
+        },
+        "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3324&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+        "validUntil": null
+      },
+      "nextEvidence": "核同窗模型 EPS、稀釋及可比倍數。",
+      "observedMarket": {
+        "dataPeriod": "2026-11-20",
+        "marketPb": "4.97",
+        "marketPe": "17.84",
+        "row": [
+          "3324",
+          "雙鴻",
+          "17.84",
+          "11.90330569",
+          "114",
+          "1.50",
+          "4.97"
+        ],
+        "sourceId": "market-tpex-pe"
+      },
+      "reportedEps": [
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-3324-2026Q3",
+          "unit": "TWD/share",
+          "value": "11.59"
+        },
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-3324-2026Q3",
+          "unit": "TWD/share",
+          "value": "11.07"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-3324-2026Q3",
+          "unit": "TWD/share",
+          "value": "34.59"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-3324-2026Q3",
+          "unit": "TWD/share",
+          "value": "33.03"
+        }
+      ],
+      "sameWindowValuation": null,
+      "scope": "consolidated"
+    },
+    {
+      "candidateCode": "2344",
+      "directionId": 4,
+      "filingSource": {
+        "availableAt": "2026-11-16T13:13:49.214857+00:00",
+        "dataPeriod": "2026Q3",
+        "fetchedAt": "2026-11-16T13:13:49.214857+00:00",
+        "firstObservedAt": "2026-11-16T13:13:49.214857+00:00",
+        "id": "financial-2344-2026Q3",
+        "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+        "originalSha256": "cdb1cbe91a50ff3f3f9cd2e0400ad688abab47264f90a787ebf199de3a9cda34",
+        "publishedAt": null,
+        "rawRef": {
+          "path": "research/docs/imap/rotation/rs53/originals/financial-2344-2026Q3-cdb1cbe91a50ff3f.html.gz",
+          "sha256": "4b94583527682fcb64c64f518a34609a1209153cd972ef531ff5f3f00cd4a266"
+        },
+        "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2344&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+        "validUntil": null
+      },
+      "nextEvidence": "核同窗模型 EPS、稀釋及可比倍數。",
+      "observedMarket": {
+        "dataPeriod": "2026-11-20",
+        "marketPb": "1.94",
+        "marketPe": "5.75",
+        "row": [
+          "2344",
+          "華邦電",
+          "89.20",
+          "0.56",
+          "114",
+          "5.75",
+          "1.94",
+          "115/3"
+        ],
+        "sourceId": "market-twse-pe"
+      },
+      "reportedEps": [
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-2344-2026Q3",
+          "unit": "TWD/share",
+          "value": "7.58"
+        },
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-2344-2026Q3",
+          "unit": "TWD/share",
+          "value": "7.49"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-2344-2026Q3",
+          "unit": "TWD/share",
+          "value": "15.32"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-2344-2026Q3",
+          "unit": "TWD/share",
+          "value": "15.24"
+        }
+      ],
+      "sameWindowValuation": null,
+      "scope": "consolidated"
+    },
+    {
+      "candidateCode": "2337",
+      "directionId": 4,
+      "filingSource": {
+        "availableAt": "2026-11-20T19:07:34.372585+00:00",
+        "dataPeriod": "2026Q3",
+        "fetchedAt": "2026-11-20T19:07:34.372585+00:00",
+        "firstObservedAt": "2026-11-20T19:07:34.372585+00:00",
+        "id": "financial-2337-2026Q3",
+        "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+        "originalSha256": "9801fecebbef033960f5de383fe75815570de4a7afe5d445ae5336e7b061e497",
+        "publishedAt": null,
+        "rawRef": {
+          "path": "research/docs/imap/rotation/rs53/originals/financial-2337-2026Q3-9801fecebbef0339.html.gz",
+          "sha256": "241744ec72d3e9495b8f17177ec039db460f03face94050dd70ff83b0bdc3689"
+        },
+        "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2337&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+        "validUntil": null
+      },
+      "nextEvidence": "核同窗模型 EPS、稀釋及可比倍數。",
+      "observedMarket": {
+        "dataPeriod": "2026-11-20",
+        "marketPb": "1.59",
+        "marketPe": "5.80",
+        "row": [
+          "2337",
+          "旺宏",
+          "58.90",
+          "0.00",
+          "114",
+          "5.80",
+          "1.59",
+          "115/3"
+        ],
+        "sourceId": "market-twse-pe"
+      },
+      "reportedEps": [
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-2337-2026Q3",
+          "unit": "TWD/share",
+          "value": "5.52"
+        },
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-2337-2026Q3",
+          "unit": "TWD/share",
+          "value": "5.42"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-2337-2026Q3",
+          "unit": "TWD/share",
+          "value": "10.34"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-2337-2026Q3",
+          "unit": "TWD/share",
+          "value": "10.13"
+        }
+      ],
+      "sameWindowValuation": null,
+      "scope": "consolidated"
+    },
+    {
+      "candidateCode": "6213",
+      "directionId": 5,
+      "filingSource": {
+        "availableAt": "2026-11-16T13:13:53.274290+00:00",
+        "dataPeriod": "2026Q3",
+        "fetchedAt": "2026-11-16T13:13:53.274290+00:00",
+        "firstObservedAt": "2026-11-16T13:13:53.274290+00:00",
+        "id": "financial-6213-2026Q3",
+        "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+        "originalSha256": "65413f43c45d6ba0b78c9146e6d892e96202f5cdafd7de731af84441e9a00d1e",
+        "publishedAt": null,
+        "rawRef": {
+          "path": "research/docs/imap/rotation/rs53/originals/financial-6213-2026Q3-65413f43c45d6ba0.html.gz",
+          "sha256": "99736f68589a1739c8e5908e82f50d21f6aaffaca695a3b4ba4135a1928213be"
+        },
+        "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6213&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+        "validUntil": null
+      },
+      "nextEvidence": "核同窗模型 EPS、稀釋及可比倍數。",
+      "observedMarket": {
+        "dataPeriod": "2026-11-20",
+        "marketPb": "4.99",
+        "marketPe": "25.45",
+        "row": [
+          "6213",
+          "聯茂",
+          "355.50",
+          "0.84",
+          "114",
+          "25.45",
+          "4.99",
+          "115/3"
+        ],
+        "sourceId": "market-twse-pe"
+      },
+      "reportedEps": [
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-6213-2026Q3",
+          "unit": "TWD/share",
+          "value": "8.41"
+        },
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-6213-2026Q3",
+          "unit": "TWD/share",
+          "value": "8.41"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-6213-2026Q3",
+          "unit": "TWD/share",
+          "value": "12.80"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-6213-2026Q3",
+          "unit": "TWD/share",
+          "value": "12.78"
+        }
+      ],
+      "sameWindowValuation": null,
+      "scope": "consolidated"
+    },
+    {
+      "candidateCode": "2383",
+      "directionId": 5,
+      "filingSource": {
+        "availableAt": "2026-11-20T19:07:36.456141+00:00",
+        "dataPeriod": "2026Q3",
+        "fetchedAt": "2026-11-20T19:07:36.456141+00:00",
+        "firstObservedAt": "2026-11-20T19:07:36.456141+00:00",
+        "id": "financial-2383-2026Q3",
+        "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+        "originalSha256": "4390b0f91718fe012f85b1154522d6f44aea7b5298189f17617cd13d99760c17",
+        "publishedAt": null,
+        "rawRef": {
+          "path": "research/docs/imap/rotation/rs53/originals/financial-2383-2026Q3-4390b0f91718fe01.html.gz",
+          "sha256": "6ec04613c4df1cb9b3eaf80807fb9edb1c0d555d846c95f12fe59688377e0dc0"
+        },
+        "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2383&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+        "validUntil": null
+      },
+      "nextEvidence": "核同窗模型 EPS、稀釋及可比倍數。",
+      "observedMarket": {
+        "dataPeriod": "2026-11-20",
+        "marketPb": "13.71",
+        "marketPe": "30.10",
+        "row": [
+          "2383",
+          "台光電",
+          "2,810.00",
+          "0.89",
+          "114",
+          "30.10",
+          "13.71",
+          "115/3"
+        ],
+        "sourceId": "market-twse-pe"
+      },
+      "reportedEps": [
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-2383-2026Q3",
+          "unit": "TWD/share",
+          "value": "40.47"
+        },
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-2383-2026Q3",
+          "unit": "TWD/share",
+          "value": "40.44"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-2383-2026Q3",
+          "unit": "TWD/share",
+          "value": "82.92"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-2383-2026Q3",
+          "unit": "TWD/share",
+          "value": "82.86"
+        }
+      ],
+      "sameWindowValuation": null,
+      "scope": "consolidated"
+    },
+    {
+      "candidateCode": "6442",
+      "directionId": 6,
+      "filingSource": {
+        "availableAt": "2026-11-16T13:13:58.766619+00:00",
+        "dataPeriod": "2026Q3",
+        "fetchedAt": "2026-11-16T13:13:58.766619+00:00",
+        "firstObservedAt": "2026-11-16T13:13:58.766619+00:00",
+        "id": "financial-6442-2026Q3",
+        "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+        "originalSha256": "25cf746d4795fd3392b9e0ede03a56def90c5278a6801ee46a533ceeb6274ebb",
+        "publishedAt": null,
+        "rawRef": {
+          "path": "research/docs/imap/rotation/rs53/originals/financial-6442-2026Q3-25cf746d4795fd33.html.gz",
+          "sha256": "ec322d17232e5fc67e0549f6a78207c54eeba54fed23df9444e65c769894e774"
+        },
+        "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6442&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+        "validUntil": null
+      },
+      "nextEvidence": "核同窗模型 EPS、稀釋及可比倍數。",
+      "observedMarket": {
+        "dataPeriod": "2026-11-20",
+        "marketPb": "4.58",
+        "marketPe": "20.12",
+        "row": [
+          "6442",
+          "光聖",
+          "864.00",
+          "1.30",
+          "114",
+          "20.12",
+          "4.58",
+          "115/3"
+        ],
+        "sourceId": "market-twse-pe"
+      },
+      "reportedEps": [
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-6442-2026Q3",
+          "unit": "TWD/share",
+          "value": "15.69"
+        },
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-6442-2026Q3",
+          "unit": "TWD/share",
+          "value": "15.60"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-6442-2026Q3",
+          "unit": "TWD/share",
+          "value": "34.90"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-6442-2026Q3",
+          "unit": "TWD/share",
+          "value": "34.15"
+        }
+      ],
+      "sameWindowValuation": null,
+      "scope": "consolidated"
+    },
+    {
+      "candidateCode": "3363",
+      "directionId": 6,
+      "filingSource": {
+        "availableAt": "2026-11-20T19:07:38.018856+00:00",
+        "dataPeriod": "2026Q3",
+        "fetchedAt": "2026-11-20T19:07:38.018856+00:00",
+        "firstObservedAt": "2026-11-20T19:07:38.018856+00:00",
+        "id": "financial-3363-2026Q3",
+        "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+        "originalSha256": "3189ae8b33946eee9b9916010a37e881a2a622e997523f7528e8fa58d0d993a0",
+        "publishedAt": null,
+        "rawRef": {
+          "path": "research/docs/imap/rotation/rs53/originals/financial-3363-2026Q3-3189ae8b33946eee.html.gz",
+          "sha256": "2a1c70928b1cc207bd3f3a64907a18229737769a43316a8489566758b618bae1"
+        },
+        "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3363&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+        "validUntil": null
+      },
+      "nextEvidence": "核同窗模型 EPS、稀釋及可比倍數。",
+      "observedMarket": {
+        "dataPeriod": "2026-11-20",
+        "marketPb": "5.10",
+        "marketPe": "N/A",
+        "row": [
+          "3363",
+          "上詮",
+          "N/A",
+          "0.00000000",
+          "114",
+          "0.00",
+          "5.10"
+        ],
+        "sourceId": "market-tpex-pe"
+      },
+      "reportedEps": [
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-3363-2026Q3",
+          "unit": "TWD/share",
+          "value": "-0.06"
+        },
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-3363-2026Q3",
+          "unit": "TWD/share",
+          "value": "-0.06"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-3363-2026Q3",
+          "unit": "TWD/share",
+          "value": "-1.24"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-3363-2026Q3",
+          "unit": "TWD/share",
+          "value": "-1.24"
+        }
+      ],
+      "sameWindowValuation": null,
+      "scope": "consolidated"
+    },
+    {
+      "candidateCode": "3661",
+      "directionId": 7,
+      "filingSource": {
+        "availableAt": "2026-11-16T13:14:05.681702+00:00",
+        "dataPeriod": "2026Q3",
+        "fetchedAt": "2026-11-16T13:14:05.681702+00:00",
+        "firstObservedAt": "2026-11-16T13:14:05.681702+00:00",
+        "id": "financial-3661-2026Q3",
+        "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+        "originalSha256": "dd862680c4ed6de750dd5609fdd90610cf234f8491f6e376a56e860d07ffd33b",
+        "publishedAt": null,
+        "rawRef": {
+          "path": "research/docs/imap/rotation/rs53/originals/financial-3661-2026Q3-dd862680c4ed6de7.html.gz",
+          "sha256": "50fa05ad2a179030f63e25c421bd7cc68657600fc82ca0d67afadda01a3f14df"
+        },
+        "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3661&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+        "validUntil": null
+      },
+      "nextEvidence": "核同窗模型 EPS、稀釋及可比倍數。",
+      "observedMarket": {
+        "dataPeriod": "2026-11-20",
+        "marketPb": "4.39",
+        "marketPe": "35.86",
+        "row": [
+          "3661",
+          "世芯-KY",
+          "3,240.00",
+          "1.00",
+          "114",
+          "35.86",
+          "4.39",
+          "115/3"
+        ],
+        "sourceId": "market-twse-pe"
+      },
+      "reportedEps": [
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-3661-2026Q3",
+          "unit": "TWD/share",
+          "value": "37.68"
+        },
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-3661-2026Q3",
+          "unit": "TWD/share",
+          "value": "37.18"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-3661-2026Q3",
+          "unit": "TWD/share",
+          "value": "75.94"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-3661-2026Q3",
+          "unit": "TWD/share",
+          "value": "72.12"
+        }
+      ],
+      "sameWindowValuation": null,
+      "scope": "consolidated"
+    },
+    {
+      "candidateCode": "3443",
+      "directionId": 7,
+      "filingSource": {
+        "availableAt": "2026-11-20T19:07:39.525996+00:00",
+        "dataPeriod": "2026Q3",
+        "fetchedAt": "2026-11-20T19:07:39.525996+00:00",
+        "firstObservedAt": "2026-11-20T19:07:39.525996+00:00",
+        "id": "financial-3443-2026Q3",
+        "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+        "originalSha256": "a8f79b389320fbbb65368418ab9da32213060209b1e17a546dcfd4ab48d80791",
+        "publishedAt": null,
+        "rawRef": {
+          "path": "research/docs/imap/rotation/rs53/originals/financial-3443-2026Q3-a8f79b389320fbbb.html.gz",
+          "sha256": "a652157f4d1b46f1c89c198c174d212646eb6b0f99e18d364e7dccbe48b71c8d"
+        },
+        "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3443&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+        "validUntil": null
+      },
+      "nextEvidence": "核同窗模型 EPS、稀釋及可比倍數。",
+      "observedMarket": {
+        "dataPeriod": "2026-11-20",
+        "marketPb": "46.00",
+        "marketPe": "109.09",
+        "row": [
+          "3443",
+          "創意",
+          "5,400.00",
+          "0.37",
+          "114",
+          "109.09",
+          "46.00",
+          "115/3"
+        ],
+        "sourceId": "market-twse-pe"
+      },
+      "reportedEps": [
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-3443-2026Q3",
+          "unit": "TWD/share",
+          "value": "16.95"
+        },
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-3443-2026Q3",
+          "unit": "TWD/share",
+          "value": "16.93"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-3443-2026Q3",
+          "unit": "TWD/share",
+          "value": "40.84"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-3443-2026Q3",
+          "unit": "TWD/share",
+          "value": "40.78"
+        }
+      ],
+      "sameWindowValuation": null,
+      "scope": "consolidated"
+    },
+    {
+      "candidateCode": "6781",
+      "directionId": 8,
+      "filingSource": {
+        "availableAt": "2026-11-16T13:14:10.768551+00:00",
+        "dataPeriod": "2026Q3",
+        "fetchedAt": "2026-11-16T13:14:10.768551+00:00",
+        "firstObservedAt": "2026-11-16T13:14:10.768551+00:00",
+        "id": "financial-6781-2026Q3",
+        "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+        "originalSha256": "3150f953c3ec6e4db8f6e017ec7f5a495ad830d46f1cb85ca1c87741ab3fce3d",
+        "publishedAt": null,
+        "rawRef": {
+          "path": "research/docs/imap/rotation/rs53/originals/financial-6781-2026Q3-3150f953c3ec6e4d.html.gz",
+          "sha256": "39299a38dd22f49fad40b74e2b22da21b110f14d5defd76ae98637357afb7036"
+        },
+        "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6781&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+        "validUntil": null
+      },
+      "nextEvidence": "核同窗模型 EPS、稀釋及可比倍數。",
+      "observedMarket": {
+        "dataPeriod": "2026-11-20",
+        "marketPb": "2.68",
+        "marketPe": "12.85",
+        "row": [
+          "6781",
+          "AES-KY",
+          "584.00",
+          "3.27",
+          "114",
+          "12.85",
+          "2.68",
+          "115/3"
+        ],
+        "sourceId": "market-twse-pe"
+      },
+      "reportedEps": [
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-6781-2026Q3",
+          "unit": "TWD/share",
+          "value": "12.50"
+        },
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-6781-2026Q3",
+          "unit": "TWD/share",
+          "value": "12.48"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-6781-2026Q3",
+          "unit": "TWD/share",
+          "value": "35.95"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-6781-2026Q3",
+          "unit": "TWD/share",
+          "value": "35.88"
+        }
+      ],
+      "sameWindowValuation": null,
+      "scope": "consolidated"
+    },
+    {
+      "candidateCode": "6121",
+      "directionId": 8,
+      "filingSource": {
+        "availableAt": "2026-11-20T19:07:41.057125+00:00",
+        "dataPeriod": "2026Q3",
+        "fetchedAt": "2026-11-20T19:07:41.057125+00:00",
+        "firstObservedAt": "2026-11-20T19:07:41.057125+00:00",
+        "id": "financial-6121-2026Q3",
+        "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+        "originalSha256": "fefce70cbc39ce2a2e95b85126b3ae713b1654d28b11456dd3c6d1cef36bef9e",
+        "publishedAt": null,
+        "rawRef": {
+          "path": "research/docs/imap/rotation/rs53/originals/financial-6121-2026Q3-fefce70cbc39ce2a.html.gz",
+          "sha256": "d99a99a835bb8fdcbe372eb14d1216457934333a156f95d6d2cb77be6b7cafa2"
+        },
+        "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6121&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+        "validUntil": null
+      },
+      "nextEvidence": "核同窗模型 EPS、稀釋及可比倍數。",
+      "observedMarket": {
+        "dataPeriod": "2026-11-20",
+        "marketPb": "1.24",
+        "marketPe": "8.62",
+        "row": [
+          "6121",
+          "新普",
+          "8.62",
+          "21.80000000",
+          "114",
+          "7.96",
+          "1.24"
+        ],
+        "sourceId": "market-tpex-pe"
+      },
+      "reportedEps": [
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-6121-2026Q3",
+          "unit": "TWD/share",
+          "value": "6.56"
+        },
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-6121-2026Q3",
+          "unit": "TWD/share",
+          "value": "6.54"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-6121-2026Q3",
+          "unit": "TWD/share",
+          "value": "22.45"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-6121-2026Q3",
+          "unit": "TWD/share",
+          "value": "22.38"
+        }
+      ],
+      "sameWindowValuation": null,
+      "scope": "consolidated"
+    },
+    {
+      "candidateCode": "1560",
+      "directionId": 9,
+      "filingSource": {
+        "availableAt": "2026-11-16T13:14:14.628433+00:00",
+        "dataPeriod": "2026Q3",
+        "fetchedAt": "2026-11-16T13:14:14.628433+00:00",
+        "firstObservedAt": "2026-11-16T13:14:14.628433+00:00",
+        "id": "financial-1560-2026Q3",
+        "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+        "originalSha256": "53308f8a98490efa4e7e42f441484f9514755d0c7a3dbc34825c7615f4803926",
+        "publishedAt": null,
+        "rawRef": {
+          "path": "research/docs/imap/rotation/rs53/originals/financial-1560-2026Q3-53308f8a98490efa.html.gz",
+          "sha256": "f62a661b9232e6da0d57344403eb8bf1c05341fb2690470b50c635ce7faf511e"
+        },
+        "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=1560&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+        "validUntil": null
+      },
+      "nextEvidence": "核同窗模型 EPS、稀釋及可比倍數。",
+      "observedMarket": {
+        "dataPeriod": "2026-11-20",
+        "marketPb": "7.62",
+        "marketPe": "39.15",
+        "row": [
+          "1560",
+          "中砂",
+          "523.00",
+          "0.94",
+          "114",
+          "39.15",
+          "7.62",
+          "115/3"
+        ],
+        "sourceId": "market-twse-pe"
+      },
+      "reportedEps": [
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-1560-2026Q3",
+          "unit": "TWD/share",
+          "value": "3.91"
+        },
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-1560-2026Q3",
+          "unit": "TWD/share",
+          "value": "3.83"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-1560-2026Q3",
+          "unit": "TWD/share",
+          "value": "10.35"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-1560-2026Q3",
+          "unit": "TWD/share",
+          "value": "10.14"
+        }
+      ],
+      "sameWindowValuation": null,
+      "scope": "consolidated"
+    },
+    {
+      "candidateCode": "8028",
+      "directionId": 9,
+      "filingSource": {
+        "availableAt": "2026-11-20T19:21:39.206385+00:00",
+        "dataPeriod": "2026Q3",
+        "fetchedAt": "2026-11-20T19:21:39.206385+00:00",
+        "firstObservedAt": "2026-11-20T19:21:39.206385+00:00",
+        "id": "A-8028-2026Q3",
+        "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+        "originalSha256": "ee3605d32f042a38ae937bf23eaea6c5ab46968ba5bb90f8bda6401891c4e62a",
+        "publishedAt": null,
+        "rawRef": {
+          "path": "research/docs/imap/rotation/rs53/originals/A-8028-2026Q3-ee3605d32f042a38.html.gz",
+          "sha256": "0c9b8f274893dc92371af1eb97a1adffd431d317c7bf96112ea659d120827ce7"
+        },
+        "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=8028&SYEAR=2026&SSEASON=3&REPORT_ID=A",
+        "validUntil": null
+      },
+      "nextEvidence": "核同窗模型 EPS、稀釋及可比倍數。",
+      "observedMarket": {
+        "dataPeriod": "2026-11-20",
+        "marketPb": "3.92",
+        "marketPe": "22.25",
+        "row": [
+          "8028",
+          "昇陽半導體",
+          "137.50",
+          "1.96",
+          "114",
+          "22.25",
+          "3.92",
+          "115/3"
+        ],
+        "sourceId": "market-twse-pe"
+      },
+      "reportedEps": [
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "basic",
+          "sourceId": "A-8028-2026Q3",
+          "unit": "TWD/share",
+          "value": "1.71"
+        },
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "A-8028-2026Q3",
+          "unit": "TWD/share",
+          "value": "1.69"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "basic",
+          "sourceId": "A-8028-2026Q3",
+          "unit": "TWD/share",
+          "value": "5.04"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "A-8028-2026Q3",
+          "unit": "TWD/share",
+          "value": "4.90"
+        }
+      ],
+      "sameWindowValuation": null,
+      "scope": "individual"
+    },
+    {
+      "candidateCode": "2330",
+      "directionId": 10,
+      "filingSource": {
+        "availableAt": "2026-11-16T13:14:20.055708+00:00",
+        "dataPeriod": "2026Q3",
+        "fetchedAt": "2026-11-16T13:14:20.055708+00:00",
+        "firstObservedAt": "2026-11-16T13:14:20.055708+00:00",
+        "id": "financial-2330-2026Q3",
+        "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+        "originalSha256": "78a7c45d3d3d8dd2bd4fc2d36ad196ba307ec979a31a651f5a239d38e5480bd2",
+        "publishedAt": null,
+        "rawRef": {
+          "path": "research/docs/imap/rotation/rs53/originals/financial-2330-2026Q3-78a7c45d3d3d8dd2.html.gz",
+          "sha256": "622818d68069ae2f9882cf410c820c9f8aad60b78ce54e41934542843712a161"
+        },
+        "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2330&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+        "validUntil": null
+      },
+      "nextEvidence": "核同窗模型 EPS、稀釋及可比倍數。",
+      "observedMarket": {
+        "dataPeriod": "2026-11-20",
+        "marketPb": "7.41",
+        "marketPe": "20.36",
+        "row": [
+          "2330",
+          "台積電",
+          "2,000.00",
+          "1.10",
+          "114",
+          "20.36",
+          "7.41",
+          "115/3"
+        ],
+        "sourceId": "market-twse-pe"
+      },
+      "reportedEps": [
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-2330-2026Q3",
+          "unit": "TWD/share",
+          "value": "29.43"
+        },
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-2330-2026Q3",
+          "unit": "TWD/share",
+          "value": "29.43"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-2330-2026Q3",
+          "unit": "TWD/share",
+          "value": "78.75"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-2330-2026Q3",
+          "unit": "TWD/share",
+          "value": "78.75"
+        }
+      ],
+      "sameWindowValuation": null,
+      "scope": "consolidated"
+    },
+    {
+      "candidateCode": "3711",
+      "directionId": 10,
+      "filingSource": {
+        "availableAt": "2026-11-20T19:07:43.933136+00:00",
+        "dataPeriod": "2026Q3",
+        "fetchedAt": "2026-11-20T19:07:43.933136+00:00",
+        "firstObservedAt": "2026-11-20T19:07:43.933136+00:00",
+        "id": "financial-3711-2026Q3",
+        "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+        "originalSha256": "a75e74420a3a040fb9cd39a7c3eb42a2d20048a47e8212d48e07ff0f979f4c3a",
+        "publishedAt": null,
+        "rawRef": {
+          "path": "research/docs/imap/rotation/rs53/originals/financial-3711-2026Q3-a75e74420a3a040f.html.gz",
+          "sha256": "2c9649eca827b630ebac7c98212962003547401175e5134f583ea0f9c6020f1b"
+        },
+        "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3711&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+        "validUntil": null
+      },
+      "nextEvidence": "核同窗模型 EPS、稀釋及可比倍數。",
+      "observedMarket": {
+        "dataPeriod": "2026-11-20",
+        "marketPb": "4.77",
+        "marketPe": "26.23",
+        "row": [
+          "3711",
+          "日月光投控",
+          "457.00",
+          "1.44",
+          "114",
+          "26.23",
+          "4.77",
+          "115/3"
+        ],
+        "sourceId": "market-twse-pe"
+      },
+      "reportedEps": [
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-3711-2026Q3",
+          "unit": "TWD/share",
+          "value": "6.13"
+        },
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-3711-2026Q3",
+          "unit": "TWD/share",
+          "value": "5.84"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-3711-2026Q3",
+          "unit": "TWD/share",
+          "value": "14.17"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-3711-2026Q3",
+          "unit": "TWD/share",
+          "value": "13.40"
+        }
+      ],
+      "sameWindowValuation": null,
+      "scope": "consolidated"
+    },
+    {
+      "candidateCode": "3037",
+      "directionId": 11,
+      "filingSource": {
+        "availableAt": "2026-11-16T13:14:32.965376+00:00",
+        "dataPeriod": "2026Q3",
+        "fetchedAt": "2026-11-16T13:14:32.965376+00:00",
+        "firstObservedAt": "2026-11-16T13:14:32.965376+00:00",
+        "id": "financial-3037-2026Q3",
+        "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+        "originalSha256": "f4fb0a2d057f0b41aa7a80ea3bc849666c6df4cbc726aebb1b5fddebf9512aef",
+        "publishedAt": null,
+        "rawRef": {
+          "path": "research/docs/imap/rotation/rs53/originals/financial-3037-2026Q3-f4fb0a2d057f0b41.html.gz",
+          "sha256": "1612708a06f310e555ddb298c7d209141a180a5ae2d05cc8db936c803257cd4d"
+        },
+        "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3037&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+        "validUntil": null
+      },
+      "nextEvidence": "核同窗模型 EPS、稀釋及可比倍數。",
+      "observedMarket": {
+        "dataPeriod": "2026-11-20",
+        "marketPb": "4.96",
+        "marketPe": "27.80",
+        "row": [
+          "3037",
+          "欣興",
+          "537.00",
+          "0.37",
+          "114",
+          "27.80",
+          "4.96",
+          "115/3"
+        ],
+        "sourceId": "market-twse-pe"
+      },
+      "reportedEps": [
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-3037-2026Q3",
+          "unit": "TWD/share",
+          "value": "6.36"
+        },
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-3037-2026Q3",
+          "unit": "TWD/share",
+          "value": "6.32"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-3037-2026Q3",
+          "unit": "TWD/share",
+          "value": "17.85"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-3037-2026Q3",
+          "unit": "TWD/share",
+          "value": "17.68"
+        }
+      ],
+      "sameWindowValuation": null,
+      "scope": "consolidated"
+    },
+    {
+      "candidateCode": "8046",
+      "directionId": 11,
+      "filingSource": {
+        "availableAt": "2026-11-20T19:07:29.631294+00:00",
+        "dataPeriod": "2026Q3",
+        "fetchedAt": "2026-11-20T19:07:29.631294+00:00",
+        "firstObservedAt": "2026-11-20T19:07:29.631294+00:00",
+        "id": "financial-8046-2026Q3",
+        "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+        "originalSha256": "02abc2539db9c3776ec607475947598c2798110f15eb1317a745a3176174a86b",
+        "publishedAt": null,
+        "rawRef": {
+          "path": "research/docs/imap/rotation/rs53/originals/financial-8046-2026Q3-02abc2539db9c377.html.gz",
+          "sha256": "342335c1d76a30d737711fb4118483a00c129f4fcf08aa0eccd7f06f29923b6d"
+        },
+        "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=8046&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+        "validUntil": null
+      },
+      "nextEvidence": "核同窗模型 EPS、稀釋及可比倍數。",
+      "observedMarket": {
+        "dataPeriod": "2026-11-20",
+        "marketPb": "7.69",
+        "marketPe": "50.36",
+        "row": [
+          "8046",
+          "南電",
+          "629.00",
+          "0.32",
+          "114",
+          "50.36",
+          "7.69",
+          "115/3"
+        ],
+        "sourceId": "market-twse-pe"
+      },
+      "reportedEps": [
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-8046-2026Q3",
+          "unit": "TWD/share",
+          "value": "5.10"
+        },
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-8046-2026Q3",
+          "unit": "TWD/share",
+          "value": "5.10"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-8046-2026Q3",
+          "unit": "TWD/share",
+          "value": "10.63"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-8046-2026Q3",
+          "unit": "TWD/share",
+          "value": "10.63"
+        }
+      ],
+      "sameWindowValuation": null,
+      "scope": "consolidated"
+    },
+    {
+      "candidateCode": "1519",
+      "directionId": 12,
+      "filingSource": {
+        "availableAt": "2026-11-16T13:14:42.181469+00:00",
+        "dataPeriod": "2026Q3",
+        "fetchedAt": "2026-11-16T13:14:42.181469+00:00",
+        "firstObservedAt": "2026-11-16T13:14:42.181469+00:00",
+        "id": "financial-1519-2026Q3",
+        "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+        "originalSha256": "7de9d570dfdbfdfd692bcb4123b830acfda8e6d4a60f773753a779681f776e13",
+        "publishedAt": null,
+        "rawRef": {
+          "path": "research/docs/imap/rotation/rs53/originals/financial-1519-2026Q3-7de9d570dfdbfdfd.html.gz",
+          "sha256": "c65b6ed7e10ea97dd7f693d69b00b172b1a6e5081660585d272ee3b313fd6b18"
+        },
+        "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=1519&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+        "validUntil": null
+      },
+      "nextEvidence": "核同窗模型 EPS、稀釋及可比倍數。",
+      "observedMarket": {
+        "dataPeriod": "2026-11-20",
+        "marketPb": "13.85",
+        "marketPe": "27.53",
+        "row": [
+          "1519",
+          "華城",
+          "421.50",
+          "2.85",
+          "114",
+          "27.53",
+          "13.85",
+          "115/3"
+        ],
+        "sourceId": "market-twse-pe"
+      },
+      "reportedEps": [
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-1519-2026Q3",
+          "unit": "TWD/share",
+          "value": "4.55"
+        },
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-1519-2026Q3",
+          "unit": "TWD/share",
+          "value": "4.54"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-1519-2026Q3",
+          "unit": "TWD/share",
+          "value": "10.48"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-1519-2026Q3",
+          "unit": "TWD/share",
+          "value": "10.46"
+        }
+      ],
+      "sameWindowValuation": null,
+      "scope": "consolidated"
+    },
+    {
+      "candidateCode": "1503",
+      "directionId": 12,
+      "filingSource": {
+        "availableAt": "2026-11-20T19:07:46.046355+00:00",
+        "dataPeriod": "2026Q3",
+        "fetchedAt": "2026-11-20T19:07:46.046355+00:00",
+        "firstObservedAt": "2026-11-20T19:07:46.046355+00:00",
+        "id": "financial-1503-2026Q3",
+        "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+        "originalSha256": "6ee3ee0624b89340082d3443fdd86897b966886b637ff9a99fea0a7acf9b76d0",
+        "publishedAt": null,
+        "rawRef": {
+          "path": "research/docs/imap/rotation/rs53/originals/financial-1503-2026Q3-6ee3ee0624b89340.html.gz",
+          "sha256": "16524c6cf65407bffc4ba5d89c4a0cda48833e94b42f2e76b9601ab3440577e9"
+        },
+        "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=1503&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+        "validUntil": null
+      },
+      "nextEvidence": "核同窗模型 EPS、稀釋及可比倍數。",
+      "observedMarket": {
+        "dataPeriod": "2026-11-20",
+        "marketPb": "1.94",
+        "marketPe": "19.07",
+        "row": [
+          "1503",
+          "士電",
+          "144.00",
+          "3.47",
+          "114",
+          "19.07",
+          "1.94",
+          "115/3"
+        ],
+        "sourceId": "market-twse-pe"
+      },
+      "reportedEps": [
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-1503-2026Q3",
+          "unit": "TWD/share",
+          "value": "1.71"
+        },
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-1503-2026Q3",
+          "unit": "TWD/share",
+          "value": "1.70"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-1503-2026Q3",
+          "unit": "TWD/share",
+          "value": "6.74"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-1503-2026Q3",
+          "unit": "TWD/share",
+          "value": "6.73"
+        }
+      ],
+      "sameWindowValuation": null,
+      "scope": "consolidated"
+    },
+    {
+      "candidateCode": "2404",
+      "directionId": 13,
+      "filingSource": {
+        "availableAt": "2026-11-16T13:14:51.301616+00:00",
+        "dataPeriod": "2026Q3",
+        "fetchedAt": "2026-11-16T13:14:51.301616+00:00",
+        "firstObservedAt": "2026-11-16T13:14:51.301616+00:00",
+        "id": "financial-2404-2026Q3",
+        "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+        "originalSha256": "449af41e456257151216f92dc13bdb636ed905923e97299e63c72b4abbe2f49d",
+        "publishedAt": null,
+        "rawRef": {
+          "path": "research/docs/imap/rotation/rs53/originals/financial-2404-2026Q3-449af41e45625715.html.gz",
+          "sha256": "7e608504f68fa385d27b937829854c258dc7e1136b48aecc01908f3d96702068"
+        },
+        "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2404&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+        "validUntil": null
+      },
+      "nextEvidence": "核同窗模型 EPS、稀釋及可比倍數。",
+      "observedMarket": {
+        "dataPeriod": "2026-11-20",
+        "marketPb": "6.85",
+        "marketPe": "10.98",
+        "row": [
+          "2404",
+          "漢唐",
+          "817.00",
+          "4.90",
+          "114",
+          "10.98",
+          "6.85",
+          "115/3"
+        ],
+        "sourceId": "market-twse-pe"
+      },
+      "reportedEps": [
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-2404-2026Q3",
+          "unit": "TWD/share",
+          "value": "24.19"
+        },
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-2404-2026Q3",
+          "unit": "TWD/share",
+          "value": "24.03"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-2404-2026Q3",
+          "unit": "TWD/share",
+          "value": "60.42"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-2404-2026Q3",
+          "unit": "TWD/share",
+          "value": "59.93"
+        }
+      ],
+      "sameWindowValuation": null,
+      "scope": "consolidated"
+    },
+    {
+      "candidateCode": "6196",
+      "directionId": 13,
+      "filingSource": {
+        "availableAt": "2026-11-20T19:07:47.735886+00:00",
+        "dataPeriod": "2026Q3",
+        "fetchedAt": "2026-11-20T19:07:47.735886+00:00",
+        "firstObservedAt": "2026-11-20T19:07:47.735886+00:00",
+        "id": "financial-6196-2026Q3",
+        "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+        "originalSha256": "0dc3891bb445bd5bb7631eb64c199aa3bd95655915c8fe358a5dfff886607ffa",
+        "publishedAt": null,
+        "rawRef": {
+          "path": "research/docs/imap/rotation/rs53/originals/financial-6196-2026Q3-0dc3891bb445bd5b.html.gz",
+          "sha256": "dc95b4bcb97bd1b22131e8c5169ddb27910edecf13ed42b7a061e1defb5402b8"
+        },
+        "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6196&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+        "validUntil": null
+      },
+      "nextEvidence": "核同窗模型 EPS、稀釋及可比倍數。",
+      "observedMarket": {
+        "dataPeriod": "2026-11-20",
+        "marketPb": "3.37",
+        "marketPe": "13.25",
+        "row": [
+          "6196",
+          "帆宣",
+          "291.00",
+          "2.22",
+          "114",
+          "13.25",
+          "3.37",
+          "115/3"
+        ],
+        "sourceId": "market-twse-pe"
+      },
+      "reportedEps": [
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-6196-2026Q3",
+          "unit": "TWD/share",
+          "value": "5.26"
+        },
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-6196-2026Q3",
+          "unit": "TWD/share",
+          "value": "5.24"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-6196-2026Q3",
+          "unit": "TWD/share",
+          "value": "18.52"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-6196-2026Q3",
+          "unit": "TWD/share",
+          "value": "18.40"
+        }
+      ],
+      "sameWindowValuation": null,
+      "scope": "consolidated"
+    },
+    {
+      "candidateCode": "2327",
+      "directionId": 14,
+      "filingSource": {
+        "availableAt": "2026-11-16T13:15:02.240505+00:00",
+        "dataPeriod": "2026Q3",
+        "fetchedAt": "2026-11-16T13:15:02.240505+00:00",
+        "firstObservedAt": "2026-11-16T13:15:02.240505+00:00",
+        "id": "financial-2327-2026Q3",
+        "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+        "originalSha256": "9d06f0739de69e8a8b71471a1754900f063b0878c819d56eba9b74e08e7c91a5",
+        "publishedAt": null,
+        "rawRef": {
+          "path": "research/docs/imap/rotation/rs53/originals/financial-2327-2026Q3-9d06f0739de69e8a.html.gz",
+          "sha256": "288382479572ddba4845566116ecae9996e994992f96c0afb9e0ae07e601a316"
+        },
+        "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2327&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+        "validUntil": null
+      },
+      "nextEvidence": "核同窗模型 EPS、稀釋及可比倍數。",
+      "observedMarket": {
+        "dataPeriod": "2026-11-20",
+        "marketPb": "3.21",
+        "marketPe": "16.86",
+        "row": [
+          "2327",
+          "國巨*",
+          "296.00",
+          "2.03",
+          "114",
+          "16.86",
+          "3.21",
+          "115/3"
+        ],
+        "sourceId": "market-twse-pe"
+      },
+      "reportedEps": [
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-2327-2026Q3",
+          "unit": "TWD/share",
+          "value": "5.83"
+        },
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-2327-2026Q3",
+          "unit": "TWD/share",
+          "value": "5.82"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-2327-2026Q3",
+          "unit": "TWD/share",
+          "value": "14.32"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-2327-2026Q3",
+          "unit": "TWD/share",
+          "value": "14.27"
+        }
+      ],
+      "sameWindowValuation": null,
+      "scope": "consolidated"
+    },
+    {
+      "candidateCode": "2492",
+      "directionId": 14,
+      "filingSource": {
+        "availableAt": "2026-11-20T19:07:49.757937+00:00",
+        "dataPeriod": "2026Q3",
+        "fetchedAt": "2026-11-20T19:07:49.757937+00:00",
+        "firstObservedAt": "2026-11-20T19:07:49.757937+00:00",
+        "id": "financial-2492-2026Q3",
+        "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+        "originalSha256": "823d2dd07719374fd995b93a9024f3c1b8ccf6ea43ee7077335e46d56a92b150",
+        "publishedAt": null,
+        "rawRef": {
+          "path": "research/docs/imap/rotation/rs53/originals/financial-2492-2026Q3-823d2dd07719374f.html.gz",
+          "sha256": "64754690f7563dcd6caaaf0239d78790a06549748a60600a4fb7f180dc0afa15"
+        },
+        "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2492&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+        "validUntil": null
+      },
+      "nextEvidence": "核同窗模型 EPS、稀釋及可比倍數。",
+      "observedMarket": {
+        "dataPeriod": "2026-11-20",
+        "marketPb": "1.38",
+        "marketPe": "16.38",
+        "row": [
+          "2492",
+          "華新科",
+          "187.50",
+          "1.33",
+          "114",
+          "16.38",
+          "1.38",
+          "115/3"
+        ],
+        "sourceId": "market-twse-pe"
+      },
+      "reportedEps": [
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-2492-2026Q3",
+          "unit": "TWD/share",
+          "value": "4.73"
+        },
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-2492-2026Q3",
+          "unit": "TWD/share",
+          "value": "4.72"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-2492-2026Q3",
+          "unit": "TWD/share",
+          "value": "9.66"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-2492-2026Q3",
+          "unit": "TWD/share",
+          "value": "9.65"
+        }
+      ],
+      "sameWindowValuation": null,
+      "scope": "consolidated"
+    },
+    {
+      "candidateCode": "6446",
+      "directionId": 15,
+      "filingSource": {
+        "availableAt": "2026-11-16T13:15:08.057933+00:00",
+        "dataPeriod": "2026Q3",
+        "fetchedAt": "2026-11-16T13:15:08.057933+00:00",
+        "firstObservedAt": "2026-11-16T13:15:08.057933+00:00",
+        "id": "financial-6446-2026Q3",
+        "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+        "originalSha256": "49b5917991e62c659078fa1ebcbc7e4a0d47484df021aa4480f3e9494bd6e28c",
+        "publishedAt": null,
+        "rawRef": {
+          "path": "research/docs/imap/rotation/rs53/originals/financial-6446-2026Q3-49b5917991e62c65.html.gz",
+          "sha256": "2333a4538eb2d32f41c5b05490055ab50e1772e219171b203730cd75450fb0c5"
+        },
+        "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6446&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+        "validUntil": null
+      },
+      "nextEvidence": "核同窗模型 EPS、稀釋及可比倍數。",
+      "observedMarket": {
+        "dataPeriod": "2026-11-20",
+        "marketPb": "11.14",
+        "marketPe": "50.21",
+        "row": [
+          "6446",
+          "藥華藥",
+          "1,100.00",
+          "0.23",
+          "114",
+          "50.21",
+          "11.14",
+          "115/3"
+        ],
+        "sourceId": "market-twse-pe"
+      },
+      "reportedEps": [
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-6446-2026Q3",
+          "unit": "TWD/share",
+          "value": "7.08"
+        },
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-6446-2026Q3",
+          "unit": "TWD/share",
+          "value": "7.08"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-6446-2026Q3",
+          "unit": "TWD/share",
+          "value": "18.43"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-6446-2026Q3",
+          "unit": "TWD/share",
+          "value": "18.39"
+        }
+      ],
+      "sameWindowValuation": null,
+      "scope": "consolidated"
+    },
+    {
+      "candidateCode": "6472",
+      "directionId": 15,
+      "filingSource": {
+        "availableAt": "2026-11-20T19:07:51.483826+00:00",
+        "dataPeriod": "2026Q3",
+        "fetchedAt": "2026-11-20T19:07:51.483826+00:00",
+        "firstObservedAt": "2026-11-20T19:07:51.483826+00:00",
+        "id": "financial-6472-2026Q3",
+        "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+        "originalSha256": "af810648978305fb22f91fe35375afbc6a5f4bd0bb8355790b00e16fc0d2f820",
+        "publishedAt": null,
+        "rawRef": {
+          "path": "research/docs/imap/rotation/rs53/originals/financial-6472-2026Q3-af810648978305fb.html.gz",
+          "sha256": "431d2dfbe560ec637f3632ee78bd3766e70447b275aea4c5182394baa6af5d7f"
+        },
+        "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6472&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+        "validUntil": null
+      },
+      "nextEvidence": "核同窗模型 EPS、稀釋及可比倍數。",
+      "observedMarket": {
+        "dataPeriod": "2026-11-20",
+        "marketPb": "2.26",
+        "marketPe": "23.41",
+        "row": [
+          "6472",
+          "保瑞",
+          "280.00",
+          "3.57",
+          "114",
+          "23.41",
+          "2.26",
+          "115/3"
+        ],
+        "sourceId": "market-twse-pe"
+      },
+      "reportedEps": [
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-6472-2026Q3",
+          "unit": "TWD/share",
+          "value": "4.79"
+        },
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-6472-2026Q3",
+          "unit": "TWD/share",
+          "value": "4.66"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-6472-2026Q3",
+          "unit": "TWD/share",
+          "value": "9.37"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-6472-2026Q3",
+          "unit": "TWD/share",
+          "value": "9.10"
+        }
+      ],
+      "sameWindowValuation": null,
+      "scope": "consolidated"
+    },
+    {
+      "candidateCode": "3029",
+      "directionId": 17,
+      "filingSource": {
+        "availableAt": "2026-11-16T13:15:17.744025+00:00",
+        "dataPeriod": "2026Q3",
+        "fetchedAt": "2026-11-16T13:15:17.744025+00:00",
+        "firstObservedAt": "2026-11-16T13:15:17.744025+00:00",
+        "id": "financial-3029-2026Q3",
+        "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+        "originalSha256": "f96b909dd65aff847a7da32281c546d70744d27bc44126baab3768812fccd283",
+        "publishedAt": null,
+        "rawRef": {
+          "path": "research/docs/imap/rotation/rs53/originals/financial-3029-2026Q3-f96b909dd65aff84.html.gz",
+          "sha256": "752bb08768a2e71b2e817527c0b568a656597b2153897e2b055e5890271f631f"
+        },
+        "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3029&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+        "validUntil": null
+      },
+      "nextEvidence": "核同窗模型 EPS、稀釋及可比倍數。",
+      "observedMarket": {
+        "dataPeriod": "2026-11-20",
+        "marketPb": "3.19",
+        "marketPe": "14.44",
+        "row": [
+          "3029",
+          "零壹",
+          "108.00",
+          "5.09",
+          "114",
+          "14.44",
+          "3.19",
+          "115/3"
+        ],
+        "sourceId": "market-twse-pe"
+      },
+      "reportedEps": [
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-3029-2026Q3",
+          "unit": "TWD/share",
+          "value": "2.19"
+        },
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-3029-2026Q3",
+          "unit": "TWD/share",
+          "value": "2.19"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-3029-2026Q3",
+          "unit": "TWD/share",
+          "value": "5.83"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-3029-2026Q3",
+          "unit": "TWD/share",
+          "value": "5.82"
+        }
+      ],
+      "sameWindowValuation": null,
+      "scope": "consolidated"
+    },
+    {
+      "candidateCode": "2453",
+      "directionId": 17,
+      "filingSource": {
+        "availableAt": "2026-11-20T19:07:52.704038+00:00",
+        "dataPeriod": "2026Q3",
+        "fetchedAt": "2026-11-20T19:07:52.704038+00:00",
+        "firstObservedAt": "2026-11-20T19:07:52.704038+00:00",
+        "id": "financial-2453-2026Q3",
+        "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+        "originalSha256": "efe7d95c8e6802602d2fe3be535d5a9061e233fee048b4274a354b069016a1e8",
+        "publishedAt": null,
+        "rawRef": {
+          "path": "research/docs/imap/rotation/rs53/originals/financial-2453-2026Q3-efe7d95c8e680260.html.gz",
+          "sha256": "19b828171daa6360e2b741b7883a1a4907f44a63915447177b2cd02010d675e6"
+        },
+        "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2453&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+        "validUntil": null
+      },
+      "nextEvidence": "核同窗模型 EPS、稀釋及可比倍數。",
+      "observedMarket": {
+        "dataPeriod": "2026-11-20",
+        "marketPb": "2.37",
+        "marketPe": "15.96",
+        "row": [
+          "2453",
+          "凌群",
+          "53.00",
+          "5.28",
+          "114",
+          "15.96",
+          "2.37",
+          "115/3"
+        ],
+        "sourceId": "market-twse-pe"
+      },
+      "reportedEps": [
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-2453-2026Q3",
+          "unit": "TWD/share",
+          "value": "0.87"
+        },
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-2453-2026Q3",
+          "unit": "TWD/share",
+          "value": "0.87"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-2453-2026Q3",
+          "unit": "TWD/share",
+          "value": "2.40"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-2453-2026Q3",
+          "unit": "TWD/share",
+          "value": "2.40"
+        }
+      ],
+      "sameWindowValuation": null,
+      "scope": "consolidated"
+    },
+    {
+      "candidateCode": "6782",
+      "directionId": 18,
+      "filingSource": {
+        "availableAt": "2026-11-16T13:15:21.163961+00:00",
+        "dataPeriod": "2026Q3",
+        "fetchedAt": "2026-11-16T13:15:21.163961+00:00",
+        "firstObservedAt": "2026-11-16T13:15:21.163961+00:00",
+        "id": "financial-6782-2026Q3",
+        "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+        "originalSha256": "d84549b62d85cb979bb05d6d77b468f3cf589ae86e7b98cebe0af732392ba22b",
+        "publishedAt": null,
+        "rawRef": {
+          "path": "research/docs/imap/rotation/rs53/originals/financial-6782-2026Q3-d84549b62d85cb97.html.gz",
+          "sha256": "70df50a889f3acc71414f4ef447eaae900f5f10683402899b61a5113354e0946"
+        },
+        "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6782&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+        "validUntil": null
+      },
+      "nextEvidence": "核同窗模型 EPS、稀釋及可比倍數。",
+      "observedMarket": {
+        "dataPeriod": "2026-11-20",
+        "marketPb": "3.69",
+        "marketPe": "15.12",
+        "row": [
+          "6782",
+          "視陽",
+          "283.50",
+          "2.96",
+          "114",
+          "15.12",
+          "3.69",
+          "115/3"
+        ],
+        "sourceId": "market-twse-pe"
+      },
+      "reportedEps": [
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-6782-2026Q3",
+          "unit": "TWD/share",
+          "value": "6.32"
+        },
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-6782-2026Q3",
+          "unit": "TWD/share",
+          "value": "6.28"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-6782-2026Q3",
+          "unit": "TWD/share",
+          "value": "14.77"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-6782-2026Q3",
+          "unit": "TWD/share",
+          "value": "14.67"
+        }
+      ],
+      "sameWindowValuation": null,
+      "scope": "consolidated"
+    },
+    {
+      "candidateCode": "1565",
+      "directionId": 18,
+      "filingSource": {
+        "availableAt": "2026-11-20T19:07:53.796352+00:00",
+        "dataPeriod": "2026Q3",
+        "fetchedAt": "2026-11-20T19:07:53.796352+00:00",
+        "firstObservedAt": "2026-11-20T19:07:53.796352+00:00",
+        "id": "financial-1565-2026Q3",
+        "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+        "originalSha256": "fac207a1b7fffbdc69cccc383aaa17c275632e7141b5ef339632f31eb53eb375",
+        "publishedAt": null,
+        "rawRef": {
+          "path": "research/docs/imap/rotation/rs53/originals/financial-1565-2026Q3-fac207a1b7fffbdc.html.gz",
+          "sha256": "c0a673df4c909d695c91b8c48b8a8d01a8a16c4665ef9150577aa12cb67f42e9"
+        },
+        "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=1565&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+        "validUntil": null
+      },
+      "nextEvidence": "核同窗模型 EPS、稀釋及可比倍數。",
+      "observedMarket": {
+        "dataPeriod": "2026-11-20",
+        "marketPb": "0.60",
+        "marketPe": "11.13",
+        "row": [
+          "1565",
+          "精華",
+          "11.13",
+          "5.80000000",
+          "114",
+          "7.53",
+          "0.60"
+        ],
+        "sourceId": "market-tpex-pe"
+      },
+      "reportedEps": [
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-1565-2026Q3",
+          "unit": "TWD/share",
+          "value": "1.58"
+        },
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-1565-2026Q3",
+          "unit": "TWD/share",
+          "value": "1.56"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-1565-2026Q3",
+          "unit": "TWD/share",
+          "value": "4.58"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-1565-2026Q3",
+          "unit": "TWD/share",
+          "value": "4.54"
+        }
+      ],
+      "sameWindowValuation": null,
+      "scope": "consolidated"
+    },
+    {
+      "candidateCode": "1303",
+      "directionId": 19,
+      "filingSource": {
+        "availableAt": "2026-11-16T13:15:35.269435+00:00",
+        "dataPeriod": "2026Q3",
+        "fetchedAt": "2026-11-16T13:15:35.269435+00:00",
+        "firstObservedAt": "2026-11-16T13:15:35.269435+00:00",
+        "id": "financial-1303-2026Q3",
+        "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+        "originalSha256": "aefb8f0e3575cd79e9c0bb7bc3cb23f51253ed7ab52791254c56ed9981468a8f",
+        "publishedAt": null,
+        "rawRef": {
+          "path": "research/docs/imap/rotation/rs53/originals/financial-1303-2026Q3-aefb8f0e3575cd79.html.gz",
+          "sha256": "499381d98a9e8ea762cbd3204dd88f8632aa9bc8968b260073397b7a3106ae6f"
+        },
+        "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=1303&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+        "validUntil": null
+      },
+      "nextEvidence": "核同窗模型 EPS、稀釋及可比倍數。",
+      "observedMarket": {
+        "dataPeriod": "2026-11-20",
+        "marketPb": "3.06",
+        "marketPe": "19.27",
+        "row": [
+          "1303",
+          "南亞",
+          "206.00",
+          "0.39",
+          "114",
+          "19.27",
+          "3.06",
+          "115/3"
+        ],
+        "sourceId": "market-twse-pe"
+      },
+      "reportedEps": [
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-1303-2026Q3",
+          "unit": "TWD/share",
+          "value": "4.90"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-1303-2026Q3",
+          "unit": "TWD/share",
+          "value": "10.07"
+        }
+      ],
+      "sameWindowValuation": null,
+      "scope": "consolidated"
+    },
+    {
+      "candidateCode": "1301",
+      "directionId": 19,
+      "filingSource": {
+        "availableAt": "2026-11-20T19:07:55.424517+00:00",
+        "dataPeriod": "2026Q3",
+        "fetchedAt": "2026-11-20T19:07:55.424517+00:00",
+        "firstObservedAt": "2026-11-20T19:07:55.424517+00:00",
+        "id": "financial-1301-2026Q3",
+        "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+        "originalSha256": "553dae24c1780416e922f789aa5f24ec70d30a11c67f194e49a90453ed0c7f7e",
+        "publishedAt": null,
+        "rawRef": {
+          "path": "research/docs/imap/rotation/rs53/originals/financial-1301-2026Q3-553dae24c1780416.html.gz",
+          "sha256": "f9c9935400ba488549f43bcada2c02033db73cd05b7da8ebb8b9fa5f43aa30d1"
+        },
+        "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=1301&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+        "validUntil": null
+      },
+      "nextEvidence": "核同窗模型 EPS、稀釋及可比倍數。",
+      "observedMarket": {
+        "dataPeriod": "2026-11-20",
+        "marketPb": "0.52",
+        "marketPe": "21.25",
+        "row": [
+          "1301",
+          "台塑",
+          "56.10",
+          "0.89",
+          "114",
+          "21.25",
+          "0.52",
+          "115/3"
+        ],
+        "sourceId": "market-twse-pe"
+      },
+      "reportedEps": [
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-1301-2026Q3",
+          "unit": "TWD/share",
+          "value": "0.90"
+        },
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-1301-2026Q3",
+          "unit": "TWD/share",
+          "value": "0.90"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-1301-2026Q3",
+          "unit": "TWD/share",
+          "value": "3.09"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-1301-2026Q3",
+          "unit": "TWD/share",
+          "value": "3.09"
+        }
+      ],
+      "sameWindowValuation": null,
+      "scope": "consolidated"
+    },
+    {
+      "candidateCode": "3491",
+      "directionId": 20,
+      "filingSource": {
+        "availableAt": "2026-11-16T13:15:48.697268+00:00",
+        "dataPeriod": "2026Q3",
+        "fetchedAt": "2026-11-16T13:15:48.697268+00:00",
+        "firstObservedAt": "2026-11-16T13:15:48.697268+00:00",
+        "id": "financial-3491-2026Q3",
+        "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+        "originalSha256": "82385f2fd981439da55257801716ee76934a05d9c943d1462ee8d2b4e18a4641",
+        "publishedAt": null,
+        "rawRef": {
+          "path": "research/docs/imap/rotation/rs53/originals/financial-3491-2026Q3-82385f2fd981439d.html.gz",
+          "sha256": "9e94d7ddcf36b3bfea5b8139e150b690226b3c2907f6a794ae8dd62f68eeb61c"
+        },
+        "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3491&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+        "validUntil": null
+      },
+      "nextEvidence": "核同窗模型 EPS、稀釋及可比倍數。",
+      "observedMarket": {
+        "dataPeriod": "2026-11-20",
+        "marketPb": "17.97",
+        "marketPe": "82.05",
+        "row": [
+          "3491",
+          "昇達科",
+          "82.05",
+          "6.80000000",
+          "114",
+          "0.56",
+          "17.97"
+        ],
+        "sourceId": "market-tpex-pe"
+      },
+      "reportedEps": [
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-3491-2026Q3",
+          "unit": "TWD/share",
+          "value": "3.67"
+        },
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-3491-2026Q3",
+          "unit": "TWD/share",
+          "value": "3.65"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-3491-2026Q3",
+          "unit": "TWD/share",
+          "value": "11.86"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-3491-2026Q3",
+          "unit": "TWD/share",
+          "value": "11.80"
+        }
+      ],
+      "sameWindowValuation": null,
+      "scope": "consolidated"
+    },
+    {
+      "candidateCode": "6285",
+      "directionId": 20,
+      "filingSource": {
+        "availableAt": "2026-11-20T19:07:56.697400+00:00",
+        "dataPeriod": "2026Q3",
+        "fetchedAt": "2026-11-20T19:07:56.697400+00:00",
+        "firstObservedAt": "2026-11-20T19:07:56.697400+00:00",
+        "id": "financial-6285-2026Q3",
+        "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+        "originalSha256": "81475d01c4519c0d8d62fe6fcbc05fb434dd0fed53e9d0a8e30442fa86e65f15",
+        "publishedAt": null,
+        "rawRef": {
+          "path": "research/docs/imap/rotation/rs53/originals/financial-6285-2026Q3-81475d01c4519c0d.html.gz",
+          "sha256": "c72178a0b2af5b9b602d866c7e295ad243676d969b83f7add4b13ca478955fa4"
+        },
+        "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6285&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+        "validUntil": null
+      },
+      "nextEvidence": "核同窗模型 EPS、稀釋及可比倍數。",
+      "observedMarket": {
+        "dataPeriod": "2026-11-20",
+        "marketPb": "2.14",
+        "marketPe": "14.24",
+        "row": [
+          "6285",
+          "啟碁",
+          "172.00",
+          "2.50",
+          "114",
+          "14.24",
+          "2.14",
+          "115/3"
+        ],
+        "sourceId": "market-twse-pe"
+      },
+      "reportedEps": [
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-6285-2026Q3",
+          "unit": "TWD/share",
+          "value": "4.35"
+        },
+        {
+          "dataPeriod": "2026Q3",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-6285-2026Q3",
+          "unit": "TWD/share",
+          "value": "4.30"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "basic",
+          "sourceId": "financial-6285-2026Q3",
+          "unit": "TWD/share",
+          "value": "10.10"
+        },
+        {
+          "dataPeriod": "2026-01-01/2026-09-30",
+          "locator": "ix:nonfraction[name=\"ifrs-full:DilutedEarningsLossPerShare\"][contextref=\"From20260101To20260930\"]",
+          "metric": "diluted",
+          "sourceId": "financial-6285-2026Q3",
+          "unit": "TWD/share",
+          "value": "9.96"
+        }
+      ],
+      "sameWindowValuation": null,
+      "scope": "consolidated"
+    }
+  ],
+  "status": "inputs-only"
+}

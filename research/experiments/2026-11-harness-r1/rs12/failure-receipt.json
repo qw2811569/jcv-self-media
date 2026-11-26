@@ -1,0 +1,83 @@
+{
+  "status": "BLOCKED",
+  "utc": "2026-11-13T08:07:59.775717+00:00",
+  "gate": "formal_packet_discoverability",
+  "reason": "正式 packet 未包含可讀逐檔清單；Read-only file tool cannot list directories, and visible task/H0/prompt omitted original and decoded HTML basenames. H0/H1 did not open any original PDF or HTML body. This is a controller handoff defect, not a new sandbox failure.",
+  "responsibility": "Codex controller prepare-role.py omitted in-packet manifest",
+  "content_runs_completed": [
+    "r90-h0",
+    "r90-h1"
+  ],
+  "proposal_runs_completed": [
+    "r90-author-h1",
+    "r90-author-h2"
+  ],
+  "subsequent_work_stopped": [
+    "r90-h2 executor",
+    "r90-composer",
+    "r90-hc executor",
+    "all r97 runs",
+    "semantic grading",
+    "mechanical research scores",
+    "lesson promotion"
+  ],
+  "retry_authorized_and_used": false,
+  "same_round_rerun": false,
+  "criteria_changed": false,
+  "stop_loss_late": true,
+  "stop_timeline": {
+    "h0_completed_utc": "2026-11-13T08:01:23.500615+00:00",
+    "h2_author_completed_utc": "2026-11-13T08:05:02.688317+00:00",
+    "h1_executor_started_utc": "2026-11-13T08:05:43.331982+00:00",
+    "controller_stop_utc": "2026-11-13T08:07:59.775717+00:00"
+  },
+  "controller_omission": "主責未在H0技術完成後檢查成功開啟原件次數，H2警訊產出後仍啟動H1；延遲可避免，不能歸因於時序來不及。",
+  "roles_after_first_available_failure_signal": [
+    "r90-author-h1",
+    "r90-author-h2",
+    "r90-h1"
+  ],
+  "late_executor_elapsed_seconds": 83.90735721588135,
+  "late_executor_api_equivalent_usd": 0.2336934,
+  "correction_source": "Claude review round 1 of commit 5901b47925a09a36c757b2c06e3bca50d2774fa5; M1",
+  "all_late_cost_already_charged": true,
+  "formal_answer_disposition": {
+    "r90-h0": "VOID_FOR_FORMAL_COMPARISON",
+    "r90-h1": "VOID_FOR_FORMAL_COMPARISON"
+  },
+  "retention": "Original answers, claims and traces retained unchanged for failure diagnosis/cost audit only; no patch-up, scoring, pooling with new runs or reuse as valid H0/H1.",
+  "late_roles_total": {
+    "roles": [
+      {
+        "role": "r90-author-h1",
+        "start_utc": "2026-11-13T08:01:52.341253+00:00",
+        "end_utc": "2026-11-13T08:04:18.933754+00:00",
+        "elapsed_seconds": 146.59250140190125,
+        "api_equivalent_usd": 0.4896424000000001
+      },
+      {
+        "role": "r90-author-h2",
+        "start_utc": "2026-11-13T08:03:39.412939+00:00",
+        "end_utc": "2026-11-13T08:05:02.688317+00:00",
+        "elapsed_seconds": 83.27537751197815,
+        "api_equivalent_usd": 0.3132069
+      },
+      {
+        "role": "r90-h1",
+        "start_utc": "2026-11-13T08:05:43.331982+00:00",
+        "end_utc": "2026-11-13T08:07:07.239339+00:00",
+        "elapsed_seconds": 83.90735721588135,
+        "api_equivalent_usd": 0.2336934
+      }
+    ],
+    "role_elapsed_seconds_sum": 313.77523612976074,
+    "role_elapsed_minutes_sum": 5.229587268829346,
+    "role_api_equivalent_usd_sum": 1.0365427,
+    "parent_signal_to_stop_elapsed_seconds": 396.275102,
+    "parent_signal_to_stop_elapsed_minutes": 6.604585033333334,
+    "conservative_interval_plus_late_roles_minutes": 11.83417230216268,
+    "precise_causal_extra_inference_minutes": "unknown",
+    "already_in_full_ledger": true,
+    "add_to_total_again": false
+  }
+}

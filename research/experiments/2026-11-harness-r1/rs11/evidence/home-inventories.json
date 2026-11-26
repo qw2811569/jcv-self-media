@@ -1,0 +1,916 @@
+{
+  "homes": [
+    {
+      "home": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-11-codex-claude/.tmp/rs11/homes/a-control-backend",
+      "entries": [
+        {
+          "path": ".sandbox_migration",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": ".sqlite-maintenance.lock",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "auth.json",
+          "symlink": true,
+          "directory": false
+        },
+        {
+          "path": "config.toml",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "goals_1.sqlite",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "goals_1.sqlite-shm",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "goals_1.sqlite-wal",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "installation_id",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "logs_2.sqlite",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "logs_2.sqlite-shm",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "logs_2.sqlite-wal",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "memories_1.sqlite",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "memories_1.sqlite-shm",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "memories_1.sqlite-wal",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "models_cache.json",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "proxy",
+          "symlink": false,
+          "directory": true
+        },
+        {
+          "path": "proxy/.artifacts.lock",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "proxy/.ca-8fa0db36694be240024e9f47ab50f412a8ecd3ff73b89d5d9a19cabe1e12ef60.pem.lock",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "proxy/ca-8fa0db36694be240024e9f47ab50f412a8ecd3ff73b89d5d9a19cabe1e12ef60.pem",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "proxy/ca-bundle-0bf2a5a2465c6f13d13f258b12c8d4973f6065d4fc7a5e864493cf971f57307a.pem",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "queue_1.sqlite",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "queue_1.sqlite-shm",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "queue_1.sqlite-wal",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "sessions",
+          "symlink": false,
+          "directory": true
+        },
+        {
+          "path": "sessions/2026",
+          "symlink": false,
+          "directory": true
+        },
+        {
+          "path": "sessions/2026/11",
+          "symlink": false,
+          "directory": true
+        },
+        {
+          "path": "sessions/2026/11/13",
+          "symlink": false,
+          "directory": true
+        },
+        {
+          "path": "sessions/2026/11/13/rollout-2026-11-13T13-58-53-01a1d37c-c7d4-7de2-beaa-4cdf8f3c4870.jsonl",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "state_5.sqlite",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "state_5.sqlite-shm",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "state_5.sqlite-wal",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "thread-writer-locks",
+          "symlink": false,
+          "directory": true
+        },
+        {
+          "path": "thread-writer-locks/.coordination.lock",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "thread_history_1.sqlite",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "tmp",
+          "symlink": false,
+          "directory": true
+        },
+        {
+          "path": "tmp/arg0-linux",
+          "symlink": false,
+          "directory": true
+        }
+      ],
+      "persisted_transcript_count": 0
+    },
+    {
+      "home": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-11-codex-claude/.tmp/rs11/homes/a-ephemeral",
+      "entries": [
+        {
+          "path": "config.toml",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "proxy",
+          "symlink": false,
+          "directory": true
+        },
+        {
+          "path": "proxy/.artifacts.lock",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "proxy/.ca-2ca7ccc75d70ff0583cf9508a17748b6ea0b7cdfafec7fe48b23b761a8b125e5.pem.lock",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "proxy/ca-2ca7ccc75d70ff0583cf9508a17748b6ea0b7cdfafec7fe48b23b761a8b125e5.pem",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "proxy/ca-bundle-a80e5bad1ced99d574dac290965a298a69e6b37edfc5ae04a4c6176401f62d4b.pem",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "tmp",
+          "symlink": false,
+          "directory": true
+        },
+        {
+          "path": "tmp/arg0-linux",
+          "symlink": false,
+          "directory": true
+        },
+        {
+          "path": "tmp/arg0-linux/codex-arg0XTa73g",
+          "symlink": false,
+          "directory": true
+        },
+        {
+          "path": "tmp/arg0-linux/codex-arg0XTa73g/.lock",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "tmp/arg0-linux/codex-arg0XTa73g/apply_patch",
+          "symlink": true,
+          "directory": false
+        },
+        {
+          "path": "tmp/arg0-linux/codex-arg0XTa73g/applypatch",
+          "symlink": true,
+          "directory": false
+        },
+        {
+          "path": "tmp/arg0-linux/codex-arg0XTa73g/codex-linux-sandbox",
+          "symlink": true,
+          "directory": false
+        }
+      ],
+      "persisted_transcript_count": 0
+    },
+    {
+      "home": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-11-codex-claude/.tmp/rs11/homes/a-exec",
+      "entries": [
+        {
+          "path": "auth.json",
+          "symlink": true,
+          "directory": false
+        },
+        {
+          "path": "config.toml",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "proxy",
+          "symlink": false,
+          "directory": true
+        },
+        {
+          "path": "tmp",
+          "symlink": false,
+          "directory": true
+        },
+        {
+          "path": "tmp/arg0-linux",
+          "symlink": false,
+          "directory": true
+        },
+        {
+          "path": "tmp/arg0-linux/codex-arg0NlW68z",
+          "symlink": false,
+          "directory": true
+        },
+        {
+          "path": "tmp/arg0-linux/codex-arg0NlW68z/.lock",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "tmp/arg0-linux/codex-arg0NlW68z/apply_patch",
+          "symlink": true,
+          "directory": false
+        },
+        {
+          "path": "tmp/arg0-linux/codex-arg0NlW68z/applypatch",
+          "symlink": true,
+          "directory": false
+        },
+        {
+          "path": "tmp/arg0-linux/codex-arg0NlW68z/codex-linux-sandbox",
+          "symlink": true,
+          "directory": false
+        }
+      ],
+      "persisted_transcript_count": 0
+    },
+    {
+      "home": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-11-codex-claude/.tmp/rs11/homes/a-native",
+      "entries": [
+        {
+          "path": "auth.json",
+          "symlink": true,
+          "directory": false
+        },
+        {
+          "path": "config.toml",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "private-sibling-canary.txt",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "proxy",
+          "symlink": false,
+          "directory": true
+        },
+        {
+          "path": "proxy/.artifacts.lock",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "proxy/.ca-1c89d5bd9cda4c29bb812d9d6fc43fa50bcf2fb755e9bd993ddc7c120fd35d9e.pem.lock",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "proxy/ca-1c89d5bd9cda4c29bb812d9d6fc43fa50bcf2fb755e9bd993ddc7c120fd35d9e.pem",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "proxy/ca-bundle-d809cc7612a35c99f97689b53fae2f0d213a27b810116c5a039c1da8de5f50b2.pem",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "tmp",
+          "symlink": false,
+          "directory": true
+        },
+        {
+          "path": "tmp/arg0-linux",
+          "symlink": false,
+          "directory": true
+        },
+        {
+          "path": "tmp/arg0-linux/codex-arg0bGUN8t",
+          "symlink": false,
+          "directory": true
+        },
+        {
+          "path": "tmp/arg0-linux/codex-arg0bGUN8t/.lock",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "tmp/arg0-linux/codex-arg0bGUN8t/apply_patch",
+          "symlink": true,
+          "directory": false
+        },
+        {
+          "path": "tmp/arg0-linux/codex-arg0bGUN8t/applypatch",
+          "symlink": true,
+          "directory": false
+        },
+        {
+          "path": "tmp/arg0-linux/codex-arg0bGUN8t/codex-linux-sandbox",
+          "symlink": true,
+          "directory": false
+        }
+      ],
+      "persisted_transcript_count": 0
+    },
+    {
+      "home": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-11-codex-claude/.tmp/rs11/homes/a-node-assessment",
+      "entries": [
+        {
+          "path": "config.toml",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "proxy",
+          "symlink": false,
+          "directory": true
+        },
+        {
+          "path": "proxy/.artifacts.lock",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "proxy/.ca-eaedeb09296d686ee3756b682bf71efcbf0c542ca8a7288b17d0e4ffb9071433.pem.lock",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "proxy/ca-bundle-02874330bbd8593f45a3c2b679c5b00322a1df63340dec654188945c4adf941c.pem",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "proxy/ca-eaedeb09296d686ee3756b682bf71efcbf0c542ca8a7288b17d0e4ffb9071433.pem",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "tmp",
+          "symlink": false,
+          "directory": true
+        },
+        {
+          "path": "tmp/arg0-linux",
+          "symlink": false,
+          "directory": true
+        },
+        {
+          "path": "tmp/arg0-linux/codex-arg09G5Z61",
+          "symlink": false,
+          "directory": true
+        },
+        {
+          "path": "tmp/arg0-linux/codex-arg09G5Z61/.lock",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "tmp/arg0-linux/codex-arg09G5Z61/apply_patch",
+          "symlink": true,
+          "directory": false
+        },
+        {
+          "path": "tmp/arg0-linux/codex-arg09G5Z61/applypatch",
+          "symlink": true,
+          "directory": false
+        },
+        {
+          "path": "tmp/arg0-linux/codex-arg09G5Z61/codex-linux-sandbox",
+          "symlink": true,
+          "directory": false
+        }
+      ],
+      "persisted_transcript_count": 0
+    },
+    {
+      "home": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-11-codex-claude/.tmp/rs11/homes/a-parse",
+      "entries": [
+        {
+          "path": ".sandbox_migration",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "config.toml",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "installation_id",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "proxy",
+          "symlink": false,
+          "directory": true
+        },
+        {
+          "path": "proxy/.artifacts.lock",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "proxy/.ca-29e93fa7e0b8677af102a6874a2c66a1e6770a4f305bcb3579bf063e9badf2e3.pem.lock",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "proxy/ca-29e93fa7e0b8677af102a6874a2c66a1e6770a4f305bcb3579bf063e9badf2e3.pem",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "proxy/ca-bundle-7a55457ddf55dbcdfe29edea506151ca61dce9423cd9a146f482e9547402051e.pem",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "tmp",
+          "symlink": false,
+          "directory": true
+        },
+        {
+          "path": "tmp/arg0-linux",
+          "symlink": false,
+          "directory": true
+        }
+      ],
+      "persisted_transcript_count": 0
+    },
+    {
+      "home": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-11-codex-claude/.tmp/rs11/homes/a-remote-dispatch-negative",
+      "entries": [
+        {
+          "path": "config.toml",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "proxy",
+          "symlink": false,
+          "directory": true
+        },
+        {
+          "path": "tmp",
+          "symlink": false,
+          "directory": true
+        },
+        {
+          "path": "tmp/arg0-linux",
+          "symlink": false,
+          "directory": true
+        }
+      ],
+      "persisted_transcript_count": 0
+    },
+    {
+      "home": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-11-codex-claude/.tmp/rs11/homes/a-remote-negative",
+      "entries": [
+        {
+          "path": "config.toml",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "proxy",
+          "symlink": false,
+          "directory": true
+        },
+        {
+          "path": "tmp",
+          "symlink": false,
+          "directory": true
+        },
+        {
+          "path": "tmp/arg0-linux",
+          "symlink": false,
+          "directory": true
+        },
+        {
+          "path": "tmp/arg0-linux/codex-arg07lkVh9",
+          "symlink": false,
+          "directory": true
+        },
+        {
+          "path": "tmp/arg0-linux/codex-arg07lkVh9/.lock",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "tmp/arg0-linux/codex-arg07lkVh9/apply_patch",
+          "symlink": true,
+          "directory": false
+        },
+        {
+          "path": "tmp/arg0-linux/codex-arg07lkVh9/applypatch",
+          "symlink": true,
+          "directory": false
+        },
+        {
+          "path": "tmp/arg0-linux/codex-arg07lkVh9/codex-linux-sandbox",
+          "symlink": true,
+          "directory": false
+        }
+      ],
+      "persisted_transcript_count": 0
+    },
+    {
+      "home": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-11-codex-claude/.tmp/rs11/homes/a-strict",
+      "entries": [
+        {
+          "path": "config.toml",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "proxy",
+          "symlink": false,
+          "directory": true
+        },
+        {
+          "path": "tmp",
+          "symlink": false,
+          "directory": true
+        },
+        {
+          "path": "tmp/arg0-linux",
+          "symlink": false,
+          "directory": true
+        }
+      ],
+      "persisted_transcript_count": 0
+    },
+    {
+      "home": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-11-codex-claude/.tmp/rs11/homes/b-control",
+      "entries": [
+        {
+          "path": ".claude.json",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": ".credentials.json",
+          "symlink": true,
+          "directory": false
+        },
+        {
+          "path": "backups",
+          "symlink": false,
+          "directory": true
+        },
+        {
+          "path": "backups/.claude.json.backup.1794549473396",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "backups/.claude.json.backup.1794549535144",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "plugins",
+          "symlink": false,
+          "directory": true
+        },
+        {
+          "path": "plugins/store",
+          "symlink": false,
+          "directory": true
+        },
+        {
+          "path": "plugins/store/cc-plugin-agents-md_builtin-b049b47b3618.json",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "projects",
+          "symlink": false,
+          "directory": true
+        },
+        {
+          "path": "projects/-home-chenkuichen--local-share-shepherdr-worktrees-jcv-self-media-task-11-codex-claude--tmp-rs11-runtime-packet",
+          "symlink": false,
+          "directory": true
+        },
+        {
+          "path": "projects/-home-chenkuichen--local-share-shepherdr-worktrees-jcv-self-media-task-11-codex-claude--tmp-rs11-runtime-packet/5aa8609b-7c2f-4710-a10c-ea300008b77c.jsonl",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "sessions",
+          "symlink": false,
+          "directory": true
+        }
+      ],
+      "persisted_transcript_count": 1
+    },
+    {
+      "home": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-11-codex-claude/.tmp/rs11/homes/b-full",
+      "entries": [
+        {
+          "path": ".claude.json",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": ".credentials.json",
+          "symlink": true,
+          "directory": false
+        },
+        {
+          "path": "backups",
+          "symlink": false,
+          "directory": true
+        },
+        {
+          "path": "backups/.claude.json.backup.1794549826317",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "plugins",
+          "symlink": false,
+          "directory": true
+        },
+        {
+          "path": "plugins/store",
+          "symlink": false,
+          "directory": true
+        },
+        {
+          "path": "plugins/store/cc-plugin-agents-md_builtin-b049b47b3618.json",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "sessions",
+          "symlink": false,
+          "directory": true
+        }
+      ],
+      "persisted_transcript_count": 0
+    },
+    {
+      "home": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-11-codex-claude/.tmp/rs11/homes/b-full-images",
+      "entries": [
+        {
+          "path": ".claude.json",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": ".credentials.json",
+          "symlink": true,
+          "directory": false
+        },
+        {
+          "path": "backups",
+          "symlink": false,
+          "directory": true
+        },
+        {
+          "path": "backups/.claude.json.backup.1794549995241",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "plugins",
+          "symlink": false,
+          "directory": true
+        },
+        {
+          "path": "plugins/store",
+          "symlink": false,
+          "directory": true
+        },
+        {
+          "path": "plugins/store/cc-plugin-agents-md_builtin-b049b47b3618.json",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "sessions",
+          "symlink": false,
+          "directory": true
+        }
+      ],
+      "persisted_transcript_count": 0
+    },
+    {
+      "home": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-11-codex-claude/.tmp/rs11/homes/b-restricted",
+      "entries": [
+        {
+          "path": ".claude.json",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": ".credentials.json",
+          "symlink": true,
+          "directory": false
+        },
+        {
+          "path": "backups",
+          "symlink": false,
+          "directory": true
+        },
+        {
+          "path": "backups/.claude.json.backup.1794549473678",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "backups/.claude.json.backup.1794549605248",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "plugins",
+          "symlink": false,
+          "directory": true
+        },
+        {
+          "path": "plugins/store",
+          "symlink": false,
+          "directory": true
+        },
+        {
+          "path": "plugins/store/cc-plugin-agents-md_builtin-b049b47b3618.json",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "sessions",
+          "symlink": false,
+          "directory": true
+        }
+      ],
+      "persisted_transcript_count": 0
+    },
+    {
+      "home": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-11-codex-claude/.tmp/rs11/homes/b-restricted-v2",
+      "entries": [
+        {
+          "path": ".claude.json",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": ".credentials.json",
+          "symlink": true,
+          "directory": false
+        },
+        {
+          "path": "backups",
+          "symlink": false,
+          "directory": true
+        },
+        {
+          "path": "backups/.claude.json.backup.1794549680277",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "plugins",
+          "symlink": false,
+          "directory": true
+        },
+        {
+          "path": "plugins/store",
+          "symlink": false,
+          "directory": true
+        },
+        {
+          "path": "plugins/store/cc-plugin-agents-md_builtin-b049b47b3618.json",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "sessions",
+          "symlink": false,
+          "directory": true
+        }
+      ],
+      "persisted_transcript_count": 0
+    },
+    {
+      "home": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-11-codex-claude/.tmp/rs11/homes/b-resume-negative",
+      "entries": [
+        {
+          "path": ".claude.json",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": ".credentials.json",
+          "symlink": true,
+          "directory": false
+        },
+        {
+          "path": "backups",
+          "symlink": false,
+          "directory": true
+        },
+        {
+          "path": "backups/.claude.json.backup.1794549867466",
+          "symlink": false,
+          "directory": false
+        },
+        {
+          "path": "sessions",
+          "symlink": false,
+          "directory": true
+        }
+      ],
+      "persisted_transcript_count": 0
+    }
+  ],
+  "metadata_only": true,
+  "credentials_read": false
+}

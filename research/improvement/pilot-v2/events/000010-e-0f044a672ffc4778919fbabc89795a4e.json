@@ -1,0 +1,83 @@
+{
+  "actor": "local-offline-writer",
+  "disposition": "received",
+  "errors": [],
+  "event_id": "e-0f044a672ffc4778919fbabc89795a4e",
+  "event_sha256": "40e38039ff9ba6f091f9f946ecc1ae234c16845c5beff502e54c977334cac94b",
+  "identity_assurance": "local-process-only",
+  "original_bytes": 2213,
+  "original_sha256": "258f87c3038ce74e1eee60225afb5c9e402373aa7f78f3cdfd353b312a3a5353",
+  "payload_sha256": "258f87c3038ce74e1eee60225afb5c9e402373aa7f78f3cdfd353b312a3a5353",
+  "pr_eligible": false,
+  "previous_sha256": "ba7fe87d8fbe685d0478348c52a2a569a5dadb5314e82b6f9dee635d0243d81a",
+  "receipt_id": "r-8327f7dd210245468dc5bc52b47ad0b0",
+  "record": {
+    "id": "RS24-A-01",
+    "kind": "claim",
+    "payload": {
+      "baseline_ref": "2025H1 1259410 仟元",
+      "basis": "合併月營收，依 revenue_year/revenue_month 各取1至6月加總；不得用公告月份 date 當營收月份。",
+      "cluster_key": "historical-diagnostic",
+      "companies": [
+        "三集瑞-KY 6862"
+      ],
+      "consensus_ref": null,
+      "counterevidence": "官方同口徑原表數值不同、重編、合併範圍不同即不成立；缺件為 unverified。",
+      "deadline_missing": null,
+      "difference_reason": "以前年同期為歷史比較，不是市場共識；累計核對避免只挑單月反彈。",
+      "due_at": null,
+      "eligibility_reasons": [
+        "not_forecast",
+        "official_original_and_availability_missing"
+      ],
+      "evidence_refs": [
+        "S05",
+        "S08"
+      ],
+      "holdout_assignment": "not_new_holdout_case",
+      "horizon_end": null,
+      "mechanism": "核修復敘事的起點；營收不等於已實現獲利。",
+      "minimal_summary": "先比較前後年同期累計，保留衰退與重編的可能；歷史快照不代表最新狀態。",
+      "numeric_contract": {
+        "2025H1": "1259410",
+        "2026H1": "911645",
+        "tolerance": "0",
+        "unit": "TWD 仟元"
+      },
+      "observation_end": "2026-06-30",
+      "p_internal": null,
+      "public_question": "三集瑞的營收修復是否已反映在同口徑累計數？",
+      "public_sources": [
+        "https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_115_7_1.html"
+      ],
+      "purpose": "fact-check",
+      "registered_at": null,
+      "registry_ref": null,
+      "rule": {
+        "id": "rs-h1-revenue-fact",
+        "parameters": {
+          "2025H1": "1259410",
+          "2026H1": "911645",
+          "tolerance": "0",
+          "unit": "TWD 仟元"
+        },
+        "sha256": "4ba080cc63366bb5d5ee01849efa7c0f6228ea2c29a91188931375749910f826",
+        "version": "1"
+      },
+      "settle_by": null,
+      "settlement_sources": [
+        "S08 月營收原始快照",
+        "S05 C063 公開表定位；待官方原表 bytes、列、available_at"
+      ],
+      "statement": "三集瑞 2026H1 合併月營收累計 911645 仟元，2025H1 為 1259410 仟元。",
+      "window_start": null
+    },
+    "schema": "rs.pilot/v1"
+  },
+  "schema": "rs.pilot-event/v1",
+  "sequence": 10,
+  "server_received_at": "2026-11-14T02:59:25.356677+00:00",
+  "status": "candidate",
+  "urls_fetched": false,
+  "verification": "unverified"
+}

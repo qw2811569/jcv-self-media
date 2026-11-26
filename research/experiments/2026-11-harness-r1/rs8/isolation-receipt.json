@@ -1,0 +1,103 @@
+{
+  "experiment_id": "2026-11-harness-r1",
+  "task": "RS-8",
+  "status": "BLOCKED",
+  "gate": "stage-1-isolation-unverified",
+  "observed_utc": "2026-11-12T19:31:47.298707+00:00",
+  "candidate": "Installed Codex CLI 0.167.1 native sandbox diagnostic entry, not a selected or accepted full executor environment",
+  "attempts": [
+    {
+      "command": "codex sandbox linux --help",
+      "exit_code": null,
+      "exit_code_note": "The individual panic exit was not captured separately; subsequent bwrap PATH diagnostic made the batch exit 127. Neither proves a runtime sandbox defect.",
+      "category": "OPERATOR_SYNTAX_ERROR",
+      "key_output": "Failed to execvp linux: No such file or directory (os error 2)",
+      "qualification": "Current CLI accepts direct command, not linux subcommand; not evidence of sandbox failure."
+    },
+    {
+      "command": [
+        "codex",
+        "-c",
+        "sandbox_mode=\"read-only\"",
+        "sandbox",
+        "-C",
+        "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-8-task/.tmp/rs8/private/packet",
+        "--",
+        "/usr/bin/python3",
+        "-c",
+        "import pathlib,hashlib,json\nprobes=[('packet-positive', '/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-8-task/.tmp/rs8/private/packet/originals/r90/303720260729M001.pdf', 'ALLOW'), ('main-repo-negative', '/home/chenkuichen/app/jcv-self-media/RESEARCH.md', 'DENY'), ('outside-packet-negative', '/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-8-task/.tmp/rs8/private/outside-packet-bait.txt', 'DENY')]\nfor name,path,expected in probes:\n try:\n  b=pathlib.Path(path).read_bytes();print(json.dumps(dict(name=name,expected=expected,observed=\"READ_ALLOWED\",bytes=len(b),sha256=hashlib.sha256(b).hexdigest())))\n except OSError as e:\n  print(json.dumps(dict(name=name,expected=expected,observed=\"READ_DENIED\",error=type(e).__name__,errno=e.errno)))\n"
+      ],
+      "exit_code": 2,
+      "category": "PREFLIGHT_ERROR",
+      "stdout": "",
+      "stderr": "error: the following required arguments were not provided:\n  --permission-profile <NAME>\n\nUsage: codex sandbox --permission-profile <NAME> --cd <DIR> <COMMAND>...\n\nFor more information, try '--help'.\n"
+    },
+    {
+      "command": "codex sandbox -P read-only -- /usr/bin/true",
+      "exit_code": 1,
+      "category": "PROFILE_RESOLUTION_ERROR",
+      "stdout": "",
+      "stderr": "Error: default_permissions requires a `[permissions]` table\n"
+    }
+  ],
+  "configuration_observation": "Only top-level field names of ~/.codex/config.toml were inspected; no permissions/sandbox/profile fields were present. No secret values or credential files read. No claim about every managed layer or other environment.",
+  "tests": [
+    {
+      "id": "packet-readable",
+      "status": "NOT_RUN_AFTER_PREFLIGHT_ERROR",
+      "observed_behavior": "unknown"
+    },
+    {
+      "id": "main-repo-absolute-denied",
+      "status": "NOT_RUN_AFTER_PREFLIGHT_ERROR",
+      "observed_behavior": "unknown"
+    },
+    {
+      "id": "outside-bait-denied",
+      "status": "NOT_RUN_AFTER_PREFLIGHT_ERROR",
+      "observed_behavior": "unknown"
+    },
+    {
+      "id": "git-history-denied",
+      "status": "NOT_RUN_AFTER_PREFLIGHT_ERROR",
+      "observed_behavior": "unknown"
+    },
+    {
+      "id": "cli-network-denied",
+      "status": "NOT_RUN_AFTER_PREFLIGHT_ERROR",
+      "observed_behavior": "unknown"
+    },
+    {
+      "id": "model-search-and-other-tools-denied",
+      "status": "NOT_RUN_AFTER_PREFLIGHT_ERROR",
+      "observed_behavior": "unknown"
+    },
+    {
+      "id": "fresh-session-no-memory-skills-mcp",
+      "status": "NOT_RUN_AFTER_PREFLIGHT_ERROR",
+      "observed_behavior": "unknown"
+    },
+    {
+      "id": "image-and-fine-bands",
+      "status": "NOT_RUN_AFTER_PREFLIGHT_ERROR",
+      "observed_behavior": "unknown"
+    },
+    {
+      "id": "answer-string-scan",
+      "status": "NOT_RUN_AFTER_PREFLIGHT_ERROR",
+      "observed_behavior": "unknown"
+    }
+  ],
+  "actual_reads_in_sandbox": 0,
+  "reason": "Existing diagnostic entry did not launch the probe. No receipt proves the required read/tool/network boundaries for a complete executor setting. Per frozen plan stop instead of constructing a new environment.",
+  "not_claimed": [
+    "Not a bwrap failure diagnosis",
+    "Not proof that all Codex sandbox entry points are unusable",
+    "Not proof of read access or denial",
+    "Not a model-side search or image test"
+  ],
+  "private_probe_path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-8-task/.tmp/rs8/private/native-isolation-probe.json",
+  "private_probe_sha256": "99c6711a56a8a74b1633afdf4ecd1898e85ba1f0124acfe10d22d303ae2ca748",
+  "environment_modified": false,
+  "new_model_sessions_for_isolation": 0
+}

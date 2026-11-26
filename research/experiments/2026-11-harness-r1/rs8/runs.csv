@@ -1,0 +1,11 @@
+slot_id,case,arm,slot_is_run_order,status,executor_started,executor_minutes,severe_errors,required_coverage,evidence_locations,reason
+r90-h0-01,r90,H0,False,NOT_RUN,False,0,unknown,unknown,unknown,隔離未驗收；未啟動比較
+r90-h1-01,r90,H1,False,NOT_RUN,False,0,unknown,unknown,unknown,隔離未驗收；未啟動比較
+r90-h2-01,r90,H2,False,NOT_RUN,False,0,unknown,unknown,unknown,隔離未驗收；未啟動比較
+r90-hc-01,r90,Hc,False,NOT_RUN,False,0,unknown,unknown,unknown,隔離未驗收；未啟動比較
+r97-h0-01,r97,H0,False,NOT_RUN,False,0,unknown,unknown,unknown,r97 未執行；隔離未驗收且 r90 未達留出門
+r97-h0-02,r97,H0,False,NOT_RUN,False,0,unknown,unknown,unknown,r97 未執行；隔離未驗收且 r90 未達留出門
+r97-h0-03,r97,H0,False,NOT_RUN,False,0,unknown,unknown,unknown,r97 未執行；隔離未驗收且 r90 未達留出門
+r97-hc-01,r97,Hc,False,NOT_RUN,False,0,unknown,unknown,unknown,r97 未執行；隔離未驗收且 r90 未達留出門
+r97-hc-02,r97,Hc,False,NOT_RUN,False,0,unknown,unknown,unknown,r97 未執行；隔離未驗收且 r90 未達留出門
+r97-hc-03,r97,Hc,False,NOT_RUN,False,0,unknown,unknown,unknown,r97 未執行；隔離未驗收且 r90 未達留出門

@@ -1,0 +1,1113 @@
+{
+  "provenance": "RESEARCH_CANDIDATE",
+  "rows": [
+    {
+      "code": "3231",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 1,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "3231",
+      "detail": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "directionId": 1,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "3231",
+      "detail": "最新董事會新聞稿揭露墨西哥伺服器追加資本支出，缺 Q1 投產、具名交付與獲利連結。",
+      "directionId": 1,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "3231",
+      "detail": "缺研究結論及對應的合法顯示欄位。",
+      "directionId": 1,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "2382",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 1,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "2382",
+      "detail": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "directionId": 1,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "2382",
+      "detail": "廣達 MOPS 十一月簡報是財務成果，未確認 Vera Rubin 具名量產季度。媒體傳述仍待公司原件。",
+      "directionId": 1,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "2382",
+      "detail": "缺研究結論及對應的合法顯示欄位。",
+      "directionId": 1,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "2345",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 2,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "2345",
+      "detail": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "directionId": 2,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "2345",
+      "detail": "缺 2027Q1 具名事件及日期與獲利傳導的逐欄判定。",
+      "directionId": 2,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "2345",
+      "detail": "缺研究結論及對應的合法顯示欄位。",
+      "directionId": 2,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "3380",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 2,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "3380",
+      "detail": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "directionId": 2,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "3380",
+      "detail": "缺 2027Q1 具名事件及日期與獲利傳導的逐欄判定。",
+      "directionId": 2,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "3380",
+      "detail": "缺研究結論及對應的合法顯示欄位。",
+      "directionId": 2,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "3017",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 3,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "3017",
+      "detail": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "directionId": 3,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "3017",
+      "detail": "奇鋐 11 月公司簡報提供產品與應用營收及財報，未列出 2027Q1 具名液冷客戶交付驗收。",
+      "directionId": 3,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "3017",
+      "detail": "缺研究結論及對應的合法顯示欄位。",
+      "directionId": 3,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "3324",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 3,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "3324",
+      "detail": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "directionId": 3,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "3324",
+      "detail": "櫃買市場業績發表公告說明會引用已公開財務與經營績效。新聞所述客戶 Q1 量產仍缺公司逐字原件。",
+      "directionId": 3,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "3324",
+      "detail": "缺研究結論及對應的合法顯示欄位。",
+      "directionId": 3,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "2344",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 4,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "2344",
+      "detail": "公司澄清 2026 年營收報導並表示公司不做財務預測。現有 Q3 報值無法支撐同窗預估 EPS 或估值倍數。",
+      "directionId": 4,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "2344",
+      "detail": "CUBE 量產只到年份。11 月公司新聞稿所指新 16 Gb DDR4／LPDDR4 產品量產排在 2027Q2。",
+      "directionId": 4,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "2344",
+      "detail": "缺研究結論及對應的合法顯示欄位。",
+      "directionId": 4,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "2337",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 4,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "2337",
+      "detail": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "directionId": 4,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "2337",
+      "detail": "缺 2027Q1 具名事件及日期與獲利傳導的逐欄判定。",
+      "directionId": 4,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "2337",
+      "detail": "缺研究結論及對應的合法顯示欄位。",
+      "directionId": 4,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "6213",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 5,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "6213",
+      "detail": "公司更正 Q3 權益項下預收股款的約當發行股數，35,000 改為 20,000。此欄是資產負債表股數，不等同 EPS 加權平均股數。現仍缺估值所需同窗 EPS、倍數與可比性。",
+      "directionId": 5,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "6213",
+      "detail": "公司追加無錫擴廠預算，總預算人民幣 22.4 億元，並說本次變動對公司財務業務無重大影響。公告缺第一批商用交貨季度。",
+      "directionId": 5,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "6213",
+      "detail": "缺研究結論及對應的合法顯示欄位。",
+      "directionId": 5,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "2383",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 5,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "2383",
+      "detail": "公司最新財務簡報有季報，十一月澄清聲明說未公告財務預測。外部媒體報導缺公司原件核實。",
+      "directionId": 5,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "2383",
+      "detail": "七月簡報 p.12 有昆山及中山 Q1 產能規劃，十月新版 p.13 改用全年合計，下修 2027 月產能總數。十一月設備公告未確認新版的投產季度及獲利。",
+      "directionId": 5,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "2383",
+      "detail": "缺研究結論及對應的合法顯示欄位。",
+      "directionId": 5,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "6442",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 6,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "6442",
+      "detail": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "directionId": 6,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "6442",
+      "detail": "缺 2027Q1 具名事件及日期與獲利傳導的逐欄判定。",
+      "directionId": 6,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "6442",
+      "detail": "缺研究結論及對應的合法顯示欄位。",
+      "directionId": 6,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "3363",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 6,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "3363",
+      "detail": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "directionId": 6,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "3363",
+      "detail": "公司董事會通過新增資本支出預算。公告未提供 Q1 具名矽光產線交付及獲利。",
+      "directionId": 6,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "3363",
+      "detail": "缺研究結論及對應的合法顯示欄位。",
+      "directionId": 6,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "3661",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 7,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "3661",
+      "detail": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "directionId": 7,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "3661",
+      "detail": "世芯 N3 加速器已大量出貨，2027 年仍預期為主要來源；N2 即將定案則沒有 Q1 公告日期。",
+      "directionId": 7,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "3661",
+      "detail": "缺研究結論及對應的合法顯示欄位。",
+      "directionId": 7,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "3443",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 7,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "3443",
+      "detail": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "directionId": 7,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "3443",
+      "detail": "缺 2027Q1 具名事件及日期與獲利傳導的逐欄判定。",
+      "directionId": 7,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "3443",
+      "detail": "缺研究結論及對應的合法顯示欄位。",
+      "directionId": 7,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "6781",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 8,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "6781",
+      "detail": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "directionId": 8,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "6781",
+      "detail": "缺 2027Q1 具名事件及日期與獲利傳導的逐欄判定。",
+      "directionId": 8,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "6781",
+      "detail": "缺研究結論及對應的合法顯示欄位。",
+      "directionId": 8,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "6121",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 8,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "6121",
+      "detail": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "directionId": 8,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "6121",
+      "detail": "缺 2027Q1 具名事件及日期與獲利傳導的逐欄判定。",
+      "directionId": 8,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "6121",
+      "detail": "缺研究結論及對應的合法顯示欄位。",
+      "directionId": 8,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "1560",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 9,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "1560",
+      "detail": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "directionId": 9,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "1560",
+      "detail": "中砂 12 吋再生擴產的簡報時間為 2027Q3，鑽石碟有 2026 年底及 2027 年底目標。",
+      "directionId": 9,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "1560",
+      "detail": "缺研究結論及對應的合法顯示欄位。",
+      "directionId": 9,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "8028",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 9,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "8028",
+      "detail": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "directionId": 9,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "8028",
+      "detail": "2027 年薄化研發完成只給年份，中港新廠預計 2027 年底投產。",
+      "directionId": 9,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "8028",
+      "detail": "缺研究結論及對應的合法顯示欄位。",
+      "directionId": 9,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "2330",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 10,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "2330",
+      "detail": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "directionId": 10,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "2330",
+      "detail": "公司財務日曆列十二月營收發布，Q3 問答談 CoWoS 與尺寸增加，缺 Q1 具名出貨或新增投產及獲利。",
+      "directionId": 10,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "2330",
+      "detail": "缺研究結論及對應的合法顯示欄位。",
+      "directionId": 10,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "3711",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 10,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "3711",
+      "detail": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "directionId": 10,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "3711",
+      "detail": "缺研究結論及對應的合法顯示欄位。",
+      "directionId": 10,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "3037",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 11,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "3037",
+      "detail": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "directionId": 11,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "3037",
+      "detail": "缺 2027Q1 具名事件及日期與獲利傳導的逐欄判定。",
+      "directionId": 11,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "3037",
+      "detail": "缺研究結論及對應的合法顯示欄位。",
+      "directionId": 11,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "8046",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 11,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "8046",
+      "detail": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "directionId": 11,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "8046",
+      "detail": "公司技術路線圖只列 2027 年上半年，缺 Q1 具名交付、營收及獲利。",
+      "directionId": 11,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "8046",
+      "detail": "缺研究結論及對應的合法顯示欄位。",
+      "directionId": 11,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "1519",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 12,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "1519",
+      "detail": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "directionId": 12,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "1519",
+      "detail": "缺 2027Q1 具名事件及日期與獲利傳導的逐欄判定。",
+      "directionId": 12,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "1519",
+      "detail": "缺研究結論及對應的合法顯示欄位。",
+      "directionId": 12,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "1503",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 12,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "1503",
+      "detail": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "directionId": 12,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "1503",
+      "detail": "缺 2027Q1 具名事件及日期與獲利傳導的逐欄判定。",
+      "directionId": 12,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "1503",
+      "detail": "缺研究結論及對應的合法顯示欄位。",
+      "directionId": 12,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "2404",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 13,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "2404",
+      "detail": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "directionId": 13,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "2404",
+      "detail": "缺 2027Q1 具名事件及日期與獲利傳導的逐欄判定。",
+      "directionId": 13,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "2404",
+      "detail": "缺研究結論及對應的合法顯示欄位。",
+      "directionId": 13,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "6196",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 13,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "6196",
+      "detail": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "directionId": 13,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "6196",
+      "detail": "缺 2027Q1 具名事件及日期與獲利傳導的逐欄判定。",
+      "directionId": 13,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "6196",
+      "detail": "缺研究結論及對應的合法顯示欄位。",
+      "directionId": 13,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "2327",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 14,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "2327",
+      "detail": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "directionId": 14,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "2327",
+      "detail": "缺 2027Q1 具名事件及日期與獲利傳導的逐欄判定。",
+      "directionId": 14,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "2327",
+      "detail": "缺研究結論及對應的合法顯示欄位。",
+      "directionId": 14,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "2492",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 14,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "2492",
+      "detail": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "directionId": 14,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "2492",
+      "detail": "缺 2027Q1 具名事件及日期與獲利傳導的逐欄判定。",
+      "directionId": 14,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "2492",
+      "detail": "缺研究結論及對應的合法顯示欄位。",
+      "directionId": 14,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "6446",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 15,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "6446",
+      "detail": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "directionId": 15,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "6446",
+      "detail": "本月 MOPS 列加拿大、巴西 ET 新適應症申請及墨西哥 PV 核准，三事均屬 2026 年 11 月，缺 Q1 生效、商轉或獲利認列。",
+      "directionId": 15,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "6446",
+      "detail": "缺研究結論及對應的合法顯示欄位。",
+      "directionId": 15,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "6472",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 15,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "6472",
+      "detail": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "directionId": 15,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "6472",
+      "detail": "公司預期三址整合在未來兩季內完成，並列三項技術移轉排在 2027 年，缺可直接定位 Q1 的單案開始、完成或認列。",
+      "directionId": 15,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "6472",
+      "detail": "缺研究結論及對應的合法顯示欄位。",
+      "directionId": 15,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "2883",
+      "detail": "金融股待 11/30 後回查 Q3 申報及補正。",
+      "directionId": 16,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "2883",
+      "detail": "金融股待 11/30 後回查 Q3 申報及補正。",
+      "directionId": 16,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "2883",
+      "detail": "金融股待 11/30 後回查 Q3 申報及補正。",
+      "directionId": 16,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "2883",
+      "detail": "金融股待 11/30 後回查 Q3 申報及補正。",
+      "directionId": 16,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "2882",
+      "detail": "金融股待 11/30 後回查 Q3 申報及補正。",
+      "directionId": 16,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "2882",
+      "detail": "金融股待 11/30 後回查 Q3 申報及補正。",
+      "directionId": 16,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "2882",
+      "detail": "金融股待 11/30 後回查 Q3 申報及補正。",
+      "directionId": 16,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "2882",
+      "detail": "金融股待 11/30 後回查 Q3 申報及補正。",
+      "directionId": 16,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "3029",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 17,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "3029",
+      "detail": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "directionId": 17,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "3029",
+      "detail": "缺 2027Q1 具名事件及日期與獲利傳導的逐欄判定。",
+      "directionId": 17,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "3029",
+      "detail": "缺研究結論及對應的合法顯示欄位。",
+      "directionId": 17,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "2453",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 17,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "2453",
+      "detail": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "directionId": 17,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "2453",
+      "detail": "缺 2027Q1 具名事件及日期與獲利傳導的逐欄判定。",
+      "directionId": 17,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "2453",
+      "detail": "缺研究結論及對應的合法顯示欄位。",
+      "directionId": 17,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "6782",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 18,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "6782",
+      "detail": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "directionId": 18,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "6782",
+      "detail": "缺 2027Q1 具名事件及日期與獲利傳導的逐欄判定。",
+      "directionId": 18,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "6782",
+      "detail": "缺研究結論及對應的合法顯示欄位。",
+      "directionId": 18,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "1565",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 18,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "1565",
+      "detail": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "directionId": 18,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "1565",
+      "detail": "缺 2027Q1 具名事件及日期與獲利傳導的逐欄判定。",
+      "directionId": 18,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "1565",
+      "detail": "缺研究結論及對應的合法顯示欄位。",
+      "directionId": 18,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "1303",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 19,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "1303",
+      "detail": "十一月法說已改用已揭露的 Q3 數字，舊情境仍需重建。缺獨立拆出權益法收益後的估值分母、同窗倍數及可比性。",
+      "directionId": 19,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "1303",
+      "detail": "缺研究結論及對應的合法顯示欄位。",
+      "directionId": 19,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "1301",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 19,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "1301",
+      "detail": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "directionId": 19,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "1301",
+      "detail": "缺 2027Q1 具名事件及日期與獲利傳導的逐欄判定。",
+      "directionId": 19,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "1301",
+      "detail": "缺研究結論及對應的合法顯示欄位。",
+      "directionId": 19,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "3491",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 20,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "3491",
+      "detail": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "directionId": 20,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "3491",
+      "detail": "缺 2027Q1 具名事件及日期與獲利傳導的逐欄判定。",
+      "directionId": 20,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "3491",
+      "detail": "缺研究結論及對應的合法顯示欄位。",
+      "directionId": 20,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "6285",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 20,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "6285",
+      "detail": "缺同窗估值、估值分母及可比性審查、倍數原件和必要依賴。",
+      "directionId": 20,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "6285",
+      "detail": "缺 2027Q1 具名事件及日期與獲利傳導的逐欄判定。",
+      "directionId": 20,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "6285",
+      "detail": "缺研究結論及對應的合法顯示欄位。",
+      "directionId": 20,
+      "field": "headlineTemplate",
+      "reason": "other"
+    }
+  ],
+  "schema": "imap.rotation-missing-evidence/v1",
+  "version": 1
+}

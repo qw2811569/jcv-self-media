@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "documents": [
+    {
+      "source": "3037-q2-consolidated.utf8.txt",
+      "segments": 83,
+      "concat_sha256": "0132034f2727410c839b53932775d558db518dd817dd3b211b474117e971ae3a",
+      "max_lines": 296,
+      "max_upper_bound": 17999
+    },
+    {
+      "source": "8046-2026q2-mops.utf8.txt",
+      "segments": 49,
+      "concat_sha256": "bd54af624da2840a038e3ce6c502650504af182bc5ace2e601e40fda47074a71",
+      "max_lines": 296,
+      "max_upper_bound": 17999
+    }
+  ]
+}

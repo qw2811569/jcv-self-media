@@ -1,0 +1,1127 @@
+{
+  "provenance": "RESEARCH_CANDIDATE",
+  "rows": [
+    {
+      "code": "3231",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 1,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "3231",
+      "detail": "同窗估值分支及依賴待核。",
+      "directionId": 1,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "3231",
+      "detail": "缺 2027Q1 具名事件及日期與獲利連結。",
+      "directionId": 1,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "3231",
+      "detail": "隨四因子、估值、催化和獨立覆核完成後定稿。",
+      "directionId": 1,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "2382",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 1,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "2382",
+      "detail": "同窗估值分支及依賴待核。",
+      "directionId": 1,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "2382",
+      "detail": "缺 2027Q1 具名事件及日期與獲利連結。",
+      "directionId": 1,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "2382",
+      "detail": "隨四因子、估值、催化和獨立覆核完成後定稿。",
+      "directionId": 1,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "2345",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 2,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "2345",
+      "detail": "同窗估值分支及依賴待核。",
+      "directionId": 2,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "2345",
+      "detail": "缺 2027Q1 具名事件及日期與獲利連結。",
+      "directionId": 2,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "2345",
+      "detail": "隨四因子、估值、催化和獨立覆核完成後定稿。",
+      "directionId": 2,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "3380",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 2,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "3380",
+      "detail": "同窗估值分支及依賴待核。",
+      "directionId": 2,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "3380",
+      "detail": "缺 2027Q1 具名事件及日期與獲利連結。",
+      "directionId": 2,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "3380",
+      "detail": "隨四因子、估值、催化和獨立覆核完成後定稿。",
+      "directionId": 2,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "3017",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 3,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "3017",
+      "detail": "同窗估值分支及依賴待核。",
+      "directionId": 3,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "3017",
+      "detail": "缺 2027Q1 具名事件及日期與獲利連結。",
+      "directionId": 3,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "3017",
+      "detail": "隨四因子、估值、催化和獨立覆核完成後定稿。",
+      "directionId": 3,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "3324",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 3,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "3324",
+      "detail": "同窗估值分支及依賴待核。",
+      "directionId": 3,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "3324",
+      "detail": "缺 2027Q1 具名事件及日期與獲利連結。",
+      "directionId": 3,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "3324",
+      "detail": "隨四因子、估值、催化和獨立覆核完成後定稿。",
+      "directionId": 3,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "2344",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 4,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "2344",
+      "detail": "同窗估值分支及依賴待核。",
+      "directionId": 4,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "2344",
+      "detail": "缺 2027Q1 具名事件及日期與獲利連結。",
+      "directionId": 4,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "2344",
+      "detail": "隨四因子、估值、催化和獨立覆核完成後定稿。",
+      "directionId": 4,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "2337",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 4,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "2337",
+      "detail": "同窗估值分支及依賴待核。",
+      "directionId": 4,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "2337",
+      "detail": "缺 2027Q1 具名事件及日期與獲利連結。",
+      "directionId": 4,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "2337",
+      "detail": "隨四因子、估值、催化和獨立覆核完成後定稿。",
+      "directionId": 4,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "6213",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 5,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "6213",
+      "detail": "同窗估值分支及依賴待核。",
+      "directionId": 5,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "6213",
+      "detail": "缺 2027Q1 具名事件及日期與獲利連結。",
+      "directionId": 5,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "6213",
+      "detail": "隨四因子、估值、催化和獨立覆核完成後定稿。",
+      "directionId": 5,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "2383",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 5,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "2383",
+      "detail": "同窗估值分支及依賴待核。",
+      "directionId": 5,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "2383",
+      "detail": "缺 2027Q1 具名事件及日期與獲利連結。",
+      "directionId": 5,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "2383",
+      "detail": "隨四因子、估值、催化和獨立覆核完成後定稿。",
+      "directionId": 5,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "6442",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 6,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "6442",
+      "detail": "同窗估值分支及依賴待核。",
+      "directionId": 6,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "6442",
+      "detail": "缺 2027Q1 具名事件及日期與獲利連結。",
+      "directionId": 6,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "6442",
+      "detail": "隨四因子、估值、催化和獨立覆核完成後定稿。",
+      "directionId": 6,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "3363",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 6,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "3363",
+      "detail": "同窗估值分支及依賴待核。",
+      "directionId": 6,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "3363",
+      "detail": "缺 2027Q1 具名事件及日期與獲利連結。",
+      "directionId": 6,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "3363",
+      "detail": "隨四因子、估值、催化和獨立覆核完成後定稿。",
+      "directionId": 6,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "3661",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 7,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "3661",
+      "detail": "同窗估值分支及依賴待核。",
+      "directionId": 7,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "3661",
+      "detail": "缺 2027Q1 具名事件及日期與獲利連結。",
+      "directionId": 7,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "3661",
+      "detail": "隨四因子、估值、催化和獨立覆核完成後定稿。",
+      "directionId": 7,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "3443",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 7,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "3443",
+      "detail": "同窗估值分支及依賴待核。",
+      "directionId": 7,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "3443",
+      "detail": "缺 2027Q1 具名事件及日期與獲利連結。",
+      "directionId": 7,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "3443",
+      "detail": "隨四因子、估值、催化和獨立覆核完成後定稿。",
+      "directionId": 7,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "6781",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 8,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "6781",
+      "detail": "同窗估值分支及依賴待核。",
+      "directionId": 8,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "6781",
+      "detail": "缺 2027Q1 具名事件及日期與獲利連結。",
+      "directionId": 8,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "6781",
+      "detail": "隨四因子、估值、催化和獨立覆核完成後定稿。",
+      "directionId": 8,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "6121",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 8,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "6121",
+      "detail": "同窗估值分支及依賴待核。",
+      "directionId": 8,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "6121",
+      "detail": "缺 2027Q1 具名事件及日期與獲利連結。",
+      "directionId": 8,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "6121",
+      "detail": "隨四因子、估值、催化和獨立覆核完成後定稿。",
+      "directionId": 8,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "1560",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 9,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "1560",
+      "detail": "同窗估值分支及依賴待核。",
+      "directionId": 9,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "1560",
+      "detail": "缺 2027Q1 具名事件及日期與獲利連結。",
+      "directionId": 9,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "1560",
+      "detail": "隨四因子、估值、催化和獨立覆核完成後定稿。",
+      "directionId": 9,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "8028",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 9,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "8028",
+      "detail": "同窗估值分支及依賴待核。",
+      "directionId": 9,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "8028",
+      "detail": "缺 2027Q1 具名事件及日期與獲利連結。",
+      "directionId": 9,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "8028",
+      "detail": "隨四因子、估值、催化和獨立覆核完成後定稿。",
+      "directionId": 9,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "2330",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 10,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "2330",
+      "detail": "同窗估值分支及依賴待核。",
+      "directionId": 10,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "2330",
+      "detail": "缺 2027Q1 具名事件及日期與獲利連結。",
+      "directionId": 10,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "2330",
+      "detail": "隨四因子、估值、催化和獨立覆核完成後定稿。",
+      "directionId": 10,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "3711",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 10,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "3711",
+      "detail": "同窗估值分支及依賴待核。",
+      "directionId": 10,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "3711",
+      "detail": "缺 2027Q1 具名事件及日期與獲利連結。",
+      "directionId": 10,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "3711",
+      "detail": "隨四因子、估值、催化和獨立覆核完成後定稿。",
+      "directionId": 10,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "3037",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 11,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "3037",
+      "detail": "同窗估值分支及依賴待核。",
+      "directionId": 11,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "3037",
+      "detail": "缺 2027Q1 具名事件及日期與獲利連結。",
+      "directionId": 11,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "3037",
+      "detail": "隨四因子、估值、催化和獨立覆核完成後定稿。",
+      "directionId": 11,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "8046",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 11,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "8046",
+      "detail": "同窗估值分支及依賴待核。",
+      "directionId": 11,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "8046",
+      "detail": "缺 2027Q1 具名事件及日期與獲利連結。",
+      "directionId": 11,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "8046",
+      "detail": "隨四因子、估值、催化和獨立覆核完成後定稿。",
+      "directionId": 11,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "1519",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 12,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "1519",
+      "detail": "同窗估值分支及依賴待核。",
+      "directionId": 12,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "1519",
+      "detail": "缺 2027Q1 具名事件及日期與獲利連結。",
+      "directionId": 12,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "1519",
+      "detail": "隨四因子、估值、催化和獨立覆核完成後定稿。",
+      "directionId": 12,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "1503",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 12,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "1503",
+      "detail": "同窗估值分支及依賴待核。",
+      "directionId": 12,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "1503",
+      "detail": "缺 2027Q1 具名事件及日期與獲利連結。",
+      "directionId": 12,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "1503",
+      "detail": "隨四因子、估值、催化和獨立覆核完成後定稿。",
+      "directionId": 12,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "2404",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 13,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "2404",
+      "detail": "同窗估值分支及依賴待核。",
+      "directionId": 13,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "2404",
+      "detail": "缺 2027Q1 具名事件及日期與獲利連結。",
+      "directionId": 13,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "2404",
+      "detail": "隨四因子、估值、催化和獨立覆核完成後定稿。",
+      "directionId": 13,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "6196",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 13,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "6196",
+      "detail": "同窗估值分支及依賴待核。",
+      "directionId": 13,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "6196",
+      "detail": "缺 2027Q1 具名事件及日期與獲利連結。",
+      "directionId": 13,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "6196",
+      "detail": "隨四因子、估值、催化和獨立覆核完成後定稿。",
+      "directionId": 13,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "2327",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 14,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "2327",
+      "detail": "同窗估值分支及依賴待核。",
+      "directionId": 14,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "2327",
+      "detail": "缺 2027Q1 具名事件及日期與獲利連結。",
+      "directionId": 14,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "2327",
+      "detail": "隨四因子、估值、催化和獨立覆核完成後定稿。",
+      "directionId": 14,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "2492",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 14,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "2492",
+      "detail": "同窗估值分支及依賴待核。",
+      "directionId": 14,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "2492",
+      "detail": "缺 2027Q1 具名事件及日期與獲利連結。",
+      "directionId": 14,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "2492",
+      "detail": "隨四因子、估值、催化和獨立覆核完成後定稿。",
+      "directionId": 14,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "6446",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 15,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "6446",
+      "detail": "同窗估值分支及依賴待核。",
+      "directionId": 15,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "6446",
+      "detail": "缺 2027Q1 具名事件及日期與獲利連結。",
+      "directionId": 15,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "6446",
+      "detail": "隨四因子、估值、催化和獨立覆核完成後定稿。",
+      "directionId": 15,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "6472",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 15,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "6472",
+      "detail": "同窗估值分支及依賴待核。",
+      "directionId": 15,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "6472",
+      "detail": "缺 2027Q1 具名事件及日期與獲利連結。",
+      "directionId": 15,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "6472",
+      "detail": "隨四因子、估值、催化和獨立覆核完成後定稿。",
+      "directionId": 15,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "2883",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 16,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "2883",
+      "detail": "RS-32 歷史骨架為 2882 同日 PB，仍缺新季 BVPS、同窗價與可比審查。",
+      "directionId": 16,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "2883",
+      "detail": "缺 2027Q1 具名事件及日期與獲利連結。",
+      "directionId": 16,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "2883",
+      "detail": "隨四因子、估值、催化和獨立覆核完成後定稿。",
+      "directionId": 16,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "2882",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 16,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "2882",
+      "detail": "同窗估值分支及依賴待核。",
+      "directionId": 16,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "2882",
+      "detail": "缺 2027Q1 具名事件及日期與獲利連結。",
+      "directionId": 16,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "2882",
+      "detail": "隨四因子、估值、催化和獨立覆核完成後定稿。",
+      "directionId": 16,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "3029",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 17,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "3029",
+      "detail": "同窗估值分支及依賴待核。",
+      "directionId": 17,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "3029",
+      "detail": "缺 2027Q1 具名事件及日期與獲利連結。",
+      "directionId": 17,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "3029",
+      "detail": "隨四因子、估值、催化和獨立覆核完成後定稿。",
+      "directionId": 17,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "2453",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 17,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "2453",
+      "detail": "同窗估值分支及依賴待核。",
+      "directionId": 17,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "2453",
+      "detail": "缺 2027Q1 具名事件及日期與獲利連結。",
+      "directionId": 17,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "2453",
+      "detail": "隨四因子、估值、催化和獨立覆核完成後定稿。",
+      "directionId": 17,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "6782",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 18,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "6782",
+      "detail": "同窗估值分支及依賴待核。",
+      "directionId": 18,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "6782",
+      "detail": "缺 2027Q1 具名事件及日期與獲利連結。",
+      "directionId": 18,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "6782",
+      "detail": "隨四因子、估值、催化和獨立覆核完成後定稿。",
+      "directionId": 18,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "1565",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 18,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "1565",
+      "detail": "同窗估值分支及依賴待核。",
+      "directionId": 18,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "1565",
+      "detail": "缺 2027Q1 具名事件及日期與獲利連結。",
+      "directionId": 18,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "1565",
+      "detail": "隨四因子、估值、催化和獨立覆核完成後定稿。",
+      "directionId": 18,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "1303",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 19,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "1303",
+      "detail": "同窗估值分支及依賴待核。",
+      "directionId": 19,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "1303",
+      "detail": "缺 2027Q1 具名事件及日期與獲利連結。",
+      "directionId": 19,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "1303",
+      "detail": "隨四因子、估值、催化和獨立覆核完成後定稿。",
+      "directionId": 19,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "1301",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 19,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "1301",
+      "detail": "同窗估值分支及依賴待核。",
+      "directionId": 19,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "1301",
+      "detail": "缺 2027Q1 具名事件及日期與獲利連結。",
+      "directionId": 19,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "1301",
+      "detail": "隨四因子、估值、催化和獨立覆核完成後定稿。",
+      "directionId": 19,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "3491",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 20,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "3491",
+      "detail": "同窗估值分支及依賴待核。",
+      "directionId": 20,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "3491",
+      "detail": "缺 2027Q1 具名事件及日期與獲利連結。",
+      "directionId": 20,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "3491",
+      "detail": "隨四因子、估值、催化和獨立覆核完成後定稿。",
+      "directionId": 20,
+      "field": "headlineTemplate",
+      "reason": "other"
+    },
+    {
+      "code": "6285",
+      "detail": "已有部分財務報值。四因子仍缺逐欄原件與效期，詳研究逐股表。",
+      "directionId": 20,
+      "field": "factors",
+      "reason": "missing-source"
+    },
+    {
+      "code": "6285",
+      "detail": "同窗估值分支及依賴待核。",
+      "directionId": 20,
+      "field": "valuation",
+      "reason": "missing-value"
+    },
+    {
+      "code": "6285",
+      "detail": "缺 2027Q1 具名事件及日期與獲利連結。",
+      "directionId": 20,
+      "field": "catalyst",
+      "reason": "missing-source"
+    },
+    {
+      "code": "6285",
+      "detail": "隨四因子、估值、催化和獨立覆核完成後定稿。",
+      "directionId": 20,
+      "field": "headlineTemplate",
+      "reason": "other"
+    }
+  ],
+  "schema": "imap.rotation-missing-evidence/v1",
+  "version": 1
+}

@@ -1,0 +1,425 @@
+{
+  "baseline": {
+    "commit": "d22f212",
+    "intakeManifest": {
+      "path": "research/docs/imap/rotation/rs53/intake/manifest.json",
+      "sha256": "742e8715eef86b4b83443a958193e69efb4f8078a2954e501e658b817eb6d43f"
+    },
+    "receiptSha256": "1cf698af2e295a33864adf083eb35c143a46c5ec3079f46d573769ed0939b5d6",
+    "researchManifest": {
+      "path": "research/docs/imap/rotation/rs53/manifest.json",
+      "sha256": "2db35fdc8efca232968f514eb8ab115127908d80179a0652f7a69254ac6fe118"
+    }
+  },
+  "candidateCount": 40,
+  "counts": {
+    "intakeGroupsMissing": 159,
+    "pendingFields": 264,
+    "researchFieldsAdded": 9,
+    "researchFieldsMissing": 526
+  },
+  "directionCount": 20,
+  "files": [
+    {
+      "path": "research/docs/imap/rotation/rs54/build.py",
+      "sha256": "cb073b4a10e288c03095d8243051b64c9487fc8f96f46b58a93384fa9f11219e"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/collection.json",
+      "sha256": "81ef2408355a001abe857f749712f4b63c71992596bfed5a145020210cf9d818"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/decisions.json",
+      "sha256": "8b68c73ccd92323ca620f27fe2c0175f9d949ba600640c3a3a683c986dd23fb1"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/field-evidence.json",
+      "sha256": "c28524ac9945732b06618499a79ab51d0a8ce540032c88c026252e447fe6179e"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/frame-batch.json",
+      "sha256": "0b4895b3d7f72284f651046078a2265cbed0a8227c31126f3ce36fa933a4eabd"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/independent-review.json",
+      "sha256": "9f5aac91820dffc43becae0871d54e4a622b48a10a5aaeb301b6d2797939f825"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/intake/candidate-library.json",
+      "sha256": "2a23cac067461092c7869b89d2dfd3c9f27d5a4dcc8ea57ea1dc7e94922b2c01"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/intake/field-evidence.json",
+      "sha256": "a3f4a77f91ce83eb0e24e266f45e7f0c93e4162af67ae0c2c89d27c028bc92b4"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/intake/manifest.json",
+      "sha256": "0c922e687dd19d5669cea6b8d9562378d53190cc0411277ed71e016a483ea1d7"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/intake/missing-evidence.json",
+      "sha256": "054a8cafc9478cf6f022ee1a3f83e98ffe3a377923f7d86f3502aa8b53afbd14"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/intake/pending-fields.json",
+      "sha256": "54854e5621468a107b521b695dbda2614c4c032ebaf3ecdbbf985b90fb710aa5"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/intake/rotation-baseline.json",
+      "sha256": "dd76c0ec560bc56841355d55e5d0403e478f5b7b0baa913fd92cae877a6d5d06"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/intake/rotation-policy.json",
+      "sha256": "5d73e0db31de245275a100277cf188858768b3a2ea50c6245e39a9a6f7b73230"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/intake/rotation-seed.json",
+      "sha256": "36b25109d39ff6c704ef522f3dde2563e605b29acbcc707805718198905ccc8c"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/intake/rotation-state.json",
+      "sha256": "c66d97621f24b3bdf0507951aa9f159430a81deb5b4fa5626c5ca75542e03dff"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/missing-evidence.json",
+      "sha256": "ce5ac226a056626d34c25adc7d05fd6366535cba1c9fc0ff52213d4a71c4e486"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/.gitattributes",
+      "sha256": "547f59603028195ff9f8a87d04c4651551e8bd0d68f075257dfd549cd846b25b"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/1301-mops-nov.html.gz",
+      "sha256": "0868d52e72e3f320311e9fc2ac7dd5e716f0395656e841a6a0a9c813c7d0c328"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/1303-mops-20261111-3.html.gz",
+      "sha256": "ccfaa10f2099930e0a494e1caa9f5c896a43f80c2adbee284c987c749f602e68"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/1303-mops-20261118-1.html.gz",
+      "sha256": "2442c48c8037cdad92177a1848351f8492561521ea505b71052d2a525d31725f"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/1303-mops-nov.html.gz",
+      "sha256": "10077b091f2173a656ce9febed09d340b622b3e43ee5ccb021b4bccd427e4149"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/1303-nanya-calendar.html.gz",
+      "sha256": "e30d37d709693c6246b0e8140ce7878197bd59d7b41fd14d824a93e325f3cd83"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/1303-nanya-expansion.pdf",
+      "sha256": "ea74c4d95b399c0b987873807f0775cf481ed4112b1ec1f8e6e83b6b38d8f428"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/1503-mops-nov.html.gz",
+      "sha256": "b24c2f732e0bfb7b44bdb70fb58ac28967e30fcc6199253927da4d31d23ff81f"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/1519-mops-20261103-1.html.gz",
+      "sha256": "c38ec1234de574f72b3fc93093a1c0fbc287cba74f63ceafda47752993b44563"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/1519-mops-20261103-2.html.gz",
+      "sha256": "7ed8a3cc56a4edfe1dc550b6801392aa2d74dacdca9da77b73d07c0f0c028877"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/1519-mops-nov.html.gz",
+      "sha256": "185d7ec1e66192ddeef2373224d2086794228e75dfee0926d282bc293bd0138a"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/1560-mops-nov.html.gz",
+      "sha256": "2285040d08e2db46a2a26b489e9eabceb8c2dc5133fa4bfa5bedaf7ed572e02a"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/1565-mops-nov.html.gz",
+      "sha256": "db045d7e6b309aabfc210ff8e04bd93623feb30843a70aefa15424ff226dcf29"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/2327-mops-nov.html.gz",
+      "sha256": "a89b677ccc1b426090153e7d167c855c5532ab0a6d32ee5cfc23ceee932edd72"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/2330-mops-nov.html.gz",
+      "sha256": "1382af87289631592fa6cae77accaec6b71f835f16faa11d49af56a3faac2493"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/2330-tsmc-calendar.html.gz",
+      "sha256": "4eccad5c74017513f79f0bb57ad81414090f2f5030e304571a3498ab37364a07"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/2330-tsmc-q3.pdf",
+      "sha256": "bb1d3aeadac9f44189d9d36aa410b0c1c458f9f8b3d8aa63ecc71e6813c5f030"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/2337-mops-nov.html.gz",
+      "sha256": "4e8a0131a07430e69f63bcbb79ce91be026db3bc27bc96b72bc86a607044720c"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/2337-mxic-q3.pdf",
+      "sha256": "f820f56944078837860ad41de945f4218c64b44b19a0211b32979592cb1a7615"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/2344-mops-20261103-1.html.gz",
+      "sha256": "1b102134b2755d824cc968abce832d6432dfe511b3e5440154dc9c5e242ce8be"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/2344-mops-20261109-1.html.gz",
+      "sha256": "e21709f7b7f36dbb7559a096ca55a1c72b7ed5dc557b5ae1339742305f20e25f"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/2344-mops-nov.html.gz",
+      "sha256": "e2b024fb9ed0ba5de63ed8d421b46b0eb255694b8e610088266a4cb1571c43dc"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/2344-winbond-16nm.html.gz",
+      "sha256": "20825678058f526878306f02d25a603919b95f2bb4c40d16f1e685b3bcb3c1d7"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/2344-winbond-q3.pdf",
+      "sha256": "d2d72227b9f1c85376303ff243d25c397cd883dbd5f06cf6e7f93c28e762196a"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/2345-mops-nov.html.gz",
+      "sha256": "a0a8e3b9f989585086a26935e7152deb7acfdbbe6dd37cdc461becac8bdc5a58"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/2382-mops-nov.html.gz",
+      "sha256": "815d42e8e84ba5a515f27346073315260fd80207a09de6044de7660e30b4b9f5"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/2383-emc-ir.html.gz",
+      "sha256": "21ff2ef4bc109e2bd3b2ee2e5f34d9031144573d582bf31769bf116b590af94a"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/2383-emc-q2.pdf",
+      "sha256": "532af5aebb1a0ce9a90b8a001efc83e43535a91614ab33bd61b8d54b51d07df3"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/2383-emc-q3.pdf",
+      "sha256": "d5f90f98bd012bfbfbce0205d4ac77e423cf6ef65c167e79d9ac11973bcd158a"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/2383-mops-20261110-4.html.gz",
+      "sha256": "e3f2d9b4b96d95394d67a158411bb3f1682a569b5529cfcab04a8d34e6590727"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/2383-mops-20261116-1.html.gz",
+      "sha256": "a1a3d33cdd534250331d23e93cd16a10dcfaac2fbfe9bedcfd403af9f25adc3d"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/2383-mops-nov.html.gz",
+      "sha256": "2f9bb0b3aea4914427fa079f9ac5efda74f887afe7537c4dc42a07aa96ba4d3d"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/2404-mops-nov.html.gz",
+      "sha256": "d13d2f27b5b59a6474df8ba1c55fabb6d00a4e6787b2ba9250f2c6e71cc57c6b"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/2453-mops-nov.html.gz",
+      "sha256": "d41f209ed82623e1eb885fb76ef61ce5d284d6ce8d98060febe4fc050793a36f"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/2492-mops-nov.html.gz",
+      "sha256": "d8be3ff62eb3a2eb352d5c562c6cea752fb2dc7f5a5c12d713b6311a36caedc0"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/3017-mops-nov.html.gz",
+      "sha256": "97de0e5f17384154c17042eaa16be8532c9b55024aed0a7cbae6dd778f69201d"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/3029-mops-nov.html.gz",
+      "sha256": "3d60aebeb2e9b67d5a559d3046a5a3aed9578fcb7ff0293469bfe2c9cf13eb4a"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/3037-mops-nov.html.gz",
+      "sha256": "14d0ab03abe844a410261b1f5a0953c6777bc4434aa45915821e41a3585332a2"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/3231-mops-20261111-1.html.gz",
+      "sha256": "62acbc0cc2e876799a0d8af29b5547987f36b78db36341a609c16f022406b3cc"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/3231-mops-20261111-5.html.gz",
+      "sha256": "b69896e48bf574f060ffb0223e49eedebf17d48b3db3383b118a9dad255522f2"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/3231-mops-nov.html.gz",
+      "sha256": "961ac4029017629df8a4d9b0c105e50932458d341ade0af966980130e025fb22"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/3231-wistron.html.gz",
+      "sha256": "c3a7ee5bcc35c035d7ffa57f768c23c403a09cb7e1847c832b1c6e4fc6822c11"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/3324-mops-20261119-2.html.gz",
+      "sha256": "870a90fce0cf2c75807ed99107db5aa86b2ea918918e7afde27d1bf13eaec7a5"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/3324-mops-nov.html.gz",
+      "sha256": "c81d502e52fb98f0e1bcbb3cb0036b92326c57f7f453be8683298fbb48809fe7"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/3363-mops-20261105-1.html.gz",
+      "sha256": "e8e4511a36610631eb79a505f1e7f04a54f9d80c81573016512abe8f123a2b30"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/3363-mops-nov.html.gz",
+      "sha256": "b1f16095408084c459b076f0b2ed68a4d8033fa31772f48a31f1d879757250aa"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/3380-mops-nov.html.gz",
+      "sha256": "36ca48f00b8b39e4641fd7888473fc64146a09bbd100354296c97d0d10a0a4e6"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/3443-mops-nov.html.gz",
+      "sha256": "089046d21f2d59710866de991b5baed202e6cd967b80d1eff667d15a9c8553d4"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/3491-mops-20261111-1.html.gz",
+      "sha256": "15b61f9107c25ba6763396e665bf5a3bbbe5ce21987237c36a1b0a021f98176d"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/3491-mops-nov.html.gz",
+      "sha256": "8d9e722608007062e4d99e4c0f3f8ddba73c97c2995f1d09f26354e22dea28ce"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/3661-mops-nov.html.gz",
+      "sha256": "59a4d50150a3ceff5869018338a9164483e6a4761a60d9494c4d11998bcc3c6a"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/3711-ase-aug.html.gz",
+      "sha256": "faeb296f6ed629e9e50746bd85b439084a30a655c39e7e26c7c1191986524c3f"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/3711-ase-may.html.gz",
+      "sha256": "c26d372396e872aefdd549b41e2c33a0d41ab9355ef4a08ef517f0288b167563"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/3711-ase-product.html.gz",
+      "sha256": "3b845ec579a7c62e459c031700533960bfa33c6b01876e95b026ac759daa414b"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/3711-mops-nov.html.gz",
+      "sha256": "b80b2b0612c40b2251815e9de8d706ea53c1b5ca3689a711dc77e191e7419dc0"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/6121-mops-nov.html.gz",
+      "sha256": "41aaabf068c5eff2b877f4de2ae5a5e5fa91e2d0a3206575c6a4a61c3fbbfc53"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/6196-mops-nov.html.gz",
+      "sha256": "45172d026b363d258f23a5f47b0d0baf3254431bfb024a8593e5360187603f2c"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/6213-mops-20261106-2.html.gz",
+      "sha256": "2264847f992a469ed451283b3379a99f3aca6a78f9028e0a926fd0b6a1c74fe3"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/6213-mops-20261117-1.html.gz",
+      "sha256": "d7bd088df12b99db98bdba52e0789bc726f0de14e00e70ef4fe22b16d2fd9c94"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/6213-mops-nov.html.gz",
+      "sha256": "6385d84decb14e0c9539c378036755efda5cbafae2636fb2b29d8a7b795c8359"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/6285-mops-20261106-1.html.gz",
+      "sha256": "623c19db2a2648a50b2f27d70d78910fee8971e7d104ff2828e6b1144c0e32a6"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/6285-mops-nov.html.gz",
+      "sha256": "06d3c765415a152d5130dea5abfdc76aa51b44907532758a24b8da824673b361"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/6442-mops-nov.html.gz",
+      "sha256": "505ccfa63509e89f48a8cd4bb5cd2a93a8c42c22f970451799b6c618216a14cb"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/6446-mops-20261111-1.html.gz",
+      "sha256": "a2e94f85ea30701c966b76682410221bd26ae6e0348bb453f83111806cda8977"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/6446-mops-20261113-1.html.gz",
+      "sha256": "3af8a116d74a59abe8735ff268817053a1d68d37352c3786beae9168f650111f"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/6446-mops-20261118-1.html.gz",
+      "sha256": "c64855021d32e435e3f6eeebbcde814847aaa4130bc44de920854a1d803deeb3"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/6446-mops-nov.html.gz",
+      "sha256": "2007dd569374ff236b5efc25409960c1ce941aad7083e6ada34676bb8859342e"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/6472-bora-q3.pdf",
+      "sha256": "2e454e9a37eaf46748c24af6355e0b01f6d41cf9be1415f494c40efc1b30eb24"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/6472-mops-nov.html.gz",
+      "sha256": "2d0722355f46c20e8bc9f86b9aa90af573cd77f4b93b8bcf9dbdc732f500cdb5"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/6781-mops-nov.html.gz",
+      "sha256": "1880df63065adc71be6c7537b987323ddfd16fb0ad0ee274f3e0a882ebcc7267"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/6782-mops-nov.html.gz",
+      "sha256": "482092ff791af0ab261f509f679f5abebde73e53d5f525c6e7514c40520b661f"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/8028-mops-20261103-1.html.gz",
+      "sha256": "dd76a1733ecbf0b8652d94949e08f756859514edc22c212194576c64938ba9d1"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/8028-mops-nov.html.gz",
+      "sha256": "38fe173f6bb48d23310585e06af8a33e01a70d52fb794f47587c919b02bcbf22"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/8046-mops-nov.html.gz",
+      "sha256": "706f85b1bbd04f83c4f55998574fffcebe5a26b167777654c4cc389bd712acdb"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/8046-nypcb.html.gz",
+      "sha256": "a6f02b6e0e3c9e8a8cef8c30d56fb6033adfd07d6c38d6ce18affc504474e554"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/research-slices.json",
+      "sha256": "c182aaa8ada0f7e05401b094ed51541d6e6513539845465b28ff3c5b4851d7f9"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/sources.json",
+      "sha256": "fe33f79a092f3ff5b249b0777875f1b7cdadc1dcb3110d5f3627f8684e8aaec4"
+    }
+  ],
+  "intakeBinding": {
+    "asOf": "2026-11-21T05:37:17+08:00",
+    "manifest": {
+      "path": "research/docs/imap/rotation/rs54/intake/manifest.json",
+      "sha256": "0c922e687dd19d5669cea6b8d9562378d53190cc0411277ed71e016a483ea1d7"
+    },
+    "researchCommit": "476c7921263fd782ea723ccd89af058ff00dd521"
+  },
+  "p4Reader": {
+    "commit": "eddf6663bc495fbdbc68a5c05781b74c4251816b",
+    "files": [
+      {
+        "path": "scripts/imap/rotation-research-intake.mjs",
+        "sha256": "6bf2c8ec97ae47fa96fa9cffa22f0a31a12cc7b18948c804ae7c202a28218874"
+      },
+      {
+        "path": "scripts/imap/rotation-research-intake-v1.schema.json",
+        "sha256": "f9aa44913b9c8acf209ba8f7e000d1449fc8577cd374ca8205a65d291fc5cd72"
+      },
+      {
+        "path": "scripts/imap/rotation-research-intake-r1.json",
+        "sha256": "a04c98ed0baf6d73dd1aa66c777e82b7ca04f59313979d7016e2ace24d8a7003"
+      }
+    ],
+    "repo": "qw2811569/jcv-courses"
+  },
+  "readyCandidateCount": 0,
+  "schema": "rs.rotation-handoff-candidate/v1",
+  "status": "pending"
+}

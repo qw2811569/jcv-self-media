@@ -1,0 +1,402 @@
+[
+  {
+    "id": "RS24-A-01",
+    "kind": "claim",
+    "payload": {
+      "baseline_ref": "2025H1 1259410 仟元",
+      "basis": "合併月營收，依 revenue_year/revenue_month 各取1至6月加總；不得用公告月份 date 當營收月份。",
+      "cluster_key": "historical-diagnostic",
+      "companies": [
+        "三集瑞-KY 6862"
+      ],
+      "consensus_ref": null,
+      "counterevidence": "官方同口徑原表數值不同、重編、合併範圍不同即不成立；缺件為 unverified。",
+      "deadline_missing": null,
+      "difference_reason": "以前年同期為歷史比較，不是市場共識；累計核對避免只挑單月反彈。",
+      "due_at": null,
+      "eligibility_reasons": [
+        "not_forecast",
+        "official_original_and_availability_missing"
+      ],
+      "evidence_refs": [
+        "S05",
+        "S08"
+      ],
+      "holdout_assignment": "not_new_holdout_case",
+      "horizon_end": null,
+      "mechanism": "核修復敘事的起點；營收不等於已實現獲利。",
+      "minimal_summary": "先比較前後年同期累計，保留衰退與重編的可能；歷史快照不代表最新狀態。",
+      "numeric_contract": {
+        "2025H1": "1259410",
+        "2026H1": "911645",
+        "tolerance": "0",
+        "unit": "TWD 仟元"
+      },
+      "observation_end": "2026-06-30",
+      "p_internal": null,
+      "public_question": "三集瑞的營收修復是否已反映在同口徑累計數？",
+      "public_sources": [
+        "https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_115_7_1.html"
+      ],
+      "purpose": "fact-check",
+      "registered_at": null,
+      "registry_ref": null,
+      "rule": {
+        "id": "rs-h1-revenue-fact",
+        "parameters": {
+          "2025H1": "1259410",
+          "2026H1": "911645",
+          "tolerance": "0",
+          "unit": "TWD 仟元"
+        },
+        "sha256": "4ba080cc63366bb5d5ee01849efa7c0f6228ea2c29a91188931375749910f826",
+        "version": "1"
+      },
+      "settle_by": null,
+      "settlement_sources": [
+        "S08 月營收原始快照",
+        "S05 C063 公開表定位；待官方原表 bytes、列、available_at"
+      ],
+      "statement": "三集瑞 2026H1 合併月營收累計 911645 仟元，2025H1 為 1259410 仟元。",
+      "window_start": null
+    },
+    "schema": "rs.pilot/v1"
+  },
+  {
+    "id": "RS24-A-02",
+    "kind": "claim",
+    "payload": {
+      "baseline_ref": "同層比較3357／6862／3236，非市場共識",
+      "basis": "擬比較2025年度單一最大客戶／該年銷貨淨額；三集瑞原表所屬期別與三者分母待核。",
+      "cluster_key": "historical-diagnostic",
+      "companies": [
+        "臺慶科 3357",
+        "三集瑞-KY 6862",
+        "千如 3236"
+      ],
+      "consensus_ref": null,
+      "counterevidence": "任一家原表值、年度或分母不同即比較不成立；不替未具名客戶命名。",
+      "deadline_missing": null,
+      "difference_reason": "同時保留最高集中度風險；集中度不能直接證明成長或股價。",
+      "due_at": null,
+      "eligibility_reasons": [
+        "not_forecast",
+        "originals_pages_and_comparable_basis_missing"
+      ],
+      "evidence_refs": [
+        "S12"
+      ],
+      "holdout_assignment": "not_new_holdout_case",
+      "horizon_end": null,
+      "mechanism": "同口徑原件核實，不用摘要自證。",
+      "minimal_summary": "客戶未具名；先核原年報口徑，再討論集中風險，不能推定未來損失。",
+      "numeric_contract": {
+        "3236": "47.09",
+        "3357": "15.73",
+        "6862": "20.73",
+        "tolerance": "0",
+        "unit": "%"
+      },
+      "observation_end": "2025-12-31",
+      "p_internal": null,
+      "public_question": "三家公司最大客戶集中度能否用相同年度和分母比較？",
+      "public_sources": [
+        "https://mops.twse.com.tw/"
+      ],
+      "purpose": "fact-check",
+      "registered_at": null,
+      "registry_ref": null,
+      "rule": {
+        "id": "rs-customer-share-fact",
+        "parameters": {
+          "3236": "47.09",
+          "3357": "15.73",
+          "6862": "20.73",
+          "tolerance": "0",
+          "unit": "%"
+        },
+        "sha256": "054d25b249d724bd5ce4066b7cd573a3ba2632e91a93c1e73385efcf73863a3f",
+        "version": "1"
+      },
+      "settle_by": null,
+      "settlement_sources": [
+        "S12 §1／§2",
+        "三公司2025年報原件 bytes、頁碼與表欄缺件；6862定位未齊"
+      ],
+      "statement": "依既有2025年報摘要，最大客戶占銷貨淨額：臺慶科15.73%、三集瑞20.73%、千如47.09%。",
+      "window_start": null
+    },
+    "schema": "rs.pilot/v1"
+  },
+  {
+    "id": "RS24-A-03",
+    "kind": "claim",
+    "payload": {
+      "baseline_ref": "A-01 固定兩年H1，不另選較有利月份",
+      "basis": "同 A-01 固定整數；Decimal精確比值後顯示二位；算式通過不等於來源真值。",
+      "cluster_key": "historical-diagnostic",
+      "companies": [
+        "三集瑞-KY 6862"
+      ],
+      "consensus_ref": null,
+      "counterevidence": "算式、單位或重算不同即 mismatch；原件真偽另列。",
+      "deadline_missing": null,
+      "difference_reason": "檢查年減幅顯示精度，不把新算式當預測。",
+      "due_at": null,
+      "eligibility_reasons": [
+        "not_forecast",
+        "source_truth_unverified"
+      ],
+      "evidence_refs": [
+        "S05",
+        "S08"
+      ],
+      "holdout_assignment": "not_new_holdout_case",
+      "horizon_end": null,
+      "mechanism": "固定輸入的可重播算式。",
+      "minimal_summary": "固定同一組輸入核對算術；不能以算對取代官方來源核實。",
+      "numeric_contract": {
+        "denominator": "1259410",
+        "expected": "-27.61",
+        "numerator": "911645",
+        "rounding": "ROUND_HALF_UP:0.01",
+        "unit": "%"
+      },
+      "observation_end": "2026-06-30",
+      "p_internal": null,
+      "public_question": "年減幅的算式和顯示精度是否一致？",
+      "public_sources": [
+        "https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_115_7_1.html"
+      ],
+      "purpose": "calculation-check",
+      "registered_at": null,
+      "registry_ref": null,
+      "rule": {
+        "id": "rs-h1-yoy",
+        "parameters": {
+          "denominator": "1259410",
+          "expected": "-27.61",
+          "numerator": "911645",
+          "rounding": "ROUND_HALF_UP:0.01",
+          "unit": "%"
+        },
+        "sha256": "29724573e4a8c96c6c8dfc307a5d055a73a39b96d68adfbba03cbe9bdf41554b",
+        "version": "1"
+      },
+      "settle_by": null,
+      "settlement_sources": [
+        "S08 同一組輸入",
+        "獨立 Decimal 重算收據"
+      ],
+      "statement": "(911645/1259410-1)×100 以 ROUND_HALF_UP 至二位為 -27.61%。",
+      "window_start": null
+    },
+    "schema": "rs.pilot/v1"
+  },
+  {
+    "id": "RS24-A-04",
+    "kind": "claim",
+    "payload": {
+      "baseline_ref": "臺慶科最大客戶占比為對照",
+      "basis": "S12兩個已顯示至二位的占比；不推更細真值，原件同年度／同分母仍待核。",
+      "cluster_key": "historical-diagnostic",
+      "companies": [
+        "千如 3236",
+        "臺慶科 3357"
+      ],
+      "consensus_ref": null,
+      "counterevidence": "減法不符為 mismatch；期間／分母不同即停止比較，保留診斷。",
+      "deadline_missing": null,
+      "difference_reason": "用百分點差避免誤稱風險倍數，沒有成長率或損失推論。",
+      "due_at": null,
+      "eligibility_reasons": [
+        "not_forecast",
+        "originals_and_basis_unverified"
+      ],
+      "evidence_refs": [
+        "S12"
+      ],
+      "holdout_assignment": "not_new_holdout_case",
+      "horizon_end": null,
+      "mechanism": "固定顯示值的差。",
+      "minimal_summary": "以百分點差表達集中度，不能把差值變成流失率或未來損失。",
+      "numeric_contract": {
+        "expected": "31.36",
+        "left": "47.09",
+        "right": "15.73",
+        "tolerance": "0",
+        "unit": "percentage-point"
+      },
+      "observation_end": "2025-12-31",
+      "p_internal": null,
+      "public_question": "最大客戶占比差應如何正確表達？",
+      "public_sources": [
+        "https://mops.twse.com.tw/"
+      ],
+      "purpose": "calculation-check",
+      "registered_at": null,
+      "registry_ref": null,
+      "rule": {
+        "id": "rs-share-difference",
+        "parameters": {
+          "expected": "31.36",
+          "left": "47.09",
+          "right": "15.73",
+          "tolerance": "0",
+          "unit": "percentage-point"
+        },
+        "sha256": "64839922ecf13dfc9a7b9c563a7773b650bdb2518d962ce1fceabc03cdb5e5b3",
+        "version": "1"
+      },
+      "settle_by": null,
+      "settlement_sources": [
+        "S12 固定顯示值",
+        "獨立 Decimal 減法收據"
+      ],
+      "statement": "47.09%-15.73%=31.36個百分點。",
+      "window_start": null
+    },
+    "schema": "rs.pilot/v1"
+  },
+  {
+    "id": "RS24-A-05",
+    "kind": "claim",
+    "payload": {
+      "baseline_ref": "2026Q1 Revenue 471241仟元；H0為未超過前年同季，無合格歷史機率基準",
+      "basis": "與2026Q1同合併會計範圍之單季Revenue；不可用累計EPS、單月或正常化盈利替代。",
+      "cluster_key": "2027Q1-direct-revenue-common-window",
+      "companies": [
+        "三集瑞-KY 6862"
+      ],
+      "consensus_ref": null,
+      "counterevidence": "Revenue <=471241仟元為 miss；缺件／不可比不當miss。重編與會計範圍變動留更正鏈、不移門檻。",
+      "deadline_missing": "T=owner封存之正式公布期限；due_at=T，settle_by=T+7日曆日；目前T缺件，不猜法定日。",
+      "difference_reason": "押跨年營收修復，而非只延伸單月反彈；尚無訂單原件證明機制，也沒有具名同窗市場共識。",
+      "due_at": null,
+      "eligibility_reasons": [
+        "registry_main_github_witness_missing",
+        "direct_revenue_adoption_and_rule_approval_missing",
+        "announcement_deadline_missing",
+        "baseline_official_original_and_available_at_missing"
+      ],
+      "evidence_refs": [
+        "S05",
+        "S09"
+      ],
+      "holdout_assignment": "not_assigned_no_method_trial",
+      "horizon_end": "2027-03-31T23:59:59+08:00",
+      "mechanism": "待驗營收修復假說；不能宣稱AI訂單造成。",
+      "minimal_summary": "保留直接營收假說與反證；期限、正式登錄與未來結果未齊，目前不能計分。",
+      "numeric_contract": {
+        "baseline_raw_twd": "471241000",
+        "metric": "Revenue",
+        "operator": ">",
+        "threshold": "471241",
+        "tolerance": "0",
+        "unit": "TWD 仟元"
+      },
+      "observation_end": null,
+      "p_internal": null,
+      "public_question": "三集瑞的營收修復能否跨年維持？",
+      "public_sources": [
+        "https://mopsov.twse.com.tw/mops/web/t05st01"
+      ],
+      "purpose": "forecast",
+      "registered_at": null,
+      "registry_ref": null,
+      "rule": {
+        "id": "rs-revenue-above",
+        "parameters": {
+          "baseline_raw_twd": "471241000",
+          "metric": "Revenue",
+          "operator": ">",
+          "threshold": "471241",
+          "tolerance": "0",
+          "unit": "TWD 仟元"
+        },
+        "sha256": "a260928a081ae13287264e7b387ee144c92a2c557cdec3eeed0a87c084e28c98",
+        "version": "1"
+      },
+      "settle_by": null,
+      "settlement_sources": [
+        "未來公司／MOPS 2027Q1合併財報Revenue原件、表欄、hash及available_at",
+        "S09 2026Q1基準"
+      ],
+      "statement": "三集瑞2027Q1合併單季營收 >471241仟元。",
+      "window_start": "2027-01-01T00:00:00+08:00"
+    },
+    "schema": "rs.pilot/v1"
+  },
+  {
+    "id": "RS24-A-06",
+    "kind": "claim",
+    "payload": {
+      "baseline_ref": "同層相對比較，H0為兩家營收年增率差<=0；無歷史p0或具名同窗共識",
+      "basis": "各以2026Q1為分母，100×(2027Q1/2026Q1-1)，精確差先比再顯示。四份原件須同幣別／合併口徑。",
+      "cluster_key": "2027Q1-direct-revenue-common-window",
+      "companies": [
+        "臺慶科 3357",
+        "千如 3236"
+      ],
+      "consensus_ref": null,
+      "counterevidence": "差值<=0為miss，零不算中；任一家缺件或不可比就不判定，不只取有利公司。",
+      "deadline_missing": "T=max(owner封存之T3357,T3236)；due_at=T，settle_by=T+7日曆日；兩期限均缺。",
+      "difference_reason": "避免族群普遍成長便全部算成功；客戶集中度不能直接推出營收成長差的因果。",
+      "due_at": null,
+      "eligibility_reasons": [
+        "registry_main_github_witness_missing",
+        "relative_revenue_adoption_and_rule_approval_missing",
+        "announcement_deadlines_missing",
+        "baseline_official_originals_and_available_at_missing"
+      ],
+      "evidence_refs": [
+        "S10",
+        "S11"
+      ],
+      "holdout_assignment": "not_assigned_no_method_trial",
+      "horizon_end": "2027-03-31T23:59:59+08:00",
+      "mechanism": "同族群相對營收差假說，不是JC-42 A或P4 B。",
+      "minimal_summary": "相對比較保留零差也不算中的反證；集中度不是成長因果，缺一家公司就不能判定。",
+      "numeric_contract": {
+        "3236_2026Q1_TWD_thousand": "537543",
+        "3357_2026Q1_TWD_thousand": "1735489",
+        "metric": "RevenueYoYDifference",
+        "operator": ">",
+        "threshold": "0",
+        "tolerance": "0",
+        "unit": "percentage-point"
+      },
+      "observation_end": null,
+      "p_internal": null,
+      "public_question": "臺慶科和千如的營收成長是否呈現同層差異？",
+      "public_sources": [
+        "https://mops.twse.com.tw/"
+      ],
+      "purpose": "forecast",
+      "registered_at": null,
+      "registry_ref": null,
+      "rule": {
+        "id": "rs-yoy-difference",
+        "parameters": {
+          "3236_2026Q1_TWD_thousand": "537543",
+          "3357_2026Q1_TWD_thousand": "1735489",
+          "metric": "RevenueYoYDifference",
+          "operator": ">",
+          "threshold": "0",
+          "tolerance": "0",
+          "unit": "percentage-point"
+        },
+        "sha256": "39f2de4089f89e5af8e69c5633f53117bbab200611c21e4b2c7be5b3048c310d",
+        "version": "1"
+      },
+      "settle_by": null,
+      "settlement_sources": [
+        "兩家2027Q1合併財報原件、表欄、hash及available_at",
+        "S10／S11各自2026Q1基準"
+      ],
+      "statement": "2027Q1臺慶科營收年增率減千如營收年增率 >0個百分點。",
+      "window_start": "2027-01-01T00:00:00+08:00"
+    },
+    "schema": "rs.pilot/v1"
+  }
+]

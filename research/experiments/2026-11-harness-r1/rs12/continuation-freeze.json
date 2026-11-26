@@ -1,0 +1,21 @@
+{
+  "task": "RS-12",
+  "base_commit": "c3b1ec4",
+  "started_utc": "2026-11-13T07:31:00+00:00",
+  "budget_accounting": "主責完整經過分鐘加每個子角色完整經過分鐘；重疊與等待不扣除，作主動 agent 分鐘保守上界；精確推論時間 unknown",
+  "sources": {
+    "research/docs/harness-evolution/final-design.md": "5d8558e3bb441bc390a94f2390ff20362823b69f268d45354557d38b287ec675",
+    "research/docs/harness-evolution/portable-design.md": "c4bf8d1b7f6547a942ef77b2c88005a42b94afcdba1d278627599f59cd55e4c9",
+    "research/experiments/2026-11-harness-r1/plan-frozen.md": "c9571a8ed89a58011bb8630c7c5f9d3f7831958db919f40374c7efe277eb9502",
+    "research/experiments/2026-11-harness-r1/rs11/claude-final-settings.json": "10f99b3abbde3400232898e4e6cea85a6e105961d08222746ec3d09ed72444a6",
+    "research/experiments/2026-11-harness-r1/rs8/material-manifest.json": "af189f333cfd461aad10c67716551034692188db27c47598b2bf594cbe149933"
+  },
+  "supplements": "owner-rulings.json",
+  "roles": {
+    "Pi": "custody, fingerprints, anonymity, mechanical scoring, total ledger",
+    "Codex attachment custodian": "H0 only; no variants",
+    "Codex score custodian": "hidden tests and semantic scoring; no variants",
+    "Claude": "all executors and method authors in accepted exam; one final fairness review"
+  },
+  "status": "PREFLIGHT_PENDING"
+}

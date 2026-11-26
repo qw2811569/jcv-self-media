@@ -1,0 +1,55 @@
+{
+  "scope": "Post-review corrections, no model calls; not a new review round",
+  "completed_utc": "2026-11-13T11:35:38.017310+00:00",
+  "checks": [
+    {
+      "command": [
+        "python3",
+        "research/experiments/2026-11-harness-r1/rs13/test-packet-handoff.py"
+      ],
+      "exit_code": 0,
+      "log_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/private/post-review-producer-tests.log",
+      "log_sha256": "ef5fbfe440a2045780ba770beb8b953e840e8a87a5daee55b36152494c88d22c"
+    },
+    {
+      "command": [
+        "python3",
+        "-I",
+        "research/experiments/2026-11-harness-r1/rs13/verify-receipts.py"
+      ],
+      "exit_code": 0,
+      "log_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/private/post-review-receipts.log",
+      "log_sha256": "3192daf5174f591e475514ddb61dff54f0cbe110d9e688cdd3392361fb0078c0"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "verify:research"
+      ],
+      "exit_code": 0,
+      "log_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/private/post-review-verify-research.log",
+      "log_sha256": "36abb597e3c0d403bf9124326bb74c8c88a312d95cc110d83c460119ab2ce5cc"
+    }
+  ],
+  "snapshot_utc": "2026-11-13T11:37:09.931984+00:00",
+  "status": "PASS_LOCAL_CHECKS_NOT_REVIEWED",
+  "producer_tests": 5,
+  "full_branch_diff_check": {
+    "command": "git diff --check research/entry-20261112",
+    "exit_code": 0
+  },
+  "source_contract": {
+    "PDF_pages_argument": "Future prompt explicitly forbids pages; existing failed input pages=1-20 preserved",
+    "env": "Future runner executes actual RS-11 env function; regression equality PASS; not re-run against provider"
+  },
+  "review": {
+    "rounds_used": 1,
+    "rounds_allowed": 1,
+    "next_round_required": true,
+    "ready_allowed": false
+  },
+  "no_new_dry_run_or_content_calls": true,
+  "python_ast": "PASS",
+  "json_unique_keys": "PASS"
+}

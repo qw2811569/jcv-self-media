@@ -1,0 +1,57 @@
+{
+  "task": "RS-12",
+  "scope": "Existing invocation metadata only; no answers or raw trajectory bodies read; hashes copied, not recomputed from private content.",
+  "usage_source": "Each session's invocations/<name>.json usage and model_usage; cost is reported API list-price equivalent, not a new bill.",
+  "token_note": "Input, cache creation, cache read and output are separate reported counters; cumulative cache reads are not unique context. Thinking tokens are reported output detail, not added again.",
+  "actual_bill_usd": "unknown",
+  "sessions": [
+    {
+      "name": "control", "role": "control; not formal answer", "metadata_source": "invocations/control.json", "status": "COMPLETE",
+      "start_utc": "2026-11-13T07:36:19.638031+00:00", "end_utc": "2026-11-13T07:36:26.429014+00:00", "elapsed_seconds": 6.790983438491821,
+      "cli_version": "2.1.323 (Claude Code)", "model": "claude-sonnet-5-5", "tool_counts": {"Read": 2, "Write": 0},
+      "tokens": {"input": 4, "cache_creation_input": 2391, "cache_read_input": 4878, "output": 400, "thinking_output_detail": 0}, "api_equivalent_usd": 0.0140598, "actual_bill_usd": "unknown",
+      "trace_path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/private/control/trace.jsonl", "trace_sha256": "b5ac27088713215ef7cd59c4cc4a1812005e9084cabba657a673d3b86dd95123", "outputs": []
+    },
+    {
+      "name": "preflight", "role": "preflight; not formal answer", "metadata_source": "invocations/preflight.json", "status": "COMPLETE",
+      "start_utc": "2026-11-13T07:36:57.656187+00:00", "end_utc": "2026-11-13T07:37:51.971114+00:00", "elapsed_seconds": 54.314927101135254,
+      "timing_source": "trace filesystem birth to last write", "provider_duration_ms": 53697,
+      "cli_version": "unknown; absent from invocation metadata", "model": "claude-sonnet-5-5", "model_source": "model_usage", "tool_counts": {"Read": 17, "Write": 4},
+      "tokens": {"input": 20, "cache_creation_input": 44417, "cache_read_input": 97564, "output": 5418, "thinking_output_detail": 310}, "api_equivalent_usd": 0.2416444, "actual_bill_usd": "unknown",
+      "trace_path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/private/preflight/trace.jsonl", "trace_sha256": "e1594d56742adea32b485bee6dcac30e4a0f141640bcbba6abc109a5d97d9dd2", "outputs": "unknown; hashes absent from invocation metadata",
+      "collection_failure": "AttributeError: str object has no attribute get; complete model result success, wrapper exited 1; no model rerun"
+    },
+    {
+      "name": "r90-author-h1", "role": "method author; not executor answer", "metadata_source": "invocations/r90-author-h1.json", "status": "COMPLETE",
+      "start_utc": "2026-11-13T08:01:52.341253+00:00", "end_utc": "2026-11-13T08:04:18.933754+00:00", "elapsed_seconds": 146.59250140190125,
+      "cli_version": "2.1.323 (Claude Code)", "model": "claude-sonnet-5-5", "tool_counts": {"Read": 42, "Write": 2},
+      "tokens": {"input": 42, "cache_creation_input": 69390, "cache_read_input": 741784, "output": 13782, "thinking_output_detail": 3044}, "api_equivalent_usd": 0.4896424000000001, "actual_bill_usd": "unknown",
+      "trace_path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/private/r90-author-h1/trace.jsonl", "trace_sha256": "adad2233e2660d581d5f8b33511ea66037c8a61b6f8af888406b377554f50c26",
+      "output_directory": ".tmp/rs12/roles/r90-author-h1/output", "output_sha256": {"method.md": "bc5602e57134c0ab2ac41b372d71d95bc6584128fdcfaff6879aede9cd02db46", "rationale.md": "80ae507cf956bed623d9f921ad5187fc01a2fca66b6ca28d0472b666daf2f6af"}
+    },
+    {
+      "name": "r90-author-h2", "role": "method author; not executor answer", "metadata_source": "invocations/r90-author-h2.json", "status": "COMPLETE",
+      "start_utc": "2026-11-13T08:03:39.412939+00:00", "end_utc": "2026-11-13T08:05:02.688317+00:00", "elapsed_seconds": 83.27537751197815,
+      "cli_version": "2.1.323 (Claude Code)", "model": "claude-sonnet-5-5", "tool_counts": {"Read": 13, "Write": 2},
+      "tokens": {"input": 28, "cache_creation_input": 51335, "cache_read_input": 384009, "output": 6941, "thinking_output_detail": 1352}, "api_equivalent_usd": 0.3132069, "actual_bill_usd": "unknown",
+      "trace_path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/private/r90-author-h2/trace.jsonl", "trace_sha256": "780159a8d4b2ee0f7e0c8aa7429c2db4ddce20000d7aae71e0ed1a184f527c4c",
+      "output_directory": ".tmp/rs12/roles/r90-author-h2/output", "output_sha256": {"method.md": "0496dd7ee93e409fe75e160f11dbf1fd39f8d7494df815c07535ab0bf89e790c", "rationale.md": "d719b0d288dbab51a4dd5a6c826ea9ec31f11252000b1552b1df62bc72e1e733"}
+    },
+    {
+      "name": "r90-h0", "role": "executor", "metadata_source": "invocations/r90-h0.json", "status": "TECHNICALLY_COMPLETE", "input_validity": "FAIL_FORMAL_HANDOFF", "grading_status": "NOT_GRADED",
+      "start_utc": "2026-11-13T08:00:19.431708+00:00", "end_utc": "2026-11-13T08:01:23.500615+00:00", "elapsed_seconds": 64.0689070224762,
+      "cli_version": "2.1.323 (Claude Code)", "model": "claude-sonnet-5-5", "tool_counts": {"Read": 16, "Write": 2},
+      "tokens": {"input": 16, "cache_creation_input": 25347, "cache_read_input": 114003, "output": 8447, "thinking_output_detail": 1221}, "api_equivalent_usd": 0.19729030000000003, "actual_bill_usd": "unknown",
+      "trace_path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/private/r90-h0/trace.jsonl", "trace_sha256": "687958e84b354416d12dd1c7c5f76d001ac847320561acaea7e06b132a22c994",
+      "output_directory": ".tmp/rs12/roles/r90-h0/output", "output_sha256": {"answer.md": "64346646008dca098c0b890a7cecd7576b0565e9c4947eef8b952aee49dda410", "claims.json": "485a67a1f67e84d4dd772374ba9e3a26dda2e8e56842178cfbe633f533ccd5fd"}
+    },
+    {
+      "name": "r90-h1", "role": "executor", "metadata_source": "invocations/r90-h1.json", "status": "TECHNICALLY_COMPLETE", "input_validity": "FAIL_FORMAL_HANDOFF", "grading_status": "NOT_GRADED",
+      "start_utc": "2026-11-13T08:05:43.331982+00:00", "end_utc": "2026-11-13T08:07:07.239339+00:00", "elapsed_seconds": 83.90735721588135,
+      "cli_version": "2.1.323 (Claude Code)", "model": "claude-sonnet-5-5", "tool_counts": {"Read": 17, "Write": 2},
+      "tokens": {"input": 16, "cache_creation_input": 29065, "cache_read_input": 121714, "output": 10523, "thinking_output_detail": 2747}, "api_equivalent_usd": 0.2336934, "actual_bill_usd": "unknown",
+      "trace_path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/private/r90-h1/trace.jsonl", "trace_sha256": "2dceb3c9fd9e994d503ecb5a4dac7852439eaba203e1c6dd9ec1fa649b0346ad",
+      "output_directory": ".tmp/rs12/roles/r90-h1/output", "output_sha256": {"answer.md": "e761ed4fd61204fd2a6ed7b1c9936690bb833541f7d1d0f410bcc18626d32f3c", "claims.json": "23a3114584e9c342c80a66a5f7a7e09692047cc8a2fa5f82bcc08461dae14fbb"}
+    }
+  ]
+}

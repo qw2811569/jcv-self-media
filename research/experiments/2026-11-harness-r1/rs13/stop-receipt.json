@@ -1,0 +1,33 @@
+{
+  "task": "RS-13",
+  "status": "BLOCKED",
+  "gate": "frozen_material_readback",
+  "reason": "RS-12 original worktree absent; required H0 and hidden sealed bytes cannot be read at their recorded paths. Missing is NOT a hash mismatch.",
+  "checked_utc": "2026-11-13T09:54:42.614177+00:00",
+  "evidence": "reuse-readback.json",
+  "lookup_scope": [
+    "32 explicit reusable paths in rs12/reuse-readback.json; void answers excluded",
+    "git worktree list --porcelain",
+    "main repo .tmp/rs12 existence only",
+    "Herdr worktree-tmp-archive filename search for task-12, rs12 or claude-300; no matches",
+    "RS-12 proof artifact v4 file inventory contains recipe.json only"
+  ],
+  "all_backup_locations_exhausted": false,
+  "hidden_contents_parsed": false,
+  "dry_run": "NOT_RUN",
+  "packet_correction": "NOT_RUN: stopped at prerequisite gate",
+  "r90": {
+    "H0": "NOT_RUN",
+    "H1": "NOT_RUN",
+    "H2": "NOT_RUN",
+    "Hc": "NOT_RUN"
+  },
+  "r97": "NOT_RUN",
+  "semantic_grading": "NOT_RUN",
+  "method_winner": "NOT_PROVEN",
+  "new_lesson": "NOT_PRODUCED",
+  "rules_changed": false,
+  "old_answers_candidates_sessions_reused": false,
+  "requested_dependency": "Exact frozen private backup location, including H0/audit, originals/derived, scoring seal and sealed seed/mappings; rehash before continuation.",
+  "task_ready": false
+}

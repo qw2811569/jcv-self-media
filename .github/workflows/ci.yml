@@ -62,6 +62,11 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          fetch-tags: true
+
+      # squash 不保留 task commit；明抓來源 tags，不能只靠主線可達的 tags。
+      - name: Fetch immutable portable source tags
+        run: git fetch --no-tags origin 'refs/tags/portable-src/*:refs/tags/portable-src/*'
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -69,16 +74,6 @@ jobs:
           # package.json engines 要求 >=22
           node-version: 22
           cache: npm
-
-      # check-card-source-alignment 的 receipt 綁「解碼後的 RGBA 像素」，不是檔案 bytes——
-      # 沒有 decoder 它會 RECORD 中止而不是退化成 file_bytes，那正是那一關要擋的事。
-      # 本機 macOS 有 ffmpeg 所以一直是綠的，ubuntu runner 沒有，於是同一支測試本機綠 CI 紅。
-      # 修法是把 decoder 裝給驗證者，不是把測試 skip 掉——skip 等於把那一關的牙拔掉。
-      - name: 'Install ffmpeg（卡圖 RGBA decoder，check-card-source-alignment 需要）'
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-
-      - name: 'witness: ffmpeg 真的在（缺了就該紅在這裡，不是紅在測試裡）'
-        run: ffmpeg -version | head -1
 
       - name: Install dependencies
         run: npm ci

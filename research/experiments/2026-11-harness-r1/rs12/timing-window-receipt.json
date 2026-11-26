@@ -1,0 +1,80 @@
+{
+  "snapshot_utc": "2026-11-13T09:11:56.771509+00:00",
+  "cap_agent_minutes": 300,
+  "conservative_charged_agent_minutes_raw": 161.06065144602456,
+  "conservative_used_agent_minutes_rounded_up": 161.07,
+  "conservative_remaining_agent_minutes": 138.93,
+  "accounting": "現行固定START計法：主責完整牆鐘＋子角色完整經過；沒有新增子角色也每過一分鐘扣一分鐘。這是保守占用而非精確推論分鐘。",
+  "includes_review_more_wait": true,
+  "parent_start_utc": "2026-11-13T07:31:00+00:00",
+  "calendar_hours_cap": 8,
+  "calendar_deadline_utc": "2026-11-13T15:31:00+00:00",
+  "calendar_deadline_asia_taipei": "2026-11-13T23:31:00+08:00",
+  "runner_guard_agent_minutes": 280,
+  "runner_guard_reason": "historical launcher reserves 20 minutes for closeout; not the owner hard cap itself",
+  "current_no_new_child_work_estimates": {
+    "guard_280_reached_utc": "2026-11-13T11:10:53.132422+00:00",
+    "hard_300_reached_utc": "2026-11-13T11:30:53.132422+00:00"
+  },
+  "prior_0855_snapshot_no_new_child_work_example": {
+    "snapshot_utc": "2026-11-13T08:55:29.477940+00:00",
+    "remaining_at_snapshot": 166.29,
+    "guard_280_reached_utc": "2026-11-13T11:21:46.877940+00:00",
+    "hard_300_reached_utc": "2026-11-13T11:41:46.877940+00:00",
+    "limitation": "只是假設其後零新增子角色的當時推算；本輪第二次review已另花時間，不能再用此較晚時刻當現行界線。"
+  },
+  "estimates_limitations": "時間是沿當前公式、沒有新增子角色的算術推估；新增角色會更早耗盡。STOP早已禁止派跑，以上不是現在仍可跑的許可。",
+  "stop_sentinel_already_blocks_dispatch": true,
+  "historical_runner_modified": false,
+  "post_closeout_wait_accounting": "REQUIRES_OWNER_RULING_BEFORE_CONTINUATION; current helper has no closeout clock-freeze mechanism",
+  "owner_decisions_required_before_continuation": [
+    "結案到新續跑之間等待是否繼續計入300分鐘，及承接哪個結算占用",
+    "是否允許另設八小時窗口；若否則沿07:31至15:31 UTC原窗口，不能默認隔夜重啟",
+    "是否授權修改新runner的固定START／累計承接／280分鐘保留門；仍須保持owner確認的總硬限及每次15分鐘"
+  ],
+  "serial_executor_worst_case": {
+    "executor_count": 10,
+    "each_executor_minutes": 15,
+    "child_minutes": 150,
+    "simultaneous_parent_wall_minutes_if_serial": 150,
+    "conservative_accounting_minutes_minimum": 300,
+    "other_roles_not_included": true
+  },
+  "late_roles_total": {
+    "roles": [
+      {
+        "role": "r90-author-h1",
+        "start_utc": "2026-11-13T08:01:52.341253+00:00",
+        "end_utc": "2026-11-13T08:04:18.933754+00:00",
+        "elapsed_seconds": 146.59250140190125,
+        "api_equivalent_usd": 0.4896424000000001
+      },
+      {
+        "role": "r90-author-h2",
+        "start_utc": "2026-11-13T08:03:39.412939+00:00",
+        "end_utc": "2026-11-13T08:05:02.688317+00:00",
+        "elapsed_seconds": 83.27537751197815,
+        "api_equivalent_usd": 0.3132069
+      },
+      {
+        "role": "r90-h1",
+        "start_utc": "2026-11-13T08:05:43.331982+00:00",
+        "end_utc": "2026-11-13T08:07:07.239339+00:00",
+        "elapsed_seconds": 83.90735721588135,
+        "api_equivalent_usd": 0.2336934
+      }
+    ],
+    "role_elapsed_seconds_sum": 313.77523612976074,
+    "role_elapsed_minutes_sum": 5.229587268829346,
+    "role_api_equivalent_usd_sum": 1.0365427,
+    "parent_signal_to_stop_elapsed_seconds": 396.275102,
+    "parent_signal_to_stop_elapsed_minutes": 6.604585033333334,
+    "conservative_interval_plus_late_roles_minutes": 11.83417230216268,
+    "precise_causal_extra_inference_minutes": "unknown",
+    "already_in_full_ledger": true,
+    "add_to_total_again": false
+  },
+  "precise_active_inference_minutes": "unknown",
+  "actual_bill_usd": "unknown",
+  "source": ".tmp/rs12/private/budget-after-final-review.json and unchanged invocations/*.json"
+}

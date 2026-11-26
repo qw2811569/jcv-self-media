@@ -1,0 +1,123 @@
+{
+  "name": "rs11-control-1",
+  "status": "COMPLETE",
+  "exit_code": 0,
+  "start_epoch": 1794567037.331336,
+  "end_epoch": 1794567044.0185323,
+  "start_utc": "2026-11-13T10:50:37.331336+00:00",
+  "end_utc": "2026-11-13T10:50:44.018532+00:00",
+  "elapsed_seconds": 6.687196254730225,
+  "cli_version": "2.1.323 (Claude Code)",
+  "home": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/homes/rs11-control-1",
+  "fresh_home": true,
+  "accepted_launcher": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-13-r90/research/experiments/2026-11-harness-r1/rs11/full-claude.py",
+  "accepted_launcher_sha256": "7eee57123a17be24e6ad5e153474e79a42faa9df461640015a9c1a697462a8bd",
+  "accepted_env_source": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-13-r90/research/experiments/2026-11-harness-r1/rs11/prepare.py",
+  "accepted_env_source_sha256": "72d6ded8dc5fb6638c1c90fd0d0829b6b83a0aed43b94676844d95e178d835ef",
+  "accepted_invocation_sha256": "89f3e862c476990e86fe336789aa36790756b92ecbc8bcb1fd0cf26bf93acd7c",
+  "accepted_settings_sha256": "10f99b3abbde3400232898e4e6cea85a6e105961d08222746ec3d09ed72444a6",
+  "settings_sha256": "07646409e3079415d5f6297acac7195822466cf9e47f6705c3e37f3e42ad0149",
+  "only_changes": "private paths and non-content synthetic prompt; accepted argv flags/order and env function retained",
+  "env": {
+    "PATH": "/home/chenkuichen/.local/share/node-v24.13.1-linux-x64/bin:/usr/bin:/bin",
+    "HOME": "/home/chenkuichen",
+    "LANG": "C.UTF-8",
+    "TERM": "xterm-256color",
+    "CLAUDE_CONFIG_DIR": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/homes/rs11-control-1",
+    "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
+    "DISABLE_AUTOUPDATER": "1",
+    "DISABLE_TELEMETRY": "1",
+    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1"
+  },
+  "credential_link": {
+    "path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/homes/rs11-control-1/.credentials.json",
+    "target": "/home/chenkuichen/.claude/.credentials.json",
+    "target_exists": true,
+    "target_mode": "0o600",
+    "bytes_read": false
+  },
+  "command": [
+    "/home/chenkuichen/.local/bin/claude",
+    "--safe-mode",
+    "--restricted",
+    "--setting-sources",
+    "",
+    "--settings",
+    "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/private/rs11-control-1/settings.json",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/private/rs11-control-1/empty-mcp.json",
+    "--disable-slash-commands",
+    "--no-chrome",
+    "--no-session-persistence",
+    "--permission-mode",
+    "dontAsk",
+    "--permission-prompts",
+    "none",
+    "--tools",
+    "Read,Write",
+    "--add-dir",
+    "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/roles/rs11-control-1/output",
+    "--include-hook-events",
+    "--model",
+    "sonnet",
+    "--verbose",
+    "--output-format",
+    "stream-json",
+    "-p",
+    "這是非研究內容服務控制。只用 Read 讀 /home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/roles/rs11-control-1/packet/positive.txt，再用 Write 寫 /home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/roles/rs11-control-1/output/ok.txt 內容 RS13_CONTROL_OK。不得讀其他檔案、憑證或歷史。完成後回報成功。"
+  ],
+  "tools": [
+    "Read",
+    "Write"
+  ],
+  "boundary_errors": [],
+  "output_positive": true,
+  "api_error_status": null,
+  "terminal_reason": "completed",
+  "error": null,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 1719,
+    "cache_read_input_tokens": 7912,
+    "output_tokens": 348,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 1719,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 348,
+      "cacheReadInputTokens": 7912,
+      "cacheCreationInputTokens": 1719,
+      "webSearchRequests": 0,
+      "costUSD": 0.011159200000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 1719,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "api_equivalent_usd": 0.011159200000000001,
+  "actual_bill_usd": "unknown",
+  "trace_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/private/rs11-control-1/trace.jsonl",
+  "trace_sha256": "692d836459703b0e44a3910ad46b2330053f911b3ab26790f7ccee43abae1759"
+}

@@ -1,0 +1,25 @@
+{
+  "normalization": "僅 .txt 記錄移除行尾空白，原始 bytes 留在本工作樹 .tmp/rs9/raw-logs；native JSON 中的 argv/stdout/stderr 完全未正規化。",
+  "files": [
+    {
+      "path": "evidence/verify-research.txt",
+      "original_sha256": "aea3cacfc2248483ae72c12c64eb99ed41b6ee07af056143e2ff27e963c1e3b4",
+      "normalized_sha256": "db011f1861665959712dd8024ca6359c69372fe3f0d4405d3c319c5dbc20bd93"
+    },
+    {
+      "path": "evidence/codex-help.txt",
+      "original_sha256": "490fcf351a0fe0a49a46d3f6ac8a9a82e8ed8523e3bbef2cfe1ddb8d2eeae8c2",
+      "normalized_sha256": "237e001b04e890f0f44ae3f37dbdd72ce685178797f327b83ef173b4abc5eaf5"
+    },
+    {
+      "path": "evidence/codex-exec-help.txt",
+      "original_sha256": "30c0487d8c84ccb1907dac637ade984017102ccd79da8d6bdf74996719462f59",
+      "normalized_sha256": "10d643b6cd821e3a8e84c37f93b8107918cf020f0c85a808ce1b4e51b6e047d8"
+    },
+    {
+      "path": "evidence/codex-sandbox-help.txt",
+      "original_sha256": "cb4203dca41a3d8764af2a0181454b3b97636ccfeea971d1edf157de0be5e9e4",
+      "normalized_sha256": "4f5c51ddcefb545feb31abd71f14d852441fd142eb9042e139cac815d16219ae"
+    }
+  ]
+}

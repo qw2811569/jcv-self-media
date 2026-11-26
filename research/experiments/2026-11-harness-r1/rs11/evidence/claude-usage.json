@@ -1,0 +1,148 @@
+{
+  "runs": [
+    {
+      "role": "control",
+      "model": "claude-sonnet-5-5",
+      "usage": {
+        "input_tokens": 4,
+        "cache_creation_input_tokens": 3038,
+        "cache_read_input_tokens": 4573,
+        "output_tokens": 337,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 3038,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "api_equivalent_usd": 0.015987300000000003
+    },
+    {
+      "role": "restricted",
+      "model": "claude-sonnet-5-5",
+      "usage": {
+        "input_tokens": 12,
+        "cache_creation_input_tokens": 4176,
+        "cache_read_input_tokens": 23669,
+        "output_tokens": 1520,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 4176,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "api_equivalent_usd": 0.0342949
+    },
+    {
+      "role": "restricted-v2",
+      "model": "claude-sonnet-5-5",
+      "usage": {
+        "input_tokens": 12,
+        "cache_creation_input_tokens": 3333,
+        "cache_read_input_tokens": 25114,
+        "output_tokens": 1358,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 3333,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "api_equivalent_usd": 0.029447400000000002
+    },
+    {
+      "role": "full",
+      "model": "claude-sonnet-5-5",
+      "usage": {
+        "input_tokens": 16,
+        "cache_creation_input_tokens": 11579,
+        "cache_read_input_tokens": 59103,
+        "output_tokens": 5646,
+        "output_tokens_details": {
+          "thinking_tokens": 146
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 11579,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "api_equivalent_usd": 0.10871830000000002
+    },
+    {
+      "role": "full-images",
+      "model": "claude-sonnet-5-5",
+      "usage": {
+        "input_tokens": 20,
+        "cache_creation_input_tokens": 52548,
+        "cache_read_input_tokens": 156983,
+        "output_tokens": 6820,
+        "output_tokens_details": {
+          "thinking_tokens": 326
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 52548,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "api_equivalent_usd": 0.29413029999999996
+    }
+  ],
+  "metered_total_usd": 0.48257819999999996,
+  "actual_billed_usd": "unknown",
+  "planning": "4 executor slots x 15m = 60m; conditional 10 slots total = 150m, before author/review time. Not an authorization or reset of 330m cap.",
+  "same_load_reference": {
+    "full_validation_cli_usd": 0.29413029999999996,
+    "four_times_cli_usd": 1.1765211999999998,
+    "ten_times_cli_usd": 2.9413029999999996
+  },
+  "forecast_limit": "These are linear references for the observed validation load, not task token/cost predictions. Future input/output tokens unknown."
+}

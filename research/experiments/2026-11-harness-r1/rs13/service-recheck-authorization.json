@@ -1,0 +1,11 @@
+{
+  "task": "RS-13",
+  "recorded_utc": "2026-11-13T10:49:34.552543+00:00",
+  "source": "Assistant t2d relays owner ruling in current conversation; no separate app-space readback",
+  "ruling": "先以 RS-11 當時驗收通過的相同 launcher 與設定做非內容控制；仍403則比對環境變數、CLAUDE_CONFIG_DIR 憑證連結與版本。最多新增兩次，間隔至少五分鐘；仍失敗即以服務受阻結案，不持續等待。成功才重建暗考題並繼續。",
+  "additional_control_attempts_max": 2,
+  "interval_seconds_min": 300,
+  "cap_agent_minutes": 600,
+  "other_rules": "unchanged",
+  "control_scope": "Controls contain no research content; existing authorization to continue the experiment after a successful service check remains in effect."
+}

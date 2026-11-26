@@ -1,0 +1,27 @@
+{
+  "p4Commit": "22c282119efe35981dafadc407ddc4b42430f659",
+  "rs34PinnedCommit": "860f37c2c63dcac0fd1c06d72dc5bfc3bdec278a",
+  "files": [
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/market-ingest.mjs",
+      "sha256": "f83cbeac131209ce2e9996e5e67ffccea332a50f694236913b6e92e0afe5f8cd"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/pipeline/calendar.mjs",
+      "sha256": "03076ba324ef5f03281106fb3da57eb9faf11195095c4356e2c03a0443974e45"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/research/calendar/2026.json",
+      "sha256": "a3bfd9f91eab39979fbc2f252a7248229813189e314e39f9b1ef07d7bf93ee73"
+    }
+  ],
+  "verifiedUnchangedAgainstRs34": true,
+  "rs32Skeleton": {
+    "path": "research/docs/imap/2027-renewal/rs32/bytes/2026-11-16-financial-pass1/judgment-skeleton.json",
+    "sha256": "2d3a8de2a1cb758fed703a09546ea856592f4c22a075511ad73f7efafb55485c"
+  },
+  "limits": [
+    "Only direct source and local calendar read; did not execute P4 ingestion/publish or modify P4",
+    "Direct P4 module import failed: ERR_MODULE_NOT_FOUND ajv; used documented five-endpoint transcription"
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "task": "RS-12",
+  "status": "STOPPED_ACCOUNTING_SNAPSHOT_NOT_FINAL_TOTAL",
+  "snapshot_source": ".tmp/rs12/private/budget-accounting-refresh.json",
+  "snapshot_utc": "2026-11-13T08:15:22.741841+00:00",
+  "stage_start_utc": "2026-11-13T07:31:00+00:00",
+  "cap_agent_minutes": 300,
+  "accounting_rule": "Parent full elapsed minutes plus every child role's full elapsed minutes. Overlap, waiting, failed launches, retries, command failures and idle time are not deducted. Conservative upper bound on exact active agent minutes, not exact inference time.",
+  "parent_full_elapsed_minutes": 44.37903068860372,
+  "external_elapsed_source": ".tmp/rs12/private/budget-accounting-refresh.json; full process-end elapsed replaces earlier work-completion elapsed",
+  "external_roles": [
+    {"role": "Pi custody", "terminal": "t11m", "created_ms": 1794555245229, "finished_work_ms": 1794555332057, "finished_ms": 1794555393775, "elapsed_seconds": 148.546, "timing_source": "hc full created-to-process-end elapsed; includes idle after done"},
+    {"role": "H0 custodian trust-blocked launch; no model work", "terminal": "t11n", "elapsed_seconds": 47.717},
+    {"role": "Pi derived verification and blinded order seal", "terminal": "t11r", "elapsed_seconds": 93.247, "finished_ms": 1794556015842, "timing_source": "hc full created-to-process-end elapsed; includes idle after done and failed python command"},
+    {"role": "Independent Codex H0 custodian", "terminal": "t11p", "elapsed_seconds": 456.044, "timing_source": "hc full created-to-killed elapsed; includes idle after final answer"},
+    {"role": "Independent Codex hidden-test custodian", "terminal": "t11q", "elapsed_seconds": 987.577, "timing_source": "hc full created-to-process-end elapsed; includes command errors and idle"}
+  ],
+  "claude_elapsed_source": "Snapshot invocations; details in trajectory-summaries.json from invocations/*.json",
+  "claude_sessions": [
+    {"name": "control", "elapsed_seconds": 6.790983438491821, "api_equivalent_usd": 0.0140598},
+    {"name": "preflight", "elapsed_seconds": 54.314927101135254, "api_equivalent_usd": 0.2416444},
+    {"name": "r90-author-h1", "elapsed_seconds": 146.59250140190125, "api_equivalent_usd": 0.4896424000000001},
+    {"name": "r90-author-h2", "elapsed_seconds": 83.27537751197815, "api_equivalent_usd": 0.3132069},
+    {"name": "r90-h0", "elapsed_seconds": 64.0689070224762, "api_equivalent_usd": 0.19729030000000003},
+    {"name": "r90-h1", "elapsed_seconds": 83.90735721588135, "api_equivalent_usd": 0.2336934}
+  ],
+  "active_roles_at_snapshot": [
+    {"name": "rs12-accounting", "role": "Pi current accounting role", "start_epoch": 1794557436.268, "limit_minutes": 5, "elapsed_seconds": 286.4738414287567, "status": "ACTIVE_AT_SNAPSHOT", "charged_in_snapshot": true, "timing_scope": "Elapsed through snapshot only; not final process-end elapsed"}
+  ],
+  "conservative_charged_agent_minutes": 85.35499357709885,
+  "precise_active_agent_minutes": "unknown",
+  "precise_active_inference_minutes": "unknown",
+  "unspent_reserve": {
+    "status": "尚未花的預留; not charged as spent",
+    "pi_accounting_minutes": 5,
+    "claude_reviewer_minutes": 15,
+    "parent_closeout_minutes": 40,
+    "total_agent_minutes": 60
+  },
+  "snapshot_plus_unspent_reserve_agent_minutes": 145.35499357709885,
+  "snapshot_plus_reserve_less_than_300": true,
+  "remaining_after_reserve_agent_minutes": 154.64500642290115,
+  "final_actual_supplement": "To be recorded in proof by responsible owner; snapshot is not final total. Do not count this reserve as spent or add it twice.",
+  "prior_exam_construction": "Excluded only by explicit owner-rulings.json authority. Historical receipts unchanged.",
+  "actual_bill_usd": "unknown",
+  "all_roles_actual_bill_usd": "unknown",
+  "claude_cost_note": "Reported total_cost_usd/API equivalent is list-price equivalent only, not an incremental bill. Usage source is invocation usage/model_usage metadata.",
+  "external_usage_source": ".tmp/rs12/private/external-usage.json",
+  "external_usage": {
+    "h0-custodian": {
+      "model": "gpt-6.1-sol", "effort": "xhigh",
+      "source_logs": [".tmp/rs12/codex-homes/h0-custodian/sessions/2026/11/13/rollout-2026-11-13T15-41-05-01a1d3da-5b40-7fe1-bfa2-f7181e5ad0f7.jsonl"],
+      "total_token_usage": {"input_tokens": 305380, "cached_input_tokens": 259072, "cache_write_input_tokens": 0, "output_tokens": 15228, "reasoning_output_tokens": 6036, "total_tokens": 320608},
+      "last_token_usage": {"input_tokens": 55257, "cached_input_tokens": 54912, "cache_write_input_tokens": 0, "output_tokens": 661, "reasoning_output_tokens": 509, "total_tokens": 55918},
+      "last_usage_includes_reasoning": true, "model_context_window": 475000, "api_equivalent_usd": "unknown", "actual_bill_usd": "unknown"
+    },
+    "score-custodian": {
+      "model": "gpt-6.1-sol", "effort": "xhigh",
+      "source_logs": [".tmp/rs12/codex-homes/score-custodian/sessions/2026/11/13/rollout-2026-11-13T15-43-48-01a1d3dc-d893-7ca1-9dd3-703a720607d4.jsonl"],
+      "total_token_usage": {"input_tokens": 1117141, "cached_input_tokens": 1053056, "cache_write_input_tokens": 0, "output_tokens": 39716, "reasoning_output_tokens": 6848, "total_tokens": 1156857},
+      "last_token_usage": {"input_tokens": 93171, "cached_input_tokens": 92800, "cache_write_input_tokens": 0, "output_tokens": 384, "reasoning_output_tokens": 262, "total_tokens": 93555},
+      "last_usage_includes_reasoning": true, "model_context_window": 475000, "api_equivalent_usd": "unknown", "actual_bill_usd": "unknown"
+    },
+    "pi-custody": {
+      "models": ["gpt-6.1-sol"], "source_logs": [".tmp/rs12/private/pi-sessions/2026-11-13T07-34-05-609Z_01a1d3d3-f426-72ea-ae31-1eabee532dd1.jsonl"],
+      "usage_sum": {"input": 9522, "output": 1956, "cacheRead": 11008, "cacheWrite": 0, "reasoning": 170, "totalTokens": 22486}, "api_equivalent_usd": "unknown", "actual_bill_usd": "unknown"
+    },
+    "pi-seal": {
+      "models": ["gpt-6.1-sol"], "source_logs": [".tmp/rs12/private/pi-seal-sessions/2026-11-13T07-45-22-977Z_01a1d3de-4a20-77d1-93bf-d1fffd82c9e6.jsonl"],
+      "usage_sum": {"input": 11529, "output": 1676, "cacheRead": 13056, "cacheWrite": 0, "reasoning": 100, "totalTokens": 26261}, "api_equivalent_usd": "unknown", "actual_bill_usd": "unknown"
+    }
+  },
+  "external_usage_note": "Provider metadata copied only; referenced source logs not opened. Cumulative input/cache counters repeat across turns and must not be treated as unique context. Last-turn usage and context-window metadata retained separately.",
+  "failures_and_retries": {
+    "trust_launch_failure_included": true,
+    "all_wait_and_failed_command_elapsed_included": true,
+    "preflight_collection_exception": "Included; wrapper failure after complete model result; no model rerun",
+    "executor_content_reruns": 0,
+    "transport_retries": 0
+  }
+}

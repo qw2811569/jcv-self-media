@@ -1,0 +1,146 @@
+{
+  "id": "P4-F-C6-24993bda4cf4c016",
+  "kind": "reconciliation",
+  "payload": {
+    "all_checks_match": true,
+    "approval_validation": "bytes-references-adopted-record-only",
+    "checks": {
+      "close_source_equal": true,
+      "embedded_assembled_equal": true,
+      "fair_value_display": true,
+      "fair_value_exact": true,
+      "same_date": true,
+      "selected_band": true,
+      "selected_rank_against_frozen_peers": true,
+      "selected_ranking_sensitivity": true,
+      "selected_total_sum": true,
+      "threshold_10_display": true,
+      "threshold_10_exact": true,
+      "threshold_10_inclusive_scores": true,
+      "threshold_20_display": true,
+      "threshold_20_exact": true,
+      "threshold_20_inclusive_scores": true,
+      "threshold_30_display": true,
+      "threshold_30_exact": true,
+      "threshold_30_inclusive_scores": true,
+      "threshold_40_display": true,
+      "threshold_40_exact": true,
+      "threshold_40_inclusive_scores": true,
+      "upside_display": true,
+      "upside_exact": true,
+      "valuation_score": true
+    },
+    "compatible_code_commit": "bcdb3def9a4a61c0dbdbff5602c2cd476042d918",
+    "computed_values_sha256": "4e0be41b03fafe089b6f13dc2beb31bb38e394bf571778e204069c60e3dc74d7",
+    "data_date": "2026-10-08",
+    "direction_id": 1,
+    "domain": "p4",
+    "export_class": "internal-only",
+    "family": "F",
+    "formal_today": false,
+    "g_gap": {
+      "complete_G": false,
+      "reason": "missing_source_validUntil",
+      "source_objects": 353,
+      "sources_with_validUntil": 0
+    },
+    "identity": "historical-real-full-legacy-pre-scope",
+    "input_manifest_sha256": "89254d7771b98404a6fbb3d1eb84b758207fc3f5afe900e2599cb737da33a917",
+    "inventory_sha256": "d22ce914b8f425c1910b6dec39426fcc40f60046e1dd0828e7093e13fca334ad",
+    "limits": [
+      "歷史 diagnostic；非今日正式／forecast",
+      "其餘19方向分數作frozen比較輸入，未獨立重算",
+      "完整G缺sources[].validUntil；JC-44原生核對未證",
+      "批准只重驗bytes／引用／adopted記錄，不重作P4完整approval gate"
+    ],
+    "p4_native_result": "unproven_JC44",
+    "phase": "diagnostic",
+    "producer_commit": "unknown",
+    "purpose": "calculation-check",
+    "release_id": "20261008-0000-989c3048",
+    "result": null,
+    "rule_sha256": "2f8d5bcb0bea9dfcdb050df87deb3f28f7019666fcc2beb96792a1b7025b7485",
+    "run_date": "2026-10-09",
+    "source_hashes": [
+      {
+        "role": "producer run receipt",
+        "sha256": "f333bad91e16e6bfff34fefbe0bb0b0a78e179ae03b8558bbba7ade3708e17a6"
+      },
+      {
+        "role": "inputs",
+        "sha256": "2bafb5bce8c83707489058577078c8b9adb80e600c0930025c46f4bcc7f09473"
+      },
+      {
+        "role": "assembled",
+        "sha256": "989c3048ef8d4d49a44d09a6a71e1d49925d34cd3d1be140e9481154bb43b61d"
+      },
+      {
+        "role": "manifest",
+        "sha256": "9c0b7a0f793d0356abaf1b6a06d9c2675f1f81449e2df85b3a5f8f8899e0f17a"
+      },
+      {
+        "role": "approved judgment",
+        "sha256": "149df2172374c78361d32e574218a2eb4851a3d5a8e9dbd2c930c2d72bfe36c7"
+      },
+      {
+        "role": "approved rubric",
+        "sha256": "00a522e7c6a0027e2346e49ee4153b605114b3056354d9066d8ff75b90314ad5"
+      },
+      {
+        "role": "published release",
+        "sha256": "4813fae3998b514d37e135625db42eac4281c9fc1675027fb6bae2cdc47bea8a"
+      },
+      {
+        "role": "judgment",
+        "sha256": "cb23f63d7f9c7417bb9ef426a7da4238d21e52891408cea0297a919d6319603c"
+      },
+      {
+        "role": "judgment",
+        "sha256": "9d627e527a60d6d48f5852c60f9a319773d7b93a26ba38689c7b7c66969cf6bc"
+      },
+      {
+        "role": "owner ruling locator; no owner words copied",
+        "sha256": "78ac13e0a1a18ca0b9c3106745252b36f605a69c31f99858a4ae098a40901314"
+      },
+      {
+        "role": "active adopted approval",
+        "sha256": "f17a409aad1cd2076594c61a0acc912ccdf7c0a8c940c42cccc6e3a0a0bfae14"
+      },
+      {
+        "role": "reviews",
+        "sha256": "da352dd1d736a20f7232eea27d4846a009c694753059db320b4fb3bd2179ed31"
+      },
+      {
+        "role": "reviews",
+        "sha256": "778da2092ee2fc79ef6503b17f72f7eb652d45866232f3c65cc655a2300823b8"
+      },
+      {
+        "role": "proposals",
+        "sha256": "ffec54bee5e2d8e5f13d9ec649b5ccebd5bda4684d7b25a8af8c96beecdc8ed0"
+      },
+      {
+        "role": "superseded approval",
+        "sha256": "3a42119151220a1cde07a481d5a95db256186f0c16540acba57694015d868dae"
+      },
+      {
+        "role": "active adopted approval",
+        "sha256": "459eed2a941c0fc6bc0782a36053fba4ce932baaa67c71ebca5f94b4d922ee48"
+      },
+      {
+        "role": "reviews",
+        "sha256": "062e8df34dea339dec748d38077db9c15e7a76866f0a76564ac40768b30055cc"
+      },
+      {
+        "role": "proposals",
+        "sha256": "510f2ebeff5626c28b62a4e1d11c67e864b5f06133e9f5a07714a08c4217d064"
+      },
+      {
+        "role": "superseded approval",
+        "sha256": "23916497c08fee96d116cdac80b0002bc5a24ecdbb26bdcab80b57aed4d1edd0"
+      }
+    ],
+    "status": "historical_F_diagnostic_matches",
+    "verifier_sha256": "d388d9bfb17a7695ee5ca01d858ae44d22900ba14183e17c0111b512db673169"
+  },
+  "schema": "rs.pilot/v1"
+}

@@ -1,0 +1,18 @@
+{
+  "recorded_utc": "2026-11-13T08:55:29.496234+00:00",
+  "source": "本輪 user 轉載 hc from t2d Assistant 的 review-more 授權；herdr-task show 回讀為1 of 2 used",
+  "verbatim": [
+    "Your Assistant added one review round to RS-12: 2 in all.",
+    "已加一輪 Claude 複審（review-more），沒有 major 就 ready。這是最後一輪。"
+  ],
+  "allowed_review_rounds": 2,
+  "used_before_final_review": 1,
+  "content_rerun_authorized": false,
+  "budget_cap_agent_minutes": 300,
+  "requested_receipt_topics": [
+    "漏掉清單的具體內容及影響",
+    "兩次作答是否作廢",
+    "目前占用及剩餘預算",
+    "續跑步驟及H0附件/暗考題可否沿用"
+  ]
+}

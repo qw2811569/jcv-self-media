@@ -1,0 +1,91 @@
+{
+  "task": "RS-14",
+  "utc": "2026-11-13T12:45:03.350482+00:00",
+  "status": "BLOCKED",
+  "gate": "codex_method_author_sandbox_startup",
+  "executor_runs_completed": 1,
+  "comparison_complete": false,
+  "grading": "NOT_RUN",
+  "r97": "NOT_RUN",
+  "retry_after_controller_observed_failure": false,
+  "reason": "Both fresh Codex author sessions failed before INPUTS.json read; bwrap mask setup failed. Controller reused RS-11 profile without preparing its .git deny targets or running command preflight. No repair/relaunch permitted in this last experiment task.",
+  "causal_limit": "Native startup error is confirmed; missing .git paths and launcher omission are confirmed. No repaired counterfactual was attempted, so sufficiency of a particular fix is unproven.",
+  "author_sessions": [
+    {
+      "role": "propose-h1",
+      "trace_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs14-20261113-sections/homes/propose-h1/sessions/2026/11/13/rollout-2026-11-13T20-43-32-01a1d4ef-416b-7903-bd3e-cfbb30d6e6cb.jsonl",
+      "trace_sha256": "3ba0fa87f54a68e5fd343555f59f0dbe1aaab7664a74c1115f0efb1e179d9404",
+      "native_commands": [
+        {
+          "event_line": 16,
+          "ordinal": 15,
+          "command": [
+            "/bin/bash",
+            "-lc",
+            "cat /home/chenkuichen/app/.tmp/harness-r1-private/rs14-20261113-sections/roles/propose-h1/packet/INPUTS.json"
+          ],
+          "cwd": "file:///home/chenkuichen/app/.tmp/harness-r1-private/rs14-20261113-sections/roles/propose-h1/output",
+          "status": "failed",
+          "exit_code": 1,
+          "error": "bwrap: Can't create file at /home/chenkuichen/app/.tmp/harness-r1-private/rs14-20261113-sections/roles/propose-h1/output/.git: Is a directory"
+        },
+        {
+          "event_line": 29,
+          "ordinal": 28,
+          "command": [
+            "/bin/bash",
+            "-c",
+            "cat /home/chenkuichen/app/.tmp/harness-r1-private/rs14-20261113-sections/roles/propose-h1/packet/INPUTS.json"
+          ],
+          "cwd": "file:///home/chenkuichen/app/.tmp/harness-r1-private/rs14-20261113-sections/roles/propose-h1/packet",
+          "status": "failed",
+          "exit_code": 1,
+          "error": "bwrap: Can't create file at /home/chenkuichen/app/.tmp/harness-r1-private/rs14-20261113-sections/roles/propose-h1/output/.git: Is a directory"
+        }
+      ],
+      "config_sha256": "4c4ffa673e6bd86b8e1479f8e43039147c40056364da96da224f5ddfc33e3cf4",
+      "output_files": [],
+      "packet_git_exists": false,
+      "output_git_exists": false
+    },
+    {
+      "role": "propose-h2",
+      "trace_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs14-20261113-sections/homes/propose-h2/sessions/2026/11/13/rollout-2026-11-13T20-43-33-01a1d4ef-472b-7410-b7bf-a6bb8d07bf77.jsonl",
+      "trace_sha256": "2ca47659b55f79d3f0a839e2dc75f55f1edc06dd5f3907f6365dc0d9f4d6712b",
+      "native_commands": [
+        {
+          "event_line": 16,
+          "ordinal": 15,
+          "command": [
+            "/bin/bash",
+            "-lc",
+            "cat /home/chenkuichen/app/.tmp/harness-r1-private/rs14-20261113-sections/roles/propose-h2/packet/INPUTS.json"
+          ],
+          "cwd": "file:///home/chenkuichen/app/.tmp/harness-r1-private/rs14-20261113-sections/roles/propose-h2/output",
+          "status": "failed",
+          "exit_code": 1,
+          "error": "bwrap: Can't create file at /home/chenkuichen/app/.tmp/harness-r1-private/rs14-20261113-sections/roles/propose-h2/output/.git: Is a directory"
+        },
+        {
+          "event_line": 29,
+          "ordinal": 28,
+          "command": [
+            "/bin/bash",
+            "-c",
+            "cat /home/chenkuichen/app/.tmp/harness-r1-private/rs14-20261113-sections/roles/propose-h2/packet/INPUTS.json"
+          ],
+          "cwd": "file:///home/chenkuichen/app/.tmp/harness-r1-private/rs14-20261113-sections/roles/propose-h2/packet",
+          "status": "failed",
+          "exit_code": 1,
+          "error": "bwrap: Can't create file at /home/chenkuichen/app/.tmp/harness-r1-private/rs14-20261113-sections/roles/propose-h2/output/.git: Is a directory"
+        }
+      ],
+      "config_sha256": "76e456c45425f783c427b700e13f9a16ffb37dd03affaacc51a3e8a30196acc5",
+      "output_files": [],
+      "packet_git_exists": false,
+      "output_git_exists": false
+    }
+  ],
+  "not_method_failure": true,
+  "experiment_line": "PAUSED; no new rerun task; Assistant owns next portable-package step"
+}

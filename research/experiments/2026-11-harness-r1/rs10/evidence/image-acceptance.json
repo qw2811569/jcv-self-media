@@ -1,0 +1,14 @@
+{
+  "private_path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-10-task/.tmp/rs10/private/image-acceptance.md",
+  "sha256": "103ed095fa9566a3e25c00062bcecbfca53ed84897576f64225e551fb482294a",
+  "pages": [
+    4,
+    7,
+    8
+  ],
+  "tested_via": "view_image of direct Chrome screenshots derived from hashed original PDF",
+  "model_claim": "PASS_IMAGE_DETAIL",
+  "lead_readback": "三頁標題、欄位、圖例與細帶對應已逐張核對，讀值一致",
+  "financial_values_in_git": false,
+  "does_not_qualify": "完整工具隔離、原生 PDF renderer、H0/r90 實跑"
+}

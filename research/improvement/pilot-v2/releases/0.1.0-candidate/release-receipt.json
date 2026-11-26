@@ -1,0 +1,23 @@
+{
+  "manifest_sha256": "0cbbbf7238dde66ab88c2834878e4894d8bec0a50ab3bd4c268bba147ca1fc11",
+  "not_proven": [
+    "官方原件與同口徑",
+    "正式預測登錄與到期結果",
+    "今日正式 F/G 與完整 G",
+    "兩網站實際載入與雙向接手",
+    "人工分鐘、閱讀量、token 與費用節省",
+    "整體 pilot 成功"
+  ],
+  "package_id": "jcv-pilot-a",
+  "package_sha256": "82f0454dd3e24b022b3ee888db29637bf20f85078d3a6b8fcb93cb79172b6f1c",
+  "package_version": "0.1.0",
+  "platform_payloads_identical": true,
+  "projection_sha256": "3d0d2e90a943e7f98b8f876cb6dc86198fda9d295f243b3e4dc71cef8b06aaf5",
+  "release_channel": "candidate",
+  "scan": "known-patterns-passed",
+  "schema": "rs.pilot-release/v1",
+  "source_commit_sha": "a5ecb2a327ee882eac588ad30da29fea9db61c80",
+  "source_tag": "portable-src/pilot-a-0.1.0-candidate",
+  "source_tag_object_sha": "b94ec2d9297ed49ad995a9bb792f8576e5538916",
+  "upload_file": "payload/pilot.md"
+}

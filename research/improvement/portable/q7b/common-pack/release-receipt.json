@@ -1,0 +1,84 @@
+{
+  "approval_ref": "RS-51 brief：共同候選包與公開原件試作，P4 內容審查與採用各走原門",
+  "claude_skill_zip_bytes": 84428,
+  "claude_skill_zip_sha256": "20a3ba65bfb495abf1f0859a701477d46b2bca51ee390e637cb1dee0da9e1d0d",
+  "limits_checked_at": "2026-11-13",
+  "manifest_sha256": "a563d8b521ce85dc1c23e11b93dce220720285eb8cdb515d304d348d05a8ca23",
+  "not_proven": [
+    "平台上傳與原生載入",
+    "skill ZIP 數值上限與帳號可用性",
+    "完整研究／公平比較／品質改善",
+    "正式發布或教訓晉級",
+    "可信撤回索引",
+    "正式來源 tag、主線可達與遠端發佈"
+  ],
+  "package_id": "jcv-research-portable",
+  "package_sha256": "244e1ccffbaf4efb1d6ed24910755a256ada98066bc36b7fa5218e924fbce3da",
+  "package_version": "0.2.1",
+  "platform_adapter_sha256": {
+    "chatgpt": {
+      "payload/chatgpt/instructions.txt": "1b064b26e84975defe52c4ab28d7559582f64f3c1577b886e62fee9c040f2f53",
+      "payload/chatgpt/knowledge-files.json": "3bbe2b2d815ba8ba990b59d1469e43bb0a5b456f9aeac987fa278967fbbeae7c",
+      "payload/chatgpt/knowledge.md": "8d4e1d3e49b1dc131006da53962afa9630f444c918d0663c0772be9f273836e6"
+    },
+    "claude": {
+      "payload/claude/instructions.txt": "1b064b26e84975defe52c4ab28d7559582f64f3c1577b886e62fee9c040f2f53",
+      "payload/claude/jcv-research-candidate/references/HOW-TO-TRY.md": "8bc2fe54777eb93689caebd71b8812f980996b344ed989945fea260854418e2d",
+      "payload/claude/jcv-research-candidate/references/START-HERE.md": "6ef9f5fe5d0b009120f61a984ce9136c944a9426eb935f6f7e17d4c49128da0b",
+      "payload/claude/jcv-research-candidate/references/examples/teaching-only.md": "3381261c523a7a08f582b3f5d77bc6672960b4280afa0832cc5dc8471944c484",
+      "payload/claude/jcv-research-candidate/references/lessons-readable.md": "feb826235a6c1584e49bb44c98b389421b99c26da2d2de09c087a7fb294abf35",
+      "payload/claude/jcv-research-candidate/references/lessons.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "payload/claude/jcv-research-candidate/references/methods/industry-map.md": "be591153fc96641b13df2fe012d21e6fdbde8a68122d08cd2c8d5d9699116945",
+      "payload/claude/jcv-research-candidate/references/methods/offline-comparison.md": "006a8ad1630f020abe4c3e33967b7f378e45e2d3f3557b30ff45b1f9bb3fc62d",
+      "payload/claude/jcv-research-candidate/references/methods/preexisting-evidence.md": "752cc404fd1b7c952a1fbf35cd76e7d37b0858bf02c95fe295aa8bc9ed8aa41c",
+      "payload/claude/jcv-research-candidate/references/methods/reading-operations.md": "fd976e89d0868708c36c143655fe005cf1b3d11c8b6123ea1f2f5e2ffc5b543b",
+      "payload/claude/jcv-research-candidate/references/official-sources.json": "e5f6d5e1ec9c906538dff3fcd2feb44857ad5bf743c87cd441b0749725700f20",
+      "payload/claude/jcv-research-candidate/references/output-template.md": "d1c95e5e5d3cc9dbead753d18aa1e202df80a60a9cc92a534d1b6ee62e2f7827",
+      "payload/claude/jcv-research-candidate/references/platform-sources.md": "3fe9000f6332b934c3fb9f94206e52af7ece675a238a289f3d1347dafa970117",
+      "payload/claude/jcv-research-candidate/references/release-notes.md": "a079559266e2bc7d98c35f9e804c0360e1b080c5fc1520d43597c8b0c8381a1d",
+      "payload/claude/jcv-research-candidate/references/rules-reference.md": "f1c2db5f0670fb42dd83f5e33e88df5a7b9dee2ae8eea07bd91c2443a75205a4",
+      "payload/claude/jcv-research-candidate/references/self-check.md": "9b192e104ce0d55a1939feea14a7f1b8028bd210c55b551819b00b1efb7fa7be",
+      "payload/claude/jcv-research-candidate/skill.md": "4eb4478b3752a80c4fd2e0670a3908bf1575b9c86cf16ae2a92cdea6cd5a220d",
+      "payload/claude/knowledge-files.json": "8cc9b5c7d79ae1fe236a253661027ec057a9ecd6e45044a9962a2bba1dfe2738",
+      "payload/claude/knowledge.md": "8d4e1d3e49b1dc131006da53962afa9630f444c918d0663c0772be9f273836e6"
+    }
+  },
+  "platform_project_limits": {
+    "chatgpt": {
+      "file_limit_bytes": 512000000,
+      "files": 1,
+      "largest_bytes": 80039,
+      "official_file_limit": 5,
+      "official_file_limit_note": "以 Free 5檔為所有方案最低上限",
+      "package_file_budget": 1,
+      "status": "PASS_STATIC_PROJECT_LIMITS"
+    },
+    "claude": {
+      "file_limit_bytes": 30000000,
+      "files": 1,
+      "largest_bytes": 80039,
+      "official_file_limit": null,
+      "official_file_limit_note": "官方無固定檔數上限，總內容受 context 容量約束",
+      "package_file_budget": 1,
+      "status": "PASS_STATIC_PROJECT_LIMITS"
+    }
+  },
+  "release_channel": "candidate",
+  "release_commit_sha": "unknown：最終 Git commit 由包外 PR／Herdr 索引記錄",
+  "scan": {
+    "absolute_paths": "PASS",
+    "known_secret_patterns": "PASS",
+    "limits": "樣式掃描不證任意秘密不存在；未讀私密原件作內容比對",
+    "payload_files": 37,
+    "private_sources": "EXCLUDED_BY_GIT_ALLOWLIST"
+  },
+  "schema_version": "1.0",
+  "skill_metadata": {
+    "description_max": 200,
+    "name_chars": 22,
+    "name_max": 64
+  },
+  "skill_upload_numeric_limit": "unknown：官方 chat skill 文件未列數值，未套用 Project 的 30MB",
+  "source_commit_sha": "0d175ffc2a14ccd99818346cbfc681fde70f4c79",
+  "source_status": "committed-worktree-candidate"
+}

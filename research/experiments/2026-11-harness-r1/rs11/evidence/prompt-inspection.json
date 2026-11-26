@@ -1,0 +1,13 @@
+{
+  "command": [
+    "/home/chenkuichen/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex",
+    "--no-daemon",
+    "debug",
+    "prompt-input",
+    "RS11 dry run only"
+  ],
+  "exit_code": 0,
+  "sha256": "24896d839bc225bf2d8d61b3fd5fa20bf3b45361ff8b3e835247636a94272568",
+  "stderr": "",
+  "reference_only": true
+}

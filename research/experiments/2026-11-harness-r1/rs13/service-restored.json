@@ -1,0 +1,10 @@
+{
+  "status": "PASS_NONCONTENT_ONLY",
+  "utc": "2026-11-13T10:52:14.915296+00:00",
+  "evidence": "invocations/rs11-control-1.json",
+  "additional_owner_authorized_attempts_used": 1,
+  "second_attempt": "NOT_NEEDED",
+  "prior_403_receipts_retained": true,
+  "root_cause": "UNKNOWN: timing, restricted flags, exact accepted environment and prompt differ; no controlled causal attribution",
+  "allowed_next": "Rebuild hidden tests, then same-producer dry-run; no content until all material/isolation gates pass."
+}

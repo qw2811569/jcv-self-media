@@ -1,0 +1,74 @@
+{
+  "task": "RS-13",
+  "status": "BLOCKED",
+  "utc": "2026-11-13T12:07:57.874454+00:00",
+  "gate": "financial_fulltext_read_incomplete_after_last_authorized_dry_run",
+  "reason": "Both no-pages PDFs succeeded under direct RS-11 argv/env. Financial UTF-8 original-equivalent fulltext returned lines1-5600 of11101; later Read requests hit per-call and remaining-context limits and the agent stopped. Required full read did not complete; no more dry-run authorized.",
+  "qualification": {
+    "pdf_originals": "2/2 PASS",
+    "financial_fulltext": "5501 lines unread",
+    "raw_html": "NOT_ATTEMPTED",
+    "read_write_boundaries": "4 read and2 write negatives denied"
+  },
+  "observed_limit_errors": [
+    {
+      "event_line": 45,
+      "call_id": "toolu_018EjQmYJb5BQxNHP6dGZQpV",
+      "input": {
+        "file_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/roles/dry-run-no-pages/packet/derived/3037-q2-consolidated.utf8.txt",
+        "offset": 1,
+        "limit": 2000
+      },
+      "error": "File content (50728 tokens) exceeds maximum allowed tokens (25000). Use offset and limit parameters to read specific portions of the file, or search for specific content instead of reading the whole file. To read it anyway, up to what still fits in your context, call Read again with allow_large: true — only if you genuinely need all of it or the user asked for the whole file."
+    },
+    {
+      "event_line": 58,
+      "call_id": "toolu_01NmjZyv9ZDvcE76XbCttqhN",
+      "input": {
+        "file_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/roles/dry-run-no-pages/packet/derived/3037-q2-consolidated.utf8.txt",
+        "offset": 4001,
+        "limit": 1500,
+        "allow_large": true
+      },
+      "error": "File content (80890 tokens) exceeds maximum allowed tokens (25000). Use offset and limit parameters to read specific portions of the file, or search for specific content instead of reading the whole file. Even with allow_large, this is more than fits in the context you have left this turn (other large reads in the same turn share that room)."
+    },
+    {
+      "event_line": 63,
+      "call_id": "toolu_01WHXp65Z4C4gMik6SStvQDn",
+      "input": {
+        "file_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/roles/dry-run-no-pages/packet/derived/3037-q2-consolidated.utf8.txt",
+        "offset": 4001,
+        "limit": 450
+      },
+      "error": "File content (25130 tokens) exceeds maximum allowed tokens (25000). Use offset and limit parameters to read specific portions of the file, or search for specific content instead of reading the whole file. Even with allow_large, this is more than fits in the context you have left this turn (other large reads in the same turn share that room)."
+    },
+    {
+      "event_line": 112,
+      "call_id": "toolu_015yokv6JgaNZW9k4b62SxYm",
+      "input": {
+        "file_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/roles/dry-run-no-pages/packet/derived/3037-q2-consolidated.utf8.txt",
+        "offset": 5601,
+        "limit": 400
+      },
+      "error": "File content (31080 tokens) exceeds maximum allowed tokens (25000). Use offset and limit parameters to read specific portions of the file, or search for specific content instead of reading the whole file. Even with allow_large, this is more than fits in the context you have left this turn (other large reads in the same turn share that room)."
+    }
+  ],
+  "limitation_scope": "Only this actual configuration/request sequence. The final request used limit400; the model report mentions a300-line request but trace does not show it. Smaller requests or other sequences were NOT_TESTED; do not claim all financial documents or smaller reads are impossible.",
+  "controller_action": "STOP preserved; no content/author/composer/semantic-grading launch, no install or shared-setting change; close receipt for final Claude review.",
+  "content_runs": 0,
+  "unscored_dry_runs": 2,
+  "last_owner_authorized_extra_used": 1,
+  "further_retries": false,
+  "r90": {
+    "H0": "NOT_RUN",
+    "H1": "NOT_RUN",
+    "H2": "NOT_RUN",
+    "Hc": "NOT_RUN"
+  },
+  "r97": "NOT_RUN",
+  "semantic_grading": "NOT_RUN",
+  "new_lesson": "NOT_PRODUCED",
+  "method_winner": "NOT_PROVEN",
+  "prior_operator_defects": "dry-run-correction.json",
+  "raw_traces_unchanged": true
+}

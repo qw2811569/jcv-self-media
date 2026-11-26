@@ -1,0 +1,16 @@
+{
+  "task": "RS-9",
+  "scope": "環境調查、原生驗收、交件；不屬 r90/r97 方法實驗",
+  "isolation_model_sessions": 0,
+  "live_model_token_usage": "unknown",
+  "worker_token_usage": "unknown",
+  "reviewer_token_usage": "unknown",
+  "total_subscription_cost": "unknown",
+  "cost_source": "現有 Herdr／Codex 方案；沒有 CLI 帳單回報",
+  "new_cloud_resources": 0,
+  "new_paid_api_calls": 0,
+  "new_accounts": 0,
+  "person_interventions_during_native_tests": 0,
+  "agent_minutes": "unknown",
+  "qualification": "unknown 不等於免費或零用量；乾跑與原生 probe 不發受測模型請求，交件 worker／reviewer 仍消耗既有方案額度。"
+}

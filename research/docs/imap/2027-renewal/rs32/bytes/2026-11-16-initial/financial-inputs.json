@@ -1,0 +1,3159 @@
+{
+  "status": "pending-not-evidence",
+  "companies": [
+    {
+      "code": "3231",
+      "name": "緯創",
+      "role": "代表股",
+      "collectionStage": "現在收集已公布原件",
+      "fields": [
+        {
+          "entity": "3231",
+          "metric": "operatingProfit",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-3231-2026Q2"
+          ],
+          "label": "營業利益"
+        },
+        {
+          "entity": "3231",
+          "metric": "revenue",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-3231-2026Q2"
+          ],
+          "label": "營業收入"
+        },
+        {
+          "entity": "3231",
+          "metric": "operatingMargin",
+          "unit": "%",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-3231-2026Q2"
+          ],
+          "label": "營業利益率"
+        },
+        {
+          "entity": "3231",
+          "metric": "eps",
+          "unit": "TWD/share",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-3231-2026Q2"
+          ],
+          "label": "基本每股盈餘"
+        },
+        {
+          "entity": "3231",
+          "metric": "operatingProfit",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-3231-2026Q3"
+          ],
+          "label": "營業利益"
+        },
+        {
+          "entity": "3231",
+          "metric": "revenue",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-3231-2026Q3"
+          ],
+          "label": "營業收入"
+        },
+        {
+          "entity": "3231",
+          "metric": "operatingMargin",
+          "unit": "%",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-3231-2026Q3"
+          ],
+          "label": "營業利益率"
+        },
+        {
+          "entity": "3231",
+          "metric": "eps",
+          "unit": "TWD/share",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-3231-2026Q3"
+          ],
+          "label": "基本每股盈餘"
+        }
+      ]
+    },
+    {
+      "code": "2345",
+      "name": "智邦",
+      "role": "代表股",
+      "collectionStage": "現在收集已公布原件",
+      "fields": [
+        {
+          "entity": "2345",
+          "metric": "operatingProfit",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-2345-2026Q2"
+          ],
+          "label": "營業利益"
+        },
+        {
+          "entity": "2345",
+          "metric": "revenue",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-2345-2026Q2"
+          ],
+          "label": "營業收入"
+        },
+        {
+          "entity": "2345",
+          "metric": "operatingMargin",
+          "unit": "%",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-2345-2026Q2"
+          ],
+          "label": "營業利益率"
+        },
+        {
+          "entity": "2345",
+          "metric": "eps",
+          "unit": "TWD/share",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-2345-2026Q2"
+          ],
+          "label": "基本每股盈餘"
+        },
+        {
+          "entity": "2345",
+          "metric": "operatingProfit",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-2345-2026Q3"
+          ],
+          "label": "營業利益"
+        },
+        {
+          "entity": "2345",
+          "metric": "revenue",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-2345-2026Q3"
+          ],
+          "label": "營業收入"
+        },
+        {
+          "entity": "2345",
+          "metric": "operatingMargin",
+          "unit": "%",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-2345-2026Q3"
+          ],
+          "label": "營業利益率"
+        },
+        {
+          "entity": "2345",
+          "metric": "eps",
+          "unit": "TWD/share",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-2345-2026Q3"
+          ],
+          "label": "基本每股盈餘"
+        }
+      ]
+    },
+    {
+      "code": "3017",
+      "name": "奇鋐",
+      "role": "代表股",
+      "collectionStage": "現在收集已公布原件",
+      "fields": [
+        {
+          "entity": "3017",
+          "metric": "operatingProfit",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-3017-2026Q2"
+          ],
+          "label": "營業利益"
+        },
+        {
+          "entity": "3017",
+          "metric": "revenue",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-3017-2026Q2"
+          ],
+          "label": "營業收入"
+        },
+        {
+          "entity": "3017",
+          "metric": "operatingMargin",
+          "unit": "%",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-3017-2026Q2"
+          ],
+          "label": "營業利益率"
+        },
+        {
+          "entity": "3017",
+          "metric": "eps",
+          "unit": "TWD/share",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-3017-2026Q2"
+          ],
+          "label": "基本每股盈餘"
+        },
+        {
+          "entity": "3017",
+          "metric": "operatingProfit",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-3017-2026Q3"
+          ],
+          "label": "營業利益"
+        },
+        {
+          "entity": "3017",
+          "metric": "revenue",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-3017-2026Q3"
+          ],
+          "label": "營業收入"
+        },
+        {
+          "entity": "3017",
+          "metric": "operatingMargin",
+          "unit": "%",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-3017-2026Q3"
+          ],
+          "label": "營業利益率"
+        },
+        {
+          "entity": "3017",
+          "metric": "eps",
+          "unit": "TWD/share",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-3017-2026Q3"
+          ],
+          "label": "基本每股盈餘"
+        }
+      ]
+    },
+    {
+      "code": "2344",
+      "name": "華邦電",
+      "role": "代表股",
+      "collectionStage": "現在收集已公布原件",
+      "fields": [
+        {
+          "entity": "2344",
+          "metric": "operatingProfit",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-2344-2026Q2"
+          ],
+          "label": "營業利益"
+        },
+        {
+          "entity": "2344",
+          "metric": "revenue",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-2344-2026Q2"
+          ],
+          "label": "營業收入"
+        },
+        {
+          "entity": "2344",
+          "metric": "operatingMargin",
+          "unit": "%",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-2344-2026Q2"
+          ],
+          "label": "營業利益率"
+        },
+        {
+          "entity": "2344",
+          "metric": "eps",
+          "unit": "TWD/share",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-2344-2026Q2"
+          ],
+          "label": "基本每股盈餘"
+        },
+        {
+          "entity": "2344",
+          "metric": "operatingProfit",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-2344-2026Q3"
+          ],
+          "label": "營業利益"
+        },
+        {
+          "entity": "2344",
+          "metric": "revenue",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-2344-2026Q3"
+          ],
+          "label": "營業收入"
+        },
+        {
+          "entity": "2344",
+          "metric": "operatingMargin",
+          "unit": "%",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-2344-2026Q3"
+          ],
+          "label": "營業利益率"
+        },
+        {
+          "entity": "2344",
+          "metric": "eps",
+          "unit": "TWD/share",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-2344-2026Q3"
+          ],
+          "label": "基本每股盈餘"
+        }
+      ]
+    },
+    {
+      "code": "6213",
+      "name": "聯茂",
+      "role": "代表股",
+      "collectionStage": "現在收集已公布原件",
+      "fields": [
+        {
+          "entity": "6213",
+          "metric": "operatingProfit",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-6213-2026Q2"
+          ],
+          "label": "營業利益"
+        },
+        {
+          "entity": "6213",
+          "metric": "revenue",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-6213-2026Q2"
+          ],
+          "label": "營業收入"
+        },
+        {
+          "entity": "6213",
+          "metric": "operatingMargin",
+          "unit": "%",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-6213-2026Q2"
+          ],
+          "label": "營業利益率"
+        },
+        {
+          "entity": "6213",
+          "metric": "eps",
+          "unit": "TWD/share",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-6213-2026Q2"
+          ],
+          "label": "基本每股盈餘"
+        },
+        {
+          "entity": "6213",
+          "metric": "operatingProfit",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-6213-2026Q3"
+          ],
+          "label": "營業利益"
+        },
+        {
+          "entity": "6213",
+          "metric": "revenue",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-6213-2026Q3"
+          ],
+          "label": "營業收入"
+        },
+        {
+          "entity": "6213",
+          "metric": "operatingMargin",
+          "unit": "%",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-6213-2026Q3"
+          ],
+          "label": "營業利益率"
+        },
+        {
+          "entity": "6213",
+          "metric": "eps",
+          "unit": "TWD/share",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-6213-2026Q3"
+          ],
+          "label": "基本每股盈餘"
+        }
+      ]
+    },
+    {
+      "code": "6442",
+      "name": "光聖",
+      "role": "代表股",
+      "collectionStage": "現在收集已公布原件",
+      "fields": [
+        {
+          "entity": "6442",
+          "metric": "operatingProfit",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-6442-2026Q2"
+          ],
+          "label": "營業利益"
+        },
+        {
+          "entity": "6442",
+          "metric": "revenue",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-6442-2026Q2"
+          ],
+          "label": "營業收入"
+        },
+        {
+          "entity": "6442",
+          "metric": "operatingMargin",
+          "unit": "%",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-6442-2026Q2"
+          ],
+          "label": "營業利益率"
+        },
+        {
+          "entity": "6442",
+          "metric": "eps",
+          "unit": "TWD/share",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-6442-2026Q2"
+          ],
+          "label": "基本每股盈餘"
+        },
+        {
+          "entity": "6442",
+          "metric": "operatingProfit",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-6442-2026Q3"
+          ],
+          "label": "營業利益"
+        },
+        {
+          "entity": "6442",
+          "metric": "revenue",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-6442-2026Q3"
+          ],
+          "label": "營業收入"
+        },
+        {
+          "entity": "6442",
+          "metric": "operatingMargin",
+          "unit": "%",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-6442-2026Q3"
+          ],
+          "label": "營業利益率"
+        },
+        {
+          "entity": "6442",
+          "metric": "eps",
+          "unit": "TWD/share",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-6442-2026Q3"
+          ],
+          "label": "基本每股盈餘"
+        }
+      ]
+    },
+    {
+      "code": "3661",
+      "name": "世芯-KY",
+      "role": "代表股",
+      "collectionStage": "現在收集已公布原件",
+      "fields": [
+        {
+          "entity": "3661",
+          "metric": "operatingProfit",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-3661-2026Q2"
+          ],
+          "label": "營業利益"
+        },
+        {
+          "entity": "3661",
+          "metric": "revenue",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-3661-2026Q2"
+          ],
+          "label": "營業收入"
+        },
+        {
+          "entity": "3661",
+          "metric": "operatingMargin",
+          "unit": "%",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-3661-2026Q2"
+          ],
+          "label": "營業利益率"
+        },
+        {
+          "entity": "3661",
+          "metric": "eps",
+          "unit": "TWD/share",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-3661-2026Q2"
+          ],
+          "label": "基本每股盈餘"
+        },
+        {
+          "entity": "3661",
+          "metric": "operatingProfit",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-3661-2026Q3"
+          ],
+          "label": "營業利益"
+        },
+        {
+          "entity": "3661",
+          "metric": "revenue",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-3661-2026Q3"
+          ],
+          "label": "營業收入"
+        },
+        {
+          "entity": "3661",
+          "metric": "operatingMargin",
+          "unit": "%",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-3661-2026Q3"
+          ],
+          "label": "營業利益率"
+        },
+        {
+          "entity": "3661",
+          "metric": "eps",
+          "unit": "TWD/share",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-3661-2026Q3"
+          ],
+          "label": "基本每股盈餘"
+        }
+      ]
+    },
+    {
+      "code": "6781",
+      "name": "AES-KY",
+      "role": "代表股",
+      "collectionStage": "11/30 後優先補查",
+      "fields": [
+        {
+          "entity": "6781",
+          "metric": "operatingProfit",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-6781-2026Q2"
+          ],
+          "label": "營業利益"
+        },
+        {
+          "entity": "6781",
+          "metric": "revenue",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-6781-2026Q2"
+          ],
+          "label": "營業收入"
+        },
+        {
+          "entity": "6781",
+          "metric": "operatingMargin",
+          "unit": "%",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-6781-2026Q2"
+          ],
+          "label": "營業利益率"
+        },
+        {
+          "entity": "6781",
+          "metric": "eps",
+          "unit": "TWD/share",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-6781-2026Q2"
+          ],
+          "label": "基本每股盈餘"
+        },
+        {
+          "entity": "6781",
+          "metric": "operatingProfit",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-6781-2026Q3"
+          ],
+          "label": "營業利益"
+        },
+        {
+          "entity": "6781",
+          "metric": "revenue",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-6781-2026Q3"
+          ],
+          "label": "營業收入"
+        },
+        {
+          "entity": "6781",
+          "metric": "operatingMargin",
+          "unit": "%",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-6781-2026Q3"
+          ],
+          "label": "營業利益率"
+        },
+        {
+          "entity": "6781",
+          "metric": "eps",
+          "unit": "TWD/share",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-6781-2026Q3"
+          ],
+          "label": "基本每股盈餘"
+        }
+      ]
+    },
+    {
+      "code": "1560",
+      "name": "中砂",
+      "role": "代表股",
+      "collectionStage": "現在收集已公布原件",
+      "fields": [
+        {
+          "entity": "1560",
+          "metric": "operatingProfit",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-1560-2026Q2"
+          ],
+          "label": "營業利益"
+        },
+        {
+          "entity": "1560",
+          "metric": "revenue",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-1560-2026Q2"
+          ],
+          "label": "營業收入"
+        },
+        {
+          "entity": "1560",
+          "metric": "operatingMargin",
+          "unit": "%",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-1560-2026Q2"
+          ],
+          "label": "營業利益率"
+        },
+        {
+          "entity": "1560",
+          "metric": "eps",
+          "unit": "TWD/share",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-1560-2026Q2"
+          ],
+          "label": "基本每股盈餘"
+        },
+        {
+          "entity": "1560",
+          "metric": "operatingProfit",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-1560-2026Q3"
+          ],
+          "label": "營業利益"
+        },
+        {
+          "entity": "1560",
+          "metric": "revenue",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-1560-2026Q3"
+          ],
+          "label": "營業收入"
+        },
+        {
+          "entity": "1560",
+          "metric": "operatingMargin",
+          "unit": "%",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-1560-2026Q3"
+          ],
+          "label": "營業利益率"
+        },
+        {
+          "entity": "1560",
+          "metric": "eps",
+          "unit": "TWD/share",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-1560-2026Q3"
+          ],
+          "label": "基本每股盈餘"
+        }
+      ]
+    },
+    {
+      "code": "2330",
+      "name": "台積電",
+      "role": "代表股",
+      "collectionStage": "現在收集已公布原件",
+      "fields": [
+        {
+          "entity": "2330",
+          "metric": "operatingProfit",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-2330-2026Q2"
+          ],
+          "label": "營業利益"
+        },
+        {
+          "entity": "2330",
+          "metric": "revenue",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-2330-2026Q2"
+          ],
+          "label": "營業收入"
+        },
+        {
+          "entity": "2330",
+          "metric": "operatingMargin",
+          "unit": "%",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-2330-2026Q2"
+          ],
+          "label": "營業利益率"
+        },
+        {
+          "entity": "2330",
+          "metric": "eps",
+          "unit": "TWD/share",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-2330-2026Q2"
+          ],
+          "label": "基本每股盈餘"
+        },
+        {
+          "entity": "2330",
+          "metric": "operatingProfit",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-2330-2026Q3"
+          ],
+          "label": "營業利益"
+        },
+        {
+          "entity": "2330",
+          "metric": "revenue",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-2330-2026Q3"
+          ],
+          "label": "營業收入"
+        },
+        {
+          "entity": "2330",
+          "metric": "operatingMargin",
+          "unit": "%",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-2330-2026Q3"
+          ],
+          "label": "營業利益率"
+        },
+        {
+          "entity": "2330",
+          "metric": "eps",
+          "unit": "TWD/share",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-2330-2026Q3"
+          ],
+          "label": "基本每股盈餘"
+        }
+      ]
+    },
+    {
+      "code": "3037",
+      "name": "欣興",
+      "role": "代表股",
+      "collectionStage": "現在收集已公布原件",
+      "fields": [
+        {
+          "entity": "3037",
+          "metric": "operatingProfit",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-3037-2026Q2"
+          ],
+          "label": "營業利益"
+        },
+        {
+          "entity": "3037",
+          "metric": "revenue",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-3037-2026Q2"
+          ],
+          "label": "營業收入"
+        },
+        {
+          "entity": "3037",
+          "metric": "operatingMargin",
+          "unit": "%",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-3037-2026Q2"
+          ],
+          "label": "營業利益率"
+        },
+        {
+          "entity": "3037",
+          "metric": "eps",
+          "unit": "TWD/share",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-3037-2026Q2"
+          ],
+          "label": "基本每股盈餘"
+        },
+        {
+          "entity": "3037",
+          "metric": "operatingProfit",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-3037-2026Q3"
+          ],
+          "label": "營業利益"
+        },
+        {
+          "entity": "3037",
+          "metric": "revenue",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-3037-2026Q3"
+          ],
+          "label": "營業收入"
+        },
+        {
+          "entity": "3037",
+          "metric": "operatingMargin",
+          "unit": "%",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-3037-2026Q3"
+          ],
+          "label": "營業利益率"
+        },
+        {
+          "entity": "3037",
+          "metric": "eps",
+          "unit": "TWD/share",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-3037-2026Q3"
+          ],
+          "label": "基本每股盈餘"
+        }
+      ]
+    },
+    {
+      "code": "1519",
+      "name": "華城",
+      "role": "代表股",
+      "collectionStage": "現在收集已公布原件",
+      "fields": [
+        {
+          "entity": "1519",
+          "metric": "operatingProfit",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-1519-2026Q2"
+          ],
+          "label": "營業利益"
+        },
+        {
+          "entity": "1519",
+          "metric": "revenue",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-1519-2026Q2"
+          ],
+          "label": "營業收入"
+        },
+        {
+          "entity": "1519",
+          "metric": "operatingMargin",
+          "unit": "%",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-1519-2026Q2"
+          ],
+          "label": "營業利益率"
+        },
+        {
+          "entity": "1519",
+          "metric": "eps",
+          "unit": "TWD/share",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-1519-2026Q2"
+          ],
+          "label": "基本每股盈餘"
+        },
+        {
+          "entity": "1519",
+          "metric": "operatingProfit",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-1519-2026Q3"
+          ],
+          "label": "營業利益"
+        },
+        {
+          "entity": "1519",
+          "metric": "revenue",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-1519-2026Q3"
+          ],
+          "label": "營業收入"
+        },
+        {
+          "entity": "1519",
+          "metric": "operatingMargin",
+          "unit": "%",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-1519-2026Q3"
+          ],
+          "label": "營業利益率"
+        },
+        {
+          "entity": "1519",
+          "metric": "eps",
+          "unit": "TWD/share",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-1519-2026Q3"
+          ],
+          "label": "基本每股盈餘"
+        }
+      ]
+    },
+    {
+      "code": "2404",
+      "name": "漢唐",
+      "role": "代表股",
+      "collectionStage": "現在收集已公布原件",
+      "fields": [
+        {
+          "entity": "2404",
+          "metric": "operatingProfit",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-2404-2026Q2"
+          ],
+          "label": "營業利益"
+        },
+        {
+          "entity": "2404",
+          "metric": "revenue",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-2404-2026Q2"
+          ],
+          "label": "營業收入"
+        },
+        {
+          "entity": "2404",
+          "metric": "operatingMargin",
+          "unit": "%",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-2404-2026Q2"
+          ],
+          "label": "營業利益率"
+        },
+        {
+          "entity": "2404",
+          "metric": "eps",
+          "unit": "TWD/share",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-2404-2026Q2"
+          ],
+          "label": "基本每股盈餘"
+        },
+        {
+          "entity": "2404",
+          "metric": "operatingProfit",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-2404-2026Q3"
+          ],
+          "label": "營業利益"
+        },
+        {
+          "entity": "2404",
+          "metric": "revenue",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-2404-2026Q3"
+          ],
+          "label": "營業收入"
+        },
+        {
+          "entity": "2404",
+          "metric": "operatingMargin",
+          "unit": "%",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-2404-2026Q3"
+          ],
+          "label": "營業利益率"
+        },
+        {
+          "entity": "2404",
+          "metric": "eps",
+          "unit": "TWD/share",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-2404-2026Q3"
+          ],
+          "label": "基本每股盈餘"
+        }
+      ]
+    },
+    {
+      "code": "2327",
+      "name": "國巨",
+      "role": "代表股",
+      "collectionStage": "11/30 後優先補查",
+      "fields": [
+        {
+          "entity": "2327",
+          "metric": "operatingProfit",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-2327-2026Q2"
+          ],
+          "label": "營業利益"
+        },
+        {
+          "entity": "2327",
+          "metric": "revenue",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-2327-2026Q2"
+          ],
+          "label": "營業收入"
+        },
+        {
+          "entity": "2327",
+          "metric": "operatingMargin",
+          "unit": "%",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-2327-2026Q2"
+          ],
+          "label": "營業利益率"
+        },
+        {
+          "entity": "2327",
+          "metric": "eps",
+          "unit": "TWD/share",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-2327-2026Q2"
+          ],
+          "label": "基本每股盈餘"
+        },
+        {
+          "entity": "2327",
+          "metric": "operatingProfit",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-2327-2026Q3"
+          ],
+          "label": "營業利益"
+        },
+        {
+          "entity": "2327",
+          "metric": "revenue",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-2327-2026Q3"
+          ],
+          "label": "營業收入"
+        },
+        {
+          "entity": "2327",
+          "metric": "operatingMargin",
+          "unit": "%",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-2327-2026Q3"
+          ],
+          "label": "營業利益率"
+        },
+        {
+          "entity": "2327",
+          "metric": "eps",
+          "unit": "TWD/share",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-2327-2026Q3"
+          ],
+          "label": "基本每股盈餘"
+        }
+      ]
+    },
+    {
+      "code": "6446",
+      "name": "藥華藥",
+      "role": "代表股",
+      "collectionStage": "現在收集已公布原件",
+      "fields": [
+        {
+          "entity": "6446",
+          "metric": "operatingProfit",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-6446-2026Q2"
+          ],
+          "label": "營業利益"
+        },
+        {
+          "entity": "6446",
+          "metric": "revenue",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-6446-2026Q2"
+          ],
+          "label": "營業收入"
+        },
+        {
+          "entity": "6446",
+          "metric": "operatingMargin",
+          "unit": "%",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-6446-2026Q2"
+          ],
+          "label": "營業利益率"
+        },
+        {
+          "entity": "6446",
+          "metric": "eps",
+          "unit": "TWD/share",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-6446-2026Q2"
+          ],
+          "label": "基本每股盈餘"
+        },
+        {
+          "entity": "6446",
+          "metric": "operatingProfit",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-6446-2026Q3"
+          ],
+          "label": "營業利益"
+        },
+        {
+          "entity": "6446",
+          "metric": "revenue",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-6446-2026Q3"
+          ],
+          "label": "營業收入"
+        },
+        {
+          "entity": "6446",
+          "metric": "operatingMargin",
+          "unit": "%",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-6446-2026Q3"
+          ],
+          "label": "營業利益率"
+        },
+        {
+          "entity": "6446",
+          "metric": "eps",
+          "unit": "TWD/share",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-6446-2026Q3"
+          ],
+          "label": "基本每股盈餘"
+        }
+      ]
+    },
+    {
+      "code": "2883",
+      "name": "凱基金",
+      "role": "代表股",
+      "collectionStage": "11/30 後優先補查",
+      "fields": [
+        {
+          "entity": "2883",
+          "metric": "netRevenue",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-2883-2026Q2"
+          ],
+          "label": "淨收益"
+        },
+        {
+          "entity": "2883",
+          "metric": "netProfit",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-2883-2026Q2"
+          ],
+          "label": "本期淨利"
+        },
+        {
+          "entity": "2883",
+          "metric": "eps",
+          "unit": "TWD/share",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-2883-2026Q2"
+          ],
+          "label": "基本每股盈餘"
+        },
+        {
+          "entity": "2883",
+          "metric": "netRevenue",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-2883-2026Q3"
+          ],
+          "label": "淨收益"
+        },
+        {
+          "entity": "2883",
+          "metric": "netProfit",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-2883-2026Q3"
+          ],
+          "label": "本期淨利"
+        },
+        {
+          "entity": "2883",
+          "metric": "eps",
+          "unit": "TWD/share",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-2883-2026Q3"
+          ],
+          "label": "基本每股盈餘"
+        },
+        {
+          "entity": "2883",
+          "metric": "bvps",
+          "unit": "TWD/share",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-2883-2026Q3"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "3029",
+      "name": "零壹",
+      "role": "代表股",
+      "collectionStage": "現在收集已公布原件",
+      "fields": [
+        {
+          "entity": "3029",
+          "metric": "operatingProfit",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-3029-2026Q2"
+          ],
+          "label": "營業利益"
+        },
+        {
+          "entity": "3029",
+          "metric": "revenue",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-3029-2026Q2"
+          ],
+          "label": "營業收入"
+        },
+        {
+          "entity": "3029",
+          "metric": "operatingMargin",
+          "unit": "%",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-3029-2026Q2"
+          ],
+          "label": "營業利益率"
+        },
+        {
+          "entity": "3029",
+          "metric": "eps",
+          "unit": "TWD/share",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-3029-2026Q2"
+          ],
+          "label": "基本每股盈餘"
+        },
+        {
+          "entity": "3029",
+          "metric": "operatingProfit",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-3029-2026Q3"
+          ],
+          "label": "營業利益"
+        },
+        {
+          "entity": "3029",
+          "metric": "revenue",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-3029-2026Q3"
+          ],
+          "label": "營業收入"
+        },
+        {
+          "entity": "3029",
+          "metric": "operatingMargin",
+          "unit": "%",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-3029-2026Q3"
+          ],
+          "label": "營業利益率"
+        },
+        {
+          "entity": "3029",
+          "metric": "eps",
+          "unit": "TWD/share",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-3029-2026Q3"
+          ],
+          "label": "基本每股盈餘"
+        }
+      ]
+    },
+    {
+      "code": "6782",
+      "name": "視陽",
+      "role": "代表股",
+      "collectionStage": "現在收集已公布原件",
+      "fields": [
+        {
+          "entity": "6782",
+          "metric": "operatingProfit",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-6782-2026Q2"
+          ],
+          "label": "營業利益"
+        },
+        {
+          "entity": "6782",
+          "metric": "revenue",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-6782-2026Q2"
+          ],
+          "label": "營業收入"
+        },
+        {
+          "entity": "6782",
+          "metric": "operatingMargin",
+          "unit": "%",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-6782-2026Q2"
+          ],
+          "label": "營業利益率"
+        },
+        {
+          "entity": "6782",
+          "metric": "eps",
+          "unit": "TWD/share",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-6782-2026Q2"
+          ],
+          "label": "基本每股盈餘"
+        },
+        {
+          "entity": "6782",
+          "metric": "operatingProfit",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-6782-2026Q3"
+          ],
+          "label": "營業利益"
+        },
+        {
+          "entity": "6782",
+          "metric": "revenue",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-6782-2026Q3"
+          ],
+          "label": "營業收入"
+        },
+        {
+          "entity": "6782",
+          "metric": "operatingMargin",
+          "unit": "%",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-6782-2026Q3"
+          ],
+          "label": "營業利益率"
+        },
+        {
+          "entity": "6782",
+          "metric": "eps",
+          "unit": "TWD/share",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-6782-2026Q3"
+          ],
+          "label": "基本每股盈餘"
+        }
+      ]
+    },
+    {
+      "code": "1303",
+      "name": "南亞",
+      "role": "代表股",
+      "collectionStage": "現在收集已公布原件",
+      "fields": [
+        {
+          "entity": "1303",
+          "metric": "operatingProfit",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-1303-2026Q2"
+          ],
+          "label": "營業利益"
+        },
+        {
+          "entity": "1303",
+          "metric": "revenue",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-1303-2026Q2"
+          ],
+          "label": "營業收入"
+        },
+        {
+          "entity": "1303",
+          "metric": "operatingMargin",
+          "unit": "%",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-1303-2026Q2"
+          ],
+          "label": "營業利益率"
+        },
+        {
+          "entity": "1303",
+          "metric": "eps",
+          "unit": "TWD/share",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-1303-2026Q2"
+          ],
+          "label": "基本每股盈餘"
+        },
+        {
+          "entity": "1303",
+          "metric": "operatingProfit",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-1303-2026Q3"
+          ],
+          "label": "營業利益"
+        },
+        {
+          "entity": "1303",
+          "metric": "revenue",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-1303-2026Q3"
+          ],
+          "label": "營業收入"
+        },
+        {
+          "entity": "1303",
+          "metric": "operatingMargin",
+          "unit": "%",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-1303-2026Q3"
+          ],
+          "label": "營業利益率"
+        },
+        {
+          "entity": "1303",
+          "metric": "eps",
+          "unit": "TWD/share",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-1303-2026Q3"
+          ],
+          "label": "基本每股盈餘"
+        }
+      ]
+    },
+    {
+      "code": "3491",
+      "name": "昇達科",
+      "role": "代表股",
+      "collectionStage": "現在收集已公布原件",
+      "fields": [
+        {
+          "entity": "3491",
+          "metric": "operatingProfit",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-3491-2026Q2"
+          ],
+          "label": "營業利益"
+        },
+        {
+          "entity": "3491",
+          "metric": "revenue",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-3491-2026Q2"
+          ],
+          "label": "營業收入"
+        },
+        {
+          "entity": "3491",
+          "metric": "operatingMargin",
+          "unit": "%",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-3491-2026Q2"
+          ],
+          "label": "營業利益率"
+        },
+        {
+          "entity": "3491",
+          "metric": "eps",
+          "unit": "TWD/share",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-3491-2026Q2"
+          ],
+          "label": "基本每股盈餘"
+        },
+        {
+          "entity": "3491",
+          "metric": "operatingProfit",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-3491-2026Q3"
+          ],
+          "label": "營業利益"
+        },
+        {
+          "entity": "3491",
+          "metric": "revenue",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-3491-2026Q3"
+          ],
+          "label": "營業收入"
+        },
+        {
+          "entity": "3491",
+          "metric": "operatingMargin",
+          "unit": "%",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-3491-2026Q3"
+          ],
+          "label": "營業利益率"
+        },
+        {
+          "entity": "3491",
+          "metric": "eps",
+          "unit": "TWD/share",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-3491-2026Q3"
+          ],
+          "label": "基本每股盈餘"
+        }
+      ]
+    },
+    {
+      "code": "2882",
+      "name": "國泰金",
+      "role": "PB依賴；不新增方向",
+      "collectionStage": "11/30 後優先補查",
+      "fields": [
+        {
+          "entity": "2882",
+          "metric": "netRevenue",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-2882-2026Q2"
+          ],
+          "label": "淨收益"
+        },
+        {
+          "entity": "2882",
+          "metric": "netProfit",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-2882-2026Q2"
+          ],
+          "label": "本期淨利"
+        },
+        {
+          "entity": "2882",
+          "metric": "eps",
+          "unit": "TWD/share",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q2",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-2882-2026Q2"
+          ],
+          "label": "基本每股盈餘"
+        },
+        {
+          "entity": "2882",
+          "metric": "netRevenue",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-2882-2026Q3"
+          ],
+          "label": "淨收益"
+        },
+        {
+          "entity": "2882",
+          "metric": "netProfit",
+          "unit": "待核原件幣別及單位",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-2882-2026Q3"
+          ],
+          "label": "本期淨利"
+        },
+        {
+          "entity": "2882",
+          "metric": "eps",
+          "unit": "TWD/share",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-2882-2026Q3"
+          ],
+          "label": "基本每股盈餘"
+        },
+        {
+          "entity": "2882",
+          "metric": "bvps",
+          "unit": "TWD/share",
+          "denominator": "見原件口徑，待補",
+          "period": "2026Q3",
+          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
+          "value": null,
+          "sources": [],
+          "observedAt": null,
+          "validUntil": null,
+          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
+          "status": "待補",
+          "collectionSeedIds": [
+            "financial-2882-2026Q3"
+          ]
+        }
+      ]
+    }
+  ]
+}

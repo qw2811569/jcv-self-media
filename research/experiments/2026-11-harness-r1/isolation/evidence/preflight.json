@@ -1,0 +1,28 @@
+{
+  "attempts": [
+    {
+      "command": "python3 .tmp/rs9/setup_probe.py",
+      "exit_code": 1,
+      "result": "RS-8 暫存封包 FileNotFoundError；改用同一份 manifest 的原件來源，四件 hash 全符合"
+    },
+    {
+      "command": "env CODEX_HOME=<task>/.tmp/rs9/exec-home codex --strict-config sandbox -P harness -C <packet> -- /usr/bin/true",
+      "exit_code": 1,
+      "stderr": "Error: `--strict-config` is not supported for `codex sandbox`"
+    },
+    {
+      "command": "env CODEX_HOME=<task>/.tmp/rs9/exec-home codex sandbox -P harness -C <packet> -- /usr/bin/true",
+      "exit_code": 1,
+      "stderr": "bwrap: execvp <installed-codex-binary>: No such file or directory",
+      "reason": "根目錄 deny 後必須明列安裝在 home 內的 Codex executable，屬設定缺漏，不是 APP-21 主機安全設定故障"
+    },
+    {
+      "command": "同上；將確切 Codex executable 加入 read 規則",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "earlier_configs_retained": false,
+  "qualification": "前置嘗試以本次終端輸出逐字關鍵錯誤記錄；完整驗收 argv/stdout/stderr 在 native-control.json 與 native-sandbox.json。"
+}

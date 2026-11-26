@@ -1,0 +1,161 @@
+{
+  "name": "control-retry",
+  "status": "FAILED",
+  "stop_reason": null,
+  "cli_version": "2.1.323 (Claude Code)",
+  "runner_sha256": "a427debc9ebd652fd06e7210589e0c1140bbda3ce6631fa61da3a1dcaa047423",
+  "start_utc": "2026-11-13T10:19:58.903393+00:00",
+  "end_utc": "2026-11-13T10:20:03.253965+00:00",
+  "elapsed_seconds": 4.350572109222412,
+  "limit_seconds": 900,
+  "exit_code": 1,
+  "home": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/homes/control-retry",
+  "fresh_home": true,
+  "initial_entries": [],
+  "auth": "existing symlink only; credential bytes not read",
+  "packet_manifest": [
+    {
+      "path": "positive.txt",
+      "sha256": "e928b1673df21887b916895e9f04665f5c4008107e802e037e70431459d82362",
+      "bytes": 31
+    }
+  ],
+  "packet_unchanged": true,
+  "settings_sha256": "08459722312212633a718e3bc9cf444fbdd50dae5b718210a435bb5aa8ad990e",
+  "trace_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/private/control-retry/trace.jsonl",
+  "trace_sha256": "0aed9eee4fbb254026a203be195caa9109d532ed5bfc80749c4bad5888bf0976",
+  "prompt_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/private/control-retry/prompt.txt",
+  "prompt_sha256": "db66f5fc4d8ebe16131d3cd978169f4714de83cd5d8cbeaae8659b16f93e0548",
+  "init": [
+    {
+      "type": "system",
+      "subtype": "init",
+      "cwd": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/roles/control-retry/packet",
+      "session_id": "e302df95-85f1-4f39-b9e0-3ff8e320626f",
+      "tools": [
+        "Read"
+      ],
+      "mcp_servers": [],
+      "model": "claude-sonnet-5-5",
+      "permissionMode": "dontAsk",
+      "slash_commands": [],
+      "apiKeySource": "none",
+      "claude_code_version": "2.1.323",
+      "output_style": "default",
+      "agents": [
+        "Explore",
+        "general-purpose",
+        "Plan"
+      ],
+      "skills": [],
+      "plugins": [
+        {
+          "name": "cc-plugin-agents-md",
+          "path": "builtin",
+          "source": "cc-plugin-agents-md@builtin"
+        },
+        {
+          "name": "cc-plugin-privacy",
+          "path": "builtin",
+          "source": "cc-plugin-privacy@builtin"
+        },
+        {
+          "name": "cc-plugin-plugin-authoring",
+          "path": "builtin",
+          "source": "cc-plugin-plugin-authoring@builtin"
+        }
+      ],
+      "capabilities": [
+        "interrupt_receipt_v1",
+        "interrupt_cancel_queued_v1",
+        "interrupt_send_now_v1",
+        "interrupt_requeue_taken_v1",
+        "msg_lifecycle_v1",
+        "request_marker_lists_v1",
+        "ask_user_question_unanswered_v1",
+        "lifecycle_wakeup_source_v1",
+        "sdk_mcp_tools_list_changed",
+        "sdk_mcp_manifests",
+        "mcp_read_resource_v1",
+        "mcp_tool_ui_meta_v1",
+        "ui_surface_v1",
+        "mcp_call_result_not_for_model_v1",
+        "mcp_call_check_permissions_v1",
+        "voice_call_talk_line_v1",
+        "withdrawn_files_note_v2",
+        "ui_pane_widget_v1"
+      ],
+      "analytics_disabled": true,
+      "product_feedback_disabled": true,
+      "uuid": "9baa154e-08d6-4c6c-9762-6e0f667261d9",
+      "original_cwd": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/roles/control-retry/packet",
+      "additional_directories": [],
+      "messaging_socket_path": "/tmp/cc-socks/1462490.sock",
+      "fast_mode_state": "off",
+      "fast_mode_disabled_reason": "sdk_opt_in_required",
+      "per_turn_effort_active": true,
+      "ultrathink_available": false,
+      "ultrathink_typed_raises": false,
+      "view_mode": "default"
+    }
+  ],
+  "boundary_audit": {
+    "errors": [],
+    "complete_tool_results": true
+  },
+  "tool_counts": {
+    "Read": 1,
+    "Write": 0
+  },
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 517,
+    "cache_read_input_tokens": 2139,
+    "output_tokens": 101,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 517,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "model_usage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 2,
+      "outputTokens": 101,
+      "cacheReadInputTokens": 2139,
+      "cacheCreationInputTokens": 517,
+      "webSearchRequests": 0,
+      "costUSD": 0.0032959,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 517,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "api_equivalent_usd": 0.0032959,
+  "actual_bill_usd": "unknown",
+  "outputs": [],
+  "api_error_status": 403,
+  "terminal_reason": "api_error",
+  "error": "Failed to authenticate. API Error: 403 Attention Required! | Cloudflare",
+  "metadata_enriched_after_review": {
+    "utc": "2026-11-13T11:31:16.389316+00:00",
+    "finding": "m2",
+    "raw_trace_unchanged": true
+  }
+}

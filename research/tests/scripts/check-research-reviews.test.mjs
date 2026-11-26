@@ -12,13 +12,14 @@ import { execFileSync } from 'node:child_process'
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
+import { describe, it } from 'node:test'
 
-import { describe, expect, it } from 'vitest'
+import { expect } from '../expect.mjs'
 
 import { MAX_BYTES, scanReviewLog, trackedReviewLogs } from '../../scripts/check-research-reviews.mjs'
 
 const REPO = process.cwd()
-const SCRIPT = path.join(REPO, 'scripts/check-research-reviews.mjs')
+const SCRIPT = path.join(REPO, 'research/scripts/check-research-reviews.mjs')
 
 describe('scanReviewLog', () => {
   it('抓得到本機絕對路徑（實際洩過的那一類）', () => {
@@ -145,7 +146,7 @@ describe('scanReviewLog', () => {
 })
 
 describe('CLI 與接線', () => {
-  it('docs/research/ 不存在時拒絕給綠燈', () => {
+  it('stock-reports/ 不存在時拒絕給綠燈', () => {
     // 「不在這個 repo」跟「掃過而且乾淨」不能給同一種結果。
     const dir = mkdtempSync(path.join(tmpdir(), 'reviews-gate-'))
     try {
@@ -162,7 +163,7 @@ describe('CLI 與接線', () => {
         stderr = String(error.stderr ?? '')
       }
       expect(exitCode).not.toBe(0)
-      expect(stderr).toMatch(/找不到 docs\/research/)
+      expect(stderr).toMatch(/找不到 stock-reports/)
     } finally {
       rmSync(dir, { recursive: true, force: true })
     }
@@ -193,7 +194,7 @@ describe('CLI 與接線', () => {
       } catch (error) {
         exitCode = error.status
       }
-      // main() 真的跑到了，才會因為「找不到 docs/research/」而非零離開。
+      // main() 真的跑到了，才會因為「找不到 stock-reports/」而非零離開。
       // 若 run-guard 壞掉，這裡會拿到 exit 0。
       expect(exitCode, 'run-guard 在含空白的路徑下沒讓 main() 跑起來').not.toBe(0)
     } finally {
@@ -206,12 +207,12 @@ describe('CLI 與接線', () => {
     expect(files.every((f) => f.endsWith('/reviews.md'))).toBe(true)
   })
 
-  it('掛在 verify:local:static 上', () => {
+  it('掛在 verify:research 上', () => {
     const pkg = JSON.parse(readFileSync(path.join(REPO, 'package.json'), 'utf8'))
-    expect(pkg.scripts['check:research-reviews']).toBe('node scripts/check-research-reviews.mjs')
+    expect(pkg.scripts['check:research-reviews']).toBe('node research/scripts/check-research-reviews.mjs')
     expect(
-      pkg.scripts['verify:local:static'],
-      'gate 存在但沒接上 static 鏈＝本機與 CI 都不會跑到',
+      pkg.scripts['verify:research'],
+      'gate 存在但沒接上研究檢查鏈＝本機與 CI 都不會跑到',
     ).toContain('check:research-reviews')
   })
 })

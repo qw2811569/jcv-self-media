@@ -1,0 +1,43 @@
+{
+  "actor": "local-offline-writer",
+  "disposition": "received",
+  "errors": [],
+  "event_id": "e-5db022dafd39499a902de9eb062f95b4",
+  "event_sha256": "a2b3624290088ddb450cc789e07410b743ee191195bf761fe2692c7a99b67696",
+  "identity_assurance": "local-process-only",
+  "original_bytes": 606,
+  "original_sha256": "5b05d87dafcdb7f200a5b93de5e4104937cb86dbe3bab71c0da1d5f930422b42",
+  "payload_sha256": "5b05d87dafcdb7f200a5b93de5e4104937cb86dbe3bab71c0da1d5f930422b42",
+  "pr_eligible": false,
+  "previous_sha256": "f597b453ad16814cca533585b4dfdcbb1b634f1ae95cfd0ed9be58a8d25e9e41",
+  "receipt_id": "r-d37e939523d04741805787f11fd0e34f",
+  "record": {
+    "id": "B-P4-FG",
+    "kind": "blindspot",
+    "payload": {
+      "affected_claims": [
+        "RS24-A-01",
+        "RS24-A-02",
+        "RS24-A-03",
+        "RS24-A-04",
+        "RS24-A-05",
+        "RS24-A-06"
+      ],
+      "expected_sources": [
+        "JC-46 已保管輸入盤點",
+        "JC-44 原生F/G核對"
+      ],
+      "next_action": "Assistant轉P4，僅限已保管定位／hash／批准鏈及原生結果。",
+      "owner": "P4 via Assistant",
+      "reason": "P4真 F/G 輸入與原生核對未取得；等待 JC-46／JC-44，不拿RS算式代替。",
+      "status": "missing_inputs"
+    },
+    "schema": "rs.pilot/v1"
+  },
+  "schema": "rs.pilot-event/v1",
+  "sequence": 19,
+  "server_received_at": "2026-11-14T02:59:25.509436+00:00",
+  "status": "candidate",
+  "urls_fetched": false,
+  "verification": "unverified"
+}

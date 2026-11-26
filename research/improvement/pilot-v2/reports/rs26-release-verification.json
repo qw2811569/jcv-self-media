@@ -1,0 +1,96 @@
+{
+  "build_exit_code": 0,
+  "claim_fields_exactly_match_share_allowlist": true,
+  "claims": 6,
+  "common_upload": {
+    "bytes": 8370,
+    "meaning": "兩平台操作腳本指定同一個附件；沒有平台上傳證據",
+    "path": "payload/pilot.md",
+    "platforms": [
+      "claude.ai",
+      "ChatGPT"
+    ],
+    "sha256": "ae92701fc9d85e8875ac417fa4e41f3c624c393ad120a8076e2461b70481bf20"
+  },
+  "delivery_files": 6,
+  "files": [
+    {
+      "bytes": 26036,
+      "path": "package.zip",
+      "sha256": "82f0454dd3e24b022b3ee888db29637bf20f85078d3a6b8fcb93cb79172b6f1c"
+    },
+    {
+      "bytes": 1359,
+      "path": "payload/checkpoint-template.json",
+      "sha256": "47fcbd5c802bc90d998d2ee2d66a5607b5695eb326363bcd8f14bbb26a09277f"
+    },
+    {
+      "bytes": 9803,
+      "path": "payload/manifest.json",
+      "sha256": "0cbbbf7238dde66ab88c2834878e4894d8bec0a50ab3bd4c268bba147ca1fc11"
+    },
+    {
+      "bytes": 8370,
+      "path": "payload/pilot.md",
+      "sha256": "ae92701fc9d85e8875ac417fa4e41f3c624c393ad120a8076e2461b70481bf20"
+    },
+    {
+      "bytes": 6058,
+      "path": "payload/projection.json",
+      "sha256": "3d0d2e90a943e7f98b8f876cb6dc86198fda9d295f243b3e4dc71cef8b06aaf5"
+    },
+    {
+      "bytes": 964,
+      "path": "release-receipt.json",
+      "sha256": "c67c69f599ea9c6ed6e00dbb0643af62e2d983d79d67d8d8f976220a93fe7f1a"
+    }
+  ],
+  "ledger_as_of_date": "2026-11-14",
+  "manifest_sha256": "0cbbbf7238dde66ab88c2834878e4894d8bec0a50ab3bd4c268bba147ca1fc11",
+  "negative_cases": [
+    {
+      "case": "modified-upload",
+      "command": "python3 research/improvement/portable/pilot_projection.py verify --output .tmp/rs26/negative-modified-upload",
+      "exit_code": 1,
+      "stderr": "小投影操作失敗：來源、白名單、收據或版本未通過；不顯示來件。",
+      "stdout": ""
+    },
+    {
+      "case": "extra-file",
+      "command": "python3 research/improvement/portable/pilot_projection.py verify --output .tmp/rs26/negative-extra-file",
+      "exit_code": 1,
+      "stderr": "小投影操作失敗：來源、白名單、收據或版本未通過；不顯示來件。",
+      "stdout": ""
+    },
+    {
+      "case": "missing-template",
+      "command": "python3 research/improvement/portable/pilot_projection.py verify --output .tmp/rs26/negative-missing-template",
+      "exit_code": 1,
+      "stderr": "小投影操作失敗：來源、白名單、收據或版本未通過；不顯示來件。",
+      "stdout": ""
+    }
+  ],
+  "package_id": "jcv-pilot-a",
+  "package_sha256": "82f0454dd3e24b022b3ee888db29637bf20f85078d3a6b8fcb93cb79172b6f1c",
+  "projection_sha256": "3d0d2e90a943e7f98b8f876cb6dc86198fda9d295f243b3e4dc71cef8b06aaf5",
+  "rebuild_byte_identical": true,
+  "rebuild_exit_code": 0,
+  "recorded_at": "2026-11-14T07:13:17.421315+00:00",
+  "scan": {
+    "limit": "已知秘密／個資樣式及路徑掃描；不證任意秘密不存在",
+    "pii_hash_collisions": [
+      "source_files[29].sha256",
+      "source_files[43].sha256"
+    ],
+    "pii_metadata_handling": "僅manifest.source_files[].sha256已逐一與Git來源bytes驗算後以固定字串代入個資掃描；交付bytes不變",
+    "raw_known_secret_pattern_scan": "PASS;包含manifest原bytes",
+    "status": "PASS_KNOWN_PATTERNS",
+    "text_objects_including_zip_members": 13
+  },
+  "schema": "rs26.release-verification/v1",
+  "source_commit_sha": "a5ecb2a327ee882eac588ad30da29fea9db61c80",
+  "source_tag": "portable-src/pilot-a-0.1.0-candidate",
+  "source_tag_object_sha": "b94ec2d9297ed49ad995a9bb792f8576e5538916",
+  "verify_exit_code": 0,
+  "version": "0.1.0"
+}
