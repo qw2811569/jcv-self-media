@@ -1,0 +1,48 @@
+{
+  "task": "RS-12",
+  "result": "BLOCKED",
+  "grading_status": "NOT_GRADED",
+  "reason": "Formal packet omitted a readable per-file manifest; Read/Write could not enumerate directories. H0/H1 did not open original PDFs or HTML bodies. Controller input handoff failure, not source hash failure, new sandbox failure, or a method result.",
+  "sources": [
+    "failure-receipt.json",
+    "packet-discoverability.json",
+    "seal.json",
+    "hidden-freeze.json"
+  ],
+  "serious_errors": "unknown",
+  "coverage": "not assessed",
+  "localization": "not assessed",
+  "hc_h0_ratio": "unknown",
+  "method_comparison": "not assessed",
+  "transfer": "not assessed",
+  "semantic_grading": "NOT_GRADED",
+  "mechanical_research_scores": "NOT_GRADED",
+  "research_model_penalty_for_navigation_defect": "not assigned",
+  "completed_comparison": false,
+  "promising_result": "not assessed",
+  "hc_method_exists": false,
+  "anonymous_mapping_and_seed": {
+    "sealed": true,
+    "opened": false,
+    "used": false
+  },
+  "hidden_tests": {
+    "status": "SEALED",
+    "items": 46,
+    "requirement_groups": 14,
+    "unseal_gate": "CLOSED",
+    "answers_opened": false
+  },
+  "executor_plan_count": 10,
+  "technically_completed_executors": 2,
+  "valid_formal_comparison": false,
+  "remaining_executors": "NOT_RUN",
+  "authors_are_executor_answers": false,
+  "subsequent_work": "STOPPED; no rerun, grading, or answer access",
+  "formal_answer_disposition": {
+    "r90-h0": "VOID_FOR_FORMAL_COMPARISON",
+    "r90-h1": "VOID_FOR_FORMAL_COMPARISON"
+  },
+  "continuation_receipt": "continuation-receipt.md",
+  "ungraded_is_not_zero_score": true
+}

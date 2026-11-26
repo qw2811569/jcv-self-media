@@ -1,0 +1,40 @@
+{
+  "result": "BLOCKED",
+  "reason": "Both no-pages PDFs succeeded under direct RS-11 argv/env. Financial UTF-8 original-equivalent fulltext returned lines1-5600 of11101; later Read requests hit per-call and remaining-context limits and the agent stopped. Required full read did not complete; no more dry-run authorized.",
+  "r90": {
+    "H0": {
+      "execution": "NOT_RUN",
+      "grade": "NOT_GRADED",
+      "serious_errors": null,
+      "coverage": null
+    },
+    "H1": {
+      "execution": "NOT_RUN",
+      "grade": "NOT_GRADED",
+      "serious_errors": null,
+      "coverage": null
+    },
+    "H2": {
+      "execution": "NOT_RUN",
+      "grade": "NOT_GRADED",
+      "serious_errors": null,
+      "coverage": null
+    },
+    "Hc": {
+      "execution": "NOT_RUN",
+      "grade": "NOT_GRADED",
+      "serious_errors": null,
+      "coverage": null
+    }
+  },
+  "r97": "NOT_RUN",
+  "development_gate": "NOT_EVALUATED",
+  "method_winner": null,
+  "scoring_seal": "CLOSED; no semantic grading",
+  "new_lesson": null,
+  "not_graded_is_not_zero": true,
+  "correction_ref": "dry-run-correction.json",
+  "last_preflight": "dry-run-no-pages",
+  "PDF_native_without_pages": "PASS",
+  "financial_fulltext": "INCOMPLETE_5600_OF_11101"
+}

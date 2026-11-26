@@ -1,0 +1,169 @@
+{
+  "active_approval": "lecture/新手投資講座/industry-map/research/approvals/2026-10-09-b-dates-v2.json",
+  "compatible_code_commit": "bcdb3def9a4a61c0dbdbff5602c2cd476042d918",
+  "custody_merge_commit": "1b0845e",
+  "data_date": "2026-10-08",
+  "direction_id": 1,
+  "export_class": "internal-only",
+  "files": [
+    {
+      "path": "runs/latest.json",
+      "role": "producer run receipt",
+      "root": "runtime",
+      "sha256": "f333bad91e16e6bfff34fefbe0bb0b0a78e179ae03b8558bbba7ade3708e17a6"
+    },
+    {
+      "path": "calculations/20261008-0000-989c3048/inputs.json",
+      "role": "inputs",
+      "root": "runtime",
+      "sha256": "2bafb5bce8c83707489058577078c8b9adb80e600c0930025c46f4bcc7f09473"
+    },
+    {
+      "path": "calculations/20261008-0000-989c3048/assembled.json",
+      "role": "assembled",
+      "root": "runtime",
+      "sha256": "989c3048ef8d4d49a44d09a6a71e1d49925d34cd3d1be140e9481154bb43b61d"
+    },
+    {
+      "path": "manifests/20261008-0000-989c3048.json",
+      "role": "manifest",
+      "root": "runtime",
+      "sha256": "9c0b7a0f793d0356abaf1b6a06d9c2675f1f81449e2df85b3a5f8f8899e0f17a"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/research/judgment/2026-10-09-b.json",
+      "role": "approved judgment",
+      "root": "repo",
+      "sha256": "149df2172374c78361d32e574218a2eb4851a3d5a8e9dbd2c930c2d72bfe36c7"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/research/rubric/2026-09-27-legacy929.json",
+      "role": "approved rubric",
+      "root": "repo",
+      "sha256": "00a522e7c6a0027e2346e49ee4153b605114b3056354d9066d8ff75b90314ad5"
+    },
+    {
+      "path": "site/releases/20261008-0000-989c3048/release.json",
+      "role": "published release",
+      "root": "runtime",
+      "sha256": "4813fae3998b514d37e135625db42eac4281c9fc1675027fb6bae2cdc47bea8a"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/research/judgment/2026-10-08-legacy929.json",
+      "role": "judgment",
+      "root": "repo",
+      "sha256": "cb23f63d7f9c7417bb9ef426a7da4238d21e52891408cea0297a919d6319603c"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/research/judgment/2026-10-09-a.json",
+      "role": "judgment",
+      "root": "repo",
+      "sha256": "9d627e527a60d6d48f5852c60f9a319773d7b93a26ba38689c7b7c66969cf6bc"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/research/decisions/owner-rulings.jsonl",
+      "role": "owner ruling locator; no owner words copied",
+      "root": "repo",
+      "sha256": "78ac13e0a1a18ca0b9c3106745252b36f605a69c31f99858a4ae098a40901314"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/research/approvals/2026-10-09-a-dates-v2.json",
+      "role": "active adopted approval",
+      "root": "repo",
+      "sha256": "f17a409aad1cd2076594c61a0acc912ccdf7c0a8c940c42cccc6e3a0a0bfae14"
+    },
+    {
+      "path": "docs/specs/imap/reviews/2026-10-09-p2-claude-review.md",
+      "role": "reviews",
+      "root": "repo",
+      "sha256": "da352dd1d736a20f7232eea27d4846a009c694753059db320b4fb3bd2179ed31"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/research/reviews/2026-10-09-headlines-codex-review.md",
+      "role": "reviews",
+      "root": "repo",
+      "sha256": "778da2092ee2fc79ef6503b17f72f7eb652d45866232f3c65cc655a2300823b8"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/research/proposals/2026-10-09-headlines.json",
+      "role": "proposals",
+      "root": "repo",
+      "sha256": "ffec54bee5e2d8e5f13d9ec649b5ccebd5bda4684d7b25a8af8c96beecdc8ed0"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/research/approvals/2026-10-09-a.json",
+      "role": "superseded approval",
+      "root": "repo",
+      "sha256": "3a42119151220a1cde07a481d5a95db256186f0c16540acba57694015d868dae"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/research/approvals/2026-10-09-b-dates-v2.json",
+      "role": "active adopted approval",
+      "root": "repo",
+      "sha256": "459eed2a941c0fc6bc0782a36053fba4ce932baaa67c71ebca5f94b4d922ee48"
+    },
+    {
+      "path": "docs/specs/imap/reviews/2026-10-09-periodend-claude-review.md",
+      "role": "reviews",
+      "root": "repo",
+      "sha256": "062e8df34dea339dec748d38077db9c15e7a76866f0a76564ac40768b30055cc"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/research/proposals/2026-10-09-periodend-adopted.json",
+      "role": "proposals",
+      "root": "repo",
+      "sha256": "510f2ebeff5626c28b62a4e1d11c67e864b5f06133e9f5a07714a08c4217d064"
+    },
+    {
+      "path": "lecture/新手投資講座/industry-map/research/approvals/2026-10-09-b.json",
+      "role": "superseded approval",
+      "root": "repo",
+      "sha256": "23916497c08fee96d116cdac80b0002bc5a24ecdbb26bdcab80b57aed4d1edd0"
+    }
+  ],
+  "identity": "historical-real-full-legacy-pre-scope",
+  "inventory_md_sha256": "41bb4aec293252294667ae0501340e7ab8707e4e7ac212fa996f2940040a3bf1",
+  "inventory_path": "docs/specs/imap/2026-11-14-rs24-fg-input-inventory.json",
+  "inventory_sha256": "d22ce914b8f425c1910b6dec39426fcc40f60046e1dd0828e7093e13fca334ad",
+  "limits": [
+    "歷史 diagnostic；非今日正式／forecast",
+    "其餘19方向分數作frozen比較輸入，未獨立重算",
+    "完整G缺sources[].validUntil；JC-44原生核對未證",
+    "批准只重驗bytes／引用／adopted記錄，不重作P4完整approval gate"
+  ],
+  "producer_commit": "unknown",
+  "release_id": "20261008-0000-989c3048",
+  "rule": {
+    "bands": [
+      [
+        10,
+        8
+      ],
+      [
+        20,
+        12
+      ],
+      [
+        30,
+        16
+      ],
+      [
+        40,
+        20
+      ]
+    ],
+    "comparable": true,
+    "display": "half-away-from-zero:2",
+    "formulas": [
+      "EPS * multiple",
+      "100 * (fairValue / close - 1)",
+      "fairValue / (1 + bandPct / 100)"
+    ],
+    "id": "rs-p4-pe-f",
+    "quality": "anchored",
+    "scope": "PE fairValue/upside, four exact thresholds and scores, selected-row total/rank/sensitivity against frozen peers; no market outcome",
+    "version": "1"
+  },
+  "run_date": "2026-10-09",
+  "schema": "rs.p4-f-input/v1"
+}

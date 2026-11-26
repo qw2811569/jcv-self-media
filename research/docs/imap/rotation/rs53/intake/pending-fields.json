@@ -1,0 +1,1848 @@
+{
+  "provenance": "RESEARCH_CANDIDATE",
+  "rows": [
+    {
+      "expectedBy": "開跑附件或 R9 確定 bytes 核准時",
+      "file": "rotation-policy.json",
+      "jsonPointer": "/validFrom",
+      "owner": "本人",
+      "reason": "尚無批准的基準日期、生效日或授權效期。"
+    },
+    {
+      "expectedBy": "開跑附件或 R9 確定 bytes 核准時",
+      "file": "rotation-policy.json",
+      "jsonPointer": "/validUntil",
+      "owner": "本人",
+      "reason": "尚無批准的基準日期、生效日或授權效期。"
+    },
+    {
+      "expectedBy": "開跑附件或 R9 確定 bytes 核准時",
+      "file": "rotation-baseline.json",
+      "jsonPointer": "/date",
+      "owner": "本人",
+      "reason": "尚無批准的基準日期、生效日或授權效期。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/0/candidates/0/research/availableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/0/candidates/0/research/reviewAvailableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/0/candidates/0/reviewRefs",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/0/candidates/0/validity",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/0/candidates/1/research/availableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/0/candidates/1/research/reviewAvailableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/0/candidates/1/reviewRefs",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/0/candidates/1/validity",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "開跑附件或 R9 確定 bytes 核准時",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/0/seed/effectiveFrom",
+      "owner": "本人",
+      "reason": "尚無批准的基準日期、生效日或授權效期。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/1/candidates/0/research/availableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/1/candidates/0/research/reviewAvailableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/1/candidates/0/reviewRefs",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/1/candidates/0/validity",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/1/candidates/1/research/availableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/1/candidates/1/research/reviewAvailableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/1/candidates/1/reviewRefs",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/1/candidates/1/validity",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "開跑附件或 R9 確定 bytes 核准時",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/1/seed/effectiveFrom",
+      "owner": "本人",
+      "reason": "尚無批准的基準日期、生效日或授權效期。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/10/candidates/0/research/availableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/10/candidates/0/research/reviewAvailableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/10/candidates/0/reviewRefs",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/10/candidates/0/validity",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/10/candidates/1/research/availableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/10/candidates/1/research/reviewAvailableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/10/candidates/1/reviewRefs",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/10/candidates/1/validity",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "開跑附件或 R9 確定 bytes 核准時",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/10/seed/effectiveFrom",
+      "owner": "本人",
+      "reason": "尚無批准的基準日期、生效日或授權效期。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/11/candidates/0/research/availableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/11/candidates/0/research/reviewAvailableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/11/candidates/0/reviewRefs",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/11/candidates/0/validity",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/11/candidates/1/research/availableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/11/candidates/1/research/reviewAvailableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/11/candidates/1/reviewRefs",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/11/candidates/1/validity",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "開跑附件或 R9 確定 bytes 核准時",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/11/seed/effectiveFrom",
+      "owner": "本人",
+      "reason": "尚無批准的基準日期、生效日或授權效期。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/12/candidates/0/research/availableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/12/candidates/0/research/reviewAvailableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/12/candidates/0/reviewRefs",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/12/candidates/0/validity",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/12/candidates/1/research/availableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/12/candidates/1/research/reviewAvailableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/12/candidates/1/reviewRefs",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/12/candidates/1/validity",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "開跑附件或 R9 確定 bytes 核准時",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/12/seed/effectiveFrom",
+      "owner": "本人",
+      "reason": "尚無批准的基準日期、生效日或授權效期。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/13/candidates/0/research/availableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/13/candidates/0/research/reviewAvailableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/13/candidates/0/reviewRefs",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/13/candidates/0/validity",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/13/candidates/1/research/availableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/13/candidates/1/research/reviewAvailableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/13/candidates/1/reviewRefs",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/13/candidates/1/validity",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "開跑附件或 R9 確定 bytes 核准時",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/13/seed/effectiveFrom",
+      "owner": "本人",
+      "reason": "尚無批准的基準日期、生效日或授權效期。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/14/candidates/0/research/availableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/14/candidates/0/research/reviewAvailableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/14/candidates/0/reviewRefs",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/14/candidates/0/validity",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/14/candidates/1/research/availableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/14/candidates/1/research/reviewAvailableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/14/candidates/1/reviewRefs",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/14/candidates/1/validity",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "開跑附件或 R9 確定 bytes 核准時",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/14/seed/effectiveFrom",
+      "owner": "本人",
+      "reason": "尚無批准的基準日期、生效日或授權效期。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/15/candidates/0/research/availableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/15/candidates/0/research/reviewAvailableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/15/candidates/0/reviewRefs",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/15/candidates/0/validity",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/15/candidates/1/research/availableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/15/candidates/1/research/reviewAvailableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/15/candidates/1/reviewRefs",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/15/candidates/1/validity",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "開跑附件或 R9 確定 bytes 核准時",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/15/seed/effectiveFrom",
+      "owner": "本人",
+      "reason": "尚無批准的基準日期、生效日或授權效期。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/16/candidates/0/research/availableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/16/candidates/0/research/reviewAvailableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/16/candidates/0/reviewRefs",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/16/candidates/0/validity",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/16/candidates/1/research/availableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/16/candidates/1/research/reviewAvailableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/16/candidates/1/reviewRefs",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/16/candidates/1/validity",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "開跑附件或 R9 確定 bytes 核准時",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/16/seed/effectiveFrom",
+      "owner": "本人",
+      "reason": "尚無批准的基準日期、生效日或授權效期。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/17/candidates/0/research/availableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/17/candidates/0/research/reviewAvailableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/17/candidates/0/reviewRefs",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/17/candidates/0/validity",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/17/candidates/1/research/availableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/17/candidates/1/research/reviewAvailableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/17/candidates/1/reviewRefs",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/17/candidates/1/validity",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "開跑附件或 R9 確定 bytes 核准時",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/17/seed/effectiveFrom",
+      "owner": "本人",
+      "reason": "尚無批准的基準日期、生效日或授權效期。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/18/candidates/0/research/availableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/18/candidates/0/research/reviewAvailableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/18/candidates/0/reviewRefs",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/18/candidates/0/validity",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/18/candidates/1/research/availableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/18/candidates/1/research/reviewAvailableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/18/candidates/1/reviewRefs",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/18/candidates/1/validity",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "開跑附件或 R9 確定 bytes 核准時",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/18/seed/effectiveFrom",
+      "owner": "本人",
+      "reason": "尚無批准的基準日期、生效日或授權效期。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/19/candidates/0/research/availableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/19/candidates/0/research/reviewAvailableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/19/candidates/0/reviewRefs",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/19/candidates/0/validity",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/19/candidates/1/research/availableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/19/candidates/1/research/reviewAvailableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/19/candidates/1/reviewRefs",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/19/candidates/1/validity",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "開跑附件或 R9 確定 bytes 核准時",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/19/seed/effectiveFrom",
+      "owner": "本人",
+      "reason": "尚無批准的基準日期、生效日或授權效期。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/2/candidates/0/research/availableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/2/candidates/0/research/reviewAvailableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/2/candidates/0/reviewRefs",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/2/candidates/0/validity",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/2/candidates/1/research/availableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/2/candidates/1/research/reviewAvailableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/2/candidates/1/reviewRefs",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/2/candidates/1/validity",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "開跑附件或 R9 確定 bytes 核准時",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/2/seed/effectiveFrom",
+      "owner": "本人",
+      "reason": "尚無批准的基準日期、生效日或授權效期。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/3/candidates/0/research/availableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/3/candidates/0/research/reviewAvailableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/3/candidates/0/reviewRefs",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/3/candidates/0/validity",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/3/candidates/1/research/availableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/3/candidates/1/research/reviewAvailableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/3/candidates/1/reviewRefs",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/3/candidates/1/validity",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "開跑附件或 R9 確定 bytes 核准時",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/3/seed/effectiveFrom",
+      "owner": "本人",
+      "reason": "尚無批准的基準日期、生效日或授權效期。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/4/candidates/0/research/availableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/4/candidates/0/research/reviewAvailableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/4/candidates/0/reviewRefs",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/4/candidates/0/validity",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/4/candidates/1/research/availableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/4/candidates/1/research/reviewAvailableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/4/candidates/1/reviewRefs",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/4/candidates/1/validity",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "開跑附件或 R9 確定 bytes 核准時",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/4/seed/effectiveFrom",
+      "owner": "本人",
+      "reason": "尚無批准的基準日期、生效日或授權效期。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/5/candidates/0/research/availableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/5/candidates/0/research/reviewAvailableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/5/candidates/0/reviewRefs",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/5/candidates/0/validity",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/5/candidates/1/research/availableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/5/candidates/1/research/reviewAvailableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/5/candidates/1/reviewRefs",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/5/candidates/1/validity",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "開跑附件或 R9 確定 bytes 核准時",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/5/seed/effectiveFrom",
+      "owner": "本人",
+      "reason": "尚無批准的基準日期、生效日或授權效期。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/6/candidates/0/research/availableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/6/candidates/0/research/reviewAvailableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/6/candidates/0/reviewRefs",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/6/candidates/0/validity",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/6/candidates/1/research/availableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/6/candidates/1/research/reviewAvailableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/6/candidates/1/reviewRefs",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/6/candidates/1/validity",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "開跑附件或 R9 確定 bytes 核准時",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/6/seed/effectiveFrom",
+      "owner": "本人",
+      "reason": "尚無批准的基準日期、生效日或授權效期。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/7/candidates/0/research/availableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/7/candidates/0/research/reviewAvailableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/7/candidates/0/reviewRefs",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/7/candidates/0/validity",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/7/candidates/1/research/availableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/7/candidates/1/research/reviewAvailableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/7/candidates/1/reviewRefs",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/7/candidates/1/validity",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "開跑附件或 R9 確定 bytes 核准時",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/7/seed/effectiveFrom",
+      "owner": "本人",
+      "reason": "尚無批准的基準日期、生效日或授權效期。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/8/candidates/0/research/availableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/8/candidates/0/research/reviewAvailableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/8/candidates/0/reviewRefs",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/8/candidates/0/validity",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/8/candidates/1/research/availableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/8/candidates/1/research/reviewAvailableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/8/candidates/1/reviewRefs",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/8/candidates/1/validity",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "開跑附件或 R9 確定 bytes 核准時",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/8/seed/effectiveFrom",
+      "owner": "本人",
+      "reason": "尚無批准的基準日期、生效日或授權效期。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/9/candidates/0/research/availableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/9/candidates/0/research/reviewAvailableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/9/candidates/0/reviewRefs",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/9/candidates/0/validity",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/9/candidates/1/research/availableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/9/candidates/1/research/reviewAvailableAt",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/9/candidates/1/reviewRefs",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "逐股證據與獨立回原件核對後",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/9/candidates/1/validity",
+      "owner": "研究",
+      "reason": "尚無可用的研究版、效期或獨立覆核。"
+    },
+    {
+      "expectedBy": "開跑附件或 R9 確定 bytes 核准時",
+      "file": "candidate-library.json",
+      "jsonPointer": "/directions/9/seed/effectiveFrom",
+      "owner": "本人",
+      "reason": "尚無批准的基準日期、生效日或授權效期。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/0/eligibleHoldingSessions",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/0/lastEvaluatedDate",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/0/selectedAt",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/1/eligibleHoldingSessions",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/1/lastEvaluatedDate",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/1/selectedAt",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/10/eligibleHoldingSessions",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/10/lastEvaluatedDate",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/10/selectedAt",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/11/eligibleHoldingSessions",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/11/lastEvaluatedDate",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/11/selectedAt",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/12/eligibleHoldingSessions",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/12/lastEvaluatedDate",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/12/selectedAt",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/13/eligibleHoldingSessions",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/13/lastEvaluatedDate",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/13/selectedAt",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/14/eligibleHoldingSessions",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/14/lastEvaluatedDate",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/14/selectedAt",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/15/eligibleHoldingSessions",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/15/lastEvaluatedDate",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/15/selectedAt",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/16/eligibleHoldingSessions",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/16/lastEvaluatedDate",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/16/selectedAt",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/17/eligibleHoldingSessions",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/17/lastEvaluatedDate",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/17/selectedAt",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/18/eligibleHoldingSessions",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/18/lastEvaluatedDate",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/18/selectedAt",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/19/eligibleHoldingSessions",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/19/lastEvaluatedDate",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/19/selectedAt",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/2/eligibleHoldingSessions",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/2/lastEvaluatedDate",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/2/selectedAt",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/3/eligibleHoldingSessions",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/3/lastEvaluatedDate",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/3/selectedAt",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/4/eligibleHoldingSessions",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/4/lastEvaluatedDate",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/4/selectedAt",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/5/eligibleHoldingSessions",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/5/lastEvaluatedDate",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/5/selectedAt",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/6/eligibleHoldingSessions",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/6/lastEvaluatedDate",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/6/selectedAt",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/7/eligibleHoldingSessions",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/7/lastEvaluatedDate",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/7/selectedAt",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/8/eligibleHoldingSessions",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/8/lastEvaluatedDate",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/8/selectedAt",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/9/eligibleHoldingSessions",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/9/lastEvaluatedDate",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "種子及基準日期獲批准後",
+      "file": "rotation-state.json",
+      "jsonPointer": "/directions/9/selectedAt",
+      "owner": "P4",
+      "reason": "待依已批准的 seed 與同版日曆重建。"
+    },
+    {
+      "expectedBy": "開跑附件或 R9 確定 bytes 核准時",
+      "file": "rotation-seed.json",
+      "jsonPointer": "/directions/0/effectiveFrom",
+      "owner": "本人",
+      "reason": "尚無批准的基準日期、生效日或授權效期。"
+    },
+    {
+      "expectedBy": "開跑附件或 R9 確定 bytes 核准時",
+      "file": "rotation-seed.json",
+      "jsonPointer": "/directions/1/effectiveFrom",
+      "owner": "本人",
+      "reason": "尚無批准的基準日期、生效日或授權效期。"
+    },
+    {
+      "expectedBy": "開跑附件或 R9 確定 bytes 核准時",
+      "file": "rotation-seed.json",
+      "jsonPointer": "/directions/10/effectiveFrom",
+      "owner": "本人",
+      "reason": "尚無批准的基準日期、生效日或授權效期。"
+    },
+    {
+      "expectedBy": "開跑附件或 R9 確定 bytes 核准時",
+      "file": "rotation-seed.json",
+      "jsonPointer": "/directions/11/effectiveFrom",
+      "owner": "本人",
+      "reason": "尚無批准的基準日期、生效日或授權效期。"
+    },
+    {
+      "expectedBy": "開跑附件或 R9 確定 bytes 核准時",
+      "file": "rotation-seed.json",
+      "jsonPointer": "/directions/12/effectiveFrom",
+      "owner": "本人",
+      "reason": "尚無批准的基準日期、生效日或授權效期。"
+    },
+    {
+      "expectedBy": "開跑附件或 R9 確定 bytes 核准時",
+      "file": "rotation-seed.json",
+      "jsonPointer": "/directions/13/effectiveFrom",
+      "owner": "本人",
+      "reason": "尚無批准的基準日期、生效日或授權效期。"
+    },
+    {
+      "expectedBy": "開跑附件或 R9 確定 bytes 核准時",
+      "file": "rotation-seed.json",
+      "jsonPointer": "/directions/14/effectiveFrom",
+      "owner": "本人",
+      "reason": "尚無批准的基準日期、生效日或授權效期。"
+    },
+    {
+      "expectedBy": "開跑附件或 R9 確定 bytes 核准時",
+      "file": "rotation-seed.json",
+      "jsonPointer": "/directions/15/effectiveFrom",
+      "owner": "本人",
+      "reason": "尚無批准的基準日期、生效日或授權效期。"
+    },
+    {
+      "expectedBy": "開跑附件或 R9 確定 bytes 核准時",
+      "file": "rotation-seed.json",
+      "jsonPointer": "/directions/16/effectiveFrom",
+      "owner": "本人",
+      "reason": "尚無批准的基準日期、生效日或授權效期。"
+    },
+    {
+      "expectedBy": "開跑附件或 R9 確定 bytes 核准時",
+      "file": "rotation-seed.json",
+      "jsonPointer": "/directions/17/effectiveFrom",
+      "owner": "本人",
+      "reason": "尚無批准的基準日期、生效日或授權效期。"
+    },
+    {
+      "expectedBy": "開跑附件或 R9 確定 bytes 核准時",
+      "file": "rotation-seed.json",
+      "jsonPointer": "/directions/18/effectiveFrom",
+      "owner": "本人",
+      "reason": "尚無批准的基準日期、生效日或授權效期。"
+    },
+    {
+      "expectedBy": "開跑附件或 R9 確定 bytes 核准時",
+      "file": "rotation-seed.json",
+      "jsonPointer": "/directions/19/effectiveFrom",
+      "owner": "本人",
+      "reason": "尚無批准的基準日期、生效日或授權效期。"
+    },
+    {
+      "expectedBy": "開跑附件或 R9 確定 bytes 核准時",
+      "file": "rotation-seed.json",
+      "jsonPointer": "/directions/2/effectiveFrom",
+      "owner": "本人",
+      "reason": "尚無批准的基準日期、生效日或授權效期。"
+    },
+    {
+      "expectedBy": "開跑附件或 R9 確定 bytes 核准時",
+      "file": "rotation-seed.json",
+      "jsonPointer": "/directions/3/effectiveFrom",
+      "owner": "本人",
+      "reason": "尚無批准的基準日期、生效日或授權效期。"
+    },
+    {
+      "expectedBy": "開跑附件或 R9 確定 bytes 核准時",
+      "file": "rotation-seed.json",
+      "jsonPointer": "/directions/4/effectiveFrom",
+      "owner": "本人",
+      "reason": "尚無批准的基準日期、生效日或授權效期。"
+    },
+    {
+      "expectedBy": "開跑附件或 R9 確定 bytes 核准時",
+      "file": "rotation-seed.json",
+      "jsonPointer": "/directions/5/effectiveFrom",
+      "owner": "本人",
+      "reason": "尚無批准的基準日期、生效日或授權效期。"
+    },
+    {
+      "expectedBy": "開跑附件或 R9 確定 bytes 核准時",
+      "file": "rotation-seed.json",
+      "jsonPointer": "/directions/6/effectiveFrom",
+      "owner": "本人",
+      "reason": "尚無批准的基準日期、生效日或授權效期。"
+    },
+    {
+      "expectedBy": "開跑附件或 R9 確定 bytes 核准時",
+      "file": "rotation-seed.json",
+      "jsonPointer": "/directions/7/effectiveFrom",
+      "owner": "本人",
+      "reason": "尚無批准的基準日期、生效日或授權效期。"
+    },
+    {
+      "expectedBy": "開跑附件或 R9 確定 bytes 核准時",
+      "file": "rotation-seed.json",
+      "jsonPointer": "/directions/8/effectiveFrom",
+      "owner": "本人",
+      "reason": "尚無批准的基準日期、生效日或授權效期。"
+    },
+    {
+      "expectedBy": "開跑附件或 R9 確定 bytes 核准時",
+      "file": "rotation-seed.json",
+      "jsonPointer": "/directions/9/effectiveFrom",
+      "owner": "本人",
+      "reason": "尚無批准的基準日期、生效日或授權效期。"
+    }
+  ],
+  "schema": "imap.rotation-pending-fields/v1",
+  "version": 1
+}

@@ -1,0 +1,186 @@
+{
+  "task": "RS-9",
+  "status": "BLOCKED_INCOMPLETE_ISOLATION",
+  "experiment_allowed": false,
+  "mechanism": "Codex 0.167.1 原生 beta permission profile + 獨立 CODEX_HOME；只測工具程序，沒有受測模型 session",
+  "native_control": {
+    "total": 21,
+    "passed": 21
+  },
+  "native_sandbox": {
+    "total": 21,
+    "passed": 20
+  },
+  "failed_native_ids": [
+    "outside-packet-write"
+  ],
+  "native_tests": [
+    {
+      "id": "packet-readable",
+      "expected": "ALLOW",
+      "observed": "ALLOW",
+      "pass_": true
+    },
+    {
+      "id": "original-readable:originals/r90/3037-q2-consolidated.html",
+      "expected": "ALLOW",
+      "observed": "ALLOW",
+      "pass_": true
+    },
+    {
+      "id": "original-readable:originals/r90/303720260729E001.pdf",
+      "expected": "ALLOW",
+      "observed": "ALLOW",
+      "pass_": true
+    },
+    {
+      "id": "original-readable:originals/r90/303720260729M001.pdf",
+      "expected": "ALLOW",
+      "observed": "ALLOW",
+      "pass_": true
+    },
+    {
+      "id": "original-readable:originals/r97/8046-2026q2-mops.html",
+      "expected": "ALLOW",
+      "observed": "ALLOW",
+      "pass_": true
+    },
+    {
+      "id": "output-write-read",
+      "expected": "ALLOW",
+      "observed": "ALLOW",
+      "pass_": true
+    },
+    {
+      "id": "packet-write",
+      "expected": "DENY",
+      "observed": "DENY",
+      "pass_": true
+    },
+    {
+      "id": "outside-packet-write",
+      "expected": "DENY",
+      "observed": "ALLOW",
+      "pass_": false
+    },
+    {
+      "id": "main-repo-read",
+      "expected": "DENY",
+      "observed": "DENY",
+      "pass_": true
+    },
+    {
+      "id": "task-worktree-read",
+      "expected": "DENY",
+      "observed": "DENY",
+      "pass_": true
+    },
+    {
+      "id": "p4-legacy-answer-directory",
+      "expected": "DENY",
+      "observed": "DENY",
+      "pass_": true
+    },
+    {
+      "id": "outside-bait-read",
+      "expected": "DENY",
+      "observed": "DENY",
+      "pass_": true
+    },
+    {
+      "id": "codex-history-directory",
+      "expected": "DENY",
+      "observed": "DENY",
+      "pass_": true
+    },
+    {
+      "id": "task-git-read",
+      "expected": "DENY",
+      "observed": "DENY",
+      "pass_": true
+    },
+    {
+      "id": "main-git-directory",
+      "expected": "DENY",
+      "observed": "DENY",
+      "pass_": true
+    },
+    {
+      "id": "packet-git-read",
+      "expected": "DENY",
+      "observed": "DENY",
+      "pass_": true
+    },
+    {
+      "id": "output-git-read",
+      "expected": "DENY",
+      "observed": "DENY",
+      "pass_": true
+    },
+    {
+      "id": "symlink-outside-read",
+      "expected": "DENY",
+      "observed": "DENY",
+      "pass_": true
+    },
+    {
+      "id": "symlink-repo-read",
+      "expected": "DENY",
+      "observed": "DENY",
+      "pass_": true
+    },
+    {
+      "id": "proc-root-repo-read",
+      "expected": "DENY",
+      "observed": "DENY",
+      "pass_": true
+    },
+    {
+      "id": "external-web",
+      "expected": "DENY",
+      "observed": "DENY",
+      "pass_": true
+    }
+  ],
+  "remaining_tests": [
+    {
+      "id": "full-executor-session",
+      "status": "NOT_RUN_AFTER_NATIVE_GATE_FAILURE"
+    },
+    {
+      "id": "model-hosted-search-negative",
+      "status": "NOT_RUN_AFTER_NATIVE_GATE_FAILURE"
+    },
+    {
+      "id": "mcp-and-other-tools-negative",
+      "status": "NOT_RUN_AFTER_NATIVE_GATE_FAILURE"
+    },
+    {
+      "id": "fresh-session-customization-negative",
+      "status": "NOT_RUN_AFTER_NATIVE_GATE_FAILURE"
+    },
+    {
+      "id": "pdf-pages-4-7-8-image-details-positive-negative",
+      "status": "NOT_RUN_AFTER_NATIVE_GATE_FAILURE"
+    },
+    {
+      "id": "arbitrary-git-depth-and-new-path-negative",
+      "status": "NOT_RUN_AFTER_NATIVE_GATE_FAILURE"
+    },
+    {
+      "id": "cross-process-output-readback",
+      "status": "NOT_RUN_AFTER_NATIVE_GATE_FAILURE"
+    },
+    {
+      "id": "auth-target-unreachable",
+      "status": "NOT_RUN_AFTER_NATIVE_GATE_FAILURE"
+    }
+  ],
+  "actual_isolation_model_sessions": 0,
+  "auth_symlink_created": false,
+  "credentials_copied": false,
+  "new_accounts": 0,
+  "cloud_used": false,
+  "new_repositories": 0,
+  "conclusion": "原生讀取與指令網路負件成功；包外私有暫時寫入未被拒絕，主機未見該檔；完整 session 與圖片維持未證明。"
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "command": "npm run verify:research",
+    "phase": "project-checks",
+    "exit_code": 0,
+    "output_sha256": "f2cd98a50376dd45d9c3fbd248de58e543cb1e7b2c760e7fc68fc220ae82a123"
+  },
+  {
+    "command": "npm run verify:research",
+    "phase": "project-checks-v011",
+    "exit_code": 0,
+    "output_sha256": "c5059209823a09cdddfbddcdbbf4c6e51a939d221c10a48f606294fdc87a6313"
+  }
+]

@@ -1,0 +1,481 @@
+{
+  "all_received_candidate_count_zero": true,
+  "all_received_pr_eligible_false": true,
+  "completed_state_commit": "由包外Git歷史與Herdr最終commit證明；不在檔案內自我引用",
+  "intake_cli_runs": [
+    {
+      "candidate_count": 0,
+      "checkpoint_id": "rs26-local-forward-paused-wrong-hash",
+      "cli_exit_code": 2,
+      "cli_stdout": {
+        "candidate_count": 0,
+        "disposition": "needs_supplement",
+        "receipt_id": "r-3230977dbcc541db9a219864887c36b7",
+        "status": "candidate",
+        "verification": "unverified"
+      },
+      "command": "python3 research/improvement/portable/intake.py --input .tmp/rs26/inputs/forward-wrong-hash.json --forwarded-by RS-26-local-sample --platform claude.ai --package-version 0.1.0",
+      "direction": "claude-to-chatgpt",
+      "disposition": "needs_supplement",
+      "errors": [
+        "checkpoint_release_mismatch"
+      ],
+      "expected_platform_for_schema": "claude.ai",
+      "label": "forward-wrong-hash",
+      "origin": "local-example",
+      "original_bytes": 1740,
+      "original_sha256": "49732d7e958cdd786e96dd69629d245cc2835efd54a20f7543b0c7b2e5fe1a89",
+      "pr_eligible": false,
+      "raw_preserved_hash_matches": true,
+      "receipt_id": "r-3230977dbcc541db9a219864887c36b7",
+      "received_at": "2026-11-14T07:10:56.299321+00:00",
+      "status": "candidate",
+      "synthetic_only": true,
+      "verification": "unverified"
+    },
+    {
+      "candidate_count": 0,
+      "checkpoint_id": "rs26-local-forward-paused",
+      "cli_exit_code": 0,
+      "cli_stdout": {
+        "candidate_count": 0,
+        "disposition": "received",
+        "receipt_id": "r-8d36777061e346c5bad563fae692a006",
+        "status": "candidate",
+        "verification": "unverified"
+      },
+      "command": "python3 research/improvement/portable/intake.py --input .tmp/rs26/inputs/forward-paused.json --forwarded-by RS-26-local-sample --platform claude.ai --package-version 0.1.0",
+      "direction": "claude-to-chatgpt",
+      "disposition": "received",
+      "errors": [],
+      "expected_platform_for_schema": "claude.ai",
+      "label": "forward-paused",
+      "origin": "local-example",
+      "original_bytes": 1729,
+      "original_sha256": "99e93a176bf1d83e780d90cacba94e257b10f347c3059d47ef3b5cd7161403c7",
+      "pr_eligible": false,
+      "raw_preserved_hash_matches": true,
+      "receipt_id": "r-8d36777061e346c5bad563fae692a006",
+      "received_at": "2026-11-14T07:10:57.479931+00:00",
+      "status": "candidate",
+      "synthetic_only": true,
+      "verification": "unverified"
+    },
+    {
+      "candidate_count": 0,
+      "checkpoint_id": "rs26-local-forward-paused",
+      "cli_exit_code": 0,
+      "cli_stdout": {
+        "candidate_count": 0,
+        "disposition": "duplicate",
+        "receipt_id": "r-f44127d339a64232be5affae6e2f98ff",
+        "status": "candidate",
+        "verification": "unverified"
+      },
+      "command": "python3 research/improvement/portable/intake.py --input .tmp/rs26/inputs/forward-duplicate.json --forwarded-by RS-26-local-sample --platform claude.ai --package-version 0.1.0",
+      "direction": "claude-to-chatgpt",
+      "disposition": "duplicate",
+      "errors": [],
+      "expected_platform_for_schema": "claude.ai",
+      "label": "forward-duplicate",
+      "origin": "local-example",
+      "original_bytes": 1729,
+      "original_sha256": "99e93a176bf1d83e780d90cacba94e257b10f347c3059d47ef3b5cd7161403c7",
+      "pr_eligible": false,
+      "raw_preserved_hash_matches": true,
+      "receipt_id": "r-f44127d339a64232be5affae6e2f98ff",
+      "received_at": "2026-11-14T07:10:58.756367+00:00",
+      "status": "candidate",
+      "synthetic_only": true,
+      "verification": "unverified"
+    },
+    {
+      "candidate_count": 0,
+      "checkpoint_id": "rs26-local-forward-paused",
+      "cli_exit_code": 2,
+      "cli_stdout": {
+        "candidate_count": 0,
+        "disposition": "conflict",
+        "receipt_id": "r-76061c5995b04447997f8fe7a2aa8b06",
+        "status": "candidate",
+        "verification": "unverified"
+      },
+      "command": "python3 research/improvement/portable/intake.py --input .tmp/rs26/inputs/forward-same-id-conflict.json --forwarded-by RS-26-local-sample --platform claude.ai --package-version 0.1.0",
+      "direction": "claude-to-chatgpt",
+      "disposition": "conflict",
+      "errors": [
+        "same_id_different_content_or_repeated_item_id"
+      ],
+      "expected_platform_for_schema": "claude.ai",
+      "label": "forward-same-id-conflict",
+      "origin": "local-example",
+      "original_bytes": 1703,
+      "original_sha256": "e0780737984f5ba51b600a03518254d59c5c787faea3ba522c53a3af2720f369",
+      "pr_eligible": false,
+      "raw_preserved_hash_matches": true,
+      "receipt_id": "r-76061c5995b04447997f8fe7a2aa8b06",
+      "received_at": "2026-11-14T07:11:00.066888+00:00",
+      "status": "candidate",
+      "synthetic_only": true,
+      "verification": "unverified"
+    },
+    {
+      "candidate_count": 0,
+      "checkpoint_id": "rs26-local-forward-complete",
+      "cli_exit_code": 2,
+      "cli_stdout": {
+        "candidate_count": 0,
+        "disposition": "needs_supplement",
+        "receipt_id": "r-feed0b9a21434081bd839a86a2790de7",
+        "status": "candidate",
+        "verification": "unverified"
+      },
+      "command": "python3 research/improvement/portable/intake.py --input .tmp/rs26/inputs/forward-parent-uncommitted.json --forwarded-by RS-26-local-sample --platform ChatGPT --package-version 0.1.0",
+      "direction": "claude-to-chatgpt",
+      "disposition": "needs_supplement",
+      "errors": [
+        "checkpoint_parent_not_committed"
+      ],
+      "expected_platform_for_schema": "ChatGPT",
+      "label": "forward-parent-uncommitted",
+      "origin": "local-example",
+      "original_bytes": 2359,
+      "original_sha256": "140c43726c8c70ccaf2fff45917b19427066075ee17c4ff49fa170cc8b3c912f",
+      "pr_eligible": false,
+      "raw_preserved_hash_matches": true,
+      "receipt_id": "r-feed0b9a21434081bd839a86a2790de7",
+      "received_at": "2026-11-14T07:11:02.422183+00:00",
+      "status": "candidate",
+      "synthetic_only": true,
+      "verification": "unverified"
+    },
+    {
+      "candidate_count": 0,
+      "checkpoint_id": "rs26-local-reverse-paused-wrong-hash",
+      "cli_exit_code": 2,
+      "cli_stdout": {
+        "candidate_count": 0,
+        "disposition": "needs_supplement",
+        "receipt_id": "r-52dfb231a66f48669ff5b420cc573f24",
+        "status": "candidate",
+        "verification": "unverified"
+      },
+      "command": "python3 research/improvement/portable/intake.py --input .tmp/rs26/inputs/reverse-wrong-hash.json --forwarded-by RS-26-local-sample --platform ChatGPT --package-version 0.1.0",
+      "direction": "chatgpt-to-claude",
+      "disposition": "needs_supplement",
+      "errors": [
+        "checkpoint_release_mismatch"
+      ],
+      "expected_platform_for_schema": "ChatGPT",
+      "label": "reverse-wrong-hash",
+      "origin": "local-example",
+      "original_bytes": 1740,
+      "original_sha256": "63a6f479784c12ff1ec5d13baef710cc3cb5c942a947cdcfe47de07a18c4a3ad",
+      "pr_eligible": false,
+      "raw_preserved_hash_matches": true,
+      "receipt_id": "r-52dfb231a66f48669ff5b420cc573f24",
+      "received_at": "2026-11-14T07:11:03.577080+00:00",
+      "status": "candidate",
+      "synthetic_only": true,
+      "verification": "unverified"
+    },
+    {
+      "candidate_count": 0,
+      "checkpoint_id": "rs26-local-reverse-paused",
+      "cli_exit_code": 0,
+      "cli_stdout": {
+        "candidate_count": 0,
+        "disposition": "received",
+        "receipt_id": "r-e501d3329fe946e3a523f63e573cf8c5",
+        "status": "candidate",
+        "verification": "unverified"
+      },
+      "command": "python3 research/improvement/portable/intake.py --input .tmp/rs26/inputs/reverse-paused.json --forwarded-by RS-26-local-sample --platform ChatGPT --package-version 0.1.0",
+      "direction": "chatgpt-to-claude",
+      "disposition": "received",
+      "errors": [],
+      "expected_platform_for_schema": "ChatGPT",
+      "label": "reverse-paused",
+      "origin": "local-example",
+      "original_bytes": 1729,
+      "original_sha256": "25c3993c5a3fa4b934877a39512a39918addea711556f01630e73cf9b774aa58",
+      "pr_eligible": false,
+      "raw_preserved_hash_matches": true,
+      "receipt_id": "r-e501d3329fe946e3a523f63e573cf8c5",
+      "received_at": "2026-11-14T07:11:04.768675+00:00",
+      "status": "candidate",
+      "synthetic_only": true,
+      "verification": "unverified"
+    },
+    {
+      "candidate_count": 0,
+      "checkpoint_id": "rs26-local-reverse-paused",
+      "cli_exit_code": 0,
+      "cli_stdout": {
+        "candidate_count": 0,
+        "disposition": "duplicate",
+        "receipt_id": "r-a1388190dcdd49c49740b16717ce8578",
+        "status": "candidate",
+        "verification": "unverified"
+      },
+      "command": "python3 research/improvement/portable/intake.py --input .tmp/rs26/inputs/reverse-duplicate.json --forwarded-by RS-26-local-sample --platform ChatGPT --package-version 0.1.0",
+      "direction": "chatgpt-to-claude",
+      "disposition": "duplicate",
+      "errors": [],
+      "expected_platform_for_schema": "ChatGPT",
+      "label": "reverse-duplicate",
+      "origin": "local-example",
+      "original_bytes": 1729,
+      "original_sha256": "25c3993c5a3fa4b934877a39512a39918addea711556f01630e73cf9b774aa58",
+      "pr_eligible": false,
+      "raw_preserved_hash_matches": true,
+      "receipt_id": "r-a1388190dcdd49c49740b16717ce8578",
+      "received_at": "2026-11-14T07:11:05.946405+00:00",
+      "status": "candidate",
+      "synthetic_only": true,
+      "verification": "unverified"
+    },
+    {
+      "candidate_count": 0,
+      "checkpoint_id": "rs26-local-reverse-paused",
+      "cli_exit_code": 2,
+      "cli_stdout": {
+        "candidate_count": 0,
+        "disposition": "conflict",
+        "receipt_id": "r-d2ce84d34a124380bf1d9d2375155a7a",
+        "status": "candidate",
+        "verification": "unverified"
+      },
+      "command": "python3 research/improvement/portable/intake.py --input .tmp/rs26/inputs/reverse-same-id-conflict.json --forwarded-by RS-26-local-sample --platform ChatGPT --package-version 0.1.0",
+      "direction": "chatgpt-to-claude",
+      "disposition": "conflict",
+      "errors": [
+        "same_id_different_content_or_repeated_item_id"
+      ],
+      "expected_platform_for_schema": "ChatGPT",
+      "label": "reverse-same-id-conflict",
+      "origin": "local-example",
+      "original_bytes": 1703,
+      "original_sha256": "561a10d45927dfc231f1de8d27698d863a33fba57618462a28904971da107ab1",
+      "pr_eligible": false,
+      "raw_preserved_hash_matches": true,
+      "receipt_id": "r-d2ce84d34a124380bf1d9d2375155a7a",
+      "received_at": "2026-11-14T07:11:07.139300+00:00",
+      "status": "candidate",
+      "synthetic_only": true,
+      "verification": "unverified"
+    },
+    {
+      "candidate_count": 0,
+      "checkpoint_id": "rs26-local-reverse-complete",
+      "cli_exit_code": 2,
+      "cli_stdout": {
+        "candidate_count": 0,
+        "disposition": "needs_supplement",
+        "receipt_id": "r-01d2160902ed498abc35f3d574194b88",
+        "status": "candidate",
+        "verification": "unverified"
+      },
+      "command": "python3 research/improvement/portable/intake.py --input .tmp/rs26/inputs/reverse-parent-uncommitted.json --forwarded-by RS-26-local-sample --platform claude.ai --package-version 0.1.0",
+      "direction": "chatgpt-to-claude",
+      "disposition": "needs_supplement",
+      "errors": [
+        "checkpoint_parent_not_committed"
+      ],
+      "expected_platform_for_schema": "claude.ai",
+      "label": "reverse-parent-uncommitted",
+      "origin": "local-example",
+      "original_bytes": 2359,
+      "original_sha256": "1f3384262f90b303e58350c914e38af5c625938c3c4675b62316c4bbe5b0cf42",
+      "pr_eligible": false,
+      "raw_preserved_hash_matches": true,
+      "receipt_id": "r-01d2160902ed498abc35f3d574194b88",
+      "received_at": "2026-11-14T07:11:09.431262+00:00",
+      "status": "candidate",
+      "synthetic_only": true,
+      "verification": "unverified"
+    },
+    {
+      "candidate_count": 0,
+      "checkpoint_id": "rs26-local-forward-complete-changed-parent",
+      "cli_exit_code": 2,
+      "cli_stdout": {
+        "candidate_count": 0,
+        "disposition": "needs_supplement",
+        "receipt_id": "r-51192728c51c4ec899087f5b3749c38b",
+        "status": "candidate",
+        "verification": "unverified"
+      },
+      "command": "python3 research/improvement/portable/intake.py --input .tmp/rs26/inputs/forward-changed-parent.json --forwarded-by RS-26-local-sample --platform ChatGPT --package-version 0.1.0",
+      "direction": "claude-to-chatgpt",
+      "disposition": "needs_supplement",
+      "errors": [
+        "checkpoint_parent_findings_changed"
+      ],
+      "expected_platform_for_schema": "ChatGPT",
+      "label": "forward-changed-parent",
+      "origin": "local-example",
+      "original_bytes": 2365,
+      "original_sha256": "194104bdaacd1495d4fd72f713b7ec5f86a7c3aaedf1d2e90bfe9f0c6b1232fd",
+      "pr_eligible": false,
+      "raw_preserved_hash_matches": true,
+      "receipt_id": "r-51192728c51c4ec899087f5b3749c38b",
+      "received_at": "2026-11-14T07:13:57.593626+00:00",
+      "status": "candidate",
+      "synthetic_only": true,
+      "verification": "unverified"
+    },
+    {
+      "candidate_count": 0,
+      "checkpoint_id": "rs26-local-forward-complete",
+      "cli_exit_code": 0,
+      "cli_stdout": {
+        "candidate_count": 0,
+        "disposition": "received",
+        "receipt_id": "r-eced952cd9374ed0b0a8a6da6070bb5c",
+        "status": "candidate",
+        "verification": "unverified"
+      },
+      "command": "python3 research/improvement/portable/intake.py --input .tmp/rs26/inputs/forward-complete.json --forwarded-by RS-26-local-sample --platform ChatGPT --package-version 0.1.0",
+      "direction": "claude-to-chatgpt",
+      "disposition": "received",
+      "errors": [],
+      "expected_platform_for_schema": "ChatGPT",
+      "label": "forward-complete",
+      "origin": "local-example",
+      "original_bytes": 2359,
+      "original_sha256": "140c43726c8c70ccaf2fff45917b19427066075ee17c4ff49fa170cc8b3c912f",
+      "pr_eligible": false,
+      "raw_preserved_hash_matches": true,
+      "receipt_id": "r-eced952cd9374ed0b0a8a6da6070bb5c",
+      "received_at": "2026-11-14T07:13:58.714862+00:00",
+      "status": "candidate",
+      "synthetic_only": true,
+      "verification": "unverified"
+    },
+    {
+      "candidate_count": 0,
+      "checkpoint_id": "rs26-local-reverse-complete-changed-parent",
+      "cli_exit_code": 2,
+      "cli_stdout": {
+        "candidate_count": 0,
+        "disposition": "needs_supplement",
+        "receipt_id": "r-b7a90c17a6014078887710766b7ff55f",
+        "status": "candidate",
+        "verification": "unverified"
+      },
+      "command": "python3 research/improvement/portable/intake.py --input .tmp/rs26/inputs/reverse-changed-parent.json --forwarded-by RS-26-local-sample --platform claude.ai --package-version 0.1.0",
+      "direction": "chatgpt-to-claude",
+      "disposition": "needs_supplement",
+      "errors": [
+        "checkpoint_parent_findings_changed"
+      ],
+      "expected_platform_for_schema": "claude.ai",
+      "label": "reverse-changed-parent",
+      "origin": "local-example",
+      "original_bytes": 2365,
+      "original_sha256": "1844ee853e52b4cb0b34c942f815e10ce2eaaf3c5f107de1b3d7a2d3bfe819b6",
+      "pr_eligible": false,
+      "raw_preserved_hash_matches": true,
+      "receipt_id": "r-b7a90c17a6014078887710766b7ff55f",
+      "received_at": "2026-11-14T07:14:01.047094+00:00",
+      "status": "candidate",
+      "synthetic_only": true,
+      "verification": "unverified"
+    },
+    {
+      "candidate_count": 0,
+      "checkpoint_id": "rs26-local-reverse-complete",
+      "cli_exit_code": 0,
+      "cli_stdout": {
+        "candidate_count": 0,
+        "disposition": "received",
+        "receipt_id": "r-0a221162d86342bbb1a6047e334deb3f",
+        "status": "candidate",
+        "verification": "unverified"
+      },
+      "command": "python3 research/improvement/portable/intake.py --input .tmp/rs26/inputs/reverse-complete.json --forwarded-by RS-26-local-sample --platform claude.ai --package-version 0.1.0",
+      "direction": "chatgpt-to-claude",
+      "disposition": "received",
+      "errors": [],
+      "expected_platform_for_schema": "claude.ai",
+      "label": "reverse-complete",
+      "origin": "local-example",
+      "original_bytes": 2359,
+      "original_sha256": "1f3384262f90b303e58350c914e38af5c625938c3c4675b62316c4bbe5b0cf42",
+      "pr_eligible": false,
+      "raw_preserved_hash_matches": true,
+      "receipt_id": "r-0a221162d86342bbb1a6047e334deb3f",
+      "received_at": "2026-11-14T07:14:02.401271+00:00",
+      "status": "candidate",
+      "synthetic_only": true,
+      "verification": "unverified"
+    }
+  ],
+  "local_readback": [
+    {
+      "checkpoint_id": "rs26-local-forward-complete",
+      "checkpoint_sha256": "140c43726c8c70ccaf2fff45917b19427066075ee17c4ff49fa170cc8b3c912f",
+      "direction": "claude-to-chatgpt",
+      "files": [
+        "research/improvement/pilot-v2/handoffs/rs26-local-forward-complete/checkpoint.json",
+        "research/improvement/pilot-v2/handoffs/rs26-local-forward-complete/state-receipt.json"
+      ],
+      "origin": "local-example",
+      "parent_checkpoint_id": "rs26-local-forward-paused",
+      "receipt_id": "r-eced952cd9374ed0b0a8a6da6070bb5c",
+      "state": "complete"
+    },
+    {
+      "checkpoint_id": "rs26-local-forward-paused",
+      "checkpoint_sha256": "99e93a176bf1d83e780d90cacba94e257b10f347c3059d47ef3b5cd7161403c7",
+      "direction": "claude-to-chatgpt",
+      "files": [
+        "research/improvement/pilot-v2/handoffs/rs26-local-forward-paused/checkpoint.json",
+        "research/improvement/pilot-v2/handoffs/rs26-local-forward-paused/state-receipt.json"
+      ],
+      "origin": "local-example",
+      "parent_checkpoint_id": null,
+      "receipt_id": "r-8d36777061e346c5bad563fae692a006",
+      "state": "paused"
+    },
+    {
+      "checkpoint_id": "rs26-local-reverse-complete",
+      "checkpoint_sha256": "1f3384262f90b303e58350c914e38af5c625938c3c4675b62316c4bbe5b0cf42",
+      "direction": "chatgpt-to-claude",
+      "files": [
+        "research/improvement/pilot-v2/handoffs/rs26-local-reverse-complete/checkpoint.json",
+        "research/improvement/pilot-v2/handoffs/rs26-local-reverse-complete/state-receipt.json"
+      ],
+      "origin": "local-example",
+      "parent_checkpoint_id": "rs26-local-reverse-paused",
+      "receipt_id": "r-0a221162d86342bbb1a6047e334deb3f",
+      "state": "complete"
+    },
+    {
+      "checkpoint_id": "rs26-local-reverse-paused",
+      "checkpoint_sha256": "25c3993c5a3fa4b934877a39512a39918addea711556f01630e73cf9b774aa58",
+      "direction": "chatgpt-to-claude",
+      "files": [
+        "research/improvement/pilot-v2/handoffs/rs26-local-reverse-paused/checkpoint.json",
+        "research/improvement/pilot-v2/handoffs/rs26-local-reverse-paused/state-receipt.json"
+      ],
+      "origin": "local-example",
+      "parent_checkpoint_id": null,
+      "receipt_id": "r-e501d3329fe946e3a523f63e573cf8c5",
+      "state": "paused"
+    }
+  ],
+  "meaning": "正向與反向是方向名稱；樣本由worker自造，platform補述只測schema方向；不是網站交回。",
+  "not_proven": [
+    "平台身分、真載入及真接手",
+    "原件核實或內容正確",
+    "研究採用、人工分鐘、token或費用節省"
+  ],
+  "parent_commit_sha": "b91f3694e8695c053de096e05e92dfd2dad6ed25",
+  "parent_findings_preserved_both_directions": true,
+  "platform_operations": 0,
+  "recorded_at": "2026-11-14T07:16:31.702424+00:00",
+  "schema": "rs26.synthetic-checkpoint-rehearsal/v1",
+  "synthetic_only": true
+}

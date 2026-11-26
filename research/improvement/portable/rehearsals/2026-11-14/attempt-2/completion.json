@@ -1,0 +1,13 @@
+{
+  "ended_at": "2026-11-13T17:39:50.025301+00:00",
+  "elapsed_seconds": 28.29210537399922,
+  "exit_code": 0,
+  "timed_out": false,
+  "trace_sha256": "9a199a0e6539203b6da01add92c640af69207b005afda6c3ea387babf64e1724",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "final_packet": {
+    "instructions.txt": "c47f4f211b709379b6aca16aac3684b1310bc624bd688b938566ddbbd84cd480",
+    "knowledge.md": "08236545b1573c765a4c7861c869a269a836d2ac908e91533f0106a1c97b239d"
+  },
+  "output_files": []
+}

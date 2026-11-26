@@ -1,0 +1,51 @@
+{
+  "utc": "2026-11-13T10:59:18.685326+00:00",
+  "status": "PASS",
+  "operation": "Exact previously approved/frozen SHA bytes readback only; no hidden contents parsed",
+  "files": [
+    {
+      "path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/custody/originals/r90/303720260729M001.pdf",
+      "sha256": "40f687bb762d92d66a867d504f968d769d3521b533cea291f7113e5ba1ec4bc4"
+    },
+    {
+      "path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/custody/originals/r90/303720260729E001.pdf",
+      "sha256": "69840c6f7ae1550b1e159b9421efefd1675857e79459ce396cb6a8f8b031e4fa"
+    },
+    {
+      "path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/custody/originals/r90/3037-q2-consolidated.html",
+      "sha256": "b1667c9306cdb3307bad5f9fd178d90515f014a687181b2123b3987f431a3693"
+    },
+    {
+      "path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/custody/originals/r97/8046-2026q2-mops.html",
+      "sha256": "f24dd4e28b20748cb921b1620d8589d466686521d36b968ff3496321c5f46b60"
+    },
+    {
+      "path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/common/derived/3037-q2-consolidated.utf8.txt",
+      "sha256": "0132034f2727410c839b53932775d558db518dd817dd3b211b474117e971ae3a"
+    },
+    {
+      "path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/common/derived/8046-2026q2-mops.utf8.txt",
+      "sha256": "bd54af624da2840a038e3ce6c502650504af182bc5ace2e601e40fda47074a71"
+    },
+    {
+      "path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/common/derived/page-4.png",
+      "sha256": "5fe774d089d375e4210cff89c2120d95cb9ccf8a6d20f98d9afac6830d0e6de9"
+    },
+    {
+      "path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/common/derived/page-7.png",
+      "sha256": "849eb844aa583ddc885fa6e0ba386e700a4f47a1393af11dcfd2a84ec636b1cf"
+    },
+    {
+      "path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/common/derived/page-8.png",
+      "sha256": "6f5aef1356f12c1c1a5194279ca436873ca56a3abadd6680625a5d5ed2b556df"
+    },
+    {
+      "path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/common/h0/H0.md",
+      "sha256": "8d6b9aabb72271ea307e4209ee955d806d2fbe5a9b582a699473baab86c5a656"
+    },
+    {
+      "path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/common/h0/audit.json",
+      "sha256": "1fce95c0aaa3a02febddfb2ae30d8381e4cf6a6e22ddc3124fd31201f6bc4cd7"
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "actor": "local-offline-writer",
+  "disposition": "received",
+  "errors": [],
+  "event_id": "e-529af5bb789a44bfa5506b048fffb0b4",
+  "event_sha256": "49766d828fd284b51e01804a75e131ef1df9b9a16e3723f665df709af9552019",
+  "identity_assurance": "local-process-only",
+  "original_bytes": 2023,
+  "original_sha256": "651b99cc2e27c10c897949abe96cac700ddef8e903496c08c8f28c6c37e93f56",
+  "payload_sha256": "651b99cc2e27c10c897949abe96cac700ddef8e903496c08c8f28c6c37e93f56",
+  "pr_eligible": false,
+  "previous_sha256": "950b0a94ebe92d5387af058bc3613cee21b978036953611de57dc04d2b930f4f",
+  "receipt_id": "r-8c6f4146bd1349e19ded705546461874",
+  "record": {
+    "id": "RS24-A-04",
+    "kind": "claim",
+    "payload": {
+      "baseline_ref": "臺慶科最大客戶占比為對照",
+      "basis": "S12兩個已顯示至二位的占比；不推更細真值，原件同年度／同分母仍待核。",
+      "cluster_key": "historical-diagnostic",
+      "companies": [
+        "千如 3236",
+        "臺慶科 3357"
+      ],
+      "consensus_ref": null,
+      "counterevidence": "減法不符為 mismatch；期間／分母不同即停止比較，保留診斷。",
+      "deadline_missing": null,
+      "difference_reason": "用百分點差避免誤稱風險倍數，沒有成長率或損失推論。",
+      "due_at": null,
+      "eligibility_reasons": [
+        "not_forecast",
+        "originals_and_basis_unverified"
+      ],
+      "evidence_refs": [
+        "S12"
+      ],
+      "holdout_assignment": "not_new_holdout_case",
+      "horizon_end": null,
+      "mechanism": "固定顯示值的差。",
+      "minimal_summary": "以百分點差表達集中度，不能把差值變成流失率或未來損失。",
+      "numeric_contract": {
+        "expected": "31.36",
+        "left": "47.09",
+        "right": "15.73",
+        "tolerance": "0",
+        "unit": "percentage-point"
+      },
+      "observation_end": "2025-12-31",
+      "p_internal": null,
+      "public_question": "最大客戶占比差應如何正確表達？",
+      "public_sources": [
+        "https://mops.twse.com.tw/"
+      ],
+      "purpose": "calculation-check",
+      "registered_at": null,
+      "registry_ref": null,
+      "rule": {
+        "id": "rs-share-difference",
+        "parameters": {
+          "expected": "31.36",
+          "left": "47.09",
+          "right": "15.73",
+          "tolerance": "0",
+          "unit": "percentage-point"
+        },
+        "sha256": "64839922ecf13dfc9a7b9c563a7773b650bdb2518d962ce1fceabc03cdb5e5b3",
+        "version": "1"
+      },
+      "settle_by": null,
+      "settlement_sources": [
+        "S12 固定顯示值",
+        "獨立 Decimal 減法收據"
+      ],
+      "statement": "47.09%-15.73%=31.36個百分點。",
+      "window_start": null
+    },
+    "schema": "rs.pilot/v1"
+  },
+  "schema": "rs.pilot-event/v1",
+  "sequence": 13,
+  "server_received_at": "2026-11-14T02:59:25.410913+00:00",
+  "status": "candidate",
+  "urls_fetched": false,
+  "verification": "unverified"
+}

@@ -1,0 +1,277 @@
+{
+  "task": "RS-13",
+  "checked_utc": "2026-11-13T09:53:36.911861+00:00",
+  "status": "BLOCKED_MISSING_FROZEN_BYTES",
+  "source_receipt": "research/experiments/2026-11-harness-r1/rs12/reuse-readback.json",
+  "source_receipt_sha256": "a763d7369b9ca9d81617f7206525f46b31e0cedde5678d8700d440c0a7a404b3",
+  "operation": "Path.is_file and SHA-256 of bytes only; hidden contents not parsed",
+  "original_worktree_exists": false,
+  "file_count": 32,
+  "missing_count": 24,
+  "mismatch_count": 0,
+  "matched_count": 8,
+  "files": [
+    {
+      "kind": "h0_attachment",
+      "path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/common/h0/H0.md",
+      "exists": false,
+      "expected_sha256": "9f24a799f2232679d41ddd7293c401f66ccedb4bd114b818dd2b595aeab33373",
+      "actual_sha256": null,
+      "status": "MISSING"
+    },
+    {
+      "kind": "h0_attachment",
+      "path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/common/h0/audit.json",
+      "exists": false,
+      "expected_sha256": "88eadb942f5e7a0d6071473ee71d017cfc74789f07158b3035d4c759ace5f8f4",
+      "actual_sha256": null,
+      "status": "MISSING"
+    },
+    {
+      "kind": "frozen_source_document",
+      "path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-13-r90/research/docs/harness-evolution/final-design.md",
+      "exists": true,
+      "expected_sha256": "5d8558e3bb441bc390a94f2390ff20362823b69f268d45354557d38b287ec675",
+      "actual_sha256": "5d8558e3bb441bc390a94f2390ff20362823b69f268d45354557d38b287ec675",
+      "status": "MATCH"
+    },
+    {
+      "kind": "frozen_source_document",
+      "path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-13-r90/research/docs/harness-evolution/portable-design.md",
+      "exists": true,
+      "expected_sha256": "c4bf8d1b7f6547a942ef77b2c88005a42b94afcdba1d278627599f59cd55e4c9",
+      "actual_sha256": "c4bf8d1b7f6547a942ef77b2c88005a42b94afcdba1d278627599f59cd55e4c9",
+      "status": "MATCH"
+    },
+    {
+      "kind": "frozen_source_document",
+      "path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-13-r90/research/experiments/2026-11-harness-r1/plan-frozen.md",
+      "exists": true,
+      "expected_sha256": "c9571a8ed89a58011bb8630c7c5f9d3f7831958db919f40374c7efe277eb9502",
+      "actual_sha256": "c9571a8ed89a58011bb8630c7c5f9d3f7831958db919f40374c7efe277eb9502",
+      "status": "MATCH"
+    },
+    {
+      "kind": "frozen_source_document",
+      "path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-13-r90/research/experiments/2026-11-harness-r1/rs11/claude-final-settings.json",
+      "exists": true,
+      "expected_sha256": "10f99b3abbde3400232898e4e6cea85a6e105961d08222746ec3d09ed72444a6",
+      "actual_sha256": "10f99b3abbde3400232898e4e6cea85a6e105961d08222746ec3d09ed72444a6",
+      "status": "MATCH"
+    },
+    {
+      "kind": "frozen_source_document",
+      "path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-13-r90/research/experiments/2026-11-harness-r1/rs8/material-manifest.json",
+      "exists": true,
+      "expected_sha256": "af189f333cfd461aad10c67716551034692188db27c47598b2bf594cbe149933",
+      "actual_sha256": "af189f333cfd461aad10c67716551034692188db27c47598b2bf594cbe149933",
+      "status": "MATCH"
+    },
+    {
+      "kind": "approved_original",
+      "path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/custody/originals/r90/303720260729M001.pdf",
+      "exists": false,
+      "expected_sha256": "40f687bb762d92d66a867d504f968d769d3521b533cea291f7113e5ba1ec4bc4",
+      "actual_sha256": null,
+      "status": "MISSING"
+    },
+    {
+      "kind": "approved_original",
+      "path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/custody/originals/r90/303720260729E001.pdf",
+      "exists": false,
+      "expected_sha256": "69840c6f7ae1550b1e159b9421efefd1675857e79459ce396cb6a8f8b031e4fa",
+      "actual_sha256": null,
+      "status": "MISSING"
+    },
+    {
+      "kind": "approved_original",
+      "path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/custody/originals/r90/3037-q2-consolidated.html",
+      "exists": false,
+      "expected_sha256": "b1667c9306cdb3307bad5f9fd178d90515f014a687181b2123b3987f431a3693",
+      "actual_sha256": null,
+      "status": "MISSING"
+    },
+    {
+      "kind": "approved_original",
+      "path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/custody/originals/r97/8046-2026q2-mops.html",
+      "exists": false,
+      "expected_sha256": "f24dd4e28b20748cb921b1620d8589d466686521d36b968ff3496321c5f46b60",
+      "actual_sha256": null,
+      "status": "MISSING"
+    },
+    {
+      "kind": "common_derived_material",
+      "path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/common/derived/3037-q2-consolidated.utf8.txt",
+      "exists": false,
+      "expected_sha256": "0132034f2727410c839b53932775d558db518dd817dd3b211b474117e971ae3a",
+      "actual_sha256": null,
+      "status": "MISSING"
+    },
+    {
+      "kind": "common_derived_material",
+      "path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/common/derived/8046-2026q2-mops.utf8.txt",
+      "exists": false,
+      "expected_sha256": "bd54af624da2840a038e3ce6c502650504af182bc5ace2e601e40fda47074a71",
+      "actual_sha256": null,
+      "status": "MISSING"
+    },
+    {
+      "kind": "common_derived_material",
+      "path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/common/derived/page-4.png",
+      "exists": false,
+      "expected_sha256": "2010b0e80f0cca5414eec0749d4a19ce585fb5c2b229a57c138544d907cb898e",
+      "actual_sha256": null,
+      "status": "MISSING"
+    },
+    {
+      "kind": "common_derived_material",
+      "path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/common/derived/page-7.png",
+      "exists": false,
+      "expected_sha256": "849eb844aa583ddc885fa6e0ba386e700a4f47a1393af11dcfd2a84ec636b1cf",
+      "actual_sha256": null,
+      "status": "MISSING"
+    },
+    {
+      "kind": "common_derived_material",
+      "path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/common/derived/page-8.png",
+      "exists": false,
+      "expected_sha256": "577f63c98a9f1c17f02b2a7567f5f7dcf509c7c5b26174adc361237110224564",
+      "actual_sha256": null,
+      "status": "MISSING"
+    },
+    {
+      "kind": "sealed_hidden_material",
+      "path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/private/scoring/coverage-map.json",
+      "exists": false,
+      "expected_sha256": "851f6ffe9231409a261754572c5170c1cc5cd6fee9fd9b9a58131719408c2670",
+      "actual_sha256": null,
+      "status": "MISSING"
+    },
+    {
+      "kind": "sealed_hidden_material",
+      "path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/private/scoring/extract-pdf.py",
+      "exists": false,
+      "expected_sha256": "3e6740344124309d86ed0e756bff3308d304cf25b7581eaea6ab370a6f08a59b",
+      "actual_sha256": null,
+      "status": "MISSING"
+    },
+    {
+      "kind": "sealed_hidden_material",
+      "path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/private/scoring/hidden-tests.json",
+      "exists": false,
+      "expected_sha256": "d0def857bbd31420b6629fa8010ecb930ff8e31a3be54319dcc4956d97361390",
+      "actual_sha256": null,
+      "status": "MISSING"
+    },
+    {
+      "kind": "sealed_hidden_material",
+      "path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/private/scoring/html-source-locators.json",
+      "exists": false,
+      "expected_sha256": "ada9291dfea289b72ad1a125cf434a137001060eaeefd47588890dd3257d9416",
+      "actual_sha256": null,
+      "status": "MISSING"
+    },
+    {
+      "kind": "sealed_hidden_material",
+      "path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/private/scoring/pdf-source-extract.json",
+      "exists": false,
+      "expected_sha256": "77ce1ed5be1c43e2f129fd375458b07667d11a4d4b90e381fc6d234ad62e65d0",
+      "actual_sha256": null,
+      "status": "MISSING"
+    },
+    {
+      "kind": "sealed_hidden_material",
+      "path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/private/scoring/pdf-source-extract.txt",
+      "exists": false,
+      "expected_sha256": "a2e73b697fb6b6bbcbbdfbb1035dcce013ea7885e7d2abfc4f501ad655af5d36",
+      "actual_sha256": null,
+      "status": "MISSING"
+    },
+    {
+      "kind": "sealed_hidden_material",
+      "path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/private/scoring/prepared.json",
+      "exists": false,
+      "expected_sha256": "f0076165a684efa8fb2d23aad5a80df0f4827efbdc3d6e93ad55df09c3575f02",
+      "actual_sha256": null,
+      "status": "MISSING"
+    },
+    {
+      "kind": "sealed_hidden_material",
+      "path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/private/scoring/sealed.tar.gz",
+      "exists": false,
+      "expected_sha256": "5bc679ae5c6c29e1c6ca525f4286c9cf27f843da82d107f380c6580bdf201cc6",
+      "actual_sha256": null,
+      "status": "MISSING"
+    },
+    {
+      "kind": "sealed_hidden_material",
+      "path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/private/scoring/sealed.tar.gz.sha256",
+      "exists": false,
+      "expected_sha256": "bba8ffefd7becaeca5fdbebcc1d5d58911ae3a55aac115101d9ec0df42f6815a",
+      "actual_sha256": null,
+      "status": "MISSING"
+    },
+    {
+      "kind": "sealed_hidden_material",
+      "path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/private/scoring/source-check.md",
+      "exists": false,
+      "expected_sha256": "36ea3f3d1370124b1bfb422d3fa83f7d924ce4d11e39d854b0fadc2ae812a30a",
+      "actual_sha256": null,
+      "status": "MISSING"
+    },
+    {
+      "kind": "sealed_seed_or_mapping",
+      "path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/private/sealed/seed.bin",
+      "exists": false,
+      "expected_sha256": "6e70d87bee4dcb94de974c3f70f64824cc82362845a108332219f740884d6289",
+      "actual_sha256": null,
+      "status": "MISSING"
+    },
+    {
+      "kind": "sealed_seed_or_mapping",
+      "path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/private/sealed/r90-mapping.json",
+      "exists": false,
+      "expected_sha256": "eea09a8d33189526ab7fff4d7631e27fa75c71fedc84ac0c725af7bcbb5c9c93",
+      "actual_sha256": null,
+      "status": "MISSING"
+    },
+    {
+      "kind": "sealed_seed_or_mapping",
+      "path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-12-claude-300/.tmp/rs12/private/sealed/r97-order.json",
+      "exists": false,
+      "expected_sha256": "e12254423009b47b51e9325e522bfe592d2d0350c0a40b6fa492973c8cceed18",
+      "actual_sha256": null,
+      "status": "MISSING"
+    },
+    {
+      "kind": "h0_rule_source",
+      "path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-13-r90/research/PLAYBOOK.md",
+      "exists": true,
+      "expected_sha256": "2894f87b067ddc17cfbf15fcacd2adf4fe782a24f001bc18f80d002f93d54e6a",
+      "actual_sha256": "2894f87b067ddc17cfbf15fcacd2adf4fe782a24f001bc18f80d002f93d54e6a",
+      "status": "MATCH"
+    },
+    {
+      "kind": "h0_rule_source",
+      "path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-13-r90/RESEARCH.md",
+      "exists": true,
+      "expected_sha256": "862025cbfce303a84600946c91e5f994028f9890d0379994bd9072ded706a5d1",
+      "actual_sha256": "862025cbfce303a84600946c91e5f994028f9890d0379994bd9072ded706a5d1",
+      "status": "MATCH"
+    },
+    {
+      "kind": "h0_rule_source",
+      "path": "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-13-r90/.claude/skills/sector-deep-dive/SKILL.md",
+      "exists": true,
+      "expected_sha256": "aef18db6db8f6d77402e4f9b178bb0f39a71a92aab3a597fff63b9c698b58c36",
+      "actual_sha256": "aef18db6db8f6d77402e4f9b178bb0f39a71a92aab3a597fff63b9c698b58c36",
+      "status": "MATCH"
+    }
+  ],
+  "limitation": "Only the explicit RS-12 frozen paths were checked; no claim that backups do not exist elsewhere.",
+  "dry_runs": 0,
+  "content_runs": 0,
+  "author_runs": 0,
+  "semantic_grading_runs": 0,
+  "old_answers_or_candidates_reused": false
+}

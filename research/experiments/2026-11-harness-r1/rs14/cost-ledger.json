@@ -1,0 +1,192 @@
+{
+  "task": "RS-14",
+  "snapshot_utc": "2026-11-13T12:49:09.017409+00:00",
+  "snapshot_scope": "Aging snapshot; final review and closeout continue in proof; not a final bill",
+  "cap_agent_minutes": 600,
+  "conservative_charged_agent_minutes": 445.0239005374908,
+  "remaining_agent_minutes": 154.97609946250918,
+  "accounting": "RS-13 runner carries 204.33 minutes at 09:48:55 UTC plus continuous parent wall clock, all RS-13 helper/review/invocation time; add all RS-14 Claude invocations and helper/review full elapsed. Overlap, idle, failures, inter-task gap and waits charged; no second parent clock added.",
+  "prior_proof_snapshot": {
+    "utc": "2026-11-13T12:26:10.502066+00:00",
+    "used_minutes": 412.42758045276
+  },
+  "external_roles": [
+    {
+      "name": "rs14-pi",
+      "start_epoch": 1794573307.6192513,
+      "end_epoch": 1794573595.013519,
+      "terminal": "t12j",
+      "status": "COMPLETED_KILLED"
+    },
+    {
+      "name": "rs14-propose-h1",
+      "start_epoch": 1794573810.8788452,
+      "role": "method-author",
+      "home": "/home/chenkuichen/app/.tmp/harness-r1-private/rs14-20261113-sections/homes/propose-h1",
+      "end_epoch": 1794573874.047879,
+      "status": "STOPPED_AFTER_SANDBOX_STARTUP_FAILURE"
+    },
+    {
+      "name": "rs14-propose-h2",
+      "start_epoch": 1794573812.010209,
+      "role": "method-author",
+      "home": "/home/chenkuichen/app/.tmp/harness-r1-private/rs14-20261113-sections/homes/propose-h2",
+      "end_epoch": 1794573874.047879,
+      "status": "STOPPED_AFTER_SANDBOX_STARTUP_FAILURE"
+    }
+  ],
+  "claude_invocations": [
+    {
+      "name": "dry-run",
+      "elapsed_seconds": 55.654996395111084,
+      "status": "COMPLETE",
+      "usage": {
+        "input_tokens": 20,
+        "cache_creation_input_tokens": 99221,
+        "cache_read_input_tokens": 455361,
+        "output_tokens": 4164,
+        "output_tokens_details": {
+          "thinking_tokens": 294
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 99221,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model_usage": {
+        "claude-sonnet-5-5": {
+          "inputTokens": 20,
+          "outputTokens": 4164,
+          "cacheReadInputTokens": 455361,
+          "cacheCreationInputTokens": 99221,
+          "webSearchRequests": 0,
+          "costUSD": 0.48410010000000003,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 294,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 99221,
+          "canonicalModel": "claude-sonnet-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "api_equivalent_usd": 0.48410010000000003,
+      "actual_bill_usd": "unknown"
+    },
+    {
+      "name": "r90-h0",
+      "elapsed_seconds": 109.01373434066772,
+      "status": "COMPLETE",
+      "usage": {
+        "input_tokens": 18,
+        "cache_creation_input_tokens": 108475,
+        "cache_read_input_tokens": 353670,
+        "output_tokens": 11924,
+        "output_tokens_details": {
+          "thinking_tokens": 2959
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 108475,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model_usage": {
+        "claude-sonnet-5-5": {
+          "inputTokens": 18,
+          "outputTokens": 11924,
+          "cacheReadInputTokens": 353670,
+          "cacheCreationInputTokens": 108475,
+          "webSearchRequests": 0,
+          "costUSD": 0.588543,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 2959,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 108475,
+          "canonicalModel": "claude-sonnet-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "api_equivalent_usd": 0.588543,
+      "actual_bill_usd": "unknown"
+    }
+  ],
+  "new_claude_known_list_price_equivalent_usd": 1.0726431,
+  "codex_authors": [
+    {
+      "role": "propose-h1",
+      "trace_sha256": "3ba0fa87f54a68e5fd343555f59f0dbe1aaab7664a74c1115f0efb1e179d9404",
+      "reported_cumulative_usage": {
+        "input_tokens": 54032,
+        "cached_input_tokens": 38016,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 640,
+        "reasoning_output_tokens": 285,
+        "total_tokens": 54672
+      },
+      "actual_bill_usd": "unknown",
+      "api_equivalent_usd": "unknown"
+    },
+    {
+      "role": "propose-h2",
+      "trace_sha256": "2ca47659b55f79d3f0a839e2dc75f55f1edc06dd5f3907f6365dc0d9f4d6712b",
+      "reported_cumulative_usage": {
+        "input_tokens": 54034,
+        "cached_input_tokens": 27008,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 869,
+        "reasoning_output_tokens": 487,
+        "total_tokens": 54903
+      },
+      "actual_bill_usd": "unknown",
+      "api_equivalent_usd": "unknown"
+    }
+  ],
+  "pi": [
+    {
+      "trace_sha256": "c3e3bbcca547756ef030d521a3b24c95185c10f9ca2692f7ca1f51e3b213dfb1",
+      "models": [
+        "gpt-6.1-sol"
+      ],
+      "usage_sum": {
+        "input": 31692,
+        "output": 6401,
+        "cacheRead": 147840,
+        "cacheWrite": 0,
+        "reasoning": 707,
+        "totalTokens": 185933
+      },
+      "local_list_price_estimate_usd": 0.142178,
+      "actual_bill_usd": "unknown"
+    }
+  ],
+  "controller_tokens": "unknown",
+  "controller_bill_usd": "unknown",
+  "exact_active_inference_minutes": "unknown",
+  "actual_total_bill_usd": "unknown",
+  "human_minutes": "unknown",
+  "human_intervention": "Only supplied brief/authorization; no extra answer or repair approval requested",
+  "token_note": "Provider cumulative input/cache counts repeat across turns; not unique context. Local list prices are not actual subscription bills.",
+  "stopping_reason": "Author launcher failure, not budget exhaustion",
+  "remaining_budget_authorizes_retry": false
+}

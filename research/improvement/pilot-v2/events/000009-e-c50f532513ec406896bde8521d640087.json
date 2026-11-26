@@ -1,0 +1,31 @@
+{
+  "actor": "local-offline-writer",
+  "disposition": "received",
+  "errors": [],
+  "event_id": "e-c50f532513ec406896bde8521d640087",
+  "event_sha256": "ba7fe87d8fbe685d0478348c52a2a569a5dadb5314e82b6f9dee635d0243d81a",
+  "identity_assurance": "local-process-only",
+  "original_bytes": 337,
+  "original_sha256": "d58f8218a1ea7a5417af3cacdbc9d38256284c569c3d316ba89e92c9f99550da",
+  "payload_sha256": "d58f8218a1ea7a5417af3cacdbc9d38256284c569c3d316ba89e92c9f99550da",
+  "pr_eligible": false,
+  "previous_sha256": "698ec7cd404f1fa121085464e4e7f8cea33285f2834c787688961806516fb28e",
+  "receipt_id": "r-e4f9c038356c4674bbe3f431bbd3a024",
+  "record": {
+    "id": "S12",
+    "kind": "source",
+    "payload": {
+      "export_class": "internal-only",
+      "path": "stock-reports/2026-08-10-6862-3357-power-inductor/peer-deep-dive.md",
+      "public_locator": "https://mops.twse.com.tw/",
+      "sha256": "9889f3d7b701f5a09bf84ddb3425d0dadb8d08edee9a7e9abcc3e5ccf75c9cb6"
+    },
+    "schema": "rs.pilot/v1"
+  },
+  "schema": "rs.pilot-event/v1",
+  "sequence": 9,
+  "server_received_at": "2026-11-14T02:59:25.343290+00:00",
+  "status": "candidate",
+  "urls_fetched": false,
+  "verification": "unverified"
+}

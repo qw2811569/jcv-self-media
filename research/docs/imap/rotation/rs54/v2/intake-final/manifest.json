@@ -1,0 +1,19 @@
+{
+  "asOf": "2026-11-21T05:59:39+08:00",
+  "files": {
+    "candidate-library.json": "ed3ef4fe52e6b5f3ff8c3768cebcbcc370fa2620259ee0e07b001196e8b3b82b",
+    "field-evidence.json": "ab10213b050b892dbe55b057469dce23e289065865624390d58bc2147450cb82",
+    "missing-evidence.json": "6d238491a9382343595eaab137d8a00cfd3f775de2b949fc046f8252c1b2049f",
+    "pending-fields.json": "8ecd668b3bd1ae30682aa6ee7e3b01b1f16be19c1b7b00f15226a9e273513325",
+    "rotation-baseline.json": "dd76c0ec560bc56841355d55e5d0403e478f5b7b0baa913fd92cae877a6d5d06",
+    "rotation-policy.json": "397221f0b858aaddb7af730ea889568f8a3a0035644a1b671bd2de699e1e52da",
+    "rotation-seed.json": "36b25109d39ff6c704ef522f3dde2563e605b29acbcc707805718198905ccc8c",
+    "rotation-state.json": "633d5094f83e8f1c552d7100349dbc318f3f09e1235cfad4c7b553b4d6ee319d"
+  },
+  "ownerRuling": null,
+  "provenance": "RESEARCH_CANDIDATE",
+  "researchCommit": "dbd095e2b68d7eadc4eef333ed5ea8ae3ecfe4b6",
+  "schema": "imap.rotation-research-intake/v1",
+  "status": "pending",
+  "version": 1
+}

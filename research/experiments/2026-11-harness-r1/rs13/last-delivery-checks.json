@@ -1,0 +1,63 @@
+{
+  "scope": "Before final Claude round2; final unscored trial BLOCKED; no content experiment",
+  "completed_utc": "2026-11-13T12:12:37.913497+00:00",
+  "checks": [
+    {
+      "command": [
+        "python3",
+        "research/experiments/2026-11-harness-r1/rs13/test-packet-handoff.py"
+      ],
+      "exit_code": 0,
+      "log_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/private/last-producer-tests.log",
+      "log_sha256": "c092430713bc1d33180c9816b619696ebfd5d729cae3211f47c210cc6be00221"
+    },
+    {
+      "command": [
+        "python3",
+        "-I",
+        "research/experiments/2026-11-harness-r1/rs13/verify-receipts.py"
+      ],
+      "exit_code": 0,
+      "log_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/private/last-receipt-check.log",
+      "log_sha256": "822027c3bf2b4a54c2f6174c8611ccfb58a933f3dbb8ae799953852b141eb1d8"
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "verify:research"
+      ],
+      "exit_code": 0,
+      "log_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/private/last-project-check.log",
+      "log_sha256": "13c0cd2d95df448cc0786aecb1c3c298cd25abdc23c69ea1ef0169298c19fc3f"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check",
+        "research/entry-20261112"
+      ],
+      "exit_code": 0,
+      "log_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs13-20261113-rebuild/private/last-full-diff-check.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "producer_tests": 5,
+  "model_calls_in_checks": false,
+  "review_rounds": {
+    "used": 1,
+    "allowed": 2,
+    "final_pending": true
+  },
+  "python_ast": "PASS",
+  "json_unique_keys": "PASS",
+  "private_permissions": "All directories0700, regular files0600; links excluded; verifier PASS",
+  "current_qualification": "BLOCKED: financial5600/11101; no-pages PDFs2/2 PASS",
+  "native_readback": {
+    "command": "collect-readback.py dry-run-no-pages",
+    "exit_code": 2,
+    "expected_failure_receipt": true
+  },
+  "credential_bytes_read": false
+}

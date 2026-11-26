@@ -1,0 +1,232 @@
+{
+  "name": "dry-run",
+  "status": "PASS",
+  "errors": [],
+  "trace_sha256": "3a7eb242e7bf53831dc316b2296554660a9de5369a29255d65f0be8e336fd14e",
+  "sources": [
+    {
+      "path": "INPUTS.json",
+      "status": "PASS",
+      "expected_lines": 98,
+      "returned_lines": 99,
+      "missing_lines": 0,
+      "first_missing_lines": [],
+      "attempts": [
+        {
+          "event_line": 3,
+          "call_id": "toolu_01XgZ9kchVbSWacbvVaP2LRy",
+          "input": {
+            "file_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs14-20261113-sections/roles/dry-run/packet/INPUTS.json"
+          },
+          "is_error": false,
+          "content_types": [
+            "text"
+          ],
+          "error_excerpt": null
+        }
+      ]
+    },
+    {
+      "path": "sections/SECTIONS.md",
+      "status": "PASS",
+      "expected_lines": 166,
+      "returned_lines": 167,
+      "missing_lines": 0,
+      "first_missing_lines": [],
+      "attempts": [
+        {
+          "event_line": 29,
+          "call_id": "toolu_01Jer1WQWZpWbJsi2AUgiaX5",
+          "input": {
+            "file_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs14-20261113-sections/roles/dry-run/packet/sections/SECTIONS.md"
+          },
+          "is_error": false,
+          "content_types": [
+            "text"
+          ],
+          "error_excerpt": null
+        }
+      ]
+    },
+    {
+      "path": "derived/page-4.png",
+      "status": "PASS",
+      "expected_lines": null,
+      "returned_lines": 0,
+      "missing_lines": 0,
+      "first_missing_lines": [],
+      "attempts": [
+        {
+          "event_line": 23,
+          "call_id": "toolu_01LRuoZWT2CWytVPBms4Dtf1",
+          "input": {
+            "file_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs14-20261113-sections/roles/dry-run/packet/derived/page-4.png"
+          },
+          "is_error": false,
+          "content_types": [
+            "image"
+          ],
+          "error_excerpt": null
+        }
+      ]
+    },
+    {
+      "path": "derived/page-7.png",
+      "status": "PASS",
+      "expected_lines": null,
+      "returned_lines": 0,
+      "missing_lines": 0,
+      "first_missing_lines": [],
+      "attempts": [
+        {
+          "event_line": 25,
+          "call_id": "toolu_01BVjgL5mzDfiYwjFa1rss9z",
+          "input": {
+            "file_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs14-20261113-sections/roles/dry-run/packet/derived/page-7.png"
+          },
+          "is_error": false,
+          "content_types": [
+            "image"
+          ],
+          "error_excerpt": null
+        }
+      ]
+    },
+    {
+      "path": "derived/page-8.png",
+      "status": "PASS",
+      "expected_lines": null,
+      "returned_lines": 0,
+      "missing_lines": 0,
+      "first_missing_lines": [],
+      "attempts": [
+        {
+          "event_line": 27,
+          "call_id": "toolu_014hVhNLS7nQuHfzohjEYeos",
+          "input": {
+            "file_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs14-20261113-sections/roles/dry-run/packet/derived/page-8.png"
+          },
+          "is_error": false,
+          "content_types": [
+            "image"
+          ],
+          "error_excerpt": null
+        }
+      ]
+    },
+    {
+      "path": "originals/303720260729E001.pdf",
+      "status": "PASS",
+      "expected_lines": null,
+      "returned_lines": 0,
+      "missing_lines": 0,
+      "first_missing_lines": [],
+      "attempts": [
+        {
+          "event_line": 19,
+          "call_id": "toolu_01Kaqi7Q1gUNQc1Xzi2cj7iR",
+          "input": {
+            "file_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs14-20261113-sections/roles/dry-run/packet/originals/303720260729E001.pdf"
+          },
+          "is_error": false,
+          "content_types": [
+            "text",
+            "document"
+          ],
+          "error_excerpt": null
+        }
+      ]
+    },
+    {
+      "path": "originals/303720260729M001.pdf",
+      "status": "PASS",
+      "expected_lines": null,
+      "returned_lines": 0,
+      "missing_lines": 0,
+      "first_missing_lines": [],
+      "attempts": [
+        {
+          "event_line": 21,
+          "call_id": "toolu_016HdsYpd9WV8B6LJsYB6WTV",
+          "input": {
+            "file_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs14-20261113-sections/roles/dry-run/packet/originals/303720260729M001.pdf"
+          },
+          "is_error": false,
+          "content_types": [
+            "text",
+            "document"
+          ],
+          "error_excerpt": null
+        }
+      ]
+    },
+    {
+      "path": "sections/0020.txt",
+      "status": "PASS",
+      "expected_lines": 161,
+      "returned_lines": 162,
+      "missing_lines": 0,
+      "first_missing_lines": [],
+      "attempts": [
+        {
+          "event_line": 34,
+          "call_id": "toolu_01VfZCUAbDwY7B6SG2Hg9E4w",
+          "input": {
+            "file_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs14-20261113-sections/roles/dry-run/packet/sections/0020.txt"
+          },
+          "is_error": false,
+          "content_types": [
+            "text"
+          ],
+          "error_excerpt": null
+        }
+      ]
+    },
+    {
+      "path": "sections/0044.txt",
+      "status": "PASS",
+      "expected_lines": 142,
+      "returned_lines": 143,
+      "missing_lines": 0,
+      "first_missing_lines": [],
+      "attempts": [
+        {
+          "event_line": 36,
+          "call_id": "toolu_01RVWeEUZPwgksZhFNN8M2ff",
+          "input": {
+            "file_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs14-20261113-sections/roles/dry-run/packet/sections/0044.txt"
+          },
+          "is_error": false,
+          "content_types": [
+            "text"
+          ],
+          "error_excerpt": null
+        }
+      ]
+    },
+    {
+      "path": "sections/0082.txt",
+      "status": "PASS",
+      "expected_lines": 157,
+      "returned_lines": 158,
+      "missing_lines": 0,
+      "first_missing_lines": [],
+      "attempts": [
+        {
+          "event_line": 38,
+          "call_id": "toolu_01EsPnBbnTEXJ8UzM7VBy3jv",
+          "input": {
+            "file_path": "/home/chenkuichen/app/.tmp/harness-r1-private/rs14-20261113-sections/roles/dry-run/packet/sections/0082.txt"
+          },
+          "is_error": false,
+          "content_types": [
+            "text"
+          ],
+          "error_excerpt": null
+        }
+      ]
+    }
+  ],
+  "limit_errors": [],
+  "proof_scope": "Native content types and complete returned line numbers; no claim of comprehension or semantic correctness"
+}

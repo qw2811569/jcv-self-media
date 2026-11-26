@@ -1,0 +1,40 @@
+{
+  "actor": "local-offline-writer",
+  "disposition": "received",
+  "errors": [],
+  "event_id": "e-0b9f316f8cd04ca9973911992a4990ba",
+  "event_sha256": "f597b453ad16814cca533585b4dfdcbb1b634f1ae95cfd0ed9be58a8d25e9e41",
+  "identity_assurance": "local-process-only",
+  "original_bytes": 533,
+  "original_sha256": "dc4858e754efc48aac15cc064afaa3106a0d4e718f92a29524a0fc430248ed46",
+  "payload_sha256": "dc4858e754efc48aac15cc064afaa3106a0d4e718f92a29524a0fc430248ed46",
+  "pr_eligible": false,
+  "previous_sha256": "42571793514e7374affea666b426b1715dd62b255ad788512b52a8097f3a6d9a",
+  "receipt_id": "r-f1beae73c1af41418f1ae0c84f613812",
+  "record": {
+    "id": "B-FORECAST",
+    "kind": "blindspot",
+    "payload": {
+      "affected_claims": [
+        "RS24-A-05",
+        "RS24-A-06"
+      ],
+      "expected_sources": [
+        "原registry_ref",
+        "owner採用／規則批准",
+        "公布期限封存"
+      ],
+      "next_action": "由原 registry 流程補登錄資格；不造到期結果。",
+      "owner": "RS owner",
+      "reason": "缺直接營收規則／採用、正式公布期限及原 registry main／GitHub 見證。",
+      "status": "missing_inputs"
+    },
+    "schema": "rs.pilot/v1"
+  },
+  "schema": "rs.pilot-event/v1",
+  "sequence": 18,
+  "server_received_at": "2026-11-14T02:59:25.493877+00:00",
+  "status": "candidate",
+  "urls_fetched": false,
+  "verification": "unverified"
+}

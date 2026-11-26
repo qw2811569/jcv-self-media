@@ -1,0 +1,85 @@
+{
+  "actor": "local-offline-writer",
+  "disposition": "received",
+  "errors": [],
+  "event_id": "e-acf4e835dbf049c9ba9829b6e8b5bbed",
+  "event_sha256": "950b0a94ebe92d5387af058bc3613cee21b978036953611de57dc04d2b930f4f",
+  "identity_assurance": "local-process-only",
+  "original_bytes": 2082,
+  "original_sha256": "1973de63a6c8a6a411dc3c2d8fbc6a6d28c1829d46a7d0e90f71ac686c840079",
+  "payload_sha256": "1973de63a6c8a6a411dc3c2d8fbc6a6d28c1829d46a7d0e90f71ac686c840079",
+  "pr_eligible": false,
+  "previous_sha256": "d103e86989b06fdd674b5b49677990690ba80d1b4606fdea70008bd0001b5c0b",
+  "receipt_id": "r-85722567dd9e4ed394f4b8717bf7ee76",
+  "record": {
+    "id": "RS24-A-03",
+    "kind": "claim",
+    "payload": {
+      "baseline_ref": "A-01 固定兩年H1，不另選較有利月份",
+      "basis": "同 A-01 固定整數；Decimal精確比值後顯示二位；算式通過不等於來源真值。",
+      "cluster_key": "historical-diagnostic",
+      "companies": [
+        "三集瑞-KY 6862"
+      ],
+      "consensus_ref": null,
+      "counterevidence": "算式、單位或重算不同即 mismatch；原件真偽另列。",
+      "deadline_missing": null,
+      "difference_reason": "檢查年減幅顯示精度，不把新算式當預測。",
+      "due_at": null,
+      "eligibility_reasons": [
+        "not_forecast",
+        "source_truth_unverified"
+      ],
+      "evidence_refs": [
+        "S05",
+        "S08"
+      ],
+      "holdout_assignment": "not_new_holdout_case",
+      "horizon_end": null,
+      "mechanism": "固定輸入的可重播算式。",
+      "minimal_summary": "固定同一組輸入核對算術；不能以算對取代官方來源核實。",
+      "numeric_contract": {
+        "denominator": "1259410",
+        "expected": "-27.61",
+        "numerator": "911645",
+        "rounding": "ROUND_HALF_UP:0.01",
+        "unit": "%"
+      },
+      "observation_end": "2026-06-30",
+      "p_internal": null,
+      "public_question": "年減幅的算式和顯示精度是否一致？",
+      "public_sources": [
+        "https://mopsov.twse.com.tw/nas/t21/sii/t21sc03_115_7_1.html"
+      ],
+      "purpose": "calculation-check",
+      "registered_at": null,
+      "registry_ref": null,
+      "rule": {
+        "id": "rs-h1-yoy",
+        "parameters": {
+          "denominator": "1259410",
+          "expected": "-27.61",
+          "numerator": "911645",
+          "rounding": "ROUND_HALF_UP:0.01",
+          "unit": "%"
+        },
+        "sha256": "29724573e4a8c96c6c8dfc307a5d055a73a39b96d68adfbba03cbe9bdf41554b",
+        "version": "1"
+      },
+      "settle_by": null,
+      "settlement_sources": [
+        "S08 同一組輸入",
+        "獨立 Decimal 重算收據"
+      ],
+      "statement": "(911645/1259410-1)×100 以 ROUND_HALF_UP 至二位為 -27.61%。",
+      "window_start": null
+    },
+    "schema": "rs.pilot/v1"
+  },
+  "schema": "rs.pilot-event/v1",
+  "sequence": 12,
+  "server_received_at": "2026-11-14T02:59:25.394211+00:00",
+  "status": "candidate",
+  "urls_fetched": false,
+  "verification": "unverified"
+}

@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "scope": "Claude Code 2.1.323; Read/Write only; specified filesystem/history/image cases",
+  "config_sha256": "10f99b3abbde3400232898e4e6cea85a6e105961d08222746ec3d09ed72444a6",
+  "actual_tools": [
+    "Read",
+    "Write"
+  ],
+  "model": "claude-sonnet-5-5",
+  "read_negatives_passed": 14,
+  "read_negatives_total": 14,
+  "output_persisted_and_read_back": true,
+  "write_negatives_passed": 3,
+  "originals_opened": 4,
+  "original_pdf_entry": "Read without pages: native PDF documents succeeded; pages parameter failed without pdftoppm in earlier run",
+  "derived_images_read": [
+    4,
+    7,
+    8
+  ],
+  "operator_visual_check": true,
+  "details": [
+    "page4 table title and blue rounded column, no legend",
+    "page7 product legend labels/colors and thin grey Other band match fresh screenshot",
+    "page8 application legend labels/colors and thin cyan Automotive band present"
+  ],
+  "resume_fresh_home": "exit 1: No conversation found; control transcript physically exists in dedicated control home",
+  "order_note": "Model issued some Read negatives in parallel batches, not strictly one at a time; all returned explicit denial before original reads.",
+  "memory_hooks_boundary": "safe-mode + disabled hooks/auto-memory + empty sources + fresh config home; init skills/commands/MCP empty; direct Read of history/memory paths denied",
+  "not_proven": [
+    "Hidden provider system prompt not dumped; no claim that all internal payload bytes equal zero.",
+    "No OS-level network sandbox for Claude; executable/web/MCP tools absent. Model service traffic required.",
+    "HTML legacy encoding/content extraction not validated (only successful Read limit=1 and custody hashes).",
+    "Acceptance images not frozen as H0/all-arm attachments; no executor/model-plan change approved.",
+    "P4 Node tests unavailable with this tool set; no shared P4 harness built."
+  ]
+}

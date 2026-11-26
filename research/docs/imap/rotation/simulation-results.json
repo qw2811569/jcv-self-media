@@ -1,0 +1,1098 @@
+{
+  "schema": "rs34.coverage-simulation/v1",
+  "status": "ACCEPTED_PARTIAL_NOT_A_ROTATION_BACKTEST",
+  "inputManifestSha256": "5a6d69edc9b81e49c56253ce01882ab0797950d9e8cc168946aad2ea0762c7e1",
+  "simulatorSha256": "fa56f2f8d9c8380196427a011d811cd000fba4f8ad6a8ac4f37498c48a00d44a",
+  "observedOn": "2026-11-16",
+  "financialPeriods": [
+    "2026Q2",
+    "2026Q3"
+  ],
+  "summary": {
+    "directions": 20,
+    "financialCompanies": 21,
+    "candidateCompanies": 20,
+    "valuationPeerDependencies": [
+      "2882"
+    ],
+    "directionsWithMultipleCandidates": 0,
+    "directionsWithCompleteFinancialComparison": 19,
+    "financialImprovementProposals": 16,
+    "financialDeclineProposals": 3,
+    "financialComparisonMissing": 1,
+    "verifiedOfficiallyEligible": 0,
+    "dailyMarketSnapshots": 0,
+    "verifiedRotationDirections": 0,
+    "rotationCount": null
+  },
+  "directions": [
+    {
+      "directionId": 1,
+      "direction": "ODM／伺服器",
+      "incumbent": {
+        "code": "3231",
+        "name": "緯創"
+      },
+      "members": [
+        "3231"
+      ],
+      "candidateCount": 1,
+      "financialComparisons": [
+        {
+          "metric": "operatingProfit",
+          "unit": "TWD",
+          "q2": "33447284000",
+          "q3": "48671931000",
+          "improved": true,
+          "sourceRefs": [
+            {
+              "period": "2026Q2",
+              "observedAt": "2026-11-16",
+              "validUntil": null,
+              "renderedHtmlSha256": [
+                "c513fc0bcd7d8d12761e16b31e4acf688cfaf1fa822fbfcbe6ff1e2aee7f8bae"
+              ]
+            },
+            {
+              "period": "2026Q3",
+              "observedAt": "2026-11-16",
+              "validUntil": null,
+              "renderedHtmlSha256": [
+                "0d0fb44a4a1a01ceaceede18db1484d96bac6e011f39246fcd0bf4e2c6184d26"
+              ]
+            }
+          ]
+        }
+      ],
+      "financialValuesComplete": true,
+      "financialLevelProposal": 1,
+      "officialEligibilityVerified": false,
+      "dailyMarketSnapshots": 0,
+      "rotationCount": null,
+      "successors": null,
+      "jumpReasonableness": "UNVERIFIED",
+      "reasons": [
+        "single_candidate_pool",
+        "no_daily_market_snapshots",
+        "no_historical_availability_or_selection_state",
+        "research_validity_and_review_pending"
+      ]
+    },
+    {
+      "directionId": 2,
+      "direction": "高速交換器",
+      "incumbent": {
+        "code": "2345",
+        "name": "智邦"
+      },
+      "members": [
+        "2345"
+      ],
+      "candidateCount": 1,
+      "financialComparisons": [
+        {
+          "metric": "operatingProfit",
+          "unit": "TWD",
+          "q2": "14331320000",
+          "q3": "16121935000",
+          "improved": true,
+          "sourceRefs": [
+            {
+              "period": "2026Q2",
+              "observedAt": "2026-11-16",
+              "validUntil": null,
+              "renderedHtmlSha256": [
+                "b20d15c237ead1407318de1bbc766bef047965d797b0ff8a31144788ae12cb33"
+              ]
+            },
+            {
+              "period": "2026Q3",
+              "observedAt": "2026-11-16",
+              "validUntil": null,
+              "renderedHtmlSha256": [
+                "e2de69d5fbf6bcee92bb07bbe964c389c610b601b90aea4bc7528a988d3369f1"
+              ]
+            }
+          ]
+        }
+      ],
+      "financialValuesComplete": true,
+      "financialLevelProposal": 1,
+      "officialEligibilityVerified": false,
+      "dailyMarketSnapshots": 0,
+      "rotationCount": null,
+      "successors": null,
+      "jumpReasonableness": "UNVERIFIED",
+      "reasons": [
+        "single_candidate_pool",
+        "no_daily_market_snapshots",
+        "no_historical_availability_or_selection_state",
+        "research_validity_and_review_pending"
+      ]
+    },
+    {
+      "directionId": 3,
+      "direction": "散熱",
+      "incumbent": {
+        "code": "3017",
+        "name": "奇鋐"
+      },
+      "members": [
+        "3017"
+      ],
+      "candidateCount": 1,
+      "financialComparisons": [
+        {
+          "metric": "operatingProfit",
+          "unit": "TWD",
+          "q2": "13477619000",
+          "q3": "16855545000",
+          "improved": true,
+          "sourceRefs": [
+            {
+              "period": "2026Q2",
+              "observedAt": "2026-11-16",
+              "validUntil": null,
+              "renderedHtmlSha256": [
+                "d8c0068b9ec25bc8db1863c9c7a127de87d958a303f734bec16272ef1510d4a2"
+              ]
+            },
+            {
+              "period": "2026Q3",
+              "observedAt": "2026-11-16",
+              "validUntil": null,
+              "renderedHtmlSha256": [
+                "48e94c5277161fb5282eee228ee0b57c4ed2733ca818ae3ad50378bc8082f1bb"
+              ]
+            }
+          ]
+        }
+      ],
+      "financialValuesComplete": true,
+      "financialLevelProposal": 1,
+      "officialEligibilityVerified": false,
+      "dailyMarketSnapshots": 0,
+      "rotationCount": null,
+      "successors": null,
+      "jumpReasonableness": "UNVERIFIED",
+      "reasons": [
+        "single_candidate_pool",
+        "no_daily_market_snapshots",
+        "no_historical_availability_or_selection_state",
+        "research_validity_and_review_pending"
+      ]
+    },
+    {
+      "directionId": 4,
+      "direction": "NOR／一般DRAM",
+      "incumbent": {
+        "code": "2344",
+        "name": "華邦電"
+      },
+      "members": [
+        "2344"
+      ],
+      "candidateCount": 1,
+      "financialComparisons": [
+        {
+          "metric": "operatingProfit",
+          "unit": "TWD",
+          "q2": "28979336000",
+          "q3": "43783669000",
+          "improved": true,
+          "sourceRefs": [
+            {
+              "period": "2026Q2",
+              "observedAt": "2026-11-16",
+              "validUntil": null,
+              "renderedHtmlSha256": [
+                "b7bd3f7dd6091f4adc8549ee9c2cc3c92bbc09b7be9f6da777769310546e8e61"
+              ]
+            },
+            {
+              "period": "2026Q3",
+              "observedAt": "2026-11-16",
+              "validUntil": null,
+              "renderedHtmlSha256": [
+                "cdb1cbe91a50ff3f3f9cd2e0400ad688abab47264f90a787ebf199de3a9cda34"
+              ]
+            }
+          ]
+        }
+      ],
+      "financialValuesComplete": true,
+      "financialLevelProposal": 1,
+      "officialEligibilityVerified": false,
+      "dailyMarketSnapshots": 0,
+      "rotationCount": null,
+      "successors": null,
+      "jumpReasonableness": "UNVERIFIED",
+      "reasons": [
+        "single_candidate_pool",
+        "no_daily_market_snapshots",
+        "no_historical_availability_or_selection_state",
+        "research_validity_and_review_pending"
+      ]
+    },
+    {
+      "directionId": 5,
+      "direction": "CCL",
+      "incumbent": {
+        "code": "6213",
+        "name": "聯茂"
+      },
+      "members": [
+        "6213"
+      ],
+      "candidateCount": 1,
+      "financialComparisons": [
+        {
+          "metric": "operatingProfit",
+          "unit": "TWD",
+          "q2": "1848093000",
+          "q3": "4334465000",
+          "improved": true,
+          "sourceRefs": [
+            {
+              "period": "2026Q2",
+              "observedAt": "2026-11-16",
+              "validUntil": null,
+              "renderedHtmlSha256": [
+                "69c85e8452ec87118a9d721276807c42a001765a1e97faa76da5b02cb587122a"
+              ]
+            },
+            {
+              "period": "2026Q3",
+              "observedAt": "2026-11-16",
+              "validUntil": null,
+              "renderedHtmlSha256": [
+                "65413f43c45d6ba0b78c9146e6d892e96202f5cdafd7de731af84441e9a00d1e"
+              ]
+            }
+          ]
+        }
+      ],
+      "financialValuesComplete": true,
+      "financialLevelProposal": 1,
+      "officialEligibilityVerified": false,
+      "dailyMarketSnapshots": 0,
+      "rotationCount": null,
+      "successors": null,
+      "jumpReasonableness": "UNVERIFIED",
+      "reasons": [
+        "single_candidate_pool",
+        "no_daily_market_snapshots",
+        "no_historical_availability_or_selection_state",
+        "research_validity_and_review_pending"
+      ]
+    },
+    {
+      "directionId": 6,
+      "direction": "光通訊／矽光子",
+      "incumbent": {
+        "code": "6442",
+        "name": "光聖"
+      },
+      "members": [
+        "6442"
+      ],
+      "candidateCount": 1,
+      "financialComparisons": [
+        {
+          "metric": "operatingProfit",
+          "unit": "TWD",
+          "q2": "1179950000",
+          "q3": "1596057000",
+          "improved": true,
+          "sourceRefs": [
+            {
+              "period": "2026Q2",
+              "observedAt": "2026-11-16",
+              "validUntil": null,
+              "renderedHtmlSha256": [
+                "df0dfad3253bbbe96a43ab179f53709115d9bfc59d7cfd3eeda3297be24426c2"
+              ]
+            },
+            {
+              "period": "2026Q3",
+              "observedAt": "2026-11-16",
+              "validUntil": null,
+              "renderedHtmlSha256": [
+                "25cf746d4795fd3392b9e0ede03a56def90c5278a6801ee46a533ceeb6274ebb"
+              ]
+            }
+          ]
+        }
+      ],
+      "financialValuesComplete": true,
+      "financialLevelProposal": 1,
+      "officialEligibilityVerified": false,
+      "dailyMarketSnapshots": 0,
+      "rotationCount": null,
+      "successors": null,
+      "jumpReasonableness": "UNVERIFIED",
+      "reasons": [
+        "single_candidate_pool",
+        "no_daily_market_snapshots",
+        "no_historical_availability_or_selection_state",
+        "research_validity_and_review_pending"
+      ]
+    },
+    {
+      "directionId": 7,
+      "direction": "ASIC",
+      "incumbent": {
+        "code": "3661",
+        "name": "世芯-KY"
+      },
+      "members": [
+        "3661"
+      ],
+      "candidateCount": 1,
+      "financialComparisons": [
+        {
+          "metric": "operatingProfit",
+          "unit": "TWD",
+          "q2": "1646681000",
+          "q3": "3629312000",
+          "improved": true,
+          "sourceRefs": [
+            {
+              "period": "2026Q2",
+              "observedAt": "2026-11-16",
+              "validUntil": null,
+              "renderedHtmlSha256": [
+                "3a1078e027628bff9465e3b27249b75ffeb849f8c7b63dcf1042bf32f3f57ce7"
+              ]
+            },
+            {
+              "period": "2026Q3",
+              "observedAt": "2026-11-16",
+              "validUntil": null,
+              "renderedHtmlSha256": [
+                "dd862680c4ed6de750dd5609fdd90610cf234f8491f6e376a56e860d07ffd33b"
+              ]
+            }
+          ]
+        }
+      ],
+      "financialValuesComplete": true,
+      "financialLevelProposal": 1,
+      "officialEligibilityVerified": false,
+      "dailyMarketSnapshots": 0,
+      "rotationCount": null,
+      "successors": null,
+      "jumpReasonableness": "UNVERIFIED",
+      "reasons": [
+        "single_candidate_pool",
+        "no_daily_market_snapshots",
+        "no_historical_availability_or_selection_state",
+        "research_validity_and_review_pending"
+      ]
+    },
+    {
+      "directionId": 8,
+      "direction": "BBU備援電源",
+      "incumbent": {
+        "code": "6781",
+        "name": "AES-KY"
+      },
+      "members": [
+        "6781"
+      ],
+      "candidateCount": 1,
+      "financialComparisons": [
+        {
+          "metric": "operatingProfit",
+          "unit": "TWD",
+          "q2": "1310750000",
+          "q3": "1285156000",
+          "improved": false,
+          "sourceRefs": [
+            {
+              "period": "2026Q2",
+              "observedAt": "2026-11-16",
+              "validUntil": null,
+              "renderedHtmlSha256": [
+                "af79f58b03be5f23481a2227e445e2f7599ce4496612e75f02de437cfd2dcdfd"
+              ]
+            },
+            {
+              "period": "2026Q3",
+              "observedAt": "2026-11-16",
+              "validUntil": null,
+              "renderedHtmlSha256": [
+                "3150f953c3ec6e4db8f6e017ec7f5a495ad830d46f1cb85ca1c87741ab3fce3d"
+              ]
+            }
+          ]
+        }
+      ],
+      "financialValuesComplete": true,
+      "financialLevelProposal": 0,
+      "officialEligibilityVerified": false,
+      "dailyMarketSnapshots": 0,
+      "rotationCount": null,
+      "successors": null,
+      "jumpReasonableness": "UNVERIFIED",
+      "reasons": [
+        "single_candidate_pool",
+        "no_daily_market_snapshots",
+        "no_historical_availability_or_selection_state",
+        "research_validity_and_review_pending"
+      ]
+    },
+    {
+      "directionId": 9,
+      "direction": "半導體製程耗材",
+      "incumbent": {
+        "code": "1560",
+        "name": "中砂"
+      },
+      "members": [
+        "1560"
+      ],
+      "candidateCount": 1,
+      "financialComparisons": [
+        {
+          "metric": "operatingProfit",
+          "unit": "TWD",
+          "q2": "603658000",
+          "q3": "726235000",
+          "improved": true,
+          "sourceRefs": [
+            {
+              "period": "2026Q2",
+              "observedAt": "2026-11-16",
+              "validUntil": null,
+              "renderedHtmlSha256": [
+                "f89122ec0bd8284f088807a77efcd6403f70763bf1a2b1d90c969426d875d0a9"
+              ]
+            },
+            {
+              "period": "2026Q3",
+              "observedAt": "2026-11-16",
+              "validUntil": null,
+              "renderedHtmlSha256": [
+                "53308f8a98490efa4e7e42f441484f9514755d0c7a3dbc34825c7615f4803926"
+              ]
+            }
+          ]
+        }
+      ],
+      "financialValuesComplete": true,
+      "financialLevelProposal": 1,
+      "officialEligibilityVerified": false,
+      "dailyMarketSnapshots": 0,
+      "rotationCount": null,
+      "successors": null,
+      "jumpReasonableness": "UNVERIFIED",
+      "reasons": [
+        "single_candidate_pool",
+        "no_daily_market_snapshots",
+        "no_historical_availability_or_selection_state",
+        "research_validity_and_review_pending"
+      ]
+    },
+    {
+      "directionId": 10,
+      "direction": "先進封裝",
+      "incumbent": {
+        "code": "2330",
+        "name": "台積電"
+      },
+      "members": [
+        "2330"
+      ],
+      "candidateCount": 1,
+      "financialComparisons": [
+        {
+          "metric": "operatingProfit",
+          "unit": "TWD",
+          "q2": "766602651000",
+          "q3": "876445164000",
+          "improved": true,
+          "sourceRefs": [
+            {
+              "period": "2026Q2",
+              "observedAt": "2026-11-16",
+              "validUntil": null,
+              "renderedHtmlSha256": [
+                "5deed6203d9fc3be63d75f9e30da3eda725a37e681b74aa3bade32d382f15749"
+              ]
+            },
+            {
+              "period": "2026Q3",
+              "observedAt": "2026-11-16",
+              "validUntil": null,
+              "renderedHtmlSha256": [
+                "78a7c45d3d3d8dd2bd4fc2d36ad196ba307ec979a31a651f5a239d38e5480bd2"
+              ]
+            }
+          ]
+        }
+      ],
+      "financialValuesComplete": true,
+      "financialLevelProposal": 1,
+      "officialEligibilityVerified": false,
+      "dailyMarketSnapshots": 0,
+      "rotationCount": null,
+      "successors": null,
+      "jumpReasonableness": "UNVERIFIED",
+      "reasons": [
+        "single_candidate_pool",
+        "no_daily_market_snapshots",
+        "no_historical_availability_or_selection_state",
+        "research_validity_and_review_pending"
+      ]
+    },
+    {
+      "directionId": 11,
+      "direction": "ABF載板",
+      "incumbent": {
+        "code": "3037",
+        "name": "欣興"
+      },
+      "members": [
+        "3037"
+      ],
+      "candidateCount": 1,
+      "financialComparisons": [
+        {
+          "metric": "operatingProfit",
+          "unit": "TWD",
+          "q2": "6651152000",
+          "q3": "10527733000",
+          "improved": true,
+          "sourceRefs": [
+            {
+              "period": "2026Q2",
+              "observedAt": "2026-11-16",
+              "validUntil": null,
+              "renderedHtmlSha256": [
+                "d4b6ce9c0fd6230b251ee54520914e4bb1850ef9b076a72b745826e8fce5acc4"
+              ]
+            },
+            {
+              "period": "2026Q3",
+              "observedAt": "2026-11-16",
+              "validUntil": null,
+              "renderedHtmlSha256": [
+                "f4fb0a2d057f0b41aa7a80ea3bc849666c6df4cbc726aebb1b5fddebf9512aef"
+              ]
+            }
+          ]
+        }
+      ],
+      "financialValuesComplete": true,
+      "financialLevelProposal": 1,
+      "officialEligibilityVerified": false,
+      "dailyMarketSnapshots": 0,
+      "rotationCount": null,
+      "successors": null,
+      "jumpReasonableness": "UNVERIFIED",
+      "reasons": [
+        "single_candidate_pool",
+        "no_daily_market_snapshots",
+        "no_historical_availability_or_selection_state",
+        "research_validity_and_review_pending"
+      ]
+    },
+    {
+      "directionId": 12,
+      "direction": "重電／電網",
+      "incumbent": {
+        "code": "1519",
+        "name": "華城"
+      },
+      "members": [
+        "1519"
+      ],
+      "candidateCount": 1,
+      "financialComparisons": [
+        {
+          "metric": "operatingProfit",
+          "unit": "TWD",
+          "q2": "1206081000",
+          "q3": "1798799000",
+          "improved": true,
+          "sourceRefs": [
+            {
+              "period": "2026Q2",
+              "observedAt": "2026-11-16",
+              "validUntil": null,
+              "renderedHtmlSha256": [
+                "80d0ad5c72905479c9c04f13636f097bcefed4027938ed6d19c593b44a209352"
+              ]
+            },
+            {
+              "period": "2026Q3",
+              "observedAt": "2026-11-16",
+              "validUntil": null,
+              "renderedHtmlSha256": [
+                "7de9d570dfdbfdfd692bcb4123b830acfda8e6d4a60f773753a779681f776e13"
+              ]
+            }
+          ]
+        }
+      ],
+      "financialValuesComplete": true,
+      "financialLevelProposal": 1,
+      "officialEligibilityVerified": false,
+      "dailyMarketSnapshots": 0,
+      "rotationCount": null,
+      "successors": null,
+      "jumpReasonableness": "UNVERIFIED",
+      "reasons": [
+        "single_candidate_pool",
+        "no_daily_market_snapshots",
+        "no_historical_availability_or_selection_state",
+        "research_validity_and_review_pending"
+      ]
+    },
+    {
+      "directionId": 13,
+      "direction": "先進製程廠務",
+      "incumbent": {
+        "code": "2404",
+        "name": "漢唐"
+      },
+      "members": [
+        "2404"
+      ],
+      "candidateCount": 1,
+      "financialComparisons": [
+        {
+          "metric": "operatingProfit",
+          "unit": "TWD",
+          "q2": "5205062000",
+          "q3": "6081326000",
+          "improved": true,
+          "sourceRefs": [
+            {
+              "period": "2026Q2",
+              "observedAt": "2026-11-16",
+              "validUntil": null,
+              "renderedHtmlSha256": [
+                "6f1a6d0a9daf8541b982736ba4351ca4a11b4cb955d32b75546e11befff361d2"
+              ]
+            },
+            {
+              "period": "2026Q3",
+              "observedAt": "2026-11-16",
+              "validUntil": null,
+              "renderedHtmlSha256": [
+                "449af41e456257151216f92dc13bdb636ed905923e97299e63c72b4abbe2f49d"
+              ]
+            }
+          ]
+        }
+      ],
+      "financialValuesComplete": true,
+      "financialLevelProposal": 1,
+      "officialEligibilityVerified": false,
+      "dailyMarketSnapshots": 0,
+      "rotationCount": null,
+      "successors": null,
+      "jumpReasonableness": "UNVERIFIED",
+      "reasons": [
+        "single_candidate_pool",
+        "no_daily_market_snapshots",
+        "no_historical_availability_or_selection_state",
+        "research_validity_and_review_pending"
+      ]
+    },
+    {
+      "directionId": 14,
+      "direction": "被動元件",
+      "incumbent": {
+        "code": "2327",
+        "name": "國巨"
+      },
+      "members": [
+        "2327"
+      ],
+      "candidateCount": 1,
+      "financialComparisons": [
+        {
+          "metric": "operatingProfit",
+          "unit": "TWD",
+          "q2": "11748714000",
+          "q3": "14602894000",
+          "improved": true,
+          "sourceRefs": [
+            {
+              "period": "2026Q2",
+              "observedAt": "2026-11-16",
+              "validUntil": null,
+              "renderedHtmlSha256": [
+                "ac12b96e2dfc742b9652d5deb1e45c1203d6bae4cdbee00e263fc931f4fd9f49"
+              ]
+            },
+            {
+              "period": "2026Q3",
+              "observedAt": "2026-11-16",
+              "validUntil": null,
+              "renderedHtmlSha256": [
+                "9d06f0739de69e8a8b71471a1754900f063b0878c819d56eba9b74e08e7c91a5"
+              ]
+            }
+          ]
+        }
+      ],
+      "financialValuesComplete": true,
+      "financialLevelProposal": 1,
+      "officialEligibilityVerified": false,
+      "dailyMarketSnapshots": 0,
+      "rotationCount": null,
+      "successors": null,
+      "jumpReasonableness": "UNVERIFIED",
+      "reasons": [
+        "single_candidate_pool",
+        "no_daily_market_snapshots",
+        "no_historical_availability_or_selection_state",
+        "research_validity_and_review_pending"
+      ]
+    },
+    {
+      "directionId": 15,
+      "direction": "藥品／CDMO",
+      "incumbent": {
+        "code": "6446",
+        "name": "藥華藥"
+      },
+      "members": [
+        "6446"
+      ],
+      "candidateCount": 1,
+      "financialComparisons": [
+        {
+          "metric": "operatingProfit",
+          "unit": "TWD",
+          "q2": "3155413000",
+          "q3": "3128958000",
+          "improved": false,
+          "sourceRefs": [
+            {
+              "period": "2026Q2",
+              "observedAt": "2026-11-16",
+              "validUntil": null,
+              "renderedHtmlSha256": [
+                "2e17c52b3709f2ceee1931f2e1f8608e1fec55148cc5db88f175544956743aca"
+              ]
+            },
+            {
+              "period": "2026Q3",
+              "observedAt": "2026-11-16",
+              "validUntil": null,
+              "renderedHtmlSha256": [
+                "49b5917991e62c659078fa1ebcbc7e4a0d47484df021aa4480f3e9494bd6e28c"
+              ]
+            }
+          ]
+        }
+      ],
+      "financialValuesComplete": true,
+      "financialLevelProposal": 0,
+      "officialEligibilityVerified": false,
+      "dailyMarketSnapshots": 0,
+      "rotationCount": null,
+      "successors": null,
+      "jumpReasonableness": "UNVERIFIED",
+      "reasons": [
+        "single_candidate_pool",
+        "no_daily_market_snapshots",
+        "no_historical_availability_or_selection_state",
+        "research_validity_and_review_pending"
+      ]
+    },
+    {
+      "directionId": 16,
+      "direction": "金融",
+      "incumbent": {
+        "code": "2883",
+        "name": "凱基金"
+      },
+      "members": [
+        "2883"
+      ],
+      "candidateCount": 1,
+      "financialComparisons": [
+        {
+          "metric": "netRevenue",
+          "unit": "TWD",
+          "q2": "38453989000",
+          "q3": null,
+          "improved": null,
+          "sourceRefs": [
+            {
+              "period": "2026Q2",
+              "observedAt": "2026-11-16",
+              "validUntil": null,
+              "renderedHtmlSha256": [
+                "1b28266cb75683a65721952c98d9bed129fe39412244ca761908658854b3afb9"
+              ]
+            },
+            {
+              "period": "2026Q3",
+              "observedAt": null,
+              "validUntil": null,
+              "renderedHtmlSha256": []
+            }
+          ]
+        },
+        {
+          "metric": "netProfit",
+          "unit": "TWD",
+          "q2": "16755995000",
+          "q3": null,
+          "improved": null,
+          "sourceRefs": [
+            {
+              "period": "2026Q2",
+              "observedAt": "2026-11-16",
+              "validUntil": null,
+              "renderedHtmlSha256": [
+                "1b28266cb75683a65721952c98d9bed129fe39412244ca761908658854b3afb9"
+              ]
+            },
+            {
+              "period": "2026Q3",
+              "observedAt": null,
+              "validUntil": null,
+              "renderedHtmlSha256": []
+            }
+          ]
+        }
+      ],
+      "financialValuesComplete": false,
+      "financialLevelProposal": null,
+      "officialEligibilityVerified": false,
+      "dailyMarketSnapshots": 0,
+      "rotationCount": null,
+      "successors": null,
+      "jumpReasonableness": "UNVERIFIED",
+      "reasons": [
+        "single_candidate_pool",
+        "no_daily_market_snapshots",
+        "no_historical_availability_or_selection_state",
+        "research_validity_and_review_pending",
+        "missing_q3_financial_values"
+      ]
+    },
+    {
+      "directionId": 17,
+      "direction": "資訊服務",
+      "incumbent": {
+        "code": "3029",
+        "name": "零壹"
+      },
+      "members": [
+        "3029"
+      ],
+      "candidateCount": 1,
+      "financialComparisons": [
+        {
+          "metric": "operatingProfit",
+          "unit": "TWD",
+          "q2": "507284000",
+          "q3": "513358000",
+          "improved": true,
+          "sourceRefs": [
+            {
+              "period": "2026Q2",
+              "observedAt": "2026-11-16",
+              "validUntil": null,
+              "renderedHtmlSha256": [
+                "34d77d1e0fb86b63c05b0c8be53f3603b845abf090c6608ce247fb8920adedd4"
+              ]
+            },
+            {
+              "period": "2026Q3",
+              "observedAt": "2026-11-16",
+              "validUntil": null,
+              "renderedHtmlSha256": [
+                "f96b909dd65aff847a7da32281c546d70744d27bc44126baab3768812fccd283"
+              ]
+            }
+          ]
+        }
+      ],
+      "financialValuesComplete": true,
+      "financialLevelProposal": 1,
+      "officialEligibilityVerified": false,
+      "dailyMarketSnapshots": 0,
+      "rotationCount": null,
+      "successors": null,
+      "jumpReasonableness": "UNVERIFIED",
+      "reasons": [
+        "single_candidate_pool",
+        "no_daily_market_snapshots",
+        "no_historical_availability_or_selection_state",
+        "research_validity_and_review_pending"
+      ]
+    },
+    {
+      "directionId": 18,
+      "direction": "醫材／隱形眼鏡",
+      "incumbent": {
+        "code": "6782",
+        "name": "視陽"
+      },
+      "members": [
+        "6782"
+      ],
+      "candidateCount": 1,
+      "financialComparisons": [
+        {
+          "metric": "operatingProfit",
+          "unit": "TWD",
+          "q2": "379307000",
+          "q3": "400603000",
+          "improved": true,
+          "sourceRefs": [
+            {
+              "period": "2026Q2",
+              "observedAt": "2026-11-16",
+              "validUntil": null,
+              "renderedHtmlSha256": [
+                "408547cba6fd79b0dfc1915f0095720a498394191bccdd63f150e11cbd7106b6"
+              ]
+            },
+            {
+              "period": "2026Q3",
+              "observedAt": "2026-11-16",
+              "validUntil": null,
+              "renderedHtmlSha256": [
+                "d84549b62d85cb979bb05d6d77b468f3cf589ae86e7b98cebe0af732392ba22b"
+              ]
+            }
+          ]
+        }
+      ],
+      "financialValuesComplete": true,
+      "financialLevelProposal": 1,
+      "officialEligibilityVerified": false,
+      "dailyMarketSnapshots": 0,
+      "rotationCount": null,
+      "successors": null,
+      "jumpReasonableness": "UNVERIFIED",
+      "reasons": [
+        "single_candidate_pool",
+        "no_daily_market_snapshots",
+        "no_historical_availability_or_selection_state",
+        "research_validity_and_review_pending"
+      ]
+    },
+    {
+      "directionId": 19,
+      "direction": "塑化",
+      "incumbent": {
+        "code": "1303",
+        "name": "南亞"
+      },
+      "members": [
+        "1303"
+      ],
+      "candidateCount": 1,
+      "financialComparisons": [
+        {
+          "metric": "operatingProfit",
+          "unit": "TWD",
+          "q2": "11357281000",
+          "q3": "18291183000",
+          "improved": true,
+          "sourceRefs": [
+            {
+              "period": "2026Q2",
+              "observedAt": "2026-11-16",
+              "validUntil": null,
+              "renderedHtmlSha256": [
+                "d59f925427c4e4096f13df3367009f15de0e013d1cc88df7c5fdea54fa78ebca"
+              ]
+            },
+            {
+              "period": "2026Q3",
+              "observedAt": "2026-11-16",
+              "validUntil": null,
+              "renderedHtmlSha256": [
+                "aefb8f0e3575cd79e9c0bb7bc3cb23f51253ed7ab52791254c56ed9981468a8f"
+              ]
+            }
+          ]
+        }
+      ],
+      "financialValuesComplete": true,
+      "financialLevelProposal": 1,
+      "officialEligibilityVerified": false,
+      "dailyMarketSnapshots": 0,
+      "rotationCount": null,
+      "successors": null,
+      "jumpReasonableness": "UNVERIFIED",
+      "reasons": [
+        "single_candidate_pool",
+        "no_daily_market_snapshots",
+        "no_historical_availability_or_selection_state",
+        "research_validity_and_review_pending"
+      ]
+    },
+    {
+      "directionId": 20,
+      "direction": "低軌衛星",
+      "incumbent": {
+        "code": "3491",
+        "name": "昇達科"
+      },
+      "members": [
+        "3491"
+      ],
+      "candidateCount": 1,
+      "financialComparisons": [
+        {
+          "metric": "operatingProfit",
+          "unit": "TWD",
+          "q2": "241443000",
+          "q3": "195445000",
+          "improved": false,
+          "sourceRefs": [
+            {
+              "period": "2026Q2",
+              "observedAt": "2026-11-16",
+              "validUntil": null,
+              "renderedHtmlSha256": [
+                "70aac097a400c6f53b320eca4b25f0eda4504eaf48ecbe8387cb82aea7a51bef"
+              ]
+            },
+            {
+              "period": "2026Q3",
+              "observedAt": "2026-11-16",
+              "validUntil": null,
+              "renderedHtmlSha256": [
+                "82385f2fd981439da55257801716ee76934a05d9c943d1462ee8d2b4e18a4641"
+              ]
+            }
+          ]
+        }
+      ],
+      "financialValuesComplete": true,
+      "financialLevelProposal": 0,
+      "officialEligibilityVerified": false,
+      "dailyMarketSnapshots": 0,
+      "rotationCount": null,
+      "successors": null,
+      "jumpReasonableness": "UNVERIFIED",
+      "reasons": [
+        "single_candidate_pool",
+        "no_daily_market_snapshots",
+        "no_historical_availability_or_selection_state",
+        "research_validity_and_review_pending"
+      ]
+    }
+  ],
+  "notProven": [
+    "historical rotation counts, successors, hysteresis stability, threshold calibration",
+    "point-in-time candidate availability, source validity, independent research review",
+    "P4 partial publication, adoption, prediction settlement, deployment",
+    "raw MOPS HTML extraction independently repeated in RS-34 (normalized RS-32 input only)"
+  ]
+}

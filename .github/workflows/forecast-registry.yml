@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   forecast-registry-main:
-    runs-on: ${{ vars.CI_HOSTED_AVAILABLE == 'true' && 'ubuntu-latest' || fromJSON('["self-hosted","jcv-code-dev-ci"]') }}
+    runs-on: [self-hosted, jcv-code-dev-ci]
     steps:
       - name: Checkout full history
         uses: actions/checkout@v4

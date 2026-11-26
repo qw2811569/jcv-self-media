@@ -1,0 +1,11 @@
+{
+  "url": "https://developers.openai.com/codex/auth/",
+  "retrieval": "moli fetch --dump markdown --wait-until done",
+  "status": "PASS_PAGE_CONTENT",
+  "sha256": "f7db5e234460716ebef9ab3c9686602857b68b2342ab8349b4ff803fad9ab9a1",
+  "supports": [
+    "CODEX_HOME/auth.json file credential store",
+    "codex login status"
+  ],
+  "symlink_authority": "RS-10 brief; symlink is task-authorized reuse, not claimed as official documented isolation guarantee"
+}

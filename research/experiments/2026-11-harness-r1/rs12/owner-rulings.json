@@ -1,0 +1,17 @@
+{
+  "task": "RS-12",
+  "date": "2026-11-13",
+  "authority": "研究 owner（本人）",
+  "source": "本人提供的 RS-12 brief，轉載 app space Assistant 對話；沒有獨立讀回該對話",
+  "verbatim": [
+    "1. 題目「要把『做題者』從 codex 改成 Claude（Sonnet 5.5）嗎？所有做法都用同一個模型做題，比較才公平。」本人選「改用 Claude」。",
+    "2. 題目「原計畫 330 分鐘上限已幾乎用完（剩約 11 分鐘）……要怎麼調？」本人選「做題階段另給 300 分鐘」：建考場已花的不算進來，**做題＋出題＋評分＋複審另設 300 agent 分鐘硬上限**；其他停損規則不變。",
+    "3. 先前已裁定：沙箱內暫時、寫不回主機的寫入可接受。"
+  ],
+  "supplement_only": true,
+  "all_other_criteria": "unchanged",
+  "executor_model": "claude-sonnet-5-5",
+  "stage_agent_minutes_cap": 300,
+  "executor_minutes_cap": 15,
+  "calendar_hours_cap": 8
+}

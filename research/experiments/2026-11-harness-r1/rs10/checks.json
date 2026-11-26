@@ -1,0 +1,42 @@
+{
+  "observed_utc": "2026-11-12T21:06:46.098818+00:00",
+  "checks": [
+    {
+      "command": "python3 research/experiments/2026-11-harness-r1/rs10/verify-receipts.py",
+      "exit_code": 0,
+      "private_output": ".tmp/rs10/private/receipt-check.txt",
+      "sha256": "f9e14387f32fd4cc3499d88f3571bf8581eebe8da0fbb64956635df4851f0879"
+    },
+    {
+      "command": "npm run verify:research",
+      "exit_code": 0,
+      "private_output": ".tmp/rs10/private/verify-research.txt",
+      "sha256": "c63fb1a1dee945e1bf130f4fd269a6033c76cd2d03036fd5ad1cbc7c0b0039e2",
+      "qualification": "整鏈程序已完成exit0；不證完整研究重建或方法成效"
+    },
+    {
+      "command": "git diff --check research/entry-20261112...HEAD",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 research/experiments/2026-11-harness-r1/rs10/scan-secrets.py",
+      "exit_code": 0,
+      "report": "evidence/secret-scan.json"
+    },
+    {
+      "command": "git diff --check research/entry-20261112",
+      "exit_code": 0,
+      "scope": "包含複審修正的工作樹差異；final commit檢查另附proof"
+    }
+  ],
+  "limitations": [
+    "未跑r90/r97",
+    "未驗全部MCP工具邊界",
+    "未驗兩個聊天平台",
+    "不是完整研究模型重建"
+  ],
+  "known_check_setup_failures": [
+    "秘密掃描初次讀到ignored __pycache__ 的 pyc 而 UnicodeDecodeError；限縮為交件文字副檔名後完成，沒有忽略文字解碼錯誤或秘密命中",
+    "暫存差異檢查發現新CSV的CRLF被視為trailing whitespace；在唯一複審前統一為LF，保留修正commit"
+  ]
+}

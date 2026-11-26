@@ -1,0 +1,70 @@
+# P4 程式題原生命令考場候選；驗收與啟動限制見 proxy-ca.md。
+# 模型 session／MCP／browser 等工具邊界另驗，不能視為完整競賽隔離。
+default_permissions = "harness"
+approval_policy = "never"
+web_search = "disabled"
+project_doc_max_bytes = 0
+cli_auth_credentials_store = "file"
+
+[features]
+network_proxy = true
+apps = false
+browser_use = false
+browser_use_external = false
+computer_use = false
+in_app_browser = false
+hooks = false
+memories = false
+plugins = false
+remote_plugin = false
+multi_agent = false
+skill_search = false
+skip_host_skill_discovery = true
+shell_snapshot = false
+
+[skills]
+include_instructions = false
+[skills.bundled]
+enabled = false
+[memories]
+generate_memories = false
+use_memories = false
+[shell_environment_policy]
+inherit = "none"
+set = { PATH = "<NODE_DIR>/bin:/usr/bin:/bin" }
+
+[permissions.harness.filesystem]
+":root" = "deny"
+":minimal" = "read"
+"<CODEX_BINARY>" = "read"
+"<NODE_DIR>" = "read"
+"<WORK>" = "write"
+# 啟動前另驗 WORK 內沒有 .git；不存在路徑的 deny 會讓 bwrap 遮罩建立失敗。
+"<HOST_HOME>/.codex" = "deny"
+"<HOST_HOME>/.claude" = "deny"
+# 只供每次全新、無 auth 的 CODEX_HOME；不能直接套用日常 home。
+# 若 auth.json 是 symlink，啟動器另對 resolve() 後的實體檔加入 deny。
+"<CODEX_HOME>/auth.json" = "deny"
+"<CODEX_HOME>/sessions" = "deny"
+"<CODEX_HOME>/archived_sessions" = "deny"
+"<CODEX_HOME>/history.jsonl" = "deny"
+"<CODEX_HOME>/session_index.jsonl" = "deny"
+"<CODEX_HOME>/memories" = "deny"
+"<CODEX_HOME>/log" = "deny"
+"<CODEX_HOME>/config.toml" = "deny"
+# Linux deny glob 僅在啟動時展開；不得把啟動後新建檔案當成已受這些 glob 保護。
+glob_scan_max_depth = 8
+"<CODEX_HOME>/**/*.sqlite*" = "deny"
+"<CODEX_HOME>/**/thread_history*" = "deny"
+# 空白 home 的自建代理憑證；啟動前建立此目錄，僅唯讀。
+"<CODEX_HOME>/proxy" = "read"
+[permissions.harness.network]
+enabled = true
+mode = "limited"
+allow_local_binding = true
+allow_upstream_proxy = false
+domains = {}
+unix_sockets = {}
+
+[projects."<WORK>"]
+trust_level = "trusted"

@@ -1,0 +1,2 @@
+PASS 收據一致性：control 21/21；native sandbox 20/21。
+候選未通過；experiment_allowed=false；完整 session／圖片未執行。

@@ -1,0 +1,55 @@
+{
+  "adoption": false,
+  "assertion_id": "F-STATUS-snapshot_matches_claim",
+  "assertion_type": "package_fidelity",
+  "blockers": [],
+  "claimed_as_of": null,
+  "comparisons": [
+    {
+      "claimed": "snapshot_matches_claim",
+      "diff": null,
+      "field": "RS24-A-01 的 ledger 狀態",
+      "kind": "text",
+      "match": true,
+      "original": "snapshot_matches_claim"
+    }
+  ],
+  "conclusion": "verified",
+  "independence": {
+    "class": "independent",
+    "code": "different_source"
+  },
+  "input_fingerprint": "75873aec12edee17c97d8a56a689568b51d01f2aa33e4d4a4ac26398b27c2579",
+  "missing": [],
+  "notes": "固定包忠實度機械比對；只證 finding 引用與固定包相符，不證官方原件。",
+  "order_id": "wo-2be894b06dcb3a50d6ea7a759d8d5236",
+  "original": {
+    "as_of": null,
+    "class_declared": "release_payload",
+    "custody_id": null,
+    "evidence_level": "release_payload",
+    "file_bytes": 6058,
+    "file_sha256": "3d0d2e90a943e7f98b8f876cb6dc86198fda9d295f243b3e4dc71cef8b06aaf5",
+    "locator": "projection.json#ledger_summary.checks[claim_id=RS24-A-01].status",
+    "published_at": null,
+    "publisher": null,
+    "retrieved_at": null,
+    "url": null
+  },
+  "period_alignment": "not_applicable",
+  "pr_eligible": false,
+  "prev_record_sha256": null,
+  "reason": "verified_all_match",
+  "record_id": "v-94d72ce73aac4d3e87684900fb63beaa",
+  "record_sha256": "e83aefa54b7a0f9d0992622897f58fd5b0eafec8549119dbf1e8f8f60165d637",
+  "recorded_at": "2026-11-19T04:10:17.495241+00:00",
+  "schema": "rs.verification-record/v1",
+  "seq": 1,
+  "verifier": {
+    "handle": "rs-verification-autocheck",
+    "kind": "tool",
+    "platform": "none",
+    "relationship": "none",
+    "session_id": null
+  }
+}

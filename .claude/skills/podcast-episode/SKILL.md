@@ -1,9 +1,11 @@
 ---
 name: podcast-episode
-description: 韭菜之聲單集製作 SOP（週三型／週五型帶狀）。用戶說「做今天的 podcast」「做這週韭菜之聲」「做 EP42」「寫本週 podcast」「整理成節目稿」「做族群榜」「做誰先表態」時必用。canonical 全文在 podcast/EPISODE-PLAYBOOK.md（六件／七件交付物的誰產·讀哪節·抓什麼·過哪關·前置相依、三方分工、gate 鏈）。
+description: 韭菜之聲歷史集數（EP46 以前）的追溯入口。**本 repo 的 podcast/ 已停更；用戶說「做今天的 podcast」「做這週韭菜之聲」「寫本週 podcast」「整理成節目稿」「做族群榜」「做誰先表態」時不要在這裡做，請到 P3 `jcv-podcast`（開發機 /home/chenkuichen/app/jcv-podcast）用那邊的 podcast-episode。** 只有要查歷史集數怎麼做出來時才讀本檔。
 ---
 
-# 韭菜之聲 · 單集製作
+# 韭菜之聲 · 單集製作（歷史，已停更）
+
+> **要做新節目：停在這裡，改到 P3 `jcv-podcast`。** 本 repo 的 `podcast/` 是搬到 P3 前的歷史內容，停止更新（見 [RESEARCH.md](../../../RESEARCH.md)）；以下流程只供追溯舊集數，照做會產到沒人用的地方。
 
 **唯一製作流程 canonical：讀 `podcast/EPISODE-PLAYBOOK.md` 全文，照集型走 §5（wed）或 §6（fri），每件交付物過完五欄才算完成。** 本檔只是觸發入口：交付物清單、分工、gate 指令、相依順序一律以 PLAYBOOK 當下版本為準，本檔不複述（避免 drift）。
 

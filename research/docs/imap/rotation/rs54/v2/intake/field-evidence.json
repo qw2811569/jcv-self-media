@@ -1,0 +1,77 @@
+{
+  "provenance": "RESEARCH_CANDIDATE",
+  "rows": [
+    {
+      "code": "3711",
+      "directionId": 10,
+      "fetchedAt": "2026-11-21T05:26:38.835202+08:00",
+      "field": "catalyst",
+      "sourceSha256": "ed0d5f8ef3686f0ac560fa15421132262c18eba651e36114267a2ac1c2b2d8d9",
+      "sourceUrl": "https://ase.aseglobal.com/blog/technology/panel-level-packaging-and-the-next-phase-of-scaling/",
+      "validFrom": "2026-11-21T05:51:48.860825+08:00",
+      "validUntil": "2026-12-31",
+      "value": {
+        "dated": false,
+        "event": true,
+        "profitLink": false,
+        "reason": "五月英文稿預計同一 310 mm 面板線在 2027 年上半年投入生產，八月技術文把目標寫為 by the first quarter of 2027。本版取相同具名產線兩項公開規劃的交集，交首季範圍。原件未給確切日期、訂單認列和獲利，日期與獲利不加分。",
+        "sources": [
+          {
+            "label": "ASE 五月英文新聞稿，首段",
+            "url": "https://www.aseglobal.com/press-room/310x310/"
+          },
+          {
+            "label": "ASE 八月技術文章，末兩段",
+            "url": "https://ase.aseglobal.com/blog/technology/panel-level-packaging-and-the-next-phase-of-scaling/"
+          }
+        ],
+        "validUntil": "2026-12-31",
+        "window": {
+          "end": "2027-03-31",
+          "start": "2027-01-01"
+        }
+      }
+    },
+    {
+      "code": "1303",
+      "directionId": 19,
+      "fetchedAt": "2026-11-21T05:26:34.687934+08:00",
+      "field": "catalyst",
+      "sourceSha256": "ea74c4d95b399c0b987873807f0775cf481ed4112b1ec1f8e6e83b6b38d8f428",
+      "sourceUrl": "https://www.npc.com.tw/npcfile/public/report/premat/20261118164058210.pdf",
+      "validFrom": "2026-11-21T05:29:50.023263+08:00",
+      "validUntil": "2026-12-31",
+      "value": {
+        "dated": false,
+        "event": true,
+        "profitLink": false,
+        "reason": "美國軟質膠布擴建計畫列 2027 年 1 月預計投產，年產能增加 1.4 萬噸。原件只給月份，未揭露該項出貨量、售價、認列或獲利傳導，本版不給日期及獲利加分。",
+        "sources": [
+          {
+            "label": "南亞第三季營運概況 PDF p.14",
+            "url": "https://www.npc.com.tw/npcfile/public/report/premat/20261118164058210.pdf"
+          }
+        ],
+        "validUntil": "2026-12-31",
+        "window": {
+          "end": "2027-01-31",
+          "start": "2027-01-01"
+        }
+      }
+    }
+  ],
+  "schema": "imap.rotation-field-evidence/v1",
+  "sources": [
+    {
+      "path": "research/docs/imap/rotation/rs54/v2/originals/3711-ase-aug.html",
+      "sha256": "ed0d5f8ef3686f0ac560fa15421132262c18eba651e36114267a2ac1c2b2d8d9",
+      "url": "https://ase.aseglobal.com/blog/technology/panel-level-packaging-and-the-next-phase-of-scaling/"
+    },
+    {
+      "path": "research/docs/imap/rotation/rs54/originals/1303-nanya-expansion.pdf",
+      "sha256": "ea74c4d95b399c0b987873807f0775cf481ed4112b1ec1f8e6e83b6b38d8f428",
+      "url": "https://www.npc.com.tw/npcfile/public/report/premat/20261118164058210.pdf"
+    }
+  ],
+  "version": 1
+}

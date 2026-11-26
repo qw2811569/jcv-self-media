@@ -1,0 +1,29 @@
+{
+  "actor": "local-offline-producer",
+  "disposition": "received",
+  "errors": [],
+  "event_id": "e-3e35cb87aff94930a1fdef4d3867a9f0",
+  "event_sha256": "c32acda23cd946d1276e13fd02507dd94c56a5cad0d875d420afecda0d3ac89d",
+  "identity_assurance": "local-process-only",
+  "previous_sha256": "d6d1d30ca8a9ab9ff2dad17e7cc77cd111829bad434958ca13de0fc41178918f",
+  "record": {
+    "id": "PROBE-f2fa56e125e442707bfd",
+    "kind": "request",
+    "payload": {
+      "evaluation_date": "2026-11-14",
+      "reason_codes": [
+        "missing_snapshot"
+      ],
+      "requested_scope": "same-day-full",
+      "result": null,
+      "snapshot_id": "NO-SNAPSHOT",
+      "status": "needs_supplement"
+    },
+    "schema": "rs.pilot/v1"
+  },
+  "schema": "rs.pilot-event/v1",
+  "sequence": 22,
+  "server_received_at": "2026-11-14T02:59:26.662748+00:00",
+  "status": "diagnostic",
+  "verification": "scoped-check-only"
+}

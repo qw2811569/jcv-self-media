@@ -1,8 +1,9 @@
 # 韭菜之聲 · 研究與歷史自媒體內容入口
 
-> **研究從 [RESEARCH.md](RESEARCH.md) 開始。** `qw2811569/jcv-self-media` 是個股／族群研究的唯一正本，新研究沿用 [PLAYBOOK](research/PLAYBOOK.md) 與既有驗證器。
+> **研究從 `main` 的 [RESEARCH.md](RESEARCH.md) 開始。** `qw2811569/jcv-self-media` 是個股／族群研究的唯一正本，新研究沿用 [PLAYBOOK](research/PLAYBOOK.md) 與既有驗證器。`research/entry-20261112` 保留供來源驗證，不再作為新任務的基底。
 > `podcast/`、`lecture/` 是搬到 P3／P4 前的歷史內容，停止更新；新節目與課程分別在 `jcv-podcast`、`jcv-courses` 維護。下方自媒體製作規範與路徑保留供歷史追溯，現行研究與引用邊界以 [RESEARCH.md](RESEARCH.md) 為準。本次只寫說明，不搬、不刪資料。
-> 最後更新：2026-11-12（星期四）
+
+換機或跑檢查見[維護頁](docs/maintenance.md)；不在 Git 裡的開發設定與收件備份見[資料封存索引](docs/data-archive/2026-11-22.md)。
 
 ## git/VM 三層邊界（鐵則）
 
@@ -30,7 +31,7 @@
 | [`stock-reports/2026-07-22-innolux-3481/`](stock-reports/2026-07-22-innolux-3481/) | 群創 3481 | 已歸檔 |
 | [`stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/`](stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/corpus/INDEX.md) | 三集瑞-KY 6862 · 高功率電感／AI 伺服器供電族群 | 已歸檔 · **ACCEPTED-PARTIAL**（兩位獨立 reviewer 到齊、open P0/P1＝0；8 格資料缺口為公司未揭露或申報期未到） |
 | [`stock-reports/2026-08-10-6862-3357-power-inductor/`](stock-reports/2026-08-10-6862-3357-power-inductor/report.html) | 高功率電感／AI 伺服器供電 · **族群／主題 Sector**（核心 4 檔＋代理 1） | 已歸檔 · 12 頁 · 四檔各一本 DCF、各一個籌碼判定、四件套 11/12 格（[peer-deep-dive.md](stock-reports/2026-08-10-6862-3357-power-inductor/peer-deep-dive.md)）；估值與 ledger 與上一列共用，不另建 corpus |
-| [`stock-reports/2026-09-15-wave-candidates/`](stock-reports/2026-09-15-wave-candidates/corpus/INDEX.md) | 波段候選、全市場篩選與追加模型 | 歷史研究歸檔；合併 main 後才是正式引用版本。資料待重驗，不新增全案 PASS；[來源盤點與恢復方式](stock-reports/2026-09-15-wave-candidates/corpus/admission/README.md)、[本次驗證範圍](stock-reports/2026-09-15-wave-candidates/corpus/admission/validation.md) |
+| [`stock-reports/2026-09-15-wave-candidates/`](stock-reports/2026-09-15-wave-candidates/corpus/INDEX.md) | 波段候選、全市場篩選與追加模型 | 已收錄於 `main` 的歷史研究；資料待重驗，不新增全案 PASS。[來源盤點與恢復方式](stock-reports/2026-09-15-wave-candidates/corpus/admission/README.md)、[收錄驗證範圍](stock-reports/2026-09-15-wave-candidates/corpus/admission/validation.md) |
 
 ## 導流漏斗（QA）
 
@@ -49,7 +50,7 @@
 
 ## 待整理 / 待拍板
 
-見 `stock-reports/report-workflow-system.md §11`（資產備份、小市值門檻、復盤公開、分級鎖法、renderer 進 git、umbrella 命名）。
+見 `stock-reports/report-workflow-system.md §11`（小市值門檻、復盤公開、分級鎖法、renderer 進 git、umbrella 命名）。
 
 ## 備份 remote（異地備份）
 

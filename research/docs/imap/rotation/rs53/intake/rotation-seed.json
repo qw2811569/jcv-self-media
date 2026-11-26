@@ -1,0 +1,129 @@
+{
+  "directions": [
+    {
+      "code": "3231",
+      "directionId": 1,
+      "effectiveFrom": null,
+      "market": "TWSE"
+    },
+    {
+      "code": "2345",
+      "directionId": 2,
+      "effectiveFrom": null,
+      "market": "TWSE"
+    },
+    {
+      "code": "3017",
+      "directionId": 3,
+      "effectiveFrom": null,
+      "market": "TWSE"
+    },
+    {
+      "code": "2344",
+      "directionId": 4,
+      "effectiveFrom": null,
+      "market": "TWSE"
+    },
+    {
+      "code": "6213",
+      "directionId": 5,
+      "effectiveFrom": null,
+      "market": "TWSE"
+    },
+    {
+      "code": "6442",
+      "directionId": 6,
+      "effectiveFrom": null,
+      "market": "TWSE"
+    },
+    {
+      "code": "3661",
+      "directionId": 7,
+      "effectiveFrom": null,
+      "market": "TWSE"
+    },
+    {
+      "code": "6781",
+      "directionId": 8,
+      "effectiveFrom": null,
+      "market": "TWSE"
+    },
+    {
+      "code": "1560",
+      "directionId": 9,
+      "effectiveFrom": null,
+      "market": "TWSE"
+    },
+    {
+      "code": "2330",
+      "directionId": 10,
+      "effectiveFrom": null,
+      "market": "TWSE"
+    },
+    {
+      "code": "3037",
+      "directionId": 11,
+      "effectiveFrom": null,
+      "market": "TWSE"
+    },
+    {
+      "code": "1519",
+      "directionId": 12,
+      "effectiveFrom": null,
+      "market": "TWSE"
+    },
+    {
+      "code": "2404",
+      "directionId": 13,
+      "effectiveFrom": null,
+      "market": "TWSE"
+    },
+    {
+      "code": "2327",
+      "directionId": 14,
+      "effectiveFrom": null,
+      "market": "TWSE"
+    },
+    {
+      "code": "6446",
+      "directionId": 15,
+      "effectiveFrom": null,
+      "market": "TWSE"
+    },
+    {
+      "code": "2883",
+      "directionId": 16,
+      "effectiveFrom": null,
+      "market": "TWSE"
+    },
+    {
+      "code": "3029",
+      "directionId": 17,
+      "effectiveFrom": null,
+      "market": "TWSE"
+    },
+    {
+      "code": "6782",
+      "directionId": 18,
+      "effectiveFrom": null,
+      "market": "TWSE"
+    },
+    {
+      "code": "1303",
+      "directionId": 19,
+      "effectiveFrom": null,
+      "market": "TWSE"
+    },
+    {
+      "code": "3491",
+      "directionId": 20,
+      "effectiveFrom": null,
+      "market": "TPEx"
+    }
+  ],
+  "ownerRuling": null,
+  "provenance": "RESEARCH_CANDIDATE",
+  "schema": "imap.rotation-seed-proposal/v1",
+  "status": "pending",
+  "version": 1
+}

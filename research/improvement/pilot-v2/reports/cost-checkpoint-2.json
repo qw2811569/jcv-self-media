@@ -1,0 +1,17 @@
+{
+  "external_data_requests": 0,
+  "finmind_requests": 0,
+  "measured_until": "2026-11-14T03:13:12.589832+00:00",
+  "measurement_source": "worker第一個exec至本截點；reviewer hc created_ms至kill finished_ms，含工具等待與審查完成後短暫idle；不是供應商usage",
+  "native_tokens": "unknown",
+  "new_purchases_twd": 0,
+  "p4_support_cost": "unknown_separate_JC46_JC44",
+  "remaining_task_agent_hours_lower_bound": 19.400937,
+  "reviewer_round1_agent_hours_upper_bound": 0.150566,
+  "subscription_cost": "unknown",
+  "task_agent_hours_cap": 20,
+  "total_agent_hours_upper_bound": 0.599063,
+  "week_budget_hours": 40,
+  "week_other_tasks_agent_hours": "unknown",
+  "worker_agent_hours": 0.448497
+}

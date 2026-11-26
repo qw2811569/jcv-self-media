@@ -1,0 +1,31 @@
+{
+  "actor": "local-offline-writer",
+  "disposition": "received",
+  "errors": [],
+  "event_id": "e-243ce2476cdc4da2b40928646034a878",
+  "event_sha256": "a67a51df2db778f7a7350893a6b13b9678a56ee4459f68dee340057cbc07119a",
+  "identity_assurance": "local-process-only",
+  "original_bytes": 466,
+  "original_sha256": "053c1be5f2d9e9f1c39c156c9c0187d581254e0ff4cfb52ff1d8344bd4eff294",
+  "payload_sha256": "053c1be5f2d9e9f1c39c156c9c0187d581254e0ff4cfb52ff1d8344bd4eff294",
+  "pr_eligible": false,
+  "previous_sha256": "cef58dc897149a9ed37a93f0b0de6286568c60aabb198ebfc3c0643c668bcc69",
+  "receipt_id": "r-95dbe75cf34f45a9a9349b71a69d63f5",
+  "record": {
+    "id": "CORR-B-P4-FG-C6",
+    "kind": "correction",
+    "payload": {
+      "reason": "JC-46已交一組真full歷史F完整輸入，RS獨立重算24項符合；原先F輸入缺件已補。完整G仍缺來源有效期，今日正式F/G及JC-44原生結果仍未證。",
+      "replacement_ref": "P4-F-C6-24993bda4cf4c016",
+      "target_id": "B-P4-FG",
+      "target_sha256": "5b05d87dafcdb7f200a5b93de5e4104937cb86dbe3bab71c0da1d5f930422b42"
+    },
+    "schema": "rs.pilot/v1"
+  },
+  "schema": "rs.pilot-event/v1",
+  "sequence": 37,
+  "server_received_at": "2026-11-14T04:03:56.293195+00:00",
+  "status": "candidate",
+  "urls_fetched": false,
+  "verification": "unverified"
+}

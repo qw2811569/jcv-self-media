@@ -1,0 +1,25 @@
+{
+  "checked_at": "2026-11-13",
+  "claude": {
+    "file_bytes": 30000000,
+    "source": "https://support.claude.com/en/articles/8241126-upload-files-to-claude",
+    "file_count_note": "官方無固定檔數上限，總內容受 context 容量約束",
+    "file_limit": null,
+    "package_file_budget": 1
+  },
+  "chatgpt": {
+    "file_bytes": 512000000,
+    "text_tokens": 2000000,
+    "free_uploads_per_day": 3,
+    "source": "https://help.openai.com/en/articles/8555545-file-uploads-faq",
+    "file_limit": 5,
+    "package_file_budget": 1,
+    "file_count_note": "以 Free 5檔為所有方案最低上限"
+  },
+  "claude_skill": {
+    "name_chars": 64,
+    "description_chars": 200,
+    "zip_bytes": null,
+    "source": "https://support.claude.com/en/articles/12512198-how-to-create-custom-skills"
+  }
+}

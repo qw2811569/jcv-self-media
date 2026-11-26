@@ -1,0 +1,94 @@
+{
+  "tool": "moli 1.1.19",
+  "sources": [
+    {
+      "id": "openai-permissions",
+      "url": "https://developers.openai.com/codex/permissions",
+      "title": "Permissions",
+      "method": "moli fetch --timeout 10000 --dump markdown https://developers.openai.com/codex/permissions",
+      "exit_code": 0,
+      "captured_file": ".tmp/rs9/docs/permissions-v2.md",
+      "captured_file_mtime_utc": "2026-11-12T19:57:17.581349+00:00",
+      "bytes": 67765,
+      "sha256": "050c02e078517f7c3c0b8ff120bda9d241c0af7a1fa04de7a08b577c05427376"
+    },
+    {
+      "id": "openai-config",
+      "url": "https://developers.openai.com/codex/config-reference/",
+      "title": "Configuration Reference",
+      "method": "moli fetch --timeout 10000 --dump markdown https://developers.openai.com/codex/config-reference/",
+      "exit_code": 0,
+      "captured_file": ".tmp/rs9/docs/openai-config.md",
+      "captured_file_mtime_utc": "2026-11-12T19:55:56.319533+00:00",
+      "bytes": 265337,
+      "sha256": "bb0c4beff4bba55e34595a9882c172964f5fd00e5807fa2072c94fb141b43916"
+    },
+    {
+      "id": "openai-auth",
+      "url": "https://developers.openai.com/codex/auth/",
+      "title": "Authentication",
+      "method": "moli fetch --timeout 10000 --dump markdown https://developers.openai.com/codex/auth/",
+      "exit_code": 0,
+      "captured_file": ".tmp/rs9/docs/auth-v2.md",
+      "captured_file_mtime_utc": "2026-11-12T19:57:17.927357+00:00",
+      "bytes": 54650,
+      "sha256": "cc549e9f96ec9a862d14697ca23493ee8bcedac80e64427395772f8b579253f4"
+    },
+    {
+      "id": "claude-sandbox",
+      "url": "https://code.claude.com/docs/en/sandboxing",
+      "title": "Configure the sandboxed Bash tool",
+      "method": "moli fetch --timeout 10000 --dump markdown https://code.claude.com/docs/en/sandboxing",
+      "exit_code": 0,
+      "captured_file": ".tmp/rs9/docs/claude-sandbox.md",
+      "captured_file_mtime_utc": "2026-11-12T19:55:54.641496+00:00",
+      "bytes": 119260,
+      "sha256": "7e079a6ed3ca307ffb9948af64c11270a39611538332afed32311e4d069cff47"
+    },
+    {
+      "id": "claude-permissions",
+      "url": "https://code.claude.com/docs/en/permissions",
+      "title": "Permissions",
+      "method": "moli fetch --timeout 10000 --dump markdown https://code.claude.com/docs/en/permissions",
+      "exit_code": 0,
+      "captured_file": ".tmp/rs9/docs/claude-permissions.md",
+      "captured_file_mtime_utc": "2026-11-12T19:56:48.998710+00:00",
+      "bytes": 97240,
+      "sha256": "fe421290a836963607cc23d18b965e0c0ef4876a0f705b3737e09d6de5238d1a"
+    },
+    {
+      "id": "claude-settings-reference",
+      "url": "https://code.claude.com/docs/en/settings-reference",
+      "title": "Settings reference",
+      "method": "moli fetch --timeout 10000 --dump markdown https://code.claude.com/docs/en/settings-reference",
+      "exit_code": 0,
+      "captured_file": ".tmp/rs9/docs/claude-reference.md",
+      "captured_file_mtime_utc": "2026-11-12T19:56:56.803885+00:00",
+      "bytes": 444025,
+      "sha256": "10d5782e0fa3b5e50dd96426fe725385b90824a66d63afa9047cd8e57efb352f"
+    }
+  ],
+  "failed_or_unused": [
+    {
+      "url": "https://developers.openai.com/codex/security/",
+      "result": "取回的是 Codex Security 產品頁，未拿來證明 CLI 權限"
+    },
+    {
+      "url": "https://developers.openai.com/docs/permissions",
+      "result": "頁面為 Page not found；改讀 /codex/permissions 成功"
+    },
+    {
+      "url": "https://developers.openai.com/docs/agent-approvals-security",
+      "result": "未用於主張；另以 Permissions 頁涵蓋相關設定"
+    },
+    {
+      "url": "https://developers.openai.com/codex/agent-approvals-security",
+      "result": "未用於主張"
+    },
+    {
+      "url": "https://developers.openai.com/docs/auth",
+      "result": "未用於主張；以 /codex/auth 實際取回頁為準"
+    }
+  ],
+  "qualification": "只保存來源指紋與自有摘要；文件全文暫存在本工作樹 .tmp，沒有納入 Git。"
+}

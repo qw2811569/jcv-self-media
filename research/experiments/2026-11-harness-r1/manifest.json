@@ -1,0 +1,83 @@
+{
+  "experiment_id": "2026-11-harness-r1",
+  "status": "BLOCKED",
+  "purpose": "預期原件清單，並非已匯出封包的核准manifest",
+  "historical_receipt_commit": "bffac700dd117060362a6b12e748b5fec018428c",
+  "historical_receipts": [
+    "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r90-abf/root-official-reread.json",
+    "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r97-nandian-quarter-bridge/model.json"
+  ],
+  "checked_scopes": [
+    "/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-6-task",
+    "/home/chenkuichen/app/jcv-self-media",
+    "/home/chenkuichen/app/.tmp/harness-audit"
+  ],
+  "search_method": "Filename-only walk; excluded .git, node_modules, .ssh, .aws, .gnupg, .venv. Matched three specified original basenames and PDF/HTML filenames inside r90-abf or directly in r90-named directories. No candidate files found. No raw file contents read.",
+  "items": [
+    {
+      "item": "r90 Chinese PDF",
+      "status": "MISSING_IN_CHECKED_SCOPE",
+      "original_reference": "https://mopsov.twse.com.tw/nas/STR/303720260729M001.pdf",
+      "expected_sha256": "40f687bb762d92d66a867d504f968d769d3521b533cea291f7113e5ba1ec4bc4",
+      "candidate_paths": [],
+      "exists": "unknown; no candidate located in searched scope",
+      "size_bytes": null,
+      "actual_bytes_sha256": null
+    },
+    {
+      "item": "r90 English PDF",
+      "status": "NOT_VERIFIED_AFTER_STOP",
+      "original_reference": "https://mopsov.twse.com.tw/nas/STR/303720260729E001.pdf",
+      "expected_sha256": "69840c6f7ae1550b1e159b9421efefd1675857e79459ce396cb6a8f8b031e4fa",
+      "candidate_paths": [],
+      "exists": "unknown; no candidate located in searched scope",
+      "size_bytes": null,
+      "actual_bytes_sha256": null
+    },
+    {
+      "item": "r90 consolidated financial statements HTML",
+      "status": "NOT_VERIFIED_AFTER_STOP",
+      "original_reference": null,
+      "expected_sha256": "b1667c9306cdb3307bad5f9fd178d90515f014a687181b2123b3987f431a3693",
+      "candidate_paths": [],
+      "exists": "unknown; receipt has no local cache path; no candidate located by limited filename search",
+      "size_bytes": null,
+      "actual_bytes_sha256": null
+    },
+    {
+      "item": "r97 Nandian MOPS HTML",
+      "status": "NOT_VERIFIED_AFTER_STOP",
+      "original_reference": "q4-selection-20260917/proof-extension/r94-operating-inputs/8046/raw/8046-2026q2-mops.html",
+      "expected_sha256": "f24dd4e28b20748cb921b1620d8589d466686521d36b968ff3496321c5f46b60",
+      "candidate_paths": [],
+      "exists": "unknown; no candidate located in searched scope",
+      "size_bytes": null,
+      "actual_bytes_sha256": null
+    }
+  ],
+  "status_semantics": "MISSING_IN_CHECKED_SCOPE applies only to the Chinese PDF not located in the three checked roots. The other three items are NOT_VERIFIED_AFTER_STOP because no complete per-item search was performed. No global absence, PASS or MISMATCH is asserted.",
+  "packet_exported": false,
+  "packet_manifest_verified": false,
+  "packet_file_count": 0,
+  "planned_whitelist_only": [
+    "r90/303720260729M001.pdf",
+    "r90/303720260729E001.pdf",
+    "r90/consolidated-statements.html",
+    "r97/8046-2026q2-mops.html"
+  ],
+  "h0_attachment_whitelist": "NOT_RUN",
+  "excluded_materials": [
+    ".git",
+    "proposals",
+    "design",
+    "audits",
+    "README",
+    "historical-reviews",
+    "correction-json",
+    "corrected-models",
+    "grading-answers"
+  ],
+  "exclusion_verified_on_packet": false,
+  "private_custody": "本輪未取得原件；沒有將原件、答案或秘密寫進Git。Pi原始報告僅留 .tmp/rs6/private/data-audit.json",
+  "private_audit_sha256": "1d649c1b49e20d9f8efc3987c424156ca04162369a58936d3a22bafe5dbea8be"
+}

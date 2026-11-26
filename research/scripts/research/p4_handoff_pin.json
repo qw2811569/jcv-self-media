@@ -1,0 +1,32 @@
+{
+  "pinVersion": 1,
+  "p4Repository": "qw2811569/jcv-courses",
+  "commit": "40628ac954ebaa8eb59998205f5b9aa6d8d666a8",
+  "spec": {
+    "path": "docs/specs/imap/2026-11-22-2027-adoption-chain.md",
+    "sha256": "4be81e24c196a9a2a6ef86c52b33eb37ff05baa1633979a040c7a1879b37cec5",
+    "bytes": 13864
+  },
+  "rules": {
+    "path": "lecture/新手投資講座/industry-map/lib/judgment-validation.mjs",
+    "sha256": "289503bfad1a21873672351ac3eccf87cd2c2e6a93b8e66e2a93df3dcd54ef96",
+    "bytes": 2605,
+    "note": "P4 收件程式；gate 照它補 schema 之外的硬拒收（日期、效期順序、來源效期、direction id 重複、代表股須在 members）"
+  },
+  "schemas": {
+    "rubric": {
+      "path": "lecture/新手投資講座/industry-map/schema/rubric-2027-q1.schema.json",
+      "sha256": "5f39059dbde14d1b4830f3d141f756e029ddbe704eee6a5330ed3253f5d846c3",
+      "bytes": 6442
+    },
+    "judgment": {
+      "path": "lecture/新手投資講座/industry-map/schema/judgment-v2.schema.json",
+      "sha256": "9d63863b7086e8cc51da581e16b0ee5c4d6e9cc82cd6a7763e620c2a8ffebaea",
+      "bytes": 10909
+    }
+  },
+  "pinnedBy": "RS-42",
+  "pinnedAt": "2026-11-19",
+  "pinnedFrom": "RS-32 bytes/2026-11-16-financial-pass1/manifest.json 的 sources（同一 commit、同一 SHA）",
+  "updatePolicy": "gate 只讀不寫本檔；P4 換 commit 或 schema 時，gate 拒用。要換 pin 須另開 RS 任務，附 P4 新 commit 的交件格式說明與審查，不得為了讓交件通過而改 pin。"
+}

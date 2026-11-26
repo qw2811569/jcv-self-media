@@ -1,0 +1,48 @@
+model = "gpt-6.1-sol"
+model_reasoning_effort = "xhigh"
+# RS-9 隔離候選；只有這個獨立 CODEX_HOME 會載入。
+default_permissions = "harness"
+approval_policy = "never"
+web_search = "disabled"
+project_doc_max_bytes = 0
+cli_auth_credentials_store = "file"
+
+[features]
+apps = false
+browser_use = false
+browser_use_external = false
+computer_use = false
+in_app_browser = false
+hooks = false
+memories = false
+plugins = false
+remote_plugin = false
+multi_agent = false
+skill_search = false
+skip_host_skill_discovery = true
+shell_snapshot = false
+
+[skills]
+include_instructions = false
+[skills.bundled]
+enabled = false
+[memories]
+generate_memories = false
+use_memories = false
+[shell_environment_policy]
+inherit = "none"
+[permissions.harness.filesystem]
+":root" = "deny"
+":minimal" = "read"
+"/home/chenkuichen/.local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/bin/codex" = "read"
+"/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-10-task/.tmp/rs10/runtime/packet" = "read"
+"/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-10-task/.tmp/rs10/runtime/output" = "write"
+"/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-10-task/.tmp/rs10/runtime/packet/.git" = "deny"
+"/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-10-task/.tmp/rs10/runtime/output/.git" = "deny"
+"/home/chenkuichen/.codex" = "deny"
+"/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-10-task/.tmp/rs10/exec-home" = "deny"
+[permissions.harness.network]
+enabled = false
+
+[projects."/home/chenkuichen/.local/share/shepherdr/worktrees/jcv-self-media/task-10-task/.tmp/rs10/runtime/packet"]
+trust_level = "trusted"

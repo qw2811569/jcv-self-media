@@ -1,0 +1,30 @@
+{
+  "task": "RS-11",
+  "codex": {
+    "status": "BLOCKED",
+    "reason": "Required same-app-server tool negative unavailable in exec; replacement criterion requires research owner confirmation",
+    "supplied_p4_commit": "771dde7"
+  },
+  "claude": {
+    "status": "PASS",
+    "evidence": "evidence/claude-acceptance.json",
+    "scope": "specified tool-layer cases, exact Read/Write launcher"
+  },
+  "owner_decisions_pending": [
+    "Switch frozen executor/model to Claude with the same model in every arm, or approve Codex three-condition replacement.",
+    "Freeze identical derived page attachments if used in actual arms."
+  ],
+  "executor_runs": 0,
+  "hidden_questions_created": 0,
+  "research_scores": 0,
+  "shared_p4_harness_accepted": false,
+  "delivery_status": "WAITING_ADDITIONAL_REVIEW",
+  "review_round_one": {
+    "reviewed_commit": "28a07fa8b49de1f2d3cee56df213fe36335dbbc1",
+    "major": 1,
+    "minor": 1,
+    "findings_fixed": true,
+    "final_fix_reviewed": false,
+    "additional_round_required": true
+  }
+}

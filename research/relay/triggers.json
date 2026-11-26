@@ -1,0 +1,121 @@
+{
+  "schema": "relay-trigger-config/v1",
+  "note": "門檻與輝達對照是開發段初值，待研究 owner 核；改這個檔就生效，不用改程式。",
+  "daily_directions": 3,
+  "max_event_rounds_per_day": 2,
+  "name_needs_code": [
+    "創意",
+    "精華",
+    "南亞",
+    "台塑",
+    "南電",
+    "智邦",
+    "新普",
+    "漢唐",
+    "華城",
+    "AES"
+  ],
+  "price_move_pct": {
+    "tw": 7,
+    "us": 8,
+    "index": 3
+  },
+  "news_keywords": {
+    "人事異動": [
+      "辭職",
+      "請辭",
+      "下台",
+      "辭任",
+      "卸任",
+      "resign",
+      "steps down",
+      "step down"
+    ],
+    "出口管制": [
+      "出口管制",
+      "出口禁令",
+      "禁止出口",
+      "export control",
+      "export ban",
+      "export curb"
+    ],
+    "制裁關稅": [
+      "制裁",
+      "關稅",
+      "sanction",
+      "tariff"
+    ],
+    "財測下修": [
+      "財測下修",
+      "下修財測",
+      "調降財測",
+      "cuts guidance",
+      "cut guidance",
+      "lowers guidance"
+    ],
+    "違約": [
+      "違約"
+    ],
+    "停產": [
+      "停產"
+    ],
+    "召回": [
+      "召回",
+      "recall"
+    ],
+    "減產": [
+      "減產"
+    ],
+    "漲價": [
+      "漲價"
+    ],
+    "缺貨": [
+      "缺貨"
+    ]
+  },
+  "entities": [
+    {
+      "entity": "NVDA",
+      "aliases": [
+        "NVIDIA",
+        "輝達",
+        "黃仁勳"
+      ],
+      "directions": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        8,
+        10,
+        11
+      ],
+      "chains": [
+        "ai-server",
+        "advanced-packaging",
+        "hbm"
+      ]
+    },
+    {
+      "entity": "2330",
+      "aliases": [
+        "台積電",
+        "TSMC"
+      ]
+    },
+    {
+      "entity": "MU",
+      "aliases": [
+        "美光",
+        "Micron"
+      ],
+      "directions": [
+        4
+      ],
+      "chains": [
+        "hbm"
+      ]
+    }
+  ]
+}

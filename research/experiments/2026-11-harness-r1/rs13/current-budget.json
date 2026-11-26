@@ -1,0 +1,129 @@
+{
+  "status": "BLOCKED_EXAM_SERVICE_403",
+  "snapshot_utc": "2026-11-13T10:26:51.199847+00:00",
+  "cap_agent_minutes": 600,
+  "charged_agent_minutes": 255.90191037734348,
+  "remaining_agent_minutes": 344.0980896226565,
+  "continuous_clock": true,
+  "calendar_window": "SUPERSEDED_BY_EXPLICIT_OWNER_RULING",
+  "prior_snapshot": {
+    "utc": "2026-11-13T09:48:55.327137+00:00",
+    "charged_agent_minutes": 204.33
+  },
+  "external_roles": [
+    {
+      "name": "rs13-h0",
+      "start_epoch": 1794565023.8853421,
+      "status": "COMPLETED_KILLED_AFTER_REPORT",
+      "end_epoch": 1794565541.764231,
+      "terminal": "t126"
+    },
+    {
+      "name": "rs13-pi",
+      "start_epoch": 1794565023.8853433,
+      "status": "COMPLETED_KILLED_AFTER_REPORT",
+      "end_epoch": 1794565312.5732348,
+      "terminal": "t127"
+    }
+  ],
+  "claude_invocations": [
+    {
+      "name": "control-retry",
+      "status": "FAILED",
+      "elapsed_seconds": 4.350572109222412,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 517,
+        "cache_read_input_tokens": 2139,
+        "output_tokens": 101,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 517,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model_usage": {
+        "claude-sonnet-5-5": {
+          "inputTokens": 2,
+          "outputTokens": 101,
+          "cacheReadInputTokens": 2139,
+          "cacheCreationInputTokens": 517,
+          "webSearchRequests": 0,
+          "costUSD": 0.0032959,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 0,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 517,
+          "canonicalModel": "claude-sonnet-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "api_equivalent_usd": 0.0032959,
+      "actual_bill_usd": "unknown"
+    },
+    {
+      "name": "control",
+      "status": "FAILED",
+      "elapsed_seconds": 7.5245513916015625,
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1210,
+        "cache_read_input_tokens": 1448,
+        "output_tokens": 98,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 1210,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "model_usage": {
+        "claude-sonnet-5-5": {
+          "inputTokens": 2,
+          "outputTokens": 98,
+          "cacheReadInputTokens": 1448,
+          "cacheCreationInputTokens": 1210,
+          "webSearchRequests": 0,
+          "costUSD": 0.0059688,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 0,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 1210,
+          "canonicalModel": "claude-sonnet-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "api_equivalent_usd": 0.0059688,
+      "actual_bill_usd": "unknown"
+    }
+  ],
+  "precise_active_inference_minutes": "unknown",
+  "actual_bill_usd": "unknown",
+  "formula": "204.33 + parent wall minutes since prior snapshot + new helper full elapsed + new Claude full elapsed; includes wait, failures and overlap.",
+  "warning": "This is a live-aging checkpoint, not a reserved balance; no new dispatch while service STOP exists."
+}

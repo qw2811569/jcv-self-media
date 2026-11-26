@@ -1,0 +1,1466 @@
+{
+  "status": "pending-not-evidence",
+  "bundleId": "2026-11-16-rs32-2027q1-draft-01",
+  "entries": [
+    {
+      "code": "3231",
+      "pointer": "/directions/0/factors/轉",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-3231"
+      ]
+    },
+    {
+      "code": "3231",
+      "pointer": "/directions/0/factors/缺",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-3231"
+      ]
+    },
+    {
+      "code": "3231",
+      "pointer": "/directions/0/factors/漲",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-3231"
+      ]
+    },
+    {
+      "code": "3231",
+      "pointer": "/directions/0/factors/財",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "financial-3231-2026Q2",
+        "financial-3231-2026Q3"
+      ]
+    },
+    {
+      "code": "3231",
+      "pointer": "/directions/0/valuation",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-3231"
+      ]
+    },
+    {
+      "code": "3231",
+      "pointer": "/directions/0/catalyst",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-3231"
+      ]
+    },
+    {
+      "code": "2345",
+      "pointer": "/directions/1/factors/轉",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-2345"
+      ]
+    },
+    {
+      "code": "2345",
+      "pointer": "/directions/1/factors/缺",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-2345"
+      ]
+    },
+    {
+      "code": "2345",
+      "pointer": "/directions/1/factors/漲",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-2345"
+      ]
+    },
+    {
+      "code": "2345",
+      "pointer": "/directions/1/factors/財",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "financial-2345-2026Q2",
+        "financial-2345-2026Q3"
+      ]
+    },
+    {
+      "code": "2345",
+      "pointer": "/directions/1/valuation",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-2345"
+      ]
+    },
+    {
+      "code": "2345",
+      "pointer": "/directions/1/catalyst",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-2345"
+      ]
+    },
+    {
+      "code": "3017",
+      "pointer": "/directions/2/factors/轉",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-3017"
+      ]
+    },
+    {
+      "code": "3017",
+      "pointer": "/directions/2/factors/缺",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-3017"
+      ]
+    },
+    {
+      "code": "3017",
+      "pointer": "/directions/2/factors/漲",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-3017"
+      ]
+    },
+    {
+      "code": "3017",
+      "pointer": "/directions/2/factors/財",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "financial-3017-2026Q2",
+        "financial-3017-2026Q3"
+      ]
+    },
+    {
+      "code": "3017",
+      "pointer": "/directions/2/valuation",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-3017"
+      ]
+    },
+    {
+      "code": "3017",
+      "pointer": "/directions/2/catalyst",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-3017"
+      ]
+    },
+    {
+      "code": "2344",
+      "pointer": "/directions/3/factors/轉",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-2344"
+      ]
+    },
+    {
+      "code": "2344",
+      "pointer": "/directions/3/factors/缺",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-2344"
+      ]
+    },
+    {
+      "code": "2344",
+      "pointer": "/directions/3/factors/漲",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-2344"
+      ]
+    },
+    {
+      "code": "2344",
+      "pointer": "/directions/3/factors/財",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "financial-2344-2026Q2",
+        "financial-2344-2026Q3"
+      ]
+    },
+    {
+      "code": "2344",
+      "pointer": "/directions/3/valuation",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-2344"
+      ]
+    },
+    {
+      "code": "2344",
+      "pointer": "/directions/3/catalyst",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-2344"
+      ]
+    },
+    {
+      "code": "6213",
+      "pointer": "/directions/4/factors/轉",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-6213"
+      ]
+    },
+    {
+      "code": "6213",
+      "pointer": "/directions/4/factors/缺",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-6213"
+      ]
+    },
+    {
+      "code": "6213",
+      "pointer": "/directions/4/factors/漲",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-6213"
+      ]
+    },
+    {
+      "code": "6213",
+      "pointer": "/directions/4/factors/財",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "financial-6213-2026Q2",
+        "financial-6213-2026Q3"
+      ]
+    },
+    {
+      "code": "6213",
+      "pointer": "/directions/4/valuation",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-6213"
+      ]
+    },
+    {
+      "code": "6213",
+      "pointer": "/directions/4/catalyst",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-6213"
+      ]
+    },
+    {
+      "code": "6442",
+      "pointer": "/directions/5/factors/轉",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-6442"
+      ]
+    },
+    {
+      "code": "6442",
+      "pointer": "/directions/5/factors/缺",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-6442"
+      ]
+    },
+    {
+      "code": "6442",
+      "pointer": "/directions/5/factors/漲",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-6442"
+      ]
+    },
+    {
+      "code": "6442",
+      "pointer": "/directions/5/factors/財",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "financial-6442-2026Q2",
+        "financial-6442-2026Q3"
+      ]
+    },
+    {
+      "code": "6442",
+      "pointer": "/directions/5/valuation",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-6442"
+      ]
+    },
+    {
+      "code": "6442",
+      "pointer": "/directions/5/catalyst",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-6442"
+      ]
+    },
+    {
+      "code": "3661",
+      "pointer": "/directions/6/factors/轉",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-3661"
+      ]
+    },
+    {
+      "code": "3661",
+      "pointer": "/directions/6/factors/缺",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-3661"
+      ]
+    },
+    {
+      "code": "3661",
+      "pointer": "/directions/6/factors/漲",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-3661"
+      ]
+    },
+    {
+      "code": "3661",
+      "pointer": "/directions/6/factors/財",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "financial-3661-2026Q2",
+        "financial-3661-2026Q3"
+      ]
+    },
+    {
+      "code": "3661",
+      "pointer": "/directions/6/valuation",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-3661"
+      ]
+    },
+    {
+      "code": "3661",
+      "pointer": "/directions/6/catalyst",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-3661"
+      ]
+    },
+    {
+      "code": "6781",
+      "pointer": "/directions/7/factors/轉",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-6781"
+      ]
+    },
+    {
+      "code": "6781",
+      "pointer": "/directions/7/factors/缺",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-6781"
+      ]
+    },
+    {
+      "code": "6781",
+      "pointer": "/directions/7/factors/漲",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-6781"
+      ]
+    },
+    {
+      "code": "6781",
+      "pointer": "/directions/7/factors/財",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "financial-6781-2026Q2",
+        "financial-6781-2026Q3"
+      ]
+    },
+    {
+      "code": "6781",
+      "pointer": "/directions/7/valuation",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-6781"
+      ]
+    },
+    {
+      "code": "6781",
+      "pointer": "/directions/7/catalyst",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-6781"
+      ]
+    },
+    {
+      "code": "1560",
+      "pointer": "/directions/8/factors/轉",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-1560"
+      ]
+    },
+    {
+      "code": "1560",
+      "pointer": "/directions/8/factors/缺",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-1560"
+      ]
+    },
+    {
+      "code": "1560",
+      "pointer": "/directions/8/factors/漲",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-1560"
+      ]
+    },
+    {
+      "code": "1560",
+      "pointer": "/directions/8/factors/財",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "financial-1560-2026Q2",
+        "financial-1560-2026Q3"
+      ]
+    },
+    {
+      "code": "1560",
+      "pointer": "/directions/8/valuation",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-1560"
+      ]
+    },
+    {
+      "code": "1560",
+      "pointer": "/directions/8/catalyst",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-1560"
+      ]
+    },
+    {
+      "code": "2330",
+      "pointer": "/directions/9/factors/轉",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-2330"
+      ]
+    },
+    {
+      "code": "2330",
+      "pointer": "/directions/9/factors/缺",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-2330"
+      ]
+    },
+    {
+      "code": "2330",
+      "pointer": "/directions/9/factors/漲",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-2330"
+      ]
+    },
+    {
+      "code": "2330",
+      "pointer": "/directions/9/factors/財",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "financial-2330-2026Q2",
+        "financial-2330-2026Q3"
+      ]
+    },
+    {
+      "code": "2330",
+      "pointer": "/directions/9/valuation",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-2330"
+      ]
+    },
+    {
+      "code": "2330",
+      "pointer": "/directions/9/catalyst",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-2330"
+      ]
+    },
+    {
+      "code": "3037",
+      "pointer": "/directions/10/factors/轉",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-3037"
+      ]
+    },
+    {
+      "code": "3037",
+      "pointer": "/directions/10/factors/缺",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-3037"
+      ]
+    },
+    {
+      "code": "3037",
+      "pointer": "/directions/10/factors/漲",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-3037"
+      ]
+    },
+    {
+      "code": "3037",
+      "pointer": "/directions/10/factors/財",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "financial-3037-2026Q2",
+        "financial-3037-2026Q3"
+      ]
+    },
+    {
+      "code": "3037",
+      "pointer": "/directions/10/valuation",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-3037"
+      ]
+    },
+    {
+      "code": "3037",
+      "pointer": "/directions/10/catalyst",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-3037"
+      ]
+    },
+    {
+      "code": "1519",
+      "pointer": "/directions/11/factors/轉",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-1519"
+      ]
+    },
+    {
+      "code": "1519",
+      "pointer": "/directions/11/factors/缺",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-1519"
+      ]
+    },
+    {
+      "code": "1519",
+      "pointer": "/directions/11/factors/漲",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-1519"
+      ]
+    },
+    {
+      "code": "1519",
+      "pointer": "/directions/11/factors/財",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "financial-1519-2026Q2",
+        "financial-1519-2026Q3"
+      ]
+    },
+    {
+      "code": "1519",
+      "pointer": "/directions/11/valuation",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-1519"
+      ]
+    },
+    {
+      "code": "1519",
+      "pointer": "/directions/11/catalyst",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-1519"
+      ]
+    },
+    {
+      "code": "2404",
+      "pointer": "/directions/12/factors/轉",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-2404"
+      ]
+    },
+    {
+      "code": "2404",
+      "pointer": "/directions/12/factors/缺",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-2404"
+      ]
+    },
+    {
+      "code": "2404",
+      "pointer": "/directions/12/factors/漲",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-2404"
+      ]
+    },
+    {
+      "code": "2404",
+      "pointer": "/directions/12/factors/財",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "financial-2404-2026Q2",
+        "financial-2404-2026Q3"
+      ]
+    },
+    {
+      "code": "2404",
+      "pointer": "/directions/12/valuation",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-2404"
+      ]
+    },
+    {
+      "code": "2404",
+      "pointer": "/directions/12/catalyst",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-2404"
+      ]
+    },
+    {
+      "code": "2327",
+      "pointer": "/directions/13/factors/轉",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-2327"
+      ]
+    },
+    {
+      "code": "2327",
+      "pointer": "/directions/13/factors/缺",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-2327"
+      ]
+    },
+    {
+      "code": "2327",
+      "pointer": "/directions/13/factors/漲",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-2327"
+      ]
+    },
+    {
+      "code": "2327",
+      "pointer": "/directions/13/factors/財",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "financial-2327-2026Q2",
+        "financial-2327-2026Q3"
+      ]
+    },
+    {
+      "code": "2327",
+      "pointer": "/directions/13/valuation",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-2327"
+      ]
+    },
+    {
+      "code": "2327",
+      "pointer": "/directions/13/catalyst",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-2327"
+      ]
+    },
+    {
+      "code": "6446",
+      "pointer": "/directions/14/factors/轉",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-6446"
+      ]
+    },
+    {
+      "code": "6446",
+      "pointer": "/directions/14/factors/缺",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-6446"
+      ]
+    },
+    {
+      "code": "6446",
+      "pointer": "/directions/14/factors/漲",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-6446"
+      ]
+    },
+    {
+      "code": "6446",
+      "pointer": "/directions/14/factors/財",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "financial-6446-2026Q2",
+        "financial-6446-2026Q3"
+      ]
+    },
+    {
+      "code": "6446",
+      "pointer": "/directions/14/valuation",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-6446"
+      ]
+    },
+    {
+      "code": "6446",
+      "pointer": "/directions/14/catalyst",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-6446"
+      ]
+    },
+    {
+      "code": "2883",
+      "pointer": "/directions/15/factors/轉",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-2883"
+      ]
+    },
+    {
+      "code": "2883",
+      "pointer": "/directions/15/factors/缺",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-2883"
+      ]
+    },
+    {
+      "code": "2883",
+      "pointer": "/directions/15/factors/漲",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-2883"
+      ]
+    },
+    {
+      "code": "2883",
+      "pointer": "/directions/15/factors/財",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "financial-2883-2026Q2",
+        "financial-2883-2026Q3"
+      ]
+    },
+    {
+      "code": "2883",
+      "pointer": "/directions/15/valuation",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-2883"
+      ]
+    },
+    {
+      "code": "2883",
+      "pointer": "/directions/15/catalyst",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-2883"
+      ]
+    },
+    {
+      "code": "3029",
+      "pointer": "/directions/16/factors/轉",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-3029"
+      ]
+    },
+    {
+      "code": "3029",
+      "pointer": "/directions/16/factors/缺",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-3029"
+      ]
+    },
+    {
+      "code": "3029",
+      "pointer": "/directions/16/factors/漲",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-3029"
+      ]
+    },
+    {
+      "code": "3029",
+      "pointer": "/directions/16/factors/財",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "financial-3029-2026Q2",
+        "financial-3029-2026Q3"
+      ]
+    },
+    {
+      "code": "3029",
+      "pointer": "/directions/16/valuation",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-3029"
+      ]
+    },
+    {
+      "code": "3029",
+      "pointer": "/directions/16/catalyst",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-3029"
+      ]
+    },
+    {
+      "code": "6782",
+      "pointer": "/directions/17/factors/轉",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-6782"
+      ]
+    },
+    {
+      "code": "6782",
+      "pointer": "/directions/17/factors/缺",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-6782"
+      ]
+    },
+    {
+      "code": "6782",
+      "pointer": "/directions/17/factors/漲",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-6782"
+      ]
+    },
+    {
+      "code": "6782",
+      "pointer": "/directions/17/factors/財",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "financial-6782-2026Q2",
+        "financial-6782-2026Q3"
+      ]
+    },
+    {
+      "code": "6782",
+      "pointer": "/directions/17/valuation",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-6782"
+      ]
+    },
+    {
+      "code": "6782",
+      "pointer": "/directions/17/catalyst",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-6782"
+      ]
+    },
+    {
+      "code": "1303",
+      "pointer": "/directions/18/factors/轉",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-1303"
+      ]
+    },
+    {
+      "code": "1303",
+      "pointer": "/directions/18/factors/缺",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-1303"
+      ]
+    },
+    {
+      "code": "1303",
+      "pointer": "/directions/18/factors/漲",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-1303"
+      ]
+    },
+    {
+      "code": "1303",
+      "pointer": "/directions/18/factors/財",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "financial-1303-2026Q2",
+        "financial-1303-2026Q3"
+      ]
+    },
+    {
+      "code": "1303",
+      "pointer": "/directions/18/valuation",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-1303"
+      ]
+    },
+    {
+      "code": "1303",
+      "pointer": "/directions/18/catalyst",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-1303"
+      ]
+    },
+    {
+      "code": "3491",
+      "pointer": "/directions/19/factors/轉",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-3491"
+      ]
+    },
+    {
+      "code": "3491",
+      "pointer": "/directions/19/factors/缺",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-3491"
+      ]
+    },
+    {
+      "code": "3491",
+      "pointer": "/directions/19/factors/漲",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-3491"
+      ]
+    },
+    {
+      "code": "3491",
+      "pointer": "/directions/19/factors/財",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "financial-3491-2026Q2",
+        "financial-3491-2026Q3"
+      ]
+    },
+    {
+      "code": "3491",
+      "pointer": "/directions/19/valuation",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-3491"
+      ]
+    },
+    {
+      "code": "3491",
+      "pointer": "/directions/19/catalyst",
+      "status": "待補",
+      "sources": [],
+      "observedAt": null,
+      "validUntil": null,
+      "validUntilReason": "待取原件與最早重驗點；非 rubric 季底自動展延",
+      "collectionSeedIds": [
+        "company-3491"
+      ]
+    }
+  ]
+}

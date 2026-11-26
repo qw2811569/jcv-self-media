@@ -1,0 +1,1098 @@
+{
+  "schema": "relay-p4-map-pin/v1",
+  "p4_repository": "qw2811569/jcv-courses",
+  "p4_commit": "733676cabe4be288da5fecfb93cdd38f8d54b56a",
+  "judgment": {
+    "path": "lecture/新手投資講座/industry-map/research/judgment/2026-10-09-c.json",
+    "sha256": "52f78cfe2105177691e7e1c4b1fed60dd1893e2ed7bcca95fd253ca0ef6c4c9c",
+    "bytes": 135950,
+    "bundleId": "2026-10-09-c",
+    "rubricVersion": "2026-10-09-negval"
+  },
+  "pool": {
+    "path": "research/docs/imap/rotation/pools/candidates.json",
+    "sha256": "d4f43cb95ac44b416261e4f2048b3458f2bed4f344f4651929925aa207936792"
+  },
+  "directions": [
+    {
+      "id": 1,
+      "direction": "ODM／伺服器",
+      "representative": {
+        "code": "3231",
+        "name": "緯創"
+      },
+      "members": [
+        "3231"
+      ],
+      "pool": [
+        {
+          "code": "3231",
+          "name": "緯創"
+        },
+        {
+          "code": "2382",
+          "name": "廣達"
+        }
+      ],
+      "current": {
+        "factors.轉": {
+          "level": 0.5,
+          "gapStatus": "outlook",
+          "validUntil": "2026-11-14"
+        },
+        "factors.缺": {
+          "level": 0,
+          "gapStatus": "pending",
+          "validUntil": "2026-11-14"
+        },
+        "factors.漲": {
+          "level": 0,
+          "gapStatus": "pending",
+          "validUntil": "2026-11-14"
+        },
+        "factors.財": {
+          "level": 1,
+          "gapStatus": null,
+          "validUntil": "2026-11-14"
+        },
+        "valuation": {
+          "method": "pe",
+          "comparable": true,
+          "validUntil": "2026-11-14"
+        },
+        "catalyst": {
+          "event": true,
+          "dated": true,
+          "profitLink": false,
+          "validUntil": "2026-12-31"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "direction": "高速交換器",
+      "representative": {
+        "code": "2345",
+        "name": "智邦"
+      },
+      "members": [
+        "2345"
+      ],
+      "pool": [
+        {
+          "code": "2345",
+          "name": "智邦"
+        },
+        {
+          "code": "3380",
+          "name": "明泰"
+        }
+      ],
+      "current": {
+        "factors.轉": {
+          "level": 0.5,
+          "gapStatus": "pending",
+          "validUntil": "2026-11-14"
+        },
+        "factors.缺": {
+          "level": 0,
+          "gapStatus": "pending",
+          "validUntil": "2026-11-14"
+        },
+        "factors.漲": {
+          "level": 0,
+          "gapStatus": "pending",
+          "validUntil": "2026-11-14"
+        },
+        "factors.財": {
+          "level": 1,
+          "gapStatus": null,
+          "validUntil": "2026-11-14"
+        },
+        "valuation": {
+          "method": "pe",
+          "comparable": true,
+          "validUntil": "2026-11-14"
+        },
+        "catalyst": {
+          "event": false,
+          "dated": false,
+          "profitLink": false,
+          "validUntil": "2026-12-31"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "direction": "散熱",
+      "representative": {
+        "code": "3017",
+        "name": "奇鋐"
+      },
+      "members": [
+        "3017"
+      ],
+      "pool": [
+        {
+          "code": "3017",
+          "name": "奇鋐"
+        },
+        {
+          "code": "3324",
+          "name": "雙鴻"
+        }
+      ],
+      "current": {
+        "factors.轉": {
+          "level": 0.5,
+          "gapStatus": "outlook",
+          "validUntil": "2026-11-14"
+        },
+        "factors.缺": {
+          "level": 0,
+          "gapStatus": "pending",
+          "validUntil": "2026-11-14"
+        },
+        "factors.漲": {
+          "level": 0,
+          "gapStatus": "opposing",
+          "validUntil": "2026-11-14"
+        },
+        "factors.財": {
+          "level": 1,
+          "gapStatus": null,
+          "validUntil": "2026-11-14"
+        },
+        "valuation": {
+          "method": "pe",
+          "comparable": true,
+          "validUntil": "2026-11-14"
+        },
+        "catalyst": {
+          "event": true,
+          "dated": true,
+          "profitLink": true,
+          "validUntil": "2026-12-31"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "direction": "NOR／一般DRAM",
+      "representative": {
+        "code": "2344",
+        "name": "華邦電"
+      },
+      "members": [
+        "2344"
+      ],
+      "pool": [
+        {
+          "code": "2344",
+          "name": "華邦電"
+        },
+        {
+          "code": "2337",
+          "name": "旺宏"
+        }
+      ],
+      "current": {
+        "factors.轉": {
+          "level": 0,
+          "gapStatus": "not_applicable",
+          "validUntil": "2026-11-14"
+        },
+        "factors.缺": {
+          "level": 0.5,
+          "gapStatus": "outlook",
+          "validUntil": "2026-11-14"
+        },
+        "factors.漲": {
+          "level": 0.5,
+          "gapStatus": "outlook",
+          "validUntil": "2026-11-14"
+        },
+        "factors.財": {
+          "level": 1,
+          "gapStatus": null,
+          "validUntil": "2026-11-14"
+        },
+        "valuation": {
+          "method": "pe",
+          "comparable": true,
+          "validUntil": "2026-11-14"
+        },
+        "catalyst": {
+          "event": false,
+          "dated": false,
+          "profitLink": false,
+          "validUntil": "2026-12-31"
+        }
+      }
+    },
+    {
+      "id": 5,
+      "direction": "CCL",
+      "representative": {
+        "code": "6213",
+        "name": "聯茂"
+      },
+      "members": [
+        "6213"
+      ],
+      "pool": [
+        {
+          "code": "6213",
+          "name": "聯茂"
+        },
+        {
+          "code": "2383",
+          "name": "台光電"
+        }
+      ],
+      "current": {
+        "factors.轉": {
+          "level": 0.5,
+          "gapStatus": "pending",
+          "validUntil": "2026-11-14"
+        },
+        "factors.缺": {
+          "level": 0,
+          "gapStatus": "pending",
+          "validUntil": "2026-11-14"
+        },
+        "factors.漲": {
+          "level": 0.5,
+          "gapStatus": "pending",
+          "validUntil": "2026-11-14"
+        },
+        "factors.財": {
+          "level": 1,
+          "gapStatus": null,
+          "validUntil": "2026-11-14"
+        },
+        "valuation": {
+          "method": "pe",
+          "comparable": true,
+          "validUntil": "2026-11-14"
+        },
+        "catalyst": {
+          "event": true,
+          "dated": true,
+          "profitLink": true,
+          "validUntil": "2026-12-31"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "direction": "光通訊／矽光子",
+      "representative": {
+        "code": "6442",
+        "name": "光聖"
+      },
+      "members": [
+        "6442"
+      ],
+      "pool": [
+        {
+          "code": "6442",
+          "name": "光聖"
+        },
+        {
+          "code": "3363",
+          "name": "上詮"
+        }
+      ],
+      "current": {
+        "factors.轉": {
+          "level": 0,
+          "gapStatus": "not_applicable",
+          "validUntil": "2026-11-14"
+        },
+        "factors.缺": {
+          "level": 0,
+          "gapStatus": "opposing",
+          "validUntil": "2026-11-14"
+        },
+        "factors.漲": {
+          "level": 0,
+          "gapStatus": "pending",
+          "validUntil": "2026-11-14"
+        },
+        "factors.財": {
+          "level": 1,
+          "gapStatus": null,
+          "validUntil": "2026-11-14"
+        },
+        "valuation": {
+          "method": "pe",
+          "comparable": true,
+          "validUntil": "2026-11-14"
+        },
+        "catalyst": {
+          "event": true,
+          "dated": true,
+          "profitLink": true,
+          "validUntil": "2026-12-31"
+        }
+      }
+    },
+    {
+      "id": 7,
+      "direction": "ASIC",
+      "representative": {
+        "code": "3661",
+        "name": "世芯-KY"
+      },
+      "members": [
+        "3661"
+      ],
+      "pool": [
+        {
+          "code": "3661",
+          "name": "世芯-KY"
+        },
+        {
+          "code": "3443",
+          "name": "創意"
+        }
+      ],
+      "current": {
+        "factors.轉": {
+          "level": 0.5,
+          "gapStatus": "pending",
+          "validUntil": "2026-11-14"
+        },
+        "factors.缺": {
+          "level": 0,
+          "gapStatus": "pending",
+          "validUntil": "2026-11-14"
+        },
+        "factors.漲": {
+          "level": 0,
+          "gapStatus": "pending",
+          "validUntil": "2026-11-14"
+        },
+        "factors.財": {
+          "level": 1,
+          "gapStatus": null,
+          "validUntil": "2026-11-14"
+        },
+        "valuation": {
+          "method": "pe",
+          "comparable": true,
+          "validUntil": "2026-11-14"
+        },
+        "catalyst": {
+          "event": false,
+          "dated": false,
+          "profitLink": false,
+          "validUntil": "2026-12-31"
+        }
+      }
+    },
+    {
+      "id": 8,
+      "direction": "BBU備援電源",
+      "representative": {
+        "code": "6781",
+        "name": "AES-KY"
+      },
+      "members": [
+        "6781"
+      ],
+      "pool": [
+        {
+          "code": "6781",
+          "name": "AES-KY"
+        },
+        {
+          "code": "6121",
+          "name": "新普"
+        }
+      ],
+      "current": {
+        "factors.轉": {
+          "level": 0.5,
+          "gapStatus": "pending",
+          "validUntil": "2026-11-14"
+        },
+        "factors.缺": {
+          "level": 0,
+          "gapStatus": "pending",
+          "validUntil": "2026-11-14"
+        },
+        "factors.漲": {
+          "level": 0,
+          "gapStatus": "pending",
+          "validUntil": "2026-11-14"
+        },
+        "factors.財": {
+          "level": 1,
+          "gapStatus": null,
+          "validUntil": "2026-11-14"
+        },
+        "valuation": {
+          "method": "pe",
+          "comparable": true,
+          "validUntil": "2026-11-14"
+        },
+        "catalyst": {
+          "event": false,
+          "dated": false,
+          "profitLink": false,
+          "validUntil": "2026-12-31"
+        }
+      }
+    },
+    {
+      "id": 9,
+      "direction": "半導體製程耗材",
+      "representative": {
+        "code": "1560",
+        "name": "中砂"
+      },
+      "members": [
+        "1560"
+      ],
+      "pool": [
+        {
+          "code": "1560",
+          "name": "中砂"
+        },
+        {
+          "code": "8028",
+          "name": "昇陽半導體"
+        }
+      ],
+      "current": {
+        "factors.轉": {
+          "level": 0.5,
+          "gapStatus": "outlook",
+          "validUntil": "2026-11-14"
+        },
+        "factors.缺": {
+          "level": 0,
+          "gapStatus": "pending",
+          "validUntil": "2026-11-14"
+        },
+        "factors.漲": {
+          "level": 0.5,
+          "gapStatus": "outlook",
+          "validUntil": "2026-11-14"
+        },
+        "factors.財": {
+          "level": 1,
+          "gapStatus": null,
+          "validUntil": "2026-11-14"
+        },
+        "valuation": {
+          "method": "pe",
+          "comparable": true,
+          "validUntil": "2026-11-14"
+        },
+        "catalyst": {
+          "event": true,
+          "dated": true,
+          "profitLink": true,
+          "validUntil": "2026-12-31"
+        }
+      }
+    },
+    {
+      "id": 10,
+      "direction": "先進封裝",
+      "representative": {
+        "code": "2330",
+        "name": "台積電"
+      },
+      "members": [
+        "2330"
+      ],
+      "pool": [
+        {
+          "code": "2330",
+          "name": "台積電"
+        },
+        {
+          "code": "3711",
+          "name": "日月光投控"
+        }
+      ],
+      "current": {
+        "factors.轉": {
+          "level": 0,
+          "gapStatus": "pending",
+          "validUntil": "2026-11-14"
+        },
+        "factors.缺": {
+          "level": 0,
+          "gapStatus": "pending",
+          "validUntil": "2026-11-14"
+        },
+        "factors.漲": {
+          "level": 0,
+          "gapStatus": "pending",
+          "validUntil": "2026-11-14"
+        },
+        "factors.財": {
+          "level": 1,
+          "gapStatus": null,
+          "validUntil": "2026-11-14"
+        },
+        "valuation": {
+          "method": "pe",
+          "comparable": true,
+          "validUntil": "2026-11-14"
+        },
+        "catalyst": {
+          "event": false,
+          "dated": false,
+          "profitLink": false,
+          "validUntil": "2026-12-31"
+        }
+      }
+    },
+    {
+      "id": 11,
+      "direction": "ABF載板",
+      "representative": {
+        "code": "3037",
+        "name": "欣興"
+      },
+      "members": [
+        "3037"
+      ],
+      "pool": [
+        {
+          "code": "3037",
+          "name": "欣興"
+        },
+        {
+          "code": "8046",
+          "name": "南電"
+        }
+      ],
+      "current": {
+        "factors.轉": {
+          "level": 0.5,
+          "gapStatus": "outlook",
+          "validUntil": "2026-11-14"
+        },
+        "factors.缺": {
+          "level": 0,
+          "gapStatus": "opposing",
+          "validUntil": "2026-11-14"
+        },
+        "factors.漲": {
+          "level": 0.5,
+          "gapStatus": "outlook",
+          "validUntil": "2026-11-14"
+        },
+        "factors.財": {
+          "level": 1,
+          "gapStatus": null,
+          "validUntil": "2026-11-14"
+        },
+        "valuation": {
+          "method": "pe",
+          "comparable": true,
+          "validUntil": "2026-11-14"
+        },
+        "catalyst": {
+          "event": false,
+          "dated": false,
+          "profitLink": false,
+          "validUntil": "2026-12-31"
+        }
+      }
+    },
+    {
+      "id": 12,
+      "direction": "重電／電網",
+      "representative": {
+        "code": "1519",
+        "name": "華城"
+      },
+      "members": [
+        "1519"
+      ],
+      "pool": [
+        {
+          "code": "1519",
+          "name": "華城"
+        },
+        {
+          "code": "1503",
+          "name": "士電"
+        }
+      ],
+      "current": {
+        "factors.轉": {
+          "level": 0,
+          "gapStatus": "not_applicable",
+          "validUntil": "2026-11-14"
+        },
+        "factors.缺": {
+          "level": 0.5,
+          "gapStatus": "outlook",
+          "validUntil": "2026-11-14"
+        },
+        "factors.漲": {
+          "level": 0,
+          "gapStatus": "pending",
+          "validUntil": "2026-11-14"
+        },
+        "factors.財": {
+          "level": 1,
+          "gapStatus": null,
+          "validUntil": "2026-11-14"
+        },
+        "valuation": {
+          "method": "pe",
+          "comparable": true,
+          "validUntil": "2026-11-14"
+        },
+        "catalyst": {
+          "event": false,
+          "dated": false,
+          "profitLink": false,
+          "validUntil": "2026-12-31"
+        }
+      }
+    },
+    {
+      "id": 13,
+      "direction": "先進製程廠務",
+      "representative": {
+        "code": "2404",
+        "name": "漢唐"
+      },
+      "members": [
+        "2404"
+      ],
+      "pool": [
+        {
+          "code": "2404",
+          "name": "漢唐"
+        },
+        {
+          "code": "6196",
+          "name": "帆宣"
+        }
+      ],
+      "current": {
+        "factors.轉": {
+          "level": 0,
+          "gapStatus": "pending",
+          "validUntil": "2026-11-14"
+        },
+        "factors.缺": {
+          "level": 0,
+          "gapStatus": "pending",
+          "validUntil": "2026-11-14"
+        },
+        "factors.漲": {
+          "level": 0,
+          "gapStatus": "pending",
+          "validUntil": "2026-11-14"
+        },
+        "factors.財": {
+          "level": 1,
+          "gapStatus": null,
+          "validUntil": "2026-11-14"
+        },
+        "valuation": {
+          "method": "pe",
+          "comparable": true,
+          "validUntil": "2026-11-14"
+        },
+        "catalyst": {
+          "event": false,
+          "dated": false,
+          "profitLink": false,
+          "validUntil": "2026-12-31"
+        }
+      }
+    },
+    {
+      "id": 14,
+      "direction": "被動元件",
+      "representative": {
+        "code": "2327",
+        "name": "國巨"
+      },
+      "members": [
+        "2327"
+      ],
+      "pool": [
+        {
+          "code": "2327",
+          "name": "國巨"
+        },
+        {
+          "code": "2492",
+          "name": "華新科"
+        }
+      ],
+      "current": {
+        "factors.轉": {
+          "level": 0,
+          "gapStatus": "pending",
+          "validUntil": "2026-11-14"
+        },
+        "factors.缺": {
+          "level": 0,
+          "gapStatus": "pending",
+          "validUntil": "2026-11-14"
+        },
+        "factors.漲": {
+          "level": 0.5,
+          "gapStatus": "pending",
+          "validUntil": "2026-11-14"
+        },
+        "factors.財": {
+          "level": 1,
+          "gapStatus": null,
+          "validUntil": "2026-11-14"
+        },
+        "valuation": {
+          "method": "pe",
+          "comparable": true,
+          "validUntil": "2026-11-14"
+        },
+        "catalyst": {
+          "event": false,
+          "dated": false,
+          "profitLink": false,
+          "validUntil": "2026-12-31"
+        }
+      }
+    },
+    {
+      "id": 15,
+      "direction": "藥品／CDMO",
+      "representative": {
+        "code": "6446",
+        "name": "藥華藥"
+      },
+      "members": [
+        "6446"
+      ],
+      "pool": [
+        {
+          "code": "6446",
+          "name": "藥華藥"
+        },
+        {
+          "code": "6472",
+          "name": "保瑞"
+        }
+      ],
+      "current": {
+        "factors.轉": {
+          "level": 0.5,
+          "gapStatus": "pending",
+          "validUntil": "2026-11-14"
+        },
+        "factors.缺": {
+          "level": 0,
+          "gapStatus": "pending",
+          "validUntil": "2026-11-14"
+        },
+        "factors.漲": {
+          "level": 0,
+          "gapStatus": "pending",
+          "validUntil": "2026-11-14"
+        },
+        "factors.財": {
+          "level": 1,
+          "gapStatus": null,
+          "validUntil": "2026-11-14"
+        },
+        "valuation": {
+          "method": "pe",
+          "comparable": true,
+          "validUntil": "2026-11-14"
+        },
+        "catalyst": {
+          "event": true,
+          "dated": true,
+          "profitLink": false,
+          "validUntil": "2026-12-31"
+        }
+      }
+    },
+    {
+      "id": 16,
+      "direction": "金融",
+      "representative": {
+        "code": "2883",
+        "name": "凱基金"
+      },
+      "members": [
+        "2883"
+      ],
+      "pool": [
+        {
+          "code": "2883",
+          "name": "凱基金"
+        },
+        {
+          "code": "2882",
+          "name": "國泰金"
+        }
+      ],
+      "current": {
+        "factors.轉": {
+          "level": 0,
+          "gapStatus": "pending",
+          "validUntil": "2026-11-14"
+        },
+        "factors.缺": {
+          "level": 0,
+          "gapStatus": "not_applicable",
+          "validUntil": "2026-11-14"
+        },
+        "factors.漲": {
+          "level": 0,
+          "gapStatus": "pending",
+          "validUntil": "2026-11-14"
+        },
+        "factors.財": {
+          "level": 1,
+          "gapStatus": null,
+          "validUntil": "2026-11-14"
+        },
+        "valuation": {
+          "method": "pb",
+          "comparable": true,
+          "validUntil": "2026-11-14"
+        },
+        "catalyst": {
+          "event": true,
+          "dated": true,
+          "profitLink": false,
+          "validUntil": "2026-12-31"
+        }
+      }
+    },
+    {
+      "id": 17,
+      "direction": "資訊服務",
+      "representative": {
+        "code": "3029",
+        "name": "零壹"
+      },
+      "members": [
+        "3029"
+      ],
+      "pool": [
+        {
+          "code": "3029",
+          "name": "零壹"
+        },
+        {
+          "code": "2453",
+          "name": "凌群"
+        }
+      ],
+      "current": {
+        "factors.轉": {
+          "level": 0,
+          "gapStatus": "pending",
+          "validUntil": "2026-11-14"
+        },
+        "factors.缺": {
+          "level": 0,
+          "gapStatus": "pending",
+          "validUntil": "2026-11-14"
+        },
+        "factors.漲": {
+          "level": 0,
+          "gapStatus": "pending",
+          "validUntil": "2026-11-14"
+        },
+        "factors.財": {
+          "level": 1,
+          "gapStatus": null,
+          "validUntil": "2026-11-14"
+        },
+        "valuation": {
+          "method": "pe",
+          "comparable": true,
+          "validUntil": "2026-11-14"
+        },
+        "catalyst": {
+          "event": false,
+          "dated": false,
+          "profitLink": false,
+          "validUntil": "2026-12-31"
+        }
+      }
+    },
+    {
+      "id": 18,
+      "direction": "醫材／隱形眼鏡",
+      "representative": {
+        "code": "6782",
+        "name": "視陽"
+      },
+      "members": [
+        "6782"
+      ],
+      "pool": [
+        {
+          "code": "6782",
+          "name": "視陽"
+        },
+        {
+          "code": "1565",
+          "name": "精華"
+        }
+      ],
+      "current": {
+        "factors.轉": {
+          "level": 0,
+          "gapStatus": "pending",
+          "validUntil": "2026-11-14"
+        },
+        "factors.缺": {
+          "level": 0,
+          "gapStatus": "pending",
+          "validUntil": "2026-11-14"
+        },
+        "factors.漲": {
+          "level": 0,
+          "gapStatus": "pending",
+          "validUntil": "2026-11-14"
+        },
+        "factors.財": {
+          "level": 1,
+          "gapStatus": null,
+          "validUntil": "2026-11-14"
+        },
+        "valuation": {
+          "method": "conditional",
+          "comparable": true,
+          "validUntil": "2026-11-14"
+        },
+        "catalyst": {
+          "event": false,
+          "dated": false,
+          "profitLink": false,
+          "validUntil": "2026-12-31"
+        }
+      }
+    },
+    {
+      "id": 19,
+      "direction": "塑化",
+      "representative": {
+        "code": "1303",
+        "name": "南亞"
+      },
+      "members": [
+        "1303"
+      ],
+      "pool": [
+        {
+          "code": "1303",
+          "name": "南亞"
+        },
+        {
+          "code": "1301",
+          "name": "台塑"
+        }
+      ],
+      "current": {
+        "factors.轉": {
+          "level": 1,
+          "gapStatus": null,
+          "validUntil": "2026-11-14"
+        },
+        "factors.缺": {
+          "level": 0.5,
+          "gapStatus": "outlook",
+          "validUntil": "2026-11-14"
+        },
+        "factors.漲": {
+          "level": 0.5,
+          "gapStatus": "pending",
+          "validUntil": "2026-11-14"
+        },
+        "factors.財": {
+          "level": 1,
+          "gapStatus": null,
+          "validUntil": "2026-11-14"
+        },
+        "valuation": {
+          "method": "conditional",
+          "comparable": true,
+          "validUntil": "2026-11-14"
+        },
+        "catalyst": {
+          "event": true,
+          "dated": true,
+          "profitLink": false,
+          "validUntil": "2026-12-31"
+        }
+      }
+    },
+    {
+      "id": 20,
+      "direction": "低軌衛星",
+      "representative": {
+        "code": "3491",
+        "name": "昇達科"
+      },
+      "members": [
+        "3491"
+      ],
+      "pool": [
+        {
+          "code": "3491",
+          "name": "昇達科"
+        },
+        {
+          "code": "6285",
+          "name": "啟碁"
+        }
+      ],
+      "current": {
+        "factors.轉": {
+          "level": 0.5,
+          "gapStatus": "outlook",
+          "validUntil": "2026-11-14"
+        },
+        "factors.缺": {
+          "level": 0,
+          "gapStatus": "pending",
+          "validUntil": "2026-11-14"
+        },
+        "factors.漲": {
+          "level": 0,
+          "gapStatus": "pending",
+          "validUntil": "2026-11-14"
+        },
+        "factors.財": {
+          "level": 0,
+          "gapStatus": "opposing",
+          "validUntil": "2026-11-14"
+        },
+        "valuation": {
+          "method": "none",
+          "comparable": false,
+          "validUntil": "2026-11-14"
+        },
+        "catalyst": {
+          "event": true,
+          "dated": true,
+          "profitLink": false,
+          "validUntil": "2026-12-31"
+        }
+      }
+    }
+  ]
+}

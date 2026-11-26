@@ -1,0 +1,263 @@
+{
+  "as_of_date": "2026-11-14",
+  "blindspots": [
+    {
+      "id": "B-OFFICIAL-REV",
+      "kind": "blindspot",
+      "payload": {
+        "affected_claims": [
+          "RS24-A-01",
+          "RS24-A-03",
+          "RS24-A-05",
+          "RS24-A-06"
+        ],
+        "expected_sources": [
+          "MOPS 月營收原表",
+          "三家公司2026Q1基準原財報"
+        ],
+        "next_action": "只列 data_request，不取新資料。",
+        "owner": "RS owner",
+        "reason": "缺官方原表 bytes／available_at；既存 provider 快照不能代替獨立原件核實。",
+        "status": "missing_inputs"
+      },
+      "schema": "rs.pilot/v1"
+    },
+    {
+      "id": "B-CUSTOMER",
+      "kind": "blindspot",
+      "payload": {
+        "affected_claims": [
+          "RS24-A-02",
+          "RS24-A-04"
+        ],
+        "expected_sources": [
+          "三家2025年報原表"
+        ],
+        "next_action": "另案回原年報核實，不替客戶命名。",
+        "owner": "RS owner",
+        "reason": "缺三家原年報 bytes／頁碼及三集瑞表期別；同口徑比較尚未證明。",
+        "status": "missing_inputs"
+      },
+      "schema": "rs.pilot/v1"
+    },
+    {
+      "id": "B-FORECAST",
+      "kind": "blindspot",
+      "payload": {
+        "affected_claims": [
+          "RS24-A-05",
+          "RS24-A-06"
+        ],
+        "expected_sources": [
+          "原registry_ref",
+          "owner採用／規則批准",
+          "公布期限封存"
+        ],
+        "next_action": "由原 registry 流程補登錄資格；不造到期結果。",
+        "owner": "RS owner",
+        "reason": "缺直接營收規則／採用、正式公布期限及原 registry main／GitHub 見證。",
+        "status": "missing_inputs"
+      },
+      "schema": "rs.pilot/v1"
+    },
+    {
+      "id": "B-P4-FG",
+      "kind": "blindspot",
+      "payload": {
+        "affected_claims": [
+          "RS24-A-01",
+          "RS24-A-02",
+          "RS24-A-03",
+          "RS24-A-04",
+          "RS24-A-05",
+          "RS24-A-06"
+        ],
+        "expected_sources": [
+          "JC-46 已保管輸入盤點",
+          "JC-44 原生F/G核對"
+        ],
+        "next_action": "Assistant轉P4，僅限已保管定位／hash／批准鏈及原生結果。",
+        "owner": "P4 via Assistant",
+        "reason": "P4真 F/G 輸入與原生核對未取得；等待 JC-46／JC-44，不拿RS算式代替。",
+        "status": "missing_inputs"
+      },
+      "schema": "rs.pilot/v1"
+    }
+  ],
+  "checks": [
+    {
+      "claim_id": "RS24-A-01",
+      "id": "CHECK-RS24-A-01-2026-11-14-6c525dc1c307",
+      "observations": [
+        "1259410",
+        "911645"
+      ],
+      "phase": "diagnostic",
+      "reason_codes": [
+        "not_forecast",
+        "not_independently_verified"
+      ],
+      "result": null,
+      "source_hashes": [
+        "a4d23f688470b49b76b86e07d68b5a261d3e740dd2d8dc2138fb53ba417227a6"
+      ],
+      "source_ids": [
+        "S08"
+      ],
+      "source_truth": "unverified_official_original_missing",
+      "status": "snapshot_matches_claim"
+    },
+    {
+      "claim_id": "RS24-A-02",
+      "id": "CHECK-RS24-A-02-2026-11-14-a852c6a9f205",
+      "observations": [],
+      "phase": "diagnostic",
+      "reason_codes": [
+        "not_forecast",
+        "not_independently_verified"
+      ],
+      "result": null,
+      "source_hashes": [],
+      "source_ids": [],
+      "source_truth": "missing_official_originals",
+      "status": "unverified"
+    },
+    {
+      "claim_id": "RS24-A-03",
+      "id": "CHECK-RS24-A-03-2026-11-14-860ebe123325",
+      "observations": [
+        "-27.61"
+      ],
+      "phase": "diagnostic",
+      "reason_codes": [
+        "not_forecast",
+        "not_independently_verified"
+      ],
+      "result": null,
+      "source_hashes": [
+        "a4d23f688470b49b76b86e07d68b5a261d3e740dd2d8dc2138fb53ba417227a6"
+      ],
+      "source_ids": [
+        "S08"
+      ],
+      "source_truth": "unverified_official_original_missing",
+      "status": "calculation_matches"
+    },
+    {
+      "claim_id": "RS24-A-04",
+      "id": "CHECK-RS24-A-04-2026-11-14-6b29d5f1d05f",
+      "observations": [
+        "31.36"
+      ],
+      "phase": "diagnostic",
+      "reason_codes": [
+        "not_forecast",
+        "not_independently_verified"
+      ],
+      "result": null,
+      "source_hashes": [
+        "9889f3d7b701f5a09bf84ddb3425d0dadb8d08edee9a7e9abcc3e5ccf75c9cb6"
+      ],
+      "source_ids": [
+        "S12"
+      ],
+      "source_truth": "unverified_originals_and_basis_missing",
+      "status": "fixed_input_calculation_matches"
+    },
+    {
+      "claim_id": "RS24-A-05",
+      "id": "CHECK-RS24-A-05-2026-11-14-ef439cd79af4",
+      "phase": "pending",
+      "reason_codes": [
+        "registry_main_github_witness_missing",
+        "direct_revenue_adoption_and_rule_approval_missing",
+        "announcement_deadline_missing",
+        "baseline_official_original_and_available_at_missing"
+      ],
+      "registered_at": null,
+      "result": null,
+      "status": "ineligible_candidate"
+    },
+    {
+      "claim_id": "RS24-A-06",
+      "id": "CHECK-RS24-A-06-2026-11-14-81571b98c22c",
+      "phase": "pending",
+      "reason_codes": [
+        "registry_main_github_witness_missing",
+        "relative_revenue_adoption_and_rule_approval_missing",
+        "announcement_deadlines_missing",
+        "baseline_official_originals_and_available_at_missing"
+      ],
+      "registered_at": null,
+      "result": null,
+      "status": "ineligible_candidate"
+    }
+  ],
+  "coverage": {
+    "expected_claims": 6,
+    "formal_forecasts": 0,
+    "observed_claims": 6
+  },
+  "external_data_requests": 0,
+  "generated_at": "2026-11-14T02:59:29.465431+00:00",
+  "last_successful_full_run_at": null,
+  "model_calls": 0,
+  "not_proven": [
+    "官方原件真實與同口徑",
+    "正式預測登錄及任何到期結果",
+    "P4 真 F/G 原生核對",
+    "後兩天日報",
+    "兩網站讀回／接手",
+    "命中率、研究改善及成本節省"
+  ],
+  "p4_status": "awaiting_JC46_JC44",
+  "report_status": "missing_inputs",
+  "source_status": [
+    {
+      "id": "S04",
+      "sha256": "a3ef566221157e0385a4fc08c72d11b88730686d3022398588c104de2cab6e0b",
+      "status": "hash_matched"
+    },
+    {
+      "id": "S05",
+      "sha256": "c4e8452400bff3ff241f2b0edba5ffcac5ed9c70fddac7fe37d542582ed19c11",
+      "status": "hash_matched"
+    },
+    {
+      "id": "S06",
+      "sha256": "19dbd4fb2f6fde94279f08b39b4c66f30e5ad5a99006e5f58f0db5f2a318bb73",
+      "status": "hash_matched"
+    },
+    {
+      "id": "S07",
+      "sha256": "500a6fbd595b7795cf2e2e9a5e78fbd303d248e6801a4615cd3e0485ece8f016",
+      "status": "hash_matched"
+    },
+    {
+      "id": "S08",
+      "sha256": "a4d23f688470b49b76b86e07d68b5a261d3e740dd2d8dc2138fb53ba417227a6",
+      "status": "hash_matched"
+    },
+    {
+      "id": "S09",
+      "sha256": "d3d168f6bff5f89981405ebf72eb62b1063717a24abc32f4e9a626f2d54f6973",
+      "status": "hash_matched"
+    },
+    {
+      "id": "S10",
+      "sha256": "17072b820992f81018ed51767be3debce9afc0bf26e47a9ce6575c957c1a698b",
+      "status": "hash_matched"
+    },
+    {
+      "id": "S11",
+      "sha256": "c4ceafcb6ce439be33a3d3b924227ecba017be7929f228fcfd9eece10c62e85c",
+      "status": "hash_matched"
+    },
+    {
+      "id": "S12",
+      "sha256": "9889f3d7b701f5a09bf84ddb3425d0dadb8d08edee9a7e9abcc3e5ccf75c9cb6",
+      "status": "hash_matched"
+    }
+  ],
+  "timezone": "Asia/Taipei"
+}

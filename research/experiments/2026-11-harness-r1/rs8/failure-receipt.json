@@ -1,0 +1,29 @@
+{
+  "experiment_id": "2026-11-harness-r1",
+  "continuation": "RS-8",
+  "status": "BLOCKED",
+  "gate": "stage-1-isolation-unverified",
+  "historical_rs6_failure_preserved": "../failure-receipt.json",
+  "materials": "PASS: r90 3/3, r97 1/1 actual bytes match expected hashes",
+  "packet": "PASS: four whitelisted original files; no extras",
+  "h0_attachments_frozen": false,
+  "hidden_questions_sealed": false,
+  "r97_seed_sealed": false,
+  "executor_runs": 0,
+  "proposer_sessions": 0,
+  "composer_sessions": 0,
+  "grading_sessions": 0,
+  "research_lesson_candidate": null,
+  "r97": "未執行；材料已合格，但隔離未驗收，且 r90 未有比較結果",
+  "next_dependency": "An independently authorized and accepted existing isolation environment, with same executor settings and actual positive/negative receipts, before continuing. No additional material download is needed.",
+  "not_evidence_for": [
+    "H0 correctness",
+    "method comparison",
+    "improvement or harm",
+    "transfer",
+    "L2b",
+    "L3",
+    "adoption"
+  ],
+  "permission": "Only receipt preservation, repository checks, one Claude fairness review, PR and proof proceed after this gate."
+}

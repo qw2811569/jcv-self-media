@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "export_id": "rs17-attempt-1-export-1",
+  "run_id": "rs17-attempt-1-teaching-q2",
+  "package": {"id": "jcv-research-portable", "version": "0.1.0", "sha256": "unknown"},
+  "method_versions": ["preexisting-evidence 0.1.0", "reading-operations 0.1.0", "offline-comparison 0.1.0 (BLOCKED, not run)"],
+  "platform": "Claude Code (Agent SDK)",
+  "model_display": "Sonnet 5.5",
+  "backend_version": "unknown",
+  "data_as_of": "none (fictional teaching example); package official-sources checked_at 2026-11-13",
+  "exported_at": "2026-11-14 (time and timezone unknown)",
+  "tools_used": ["Read"],
+  "human_interventions": [],
+  "usage": {"elapsed_minutes": null, "tokens": "unknown", "cost": "unknown", "source": "unavailable"},
+  "items": []
+}

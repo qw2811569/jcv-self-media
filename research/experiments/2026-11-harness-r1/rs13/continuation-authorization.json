@@ -1,0 +1,12 @@
+{
+  "task": "RS-13",
+  "recorded_utc": "2026-11-13T12:03:38.773106+00:00",
+  "source": "Current user message from app space Assistant t2d; no independent app-space readback",
+  "verbatim": "Assistant 裁定（2026-11-13 20:05，app space t2d，Autopilot 代答）：選「追加複審，並准一次無 pages 驗收」。理由：這次失格是主責漏帶 RS-11 已驗的參數與環境，不是方法或考場能力問題；dry-run 本來就是用來在計分前抓這種錯，它抓到了，所以准補一次無計分驗收。brief 的「不開第三次重跑」指的是計分作答，這次 dry-run 不計分、不算比較，不違反。\n已追加 1 輪複審（現共 2 輪），這是最後一次追加。\n照下面順序做：\n1. 補跑一次無計分 dry-run：argv 與環境一律直接呼叫 RS-11 的 launcher／prepare.env（不手抄 env），prompt 明寫「Read 原 PDF 不帶 pages」；全新 CLAUDE_CONFIG_DIR。不要裝 poppler、不改任何共用設定。\n2. 通過條件：原生 Read 事件證明兩份原 PDF（不帶 pages）與財報全文都實際讀到，讀回 PASS。\n3. 通過就照 brief 第 4 步直接跑 r90 四臂（H0／H1／H2／Hc）＋Codex 評分，r97 照「有希望且預算夠」規則；全程守 600 agent 分鐘累計硬上限（現已用約 354）。八小時窗口已由 600 分鐘裁定取代。\n4. 這次 dry-run 若又因主責操作疏失失格，或不帶 pages 的原生入口本身讀不到全文，就停、寫收據，不再補跑；後者記成真實能力限制。\n5. 全部做完（或停下）後，用追加的這一輪 Claude 複審看完整最終 diff；留下的問題寫進「已知待決」。複審後若有新的未審 commit，只審那段 diff。",
+  "authorized_dry_run_role": "dry-run-no-pages",
+  "max_extra_unscored_runs": 1,
+  "review_rounds_allowed": 2,
+  "cap_agent_minutes": 600,
+  "calendar_window": "Superseded by cumulative600",
+  "content_reruns_authorized": false
+}

@@ -1,0 +1,1689 @@
+{
+  "capture": "Moli 1.1.19",
+  "inheritedSources": 74,
+  "sources": [
+    {
+      "fetchedAt": "2026-11-21T05:26:34.687934+08:00",
+      "firstObservedAt": "2026-11-21T05:26:34.687934+08:00",
+      "id": "1303-nanya-expansion",
+      "originalSha256": "ea74c4d95b399c0b987873807f0775cf481ed4112b1ec1f8e6e83b6b38d8f428",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "南亞塑膠",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/1303-nanya-expansion.pdf",
+        "sha256": "ea74c4d95b399c0b987873807f0775cf481ed4112b1ec1f8e6e83b6b38d8f428"
+      },
+      "representation": "pdf",
+      "responseSha256": "ea74c4d95b399c0b987873807f0775cf481ed4112b1ec1f8e6e83b6b38d8f428",
+      "sourceTier": "company",
+      "url": "https://www.npc.com.tw/npcfile/public/report/premat/20261118164058210.pdf"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:29:50.023263+08:00",
+      "firstObservedAt": "2026-11-21T05:29:50.023263+08:00",
+      "id": "1303-nanya-calendar",
+      "originalSha256": "5b3a6ec0b6d49a1032f3ed079d58d4ddd0be40678040022833185510a9423314",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "南亞塑膠",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/1303-nanya-calendar.html.gz",
+        "sha256": "e30d37d709693c6246b0e8140ce7878197bd59d7b41fd14d824a93e325f3cd83"
+      },
+      "representation": "html",
+      "responseSha256": "64c41211b3442f73c1042fc7e491c4c16ed6b59923e7f0b12c391793060ad4ed",
+      "sourceTier": "company",
+      "url": "https://www.npc.com.tw/j2npc/zhtw/investor/Earnings%20Conference"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:26:34.593970+08:00",
+      "firstObservedAt": "2026-11-21T05:26:34.593970+08:00",
+      "id": "2344-winbond-q3",
+      "originalSha256": "d2d72227b9f1c85376303ff243d25c397cd883dbd5f06cf6e7f93c28e762196a",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "華邦電子",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/2344-winbond-q3.pdf",
+        "sha256": "d2d72227b9f1c85376303ff243d25c397cd883dbd5f06cf6e7f93c28e762196a"
+      },
+      "representation": "pdf",
+      "responseSha256": "d2d72227b9f1c85376303ff243d25c397cd883dbd5f06cf6e7f93c28e762196a",
+      "sourceTier": "company",
+      "url": "https://www.winbond.com.tw/export/sites/winbond/about-winbond/investor/investor-conference/3Q26-investor-conference_CH_Final.pdf"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:26:39.542005+08:00",
+      "firstObservedAt": "2026-11-21T05:26:39.542005+08:00",
+      "id": "2344-winbond-16nm",
+      "originalSha256": "500cb733f1ca077c6ae9f776b4c6a742552440bc69a70da08fbb211c7c44c399",
+      "publishedAt": null,
+      "publishedDate": "2026-11-04",
+      "publisher": "華邦電子",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/2344-winbond-16nm.html.gz",
+        "sha256": "20825678058f526878306f02d25a603919b95f2bb4c40d16f1e685b3bcb3c1d7"
+      },
+      "representation": "html",
+      "responseSha256": "8707591bd679055add98392921438378fba1be2e10e59bce537003050df83a82",
+      "sourceTier": "company",
+      "url": "https://www.winbond.com.tw/hq/about-winbond/news-and-events/news/2026_1104_winbond_16nm_dram_ddr4_lpddr4"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:26:35.589206+08:00",
+      "firstObservedAt": "2026-11-21T05:26:35.589206+08:00",
+      "id": "3711-ase-may",
+      "originalSha256": "eb68b23d89553ba8f511ac7be764c89c14b4f40d4f4d27de62f8fa7632e67bda",
+      "publishedAt": null,
+      "publishedDate": "2026-05-26",
+      "publisher": "日月光投控",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/3711-ase-may.html.gz",
+        "sha256": "c26d372396e872aefdd549b41e2c33a0d41ab9355ef4a08ef517f0288b167563"
+      },
+      "representation": "html",
+      "responseSha256": "674b8e4ffd7d4f6e8e87c1b75d0f265d9e5b7eacf0791e9aa57c1381acf83254",
+      "sourceTier": "company",
+      "url": "https://www.aseglobal.com/press-room/310x310/"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:26:38.835202+08:00",
+      "firstObservedAt": "2026-11-21T05:26:38.835202+08:00",
+      "id": "3711-ase-aug",
+      "originalSha256": "ed0d5f8ef3686f0ac560fa15421132262c18eba651e36114267a2ac1c2b2d8d9",
+      "publishedAt": null,
+      "publishedDate": "2026-08-27",
+      "publisher": "日月光半導體",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/3711-ase-aug.html.gz",
+        "sha256": "faeb296f6ed629e9e50746bd85b439084a30a655c39e7e26c7c1191986524c3f"
+      },
+      "representation": "html",
+      "responseSha256": "ce4290cf0bfc35cb576c2f2f59d53601ff7c908680babb02d7d026206bd16fe8",
+      "sourceTier": "company",
+      "url": "https://ase.aseglobal.com/blog/technology/panel-level-packaging-and-the-next-phase-of-scaling/"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:26:38.825276+08:00",
+      "firstObservedAt": "2026-11-21T05:26:38.825276+08:00",
+      "id": "3711-ase-product",
+      "originalSha256": "8b801c8f3e1817d96d004f39f465ebf7c08521a763417763142209088101a04c",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "日月光半導體",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/3711-ase-product.html.gz",
+        "sha256": "3b845ec579a7c62e459c031700533960bfa33c6b01876e95b026ac759daa414b"
+      },
+      "representation": "html",
+      "responseSha256": "b6e8f7da03008e35a91dfe355215ec4824f51b5429bfcbe57876087896bc1db5",
+      "sourceTier": "company",
+      "url": "https://ase.aseglobal.com/310x310/"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:26:36.217043+08:00",
+      "firstObservedAt": "2026-11-21T05:26:36.217043+08:00",
+      "id": "6472-bora-q3",
+      "originalSha256": "2e454e9a37eaf46748c24af6355e0b01f6d41cf9be1415f494c40efc1b30eb24",
+      "publishedAt": null,
+      "publishedDate": "2026-11-13",
+      "publisher": "保瑞藥業",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/6472-bora-q3.pdf",
+        "sha256": "2e454e9a37eaf46748c24af6355e0b01f6d41cf9be1415f494c40efc1b30eb24"
+      },
+      "representation": "pdf",
+      "responseSha256": "2e454e9a37eaf46748c24af6355e0b01f6d41cf9be1415f494c40efc1b30eb24",
+      "sourceTier": "company",
+      "url": "https://bora-corp.com/wp-content/uploads/2026/11/20261113_Bora-3Q26-financial-results_EN_final.pdf"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:29:48.074264+08:00",
+      "firstObservedAt": "2026-11-21T05:29:48.074264+08:00",
+      "id": "2383-emc-q2",
+      "originalSha256": "532af5aebb1a0ce9a90b8a001efc83e43535a91614ab33bd61b8d54b51d07df3",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "台光電子材料",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/2383-emc-q2.pdf",
+        "sha256": "532af5aebb1a0ce9a90b8a001efc83e43535a91614ab33bd61b8d54b51d07df3"
+      },
+      "representation": "pdf",
+      "responseSha256": "532af5aebb1a0ce9a90b8a001efc83e43535a91614ab33bd61b8d54b51d07df3",
+      "sourceTier": "company",
+      "url": "https://www.emctw.com/upload/media/New_Investors/Financial_Information/Presentation_Materials/CH/115/Investor%20Conference%20Presentation_20260729%20final%20CH.pdf"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:29:48.002101+08:00",
+      "firstObservedAt": "2026-11-21T05:29:48.002101+08:00",
+      "id": "2383-emc-q3",
+      "originalSha256": "d5f90f98bd012bfbfbce0205d4ac77e423cf6ef65c167e79d9ac11973bcd158a",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "台光電子材料",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/2383-emc-q3.pdf",
+        "sha256": "d5f90f98bd012bfbfbce0205d4ac77e423cf6ef65c167e79d9ac11973bcd158a"
+      },
+      "representation": "pdf",
+      "responseSha256": "d5f90f98bd012bfbfbce0205d4ac77e423cf6ef65c167e79d9ac11973bcd158a",
+      "sourceTier": "company",
+      "url": "https://www.emctw.com/upload/media/New_Investors/Financial_Information/Presentation_Materials/CH/115/Investor%20Conference%20Presentation_20261028%20final%20CH.pdf"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:26:35.648162+08:00",
+      "firstObservedAt": "2026-11-21T05:26:35.648162+08:00",
+      "id": "2383-emc-ir",
+      "originalSha256": "7ad557a177774aa08ebaacbe85fbe9cfe138388ecd244a073a6c337bba53a80b",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "台光電子材料",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/2383-emc-ir.html.gz",
+        "sha256": "21ff2ef4bc109e2bd3b2ee2e5f34d9031144573d582bf31769bf116b590af94a"
+      },
+      "representation": "html",
+      "responseSha256": "c8474feac730aa3fdc0be3fc6d84d6b15f69e261dbf86d79ac199783833c60c7",
+      "sourceTier": "company",
+      "url": "https://www.emctw.com/zh-TW/presentation_materials/index"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:26:35.718657+08:00",
+      "firstObservedAt": "2026-11-21T05:26:35.718657+08:00",
+      "id": "2330-tsmc-q3",
+      "originalSha256": "bb1d3aeadac9f44189d9d36aa410b0c1c458f9f8b3d8aa63ecc71e6813c5f030",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "台灣積體電路製造",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/2330-tsmc-q3.pdf",
+        "sha256": "bb1d3aeadac9f44189d9d36aa410b0c1c458f9f8b3d8aa63ecc71e6813c5f030"
+      },
+      "representation": "pdf",
+      "responseSha256": "bb1d3aeadac9f44189d9d36aa410b0c1c458f9f8b3d8aa63ecc71e6813c5f030",
+      "sourceTier": "company",
+      "url": "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2026-10/eba4fac72873bf546b669bd2b5d973df5c93215d/TSMC%203Q26%20Transcript.pdf"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:26:36.590627+08:00",
+      "firstObservedAt": "2026-11-21T05:26:36.590627+08:00",
+      "id": "2330-tsmc-calendar",
+      "originalSha256": "0f58c81c36c92b63a2cfec9c40ef329c2c57e8dfa9ccd71d5e97397d4f9d914e",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "台灣積體電路製造",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/2330-tsmc-calendar.html.gz",
+        "sha256": "4eccad5c74017513f79f0bb57ad81414090f2f5030e304571a3498ab37364a07"
+      },
+      "representation": "html",
+      "responseSha256": "1fed817ed190324a9f74d29be30dd62b9091796b10dea0a91184713048b1f123",
+      "sourceTier": "company",
+      "url": "https://investor.tsmc.com/english/financial-calendar"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:26:37.845690+08:00",
+      "firstObservedAt": "2026-11-21T05:26:37.845690+08:00",
+      "id": "3231-wistron",
+      "originalSha256": "27b87670e417a41d8439cf7e56fb4dda8397b28a05493d4e2136dbbbc01351ff",
+      "publishedAt": null,
+      "publishedDate": "2026-11-11",
+      "publisher": "緯創資通",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/3231-wistron.html.gz",
+        "sha256": "c3a7ee5bcc35c035d7ffa57f768c23c403a09cb7e1847c832b1c6e4fc6822c11"
+      },
+      "representation": "html",
+      "responseSha256": "c5cb5270fb402cfa11bf48e9ad7b186945603c8d4f3a6ea421a24a9f30decf83",
+      "sourceTier": "company",
+      "url": "https://www.wistron.com/en/Newsroom/2026-11-11"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:26:35.995122+08:00",
+      "firstObservedAt": "2026-11-21T05:26:35.995122+08:00",
+      "id": "8046-nypcb",
+      "originalSha256": "9bbb7edec1dd9897f1f3ed54d4c5fad3db22d623d36812bc6c2a91411ca3a986",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "南亞電路板",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/8046-nypcb.html.gz",
+        "sha256": "a6f02b6e0e3c9e8a8cef8c30d56fb6033adfd07d6c38d6ce18affc504474e554"
+      },
+      "representation": "html",
+      "responseSha256": "d4ba8c513fe76f2b0048a582a4f8600dc46b9f6025dfe725dee829ef79fe0945",
+      "sourceTier": "company",
+      "url": "https://www.nanyapcb.com.tw/nypcb/chinese/Technology/ABFSRoadmap"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:26:34.769805+08:00",
+      "firstObservedAt": "2026-11-21T05:26:34.769805+08:00",
+      "id": "2337-mxic-q3",
+      "originalSha256": "f820f56944078837860ad41de945f4218c64b44b19a0211b32979592cb1a7615",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "旺宏電子",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/2337-mxic-q3.pdf",
+        "sha256": "f820f56944078837860ad41de945f4218c64b44b19a0211b32979592cb1a7615"
+      },
+      "representation": "pdf",
+      "responseSha256": "f820f56944078837860ad41de945f4218c64b44b19a0211b32979592cb1a7615",
+      "sourceTier": "company",
+      "url": "https://www.mxic.com.tw/Lists/QuarterlyResults/Attachments/661/2026q3_fcon_ch.pdf"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:29:59.206935+08:00",
+      "firstObservedAt": "2026-11-21T05:29:59.206935+08:00",
+      "id": "1301-mops-nov",
+      "originalSha256": "482729456fe710d5c40810fdf094d0304ac30193448bf4effa39c6a5a15bf3b2",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "公開資訊觀測站（發行者公告索引）",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/1301-mops-nov.html.gz",
+        "sha256": "0868d52e72e3f320311e9fc2ac7dd5e716f0395656e841a6a0a9c813c7d0c328"
+      },
+      "representation": "html",
+      "responseSha256": "bbf38e7eaa4fca6161ad9c8c488abcc218e084239f54af54084872b88215b2e7",
+      "sourceTier": "official",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=1301&year=115&month=11"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:30:01.212589+08:00",
+      "firstObservedAt": "2026-11-21T05:30:01.212589+08:00",
+      "id": "1303-mops-nov",
+      "originalSha256": "4354d743a183f92796b950067cc0060c0b66298f56707a2ae0b6d911a1eb1a46",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "公開資訊觀測站（發行者公告索引）",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/1303-mops-nov.html.gz",
+        "sha256": "10077b091f2173a656ce9febed09d340b622b3e43ee5ccb021b4bccd427e4149"
+      },
+      "representation": "html",
+      "responseSha256": "71e95a8469519c0177d469d76e41fd297c3a7a86c35fea3ce140ef49c2cdb212",
+      "sourceTier": "official",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=1303&year=115&month=11"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:29:54.456064+08:00",
+      "firstObservedAt": "2026-11-21T05:29:54.456064+08:00",
+      "id": "1503-mops-nov",
+      "originalSha256": "da9bfafccf3350a2b9eabede208520796580e6387a43fb3be050b2e466ef8c3a",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "公開資訊觀測站（發行者公告索引）",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/1503-mops-nov.html.gz",
+        "sha256": "b24c2f732e0bfb7b44bdb70fb58ac28967e30fcc6199253927da4d31d23ff81f"
+      },
+      "representation": "html",
+      "responseSha256": "3310830e2d627e35cde53f853cb02cbfa357684e00ae77b7e343177fdea2069e",
+      "sourceTier": "official",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=1503&year=115&month=11"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:29:57.174175+08:00",
+      "firstObservedAt": "2026-11-21T05:29:57.174175+08:00",
+      "id": "1519-mops-nov",
+      "originalSha256": "fb7b391a6ad65721e12bf30e59a4ba1db8102c2ab654499bae0725d2f98c4dc5",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "公開資訊觀測站（發行者公告索引）",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/1519-mops-nov.html.gz",
+        "sha256": "185d7ec1e66192ddeef2373224d2086794228e75dfee0926d282bc293bd0138a"
+      },
+      "representation": "html",
+      "responseSha256": "5d5fb12a779296abcec99568de81fabba8ac6c52410c91a520eea9c27b033b2f",
+      "sourceTier": "official",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=1519&year=115&month=11"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:29:59.764516+08:00",
+      "firstObservedAt": "2026-11-21T05:29:59.764516+08:00",
+      "id": "1560-mops-nov",
+      "originalSha256": "d7a00040eafad8308cbe9ffc829520efb41068ddde97bb2c18a43e3ec68c1c97",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "公開資訊觀測站（發行者公告索引）",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/1560-mops-nov.html.gz",
+        "sha256": "2285040d08e2db46a2a26b489e9eabceb8c2dc5133fa4bfa5bedaf7ed572e02a"
+      },
+      "representation": "html",
+      "responseSha256": "b2202620c77efea965f6336be47ca6ba661d8908f5deb5dd5a8f8079bd75bc1d",
+      "sourceTier": "official",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=1560&year=115&month=11"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:30:00.846502+08:00",
+      "firstObservedAt": "2026-11-21T05:30:00.846502+08:00",
+      "id": "1565-mops-nov",
+      "originalSha256": "6d72eeb38f136b27660e10c84208fb67e3489f1ca75ba23d384b8e50ed9af988",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "公開資訊觀測站（發行者公告索引）",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/1565-mops-nov.html.gz",
+        "sha256": "db045d7e6b309aabfc210ff8e04bd93623feb30843a70aefa15424ff226dcf29"
+      },
+      "representation": "html",
+      "responseSha256": "574840bcbe1485bfd3aaec48b4865935c08182b60e9cb1f5dd7df861128f3b6c",
+      "sourceTier": "official",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=1565&year=115&month=11"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:29:58.549270+08:00",
+      "firstObservedAt": "2026-11-21T05:29:58.549270+08:00",
+      "id": "2327-mops-nov",
+      "originalSha256": "5861d8c8cb5c77331695c8faa9e3d413569dd6fdd8ea53e79595a28d8ccd143f",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "公開資訊觀測站（發行者公告索引）",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/2327-mops-nov.html.gz",
+        "sha256": "a89b677ccc1b426090153e7d167c855c5532ab0a6d32ee5cfc23ceee932edd72"
+      },
+      "representation": "html",
+      "responseSha256": "cca9ad2af7289dcaed394cc4e8687be45327d23c4feeef66a072b5b67d09e868",
+      "sourceTier": "official",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=2327&year=115&month=11"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:29:55.366986+08:00",
+      "firstObservedAt": "2026-11-21T05:29:55.366986+08:00",
+      "id": "2330-mops-nov",
+      "originalSha256": "9b91aa8fea1b3985c20c5100cc68ddb8e5ca9dc08659b91583ab0a8af0a601fd",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "公開資訊觀測站（發行者公告索引）",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/2330-mops-nov.html.gz",
+        "sha256": "1382af87289631592fa6cae77accaec6b71f835f16faa11d49af56a3faac2493"
+      },
+      "representation": "html",
+      "responseSha256": "25e3f7ccb2ad61c56f3b06de264f8b4b1d6b8d389d845504dd054a28f127734c",
+      "sourceTier": "official",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=2330&year=115&month=11"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:29:51.513969+08:00",
+      "firstObservedAt": "2026-11-21T05:29:51.513969+08:00",
+      "id": "2337-mops-nov",
+      "originalSha256": "176306adb1689ad3b809375e2f0a62e48b7bd5e3657071a83bba53cbf884ebbe",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "公開資訊觀測站（發行者公告索引）",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/2337-mops-nov.html.gz",
+        "sha256": "4e8a0131a07430e69f63bcbb79ce91be026db3bc27bc96b72bc86a607044720c"
+      },
+      "representation": "html",
+      "responseSha256": "f966691662a092c8557015e06270297b083c2da2e26bcdde3abcd3f77645c91b",
+      "sourceTier": "official",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=2337&year=115&month=11"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:29:51.060127+08:00",
+      "firstObservedAt": "2026-11-21T05:29:51.060127+08:00",
+      "id": "2344-mops-nov",
+      "originalSha256": "ac8f456c42537a3884561aef29b99d3f5a189209c122e8b18b2e991946470e7c",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "公開資訊觀測站（發行者公告索引）",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/2344-mops-nov.html.gz",
+        "sha256": "e2b024fb9ed0ba5de63ed8d421b46b0eb255694b8e610088266a4cb1571c43dc"
+      },
+      "representation": "html",
+      "responseSha256": "eef679da57d44ed3e9e450e53b7092e5a8782937dba32e35dcfa21cb479a5f9c",
+      "sourceTier": "official",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=2344&year=115&month=11"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:29:50.930178+08:00",
+      "firstObservedAt": "2026-11-21T05:29:50.930178+08:00",
+      "id": "2345-mops-nov",
+      "originalSha256": "dba31b756bece6d8d3158e60c6ce1bb229f1d4f002e1453eea27d9b201c1ca73",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "公開資訊觀測站（發行者公告索引）",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/2345-mops-nov.html.gz",
+        "sha256": "a0a8e3b9f989585086a26935e7152deb7acfdbbe6dd37cdc461becac8bdc5a58"
+      },
+      "representation": "html",
+      "responseSha256": "a301a0dffab97cb5123f7f244d2b04faf5bae7140f12b18c64f3af7d21299f9b",
+      "sourceTier": "official",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=2345&year=115&month=11"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:29:49.545148+08:00",
+      "firstObservedAt": "2026-11-21T05:29:49.545148+08:00",
+      "id": "2382-mops-nov",
+      "originalSha256": "6a752222c695ba637f39ebfe2d30b19aed2c7a59e114303f11d76ac322905d8c",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "公開資訊觀測站（發行者公告索引）",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/2382-mops-nov.html.gz",
+        "sha256": "815d42e8e84ba5a515f27346073315260fd80207a09de6044de7660e30b4b9f5"
+      },
+      "representation": "html",
+      "responseSha256": "1da723249399caf4428e7660847bc16bbdf4437863024f815cb616e0f67e04e5",
+      "sourceTier": "official",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=2382&year=115&month=11"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:29:52.040000+08:00",
+      "firstObservedAt": "2026-11-21T05:29:52.040000+08:00",
+      "id": "2383-mops-nov",
+      "originalSha256": "d762a411fa54cf71dc4133fa3047f25589bc5e5a49eaa1cc6a2413861bbbaab5",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "公開資訊觀測站（發行者公告索引）",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/2383-mops-nov.html.gz",
+        "sha256": "2f9bb0b3aea4914427fa079f9ac5efda74f887afe7537c4dc42a07aa96ba4d3d"
+      },
+      "representation": "html",
+      "responseSha256": "c07453236d6be3f322effa45cf90664bb34719603caf1d3dc6638d6a911dabbd",
+      "sourceTier": "official",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=2383&year=115&month=11"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:30:00.198041+08:00",
+      "firstObservedAt": "2026-11-21T05:30:00.198041+08:00",
+      "id": "2404-mops-nov",
+      "originalSha256": "32e26387ad1ed71cdeb57365f181ce64f9909f211844e4f00490e6f041e193da",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "公開資訊觀測站（發行者公告索引）",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/2404-mops-nov.html.gz",
+        "sha256": "d13d2f27b5b59a6474df8ba1c55fabb6d00a4e6787b2ba9250f2c6e71cc57c6b"
+      },
+      "representation": "html",
+      "responseSha256": "79fe8aa971038ddaeebfdc44e1783e61737c3f015a7456a816d7692012189a4d",
+      "sourceTier": "official",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=2404&year=115&month=11"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:29:57.894419+08:00",
+      "firstObservedAt": "2026-11-21T05:29:57.894419+08:00",
+      "id": "2453-mops-nov",
+      "originalSha256": "6e049e04e364bb31d5aae223c9f1921148bff20d0465f2a40551131a61d7a0bf",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "公開資訊觀測站（發行者公告索引）",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/2453-mops-nov.html.gz",
+        "sha256": "d41f209ed82623e1eb885fb76ef61ce5d284d6ce8d98060febe4fc050793a36f"
+      },
+      "representation": "html",
+      "responseSha256": "7969102db9e3e01066b050aa7f8102511e804dd5eee4b81bb2d49756b7c6a19d",
+      "sourceTier": "official",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=2453&year=115&month=11"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:29:59.098174+08:00",
+      "firstObservedAt": "2026-11-21T05:29:59.098174+08:00",
+      "id": "2492-mops-nov",
+      "originalSha256": "37b871d553200f884a98eac13361db5d27d78763710282700e74eaa93e8529ef",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "公開資訊觀測站（發行者公告索引）",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/2492-mops-nov.html.gz",
+        "sha256": "d8be3ff62eb3a2eb352d5c562c6cea752fb2dc7f5a5c12d713b6311a36caedc0"
+      },
+      "representation": "html",
+      "responseSha256": "15b3948721f43066a5af9b8f79117db48c04f6727efbd73b8d426b57f3bf5216",
+      "sourceTier": "official",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=2492&year=115&month=11"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:29:50.484301+08:00",
+      "firstObservedAt": "2026-11-21T05:29:50.484301+08:00",
+      "id": "3017-mops-nov",
+      "originalSha256": "ee4773ecb644c98a0cf5e47ca41b0cb0457c7609b932c1ed2089483bd07283ff",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "公開資訊觀測站（發行者公告索引）",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/3017-mops-nov.html.gz",
+        "sha256": "97de0e5f17384154c17042eaa16be8532c9b55024aed0a7cbae6dd778f69201d"
+      },
+      "representation": "html",
+      "responseSha256": "0f5f0f164253899fef63b9b32f7455f83b4c815e688bed57cc9ac2ef901fc4e9",
+      "sourceTier": "official",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=3017&year=115&month=11"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:29:57.621123+08:00",
+      "firstObservedAt": "2026-11-21T05:29:57.621123+08:00",
+      "id": "3029-mops-nov",
+      "originalSha256": "beba13e187b25c3134c04c11c6c1157fd00f4bbffd16387c81c9fb2ad2a515aa",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "公開資訊觀測站（發行者公告索引）",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/3029-mops-nov.html.gz",
+        "sha256": "3d60aebeb2e9b67d5a559d3046a5a3aed9578fcb7ff0293469bfe2c9cf13eb4a"
+      },
+      "representation": "html",
+      "responseSha256": "f0311de88dddbfeda2b431cdd866b9a825c9f688cbfa430baf5fffe184e4b442",
+      "sourceTier": "official",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=3029&year=115&month=11"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:29:56.177904+08:00",
+      "firstObservedAt": "2026-11-21T05:29:56.177904+08:00",
+      "id": "3037-mops-nov",
+      "originalSha256": "28d3cc623320c56c7f09713bce94f1902bdb0c5e06f1da14c1a001eebd5b73a5",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "公開資訊觀測站（發行者公告索引）",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/3037-mops-nov.html.gz",
+        "sha256": "14d0ab03abe844a410261b1f5a0953c6777bc4434aa45915821e41a3585332a2"
+      },
+      "representation": "html",
+      "responseSha256": "6b3c2e40e397ae806af34fe3abab4dfb4461dcc1d38d56d86575879c1fc40a9d",
+      "sourceTier": "official",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=3037&year=115&month=11"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:29:48.943021+08:00",
+      "firstObservedAt": "2026-11-21T05:29:48.943021+08:00",
+      "id": "3231-mops-nov",
+      "originalSha256": "10d29fb17f9620bb93ebd91f672aa18109af35a252df440a1082087f54b7dfbc",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "公開資訊觀測站（發行者公告索引）",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/3231-mops-nov.html.gz",
+        "sha256": "961ac4029017629df8a4d9b0c105e50932458d341ade0af966980130e025fb22"
+      },
+      "representation": "html",
+      "responseSha256": "50c388df062a2fcd78a31e2575593de68ea9546bc2759a78a3b09ab8d6746006",
+      "sourceTier": "official",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=3231&year=115&month=11"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:29:50.354343+08:00",
+      "firstObservedAt": "2026-11-21T05:29:50.354343+08:00",
+      "id": "3324-mops-nov",
+      "originalSha256": "cd7888f9928b8489e305191678f17f7544eec242759634dba9690a27cacac518",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "公開資訊觀測站（發行者公告索引）",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/3324-mops-nov.html.gz",
+        "sha256": "c81d502e52fb98f0e1bcbb3cb0036b92326c57f7f453be8683298fbb48809fe7"
+      },
+      "representation": "html",
+      "responseSha256": "57cc09b32fca2be14b191268e7f335436b1a4cf0008dcaa4c783f364ae5b0025",
+      "sourceTier": "official",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=3324&year=115&month=11"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:29:52.857967+08:00",
+      "firstObservedAt": "2026-11-21T05:29:52.857967+08:00",
+      "id": "3363-mops-nov",
+      "originalSha256": "99003f201f093f0513b803528b2df5ae89ff16e821cd4dcf45e250cd9e22f926",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "公開資訊觀測站（發行者公告索引）",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/3363-mops-nov.html.gz",
+        "sha256": "b1f16095408084c459b076f0b2ed68a4d8033fa31772f48a31f1d879757250aa"
+      },
+      "representation": "html",
+      "responseSha256": "ebf504ebbd2bbc485c478a8a33a4b64d072c342929193686c209531026eb5d82",
+      "sourceTier": "official",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=3363&year=115&month=11"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:29:49.823318+08:00",
+      "firstObservedAt": "2026-11-21T05:29:49.823318+08:00",
+      "id": "3380-mops-nov",
+      "originalSha256": "9c58b946277c3d7a48968e691f635b528f464a2b3326d43dec5d2301b52bc1d3",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "公開資訊觀測站（發行者公告索引）",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/3380-mops-nov.html.gz",
+        "sha256": "36ca48f00b8b39e4641fd7888473fc64146a09bbd100354296c97d0d10a0a4e6"
+      },
+      "representation": "html",
+      "responseSha256": "2316c80b35c1f45112099df28b38daf212a795613b20e1a953215326d451ac3b",
+      "sourceTier": "official",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=3380&year=115&month=11"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:29:53.388755+08:00",
+      "firstObservedAt": "2026-11-21T05:29:53.388755+08:00",
+      "id": "3443-mops-nov",
+      "originalSha256": "de521666f30db6792db0b1c4877c1afbddec88da8dc07c94cb419a4b76223c52",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "公開資訊觀測站（發行者公告索引）",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/3443-mops-nov.html.gz",
+        "sha256": "089046d21f2d59710866de991b5baed202e6cd967b80d1eff667d15a9c8553d4"
+      },
+      "representation": "html",
+      "responseSha256": "010a5fffbe36a3b1d775e2a513718ef346680e3653765eb902f4848ac73c2469",
+      "sourceTier": "official",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=3443&year=115&month=11"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:29:59.656868+08:00",
+      "firstObservedAt": "2026-11-21T05:29:59.656868+08:00",
+      "id": "3491-mops-nov",
+      "originalSha256": "a274315b00d6f67512bbd30a16c8cdb7fdad4e2120fa18b41c8ba6fdcd648d47",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "公開資訊觀測站（發行者公告索引）",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/3491-mops-nov.html.gz",
+        "sha256": "8d9e722608007062e4d99e4c0f3f8ddba73c97c2995f1d09f26354e22dea28ce"
+      },
+      "representation": "html",
+      "responseSha256": "2e2d7eb2c976c02e2d12f167ae765fb8e6b36c444531090abd346949552feebc",
+      "sourceTier": "official",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=3491&year=115&month=11"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:29:52.994002+08:00",
+      "firstObservedAt": "2026-11-21T05:29:52.994002+08:00",
+      "id": "3661-mops-nov",
+      "originalSha256": "ecf00786adac256e6dbf4978805bbe48745d061913c41e4b3e51e249a69f147c",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "公開資訊觀測站（發行者公告索引）",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/3661-mops-nov.html.gz",
+        "sha256": "59a4d50150a3ceff5869018338a9164483e6a4761a60d9494c4d11998bcc3c6a"
+      },
+      "representation": "html",
+      "responseSha256": "b3310c34194600a54834c1e11b41a68e8a7663e0f187cfb254fdea4f86ee7300",
+      "sourceTier": "official",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=3661&year=115&month=11"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:29:55.727974+08:00",
+      "firstObservedAt": "2026-11-21T05:29:55.727974+08:00",
+      "id": "3711-mops-nov",
+      "originalSha256": "73c9847de3f155caec33d0c985f34e869e6805c7d72d9937ccb7a899c91e3a6e",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "公開資訊觀測站（發行者公告索引）",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/3711-mops-nov.html.gz",
+        "sha256": "b80b2b0612c40b2251815e9de8d706ea53c1b5ca3689a711dc77e191e7419dc0"
+      },
+      "representation": "html",
+      "responseSha256": "c195c739629fd9e2b27146706e89dfd42b53d47502c978f4bff5877851cb4615",
+      "sourceTier": "official",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=3711&year=115&month=11"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:29:52.351495+08:00",
+      "firstObservedAt": "2026-11-21T05:29:52.351495+08:00",
+      "id": "6121-mops-nov",
+      "originalSha256": "9274e8f3685bdb36ad2560dc1a991f11e1aeefef5b95fb1c6c8eda430e76eeec",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "公開資訊觀測站（發行者公告索引）",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/6121-mops-nov.html.gz",
+        "sha256": "41aaabf068c5eff2b877f4de2ae5a5e5fa91e2d0a3206575c6a4a61c3fbbfc53"
+      },
+      "representation": "html",
+      "responseSha256": "f9850433d88348d509db13d69e019c27abab352b2e4666deb80e61417c607ef0",
+      "sourceTier": "official",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=6121&year=115&month=11"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:30:00.317864+08:00",
+      "firstObservedAt": "2026-11-21T05:30:00.317864+08:00",
+      "id": "6196-mops-nov",
+      "originalSha256": "7cf5469bae3ff0878aab06e46716a80195b01509a162816ffb66529d4fa8c549",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "公開資訊觀測站（發行者公告索引）",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/6196-mops-nov.html.gz",
+        "sha256": "45172d026b363d258f23a5f47b0d0baf3254431bfb024a8593e5360187603f2c"
+      },
+      "representation": "html",
+      "responseSha256": "07ce21f4ff3d223dfd70f76821c775cef730b014aaef1b88fbe16077806623a9",
+      "sourceTier": "official",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=6196&year=115&month=11"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:29:51.622433+08:00",
+      "firstObservedAt": "2026-11-21T05:29:51.622433+08:00",
+      "id": "6213-mops-nov",
+      "originalSha256": "991c4e0bcff02968f2a5fd4f3e0f46ad7500df1f320eabff9ff75715670d7277",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "公開資訊觀測站（發行者公告索引）",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/6213-mops-nov.html.gz",
+        "sha256": "6385d84decb14e0c9539c378036755efda5cbafae2636fb2b29d8a7b795c8359"
+      },
+      "representation": "html",
+      "responseSha256": "e4831a1067fc10e644f69f90251aab94c14dd69e7cbe38b370fd17de654facc0",
+      "sourceTier": "official",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=6213&year=115&month=11"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:30:01.809077+08:00",
+      "firstObservedAt": "2026-11-21T05:30:01.809077+08:00",
+      "id": "6285-mops-nov",
+      "originalSha256": "d75b832575f4c2f67f515b9544b754d4c8e291086cc5f6961644ce165848cca2",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "公開資訊觀測站（發行者公告索引）",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/6285-mops-nov.html.gz",
+        "sha256": "06d3c765415a152d5130dea5abfdc76aa51b44907532758a24b8da824673b361"
+      },
+      "representation": "html",
+      "responseSha256": "4e653cc810adf186289853045bc3aab31e4c89564a64582a5a968fc35a78a933",
+      "sourceTier": "official",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=6285&year=115&month=11"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:29:54.037530+08:00",
+      "firstObservedAt": "2026-11-21T05:29:54.037530+08:00",
+      "id": "6442-mops-nov",
+      "originalSha256": "1ae78655bf567587774042dfd44103d442d169367e0a669d8e2b15bdb9737b44",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "公開資訊觀測站（發行者公告索引）",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/6442-mops-nov.html.gz",
+        "sha256": "505ccfa63509e89f48a8cd4bb5cd2a93a8c42c22f970451799b6c618216a14cb"
+      },
+      "representation": "html",
+      "responseSha256": "eff20d632166b834dc572dffabd9d5e5a4fe5c4de43b342bcc23a5094394430f",
+      "sourceTier": "official",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=6442&year=115&month=11"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:29:56.424815+08:00",
+      "firstObservedAt": "2026-11-21T05:29:56.424815+08:00",
+      "id": "6446-mops-nov",
+      "originalSha256": "19c4c70d29bbc94a274116721c9df1a9b572b2e3c531611fa1139cda21ac7152",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "公開資訊觀測站（發行者公告索引）",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/6446-mops-nov.html.gz",
+        "sha256": "2007dd569374ff236b5efc25409960c1ce941aad7083e6ada34676bb8859342e"
+      },
+      "representation": "html",
+      "responseSha256": "4672cdb524f4438839f621a5043feb63386fcddf59b45cd9561e7f5ad2fb0104",
+      "sourceTier": "official",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=6446&year=115&month=11"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:30:01.764143+08:00",
+      "firstObservedAt": "2026-11-21T05:30:01.764143+08:00",
+      "id": "6472-mops-nov",
+      "originalSha256": "8bf13ce0f2d84cfbe9300598f0c59f598d87668538a7b23ae6ecd03a0a9edf0e",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "公開資訊觀測站（發行者公告索引）",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/6472-mops-nov.html.gz",
+        "sha256": "2d0722355f46c20e8bc9f86b9aa90af573cd77f4b93b8bcf9dbdc732f500cdb5"
+      },
+      "representation": "html",
+      "responseSha256": "7f38ae8037e8917bc15e328949f1a0a635e2a524a626193141df8f30f47f9a3b",
+      "sourceTier": "official",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=6472&year=115&month=11"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:29:53.616738+08:00",
+      "firstObservedAt": "2026-11-21T05:29:53.616738+08:00",
+      "id": "6781-mops-nov",
+      "originalSha256": "e3d19326412daffb77e6abb36213e91896b820e77ca919c2ff8a1c3b6824d4b5",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "公開資訊觀測站（發行者公告索引）",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/6781-mops-nov.html.gz",
+        "sha256": "1880df63065adc71be6c7537b987323ddfd16fb0ad0ee274f3e0a882ebcc7267"
+      },
+      "representation": "html",
+      "responseSha256": "ece4caa5fb66120a6cf0d755fd9ec54548074d803f6ea4c8a571f1e77c9d4543",
+      "sourceTier": "official",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=6781&year=115&month=11"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:29:58.626068+08:00",
+      "firstObservedAt": "2026-11-21T05:29:58.626068+08:00",
+      "id": "6782-mops-nov",
+      "originalSha256": "dc2cdb04aec5443898dc2b3316cf0da34a4d14177a52db891c4056cb9c9bf63b",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "公開資訊觀測站（發行者公告索引）",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/6782-mops-nov.html.gz",
+        "sha256": "482092ff791af0ab261f509f679f5abebde73e53d5f525c6e7514c40520b661f"
+      },
+      "representation": "html",
+      "responseSha256": "a3ae39efed9f516517d246e3ce748611f17fc30ad3062d4d5eabe688c08ab1bd",
+      "sourceTier": "official",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=6782&year=115&month=11"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:29:54.893145+08:00",
+      "firstObservedAt": "2026-11-21T05:29:54.893145+08:00",
+      "id": "8028-mops-nov",
+      "originalSha256": "4a3088745b330b346266fcd10f7a7219ff78af64ac657d82432436b0f3dbfe61",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "公開資訊觀測站（發行者公告索引）",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/8028-mops-nov.html.gz",
+        "sha256": "38fe173f6bb48d23310585e06af8a33e01a70d52fb794f47587c919b02bcbf22"
+      },
+      "representation": "html",
+      "responseSha256": "731bde494f88d2811a8d2439c60901009fe77e6967b50885c950cf49586b29de",
+      "sourceTier": "official",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=8028&year=115&month=11"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:30:01.286857+08:00",
+      "firstObservedAt": "2026-11-21T05:30:01.286857+08:00",
+      "id": "8046-mops-nov",
+      "originalSha256": "d2005b7d6d5b03816e9931cc542e199181bc48ff31e41c9b5c59127ea07b265d",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "公開資訊觀測站（發行者公告索引）",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/8046-mops-nov.html.gz",
+        "sha256": "706f85b1bbd04f83c4f55998574fffcebe5a26b167777654c4cc389bd712acdb"
+      },
+      "representation": "html",
+      "responseSha256": "23645adac8c38c500d23e3214d8bf333d0b9f82d90214e54b9208ced9fe173c9",
+      "sourceTier": "official",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=8046&year=115&month=11"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:34:00.029368+08:00",
+      "firstObservedAt": "2026-11-21T05:34:00.029368+08:00",
+      "id": "1303-mops-20261111-3",
+      "originalSha256": "71c40cb4362d20545371e1de6553765ab89be13d1110930ce3d6174e85e1bbcd",
+      "publishedAt": "2026-11-11T16:50:12+08:00",
+      "publishedDate": "2026-11-11",
+      "publisher": "公開資訊觀測站（發行者公告）",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/1303-mops-20261111-3.html.gz",
+        "sha256": "ccfaa10f2099930e0a494e1caa9f5c896a43f80c2adbee284c987c749f602e68"
+      },
+      "representation": "html",
+      "responseSha256": "942c2f31742874a2d6269e0d35135137f1a0872196b94be0ca81adcac94a8637",
+      "sourceTier": "official",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&firstin=true&step=2&off=1&year=115&month=11&seq_no=3&spoke_time=165012&spoke_date=20261111&co_id=1303&TYPEK=sii"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:33:59.978359+08:00",
+      "firstObservedAt": "2026-11-21T05:33:59.978359+08:00",
+      "id": "1303-mops-20261118-1",
+      "originalSha256": "82821f863d80698b71801a12989f0960d6cdfb66a4c639632a061b49b327c867",
+      "publishedAt": "2026-11-18T16:30:11+08:00",
+      "publishedDate": "2026-11-18",
+      "publisher": "公開資訊觀測站（發行者公告）",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/1303-mops-20261118-1.html.gz",
+        "sha256": "2442c48c8037cdad92177a1848351f8492561521ea505b71052d2a525d31725f"
+      },
+      "representation": "html",
+      "responseSha256": "f9a3ef500a71f6493672d83e303faa605e5765e0e5e6084efd686c08731309e7",
+      "sourceTier": "official",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&firstin=true&step=2&off=1&year=115&month=11&seq_no=1&spoke_time=163011&spoke_date=20261118&co_id=1303&TYPEK=sii"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:34:03.969876+08:00",
+      "firstObservedAt": "2026-11-21T05:34:03.969876+08:00",
+      "id": "1519-mops-20261103-1",
+      "originalSha256": "53d42b3f0057e431148ad21e8acfc4d082da178a2192d23dd937d8d0cc74d6dc",
+      "publishedAt": "2026-11-03T11:35:33+08:00",
+      "publishedDate": "2026-11-03",
+      "publisher": "公開資訊觀測站（發行者公告）",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/1519-mops-20261103-1.html.gz",
+        "sha256": "c38ec1234de574f72b3fc93093a1c0fbc287cba74f63ceafda47752993b44563"
+      },
+      "representation": "html",
+      "responseSha256": "1f0511bb049b2a9772433de06d3719c790bcb74bb0cad60f767d248b6a7164c9",
+      "sourceTier": "official",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&firstin=true&step=2&off=1&year=115&month=11&seq_no=1&spoke_time=113533&spoke_date=20261103&co_id=1519&TYPEK=sii"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:34:04.087489+08:00",
+      "firstObservedAt": "2026-11-21T05:34:04.087489+08:00",
+      "id": "1519-mops-20261103-2",
+      "originalSha256": "228cf9fb8475eca9041715ce4de9cf04e0ee6f9bad818918417f0fd6651e7013",
+      "publishedAt": "2026-11-03T14:48:01+08:00",
+      "publishedDate": "2026-11-03",
+      "publisher": "公開資訊觀測站（發行者公告）",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/1519-mops-20261103-2.html.gz",
+        "sha256": "7ed8a3cc56a4edfe1dc550b6801392aa2d74dacdca9da77b73d07c0f0c028877"
+      },
+      "representation": "html",
+      "responseSha256": "3256fa693bf5d8565f29bc889411c5ebe3b77e19135cfcdb74d8000661e4eb71",
+      "sourceTier": "official",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&firstin=true&step=2&off=1&year=115&month=11&seq_no=2&spoke_time=144801&spoke_date=20261103&co_id=1519&TYPEK=sii"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:34:03.312166+08:00",
+      "firstObservedAt": "2026-11-21T05:34:03.312166+08:00",
+      "id": "2344-mops-20261103-1",
+      "originalSha256": "2dfb9e033d39065758d7ea16574a4c4fae03edf8ad3e956bb819fc4f19ae0a46",
+      "publishedAt": "2026-11-03T15:02:22+08:00",
+      "publishedDate": "2026-11-03",
+      "publisher": "公開資訊觀測站（發行者公告）",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/2344-mops-20261103-1.html.gz",
+        "sha256": "1b102134b2755d824cc968abce832d6432dfe511b3e5440154dc9c5e242ce8be"
+      },
+      "representation": "html",
+      "responseSha256": "3a0dbb372e42787de328aee2eec10b2b23b8ea80213d1b0c70535b8f06c248d6",
+      "sourceTier": "official",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&firstin=true&step=2&off=1&year=115&month=11&seq_no=1&spoke_time=150222&spoke_date=20261103&co_id=2344&TYPEK=sii"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:34:03.541372+08:00",
+      "firstObservedAt": "2026-11-21T05:34:03.541372+08:00",
+      "id": "2344-mops-20261109-1",
+      "originalSha256": "599157e9109cdc1f9a54ad3619fab56f3c01eac813132a1aa0e9a7cb148b1326",
+      "publishedAt": "2026-11-09T11:14:25+08:00",
+      "publishedDate": "2026-11-09",
+      "publisher": "公開資訊觀測站（發行者公告）",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/2344-mops-20261109-1.html.gz",
+        "sha256": "e21709f7b7f36dbb7559a096ca55a1c72b7ed5dc557b5ae1339742305f20e25f"
+      },
+      "representation": "html",
+      "responseSha256": "33b2e8eceef36208e2d274e7e83ec430ee48065cf872d73eace3a556a76f094c",
+      "sourceTier": "official",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&firstin=true&step=2&off=1&year=115&month=11&seq_no=1&spoke_time=111425&spoke_date=20261109&co_id=2344&TYPEK=sii"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:34:00.429126+08:00",
+      "firstObservedAt": "2026-11-21T05:34:00.429126+08:00",
+      "id": "2383-mops-20261110-4",
+      "originalSha256": "960d22de99284db3553f1f942e0411b5d67fecce3b9df7a206993d515982165a",
+      "publishedAt": "2026-11-10T18:25:55+08:00",
+      "publishedDate": "2026-11-10",
+      "publisher": "公開資訊觀測站（發行者公告）",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/2383-mops-20261110-4.html.gz",
+        "sha256": "e3f2d9b4b96d95394d67a158411bb3f1682a569b5529cfcab04a8d34e6590727"
+      },
+      "representation": "html",
+      "responseSha256": "28b0051ca896941541c41deee54262ec499640d4a83320b71335d9b38a553c6f",
+      "sourceTier": "official",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&firstin=true&step=2&off=1&year=115&month=11&seq_no=4&spoke_time=182555&spoke_date=20261110&co_id=2383&TYPEK=sii"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:34:02.861053+08:00",
+      "firstObservedAt": "2026-11-21T05:34:02.861053+08:00",
+      "id": "2383-mops-20261116-1",
+      "originalSha256": "cc7535745e1579cf441168d666e88c5c28a23b714a9faa6fea1d93a29a649078",
+      "publishedAt": "2026-11-16T19:57:14+08:00",
+      "publishedDate": "2026-11-16",
+      "publisher": "公開資訊觀測站（發行者公告）",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/2383-mops-20261116-1.html.gz",
+        "sha256": "a1a3d33cdd534250331d23e93cd16a10dcfaac2fbfe9bedcfd403af9f25adc3d"
+      },
+      "representation": "html",
+      "responseSha256": "d584dc09816b8bddd023c2f22fab3df15258289cbd62190ba957a933e87bd3ef",
+      "sourceTier": "official",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&firstin=true&step=2&off=1&year=115&month=11&seq_no=1&spoke_time=195714&spoke_date=20261116&co_id=2383&TYPEK=sii"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:34:00.997861+08:00",
+      "firstObservedAt": "2026-11-21T05:34:00.997861+08:00",
+      "id": "3231-mops-20261111-1",
+      "originalSha256": "bcde68334170bdf8315c8f1e754c2ec205e5f4be7708c4d2a4ff6614e0fad867",
+      "publishedAt": "2026-11-11T17:30:17+08:00",
+      "publishedDate": "2026-11-11",
+      "publisher": "公開資訊觀測站（發行者公告）",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/3231-mops-20261111-1.html.gz",
+        "sha256": "62acbc0cc2e876799a0d8af29b5547987f36b78db36341a609c16f022406b3cc"
+      },
+      "representation": "html",
+      "responseSha256": "e536149df79ce0fcedab66062df1ccee7d10c425d66b55cbcab30328c3b9f77e",
+      "sourceTier": "official",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&firstin=true&step=2&off=1&year=115&month=11&seq_no=1&spoke_time=173017&spoke_date=20261111&co_id=3231&TYPEK=sii"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:34:01.112297+08:00",
+      "firstObservedAt": "2026-11-21T05:34:01.112297+08:00",
+      "id": "3231-mops-20261111-5",
+      "originalSha256": "749642e31bebc10cd176d6a7f7551f8cd058b92fb595d9bd22edbeb70e31b901",
+      "publishedAt": "2026-11-11T17:31:58+08:00",
+      "publishedDate": "2026-11-11",
+      "publisher": "公開資訊觀測站（發行者公告）",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/3231-mops-20261111-5.html.gz",
+        "sha256": "b69896e48bf574f060ffb0223e49eedebf17d48b3db3383b118a9dad255522f2"
+      },
+      "representation": "html",
+      "responseSha256": "e3c1dd179c6c7be54b5e39f01a9f893ef1cd834d1c073829ae777bd93174acfc",
+      "sourceTier": "official",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&firstin=true&step=2&off=1&year=115&month=11&seq_no=5&spoke_time=173158&spoke_date=20261111&co_id=3231&TYPEK=sii"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:34:04.881190+08:00",
+      "firstObservedAt": "2026-11-21T05:34:04.881190+08:00",
+      "id": "3324-mops-20261119-2",
+      "originalSha256": "700420b12bd4f51e8f4770887e57694e24d1b9d535a3fc760eb6d597999dfe23",
+      "publishedAt": "2026-11-19T14:48:53+08:00",
+      "publishedDate": "2026-11-19",
+      "publisher": "公開資訊觀測站（發行者公告）",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/3324-mops-20261119-2.html.gz",
+        "sha256": "870a90fce0cf2c75807ed99107db5aa86b2ea918918e7afde27d1bf13eaec7a5"
+      },
+      "representation": "html",
+      "responseSha256": "9bcde2dbbfb89d132bb1d152f7aa93652bfd5ee28a172808e5f346b75b070c21",
+      "sourceTier": "official",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&firstin=true&step=2&off=1&year=115&month=11&seq_no=2&spoke_time=144853&spoke_date=20261119&co_id=3324&TYPEK=otc"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:34:00.480116+08:00",
+      "firstObservedAt": "2026-11-21T05:34:00.480116+08:00",
+      "id": "3363-mops-20261105-1",
+      "originalSha256": "d67ad9b2a9554571969cbd43ed18377288b6acf7ad89bb1058aad188a86405c3",
+      "publishedAt": "2026-11-05T16:33:09+08:00",
+      "publishedDate": "2026-11-05",
+      "publisher": "公開資訊觀測站（發行者公告）",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/3363-mops-20261105-1.html.gz",
+        "sha256": "e8e4511a36610631eb79a505f1e7f04a54f9d80c81573016512abe8f123a2b30"
+      },
+      "representation": "html",
+      "responseSha256": "e859dec52b17ce493dfb1e5fdcd2560d9067b6e33b9e3651a363558fbaa38fa5",
+      "sourceTier": "official",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&firstin=true&step=2&off=1&year=115&month=11&seq_no=1&spoke_time=163309&spoke_date=20261105&co_id=3363&TYPEK=otc"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:34:05.076569+08:00",
+      "firstObservedAt": "2026-11-21T05:34:05.076569+08:00",
+      "id": "3491-mops-20261111-1",
+      "originalSha256": "03f9d014817db83c818df41400be0ffa91d4ae693509a7cffe9e153a3bc1066a",
+      "publishedAt": "2026-11-11T17:31:31+08:00",
+      "publishedDate": "2026-11-11",
+      "publisher": "公開資訊觀測站（發行者公告）",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/3491-mops-20261111-1.html.gz",
+        "sha256": "15b61f9107c25ba6763396e665bf5a3bbbe5ce21987237c36a1b0a021f98176d"
+      },
+      "representation": "html",
+      "responseSha256": "47942bc29891be54f39a1390936e5599a5421e9e80b5a983f31633adc516c55b",
+      "sourceTier": "official",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&firstin=true&step=2&off=1&year=115&month=11&seq_no=1&spoke_time=173131&spoke_date=20261111&co_id=3491&TYPEK=otc"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:34:01.557203+08:00",
+      "firstObservedAt": "2026-11-21T05:34:01.557203+08:00",
+      "id": "6213-mops-20261106-2",
+      "originalSha256": "f56ecae3eca07dfe91c272c8c5edabda652dedda544347f95ebf13a69745e76e",
+      "publishedAt": "2026-11-06T16:55:25+08:00",
+      "publishedDate": "2026-11-06",
+      "publisher": "公開資訊觀測站（發行者公告）",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/6213-mops-20261106-2.html.gz",
+        "sha256": "2264847f992a469ed451283b3379a99f3aca6a78f9028e0a926fd0b6a1c74fe3"
+      },
+      "representation": "html",
+      "responseSha256": "a2a7542ef4471cededc8d96dfaa69e4158df5aff1673b3114b6ec16e482cf9ed",
+      "sourceTier": "official",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&firstin=true&step=2&off=1&year=115&month=11&seq_no=2&spoke_time=165525&spoke_date=20261106&co_id=6213&TYPEK=sii"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:34:01.795375+08:00",
+      "firstObservedAt": "2026-11-21T05:34:01.795375+08:00",
+      "id": "6213-mops-20261117-1",
+      "originalSha256": "efeaaff2afb24f65697b79b03e7c9ed1b3936bb82c622db38647c5de949ddb85",
+      "publishedAt": "2026-11-17T08:37:57+08:00",
+      "publishedDate": "2026-11-17",
+      "publisher": "公開資訊觀測站（發行者公告）",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/6213-mops-20261117-1.html.gz",
+        "sha256": "d7bd088df12b99db98bdba52e0789bc726f0de14e00e70ef4fe22b16d2fd9c94"
+      },
+      "representation": "html",
+      "responseSha256": "80c7f52497da3064463a59f5cb5a1a371a655820b31c607602907ed9acebed34",
+      "sourceTier": "official",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&firstin=true&step=2&off=1&year=115&month=11&seq_no=1&spoke_time=83757&spoke_date=20261117&co_id=6213&TYPEK=sii"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:34:04.507086+08:00",
+      "firstObservedAt": "2026-11-21T05:34:04.507086+08:00",
+      "id": "6285-mops-20261106-1",
+      "originalSha256": "ee1610ce747c2d9a7fe7ecf778d7c8e48310be0225723ebdea157b5f3f931073",
+      "publishedAt": "2026-11-06T11:00:09+08:00",
+      "publishedDate": "2026-11-06",
+      "publisher": "公開資訊觀測站（發行者公告）",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/6285-mops-20261106-1.html.gz",
+        "sha256": "623c19db2a2648a50b2f27d70d78910fee8971e7d104ff2828e6b1144c0e32a6"
+      },
+      "representation": "html",
+      "responseSha256": "9eed29e72f281b8fc08def4ea2f9678d092ec44b85408909a860e3d29012b172",
+      "sourceTier": "official",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&firstin=true&step=2&off=1&year=115&month=11&seq_no=1&spoke_time=110009&spoke_date=20261106&co_id=6285&TYPEK=sii"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:34:02.088696+08:00",
+      "firstObservedAt": "2026-11-21T05:34:02.088696+08:00",
+      "id": "6446-mops-20261111-1",
+      "originalSha256": "aabc81b71f105360dc5d8e2010b9902d0803e77b6034f3e64b480082192bdbb5",
+      "publishedAt": "2026-11-11T14:40:37+08:00",
+      "publishedDate": "2026-11-11",
+      "publisher": "公開資訊觀測站（發行者公告）",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/6446-mops-20261111-1.html.gz",
+        "sha256": "a2e94f85ea30701c966b76682410221bd26ae6e0348bb453f83111806cda8977"
+      },
+      "representation": "html",
+      "responseSha256": "abae86f026db05ae3e259c16ea30df9f0f2a936cf4a0558a9d2687ad2cd75767",
+      "sourceTier": "official",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&firstin=true&step=2&off=1&year=115&month=11&seq_no=1&spoke_time=144037&spoke_date=20261111&co_id=6446&TYPEK=sii"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:34:02.309257+08:00",
+      "firstObservedAt": "2026-11-21T05:34:02.309257+08:00",
+      "id": "6446-mops-20261113-1",
+      "originalSha256": "2385bab6d22526773e22bd43a292c456faaa775810baa29bdac71f583948c0b0",
+      "publishedAt": "2026-11-13T06:10:23+08:00",
+      "publishedDate": "2026-11-13",
+      "publisher": "公開資訊觀測站（發行者公告）",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/6446-mops-20261113-1.html.gz",
+        "sha256": "3af8a116d74a59abe8735ff268817053a1d68d37352c3786beae9168f650111f"
+      },
+      "representation": "html",
+      "responseSha256": "85792310159bcfe1e16021463f63ddcbaac5bb8c3bb360019d391d108459d18b",
+      "sourceTier": "official",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&firstin=true&step=2&off=1&year=115&month=11&seq_no=1&spoke_time=61023&spoke_date=20261113&co_id=6446&TYPEK=sii"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:34:02.650731+08:00",
+      "firstObservedAt": "2026-11-21T05:34:02.650731+08:00",
+      "id": "6446-mops-20261118-1",
+      "originalSha256": "65aab5399de63cd493f3146a52ece42ba024dd244cc762d6911b61916b971661",
+      "publishedAt": "2026-11-18T22:41:53+08:00",
+      "publishedDate": "2026-11-18",
+      "publisher": "公開資訊觀測站（發行者公告）",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/6446-mops-20261118-1.html.gz",
+        "sha256": "c64855021d32e435e3f6eeebbcde814847aaa4130bc44de920854a1d803deeb3"
+      },
+      "representation": "html",
+      "responseSha256": "cbbd6df34e55df3d2d592527faadde7166d996a6edf55968402fb36b2f50b481",
+      "sourceTier": "official",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&firstin=true&step=2&off=1&year=115&month=11&seq_no=1&spoke_time=224153&spoke_date=20261118&co_id=6446&TYPEK=sii"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:34:04.663707+08:00",
+      "firstObservedAt": "2026-11-21T05:34:04.663707+08:00",
+      "id": "8028-mops-20261103-1",
+      "originalSha256": "970025597625edbc607aa264920ad450b0e0fe12683323461a6b21aaf7a69f3a",
+      "publishedAt": "2026-11-03T17:40:24+08:00",
+      "publishedDate": "2026-11-03",
+      "publisher": "公開資訊觀測站（發行者公告）",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/originals/8028-mops-20261103-1.html.gz",
+        "sha256": "dd76a1733ecbf0b8652d94949e08f756859514edc22c212194576c64938ba9d1"
+      },
+      "representation": "html",
+      "responseSha256": "073ef89fafa47ab5b45d949dfd07a063a0386ac8ad7a9bdb60ba05f5ce7b0a77",
+      "sourceTier": "official",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&firstin=true&step=2&off=1&year=115&month=11&seq_no=1&spoke_time=174024&spoke_date=20261103&co_id=8028&TYPEK=sii"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:51:44.792480+08:00",
+      "firstObservedAt": "2026-11-21T05:51:44.792480+08:00",
+      "id": "3231-deck-20261111m003",
+      "originalSha256": "e5b57e6cdfd1d48a7a833005572844b8708180df29e94bb1fa883b6426c1f51d",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "緯創資通",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/v2/originals/3231-deck-20261111m003.pdf",
+        "sha256": "e5b57e6cdfd1d48a7a833005572844b8708180df29e94bb1fa883b6426c1f51d"
+      },
+      "representation": "pdf",
+      "responseSha256": "e5b57e6cdfd1d48a7a833005572844b8708180df29e94bb1fa883b6426c1f51d",
+      "sourceTier": "company",
+      "url": "https://mopsov.twse.com.tw/nas/STR/323120261111M003.pdf"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:51:43.773894+08:00",
+      "firstObservedAt": "2026-11-21T05:51:43.773894+08:00",
+      "id": "2337-deck-20261027m001",
+      "originalSha256": "1f69784d08bbb3948d13d9e3df1930805614608c4d860b9cc6cf3772f712bae7",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "旺宏電子",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/v2/originals/2337-deck-20261027m001.pdf",
+        "sha256": "1f69784d08bbb3948d13d9e3df1930805614608c4d860b9cc6cf3772f712bae7"
+      },
+      "representation": "pdf",
+      "responseSha256": "1f69784d08bbb3948d13d9e3df1930805614608c4d860b9cc6cf3772f712bae7",
+      "sourceTier": "company",
+      "url": "https://mopsov.twse.com.tw/nas/STR/233720261027M001.pdf"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:49:37.597589+08:00",
+      "firstObservedAt": "2026-11-21T05:49:37.597589+08:00",
+      "id": "1560-kinik-q3",
+      "originalSha256": "79cab23a8d0052231c4eb0ffc35272c548375e988a213151a6be89185226c2a6",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "中國砂輪",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/v2/originals/1560-kinik-q3.pdf",
+        "sha256": "79cab23a8d0052231c4eb0ffc35272c548375e988a213151a6be89185226c2a6"
+      },
+      "representation": "pdf",
+      "responseSha256": "79cab23a8d0052231c4eb0ffc35272c548375e988a213151a6be89185226c2a6",
+      "sourceTier": "company",
+      "url": "https://www.kinik.com.tw/upload/Investors/Conference/2026Q3%20KINIK%20%E4%B8%AD%E7%A0%82%E5%85%AC%E5%8F%B8%E6%B3%95%E8%AA%AA%E6%9C%83.pdf"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:49:45.550978+08:00",
+      "firstObservedAt": "2026-11-21T05:49:45.550978+08:00",
+      "id": "1560-ajax-calendar-115-11",
+      "originalSha256": "1929b479b87b8312e156c23430024e7edebe29fdb8d638a3cebed2e521daa790",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "公開資訊觀測站",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/v2/originals/1560-ajax-calendar-115-11.html.gz",
+        "sha256": "a571a4e66db8aae7c93baa02a6bf41903d144dfd358fde3a16fb7ca2f90c21d4"
+      },
+      "representation": "html",
+      "responseSha256": "43004c10045c27ffe85c4d92f134ef7014b437348bee788a1d2847d3a1d24870",
+      "sourceTier": "official",
+      "url": "https://mopsov.twse.com.tw/mops/web/ajax_t100sb02_1?encodeURIComponent=1&firstin=true&step=1&TYPEK=all&co_id=1560&year=115&month=11"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:51:49.396619+08:00",
+      "firstObservedAt": "2026-11-21T05:51:49.396619+08:00",
+      "id": "3661-deck-20261106m001",
+      "originalSha256": "5e1e02f71f716ba514d35821ddfe5bd9ea87cc3ae49817ab92b522703d7f7281",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "世芯電子",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/v2/originals/3661-deck-20261106m001.pdf",
+        "sha256": "5e1e02f71f716ba514d35821ddfe5bd9ea87cc3ae49817ab92b522703d7f7281"
+      },
+      "representation": "pdf",
+      "responseSha256": "5e1e02f71f716ba514d35821ddfe5bd9ea87cc3ae49817ab92b522703d7f7281",
+      "sourceTier": "company",
+      "url": "https://mopsov.twse.com.tw/nas/STR/366120261106M001.pdf"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:49:36.401657+08:00",
+      "firstObservedAt": "2026-11-21T05:49:36.401657+08:00",
+      "id": "3443-guc-0922",
+      "originalSha256": "0f10dc17d3c2b5a89ff9aeea7bc4df58ca694fc3d1ee8a532a9244456fa16e3e",
+      "publishedAt": null,
+      "publishedDate": "2026-09-22",
+      "publisher": "創意電子",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/v2/originals/3443-guc-0922.html.gz",
+        "sha256": "64891f103b638ebbe103a45d63bb2cdee0e971bf7d15806aa2b3d2740863106e"
+      },
+      "representation": "html",
+      "responseSha256": "66504a8f98c9eed83a5a8b1de97f28aa682d7f821884939f511c99fd364ef6c4",
+      "sourceTier": "company",
+      "url": "https://www.guc-asic.com/tw/news/all/PR_20260922"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:51:57.180997+08:00",
+      "firstObservedAt": "2026-11-21T05:51:57.180997+08:00",
+      "id": "8028-deck-20261118m001",
+      "originalSha256": "a8ccc773c139c4d34a6d4017de155fa677ed773cb581295f65686b3ec9d88206",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "昇陽國際半導體",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/v2/originals/8028-deck-20261118m001.pdf",
+        "sha256": "a8ccc773c139c4d34a6d4017de155fa677ed773cb581295f65686b3ec9d88206"
+      },
+      "representation": "pdf",
+      "responseSha256": "a8ccc773c139c4d34a6d4017de155fa677ed773cb581295f65686b3ec9d88206",
+      "sourceTier": "company",
+      "url": "https://mopsov.twse.com.tw/nas/STR/802820261118M001.pdf"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:49:36.104273+08:00",
+      "firstObservedAt": "2026-11-21T05:49:36.104273+08:00",
+      "id": "8028-psi-financial",
+      "originalSha256": "d11ac04aade0febf7cb4dd3539debe98572e66e3e49781d896e51add3ae751f1",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "昇陽國際半導體",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/v2/originals/8028-psi-financial.html.gz",
+        "sha256": "ae971f9710f2456e544960aa06ae895c4d45cf771c959f153420986d88d181f4"
+      },
+      "representation": "html",
+      "responseSha256": "a3113c0c42d58b0f503c4e067edb760ee0462b40a8aa8e8a67c32da6ca936ecf",
+      "sourceTier": "company",
+      "url": "https://www.psi.com.tw/report.asp"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:51:48.860825+08:00",
+      "firstObservedAt": "2026-11-21T05:51:48.860825+08:00",
+      "id": "3711-deck-20261029m001",
+      "originalSha256": "746067d6b0282c8e18332a6ec188939bea7d2f4560e4718c94fb4b7aff88193e",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "日月光投控",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/v2/originals/3711-deck-20261029m001.pdf",
+        "sha256": "746067d6b0282c8e18332a6ec188939bea7d2f4560e4718c94fb4b7aff88193e"
+      },
+      "representation": "pdf",
+      "responseSha256": "746067d6b0282c8e18332a6ec188939bea7d2f4560e4718c94fb4b7aff88193e",
+      "sourceTier": "company",
+      "url": "https://mopsov.twse.com.tw/nas/STR/371120261029M001.pdf"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:51:44.045028+08:00",
+      "firstObservedAt": "2026-11-21T05:51:44.045028+08:00",
+      "id": "2382-deck-20261111m001",
+      "originalSha256": "ec262e42c983a457f5209c70c09392ea431712f8247dfbabcea3fd69dd53b6a4",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "廣達電腦",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/v2/originals/2382-deck-20261111m001.pdf",
+        "sha256": "ec262e42c983a457f5209c70c09392ea431712f8247dfbabcea3fd69dd53b6a4"
+      },
+      "representation": "pdf",
+      "responseSha256": "ec262e42c983a457f5209c70c09392ea431712f8247dfbabcea3fd69dd53b6a4",
+      "sourceTier": "company",
+      "url": "https://mopsov.twse.com.tw/nas/STR/238220261111M001.pdf"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:51:45.074655+08:00",
+      "firstObservedAt": "2026-11-21T05:51:45.074655+08:00",
+      "id": "3017-deck-20261110m001",
+      "originalSha256": "55434dc19237508325ab135eb68c596ce6f387417d1d592929f369a138a143cf",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "奇鋐科技",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/v2/originals/3017-deck-20261110m001.pdf",
+        "sha256": "55434dc19237508325ab135eb68c596ce6f387417d1d592929f369a138a143cf"
+      },
+      "representation": "pdf",
+      "responseSha256": "55434dc19237508325ab135eb68c596ce6f387417d1d592929f369a138a143cf",
+      "sourceTier": "company",
+      "url": "https://mopsov.twse.com.tw/nas/STR/301720261110M001.pdf"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:51:45.059924+08:00",
+      "firstObservedAt": "2026-11-21T05:51:45.059924+08:00",
+      "id": "3324-deck-20261114m001",
+      "originalSha256": "630b6c15741d3aef5cfb9d6470f66084f5a31197f1db13abc4fdf452063a932a",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "雙鴻科技",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/v2/originals/3324-deck-20261114m001.pdf",
+        "sha256": "630b6c15741d3aef5cfb9d6470f66084f5a31197f1db13abc4fdf452063a932a"
+      },
+      "representation": "pdf",
+      "responseSha256": "630b6c15741d3aef5cfb9d6470f66084f5a31197f1db13abc4fdf452063a932a",
+      "sourceTier": "company",
+      "url": "https://mopsov.twse.com.tw/nas/STR/332420261114M001.pdf"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:51:45.949614+08:00",
+      "firstObservedAt": "2026-11-21T05:51:45.949614+08:00",
+      "id": "3037-deck-20261111m001",
+      "originalSha256": "9ecaa4b0ca1aa6aa56073045eafb605915704fb09b232cae78a086d33a09e2b6",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "欣興電子",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/v2/originals/3037-deck-20261111m001.pdf",
+        "sha256": "9ecaa4b0ca1aa6aa56073045eafb605915704fb09b232cae78a086d33a09e2b6"
+      },
+      "representation": "pdf",
+      "responseSha256": "9ecaa4b0ca1aa6aa56073045eafb605915704fb09b232cae78a086d33a09e2b6",
+      "sourceTier": "company",
+      "url": "https://mopsov.twse.com.tw/nas/STR/303720261111M001.pdf"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:51:48.107040+08:00",
+      "firstObservedAt": "2026-11-21T05:51:48.107040+08:00",
+      "id": "6213-deck-20261117m001",
+      "originalSha256": "eb441e96e5a613773f18ecfd72e387b76d8606014837b7d0dd9bd9ded2945738",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "聯茂電子",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/v2/originals/6213-deck-20261117m001.pdf",
+        "sha256": "eb441e96e5a613773f18ecfd72e387b76d8606014837b7d0dd9bd9ded2945738"
+      },
+      "representation": "pdf",
+      "responseSha256": "eb441e96e5a613773f18ecfd72e387b76d8606014837b7d0dd9bd9ded2945738",
+      "sourceTier": "company",
+      "url": "https://mopsov.twse.com.tw/nas/STR/621320261117M001.pdf"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:51:56.538036+08:00",
+      "firstObservedAt": "2026-11-21T05:51:56.538036+08:00",
+      "id": "6446-deck-20261116m001",
+      "originalSha256": "20c6c8832a42860f1d63673f343aa3d1cb056afc7ff6e697eda384e97ebb00e2",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "藥華藥",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/v2/originals/6446-deck-20261116m001.pdf",
+        "sha256": "20c6c8832a42860f1d63673f343aa3d1cb056afc7ff6e697eda384e97ebb00e2"
+      },
+      "representation": "pdf",
+      "responseSha256": "20c6c8832a42860f1d63673f343aa3d1cb056afc7ff6e697eda384e97ebb00e2",
+      "sourceTier": "company",
+      "url": "https://mopsov.twse.com.tw/nas/STR/644620261116M001.pdf"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:51:54.411496+08:00",
+      "firstObservedAt": "2026-11-21T05:51:54.411496+08:00",
+      "id": "6472-deck-20261113m001",
+      "originalSha256": "e6e2b88193a90fff4bcdd3c6a76cab5f1273eb5105137dfa00ca44a91a7c4506",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "保瑞藥業",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/v2/originals/6472-deck-20261113m001.pdf",
+        "sha256": "e6e2b88193a90fff4bcdd3c6a76cab5f1273eb5105137dfa00ca44a91a7c4506"
+      },
+      "representation": "pdf",
+      "responseSha256": "e6e2b88193a90fff4bcdd3c6a76cab5f1273eb5105137dfa00ca44a91a7c4506",
+      "sourceTier": "company",
+      "url": "https://mopsov.twse.com.tw/nas/STR/647220261113M001.pdf"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:51:53.999335+08:00",
+      "firstObservedAt": "2026-11-21T05:51:53.999335+08:00",
+      "id": "2383-emc-calendar",
+      "originalSha256": "5081a31a0d466e9c305bdb9090051e42930dba66510ea125c0303846234600ed",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "台光電子材料",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/v2/originals/2383-emc-calendar.html.gz",
+        "sha256": "1215c3e577956c19567c61333d6e6da8f4ecddc090ddd2559b27cd72ff6c97df"
+      },
+      "representation": "html",
+      "responseSha256": "d83c9a248d16485d014f8bccd291a4a28dcf92fc3f3f161245bf0b079b16a65b",
+      "sourceTier": "company",
+      "url": "https://www.emctw.com/zh-TW/financial_calendar/index"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:51:54.012310+08:00",
+      "firstObservedAt": "2026-11-21T05:51:54.012310+08:00",
+      "id": "6196-mic-prediction",
+      "originalSha256": "43168e7478fcc5ac4c0dcb46190fb9fb5fd805b7d5916f911d12bcc7d3b79fb3",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "帆宣",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/v2/originals/6196-mic-prediction.html.gz",
+        "sha256": "beaa6fb6cb2fbd29c5cea7bfabaf6d8c04b5ab1cef052ae142f632eedd4a5ed2"
+      },
+      "representation": "html",
+      "responseSha256": "19d1ae5e41dba36716b45bbdedf7967522b23062220fddbd7848ea727b529bbe",
+      "sourceTier": "company",
+      "url": "https://www.micb2b.com/investors/finance/prediction/"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:47:16.232237+08:00",
+      "firstObservedAt": "2026-11-21T05:47:16.232237+08:00",
+      "id": "defs-fsc-issuer-reports",
+      "originalSha256": "8080c3f1ad7679c171238351c566725859effe36916698b86f9539ba53dd1279",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "金管會／全國法規資料庫",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/v2/originals/defs-fsc-issuer-reports.html.gz",
+        "sha256": "5035c884f6d4a637ad67bc73311e0174bfd1d9fab911a62ea145dfa97a3aad24"
+      },
+      "representation": "html",
+      "responseSha256": "311936241fe3b038744d9a13bab99809dd35a99d7292c41912e0adba01401d14",
+      "sourceTier": "official",
+      "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0400050"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:47:16.952187+08:00",
+      "firstObservedAt": "2026-11-21T05:47:16.952187+08:00",
+      "id": "defs-ifrs8",
+      "originalSha256": "3a4bc18f53d0194acea61e68637585de6d8ba5a1fca48b5ec6e1cb53d30d2384",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "IFRS Foundation",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/v2/originals/defs-ifrs8.html.gz",
+        "sha256": "adcce02fbef65a8675c3655d789bd32b880c792258690f0e9af60163f9cac65c"
+      },
+      "representation": "html",
+      "responseSha256": "e5ae1fe3a6ceb098bafd7560c1d7c6eca0a078c07949410d074f652a1a297077",
+      "sourceTier": "official",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-8-operating-segments/"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:47:16.738699+08:00",
+      "firstObservedAt": "2026-11-21T05:47:16.738699+08:00",
+      "id": "defs-ifrs15",
+      "originalSha256": "2a995b829894d0988b6f848ae8857524b71aa0d58c249a3723d2fa53a83370be",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "IFRS Foundation",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/v2/originals/defs-ifrs15.html.gz",
+        "sha256": "ba7cfbfab811e30984187a4b4b91062e0c03dae82b7c456c0641b2603f87734b"
+      },
+      "representation": "html",
+      "responseSha256": "eecb0eb5158a546d5aa42f296d4dd09c185c496ea203a8d9c2b9d27ac2430aad",
+      "sourceTier": "official",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-15-revenue-from-contracts-with-customers/"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:47:16.004942+08:00",
+      "firstObservedAt": "2026-11-21T05:47:16.004942+08:00",
+      "id": "market-twse-pe",
+      "originalSha256": "13c2168d28ebb322176587a6d61c9244623d0f432ed5967784b94e04eae20027",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "臺灣證券交易所",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/v2/originals/market-twse-pe.html.gz",
+        "sha256": "303c8031fabe25696493b95bfbde069ebeb23e0545c6a749677fb6d3503edcdc"
+      },
+      "representation": "html",
+      "responseSha256": "1e1ec6ab0c9a1505b9f29dd50cd867be0b62c710e5d68f2840f25572a4f89800",
+      "sourceTier": "official",
+      "url": "https://www.twse.com.tw/rwd/zh/afterTrading/BWIBBU_d?date=20261120&selectType=ALL&response=html"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:47:16.312494+08:00",
+      "firstObservedAt": "2026-11-21T05:47:16.312494+08:00",
+      "id": "market-tpex-pe",
+      "originalSha256": "86d3f005e6b26e6d8ad086f40f18293f25b8dbf8fb2efd9a9c2c4c2a2b1a7a63",
+      "publishedAt": null,
+      "publishedDate": null,
+      "publisher": "證券櫃檯買賣中心",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/v2/originals/market-tpex-pe.html.gz",
+        "sha256": "afacb6aa1932d7ff6a83874f585d0ac838123cf32f54c9a641caec6267e612d8"
+      },
+      "representation": "html",
+      "responseSha256": "0e996e452bdfb42814fd367b21ad68d8a87469c48d01e5203c9d6a31067c022a",
+      "sourceTier": "official",
+      "url": "https://www.tpex.org.tw/www/zh-tw/afterTrading/peQryDate?date=2026/11/20&response=html"
+    },
+    {
+      "fetchedAt": "2026-11-21T05:26:38.835202+08:00",
+      "firstObservedAt": "2026-11-21T05:26:38.835202+08:00",
+      "id": "3711-ase-aug-direct",
+      "originalSha256": "ed0d5f8ef3686f0ac560fa15421132262c18eba651e36114267a2ac1c2b2d8d9",
+      "publishedAt": null,
+      "publishedDate": "2026-08-27",
+      "publisher": "日月光半導體",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/v2/originals/3711-ase-aug.html",
+        "sha256": "ed0d5f8ef3686f0ac560fa15421132262c18eba651e36114267a2ac1c2b2d8d9"
+      },
+      "representation": "html",
+      "responseSha256": "ce4290cf0bfc35cb576c2f2f59d53601ff7c908680babb02d7d026206bd16fe8",
+      "sourceTier": "company",
+      "url": "https://ase.aseglobal.com/blog/technology/panel-level-packaging-and-the-next-phase-of-scaling/"
+    },
+    {
+      "fetchedAt": "2026-11-21T06:24:58.416188+08:00",
+      "firstObservedAt": "2026-11-21T06:24:58.416188+08:00",
+      "id": "defs-fsc-issuer-reports-20250319",
+      "originalSha256": "28715b0529b5d0bc06d7b164f000172bb0be975d2831dc3f4d9d6dceaf523381",
+      "publishedAt": null,
+      "publishedDate": "2025-03-19",
+      "publisher": "金管會／全國法規資料庫",
+      "rawRef": {
+        "path": "research/docs/imap/rotation/rs54/v2/originals/defs-fsc-issuer-reports-20250319.html.gz",
+        "sha256": "b0595e49740b6890970f0f482fb3752fae526c28ed6fb9e593030f24ace047ff"
+      },
+      "representation": "html",
+      "responseSha256": "dfe7924a2f7ca3dceec2d15343132f0ad0ca1a3a3f0a508f1d187a0a239f0b53",
+      "sourceTier": "official",
+      "url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=G0400050&lnndate=20250319&lser=001"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "checkpoint_id": "REPLACE-ID",
+  "direction": "claude-to-chatgpt",
+  "findings": [
+    {
+      "claim_id": "RS24-A-01",
+      "limitation": "REPLACE-WITH-MISSING-EVIDENCE",
+      "observation": "REPLACE-WITH-OBSERVATION"
+    },
+    {
+      "claim_id": "RS24-A-02",
+      "limitation": "REPLACE-WITH-MISSING-EVIDENCE",
+      "observation": "REPLACE-WITH-OBSERVATION"
+    },
+    {
+      "claim_id": "RS24-A-03",
+      "limitation": "REPLACE-WITH-MISSING-EVIDENCE",
+      "observation": "REPLACE-WITH-OBSERVATION"
+    }
+  ],
+  "human_interventions": [],
+  "model_display": "unknown",
+  "next_step": {
+    "action": "read-summary-and-list-missing-evidence",
+    "claim_id": "RS24-A-04"
+  },
+  "origin": "platform-self-report",
+  "parent_checkpoint_id": null,
+  "platform": "unknown",
+  "projection": {
+    "id": "jcv-pilot-a",
+    "sha256": "3d0d2e90a943e7f98b8f876cb6dc86198fda9d295f243b3e4dc71cef8b06aaf5",
+    "source_commit_sha": "a5ecb2a327ee882eac588ad30da29fea9db61c80",
+    "version": "0.1.0"
+  },
+  "read_ids": [
+    "RS24-A-01",
+    "RS24-A-02",
+    "RS24-A-03"
+  ],
+  "run_id": "REPLACE-RUN-ID",
+  "schema": "rs.pilot-checkpoint/v1",
+  "state": "paused",
+  "unread_ids": [
+    "RS24-A-04",
+    "RS24-A-05",
+    "RS24-A-06"
+  ],
+  "usage": {
+    "cost": "unknown",
+    "elapsed_minutes": null,
+    "source": "unknown",
+    "tokens": "unknown"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "effectiveFrom": null,
+  "exactBaselineRef": null,
+  "historicalJudgmentRef": {
+    "commit": "bc52a60090878faab23e60632e8a429f38e628d4",
+    "path": "lecture/新手投資講座/industry-map/research/judgment/2026-10-09-c.json",
+    "sha256": "52f78cfe2105177691e7e1c4b1fed60dd1893e2ed7bcca95fd253ca0ef6c4c9c"
+  },
+  "reason": "沿原二十代表建立隔離基準。實跑前重開最後獲採用完整包、rubric、calendar、行情原件與批准。",
+  "rubricRef": {
+    "path": "research/docs/imap/2027-renewal/rs32/bytes/2026-11-16-financial-pass1/rubric.json",
+    "sha256": "d0818e591691a1a2757cdd201ff1135fac2e53e5845e1e33a779a17280d1127c"
+  },
+  "status": "pending",
+  "strategy": "last-approved-complete-legacy-full-before-S1"
+}

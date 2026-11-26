@@ -1,0 +1,25 @@
+{
+  "methods_and_rule_semantics_unchanged": [
+    {
+      "path": "methods/preexisting-evidence.md",
+      "equal_after_source_commit_normalization": true,
+      "normalized_sha256": "4e79e945ff368f9dafb3660388525402e577c5a5c69673505066aaeb98dc268a"
+    },
+    {
+      "path": "methods/offline-comparison.md",
+      "equal_after_source_commit_normalization": true,
+      "normalized_sha256": "212f9325bc4f8e1487c8720f44bf83cb5b607f8dc4ae7a330d3fabd9167e2f8f"
+    },
+    {
+      "path": "methods/reading-operations.md",
+      "equal_after_source_commit_normalization": true,
+      "normalized_sha256": "09da4872bab3c255dc64c11b31a5486bac3b0fa8af982e59decdc09116e66214"
+    },
+    {
+      "path": "rules-reference.md",
+      "equal_after_source_commit_normalization": true,
+      "normalized_sha256": "572dde88a97334f4cb976db3f3586da9e9a4eafdef629fd0bb56abc80e92a096"
+    }
+  ],
+  "lessons_empty": true
+}

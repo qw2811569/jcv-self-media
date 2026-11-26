@@ -1,0 +1,41 @@
+{
+  "actor": "local-offline-writer",
+  "disposition": "received",
+  "errors": [],
+  "event_id": "e-bf7a324a4cf4474388d912c3dbccb143",
+  "event_sha256": "500aeedfdbf148a7362b5cff27e0c0f17e7f625dea01b4e78c3d9794922420c4",
+  "identity_assurance": "local-process-only",
+  "original_bytes": 542,
+  "original_sha256": "af9568e94b49610b3c13bcc5a290006bdc0bf9b1314a507021e50e39780ba91d",
+  "payload_sha256": "af9568e94b49610b3c13bcc5a290006bdc0bf9b1314a507021e50e39780ba91d",
+  "pr_eligible": false,
+  "previous_sha256": "62dad25168f84b0aeb10ae5b2e3a2deaa09ad7c91e67ffeaf69a53f99bf17120",
+  "receipt_id": "r-1ada356950014d5db2aedc85d939e2f3",
+  "record": {
+    "id": "B-OFFICIAL-REV",
+    "kind": "blindspot",
+    "payload": {
+      "affected_claims": [
+        "RS24-A-01",
+        "RS24-A-03",
+        "RS24-A-05",
+        "RS24-A-06"
+      ],
+      "expected_sources": [
+        "MOPS 月營收原表",
+        "三家公司2026Q1基準原財報"
+      ],
+      "next_action": "只列 data_request，不取新資料。",
+      "owner": "RS owner",
+      "reason": "缺官方原表 bytes／available_at；既存 provider 快照不能代替獨立原件核實。",
+      "status": "missing_inputs"
+    },
+    "schema": "rs.pilot/v1"
+  },
+  "schema": "rs.pilot-event/v1",
+  "sequence": 16,
+  "server_received_at": "2026-11-14T02:59:25.463515+00:00",
+  "status": "candidate",
+  "urls_fetched": false,
+  "verification": "unverified"
+}

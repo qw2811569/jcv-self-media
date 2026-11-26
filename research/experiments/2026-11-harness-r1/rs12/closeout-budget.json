@@ -1,0 +1,83 @@
+{
+  "status": "PRE_FINAL_REVIEW_SNAPSHOT",
+  "snapshot_utc": "2026-11-13T08:55:29.477940+00:00",
+  "cap_agent_minutes": 300,
+  "conservative_used_agent_minutes": 133.71,
+  "conservative_remaining_agent_minutes": 166.29,
+  "remaining_is_after_charged_only": true,
+  "unspent_closeout_reserve_agent_minutes": 40,
+  "reserve_breakdown": {
+    "final_claude_review": 15,
+    "parent_closeout": 25
+  },
+  "snapshot_plus_unspent_reserve_agent_minutes": 173.71,
+  "remaining_after_reserve_agent_minutes": 126.29,
+  "full_elapsed_includes_review_extension_wait": true,
+  "accounting": "沿用主責完整經過時間＋各子角色完整經過時間的保守占用；連兩次互動間等待追加複審的經過時間也未扣。這不是精確主動推論時間。",
+  "precise_active_inference_minutes": "unknown",
+  "actual_bill_usd": "unknown",
+  "source_of_current_sum": ".tmp/rs12/private/budget-round-two-start.json",
+  "prior_pi_ledger": "cost-ledger.json",
+  "prior_pi_ledger_sha256": "14cfebf39d0c4a55da780170928ec450f59a9683bbb65797c85d497651643234",
+  "completed_external_roles": [
+    {
+      "role": "Pi custody",
+      "created_ms": 1794555245229,
+      "finished_work_ms": 1794555332057,
+      "elapsed_seconds": 148.546,
+      "usage": "see private/pi-sessions; exact billing unknown",
+      "terminal": "t11m",
+      "finished_ms": 1794555393775,
+      "source": "hc full created-to-process-end elapsed; includes idle after done"
+    },
+    {
+      "role": "H0 custodian trust-blocked launch; no model work",
+      "elapsed_seconds": 47.717,
+      "terminal": "t11n"
+    },
+    {
+      "role": "Pi derived verification and blinded order seal",
+      "elapsed_seconds": 93.247,
+      "terminal": "t11r",
+      "source": "hc full created-to-process-end elapsed; includes idle after done",
+      "finished_ms": 1794556015842
+    },
+    {
+      "role": "Independent Codex H0 custodian",
+      "elapsed_seconds": 456.044,
+      "terminal": "t11p",
+      "source": "hc full created-to-killed elapsed; includes idle after final answer, conservative",
+      "private_log_root": ".tmp/rs12/codex-homes/h0-custodian/sessions"
+    },
+    {
+      "role": "Independent Codex hidden-test custodian",
+      "elapsed_seconds": 987.577,
+      "terminal": "t11q",
+      "source": "hc full created-to-process-end elapsed; includes all command errors and idle",
+      "private_log_root": ".tmp/rs12/codex-homes/score-custodian/sessions"
+    },
+    {
+      "role": "Pi stopped-run accounting, including metadata refresh",
+      "elapsed_seconds": 350.404,
+      "terminal": "t11t",
+      "source": "hc full created-to-process-end; includes idle between accounting turns and after done",
+      "private_log_root": ".tmp/rs12/private/pi-accounting-sessions"
+    },
+    {
+      "role": "Claude Opus 5.5 method/fairness reviewer round 1",
+      "elapsed_seconds": 430.432,
+      "terminal": "t11v",
+      "source": "hc full created-to-process-end; includes post-report idle",
+      "reviewed_commit": "5901b47925a09a36c757b2c06e3bca50d2774fa5",
+      "findings": {
+        "major": 1,
+        "minor": 4
+      }
+    }
+  ],
+  "claude_invocation_elapsed_minutes": 7.315834228197733,
+  "parent_elapsed_minutes": 84.49129899342854,
+  "active_external_roles": [],
+  "not_reset_on_continuation": true,
+  "final_total_location": "proof claude-300-proof-db1d / Ready details; final review and closeout remain unspent here"
+}

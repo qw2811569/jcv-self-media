@@ -1,0 +1,26 @@
+{
+  "schema": "jc31-context-inspection/v1",
+  "contextFile": "exec-route-context.json",
+  "contextFileSha256": "5b24b5833ebb2ec88c87bb70f4b9f9fe22a090362d93eecd93e690ca9d8f828f",
+  "contextMessageCount": 5,
+  "contextTextCharacters": 51762,
+  "patternDefinitions": {
+    "skillsCatalog": "^### Available skills\\s*$",
+    "skillsPayload": "<skills_instructions>",
+    "memoryHeading": "^#{1,3} Memory\\s*$",
+    "memorySummary": "MEMORY_SUMMARY BEGINS|<memories>|<memory_summary>",
+    "hooksPayload": "<(?:hook_context|hook_payload|hooks)>|^.*(?:SessionStart|UserPromptSubmit) hook"
+  },
+  "structuralCounts": {
+    "skillsCatalog": 0,
+    "skillsPayload": 0,
+    "memoryHeading": 0,
+    "memorySummary": 0,
+    "hooksPayload": 0
+  },
+  "skillsCatalogEntryCount": 0,
+  "skillsCatalogNames": [],
+  "residualCatalogSources": [],
+  "inspection": "Full retained base instructions and every initial response item inspected, including developer/user context; no skill entries, memory payload, or hooks payload. Generic skill guidance and denied memory paths are not payloads.",
+  "nonTextInputTypes": []
+}

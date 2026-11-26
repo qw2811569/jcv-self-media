@@ -1,0 +1,304 @@
+{
+  "approval_ref": "RS-15 brief：只授權 candidate 製包與格式試用；非新方法核准或正式採用",
+  "approved_scope": [
+    "公開／核准去敏文字研究候選",
+    "人工回流候選",
+    "兩端接頭格式試用"
+  ],
+  "files": [
+    {
+      "bytes": 5847,
+      "export_class": "approved-public-or-redacted",
+      "path": "HOW-TO-TRY.md",
+      "role": "reference",
+      "sha256": "ee770a556a6ef6b271f28d5ab9260ab9e1d5263bd48210f49d78206c53cefd50"
+    },
+    {
+      "bytes": 3113,
+      "export_class": "approved-public-or-redacted",
+      "path": "START-HERE.md",
+      "role": "reference",
+      "sha256": "695189e530b08042de5075c6a2244ab052fea1aa6a33c9707a3797b998050ea3"
+    },
+    {
+      "bytes": 807,
+      "export_class": "approved-public-or-redacted",
+      "path": "chatgpt/instructions.txt",
+      "role": "platform-adapter",
+      "sha256": "05ae567d3e95427d0e60b59464ae31f056b7a545160c5f740e2f2be7ec7b4c82"
+    },
+    {
+      "bytes": 275,
+      "export_class": "approved-public-or-redacted",
+      "path": "chatgpt/knowledge-files.json",
+      "role": "platform-adapter",
+      "sha256": "ebdcc18793cf0b0445fb23f160166964aff6100eaee01bf76d17aa1f95966208"
+    },
+    {
+      "bytes": 55407,
+      "export_class": "approved-public-or-redacted",
+      "path": "chatgpt/knowledge.md",
+      "role": "platform-adapter",
+      "sha256": "1b8006b849e940d2e413829ad29c09d9d411b6e0c6a0440b8cfca948a79e0dd9"
+    },
+    {
+      "bytes": 807,
+      "export_class": "approved-public-or-redacted",
+      "path": "claude/instructions.txt",
+      "role": "platform-adapter",
+      "sha256": "05ae567d3e95427d0e60b59464ae31f056b7a545160c5f740e2f2be7ec7b4c82"
+    },
+    {
+      "bytes": 5847,
+      "export_class": "approved-public-or-redacted",
+      "path": "claude/jcv-research-candidate/references/HOW-TO-TRY.md",
+      "role": "platform-adapter",
+      "sha256": "ee770a556a6ef6b271f28d5ab9260ab9e1d5263bd48210f49d78206c53cefd50"
+    },
+    {
+      "bytes": 3113,
+      "export_class": "approved-public-or-redacted",
+      "path": "claude/jcv-research-candidate/references/START-HERE.md",
+      "role": "platform-adapter",
+      "sha256": "695189e530b08042de5075c6a2244ab052fea1aa6a33c9707a3797b998050ea3"
+    },
+    {
+      "bytes": 1134,
+      "export_class": "approved-public-or-redacted",
+      "path": "claude/jcv-research-candidate/references/examples/teaching-only.md",
+      "role": "platform-adapter",
+      "sha256": "a746efef68a9b4c551b068dc07766aa5a4ee8c88855696ca29f4d5b1ec2a2173"
+    },
+    {
+      "bytes": 335,
+      "export_class": "approved-public-or-redacted",
+      "path": "claude/jcv-research-candidate/references/lessons-readable.md",
+      "role": "platform-adapter",
+      "sha256": "feb826235a6c1584e49bb44c98b389421b99c26da2d2de09c087a7fb294abf35"
+    },
+    {
+      "bytes": 0,
+      "export_class": "approved-public-or-redacted",
+      "path": "claude/jcv-research-candidate/references/lessons.jsonl",
+      "role": "platform-adapter",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2180,
+      "export_class": "approved-public-or-redacted",
+      "path": "claude/jcv-research-candidate/references/methods/offline-comparison.md",
+      "role": "platform-adapter",
+      "sha256": "9b6ca53de4152143b8b0d33156974ed76a977cb1d15275efbb1a1042f7b99cc0"
+    },
+    {
+      "bytes": 2513,
+      "export_class": "approved-public-or-redacted",
+      "path": "claude/jcv-research-candidate/references/methods/preexisting-evidence.md",
+      "role": "platform-adapter",
+      "sha256": "91d610c922c8da4d46dbfdfca5ef7902a55388174f6e56bb1ab815b3a27597ca"
+    },
+    {
+      "bytes": 3353,
+      "export_class": "approved-public-or-redacted",
+      "path": "claude/jcv-research-candidate/references/methods/reading-operations.md",
+      "role": "platform-adapter",
+      "sha256": "b96d624aea756cd4cd36f52f82e7e4b2fc60f0e3e264da62a5bf55b703f6a785"
+    },
+    {
+      "bytes": 2869,
+      "export_class": "approved-public-or-redacted",
+      "path": "claude/jcv-research-candidate/references/official-sources.json",
+      "role": "platform-adapter",
+      "sha256": "e5f6d5e1ec9c906538dff3fcd2feb44857ad5bf743c87cd441b0749725700f20"
+    },
+    {
+      "bytes": 4250,
+      "export_class": "approved-public-or-redacted",
+      "path": "claude/jcv-research-candidate/references/output-template.md",
+      "role": "platform-adapter",
+      "sha256": "2c6befec69e47fd913bedda9bbec0f6a5f142d8505d6f063fd1b20e856065810"
+    },
+    {
+      "bytes": 2316,
+      "export_class": "approved-public-or-redacted",
+      "path": "claude/jcv-research-candidate/references/platform-sources.md",
+      "role": "platform-adapter",
+      "sha256": "3fe9000f6332b934c3fb9f94206e52af7ece675a238a289f3d1347dafa970117"
+    },
+    {
+      "bytes": 1339,
+      "export_class": "approved-public-or-redacted",
+      "path": "claude/jcv-research-candidate/references/release-notes.md",
+      "role": "platform-adapter",
+      "sha256": "81880ae8d552ecd2963a423f3c9ec3b451b38ee0de3eb27c9425c7eedc5e6e1d"
+    },
+    {
+      "bytes": 23560,
+      "export_class": "approved-public-or-redacted",
+      "path": "claude/jcv-research-candidate/references/rules-reference.md",
+      "role": "platform-adapter",
+      "sha256": "46d04d5d2e1528bc2e30d0d1d11bfab8b316632aa02f7d5713fa34cb9d9ac8e0"
+    },
+    {
+      "bytes": 2071,
+      "export_class": "approved-public-or-redacted",
+      "path": "claude/jcv-research-candidate/references/self-check.md",
+      "role": "platform-adapter",
+      "sha256": "9b192e104ce0d55a1939feea14a7f1b8028bd210c55b551819b00b1efb7fa7be"
+    },
+    {
+      "bytes": 1695,
+      "export_class": "approved-public-or-redacted",
+      "path": "claude/jcv-research-candidate/skill.md",
+      "role": "platform-adapter",
+      "sha256": "65d714b931ca03adfb0ba6bee7bee4c1f0577cf66cfeb1fce569ed38778f2798"
+    },
+    {
+      "bytes": 277,
+      "export_class": "approved-public-or-redacted",
+      "path": "claude/knowledge-files.json",
+      "role": "platform-adapter",
+      "sha256": "ebde259e6257d9d887ed902cd3ed938a21f234e0cb6c70522fb4e1174c006c4d"
+    },
+    {
+      "bytes": 55407,
+      "export_class": "approved-public-or-redacted",
+      "path": "claude/knowledge.md",
+      "role": "platform-adapter",
+      "sha256": "1b8006b849e940d2e413829ad29c09d9d411b6e0c6a0440b8cfca948a79e0dd9"
+    },
+    {
+      "bytes": 1134,
+      "export_class": "approved-public-or-redacted",
+      "path": "examples/teaching-only.md",
+      "role": "reference",
+      "sha256": "a746efef68a9b4c551b068dc07766aa5a4ee8c88855696ca29f4d5b1ec2a2173"
+    },
+    {
+      "bytes": 335,
+      "export_class": "approved-public-or-redacted",
+      "path": "lessons-readable.md",
+      "role": "reference",
+      "sha256": "feb826235a6c1584e49bb44c98b389421b99c26da2d2de09c087a7fb294abf35"
+    },
+    {
+      "bytes": 0,
+      "export_class": "approved-public-or-redacted",
+      "path": "lessons.jsonl",
+      "role": "reference",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2180,
+      "export_class": "approved-public-or-redacted",
+      "path": "methods/offline-comparison.md",
+      "role": "reference",
+      "sha256": "9b6ca53de4152143b8b0d33156974ed76a977cb1d15275efbb1a1042f7b99cc0"
+    },
+    {
+      "bytes": 2513,
+      "export_class": "approved-public-or-redacted",
+      "path": "methods/preexisting-evidence.md",
+      "role": "reference",
+      "sha256": "91d610c922c8da4d46dbfdfca5ef7902a55388174f6e56bb1ab815b3a27597ca"
+    },
+    {
+      "bytes": 3353,
+      "export_class": "approved-public-or-redacted",
+      "path": "methods/reading-operations.md",
+      "role": "reference",
+      "sha256": "b96d624aea756cd4cd36f52f82e7e4b2fc60f0e3e264da62a5bf55b703f6a785"
+    },
+    {
+      "bytes": 2869,
+      "export_class": "approved-public-or-redacted",
+      "path": "official-sources.json",
+      "role": "reference",
+      "sha256": "e5f6d5e1ec9c906538dff3fcd2feb44857ad5bf743c87cd441b0749725700f20"
+    },
+    {
+      "bytes": 4250,
+      "export_class": "approved-public-or-redacted",
+      "path": "output-template.md",
+      "role": "reference",
+      "sha256": "2c6befec69e47fd913bedda9bbec0f6a5f142d8505d6f063fd1b20e856065810"
+    },
+    {
+      "bytes": 2316,
+      "export_class": "approved-public-or-redacted",
+      "path": "platform-sources.md",
+      "role": "reference",
+      "sha256": "3fe9000f6332b934c3fb9f94206e52af7ece675a238a289f3d1347dafa970117"
+    },
+    {
+      "bytes": 1339,
+      "export_class": "approved-public-or-redacted",
+      "path": "release-notes.md",
+      "role": "reference",
+      "sha256": "81880ae8d552ecd2963a423f3c9ec3b451b38ee0de3eb27c9425c7eedc5e6e1d"
+    },
+    {
+      "bytes": 23560,
+      "export_class": "approved-public-or-redacted",
+      "path": "rules-reference.md",
+      "role": "reference",
+      "sha256": "46d04d5d2e1528bc2e30d0d1d11bfab8b316632aa02f7d5713fa34cb9d9ac8e0"
+    },
+    {
+      "bytes": 2071,
+      "export_class": "approved-public-or-redacted",
+      "path": "self-check.md",
+      "role": "reference",
+      "sha256": "9b192e104ce0d55a1939feea14a7f1b8028bd210c55b551819b00b1efb7fa7be"
+    }
+  ],
+  "generated_at": "2026-11-13T21:36:16+08:00",
+  "method_ids_and_versions": [
+    {
+      "id": "preexisting-evidence",
+      "status": "preexisting",
+      "version": "0.1.0"
+    },
+    {
+      "id": "offline-comparison",
+      "status": "candidate",
+      "validation_result": "BLOCKED",
+      "version": "0.1.0"
+    },
+    {
+      "id": "reading-operations",
+      "status": "candidate",
+      "validation_result": "execution-observations-only",
+      "version": "0.1.0"
+    }
+  ],
+  "package_id": "jcv-research-portable",
+  "package_version": "0.1.0",
+  "platform_adapters": [
+    {
+      "platform": "claude.ai",
+      "required_capabilities": [
+        "Project 文字附件；或 skill ZIP＋code execution 及帳號允許"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "platform": "ChatGPT",
+      "required_capabilities": [
+        "Project 指示與一個文字附件"
+      ],
+      "version": "0.1.0"
+    }
+  ],
+  "release_channel": "candidate",
+  "revalidate_on": [
+    "來源／指紋／權限衝突或撤回",
+    "模型／工具／平台限制變更",
+    "正式研究前補原有關卡"
+  ],
+  "revocation_index_ref": "unknown：尚無可信撤回索引，使用前交維護者確認",
+  "schema_version": "1.0",
+  "source_commit_sha": "5c7b7831aa0231d4e247e3d3f832a6f3d0d237ed",
+  "source_repo": "qw2811569/jcv-self-media",
+  "supersedes": []
+}

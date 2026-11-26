@@ -1,0 +1,27 @@
+{
+  "checked_utc": "2026-11-13T09:55:46.464299+00:00",
+  "scope": "Waiting dependency checkpoint; not final experimental delivery",
+  "shared_context": {
+    "status": "PASS",
+    "revision": 131
+  },
+  "reuse_readback": {
+    "exit_code": 2,
+    "status": "BLOCKED_MISSING_FROZEN_BYTES",
+    "matched": 8,
+    "missing": 24,
+    "mismatches": 0
+  },
+  "project_checks": {
+    "command": "npm run verify:research",
+    "exit_code": 0,
+    "existing_known_gaps": 2,
+    "note": "Existing wafer artifact missing historical manifest/bridge receipts; does not validate this experiment."
+  },
+  "python_ast": "PASS",
+  "json_unique_keys": "PASS",
+  "secret_scan": "PASS_NO_PATTERN_MATCH",
+  "experiment": "NOT_RUN",
+  "review": "NOT_RUN",
+  "ready": false
+}

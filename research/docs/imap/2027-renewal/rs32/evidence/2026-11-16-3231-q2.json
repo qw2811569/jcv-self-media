@@ -1,0 +1,143 @@
+{
+  "schema": "rs32-financial-source-reading/v1",
+  "status": "SOURCE_READ_NOT_ADOPTED_VALIDITY_PENDING",
+  "company": {
+    "code": "3231",
+    "name": "緯創資通股份有限公司"
+  },
+  "title": "3231 2026Q2 Financial report",
+  "reportType": "consolidated",
+  "sourceUrl": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3231&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+  "capturedAt": "2026-11-16T13:01:05.632379+00:00",
+  "observedAt": "2026-11-16",
+  "publicationDate": null,
+  "sourceWrapperSha256": "aa4e788d8fcbc315569f5911686e6dbb4e124b0021afb9f0171f28515c53c4a3",
+  "renderedHtmlSha256": "c513fc0bcd7d8d12761e16b31e4acf688cfaf1fa822fbfcbe6ff1e2aee7f8bae",
+  "collectionReceiptSha256": "4f50ec05ce87d4e59969c922873f7a8e2cc204612a6808c5cd97761819ac5c7f",
+  "facts": [
+    {
+      "metric": "operatingProfit",
+      "value": "33447284000",
+      "unit": "TWD",
+      "period": "2026Q2",
+      "entityScope": "3231 consolidated",
+      "denominator": "absolute amount",
+      "methodology": "single-quarter inline XBRL fact; not H1 cumulative",
+      "observedAt": "2026-11-16",
+      "validUntil": null,
+      "validUntilReason": "待同口徑 Q3 原件及最早重驗點，不推定跨年有效",
+      "sourceFact": {
+        "attributes": {
+          "name": "ifrs-full:ProfitLossFromOperatingActivities",
+          "contextref": "From20260401To20260630",
+          "format": "ixt:numdotdecimal",
+          "scale": "3",
+          "decimals": "-3",
+          "unitref": "TWD"
+        },
+        "displayValue": "33,447,284"
+      },
+      "context": {
+        "id": "From20260401To20260630",
+        "entity": "3231",
+        "start": "2026-04-01",
+        "end": "2026-06-30",
+        "dimensions": []
+      },
+      "locator": "ix:nonfraction[name=\"ifrs-full:ProfitLossFromOperatingActivities\"][contextref=\"From20260401To20260630\"]"
+    },
+    {
+      "metric": "revenue",
+      "value": "895442616000",
+      "unit": "TWD",
+      "period": "2026Q2",
+      "entityScope": "3231 consolidated",
+      "denominator": "absolute amount",
+      "methodology": "single-quarter inline XBRL fact; not H1 cumulative",
+      "observedAt": "2026-11-16",
+      "validUntil": null,
+      "validUntilReason": "待同口徑 Q3 原件及最早重驗點，不推定跨年有效",
+      "sourceFact": {
+        "attributes": {
+          "name": "ifrs-full:Revenue",
+          "contextref": "From20260401To20260630",
+          "format": "ixt:numdotdecimal",
+          "scale": "3",
+          "decimals": "-3",
+          "unitref": "TWD"
+        },
+        "displayValue": "895,442,616"
+      },
+      "context": {
+        "id": "From20260401To20260630",
+        "entity": "3231",
+        "start": "2026-04-01",
+        "end": "2026-06-30",
+        "dimensions": []
+      },
+      "locator": "ix:nonfraction[name=\"ifrs-full:Revenue\"][contextref=\"From20260401To20260630\"]"
+    },
+    {
+      "metric": "eps",
+      "value": "4.72",
+      "unit": "TWD/share",
+      "period": "2026Q2",
+      "entityScope": "3231 consolidated",
+      "denominator": "per basic weighted-average share",
+      "methodology": "single-quarter inline XBRL fact; not H1 cumulative",
+      "observedAt": "2026-11-16",
+      "validUntil": null,
+      "validUntilReason": "待同口徑 Q3 原件及最早重驗點，不推定跨年有效",
+      "sourceFact": {
+        "attributes": {
+          "name": "ifrs-full:BasicEarningsLossPerShare",
+          "contextref": "From20260401To20260630",
+          "format": "ixt:numdotdecimal",
+          "scale": "0",
+          "decimals": "2",
+          "unitref": "EarningsPerShare"
+        },
+        "displayValue": "4.72"
+      },
+      "context": {
+        "id": "From20260401To20260630",
+        "entity": "3231",
+        "start": "2026-04-01",
+        "end": "2026-06-30",
+        "dimensions": []
+      },
+      "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260401To20260630\"]"
+    }
+  ],
+  "derived": [
+    {
+      "metric": "operatingMargin",
+      "period": "2026Q2",
+      "unit": "%",
+      "exactFraction": {
+        "numerator": "3344728400",
+        "denominator": "895442616"
+      },
+      "methodology": "operatingProfit / revenue * 100; both single-quarter TWD amounts",
+      "sources": [
+        "operatingProfit",
+        "revenue"
+      ],
+      "observedAt": "2026-11-16",
+      "validUntil": null,
+      "status": "VALIDITY_PENDING"
+    }
+  ],
+  "q3": {
+    "status": "fetch-failed-not-proof-of-nonpublication",
+    "httpStatus": 502,
+    "wrapperSha256": "d2d8e8fa3bbaac7849605d7c612a3fd2c100f4241642be254e1703683db8937a",
+    "errorText": "Unreachable Server"
+  },
+  "notProven": [
+    "Q3 數字／Q2→Q3 財因子級別",
+    "來源在跨年使用時的效期",
+    "完整 financial-inputs 或 judgment 已完成",
+    "本人批准或獨立研究審查"
+  ]
+}

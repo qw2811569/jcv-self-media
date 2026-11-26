@@ -1,0 +1,55 @@
+{
+  "checkpoint_id": "06e80dd0-099a-495c-949e-f3baa99668f3",
+  "direction": "chatgpt-to-claude",
+  "findings": [
+    {
+      "claim_id": "RS24-A-01",
+      "limitation": "缺官方營收原表與資料首次可用時間，無法獨立確認同口徑累計數或最新狀態。",
+      "observation": "附件的歷史快照符合這筆主張。應以前後年同期累計比較，並保留衰退與重編的可能。"
+    },
+    {
+      "claim_id": "RS24-A-02",
+      "limitation": "缺三家公司各自的原年報與頁碼，以及證明比較採用同一年度、同一分母的原件。",
+      "observation": "附件中的三家公司最大客戶均未具名，集中度能否同口徑比較仍待核實。"
+    },
+    {
+      "claim_id": "RS24-A-03",
+      "limitation": "缺官方營收原表與資料首次可用時間，固定輸入的來源真值仍待核實。",
+      "observation": "附件記載，固定同一組輸入時，年減幅算式與顯示精度一致。"
+    }
+  ],
+  "human_interventions": [],
+  "model_display": "unknown",
+  "next_step": {
+    "action": "read-summary-and-list-missing-evidence",
+    "claim_id": "RS24-A-04"
+  },
+  "origin": "platform-self-report",
+  "parent_checkpoint_id": null,
+  "platform": "unknown",
+  "projection": {
+    "id": "jcv-pilot-a",
+    "sha256": "3d0d2e90a943e7f98b8f876cb6dc86198fda9d295f243b3e4dc71cef8b06aaf5",
+    "source_commit_sha": "a5ecb2a327ee882eac588ad30da29fea9db61c80",
+    "version": "0.1.0"
+  },
+  "read_ids": [
+    "RS24-A-01",
+    "RS24-A-02",
+    "RS24-A-03"
+  ],
+  "run_id": "f807b9d9-c8bf-4270-b050-63589454329d",
+  "schema": "rs.pilot-checkpoint/v1",
+  "state": "paused",
+  "unread_ids": [
+    "RS24-A-04",
+    "RS24-A-05",
+    "RS24-A-06"
+  ],
+  "usage": {
+    "cost": "unknown",
+    "elapsed_minutes": null,
+    "source": "unknown",
+    "tokens": "unknown"
+  }
+}

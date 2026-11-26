@@ -1,0 +1,15 @@
+{
+  "command": [
+    "/home/chenkuichen/.local/bin/claude",
+    "auth",
+    "status",
+    "--json"
+  ],
+  "exit_code": 0,
+  "status": {
+    "loggedIn": true,
+    "authMethod": "claude.ai",
+    "apiProvider": "firstParty"
+  },
+  "credential_bytes_read_by_controller": 0
+}
