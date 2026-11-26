@@ -2,9 +2,11 @@
 
 盤點日 2026-11-25（星期三）。數字是在開發機（12 vCPU、Python 3.12、Node 24）實量的整個程序樹峰值；機器忙的時候量，秒數偏保守。Mac mini（M4／16 GB）沒有實跑過，只做過模擬，見最後一節。
 
+研究主線以 `main` 為準，換機直接完整 clone 預設分支，不必切到 `research/entry-20261112`。舊研究分支保留供驗證來源。Git 之外的開發設定與收件備份，見[資料封存索引](data-archive/2026-11-22.md)；要找研究入口，從 [INDEX](../INDEX.md) 開始。
+
 ## 現在沒有任何排程
 
-本 repo 沒有 timer、cron、launchd，也沒有部署腳本。GitHub CI 只在開 PR 時跑（加上 `main` 被推送時驗預測登記），跑在 Mac 上的 Linux 虛擬機 `jcv-mac-ci-jcv-self-media`。中繼程式（`research/relay/`）要不要每天自動跑，等本人核准另案。
+本 repo 沒有 timer、cron、launchd，也沒有部署腳本。GitHub CI 在 PR 或手動觸發時跑，`main` 收到推送時另驗預測登記；所有工作都用 Mac 上的 Linux 虛擬機 `jcv-mac-ci-jcv-self-media`。中繼程式（`research/relay/`）要不要每天自動跑，等本人核准另案。
 
 ## 平常要跑的
 
