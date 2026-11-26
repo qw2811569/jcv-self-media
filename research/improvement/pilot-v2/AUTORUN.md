@@ -6,7 +6,7 @@
 
 ## 一條命令
 
-在有 `research/entry-20261112` 內容的 checkout 根目錄執行；`claude`、`codex` 已登入，`portable-src/pilot-a-0.1.0-candidate` tag 與 `refs/remotes/origin/research/entry-20261112` 已抓取（缺了收件 gate 會拒絕，不要補假的）。
+在含研究層的 `main` checkout 根目錄執行；`claude`、`codex` 已登入，`portable-src/pilot-a-0.1.0-candidate` tag 與完整的 `origin/main` 歷史已抓取（缺了收件 gate 會拒絕，不要補假的）。若使用 RS-61 前的 checkout 重播，須抓取該版 builder 檢查的舊研究分支。
 
 ```bash
 python3 research/improvement/portable/pilot_autorun.py --dry-run     # 先看將執行的命令，不呼叫任何 CLI、不寫檔

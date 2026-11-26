@@ -19,7 +19,7 @@ PREFIX = "research/improvement/portable/"
 PACKAGE_ID = "jcv-research-portable"
 VERSION = "0.2.2"
 WORKTREE_SOURCE = "committed-worktree-candidate"
-MAINLINE = "refs/remotes/origin/research/entry-20261112"
+MAINLINE = "refs/remotes/origin/main"
 LEGACY_SOURCES = json.loads(Path(__file__).with_name("legacy-sources.json").read_bytes())
 SKILL = "jcv-research-candidate"
 CONTENT = (
@@ -85,7 +85,7 @@ def source_commit(repo, revision, *, worktree_candidate=False):
     except subprocess.CalledProcessError:
         if worktree_candidate:
             raise ValueError("找不到候選來源 commit；請依 q7b/README.md 從 source.pack 復原") from None
-        raise ValueError("來源 commit 不可達或不存在；請先抓取研究主線與 portable-src/* tags") from None
+        raise ValueError("來源 commit 不可達或不存在；請先抓取 origin/main 與 portable-src/* tags") from None
     if not re.fullmatch(r"[0-9a-f]{40}", commit):
         raise ValueError("需要完整 commit SHA")
     return commit
@@ -109,7 +109,7 @@ def check_source(repo, revision, version, *, historical=False):
         try:
             git(repo, "merge-base", "--is-ancestor", commit, MAINLINE)
         except subprocess.CalledProcessError:
-            raise ValueError("來源 commit 不在研究主線可達歷史；請先合併來源，再抓取完整研究主線，禁止用 task commit 發佈") from None
+            raise ValueError("來源 commit 不在研究主線可達歷史（origin/main）；請先將來源合併進 main，再抓取完整歷史，禁止用 task commit 發佈") from None
     return commit
 
 

@@ -50,18 +50,18 @@ RS-21 保留既有 commit／tree／包 bytes／receipt，另用下列 tags 保�
 
 `legacy-sources.json` 在包外固定 tag 物件 SHA 與來源 SHA；只對這三個舊版的驗證豁免主線祖先檢查，新建包沒有豁免。tags 已推到 origin，所以刪除 task 分支不會使來源成為無引用物件。禁止移動、覆寫或刪除這些 tags；抓取不帶 `+` 或 `--force`，本機已有異指紋 tag 就停止。annotated tag 本身不是伺服器端防刪鎖；本 repo 目前 GitHub 方案不支援私人 repo ruleset（查詢回 HTTP 403），因此這裡提供固定引用與替換偵測，不能宣稱管理員無法刪除。
 
-正式發佈的新包（包含 candidate）先將模板與 builder 合併進 `research/entry-20261112`，再從合併後的主線 commit 製包，保留確定來源 tag。RS-45 做到三張 `0.2.0-candidate` 研究卡與本機重建，見 `PATTERN-CARDS.md`。RS-51 的工作樹候選保留原件指紋，無 tag 重建可用固定來源 commit 或工作單附的 Git 物件包。正式發包時另用主線來源及可保留的版本。
+正式發佈的新包（包含 candidate）先將模板與 builder 合併進 `main`，再從合併後的主線 commit 製包，保留確定來源 tag。RS-45 做到三張 `0.2.0-candidate` 研究卡與本機重建，見 `PATTERN-CARDS.md`。RS-51 的工作樹候選保留原件指紋，無 tag 重建可用固定來源 commit 或工作單附的 Git 物件包。正式發包時另用主線來源及可保留的版本。
 
 1. 更新版號及 `content/release-notes.md`，審核來源後合併。既有版號、包與 receipt 不重用、不覆寫。
-2. 抓取完整研究主線並確認來源是其祖先。builder 固定檢查 `refs/remotes/origin/research/entry-20261112`；缺少歷史或只有 task commit 都拒絕。
+2. 抓取完整的 `main` 歷史並確認來源 commit 是其祖先。builder 固定檢查 `refs/remotes/origin/main`；缺少歷史或只有 task commit 都拒絕。
 3. 為該主線來源建立 annotated tag，再明確推送這一個 tag，從 origin 讀回來源 SHA。衝突就停止並查明，絕不 force。
 4. 在該來源版本的 checkout 執行原版 builder，輸出到新目錄，完成 `--verify` 及研究檢查；發佈產物另走 PR，不回填舊 receipt。
 
 以另案核准的下一版為例，以下 `<主線來源完整SHA>` 必須替換為步驟一的實際來源：
 
 ```bash
-git fetch --no-tags origin research/entry-20261112:refs/remotes/origin/research/entry-20261112
-git merge-base --is-ancestor <主線來源完整SHA> refs/remotes/origin/research/entry-20261112
+git fetch --no-tags origin refs/heads/main:refs/remotes/origin/main
+git merge-base --is-ancestor <主線來源完整SHA> refs/remotes/origin/main
 git tag -a portable-src/0.2.0-candidate <主線來源完整SHA> -m '固定 0.2.0 candidate 來源，禁止移動或刪除'
 git push origin refs/tags/portable-src/0.2.0-candidate
 git ls-remote origin 'refs/tags/portable-src/0.2.0-candidate*'
@@ -75,6 +75,6 @@ builder 不自行連網或推 tag；維護者必須先完成推送與讀回。�
 
 製包測試已接入 `npm run verify:research`，因此既有 CI 也會執行；CI 的 checkout 設定 `fetch-depth: 0`，並明確抓 `refs/tags/portable-src/*`，才能取得主線之外的舊來源；不能只用主線全歷史推論它包含 task commit。
 
-從 shallow clone 模擬 CI 時，先用 `git fetch --depth=1 --no-tags origin 'refs/tags/portable-src/*:refs/tags/portable-src/*'` 抓來源，即可在仍是 shallow 的 repo 跑 `npm run test:research-portable`。完整 `npm run verify:research` 的 forecast registry gate 原本就拒絕 shallow history，因此完整 CI 模擬先 `git fetch --unshallow origin`（僅在 `git rev-parse --is-shallow-repository` 為 true 時），再跑同一個明抓來源 tag 的步驟與完整檢查。接頭收據直接列已交付檔案的 SHA，操作者不用重建未交付的中間 ZIP。
+從 shallow clone 模擬 CI 時，若 `git rev-parse --is-shallow-repository` 為 `true`，先跑 `git fetch --unshallow origin`。完整 `verify:research` 的 forecast registry gate 需要完整歷史，製包測試也會從固定的 RS-57 commit 重建已交付的網站附件。再跑 `git fetch --no-tags origin 'refs/tags/portable-src/*:refs/tags/portable-src/*'`，確保取得舊版固定來源。接頭收據直接列已交付檔案的 SHA，操作者不用重建未交付的中間 ZIP。
 
 去敏靠明列來源與精確摘錄，加已知秘密／絕對路徑樣式掃描；不碰私密原件作反向比對，所以不把掃描說成任意秘密不存在的全稱證明。包內沒有開發執行程式、研究原件或暗考內容。正式隔離、平台原生載入、完整研究、教訓採用及改善均未證。

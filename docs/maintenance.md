@@ -51,7 +51,7 @@
 
 ## 不要刪
 
-- 遠端分支 `research/entry-20261112` 與 `portable-src/*` tags：製包、收件和 `verify:research` 靠它們驗來源，刪了會整批變紅。
+- 遠端分支 `research/entry-20261112` 保留供歷史回放；`portable-src/*` tags 保留供製包、收件和 `verify:research` 驗證固定來源。新可攜包的祖先檢查以 `origin/main` 為準。
 - 仍在別處引用的 `.tmp/` 原件（收件區、試點原件）不在 Git 裡，換機器前要另外備份。
 
 ## Mac mini 還沒證明的事

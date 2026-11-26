@@ -334,6 +334,22 @@ class SourceRetentionTests(unittest.TestCase):
         retain_fixture_source(self.repo, build.VERSION)
         self.assertEqual(build.check_source(self.repo, "HEAD", build.VERSION), self.commit)
 
+    def test_tagged_source_reachable_only_from_origin_main(self):
+        old_ref = "refs/remotes/origin/research/entry-20261112"
+        build.git(self.repo, "update-ref", old_ref, self.commit)
+        (self.repo / "marker").write_text("main-only source")
+        build.git(self.repo, "add", "marker")
+        fixture_commit(self.repo)
+        source = build.source_commit(self.repo, "HEAD")
+        build.git(self.repo, "update-ref", "refs/remotes/origin/main", source)
+        build.git(self.repo, "-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+                  "-c", "tag.gpgsign=false", "tag", "-a", f"portable-src/{build.VERSION}-candidate",
+                  "-m", "main-only fixture source", source)
+        with self.assertRaises(subprocess.CalledProcessError) as not_ancestor:
+            build.git(self.repo, "merge-base", "--is-ancestor", source, old_ref)
+        self.assertEqual(not_ancestor.exception.returncode, 1)
+        self.assertEqual(build.check_source(self.repo, source, build.VERSION), source)
+
     def test_missing_commit_gives_clear_error_in_build_and_verify(self):
         with self.assertRaisesRegex(ValueError, "來源 commit 不可達或不存在"):
             build.assemble(self.repo, "a" * 40)

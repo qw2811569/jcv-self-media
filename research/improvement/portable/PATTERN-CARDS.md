@@ -29,7 +29,7 @@ README 規定來源要先合入研究主線、打 annotated tag 才能正式製�
   - 這份產物的 source commit `d997b90…` 是 fixture commit，不在研究主線，**不能當正式包或發佈**。
 - `test_build.py` 21 項全過，其中新加 3 項：舊卡逐 byte 不變、新卡章節齊且必讀／停止段在最前面而且夠短、引用文件都有指紋。
 
-正式製包要等本分支合入 `research/entry-20261112` 後，另案照 README 的四步做（打 tag、推送、讀回、從主線 commit 製包）。
+當時的研究主線是 `research/entry-20261112`。RS-61 後，正式製包要先將來源合入 `main`，再另案照 README 的四步操作。
 
 ## 3. 讀回比較
 
@@ -102,13 +102,13 @@ for p in paths:
     (out / p).parent.mkdir(parents=True, exist_ok=True); (out / p).write_bytes(show(p))
 PY
 cd "$fx" && git init -q && git add . && git -c user.name=fixture -c user.email=fixture@example.invalid commit -qm fixture
-c=$(git rev-parse HEAD); git update-ref refs/remotes/origin/research/entry-20261112 "$c"
+c=$(git rev-parse HEAD); git update-ref refs/remotes/origin/main "$c"
 git -c user.name=fixture -c user.email=fixture@example.invalid tag -a portable-src/0.2.0-candidate "$c" -m '本機 fixture，非正式'
 python3 research/improvement/portable/build.py --source-commit "$c" --output "$out"
 python3 research/improvement/portable/build.py --verify --output "$out"
 ```
 
-第一段要在本 repo 根目錄執行（從 `rev` 讀檔），之後在 fixture 目錄打 tag 與製包；`$out` 就是 `readback.py --new-delivery` 要的目錄。
+第一段要在本 repo 根目錄執行（從 `rev` 讀檔），之後在 fixture 目錄打 tag 與製包；`$out` 就是 `readback.py --new-delivery` 要的目錄。若重播 RS-61 之前的 builder，fixture 內要用該版檢查的 `refs/remotes/origin/research/entry-20261112`。
 
 環境入口沙箱跑不了，請 Assistant 外層代跑：
 

@@ -2,7 +2,7 @@
 
 `qw2811569/jcv-self-media` 是個股與族群研究的唯一正本。新研究、更新與研究證據都在這裡維護；P3 節目與 P4 課程引用同一份研究，不另養一份底稿。
 
-`main` 是研究主線。新 Herdr `RS` 任務從 `main` 開獨立工作樹，研究變更在 PR 併進 `main` 前都是候選版本。RS-61 保留原研究分支的完整歷史；遠端 `research/entry-20261112` 與 `portable-src/*` tags 也保留、不刪，製包、收件與檢查仍會用它們驗證來源。安裝與日常檢查見[維護頁](docs/maintenance.md)。
+`main` 是研究主線。新 Herdr `RS` 任務從 `main` 開獨立工作樹，研究變更在 PR 併進 `main` 前都是候選版本。新可攜包依 `origin/main` 的歷史及對應的 annotated tag 驗證來源。RS-61 保留原研究分支的完整歷史，遠端 `research/entry-20261112` 與 `portable-src/*` tags 也保留、不刪。安裝與日常檢查見[維護頁](docs/maintenance.md)。
 
 本入口最初建立於 2026-11-12（星期四），落實本人於 2026-11-11（星期三）選定的方案 A；原始歸屬決議見 [P1 研究歸屬決議](https://github.com/qw2811569/portfolio-dashboard/blob/main/docs/decisions/2026-08-04-research-corpus-belongs-to-self-media.md)。舊研究區 `test-research` 待另案退役，本次沒有搬移或刪除資料。
 
