@@ -45,7 +45,7 @@
 | P4 執行期資料 | `RS_P4_RUNTIME`（`p4_diagnostic.py`） |
 | P1（持倉看板）checkout | 中繼用 `export-research --p1-repo`；測試用 `RELAY_P1_REPO` |
 | P3 資料包 | 測試用 `RELAY_PACKET_GLOB`；跑輪用 `run --packet` |
-| 合併工具 | `PORTFOLIO_DASHBOARD_ROOT`（見 [MERGING](../MERGING.md)） |
+| 合併 PR | 依[合併流程](../MERGING.md)更新分支、確認 CI，再用 squash 合併 |
 
 沒有這些 repo 也能跑 `verify:research`：要用到真 P1／P3／P4 的測試會自己跳過。
 
