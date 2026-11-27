@@ -7,6 +7,7 @@ import hashlib
 import json
 import math
 import os
+import posixpath
 import re
 import subprocess
 from collections import Counter
@@ -20,6 +21,13 @@ REPO_ROOT = HERE.parents[5]
 P4_FACTOR_PATH = "lecture/新手投資講座/factor-status-view.mjs"
 P4_FACTOR_COMMIT = "334e73dae8b903722361da59bd8a52220c180a40"
 P4_FACTOR_SHA256 = "a107965f30a29312b5ac7d5dcf0c206d64f7988efd11ab8428da82a813d7f885"
+P4_STOCK_REPORTS_TARGET = "frozen-inputs/self-media-84e7cbd/docs/self-media/stock-reports"
+P4_FACTOR_IMPORT_SHA256 = {
+    "research-coverage-view.mjs": "54f9988eb81b87084ef2ee176f67567daa93a5d771eca74a05170077b8ab840d",
+    "score-engine.mjs": "52d9e92a8fb2f0c2aae229f8d1f55e05083ade030787e6885666412b2bedee8f",
+    "score-view.mjs": "84bb0e94aa09a287ebb64301ad34304b002d41e1b511c277c2b4ff0c1420d712",
+}
+P4_COVERAGE_STATUS_SHA256 = "619e6fefcab83f4663b6ab5608d54743b32e5f13c0082ad037f79cf39597f3e8"
 P4_ASE_PATH = "lecture/新手投資講座/完整備課網站驗收/2026-09-20-R82/research/ase/ase-model-output.json"
 ALLOWED = {
     "operating_model",
@@ -34,16 +42,70 @@ def fail(message: str) -> None:
     raise SystemExit(f"FAIL: {message}")
 
 
-def read_p4_blob(path: str) -> bytes:
+def p4_git(*args: str) -> bytes:
     p4_repo = os.environ.get("JCV_COURSES_REPO") or "/Volumes/JCV-Projects/app/jcv-courses"
     result = subprocess.run(
-        ["git", "--no-lazy-fetch", "-C", p4_repo, "show", f"{P4_FACTOR_COMMIT}:{path}"],
+        ["git", "--no-lazy-fetch", "-C", p4_repo, *args],
         capture_output=True,
     )
     if result.returncode:
-        fail(f"missing pinned P4 source {P4_FACTOR_COMMIT}:{path} in {p4_repo}; "
+        fail(f"cannot read pinned P4 tree {P4_FACTOR_COMMIT} in {p4_repo} ({args[-1]}); "
              "set JCV_COURSES_REPO to a local checkout with that commit")
     return result.stdout
+
+
+def read_p4_blob(path: str) -> bytes:
+    return p4_git("show", f"{P4_FACTOR_COMMIT}:{path}")
+
+
+def checked_p4_blob(path: str, mode: bytes, sha: str) -> bytes:
+    entry = p4_git("ls-tree", "-z", P4_FACTOR_COMMIT, "--", path)
+    header, _, name = entry.partition(b"\t")
+    if not header.startswith(mode + b" blob ") or name != path.encode("utf-8") + b"\0":
+        fail(f"missing or unexpected Git tree entry: pinned P4 {path}")
+    raw = read_p4_blob(path)
+    if hashlib.sha256(raw).hexdigest() != sha:
+        fail(f"hash mismatch: pinned P4 {path}")
+    return raw
+
+
+def verify_p4_factor_wiring(consumer: dict, view_contract: dict) -> str:
+    source = checked_p4_blob(P4_FACTOR_PATH, b"100644", P4_FACTOR_SHA256).decode("utf-8")
+    target = checked_p4_blob(
+        "stock-reports", b"120000",
+        "1909faa548bb26d10b4a0c110888b42fec0fd1f60b0747e5703e1eac34aecbf3",
+    ).decode("utf-8")
+    if target != P4_STOCK_REPORTS_TARGET:
+        fail("unexpected pinned P4 stock-reports symlink target")
+
+    imports = [literal for literal in re.findall(r"from\s+['\"]([^'\"]+)['\"]", source)
+               if literal.startswith(".")]
+    view_literal = consumer["import_literal"]
+    expected = {posixpath.join(posixpath.dirname(view_literal), name): sha
+                for name, sha in P4_FACTOR_IMPORT_SHA256.items()}
+    if view_literal not in expected or Counter(imports) != Counter(expected.keys()):
+        fail("unexpected relative imports: pinned P4 factor status")
+
+    view_git_path = None
+    for literal in imports:
+        logical = posixpath.normpath(posixpath.join(posixpath.dirname(P4_FACTOR_PATH), literal))
+        root, _, relative = logical.partition("/")
+        if root != "stock-reports":
+            fail(f"unexpected pinned P4 import path: {logical}")
+        git_path = posixpath.join(target, relative)
+        module = checked_p4_blob(git_path, b"100644", expected[literal])
+        if literal == view_literal:
+            view_git_path = git_path
+            if logical != view_contract["path"]:
+                fail(f"unexpected pinned P4 coverage view path: {logical}")
+            verify_view_contract(module.decode("utf-8"), view_contract)
+
+    coverage_data = posixpath.normpath(posixpath.join(
+        posixpath.dirname(view_git_path), view_contract["coverage_source_literal"],
+    ))
+    checked_p4_blob(coverage_data, b"100644", P4_COVERAGE_STATUS_SHA256)
+    print(f"PASS pinned P4 factor wiring: {view_git_path} SHA-256 {expected[view_literal]}")
+    return source
 
 
 def resolve_pointer(document: object, pointer: str) -> object:
@@ -121,22 +183,29 @@ view_contract = wiring["view"]
 view_path = REPO_ROOT / view_contract["path"]
 if not view_path.is_file():
     fail(f"missing supplemental view: {view_contract['path']}")
-view_source = view_path.read_text()
-if f"export function {view_contract['export']}" not in view_source:
-    fail(f"supplemental view export missing: {view_contract['export']}")
-if view_contract["coverage_source_literal"] not in view_source:
-    fail("supplemental view is not wired to research-coverage-status.json")
-if "score-engine" in view_source or "direction-score-inputs" in view_source:
-    fail("supplemental view must not read or mutate the scoring pipeline")
-def reaches_view(module: Path, target: Path, seen=None, *, source: str | None = None) -> bool:
+
+
+def verify_view_contract(view_source: str, contract: dict) -> None:
+    if f"export function {contract['export']}" not in view_source:
+        fail(f"supplemental view export missing: {contract['export']}")
+    if contract["coverage_source_literal"] not in view_source:
+        fail("supplemental view is not wired to research-coverage-status.json")
+    if "score-engine" in view_source or "direction-score-inputs" in view_source:
+        fail("supplemental view must not read or mutate the scoring pipeline")
+
+
+verify_view_contract(view_path.read_text(), view_contract)
+
+
+def reaches_view(module: Path, target: Path, seen=None) -> bool:
     seen = set() if seen is None else seen
     module = module.resolve()
-    if module in seen or (source is None and not module.is_file()):
+    if module in seen or not module.is_file():
         return False
     if module == target.resolve():
         return True
     seen.add(module)
-    for literal in re.findall(r"from\s+['\"]([^'\"]+)['\"]", module.read_text() if source is None else source):
+    for literal in re.findall(r"from\s+['\"]([^'\"]+)['\"]", module.read_text()):
         if literal.startswith('.') and reaches_view(module.parent / literal, target, seen):
             return True
     return False
@@ -145,17 +214,13 @@ def reaches_view(module: Path, target: Path, seen=None, *, source: str | None = 
 for consumer in wiring["consumers"]:
     consumer_path = REPO_ROOT / consumer["path"]
     if consumer["path"] == P4_FACTOR_PATH:
-        # Read only the pinned Git blob; resolve its legacy relative imports against P5.
-        raw = read_p4_blob(P4_FACTOR_PATH)
-        if hashlib.sha256(raw).hexdigest() != P4_FACTOR_SHA256:
-            fail("hash mismatch: pinned P4 factor status")
-        consumer_source = raw.decode("utf-8")
+        consumer_source = verify_p4_factor_wiring(consumer, view_contract)
     elif not consumer_path.is_file():
         fail(f"missing supplemental consumer: {consumer['path']}")
     else:
         consumer_source = consumer_path.read_text()
-    if not reaches_view(consumer_path, view_path, source=consumer_source):
-        fail(f"consumer import chain missing: {consumer['path']}")
+        if not reaches_view(consumer_path, view_path):
+            fail(f"consumer import chain missing: {consumer['path']}")
     if consumer_path.name == "build-observer.mjs" and not reaches_view(consumer_path, HERE / "r101-coverage-refresh/coverage-view.mjs"):
         fail("market observer must include the current R101 coverage refresh")
     if consumer_source.count(consumer["call_literal"]) != 1:
