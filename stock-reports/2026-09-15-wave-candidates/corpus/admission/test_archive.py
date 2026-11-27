@@ -211,10 +211,36 @@ class CurrentArchive(unittest.TestCase):
     def test_missing_replacement_fails_on_file(self):
         self.assert_fails('收錄檔案不符', self.overlay_cfg(lambda d: d['replacements'].pop(0)))
 
-    def test_rejects_blob_not_in_pinned_commit(self):
+    def test_rejects_blob_mismatch_without_git_history(self):
         def bad(d):
             d['replacements'][0]['current_blob'] = '0' * 40
-        self.assert_fails('pinned_commit 的 blob 不符', self.overlay_cfg(bad))
+        cfg = self.overlay_cfg(bad)
+        with mock.patch.object(archive, 'check_provenance', side_effect=AssertionError('default used git history')):
+            self.assert_fails('收錄檔案不符', cfg)
+        # 有歷史物件時，選用稽核另外指出 pinned_commit 不符。
+        _, overlay = archive.load_current(cfg)
+        with self.assertRaisesRegex(ValueError, 'pinned_commit 的 blob 不符'):
+            archive.check_provenance(cfg, overlay)
+
+    def test_provenance_audit_passes_with_history(self):
+        _, overlay = archive.load_current(self.cfg)
+        archive.check_provenance(self.cfg, overlay)
+
+    def test_default_passes_in_isolated_copy_without_git(self):
+        """只含成品檔、沒有 .git／PR refs／歷史物件的副本，預設驗證仍須通過。"""
+        with tempfile.TemporaryDirectory(prefix='rs71-isolated-') as tmp:
+            root = Path(tmp).resolve()
+            shutil.copytree(self.case, root / CASE_REL, symlinks=True)
+            shutil.copytree(REPO / 'research/scripts/research', root / 'research/scripts/research', symlinks=True)
+            env = dict(os.environ, GIT_DIR=str(root / 'no-git'), GIT_CEILING_DIRECTORIES=str(root.parent))
+            self.assertNotEqual(subprocess.run(['git', 'rev-parse', '--git-dir'], cwd=root, env=env,
+                                               capture_output=True).returncode, 0)
+            self.assertFalse(any(p.name == '.git' for p in root.rglob('.git')))
+            result = subprocess.run(['python3', str(root / CASE_REL / 'corpus/admission/archive.py')], cwd=root,
+                                    env=env, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr[-2000:])
+            self.assertIn('687 retained, 26 approved replacements, 2 current additions, 1145 in backup, '
+                          '40 redaction markers, KGI masks 1; receipts match; provenance not audited', result.stdout)
 
     # 凱基
     def test_rejects_missing_kgi_receipt(self):
@@ -226,8 +252,14 @@ class CurrentArchive(unittest.TestCase):
         with self.mutate(rel, lambda p: p.write_bytes(p.read_bytes() + b' ')):
             self.assert_fails('現行新增檔案不符')
 
+    def test_rejects_tampered_verifier_before_node(self):
+        with self.mutate(f'{KGI_DIR}/verify.mjs', lambda p: p.write_bytes(p.read_bytes() + b'\n')):
+            with mock.patch.object(archive.subprocess, 'run', side_effect=AssertionError('node started')) as run:
+                self.assert_fails('未啟動 Node', replace(self.cfg, run_ledgers=False))
+                run.assert_not_called()
+
     def test_rejects_tampered_kgi_dependencies(self):
-        for name in ('verify.mjs', 'review.md', 'mask-kgi-csrf.py'):
+        for name in ('review.md', 'mask-kgi-csrf.py'):
             with self.subTest(name), self.mutate(f'{KGI_DIR}/{name}', lambda p: p.write_bytes(p.read_bytes() + b'\n')):
                 self.assert_fails('凱基重簽 gate 失敗')
 
@@ -278,10 +310,98 @@ class CurrentArchive(unittest.TestCase):
         with self.mutate('corpus/pipeline/data-lock.json', lambda p: p.write_bytes(p.read_bytes() + b'\n')):
             self.assert_fails('收錄檔案不符')
 
+    def test_write_receipts_prepares_both_before_writing(self):
+        _, overlay = archive.load_current(self.cfg)
+        second = f'corpus/evidence-closure/pipeline/{archive.HISTORICAL_RECEIPT}'
+        breakers = [
+            (second, lambda p: p.unlink()),
+            (second, lambda p: p.write_bytes(p.read_bytes() + b'\n')),
+            ('corpus/evidence-closure/pipeline/sources.md', lambda p: p.unlink()),
+        ]
+        for rel, change in breakers:
+            with self.subTest(rel), self.mutate(rel, change):
+                with mock.patch.object(Path, 'write_text', side_effect=AssertionError('wrote a receipt')) as write:
+                    with self.assertRaises(ValueError):
+                        archive.current_receipts(self.cfg, overlay, True)
+                    write.assert_not_called()
+
+    def test_write_receipts_writes_both_and_default_is_read_only(self):
+        _, overlay = archive.load_current(self.cfg)
+        targets = [c / 'pipeline' / archive.CURRENT_RECEIPT for c in self.cfg.corpora]
+        saved = [(t.read_bytes(), t.stat().st_mtime_ns) for t in targets]
+        archive.current_receipts(self.cfg, overlay, False)
+        self.assertEqual([(t.read_bytes(), t.stat().st_mtime_ns) for t in targets], saved)
+        try:
+            for t in targets:
+                t.unlink()
+            archive.current_receipts(self.cfg, overlay, True)
+            self.assertEqual([t.read_bytes() for t in targets], [b for b, _ in saved])
+        finally:
+            for t, (data, mtime) in zip(targets, saved):
+                t.write_bytes(data)
+                os.utime(t, ns=(mtime, mtime))
+
     def test_rejects_ledger_failure(self):
         with mock.patch.object(archive.subprocess, 'run', side_effect=subprocess.CalledProcessError(1, 'ledger')):
             with self.assertRaises(subprocess.CalledProcessError):
                 archive.run_ledgers(self.cfg)
+
+
+class KgiVerifierPrecheck(unittest.TestCase):
+    """合成收據、遮罩 bytes 與驗證器：Python 拒絕時不得呼叫 subprocess。"""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory(prefix='rs71-kgi-')
+        self.addCleanup(self.tmp.cleanup)
+        self.case = Path(self.tmp.name).resolve() / CASE_REL
+        self.cfg = replace(archive.DEFAULT, case_root=self.case, run_ledgers=False)
+        self.masked = b'<html>synthetic [MASKED-CSRF] page</html>\n'
+        self.verifier = b'export function verifyKgiH1Resign() {}\n'
+
+    def build(self, receipt_edit=lambda r: None, verifier=None):
+        sha = lambda b: hashlib.sha256(b).hexdigest()
+        receipt = {'status': 'APPROVED_MASKED_SOURCE_RS71', 'verifier_sha256': sha(self.verifier),
+                   'source': {'masked_sha256': sha(self.masked), 'previous_sha256': '3' * 64,
+                              'previous_blob': '4' * 40, 'previous_bytes': 10}}
+        receipt_edit(receipt)
+        receipt_raw = json.dumps(receipt).encode()
+        for rel, data in [(archive.KGI['masked'], self.masked), (archive.KGI['receipt'], receipt_raw),
+                          (archive.KGI['verifier'], self.verifier if verifier is None else verifier)]:
+            path = self.case / rel
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(data)
+        manifest = {'files': [{'path': archive.KGI['masked'], 'action': 'backup', 'source_sha256': '3' * 64,
+                               'source_blob': '4' * 40, 'source_bytes': 10}]}
+        overlay = {'additions': [{'admitted_path': archive.KGI['masked'], 'sha256': sha(self.masked)},
+                                 {'admitted_path': archive.KGI['receipt'], 'sha256': sha(receipt_raw)}]}
+        return manifest, overlay
+
+    def assert_no_node(self, pattern, manifest, overlay):
+        with mock.patch.object(archive.subprocess, 'run', side_effect=AssertionError('node started')) as run:
+            with self.assertRaisesRegex(ValueError, pattern):
+                archive.verify_kgi(self.cfg, manifest, overlay)
+            run.assert_not_called()
+
+    def test_missing_verifier_sha(self):
+        self.assert_no_node('verifier_sha256', *self.build(lambda r: r.pop('verifier_sha256')))
+
+    def test_malformed_verifier_sha(self):
+        self.assert_no_node('verifier_sha256', *self.build(lambda r: r.update(verifier_sha256='ABC')))
+
+    def test_verifier_bytes_mismatch(self):
+        self.assert_no_node('未啟動 Node', *self.build(verifier=b'export function verifyKgiH1Resign() { evil() }\n'))
+
+    def test_receipt_not_pinned_by_overlay(self):
+        manifest, overlay = self.build()
+        overlay['additions'][1]['sha256'] = '5' * 64
+        self.assert_no_node('收據與現行清單指紋不符', manifest, overlay)
+
+    def test_matching_verifier_reaches_node(self):
+        manifest, overlay = self.build()
+        done = subprocess.CompletedProcess([], 0, '', '')
+        with mock.patch.object(archive.subprocess, 'run', return_value=done) as run:
+            self.assertEqual(archive.verify_kgi(self.cfg, manifest, overlay), 1)
+            run.assert_called_once()
 
 
 class RestoreContract(unittest.TestCase):

@@ -14,7 +14,7 @@
     "validator_inputs": {
       "stock-reports/2026-09-15-wave-candidates/corpus/admission/source-files.json": "73f7da89792e6b1c3f7ab3366385d4f729a276a95ecd1856c05c5214a041037a",
       "stock-reports/2026-09-15-wave-candidates/corpus/admission/current-rs71-v1.json": "a8edad3b8d7fc7b7147e93b152d42d54eb0a05c27ebeea200d33e4a8358f7ae5",
-      "stock-reports/2026-09-15-wave-candidates/corpus/admission/archive.py": "19efc0a69fce87aab691388a6aba10738fca591727218e43695e1c73a810cc43",
+      "stock-reports/2026-09-15-wave-candidates/corpus/admission/archive.py": "321f388da8d570a8e3d14cfb9b3ca7deb9df1ab977a96c138060f22e0fd25db3",
       "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/pipeline/kgi-h1-resign/receipt.json": "77144f957cd767e8ff6ac38322d4da39b17f086707f5501317980365b5d93b17",
       "stock-reports/2026-09-15-wave-candidates/corpus/evidence-closure/pipeline/sources.jsonl": "143c0ccb28bfa9d7a3e512caa7c3de07dd8eca27b9427fb6cb161fd5ab62d0e4",
       "stock-reports/2026-09-15-wave-candidates/corpus/evidence-closure/pipeline/sources.md": "98e57da183e1c0c5304fa4ecfbc87ea81e30cdb972838a5a038a424ff90aeabf",

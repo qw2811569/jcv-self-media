@@ -50,3 +50,10 @@
 |`python3 …/admission/test_archive.py`|38 項通過，涵蓋竄改、缺檔、symlink／目錄、回退成舊版、清單異常、凱基 gate、回條與 restore 契約|
 
 沒有執行真實 restore，因為固定備份含凱基遮罩前的舊 blob；restore 契約只用靜態比對與合成測例驗證。
+
+### 第 2 輪修正（同日）
+
+- 預設驗證不再讀 PR commit `a100776` 的 tree，改由清單釘定的 SHA-256／大小／blob 逐檔核對；祖先與 blob 稽核改為選用的 `--audit-provenance`。從成品提交以 `git archive` 匯出、沒有 `.git` 的副本，預設驗證通過。
+- 凱基 `verify.mjs` 先由 Python 對收據的 `verifier_sha256`，不符時不呼叫 subprocess。
+- `--write-receipts` 先備妥兩份回條再寫；第二份前置輸入無效時兩份都不寫。
+- `test_archive.py` 48 項通過。
