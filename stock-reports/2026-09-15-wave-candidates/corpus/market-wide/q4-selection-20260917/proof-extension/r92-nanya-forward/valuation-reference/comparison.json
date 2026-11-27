@@ -1,0 +1,107 @@
+{
+  "status": "EXTERNAL_REFERENCE_NOT_ADOPTED_MULTIPLE",
+  "information_cutoff": "2026-09-18(Fri)",
+  "official_market": {
+    "date": "2026-09-18(Fri)",
+    "close": 238.0,
+    "trailing_pe": 38.39,
+    "pb": 3.95,
+    "source": "twse-20260918.json"
+  },
+  "external_report": {
+    "reported_date": "2026-09-02(Wed)",
+    "publisher": "旺得富, Yahoo syndicated article",
+    "attributed_broker": "永豐投顧",
+    "eps_2026": 13.63,
+    "eps_2027": 20.03,
+    "pe_applied_to_2027": 15,
+    "target_price_reported": 300,
+    "source": "yahoo-020650069.html",
+    "primary_broker_report_obtained": false,
+    "target_horizon_disclosed": false,
+    "status": "SUPERSEDED_AS_LATEST_TARGET; retained only for historical 15x attribution"
+  },
+  "corroboration": [
+    {
+      "source": "ltn-20260824.html",
+      "published_date": "2026-08-24(Mon)",
+      "scope": "Attributes 13.63/20.03 EPS and 300 target to 永豐; does not explicitly state 15x"
+    },
+    {
+      "source": "ftnn-576266.html",
+      "published_date": "2026-09-06(Sun)",
+      "scope": "Reports same estimates and target, unnamed local institution; not an independent broker consensus"
+    }
+  ],
+  "price_gap_to_reported_target_percent": 26.050420168067223,
+  "window_mismatch": "External EPS uses calendar 2027; our sensitivity covers 2026H2–2027H1. Not interchangeable; no evidence target is reachable within Q4.",
+  "conditional_15x_comparison": [
+    {
+      "id": "stress",
+      "eps": 8.500355904241083,
+      "conditional_price": 127.50533856361625,
+      "gap_percent": -46.42632833461502
+    },
+    {
+      "id": "cooling",
+      "eps": 10.76666677596905,
+      "conditional_price": 161.50000163953575,
+      "gap_percent": -32.14285645397658
+    },
+    {
+      "id": "flat",
+      "eps": 16.01717628088236,
+      "conditional_price": 240.2576442132354,
+      "gap_percent": 0.9485900055610896
+    },
+    {
+      "id": "expansion",
+      "eps": 19.659658750798275,
+      "conditional_price": 294.89488126197415,
+      "gap_percent": 23.905412294947116
+    }
+  ],
+  "selection_conclusion": "Retract exclusion based on obsolete 300 target. Later Sinopac and JPM reported 350 implies 47.06% gap. Keep as external-target candidate pending same-window earnings/multiple/horizon verification; not a proven Q4 40%-50% core model.",
+  "source_hashes": {
+    "twse-20260918.json": "47f5b976b90b42fae2e170fb9f70b0478a85393ed07b5edab8035b846bfeacf7",
+    "ltn-20260824.html": "572653ca986cfc0e2adccfcd0edb797a60bf05b29da79176dc2b4a9a5a16a06a",
+    "ftnn-576266.html": "6fef2ee5db024e66d00068123f2048c1bffd73e13f2e3ba5b694adf260d1c457",
+    "yahoo-020650069.html": "1b16f8d067fe416ee284c12a9ee3caa13a8842098f623d0d38ad7c2c280df0e0",
+    "ltn-20260909.html": "ad13f39c906059836d7df271d13fe1551ee190ddc965d310145ecd1778621554",
+    "udn-jpm-20260902.html": "bde478085196c616f2fa48e4c874b2a47fb8db2e1a1fd41427f1db3d8e7671d5"
+  },
+  "scenario_results_sha256": "4006ba67ee9d2dd90fba09160b7aa580e732c254d8c9fcb56c9b05db33a63b8c",
+  "latest_external_reports": [
+    {
+      "attributed_broker": "永豐投顧",
+      "reported_date": "2026-09-09(Wed)",
+      "target_price": 350,
+      "source": "ltn-20260909.html",
+      "eps_basis_disclosed": false,
+      "multiple_disclosed": false,
+      "target_horizon_disclosed": false
+    },
+    {
+      "attributed_broker": "摩根大通",
+      "broker_report_date": "2026-09-01(Tue)",
+      "reported_date": "2026-09-02(Wed)",
+      "target_price": 350,
+      "source": "udn-jpm-20260902.html",
+      "eps_basis_disclosed": false,
+      "multiple_disclosed": false,
+      "target_horizon_disclosed": false,
+      "growth_mix_endpoint": "2027H2 M7+ revenue share >50%, outside current four-quarter window"
+    }
+  ],
+  "latest_external_target_gap_percent": 47.058823529411775,
+  "additional_external_reports": [
+    {
+      "attributed_broker": "富邦投顧",
+      "reported_date": "2026-09-02(Wed)",
+      "target_price": 265,
+      "pe_applied_to_2027": 17,
+      "source": "yahoo-020650069.html",
+      "target_horizon_disclosed": false
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # R101 全市場地圖「這七個方向，研究做到哪一步？」摘要核對（Claude）
 
-日期：2026-09-20（星期日）。只讀 brief 指定的依賴鏈與 r92／r96／r97／r98；沒有遞迴 grep 歷史 HTML。只新增本檔；未改任何其他檔、未跑 `build-course-materials.mjs`、未 commit／push／deploy。**本檔是核對意見，不是簽字。**
+日期：2026-09-20(Sun)。只讀 brief 指定的依賴鏈與 r92／r96／r97／r98；沒有遞迴 grep 歷史 HTML。只新增本檔；未改任何其他檔、未跑 `build-course-materials.mjs`、未 commit／push／deploy。**本檔是核對意見，不是簽字。**
 
 ## 0. 結論（先講）
 
@@ -55,7 +55,7 @@ eyebrow 全部來自 `research-coverage-status.json` 的 `category` 欄經底稿
 
 **現行**：eyebrow「待建盈利模型」（`category: unmodeled`）＋ r92 兩段事實文案（八月營收結構、350 元外部目標）。
 **已發生的事**：
-- `r92-nanya-forward/scenario-results.json`：`status RESEARCH_SENSITIVITY_NOT_APPROVED_FORECAST`，window 2026-07-01（星期三）–2027-06-30（星期三），四情境 `four_quarter_eps`：景氣深度回落 8.50／景氣回落 10.77／Q3營收水準持平 16.02／持續成長 19.66；`build-scenarios.py` 可重跑，`check-scenarios.py` 驗會計平衡。
+- `r92-nanya-forward/scenario-results.json`：`status RESEARCH_SENSITIVITY_NOT_APPROVED_FORECAST`，window 2026-07-01(Wed)–2027-06-30(Wed)，四情境 `four_quarter_eps`：景氣深度回落 8.50／景氣回落 10.77／Q3營收水準持平 16.02／持續成長 19.66；`build-scenarios.py` 可重跑，`check-scenarios.py` 驗會計平衡。
 - `r92-nanya-forward/STATUS.md`：「可作內部敏感度；尚非正式估值。待完成：合理倍數比較及敏感度模型的正式採用審核」、「內部敏感度草稿（非已發布的事實補正）：coverage-draft.mjs，尚未接進正式builder」。
 - `r92-nanya-forward/coverage-approval.json`：scope `FACTUAL_COVERAGE_ONLY`，`does_not_approve`：forward PE selection／40%-50% core candidate qualification／teaching changes。
 - `r92-nanya-forward/coverage-draft.mjs` 檔頭：「Draft consumer only. Not imported by the live observer builder.」
@@ -82,7 +82,7 @@ eyebrow 全部來自 `research-coverage-status.json` 的 `category` 欄經底稿
 
 **現行**：eyebrow「條件試算」＋「昇達科已有試算，併購收入、少數股權與一次性補償需要分開確認。」（底稿 notes，R18 時寫的）
 **已發生的事**：
-- `r96-valuation-adoption/proposal.json` `after.valuation`：`baseUpsidePct: null`、`comparable: false`、`multipleQuality: "missing"`、`multipleSourceTier: "無可比倍數"`、basis「同窗估值重估中。舊563.32元保留為歷史情境；Q3、Q4收入假設已更新。沿用舊2027H1假設與35倍時，敏感度仍低於2026-09-18（星期五）收盤1,565元；併購後歸母獲利、稀釋股數及2027H1尚待重建。」headline「低軌衛星新單重啟；現價仍高於35倍研究情境，歸母估值待補。」
+- `r96-valuation-adoption/proposal.json` `after.valuation`：`baseUpsidePct: null`、`comparable: false`、`multipleQuality: "missing"`、`multipleSourceTier: "無可比倍數"`、basis「同窗估值重估中。舊563.32元保留為歷史情境；Q3、Q4收入假設已更新。沿用舊2027H1假設與35倍時，敏感度仍低於2026-09-18(Fri)收盤1,565元；併購後歸母獲利、稀釋股數及2027H1尚待重建。」headline「低軌衛星新單重啟；現價仍高於35倍研究情境，歸母估值待補。」
 - `apply-current-valuations.mjs` L22：`if (newValue.comparable !== false || newValue.baseUpsidePct !== null) throw`——R96 在程式層就禁止引進新估值。
 - `3491-change-ledger.json` Profit bridge 列：「Neither old nor new should be described as a completed acquisition-adjusted parent EPS forecast.」
 - `publication-receipt.json`：`PUBLISHED_OBSERVER_ONLY`。線上封存頁的評分區已顯示「同窗估值重估中。舊563.32元保留為歷史情境…」。

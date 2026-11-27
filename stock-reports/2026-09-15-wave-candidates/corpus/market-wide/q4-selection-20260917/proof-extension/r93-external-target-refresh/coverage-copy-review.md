@@ -1,6 +1,6 @@
 # coverage-preview.mjs 六張卡公開文案審核（coverage-copy-review）
 
-審核日：2026-09-20（星期日）。審核者：Claude（非 module 作者）。只讀，未改 `coverage-preview.mjs`、未改任何 json／md、未 commit／push。
+審核日：2026-09-20(Sun)。審核者：Claude（非 module 作者）。只讀，未改 `coverage-preview.mjs`、未改任何 json／md、未 commit／push。
 
 ## 審核範圍（先講邊界）
 

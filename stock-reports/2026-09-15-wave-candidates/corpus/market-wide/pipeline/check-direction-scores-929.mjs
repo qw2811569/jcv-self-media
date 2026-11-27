@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
 import path from 'node:path';
-import os from 'node:os';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
 import { scoreDirections } from './score-engine.mjs';
@@ -12,10 +12,10 @@ import { applyNanyaConditional } from '../q4-selection-20260917/proof-extension/
 import { applyViscoConditional } from '../q4-selection-20260917/proof-extension/r115-visco-policy-audit/observer-policy.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const REPO = path.resolve(HERE, '../../../../../../../');
+const REPO = path.resolve(HERE, '../../../../..');
 const RECEIPT = path.resolve(REPO, '.tmp/turn-rubric-929/consumers-929.json');
 const consumers = [
-  ['observer', path.resolve(REPO, 'docs/self-media/lecture/新手投資講座/分享教材/market-observer-929.html')],
+  ['observer', path.resolve(REPO, 'lecture/新手投資講座/分享教材/market-observer-929.html')],
 ];
 
 const observerInput = buildReviewedScores().observer;
@@ -58,7 +58,28 @@ const localSources = observerRows.flatMap(row => [
   ...(row.valuation?.sources || []),
   ...(row.catalyst?.sources || []),
 ]);
-const missingSources = localSources.filter(source => !/^https?:\/\//.test(source) && !fs.existsSync(path.resolve(REPO, source)));
+const canonicalSources = [...new Set(localSources.filter(source => !/^https?:\/\//.test(source))
+  .map(source => source.replace(/^docs\/self-media\//, '')))];
+// Course sources stayed in P4 after the split. Check the pinned tree, not the checkout.
+const p4Sources = new Set();
+if (canonicalSources.some(source => source.startsWith('lecture/'))) {
+  const p4 = process.env.JCV_COURSES_REPO || '/Volumes/JCV-Projects/app/jcv-courses';
+  const commit = '334e73dae8b903722361da59bd8a52220c180a40';
+  let tree;
+  try {
+    tree = execFileSync('git', ['--no-lazy-fetch', '-C', p4, 'ls-tree', '-rz', commit, '--', 'lecture/'],
+      { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+  } catch {
+    throw new Error(`Cannot read pinned P4 lecture sources at ${commit}; set JCV_COURSES_REPO to a local checkout with that commit`);
+  }
+  for (const entry of tree.split('\0')) {
+    const tab = entry.indexOf('\t');
+    if (/^100(?:644|755) blob /.test(entry.slice(0, tab))) p4Sources.add(entry.slice(tab + 1));
+  }
+}
+const missingSources = canonicalSources.filter(source => source.startsWith('lecture/')
+  ? !p4Sources.has(source)
+  : !fs.existsSync(path.resolve(REPO, source)));
 if (missingSources.length) throw new Error(`missing observer score sources: ${missingSources.join(', ')}`);
 if (observerRows.length !== 20) throw new Error(`expected 20 scored directions, got ${observerRows.length}`);
 if (observerRows.some((row) => row.total + row.deductions.reduce((sum, item) => sum + item.points, 0) !== 100)) throw new Error('score + deductions is not 100');
@@ -67,10 +88,10 @@ for (let i = 1; i < observerRows.length; i += 1) if (observerRows[i].total === o
 const cardShape = row => ({ rank: row.rank, total: row.total, representative: `${row.representative.code} ${row.representative.name}`, headline: row.headline });
 const expectedByConsumer = { observer: observerRows.map(cardShape) };
 const errors = [];
-const browserCache = path.join(os.homedir(), 'Library/Caches/ms-playwright');
-const shellDirs = fs.existsSync(browserCache) ? fs.readdirSync(browserCache).filter((name) => name.startsWith('chromium_headless_shell-')).sort().reverse() : [];
-const executablePath = shellDirs.map((name) => path.join(browserCache, name, 'chrome-headless-shell-mac-arm64/chrome-headless-shell')).find((file) => fs.existsSync(file));
-const browser = await chromium.launch({ headless: true, ...(executablePath ? { executablePath } : {}) });
+for (const [name, file] of consumers) {
+  if (!fs.existsSync(file)) throw new Error(`Missing generated ${name} HTML: ${file}; run build-observer-929.mjs first`);
+}
+const browser = await chromium.launch({ headless: true });
 const receipt = { input: [path.relative(REPO, path.join(HERE, 'turn-factor-overlay-20260927.json')), path.relative(REPO, path.join(HERE, 'price-factor-overlay-20260929.json'))], observerScored: observerRows.map(cardShape), consumers: {}, viewports: {} };
 for (const [name, file] of consumers) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
