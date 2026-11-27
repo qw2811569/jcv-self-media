@@ -60,6 +60,18 @@ python3 stock-reports/2026-09-15-wave-candidates/corpus/admission/archive.py
 python3 stock-reports/2026-09-15-wave-candidates/corpus/admission/archive.py --restore-to .tmp/wave-source-snapshot
 ```
 
+### 現行收錄驗證（RS-71，`rs71-v1`）
+
+預設的 `archive.py` 不再只比對歷史 `source-files.json`。它讀固定版本的薄覆蓋清單 [current-rs71-v1.json](current-rs71-v1.json)，驗證器內釘有該清單與歷史清單的 SHA-256；版本、指紋或結構不符時，在開任何收錄檔之前就失敗。
+
+- 歷史 687 筆 `keep` 中，26 筆改驗核准的新指紋，其餘 661 筆照歷史 `admitted_sha256`。每筆替換列出歷史 SHA、新 SHA、大小、Git blob、依據 commit 與納入理由。新 blob 須等於 `pinned_commit`（`a100776`）的同路徑 blob，依據 commit 須是它的祖先。
+- 26 筆中，18 筆是 `restored_backup_bytes`：新指紋必須等於歷史清單同列的 `source_sha256`／`source_blob`，也就是固定遮罩備份的原位元組（撤回收錄時的星期格式改寫，供 929 SHA 閘門核對）。另 8 筆是 `reviewed_update`，即 PR #113 的程式或資料更新，逐筆寫明依據。歷史遮罩檔不得列入替換；25 個 HTML 的 40 處 `[REDACTED-` 照原規則計數。
+- 新增 2 筆：凱基遮罩版 `market-wide/raw-new/kgi-h1-results.html` 和重簽收據 `pipeline/kgi-h1-resign/receipt.json`。驗證會比對收據與歷史 `backup` 列的舊 SHA／blob／大小，要求成品恰有一處 `[MASKED-CSRF]`，再用 Node 執行 `verify.mjs`；Node 缺失或驗證失敗都會擋下。歷史 `backup` 列仍指向舊 blob，不能冒充新遮罩版。
+- 兩套帳本與 data-lock 照舊執行。2026-11-12 收錄時的兩份 `pipeline/verify_report.json` 綁的是舊版驗證器，已逐位元組保存為各自的 `pipeline/admission-verify-report-20261112.json`，驗證器釘有其 SHA-256。現行回條沿用慣例路徑 `pipeline/verify_report.json`，綁定驗證器、兩份清單、凱基收據、帳本輸入、`historical-verify-report.json` 與上述舊回條；狀態為 `PASS_ARCHIVE_CUSTODY_CURRENT`，`historical_result_rerun` 仍為 `false`。預設只比對，不寫檔；只有 `--write-receipts` 會改寫現行回條，而且要先通過全部驗證。
+- 負例測試：`python3 stock-reports/2026-09-15-wave-candidates/corpus/admission/test_archive.py`。測試在暫存目錄複製本案後逐項竄改，需要本機有 `origin/main`、`5b5144b`、`a100776` 與固定備份 tree。
+
+**歷史 restore 照舊重播固定備份當時的 bytes**，只讀歷史清單，不讀現行覆蓋清單。固定備份裡的凱基 `kgi-h1-results.html`（blob `341aedc9`）是遮罩前版本，含匿名防偽欄位原值，歷史標記 `exact-masked-snapshot-in-backup` 與實況不符。restore 產出的副本不得交付或提交。歷史 refs、備份與快取的處置另案處理。
+
 恢復程式只允許寫入本 repo 的 `.tmp` 新目錄，既有目錄會拒絕覆寫。它先核對固定 commit 的完整 tree，再逐檔驗 Git blob、byte length 與 SHA-256；完整快照有 1,832 個檔案、418,765,085 bytes。部分下載的 clone 會由 Git 按需抓取檔案；首次恢復需要網路與約 419 MB 空間，另需 Git 物件儲存空間。後續全部從固定快照重算，不取用即時行情。
 
 已查明可從固定輸入重算的全市場描述統計：
