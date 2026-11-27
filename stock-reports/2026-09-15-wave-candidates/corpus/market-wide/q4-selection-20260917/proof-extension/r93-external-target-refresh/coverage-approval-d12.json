@@ -1,0 +1,21 @@
+{
+  "status": "PARTIALLY_REAPPROVED_D12",
+  "authority": "本人 2026-11-27 D12，經 MacBook Home Assistant 轉達",
+  "prior_approval_sha256": "1df71d2f9316c8c6223083b7462a7420f616dfe6bcdadb6df0be564336f4de09",
+  "renderer_sha256": "8d00410ef24f0c8532cc1499356cd6b92ee42cb54bf9b55c5ea9cc1a56c9600d",
+  "review_sha256": "db31370ea55a7b3adee7dd727f870f96d6181960ec029482012c4faec22b76d1",
+  "sources": {
+    "r93-external-target-refresh/3491/raw/cmoney-20260914.html": {
+      "previous_sha256": "3a223a2f68f3d3f8250f4712ee80cedef37175f147769cdfe5d3eec75dec1a28",
+      "masked_sha256": "0bdb68e480bd973b44e3c822d157ef9da95185883a3c6cb3c35c8838df0e2f63"
+    },
+    "r93-external-target-refresh/8046-cmoney-20260907.html": {
+      "previous_sha256": "b9918b0cdc6c4192870b8b3ba85a2d0f94e58d395d8ebe17bb7a5eff12136c1d",
+      "masked_sha256": "a94cddaac144ce20c9341e132f1d36253ad664d166d70197ab3845af52cdb0a4"
+    },
+    "r93-external-target-refresh/1519/raw/cmnews-202608-targets.html": {
+      "previous_sha256": "fa82b9f8d7a442bf17a2e4579bf6f98471d32c3a0c99e6299e10829d9d68b273",
+      "masked_sha256": "12ce2c2bf001ca98d8bb7ccb16bf1942e039dcacc8cabc718577ee82426fe017"
+    }
+  }
+}

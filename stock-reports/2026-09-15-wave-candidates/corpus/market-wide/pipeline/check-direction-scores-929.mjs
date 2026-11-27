@@ -15,7 +15,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(HERE, '../../../../..');
 const RECEIPT = path.resolve(REPO, '.tmp/turn-rubric-929/consumers-929.json');
 const consumers = [
-  ['observer', path.resolve(REPO, 'lecture/新手投資講座/分享教材/market-observer-929.html')],
+  ['observer', path.resolve(REPO, 'lecture/新手投資講座/分享教材/market-observer-929-rebuild.html')],
 ];
 
 const observerInput = buildReviewedScores().observer;
