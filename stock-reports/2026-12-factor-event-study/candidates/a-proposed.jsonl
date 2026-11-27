@@ -1,0 +1,18 @@
+{"id": "A-1303-20260911", "symbol": "1303", "news_date": "2026-09-11", "factor": "轉", "eligible_rank": null, "status": "proposed", "selected": false, "reason": "首曝未核：同一半年數字可能已在 8 月法人會議公開，較早原件不完整"}
+{"id": "A-3037-20260728", "symbol": "3037", "news_date": "2026-07-28", "factor": "缺", "eligible_rank": null, "status": "proposed", "selected": false, "reason": "判準未齊：S1、S2"}
+{"id": "A-1326-20260709", "symbol": "1326", "news_date": "2026-07-09", "factor": "漲", "eligible_rank": null, "status": "proposed", "selected": false, "reason": "與同股 E16 三曆月觀察窗重疊"}
+{"id": "A-2344-20260806", "symbol": "2344", "news_date": "2026-08-06", "factor": "漲", "eligible_rank": 1, "status": "proposed", "selected": true, "reason": "依固定排序入選"}
+{"id": "A-2330-20260716", "symbol": "2330", "news_date": "2026-07-16", "factor": "財", "eligible_rank": null, "status": "proposed", "selected": false, "reason": "與同股 E18 三曆月觀察窗重疊"}
+{"id": "A-1773-20260717", "symbol": "1773", "news_date": "2026-07-17", "factor": "財", "eligible_rank": 1, "status": "proposed", "selected": true, "reason": "依固定排序入選"}
+{"id": "A-3054-20260720", "symbol": "3054", "news_date": "2026-07-20", "factor": "財", "eligible_rank": null, "status": "proposed", "selected": false, "reason": "判準未齊：F2"}
+{"id": "A-3555-20260720", "symbol": "3555", "news_date": "2026-07-20", "factor": "財", "eligible_rank": 2, "status": "proposed", "selected": true, "reason": "依固定排序入選"}
+{"id": "A-2451-20260723", "symbol": "2451", "news_date": "2026-07-23", "factor": "財", "eligible_rank": 3, "status": "proposed", "selected": true, "reason": "依固定排序入選"}
+{"id": "A-3105-20260724", "symbol": "3105", "news_date": "2026-07-24", "factor": "財", "eligible_rank": 4, "status": "proposed", "selected": true, "reason": "依固定排序入選"}
+{"id": "A-3511-20260724", "symbol": "3511", "news_date": "2026-07-24", "factor": "財", "eligible_rank": null, "status": "proposed", "selected": false, "reason": "判準未齊：F2"}
+{"id": "A-4583-20260724", "symbol": "4583", "news_date": "2026-07-24", "factor": "財", "eligible_rank": null, "status": "proposed", "selected": false, "reason": "判準未齊：F2"}
+{"id": "A-6486-20260724", "symbol": "6486", "news_date": "2026-07-24", "factor": "財", "eligible_rank": null, "status": "proposed", "selected": false, "reason": "判準未齊：F2"}
+{"id": "A-6534-20260724", "symbol": "6534", "news_date": "2026-07-24", "factor": "財", "eligible_rank": null, "status": "proposed", "selected": false, "reason": "判準未齊：F2"}
+{"id": "A-5904-20260727", "symbol": "5904", "news_date": "2026-07-27", "factor": "財", "eligible_rank": null, "status": "proposed", "selected": false, "reason": "判準未齊：F2"}
+{"id": "A-6762-20260727", "symbol": "6762", "news_date": "2026-07-27", "factor": "財", "eligible_rank": 5, "status": "proposed", "selected": true, "reason": "依固定排序入選"}
+{"id": "A-6907-20260727", "symbol": "6907", "news_date": "2026-07-27", "factor": "財", "eligible_rank": 6, "status": "proposed", "selected": false, "reason": "排序在每因子前五名之後"}
+{"id": "A-2303-20260729", "symbol": "2303", "news_date": "2026-07-29", "factor": "財", "eligible_rank": 7, "status": "proposed", "selected": false, "reason": "排序在每因子前五名之後"}

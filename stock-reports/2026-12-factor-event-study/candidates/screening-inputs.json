@@ -1,0 +1,25 @@
+{
+  "closed_dates": [
+    "2026-06-19"
+  ],
+  "sources": [
+    {
+      "url": "https://www.twse.com.tw/holidaySchedule/holidaySchedule?response=json&date=2026",
+      "retrieved_at": "2026-11-27T14:44:08+08:00",
+      "path": "raw/calendar-2026.json",
+      "sha256": "7fefe785ea7155a5004a2eb74486ad865ea5c4b5f02ee0cffbbdacb1ca2ea390"
+    },
+    {
+      "url": "https://openapi.twse.com.tw/v1/opendata/t187ap03_L",
+      "retrieved_at": "2026-11-27T14:40:19+08:00",
+      "path": "raw/list-tw.json",
+      "sha256": "8c545a3f8555ffc7a2bc0a66f9bd78c913491edd3a24ddf54a9165c8ec12db7e"
+    },
+    {
+      "url": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_O",
+      "retrieved_at": "2026-11-27T14:40:19+08:00",
+      "path": "raw/list-otc.json",
+      "sha256": "92a76f9bba88c0efba49e2d358dbceae7f3419cbf195c47979981a6533d0a1ce"
+    }
+  ]
+}
