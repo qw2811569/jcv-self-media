@@ -6,9 +6,11 @@
 | --- | --- |
 | 封存 | P4 `334e73dae8b903722361da59bd8a52220c180a40:lecture/新手投資講座/industry-map/archive/legacy-929/q4-selection-20260917/proof-extension/r105-nanya-forward-window/ustv-20260903.html`；`RESTORE-MANIFEST.json:1521`、`SECRET-TRIAGE.json:332` |
 | 舊核准 SHA-256 | `1530ebbbce695784fecc87123bd85430a79dc9d0072eda939f5893013282b374`（`external-earnings.json:27`） |
-| 遮罩版 | `ustv-20260903-masked.html`；SHA-256 `123e5072a9f7e9b847a02ff6d324aa286b1ff887b0f9bc069ffe12b718a56c82` |
-| 腳本 | `mask-ustv-csrf.py`；SHA-256 `edf84a281c99ba19e433dfd8dd2c5e191f2e88a8de7e0c1dd12642b4878ad24a` |
-| 遮罩範圍 | 原始行 42、4002、7056、7870、7898、7969、8011、8034、8064 的 CSRF 欄位值，共 9 處。固定字串替換，不改行數；八類憑證樣式複掃 0 命中。原始內容只進記憶體，未落檔、未輸出原值。 |
+| 遮罩版 | `ustv-20260903-masked.html`；SHA-256 `b929fdac9263412783a53513bcaf3d14508cd0aa5e44520a19c7a16659c937a8` |
+| 腳本 | `mask-ustv-csrf.py`；SHA-256 `16dd2789005630096ede1453377120a0e13b6cd719a9d36328f87e08d64a0d3d` |
+| 遮罩範圍 | 原始行 42、4002、7056、7870、7898、7969、8011、8034、8064、8087，共 10 處。只替換原值，不改行數；逐一搜尋曾替換的原值及八類憑證樣式，皆 0 命中。原始內容只進記憶體，未落檔、未輸出原值。 |
+
+第一版只替換已知的 meta、表單及 JS 欄位，漏掉第 8087 行另一個 HTML 屬性中的同值。樣式掃描沒有辨識該屬性。修正版先在已知欄位識別原值，再搜尋整份檔案，替換它的所有出現位置。寫檔前逐一確認沒有殘留。第一版的 SHA 與紀錄保留在 `fc45d5f`；該版不作交付。
 
 實際採用的資料，在遮罩版可逐項核對：
 

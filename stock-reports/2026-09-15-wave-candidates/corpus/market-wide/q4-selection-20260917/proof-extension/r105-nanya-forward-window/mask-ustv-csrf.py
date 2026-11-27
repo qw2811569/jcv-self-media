@@ -1,4 +1,4 @@
-"""Reproduce the D14 redaction of the pinned P4 USTV blob. Never save raw input."""
+"""Reproduce the corrected D14 redaction of the pinned P4 blob. Never save raw input."""
 
 import hashlib
 import re
@@ -46,20 +46,26 @@ def main():
     raw = result.stdout
     if result.returncode or sha(raw) != ORIGINAL_SHA:
         return 1
-    masked = raw
-    counts = []
-    for pattern in RULES:
-        masked, count = re.subn(pattern, rb"\1[MASKED-CSRF]", masked, flags=re.I)
-        counts.append(count)
-    if counts != [1, 1, 1, 2, 4] or masked.count(b"\n") != raw.count(b"\n"):
-        print(f"replacements={sum(counts)}")
+    # Identify the original values in known CSRF fields, then redact by value
+    # throughout the document, including copies under unrelated attribute names.
+    matches = [list(re.finditer(pattern, raw, re.I)) for pattern in RULES]
+    if [len(group) for group in matches] != [1, 1, 1, 2, 4]:
         return 1
+    originals = {raw[match.end(1):match.end()] for group in matches for match in group}
+    masked = raw
+    replacements = 0
+    for value in sorted(originals):
+        replacements += masked.count(value)
+        masked = masked.replace(value, b"[MASKED-CSRF]")
+    original_value_hits = sum(masked.count(value) for value in originals)
     # Scan both literal HTML and decoded entities. Take the larger count to avoid double-counting.
     html = masked.decode("utf-8")
     hits = sum(max(len(re.findall(rule, variant, flags=re.I)) for variant in (html, unescape(html)))
                for rule in SCAN)
-    print(f"replacements={sum(counts)} before_sha256={sha(raw)} after_sha256={sha(masked)} scan_hits={hits}")
-    if hits:
+    print(f"replacements={replacements} before_sha256={sha(raw)} after_sha256={sha(masked)} "
+          f"original_value_hits={original_value_hits} scan_hits={hits}")
+    if (replacements != 10 or masked.count(b"\n") != raw.count(b"\n")
+            or original_value_hits or hits):
         return 1
     # Only the masked bytes can reach disk. Refuse to overwrite any file.
     with Path(destination).open("xb") as out:

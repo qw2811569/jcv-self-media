@@ -3,12 +3,12 @@
   "authority": "本人 2026-11-27，經 MacBook Home Assistant 轉達，比照 D12",
   "prior_approval_sha256": "50c6123750462869e934c1c6537f7287fa2a153cf0966168656e35d737d31aa8",
   "renderer_sha256": "1369b62afc4c9cef490cc4347f0d02811881ed3e8e46fd71b2862e683386f86b",
-  "mask_script_sha256": "edf84a281c99ba19e433dfd8dd2c5e191f2e88a8de7e0c1dd12642b4878ad24a",
-  "review_sha256": "2a67469f54e67b90d6a0076ef6e9fd5fb35fe76c443a62b02e3fe60f29483015",
+  "mask_script_sha256": "16dd2789005630096ede1453377120a0e13b6cd719a9d36328f87e08d64a0d3d",
+  "review_sha256": "74f113c020bd92e2e875ee2034f6441ae4e95e546315278794b4c9d3b341de55",
   "source": {
     "previous_file": "ustv-20260903.html",
     "previous_sha256": "1530ebbbce695784fecc87123bd85430a79dc9d0072eda939f5893013282b374",
     "masked_file": "ustv-20260903-masked.html",
-    "masked_sha256": "123e5072a9f7e9b847a02ff6d324aa286b1ff887b0f9bc069ffe12b718a56c82"
+    "masked_sha256": "b929fdac9263412783a53513bcaf3d14508cd0aa5e44520a19c7a16659c937a8"
   }
 }
