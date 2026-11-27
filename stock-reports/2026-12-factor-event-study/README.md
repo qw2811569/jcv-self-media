@@ -10,7 +10,7 @@
 
 [判準](criteria.md) 附 P4 出處；[篩選規則](selection-rules.md) 先於掃描提交。只用公開資訊觀測站及歷史站、公司公告、證交所、櫃買的公開資料。每筆附原件網址、抓取時間、SHA-256 與路徑；若需用表單重查，也記表單欄位。原件存於 `candidates/raw/`。查詢範圍及缺口見[掃描紀錄](candidates/scan-notes.md)。
 
-從本目錄執行 `python3 propose-a.py --check` 可離線核對雜湊及重現排序。程式只複核來源檔案完整性和選例規則，原文仍須重讀。
+第二輪先提交[掃描計畫](scan-plan.md)。逐筆索引、已開原件及事件判定記於 `candidates/scan-log.jsonl`。從本目錄執行 `python3 propose-a.py` 可離線重建候選與提案；加 `--check` 可核對版控產物。執行 `python3 -m unittest test_propose_a.py` 驗日期、掛牌資格及證據時點。重跑程式不替人解讀原文，也不能證明沒有更早消息。
 
 ## 日後怎麼重算
 

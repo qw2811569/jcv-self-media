@@ -6,6 +6,7 @@ from datetime import date, datetime
 import hashlib
 import json
 from pathlib import Path
+import re
 from urllib.parse import urlparse
 
 BASE = Path(__file__).resolve().parent / 'candidates'
@@ -25,6 +26,83 @@ def add_three(day):
     return date(year, month + 1, min(day.day, calendar.monthrange(year, month + 1)[1]))
 
 
+def iso_day(value):
+    if not isinstance(value, str) or not re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}', value):
+        raise ValueError(f'date must be YYYY-MM-DD: {value!r}')
+    return date.fromisoformat(value)
+
+
+def validate_pool(pool):
+    ids, events = set(), set()
+    for row in pool:
+        day = iso_day(row['news_date'])
+        eligibility = row['eligibility']
+        listing = eligibility.get('listing_date')
+        if not isinstance(listing, str) or not re.fullmatch(r'[0-9]{8}', listing):
+            raise ValueError(f'invalid listing date: {row["id"]}')
+        listed = iso_day(f'{listing[:4]}-{listing[4:6]}-{listing[6:]}')
+        if listed > day or eligibility.get('instrument') != 'ordinary_share':
+            raise ValueError(f'not an ordinary share listed on event day: {row["id"]}')
+        event = (row['symbol'], day)
+        if not A_FIRST <= day <= A_LAST or event in events or row['id'] in ids:
+            raise ValueError(f'invalid or duplicate A event: {event}')
+        events.add(event)
+        ids.add(row['id'])
+
+
+def build_pool(log, checked):
+    announcements = {}
+    for row in log:
+        key = row['announcement_id']
+        if not key or key in announcements or row['verdict'] not in ('合格', '未達', '待查'):
+            raise ValueError(f'invalid or duplicate scan entry: {key}')
+        if not row['reason'] or not row['company'] or not row['symbol']:
+            raise ValueError(f'incomplete scan entry: {key}')
+        if row['date'] is not None:
+            iso_day(row['date'])
+        if row.get('path'):
+            verify_source(row, checked)
+        elif (row['sha256'] is not None or urlparse(row['url']).scheme != 'https'
+              or datetime.fromisoformat(row['retrieved_at']).utcoffset() is None):
+            raise ValueError(f'invalid scan provenance: {key}')
+        announcements[key] = row
+
+    pool = []
+    for row in announcements.values():
+        if row['kind'] != 'event':
+            continue
+        refs = [announcements[key] for key in row['evidence_ids']]
+        if (not refs or any(not ref.get('path') or ref['kind'] not in ('document', 'notice')
+                            or ref['symbol'] != row['symbol'] or ref['date'] is None
+                            or ref['date'] > row['date'] for ref in refs)
+                or not any(ref['date'] == row['date'] for ref in refs)):
+            raise ValueError(f'unverified or later event source: {row["announcement_id"]}')
+        item = {
+            'id': row['announcement_id'], 'symbol': row['symbol'], 'name': row['company'],
+            'news_date': row['date'], 'market': row['market'],
+            'criteria_met': row['criteria_met'], 'evidence_note': row['reason'],
+            'eligibility': row['eligibility'],
+            'sources': [{k: ref[k] for k in ('url', 'retrieved_at', 'path', 'sha256', 'method', 'form')
+                         if k in ref} | {'document_date': ref['date']} for ref in refs],
+            'evidence_ids': row['evidence_ids'], 'scan_verdict': row['verdict'],
+        }
+        marks = item['criteria_met']
+        if not marks or any(key not in FACTORS or not set(value) <= FACTORS[key]
+                            for key, value in marks.items()):
+            raise ValueError(f'invalid factor evidence: {item["id"]}')
+        complete = [f for f, fields in FACTORS.items() if set(marks.get(f, [])) == fields]
+        if (row['verdict'] == '合格') != bool(complete):
+            raise ValueError(f'inconsistent verdict: {item["id"]}')
+        item['factor'] = (complete or [f for f in FACTORS if f in marks])[0]
+        if row['verdict'] == '待查':
+            item['screening_blocker'] = row['reason']
+        if 'financial' in row:
+            item['financial'] = row['financial']
+        pool.append(item)
+    validate_pool(pool)
+    return sorted(pool, key=lambda x: (x['news_date'], x['symbol']))
+
+
 def verify_source(source, checked):
     if urlparse(source['url']).scheme != 'https':
         raise ValueError('non-HTTPS source')
@@ -41,16 +119,14 @@ def verify_source(source, checked):
 
 
 def propose(pool, legacy, holidays):
+    validate_pool(pool)
     windows = defaultdict(list)
     for row in legacy:
-        start = date.fromisoformat(row['date'])
+        start = iso_day(row['date'])
         windows[row['symbol']].append((start, add_three(start), row['id']))
-    used, counts, proposed = set(), Counter(), []
+    counts, proposed = Counter(), []
     for row in sorted(pool, key=lambda x: (x['news_date'], x['symbol'])):
-        symbol, day = row['symbol'], date.fromisoformat(row['news_date'])
-        if not A_FIRST <= day <= A_LAST or (symbol, day) in used:
-            raise ValueError(f'invalid or duplicate A event: {symbol} {day}')
-        used.add((symbol, day))
+        symbol, day = row['symbol'], iso_day(row['news_date'])
         evidence = row['criteria_met']
         if not evidence or any(key not in FACTORS
                                or not set(value) <= FACTORS[key]
@@ -89,26 +165,24 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true', help='compare against committed JSONL')
     args = parser.parse_args()
-    pool = load('a-pool.jsonl')
-    if not pool or len({row['id'] for row in pool}) != len(pool):
-        raise ValueError('empty pool or duplicate id')
     checked = {}
     support = json.loads((BASE / 'screening-inputs.json').read_text())
     for item in support['sources']:
         verify_source(item, checked)
-    for row in pool:
-        if not row['sources']:
-            raise ValueError(f"missing candidate source: {row['id']}")
-        for item in row['sources']:
-            verify_source(item, checked)
+    log = load('scan-log.jsonl')
+    pool = build_pool(log, checked)
+    if not pool:
+        raise ValueError('empty pool')
     result = propose(pool, load('exclusions-929.jsonl'), support['closed_dates'])
-    rendered = ''.join(json.dumps(row, ensure_ascii=False) + '\n' for row in result)
-    output = BASE / 'a-proposed.jsonl'
-    if args.check:
-        if output.read_bytes() != rendered.encode():
-            raise SystemExit('proposal differs; do not freeze')
-    else:
-        output.write_text(rendered, encoding='utf-8')
+    for name, rows in (('a-pool.jsonl', pool), ('a-proposed.jsonl', result)):
+        rendered = ''.join(json.dumps(row, ensure_ascii=False) + '\n' for row in rows).encode()
+        output = BASE / name
+        if args.check:
+            if output.read_bytes() != rendered:
+                raise SystemExit(f'{name} differs from scan log; do not freeze')
+        else:
+            output.write_bytes(rendered)
+    print(f'掃描紀錄：{len(log)} 列')
     for factor in FACTORS:
         rows = [row for row in result if row['factor'] == factor]
         print(f"{factor}: 池 {len(rows)}／入選 {sum(row['selected'] for row in rows)}")

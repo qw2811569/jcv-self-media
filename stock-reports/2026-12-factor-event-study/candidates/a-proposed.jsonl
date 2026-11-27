@@ -1,4 +1,9 @@
-{"id": "A-1303-20260911", "symbol": "1303", "news_date": "2026-09-11", "factor": "轉", "eligible_rank": null, "status": "proposed", "selected": false, "reason": "首曝未核：同一半年數字可能已在 8 月法人會議公開，較早原件不完整"}
+{"id": "A-6474-20260615", "symbol": "6474", "news_date": "2026-06-15", "factor": "轉", "eligible_rank": null, "status": "proposed", "selected": false, "reason": "判準未齊：T1、T2、T3"}
+{"id": "A-1909-20260812", "symbol": "1909", "news_date": "2026-08-12", "factor": "轉", "eligible_rank": null, "status": "proposed", "selected": false, "reason": "判準未齊：T1、T2、T3"}
+{"id": "A-3481-20260818", "symbol": "3481", "news_date": "2026-08-18", "factor": "轉", "eligible_rank": null, "status": "proposed", "selected": false, "reason": "判準未齊：T2、T3"}
+{"id": "A-1303-20260911", "symbol": "1303", "news_date": "2026-09-11", "factor": "轉", "eligible_rank": null, "status": "proposed", "selected": false, "reason": "法說第 7、11、12 頁支持銷售與組合改變，未拆新用途獲利；較早會議是否已公開仍待核。"}
+{"id": "A-2408-20260710", "symbol": "2408", "news_date": "2026-07-10", "factor": "缺", "eligible_rank": null, "status": "proposed", "selected": false, "reason": "與同股 E02 三曆月觀察窗重疊"}
+{"id": "A-2337-20260728", "symbol": "2337", "news_date": "2026-07-28", "factor": "缺", "eligible_rank": null, "status": "proposed", "selected": false, "reason": "判準未齊：S2"}
 {"id": "A-3037-20260728", "symbol": "3037", "news_date": "2026-07-28", "factor": "缺", "eligible_rank": null, "status": "proposed", "selected": false, "reason": "判準未齊：S1、S2"}
 {"id": "A-1326-20260709", "symbol": "1326", "news_date": "2026-07-09", "factor": "漲", "eligible_rank": null, "status": "proposed", "selected": false, "reason": "與同股 E16 三曆月觀察窗重疊"}
 {"id": "A-2344-20260806", "symbol": "2344", "news_date": "2026-08-06", "factor": "漲", "eligible_rank": 1, "status": "proposed", "selected": true, "reason": "依固定排序入選"}
@@ -6,13 +11,39 @@
 {"id": "A-1773-20260717", "symbol": "1773", "news_date": "2026-07-17", "factor": "財", "eligible_rank": 1, "status": "proposed", "selected": true, "reason": "依固定排序入選"}
 {"id": "A-3054-20260720", "symbol": "3054", "news_date": "2026-07-20", "factor": "財", "eligible_rank": null, "status": "proposed", "selected": false, "reason": "判準未齊：F2"}
 {"id": "A-3555-20260720", "symbol": "3555", "news_date": "2026-07-20", "factor": "財", "eligible_rank": 2, "status": "proposed", "selected": true, "reason": "依固定排序入選"}
-{"id": "A-2451-20260723", "symbol": "2451", "news_date": "2026-07-23", "factor": "財", "eligible_rank": 3, "status": "proposed", "selected": true, "reason": "依固定排序入選"}
-{"id": "A-3105-20260724", "symbol": "3105", "news_date": "2026-07-24", "factor": "財", "eligible_rank": 4, "status": "proposed", "selected": true, "reason": "依固定排序入選"}
-{"id": "A-3511-20260724", "symbol": "3511", "news_date": "2026-07-24", "factor": "財", "eligible_rank": null, "status": "proposed", "selected": false, "reason": "判準未齊：F2"}
-{"id": "A-4583-20260724", "symbol": "4583", "news_date": "2026-07-24", "factor": "財", "eligible_rank": null, "status": "proposed", "selected": false, "reason": "判準未齊：F2"}
-{"id": "A-6486-20260724", "symbol": "6486", "news_date": "2026-07-24", "factor": "財", "eligible_rank": null, "status": "proposed", "selected": false, "reason": "判準未齊：F2"}
+{"id": "A-3169-20260722", "symbol": "3169", "news_date": "2026-07-22", "factor": "財", "eligible_rank": 3, "status": "proposed", "selected": true, "reason": "依固定排序入選"}
+{"id": "A-2451-20260723", "symbol": "2451", "news_date": "2026-07-23", "factor": "財", "eligible_rank": 4, "status": "proposed", "selected": true, "reason": "依固定排序入選"}
+{"id": "A-3105-20260724", "symbol": "3105", "news_date": "2026-07-24", "factor": "財", "eligible_rank": 5, "status": "proposed", "selected": true, "reason": "依固定排序入選"}
+{"id": "A-3511-20260724", "symbol": "3511", "news_date": "2026-07-24", "factor": "財", "eligible_rank": null, "status": "proposed", "selected": false, "reason": "無日期且口徑一致的 Q1 個別原件；後來彙總不得補判"}
+{"id": "A-6486-20260724", "symbol": "6486", "news_date": "2026-07-24", "factor": "財", "eligible_rank": null, "status": "proposed", "selected": false, "reason": "無日期且口徑一致的 Q1 個別原件；後來彙總不得補判"}
 {"id": "A-6534-20260724", "symbol": "6534", "news_date": "2026-07-24", "factor": "財", "eligible_rank": null, "status": "proposed", "selected": false, "reason": "判準未齊：F2"}
-{"id": "A-5904-20260727", "symbol": "5904", "news_date": "2026-07-27", "factor": "財", "eligible_rank": null, "status": "proposed", "selected": false, "reason": "判準未齊：F2"}
-{"id": "A-6762-20260727", "symbol": "6762", "news_date": "2026-07-27", "factor": "財", "eligible_rank": 5, "status": "proposed", "selected": true, "reason": "依固定排序入選"}
-{"id": "A-6907-20260727", "symbol": "6907", "news_date": "2026-07-27", "factor": "財", "eligible_rank": 6, "status": "proposed", "selected": false, "reason": "排序在每因子前五名之後"}
-{"id": "A-2303-20260729", "symbol": "2303", "news_date": "2026-07-29", "factor": "財", "eligible_rank": 7, "status": "proposed", "selected": false, "reason": "排序在每因子前五名之後"}
+{"id": "A-4153-20260727", "symbol": "4153", "news_date": "2026-07-27", "factor": "財", "eligible_rank": 6, "status": "proposed", "selected": false, "reason": "排序在每因子前五名之後"}
+{"id": "A-6762-20260727", "symbol": "6762", "news_date": "2026-07-27", "factor": "財", "eligible_rank": null, "status": "proposed", "selected": false, "reason": "無日期且口徑一致的 Q1 個別原件；後來彙總不得補判"}
+{"id": "A-6907-20260727", "symbol": "6907", "news_date": "2026-07-27", "factor": "財", "eligible_rank": null, "status": "proposed", "selected": false, "reason": "無日期且口徑一致的 Q1 個別原件；後來彙總不得補判"}
+{"id": "A-2303-20260729", "symbol": "2303", "news_date": "2026-07-29", "factor": "財", "eligible_rank": null, "status": "proposed", "selected": false, "reason": "無日期且口徑一致的 Q1 個別原件；後來彙總不得補判"}
+{"id": "A-2342-20260730", "symbol": "2342", "news_date": "2026-07-30", "factor": "財", "eligible_rank": null, "status": "proposed", "selected": false, "reason": "無日期且口徑一致的 Q1 個別原件；後來彙總不得補判"}
+{"id": "A-2379-20260730", "symbol": "2379", "news_date": "2026-07-30", "factor": "財", "eligible_rank": null, "status": "proposed", "selected": false, "reason": "無日期且口徑一致的 Q1 個別原件；後來彙總不得補判"}
+{"id": "A-2439-20260730", "symbol": "2439", "news_date": "2026-07-30", "factor": "財", "eligible_rank": null, "status": "proposed", "selected": false, "reason": "無日期且口徑一致的 Q1 個別原件；後來彙總不得補判"}
+{"id": "A-3029-20260730", "symbol": "3029", "news_date": "2026-07-30", "factor": "財", "eligible_rank": null, "status": "proposed", "selected": false, "reason": "無日期且口徑一致的 Q1 個別原件；後來彙總不得補判"}
+{"id": "A-3257-20260730", "symbol": "3257", "news_date": "2026-07-30", "factor": "財", "eligible_rank": null, "status": "proposed", "selected": false, "reason": "無日期且口徑一致的 Q1 個別原件；後來彙總不得補判"}
+{"id": "A-3354-20260730", "symbol": "3354", "news_date": "2026-07-30", "factor": "財", "eligible_rank": null, "status": "proposed", "selected": false, "reason": "無日期且口徑一致的 Q1 個別原件；後來彙總不得補判"}
+{"id": "A-3707-20260730", "symbol": "3707", "news_date": "2026-07-30", "factor": "財", "eligible_rank": null, "status": "proposed", "selected": false, "reason": "無日期且口徑一致的 Q1 個別原件；後來彙總不得補判"}
+{"id": "A-4188-20260730", "symbol": "4188", "news_date": "2026-07-30", "factor": "財", "eligible_rank": null, "status": "proposed", "selected": false, "reason": "無日期且口徑一致的 Q1 個別原件；後來彙總不得補判"}
+{"id": "A-4968-20260730", "symbol": "4968", "news_date": "2026-07-30", "factor": "財", "eligible_rank": null, "status": "proposed", "selected": false, "reason": "無日期且口徑一致的 Q1 個別原件；後來彙總不得補判"}
+{"id": "A-4972-20260730", "symbol": "4972", "news_date": "2026-07-30", "factor": "財", "eligible_rank": null, "status": "proposed", "selected": false, "reason": "無日期且口徑一致的 Q1 個別原件；後來彙總不得補判"}
+{"id": "A-5469-20260730", "symbol": "5469", "news_date": "2026-07-30", "factor": "財", "eligible_rank": null, "status": "proposed", "selected": false, "reason": "無日期且口徑一致的 Q1 個別原件；後來彙總不得補判"}
+{"id": "A-6116-20260730", "symbol": "6116", "news_date": "2026-07-30", "factor": "財", "eligible_rank": null, "status": "proposed", "selected": false, "reason": "無日期且口徑一致的 Q1 個別原件；後來彙總不得補判"}
+{"id": "A-6153-20260730", "symbol": "6153", "news_date": "2026-07-30", "factor": "財", "eligible_rank": null, "status": "proposed", "selected": false, "reason": "無日期且口徑一致的 Q1 個別原件；後來彙總不得補判"}
+{"id": "A-6191-20260730", "symbol": "6191", "news_date": "2026-07-30", "factor": "財", "eligible_rank": null, "status": "proposed", "selected": false, "reason": "無日期且口徑一致的 Q1 個別原件；後來彙總不得補判"}
+{"id": "A-6730-20260730", "symbol": "6730", "news_date": "2026-07-30", "factor": "財", "eligible_rank": null, "status": "proposed", "selected": false, "reason": "無日期且口徑一致的 Q1 個別原件；後來彙總不得補判"}
+{"id": "A-6792-20260730", "symbol": "6792", "news_date": "2026-07-30", "factor": "財", "eligible_rank": null, "status": "proposed", "selected": false, "reason": "無日期且口徑一致的 Q1 個別原件；後來彙總不得補判"}
+{"id": "A-6799-20260730", "symbol": "6799", "news_date": "2026-07-30", "factor": "財", "eligible_rank": null, "status": "proposed", "selected": false, "reason": "無日期且口徑一致的 Q1 個別原件；後來彙總不得補判"}
+{"id": "A-6834-20260730", "symbol": "6834", "news_date": "2026-07-30", "factor": "財", "eligible_rank": null, "status": "proposed", "selected": false, "reason": "無日期且口徑一致的 Q1 個別原件；後來彙總不得補判"}
+{"id": "A-7769-20260730", "symbol": "7769", "news_date": "2026-07-30", "factor": "財", "eligible_rank": null, "status": "proposed", "selected": false, "reason": "無日期且口徑一致的 Q1 個別原件；後來彙總不得補判"}
+{"id": "A-8049-20260730", "symbol": "8049", "news_date": "2026-07-30", "factor": "財", "eligible_rank": null, "status": "proposed", "selected": false, "reason": "無日期且口徑一致的 Q1 個別原件；後來彙總不得補判"}
+{"id": "A-8080-20260730", "symbol": "8080", "news_date": "2026-07-30", "factor": "財", "eligible_rank": null, "status": "proposed", "selected": false, "reason": "無日期且口徑一致的 Q1 個別原件；後來彙總不得補判"}
+{"id": "A-8083-20260730", "symbol": "8083", "news_date": "2026-07-30", "factor": "財", "eligible_rank": null, "status": "proposed", "selected": false, "reason": "無日期且口徑一致的 Q1 個別原件；後來彙總不得補判"}
+{"id": "A-8110-20260730", "symbol": "8110", "news_date": "2026-07-30", "factor": "財", "eligible_rank": null, "status": "proposed", "selected": false, "reason": "無日期且口徑一致的 Q1 個別原件；後來彙總不得補判"}
+{"id": "A-8215-20260730", "symbol": "8215", "news_date": "2026-07-30", "factor": "財", "eligible_rank": null, "status": "proposed", "selected": false, "reason": "無日期且口徑一致的 Q1 個別原件；後來彙總不得補判"}
+{"id": "A-2408-20260805", "symbol": "2408", "news_date": "2026-08-05", "factor": "財", "eligible_rank": null, "status": "proposed", "selected": false, "reason": "無日期且口徑一致的 Q1 個別原件；後來彙總不得補判"}
+{"id": "A-1303-20260811", "symbol": "1303", "news_date": "2026-08-11", "factor": "財", "eligible_rank": null, "status": "proposed", "selected": false, "reason": "已有較早公布同季實績的線索，首曝待核"}
