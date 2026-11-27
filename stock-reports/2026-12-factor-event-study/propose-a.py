@@ -57,14 +57,21 @@ def minute(value):
     return datetime.fromisoformat(value)
 
 
-def observation_day(stamp, holidays):
+def provisional_baseline(stamp, holidays):
     when = minute(stamp)
     day = when.date()
-    if (when.hour, when.minute) >= (13, 30):
-        day += timedelta(days=1)
+    clock = (when.hour, when.minute)
+    note = None
+    if day.weekday() >= 5 or day.isoformat() in holidays:
+        note = '非交易日發布：12/02 待定'
+    elif clock > (13, 30):
+        return day.isoformat(), note
+    elif clock == (13, 30):
+        note = '13:30 整分：12/02 待定'
+    day -= timedelta(days=1)
     while day.weekday() >= 5 or day.isoformat() in holidays:
-        day += timedelta(days=1)
-    return day.isoformat()
+        day -= timedelta(days=1)
+    return day.isoformat(), note
 
 
 def build_pool(log, checked, group='A', holidays=()):
@@ -124,7 +131,9 @@ def build_pool(log, checked, group='A', holidays=()):
         item['info_basis'] = [{'announcement_id': key, 'published_at': known[key]['published_at'],
                                'source_type': known[key]['source_type'], 'url': known[key]['url'],
                                'basis': known[key]['publication_basis']} for key in timing]
-        item['provisional_start_date'] = observation_day(earliest, holidays) if earliest else None
+        base_date, base_note = provisional_baseline(earliest, holidays) if earliest else (None, None)
+        item['provisional_start_date'] = base_date
+        item['baseline_note'] = base_note
         marks = item['criteria_met']
         if not marks or any(key not in FACTORS or not set(value) <= FACTORS[key]
                             for key, value in marks.items()):
@@ -201,7 +210,7 @@ def propose(pool, legacy, holidays):
                          'selected': rank is not None and rank <= CAP, 'reason': reason})
         if 'info_available_at' in row:
             proposed[-1].update({key: row[key] for key in (
-                'info_available_at', 'info_basis', 'provisional_start_date')})
+                'info_available_at', 'info_basis', 'provisional_start_date', 'baseline_note')})
     return sorted(proposed, key=lambda x: (list(FACTORS).index(x['factor']),
                                            x['news_date'], x['symbol']))
 

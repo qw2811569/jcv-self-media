@@ -52,21 +52,31 @@ class ProposalTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'later event source'):
                 API['build_pool'](mutated, {})
 
-    def test_publication_minute_and_next_market_day(self):
-        start = API['observation_day']
-        self.assertEqual('2026-09-24', start('2026-09-24T13:29+08:00', ()))
-        for value in ('2026-09-24T13:30+08:00', '2026-09-26T08:00+08:00'):
-            self.assertEqual('2026-09-29', start(value, {'2026-09-25', '2026-09-28'}))
+    def test_publication_minute_and_previous_completed_close(self):
+        baseline = API['provisional_baseline']
+        holidays = {'2026-09-25', '2026-09-28'}
+        for value, expected in (
+            ('2026-09-24T13:29+08:00', ('2026-09-23', None)),
+            ('2026-09-24T13:30+08:00', ('2026-09-23', '13:30 整分：12/02 待定')),
+            ('2026-09-24T13:31+08:00', ('2026-09-24', None)),
+            ('2026-09-26T08:00+08:00', ('2026-09-24', '非交易日發布：12/02 待定')),
+            ('2026-09-28T15:00+08:00', ('2026-09-24', '非交易日發布：12/02 待定')),
+            ('2026-09-29T08:00+08:00', ('2026-09-24', None)),
+        ):
+            with self.subTest(stamp=value):
+                self.assertEqual(expected, baseline(value, holidays))
         for value in ('2026-09-24T13:30Z', '2026-09-24T13:30:00+08:00', '2026-09-24'):
             with self.assertRaises(ValueError):
-                start(value, ())
+                baseline(value, ())
 
     def test_time_checked_and_source_bound(self):
         proposal = {r['symbol']: r for r in API['load']('a-proposed.jsonl')}
         self.assertIsNone(proposal['2344']['info_available_at'])
+        self.assertIsNone(proposal['2344']['provisional_start_date'])
         self.assertFalse(proposal['2344']['selected'])
         acq = next(r for r in API['load']('b-pool.jsonl') if r['id'] == 'B-2344-20260916')
         self.assertEqual('2026-09-16T21:05+08:00', acq['info_available_at'])
+        self.assertEqual('2026-09-16', acq['provisional_start_date'])
         self.assertEqual({'公告', '媒體'}, {ref['source_type'] for ref in acq['info_basis']})
         self.assertNotIn('selected', acq)
 
