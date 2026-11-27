@@ -47,6 +47,26 @@ class ProposalTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'later event source'):
                 API['build_pool'](mutated, {})
 
+    def test_half_year_disclosure_and_recovered_quarter_are_ranked(self):
+        cases = {row['id']: row for row in API['load']('a-pool.jsonl')}
+        proposal = {row['id']: row for row in API['load']('a-proposed.jsonl')}
+        for key, previous, half, quarter, expected_selected in (
+            ('A-2459-20260715', 186277, 406714, 220437, True),
+            ('A-3264-20260723', 1096525, 2473880, 1377355, False),
+        ):
+            with self.subTest(key=key):
+                event = cases[key]
+                self.assertEqual(['F1', 'F2'], event['criteria_met']['財'])
+                self.assertEqual(
+                    (previous, half, quarter),
+                    tuple(event['financial'][field] for field in (
+                        'q1_op_income', 'h1_op_income', 'q2_op_income')))
+                self.assertEqual({'2026-05-08', '2026-07-15'} if expected_selected
+                                 else {'2026-04-30', '2026-07-23'},
+                                 {source['document_date'] for source in event['sources']})
+                self.assertEqual(expected_selected, proposal[key]['selected'])
+                self.assertIsNotNone(proposal[key]['eligible_rank'])
+
 
 if __name__ == '__main__':
     unittest.main()
