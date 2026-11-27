@@ -1,8 +1,8 @@
-"""Replay the RS-72 A proposal without network or price inputs."""
+"""Replay both RS-72 pools and the A proposal without network or price inputs."""
 import argparse
 import calendar
 from collections import Counter, defaultdict
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 import hashlib
 import json
 from pathlib import Path
@@ -13,6 +13,7 @@ BASE = Path(__file__).resolve().parent / 'candidates'
 FACTORS = {'轉': {'T1', 'T2', 'T3'}, '缺': {'S1', 'S2'},
            '漲': {'P1', 'P2'}, '財': {'F1', 'F2'}}
 A_FIRST, A_LAST = date(2026, 6, 1), date(2026, 9, 11)
+B_FIRST, B_LAST = date(2026, 9, 12), date(2026, 11, 27)
 CAP = 5
 COUNTEREXAMPLES = {'2317', '2382'}
 
@@ -32,7 +33,7 @@ def iso_day(value):
     return date.fromisoformat(value)
 
 
-def validate_pool(pool):
+def validate_pool(pool, first=A_FIRST, last=A_LAST):
     ids, events = set(), set()
     for row in pool:
         day = iso_day(row['news_date'])
@@ -44,13 +45,31 @@ def validate_pool(pool):
         if listed > day or eligibility.get('instrument') != 'ordinary_share':
             raise ValueError(f'not an ordinary share listed on event day: {row["id"]}')
         event = (row['symbol'], day)
-        if not A_FIRST <= day <= A_LAST or event in events or row['id'] in ids:
-            raise ValueError(f'invalid or duplicate A event: {event}')
+        if not first <= day <= last or event in events or row['id'] in ids:
+            raise ValueError(f'invalid or duplicate event: {event}')
         events.add(event)
         ids.add(row['id'])
 
 
-def build_pool(log, checked):
+def minute(value):
+    if not isinstance(value, str) or not re.fullmatch(r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}\+08:00', value):
+        raise ValueError(f'invalid Asia/Taipei publication minute: {value!r}')
+    return datetime.fromisoformat(value)
+
+
+def observation_day(stamp, holidays):
+    when = minute(stamp)
+    day = when.date()
+    if (when.hour, when.minute) >= (13, 30):
+        day += timedelta(days=1)
+    while day.weekday() >= 5 or day.isoformat() in holidays:
+        day += timedelta(days=1)
+    return day.isoformat()
+
+
+def build_pool(log, checked, group='A', holidays=()):
+    windows = {'A': (A_FIRST, A_LAST), 'B': (B_FIRST, B_LAST)}
+    first, last = windows[group]
     announcements = {}
     for row in log:
         key = row['announcement_id']
@@ -58,8 +77,14 @@ def build_pool(log, checked):
             raise ValueError(f'invalid or duplicate scan entry: {key}')
         if not row['reason'] or not row['company'] or not row['symbol']:
             raise ValueError(f'incomplete scan entry: {key}')
+        if row.get('source_type') not in ('公告', '法說', '媒體'):
+            raise ValueError(f'invalid source type: {key}')
         if row['date'] is not None:
             iso_day(row['date'])
+        if row.get('published_at') is not None:
+            if (minute(row['published_at']).date().isoformat() != row['date']
+                    or not row.get('publication_basis') or not row.get('path')):
+                raise ValueError(f'invalid publication evidence: {key}')
         if row.get('path'):
             verify_source(row, checked)
         elif (row['sha256'] is not None or urlparse(row['url']).scheme != 'https'
@@ -69,7 +94,7 @@ def build_pool(log, checked):
 
     pool = []
     for row in announcements.values():
-        if row['kind'] != 'event':
+        if row['kind'] != 'event' or row.get('group', 'A') != group:
             continue
         refs = [announcements[key] for key in row['evidence_ids']]
         if (not refs or any(not ref.get('path') or ref['kind'] not in ('document', 'notice')
@@ -86,6 +111,20 @@ def build_pool(log, checked):
                          if k in ref} | {'document_date': ref['date']} for ref in refs],
             'evidence_ids': row['evidence_ids'], 'scan_verdict': row['verdict'],
         }
+        timing = row['time_evidence_ids']
+        known = {ref['announcement_id']: ref for ref in refs}
+        if len(timing) != len(set(timing)) or any(
+            key not in known or known[key].get('published_at') is None for key in timing
+        ):
+            raise ValueError(f'invalid timing references: {item["id"]}')
+        earliest = min((known[key]['published_at'] for key in timing), default=None)
+        if earliest is not None and minute(earliest).date().isoformat() != item['news_date']:
+            raise ValueError(f'earliest publication does not match event day: {item["id"]}')
+        item['info_available_at'] = earliest
+        item['info_basis'] = [{'announcement_id': key, 'published_at': known[key]['published_at'],
+                               'source_type': known[key]['source_type'], 'url': known[key]['url'],
+                               'basis': known[key]['publication_basis']} for key in timing]
+        item['provisional_start_date'] = observation_day(earliest, holidays) if earliest else None
         marks = item['criteria_met']
         if not marks or any(key not in FACTORS or not set(value) <= FACTORS[key]
                             for key, value in marks.items()):
@@ -96,10 +135,13 @@ def build_pool(log, checked):
         item['factor'] = (complete or [f for f in FACTORS if f in marks])[0]
         if row['verdict'] == '待查':
             item['screening_blocker'] = row['reason']
+        if earliest is None:
+            item['timing_limit'] = row['timing_limit']
+            item.setdefault('screening_blocker', row['timing_limit'])
         if 'financial' in row:
             item['financial'] = row['financial']
         pool.append(item)
-    validate_pool(pool)
+    validate_pool(pool, first, last)
     return sorted(pool, key=lambda x: (x['news_date'], x['symbol']))
 
 
@@ -144,7 +186,7 @@ def propose(pool, legacy, holidays):
             reason = row['screening_blocker']
         elif overlap:
             reason = f'與同股 {overlap} 三曆月觀察窗重疊'
-        elif day.weekday() >= 5 or day.isoformat() in holidays:
+        elif 'info_available_at' not in row and (day.weekday() >= 5 or day.isoformat() in holidays):
             reason = '休市，無消息日收盤基準'
         elif not full:
             missing = '、'.join(sorted(FACTORS[factor] - set(evidence[factor])))
@@ -157,6 +199,9 @@ def propose(pool, legacy, holidays):
         proposed.append({'id': row['id'], 'symbol': symbol, 'news_date': day.isoformat(),
                          'factor': factor, 'eligible_rank': rank, 'status': 'proposed',
                          'selected': rank is not None and rank <= CAP, 'reason': reason})
+        if 'info_available_at' in row:
+            proposed[-1].update({key: row[key] for key in (
+                'info_available_at', 'info_basis', 'provisional_start_date')})
     return sorted(proposed, key=lambda x: (list(FACTORS).index(x['factor']),
                                            x['news_date'], x['symbol']))
 
@@ -170,11 +215,15 @@ def main():
     for item in support['sources']:
         verify_source(item, checked)
     log = load('scan-log.jsonl')
-    pool = build_pool(log, checked)
+    schedule = json.loads((BASE / 'raw' / 'calendar-2026.json').read_text())
+    holidays = {row[0] for row in schedule['data']
+                if '2026-06-01' <= row[0] <= '2026-12-11'}
+    pool = build_pool(log, checked, 'A', holidays)
+    b_pool = build_pool(log, checked, 'B', holidays)
     if not pool:
         raise ValueError('empty pool')
-    result = propose(pool, load('exclusions-929.jsonl'), support['closed_dates'])
-    for name, rows in (('a-pool.jsonl', pool), ('a-proposed.jsonl', result)):
+    result = propose(pool, load('exclusions-929.jsonl'), holidays)
+    for name, rows in (('a-pool.jsonl', pool), ('a-proposed.jsonl', result), ('b-pool.jsonl', b_pool)):
         rendered = ''.join(json.dumps(row, ensure_ascii=False) + '\n' for row in rows).encode()
         output = BASE / name
         if args.check:
@@ -186,6 +235,7 @@ def main():
     for factor in FACTORS:
         rows = [row for row in result if row['factor'] == factor]
         print(f"{factor}: 池 {len(rows)}／入選 {sum(row['selected'] for row in rows)}")
+    print('B 組候選：' + '／'.join(f'{f} {sum(r["factor"] == f for r in b_pool)}' for f in FACTORS))
     print(f'原件 SHA-256 通過：{len(checked)} 件')
 
 

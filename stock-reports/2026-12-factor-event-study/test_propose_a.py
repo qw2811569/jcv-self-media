@@ -1,5 +1,6 @@
 """Regression tests for local scan replay and listing eligibility."""
 import copy
+import json
 from pathlib import Path
 import runpy
 import unittest
@@ -36,16 +37,38 @@ class ProposalTests(unittest.TestCase):
 
     def test_scan_pool_replay_and_source_date_guard(self):
         log = API['load']('scan-log.jsonl')
-        pool = API['build_pool'](log, {})
+        schedule = json.loads((Path(__file__).parent / 'candidates/raw/calendar-2026.json').read_text())
+        holidays = {r[0] for r in schedule['data']}
+        pool = API['build_pool'](log, {}, 'A', holidays)
         self.assertEqual(API['load']('a-pool.jsonl'), pool)
+        self.assertEqual(API['load']('b-pool.jsonl'), API['build_pool'](log, {}, 'B', holidays))
         entry = next(r for r in log if r['kind'] == 'event' and r['symbol'] == '1773')
         refs = {r['announcement_id']: r for r in log if r['announcement_id'] in entry['evidence_ids']}
         cases = [entry, *refs.values()]
         for bad_date in ('2026-12-01', None):
             mutated = copy.deepcopy(cases)
-            mutated[-1]['date'] = bad_date
+            prior = next(row for row in mutated[1:] if row['date'] < entry['date'])
+            prior.update(date=bad_date, published_at=None)
             with self.assertRaisesRegex(ValueError, 'later event source'):
                 API['build_pool'](mutated, {})
+
+    def test_publication_minute_and_next_market_day(self):
+        start = API['observation_day']
+        self.assertEqual('2026-09-24', start('2026-09-24T13:29+08:00', ()))
+        for value in ('2026-09-24T13:30+08:00', '2026-09-26T08:00+08:00'):
+            self.assertEqual('2026-09-29', start(value, {'2026-09-25', '2026-09-28'}))
+        for value in ('2026-09-24T13:30Z', '2026-09-24T13:30:00+08:00', '2026-09-24'):
+            with self.assertRaises(ValueError):
+                start(value, ())
+
+    def test_time_checked_and_source_bound(self):
+        proposal = {r['symbol']: r for r in API['load']('a-proposed.jsonl')}
+        self.assertIsNone(proposal['2344']['info_available_at'])
+        self.assertFalse(proposal['2344']['selected'])
+        acq = next(r for r in API['load']('b-pool.jsonl') if r['id'] == 'B-2344-20260916')
+        self.assertEqual('2026-09-16T21:05+08:00', acq['info_available_at'])
+        self.assertEqual({'公告', '媒體'}, {ref['source_type'] for ref in acq['info_basis']})
+        self.assertNotIn('selected', acq)
 
     def test_half_year_disclosure_and_recovered_quarter_are_ranked(self):
         cases = {row['id']: row for row in API['load']('a-pool.jsonl')}
