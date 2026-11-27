@@ -1,0 +1,26 @@
+{
+  "status": "APPROVED_MASKED_SOURCE_RS71",
+  "authority": "RS-71 施工單比照 R105 D14；本人 2026-11-27 經 MacBook Home Assistant 轉達",
+  "mask_script_sha256": "7595e8921e8bd413c830cd27164597e20e23f12a8455032cc1a658e8ab07e1f8",
+  "review_sha256": "44afac4b79961e8f301d6fbe5abd1ff9ed6726c28d481815087e9aede64bcb69",
+  "verifier_sha256": "5a1c8b6d557a73be2947b38228b45a07435c098a9f49dd590782c076e375e2f7",
+  "source": {
+    "file": "market-wide/raw-new/kgi-h1-results.html",
+    "previous_blob": "341aedc94c3bc74a0a4545d782f075ef030641c2",
+    "previous_sha256": "231a1c3e31da403b7d8dbe354f912ece532182068065df3fe7cb50e75d32377e",
+    "previous_bytes": 80201,
+    "masked_sha256": "ba3aa6ad472c283316023727eeb7cc9c17af6c2fc7369956299271ded0649427",
+    "masked_bytes": 80106,
+    "masked_lines": [
+      120
+    ],
+    "mask": "[MASKED-CSRF]"
+  },
+  "research_fields_unchanged": {
+    "h1_eps": 1.64,
+    "h1_common_bps_twd": 26.71,
+    "h1_net_profit_twd_100m": 284.4,
+    "h1_attributable_profit_twd_thousands": 28440126,
+    "life_csm_twd_100m": 2436
+  }
+}
