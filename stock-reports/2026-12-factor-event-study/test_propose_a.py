@@ -74,11 +74,16 @@ class ProposalTests(unittest.TestCase):
         self.assertIsNone(proposal['2344']['info_available_at'])
         self.assertIsNone(proposal['2344']['provisional_start_date'])
         self.assertFalse(proposal['2344']['selected'])
-        acq = next(r for r in API['load']('b-pool.jsonl') if r['id'] == 'B-2344-20260916')
-        self.assertEqual('2026-09-16T21:05+08:00', acq['info_available_at'])
-        self.assertEqual('2026-09-16', acq['provisional_start_date'])
-        self.assertEqual(['公告'], [s['source_type'] for f in acq['info_basis'] for s in f['sources']])
+        b_pool = {r['id']: r for r in API['load']('b-pool.jsonl')}
+        acq = b_pool['B-2344-20260916']
+        # 擬收購沒有 T1–T3：必要事實不齊，時間與基準日留空。
+        self.assertIsNone(acq['info_available_at'])
+        self.assertIsNone(acq['provisional_start_date'])
+        self.assertEqual(['必要事實未列：T1', '必要事實未列：T2', '必要事實未列：T3'], acq['missing_facts'])
         self.assertNotIn('selected', acq)
+        later = b_pool['B-2344-20261103']
+        self.assertEqual('2026-11-03T15:13+08:00', later['info_available_at'])
+        self.assertTrue(all(s['url'].startswith('https://') for f in later['info_basis'] for s in f['sources']))
 
     def test_half_year_disclosure_and_recovered_quarter_are_ranked(self):
         cases = {row['id']: row for row in API['load']('a-pool.jsonl')}
@@ -131,15 +136,15 @@ class RequiredFactTimingTests(unittest.TestCase):
 
     def test_one_fact_many_sources_takes_earliest(self):
         rows = [doc('a', '2026-07-28', '2026-07-28T17:06+08:00'), doc('b', '2026-07-28', '2026-07-28T16:00+08:00'),
-                event('A-9999-20260728', '2026-07-28', [{'fact': 'Q2', 'alternatives': [['a'], ['b']]}], ['a', 'b'])]
+                event('A-9999-20260728', '2026-07-28', [{'fact': 'Q2', 'covers': ['本季實績', '前季同口徑基期'], 'alternatives': [['a'], ['b']]}], ['a', 'b'])]
         item = self.build(rows)[0]
         self.assertEqual('2026-07-28T16:00+08:00', item['info_available_at'])
         self.assertEqual('2026-07-28', item['provisional_start_date'])
 
     def test_last_required_fact_sets_the_minute(self):
         rows = [doc('q2', '2026-07-28', '2026-07-28T13:00+08:00'), doc('q1', '2026-07-28', '2026-07-28T17:06+08:00'),
-                event('A-9999-20260728', '2026-07-28', [{'fact': 'Q2', 'alternatives': [['q2']]},
-                                                        {'fact': 'Q1', 'alternatives': [['q1']]}], ['q2', 'q1'])]
+                event('A-9999-20260728', '2026-07-28', [{'fact': 'Q2', 'covers': ['本季實績'], 'alternatives': [['q2']]},
+                                                        {'fact': 'Q1', 'covers': ['前季同口徑基期'], 'alternatives': [['q1']]}], ['q2', 'q1'])]
         item = self.build(rows)[0]
         self.assertEqual('2026-07-28T17:06+08:00', item['info_available_at'])
         self.assertEqual('2026-07-28', item['provisional_start_date'])
@@ -147,13 +152,13 @@ class RequiredFactTimingTests(unittest.TestCase):
 
     def test_conjoined_sources_wait_for_every_document(self):
         rows = [doc('h1', '2026-07-28', '2026-07-28T20:16+08:00'), doc('m9', '2026-07-28', '2026-07-28T09:00+08:00'),
-                event('A-9999-20260728', '2026-07-28', [{'fact': 'Q3', 'alternatives': [['m9', 'h1']]}], ['h1', 'm9'])]
+                event('A-9999-20260728', '2026-07-28', [{'fact': 'Q3', 'covers': ['本季實績', '前季同口徑基期'], 'alternatives': [['m9', 'h1']]}], ['h1', 'm9'])]
         self.assertEqual('2026-07-28T20:16+08:00', self.build(rows)[0]['info_available_at'])
 
     def test_missing_or_update_only_minute_leaves_time_blank(self):
         rows = [doc('q2', '2026-07-28', '2026-07-28T13:00+08:00'), doc('upd', '2026-07-28', None),
-                event('A-9999-20260728', '2026-07-28', [{'fact': 'Q2', 'alternatives': [['q2']]},
-                                                        {'fact': 'Q1', 'alternatives': [['upd']]}], ['q2', 'upd'])]
+                event('A-9999-20260728', '2026-07-28', [{'fact': 'Q2', 'covers': ['本季實績'], 'alternatives': [['q2']]},
+                                                        {'fact': 'Q1', 'covers': ['前季同口徑基期'], 'alternatives': [['upd']]}], ['q2', 'upd'])]
         item = self.build(rows)[0]
         self.assertIsNone(item['info_available_at'])
         self.assertIsNone(item['provisional_start_date'])
@@ -164,15 +169,15 @@ class RequiredFactTimingTests(unittest.TestCase):
 
     def test_later_original_cannot_backfill_or_leave_evidence(self):
         late = [doc('late', '2026-07-29', '2026-07-29T09:00+08:00'),
-                event('A-9999-20260728', '2026-07-28', [{'fact': 'Q2', 'alternatives': [['late']]}], ['late'])]
+                event('A-9999-20260728', '2026-07-28', [{'fact': 'Q2', 'covers': ['本季實績', '前季同口徑基期'], 'alternatives': [['late']]}], ['late'])]
         with self.assertRaisesRegex(ValueError, 'later event source'):
             self.build(late)
         outside = [doc('a', '2026-07-28', '2026-07-28T17:00+08:00'),
-                   event('A-9999-20260728', '2026-07-28', [{'fact': 'Q2', 'alternatives': [['zzz']]}], ['a'])]
+                   event('A-9999-20260728', '2026-07-28', [{'fact': 'Q2', 'covers': ['本季實績', '前季同口徑基期'], 'alternatives': [['zzz']]}], ['a'])]
         with self.assertRaisesRegex(ValueError, 'outside evidence'):
             self.build(outside)
         legacy = [doc('a', '2026-07-28', '2026-07-28T17:00+08:00'),
-                  event('A-9999-20260728', '2026-07-28', [{'fact': 'Q2', 'alternatives': [['a']]}], ['a'])]
+                  event('A-9999-20260728', '2026-07-28', [{'fact': 'Q2', 'covers': ['本季實績', '前季同口徑基期'], 'alternatives': [['a']]}], ['a'])]
         legacy[1]['time_evidence_ids'] = ['a']
         with self.assertRaisesRegex(ValueError, 'legacy timing'):
             self.build(legacy)
@@ -180,7 +185,8 @@ class RequiredFactTimingTests(unittest.TestCase):
     def test_cross_day_boundary_groups_by_completion_day(self):
         early = doc('q1', '2026-09-11', '2026-09-11T15:00+08:00')
         late = doc('q2', '2026-09-12', '2026-09-12T10:00+08:00')
-        facts = [{'fact': 'Q1', 'alternatives': [['q1']]}, {'fact': 'Q2', 'alternatives': [['q2']]}]
+        facts = [{'fact': 'Q1', 'covers': ['前季同口徑基期'], 'alternatives': [['q1']]},
+                 {'fact': 'Q2', 'covers': ['本季實績'], 'alternatives': [['q2']]}]
         wrong = [early, late, event('A-9999-20260911', '2026-09-11', facts, ['q1', 'q2'])]
         with self.assertRaises(ValueError):
             self.build(wrong)
@@ -190,6 +196,112 @@ class RequiredFactTimingTests(unittest.TestCase):
         self.assertEqual('2026-09-11', item['provisional_start_date'])
         self.assertEqual('非交易日發布：12/02 待定', item['baseline_note'])
         self.assertEqual([], self.build(right, 'A'))
+
+    def test_whole_fact_unlisted_leaves_time_blank(self):
+        rows = [doc('q2', '2026-07-28', '2026-07-28T13:00+08:00'),
+                event('A-9999-20260728', '2026-07-28',
+                      [{'fact': 'Q2', 'covers': ['本季實績'], 'alternatives': [['q2']]}], ['q2'])]
+        item = self.build(rows)[0]
+        self.assertIsNone(item['info_available_at'])
+        self.assertIsNone(item['provisional_start_date'])
+        self.assertEqual(['必要事實未列：前季同口徑基期'], item['missing_facts'])
+        ranked = API['propose']([item], [], HOLIDAYS)[0]
+        self.assertFalse(ranked['selected'])
+        self.assertIsNone(ranked['eligible_rank'])
+        for covers in (None, ['T1'], ['基期']):
+            bad = copy.deepcopy(rows)
+            bad[1]['required_facts'][0]['covers'] = covers
+            with self.subTest(covers=covers), self.assertRaisesRegex(ValueError, 'covers'):
+                self.build(bad)
+
+    def test_pending_event_must_list_missing_evidence(self):
+        facts = [{'fact': 'Q2', 'covers': ['本季實績', '前季同口徑基期'], 'alternatives': [['q2']]}]
+        rows = [doc('q2', '2026-07-28', '2026-07-28T13:00+08:00'),
+                event('A-9999-20260728', '2026-07-28', facts, ['q2'])]
+        rows[1].update(verdict='待查', criteria_met={'財': []})
+        with self.assertRaisesRegex(ValueError, 'must list missing evidence'):
+            self.build(rows)
+        rows[1]['missing_evidence'] = ['前季同口徑基期：未核同口徑']
+        item = self.build(rows)[0]
+        self.assertIsNone(item['info_available_at'])
+        self.assertEqual(['前季同口徑基期：未核同口徑'], item['missing_facts'])
+        rows[1].update(verdict='合格', criteria_met={'財': ['F1', 'F2']})
+        with self.assertRaisesRegex(ValueError, 'only pending'):
+            self.build(rows)
+
+
+def real_inputs():
+    log = API['load']('scan-log.jsonl')
+    schedule = json.loads((Path(__file__).parent / 'candidates/raw/calendar-2026.json').read_text())
+    return log, {r[0] for r in schedule['data']}
+
+
+class MissingEvidenceTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.log, cls.holidays = real_inputs()
+        cls.legacy = API['load']('exclusions-929.jsonl')
+
+    def rerun(self, log):
+        pool = API['build_pool'](log, {}, 'A', self.holidays)
+        return {r['id']: r for r in pool}, {r['id']: r for r in API['propose'](pool, self.legacy, self.holidays)}
+
+    def test_removing_base_keeps_f1_f2_but_blocks_selection(self):
+        key = 'A-2637-20260703'
+        base = ['sii-2637-20260511-165101-1', 'sii-2637-20260407-163355-1']
+        drop_fact, drop_docs, no_minute = (copy.deepcopy(self.log) for _ in range(3))
+        for log in (drop_fact, drop_docs):
+            row = next(r for r in log if r['announcement_id'] == key)
+            row['required_facts'] = [f for f in row['required_facts'] if '前季同口徑基期' not in f['covers']]
+            if log is drop_docs:
+                row['evidence_ids'] = [k for k in row['evidence_ids'] if k not in base]
+        for row in no_minute:
+            if row['announcement_id'] in base:
+                row['published_at'] = None
+        for name, log in (('整項未列', drop_fact), ('連原件一起移除', drop_docs), ('基期無分鐘', no_minute)):
+            with self.subTest(case=name):
+                pool, proposal = self.rerun(log)
+                self.assertEqual(['F1', 'F2'], pool[key]['criteria_met']['財'])
+                self.assertIsNone(pool[key]['info_available_at'])
+                self.assertIsNone(pool[key]['provisional_start_date'])
+                self.assertTrue(any('基期' in m for m in pool[key]['missing_facts']))
+                self.assertFalse(proposal[key]['selected'])
+                self.assertIsNone(proposal[key]['eligible_rank'])
+                top = sorted((r for r in proposal.values() if r['selected'] and r['factor'] == '財'),
+                             key=lambda r: r['eligible_rank'])
+                self.assertEqual(['1909', '6581', '9910', '4105', '6164'], [r['symbol'] for r in top])
+
+    def test_pending_rows_are_blank_and_list_missing_evidence(self):
+        pool = {r['id']: r for r in API['load']('a-pool.jsonl')}
+        proposal = {r['id']: r for r in API['load']('a-proposed.jsonl')}
+        silicon = pool['A-3511-20260724']
+        self.assertIsNone(silicon['info_available_at'])
+        self.assertIsNone(silicon['provisional_start_date'])
+        self.assertEqual([], silicon['info_basis'])
+        self.assertIn('otc-3511-20260424-150943-2', silicon['missing_facts'][0])
+        self.assertIn('必要事實未列：前季同口徑基期', silicon['missing_facts'])
+        pending = [r for r in pool.values() if r['factor'] == '財' and r['scan_verdict'] == '待查']
+        self.assertEqual(32, len(pending))  # 第四輪 31 筆 + 第五輪長盛 3492
+        for row in pending:
+            with self.subTest(id=row['id']):
+                self.assertIsNone(row['info_available_at'])
+                self.assertIsNone(row['provisional_start_date'])
+                self.assertTrue(row['missing_facts'])
+                self.assertFalse(proposal[row['id']]['selected'])
+                self.assertIsNone(proposal[row['id']]['eligible_rank'])
+        bad = copy.deepcopy(self.log)
+        next(r for r in bad if r['announcement_id'] == 'A-3511-20260724').pop('missing_evidence')
+        with self.assertRaisesRegex(ValueError, 'must list missing evidence'):
+            API['build_pool'](bad, {}, 'A', self.holidays)
+
+    def test_every_timed_event_has_all_required_roles(self):
+        for name in ('a-pool.jsonl', 'b-pool.jsonl'):
+            for row in API['load'](name):
+                if row['info_available_at'] is None:
+                    self.assertTrue(row.get('missing_facts') or row.get('timing_limit'), row['id'])
+                else:
+                    self.assertNotIn('missing_facts', row)
+                    self.assertEqual(row['news_date'], row['info_available_at'][:10])
 
 
 class FinancialReviewTests(unittest.TestCase):
@@ -224,6 +336,43 @@ class FinancialReviewTests(unittest.TestCase):
         self.assertEqual([('1111', None), ('2637', 1), ('6164', 2)],
                          [(r['symbol'], r['eligible_rank']) for r in result])
 
+    def test_round_five_sweep_covers_same_class_notices(self):
+        log = API['load']('scan-log.jsonl')
+        matched, unreviewed = API['financial_sweep'](log)
+        self.assertEqual([], unreviewed)
+        r5 = {r['announcement_id']: r for r in log if 'r5_financial_review' in r}
+        self.assertEqual(22, len(r5))
+        self.assertTrue(set(r5) <= set(matched))
+        for key, row in r5.items():
+            with self.subTest(key=key):
+                self.assertTrue(row['path'].startswith('raw/r5-'))
+                self.assertRegex(row['r5_financial_review']['previous_reason'], '未開原件|須補原件')
+        upchi = r5['otc-6123-20260721-145312-1']
+        self.assertEqual('未達', upchi['r5_financial_review']['previous_verdict'])
+        self.assertEqual('2026-07-21T14:53+08:00', upchi['published_at'])
+        bad = copy.deepcopy(log)
+        row = next(r for r in bad if r['announcement_id'] == 'otc-6123-20260721-145312-1')
+        for k in ('path', 'r5_financial_review'):
+            row.pop(k)
+        self.assertEqual(['otc-6123-20260721-145312-1'], API['financial_sweep'](bad)[1])
+
+    def test_round_five_events_and_coverage_limit(self):
+        pool = {r['id']: r for r in API['load']('a-pool.jsonl')}
+        proposal = {r['id']: r for r in API['load']('a-proposed.jsonl')}
+        upchi = pool['A-6123-20260721']
+        self.assertEqual(['F1'], upchi['criteria_met']['財'])
+        self.assertEqual((59321, 58938), (upchi['financial']['q1_op_income'], upchi['financial']['q2_op_income']))
+        self.assertEqual('判準未齊：F2', proposal['A-6123-20260721']['reason'])
+        array = proposal['A-3664-20260813']
+        self.assertEqual((36, False), (array['eligible_rank'], array['selected']))
+        self.assertEqual('2026-08-13T17:59+08:00', array['info_available_at'])
+        self.assertEqual(11728, pool['A-3664-20260813']['financial']['q2_op_income'])
+        self.assertIsNone(pool['A-3492-20260813']['info_available_at'])
+        last_selected = max(r['news_date'] for r in proposal.values() if r['selected'])
+        unopened = API['unopened_q2_reports'](API['load']('scan-log.jsonl'))
+        self.assertEqual(140, len(unopened))
+        self.assertGreater(unopened[0], last_selected)
+
     def test_b_group_rejudged_on_last_fact(self):
         pool = {r['id']: r for r in API['load']('b-pool.jsonl')}
         self.assertNotIn('B-3264-20261023', pool)
@@ -247,22 +396,53 @@ class ReconciliationTests(unittest.TestCase):
         self.links = API['load']('scan-v2-media-links.jsonl')
 
     def test_real_files_reconcile(self):
-        self.assertEqual(16, API['check_ir_reconciliation'](self.batches, self.log, self.recon, {}))
+        self.assertEqual((12, 12, 16), API['check_ir_reconciliation'](self.batches, self.log, self.recon, {}))
+        self.assertTrue(all(r['original_batch_status'] == '原批次不可核對' for r in self.recon))
+        variants = [e for r in self.recon for e in r['requery_explanations']
+                    if e['status'] == 'same_batch_same_meeting']
+        self.assertEqual(5, len(variants))
+        self.assertEqual(4, sum(bool(e['differing_fields']) for e in variants))
+        change = next(r for r in self.recon if r['batch'] == 'ir-sii-11')['requery']['scan_log_changed_in_requery']
+        self.assertEqual([('3006', 272, '同場會議附件變動')],
+                         [(c['symbol'], c['requery_row'], c['status']) for c in change])
         self.assertEqual(18, API['check_media_links'](self.batches, self.log, self.links))
         self.assertEqual(2707, sum(r['original_rows'] for r in self.recon))
         self.assertEqual(2691, sum(r['scan_log_rows'] for r in self.recon))
 
     def test_bad_ir_records_fail(self):
         target = next(i for i, r in enumerate(self.recon) if r['batch'] == 'ir-otc-08')
-        mutations = []
-        bad = copy.deepcopy(self.recon); bad[target]['batch'] = 'ir-otc-99'; mutations.append(bad)
-        bad = copy.deepcopy(self.recon); bad[target]['duplicates'][1]['requery_row'] = bad[target]['duplicates'][0]['requery_row']; mutations.append(bad)
-        bad = copy.deepcopy(self.recon); bad[target]['duplicates'][0]['evidence'] = ''; mutations.append(bad)
-        bad = copy.deepcopy(self.recon); bad[target]['duplicates'][0]['kept_batch'] = 'ir-otc-07'; mutations.append(bad)
-        bad = copy.deepcopy(self.recon); bad[target]['duplicates'].pop(); mutations.append(bad)
-        bad = copy.deepcopy(self.recon); bad.append(copy.deepcopy(bad[target])); mutations.append(bad)
-        for i, mutated in enumerate(mutations):
-            with self.subTest(case=i), self.assertRaises(ValueError):
+        sii11 = next(i for i, r in enumerate(self.recon) if r['batch'] == 'ir-sii-11')
+
+        def mutate(fn, at=target):
+            bad = copy.deepcopy(self.recon)
+            fn(bad[at])
+            return bad
+        ex = lambda r, i: r['requery_explanations'][i]
+        cases = {
+            'unknown batch': mutate(lambda r: r.update(batch='ir-otc-99')),
+            'row counted twice': mutate(lambda r: ex(r, 1).update(requery_row=ex(r, 0)['requery_row'])),
+            'no evidence': mutate(lambda r: ex(r, 0).update(evidence='')),
+            'wrong kept batch': mutate(lambda r: ex(r, 0).update(kept_batch='ir-otc-07')),
+            'explanation removed': mutate(lambda r: r['requery_explanations'].pop()),
+            'original batch claimed checkable': mutate(lambda r: r.pop('original_batch_status')),
+            'row zero': mutate(lambda r: ex(r, 0).update(requery_row=0)),
+            'row past end': mutate(lambda r: ex(r, 0).update(requery_row=999)),
+            'row of another meeting': mutate(lambda r: ex(r, 0).update(requery_row=82)),
+            'paired row of another meeting': mutate(lambda r: ex(r, 1).update(paired_row=1)),
+            'paired row missing': mutate(lambda r: ex(r, 1).update(paired_row=999)),
+            'differences hidden': mutate(lambda r: ex(r, 1).update(differing_fields=[])),
+            'kept row of another meeting': mutate(lambda r: ex(r, 0).update(kept_row=1)),
+            'kept row missing': mutate(lambda r: ex(r, 0).update(kept_row=999)),
+            'absent row number invalid': mutate(lambda r: r['requery']['absent_from_scan_log'][0].update(
+                requery_row=1), self.recon.index(next(r for r in self.recon if r['batch'] == 'ir-otc-06'))),
+            'changed row of another meeting': mutate(
+                lambda r: r['requery']['scan_log_changed_in_requery'][0].update(requery_row=271), sii11),
+            'changed row missing': mutate(
+                lambda r: r['requery']['scan_log_changed_in_requery'][0].update(requery_row=9999), sii11),
+        }
+        dup = copy.deepcopy(self.recon); dup.append(copy.deepcopy(dup[target])); cases['batch repeated'] = dup
+        for name, mutated in cases.items():
+            with self.subTest(case=name), self.assertRaises(ValueError):
                 API['check_ir_reconciliation'](self.batches, self.log, mutated, {})
 
     def test_bad_media_links_fail(self):

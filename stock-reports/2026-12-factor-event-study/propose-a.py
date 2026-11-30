@@ -4,6 +4,7 @@ import calendar
 from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta
 import hashlib
+import html
 import json
 from pathlib import Path
 import re
@@ -16,6 +17,19 @@ A_FIRST, A_LAST = date(2026, 6, 1), date(2026, 9, 11)
 B_FIRST, B_LAST = date(2026, 9, 12), date(2026, 11, 27)
 CAP = 5
 COUNTEREXAMPLES = {'2317', '2382'}
+# 每個主因子必須由 required_facts 的 covers 全部涵蓋，才算必要事實齊全。
+# 財組兩項是資料本身（本季實績、前季同口徑基期），其他因子沿用判準代碼。
+REQUIRED_ROLES = {'轉': {'T1', 'T2', 'T3'}, '缺': {'S1', 'S2'}, '漲': {'P1', 'P2'},
+                  '財': {'本季實績', '前季同口徑基期'}}
+# 第五輪同類自結主旨規則：只用索引主旨，同一份 scan-log 重跑必得同一清單。
+SWEEP_SUBJECT = re.compile(r'自結|自行結算|營運成績|業績資料')
+SWEEP_SCOPE = re.compile(r'第[二2]季|Q2|上半年|半年|1[-~～至]6月|累計|截至|損益|獲利|盈餘|淨利|'
+                         r'營業利益|合併報表|財務報告|財報|業績|營運成績')
+SWEEP_EXCLUDE = re.compile(r'比率|應收|關係人|更正|差異|召開|現金餘額|上市前業績發表會')
+REVIEW_KEYS = ('r3_financial_review', 'r4_financial_review', 'r5_financial_review')
+IR_FIELDS = ('公司代號', '公司名稱', '會議日期', '會議時間', '地點', '擇要訊息', '中文簡報', '英文簡報',
+             '公司網站', '影音連結', '其他應敘明事項')
+IR_CORE = IR_FIELDS[:8]
 
 
 def load(name):
@@ -74,14 +88,24 @@ def provisional_baseline(stamp, holidays):
     return day.isoformat(), note
 
 
-def fact_timing(facts, known):
+def fact_timing(facts, known, factor=None):
     """Each fact takes its earliest provable alternative; the event waits for the last fact.
 
     An alternative is a set of documents that together prove one required fact, so it is
-    available only when every document in it has a verified publication minute.
+    available only when every document in it has a verified publication minute. Returns
+    (minute, basis, missing): any missing item, including a required role that no fact
+    covers at all, leaves the minute blank.
     """
     if not isinstance(facts, list) or not facts:
         raise ValueError('required_facts must be a non-empty list')
+    required = REQUIRED_ROLES[factor] if factor else set()
+    covered, missing = set(), []
+    for fact in facts:
+        covers = fact.get('covers')
+        if factor and (not isinstance(covers, list) or not set(covers) <= required):
+            raise ValueError(f'required fact must declare covers within {sorted(required)}: {fact!r}')
+        covered |= set(covers or [])
+    missing += [f'必要事實未列：{role}' for role in sorted(required - covered)]
     basis, latest = [], None
     for fact in facts:
         label, alternatives = fact.get('fact'), fact.get('alternatives')
@@ -100,14 +124,17 @@ def fact_timing(facts, known):
             if best is None or minute(ready) < minute(best[0]):
                 best = (ready, option)
         if best is None:
-            return None, []
+            missing.append(f'無可核發布分鐘：{label}')
+            continue
         basis.append({'fact': label, 'published_at': best[0], 'sources': [
             {'announcement_id': key, 'published_at': known[key]['published_at'],
              'source_type': known[key]['source_type'], 'url': known[key]['url'],
              'basis': known[key]['publication_basis']} for key in best[1]]})
         if latest is None or minute(best[0]) > minute(latest):
             latest = best[0]
-    return latest, basis
+    if missing:
+        return None, [], missing
+    return latest, basis, []
 
 
 def build_pool(log, checked, group='A', holidays=()):
@@ -156,15 +183,6 @@ def build_pool(log, checked, group='A', holidays=()):
         }
         if 'time_evidence_ids' in row:
             raise ValueError(f'legacy timing field; use required_facts: {item["id"]}')
-        known = {ref['announcement_id']: ref for ref in refs}
-        earliest, basis = fact_timing(row.get('required_facts'), known)
-        if earliest is not None and minute(earliest).date().isoformat() != item['news_date']:
-            raise ValueError(f'facts complete on another day: {item["id"]}')
-        item['info_available_at'] = earliest
-        item['info_basis'] = basis
-        base_date, base_note = provisional_baseline(earliest, holidays) if earliest else (None, None)
-        item['provisional_start_date'] = base_date
-        item['baseline_note'] = base_note
         marks = item['criteria_met']
         if not marks or any(key not in FACTORS or not set(value) <= FACTORS[key]
                             for key, value in marks.items()):
@@ -173,11 +191,33 @@ def build_pool(log, checked, group='A', holidays=()):
         if (row['verdict'] == '合格') != bool(complete):
             raise ValueError(f'inconsistent verdict: {item["id"]}')
         item['factor'] = (complete or [f for f in FACTORS if f in marks])[0]
+        declared = row.get('missing_evidence') or []
+        if not isinstance(declared, list) or not all(isinstance(x, str) and x for x in declared):
+            raise ValueError(f'missing_evidence must list strings: {item["id"]}')
+        if row['verdict'] == '待查' and not declared:
+            raise ValueError(f'pending event must list missing evidence: {item["id"]}')
+        if row['verdict'] != '待查' and declared:
+            raise ValueError(f'only pending events may declare missing evidence: {item["id"]}')
+        known = {ref['announcement_id']: ref for ref in refs}
+        earliest, basis, missing = fact_timing(row.get('required_facts'), known, item['factor'])
+        missing = declared + missing
+        if missing:
+            earliest, basis = None, []
+        if earliest is not None and minute(earliest).date().isoformat() != item['news_date']:
+            raise ValueError(f'facts complete on another day: {item["id"]}')
+        item['info_available_at'] = earliest
+        item['info_basis'] = basis
+        base_date, base_note = provisional_baseline(earliest, holidays) if earliest else (None, None)
+        item['provisional_start_date'] = base_date
+        item['baseline_note'] = base_note
+        if missing:
+            item['missing_facts'] = missing
         if row['verdict'] == '待查':
             item['screening_blocker'] = row['reason']
         if earliest is None:
-            item['timing_limit'] = row['timing_limit']
-            item.setdefault('screening_blocker', row['timing_limit'])
+            limit = row.get('timing_limit') or '缺必要事實：' + '；'.join(missing)
+            item['timing_limit'] = limit
+            item.setdefault('screening_blocker', limit)
         if 'financial' in row:
             item['financial'] = row['financial']
         pool.append(item)
@@ -224,6 +264,8 @@ def propose(pool, legacy, holidays):
             reason = '9/29 表外反例'
         elif row.get('screening_blocker'):
             reason = row['screening_blocker']
+        elif 'info_available_at' in row and row['info_available_at'] is None:
+            reason = '缺必要事實或可核分鐘'
         elif overlap:
             reason = f'與同股 {overlap} 三曆月觀察窗重疊'
         elif 'info_available_at' not in row and (day.weekday() >= 5 or day.isoformat() in holidays):
@@ -242,51 +284,141 @@ def propose(pool, legacy, holidays):
         if 'info_available_at' in row:
             proposed[-1].update({key: row[key] for key in (
                 'info_available_at', 'info_basis', 'provisional_start_date', 'baseline_note')})
+        if row.get('missing_facts'):
+            proposed[-1]['missing_facts'] = row['missing_facts']
     return sorted(proposed, key=lambda x: (list(FACTORS).index(x['factor']),
                                            x['news_date'], x['symbol']))
 
 
+def ir_rows(path):
+    """Data rows of an archived MOPS IR response, numbered from 1 in document order."""
+    text = (BASE / path).read_text(encoding='utf-8', errors='replace')
+    found = []
+    for body in re.findall(r"<tr class='(?:even|odd)' data-type='body'[^>]*>(.*?)</tr>", text, flags=re.S):
+        cells = re.findall(r'<td[^>]*>(.*?)</td>', body, flags=re.S)[:len(IR_FIELDS)]
+        found.append(tuple(re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', c))).strip()
+                           for c in cells))
+    return found
+
+
+def ir_row(rows, number, claim, where):
+    """Return requery row `number`; reject numbers that do not exist or point to another meeting."""
+    if not isinstance(number, int) or isinstance(number, bool) or not 1 <= number <= len(rows):
+        raise ValueError(f'requery row does not exist: {where} {number!r}')
+    row = rows[number - 1]
+    if (row[0], row[2], row[3]) != (claim.get('symbol'), claim.get('meeting'), claim.get('time')):
+        raise ValueError(f'requery row points to another meeting: {where} {number}')
+    return row
+
+
+def roc_day(text):
+    year, month, day = text.split(' ')[0].split('/')
+    return f'{int(year) + 1911:04d}-{month}-{day}'
+
+
 def check_ir_reconciliation(batches, log, recon, checked):
-    """Batch rows = scan-log rows + documented duplicates + unresolved, per MOPS IR batch."""
+    """Original IR batches cannot be audited; only explain row gaps from the archived requery.
+
+    Returns (batches, unverifiable, explained). Every requery row number is checked against the
+    archived HTML so a missing row or a row of another meeting is rejected.
+    """
     receipts = {row['batch']: row for row in batches if row['source_type'] == '法說'
                 and row['batch'].startswith('ir-')}
-    by_batch = defaultdict(set)
+    by_batch, scan = defaultdict(set), {}
     for row in log:
         form = row.get('form') or {}
         if row.get('source_type') == '法說' and row['kind'] == 'index' and 'source_group' in row:
             by_batch[f"ir-{form['TYPEK']}-{form['month']}"].add(row['announcement_id'])
-    seen, total = set(), 0
+            scan[row['announcement_id']] = row
+    requeries = {}
+    for item in recon:
+        requery = item.get('requery') or {}
+        verify_source(requery, checked)
+        rows = ir_rows(requery['path'])
+        if len(rows) != requery.get('rows'):
+            raise ValueError(f'requery row count differs from archived HTML: {item.get("batch")}')
+        requeries[item.get('batch')] = rows
+    seen, explained, unverifiable = set(), 0, 0
     for item in recon:
         name = item['batch']
         if name not in receipts or name in seen:
             raise ValueError(f'unknown or repeated IR batch: {name}')
         seen.add(name)
+        if item.get('original_batch_status') != '原批次不可核對' or not item.get('original_batch_note'):
+            raise ValueError(f'original batch must be marked unverifiable: {name}')
+        unverifiable += 1
         if item['original_rows'] != receipts[name]['index_rows']:
             raise ValueError(f'batch row count differs from receipt: {name}')
         if item['scan_log_rows'] != len(by_batch[name]):
             raise ValueError(f'scan-log row count differs: {name}')
-        rows = set()
-        for dup in item['duplicates']:
+        rows, used = requeries[name], set()
+        for dup in item['requery_explanations']:
+            number = dup.get('requery_row')
+            if number in used or not dup.get('evidence'):
+                raise ValueError(f'explanation without evidence or counted twice: {name}')
+            used.add(number)
+            row = ir_row(rows, number, dup, name)
             kept, home = dup.get('kept_scan_id'), dup.get('kept_batch')
-            if dup.get('requery_row') in rows or not dup.get('evidence'):
-                raise ValueError(f'duplicate without evidence or counted twice: {name}')
-            rows.add(dup['requery_row'])
-            if dup['status'] == 'same_batch_duplicate':
-                expected = name
-            elif dup['status'] == 'cross_batch_duplicate' and home != name:
-                expected = home
+            if dup['status'] == 'same_batch_same_meeting':
+                pair = ir_row(rows, dup.get('paired_row'), dup, name)
+                if dup['paired_row'] == number or home != name:
+                    raise ValueError(f'same-meeting pair must be two rows of one batch: {name}')
+                if pair[:len(IR_CORE)] != row[:len(IR_CORE)]:
+                    raise ValueError(f'paired rows are different meetings: {name} {number}')
+                diff = [field for field, a, b in zip(IR_FIELDS, row, pair) if a != b]
+                if diff != dup.get('differing_fields'):
+                    raise ValueError(f'differing fields not recorded as found: {name} {number}')
+            elif dup['status'] == 'cross_batch_repeat' and home != name and home in requeries:
+                if ir_row(requeries[home], dup.get('kept_row'), dup, home) != row:
+                    raise ValueError(f'cross-batch rows differ: {name} {number}')
             else:
-                raise ValueError(f'invalid duplicate status: {name} {dup!r}')
-            if expected not in receipts or kept not in by_batch[expected]:
+                raise ValueError(f'invalid explanation status: {name} {dup!r}')
+            if home not in receipts or kept not in by_batch[home]:
                 raise ValueError(f'kept scan row not in claimed batch: {name} {kept}')
-        if item['original_rows'] != item['scan_log_rows'] + len(item['duplicates']) + item['unresolved']:
-            raise ValueError(f'IR batch does not reconcile: {name}')
-        requery = item['requery']
-        verify_source(requery, checked)
-        total += item['original_rows'] - item['scan_log_rows']
+        for extra in item['requery'].get('absent_from_scan_log', []):
+            ir_row(rows, extra.get('requery_row'), extra, name)
+        for change in item['requery'].get('scan_log_changed_in_requery', []):
+            row = ir_row(rows, change.get('requery_row'), change, name)
+            kept = scan.get(change.get('scan_id'))
+            if (change.get('scan_id') not in by_batch[name] or kept['symbol'] != row[0]
+                    or kept['meeting_date'] != roc_day(row[2]) or kept['meeting_time'] != row[3]):
+                raise ValueError(f'changed scan row is another meeting: {name} {change!r}')
+            if not change.get('changed_fields') or list(kept['attachment_names']) == list(row[6:8]):
+                raise ValueError(f'attachment change not evidenced: {name} {change!r}')
+        if (item['original_rows'] != item['scan_log_rows'] + len(item['requery_explanations'])
+                + item['unexplained_by_requery']):
+            raise ValueError(f'requery explanation does not add up: {name}')
+        explained += len(item['requery_explanations'])
     if seen != set(receipts):
         raise ValueError(f'IR batches missing from reconciliation: {sorted(set(receipts) - seen)}')
-    return total
+    return len(seen), unverifiable, explained
+
+
+def financial_sweep(log, first=A_FIRST, last=A_LAST):
+    """Self-settled result notices in window by subject rule; return (matched ids, unreviewed ids)."""
+    matched, unreviewed = [], []
+    for row in log:
+        title, day = row.get('title') or '', row.get('date')
+        if (row.get('source_type') != '公告' or row['kind'] == 'event' or not day
+                or not first.isoformat() <= day <= last.isoformat()):
+            continue
+        if (SWEEP_SUBJECT.search(title) and SWEEP_SCOPE.search(title)
+                and not SWEEP_EXCLUDE.search(title)):
+            matched.append(row['announcement_id'])
+            if not row.get('path') and not any(key in row for key in REVIEW_KEYS):
+                unreviewed.append(row['announcement_id'])
+    return matched, unreviewed
+
+
+def unopened_q2_reports(log, first=A_FIRST, last=A_LAST):
+    """Coverage limit: formal Q2 report notices left 未達 by subject without opening the original."""
+    return sorted(row['date'] for row in log
+                  if row.get('source_type') == '公告' and row['kind'] != 'event' and row['verdict'] == '未達'
+                  and row.get('date') and first.isoformat() <= row['date'] <= last.isoformat()
+                  and not row.get('path') and not any(key in row for key in REVIEW_KEYS)
+                  and re.search(r'第[二2]季|上半年', row.get('title') or '')
+                  and re.search(r'財務報表|財報|財務報告|合併報表', row.get('title') or '')
+                  and not re.search(r'召開|預計|更正|差異|114年', row.get('title') or ''))
 
 
 def check_media_links(batches, log, links):
@@ -325,8 +457,18 @@ def main():
     holidays = {row[0] for row in schedule['data']
                 if '2026-06-01' <= row[0] <= '2026-12-11'}
     batches = load('scan-v2-batches.jsonl')
-    ir_gap = check_ir_reconciliation(batches, log, load('scan-v2-ir-reconcile.jsonl'), checked)
+    ir_batches, ir_unverifiable, ir_explained = check_ir_reconciliation(
+        batches, log, load('scan-v2-ir-reconcile.jsonl'), checked)
     media_gaps = check_media_links(batches, log, load('scan-v2-media-links.jsonl'))
+    for receipt in load('scan-r5-batches.jsonl'):
+        verify_source(receipt, checked)
+    swept, unreviewed = financial_sweep(log)
+    if unreviewed:
+        raise ValueError(f'self-settled notices without original review: {unreviewed}')
+    r5 = [row['announcement_id'] for row in log if 'r5_financial_review' in row]
+    if not set(r5) <= set(swept):
+        raise ValueError(f'round-5 review outside the sweep rule: {sorted(set(r5) - set(swept))}')
+    unopened = unopened_q2_reports(log)
     pool = build_pool(log, checked, 'A', holidays)
     b_pool = build_pool(log, checked, 'B', holidays)
     if not pool:
@@ -345,7 +487,10 @@ def main():
         rows = [row for row in result if row['factor'] == factor]
         print(f"{factor}: 池 {len(rows)}／入選 {sum(row['selected'] for row in rows)}")
     print('B 組候選：' + '／'.join(f'{f} {sum(r["factor"] == f for r in b_pool)}' for f in FACTORS))
-    print(f'法說批次差額已對帳：{ir_gap} 列；媒體缺口：{media_gaps} 筆')
+    print(f'財組同類自結主旨：{len(swept)} 列，全數已開原件或複查（第五輪 {len(r5)} 列）')
+    print(f'覆蓋限制：未開原件的 Q2 正式財報主旨 {len(unopened)} 列，最早 {unopened[0] if unopened else "無"}')
+    print(f'法說原批次不可核對：{ir_unverifiable}/{ir_batches} 批；重查推算的列差解釋 {ir_explained} 列（非原批次對帳）')
+    print(f'媒體缺口：{media_gaps} 筆')
     print(f'原件 SHA-256 通過：{len(checked)} 件')
 
 
