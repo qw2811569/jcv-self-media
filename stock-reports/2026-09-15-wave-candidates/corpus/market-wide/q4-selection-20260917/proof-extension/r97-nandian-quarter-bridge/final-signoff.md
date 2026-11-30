@@ -1,6 +1,6 @@
 # Claude final sign-off — r97 南電 8046 季度獲利橋
 
-日期：2026-09-20（星期日）。範圍：只複驗 `final-review.md` 列的四處文字修改與 root 重生的收據；只跑 `python3 check.py`；不重做研究、不抓新資料、不改任何既有檔。
+日期：2026-09-20(Sun)。範圍：只複驗 `final-review.md` 列的四處文字修改與 root 重生的收據；只跑 `python3 check.py`；不重做研究、不抓新資料、不改任何既有檔。
 
 ## 裁決：GO（限研究情境，供 observer 展示）
 
@@ -18,7 +18,7 @@
 
 ## root 收據複驗
 
-`root-verification.json`（verified_at 2026-09-20（星期日）T11:35:39Z）九個檔 sha256 全部與現檔相符（上一輪三個 CHANGED 已消除；三檔 mtime 19:35:39 與 verified_at 同秒）。`frozen_teaching_unchanged: true` 這次綁的是現 bytes，有證明力。`claude_process_completed: true`、`remaining_findings: []`。
+`root-verification.json`（verified_at 2026-09-20T11:35:39Z）九個檔 sha256 全部與現檔相符（上一輪三個 CHANGED 已消除；三檔 mtime 19:35:39 與 verified_at 同秒）。`frozen_teaching_unchanged: true` 這次綁的是現 bytes，有證明力。`claude_process_completed: true`、`remaining_findings: []`。
 
 ## 計算層
 
@@ -32,7 +32,7 @@
 2. `README.md` L32 檢查點摘要寫「+10／+20／+28%」，`story.md` L47 原表是「+10／+20／+30（壓力）；+28～34 接近 7.36」。摘要省了壓力軸；數字本身沒錯（+28 是 7.36 帶下緣），上一輪就存在，非本輪引入。
 3. `root-verification.json` 未含 `final-review.md` hash（我上一輪要求含）。本檔下表補記全目錄 hash，閉環。
 
-## 本檔記錄的 sha256（2026-09-20（星期日） 簽字時）
+## 本檔記錄的 sha256（2026-09-20 簽字時）
 
 | 檔 | sha256（前 16） |
 |---|---|

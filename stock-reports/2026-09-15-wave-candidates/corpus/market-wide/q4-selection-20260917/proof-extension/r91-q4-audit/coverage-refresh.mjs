@@ -6,7 +6,15 @@ import crypto from 'node:crypto';
 export function renderUpdatedResearchCoverage() {
   const evidence = JSON.parse(fs.readFileSync(new URL('./coverage-refresh-evidence.json', import.meta.url), 'utf8'));
   for (const source of evidence.sources) {
-    const bytes = fs.readFileSync(new URL(`../${source.path}`, import.meta.url));
+    let bytes = fs.readFileSync(new URL(`../${source.path}`, import.meta.url));
+    if (source.path === 'research-coverage-status.json') {
+      // Undo only the P5 path migration before comparing with the historical approval.
+      // Everything else, including JSON layout and pinned values, must still match.
+      bytes = Buffer.from(bytes.toString('latin1').replace(
+        /^( +"path": ")((?:stock-reports|lecture)\/)/gm,
+        '$1docs/self-media/$2',
+      ), 'latin1');
+    }
     if (crypto.createHash('sha256').update(bytes).digest('hex') !== source.sha256) {
       throw new Error(`Coverage refresh source changed: ${source.path}`);
     }

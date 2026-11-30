@@ -1,0 +1,13 @@
+{
+  "status": "APPROVED_D14_BROKER_CONTEXT",
+  "authority": "本人 2026-11-27，經 MacBook Home Assistant 轉達，比照 D12",
+  "prior_d12_sha256": "ea966b5ec4184df3f0a1b404afb7482d46e4a51d3da719fdff47a31aaa4db752",
+  "renderer_sha256": "4d228c202c23dbec6740933859c3e70433f5c46d5672e6a50bb36f323db952ea",
+  "review_sha256": "ad1cf682c68cfd629bf977197ccf7f32db9f69ace0c46706bcfbfa9921a6a9ae",
+  "source": {
+    "file": "r93-external-target-refresh/3037/raw/cmoney-20260917.html",
+    "previous_sha256": "68f5ce7fbdb05fed8c283274cc6af067c785dbde3041b300f54c92b98368ddfd",
+    "masked_sha256": "50fb9d166ea122477c77ed980bd5dc9b6a38dfdd003ce0ac8b840475c43b0d6c",
+    "note": "遮罩版僅顯示簡稱，依上下文判定"
+  }
+}

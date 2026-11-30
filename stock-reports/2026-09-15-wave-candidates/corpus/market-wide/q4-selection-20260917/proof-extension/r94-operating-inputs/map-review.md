@@ -1,6 +1,6 @@
 # R94 研究地圖新區塊 · Claude 複審（窄範圍接續）
 
-審查日：2026-09-20（星期日）。審查者：Claude（獨立於產出 R94 的模型）。
+審查日：2026-09-20(Sun)。審查者：Claude（獨立於產出 R94 的模型）。
 範圍：`claude-review.md` 兩個 P1 的修正確認，以及 `coverage-view.mjs` 呈現的兩家公司財報差異是否算對、說對、有沒有把已實現當未來或直接加分。未重做全市場研究，未改其他檔，未部署，未 commit／push。
 被審版本（SHA-256 前 12 碼）：`coverage-view.mjs` `4bbb8db2bc02`、`8046/extract.py` `eecf3140f585`、`8046/inputs.json` `ba056d658099`、`3491/inputs.json` `2ca6382bee3f`；其餘與 `verification.json` 逐檔比對相符。
 
@@ -54,7 +54,7 @@ render 出來的每個數字對回 `inputs.json`（千元 ÷ 100,000 = 億元）
 3. **P2-3 · 長條圖對負數業外無防呆**（`coverage-view.mjs:30-31`）。`max = Math.max(first.pretax, second.pretax)`、寬度 = 值 ÷ max。同一份 8046 raw 的 2025Q2（本業 366,079、業外 −592,659、稅前 −226,580）代入：core 寬 22.9%、other 寬 −37.1%，CSS 負寬度靜默變 0，圖會畫成「只有本業」。這一季兩家都是正數所以沒炸，跟前輪 sign bug 是同一種「剛好全正」的運氣。修法：render 前 `if (p.nonoperating < 0 || p.operating_profit < 0 || p.pretax <= 0) throw` fail closed，或改成有負向刻度。
 4. **P3-1 · 3491 `acquisition_source_locator.raw_text_search` 不唯一**（`3491/inputs.json:98`）。`截至115年8月12日` 在 raw 命中 2 次，第一筆是「Universal Microwave Technology USA Inc.…截至115年8月12日止尚未注資」，不是巨頻段落。改用 `41.66%`／`1,489,650`／`51.32%`（各命中 1 次）。
 5. **P3-2 · 「可轉債」字樣在 `3491/inputs.json` 追不到**。`capital_structure` 只有 `ProceedsFromIssuingBonds`，建議加 `tifrs-es:DueToRecognitionOfEquityComponentOfConvertibleBondsPreferenceShareIssued` = 649,074 當「這是可轉債」的官方錨點；不牽涉稀釋歸因。
-6. **P3-3 · 區塊沒有資料截點字樣**。R93 導言寫「統一用2026-09-18（星期五）收盤比較」，R94 只有「2026 年 Q1 → Q2」。財報期間本身已定日，不算錯，但 observer 頁其他區塊都有截點，建議 caption 加「2026Q2 合併財報，資料截點 2026-09-18（星期五）」。
+6. **P3-3 · 區塊沒有資料截點字樣**。R93 導言寫「統一用2026-09-18(Fri)收盤比較」，R94 只有「2026 年 Q1 → Q2」。財報期間本身已定日，不算錯，但 observer 頁其他區塊都有截點，建議 caption 加「2026Q2 合併財報，資料截點 2026-09-18(Fri)」。
 7. **P3-4 · 圖例「■ 本業■ 業外」兩個 span 之間沒空隙**（截圖可見），加 margin 即可。
 
 ## 5. 我沒做的事

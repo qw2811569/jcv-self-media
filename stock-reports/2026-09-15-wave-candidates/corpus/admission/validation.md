@@ -39,3 +39,21 @@
 - 沒有使用本機 Python 版本冒充 `research/REPRODUCIBILITY.md` 所釘的 CPython 3.9.6 模型建置環境；本次僅執行明列的標準函式庫流程與既有測試。
 - 沒有觸碰退役工作樹或重新讀取未遮罩原檔；原檔位置以 APP-8 的前置 brief 為依據。
 - PR 合併前不宣稱已進 main；正式引用仍需本人接受合併後的完整 commit SHA。
+
+## RS-71 現行收錄驗證（2026-11-27）
+
+歷史清單在 PR #113 的 head 有 26 筆 `keep` 指紋不符；`origin/main` 為 0 筆。本輪新增固定版本的覆蓋清單 `current-rs71-v1.json`，逐筆核准這 26 筆，並納入凱基遮罩版與重簽收據；歷史清單、固定備份與 restore 程式都沒有改。舊回條綁定舊版驗證器，會被 `check-research-artifact-consistency` 判為過期，因此逐位元組移存為 `admission-verify-report-20261112.json`；`verify_report.json` 改放現行回條。
+
+|指令|結果|
+|---|---|
+|`python3 …/admission/archive.py`|PASS：687 筆保留、26 筆核准替換、2 筆現行新增、1,145 筆在備份、40 處歷史遮罩、凱基 1 處遮罩；兩套帳本、data-lock 與新版回條全部通過|
+|`python3 …/admission/test_archive.py`|38 項通過，涵蓋竄改、缺檔、symlink／目錄、回退成舊版、清單異常、凱基 gate、回條與 restore 契約|
+
+沒有執行真實 restore，因為固定備份含凱基遮罩前的舊 blob；restore 契約只用靜態比對與合成測例驗證。
+
+### 第 2 輪修正（同日）
+
+- 預設驗證不再讀 PR commit `a100776` 的 tree，改由清單釘定的 SHA-256／大小／blob 逐檔核對；祖先與 blob 稽核改為選用的 `--audit-provenance`。從成品提交以 `git archive` 匯出、沒有 `.git` 的副本，預設驗證通過。
+- 凱基 `verify.mjs` 先由 Python 對收據的 `verifier_sha256`，不符時不呼叫 subprocess。
+- `--write-receipts` 先備妥兩份回條再寫；第二份前置輸入無效時兩份都不寫。
+- `test_archive.py` 48 項通過。

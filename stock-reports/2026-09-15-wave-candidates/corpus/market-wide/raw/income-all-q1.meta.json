@@ -1,0 +1,7 @@
+{
+  "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockFinancialStatements&start_date=2026-03-31&end_date=2026-03-31",
+  "retrieved_at": "2026-09-16T08:11:56.597626+00:00",
+  "sha256_received": "6c11ac068c418c7e694393e13b4b1e3e243a0214e5a732773c7e903f858539c8",
+  "sha256_stored_json": "d59010cc45ca17189c1f63656906bab058ca1524240e8cbadfe40a8d1dd5d75a",
+  "received_bytes": 4861813
+}

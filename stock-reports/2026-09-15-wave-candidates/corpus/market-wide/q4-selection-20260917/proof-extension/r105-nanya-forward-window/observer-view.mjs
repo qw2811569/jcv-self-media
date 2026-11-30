@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 const read = name => JSON.parse(fs.readFileSync(new URL(name, import.meta.url), 'utf8'));
+const hashFile = name => crypto.createHash('sha256').update(fs.readFileSync(new URL(name, import.meta.url))).digest('hex');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function refreshNanyaCoverage(html) {
   const old = '接著要核對支撐350元的獲利、倍數與達價期限，才判斷能否列入第四季正式名單。';
@@ -9,13 +10,29 @@ export function refreshNanyaCoverage(html) {
 }
 export function renderNanyaAnnualComparison() {
   const approval = read('./observer-approval.json');
-  const inputHash = crypto.createHash('sha256').update(fs.readFileSync(new URL('./external-earnings.json', import.meta.url))).digest('hex');
+  const inputHash = hashFile('./external-earnings.json');
   if (approval.status !== 'APPROVED_ANNUAL_DISPLAY_ONLY' || approval.input_sha256 !== inputHash) throw Error('Nanya annual inputs need review');
   const inputs = read('./external-earnings.json');
   if (inputs.company.code !== '1303' || inputs.price.date !== '2026-09-18(Fri)' || inputs.price.close !== 238) throw Error('Re-review Nanya comparison basis');
+  const d14 = read('./observer-approval-d14.json');
+  if (d14.status !== 'APPROVED_MASKED_SOURCE_D14' ||
+      hashFile('./observer-approval.json') !== d14.prior_approval_sha256 ||
+      hashFile('./mask-ustv-csrf.py') !== d14.mask_script_sha256 ||
+      hashFile('./masked-source-d14-review.md') !== d14.review_sha256 ||
+      hashFile('./observer-view.mjs') !== d14.renderer_sha256 ||
+      d14.source.previous_file !== 'ustv-20260903.html' ||
+      d14.source.masked_file !== 'ustv-20260903-masked.html' ||
+      !/^[a-f0-9]{64}$/.test(d14.source.masked_sha256) ||
+      d14.source.masked_sha256 === d14.source.previous_sha256 ||
+      inputs.estimates.filter(row => row.source_file === d14.source.previous_file &&
+        row.source_sha256 === d14.source.previous_sha256).length !== 1) {
+    throw Error('R105 D14 approval missing or changed');
+  }
   for (const row of inputs.estimates) {
-    const hash = crypto.createHash('sha256').update(fs.readFileSync(new URL(row.source_file, import.meta.url))).digest('hex');
-    if (hash !== row.source_sha256) throw Error('Nanya source changed');
+    const remasked = row.source_file === d14.source.previous_file;
+    const file = remasked ? d14.source.masked_file : row.source_file;
+    const expected = remasked ? d14.source.masked_sha256 : row.source_sha256;
+    if (hashFile(file) !== expected) throw Error(`Nanya source changed: ${file}`);
   }
   const rows = inputs.estimates.map(row => `<tr><td data-label="媒體引述對象">${esc(row.broker || '未具名法人')}<br><small>${esc(row.published)}</small></td><td data-label="2026全年EPS">${row.eps_2026.toFixed(2)}元</td><td data-label="2027全年EPS">${row.eps_2027.toFixed(2)}元</td><td data-label="外部目標">${row.target}元</td><td data-label="對238元價差">+${((row.target / inputs.price.close - 1) * 100).toFixed(2)}%</td></tr>`).join('');
   return `<section id="nanya-annual-comparison" aria-labelledby="nanya-annual-heading">

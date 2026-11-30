@@ -22,12 +22,15 @@ import { scoreDirections } from './score-engine.mjs';
 import { applyCurrentValuationPolicy } from '../q4-selection-20260917/proof-extension/r96-valuation-adoption/apply-current-valuations.mjs';
 import { renderObserverScores } from '../q4-selection-20260917/proof-extension/r90-observer/observer-score-view.mjs';
 import { renderNanyaResearch } from '../q4-selection-20260917/proof-extension/r90-observer/nanya-view.mjs';
+import { verifyKgiH1Resign } from './kgi-h1-resign/verify.mjs';
 
 import { applyFinancialPb, renderFinancialPb } from '../q4-selection-20260917/proof-extension/r103-financial-pb/observer-policy.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 execFileSync('python3', [path.join(root, 'q4-selection-20260917/proof-extension/check-research-coverage-status.py')], { stdio: 'inherit' });
-const target = path.resolve(root, '../../../../lecture/新手投資講座/分享教材/market-observer-929.html');
+// RS-71: KGI H1 page is delivered masked; fail before any output if the re-signoff does not hold.
+verifyKgiH1Resign();
+const target = path.resolve(root, '../../../../lecture/新手投資講座/分享教材/market-observer-929-rebuild.html');
 const read = name => JSON.parse(fs.readFileSync(path.join(root, 'derived', name), 'utf8'));
 const sourceStocks = read('stocks.json');
 const sourceGroups = read('industries.json');
