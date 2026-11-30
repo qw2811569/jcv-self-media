@@ -271,6 +271,36 @@ class MissingEvidenceTests(unittest.TestCase):
                              key=lambda r: r['eligible_rank'])
                 self.assertEqual(['1909', '6581', '9910', '4105', '6164'], [r['symbol'] for r in top])
 
+    def test_only_required_fact_removed_keeps_rebuild_running(self):
+        key = 'A-2330-20260716'
+        baseline_pool, baseline = self.rerun(self.log)
+        for name in ('empty list', 'field missing'):
+            log = copy.deepcopy(self.log)
+            row = next(r for r in log if r['announcement_id'] == key)
+            if name == 'empty list':
+                row['required_facts'] = []
+            else:
+                row.pop('required_facts')
+            with self.subTest(case=name):
+                pool, proposal = self.rerun(log)
+                self.assertEqual(['F1', 'F2'], pool[key]['criteria_met']['財'])
+                self.assertCountEqual(['必要事實未列：本季實績', '必要事實未列：前季同口徑基期'], pool[key]['missing_facts'])
+                self.assertIsNone(pool[key]['info_available_at'])
+                self.assertIsNone(pool[key]['provisional_start_date'])
+                self.assertIn('缺必要事實', proposal[key]['reason'])
+                self.assertNotIn('E18', proposal[key]['reason'])
+                self.assertFalse(proposal[key]['selected'])
+                self.assertIsNone(proposal[key]['eligible_rank'])
+                others = lambda d: {k: v for k, v in d.items() if k != key}
+                self.assertEqual(others(baseline), others(proposal))
+                self.assertEqual(others(baseline_pool), others(pool))
+        self.assertIn('E18', baseline[key]['reason'])
+        for bad in ('x', None, {}):
+            log = copy.deepcopy(self.log)
+            next(r for r in log if r['announcement_id'] == key)['required_facts'] = bad
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                API['build_pool'](log, {}, 'A', self.holidays)
+
     def test_pending_rows_are_blank_and_list_missing_evidence(self):
         pool = {r['id']: r for r in API['load']('a-pool.jsonl')}
         proposal = {r['id']: r for r in API['load']('a-proposed.jsonl')}
@@ -356,6 +386,17 @@ class FinancialReviewTests(unittest.TestCase):
             row.pop(k)
         self.assertEqual(['otc-6123-20260721-145312-1'], API['financial_sweep'](bad)[1])
 
+    def test_sweep_coverage_is_reported_as_found(self):
+        log = API['load']('scan-log.jsonl')
+        matched, _ = API['financial_sweep'](log)
+        self.assertEqual({'original': 172, 'pending_no_original': 46, 'subject_rejected': 9,
+                          'earliest_pending': '2026-08-07'}, API['sweep_coverage'](log, matched))
+        bad = copy.deepcopy(log)
+        row = next(r for r in bad if r['announcement_id'] == 'sii-9941-20260807-162330-1')
+        row['verdict'] = '合格'
+        with self.assertRaises(ValueError):
+            API['sweep_coverage'](bad, matched)
+
     def test_round_five_events_and_coverage_limit(self):
         pool = {r['id']: r for r in API['load']('a-pool.jsonl')}
         proposal = {r['id']: r for r in API['load']('a-proposed.jsonl')}
@@ -440,6 +481,13 @@ class ReconciliationTests(unittest.TestCase):
             'changed row missing': mutate(
                 lambda r: r['requery']['scan_log_changed_in_requery'][0].update(requery_row=9999), sii11),
         }
+        otc06 = self.recon.index(next(r for r in self.recon if r['batch'] == 'ir-otc-06'))
+        # 第 5 輪複審抓到的兩種錯誤映射
+        cases['kept scan id of another meeting in same batch'] = mutate(
+            lambda r: ex(r, 0).update(kept_scan_id='d14-ir-otc-1259-20260921-5852a084bf06'))
+        cases['absent row already in scan-log'] = mutate(
+            lambda r: r['requery']['absent_from_scan_log'].append(
+                {'requery_row': 1, 'symbol': '1785', 'meeting': '115/06/01', 'time': '13:00'}), otc06)
         dup = copy.deepcopy(self.recon); dup.append(copy.deepcopy(dup[target])); cases['batch repeated'] = dup
         for name, mutated in cases.items():
             with self.subTest(case=name), self.assertRaises(ValueError):

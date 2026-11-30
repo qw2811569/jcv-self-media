@@ -96,8 +96,10 @@ def fact_timing(facts, known, factor=None):
     (minute, basis, missing): any missing item, including a required role that no fact
     covers at all, leaves the minute blank.
     """
-    if not isinstance(facts, list) or not facts:
-        raise ValueError('required_facts must be a non-empty list')
+    if not isinstance(facts, list):
+        raise ValueError('required_facts must be a list')
+    if not facts and not factor:
+        raise ValueError('required_facts must be non-empty without a factor')
     required = REQUIRED_ROLES[factor] if factor else set()
     covered, missing = set(), []
     for fact in facts:
@@ -199,7 +201,8 @@ def build_pool(log, checked, group='A', holidays=()):
         if row['verdict'] != '待查' and declared:
             raise ValueError(f'only pending events may declare missing evidence: {item["id"]}')
         known = {ref['announcement_id']: ref for ref in refs}
-        earliest, basis, missing = fact_timing(row.get('required_facts'), known, item['factor'])
+        # 欄位缺漏視同空清單：所有必要角色都列為缺項，本案留空，其餘候選照常重建。
+        earliest, basis, missing = fact_timing(row.get('required_facts', []), known, item['factor'])
         missing = declared + missing
         if missing:
             earliest, basis = None, []
@@ -311,6 +314,10 @@ def ir_row(rows, number, claim, where):
     return row
 
 
+def meeting_key(row):
+    return row['symbol'], row.get('meeting_date'), row.get('meeting_time')
+
+
 def roc_day(text):
     year, month, day = text.split(' ')[0].split('/')
     return f'{int(year) + 1911:04d}-{month}-{day}'
@@ -330,6 +337,7 @@ def check_ir_reconciliation(batches, log, recon, checked):
         if row.get('source_type') == '法說' and row['kind'] == 'index' and 'source_group' in row:
             by_batch[f"ir-{form['TYPEK']}-{form['month']}"].add(row['announcement_id'])
             scan[row['announcement_id']] = row
+    meetings = {meeting_key(row) for row in scan.values()}
     requeries = {}
     for item in recon:
         requery = item.get('requery') or {}
@@ -375,8 +383,12 @@ def check_ir_reconciliation(batches, log, recon, checked):
                 raise ValueError(f'invalid explanation status: {name} {dup!r}')
             if home not in receipts or kept not in by_batch[home]:
                 raise ValueError(f'kept scan row not in claimed batch: {name} {kept}')
+            if meeting_key(scan[kept]) != (row[0], roc_day(row[2]), row[3]):
+                raise ValueError(f'kept scan row is another meeting: {name} {kept}')
         for extra in item['requery'].get('absent_from_scan_log', []):
-            ir_row(rows, extra.get('requery_row'), extra, name)
+            row = ir_row(rows, extra.get('requery_row'), extra, name)
+            if (row[0], roc_day(row[2]), row[3]) in meetings:
+                raise ValueError(f'absent requery row already has a scan-log record: {name} {extra!r}')
         for change in item['requery'].get('scan_log_changed_in_requery', []):
             row = ir_row(rows, change.get('requery_row'), change, name)
             kept = scan.get(change.get('scan_id'))
@@ -408,6 +420,19 @@ def financial_sweep(log, first=A_FIRST, last=A_LAST):
             if not row.get('path') and not any(key in row for key in REVIEW_KEYS):
                 unreviewed.append(row['announcement_id'])
     return matched, unreviewed
+
+
+def sweep_coverage(log, matched):
+    """Actual coverage of the self-settled sweep: originals, pending without original, subject-only 未達."""
+    rows = {row['announcement_id']: row for row in log}
+    hit = [rows[key] for key in matched]
+    pending = sorted(r['date'] for r in hit if not r.get('path') and r['verdict'] == '待查')
+    other = [r['announcement_id'] for r in hit if not r.get('path') and r['verdict'] not in ('待查', '未達')]
+    if other:
+        raise ValueError(f'sweep row without original must be pending or rejected by subject: {other}')
+    return {'original': sum(bool(r.get('path')) for r in hit), 'pending_no_original': len(pending),
+            'subject_rejected': sum(not r.get('path') and r['verdict'] == '未達' for r in hit),
+            'earliest_pending': pending[0] if pending else None}
 
 
 def unopened_q2_reports(log, first=A_FIRST, last=A_LAST):
@@ -469,6 +494,7 @@ def main():
     if not set(r5) <= set(swept):
         raise ValueError(f'round-5 review outside the sweep rule: {sorted(set(r5) - set(swept))}')
     unopened = unopened_q2_reports(log)
+    coverage = sweep_coverage(log, swept)
     pool = build_pool(log, checked, 'A', holidays)
     b_pool = build_pool(log, checked, 'B', holidays)
     if not pool:
@@ -487,7 +513,9 @@ def main():
         rows = [row for row in result if row['factor'] == factor]
         print(f"{factor}: 池 {len(rows)}／入選 {sum(row['selected'] for row in rows)}")
     print('B 組候選：' + '／'.join(f'{f} {sum(r["factor"] == f for r in b_pool)}' for f in FACTORS))
-    print(f'財組同類自結主旨：{len(swept)} 列，全數已開原件或複查（第五輪 {len(r5)} 列）')
+    print(f"財組同類自結主旨：{len(swept)} 列；有原件 {coverage['original']}、缺原件待查 "
+          f"{coverage['pending_no_original']}（最早 {coverage['earliest_pending']}）、依主旨判未達 "
+          f"{coverage['subject_rejected']}；第五輪取件 {len(r5)} 列")
     print(f'覆蓋限制：未開原件的 Q2 正式財報主旨 {len(unopened)} 列，最早 {unopened[0] if unopened else "無"}')
     print(f'法說原批次不可核對：{ir_unverifiable}/{ir_batches} 批；重查推算的列差解釋 {ir_explained} 列（非原批次對帳）')
     print(f'媒體缺口：{media_gaps} 筆')
