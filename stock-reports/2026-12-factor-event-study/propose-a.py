@@ -74,6 +74,42 @@ def provisional_baseline(stamp, holidays):
     return day.isoformat(), note
 
 
+def fact_timing(facts, known):
+    """Each fact takes its earliest provable alternative; the event waits for the last fact.
+
+    An alternative is a set of documents that together prove one required fact, so it is
+    available only when every document in it has a verified publication minute.
+    """
+    if not isinstance(facts, list) or not facts:
+        raise ValueError('required_facts must be a non-empty list')
+    basis, latest = [], None
+    for fact in facts:
+        label, alternatives = fact.get('fact'), fact.get('alternatives')
+        if not label or not isinstance(alternatives, list) or not alternatives:
+            raise ValueError(f'invalid required fact: {fact!r}')
+        best = None
+        for option in alternatives:
+            if not isinstance(option, list) or not option or len(option) != len(set(option)):
+                raise ValueError(f'invalid fact alternative: {option!r}')
+            if any(key not in known for key in option):
+                raise ValueError(f'fact source outside evidence: {option!r}')
+            stamps = [known[key].get('published_at') for key in option]
+            if any(stamp is None for stamp in stamps):
+                continue
+            ready = max(stamps, key=minute)
+            if best is None or minute(ready) < minute(best[0]):
+                best = (ready, option)
+        if best is None:
+            return None, []
+        basis.append({'fact': label, 'published_at': best[0], 'sources': [
+            {'announcement_id': key, 'published_at': known[key]['published_at'],
+             'source_type': known[key]['source_type'], 'url': known[key]['url'],
+             'basis': known[key]['publication_basis']} for key in best[1]]})
+        if latest is None or minute(best[0]) > minute(latest):
+            latest = best[0]
+    return latest, basis
+
+
 def build_pool(log, checked, group='A', holidays=()):
     windows = {'A': (A_FIRST, A_LAST), 'B': (B_FIRST, B_LAST)}
     first, last = windows[group]
@@ -118,19 +154,14 @@ def build_pool(log, checked, group='A', holidays=()):
                          if k in ref} | {'document_date': ref['date']} for ref in refs],
             'evidence_ids': row['evidence_ids'], 'scan_verdict': row['verdict'],
         }
-        timing = row['time_evidence_ids']
+        if 'time_evidence_ids' in row:
+            raise ValueError(f'legacy timing field; use required_facts: {item["id"]}')
         known = {ref['announcement_id']: ref for ref in refs}
-        if len(timing) != len(set(timing)) or any(
-            key not in known or known[key].get('published_at') is None for key in timing
-        ):
-            raise ValueError(f'invalid timing references: {item["id"]}')
-        earliest = min((known[key]['published_at'] for key in timing), default=None)
+        earliest, basis = fact_timing(row.get('required_facts'), known)
         if earliest is not None and minute(earliest).date().isoformat() != item['news_date']:
-            raise ValueError(f'earliest publication does not match event day: {item["id"]}')
+            raise ValueError(f'facts complete on another day: {item["id"]}')
         item['info_available_at'] = earliest
-        item['info_basis'] = [{'announcement_id': key, 'published_at': known[key]['published_at'],
-                               'source_type': known[key]['source_type'], 'url': known[key]['url'],
-                               'basis': known[key]['publication_basis']} for key in timing]
+        item['info_basis'] = basis
         base_date, base_note = provisional_baseline(earliest, holidays) if earliest else (None, None)
         item['provisional_start_date'] = base_date
         item['baseline_note'] = base_note
@@ -215,6 +246,72 @@ def propose(pool, legacy, holidays):
                                            x['news_date'], x['symbol']))
 
 
+def check_ir_reconciliation(batches, log, recon, checked):
+    """Batch rows = scan-log rows + documented duplicates + unresolved, per MOPS IR batch."""
+    receipts = {row['batch']: row for row in batches if row['source_type'] == '法說'
+                and row['batch'].startswith('ir-')}
+    by_batch = defaultdict(set)
+    for row in log:
+        form = row.get('form') or {}
+        if row.get('source_type') == '法說' and row['kind'] == 'index' and 'source_group' in row:
+            by_batch[f"ir-{form['TYPEK']}-{form['month']}"].add(row['announcement_id'])
+    seen, total = set(), 0
+    for item in recon:
+        name = item['batch']
+        if name not in receipts or name in seen:
+            raise ValueError(f'unknown or repeated IR batch: {name}')
+        seen.add(name)
+        if item['original_rows'] != receipts[name]['index_rows']:
+            raise ValueError(f'batch row count differs from receipt: {name}')
+        if item['scan_log_rows'] != len(by_batch[name]):
+            raise ValueError(f'scan-log row count differs: {name}')
+        rows = set()
+        for dup in item['duplicates']:
+            kept, home = dup.get('kept_scan_id'), dup.get('kept_batch')
+            if dup.get('requery_row') in rows or not dup.get('evidence'):
+                raise ValueError(f'duplicate without evidence or counted twice: {name}')
+            rows.add(dup['requery_row'])
+            if dup['status'] == 'same_batch_duplicate':
+                expected = name
+            elif dup['status'] == 'cross_batch_duplicate' and home != name:
+                expected = home
+            else:
+                raise ValueError(f'invalid duplicate status: {name} {dup!r}')
+            if expected not in receipts or kept not in by_batch[expected]:
+                raise ValueError(f'kept scan row not in claimed batch: {name} {kept}')
+        if item['original_rows'] != item['scan_log_rows'] + len(item['duplicates']) + item['unresolved']:
+            raise ValueError(f'IR batch does not reconcile: {name}')
+        requery = item['requery']
+        verify_source(requery, checked)
+        total += item['original_rows'] - item['scan_log_rows']
+    if seen != set(receipts):
+        raise ValueError(f'IR batches missing from reconciliation: {sorted(set(receipts) - seen)}')
+    return total
+
+
+def check_media_links(batches, log, links):
+    """Every media scan row has either an evidenced query batch or an explicit gap."""
+    receipts = {row['batch'] for row in batches if row['source_type'] == '媒體'}
+    media = {row['announcement_id'] for row in log if row.get('source_type') == '媒體'}
+    seen, gaps = set(), 0
+    for link in links:
+        key = link['announcement_id']
+        if key not in media or key in seen:
+            raise ValueError(f'unknown or repeated media row: {key}')
+        seen.add(key)
+        if any(name not in receipts for name in link.get('candidate_batches', [])):
+            raise ValueError(f'candidate batch not in receipts: {key}')
+        if link['batch'] is None:
+            if link['status'] != '缺口' or not link.get('reason'):
+                raise ValueError(f'media gap needs a reason: {key}')
+            gaps += 1
+        elif link['batch'] not in receipts or not link.get('evidence'):
+            raise ValueError(f'media batch link without evidence: {key}')
+    if seen != media:
+        raise ValueError(f'media rows without link record: {sorted(media - seen)}')
+    return gaps
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true', help='compare against committed JSONL')
@@ -227,6 +324,9 @@ def main():
     schedule = json.loads((BASE / 'raw' / 'calendar-2026.json').read_text())
     holidays = {row[0] for row in schedule['data']
                 if '2026-06-01' <= row[0] <= '2026-12-11'}
+    batches = load('scan-v2-batches.jsonl')
+    ir_gap = check_ir_reconciliation(batches, log, load('scan-v2-ir-reconcile.jsonl'), checked)
+    media_gaps = check_media_links(batches, log, load('scan-v2-media-links.jsonl'))
     pool = build_pool(log, checked, 'A', holidays)
     b_pool = build_pool(log, checked, 'B', holidays)
     if not pool:
@@ -245,6 +345,7 @@ def main():
         rows = [row for row in result if row['factor'] == factor]
         print(f"{factor}: 池 {len(rows)}／入選 {sum(row['selected'] for row in rows)}")
     print('B 組候選：' + '／'.join(f'{f} {sum(r["factor"] == f for r in b_pool)}' for f in FACTORS))
+    print(f'法說批次差額已對帳：{ir_gap} 列；媒體缺口：{media_gaps} 筆')
     print(f'原件 SHA-256 通過：{len(checked)} 件')
 
 

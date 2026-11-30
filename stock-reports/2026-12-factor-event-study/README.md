@@ -8,9 +8,9 @@
 
 ## 資料與複核
 
-[判準](criteria.md) 附 P4 出處；[篩選規則](selection-rules.md) 先於掃描提交。只用公開資訊觀測站及歷史站、公司公告、證交所、櫃買的公開資料。每筆附原件網址、抓取時間、SHA-256 與路徑；若需用表單重查，也記表單欄位。原件存於 `candidates/raw/`。查詢範圍及缺口見[掃描紀錄](candidates/scan-notes.md)。
+[判準](criteria.md) 附 P4 出處；[篩選規則](selection-rules.md) 先於掃描提交。第三輪以前只用公開資訊觀測站及歷史站、公司公告、證交所、櫃買的公開資料。D14 起另准公司法說（MOPS 法說專區、發行人官網 IR 簡報與逐字稿）及五個白名單媒體的原刊（中央社、經濟日報、工商時報、MoneyDJ、鉅亨），只讀匿名公開頁；媒體與法說只用來定位事實首次公開的分鐘，內容仍逐項對判準。這兩類來源沒有掃全：法說附件只開個別原件，媒體搜尋常遇驗證頁，回應也沒封存。每筆附原件網址、抓取時間、SHA-256 與路徑；若需用表單重查，也記表單欄位。原件存於 `candidates/raw/`。查詢範圍及缺口見[掃描紀錄](candidates/scan-notes.md)。
 
-第二輪的[原計畫](scan-plan.md)保留。D14 在[新版掃描計畫](scan-plan-v2.md)先登記法說、媒體來源及消息時點，基準日以[更正案](scan-plan-v2-amendment.md)為準。逐筆索引、原件與判定記於 `candidates/scan-log.jsonl`。執行 `python3 propose-a.py` 可離線重建 A、B 候選池與 A 提案，B 不提名；加 `--check` 核對版控結果。`python3 -m unittest test_propose_a.py` 檢查日期、掛牌資格、分鐘證據及基準日。
+第二輪的[原計畫](scan-plan.md)保留。D14 在[新版掃描計畫](scan-plan-v2.md)先登記法說、媒體來源及消息時點，基準日以[更正案](scan-plan-v2-amendment.md)為準。逐筆索引、原件與判定記於 `candidates/scan-log.jsonl`。執行 `python3 propose-a.py` 可離線重建 A、B 候選池與 A 提案，B 不提名；加 `--check` 核對版控結果。重建時也核對法說批次與逐筆紀錄的差額（`candidates/scan-v2-ir-reconcile.jsonl`）及 18 筆媒體紀錄的查詢批次缺口（`candidates/scan-v2-media-links.jsonl`）。消息可得知時間依每個事件的 `required_facts`：每項必要事實取最早可核來源，事件取各項中最晚的分鐘。`python3 -m unittest test_propose_a.py` 檢查日期、掛牌資格、必要事實時點、跨 A／B 邊界、基準日、財組排序與對帳。目前 A 提案 5 例全為財（慧洋-KY、榮成、鋼聯、豐泰、東洋），距 D13 保證的 12 例差 7；第四輪改判見[掃描紀錄](candidates/scan-notes.md)與 [D14 結果](candidates/scan-v2-notes.md)。
 
 [轉、缺、漲近例與可選方案](near-miss.md) 供 12/02 討論。方案未套用；正式名單仍按原規則。
 

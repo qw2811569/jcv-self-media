@@ -1,0 +1,2500 @@
+
+
+
+<html>
+<head>
+	<title>公開資訊觀測站</title>
+	
+	
+	<link href="css/css2.css" rel="stylesheet" type="text/css" Media="Screen"/> 
+	
+	<script type="text/javascript" src="js/mops2.js"></script>
+	
+	<script src='js/outerScript/t100sb02_1_j.js'></script>
+	
+</head>
+
+<body>
+
+
+<div id="div01" >
+<form action='/mops/web/ajax_t100sb02_1' method='post' onsubmit='return false;' name='fm'>
+<input type='hidden' name='firstin' value='true'>
+<input type='hidden' name='step' value='10'>
+<input type='hidden' name='filename' value='t100sb02_1_20261130_113744994.csv'>
+<button style='background-color:transparent;border:0;cursor:pointer;text-decoration:underline;' onclick="action='/server-java/t105sb02';submit();"><img src='images/bu_03.gif' hspace='3' ></button>
+</form>
+<form action = '/server-java/FileDownLoad' method = 'post' id='fm_fileDownload' name='fm_fileDownload'>
+<input type = 'hidden' name = 'step' id = 'step' value = '9'/>
+<input type = 'hidden' name = 'filePath' id = 'filePath' value = '/home/html/nas/STR/'/>
+<input type = 'hidden' name = 'fileName' id = 'fileName' value = ''/>
+<input type = 'hidden' name = 'functionName' id = 'functionName' value = 't100sb02_1'/>
+</form>
+<form name='form_t100sb02_1' action='/mops/web/ajax_t100sb02_1' method='post' onsubmit='return false;'>
+<input type='hidden' name='step' value='0'>
+<input type='hidden' name='firstin' value='true'>
+<input type='hidden' name='TYPEK' value='otc'>
+<input type='hidden' name='colorchg' value=''>
+<input type='hidden' name='co_id'>
+<input type='hidden' id='URL' name='URL'>
+<input type='hidden' id='from' name='from'>
+<input type='hidden' id='COMPANY_ID' name='COMPANY_ID'>
+<input type='hidden' id='SEQ_NO' name='SEQ_NO'>
+<div class='sortBlock'>
+<span>請選擇排列方式：
+<input type='radio' id='sortMyTable1' name='sortMyTable' value='1' onclick='ChangeSortTable(0);' checked />證券代號
+<input type='radio' id='sortMyTable2' name='sortMyTable' value='2' onclick='ChangeSortTable(2);' />召開法人說明會日期
+</span>
+<br>
+<span>請選擇排列順序：
+<input type='hidden' id='changeAsc' value='1' />
+<input type='radio' id='seq1' name='seq' value='1' onclick='sortTable(0,"");' checked />資料由小到大/舊到新
+<input type='radio' id='seq2' name='seq' value='2' onclick='sortTable(0,1);' />資料由大到小/新到舊
+</span>
+</div>
+<table id='myTable' class='hasBorder'>
+<thead style='position:relative;top:0px;'><tr class='tblHead'><th class='tblHead' nowrap rowspan='2'><b>公司代號</b></th><th class='tblHead' nowrap rowspan='2'><b>公司名稱</b></th><th class='tblHead' nowrap rowspan='2' data-type='date'><b>召開法人說明會日期</b></th><th class='tblHead' nowrap rowspan='2'><b>召開法人說明會時間</b></th><th class='tblHead' nowrap rowspan='2'><b>召開法人說明會地點</b></th><th class='tblHead' nowrap rowspan='2'><b>法人說明會擇要訊息</b></th><th class='tblHead' nowrap colspan='2'><b>法人說明會簡報內容</b></th><th class='tblHead' nowrap rowspan='2'><b>公司網站是否提供法人說明會相關資訊</b></th><th class='tblHead' nowrap rowspan='2'><b>影音連結資訊</b></th><th class='tblHead' nowrap rowspan='2'><b>其他應敘明事項</b></th><th class='tblHead' nowrap rowspan='2'><b>歷年法人說明會</b></th></tr><tr><th class='tblHead' nowrap><b>中文檔案</b></th><th class='tblHead' nowrap><b>英文檔案</b></th></tr></thead>
+<tr class='even' data-type='body' >
+<td style='text-align:left !important;'>1259</td><td>安心</td>
+<td align='center'>115/09/21</td>
+<td align='center'>14:30</td>
+<td style='text-align:left !important;'>採線上會議形式進行</td>
+<td style='text-align:left !important;'>本公司受邀參加凱基證券舉辦之「線上法人說明會」，向投資人說明本公司產業狀況及發展趨勢</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="125920260921M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>125920260921M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="125920260921E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>125920260921E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.mos.com.tw/invest/mops.aspx' target='_blink'><font color='blue'><u>https://www.mos.com.tw/invest/mops.aspx</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='https://www.mos.com.tw/invest/mops.aspx'><font color=blue><u>https://www.mos.com.tw/invest/mops.aspx</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="1259";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' >
+<td style='text-align:left !important;'>1268</td><td>漢來美食</td>
+<td align='center'>115/09/10</td>
+<td align='center'>14:30</td>
+<td style='text-align:left !important;'>線上法說會</td>
+<td style='text-align:left !important;'>本公司受邀參加由凱基證券舉辦之線上法人說明會，說明截至115年上半年之營運概況、財務概況及未來展望。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="126820260909M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>126820260909M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="126820260909E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>126820260909E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.hilai-foods.com/stakeholders#96' target='_blink'><font color='blue'><u>https://www.hilai-foods.com/stakeholders#96</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='https://www.youtube.com/watch?v=4ktcmRxAbwQ'><font color=blue><u>https://www.youtube.com/watch?v=4ktcmRxAbwQ</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="1268";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' >
+<td style='text-align:left !important;'>2249</td><td>湧盛</td>
+<td align='center'>115/09/29</td>
+<td align='center'>14:30</td>
+<td style='text-align:left !important;'>台北君悅酒店三樓凱悅廳二區（地址：台北市信義區松壽路2號）</td>
+<td style='text-align:left !important;'>本次上櫃前業績發表會將由公司經營團隊說明產業發展、財務業務狀況、未來風險、財團法人中華民國證券櫃檯買賣中心董 事會暨上櫃審議委員會要求補充揭露事項。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="224920260924M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>224920260924M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="224920260924E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>224920260924E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.young-shine.com.tw' target='_blink'><font color='blue'><u>https://www.young-shine.com.tw</u></font></a></td>
+<td style='text-align:left !important;'>&nbsp;</td>
+<td style='text-align:left !important;'>無。</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="2249";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' >
+<td style='text-align:left !important;'>2640</td><td>大車隊</td>
+<td align='center'>115/09/11</td>
+<td align='center'>14:30</td>
+<td style='text-align:left !important;'>台北市南港區經貿二路188號13樓(中信金控總部B棟議室1302)</td>
+<td style='text-align:left !important;'>本公司受邀參加中國信託綜合證券股份有限公司舉辦之法人說明會，並將於會中說明本公司之營運概況、財務及業務成果等相關資訊。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="264020260909M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>264020260909M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="264020260909E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>264020260909E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.55688.com.tw/investor-relations/financial-information' target='_blink'><font color='blue'><u>https://www.55688.com.tw/investor-relations/financial-information</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='http://irconference.twse.com.tw/2640_29_20260911_ch.MP4'><font color=blue><u>http://irconference.twse.com.tw/2640_29_20260911_ch.MP4</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>完整財務業務資訊請至公開資訊觀測站之法人說明會一覽表或法說會項目下查閱。</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="2640";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' >
+<td style='text-align:left !important;'>2718</td><td>全心投控</td>
+<td align='center'>115/09/21</td>
+<td align='center'>15:00</td>
+<td style='text-align:left !important;'>本公司受邀參加元大證券舉辦之線上法說會</td>
+<td style='text-align:left !important;'>說明115年第二季公司營運狀況</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="271820260921M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>271820260921M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="271820260921E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>271820260921E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.allmindholdings.com.tw/' target='_blink'><font color='blue'><u>https://www.allmindholdings.com.tw/</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='http://irconference.twse.com.tw/2718_13_20260921_ch.mp4'><font color=blue><u>http://irconference.twse.com.tw/2718_13_20260921_ch.mp4</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="2718";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' >
+<td style='text-align:left !important;'>2743</td><td>山富</td>
+<td align='center'>115/09/30</td>
+<td align='center'>14:30</td>
+<td style='text-align:left !important;'>台北市忠孝西路一段6號14樓(福邦證券總公司14樓)</td>
+<td style='text-align:left !important;'>受福邦證券邀請舉辦法人說明會</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="274320260930M001.pptx";document.fm_fileDownload.submit();'><font color='blue'><u>274320260930M001.pptx</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="274320260930E001.pptx";document.fm_fileDownload.submit();'><font color='blue'><u>274320260930E001.pptx</u></font></a></td>
+<td style='text-align:left !important;'>無</td><td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='http://irconference.twse.com.tw/2743_8_20260930_ch.MP4'><font color=blue><u>http://irconference.twse.com.tw/2743_8_20260930_ch.MP4</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="2743";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' >
+<td style='text-align:left !important;'>2754</td><td>亞洲藏壽司</td>
+<td align='center'>115/09/14</td>
+<td align='center'>14:30</td>
+<td style='text-align:left !important;'>台北市仁愛路三段157號(元大金融廣場 3樓D廳)</td>
+<td style='text-align:left !important;'>向投資人&#35500;明本公司營運概況、財務及業務狀況</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="275420260914M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>275420260914M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="275420260914E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>275420260914E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://investor.kurasushi.tw/investor-conference' target='_blink'><font color='blue'><u>https://investor.kurasushi.tw/investor-conference</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='http://irconference.twse.com.tw/2754_4_20260914_ch.mp4'><font color=blue><u>http://irconference.twse.com.tw/2754_4_20260914_ch.mp4</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="2754";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' >
+<td style='text-align:left !important;'>2756</td><td>聯發國際</td>
+<td align='center'>115/09/23</td>
+<td align='center'>14:00</td>
+<td style='text-align:left !important;'>線上法說會</td>
+<td style='text-align:left !important;'>本公司受邀參加統一證券舉辦法人說明會相關事宜</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="275620260922M002.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>275620260922M002.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="275620260922E002.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>275620260922E002.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.1992lianfa.com/news3_detail/504' target='_blink'><font color='blue'><u>https://www.1992lianfa.com/news3_detail/504</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='http://irconference.twse.com.tw/2756_6_20260923_ch.mp4'><font color=blue><u>http://irconference.twse.com.tw/2756_6_20260923_ch.mp4</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>會議號： 2519 914 6387  密碼： aN73s4frrE2</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="2756";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' >
+<td style='text-align:left !important;'>2948</td><td>寶陞</td>
+<td align='center'>115/09/16</td>
+<td align='center'>14:30</td>
+<td style='text-align:left !important;'>線上法說會</td>
+<td style='text-align:left !important;'>本公司受邀參加台新證券舉辦之線上法人說明會</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="294820260916M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>294820260916M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="294820260916E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>294820260916E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'>無</td><td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='http://irconference.twse.com.tw/2948_4_20260916_ch.mp4'><font color=blue><u>http://irconference.twse.com.tw/2948_4_20260916_ch.mp4</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無。</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="2948";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' >
+<td style='text-align:left !important;'>2949</td><td>欣新網</td>
+<td align='center'>115/09/03</td>
+<td align='center'>14:00</td>
+<td style='text-align:left !important;'>台北市信義區基隆路1段176號B2(康和證券總公司B2會議室)</td>
+<td style='text-align:left !important;'>本公司受邀參加康和證券舉辦之法人說明會，說明本公司營運成果及未來展望等。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="294920260903M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>294920260903M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="294920260903E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>294920260903E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.hhgalaxy.com/ir/investor/' target='_blink'><font color='blue'><u>https://www.hhgalaxy.com/ir/investor/</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='https://drive.google.com/file/d/15RAu7OY5bn_k_rZ7KwLvM1YidJqr6Bqk/view?usp=sharing'><font color=blue><u>https://drive.google.com/file/d/15RAu7OY5bn_k_rZ7KwLvM1YidJqr6Bqk/view?usp=sharing</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="2949";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' >
+<td style='text-align:left !important;'>3081</td><td>聯亞</td>
+<td align='center'>115/09/03</td>
+<td align='center'>14:00</td>
+<td style='text-align:left !important;'>台北W 飯店（臺北市信義區忠孝東路五段10號）</td>
+<td style='text-align:left !important;'>本公司受邀參加Citi 2026 Semicon Tour，說明本公司之營運概況。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="308120260828M002.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>308120260828M002.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="308120260828E002.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>308120260828E002.pdf</u></font></a></td>
+<td style='text-align:left !important;'>無</td><td style='text-align:left !important;'>&nbsp;</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="3081";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' >
+<td style='text-align:left !important;'>3105</td><td>穩懋</td>
+<td align='center'>115/09/14</td>
+<td align='center'>14:00</td>
+<td style='text-align:left !important;'>W Hotel 台北</td>
+<td style='text-align:left !important;'>公告本公司115/09/14受邀參加瑞銀證券舉辦之「UBS Taiwan Summit 2026」，說明本公司之營運概況、財務及業務相關資訊。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="310520260909M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>310520260909M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="310520260909E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>310520260909E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.winfoundry.com/zh-TW/Invest/invest_activity?page=1&amp;year=2026&amp;isOpen=False' target='_blink'><font color='blue'><u>https://www.winfoundry.com/zh-TW/Invest/invest_activity?page=1&amp;year=2026&amp;isOpen=False</u></font></a></td>
+<td style='text-align:left !important;'>&nbsp;</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="3105";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' >
+<td style='text-align:left !important;'>3118</td><td>進階</td>
+<td align='center'>115/09/17</td>
+<td align='center'>15:00</td>
+<td style='text-align:left !important;'>線上法說會</td>
+<td style='text-align:left !important;'>受邀參加元大證券舉辦之線上法說會，報告本公司營運狀況．</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="311820260917M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>311820260917M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="311820260917E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>311820260917E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'>無</td><td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='http://irconference.twse.com.tw/3118_17_20260917_ch.mp4'><font color=blue><u>http://irconference.twse.com.tw/3118_17_20260917_ch.mp4</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="3118";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' >
+<td style='text-align:left !important;'>3236</td><td>千如</td>
+<td align='center'>115/09/10</td>
+<td align='center'>14:00</td>
+<td style='text-align:left !important;'>千如電機工業股份有限公司二廠
+桃園市楊梅區環東路298巷98號</td>
+<td style='text-align:left !important;'>本公司產品概述、財務績效及市場展望與機會</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="323620260910M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>323620260910M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="323620260910E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>323620260910E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'>無</td><td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='http://irconference.twse.com.tw/3236_6_20260910_ch.mp4'><font color=blue><u>http://irconference.twse.com.tw/3236_6_20260910_ch.mp4</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="3236";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' >
+<td style='text-align:left !important;'>3293</td><td>鈊象</td>
+<td align='center'>115/09/23</td>
+<td align='center'>14:00</td>
+<td style='text-align:left !important;'>新莊典華愛丁堡廳(新北市新莊區中央路469號三樓)</td>
+<td style='text-align:left !important;'>說明本公司2026年上半年財務業務概況及未來展望</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="329320260923M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>329320260923M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="329320260923E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>329320260923E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='http://www.igs.com.tw/' target='_blink'><font color='blue'><u>http://www.igs.com.tw/</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='https://youtu.be/1fXFxLoM2Fg'><font color=blue><u>https://youtu.be/1fXFxLoM2Fg</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="3293";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' >
+<td style='text-align:left !important;'>3324</td><td>雙鴻</td>
+<td align='center'>115/09/16</td>
+<td align='center'>10:00</td>
+<td style='text-align:left !important;'>W Taipei Hotel</td>
+<td style='text-align:left !important;'>本公司受邀參加 UBS Taiwan Summit 2026</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="332420260818M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>332420260818M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="332420260818E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>332420260818E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'>無</td><td style='text-align:left !important;'>&nbsp;</td>
+<td style='text-align:left !important;'>會議簡報等資料將依規定於期限前揭露於公開資訊觀測站。</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="3324";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' >
+<td style='text-align:left !important;'>3324</td><td>雙鴻</td>
+<td align='center'>115/09/23</td>
+<td align='center'>09:00</td>
+<td style='text-align:left !important;'>Island Shangri-La Hong Kong</td>
+<td style='text-align:left !important;'>本公司受邀參加 2026 BofA Asia Pacific Conference</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="332420260818M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>332420260818M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="332420260818E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>332420260818E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'>無</td><td style='text-align:left !important;'>&nbsp;</td>
+<td style='text-align:left !important;'>會議簡報等資料將依規定於期限前揭露於公開資訊觀測站。</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="3324";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' >
+<td style='text-align:left !important;'>3324</td><td>雙鴻</td>
+<td align='center'>115/09/04</td>
+<td align='center'>10:00</td>
+<td style='text-align:left !important;'>W Taipei Hotel</td>
+<td style='text-align:left !important;'>本公司受邀參加 Citi 2026 Semicon Tour</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="332420260818M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>332420260818M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="332420260818E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>332420260818E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'>無</td><td style='text-align:left !important;'>&nbsp;</td>
+<td style='text-align:left !important;'>會議簡報等資料將依規定於期限前揭露於公開資訊觀測站。</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="3324";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' >
+<td style='text-align:left !important;'>3324</td><td>雙鴻</td>
+<td align='center'>115/09/04</td>
+<td align='center'>15:00</td>
+<td style='text-align:left !important;'>台北艾麗酒店</td>
+<td style='text-align:left !important;'>本公司受邀參 中信證券2026第三季前瞻論壇</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="332420260818M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>332420260818M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="332420260818E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>332420260818E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'>無</td><td style='text-align:left !important;'>&nbsp;</td>
+<td style='text-align:left !important;'>會議簡報等資料將依規定於期限前揭露於公開資訊觀測站。</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="3324";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' >
+<td style='text-align:left !important;'>3363</td><td>上詮</td>
+<td align='center'>115/09/03</td>
+<td align='center'>16:30</td>
+<td style='text-align:left !important;'>台北市敦化南路二段207號11樓</td>
+<td style='text-align:left !important;'>本公司受邀參加高盛舉辦之投資人會議，會中說明本公司營運概況及經營績效。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="336320260902M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>336320260902M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="336320260902E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>336320260902E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'>無</td><td style='text-align:left !important;'>&nbsp;</td>
+<td style='text-align:left !important;'>無。</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="3363";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' >
+<td style='text-align:left !important;'>3363</td><td>上詮</td>
+<td align='center'>115/09/04</td>
+<td align='center'>14:00</td>
+<td style='text-align:left !important;'>台北君悅酒店</td>
+<td style='text-align:left !important;'>本公司受邀參加統一證券舉辦之2026第三季投資論壇，會中說明本公司營運概況及經營績效。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="336320260902M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>336320260902M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="336320260902E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>336320260902E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'>無</td><td style='text-align:left !important;'>&nbsp;</td>
+<td style='text-align:left !important;'>無。</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="3363";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' >
+<td style='text-align:left !important;'>3363</td><td>上詮</td>
+<td align='center'>115/09/09</td>
+<td align='center'>10:50</td>
+<td style='text-align:left !important;'>台北晶華酒店</td>
+<td style='text-align:left !important;'>本公司受邀參加元大證券2026第三季投資論壇，會中說明本公司營運概況及經營績效。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="336320260902M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>336320260902M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="336320260902E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>336320260902E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'>無</td><td style='text-align:left !important;'>&nbsp;</td>
+<td style='text-align:left !important;'>無。</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="3363";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' >
+<td style='text-align:left !important;'>3363</td><td>上詮</td>
+<td align='center'>115/09/16</td>
+<td align='center'>14:00</td>
+<td style='text-align:left !important;'>W Hotel Taipei</td>
+<td style='text-align:left !important;'>本公司受邀參加UBS Taiwan Summit 2026，會中說明本公司營運概況及經營績效。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="336320260902M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>336320260902M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="336320260902E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>336320260902E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'>無</td><td style='text-align:left !important;'>&nbsp;</td>
+<td style='text-align:left !important;'>無。</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="3363";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' >
+<td style='text-align:left !important;'>3430</td><td>奇鈦科</td>
+<td align='center'>115/09/23</td>
+<td align='center'>14:00</td>
+<td style='text-align:left !important;'>本公司受邀參加由華南永昌證券舉辦之線上法人說明會</td>
+<td style='text-align:left !important;'>本公司受邀參加由華南永昌證券舉辦之線上法人說明會，進行營運成果及未來展望說明。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="343020260923M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>343020260923M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="343020260923E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>343020260923E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.chitec.com.tw/investors-detail148-0-0.htm' target='_blink'><font color='blue'><u>https://www.chitec.com.tw/investors-detail148-0-0.htm</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='http://irconference.twse.com.tw/3430_4_20260923_ch.mp4'><font color=blue><u>http://irconference.twse.com.tw/3430_4_20260923_ch.mp4</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="3430";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' >
+<td style='text-align:left !important;'>3444</td><td>利機</td>
+<td align='center'>115/09/17</td>
+<td align='center'>14:00</td>
+<td style='text-align:left !important;'>Webex線上會議</td>
+<td style='text-align:left !important;'>本公司受邀參加元大證券邀請舉辦法人說明會，說明公司之營運概況、財務及業務等相關資訊。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="344420260917M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>344420260917M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="344420260917E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>344420260917E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.niching.com.tw/' target='_blink'><font color='blue'><u>https://www.niching.com.tw/</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='http://irconference.twse.com.tw/3444_23_20260917_ch.mp4'><font color=blue><u>http://irconference.twse.com.tw/3444_23_20260917_ch.mp4</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>活動詢問窗口：元大證券 李小姐  underwriting.brk@yuanta.com</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="3444";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' >
+<td style='text-align:left !important;'>3484</td><td>崧騰</td>
+<td align='center'>115/09/04</td>
+<td align='center'>14:30</td>
+<td style='text-align:left !important;'>KGI凱基證券總部大樓(台北市明水路700號12樓)</td>
+<td style='text-align:left !important;'>受凱基證券邀請參加法說會</td>
+<td style='text-align:left !important;'>內容檔案於當日會後公告於公開資訊觀測站</td>
+<td style='text-align:left !important;'>內容檔案於當日會後公告於公開資訊觀測站</td>
+<td style='text-align:left !important;'><a href='https://www.solteam.com.tw/index.php?route=investor/meeting' target='_blink'><font color='blue'><u>https://www.solteam.com.tw/index.php?route=investor/meeting</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='http://irconference.twse.com.tw/3484_13_20260904_ch.mp4'><font color=blue><u>http://irconference.twse.com.tw/3484_13_20260904_ch.mp4</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="3484";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' >
+<td style='text-align:left !important;'>3529</td><td>力旺</td>
+<td align='center'>115/09/07 至 115/09/08</td>
+<td align='center'>10:00</td>
+<td style='text-align:left !important;'>Island Shangri-La Hotel, Hong Kong</td>
+<td style='text-align:left !important;'>本公司受邀參加Macquarie 舉辦之Macquarie NEXT INNOVATIONS Tech Conference 2026說明本公司財務及業務相關資訊。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="352920260827M004.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>352920260827M004.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="352920260827E004.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>352920260827E004.pdf</u></font></a></td>
+<td style='text-align:left !important;'>無</td><td style='text-align:left !important;'>&nbsp;</td>
+<td style='text-align:left !important;'>會議簡報等資料將依規定於期限前揭露於公開資訊觀測站。</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="3529";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' >
+<td style='text-align:left !important;'>3529</td><td>力旺</td>
+<td align='center'>115/09/10</td>
+<td align='center'>11:00</td>
+<td style='text-align:left !important;'>集思北科大會議中心</td>
+<td style='text-align:left !important;'>本公司受邀參加凱基證券舉辦之凱基證券2026年第三季投資論壇說明本公司財務及業務相關資訊。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="352920260827M003.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>352920260827M003.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="352920260827E003.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>352920260827E003.pdf</u></font></a></td>
+<td style='text-align:left !important;'>無</td><td style='text-align:left !important;'>&nbsp;</td>
+<td style='text-align:left !important;'>會議簡報等資料將依規定於期限前揭露於公開資訊觀測站。</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="3529";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' >
+<td style='text-align:left !important;'>3529</td><td>力旺</td>
+<td align='center'>115/09/14 至 115/09/16</td>
+<td align='center'>11:00</td>
+<td style='text-align:left !important;'>W Hotel Taipei</td>
+<td style='text-align:left !important;'>本公司受邀參加UBS舉辦之UBS Taiwan Summit 2026說明本公司財務及業務相關資訊。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="352920260827M002.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>352920260827M002.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="352920260827E002.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>352920260827E002.pdf</u></font></a></td>
+<td style='text-align:left !important;'>無</td><td style='text-align:left !important;'>&nbsp;</td>
+<td style='text-align:left !important;'>會議簡報等資料將依規定於期限前揭露於公開資訊觀測站。</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="3529";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' >
+<td style='text-align:left !important;'>3529</td><td>力旺</td>
+<td align='center'>115/09/23</td>
+<td align='center'>10:00</td>
+<td style='text-align:left !important;'>線上法說會</td>
+<td style='text-align:left !important;'>本公司受邀參加BofA舉辦之BofA 2026 Asia Pacific Conference說明本公司財務及業務相關資訊。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="352920260827M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>352920260827M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="352920260827E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>352920260827E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'>無</td><td style='text-align:left !important;'>&nbsp;</td>
+<td style='text-align:left !important;'>會議簡報等資料將依規定於期限前揭露於公開資訊觀測站。</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="3529";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' >
+<td style='text-align:left !important;'>3548</td><td>兆利</td>
+<td align='center'>115/09/09</td>
+<td align='center'>14:00</td>
+<td style='text-align:left !important;'>國票證券15樓會議室(台北市松山區南京東路五段188號)</td>
+<td style='text-align:left !important;'>本公司受邀參加國票綜合證券舉辦之法人座談會 ，說明本公司營運概況。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="354820260909M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>354820260909M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="354820260909E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>354820260909E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.jarlly.com/' target='_blink'><font color='blue'><u>https://www.jarlly.com/</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='http://irconference.twse.com.tw/3548_46_20260909_ch.MP4'><font color=blue><u>http://irconference.twse.com.tw/3548_46_20260909_ch.MP4</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="3548";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' >
+<td style='text-align:left !important;'>3555</td><td>博士旺</td>
+<td align='center'>115/09/14</td>
+<td align='center'>14:00</td>
+<td style='text-align:left !important;'>線上webex法人說明會</td>
+<td style='text-align:left !important;'>受康和證券邀請參加法人說明會</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="355520260911M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>355520260911M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="355520260911E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>355520260911E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.i-baas.com/' target='_blink'><font color='blue'><u>https://www.i-baas.com/</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='http://irconference.twse.com.tw/3555_4_20260914_ch.mp4'><font color=blue><u>http://irconference.twse.com.tw/3555_4_20260914_ch.mp4</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無。</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="3555";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' >
+<td style='text-align:left !important;'>3580</td><td>友威科</td>
+<td align='center'>115/09/01</td>
+<td align='center'>13:30</td>
+<td style='text-align:left !important;'>台北寒舍艾美酒店(台北市信義區松仁路38號2樓)</td>
+<td style='text-align:left !important;'>本公司受邀參加櫃買中心與永豐金證券共同舉辦之2026年半導體展高峰論壇，說明本公司之營運概況。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="358020260901M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>358020260901M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="358020260901E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>358020260901E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.uvat.com/stockholderservice.html' target='_blink'><font color='blue'><u>https://www.uvat.com/stockholderservice.html</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='http://irconference.twse.com.tw/3580_16_20260901_ch.mp4'><font color=blue><u>http://irconference.twse.com.tw/3580_16_20260901_ch.mp4</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無。</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="3580";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' >
+<td style='text-align:left !important;'>3587</td><td>閎康</td>
+<td align='center'>115/09/09</td>
+<td align='center'>10:50</td>
+<td style='text-align:left !important;'>晶華酒店4F萬象廳
+(台北市中山北路二段39巷3號4F)</td>
+<td style='text-align:left !important;'>本公司受邀參加元大證券所舉辦之第三季投資論壇，說明營運概況。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="358720260908M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>358720260908M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="358720260908E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>358720260908E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.matek.com/investor/shareholders-meeting/219/212/' target='_blink'><font color='blue'><u>https://www.matek.com/investor/shareholders-meeting/219/212/</u></font></a></td>
+<td style='text-align:left !important;'>&nbsp;</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="3587";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' >
+<td style='text-align:left !important;'>3611</td><td>鼎翰</td>
+<td align='center'>115/09/16</td>
+<td align='center'>10:00</td>
+<td style='text-align:left !important;'>台北君悅酒店3樓(臺北市松壽路2號3樓)</td>
+<td style='text-align:left !important;'>本公司受邀參加永豐金證券舉辦之「2026Q3產業高峰論壇」，說明本公司之財務與業務概況。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="361120260915M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>361120260915M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="361120260915E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>361120260915E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://apac.tscprinters.com/zh-TW/%E6%B3%95%E8%AA%AA%E6%9C%83' target='_blink'><font color='blue'><u>https://apac.tscprinters.com/zh-TW/%E6%B3%95%E8%AA%AA%E6%9C%83</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='http://irconference.twse.com.tw/3611_30_20260916_ch.mp4'><font color=blue><u>http://irconference.twse.com.tw/3611_30_20260916_ch.mp4</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="3611";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' >
+<td style='text-align:left !important;'>3680</td><td>家登</td>
+<td align='center'>115/09/01</td>
+<td align='center'>13:30</td>
+<td style='text-align:left !important;'>台北寒舍艾美酒店(台北市信義區松仁路38號2樓)</td>
+<td style='text-align:left !important;'>本公司受邀參加櫃買中心與永豐金證券共同舉辦之TPEx &amp; SinoPac Pre-Semicon Taiwan Summit Forum，說明本公司之營運概況。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="368020260828M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>368020260828M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="368020260828E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>368020260828E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.gudeng.com.tw/Page?itemid=46&amp;mid=88' target='_blink'><font color='blue'><u>https://www.gudeng.com.tw/Page?itemid=46&amp;mid=88</u></font></a></td>
+<td style='text-align:left !important;'>&nbsp;</td>
+<td style='text-align:left !important;'>無。</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="3680";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' >
+<td style='text-align:left !important;'>3710</td><td>連展投控</td>
+<td align='center'>115/09/29</td>
+<td align='center'>14:30</td>
+<td style='text-align:left !important;'>線上法人說明會</td>
+<td style='text-align:left !important;'>本公司受邀參加統一證券舉辦之線上法人說明會，
+報告本公司營運狀況。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="371020260929M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>371020260929M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="371020260929E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>371020260929E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'>無</td><td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='http://irconference.twse.com.tw/3710_5_20260929_ch.mp4'><font color=blue><u>http://irconference.twse.com.tw/3710_5_20260929_ch.mp4</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>簡報資料將依規定公告於公開資訊觀測站</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="3710";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' >
+<td style='text-align:left !important;'>4105</td><td>東洋</td>
+<td align='center'>115/09/16</td>
+<td align='center'>14:00</td>
+<td style='text-align:left !important;'>線上法說會</td>
+<td style='text-align:left !important;'>本公司受邀參加國泰證券舉辦之線上法人說明會，說明本公司財務及業務狀況。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="410520260916M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>410520260916M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="410520260916E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>410520260916E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.tty.com.tw' target='_blink'><font color='blue'><u>https://www.tty.com.tw</u></font></a></td>
+<td style='text-align:left !important;'>&nbsp;</td>
+<td style='text-align:left !important;'>無。</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="4105";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' >
+<td style='text-align:left !important;'>4120</td><td>友華</td>
+<td align='center'>115/09/23</td>
+<td align='center'>14:00</td>
+<td style='text-align:left !important;'>Teams 線上直播：https://reurl.cc/Xxpv2e</td>
+<td style='text-align:left !important;'>本公司召開線上法人說明會，會中將介紹本公司115年第二季之財務及營運現況</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="412020260923M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>412020260923M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="412020260923E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>412020260923E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'>無</td><td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='http://irconference.twse.com.tw/4120_20_20260923_ch.mp4'><font color=blue><u>http://irconference.twse.com.tw/4120_20_20260923_ch.mp4</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>提問需求請寄至投資人關係信箱oep@mail.oep.com.tw，本公司將於會後安排專人回覆</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="4120";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' >
+<td style='text-align:left !important;'>4138</td><td>曜亞</td>
+<td align='center'>115/09/15</td>
+<td align='center'>15:40</td>
+<td style='text-align:left !important;'>線上法人說明會</td>
+<td style='text-align:left !important;'>本公司受統一證券邀請舉辦線上人說明會</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="413820260915M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>413820260915M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="413820260915E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>413820260915E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.dmttw.com.tw/投資人專區/財務資訊/法說會/' target='_blink'><font color='blue'><u>https://www.dmttw.com.tw/投資人專區/財務資訊/法說會/</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='http://irconference.twse.com.tw/4138_19_20260915_ch.mp4'><font color=blue><u>http://irconference.twse.com.tw/4138_19_20260915_ch.mp4</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="4138";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' >
+<td style='text-align:left !important;'>4168</td><td>醣聯</td>
+<td align='center'>115/09/17</td>
+<td align='center'>14:30</td>
+<td style='text-align:left !important;'>統一綜合證券總公司3樓301會議室(台北市松山區東興路8號3樓)</td>
+<td style='text-align:left !important;'>本公司受邀參加統一綜合證券舉辦之法人說明會，說明本公司營運現況及展望。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="416820260917M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>416820260917M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="416820260917E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>416820260917E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://glyconex.com.tw/investors/conference' target='_blink'><font color='blue'><u>https://glyconex.com.tw/investors/conference</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='https://youtu.be/Z63_7iw4Acc'><font color=blue><u>https://youtu.be/Z63_7iw4Acc</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="4168";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' >
+<td style='text-align:left !important;'>4173</td><td>久裕</td>
+<td align='center'>115/09/15</td>
+<td align='center'>15:00</td>
+<td style='text-align:left !important;'>線上法說會</td>
+<td style='text-align:left !important;'>本公司受統一證券邀請舉辦線上公開法人說明會</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="417320260915M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>417320260915M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="417320260915E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>417320260915E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.arich.com.tw/stockholder.php?type=1' target='_blink'><font color='blue'><u>https://www.arich.com.tw/stockholder.php?type=1</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='http://irconference.twse.com.tw/4173_18_20260915_ch.mp4'><font color=blue><u>http://irconference.twse.com.tw/4173_18_20260915_ch.mp4</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="4173";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' >
+<td style='text-align:left !important;'>4205</td><td>中華食</td>
+<td align='center'>115/09/29</td>
+<td align='center'>14:00</td>
+<td style='text-align:left !important;'>線上法人說明會</td>
+<td style='text-align:left !important;'>本公司受邀參加統一證券舉辦之線上法人說明會</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="420520260929M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>420520260929M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="420520260929E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>420520260929E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'>無</td><td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='http://irconference.twse.com.tw/4205_5_20260929_ch.mp4'><font color=blue><u>http://irconference.twse.com.tw/4205_5_20260929_ch.mp4</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="4205";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' >
+<td style='text-align:left !important;'>4417</td><td>金洲</td>
+<td align='center'>115/09/15</td>
+<td align='center'>14:30</td>
+<td style='text-align:left !important;'>採線上法人說明會形式進行</td>
+<td style='text-align:left !important;'>本公司受邀參加凱基證券舉辦之「線上法人說明會」，向投資人說明本公司營運狀況及相關財務業務情形。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="441720260915M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>441720260915M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="441720260915E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>441720260915E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'>無</td><td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='https://youtu.be/jl6M3Ue7eL4?si=dbFA_y9_gGBi2YrV'><font color=blue><u>https://youtu.be/jl6M3Ue7eL4?si=dbFA_y9_gGBi2YrV</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="4417";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' >
+<td style='text-align:left !important;'>4442</td><td>竣邦-KY</td>
+<td align='center'>115/09/16</td>
+<td align='center'>16:20</td>
+<td style='text-align:left !important;'>櫃買中心11樓多功能資訊媒體區 
+(地址:台北市中正區羅斯福路二段100號11樓)</td>
+<td style='text-align:left !important;'>本公司受邀參加櫃買中心舉辦之「業績發表會」，
+說明本公司115年第二季營運概況及未來展望。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="444220260916M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>444220260916M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="444220260916E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>444220260916E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.jb-group.com.tw/投資人活動及簡報' target='_blink'><font color='blue'><u>https://www.jb-group.com.tw/投資人活動及簡報</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='https://www.youtube.com/watch?v=VIuypc67OS4'><font color=blue><u>https://www.youtube.com/watch?v=VIuypc67OS4</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無。</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="4442";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' >
+<td style='text-align:left !important;'>4542</td><td>科嶠</td>
+<td align='center'>115/09/01</td>
+<td align='center'>13:30</td>
+<td style='text-align:left !important;'>台北寒舍艾美酒店(台北市信義區松仁路38號2樓)</td>
+<td style='text-align:left !important;'>本公司受邀參加櫃買中心暨永豐金證券合作舉辦之「2026年半導體展高峰論壇」，說明本公司簡介與營運概況。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="454220260831M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>454220260831M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="454220260831E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>454220260831E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.asianeotech.com/' target='_blink'><font color='blue'><u>https://www.asianeotech.com/</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='http://irconference.twse.com.tw/4542_9_20260901_ch.mp4'><font color=blue><u>http://irconference.twse.com.tw/4542_9_20260901_ch.mp4</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="4542";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' >
+<td style='text-align:left !important;'>4580</td><td>捷流閥業</td>
+<td align='center'>115/09/30</td>
+<td align='center'>14:00</td>
+<td style='text-align:left !important;'>統一證券B2會議室(台北市東興路8號B2)</td>
+<td style='text-align:left !important;'>本公司受邀參加統一證券舉辦之法人說明會</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="458020260930M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>458020260930M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="458020260930E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>458020260930E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'>無</td><td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='http://irconference.twse.com.tw/4580_14_20260930_ch.mp4'><font color=blue><u>http://irconference.twse.com.tw/4580_14_20260930_ch.mp4</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="4580";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' >
+<td style='text-align:left !important;'>4711</td><td>永純</td>
+<td align='center'>115/09/22</td>
+<td align='center'>16:00</td>
+<td style='text-align:left !important;'>線上法說會</td>
+<td style='text-align:left !important;'>本公司受邀參加元大證券舉辦之線上法說會，報告本公司營運情形。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="471120260921M001.pptx";document.fm_fileDownload.submit();'><font color='blue'><u>471120260921M001.pptx</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="471120260921E001.pptx";document.fm_fileDownload.submit();'><font color='blue'><u>471120260921E001.pptx</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.yongshunchemical.com/Workshop.htm' target='_blink'><font color='blue'><u>https://www.yongshunchemical.com/Workshop.htm</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='http://irconference.twse.com.tw/4711_5_20260922_ch.mp4'><font color=blue><u>http://irconference.twse.com.tw/4711_5_20260922_ch.mp4</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無。</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="4711";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' >
+<td style='text-align:left !important;'>4749</td><td>新應材</td>
+<td align='center'>115/09/15 至 115/09/23</td>
+<td align='center'>10:00</td>
+<td style='text-align:left !important;'>9/15:W Hotel Taipei；
+9/21~9/23:線上法說會</td>
+<td style='text-align:left !important;'>9/15:本公司受邀參加UBS舉辦之UBS Taiwan Summit 2026，說明本公司之營運概況；
+9/21~9/23:本公司受邀參加美林證券舉辦之2026 Asia Pacific Conference，說明本公司之營運概況</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="474920260818M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>474920260818M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="474920260818E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>474920260818E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.aemc.com.tw/investors/shareholder/236/#content' target='_blink'><font color='blue'><u>https://www.aemc.com.tw/investors/shareholder/236/#content</u></font></a></td>
+<td style='text-align:left !important;'>&nbsp;</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="4749";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' >
+<td style='text-align:left !important;'>4772</td><td>台特化</td>
+<td align='center'>115/09/01</td>
+<td align='center'>09:30</td>
+<td style='text-align:left !important;'>台北寒舍艾美酒店2F</td>
+<td style='text-align:left !important;'>本公司受邀參加2026櫃買中心暨永豐金證券半導體展高峰論壇</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="477220260831M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>477220260831M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="477220260831E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>477220260831E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.tscs.com.tw/category/activity-message' target='_blink'><font color='blue'><u>https://www.tscs.com.tw/category/activity-message</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='http://irconference.twse.com.tw/4772_13_20260901_ch.mp4'><font color=blue><u>http://irconference.twse.com.tw/4772_13_20260901_ch.mp4</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="4772";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' >
+<td style='text-align:left !important;'>4772</td><td>台特化</td>
+<td align='center'>115/09/09</td>
+<td align='center'>09:30</td>
+<td style='text-align:left !important;'>台北晶華酒店4F</td>
+<td style='text-align:left !important;'>本公司受邀參加元大證券辦理之第三季投資論壇</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="477220260909M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>477220260909M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="477220260909E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>477220260909E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.tscs.com.tw/category/activity-message' target='_blink'><font color='blue'><u>https://www.tscs.com.tw/category/activity-message</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='https://www.tscs.com.tw/news'><font color=blue><u>https://www.tscs.com.tw/news</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="4772";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' >
+<td style='text-align:left !important;'>4806</td><td>桂田文創</td>
+<td align='center'>115/09/30</td>
+<td align='center'>14:00</td>
+<td style='text-align:left !important;'>線上法說會</td>
+<td style='text-align:left !important;'>本公司受邀參加康和證券舉辦之線上法人說明會，說明本公司營業概況。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="480620260930M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>480620260930M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="480620260930E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>480620260930E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.ktcce.com.tw/corporate-briefing-information/' target='_blink'><font color='blue'><u>https://www.ktcce.com.tw/corporate-briefing-information/</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='http://irconference.twse.com.tw/4806_19_20260930_ch.mp4'><font color=blue><u>http://irconference.twse.com.tw/4806_19_20260930_ch.mp4</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="4806";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' >
+<td style='text-align:left !important;'>4905</td><td>台聯電</td>
+<td align='center'>115/09/01</td>
+<td align='center'>15:00</td>
+<td style='text-align:left !important;'>線上法說會。</td>
+<td style='text-align:left !important;'>說明本公司之營運概況及財務業務等相關資訊。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="490520260901M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>490520260901M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="490520260901E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>490520260901E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.tainet.com.tw/stakeholder/investor-conference/' target='_blink'><font color='blue'><u>https://www.tainet.com.tw/stakeholder/investor-conference/</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='https://www.youtube.com/watch?v=g1zRlvJo_yo&amp;t=318s'><font color=blue><u>https://www.youtube.com/watch?v=g1zRlvJo_yo&amp;t=318s</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>相關資訊將依規定揭露於公開資訊觀測站及本公司網站。</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="4905";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' >
+<td style='text-align:left !important;'>4966</td><td>譜瑞-KY</td>
+<td align='center'>115/09/09</td>
+<td align='center'>15:30</td>
+<td style='text-align:left !important;'>宏遠證券七樓會議室 (台北市信義路四段236號7樓)</td>
+<td style='text-align:left !important;'>公告本公司於民國115年09月09日受邀參加宏遠證券於宏遠證券七樓會議室舉辦之2026年
+趨勢產業論壇，會中就本公司已公開發佈之財務數字、經營績效等相關資訊做說明。簡報
+資料請參閱台灣公開資訊觀測站(http://mops.twse.com.tw)。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="496620260907M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>496620260907M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="496620260907E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>496620260907E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'>無</td><td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='http://irconference.twse.com.tw/4966_194_20260909_ch.mp4'><font color=blue><u>http://irconference.twse.com.tw/4966_194_20260909_ch.mp4</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無。</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="4966";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' >
+<td style='text-align:left !important;'>4966</td><td>譜瑞-KY</td>
+<td align='center'>115/09/14</td>
+<td align='center'>09:00</td>
+<td style='text-align:left !important;'>台北W飯店(台北市信義區忠孝東路5段10號)</td>
+<td style='text-align:left !important;'>公告本公司於民國115年09月14日受邀參加瑞銀證券於台北W飯店舉辦之Taiwan 
+Summit 2026，會中就本公司已公開發佈之財務數字、經營績效等相關資訊做
+說明。簡報資料請參閱台灣公開資訊觀測站(http://mops.twse.com.tw)。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="496620260907M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>496620260907M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="496620260907E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>496620260907E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'>無</td><td style='text-align:left !important;'>&nbsp;</td>
+<td style='text-align:left !important;'>無。</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="4966";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' >
+<td style='text-align:left !important;'>4971</td><td>IET-KY</td>
+<td align='center'>115/09/16</td>
+<td align='center'>10:00</td>
+<td style='text-align:left !important;'>線上連結</td>
+<td style='text-align:left !important;'>本公司受邀參加統一證舉辦法人座談會，會中就本公司已公開之資訊進行說明。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="497120260827M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>497120260827M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="497120260827E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>497120260827E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'>無</td><td style='text-align:left !important;'>&nbsp;</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="4971";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' >
+<td style='text-align:left !important;'>4991</td><td>環宇-KY</td>
+<td align='center'>115/09/14 至 115/09/16</td>
+<td align='center'>10:00</td>
+<td style='text-align:left !important;'>W Taipei Hotel.</td>
+<td style='text-align:left !important;'>本公司受邀參加UBS證券舉辦之UBS Taiwan Summit 2026，說明公司營運狀況。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="499120260805M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>499120260805M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="499120260805E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>499120260805E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'>無</td><td style='text-align:left !important;'>&nbsp;</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="4991";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' >
+<td style='text-align:left !important;'>4991</td><td>環宇-KY</td>
+<td align='center'>115/09/07 至 115/09/08</td>
+<td align='center'>11:00</td>
+<td style='text-align:left !important;'>Island Shangri-La Hotel, Pacific Place, Supreme Court Road, Central, Hong Kong.</td>
+<td style='text-align:left !important;'>本公司受邀參加麥格理證券舉辦之Macquarie Asia Technology Conference 2026: Next Innovations，說明公司營運狀況。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="499120260805M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>499120260805M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="499120260805E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>499120260805E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'>無</td><td style='text-align:left !important;'>&nbsp;</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="4991";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' >
+<td style='text-align:left !important;'>5009</td><td>榮剛</td>
+<td align='center'>115/09/29</td>
+<td align='center'>14:00</td>
+<td style='text-align:left !important;'>Webex線上會議</td>
+<td style='text-align:left !important;'>本公司受邀參加國票證券所舉辦之法說會</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="500920260929M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>500920260929M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="500920260929E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>500920260929E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.gmtc.com.tw/tw/investor/information/seminar' target='_blink'><font color='blue'><u>https://www.gmtc.com.tw/tw/investor/information/seminar</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='https://drive.google.com/file/d/1ZMrk-DSXPBbKB2Na1PI8n201EvPqU2ne/view?usp=sharing'><font color=blue><u>https://drive.google.com/file/d/1ZMrk-DSXPBbKB2Na1PI8n201EvPqU2ne/view?usp=sharing</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="5009";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' >
+<td style='text-align:left !important;'>5220</td><td>萬達光電</td>
+<td align='center'>115/09/21</td>
+<td align='center'>14:30</td>
+<td style='text-align:left !important;'>線上法人說明會</td>
+<td style='text-align:left !important;'>本公司受邀參加兆豐證券舉&#36775;之法人說明會。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="522020260921M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>522020260921M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="522020260921E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>522020260921E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.higgstec.com/zh-hant/investor/financial/conference' target='_blink'><font color='blue'><u>https://www.higgstec.com/zh-hant/investor/financial/conference</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='http://irconference.twse.com.tw/5220_8_20260921_ch.mp4'><font color=blue><u>http://irconference.twse.com.tw/5220_8_20260921_ch.mp4</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="5220";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' >
+<td style='text-align:left !important;'>5228</td><td>鈺鎧</td>
+<td align='center'>115/09/02</td>
+<td align='center'>14:30</td>
+<td style='text-align:left !important;'>台開大樓19樓 1901會議室 (台北市重慶南路一段2號)</td>
+<td style='text-align:left !important;'>本公司受邀參加永豐金證券舉辦之法人座談會，說明公司營運現況及未來展望</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="522820260831M001.pptx";document.fm_fileDownload.submit();'><font color='blue'><u>522820260831M001.pptx</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="522820260831E001.pptx";document.fm_fileDownload.submit();'><font color='blue'><u>522820260831E001.pptx</u></font></a></td>
+<td style='text-align:left !important;'>無</td><td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='https://youtu.be/QZAR38Im_as'><font color=blue><u>https://youtu.be/QZAR38Im_as</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>欲參加者請洽永豐金證鄒小姐(02)23828166或mail：ECM@sinopac.com</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="5228";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' >
+<td style='text-align:left !important;'>5274</td><td>信驊</td>
+<td align='center'>115/09/07 至 115/09/08</td>
+<td align='center'>16:00</td>
+<td style='text-align:left !important;'>倫敦</td>
+<td style='text-align:left !important;'>受邀參加永豐金證券舉辦之2026倫敦Corporate Access Day，說明本公司營運概況。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="527420260904M003.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>527420260904M003.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="527420260904E003.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>527420260904E003.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.aspeedtech.com' target='_blink'><font color='blue'><u>https://www.aspeedtech.com</u></font></a></td>
+<td style='text-align:left !important;'>&nbsp;</td>
+<td style='text-align:left !important;'>無。</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="5274";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' >
+<td style='text-align:left !important;'>5274</td><td>信驊</td>
+<td align='center'>115/09/08 至 115/09/10</td>
+<td align='center'>21:00</td>
+<td style='text-align:left !important;'>紐約市中心希爾頓酒店</td>
+<td style='text-align:left !important;'>受邀參加花旗證券舉辦之2026 GEMs Conference，說明本公司營運概況。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="527420260904M003.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>527420260904M003.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="527420260904E003.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>527420260904E003.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.aspeedtech.com' target='_blink'><font color='blue'><u>https://www.aspeedtech.com</u></font></a></td>
+<td style='text-align:left !important;'>&nbsp;</td>
+<td style='text-align:left !important;'>無。</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="5274";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' >
+<td style='text-align:left !important;'>5287</td><td>數字</td>
+<td align='center'>115/09/24</td>
+<td align='center'>14:30</td>
+<td style='text-align:left !important;'>國票證券(台北市南京東路五段188號15樓)</td>
+<td style='text-align:left !important;'>本公司受邀參加，國票證券舉辦之法人說明會，會中就本公司已公開發佈之財務數字、經營績效等相關資訊做說明。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="528720260923M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>528720260923M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="528720260923E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>528720260923E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'>無</td><td style='text-align:left !important;'>&nbsp;</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="5287";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' >
+<td style='text-align:left !important;'>5291</td><td>邑昇</td>
+<td align='center'>115/09/01</td>
+<td align='center'>13:30</td>
+<td style='text-align:left !important;'>台北寒舍艾美酒店(台北市信義區松仁路38號2樓)</td>
+<td style='text-align:left !important;'>本公司受邀參加櫃買中心與永豐金證券共同舉辦之TPEx &amp; SinoPac Pre-Semicon Taiwan Summit Forum，說明本公司之營運概況。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="529120260901M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>529120260901M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="529120260901E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>529120260901E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://eiso.com.tw/' target='_blink'><font color='blue'><u>https://eiso.com.tw/</u></font></a></td>
+<td style='text-align:left !important;'>&nbsp;</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="5291";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' >
+<td style='text-align:left !important;'>5353</td><td>台林</td>
+<td align='center'>115/09/10</td>
+<td align='center'>14:30</td>
+<td style='text-align:left !important;'>線上法說會</td>
+<td style='text-align:left !important;'>本公司受邀參加台新綜合證券主辦之線上法說會，說明公司營運概況及未來展望。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="535320260910M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>535320260910M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="535320260910E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>535320260910E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.tailyn.com.tw/tw/investor/Financial%20Reports/' target='_blink'><font color='blue'><u>https://www.tailyn.com.tw/tw/investor/Financial%20Reports/</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='http://irconference.twse.com.tw/5353_11_20260910_ch.mp4'><font color=blue><u>http://irconference.twse.com.tw/5353_11_20260910_ch.mp4</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="5353";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' >
+<td style='text-align:left !important;'>5438</td><td>東友</td>
+<td align='center'>115/09/30</td>
+<td align='center'>14:00</td>
+<td style='text-align:left !important;'>線上法人說明會</td>
+<td style='text-align:left !important;'>本公司受邀參加康和證券舉辦之線上法人說明會，報告本公司營運概況</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="543820260929M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>543820260929M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="543820260929E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>543820260929E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.tecoimage.com.tw/investor/zh-tw/investor.html' target='_blink'><font color='blue'><u>https://www.tecoimage.com.tw/investor/zh-tw/investor.html</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='http://irconference.twse.com.tw/5438_17_20260930_ch.mp4'><font color=blue><u>http://irconference.twse.com.tw/5438_17_20260930_ch.mp4</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="5438";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' >
+<td style='text-align:left !important;'>5455</td><td>昇益</td>
+<td align='center'>115/09/23</td>
+<td align='center'>14:00</td>
+<td style='text-align:left !important;'>線上法說會</td>
+<td style='text-align:left !important;'>本公司受邀參加台新證券舉辦之線上法人說明會，說明公司營運現況及展望。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="545520260923M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>545520260923M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="545520260923E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>545520260923E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'>無</td><td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='http://irconference.twse.com.tw/5455_5_20260923_ch.mp4'><font color=blue><u>http://irconference.twse.com.tw/5455_5_20260923_ch.mp4</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="5455";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' >
+<td style='text-align:left !important;'>5481</td><td>新華</td>
+<td align='center'>115/09/30</td>
+<td align='center'>14:30</td>
+<td style='text-align:left !important;'>線上法說會</td>
+<td style='text-align:left !important;'>本公司受邀參加中國信託綜合證券(股)公司舉辦之線上法說會</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="548120260930M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>548120260930M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="548120260930E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>548120260930E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.sinotact.com/zh/' target='_blink'><font color='blue'><u>https://www.sinotact.com/zh/</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='http://irconference.twse.com.tw/5481_7_20260930_ch.mp4'><font color=blue><u>http://irconference.twse.com.tw/5481_7_20260930_ch.mp4</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="5481";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' >
+<td style='text-align:left !important;'>5493</td><td>三聯</td>
+<td align='center'>115/09/02</td>
+<td align='center'>14:50</td>
+<td style='text-align:left !important;'>櫃買中心11樓多功能資訊媒體區</td>
+<td style='text-align:left !important;'>115年第3次(115Q2財報)業績發表會</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="549320260902M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>549320260902M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="549320260902E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>549320260902E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://sanlien.com.tw/法人說明會' target='_blink'><font color='blue'><u>https://sanlien.com.tw/法人說明會</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='https://www.youtube.com/watch?v=pzlgqDCoJyM'><font color=blue><u>https://www.youtube.com/watch?v=pzlgqDCoJyM</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>完整財務業務資訊請至公開資訊觀測站之法人說明會一覽表或法說會項目下查閱</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="5493";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' >
+<td style='text-align:left !important;'>5520</td><td>力泰</td>
+<td align='center'>115/09/17</td>
+<td align='center'>14:00</td>
+<td style='text-align:left !important;'>報名表單
+https://www.surveycake.com/s/8o2e7</td>
+<td style='text-align:left !important;'>群益金鼎證券舉辦之法人說明會，說明本公司營運成果及未來展望 活動內容詢問電話：02-8780-8888 #365傅先生</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="552020260915M001.pptx";document.fm_fileDownload.submit();'><font color='blue'><u>552020260915M001.pptx</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="552020260915E001.pptx";document.fm_fileDownload.submit();'><font color='blue'><u>552020260915E001.pptx</u></font></a></td>
+<td style='text-align:left !important;'>無</td><td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='http://irconference.twse.com.tw/5520_3_20260917_ch.mp4'><font color=blue><u>http://irconference.twse.com.tw/5520_3_20260917_ch.mp4</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>法說會內容檔案於當日會後公告於公開資訊觀測站</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="5520";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' >
+<td style='text-align:left !important;'>5530</td><td>龍巖</td>
+<td align='center'>115/09/29</td>
+<td align='center'>14:30</td>
+<td style='text-align:left !important;'>台北市忠孝東路二段95號 (兆豐證券總公司)</td>
+<td style='text-align:left !important;'>本公司受邀參加由兆豐證券舉行之投資座談，向機構投資人介紹公司概況及115年第二季營運成果</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="553020260929M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>553020260929M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="553020260929E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>553020260929E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.lyls.com.tw/sitePage/investorrelations' target='_blink'><font color='blue'><u>https://www.lyls.com.tw/sitePage/investorrelations</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='https://youtu.be/A_aS7bOOmEw'><font color=blue><u>https://youtu.be/A_aS7bOOmEw</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="5530";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' >
+<td style='text-align:left !important;'>5536</td><td>聖暉*</td>
+<td align='center'>115/08/17 至 115/09/15</td>
+<td align='center'>14:30</td>
+<td style='text-align:left !important;'>8/17國票金控大樓8/18台北101 9/1台北寒舍艾美酒店9/9台北晶華酒店9/14~9/15W Taipei</td>
+<td style='text-align:left !important;'>8/17:本公司受邀參加國票綜合證券舉辦之法人說明會
+8/18:本公司受邀參加BofA Securities舉辦之2026 BofA Taiwan Tech Forum
+9/1:本公司受邀參加櫃買中心與永豐金證券舉辦之2026年半導體展高峰論壇
+9/9:本公司及子公司朋億(股)公司與銳澤實業(股)公司受邀參加元大證券舉辦之2026元大證券第三季投資論壇
+9/14~9/15:本公司受邀參加UBS舉辦之UBS Taiwan Summit 2026，於會議中說明本公司2026年第二季營運狀況</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="553620260817M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>553620260817M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="553620260817E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>553620260817E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.acter.com.tw/investors/conference' target='_blink'><font color='blue'><u>https://www.acter.com.tw/investors/conference</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='https://www.acter.com.tw/investors/conference'><font color=blue><u>https://www.acter.com.tw/investors/conference</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="5536";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' >
+<td style='text-align:left !important;'>5536</td><td>聖暉*</td>
+<td align='center'>115/09/07 至 115/09/23</td>
+<td align='center'>09:00</td>
+<td style='text-align:left !important;'>9/7~9/8:Island Shangri-La, Hong Kong
+9/22~9/23:Hong Kong</td>
+<td style='text-align:left !important;'>9/7~9/8: 本公司受邀參加MACQUARIE舉辦之Macquarie NEXT INNOVATIONS Tech Conference 2026
+9/22~9/23: 本公司受邀參加BofA Securities舉辦之2026 Asia Pacific Conference，於會議中說明本公司2026年第二季營運狀況</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="553620260817M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>553620260817M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="553620260817E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>553620260817E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.acter.com.tw/investors/conference' target='_blink'><font color='blue'><u>https://www.acter.com.tw/investors/conference</u></font></a></td>
+<td style='text-align:left !important;'>&nbsp;</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="5536";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' >
+<td style='text-align:left !important;'>5547</td><td>久舜</td>
+<td align='center'>115/09/30</td>
+<td align='center'>14:00</td>
+<td style='text-align:left !important;'>線上法人說明會</td>
+<td style='text-align:left !important;'>本公司受邀參加統一證券舉辦之線上法人說明會</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="554720260929M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>554720260929M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="554720260929E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>554720260929E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://jioushun.com.tw/investor-relations/event-information/' target='_blink'><font color='blue'><u>https://jioushun.com.tw/investor-relations/event-information/</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='https://youtu.be/HvnmY_ZSvJc?si=vz4Cd_mdzVRZAxMh'><font color=blue><u>https://youtu.be/HvnmY_ZSvJc?si=vz4Cd_mdzVRZAxMh</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="5547";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' >
+<td style='text-align:left !important;'>5604</td><td>中連</td>
+<td align='center'>115/09/02</td>
+<td align='center'>14:00</td>
+<td style='text-align:left !important;'>台中市西屯區工業區一路7號2樓</td>
+<td style='text-align:left !important;'>115Q2營業狀況說明</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="560420260902M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>560420260902M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="560420260902E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>560420260902E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='http://www.cltc.com.tw' target='_blink'><font color='blue'><u>http://www.cltc.com.tw</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='http://irconference.twse.com.tw/5604_5_20260902_ch.mp4'><font color=blue><u>http://irconference.twse.com.tw/5604_5_20260902_ch.mp4</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="5604";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' >
+<td style='text-align:left !important;'>5903</td><td>全家</td>
+<td align='center'>115/09/16</td>
+<td align='center'>14:30</td>
+<td style='text-align:left !important;'>線上會議</td>
+<td style='text-align:left !important;'>本公司受邀參加宏遠證券舉辦之法人說明會，說明本公司營運狀況。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="590320260916M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>590320260916M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="590320260916E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>590320260916E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.family.com.tw/Web_EnterPrise/page/conference.aspx' target='_blink'><font color='blue'><u>https://www.family.com.tw/Web_EnterPrise/page/conference.aspx</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='http://irconference.twse.com.tw/5903_39_20260916_ch.mp4'><font color=blue><u>http://irconference.twse.com.tw/5903_39_20260916_ch.mp4</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>相關資訊請參考公開資訊觀測站</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="5903";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' >
+<td style='text-align:left !important;'>6023</td><td>元大期貨</td>
+<td align='center'>115/09/22</td>
+<td align='center'>14:00</td>
+<td style='text-align:left !important;'>線上法說會</td>
+<td style='text-align:left !important;'>本公司受邀參加元大證券舉辦之線上法說會，報告本公司營運狀況。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="602320260922M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>602320260922M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="602320260922E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>602320260922E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.yuantafutures.com.tw/shareholder_04' target='_blink'><font color='blue'><u>https://www.yuantafutures.com.tw/shareholder_04</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='http://irconference.twse.com.tw/6023_13_20260922_ch.mp4'><font color=blue><u>http://irconference.twse.com.tw/6023_13_20260922_ch.mp4</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="6023";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' >
+<td style='text-align:left !important;'>6143</td><td>振曜</td>
+<td align='center'>115/09/15</td>
+<td align='center'>13:30</td>
+<td style='text-align:left !important;'>台北茹曦酒店(台北市松山區敦化北路100號)</td>
+<td style='text-align:left !important;'>本公司受群益金鼎證券邀請，將於法人說明會中說明公司營運狀況</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="614320260911M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>614320260911M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="614320260911E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>614320260911E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.netronixinc.com/investors_C_05.aspx' target='_blink'><font color='blue'><u>https://www.netronixinc.com/investors_C_05.aspx</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='http://irconference.twse.com.tw/6143_25_20260915_ch.mp3'><font color=blue><u>http://irconference.twse.com.tw/6143_25_20260915_ch.mp3</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="6143";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' >
+<td style='text-align:left !important;'>6147</td><td>頎邦</td>
+<td align='center'>115/09/09</td>
+<td align='center'>15:30</td>
+<td style='text-align:left !important;'>台北市信義路四段236號7F</td>
+<td style='text-align:left !important;'>說明本公司營運概況及產業發展</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="614720260908M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>614720260908M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="614720260908E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>614720260908E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.chipbond.com.tw/zh-tw/ir_page/investor-conference' target='_blink'><font color='blue'><u>https://www.chipbond.com.tw/zh-tw/ir_page/investor-conference</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='http://irconference.twse.com.tw/6147_69_20260909_ch.mp4'><font color=blue><u>http://irconference.twse.com.tw/6147_69_20260909_ch.mp4</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="6147";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' >
+<td style='text-align:left !important;'>6173</td><td>信昌電</td>
+<td align='center'>115/09/10</td>
+<td align='center'>14:00</td>
+<td style='text-align:left !important;'>宏遠證券7樓會議室(台北市大安區信義路四段236號7樓)</td>
+<td style='text-align:left !important;'>本公司受邀參加宏遠證券舉辦之「2026年趨勢產業論壇」，說明本公司營運狀況。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="617320260910M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>617320260910M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="617320260910E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>617320260910E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.pdc.com.tw/tw/investor-69-page102' target='_blink'><font color='blue'><u>https://www.pdc.com.tw/tw/investor-69-page102</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='http://irconference.twse.com.tw/6173_19_20260910_ch.mp4'><font color=blue><u>http://irconference.twse.com.tw/6173_19_20260910_ch.mp4</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無。</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="6173";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' >
+<td style='text-align:left !important;'>6187</td><td>萬潤</td>
+<td align='center'>115/09/21 至 115/09/23</td>
+<td align='center'>15:00</td>
+<td style='text-align:left !important;'>Island Shangri-La Hotel, Hong Kong</td>
+<td style='text-align:left !important;'>本公司受邀參加「BofA 2026 Asia Pacific Conference」</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="618720260826M003.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>618720260826M003.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="618720260826E003.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>618720260826E003.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.allring-tech.com.tw/index.php?option=module&amp;lang=cht&amp;task=showlist&amp;id=23&amp;index=3' target='_blink'><font color='blue'><u>https://www.allring-tech.com.tw/index.php?option=module&amp;lang=cht&amp;task=showlist&amp;id=23&amp;index=3</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+未輸
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="6187";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' >
+<td style='text-align:left !important;'>6187</td><td>萬潤</td>
+<td align='center'>115/09/15</td>
+<td align='center'>12:00</td>
+<td style='text-align:left !important;'>台北W飯店</td>
+<td style='text-align:left !important;'>本公司受邀參加「UBS Taiwan Summit 2026」，說明本公司簡介與營運概況。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="618720260826M003.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>618720260826M003.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="618720260826E003.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>618720260826E003.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.allring-tech.com.tw/index.php?option=module&amp;lang=cht&amp;task=showlist&amp;id=23&amp;index=3' target='_blink'><font color='blue'><u>https://www.allring-tech.com.tw/index.php?option=module&amp;lang=cht&amp;task=showlist&amp;id=23&amp;index=3</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+未輸
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="6187";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' >
+<td style='text-align:left !important;'>6190</td><td>萬泰科</td>
+<td align='center'>115/09/01</td>
+<td align='center'>14:30</td>
+<td style='text-align:left !important;'>凱基證券總公司12F會議室(台北市中山區明水路700號)</td>
+<td style='text-align:left !important;'>公司營運成果及未來展望</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="619020260901M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>619020260901M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="619020260901E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>619020260901E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='http://www.wontex.com' target='_blink'><font color='blue'><u>http://www.wontex.com</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='https://www.youtube.com/watch?v=Y4YSAjmQ4f0'><font color=blue><u>https://www.youtube.com/watch?v=Y4YSAjmQ4f0</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>會議資料將於法說會後揭露於公開資訊觀測站及公司網站</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="6190";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' >
+<td style='text-align:left !important;'>6198</td><td>瑞築</td>
+<td align='center'>115/09/04</td>
+<td align='center'>15:00</td>
+<td style='text-align:left !important;'>會議連結 https://tssco.webex.com/join/hab</td>
+<td style='text-align:left !important;'>瑞築建設受邀參加台新證券舉辦之線上法說會，說明本公司營運概況及未來展望並回答投資人提問。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="619820260903M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>619820260903M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="619820260903E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>619820260903E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'>無</td><td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='http://irconference.twse.com.tw/6198_4_20260904_ch.mp4'><font color=blue><u>http://irconference.twse.com.tw/6198_4_20260904_ch.mp4</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="6198";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' >
+<td style='text-align:left !important;'>6212</td><td>理銘</td>
+<td align='center'>115/09/22</td>
+<td align='center'>14:00</td>
+<td style='text-align:left !important;'>線上法說會</td>
+<td style='text-align:left !important;'>本公司受邀參加台新證券舉辦之線上法說會，說明公司財務及營運概況。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="621220260922M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>621220260922M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="621220260922E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>621220260922E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'>無</td><td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='http://irconference.twse.com.tw/6212_5_20260922_ch.mp4'><font color=blue><u>http://irconference.twse.com.tw/6212_5_20260922_ch.mp4</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="6212";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' >
+<td style='text-align:left !important;'>6223</td><td>旺矽</td>
+<td align='center'>115/09/01</td>
+<td align='center'>10:40</td>
+<td style='text-align:left !important;'>台北寒舍艾美酒店</td>
+<td style='text-align:left !important;'>本公司受邀參加櫃買中心暨永豐金證券合作舉辦之「2026年半導體展高峰論壇」，說明本公司簡介與營運概況。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="622320260831M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>622320260831M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="622320260831E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>622320260831E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='http://www.mpi.com.tw' target='_blink'><font color='blue'><u>http://www.mpi.com.tw</u></font></a></td>
+<td style='text-align:left !important;'>&nbsp;</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="6223";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' >
+<td style='text-align:left !important;'>6223</td><td>旺矽</td>
+<td align='center'>115/09/22</td>
+<td align='center'>09:00</td>
+<td style='text-align:left !important;'>香港港島香格里拉大酒店</td>
+<td style='text-align:left !important;'>本公司受邀參加美銀證券舉辦之2026 Asia Pacific Conference，說明本公司簡介與營運概況。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="622320260918M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>622320260918M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="622320260918E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>622320260918E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='http://www.mpi.com.tw' target='_blink'><font color='blue'><u>http://www.mpi.com.tw</u></font></a></td>
+<td style='text-align:left !important;'>&nbsp;</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="6223";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' >
+<td style='text-align:left !important;'>6223</td><td>旺矽</td>
+<td align='center'>115/09/03 至 115/09/08</td>
+<td align='center'>09:00</td>
+<td style='text-align:left !important;'>紐約及倫敦</td>
+<td style='text-align:left !important;'>本公司受邀參加永豐金證券舉辦之2026紐約&amp;倫敦Corporate Access Day，說明本公司簡介與營運概況。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="622320260831M002.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>622320260831M002.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="622320260831E002.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>622320260831E002.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='http://www.mpi.com.tw' target='_blink'><font color='blue'><u>http://www.mpi.com.tw</u></font></a></td>
+<td style='text-align:left !important;'>&nbsp;</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="6223";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' >
+<td style='text-align:left !important;'>6248</td><td>沛波</td>
+<td align='center'>115/09/01</td>
+<td align='center'>14:30</td>
+<td style='text-align:left !important;'>Webex線上會議</td>
+<td style='text-align:left !important;'>本公司受邀參加康和證券舉辦之線上法說會，說明本公司營運成果及未來展望。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="624820260901M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>624820260901M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="624820260901E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>624820260901E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'>無</td><td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='https://youtu.be/IVcth0MPjWs'><font color=blue><u>https://youtu.be/IVcth0MPjWs</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無。</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="6248";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' >
+<td style='text-align:left !important;'>6261</td><td>久元</td>
+<td align='center'>115/09/16</td>
+<td align='center'>14:30</td>
+<td style='text-align:left !important;'>線上法說會</td>
+<td style='text-align:left !important;'>本公司受邀參加富邦證券主辦之線上法說會，說明本公司營運概況與獲利情況及未來展望。</td>
+<td style='text-align:left !important;'>內容檔案於當日會後公告於公開資訊觀測站</td>
+<td style='text-align:left !important;'>內容檔案於當日會後公告於公開資訊觀測站</td>
+<td style='text-align:left !important;'><a href='https://www.ytec.com.tw/investor/conference' target='_blink'><font color='blue'><u>https://www.ytec.com.tw/investor/conference</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='http://irconference.twse.com.tw/6261_60_20260916_ch.mp4'><font color=blue><u>http://irconference.twse.com.tw/6261_60_20260916_ch.mp4</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="6261";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' >
+<td style='text-align:left !important;'>6510</td><td>精測</td>
+<td align='center'>115/09/07 至 115/09/08</td>
+<td align='center'>09:00</td>
+<td style='text-align:left !important;'>香港</td>
+<td style='text-align:left !important;'>本公司受邀參加麥格理證券舉辦之「Macquarie NEXT INNOVATIONS Tech Conference 2026」，會中就本公司7/29法說會已公開之財務數字、經營績效等相關資訊進行說明。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="651020260817M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>651020260817M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="651020260817E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>651020260817E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'>無</td><td style='text-align:left !important;'>&nbsp;</td>
+<td style='text-align:left !important;'>無。</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="6510";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' >
+<td style='text-align:left !important;'>6510</td><td>精測</td>
+<td align='center'>115/09/22 至 115/09/24</td>
+<td align='center'>09:00</td>
+<td style='text-align:left !important;'>香港</td>
+<td style='text-align:left !important;'>本公司受邀參加美銀證券舉辦之「2026 Asia Pacific Conference」，會中就本公司7/29法說會已公開之財務數字、經營績效等相關資訊進行說明。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="651020260817M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>651020260817M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="651020260817E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>651020260817E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'>無</td><td style='text-align:left !important;'>&nbsp;</td>
+<td style='text-align:left !important;'>無。</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="6510";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' >
+<td style='text-align:left !important;'>6510</td><td>精測</td>
+<td align='center'>115/09/14 至 115/09/15</td>
+<td align='center'>10:00</td>
+<td style='text-align:left !important;'>W Taipei</td>
+<td style='text-align:left !important;'>本公司受邀參加瑞銀證券舉辦之「UBS Taiwan Summit 2026」，會中就本公司7/29法說會已公開之財務數字、經營績效等相關資訊進行說明。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="651020260817M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>651020260817M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="651020260817E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>651020260817E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'>無</td><td style='text-align:left !important;'>&nbsp;</td>
+<td style='text-align:left !important;'>無。</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="6510";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' >
+<td style='text-align:left !important;'>6510</td><td>精測</td>
+<td align='center'>115/09/01</td>
+<td align='center'>09:30</td>
+<td style='text-align:left !important;'>台北寒舍艾美酒店2樓</td>
+<td style='text-align:left !important;'>本公司受邀參加櫃買中心與永豐金證券舉辦之「2026年半導體展高峰論壇」，會中就本公司7/29法說會已公開之財務數字、經營績效等相關資訊進行說明。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="651020260817M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>651020260817M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="651020260817E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>651020260817E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'>無</td><td style='text-align:left !important;'>&nbsp;</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="6510";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' >
+<td style='text-align:left !important;'>6523</td><td>達爾膚</td>
+<td align='center'>115/09/15</td>
+<td align='center'>14:30</td>
+<td style='text-align:left !important;'>台北市中山區建國北路一段96號台證大樓B1(福爾摩沙廳)</td>
+<td style='text-align:left !important;'>本公司受邀參加台新證券舉辦之法人說明會，說明近期營運成果及未來展望。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="652320260915M002.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>652320260915M002.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="652320260915E002.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>652320260915E002.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.drwu.com/pages/investor' target='_blink'><font color='blue'><u>https://www.drwu.com/pages/investor</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='http://irconference.twse.com.tw/6523_33_20260915_ch.MP4'><font color=blue><u>http://irconference.twse.com.tw/6523_33_20260915_ch.MP4</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無。</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="6523";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' >
+<td style='text-align:left !important;'>6556</td><td>勝品</td>
+<td align='center'>115/09/16</td>
+<td align='center'>14:30</td>
+<td style='text-align:left !important;'>網址：https://tssco.webex.com/join/hab</td>
+<td style='text-align:left !important;'>本公司受邀參加台新綜合證券舉辦之法人說明會，說明115年第2季財務及業務相關資訊。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="655620260916M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>655620260916M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="655620260916E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>655620260916E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.topviewcorp.com/posts/en/investor_relations/' target='_blink'><font color='blue'><u>https://www.topviewcorp.com/posts/en/investor_relations/</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='http://irconference.twse.com.tw/6556_5_20260916_ch.mp4'><font color=blue><u>http://irconference.twse.com.tw/6556_5_20260916_ch.mp4</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="6556";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' >
+<td style='text-align:left !important;'>6570</td><td>維田</td>
+<td align='center'>115/09/01</td>
+<td align='center'>13:30</td>
+<td style='text-align:left !important;'>台北寒舍艾美酒店2樓 (110台北市信義區松仁路38號2樓)</td>
+<td style='text-align:left !important;'>應櫃買中心邀請，參加「2026櫃買中心暨永豐金證券半導體展高峰論壇」，說明本公司營運概況及展望。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="657020260831M003.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>657020260831M003.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="657020260831E003.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>657020260831E003.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.aplex.com/index.php/home/view/conference' target='_blink'><font color='blue'><u>https://www.aplex.com/index.php/home/view/conference</u></font></a></td>
+<td style='text-align:left !important;'>&nbsp;</td>
+<td style='text-align:left !important;'>更正法人說明會開始時間。</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="6570";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' >
+<td style='text-align:left !important;'>6570</td><td>維田</td>
+<td align='center'>115/09/01</td>
+<td align='center'>09:30</td>
+<td style='text-align:left !important;'>台北寒舍艾美酒店2樓 (110台北市信義區松仁路38號2樓)</td>
+<td style='text-align:left !important;'>應櫃買中心邀請，參加「2026櫃買中心暨永豐金證券半導體展高峰論壇」，說明本公司營運概況及展望。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="657020260831M002.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>657020260831M002.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="657020260831E002.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>657020260831E002.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.aplex.com/index.php/home/view/conference' target='_blink'><font color='blue'><u>https://www.aplex.com/index.php/home/view/conference</u></font></a></td>
+<td style='text-align:left !important;'>&nbsp;</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="6570";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' >
+<td style='text-align:left !important;'>6570</td><td>維田</td>
+<td align='center'>115/09/04</td>
+<td align='center'>15:15</td>
+<td style='text-align:left !important;'>台北君悅酒店/台北市信義區松壽路2號3樓</td>
+<td style='text-align:left !important;'>受邀參加統一證券2026Q3全球展望秋季投資論壇</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="657020260903M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>657020260903M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="657020260903E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>657020260903E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.aplex.com/index.php/home/view/conference' target='_blink'><font color='blue'><u>https://www.aplex.com/index.php/home/view/conference</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='https://youtu.be/rSdJI3_33gE'><font color=blue><u>https://youtu.be/rSdJI3_33gE</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="6570";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' >
+<td style='text-align:left !important;'>6584</td><td>南俊國際</td>
+<td align='center'>115/09/09</td>
+<td align='center'>09:30</td>
+<td style='text-align:left !important;'>台北晶華酒店4F</td>
+<td style='text-align:left !important;'>公告本公司受邀參加由元大證券舉辦之2026元大證券第三季投資論壇，說明本公司財務及業務相關資訊。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="658420260819M002.pptx";document.fm_fileDownload.submit();'><font color='blue'><u>658420260819M002.pptx</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="658420260819E002.pptx";document.fm_fileDownload.submit();'><font color='blue'><u>658420260819E002.pptx</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://repon.com.tw/tw/legal?page=2' target='_blink'><font color='blue'><u>https://repon.com.tw/tw/legal?page=2</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+未輸
+<br>
+</td>
+<td style='text-align:left !important;'>會議簡報等資料將依規定於期限前揭露於公開資訊觀測站。</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="6584";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' data-page='none;'>
+<td style='text-align:left !important;'>6584</td><td>南俊國際</td>
+<td align='center'>115/09/14 至 115/09/15</td>
+<td align='center'>10:00</td>
+<td style='text-align:left !important;'>W Hotel Taipei</td>
+<td style='text-align:left !important;'>公告本公司受邀參加瑞銀證券舉辦之UBS Taiwan Summit 2026，說明本公司財務及業務相關資訊。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="658420260819M002.pptx";document.fm_fileDownload.submit();'><font color='blue'><u>658420260819M002.pptx</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="658420260819E002.pptx";document.fm_fileDownload.submit();'><font color='blue'><u>658420260819E002.pptx</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.repongroup.com/tw/legal' target='_blink'><font color='blue'><u>https://www.repongroup.com/tw/legal</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+未輸
+<br>
+</td>
+<td style='text-align:left !important;'>會議簡報等資料將依規定於期限前揭露於公開資訊觀測站。</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="6584";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' data-page='none;'>
+<td style='text-align:left !important;'>6584</td><td>南俊國際</td>
+<td align='center'>115/09/01</td>
+<td align='center'>14:00</td>
+<td style='text-align:left !important;'>香港JW萬豪酒店 (JW Marriott Hotel)</td>
+<td style='text-align:left !important;'>公告本公司受邀參加由高盛舉辦之2026年亞洲領袖高峰會，說明本公司財務及業務相關資訊。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="658420260819M002.pptx";document.fm_fileDownload.submit();'><font color='blue'><u>658420260819M002.pptx</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="658420260819E002.pptx";document.fm_fileDownload.submit();'><font color='blue'><u>658420260819E002.pptx</u></font></a></td>
+<td style='text-align:left !important;'>無</td><td style='text-align:left !important;'>
+影音資訊網址：
+未輸
+<br>
+</td>
+<td style='text-align:left !important;'>會議簡報等資料將依規定於期限前揭露於公開資訊觀測站。</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="6584";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' data-page='none;'>
+<td style='text-align:left !important;'>6604</td><td>儒億</td>
+<td align='center'>115/09/10</td>
+<td align='center'>14:30</td>
+<td style='text-align:left !important;'>台北君悅酒店3樓凱悅廳一區(台北市信義區松壽路2號)</td>
+<td style='text-align:left !important;'>本次上櫃前業績發表會將說明產業發展、財務業務狀況、未來風險及財團法人中華民國證券櫃檯買賣中心董事會暨上櫃審議委員會要求本公司於公開說明書補充揭露事項。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="660420260901M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>660420260901M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="660420260901E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>660420260901E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.juoku.com.tw/investor-detail64.htm' target='_blink'><font color='blue'><u>https://www.juoku.com.tw/investor-detail64.htm</u></font></a></td>
+<td style='text-align:left !important;'>&nbsp;</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="6604";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' data-page='none;'>
+<td style='text-align:left !important;'>6613</td><td>朋億*</td>
+<td align='center'>115/09/09</td>
+<td align='center'>13:30</td>
+<td style='text-align:left !important;'>台北晶華酒店4樓 (地址：台北市中山北路二段39巷3號4樓)</td>
+<td style='text-align:left !important;'>本公司與母公司聖暉工程科技(股)公司及子公司銳澤實業(股)公司，受邀參加元大證券舉辦之第三季投資論壇，於會議中說明本公司115年第二季經營成果及營運展望。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="661320260909M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>661320260909M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="661320260909E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>661320260909E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.novatech.com.tw/investors/conference' target='_blink'><font color='blue'><u>https://www.novatech.com.tw/investors/conference</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='https://www.novatech.com.tw/investors/conference'><font color=blue><u>https://www.novatech.com.tw/investors/conference</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="6613";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' data-page='none;'>
+<td style='text-align:left !important;'>6620</td><td>漢達</td>
+<td align='center'>115/09/16</td>
+<td align='center'>14:30</td>
+<td style='text-align:left !important;'>台北市中山區明水路700號</td>
+<td style='text-align:left !important;'>本公司受邀參加凱基證券舉辦之實體座談會，會中就本公司已公開之資訊進行說明。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="662020260917M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>662020260917M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="662020260917E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>662020260917E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://handapharma.com.tw/zh/' target='_blink'><font color='blue'><u>https://handapharma.com.tw/zh/</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+未輸
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="6620";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' data-page='none;'>
+<td style='text-align:left !important;'>6620</td><td>漢達</td>
+<td align='center'>115/09/30</td>
+<td align='center'>12:30</td>
+<td style='text-align:left !important;'>台北市松山區南京東路五段188號15樓</td>
+<td style='text-align:left !important;'>本公司受邀參加國票證券舉辦之實體座談會，會中就本公司已公開之資訊進行說明。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="662020260929M002.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>662020260929M002.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="662020260929E002.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>662020260929E002.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://handapharma.com.tw/zh/' target='_blink'><font color='blue'><u>https://handapharma.com.tw/zh/</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+未輸
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="6620";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' data-page='none;'>
+<td style='text-align:left !important;'>6664</td><td>群翊</td>
+<td align='center'>115/09/01</td>
+<td align='center'>10:40</td>
+<td style='text-align:left !important;'>台北寒舍艾美酒店2樓(地址:台北市信義區松仁路38號)</td>
+<td style='text-align:left !important;'>本公司受邀參加櫃買中心與永豐金證券合作舉辦之「2026年半導體展高峰論壇」，說明公司產業概況及經營績效。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="666420260828M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>666420260828M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="666420260828E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>666420260828E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='http://www.gpline.com.tw' target='_blink'><font color='blue'><u>http://www.gpline.com.tw</u></font></a></td>
+<td style='text-align:left !important;'>&nbsp;</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="6664";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' data-page='none;'>
+<td style='text-align:left !important;'>6667</td><td>信紘科</td>
+<td align='center'>115/09/18</td>
+<td align='center'>14:00</td>
+<td style='text-align:left !important;'>元大證券11樓 (台北市南京東路三段219號11樓)</td>
+<td style='text-align:left !important;'>本公司受邀參加元大證券舉辦實體法人說明會，說明本公司營運概況。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="666720260918M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>666720260918M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="666720260918E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>666720260918E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.trusval.com.tw/big5/investor2_page5_1_0' target='_blink'><font color='blue'><u>https://www.trusval.com.tw/big5/investor2_page5_1_0</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='http://irconference.twse.com.tw/6667_5_20260918_ch.mp4'><font color=blue><u>http://irconference.twse.com.tw/6667_5_20260918_ch.mp4</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="6667";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' data-page='none;'>
+<td style='text-align:left !important;'>6690</td><td>安碁資訊</td>
+<td align='center'>115/09/02</td>
+<td align='center'>14:00</td>
+<td style='text-align:left !important;'>櫃買中心11樓多功能資訊媒體區(台北市羅斯福路二段100號11樓)</td>
+<td style='text-align:left !important;'>本公司受邀參加櫃檯買賣中心舉辦之「櫃買市場業績發表會」。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="669020260902M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>669020260902M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="669020260902E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>669020260902E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.acercsi.com' target='_blink'><font color='blue'><u>https://www.acercsi.com</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='https://vimeopro.com/tpex/investor2026/video/1223258939'><font color=blue><u>https://vimeopro.com/tpex/investor2026/video/1223258939</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無。</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="6690";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' data-page='none;'>
+<td style='text-align:left !important;'>6721</td><td>信實</td>
+<td align='center'>115/09/11</td>
+<td align='center'>14:30</td>
+<td style='text-align:left !important;'>臺北市長安東路一段35號2樓(第一金證券長安大樓二樓會議室)</td>
+<td style='text-align:left !important;'>本公司謹訂2026年09月11日(五)舉辦法人說明會，期望藉此活動
+讓法人及投資者更加瞭解公司營運現況及未來展望。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="672120260910M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>672120260910M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="672120260910E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>672120260910E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'>無</td><td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='https://youtu.be/JY14LdpVo-w'><font color=blue><u>https://youtu.be/JY14LdpVo-w</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無。</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="6721";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' data-page='none;'>
+<td style='text-align:left !important;'>6732</td><td>昇佳電子</td>
+<td align='center'>115/09/22</td>
+<td align='center'>14:00</td>
+<td style='text-align:left !important;'>線上會議。</td>
+<td style='text-align:left !important;'>昇佳受邀參加由第一金證券舉辦之機構法人線上座談會，說明營運概況。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="673220260921M002.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>673220260921M002.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="673220260921E002.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>673220260921E002.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.sensortek.com.tw/index.php/investor-relations-2/financial-calendar/conference/' target='_blink'><font color='blue'><u>https://www.sensortek.com.tw/index.php/investor-relations-2/financial-calendar/conference/</u></font></a></td>
+<td style='text-align:left !important;'>&nbsp;</td>
+<td style='text-align:left !important;'>無。</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="6732";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' data-page='none;'>
+<td style='text-align:left !important;'>6735</td><td>美達科技</td>
+<td align='center'>115/09/01</td>
+<td align='center'>14:00</td>
+<td style='text-align:left !important;'>富邦綜合證券線上法人說明會</td>
+<td style='text-align:left !important;'>本公司受邀參加富邦綜合證券舉辦之線上法人說明會，說明本公司營運概況</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="673520260901M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>673520260901M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="673520260901E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>673520260901E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'>無</td><td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='http://irconference.twse.com.tw/6735_8_20260901_ch.mp4'><font color=blue><u>http://irconference.twse.com.tw/6735_8_20260901_ch.mp4</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="6735";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' data-page='none;'>
+<td style='text-align:left !important;'>6739</td><td>竹陞科技</td>
+<td align='center'>115/09/09</td>
+<td align='center'>13:30</td>
+<td style='text-align:left !important;'>晶華酒店四樓</td>
+<td style='text-align:left !important;'>公告本公司受邀參加元大證券舉辦之法人說明會</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="673920260909M002.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>673920260909M002.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="673920260909E002.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>673920260909E002.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.gutc.com.tw/zh/investor-conference/' target='_blink'><font color='blue'><u>https://www.gutc.com.tw/zh/investor-conference/</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='https://youtu.be/uqXIEWKr42Q'><font color=blue><u>https://youtu.be/uqXIEWKr42Q</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>簡報資料將依規定公告於公開資訊觀測站。</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="6739";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' data-page='none;'>
+<td style='text-align:left !important;'>6752</td><td>叡揚</td>
+<td align='center'>115/09/02</td>
+<td align='center'>15:40</td>
+<td style='text-align:left !important;'>櫃買中心11樓多功能資訊媒體區
+(台北市中正區羅斯福路二段100號11樓)</td>
+<td style='text-align:left !important;'>本公司受邀參加櫃檯買賣中心舉辦之「櫃買市場業績發表會」</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="675220260902M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>675220260902M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="675220260902E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>675220260902E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.gss.com.tw/ir/investor-conference' target='_blink'><font color='blue'><u>https://www.gss.com.tw/ir/investor-conference</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='https://www.youtube.com/watch?v=cU_CBfLvIwE'><font color=blue><u>https://www.youtube.com/watch?v=cU_CBfLvIwE</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="6752";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' data-page='none;'>
+<td style='text-align:left !important;'>6823</td><td>濾能</td>
+<td align='center'>115/09/01</td>
+<td align='center'>13:30</td>
+<td style='text-align:left !important;'>台北寒舍艾美酒店2樓北河廳及畢宿廳(台北市信義區松仁路38號)</td>
+<td style='text-align:left !important;'>本公司受邀參加櫃買中心暨永豐金證券合作舉辦之「2026年半導體展高峰論壇」，說明本公司簡介與營運概況。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="682320260831M002.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>682320260831M002.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="682320260831E002.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>682320260831E002.pdf</u></font></a></td>
+<td style='text-align:left !important;'>無</td><td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='http://irconference.twse.com.tw/6823_9_20260901_ch.mp4'><font color=blue><u>http://irconference.twse.com.tw/6823_9_20260901_ch.mp4</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="6823";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' data-page='none;'>
+<td style='text-align:left !important;'>6840</td><td>東研信超</td>
+<td align='center'>115/09/16</td>
+<td align='center'>14:30</td>
+<td style='text-align:left !important;'>台北君悅酒店3樓(台北市信義區松壽路2號3樓)</td>
+<td style='text-align:left !important;'>本公司受邀參加永豐金證券2026年第三季產業高峰論壇</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="684020260916M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>684020260916M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="684020260916E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>684020260916E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.btl.com.tw/investor/investor-conferences' target='_blink'><font color='blue'><u>https://www.btl.com.tw/investor/investor-conferences</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='http://irconference.twse.com.tw/6840_13_20260916_ch.MP4'><font color=blue><u>http://irconference.twse.com.tw/6840_13_20260916_ch.MP4</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>相關資料請至公開資訊觀測站之法人說明會一欄表或法說會項下查閱。</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="6840";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' data-page='none;'>
+<td style='text-align:left !important;'>6870</td><td>騰雲</td>
+<td align='center'>115/09/17</td>
+<td align='center'>14:30</td>
+<td style='text-align:left !important;'>台北市樂群三路128號七樓
+國票金控大樓七樓會議廳</td>
+<td style='text-align:left !important;'>本公司受邀參加國票綜合證券舉辦之法人說明會</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="687020260917M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>687020260917M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="687020260917E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>687020260917E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'>無</td><td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='http://irconference.twse.com.tw/6870_16_20260917_ch.mp4'><font color=blue><u>http://irconference.twse.com.tw/6870_16_20260917_ch.mp4</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="6870";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' data-page='none;'>
+<td style='text-align:left !important;'>6898</td><td>程曦資訊</td>
+<td align='center'>115/09/30</td>
+<td align='center'>14:30</td>
+<td style='text-align:left !important;'>台北君悅酒店 3F凱悅廳二區（台北市信義區松壽路2號）</td>
+<td style='text-align:left !important;'>本次上櫃前業績發表會將由公司經營團隊說明產業發展、財務業務狀況、未來風險暨財團法人中華民國證券櫃檯買賣中心上櫃審議委員要求本公司於公開說明書補充揭露事項。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="689820260930M002.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>689820260930M002.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="689820260930E002.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>689820260930E002.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.chainsea.com.tw/investor-conference/35308/' target='_blink'><font color='blue'><u>https://www.chainsea.com.tw/investor-conference/35308/</u></font></a></td>
+<td style='text-align:left !important;'>&nbsp;</td>
+<td style='text-align:left !important;'>無。</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="6898";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' data-page='none;'>
+<td style='text-align:left !important;'>6907</td><td>雅特力-KY</td>
+<td align='center'>115/09/10</td>
+<td align='center'>15:30</td>
+<td style='text-align:left !important;'>台北市信義路四段236號7樓 宏遠證券會議室</td>
+<td style='text-align:left !important;'>受邀參加宏遠證券2026年趨勢產業論壇</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="690720260910M002.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>690720260910M002.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="690720260910E002.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>690720260910E002.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.arterychip.com/tw/IR/InvestorConference.jsp' target='_blink'><font color='blue'><u>https://www.arterychip.com/tw/IR/InvestorConference.jsp</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='https://www.arterychip.com/tw/IR/InvestorConference.jsp'><font color=blue><u>https://www.arterychip.com/tw/IR/InvestorConference.jsp</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="6907";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' data-page='none;'>
+<td style='text-align:left !important;'>6982</td><td>大井泵浦</td>
+<td align='center'>115/09/02</td>
+<td align='center'>14:30</td>
+<td style='text-align:left !important;'>臺北市大安區義村里仁愛路三段157號3樓</td>
+<td style='text-align:left !important;'>本公司受邀參加元大證券舉辦之法人說明會，說明本公司營運概況及未來展望。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="698220260828M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>698220260828M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="698220260828E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>698220260828E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.walruspump.com/zh-hant/investor/earnings-call/' target='_blink'><font color='blue'><u>https://www.walruspump.com/zh-hant/investor/earnings-call/</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='https://www.youtube.com/watch?v=DQqSPUwp0vc'><font color=blue><u>https://www.youtube.com/watch?v=DQqSPUwp0vc</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="6982";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' data-page='none;'>
+<td style='text-align:left !important;'>6996</td><td>力領科技</td>
+<td align='center'>115/09/22</td>
+<td align='center'>14:00</td>
+<td style='text-align:left !important;'>線上會議</td>
+<td style='text-align:left !important;'>力領受邀參加由第一金證券舉辦之法人線上座談會，說明營運概況。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="699620260921M001.pptx";document.fm_fileDownload.submit();'><font color='blue'><u>699620260921M001.pptx</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="699620260921E001.pptx";document.fm_fileDownload.submit();'><font color='blue'><u>699620260921E001.pptx</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.forcelead.com.tw/zh/index-zh/investor/financial-calendar/conference/' target='_blink'><font color='blue'><u>https://www.forcelead.com.tw/zh/index-zh/investor/financial-calendar/conference/</u></font></a></td>
+<td style='text-align:left !important;'>&nbsp;</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="6996";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' data-page='none;'>
+<td style='text-align:left !important;'>7556</td><td>意德士科技</td>
+<td align='center'>115/09/01</td>
+<td align='center'>13:30</td>
+<td style='text-align:left !important;'>台北寒舍艾美酒店(台北市信義區松仁路38號2樓)</td>
+<td style='text-align:left !important;'>本公司受邀參加櫃買中心暨永豐金證券合作舉辦之「2026年半導體展高峰論壇」，說明本公司簡介與營運概況。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="755620260831M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>755620260831M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="755620260831E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>755620260831E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'>無</td><td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='https://youtu.be/Lsic5NlYHf8'><font color=blue><u>https://youtu.be/Lsic5NlYHf8</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="7556";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' data-page='none;'>
+<td style='text-align:left !important;'>7703</td><td>銳澤</td>
+<td align='center'>115/09/09</td>
+<td align='center'>13:30</td>
+<td style='text-align:left !important;'>台北晶華酒店4樓 (台北市中山北路二段39巷3號4樓)</td>
+<td style='text-align:left !important;'>本公司及母公司朋億(股)公司與聖暉工程科技(股)公司，受邀參加元大證券舉辦之法人說明會，於會議中說明本公司115年第二季經營成果及營運展望。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="770320260909M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>770320260909M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="770320260909E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>770320260909E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.rayzher.com.tw/' target='_blink'><font color='blue'><u>https://www.rayzher.com.tw/</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='https://www.youtube.com/watch?v=4WWxzBtedZo'><font color=blue><u>https://www.youtube.com/watch?v=4WWxzBtedZo</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="7703";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' data-page='none;'>
+<td style='text-align:left !important;'>7714</td><td>創泓科技</td>
+<td align='center'>115/09/02</td>
+<td align='center'>16:30</td>
+<td style='text-align:left !important;'>櫃買中心11樓多功能資訊媒體區（地址：台北市羅斯福路二段100號11樓）</td>
+<td style='text-align:left !important;'>本次法人說明會將由公司經營團隊說明產業概況、財務業務狀況及未來發展等公司營運經營實績。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="771420260828M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>771420260828M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="771420260828E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>771420260828E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.uniforce.com.tw/article.php?lang=tw&amp;tb=1&amp;id=11' target='_blink'><font color='blue'><u>https://www.uniforce.com.tw/article.php?lang=tw&amp;tb=1&amp;id=11</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='https://www.youtube.com/watch?v=I_KZy9xEqrQ'><font color=blue><u>https://www.youtube.com/watch?v=I_KZy9xEqrQ</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>簡報資料將依規定公告於公開資訊觀測站</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="7714";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' data-page='none;'>
+<td style='text-align:left !important;'>7717</td><td>萊德光電-KY</td>
+<td align='center'>115/09/15</td>
+<td align='center'>14:00</td>
+<td style='text-align:left !important;'>富邦金融大樓15樓會議室（台北市仁愛路四段169號15樓）</td>
+<td style='text-align:left !important;'>本公司受邀參加富邦證券法人部舉辦之法人說明會，說明本公司之營運概況與未來展望，法人說明會參加者以受富邦證券邀請者為優先。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="771720260915M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>771720260915M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="771720260915E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>771720260915E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'>無</td><td style='text-align:left !important;'>
+影音資訊網址：
+未輸
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="7717";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' data-page='none;'>
+<td style='text-align:left !important;'>7728</td><td>光焱科技</td>
+<td align='center'>115/09/17</td>
+<td align='center'>14:30</td>
+<td style='text-align:left !important;'>元大金融廣場3樓國際會議&#24304;Ｄ&#24304;(台北市大安區仁愛路三段157號)</td>
+<td style='text-align:left !important;'>本公司受邀參加元大證券舉辦之法說會，報告本公司營運狀況。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="772820260917M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>772820260917M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="772820260917E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>772820260917E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://enlitechnology.com/zh-hant/investor-conference/' target='_blink'><font color='blue'><u>https://enlitechnology.com/zh-hant/investor-conference/</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='http://irconference.twse.com.tw/7728_5_20260917_ch.mp4'><font color=blue><u>http://irconference.twse.com.tw/7728_5_20260917_ch.mp4</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="7728";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' data-page='none;'>
+<td style='text-align:left !important;'>7806</td><td>精華生醫</td>
+<td align='center'>115/09/17</td>
+<td align='center'>14:30</td>
+<td style='text-align:left !important;'>台北君悅酒店3樓凱悅廳二區(台北市信義區松壽路2號)</td>
+<td style='text-align:left !important;'>本次上櫃前業績發表會將說明產業發展、財務業務狀況、未來風險及財團法人中華民國證券櫃檯買賣中心董事會暨上櫃審議委員會要求本公司於公開說明書補充揭露事項。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="780620260914M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>780620260914M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="780620260914E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>780620260914E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.gin-hwa.com/legal-representative-briefing' target='_blink'><font color='blue'><u>https://www.gin-hwa.com/legal-representative-briefing</u></font></a></td>
+<td style='text-align:left !important;'>&nbsp;</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="7806";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' data-page='none;'>
+<td style='text-align:left !important;'>7828</td><td>創新服務</td>
+<td align='center'>115/09/04</td>
+<td align='center'>11:00</td>
+<td style='text-align:left !important;'>台北艾麗酒店（台北市信義區松高路18號5樓）</td>
+<td style='text-align:left !important;'>本公司受邀參加中國信託證券舉辦之“中國信託證券2026年第三季前瞻論壇”</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="782820260903M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>782820260903M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="782820260903E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>782820260903E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.inno-stars.com/Financial_Information.html' target='_blink'><font color='blue'><u>https://www.inno-stars.com/Financial_Information.html</u></font></a></td>
+<td style='text-align:left !important;'>&nbsp;</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="7828";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' data-page='none;'>
+<td style='text-align:left !important;'>7828</td><td>創新服務</td>
+<td align='center'>115/09/10</td>
+<td align='center'>14:00</td>
+<td style='text-align:left !important;'>集思北科大會議中心(台北市大安區忠孝東路三段1號3樓會議室)</td>
+<td style='text-align:left !important;'>本公司受邀參加凱基證券2026年第三季投資論壇</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="782820260903M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>782820260903M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="782820260903E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>782820260903E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.inno-stars.com/Financial_Information.html' target='_blink'><font color='blue'><u>https://www.inno-stars.com/Financial_Information.html</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='http://irconference.twse.com.tw/7828_7_20260910_ch.mp4'><font color=blue><u>http://irconference.twse.com.tw/7828_7_20260910_ch.mp4</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="7828";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' data-page='none;'>
+<td style='text-align:left !important;'>7856</td><td>漢測</td>
+<td align='center'>115/09/01</td>
+<td align='center'>13:30</td>
+<td style='text-align:left !important;'>台北寒舍艾美酒店2樓</td>
+<td style='text-align:left !important;'>本公司受邀參加證券櫃檯買賣中心與永豐金證券舉辦之2026年半導體展高峰論壇，說明本公司營運現況與未來展望。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="785620260831M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>785620260831M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="785620260831E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>785620260831E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'>無</td><td style='text-align:left !important;'>&nbsp;</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="7856";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' data-page='none;'>
+<td style='text-align:left !important;'>8032</td><td>光菱</td>
+<td align='center'>115/09/21</td>
+<td align='center'>14:00</td>
+<td style='text-align:left !important;'>元大證券線上法人說明會</td>
+<td style='text-align:left !important;'>本公司受邀參加元大證券舉辦之線上法人說明會，
+報告本公司營運概況。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="803220260918M001.pptx";document.fm_fileDownload.submit();'><font color='blue'><u>803220260918M001.pptx</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="803220260918E001.pptx";document.fm_fileDownload.submit();'><font color='blue'><u>803220260918E001.pptx</u></font></a></td>
+<td style='text-align:left !important;'>無</td><td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='https://www.youtube.com/watch?v=2Kl-YpqltyM'><font color=blue><u>https://www.youtube.com/watch?v=2Kl-YpqltyM</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無。</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="8032";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' data-page='none;'>
+<td style='text-align:left !important;'>8086</td><td>宏捷科</td>
+<td align='center'>115/09/09</td>
+<td align='center'>10:50</td>
+<td style='text-align:left !important;'>台北晶華酒店4F(台北市中山北路二段39巷3號4樓)</td>
+<td style='text-align:left !important;'>本公司受邀參加2026年元大證券第三季投資論壇</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="808620260907M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>808620260907M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="808620260907E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>808620260907E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.awsc.com.tw/fina.aspx?Lang=Chinese' target='_blink'><font color='blue'><u>https://www.awsc.com.tw/fina.aspx?Lang=Chinese</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='https://www.awsc.com.tw/fina.aspx?Lang=Chinese'><font color=blue><u>https://www.awsc.com.tw/fina.aspx?Lang=Chinese</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="8086";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' data-page='none;'>
+<td style='text-align:left !important;'>8089</td><td>康全電訊</td>
+<td align='center'>115/09/11</td>
+<td align='center'>14:30</td>
+<td style='text-align:left !important;'>線上法說會</td>
+<td style='text-align:left !important;'>受邀參加永豐金證券舉辦之法人說明會，說明本公司
+之財務概況及營運狀況。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="808920260911M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>808920260911M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="808920260911E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>808920260911E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.comtrend.com/' target='_blink'><font color='blue'><u>https://www.comtrend.com/</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='https://youtu.be/wcluJ9CQleQ'><font color=blue><u>https://youtu.be/wcluJ9CQleQ</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>報名請洽永豐金證券鄒小姐，電話:02-23828166，或E-mail:ECM@sinopac</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="8089";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' data-page='none;'>
+<td style='text-align:left !important;'>8147</td><td>正淩</td>
+<td align='center'>115/09/30</td>
+<td align='center'>14:30</td>
+<td style='text-align:left !important;'>富邦人壽國際會議中心B廳(台北市敦化南路1段108號B2)</td>
+<td style='text-align:left !important;'>說明本公司營運近況及未來展望。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="814720260929M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>814720260929M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="814720260929E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>814720260929E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'>無</td><td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='https://youtu.be/sOEpgcaFZlE'><font color=blue><u>https://youtu.be/sOEpgcaFZlE</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>相關資料將於法人說明會結束後依規定登載於公開資訊觀測站。</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="8147";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' data-page='none;'>
+<td style='text-align:left !important;'>8299</td><td>群聯</td>
+<td align='center'>115/09/04</td>
+<td align='center'>13:30</td>
+<td style='text-align:left !important;'>受邀參加CTBC中信證券安排之實體會議</td>
+<td style='text-align:left !important;'>本公司受邀參加CTBC中信證券舉辦之投資論壇，說明營運績效等。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="829920260813M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>829920260813M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="829920260813E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>829920260813E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.phison.com/investor-relations' target='_blink'><font color='blue'><u>https://www.phison.com/investor-relations</u></font></a></td>
+<td style='text-align:left !important;'>&nbsp;</td>
+<td style='text-align:left !important;'>會議細節請洽CTBC中信證券。</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="8299";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' data-page='none;'>
+<td style='text-align:left !important;'>8299</td><td>群聯</td>
+<td align='center'>115/09/08</td>
+<td align='center'>14:00</td>
+<td style='text-align:left !important;'>Horizon宏遠證券安排於宏遠證券會議室之實體會議</td>
+<td style='text-align:left !important;'>本公司受邀參加Horizon宏遠證券舉辦之投資論壇，說明營運績效等。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="829920260813M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>829920260813M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="829920260813E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>829920260813E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.phison.com/investor-relations' target='_blink'><font color='blue'><u>https://www.phison.com/investor-relations</u></font></a></td>
+<td style='text-align:left !important;'>&nbsp;</td>
+<td style='text-align:left !important;'>會議細節請洽Horizon宏遠證券。</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="8299";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' data-page='none;'>
+<td style='text-align:left !important;'>8299</td><td>群聯</td>
+<td align='center'>115/09/15</td>
+<td align='center'>13:30</td>
+<td style='text-align:left !important;'>UBS證券安排之實體會議</td>
+<td style='text-align:left !important;'>本公司受邀參加UBS證券舉辦之投資論壇，說明營運績效等。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="829920260813M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>829920260813M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="829920260813E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>829920260813E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.phison.com/investor-relations' target='_blink'><font color='blue'><u>https://www.phison.com/investor-relations</u></font></a></td>
+<td style='text-align:left !important;'>&nbsp;</td>
+<td style='text-align:left !important;'>會議細節請洽UBS證券</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="8299";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' data-page='none;'>
+<td style='text-align:left !important;'>8424</td><td>惠普</td>
+<td align='center'>115/09/30</td>
+<td align='center'>14:30</td>
+<td style='text-align:left !important;'>線上法說會</td>
+<td style='text-align:left !important;'>本公司受邀參加元大證券舉辦之線上法說會，說明本公司財務及業務相關資訊。</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="842420260930M002.ppt";document.fm_fileDownload.submit();'><font color='blue'><u>842420260930M002.ppt</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="842420260930E002.ppt";document.fm_fileDownload.submit();'><font color='blue'><u>842420260930E002.ppt</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.wellpool.com.tw/tw/news-10-1.html' target='_blink'><font color='blue'><u>https://www.wellpool.com.tw/tw/news-10-1.html</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='http://irconference.twse.com.tw/8424_4_20260930_ch.mp4'><font color=blue><u>http://irconference.twse.com.tw/8424_4_20260930_ch.mp4</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>線上法說會網址https://reurl.cc/rknj0E(會議密碼:8424)</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="8424";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' data-page='none;'>
+<td style='text-align:left !important;'>8436</td><td>大江</td>
+<td align='center'>115/09/30</td>
+<td align='center'>14:30</td>
+<td style='text-align:left !important;'>台北市內湖區港墘路187號8樓(本公司會議室)</td>
+<td style='text-align:left !important;'>本公司受邀參加凱基證券舉辦之法人說明會</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="843620260930M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>843620260930M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="843620260930E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>843620260930E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'>無</td><td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='http://irconference.twse.com.tw/8436_119_20260930_ch.mp4'><font color=blue><u>http://irconference.twse.com.tw/8436_119_20260930_ch.mp4</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="8436";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' data-page='none;'>
+<td style='text-align:left !important;'>8916</td><td>光隆</td>
+<td align='center'>115/09/10</td>
+<td align='center'>14:30</td>
+<td style='text-align:left !important;'>台北市建國北路一段96號13樓</td>
+<td style='text-align:left !important;'>說明本公司之營運概況及財務業務等相關資訊</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="891620260910M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>891620260910M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="891620260910E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>891620260910E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://klf-group.com/chinese/04_ir/02_04investor.php' target='_blink'><font color='blue'><u>https://klf-group.com/chinese/04_ir/02_04investor.php</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='https://www.youtube.com/watch?v=3P5w7dRDr9s'><font color=blue><u>https://www.youtube.com/watch?v=3P5w7dRDr9s</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="8916";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='odd' data-type='body' data-page='none;'>
+<td style='text-align:left !important;'>8917</td><td>欣泰</td>
+<td align='center'>115/09/22</td>
+<td align='center'>14:00</td>
+<td style='text-align:left !important;'>線上法說會：網路會議網址：https://pse.is/9lgatc</td>
+<td style='text-align:left !important;'>自辦法人說明會，說明本公司之營運概況及財務業務等相關資訊</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="891720260921M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>891720260921M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="891720260921E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>891720260921E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='https://www.htgas.com.tw' target='_blink'><font color='blue'><u>https://www.htgas.com.tw</u></font></a></td>
+<td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='http://irconference.twse.com.tw/8917_7_20260922_ch.mp4'><font color=blue><u>http://irconference.twse.com.tw/8917_7_20260922_ch.mp4</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="8917";openWindow(this.form ,"");'>
+</td>
+</tr>
+<tr class='even' data-type='body' data-page='none;'>
+<td style='text-align:left !important;'>8923</td><td>時報</td>
+<td align='center'>115/09/04</td>
+<td align='center'>14:30</td>
+<td style='text-align:left !important;'>台北市萬華區和平西路3段240號2樓</td>
+<td style='text-align:left !important;'>本公司受邀參加富邦證券舉辦之法人說明會</td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="892320260904M001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>892320260904M001.pdf</u></font></a></td>
+<td style='text-align:left !important;'><a href='#' onclick='document.fm_fileDownload.fileName.value="892320260904E001.pdf";document.fm_fileDownload.submit();'><font color='blue'><u>892320260904E001.pdf</u></font></a></td>
+<td style='text-align:left !important;'>無</td><td style='text-align:left !important;'>
+影音資訊網址：
+<a target='_blank' href='http://irconference.twse.com.tw/8923_13_20260904_ch.mp4'><font color=blue><u>http://irconference.twse.com.tw/8923_13_20260904_ch.mp4</u></font></a>
+<br>
+</td>
+<td style='text-align:left !important;'>無</td>
+<td align='center'><input type='button' value='查詢' onclick='document.form_t100sb02_1.co_id.value="8923";openWindow(this.form ,"");'>
+</td>
+</tr>
+</table>
+<br>
+<div class='pageBtn'>
+<input type='button' value='1' style='margin:15px 5px; cursor:pointer;background: #165c98;color: #fff;border: 1px solid #000000;border-radius: 2px;' onclick='page(0);' />
+<input type='button' value='2' style='margin:15px 5px; cursor:pointer;' onclick='page(1);' />
+</div>
+</form>
+<style>
+tr[data-page="none;"]{
+	display: none;
+}
+</style>
+<form action='/mops/web/ajax_t100sb02_1' method='post' onsubmit='return false;' name='fm1'>
+<input type='hidden' name='firstin' value='true'>
+<input type='hidden' name='step' value='10'>
+<input type='hidden' name='filename' value='t100sb02_1_20261130_113744994.csv'>
+<button style='background-color:transparent;border:0;cursor:pointer;text-decoration:underline;' onclick="action='/server-java/t105sb02';submit();"><img src='images/bu_03.gif' hspace='3' ></button>
+</form>
+
+</div>
+
+
+</body>
+
+
+
+<script>
+	try {
+		if(!document.querySelector('#table01')){
+			var table01 = document.createElement("div");
+			table01.id = "table01"; 
+			document.body.appendChild(table01);
+			if(document.querySelector("#div01")){
+				table01.appendChild(div01);
+			};
+		};
+
+		if (document.autoForm!=null && document.autoForm!=undefined && document.autoForm.run.value==''){
+			ajax1(document.autoForm,'div01');
+			document.querySelector('form[name=autoForm]').remove();
+		};
+
+		if (document.autoForm1!=null && document.autoForm1!=undefined && document.autoForm1.run.value==''){
+			ajax1(document.autoForm1,'div01');
+			document.querySelector('form[name=autoForm1]').remove();
+		};
+
+		if (document.autoRunScript!=null && document.autoRunScript!=undefined && document.autoRunScript.run!=null && document.autoRunScript.run.value!=''){
+			let s = document.autoRunScript.run.value;
+			let script = document.createElement("script");
+
+			script.innerText = s;
+			document.body.appendChild(script);
+			document.querySelector('form[name=autoRunScript] > input[name=run]').remove();
+		};
+
+		if (document.autoRunScript1!=null && document.autoRunScript1!=undefined){
+			if (document.autoRunScript1.count!=null && document.autoRunScript1.count!=undefined && document.autoRunScript1.count.value!=''){
+				var count = parseInt(document.autoRunScript1.count.value);
+				for (var i=0;i<count;i++){
+					var run = eval("document.autoRunScript1.run"+i);
+					if (run!=null && run!=undefined && run.value!=''){
+						var s = run.value;
+
+						var script = document.createElement("script");
+						script.textContent = s;
+						document.querySelector("body").appendChild(script);
+
+						run.remove();
+					};
+				};
+			}else if (document.autoRunScript1.run!=null && document.autoRunScript1.run!=undefined && document.autoRunScript1.run.value!=''){
+				var s = document.autoRunScript1.run.value;
+				s = htmlEncode(s);
+				var script = document.createElement("script");
+				script.textContent = s;
+				document.querySelector("body").appendChild(script);
+
+				document.querySelector('form[name=autoRunScript1] > input[name=run]').remove();
+			};
+		};
+	} catch (error) {
+		console.error("Script Error:", error);
+	};
+</script>
+
+
+
+</html>
