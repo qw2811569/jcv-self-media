@@ -1,14 +1,15 @@
-# RS-33 2027 續期候選交接（A 套，第一段）
+# RS-33 2027 續期候選交接（A 套，第一段＋第 2 輪回修）
 
-**這一版不能交 P4 當確定件。** 本機能做的已做完：原件驗 SHA、欄位盤點、重建、併入 RS-52／RS-54／RS-55 已有成果、Q7-B 範圍補登與三股欄位表。RS-42 gate 仍 exit 1（1425 處），因為 2027 續期要的新原件一份都還沒取。公開取證要等助理核准；核准前本票沒有連外網。格式通過也不等於採用，本包更沒有通過。
+**這一版不能交 P4 當確定件。** 第 2 輪修了審查的 2 major、3 minor，並跑完助理核准的 5 個公開 HTTPS GET。2883 凱基金 2026Q3 財報已取得，財因子由無值變成 0／opposing；2327 國巨重抓逾時，列入待查。RS-42 gate 仍 exit 1（1395 處），因為轉／缺／漲、估值、催化與全部效期仍缺新原件。其餘取證沒有核准，也沒有做。格式通過也不等於採用，本包更沒有通過。
 
-資料截至：2026-12-01（星期二）10:30 Asia/Taipei。候選目錄 [`bytes/2026-12-01-rs33-candidate/`](bytes/2026-12-01-rs33-candidate/)，bundleId `2026-12-01-rs33-2027q1-renewal-01`。JC-103 v2 九檔與逐股輪替覆核另票，本票不做。
+資料截至：2026-12-01（星期二）10:47 Asia/Taipei（第 2 輪取證完成時間）。候選目錄 [`bytes/2026-12-01-rs33-candidate/`](bytes/2026-12-01-rs33-candidate/)，bundleId `2026-12-01-rs33-2027q1-renewal-01`。JC-103 v2 九檔與逐股輪替覆核另票，本票不做。
 
 ## 範圍
 
 | 做了 | 沒做 |
 | --- | --- |
-| RS-32 封存原件驗 SHA、複製到 `.tmp/rs32/`、離線重建 pass1 | 沒有連外網、沒有新取證 |
+| RS-32 封存原件驗 SHA、複製到 `.tmp/rs32/`、離線重建 pass1 | 第 1 輪沒有連外網 |
+| 第 2 輪：助理核准的 5 個公開 HTTPS GET（4 個 MOPS 2026Q3、1 個南亞 10/27 PDF） | 其餘取證批次、Moli、改 `collect.py`、估值日都未核准，沒做 |
 | 以 pass1 為底，併入 RS-52 五筆處置、RS-54 v2 六欄、RS-55 三欄更正 | 沒重做 40 候選；RS-55 對 3711／3443 的更正不在 20 代表股內，不收 |
 | 20 方向 rubric＋judgment 候選、完整 from／to、證據定位、SHA 清單 | 沒代填 `ownerRuling`、`decidedAt`、`adopted` |
 | Q7-B 範圍補登到 [OWNER-RULINGS.md](../../rotation/OWNER-RULINGS.md#q7b-scope)、三股欄位表 | 沒有把 Q7-B 缺件補成已簽；R9、O6 未動 |
@@ -29,18 +30,18 @@
 
 ## 交件 bytes
 
-由 [`build_rs33.py`](build_rs33.py) 從 repo 內固定輸入產生，連跑兩次逐 byte 相同。`rubric.json`、`rubric-diff.json`、`financial-inputs.json` 與 pass1 原 bytes 相同（rubric 本輪沒有改動）。
+由 [`build_rs33.py`](build_rs33.py) 從 repo 內固定輸入產生，連跑兩次逐 byte 相同。產出前先逐一核對讀入的 5 個 pass1 檔（`judgment-skeleton.json`、`field-evidence.json`、`financial-inputs.json`、`rubric.json`、`rubric-diff.json`）的 SHA 與長度等於 pass1 `manifest.json`，對不上就拒絕產出；[`test_build_rs33.py`](test_build_rs33.py) 有同長度改欄、尾端加 byte、改 rubric 三個篡改負件與一個重建正件。第 2 輪公開回件先由 [`read_r2_evidence.py`](read_r2_evidence.py) 寫成 [`evidence/2026-12-01-rs33-r2-readings.json`](evidence/2026-12-01-rs33-r2-readings.json)，再由重建器讀入。`rubric.json`、`rubric-diff.json` 與 pass1 原 bytes 相同。
 
 | 檔案 | SHA-256 | bytes |
 | --- | --- | ---: |
-| `judgment.json` | `4dfccf8a3873623338ed5318ed09d417a8d7be4d8ebdd73233c0457ed77057cb` | 69745 |
+| `judgment.json` | `2b8dceae3000201e9b5767ed765c2d26384de5f9dcc19d293f88395258fe4030` | 70457 |
 | `rubric.json` | `d0818e591691a1a2757cdd201ff1135fac2e53e5845e1e33a779a17280d1127c` | 8441 |
-| `field-evidence.json` | `c730a21debe451f7d4962386ef19ca37d13eaddf2940ecad54a255bc89b1a67d` | 89284 |
-| `directions-diff.json`（原 c → 本包，20 方向完整 from／to） | `a4388ccec92cfd715faac4994beea04eb41d5ffc456d6cddba832f83f4c238ce` | 206062 |
+| `field-evidence.json` | `18f52007ea5ebe2d4aa5261c3844f5a129e61803027212132fd189e0562309d1` | 94399 |
+| `directions-diff.json`（原 c → 本包，20 方向完整 from／to） | `e80f51946095d18230192cfc79a0c8b75f7362313bf3ca476813b468654eaabd` | 206774 |
 | `rubric-diff.json` | `69cc5627cd4f8c43bacd2b969c53c9ed34dc81c23eb32772e2c90f12a2d642dc` | 10601 |
-| `financial-inputs.json` | `9c8927ccc79119aeb066b1640241bcbaa1d78064d3afb75e4a6d1db233b5a224` | 464610 |
-| `rs33-merge-log.json`（併入來源、RS-52 113 筆狀態、RS-55 更正） | `add8fd7e7e6b1cc055c55c37028ac0d8dc09c98986d76dc332160bb4b3124083` | 24663 |
-| `manifest.json` | `948637d397273217a6a4811a5d3a8cbbf699dc1e7cf52fc9c5b10336975996cc` | 4868 |
+| `financial-inputs.json` | `3f5401363b599190e500f97f40b054964e09a649435387f49d221685b95dd77a` | 473196 |
+| `rs33-merge-log.json`（併入來源、RS-52 113 筆狀態、RS-55 更正） | `d274b4e9d7938812d6c51007a42160f4ba20b1c33ca429455bc1e09a3c789e57` | 25073 |
+| `manifest.json` | `adafadd87593f2ff4cce7962ecf1f9066bafe0510aca59b279ec285a1f0ec46b` | 5140 |
 
 `SHA256SUMS` 含以上 8 檔，本身不自我雜湊。重建：
 
@@ -62,43 +63,69 @@ diff -r .tmp/rs33/rebuild-check research/docs/imap/2027-renewal/rs32/bytes/2026-
 | 5 | 6213 聯茂 | 無值 | 無值 | 無值 | 1＠無效期 | pe：無值 | 無值 |
 | 6 | 6442 光聖 | 無值 | 無值 | 無值 | 1＠無效期 | pe：無值 | 無值 |
 | 7 | 3661 世芯-KY | 0.5/pending＠無效期 | 無值 | 無值 | 1＠無效期 | pe：無值 | 無值 |
-| 8 | 6781 AES-KY | 無值 | 無值 | 無值 | 0/opposing＠無效期 | pe：無值 | 無值 |
+| 8 | 6781 AES-KY | 無值 | 無值 | 無值 | 0/opposing＠無效期（12/01 重抓未見補正） | pe：無值 | 無值 |
 | 9 | 1560 中砂 | 0.5/pending＠2026-11-24（星期二） | 無值 | 無值 | 1＠無效期 | pe：無值 | 無值 |
 | 10 | 2330 台積電 | 無值 | 無值 | 無值 | 1＠無效期 | pe：無值 | 無值 |
 | 11 | 3037 欣興 | 無值 | 無值 | 無值 | 1＠無效期 | pe：無值 | 無值 |
 | 12 | 1519 華城 | 無值 | 無值 | 無值 | 1＠無效期 | pe：無值 | 無值 |
 | 13 | 2404 漢唐 | 無值 | 無值 | 無值 | 1＠無效期 | pe：無值 | 無值 |
-| 14 | 2327 國巨 | 無值 | 無值 | 無值 | 1＠無效期 | pe：無值 | 無值 |
+| 14 | 2327 國巨 | 無值 | 無值 | 無值 | 1＠無效期（12/01 重抓逾時，補正未核） | pe：無值 | 無值 |
 | 15 | 6446 藥華藥 | 0.5/outlook＠無效期 | 無值 | 無值 | 0/opposing＠無效期 | pe：無值 | 無值 |
-| 16 | 2883 凱基金 | 無值 | 無值 | 無值 | 無值 | pb：無值 | 無值 |
+| 16 | 2883 凱基金 | 無值 | 無值 | 無值 | 0/opposing＠無效期（12/01 取得 Q3） | pb：無值 | 無值 |
 | 17 | 3029 零壹 | 無值 | 無值 | 無值 | 1＠無效期 | pe：無值 | 無值 |
 | 18 | 6782 視陽 | 無值 | 無值 | 無值 | 1＠無效期 | conditional：無值 | 無值 |
-| 19 | 1303 南亞 | 1＠2026-11-24（星期二） | 無值 | 無值 | 1＠無效期 | conditional：無值（RS-52 撤回舊情境數字） | true/false/false＠2026-12-31（星期四） |
+| 19 | 1303 南亞 | 1＠2026-11-24（星期二）（金額待對帳） | 無值 | 無值 | 1＠無效期 | conditional：無值；`legacyBasis` 改為撤回理由 | true/false/false＠2026-12-31（星期四） |
 | 20 | 3491 昇達科 | 無值 | 無值 | 無值 | 0/opposing＠無效期 | none：無值 | 無值 |
 
-合計 120 組定位都在 `field-evidence.json`（每方向 6 組）。有值的 28 組：財 19、轉 6、缺 1、漲 1、催化 1；其中**只有 5 組有 validUntil，而且全部早於 rubric 起日 2027-01-04（星期一）**：2344 缺／漲、1560 轉、1303 轉共 4 組到 2026-11-24（星期二）已過期，南亞催化到 2026-12-31（星期四）。gate 不擋過期日（P4 會標 `expiredEvidence`），所以這幾欄格式看起來合法，仍不能拿來用。
+合計 120 組定位都在 `field-evidence.json`（每方向 6 組）。有值的 29 組：財 20、轉 6、缺 1、漲 1、催化 1；其中**只有 5 組有 validUntil，而且全部早於 rubric 起日 2027-01-04（星期一）**：2344 缺／漲、1560 轉、1303 轉共 4 組到 2026-11-24（星期二）已過期，南亞催化到 2026-12-31（星期四）。gate 不擋過期日（P4 會標 `expiredEvidence`），所以這幾欄格式看起來合法，仍不能拿來用。
 
 ## 併入的既有處置與更正
 
 | 來源 | 併入方式 |
 | --- | --- |
 | RS-52 update 3 筆 | 2344 缺、2344 漲（0.5／outlook）、1303 轉（1），值、觀測日、效期照 RS-52 原列；RS-52 逐筆提議的重驗點 2026-11-24（星期二）已過，沒有自訂新效期 |
-| RS-52 withdraw 2 筆 | 1303 valuation、valuation.eps 撤回舊情境數字；judgment 數值維持 null。**沒有改 method**，南亞特殊估值選項屬本人專屬（RS-29 O6）。處置與原件記在 field-evidence 該筆的 `withdraw` |
+| RS-52 withdraw 2 筆 | 1303 valuation、valuation.eps 撤回舊情境數字；judgment 數值維持 null，`legacyBasis` 只寫撤回原因（P4 `to-legacy-score-input.mjs` 會把它讀成估值 basis），舊「EPS 16.0172 × 15 倍 ≈ 240.26 元」只留在 `directions-diff.json` 的 `from`。已核：本包除 `from` 外沒有任何檔案含這兩個數字。**沒有改 conditional**，南亞特殊估值選項屬本人專屬（RS-29 O6）。處置與原件記在 field-evidence 該筆的 `withdraw` |
 | RS-52 await_source 113 筆 | 本輪沒有新原件，逐筆照實列在 `rs33-merge-log.json` 的 `rs52AwaitSource`，狀態碼表示截至 2026-12-01（星期二）沒有新原件 |
-| RS-54 v2 | 3231／2344／3661／1560／6446 轉、1303 催化；沿用原 `availableAt` 的台北日期當 observedAt，原件 rawRef 與 SHA 照抄 |
+| RS-54 v2 | 3231／2344／3661／1560／6446 轉、1303 催化；judgment 的 observedAt 用原 `availableAt` 的台北日期，field-evidence 另外照抄精確 `availableAt`、`validFrom`，每份來源保留 `availableAt`、`fetchedAt`、`firstObservedAt`、`publishedAt`（例：6446 轉欄位 `availableAt` 2026-11-18（星期三）22:41:53 +08:00，來源擷取 2026-11-21（星期六）05:34:02 +08:00）；原件 rawRef 與 SHA 照抄 |
 | RS-55 更正 | 2344 缺定位改 p.21、p.29–30；2344 漲定位縮到 RS-55 核到的 p.21；1560 轉理由改成「單一最大客戶」口徑、砂輪定位改 p.12 |
 | RS-33 提案 | RS-54 的 0.5 欄沒有 gapStatus；本包提 3231／3661／1560＝pending、2344 轉／6446＝outlook，依據寫在 field-evidence 的 `gapStatusProposal`，需獨立研究審查 |
 
-**一筆口徑差異沒解開**：1303 轉 RS-52 讀 2026-10-27（星期二）簡報（SHA `14de2446…`）為營益增加 84.2 億元；RS-55 回讀 2026-11-18（星期三）簡報（SHA `ea74c4d9…`）為 84.0 億元。兩份是不同文件，級別都支持 1。本包照 RS-52 處置併入，RS-54／RS-55 結果記在 `crossCheck`；RS-52 的 PDF 不在 repo，離線無法回讀，待取證時一起核。
+**南亞轉因子的金額分兩筆記，不選定**（field-evidence `/directions/18/factors/轉` 的 `amountReadings`）：
+
+| 讀數 | 原件 | 來源時間 | 覆核狀態 |
+| --- | --- | --- | --- |
+| 84.2 億元 | 2026-10-27（星期二）簡報，SHA `14de2446906f8f86ccc0683bbbcebd4edaabd342fe7390b4cb7f618269b693c2`，PDF p.10「電子材料增加84.2*億元」 | RS-52 取得 2026-11-21（星期六）03:11:51 +08:00；第 2 輪重抓 2026-12-01（星期二）02:47:08 UTC，SHA 相同 | **待對帳，未獨立覆核**。施工者讀到同一行，但施工者不是獨立覆核者；RS-55 沒有覆核這份 PDF |
+| 84.0 億元 | 2026-11-18（星期三）簡報，SHA `ea74c4d95b399c0b987873807f0775cf481ed4112b1ec1f8e6e83b6b38d8f428`，PDF p.10–12 | RS-54 擷取 2026-11-21（星期六）05:26:34 +08:00 | RS-55 獨立覆核相符（2026-11-21（星期六）06:47:07 +08:00） |
+
+級別 1、效期 2026-11-24（星期二）照 RS-52 原處置，沒有延長；judgment 的理由兩個數字並列，沒有改成任何一個。merge log 與 field-evidence 的 `rs55` 改寫成 `not-reviewed-rs55-checked-a-different-original`，不再顯示 verified。10/27 簡報的 84.2 帶星號，星號註記本輪沒讀。
+
+## 第 2 輪取證收據（5 個核准 GET）
+
+`curl -q --proto '=https' --fail-with-body --max-time 60 --connect-timeout 20`，不跟轉址、不帶憑證，每次間隔 2 秒。原件、headers、stderr、`urls.txt`、`fetch-log.txt` 在工作樹 `.tmp/rs33/r2-public-evidence/`（不進 Git）；讀取紀錄 [`evidence/2026-12-01-rs33-r2-readings.json`](evidence/2026-12-01-rs33-r2-readings.json) 以 `/usr/bin/python3` 3.9.6 產生（只有它有 PyMuPDF 可讀 PDF 頁）。財報抽數沿用 RS-32 `extract_financial.extract_fact`，只收報表標題對、合併範圍對、單季 context 唯一的 fact。
+
+| 網址 | 取得（UTC） | HTTP／curl | 原件 SHA-256 | 讀到什麼 | 可用 |
+| --- | --- | --- | --- | --- | --- |
+| MOPS t164sb01 `CO_ID=2883&SYEAR=2026&SSEASON=3&REPORT_ID=C` | 2026-12-01（星期二）02:46:49 UTC | 200／0 | `5378a3edf8a786adbf6d2279c96687665c67a809d4ca02255c49ffe8837ca2b5` | 「2883 2026Q3 Financial report」，合併；淨收益 29,781,104,000 元、本期淨利 10,492,417,000 元、EPS 0.62 | 是 |
+| 同上 `CO_ID=2882` | 2026-12-01（星期二）02:46:55 UTC | 200／0 | `2097eb29f1c55dd90cb266c193a835d7f05e28977a98e61ddd8d9c3baea1befd` | 「2882 2026Q3 Financial report」，合併；淨收益 75,327,525,000 元、本期淨利 28,842,241,000 元、EPS 1.99。Big5 解碼有 6 個無法辨識的 byte，不在抽到的數字欄 | 是 |
+| 同上 `CO_ID=6781` | 2026-12-01（星期二）02:45:42 UTC | 200／0 | `25a2c5aa7053d46d994c1e8fdb95fbf3170c98018a29fe70c16a1afe6aa53c72` | 營益 1,285,156,000 元、營收 5,234,408,000 元、EPS 12.50，三欄都與 11/16 抽數相同 | 是（只當補正重查） |
+| 同上 `CO_ID=2327` | 2026-12-01（星期二）02:45:47 UTC | 200／**28** | `cb6197e1256db47186e9546924ec29ab3e9391f56113f7c141b8f1cfd51132e0`（不完整） | 60 秒逾時，只收到 925,780 bytes | **否，待查**；未重抓 |
+| `https://www.npc.com.tw/npcfile/public/report/premat/20261027091430748.pdf` | 2026-12-01（星期二）02:47:08 UTC | 200／0 | `14de2446906f8f86ccc0683bbbcebd4edaabd342fe7390b4cb7f618269b693c2`，與 RS-52 原件相同 | 15 頁；p.10「營業利益增加新台幣69.5*億元，主要是電子材料增加84.2*億元。」 | 是，但金額仍待對帳 |
+
+四個 MOPS 回件都沒有 `Location` header，不是重導或登入頁。MOPS 回件是 curl 原始 bytes，RS-32 是 Moli 渲染 HTML，兩者表示法不同，SHA 不能互比；6781 靠抽出的數字比對。2882／2883 的 BVPS 要由歸屬母公司權益與期末股數另算，本輪沒算。
+
+**併入候選的只有**：2882、2883 的 2026Q3 淨收益、本期淨利、EPS 共 6 欄；2883 財因子依金融業雙條件改成 0／opposing（Q2→Q3 淨收益 38,453,989,000→29,781,104,000 元、本期淨利 16,755,995,000→10,492,417,000 元，兩者都下降）；6781、2327 在 `financial-inputs.json` 各 Q3 欄加 `post1130Recheck` 紀錄。
 
 ## 驗收結果（同一版 bytes）
 
+第 2 輪收據在工作樹 `.tmp/rs33/receipts-r2/`（不進 Git），第 1 輪的在 `.tmp/rs33/receipts/`。
+
 | 檢查 | 結果 |
 | --- | --- |
-| RS-42 gate `RS_P4_REPO=/Volumes/JCV-Projects/app/jcv-courses python3 -B research/scripts/research/check_p4_handoff.py --package research/docs/imap/2027-renewal/rs32/bytes/2026-12-01-rs33-candidate` | **exit 1**，第一行「擋下（exit 1）：P4 會拒收或包內不一致，共 1425 處、11 種問題」。SCHEMA 375、SENTINEL 129、VALIDITY 417、TRACE 90、G3 414；INTEGRITY、P4RULE、G1、G2 都是 0。pass1 同法實跑 1830 處 |
-| 真實 P4 收件程式（pin 的 `judgment-validation.mjs`＋Ajv 8.20.0，`.tmp/rs33/p4-pin/` 唯讀副本離線跑） | rubric：Ajv 通過、`validateRubric` PASS。judgment：Ajv 784 個錯誤、`validateJudgment` 丟 TypeError（pass1 為 808） |
+| RS-42 gate `RS_P4_REPO=/Volumes/JCV-Projects/app/jcv-courses python3 -B research/scripts/research/check_p4_handoff.py --package research/docs/imap/2027-renewal/rs32/bytes/2026-12-01-rs33-candidate` | **exit 1**，第一行「擋下（exit 1）：P4 會拒收或包內不一致，共 1395 處、11 種問題」。SCHEMA 374、SENTINEL 128、VALIDITY 418、TRACE 90、G3 385；INTEGRITY、P4RULE、G1、G2 都是 0（2883 財因子 0 與同包財務輸入一致）。第 1 輪 1425 處，pass1 1830 處 |
+| 真實 P4 收件程式（pin 的 `judgment-validation.mjs`＋Ajv 8.20.0，`.tmp/rs33/p4-pin/` 唯讀副本離線跑） | rubric：Ajv 通過、`validateRubric` PASS。judgment：Ajv 783 個錯誤、`validateJudgment` 丟 TypeError（第 1 輪 784，pass1 808） |
 | `RS_P4_REPO=… RS_P4_GATE_REQUIRE_REAL=1 npm run test:p4-handoff-gate` | exit 0，44 項，skip 1（jsonschema 差分，Python 3.14 沒裝） |
 | 同上改用 Python 3.10（有 jsonschema） | exit 0，44 項，skip 0 |
+| `RS_P4_REPO=… python3 -B research/docs/imap/2027-renewal/rs32/test_build_rs33.py` | exit 0，4 項（重建正件 1、篡改負件 3） |
 | `npm test` | exit 0（node 323 pass、1 skip；python 29 OK；`MUTATION_GATE=PASS`） |
 | `npm run verify:research` | exit 0；內含 gate 測試同樣 skip 1、relay 測試 skip 2 |
 | `npm run check:forecast-registry` | exit 0，`VALID append-only registry history: 0 forecast(s)` |
@@ -111,18 +138,20 @@ diff -r .tmp/rs33/rebuild-check research/docs/imap/2027-renewal/rs32/bytes/2026-
 
 | # | 缺什麼 | 影響 |
 | --- | --- | --- |
-| M1 | 2883、2882 的 2026Q3 淨收益、淨利、EPS、BVPS 共 8 欄（RS-32 查詢回「檔案不存在」） | 2883 財因子、PB 估值與 2882 同業 BVPS 都無法判；方向 16 不能進 priority |
-| M2 | 6781、2327 在 2026-11-30（星期一）補正期限後的重查 | 兩家財因子仍是 11/16 快照，不能當最終值 |
-| M3 | 全部 19 個財因子的來源效期 | judgment 財 validUntil 20 欄空白 |
+| M1 | 2883、2882 的 2026Q3 BVPS 共 2 欄（其餘 6 欄第 2 輪已取得） | 2883 PB 估值與 2882 同業 BVPS 仍無法算 |
+| M2 | 2327 的 11/30 後重查（第 2 輪逾時）；6781 已重查、未見補正 | 2327 財因子仍是 11/16 快照 |
+| M3 | 全部 20 個財因子的來源效期 | judgment 財 validUntil 20 欄空白 |
 | M4 | 轉 14、缺 19、漲 19 欄沒有本輪原件；RS-52 await_source 113 筆同樣沒到 | 這些欄位 level 仍 null，P4 收件拒收 |
 | M5 | 20 方向估值：四季 EPS 重建、同日倍數、可比性；RS-54 `valuation-context.json` 的同窗基準與 EPS 重建未做 | 20 欄估值都不可用；若最後仍缺，只能走合規 `none` 分支並附理由，但 pe→none 的 method 變更要另審 |
 | M6 | 19 方向 2027Q1 具名催化（法說、財報日、具名事件、獲利連結） | 催化旗標沒有未知哨兵，必須有本輪查核原件才能填 false |
 | M7 | 已有效期的 5 組全早於 2027-01-04（星期一） | 使用前全部要重驗 |
 | M8 | headlineTemplate、EPS window、scenario 名稱仍沿 pass1 的待件字樣 | 研究完成後改寫，gate G3 會一直擋 |
-| M9 | 1303 轉 84.2／84.0 億元口徑差異 | 取證時回讀兩份簡報 |
+| M9 | 1303 轉 84.2 億元讀數的獨立覆核與對帳 | 需非施工者回讀 10/27 簡報 p.10 並解釋與 11/18 的差異 |
 | M10 | 獨立研究審查（Claude）與規則綁定審查（Codex）、本人新裁示 | P4 採用鏈前提，研究層不代辦 |
 
-## 公開取證清單（待助理核准，未執行）
+## 公開取證清單
+
+**狀態**：第 2 輪只核准並執行了 A 批的 4 個 Q3 網址與 I 批的 10/27 PDF（見上方收據）。A 批 Q2 用已驗封存；其餘批次、Moli、改 `collect.py`、估值日都未核准，沒有執行。2327 Q3 逾時，要另送核准才重抓。
 
 cwd 一律 `/Volumes/JCV-Projects/app/jcv-self-media-rs33`；只讀 repo 內 seeds 與公開 HTTPS，只寫工作樹 `.tmp/rs32/` 或 `.tmp/rs33/` 全新子目錄，不用登入、金鑰或付費 API。本機 Moli 1.1.28 在 `/Users/chenkuichen/.local/bin/moli`，`--help` 沒有任何金鑰或登入選項；公開頁不需金鑰才列入。
 
@@ -142,32 +171,32 @@ A～E 的完整網址已用 `--plan` 展開（不連網、不寫檔），存在 
 
 | 批 | 入口 | 數量 | 輸出 | 要補的欄位 |
 | --- | --- | ---: | --- | --- |
-| F 2025Q4 財報 | MOPS `t164sb01?step=1&CO_ID=<代號>&SYEAR=2025&SSEASON=4&REPORT_ID=C`，20 代表股＋2882 | 21 | `.tmp/rs32/financial-2025q4/` | M5（四季 EPS 用年度減前三季） |
+| F 2025Q4 財報 | `https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=<代號>&SYEAR=2025&SSEASON=4&REPORT_ID=C`，先定實際需要 EPS 的公司 | ≤21 | `.tmp/rs32/financial-2025q4/` | M5；年度 EPS 減前三季 EPS 不能直接當單季 EPS，分子與加權股數口徑另定 |
 | G 重大訊息 | MOPS 歷史重大訊息列表（t05st01），21 家 × 115 年 11、12 月；確切查詢參數加進 seeds 後以 `--plan` 送核 | 42 | `.tmp/rs33/official-evidence/` | M4、M6 |
 | H 同日倍數 | `https://www.twse.com.tw/rwd/zh/afterTrading/BWIBBU_d?date=<YYYYMMDD>&selectType=ALL&response=json`；估值日 D 待助理指定 | 1／估值日 | `.tmp/rs33/official-evidence/` | M5 |
-| I 南亞兩份簡報 | `https://www.npc.com.tw/npcfile/public/report/premat/20261027091430748.pdf`、`…/20261118164058210.pdf` | 2 | `.tmp/rs33/official-evidence/` | M9 |
+| I 南亞簡報 | 10/27 PDF 第 2 輪已取；11/18 PDF 用 RS-54 已驗原件，後續重驗時才重抓 | 0 | 無 | M9 |
 
-H 只需 TWSE：唯一 TPEx 代表股 3491 原 method＝none。F／G／H 的網域 `www.twse.com.tw` 不在 `collect.py` 的 `ALLOWED_HOSTS`，加入也算改 `collect.py`，需一併核准；不改的話改用 `curl -q --proto '=https' --fail-with-body --output <新檔> '<核准網址>'`，不自動跟隨轉址。每份原件與失敗收據分開留，記 HTTP 狀態、取得時間、原件 SHA、頁碼或表頭；空頁、錯季、錯公司列缺件，不判 false。
+H 只需 TWSE：唯一 TPEx 代表股 3491 原 method＝none。F 用的 `mopsov.twse.com.tw` 已在 `ALLOWED_HOSTS`，但 seeds 沒有 2025Q4，要加 seeds；H 的 `www.twse.com.tw` 不在 `ALLOWED_HOSTS`，加入算改 `collect.py`。G 先用 RS-54 已有的 19 家 11 月 `ajax_t05st01` 回件，再展開差額精確網址送核。都需一併核准；不改的話改用 `curl -q --proto '=https' --fail-with-body --output <新檔> '<核准網址>'`，不自動跟隨轉址。每份原件與失敗收據分開留，記 HTTP 狀態、取得時間、原件 SHA、頁碼或表頭；空頁、錯季、錯公司列缺件，不判 false。
 
 Q7-B 期末股本（TWSE `t187ap03_L`）要 2026-12-31（星期四）之後才有意義，不在本次清單。
 
 ## <a id="q7-b-三股原件欄位表"></a>Q7-B 三股原件欄位表
 
-已簽的只有範圍（見 [OWNER-RULINGS.md#q7b-scope](../../rotation/OWNER-RULINGS.md#q7b-scope)）。下表對準 P4 草稿 `2026-11-18-q7b-r9-signing-draft.json` 的 `stockWindows`；類別與法源沿用既有 [legal-window-candidate.json](../../../../improvement/portable/q7b/legal-window-candidate.json)（SHA `dd08af62df521c4cb989ebdf26c7ced9c56d333d91a687d2e11e3573fd5e0994`）的官方原件。
+已簽的只有範圍（見 [OWNER-RULINGS.md#q7b-scope](../../rotation/OWNER-RULINGS.md#q7b-scope)）。下表對準 P4 草稿 `docs/specs/imap/2026-11-18-q7b-r9-signing-draft.json` 的 `targets[*]` 與 `targets[*].legalWindow`：`targets[0]`＝方向 1／3231、`targets[1]`＝方向 3／3017、`targets[2]`＝方向 11／3037。固定原文讀 P4 commit `c938b562bfdbe75b2ef4dbd1c7af677efef16db3`（引入此檔的 JC-78）；檔案 SHA-256 `c4135057dc077870e585b916f421e721d94197e18b3831c4ed3bc97df558de5d`、30418 bytes，與 legal-window-candidate.json 引用的 `968123e648c455639fadaecc30a411d4dbf00726` 版本及本機 P4 HEAD 相同。沒改 P4。類別與法源沿用既有 [legal-window-candidate.json](../../../../improvement/portable/q7b/legal-window-candidate.json)（SHA `dd08af62df521c4cb989ebdf26c7ced9c56d333d91a687d2e11e3573fd5e0994`）的官方原件。
 
 | 欄位 | 3231 緯創（方向 1） | 3017 奇鋐（方向 3） | 3037 欣興（方向 11） | 狀態 |
 | --- | --- | --- | --- | --- |
-| companyCategory | 本國一般上市 | 本國一般上市 | 本國一般上市 | 有官方原件（TWSE 公司基本資料、每日收盤行情、簡稱命名原則） |
-| officialRuleRef | 證券交易法 36 I①／II、特殊適用範圍辦法 3④與 4、行政程序法 48 | 同左 | 同左 | 有官方原件，SHA 見 legal-window-candidate.json |
-| 實收資本額（2026-11-18（星期三）出表） | 34,298,422,500 元，高於 100 億 | 3,926,701,070 元，低於 100 億 | 16,412,915,960 元，高於 100 億 | 期末 2026-12-31（星期四）股本缺原件 |
-| exception | null | null | null | 缺：期末股本、115 年度申報公告、逐股展延 |
-| expectedQuarter（研究層提案） | 2026 年度財報（115 年度，期末 2026-12-31（星期四）） | 同左 | 同左 | 待 P4 schema 決定標記寫法（年度或 2026Q4） |
-| carriedFromQuarter（研究層提案） | 2026Q3 | 2026Q3 | 2026Q3 | 與 JC-99 A「暫用 2026Q3」一致；仍待 exact 附件 |
-| statutoryDeadlineDate | null；試算 2027-03-16（星期二） | null；試算 2027-03-31（星期三） | null；試算 2027-03-16（星期二） | 依期末股本二選一，未確定 |
-| 原定窗口（Asia/Taipei，試算） | 2027-03-17（星期三）00:00 至 2027-03-19（星期五）23:59:59.999 | 2027-04-01（星期四）00:00 至 2027-04-03（星期六）23:59:59.999 | 2027-03-17（星期三）00:00 至 2027-03-19（星期五）23:59:59.999 | 期末股本跨過門檻就換另一支；不是可用期限 |
-| calendar 版本 | JC-54 `2027.json` SHA `96e176cbfe07092069095ff845366b6264f9d617ede03733ccc4bc0522228522`（O5 簽內容方向，尚未 adopted）；TWSE 116 年休市表 SHA `275ba8cb…` | 同左 | 同左 | 兩個試算日都不在休市表；申報公告與臨時措施待查 |
-| 同事件舊 A 清冊與終點 | 研究層沒有這份原件 | 同左 | 同左 | 缺：屬 P4／維運，由 Assistant 協調 |
-| exact target judgment、manifest SHA、絕對 effectiveFrom／Until | 無 | 無 | 無 | 未簽，不填 |
+| `targets[i].legalWindow.companyCategory` | 本國一般上市 | 本國一般上市 | 本國一般上市 | 有官方原件（TWSE 公司基本資料、每日收盤行情、簡稱命名原則） |
+| `targets[i].legalWindow.officialRuleRef` | 證券交易法 36 I①／II、特殊適用範圍辦法 3④與 4、行政程序法 48 | 同左 | 同左 | 有官方原件，SHA 見 legal-window-candidate.json |
+| 實收資本額（2026-11-18（星期三）出表；草稿沒有對應欄，供 exception 判斷） | 34,298,422,500 元，高於 100 億 | 3,926,701,070 元，低於 100 億 | 16,412,915,960 元，高於 100 億 | 期末 2026-12-31（星期四）股本缺原件 |
+| `targets[i].legalWindow.exception` | null | null | null | 缺：期末股本、115 年度申報公告、逐股展延 |
+| `targets[i].expectedQuarter`（研究層提案） | 2026 年度財報（115 年度，期末 2026-12-31（星期四）） | 同左 | 同左 | 待 P4 schema 決定標記寫法（年度或 2026Q4） |
+| `targets[i].carriedFromQuarter`（研究層提案） | 2026Q3 | 2026Q3 | 2026Q3 | 與 JC-99 A「暫用 2026Q3」一致；仍待 exact 附件 |
+| `targets[i].legalWindow.statutoryDeadlineDate` | null；試算 2027-03-16（星期二） | null；試算 2027-03-31（星期三） | null；試算 2027-03-16（星期二） | 依期末股本二選一，未確定 |
+| `targets[i].legalWindow.originalFrom`／`originalUntil`（Asia/Taipei，試算） | 2027-03-17（星期三）00:00 至 2027-03-19（星期五）23:59:59.999 | 2027-04-01（星期四）00:00 至 2027-04-03（星期六）23:59:59.999 | 2027-03-17（星期三）00:00 至 2027-03-19（星期五）23:59:59.999 | 期末股本跨過門檻就換另一支；不是可用期限 |
+| `targets[i].legalWindow.calendarRef` | JC-54 `2027.json` SHA `96e176cbfe07092069095ff845366b6264f9d617ede03733ccc4bc0522228522`（O5 簽內容方向，尚未 adopted）；TWSE 116 年休市表 SHA `275ba8cb…` | 同左 | 同左 | 兩個試算日都不在休市表；申報公告與臨時措施待查 |
+| `targets[i].legalWindow.oldAEventRegisterRef`／`oldARef` | 研究層沒有這份原件 | 同左 | 同左 | 缺：屬 P4／維運，由 Assistant 協調 |
+| `targets[i].bundleId`／`judgmentRef`、`legalWindow.effectiveFrom`／`effectiveUntil` | 無 | 無 | 無 | 未簽，不填 |
 
 ## 已有裁示（只附出處，不代填）
 
@@ -182,11 +211,12 @@ Q7-B 期末股本（TWSE `t187ap03_L`）要 2026-12-31（星期四）之後才�
 - 交件目錄用 `bytes/2026-12-01-rs33-candidate/`，不是計畫寫的 `2026-12-15-rs33-renewal/`：這版是 12/01 產生的候選，用交件日命名容易被當成確定版。12/15 確定版另開新目錄。
 - 判斷包檔名用 `judgment.json`（gate 預設），pass1 用的是 `judgment-skeleton.json`。
 - RS-32 驗證器改用 Python 3.10 跑，原因見上。
+- `financial-inputs.json` 第 2 輪起由重建器產生（加入 2882／2883 Q3 與重查紀錄），不再與 pass1 相同 bytes。
 
 ## 沒證明的事
 
-- 沒有任何新的公開原件；本包所有新增值都來自 repo 內已合併的 RS-52／RS-54／RS-55。
+- 新公開原件只有第 2 輪 5 個 GET；其他新增值來自 repo 內已合併的 RS-52／RS-54／RS-55。2882／2883 抽數沒經獨立覆核。
 - RS-33 對 5 欄 gapStatus 的提案、1560 轉理由改寫都還沒經獨立研究審查。
-- 沒判斷 19 個財因子提案是否正確，只沿用 RS-32 抽數。
+- 沒判斷 20 個財因子提案是否正確；19 個沿用 RS-32 抽數，2883 用第 2 輪抽數。
 - 沒跑 P4 `prepare`／採用工具；沒有 P4 pipeline 收件結果。
 - 沒有本人新裁示、審查、採用、發布或部署；gate 拒收，不是確定版。

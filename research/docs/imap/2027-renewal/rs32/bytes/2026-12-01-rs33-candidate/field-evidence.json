@@ -17,12 +17,17 @@
           "rawRef": {
             "path": "research/docs/imap/rotation/rs54/v2/originals/3231-deck-20261111m003.pdf",
             "sha256": "e5b57e6cdfd1d48a7a833005572844b8708180df29e94bb1fa883b6426c1f51d"
-          }
+          },
+          "availableAt": "2026-11-21T05:51:44.792480+08:00",
+          "fetchedAt": "2026-11-21T05:51:44.792480+08:00",
+          "firstObservedAt": "2026-11-21T05:51:44.792480+08:00"
         }
       ],
       "observedAt": "2026-11-21",
       "validUntil": null,
       "validUntilReason": "RS-54 原件沒有給效期；本輪沒有重查，維持 null。",
+      "availableAt": "2026-11-21T05:51:44.792480+08:00",
+      "validFrom": null,
       "provenance": {
         "kind": "rs54-field-evidence",
         "file": {
@@ -345,12 +350,17 @@
           "rawRef": {
             "path": "research/docs/imap/rotation/rs54/originals/2344-winbond-q3.pdf",
             "sha256": "d2d72227b9f1c85376303ff243d25c397cd883dbd5f06cf6e7f93c28e762196a"
-          }
+          },
+          "availableAt": "2026-11-21T05:26:34.593970+08:00",
+          "fetchedAt": "2026-11-21T05:26:34.593970+08:00",
+          "firstObservedAt": "2026-11-21T05:26:34.593970+08:00"
         }
       ],
       "observedAt": "2026-11-21",
       "validUntil": null,
       "validUntilReason": "RS-54 原件沒有給效期；本輪沒有重查，維持 null。",
+      "availableAt": "2026-11-21T05:26:34.593970+08:00",
+      "validFrom": null,
       "provenance": {
         "kind": "rs54-field-evidence",
         "file": {
@@ -404,6 +414,10 @@
         "code": "2344",
         "field": "factors.缺"
       },
+      "rs55": {
+        "conclusion": "contradicted",
+        "appliesToSha256": "d2d72227b9f1c85376303ff243d25c397cd883dbd5f06cf6e7f93c28e762196a"
+      },
       "crossCheck": {
         "kind": "rs54-field-evidence",
         "file": {
@@ -416,6 +430,7 @@
           "level": 0.5,
           "observation": "公司預期高容量 NOR Flash 供給偏緊，簡報的需求圖屬市場估計。"
         },
+        "rs54OriginalSha256": "d2d72227b9f1c85376303ff243d25c397cd883dbd5f06cf6e7f93c28e762196a",
         "rs55Conclusion": "contradicted",
         "rs55Note": "RS-55 判 contradicted：原定位 p.24 是 Flash 產品組合，需求圖在 p.29–30；主張本身屬實。"
       }
@@ -448,6 +463,10 @@
         "code": "2344",
         "field": "factors.漲"
       },
+      "rs55": {
+        "conclusion": "verified",
+        "appliesToSha256": "d2d72227b9f1c85376303ff243d25c397cd883dbd5f06cf6e7f93c28e762196a"
+      },
       "crossCheck": {
         "kind": "rs54-field-evidence",
         "file": {
@@ -460,6 +479,7 @@
           "level": 0.5,
           "observation": "公司預期高容量 NOR Flash 價格上行延續至 2027 年。"
         },
+        "rs54OriginalSha256": "d2d72227b9f1c85376303ff243d25c397cd883dbd5f06cf6e7f93c28e762196a",
         "rs55Conclusion": "verified",
         "rs55Note": "RS-55 判 verified（p.21）。RS-52 原列 p.19、21、22、24、30，本包縮到 RS-55 核到的頁。"
       }
@@ -737,12 +757,17 @@
           "rawRef": {
             "path": "research/docs/imap/rotation/rs54/v2/originals/3661-deck-20261106m001.pdf",
             "sha256": "5e1e02f71f716ba514d35821ddfe5bd9ea87cc3ae49817ab92b522703d7f7281"
-          }
+          },
+          "availableAt": "2026-11-21T05:51:49.396619+08:00",
+          "fetchedAt": "2026-11-21T05:51:49.396619+08:00",
+          "firstObservedAt": "2026-11-21T05:51:49.396619+08:00"
         }
       ],
       "observedAt": "2026-11-21",
       "validUntil": null,
       "validUntilReason": "RS-54 原件沒有給效期；本輪沒有重查，維持 null。",
+      "availableAt": "2026-11-21T05:51:49.396619+08:00",
+      "validFrom": null,
       "provenance": {
         "kind": "rs54-field-evidence",
         "file": {
@@ -967,7 +992,10 @@
           "rawRef": {
             "path": "research/docs/imap/rotation/rs54/v2/originals/1560-kinik-q3.pdf",
             "sha256": "79cab23a8d0052231c4eb0ffc35272c548375e988a213151a6be89185226c2a6"
-          }
+          },
+          "availableAt": "2026-11-21T05:49:37.597589+08:00",
+          "fetchedAt": "2026-11-21T05:49:37.597589+08:00",
+          "firstObservedAt": "2026-11-21T05:49:37.597589+08:00"
         },
         {
           "label": "公開資訊觀測站 1560-ajax-calendar-115-11",
@@ -979,12 +1007,17 @@
           "rawRef": {
             "path": "research/docs/imap/rotation/rs54/v2/originals/1560-ajax-calendar-115-11.html.gz",
             "sha256": "a571a4e66db8aae7c93baa02a6bf41903d144dfd358fde3a16fb7ca2f90c21d4"
-          }
+          },
+          "availableAt": "2026-11-21T05:49:45.550978+08:00",
+          "fetchedAt": "2026-11-21T05:49:45.550978+08:00",
+          "firstObservedAt": "2026-11-21T05:49:45.550978+08:00"
         }
       ],
       "observedAt": "2026-11-21",
       "validUntil": "2026-11-24",
       "validUntilReason": "RS-54 validityBounds：MOPS 場次列 11 月 25 日 15:15，將最新業務法說設定為重驗點並於前日截止。",
+      "availableAt": "2026-11-21T05:49:45.550978+08:00",
+      "validFrom": "2026-11-21T05:49:45.550978+08:00",
       "provenance": {
         "kind": "rs54-field-evidence",
         "file": {
@@ -1602,6 +1635,10 @@
             "path": "research/docs/imap/rotation/rs54/originals/6446-mops-20261111-1.html.gz",
             "sha256": "a2e94f85ea30701c966b76682410221bd26ae6e0348bb453f83111806cda8977"
           },
+          "availableAt": "2026-11-11T14:40:37+08:00",
+          "fetchedAt": "2026-11-21T05:34:02.088696+08:00",
+          "firstObservedAt": "2026-11-21T05:34:02.088696+08:00",
+          "publishedAt": "2026-11-11T14:40:37+08:00",
           "publishedDate": "2026-11-11"
         },
         {
@@ -1615,12 +1652,18 @@
             "path": "research/docs/imap/rotation/rs54/originals/6446-mops-20261118-1.html.gz",
             "sha256": "c64855021d32e435e3f6eeebbcde814847aaa4130bc44de920854a1d803deeb3"
           },
+          "availableAt": "2026-11-18T22:41:53+08:00",
+          "fetchedAt": "2026-11-21T05:34:02.650731+08:00",
+          "firstObservedAt": "2026-11-21T05:34:02.650731+08:00",
+          "publishedAt": "2026-11-18T22:41:53+08:00",
           "publishedDate": "2026-11-18"
         }
       ],
       "observedAt": "2026-11-18",
       "validUntil": null,
       "validUntilReason": "RS-54 原件沒有給效期；本輪沒有重查，維持 null。",
+      "availableAt": "2026-11-18T22:41:53+08:00",
+      "validFrom": null,
       "provenance": {
         "kind": "rs54-field-evidence",
         "file": {
@@ -1771,7 +1814,7 @@
     {
       "code": "2883",
       "pointer": "/directions/15/factors/財",
-      "status": "FINANCIAL_Q3_NOT_OBTAINED",
+      "status": "FINANCIAL_VALUES_EXTRACTED_NO_VALIDITY_DATE",
       "sources": [
         {
           "label": "MOPS 2883 2026Q2 合併財報單季欄",
@@ -1780,19 +1823,30 @@
           "renderedHtmlSha256": "1b28266cb75683a65721952c98d9bed129fe39412244ca761908658854b3afb9",
           "capturedAt": "2026-11-16T13:15:13.311565+00:00",
           "observedAt": "2026-11-16",
-          "publicationDate": null,
+          "validUntil": null
+        },
+        {
+          "label": "MOPS 2883 2026Q3 合併財報單季欄",
+          "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2883&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+          "sha256": "5378a3edf8a786adbf6d2279c96687665c67a809d4ca02255c49ffe8837ca2b5",
+          "capturedAt": "2026-12-01T02:46:49Z",
+          "observedAt": "2026-12-01",
           "validUntil": null,
           "readingStatus": "identity-and-single-quarter-facts-checked",
-          "reportTitle": "2883 2026Q2 Financial report"
+          "reportTitle": "2883 2026Q3 Financial report"
         }
       ],
-      "observedAt": "2026-11-16",
+      "observedAt": "2026-12-01",
       "validUntil": null,
       "validUntilReason": "本輪沒有核定的來源效期或最早重驗點；不以 rubric 季底自動展延。",
-      "collectionSeedIds": [
-        "financial-2883-2026Q2",
-        "financial-2883-2026Q3"
-      ]
+      "r2Reading": {
+        "file": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-01-rs33-r2-readings.json",
+          "sha256": "fe70cb28f6b32ca39408693909ef8a24d2731188b390ede6d2005b8d0e4d263d",
+          "bytes": 10263
+        },
+        "id": "mops-2883-2026Q3"
+      }
     },
     {
       "code": "2883",
@@ -2017,7 +2071,7 @@
     {
       "code": "1303",
       "pointer": "/directions/18/factors/轉",
-      "status": "RS52_UPDATE_MERGED_VALIDITY_ENDED_2026-11-24",
+      "status": "RS52_UPDATE_MERGED_AMOUNT_RECONCILIATION_REQUIRED",
       "sources": [
         {
           "label": "RS-52 原件 1303 轉",
@@ -2042,6 +2096,10 @@
         "code": "1303",
         "field": "factors.轉"
       },
+      "rs55": {
+        "conclusion": "not-reviewed-rs55-checked-a-different-original",
+        "appliesToSha256": null
+      },
       "crossCheck": {
         "kind": "rs54-field-evidence",
         "file": {
@@ -2054,9 +2112,37 @@
           "level": 1,
           "observation": "單季電子材料營收占比 Q2 52.6%、Q3 58.1%。電子材料營益季增 84.0 億元，簡報把權益法投資收益另列。"
         },
+        "rs54OriginalSha256": "ea74c4d95b399c0b987873807f0775cf481ed4112b1ec1f8e6e83b6b38d8f428",
         "rs55Conclusion": "verified",
         "rs55Note": null
-      }
+      },
+      "amountReadings": [
+        {
+          "value": "84.2 億元",
+          "url": "https://www.npc.com.tw/npcfile/public/report/premat/20261027091430748.pdf",
+          "sha256": "14de2446906f8f86ccc0683bbbcebd4edaabd342fe7390b4cb7f618269b693c2",
+          "locator": "PDF p.10「電子材料增加84.2*億元」",
+          "retrievedAt": "2026-11-21T03:11:51+08:00",
+          "refetchedAt": "2026-12-01T02:47:08Z",
+          "refetchSha256Match": true,
+          "executorReading": [
+            "1.營業利益增加新台幣69.5*億元，主要是電子材料增加84.2*億元。"
+          ],
+          "reviewStatus": "reconciliation-required-not-independently-reviewed",
+          "note": "RS-52 原讀數；RS-33 r2 重抓 SHA 相同，施工者讀到同一行，但施工者不是獨立覆核者。"
+        },
+        {
+          "value": "84.0 億元",
+          "url": "https://www.npc.com.tw/npcfile/public/report/premat/20261118164058210.pdf",
+          "sha256": "ea74c4d95b399c0b987873807f0775cf481ed4112b1ec1f8e6e83b6b38d8f428",
+          "locator": "PDF p.10–12，稅前淨利、營收結構與產業別營益結構",
+          "fetchedAt": "2026-11-21T05:26:34.687934+08:00",
+          "availableAt": "2026-11-21T05:26:34.687934+08:00",
+          "reviewStatus": "independently-verified-by-RS-55",
+          "reviewedAt": "2026-11-21T06:47:07.099+08:00",
+          "note": "RS-54 讀數；RS-55 重抓 SHA 相同並逐欄覆核相符。"
+        }
+      ]
     },
     {
       "code": "1303",
@@ -2166,12 +2252,17 @@
           "rawRef": {
             "path": "research/docs/imap/rotation/rs54/originals/1303-nanya-expansion.pdf",
             "sha256": "ea74c4d95b399c0b987873807f0775cf481ed4112b1ec1f8e6e83b6b38d8f428"
-          }
+          },
+          "availableAt": "2026-11-21T05:26:34.687934+08:00",
+          "fetchedAt": "2026-11-21T05:26:34.687934+08:00",
+          "firstObservedAt": "2026-11-21T05:26:34.687934+08:00"
         }
       ],
       "observedAt": "2026-11-21",
       "validUntil": "2026-12-31",
       "validUntilReason": "RS-54 validityBounds：美國軟質膠布列 2027 年 1 月預計投產。從計畫月份起重驗，月初是資料粒度邊界。 2026-12-31 早於 rubric 起日 2027-01-04，使用前必須重驗。",
+      "availableAt": "2026-11-21T05:29:50.023263+08:00",
+      "validFrom": "2026-11-21T05:29:50.023263+08:00",
       "supportingSources": [
         {
           "label": "南亞塑膠 1303-nanya-calendar",
@@ -2183,7 +2274,10 @@
           "rawRef": {
             "path": "research/docs/imap/rotation/rs54/originals/1303-nanya-calendar.html.gz",
             "sha256": "e30d37d709693c6246b0e8140ce7878197bd59d7b41fd14d824a93e325f3cd83"
-          }
+          },
+          "availableAt": "2026-11-21T05:29:50.023263+08:00",
+          "fetchedAt": "2026-11-21T05:29:50.023263+08:00",
+          "firstObservedAt": "2026-11-21T05:29:50.023263+08:00"
         }
       ],
       "provenance": {

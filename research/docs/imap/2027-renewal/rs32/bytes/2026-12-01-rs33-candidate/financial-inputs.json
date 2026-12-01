@@ -1,5 +1,5 @@
 {
-  "status": "CANDIDATE_EXTRACTED_VALUES_VALIDITY_AND_REVIEW_PENDING",
+  "status": "RS33_CANDIDATE_R2_FINANCIAL_PARTIAL",
   "companies": [
     {
       "code": "3231",
@@ -4199,7 +4199,18 @@
           "collectionSeedIds": [
             "financial-6781-2026Q3"
           ],
-          "label": "營業利益"
+          "label": "營業利益",
+          "post1130Recheck": {
+            "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6781&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+            "startedAt": "2026-12-01T02:45:42Z",
+            "curlExit": 0,
+            "httpStatus": 200,
+            "bodySha256": "25a2c5aa7053d46d994c1e8fdb95fbf3170c98018a29fe70c16a1afe6aa53c72",
+            "bytes": 609390,
+            "readingStatus": "identity-and-single-quarter-facts-checked",
+            "problems": [],
+            "sameAsPass1": true
+          }
         },
         {
           "entity": "6781",
@@ -4257,7 +4268,18 @@
           "collectionSeedIds": [
             "financial-6781-2026Q3"
           ],
-          "label": "營業收入"
+          "label": "營業收入",
+          "post1130Recheck": {
+            "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6781&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+            "startedAt": "2026-12-01T02:45:42Z",
+            "curlExit": 0,
+            "httpStatus": 200,
+            "bodySha256": "25a2c5aa7053d46d994c1e8fdb95fbf3170c98018a29fe70c16a1afe6aa53c72",
+            "bytes": 609390,
+            "readingStatus": "identity-and-single-quarter-facts-checked",
+            "problems": [],
+            "sameAsPass1": true
+          }
         },
         {
           "entity": "6781",
@@ -4352,6 +4374,16 @@
           "exactFraction": {
             "numerator": "16064450",
             "denominator": "654301"
+          },
+          "post1130Recheck": {
+            "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6781&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+            "startedAt": "2026-12-01T02:45:42Z",
+            "curlExit": 0,
+            "httpStatus": 200,
+            "bodySha256": "25a2c5aa7053d46d994c1e8fdb95fbf3170c98018a29fe70c16a1afe6aa53c72",
+            "bytes": 609390,
+            "readingStatus": "identity-and-single-quarter-facts-checked",
+            "problems": []
           }
         },
         {
@@ -4413,7 +4445,18 @@
             "financial-6781-2026Q3"
           ],
           "label": "基本每股盈餘",
-          "comparabilityNote": "各期原申報版本；股數／分割／稀釋與重編可比性未核，不把單季 EPS 直接相加成新估值模型"
+          "comparabilityNote": "各期原申報版本；股數／分割／稀釋與重編可比性未核，不把單季 EPS 直接相加成新估值模型",
+          "post1130Recheck": {
+            "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6781&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+            "startedAt": "2026-12-01T02:45:42Z",
+            "curlExit": 0,
+            "httpStatus": 200,
+            "bodySha256": "25a2c5aa7053d46d994c1e8fdb95fbf3170c98018a29fe70c16a1afe6aa53c72",
+            "bytes": 609390,
+            "readingStatus": "identity-and-single-quarter-facts-checked",
+            "problems": [],
+            "sameAsPass1": true
+          }
         }
       ]
     },
@@ -7511,7 +7554,19 @@
           "collectionSeedIds": [
             "financial-2327-2026Q3"
           ],
-          "label": "營業利益"
+          "label": "營業利益",
+          "post1130Recheck": {
+            "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2327&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+            "startedAt": "2026-12-01T02:45:47Z",
+            "curlExit": 28,
+            "httpStatus": 200,
+            "bodySha256": "cb6197e1256db47186e9546924ec29ab3e9391f56113f7c141b8f1cfd51132e0",
+            "bytes": 925780,
+            "readingStatus": "recheck-required-not-merged",
+            "problems": [
+              "curl exit 28：傳輸未完成"
+            ]
+          }
         },
         {
           "entity": "2327",
@@ -7569,7 +7624,19 @@
           "collectionSeedIds": [
             "financial-2327-2026Q3"
           ],
-          "label": "營業收入"
+          "label": "營業收入",
+          "post1130Recheck": {
+            "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2327&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+            "startedAt": "2026-12-01T02:45:47Z",
+            "curlExit": 28,
+            "httpStatus": 200,
+            "bodySha256": "cb6197e1256db47186e9546924ec29ab3e9391f56113f7c141b8f1cfd51132e0",
+            "bytes": 925780,
+            "readingStatus": "recheck-required-not-merged",
+            "problems": [
+              "curl exit 28：傳輸未完成"
+            ]
+          }
         },
         {
           "entity": "2327",
@@ -7664,6 +7731,18 @@
           "exactFraction": {
             "numerator": "1460289400",
             "denominator": "49531537"
+          },
+          "post1130Recheck": {
+            "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2327&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+            "startedAt": "2026-12-01T02:45:47Z",
+            "curlExit": 28,
+            "httpStatus": 200,
+            "bodySha256": "cb6197e1256db47186e9546924ec29ab3e9391f56113f7c141b8f1cfd51132e0",
+            "bytes": 925780,
+            "readingStatus": "recheck-required-not-merged",
+            "problems": [
+              "curl exit 28：傳輸未完成"
+            ]
           }
         },
         {
@@ -7725,7 +7804,19 @@
             "financial-2327-2026Q3"
           ],
           "label": "基本每股盈餘",
-          "comparabilityNote": "各期原申報版本；股數／分割／稀釋與重編可比性未核，不把單季 EPS 直接相加成新估值模型"
+          "comparabilityNote": "各期原申報版本；股數／分割／稀釋與重編可比性未核，不把單季 EPS 直接相加成新估值模型",
+          "post1130Recheck": {
+            "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2327&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+            "startedAt": "2026-12-01T02:45:47Z",
+            "curlExit": 28,
+            "httpStatus": 200,
+            "bodySha256": "cb6197e1256db47186e9546924ec29ab3e9391f56113f7c141b8f1cfd51132e0",
+            "bytes": 925780,
+            "readingStatus": "recheck-required-not-merged",
+            "problems": [
+              "curl exit 28：傳輸未完成"
+            ]
+          }
         }
       ]
     },
@@ -8467,80 +8558,130 @@
         {
           "entity": "2883",
           "metric": "netRevenue",
-          "unit": "待核原件幣別及單位",
-          "denominator": "見原件口徑，待補",
+          "unit": "TWD",
+          "denominator": "absolute amount",
           "period": "2026Q3",
-          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
-          "value": null,
-          "sources": [],
-          "observedAt": null,
-          "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "待補：未取得指定財報／BVPS，不從舊期平移",
-          "collectionSeedIds": [
-            "financial-2883-2026Q3"
-          ],
-          "label": "淨收益",
-          "sourceAttempts": [
+          "methodology": "直接讀取合併財報單季 context，不以累計相減，不混同比較欄",
+          "value": "29781104000",
+          "sources": [
             {
+              "label": "MOPS 2883 2026Q3 合併財報單季欄",
               "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2883&SYEAR=2026&SSEASON=3&REPORT_ID=C",
-              "wrapperSha256": "e4a53dc6987f6877a9e712279658c06fab8f984009361e8c09ff2b5b89cc4d69",
-              "readingStatus": "file-not-found-response-not-proof-of-nonpublication",
-              "observedAt": "2026-11-16"
+              "sha256": "5378a3edf8a786adbf6d2279c96687665c67a809d4ca02255c49ffe8837ca2b5",
+              "capturedAt": "2026-12-01T02:46:49Z",
+              "observedAt": "2026-12-01",
+              "validUntil": null,
+              "readingStatus": "identity-and-single-quarter-facts-checked",
+              "reportTitle": "2883 2026Q3 Financial report",
+              "value": "29781104000",
+              "unit": "TWD",
+              "locator": "ix:nonfraction[name=\"tifrs-bsci-fh:NetIncomeLoss\"][contextref=\"From20260701To20260930\"]",
+              "context": {
+                "entity": "2883",
+                "start": "2026-07-01",
+                "end": "2026-09-30",
+                "dimensions": []
+              },
+              "unitDefinition": {
+                "measures": [
+                  "iso4217:TWD"
+                ],
+                "numerator": [],
+                "denominator": []
+              }
             }
-          ]
+          ],
+          "observedAt": "2026-12-01",
+          "validUntil": null,
+          "validUntilReason": "本輪沒有核定的來源效期或最早重驗點；不預填季底",
+          "status": "EXTRACTED_R2_2026-12-01_VALIDITY_AND_REVIEW_NOT_DONE",
+          "label": "淨收益"
         },
         {
           "entity": "2883",
           "metric": "netProfit",
-          "unit": "待核原件幣別及單位",
-          "denominator": "見原件口徑，待補",
+          "unit": "TWD",
+          "denominator": "absolute amount",
           "period": "2026Q3",
-          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
-          "value": null,
-          "sources": [],
-          "observedAt": null,
-          "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "待補：未取得指定財報／BVPS，不從舊期平移",
-          "collectionSeedIds": [
-            "financial-2883-2026Q3"
-          ],
-          "label": "本期淨利",
-          "sourceAttempts": [
+          "methodology": "直接讀取合併財報單季 context，不以累計相減，不混同比較欄",
+          "value": "10492417000",
+          "sources": [
             {
+              "label": "MOPS 2883 2026Q3 合併財報單季欄",
               "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2883&SYEAR=2026&SSEASON=3&REPORT_ID=C",
-              "wrapperSha256": "e4a53dc6987f6877a9e712279658c06fab8f984009361e8c09ff2b5b89cc4d69",
-              "readingStatus": "file-not-found-response-not-proof-of-nonpublication",
-              "observedAt": "2026-11-16"
+              "sha256": "5378a3edf8a786adbf6d2279c96687665c67a809d4ca02255c49ffe8837ca2b5",
+              "capturedAt": "2026-12-01T02:46:49Z",
+              "observedAt": "2026-12-01",
+              "validUntil": null,
+              "readingStatus": "identity-and-single-quarter-facts-checked",
+              "reportTitle": "2883 2026Q3 Financial report",
+              "value": "10492417000",
+              "unit": "TWD",
+              "locator": "ix:nonfraction[name=\"ifrs-full:ProfitLoss\"][contextref=\"From20260701To20260930\"]",
+              "context": {
+                "entity": "2883",
+                "start": "2026-07-01",
+                "end": "2026-09-30",
+                "dimensions": []
+              },
+              "unitDefinition": {
+                "measures": [
+                  "iso4217:TWD"
+                ],
+                "numerator": [],
+                "denominator": []
+              }
             }
-          ]
+          ],
+          "observedAt": "2026-12-01",
+          "validUntil": null,
+          "validUntilReason": "本輪沒有核定的來源效期或最早重驗點；不預填季底",
+          "status": "EXTRACTED_R2_2026-12-01_VALIDITY_AND_REVIEW_NOT_DONE",
+          "label": "本期淨利"
         },
         {
           "entity": "2883",
           "metric": "eps",
           "unit": "TWD/share",
-          "denominator": "見原件口徑，待補",
+          "denominator": "basic weighted-average share; as-reported vintage",
           "period": "2026Q3",
-          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
-          "value": null,
-          "sources": [],
-          "observedAt": null,
-          "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "待補：未取得指定財報／BVPS，不從舊期平移",
-          "collectionSeedIds": [
-            "financial-2883-2026Q3"
-          ],
-          "label": "基本每股盈餘",
-          "sourceAttempts": [
+          "methodology": "直接讀取合併財報單季 context，不以累計相減，不混同比較欄",
+          "value": "0.62",
+          "sources": [
             {
+              "label": "MOPS 2883 2026Q3 合併財報單季欄",
               "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2883&SYEAR=2026&SSEASON=3&REPORT_ID=C",
-              "wrapperSha256": "e4a53dc6987f6877a9e712279658c06fab8f984009361e8c09ff2b5b89cc4d69",
-              "readingStatus": "file-not-found-response-not-proof-of-nonpublication",
-              "observedAt": "2026-11-16"
+              "sha256": "5378a3edf8a786adbf6d2279c96687665c67a809d4ca02255c49ffe8837ca2b5",
+              "capturedAt": "2026-12-01T02:46:49Z",
+              "observedAt": "2026-12-01",
+              "validUntil": null,
+              "readingStatus": "identity-and-single-quarter-facts-checked",
+              "reportTitle": "2883 2026Q3 Financial report",
+              "value": "0.62",
+              "unit": "TWD/share",
+              "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+              "context": {
+                "entity": "2883",
+                "start": "2026-07-01",
+                "end": "2026-09-30",
+                "dimensions": []
+              },
+              "unitDefinition": {
+                "measures": [],
+                "numerator": [
+                  "iso4217:TWD"
+                ],
+                "denominator": [
+                  "xbrli:shares"
+                ]
+              }
             }
-          ]
+          ],
+          "observedAt": "2026-12-01",
+          "validUntil": null,
+          "validUntilReason": "本輪沒有核定的來源效期或最早重驗點；不預填季底",
+          "status": "EXTRACTED_R2_2026-12-01_VALIDITY_AND_REVIEW_NOT_DONE",
+          "label": "基本每股盈餘"
         },
         {
           "entity": "2883",
@@ -8565,7 +8706,8 @@
               "readingStatus": "file-not-found-response-not-proof-of-nonpublication",
               "observedAt": "2026-11-16"
             }
-          ]
+          ],
+          "r2Note": "2026Q3 合併財報已取得，但 BVPS 需由歸屬母公司權益與期末股數另算，本輪未算"
         }
       ]
     },
@@ -10963,80 +11105,130 @@
         {
           "entity": "2882",
           "metric": "netRevenue",
-          "unit": "待核原件幣別及單位",
-          "denominator": "見原件口徑，待補",
+          "unit": "TWD",
+          "denominator": "absolute amount",
           "period": "2026Q3",
-          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
-          "value": null,
-          "sources": [],
-          "observedAt": null,
-          "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "待補：未取得指定財報／BVPS，不從舊期平移",
-          "collectionSeedIds": [
-            "financial-2882-2026Q3"
-          ],
-          "label": "淨收益",
-          "sourceAttempts": [
+          "methodology": "直接讀取合併財報單季 context，不以累計相減，不混同比較欄",
+          "value": "75327525000",
+          "sources": [
             {
+              "label": "MOPS 2882 2026Q3 合併財報單季欄",
               "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2882&SYEAR=2026&SSEASON=3&REPORT_ID=C",
-              "wrapperSha256": "fcafbe2e575066bf83dab46d55e7279a3f0cb3bee9cae482182c9ff38f9e5454",
-              "readingStatus": "file-not-found-response-not-proof-of-nonpublication",
-              "observedAt": "2026-11-16"
+              "sha256": "2097eb29f1c55dd90cb266c193a835d7f05e28977a98e61ddd8d9c3baea1befd",
+              "capturedAt": "2026-12-01T02:46:55Z",
+              "observedAt": "2026-12-01",
+              "validUntil": null,
+              "readingStatus": "identity-and-single-quarter-facts-checked",
+              "reportTitle": "2882 2026Q3 Financial report",
+              "value": "75327525000",
+              "unit": "TWD",
+              "locator": "ix:nonfraction[name=\"tifrs-bsci-fh:NetIncomeLoss\"][contextref=\"From20260701To20260930\"]",
+              "context": {
+                "entity": "2882",
+                "start": "2026-07-01",
+                "end": "2026-09-30",
+                "dimensions": []
+              },
+              "unitDefinition": {
+                "measures": [
+                  "iso4217:TWD"
+                ],
+                "numerator": [],
+                "denominator": []
+              }
             }
-          ]
+          ],
+          "observedAt": "2026-12-01",
+          "validUntil": null,
+          "validUntilReason": "本輪沒有核定的來源效期或最早重驗點；不預填季底",
+          "status": "EXTRACTED_R2_2026-12-01_VALIDITY_AND_REVIEW_NOT_DONE",
+          "label": "淨收益"
         },
         {
           "entity": "2882",
           "metric": "netProfit",
-          "unit": "待核原件幣別及單位",
-          "denominator": "見原件口徑，待補",
+          "unit": "TWD",
+          "denominator": "absolute amount",
           "period": "2026Q3",
-          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
-          "value": null,
-          "sources": [],
-          "observedAt": null,
-          "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "待補：未取得指定財報／BVPS，不從舊期平移",
-          "collectionSeedIds": [
-            "financial-2882-2026Q3"
-          ],
-          "label": "本期淨利",
-          "sourceAttempts": [
+          "methodology": "直接讀取合併財報單季 context，不以累計相減，不混同比較欄",
+          "value": "28842241000",
+          "sources": [
             {
+              "label": "MOPS 2882 2026Q3 合併財報單季欄",
               "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2882&SYEAR=2026&SSEASON=3&REPORT_ID=C",
-              "wrapperSha256": "fcafbe2e575066bf83dab46d55e7279a3f0cb3bee9cae482182c9ff38f9e5454",
-              "readingStatus": "file-not-found-response-not-proof-of-nonpublication",
-              "observedAt": "2026-11-16"
+              "sha256": "2097eb29f1c55dd90cb266c193a835d7f05e28977a98e61ddd8d9c3baea1befd",
+              "capturedAt": "2026-12-01T02:46:55Z",
+              "observedAt": "2026-12-01",
+              "validUntil": null,
+              "readingStatus": "identity-and-single-quarter-facts-checked",
+              "reportTitle": "2882 2026Q3 Financial report",
+              "value": "28842241000",
+              "unit": "TWD",
+              "locator": "ix:nonfraction[name=\"ifrs-full:ProfitLoss\"][contextref=\"From20260701To20260930\"]",
+              "context": {
+                "entity": "2882",
+                "start": "2026-07-01",
+                "end": "2026-09-30",
+                "dimensions": []
+              },
+              "unitDefinition": {
+                "measures": [
+                  "iso4217:TWD"
+                ],
+                "numerator": [],
+                "denominator": []
+              }
             }
-          ]
+          ],
+          "observedAt": "2026-12-01",
+          "validUntil": null,
+          "validUntilReason": "本輪沒有核定的來源效期或最早重驗點；不預填季底",
+          "status": "EXTRACTED_R2_2026-12-01_VALIDITY_AND_REVIEW_NOT_DONE",
+          "label": "本期淨利"
         },
         {
           "entity": "2882",
           "metric": "eps",
           "unit": "TWD/share",
-          "denominator": "見原件口徑，待補",
+          "denominator": "basic weighted-average share; as-reported vintage",
           "period": "2026Q3",
-          "methodology": "待補：先讀原件單季欄；累計須列原值及還原式",
-          "value": null,
-          "sources": [],
-          "observedAt": null,
-          "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "待補：未取得指定財報／BVPS，不從舊期平移",
-          "collectionSeedIds": [
-            "financial-2882-2026Q3"
-          ],
-          "label": "基本每股盈餘",
-          "sourceAttempts": [
+          "methodology": "直接讀取合併財報單季 context，不以累計相減，不混同比較欄",
+          "value": "1.99",
+          "sources": [
             {
+              "label": "MOPS 2882 2026Q3 合併財報單季欄",
               "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2882&SYEAR=2026&SSEASON=3&REPORT_ID=C",
-              "wrapperSha256": "fcafbe2e575066bf83dab46d55e7279a3f0cb3bee9cae482182c9ff38f9e5454",
-              "readingStatus": "file-not-found-response-not-proof-of-nonpublication",
-              "observedAt": "2026-11-16"
+              "sha256": "2097eb29f1c55dd90cb266c193a835d7f05e28977a98e61ddd8d9c3baea1befd",
+              "capturedAt": "2026-12-01T02:46:55Z",
+              "observedAt": "2026-12-01",
+              "validUntil": null,
+              "readingStatus": "identity-and-single-quarter-facts-checked",
+              "reportTitle": "2882 2026Q3 Financial report",
+              "value": "1.99",
+              "unit": "TWD/share",
+              "locator": "ix:nonfraction[name=\"ifrs-full:BasicEarningsLossPerShare\"][contextref=\"From20260701To20260930\"]",
+              "context": {
+                "entity": "2882",
+                "start": "2026-07-01",
+                "end": "2026-09-30",
+                "dimensions": []
+              },
+              "unitDefinition": {
+                "measures": [],
+                "numerator": [
+                  "iso4217:TWD"
+                ],
+                "denominator": [
+                  "xbrli:shares"
+                ]
+              }
             }
-          ]
+          ],
+          "observedAt": "2026-12-01",
+          "validUntil": null,
+          "validUntilReason": "本輪沒有核定的來源效期或最早重驗點；不預填季底",
+          "status": "EXTRACTED_R2_2026-12-01_VALIDITY_AND_REVIEW_NOT_DONE",
+          "label": "基本每股盈餘"
         },
         {
           "entity": "2882",
@@ -11061,7 +11253,8 @@
               "readingStatus": "file-not-found-response-not-proof-of-nonpublication",
               "observedAt": "2026-11-16"
             }
-          ]
+          ],
+          "r2Note": "2026Q3 合併財報已取得，但 BVPS 需由歸屬母公司權益與期末股數另算，本輪未算"
         }
       ]
     }

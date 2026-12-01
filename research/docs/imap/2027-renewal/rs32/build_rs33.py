@@ -18,14 +18,19 @@ IMAP_DOCS = ROOT / 'research/docs/imap'
 RS52 = IMAP_DOCS / 'expired-evidence/rs52/disposition.json'
 RS54 = IMAP_DOCS / 'rotation/rs54/v2/field-evidence.json'
 RS55 = IMAP_DOCS / 'rotation/rs55/field-review.json'
+R2 = HERE / 'evidence/2026-12-01-rs33-r2-readings.json'
+PASS1_READ = ('judgment-skeleton.json', 'field-evidence.json', 'financial-inputs.json', 'rubric.json', 'rubric-diff.json')
 P4_COMMIT = '40628ac954ebaa8eb59998205f5b9aa6d8d666a8'
 C_PATH = 'lecture/新手投資講座/industry-map/research/judgment/2026-10-09-c.json'
 C_SHA = '52f78cfe2105177691e7e1c4b1fed60dd1893e2ed7bcca95fd253ca0ef6c4c9c'
 BUNDLE = '2026-12-01-rs33-2027q1-renewal-01'
 AS_OF = '2026-12-01'
 FACTORS = ('轉', '缺', '漲', '財')
-COPY_AS_IS = ('rubric.json', 'rubric-diff.json', 'financial-inputs.json')
+COPY_AS_IS = ('rubric.json', 'rubric-diff.json')
 FIN_RECHECK = {'6781', '2327'}
+R2_OBSERVED = '2026-12-01'
+WITHDRAWN_BASIS = ('RS-52 撤回南亞舊持平情境：Q3 合併營收輸入 917.75 億元與核閱報表 955.97 億元不符，舊 EPS、倍數與合理價'
+                   '不再作為候選估值；歷史原文只留在 directions-diff.json 的 from。是否改估值方法屬本人 O6，本包不改 conditional。')
 
 NO_SOURCE_REASON = ('截至 2026-12-01 本輪沒有取得 2027 續期可用的新原件；不沿用 2026-10-09-c 的舊等級，'
                     '重查入口與命令列在 RS-33-HANDOFF.md 取證清單。')
@@ -108,7 +113,10 @@ def rs55_verdicts(data):
 def ev_source_from_rs54(src, until, locator=None):
     out = dict(label=f"{src.get('publisher', '')} {src['id']}".strip(), url=src['url'],
                sha256=src['originalSha256'], observedAt=taipei_date(src['fetchedAt']), validUntil=until,
-               locator=locator or src['locator'], rawRef=src['rawRef'])
+               locator=locator or src['locator'], rawRef=src['rawRef'],
+               availableAt=src.get('availableAt'), fetchedAt=src['fetchedAt'], firstObservedAt=src.get('firstObservedAt'))
+    if src.get('publishedAt'):
+        out['publishedAt'] = src['publishedAt']
     if src.get('publishedDate'):
         out['publishedDate'] = src['publishedDate']
     return out
@@ -123,10 +131,114 @@ def bundle_source(ev):
     return out
 
 
-def build(p4_repo, output):
-    skeleton, _ = load(PASS1 / 'judgment-skeleton.json')
-    evidence, _ = load(PASS1 / 'field-evidence.json')
-    pass1_manifest, pass1_manifest_raw = load(PASS1 / 'manifest.json')
+def verify_pass1(pass1):
+    """讀入的每個 pass1 檔都要對上 pass1 manifest 的 SHA 與 byte length，否則拒絕產出。"""
+    manifest_raw = (pass1 / 'manifest.json').read_bytes()
+    listed = {f['path']: f for f in json.loads(manifest_raw)['files']}
+    for name in PASS1_READ:
+        raw = (pass1 / name).read_bytes()
+        want = listed.get(name)
+        if want is None or sha(raw) != want['sha256'] or len(raw) != want['bytes']:
+            raise SystemExit(f'pass1 drift: {name} does not match pass1 manifest')
+    return manifest_raw
+
+
+NANYA_TURN_REASON = ('公司 Q3 自結：電子材料營收占比由 52.6% 升至 58.1%，電子材料營業利益季增；權益法投資收益另列。'
+                     '增加金額兩份公司簡報不一致：2026-10-27 簡報 84.2 億元尚未獨立覆核、待對帳，'
+                     '2026-11-18 簡報 84.0 億元經 RS-55 覆核。兩份都支持結構已改變的轉因子 1，本包不選定金額。')
+
+
+def nanya_amount_readings(src52, r54, r2):
+    npc = r2['npc-20261027091430748']
+    s54 = r54['sources'][0]
+    return [
+        dict(value='84.2 億元', url=src52['url'], sha256=src52['sha256'], locator='PDF p.10「電子材料增加84.2*億元」',
+             retrievedAt=src52['retrievedAt'], refetchedAt=npc['startedAt'], refetchSha256Match=npc['matchesRs52Sha256'],
+             executorReading=npc['executorReading']['lines'],
+             reviewStatus='reconciliation-required-not-independently-reviewed',
+             note='RS-52 原讀數；RS-33 r2 重抓 SHA 相同，施工者讀到同一行，但施工者不是獨立覆核者。'),
+        dict(value='84.0 億元', url=s54['url'], sha256=s54['originalSha256'], locator=s54['locator'],
+             fetchedAt=s54['fetchedAt'], availableAt=s54.get('availableAt'),
+             reviewStatus='independently-verified-by-RS-55', reviewedAt='2026-11-21T06:47:07.099+08:00',
+             note='RS-54 讀數；RS-55 重抓 SHA 相同並逐欄覆核相符。'),
+    ]
+
+
+def apply_2883(node, entry, financial, r2):
+    rec = r2['mops-2883-2026Q3']
+    if not rec['usable']:
+        raise SystemExit('2883 r2 record unusable')
+    ledger = {f['metric'] + '/' + f['period']: f for c in financial['companies'] if c['code'] == '2883' for f in c['fields']}
+    q2r, q2p = ledger['netRevenue/2026Q2']['value'], ledger['netProfit/2026Q2']['value']
+    q3r, q3p = rec['facts']['netRevenue']['value'], rec['facts']['netProfit']['value']
+    improved = int(q3r) > int(q2r) and int(q3p) > int(q2p)
+    q2src = ledger['netRevenue/2026Q2']['sources'][0]
+    ev_q2 = {k: q2src[k] for k in ('label', 'url', 'wrapperSha256', 'renderedHtmlSha256', 'capturedAt', 'observedAt', 'validUntil')}
+    ev_q3 = dict(label='MOPS 2883 2026Q3 合併財報單季欄', url=rec['url'], sha256=rec['bodySha256'],
+                 capturedAt=rec['startedAt'], observedAt=R2_OBSERVED, validUntil=None,
+                 readingStatus=rec['status'], reportTitle=rec['reportTitle'])
+    node.clear()
+    node.update(level=1 if improved else 0)
+    if not improved:
+        node['gapStatus'] = 'opposing'
+    node.update(reason=(f'金融業雙條件：2026Q2 淨收益 {q2r} 元、本期淨利 {q2p} 元；2026Q3 淨收益 {q3r} 元、本期淨利 {q3p} 元；'
+                        + ('兩者皆增加。' if improved else '兩者均未增加，不符獲利改善。') + FIN_TAIL),
+                sources=[dict(label=ev_q2['label'], url=ev_q2['url']), dict(label=ev_q3['label'], url=ev_q3['url'])],
+                observedAt=R2_OBSERVED, validUntil=None)
+    entry.update(status='FINANCIAL_VALUES_EXTRACTED_NO_VALIDITY_DATE', sources=[ev_q2, ev_q3], observedAt=R2_OBSERVED,
+                 validUntil=None, validUntilReason='本輪沒有核定的來源效期或最早重驗點；不以 rubric 季底自動展延。',
+                 r2Reading=dict(file=ref(R2), id=rec['id']))
+    entry.pop('collectionSeedIds', None)
+
+
+def update_financial(financial, r2):
+    for company in financial['companies']:
+        code = company['code']
+        rec = r2.get(f'mops-{code}-2026Q3')
+        if rec is None:
+            continue
+        for field in company['fields']:
+            if field['period'] != '2026Q3':
+                continue
+            check = dict(url=rec['url'], startedAt=rec['startedAt'], curlExit=rec['curlExit'], httpStatus=rec['httpStatus'],
+                         bodySha256=rec['bodySha256'], bytes=rec['bytes'], readingStatus=rec['status'], problems=rec['problems'])
+            fact = rec['facts'].get(field['metric'])
+            if code in ('2883', '2882') and fact and rec['usable']:
+                field.update(value=fact['value'], unit=fact['unit'],
+                             denominator='basic weighted-average share; as-reported vintage' if field['metric'] == 'eps' else 'absolute amount',
+                             methodology='直接讀取合併財報單季 context，不以累計相減，不混同比較欄',
+                             sources=[dict(label=f'MOPS {code} 2026Q3 合併財報單季欄', url=rec['url'], sha256=rec['bodySha256'],
+                                           capturedAt=rec['startedAt'], observedAt=R2_OBSERVED, validUntil=None,
+                                           readingStatus=rec['status'], reportTitle=rec['reportTitle'], value=fact['value'],
+                                           unit=fact['unit'], locator=fact['locator'], context=fact['context'],
+                                           unitDefinition=fact['unitDefinition'])],
+                             observedAt=R2_OBSERVED, validUntil=None,
+                             validUntilReason='本輪沒有核定的來源效期或最早重驗點；不預填季底',
+                             status='EXTRACTED_R2_2026-12-01_VALIDITY_AND_REVIEW_NOT_DONE')
+                field.pop('sourceAttempts', None)
+                field.pop('collectionSeedIds', None)
+            elif code in ('6781', '2327'):
+                if fact is not None:
+                    check['sameAsPass1'] = fact['value'] == field.get('value')
+                field['post1130Recheck'] = check
+            elif field['metric'] == 'bvps':
+                field['r2Note'] = '2026Q3 合併財報已取得，但 BVPS 需由歸屬母公司權益與期末股數另算，本輪未算'
+    financial['status'] = 'RS33_CANDIDATE_R2_FINANCIAL_PARTIAL'
+    return financial
+
+
+def r2_records():
+    data, raw = load(R2)
+    return {r['id']: r for r in data['records']}, raw
+
+
+def build(p4_repo, output, pass1=PASS1):
+    pass1_manifest_raw = verify_pass1(pass1)
+    pass1_manifest = json.loads(pass1_manifest_raw)
+    skeleton, _ = load(pass1 / 'judgment-skeleton.json')
+    evidence, _ = load(pass1 / 'field-evidence.json')
+    financial, _ = load(pass1 / 'financial-inputs.json')
+    r2, _ = r2_records()
     rs52, _ = load(RS52)
     rs54, _ = load(RS54)
     rs55, _ = load(RS55)
@@ -149,15 +261,20 @@ def build(p4_repo, output):
             pointer = f'/directions/{i}/factors/{f}'
             entry = copy.deepcopy(ev_by_ptr[pointer])
             if f == '財':
-                if node['level'] is None:
+                if code == '2883':
+                    apply_2883(node, entry, financial, r2)
+                    merge_log.append(dict(pointer=pointer, code=code, source='RS-33 r2 MOPS 2026Q3（2026-12-01 取得）'))
+                elif node['level'] is None:
                     node['reason'] = ('2026Q3 合併財報在 RS-32 查詢時 MOPS 回「檔案不存在」，淨收益與淨利雙條件無法比較；'
                                       '不從舊期平移，2026-11-30 法定補正期限後重查。')
                     entry['status'] = 'FINANCIAL_Q3_NOT_OBTAINED'
                 else:
                     base = node['reason'].split('會計政策')[0]
                     tail = FIN_TAIL
-                    if code in FIN_RECHECK:
-                        tail = '2026-11-30 補正期限後尚未重查；' + FIN_TAIL
+                    if code == '6781':
+                        tail = '2026-12-01 重抓 2026Q3 合併財報，營益、營收、EPS 與 11/16 抽數相同，未見補正；' + FIN_TAIL
+                    elif code == '2327':
+                        tail = '2026-12-01 重抓 2026Q3 合併財報傳輸逾時未完成，補正狀態未核；' + FIN_TAIL
                     node['reason'] = base + tail
                     entry['status'] = 'FINANCIAL_VALUES_EXTRACTED_NO_VALIDITY_DATE'
                 entry['validUntilReason'] = '本輪沒有核定的來源效期或最早重驗點；不以 rubric 季底自動展延。'
@@ -183,11 +300,18 @@ def build(p4_repo, output):
                              validUntilReason='沿用 RS-52 逐筆提議的 2026-11-24 週二重驗點；已早於 rubric 起日 2027-01-04，使用前必須重驗。',
                              provenance=dict(kind='rs52-disposition', file=ref(RS52), code=code, field=f'factors.{f}'))
                 entry.pop('collectionSeedIds', None)
+                same_bytes = bool(r54) and r54['sources'][0]['originalSha256'] == src['sha256']
+                rs55_for_this = v55.get((code, f'/factors/{f}')) if same_bytes else 'not-reviewed-rs55-checked-a-different-original'
+                entry['rs55'] = dict(conclusion=rs55_for_this, appliesToSha256=src['sha256'] if same_bytes else None)
                 if r54:
                     entry['crossCheck'] = dict(kind='rs54-field-evidence', file=ref(RS54), field=r54['field'],
-                                               rs54Value=r54['value'], rs55Conclusion=v55.get((code, r54['field'])),
-                                               rs55Note=fix.get('note'))
-                merge_log.append(dict(pointer=pointer, code=code, source='RS-52 update', rs55=v55.get((code, f'/factors/{f}'))))
+                                               rs54Value=r54['value'], rs54OriginalSha256=r54['sources'][0]['originalSha256'],
+                                               rs55Conclusion=v55.get((code, r54['field'])), rs55Note=fix.get('note'))
+                if (code, f) == ('1303', '轉'):
+                    node['reason'] = NANYA_TURN_REASON
+                    entry['status'] = 'RS52_UPDATE_MERGED_AMOUNT_RECONCILIATION_REQUIRED'
+                    entry['amountReadings'] = nanya_amount_readings(src, r54, r2)
+                merge_log.append(dict(pointer=pointer, code=code, source='RS-52 update', rs55=rs55_for_this))
             elif r54:
                 until = r54['validUntil']
                 srcs = [ev_source_from_rs54(s, until, fix.get('locator') if k == 0 else None)
@@ -203,6 +327,7 @@ def build(p4_repo, output):
                             observedAt=observed, validUntil=until)
                 entry.update(status='RS54_VALUE_' + ('RS55_CORRECTED' if fix else 'RS55_' + str(v55.get((code, r54['field']))).upper()),
                              sources=srcs, observedAt=observed, validUntil=until,
+                             availableAt=r54['availableAt'], validFrom=r54.get('validFrom'),
                              validUntilReason=('RS-54 validityBounds：' + '；'.join(b['basis'] for b in r54['validityBounds']))
                              if r54['validityBounds'] else 'RS-54 原件沒有給效期；本輪沒有重查，維持 null。',
                              provenance=dict(kind='rs54-field-evidence', file=ref(RS54), field=r54['field']),
@@ -227,6 +352,7 @@ def build(p4_repo, output):
             v['reason'] = ('沿用原 method=none；本輪沒有重建 EPS／BVPS 或同窗倍數的原件，'
                            '不臨造估值。')
         if w:
+            v['legacyBasis'] = WITHDRAWN_BASIS
             src = w['sources'][0]
             entry.update(status='RS52_WITHDRAW_OLD_SCENARIO_NUMBERS',
                          withdraw=dict(file=ref(RS52), rows=[r['field'] for r in rs52['rows']
@@ -254,6 +380,7 @@ def build(p4_repo, output):
                                  sources=[bundle_source(srcs[0])], validUntil=until)
             entry.update(status='RS54_VALUE_RS55_' + str(v55.get((code, '/catalyst'))).upper(),
                          sources=srcs[:1], observedAt=taipei_date(r54['availableAt']), validUntil=until,
+                         availableAt=r54['availableAt'], validFrom=r54.get('validFrom'),
                          validUntilReason='RS-54 validityBounds：' + '；'.join(b['basis'] for b in r54['validityBounds'])
                          + ' 2026-12-31 早於 rubric 起日 2027-01-04，使用前必須重驗。',
                          supportingSources=srcs[1:],
@@ -276,7 +403,7 @@ def build(p4_repo, output):
                        disposition='await_source', rs33Status='NO_NEW_ORIGINAL_AS_OF_2026-12-01')
                   for r in rs52['rows'] if r['disposition'] == 'await_source']
     merge = dict(schema='rs.rs33-merge-log/v1', bundleId=BUNDLE, asOf=AS_OF,
-                 inputs=dict(pass1Manifest=ref(PASS1 / 'manifest.json'), rs52=ref(RS52), rs54=ref(RS54), rs55=ref(RS55),
+                 inputs=dict(pass1Manifest=dict(path=str((PASS1 / 'manifest.json').relative_to(ROOT)), sha256=sha(pass1_manifest_raw), bytes=len(pass1_manifest_raw)), r2Readings=ref(R2), rs52=ref(RS52), rs54=ref(RS54), rs55=ref(RS55),
                              p4BasedOn=dict(commit=P4_COMMIT, path=C_PATH, sha256=C_SHA, bytes=len(c_raw))),
                  merged=merge_log,
                  rs52Counts=dict(update=sum(r['disposition'] == 'update' for r in rs52['rows']),
@@ -290,9 +417,10 @@ def build(p4_repo, output):
 
     output.mkdir(parents=True, exist_ok=False)
     blobs = {'judgment.json': dump(judgment), 'field-evidence.json': dump(field_evidence),
-             'directions-diff.json': dump(diffs), 'rs33-merge-log.json': dump(merge)}
+             'directions-diff.json': dump(diffs), 'rs33-merge-log.json': dump(merge),
+             'financial-inputs.json': dump(update_financial(financial, r2))}
     for name in COPY_AS_IS:
-        blobs[name] = (PASS1 / name).read_bytes()
+        blobs[name] = (pass1 / name).read_bytes()
     for name, raw in blobs.items():
         (output / name).write_bytes(raw)
     manifest = dict(status='RS33_CANDIDATE_NOT_ADOPTABLE', bundleId=BUNDLE, asOf=AS_OF,
@@ -301,8 +429,9 @@ def build(p4_repo, output):
                     rs33Inputs=merge['inputs'],
                     copiedUnchangedFromPass1=list(COPY_AS_IS),
                     notProven=['judgment 仍有 null 與空效期，P4 原 schema 與 RS-42 gate 都拒收',
-                               '轉 14、缺 19、漲 19、財 1、估值 20、催化 19 欄仍無值；有值欄位中只有 5 組有效期且都早於 2027-01-04',
-                               '金控 2882／2883 Q3 八欄、6781／2327 11/30 後補正尚未取證',
+                               '轉 14、缺 19、漲 19、估值 20、催化 19 欄仍無值；有值欄位中只有 5 組有效期且都早於 2027-01-04',
+                               '2882／2883 BVPS 未算；2327 的 11/30 後重抓逾時未完成；1303 轉 84.2 億元讀數待對帳',
+                               '財因子 20 欄全部沒有來源效期',
                                '沒有本人新裁示、獨立研究審查、P4 採用或發布'],
                     files=[dict(path=n, sha256=sha(blobs[n]), bytes=len(blobs[n])) for n in sorted(blobs)])
     mraw = dump(manifest)
