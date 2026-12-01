@@ -9,6 +9,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -32,6 +33,29 @@ class BuildRs33Tests(unittest.TestCase):
         names = sorted(p.name for p in COMMITTED.iterdir())
         self.assertEqual(names, sorted(p.name for p in out.iterdir()))
         for name in names:
+            self.assertEqual((COMMITTED / name).read_bytes(), (out / name).read_bytes(), name)
+
+    def test_each_pass1_file_read_once_and_later_reads_cannot_leak(self):
+        """第二次讀取若被換掉內容，產出也不能變：證明寫出的內容只來自通過檢查的那份緩衝區。"""
+        real = Path.read_bytes
+        counts = {}
+        pass1 = build_rs33.PASS1.resolve()
+
+        def spy(path):
+            raw = real(path)
+            p = Path(path).resolve()
+            if p.parent == pass1:
+                counts[p.name] = counts.get(p.name, 0) + 1
+                if counts[p.name] > 1:
+                    return raw.replace(b'"provisional"', b'"provisionaX"', 1)
+            return raw
+
+        out = self.tmp / 'out'
+        with mock.patch.object(Path, 'read_bytes', spy):
+            build_rs33.build(P4, out)
+        for name in build_rs33.PASS1_READ + ('manifest.json',):
+            self.assertEqual(counts.get(name), 1, name)
+        for name in sorted(p.name for p in COMMITTED.iterdir()):
             self.assertEqual((COMMITTED / name).read_bytes(), (out / name).read_bytes(), name)
 
     def tamper(self, name, mutate):

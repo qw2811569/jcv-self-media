@@ -4200,17 +4200,20 @@
             "financial-6781-2026Q3"
           ],
           "label": "營業利益",
-          "post1130Recheck": {
-            "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6781&SYEAR=2026&SSEASON=3&REPORT_ID=C",
-            "startedAt": "2026-12-01T02:45:42Z",
-            "curlExit": 0,
-            "httpStatus": 200,
-            "bodySha256": "25a2c5aa7053d46d994c1e8fdb95fbf3170c98018a29fe70c16a1afe6aa53c72",
-            "bytes": 609390,
-            "readingStatus": "identity-and-single-quarter-facts-checked",
-            "problems": [],
-            "sameAsPass1": true
-          }
+          "post1130Recheck": [
+            {
+              "round": "r2",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6781&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+              "startedAt": "2026-12-01T02:45:42Z",
+              "curlExit": 0,
+              "httpStatus": 200,
+              "bodySha256": "25a2c5aa7053d46d994c1e8fdb95fbf3170c98018a29fe70c16a1afe6aa53c72",
+              "bytes": 609390,
+              "readingStatus": "identity-and-single-quarter-facts-checked",
+              "problems": [],
+              "sameAsPass1": true
+            }
+          ]
         },
         {
           "entity": "6781",
@@ -4269,17 +4272,20 @@
             "financial-6781-2026Q3"
           ],
           "label": "營業收入",
-          "post1130Recheck": {
-            "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6781&SYEAR=2026&SSEASON=3&REPORT_ID=C",
-            "startedAt": "2026-12-01T02:45:42Z",
-            "curlExit": 0,
-            "httpStatus": 200,
-            "bodySha256": "25a2c5aa7053d46d994c1e8fdb95fbf3170c98018a29fe70c16a1afe6aa53c72",
-            "bytes": 609390,
-            "readingStatus": "identity-and-single-quarter-facts-checked",
-            "problems": [],
-            "sameAsPass1": true
-          }
+          "post1130Recheck": [
+            {
+              "round": "r2",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6781&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+              "startedAt": "2026-12-01T02:45:42Z",
+              "curlExit": 0,
+              "httpStatus": 200,
+              "bodySha256": "25a2c5aa7053d46d994c1e8fdb95fbf3170c98018a29fe70c16a1afe6aa53c72",
+              "bytes": 609390,
+              "readingStatus": "identity-and-single-quarter-facts-checked",
+              "problems": [],
+              "sameAsPass1": true
+            }
+          ]
         },
         {
           "entity": "6781",
@@ -4375,16 +4381,19 @@
             "numerator": "16064450",
             "denominator": "654301"
           },
-          "post1130Recheck": {
-            "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6781&SYEAR=2026&SSEASON=3&REPORT_ID=C",
-            "startedAt": "2026-12-01T02:45:42Z",
-            "curlExit": 0,
-            "httpStatus": 200,
-            "bodySha256": "25a2c5aa7053d46d994c1e8fdb95fbf3170c98018a29fe70c16a1afe6aa53c72",
-            "bytes": 609390,
-            "readingStatus": "identity-and-single-quarter-facts-checked",
-            "problems": []
-          }
+          "post1130Recheck": [
+            {
+              "round": "r2",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6781&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+              "startedAt": "2026-12-01T02:45:42Z",
+              "curlExit": 0,
+              "httpStatus": 200,
+              "bodySha256": "25a2c5aa7053d46d994c1e8fdb95fbf3170c98018a29fe70c16a1afe6aa53c72",
+              "bytes": 609390,
+              "readingStatus": "identity-and-single-quarter-facts-checked",
+              "problems": []
+            }
+          ]
         },
         {
           "entity": "6781",
@@ -4446,17 +4455,20 @@
           ],
           "label": "基本每股盈餘",
           "comparabilityNote": "各期原申報版本；股數／分割／稀釋與重編可比性未核，不把單季 EPS 直接相加成新估值模型",
-          "post1130Recheck": {
-            "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6781&SYEAR=2026&SSEASON=3&REPORT_ID=C",
-            "startedAt": "2026-12-01T02:45:42Z",
-            "curlExit": 0,
-            "httpStatus": 200,
-            "bodySha256": "25a2c5aa7053d46d994c1e8fdb95fbf3170c98018a29fe70c16a1afe6aa53c72",
-            "bytes": 609390,
-            "readingStatus": "identity-and-single-quarter-facts-checked",
-            "problems": [],
-            "sameAsPass1": true
-          }
+          "post1130Recheck": [
+            {
+              "round": "r2",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6781&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+              "startedAt": "2026-12-01T02:45:42Z",
+              "curlExit": 0,
+              "httpStatus": 200,
+              "bodySha256": "25a2c5aa7053d46d994c1e8fdb95fbf3170c98018a29fe70c16a1afe6aa53c72",
+              "bytes": 609390,
+              "readingStatus": "identity-and-single-quarter-facts-checked",
+              "problems": [],
+              "sameAsPass1": true
+            }
+          ]
         }
       ]
     },
@@ -7555,18 +7567,34 @@
             "financial-2327-2026Q3"
           ],
           "label": "營業利益",
-          "post1130Recheck": {
-            "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2327&SYEAR=2026&SSEASON=3&REPORT_ID=C",
-            "startedAt": "2026-12-01T02:45:47Z",
-            "curlExit": 28,
-            "httpStatus": 200,
-            "bodySha256": "cb6197e1256db47186e9546924ec29ab3e9391f56113f7c141b8f1cfd51132e0",
-            "bytes": 925780,
-            "readingStatus": "recheck-required-not-merged",
-            "problems": [
-              "curl exit 28：傳輸未完成"
-            ]
-          }
+          "post1130Recheck": [
+            {
+              "round": "r2",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2327&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+              "startedAt": "2026-12-01T02:45:47Z",
+              "curlExit": 28,
+              "httpStatus": 200,
+              "bodySha256": "cb6197e1256db47186e9546924ec29ab3e9391f56113f7c141b8f1cfd51132e0",
+              "bytes": 925780,
+              "readingStatus": "recheck-required-not-merged",
+              "problems": [
+                "curl exit 28：傳輸未完成"
+              ]
+            },
+            {
+              "round": "r3",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2327&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+              "startedAt": "2026-12-01T03:05:35Z",
+              "curlExit": 28,
+              "httpStatus": 200,
+              "bodySha256": "eea0572f7c031cfdafc3c3d0f259fc48a6f387d9da94ccdeb131674c0052728f",
+              "bytes": 1343572,
+              "readingStatus": "recheck-required-not-merged",
+              "problems": [
+                "curl exit 28：傳輸未完成"
+              ]
+            }
+          ]
         },
         {
           "entity": "2327",
@@ -7625,18 +7653,34 @@
             "financial-2327-2026Q3"
           ],
           "label": "營業收入",
-          "post1130Recheck": {
-            "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2327&SYEAR=2026&SSEASON=3&REPORT_ID=C",
-            "startedAt": "2026-12-01T02:45:47Z",
-            "curlExit": 28,
-            "httpStatus": 200,
-            "bodySha256": "cb6197e1256db47186e9546924ec29ab3e9391f56113f7c141b8f1cfd51132e0",
-            "bytes": 925780,
-            "readingStatus": "recheck-required-not-merged",
-            "problems": [
-              "curl exit 28：傳輸未完成"
-            ]
-          }
+          "post1130Recheck": [
+            {
+              "round": "r2",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2327&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+              "startedAt": "2026-12-01T02:45:47Z",
+              "curlExit": 28,
+              "httpStatus": 200,
+              "bodySha256": "cb6197e1256db47186e9546924ec29ab3e9391f56113f7c141b8f1cfd51132e0",
+              "bytes": 925780,
+              "readingStatus": "recheck-required-not-merged",
+              "problems": [
+                "curl exit 28：傳輸未完成"
+              ]
+            },
+            {
+              "round": "r3",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2327&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+              "startedAt": "2026-12-01T03:05:35Z",
+              "curlExit": 28,
+              "httpStatus": 200,
+              "bodySha256": "eea0572f7c031cfdafc3c3d0f259fc48a6f387d9da94ccdeb131674c0052728f",
+              "bytes": 1343572,
+              "readingStatus": "recheck-required-not-merged",
+              "problems": [
+                "curl exit 28：傳輸未完成"
+              ]
+            }
+          ]
         },
         {
           "entity": "2327",
@@ -7732,18 +7776,34 @@
             "numerator": "1460289400",
             "denominator": "49531537"
           },
-          "post1130Recheck": {
-            "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2327&SYEAR=2026&SSEASON=3&REPORT_ID=C",
-            "startedAt": "2026-12-01T02:45:47Z",
-            "curlExit": 28,
-            "httpStatus": 200,
-            "bodySha256": "cb6197e1256db47186e9546924ec29ab3e9391f56113f7c141b8f1cfd51132e0",
-            "bytes": 925780,
-            "readingStatus": "recheck-required-not-merged",
-            "problems": [
-              "curl exit 28：傳輸未完成"
-            ]
-          }
+          "post1130Recheck": [
+            {
+              "round": "r2",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2327&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+              "startedAt": "2026-12-01T02:45:47Z",
+              "curlExit": 28,
+              "httpStatus": 200,
+              "bodySha256": "cb6197e1256db47186e9546924ec29ab3e9391f56113f7c141b8f1cfd51132e0",
+              "bytes": 925780,
+              "readingStatus": "recheck-required-not-merged",
+              "problems": [
+                "curl exit 28：傳輸未完成"
+              ]
+            },
+            {
+              "round": "r3",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2327&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+              "startedAt": "2026-12-01T03:05:35Z",
+              "curlExit": 28,
+              "httpStatus": 200,
+              "bodySha256": "eea0572f7c031cfdafc3c3d0f259fc48a6f387d9da94ccdeb131674c0052728f",
+              "bytes": 1343572,
+              "readingStatus": "recheck-required-not-merged",
+              "problems": [
+                "curl exit 28：傳輸未完成"
+              ]
+            }
+          ]
         },
         {
           "entity": "2327",
@@ -7805,18 +7865,34 @@
           ],
           "label": "基本每股盈餘",
           "comparabilityNote": "各期原申報版本；股數／分割／稀釋與重編可比性未核，不把單季 EPS 直接相加成新估值模型",
-          "post1130Recheck": {
-            "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2327&SYEAR=2026&SSEASON=3&REPORT_ID=C",
-            "startedAt": "2026-12-01T02:45:47Z",
-            "curlExit": 28,
-            "httpStatus": 200,
-            "bodySha256": "cb6197e1256db47186e9546924ec29ab3e9391f56113f7c141b8f1cfd51132e0",
-            "bytes": 925780,
-            "readingStatus": "recheck-required-not-merged",
-            "problems": [
-              "curl exit 28：傳輸未完成"
-            ]
-          }
+          "post1130Recheck": [
+            {
+              "round": "r2",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2327&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+              "startedAt": "2026-12-01T02:45:47Z",
+              "curlExit": 28,
+              "httpStatus": 200,
+              "bodySha256": "cb6197e1256db47186e9546924ec29ab3e9391f56113f7c141b8f1cfd51132e0",
+              "bytes": 925780,
+              "readingStatus": "recheck-required-not-merged",
+              "problems": [
+                "curl exit 28：傳輸未完成"
+              ]
+            },
+            {
+              "round": "r3",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2327&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+              "startedAt": "2026-12-01T03:05:35Z",
+              "curlExit": 28,
+              "httpStatus": 200,
+              "bodySha256": "eea0572f7c031cfdafc3c3d0f259fc48a6f387d9da94ccdeb131674c0052728f",
+              "bytes": 1343572,
+              "readingStatus": "recheck-required-not-merged",
+              "problems": [
+                "curl exit 28：傳輸未完成"
+              ]
+            }
+          ]
         }
       ]
     },
@@ -8694,8 +8770,8 @@
           "sources": [],
           "observedAt": null,
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "待補：未取得指定財報／BVPS，不從舊期平移",
+          "validUntilReason": "沒有 BVPS 值就沒有效期",
+          "status": "Q3_REPORT_OBTAINED_BVPS_NOT_DERIVED",
           "collectionSeedIds": [
             "financial-2883-2026Q3"
           ],
@@ -8707,7 +8783,70 @@
               "observedAt": "2026-11-16"
             }
           ],
-          "r2Note": "2026Q3 合併財報已取得，但 BVPS 需由歸屬母公司權益與期末股數另算，本輪未算"
+          "bvpsNotDerivedReason": "2026Q3 合併財報已取得（見 sources 外的 bvpsComponents）。原件有期末歸屬母公司權益、股本、特別股股本與庫藏股數，但沒有期末普通股流通股數的直接 fact；換算要假設每股面額，特別股權益是否只含股本也沒拆，且跟歷史 Q2「參考淨值」的口徑沒驗明。BVPS 保持 null。",
+          "bvpsComponents": {
+            "source": {
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2883&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+              "sha256": "5378a3edf8a786adbf6d2279c96687665c67a809d4ca02255c49ffe8837ca2b5",
+              "capturedAt": "2026-12-01T02:46:49Z"
+            },
+            "instant": "2026-09-30",
+            "facts": {
+              "ifrs-full:EquityAttributableToOwnersOfParent": {
+                "value": "503149187000",
+                "unit": "TWD",
+                "displayValue": "503,149,187",
+                "scale": 3,
+                "contextref": "AsOf20260930"
+              },
+              "ifrs-full:IssuedCapital": {
+                "value": "185567549000",
+                "unit": "TWD",
+                "displayValue": "185,567,549",
+                "scale": 3,
+                "contextref": "AsOf20260930"
+              },
+              "tifrs-bsci-fh:PreferredStock": {
+                "value": "15821424000",
+                "unit": "TWD",
+                "displayValue": "15,821,424",
+                "scale": 3,
+                "contextref": "AsOf20260930"
+              },
+              "ifrs-full:TreasuryShares": {
+                "status": "0 facts",
+                "value": null
+              },
+              "tifrs-bsci-fh:ShareCapitalAwaitingRetirement": {
+                "value": "0",
+                "unit": "TWD",
+                "displayValue": "0",
+                "scale": 3,
+                "contextref": "AsOf20260930"
+              },
+              "tifrs-bsci-fh:NumberOfTreasuryStockAcquiredByTheCompanyAndSubsidiariesUnitShare": {
+                "value": "0",
+                "unit": "Shares",
+                "displayValue": "0",
+                "scale": 0,
+                "contextref": "AsOf20260930"
+              },
+              "tifrs-bsci-fh:NumberOfShareCapitalAwaitingRetirement": {
+                "value": "0",
+                "unit": "Shares",
+                "displayValue": "0",
+                "scale": 0,
+                "contextref": "AsOf20260930"
+              },
+              "tifrs-bsci-fh:EquivalentIssuedSharesOfAdvanceReceiptsForCommonStockUnitShare": {
+                "value": "0",
+                "unit": "Shares",
+                "displayValue": "0",
+                "scale": 0,
+                "contextref": "AsOf20260930"
+              }
+            }
+          }
         }
       ]
     },
@@ -11241,8 +11380,8 @@
           "sources": [],
           "observedAt": null,
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "待補：未取得指定財報／BVPS，不從舊期平移",
+          "validUntilReason": "沒有 BVPS 值就沒有效期",
+          "status": "Q3_REPORT_OBTAINED_BVPS_NOT_DERIVED",
           "collectionSeedIds": [
             "financial-2882-2026Q3"
           ],
@@ -11254,7 +11393,67 @@
               "observedAt": "2026-11-16"
             }
           ],
-          "r2Note": "2026Q3 合併財報已取得，但 BVPS 需由歸屬母公司權益與期末股數另算，本輪未算"
+          "bvpsNotDerivedReason": "2026Q3 合併財報已取得（見 sources 外的 bvpsComponents）。原件有期末歸屬母公司權益、股本、特別股股本與庫藏股數，但沒有期末普通股流通股數的直接 fact；換算要假設每股面額，特別股權益是否只含股本也沒拆，且跟歷史 Q2「參考淨值」的口徑沒驗明。BVPS 保持 null。",
+          "bvpsComponents": {
+            "source": {
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2882&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+              "sha256": "2097eb29f1c55dd90cb266c193a835d7f05e28977a98e61ddd8d9c3baea1befd",
+              "capturedAt": "2026-12-01T02:46:55Z"
+            },
+            "instant": "2026-09-30",
+            "facts": {
+              "ifrs-full:EquityAttributableToOwnersOfParent": {
+                "value": "1138657662000",
+                "unit": "TWD",
+                "displayValue": "1,138,657,662",
+                "scale": 3,
+                "contextref": "AsOf20260930"
+              },
+              "ifrs-full:IssuedCapital": {
+                "value": "162025102000",
+                "unit": "TWD",
+                "displayValue": "162,025,102",
+                "scale": 3,
+                "contextref": "AsOf20260930"
+              },
+              "tifrs-bsci-fh:PreferredStock": {
+                "value": "15333000000",
+                "unit": "TWD",
+                "displayValue": "15,333,000",
+                "scale": 3,
+                "contextref": "AsOf20260930"
+              },
+              "ifrs-full:TreasuryShares": {
+                "value": "0",
+                "unit": "TWD",
+                "displayValue": "0",
+                "scale": 3,
+                "contextref": "AsOf20260930"
+              },
+              "tifrs-bsci-fh:ShareCapitalAwaitingRetirement": {
+                "status": "0 facts",
+                "value": null
+              },
+              "tifrs-bsci-fh:NumberOfTreasuryStockAcquiredByTheCompanyAndSubsidiariesUnitShare": {
+                "value": "0",
+                "unit": "Shares",
+                "displayValue": "0",
+                "scale": 0,
+                "contextref": "AsOf20260930"
+              },
+              "tifrs-bsci-fh:NumberOfShareCapitalAwaitingRetirement": {
+                "status": "0 facts",
+                "value": null
+              },
+              "tifrs-bsci-fh:EquivalentIssuedSharesOfAdvanceReceiptsForCommonStockUnitShare": {
+                "value": "0",
+                "unit": "Shares",
+                "displayValue": "0",
+                "scale": 0,
+                "contextref": "AsOf20260930"
+              }
+            }
+          }
         }
       ]
     }

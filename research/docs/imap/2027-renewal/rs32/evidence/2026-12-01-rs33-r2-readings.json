@@ -1,11 +1,20 @@
 {
-  "schema": "rs.rs33-r2-public-readings/v1",
+  "schema": "rs.rs33-public-readings/v2",
+  "round": "r2",
   "approvedBy": "RS-33-r2 round message（助理核准 5 個 GET）",
-  "fetchTool": "curl -q --proto =https --fail-with-body --max-time 60 --connect-timeout 20（不跟轉址、不帶憑證）",
+  "approvedIds": [
+    "mops-2327-2026Q3",
+    "mops-2882-2026Q3",
+    "mops-2883-2026Q3",
+    "mops-6781-2026Q3",
+    "npc-20261027091430748"
+  ],
+  "fetchTool": "curl -q --proto =https --fail-with-body（不跟轉址、不帶憑證、不自動重試）",
   "interpreter": "/Library/Developer/CommandLineTools/usr/bin/python3 3.9.6",
   "urlsSha256": "b5929caeb2331c69c6e9d86954d0d822059be08c051130770065fe9c6a6c60e4",
   "fetchLogSha256": "7480966a96e0060042fcfcb58c51e583956409eb6dd8c3b2d93012b64339bde4",
   "rawLocation": "工作樹 .tmp/rs33/r2-public-evidence/（不進 Git）",
+  "excluded": {},
   "records": [
     {
       "id": "mops-2327-2026Q3",
@@ -30,7 +39,8 @@
         "curl exit 28：傳輸未完成"
       ],
       "usable": false,
-      "status": "recheck-required-not-merged"
+      "status": "recheck-required-not-merged",
+      "approvedUrl": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2327&SYEAR=2026&SSEASON=3&REPORT_ID=C"
     },
     {
       "id": "mops-2882-2026Q3",
@@ -108,9 +118,62 @@
           }
         }
       },
+      "bvpsComponents": {
+        "ifrs-full:EquityAttributableToOwnersOfParent": {
+          "value": "1138657662000",
+          "unit": "TWD",
+          "displayValue": "1,138,657,662",
+          "scale": 3,
+          "contextref": "AsOf20260930"
+        },
+        "ifrs-full:IssuedCapital": {
+          "value": "162025102000",
+          "unit": "TWD",
+          "displayValue": "162,025,102",
+          "scale": 3,
+          "contextref": "AsOf20260930"
+        },
+        "tifrs-bsci-fh:PreferredStock": {
+          "value": "15333000000",
+          "unit": "TWD",
+          "displayValue": "15,333,000",
+          "scale": 3,
+          "contextref": "AsOf20260930"
+        },
+        "ifrs-full:TreasuryShares": {
+          "value": "0",
+          "unit": "TWD",
+          "displayValue": "0",
+          "scale": 3,
+          "contextref": "AsOf20260930"
+        },
+        "tifrs-bsci-fh:ShareCapitalAwaitingRetirement": {
+          "status": "0 facts",
+          "value": null
+        },
+        "tifrs-bsci-fh:NumberOfTreasuryStockAcquiredByTheCompanyAndSubsidiariesUnitShare": {
+          "value": "0",
+          "unit": "Shares",
+          "displayValue": "0",
+          "scale": 0,
+          "contextref": "AsOf20260930"
+        },
+        "tifrs-bsci-fh:NumberOfShareCapitalAwaitingRetirement": {
+          "status": "0 facts",
+          "value": null
+        },
+        "tifrs-bsci-fh:EquivalentIssuedSharesOfAdvanceReceiptsForCommonStockUnitShare": {
+          "value": "0",
+          "unit": "Shares",
+          "displayValue": "0",
+          "scale": 0,
+          "contextref": "AsOf20260930"
+        }
+      },
       "problems": [],
       "usable": true,
-      "status": "identity-and-single-quarter-facts-checked"
+      "status": "identity-and-single-quarter-facts-checked",
+      "approvedUrl": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2882&SYEAR=2026&SSEASON=3&REPORT_ID=C"
     },
     {
       "id": "mops-2883-2026Q3",
@@ -188,9 +251,65 @@
           }
         }
       },
+      "bvpsComponents": {
+        "ifrs-full:EquityAttributableToOwnersOfParent": {
+          "value": "503149187000",
+          "unit": "TWD",
+          "displayValue": "503,149,187",
+          "scale": 3,
+          "contextref": "AsOf20260930"
+        },
+        "ifrs-full:IssuedCapital": {
+          "value": "185567549000",
+          "unit": "TWD",
+          "displayValue": "185,567,549",
+          "scale": 3,
+          "contextref": "AsOf20260930"
+        },
+        "tifrs-bsci-fh:PreferredStock": {
+          "value": "15821424000",
+          "unit": "TWD",
+          "displayValue": "15,821,424",
+          "scale": 3,
+          "contextref": "AsOf20260930"
+        },
+        "ifrs-full:TreasuryShares": {
+          "status": "0 facts",
+          "value": null
+        },
+        "tifrs-bsci-fh:ShareCapitalAwaitingRetirement": {
+          "value": "0",
+          "unit": "TWD",
+          "displayValue": "0",
+          "scale": 3,
+          "contextref": "AsOf20260930"
+        },
+        "tifrs-bsci-fh:NumberOfTreasuryStockAcquiredByTheCompanyAndSubsidiariesUnitShare": {
+          "value": "0",
+          "unit": "Shares",
+          "displayValue": "0",
+          "scale": 0,
+          "contextref": "AsOf20260930"
+        },
+        "tifrs-bsci-fh:NumberOfShareCapitalAwaitingRetirement": {
+          "value": "0",
+          "unit": "Shares",
+          "displayValue": "0",
+          "scale": 0,
+          "contextref": "AsOf20260930"
+        },
+        "tifrs-bsci-fh:EquivalentIssuedSharesOfAdvanceReceiptsForCommonStockUnitShare": {
+          "value": "0",
+          "unit": "Shares",
+          "displayValue": "0",
+          "scale": 0,
+          "contextref": "AsOf20260930"
+        }
+      },
       "problems": [],
       "usable": true,
-      "status": "identity-and-single-quarter-facts-checked"
+      "status": "identity-and-single-quarter-facts-checked",
+      "approvedUrl": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2883&SYEAR=2026&SSEASON=3&REPORT_ID=C"
     },
     {
       "id": "mops-6781-2026Q3",
@@ -270,7 +389,8 @@
       },
       "problems": [],
       "usable": true,
-      "status": "identity-and-single-quarter-facts-checked"
+      "status": "identity-and-single-quarter-facts-checked",
+      "approvedUrl": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6781&SYEAR=2026&SSEASON=3&REPORT_ID=C"
     },
     {
       "id": "npc-20261027091430748",
@@ -291,13 +411,37 @@
       "executorReading": {
         "page": 10,
         "lines": [
-          "1.營業利益增加新台幣69.5*億元，主要是電子材料增加84.2*億元。"
+          "2026年第三季稅前淨利較2026年第二季增加:",
+          "1.營業利益增加新台幣69.5*億元，主要是電子材料增加84.2*億元。",
+          "2.權益法投資收益增加103.2*億元:",
+          "(1)南亞科技增加99.2*億元(2)台塑石化增加12.7*億元",
+          "2026年前三季稅前淨利較2025年前三季增加:",
+          "1.營業利益增加新台幣310.4*億元，其中電子材料增加278.8*億元、化工產品增加",
+          "2.權益法投資收益增加609.5*億元:",
+          "(1)南亞科技增加461.4*億元(2)台塑石化增加144.9*億元",
+          "*自結數，尚未經會計師查核"
         ],
         "note": "施工者自己讀到的 PDF 第 10 頁文字；不是獨立覆核，RS-55 沒有覆核這份 PDF"
       },
+      "compare1118": {
+        "path": "research/docs/imap/rotation/rs54/originals/1303-nanya-expansion.pdf",
+        "sha256": "ea74c4d95b399c0b987873807f0775cf481ed4112b1ec1f8e6e83b6b38d8f428",
+        "page": 10,
+        "lines": [
+          "2026年第三季稅前淨利較2026年第二季增加:",
+          "1.營業利益增加新台幣69.3億元，主要是電子材料增加84.0億元。",
+          "2.權益法投資收益增加103.2億元:",
+          "(1)南亞科技增加99.2億元(2)台塑石化增加12.7億元",
+          "2026年前三季稅前淨利較2025年前三季增加:",
+          "1.營業利益增加新台幣310.2億元，其中電子材料增加278.7億元、化工產品增加",
+          "2.權益法投資收益增加609.5億元:",
+          "(1)南亞科技增加461.4億元(2)台塑石化增加144.9億元"
+        ]
+      },
       "problems": [],
       "usable": true,
-      "reviewStatus": "reconciliation-required-not-independently-reviewed"
+      "reviewStatus": "reconciliation-required-not-independently-reviewed",
+      "approvedUrl": "https://www.npc.com.tw/npcfile/public/report/premat/20261027091430748.pdf"
     }
   ]
 }
