@@ -1,0 +1,921 @@
+{
+  "schema": "rs.rs33-merge-log/v1",
+  "bundleId": "2026-12-01-rs33-2027q1-renewal-01",
+  "asOf": "2026-12-01",
+  "inputs": {
+    "pass1Manifest": {
+      "path": "research/docs/imap/2027-renewal/rs32/bytes/2026-11-16-financial-pass1/manifest.json",
+      "sha256": "9ae229ed7c61ed552f2ef2bef5472bc745dc1af10d77379107a9ae4c6d490cb1",
+      "bytes": 4098
+    },
+    "rs52": {
+      "path": "research/docs/imap/expired-evidence/rs52/disposition.json",
+      "sha256": "e3ccc70a03bc76378a0fe19a685fec4b2f12713b2bc8df8f840a82cc7436b19c",
+      "bytes": 65748
+    },
+    "rs54": {
+      "path": "research/docs/imap/rotation/rs54/v2/field-evidence.json",
+      "sha256": "4d0037d0dea972d9ac9d81cba19547ee6dc5aac3f37a543dab3b750c2b173079",
+      "bytes": 766082
+    },
+    "rs55": {
+      "path": "research/docs/imap/rotation/rs55/field-review.json",
+      "sha256": "c0faf0ab2fbbd0ee6c75b01f9e09d219bfad96973c0ffb2cd8543422e1f74765",
+      "bytes": 69098
+    },
+    "p4BasedOn": {
+      "commit": "40628ac954ebaa8eb59998205f5b9aa6d8d666a8",
+      "path": "lecture/新手投資講座/industry-map/research/judgment/2026-10-09-c.json",
+      "sha256": "52f78cfe2105177691e7e1c4b1fed60dd1893e2ed7bcca95fd253ca0ef6c4c9c",
+      "bytes": 135950
+    }
+  },
+  "merged": [
+    {
+      "pointer": "/directions/0/factors/轉",
+      "code": "3231",
+      "source": "RS-54 v2",
+      "rs55": "verified",
+      "gapStatusProposal": "pending"
+    },
+    {
+      "pointer": "/directions/3/factors/轉",
+      "code": "2344",
+      "source": "RS-54 v2",
+      "rs55": "verified",
+      "gapStatusProposal": "outlook"
+    },
+    {
+      "pointer": "/directions/3/factors/缺",
+      "code": "2344",
+      "source": "RS-52 update",
+      "rs55": "contradicted"
+    },
+    {
+      "pointer": "/directions/3/factors/漲",
+      "code": "2344",
+      "source": "RS-52 update",
+      "rs55": "verified"
+    },
+    {
+      "pointer": "/directions/6/factors/轉",
+      "code": "3661",
+      "source": "RS-54 v2",
+      "rs55": "verified",
+      "gapStatusProposal": "pending"
+    },
+    {
+      "pointer": "/directions/8/factors/轉",
+      "code": "1560",
+      "source": "RS-54 v2",
+      "rs55": "contradicted",
+      "gapStatusProposal": "pending"
+    },
+    {
+      "pointer": "/directions/14/factors/轉",
+      "code": "6446",
+      "source": "RS-54 v2",
+      "rs55": "verified",
+      "gapStatusProposal": "outlook"
+    },
+    {
+      "pointer": "/directions/18/factors/轉",
+      "code": "1303",
+      "source": "RS-52 update",
+      "rs55": "verified"
+    },
+    {
+      "pointer": "/directions/18/valuation",
+      "code": "1303",
+      "source": "RS-52 withdraw ×2（valuation、valuation.eps）"
+    },
+    {
+      "pointer": "/directions/18/catalyst",
+      "code": "1303",
+      "source": "RS-54 v2",
+      "rs55": "verified"
+    }
+  ],
+  "rs52Counts": {
+    "update": 3,
+    "withdraw": 2,
+    "awaitSource": 113
+  },
+  "rs52AwaitSource": [
+    {
+      "directionId": 1,
+      "code": "3231",
+      "field": "factors.漲",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 1,
+      "code": "3231",
+      "field": "factors.缺",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 1,
+      "code": "3231",
+      "field": "factors.財",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 1,
+      "code": "3231",
+      "field": "factors.轉",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 1,
+      "code": "3231",
+      "field": "valuation",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 1,
+      "code": "3231",
+      "field": "valuation.eps",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 2,
+      "code": "2345",
+      "field": "factors.漲",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 2,
+      "code": "2345",
+      "field": "factors.缺",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 2,
+      "code": "2345",
+      "field": "factors.財",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 2,
+      "code": "2345",
+      "field": "factors.轉",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 2,
+      "code": "2345",
+      "field": "valuation",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 2,
+      "code": "2345",
+      "field": "valuation.eps",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 3,
+      "code": "3017",
+      "field": "factors.漲",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 3,
+      "code": "3017",
+      "field": "factors.缺",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 3,
+      "code": "3017",
+      "field": "factors.財",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 3,
+      "code": "3017",
+      "field": "factors.轉",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 3,
+      "code": "3017",
+      "field": "valuation",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 3,
+      "code": "3017",
+      "field": "valuation.eps",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 4,
+      "code": "2344",
+      "field": "factors.財",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 4,
+      "code": "2344",
+      "field": "factors.轉",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 4,
+      "code": "2344",
+      "field": "valuation",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 4,
+      "code": "2344",
+      "field": "valuation.eps",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 5,
+      "code": "6213",
+      "field": "factors.漲",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 5,
+      "code": "6213",
+      "field": "factors.缺",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 5,
+      "code": "6213",
+      "field": "factors.財",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 5,
+      "code": "6213",
+      "field": "factors.轉",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 5,
+      "code": "6213",
+      "field": "valuation",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 5,
+      "code": "6213",
+      "field": "valuation.eps",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 6,
+      "code": "6442",
+      "field": "factors.漲",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 6,
+      "code": "6442",
+      "field": "factors.缺",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 6,
+      "code": "6442",
+      "field": "factors.財",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 6,
+      "code": "6442",
+      "field": "factors.轉",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 6,
+      "code": "6442",
+      "field": "valuation",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 6,
+      "code": "6442",
+      "field": "valuation.eps",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 7,
+      "code": "3661",
+      "field": "factors.漲",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 7,
+      "code": "3661",
+      "field": "factors.缺",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 7,
+      "code": "3661",
+      "field": "factors.財",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 7,
+      "code": "3661",
+      "field": "factors.轉",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 7,
+      "code": "3661",
+      "field": "valuation",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 7,
+      "code": "3661",
+      "field": "valuation.eps",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 8,
+      "code": "6781",
+      "field": "factors.漲",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 8,
+      "code": "6781",
+      "field": "factors.缺",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 8,
+      "code": "6781",
+      "field": "factors.財",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 8,
+      "code": "6781",
+      "field": "factors.轉",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 8,
+      "code": "6781",
+      "field": "valuation",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 8,
+      "code": "6781",
+      "field": "valuation.eps",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 9,
+      "code": "1560",
+      "field": "factors.漲",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 9,
+      "code": "1560",
+      "field": "factors.缺",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 9,
+      "code": "1560",
+      "field": "factors.財",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 9,
+      "code": "1560",
+      "field": "factors.轉",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 9,
+      "code": "1560",
+      "field": "valuation",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 9,
+      "code": "1560",
+      "field": "valuation.eps",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 10,
+      "code": "2330",
+      "field": "factors.漲",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 10,
+      "code": "2330",
+      "field": "factors.缺",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 10,
+      "code": "2330",
+      "field": "factors.財",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 10,
+      "code": "2330",
+      "field": "factors.轉",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 10,
+      "code": "2330",
+      "field": "valuation",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 10,
+      "code": "2330",
+      "field": "valuation.eps",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 11,
+      "code": "3037",
+      "field": "factors.漲",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 11,
+      "code": "3037",
+      "field": "factors.缺",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 11,
+      "code": "3037",
+      "field": "factors.財",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 11,
+      "code": "3037",
+      "field": "factors.轉",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 11,
+      "code": "3037",
+      "field": "valuation",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 11,
+      "code": "3037",
+      "field": "valuation.eps",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 12,
+      "code": "1519",
+      "field": "factors.漲",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 12,
+      "code": "1519",
+      "field": "factors.缺",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 12,
+      "code": "1519",
+      "field": "factors.財",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 12,
+      "code": "1519",
+      "field": "factors.轉",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 12,
+      "code": "1519",
+      "field": "valuation",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 12,
+      "code": "1519",
+      "field": "valuation.eps",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 13,
+      "code": "2404",
+      "field": "factors.漲",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 13,
+      "code": "2404",
+      "field": "factors.缺",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 13,
+      "code": "2404",
+      "field": "factors.財",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 13,
+      "code": "2404",
+      "field": "factors.轉",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 13,
+      "code": "2404",
+      "field": "valuation",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 13,
+      "code": "2404",
+      "field": "valuation.eps",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 14,
+      "code": "2327",
+      "field": "factors.漲",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 14,
+      "code": "2327",
+      "field": "factors.缺",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 14,
+      "code": "2327",
+      "field": "factors.財",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 14,
+      "code": "2327",
+      "field": "factors.轉",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 14,
+      "code": "2327",
+      "field": "valuation",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 14,
+      "code": "2327",
+      "field": "valuation.eps",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 15,
+      "code": "6446",
+      "field": "factors.漲",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 15,
+      "code": "6446",
+      "field": "factors.缺",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 15,
+      "code": "6446",
+      "field": "factors.財",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 15,
+      "code": "6446",
+      "field": "factors.轉",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 15,
+      "code": "6446",
+      "field": "valuation",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 15,
+      "code": "6446",
+      "field": "valuation.eps",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 16,
+      "code": "2883",
+      "field": "factors.漲",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 16,
+      "code": "2883",
+      "field": "factors.缺",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 16,
+      "code": "2883",
+      "field": "factors.財",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 16,
+      "code": "2883",
+      "field": "factors.轉",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 16,
+      "code": "2883",
+      "field": "valuation",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 17,
+      "code": "3029",
+      "field": "factors.漲",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 17,
+      "code": "3029",
+      "field": "factors.缺",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 17,
+      "code": "3029",
+      "field": "factors.財",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 17,
+      "code": "3029",
+      "field": "factors.轉",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 17,
+      "code": "3029",
+      "field": "valuation",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 17,
+      "code": "3029",
+      "field": "valuation.eps",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 18,
+      "code": "6782",
+      "field": "factors.漲",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 18,
+      "code": "6782",
+      "field": "factors.缺",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 18,
+      "code": "6782",
+      "field": "factors.財",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 18,
+      "code": "6782",
+      "field": "factors.轉",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 18,
+      "code": "6782",
+      "field": "valuation",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 18,
+      "code": "6782",
+      "field": "valuation.eps",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 19,
+      "code": "1303",
+      "field": "factors.漲",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 19,
+      "code": "1303",
+      "field": "factors.缺",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 19,
+      "code": "1303",
+      "field": "factors.財",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 20,
+      "code": "3491",
+      "field": "factors.漲",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 20,
+      "code": "3491",
+      "field": "factors.缺",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 20,
+      "code": "3491",
+      "field": "factors.財",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 20,
+      "code": "3491",
+      "field": "factors.轉",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 20,
+      "code": "3491",
+      "field": "valuation",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    }
+  ],
+  "rs55CorrectionsApplied": [
+    {
+      "code": "2344",
+      "field": "缺",
+      "locator": "PDF p.21（高容量 NOR Flash 供給吃緊）、p.29–30（華邦內部蒐集與估計的需求預測圖）",
+      "note": "RS-55 判 contradicted：原定位 p.24 是 Flash 產品組合，需求圖在 p.29–30；主張本身屬實。"
+    },
+    {
+      "code": "2344",
+      "field": "漲",
+      "locator": "PDF p.21（Code Storage Flash 展望：高容量 NOR 價格上行延續至 2027 年）",
+      "note": "RS-55 判 verified（p.21）。RS-52 原列 p.19、21、22、24、30，本包縮到 RS-55 核到的頁。"
+    },
+    {
+      "code": "1560",
+      "field": "轉",
+      "locator": "PDF p.9（DIAMOND 事業部，資料對象為單一最大客戶）、p.12（11/10 董事會購地擴鑽石碟產能與開發先進封裝鑽石砂輪）",
+      "note": "RS-55 判 contradicted：原文把單一最大客戶的成長寫成公司整體，且砂輪定位應為 p.12。"
+    }
+  ],
+  "notApplied": [
+    "RS-55 對 3711／3443 的更正：這兩股不是 20 方向代表股，本包不收",
+    "RS-54 valuation-context.json：同窗基準、EPS 重建、可比性未做，不能填 judgment 估值"
+  ]
+}

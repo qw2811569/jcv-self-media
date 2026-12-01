@@ -34,6 +34,19 @@ ownerRuling 來源為 **Assistant 選項卡，2026-11-17（星期二）約 20:40
 
 20 個 `autoCompetitionEnabled=false` 與 40 個 `usableForRotation=false` 全數保留；40 份完整研究／效期／review 尚未齊。Q1 的「缺 R1」已由本次補足，但 seed 的 `effectiveFrom/baselineSha` 與逐股資格仍未補，不能由空 state 自選冠軍。
 
+## <a id="q7b-scope"></a>Q7-B 範圍補登（RS-33，2026-12-01（星期二）追加）
+
+本人在 2026-11-17（星期二）約 22:3x（Asia/Taipei）於 Assistant 選項卡簽了 Q7-B 的**範圍**。本節只補登這次範圍，原件是 Assistant 轉述，沒有選項卡匯出、卡片 ID 或精確秒數，所以不杜撰裁示編號，`decidedAt` 也不填。
+
+| 項目 | 內容 |
+| --- | --- |
+| 原件 | RS-33 任務說明「追加（2026-11-18（星期三），P4 U4b 後續）」第 2 點：「把本人 2026-11-17（星期二）約 22:3x 在 Assistant 選項卡簽的 Q7-B 範圍（3 試點、每方向≤1、全圖≤3、緊接上季、法定期限後 3 曆日）補登到研究原件」。檔案 `/Volumes/JCV-Projects/對話紀錄/jcv-self-media/03-任務清單（到11-25清晨）.md` 第 328 行（引文中的星期為本檔補註），本次讀到的 SHA256 `3e5192e0b5b409527cb9a2eb191830f0c2680b5418bdb19964004211152ec2b0`。 |
+| 旁證 | P4 `qw2811569/jcv-courses` commit `c938b562bfdbe75b2ef4dbd1c7af677efef16db3` 的 `docs/specs/imap/2026-11-18-q7b-r9-signing-draft.md` 第 8、15 行依同一範圍記「範圍已簽…exact bytes 待簽」。這是 P4 的轉記，不是本人原話。 |
+| 已簽範圍 | 試點 3 股：方向 1 的 3231 緯創、方向 3 的 3017 奇鋐、方向 11 的 3037 欣興（皆 TWSE）；每方向最多 1 股、全圖最多 3 股；只沿用同股緊接上一季；期限為法定公告期限翌日起 3 個曆日。 |
+| 仍未簽 | carry-binding manifest 的 exact bytes 與 SHA、有限 target judgment 清單、逐股絕對起迄、同事件舊 A 終點、工程閉包、R9、O6。[Q7-B-DRAFT.md](Q7-B-DRAFT.md) 的「送本人再簽的精確文字」仍要連同填齊的附件送簽。 |
+
+這次補登只把範圍寫進研究原件，**沒有**核准任何一筆 carry、沒有產生可用的期限，也不改 Q7 列「沒有核准新 judgment／工程／白名單／期限」的效力：白名單與上限已有範圍，exact 綁定仍待簽。三股的逐欄原件表見 [RS-33-HANDOFF.md](../2027-renewal/rs32/RS-33-HANDOFF.md#q7-b-三股原件欄位表)。
+
 ## 下一步
 
 Q7-B 可直接審的限定文字、待填 exact 附件與工程切片見 [Q7-B-DRAFT.md](Q7-B-DRAFT.md)；給 P4 的交接見 [P4-HANDOFF 的 RS-38 附錄](P4-HANDOFF.md#rs-38-本人簽核後交接)。合併後由 Assistant 轉 P4，本票不自行發送或改 P4。
