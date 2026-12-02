@@ -413,23 +413,21 @@ def run_renderer(job: dict) -> dict:
     return result
 
 
-def _exclusive_copy(src: Path, directory: Path, name: str) -> Path:
-    """在 directory 排他建立暫存檔（O_EXCL＋O_NOFOLLOW、隨機名），不跟隨既有連結。"""
+def _exclusive_copy(src: Path, directory: Path, name: str, register=None) -> Path:
+    """在 directory 排他建立暫存檔（O_EXCL＋O_NOFOLLOW、隨機名），不跟隨既有連結。
+
+    檔案一建立就呼叫 register(tmp) 登記；寫入失敗時不自己默默清掉，交給呼叫端的回退流程處理並記錄。
+    """
     for _ in range(5):
         tmp = directory / f"{TMP_PREFIX}{secrets.token_hex(8)}-{name}"
         try:
             fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_NOFOLLOW", 0), 0o644)
         except FileExistsError:
             continue
-        try:
-            with os.fdopen(fd, "wb") as fh:
-                fh.write(src.read_bytes())
-        except BaseException:
-            try:
-                tmp.unlink()
-            except OSError:
-                pass
-            raise
+        if register is not None:
+            register(tmp)
+        with os.fdopen(fd, "wb") as fh:
+            fh.write(src.read_bytes())
         return tmp
     raise OSError("cannot create temp file")
 
@@ -452,7 +450,8 @@ def install(staged: list[tuple[Path, str]], out_dir: Path, create_dir: bool) -> 
 
     錯誤碼：
       install_failed           安裝失敗，但已確認回到 build 前（舊成品都在原位、沒有殘留）。
-      install_rollback_failed  安裝失敗而且回退本身也有步驟失敗：不宣稱已還原。舊版留在備份檔
+      install_rollback_failed  安裝失敗而且回退本身也有步驟失敗（含備份不見 backup_missing、暫存刪不掉）：
+                               不宣稱已還原。舊版若還在，留在備份檔
                                （`.live-edit-tmp-*-bak-<檔名>`），逐檔狀態寫在
                                `.live-edit-tmp-*-recovery.json`（同一輸出資料夾）。
       install_cleanup_failed   新成品都已換上，但舊版備份刪不掉（殘留 `.live-edit-tmp-*`）。
@@ -475,7 +474,7 @@ def install(staged: list[tuple[Path, str]], out_dir: Path, create_dir: bool) -> 
                     raise AdapterError("output_blocked")
             except FileNotFoundError:
                 pass
-            temps.append((_exclusive_copy(src, out_dir, name), name))
+            _exclusive_copy(src, out_dir, name, register=lambda t, n=name: temps.append((t, n)))
         for tmp, name in temps:
             dest = out_dir / name
             if os.path.lexists(dest):
@@ -486,15 +485,21 @@ def install(staged: list[tuple[Path, str]], out_dir: Path, create_dir: bool) -> 
                 placed.append((dest, None))
             os.replace(tmp, dest)
     except (OSError, AdapterError) as err:
-        record: dict = {"out_dir": str(out_dir), "files": [], "leftover_temps": [], "dir_created_by_build": made_dir}
+        record: dict = {"out_dir": str(out_dir), "cause": err.code if isinstance(err, AdapterError) else f"OSError:{getattr(err, 'errno', '')}",
+                        "files": [], "temps_registered": [t.name for t, _ in temps], "leftover_temps": [],
+                        "dir_created_by_build": made_dir}
         failed = False
         for dest, backup in reversed(placed):
             entry = {"path": dest.name, "old_version_backup": backup.name if backup else None}
             try:
                 if backup is not None:
-                    if os.path.lexists(backup):
+                    if not os.path.lexists(backup):
+                        # 備份不見就沒有東西可還原：不能標 restored。
+                        failed = True
+                        entry["status"] = "backup_missing"
+                    else:
                         os.replace(backup, dest)
-                    entry["status"] = "restored"
+                        entry["status"] = "restored"
                 elif os.path.lexists(dest):
                     dest.unlink()
                     entry["status"] = "new_file_removed"

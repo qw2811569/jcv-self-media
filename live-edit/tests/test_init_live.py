@@ -344,3 +344,48 @@ class ApprovedAndRemoteTests(_Fixture):
         rc, out = self.init(root, "--receipt", str(self.base / "newroot" / "SELF-MEDIA" / "r.json"))
         self.assertEqual((rc, out["error"]), (1, "bad_receipt_path"))
         self.assertFalse((self.base / "NewRoot").exists())
+
+
+class RootOidTests(_Fixture):
+    """HA 裁決第 3 項：根 OID 只由 Git 決定，提交訊息不能覆寫；只解析明列的標記名稱。"""
+
+    def fake_root(self, out, extra_lines):
+        """以竄改過的 tree 做一個新根提交，訊息沿用真根的標記並加上 extra_lines。真根仍掛在 ref 上（物件存在）。"""
+        genuine = out["initial_commit"]
+        sh("git", "update-ref", "refs/keep/genuine", genuine, cwd=self.root)
+        (self.root / "stock-reports/feigu/a.pdf").write_bytes(b"%PDF-tampered")
+        sh("git", "add", "-A", cwd=self.root)
+        tree = sh("git", "write-tree", cwd=self.root)
+        msg = sh("git", "log", "-1", "--format=%B", genuine, cwd=self.root) + "\n" + "\n".join(extra_lines) + "\n"
+        fake = subprocess.run(["git", "commit-tree", tree, "-F", "-"], cwd=self.root, input=msg.encode(),
+                              capture_output=True, env=ENV).stdout.decode().strip()
+        sh("git", "update-ref", "refs/heads/live", fake, cwd=self.root)
+        return genuine, fake
+
+    def test_message_root_field_cannot_redirect_check(self):
+        rc, out = self.init()
+        self.assertEqual(rc, 0, out)
+        genuine, fake = self.fake_root(out, [f"root: {out['initial_commit']}", f"Root: {out['initial_commit']}"])
+        rc, v = self.verify()
+        self.assertEqual((rc, v["error"]), (1, "tree_mismatch"), "要核真正的根（fake），不是訊息裡寫的 genuine")
+
+    def test_genuine_root_reports_git_oid(self):
+        rc, out = self.init()
+        rc, v = self.verify()
+        self.assertEqual((rc, v["root_commit"]), (0, out["initial_commit"]))
+
+    def test_unrelated_same_name_fields_in_later_commit_ignored(self):
+        rc, out = self.init()
+        self.assertEqual(rc, 0, out)
+        (self.root / "LIVE-GUIDE.md").write_text("later edit\n", encoding="utf-8")
+        sh("git", "add", "-A", cwd=self.root)
+        msg = f"手改\n\nroot: {'0' * 40}\nSource-Main: {'1' * 40}\nSource-Repo: other\n"
+        subprocess.run(["git", "commit", "-q", "-F", "-"], cwd=self.root, input=msg.encode(), env=ENV, check=True)
+        rc, v = self.verify()
+        self.assertEqual((rc, v["local_root_tree"], v["root_commit"]), (0, "match", out["initial_commit"]), v)
+
+    def test_duplicate_trailer_in_root_rejected(self):
+        rc, out = self.init()
+        genuine, fake = self.fake_root(out, [f"Source-Main: {'2' * 40}"])
+        rc, v = self.verify()
+        self.assertEqual((rc, v["error"]), (1, "bad_root_commit"))

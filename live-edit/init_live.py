@@ -3,13 +3,14 @@
 
 子命令：
   plan   列出「釘住的 main SHA + 已追蹤路徑 → live 路徑」，不寫任何檔。
-  init   在不存在（或空的）內容根建立獨立 Git（分支 live、單一根提交）。不推任何遠端；
-         正式首推交 Ops 日同步（專用 remote、PRIVATE 檢查、一次性 allow_create_live）。
+  init   在不存在（或空的）內容根建立獨立 Git（分支 live、單一根提交）。不推任何遠端
+         （12/3 HA 裁決：本版只留本機 commit，不做首推／日推）。
          --test-bare-remote 只接受本機 bare repo，給隔離測試用。
   verify 檢查既有內容根：根提交對 HA 指定的 --approved-sha 核（標記與 tree 逐條路徑＋blob），
          結果分開回「local_root_tree」與「remote_live」；遠端只在給 --ops-config 時，
          照 OPS-54 的專用 remote／PRIVATE 前提做唯讀 ls-remote，查不到一律未核（非零退出）。
-  diff   開發端收回用：比對 live 與起版 SHA 在映射路徑上的差異。
+         本版不推 GitHub，--ops-config 不用、也不是上線條件（PRIVATE 與 ls-remote 目的地未綁定，未修）。
+  diff   開發端手動取回用：比對（從內容根 fetch 到開發 repo 的本機 ref）與核准起版 SHA 在映射路徑上的差異。
 
 不變條件：
   - 只讀來源 repo 的 Git 物件（不 checkout、不改 main、不讀未追蹤檔）。
@@ -403,20 +404,33 @@ def cmd_init(args) -> dict:
     return receipt
 
 
-def root_trailers(cwd: Path, ref: str) -> dict:
+TRAILER_NAMES = (TRAILER_REPO, TRAILER_MAIN, TRAILER_MANIFEST, TRAILER_GUIDE)
+
+
+def find_root(cwd: Path, ref: str) -> str:
+    """根提交 OID 只從 Git 的歷史查（rev-list），不從任何提交訊息取。"""
     roots = git(["rev-list", "--max-parents=0", ref], cwd=cwd).stdout.decode().split()
-    if len(roots) != 1:
+    if len(roots) != 1 or not re.fullmatch(r"[0-9a-f]{40}", roots[0]):
         raise InitError("bad_history", f"{ref} 有 {len(roots)} 個根提交")
-    body = git(["log", "-1", "--format=%B", roots[0]], cwd=cwd).stdout.decode()
-    found = {}
+    return roots[0]
+
+
+def root_trailers(cwd: Path, root_oid: str) -> dict[str, str]:
+    """只解析根提交訊息裡明列的四個標記名稱；其他行（含 `root:` 之類同名或無關欄位）一律忽略。
+    同一個標記出現兩次視為不明確，拒絕。回傳值不含根 OID。"""
+    body = git(["log", "-1", "--format=%B", root_oid], cwd=cwd).stdout.decode()
+    found: dict[str, str] = {}
     for line in body.splitlines():
         m = re.match(r"^([A-Za-z-]+): (.+)$", line)
-        if m:
-            found[m.group(1)] = m.group(2).strip()
-    return {"root": roots[0], **found}
+        if not m or m.group(1) not in TRAILER_NAMES:
+            continue
+        if m.group(1) in found:
+            raise InitError("bad_root_commit", f"{m.group(1)} 重複")
+        found[m.group(1)] = m.group(2).strip()
+    return found
 
 
-def check_root(t: dict, cwd: Path, source_repo: Path, approved_sha: str) -> str:
+def check_root(root_oid: str, t: dict, cwd: Path, source_repo: Path, approved_sha: str) -> str:
     """根提交對 HA 指定的核准來源 SHA 核：標記的 Source-Main 必須等於核准 SHA，tree 的每條路徑與 blob
     必須等於「核准 SHA＋受信任 manifest＋受信任 guide」重算的結果。期望值不從受驗 trailer 取。
     只核根提交，之後的合法改稿不影響。"""
@@ -434,7 +448,7 @@ def check_root(t: dict, cwd: Path, source_repo: Path, approved_sha: str) -> str:
     p, want, gid = expected_tree(source_repo, approved_sha)
     if t.get(TRAILER_GUIDE) != gid:
         raise InitError("guide_changed", "起版用的 LIVE-GUIDE 與這版工具不同；用起版當時的工具版本核對")
-    compare_tree(tree_map(cwd, t["root"]), want)
+    compare_tree(tree_map(cwd, root_oid), want)
     return approved_sha
 
 
@@ -516,11 +530,12 @@ def cmd_verify(args) -> dict:
     branch = git(["symbolic-ref", "--short", "HEAD"], cwd=root).stdout.decode().strip()
     if branch != BRANCH:
         raise InitError("wrong_branch", branch)
-    t = root_trailers(root, "HEAD")
-    sha = check_root(t, root, _real(Path(args.source_repo)), args.approved_sha)
+    root_oid = find_root(root, "HEAD")
+    t = root_trailers(root, root_oid)
+    sha = check_root(root_oid, t, root, _real(Path(args.source_repo)), args.approved_sha)
     head = git(["rev-parse", "HEAD"], cwd=root).stdout.decode().strip()
     status = git(["status", "--porcelain", "-z"], cwd=root).stdout
-    result = {"ok": True, "op": "verify", "head": head, "approved_source_main": sha, "root_commit": t["root"],
+    result = {"ok": True, "op": "verify", "head": head, "approved_source_main": sha, "root_commit": root_oid,
               "local_root_tree": "match", "dirty": bool(status), "remote_live": {"status": "not_checked"}}
     if args.ops_config:
         remote = check_remote(root, head, Path(args.ops_config))
@@ -533,8 +548,9 @@ def cmd_verify(args) -> dict:
 
 def cmd_diff(args) -> dict:
     repo = Path(args.source_repo).resolve(strict=True)
-    t = root_trailers(repo, args.live_ref)
-    sha = check_root(t, repo, repo, args.approved_sha)
+    root_oid = find_root(repo, args.live_ref)
+    t = root_trailers(repo, root_oid)
+    sha = check_root(root_oid, t, repo, repo, args.approved_sha)
     mapped = {f["live_path"]: f for f in plan(repo, sha)["files"]}
     out = git(["ls-tree", "-r", "-z", "--full-tree", args.live_ref], cwd=repo).stdout
     live = {}

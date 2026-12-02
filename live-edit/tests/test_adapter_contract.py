@@ -364,3 +364,84 @@ class InstallTests(unittest.TestCase):
                 adapter.install(self.staged, self.out, create_dir=False)
         self.assertEqual(cm.exception.code, "install_cleanup_failed")
         self.assertEqual((self.out / "page-01.png").read_bytes(), b"new0")
+
+    def test_missing_backup_is_not_marked_restored(self):
+        """第 2 檔換上失敗時，第 1 檔的備份已經不見：不能標 restored，要進恢復收據。"""
+        self.out.mkdir()
+        for i in range(3):
+            (self.out / f"page-0{i + 1}.png").write_bytes(f"old{i}".encode())
+        real = os.replace
+        calls = {"n": 0, "bak1": None}
+
+        def flaky(a, b):
+            calls["n"] += 1
+            if calls["n"] == 1:
+                calls["bak1"] = Path(b)
+            if calls["n"] == 4:
+                os.unlink(calls["bak1"])  # 模擬備份被外力刪掉
+                raise OSError("injected")
+            return real(a, b)
+
+        from unittest import mock
+        with mock.patch.object(adapter.os, "replace", flaky):
+            with self.assertRaises(adapter.AdapterError) as cm:
+                adapter.install(self.staged, self.out, create_dir=False)
+        self.assertEqual(cm.exception.code, "install_rollback_failed")
+        rec = [p for p in self.out.iterdir() if p.name.endswith("-recovery.json")]
+        self.assertEqual(len(rec), 1)
+        by = {f["path"]: f["status"] for f in json.loads(rec[0].read_text(encoding="utf-8"))["files"]}
+        self.assertEqual(by, {"page-01.png": "backup_missing", "page-02.png": "restored"})
+        # 如實反映現況：第 1 檔現在是新版（舊版已無備份），第 2、3 檔是舊版，沒有殘留暫存
+        self.assertEqual((self.out / "page-01.png").read_bytes(), b"new0")
+        self.assertEqual((self.out / "page-02.png").read_bytes(), b"old1")
+        self.assertEqual((self.out / "page-03.png").read_bytes(), b"old2")
+        self.assertEqual(sorted(p.name for p in self.out.iterdir() if not p.name.endswith("-recovery.json")),
+                         ["page-01.png", "page-02.png", "page-03.png"])
+
+    def test_temp_write_failure_registered_and_cleaned(self):
+        """暫存檔建立後寫入失敗：已登記的暫存由回退流程刪掉，結果是 install_failed、沒有殘檔。"""
+        self.out.mkdir()
+        (self.out / "page-01.png").write_bytes(b"old0")
+        from unittest import mock
+        real_read = Path.read_bytes
+
+        def bad_read(p):
+            if p.name == "page-02.png" and p.parent == self.src:
+                raise OSError("injected write")
+            return real_read(p)
+
+        with mock.patch.object(Path, "read_bytes", bad_read):
+            with self.assertRaises(adapter.AdapterError) as cm:
+                adapter.install(self.staged, self.out, create_dir=False)
+        self.assertEqual(cm.exception.code, "install_failed")
+        self.assertEqual(self.listing(), {"page-01.png": b"old0"})
+
+    def test_temp_write_and_cleanup_failure_recorded(self):
+        """寫入失敗、清暫存也失敗：殘檔要記進同一份恢復收據，回 install_rollback_failed。"""
+        self.out.mkdir()
+        (self.out / "page-01.png").write_bytes(b"old0")
+        from unittest import mock
+        real_read, real_unlink = Path.read_bytes, Path.unlink
+
+        def bad_read(p):
+            if p.name == "page-02.png" and p.parent == self.src:
+                raise OSError("injected write")
+            return real_read(p)
+
+        def bad_unlink(p, *a, **k):
+            if p.name.startswith(adapter.TMP_PREFIX) and p.name.endswith("-page-02.png"):
+                raise OSError("injected unlink")
+            return real_unlink(p, *a, **k)
+
+        with mock.patch.object(Path, "read_bytes", bad_read), mock.patch.object(Path, "unlink", bad_unlink):
+            with self.assertRaises(adapter.AdapterError) as cm:
+                adapter.install(self.staged, self.out, create_dir=False)
+        self.assertEqual(cm.exception.code, "install_rollback_failed")
+        rec = [p for p in self.out.iterdir() if p.name.endswith("-recovery.json")]
+        self.assertEqual(len(rec), 1)
+        data = json.loads(rec[0].read_text(encoding="utf-8"))
+        self.assertEqual(len(data["leftover_temps"]), 1)
+        self.assertTrue(data["leftover_temps"][0].endswith("-page-02.png"))
+        self.assertIn(data["leftover_temps"][0], data["temps_registered"])
+        self.assertTrue((self.out / data["leftover_temps"][0]).exists(), "殘檔確實還在，收據如實")
+        self.assertEqual((self.out / "page-01.png").read_bytes(), b"old0", "舊檔未被動到")
