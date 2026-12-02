@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "repo": "self-media",
+  "_purpose": "正式內容根（~/app/jcv-live/self-media）首版要從釘住的 main SHA 取哪些已追蹤檔。路徑原樣保留（main 的 path = live 的 path）。規則由上往下比對，第一條命中就決定；都沒命中一律不帶。",
+  "_glob": "* 不跨斜線；** 可跨斜線；? 單一字元（不含斜線）。",
+  "scope": "stock-reports/",
+  "rules": [
+    {"action": "exclude", "reason": "code", "patterns": ["**/*.mjs", "**/*.js", "**/*.cjs", "**/*.py", "**/*.sh", "**/*.swift", "**/*.ipynb"]},
+    {"action": "exclude", "reason": "control", "patterns": ["**/.gitignore", "**/.gitattributes", "**/.github/**", "**/node_modules/**", "**/.blameprompt/**", "**/.venv*/**", "**/.cache/**", "**/.env*"]},
+    {"action": "exclude", "reason": "template", "patterns": ["**/*.template.html"]},
+    {"action": "include", "reason": "dcf-workbook", "patterns": ["stock-reports/*/corpus/dcf/*.xlsx", "stock-reports/*/dcf/*.xlsx"]},
+    {"action": "exclude", "reason": "research-raw", "patterns": ["stock-reports/*/corpus/*/**"]},
+    {"action": "include", "reason": "research-notes", "patterns": ["stock-reports/*/corpus/*.md"]},
+    {"action": "include", "reason": "report-source", "patterns": ["stock-reports/*/report.html", "stock-reports/*/social/*.html"]},
+    {"action": "include", "reason": "local-asset", "patterns": ["stock-reports/*/assets/*.png", "stock-reports/*/assets/*.jpg", "stock-reports/*/assets/*.jpeg", "stock-reports/*/assets/*.svg", "stock-reports/*/assets/*.ttf", "stock-reports/*/assets/*.otf", "stock-reports/*/assets/*.woff2"]},
+    {"action": "include", "reason": "deliverable", "patterns": ["stock-reports/*/exports/*.pdf", "stock-reports/*/exports/*.png", "stock-reports/*/exports/*.txt", "stock-reports/*/exports/*.html", "stock-reports/*/social/*.png"]},
+    {"action": "include", "reason": "case-notes", "patterns": ["stock-reports/*/*.md"]},
+    {"action": "include", "reason": "archive-only", "patterns": ["stock-reports/feigu/*.pdf", "stock-reports/feigu/*.jpg", "stock-reports/feigu/*.md", "stock-reports/legacy/**/*.md"]},
+    {"action": "include", "reason": "workflow-doc", "patterns": ["stock-reports/report-workflow-system.md"]}
+  ]
+}
