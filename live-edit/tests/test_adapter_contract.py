@@ -39,6 +39,8 @@ FIXED_CODES = {
     "install_failed",
     "internal_error",
     "resource_missing",
+    "install_rollback_failed",
+    "install_cleanup_failed",
 }
 
 
@@ -216,6 +218,7 @@ class InstallTests(unittest.TestCase):
         self.src = base / "staged"
         self.src.mkdir()
         self.out = base / "case" / "exports"
+        self.out.parent.mkdir()
         self.staged = []
         for i in range(3):
             f = self.src / f"page-0{i + 1}.png"
@@ -228,26 +231,26 @@ class InstallTests(unittest.TestCase):
     def listing(self):
         return {p.name: p.read_bytes() for p in self.out.iterdir()} if self.out.exists() else None
 
-    def fail_on(self, n):
+    def fail_on(self, *ns):
         real = os.replace
         calls = {"n": 0}
 
         def flaky(a, b):
             calls["n"] += 1
-            if calls["n"] == n:
+            if calls["n"] in ns:
                 raise OSError("injected")
             return real(a, b)
 
         return flaky
 
     def test_success_replaces_all_and_leaves_no_temp(self):
-        self.out.mkdir(parents=True)
+        self.out.mkdir()
         (self.out / "page-01.png").write_bytes(b"old0")
         adapter.install(self.staged, self.out, create_dir=False)
         self.assertEqual(self.listing(), {"page-01.png": b"new0", "page-02.png": b"new1", "page-03.png": b"new2"})
 
     def test_second_replace_failure_restores_old_files(self):
-        self.out.mkdir(parents=True)
+        self.out.mkdir()
         for i in range(3):
             (self.out / f"page-0{i + 1}.png").write_bytes(f"old{i}".encode())
         before = self.listing()
@@ -267,7 +270,7 @@ class InstallTests(unittest.TestCase):
         self.assertFalse(self.out.exists())
 
     def test_partial_old_and_new_files_rollback(self):
-        self.out.mkdir(parents=True)
+        self.out.mkdir()
         (self.out / "page-02.png").write_bytes(b"old1")
         from unittest import mock
         with mock.patch.object(adapter.os, "replace", self.fail_on(4)):
@@ -276,7 +279,7 @@ class InstallTests(unittest.TestCase):
         self.assertEqual(self.listing(), {"page-02.png": b"old1"})
 
     def test_symlink_destination_blocked(self):
-        self.out.mkdir(parents=True)
+        self.out.mkdir()
         victim = self.out.parent / "victim.txt"
         victim.write_bytes(b"keep")
         (self.out / "page-02.png").symlink_to(victim)
@@ -287,7 +290,7 @@ class InstallTests(unittest.TestCase):
         self.assertEqual(sorted(p.name for p in self.out.iterdir()), ["page-02.png"])
 
     def test_temp_is_exclusive_and_does_not_follow_links(self):
-        self.out.mkdir(parents=True)
+        self.out.mkdir()
         victim = self.out.parent / "victim.txt"
         victim.write_bytes(b"keep")
         from unittest import mock
@@ -298,3 +301,66 @@ class InstallTests(unittest.TestCase):
             tmp = adapter._exclusive_copy(self.staged[0][0], self.out, "page-01.png")
         self.assertEqual(tmp.name, f"{adapter.TMP_PREFIX}bbbb-page-01.png")
         self.assertEqual(victim.read_bytes(), b"keep")
+
+    def test_rollback_failure_is_not_reported_as_restored(self):
+        """第 2 檔換上失敗（第 4 次 replace），回退時第 2 檔的還原也失敗（第 5 次）。"""
+        self.out.mkdir()
+        for i in range(3):
+            (self.out / f"page-0{i + 1}.png").write_bytes(f"old{i}".encode())
+        from unittest import mock
+        with mock.patch.object(adapter.os, "replace", self.fail_on(4, 5)):
+            with self.assertRaises(adapter.AdapterError) as cm:
+                adapter.install(self.staged, self.out, create_dir=False)
+        self.assertEqual(cm.exception.code, "install_rollback_failed")
+        names = sorted(p.name for p in self.out.iterdir())
+        rec_name = [n for n in names if n.endswith("-recovery.json")]
+        self.assertEqual(len(rec_name), 1, names)
+        self.assertIn(rec_name[0], cm.exception.detail)
+        rec = json.loads((self.out / rec_name[0]).read_text(encoding="utf-8"))
+        by = {f["path"]: f for f in rec["files"]}
+        self.assertEqual(by["page-02.png"]["status"], "restore_failed")
+        self.assertEqual(by["page-01.png"]["status"], "restored")
+        # 舊版仍在備份檔，可照收據換回；第 1 檔已還原；第 3 檔從未動過。
+        bak = self.out / by["page-02.png"]["old_version_backup"]
+        self.assertEqual(bak.read_bytes(), b"old1")
+        self.assertEqual((self.out / "page-01.png").read_bytes(), b"old0")
+        self.assertEqual((self.out / "page-03.png").read_bytes(), b"old2")
+        self.assertTrue(all(n.startswith(adapter.TMP_PREFIX) or n.startswith("page-") for n in names))
+
+    def test_rollback_remove_failure_reported(self):
+        from unittest import mock
+        real_unlink = Path.unlink
+
+        def bad_unlink(self_path, *a, **k):
+            if self_path.name.startswith("page-"):
+                raise OSError("injected")
+            return real_unlink(self_path, *a, **k)
+
+        with mock.patch.object(adapter.os, "replace", self.fail_on(2)), mock.patch.object(Path, "unlink", bad_unlink):
+            with self.assertRaises(adapter.AdapterError) as cm:
+                adapter.install(self.staged, self.out, create_dir=True)
+        self.assertEqual(cm.exception.code, "install_rollback_failed")
+        self.assertTrue(self.out.exists(), "資料夾刪不掉時要留下並寫恢復收據")
+        rec = [p for p in self.out.iterdir() if p.name.endswith("-recovery.json")]
+        self.assertEqual(len(rec), 1)
+        data = json.loads(rec[0].read_text(encoding="utf-8"))
+        by = {f["path"]: f["status"] for f in data["files"]}
+        self.assertEqual(by, {"page-01.png": "remove_failed", "page-02.png": "not_installed"})
+        self.assertTrue(data["dir_created_by_build"])
+
+    def test_backup_cleanup_failure_reported(self):
+        self.out.mkdir()
+        (self.out / "page-01.png").write_bytes(b"old0")
+        from unittest import mock
+        real_unlink = Path.unlink
+
+        def bad_unlink(self_path, *a, **k):
+            if "-bak-" in self_path.name:
+                raise OSError("injected")
+            return real_unlink(self_path, *a, **k)
+
+        with mock.patch.object(Path, "unlink", bad_unlink):
+            with self.assertRaises(adapter.AdapterError) as cm:
+                adapter.install(self.staged, self.out, create_dir=False)
+        self.assertEqual(cm.exception.code, "install_cleanup_failed")
+        self.assertEqual((self.out / "page-01.png").read_bytes(), b"new0")

@@ -49,7 +49,8 @@ SOURCE_FILES = {
 }
 
 
-class InitLiveTests(unittest.TestCase):
+class _Fixture(unittest.TestCase):
+    """合成來源 repo、本機 bare remote 與共用小工具；本身沒有測試。"""
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory(prefix="jcv-live-init-")
         base = Path(self.tmp.name).resolve()
@@ -74,10 +75,27 @@ class InitLiveTests(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
+    def ops_config(self, visibility="PRIVATE", url=None, protocols=("file",)):
+        cfg = {"sync": {"allowed_protocols": list(protocols),
+                        "visibility_command": [sys.executable, "-c", f"print({visibility!r})"],
+                        "repos": {"self-media": {"remote_name": "live-github", "remote_url": url or str(self.remote),
+                                                 "github_repo": "qw2811569/jcv-self-media"}}}}
+        path = self.base / f"ops-config-{visibility}-{len(list(self.base.glob('ops-config-*')))}.json"
+        path.write_text(json.dumps(cfg), encoding="utf-8")
+        return path
+
+    def add_ops_remote(self, url=None):
+        sh("git", "remote", "add", "live-github", url or str(self.remote), cwd=self.root)
+
+    def verify(self, *extra, approved=None):
+        return run_init("verify", "--content-root", str(self.root), "--source-repo", str(self.src),
+                        "--approved-sha", approved or self.sha, *extra)
+
     def init(self, root=None, *extra):
         return run_init("init", "--source-repo", str(self.src), "--ref", "main", "--main-ref", "main",
                         "--content-root", str(root or self.root), *extra)
 
+class InitLiveTests(_Fixture):
     def test_plan_selects_sources_and_skips_code(self):
         rc, out = run_init("plan", "--source-repo", str(self.src), "--ref", "main", "--main-ref", "main", "--full")
         self.assertEqual(rc, 0, out)
@@ -111,11 +129,14 @@ class InitLiveTests(unittest.TestCase):
         report = self.root / "stock-reports/2026-07-19-wafer-silicon-sector/report.html"
         report.write_text("<html>wafer v2</html>", encoding="utf-8")
         sh("git", "commit", "-qam", "edit title", cwd=self.root)
-        rc, v = run_init("verify", "--content-root", str(self.root), "--source-repo", str(self.src), "--remote", str(self.remote))
-        self.assertEqual((rc, v["push"]), (0, "fast-forward"), v)
+        self.add_ops_remote()
+        cfg = self.ops_config()
+        rc, v = self.verify("--ops-config", str(cfg))
+        self.assertEqual((rc, v["local_root_tree"], v["remote_live"]["status"]), (0, "match", "verified"), v)
+        self.assertTrue(v["remote_live"]["relation"].startswith("behind-local"))
         sh("git", "push", "-q", str(self.remote), "live:live", cwd=self.root)
-        rc, v = run_init("verify", "--content-root", str(self.root), "--source-repo", str(self.src), "--remote", str(self.remote))
-        self.assertEqual(v["push"], "up-to-date")
+        rc, v = self.verify("--ops-config", str(cfg))
+        self.assertEqual((rc, v["remote_live"]["relation"], v["remote_live"]["sha"]), (0, "up-to-date", v["head"]))
 
         # 取回前一版
         sh("git", "revert", "--no-edit", "HEAD", cwd=self.root)
@@ -135,7 +156,7 @@ class InitLiveTests(unittest.TestCase):
 
         # 開發端收回：diff 只報映射路徑上的變化
         sh("git", "fetch", "-q", str(self.remote), "live:refs/remotes/origin/live", cwd=self.src)
-        rc, d = run_init("diff", "--source-repo", str(self.src), "--live-ref", "origin/live")
+        rc, d = run_init("diff", "--source-repo", str(self.src), "--live-ref", "origin/live", "--approved-sha", self.sha)
         self.assertEqual(rc, 0, d)
         self.assertEqual(d["modified"], ["stock-reports/2026-07-19-wafer-silicon-sector/report.html"])
         self.assertEqual(d["deleted_in_live"], [])
@@ -151,8 +172,12 @@ class InitLiveTests(unittest.TestCase):
         sh("git", "push", "-q", "origin", "live", cwd=other)
         (self.root / "LIVE-GUIDE.md").write_text("changed locally\n", encoding="utf-8")
         sh("git", "commit", "-qam", "local edit", cwd=self.root)
-        rc, v = run_init("verify", "--content-root", str(self.root), "--source-repo", str(self.src), "--remote", str(self.remote))
-        self.assertEqual((rc, v["error"]), (1, "remote_diverged"))
+        self.add_ops_remote()
+        rc, v = self.verify("--ops-config", str(self.ops_config()))
+        self.assertEqual((rc, v["error"], v["local_root_tree"]), (1, "remote_commit_unknown", "match"), v)
+        sh("git", "fetch", "-q", "live-github", "live:refs/remotes/live-github/live", cwd=self.root)
+        rc, v = self.verify("--ops-config", str(self.ops_config()))
+        self.assertEqual((rc, v["error"]), (1, "diverged"), v)
         p = subprocess.run(["git", "push", str(self.remote), "live:live"], cwd=self.root, capture_output=True, env=ENV)
         self.assertNotEqual(p.returncode, 0, "普通 push 必須被拒")
         self.assertEqual(sh("git", "log", "-1", "--format=%s", cwd=self.root), "local edit")
@@ -222,11 +247,11 @@ class InitLiveTests(unittest.TestCase):
     def test_verify_rejects_tampered_root_but_accepts_later_edits(self):
         rc, out = self.init()
         self.assertEqual(rc, 0, out)
-        verify = lambda: run_init("verify", "--content-root", str(self.root), "--source-repo", str(self.src))
+        verify = lambda: self.verify()
         (self.root / "LIVE-GUIDE.md").write_text("edited later\n", encoding="utf-8")
         sh("git", "commit", "-qam", "later edit", cwd=self.root)
         rc, v = verify()
-        self.assertEqual((rc, v.get("root_tree")), (0, "match"), v)
+        self.assertEqual((rc, v.get("local_root_tree"), v["remote_live"]["status"]), (0, "match", "not_checked"), v)
         # 偽造根提交：同樣的標記、不同內容
         report = self.root / "stock-reports/2026-07-19-wafer-silicon-sector/report.html"
         report.write_text("<html>tampered</html>", encoding="utf-8")
@@ -241,3 +266,81 @@ class InitLiveTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ApprovedAndRemoteTests(_Fixture):
+    """r2：核准來源 SHA 由 HA 外部指定；遠端 live 只走 Ops 設定的專用唯讀查證。"""
+
+    def test_internally_consistent_unapproved_version_rejected(self):
+        # 來源上另一版（也在 main 上），用它起一個內部完全一致的內容根
+        (self.src / "stock-reports/2026-07-19-wafer-silicon-sector/report.html").write_text("<html>v2</html>", encoding="utf-8")
+        sh("git", "commit", "-qam", "v2", cwd=self.src)
+        other_sha = sh("git", "rev-parse", "HEAD", cwd=self.src)
+        rc, out = run_init("init", "--source-repo", str(self.src), "--ref", other_sha, "--main-ref", "main",
+                           "--content-root", str(self.root))
+        self.assertEqual(rc, 0, out)
+        rc, v = self.verify(approved=other_sha)
+        self.assertEqual((rc, v["local_root_tree"]), (0, "match"), "對它自己的 SHA 是一致的")
+        rc, v = self.verify(approved=self.sha)
+        self.assertEqual((rc, v["error"]), (1, "source_not_approved"), v)
+        rc, v = self.verify(approved="1234")
+        self.assertEqual(v["error"], "bad_approved_sha")
+        rc, d = run_init("diff", "--source-repo", str(self.src), "--live-ref", "main", "--approved-sha", self.sha)
+        self.assertEqual(rc, 1)
+
+    def test_root_with_approved_trailer_but_other_tree_rejected(self):
+        rc, out = self.init()
+        self.assertEqual(rc, 0, out)
+        (self.root / "stock-reports/feigu/a.pdf").write_bytes(b"%PDF-other")
+        sh("git", "add", "-A", cwd=self.root)
+        tree = sh("git", "write-tree", cwd=self.root)
+        msg = sh("git", "log", "-1", "--format=%B", out["initial_commit"], cwd=self.root)
+        fake = subprocess.run(["git", "commit-tree", tree, "-F", "-"], cwd=self.root, input=msg.encode(), capture_output=True, env=ENV).stdout.decode().strip()
+        sh("git", "update-ref", "refs/heads/live", fake, cwd=self.root)
+        rc, v = self.verify()
+        self.assertEqual((rc, v["error"]), (1, "tree_mismatch"))
+
+    def test_remote_checks_fail_closed(self):
+        rc, out = self.init(None, "--test-bare-remote", str(self.remote))
+        self.assertEqual(rc, 0, out)
+        # 沒加專用 remote → mapping_mismatch
+        rc, v = self.verify("--ops-config", str(self.ops_config()))
+        self.assertEqual((rc, v["error"], v["local_root_tree"]), (1, "mapping_mismatch", "match"))
+        self.add_ops_remote()
+        rc, v = self.verify("--ops-config", str(self.ops_config(visibility="PUBLIC")))
+        self.assertEqual((rc, v["error"]), (1, "remote_not_private"))
+        rc, v = self.verify("--ops-config", str(self.ops_config(protocols=("ssh", "https"))))
+        self.assertEqual((rc, v["error"]), (1, "mapping_mismatch"))
+        rc, v = self.verify("--ops-config", str(self.ops_config(url="https://github.com/OWNER/x.git")))
+        self.assertEqual((rc, v["error"]), (1, "mapping_unclear"))
+        bad_vis = self.ops_config()
+        cfg = json.loads(bad_vis.read_text())
+        cfg["sync"]["visibility_command"] = [sys.executable, "-c", "import sys; sys.exit(1)"]
+        bad_vis.write_text(json.dumps(cfg))
+        rc, v = self.verify("--ops-config", str(bad_vis))
+        self.assertEqual((rc, v["error"]), (1, "visibility_unknown"))
+        rc, v = self.verify("--ops-config", str(self.ops_config()))
+        self.assertEqual((rc, v["remote_live"]["status"], v["remote_live"]["relation"]), (0, "verified", "up-to-date"))
+        # 遠端刪掉 live → live_missing；遠端整個不見 → remote_unreachable
+        sh("git", "update-ref", "-d", "refs/heads/live", cwd=self.remote)
+        rc, v = self.verify("--ops-config", str(self.ops_config()))
+        self.assertEqual((rc, v["error"]), (1, "live_missing"))
+        self.remote.rename(self.base / "gone.git")
+        rc, v = self.verify("--ops-config", str(self.ops_config()))
+        self.assertEqual((rc, v["error"]), (1, "remote_unreachable"))
+
+    def test_case_alias_overlap(self):
+        alias = Path(str(self.src.parent / self.src.name.upper()))
+        if not (alias.exists() and os.path.samefile(alias, self.src)):
+            self.skipTest("這個暫存目錄所在的檔案系統分大小寫，大小寫別名本來就是不同目錄")
+        rc, out = self.init(alias / "live")
+        self.assertEqual((rc, out["error"]), (1, "bad_content_root"))
+        rc, out = self.init(None, "--receipt", str(alias / "receipt.json"))
+        self.assertEqual((rc, out["error"]), (1, "bad_receipt_path"))
+        self.assertFalse(self.root.exists())
+
+    def test_unborn_tail_alias_overlap(self):
+        root = self.base / "NewRoot" / "self-media"
+        rc, out = self.init(root, "--receipt", str(self.base / "newroot" / "SELF-MEDIA" / "r.json"))
+        self.assertEqual((rc, out["error"]), (1, "bad_receipt_path"))
+        self.assertFalse((self.base / "NewRoot").exists())

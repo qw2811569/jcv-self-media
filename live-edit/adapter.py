@@ -37,6 +37,7 @@ RENDER_TIMEOUT_S = 240
 REPORT_VIEWPORT = {"width": 1080, "height": 1527}
 REPORT_PNG = (2160, 3054)
 REPORT_FONTS = ['40px "Gloock"']
+REPORT_FACES = {"Gloock": {"single": True}}
 
 # 固定 target。路徑與檔名照各案原 render.mjs 的實際輸出（見 HA-OPERATIONS.md 對照表）。
 TARGETS: dict[str, dict] = {
@@ -58,6 +59,7 @@ TARGETS: dict[str, dict] = {
         "checks": [],
         "font_loads": REPORT_FONTS,
         "font_required": REPORT_FONTS,
+        "font_faces": REPORT_FACES,
         "origin": "render.mjs",
     },
     "wafer-social": {
@@ -89,7 +91,16 @@ TARGETS: dict[str, dict] = {
             '40px "Gloock"',
             '20px "PlexMono"',
             '20px "PlexMonoB"',  # 卡片用 PlexMonoB 時沒有另設字重（400），原 load 清單的 700 只是預載
+            '700 46px "Noto Serif TC"',  # 封面副標 .cv .sub
         ],
+        # 受信任的字型 face 清單：render.mjs 依此核「每個有文字的元素實際用到的 family＋字重」。
+        "font_faces": {
+            "Noto Serif TC": {"weights": [700, 900]},
+            "Noto Sans TC": {"range": [100, 900]},
+            "Gloock": {"single": True},
+            "PlexMono": {"single": True},  # 單一 face；.pn small 繼承 900 時本來就由這個 face 合成粗體
+            "PlexMonoB": {"single": True},
+        },
         "google_fonts": True,
         "vendor_rewrite": True,
         "origin": "social/render-post.mjs",
@@ -111,6 +122,7 @@ TARGETS: dict[str, dict] = {
         "checks": ["page_overflow"],
         "font_loads": REPORT_FONTS,
         "font_required": REPORT_FONTS,
+        "font_faces": REPORT_FACES,
         "origin": "render.mjs",
     },
     "innolux-3481-report": {
@@ -130,6 +142,7 @@ TARGETS: dict[str, dict] = {
         "checks": ["page_overflow"],
         "font_loads": REPORT_FONTS,
         "font_required": REPORT_FONTS,
+        "font_faces": REPORT_FACES,
         "origin": "render.mjs",
     },
     "sanjirui-6862-report": {
@@ -148,6 +161,7 @@ TARGETS: dict[str, dict] = {
         "checks": ["page_overflow"],
         "font_loads": REPORT_FONTS,
         "font_required": REPORT_FONTS,
+        "font_faces": REPORT_FACES,
         "origin": "render.mjs",
     },
     "power-inductor-sector-report": {
@@ -166,6 +180,7 @@ TARGETS: dict[str, dict] = {
         "checks": ["page_overflow"],
         "font_loads": REPORT_FONTS,
         "font_required": REPORT_FONTS,
+        "font_faces": REPORT_FACES,
         "origin": "render.mjs",
     },
 }
@@ -393,7 +408,7 @@ def run_renderer(job: dict) -> dict:
     detail = proc.stderr.decode("utf-8", "replace").strip().splitlines()[-1:] or [""]
     if proc.returncode != 0 or not result.get("ok"):
         code = result.get("error") if isinstance(result.get("error"), str) else "render_failed"
-        allowed = {"render_failed", "font_missing", "qa_failed", "page_count_mismatch", "missing_input", "resource_missing"}
+        allowed = {"render_failed", "font_missing", "qa_failed", "page_count_mismatch", "missing_input", "resource_missing", "page_mapping_mismatch"}
         raise AdapterError(code if code in allowed else "render_failed", 1, detail[0][:300])
     return result
 
@@ -419,9 +434,29 @@ def _exclusive_copy(src: Path, directory: Path, name: str) -> Path:
     raise OSError("cannot create temp file")
 
 
+def _write_recovery(out_dir: Path, record: dict) -> str | None:
+    """回退本身失敗時留下的恢復證據（內容根內、OPS-54 拒絕提交的暫存前綴、排他建立）。"""
+    try:
+        path = out_dir / f"{TMP_PREFIX}{secrets.token_hex(8)}-recovery.json"
+        fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_NOFOLLOW", 0), 0o644)
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            fh.write(json.dumps(record, ensure_ascii=False, indent=2) + "\n")
+        return path.name
+    except OSError:
+        return None
+
+
 def install(staged: list[tuple[Path, str]], out_dir: Path, create_dir: bool) -> None:
     """整批安裝：先全部寫成暫存檔，再逐一換上；任何一步失敗就把已換的檔還原、
-    新建的檔刪掉、本次新建的輸出資料夾移除，內容根回到 build 前的樣子。"""
+    新建的檔刪掉、本次新建的輸出資料夾移除，內容根回到 build 前的樣子。
+
+    錯誤碼：
+      install_failed           安裝失敗，但已確認回到 build 前（舊成品都在原位、沒有殘留）。
+      install_rollback_failed  安裝失敗而且回退本身也有步驟失敗：不宣稱已還原。舊版留在備份檔
+                               （`.live-edit-tmp-*-bak-<檔名>`），逐檔狀態寫在
+                               `.live-edit-tmp-*-recovery.json`（同一輸出資料夾）。
+      install_cleanup_failed   新成品都已換上，但舊版備份刪不掉（殘留 `.live-edit-tmp-*`）。
+    """
     temps: list[tuple[Path, str]] = []
     placed: list[tuple[Path, Path | None]] = []  # (dest, 舊檔備份；None 表示原本沒有)
     made_dir = False
@@ -443,47 +478,62 @@ def install(staged: list[tuple[Path, str]], out_dir: Path, create_dir: bool) -> 
             temps.append((_exclusive_copy(src, out_dir, name), name))
         for tmp, name in temps:
             dest = out_dir / name
-            backup = None
             if os.path.lexists(dest):
                 backup = out_dir / f"{TMP_PREFIX}{secrets.token_hex(8)}-bak-{name}"
                 os.replace(dest, backup)
                 placed.append((dest, backup))
-                os.replace(tmp, dest)
             else:
                 placed.append((dest, None))
-                os.replace(tmp, dest)
-        for _, backup in placed:
-            if backup is not None:
-                try:
-                    backup.unlink()
-                except OSError:
-                    pass
-        temps = []
-        placed = []
+            os.replace(tmp, dest)
     except (OSError, AdapterError) as err:
+        record: dict = {"out_dir": str(out_dir), "files": [], "leftover_temps": [], "dir_created_by_build": made_dir}
+        failed = False
         for dest, backup in reversed(placed):
+            entry = {"path": dest.name, "old_version_backup": backup.name if backup else None}
             try:
                 if backup is not None:
                     if os.path.lexists(backup):
                         os.replace(backup, dest)
+                    entry["status"] = "restored"
                 elif os.path.lexists(dest):
                     dest.unlink()
+                    entry["status"] = "new_file_removed"
+                else:
+                    entry["status"] = "not_installed"
             except OSError:
-                pass
+                failed = True
+                entry["status"] = "restore_failed" if backup is not None else "remove_failed"
+            record["files"].append(entry)
         for tmp, _ in temps:
             try:
                 if os.path.lexists(tmp):
                     tmp.unlink()
             except OSError:
-                pass
+                failed = True
+                record["leftover_temps"].append(tmp.name)
         if made_dir:
             try:
                 os.rmdir(out_dir)
-            except OSError:
+            except FileNotFoundError:
                 pass
+            except OSError:
+                failed = True
+                record["dir_left_behind"] = True
+        if failed:
+            name = _write_recovery(out_dir, record) if os.path.isdir(out_dir) else None
+            raise AdapterError("install_rollback_failed", 1, f"recovery={name or 'unwritten'}")
         if isinstance(err, AdapterError):
             raise
         raise AdapterError("install_failed")
+    leftovers = []
+    for _, backup in placed:
+        if backup is not None:
+            try:
+                backup.unlink()
+            except OSError:
+                leftovers.append(backup.name)
+    if leftovers:
+        raise AdapterError("install_cleanup_failed", 1, "leftover=" + ",".join(leftovers[:5]))
 
 
 def build(target: str, content_root: Path) -> list[str]:
@@ -511,6 +561,7 @@ def build(target: str, content_root: Path) -> list[str]:
             "checks": spec["checks"],
             "font_loads": spec["font_loads"],
             "font_required": spec["font_required"],
+            "font_faces": spec["font_faces"],
             "font_files": files,
             "google_css": css,
             "html_rewrites": rewrites,

@@ -154,13 +154,44 @@ class BrowserBuildTests(unittest.TestCase):
 
     def test_6_extra_print_page_fails_vector_pdf(self):
         arts = self.check_success("wafer-report")
-        # 螢幕上仍是 12 個 .page，但列印版會多一頁：完整 PDF 不是 12 頁就失敗，不能先截頁再計數。
+        # 螢幕上仍是 12 個 .page，但列印版會多一頁：在列印版面核對就失敗，舊成品不動。
         restore = self.edit(f"{WAFER}/report.html", lambda b: b.replace(b"</body>", b'<div style="height:2400px">tail</div></body>', 1))
         try:
-            self.assert_fails_unchanged("wafer-report", "page_count_mismatch", arts)
+            self.assert_fails_unchanged("wafer-report", "page_mapping_mismatch", arts)
         finally:
             restore()
         self.check_success("wafer-report")
+
+    def test_6b_same_page_total_but_wrong_mapping(self):
+        """合成稿：最前面多一張空白頁、最後一個 .page 不顯示——.page 仍是 12 個、完整 PDF 也仍是 12 頁，
+        但每張列印頁都錯一頁。只改合成副本的版面 CSS，不動原稿文字。"""
+        rel = "stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis"
+        target = "sanjirui-6862-report"
+        sub = subprocess.run(["git", "-C", str(REPO), "archive", "HEAD", rel], capture_output=True, check=True).stdout
+        subprocess.run(["tar", "-x", "-C", str(self.root)], input=sub, check=True)
+        arts = self.check_success(target)
+        import re as _re
+
+        def shift(b):
+            t = b.decode("utf-8")
+            t = _re.sub(r"(<body[^>]*>)", r'\1<div style="height:1527px;break-after:page"></div>', t, count=1)
+            t = t.replace("</head>", "<style>body > section.page:last-of-type{display:none!important}</style></head>", 1)
+            return t.encode("utf-8")
+
+        restore = self.edit(f"{rel}/report.html", shift)
+        try:
+            # 先證明「只數總頁」會被騙過：同一份合成稿直接列印仍是 12 頁。
+            probe = TOOL_DIR / "tests" / "_print_probe.mjs"
+            with tempfile.TemporaryDirectory() as td:
+                pdf = Path(td) / "probe.pdf"
+                proc = subprocess.run([adapter.find_node(), str(probe), str(self.root / rel / "report.html"), str(pdf)],
+                                      capture_output=True, cwd=str(TOOL_DIR), timeout=300)
+                self.assertEqual(proc.returncode, 0, proc.stderr.decode())
+                self.assertEqual(adapter.pdf_pages(pdf), 12, "合成稿的總頁數必須仍是 12，測試才有意義")
+            self.assert_fails_unchanged(target, "page_mapping_mismatch", arts)
+        finally:
+            restore()
+        self.check_success(target)
 
     def test_7_extra_page_and_missing_font_weight(self):
         arts = self.check_success("wafer-social")
@@ -183,6 +214,25 @@ class BrowserBuildTests(unittest.TestCase):
                                   capture_output=True, cwd=str(TOOL_DIR), timeout=300)
         result = json.loads(proc.stdout.decode().strip().splitlines()[-1])
         self.assertEqual(result, {"ok": False, "error": "font_missing"}, "PlexMono 只有 400，要求 900 必須失敗")
+
+    def test_7b_missing_used_weight_noto_serif_700(self):
+        """封面副標實際用 Noto Serif TC 700。拿掉 700 的 face（900 還在）時，不能用 900 或 fallback 頂替。"""
+        arts = self.check_success("wafer-social")
+        from unittest import mock
+        no700 = [f for f in adapter.GOOGLE_FACES if not (f[0] == "Noto Serif TC" and f[1] == "700")]
+        spec = dict(adapter.TARGETS["wafer-social"])
+        # 也拿掉 font_required 裡的 700，證明是「實際用字」檢查擋下，不是靠手列清單。
+        spec["font_required"] = [f for f in spec["font_required"] if "700" not in f]
+        targets = dict(adapter.TARGETS, **{"wafer-social": spec})
+        before = snapshot(self.root, arts)
+        with mock.patch.object(adapter, "GOOGLE_FACES", no700), mock.patch.object(adapter, "TARGETS", targets):
+            with self.assertRaises(adapter.AdapterError) as cm:
+                adapter.build("wafer-social", self.root)
+        self.assertEqual(cm.exception.code, "font_missing")
+        self.assertIn("Noto Serif TC 700", cm.exception.detail)
+        self.assertEqual(snapshot(self.root, arts), before)
+        # 正常情況（700 在）照樣成功
+        self.check_success("wafer-social")
 
     def test_8_failure_does_not_create_output_dir(self):
         exports = self.root / ASE / "exports"

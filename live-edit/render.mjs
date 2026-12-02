@@ -209,6 +209,49 @@ async function main() {
     }, job.font_required || [])
     if (missingFonts.length) throw new JobError('font_missing', missingFonts.join(' | '))
 
+    // 實際用到的字型：掃每個有文字的元素，取 font-family 第一順位＋實際字重。
+    // 該 family 由受信任清單（job.font_faces）決定有哪些 face：多字重的 family 必須有「涵蓋這個字重」
+    // 且已載入的 face，不能拿同族另一字重或 fallback 充數；只有單一 face 的 family（設計上就靠它）要該 face 已載入。
+    // 用到清單外的網頁字型也算失敗。
+    const usedFonts = await page.evaluate(async (spec) => {
+      const toW = (v) => (v === 'normal' ? 400 : v === 'bold' ? 700 : Number(v))
+      const strip = (f) => f.trim().replace(/^["']|["']$/g, '')
+      const used = new Map()
+      for (const el of document.querySelectorAll('body, body *')) {
+        const hasText = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())
+        if (!hasText) continue
+        const cs = getComputedStyle(el)
+        if (cs.display === 'none' || cs.visibility === 'hidden') continue
+        const fam = strip(cs.fontFamily.split(',')[0])
+        const w = toW(cs.fontWeight)
+        used.set(`${fam}|${w}|${cs.fontStyle}`, { fam, w, style: cs.fontStyle })
+      }
+      const webFamilies = new Set([...document.fonts].map((ff) => strip(ff.family)))
+      const problems = []
+      const checked = []
+      for (const { fam, w, style } of used.values()) {
+        const rule = spec[fam]
+        if (!rule) {
+          if (webFamilies.has(fam)) problems.push(`${fam} ${w}: 清單外的網頁字型`)
+          continue // 系統字型（Songti TC、PingFang TC…），build 限 mac-mini
+        }
+        await document.fonts.load(`${style} ${w} 16px "${fam}"`).catch(() => null)
+        const faces = [...document.fonts].filter((ff) => strip(ff.family) === fam && ff.status === 'loaded')
+        const covers = (ff) => {
+          const [lo, hi = lo] = String(ff.weight).trim().split(/\s+/).map(toW)
+          return lo <= w && w <= hi
+        }
+        let ok
+        if (rule.single) ok = faces.length > 0
+        else if (rule.weights) ok = rule.weights.includes(w) && faces.some(covers)
+        else if (rule.range) ok = rule.range[0] <= w && w <= rule.range[1] && faces.some(covers)
+        if (!ok) problems.push(`${fam} ${w}`)
+        checked.push(`${fam} ${w}`)
+      }
+      return { problems, checked: checked.sort() }
+    }, job.font_faces || {})
+    if (usedFonts.problems.length) throw new JobError('font_missing', usedFonts.problems.slice(0, 6).join(' | '))
+
     const qa = await page.evaluate(({ checks, selector, height }) => {
       const errs = []
       if (checks.includes('weekday')) {
@@ -238,6 +281,28 @@ async function main() {
       return errs
     }, { checks: job.checks || [], selector: job.selector, height: job.viewport.height })
     if (qa.length) throw new JobError('qa_failed', [...new Set(qa)].slice(0, 8).join('; '))
+
+    if (job.pdf_name && job.pdf_mode !== 'raster') {
+      // 向量 PDF（截圖前先核，失敗就不出任何檔）：在列印版面上核「稿件第 i 頁正好落在第 i 張列印頁」——每個 .page 的頂端在 i×頁高、
+      // 高度等於頁高，且 .page 以外沒有內容把版面撐長。總頁數之後再由 adapter 對完整 PDF 核一次。
+      await page.emulateMedia({ media: 'print' })
+      const mapping = await page.evaluate(({ selector, height }) => {
+        const errs = []
+        const nodes = [...document.querySelectorAll(selector)]
+        nodes.forEach((n, i) => {
+          const r = n.getBoundingClientRect()
+          const top = r.top + window.scrollY
+          if (Math.abs(top - i * height) > 1 || Math.abs(r.height - height) > 1) {
+            errs.push(`page${i + 1} top=${Math.round(top)} h=${Math.round(r.height)}`)
+          }
+        })
+        const docH = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight)
+        if (docH > nodes.length * height + 1) errs.push(`doc height ${docH} > ${nodes.length * height}`)
+        return errs
+      }, { selector: job.selector, height: job.viewport.height })
+      if (mapping.length) throw new JobError('page_mapping_mismatch', mapping.slice(0, 4).join('; '))
+      await page.emulateMedia({ media: 'screen' })
+    }
 
     const nodes = await page.$$(job.selector)
     if (nodes.length !== job.expected_count) {
@@ -283,7 +348,7 @@ async function main() {
     }
     // 列印時才載入的資源也要齊。
     assertNoBlocked()
-    finish({ ok: true, pngs, pdf, count: nodes.length })
+    finish({ ok: true, pngs, pdf, count: nodes.length, fonts_checked: usedFonts.checked })
   } finally {
     await browser.close()
   }

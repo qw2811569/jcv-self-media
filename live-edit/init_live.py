@@ -6,8 +6,9 @@
   init   在不存在（或空的）內容根建立獨立 Git（分支 live、單一根提交）。不推任何遠端；
          正式首推交 Ops 日同步（專用 remote、PRIVATE 檢查、一次性 allow_create_live）。
          --test-bare-remote 只接受本機 bare repo，給隔離測試用。
-  verify 檢查既有內容根：分支、根提交 tree 逐條路徑＋blob 等於來源 SHA 重算結果、
-         遠端 live 是否為本地祖先（只讀查詢）。
+  verify 檢查既有內容根：根提交對 HA 指定的 --approved-sha 核（標記與 tree 逐條路徑＋blob），
+         結果分開回「local_root_tree」與「remote_live」；遠端只在給 --ops-config 時，
+         照 OPS-54 的專用 remote／PRIVATE 前提做唯讀 ls-remote，查不到一律未核（非零退出）。
   diff   開發端收回用：比對 live 與起版 SHA 在映射路徑上的差異。
 
 不變條件：
@@ -28,6 +29,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import unicodedata
 from pathlib import Path
 
 TOOL_DIR = Path(__file__).resolve().parent
@@ -203,11 +205,43 @@ def _lexical(value: str, code: str) -> Path:
     return p
 
 
+def _norm_name(part: str) -> str:
+    # 尚未建立的末段沒有 inode 可比：保守地當成「不分大小寫＋Unicode 正規化不分」比較（APFS 預設行為）。
+    return unicodedata.normalize("NFC", part).casefold()
+
+
+def _identity(p: Path) -> tuple[list[tuple[int, int]], tuple[str, ...]]:
+    """用檔案系統認得的身分描述一條路徑：既有前綴逐段的 (st_dev, st_ino)，加上不存在的末段（正規化後）。
+    同一目錄的大小寫別名、Unicode 別名在既有部分會得到相同 inode。"""
+    parts = p.parts
+    chain: list[tuple[int, int]] = []
+    cur = Path(parts[0])
+    st = os.stat(cur)
+    chain.append((st.st_dev, st.st_ino))
+    for i, part in enumerate(parts[1:], start=1):
+        cur = cur / part
+        try:
+            st = os.stat(cur)
+        except FileNotFoundError:
+            return chain, tuple(_norm_name(x) for x in parts[i:])
+        chain.append((st.st_dev, st.st_ino))
+    return chain, ()
+
+
+def _inside_identity(a: tuple, b: tuple) -> bool:
+    """a 在 b 裡面或就是 b。"""
+    (ca, ta), (cb, tb) = a, b
+    if not tb:
+        return cb[-1] in ca
+    # b 有尚未建立的末段：a 必須從同一個既有錨點出發，且末段以 b 的末段開頭。
+    return ca[-1] == cb[-1] and len(ta) >= len(tb) and ta[: len(tb)] == tb
+
+
 def _no_overlap(p: Path, others: dict[str, Path], code: str) -> None:
-    rp = _real(p)
+    ip = _identity(p)
     for label, o in others.items():
-        ro = _real(o)
-        if _inside(rp, ro) or _inside(ro, rp):
+        io = _identity(o)
+        if _inside_identity(ip, io) or _inside_identity(io, ip):
             raise InitError(code, f"{p} 與{label} {o} 重疊")
 
 
@@ -382,20 +416,97 @@ def root_trailers(cwd: Path, ref: str) -> dict:
     return {"root": roots[0], **found}
 
 
-def check_root(t: dict, cwd: Path, source_repo: Path) -> str:
-    """根提交：標記齊、manifest 與 guide 是這版受信任的，tree 的每條路徑與 blob 等於從來源 SHA 重算的結果。
+def check_root(t: dict, cwd: Path, source_repo: Path, approved_sha: str) -> str:
+    """根提交對 HA 指定的核准來源 SHA 核：標記的 Source-Main 必須等於核准 SHA，tree 的每條路徑與 blob
+    必須等於「核准 SHA＋受信任 manifest＋受信任 guide」重算的結果。期望值不從受驗 trailer 取。
     只核根提交，之後的合法改稿不影響。"""
-    sha = t.get(TRAILER_MAIN, "")
-    if t.get(TRAILER_REPO) != "self-media" or not re.fullmatch(r"[0-9a-f]{40}", sha):
+    if not re.fullmatch(r"[0-9a-f]{40}", approved_sha or ""):
+        raise InitError("bad_approved_sha", "--approved-sha 要完整 40 碼")
+    if git(["cat-file", "-e", f"{approved_sha}^{{commit}}"], cwd=source_repo, check=False).returncode != 0:
+        raise InitError("approved_sha_missing", "來源 repo 沒有這個 commit")
+    if t.get(TRAILER_REPO) != "self-media":
         raise InitError("bad_root_commit")
+    if t.get(TRAILER_MAIN) != approved_sha:
+        raise InitError("source_not_approved", f"根提交標的來源是 {t.get(TRAILER_MAIN, '?')[:12]}，不是核准的 {approved_sha[:12]}")
     _, manifest_hash = load_manifest()
     if t.get(TRAILER_MANIFEST, "") != f"v1 sha256:{manifest_hash}":
         raise InitError("manifest_changed", "起版用的 manifest 與這版工具不同；用起版當時的工具版本核對")
-    p, want, gid = expected_tree(source_repo, sha)
+    p, want, gid = expected_tree(source_repo, approved_sha)
     if t.get(TRAILER_GUIDE) != gid:
         raise InitError("guide_changed", "起版用的 LIVE-GUIDE 與這版工具不同；用起版當時的工具版本核對")
     compare_tree(tree_map(cwd, t["root"]), want)
-    return sha
+    return approved_sha
+
+
+def _remote_git(root: Path, scheme: str, args: list[str]) -> subprocess.CompletedProcess:
+    """唯一碰網路的 git 呼叫：只對內容 git 裡 Ops 設定的專用 remote 名稱做 ls-remote。
+    用 HA 平常的 git 環境（憑證由 HA 既有的 credential helper 處理，本工具不讀、不印），
+    關互動提示，只允許該 remote 的協定。不 fetch、不寫入、不碰來源 repo。"""
+    env = dict(os.environ, GIT_TERMINAL_PROMPT="0", GIT_ASKPASS="/usr/bin/false", SSH_ASKPASS="/usr/bin/false")
+    cmd = ["git", "-C", str(root), "-c", "protocol.allow=never", "-c", f"protocol.{scheme}.allow=always",
+           "-c", "core.hooksPath=/dev/null"]
+    return subprocess.run(cmd + args, capture_output=True, env=env, check=False, timeout=120)
+
+
+def check_remote(root: Path, head: str, ops_config: Path) -> dict:
+    """遠端 live 的專用唯讀查證，和 OPS-54 日同步用同一組設定與前提：
+    remote 名稱與 URL 一字不差、沒有 pushurl、協定在允許清單、GitHub repo 可見性是 PRIVATE，
+    然後 ls-remote 讀 refs/heads/live，比對它和本地 HEAD 的關係。任何一步查不到都算未核，不算成功。"""
+    try:
+        cfg = json.loads(ops_config.read_text(encoding="utf-8"))
+        sync = cfg["sync"]
+        spec = sync["repos"]["self-media"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return {"status": "unverified", "reason": "ops_config_unreadable"}
+    name, url, slug = spec.get("remote_name"), spec.get("remote_url"), spec.get("github_repo")
+    if not (isinstance(name, str) and re.fullmatch(r"[A-Za-z0-9_.-]{1,64}", name) and isinstance(url, str) and url
+            and isinstance(slug, str) and re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", slug)
+            and "OWNER/" not in url + slug):
+        return {"status": "unverified", "reason": "mapping_unclear"}
+    actual = git(["config", "--local", "--get-all", f"remote.{name}.url"], cwd=root, check=False).stdout.decode().split()
+    if actual != [url] or git(["config", "--local", "--get-all", f"remote.{name}.pushurl"], cwd=root, check=False).stdout.strip():
+        return {"status": "unverified", "reason": "mapping_mismatch"}
+    if re.match(r"^[\w.-]+@[\w.-]+:", url):
+        scheme = "ssh"
+    elif "://" in url:
+        scheme = url.split("://", 1)[0]
+    elif os.path.isabs(url):
+        scheme = "file"
+    else:
+        scheme = ""
+    if scheme not in (sync.get("allowed_protocols") or []):
+        return {"status": "unverified", "reason": "mapping_mismatch"}
+    cmd = sync.get("visibility_command")
+    if not (isinstance(cmd, list) and cmd and all(isinstance(x, str) for x in cmd)):
+        return {"status": "unverified", "reason": "visibility_unknown"}
+    try:
+        vis = subprocess.run([x.replace("{repo}", slug) for x in cmd], capture_output=True, timeout=60, check=False)
+    except (OSError, subprocess.TimeoutExpired):
+        return {"status": "unverified", "reason": "visibility_unknown"}
+    value = vis.stdout.decode("utf-8", "replace").strip().upper()
+    if vis.returncode != 0 or not value:
+        return {"status": "unverified", "reason": "visibility_unknown"}
+    if value != "PRIVATE":
+        return {"status": "unverified", "reason": "remote_not_private"}
+    try:
+        ls = _remote_git(root, scheme, ["ls-remote", "--heads", name, f"refs/heads/{BRANCH}"])
+    except subprocess.TimeoutExpired:
+        return {"status": "unverified", "reason": "remote_unreachable"}
+    if ls.returncode != 0:
+        return {"status": "unverified", "reason": "remote_unreachable"}
+    line = ls.stdout.decode().strip().split()
+    if not line:
+        return {"status": "unverified", "reason": "live_missing", "remote": name, "github_repo": slug}
+    sha = line[0]
+    base = {"remote": name, "github_repo": slug, "visibility": "PRIVATE", "sha": sha}
+    if sha == head:
+        return {"status": "verified", "relation": "up-to-date", **base}
+    # 不 fetch：遠端 commit 必須已在本地（Ops 推過的歷史），且是本地 HEAD 的祖先。
+    if git(["cat-file", "-e", f"{sha}^{{commit}}"], cwd=root, check=False).returncode != 0:
+        return {"status": "unverified", "reason": "remote_commit_unknown", **base}
+    if git(["merge-base", "--is-ancestor", sha, "HEAD"], cwd=root, check=False).returncode != 0:
+        return {"status": "unverified", "reason": "diverged", **base}
+    return {"status": "verified", "relation": "behind-local（待 Ops 日同步 fast-forward）", **base}
 
 
 def cmd_verify(args) -> dict:
@@ -406,32 +517,24 @@ def cmd_verify(args) -> dict:
     if branch != BRANCH:
         raise InitError("wrong_branch", branch)
     t = root_trailers(root, "HEAD")
-    sha = check_root(t, root, _real(Path(args.source_repo)))
+    sha = check_root(t, root, _real(Path(args.source_repo)), args.approved_sha)
     head = git(["rev-parse", "HEAD"], cwd=root).stdout.decode().strip()
     status = git(["status", "--porcelain", "-z"], cwd=root).stdout
-    result = {"ok": True, "op": "verify", "head": head, "source_main": sha, "root_commit": t["root"], "root_tree": "match", "dirty": bool(status)}
-    if args.remote:
-        remote = remote_live(args.remote)
+    result = {"ok": True, "op": "verify", "head": head, "approved_source_main": sha, "root_commit": t["root"],
+              "local_root_tree": "match", "dirty": bool(status), "remote_live": {"status": "not_checked"}}
+    if args.ops_config:
+        remote = check_remote(root, head, Path(args.ops_config))
         result["remote_live"] = remote
-        if remote is None:
-            result["push"] = "create"  # 遠端沒有 live：由 Ops 日同步（allow_create_live 一次）建立
-        elif remote == head:
-            result["push"] = "up-to-date"
-        else:
-            git(["fetch", "-q", "--no-tags", args.remote, f"+refs/heads/{BRANCH}:refs/jcv-live-check/remote"], cwd=root)
-            try:
-                if git(["merge-base", "--is-ancestor", "refs/jcv-live-check/remote", "HEAD"], cwd=root, check=False).returncode != 0:
-                    raise InitError("remote_diverged", "遠端 live 不是本地祖先；保留本地提交，交 HA 處理")
-                result["push"] = "fast-forward"
-            finally:
-                git(["update-ref", "-d", "refs/jcv-live-check/remote"], cwd=root, check=False)
+        if remote["status"] != "verified":
+            result["ok"] = False
+            result["error"] = remote["reason"]
     return result
 
 
 def cmd_diff(args) -> dict:
     repo = Path(args.source_repo).resolve(strict=True)
     t = root_trailers(repo, args.live_ref)
-    sha = check_root(t, repo, repo)
+    sha = check_root(t, repo, repo, args.approved_sha)
     mapped = {f["live_path"]: f for f in plan(repo, sha)["files"]}
     out = git(["ls-tree", "-r", "-z", "--full-tree", args.live_ref], cwd=repo).stdout
     live = {}
@@ -464,10 +567,12 @@ def main(argv: list[str]) -> int:
     c = sub.add_parser("verify")
     c.add_argument("--content-root", required=True)
     c.add_argument("--source-repo", required=True, help="核對根提交用；只讀 Git 物件")
-    c.add_argument("--remote", help="只讀查詢遠端 live（ls-remote／fetch），不推")
+    c.add_argument("--approved-sha", required=True, help="HA 核准的起版來源 SHA（40 碼）；期望值由它重算，不採根提交自己的標記")
+    c.add_argument("--ops-config", help="OPS-54 config.json；依其 sync.repos.self-media 做專用唯讀遠端查證（mapping、PRIVATE、ls-remote）")
     d = sub.add_parser("diff")
     d.add_argument("--source-repo", required=True)
     d.add_argument("--live-ref", required=True, help="來源 repo 裡的 live ref，例如 origin/live")
+    d.add_argument("--approved-sha", required=True, help="HA 核准的起版來源 SHA（init 收據的 source_main）")
     args = ap.parse_args(argv[1:])
     try:
         if args.cmd == "plan":
@@ -481,6 +586,8 @@ def main(argv: list[str]) -> int:
             result = {k: v for k, v in result.items() if k not in ("files", "excluded")}
         elif args.cmd == "verify":
             result = cmd_verify(args)
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+            return 0 if result["ok"] else 1
         else:
             result = cmd_diff(args)
     except InitError as err:

@@ -47,7 +47,7 @@
 | `power-inductor-sector-report` | 8/10 `report.html` | 同上格式＋`exports/高功率電感-AI伺服器供電-族群完整研究.pdf` |
 
 - 頁數固定：報告 12 頁（`.page`），圖卡 5 張（`.card`）。增刪頁會回 `page_count_mismatch`，要請開發端改產生器。
-- 失敗只回短碼，舊成品不會被動到：`missing_input`（來源檔不見）、`resource_missing`（圖片或字型檔找不到、壞掉，或引用了外部網址、別的資料夾）、`font_missing`、`qa_failed`（圖卡日期星期不符或文字超框；7/20、7/22、8/09、8/10 報告內文超出頁面）、`page_count_mismatch`、`render_failed`。
+- 失敗只回短碼，舊成品不會被動到：`missing_input`（來源檔不見）、`resource_missing`（圖片或字型檔找不到、壞掉，或引用了外部網址、別的資料夾）、`font_missing`、`qa_failed`（圖卡日期星期不符或文字超框；7/20、7/22、8/09、8/10 報告內文超出頁面）、`page_count_mismatch`、`page_mapping_mismatch`（PDF 的頁和稿件的頁對不上）、`render_failed`。
 - 報告與圖卡只能引用同案資料夾內的圖與字型；外部網址和其他資料夾的檔一律不載入，引用了就 build 失敗。
 - 案資料夾、`exports/`、`social/` 不要換成捷徑（symlink），會回 `path_outside_root`。
 - 8/09、8/10 的 `report.html` 原本由開發端模板產生；正式環境直接以 `report.html` 為準，不會被模板蓋回。
