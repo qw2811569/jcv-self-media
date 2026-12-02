@@ -17,7 +17,8 @@ from __future__ import annotations
 
 import json
 import os
-import shutil
+import secrets
+import stat
 import struct
 import subprocess
 import sys
@@ -29,6 +30,7 @@ TOOL_REPO = TOOL_DIR.parent
 RENDERER = TOOL_DIR / "render.mjs"
 VENDOR_FONTS = TOOL_DIR / "fonts"
 GUIDE_NAME = "LIVE-GUIDE.md"
+TMP_PREFIX = ".live-edit-tmp-"  # 與 OPS-54 拒絕清單一致，萬一殘留也不會被提交
 MAX_STDIN = 64 * 1024
 RENDER_TIMEOUT_S = 240
 
@@ -86,7 +88,7 @@ TARGETS: dict[str, dict] = {
             '500 25px "Noto Sans TC"',
             '40px "Gloock"',
             '20px "PlexMono"',
-            '700 20px "PlexMonoB"',
+            '20px "PlexMonoB"',  # 卡片用 PlexMonoB 時沒有另設字重（400），原 load 清單的 700 只是預載
         ],
         "google_fonts": True,
         "vendor_rewrite": True,
@@ -235,33 +237,58 @@ def parse_request(raw: bytes) -> dict:
 def resolve_content_root(value: str) -> Path:
     if not value or "\x00" in value or not os.path.isabs(value):
         raise AdapterError("bad_content_root", 2)
-    try:
-        root = Path(value).resolve(strict=True)
-    except (OSError, RuntimeError):
+    # Ops 傳的是 realpath；路徑中任何一段是 symlink（或含 ..）就和 realpath 不同，直接拒絕。
+    if os.path.realpath(value) != os.path.normpath(value) or os.path.normpath(value) != value.rstrip("/"):
         raise AdapterError("bad_content_root", 2)
-    if not root.is_dir():
+    root = Path(value)
+    try:
+        st = os.lstat(root)
+    except OSError:
+        raise AdapterError("bad_content_root", 2)
+    if not stat.S_ISDIR(st.st_mode):
         raise AdapterError("bad_content_root", 2)
     # 受信任工具與可寫內容根不得重疊（任一方在另一方裡面都拒絕）。
     if _inside(root, TOOL_REPO) or _inside(TOOL_REPO, root):
         raise AdapterError("bad_content_root", 2)
-    guide = root / GUIDE_NAME
-    if guide.is_symlink() or not guide.is_file():
+    try:
+        gst = os.lstat(root / GUIDE_NAME)
+    except OSError:
+        raise AdapterError("bad_content_root", 2)
+    if not stat.S_ISREG(gst.st_mode):
         raise AdapterError("bad_content_root", 2)
     return root
 
 
-def _contained(path: Path, base: Path, *, want: str) -> Path:
-    try:
-        real = path.resolve(strict=True)
-    except (OSError, RuntimeError):
-        raise AdapterError("missing_input")
-    if not _inside(real, base):
+def walk(base: Path, rel: str, *, want: str) -> Path | None:
+    """從 base 逐段 lstat 走到 rel；任何一段是 symlink 就拒絕，不靠 resolve 的結果判斷。
+
+    want: "dir"／"file" 必須存在；"dir-or-missing" 最後一段可不存在（回 None）。
+    """
+    parts = rel.split("/")
+    if any(p in ("", ".", "..") for p in parts):
         raise AdapterError("path_outside_root", 2)
-    if want == "dir" and not real.is_dir():
-        raise AdapterError("missing_input")
-    if want == "file" and not real.is_file():
-        raise AdapterError("missing_input")
-    return real
+    cur = base
+    for i, part in enumerate(parts):
+        cur = cur / part
+        last = i == len(parts) - 1
+        try:
+            st = os.lstat(cur)
+        except FileNotFoundError:
+            if last and want == "dir-or-missing":
+                return None
+            raise AdapterError("missing_input")
+        except OSError:
+            raise AdapterError("missing_input")
+        if stat.S_ISLNK(st.st_mode):
+            raise AdapterError("path_outside_root", 2)
+        if not last and not stat.S_ISDIR(st.st_mode):
+            raise AdapterError("missing_input")
+        if last:
+            if want == "file" and not stat.S_ISREG(st.st_mode):
+                raise AdapterError("missing_input")
+            if want in ("dir", "dir-or-missing") and not stat.S_ISDIR(st.st_mode):
+                raise AdapterError("output_blocked" if want == "dir-or-missing" else "missing_input")
+    return cur
 
 
 def find_node() -> str:
@@ -366,52 +393,112 @@ def run_renderer(job: dict) -> dict:
     detail = proc.stderr.decode("utf-8", "replace").strip().splitlines()[-1:] or [""]
     if proc.returncode != 0 or not result.get("ok"):
         code = result.get("error") if isinstance(result.get("error"), str) else "render_failed"
-        allowed = {"render_failed", "font_missing", "qa_failed", "page_count_mismatch", "missing_input"}
+        allowed = {"render_failed", "font_missing", "qa_failed", "page_count_mismatch", "missing_input", "resource_missing"}
         raise AdapterError(code if code in allowed else "render_failed", 1, detail[0][:300])
     return result
 
 
-def install(staged: list[tuple[Path, Path]]) -> None:
-    """先把全部產物複製成目的資料夾裡的暫存檔，全數成功才逐一 os.replace。"""
-    temps: list[tuple[Path, Path]] = []
-    try:
-        for src, dest in staged:
-            if dest.exists() and not dest.is_symlink() and not dest.is_file():
-                raise AdapterError("output_blocked")
-            tmp = dest.parent / f".live-edit-tmp-{os.getpid()}-{dest.name}"
-            shutil.copyfile(src, tmp)
-            os.chmod(tmp, 0o644)
-            temps.append((tmp, dest))
-        for tmp, dest in temps:
-            os.replace(tmp, dest)
-        temps = []
-    except OSError:
-        raise AdapterError("install_failed")
-    finally:
-        for tmp, _ in temps:
+def _exclusive_copy(src: Path, directory: Path, name: str) -> Path:
+    """在 directory 排他建立暫存檔（O_EXCL＋O_NOFOLLOW、隨機名），不跟隨既有連結。"""
+    for _ in range(5):
+        tmp = directory / f"{TMP_PREFIX}{secrets.token_hex(8)}-{name}"
+        try:
+            fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_NOFOLLOW", 0), 0o644)
+        except FileExistsError:
+            continue
+        try:
+            with os.fdopen(fd, "wb") as fh:
+                fh.write(src.read_bytes())
+        except BaseException:
             try:
                 tmp.unlink()
             except OSError:
                 pass
+            raise
+        return tmp
+    raise OSError("cannot create temp file")
+
+
+def install(staged: list[tuple[Path, str]], out_dir: Path, create_dir: bool) -> None:
+    """整批安裝：先全部寫成暫存檔，再逐一換上；任何一步失敗就把已換的檔還原、
+    新建的檔刪掉、本次新建的輸出資料夾移除，內容根回到 build 前的樣子。"""
+    temps: list[tuple[Path, str]] = []
+    placed: list[tuple[Path, Path | None]] = []  # (dest, 舊檔備份；None 表示原本沒有)
+    made_dir = False
+    try:
+        if create_dir:
+            os.mkdir(out_dir, 0o755)
+            made_dir = True
+        st = os.lstat(out_dir)
+        if stat.S_ISLNK(st.st_mode) or not stat.S_ISDIR(st.st_mode):
+            raise AdapterError("output_blocked")
+        for src, name in staged:
+            dest = out_dir / name
+            try:
+                dst = os.lstat(dest)
+                if not stat.S_ISREG(dst.st_mode):
+                    raise AdapterError("output_blocked")
+            except FileNotFoundError:
+                pass
+            temps.append((_exclusive_copy(src, out_dir, name), name))
+        for tmp, name in temps:
+            dest = out_dir / name
+            backup = None
+            if os.path.lexists(dest):
+                backup = out_dir / f"{TMP_PREFIX}{secrets.token_hex(8)}-bak-{name}"
+                os.replace(dest, backup)
+                placed.append((dest, backup))
+                os.replace(tmp, dest)
+            else:
+                placed.append((dest, None))
+                os.replace(tmp, dest)
+        for _, backup in placed:
+            if backup is not None:
+                try:
+                    backup.unlink()
+                except OSError:
+                    pass
+        temps = []
+        placed = []
+    except (OSError, AdapterError) as err:
+        for dest, backup in reversed(placed):
+            try:
+                if backup is not None:
+                    if os.path.lexists(backup):
+                        os.replace(backup, dest)
+                elif os.path.lexists(dest):
+                    dest.unlink()
+            except OSError:
+                pass
+        for tmp, _ in temps:
+            try:
+                if os.path.lexists(tmp):
+                    tmp.unlink()
+            except OSError:
+                pass
+        if made_dir:
+            try:
+                os.rmdir(out_dir)
+            except OSError:
+                pass
+        if isinstance(err, AdapterError):
+            raise
+        raise AdapterError("install_failed")
 
 
 def build(target: str, content_root: Path) -> list[str]:
     spec = TARGETS[target]
-    case_dir = _contained(content_root / spec["case"], content_root, want="dir")
-    html_real = _contained(case_dir / spec["html"], case_dir, want="file")
-    html_rel = html_real.relative_to(case_dir).as_posix()
-
-    out_link = case_dir / spec["out"]
-    if out_link.is_symlink():
-        raise AdapterError("path_outside_root", 2)
-    out_link.mkdir(exist_ok=True)
-    out_dir = _contained(out_link, case_dir, want="dir")
+    # 固定每案資料夾：逐段拒絕 symlink，案資料夾不能指到別案或內容根外。
+    case_dir = walk(content_root, spec["case"], want="dir")
+    walk(case_dir, spec["html"], want="file")
+    out_dir = case_dir / spec["out"]
+    existing_out = walk(case_dir, spec["out"], want="dir-or-missing")  # 先不建立，成功才建
 
     files, css, rewrites = font_plan(spec)
     with tempfile.TemporaryDirectory(prefix="jcv-live-build-") as tmp:
         job = {
             "case_root": str(case_dir),
-            "html": html_rel,
+            "html": spec["html"],
             "out_dir": tmp,
             "viewport": spec["viewport"],
             "device_scale_factor": 2,
@@ -433,19 +520,22 @@ def build(target: str, content_root: Path) -> list[str]:
         names = result.get("pngs") or []
         if len(names) != spec["expected"] or (spec["pdf"] and result.get("pdf") != spec["pdf"]):
             raise AdapterError("render_failed")
-        staged: list[tuple[Path, Path]] = []
+        staged: list[tuple[Path, str]] = []
         for name in names:
             src = Path(tmp) / name
             if Path(name).name != name or not src.is_file() or png_size(src) != tuple(spec["png_size"]):
                 raise AdapterError("render_failed", 1, f"bad png {name}")
-            staged.append((src, out_dir / name))
+            staged.append((src, name))
         if spec["pdf"]:
             src = Path(tmp) / spec["pdf"]
             if not src.is_file() or pdf_pages(src) != spec["expected"]:
-                raise AdapterError("render_failed", 1, "bad pdf")
-            staged.append((src, out_dir / spec["pdf"]))
-        install(staged)
-    return [(Path(spec["case"]) / spec["out"] / dest.name).as_posix() for _, dest in staged]
+                raise AdapterError("page_count_mismatch", 1, "pdf pages")
+            staged.append((src, spec["pdf"]))
+        # renderer 跑完再核一次：期間輸出位置不得被換成連結。
+        if walk(case_dir, spec["out"], want="dir-or-missing") is None and existing_out is not None:
+            raise AdapterError("output_blocked")
+        install(staged, out_dir, create_dir=existing_out is None and not os.path.lexists(out_dir))
+    return [(Path(spec["case"]) / spec["out"] / name).as_posix() for _, name in staged]
 
 
 def respond(obj: dict, code: int) -> int:

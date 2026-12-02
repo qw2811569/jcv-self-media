@@ -94,7 +94,7 @@ class InitLiveTests(unittest.TestCase):
             self.assertEqual(f["source_path"], f["live_path"])
 
     def test_init_push_sync_undo_and_refusals(self):
-        rc, out = self.init(None, "--push-remote", str(self.remote), "--receipt", str(self.base / "receipt.json"), "--expect-sha", self.sha)
+        rc, out = self.init(None, "--test-bare-remote", str(self.remote), "--receipt", str(self.base / "receipt.json"), "--expect-sha", self.sha)
         self.assertEqual(rc, 0, out)
         receipt = json.loads((self.base / "receipt.json").read_text())
         self.assertEqual(receipt["source_main"], self.sha)
@@ -111,10 +111,10 @@ class InitLiveTests(unittest.TestCase):
         report = self.root / "stock-reports/2026-07-19-wafer-silicon-sector/report.html"
         report.write_text("<html>wafer v2</html>", encoding="utf-8")
         sh("git", "commit", "-qam", "edit title", cwd=self.root)
-        rc, v = run_init("verify", "--content-root", str(self.root), "--remote", str(self.remote))
+        rc, v = run_init("verify", "--content-root", str(self.root), "--source-repo", str(self.src), "--remote", str(self.remote))
         self.assertEqual((rc, v["push"]), (0, "fast-forward"), v)
         sh("git", "push", "-q", str(self.remote), "live:live", cwd=self.root)
-        rc, v = run_init("verify", "--content-root", str(self.root), "--remote", str(self.remote))
+        rc, v = run_init("verify", "--content-root", str(self.root), "--source-repo", str(self.src), "--remote", str(self.remote))
         self.assertEqual(v["push"], "up-to-date")
 
         # 取回前一版
@@ -128,7 +128,7 @@ class InitLiveTests(unittest.TestCase):
 
         # 換一個空根但遠端已有 live → 拒絕，遠端 live 不變
         before = sh("git", "rev-parse", "refs/heads/live", cwd=self.remote)
-        rc, out3 = self.init(self.base / "other-root", "--push-remote", str(self.remote))
+        rc, out3 = self.init(self.base / "other-root", "--test-bare-remote", str(self.remote))
         self.assertEqual((rc, out3["error"]), (1, "remote_live_exists"))
         self.assertFalse((self.base / "other-root").exists())
         self.assertEqual(sh("git", "rev-parse", "refs/heads/live", cwd=self.remote), before)
@@ -142,7 +142,7 @@ class InitLiveTests(unittest.TestCase):
         self.assertEqual(sh("git", "rev-parse", "main", cwd=self.src), self.sha)
 
     def test_diverged_remote_detected(self):
-        rc, out = self.init(None, "--push-remote", str(self.remote))
+        rc, out = self.init(None, "--test-bare-remote", str(self.remote))
         self.assertEqual(rc, 0, out)
         other = self.base / "other-clone"
         sh("git", "clone", "-q", "-b", "live", str(self.remote), str(other))
@@ -151,7 +151,7 @@ class InitLiveTests(unittest.TestCase):
         sh("git", "push", "-q", "origin", "live", cwd=other)
         (self.root / "LIVE-GUIDE.md").write_text("changed locally\n", encoding="utf-8")
         sh("git", "commit", "-qam", "local edit", cwd=self.root)
-        rc, v = run_init("verify", "--content-root", str(self.root), "--remote", str(self.remote))
+        rc, v = run_init("verify", "--content-root", str(self.root), "--source-repo", str(self.src), "--remote", str(self.remote))
         self.assertEqual((rc, v["error"]), (1, "remote_diverged"))
         p = subprocess.run(["git", "push", str(self.remote), "live:live"], cwd=self.root, capture_output=True, env=ENV)
         self.assertNotEqual(p.returncode, 0, "普通 push 必須被拒")
@@ -176,6 +176,67 @@ class InitLiveTests(unittest.TestCase):
         self.assertEqual(out["error"], "bad_receipt_path")
         rc, out = self.init(self.src / "live")
         self.assertEqual(out["error"], "bad_content_root")
+        rc, out = self.init(None, "--receipt", str(self.src / "receipt.json"))
+        self.assertEqual(out["error"], "bad_receipt_path", "收據不得寫進來源 repo")
+        rc, out = self.init(None, "--receipt", str(TOOL_DIR / "receipt.json"))
+        self.assertEqual(out["error"], "bad_receipt_path", "收據不得寫進工具目錄")
+        self.assertFalse(self.root.exists())
+
+    def test_symlinked_root_or_ancestor_refused(self):
+        target = self.base / "elsewhere"
+        target.mkdir()
+        link = self.base / "link-root"
+        link.symlink_to(target, target_is_directory=True)
+        rc, out = self.init(link)
+        self.assertEqual((rc, out["error"]), (1, "bad_content_root"))
+        rc, out = self.init(link / "self-media")
+        self.assertEqual((rc, out["error"]), (1, "bad_content_root"))
+        self.assertEqual(list(target.iterdir()), [])
+        receipt_link = self.base / "r-link.json"
+        receipt_link.symlink_to(self.base / "r-target.json")
+        rc, out = self.init(None, "--receipt", str(receipt_link))
+        self.assertEqual(out["error"], "bad_receipt_path")
+        self.assertFalse(self.root.exists())
+
+    def test_production_remote_refused(self):
+        for remote in ("https://github.com/qw2811569/jcv-self-media.git", "git@github.com:x/y.git", "relative/path", str(self.src)):
+            rc, out = self.init(None, "--test-bare-remote", remote)
+            self.assertEqual((rc, out["error"]), (1, "test_remote_only"), remote)
+            self.assertFalse(self.root.exists())
+
+    def test_hostile_git_config_does_not_change_first_tree(self):
+        evil = self.base / "evil.gitconfig"
+        evil.write_text("[core]\n\tautocrlf = true\n\teol = crlf\n\thooksPath = /nonexistent\n[filter \"x\"]\n\tclean = sed s/a/b/\n", encoding="utf-8")
+        crlf = self.src / "stock-reports/2026-07-19-wafer-silicon-sector/corpus/crlf.md"
+        crlf.write_bytes(b"line a\r\nline b\n")
+        sh("git", "add", "-A", cwd=self.src)
+        sh("git", "commit", "-qm", "crlf", cwd=self.src)
+        env = dict(ENV, GIT_CONFIG_GLOBAL=str(evil))
+        p = subprocess.run([sys.executable, str(INIT), "init", "--source-repo", str(self.src), "--ref", "main", "--main-ref", "main",
+                            "--content-root", str(self.root)], capture_output=True, env=env)
+        self.assertEqual(p.returncode, 0, p.stdout)
+        rel = "stock-reports/2026-07-19-wafer-silicon-sector/corpus/crlf.md"
+        self.assertEqual(sh("git", "rev-parse", f"HEAD:{rel}", cwd=self.root), sh("git", "rev-parse", f"main:{rel}", cwd=self.src))
+        self.assertEqual((self.root / rel).read_bytes(), b"line a\r\nline b\n")
+
+    def test_verify_rejects_tampered_root_but_accepts_later_edits(self):
+        rc, out = self.init()
+        self.assertEqual(rc, 0, out)
+        verify = lambda: run_init("verify", "--content-root", str(self.root), "--source-repo", str(self.src))
+        (self.root / "LIVE-GUIDE.md").write_text("edited later\n", encoding="utf-8")
+        sh("git", "commit", "-qam", "later edit", cwd=self.root)
+        rc, v = verify()
+        self.assertEqual((rc, v.get("root_tree")), (0, "match"), v)
+        # 偽造根提交：同樣的標記、不同內容
+        report = self.root / "stock-reports/2026-07-19-wafer-silicon-sector/report.html"
+        report.write_text("<html>tampered</html>", encoding="utf-8")
+        sh("git", "add", "-A", cwd=self.root)
+        tree = sh("git", "write-tree", cwd=self.root)
+        msg = sh("git", "log", "-1", "--format=%B", out["initial_commit"], cwd=self.root)
+        fake = subprocess.run(["git", "commit-tree", tree, "-F", "-"], cwd=self.root, input=msg.encode(), capture_output=True, env=ENV).stdout.decode().strip()
+        sh("git", "update-ref", "refs/heads/live", fake, cwd=self.root)
+        rc, v = verify()
+        self.assertEqual((rc, v["error"]), (1, "tree_mismatch"))
 
 
 if __name__ == "__main__":

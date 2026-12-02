@@ -38,6 +38,7 @@ FIXED_CODES = {
     "output_blocked",
     "install_failed",
     "internal_error",
+    "resource_missing",
 }
 
 
@@ -150,6 +151,29 @@ class ContractTests(unittest.TestCase):
         self.assert_fail("path_outside_root")
         self.assertEqual(list(target.iterdir()), [])
 
+    def test_case_symlink_to_other_case_inside_root(self):
+        other = self.root / "stock-reports/2026-07-20-ase-3711"
+        (self.root / "stock-reports/2026-07-22-innolux-3481").symlink_to(other, target_is_directory=True)
+        self.assert_fail("path_outside_root", self.req(target="innolux-3481-report"))
+
+    def test_symlinked_intermediate_dir(self):
+        real = self.root / "real-stock"
+        (self.root / "stock-reports").rename(real)
+        (self.root / "stock-reports").symlink_to(real, target_is_directory=True)
+        self.assert_fail("path_outside_root")
+
+    def test_content_root_via_symlink_or_dotdot(self):
+        link = self.base / "root-link"
+        link.symlink_to(self.root, target_is_directory=True)
+        self.assert_fail("bad_content_root", self.req(content_root=str(link)))
+        self.assert_fail("bad_content_root", self.req(content_root=str(self.root / ".." / "self-media")))
+
+    def test_exports_is_file(self):
+        exports = self.root / "stock-reports/2026-07-20-ase-3711/exports"
+        exports.rmdir()
+        exports.write_text("x", encoding="utf-8")
+        self.assert_fail("output_blocked")
+
     def test_toolchain_missing_is_reported(self):
         env = dict(os.environ, JCV_LIVE_NODE=str(self.base / "no-node"))
         self.assert_fail("toolchain_missing", env=env)
@@ -181,3 +205,96 @@ class ContractTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class InstallTests(unittest.TestCase):
+    """install() 的整批換檔與還原：用受控的 os.replace 失敗，不碰真服務。"""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory(prefix="jcv-live-install-")
+        base = Path(self.tmp.name).resolve()
+        self.src = base / "staged"
+        self.src.mkdir()
+        self.out = base / "case" / "exports"
+        self.staged = []
+        for i in range(3):
+            f = self.src / f"page-0{i + 1}.png"
+            f.write_bytes(f"new{i}".encode())
+            self.staged.append((f, f.name))
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def listing(self):
+        return {p.name: p.read_bytes() for p in self.out.iterdir()} if self.out.exists() else None
+
+    def fail_on(self, n):
+        real = os.replace
+        calls = {"n": 0}
+
+        def flaky(a, b):
+            calls["n"] += 1
+            if calls["n"] == n:
+                raise OSError("injected")
+            return real(a, b)
+
+        return flaky
+
+    def test_success_replaces_all_and_leaves_no_temp(self):
+        self.out.mkdir(parents=True)
+        (self.out / "page-01.png").write_bytes(b"old0")
+        adapter.install(self.staged, self.out, create_dir=False)
+        self.assertEqual(self.listing(), {"page-01.png": b"new0", "page-02.png": b"new1", "page-03.png": b"new2"})
+
+    def test_second_replace_failure_restores_old_files(self):
+        self.out.mkdir(parents=True)
+        for i in range(3):
+            (self.out / f"page-0{i + 1}.png").write_bytes(f"old{i}".encode())
+        before = self.listing()
+        from unittest import mock
+        # 呼叫順序：dest→bak、tmp→dest（第 1 檔），dest→bak（第 2 檔）…；第 4 次是第 2 檔換上。
+        with mock.patch.object(adapter.os, "replace", self.fail_on(4)):
+            with self.assertRaises(adapter.AdapterError) as cm:
+                adapter.install(self.staged, self.out, create_dir=False)
+        self.assertEqual(cm.exception.code, "install_failed")
+        self.assertEqual(self.listing(), before)
+
+    def test_failure_with_new_dir_removes_dir(self):
+        from unittest import mock
+        with mock.patch.object(adapter.os, "replace", self.fail_on(2)):
+            with self.assertRaises(adapter.AdapterError):
+                adapter.install(self.staged, self.out, create_dir=True)
+        self.assertFalse(self.out.exists())
+
+    def test_partial_old_and_new_files_rollback(self):
+        self.out.mkdir(parents=True)
+        (self.out / "page-02.png").write_bytes(b"old1")
+        from unittest import mock
+        with mock.patch.object(adapter.os, "replace", self.fail_on(4)):
+            with self.assertRaises(adapter.AdapterError):
+                adapter.install(self.staged, self.out, create_dir=False)
+        self.assertEqual(self.listing(), {"page-02.png": b"old1"})
+
+    def test_symlink_destination_blocked(self):
+        self.out.mkdir(parents=True)
+        victim = self.out.parent / "victim.txt"
+        victim.write_bytes(b"keep")
+        (self.out / "page-02.png").symlink_to(victim)
+        with self.assertRaises(adapter.AdapterError) as cm:
+            adapter.install(self.staged, self.out, create_dir=False)
+        self.assertEqual(cm.exception.code, "output_blocked")
+        self.assertEqual(victim.read_bytes(), b"keep")
+        self.assertEqual(sorted(p.name for p in self.out.iterdir()), ["page-02.png"])
+
+    def test_temp_is_exclusive_and_does_not_follow_links(self):
+        self.out.mkdir(parents=True)
+        victim = self.out.parent / "victim.txt"
+        victim.write_bytes(b"keep")
+        from unittest import mock
+        tokens = iter(["aaaa", "aaaa", "bbbb"])
+        planted = self.out / f"{adapter.TMP_PREFIX}aaaa-page-01.png"
+        planted.symlink_to(victim)
+        with mock.patch.object(adapter.secrets, "token_hex", lambda n: next(tokens)):
+            tmp = adapter._exclusive_copy(self.staged[0][0], self.out, "page-01.png")
+        self.assertEqual(tmp.name, f"{adapter.TMP_PREFIX}bbbb-page-01.png")
+        self.assertEqual(victim.read_bytes(), b"keep")

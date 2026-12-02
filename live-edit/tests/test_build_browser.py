@@ -110,33 +110,92 @@ class BrowserBuildTests(unittest.TestCase):
         self.assertEqual(snapshot(self.root, arts), before, "失敗不得改動舊成品")
         report.write_text(original, encoding="utf-8")
 
-    def test_4_external_and_cross_case_refs_not_loaded(self):
-        report = self.root / ASE / "report.html"
-        original = report.read_text(encoding="utf-8")
-        probe = (
-            '<img src="https://example.invalid/x.png"><img src="../2026-07-19-wafer-silicon-sector/assets/wafer-1.jpg">'
-            '<img src="file:///etc/hosts"><link rel="stylesheet" href="http://127.0.0.1:18080/x.css">'
-        )
-        report.write_text(original.replace("<body>", "<body>" + probe, 1), encoding="utf-8")
-        files, css, rewrites = adapter.font_plan(adapter.TARGETS["ase-3711-report"])
+    def assert_fails_unchanged(self, target, code, arts):
+        before = snapshot(self.root, arts)
+        rc, out, err = build(self.root, target)
+        self.assertNotEqual(rc, 0)
+        self.assertEqual(out, {"ok": False, "error": code}, err)
+        self.assertEqual(snapshot(self.root, arts), before, "失敗不得改動舊成品")
+        return err
+
+    def edit(self, rel, fn):
+        p = self.root / rel
+        original = p.read_bytes()
+        p.write_bytes(fn(original))
+        return lambda: p.write_bytes(original)
+
+    def test_4_external_and_cross_case_refs_fail(self):
+        arts = self.check_success("ase-3711-report")
+        probes = {
+            "external": '<img src="https://example.invalid/x.png">',
+            "loopback": '<link rel="stylesheet" href="http://127.0.0.1:18080/x.css">',
+            "cross-case": '<img src="../2026-07-19-wafer-silicon-sector/assets/wafer-1.jpg">',
+        }
+        for label, probe in probes.items():
+            with self.subTest(label):
+                restore = self.edit(f"{ASE}/report.html", lambda b: b.replace(b"<body>", b"<body>" + probe.encode(), 1))
+                try:
+                    self.assert_fails_unchanged("ase-3711-report", "resource_missing", arts)
+                finally:
+                    restore()
+
+    def test_5_missing_or_corrupt_asset_fails(self):
+        arts = self.check_success("ase-3711-report")
+        asset = self.root / ASE / "assets/wafer-1.jpg"
+        data = asset.read_bytes()
+        try:
+            asset.write_bytes(b"not a jpeg")
+            err = self.assert_fails_unchanged("ase-3711-report", "resource_missing", arts)
+            self.assertIn("image", err)
+            asset.unlink()
+            self.assert_fails_unchanged("ase-3711-report", "resource_missing", arts)
+        finally:
+            asset.write_bytes(data)
+
+    def test_6_extra_print_page_fails_vector_pdf(self):
+        arts = self.check_success("wafer-report")
+        # 螢幕上仍是 12 個 .page，但列印版會多一頁：完整 PDF 不是 12 頁就失敗，不能先截頁再計數。
+        restore = self.edit(f"{WAFER}/report.html", lambda b: b.replace(b"</body>", b'<div style="height:2400px">tail</div></body>', 1))
+        try:
+            self.assert_fails_unchanged("wafer-report", "page_count_mismatch", arts)
+        finally:
+            restore()
+        self.check_success("wafer-report")
+
+    def test_7_extra_page_and_missing_font_weight(self):
+        arts = self.check_success("wafer-social")
+        restore = self.edit(f"{WAFER}/social/post.html", lambda b: b.replace(b"</body>", b'<div class="card">extra</div></body>', 1))
+        try:
+            self.assert_fails_unchanged("wafer-social", "page_count_mismatch", arts)
+        finally:
+            restore()
+        spec = adapter.TARGETS["wafer-social"]
+        files, css, rewrites = adapter.font_plan(spec)
         with tempfile.TemporaryDirectory() as out_dir:
             job = {
-                "case_root": str(self.root / ASE), "html": "report.html", "out_dir": out_dir,
-                "viewport": adapter.REPORT_VIEWPORT, "device_scale_factor": 1, "selector": ".page",
-                "expected_count": 12, "png_prefix": "page-", "png_naming": "pad2", "pdf_name": None,
-                "checks": [], "font_loads": [], "font_required": [], "font_files": files,
-                "google_css": css, "html_rewrites": rewrites,
+                "case_root": str(self.root / WAFER), "html": "social/post.html", "out_dir": out_dir,
+                "viewport": spec["viewport"], "device_scale_factor": 1, "selector": ".card",
+                "expected_count": 5, "png_prefix": "post-", "png_naming": "zero-prefix", "pdf_name": None,
+                "checks": [], "font_loads": spec["font_loads"], "font_required": ['900 20px "PlexMono"'],
+                "font_files": files, "google_css": css, "html_rewrites": rewrites,
             }
-            node = adapter.find_node()
-            proc = subprocess.run([node, str(adapter.RENDERER)], input=json.dumps(job).encode(), capture_output=True, cwd=str(TOOL_DIR), timeout=300)
-            result = json.loads(proc.stdout.decode().strip().splitlines()[-1])
-        report.write_text(original, encoding="utf-8")
-        self.assertTrue(result["ok"], result)
-        blocked = " ".join(result["blocked"])
-        self.assertIn("external:https://example.invalid", blocked)
-        self.assertIn("external:http://127.0.0.1:18080", blocked)
-        # ../ 被瀏覽器正規化後只能落在本案資料夾內，找不到就 404，不會讀到別案的檔。
-        self.assertIn("2026-07-19-wafer-silicon-sector/assets/wafer-1.jpg", blocked)
+            proc = subprocess.run([adapter.find_node(), str(adapter.RENDERER)], input=json.dumps(job).encode(),
+                                  capture_output=True, cwd=str(TOOL_DIR), timeout=300)
+        result = json.loads(proc.stdout.decode().strip().splitlines()[-1])
+        self.assertEqual(result, {"ok": False, "error": "font_missing"}, "PlexMono 只有 400，要求 900 必須失敗")
+
+    def test_8_failure_does_not_create_output_dir(self):
+        exports = self.root / ASE / "exports"
+        moved = self.root / "exports-moved"
+        exports.rename(moved)
+        restore = self.edit(f"{ASE}/report.html", lambda b: b.replace(b"assets/wafer-2.png", b"assets/nope.png"))
+        try:
+            rc, out, _ = build(self.root, "ase-3711-report")
+            self.assertEqual(out, {"ok": False, "error": "resource_missing"})
+            self.assertFalse(exports.exists())
+        finally:
+            restore()
+            moved.rename(exports)
 
 
 if __name__ == "__main__":

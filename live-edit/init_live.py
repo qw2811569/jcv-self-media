@@ -3,14 +3,17 @@
 
 子命令：
   plan   列出「釘住的 main SHA + 已追蹤路徑 → live 路徑」，不寫任何檔。
-  init   在不存在（或空的）內容根建立獨立 Git（分支 live、單一根提交），
-         可選 --push-remote 在遠端「沒有 live 時」首推建立 refs/heads/live。
-  verify 檢查既有內容根：分支、根提交標記、遠端 live 是否為本地祖先（可普通 push）。
+  init   在不存在（或空的）內容根建立獨立 Git（分支 live、單一根提交）。不推任何遠端；
+         正式首推交 Ops 日同步（專用 remote、PRIVATE 檢查、一次性 allow_create_live）。
+         --test-bare-remote 只接受本機 bare repo，給隔離測試用。
+  verify 檢查既有內容根：分支、根提交 tree 逐條路徑＋blob 等於來源 SHA 重算結果、
+         遠端 live 是否為本地祖先（只讀查詢）。
   diff   開發端收回用：比對 live 與起版 SHA 在映射路徑上的差異。
 
 不變條件：
   - 只讀來源 repo 的 Git 物件（不 checkout、不改 main、不讀未追蹤檔）。
-  - 內容根已有任何檔、或遠端已有 live：拒絕，不覆蓋、不 force。
+  - 內容根已有任何檔、或（測試）遠端已有 live：拒絕，不覆蓋、不 force。
+  - git 全部在隔離設定下跑（不讀系統／全域設定、不吃 replace、關換行轉換與 hooks）。
   - 先在旁邊的暫存資料夾組好，全部成功才改名成內容根。
 """
 
@@ -24,6 +27,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 TOOL_DIR = Path(__file__).resolve().parent
@@ -34,7 +38,7 @@ BRANCH = "live"
 TRAILER_REPO = "Source-Repo"
 TRAILER_MAIN = "Source-Main"
 TRAILER_MANIFEST = "Live-Manifest"
-GIT_ENV_KEEP = ("PATH", "HOME", "LANG", "TMPDIR")
+TRAILER_GUIDE = "Live-Guide"
 
 
 class InitError(Exception):
@@ -44,17 +48,30 @@ class InitError(Exception):
         self.detail = detail
 
 
+_GIT_HOME = tempfile.mkdtemp(prefix="jcv-live-init-home-")
+
+
 def git(args: list[str], cwd: Path | None = None, input_bytes: bytes | None = None, check: bool = True) -> subprocess.CompletedProcess:
-    env = {k: os.environ[k] for k in GIT_ENV_KEEP if k in os.environ}
+    """隔離的 git：不讀系統／全域設定、HOME 指向空資料夾、不吃 replace 物件與屬性檔，
+    關掉換行轉換與 hooks，讓入庫內容只由 blob 決定。"""
+    env = {k: os.environ[k] for k in ("PATH", "LANG", "TMPDIR") if k in os.environ}
     env.update(
+        HOME=_GIT_HOME,
+        XDG_CONFIG_HOME=_GIT_HOME,
         GIT_CONFIG_NOSYSTEM="1",
+        GIT_CONFIG_GLOBAL=os.devnull,
+        GIT_NO_REPLACE_OBJECTS="1",
         GIT_TERMINAL_PROMPT="0",
+        GIT_OPTIONAL_LOCKS="0",
         GIT_AUTHOR_NAME="jcv-live-init",
         GIT_AUTHOR_EMAIL="jcv-live-init@localhost",
         GIT_COMMITTER_NAME="jcv-live-init",
         GIT_COMMITTER_EMAIL="jcv-live-init@localhost",
     )
-    cmd = ["git", "-c", "core.hooksPath=/dev/null", "-c", "core.quotepath=false"]
+    cmd = ["git"]
+    for kv in ("core.hooksPath=/dev/null", "core.quotepath=false", "core.autocrlf=false", "core.safecrlf=false",
+               "core.eol=lf", f"core.attributesFile={os.devnull}", "core.fsmonitor=false", "commit.gpgsign=false"):
+        cmd += ["-c", kv]
     if cwd is not None:
         cmd += ["-C", str(cwd)]
     proc = subprocess.run(cmd + args, input=input_bytes, capture_output=True, env=env, check=False)
@@ -166,32 +183,112 @@ def _inside(child: Path, parent: Path) -> bool:
         return False
 
 
+def _real(p: Path) -> Path:
+    return Path(os.path.realpath(p))
+
+
+def _lexical(value: str, code: str) -> Path:
+    """取絕對路徑但不解開連結；路徑本身是 symlink、或最近的既有上層含連結就拒絕。"""
+    p = Path(os.path.expanduser(value))
+    if not p.is_absolute() or "\x00" in value:
+        raise InitError(code, "要絕對路徑")
+    p = Path(os.path.normpath(p))
+    if os.path.islink(p):
+        raise InitError(code, f"{p} 是 symlink")
+    anc = p.parent
+    while not os.path.lexists(anc):
+        anc = anc.parent
+    if _real(anc) != anc:
+        raise InitError(code, f"{anc} 經過 symlink（實際是 {_real(anc)}）")
+    return p
+
+
+def _no_overlap(p: Path, others: dict[str, Path], code: str) -> None:
+    rp = _real(p)
+    for label, o in others.items():
+        ro = _real(o)
+        if _inside(rp, ro) or _inside(ro, rp):
+            raise InitError(code, f"{p} 與{label} {o} 重疊")
+
+
+def guide_blob() -> tuple[bytes, str]:
+    data = GUIDE_SRC.read_bytes()
+    oid = git(["hash-object", "--no-filters", "--stdin"], input_bytes=data).stdout.decode().strip()
+    return data, oid
+
+
+def expected_tree(repo: Path, sha: str) -> tuple[dict, dict[str, str], str]:
+    """由固定來源 SHA＋受信任 manifest＋受信任 guide 算出首版 tree 應有的 {路徑: blob}。"""
+    p = plan(repo, sha)
+    _, gid = guide_blob()
+    want = {f["live_path"]: f["blob"] for f in p["files"]}
+    want[GUIDE_NAME] = gid
+    return p, want, gid
+
+
+def tree_map(cwd: Path, rev: str) -> dict[str, str]:
+    out = git(["ls-tree", "-r", "-z", "--full-tree", rev], cwd=cwd).stdout
+    found: dict[str, str] = {}
+    for entry in out.split(b"\0"):
+        if not entry:
+            continue
+        meta, path = entry.split(b"\t", 1)
+        mode, otype, oid = meta.decode().split()
+        if mode != "100644" or otype != "blob":
+            raise InitError("tree_mismatch", f"{path.decode()} mode {mode}")
+        found[path.decode("utf-8")] = oid
+    return found
+
+
+def compare_tree(found: dict[str, str], want: dict[str, str]) -> None:
+    if found == want:
+        return
+    extra = sorted(set(found) - set(want))[:3]
+    missing = sorted(set(want) - set(found))[:3]
+    changed = sorted(k for k in set(found) & set(want) if found[k] != want[k])[:3]
+    raise InitError("tree_mismatch", f"extra={extra} missing={missing} changed={changed}")
+
+
+def is_local_bare(remote: str) -> Path:
+    """只接受本機 bare repo 的絕對路徑（隔離測試用）；URL、host:path 一律拒絕。"""
+    if "://" in remote or re.match(r"^[^/]+:", remote) or not os.path.isabs(remote):
+        raise InitError("test_remote_only", "init 不推正式遠端；正式首推交 Ops 日同步")
+    p = Path(remote)
+    if not p.is_dir() or git(["rev-parse", "--is-bare-repository"], cwd=p, check=False).stdout.decode().strip() != "true":
+        raise InitError("test_remote_only", "不是本機 bare repo")
+    return p
+
+
 def cmd_init(args) -> dict:
-    repo = Path(args.source_repo).resolve(strict=True)
-    root = Path(args.content_root).expanduser()
-    if not root.is_absolute():
-        raise InitError("bad_content_root", "要絕對路徑")
-    root = root.resolve()
-    if _inside(root, repo) or _inside(repo, root) or _inside(root, TOOL_DIR.parent) or _inside(TOOL_DIR.parent, root):
-        raise InitError("bad_content_root", "內容根不得與來源 repo／工具目錄重疊")
-    if root.is_symlink() or (root.exists() and (not root.is_dir() or any(root.iterdir()))):
+    repo = _real(Path(args.source_repo))
+    if not repo.is_dir():
+        raise InitError("bad_source_repo")
+    tool_repo = _real(TOOL_DIR.parent)
+    root = _lexical(args.content_root, "bad_content_root")
+    _no_overlap(root, {"來源 repo": repo, "工具目錄": tool_repo}, "bad_content_root")
+    if os.path.lexists(root) and (not root.is_dir() or any(root.iterdir())):
         raise InitError("content_root_not_empty", f"{root} 已有內容；不覆蓋。要重來請先改名保留（見 HA-OPERATIONS.md）")
-    receipt_path = Path(args.receipt).resolve() if args.receipt else None
-    if receipt_path and _inside(receipt_path, root):
-        raise InitError("bad_receipt_path", "收據不得寫進內容根")
+    receipt_path = None
+    if args.receipt:
+        receipt_path = _lexical(args.receipt, "bad_receipt_path")
+        _no_overlap(receipt_path, {"來源 repo": repo, "工具目錄": tool_repo, "內容根": root}, "bad_receipt_path")
+        if os.path.lexists(receipt_path):
+            raise InitError("bad_receipt_path", "收據檔已存在；不覆蓋")
 
     sha = resolve_source(repo, args.ref, args.main_ref)
     if args.expect_sha and sha != args.expect_sha:
         raise InitError("sha_mismatch", f"{args.ref} = {sha}，不是 {args.expect_sha}")
-    if args.push_remote:
-        existing = remote_live(args.push_remote)
-        if existing:
-            raise InitError("remote_live_exists", f"遠端已有 live（{existing[:12]}）；不覆蓋、不假定可重建，交 HA 處理")
-    p = plan(repo, sha)
+    test_remote = is_local_bare(args.test_bare_remote) if args.test_bare_remote else None
+    if test_remote is not None:
+        _no_overlap(test_remote, {"內容根": root}, "test_remote_only")
+        if remote_live(str(test_remote)):
+            raise InitError("remote_live_exists", "測試遠端已有 live；不覆蓋")
+    p, want, gid = expected_tree(repo, sha)
+    guide_data, _ = guide_blob()
 
     root.parent.mkdir(parents=True, exist_ok=True)
     stage = root.parent / f".{root.name}.init-{os.getpid()}"
-    if stage.exists():
+    if os.path.lexists(stage):
         raise InitError("stage_exists", str(stage))
     try:
         stage.mkdir()
@@ -213,24 +310,33 @@ def cmd_init(args) -> dict:
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_bytes(data)
             os.chmod(dest, 0o644)
-        shutil.copyfile(GUIDE_SRC, stage / GUIDE_NAME)
+        (stage / GUIDE_NAME).write_bytes(guide_data)
         os.chmod(stage / GUIDE_NAME, 0o644)
-        git(["add", "-A", "--", "."], cwd=stage)
+        # 不用 git add（會套 filter／換行設定）：以 --no-filters 寫入原始 bytes，核對 blob 等於來源，
+        # 再用已知 blob 直接組 index／tree，首版內容只由來源 SHA 的 blob 與受信任 guide 決定。
+        paths = sorted(want)
+        hashed = git(["hash-object", "-w", "--no-filters", "--stdin-paths"], cwd=stage,
+                     input_bytes="".join(f"{x}\n" for x in paths).encode()).stdout.decode().split()
+        got = dict(zip(paths, hashed))
+        compare_tree(got, want)
+        index_info = "".join(f"100644 {want[x]}\t{x}\0" for x in paths).encode()
+        git(["update-index", "-z", "--add", "--index-info"], cwd=stage, input_bytes=index_info)
+        tree = git(["write-tree"], cwd=stage).stdout.decode().strip()
         msg = (
             "live: 自 self-media main 起版\n\n"
             f"{TRAILER_REPO}: self-media\n"
             f"{TRAILER_MAIN}: {sha}\n"
             f"{TRAILER_MANIFEST}: v{p['manifest_version']} sha256:{p['manifest_sha256']}\n"
+            f"{TRAILER_GUIDE}: {gid}\n"
             f"Files: {p['file_count']}\n"
         )
-        git(["commit", "-q", "--no-verify", "-m", msg], cwd=stage)
-        head = git(["rev-parse", "HEAD"], cwd=stage).stdout.decode().strip()
-        tracked = git(["ls-files", "-z"], cwd=stage).stdout.decode().split("\0")
-        tracked = sorted(t for t in tracked if t)
-        expected = sorted([f["live_path"] for f in p["files"]] + [GUIDE_NAME])
-        if tracked != expected:
-            raise InitError("verify_failed", "提交內容與清單不符")
-        if root.exists():
+        head = git(["commit-tree", tree, "-F", "-"], cwd=stage, input_bytes=msg.encode()).stdout.decode().strip()
+        git(["update-ref", f"refs/heads/{BRANCH}", head], cwd=stage)
+        git(["update-index", "-q", "--refresh"], cwd=stage, check=False)
+        compare_tree(tree_map(stage, head), want)
+        if git(["status", "--porcelain", "-z", "--untracked-files=all"], cwd=stage).stdout:
+            raise InitError("verify_failed", "工作樹與首版提交不符")
+        if os.path.lexists(root):
             root.rmdir()
         os.rename(stage, root)
     except BaseException:
@@ -238,10 +344,10 @@ def cmd_init(args) -> dict:
         raise
 
     pushed = None
-    if args.push_remote:
-        # 首推只建立 live；遠端若在這段時間被別人建了，普通 push 會被拒，不 force。
-        git(["push", "--porcelain", args.push_remote, f"refs/heads/{BRANCH}:refs/heads/{BRANCH}"], cwd=root)
-        pushed = remote_live(args.push_remote)
+    if test_remote is not None:
+        # 只給隔離測試：本機 bare repo、遠端沒有 live 才建立；普通 push，不 force。
+        git(["push", "--porcelain", str(test_remote), f"refs/heads/{BRANCH}:refs/heads/{BRANCH}"], cwd=root)
+        pushed = remote_live(str(test_remote))
         if pushed != head:
             raise InitError("push_verify_failed")
     receipt = {
@@ -250,12 +356,16 @@ def cmd_init(args) -> dict:
         "content_root": str(root),
         "branch": BRANCH,
         "initial_commit": head,
-        "pushed_remote_live": pushed,
-        **{k: v for k, v in p.items()},
+        "initial_tree": tree,
+        "guide_blob": gid,
+        "pushed_test_remote_live": pushed,
+        **p,
     }
     if receipt_path:
         receipt_path.parent.mkdir(parents=True, exist_ok=True)
-        receipt_path.write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        fd = os.open(receipt_path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_NOFOLLOW", 0), 0o644)
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            fh.write(json.dumps(receipt, ensure_ascii=False, indent=2) + "\n")
     return receipt
 
 
@@ -272,46 +382,56 @@ def root_trailers(cwd: Path, ref: str) -> dict:
     return {"root": roots[0], **found}
 
 
+def check_root(t: dict, cwd: Path, source_repo: Path) -> str:
+    """根提交：標記齊、manifest 與 guide 是這版受信任的，tree 的每條路徑與 blob 等於從來源 SHA 重算的結果。
+    只核根提交，之後的合法改稿不影響。"""
+    sha = t.get(TRAILER_MAIN, "")
+    if t.get(TRAILER_REPO) != "self-media" or not re.fullmatch(r"[0-9a-f]{40}", sha):
+        raise InitError("bad_root_commit")
+    _, manifest_hash = load_manifest()
+    if t.get(TRAILER_MANIFEST, "") != f"v1 sha256:{manifest_hash}":
+        raise InitError("manifest_changed", "起版用的 manifest 與這版工具不同；用起版當時的工具版本核對")
+    p, want, gid = expected_tree(source_repo, sha)
+    if t.get(TRAILER_GUIDE) != gid:
+        raise InitError("guide_changed", "起版用的 LIVE-GUIDE 與這版工具不同；用起版當時的工具版本核對")
+    compare_tree(tree_map(cwd, t["root"]), want)
+    return sha
+
+
 def cmd_verify(args) -> dict:
-    root = Path(args.content_root).resolve(strict=True)
-    if not (root / ".git").is_dir():
+    root = _real(Path(args.content_root))
+    if not (root / ".git").is_dir() or (root / ".git").is_symlink():
         raise InitError("not_live_repo")
     branch = git(["symbolic-ref", "--short", "HEAD"], cwd=root).stdout.decode().strip()
     if branch != BRANCH:
         raise InitError("wrong_branch", branch)
     t = root_trailers(root, "HEAD")
-    if t.get(TRAILER_REPO) != "self-media" or not re.fullmatch(r"[0-9a-f]{40}", t.get(TRAILER_MAIN, "")):
-        raise InitError("bad_root_commit")
+    sha = check_root(t, root, _real(Path(args.source_repo)))
     head = git(["rev-parse", "HEAD"], cwd=root).stdout.decode().strip()
     status = git(["status", "--porcelain", "-z"], cwd=root).stdout
-    result = {"ok": True, "op": "verify", "head": head, "source_main": t[TRAILER_MAIN], "root_commit": t["root"], "dirty": bool(status)}
+    result = {"ok": True, "op": "verify", "head": head, "source_main": sha, "root_commit": t["root"], "root_tree": "match", "dirty": bool(status)}
     if args.remote:
         remote = remote_live(args.remote)
         result["remote_live"] = remote
         if remote is None:
-            result["push"] = "create"  # 遠端沒有 live：首推會建立分支
+            result["push"] = "create"  # 遠端沒有 live：由 Ops 日同步（allow_create_live 一次）建立
         elif remote == head:
             result["push"] = "up-to-date"
         else:
             git(["fetch", "-q", "--no-tags", args.remote, f"+refs/heads/{BRANCH}:refs/jcv-live-check/remote"], cwd=root)
-            if git(["merge-base", "--is-ancestor", "refs/jcv-live-check/remote", "HEAD"], cwd=root, check=False).returncode == 0:
+            try:
+                if git(["merge-base", "--is-ancestor", "refs/jcv-live-check/remote", "HEAD"], cwd=root, check=False).returncode != 0:
+                    raise InitError("remote_diverged", "遠端 live 不是本地祖先；保留本地提交，交 HA 處理")
                 result["push"] = "fast-forward"
-            else:
+            finally:
                 git(["update-ref", "-d", "refs/jcv-live-check/remote"], cwd=root, check=False)
-                raise InitError("remote_diverged", "遠端 live 不是本地祖先；保留本地提交，交 HA 處理")
-            git(["update-ref", "-d", "refs/jcv-live-check/remote"], cwd=root, check=False)
     return result
 
 
 def cmd_diff(args) -> dict:
     repo = Path(args.source_repo).resolve(strict=True)
     t = root_trailers(repo, args.live_ref)
-    sha = t.get(TRAILER_MAIN)
-    if t.get(TRAILER_REPO) != "self-media" or not sha:
-        raise InitError("bad_root_commit")
-    manifest, manifest_hash = load_manifest()
-    if not t.get(TRAILER_MANIFEST, "").endswith(manifest_hash):
-        raise InitError("manifest_changed", "起版用的 manifest 與現在的不同；用起版當時的 live-edit/manifest.json 重跑")
+    sha = check_root(t, repo, repo)
     mapped = {f["live_path"]: f for f in plan(repo, sha)["files"]}
     out = git(["ls-tree", "-r", "-z", "--full-tree", args.live_ref], cwd=repo).stdout
     live = {}
@@ -340,10 +460,11 @@ def main(argv: list[str]) -> int:
     b.add_argument("--expect-sha", help="HA 釘住的 SHA；跟 --ref 解出來的不同就停")
     b.add_argument("--content-root", required=True)
     b.add_argument("--receipt")
-    b.add_argument("--push-remote", help="遠端（URL 或本機 bare repo 路徑）；只在遠端沒有 live 時首推建立")
+    b.add_argument("--test-bare-remote", help="只給隔離測試：本機 bare repo 絕對路徑；正式首推一律交 Ops 日同步")
     c = sub.add_parser("verify")
     c.add_argument("--content-root", required=True)
-    c.add_argument("--remote")
+    c.add_argument("--source-repo", required=True, help="核對根提交用；只讀 Git 物件")
+    c.add_argument("--remote", help="只讀查詢遠端 live（ls-remote／fetch），不推")
     d = sub.add_parser("diff")
     d.add_argument("--source-repo", required=True)
     d.add_argument("--live-ref", required=True, help="來源 repo 裡的 live ref，例如 origin/live")

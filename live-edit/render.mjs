@@ -67,6 +67,10 @@ async function main() {
   const rewrites = (job.html_rewrites || []).map(([pattern, repl]) => [new RegExp(pattern, 'g'), repl])
   const googleCss = job.google_css || null
   const blocked = []
+  const assertNoBlocked = () => {
+    const real = blocked.filter((b) => !/favicon\.ico$/.test(b))
+    if (real.length) throw new JobError('resource_missing', [...new Set(real)].slice(0, 5).join(' | '))
+  }
 
   const browser = await chromium.launch({
     args: ['--proxy-server=http://127.0.0.1:9', '--proxy-bypass-list=<-loopback>', '--disable-background-networking'],
@@ -146,12 +150,60 @@ async function main() {
     }, job.font_loads || [])
     await page.waitForTimeout(job.settle_ms || 400)
 
+    // 必要資源：同案資料夾內找不到、被擋的外部請求、未知字型 id，一律算失敗，不出缺圖成品。
+    assertNoBlocked()
+
+    // 圖片要真的解碼得出來：<img> 與 CSS 背景圖（含 ::before／::after）。
+    const badImages = await page.evaluate(async () => {
+      const bad = []
+      for (const img of document.images) {
+        try {
+          await img.decode()
+        } catch {
+          bad.push(img.getAttribute('src') || '(img)')
+          continue
+        }
+        if (!img.naturalWidth) bad.push(img.getAttribute('src') || '(img)')
+      }
+      const urls = new Set()
+      for (const el of document.querySelectorAll('*')) {
+        for (const pseudo of [null, '::before', '::after']) {
+          const bg = getComputedStyle(el, pseudo).backgroundImage
+          for (const m of bg.matchAll(/url\(["']?([^"')]+)["']?\)/g)) urls.add(m[1])
+        }
+      }
+      for (const u of urls) {
+        const im = new Image()
+        im.src = u
+        try {
+          await im.decode()
+          if (!im.naturalWidth) bad.push(u)
+        } catch {
+          bad.push(u)
+        }
+      }
+      return bad
+    })
+    if (badImages.length) throw new JobError('resource_missing', `image ${badImages.slice(0, 5).join(' | ')}`)
+
+    // 字型：family 相符、狀態 loaded，而且字重範圍涵蓋需要的字重（不是同 family 有任一 face 就算）。
     const missingFonts = await page.evaluate((faces) => {
+      const toW = (v) => (v === 'normal' ? 400 : v === 'bold' ? 700 : Number(v))
       const missing = []
       for (const f of faces) {
-        const fam = f.replace(/^.*?(["'])(.+)\1.*$/, '$2')
-        const loaded = [...document.fonts].some((ff) => ff.family.replace(/["']/g, '') === fam && ff.status === 'loaded')
-        if (!loaded) missing.push(f)
+        const m = f.match(/^(?:(\d{3}|bold|normal)\s+)?\S+\s+(["'])(.+)\2$/)
+        if (!m) {
+          missing.push(f)
+          continue
+        }
+        const want = toW(m[1] || 'normal')
+        const fam = m[3]
+        const ok = [...document.fonts].some((ff) => {
+          if (ff.family.replace(/["']/g, '') !== fam || ff.status !== 'loaded') return false
+          const [lo, hi = lo] = String(ff.weight).trim().split(/\s+/).map(toW)
+          return lo <= want && want <= hi
+        })
+        if (!ok) missing.push(f)
       }
       return missing
     }, job.font_required || [])
@@ -216,7 +268,6 @@ async function main() {
         height: `${h}px`,
         printBackground: true,
         margin: { top: '0', right: '0', bottom: '0', left: '0' },
-        pageRanges: `1-${pngs.length}`,
       })
       await sheet.close()
       pdf = job.pdf_name
@@ -227,11 +278,12 @@ async function main() {
         height: `${job.viewport.height}px`,
         printBackground: true,
         margin: { top: '0', right: '0', bottom: '0', left: '0' },
-        pageRanges: `1-${nodes.length}`,
       })
       pdf = job.pdf_name
     }
-    finish({ ok: true, pngs, pdf, count: nodes.length, blocked: [...new Set(blocked)].slice(0, 20) })
+    // 列印時才載入的資源也要齊。
+    assertNoBlocked()
+    finish({ ok: true, pngs, pdf, count: nodes.length })
   } finally {
     await browser.close()
   }
