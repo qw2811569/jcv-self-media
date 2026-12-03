@@ -32,7 +32,21 @@ COPY_AS_IS = ('rubric.json', 'rubric-diff.json')
 FIN_RECHECK = {'6781', '2327'}
 R2_OBSERVED = '2026-12-01'
 WITHDRAWN_BASIS = ('RS-52 撤回南亞舊持平情境：Q3 合併營收輸入 917.75 億元與核閱報表 955.97 億元不符，舊 EPS、倍數與合理價'
-                   '不再作為候選估值；歷史原文只留在 directions-diff.json 的 from。是否改估值方法屬本人 O6，本包不改 conditional。')
+                   '不再作為候選估值；歷史原文只留在 directions-diff.json 的 from。')
+# 本人 O6 南亞估值選項裁示（#116 第 1 題選 B）。原件是 HA 代問後回傳的選項，只到「22:1x」，
+# 沒有準確分鐘、秒或裁決 ID，不自造。只裁南亞估值方法，不是全包 ownerRuling／adopted、R9、Q7-B exact 綁定。
+NANYA_O6_RULING = dict(
+    item='O6 南亞（1303）估值選項', choice='1B', ruling='南亞（1303）本期不估（none）',
+    decidedAtTaipei='2026-12-03（星期四）22:1x', precision='只到十分鐘位；沒有準確分鐘、秒或裁決 ID',
+    channel='HA 在本人對話代問，回傳原選項「1B、2A」',
+    source=dict(path='/Volumes/JCV-Projects/tools/prod-requests/jcv-self-media-open-pr-20261203.md',
+                heading='## 本人裁示｜#116 兩題（12/3 22:1x，HA 代問）', lines='25-27',
+                sha256AtRead='6e1986360a754fc3462c3c889c398442db4f5691f2106cae4010d290d991df6d',
+                note='repo 外檔案，HA 之後可能再追加；SHA 是 RS-33 本次讀取時的值'),
+    notCovered=['全包 rubric.ownerRuling／adopted', 'R9', 'Q7-B exact 綁定', '#116 合併、交 P4、啟用續期'])
+NANYA_NONE_REASON = ('本期不估：本人 2026-12-03（星期四）22:1x（台北，HA 代問）就 O6 選 1B。RS-52 已撤回舊持平情境'
+                     '（Q3 合併營收輸入與核閱報表不符），本輪也沒有重建完成的 EPS 窗口、歸母獲利、股數與可比倍數，'
+                     '所以不提供合理價；這不是零元估值。之後有新證據，可再提新估值。')
 
 NO_SOURCE_REASON = ('截至 2026-12-01 本輪沒有取得 2027 續期可用的新原件；不沿用 2026-10-09-c 的舊等級，'
                     '重查入口與命令列在 RS-33-HANDOFF.md 取證清單。')
@@ -392,16 +406,25 @@ def build(p4_repo, output, pass1=PASS1):
             v['reason'] = ('沿用原 method=none；本輪沒有重建 EPS／BVPS 或同窗倍數的原件，'
                            '不臨造估值。')
         if w:
-            v['legacyBasis'] = WITHDRAWN_BASIS
+            if code != '1303':
+                raise SystemExit(f'unexpected RS-52 valuation withdraw for {code}')
+            # 1B：照 P4 none 分支（method、comparable=false、quality=null、reason、sources、validUntil、legacyBasis），
+            # 拿掉 eps／multiple／scenario 待補殼；效期沒有依據，維持 null 讓 gate 照實擋。
+            d['valuation'] = dict(method='none', comparable=False, quality=None, sources=[], validUntil=None,
+                                  legacyBasis=WITHDRAWN_BASIS, reason=NANYA_NONE_REASON)
             src = w['sources'][0]
-            entry.update(status='RS52_WITHDRAW_OLD_SCENARIO_NUMBERS',
+            entry.update(status='OWNER_O6_1B_NONE_THIS_PERIOD_RS52_OLD_SCENARIO_WITHDRAWN',
                          withdraw=dict(file=ref(RS52), rows=[r['field'] for r in rs52['rows']
                                                              if r['code'] == code and r['disposition'] == 'withdraw'],
                                        source=dict(url=src['url'], sha256=src['sha256'], observedAt=src['observedAt'],
                                                    locator=src['location']),
                                        note=w['notes']),
-                         methodChange='沒有改 method：南亞的特殊估值選項屬本人專屬決策（RS-29 O6）。')
-            merge_log.append(dict(pointer=pointer, code=code, source='RS-52 withdraw ×2（valuation、valuation.eps）'))
+                         methodChange=dict(
+                             fromMethod=v['method'], toMethod='none', ownerRuling=NANYA_O6_RULING,
+                             note=('依本人 O6 裁示 1B 改 none。comparable 照 P4 none 分支固定值 false；沒有 EPS、倍數、合理價，'
+                                   '也沒有效期依據，validUntil 維持 null。舊情境數字只在 directions-diff.json 的 from。'),
+                             supersedes='2026-12-01 r2／r3 候選寫的「沒有改 method、維持 conditional」'))
+            merge_log.append(dict(pointer=pointer, code=code, source='RS-52 withdraw ×2（valuation、valuation.eps）＋本人 O6 1B'))
         else:
             entry['status'] = 'NO_NEW_VALUATION_SOURCE_AS_OF_2026-12-01'
         entry['validUntilReason'] = '估值原件與同窗模型本輪未重建；不以 rubric 季底自動展延。'
@@ -446,6 +469,7 @@ def build(p4_repo, output, pass1=PASS1):
                  inputs=dict(pass1Manifest=dict(path=str((PASS1 / 'manifest.json').relative_to(ROOT)), sha256=sha(pass1_manifest_raw), bytes=len(pass1_manifest_raw)), r2Readings=ref(R2), r3Readings=ref(R3), rs52=ref(RS52), rs54=ref(RS54), rs55=ref(RS55),
                              p4BasedOn=dict(commit=P4_COMMIT, path=C_PATH, sha256=C_SHA, bytes=len(c_raw))),
                  merged=merge_log,
+                 ownerRulingsApplied=[dict(pointer='/directions/18/valuation', code='1303', **NANYA_O6_RULING)],
                  rs52Counts=dict(update=sum(r['disposition'] == 'update' for r in rs52['rows']),
                                  withdraw=sum(r['disposition'] == 'withdraw' for r in rs52['rows']),
                                  awaitSource=len(await_rows)),
@@ -469,10 +493,12 @@ def build(p4_repo, output, pass1=PASS1):
                     rs33Inputs=merge['inputs'],
                     copiedUnchangedFromPass1=list(COPY_AS_IS),
                     notProven=['judgment 仍有 null 與空效期，P4 原 schema 與 RS-42 gate 都拒收',
-                               '轉 14、缺 19、漲 19、估值 20、催化 19 欄仍無值；有值欄位中只有 5 組有效期且都早於 2027-01-04',
+                               '轉 14、缺 19、漲 19、催化 19 欄仍無值；估值 18 欄（pe 16、pb 1、conditional 1）數值仍 null，'
+                               '2 欄 none（3491 沿用、1303 本人 O6 裁 1B 本期不估），20 欄估值效期都空；有值欄位中只有 5 組有效期且都早於 2027-01-04',
                                '2882／2883 BVPS 無法從原件驗明同口徑；2327 的 11/30 後兩次重抓都逾時；1303 轉 84.2／84.0 億元差異成因待對帳',
                                '財因子 20 欄全部沒有來源效期',
-                               '沒有本人新裁示、獨立研究審查、P4 採用或發布'],
+                               '本人 2026-12-03（星期四）22:1x 只裁了 O6 的南亞估值選項（1B）；全包 ownerRuling／adopted、R9、'
+                               'Q7-B exact 綁定未裁，也沒有獨立研究審查、P4 採用或發布'],
                     files=[dict(path=n, sha256=sha(blobs[n]), bytes=len(blobs[n])) for n in sorted(blobs)])
     mraw = dump(manifest)
     (output / 'manifest.json').write_bytes(mraw)

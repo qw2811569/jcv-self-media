@@ -1625,27 +1625,13 @@
         }
       },
       "valuation": {
-        "method": "conditional",
-        "comparable": null,
+        "method": "none",
+        "comparable": false,
         "quality": null,
         "sources": [],
         "validUntil": null,
-        "legacyBasis": "RS-52 撤回南亞舊持平情境：Q3 合併營收輸入 917.75 億元與核閱報表 955.97 億元不符，舊 EPS、倍數與合理價不再作為候選估值；歷史原文只留在 directions-diff.json 的 from。是否改估值方法屬本人 O6，本包不改 conditional。",
-        "eps": {
-          "value": null,
-          "window": "待補",
-          "periodEnd": null
-        },
-        "multiple": {
-          "value": null,
-          "sourceTier": "待補"
-        },
-        "scenario": {
-          "name": "待補：不平移舊情境",
-          "assumptions": [
-            "待補"
-          ]
-        }
+        "legacyBasis": "RS-52 撤回南亞舊持平情境：Q3 合併營收輸入 917.75 億元與核閱報表 955.97 億元不符，舊 EPS、倍數與合理價不再作為候選估值；歷史原文只留在 directions-diff.json 的 from。",
+        "reason": "本期不估：本人 2026-12-03（星期四）22:1x（台北，HA 代問）就 O6 選 1B。RS-52 已撤回舊持平情境（Q3 合併營收輸入與核閱報表不符），本輪也沒有重建完成的 EPS 窗口、歸母獲利、股數與可比倍數，所以不提供合理價；這不是零元估值。之後有新證據，可再提新估值。"
       },
       "catalyst": {
         "event": true,

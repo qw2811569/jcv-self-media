@@ -2249,7 +2249,7 @@
     {
       "code": "1303",
       "pointer": "/directions/18/valuation",
-      "status": "RS52_WITHDRAW_OLD_SCENARIO_NUMBERS",
+      "status": "OWNER_O6_1B_NONE_THIS_PERIOD_RS52_OLD_SCENARIO_WITHDRAWN",
       "sources": [],
       "observedAt": null,
       "validUntil": null,
@@ -2275,7 +2275,33 @@
         },
         "note": "舊持平情境的 Q3 合併營收輸入為 917.75 億元，Q3 核閱報表為 955.97 億元，官網簡報自結為 956.0 億元。當期引用應先撤出舊情境的數字，保留歷史試算供回查。 RS 補 能重建 2026H2-2027H1-scenario 窗口的完整 EPS 底稿、歸母獲利與股數／稀釋及重編口徑。 倍數需重驗原依據「早期永豐2027年度15X報導；跨窗口研究採用，不代表350元方法」及窗口可比性。 取得完整模型和官方財報，核對期間、股數及最新申報，再確認來源效期。 原件公開日未定；排 2026-11-24 首次重查，並追下一份具名公告或法說。"
       },
-      "methodChange": "沒有改 method：南亞的特殊估值選項屬本人專屬決策（RS-29 O6）。"
+      "methodChange": {
+        "fromMethod": "conditional",
+        "toMethod": "none",
+        "ownerRuling": {
+          "item": "O6 南亞（1303）估值選項",
+          "choice": "1B",
+          "ruling": "南亞（1303）本期不估（none）",
+          "decidedAtTaipei": "2026-12-03（星期四）22:1x",
+          "precision": "只到十分鐘位；沒有準確分鐘、秒或裁決 ID",
+          "channel": "HA 在本人對話代問，回傳原選項「1B、2A」",
+          "source": {
+            "path": "/Volumes/JCV-Projects/tools/prod-requests/jcv-self-media-open-pr-20261203.md",
+            "heading": "## 本人裁示｜#116 兩題（12/3 22:1x，HA 代問）",
+            "lines": "25-27",
+            "sha256AtRead": "6e1986360a754fc3462c3c889c398442db4f5691f2106cae4010d290d991df6d",
+            "note": "repo 外檔案，HA 之後可能再追加；SHA 是 RS-33 本次讀取時的值"
+          },
+          "notCovered": [
+            "全包 rubric.ownerRuling／adopted",
+            "R9",
+            "Q7-B exact 綁定",
+            "#116 合併、交 P4、啟用續期"
+          ]
+        },
+        "note": "依本人 O6 裁示 1B 改 none。comparable 照 P4 none 分支固定值 false；沒有 EPS、倍數、合理價，也沒有效期依據，validUntil 維持 null。舊情境數字只在 directions-diff.json 的 from。",
+        "supersedes": "2026-12-01 r2／r3 候選寫的「沒有改 method、維持 conditional」"
+      }
     },
     {
       "code": "1303",

@@ -102,13 +102,38 @@
     {
       "pointer": "/directions/18/valuation",
       "code": "1303",
-      "source": "RS-52 withdraw ×2（valuation、valuation.eps）"
+      "source": "RS-52 withdraw ×2（valuation、valuation.eps）＋本人 O6 1B"
     },
     {
       "pointer": "/directions/18/catalyst",
       "code": "1303",
       "source": "RS-54 v2",
       "rs55": "verified"
+    }
+  ],
+  "ownerRulingsApplied": [
+    {
+      "pointer": "/directions/18/valuation",
+      "code": "1303",
+      "item": "O6 南亞（1303）估值選項",
+      "choice": "1B",
+      "ruling": "南亞（1303）本期不估（none）",
+      "decidedAtTaipei": "2026-12-03（星期四）22:1x",
+      "precision": "只到十分鐘位；沒有準確分鐘、秒或裁決 ID",
+      "channel": "HA 在本人對話代問，回傳原選項「1B、2A」",
+      "source": {
+        "path": "/Volumes/JCV-Projects/tools/prod-requests/jcv-self-media-open-pr-20261203.md",
+        "heading": "## 本人裁示｜#116 兩題（12/3 22:1x，HA 代問）",
+        "lines": "25-27",
+        "sha256AtRead": "6e1986360a754fc3462c3c889c398442db4f5691f2106cae4010d290d991df6d",
+        "note": "repo 外檔案，HA 之後可能再追加；SHA 是 RS-33 本次讀取時的值"
+      },
+      "notCovered": [
+        "全包 rubric.ownerRuling／adopted",
+        "R9",
+        "Q7-B exact 綁定",
+        "#116 合併、交 P4、啟用續期"
+      ]
     }
   ],
   "rs52Counts": {
