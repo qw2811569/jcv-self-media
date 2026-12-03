@@ -71,21 +71,124 @@ def minute(value):
     return datetime.fromisoformat(value)
 
 
-def provisional_baseline(stamp, holidays):
-    when = minute(stamp)
-    day = when.date()
-    clock = (when.hour, when.minute)
-    note = None
-    if day.weekday() >= 5 or day.isoformat() in holidays:
-        note = '非交易日發布：12/02 待定'
-    elif clock > (13, 30):
-        return day.isoformat(), note
-    elif clock == (13, 30):
-        note = '13:30 整分：12/02 待定'
-    day -= timedelta(days=1)
-    while day.weekday() >= 5 or day.isoformat() in holidays:
+# 2026-12-04 本人裁示 3A–9A（rulings-20261204.md）。2f52e251 的 provisional_baseline／
+# provisional_start_date／baseline_note 是舊草稿口徑，已由下列欄位取代，不再輸出。
+CUTOFF = date(2026, 12, 11)
+OPEN, CLOSE = (9, 0), (13, 30)
+NO_EVIDENCE = {'closures': frozenset(), 'valid_closes': frozenset(), 'halted': frozenset()}
+DATE_FIELDS = ('baseline_rule', 'baseline_calendar_trial', 'baseline_close', 'nominal_end_date',
+               'end_calendar_trial', 'end_close', 'date_gaps', 'in_complete_stats')
+
+
+def closed(day, holidays, closures=()):
+    return day.weekday() >= 5 or day.isoformat() in holidays or day.isoformat() in closures
+
+
+def step_back(day, holidays, closures=(), first=False):
+    """Last day on or before `day` (strictly before when `first`) that is not a known closure."""
+    if first:
         day -= timedelta(days=1)
-    return day.isoformat(), note
+    while closed(day, holidays, closures):
+        day -= timedelta(days=1)
+    return day
+
+
+def baseline_rule(stamp, holidays, order=None):
+    """Pick the 3A/4A/5A rule from a Taipei publication minute.
+
+    Returns (rule, start_day, before): the close is the last open day on/before start_day,
+    or strictly before it when `before`. A 13:30 minute without proven order returns
+    start_day None (4A). `order` is '盤中' or '盤後' only when a source proves it.
+    """
+    when = minute(stamp)
+    day, clock = when.date(), (when.hour, when.minute)
+    if closed(day, holidays):
+        return '休市期間公開：取休市前最後有效收盤', day, False
+    if clock == CLOSE and order not in ('盤中', '盤後'):
+        return '13:30 整分、收盤先後未證：基準留空', None, False
+    if clock < OPEN:
+        return '盤前公開：取前收', day, True
+    if clock < CLOSE or order == '盤中':
+        return '盤中公開：取當日收', day, False
+    return '盤後公開：取當日收', day, False
+
+
+def settle(symbol, day, holidays, evidence, before=False):
+    """A close is proven only by a valid-close record; return (date, None) or (None, gap).
+
+    Steps back only over weekends, the given calendar closures (pass the general calendar
+    only for the exchange it belongs to) and officially verified full-market closures of the
+    row's own market (5A/8A). A halt, conflicting halt and close records, or an unproven day
+    leaves this end blank (9A): no move to the resumption day, no zero, no carried value.
+    """
+    day = step_back(day, holidays, evidence['closures'], before)
+    key = (symbol, day.isoformat())
+    if key in evidence['valid_closes'] and key in evidence['halted']:
+        return None, f'{day.isoformat()} 停牌與有效收盤紀錄衝突，待釐清'
+    if key in evidence['valid_closes']:
+        return day.isoformat(), None
+    if key in evidence['halted']:
+        return None, f'{day.isoformat()} 個股停牌'
+    return None, f'{day.isoformat()} 有效收盤未證'
+
+
+def date_plan(symbol, market, stamp, holidays, evidence=NO_EVIDENCE, order=None,
+              window_verified=False, cutoff_passed=False):
+    """Offline date fields under rulings 3A–9A. Calendar trials are never verified closes."""
+    plan = dict.fromkeys(DATE_FIELDS)
+    plan.update(date_gaps=[], in_complete_stats=False)
+    gaps = plan['date_gaps']
+    if stamp is None:
+        gaps.append('無齊備分鐘：基準與終點留空')
+        return plan
+    # 官方已證的全日臨時休市（evidence['closures'] 只放本列掛牌市場的收據）視同休市；
+    # 沒有收據的疑似休市不列入，由 settle 留空。TWSE 一般日曆只用於試推，
+    # 對 TPEx 列不拿來跨日核實（未核 TPEx 日曆前，跨過的日子不算已證休市）。
+    known = set(holidays) | set(evidence['closures'])
+    # 實際規則與實際收盤只用本市場的休市：上市列用 TWSE 日曆加收據，其他市場只用收據。
+    own = (set(holidays) if market == 'TWSE' else set()) | set(evidence['closures'])
+    rule, start, before = baseline_rule(stamp, own, order)
+    trial_rule, trial_start, trial_before = baseline_rule(stamp, known, order)
+    plan['baseline_rule'] = rule
+    if trial_start is not None:
+        plan['baseline_calendar_trial'] = step_back(trial_start, known, (), trial_before).isoformat()
+    if trial_rule != rule:
+        gaps.append(f'基準試推依 TWSE 日曆套「{trial_rule}」，與本市場實際規則不同，只是試推')
+    if start is None:
+        gaps.append('基準：13:30 整分先後未證，不從秒數推定')
+    else:
+        plan['baseline_close'], gap = settle(symbol, start, own, evidence, before)
+        if gap:
+            gaps.append('基準：' + gap)
+    nominal = add_three(minute(stamp).date())
+    plan['nominal_end_date'] = nominal.isoformat()
+    if nominal > CUTOFF:
+        gaps.append(f'終點：名義終點晚於共同截止 {CUTOFF.isoformat()} 收盤，觀察中')
+    end_trial = step_back(nominal, known)
+    if end_trial <= CUTOFF:
+        plan['end_calendar_trial'] = end_trial.isoformat()
+    # 8A 只用本市場休市回推，再直接檢查該實際日期是否在截止內；與試推欄互不影響。
+    end_day = step_back(nominal, own)
+    if end_day > CUTOFF:
+        gaps.append(f'終點：本市場回推日 {end_day.isoformat()} 晚於共同截止 {CUTOFF.isoformat()}，實際期末留空')
+    else:
+        plan['end_close'], gap = settle(symbol, nominal, own, evidence)
+        if gap:
+            gaps.append('終點：' + gap)
+        elif nominal > CUTOFF:
+            gaps.append(f"終點：回推後的收盤日 {plan['end_close']} 落在截止內，另註，不算滿期")
+    if not (plan['baseline_close'] and plan['end_close']):
+        gaps.append('日曆試推只用 TWSE 一般日曆' + ('與已入檔臨時休市收據' if evidence['closures']
+                                               else '，未核臨時異動') + '，暫定')
+    if not window_verified:
+        if market != 'TWSE':
+            gaps.append(f'{market} 開休市日曆未核')
+        gaps.append('兩所、原價、還原價與指數共窗未證')
+    if not cutoff_passed:
+        gaps.append(f'共同截止 {CUTOFF.isoformat()} 收盤後的收據未入檔')
+    plan['in_complete_stats'] = bool(plan['baseline_close'] and plan['end_close'] and nominal <= CUTOFF
+                                     and window_verified and cutoff_passed)
+    return plan
 
 
 def fact_timing(facts, known, factor=None):
@@ -210,9 +313,7 @@ def build_pool(log, checked, group='A', holidays=()):
             raise ValueError(f'facts complete on another day: {item["id"]}')
         item['info_available_at'] = earliest
         item['info_basis'] = basis
-        base_date, base_note = provisional_baseline(earliest, holidays) if earliest else (None, None)
-        item['provisional_start_date'] = base_date
-        item['baseline_note'] = base_note
+        item.update(date_plan(item['symbol'], item['market'], earliest, holidays))
         if missing:
             item['missing_facts'] = missing
         if row['verdict'] == '待查':
@@ -285,8 +386,7 @@ def propose(pool, legacy, holidays):
                          'factor': factor, 'eligible_rank': rank, 'status': 'proposed',
                          'selected': rank is not None and rank <= CAP, 'reason': reason})
         if 'info_available_at' in row:
-            proposed[-1].update({key: row[key] for key in (
-                'info_available_at', 'info_basis', 'provisional_start_date', 'baseline_note')})
+            proposed[-1].update({key: row[key] for key in ('info_available_at', 'info_basis', *DATE_FIELDS)})
         if row.get('missing_facts'):
             proposed[-1]['missing_facts'] = row['missing_facts']
     return sorted(proposed, key=lambda x: (list(FACTORS).index(x['factor']),

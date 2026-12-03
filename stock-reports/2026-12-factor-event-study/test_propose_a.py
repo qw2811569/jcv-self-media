@@ -52,33 +52,23 @@ class ProposalTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'later event source'):
                 API['build_pool'](mutated, {})
 
-    def test_publication_minute_and_previous_completed_close(self):
-        baseline = API['provisional_baseline']
-        holidays = {'2026-09-25', '2026-09-28'}
-        for value, expected in (
-            ('2026-09-24T13:29+08:00', ('2026-09-23', None)),
-            ('2026-09-24T13:30+08:00', ('2026-09-23', '13:30 整分：12/02 待定')),
-            ('2026-09-24T13:31+08:00', ('2026-09-24', None)),
-            ('2026-09-26T08:00+08:00', ('2026-09-24', '非交易日發布：12/02 待定')),
-            ('2026-09-28T15:00+08:00', ('2026-09-24', '非交易日發布：12/02 待定')),
-            ('2026-09-29T08:00+08:00', ('2026-09-24', None)),
-        ):
-            with self.subTest(stamp=value):
-                self.assertEqual(expected, baseline(value, holidays))
-        for value in ('2026-09-24T13:30Z', '2026-09-24T13:30:00+08:00', '2026-09-24'):
-            with self.assertRaises(ValueError):
-                baseline(value, ())
+    def test_old_baseline_rule_is_gone(self):
+        # 2f52e251 的 provisional_baseline 把盤中與 13:30 都推回前一交易日；12/04 裁示後不再輸出。
+        self.assertNotIn('provisional_baseline', API)
+        for name in ('a-pool.jsonl', 'a-proposed.jsonl', 'b-pool.jsonl'):
+            for row in API['load'](name):
+                self.assertFalse({'provisional_start_date', 'baseline_note'} & set(row), row['id'])
 
     def test_time_checked_and_source_bound(self):
         proposal = {r['symbol']: r for r in API['load']('a-proposed.jsonl')}
         self.assertIsNone(proposal['2344']['info_available_at'])
-        self.assertIsNone(proposal['2344']['provisional_start_date'])
+        self.assertIsNone(proposal['2344']['baseline_calendar_trial'])
         self.assertFalse(proposal['2344']['selected'])
         b_pool = {r['id']: r for r in API['load']('b-pool.jsonl')}
         acq = b_pool['B-2344-20260916']
         # 擬收購沒有 T1–T3：必要事實不齊，時間與基準日留空。
         self.assertIsNone(acq['info_available_at'])
-        self.assertIsNone(acq['provisional_start_date'])
+        self.assertIsNone(acq['baseline_calendar_trial'])
         self.assertEqual(['必要事實未列：T1', '必要事實未列：T2', '必要事實未列：T3'], acq['missing_facts'])
         self.assertNotIn('selected', acq)
         later = b_pool['B-2344-20261103']
@@ -139,7 +129,7 @@ class RequiredFactTimingTests(unittest.TestCase):
                 event('A-9999-20260728', '2026-07-28', [{'fact': 'Q2', 'covers': ['本季實績', '前季同口徑基期'], 'alternatives': [['a'], ['b']]}], ['a', 'b'])]
         item = self.build(rows)[0]
         self.assertEqual('2026-07-28T16:00+08:00', item['info_available_at'])
-        self.assertEqual('2026-07-28', item['provisional_start_date'])
+        self.assertEqual('2026-07-28', item['baseline_calendar_trial'])
 
     def test_last_required_fact_sets_the_minute(self):
         rows = [doc('q2', '2026-07-28', '2026-07-28T13:00+08:00'), doc('q1', '2026-07-28', '2026-07-28T17:06+08:00'),
@@ -147,7 +137,7 @@ class RequiredFactTimingTests(unittest.TestCase):
                                                         {'fact': 'Q1', 'covers': ['前季同口徑基期'], 'alternatives': [['q1']]}], ['q2', 'q1'])]
         item = self.build(rows)[0]
         self.assertEqual('2026-07-28T17:06+08:00', item['info_available_at'])
-        self.assertEqual('2026-07-28', item['provisional_start_date'])
+        self.assertEqual('2026-07-28', item['baseline_calendar_trial'])
         self.assertEqual(['Q2', 'Q1'], [f['fact'] for f in item['info_basis']])
 
     def test_conjoined_sources_wait_for_every_document(self):
@@ -161,7 +151,7 @@ class RequiredFactTimingTests(unittest.TestCase):
                                                         {'fact': 'Q1', 'covers': ['前季同口徑基期'], 'alternatives': [['upd']]}], ['q2', 'upd'])]
         item = self.build(rows)[0]
         self.assertIsNone(item['info_available_at'])
-        self.assertIsNone(item['provisional_start_date'])
+        self.assertIsNone(item['baseline_calendar_trial'])
         self.assertEqual('缺可核分鐘', item['screening_blocker'])
         ranked = API['propose']([item], [], HOLIDAYS)[0]
         self.assertFalse(ranked['selected'])
@@ -193,8 +183,12 @@ class RequiredFactTimingTests(unittest.TestCase):
         right = [early, late, event('B-9999-20260912', '2026-09-12', facts, ['q1', 'q2'], group='B')]
         item = self.build(right, 'B')[0]
         self.assertEqual('2026-09-12T10:00+08:00', item['info_available_at'])
-        self.assertEqual('2026-09-11', item['provisional_start_date'])
-        self.assertEqual('非交易日發布：12/02 待定', item['baseline_note'])
+        self.assertEqual('2026-09-11', item['baseline_calendar_trial'])
+        self.assertEqual('休市期間公開：取休市前最後有效收盤', item['baseline_rule'])
+        self.assertIsNone(item['baseline_close'])
+        self.assertEqual('2026-12-12', item['nominal_end_date'])
+        self.assertEqual('2026-12-11', item['end_calendar_trial'])
+        self.assertFalse(item['in_complete_stats'])
         self.assertEqual([], self.build(right, 'A'))
 
     def test_whole_fact_unlisted_leaves_time_blank(self):
@@ -203,7 +197,7 @@ class RequiredFactTimingTests(unittest.TestCase):
                       [{'fact': 'Q2', 'covers': ['本季實績'], 'alternatives': [['q2']]}], ['q2'])]
         item = self.build(rows)[0]
         self.assertIsNone(item['info_available_at'])
-        self.assertIsNone(item['provisional_start_date'])
+        self.assertIsNone(item['baseline_calendar_trial'])
         self.assertEqual(['必要事實未列：前季同口徑基期'], item['missing_facts'])
         ranked = API['propose']([item], [], HOLIDAYS)[0]
         self.assertFalse(ranked['selected'])
@@ -263,7 +257,7 @@ class MissingEvidenceTests(unittest.TestCase):
                 pool, proposal = self.rerun(log)
                 self.assertEqual(['F1', 'F2'], pool[key]['criteria_met']['財'])
                 self.assertIsNone(pool[key]['info_available_at'])
-                self.assertIsNone(pool[key]['provisional_start_date'])
+                self.assertIsNone(pool[key]['baseline_calendar_trial'])
                 self.assertTrue(any('基期' in m for m in pool[key]['missing_facts']))
                 self.assertFalse(proposal[key]['selected'])
                 self.assertIsNone(proposal[key]['eligible_rank'])
@@ -286,7 +280,7 @@ class MissingEvidenceTests(unittest.TestCase):
                 self.assertEqual(['F1', 'F2'], pool[key]['criteria_met']['財'])
                 self.assertCountEqual(['必要事實未列：本季實績', '必要事實未列：前季同口徑基期'], pool[key]['missing_facts'])
                 self.assertIsNone(pool[key]['info_available_at'])
-                self.assertIsNone(pool[key]['provisional_start_date'])
+                self.assertIsNone(pool[key]['baseline_calendar_trial'])
                 self.assertIn('缺必要事實', proposal[key]['reason'])
                 self.assertNotIn('E18', proposal[key]['reason'])
                 self.assertFalse(proposal[key]['selected'])
@@ -306,7 +300,7 @@ class MissingEvidenceTests(unittest.TestCase):
         proposal = {r['id']: r for r in API['load']('a-proposed.jsonl')}
         silicon = pool['A-3511-20260724']
         self.assertIsNone(silicon['info_available_at'])
-        self.assertIsNone(silicon['provisional_start_date'])
+        self.assertIsNone(silicon['baseline_calendar_trial'])
         self.assertEqual([], silicon['info_basis'])
         self.assertIn('otc-3511-20260424-150943-2', silicon['missing_facts'][0])
         self.assertIn('必要事實未列：前季同口徑基期', silicon['missing_facts'])
@@ -315,7 +309,7 @@ class MissingEvidenceTests(unittest.TestCase):
         for row in pending:
             with self.subTest(id=row['id']):
                 self.assertIsNone(row['info_available_at'])
-                self.assertIsNone(row['provisional_start_date'])
+                self.assertIsNone(row['baseline_calendar_trial'])
                 self.assertTrue(row['missing_facts'])
                 self.assertFalse(proposal[row['id']]['selected'])
                 self.assertIsNone(proposal[row['id']]['eligible_rank'])
@@ -344,8 +338,9 @@ class FinancialReviewTests(unittest.TestCase):
         by_id = {r['id']: r for r in proposal}
         self.assertIn('E07', by_id['A-1301-20260709']['reason'])
         self.assertIn('E01', by_id['A-1303-20260709']['reason'])
-        self.assertEqual('13:30 整分：12/02 待定', by_id['A-1303-20260709']['baseline_note'])
-        self.assertEqual('2026-07-03', by_id['A-1909-20260706']['provisional_start_date'])
+        self.assertEqual('13:30 整分、收盤先後未證：基準留空', by_id['A-1303-20260709']['baseline_rule'])
+        self.assertIsNone(by_id['A-1303-20260709']['baseline_calendar_trial'])
+        self.assertEqual('2026-07-03', by_id['A-1909-20260706']['baseline_calendar_trial'])
 
     def test_named_missing_cases_have_round_four_review(self):
         log = {r['announcement_id']: r for r in API['load']('scan-log.jsonl')}
@@ -427,6 +422,212 @@ class FinancialReviewTests(unittest.TestCase):
         self.assertEqual('財', mxic['factor'])
         self.assertEqual((8967536, 12932421), (mxic['financial']['q2_op_income'],
                                                mxic['financial']['q3_op_income']))
+
+
+def plan(stamp, holidays=(), market='TWSE', **evidence):
+    """假日期、假狀態：只測日期規則，不含價格。"""
+    flags = {k: evidence.pop(k) for k in ('order', 'window_verified', 'cutoff_passed') if k in evidence}
+    proof = {'closures': set(), 'valid_closes': set(), 'halted': set()} | evidence
+    return API['date_plan']('9999', market, stamp, set(holidays), proof, **flags)
+
+
+class RulingDateTests(unittest.TestCase):
+    """2026-12-04 裁示 3A–9A 的離線日期規則。"""
+
+    def test_session_rules_3a_4a(self):
+        # 2026-09-22 星期二；前一交易日 09-21。
+        for stamp, rule, trial in (
+            ('2026-09-22T08:59+08:00', '盤前公開：取前收', '2026-09-21'),
+            ('2026-09-22T09:00+08:00', '盤中公開：取當日收', '2026-09-22'),
+            ('2026-09-22T13:29+08:00', '盤中公開：取當日收', '2026-09-22'),
+            ('2026-09-22T13:30+08:00', '13:30 整分、收盤先後未證：基準留空', None),
+            ('2026-09-22T13:31+08:00', '盤後公開：取當日收', '2026-09-22'),
+            ('2026-09-21T08:00+08:00', '盤前公開：取前收', '2026-09-18'),
+        ):
+            with self.subTest(stamp=stamp):
+                got = plan(stamp)
+                self.assertEqual((rule, trial), (got['baseline_rule'], got['baseline_calendar_trial']))
+                self.assertIsNone(got['baseline_close'])
+                self.assertFalse(got['in_complete_stats'])
+        self.assertIn('基準：13:30 整分先後未證，不從秒數推定', plan('2026-09-22T13:30+08:00')['date_gaps'])
+        # 只有原件證明先後時才套盤中或盤後；秒數格式一律拒收。
+        self.assertEqual('2026-09-22', plan('2026-09-22T13:30+08:00', order='盤後')['baseline_calendar_trial'])
+        self.assertEqual('盤中公開：取當日收', plan('2026-09-22T13:30+08:00', order='盤中')['baseline_rule'])
+        for bad in ('2026-09-22T13:30:59+08:00', '2026-09-22T13:30Z', '2026-09-22'):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                plan(bad)
+
+    def test_closed_market_5a(self):
+        rule = '休市期間公開：取休市前最後有效收盤'
+        weekend = plan('2026-09-19T10:00+08:00')
+        self.assertEqual((rule, '2026-09-18'), (weekend['baseline_rule'], weekend['baseline_calendar_trial']))
+        holiday = plan('2026-09-22T15:00+08:00', {'2026-09-22'})
+        self.assertEqual((rule, '2026-09-21'), (holiday['baseline_rule'], holiday['baseline_calendar_trial']))
+        self.assertIn('日曆試推只用 TWSE 一般日曆，未核臨時異動，暫定', holiday['date_gaps'])
+        # 官方已證臨時休市：取休市前最後有效收盤，且要有有效收盤紀錄才算已證。
+        verified = plan('2026-09-23T10:00+08:00', closures={'2026-09-23'},
+                        valid_closes={('9999', '2026-09-22')})
+        self.assertEqual((rule, '2026-09-22', '2026-09-22'), (
+            verified['baseline_rule'], verified['baseline_calendar_trial'], verified['baseline_close']))
+        # 未證的臨時休市：照一般日曆試推當日，實際基準留空，不自行往前挖。
+        unproven = plan('2026-09-23T10:00+08:00', valid_closes={('9999', '2026-09-22')})
+        self.assertEqual(('2026-09-23', None), (unproven['baseline_calendar_trial'], unproven['baseline_close']))
+        self.assertIn('基準：2026-09-23 有效收盤未證', unproven['date_gaps'])
+
+    def test_halt_or_missing_close_blanks_only_that_end_9a(self):
+        halted = plan('2026-07-10T17:00+08:00', halted={('9999', '2026-07-10')},
+                      valid_closes={('9999', '2026-07-09'), ('9999', '2026-07-13'), ('9999', '2026-10-09')})
+        self.assertIsNone(halted['baseline_close'])
+        self.assertEqual('2026-10-09', halted['end_close'])
+        self.assertIn('基準：2026-07-10 個股停牌', halted['date_gaps'])
+        self.assertFalse(halted['in_complete_stats'])
+        no_end = plan('2026-07-10T17:00+08:00', valid_closes={('9999', '2026-07-10')},
+                      window_verified=True, cutoff_passed=True)
+        self.assertEqual(('2026-07-10', None), (no_end['baseline_close'], no_end['end_close']))
+        self.assertIn('終點：2026-10-09 有效收盤未證', no_end['date_gaps'])
+        self.assertFalse(no_end['in_complete_stats'])
+        end_halt = plan('2026-07-10T17:00+08:00', valid_closes={('9999', '2026-07-10'), ('9999', '2026-10-08')},
+                        halted={('9999', '2026-10-09')})
+        self.assertIsNone(end_halt['end_close'])
+        self.assertEqual('2026-07-10', end_halt['baseline_close'])
+
+    def test_twse_calendar_does_not_prove_tpex_closure(self):
+        # 只有 TWSE 一般日曆列 10/09 休市：TPEx 列可試推到 10/08，但不能據此核實 10/08 收盤。
+        closes = {('9999', '2026-07-10'), ('9999', '2026-10-08')}
+        tpex = plan('2026-07-10T17:00+08:00', {'2026-10-09'}, market='TPEx', valid_closes=closes,
+                    window_verified=True, cutoff_passed=True)
+        self.assertEqual(('2026-10-08', None), (tpex['end_calendar_trial'], tpex['end_close']))
+        self.assertIn('終點：2026-10-09 有效收盤未證', tpex['date_gaps'])
+        self.assertFalse(tpex['in_complete_stats'])
+        twse = plan('2026-07-10T17:00+08:00', {'2026-10-09'}, valid_closes=closes)
+        self.assertEqual('2026-10-08', twse['end_close'])
+        # 該市場自己的已證臨時休市收據才可跨日。
+        own = plan('2026-07-10T17:00+08:00', {'2026-10-09'}, market='TPEx', valid_closes=closes,
+                   closures={'2026-10-09'}, window_verified=True, cutoff_passed=True)
+        self.assertEqual('2026-10-08', own['end_close'])
+        self.assertTrue(own['in_complete_stats'])
+
+    def test_other_market_calendar_never_picks_the_actual_rule(self):
+        # 複核 06efa57：只有 TWSE 在 7/07 休市時，TPEx 的實際規則與收盤不得跟著改。
+        flags = {'window_verified': True, 'cutoff_passed': True}
+        whole = plan('2026-07-07T13:30+08:00', {'2026-07-07'}, market='TPEx',
+                     valid_closes={('9999', '2026-07-07'), ('9999', '2026-10-07')}, **flags)
+        self.assertEqual(('13:30 整分、收盤先後未證：基準留空', None, '2026-10-07'),
+                         (whole['baseline_rule'], whole['baseline_close'], whole['end_close']))
+        self.assertEqual('2026-07-06', whole['baseline_calendar_trial'])
+        self.assertTrue(any(g.startswith('基準試推依 TWSE 日曆套') for g in whole['date_gaps']))
+        self.assertFalse(whole['in_complete_stats'])
+        early = plan('2026-07-07T08:30+08:00', {'2026-07-07'}, market='TPEx',
+                     valid_closes={('9999', '2026-07-06'), ('9999', '2026-07-07')})
+        self.assertEqual(('盤前公開：取前收', '2026-07-06'), (early['baseline_rule'], early['baseline_close']))
+        # 本市場真的休市（有收據）：才套 5A。
+        own = plan('2026-07-07T13:30+08:00', set(), market='TPEx', closures={'2026-07-07'},
+                   valid_closes={('9999', '2026-07-06')})
+        self.assertEqual(('休市期間公開：取休市前最後有效收盤', '2026-07-06'), (own['baseline_rule'], own['baseline_close']))
+        # 另市場休市且本市場無有效收盤：留空，不往前挖。
+        none = plan('2026-07-07T17:00+08:00', {'2026-07-07'}, market='TPEx', valid_closes={('9999', '2026-07-06')})
+        self.assertEqual(('盤後公開：取當日收', None), (none['baseline_rule'], none['baseline_close']))
+        self.assertIn('基準：2026-07-07 有效收盤未證', none['date_gaps'])
+        # 上市列照 TWSE 日曆走 5A。
+        twse = plan('2026-07-07T13:30+08:00', {'2026-07-07'}, valid_closes={('9999', '2026-07-06')})
+        self.assertEqual(('休市期間公開：取休市前最後有效收盤', '2026-07-06'), (twse['baseline_rule'], twse['baseline_close']))
+
+    def test_actual_end_date_itself_must_be_within_cutoff(self):
+        # TWSE 試推回 12/11，TPEx 本市場無休市證據：實際期末 12/14 在截止後，留空。
+        late = plan('2026-09-14T17:00+08:00', {'2026-12-14'}, market='TPEx', valid_closes={('9999', '2026-09-14'), ('9999', '2026-12-14')})
+        self.assertEqual(('2026-12-14', '2026-12-11', None), (late['nominal_end_date'], late['end_calendar_trial'], late['end_close']))
+        self.assertIn('終點：本市場回推日 2026-12-14 晚於共同截止 2026-12-11，實際期末留空', late['date_gaps'])
+        self.assertEqual('2026-09-14', late['baseline_close'])  # 不因期末缺而抹掉基準
+        self.assertFalse(late['in_complete_stats'])
+        # 本市場已證 12/14 休市、實際回推到 12/11：保留，仍觀察中。
+        kept = plan('2026-09-14T17:00+08:00', set(), market='TPEx', closures={'2026-12-14'},
+                    valid_closes={('9999', '2026-12-11')}, window_verified=True, cutoff_passed=True)
+        self.assertEqual('2026-12-11', kept['end_close'])
+        self.assertIn('終點：名義終點晚於共同截止 2026-12-11 收盤，觀察中', kept['date_gaps'])
+        self.assertFalse(kept['in_complete_stats'])
+        # 試推在截止後，但本市場實際可證在截止內的另一端不受影響。
+        base = plan('2026-10-15T15:21+08:00', set(), valid_closes={('9999', '2026-10-15')})
+        self.assertEqual(('2026-10-15', None, None), (base['baseline_close'], base['end_calendar_trial'], base['end_close']))
+
+    def test_conflicting_halt_and_close_blank_that_end(self):
+        both = {('9999', '2026-07-10'), ('9999', '2026-10-09')}
+        got = plan('2026-07-10T17:00+08:00', valid_closes=both, halted={('9999', '2026-07-10')},
+                   window_verified=True, cutoff_passed=True)
+        self.assertEqual((None, '2026-10-09'), (got['baseline_close'], got['end_close']))
+        self.assertIn('基準：2026-07-10 停牌與有效收盤紀錄衝突，待釐清', got['date_gaps'])
+        self.assertFalse(got['in_complete_stats'])
+
+    def test_calendar_gap_names_the_evidence_used(self):
+        got = plan('2026-07-07T17:00+08:00', closures={'2026-10-07'})
+        self.assertIn('日曆試推只用 TWSE 一般日曆與已入檔臨時休市收據，暫定', got['date_gaps'])
+        self.assertNotIn('日曆試推只用 TWSE 一般日曆，未核臨時異動，暫定', got['date_gaps'])
+
+    def test_nominal_end_6a_7a_8a(self):
+        # 榜成型：盤前取前收 07-03，名義終點仍從消息日 07-06 算。
+        early = plan('2026-07-06T08:30+08:00')
+        self.assertEqual(('2026-07-03', '2026-10-06'), (early['baseline_calendar_trial'], early['nominal_end_date']))
+        month_end = plan('2026-08-31T18:00+08:00')
+        self.assertEqual(('2026-11-30', '2026-11-30'), (month_end['nominal_end_date'], month_end['end_calendar_trial']))
+        self.assertEqual('2026-11-30', API['add_three'](API['iso_day']('2026-08-31')).isoformat())
+        holiday = plan('2026-07-10T17:00+08:00', {'2026-10-09'}, valid_closes={('9999', '2026-10-08')})
+        self.assertEqual(('2026-10-10', '2026-10-08', '2026-10-08'), (
+            holiday['nominal_end_date'], holiday['end_calendar_trial'], holiday['end_close']))
+        temp = plan('2026-07-07T17:00+08:00', closures={'2026-10-07'}, valid_closes={('9999', '2026-10-06')})
+        self.assertEqual(('2026-10-07', '2026-10-06', '2026-10-06'), (
+            temp['nominal_end_date'], temp['end_calendar_trial'], temp['end_close']))
+        unproven = plan('2026-07-07T17:00+08:00', valid_closes={('9999', '2026-10-06')})
+        self.assertEqual(('2026-10-07', None), (unproven['end_calendar_trial'], unproven['end_close']))
+
+    def test_common_cutoff_and_completeness(self):
+        last = plan('2026-09-11T17:00+08:00')
+        self.assertEqual(('2026-12-11', '2026-12-11'), (last['nominal_end_date'], last['end_calendar_trial']))
+        late = plan('2026-09-12T10:00+08:00')
+        self.assertEqual(('2026-12-12', '2026-12-11', None), (late['nominal_end_date'], late['end_calendar_trial'], late['end_close']))
+        self.assertIn('終點：名義終點晚於共同截止 2026-12-11 收盤，觀察中', late['date_gaps'])
+        # 8A 先回推：截止日前可證的收盤要留下，但名義終點晚於截止仍不算滿期。
+        kept = plan('2026-09-12T10:00+08:00', valid_closes={('9999', '2026-09-11'), ('9999', '2026-12-11')},
+                    window_verified=True, cutoff_passed=True)
+        self.assertEqual(('2026-09-11', '2026-12-11'), (kept['baseline_close'], kept['end_close']))
+        self.assertFalse(kept['in_complete_stats'])
+        self.assertIn('終點：回推後的收盤日 2026-12-11 落在截止內，另註，不算滿期', kept['date_gaps'])
+        beyond = plan('2026-10-15T15:21+08:00', valid_closes={('9999', '2026-12-11')})
+        self.assertEqual(('2027-01-15', None, None), (beyond['nominal_end_date'], beyond['end_calendar_trial'], beyond['end_close']))
+        closes = {('9999', '2026-07-10'), ('9999', '2026-10-09')}
+        for window, cutoff in ((False, True), (True, False), (False, False)):
+            with self.subTest(window=window, cutoff=cutoff):
+                got = plan('2026-07-10T17:00+08:00', valid_closes=closes, window_verified=window, cutoff_passed=cutoff)
+                self.assertEqual(('2026-07-10', '2026-10-09'), (got['baseline_close'], got['end_close']))
+                self.assertFalse(got['in_complete_stats'])
+        done = plan('2026-07-10T17:00+08:00', valid_closes=closes, window_verified=True, cutoff_passed=True)
+        self.assertTrue(done['in_complete_stats'])
+        self.assertEqual([], done['date_gaps'])
+        tpex = plan('2026-07-10T17:00+08:00', market='TPEx')
+        self.assertIn('TPEx 開休市日曆未核', tpex['date_gaps'])
+        blank = plan(None)
+        self.assertEqual(['無齊備分鐘：基準與終點留空'], blank['date_gaps'])
+        self.assertTrue(all(blank[k] is None for k in API['DATE_FIELDS'][:-2]))
+
+    def test_committed_rows_are_trials_not_verified_dates(self):
+        proposal = {r['id']: r for r in API['load']('a-proposed.jsonl')}
+        self.assertEqual(['A-2637-20260703', 'A-1909-20260706', 'A-6581-20260706', 'A-9910-20260708', 'A-4105-20260709'],
+                         [r['id'] for r in sorted(proposal.values(), key=lambda r: r['eligible_rank'] or 99) if r['selected']])
+        rongcheng, toyo, nanya = proposal['A-1909-20260706'], proposal['A-4105-20260709'], proposal['A-1303-20260709']
+        self.assertEqual(('2026-07-03', '2026-10-06'), (rongcheng['baseline_calendar_trial'], rongcheng['nominal_end_date']))
+        self.assertIsNone(toyo['baseline_close'])
+        self.assertIn('TPEx 開休市日曆未核', toyo['date_gaps'])
+        self.assertEqual(('2026-10-09', '2026-10-08'), (toyo['nominal_end_date'], toyo['end_calendar_trial']))
+        self.assertFalse(nanya['selected'])
+        self.assertIsNone(nanya['baseline_calendar_trial'])
+        self.assertEqual('2026-07-10', proposal['A-4904-20260710']['baseline_calendar_trial'])
+        for name in ('a-pool.jsonl', 'b-pool.jsonl'):
+            for row in API['load'](name):
+                with self.subTest(id=row['id']):
+                    self.assertIsNone(row['baseline_close'])
+                    self.assertIsNone(row['end_close'])
+                    self.assertFalse(row['in_complete_stats'])
+                    self.assertTrue(row['date_gaps'])
+                    if row['id'].startswith('B-'):
+                        self.assertIsNone(row['end_calendar_trial'])
 
 
 class ReconciliationTests(unittest.TestCase):
