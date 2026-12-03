@@ -187,7 +187,8 @@ class RequiredFactTimingTests(unittest.TestCase):
         self.assertEqual('休市期間公開：取休市前最後有效收盤', item['baseline_rule'])
         self.assertIsNone(item['baseline_close'])
         self.assertEqual('2026-12-12', item['nominal_end_date'])
-        self.assertIsNone(item['end_calendar_trial'])
+        self.assertEqual('2026-12-11', item['end_calendar_trial'])
+        self.assertFalse(item['in_complete_stats'])
         self.assertEqual([], self.build(right, 'A'))
 
     def test_whole_fact_unlisted_leaves_time_blank(self):
@@ -490,6 +491,35 @@ class RulingDateTests(unittest.TestCase):
         self.assertIsNone(end_halt['end_close'])
         self.assertEqual('2026-07-10', end_halt['baseline_close'])
 
+    def test_twse_calendar_does_not_prove_tpex_closure(self):
+        # 只有 TWSE 一般日曆列 10/09 休市：TPEx 列可試推到 10/08，但不能據此核實 10/08 收盤。
+        closes = {('9999', '2026-07-10'), ('9999', '2026-10-08')}
+        tpex = plan('2026-07-10T17:00+08:00', {'2026-10-09'}, market='TPEx', valid_closes=closes,
+                    window_verified=True, cutoff_passed=True)
+        self.assertEqual(('2026-10-08', None), (tpex['end_calendar_trial'], tpex['end_close']))
+        self.assertIn('終點：2026-10-09 有效收盤未證', tpex['date_gaps'])
+        self.assertFalse(tpex['in_complete_stats'])
+        twse = plan('2026-07-10T17:00+08:00', {'2026-10-09'}, valid_closes=closes)
+        self.assertEqual('2026-10-08', twse['end_close'])
+        # 該市場自己的已證臨時休市收據才可跨日。
+        own = plan('2026-07-10T17:00+08:00', {'2026-10-09'}, market='TPEx', valid_closes=closes,
+                   closures={'2026-10-09'}, window_verified=True, cutoff_passed=True)
+        self.assertEqual('2026-10-08', own['end_close'])
+        self.assertTrue(own['in_complete_stats'])
+
+    def test_conflicting_halt_and_close_blank_that_end(self):
+        both = {('9999', '2026-07-10'), ('9999', '2026-10-09')}
+        got = plan('2026-07-10T17:00+08:00', valid_closes=both, halted={('9999', '2026-07-10')},
+                   window_verified=True, cutoff_passed=True)
+        self.assertEqual((None, '2026-10-09'), (got['baseline_close'], got['end_close']))
+        self.assertIn('基準：2026-07-10 停牌與有效收盤紀錄衝突，待釐清', got['date_gaps'])
+        self.assertFalse(got['in_complete_stats'])
+
+    def test_calendar_gap_names_the_evidence_used(self):
+        got = plan('2026-07-07T17:00+08:00', closures={'2026-10-07'})
+        self.assertIn('日曆試推只用 TWSE 一般日曆與已入檔臨時休市收據，暫定', got['date_gaps'])
+        self.assertNotIn('日曆試推只用 TWSE 一般日曆，未核臨時異動，暫定', got['date_gaps'])
+
     def test_nominal_end_6a_7a_8a(self):
         # 榜成型：盤前取前收 07-03，名義終點仍從消息日 07-06 算。
         early = plan('2026-07-06T08:30+08:00')
@@ -510,8 +540,16 @@ class RulingDateTests(unittest.TestCase):
         last = plan('2026-09-11T17:00+08:00')
         self.assertEqual(('2026-12-11', '2026-12-11'), (last['nominal_end_date'], last['end_calendar_trial']))
         late = plan('2026-09-12T10:00+08:00')
-        self.assertEqual(('2026-12-12', None, None), (late['nominal_end_date'], late['end_calendar_trial'], late['end_close']))
+        self.assertEqual(('2026-12-12', '2026-12-11', None), (late['nominal_end_date'], late['end_calendar_trial'], late['end_close']))
         self.assertIn('終點：名義終點晚於共同截止 2026-12-11 收盤，觀察中', late['date_gaps'])
+        # 8A 先回推：截止日前可證的收盤要留下，但名義終點晚於截止仍不算滿期。
+        kept = plan('2026-09-12T10:00+08:00', valid_closes={('9999', '2026-09-11'), ('9999', '2026-12-11')},
+                    window_verified=True, cutoff_passed=True)
+        self.assertEqual(('2026-09-11', '2026-12-11'), (kept['baseline_close'], kept['end_close']))
+        self.assertFalse(kept['in_complete_stats'])
+        self.assertIn('終點：回推後的收盤日 2026-12-11 落在截止內，另註，不算滿期', kept['date_gaps'])
+        beyond = plan('2026-10-15T15:21+08:00', valid_closes={('9999', '2026-12-11')})
+        self.assertEqual(('2027-01-15', None, None), (beyond['nominal_end_date'], beyond['end_calendar_trial'], beyond['end_close']))
         closes = {('9999', '2026-07-10'), ('9999', '2026-10-09')}
         for window, cutoff in ((False, True), (True, False), (False, False)):
             with self.subTest(window=window, cutoff=cutoff):

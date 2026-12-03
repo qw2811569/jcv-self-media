@@ -116,14 +116,18 @@ def baseline_rule(stamp, holidays, order=None):
 def settle(symbol, day, holidays, evidence, before=False):
     """A close is proven only by a valid-close record; return (date, None) or (None, gap).
 
-    Steps back only over weekends, calendar closures and officially verified full-market
-    closures (5A/8A). A halt or an unproven day leaves this end blank (9A): no move to the
-    resumption day, no zero, no carried-forward value.
+    Steps back only over weekends, the given calendar closures (pass the general calendar
+    only for the exchange it belongs to) and officially verified full-market closures of the
+    row's own market (5A/8A). A halt, conflicting halt and close records, or an unproven day
+    leaves this end blank (9A): no move to the resumption day, no zero, no carried value.
     """
     day = step_back(day, holidays, evidence['closures'], before)
-    if (symbol, day.isoformat()) in evidence['valid_closes']:
+    key = (symbol, day.isoformat())
+    if key in evidence['valid_closes'] and key in evidence['halted']:
+        return None, f'{day.isoformat()} 停牌與有效收盤紀錄衝突，待釐清'
+    if key in evidence['valid_closes']:
         return day.isoformat(), None
-    if (symbol, day.isoformat()) in evidence['halted']:
+    if key in evidence['halted']:
         return None, f'{day.isoformat()} 個股停牌'
     return None, f'{day.isoformat()} 有效收盤未證'
 
@@ -137,35 +141,43 @@ def date_plan(symbol, market, stamp, holidays, evidence=NO_EVIDENCE, order=None,
     if stamp is None:
         gaps.append('無齊備分鐘：基準與終點留空')
         return plan
-    # 官方已證的全日臨時休市視同休市；沒有收據的疑似休市不列入，由 settle 留空。
+    # 官方已證的全日臨時休市（evidence['closures'] 只放本列掛牌市場的收據）視同休市；
+    # 沒有收據的疑似休市不列入，由 settle 留空。TWSE 一般日曆只用於試推，
+    # 對 TPEx 列不拿來跨日核實（未核 TPEx 日曆前，跨過的日子不算已證休市）。
     known = set(holidays) | set(evidence['closures'])
+    proven = set(holidays) if market == 'TWSE' else set()
     rule, start, before = baseline_rule(stamp, known, order)
     plan['baseline_rule'] = rule
     if start is None:
         gaps.append('基準：13:30 整分先後未證，不從秒數推定')
     else:
         plan['baseline_calendar_trial'] = step_back(start, known, (), before).isoformat()
-        plan['baseline_close'], gap = settle(symbol, start, holidays, evidence, before)
+        plan['baseline_close'], gap = settle(symbol, start, proven, evidence, before)
         if gap:
             gaps.append('基準：' + gap)
     nominal = add_three(minute(stamp).date())
     plan['nominal_end_date'] = nominal.isoformat()
+    end_trial = step_back(nominal, known)
     if nominal > CUTOFF:
         gaps.append(f'終點：名義終點晚於共同截止 {CUTOFF.isoformat()} 收盤，觀察中')
-    else:
-        plan['end_calendar_trial'] = step_back(nominal, known).isoformat()
-        plan['end_close'], gap = settle(symbol, nominal, holidays, evidence)
+    if end_trial <= CUTOFF:
+        # 8A 先回推；回推後落在截止內也只另註日期，名義終點晚於截止仍算觀察中。
+        plan['end_calendar_trial'] = end_trial.isoformat()
+        plan['end_close'], gap = settle(symbol, nominal, proven, evidence)
         if gap:
             gaps.append('終點：' + gap)
+        elif nominal > CUTOFF:
+            gaps.append(f"終點：回推後的收盤日 {plan['end_close']} 落在截止內，另註，不算滿期")
     if not (plan['baseline_close'] and plan['end_close']):
-        gaps.append('日曆試推只用 TWSE 一般日曆，未核臨時異動，暫定')
+        gaps.append('日曆試推只用 TWSE 一般日曆' + ('與已入檔臨時休市收據' if evidence['closures']
+                                               else '，未核臨時異動') + '，暫定')
     if not window_verified:
         if market != 'TWSE':
             gaps.append(f'{market} 開休市日曆未核')
         gaps.append('兩所、原價、還原價與指數共窗未證')
     if not cutoff_passed:
         gaps.append(f'共同截止 {CUTOFF.isoformat()} 收盤後的收據未入檔')
-    plan['in_complete_stats'] = bool(plan['baseline_close'] and plan['end_close']
+    plan['in_complete_stats'] = bool(plan['baseline_close'] and plan['end_close'] and nominal <= CUTOFF
                                      and window_verified and cutoff_passed)
     return plan
 
