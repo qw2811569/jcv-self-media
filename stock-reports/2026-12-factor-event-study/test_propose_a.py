@@ -507,6 +507,48 @@ class RulingDateTests(unittest.TestCase):
         self.assertEqual('2026-10-08', own['end_close'])
         self.assertTrue(own['in_complete_stats'])
 
+    def test_other_market_calendar_never_picks_the_actual_rule(self):
+        # 複核 06efa57：只有 TWSE 在 7/07 休市時，TPEx 的實際規則與收盤不得跟著改。
+        flags = {'window_verified': True, 'cutoff_passed': True}
+        whole = plan('2026-07-07T13:30+08:00', {'2026-07-07'}, market='TPEx',
+                     valid_closes={('9999', '2026-07-07'), ('9999', '2026-10-07')}, **flags)
+        self.assertEqual(('13:30 整分、收盤先後未證：基準留空', None, '2026-10-07'),
+                         (whole['baseline_rule'], whole['baseline_close'], whole['end_close']))
+        self.assertEqual('2026-07-06', whole['baseline_calendar_trial'])
+        self.assertTrue(any(g.startswith('基準試推依 TWSE 日曆套') for g in whole['date_gaps']))
+        self.assertFalse(whole['in_complete_stats'])
+        early = plan('2026-07-07T08:30+08:00', {'2026-07-07'}, market='TPEx',
+                     valid_closes={('9999', '2026-07-06'), ('9999', '2026-07-07')})
+        self.assertEqual(('盤前公開：取前收', '2026-07-06'), (early['baseline_rule'], early['baseline_close']))
+        # 本市場真的休市（有收據）：才套 5A。
+        own = plan('2026-07-07T13:30+08:00', set(), market='TPEx', closures={'2026-07-07'},
+                   valid_closes={('9999', '2026-07-06')})
+        self.assertEqual(('休市期間公開：取休市前最後有效收盤', '2026-07-06'), (own['baseline_rule'], own['baseline_close']))
+        # 另市場休市且本市場無有效收盤：留空，不往前挖。
+        none = plan('2026-07-07T17:00+08:00', {'2026-07-07'}, market='TPEx', valid_closes={('9999', '2026-07-06')})
+        self.assertEqual(('盤後公開：取當日收', None), (none['baseline_rule'], none['baseline_close']))
+        self.assertIn('基準：2026-07-07 有效收盤未證', none['date_gaps'])
+        # 上市列照 TWSE 日曆走 5A。
+        twse = plan('2026-07-07T13:30+08:00', {'2026-07-07'}, valid_closes={('9999', '2026-07-06')})
+        self.assertEqual(('休市期間公開：取休市前最後有效收盤', '2026-07-06'), (twse['baseline_rule'], twse['baseline_close']))
+
+    def test_actual_end_date_itself_must_be_within_cutoff(self):
+        # TWSE 試推回 12/11，TPEx 本市場無休市證據：實際期末 12/14 在截止後，留空。
+        late = plan('2026-09-14T17:00+08:00', {'2026-12-14'}, market='TPEx', valid_closes={('9999', '2026-09-14'), ('9999', '2026-12-14')})
+        self.assertEqual(('2026-12-14', '2026-12-11', None), (late['nominal_end_date'], late['end_calendar_trial'], late['end_close']))
+        self.assertIn('終點：本市場回推日 2026-12-14 晚於共同截止 2026-12-11，實際期末留空', late['date_gaps'])
+        self.assertEqual('2026-09-14', late['baseline_close'])  # 不因期末缺而抹掉基準
+        self.assertFalse(late['in_complete_stats'])
+        # 本市場已證 12/14 休市、實際回推到 12/11：保留，仍觀察中。
+        kept = plan('2026-09-14T17:00+08:00', set(), market='TPEx', closures={'2026-12-14'},
+                    valid_closes={('9999', '2026-12-11')}, window_verified=True, cutoff_passed=True)
+        self.assertEqual('2026-12-11', kept['end_close'])
+        self.assertIn('終點：名義終點晚於共同截止 2026-12-11 收盤，觀察中', kept['date_gaps'])
+        self.assertFalse(kept['in_complete_stats'])
+        # 試推在截止後，但本市場實際可證在截止內的另一端不受影響。
+        base = plan('2026-10-15T15:21+08:00', set(), valid_closes={('9999', '2026-10-15')})
+        self.assertEqual(('2026-10-15', None, None), (base['baseline_close'], base['end_calendar_trial'], base['end_close']))
+
     def test_conflicting_halt_and_close_blank_that_end(self):
         both = {('9999', '2026-07-10'), ('9999', '2026-10-09')}
         got = plan('2026-07-10T17:00+08:00', valid_closes=both, halted={('9999', '2026-07-10')},

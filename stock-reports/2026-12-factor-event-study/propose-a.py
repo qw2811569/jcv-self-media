@@ -145,25 +145,34 @@ def date_plan(symbol, market, stamp, holidays, evidence=NO_EVIDENCE, order=None,
     # 沒有收據的疑似休市不列入，由 settle 留空。TWSE 一般日曆只用於試推，
     # 對 TPEx 列不拿來跨日核實（未核 TPEx 日曆前，跨過的日子不算已證休市）。
     known = set(holidays) | set(evidence['closures'])
-    proven = set(holidays) if market == 'TWSE' else set()
-    rule, start, before = baseline_rule(stamp, known, order)
+    # 實際規則與實際收盤只用本市場的休市：上市列用 TWSE 日曆加收據，其他市場只用收據。
+    own = (set(holidays) if market == 'TWSE' else set()) | set(evidence['closures'])
+    rule, start, before = baseline_rule(stamp, own, order)
+    trial_rule, trial_start, trial_before = baseline_rule(stamp, known, order)
     plan['baseline_rule'] = rule
+    if trial_start is not None:
+        plan['baseline_calendar_trial'] = step_back(trial_start, known, (), trial_before).isoformat()
+    if trial_rule != rule:
+        gaps.append(f'基準試推依 TWSE 日曆套「{trial_rule}」，與本市場實際規則不同，只是試推')
     if start is None:
         gaps.append('基準：13:30 整分先後未證，不從秒數推定')
     else:
-        plan['baseline_calendar_trial'] = step_back(start, known, (), before).isoformat()
-        plan['baseline_close'], gap = settle(symbol, start, proven, evidence, before)
+        plan['baseline_close'], gap = settle(symbol, start, own, evidence, before)
         if gap:
             gaps.append('基準：' + gap)
     nominal = add_three(minute(stamp).date())
     plan['nominal_end_date'] = nominal.isoformat()
-    end_trial = step_back(nominal, known)
     if nominal > CUTOFF:
         gaps.append(f'終點：名義終點晚於共同截止 {CUTOFF.isoformat()} 收盤，觀察中')
+    end_trial = step_back(nominal, known)
     if end_trial <= CUTOFF:
-        # 8A 先回推；回推後落在截止內也只另註日期，名義終點晚於截止仍算觀察中。
         plan['end_calendar_trial'] = end_trial.isoformat()
-        plan['end_close'], gap = settle(symbol, nominal, proven, evidence)
+    # 8A 只用本市場休市回推，再直接檢查該實際日期是否在截止內；與試推欄互不影響。
+    end_day = step_back(nominal, own)
+    if end_day > CUTOFF:
+        gaps.append(f'終點：本市場回推日 {end_day.isoformat()} 晚於共同截止 {CUTOFF.isoformat()}，實際期末留空')
+    else:
+        plan['end_close'], gap = settle(symbol, nominal, own, evidence)
         if gap:
             gaps.append('終點：' + gap)
         elif nominal > CUTOFF:
