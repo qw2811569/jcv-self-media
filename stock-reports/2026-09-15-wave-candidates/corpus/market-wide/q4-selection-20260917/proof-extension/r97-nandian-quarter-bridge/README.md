@@ -1,6 +1,6 @@
 # r97 南電 8046 季度獲利橋（2026H2–2027H1）
 
-研究日 2026-09-20（星期日）；資料截止 2026-09-18（星期五）；價格 TWSE 收盤 1,100。狀態：`RESEARCH_SENSITIVITY_NOT_ADOPTED_FOR_RANKING`；root 初審 `root-review.md` HOLD 五點已逐點處置（`claude-response-to-root-review.md`），等 root 複驗。
+研究日 2026-09-20(Sun)；資料截止 2026-09-18(Fri)；價格 TWSE 收盤 1,100。狀態：`RESEARCH_SENSITIVITY_NOT_ADOPTED_FOR_RANKING`；root 初審 `root-review.md` HOLD 五點已逐點處置（`claude-response-to-root-review.md`），等 root 複驗。
 R96 已發布的講稿、簡報、私人 Artifact、observer 均未動；本目錄不是任何 consumer 的輸入。
 
 ## 檔案

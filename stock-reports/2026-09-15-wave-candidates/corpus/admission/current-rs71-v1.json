@@ -1,0 +1,351 @@
+{
+  "schema_version": 1,
+  "version": "rs71-v1",
+  "scope": "RS-71／PR #113 現行收錄覆蓋：歷史 source-files.json 不改；只替換下列 26 筆 keep 的現行指紋，並新增凱基遮罩版與重簽收據。其餘 keep 照歷史指紋驗證。",
+  "base_manifest": "source-files.json",
+  "base_manifest_sha256": "73f7da89792e6b1c3f7ab3366385d4f729a276a95ecd1856c05c5214a041037a",
+  "pinned_commit": "a100776cf96b1792aa21c0f3023361525ecc7ffb",
+  "historical_redaction_markers": 40,
+  "replacements": [
+    {
+      "admitted_path": "corpus/market-wide/pipeline/build-observer-929.mjs",
+      "kind": "reviewed_update",
+      "historical_sha256": "d56daae81e1bc8ac620ab4777ea715af0e496cf31848f1fa7fe9d4ff792b8c4b",
+      "current_sha256": "f8a8e401ca9dd243cd300345c51ef037d784de326296e5235e375f2a55ec9c89",
+      "current_bytes": 49432,
+      "current_blob": "0187553fef568967c025c143a7b6637a8b8a0741",
+      "basis_commits": [
+        "27cf0ecfc9d11c67210b08f6206602ed639f2a26",
+        "a100776cf96b1792aa21c0f3023361525ecc7ffb"
+      ],
+      "basis": "27cf0ec 改寫重建輸出路徑為 market-observer-929-rebuild.html，不覆蓋 9/29 原檔；a100776 在產出前呼叫凱基重簽 gate。"
+    },
+    {
+      "admitted_path": "corpus/market-wide/pipeline/check-direction-scores-929.mjs",
+      "kind": "reviewed_update",
+      "historical_sha256": "616a756f24203698b73551688f9ad85fede71f3ae44ccf2654a020eb8269a8f2",
+      "current_sha256": "e88e0a353ea1b0fe9106eb197d7225d4d429496bee1e5b0385aa042140f939c8",
+      "current_bytes": 11780,
+      "current_blob": "863fc223df59ee3a5232eeb7d00d269cc194b297",
+      "basis_commits": [
+        "fd6f2bf3c674e16f53919f3d3b8507ef81b59291",
+        "27cf0ecfc9d11c67210b08f6206602ed639f2a26"
+      ],
+      "basis": "fd6f2bf 改以 P4 固定 tree 驗講座來源、修正拆 repo 後路徑；27cf0ec 改驗重建輸出路徑。"
+    },
+    {
+      "admitted_path": "corpus/market-wide/pipeline/research-coverage-view.mjs",
+      "kind": "reviewed_update",
+      "historical_sha256": "54f9988eb81b87084ef2ee176f67567daa93a5d771eca74a05170077b8ab840d",
+      "current_sha256": "846b4bafa68072f64f985db2ac5ce8e83a8de6671faa522b4a0edc666a97fdc3",
+      "current_bytes": 3641,
+      "current_blob": "391374d5d5d7eb03392f0fc88f158fc56614d529",
+      "basis_commits": [
+        "fd6f2bf3c674e16f53919f3d3b8507ef81b59291"
+      ],
+      "basis": "fd6f2bf 覆蓋檢視改從程式位置找 P5 根目錄，不依賴 CLAUDE.md。"
+    },
+    {
+      "admitted_path": "corpus/market-wide/q4-selection-20260917/proof-extension/check-research-coverage-status.py",
+      "kind": "reviewed_update",
+      "historical_sha256": "28c80cb75129cf5cf95ba117111dee331c94bf442915a3408c8f4776ee9317a2",
+      "current_sha256": "fc0c2001ec5322985da13ed318f421ef2946f71d5855ddf84a93e6ee67a670ce",
+      "current_bytes": 14375,
+      "current_blob": "acc5e4cb97d7b5e7bf3646c275c7d29f1b57e498",
+      "basis_commits": [
+        "fd6f2bf3c674e16f53919f3d3b8507ef81b59291",
+        "6f08f7eecaa63b58e85bfd6475a4f1d36344cdc4"
+      ],
+      "basis": "fd6f2bf 覆蓋檢查復接 929 並修路徑；6f08f7e 在 P4 固定 tree 內驗因子狀態接線。"
+    },
+    {
+      "admitted_path": "corpus/market-wide/q4-selection-20260917/proof-extension/r101-coverage-refresh/claude-review.md",
+      "kind": "restored_backup_bytes",
+      "historical_sha256": "7ee71c1c3dd4721e843a3b87583b8d5b564f1ad661eb7fef3e21dccc60c76be8",
+      "current_sha256": "5240ee1b07dba0122152b66196f899bd417b56bdab385a0aa55eb201e09f8253",
+      "current_bytes": 25925,
+      "current_blob": "b18231998cb4e7aa7e162773ebd914a9ed369712",
+      "basis_commits": [
+        "fd6f2bf3c674e16f53919f3d3b8507ef81b59291"
+      ],
+      "basis": "恢復固定遮罩備份 0a2b256 的原位元組（撤回收錄時 4 處星期格式改寫），供既有 929 SHA 閘門核對；見 PR #113 還原清單。"
+    },
+    {
+      "admitted_path": "corpus/market-wide/q4-selection-20260917/proof-extension/r105-nanya-forward-window/observer-view.mjs",
+      "kind": "reviewed_update",
+      "historical_sha256": "278e1cce46cf345dc3171cf6b38d534b1ea0f89c8676d719235f7f6c1e8fe8b2",
+      "current_sha256": "1369b62afc4c9cef490cc4347f0d02811881ed3e8e46fd71b2862e683386f86b",
+      "current_bytes": 6055,
+      "current_blob": "2bef2e6d9f56c7c3823c5afcfd07ca9dc666b385",
+      "basis_commits": [
+        "fc45d5f5d7125370e1bba680ac6fb82242a3645c"
+      ],
+      "basis": "fc45d5f R105 D14 遮罩來源採認：驗遮罩版 ustv-20260903-masked.html 與 D14 核准。"
+    },
+    {
+      "admitted_path": "corpus/market-wide/q4-selection-20260917/proof-extension/r113-nanya-valuation-decision/root-method-decision.md",
+      "kind": "restored_backup_bytes",
+      "historical_sha256": "d206e8765d7f203624a174acc21e5b0f92be81d1de0bfa83e5cc4fd6dacfaa99",
+      "current_sha256": "cb3813b2c9253d34ffda228cc15282886e68d53da915898748c345fe56cdfcce",
+      "current_bytes": 2225,
+      "current_blob": "7d6432d66178e1c704d192464ac66c1f2ea56162",
+      "basis_commits": [
+        "fd6f2bf3c674e16f53919f3d3b8507ef81b59291"
+      ],
+      "basis": "恢復固定遮罩備份 0a2b256 的原位元組（撤回收錄時 2 處星期格式改寫），供既有 929 SHA 閘門核對；見 PR #113 還原清單。"
+    },
+    {
+      "admitted_path": "corpus/market-wide/q4-selection-20260917/proof-extension/r115-visco-policy-audit/claude-review.md",
+      "kind": "restored_backup_bytes",
+      "historical_sha256": "f80a2223df37cf44f27c7b06afa4c6376c6208028220dbc4a9c375e0831aee73",
+      "current_sha256": "f1e8ce7cfb630bf5f5cbe133bd1604355b921fdeb1b57c9feb103ae8be645751",
+      "current_bytes": 1465,
+      "current_blob": "31989352e176b3fcb0cdfba455273db597534b16",
+      "basis_commits": [
+        "fd6f2bf3c674e16f53919f3d3b8507ef81b59291"
+      ],
+      "basis": "恢復固定遮罩備份 0a2b256 的原位元組（撤回收錄時 1 處星期格式改寫），供既有 929 SHA 閘門核對；見 PR #113 還原清單。"
+    },
+    {
+      "admitted_path": "corpus/market-wide/q4-selection-20260917/proof-extension/r90-observer/source-adoption-review.md",
+      "kind": "restored_backup_bytes",
+      "historical_sha256": "344ede1a78525d743d03b8eb5e6b0905c51ce75fdc9009668e8714dcd8af1944",
+      "current_sha256": "cc2a85edceebee64cb997924f5095170e3b47c8ebd8e490c3dd6f580e6d79b9a",
+      "current_bytes": 68866,
+      "current_blob": "2f2dfbfd022f9703c029afd7da817e4ba900ff69",
+      "basis_commits": [
+        "fd6f2bf3c674e16f53919f3d3b8507ef81b59291"
+      ],
+      "basis": "恢復固定遮罩備份 0a2b256 的原位元組（撤回收錄時 22 處星期格式改寫），供既有 929 SHA 閘門核對；見 PR #113 還原清單。"
+    },
+    {
+      "admitted_path": "corpus/market-wide/q4-selection-20260917/proof-extension/r91-q4-audit/coverage-refresh.mjs",
+      "kind": "reviewed_update",
+      "historical_sha256": "d8514f1f4b6fab9704b2d5b1bb4da950a82819cc158f5ff1c03d7d52e7feb3bd",
+      "current_sha256": "d9d6f1c270e2629de9b5c808d0e9d4d4ffb8de24ba43c5b195186f41206f4e6e",
+      "current_bytes": 2086,
+      "current_blob": "1fceeab3d6750f89d92729d2f90d7b9f3e883663",
+      "basis_commits": [
+        "fd6f2bf3c674e16f53919f3d3b8507ef81b59291"
+      ],
+      "basis": "fd6f2bf R91 覆蓋更新程式：驗歷史 SHA 前只把 7 條路徑的舊前綴補回。"
+    },
+    {
+      "admitted_path": "corpus/market-wide/q4-selection-20260917/proof-extension/r92-nanya-forward/STATUS.md",
+      "kind": "restored_backup_bytes",
+      "historical_sha256": "e3df457e3f939abaf5405ae7209cf9cc306d05817df6ad6499686f5a8a74e6a8",
+      "current_sha256": "d343e1aee77e67950e3f60b86d270b0c81965fb3bce78f8d180c73a3e60204d2",
+      "current_bytes": 1965,
+      "current_blob": "08aa697346e9dad6efcde46dee6ff82d4de85423",
+      "basis_commits": [
+        "fd6f2bf3c674e16f53919f3d3b8507ef81b59291"
+      ],
+      "basis": "恢復固定遮罩備份 0a2b256 的原位元組（撤回收錄時 2 處星期格式改寫），供既有 929 SHA 閘門核對；見 PR #113 還原清單。"
+    },
+    {
+      "admitted_path": "corpus/market-wide/q4-selection-20260917/proof-extension/r92-nanya-forward/scenario-review-round2.md",
+      "kind": "restored_backup_bytes",
+      "historical_sha256": "a6e82ee89a3bddf0405025ba40f62aa35b9067af1d86c52358ddffe3281f4028",
+      "current_sha256": "e1112a5051008b4a9fc97e1894d329ceec6b1b0628fcf11f52a117cd54c7e770",
+      "current_bytes": 2499,
+      "current_blob": "f3af9c804931e02a62bc8607de3a13ff21db540d",
+      "basis_commits": [
+        "fd6f2bf3c674e16f53919f3d3b8507ef81b59291"
+      ],
+      "basis": "恢復固定遮罩備份 0a2b256 的原位元組（撤回收錄時 1 處星期格式改寫），供既有 929 SHA 閘門核對；見 PR #113 還原清單。"
+    },
+    {
+      "admitted_path": "corpus/market-wide/q4-selection-20260917/proof-extension/r92-nanya-forward/valuation-reference/claude-review-correction.md",
+      "kind": "restored_backup_bytes",
+      "historical_sha256": "cb9ff84292a43ec7fc3dcd2ac95dc39f63c46c8302d011c5fc01cbcf137bc56e",
+      "current_sha256": "9643b47a5e69e2b4b3c8bb19febb1853b211c4872ab9ddf8475e4ff2b272e98d",
+      "current_bytes": 1836,
+      "current_blob": "bfee7a7524d906cbb7b75eac44d9729dcb69e703",
+      "basis_commits": [
+        "fd6f2bf3c674e16f53919f3d3b8507ef81b59291"
+      ],
+      "basis": "恢復固定遮罩備份 0a2b256 的原位元組（撤回收錄時 3 處星期格式改寫），供既有 929 SHA 閘門核對；見 PR #113 還原清單。"
+    },
+    {
+      "admitted_path": "corpus/market-wide/q4-selection-20260917/proof-extension/r93-external-target-refresh/coverage-copy-review.md",
+      "kind": "restored_backup_bytes",
+      "historical_sha256": "196ab30b8aa8050c99fdfec00626ab48297199f7a047eb1a5bd9b99096d34cd1",
+      "current_sha256": "7b5eac9d2ebb041b5069bce7ce9b35e5a2978ee0e64050f73b039a156b8db34e",
+      "current_bytes": 10654,
+      "current_blob": "a902233fdbf8bcf68e676d9132d71fe21dca6ee2",
+      "basis_commits": [
+        "fd6f2bf3c674e16f53919f3d3b8507ef81b59291"
+      ],
+      "basis": "恢復固定遮罩備份 0a2b256 的原位元組（撤回收錄時 1 處星期格式改寫），供既有 929 SHA 閘門核對；見 PR #113 還原清單。"
+    },
+    {
+      "admitted_path": "corpus/market-wide/q4-selection-20260917/proof-extension/r93-external-target-refresh/coverage-view.mjs",
+      "kind": "reviewed_update",
+      "historical_sha256": "95e850c7be1724fa4fdfebc67103770c4745f5754dfc8400088da8f5f1fc79b7",
+      "current_sha256": "4d228c202c23dbec6740933859c3e70433f5c46d5672e6a50bb36f323db952ea",
+      "current_bytes": 6287,
+      "current_blob": "a1b4e25aba5ce070ef7a4c8ba9d585886f7c040d",
+      "basis_commits": [
+        "27cf0ecfc9d11c67210b08f6206602ed639f2a26",
+        "fc45d5f5d7125370e1bba680ac6fb82242a3645c"
+      ],
+      "basis": "27cf0ec D12、fc45d5f D14 遮罩來源採認：驗遮罩版 SHA 與核准紀錄。"
+    },
+    {
+      "admitted_path": "corpus/market-wide/q4-selection-20260917/proof-extension/r94-operating-inputs/map-review.md",
+      "kind": "restored_backup_bytes",
+      "historical_sha256": "3481265d589e8cd3be5a83d038ae9db4a80c18bf5741ebd9a95412bee7cdfb0d",
+      "current_sha256": "ae38812d4fd8a0332f95967490db6ff6c10831230dff5085963b7fa77f51ff2e",
+      "current_bytes": 8908,
+      "current_blob": "30d2942cb19b74f8d652e4c3ac2897ac81ea25ac",
+      "basis_commits": [
+        "fd6f2bf3c674e16f53919f3d3b8507ef81b59291"
+      ],
+      "basis": "恢復固定遮罩備份 0a2b256 的原位元組（撤回收錄時 3 處星期格式改寫），供既有 929 SHA 閘門核對；見 PR #113 還原清單。"
+    },
+    {
+      "admitted_path": "corpus/market-wide/q4-selection-20260917/proof-extension/r95-primary-outlook/3491-profit-bridge.md",
+      "kind": "restored_backup_bytes",
+      "historical_sha256": "549e8d35640a0b5b93cd52e66d6c06d1fff3f06796214be0c04e16261ff6d474",
+      "current_sha256": "235498162ceeba2d2ecf732a7291b92c735791751c22d8e408e3ac05f674df03",
+      "current_bytes": 2533,
+      "current_blob": "c1858ab5143ab98c8c31d2d0309994cde3790c22",
+      "basis_commits": [
+        "bf0062d6f67ca19ac478798adf1cd3e6303db0a0"
+      ],
+      "basis": "恢復固定遮罩備份 0a2b256 的原位元組（撤回收錄時 2 處星期格式改寫），供既有 929 SHA 閘門核對；見 PR #113 還原清單。"
+    },
+    {
+      "admitted_path": "corpus/market-wide/q4-selection-20260917/proof-extension/r96-valuation-adoption/fairness-audit.md",
+      "kind": "restored_backup_bytes",
+      "historical_sha256": "ee32492e842d80fd53e7158b27c45fbb4da048aceef6d0f660f88f0687476c40",
+      "current_sha256": "3c191998e4180a2aafd12940610c9f6281fbe80d0e346127428268bf4ca1ecd5",
+      "current_bytes": 5965,
+      "current_blob": "4a587cf38b585f6df480c864c8428df46ca2f170",
+      "basis_commits": [
+        "fd6f2bf3c674e16f53919f3d3b8507ef81b59291"
+      ],
+      "basis": "恢復固定遮罩備份 0a2b256 的原位元組（撤回收錄時 2 處星期格式改寫），供既有 929 SHA 閘門核對；見 PR #113 還原清單。"
+    },
+    {
+      "admitted_path": "corpus/market-wide/q4-selection-20260917/proof-extension/r96-valuation-adoption/final-review.md",
+      "kind": "restored_backup_bytes",
+      "historical_sha256": "03a3d68fca67964711a9971b714aa212fdc785dbbb9e0e50fe81f7b722ee2a0e",
+      "current_sha256": "41443677b8185eb6403dbdc75d627fa8ed0ecc84fd6a0c1f1758f989776767cb",
+      "current_bytes": 15380,
+      "current_blob": "eabaa04660f00b3e8887094f41239a53092557e6",
+      "basis_commits": [
+        "fd6f2bf3c674e16f53919f3d3b8507ef81b59291"
+      ],
+      "basis": "恢復固定遮罩備份 0a2b256 的原位元組（撤回收錄時 3 處星期格式改寫），供既有 929 SHA 閘門核對；見 PR #113 還原清單。"
+    },
+    {
+      "admitted_path": "corpus/market-wide/q4-selection-20260917/proof-extension/r96-valuation-adoption/review.md",
+      "kind": "restored_backup_bytes",
+      "historical_sha256": "9eb7ce4c1669b5837212b8a0e421c0b3889fde6844857f7b1e7c862c03789f2e",
+      "current_sha256": "e9a788dec4d2b8bb6a55d519dcfaefde2436ea65ec4a949f0c29b51de5510d4f",
+      "current_bytes": 12328,
+      "current_blob": "3582f4cf1631819adaa6d2ca7286a5ced37a9042",
+      "basis_commits": [
+        "fd6f2bf3c674e16f53919f3d3b8507ef81b59291"
+      ],
+      "basis": "恢復固定遮罩備份 0a2b256 的原位元組（撤回收錄時 6 處星期格式改寫），供既有 929 SHA 閘門核對；見 PR #113 還原清單。"
+    },
+    {
+      "admitted_path": "corpus/market-wide/q4-selection-20260917/proof-extension/r97-nandian-quarter-bridge/README.md",
+      "kind": "restored_backup_bytes",
+      "historical_sha256": "0f6ebd566b5dc6fcd022ab072774ff4364964c207beb0a718832cf13fa494669",
+      "current_sha256": "fd18e852ee86286b75ba3ebdac7f3c6bd9f06b9ac7ee4f9c88c1905b01b3353c",
+      "current_bytes": 5627,
+      "current_blob": "55ba2782ce5abec79203c274371be68a32cbdd8a",
+      "basis_commits": [
+        "fd6f2bf3c674e16f53919f3d3b8507ef81b59291"
+      ],
+      "basis": "恢復固定遮罩備份 0a2b256 的原位元組（撤回收錄時 2 處星期格式改寫），供既有 929 SHA 閘門核對；見 PR #113 還原清單。"
+    },
+    {
+      "admitted_path": "corpus/market-wide/q4-selection-20260917/proof-extension/r97-nandian-quarter-bridge/final-signoff.md",
+      "kind": "restored_backup_bytes",
+      "historical_sha256": "cb68786bccca5419b66fef5e82b874425f9d65800c6550e900320483ab848735",
+      "current_sha256": "c73f8a86cd0e732a070136e0b9bf86c77b735e3fd73e3326c005c74f8a9cd88c",
+      "current_bytes": 4686,
+      "current_blob": "8585a570b0f19d09ddbbe2a8df30fcfdc26c2bc5",
+      "basis_commits": [
+        "fd6f2bf3c674e16f53919f3d3b8507ef81b59291"
+      ],
+      "basis": "恢復固定遮罩備份 0a2b256 的原位元組（撤回收錄時 3 處星期格式改寫），供既有 929 SHA 閘門核對；見 PR #113 還原清單。"
+    },
+    {
+      "admitted_path": "corpus/market-wide/q4-selection-20260917/proof-extension/r97-nandian-quarter-bridge/research.md",
+      "kind": "restored_backup_bytes",
+      "historical_sha256": "8ea8a3d1130067c72b6d1ddf1404ec3168d3b676fca9f9db66cdcb3ab9f26c8a",
+      "current_sha256": "93a1561fa463d7e0f28b805a64e2cd9fe4ca5011c7231f1727220b25825b80f0",
+      "current_bytes": 17604,
+      "current_blob": "2e35d2f7bc5facab9d4c1b63e328a0e6c47e9175",
+      "basis_commits": [
+        "fd6f2bf3c674e16f53919f3d3b8507ef81b59291"
+      ],
+      "basis": "恢復固定遮罩備份 0a2b256 的原位元組（撤回收錄時 7 處星期格式改寫），供既有 929 SHA 閘門核對；見 PR #113 還原清單。"
+    },
+    {
+      "admitted_path": "corpus/market-wide/q4-selection-20260917/proof-extension/r97-nandian-quarter-bridge/story.md",
+      "kind": "restored_backup_bytes",
+      "historical_sha256": "975c8e62182dc56fbad6f608325d0f62c33734880f8e2a8fde67b095e427140c",
+      "current_sha256": "c73e9d4b2e497b83b6ebcf1ddfb3470f5b6755e43ace57fe1d678498e53cf467",
+      "current_bytes": 5064,
+      "current_blob": "a9a5a7e97fac1d4135c520a85d3fbcf01a52bee5",
+      "basis_commits": [
+        "fd6f2bf3c674e16f53919f3d3b8507ef81b59291"
+      ],
+      "basis": "恢復固定遮罩備份 0a2b256 的原位元組（撤回收錄時 2 處星期格式改寫），供既有 929 SHA 閘門核對；見 PR #113 還原清單。"
+    },
+    {
+      "admitted_path": "corpus/market-wide/q4-selection-20260917/proof-extension/r97-nandian-quarter-bridge/tables.md",
+      "kind": "restored_backup_bytes",
+      "historical_sha256": "d55d5af9fb6886ce554e2d82ac4cc356e87f9739b2473a049c067a7fc5ff5c20",
+      "current_sha256": "5770b316853ff5717d6652687266ed7f5ca5c11dea3e037fe5f03b54eda96d06",
+      "current_bytes": 10580,
+      "current_blob": "15c1b29e2cc00d37c1e97d9f88e2aa6dad58be51",
+      "basis_commits": [
+        "fd6f2bf3c674e16f53919f3d3b8507ef81b59291"
+      ],
+      "basis": "恢復固定遮罩備份 0a2b256 的原位元組（撤回收錄時 2 處星期格式改寫），供既有 929 SHA 閘門核對；見 PR #113 還原清單。"
+    },
+    {
+      "admitted_path": "corpus/market-wide/q4-selection-20260917/proof-extension/research-coverage-status.json",
+      "kind": "reviewed_update",
+      "historical_sha256": "619e6fefcab83f4663b6ab5608d54743b32e5f13c0082ad037f79cf39597f3e8",
+      "current_sha256": "277ad0b549d0c85fdff2cfab50f9e31e79482d08f29b8fd953636731436e6d61",
+      "current_bytes": 12241,
+      "current_blob": "b36876813032b067ea54ffbaa70b0993594342ff",
+      "basis_commits": [
+        "fd6f2bf3c674e16f53919f3d3b8507ef81b59291"
+      ],
+      "basis": "fd6f2bf 只改 7 條路徑共 14 處舊前綴（docs/self-media/），去除前綴後與歷史逐位元組相同。"
+    }
+  ],
+  "additions": [
+    {
+      "admitted_path": "corpus/market-wide/raw-new/kgi-h1-results.html",
+      "sha256": "ba3aa6ad472c283316023727eeb7cc9c17af6c2fc7369956299271ded0649427",
+      "bytes": 80106,
+      "blob": "62d632ed88e760c657166b215d2bdebe400ebc6d",
+      "basis_commits": [
+        "a100776cf96b1792aa21c0f3023361525ecc7ffb"
+      ],
+      "basis": "凱基 H1 新聞稿遮罩版：第 120 行匿名防偽欄位 1 處換成 [MASKED-CSRF]；沿用原引用路徑。歷史 backup 條目（blob 341aedc9）保留不變，不作交付。",
+      "gate": "kgi-h1-resign"
+    },
+    {
+      "admitted_path": "corpus/market-wide/pipeline/kgi-h1-resign/receipt.json",
+      "sha256": "77144f957cd767e8ff6ac38322d4da39b17f086707f5501317980365b5d93b17",
+      "bytes": 1070,
+      "blob": "bf60347bc8261c07bd32e666e48488bb97391b8b",
+      "basis_commits": [
+        "a100776cf96b1792aa21c0f3023361525ecc7ffb"
+      ],
+      "basis": "凱基重簽收據：綁定舊／新 SHA、遮罩腳本、查核紀錄、驗證程式與研究欄位。",
+      "gate": "kgi-h1-resign"
+    }
+  ]
+}

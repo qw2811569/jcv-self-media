@@ -1,17 +1,26 @@
 {
-  "status": "PASS_ARCHIVE_CUSTODY",
-  "scope": "本次只核對歷史收錄檔案、遮罩與帳本格式；未重驗投資結論、模型或網站交付。",
+  "status": "PASS_ARCHIVE_CUSTODY_CURRENT",
+  "scope": "本次只核對現行收錄檔案（歷史清單＋現行覆蓋清單）、遮罩與帳本格式；未重驗投資結論、模型或網站交付。",
+  "overlay_version": "rs71-v1",
+  "pinned_commit": "a100776cf96b1792aa21c0f3023361525ecc7ffb",
   "backup_commit": "0a2b256beb67b519a8c05fd369912b2da8ebef20",
+  "replacements": 26,
+  "additions": 2,
+  "kgi_masked_sha256": "ba3aa6ad472c283316023727eeb7cc9c17af6c2fc7369956299271ded0649427",
+  "historical_receipt": "admission-verify-report-20261112.json",
   "historical_result": "historical-verify-report.json",
   "historical_result_rerun": false,
   "provenance": {
     "validator_inputs": {
       "stock-reports/2026-09-15-wave-candidates/corpus/admission/source-files.json": "73f7da89792e6b1c3f7ab3366385d4f729a276a95ecd1856c05c5214a041037a",
-      "stock-reports/2026-09-15-wave-candidates/corpus/admission/archive.py": "7e5248e2ddd15bf82f51eb3c0c16c64b82de5f59d24ea5f3295db4c4edb65637",
+      "stock-reports/2026-09-15-wave-candidates/corpus/admission/current-rs71-v1.json": "a8edad3b8d7fc7b7147e93b152d42d54eb0a05c27ebeea200d33e4a8358f7ae5",
+      "stock-reports/2026-09-15-wave-candidates/corpus/admission/archive.py": "321f388da8d570a8e3d14cfb9b3ca7deb9df1ab977a96c138060f22e0fd25db3",
+      "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/pipeline/kgi-h1-resign/receipt.json": "77144f957cd767e8ff6ac38322d4da39b17f086707f5501317980365b5d93b17",
       "stock-reports/2026-09-15-wave-candidates/corpus/evidence-closure/pipeline/sources.jsonl": "143c0ccb28bfa9d7a3e512caa7c3de07dd8eca27b9427fb6cb161fd5ab62d0e4",
       "stock-reports/2026-09-15-wave-candidates/corpus/evidence-closure/pipeline/sources.md": "98e57da183e1c0c5304fa4ecfbc87ea81e30cdb972838a5a038a424ff90aeabf",
       "stock-reports/2026-09-15-wave-candidates/corpus/evidence-closure/pipeline/data-lock.json": "9a68c5d458cafbba66822d8095aa436c89e2dee632f5ad7758451aa8f6a8b6e4",
-      "stock-reports/2026-09-15-wave-candidates/corpus/evidence-closure/pipeline/historical-verify-report.json": "6dd3f223b2e9381902875c8f2de617d10cc9f12602e26e2405638b30eb636423"
+      "stock-reports/2026-09-15-wave-candidates/corpus/evidence-closure/pipeline/historical-verify-report.json": "6dd3f223b2e9381902875c8f2de617d10cc9f12602e26e2405638b30eb636423",
+      "stock-reports/2026-09-15-wave-candidates/corpus/evidence-closure/pipeline/admission-verify-report-20261112.json": "8ab98ea5040208c7d91092ab61ca4cdbdae21632b6e19cbc7989ae307e8dc0b7"
     }
   }
 }

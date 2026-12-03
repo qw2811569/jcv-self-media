@@ -1,6 +1,6 @@
 # 8046 quarter bridge — generated tables (do not edit; run `python3 model.py`)
 
-Price basis 2026-09-18（星期五） close 1,100. Units TWD thousand unless stated. Issued shares 646,165,487.
+Price basis 2026-09-18(Fri) close 1,100. Units TWD thousand unless stated. Issued shares 646,165,487.
 
 ## Official history
 
@@ -108,7 +108,7 @@ Diluted-reference denominator 646,176,000 (official 2026H1 diluted weighted shar
 ## Three rulers at 1,100
 
 - PE: see tables above (window EPS median 22.86 → 48.1x; min 78.4x; max 35.4x).
-- PB: BVPS 2026-06-30（星期二） 76.24 → PB 14.4x. Not applicable as an anchor (see model.json three_rulers.PB.reason).
+- PB: BVPS 2026-06-30 76.24 → PB 14.4x. Not applicable as an anchor (see model.json three_rulers.PB.reason).
 - PS: window revenue/share low/plateau 98.3 → PS 11.19x; mid/plateau 107.4 → PS 10.24x; high/plateau 116.0 → PS 9.49x. Not applicable as an anchor (see model.json).
 
 ## Root window-challenge rows (recomputed; consistency flag added)

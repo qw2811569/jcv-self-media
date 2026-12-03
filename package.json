@@ -7,7 +7,9 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "node --test podcast/tools/lib/*.test.mjs podcast/tools/*.test.mjs && python3 -m unittest discover -s podcast/tests -p 'test_*.py'",
+    "test": "node --test podcast/tools/lib/*.test.mjs podcast/tools/*.test.mjs && python3 -m unittest discover -s podcast/tests -p 'test_*.py' && npm run test:live-edit",
+    "test:live-edit": "python3 -m unittest discover -s live-edit/tests -p 'test_*.py'",
+    "test:live-edit-browser": "JCV_LIVE_BROWSER_TESTS=1 python3 -m unittest discover -s live-edit/tests -p 'test_build_browser.py' -v",
     "test:browser": "node --test podcast/tools/browser/*.test.mjs",
     "install:browsers": "playwright install chromium",
     "check:biaotai-issued-shares": "python3 podcast/tools/check_biaotai_issued_shares.py",

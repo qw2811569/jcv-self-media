@@ -1,6 +1,6 @@
 # r96 最終複審（Claude）：3491 昇達科 observer 估值處置
 
-審查日：2026-09-20（星期日）。資料截止：2026-09-18（星期五）。兩方輪（Claude ↔ root），非三方。
+審查日：2026-09-20(Sun)。資料截止：2026-09-18(Fri)。兩方輪（Claude ↔ root），非三方。
 只讀本目錄 `review.md`（我的原審）、`root-response.md`、`proposal.json`、`3491-change-ledger.json`、`conditional-crosscheck.json`、`fairness-audit.md`（含 root 修正段）、`apply-current-valuations.mjs`，以及 `../r95-primary-outlook/3491-profit-sensitivity.json`、`../r18-unmodeled-directions-20260918.json#/models/9`、`../r91-q4-audit/observer-score-inputs.json#/directions/19`、`../r94-operating-inputs/3491/inputs.json`、`../../../pipeline/score-engine.mjs`。本檔只新增 `final-review.md`；未改任何其他檔案，未 commit、未 push、未部署、未動講稿與簡報。
 
 審查時各檔 sha256（後續任何改動以此為比對基準）：
@@ -97,7 +97,7 @@ root 對：2027H1 獲利與股數都未定，「任何合理」是不可反證�
 
 | 條件 | 原審要求 | 現況（原文 quote） | 判定 |
 |---|---|---|---|
-| C1 basis 保留殘餘事實 | 舊價退歷史情境、Q3/Q4 輸入已換、代入同倍數仍低於現價、待裁決是倍數與歸母 | `after.valuation.basis`：「同窗估值重估中。舊563.32元保留為歷史情境；Q3、Q4收入假設已更新。沿用舊2027H1假設與35倍時，敏感度仍低於2026-09-18（星期五）收盤1,565元；併購後歸母獲利、稀釋股數及2027H1尚待重建。」 | **滿足**。「仍低於」有 crosscheck 568.46–624.40 vs 1,565 撐；四個要素齊。 |
+| C1 basis 保留殘餘事實 | 舊價退歷史情境、Q3/Q4 輸入已換、代入同倍數仍低於現價、待裁決是倍數與歸母 | `after.valuation.basis`：「同窗估值重估中。舊563.32元保留為歷史情境；Q3、Q4收入假設已更新。沿用舊2027H1假設與35倍時，敏感度仍低於2026-09-18(Fri)收盤1,565元；併購後歸母獲利、稀釋股數及2027H1尚待重建。」 | **滿足**。「仍低於」有 crosscheck 568.46–624.40 vs 1,565 撐；四個要素齊。 |
 | C2 headline 不中性化 | 價格關係不能整句拿掉 | `after.headline`：「低軌衛星新單重啟；現價仍高於35倍研究情境，歸母估值待補。」 | **滿足**。不用 TTM 說法（§2.2 concede）。 |
 | C3-a 欄位一致 | `multipleQuality`／`multipleSourceTier` 隨 1303、6782 先例 | after：`missing`／`無可比倍數`；r91 現行 1303、6782 兩列實查同為 `missing`／`無可比倍數`／`comparable:false`／`null` | **滿足** |
 | C3-b ledger 補 Q3 | 1,057.1 → 927–934 百萬 | ledger 第 1 列 `2026Q3 revenue` old 1057.1、new [927.0996, 933.5232]，與 R95 敏感度 Q3 min/max **逐位元相同**；Q4 列 [1555.924…, 1640.137…] 亦逐位元相同 | **滿足** |

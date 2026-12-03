@@ -1,4 +1,4 @@
-# R92 修正版四點複驗（Claude round 2，2026-09-20（星期日））
+# R92 修正版四點複驗（Claude round 2，2026-09-20(Sun)）
 
 Hash：`scenario-review-inputs.json` 六檔 sha256 全符。沙箱副本重跑 `build-scenarios.py`，產出與受審 `scenario-results.json` byte 相同；`check-scenarios.py` PASS。
 

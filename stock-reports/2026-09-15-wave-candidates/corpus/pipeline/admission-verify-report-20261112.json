@@ -1,0 +1,17 @@
+{
+  "status": "PASS_ARCHIVE_CUSTODY",
+  "scope": "本次只核對歷史收錄檔案、遮罩與帳本格式；未重驗投資結論、模型或網站交付。",
+  "backup_commit": "0a2b256beb67b519a8c05fd369912b2da8ebef20",
+  "historical_result": "historical-verify-report.json",
+  "historical_result_rerun": false,
+  "provenance": {
+    "validator_inputs": {
+      "stock-reports/2026-09-15-wave-candidates/corpus/admission/source-files.json": "73f7da89792e6b1c3f7ab3366385d4f729a276a95ecd1856c05c5214a041037a",
+      "stock-reports/2026-09-15-wave-candidates/corpus/admission/archive.py": "7e5248e2ddd15bf82f51eb3c0c16c64b82de5f59d24ea5f3295db4c4edb65637",
+      "stock-reports/2026-09-15-wave-candidates/corpus/pipeline/sources.jsonl": "d4a91aa7470a0e6ec5886f67c90ba7db225031a700e49c0cc1bb623805403c37",
+      "stock-reports/2026-09-15-wave-candidates/corpus/pipeline/sources.md": "4d2418e853f046bb4d1f45264d87151cf06c4b2b752aa4881c175d195329f5f5",
+      "stock-reports/2026-09-15-wave-candidates/corpus/pipeline/data-lock.json": "4543b16ae677153910a70e8031342772d8287373a59b2a5afe1bb72ba0ecf01b",
+      "stock-reports/2026-09-15-wave-candidates/corpus/pipeline/historical-verify-report.json": "2333576ff576ed61186813e70105f549cff5362ef848a743a16647629af50047"
+    }
+  }
+}
