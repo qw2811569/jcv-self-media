@@ -63,7 +63,8 @@ git -C "$DEST" checkout --detach "$APPROVED_SHA"
 /opt/homebrew/bin/python3 -B "$DEST/live-edit/adapter.py" --list-targets
 ```
 
-- 換版／回退工具（`$DEST` 已有 repo 時）用下面整段，**每一步失敗都 `exit 1`，整段沒跑到最後一行 `TOOL_OK` 就不得做任何驗收**；另開 shell 單獨跑 `--selfcheck`／`--list-targets` 的輸出不算數。不要另 clone 到內碟。
+- 換版／回退工具（`$DEST` 已有 repo 時）用下面整段，**每一步失敗都 `exit 1`，整段沒跑到最後一行 `TOOL_OK` 就不得做任何驗收**；另開 shell 單獨跑 `--selfcheck`／`--list-targets` 的輸出不算數。`--selfcheck` 成功**不代表版本對**：版本以本段的 SHA 與乾淨工作樹核對為準。執行任何 adapter 前必須先過版本核對。不要另 clone 到內碟。
+- 另外由 HA 人工確認 `config.json` 的 `adapter` 正好是 `$DEST/live-edit/adapter.py`（受信工具就是這個 repo 的工作檔）；不是就停。
 
 ```bash
 set -euo pipefail
@@ -71,18 +72,32 @@ DEST=/Volumes/JCV-Projects/runtime/live-edit/selfmedia-adapters/self-media
 APPROVED_SHA='填要換到的已審 SHA 完整 40 碼'
 [[ "$APPROVED_SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "APPROVED_SHA 不是 40 碼"; exit 1; }
 [ -d "$DEST/.git" ] || { echo "DEST 不是 repo，停"; exit 1; }
+TOP=$(git -C "$DEST" rev-parse --show-toplevel) || { echo "git 查詢失敗，停"; exit 1; }
+[ "$TOP" = "$DEST" ] || { echo "DEST 不是 repo 根（$TOP），停"; exit 1; }
+tool_clean() {                                         # 0＝乾淨；有改動或 git 出錯都回非 0
+  local st
+  st=$(git -C "$DEST" status --porcelain --untracked-files=all) || { echo "git status 失敗"; return 2; }
+  [ -z "$st" ] || { echo "受信工具有不明改動："; echo "$st"; return 1; }
+  git -C "$DEST" ls-files --error-unmatch live-edit/adapter.py live-edit/render.mjs >/dev/null || { echo "工作檔不是受追蹤檔"; return 2; }
+}
 OLD=$(git -C "$DEST" rev-parse --verify HEAD) || { echo "讀不到舊 SHA，停"; exit 1; }
 echo "OLD=$OLD"                                        # 記進收據
+tool_clean || { echo "換版前不乾淨，停；不 checkout、不清除，交人工"; exit 1; }
 git -C "$DEST" fetch origin || { echo "fetch 失敗，停"; exit 1; }
 git -C "$DEST" checkout --detach "$APPROVED_SHA" || { echo "checkout 失敗，停"; exit 1; }
 NOW=$(git -C "$DEST" rev-parse --verify HEAD) || { echo "讀不到新 SHA，停"; exit 1; }
 [ "$NOW" = "$APPROVED_SHA" ] || { echo "SHA 不符，停"; exit 1; }
+tool_clean || { echo "checkout 後不乾淨，停"; exit 1; }
 (cd "$DEST" && npm ci --ignore-scripts) || { echo "npm ci 失敗，停（工具已在新 SHA 但相依不完整）"; exit 1; }
+NOW=$(git -C "$DEST" rev-parse --verify HEAD) || { echo "讀不到 SHA，停"; exit 1; }
+[ "$NOW" = "$APPROVED_SHA" ] || { echo "npm ci 後 SHA 不符，停"; exit 1; }
+tool_clean || { echo "npm ci 後工作樹被改，停"; exit 1; }   # 版本核對過了才跑 adapter
 /opt/homebrew/bin/python3 -B "$DEST/live-edit/adapter.py" --selfcheck || { echo "selfcheck 失敗，停"; exit 1; }
 /opt/homebrew/bin/python3 -B "$DEST/live-edit/adapter.py" --list-targets || { echo "list-targets 失敗，停"; exit 1; }
 echo TOOL_OK
 ```
 
+- 不明改動（含未追蹤檔）一律停，**不 `checkout --force`、不 `reset`、不 `clean`、不 `stash`**，那可能是別人的工作；交人工確認。`node_modules/` 由 `.gitignore` 排除，不列入。
 - 換版或回退中途停下時：工具可能停在半新半舊狀態。先照第 6 節停用 self-media build、重載 MCP，回報 `OLD` 與停在哪一步，不做驗收、不自行重試。
 - `$DEST` 不得在內容根裡，連接器也不得可寫；adapter 會拒絕重疊（`bad_content_root`）。
 - `--selfcheck` 只檢查：`render.mjs`、`node_modules/playwright`、node 執行檔、隨附字型、三個系統字型檔在不在。**不啟動 Chromium、不讀內容根**；Chromium 能不能跑、成品對不對，以第 5 節實際 build 為準。
@@ -220,7 +235,7 @@ python3 "$T/init_live.py" verify --content-root "$ROOT" --source-repo "$SRC" --a
 | 4 | ChatGPT 改稿＋build | 未驗 |
 | 5 | 兩端 undo 回退 | 未驗 |
 
-收據規則：只填下列表格欄位會用到的值：SHA／commit、target ID、實跑時間、成功／失敗與錯誤碼、PNG 張數、PDF 頁數、頁碼、OK／NG／未看、是否本人在場、內容根相對路徑；**不貼** 連接器網址、token、憑證、對話連結、私人稿件內文（改的句子只寫「第幾頁哪一段」）。收據寫在 prod-request 尾端 `## 結果`；開發端 `.tmp/` 的收據不算正式。
+收據規則：只填下列表格欄位會用到的值：SHA／commit、target ID、實跑時間、成功／失敗與錯誤碼、PNG 張數、PDF 頁數、頁碼、各表格的結果值（OK／NG／空白頁／缺字／裁切／未看）、備註（只寫原因，例如「p7 空白」「p3 未看：時間不夠」「8/09 封面黑框，原產物就有」，以及「12/12 無空白」）、是否本人在場、內容根相對路徑；**不貼** 連接器網址、token、憑證、對話連結、私人稿件內文（改的句子只寫「第幾頁哪一段」）。收據寫在 prod-request 尾端 `## 結果`；開發端 `.tmp/` 的收據不算正式。
 
 #### 收據 1：其餘 5 個 target（經 MCP `build <ID>`）
 
@@ -244,7 +259,7 @@ python3 "$T/init_live.py" verify --content-root "$ROOT" --source-repo "$SRC" --a
 | 8/09 `stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/exports/三集瑞-KY-6862-高功率電感族群完整研究.pdf` |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | 8/10 `stock-reports/2026-08-10-6862-3357-power-inductor/exports/高功率電感-AI伺服器供電-族群完整研究.pdf` |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 
-每格填 OK／空白頁／缺字／裁切／**未看**／其他（備註說明）；全看完且無空白才在備註寫「12/12 無空白」。不得以 PNG、頁數或開發機結果代替實際 PDF 目驗。
+每格只填 OK／空白頁／缺字／裁切／NG／**未看** 其中一個；選空白頁、缺字、裁切、NG 或未看時，備註寫頁碼與原因（不寫稿件內文）。12 格全是 OK 才在備註寫「12/12 無空白」；有任何一格是未看或空白，該份 PDF 就是**未過**，不得寫成已驗。不得以 PNG、頁數或開發機結果代替實際 PDF 目驗。
 
 #### 收據 3、4、5：兩聊天端改稿、build、回退
 
@@ -257,14 +272,41 @@ python3 "$T/init_live.py" verify --content-root "$ROOT" --source-repo "$SRC" --a
 3. **build 前**核 HEAD＝R（R 之後有任何別人的提交就停，不 build）；`build ase-3711-report`，回 13 個相對路徑、`public_paths` 空；核 B 的父＝R，記 build commit B（訊息 `live-edit: build ase-3711-report`）。
 4. 連接器 `read` 讀回 `report.html` 改過那段，確認是新字。連接器不讀二進位：HA 本機 `open "$ROOT"/stock-reports/2026-07-20-ase-3711/exports/日月光投控-3711-個股完整研究.pdf`（12 頁、第 N 頁看到新字）與**第 N 頁的 PNG** `exports/page-NN.png`（兩位數補零，例如第 2 頁是 `page-02.png`）。
 5. 在**同一個聊天端**經連接器依序回退：**undo B 前**核 HEAD＝B，退後核新提交的父＝B，記為 U1；**undo R 前**核 HEAD＝U1，退後核父＝U1，記為 U2。任何一步不符就停（見第 6 節），不退他人的內容。收據 5 只認連接器 undo；本機 `git revert` 只做事故回退，不能代打勾。
-6. HA 本機核（先確認 `ROOT` 已設）：`git -C "$ROOT" diff --stat R^ HEAD -- stock-reports/2026-07-20-ase-3711/report.html stock-reports/2026-07-20-ase-3711/exports/` 無輸出（稿件與 PNG／PDF 都回到 R 之前），`git -C "$ROOT" log` 多兩筆 revert／restore、R 與 B 都還在；連接器 `read` 讀回 `report.html` 是改前字；HA 本機再開 PDF 第 N 頁與 `page-NN.png` 確認不再有新字。
+6. 回退後在同一聊天端看連接器 `history`：依序看得到 R、B、U1、U2（兩筆 undo 是新增提交，R、B 都還在）。連接器 `read` 讀回 `report.html` 是改前字；HA 本機再開 PDF 第 N 頁與 `page-NN.png` 確認不再有新字。
+7. HA 本機用實際 commit 核對（命令成功**且**內容無差異才算過；只看 stdout 是空的不算）：
 
-| 端 | 本人在場 | 起點 S | 改的頁 N | guide OK | R commit | 讀回見新字 | B commit | artifacts 13／public 空 | PDF／PNG 第 N 頁見新字 | undo B commit U1 | undo R commit U2 | 步驟 6 diff 無輸出 | 讀回回原字 | PDF／PNG 回改前 | 結果 |
+```bash
+set -euo pipefail
+ROOT=/Volumes/JCV-Projects/runtime/live-edit/content/self-media
+S='起點 S 完整 SHA'; R='R 完整 SHA'; B='B 完整 SHA'; U1='U1 完整 SHA'; U2='U2 完整 SHA'
+for c in "$S" "$R" "$B" "$U1" "$U2"; do
+  [[ "$c" =~ ^[0-9a-f]{40}$ ]] || { echo "SHA 不是 40 碼：$c"; exit 1; }
+  git -C "$ROOT" cat-file -e "$c^{commit}" || { echo "repo 裡沒有 $c，停"; exit 1; }
+done
+parent_is() {                                          # $1 的唯一父提交是 $2
+  local got
+  got=$(git -C "$ROOT" rev-parse --verify "$1^1") || { echo "讀不到 $1 的父，停"; exit 1; }
+  [ "$got" = "$2" ] || { echo "$1 的父是 $got，不是 $2，停"; exit 1; }
+  if git -C "$ROOT" rev-parse --verify --quiet "$1^2" >/dev/null; then echo "$1 是 merge，停"; exit 1; fi
+}
+parent_is "$R" "$S"; parent_is "$B" "$R"; parent_is "$U1" "$B"; parent_is "$U2" "$U1"
+HEAD_NOW=$(git -C "$ROOT" rev-parse --verify HEAD) || { echo "讀不到 HEAD，停"; exit 1; }
+[ "$HEAD_NOW" = "$U2" ] || { echo "HEAD 不是 U2（之後有別的提交），停"; exit 1; }
+CASE=stock-reports/2026-07-20-ase-3711
+rc=0; git -C "$ROOT" diff --quiet "$S" "$U2" -- "$CASE/report.html" "$CASE/exports/" || rc=$?
+case $rc in
+  0) echo "UNDO_OK：稿件與 PNG／PDF 都回到 S" ;;
+  1) echo "有差異，未過"; git -C "$ROOT" diff --stat "$S" "$U2" -- "$CASE/report.html" "$CASE/exports/"; exit 1 ;;
+  *) echo "git diff 出錯（rc=$rc），未過"; exit 1 ;;
+esac
+```
+
+| 端 | 本人在場 | 起點 S | 改的頁 N | guide OK | R commit | 讀回見新字 | B commit | artifacts 13／public 空 | PDF／PNG 第 N 頁見新字 | undo B commit U1 | undo R commit U2 | 步驟 7 印出 UNDO_OK | 讀回回原字 | PDF／PNG 回改前 | 結果 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Claude.ai |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | ChatGPT |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 
-收據 3＝Claude.ai 列的改稿＋build 欄；收據 4＝ChatGPT 列的改稿＋build 欄；收據 5＝兩列的 undo、diff、讀回、PDF／PNG 回改前四欄都填 OK 才算過；任一欄空白或 NG 就是未過。
+收據 3、4、5 每格填 OK／NG／未看，commit 欄填完整 SHA；NG、未看要在「結果」寫原因。收據 3＝Claude.ai 列的改稿＋build 欄；收據 4＝ChatGPT 列的改稿＋build 欄；收據 5＝兩列的 undo、diff、讀回、PDF／PNG 回改前四欄都填 OK 才算過；任一欄空白或 NG 就是未過。
 
 ### 每次重裝或改設定後的回歸
 
@@ -278,13 +320,62 @@ python3 "$T/init_live.py" verify --content-root "$ROOT" --source-repo "$SRC" --a
   - revert 衝突時 `git -C "$ROOT" revert --abort` 回到退前，回報，不手動解衝突。
 - 初始化要重來（先交助理取回本人改稿、核准後才做；起版 SHA 沿用核准值，換基準要開票）：
   1. 先停用 self-media build 並重載 MCP（上面第一點），確認沒有進行中的 build／改稿。
-  2. `BAK="$ROOT.bak-$(date +%Y%m%d-%H%M%S)"`；`[ ! -e "$BAK" ] || exit 1`；`mv "$ROOT" "$BAK"`（同在 SSD，不搬到內碟；不要 `rm`）。
+  2. 搬走舊根前，先把舊根身分記在**正式根外**（`tools/prod-requests/`），再搬（同在 SSD，不搬到內碟；不要 `rm`）：
+
+```bash
+set -euo pipefail
+ROOT=/Volumes/JCV-Projects/runtime/live-edit/content/self-media
+TS=$(date +%Y%m%d-%H%M%S)
+BAK="$ROOT.bak-$TS"
+MOVE_REC=/Volumes/JCV-Projects/tools/prod-requests/self-media-reinit-move-$TS.txt
+for x in "$BAK" "$MOVE_REC"; do
+  { [ ! -e "$x" ] && [ ! -L "$x" ]; } || { echo "$x 已存在或是懸空連結，停"; exit 1; }
+done
+[ -d "$ROOT/.git" ] && [ ! -L "$ROOT" ] || { echo "ROOT 不是正常 repo 目錄，停"; exit 1; }
+ST=$(git -C "$ROOT" status --porcelain --untracked-files=all) || { echo "git status 失敗，停"; exit 1; }
+[ -z "$ST" ] || { echo "舊根不乾淨，停"; exit 1; }
+OLD_HEAD=$(git -C "$ROOT" rev-parse --verify HEAD) || { echo "讀不到舊 HEAD，停"; exit 1; }
+OLD_ID=$(stat -f '%d:%i' "$ROOT") || { echo "讀不到舊根身分，停"; exit 1; }
+printf 'root=%s\nbak=%s\nold_head=%s\nold_id=%s\nold_init_receipt=%s\n' \
+  "$ROOT" "$BAK" "$OLD_HEAD" "$OLD_ID" "填原 init 收據檔名" > "$MOVE_REC"
+chmod 600 "$MOVE_REC"
+mv "$ROOT" "$BAK"
+[ "$(stat -f '%d:%i' "$BAK")" = "$OLD_ID" ] || { echo "搬後身分不符，停"; exit 1; }
+echo "MOVED $MOVE_REC"
+```
+
   3. 照第 2 節 init（新收據檔名）＋ `verify`。
-  4. **init 或 verify 任一失敗就復位**（build 保持停用），順序固定：
-     1. 先保全新根：只要 `$ROOT` 還存在（不論 init 半成品或 init 成功但 verify 失敗），`FAILED="$ROOT.failed-$(date +%Y%m%d-%H%M%S)"`；`[ ! -e "$FAILED" ] && [ ! -L "$FAILED" ]` 不成立就停；`mv "$ROOT" "$FAILED"`，失敗就停。
-     2. 再證明原位已空：`[ ! -e "$ROOT" ] && [ ! -L "$ROOT" ]` 而且 `[ -d "$BAK/.git" ]`；任一不成立就停，**不 `mv`**（`$ROOT` 還在時 `mv "$BAK" "$ROOT"` 會把舊根搬進新根底下）。
-     3. 兩項都成立才 `mv "$BAK" "$ROOT"`；之後 `git -C "$ROOT" status --porcelain` 無輸出、`verify --approved-sha <原核准 SHA>` 回 `match`，才把 build 加回 config 並重載 MCP。
-     4. 任何一步失敗：保持 build 停用，保留 `$BAK`、`$FAILED` 原樣，回報第一個錯誤，不再試、不刪。
+  4. **init 或 verify 任一失敗就復位**（build 保持停用、不啟動服務）。從 `MOVE_REC` 讀回 `BAK`、`OLD_HEAD`、`OLD_ID`，**只用這一次的紀錄**，不挑其他 `.bak-*`：
+
+```bash
+set -euo pipefail
+ROOT=/Volumes/JCV-Projects/runtime/live-edit/content/self-media
+MOVE_REC='填這次的 self-media-reinit-move-<TS>.txt 完整路徑'
+BAK=$(sed -n 's/^bak=//p' "$MOVE_REC"); OLD_HEAD=$(sed -n 's/^old_head=//p' "$MOVE_REC"); OLD_ID=$(sed -n 's/^old_id=//p' "$MOVE_REC")
+[ -n "$BAK" ] && [[ "$OLD_HEAD" =~ ^[0-9a-f]{40}$ ]] && [ -n "$OLD_ID" ] || { echo "移動紀錄不完整，停"; exit 1; }
+# (1) 先保全失敗根：init 半成品或 init 成功但 verify 失敗，都先搬開
+if [ -e "$ROOT" ] || [ -L "$ROOT" ]; then
+  FAILED="$ROOT.failed-$(date +%Y%m%d-%H%M%S)"
+  { [ ! -e "$FAILED" ] && [ ! -L "$FAILED" ]; } || { echo "$FAILED 已存在，停"; exit 1; }
+  mv "$ROOT" "$FAILED"
+  echo "FAILED_ROOT=$FAILED"                            # 記進收據
+fi
+# (2) 證明原位可安全回復，且備份就是這次搬走的那個
+{ [ ! -e "$ROOT" ] && [ ! -L "$ROOT" ]; } || { echo "原位不空，停（兩邊都保留）"; exit 1; }
+[ -d "$BAK/.git" ] && [ ! -L "$BAK" ] || { echo "備份不是正常 repo 目錄，停"; exit 1; }
+[ "$(stat -f '%d:%i' "$BAK")" = "$OLD_ID" ] || { echo "備份身分和紀錄不同，停"; exit 1; }
+NOW=$(git -C "$BAK" rev-parse --verify HEAD) || { echo "讀不到備份 HEAD，停"; exit 1; }
+[ "$NOW" = "$OLD_HEAD" ] || { echo "備份 HEAD 和紀錄不同，停"; exit 1; }
+ST=$(git -C "$BAK" status --porcelain --untracked-files=all) || { echo "git status 失敗，停"; exit 1; }
+[ -z "$ST" ] || { echo "備份不乾淨，停"; exit 1; }
+# (3) 全部相符才搬回
+mv "$BAK" "$ROOT"
+[ "$(stat -f '%d:%i' "$ROOT")" = "$OLD_ID" ] || { echo "搬回後身分不符，停"; exit 1; }
+echo "RESTORED"
+```
+
+     - 印出 `RESTORED` 後，再跑第 5 節回歸的 `verify --approved-sha <原核准 SHA>` 回 `match`，才把 build 加回 config 並重載 MCP。
+     - 任何一步停下：保持 build 停用、不啟動服務，保留 `$BAK`、失敗根與 `MOVE_REC` 原樣，回報第一個錯誤，不再試、不刪。
   5. 成功才把 build 加回 config、`check-config`、重載 MCP；舊根 `$BAK` 留著，不刪。
 
 ## 7. 開發端手動取回改稿（只從本機 commit）
@@ -299,25 +390,35 @@ APPROVED='填 init 收據 source_main 的完整 40 碼'
 LIVE_PATH='stock-reports/…/report.html'                  # 要取回的 live 路徑（內容根相對）
 [[ "$APPROVED" =~ ^[0-9a-f]{40}$ ]] || { echo "APPROVED 不是 40 碼"; exit 1; }
 case "$LIVE_PATH" in /*|*..*|"") echo "LIVE_PATH 不合法，停"; exit 1;; esac
-if git -C "$DEV" rev-parse --verify --quiet refs/live-local/self-media >/dev/null; then
-  echo "refs/live-local/self-media 已存在，先確認是誰的再處理，停"; exit 1
-fi
+rc=0; git -C "$DEV" show-ref --verify --quiet refs/live-local/self-media || rc=$?
+case $rc in
+  0) echo "refs/live-local/self-media 已存在，先確認是誰的再處理，停"; exit 1 ;;
+  1) : ;;                                              # 確認不存在
+  *) echo "查 ref 失敗（rc=$rc），停"; exit 1 ;;
+esac
 LIVE_HEAD=$(git -C "$LIVE" rev-parse --verify "live^{commit}") || { echo "讀不到正式 live，停"; exit 1; }
 git -C "$DEV" fetch "$LIVE" "live:refs/live-local/self-media" || { echo "fetch 失敗，停"; exit 1; }
 GOT=$(git -C "$DEV" rev-parse --verify "refs/live-local/self-media^{commit}") || { echo "讀不到本機 ref，停"; exit 1; }
 [ "$GOT" = "$LIVE_HEAD" ] || { echo "取到的 ref 與正式 live 不同（期間有改動），停"; exit 1; }
 python3 "$DEV/live-edit/init_live.py" diff --source-repo "$DEV" --live-ref refs/live-local/self-media \
   --approved-sha "$APPROVED" || { echo "diff 失敗，停"; exit 1; }
-git -C "$DEV" cat-file -e "$GOT:$LIVE_PATH" || { echo "live 沒有這個路徑，停"; exit 1; }
+ENTRY=$(git -C "$DEV" -c core.quotePath=false ls-tree "$GOT" -- "$LIVE_PATH")   # 中文檔名不跳脫；其他被跳脫的路徑會在下面比對時停 || { echo "ls-tree 失敗，停"; exit 1; }
+[ -n "$ENTRY" ] || { echo "live 沒有這個路徑，停"; exit 1; }
+[ "$(printf '%s\n' "$ENTRY" | wc -l | tr -d ' ')" = 1 ] || { echo "路徑對到多筆，停"; exit 1; }
+MODE=${ENTRY%% *}; REST=${ENTRY#* }; TYPE=${REST%% *}; REST=${REST#* }; OID=${REST%%$'\t'*}; EPATH=${REST#*$'\t'}
+[ "$TYPE" = blob ] || { echo "不是檔案（$TYPE），拒收"; exit 1; }
+case "$MODE" in 100644|100755) : ;; *) echo "不是普通檔案（mode $MODE，例如連結），拒收"; exit 1 ;; esac
+[ "$EPATH" = "$LIVE_PATH" ] || { echo "路徑不一致，停"; exit 1; }
 OUT=$(mktemp -d /Volumes/JCV-Projects/.task-tmp/self-media-live-pull-XXXXXX) || { echo "建交接目錄失敗，停"; exit 1; }
 chmod 700 "$OUT"
 mkdir -p "$OUT/$(dirname "$LIVE_PATH")"
-git -C "$DEV" show "$GOT:$LIVE_PATH" > "$OUT/$LIVE_PATH" || { echo "取檔失敗，交接目錄作廢"; exit 1; }
-echo "live=$GOT path=$LIVE_PATH out=$OUT/$LIVE_PATH"     # 交給 worktree 主人比對
+git -C "$DEV" cat-file blob "$OID" > "$OUT/$LIVE_PATH" || { echo "讀取失敗，交接目錄作廢"; exit 1; }
+[ "$(git hash-object --no-filters "$OUT/$LIVE_PATH")" = "$OID" ] || { echo "取出內容和 blob 不符，交接目錄作廢"; exit 1; }
+echo "live=$GOT blob=$OID path=$LIVE_PATH out=$OUT/$LIVE_PATH"     # 交給 worktree 主人比對
 ```
 
 - 交接目錄每次用 `mktemp -d` 新建，只放這次取出的檔；不寫進任何開發 worktree、不寫進主 checkout。
-- 任何一步（ref 已存在、live 讀不到、fetch 或 ref 不一致、diff、路徑不存在、取檔）失敗就停，交接目錄作廢不用。
+- 任何一步（ref 已存在或查不到、live 讀不到、fetch 或 ref 不一致、diff、路徑不存在、不是普通檔案 blob（目錄、連結、子模組）、讀取或雜湊不符）失敗就停，交接目錄作廢不用。只輸出到交接目錄，不寫正式根、不寫目的 worktree。
 - worktree 主人用 `diff -u <自己的檔> "$OUT/<路徑>"` 比對，自己決定怎麼改；目的檔有未提交修改時由主人先處理，交接方不覆蓋。
 - `diff` 只列映射路徑上的 `modified`、`deleted_in_live`、`added_in_live`（路徑與 main 相同，見 init 收據的對照表）。
 - 不直接 merge 內容 git 的歷史；交接完 `git -C "$DEV" update-ref -d refs/live-local/self-media "$GOT"`（帶舊值，不符就不刪）。
