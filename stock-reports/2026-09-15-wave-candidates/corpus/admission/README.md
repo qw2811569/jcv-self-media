@@ -99,3 +99,21 @@ python3 .tmp/wave-source-snapshot/stock-reports/2026-09-15-wave-candidates/corpu
 ## P3／P4 引用
 
 PR 尚未合併前，這份只是待收錄候選。本人接受合併後，才以 main 的完整 commit SHA 加上本案檔案路徑與 claim_id 引用；P3／P4 在自己的 repo 製作，不再沿用下方歷史索引的舊課程入口或網站交付聲明。資料截至日仍逐項以原始 ledger、data-lock 與各輪模型為準，使用前須重驗。
+
+## FinMind 週日維護窗：五支抓取程式只經守門腳本執行（RS-74，2026-12-04（星期五）裁定）
+
+FinMind 每週日 00:00 至 07:00（Asia/Taipei）維護；窗內的失敗算維護，不算程式錯誤。下列五支程式逐位元組收錄（`source-files.json` 的 `required-program`，指紋不變），原檔不加時間檢查：
+
+- `corpus/market-wide/pipeline/collect-market.py`
+- `corpus/evidence-closure/fetch-market.py`
+- `corpus/market-wide/q4-selection-20260917/fetch-comparison-flow.py`
+- `corpus/market-wide/q4-selection-20260917/proof-extension/fetch-prices.py`
+- `corpus/sep-dec-outlook/refresh-market.py`
+
+需要重跑時，一律從 repo 根目錄經守門腳本執行，參數照原本：
+
+```bash
+python3 research/scripts/research/run_finmind_guarded.py <上列程式路徑> [原本的參數]
+```
+
+守門腳本在每次 FinMind 請求前（含重試與自動轉址）以台北時間檢查；窗內不送出，送出後才進窗的失敗也改報「維護中」，以 exit 75 停下並說最早可再跑的時間（當天 07:00）。其他來源不受影響。這是文件規定，沒有技術強制：直接執行原檔不會經過檢查，週日凌晨請改到 07:00 後再跑。本節不改收錄清單、覆蓋清單、指紋或歷史回條。
