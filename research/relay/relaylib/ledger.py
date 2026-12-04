@@ -208,13 +208,15 @@ class Ledger:
                 retry_after = verdict.get("retry_after") or retry_after
             else:
                 new.append(dict(verdict, prediction_id=body["prediction_id"], resolved_at=now.isoformat(), by="program"))
+        if retry_after:
+            # FinMind 維護窗：整批暫緩，連同批已判好的題也不登錄，避免留下半批 ledger；
+            # 07:00（台北）後重跑會重新判同一批。
+            return {"resolved": 0, "manual_review": 0, "pending": pending, "not_recorded": len(new),
+                    "status": "deferred", "reason": "finmind_maintenance", "retry_after": retry_after,
+                    "message": "FinMind 維護中（每週日 00:00–07:00 台北），" + retry_after + " 後再跑；本批未登錄"}
         added = self._record(new)
         out = {"resolved": sum(1 for r in added if r["status"] == "resolved"),
                "manual_review": sum(1 for r in added if r["status"] == "manual_review"), "pending": pending}
-        if retry_after:
-            # FinMind 維護窗：這些題留待補、不登錄結果；對外標成暫緩並給最早可再跑的台北時間。
-            out.update(status="deferred", reason="finmind_maintenance", retry_after=retry_after,
-                       message="FinMind 維護中（每週日 00:00–07:00 台北），" + retry_after + " 後再跑")
         return out
 
     def adjudicate(self, prediction_id, outcome, reason, by, now):

@@ -1,12 +1,39 @@
 """RS-74：FinMind 每週日 00:00–07:00（Asia/Taipei）維護窗。假時鐘＋假 transport，全部離線。"""
 
-import datetime as dt
-import io
-import json
-from pathlib import Path
-import sys
-import unittest
-from unittest import mock
+import socket as _socket
+
+# 最外層先封 DNS 與 socket：本模組任何測試開始前（setUpModule）就生效、模組結束時還原，
+# 不影響同一次 discover 裡其他模組。任何解析或連線嘗試立刻中止。
+_SEALED = {name: getattr(_socket, name) for name in
+           ("getaddrinfo", "gethostbyname", "gethostbyname_ex", "gethostbyaddr", "create_connection")}
+_SEALED_METHODS = {name: getattr(_socket.socket, name) for name in ("connect", "connect_ex")}
+
+
+def _refuse_network(*args, **kwargs):
+    raise AssertionError("RS-74 測試禁止 DNS／socket 連線")
+
+
+def setUpModule():
+    for name in _SEALED:
+        setattr(_socket, name, _refuse_network)
+    for name in _SEALED_METHODS:
+        setattr(_socket.socket, name, _refuse_network)
+
+
+def tearDownModule():
+    for name, value in _SEALED.items():
+        setattr(_socket, name, value)
+    for name, value in _SEALED_METHODS.items():
+        setattr(_socket.socket, name, value)
+
+
+import datetime as dt  # noqa: E402
+import io  # noqa: E402
+import json  # noqa: E402
+from pathlib import Path  # noqa: E402
+import sys  # noqa: E402
+import unittest  # noqa: E402
+from unittest import mock  # noqa: E402
 
 # 不經 helpers：它在 import 時讀 pins，這裡只需要行情與帳本邏輯。
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -33,6 +60,12 @@ def ok_body(rows):
 
 
 class Window(unittest.TestCase):
+    def test_network_is_sealed(self):
+        with self.assertRaises(AssertionError):
+            _socket.getaddrinfo("api.finmindtrade.com", 443)
+        with self.assertRaises(AssertionError):
+            _socket.create_connection(("127.0.0.1", 9))
+
     def test_boundaries(self):
         cases = {
             "2026-12-05T23:59:59": None,                      # 週六最後一秒
@@ -166,6 +199,26 @@ class ResolveAndTrigger(unittest.TestCase):
         self.assertEqual(out["pending"], {"finmind_maintenance": 1})
         self.assertIn("維護中", out["message"])
         self.assertEqual(recorded, [])
+
+    def test_mixed_batch_defers_whole_batch_without_partial_ledger(self):
+        # 第一題用到的行情已在快取（週六取得），可判；第二題跨窗後快取未命中 → 整批暫緩，第一題也不登錄。
+        recorded = []
+        bodies = [{"prediction_id": "P-000001", "metric": "close_above", "due_date": "2026-11-20",
+                   "stock_code": "2330", "base_date": "2026-11-10"},
+                  {"prediction_id": "P-000002", "metric": "close_above", "due_date": "2026-11-20",
+                   "stock_code": "2454", "base_date": "2026-11-10"}]
+        book = mock.Mock(read=lambda: (bodies, {}), _record=lambda new: recorded.extend(new) or new)
+        source = prices.FinMindPrices("tok", lambda req, timeout=None: self.fail("不該出網"),
+                                      clock=lambda: taipei("2026-12-06T00:30:00"))
+        with mock.patch.object(ledger, "judge", side_effect=[
+                {"status": "resolved", "reason": "program", "outcome": 1},
+                ledger.judge(bodies[1], source, taipei("2026-12-06T00:30:00"))]):
+            out = ledger.Ledger.resolve(book, source, taipei("2026-12-06T00:30:00"))
+        self.assertEqual(recorded, [])
+        self.assertEqual(out["status"], "deferred")
+        self.assertEqual(out["not_recorded"], 1)
+        self.assertEqual(out["resolved"], 0)
+        self.assertEqual(out["retry_after"], "2026-12-06T07:00+08:00")
 
     def test_resolve_outside_window_has_no_deferred_status(self):
         book = mock.Mock(read=lambda: ([], {}), _record=lambda new: new)

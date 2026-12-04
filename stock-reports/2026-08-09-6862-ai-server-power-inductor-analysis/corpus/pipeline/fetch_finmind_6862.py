@@ -16,6 +16,8 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
+import shutil
 import sys
 import time
 import urllib.error
@@ -251,6 +253,9 @@ def fetch(dataset: str, data_id: str, start_date: str, attempts: int = 5):
                 payload = json.loads(response.read().decode("utf-8"))
             if payload.get("status") != 200:
                 raise RuntimeError(f"{dataset}/{data_id}: status={payload.get('status')} msg={payload.get('msg')}")
+            if not isinstance(payload.get("data"), list):
+                # 成功的空陣列照收；漏掉 data 欄不是「零筆」，不寫成 rows=0 的快照。
+                raise RuntimeError(f"{dataset}/{data_id}: status=200 but no data list")
             return payload
         except (urllib.error.URLError, TimeoutError, RuntimeError, json.JSONDecodeError) as error:
             last_error = error
@@ -419,11 +424,17 @@ def write_snapshot(path: Path, payload) -> None:
     path.write_text(text + "\n", encoding="utf-8")
 
 
-def build_manifest() -> dict:
+def snapshot_bytes(payload) -> bytes:
+    text = json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return (text + "\n").encode("utf-8")
+
+
+def build_manifest(contents: dict | None = None) -> dict:
+    """contents：尚未落盤的 {path: bytes}；沒給的照讀磁碟上的快照。"""
     files = []
     for spec in RAW_INPUTS:
         target = ROOT / spec["path"]
-        payload = target.read_bytes()
+        payload = (contents or {}).get(spec["path"]) or target.read_bytes()
         record = json.loads(payload.decode("utf-8"))
         rows = record.get("data", [])
         files.append(
@@ -457,6 +468,78 @@ def build_manifest() -> dict:
     }
 
 
+def manifest_bytes(manifest: dict) -> bytes:
+    return (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+
+
+def report_manifest(manifest: dict) -> None:
+    empty = [entry["path"] for entry in manifest["files"] if entry["rows"] == 0]
+    print(f"manifest: {len(manifest['files'])} files -> {MANIFEST_PATH.name}")
+    if empty:
+        print(f"manifest: {len(empty)} empty snapshots (kept as evidence): {empty}")
+
+
+NEW_SUFFIX = ".rs74-new"
+BACKUP_SUFFIX = ".rs74-bak"
+
+
+def commit_batch(staged) -> None:
+    """快照與 raw-inputs.lock.json 成套替換。
+
+    1. 新內容先寫成同目錄的 *.rs74-new，manifest 依新內容在記憶體算好；任一步失敗只刪自己寫的暫存。
+    2. 既有檔先複製成 *.rs74-bak（不移除舊檔），再逐一 os.replace。
+    3. 替換中途失敗就用備份還原已替換的檔、刪掉本批新建的檔；還原也失敗時保留備份並列出還原指令。
+    """
+    contents = {spec["path"]: snapshot_bytes(payload) for spec, payload in staged}
+    targets = [(ROOT / path, data) for path, data in contents.items()]
+    targets.append((MANIFEST_PATH, manifest_bytes(build_manifest(contents))))
+    temps, backups, replaced = [], [], []
+    try:
+        for target, data in targets:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            temp = target.with_name(target.name + NEW_SUFFIX)
+            temps.append(temp)
+            temp.write_bytes(data)
+        for target, _ in targets:
+            if target.exists():
+                backup = target.with_name(target.name + BACKUP_SUFFIX)
+                shutil.copy2(target, backup)
+                backups.append((target, backup))
+    except BaseException:
+        for path in temps + [backup for _, backup in backups]:
+            path.unlink(missing_ok=True)
+        raise
+    backup_of = dict(backups)
+    try:
+        for (target, _), temp in zip(targets, temps):
+            os.replace(temp, target)
+            replaced.append(target)
+    except BaseException:
+        problems = []
+        for target in reversed(replaced):
+            try:
+                if target in backup_of:
+                    os.replace(backup_of.pop(target), target)
+                else:
+                    target.unlink()  # 本批才新建的檔，不是舊檔
+            except OSError as undo_error:
+                problems.append(f"{target}: {type(undo_error).__name__}")
+        for temp in temps:
+            temp.unlink(missing_ok=True)
+        if problems:
+            print("寫入中途失敗且有檔案未能自動還原；備份保留在原位，請手動執行：", file=sys.stderr)
+            for target, backup in backup_of.items():
+                print(f"  mv {backup} {target}", file=sys.stderr)
+            print(f"  未還原：{problems}", file=sys.stderr)
+        else:
+            for backup in backup_of.values():
+                backup.unlink(missing_ok=True)
+            print("寫入中途失敗，已還原為寫入前的快照與 manifest。", file=sys.stderr)
+        raise
+    for backup in backup_of.values():
+        backup.unlink(missing_ok=True)
+
+
 def write_manifest() -> int:
     manifest = build_manifest()
     MANIFEST_PATH.write_text(
@@ -476,28 +559,38 @@ def main(argv: list[str]) -> int:
 
     if not args.manifest:
         RAW.mkdir(parents=True, exist_ok=True)
-        # 整批先抓進記憶體，全部成功才寫快照與 manifest：跨進維護窗中止時，
-        # 既有快照與 raw-inputs.lock.json 仍成套一致。TDCC 不是 FinMind，不經維護閘。
-        staged = []
-        try:
-            with finmind_window.Guard(announce=False):
-                for spec in RAW_INPUTS:
-                    if spec.get("provider") == "TDCC":
+        # 整批先抓進記憶體，最後以 commit_batch 成套替換快照與 manifest。
+        # FinMind 進維護窗後不再送 FinMind，但 TDCC 照原語意繼續抓；已抓到的照寫，
+        # 沒更新的 FinMind 快照逐一列出並以 exit 75 結束，不默默略過。
+        staged, deferred, skipped = [], None, []
+        with finmind_window.Guard(announce=False):
+            for spec in RAW_INPUTS:
+                provider = spec.get("provider")
+                if provider not in ("TDCC", "TDCC_WEEKLY") and deferred is not None:
+                    skipped.append(spec["path"])
+                    continue
+                try:
+                    if provider == "TDCC":
                         payload = fetch_tdcc(spec["data_id"])
-                    elif spec.get("provider") == "TDCC_WEEKLY":
+                    elif provider == "TDCC_WEEKLY":
                         payload = fetch_tdcc_weekly(spec["data_id"])
                     else:
                         payload = fetch(spec["dataset"], spec["data_id"], spec["start_date"])
-                    staged.append((spec, payload))
-                    rows = len(payload.get("data", []))
-                    print(f"fetched {spec['path']:<34} rows={rows}")
-                    time.sleep(1.2)
-        except finmind_window.FinMindMaintenance as maintenance:
-            print(f"{maintenance}。本批已抓到的 {len(staged)} 份未寫入；既有快照與 "
-                  f"{MANIFEST_PATH.name} 保持原樣。", file=sys.stderr)
+                except finmind_window.FinMindMaintenance as maintenance:
+                    deferred = maintenance
+                    skipped.append(spec["path"])
+                    continue
+                staged.append((spec, payload))
+                rows = len(payload.get("data", []))
+                print(f"fetched {spec['path']:<34} rows={rows}")
+                time.sleep(1.2)
+        commit_batch(staged)
+        report_manifest(build_manifest())
+        if deferred is not None:
+            print(f"{deferred}。已寫入 {len(staged)} 份（含 TDCC），{MANIFEST_PATH.name} 已與磁碟快照配對；"
+                  f"以下 {len(skipped)} 份 FinMind 快照未更新、沿用舊檔：{skipped}", file=sys.stderr)
             return finmind_window.EXIT_CODE
-        for spec, payload in staged:
-            write_snapshot(ROOT / spec["path"], payload)
+        return 0
 
     return write_manifest()
 

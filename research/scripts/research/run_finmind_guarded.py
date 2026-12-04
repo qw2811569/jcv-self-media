@@ -4,8 +4,11 @@
     python3 research/scripts/research/run_finmind_guarded.py <script.py> [原本的參數…]
 
 腳本照原樣以 ``__main__`` 執行，工作目錄、參數與原本直接跑相同；差別只在 urllib 出網邊界多一道
-看台北時間的閘（見 finmind_window.py）。窗內 exit 75 並說何時可再跑。直接執行原腳本不會經過這道閘：
-這是收錄指紋與維護規則的衝突，列在 PR #121 待決，不能把原入口當成已防護。
+看台北時間的閘（見 finmind_window.py）。窗內 exit 75 並說何時可再跑。
+
+波段案五支逐 byte 收錄的 FinMind 抓取程式（清單見
+stock-reports/2026-09-15-wave-candidates/corpus/admission/README.md）不論何時都只支援經本腳本執行；
+直接執行原檔不經這道閘，這是 RS-74 裁定接受的限制，原檔與收錄指紋不改。
 """
 
 from __future__ import annotations
@@ -18,13 +21,19 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import finmind_window  # noqa: E402
 
 
+def script_path(arg: str):
+    """參數能對到實檔才回 Path；不執行、不出網。"""
+    script = Path(arg)
+    return script if arg.endswith(".py") and script.is_file() else None
+
+
 def main(argv: list[str]) -> int:
-    if len(argv) < 2 or not argv[1].endswith(".py"):
+    if len(argv) < 2:
         print(__doc__.strip(), file=sys.stderr)
         return 2
-    script = Path(argv[1])
-    if not script.is_file():
-        print(f"找不到腳本：{script}", file=sys.stderr)
+    script = script_path(argv[1])
+    if script is None:
+        print(f"找不到腳本（請從 repo 根目錄、用 admission README 列的完整路徑）：{argv[1]}", file=sys.stderr)
         return 2
     saved_argv, saved_path = sys.argv, list(sys.path)
     sys.argv = [str(script), *argv[2:]]

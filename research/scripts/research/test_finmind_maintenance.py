@@ -8,6 +8,23 @@
 
 from __future__ import annotations
 
+# 最外層先封 DNS 與 socket：任何解析或連線嘗試都立刻中止（在 import 其他模組與受測程式之前）。
+import socket as _socket
+
+
+class NetworkAttempt(AssertionError):
+    pass
+
+
+def _refuse_network(*args, **kwargs):
+    raise NetworkAttempt("RS-74 測試禁止 DNS／socket 連線")
+
+
+for _name in ("getaddrinfo", "gethostbyname", "gethostbyname_ex", "gethostbyaddr", "create_connection"):
+    setattr(_socket, _name, _refuse_network)
+_socket.socket.connect = _refuse_network
+_socket.socket.connect_ex = _refuse_network
+
 import contextlib
 import datetime as dt
 import email.message
@@ -23,6 +40,7 @@ import sys
 import tempfile
 import unittest
 from unittest import mock
+import http.client
 import urllib.error
 import urllib.request
 import urllib.response
@@ -87,12 +105,20 @@ class World:
     def https_open(self, handler, req):
         self.urls.append(req.full_url)
         code, body, at, headers = self.script.pop(0) if self.script else (200, None, None, {})
+        if callable(body) and not isinstance(body, type):
+            body = body()
+        if isinstance(body, ReadFails):
+            # 回應頭已交回；讀本文時才失敗，失敗當下時間改為 body.at。
+            message = email.message.Message()
+            response = BrokenBody(body, self, message, req.full_url, code)
+            response.msg = "OK"
+            return response
         if at is not None:
             self.now = at
         if isinstance(body, BaseException):
             raise body
         if body is None:
-            body = {"msg": "success", "status": 200, "data": [{"x": 1}]}
+            body = {"msg": "success", "status": 200, "data": [{"date": "2026-12-04", "x": 1}]}
         raw = body if isinstance(body, bytes) else json.dumps(body).encode("utf-8")
         message = email.message.Message()
         for key, value in headers.items():
@@ -115,6 +141,21 @@ class World:
 
     def finmind_urls(self):
         return [url for url in self.urls if "finmindtrade.com" in url]
+
+
+class ReadFails:
+    def __init__(self, at):
+        self.at = at
+
+
+class BrokenBody(urllib.response.addinfourl):
+    def __init__(self, spec, world, headers, url, code):
+        super().__init__(io.BytesIO(b""), headers, url, code)
+        self.spec, self.world = spec, world
+
+    def read(self, *args):
+        self.world.now = self.spec.at
+        raise http.client.IncompleteRead(b"{", 100)
 
 
 def load(path: Path, name: str):
@@ -173,6 +214,58 @@ class GuardTransport(unittest.TestCase):
         self.assertIsNone(caught.exception.__cause__)
         self.assertTrue(caught.exception.__suppress_context__)
 
+    def test_redirect_to_trailing_dot_host_is_rechecked(self):
+        world = World(SAT_235959).reply(302, b"", at=SUN_0000,
+                                        headers={"Location": "https://api.finmindtrade.com./api/v4/data?x=1"})
+        with world.active(), finmind_window.Guard(stream=io.StringIO()), \
+                self.assertRaises(finmind_window.FinMindMaintenance):
+            urllib.request.urlopen(FINMIND)
+        self.assertEqual(len(world.urls), 1)
+        for url in ("https://api.finmindtrade.com./x", "https://API.FinMindTrade.com/x"):
+            self.assertTrue(finmind_window.is_finmind(url), url)
+        for url in ("https://api.finmindtrade.com.evil.example/x", "https://notapi.finmindtrade.com/x",
+                    "https://finmind.github.io/x", "https://www.twse.com.tw/x"):
+            self.assertFalse(finmind_window.is_finmind(url), url)
+
+    def test_body_read_failure_after_window_starts(self):
+        world = World(SAT_235959).reply(200, lambda: ReadFails(SUN_000001))
+        with world.active(), finmind_window.Guard(stream=io.StringIO()):
+            response = urllib.request.urlopen(FINMIND)
+            with self.assertRaises(finmind_window.FinMindMaintenance):
+                response.read()
+        world = World(SAT_235958).reply(200, lambda: ReadFails(SAT_235959))
+        with world.active(), finmind_window.Guard(stream=io.StringIO()):
+            response = urllib.request.urlopen(FINMIND)
+            with self.assertRaises(http.client.IncompleteRead):  # 窗外讀失敗保留原錯誤
+                response.read()
+
+    def test_payload_kinds_are_distinct(self):
+        self.assertEqual(finmind_window.classify_payload({"status": 200, "data": [{"x": 1}]}), "success")
+        self.assertEqual(finmind_window.classify_payload({"status": 200, "data": []}), "empty_success")
+        self.assertEqual(finmind_window.classify_payload({"status": 200, "msg": "success"}), "missing_data")
+        self.assertEqual(finmind_window.classify_payload({"status": 503, "data": []}), "api_failure")
+        self.assertEqual(finmind_window.classify_body(b"<html>"), "malformed")
+
+    def test_window_body_classification(self):
+        # 窗內回來的 API 失敗狀態、缺 data 都報維護中；成功空陣列照常交回；窗外一律原樣交回。
+        for body in ({"status": 503, "msg": "maintain", "data": []}, {"status": 200, "msg": "success"}):
+            world = World(SAT_235959).reply(200, body, at=SUN_000001)
+            with world.active(), finmind_window.Guard(stream=io.StringIO()), \
+                    self.assertRaises(finmind_window.FinMindMaintenance):
+                json.load(urllib.request.urlopen(FINMIND))
+            world = World(FRI_0300).reply(200, body)
+            with world.active(), finmind_window.Guard(stream=io.StringIO()):
+                self.assertEqual(json.load(urllib.request.urlopen(FINMIND)), body)
+        world = World(SAT_235959).reply(200, {"status": 200, "data": []}, at=SUN_000001)
+        with world.active(), finmind_window.Guard(stream=io.StringIO()):
+            self.assertEqual(json.load(urllib.request.urlopen(FINMIND)), {"status": 200, "data": []})
+
+    def test_network_is_sealed(self):
+        with self.assertRaises(NetworkAttempt):
+            _socket.getaddrinfo("api.finmindtrade.com", 443)
+        with self.assertRaises(NetworkAttempt):
+            _socket.create_connection(("127.0.0.1", 9))
+
     def test_failure_outside_window_keeps_original_error(self):
         for now in (SAT_235958, SUN_0700, FRI_0300):
             world = World(now).reply(503, b"busy")
@@ -213,7 +306,7 @@ class Fetch6862(unittest.TestCase):
         with self.assertRaises(finmind_window.FinMindMaintenance) as caught:
             self.fetch(world, attempts=1)
         self.assertNotIsInstance(caught.exception, RuntimeError)
-        self.assertIn("失敗時已在維護窗", str(caught.exception))
+        self.assertIn("維護窗", str(caught.exception))
         world = World(SAT_235959).reply(503, b"busy", at=SUN_000001)
         with self.assertRaises(finmind_window.FinMindMaintenance):
             self.fetch(world, attempts=1)
@@ -243,37 +336,98 @@ class Fetch6862(unittest.TestCase):
             {"path": "raw/6862_tdcc_holding.json", "provider": "TDCC", "dataset": "x", "data_id": "6862"},
         ]
 
-    def test_main_crossing_window_keeps_snapshots_and_manifest_as_a_set(self):
-        # 第一份在週六 23:59:58 成功且內容有變，sleep 1.2 秒後第二份已入窗：一份都不寫、manifest 不動。
+    def seed(self, root, specs):
+        """舊快照與相配的舊 lock（假資料）。"""
+        (root / "raw").mkdir(exist_ok=True)
+        for spec in specs:
+            (root / spec["path"]).write_text(json.dumps({"status": 200, "data": [{"date": "2026-11-27", "old": 1}]}) + "\n")
+        with mock.patch.multiple(self.mod, ROOT=root, RAW=root / "raw", MANIFEST_PATH=root / "lock.json",
+                                 RAW_INPUTS=specs), contextlib.redirect_stdout(io.StringIO()):
+            self.mod.write_manifest()
+
+    def assert_paired(self, root):
+        lock = json.loads((root / "lock.json").read_text())
+        for entry in lock["files"]:
+            self.assertEqual(sha256(root / entry["path"]), entry["sha256"], entry["path"])
+        self.assertEqual(list(root.rglob("*.rs74-*")), [])
+
+    def specs(self):
+        return [
+            {"path": "raw/6862_price.json", "dataset": "TaiwanStockPrice", "data_id": "6862", "start_date": "2024-01-01",
+             "consumers": []},
+            {"path": "raw/6862_per.json", "dataset": "TaiwanStockPER", "data_id": "6862", "start_date": "2024-01-01",
+             "consumers": []},
+            {"path": "raw/6862_tdcc_holding.json", "provider": "TDCC", "dataset": "x", "data_id": "6862",
+             "start_date": "latest-week-only", "consumers": []},
+        ]
+
+    TDCC_CSV = b"date,code,level,holders,shares,pct\n20261204,6862,1,10,100,1.0\n"
+
+    def test_main_crossing_window_keeps_tdcc_and_pairs_lock(self):
+        # 第一份 FinMind 週六 23:59:58 成功，sleep 1.2 秒後第二份已入窗：不送第二份；TDCC 照抓；
+        # 寫入已抓到的兩份，lock 依磁碟重算、與快照配對；沒更新的那份明列並回 75。
         with tempfile.TemporaryDirectory(dir=TMP) as folder:
             root = Path(folder)
-            (root / "raw").mkdir()
-            for name in ("6862_price.json", "6862_per.json"):
-                (root / "raw" / name).write_text("OLD\n")
-            (root / "lock.json").write_text("OLD-LOCK\n")
-            world = World(SAT_235958).reply(200, {"msg": "success", "status": 200, "data": [{"new": 1}]},
+            specs = self.specs()
+            self.seed(root, specs)
+            old_per = (root / "raw/6862_per.json").read_bytes()
+            world = World(SAT_235958).reply(200, {"msg": "success", "status": 200, "data": [{"date": "2026-12-04"}]},
                                             at=SAT_235959)
-            code, err = self.run_main(world, root, self.specs())
+            world.reply(200, self.TDCC_CSV)
+            code, err = self.run_main(world, root, specs)
             self.assertEqual(code, 75)
-            self.assertEqual((root / "raw/6862_price.json").read_text(), "OLD\n")
-            self.assertEqual((root / "raw/6862_per.json").read_text(), "OLD\n")
-            self.assertEqual((root / "lock.json").read_text(), "OLD-LOCK\n")
             self.assertEqual(len(world.finmind_urls()), 1)
+            self.assertTrue(any("tdcc" in url for url in world.urls))
+            self.assertIn("2026-12-04", (root / "raw/6862_price.json").read_text())
+            self.assertIn("6862", (root / "raw/6862_tdcc_holding.json").read_text())
+            self.assertEqual((root / "raw/6862_per.json").read_bytes(), old_per)
+            self.assertIn("raw/6862_per.json", err)
             self.assertIn("維護中", err)
-            self.assertIn("未寫入", err)
+            self.assert_paired(root)
             assert_transport_clean(self)
+
+    def test_commit_failure_rolls_back_to_old_pair(self):
+        with tempfile.TemporaryDirectory(dir=TMP) as folder:
+            root = Path(folder)
+            specs = self.specs()
+            self.seed(root, specs)
+            before = {path: path.read_bytes() for path in root.rglob("*.json")}
+            world = World(FRI_0300).reply().reply().reply(200, self.TDCC_CSV)
+            real_replace, calls = os.replace, []
+
+            def flaky(src, dst):
+                calls.append(dst)
+                if len(calls) == 2:
+                    raise OSError("disk full (fake)")
+                return real_replace(src, dst)
+
+            with mock.patch.object(self.mod.os, "replace", flaky), self.assertRaises(OSError):
+                self.run_main(world, root, specs)
+            self.assertEqual({path: path.read_bytes() for path in root.rglob("*.json")}, before)
+            self.assert_paired(root)
 
     def test_main_outside_window_writes_all_including_tdcc(self):
         with tempfile.TemporaryDirectory(dir=TMP) as folder:
             root = Path(folder)
-            world = World(SUN_0700)
-            world.reply().reply().reply(200, b"date,code,level,holders,shares,pct\n20261204,6862,1,10,100,1.0\n")
-            with mock.patch.object(self.mod, "write_manifest", return_value=0) as manifest:
-                code, _ = self.run_main(world, root, self.specs())
+            world = World(SUN_0700).reply().reply().reply(200, self.TDCC_CSV)
+            code, _ = self.run_main(world, root, self.specs())
             self.assertEqual(code, 0)
-            manifest.assert_called_once()
             for name in ("6862_price.json", "6862_per.json", "6862_tdcc_holding.json"):
                 self.assertTrue((root / "raw" / name).exists(), name)
+            self.assert_paired(root)
+
+    def test_missing_data_is_not_an_empty_snapshot(self):
+        world = World(FRI_0300).reply(200, {"status": 200, "msg": "success"})
+        with self.assertRaises(RuntimeError) as caught:
+            self.fetch(world, attempts=1)
+        self.assertIn("no data list", str(caught.exception))
+        world = World(FRI_0300).reply(200, {"status": 200, "msg": "success", "data": []})
+        self.assertEqual(self.fetch(world, attempts=1)["data"], [])
+
+    def test_body_read_failure_in_window_is_maintenance(self):
+        world = World(SAT_235959).reply(200, lambda: ReadFails(SUN_000001))
+        with self.assertRaises(finmind_window.FinMindMaintenance):
+            self.fetch(world, attempts=1)
 
     def test_tdcc_is_not_gated_in_window(self):
         world = World(SUN_0000).reply(200, b"date,code,level,holders,shares,pct\n20261204,6862,1,10,100,1.0\n")
@@ -356,6 +510,33 @@ class GuardedRunner(unittest.TestCase):
         self.assertFalse(list(self.raw.glob("*.error.json")))
         assert_transport_clean(self)
 
+    def test_collect_body_failures_in_window_not_cached_or_error(self):
+        # 週六 23:59:58 送出；本文回來時已入窗：API 失敗狀態不寫成 rows=0 快取，讀本文失敗不寫 .error.json。
+        for reply in ((200, {"status": 503, "msg": "maintain", "data": []}, SUN_000001, {}),
+                      (200, lambda: ReadFails(SUN_000001), None, {})):
+            for path in list(self.raw.glob("*")) if self.raw.exists() else []:
+                path.unlink()
+            self.raw.mkdir(exist_ok=True)
+            days = [(dt.date(2026, 6, 1) + dt.timedelta(days=i)).isoformat() for i in range(80)]
+            import gzip
+            (self.raw / "calendar.json.gz").write_bytes(
+                gzip.compress(json.dumps({"data": [{"date": d} for d in days]}).encode()))
+            world = World(SAT_235958).reply(200, b"x").reply(200, b"y")
+            world.script.append(reply)
+            code, _ = self.run_entry(world, ["--collect"])
+            self.assertEqual(code, 75)
+            self.assertFalse(list(self.raw.glob("adj-*")))
+            self.assertFalse(list(self.raw.glob("*.error.json")))
+
+    def test_collect_success_empty_array_in_window_is_kept_as_success(self):
+        world = World(SAT_235958).reply(200, {"status": 200, "msg": "success", "data": []}, at=SUN_000001)
+        with world.active(), mock.patch.dict(os.environ, {"FINMIND_TOKEN": "fake"}), \
+                contextlib.redirect_stdout(io.StringIO()), finmind_window.Guard(stream=io.StringIO()):
+            mod = load(self.script, "rs74_collect_market_box")
+            self.assertEqual(mod.fm("suspensions", "TaiwanStockSuspended", start_date="2026-09-01"),
+                             {"status": 200, "msg": "success", "data": []})
+        self.assertTrue((self.raw / "suspensions.json.gz").exists())
+
     def test_runner_outside_window_keeps_original_semantics(self):
         world = self.probe_world(FRI_0300)
         world.script[0] = (200, {"level": 3}, None, {})
@@ -379,8 +560,11 @@ class RS35(unittest.TestCase):
             rs35.mkdir(parents=True)
             (rs35 / "market-request-plan.json").write_text(json.dumps(plan))
             (rs35 / "direction-drafts.json").write_text(json.dumps(drafts))
-            for now, at in ((SUN_0000, None), (SAT_235959, SUN_000001)):
-                world = World(now).reply(503, b"busy", at=at) if at else World(now)
+            for now, at in ((SUN_0000, None), (SAT_235959, SUN_000001), (SAT_235959, "read")):
+                if at == "read":
+                    world = World(now).reply(200, lambda: ReadFails(SUN_000001))
+                else:
+                    world = World(now).reply(503, b"busy", at=at) if at else World(now)
                 with world.active(), mock.patch.object(self.mod, "REPO", fake_repo), \
                         mock.patch.dict(os.environ, {"FINMIND_TOKEN": "fake"}), \
                         mock.patch.object(sys, "argv", ["fetch_adjusted.py"]), \
@@ -418,15 +602,17 @@ class WaferLegacy(unittest.TestCase):
         archived = self.archived()
         out, err, code = io.StringIO(), io.StringIO(), 0
         env = {"WAFER_ARCHIVE_RERUN": "1", "FINMIND_ENV_FILE": str(self.box / "fake.env")}
-        with world.active(archived), mock.patch.dict(os.environ, env), mock.patch("time.sleep", world.sleep), \
+        world_sleep = world.sleep
+        with world.active(archived), mock.patch.dict(os.environ, env), mock.patch("time.sleep", world_sleep), \
                 contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
             try:
                 runpy.run_path(str(self.box / "fetch_finmind.py"), run_name="__main__")
             except SystemExit as stop:
                 code = stop.code
-            # 結束後同一程序的其他 FinMind 請求不受這份 fixture 影響（窗內也照送），並且已還原。
-            urllib.request.urlopen(FINMIND + "&after=1").read()
+            # 腳本一結束就已還原：不先多打一次 transport，直接看全域狀態。
             self.assertIs(urllib.request.OpenerDirector.open, ORIGINAL_OPEN)
+            self.assertIs(sys.modules["time"].sleep, world_sleep)
+        self.assertIs(urllib.request.OpenerDirector.open, ORIGINAL_OPEN)
         return code, out.getvalue(), err.getvalue()
 
     def data_files(self):
@@ -437,7 +623,7 @@ class WaferLegacy(unittest.TestCase):
             world = World(now)
             code, out, err = self.run_script(world)
             self.assertEqual(code, 75)
-            self.assertEqual(world.finmind_urls(), [FINMIND + "&after=1"])
+            self.assertEqual(world.finmind_urls(), [])
             self.assertIn("維護中", err)
             self.assertIn("2026-12-06 07:00", err)
             self.assertNotIn("fake", out + err)  # 網址帶 token，訊息不得帶網址
@@ -448,7 +634,7 @@ class WaferLegacy(unittest.TestCase):
         code, *_ = self.run_script(world)
         self.assertEqual(code, 75)
         self.assertEqual(world.sleeps, [8])  # 原本 8 秒；不睡到 07:00
-        self.assertEqual(len(world.finmind_urls()), 1 + 1)
+        self.assertEqual(len(world.finmind_urls()), 1)
 
     def test_last_attempt_failing_inside_window(self):
         # 前兩次窗外失敗；第三次在 23:59:59 送出，HTTP 200 但 status 402，回來時已入窗。
@@ -466,7 +652,32 @@ class WaferLegacy(unittest.TestCase):
         world = World(SAT_235959).reply(302, b"", at=SUN_0000, headers={"Location": FINMIND + "&r=1"})
         code, *_ = self.run_script(world)
         self.assertEqual(code, 75)
-        self.assertEqual(len(world.finmind_urls()), 1 + 1)
+        self.assertEqual(len(world.finmind_urls()), 1)
+
+    def test_trailing_dot_redirect_and_other_thread_cannot_disarm(self):
+        # 第一次請求時，另一執行緒打了一個非 FinMind 請求（舊版會因此拆掉閘）；
+        # 回來是 302 指向尾點主機且已入窗：不跟送、不再打第二次。
+        import threading
+
+        def side_call_then_redirect():
+            worker = threading.Thread(target=lambda: urllib.request.urlopen("https://www.twse.com.tw/x").read())
+            worker.start()
+            worker.join()
+            return b""
+
+        world = World(SAT_235959)
+        world.script.append((302, side_call_then_redirect, SUN_0000,
+                             {"Location": "https://api.finmindtrade.com./api/v4/data?r=1"}))
+        code, *_ = self.run_script(world)
+        self.assertEqual(code, 75)
+        self.assertEqual(len(world.finmind_urls()), 1)
+        self.assertIn("https://www.twse.com.tw/x", world.urls)
+
+    def test_window_missing_data_not_written_as_empty(self):
+        world = World(SAT_235959).reply(200, {"status": 200, "msg": "success"}, at=SUN_000001)
+        code, out, _ = self.run_script(world)
+        self.assertEqual(code, 75)
+        self.assertEqual(self.data_files(), [])
 
     def test_existing_cache_not_overwritten(self):
         (self.box / "data").mkdir()
@@ -508,6 +719,23 @@ class PinnedReceipts(unittest.TestCase):
             self.assertEqual(sha256(WAVE.parent / rel), by_path[rel]["admitted_sha256"], rel)
             self.assertNotIn(rel, overlay)  # 現行覆蓋清單沒有替換這幾筆
         self.assertEqual(sha256(COLLECT), "767db068c5a4e7b5fbfe1e17329b9fdc0c757d39f4a1d408b380923de39b00da")
+
+    def test_readme_paths_resolve_from_repo_root(self):
+        readme = (WAVE / "admission/README.md")
+        if not readme.exists():
+            self.skipTest("稀疏簽出沒有 admission/README.md")
+        text = readme.read_text()
+        listed = [line.strip()[3:-1] for line in text.splitlines() if line.startswith("- `stock-reports/2026-09-15")]
+        self.assertEqual(listed, ["stock-reports/2026-09-15-wave-candidates/" + rel for rel in WAVE_PINNED])
+        cwd = os.getcwd()
+        os.chdir(REPO)
+        try:
+            for rel in listed:
+                self.assertIsNotNone(run_finmind_guarded.script_path(rel), rel)  # 不執行、不出網
+        finally:
+            os.chdir(cwd)
+        self.assertIn("python3 research/scripts/research/run_finmind_guarded.py", text)
+        self.assertNotIn("待決", (HERE / "run_finmind_guarded.py").read_text())
 
     def test_wafer_fetch_matches_migration_receipt(self):
         receipt = json.loads((WAFER / "MIGRATION-RECEIPT.json").read_text())
