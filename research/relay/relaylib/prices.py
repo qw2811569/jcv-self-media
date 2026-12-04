@@ -10,7 +10,7 @@ import re
 from urllib import parse, request
 
 from . import jsjson
-from .common import RelayError, is_iso_date
+from .common import TAIPEI, RelayError, is_iso_date, taipei_now
 
 BENCHMARK = "TAIEX"
 PRICE = re.compile(r"[0-9]+(\.[0-9]+)?\Z")
@@ -82,6 +82,32 @@ class LocalPrices:
                 "actions": actions, "source": self.name, "fingerprint": self.fingerprint}
 
 
+def finmind_maintenance_until(now):
+    """FinMind 每週日 00:00 至 07:00（Asia/Taipei）維護；窗內回當天 07:00（台北），窗外回 None。
+
+    common.TAIPEI 是固定 UTC+8；台灣 1979 年後無日光節約，與 Asia/Taipei 相同。
+    """
+    if now.tzinfo is None:
+        raise ValueError("finmind_maintenance_until 需要帶時區的時間")
+    local = now.astimezone(TAIPEI)
+    if local.weekday() == 6 and local.hour < 7:
+        return local.replace(hour=7, minute=0, second=0, microsecond=0)
+    return None
+
+
+def maintenance_error(until):
+    """維護窗的固定錯誤：代碼 finmind_maintenance，detail 與 retry_after 帶最早可再跑的台北時間。"""
+    error = RelayError("finmind_maintenance", "維護中；" + until.isoformat(timespec="minutes") + " 後再跑")
+    error.retry_after = until.isoformat(timespec="minutes")
+    return error
+
+
+def deferred(error):
+    """resolve／trigger 對外共用的暫緩回傳：不是成功、不是失敗，07:00（台北）後再跑。"""
+    return {"status": "deferred", "reason": error.code, "retry_after": error.retry_after,
+            "message": "FinMind 維護中（每週日 00:00–07:00 台北），" + error.retry_after + " 後再跑"}
+
+
 class NoRedirect(request.HTTPRedirectHandler):
     def redirect_request(self, *args, **kwargs):
         return None
@@ -93,7 +119,8 @@ class FinMindPrices:
     name = "finmind"
     url = "https://api.finmindtrade.com/api/v4/data"
 
-    def __init__(self, token=None, opener=None):
+    def __init__(self, token=None, opener=None, clock=None):
+        self.clock = clock or taipei_now
         self.token = token or os.environ.get("FINMIND_TOKEN")
         if not self.token:
             raise RelayError("finmind_token_missing")
@@ -101,17 +128,27 @@ class FinMindPrices:
         self.opener = opener or request.build_opener(NoRedirect()).open
         self.cache = {}
 
+    def _maintenance_check(self):
+        until = finmind_maintenance_until(self.clock())
+        if until is not None:
+            raise maintenance_error(until)
+
     def _get(self, dataset, code, start, end):
         key = (dataset, code, start, end)
         if key not in self.cache:
+            # 快取命中不出網，不必看鐘；要出網才判維護窗。窗內不送、不寫快取；
+            # 送出時在窗外、失敗時已入窗，也以失敗當下的台北時間改報維護中。
+            self._maintenance_check()
             query = parse.urlencode({"dataset": dataset, "data_id": code, "start_date": start, "end_date": end})
             req = request.Request(self.url + "?" + query, headers={"Authorization": "Bearer " + self.token})
             try:
                 with self.opener(req, timeout=60) as response:
                     body = json.loads(response.read().decode("utf-8"))
             except (OSError, HTTPException, ValueError):
+                self._maintenance_check()
                 raise RelayError("price_source_unavailable") from None
             if not isinstance(body, dict) or body.get("status") != 200 or not isinstance(body.get("data"), list):
+                self._maintenance_check()
                 raise RelayError("price_source_unavailable")
             self.cache[key] = body["data"]
         return self.cache[key]

@@ -9,6 +9,7 @@ import hashlib
 import json
 import os
 import signal
+import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -17,6 +18,10 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 REPO = Path(__file__).resolve().parents[5]
+# FinMind 週日 00:00–07:00（台北）維護閘：窗內不送、送出後才入窗的失敗也報維護中，
+# 不寫成 error 收據；見 research/scripts/research/finmind_window.py。
+sys.path.insert(0, str(REPO / "research" / "scripts" / "research"))
+import finmind_window  # noqa: E402
 
 
 def now():
@@ -99,6 +104,10 @@ def main():
             document = json.loads(raw)
             entry["responseSha256"] = sha(raw)
             if not valid(document, code, plan):
+                # 只有明示服務失敗（API 失敗狀態、缺 data、無法解析）才依當下時間改報維護；
+                # 成功的空列表或缺指定交易日是資料本身的問題，照原本記成 provider_error。
+                if finmind_window.classify_payload(document) not in (finmind_window.SUCCESS, finmind_window.EMPTY_SUCCESS):
+                    finmind_window.check(what="RS-35 " + code + "（服務失敗回應時已在維護窗）")
                 entry["reason"] = "provider_error_or_required_endpoint_missing"
                 stopped = True
             else:
@@ -138,4 +147,5 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    with finmind_window.Guard():
+        main()

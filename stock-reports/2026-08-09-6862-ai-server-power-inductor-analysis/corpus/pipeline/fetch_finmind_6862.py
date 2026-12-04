@@ -16,6 +16,8 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
+import shutil
 import sys
 import time
 import urllib.error
@@ -24,6 +26,9 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+# FinMind 週日 00:00–07:00（台北）維護閘：P5 共用模組，見 research/scripts/research/finmind_window.py。
+sys.path.insert(0, str(ROOT.parents[3] / "research" / "scripts" / "research"))
+import finmind_window  # noqa: E402
 RAW = ROOT / "raw"
 MANIFEST_PATH = ROOT / "raw-inputs.lock.json"
 ENDPOINT = "https://api.finmindtrade.com/api/v4/data"
@@ -241,14 +246,21 @@ def fetch(dataset: str, data_id: str, start_date: str, attempts: int = 5):
     )
     last_error = None
     for attempt in range(attempts):
+        what = f"{dataset}/{data_id} 第 {attempt + 1} 次"
+        finmind_window.check(what=what)  # 每次出網前看鐘：等待重試後已入窗也攔
         try:
             with urllib.request.urlopen(f"{ENDPOINT}?{query}", timeout=90) as response:
                 payload = json.loads(response.read().decode("utf-8"))
             if payload.get("status") != 200:
                 raise RuntimeError(f"{dataset}/{data_id}: status={payload.get('status')} msg={payload.get('msg')}")
+            if not isinstance(payload.get("data"), list):
+                # 成功的空陣列照收；漏掉 data 欄不是「零筆」，不寫成 rows=0 的快照。
+                raise RuntimeError(f"{dataset}/{data_id}: status=200 but no data list")
             return payload
         except (urllib.error.URLError, TimeoutError, RuntimeError, json.JSONDecodeError) as error:
             last_error = error
+            # 以失敗當下的台北時間重判：窗外送、窗內才失敗（含最後一次）報維護中，不報一般錯誤。
+            finmind_window.check(what=what + "（失敗時已在維護窗）")
             time.sleep(4 * (attempt + 1))
     raise RuntimeError(f"{dataset}/{data_id}: giving up after {attempts} attempts: {last_error}")
 
@@ -412,13 +424,22 @@ def write_snapshot(path: Path, payload) -> None:
     path.write_text(text + "\n", encoding="utf-8")
 
 
-def build_manifest() -> dict:
+def snapshot_bytes(payload) -> bytes:
+    text = json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return (text + "\n").encode("utf-8")
+
+
+def build_manifest(contents: dict | None = None) -> dict:
+    """contents：尚未落盤的 {path: bytes}；沒給的照讀磁碟上的快照。"""
     files = []
     for spec in RAW_INPUTS:
         target = ROOT / spec["path"]
-        payload = target.read_bytes()
+        payload = (contents or {}).get(spec["path"]) or target.read_bytes()
         record = json.loads(payload.decode("utf-8"))
-        rows = record.get("data", [])
+        rows = record.get("data") if isinstance(record, dict) else None
+        if not isinstance(rows, list):
+            # 明確空陣列記 rows=0；缺 data 不是零筆，不寫進 lock。
+            raise ValueError(f"{spec['path']}: 快照缺 data 陣列，不重建 lock")
         files.append(
             {
                 "path": spec["path"],
@@ -450,11 +471,128 @@ def build_manifest() -> dict:
     }
 
 
+def manifest_bytes(manifest: dict) -> bytes:
+    return (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+
+
+def report_manifest(manifest: dict) -> None:
+    empty = [entry["path"] for entry in manifest["files"] if entry["rows"] == 0]
+    print(f"manifest: {len(manifest['files'])} files -> {MANIFEST_PATH.name}")
+    if empty:
+        print(f"manifest: {len(empty)} empty snapshots (kept as evidence): {empty}")
+
+
+NEW_SUFFIX = ".rs74-new"
+BACKUP_SUFFIX = ".rs74-bak"
+
+
+def leftover_rescue_files(paths) -> list:
+    found = []
+    for target in paths:
+        for suffix in (NEW_SUFFIX, BACKUP_SUFFIX):
+            candidate = target.with_name(target.name + suffix)
+            if candidate.exists():
+                found.append(candidate)
+    return found
+
+
+def refuse_if_rescue_files(paths) -> None:
+    """上次寫入失敗留下的救援檔還在：不重跑，避免蓋掉唯一的舊內容備份。"""
+    found = leftover_rescue_files(paths)
+    if found:
+        raise RuntimeError(
+            "上次寫入失敗留下救援檔，請先人工核對並處理後再跑（不會自動覆寫）："
+            + ", ".join(str(path) for path in found))
+
+
+def all_targets() -> list:
+    return [ROOT / spec["path"] for spec in RAW_INPUTS] + [MANIFEST_PATH]
+
+
+def commit_batch(staged) -> None:
+    """快照與 raw-inputs.lock.json 成套替換。
+
+    0. 任何 *.rs74-new／*.rs74-bak 已存在就拒跑（不覆寫上次的救援檔）。
+    1. 新內容先寫成同目錄的 *.rs74-new，manifest 依新內容在記憶體算好（缺 data 就在此停，不動磁碟上的舊檔）。
+    2. 既有檔先複製成 *.rs74-bak（不移除舊檔），再逐一 os.replace。
+    3. 替換中途失敗：用備份逐一還原；成功還原的備份才刪。任何一筆還原失敗，所有尚未還原成功的備份
+       都留在原位，並逐一印出 `mv <備份> <原檔>`；本批新建、沒有舊檔的路徑也列出。
+    """
+    refuse_if_rescue_files(all_targets())
+    contents = {spec["path"]: snapshot_bytes(payload) for spec, payload in staged}
+    targets = [(ROOT / path, data) for path, data in contents.items()]
+    targets.append((MANIFEST_PATH, manifest_bytes(build_manifest(contents))))
+    temps, backups, replaced = [], {}, []
+    try:
+        for target, data in targets:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            temp = target.with_name(target.name + NEW_SUFFIX)
+            temps.append(temp)
+            temp.write_bytes(data)
+        for target, _ in targets:
+            if target.exists():
+                backup = target.with_name(target.name + BACKUP_SUFFIX)
+                shutil.copy2(target, backup)
+                backups[target] = backup
+    except BaseException:
+        for path in temps + list(backups.values()):
+            path.unlink(missing_ok=True)
+        raise
+    try:
+        for (target, _), temp in zip(targets, temps):
+            os.replace(temp, target)
+            replaced.append(target)
+    except BaseException:
+        # 先回復、先把對照清單印出來，最後才清暫存；清理的次要錯誤只記錄，不掩蓋首錯、不讓清單消失。
+        failed, created = [], []
+        for target in reversed(replaced):
+            try:
+                if target in backups:
+                    shutil.copy2(backups[target], target)  # 複製回去：備份在確認還原前一直保留
+                else:
+                    created.append(target)
+                    target.unlink()  # 本批才新建的檔，不是舊檔
+                    created.remove(target)
+            except OSError as undo_error:
+                failed.append(f"{target}: {type(undo_error).__name__}")
+        if failed:
+            print("寫入中途失敗，且有檔案未能自動還原；所有備份保留在原位，請人工核對後執行：", file=sys.stderr)
+            for target, backup in backups.items():
+                print(f"  mv {backup} {target}", file=sys.stderr)
+            for target in created:
+                print(f"  rm {target}  # 本批新建，原本不存在", file=sys.stderr)
+            print(f"  未還原：{failed}", file=sys.stderr)
+        leftovers = []
+        for temp in temps:
+            try:
+                temp.unlink(missing_ok=True)
+            except OSError as cleanup_error:
+                leftovers.append(f"{temp}: {type(cleanup_error).__name__}")
+        if not failed:
+            for backup in backups.values():
+                try:
+                    backup.unlink(missing_ok=True)
+                except OSError as cleanup_error:
+                    leftovers.append(f"{backup}: {type(cleanup_error).__name__}")
+            print("寫入中途失敗，已還原為寫入前的快照與 manifest。", file=sys.stderr)
+        if leftovers:
+            print(f"  暫存／備份清理也失敗，下列檔案仍在（重跑會拒絕，請人工確認後刪除）：{leftovers}", file=sys.stderr)
+        raise
+    for backup in backups.values():
+        backup.unlink(missing_ok=True)
+
+
 def write_manifest() -> int:
+    """--manifest：先完整核對輸入（每份快照都在、可解析、有 data 陣列）再寫；
+    lock 以暫存檔加 os.replace 一次換上，寫到一半失敗不會留下截斷的 lock。"""
+    refuse_if_rescue_files([MANIFEST_PATH])
     manifest = build_manifest()
-    MANIFEST_PATH.write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
+    temp = MANIFEST_PATH.with_name(MANIFEST_PATH.name + NEW_SUFFIX)
+    try:
+        temp.write_bytes(manifest_bytes(manifest))
+        os.replace(temp, MANIFEST_PATH)
+    finally:
+        temp.unlink(missing_ok=True)
     empty = [entry["path"] for entry in manifest["files"] if entry["rows"] == 0]
     print(f"manifest: {len(manifest['files'])} files -> {MANIFEST_PATH.name}")
     if empty:
@@ -469,17 +607,38 @@ def main(argv: list[str]) -> int:
 
     if not args.manifest:
         RAW.mkdir(parents=True, exist_ok=True)
-        for spec in RAW_INPUTS:
-            if spec.get("provider") == "TDCC":
-                payload = fetch_tdcc(spec["data_id"])
-            elif spec.get("provider") == "TDCC_WEEKLY":
-                payload = fetch_tdcc_weekly(spec["data_id"])
-            else:
-                payload = fetch(spec["dataset"], spec["data_id"], spec["start_date"])
-            write_snapshot(ROOT / spec["path"], payload)
-            rows = len(payload.get("data", []))
-            print(f"fetched {spec['path']:<34} rows={rows}")
-            time.sleep(1.2)
+        # 整批先抓進記憶體，最後以 commit_batch 成套替換快照與 manifest。
+        # FinMind 進維護窗後不再送 FinMind，但 TDCC 照原語意繼續抓；已抓到的照寫，
+        # 沒更新的 FinMind 快照逐一列出並以 exit 75 結束，不默默略過。
+        staged, deferred, skipped = [], None, []
+        with finmind_window.Guard(announce=False):
+            for spec in RAW_INPUTS:
+                provider = spec.get("provider")
+                if provider not in ("TDCC", "TDCC_WEEKLY") and deferred is not None:
+                    skipped.append(spec["path"])
+                    continue
+                try:
+                    if provider == "TDCC":
+                        payload = fetch_tdcc(spec["data_id"])
+                    elif provider == "TDCC_WEEKLY":
+                        payload = fetch_tdcc_weekly(spec["data_id"])
+                    else:
+                        payload = fetch(spec["dataset"], spec["data_id"], spec["start_date"])
+                except finmind_window.FinMindMaintenance as maintenance:
+                    deferred = maintenance
+                    skipped.append(spec["path"])
+                    continue
+                staged.append((spec, payload))
+                rows = len(payload.get("data", []))
+                print(f"fetched {spec['path']:<34} rows={rows}")
+                time.sleep(1.2)
+        commit_batch(staged)
+        report_manifest(build_manifest())
+        if deferred is not None:
+            print(f"{deferred}。已寫入 {len(staged)} 份（含 TDCC），{MANIFEST_PATH.name} 已與磁碟快照配對；"
+                  f"以下 {len(skipped)} 份 FinMind 快照未更新、沿用舊檔：{skipped}", file=sys.stderr)
+            return finmind_window.EXIT_CODE
+        return 0
 
     return write_manifest()
 

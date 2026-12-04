@@ -198,18 +198,26 @@ class Ledger:
     def resolve(self, source, now):
         """判到期題。缺價、缺日曆、沒查過除權息就留待補；有除權息或異常跳動轉人工。"""
         predictions, outcomes = self.read()
-        new, pending = [], {}
+        new, pending, retry_after = [], {}, None
         for body in predictions:
             if body["prediction_id"] in outcomes:
                 continue
             verdict = judge(body, source, now)
             if verdict["status"] == "pending":
                 pending[verdict["reason"]] = pending.get(verdict["reason"], 0) + 1
+                retry_after = verdict.get("retry_after") or retry_after
             else:
                 new.append(dict(verdict, prediction_id=body["prediction_id"], resolved_at=now.isoformat(), by="program"))
+        if retry_after:
+            # FinMind 維護窗：整批暫緩，連同批已判好的題也不登錄，避免留下半批 ledger；
+            # 07:00（台北）後重跑會重新判同一批。
+            return {"resolved": 0, "manual_review": 0, "pending": pending, "not_recorded": len(new),
+                    "status": "deferred", "reason": "finmind_maintenance", "retry_after": retry_after,
+                    "message": "FinMind 維護中（每週日 00:00–07:00 台北），" + retry_after + " 後再跑；本批未登錄"}
         added = self._record(new)
-        return {"resolved": sum(1 for r in added if r["status"] == "resolved"),
-                "manual_review": sum(1 for r in added if r["status"] == "manual_review"), "pending": pending}
+        out = {"resolved": sum(1 for r in added if r["status"] == "resolved"),
+               "manual_review": sum(1 for r in added if r["status"] == "manual_review"), "pending": pending}
+        return out
 
     def adjudicate(self, prediction_id, outcome, reason, by, now):
         """人工判定：只收人工題與轉人工的題；outcome 是 0、1 或 None（判不了，作廢）。"""
@@ -299,6 +307,8 @@ def judge(body, source, now):
         stock = source.series(code, start, end)
         market = source.series(price_mod.BENCHMARK, start, end)
     except RelayError as error:
+        if error.code == "finmind_maintenance":
+            return dict(pending(error.code), retry_after=error.retry_after)
         return pending(error.code)
     calendar = sorted(market["rows"])
     if not calendar or calendar[-1] < due:
