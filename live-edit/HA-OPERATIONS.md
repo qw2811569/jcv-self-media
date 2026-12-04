@@ -16,6 +16,8 @@ APP=$LE/ops-app                                # Ops router／MCP 程式（deplo
 CONF=~/.config/jcv-live-edit                   # Ops 設定，留內碟（見下）
 ```
 
+**每段命令都在 `set -euo pipefail` 的新 shell 裡先貼上面變數再跑**；`git -C ""` 會落到目前目錄的 repo（可能是內碟），所以變數沒設好就不得往下。各段開頭的 `set -euo pipefail` 與檢查不要拿掉。
+
 | 類別 | 放哪 | 說明 |
 |---|---|---|
 | repo clone、內容 git、成品、`node_modules` | SSD `$LE/...` | 上面四個變數；只要是 repo 或從 repo 來的檔都在 SSD |
@@ -44,20 +46,24 @@ CONF=~/.config/jcv-live-edit                   # Ops 設定，留內碟（見下
 位置改在 SSD（OPS-54 `config.json.example` 的 `~/.local/share/...` 是舊位置，不用）。`$DEST` 必須不存在或是空目錄：
 
 ```bash
+set -euo pipefail
 DEST=/Volumes/JCV-Projects/runtime/live-edit/selfmedia-adapters/self-media
 SRC=/Volumes/JCV-Projects/app/jcv-self-media        # 本機開發 repo（GitHub clone 曾逾時，12/3 用本機來源）
+APPROVED_SHA='填已審 main 的完整 40 碼 SHA'
+[[ "$APPROVED_SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "APPROVED_SHA 不是 40 碼"; exit 1; }
+if [ -e "$DEST" ] && [ -n "$(ls -A "$DEST")" ]; then echo "DEST 非空，改走下方換版"; exit 1; fi
 git -C "$SRC" fetch origin
 git clone --no-checkout "$SRC" "$DEST"
 git -C "$DEST" remote set-url origin https://github.com/qw2811569/jcv-self-media.git
 git -C "$DEST" fetch origin
-git -C "$DEST" checkout --detach <已審 main SHA>
-test "$(git -C "$DEST" rev-parse HEAD)" = "<已審 main SHA>" && echo sha-ok
-cd "$DEST" && npm ci --ignore-scripts
+git -C "$DEST" checkout --detach "$APPROVED_SHA"
+[ "$(git -C "$DEST" rev-parse HEAD)" = "$APPROVED_SHA" ] || { echo "SHA 不符，停"; exit 1; }
+(cd "$DEST" && npm ci --ignore-scripts)
 /opt/homebrew/bin/python3 -B "$DEST/live-edit/adapter.py" --selfcheck   # 要 "ok": true（只代表下列相依檔在）
 /opt/homebrew/bin/python3 -B "$DEST/live-edit/adapter.py" --list-targets
 ```
 
-- 換版／回退工具：`git -C "$DEST" fetch origin && git -C "$DEST" checkout --detach <SHA>`，再 `npm ci --ignore-scripts`、`--selfcheck`、`--list-targets`；舊 SHA 記進收據。不要另 clone 到內碟。
+- 換版／回退工具（`$DEST` 已有 repo 時）：先記 `OLD=$(git -C "$DEST" rev-parse HEAD)` 進收據，同一個 `set -euo pipefail` shell 裡設 `DEST`、`APPROVED_SHA` 後跑 `[ -d "$DEST/.git" ] && git -C "$DEST" fetch origin && git -C "$DEST" checkout --detach "$APPROVED_SHA" && [ "$(git -C "$DEST" rev-parse HEAD)" = "$APPROVED_SHA" ] && (cd "$DEST" && npm ci --ignore-scripts)`，再 `--selfcheck`、`--list-targets`。不要另 clone 到內碟。
 - `$DEST` 不得在內容根裡，連接器也不得可寫；adapter 會拒絕重疊（`bad_content_root`）。
 - `--selfcheck` 只檢查：`render.mjs`、`node_modules/playwright`、node 執行檔、隨附字型、三個系統字型檔在不在。**不啟動 Chromium、不讀內容根**；Chromium 能不能跑、成品對不對，以第 5 節實際 build 為準。
 - Node 不靠 PATH（OPS-54 給 adapter 的 PATH 固定 `/usr/bin:/bin`，裡面沒有 node），依序找 `/Users/chenkuichen/.nvm/versions/node/v24.13.1/bin/node`、`/opt/homebrew/bin/node`、`/usr/bin/node`。nvm 換版本時要改 `NODE_CANDIDATES` 走 PR。
@@ -67,19 +73,23 @@ cd "$DEST" && npm ci --ignore-scripts
 ## 2. 初始化正式內容根（HA，一次性，只在空目錄）
 
 ```bash
+set -euo pipefail
 T=/Volumes/JCV-Projects/runtime/live-edit/selfmedia-adapters/self-media/live-edit
 ROOT=/Volumes/JCV-Projects/runtime/live-edit/content/self-media   # 必須不存在或是空目錄
 SRC=/Volumes/JCV-Projects/app/jcv-self-media        # 只讀 Git 物件，不 checkout、不改 main
+RECEIPT=/Volumes/JCV-Projects/tools/prod-requests/self-media-live-init-receipt-$(date +%Y%m%d-%H%M).json
 git -C "$SRC" fetch origin
 SHA=$(git -C "$SRC" rev-parse origin/main)           # 釘住這個 SHA，記進收據
 python3 "$T/init_live.py" plan --source-repo "$SRC" --ref "$SHA" --main-ref origin/main
 python3 "$T/init_live.py" init --source-repo "$SRC" --ref "$SHA" --main-ref origin/main --expect-sha "$SHA" \
-  --content-root "$ROOT" --receipt /Volumes/JCV-Projects/tools/prod-requests/self-media-live-init-receipt-<日期>.json
+  --content-root "$ROOT" --receipt "$RECEIPT"
+chmod 600 "$RECEIPT"                                 # 原始收據含絕對路徑與完整對照表，私有
 git -C "$ROOT" config core.ignorecase false          # SSD 分大小寫
 python3 "$T/init_live.py" verify --content-root "$ROOT" --source-repo "$SRC" --approved-sha "$SHA"   # 要 "local_root_tree": "match"
 ```
 
 - **init 不推任何遠端**，本版也沒有任何首推。`--test-bare-remote` 只接受本機 bare repo 絕對路徑，URL、`host:path`、非 bare 一律回 `test_remote_only`，只給隔離測試。
+- 原始收據 JSON 只留在 `/Volumes/JCV-Projects/tools/prod-requests/`（私有，不進任何 repo、不貼聊天或 PR）；它含內容根絕對路徑與完整排除清單。驗收紀錄只抄白名單欄位：`source_main`、根提交 OID、tree、檔數、bytes。
 - 收據檔名不可和既有 `self-media-live-init-receipt.json`（12/3 首版）相同；工具不覆蓋既有檔。
 - 一次性：內容根已有任何檔 → `content_root_not_empty`，什麼都不寫。內容根本身或上層經過 symlink → `bad_content_root`。收據不得落在來源 repo、工具目錄或內容根，也不覆蓋既有檔（`bad_receipt_path`）。
 - 重疊判斷用檔案系統身分：既有的部分逐段比 `(st_dev, st_ino)`（大小寫別名、Unicode 別名在不分大小寫的磁碟上是同一個 inode），尚未建立的末段以「不分大小寫＋NFC」保守比較。注意 mac-mini 系統碟不分大小寫，`/Volumes/JCV-Projects` 這顆 SSD 分大小寫。
@@ -129,7 +139,7 @@ python3 "$T/init_live.py" verify --content-root "$ROOT" --source-repo "$SRC" --a
   - `install_rollback_failed`：回退本身也有步驟失敗，**不宣稱已還原**。舊版留在同資料夾的 `.live-edit-tmp-*-bak-<檔名>`，逐檔狀態（`restored`／`backup_missing`（備份不見，沒有東西可還原，該檔可能是新版）／`restore_failed`／`remove_failed`／`not_installed`）、已登記的暫存與刪不掉的殘留暫存寫在 `.live-edit-tmp-*-recovery.json`；寫不出來時 stderr 標 `recovery=unwritten`。
   - `install_cleanup_failed`：新成品都已換上，只是舊版備份刪不掉。
 - 經 OPS-54 呼叫時（正常路徑）：任何失敗 Ops 都會 `git reset --hard` 回交易起點並 `git clean`，成品都是已提交檔，通常會回到上一個 commit 的版本；恢復收據與備份屬未追蹤檔，也會被清掉。Ops 回不去時會凍結該 repo（`repo_needs_attention`），HA 照 Ops 操作卡處理。
-- 直接呼叫 adapter（HA 手動）遇到 `install_rollback_failed`：先 `git -C "$ROOT" status` 看哪些成品被改或刪，`git checkout -- <路徑>` 從上一個 commit 取回；或照 recovery JSON 把 `restore_failed` 那列的備份檔 `mv` 回原名；`backup_missing` 的檔只能從上一個 commit 取回。處理完刪掉 `.live-edit-tmp-*`。不保證磁碟本身壞掉時還能還原。
+- 直接呼叫 adapter（HA 手動）遇到 `install_rollback_failed`：先 `git -C "$ROOT" status` 看哪些成品被改或刪，`git -C "$ROOT" checkout HEAD -- <路徑>` 從上一個 commit 取回（不要省略 `-C "$ROOT"`）；或照 recovery JSON 把 `restore_failed` 那列的備份檔 `mv` 回原名；`backup_missing` 的檔只能從上一個 commit 取回。處理完刪掉 `.live-edit-tmp-*`。不保證磁碟本身壞掉時還能還原。
 - 不執行內容根裡的任何程式。renderer 用假網域 `http://jcv-live.invalid/` 自己回應請求，只回同案資料夾內的檔（realpath 再核）；Chromium 另指向不存在的 proxy，頁面 JavaScript 關閉。
 
 逐項執行收據（固定 head、mac-mini 本機、Ops 式呼叫）：`.tmp/RS-73/targets/<target>.json`，彙整在 PR 說明。
@@ -188,13 +198,13 @@ python3 "$T/init_live.py" verify --content-root "$ROOT" --source-repo "$SRC" --a
 
 #### 收據 2：向量 PDF 逐頁目驗（各 12 頁）
 
-在 mac-mini 本機用預覽開 `"$ROOT"/<案資料夾>/exports/<PDF>`，逐頁看：非空白、內容與同號 PNG 一致、無缺字／豆腐、無被裁切。已知 8/09 原檔封面標題後有黑框（原產物就有，不算新 NG，但要記）。
+在 mac-mini 本機用預覽開 `"$ROOT"/<下表內容根相對路徑>`，逐頁看：非空白、內容與同號 PNG 一致、無缺字／豆腐、無被裁切。已知 8/09 原檔封面標題後有黑框（原產物就有，不算新 NG，但要記）。
 
 | PDF | 頁數＝12 | p1 | p2 | p3 | p4 | p5 | p6 | p7 | p8 | p9 | p10 | p11 | p12 | 備註 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 7/19 `2026-07-19-wafer-silicon-sector/exports/矽晶圓四雄-族群完整研究.pdf` |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| 8/09 `2026-08-09-6862-ai-server-power-inductor-analysis/exports/三集瑞-KY-6862-高功率電感族群完整研究.pdf` |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| 8/10 `2026-08-10-6862-3357-power-inductor/exports/高功率電感-AI伺服器供電-族群完整研究.pdf` |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 7/19 `stock-reports/2026-07-19-wafer-silicon-sector/exports/矽晶圓四雄-族群完整研究.pdf` |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 8/09 `stock-reports/2026-08-09-6862-ai-server-power-inductor-analysis/exports/三集瑞-KY-6862-高功率電感族群完整研究.pdf` |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 8/10 `stock-reports/2026-08-10-6862-3357-power-inductor/exports/高功率電感-AI伺服器供電-族群完整研究.pdf` |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 
 每格填 OK／空白頁／缺字／裁切／其他（備註說明）。
 
@@ -206,9 +216,10 @@ python3 "$T/init_live.py" verify --content-root "$ROOT" --source-repo "$SRC" --a
 2. `replace` 改 `stock-reports/2026-07-20-ase-3711/report.html` 一句；`history` 記下 commit R。
 3. `build ase-3711-report`，回 13 個相對路徑、`public_paths` 空；記下 build commit B（訊息 `live-edit: build ase-3711-report`）。
 4. 連接器 `read` 不讀二進位：HA 本機 `open "$ROOT"/stock-reports/2026-07-20-ase-3711/exports/日月光投控-3711-個股完整研究.pdf`（12 頁、封面或該頁看到新字）與 `exports/page-01.png`。
-5. 依序回退：先 `undo` B，再 `undo` R（或 `git -C "$ROOT" revert B` 後 `revert R`）；`git -C "$ROOT" diff <R 的 parent> -- stock-reports/2026-07-20-ase-3711/report.html` 無差異，`git log` 多兩筆 revert／restore、R 與 B 都還在。
+5. 在**同一個聊天端**經連接器依序回退：先 `undo` B，再 `undo` R。收據 5 只認連接器 undo；本機 `git revert` 只做事故回退，不能代打勾。
+6. HA 本機核（先確認 `ROOT` 已設）：`git -C "$ROOT" diff --stat R^ HEAD -- stock-reports/2026-07-20-ase-3711/report.html stock-reports/2026-07-20-ase-3711/exports/` 無輸出（稿件與 PNG／PDF 都回到 R 之前），`git -C "$ROOT" log` 多兩筆 revert／restore、R 與 B 都還在。
 
-| 端 | guide OK | R commit | B commit | artifacts 13／public 空 | PDF 見新字 | undo B commit | undo R commit | report.html 回原 | 結果 |
+| 端 | guide OK | R commit | B commit | artifacts 13／public 空 | PDF 見新字 | undo B commit | undo R commit | 稿件＋成品回原（步驟 6） | 結果 |
 |---|---|---|---|---|---|---|---|---|---|
 | Claude.ai |  |  |  |  |  |  |  |  |  |
 | ChatGPT |  |  |  |  |  |  |  |  |  |
@@ -217,7 +228,7 @@ python3 "$T/init_live.py" verify --content-root "$ROOT" --source-repo "$SRC" --a
 
 ### 每次重裝或改設定後的回歸
 
-`--selfcheck` `ok: true`；`publish`／`qr` 對 self-media 被拒；`verify --content-root "$ROOT" --approved-sha "$SHA"`（不帶 `--ops-config`）回 `local_root_tree: match`，`remote_live.status: not_checked` 是本版正常值；`ps` 確認 MCP 從 `$APP`（SSD）啟動。
+`--selfcheck` `ok: true`；`publish` 對 self-media 被拒（12/3 已驗）；`qr` 對 self-media 被拒（**未驗**）；`python3 "$T/init_live.py" verify --content-root "$ROOT" --source-repo "$SRC" --approved-sha "$APPROVED"`，其中 `APPROVED` 是起版收據的完整 `source_main`（12/3 首版為 `6dcc8c7314f3956052d506ef80df23de1c1d3539`；重新 init 過就用新收據的值，不是當下的 origin/main），`$T` 須是同一版 manifest／guide 的工具（換過回 `manifest_changed`／`guide_changed`）；不帶 `--ops-config`，回 `local_root_tree: match`，`remote_live.status: not_checked` 是本版正常值；`ps` 確認 MCP 從 `$APP`（SSD）啟動。
 
 ## 6. 回退
 
@@ -230,11 +241,15 @@ python3 "$T/init_live.py" verify --content-root "$ROOT" --source-repo "$SRC" --a
 本版沒有遠端 `live`。需要把正式環境的改稿帶回開發時，由自媒體助理在 mac-mini 本機從內容 git 取，不推任何遠端：
 
 ```bash
+set -euo pipefail
 DEV=/Volumes/JCV-Projects/app/jcv-self-media
+APPROVED='填 init 收據 source_main 的完整 40 碼'
+LIVE_PATH='stock-reports/…/report.html'                  # 要取回的 live 路徑
+DEST_FILE='/Volumes/JCV-Projects/app/.worktrees/…/同路徑'  # 開發 worktree 裡的目的檔
 git -C "$DEV" fetch /Volumes/JCV-Projects/runtime/live-edit/content/self-media live:refs/live-local/self-media     # 只在開發 repo 建本機 ref，不推
 python3 "$DEV/live-edit/init_live.py" diff --source-repo "$DEV" --live-ref refs/live-local/self-media \
-  --approved-sha <init 收據的 source_main>
-git -C "$DEV" show refs/live-local/self-media:<live 路徑> > <開發 worktree 裡的同路徑>   # 逐檔取回
+  --approved-sha "$APPROVED"
+git -C "$DEV" show "refs/live-local/self-media:$LIVE_PATH" > "$DEST_FILE.tmp" && mv "$DEST_FILE.tmp" "$DEST_FILE"   # 失敗不覆蓋
 ```
 
 - `diff` 只列映射路徑上的 `modified`、`deleted_in_live`、`added_in_live`（路徑與 main 相同，見 init 收據的對照表），再開 PR 把需要的改動帶回 `main`。
