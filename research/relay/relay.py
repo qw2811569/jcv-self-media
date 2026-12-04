@@ -155,16 +155,22 @@ def cmd_trigger(args):
     for path in args.prices or []:
         data = read_json(path)
         rows += data if isinstance(data, list) else data.get("data", [])
-    if args.finmind_us:
-        client = prices.FinMindPrices()
-        start = (dt.date.fromisoformat(date) - dt.timedelta(days=10)).isoformat()
-        for code in args.finmind_us:
-            rows += client.us_rows(code, start, date)
-    if args.finmind_tw:
-        client = prices.FinMindPrices()
-        start = (dt.date.fromisoformat(date) - dt.timedelta(days=10)).isoformat()
-        for code in args.finmind_tw:
-            rows += [{"stock_id": code, "date": d, "close": c} for d, c in client.series(code, start, date)["rows"].items()]
+    try:
+        if args.finmind_us:
+            client = prices.FinMindPrices()
+            start = (dt.date.fromisoformat(date) - dt.timedelta(days=10)).isoformat()
+            for code in args.finmind_us:
+                rows += client.us_rows(code, start, date)
+        if args.finmind_tw:
+            client = prices.FinMindPrices()
+            start = (dt.date.fromisoformat(date) - dt.timedelta(days=10)).isoformat()
+            for code in args.finmind_tw:
+                rows += [{"stock_id": code, "date": d, "close": c} for d, c in client.series(code, start, date)["rows"].items()]
+    except RelayError as error:
+        if error.code != "finmind_maintenance":
+            raise
+        # 行情不完整就不判、不提交 seen、不寫 --out；回暫緩與 07:00（台北）恢復時間。
+        return prices.deferred(error)
     news = read_json(args.news) if args.news else []
     parent = packet.load(args.packet)
     # 跟跑輪用同一個字數上限判斷有沒有料。
@@ -261,6 +267,8 @@ def main(argv=None):
         print(jsjson.pretty({"ok": False, "code": "internal_error", "detail": type(error).__name__}), end="")
         return 2
     print(jsjson.pretty(out), end="")
+    if isinstance(out, dict) and out.get("status") == "deferred":
+        return 75  # FinMind 維護窗暫緩：不是成功（0）、不是失敗（2／3）
     return 3 if isinstance(out, dict) and out.get("status") == "failed" else 0
 
 

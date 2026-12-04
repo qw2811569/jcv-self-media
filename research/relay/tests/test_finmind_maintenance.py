@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import sys
 import unittest
+from unittest import mock
 
 # 不經 helpers：它在 import 時讀 pins，這裡只需要行情與帳本邏輯。
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -119,12 +120,84 @@ class FinMindPricesGate(unittest.TestCase):
             client.us_rows("NVDA", "2026-11-20", "2026-12-05")
         self.assertEqual(caught.exception.code, "price_source_unavailable")
 
+    def test_failure_returned_inside_window_is_maintenance(self):
+        # 週六 23:59:59 送出，失敗回來時已是週日 00:00:01：不報 price_source_unavailable。
+        now = [taipei("2026-12-05T23:59:59")]
+
+        def late_fail(req, timeout=None):
+            now[0] = taipei("2026-12-06T00:00:01")
+            raise OSError("down")
+
+        def late_bad_body(req, timeout=None):
+            now[0] = taipei("2026-12-06T00:00:01")
+            return FakeResponse(json.dumps({"status": 402, "msg": "busy"}).encode("utf-8"))
+
+        for opener in (late_fail, late_bad_body):
+            now[0] = taipei("2026-12-05T23:59:59")
+            client = prices.FinMindPrices("tok", opener, clock=lambda: now[0])
+            with self.assertRaises(RelayError) as caught:
+                client.us_rows("NVDA", "2026-11-20", "2026-12-05")
+            self.assertEqual(caught.exception.code, "finmind_maintenance", opener.__name__)
+            self.assertEqual(caught.exception.retry_after, "2026-12-06T07:00+08:00")
+            self.assertEqual(client.cache, {})
+
     def test_ledger_records_pending_not_success(self):
         calls, now = [], [taipei("2026-12-06T03:00:00")]
         body = {"metric": "close_above", "due_date": "2026-11-20", "stock_code": "2330", "base_date": "2026-11-10"}
         verdict = ledger.judge(body, self.make(now, calls), now[0])
-        self.assertEqual(verdict, {"status": "pending", "reason": "finmind_maintenance"})
+        self.assertEqual(verdict, {"status": "pending", "reason": "finmind_maintenance",
+                                   "retry_after": "2026-12-06T07:00+08:00"})
         self.assertEqual(calls, [])
+
+
+class ResolveAndTrigger(unittest.TestCase):
+    """resolve／trigger 對外都回可識別的暫緩與 07:00（台北）恢復時間，不登錄結果、不提交觸發。"""
+
+    def test_resolve_reports_deferred_and_records_nothing(self):
+        recorded = []
+        body = {"prediction_id": "P-000001", "metric": "close_above", "due_date": "2026-11-20",
+                "stock_code": "2330", "base_date": "2026-11-10"}
+        book = mock.Mock(read=lambda: ([body], {}), _record=lambda new: recorded.extend(new) or new)
+        source = prices.FinMindPrices("tok", lambda req, timeout=None: self.fail("不該出網"),
+                                      clock=lambda: taipei("2026-12-06T03:00:00"))
+        out = ledger.Ledger.resolve(book, source, taipei("2026-12-06T03:00:00"))
+        self.assertEqual(out["status"], "deferred")
+        self.assertEqual(out["retry_after"], "2026-12-06T07:00+08:00")
+        self.assertEqual(out["pending"], {"finmind_maintenance": 1})
+        self.assertIn("維護中", out["message"])
+        self.assertEqual(recorded, [])
+
+    def test_resolve_outside_window_has_no_deferred_status(self):
+        book = mock.Mock(read=lambda: ([], {}), _record=lambda new: new)
+        out = ledger.Ledger.resolve(book, None, taipei("2026-12-06T08:00:00"))
+        self.assertNotIn("status", out)
+
+    def test_trigger_cli_returns_deferred_75_without_commit(self):
+        import relay
+        until = taipei("2026-12-06T07:00:00")
+
+        class Down:
+            def us_rows(self, *args):
+                raise prices.maintenance_error(until)
+
+        out = io.StringIO()
+        with mock.patch.object(relay.triggers, "validate_config", return_value={}), \
+                mock.patch.object(relay, "read_json", return_value={}), \
+                mock.patch.object(relay.prices, "FinMindPrices", Down), \
+                mock.patch.object(relay.triggers, "decide") as decide, \
+                mock.patch.object(relay.triggers, "commit") as commit, \
+                mock.patch.object(relay.exporters, "write_once") as write_once, \
+                mock.patch("sys.stdout", out):
+            code = relay.main(["trigger", "--finmind-us", "NVDA", "--packet", "TEST.json", "--seen",
+                               "--out", "TEST-out.json", "--date", "2026-12-05"])
+        self.assertEqual(code, 75)
+        printed = json.loads(out.getvalue())
+        self.assertEqual(printed["status"], "deferred")
+        self.assertEqual(printed["reason"], "finmind_maintenance")
+        self.assertEqual(printed["retry_after"], "2026-12-06T07:00+08:00")
+        decide.assert_not_called()
+        commit.assert_not_called()
+        write_once.assert_not_called()
 
 
 if __name__ == "__main__":

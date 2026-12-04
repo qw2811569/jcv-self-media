@@ -96,16 +96,18 @@ ARCHIVED_MODULE = '''#!/usr/bin/env python3
 import datetime
 import os
 import sys
+import time
 import urllib.parse
 import urllib.request
 
 OPT_IN_ENV = "WAFER_ARCHIVE_RERUN"
 
 # FinMind 每週日 00:00 至 07:00（Asia/Taipei）維護。fetch_finmind.py 的雜湊釘在
-# MIGRATION-RECEIPT.json，不改它本身；改在 opt-in 放行時替它的 urlopen 加一道看鐘的閘，
-# 首次請求與每次重試都會經過。台灣 1979 年後無日光節約，固定 UTC+8 即 Asia/Taipei。
+# MIGRATION-RECEIPT.json，不改它本身；改在 opt-in 放行時替它在 urllib 出網邊界
+# （OpenerDirector.open，含標準庫自動跟送的 redirect）與失敗後的等待加一道看鐘的閘。
+# 台灣 1979 年後無日光節約，固定 UTC+8 即 Asia/Taipei。
 TAIPEI = datetime.timezone(datetime.timedelta(hours=8), "Asia/Taipei")
-FINMIND_HOST = "api.finmindtrade.com"
+FINMIND_HOSTS = {"api.finmindtrade.com", "api.web.finmindtrade.com"}
 FINMIND_MAINTENANCE_EXIT = 75  # EX_TEMPFAIL：維護中，不是成功也不是資料錯誤
 FINMIND_GUARDED_SCRIPTS = {"fetch_finmind.py"}
 
@@ -124,37 +126,82 @@ def finmind_maintenance_until(now):
     return None
 
 
-def guard_finmind_maintenance(script_name):
+def _module_running(path):
+    """這支腳本的 module 層程式是否還在這條執行緒的呼叫堆疊上。"""
+    frame = sys._getframe(1)
+    while frame is not None:
+        if frame.f_code.co_name == "<module>" and os.path.abspath(frame.f_code.co_filename) == path:
+            return True
+        frame = frame.f_back
+    return False
+
+
+def guard_finmind_maintenance(script_name, script_path):
     """窗內遇到 FinMind 請求就以 exit 75 停手：不送、不寫檔、不讓 fetch 回空清單冒充成功。
 
-    SystemExit 不是 Exception，fetch_finmind.py 的 ``except Exception`` 接不到；
-    訊息不含網址（網址帶 token）。非 FinMind 網址照原樣放行。
+    - 每次出網前看鐘（首次、等待後重試、redirect 跟送）；送出後才失敗、或失敗後要等待重試時，
+      以當下的台北時間重判，窗內一樣停手（含最後一次嘗試）。
+    - SystemExit 不是 Exception，fetch_finmind.py 的 ``except Exception`` 接不到；訊息不含網址（網址帶 token）。
+    - 只在這支腳本的 module 層還在執行時生效；停手或腳本結束後第一次被呼叫就還原，
+      非 FinMind 網址與其他程式的請求、等待都照原樣。
     """
-    original = urllib.request.urlopen
-    if getattr(original, "finmind_maintenance_guard", False):
+    script_path = os.path.abspath(script_path)
+    open_original = urllib.request.OpenerDirector.open
+    sleep_original = time.sleep
+    if getattr(open_original, "finmind_maintenance_guard", False):
         return
 
-    def guarded(url, *args, **kwargs):
-        target = url.full_url if isinstance(url, urllib.request.Request) else str(url)
-        if urllib.parse.urlsplit(target).hostname == FINMIND_HOST:
-            until = finmind_maintenance_until(taipei_now())
-            if until is not None:
-                print(
-                    f"{script_name}: FinMind 維護中（每週日 00:00–07:00 台北），下一次請求未送出；"
-                    f"最早 {until:%Y-%m-%d %H:%M}（台北）後再手動重跑。",
-                    file=sys.stderr,
-                )
-                raise SystemExit(FINMIND_MAINTENANCE_EXIT)
-        return original(url, *args, **kwargs)
+    def restore():
+        if urllib.request.OpenerDirector.open is guarded_open:
+            urllib.request.OpenerDirector.open = open_original
+        if time.sleep is guarded_sleep:
+            time.sleep = sleep_original
 
-    guarded.finmind_maintenance_guard = True
-    urllib.request.urlopen = guarded
+    def stop_if_window(what):
+        until = finmind_maintenance_until(taipei_now())
+        if until is None:
+            return
+        restore()
+        print(
+            f"{script_name}: FinMind 維護中（每週日 00:00–07:00 台北），{what}；"
+            f"最早 {until:%Y-%m-%d %H:%M}（台北）後再手動重跑。",
+            file=sys.stderr,
+        )
+        stop = SystemExit(FINMIND_MAINTENANCE_EXIT)
+        stop.__suppress_context__ = True
+        raise stop
+
+    def guarded_open(opener, fullurl, *args, **kwargs):
+        if not _module_running(script_path):
+            restore()
+            return open_original(opener, fullurl, *args, **kwargs)
+        target = fullurl.full_url if isinstance(fullurl, urllib.request.Request) else str(fullurl)
+        if urllib.parse.urlsplit(target).hostname not in FINMIND_HOSTS:
+            return open_original(opener, fullurl, *args, **kwargs)
+        stop_if_window("下一次請求未送出")
+        try:
+            return open_original(opener, fullurl, *args, **kwargs)
+        except Exception:
+            stop_if_window("請求送出後才進維護窗")
+            raise
+
+    def guarded_sleep(seconds):
+        # fetch_finmind.py 只在一次嘗試失敗後才 sleep：以失敗當下的台北時間重判，含最後一次。
+        if not _module_running(script_path):
+            restore()
+            return sleep_original(seconds)
+        stop_if_window("失敗時已在維護窗")
+        return sleep_original(seconds)
+
+    guarded_open.finmind_maintenance_guard = True
+    urllib.request.OpenerDirector.open = guarded_open
+    time.sleep = guarded_sleep
 
 
 def refuse_unless_opted_in(script_name):
     if os.environ.get(OPT_IN_ENV) == "1":
         if script_name in FINMIND_GUARDED_SCRIPTS:
-            guard_finmind_maintenance(script_name)
+            guard_finmind_maintenance(script_name, sys._getframe(1).f_code.co_filename)
         return
 
     lines = [
