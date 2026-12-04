@@ -5,7 +5,8 @@
   以及標準庫在同一次呼叫裡自動跟送的 redirect 都會經過。只看 FinMind API 主機，其他來源原樣放行。
 - 窗外送出、回來時已入窗的失敗，以失敗當下的台北時間重判，改報「維護中」而不是一般錯誤：
   opener 拋錯、讀本文時拋錯，以及 FinMind 資料端點在窗內回非成功本文（API 失敗狀態、缺 data 欄、
-  無法解析）都算。成功的空陣列照常交給腳本；窗外的回應一律原樣交回，不倒填維護原因。
+  無法解析）都算；quota（/v2/user_info）以自己的結構判（status 200 即成功，不要求 data）。
+  讀取照呼叫端的上限，不為分類先無上限讀完。成功的空陣列照常交給腳本；窗外的回應一律原樣交回，不倒填維護原因。
 - 窗內以 `FinMindMaintenance`（`SystemExit` 子類，exit 75＝EX_TEMPFAIL）停手：
   穿過腳本裡的 `except Exception`，不會被寫成錯誤檔或回空資料冒充成功；不睡到 07:00。
 - 只在 `with Guard():` 範圍內生效，離開就還原，不留全程序狀態。
@@ -68,6 +69,11 @@ def is_finmind_data(url) -> bool:
     return host == "api.finmindtrade.com" and path.startswith("/api/v4/data")
 
 
+def is_finmind_quota(url) -> bool:
+    host, path = _host(url)
+    return host == "api.web.finmindtrade.com" and path.startswith("/v2/user_info")
+
+
 SUCCESS, EMPTY_SUCCESS, MISSING_DATA, API_FAILURE, MALFORMED = (
     "success", "empty_success", "missing_data", "api_failure", "malformed")
 KIND_LABEL = {MISSING_DATA: "缺少 data 欄", API_FAILURE: "API 失敗狀態", MALFORMED: "無法解析的本文"}
@@ -85,11 +91,19 @@ def classify_payload(document):
     return SUCCESS if data else EMPTY_SUCCESS
 
 
-def classify_body(raw: bytes):
+def classify_quota(document):
+    """quota（/v2/user_info）有自己的成功結構：status 200 即成功，不要求 data。"""
+    if not isinstance(document, dict) or "status" not in document:
+        return MALFORMED
+    return SUCCESS if document.get("status") == 200 else API_FAILURE
+
+
+def classify_body(raw: bytes, quota=False):
     try:
-        return classify_payload(json.loads(raw.decode("utf-8")))
+        document = json.loads(raw.decode("utf-8"))
     except (UnicodeDecodeError, ValueError):
         return MALFORMED
+    return classify_quota(document) if quota else classify_payload(document)
 
 
 def check(clock=None, what="FinMind 請求"):
@@ -100,42 +114,60 @@ def check(clock=None, what="FinMind 請求"):
 
 
 class _GuardedResponse:
-    """包住 FinMind 回應：第一次讀就整份讀進來，讀失敗或窗內非成功本文改報維護中。"""
+    """包住 FinMind 回應：讀失敗或窗內非成功本文改報維護中。
+
+    第一次讀照呼叫端給的上限向底層讀（不為了分類先無上限讀完）；只有確定讀到整份本文
+    （沒給上限，或讀到的比上限少）才分類。超過上限的部分照樣交給呼叫端自己的大小檢查。
+    """
 
     def __init__(self, guard, response, url):
         self._guard = guard
         self._response = response
         self._url = url
         self._buffer = None
+        self._complete = False
 
-    def _load(self):
+    def _raw_read(self, amt=None):
+        try:
+            return self._response.read() if amt is None or amt < 0 else self._response.read(amt)
+        except FinMindMaintenance:
+            raise
+        except Exception:
+            self._guard._recheck("FinMind 回應（讀本文時已在維護窗）")
+            raise
+
+    def _load(self, amt=None):
         if self._buffer is None:
-            try:
-                raw = self._response.read()
-            except FinMindMaintenance:
-                raise
-            except Exception:
-                self._guard._recheck("FinMind 回應（讀本文時已在維護窗）")
-                raise
-            if is_finmind_data(self._url):
-                kind = classify_body(raw)
+            limited = amt is not None and amt >= 0
+            raw = self._raw_read(amt if limited else None)
+            self._complete = not limited or len(raw) < amt
+            if self._complete and (is_finmind_data(self._url) or is_finmind_quota(self._url)):
+                kind = classify_body(raw, quota=is_finmind_quota(self._url))
                 if kind not in (SUCCESS, EMPTY_SUCCESS):
                     self._guard._recheck(f"FinMind 回應（{KIND_LABEL[kind]}，回來時已在維護窗）")
             self._buffer = io.BytesIO(raw)
         return self._buffer
 
     def read(self, amt=None):
-        buffer = self._load()
-        return buffer.read() if amt is None or amt < 0 else buffer.read(amt)
+        buffer = self._load(amt)
+        if amt is None or amt < 0:
+            data = buffer.read()
+            return data if self._complete else data + self._raw_read()
+        data = buffer.read(amt)
+        if len(data) < amt and not self._complete:
+            data += self._raw_read(amt - len(data))
+        return data
 
     def read1(self, amt=-1):
         return self.read(amt)
 
     def readinto(self, target):
-        return self._load().readinto(target)
+        data = self.read(len(target))
+        target[:len(data)] = data
+        return len(data)
 
     def readline(self, size=-1):
-        return self._load().readline(size)
+        return self._load().readline(size)  # 逐行讀的呼叫端整份讀入
 
     def readlines(self, hint=-1):
         return self._load().readlines(hint)

@@ -3,14 +3,23 @@
 import socket as _socket
 
 # 最外層先封 DNS 與 socket：本模組任何測試開始前（setUpModule）就生效、模組結束時還原，
-# 不影響同一次 discover 裡其他模組。任何解析或連線嘗試立刻中止。
+# 不影響同一次 discover 裡其他模組。任何解析或連線嘗試立刻中止；NetworkAttempt 繼承 BaseException，
+# 受測程式的 except Exception 吞不掉，而且每次嘗試都記錄，每個測試結束時檢查（被吞掉也會失敗）。
 _SEALED = {name: getattr(_socket, name) for name in
            ("getaddrinfo", "gethostbyname", "gethostbyname_ex", "gethostbyaddr", "create_connection")}
 _SEALED_METHODS = {name: getattr(_socket.socket, name) for name in ("connect", "connect_ex")}
 
 
+NETWORK_ATTEMPTS = []
+
+
+class NetworkAttempt(BaseException):
+    pass
+
+
 def _refuse_network(*args, **kwargs):
-    raise AssertionError("RS-74 測試禁止 DNS／socket 連線")
+    NETWORK_ATTEMPTS.append(args[:1])
+    raise NetworkAttempt("RS-74 測試禁止 DNS／socket 連線")
 
 
 def setUpModule():
@@ -43,6 +52,17 @@ from relaylib.common import TAIPEI, RelayError  # noqa: E402
 UTC = dt.timezone.utc
 
 
+class SealedCase(unittest.TestCase):
+    def setUp(self):
+        super().setUp()
+        del NETWORK_ATTEMPTS[:]
+        self.addCleanup(self._no_network_attempts)
+
+    def _no_network_attempts(self):
+        attempts, NETWORK_ATTEMPTS[:] = list(NETWORK_ATTEMPTS), []
+        self.assertEqual(attempts, [], "測試中出現 DNS／socket 連線嘗試")
+
+
 def taipei(text):
     return dt.datetime.fromisoformat(text).replace(tzinfo=TAIPEI)
 
@@ -59,12 +79,17 @@ def ok_body(rows):
     return FakeResponse(json.dumps({"status": 200, "msg": "success", "data": rows}).encode("utf-8"))
 
 
-class Window(unittest.TestCase):
+class Window(SealedCase):
     def test_network_is_sealed(self):
-        with self.assertRaises(AssertionError):
+        with self.assertRaises(NetworkAttempt):
             _socket.getaddrinfo("api.finmindtrade.com", 443)
-        with self.assertRaises(AssertionError):
-            _socket.create_connection(("127.0.0.1", 9))
+        with self.assertRaises(NetworkAttempt):
+            try:
+                _socket.create_connection(("127.0.0.1", 9))
+            except Exception:
+                self.fail("NetworkAttempt 不該被 except Exception 接住")
+        self.assertEqual(len(NETWORK_ATTEMPTS), 2)
+        del NETWORK_ATTEMPTS[:]
 
     def test_boundaries(self):
         cases = {
@@ -90,7 +115,7 @@ class Window(unittest.TestCase):
             prices.finmind_maintenance_until(dt.datetime(2026, 12, 6, 3, 0))
 
 
-class FinMindPricesGate(unittest.TestCase):
+class FinMindPricesGate(SealedCase):
     def make(self, now, calls):
         def opener(req, timeout=None):
             calls.append(req.full_url)
@@ -174,6 +199,33 @@ class FinMindPricesGate(unittest.TestCase):
             self.assertEqual(caught.exception.retry_after, "2026-12-06T07:00+08:00")
             self.assertEqual(client.cache, {})
 
+    def test_body_read_failure_crossing_window(self):
+        # 回應頭在 23:59:59 回來，讀本文時已是 00:00:01 並拋 IncompleteRead：報維護中、不寫快取。
+        import http.client
+        now = [taipei("2026-12-05T23:59:59")]
+
+        class Broken(FakeResponse):
+            def read(self, *args):
+                now[0] = taipei("2026-12-06T00:00:01")
+                raise http.client.IncompleteRead(b"{", 10)
+
+        client = prices.FinMindPrices("tok", lambda req, timeout=None: Broken(b""), clock=lambda: now[0])
+        with self.assertRaises(RelayError) as caught:
+            client.us_rows("NVDA", "2026-11-20", "2026-12-05")
+        self.assertEqual(caught.exception.code, "finmind_maintenance")
+        self.assertEqual(client.cache, {})
+        now[0] = taipei("2026-12-05T23:00:00")
+        late = [taipei("2026-12-05T23:00:01")]
+
+        class BrokenOutside(FakeResponse):
+            def read(self, *args):
+                raise http.client.IncompleteRead(b"{", 10)
+
+        client = prices.FinMindPrices("tok", lambda req, timeout=None: BrokenOutside(b""), clock=lambda: late[0])
+        with self.assertRaises(RelayError) as caught:
+            client.us_rows("NVDA", "2026-11-20", "2026-12-05")
+        self.assertEqual(caught.exception.code, "price_source_unavailable")
+
     def test_ledger_records_pending_not_success(self):
         calls, now = [], [taipei("2026-12-06T03:00:00")]
         body = {"metric": "close_above", "due_date": "2026-11-20", "stock_code": "2330", "base_date": "2026-11-10"}
@@ -183,7 +235,7 @@ class FinMindPricesGate(unittest.TestCase):
         self.assertEqual(calls, [])
 
 
-class ResolveAndTrigger(unittest.TestCase):
+class ResolveAndTrigger(SealedCase):
     """resolve／trigger 對外都回可識別的暫緩與 07:00（台北）恢復時間，不登錄結果、不提交觸發。"""
 
     def test_resolve_reports_deferred_and_records_nothing(self):

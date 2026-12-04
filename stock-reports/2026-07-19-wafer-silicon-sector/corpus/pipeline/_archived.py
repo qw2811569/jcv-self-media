@@ -5,7 +5,6 @@
 或 ``python -m`` 都必須先經過同一個 module-level guard。
 """
 
-import atexit
 import datetime
 import io
 import json
@@ -175,13 +174,15 @@ def run_guarded(script_name, caller):
     raise SystemExit(0)
 
 
-def guard_imported(script_name):
-    """被 import 時沒有可掛的結束點：閘裝到程序結束（atexit 還原），只攔 FinMind 主機。"""
-    if getattr(urllib.request.OpenerDirector.open, "finmind_maintenance_guard", False):
-        return
-    guard = FinMindGuard(script_name)
-    guard.install()
-    atexit.register(guard.restore)
+def refuse_opted_in_import(script_name):
+    """opt-in 只支援直接執行（python3 fetch_finmind.py 或 python3 -m）。被 import 時沒有可掛的結束點，
+    維護閘只能留在整個程序裡，會攔到程序內其他工作；所以明確拒絕，不出網、不裝任何攔截。"""
+    print(
+        f"{script_name}: opt-in 只支援直接執行（{OPT_IN_ENV}=1 python3 {script_name}）；"
+        "不支援 import／共享程序模式，因為 FinMind 維護閘無法在 import 返回後安全移除。",
+        file=sys.stderr,
+    )
+    raise SystemExit(2)
 
 
 def refuse_unless_opted_in(script_name):
@@ -192,7 +193,7 @@ def refuse_unless_opted_in(script_name):
                 return  # run_guarded 內層那一次
             if caller.f_globals.get("__name__") == "__main__":
                 run_guarded(script_name, caller)
-            guard_imported(script_name)
+            refuse_opted_in_import(script_name)
         return
 
     lines = [

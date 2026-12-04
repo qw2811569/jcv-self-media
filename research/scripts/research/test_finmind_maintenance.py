@@ -9,14 +9,19 @@
 from __future__ import annotations
 
 # 最外層先封 DNS 與 socket：任何解析或連線嘗試都立刻中止（在 import 其他模組與受測程式之前）。
+# NetworkAttempt 繼承 BaseException，受測程式的 `except Exception` 吞不掉；每次嘗試另記一筆，
+# 每個測試結束時檢查，即使被 `except BaseException` 吞掉也會讓該測試失敗。
 import socket as _socket
 
+NETWORK_ATTEMPTS = []
 
-class NetworkAttempt(AssertionError):
+
+class NetworkAttempt(BaseException):
     pass
 
 
 def _refuse_network(*args, **kwargs):
+    NETWORK_ATTEMPTS.append(args[:1])
     raise NetworkAttempt("RS-74 測試禁止 DNS／socket 連線")
 
 
@@ -158,6 +163,17 @@ class BrokenBody(urllib.response.addinfourl):
         raise http.client.IncompleteRead(b"{", 100)
 
 
+class SealedCase(unittest.TestCase):
+    def setUp(self):
+        super().setUp()
+        del NETWORK_ATTEMPTS[:]
+        self.addCleanup(self._no_network_attempts)
+
+    def _no_network_attempts(self):
+        attempts, NETWORK_ATTEMPTS[:] = list(NETWORK_ATTEMPTS), []
+        self.assertEqual(attempts, [], "測試中出現 DNS／socket 連線嘗試")
+
+
 def load(path: Path, name: str):
     spec = importlib.util.spec_from_file_location(name, path)
     module = importlib.util.module_from_spec(spec)
@@ -174,7 +190,7 @@ ORIGINAL_OPEN = urllib.request.OpenerDirector.open
 ORIGINAL_SLEEP = sys.modules["time"].sleep
 
 
-class Window(unittest.TestCase):
+class Window(SealedCase):
     def test_boundaries_in_taipei(self):
         expected = {SAT_235959: None, SUN_0000: "2026-12-06T07:00:00+08:00", SUN_0659: "2026-12-06T07:00:00+08:00",
                     SUN_0700: None, FRI_0300: None}
@@ -186,7 +202,7 @@ class Window(unittest.TestCase):
             finmind_window.maintenance_until(dt.datetime(2026, 12, 6, 3, 0))
 
 
-class GuardTransport(unittest.TestCase):
+class GuardTransport(SealedCase):
     def test_blocks_first_request_and_passes_other_hosts(self):
         world = World(SUN_0000)
         with world.active(), finmind_window.Guard(stream=io.StringIO()):
@@ -239,6 +255,65 @@ class GuardTransport(unittest.TestCase):
             with self.assertRaises(http.client.IncompleteRead):  # 窗外讀失敗保留原錯誤
                 response.read()
 
+    def test_quota_has_its_own_success_shape(self):
+        quota = "https://api.web.finmindtrade.com/v2/user_info"
+        ok_quota = {"status": 200, "user_count": 73, "api_request_limit": 6000}
+        world = World(SAT_235959).reply(200, ok_quota, at=SUN_000001)
+        with world.active(), finmind_window.Guard(stream=io.StringIO()):
+            self.assertEqual(json.loads(urllib.request.urlopen(quota).read()), ok_quota)  # 不要求 data
+        failed = {"status": 503, "msg": "maintain", "user_count": 73, "api_request_limit": 6000}
+        world = World(SAT_235959).reply(200, failed, at=SUN_000001)
+        with world.active(), finmind_window.Guard(stream=io.StringIO()), \
+                self.assertRaises(finmind_window.FinMindMaintenance):
+            urllib.request.urlopen(quota).read()
+        world = World(FRI_0300).reply(200, failed)
+        with world.active(), finmind_window.Guard(stream=io.StringIO()):
+            self.assertEqual(json.loads(urllib.request.urlopen(quota).read()), failed)  # 窗外原樣
+
+    def test_quota_failure_crossing_window_does_not_overwrite_receipt(self):
+        # 合成腳本，照 refresh-market.py:18–24 的順序：讀 quota → 寫 quota-fetch-start.json → assert。
+        with tempfile.TemporaryDirectory(dir=TMP) as folder:
+            box = Path(folder)
+            (box / "quota-fetch-start.json").write_text('{"status": 200, "user_count": 1, "api_request_limit": 6000}')
+            script = box / "quota_like.py"
+            script.write_text(
+                "import json, urllib.request\nfrom pathlib import Path\nROOT = Path(__file__).parent\n"
+                "with urllib.request.urlopen('https://api.web.finmindtrade.com/v2/user_info', timeout=40) as r:\n"
+                "    quota = json.loads(r.read())\n"
+                "safe = {k: quota[k] for k in ['status', 'user_count', 'api_request_limit']}\n"
+                "(ROOT / 'quota-fetch-start.json').write_text(json.dumps(safe))\n"
+                "assert safe['status'] == 200\n")
+            before = (box / "quota-fetch-start.json").read_bytes()
+            world = World(SAT_235959).reply(200, {"status": 503, "user_count": 73, "api_request_limit": 6000},
+                                            at=SUN_000001)
+            with world.active(), contextlib.redirect_stderr(io.StringIO()):
+                code = run_finmind_guarded.main(["run", str(script)])
+            self.assertEqual(code, 75)
+            self.assertEqual((box / "quota-fetch-start.json").read_bytes(), before)
+
+    def test_caller_read_limit_reaches_transport(self):
+        reads = []
+
+        class Counting(urllib.response.addinfourl):
+            def read(self, amt=None):
+                reads.append(amt)
+                return self.fp.read() if amt is None else self.fp.read(amt)
+
+        body = json.dumps({"status": 200, "data": [{"x": 1}]}).encode()
+
+        def opener(handler, req):
+            response = Counting(io.BytesIO(body), email.message.Message(), req.full_url, 200)
+            response.msg = "OK"
+            return response
+
+        with mock.patch.object(urllib.request.HTTPSHandler, "https_open", opener), \
+                finmind_window.Guard(stream=io.StringIO()):
+            response = urllib.request.urlopen(FINMIND)
+            head = response.read(5)
+            rest = response.read()
+        self.assertEqual(reads[0], 5)
+        self.assertEqual(head + rest, body)
+
     def test_payload_kinds_are_distinct(self):
         self.assertEqual(finmind_window.classify_payload({"status": 200, "data": [{"x": 1}]}), "success")
         self.assertEqual(finmind_window.classify_payload({"status": 200, "data": []}), "empty_success")
@@ -265,6 +340,13 @@ class GuardTransport(unittest.TestCase):
             _socket.getaddrinfo("api.finmindtrade.com", 443)
         with self.assertRaises(NetworkAttempt):
             _socket.create_connection(("127.0.0.1", 9))
+        with self.assertRaises(NetworkAttempt):  # 受測程式的 except Exception 吞不掉
+            try:
+                _socket.socket().connect(("127.0.0.1", 9))
+            except Exception:
+                self.fail("NetworkAttempt 不該被 except Exception 接住")
+        self.assertEqual(len(NETWORK_ATTEMPTS), 3)  # 就算被吞，也記在案，測試收尾會判失敗
+        del NETWORK_ATTEMPTS[:]
 
     def test_failure_outside_window_keeps_original_error(self):
         for now in (SAT_235958, SUN_0700, FRI_0300):
@@ -275,7 +357,7 @@ class GuardTransport(unittest.TestCase):
         assert_transport_clean(self)
 
 
-class Fetch6862(unittest.TestCase):
+class Fetch6862(SealedCase):
     @classmethod
     def setUpClass(cls):
         cls.mod = load(P6862, "rs74_fetch_finmind_6862")  # import 時不讀憑證、不出網、不建目錄
@@ -321,7 +403,7 @@ class Fetch6862(unittest.TestCase):
         self.assertEqual(world.sleeps, [4, 8, 12, 16, 20])
 
     def run_main(self, world, root, specs):
-        err = io.StringIO()
+        err = self.last_err = io.StringIO()
         with world.active(), mock.patch.multiple(self.mod, ROOT=root, RAW=root / "raw", MANIFEST_PATH=root / "lock.json",
                                                  RAW_INPUTS=specs), \
                 mock.patch.object(self.mod.time, "sleep", world.sleep), contextlib.redirect_stderr(err), \
@@ -406,6 +488,71 @@ class Fetch6862(unittest.TestCase):
             self.assertEqual({path: path.read_bytes() for path in root.rglob("*.json")}, before)
             self.assert_paired(root)
 
+    def test_replace_and_restore_both_fail_keep_rescue_files_and_rerun_refuses(self):
+        with tempfile.TemporaryDirectory(dir=TMP) as folder:
+            root = Path(folder)
+            specs = self.specs()
+            self.seed(root, specs)
+            before = {path: path.read_bytes() for path in root.rglob("*.json")}
+            real_replace, real_copy, calls = os.replace, shutil.copy2, []
+
+            def flaky_replace(src, dst):
+                calls.append(dst)
+                if len(calls) == 2:
+                    raise OSError("disk full (fake)")
+                return real_replace(src, dst)
+
+            def flaky_copy(src, dst, *args, **kwargs):
+                if str(src).endswith(".rs74-bak"):
+                    raise OSError("restore failed (fake)")
+                return real_copy(src, dst, *args, **kwargs)
+
+            err = io.StringIO()
+            world = World(FRI_0300).reply().reply().reply(200, self.TDCC_CSV)
+            with mock.patch.object(self.mod.os, "replace", flaky_replace), \
+                    mock.patch.object(self.mod.shutil, "copy2", flaky_copy), \
+                    contextlib.redirect_stderr(err), self.assertRaises(OSError):
+                self.run_main(world, root, specs)
+            first = root / specs[0]["path"]
+            backup = first.with_name(first.name + ".rs74-bak")
+            self.assertEqual(backup.read_bytes(), before[first])  # 唯一的舊內容還在
+            self.assertIn(f"mv {backup} {first}", self.last_err.getvalue())  # 需要還原的那一份有列出
+            # 重跑：發現救援檔就拒跑，不覆寫備份。
+            world = World(FRI_0300).reply().reply().reply(200, self.TDCC_CSV)
+            with self.assertRaises(RuntimeError) as caught:
+                self.run_main(world, root, specs)
+            self.assertIn("救援檔", str(caught.exception))
+            self.assertEqual(backup.read_bytes(), before[first])
+
+    def test_manifest_mode_checks_inputs_and_never_truncates_lock(self):
+        with tempfile.TemporaryDirectory(dir=TMP) as folder:
+            root = Path(folder)
+            specs = self.specs()
+            self.seed(root, specs)
+            old_lock = (root / "lock.json").read_bytes()
+            patch = dict(ROOT=root, RAW=root / "raw", MANIFEST_PATH=root / "lock.json", RAW_INPUTS=specs)
+            # 缺 data：拒絕，不記成零筆，lock 不動。
+            (root / specs[1]["path"]).write_text('{"status": 200, "msg": "success"}\n')
+            with mock.patch.multiple(self.mod, **patch), self.assertRaises(ValueError) as caught, \
+                    contextlib.redirect_stdout(io.StringIO()):
+                self.mod.main(["fetch_finmind_6862.py", "--manifest"])
+            self.assertIn("缺 data", str(caught.exception))
+            self.assertEqual((root / "lock.json").read_bytes(), old_lock)
+            # 明確空陣列：照收，rows=0。
+            (root / specs[1]["path"]).write_text('{"status": 200, "msg": "success", "data": []}\n')
+            # 寫到一半失敗：舊 lock 原封不動，不留暫存。
+            with mock.patch.multiple(self.mod, **patch), \
+                    mock.patch.object(self.mod.os, "replace", side_effect=OSError("fake")), \
+                    self.assertRaises(OSError), contextlib.redirect_stdout(io.StringIO()):
+                self.mod.main(["fetch_finmind_6862.py", "--manifest"])
+            self.assertEqual((root / "lock.json").read_bytes(), old_lock)
+            self.assertEqual(list(root.rglob("*.rs74-*")), [])
+            with mock.patch.multiple(self.mod, **patch), contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(self.mod.main(["fetch_finmind_6862.py", "--manifest"]), 0)
+            rows = {e["path"]: e["rows"] for e in json.loads((root / "lock.json").read_text())["files"]}
+            self.assertEqual(rows[specs[1]["path"]], 0)
+            self.assert_paired(root)
+
     def test_main_outside_window_writes_all_including_tdcc(self):
         with tempfile.TemporaryDirectory(dir=TMP) as folder:
             root = Path(folder)
@@ -437,10 +584,11 @@ class Fetch6862(unittest.TestCase):
         self.assertEqual(len(world.urls), 1)
 
 
-class GuardedRunner(unittest.TestCase):
+class GuardedRunner(SealedCase):
     """逐 byte 收錄的 collect-market.py：原件不改，經 run_finmind_guarded.py 執行。"""
 
     def setUp(self):
+        super().setUp()
         self.box = Path(tempfile.mkdtemp(dir=TMP))
         (self.box / "pipeline").mkdir()
         self.script = self.box / "pipeline/collect-market.py"
@@ -473,7 +621,7 @@ class GuardedRunner(unittest.TestCase):
     def probe_world(self, now):
         world = World(now)
         # user_info 在窗外成功，回來時已是週日 00:00；接著 8 支非 FinMind 官方來源照跑。
-        world.reply(200, {"level": 3, "api_request_limit": 1}, at=SUN_0000)
+        world.reply(200, {"status": 200, "level": 3, "api_request_limit": 1}, at=SUN_0000)
         for _ in range(8):
             world.reply(200, b"[]")
         return world
@@ -546,9 +694,73 @@ class GuardedRunner(unittest.TestCase):
         self.assertTrue((self.raw / "calendar.error.json").exists())  # 原本的錯誤檔語意
 
 
-class RS35(unittest.TestCase):
+class RS35(SealedCase):
     def setUp(self):
+        super().setUp()
         self.mod = load(RS35_PATH, "rs74_fetch_adjusted")
+
+    def fake_repo(self, folder):
+        plan_dates = [(dt.date(2026, 8, 1) + dt.timedelta(days=i)).isoformat() for i in range(60)] + ["2026-11-16"]
+        plan = {"evaluationDate": "2026-11-16", "dates": plan_dates, "days": plan_dates[-5:]}
+        drafts = [{"investigateCodes": ["%04d" % (1000 + i) for i in range(40)]}]
+        fake_repo = Path(folder)
+        rs35 = fake_repo / ".tmp/rs35"
+        rs35.mkdir(parents=True)
+        (rs35 / "market-request-plan.json").write_text(json.dumps(plan))
+        (rs35 / "direction-drafts.json").write_text(json.dumps(drafts))
+        return fake_repo, plan
+
+    def run_main(self, world, fake_repo):
+        with world.active(), mock.patch.object(self.mod, "REPO", fake_repo), \
+                mock.patch.dict(os.environ, {"FINMIND_TOKEN": "fake"}), \
+                mock.patch.object(sys, "argv", ["fetch_adjusted.py"]), \
+                contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()), \
+                finmind_window.Guard(stream=io.StringIO()):
+            self.mod.main()
+
+    def test_success_without_rows_inside_window_is_not_maintenance(self):
+        # 23:59:59 送出、00:00:01 回來：成功的空列表、缺指定交易日都照原本記 provider_error（exit 1），不改報維護。
+        with tempfile.TemporaryDirectory(dir=TMP) as folder:
+            fake_repo, plan = self.fake_repo(folder)
+            partial = {"status": 200, "msg": "success",
+                       "data": [{"stock_id": "1000", "date": plan["days"][0], "close": 10}]}
+            for body in ({"status": 200, "msg": "success", "data": []}, partial):
+                receipt = fake_repo / ".tmp/rs35/fetch-paid-receipt.json"
+                receipt.unlink(missing_ok=True)
+                world = World(SAT_235959).reply(200, body, at=SUN_000001)
+                with self.assertRaises(SystemExit) as caught:
+                    self.run_main(world, fake_repo)
+                self.assertNotIsInstance(caught.exception, finmind_window.FinMindMaintenance)
+                self.assertEqual(caught.exception.code, 1)
+                entry = json.loads(receipt.read_text())["results"][-1]
+                self.assertEqual(entry["reason"], "provider_error_or_required_endpoint_missing")
+
+    def test_read_limit_is_kept(self):
+        # 大於 8 MiB 的本文：共用閘只照 RS-35 的上限向底層讀 8 MiB+1，不先整份讀完，原本的大小檢查照常生效。
+        big = b"x" * (8 * 1024 * 1024 + 10)
+        reads = []
+
+        class Counting(urllib.response.addinfourl):
+            def read(self, amt=None):
+                reads.append(amt)
+                return self.fp.read() if amt is None else self.fp.read(amt)
+
+        with tempfile.TemporaryDirectory(dir=TMP) as folder:
+            fake_repo, _ = self.fake_repo(folder)
+            world = World(FRI_0300)
+
+            def opener(handler, req):
+                world.urls.append(req.full_url)
+                response = Counting(io.BytesIO(big), email.message.Message(), req.full_url, 200)
+                response.msg = "OK"
+                return response
+
+            world.https_open = opener  # World.active() 會把 https_open 指到這裡
+            with self.assertRaises(SystemExit):
+                self.run_main(world, fake_repo)
+            self.assertEqual(reads[0], 8 * 1024 * 1024 + 1)
+            entry = json.loads((fake_repo / ".tmp/rs35/fetch-paid-receipt.json").read_text())["results"][-1]
+            self.assertEqual(entry["reason"], "ValueError")  # response_too_large 原語意
 
     def test_window_stops_without_error_receipt(self):
         plan_dates = [(dt.date(2026, 8, 1) + dt.timedelta(days=i)).isoformat() for i in range(60)] + ["2026-11-16"]
@@ -577,10 +789,11 @@ class RS35(unittest.TestCase):
             assert_transport_clean(self)
 
 
-class WaferLegacy(unittest.TestCase):
+class WaferLegacy(SealedCase):
     """fetch_finmind.py 本身被 MIGRATION-RECEIPT 釘雜湊，閘在 _archived.py 的 opt-in 放行處。"""
 
     def setUp(self):
+        super().setUp()
         self.box = Path(tempfile.mkdtemp(dir=TMP))
         for name in ("_archived.py", "fetch_finmind.py"):
             shutil.copy2(WAFER / "pipeline" / name, self.box / name)
@@ -695,6 +908,19 @@ class WaferLegacy(unittest.TestCase):
         self.assertIn("DONE", out)
         self.assertIs(sys.modules["time"].sleep, ORIGINAL_SLEEP)
 
+    def test_opt_in_import_is_refused_without_installing_anything(self):
+        archived = self.archived()
+        env = {"WAFER_ARCHIVE_RERUN": "1", "FINMIND_ENV_FILE": str(self.box / "fake.env")}
+        err = io.StringIO()
+        with mock.patch.dict(os.environ, env), contextlib.redirect_stderr(err), \
+                self.assertRaises(SystemExit) as caught:
+            runpy.run_path(str(self.box / "fetch_finmind.py"), run_name="fetch_finmind")  # 等同 import
+        self.assertEqual(caught.exception.code, 2)
+        self.assertIn("只支援直接執行", err.getvalue())
+        self.assertFalse((self.box / "data").exists())  # 沒出網、沒建資料夾
+        assert_transport_clean(self)
+        self.assertIs(archived.FinMindGuard.__name__, "FinMindGuard")
+
     def test_no_opt_in_is_exit_2_and_patches_nothing(self):
         archived = self.archived()
         with mock.patch.dict(os.environ, {"WAFER_ARCHIVE_RERUN": "0"}), contextlib.redirect_stderr(io.StringIO()), \
@@ -704,7 +930,7 @@ class WaferLegacy(unittest.TestCase):
         assert_transport_clean(self)
 
 
-class PinnedReceipts(unittest.TestCase):
+class PinnedReceipts(SealedCase):
     """既有收錄指紋不改：原件逐 byte 等於歷史清單與固定收據。"""
 
     def test_wave_pinned_scripts_match_admission(self):

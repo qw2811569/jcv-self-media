@@ -436,7 +436,10 @@ def build_manifest(contents: dict | None = None) -> dict:
         target = ROOT / spec["path"]
         payload = (contents or {}).get(spec["path"]) or target.read_bytes()
         record = json.loads(payload.decode("utf-8"))
-        rows = record.get("data", [])
+        rows = record.get("data") if isinstance(record, dict) else None
+        if not isinstance(rows, list):
+            # 明確空陣列記 rows=0；缺 data 不是零筆，不寫進 lock。
+            raise ValueError(f"{spec['path']}: 快照缺 data 陣列，不重建 lock")
         files.append(
             {
                 "path": spec["path"],
@@ -483,17 +486,43 @@ NEW_SUFFIX = ".rs74-new"
 BACKUP_SUFFIX = ".rs74-bak"
 
 
+def leftover_rescue_files(paths) -> list:
+    found = []
+    for target in paths:
+        for suffix in (NEW_SUFFIX, BACKUP_SUFFIX):
+            candidate = target.with_name(target.name + suffix)
+            if candidate.exists():
+                found.append(candidate)
+    return found
+
+
+def refuse_if_rescue_files(paths) -> None:
+    """上次寫入失敗留下的救援檔還在：不重跑，避免蓋掉唯一的舊內容備份。"""
+    found = leftover_rescue_files(paths)
+    if found:
+        raise RuntimeError(
+            "上次寫入失敗留下救援檔，請先人工核對並處理後再跑（不會自動覆寫）："
+            + ", ".join(str(path) for path in found))
+
+
+def all_targets() -> list:
+    return [ROOT / spec["path"] for spec in RAW_INPUTS] + [MANIFEST_PATH]
+
+
 def commit_batch(staged) -> None:
     """快照與 raw-inputs.lock.json 成套替換。
 
-    1. 新內容先寫成同目錄的 *.rs74-new，manifest 依新內容在記憶體算好；任一步失敗只刪自己寫的暫存。
+    0. 任何 *.rs74-new／*.rs74-bak 已存在就拒跑（不覆寫上次的救援檔）。
+    1. 新內容先寫成同目錄的 *.rs74-new，manifest 依新內容在記憶體算好（缺 data 就在此停，不動磁碟上的舊檔）。
     2. 既有檔先複製成 *.rs74-bak（不移除舊檔），再逐一 os.replace。
-    3. 替換中途失敗就用備份還原已替換的檔、刪掉本批新建的檔；還原也失敗時保留備份並列出還原指令。
+    3. 替換中途失敗：用備份逐一還原；成功還原的備份才刪。任何一筆還原失敗，所有尚未還原成功的備份
+       都留在原位，並逐一印出 `mv <備份> <原檔>`；本批新建、沒有舊檔的路徑也列出。
     """
+    refuse_if_rescue_files(all_targets())
     contents = {spec["path"]: snapshot_bytes(payload) for spec, payload in staged}
     targets = [(ROOT / path, data) for path, data in contents.items()]
     targets.append((MANIFEST_PATH, manifest_bytes(build_manifest(contents))))
-    temps, backups, replaced = [], [], []
+    temps, backups, replaced = [], {}, []
     try:
         for target, data in targets:
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -504,47 +533,56 @@ def commit_batch(staged) -> None:
             if target.exists():
                 backup = target.with_name(target.name + BACKUP_SUFFIX)
                 shutil.copy2(target, backup)
-                backups.append((target, backup))
+                backups[target] = backup
     except BaseException:
-        for path in temps + [backup for _, backup in backups]:
+        for path in temps + list(backups.values()):
             path.unlink(missing_ok=True)
         raise
-    backup_of = dict(backups)
     try:
         for (target, _), temp in zip(targets, temps):
             os.replace(temp, target)
             replaced.append(target)
     except BaseException:
-        problems = []
+        failed, created = [], []
         for target in reversed(replaced):
             try:
-                if target in backup_of:
-                    os.replace(backup_of.pop(target), target)
+                if target in backups:
+                    shutil.copy2(backups[target], target)  # 複製回去：備份在確認還原前一直保留
                 else:
+                    created.append(target)
                     target.unlink()  # 本批才新建的檔，不是舊檔
+                    created.remove(target)
             except OSError as undo_error:
-                problems.append(f"{target}: {type(undo_error).__name__}")
+                failed.append(f"{target}: {type(undo_error).__name__}")
         for temp in temps:
             temp.unlink(missing_ok=True)
-        if problems:
-            print("寫入中途失敗且有檔案未能自動還原；備份保留在原位，請手動執行：", file=sys.stderr)
-            for target, backup in backup_of.items():
+        if failed:
+            print("寫入中途失敗，且有檔案未能自動還原；所有備份保留在原位，請人工核對後執行：", file=sys.stderr)
+            for target, backup in backups.items():
                 print(f"  mv {backup} {target}", file=sys.stderr)
-            print(f"  未還原：{problems}", file=sys.stderr)
+            for target in created:
+                print(f"  rm {target}  # 本批新建，原本不存在", file=sys.stderr)
+            print(f"  未還原：{failed}", file=sys.stderr)
         else:
-            for backup in backup_of.values():
+            for backup in backups.values():
                 backup.unlink(missing_ok=True)
             print("寫入中途失敗，已還原為寫入前的快照與 manifest。", file=sys.stderr)
         raise
-    for backup in backup_of.values():
+    for backup in backups.values():
         backup.unlink(missing_ok=True)
 
 
 def write_manifest() -> int:
+    """--manifest：先完整核對輸入（每份快照都在、可解析、有 data 陣列）再寫；
+    lock 以暫存檔加 os.replace 一次換上，寫到一半失敗不會留下截斷的 lock。"""
+    refuse_if_rescue_files([MANIFEST_PATH])
     manifest = build_manifest()
-    MANIFEST_PATH.write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
+    temp = MANIFEST_PATH.with_name(MANIFEST_PATH.name + NEW_SUFFIX)
+    try:
+        temp.write_bytes(manifest_bytes(manifest))
+        os.replace(temp, MANIFEST_PATH)
+    finally:
+        temp.unlink(missing_ok=True)
     empty = [entry["path"] for entry in manifest["files"] if entry["rows"] == 0]
     print(f"manifest: {len(manifest['files'])} files -> {MANIFEST_PATH.name}")
     if empty:
