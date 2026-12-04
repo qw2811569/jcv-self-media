@@ -8,27 +8,18 @@
 
 from __future__ import annotations
 
-# 最外層先封 DNS 與 socket：任何解析或連線嘗試都立刻中止（在 import 其他模組與受測程式之前）。
-# NetworkAttempt 繼承 BaseException，受測程式的 `except Exception` 吞不掉；每次嘗試另記一筆，
-# 每個測試結束時檢查，即使被 `except BaseException` 吞掉也會讓該測試失敗。
-import socket as _socket
+# 最外層先封 DNS 與 socket（載入任何候選模組之前）：見 netseal.py。嘗試即丟 BaseException 並永久記錄；
+# 載入期間的嘗試記進 LOAD_ATTEMPTS，由 LoadPhaseCheck 判，不會被測例初始化清掉。
+import sys as _sys
+from pathlib import Path as _Path
 
-NETWORK_ATTEMPTS = []
+_sys.path.insert(0, str(_Path(__file__).resolve().parent))
+import netseal  # noqa: E402
 
-
-class NetworkAttempt(BaseException):
-    pass
-
-
-def _refuse_network(*args, **kwargs):
-    NETWORK_ATTEMPTS.append(args[:1])
-    raise NetworkAttempt("RS-74 測試禁止 DNS／socket 連線")
-
-
-for _name in ("getaddrinfo", "gethostbyname", "gethostbyname_ex", "gethostbyaddr", "create_connection"):
-    setattr(_socket, _name, _refuse_network)
-_socket.socket.connect = _refuse_network
-_socket.socket.connect_ex = _refuse_network
+netseal.seal()
+NetworkAttempt = netseal.NetworkAttempt
+NETWORK_ATTEMPTS = netseal.ATTEMPTS
+import socket as _socket  # noqa: E402
 
 import contextlib
 import datetime as dt
@@ -53,8 +44,9 @@ import urllib.response
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 sys.path.insert(0, str(HERE))
-import finmind_window  # noqa: E402
-import run_finmind_guarded  # noqa: E402
+with netseal.load_phase():
+    import finmind_window  # noqa: E402
+    import run_finmind_guarded  # noqa: E402
 
 TMP = REPO / ".tmp"
 TMP.mkdir(exist_ok=True)
@@ -163,15 +155,11 @@ class BrokenBody(urllib.response.addinfourl):
         raise http.client.IncompleteRead(b"{", 100)
 
 
-class SealedCase(unittest.TestCase):
-    def setUp(self):
-        super().setUp()
-        del NETWORK_ATTEMPTS[:]
-        self.addCleanup(self._no_network_attempts)
+SealedCase = netseal.SealedCase
 
-    def _no_network_attempts(self):
-        attempts, NETWORK_ATTEMPTS[:] = list(NETWORK_ATTEMPTS), []
-        self.assertEqual(attempts, [], "測試中出現 DNS／socket 連線嘗試")
+
+class LoadPhase(netseal.LoadPhaseCheck, SealedCase):
+    """載入期間有任何 DNS／socket 嘗試，這一項就失敗。"""
 
 
 def load(path: Path, name: str):
@@ -336,17 +324,58 @@ class GuardTransport(SealedCase):
             self.assertEqual(json.load(urllib.request.urlopen(FINMIND)), {"status": 200, "data": []})
 
     def test_network_is_sealed(self):
-        with self.assertRaises(NetworkAttempt):
-            _socket.getaddrinfo("api.finmindtrade.com", 443)
-        with self.assertRaises(NetworkAttempt):
-            _socket.create_connection(("127.0.0.1", 9))
-        with self.assertRaises(NetworkAttempt):  # 受測程式的 except Exception 吞不掉
-            try:
-                _socket.socket().connect(("127.0.0.1", 9))
-            except Exception:
-                self.fail("NetworkAttempt 不該被 except Exception 接住")
-        self.assertEqual(len(NETWORK_ATTEMPTS), 3)  # 就算被吞，也記在案，測試收尾會判失敗
-        del NETWORK_ATTEMPTS[:]
+        record = []
+        with netseal.expected_attempts(record):
+            with self.assertRaises(NetworkAttempt):
+                _socket.getaddrinfo("api.finmindtrade.com", 443)
+            with self.assertRaises(NetworkAttempt):
+                _socket.create_connection(("127.0.0.1", 9))
+            with self.assertRaises(NetworkAttempt):  # 受測程式的 except Exception 吞不掉
+                try:
+                    _socket.socket().connect(("127.0.0.1", 9))
+                except Exception:
+                    self.fail("NetworkAttempt 不該被 except Exception 接住")
+        self.assertEqual(len(record), 3)  # 就算被吞，也記在案
+
+    def test_swallowed_attempt_while_loading_fails_the_suite(self):
+        # 可控合成：乾淨子程序裡把底層 _socket 換成記錄器，封條後「載入」一個會自己吞掉例外的候選，
+        # 再跑一套只有正常測例的 suite：整套必須失敗，底層一次都沒被叫到。對照組不出網則整套通過。
+        probe = (
+            "import json, sys, unittest, _socket\n"
+            "calls = []\n"
+            "_socket.getaddrinfo = lambda *a, **k: calls.append(a) or []\n"
+            f"sys.path.insert(0, {str(HERE)!r})\n"
+            "import netseal\n"
+            "netseal.seal()\n"
+            "with netseal.load_phase():\n"
+            "    import socket\n"
+            "    if sys.argv[1] == 'leak':\n"
+            "        try:\n"
+            "            socket.getaddrinfo('api.finmindtrade.com', 443)\n"
+            "        except BaseException:\n"
+            "            pass\n"
+            "class Normal(netseal.SealedCase):\n"
+            "    def test_ok(self):\n"
+            "        pass\n"
+            "class Load(netseal.LoadPhaseCheck, netseal.SealedCase):\n"
+            "    pass\n"
+            "suite = unittest.TestSuite()\n"
+            "for case in (Normal, Load):\n"
+            "    suite.addTests(unittest.defaultTestLoader.loadTestsFromTestCase(case))\n"
+            "result = unittest.TextTestRunner(stream=open('/dev/null', 'w')).run(suite)\n"
+            "print(json.dumps({'ok': result.wasSuccessful(), 'underlying': len(calls),\n"
+            "                  'load_attempts': len(netseal.LOAD_ATTEMPTS)}))\n"
+        )
+        import subprocess
+        outcomes = {}
+        for mode in ("leak", "clean"):
+            done = subprocess.run([sys.executable, "-c", probe, mode], capture_output=True, text=True,
+                                  env={"PATH": os.environ.get("PATH", ""), "PYTHONDONTWRITEBYTECODE": "1"},
+                                  timeout=60)
+            self.assertEqual(done.returncode, 0, done.stderr[-400:])
+            outcomes[mode] = json.loads(done.stdout.strip().splitlines()[-1])
+        self.assertEqual(outcomes["leak"], {"ok": False, "underlying": 0, "load_attempts": 1})
+        self.assertEqual(outcomes["clean"], {"ok": True, "underlying": 0, "load_attempts": 0})
 
     def test_failure_outside_window_keeps_original_error(self):
         for now in (SAT_235958, SUN_0700, FRI_0300):
@@ -523,6 +552,60 @@ class Fetch6862(SealedCase):
                 self.run_main(world, root, specs)
             self.assertIn("救援檔", str(caught.exception))
             self.assertEqual(backup.read_bytes(), before[first])
+
+    def test_replace_restore_and_cleanup_all_fail_keep_first_error_and_rescue_list(self):
+        # 替換第 2 份失敗 → 回復第 1 份也失敗 → 清暫存也失敗：首錯照拋，對照清單完整，備份內容是舊的，重跑拒絕。
+        with tempfile.TemporaryDirectory(dir=TMP) as folder:
+            root = Path(folder)
+            specs = self.specs()
+            self.seed(root, specs)
+            before = {path: path.read_bytes() for path in root.rglob("*.json")}
+            real_replace, real_copy, real_unlink, calls = os.replace, shutil.copy2, Path.unlink, []
+
+            class DiskFull(OSError):
+                pass
+
+            def flaky_replace(src, dst):
+                calls.append(dst)
+                if len(calls) == 2:
+                    raise DiskFull("disk full (fake)")
+                return real_replace(src, dst)
+
+            def flaky_copy(src, dst, *args, **kwargs):
+                if str(src).endswith(".rs74-bak"):
+                    raise OSError("restore failed (fake)")
+                return real_copy(src, dst, *args, **kwargs)
+
+            def flaky_unlink(path, missing_ok=False):
+                if path.name.endswith(".rs74-new"):
+                    raise PermissionError("cleanup failed (fake)")
+                return real_unlink(path, missing_ok=missing_ok)
+
+            world = World(FRI_0300).reply().reply().reply(200, self.TDCC_CSV)
+            with mock.patch.object(self.mod.os, "replace", flaky_replace), \
+                    mock.patch.object(self.mod.shutil, "copy2", flaky_copy), \
+                    mock.patch.object(Path, "unlink", flaky_unlink), \
+                    self.assertRaises(DiskFull):  # 不是清理時的 PermissionError
+                self.run_main(world, root, specs)
+            err = self.last_err.getvalue()
+            first = root / specs[0]["path"]
+            for spec in specs:
+                target = root / spec["path"]
+                backup = target.with_name(target.name + ".rs74-bak")
+                self.assertIn(f"mv {backup} {target}", err)  # 每份都有目標與備份對照
+                self.assertEqual(backup.read_bytes(), before[target])
+            lock = root / "lock.json"
+            self.assertIn(f"mv {lock.with_name('lock.json.rs74-bak')} {lock}", err)
+            self.assertIn("未還原", err)
+            self.assertIn("清理也失敗", err)
+            self.assertNotEqual(first.read_bytes(), before[first])  # 第 1 份確實已被換掉、未能回復
+            world = World(FRI_0300).reply().reply().reply(200, self.TDCC_CSV)
+            with self.assertRaises(RuntimeError) as caught:
+                self.run_main(world, root, specs)
+            self.assertIn("救援檔", str(caught.exception))
+            for spec in specs:
+                target = root / spec["path"]
+                self.assertEqual(target.with_name(target.name + ".rs74-bak").read_bytes(), before[target])
 
     def test_manifest_mode_checks_inputs_and_never_truncates_lock(self):
         with tempfile.TemporaryDirectory(dir=TMP) as folder:

@@ -1,66 +1,48 @@
 """RS-74：FinMind 每週日 00:00–07:00（Asia/Taipei）維護窗。假時鐘＋假 transport，全部離線。"""
 
-import socket as _socket
+# 最外層先封 DNS 與 socket：在載入 relaylib 之前就 seal（見 research/scripts/research/netseal.py），
+# 載入期間的嘗試記進 LOAD_ATTEMPTS、由 LoadPhaseCheck 判，不會被測例初始化清掉。
+# 載入完立刻還原，不影響同一次 discover 的其他模組；本模組測試開始時（setUpModule）再封、結束時還原。
+from pathlib import Path
+import sys
 
-# 最外層先封 DNS 與 socket：本模組任何測試開始前（setUpModule）就生效、模組結束時還原，
-# 不影響同一次 discover 裡其他模組。任何解析或連線嘗試立刻中止；NetworkAttempt 繼承 BaseException，
-# 受測程式的 except Exception 吞不掉，而且每次嘗試都記錄，每個測試結束時檢查（被吞掉也會失敗）。
-_SEALED = {name: getattr(_socket, name) for name in
-           ("getaddrinfo", "gethostbyname", "gethostbyname_ex", "gethostbyaddr", "create_connection")}
-_SEALED_METHODS = {name: getattr(_socket.socket, name) for name in ("connect", "connect_ex")}
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts" / "research"))
+import netseal  # noqa: E402
 
-
-NETWORK_ATTEMPTS = []
-
-
-class NetworkAttempt(BaseException):
-    pass
-
-
-def _refuse_network(*args, **kwargs):
-    NETWORK_ATTEMPTS.append(args[:1])
-    raise NetworkAttempt("RS-74 測試禁止 DNS／socket 連線")
-
-
-def setUpModule():
-    for name in _SEALED:
-        setattr(_socket, name, _refuse_network)
-    for name in _SEALED_METHODS:
-        setattr(_socket.socket, name, _refuse_network)
-
-
-def tearDownModule():
-    for name, value in _SEALED.items():
-        setattr(_socket, name, value)
-    for name, value in _SEALED_METHODS.items():
-        setattr(_socket.socket, name, value)
-
+netseal.seal()
+try:
+    with netseal.load_phase():
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+        from relaylib import ledger, prices  # noqa: E402
+        from relaylib.common import TAIPEI, RelayError  # noqa: E402
+finally:
+    netseal.unseal()
 
 import datetime as dt  # noqa: E402
 import io  # noqa: E402
 import json  # noqa: E402
-from pathlib import Path  # noqa: E402
-import sys  # noqa: E402
+import socket as _socket  # noqa: E402
 import unittest  # noqa: E402
 from unittest import mock  # noqa: E402
 
-# 不經 helpers：它在 import 時讀 pins，這裡只需要行情與帳本邏輯。
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from relaylib import ledger, prices  # noqa: E402
-from relaylib.common import TAIPEI, RelayError  # noqa: E402
+NetworkAttempt = netseal.NetworkAttempt
+NETWORK_ATTEMPTS = netseal.ATTEMPTS
+SealedCase = netseal.SealedCase
+
+
+def setUpModule():
+    netseal.seal()
+
+
+def tearDownModule():
+    netseal.unseal()
+
 
 UTC = dt.timezone.utc
 
 
-class SealedCase(unittest.TestCase):
-    def setUp(self):
-        super().setUp()
-        del NETWORK_ATTEMPTS[:]
-        self.addCleanup(self._no_network_attempts)
-
-    def _no_network_attempts(self):
-        attempts, NETWORK_ATTEMPTS[:] = list(NETWORK_ATTEMPTS), []
-        self.assertEqual(attempts, [], "測試中出現 DNS／socket 連線嘗試")
+class LoadPhase(netseal.LoadPhaseCheck, SealedCase):
+    """載入 relaylib 時有任何 DNS／socket 嘗試，這一項就失敗。"""
 
 
 def taipei(text):
@@ -81,15 +63,16 @@ def ok_body(rows):
 
 class Window(SealedCase):
     def test_network_is_sealed(self):
-        with self.assertRaises(NetworkAttempt):
-            _socket.getaddrinfo("api.finmindtrade.com", 443)
-        with self.assertRaises(NetworkAttempt):
-            try:
-                _socket.create_connection(("127.0.0.1", 9))
-            except Exception:
-                self.fail("NetworkAttempt 不該被 except Exception 接住")
-        self.assertEqual(len(NETWORK_ATTEMPTS), 2)
-        del NETWORK_ATTEMPTS[:]
+        record = []
+        with netseal.expected_attempts(record):
+            with self.assertRaises(NetworkAttempt):
+                _socket.getaddrinfo("api.finmindtrade.com", 443)
+            with self.assertRaises(NetworkAttempt):
+                try:
+                    _socket.create_connection(("127.0.0.1", 9))
+                except Exception:
+                    self.fail("NetworkAttempt 不該被 except Exception 接住")
+        self.assertEqual(len(record), 2)
 
     def test_boundaries(self):
         cases = {

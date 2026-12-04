@@ -543,6 +543,7 @@ def commit_batch(staged) -> None:
             os.replace(temp, target)
             replaced.append(target)
     except BaseException:
+        # 先回復、先把對照清單印出來，最後才清暫存；清理的次要錯誤只記錄，不掩蓋首錯、不讓清單消失。
         failed, created = [], []
         for target in reversed(replaced):
             try:
@@ -554,8 +555,6 @@ def commit_batch(staged) -> None:
                     created.remove(target)
             except OSError as undo_error:
                 failed.append(f"{target}: {type(undo_error).__name__}")
-        for temp in temps:
-            temp.unlink(missing_ok=True)
         if failed:
             print("寫入中途失敗，且有檔案未能自動還原；所有備份保留在原位，請人工核對後執行：", file=sys.stderr)
             for target, backup in backups.items():
@@ -563,10 +562,21 @@ def commit_batch(staged) -> None:
             for target in created:
                 print(f"  rm {target}  # 本批新建，原本不存在", file=sys.stderr)
             print(f"  未還原：{failed}", file=sys.stderr)
-        else:
+        leftovers = []
+        for temp in temps:
+            try:
+                temp.unlink(missing_ok=True)
+            except OSError as cleanup_error:
+                leftovers.append(f"{temp}: {type(cleanup_error).__name__}")
+        if not failed:
             for backup in backups.values():
-                backup.unlink(missing_ok=True)
+                try:
+                    backup.unlink(missing_ok=True)
+                except OSError as cleanup_error:
+                    leftovers.append(f"{backup}: {type(cleanup_error).__name__}")
             print("寫入中途失敗，已還原為寫入前的快照與 manifest。", file=sys.stderr)
+        if leftovers:
+            print(f"  暫存／備份清理也失敗，下列檔案仍在（重跑會拒絕，請人工確認後刪除）：{leftovers}", file=sys.stderr)
         raise
     for backup in backups.values():
         backup.unlink(missing_ok=True)
