@@ -2,7 +2,31 @@
 
 給 HA 安裝、初始化、啟用 build、回退用。對應 Ops 契約 `tools/handoff/live-edit-ops-contract-20261203.md`（v1）與 OPS-54 的 `store.run_adapter`。P5 不提供網址、服務、token、launchd；這些都歸 Ops。
 
-**本版只留本機 commit（12/3 HA 裁決）**：不做 GitHub `live` 首推、不開日同步、不排程。每次修改由連接器在 `~/app/jcv-live/self-media` 留本機 Git commit；開發端需要時照第 7 節依映射手動取回。舊版說明裡的 `verify --remote`、`verify --ops-config` 遠端查證**不是上線前置**，本版不用。
+**本版只留本機 commit（12/3 HA 裁決）**：不做 GitHub `live` 首推、不開日同步、不排程。每次修改由連接器在 `/Volumes/JCV-Projects/runtime/live-edit/content/self-media` 留本機 Git commit；開發端需要時照第 7 節依映射手動取回。舊版說明裡的 `verify --remote`、`verify --ops-config` 遠端查證**不是上線前置**，本版不用。
+
+## 0. 路徑（12/3 起，Mac mini 內碟不放任何 repo 的東西）
+
+正式路徑以 `tools/prod-requests/jcv-self-media-RS-73-private-live-edit.md`「12/3 路徑已搬到 SSD」為準。本卡命令一律用下列變數；舊版的 `~/app/jcv-live/self-media`、`~/.local/share/jcv-live-edit/adapters/self-media` 已停用（內碟舊副本已刪），不要再照舊命令裝回內碟。
+
+```bash
+LE=/Volumes/JCV-Projects/runtime/live-edit
+ROOT=$LE/content/self-media                    # 自媒體正式內容根（內容 git）
+DEST=$LE/selfmedia-adapters/self-media         # 自媒體受信工具（repo clone，內容根外）
+APP=$LE/ops-app                                # Ops router／MCP 程式（deploy.py 在這）
+CONF=~/.config/jcv-live-edit                   # Ops 設定，留內碟（見下）
+```
+
+| 類別 | 放哪 | 說明 |
+|---|---|---|
+| repo clone、內容 git、成品、`node_modules` | SSD `$LE/...` | 上面四個變數；只要是 repo 或從 repo 來的檔都在 SSD |
+| Ops 設定 `config.json` | 內碟 `~/.config/jcv-live-edit/` | 設定不是 repo 內容；SSD 的 Owners 是 Disabled，設定與秘密放內碟較安全 |
+| 全域鎖 | 內碟 `~/.local/state/jcv-live-edit/locks/global.lock` | Ops 執行狀態，不是 repo 內容 |
+| 課程站設定與秘密 | 內碟 `~/app/jcv-course-site/{etc/site-install.json,secrets/,private/}` | 課程線的事（課程 adapter 寫死預設路徑，要移走得先改程式走 PR）；自媒體不碰 |
+| 工具鏈 | 內碟 node（`NODE_CANDIDATES`）、`~/Library/Caches/ms-playwright`、`~/Library/Fonts`、`/opt/homebrew/bin/python3` | 系統工具與字型，不是 repo |
+
+- **只搬「設定／秘密」留內碟，不能把整個 `~/app/...` 或 `~/.local/share/jcv-live-edit/` 目錄照搬回來。** 內碟出現 repo clone、內容 git 或成品就是錯的。
+- SSD 是 case-sensitive APFS，內容 git 已設 `core.ignorecase=false`；重新 init 後也要設（見第 2 節）。
+- `manifest.json` 的 `_purpose` 仍寫舊內容根 `~/app/jcv-live/self-media`，只是說明文字、不影響行為（內容根一律由 `--content-root` 或 Ops 的 `root` 給）；本卡不改 manifest、工具程式或既有 SHA／收據。
 
 ## 檔案
 
@@ -17,17 +41,23 @@
 
 ## 1. 安裝受信任工具（HA）
 
-照 OPS-54 `config.json.example` 的位置：
+位置改在 SSD（OPS-54 `config.json.example` 的 `~/.local/share/...` 是舊位置，不用）。`$DEST` 必須不存在或是空目錄：
 
 ```bash
-DEST=~/.local/share/jcv-live-edit/adapters/self-media
-git clone --no-checkout https://github.com/qw2811569/jcv-self-media.git "$DEST"
+DEST=/Volumes/JCV-Projects/runtime/live-edit/selfmedia-adapters/self-media
+SRC=/Volumes/JCV-Projects/app/jcv-self-media        # 本機開發 repo（GitHub clone 曾逾時，12/3 用本機來源）
+git -C "$SRC" fetch origin
+git clone --no-checkout "$SRC" "$DEST"
+git -C "$DEST" remote set-url origin https://github.com/qw2811569/jcv-self-media.git
+git -C "$DEST" fetch origin
 git -C "$DEST" checkout --detach <已審 main SHA>
+test "$(git -C "$DEST" rev-parse HEAD)" = "<已審 main SHA>" && echo sha-ok
 cd "$DEST" && npm ci --ignore-scripts
 /opt/homebrew/bin/python3 -B "$DEST/live-edit/adapter.py" --selfcheck   # 要 "ok": true（只代表下列相依檔在）
 /opt/homebrew/bin/python3 -B "$DEST/live-edit/adapter.py" --list-targets
 ```
 
+- 換版／回退工具：`git -C "$DEST" fetch origin && git -C "$DEST" checkout --detach <SHA>`，再 `npm ci --ignore-scripts`、`--selfcheck`、`--list-targets`；舊 SHA 記進收據。不要另 clone 到內碟。
 - `$DEST` 不得在內容根裡，連接器也不得可寫；adapter 會拒絕重疊（`bad_content_root`）。
 - `--selfcheck` 只檢查：`render.mjs`、`node_modules/playwright`、node 執行檔、隨附字型、三個系統字型檔在不在。**不啟動 Chromium、不讀內容根**；Chromium 能不能跑、成品對不對，以第 5 節實際 build 為準。
 - Node 不靠 PATH（OPS-54 給 adapter 的 PATH 固定 `/usr/bin:/bin`，裡面沒有 node），依序找 `/Users/chenkuichen/.nvm/versions/node/v24.13.1/bin/node`、`/opt/homebrew/bin/node`、`/usr/bin/node`。nvm 換版本時要改 `NODE_CANDIDATES` 走 PR。
@@ -37,17 +67,20 @@ cd "$DEST" && npm ci --ignore-scripts
 ## 2. 初始化正式內容根（HA，一次性，只在空目錄）
 
 ```bash
-T=~/.local/share/jcv-live-edit/adapters/self-media/live-edit
+T=/Volumes/JCV-Projects/runtime/live-edit/selfmedia-adapters/self-media/live-edit
+ROOT=/Volumes/JCV-Projects/runtime/live-edit/content/self-media   # 必須不存在或是空目錄
 SRC=/Volumes/JCV-Projects/app/jcv-self-media        # 只讀 Git 物件，不 checkout、不改 main
 git -C "$SRC" fetch origin
 SHA=$(git -C "$SRC" rev-parse origin/main)           # 釘住這個 SHA，記進收據
 python3 "$T/init_live.py" plan --source-repo "$SRC" --ref "$SHA" --main-ref origin/main
 python3 "$T/init_live.py" init --source-repo "$SRC" --ref "$SHA" --main-ref origin/main --expect-sha "$SHA" \
-  --content-root ~/app/jcv-live/self-media --receipt /Volumes/JCV-Projects/tools/prod-requests/self-media-live-init-receipt.json
-python3 "$T/init_live.py" verify --content-root ~/app/jcv-live/self-media --source-repo "$SRC" --approved-sha "$SHA"   # 要 "local_root_tree": "match"
+  --content-root "$ROOT" --receipt /Volumes/JCV-Projects/tools/prod-requests/self-media-live-init-receipt-<日期>.json
+git -C "$ROOT" config core.ignorecase false          # SSD 分大小寫
+python3 "$T/init_live.py" verify --content-root "$ROOT" --source-repo "$SRC" --approved-sha "$SHA"   # 要 "local_root_tree": "match"
 ```
 
 - **init 不推任何遠端**，本版也沒有任何首推。`--test-bare-remote` 只接受本機 bare repo 絕對路徑，URL、`host:path`、非 bare 一律回 `test_remote_only`，只給隔離測試。
+- 收據檔名不可和既有 `self-media-live-init-receipt.json`（12/3 首版）相同；工具不覆蓋既有檔。
 - 一次性：內容根已有任何檔 → `content_root_not_empty`，什麼都不寫。內容根本身或上層經過 symlink → `bad_content_root`。收據不得落在來源 repo、工具目錄或內容根，也不覆蓋既有檔（`bad_receipt_path`）。
 - 重疊判斷用檔案系統身分：既有的部分逐段比 `(st_dev, st_ino)`（大小寫別名、Unicode 別名在不分大小寫的磁碟上是同一個 inode），尚未建立的末段以「不分大小寫＋NFC」保守比較。注意 mac-mini 系統碟不分大小寫，`/Volumes/JCV-Projects` 這顆 SSD 分大小寫。
 - 首版 tree 不經 `git add`：從來源 SHA 取 blob、以 `--no-filters` 寫入並核對 blob 相同，再直接組 tree；git 在隔離設定下跑（不讀系統／全域設定、不吃 replace、關換行轉換與 hooks）。提交後再把 tree 的每條路徑與 blob 和「來源 SHA＋受信任 manifest＋受信任 guide」重算的結果比一次。
@@ -61,15 +94,15 @@ python3 "$T/init_live.py" verify --content-root ~/app/jcv-live/self-media --sour
 
 不帶 923 檔：程式 149（`render.mjs`、`build_*.py`、`render-lab.py`…）、模板 3（`*.template.html`）、控制檔 5（`.gitignore`）、研究原始資料 762（`corpus/pipeline|receipts|market-wide|evidence-closure|sep-dec-outlook|admission/`）、未列 4（兩份 `MIGRATION-RECEIPT.json`、8/10 的 `sector_*.json`）。`podcast/`、`lecture/`、`research/` 整個不帶。
 
-## 3. Ops 設定（HA 填 `~/.config/jcv-live-edit/config.json`，照 OPS-54 操作卡）
+## 3. Ops 設定（HA 填 `~/.config/jcv-live-edit/config.json`，照 OPS-54 操作卡；設定檔本身留內碟）
 
 ```json
 "repos": {
   "self-media": {
-    "root": "~/app/jcv-live/self-media",
+    "root": "/Volumes/JCV-Projects/runtime/live-edit/content/self-media",
     "public": false,
     "adapter_python": "/opt/homebrew/bin/python3",
-    "adapter": "~/.local/share/jcv-live-edit/adapters/self-media/live-edit/adapter.py",
+    "adapter": "/Volumes/JCV-Projects/runtime/live-edit/selfmedia-adapters/self-media/live-edit/adapter.py",
     "adapter_timeout": 900,
     "adapter_path_env": "/usr/bin:/bin",
     "targets": {"build": ["wafer-report", "wafer-social", "ase-3711-report", "innolux-3481-report", "sanjirui-6862-report", "power-inductor-sector-report"]}
@@ -77,6 +110,7 @@ python3 "$T/init_live.py" verify --content-root ~/app/jcv-live/self-media --sour
 }
 ```
 
+- `root`、`adapter` 一律寫 SSD 絕對路徑；改完 `python3 -B "$APP/deploy.py" check-config "$CONF/config.json"` 要 OK。六個 target 與 `public: false` 不變。
 - 本版不設 `sync.repos.self-media`（或維持 `enabled: false`），內容 git 不加 GitHub remote。自媒體私有，沒有公開站、沒有網址。
 - `init_live.py verify` 仍保留 `--ops-config` 的唯讀遠端查證程式，但本版不用、也不是上線條件；它的 `PRIVATE` 查詢與實際 `ls-remote` 目的地尚未綁定（第三輪 minor，未修）。日後若要推 GitHub，須另開票處理。
 
@@ -95,7 +129,7 @@ python3 "$T/init_live.py" verify --content-root ~/app/jcv-live/self-media --sour
   - `install_rollback_failed`：回退本身也有步驟失敗，**不宣稱已還原**。舊版留在同資料夾的 `.live-edit-tmp-*-bak-<檔名>`，逐檔狀態（`restored`／`backup_missing`（備份不見，沒有東西可還原，該檔可能是新版）／`restore_failed`／`remove_failed`／`not_installed`）、已登記的暫存與刪不掉的殘留暫存寫在 `.live-edit-tmp-*-recovery.json`；寫不出來時 stderr 標 `recovery=unwritten`。
   - `install_cleanup_failed`：新成品都已換上，只是舊版備份刪不掉。
 - 經 OPS-54 呼叫時（正常路徑）：任何失敗 Ops 都會 `git reset --hard` 回交易起點並 `git clean`，成品都是已提交檔，通常會回到上一個 commit 的版本；恢復收據與備份屬未追蹤檔，也會被清掉。Ops 回不去時會凍結該 repo（`repo_needs_attention`），HA 照 Ops 操作卡處理。
-- 直接呼叫 adapter（HA 手動）遇到 `install_rollback_failed`：先 `git -C ~/app/jcv-live/self-media status` 看哪些成品被改或刪，`git checkout -- <路徑>` 從上一個 commit 取回；或照 recovery JSON 把 `restore_failed` 那列的備份檔 `mv` 回原名；`backup_missing` 的檔只能從上一個 commit 取回。處理完刪掉 `.live-edit-tmp-*`。不保證磁碟本身壞掉時還能還原。
+- 直接呼叫 adapter（HA 手動）遇到 `install_rollback_failed`：先 `git -C "$ROOT" status` 看哪些成品被改或刪，`git checkout -- <路徑>` 從上一個 commit 取回；或照 recovery JSON 把 `restore_failed` 那列的備份檔 `mv` 回原名；`backup_missing` 的檔只能從上一個 commit 取回。處理完刪掉 `.live-edit-tmp-*`。不保證磁碟本身壞掉時還能還原。
 - 不執行內容根裡的任何程式。renderer 用假網域 `http://jcv-live.invalid/` 自己回應請求，只回同案資料夾內的檔（realpath 再核）；Chromium 另指向不存在的 proxy，頁面 JavaScript 關閉。
 
 逐項執行收據（固定 head、mac-mini 本機、Ops 式呼叫）：`.tmp/RS-73/targets/<target>.json`，彙整在 PR 說明。
@@ -122,24 +156,74 @@ python3 "$T/init_live.py" verify --content-root ~/app/jcv-live/self-media --sour
 - 圖卡原本從 Google Fonts 和 `~/.claude/skills/canvas-design/canvas-fonts/` 取字。正式環境不取外部內容、不讀內容根外的私人路徑：前者換成本機思源宋體／Noto Sans TC（同一套字），後者換成 `live-edit/fonts/` 的同名字型。實測與 main 上的 `post-01.png` 肉眼無差。
 - 每次 build 的 PDF 內含時間戳，內容沒變也會產生新提交；PNG 輸出穩定（沒改的頁 bytes 相同）。
 
-## 5. HA 實機驗收（待 HA，P5 未在正式機跑）
+## 5. HA 實機驗收（正式五項待 HA 在窗口外跑）
 
-1. `--selfcheck` 回 `ok: true`（只代表相依檔在）。
-2. 連接器 `guide self-media` 回 `LIVE-GUIDE.md`。
-3. Claude.ai、ChatGPT 各做一次：
-   1. `replace` 改 `stock-reports/2026-07-20-ase-3711/report.html` 一句，記下這筆 commit（`history` 看得到，記為 R）。
-   2. `build ase-3711-report`，回 13 個相對路徑、`public_paths` 空；記下 build commit（訊息 `live-edit: build ase-3711-report`，記為 B）。
-   3. 連接器的 `read` 不讀二進位檔：HA 在 mac-mini 本機開檔確認，`open ~/app/jcv-live/self-media/stock-reports/2026-07-20-ase-3711/exports/日月光投控-3711-個股完整研究.pdf`（12 頁、封面看到新字）與 `exports/page-01.png`。
-   4. 依序回退：先 `undo` B，再 `undo` R（或 `git revert B` 後 `git revert R`），確認 `report.html` 與成品回到改前內容，`git log` 多兩筆 revert／restore，舊提交都還在。
-4. 其餘 5 個 target 各 `build` 一次，HA 本機開 PDF／PNG：報告 12 張 PNG＋1 份 12 頁 PDF，圖卡 5 張 PNG。
-5. 向量 PDF 三項（`wafer-report`、`sanjirui-6862-report`、`power-inductor-sector-report`）逐頁翻一次，確認沒有空白頁。
-6. `publish`／`qr` 對 self-media 被拒；`verify --approved-sha "$SHA"`（不帶 `--ops-config`）回 `local_root_tree: match`，`remote_live.status: not_checked` 是本版的正常值。
+### 已驗（12/3，見 prod-request「結果」）
+
+工具 `6dcc8c73` 已裝、`--selfcheck` `ok: true`、`--list-targets` 6 個；起版根提交 `4215baa7…`、`verify` `local_root_tree: match`；MCP `guide self-media` 可讀；`build ase-3711-report` 成功（commit `3ee211db6a70`）；`publish` 被拒（`invalid_arguments (repo)`）；搬 SSD 後 `verify` 仍 `match`。
+
+### 尚缺五項（未驗，不得用開發端收據代打勾）
+
+| # | 項目 | 狀態 |
+|---|---|---|
+| 1 | 其餘 5 個 target 實跑 | 未驗 |
+| 2 | 三份向量 PDF 逐頁目驗 | 未驗 |
+| 3 | Claude.ai 改稿＋build | 未驗 |
+| 4 | ChatGPT 改稿＋build | 未驗 |
+| 5 | 兩端 undo 回退 | 未驗 |
+
+收據規則：只填 SHA、commit、target ID、頁碼、OK／NG、相對路徑與時間；**不貼** 連接器網址、token、憑證、對話連結、私人稿件內文（改的句子只寫「第幾頁哪一段」）。收據寫在 prod-request 尾端 `## 結果`；開發端 `.tmp/` 的收據不算正式。
+
+#### 收據 1：其餘 5 個 target（經 MCP `build <ID>`）
+
+| target | build commit | artifacts 數（報告 13／圖卡 5） | `public_paths` 空 | 本機開 PNG／PDF 看過 | 結果 |
+|---|---|---|---|---|---|
+| `wafer-report` |  |  |  |  |  |
+| `wafer-social` |  |  |  |  |  |
+| `innolux-3481-report` |  |  |  |  |  |
+| `sanjirui-6862-report` |  |  |  |  |  |
+| `power-inductor-sector-report` |  |  |  |  |  |
+
+（`ase-3711-report` 已於 12/3 驗過，兩端改稿時會再跑。）
+
+#### 收據 2：向量 PDF 逐頁目驗（各 12 頁）
+
+在 mac-mini 本機用預覽開 `"$ROOT"/<案資料夾>/exports/<PDF>`，逐頁看：非空白、內容與同號 PNG 一致、無缺字／豆腐、無被裁切。已知 8/09 原檔封面標題後有黑框（原產物就有，不算新 NG，但要記）。
+
+| PDF | 頁數＝12 | p1 | p2 | p3 | p4 | p5 | p6 | p7 | p8 | p9 | p10 | p11 | p12 | 備註 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 7/19 `2026-07-19-wafer-silicon-sector/exports/矽晶圓四雄-族群完整研究.pdf` |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 8/09 `2026-08-09-6862-ai-server-power-inductor-analysis/exports/三集瑞-KY-6862-高功率電感族群完整研究.pdf` |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| 8/10 `2026-08-10-6862-3357-power-inductor/exports/高功率電感-AI伺服器供電-族群完整研究.pdf` |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+
+每格填 OK／空白頁／缺字／裁切／其他（備註說明）。
+
+#### 收據 3、4、5：兩聊天端改稿、build、回退
+
+步驟（Claude.ai、ChatGPT 各做一輪，兩端不要同時改）：
+
+1. 連接器 `guide self-media` 讀到 LIVE-GUIDE。
+2. `replace` 改 `stock-reports/2026-07-20-ase-3711/report.html` 一句；`history` 記下 commit R。
+3. `build ase-3711-report`，回 13 個相對路徑、`public_paths` 空；記下 build commit B（訊息 `live-edit: build ase-3711-report`）。
+4. 連接器 `read` 不讀二進位：HA 本機 `open "$ROOT"/stock-reports/2026-07-20-ase-3711/exports/日月光投控-3711-個股完整研究.pdf`（12 頁、封面或該頁看到新字）與 `exports/page-01.png`。
+5. 依序回退：先 `undo` B，再 `undo` R（或 `git -C "$ROOT" revert B` 後 `revert R`）；`git -C "$ROOT" diff <R 的 parent> -- stock-reports/2026-07-20-ase-3711/report.html` 無差異，`git log` 多兩筆 revert／restore、R 與 B 都還在。
+
+| 端 | guide OK | R commit | B commit | artifacts 13／public 空 | PDF 見新字 | undo B commit | undo R commit | report.html 回原 | 結果 |
+|---|---|---|---|---|---|---|---|---|---|
+| Claude.ai |  |  |  |  |  |  |  |  |  |
+| ChatGPT |  |  |  |  |  |  |  |  |  |
+
+收據 3＝Claude.ai 列的改稿＋build 欄；收據 4＝ChatGPT 列的改稿＋build 欄；收據 5＝兩列的 undo 欄都填齊才算過。
+
+### 每次重裝或改設定後的回歸
+
+`--selfcheck` `ok: true`；`publish`／`qr` 對 self-media 被拒；`verify --content-root "$ROOT" --approved-sha "$SHA"`（不帶 `--ops-config`）回 `local_root_tree: match`，`remote_live.status: not_checked` 是本版正常值；`ps` 確認 MCP 從 `$APP`（SSD）啟動。
 
 ## 6. 回退
 
 - 停用 build：從 `config.json` 的 `repos.self-media.targets.build` 拿掉 ID（或整個清空），`python3 -B "$APP/deploy.py" check-config "$CONF/config.json"` 要 OK，再 `launchctl kickstart -k gui/$(id -u)/com.jcv.live-edit.mcp` 重載 MCP 服務。要連 adapter 一起撤，另外拿掉 `adapter`，同樣重載 `com.jcv.live-edit.mcp`。router（`com.jcv.live-edit.router`）不涉及自媒體，不用動。
-- 改壞內容：連接器 `undo`／`history`，或 `git -C ~/app/jcv-live/self-media revert <commit>`；都是新增提交，不改歷史。改稿＋build 要倒著退：先 build，再 replace。
-- 初始化要重來：`mv ~/app/jcv-live/self-media ~/app/jcv-live/self-media.bak-$(date +%Y%m%d-%H%M)` 再跑 init。不要 `rm`；本人已改過的內容在舊資料夾的 git 歷史裡，先交助理取回再重來。要換起版基準交助理開票。
+- 改壞內容：連接器 `undo`／`history`，或 `git -C "$ROOT" revert <commit>`；都是新增提交，不改歷史。改稿＋build 要倒著退：先 build，再 replace。
+- 初始化要重來：`mv "$ROOT" "$ROOT.bak-$(date +%Y%m%d-%H%M)"`（同在 SSD，不搬到內碟）再跑 init，並改用新收據檔名。不要 `rm`；本人已改過的內容在舊資料夾的 git 歷史裡，先交助理取回再重來。要換起版基準交助理開票。
 
 ## 7. 開發端手動取回改稿（只從本機 commit）
 
@@ -147,7 +231,7 @@ python3 "$T/init_live.py" verify --content-root ~/app/jcv-live/self-media --sour
 
 ```bash
 DEV=/Volumes/JCV-Projects/app/jcv-self-media
-git -C "$DEV" fetch ~/app/jcv-live/self-media live:refs/live-local/self-media     # 只在開發 repo 建本機 ref，不推
+git -C "$DEV" fetch /Volumes/JCV-Projects/runtime/live-edit/content/self-media live:refs/live-local/self-media     # 只在開發 repo 建本機 ref，不推
 python3 "$DEV/live-edit/init_live.py" diff --source-repo "$DEV" --live-ref refs/live-local/self-media \
   --approved-sha <init 收據的 source_main>
 git -C "$DEV" show refs/live-local/self-media:<live 路徑> > <開發 worktree 裡的同路徑>   # 逐檔取回
