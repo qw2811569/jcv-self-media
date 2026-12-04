@@ -10,7 +10,7 @@ import re
 from urllib import parse, request
 
 from . import jsjson
-from .common import RelayError, is_iso_date
+from .common import TAIPEI, RelayError, is_iso_date, taipei_now
 
 BENCHMARK = "TAIEX"
 PRICE = re.compile(r"[0-9]+(\.[0-9]+)?\Z")
@@ -82,6 +82,19 @@ class LocalPrices:
                 "actions": actions, "source": self.name, "fingerprint": self.fingerprint}
 
 
+def finmind_maintenance_until(now):
+    """FinMind 每週日 00:00 至 07:00（Asia/Taipei）維護；窗內回當天 07:00（台北），窗外回 None。
+
+    common.TAIPEI 是固定 UTC+8；台灣 1979 年後無日光節約，與 Asia/Taipei 相同。
+    """
+    if now.tzinfo is None:
+        raise ValueError("finmind_maintenance_until 需要帶時區的時間")
+    local = now.astimezone(TAIPEI)
+    if local.weekday() == 6 and local.hour < 7:
+        return local.replace(hour=7, minute=0, second=0, microsecond=0)
+    return None
+
+
 class NoRedirect(request.HTTPRedirectHandler):
     def redirect_request(self, *args, **kwargs):
         return None
@@ -93,7 +106,8 @@ class FinMindPrices:
     name = "finmind"
     url = "https://api.finmindtrade.com/api/v4/data"
 
-    def __init__(self, token=None, opener=None):
+    def __init__(self, token=None, opener=None, clock=None):
+        self.clock = clock or taipei_now
         self.token = token or os.environ.get("FINMIND_TOKEN")
         if not self.token:
             raise RelayError("finmind_token_missing")
@@ -104,6 +118,11 @@ class FinMindPrices:
     def _get(self, dataset, code, start, end):
         key = (dataset, code, start, end)
         if key not in self.cache:
+            # 快取命中不出網，不必看鐘；要出網才判維護窗。窗內不送、不寫快取，
+            # ledger 會記成 pending（不是成功、不是紅燈），CLI 印出代碼與可再跑時間。
+            until = finmind_maintenance_until(self.clock())
+            if until is not None:
+                raise RelayError("finmind_maintenance", "維護中；" + until.isoformat(timespec="minutes") + " 後再跑")
             query = parse.urlencode({"dataset": dataset, "data_id": code, "start_date": start, "end_date": end})
             req = request.Request(self.url + "?" + query, headers={"Authorization": "Bearer " + self.token})
             try:

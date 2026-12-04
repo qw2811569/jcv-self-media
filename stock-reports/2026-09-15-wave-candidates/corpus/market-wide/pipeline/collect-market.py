@@ -6,12 +6,30 @@ RAW=ROOT/'raw'; RAW.mkdir(parents=True,exist_ok=True)
 TOKEN=os.environ.get('FINMIND_TOKEN','')
 if not TOKEN and '--derive' not in sys.argv and pathlib.Path('.env.local').exists():
     TOKEN=next((l.split('=',1)[1].strip().strip("\"'") for l in pathlib.Path('.env.local').read_text().splitlines() if l.startswith('FINMIND_TOKEN=')),'')
+# FinMind 每週日 00:00 至 07:00（Asia/Taipei，1979 年後無日光節約＝固定 UTC+8）維護。
+# 只攔要出網的 FinMind 請求（fm 與 probe 的 user_info）；快取命中與非 FinMind 來源不受影響。
+# 窗內不送、不寫 .error.json、不回 None 冒充空資料，整支停下並說何時可再跑。
+TAIPEI=datetime.timezone(datetime.timedelta(hours=8),'Asia/Taipei')
+FINMIND_MAINTENANCE_EXIT=75  # EX_TEMPFAIL：維護中，不是成功也不是資料錯誤
+def taipei_now():return datetime.datetime.now(TAIPEI)
+def finmind_maintenance_until(now):
+    if now.tzinfo is None:raise ValueError('finmind_maintenance_until 需要帶時區的時間')
+    local=now.astimezone(TAIPEI)
+    return local.replace(hour=7,minute=0,second=0,microsecond=0) if local.weekday()==6 and local.hour<7 else None
+class FinMindMaintenance(Exception):
+    def __init__(self,until,what):
+        self.until=until
+        super().__init__(f'FinMind 維護中（每週日 00:00–07:00 台北）：{what} 未送出請求；最早 {until:%Y-%m-%d %H:%M}（台北）後再手動重跑')
+def finmind_gate(what):
+    until=finmind_maintenance_until(taipei_now())
+    if until is not None:raise FinMindMaintenance(until,what)
 def fetch(name,url,auth=False):
     dest=RAW/(name+'.json.gz'); meta=RAW/(name+'.meta.json')
     if dest.exists():
       b=gzip.decompress(dest.read_bytes());receipt=json.loads(meta.read_text())
       if receipt['url']!=url or hashlib.sha256(b).hexdigest()!=receipt['sha256_stored_json']:raise ValueError('CACHE_IDENTITY_MISMATCH')
       return json.loads(b)
+    if auth:finmind_gate(name)  # auth=True 只有 fm() 這條 FinMind API；放在 try 外，不會被寫成 .error.json
     h={'User-Agent':'Mozilla/5.0','Accept':'application/json'}
     if auth:
       if not TOKEN:raise ValueError('FINMIND_TOKEN_REQUIRED')
@@ -31,6 +49,7 @@ def fetch(name,url,auth=False):
 
 def fm(name,dataset,**kw):return fetch(name,'https://api.finmindtrade.com/api/v4/data?'+urllib.parse.urlencode({'dataset':dataset,**kw}),True)
 def probe():
+    finmind_gate('user_info')
     q=urllib.request.urlopen(urllib.request.Request('https://api.web.finmindtrade.com/v2/user_info',headers={'Authorization':'Bearer '+TOKEN}),timeout=25)
     d=json.load(q); safe={k:d.get(k) for k in ['level','level_title','user_count','api_request_limit','api_request_limit_hour','api_request_limit_day']};safe['retrieved_at']=datetime.datetime.now(datetime.timezone.utc).isoformat();(RAW/'quota.json').write_text(json.dumps(safe,indent=2));print(safe)
     jobs=[('isin-listed','https://isin.twse.com.tw/isin/C_public.jsp?strMode=2',False),('isin-otc','https://isin.twse.com.tw/isin/C_public.jsp?strMode=4',False),('companies-listed','https://openapi.twse.com.tw/v1/opendata/t187ap03_L',False),('companies-otc','https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_O',False),('revenue-listed','https://openapi.twse.com.tw/v1/opendata/t187ap05_L',False),('revenue-otc','https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap05_O',False),('close-listed','https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL',False),('close-otc','https://www.tpex.org.tw/openapi/v1/tpex_mainboard_daily_close_quotes',False)]
@@ -158,6 +177,9 @@ def derive():
     print(json.dumps({k:summary[k] for k in ('as_of','asof_universe_count','by_market','coverage')},ensure_ascii=False,indent=2))
 
 if __name__=='__main__':
+  try:
     if '--collect' in sys.argv:collect()
     elif '--derive' in sys.argv:derive()
     else:probe()
+  except FinMindMaintenance as maintenance:
+    print(maintenance,file=sys.stderr,flush=True);sys.exit(FINMIND_MAINTENANCE_EXIT)
