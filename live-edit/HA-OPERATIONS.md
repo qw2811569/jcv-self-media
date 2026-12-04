@@ -1,6 +1,6 @@
 # 自媒體正式內容（self-media）HA 操作卡｜RS-73
 
-給 HA 安裝、初始化、啟用 build、回退用。對應 Ops 契約 `tools/handoff/live-edit-ops-contract-20261203.md`（v1）與 OPS-54 的 `store.run_adapter`。P5 不提供網址、服務、token、launchd；這些都歸 Ops。
+給 HA 日常 build、驗收與已核准內容 undo 用；**換版（升版／退版／重裝）與正式內容根的重建、復位不在本卡執行，一律是停手點**（見第 1、6 節），由 HA／Ops 另案核對。對應 Ops 契約 `tools/handoff/live-edit-ops-contract-20261203.md`（v1）與 OPS-54 的 `store.run_adapter`。P5 不提供網址、服務、token、launchd；這些都歸 Ops。
 
 **本版只留本機 commit（12/3 HA 裁決）**：不做 GitHub `live` 首推、不開日同步、不排程。每次修改由連接器在 `/Volumes/JCV-Projects/runtime/live-edit/content/self-media` 留本機 Git commit；開發端需要時照第 7 節依映射手動取回。舊版說明裡的 `verify --remote`、`verify --ops-config` 遠端查證**不是上線前置**，本版不用。
 
@@ -27,7 +27,7 @@ CONF=~/.config/jcv-live-edit                   # Ops 設定，留內碟（見下
 | 工具鏈 | 內碟 node（`NODE_CANDIDATES`）、`~/Library/Caches/ms-playwright`、`~/Library/Fonts`、`/opt/homebrew/bin/python3` | 系統工具與字型，不是 repo |
 
 - **只搬「設定／秘密」留內碟，不能把整個 `~/app/...` 或 `~/.local/share/jcv-live-edit/` 目錄照搬回來。** 內碟出現 repo clone、內容 git 或成品就是錯的。
-- SSD 是 case-sensitive APFS，內容 git 已設 `core.ignorecase=false`；重新 init 後也要設（見第 2 節）。
+- SSD 是 case-sensitive APFS，內容 git 已設 `core.ignorecase=false`；日後若另案重新初始化也要設（重新初始化屬第 6 節停手點）。
 - `manifest.json` 的 `_purpose` 仍寫舊內容根 `~/app/jcv-live/self-media`，只是說明文字、不影響行為（內容根一律由 `--content-root` 或 Ops 的 `root` 給）；本卡不改 manifest、工具程式或既有 SHA／收據。
 
 ## 檔案
@@ -41,143 +41,28 @@ CONF=~/.config/jcv-live-edit                   # Ops 設定，留內碟（見下
 | `live-edit/manifest.json` | 起版時從 `main` 取哪些檔 | 同上 |
 | `live-edit/LIVE-GUIDE.md` | 內容地圖原稿；init 時複製成內容根的 `LIVE-GUIDE.md` | 內容根 |
 
-## 1. 安裝受信任工具（HA）
+## 1. 受信任工具（已裝；換版是停手點）
 
-位置改在 SSD（OPS-54 `config.json.example` 的 `~/.local/share/...` 是舊位置，不用）。`$DEST` 必須不存在或是空目錄：
+**現況（12/3 HA 安裝收據，見 prod-request「結果」）**：受信工具 `6dcc8c7314f3956052d506ef80df23de1c1d3539` 裝在 `$DEST`（detached HEAD；clone 來源是本機 `/Volumes/JCV-Projects/app/jcv-self-media`，之後 origin 設回 GitHub、SHA 已核相同）；`npm ci` 通過，`--selfcheck` 回 `ok: true`，`--list-targets` 回 6 個。12/3 搬到 SSD 後路徑改為現在的 `$DEST`。
 
-```bash
-set -euo pipefail
-DEST=/Volumes/JCV-Projects/runtime/live-edit/selfmedia-adapters/self-media
-SRC=/Volumes/JCV-Projects/app/jcv-self-media        # 本機開發 repo（GitHub clone 曾逾時，12/3 用本機來源）
-APPROVED_SHA='填已審 main 的完整 40 碼 SHA'
-[[ "$APPROVED_SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "APPROVED_SHA 不是 40 碼"; exit 1; }
-if [ -e "$DEST" ] && [ -n "$(ls -A "$DEST")" ]; then echo "DEST 非空，改走下方換版"; exit 1; fi
-git -C "$SRC" fetch origin
-git clone --no-checkout "$SRC" "$DEST"
-git -C "$DEST" remote set-url origin https://github.com/qw2811569/jcv-self-media.git
-git -C "$DEST" fetch origin
-git -C "$DEST" checkout --detach "$APPROVED_SHA"
-[ "$(git -C "$DEST" rev-parse HEAD)" = "$APPROVED_SHA" ] || { echo "SHA 不符，停"; exit 1; }
-(cd "$DEST" && npm ci --ignore-scripts)
-echo "CLONED：接著用下方換版段（同一個 APPROVED_SHA）核版並自檢，印出 TOOL_OK 才算裝好"
-```
+**停手點：升版、退版、重裝、或 `$DEST` 狀態不明，本卡都不執行。** 遇到就：
 
-- 首裝段**不跑** adapter：內容比對與自檢一律在下方換版段做，首裝後馬上用同一個 SHA 跑一次。
+1. 停用 self-media build 並重載 MCP（第 6 節第一點），確認沒有進行中的 build。
+2. 只讀記錄現場：`git -C "$DEST" rev-parse HEAD`、`git -C "$DEST" status --porcelain --untracked-files=all` 的輸出，以及停下的原因；查詢出錯也照實記。
+3. **不 checkout、不 `npm ci`、不刪、不 `reset`／`clean`／`stash`、不清 Git 旗標、不重啟 build**；交 HA／Ops 另案核對要用的版本、工作檔內容與可回復性，由 HA 決定何時恢復。
 
-- 換版／回退工具（`$DEST` 已有 repo 時）用下面整段，**每一步失敗都 `exit 1`，整段沒跑到最後一行 `TOOL_OK` 就不得做任何驗收**；另開 shell 單獨跑 `--selfcheck`／`--list-targets` 的輸出不算數。`--selfcheck` 成功**不代表版本對**；工作樹乾淨、索引旗標也不算證明。版本以本段 `verify_pinned` 直接比對磁碟上的受信檔案與核准 commit 的內容為準：執行任何 adapter（含自檢）、啟用新版或退回舊版前都必須先過。工具在上次 `TOOL_OK` 之後若可能被動過，正式驗收前用同一個 SHA 重跑整段。不要另 clone 到內碟。
-- 另外由 HA 人工確認 `config.json` 的 `adapter` 正好是 `$DEST/live-edit/adapter.py`（受信工具就是這個 repo 的工作檔）；不是就停。
-
-```bash
-set -euo pipefail
-DEST=/Volumes/JCV-Projects/runtime/live-edit/selfmedia-adapters/self-media
-APPROVED_SHA='填要換到的已審 SHA 完整 40 碼'
-[[ "$APPROVED_SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "APPROVED_SHA 不是 40 碼"; exit 1; }
-[ -d "$DEST/.git" ] || { echo "DEST 不是 repo，停"; exit 1; }
-TOP=$(git -C "$DEST" rev-parse --show-toplevel) || { echo "git 查詢失敗，停"; exit 1; }
-[ "$TOP" = "$DEST" ] || { echo "DEST 不是 repo 根（$TOP），停"; exit 1; }
-tool_clean() {                                         # 0＝乾淨；有改動或 git 出錯都回非 0
-  local st
-  st=$(git -C "$DEST" status --porcelain --untracked-files=all) || { echo "git status 失敗"; return 2; }
-  [ -z "$st" ] || { echo "受信工具有不明改動："; echo "$st"; return 1; }
-  git -C "$DEST" ls-files --error-unmatch live-edit/adapter.py live-edit/render.mjs >/dev/null || { echo "工作檔不是受追蹤檔"; return 2; }
-}
-verify_pinned() {                                      # 直接比對磁碟檔案與核准 commit；無法證明就回非 0
-  local flags tree line meta path mode oid got
-  flags=$(git -C "$DEST" ls-files -v) || { echo "ls-files 失敗"; return 2; }
-  if printf '%s\n' "$flags" | grep -qE '^([a-z]|S) '; then
-    echo "有 assume-unchanged／skip-worktree 旗標，停（不清除旗標，交人工）"; return 1
-  fi
-  tree=$(git -C "$DEST" -c core.quotePath=false ls-tree -r "$APPROVED_SHA" -- live-edit package.json package-lock.json) \
-    || { echo "讀不到核准 commit 的檔案清單"; return 2; }
-  [ -n "$tree" ] || { echo "核准 commit 沒有受信檔案"; return 2; }
-  while IFS= read -r line; do
-    meta=${line%%$'\t'*}; path=${line#*$'\t'}; mode=${meta%% *}; oid=${meta##* }
-    case "$mode" in 100644|100755) : ;; *) echo "核准版 $path 不是普通檔（$mode）"; return 1 ;; esac
-    { [ -f "$DEST/$path" ] && [ ! -L "$DEST/$path" ]; } || { echo "$path 在磁碟上不是普通檔"; return 1; }
-    got=$(git hash-object --no-filters -- "$DEST/$path") || { echo "$path 讀不到"; return 2; }
-    [ "$got" = "$oid" ] || { echo "$path 內容和核准版不同"; return 1; }
-    if [ "$mode" = 100755 ] && [ ! -x "$DEST/$path" ]; then echo "$path 少了執行權限"; return 1; fi
-  done <<< "$tree"
-  # live-edit/ 底下不得有核准版以外的檔或連結（python 會先從這裡 import、node 會先找這裡的 node_modules）
-  if ! diff <(cd "$DEST" && find live-edit ! -type d | LC_ALL=C sort) \
-            <(printf '%s\n' "$tree" | cut -f2 | grep '^live-edit/' | LC_ALL=C sort) >/dev/null; then
-    echo "live-edit/ 有核准版以外的檔（例如 __pycache__、同名模組、node_modules），停（不刪，交人工）"; return 1
-  fi
-}
-deps_pinned() {                                        # npm ci 後：實際載入的 playwright 必須來自核准 lock
-  { [ -d "$DEST/node_modules/playwright" ] && [ ! -L "$DEST/node_modules/playwright" ]; } || { echo "node_modules/playwright 不在或是連結"; return 1; }
-  /opt/homebrew/bin/python3 -B - "$DEST" <<'PY' || return 1
-import json, sys, pathlib
-d = pathlib.Path(sys.argv[1])
-lock = json.loads((d / "package-lock.json").read_text())["packages"]
-hidden = json.loads((d / "node_modules/.package-lock.json").read_text())["packages"]
-bad = []
-for k in ("node_modules/playwright", "node_modules/playwright-core"):
-    want, got = lock.get(k), hidden.get(k)
-    if not want or not got or want.get("version") != got.get("version") or want.get("integrity") != got.get("integrity"):
-        bad.append(k)
-    else:
-        real = json.loads((d / k / "package.json").read_text()).get("version")
-        if real != want["version"]:
-            bad.append(k)
-if bad:
-    print("相依版本和核准 lock 不符：", ", ".join(bad)); sys.exit(1)
-PY
-}
-OLD=$(git -C "$DEST" rev-parse --verify HEAD) || { echo "讀不到舊 SHA，停"; exit 1; }
-echo "OLD=$OLD"                                        # 記進收據
-tool_clean || { echo "換版前不乾淨，停；不 checkout、不清除，交人工"; exit 1; }
-git -C "$DEST" fetch origin || { echo "fetch 失敗，停"; exit 1; }
-git -C "$DEST" checkout --detach "$APPROVED_SHA" || { echo "checkout 失敗，停"; exit 1; }
-NOW=$(git -C "$DEST" rev-parse --verify HEAD) || { echo "讀不到新 SHA，停"; exit 1; }
-[ "$NOW" = "$APPROVED_SHA" ] || { echo "SHA 不符，停"; exit 1; }
-tool_clean || { echo "checkout 後不乾淨，停"; exit 1; }
-verify_pinned || { echo "checkout 後內容和核准版不符，停；不覆寫、不清除，交人工"; exit 1; }   # 先核 lock 再裝
-(cd "$DEST" && npm ci --ignore-scripts) || { echo "npm ci 失敗，停（工具已在新 SHA 但相依不完整）"; exit 1; }
-NOW=$(git -C "$DEST" rev-parse --verify HEAD) || { echo "讀不到 SHA，停"; exit 1; }
-[ "$NOW" = "$APPROVED_SHA" ] || { echo "npm ci 後 SHA 不符，停"; exit 1; }
-tool_clean || { echo "npm ci 後工作樹被改，停"; exit 1; }
-verify_pinned || { echo "npm ci 後內容和核准版不符，停"; exit 1; }
-deps_pinned || { echo "npm ci 後相依和核准 lock 不符，停"; exit 1; }   # 都核過才跑任何 adapter
-/opt/homebrew/bin/python3 -B "$DEST/live-edit/adapter.py" --selfcheck || { echo "selfcheck 失敗，停"; exit 1; }
-/opt/homebrew/bin/python3 -B "$DEST/live-edit/adapter.py" --list-targets || { echo "list-targets 失敗，停"; exit 1; }
-echo TOOL_OK
-```
-
-- `verify_pinned` 涵蓋 adapter 會執行或讀取的受信檔：`live-edit/` 全部（`adapter.py`、`render.mjs`、`fonts/`、`init_live.py`、`manifest.json`、`LIVE-GUIDE.md`）與 `package.json`、`package-lock.json`，逐檔比對內容雜湊、型別與執行權限，並拒絕 `live-edit/` 裡多出來的任何檔。`node_modules/` 不在 Git 裡，無法逐檔比對核准 commit：本段只在核准過的 lock 上跑 `npm ci`（npm 會依 lock 的 integrity 核對套件包），再核 `playwright`、`playwright-core` 的版本與 integrity 和核准 lock 一致。這是**已知限制**：沒有逐檔證明 `node_modules` 的內容。
-- 不明改動（含未追蹤檔、索引旗標、內容不符）一律停，**不 `checkout --force`、不 `reset`、不 `clean`、不 `stash`**，那可能是別人的工作；交人工確認。`node_modules/` 由 `.gitignore` 排除，不列入。
-- 換版或回退中途停下時：工具可能停在半新半舊狀態。先照第 6 節停用 self-media build、重載 MCP，回報 `OLD` 與停在哪一步，不做驗收、不自行重試。
+- 已知限制（不宣稱有技術強制）：正式 MCP 每次 build 都直接執行 `$DEST` 的工作檔，**不核 commit、雜湊或 Python／Node 模組來源**。日常驗收前只能做下面的唯讀觀察：HEAD 等於上面的已裝 SHA、`status` 無輸出、查詢沒出錯。這只能發現明顯不符，**不能證明**實際執行的就是核准內容；有任何不符或查詢出錯，就照上面的停手點處理。
 - `$DEST` 不得在內容根裡，連接器也不得可寫；adapter 會拒絕重疊（`bad_content_root`）。
 - `--selfcheck` 只檢查：`render.mjs`、`node_modules/playwright`、node 執行檔、隨附字型、三個系統字型檔在不在。**不啟動 Chromium、不讀內容根**；Chromium 能不能跑、成品對不對，以第 5 節實際 build 為準。
 - Node 不靠 PATH（OPS-54 給 adapter 的 PATH 固定 `/usr/bin:/bin`，裡面沒有 node），依序找 `/Users/chenkuichen/.nvm/versions/node/v24.13.1/bin/node`、`/opt/homebrew/bin/node`、`/usr/bin/node`。nvm 換版本時要改 `NODE_CANDIDATES` 走 PR。
 - Chromium 用 `~/Library/Caches/ms-playwright`（Playwright 1.62.1 對應的 `chromium_headless_shell-1234` 已在）。缺的話 `npx playwright install chromium`（這步要連網，HA 決定）。
 - 圖卡的 Noto Serif TC／Noto Sans TC 改用本機字型：`~/Library/Fonts/SourceHanSerifTC-Bold.otf`、`-Heavy.otf`、`NotoSansTC-VariableFont_wght.ttf`。`--selfcheck` 會列出找不找得到。
 
-## 2. 初始化正式內容根（HA，一次性，只在空目錄）
+## 2. 正式內容根初始化（已完成；只留紀錄）
 
-起版 SHA 一律用**已核准**的值：首版是 12/3 init 收據的 `source_main`（`6dcc8c7314f3956052d506ef80df23de1c1d3539`）；重建（第 6 節）沿用同一個值。**不取當下的 `origin/main`**；要換起版基準先交助理開票，拿到新核准 SHA 再填。
+**已完成（12/3）**：起版 SHA `6dcc8c7314f3956052d506ef80df23de1c1d3539`，根提交 `4215baa728bd185308490cd39aa1482b21d8337e`，161 檔，收據 `tools/prod-requests/self-media-live-init-receipt.json`。正式內容根已存在，**本卡不再提供 init 命令**；任何重新初始化（含換起版基準）都屬第 6 節停手點，交 HA／Ops 另案處理。以下是 `init_live.py` 的行為說明，供核對既有收據用。
 
-```bash
-set -euo pipefail
-T=/Volumes/JCV-Projects/runtime/live-edit/selfmedia-adapters/self-media/live-edit
-ROOT=/Volumes/JCV-Projects/runtime/live-edit/content/self-media   # 必須不存在或是空目錄
-SRC=/Volumes/JCV-Projects/app/jcv-self-media        # 只讀 Git 物件，不 checkout、不改 main
-RECEIPT=/Volumes/JCV-Projects/tools/prod-requests/self-media-live-init-receipt-$(date +%Y%m%d-%H%M%S).json
-SHA='填核准起版 SHA 的完整 40 碼'                    # 見上；不是當下 origin/main
-[[ "$SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "SHA 不是 40 碼"; exit 1; }
-[ ! -e "$RECEIPT" ] || { echo "收據檔已存在，停"; exit 1; }
-if [ -e "$ROOT" ] && [ -n "$(ls -A "$ROOT")" ]; then echo "ROOT 非空，停（重建走第 6 節）"; exit 1; fi
-git -C "$SRC" fetch origin
-git -C "$SRC" cat-file -e "$SHA^{commit}" || { echo "來源沒有這個 SHA，停"; exit 1; }
-python3 "$T/init_live.py" plan --source-repo "$SRC" --ref "$SHA" --main-ref origin/main
-python3 "$T/init_live.py" init --source-repo "$SRC" --ref "$SHA" --main-ref origin/main --expect-sha "$SHA" \
-  --content-root "$ROOT" --receipt "$RECEIPT"
-chmod 600 "$RECEIPT"                                 # 原始收據含絕對路徑與完整對照表，私有
-git -C "$ROOT" config core.ignorecase false          # SSD 分大小寫
-python3 "$T/init_live.py" verify --content-root "$ROOT" --source-repo "$SRC" --approved-sha "$SHA"   # 要 "local_root_tree": "match"
-```
-
-- **init 不推任何遠端**，本版也沒有任何首推。`--test-bare-remote` 只接受本機 bare repo 絕對路徑，URL、`host:path`、非 bare 一律回 `test_remote_only`，只給隔離測試；隔離測試必須另給一個**不在** `/Volumes/JCV-Projects/runtime/live-edit/` 底下的空 `--content-root` 和另一個收據路徑，不可在上面範例直接加旗標（那樣仍指向正式 `$ROOT`）。
+- **init 不推任何遠端**，本版也沒有任何首推。`--test-bare-remote` 只接受本機 bare repo 絕對路徑，URL、`host:path`、非 bare 一律回 `test_remote_only`，只給隔離測試；隔離測試必須另給一個**不在** `/Volumes/JCV-Projects/runtime/live-edit/` 底下的空 `--content-root` 和另一個收據路徑，不可指向正式 `$ROOT`。
 - 原始收據 JSON 只留在 `/Volumes/JCV-Projects/tools/prod-requests/`（私有，不進任何 repo、不貼聊天或 PR）；它含內容根絕對路徑與完整排除清單。驗收紀錄只抄白名單欄位：`source_main`、根提交 OID、tree、檔數、bytes。
 - 收據檔名不可和既有 `self-media-live-init-receipt.json`（12/3 首版）相同；工具不覆蓋既有檔。
 - 一次性：內容根已有任何檔 → `content_root_not_empty`，什麼都不寫。內容根本身或上層經過 symlink → `bad_content_root`。收據不得落在來源 repo、工具目錄或內容根，也不覆蓋既有檔（`bad_receipt_path`）。
@@ -258,7 +143,7 @@ python3 "$T/init_live.py" verify --content-root "$ROOT" --source-repo "$SRC" --a
 - 圖卡原本從 Google Fonts 和 `~/.claude/skills/canvas-design/canvas-fonts/` 取字。正式環境不取外部內容、不讀內容根外的私人路徑：前者換成本機思源宋體／Noto Sans TC（同一套字），後者換成 `live-edit/fonts/` 的同名字型。實測與 main 上的 `post-01.png` 肉眼無差。
 - 每次 build 的 PDF 內含時間戳，內容沒變也會產生新提交；PNG 輸出穩定（沒改的頁 bytes 相同）。
 
-## 5. HA 實機驗收（正式五項待 HA 在窗口外跑）
+## 5. 實機驗收（機器端 6/6 已有 HA 正式回執；本人雙端未驗）
 
 ### 開跑前與停手條件（每一項都適用）
 
@@ -273,15 +158,31 @@ python3 "$T/init_live.py" verify --content-root "$ROOT" --source-repo "$SRC" --a
 
 工具 `6dcc8c73` 已裝、`--selfcheck` `ok: true`、`--list-targets` 6 個；起版根提交 `4215baa7…`、`verify` `local_root_tree: match`；MCP `guide self-media` 可讀；`build ase-3711-report` 成功（commit `3ee211db6a70`）；`publish` 被拒（`invalid_arguments (repo)`）；搬 SSD 後 `verify` 仍 `match`。
 
-### 尚缺五項（未驗，不得用開發端收據代打勾）
+### 五項狀態（開發端收據不能代打勾）
 
 | # | 項目 | 狀態 |
 |---|---|---|
-| 1 | 其餘 5 個 target 實跑 | 未驗 |
-| 2 | 三份向量 PDF 逐頁目驗 | 未驗 |
-| 3 | Claude.ai 改稿＋build | 未驗 |
-| 4 | ChatGPT 改稿＋build | 未驗 |
-| 5 | 兩端 undo 回退 | 未驗 |
+| 1 | 其餘 5 個 target 實跑 | **HA 正式回執**（12/4 17:04–17:06），見下方摘要 |
+| 2 | 三份向量 PDF 逐頁目驗 | **HA 正式回執**：三份都 12/12 無空白 |
+| 3 | Claude.ai 改稿＋build | 未驗（本人在場才驗，待約） |
+| 4 | ChatGPT 改稿＋build | 未驗（本人在場才驗，待約） |
+| 5 | 兩端 undo 回退 | 未驗（本人在場才驗，待約） |
+
+#### 12/4 HA 正式回執摘要（抄自 prod-request「結果｜HA 正式五項 build」，本卡沒有另跑）
+
+走原私有 MCP，依序跑，沒有 busy、沒有重試。改動前內容根 HEAD `ed1a83b`、工作樹乾淨；改動後 HEAD `df0f5599c52d`。
+
+| target | 時間 | 結果 | commit | 產出 | public |
+|---|---|---|---|---|---|
+| `wafer-report` | 17:04:17–17:04:40 | 成功 | `4eb8b9e10119` | 12 PNG＋PDF 12 頁 | 空 |
+| `wafer-social` | 17:04:40–17:04:49 | 成功（no change） | 無變更 | 5 PNG | 空 |
+| `innolux-3481-report` | 17:04:49–17:05:14 | 成功 | `247df5c0bd94` | 12 PNG＋PDF（回執未記頁數） | 空 |
+| `sanjirui-6862-report` | 17:05:14–17:05:37 | 成功 | `cfb32246556a` | 12 PNG＋PDF 12 頁 | 空 |
+| `power-inductor-sector-report` | 17:05:37–17:05:57 | 成功 | `df0f5599c52d` | 12 PNG＋PDF 12 頁 | 空 |
+
+向量 PDF（HA 用 PDFKit 把實際產出的 PDF 每頁轉縮圖逐頁看，縮圖已刪）：矽晶圓四雄 `40961b7f8bbde62f`（sha256 前 16 碼）12/12 無空白（第 12 頁是深色封底，屬設計）；三集瑞-KY 6862 `24aba1c8204172b2` 12/12 無空白；高功率電感 `c8f71b0ec2d6e23a` 12/12 無空白。回執只記整份結果，下方逐頁空表不據此補填。
+
+下方收據 1、2 是**日後重跑時用的空表**；收據 3、4、5 是本人雙端實測要填的表。
 
 收據規則：只填下列表格欄位會用到的值：SHA／commit、target ID、實跑時間、成功／失敗與錯誤碼、PNG 張數、PDF 頁數、頁碼、各表格的結果值（OK／NG／空白頁／缺字／裁切／未看）、備註（只寫原因，例如「p7 空白」「p3 未看：時間不夠」「8/09 封面黑框，原產物就有」，以及「12/12 無空白」）、是否本人在場、內容根相對路徑；**不貼** 連接器網址、token、憑證、對話連結、私人稿件內文（改的句子只寫「第幾頁哪一段」）。收據寫在 prod-request 尾端 `## 結果`；開發端 `.tmp/` 的收據不算正式。
 
@@ -295,7 +196,7 @@ python3 "$T/init_live.py" verify --content-root "$ROOT" --source-repo "$SRC" --a
 | `sanjirui-6862-report` |  |  |  |  |  |  |  |  |
 | `power-inductor-sector-report` |  |  |  |  |  |  |  |  |
 
-（`ase-3711-report` 已於 12/3 驗過，兩端改稿時會再跑。）每個 build 前核 HEAD＝前 SHA，build 後核「後 SHA 的父＝前 SHA」或「無變更」；不符就停，該列填失敗並記原因，後面的 target 不跑。
+（`ase-3711-report` 已於 12/3 驗過，兩端改稿時會再跑；12/4 的五項見上方 HA 回執。）每個 build 前核 HEAD＝前 SHA，build 後核「後 SHA 的父＝前 SHA」或「無變更」；不符就停，該列填失敗並記原因，後面的 target 不跑。
 
 #### 收據 2：向量 PDF 逐頁目驗（各 12 頁）
 
@@ -356,106 +257,21 @@ esac
 
 收據 3、4、5 每格填 OK／NG／未看，commit 欄填完整 SHA；NG、未看要在「結果」寫原因。收據 3＝Claude.ai 列的改稿＋build 欄；收據 4＝ChatGPT 列的改稿＋build 欄；收據 5＝兩列的 undo、diff、讀回、PDF／PNG 回改前四欄都填 OK 才算過；任一欄空白或 NG 就是未過。
 
-### 每次重裝或改設定後的回歸
+### 改 Ops 設定後的回歸（不含換版；換版是第 1 節停手點）
 
-`--selfcheck` `ok: true`；`publish` 對 self-media 被拒（12/3 已驗）；`qr` 對 self-media 被拒（**未驗**）；`python3 "$T/init_live.py" verify --content-root "$ROOT" --source-repo "$SRC" --approved-sha "$APPROVED"`，其中 `APPROVED` 是起版收據的完整 `source_main`（12/3 首版為 `6dcc8c7314f3956052d506ef80df23de1c1d3539`；重新 init 過就用新收據的值，不是當下的 origin/main），`$T` 須是同一版 manifest／guide 的工具（換過回 `manifest_changed`／`guide_changed`）；不帶 `--ops-config`，回 `local_root_tree: match`，`remote_live.status: not_checked` 是本版正常值；`ps` 確認 MCP 從 `$APP`（SSD）啟動。
+`--selfcheck` `ok: true`（只代表相依檔在，不證明版本）；`publish` 對 self-media 被拒（12/3 已驗）；`qr` 對 self-media 被拒（**未驗**）；`python3 "$DEST/live-edit/init_live.py" verify --content-root "$ROOT" --source-repo /Volumes/JCV-Projects/app/jcv-self-media --approved-sha 6dcc8c7314f3956052d506ef80df23de1c1d3539`（起版收據的 `source_main`，不是當下的 origin/main；工具的 manifest／guide 若和起版時不同會回 `manifest_changed`／`guide_changed`，照第 1 節停手）；不帶 `--ops-config`，回 `local_root_tree: match`，`remote_live.status: not_checked` 是本版正常值；`ps` 確認 MCP 從 `$APP`（SSD）啟動。
 
 ## 6. 回退
 
 - 停用 build：從 `config.json` 的 `repos.self-media.targets.build` 拿掉 ID（或整個清空），`python3 -B "$APP/deploy.py" check-config "$CONF/config.json"` 要 OK，再 `launchctl kickstart -k gui/$(id -u)/com.jcv.live-edit.mcp` 重載 MCP 服務。要連 adapter 一起撤，另外拿掉 `adapter`，同樣重載 `com.jcv.live-edit.mcp`。router（`com.jcv.live-edit.router`）不涉及自媒體，不用動。
-- 改壞內容：連接器 `undo`／`history`，或 `git -C "$ROOT" revert --no-edit <commit>`；都是新增提交，不改歷史。改稿＋build 要倒著退：先 build，再 replace。
+- 改壞內容（**日常已核准內容 undo**，本卡可做）：連接器 `undo`／`history`，或 `git -C "$ROOT" revert --no-edit <commit>`；都是新增提交，不改歷史。改稿＋build 要倒著退：先 build，再 replace。
   - **不覆寫別人的改稿**：退之前 `git -C "$ROOT" status --porcelain` 要無輸出；`git -C "$ROOT" log --oneline <commit>..HEAD -- <該 commit 動到的路徑>` 要無輸出（之後沒人再改同檔）。任一有輸出就停，交助理判斷，不 revert、不 checkout、不 reset。
   - revert 衝突時 `git -C "$ROOT" revert --abort` 回到退前，回報，不手動解衝突。
-- 初始化要重來（先交助理取回本人改稿、核准後才做；起版 SHA 沿用核准值，換基準要開票）：
-  1. 先停用 self-media build 並重載 MCP（上面第一點），確認沒有進行中的 build／改稿。
-  2. 搬走舊根前，先把舊根身分記在**正式根外**（`tools/prod-requests/`），再搬（同在 SSD，不搬到內碟；不要 `rm`）：
-
-```bash
-set -euo pipefail
-ROOT=/Volumes/JCV-Projects/runtime/live-edit/content/self-media
-TS=$(date +%Y%m%d-%H%M%S)
-BAK="$ROOT.bak-$TS"
-MOVE_REC=/Volumes/JCV-Projects/tools/prod-requests/self-media-reinit-move-$TS.txt
-RECDIR=/Volumes/JCV-Projects/tools/prod-requests
-for x in "$BAK" "$MOVE_REC"; do
-  { [ ! -e "$x" ] && [ ! -L "$x" ]; } || { echo "$x 已存在或是懸空連結，停"; exit 1; }
-done
-# 不得有尚未結案（最後一行 state=moved）的舊移動紀錄；有就先處理那一次
-for r in "$RECDIR"/self-media-reinit-move-*.txt; do
-  [ -e "$r" ] || continue
-  [ "$(grep '^state=' "$r" | tail -n 1)" != "state=moved" ] || { echo "還有未結案的移動紀錄 $r，停"; exit 1; }
-done
-[ -d "$ROOT/.git" ] && [ ! -L "$ROOT" ] || { echo "ROOT 不是正常 repo 目錄，停"; exit 1; }
-ST=$(git -C "$ROOT" status --porcelain --untracked-files=all) || { echo "git status 失敗，停"; exit 1; }
-[ -z "$ST" ] || { echo "舊根不乾淨，停"; exit 1; }
-OLD_HEAD=$(git -C "$ROOT" rev-parse --verify HEAD) || { echo "讀不到舊 HEAD，停"; exit 1; }
-OLD_ID=$(stat -f '%d:%i' "$ROOT") || { echo "讀不到舊根身分，停"; exit 1; }
-MOVED_EPOCH=$(date +%s)
-printf 'format=2\nts=%s\nmoved_epoch=%s\nroot=%s\nbak=%s\nold_head=%s\nold_id=%s\nold_init_receipt=%s\nstate=moved\n' \
-  "$TS" "$MOVED_EPOCH" "$ROOT" "$BAK" "$OLD_HEAD" "$OLD_ID" "填原 init 收據檔名" > "$MOVE_REC"
-chmod 600 "$MOVE_REC"
-mv "$ROOT" "$BAK"
-[ "$(stat -f '%d:%i' "$BAK")" = "$OLD_ID" ] || { echo "搬後身分不符，停"; exit 1; }
-echo "MOVED $MOVE_REC"
-```
-
-  3. 照第 2 節 init（新收據檔名）＋ `verify`。
-  4. **init 或 verify 任一失敗就復位**（build 保持停用、不啟動服務）。從 `MOVE_REC` 讀回 `BAK`、`OLD_HEAD`、`OLD_ID`，**只用這一次的紀錄**，不挑其他 `.bak-*`。紀錄本身自洽還不夠，下面另用三個獨立條件確認它就是這一次：(a) 它是 `prod-requests/` 裡**唯一**未結案（最後一行 `state=moved`）的移動紀錄，且是最新的一份；舊的成功或已復位紀錄都已結案，填進來會被拒；(b) 檔名、`ts`、`bak` 三者的時間戳一致；(c) 若正式位置現有失敗根，它的建立時間不得早於這次的 `moved_epoch`（是這次 init 產生的）。任一不符就不搬、不重啟，所有根與紀錄原樣保留交人工：
-
-```bash
-set -euo pipefail
-ROOT=/Volumes/JCV-Projects/runtime/live-edit/content/self-media
-RECDIR=/Volumes/JCV-Projects/tools/prod-requests
-MOVE_REC='填這次的 self-media-reinit-move-<TS>.txt 完整路徑'
-{ [ -f "$MOVE_REC" ] && [ ! -L "$MOVE_REC" ]; } || { echo "移動紀錄不是普通檔，停"; exit 1; }
-field() { sed -n "s/^$1=//p" "$MOVE_REC" | tail -n 1; }
-[ "$(field format)" = 2 ] || { echo "不是本版格式的移動紀錄，停"; exit 1; }
-[ "$(grep '^state=' "$MOVE_REC" | tail -n 1)" = "state=moved" ] || { echo "這份紀錄已結案（不是這一次），停"; exit 1; }
-# (a) 必須是唯一未結案、且最新的一份
-OPEN=0; NEWEST=""
-for r in "$RECDIR"/self-media-reinit-move-*.txt; do
-  [ -e "$r" ] || continue
-  NEWEST=$r                                            # glob 依檔名（時間戳）排序，最後一個最新
-  [ "$(grep '^state=' "$r" | tail -n 1)" != "state=moved" ] || OPEN=$((OPEN + 1))
-done
-[ "$OPEN" = 1 ] || { echo "未結案紀錄有 $OPEN 份，無法確認哪次，停"; exit 1; }
-[ "$NEWEST" = "$MOVE_REC" ] || { echo "填的不是最新一份移動紀錄，停"; exit 1; }
-# (b) 檔名、ts、bak 一致
-TS=$(field ts); BAK=$(field bak); OLD_HEAD=$(field old_head); OLD_ID=$(field old_id); MOVED_EPOCH=$(field moved_epoch)
-[ "$MOVE_REC" = "$RECDIR/self-media-reinit-move-$TS.txt" ] && [ "$BAK" = "$ROOT.bak-$TS" ] \
-  || { echo "紀錄檔名／ts／bak 對不上，停"; exit 1; }
-[[ "$OLD_HEAD" =~ ^[0-9a-f]{40}$ ]] && [ -n "$OLD_ID" ] && [[ "$MOVED_EPOCH" =~ ^[0-9]+$ ]] || { echo "移動紀錄不完整，停"; exit 1; }
-# (c) 正式位置若有失敗根，必須是這次搬移之後才建立
-if [ -e "$ROOT" ] && [ ! -L "$ROOT" ]; then
-  BORN=$(stat -f '%B' "$ROOT") || { echo "讀不到失敗根建立時間，停"; exit 1; }
-  [ "$BORN" -ge "$MOVED_EPOCH" ] || { echo "正式位置的根早於這次搬移，不是這次的失敗根，停（全部保留）"; exit 1; }
-fi
-# (1) 先保全失敗根：init 半成品或 init 成功但 verify 失敗，都先搬開
-if [ -e "$ROOT" ] || [ -L "$ROOT" ]; then
-  FAILED="$ROOT.failed-$(date +%Y%m%d-%H%M%S)"
-  { [ ! -e "$FAILED" ] && [ ! -L "$FAILED" ]; } || { echo "$FAILED 已存在，停"; exit 1; }
-  mv "$ROOT" "$FAILED"
-  echo "FAILED_ROOT=$FAILED"                            # 記進收據
-fi
-# (2) 證明原位可安全回復，且備份就是這次搬走的那個
-{ [ ! -e "$ROOT" ] && [ ! -L "$ROOT" ]; } || { echo "原位不空，停（兩邊都保留）"; exit 1; }
-[ -d "$BAK/.git" ] && [ ! -L "$BAK" ] || { echo "備份不是正常 repo 目錄，停"; exit 1; }
-[ "$(stat -f '%d:%i' "$BAK")" = "$OLD_ID" ] || { echo "備份身分和紀錄不同，停"; exit 1; }
-NOW=$(git -C "$BAK" rev-parse --verify HEAD) || { echo "讀不到備份 HEAD，停"; exit 1; }
-[ "$NOW" = "$OLD_HEAD" ] || { echo "備份 HEAD 和紀錄不同，停"; exit 1; }
-ST=$(git -C "$BAK" status --porcelain --untracked-files=all) || { echo "git status 失敗，停"; exit 1; }
-[ -z "$ST" ] || { echo "備份不乾淨，停"; exit 1; }
-# (3) 全部相符才搬回
-mv "$BAK" "$ROOT"
-[ "$(stat -f '%d:%i' "$ROOT")" = "$OLD_ID" ] || { echo "搬回後身分不符，停"; exit 1; }
-printf 'state=restored\nrestored_epoch=%s\nfailed_root=%s\n' "$(date +%s)" "${FAILED:-none}" >> "$MOVE_REC"   # 結案
-echo "RESTORED"
-```
-
-     - 印出 `RESTORED` 後，再跑第 5 節回歸的 `verify --approved-sha <原核准 SHA>` 回 `match`，才把 build 加回 config 並重載 MCP。
-     - 任何一步停下：保持 build 停用、不啟動服務，保留 `$BAK`、失敗根與 `MOVE_REC` 原樣，回報第一個錯誤，不再試、不刪。
-  5. 成功才把 build 加回 config、`check-config`、重載 MCP；舊根 `$BAK` 留著，不刪。成功後在這次的 `MOVE_REC` 末尾補 `state=init_ok` 與新 init 收據檔名結案（`printf 'state=init_ok\nnew_init_receipt=%s\n' "<新收據檔名>" >> "$MOVE_REC"`），之後這份紀錄就不能再拿來復位。
-     - 已知限制：12/4 以前沒有 `format=2`／`state=` 的舊移動紀錄一律不被接受；條件 (c) 依賴 macOS `stat -f %B`（建立時間）與系統時鐘；init 在建立根之前就失敗時沒有失敗根可比，只剩 (a)(b)。
+- **停手點：工具退版、正式內容根重建或復位、根狀態不明時的復工，本卡都不執行。** 本卡沒有自動復位，也不保證能回到哪一版。遇到就：
+  1. 停用 self-media build 並重載 MCP（上面第一點）；不啟動、不重啟任何服務。
+  2. 保全現場：正式根、任何 `.bak-*`／`.failed-*`、`.live-edit-tmp-*`、recovery JSON 與收據都原樣保留，**不 `mv`、不 init、不刪、不 `reset`、不覆寫**。
+  3. 只讀記錄：正式根在不在、`git -C "$ROOT" rev-parse HEAD` 與 `status --porcelain` 的輸出（查詢出錯也照記）、停下的原因與第一個錯誤；**不假設已恢復**。
+  4. 交 HA／Ops 另案確認要用哪一份根或備份、它是否含最近改稿、是否可恢復，由 HA 決定何時恢復 build。改稿取回先照第 7 節交助理。
 
 ## 7. 開發端手動取回改稿（只從本機 commit）
 
