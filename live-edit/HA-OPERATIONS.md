@@ -47,7 +47,7 @@ CONF=~/.config/jcv-live-edit                   # Ops 設定，留內碟（見下
 
 **停手點：升版、退版、重裝、或 `$DEST` 狀態不明，本卡都不執行。** 遇到就：
 
-1. 停用 self-media build 並重載 MCP（第 6 節第一點），確認沒有進行中的 build。
+1. 停手：不再發新的 build，**不重載、不重啟任何共用服務**；有進行中的 build 就等它結束或交 HA，不中斷。
 2. 只讀記錄現場：`git -C "$DEST" rev-parse HEAD`、`git -C "$DEST" status --porcelain --untracked-files=all` 的輸出，以及停下的原因；查詢出錯也照實記。
 3. **不 checkout、不 `npm ci`、不刪、不 `reset`／`clean`／`stash`、不清 Git 旗標、不重啟 build**；交 HA／Ops 另案核對要用的版本、工作檔內容與可回復性，由 HA 決定何時恢復。
 
@@ -55,7 +55,7 @@ CONF=~/.config/jcv-live-edit                   # Ops 設定，留內碟（見下
 - `$DEST` 不得在內容根裡，連接器也不得可寫；adapter 會拒絕重疊（`bad_content_root`）。
 - `--selfcheck` 只檢查：`render.mjs`、`node_modules/playwright`、node 執行檔、隨附字型、三個系統字型檔在不在。**不啟動 Chromium、不讀內容根**；Chromium 能不能跑、成品對不對，以第 5 節實際 build 為準。
 - Node 不靠 PATH（OPS-54 給 adapter 的 PATH 固定 `/usr/bin:/bin`，裡面沒有 node），依序找 `/Users/chenkuichen/.nvm/versions/node/v24.13.1/bin/node`、`/opt/homebrew/bin/node`、`/usr/bin/node`。nvm 換版本時要改 `NODE_CANDIDATES` 走 PR。
-- Chromium 用 `~/Library/Caches/ms-playwright`（Playwright 1.62.1 對應的 `chromium_headless_shell-1234` 已在）。缺的話 `npx playwright install chromium`（這步要連網，HA 決定）。
+- Chromium 用 `~/Library/Caches/ms-playwright`（Playwright 1.62.1 對應的 `chromium_headless_shell-1234` 已在）。缺的話照上面的停手點處理，**不在本卡補裝**，交 HA／Ops 另案。
 - 圖卡的 Noto Serif TC／Noto Sans TC 改用本機字型：`~/Library/Fonts/SourceHanSerifTC-Bold.otf`、`-Heavy.otf`、`NotoSansTC-VariableFont_wght.ttf`。`--selfcheck` 會列出找不找得到。
 
 ## 2. 正式內容根初始化（已完成；只留紀錄）
@@ -116,7 +116,7 @@ CONF=~/.config/jcv-live-edit                   # Ops 設定，留內碟（見下
 - 直接呼叫 adapter（HA 手動）遇到 `install_rollback_failed`：**本卡不提供還原命令**。工作樹裡的成品可能同時被別人改過，現有工具無法證明同一檔沒有被別人改，所以：
   1. 記第一個錯誤碼、recovery JSON 路徑，存一份 `git -C "$ROOT" status --porcelain`。
   2. 原樣保留 recovery JSON、`.live-edit-tmp-*` 備份與暫存，以及所有成品；**不 `checkout`、不 `mv`、不刪、不 `reset`、不再 build**。
-  3. 照第 6 節停用 self-media build、重載 MCP，回報助理，由人工逐檔核對誰改過什麼之後另案處理。不保證能還原。
+  3. 停手、不重載或重啟任何服務，連同上面的紀錄交 HA，由 HA 決定誰逐檔核對、何時恢復。不保證能還原。
 - 不執行內容根裡的任何程式。renderer 用假網域 `http://jcv-live.invalid/` 自己回應請求，只回同案資料夾內的檔（realpath 再核）；Chromium 另指向不存在的 proxy，頁面 JavaScript 關閉。
 
 逐項執行收據（固定 head、mac-mini 本機、Ops 式呼叫）：`.tmp/RS-73/targets/<target>.json`，彙整在 PR 說明。
@@ -184,7 +184,7 @@ CONF=~/.config/jcv-live-edit                   # Ops 設定，留內碟（見下
 
 下方收據 1、2 是**日後重跑時用的空表**；收據 3、4、5 是本人雙端實測要填的表。
 
-收據規則：只填下列表格欄位會用到的值：SHA／commit、target ID、實跑時間、成功／失敗與錯誤碼、PNG 張數、PDF 頁數、頁碼、各表格的結果值（OK／NG／空白頁／缺字／裁切／未看）、備註（只寫原因，例如「p7 空白」「p3 未看：時間不夠」「8/09 封面黑框，原產物就有」，以及「12/12 無空白」）、是否本人在場、內容根相對路徑；**不貼** 連接器網址、token、憑證、對話連結、私人稿件內文（改的句子只寫「第幾頁哪一段」）。收據寫在 prod-request 尾端 `## 結果`；開發端 `.tmp/` 的收據不算正式。
+收據規則：只填下列表格欄位會用到的值：SHA／commit（build 沒有新提交填「無變更」）、target ID、實跑時間、成功／失敗與錯誤碼、PNG 張數、PDF 頁數、頁碼（改的頁 N 填 1–12 的數字）、是否本人在場（是／否）、各表格的結果值（OK／NG／空白頁／缺字／裁切／未看；整項還沒做填「未驗」）、備註（只寫原因，例如「p7 空白」「p3 未看：時間不夠」「8/09 封面黑框，原產物就有」，以及「12/12 無空白」）、是否本人在場、內容根相對路徑；**不貼** 連接器網址、token、憑證、對話連結、私人稿件內文（改的句子只寫「第幾頁哪一段」）。收據寫在 prod-request 尾端 `## 結果`；開發端 `.tmp/` 的收據不算正式。
 
 #### 收據 1：其餘 5 個 target（經 MCP `build <ID>`）
 
@@ -220,7 +220,7 @@ CONF=~/.config/jcv-live-edit                   # Ops 設定，留內碟（見下
 2. 核 HEAD＝S 後，`replace` 改 `stock-reports/2026-07-20-ase-3711/report.html` 第 N 頁（`.page` 的序號，記下 N）的一句；核 R 的父＝S，記 commit R。
 3. **build 前**核 HEAD＝R（R 之後有任何別人的提交就停，不 build）；`build ase-3711-report`，回 13 個相對路徑、`public_paths` 空；核 B 的父＝R，記 build commit B（訊息 `live-edit: build ase-3711-report`）。
 4. 連接器 `read` 讀回 `report.html` 改過那段，確認是新字。連接器不讀二進位：HA 本機 `open "$ROOT"/stock-reports/2026-07-20-ase-3711/exports/日月光投控-3711-個股完整研究.pdf`（12 頁、第 N 頁看到新字）與**第 N 頁的 PNG** `exports/page-NN.png`（兩位數補零，例如第 2 頁是 `page-02.png`）。
-5. 在**同一個聊天端**經連接器依序回退：**undo B 前**核 HEAD＝B，退後核新提交的父＝B，記為 U1；**undo R 前**核 HEAD＝U1，退後核父＝U1，記為 U2。任何一步不符就停（見第 6 節），不退他人的內容。收據 5 只認連接器 undo；本機 `git revert` 只做事故回退，不能代打勾。
+5. 在**同一個聊天端**經連接器依序回退：**undo B 前**核 HEAD＝B，退後核新提交的父＝B，記為 U1；**undo R 前**核 HEAD＝U1，退後核父＝U1，記為 U2。任何一步不符就停（見第 6 節日常 undo 的「不覆寫別人的改稿」），不退他人的內容。收據 5 只認連接器 undo；本機 `git revert` 只做事故回退，不能代打勾。
 6. 回退後在同一聊天端看連接器 `history`：依序看得到 R、B、U1、U2（兩筆 undo 是新增提交，R、B 都還在）。連接器 `read` 讀回 `report.html` 是改前字；HA 本機再開 PDF 第 N 頁與 `page-NN.png` 確認不再有新字。
 7. HA 本機用實際 commit 核對（命令成功**且**內容無差異才算過；只看 stdout 是空的不算）：
 
@@ -255,7 +255,7 @@ esac
 | Claude.ai |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | ChatGPT |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 
-收據 3、4、5 每格填 OK／NG／未看，commit 欄填完整 SHA；NG、未看要在「結果」寫原因。收據 3＝Claude.ai 列的改稿＋build 欄；收據 4＝ChatGPT 列的改稿＋build 欄；收據 5＝兩列的 undo、diff、讀回、PDF／PNG 回改前四欄都填 OK 才算過；任一欄空白或 NG 就是未過。
+收據 3、4、5：「本人在場」填是／否，「改的頁 N」填 1–12 的數字，commit 欄填完整 SHA（該步沒做填「未驗」），其他格填 OK／NG／未看／未驗；NG、未看要在「結果」寫原因。本人還沒實測的列整列填「未驗」，**不得依 HA 回執、開發端收據或推測補填**。收據 3＝Claude.ai 列的改稿＋build 欄；收據 4＝ChatGPT 列的改稿＋build 欄；收據 5＝兩列的 undo、diff、讀回、PDF／PNG 回改前四欄都填 OK 才算過；任一欄空白或 NG 就是未過。
 
 ### 改 Ops 設定後的回歸（不含換版；換版是第 1 節停手點）
 
@@ -263,17 +263,19 @@ esac
 
 ## 6. 回退
 
-- 停用 build：從 `config.json` 的 `repos.self-media.targets.build` 拿掉 ID（或整個清空），`python3 -B "$APP/deploy.py" check-config "$CONF/config.json"` 要 OK，再 `launchctl kickstart -k gui/$(id -u)/com.jcv.live-edit.mcp` 重載 MCP 服務。要連 adapter 一起撤，另外拿掉 `adapter`，同樣重載 `com.jcv.live-edit.mcp`。router（`com.jcv.live-edit.router`）不涉及自媒體，不用動。
+- 停用 self-media build 會改 Ops 設定並重載共用 MCP，屬 **HA／Ops 的決定與操作**（照 Ops 操作卡），本卡任何停手點都不要求操作員去做。
 - 改壞內容（**日常已核准內容 undo**，本卡可做）：連接器 `undo`／`history`，或 `git -C "$ROOT" revert --no-edit <commit>`；都是新增提交，不改歷史。改稿＋build 要倒著退：先 build，再 replace。
   - **不覆寫別人的改稿**：退之前 `git -C "$ROOT" status --porcelain` 要無輸出；`git -C "$ROOT" log --oneline <commit>..HEAD -- <該 commit 動到的路徑>` 要無輸出（之後沒人再改同檔）。任一有輸出就停，交助理判斷，不 revert、不 checkout、不 reset。
   - revert 衝突時 `git -C "$ROOT" revert --abort` 回到退前，回報，不手動解衝突。
 - **停手點：工具退版、正式內容根重建或復位、根狀態不明時的復工，本卡都不執行。** 本卡沒有自動復位，也不保證能回到哪一版。遇到就：
-  1. 停用 self-media build 並重載 MCP（上面第一點）；不啟動、不重啟任何服務。
+  1. 停手：不再發新的 build，**不重載、不啟動、不重啟任何服務**。
   2. 保全現場：正式根、任何 `.bak-*`／`.failed-*`、`.live-edit-tmp-*`、recovery JSON 與收據都原樣保留，**不 `mv`、不 init、不刪、不 `reset`、不覆寫**。
   3. 只讀記錄：正式根在不在、`git -C "$ROOT" rev-parse HEAD` 與 `status --porcelain` 的輸出（查詢出錯也照記）、停下的原因與第一個錯誤；**不假設已恢復**。
-  4. 交 HA／Ops 另案確認要用哪一份根或備份、它是否含最近改稿、是否可恢復，由 HA 決定何時恢復 build。改稿取回先照第 7 節交助理。
+  4. 交 HA／Ops 另案確認要用哪一份根或備份、它是否含最近改稿、是否可恢復，由 HA 決定何時恢復 build。**HA 確認正式根身分與復位狀態之前，不做第 7 節取稿**，也不把當下根上的稿當成正式最新版交出。
 
 ## 7. 開發端手動取回改稿（只從本機 commit）
+
+**前置條件**：正式根身分與復位狀態要正常（沒有第 6 節停手點未結案、HA 沒有通知根狀態不明）；不確定就停，不取稿，先問 HA。第 5 節回歸的 `verify` 只核起版根提交，不能證明近期改稿都在，不能拿來代替 HA 確認。
 
 本版沒有遠端 `live`。需要把正式環境的改稿帶回開發時，由自媒體助理在 mac-mini 本機從內容 git 取，不推任何遠端。**本卡只把正式版檔案輸出到一個全新、獨占的交接目錄**，不提供直接寫進開發 worktree 的命令；要不要套用、怎麼合併，由該 worktree 的主人比對後自己改並開 PR。
 
@@ -285,12 +287,23 @@ APPROVED='填 init 收據 source_main 的完整 40 碼'
 LIVE_PATH='stock-reports/…/report.html'                  # 要取回的 live 路徑（內容根相對）
 [[ "$APPROVED" =~ ^[0-9a-f]{40}$ ]] || { echo "APPROVED 不是 40 碼"; exit 1; }
 case "$LIVE_PATH" in /*|*..*|"") echo "LIVE_PATH 不合法，停"; exit 1;; esac
+# 確認 refs/live-local/self-media 不存在；任何一項無法確認就停，不 fetch
+SRC_RC=0; STORE=$(git -C "$DEV" config --get extensions.refStorage) || SRC_RC=$?
+case "$SRC_RC:$STORE" in "1:"|"0:files") : ;; *) echo "ref 儲存格式無法確認，停"; exit 1 ;; esac
+abs() { case "$1" in /*) printf '%s' "$1" ;; *) printf '%s/%s' "$DEV" "$1" ;; esac; }
+LOOSE=$(git -C "$DEV" rev-parse --git-path refs/live-local/self-media) || { echo "查 ref 路徑失敗，停"; exit 1; }
+LOOSE=$(abs "$LOOSE")
+{ [ ! -e "$LOOSE" ] && [ ! -L "$LOOSE" ]; } || { echo "ref 檔已存在（可能損壞），停"; exit 1; }
+PACKED=$(git -C "$DEV" rev-parse --git-path packed-refs) || { echo "查 packed-refs 失敗，停"; exit 1; }
+PACKED=$(abs "$PACKED")
+if [ -e "$PACKED" ]; then
+  rc=0; grep -qF ' refs/live-local/self-media' "$PACKED" || rc=$?
+  case $rc in 1) : ;; 0) echo "packed-refs 已有這個 ref，停"; exit 1 ;; *) echo "讀 packed-refs 失敗，停"; exit 1 ;; esac
+fi
+ERR=$(git -C "$DEV" for-each-ref refs/live-local/ 2>&1 >/dev/null) || { echo "for-each-ref 失敗，停"; exit 1; }
+[ -z "$ERR" ] || { echo "refs/live-local/ 有警告（可能有損壞的 ref），停"; exit 1; }
 rc=0; git -C "$DEV" show-ref --verify --quiet refs/live-local/self-media || rc=$?
-case $rc in
-  0) echo "refs/live-local/self-media 已存在，先確認是誰的再處理，停"; exit 1 ;;
-  1) : ;;                                              # 確認不存在
-  *) echo "查 ref 失敗（rc=$rc），停"; exit 1 ;;
-esac
+[ "$rc" = 1 ] || { echo "show-ref 結果不是「不存在」（rc=$rc），停"; exit 1; }
 LIVE_HEAD=$(git -C "$LIVE" rev-parse --verify "live^{commit}") || { echo "讀不到正式 live，停"; exit 1; }
 git -C "$DEV" fetch "$LIVE" "live:refs/live-local/self-media" || { echo "fetch 失敗，停"; exit 1; }
 GOT=$(git -C "$DEV" rev-parse --verify "refs/live-local/self-media^{commit}") || { echo "讀不到本機 ref，停"; exit 1; }
@@ -313,7 +326,7 @@ echo "live=$GOT blob=$OID path=$LIVE_PATH out=$OUT/$LIVE_PATH"     # 交給 work
 ```
 
 - 交接目錄每次用 `mktemp -d` 新建，只放這次取出的檔；不寫進任何開發 worktree、不寫進主 checkout。
-- 任何一步（ref 已存在或查不到、live 讀不到、fetch 或 ref 不一致、diff、路徑不存在、不是普通檔案 blob（目錄、連結、子模組）、讀取或雜湊不符）失敗就停，交接目錄作廢不用。只輸出到交接目錄，不寫正式根、不寫目的 worktree。
+- 任何一步（ref 已存在、ref 狀態無法確認（儲存格式、ref 檔、packed-refs、警告任一不明）、live 讀不到、fetch 或 ref 不一致、diff、路徑不存在、不是普通檔案 blob（目錄、連結、子模組）、讀取或雜湊不符）失敗就停，交接目錄作廢不用。只輸出到交接目錄，不寫正式根、不寫目的 worktree。
 - worktree 主人用 `diff -u <自己的檔> "$OUT/<路徑>"` 比對，自己決定怎麼改；目的檔有未提交修改時由主人先處理，交接方不覆蓋。
 - `diff` 只列映射路徑上的 `modified`、`deleted_in_live`、`added_in_live`（路徑與 main 相同，見 init 收據的對照表）。
 - 不直接 merge 內容 git 的歷史；交接完 `git -C "$DEV" update-ref -d refs/live-local/self-media "$GOT"`（帶舊值，不符就不刪）。
