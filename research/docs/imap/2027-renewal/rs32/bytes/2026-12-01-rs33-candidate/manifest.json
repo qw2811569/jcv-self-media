@@ -70,8 +70,8 @@
     },
     "finOriginalsReadback": {
       "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-financial-originals-readback.json",
-      "sha256": "55dcaea0830b73a0757426c579510f5f0ee279833a1aec7108c9cdda435175cf",
-      "bytes": 78081
+      "sha256": "2d689eba3a31d1ad099bbf75e2c6c0b817e6515de077d997712e0ded87a66242",
+      "bytes": 100470
     },
     "rs52": {
       "path": "research/docs/imap/expired-evidence/rs52/disposition.json",
@@ -115,8 +115,8 @@
     },
     {
       "path": "field-evidence.json",
-      "sha256": "345829cc33912359b3b0b01f692b412abb904710faf16142b30e5ae66e92191e",
-      "bytes": 152235
+      "sha256": "013622d05dbfdbf70232c4753b992864a8c60b4f5b28a7d19614475d403fc558",
+      "bytes": 156545
     },
     {
       "path": "financial-inputs.json",
@@ -130,8 +130,8 @@
     },
     {
       "path": "rs33-merge-log.json",
-      "sha256": "822dc73a6be64c546ce307abf0f07230d4f487aefd04dd72f0114630281954ea",
-      "bytes": 32912
+      "sha256": "1a71acfb865787ace984d443bb893eb510d55ef899a27ddbbb9ec715d4c2fde0",
+      "bytes": 32913
     },
     {
       "path": "rubric-diff.json",

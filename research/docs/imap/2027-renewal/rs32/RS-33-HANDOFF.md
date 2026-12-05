@@ -42,12 +42,12 @@
 | --- | --- | ---: |
 | `judgment.json` | `a13df6209b8d45c0e3662028789fb8fa5402aea3bb3216e085cb793d393e000a` | 77861 |
 | `rubric.json` | `d0818e591691a1a2757cdd201ff1135fac2e53e5845e1e33a779a17280d1127c` | 8441 |
-| `field-evidence.json` | `345829cc33912359b3b0b01f692b412abb904710faf16142b30e5ae66e92191e` | 152235 |
+| `field-evidence.json` | `013622d05dbfdbf70232c4753b992864a8c60b4f5b28a7d19614475d403fc558` | 156545 |
 | `directions-diff.json`（原 c → 本包，20 方向完整 from／to） | `036e663c86491289ef8dd7308e809885d99c4f8ff8be1f1ff9e5d8add5569947` | 214178 |
 | `rubric-diff.json` | `69cc5627cd4f8c43bacd2b969c53c9ed34dc81c23eb32772e2c90f12a2d642dc` | 10601 |
 | `financial-inputs.json` | `13117ff59b9417af3e68be4d80a5119f46995e322c5cd2cdf48990effe2218bc` | 481254 |
-| `rs33-merge-log.json`（併入來源、RS-52 113 筆狀態、RS-55 更正、`ownerRulingsApplied`） | `822dc73a6be64c546ce307abf0f07230d4f487aefd04dd72f0114630281954ea` | 32912 |
-| `manifest.json` | `0155a28c3b1fb00ce63b1c149ce43662fb5c08490f39106174ab49921509ac4d` | 6293 |
+| `rs33-merge-log.json`（併入來源、RS-52 113 筆狀態、RS-55 更正、`ownerRulingsApplied`） | `1a71acfb865787ace984d443bb893eb510d55ef899a27ddbbb9ec715d4c2fde0` | 32913 |
+| `manifest.json` | `643a93e34346fd2d34489ff75883601872d11397fa037fff1fc114dfc9181d23` | 6294 |
 
 `SHA256SUMS` 含以上 8 檔，本身不自我雜湊。表內是 12/06 套用 W-A／F-A 後的值（12/03 的值見 git `0894509e`）；`financial-inputs.json`、`rubric.json`、`rubric-diff.json` 與 r3 相同。bundleId 與目錄名沿用，仍是候選。重建：
 
@@ -254,7 +254,7 @@ Q7-B 期末股本（TWSE `t187ap03_L`）要 2026-12-31（星期四）之後才�
 | F-A：原 20 方向「財」R=2027-03-31，含當日 | 逐欄 `validUntil=min(各必要原件到期日, R)`。必要原件：一般公司 Q2／Q3 合併單季營業利益；2883 Q2／Q3 淨收益與本期淨利（同季兩項共用一份原件）。缺件、讀回未過、指紋不同、已知未解更正、結果早於觀測日都停用 | 不改 financial-inputs 166 欄、2882、EPS／BVPS／估值、其他因子、等級或 gapStatus；「已核為最新版本」本人沒列為必要，不當第四條裁示 |
 | 新例外：原件沒寫期限→到期日視同 R | 只用在上面 20 欄的必要原件；40 份原件都沒寫期限，都取 R | 不外推到沒有 R 的欄位 |
 
-**原件逐筆讀回**：[`read_fin_originals.py`](read_fin_originals.py) 在網路隔離沙箱讀工作樹 SSD 上的本地原件（RS-32 `.tmp/rs32/financial-first/`、第 2 輪 `.tmp/rs33/r2-public-evidence/`），42 個必要事實、40 份原件都通過 SHA、RS-32 wrapper SHA、報表標題、合併口徑與 `extract_fact` 重抽值核對。期限分三態：以本報告為主詞的效期句讀出唯一日期＝明載（記定位與原件 SHA）；全文讀完、沒有這種句子、而且每處「有效期間」等字樣都在前 30 字內找得到合約、證明文件、避險等其他主詞＝已核未載；其餘＝無法確認，該季停用。40 份都是已核未載（2327、3491 的營運總部證明文件、2330／6442 的合約、2344 的避險期間都不算本件期限）。結果存在 [`evidence/2026-12-06-rs33-financial-originals-readback.json`](evidence/2026-12-06-rs33-financial-originals-readback.json)，`build_rs33.py` 只讀這份已提交紀錄；效期、理由與逐季 `documentUntil` 出自同一份推導，缺件或未核的那一季不給來源效期。repo 內沒有任何已知未解的財報更正（`KNOWN_CORRECTIONS_UNRESOLVED` 為空）。2327 在 12/01 兩次重抓逾時，是沒能比對最新版，不是已知更正，依裁示照套 R；這點請審查注意。
+**原件逐筆讀回**：[`read_fin_originals.py`](read_fin_originals.py) 在網路隔離沙箱讀工作樹 SSD 上的本地原件（RS-32 `.tmp/rs32/financial-first/`、第 2 輪 `.tmp/rs33/r2-public-evidence/`），42 個必要事實、40 份原件都通過 SHA、RS-32 wrapper SHA、報表標題、合併口徑與 `extract_fact` 重抽值核對。期限分三態：找以本報告為主詞、帶期限動詞的子句，先剔除發布日、準則生效等固定句型；剩下的候選句若另有主詞（租約、合約、揭露之…）或讀不出唯一日期＝無法確認（該季停用），乾淨且唯一日期＝明載（記定位與原件 SHA，較早就取早）；沒有候選句時，只有 SHA 列在 [`evidence/2026-12-06-rs33-fin-originals-no-term-attestation.json`](evidence/2026-12-06-rs33-fin-originals-no-term-attestation.json) 的原件才算已核未載，未知原件一律無法確認。這份清單綁定本批 40 份原件 SHA：執行者全文掃描沒有候選句，且父端 Codex 7429284c 審查原文（verdict.md 第 19 行，SHA `6db7f708…cbfe`）逐份覆核結論為「40 份均未見財報本身明載效期」。40 份都是已核未載（2327、3491 的營運總部證明文件、2330／6442 的合約、2344 的避險期間不算本件期限）。結果存在 [`evidence/2026-12-06-rs33-financial-originals-readback.json`](evidence/2026-12-06-rs33-financial-originals-readback.json)，`build_rs33.py` 只讀這份已提交紀錄；效期、理由與逐季 `documentUntil` 出自同一份推導，缺件或未核的那一季不給來源效期。repo 內沒有任何已知未解的財報更正（`KNOWN_CORRECTIONS_UNRESOLVED` 為空）。2327 在 12/01 兩次重抓逾時，是沒能比對最新版，不是已知更正，依裁示照套 R；這點請審查注意。
 
 | 方向 | 代表 | 口徑 | 必要事實（期別／指標，原件 SHA 前 12 碼，定位） | 觀測日 | 兩期原件到期（讀回結論） | 採用界限 | 財 `validUntil` |
 | ---: | --- | --- | --- | --- | --- | --- | --- |
@@ -280,6 +280,8 @@ Q7-B 期末股本（TWSE `t187ap03_L`）要 2026-12-31（星期四）之後才�
 | 20 | 3491 昇達科 | 一般營業利益 | 2026Q2 operatingProfit `70aac097a400` `"From20260401To20260630"`；2026Q3 operatingProfit `82385f2fd981` `"From20260701To20260930"` | 2026-11-16 | 2026Q2 2027-03-31（已核未載→R）、2026Q3 2027-03-31（已核未載→R） | R=2027-03-31（含當日） | 2027-03-31 |
 
 **7429284c 審查後修正（Codex 一輪 3 major，minor 依指示不修）**：(1) 提案改照 P4 `f942faaa` `directionChanges` 欄位，P4 原檔 node 實跑對 `0894509e`→本包得 60 項，提案 60 筆逐一精確配對（欄位、整個 from／to、requiredRole claude），未配對 0、重複 0；葉節點明細另存 `decisions/2026-12-06-leaf-diff.json`，不是提案。(2) 期限讀回三態與理由同源，離線副本在 2345 Q2 原件加明載 `2027-02-15` 時，欄位、理由、逐季推導都取 2027-02-15。(3) 缺件或錯配的季度不留 R，另一季有證保留。修前用 7429284c 的程式跑同一組新測試：6 項中 4 失敗、2 錯誤；修後全過。manifest `/notProven` 舊摘要（minor）未改。
+
+**904af81 父端定點反例後補修（只補 major 2）**：「本財務報告揭露之租約有效至 2027-02-15」修前被當本報告明載期限，修後判無法確認、該季與欄位停用；「本財務報告僅適用至 2027 年 2 月 15 日止」修前被當未載、可能展延到 R，修後判明載 2027-02-15 並取早。兩例都從原件 bytes 跑到欄位、理由與逐季推導驗收；用 904af81 的程式跑同三項：2 失敗、1 錯誤，修後全過。配對與缺件兩項未再改。
 
 **兩道 gate 前後（同一命令、40628ac9 pin、Ajv 8.20.0、網路隔離沙箱）**：RS-42 1379→1279（SCHEMA 370→350、VALIDITY 418→338，其餘不變），P4 AJV 773→753，rubric 前後都 PASS；兩道 exit 都是 1。少掉的 100 處／20 個錯全是財效期；新增 0 處。首錯前後都是 `/directions/0/factors/轉/validUntil`（W-A 正確保留）。剩下的拒收：轉／缺／漲沒有本輪原件 468、financial-inputs「待核／PENDING」標記 320、RS-54 轉有值無效期 18（含 3231）、估值 282、催化 171、標題 20。
 

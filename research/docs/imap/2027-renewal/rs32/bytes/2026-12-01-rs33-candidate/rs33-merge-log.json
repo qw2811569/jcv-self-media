@@ -20,8 +20,8 @@
     },
     "finOriginalsReadback": {
       "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-financial-originals-readback.json",
-      "sha256": "55dcaea0830b73a0757426c579510f5f0ee279833a1aec7108c9cdda435175cf",
-      "bytes": 78081
+      "sha256": "2d689eba3a31d1ad099bbf75e2c6c0b817e6515de077d997712e0ded87a66242",
+      "bytes": 100470
     },
     "rs52": {
       "path": "research/docs/imap/expired-evidence/rs52/disposition.json",

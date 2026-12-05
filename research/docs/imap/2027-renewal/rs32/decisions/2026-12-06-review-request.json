@@ -4,8 +4,8 @@
   "bundle": {
     "judgmentSha256": "a13df6209b8d45c0e3662028789fb8fa5402aea3bb3216e085cb793d393e000a",
     "judgmentBytes": 77861,
-    "sha256sumsSha256": "1474f5dcf66e73f083358cb6de68f8d2fb9177379c2085a5f675d9e62c72aa59",
-    "fieldEvidenceSha256": "345829cc33912359b3b0b01f692b412abb904710faf16142b30e5ae66e92191e"
+    "sha256sumsSha256": "41b9d0dc8c5e30eece2873bc2f1825f429ef7b6437b090cb8058ea1f2219df7a",
+    "fieldEvidenceSha256": "013622d05dbfdbf70232c4753b992864a8c60b4f5b28a7d19614475d403fc558"
   },
   "proposals": {
     "path": "research/docs/imap/2027-renewal/rs32/decisions/2026-12-06-proposals.json",
@@ -557,7 +557,7 @@
           "value": "33447284000",
           "localPath": ".tmp/rs32/financial-first/financial-3231-2026Q2-1.html",
           "validityStatus": "confirmed-absent",
-          "validityBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣"
+          "validityBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
         },
         {
           "metric": "operatingProfit",
@@ -567,7 +567,7 @@
           "value": "48671931000",
           "localPath": ".tmp/rs32/financial-first/financial-3231-2026Q3-1.html",
           "validityStatus": "confirmed-absent",
-          "validityBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣"
+          "validityBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
         }
       ],
       "observedAt": "2026-11-16",
@@ -600,7 +600,7 @@
           "value": "14331320000",
           "localPath": ".tmp/rs32/financial-first/financial-2345-2026Q2-1.html",
           "validityStatus": "confirmed-absent",
-          "validityBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣"
+          "validityBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
         },
         {
           "metric": "operatingProfit",
@@ -610,7 +610,7 @@
           "value": "16121935000",
           "localPath": ".tmp/rs32/financial-first/financial-2345-2026Q3-1.html",
           "validityStatus": "confirmed-absent",
-          "validityBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣"
+          "validityBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
         }
       ],
       "observedAt": "2026-11-16",
@@ -643,7 +643,7 @@
           "value": "13477619000",
           "localPath": ".tmp/rs32/financial-first/financial-3017-2026Q2-1.html",
           "validityStatus": "confirmed-absent",
-          "validityBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣"
+          "validityBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
         },
         {
           "metric": "operatingProfit",
@@ -653,7 +653,7 @@
           "value": "16855545000",
           "localPath": ".tmp/rs32/financial-first/financial-3017-2026Q3-1.html",
           "validityStatus": "confirmed-absent",
-          "validityBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣"
+          "validityBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
         }
       ],
       "observedAt": "2026-11-16",
@@ -686,7 +686,7 @@
           "value": "28979336000",
           "localPath": ".tmp/rs32/financial-first/financial-2344-2026Q2-1.html",
           "validityStatus": "confirmed-absent",
-          "validityBasis": "全文讀完，沒有以本報告為主詞的效期或失效句；另 1 處效期字樣的主詞是避險，不是本件效期"
+          "validityBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
         },
         {
           "metric": "operatingProfit",
@@ -696,7 +696,7 @@
           "value": "43783669000",
           "localPath": ".tmp/rs32/financial-first/financial-2344-2026Q3-1.html",
           "validityStatus": "confirmed-absent",
-          "validityBasis": "全文讀完，沒有以本報告為主詞的效期或失效句；另 1 處效期字樣的主詞是避險，不是本件效期"
+          "validityBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
         }
       ],
       "observedAt": "2026-11-16",
@@ -729,7 +729,7 @@
           "value": "1848093000",
           "localPath": ".tmp/rs32/financial-first/financial-6213-2026Q2-1.html",
           "validityStatus": "confirmed-absent",
-          "validityBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣"
+          "validityBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
         },
         {
           "metric": "operatingProfit",
@@ -739,7 +739,7 @@
           "value": "4334465000",
           "localPath": ".tmp/rs32/financial-first/financial-6213-2026Q3-1.html",
           "validityStatus": "confirmed-absent",
-          "validityBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣"
+          "validityBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
         }
       ],
       "observedAt": "2026-11-16",
@@ -772,7 +772,7 @@
           "value": "1179950000",
           "localPath": ".tmp/rs32/financial-first/financial-6442-2026Q2-1.html",
           "validityStatus": "confirmed-absent",
-          "validityBasis": "全文讀完，沒有以本報告為主詞的效期或失效句；另 1 處效期字樣的主詞是合約，不是本件效期"
+          "validityBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
         },
         {
           "metric": "operatingProfit",
@@ -782,7 +782,7 @@
           "value": "1596057000",
           "localPath": ".tmp/rs32/financial-first/financial-6442-2026Q3-1.html",
           "validityStatus": "confirmed-absent",
-          "validityBasis": "全文讀完，沒有以本報告為主詞的效期或失效句；另 2 處效期字樣的主詞是合約，不是本件效期"
+          "validityBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
         }
       ],
       "observedAt": "2026-11-16",
@@ -815,7 +815,7 @@
           "value": "1646681000",
           "localPath": ".tmp/rs32/financial-first/financial-3661-2026Q2-1.html",
           "validityStatus": "confirmed-absent",
-          "validityBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣"
+          "validityBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
         },
         {
           "metric": "operatingProfit",
@@ -825,7 +825,7 @@
           "value": "3629312000",
           "localPath": ".tmp/rs32/financial-first/financial-3661-2026Q3-1.html",
           "validityStatus": "confirmed-absent",
-          "validityBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣"
+          "validityBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
         }
       ],
       "observedAt": "2026-11-16",
@@ -858,7 +858,7 @@
           "value": "1310750000",
           "localPath": ".tmp/rs32/financial-first/financial-6781-2026Q2-1.html",
           "validityStatus": "confirmed-absent",
-          "validityBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣"
+          "validityBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
         },
         {
           "metric": "operatingProfit",
@@ -868,7 +868,7 @@
           "value": "1285156000",
           "localPath": ".tmp/rs32/financial-first/financial-6781-2026Q3-1.html",
           "validityStatus": "confirmed-absent",
-          "validityBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣"
+          "validityBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
         }
       ],
       "observedAt": "2026-11-16",
@@ -901,7 +901,7 @@
           "value": "603658000",
           "localPath": ".tmp/rs32/financial-first/financial-1560-2026Q2-1.html",
           "validityStatus": "confirmed-absent",
-          "validityBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣"
+          "validityBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
         },
         {
           "metric": "operatingProfit",
@@ -911,7 +911,7 @@
           "value": "726235000",
           "localPath": ".tmp/rs32/financial-first/financial-1560-2026Q3-1.html",
           "validityStatus": "confirmed-absent",
-          "validityBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣"
+          "validityBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
         }
       ],
       "observedAt": "2026-11-16",
@@ -944,7 +944,7 @@
           "value": "766602651000",
           "localPath": ".tmp/rs32/financial-first/financial-2330-2026Q2-1.html",
           "validityStatus": "confirmed-absent",
-          "validityBasis": "全文讀完，沒有以本報告為主詞的效期或失效句；另 1 處效期字樣的主詞是合約，不是本件效期"
+          "validityBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
         },
         {
           "metric": "operatingProfit",
@@ -954,7 +954,7 @@
           "value": "876445164000",
           "localPath": ".tmp/rs32/financial-first/financial-2330-2026Q3-1.html",
           "validityStatus": "confirmed-absent",
-          "validityBasis": "全文讀完，沒有以本報告為主詞的效期或失效句；另 1 處效期字樣的主詞是合約，不是本件效期"
+          "validityBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
         }
       ],
       "observedAt": "2026-11-16",
@@ -987,7 +987,7 @@
           "value": "6651152000",
           "localPath": ".tmp/rs32/financial-first/financial-3037-2026Q2-1.html",
           "validityStatus": "confirmed-absent",
-          "validityBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣"
+          "validityBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
         },
         {
           "metric": "operatingProfit",
@@ -997,7 +997,7 @@
           "value": "10527733000",
           "localPath": ".tmp/rs32/financial-first/financial-3037-2026Q3-1.html",
           "validityStatus": "confirmed-absent",
-          "validityBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣"
+          "validityBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
         }
       ],
       "observedAt": "2026-11-16",
@@ -1030,7 +1030,7 @@
           "value": "1206081000",
           "localPath": ".tmp/rs32/financial-first/financial-1519-2026Q2-1.html",
           "validityStatus": "confirmed-absent",
-          "validityBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣"
+          "validityBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
         },
         {
           "metric": "operatingProfit",
@@ -1040,7 +1040,7 @@
           "value": "1798799000",
           "localPath": ".tmp/rs32/financial-first/financial-1519-2026Q3-1.html",
           "validityStatus": "confirmed-absent",
-          "validityBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣"
+          "validityBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
         }
       ],
       "observedAt": "2026-11-16",
@@ -1073,7 +1073,7 @@
           "value": "5205062000",
           "localPath": ".tmp/rs32/financial-first/financial-2404-2026Q2-1.html",
           "validityStatus": "confirmed-absent",
-          "validityBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣"
+          "validityBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
         },
         {
           "metric": "operatingProfit",
@@ -1083,7 +1083,7 @@
           "value": "6081326000",
           "localPath": ".tmp/rs32/financial-first/financial-2404-2026Q3-1.html",
           "validityStatus": "confirmed-absent",
-          "validityBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣"
+          "validityBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
         }
       ],
       "observedAt": "2026-11-16",
@@ -1116,7 +1116,7 @@
           "value": "11748714000",
           "localPath": ".tmp/rs32/financial-first/financial-2327-2026Q2-1.html",
           "validityStatus": "confirmed-absent",
-          "validityBasis": "全文讀完，沒有以本報告為主詞的效期或失效句；另 2 處效期字樣的主詞是文件，不是本件效期"
+          "validityBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
         },
         {
           "metric": "operatingProfit",
@@ -1126,7 +1126,7 @@
           "value": "14602894000",
           "localPath": ".tmp/rs32/financial-first/financial-2327-2026Q3-1.html",
           "validityStatus": "confirmed-absent",
-          "validityBasis": "全文讀完，沒有以本報告為主詞的效期或失效句；另 2 處效期字樣的主詞是文件，不是本件效期"
+          "validityBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
         }
       ],
       "observedAt": "2026-11-16",
@@ -1159,7 +1159,7 @@
           "value": "3155413000",
           "localPath": ".tmp/rs32/financial-first/financial-6446-2026Q2-1.html",
           "validityStatus": "confirmed-absent",
-          "validityBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣"
+          "validityBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
         },
         {
           "metric": "operatingProfit",
@@ -1169,7 +1169,7 @@
           "value": "3128958000",
           "localPath": ".tmp/rs32/financial-first/financial-6446-2026Q3-1.html",
           "validityStatus": "confirmed-absent",
-          "validityBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣"
+          "validityBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
         }
       ],
       "observedAt": "2026-11-16",
@@ -1202,7 +1202,7 @@
           "value": "38453989000",
           "localPath": ".tmp/rs32/financial-first/financial-2883-2026Q2-1.html",
           "validityStatus": "confirmed-absent",
-          "validityBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣"
+          "validityBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
         },
         {
           "metric": "netProfit",
@@ -1212,7 +1212,7 @@
           "value": "16755995000",
           "localPath": ".tmp/rs32/financial-first/financial-2883-2026Q2-1.html",
           "validityStatus": "confirmed-absent",
-          "validityBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣"
+          "validityBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
         },
         {
           "metric": "netRevenue",
@@ -1222,7 +1222,7 @@
           "value": "29781104000",
           "localPath": ".tmp/rs33/r2-public-evidence/mops-2883-2026Q3.body",
           "validityStatus": "confirmed-absent",
-          "validityBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣"
+          "validityBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
         },
         {
           "metric": "netProfit",
@@ -1232,7 +1232,7 @@
           "value": "10492417000",
           "localPath": ".tmp/rs33/r2-public-evidence/mops-2883-2026Q3.body",
           "validityStatus": "confirmed-absent",
-          "validityBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣"
+          "validityBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
         }
       ],
       "observedAt": "2026-12-01",
@@ -1265,7 +1265,7 @@
           "value": "507284000",
           "localPath": ".tmp/rs32/financial-first/financial-3029-2026Q2-1.html",
           "validityStatus": "confirmed-absent",
-          "validityBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣"
+          "validityBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
         },
         {
           "metric": "operatingProfit",
@@ -1275,7 +1275,7 @@
           "value": "513358000",
           "localPath": ".tmp/rs32/financial-first/financial-3029-2026Q3-1.html",
           "validityStatus": "confirmed-absent",
-          "validityBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣"
+          "validityBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
         }
       ],
       "observedAt": "2026-11-16",
@@ -1308,7 +1308,7 @@
           "value": "379307000",
           "localPath": ".tmp/rs32/financial-first/financial-6782-2026Q2-1.html",
           "validityStatus": "confirmed-absent",
-          "validityBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣"
+          "validityBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
         },
         {
           "metric": "operatingProfit",
@@ -1318,7 +1318,7 @@
           "value": "400603000",
           "localPath": ".tmp/rs32/financial-first/financial-6782-2026Q3-1.html",
           "validityStatus": "confirmed-absent",
-          "validityBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣"
+          "validityBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
         }
       ],
       "observedAt": "2026-11-16",
@@ -1351,7 +1351,7 @@
           "value": "11357281000",
           "localPath": ".tmp/rs32/financial-first/financial-1303-2026Q2-1.html",
           "validityStatus": "confirmed-absent",
-          "validityBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣"
+          "validityBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
         },
         {
           "metric": "operatingProfit",
@@ -1361,7 +1361,7 @@
           "value": "18291183000",
           "localPath": ".tmp/rs32/financial-first/financial-1303-2026Q3-1.html",
           "validityStatus": "confirmed-absent",
-          "validityBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣"
+          "validityBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
         }
       ],
       "observedAt": "2026-11-16",
@@ -1394,7 +1394,7 @@
           "value": "241443000",
           "localPath": ".tmp/rs32/financial-first/financial-3491-2026Q2-1.html",
           "validityStatus": "confirmed-absent",
-          "validityBasis": "全文讀完，沒有以本報告為主詞的效期或失效句；另 2 處效期字樣的主詞是認定，不是本件效期"
+          "validityBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
         },
         {
           "metric": "operatingProfit",
@@ -1404,7 +1404,7 @@
           "value": "195445000",
           "localPath": ".tmp/rs32/financial-first/financial-3491-2026Q3-1.html",
           "validityStatus": "confirmed-absent",
-          "validityBasis": "全文讀完，沒有以本報告為主詞的效期或失效句；另 2 處效期字樣的主詞是認定，不是本件效期"
+          "validityBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
         }
       ],
       "observedAt": "2026-11-16",

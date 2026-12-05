@@ -33,10 +33,15 @@
       "candidateValue": "33447284000",
       "validityStatus": "confirmed-absent",
       "statedValidUntil": null,
-      "statedValidUntilBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣",
+      "attestation": {
+        "file": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-fin-originals-no-term-attestation.json",
+        "sha256": "c513fc0bcd7d8d12761e16b31e4acf688cfaf1fa822fbfcbe6ff1e2aee7f8bae",
+        "basis": "全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
+      },
+      "statedValidUntilBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」",
       "scannedChars": 107596,
       "completeDocument": true,
-      "selfTermHits": [],
+      "termClauses": [],
       "otherTermPhrases": [],
       "problems": [],
       "verified": true
@@ -72,10 +77,15 @@
       "candidateValue": "48671931000",
       "validityStatus": "confirmed-absent",
       "statedValidUntil": null,
-      "statedValidUntilBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣",
+      "attestation": {
+        "file": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-fin-originals-no-term-attestation.json",
+        "sha256": "0d0fb44a4a1a01ceaceede18db1484d96bac6e011f39246fcd0bf4e2c6184d26",
+        "basis": "全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
+      },
+      "statedValidUntilBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」",
       "scannedChars": 109300,
       "completeDocument": true,
-      "selfTermHits": [],
+      "termClauses": [],
       "otherTermPhrases": [],
       "problems": [],
       "verified": true
@@ -111,10 +121,15 @@
       "candidateValue": "14331320000",
       "validityStatus": "confirmed-absent",
       "statedValidUntil": null,
-      "statedValidUntilBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣",
+      "attestation": {
+        "file": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-fin-originals-no-term-attestation.json",
+        "sha256": "b20d15c237ead1407318de1bbc766bef047965d797b0ff8a31144788ae12cb33",
+        "basis": "全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
+      },
+      "statedValidUntilBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」",
       "scannedChars": 65512,
       "completeDocument": true,
-      "selfTermHits": [],
+      "termClauses": [],
       "otherTermPhrases": [],
       "problems": [],
       "verified": true
@@ -150,10 +165,15 @@
       "candidateValue": "16121935000",
       "validityStatus": "confirmed-absent",
       "statedValidUntil": null,
-      "statedValidUntilBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣",
+      "attestation": {
+        "file": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-fin-originals-no-term-attestation.json",
+        "sha256": "e2de69d5fbf6bcee92bb07bbe964c389c610b601b90aea4bc7528a988d3369f1",
+        "basis": "全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
+      },
+      "statedValidUntilBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」",
       "scannedChars": 67341,
       "completeDocument": true,
-      "selfTermHits": [],
+      "termClauses": [],
       "otherTermPhrases": [],
       "problems": [],
       "verified": true
@@ -189,10 +209,15 @@
       "candidateValue": "13477619000",
       "validityStatus": "confirmed-absent",
       "statedValidUntil": null,
-      "statedValidUntilBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣",
+      "attestation": {
+        "file": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-fin-originals-no-term-attestation.json",
+        "sha256": "d8c0068b9ec25bc8db1863c9c7a127de87d958a303f734bec16272ef1510d4a2",
+        "basis": "全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
+      },
+      "statedValidUntilBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」",
       "scannedChars": 75069,
       "completeDocument": true,
-      "selfTermHits": [],
+      "termClauses": [],
       "otherTermPhrases": [],
       "problems": [],
       "verified": true
@@ -228,10 +253,15 @@
       "candidateValue": "16855545000",
       "validityStatus": "confirmed-absent",
       "statedValidUntil": null,
-      "statedValidUntilBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣",
+      "attestation": {
+        "file": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-fin-originals-no-term-attestation.json",
+        "sha256": "48e94c5277161fb5282eee228ee0b57c4ed2733ca818ae3ad50378bc8082f1bb",
+        "basis": "全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
+      },
+      "statedValidUntilBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」",
       "scannedChars": 75914,
       "completeDocument": true,
-      "selfTermHits": [],
+      "termClauses": [],
       "otherTermPhrases": [],
       "problems": [],
       "verified": true
@@ -267,15 +297,19 @@
       "candidateValue": "28979336000",
       "validityStatus": "confirmed-absent",
       "statedValidUntil": null,
-      "statedValidUntilBasis": "全文讀完，沒有以本報告為主詞的效期或失效句；另 1 處效期字樣的主詞是避險，不是本件效期",
+      "attestation": {
+        "file": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-fin-originals-no-term-attestation.json",
+        "sha256": "b7bd3f7dd6091f4adc8549ee9c2cc3c92bbc09b7be9f6da777769310546e8e61",
+        "basis": "全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
+      },
+      "statedValidUntilBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」",
       "scannedChars": 71331,
       "completeDocument": true,
-      "selfTermHits": [],
+      "termClauses": [],
       "otherTermPhrases": [
         {
           "at": 54759,
-          "text": "險會計，此包括避險工具已到期、出售、解約或行使。先 前於避險有效期間已認列於其他綜合損益之金額，於預期交易 發生前仍列於權益，當",
-          "subject": "避險"
+          "text": "險會計，此包括避險工具已到期、出售、解約或行使。先 前於避險有效期間已認列於其他綜合損益之金額，於預期交易 發生前仍列於權益，當"
         }
       ],
       "problems": [],
@@ -312,15 +346,19 @@
       "candidateValue": "43783669000",
       "validityStatus": "confirmed-absent",
       "statedValidUntil": null,
-      "statedValidUntilBasis": "全文讀完，沒有以本報告為主詞的效期或失效句；另 1 處效期字樣的主詞是避險，不是本件效期",
+      "attestation": {
+        "file": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-fin-originals-no-term-attestation.json",
+        "sha256": "cdb1cbe91a50ff3f3f9cd2e0400ad688abab47264f90a787ebf199de3a9cda34",
+        "basis": "全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
+      },
+      "statedValidUntilBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」",
       "scannedChars": 72109,
       "completeDocument": true,
-      "selfTermHits": [],
+      "termClauses": [],
       "otherTermPhrases": [
         {
           "at": 54586,
-          "text": "險會計，此包括避險工具已到期、出售、解約或行使。先 前於避險有效期間已認列於其他綜合損益之金額，於預期交易 發生前仍列於權益，當",
-          "subject": "避險"
+          "text": "險會計，此包括避險工具已到期、出售、解約或行使。先 前於避險有效期間已認列於其他綜合損益之金額，於預期交易 發生前仍列於權益，當"
         }
       ],
       "problems": [],
@@ -357,10 +395,15 @@
       "candidateValue": "1848093000",
       "validityStatus": "confirmed-absent",
       "statedValidUntil": null,
-      "statedValidUntilBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣",
+      "attestation": {
+        "file": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-fin-originals-no-term-attestation.json",
+        "sha256": "69c85e8452ec87118a9d721276807c42a001765a1e97faa76da5b02cb587122a",
+        "basis": "全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
+      },
+      "statedValidUntilBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」",
       "scannedChars": 56350,
       "completeDocument": true,
-      "selfTermHits": [],
+      "termClauses": [],
       "otherTermPhrases": [],
       "problems": [],
       "verified": true
@@ -396,10 +439,15 @@
       "candidateValue": "4334465000",
       "validityStatus": "confirmed-absent",
       "statedValidUntil": null,
-      "statedValidUntilBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣",
+      "attestation": {
+        "file": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-fin-originals-no-term-attestation.json",
+        "sha256": "65413f43c45d6ba0b78c9146e6d892e96202f5cdafd7de731af84441e9a00d1e",
+        "basis": "全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
+      },
+      "statedValidUntilBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」",
       "scannedChars": 56863,
       "completeDocument": true,
-      "selfTermHits": [],
+      "termClauses": [],
       "otherTermPhrases": [],
       "problems": [],
       "verified": true
@@ -435,15 +483,19 @@
       "candidateValue": "1179950000",
       "validityStatus": "confirmed-absent",
       "statedValidUntil": null,
-      "statedValidUntilBasis": "全文讀完，沒有以本報告為主詞的效期或失效句；另 1 處效期字樣的主詞是合約，不是本件效期",
+      "attestation": {
+        "file": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-fin-originals-no-term-attestation.json",
+        "sha256": "df0dfad3253bbbe96a43ab179f53709115d9bfc59d7cfd3eeda3297be24426c2",
+        "basis": "全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
+      },
+      "statedValidUntilBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」",
       "scannedChars": 63741,
       "completeDocument": true,
-      "selfTermHits": [],
+      "termClauses": [],
       "otherTermPhrases": [
         {
           "at": 56803,
-          "text": "協助本公司銷售特定 產品，本公司依約定比率支付佣金費用，合約有效期間至116年3月 31日止。 重大之期後事項 無此情事。 應收",
-          "subject": "合約"
+          "text": "協助本公司銷售特定 產品，本公司依約定比率支付佣金費用，合約有效期間至116年3月 31日止。 重大之期後事項 無此情事。 應收"
         }
       ],
       "problems": [],
@@ -480,20 +532,23 @@
       "candidateValue": "1596057000",
       "validityStatus": "confirmed-absent",
       "statedValidUntil": null,
-      "statedValidUntilBasis": "全文讀完，沒有以本報告為主詞的效期或失效句；另 2 處效期字樣的主詞是合約，不是本件效期",
+      "attestation": {
+        "file": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-fin-originals-no-term-attestation.json",
+        "sha256": "25cf746d4795fd3392b9e0ede03a56def90c5278a6801ee46a533ceeb6274ebb",
+        "basis": "全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
+      },
+      "statedValidUntilBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」",
       "scannedChars": 64646,
       "completeDocument": true,
-      "selfTermHits": [],
+      "termClauses": [],
       "otherTermPhrases": [
         {
           "at": 57352,
-          "text": "協助本公司銷售特定 產品，本公司依約定比率支付佣金費用，合約有效期間至116年3月 31日止。並於115年1月1日續簽服務合約，",
-          "subject": "合約"
+          "text": "協助本公司銷售特定 產品，本公司依約定比率支付佣金費用，合約有效期間至116年3月 31日止。並於115年1月1日續簽服務合約，"
         },
         {
           "at": 57388,
-          "text": "16年3月 31日止。並於115年1月1日續簽服務合約，合約有效期間自115年1 月1日至117年12月31日止。 重大之期後事",
-          "subject": "合約"
+          "text": "16年3月 31日止。並於115年1月1日續簽服務合約，合約有效期間自115年1 月1日至117年12月31日止。 重大之期後事"
         }
       ],
       "problems": [],
@@ -530,10 +585,15 @@
       "candidateValue": "1646681000",
       "validityStatus": "confirmed-absent",
       "statedValidUntil": null,
-      "statedValidUntilBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣",
+      "attestation": {
+        "file": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-fin-originals-no-term-attestation.json",
+        "sha256": "3a1078e027628bff9465e3b27249b75ffeb849f8c7b63dcf1042bf32f3f57ce7",
+        "basis": "全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
+      },
+      "statedValidUntilBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」",
       "scannedChars": 71879,
       "completeDocument": true,
-      "selfTermHits": [],
+      "termClauses": [],
       "otherTermPhrases": [],
       "problems": [],
       "verified": true
@@ -569,10 +629,15 @@
       "candidateValue": "3629312000",
       "validityStatus": "confirmed-absent",
       "statedValidUntil": null,
-      "statedValidUntilBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣",
+      "attestation": {
+        "file": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-fin-originals-no-term-attestation.json",
+        "sha256": "dd862680c4ed6de750dd5609fdd90610cf234f8491f6e376a56e860d07ffd33b",
+        "basis": "全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
+      },
+      "statedValidUntilBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」",
       "scannedChars": 62707,
       "completeDocument": true,
-      "selfTermHits": [],
+      "termClauses": [],
       "otherTermPhrases": [],
       "problems": [],
       "verified": true
@@ -608,10 +673,15 @@
       "candidateValue": "1310750000",
       "validityStatus": "confirmed-absent",
       "statedValidUntil": null,
-      "statedValidUntilBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣",
+      "attestation": {
+        "file": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-fin-originals-no-term-attestation.json",
+        "sha256": "af79f58b03be5f23481a2227e445e2f7599ce4496612e75f02de437cfd2dcdfd",
+        "basis": "全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
+      },
+      "statedValidUntilBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」",
       "scannedChars": 59888,
       "completeDocument": true,
-      "selfTermHits": [],
+      "termClauses": [],
       "otherTermPhrases": [],
       "problems": [],
       "verified": true
@@ -647,10 +717,15 @@
       "candidateValue": "1285156000",
       "validityStatus": "confirmed-absent",
       "statedValidUntil": null,
-      "statedValidUntilBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣",
+      "attestation": {
+        "file": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-fin-originals-no-term-attestation.json",
+        "sha256": "3150f953c3ec6e4db8f6e017ec7f5a495ad830d46f1cb85ca1c87741ab3fce3d",
+        "basis": "全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
+      },
+      "statedValidUntilBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」",
       "scannedChars": 60716,
       "completeDocument": true,
-      "selfTermHits": [],
+      "termClauses": [],
       "otherTermPhrases": [],
       "problems": [],
       "verified": true
@@ -686,10 +761,15 @@
       "candidateValue": "603658000",
       "validityStatus": "confirmed-absent",
       "statedValidUntil": null,
-      "statedValidUntilBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣",
+      "attestation": {
+        "file": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-fin-originals-no-term-attestation.json",
+        "sha256": "f89122ec0bd8284f088807a77efcd6403f70763bf1a2b1d90c969426d875d0a9",
+        "basis": "全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
+      },
+      "statedValidUntilBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」",
       "scannedChars": 59693,
       "completeDocument": true,
-      "selfTermHits": [],
+      "termClauses": [],
       "otherTermPhrases": [],
       "problems": [],
       "verified": true
@@ -725,10 +805,15 @@
       "candidateValue": "726235000",
       "validityStatus": "confirmed-absent",
       "statedValidUntil": null,
-      "statedValidUntilBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣",
+      "attestation": {
+        "file": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-fin-originals-no-term-attestation.json",
+        "sha256": "53308f8a98490efa4e7e42f441484f9514755d0c7a3dbc34825c7615f4803926",
+        "basis": "全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
+      },
+      "statedValidUntilBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」",
       "scannedChars": 59692,
       "completeDocument": true,
-      "selfTermHits": [],
+      "termClauses": [],
       "otherTermPhrases": [],
       "problems": [],
       "verified": true
@@ -764,15 +849,19 @@
       "candidateValue": "766602651000",
       "validityStatus": "confirmed-absent",
       "statedValidUntil": null,
-      "statedValidUntilBasis": "全文讀完，沒有以本報告為主詞的效期或失效句；另 1 處效期字樣的主詞是合約，不是本件效期",
+      "attestation": {
+        "file": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-fin-originals-no-term-attestation.json",
+        "sha256": "5deed6203d9fc3be63d75f9e30da3eda725a37e681b74aa3bade32d382f15749",
+        "basis": "全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
+      },
+      "statedValidUntilBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」",
       "scannedChars": 71961,
       "completeDocument": true,
-      "selfTermHits": [],
+      "termClauses": [],
       "otherTermPhrases": [
         {
           "at": 62026,
-          "text": "，得支付對價後使用台積公司百分之三十五為上限之產能。 本合約有效期間自76年1月1日起算共5年，除非任一方於合約到期前一 年通知",
-          "subject": "合約"
+          "text": "，得支付對價後使用台積公司百分之三十五為上限之產能。 本合約有效期間自76年1月1日起算共5年，除非任一方於合約到期前一 年通知"
         }
       ],
       "problems": [],
@@ -809,15 +898,19 @@
       "candidateValue": "876445164000",
       "validityStatus": "confirmed-absent",
       "statedValidUntil": null,
-      "statedValidUntilBasis": "全文讀完，沒有以本報告為主詞的效期或失效句；另 1 處效期字樣的主詞是合約，不是本件效期",
+      "attestation": {
+        "file": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-fin-originals-no-term-attestation.json",
+        "sha256": "78a7c45d3d3d8dd2bd4fc2d36ad196ba307ec979a31a651f5a239d38e5480bd2",
+        "basis": "全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
+      },
+      "statedValidUntilBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」",
       "scannedChars": 71933,
       "completeDocument": true,
-      "selfTermHits": [],
+      "termClauses": [],
       "otherTermPhrases": [
         {
           "at": 62008,
-          "text": "，得支付對價後使用台積公司百分之三十五為上限之產能。 本合約有效期間自76年1月1日起算共5年，除非任一方於合約到期前一 年通知",
-          "subject": "合約"
+          "text": "，得支付對價後使用台積公司百分之三十五為上限之產能。 本合約有效期間自76年1月1日起算共5年，除非任一方於合約到期前一 年通知"
         }
       ],
       "problems": [],
@@ -854,10 +947,15 @@
       "candidateValue": "6651152000",
       "validityStatus": "confirmed-absent",
       "statedValidUntil": null,
-      "statedValidUntilBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣",
+      "attestation": {
+        "file": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-fin-originals-no-term-attestation.json",
+        "sha256": "d4b6ce9c0fd6230b251ee54520914e4bb1850ef9b076a72b745826e8fce5acc4",
+        "basis": "全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
+      },
+      "statedValidUntilBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」",
       "scannedChars": 85965,
       "completeDocument": true,
-      "selfTermHits": [],
+      "termClauses": [],
       "otherTermPhrases": [],
       "problems": [],
       "verified": true
@@ -893,10 +991,15 @@
       "candidateValue": "10527733000",
       "validityStatus": "confirmed-absent",
       "statedValidUntil": null,
-      "statedValidUntilBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣",
+      "attestation": {
+        "file": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-fin-originals-no-term-attestation.json",
+        "sha256": "f4fb0a2d057f0b41aa7a80ea3bc849666c6df4cbc726aebb1b5fddebf9512aef",
+        "basis": "全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
+      },
+      "statedValidUntilBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」",
       "scannedChars": 87409,
       "completeDocument": true,
-      "selfTermHits": [],
+      "termClauses": [],
       "otherTermPhrases": [],
       "problems": [],
       "verified": true
@@ -932,10 +1035,15 @@
       "candidateValue": "1206081000",
       "validityStatus": "confirmed-absent",
       "statedValidUntil": null,
-      "statedValidUntilBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣",
+      "attestation": {
+        "file": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-fin-originals-no-term-attestation.json",
+        "sha256": "80d0ad5c72905479c9c04f13636f097bcefed4027938ed6d19c593b44a209352",
+        "basis": "全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
+      },
+      "statedValidUntilBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」",
       "scannedChars": 58633,
       "completeDocument": true,
-      "selfTermHits": [],
+      "termClauses": [],
       "otherTermPhrases": [],
       "problems": [],
       "verified": true
@@ -971,10 +1079,15 @@
       "candidateValue": "1798799000",
       "validityStatus": "confirmed-absent",
       "statedValidUntil": null,
-      "statedValidUntilBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣",
+      "attestation": {
+        "file": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-fin-originals-no-term-attestation.json",
+        "sha256": "7de9d570dfdbfdfd692bcb4123b830acfda8e6d4a60f773753a779681f776e13",
+        "basis": "全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
+      },
+      "statedValidUntilBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」",
       "scannedChars": 58978,
       "completeDocument": true,
-      "selfTermHits": [],
+      "termClauses": [],
       "otherTermPhrases": [],
       "problems": [],
       "verified": true
@@ -1010,10 +1123,15 @@
       "candidateValue": "5205062000",
       "validityStatus": "confirmed-absent",
       "statedValidUntil": null,
-      "statedValidUntilBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣",
+      "attestation": {
+        "file": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-fin-originals-no-term-attestation.json",
+        "sha256": "6f1a6d0a9daf8541b982736ba4351ca4a11b4cb955d32b75546e11befff361d2",
+        "basis": "全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
+      },
+      "statedValidUntilBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」",
       "scannedChars": 54852,
       "completeDocument": true,
-      "selfTermHits": [],
+      "termClauses": [],
       "otherTermPhrases": [],
       "problems": [],
       "verified": true
@@ -1049,10 +1167,15 @@
       "candidateValue": "6081326000",
       "validityStatus": "confirmed-absent",
       "statedValidUntil": null,
-      "statedValidUntilBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣",
+      "attestation": {
+        "file": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-fin-originals-no-term-attestation.json",
+        "sha256": "449af41e456257151216f92dc13bdb636ed905923e97299e63c72b4abbe2f49d",
+        "basis": "全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
+      },
+      "statedValidUntilBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」",
       "scannedChars": 55218,
       "completeDocument": true,
-      "selfTermHits": [],
+      "termClauses": [],
       "otherTermPhrases": [],
       "problems": [],
       "verified": true
@@ -1088,20 +1211,23 @@
       "candidateValue": "11748714000",
       "validityStatus": "confirmed-absent",
       "statedValidUntil": null,
-      "statedValidUntilBasis": "全文讀完，沒有以本報告為主詞的效期或失效句；另 2 處效期字樣的主詞是文件，不是本件效期",
+      "attestation": {
+        "file": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-fin-originals-no-term-attestation.json",
+        "sha256": "ac12b96e2dfc742b9652d5deb1e45c1203d6bae4cdbee00e263fc931f4fd9f49",
+        "basis": "全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
+      },
+      "statedValidUntilBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」",
       "scannedChars": 108440,
       "completeDocument": true,
-      "selfTermHits": [],
+      "termClauses": [],
       "otherTermPhrases": [
         {
           "at": 105179,
-          "text": "08640號，母公司取得經濟部工業局核發之營運總部證明文件，有效期間自113年5月15日至116年5月14日止，故赴大陸地區投資",
-          "subject": "文件"
+          "text": "08640號，母公司取得經濟部工業局核發之營運總部證明文件，有效期間自113年5月15日至116年5月14日止，故赴大陸地區投資"
         },
         {
           "at": 106419,
-          "text": "08640號，母公司取得經濟部工業局核發之營運總部證明文件，有效期間自113年5月15日至116年5月14日止，故赴大陸地區投資",
-          "subject": "文件"
+          "text": "08640號，母公司取得經濟部工業局核發之營運總部證明文件，有效期間自113年5月15日至116年5月14日止，故赴大陸地區投資"
         }
       ],
       "problems": [],
@@ -1138,20 +1264,23 @@
       "candidateValue": "14602894000",
       "validityStatus": "confirmed-absent",
       "statedValidUntil": null,
-      "statedValidUntilBasis": "全文讀完，沒有以本報告為主詞的效期或失效句；另 2 處效期字樣的主詞是文件，不是本件效期",
+      "attestation": {
+        "file": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-fin-originals-no-term-attestation.json",
+        "sha256": "9d06f0739de69e8a8b71471a1754900f063b0878c819d56eba9b74e08e7c91a5",
+        "basis": "全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
+      },
+      "statedValidUntilBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」",
       "scannedChars": 108102,
       "completeDocument": true,
-      "selfTermHits": [],
+      "termClauses": [],
       "otherTermPhrases": [
         {
           "at": 104824,
-          "text": "08640號，母公司取得經濟部工業局核發之營運總部證明文件，有效期間自113年5月15日至116年5月14日止，故赴大陸地區投資",
-          "subject": "文件"
+          "text": "08640號，母公司取得經濟部工業局核發之營運總部證明文件，有效期間自113年5月15日至116年5月14日止，故赴大陸地區投資"
         },
         {
           "at": 106065,
-          "text": "08640號，母公司取得經濟部工業局核發之營運總部證明文件，有效期間自113年5月15日至116年5月14日止，故赴大陸地區投資",
-          "subject": "文件"
+          "text": "08640號，母公司取得經濟部工業局核發之營運總部證明文件，有效期間自113年5月15日至116年5月14日止，故赴大陸地區投資"
         }
       ],
       "problems": [],
@@ -1188,10 +1317,15 @@
       "candidateValue": "3155413000",
       "validityStatus": "confirmed-absent",
       "statedValidUntil": null,
-      "statedValidUntilBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣",
+      "attestation": {
+        "file": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-fin-originals-no-term-attestation.json",
+        "sha256": "2e17c52b3709f2ceee1931f2e1f8608e1fec55148cc5db88f175544956743aca",
+        "basis": "全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
+      },
+      "statedValidUntilBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」",
       "scannedChars": 67638,
       "completeDocument": true,
-      "selfTermHits": [],
+      "termClauses": [],
       "otherTermPhrases": [],
       "problems": [],
       "verified": true
@@ -1227,10 +1361,15 @@
       "candidateValue": "3128958000",
       "validityStatus": "confirmed-absent",
       "statedValidUntil": null,
-      "statedValidUntilBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣",
+      "attestation": {
+        "file": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-fin-originals-no-term-attestation.json",
+        "sha256": "49b5917991e62c659078fa1ebcbc7e4a0d47484df021aa4480f3e9494bd6e28c",
+        "basis": "全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
+      },
+      "statedValidUntilBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」",
       "scannedChars": 68637,
       "completeDocument": true,
-      "selfTermHits": [],
+      "termClauses": [],
       "otherTermPhrases": [],
       "problems": [],
       "verified": true
@@ -1266,10 +1405,15 @@
       "candidateValue": "38453989000",
       "validityStatus": "confirmed-absent",
       "statedValidUntil": null,
-      "statedValidUntilBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣",
+      "attestation": {
+        "file": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-fin-originals-no-term-attestation.json",
+        "sha256": "1b28266cb75683a65721952c98d9bed129fe39412244ca761908658854b3afb9",
+        "basis": "全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
+      },
+      "statedValidUntilBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」",
       "scannedChars": 115730,
       "completeDocument": true,
-      "selfTermHits": [],
+      "termClauses": [],
       "otherTermPhrases": [],
       "problems": [],
       "verified": true
@@ -1305,10 +1449,15 @@
       "candidateValue": "16755995000",
       "validityStatus": "confirmed-absent",
       "statedValidUntil": null,
-      "statedValidUntilBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣",
+      "attestation": {
+        "file": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-fin-originals-no-term-attestation.json",
+        "sha256": "1b28266cb75683a65721952c98d9bed129fe39412244ca761908658854b3afb9",
+        "basis": "全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
+      },
+      "statedValidUntilBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」",
       "scannedChars": 115730,
       "completeDocument": true,
-      "selfTermHits": [],
+      "termClauses": [],
       "otherTermPhrases": [],
       "problems": [],
       "verified": true
@@ -1341,10 +1490,15 @@
       "candidateValue": "29781104000",
       "validityStatus": "confirmed-absent",
       "statedValidUntil": null,
-      "statedValidUntilBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣",
+      "attestation": {
+        "file": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-fin-originals-no-term-attestation.json",
+        "sha256": "5378a3edf8a786adbf6d2279c96687665c67a809d4ca02255c49ffe8837ca2b5",
+        "basis": "全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
+      },
+      "statedValidUntilBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」",
       "scannedChars": 106011,
       "completeDocument": true,
-      "selfTermHits": [],
+      "termClauses": [],
       "otherTermPhrases": [],
       "problems": [],
       "verified": true
@@ -1377,10 +1531,15 @@
       "candidateValue": "10492417000",
       "validityStatus": "confirmed-absent",
       "statedValidUntil": null,
-      "statedValidUntilBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣",
+      "attestation": {
+        "file": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-fin-originals-no-term-attestation.json",
+        "sha256": "5378a3edf8a786adbf6d2279c96687665c67a809d4ca02255c49ffe8837ca2b5",
+        "basis": "全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
+      },
+      "statedValidUntilBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」",
       "scannedChars": 106011,
       "completeDocument": true,
-      "selfTermHits": [],
+      "termClauses": [],
       "otherTermPhrases": [],
       "problems": [],
       "verified": true
@@ -1416,10 +1575,15 @@
       "candidateValue": "507284000",
       "validityStatus": "confirmed-absent",
       "statedValidUntil": null,
-      "statedValidUntilBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣",
+      "attestation": {
+        "file": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-fin-originals-no-term-attestation.json",
+        "sha256": "34d77d1e0fb86b63c05b0c8be53f3603b845abf090c6608ce247fb8920adedd4",
+        "basis": "全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
+      },
+      "statedValidUntilBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」",
       "scannedChars": 58495,
       "completeDocument": true,
-      "selfTermHits": [],
+      "termClauses": [],
       "otherTermPhrases": [],
       "problems": [],
       "verified": true
@@ -1455,10 +1619,15 @@
       "candidateValue": "513358000",
       "validityStatus": "confirmed-absent",
       "statedValidUntil": null,
-      "statedValidUntilBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣",
+      "attestation": {
+        "file": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-fin-originals-no-term-attestation.json",
+        "sha256": "f96b909dd65aff847a7da32281c546d70744d27bc44126baab3768812fccd283",
+        "basis": "全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
+      },
+      "statedValidUntilBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」",
       "scannedChars": 58970,
       "completeDocument": true,
-      "selfTermHits": [],
+      "termClauses": [],
       "otherTermPhrases": [],
       "problems": [],
       "verified": true
@@ -1494,10 +1663,15 @@
       "candidateValue": "379307000",
       "validityStatus": "confirmed-absent",
       "statedValidUntil": null,
-      "statedValidUntilBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣",
+      "attestation": {
+        "file": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-fin-originals-no-term-attestation.json",
+        "sha256": "408547cba6fd79b0dfc1915f0095720a498394191bccdd63f150e11cbd7106b6",
+        "basis": "全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
+      },
+      "statedValidUntilBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」",
       "scannedChars": 52852,
       "completeDocument": true,
-      "selfTermHits": [],
+      "termClauses": [],
       "otherTermPhrases": [],
       "problems": [],
       "verified": true
@@ -1533,10 +1707,15 @@
       "candidateValue": "400603000",
       "validityStatus": "confirmed-absent",
       "statedValidUntil": null,
-      "statedValidUntilBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣",
+      "attestation": {
+        "file": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-fin-originals-no-term-attestation.json",
+        "sha256": "d84549b62d85cb979bb05d6d77b468f3cf589ae86e7b98cebe0af732392ba22b",
+        "basis": "全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
+      },
+      "statedValidUntilBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」",
       "scannedChars": 52258,
       "completeDocument": true,
-      "selfTermHits": [],
+      "termClauses": [],
       "otherTermPhrases": [],
       "problems": [],
       "verified": true
@@ -1572,10 +1751,15 @@
       "candidateValue": "11357281000",
       "validityStatus": "confirmed-absent",
       "statedValidUntil": null,
-      "statedValidUntilBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣",
+      "attestation": {
+        "file": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-fin-originals-no-term-attestation.json",
+        "sha256": "d59f925427c4e4096f13df3367009f15de0e013d1cc88df7c5fdea54fa78ebca",
+        "basis": "全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
+      },
+      "statedValidUntilBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」",
       "scannedChars": 73586,
       "completeDocument": true,
-      "selfTermHits": [],
+      "termClauses": [],
       "otherTermPhrases": [],
       "problems": [],
       "verified": true
@@ -1611,10 +1795,15 @@
       "candidateValue": "18291183000",
       "validityStatus": "confirmed-absent",
       "statedValidUntil": null,
-      "statedValidUntilBasis": "全文讀完，沒有以本報告為主詞的效期或失效句，也沒有其他效期字樣",
+      "attestation": {
+        "file": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-fin-originals-no-term-attestation.json",
+        "sha256": "aefb8f0e3575cd79e9c0bb7bc3cb23f51253ed7ab52791254c56ed9981468a8f",
+        "basis": "全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
+      },
+      "statedValidUntilBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」",
       "scannedChars": 74488,
       "completeDocument": true,
-      "selfTermHits": [],
+      "termClauses": [],
       "otherTermPhrases": [],
       "problems": [],
       "verified": true
@@ -1650,20 +1839,23 @@
       "candidateValue": "241443000",
       "validityStatus": "confirmed-absent",
       "statedValidUntil": null,
-      "statedValidUntilBasis": "全文讀完，沒有以本報告為主詞的效期或失效句；另 2 處效期字樣的主詞是認定，不是本件效期",
+      "attestation": {
+        "file": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-fin-originals-no-term-attestation.json",
+        "sha256": "70aac097a400c6f53b320eca4b25f0eda4504eaf48ecbe8387cb82aea7a51bef",
+        "basis": "全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
+      },
+      "statedValidUntilBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」",
       "scannedChars": 62494,
       "completeDocument": true,
-      "selfTermHits": [],
+      "termClauses": [],
       "otherTermPhrases": [
         {
           "at": 61165,
-          "text": "經濟部經授產字第11351002450號函核發營運總部認定，有效期間自113年2月6日至116年2月5日止，本公司赴大陸地區投資",
-          "subject": "認定"
+          "text": "經濟部經授產字第11351002450號函核發營運總部認定，有效期間自113年2月6日至116年2月5日止，本公司赴大陸地區投資"
         },
         {
           "at": 61465,
-          "text": "經濟部經授產字第11351002450號函核發營運總部認定，有效期間自113年2月6日至116年2月5日止，本公司赴大陸地區投資",
-          "subject": "認定"
+          "text": "經濟部經授產字第11351002450號函核發營運總部認定，有效期間自113年2月6日至116年2月5日止，本公司赴大陸地區投資"
         }
       ],
       "problems": [],
@@ -1700,20 +1892,23 @@
       "candidateValue": "195445000",
       "validityStatus": "confirmed-absent",
       "statedValidUntil": null,
-      "statedValidUntilBasis": "全文讀完，沒有以本報告為主詞的效期或失效句；另 2 處效期字樣的主詞是認定，不是本件效期",
+      "attestation": {
+        "file": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-fin-originals-no-term-attestation.json",
+        "sha256": "82385f2fd981439da55257801716ee76934a05d9c943d1462ee8d2b4e18a4641",
+        "basis": "全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」"
+      },
+      "statedValidUntilBasis": "已核對未載：全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；父端 Codex 7429284c 審查第 19 行「40 份均未見財報本身明載效期」",
       "scannedChars": 62941,
       "completeDocument": true,
-      "selfTermHits": [],
+      "termClauses": [],
       "otherTermPhrases": [
         {
           "at": 61625,
-          "text": "經濟部經授產字第11351002450號函核發營運總部認定，有效期間自113年2月6日至116年2月5日止，本公司赴大陸地區投資",
-          "subject": "認定"
+          "text": "經濟部經授產字第11351002450號函核發營運總部認定，有效期間自113年2月6日至116年2月5日止，本公司赴大陸地區投資"
         },
         {
           "at": 61925,
-          "text": "經濟部經授產字第11351002450號函核發營運總部認定，有效期間自113年2月6日至116年2月5日止，本公司赴大陸地區投資",
-          "subject": "認定"
+          "text": "經濟部經授產字第11351002450號函核發營運總部認定，有效期間自113年2月6日至116年2月5日止，本公司赴大陸地區投資"
         }
       ],
       "problems": [],

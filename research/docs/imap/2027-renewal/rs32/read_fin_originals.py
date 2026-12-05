@@ -35,9 +35,17 @@ def sha(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
-# 只認「以報告本身為主詞」的效期句；合約、證明文件等其他主詞的「有效期間」不算本件效期。
-SELF_TERM = re.compile(r'本(?:合併)?(?:財務)?(?:報告|報表|季報)[^。；\n]{0,30}?(?:有效(?:期限|期間)?(?:至|到|迄)?|效期|失效)')
+# 期限讀回（Codex 審 7429284c major 2、父端 904af81 定點反例後重寫）：
+# - 找「本（合併）財務報告／報表」為主詞、帶期限動詞的子句（去空白後到句號或分號為止）；
+# - 發布日、準則生效等固定句型先剔除；剔除後仍有期限動詞，就是候選期限句；
+# - 候選句裡有其他主詞（租約、合約、揭露之…）或讀不出唯一日期 → 無法確認；乾淨且唯一日期 → 明載；
+# - 沒有候選句時，只有 SHA 列在已核對未載清單的原件才算「已核未載」；未知原件一律無法確認，不因沒命中關鍵字就默認未載。
+SUBJ = re.compile(r'本(?:合併|個體)?(?:財務)?(?:報告|報表|季報)')
+TERM_VERB = re.compile(r'有效|失效|效期|適用|截止|到期|期限|為止|止|至|生效')
+BENIGN = re.compile(r'通過發布日止|發布日止|報表之日止|報告之日止|認可並發布生效|發布生效|相關適用期間|適用期間')
+OTHER_SUBJECT = re.compile(r'合約|契約|租約|租賃|證明|文件|認定|許可|避險|協議|執照|核准|專利|保證|授權|備忘錄|揭露|所述|所列|附註')
 OTHER_TERM = re.compile(r'有效期限|有效期間|效期|有效至|有效到|valid until|valid through|expir', re.I)
+ATTESTATION = HERE / 'evidence/2026-12-06-rs33-fin-originals-no-term-attestation.json'
 DATE_RES = (
     (re.compile(r'(20\d\d)[-/.](\d{1,2})[-/.](\d{1,2})'), 0),
     (re.compile(r'(20\d\d)年(\d{1,2})月(\d{1,2})日'), 0),
@@ -62,40 +70,57 @@ def dates_in(text):
     return sorted(out)
 
 
-OTHER_SUBJECT = re.compile(r'合約|契約|證明|文件|認定|許可|避險|租約|租賃|協議|執照|核准|專利|保證|授權|備忘錄')
+def attested_shas(path=ATTESTATION):
+    if not path.exists():
+        return {}
+    return {e['sha256']: e for e in json.loads(path.read_bytes())['documents']}
 
 
-def validity_scan(html):
-    """讀原件全文，分三種：明載期限（stated）、已核未載（confirmed-absent）、無法確認（unconfirmed）。
+def term_clauses(text):
+    """回每個以本報告為主詞、剔除固定句型後仍帶期限動詞的子句與判讀。"""
+    out = []
+    for m in SUBJ.finditer(text):
+        clause = re.split(r'[。；]', re.sub(r'\s', '', text[m.start():m.start() + 160]))[0]
+        rest = BENIGN.sub('', clause)
+        if not TERM_VERB.search(rest[len(m.group(0)):]):
+            continue
+        other = OTHER_SUBJECT.findall(rest)
+        found = dates_in(clause)
+        if other:
+            reading = dict(kind='ambiguous', why='期限句另有主詞：' + '、'.join(sorted(set(other))))
+        elif len(found) == 1:
+            reading = dict(kind='stated', date=found[0])
+        else:
+            reading = dict(kind='ambiguous', why='讀不出唯一日期' if not found else '多個日期：' + '、'.join(found))
+        out.append(dict(at=m.start(), text=clause[:120], **reading))
+    return out
 
-    已核未載要有正面證據：全文讀完（有 </html> 結尾）、沒有以本報告為主詞的效期句，
-    而且每一處「有效期間」等字樣都在前 30 字內找得到合約、證明文件等其他主詞；有任何一處歸不了類就是無法確認。
-    """
+
+def validity_scan(html, sha256=None, attested=None):
+    """分三態：明載（stated）、已核未載（confirmed-absent，只限已核對清單內的原件 SHA）、無法確認（unconfirmed）。"""
+    attested = attested_shas() if attested is None else attested
     text = text_of(html)
-    complete = '</html>' in html.lower()
-    hits = [dict(at=m.start(), text=text[m.start():m.end() + 40]) for m in SELF_TERM.finditer(text)]
-    others = []
-    for m in OTHER_TERM.finditer(text):
-        before = text[max(0, m.start() - 30):m.start()]
-        subject = OTHER_SUBJECT.findall(before + m.group(0))
-        others.append(dict(at=m.start(), text=text[max(0, m.start() - 30):m.end() + 30],
-                           subject=subject[-1] if subject else None))
-    base = dict(scannedChars=len(text), completeDocument=complete, selfTermHits=hits, otherTermPhrases=others)
-    if hits:
-        found = sorted({d for h in hits for d in dates_in(h['text'])})
-        if len(found) == 1:
-            return dict(validityStatus='stated', statedValidUntil=found[0], statedValidUntilLocator=hits[0],
-                        statedValidUntilBasis='原件以本報告為主詞明載期限', **base)
+    clauses = term_clauses(text)
+    others = [dict(at=m.start(), text=text[max(0, m.start() - 30):m.end() + 30]) for m in OTHER_TERM.finditer(text)]
+    base = dict(scannedChars=len(text), completeDocument='</html>' in html.lower(), termClauses=clauses, otherTermPhrases=others)
+    ambiguous = [c for c in clauses if c['kind'] == 'ambiguous']
+    stated = sorted({c['date'] for c in clauses if c['kind'] == 'stated'})
+    if ambiguous:
         return dict(validityStatus='unconfirmed', statedValidUntil=None,
-                    statedValidUntilBasis='有本報告效期句，但讀不出唯一日期；不推定，該期停用', **base)
-    unclassified = [o for o in others if o['subject'] is None]
-    if not complete or unclassified:
-        why = '原件沒讀到結尾' if not complete else f'{len(unclassified)} 處效期字樣找不到其他主詞'
-        return dict(validityStatus='unconfirmed', statedValidUntil=None, statedValidUntilBasis=why + '；不推定，該期停用', **base)
-    return dict(validityStatus='confirmed-absent', statedValidUntil=None,
-                statedValidUntilBasis=('全文讀完，沒有以本報告為主詞的效期或失效句' +
-                                       (f'；另 {len(others)} 處效期字樣的主詞是' + '、'.join(sorted({o["subject"] for o in others})) + '，不是本件效期'
-                                        if others else '，也沒有其他效期字樣')), **base)
+                    statedValidUntilBasis='本報告期限句文義不明（' + ambiguous[0]['why'] + '）；不推定，該期停用', **base)
+    if len(stated) > 1:
+        return dict(validityStatus='unconfirmed', statedValidUntil=None,
+                    statedValidUntilBasis='本報告期限句有多個日期：' + '、'.join(stated) + '；該期停用', **base)
+    if stated:
+        loc = next(c for c in clauses if c['kind'] == 'stated')
+        return dict(validityStatus='stated', statedValidUntil=stated[0], statedValidUntilLocator=dict(at=loc['at'], text=loc['text']),
+                    statedValidUntilBasis='原件以本報告為主詞明載期限', **base)
+    record = attested.get(sha256)
+    if record is None:
+        return dict(validityStatus='unconfirmed', statedValidUntil=None,
+                    statedValidUntilBasis='沒找到本報告期限句，但此原件 SHA 不在已核對未載清單；未知原件不默認未載，該期停用', **base)
+    return dict(validityStatus='confirmed-absent', statedValidUntil=None, attestation=dict(file=str(ATTESTATION.relative_to(ROOT)), sha256=sha256,
+                basis=record['basis']), statedValidUntilBasis='已核對未載：' + record['basis'], **base)
 
 
 def required_facts(judgment):
@@ -179,7 +204,7 @@ def read_one(root, fact, field):
                        candidateValue=field.get('value'))
             if got['value'] != field.get('value'):
                 problems.append('重抽值與候選不同')
-    rec.update(validity_scan(html))
+    rec.update(validity_scan(html, rec['readSha256']))
     rec['problems'] = problems
     rec['verified'] = not problems
     return rec
@@ -197,11 +222,59 @@ def read(root, candidate=CANDIDATE):
                 notChecked=['是否為最新版本或有無更正（本人未把「已核為最新」列為必要）', '發行者發布日（原件沒有）'])
 
 
+CODEX_7429284C = dict(path='/Volumes/JCV-Projects/tools/briefs/receipts/jcv-self-media-RS33-owner-validity-20261206/codex-7429284c/verdict.md',
+                      sha256='6db7f708d8ce5b3192e419129f472641e4df22e2e2f3b98ede831481dae4cbfe', line=19,
+                      quote='40 份均未見財報本身明載效期')
+
+
+def build_attestation(root, candidate=CANDIDATE):
+    """把這批 40 份原件的「未載本件期限」綁到原件 SHA：執行者全文掃描無候選句，且父端 Codex 7429284c 審查逐份覆核的結論相同。
+
+    只在每份原件 SHA 與候選相同、掃描沒有任何本報告期限候選句時才列入；任何一份不符就拒絕產出。
+    """
+    judgment = json.loads((candidate / 'judgment.json').read_bytes())
+    financial = json.loads((candidate / 'financial-inputs.json').read_bytes())
+    docs = {}
+    for f in required_facts(judgment):
+        field = ledger_field(financial, f['code'], f['metric'], f['period'])
+        src = field['sources'][0]
+        if src.get('renderedHtmlSha256'):
+            rel, want, enc = f'{RS32_DIR}/financial-{f["code"]}-{f["period"]}-1.html', src['renderedHtmlSha256'], 'utf-8'
+        else:
+            rel, want, enc = f'{R2_DIR}/mops-{f["code"]}-{f["period"]}.body', src['sha256'], 'big5'
+        raw = (root / rel).read_bytes()
+        if sha(raw) != want:
+            raise SystemExit(f'attestation refused: {rel} SHA drift')
+        if want in docs:
+            continue
+        text = text_of(raw.decode(enc, errors='replace'))
+        clauses = term_clauses(text)
+        if clauses:
+            raise SystemExit(f'attestation refused: {rel} has report-term clauses {clauses}')
+        others = [text[max(0, m.start() - 30):m.end() + 30] for m in OTHER_TERM.finditer(text)]
+        docs[want] = dict(sha256=want, localPath=rel, code=f['code'], period=f['period'], reportTermClauses=0,
+                          benignReportClauses=sum(1 for m in SUBJ.finditer(text)
+                                                  if BENIGN.search(re.sub(r'\s', '', text[m.start():m.start() + 160]))),
+                          otherTermPhrases=others,
+                          basis=('全文沒有以本報告為主詞的期限句（發布日、準則生效等固定句型已剔除）；'
+                                 f'父端 Codex 7429284c 審查第 {CODEX_7429284C["line"]} 行「{CODEX_7429284C["quote"]}」'))
+    return dict(schema='rs33-fin-no-term-attestation/v1', scope='只限下列原件 SHA；新 SHA 或改過的 bytes 不適用',
+                independentCheck=CODEX_7429284C, documents=sorted(docs.values(), key=lambda d: (d['code'], d['period'])))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, default=ROOT, help='含 .tmp/ 原件的工作樹根目錄')
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--attestation', action='store_true', help='改寫已核對未載清單（拒絕覆寫）')
     args = parser.parse_args()
+    if args.attestation:
+        if args.output.exists():
+            raise SystemExit('output exists; refusing to overwrite')
+        att = build_attestation(args.root.resolve())
+        args.output.write_bytes((json.dumps(att, ensure_ascii=False, indent=2) + '\n').encode('utf-8'))
+        print(json.dumps(dict(documents=len(att['documents']))))
+        return
     out = read(args.root.resolve())
     if args.output.exists():
         raise SystemExit('output exists; refusing to overwrite')

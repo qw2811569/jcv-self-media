@@ -446,35 +446,44 @@ class MajorFixes7429284cTests(unittest.TestCase):
         self.assertEqual(m.changed_fields({'a': {}}, {'a': {'b': 1}}, 'x'), [{'field': 'x.a.b', 'from': None, 'to': 1}])
         self.assertEqual(m.changed_fields({'a': 0}, {'a': 1}, 'x'), [{'field': 'x.a', 'from': 0, 'to': 1}])
 
-    def scan(self, text):
+    def scan(self, text, sha='known', attested=None):
         import read_fin_originals
-        return read_fin_originals.validity_scan('<html><body>' + text + '</body></html>')
+        attested = {'known': {'basis': '測試用已核對'}} if attested is None else attested
+        return read_fin_originals.validity_scan('<html><body>' + text + '</body></html>', sha, attested)
 
     def test_scan_three_states(self):
-        self.assertEqual(self.scan('本財務報告有效至 2027-02-15。')['statedValidUntil'], '2027-02-15')
-        self.assertEqual(self.scan('本財務報告有效至 2027-02-15。')['validityStatus'], 'stated')
-        self.assertEqual(self.scan('本報告有效至116年2月15日止。')['statedValidUntil'], '2027-02-15')
-        self.assertEqual(self.scan('營運總部證明文件，有效期間自113年5月15日至116年5月14日止')['validityStatus'], 'confirmed-absent')
-        self.assertEqual(self.scan('本合約有效期間自76年1月1日起算共5年')['validityStatus'], 'confirmed-absent')
-        self.assertEqual(self.scan('本報告效期另行公告')['validityStatus'], 'unconfirmed')
-        self.assertEqual(self.scan('本報告有效至2027-02-15，本報告有效至2027-03-01')['validityStatus'], 'unconfirmed')
-        self.assertEqual(self.scan('某某有效期間尚待確認')['validityStatus'], 'unconfirmed', '找不到其他主詞的效期字樣不能當已核未載')
-        import read_fin_originals
-        self.assertEqual(read_fin_originals.validity_scan('<html><body>沒有結尾')['validityStatus'], 'unconfirmed')
+        st = lambda t, **k: (self.scan(t, **k)['validityStatus'], self.scan(t, **k)['statedValidUntil'])
+        self.assertEqual(st('本財務報告有效至 2027-02-15。'), ('stated', '2027-02-15'))
+        self.assertEqual(st('本報告有效至116年2月15日止。'), ('stated', '2027-02-15'))
+        # 父端 904af81 反例②：明載上限、日期中有空白，要讀成明載而不是未載
+        self.assertEqual(st('本財務報告僅適用至 2027 年 2 月 15 日止。'), ('stated', '2027-02-15'))
+        # 父端 904af81 反例①：期限句另有主詞（租約），不認作本報告期限
+        self.assertEqual(st('本財務報告揭露之租約有效至 2027-02-15。'), ('unconfirmed', None))
+        self.assertEqual(st('本報告效期另行公告'), ('unconfirmed', None))
+        self.assertEqual(st('本報告有效至2027-02-15，本報告有效至2027-03-01'), ('unconfirmed', None))
+        # 固定句型（發布日、董事會通過）與其他主詞的有效期間，在已核對原件上是未載
+        self.assertEqual(st('營運總部證明文件，有效期間自113年5月15日至116年5月14日止'), ('confirmed-absent', None))
+        self.assertEqual(st('截至通過本合併財務報表 之日止，鑑價程序仍在進行中。本合併財務報告於115年8月6日經董事會通過。'),
+                         ('confirmed-absent', None))
+        # 未知原件：沒命中關鍵字也不默認未載
+        self.assertEqual(st('一般內容，沒有任何期限字樣', sha='unknown'), ('unconfirmed', None))
+        self.assertEqual(st('一般內容', sha='known', attested={}), ('unconfirmed', None))
 
     def test_committed_readback_has_three_state_evidence(self):
         rb = readback_copy()
+        import read_fin_originals
+        att = read_fin_originals.attested_shas()
+        self.assertEqual(len(att), 40)
         for r in rb['facts']:
             self.assertEqual(r['validityStatus'], 'confirmed-absent', (r['code'], r['period']))
-            self.assertTrue(r['completeDocument'])
-            self.assertEqual(r['selfTermHits'], [])
-            self.assertTrue(all(o['subject'] for o in r['otherTermPhrases']))
-        hit = [o for r in rb['facts'] if r['code'] == '2327' for o in r['otherTermPhrases']]
-        self.assertTrue(hit and all(o['subject'] == '文件' for o in hit), '2327 證明文件有效期間不能當財報期限')
+            self.assertEqual(r['termClauses'], [])
+            self.assertEqual(r['attestation']['sha256'], r['readSha256'])
+            self.assertIn(r['readSha256'], att)
+        hit = [o['text'] for r in rb['facts'] if r['code'] == '2327' for o in r['otherTermPhrases']]
+        self.assertTrue(hit and all('證明文件' in t for t in hit), '2327 證明文件有效期間不能當財報期限')
 
-    @unittest.skipUnless((REPO / '.tmp/rs32/financial-first').is_dir(), '本機沒有 RS-32 原件存量')
-    def test_stated_expiry_flows_from_original_bytes_to_field_and_reason(self):
-        """離線副本：2345 Q2 原件加一句明載期限，從 bytes 讀回到效期、理由與逐季推導都要用它。"""
+    def inject(self, sentence):
+        """離線副本：2345 Q2 原件加一句，同步候選指紋，從 bytes 讀回並套到欄位。回 (讀回列, node, entry, 成功與否)。"""
         import read_fin_originals
         tmp = Path(tempfile.mkdtemp())
         try:
@@ -483,7 +492,7 @@ class MajorFixes7429284cTests(unittest.TestCase):
             shutil.copytree(REPO / '.tmp/rs33/r2-public-evidence', root / '.tmp/rs33/r2-public-evidence')
             shutil.copytree(COMMITTED, cand)
             doc = root / '.tmp/rs32/financial-first/financial-2345-2026Q2-1.html'
-            raw = doc.read_bytes().replace(b'</body>', '<p>本財務報告有效至 2027-02-15。</p></body>'.encode('utf-8'), 1)
+            raw = doc.read_bytes().replace(b'</body>', f'<p>{sentence}</p></body>'.encode('utf-8'), 1)
             doc.write_bytes(raw)
             new_sha = hashlib.sha256(raw).hexdigest()
             fin = json.loads((cand / 'financial-inputs.json').read_bytes())
@@ -496,15 +505,49 @@ class MajorFixes7429284cTests(unittest.TestCase):
         finally:
             shutil.rmtree(tmp)
         row = next(r for r in rb['facts'] if r['code'] == '2345' and r['period'] == '2026Q2')
-        self.assertTrue(row['verified'])
-        self.assertEqual((row['validityStatus'], row['statedValidUntil']), ('stated', '2027-02-15'))
         entry, _ = fixture('2345')
         node = {'sources': [dict(label=s['label'], url=s['url']) for s in entry['sources']],
                 'reason': 'x' + build_rs33.FIN_TAIL, 'validUntil': None}
         for s in entry['sources']:
             if 'SSEASON=2' in s['url']:
                 s['renderedHtmlSha256'] = new_sha
-        self.assertTrue(build_rs33.apply_fin_validity(node, entry, '2345', rb))
+        ok = build_rs33.apply_fin_validity(node, entry, '2345', rb)
+        return row, node, entry, ok
+
+    @unittest.skipUnless((REPO / '.tmp/rs32/financial-first').is_dir(), '本機沒有 RS-32 原件存量')
+    def test_other_subject_term_disables_from_bytes(self):
+        """反例①：租約的有效日不是財報期限，不能取用，也不能因此默認未載；該季停用、欄位停用。"""
+        row, node, entry, ok = self.inject('本財務報告揭露之租約有效至 2027-02-15。')
+        self.assertTrue(row['verified'])
+        self.assertEqual((row['validityStatus'], row['statedValidUntil']), ('unconfirmed', None))
+        self.assertFalse(ok)
+        self.assertIsNone(node['validUntil'])
+        self.assertTrue(all('validUntil' not in s for s in node['sources']))
+        der = entry['validityDerivation']['documentUntil']
+        self.assertIsNone(der['2026Q2']['validUntil'])
+        self.assertIn('期限無法確認', entry['validUntilReason'])
+        self.assertNotIn('2027-02-15', json.dumps(der, ensure_ascii=False))
+
+    @unittest.skipUnless((REPO / '.tmp/rs32/financial-first').is_dir(), '本機沒有 RS-32 原件存量')
+    def test_explicit_cap_takes_earlier_from_bytes(self):
+        """反例②：「僅適用至 2027 年 2 月 15 日止」是明載較早期限，必須取早，不能當未載展延到 R。"""
+        row, node, entry, ok = self.inject('本財務報告僅適用至 2027 年 2 月 15 日止。')
+        self.assertEqual((row['validityStatus'], row['statedValidUntil']), ('stated', '2027-02-15'))
+        self.assertTrue(ok)
+        self.assertEqual(node['validUntil'], '2027-02-15')
+        der = entry['validityDerivation']['documentUntil']
+        self.assertEqual((der['2026Q2']['validUntil'], der['2026Q2']['basis']), ('2027-02-15', 'stated'))
+        for words in (node['reason'], entry['validUntilReason']):
+            self.assertIn('2026Q2 原件明載期限 2027-02-15', words)
+            self.assertIn('早於 R', words)
+
+    @unittest.skipUnless((REPO / '.tmp/rs32/financial-first').is_dir(), '本機沒有 RS-32 原件存量')
+    def test_stated_expiry_flows_from_original_bytes_to_field_and_reason(self):
+        """離線副本：2345 Q2 原件加一句明載期限，從 bytes 讀回到效期、理由與逐季推導都要用它。"""
+        row, node, entry, ok = self.inject('本財務報告有效至 2027-02-15。')
+        self.assertTrue(row['verified'])
+        self.assertEqual((row['validityStatus'], row['statedValidUntil']), ('stated', '2027-02-15'))
+        self.assertTrue(ok)
         self.assertEqual(node['validUntil'], '2027-02-15')
         der = entry['validityDerivation']['documentUntil']
         self.assertEqual((der['2026Q2']['validUntil'], der['2026Q2']['basis']), ('2027-02-15', 'stated'))
