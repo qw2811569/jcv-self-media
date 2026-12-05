@@ -6,12 +6,14 @@
 - 原件存在、可讀，SHA-256 等於候選 financial-inputs 該欄來源記錄的指紋（RS-32 另核 wrapper SHA）；
 - 報表標題是該公司該季、是合併財報；
 - 以 RS-32 `extract_fact` 重抽同一單季 context 的事實，值與候選相同；
-- 原件有沒有寫來源到期日：財報原件沒有效期欄位，記 `statedValidUntil: null`。
+- 原件有沒有寫來源到期日：掃全文以本報告為主詞的效期句，分明載（stated）、確認未載（confirmed-absent）、未確認（unconfirmed）。
 
 輸出不判效期；效期由 build_rs33.py 依本人 2026-12-06 裁示計算。
 """
 import argparse
+from datetime import date
 import hashlib
+from html import unescape
 import json
 from pathlib import Path
 import re
@@ -31,6 +33,69 @@ FIN_CODES = {'2883'}
 
 def sha(raw):
     return hashlib.sha256(raw).hexdigest()
+
+
+# 只認「以報告本身為主詞」的效期句；合約、證明文件等其他主詞的「有效期間」不算本件效期。
+SELF_TERM = re.compile(r'本(?:合併)?(?:財務)?(?:報告|報表|季報)[^。；\n]{0,30}?(?:有效(?:期限|期間)?(?:至|到|迄)?|效期|失效)')
+OTHER_TERM = re.compile(r'有效期限|有效期間|效期|有效至|有效到|valid until|valid through|expir', re.I)
+DATE_RES = (
+    (re.compile(r'(20\d\d)[-/.](\d{1,2})[-/.](\d{1,2})'), 0),
+    (re.compile(r'(20\d\d)年(\d{1,2})月(\d{1,2})日'), 0),
+    (re.compile(r'(?<!\d)(1\d\d)年(\d{1,2})月(\d{1,2})日'), 1911),
+)
+
+
+def text_of(html):
+    t = re.sub(r'<script.*?</script>|<style.*?</style>', ' ', html, flags=re.S)
+    return unescape(re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', t)))
+
+
+def dates_in(text):
+    out = set()
+    for pattern, offset in DATE_RES:
+        for m in pattern.finditer(text):
+            y, mo, d = int(m.group(1)) + offset, int(m.group(2)), int(m.group(3))
+            try:
+                out.add(date(y, mo, d).isoformat())
+            except ValueError:
+                continue
+    return sorted(out)
+
+
+OTHER_SUBJECT = re.compile(r'合約|契約|證明|文件|認定|許可|避險|租約|租賃|協議|執照|核准|專利|保證|授權|備忘錄')
+
+
+def validity_scan(html):
+    """讀原件全文，分三種：明載期限（stated）、已核未載（confirmed-absent）、無法確認（unconfirmed）。
+
+    已核未載要有正面證據：全文讀完（有 </html> 結尾）、沒有以本報告為主詞的效期句，
+    而且每一處「有效期間」等字樣都在前 30 字內找得到合約、證明文件等其他主詞；有任何一處歸不了類就是無法確認。
+    """
+    text = text_of(html)
+    complete = '</html>' in html.lower()
+    hits = [dict(at=m.start(), text=text[m.start():m.end() + 40]) for m in SELF_TERM.finditer(text)]
+    others = []
+    for m in OTHER_TERM.finditer(text):
+        before = text[max(0, m.start() - 30):m.start()]
+        subject = OTHER_SUBJECT.findall(before + m.group(0))
+        others.append(dict(at=m.start(), text=text[max(0, m.start() - 30):m.end() + 30],
+                           subject=subject[-1] if subject else None))
+    base = dict(scannedChars=len(text), completeDocument=complete, selfTermHits=hits, otherTermPhrases=others)
+    if hits:
+        found = sorted({d for h in hits for d in dates_in(h['text'])})
+        if len(found) == 1:
+            return dict(validityStatus='stated', statedValidUntil=found[0], statedValidUntilLocator=hits[0],
+                        statedValidUntilBasis='原件以本報告為主詞明載期限', **base)
+        return dict(validityStatus='unconfirmed', statedValidUntil=None,
+                    statedValidUntilBasis='有本報告效期句，但讀不出唯一日期；不推定，該期停用', **base)
+    unclassified = [o for o in others if o['subject'] is None]
+    if not complete or unclassified:
+        why = '原件沒讀到結尾' if not complete else f'{len(unclassified)} 處效期字樣找不到其他主詞'
+        return dict(validityStatus='unconfirmed', statedValidUntil=None, statedValidUntilBasis=why + '；不推定，該期停用', **base)
+    return dict(validityStatus='confirmed-absent', statedValidUntil=None,
+                statedValidUntilBasis=('全文讀完，沒有以本報告為主詞的效期或失效句' +
+                                       (f'；另 {len(others)} 處效期字樣的主詞是' + '、'.join(sorted({o["subject"] for o in others})) + '，不是本件效期'
+                                        if others else '，也沒有其他效期字樣')), **base)
 
 
 def required_facts(judgment):
@@ -114,9 +179,7 @@ def read_one(root, fact, field):
                        candidateValue=field.get('value'))
             if got['value'] != field.get('value'):
                 problems.append('重抽值與候選不同')
-    # 財報原件沒有「本件效期」欄位；這是讀回結論，不是推定日期。
-    rec['statedValidUntil'] = None
-    rec['statedValidUntilBasis'] = '合併財報原件沒有寫本件效期或失效界線；候選來源記錄 validUntil 亦為 null'
+    rec.update(validity_scan(html))
     rec['problems'] = problems
     rec['verified'] = not problems
     return rec

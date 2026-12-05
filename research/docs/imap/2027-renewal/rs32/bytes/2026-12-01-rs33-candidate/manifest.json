@@ -70,8 +70,8 @@
     },
     "finOriginalsReadback": {
       "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-financial-originals-readback.json",
-      "sha256": "83ff639d26a323a50ef0319f759f684b0af25c76c08c738f5458afc1ba2e8c16",
-      "bytes": 67245
+      "sha256": "55dcaea0830b73a0757426c579510f5f0ee279833a1aec7108c9cdda435175cf",
+      "bytes": 78081
     },
     "rs52": {
       "path": "research/docs/imap/expired-evidence/rs52/disposition.json",
@@ -110,13 +110,13 @@
   "files": [
     {
       "path": "directions-diff.json",
-      "sha256": "947d4948c2b56ee2a849229aa6528f7f11109bd6bb6edc8c0e79d965666d1c64",
-      "bytes": 210978
+      "sha256": "036e663c86491289ef8dd7308e809885d99c4f8ff8be1f1ff9e5d8add5569947",
+      "bytes": 214178
     },
     {
       "path": "field-evidence.json",
-      "sha256": "5b735514a27e156a3f8ed111d1ba7de8752bd956fe293d7f7afde73c6cd819bd",
-      "bytes": 140533
+      "sha256": "345829cc33912359b3b0b01f692b412abb904710faf16142b30e5ae66e92191e",
+      "bytes": 152235
     },
     {
       "path": "financial-inputs.json",
@@ -125,12 +125,12 @@
     },
     {
       "path": "judgment.json",
-      "sha256": "66987c94177185e6e812c00fe31ea092f70228e3bd74d19b29e1c902e04b75bd",
-      "bytes": 74661
+      "sha256": "a13df6209b8d45c0e3662028789fb8fa5402aea3bb3216e085cb793d393e000a",
+      "bytes": 77861
     },
     {
       "path": "rs33-merge-log.json",
-      "sha256": "7b3075fb2f0f4e01ed556e724ce798696c087d2b234fcbd88da45f9f2f5b8e2f",
+      "sha256": "822dc73a6be64c546ce307abf0f07230d4f487aefd04dd72f0114630281954ea",
       "bytes": 32912
     },
     {

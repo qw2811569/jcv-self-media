@@ -5,7 +5,8 @@
 | 檔案 | 內容 |
 | --- | --- |
 | `2026-12-06-owner-rulings.jsonl` | 本人 2026-12-06（星期日）03:5x 台北三項裁示，`owner-ruling/1` 欄位：W-A（3231 轉）、F-A R=2027-03-31（原 20 方向財）、無期限例外。`owner_words` 是 HA 卡第 60–62 行的轉述，`owner_words_verbatim: false`；沒有分鐘、秒或裁決 ID。`p4Registered: false` |
-| `2026-12-06-proposals.json` | `imap.proposal/v1`，80 筆欄位改動（20 欄財 `validUntil`、20 欄財 `reason`、40 個財來源 `validUntil`），`from`／`to` 對 `0894509e`，`requiredRole: claude`，`status: open`。用 P4 `f942faaa` 的 `proposal-v1.schema.json` 以 Ajv 8.20.0 離線驗過 |
+| `2026-12-06-proposals.json` | `imap.proposal/v1`，60 筆：照 P4 `f942faaa` `lib/adoption-diff.mjs` `directionChanges` 的欄位表示（`directions[code=XXXX].factors.財.validUntil`／`.reason`／`.sources`，sources 整個陣列一筆），`from`／`to` 對 `0894509e`，`requiredRole: claude`（P4 `ownerField` 判定），`status: open`。P4 原檔 node 實跑 60 項全部精確配對；schema 用 P4 `proposal-v1.schema.json` 以 Ajv 8.20.0 離線驗過。只涵蓋本輪差異，整包對 P4 basedOn 的全差異屬整包採用，不在本票 |
+| `2026-12-06-leaf-diff.json` | 80 個葉節點差異明細，只供審查對照，**不是可簽提案** |
 | `2026-12-06-review-request.json` | 審查請求：判斷包 exact SHA、提案 SHA、欄位對裁示、20 列財推導、3231 轉現況。`signed: false`；不是批准 |
 
 ## 給 P4 的追加候件（未登錄）

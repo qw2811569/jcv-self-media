@@ -49,12 +49,17 @@ def now(name):
 POINTERS_1206 = {'/directions/0/factors/轉'} | {f'/directions/{i}/factors/財' for i in range(20)}
 
 
+FIN_TAIL_1206 = '會計政策、重編與合併範圍變動及獨立研究審查尚未完成；來源效期：'
+
+
 def strip_1206(direction):
     """剝掉 12/06 F-A 授權改的財效期、財理由與財來源效期，回到 12/03 的形狀供 1B 回歸比較。"""
     d = json.loads(json.dumps(direction))
     fin = d['factors']['財']
     fin['validUntil'] = None
-    fin['reason'] = fin['reason'].replace(build_rs33.FIN_TAIL_R, build_rs33.FIN_TAIL)
+    cut = fin['reason'].find(FIN_TAIL_1206)
+    if cut >= 0:
+        fin['reason'] = fin['reason'][:cut] + build_rs33.FIN_TAIL
     for src in fin['sources']:
         src.pop('validUntil', None)
     return d
@@ -338,7 +343,7 @@ class OwnerValidity1206Tests(unittest.TestCase):
         changed = [p for p in set(old) | set(new) if old.get(p, '<absent>') != new.get(p, '<absent>')]
         allow = re.compile(r'^/directions/\d+/factors/財/(validUntil|reason|sources/\d+/validUntil)$')
         self.assertEqual([p for p in changed if not allow.match(p)], [])
-        self.assertEqual(len(changed), 80)
+        self.assertEqual(len(changed), 80, '葉節點：20 欄 × validUntil、reason、兩份來源效期')
         old_e, new_e = base_1206('field-evidence.json')[0], now('field-evidence.json')[0]
         moved = {a['pointer'] for a, b in zip(old_e['entries'], new_e['entries']) if a != b}
         self.assertEqual(moved, POINTERS_1206)
@@ -379,6 +384,186 @@ class OwnerValidity1206Tests(unittest.TestCase):
         req = json.loads((HERE / 'decisions/2026-12-06-review-request.json').read_bytes())
         self.assertIs(req['signed'], False)
         self.assertEqual(req['bundle']['judgmentSha256'], hashlib.sha256((COMMITTED / 'judgment.json').read_bytes()).hexdigest())
+
+
+P4_DIFF_COMMIT = 'f942faaa18e82f0306faf62e304ac0c044192e74'
+P4_LIB = 'lecture/新手投資講座/industry-map/lib/'
+NODE = shutil.which('node') or '/Users/chenkuichen/.nvm/versions/node/v24.13.1/bin/node'
+
+
+def p4_direction_changes(tmp, old_raw, new_raw):
+    """用 P4 固定版原檔（git show 匯出到暫存）以 node 實跑 directionChanges。"""
+    for name in ('adoption-diff.mjs', 'core-data.mjs', 'packet-projector.mjs'):
+        (tmp / name).write_bytes(subprocess.check_output(['git', '-C', str(P4), 'show', f'{P4_DIFF_COMMIT}:{P4_LIB}{name}']))
+    (tmp / 'old.json').write_bytes(old_raw)
+    (tmp / 'new.json').write_bytes(new_raw)
+    (tmp / 'run.mjs').write_text("import fs from 'node:fs';import {directionChanges,ownerField} from './adoption-diff.mjs';"
+                                 "const o=JSON.parse(fs.readFileSync(process.argv[2]));const n=JSON.parse(fs.readFileSync(process.argv[3]));"
+                                 "console.log(JSON.stringify(directionChanges(o,n).map(c=>({...c,role:ownerField(c.field)?'owner':'claude'}))));",
+                                 encoding='utf-8')
+    out = subprocess.check_output([NODE, str(tmp / 'run.mjs'), str(tmp / 'old.json'), str(tmp / 'new.json')])
+    return json.loads(out)
+
+
+def canon(v):
+    return json.dumps(v, ensure_ascii=False, sort_keys=True)
+
+
+def readback_copy():
+    return json.loads(build_rs33.FIN_READBACK.read_bytes())
+
+
+class MajorFixes7429284cTests(unittest.TestCase):
+    """Codex 審 7429284c 的三項 major：P4 真 diff 配對、期限三態與理由同源、缺件不留 R。"""
+
+    R = build_rs33.OWNER_R
+
+    @unittest.skipUnless((P4 / '.git').exists() and Path(NODE).exists(), '需要本機 P4 repo 與 node')
+    def test_proposals_pair_exactly_with_real_p4_direction_changes(self):
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            changes = p4_direction_changes(tmp, base_1206('judgment.json')[1], (COMMITTED / 'judgment.json').read_bytes())
+        finally:
+            shutil.rmtree(tmp)
+        proposal = json.loads((HERE / 'decisions/2026-12-06-proposals.json').read_bytes())
+        fields = [p['field'] for p in proposal['changes']]
+        self.assertEqual(len(fields), len(set(fields)), '提案欄位重複')
+        self.assertEqual(len(proposal['changes']), len(changes))
+        matched = 0
+        for c in changes:
+            hit = [p for p in proposal['changes'] if p['field'] == c['field'] and canon(p['from']) == canon(c['from'])
+                   and canon(p['to']) == canon(c['to'])]
+            self.assertEqual(len(hit), 1, c['field'])
+            self.assertEqual(hit[0]['requiredRole'], c['role'])
+            matched += 1
+        self.assertEqual(matched, len(proposal['changes']))
+        self.assertTrue(any(c['field'].endswith('.財.sources') and isinstance(c['to'], list) for c in changes),
+                        'sources 要整個陣列配對')
+
+    def test_python_port_matches_p4_semantics_on_arrays_and_falsy(self):
+        import make_owner_validity_records as m
+        self.assertEqual(m.changed_fields({'a': [1, 2]}, {'a': [1, 3]}, 'x'), [{'field': 'x.a', 'from': [1, 2], 'to': [1, 3]}])
+        self.assertEqual(m.changed_fields({'a': {}}, {'a': {'b': 1}}, 'x'), [{'field': 'x.a.b', 'from': None, 'to': 1}])
+        self.assertEqual(m.changed_fields({'a': 0}, {'a': 1}, 'x'), [{'field': 'x.a', 'from': 0, 'to': 1}])
+
+    def scan(self, text):
+        import read_fin_originals
+        return read_fin_originals.validity_scan('<html><body>' + text + '</body></html>')
+
+    def test_scan_three_states(self):
+        self.assertEqual(self.scan('本財務報告有效至 2027-02-15。')['statedValidUntil'], '2027-02-15')
+        self.assertEqual(self.scan('本財務報告有效至 2027-02-15。')['validityStatus'], 'stated')
+        self.assertEqual(self.scan('本報告有效至116年2月15日止。')['statedValidUntil'], '2027-02-15')
+        self.assertEqual(self.scan('營運總部證明文件，有效期間自113年5月15日至116年5月14日止')['validityStatus'], 'confirmed-absent')
+        self.assertEqual(self.scan('本合約有效期間自76年1月1日起算共5年')['validityStatus'], 'confirmed-absent')
+        self.assertEqual(self.scan('本報告效期另行公告')['validityStatus'], 'unconfirmed')
+        self.assertEqual(self.scan('本報告有效至2027-02-15，本報告有效至2027-03-01')['validityStatus'], 'unconfirmed')
+        self.assertEqual(self.scan('某某有效期間尚待確認')['validityStatus'], 'unconfirmed', '找不到其他主詞的效期字樣不能當已核未載')
+        import read_fin_originals
+        self.assertEqual(read_fin_originals.validity_scan('<html><body>沒有結尾')['validityStatus'], 'unconfirmed')
+
+    def test_committed_readback_has_three_state_evidence(self):
+        rb = readback_copy()
+        for r in rb['facts']:
+            self.assertEqual(r['validityStatus'], 'confirmed-absent', (r['code'], r['period']))
+            self.assertTrue(r['completeDocument'])
+            self.assertEqual(r['selfTermHits'], [])
+            self.assertTrue(all(o['subject'] for o in r['otherTermPhrases']))
+        hit = [o for r in rb['facts'] if r['code'] == '2327' for o in r['otherTermPhrases']]
+        self.assertTrue(hit and all(o['subject'] == '文件' for o in hit), '2327 證明文件有效期間不能當財報期限')
+
+    @unittest.skipUnless((REPO / '.tmp/rs32/financial-first').is_dir(), '本機沒有 RS-32 原件存量')
+    def test_stated_expiry_flows_from_original_bytes_to_field_and_reason(self):
+        """離線副本：2345 Q2 原件加一句明載期限，從 bytes 讀回到效期、理由與逐季推導都要用它。"""
+        import read_fin_originals
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            root, cand = tmp / 'root', tmp / 'cand'
+            shutil.copytree(REPO / '.tmp/rs32/financial-first', root / '.tmp/rs32/financial-first')
+            shutil.copytree(REPO / '.tmp/rs33/r2-public-evidence', root / '.tmp/rs33/r2-public-evidence')
+            shutil.copytree(COMMITTED, cand)
+            doc = root / '.tmp/rs32/financial-first/financial-2345-2026Q2-1.html'
+            raw = doc.read_bytes().replace(b'</body>', '<p>本財務報告有效至 2027-02-15。</p></body>'.encode('utf-8'), 1)
+            doc.write_bytes(raw)
+            new_sha = hashlib.sha256(raw).hexdigest()
+            fin = json.loads((cand / 'financial-inputs.json').read_bytes())
+            for c in fin['companies']:
+                for f in c['fields']:
+                    if c['code'] == '2345' and f['period'] == '2026Q2':
+                        f['sources'][0]['renderedHtmlSha256'] = new_sha
+            (cand / 'financial-inputs.json').write_text(json.dumps(fin, ensure_ascii=False), encoding='utf-8')
+            rb = read_fin_originals.read(root, cand)
+        finally:
+            shutil.rmtree(tmp)
+        row = next(r for r in rb['facts'] if r['code'] == '2345' and r['period'] == '2026Q2')
+        self.assertTrue(row['verified'])
+        self.assertEqual((row['validityStatus'], row['statedValidUntil']), ('stated', '2027-02-15'))
+        entry, _ = fixture('2345')
+        node = {'sources': [dict(label=s['label'], url=s['url']) for s in entry['sources']],
+                'reason': 'x' + build_rs33.FIN_TAIL, 'validUntil': None}
+        for s in entry['sources']:
+            if 'SSEASON=2' in s['url']:
+                s['renderedHtmlSha256'] = new_sha
+        self.assertTrue(build_rs33.apply_fin_validity(node, entry, '2345', rb))
+        self.assertEqual(node['validUntil'], '2027-02-15')
+        der = entry['validityDerivation']['documentUntil']
+        self.assertEqual((der['2026Q2']['validUntil'], der['2026Q2']['basis']), ('2027-02-15', 'stated'))
+        self.assertEqual((der['2026Q3']['validUntil'], der['2026Q3']['basis'][:16]), (self.R, 'confirmed-absent'))
+        for words in (node['reason'], entry['validUntilReason']):
+            self.assertIn('2026Q2 原件明載期限 2027-02-15', words)
+            self.assertIn('早於 R', words)
+            self.assertNotIn('兩期原件都沒寫期限', words)
+        self.assertEqual([s['validUntil'] for s in node['sources']], ['2027-02-15', self.R])
+
+    def test_unconfirmed_or_contradictory_expiry_disables_that_quarter(self):
+        entry, rb = fixture('2345')
+        for r in rb['facts']:
+            if r['code'] == '2345' and r['period'] == '2026Q2':
+                r['validityStatus'] = 'unconfirmed'
+        until, _, der = build_rs33.fin_validity('2345', entry, rb)
+        self.assertIsNone(until)
+        self.assertIsNone(der['documentUntil']['2026Q2']['validUntil'])
+        self.assertEqual(der['documentUntil']['2026Q3']['validUntil'], self.R)
+        entry, rb = fixture('2345')
+        entry['sources'][0]['validUntil'] = '2027-01-31'
+        for r in rb['facts']:
+            if r['code'] == '2345' and r['period'] == '2026Q2':
+                r.update(validityStatus='stated', statedValidUntil='2027-02-15', statedValidUntilLocator=dict(text='本報告有效至2027-02-15'))
+        until, _, der = build_rs33.fin_validity('2345', entry, rb)
+        self.assertIsNone(until)
+        self.assertTrue(any('互相矛盾' in p for p in der['problems']))
+
+    def test_missing_readback_leaves_no_r_for_that_quarter(self):
+        entry, rb = fixture('2345')
+        rb['facts'] = [r for r in rb['facts'] if not (r['code'] == '2345' and r['period'] == '2026Q2')]
+        node = {'sources': [dict(label=s['label'], url=s['url']) for s in entry['sources']],
+                'reason': 'x' + build_rs33.FIN_TAIL, 'validUntil': None}
+        self.assertFalse(build_rs33.apply_fin_validity(node, entry, '2345', rb))
+        der = entry['validityDerivation']['documentUntil']
+        self.assertIsNone(der['2026Q2']['validUntil'])
+        self.assertIn('原件讀回缺或未通過', ''.join(der['2026Q2']['problems']))
+        self.assertEqual(der['2026Q3']['validUntil'], self.R, '另一季有證的紀錄保留')
+        self.assertIsNone(node['validUntil'])
+        self.assertTrue(all('validUntil' not in s for s in node['sources']))
+        self.assertTrue(all(s.get('validUntil') is None for s in entry['sources']))
+
+    def test_mismatched_readback_leaves_no_r(self):
+        entry, rb = fixture('2345')
+        for r in rb['facts']:
+            if r['code'] == '2345' and r['period'] == '2026Q2':
+                r['readSha256'] = '1' * 64
+        until, _, der = build_rs33.fin_validity('2345', entry, rb)
+        self.assertIsNone(until)
+        self.assertIsNone(der['documentUntil']['2026Q2']['validUntil'])
+
+    def test_financial_one_of_two_missing_disables_only_that_quarter(self):
+        entry, rb = fixture('2883')
+        rb['facts'] = [r for r in rb['facts'] if not (r['code'] == '2883' and r['metric'] == 'netRevenue' and r['period'] == '2026Q3')]
+        until, _, der = build_rs33.fin_validity('2883', entry, rb)
+        self.assertIsNone(until)
+        self.assertIsNone(der['documentUntil']['2026Q3']['validUntil'])
+        self.assertEqual(der['documentUntil']['2026Q2']['validUntil'], self.R)
+        self.assertNotIn('2026Q2', ''.join(der['problems']))
 
 
 if __name__ == '__main__':

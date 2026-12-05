@@ -69,8 +69,6 @@ RULING_NO_TERM = dict(id='RS33-OR-20261206-3', item='已取原件本身沒寫期
                       appliedHere='只用在原 20 方向 /factors/財 的必要來源；不外推到其他欄位')
 # 已知、未解的財報更正（code, period）→ 說明。repo 內目前沒有任何一筆；有就不能用 R 代替。
 KNOWN_CORRECTIONS_UNRESOLVED = {}
-FIN_TAIL_R = ('會計政策、重編與合併範圍變動及獨立研究審查尚未完成；來源效期依本人 2026-12-06 F-A 與無期限例外，'
-              '取重驗點 2027-03-31（含當日），R 之前讀到更正即停用。')
 S1_3231_SHA = 'e5b57e6cdfd1d48a7a833005572844b8708180df29e94bb1fa883b6426c1f51d'
 
 NO_SOURCE_REASON = ('截至 2026-12-01 本輪沒有取得 2027 續期可用的新原件；不沿用 2026-10-09-c 的舊等級，'
@@ -321,46 +319,78 @@ def source_fingerprint(src):
 def fin_validity(code, entry, readback, recheck=OWNER_R, known=None):
     """F-A＋無期限例外：回 (validUntil 或 None, 各期原件到期日 dict, 推導紀錄)。
 
-    必要事實缺一筆、讀回未通過、指紋對不上、有已知未解更正，都回 None（停用）。
-    每份原件：原件寫明的到期日優先，沒寫才視同 R；欄位效期取全部原件與 R 的最早一天，含當日。
-    結果早於觀測日不成立（不倒填）。
+    逐季判：該季必要事實全部讀回通過、指紋相同、沒有已知未解更正，才給該季原件到期日；
+    原件明載期限（讀回 stated，或候選來源已記）優先，讀回「已核未載」才視同 R，「無法確認」停用。
+    任一季沒給到期日，欄位停用；欄位效期取兩季與 R 的最早一天，含當日；早於觀測日不倒填。
     """
     known = KNOWN_CORRECTIONS_UNRESOLVED if known is None else known
     rows = {(r['code'], r['metric'], r['period']): r for r in readback['facts']}
     sources = {source_period(s): s for s in entry.get('sources') or []}
-    facts, problems, doc_until = [], [], {}
+    facts, problems, documents = [], [], {}
     for period in ('2026Q2', '2026Q3'):
         src = sources.get(period)
+        mine = []
         if src is None:
-            problems.append(f'{period} 沒有來源')
-            continue
-        if (code, period) in known:
-            problems.append(f'{period} 有已知未解更正：{known[(code, period)]}')
-        stated = src.get('validUntil')
-        for metric in fin_metrics(code):
-            r = rows.get((code, metric, period))
-            if r is None or not r.get('verified'):
-                problems.append(f'{metric}/{period} 原件讀回缺或未通過')
-                continue
-            if r.get('readSha256') != source_fingerprint(src):
-                problems.append(f'{metric}/{period} 讀回原件與候選來源指紋不同')
-                continue
-            stated = stated or r.get('statedValidUntil')
-            facts.append(dict(metric=metric, period=period, sha256=r['readSha256'], locator=r.get('locator'),
-                              value=r.get('extractedValue'), localPath=r.get('localPath')))
-        doc_until[period] = (stated, 'stated-by-original') if stated else (recheck, 'no-term-in-original→R（RS33-OR-20261206-3）')
+            mine.append(f'{period} 沒有來源')
+        else:
+            if (code, period) in known:
+                mine.append(f'{period} 有已知未解更正：{known[(code, period)]}')
+            stated, statuses = set(), set()
+            if src.get('validUntil'):
+                stated.add((src['validUntil'], '候選來源記錄的期限'))
+            for metric in fin_metrics(code):
+                r = rows.get((code, metric, period))
+                if r is None or not r.get('verified'):
+                    mine.append(f'{metric}/{period} 原件讀回缺或未通過')
+                    continue
+                if r.get('readSha256') != source_fingerprint(src):
+                    mine.append(f'{metric}/{period} 讀回原件與候選來源指紋不同')
+                    continue
+                statuses.add(r.get('validityStatus'))
+                if r.get('validityStatus') == 'stated':
+                    stated.add((r['statedValidUntil'], f"原件明載（SHA {r['readSha256'][:12]}…，{r['statedValidUntilLocator']['text'][:40]}）"))
+                facts.append(dict(metric=metric, period=period, sha256=r['readSha256'], locator=r.get('locator'),
+                                  value=r.get('extractedValue'), localPath=r.get('localPath'),
+                                  validityStatus=r.get('validityStatus'), validityBasis=r.get('statedValidUntilBasis')))
+            if not mine:
+                if 'unconfirmed' in statuses or None in statuses:
+                    mine.append(f'{period} 原件期限無法確認')
+                elif len({d for d, _ in stated}) > 1:
+                    mine.append(f'{period} 原件期限互相矛盾：' + '、'.join(sorted(d for d, _ in stated)))
+        if mine:
+            documents[period] = dict(validUntil=None, basis='未核：該季不給來源效期', problems=mine)
+            problems += mine
+        elif stated:
+            d, why = sorted(stated)[0]
+            documents[period] = dict(validUntil=d, basis='stated', detail=why)
+        else:
+            documents[period] = dict(validUntil=recheck, basis='confirmed-absent→R（RS33-OR-20261206-3）',
+                                     detail='讀回已核原件未載本件期限')
     observed = [s.get('observedAt') for s in sources.values() if s.get('observedAt')]
     until = None
-    if not problems and len(doc_until) == 2:
-        until = min([d for d, _ in doc_until.values()] + [recheck])
+    if not problems:
+        until = min([d['validUntil'] for d in documents.values()] + [recheck])
         if observed and until < max(observed):
             problems.append(f'結果 {until} 早於觀測日 {max(observed)}，不倒填')
             until = None
-    derivation = dict(rule='min(各必要原件到期日, R)，含當日', earliestRecheck=recheck,
+    derivation = dict(rule='min(各季必要原件到期日, R)，含當日', earliestRecheck=recheck,
                       ownerRulings=[RULING_F_A['id'], RULING_NO_TERM['id']],
-                      requiredFacts=facts, documentUntil={p: dict(validUntil=d, basis=b) for p, (d, b) in doc_until.items()},
+                      requiredFacts=facts, documentUntil=documents,
                       result=until, problems=problems, readback=ref(FIN_READBACK) if FIN_READBACK.exists() else None)
-    return until, {p: d for p, (d, _) in doc_until.items()}, derivation
+    return until, {p: d['validUntil'] for p, d in documents.items()}, derivation
+
+
+def validity_words(until, derivation):
+    """理由與效期出自同一份推導。"""
+    docs = derivation['documentUntil']
+    parts = []
+    for p, d in docs.items():
+        if d['basis'] == 'stated':
+            parts.append(f'{p} 原件明載期限 {d["validUntil"]}')
+        else:
+            parts.append(f'{p} 原件已核未載期限，依無期限例外視同 R')
+    pick = '取最早者 ' + until + ('（即 R）' if until == OWNER_R else '（早於 R）')
+    return f'本人 2026-12-06 F-A：R={OWNER_R}（20 欄共用，含當日）；' + '；'.join(parts) + '；' + pick + '。R 之前讀到更正即停用，不倒填。'
 
 
 def apply_fin_validity(node, entry, code, readback):
@@ -374,10 +404,10 @@ def apply_fin_validity(node, entry, code, readback):
     for src in node['sources']:
         src['validUntil'] = docs[source_period(src)]
     node['validUntil'] = entry['validUntil'] = until
-    node['reason'] = node['reason'].replace(FIN_TAIL, FIN_TAIL_R)
+    words = validity_words(until, derivation)
+    node['reason'] = node['reason'].replace(FIN_TAIL, '會計政策、重編與合併範圍變動及獨立研究審查尚未完成；來源效期：' + words)
     entry['status'] = entry['status'].replace('_NO_VALIDITY_DATE', '') + '_OWNER_FA_VALIDITY_R'
-    entry['validUntilReason'] = (f'本人 2026-12-06 F-A：R={OWNER_R}（20 欄共用，含當日）；兩期原件都沒寫期限，依無期限例外視同 R；'
-                                 f'取最早者 {until}。R 之前讀到更正即停用，不倒填。')
+    entry['validUntilReason'] = words
     return True
 
 

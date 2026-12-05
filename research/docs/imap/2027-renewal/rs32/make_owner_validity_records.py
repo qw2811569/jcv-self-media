@@ -8,6 +8,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import re
 import subprocess
 import sys
 
@@ -60,30 +61,69 @@ def rulings():
              owner_words='新例外：准。來源原件本身沒寫期限時，它的到期日視同最早重驗點 R，也就是 validUntil = R。'
                          '本人接受這個風險：R 之前如果有更正，要等讀到更正才會停用。',
              operationalized=('本包只用在原 20 方向 /factors/財 的必要原件：原件存在、可讀、SHA 與候選相同、'
-                              '重抽值相同且原件沒寫期限時，該原件到期日視同 R。R 之前讀到更正就從讀到那天停用，'
+                              '重抽值相同，且全文讀回「已核未載」本件期限時，該原件到期日視同 R；原件明載期限就用原件的，'
+                              '期限讀不清或矛盾就停用。R 之前讀到更正就從讀到那天停用，'
                               '不倒填舊效期。3231 轉沒有 R，也缺 S2、S3，不適用。'),
              scope=dict(fields=[f'/directions/{i}/factors/財/sources' for i in range(20)],
                         notExtendedTo='沒有 R 的欄位、未取得的原件'), **common),
     ]
 
 
-def walk(x, p=''):
+def canon(v):
+    """P4 canonicalJson 的比較等價：遞迴排序鍵。"""
+    return json.dumps(v, ensure_ascii=False, sort_keys=True)
+
+
+def js_falsy(v):
+    return v is None or v is False or v == '' or (isinstance(v, (int, float)) and not isinstance(v, bool) and v == 0)
+
+
+def changed_fields(before, after, prefix=''):
+    """照 P4 f942faaa lib/adoption-diff.mjs changedFields：陣列整個當一個欄位，不拆元素。"""
+    if canon(before) == canon(after):
+        return []
+    if js_falsy(before) or js_falsy(after) or not isinstance(before, dict) or not isinstance(after, dict):
+        return [dict(field=prefix, **{'from': before}, to=after)]
+    out = []
+    for key in sorted(set(before) | set(after)):
+        field = f'{prefix}.{key}' if prefix else key
+        if key not in before or key not in after:
+            out.append(dict(field=field, **{'from': before.get(key)}, to=after.get(key)))
+        else:
+            out += changed_fields(before[key], after[key], field)
+    return out
+
+
+def direction_changes(previous, bundle):
+    """照 P4 directionChanges：以代表股代號對位，欄位名 directions[code=XXXX].…。"""
+    out = []
+    for row in bundle['directions']:
+        code = row['representative']['code']
+        prev = next((d for d in previous['directions'] if d['representative']['code'] == code), None)
+        out += changed_fields(prev, row, f'directions[code={code}]')
+    return out
+
+
+OWNER_FIELD = re.compile(r'(?:representative|members|\.direction$|\.id$)|^rubric(?:Version$|\.)')
+
+
+def leaf_walk(x, p=''):
     if isinstance(x, dict):
         for k, v in x.items():
-            yield from walk(v, f'{p}/{k}')
+            yield from leaf_walk(v, f'{p}/{k}')
     elif isinstance(x, list):
         for i, v in enumerate(x):
-            yield from walk(v, f'{p}/{i}')
+            yield from leaf_walk(v, f'{p}/{i}')
     else:
         yield p, x
 
 
-def kind_of(path):
-    if path.endswith('/reason'):
-        return 'factor-text', b.RULING_F_A['id']
-    if '/sources/' in path:
-        return 'source-validity', b.RULING_NO_TERM['id']
-    return 'factor-validity', b.RULING_F_A['id']
+def kind_of(field):
+    if field.endswith('.reason'):
+        return 'factor-text', [b.RULING_F_A['id']]
+    if field.endswith('.sources'):
+        return 'source-validity', [b.RULING_F_A['id'], b.RULING_NO_TERM['id']]
+    return 'factor-validity', [b.RULING_F_A['id'], b.RULING_NO_TERM['id']]
 
 
 def sha(raw):
@@ -97,16 +137,18 @@ def dump(v):
 def build(candidate=CANDIDATE):
     old_raw = subprocess.check_output(['git', '-C', str(ROOT), 'show', f'{BASE_COMMIT}:{REL}judgment.json'])
     new_raw = (candidate / 'judgment.json').read_bytes()
-    old, new = dict(walk(json.loads(old_raw))), dict(walk(json.loads(new_raw)))
+    old_j, new_j = json.loads(old_raw), json.loads(new_raw)
     changes, rows = [], []
-    for path in sorted(set(old) | set(new), key=lambda p: [int(s) if s.isdigit() else s for s in p.split('/')]):
-        if old.get(path, '<absent>') == new.get(path, '<absent>'):
-            continue
-        kind, ruling = kind_of(path)
+    for c in direction_changes(old_j, new_j):
+        kind, ruling = kind_of(c['field'])
+        role = 'owner' if OWNER_FIELD.search(c['field']) else 'claude'
         changes.append(dict(schema='imap.proposal/v1', id=f'P-20261206-RS33-{len(changes) + 1:03d}', author=AUTHOR,
-                            requiredRole='claude', field=path, **{'from': old.get(path)}, to=new.get(path),
-                            kind=kind, status='open'))
-        rows.append(dict(proposalId=changes[-1]['id'], field=path, ownerRuling=ruling))
+                            requiredRole=role, field=c['field'], **{'from': c['from']}, to=c['to'], kind=kind, status='open'))
+        rows.append(dict(proposalId=changes[-1]['id'], field=c['field'], requiredRole=role, ownerRulings=ruling))
+    old, new = dict(leaf_walk(old_j)), dict(leaf_walk(new_j))
+    leaves = [dict(pointer=p, **{'from': old.get(p)}, to=new.get(p))
+              for p in sorted(set(old) | set(new), key=lambda p: [int(x) if x.isdigit() else x for x in p.split('/')])
+              if old.get(p, '<absent>') != new.get(p, '<absent>')]
     proposal = dict(schema='imap.proposal/v1', id='P-20261206-RS33', author=AUTHOR, requiredRole='claude', changes=changes)
     praw = dump(proposal)
     sums = (candidate / 'SHA256SUMS').read_bytes()
@@ -129,13 +171,19 @@ def build(candidate=CANDIDATE):
                                   sha256=sha(praw), changes=len(changes)),
                    ownerRulings=dict(path=b.OWNER_DECISIONS, ids=[r['id'] for r in rulings()]),
                    fieldToRuling=rows, financial20=table,
+                   diffBasis=dict(tool='P4 f942faaa lib/adoption-diff.mjs directionChanges（Python 移植；測試以 P4 原檔 node 實跑核對）',
+                                  base=f'{BASE_COMMIT}:{REL}judgment.json', subject='目前候選 judgment.json',
+                                  scope='只涵蓋本輪 0894509e→目前候選的差異；整包對 P4 basedOn 的全差異提案屬整包採用，不在本票'),
+                   leafDetail=dict(path='research/docs/imap/2027-renewal/rs32/decisions/2026-12-06-leaf-diff.json',
+                                   note='葉節點明細只供審查對照，不是可簽提案'),
                    wistronTurn=dict(field='/directions/0/factors/轉', unchanged=jd['directions'][0]['factors']['轉'],
                                     ownerRuling=turn.get('ownerRuling')),
                    reviewRequested=['Claude 逐欄（20 列財＋3231 轉）', 'Codex 工程'], signed=False,
                    note='施工者不自簽；本檔只是請求，不是批准。')
     return {'2026-12-06-owner-rulings.jsonl': ''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in rulings()).encode('utf-8'),
             '2026-12-06-proposals.json': praw,
-            '2026-12-06-review-request.json': dump(request)}
+            '2026-12-06-review-request.json': dump(request),
+            '2026-12-06-leaf-diff.json': dump(dict(schema='rs33-leaf-diff/v1', note='不是提案；P4 以 directionChanges 欄位配對', leaves=leaves))}
 
 
 def main():
