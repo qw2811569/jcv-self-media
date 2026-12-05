@@ -85,7 +85,6 @@ CONF=~/.config/jcv-live-edit                   # Ops 設定，留內碟（見下
   "self-media": {
     "root": "/Volumes/JCV-Projects/runtime/live-edit/content/self-media",
     "public": false,
-    "adapter_python": "/opt/homebrew/bin/python3",
     "adapter": "/Volumes/JCV-Projects/runtime/live-edit/selfmedia-adapters/self-media/live-edit/adapter.py",
     "adapter_timeout": 900,
     "adapter_path_env": "/usr/bin:/bin",
@@ -275,7 +274,7 @@ esac
 
 ## 7. 開發端手動取回改稿（只從本機 commit）
 
-**前置條件**：正式根身分與復位狀態要正常（沒有第 6 節停手點未結案、HA 沒有通知根狀態不明）；不確定就停，不取稿，先問 HA。第 5 節回歸的 `verify` 只核起版根提交，不能證明近期改稿都在，不能拿來代替 HA 確認。
+**前置條件**：**每次**取稿前，先取得 HA 對本次的明確確認：正式內容根的身分、復位狀態，以及要取的近期改稿／目標版本。沒有拿到這次的確認就停，不取稿；沒收到停手通知或沒有未結案的停手點，都不能當成確認。第 5 節回歸的 `verify` 只核起版根提交，不能證明近期改稿都在，不能拿來代替 HA 確認。
 
 本版沒有遠端 `live`。需要把正式環境的改稿帶回開發時，由自媒體助理在 mac-mini 本機從內容 git 取，不推任何遠端。**本卡只把正式版檔案輸出到一個全新、獨占的交接目錄**，不提供直接寫進開發 worktree 的命令；要不要套用、怎麼合併，由該 worktree 的主人比對後自己改並開 PR。
 
