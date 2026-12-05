@@ -189,19 +189,21 @@
         },
         "財": {
           "level": 1,
-          "reason": "2026Q2 operatingProfit=33447284000 元；2026Q3=48671931000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動、來源效期及獨立研究審查尚未完成。",
+          "reason": "2026Q2 operatingProfit=33447284000 元；2026Q3=48671931000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動及獨立研究審查尚未完成；來源效期依本人 2026-12-06 F-A 與無期限例外，取重驗點 2027-03-31（含當日），R 之前讀到更正即停用。",
           "sources": [
             {
               "label": "MOPS 3231 2026Q2 合併財報單季欄",
-              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3231&SYEAR=2026&SSEASON=2&REPORT_ID=C"
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3231&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+              "validUntil": "2027-03-31"
             },
             {
               "label": "MOPS 3231 2026Q3 合併財報單季欄",
-              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3231&SYEAR=2026&SSEASON=3&REPORT_ID=C"
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3231&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+              "validUntil": "2027-03-31"
             }
           ],
           "observedAt": "2026-11-16",
-          "validUntil": null
+          "validUntil": "2027-03-31"
         }
       },
       "valuation": {
@@ -452,19 +454,21 @@
         },
         "財": {
           "level": 1,
-          "reason": "2026Q2 operatingProfit=14331320000 元；2026Q3=16121935000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動、來源效期及獨立研究審查尚未完成。",
+          "reason": "2026Q2 operatingProfit=14331320000 元；2026Q3=16121935000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動及獨立研究審查尚未完成；來源效期依本人 2026-12-06 F-A 與無期限例外，取重驗點 2027-03-31（含當日），R 之前讀到更正即停用。",
           "sources": [
             {
               "label": "MOPS 2345 2026Q2 合併財報單季欄",
-              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2345&SYEAR=2026&SSEASON=2&REPORT_ID=C"
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2345&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+              "validUntil": "2027-03-31"
             },
             {
               "label": "MOPS 2345 2026Q3 合併財報單季欄",
-              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2345&SYEAR=2026&SSEASON=3&REPORT_ID=C"
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2345&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+              "validUntil": "2027-03-31"
             }
           ],
           "observedAt": "2026-11-16",
-          "validUntil": null
+          "validUntil": "2027-03-31"
         }
       },
       "valuation": {
@@ -703,19 +707,21 @@
         },
         "財": {
           "level": 1,
-          "reason": "2026Q2 operatingProfit=13477619000 元；2026Q3=16855545000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動、來源效期及獨立研究審查尚未完成。",
+          "reason": "2026Q2 operatingProfit=13477619000 元；2026Q3=16855545000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動及獨立研究審查尚未完成；來源效期依本人 2026-12-06 F-A 與無期限例外，取重驗點 2027-03-31（含當日），R 之前讀到更正即停用。",
           "sources": [
             {
               "label": "MOPS 3017 2026Q2 合併財報單季欄",
-              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3017&SYEAR=2026&SSEASON=2&REPORT_ID=C"
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3017&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+              "validUntil": "2027-03-31"
             },
             {
               "label": "MOPS 3017 2026Q3 合併財報單季欄",
-              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3017&SYEAR=2026&SSEASON=3&REPORT_ID=C"
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3017&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+              "validUntil": "2027-03-31"
             }
           ],
           "observedAt": "2026-11-16",
-          "validUntil": null
+          "validUntil": "2027-03-31"
         }
       },
       "valuation": {
@@ -964,19 +970,21 @@
         },
         "財": {
           "level": 1,
-          "reason": "2026Q2 operatingProfit=28979336000 元；2026Q3=43783669000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動、來源效期及獨立研究審查尚未完成。",
+          "reason": "2026Q2 operatingProfit=28979336000 元；2026Q3=43783669000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動及獨立研究審查尚未完成；來源效期依本人 2026-12-06 F-A 與無期限例外，取重驗點 2027-03-31（含當日），R 之前讀到更正即停用。",
           "sources": [
             {
               "label": "MOPS 2344 2026Q2 合併財報單季欄",
-              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2344&SYEAR=2026&SSEASON=2&REPORT_ID=C"
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2344&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+              "validUntil": "2027-03-31"
             },
             {
               "label": "MOPS 2344 2026Q3 合併財報單季欄",
-              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2344&SYEAR=2026&SSEASON=3&REPORT_ID=C"
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2344&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+              "validUntil": "2027-03-31"
             }
           ],
           "observedAt": "2026-11-16",
-          "validUntil": null
+          "validUntil": "2027-03-31"
         }
       },
       "valuation": {
@@ -1219,19 +1227,21 @@
         },
         "財": {
           "level": 1,
-          "reason": "2026Q2 operatingProfit=1848093000 元；2026Q3=4334465000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動、來源效期及獨立研究審查尚未完成。",
+          "reason": "2026Q2 operatingProfit=1848093000 元；2026Q3=4334465000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動及獨立研究審查尚未完成；來源效期依本人 2026-12-06 F-A 與無期限例外，取重驗點 2027-03-31（含當日），R 之前讀到更正即停用。",
           "sources": [
             {
               "label": "MOPS 6213 2026Q2 合併財報單季欄",
-              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6213&SYEAR=2026&SSEASON=2&REPORT_ID=C"
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6213&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+              "validUntil": "2027-03-31"
             },
             {
               "label": "MOPS 6213 2026Q3 合併財報單季欄",
-              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6213&SYEAR=2026&SSEASON=3&REPORT_ID=C"
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6213&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+              "validUntil": "2027-03-31"
             }
           ],
           "observedAt": "2026-11-16",
-          "validUntil": null
+          "validUntil": "2027-03-31"
         }
       },
       "valuation": {
@@ -1474,19 +1484,21 @@
         },
         "財": {
           "level": 1,
-          "reason": "2026Q2 operatingProfit=1179950000 元；2026Q3=1596057000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動、來源效期及獨立研究審查尚未完成。",
+          "reason": "2026Q2 operatingProfit=1179950000 元；2026Q3=1596057000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動及獨立研究審查尚未完成；來源效期依本人 2026-12-06 F-A 與無期限例外，取重驗點 2027-03-31（含當日），R 之前讀到更正即停用。",
           "sources": [
             {
               "label": "MOPS 6442 2026Q2 合併財報單季欄",
-              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6442&SYEAR=2026&SSEASON=2&REPORT_ID=C"
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6442&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+              "validUntil": "2027-03-31"
             },
             {
               "label": "MOPS 6442 2026Q3 合併財報單季欄",
-              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6442&SYEAR=2026&SSEASON=3&REPORT_ID=C"
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6442&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+              "validUntil": "2027-03-31"
             }
           ],
           "observedAt": "2026-11-16",
-          "validUntil": null
+          "validUntil": "2027-03-31"
         }
       },
       "valuation": {
@@ -1714,19 +1726,21 @@
         },
         "財": {
           "level": 1,
-          "reason": "2026Q2 operatingProfit=1646681000 元；2026Q3=3629312000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動、來源效期及獨立研究審查尚未完成。",
+          "reason": "2026Q2 operatingProfit=1646681000 元；2026Q3=3629312000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動及獨立研究審查尚未完成；來源效期依本人 2026-12-06 F-A 與無期限例外，取重驗點 2027-03-31（含當日），R 之前讀到更正即停用。",
           "sources": [
             {
               "label": "MOPS 3661 2026Q2 合併財報單季欄",
-              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3661&SYEAR=2026&SSEASON=2&REPORT_ID=C"
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3661&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+              "validUntil": "2027-03-31"
             },
             {
               "label": "MOPS 3661 2026Q3 合併財報單季欄",
-              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3661&SYEAR=2026&SSEASON=3&REPORT_ID=C"
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3661&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+              "validUntil": "2027-03-31"
             }
           ],
           "observedAt": "2026-11-16",
-          "validUntil": null
+          "validUntil": "2027-03-31"
         }
       },
       "valuation": {
@@ -1950,19 +1964,21 @@
         "財": {
           "level": 0,
           "gapStatus": "opposing",
-          "reason": "2026Q2 operatingProfit=1310750000 元；2026Q3=1285156000 元；未增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；本次比對三欄未變：2026-12-01 重抓 2026Q3 合併財報，營益、營收、EPS 與 11/16 抽數相同；其他欄位與來源效期沒有比對；會計政策、重編與合併範圍變動、來源效期及獨立研究審查尚未完成。",
+          "reason": "2026Q2 operatingProfit=1310750000 元；2026Q3=1285156000 元；未增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；本次比對三欄未變：2026-12-01 重抓 2026Q3 合併財報，營益、營收、EPS 與 11/16 抽數相同；其他欄位與來源效期沒有比對；會計政策、重編與合併範圍變動及獨立研究審查尚未完成；來源效期依本人 2026-12-06 F-A 與無期限例外，取重驗點 2027-03-31（含當日），R 之前讀到更正即停用。",
           "sources": [
             {
               "label": "MOPS 6781 2026Q2 合併財報單季欄",
-              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6781&SYEAR=2026&SSEASON=2&REPORT_ID=C"
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6781&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+              "validUntil": "2027-03-31"
             },
             {
               "label": "MOPS 6781 2026Q3 合併財報單季欄",
-              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6781&SYEAR=2026&SSEASON=3&REPORT_ID=C"
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6781&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+              "validUntil": "2027-03-31"
             }
           ],
           "observedAt": "2026-11-16",
-          "validUntil": null
+          "validUntil": "2027-03-31"
         }
       },
       "valuation": {
@@ -2220,19 +2236,21 @@
         },
         "財": {
           "level": 1,
-          "reason": "2026Q2 operatingProfit=603658000 元；2026Q3=726235000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動、來源效期及獨立研究審查尚未完成。",
+          "reason": "2026Q2 operatingProfit=603658000 元；2026Q3=726235000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動及獨立研究審查尚未完成；來源效期依本人 2026-12-06 F-A 與無期限例外，取重驗點 2027-03-31（含當日），R 之前讀到更正即停用。",
           "sources": [
             {
               "label": "MOPS 1560 2026Q2 合併財報單季欄",
-              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=1560&SYEAR=2026&SSEASON=2&REPORT_ID=C"
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=1560&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+              "validUntil": "2027-03-31"
             },
             {
               "label": "MOPS 1560 2026Q3 合併財報單季欄",
-              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=1560&SYEAR=2026&SSEASON=3&REPORT_ID=C"
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=1560&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+              "validUntil": "2027-03-31"
             }
           ],
           "observedAt": "2026-11-16",
-          "validUntil": null
+          "validUntil": "2027-03-31"
         }
       },
       "valuation": {
@@ -2443,19 +2461,21 @@
         },
         "財": {
           "level": 1,
-          "reason": "2026Q2 operatingProfit=766602651000 元；2026Q3=876445164000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動、來源效期及獨立研究審查尚未完成。",
+          "reason": "2026Q2 operatingProfit=766602651000 元；2026Q3=876445164000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動及獨立研究審查尚未完成；來源效期依本人 2026-12-06 F-A 與無期限例外，取重驗點 2027-03-31（含當日），R 之前讀到更正即停用。",
           "sources": [
             {
               "label": "MOPS 2330 2026Q2 合併財報單季欄",
-              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2330&SYEAR=2026&SSEASON=2&REPORT_ID=C"
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2330&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+              "validUntil": "2027-03-31"
             },
             {
               "label": "MOPS 2330 2026Q3 合併財報單季欄",
-              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2330&SYEAR=2026&SSEASON=3&REPORT_ID=C"
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2330&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+              "validUntil": "2027-03-31"
             }
           ],
           "observedAt": "2026-11-16",
-          "validUntil": null
+          "validUntil": "2027-03-31"
         }
       },
       "valuation": {
@@ -2670,19 +2690,21 @@
         },
         "財": {
           "level": 1,
-          "reason": "2026Q2 operatingProfit=6651152000 元；2026Q3=10527733000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動、來源效期及獨立研究審查尚未完成。",
+          "reason": "2026Q2 operatingProfit=6651152000 元；2026Q3=10527733000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動及獨立研究審查尚未完成；來源效期依本人 2026-12-06 F-A 與無期限例外，取重驗點 2027-03-31（含當日），R 之前讀到更正即停用。",
           "sources": [
             {
               "label": "MOPS 3037 2026Q2 合併財報單季欄",
-              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3037&SYEAR=2026&SSEASON=2&REPORT_ID=C"
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3037&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+              "validUntil": "2027-03-31"
             },
             {
               "label": "MOPS 3037 2026Q3 合併財報單季欄",
-              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3037&SYEAR=2026&SSEASON=3&REPORT_ID=C"
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3037&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+              "validUntil": "2027-03-31"
             }
           ],
           "observedAt": "2026-11-16",
-          "validUntil": null
+          "validUntil": "2027-03-31"
         }
       },
       "valuation": {
@@ -2901,19 +2923,21 @@
         },
         "財": {
           "level": 1,
-          "reason": "2026Q2 operatingProfit=1206081000 元；2026Q3=1798799000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動、來源效期及獨立研究審查尚未完成。",
+          "reason": "2026Q2 operatingProfit=1206081000 元；2026Q3=1798799000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動及獨立研究審查尚未完成；來源效期依本人 2026-12-06 F-A 與無期限例外，取重驗點 2027-03-31（含當日），R 之前讀到更正即停用。",
           "sources": [
             {
               "label": "MOPS 1519 2026Q2 合併財報單季欄",
-              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=1519&SYEAR=2026&SSEASON=2&REPORT_ID=C"
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=1519&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+              "validUntil": "2027-03-31"
             },
             {
               "label": "MOPS 1519 2026Q3 合併財報單季欄",
-              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=1519&SYEAR=2026&SSEASON=3&REPORT_ID=C"
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=1519&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+              "validUntil": "2027-03-31"
             }
           ],
           "observedAt": "2026-11-16",
-          "validUntil": null
+          "validUntil": "2027-03-31"
         }
       },
       "valuation": {
@@ -3160,19 +3184,21 @@
         },
         "財": {
           "level": 1,
-          "reason": "2026Q2 operatingProfit=5205062000 元；2026Q3=6081326000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動、來源效期及獨立研究審查尚未完成。",
+          "reason": "2026Q2 operatingProfit=5205062000 元；2026Q3=6081326000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動及獨立研究審查尚未完成；來源效期依本人 2026-12-06 F-A 與無期限例外，取重驗點 2027-03-31（含當日），R 之前讀到更正即停用。",
           "sources": [
             {
               "label": "MOPS 2404 2026Q2 合併財報單季欄",
-              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2404&SYEAR=2026&SSEASON=2&REPORT_ID=C"
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2404&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+              "validUntil": "2027-03-31"
             },
             {
               "label": "MOPS 2404 2026Q3 合併財報單季欄",
-              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2404&SYEAR=2026&SSEASON=3&REPORT_ID=C"
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2404&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+              "validUntil": "2027-03-31"
             }
           ],
           "observedAt": "2026-11-16",
-          "validUntil": null
+          "validUntil": "2027-03-31"
         }
       },
       "valuation": {
@@ -3395,19 +3421,21 @@
         },
         "財": {
           "level": 1,
-          "reason": "2026Q2 operatingProfit=11748714000 元；2026Q3=14602894000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；2026-12-01 兩次重抓 2026Q3 合併財報都逾時未收全，補正狀態未核；會計政策、重編與合併範圍變動、來源效期及獨立研究審查尚未完成。",
+          "reason": "2026Q2 operatingProfit=11748714000 元；2026Q3=14602894000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；2026-12-01 兩次重抓 2026Q3 合併財報都逾時未收全，補正狀態未核；會計政策、重編與合併範圍變動及獨立研究審查尚未完成；來源效期依本人 2026-12-06 F-A 與無期限例外，取重驗點 2027-03-31（含當日），R 之前讀到更正即停用。",
           "sources": [
             {
               "label": "MOPS 2327 2026Q2 合併財報單季欄",
-              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2327&SYEAR=2026&SSEASON=2&REPORT_ID=C"
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2327&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+              "validUntil": "2027-03-31"
             },
             {
               "label": "MOPS 2327 2026Q3 合併財報單季欄",
-              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2327&SYEAR=2026&SSEASON=3&REPORT_ID=C"
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2327&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+              "validUntil": "2027-03-31"
             }
           ],
           "observedAt": "2026-11-16",
-          "validUntil": null
+          "validUntil": "2027-03-31"
         }
       },
       "valuation": {
@@ -3630,19 +3658,21 @@
         "財": {
           "level": 0,
           "gapStatus": "opposing",
-          "reason": "2026Q2 operatingProfit=3155413000 元；2026Q3=3128958000 元；未增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動、來源效期及獨立研究審查尚未完成。",
+          "reason": "2026Q2 operatingProfit=3155413000 元；2026Q3=3128958000 元；未增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動及獨立研究審查尚未完成；來源效期依本人 2026-12-06 F-A 與無期限例外，取重驗點 2027-03-31（含當日），R 之前讀到更正即停用。",
           "sources": [
             {
               "label": "MOPS 6446 2026Q2 合併財報單季欄",
-              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6446&SYEAR=2026&SSEASON=2&REPORT_ID=C"
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6446&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+              "validUntil": "2027-03-31"
             },
             {
               "label": "MOPS 6446 2026Q3 合併財報單季欄",
-              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6446&SYEAR=2026&SSEASON=3&REPORT_ID=C"
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6446&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+              "validUntil": "2027-03-31"
             }
           ],
           "observedAt": "2026-11-16",
-          "validUntil": null
+          "validUntil": "2027-03-31"
         }
       },
       "valuation": {
@@ -3863,19 +3893,21 @@
         "財": {
           "level": 0,
           "gapStatus": "opposing",
-          "reason": "金融業雙條件：2026Q2 淨收益 38453989000 元、本期淨利 16755995000 元；2026Q3 淨收益 29781104000 元、本期淨利 10492417000 元；兩者均未增加，不符獲利改善。會計政策、重編與合併範圍變動、來源效期及獨立研究審查尚未完成。",
+          "reason": "金融業雙條件：2026Q2 淨收益 38453989000 元、本期淨利 16755995000 元；2026Q3 淨收益 29781104000 元、本期淨利 10492417000 元；兩者均未增加，不符獲利改善。會計政策、重編與合併範圍變動及獨立研究審查尚未完成；來源效期依本人 2026-12-06 F-A 與無期限例外，取重驗點 2027-03-31（含當日），R 之前讀到更正即停用。",
           "sources": [
             {
               "label": "MOPS 2883 2026Q2 合併財報單季欄",
-              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2883&SYEAR=2026&SSEASON=2&REPORT_ID=C"
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2883&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+              "validUntil": "2027-03-31"
             },
             {
               "label": "MOPS 2883 2026Q3 合併財報單季欄",
-              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2883&SYEAR=2026&SSEASON=3&REPORT_ID=C"
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2883&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+              "validUntil": "2027-03-31"
             }
           ],
           "observedAt": "2026-12-01",
-          "validUntil": null
+          "validUntil": "2027-03-31"
         }
       },
       "valuation": {
@@ -4080,19 +4112,21 @@
         },
         "財": {
           "level": 1,
-          "reason": "2026Q2 operatingProfit=507284000 元；2026Q3=513358000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動、來源效期及獨立研究審查尚未完成。",
+          "reason": "2026Q2 operatingProfit=507284000 元；2026Q3=513358000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動及獨立研究審查尚未完成；來源效期依本人 2026-12-06 F-A 與無期限例外，取重驗點 2027-03-31（含當日），R 之前讀到更正即停用。",
           "sources": [
             {
               "label": "MOPS 3029 2026Q2 合併財報單季欄",
-              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3029&SYEAR=2026&SSEASON=2&REPORT_ID=C"
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3029&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+              "validUntil": "2027-03-31"
             },
             {
               "label": "MOPS 3029 2026Q3 合併財報單季欄",
-              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3029&SYEAR=2026&SSEASON=3&REPORT_ID=C"
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3029&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+              "validUntil": "2027-03-31"
             }
           ],
           "observedAt": "2026-11-16",
-          "validUntil": null
+          "validUntil": "2027-03-31"
         }
       },
       "valuation": {
@@ -4313,19 +4347,21 @@
         },
         "財": {
           "level": 1,
-          "reason": "2026Q2 operatingProfit=379307000 元；2026Q3=400603000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動、來源效期及獨立研究審查尚未完成。",
+          "reason": "2026Q2 operatingProfit=379307000 元；2026Q3=400603000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動及獨立研究審查尚未完成；來源效期依本人 2026-12-06 F-A 與無期限例外，取重驗點 2027-03-31（含當日），R 之前讀到更正即停用。",
           "sources": [
             {
               "label": "MOPS 6782 2026Q2 合併財報單季欄",
-              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6782&SYEAR=2026&SSEASON=2&REPORT_ID=C"
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6782&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+              "validUntil": "2027-03-31"
             },
             {
               "label": "MOPS 6782 2026Q3 合併財報單季欄",
-              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6782&SYEAR=2026&SSEASON=3&REPORT_ID=C"
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6782&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+              "validUntil": "2027-03-31"
             }
           ],
           "observedAt": "2026-11-16",
-          "validUntil": null
+          "validUntil": "2027-03-31"
         }
       },
       "valuation": {
@@ -4548,19 +4584,21 @@
         },
         "財": {
           "level": 1,
-          "reason": "2026Q2 operatingProfit=11357281000 元；2026Q3=18291183000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動、來源效期及獨立研究審查尚未完成。",
+          "reason": "2026Q2 operatingProfit=11357281000 元；2026Q3=18291183000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動及獨立研究審查尚未完成；來源效期依本人 2026-12-06 F-A 與無期限例外，取重驗點 2027-03-31（含當日），R 之前讀到更正即停用。",
           "sources": [
             {
               "label": "MOPS 1303 2026Q2 合併財報單季欄",
-              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=1303&SYEAR=2026&SSEASON=2&REPORT_ID=C"
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=1303&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+              "validUntil": "2027-03-31"
             },
             {
               "label": "MOPS 1303 2026Q3 合併財報單季欄",
-              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=1303&SYEAR=2026&SSEASON=3&REPORT_ID=C"
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=1303&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+              "validUntil": "2027-03-31"
             }
           ],
           "observedAt": "2026-11-16",
-          "validUntil": null
+          "validUntil": "2027-03-31"
         }
       },
       "valuation": {
@@ -4786,19 +4824,21 @@
         "財": {
           "level": 0,
           "gapStatus": "opposing",
-          "reason": "2026Q2 operatingProfit=241443000 元；2026Q3=195445000 元；未增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動、來源效期及獨立研究審查尚未完成。",
+          "reason": "2026Q2 operatingProfit=241443000 元；2026Q3=195445000 元；未增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動及獨立研究審查尚未完成；來源效期依本人 2026-12-06 F-A 與無期限例外，取重驗點 2027-03-31（含當日），R 之前讀到更正即停用。",
           "sources": [
             {
               "label": "MOPS 3491 2026Q2 合併財報單季欄",
-              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3491&SYEAR=2026&SSEASON=2&REPORT_ID=C"
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3491&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+              "validUntil": "2027-03-31"
             },
             {
               "label": "MOPS 3491 2026Q3 合併財報單季欄",
-              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3491&SYEAR=2026&SSEASON=3&REPORT_ID=C"
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3491&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+              "validUntil": "2027-03-31"
             }
           ],
           "observedAt": "2026-11-16",
-          "validUntil": null
+          "validUntil": "2027-03-31"
         }
       },
       "valuation": {

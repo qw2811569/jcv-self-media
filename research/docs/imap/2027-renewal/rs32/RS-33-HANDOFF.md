@@ -1,6 +1,8 @@
 # RS-33 2027 續期候選交接（A 套，第一段＋第 2、3 輪回修＋12/3 登記本人 1B、2A）
 
-**這一版不能交 P4 當確定件。** 2026-12-03（星期四）只登記本人對 #116 兩題的選擇（[見下節](#本人-2026-12-03-裁示1b2a)）：南亞（1303）估值從 `conditional` 改 `none`（本期不估），P5 在 [OWNER-RULINGS.md](../../rotation/OWNER-RULINGS.md#p4-jc99-jc100-cite) 補引 P4 的 JC-99 A、JC-100 四欄 A。其餘 19 方向、南亞轉因子與所有原料沒動；RS-42 gate 仍 exit 1（1379 處），證據缺口沒有解除。下文「第 3 輪」敘述是 2026-12-01（星期二）的狀態，南亞估值與裁示部分以 12/3 這節為準。
+**這一版不能交 P4 當確定件。** 2026-12-06（星期日）套用本人三項裁示（[見下節](#本人-2026-12-06-裁示w-af-a無期限例外)）：原 20 方向「財」`validUntil` 依 F-A 與無期限例外為 2027-03-31，3231「轉」依 W-A 維持停用。RS-42 由 1379 降到 1279、P4 AJV 由 773 降到 753，兩道都仍拒收（exit 1），首錯仍是 3231 轉 `validUntil`，這是 W-A 下正確保留的拒收。以下 12/03 與更早敘述保留原文作歷史。
+
+2026-12-03（星期四）只登記本人對 #116 兩題的選擇（[見下節](#本人-2026-12-03-裁示1b2a)）：南亞（1303）估值從 `conditional` 改 `none`（本期不估），P5 在 [OWNER-RULINGS.md](../../rotation/OWNER-RULINGS.md#p4-jc99-jc100-cite) 補引 P4 的 JC-99 A、JC-100 四欄 A。其餘 19 方向、南亞轉因子與所有原料沒動；RS-42 gate 仍 exit 1（1379 處），證據缺口沒有解除。下文「第 3 輪」敘述是 2026-12-01（星期二）的狀態，南亞估值與裁示部分以 12/3 這節為準。
 
 第 3 輪修了第 2 輪複審的 4 個 minor：pass1 只讀一次、6781 說法收窄、取證狀態與 BVPS 狀態改正、讀取器逐筆核對核准 URL。另外用既有原件核了 BVPS 與南亞金額差異：BVPS 無法從原件驗明同口徑，仍是 null；南亞兩個讀數並列，差異成因沒證實。助理加核准的 2327 單次 GET 在 90 秒又逾時，仍待查、沒併入。當時 RS-42 gate exit 1（1391 處），因為轉／缺／漲、估值、催化與全部效期仍缺新原件。格式通過也不等於採用，本包更沒有通過。
 
@@ -38,16 +40,16 @@
 
 | 檔案 | SHA-256 | bytes |
 | --- | --- | ---: |
-| `judgment.json` | `7f0f019a446e930a3bc15c6d6b8b01176814dbc0fef6a0070354092882fd52a5` | 70501 |
+| `judgment.json` | `66987c94177185e6e812c00fe31ea092f70228e3bd74d19b29e1c902e04b75bd` | 74661 |
 | `rubric.json` | `d0818e591691a1a2757cdd201ff1135fac2e53e5845e1e33a779a17280d1127c` | 8441 |
-| `field-evidence.json` | `2b1fb5b755121b7acde98ca9cf4234c5a01248846f7eee78a57835ae5ac9ed88` | 98692 |
-| `directions-diff.json`（原 c → 本包，20 方向完整 from／to） | `805901c46d96830ac8d52f176318ecb1f4ee475912ab2f10989ab0c6cd3aecf6` | 206818 |
+| `field-evidence.json` | `5b735514a27e156a3f8ed111d1ba7de8752bd956fe293d7f7afde73c6cd819bd` | 140533 |
+| `directions-diff.json`（原 c → 本包，20 方向完整 from／to） | `947d4948c2b56ee2a849229aa6528f7f11109bd6bb6edc8c0e79d965666d1c64` | 210978 |
 | `rubric-diff.json` | `69cc5627cd4f8c43bacd2b969c53c9ed34dc81c23eb32772e2c90f12a2d642dc` | 10601 |
 | `financial-inputs.json` | `13117ff59b9417af3e68be4d80a5119f46995e322c5cd2cdf48990effe2218bc` | 481254 |
-| `rs33-merge-log.json`（併入來源、RS-52 113 筆狀態、RS-55 更正、`ownerRulingsApplied`） | `58a314bfa7bbf1b726b97304b48038aae65b9c31581de4c17505696e325894fd` | 26906 |
-| `manifest.json` | `fd777bcc9b0015f794ed5dc222ce7a361d643c65d14b005268c01b52028adfc6` | 5680 |
+| `rs33-merge-log.json`（併入來源、RS-52 113 筆狀態、RS-55 更正、`ownerRulingsApplied`） | `7b3075fb2f0f4e01ed556e724ce798696c087d2b234fcbd88da45f9f2f5b8e2f` | 32912 |
+| `manifest.json` | `face24102a5a280a3928ba90f304e49e81d1fe415889cc88f4c5b4ba0571c0c5` | 6293 |
 
-`SHA256SUMS` 含以上 8 檔，本身不自我雜湊。表內是 12/3 登記 1B 後的值；`financial-inputs.json`、`rubric.json`、`rubric-diff.json` 與 r3 相同。bundleId 與目錄名沿用，仍是候選。重建：
+`SHA256SUMS` 含以上 8 檔，本身不自我雜湊。表內是 12/06 套用 W-A／F-A 後的值（12/03 的值見 git `0894509e`）；`financial-inputs.json`、`rubric.json`、`rubric-diff.json` 與 r3 相同。bundleId 與目錄名沿用，仍是候選。重建：
 
 ```bash
 python3 -B research/docs/imap/2027-renewal/rs32/build_rs33.py --p4-repo /Volumes/JCV-Projects/app/jcv-courses --output .tmp/rs33/rebuild-check
@@ -56,7 +58,7 @@ diff -r .tmp/rs33/rebuild-check research/docs/imap/2027-renewal/rs32/bytes/2026-
 
 ## 20 方向欄位盤點
 
-格式：級別／gapStatus＠validUntil；「無值」是沒有原件、值仍為 null；估值欄是 method 與數值狀態；催化是 event／dated／profitLink＠validUntil。
+**12/06 起「財」欄效期已改，以[下節](#本人-2026-12-06-裁示w-af-a無期限例外) 20 列為準；本表其餘欄位不變。** 格式：級別／gapStatus＠validUntil；「無值」是沒有原件、值仍為 null；估值欄是 method 與數值狀態；催化是 event／dated／profitLink＠validUntil。
 
 | id | 代表股 | 轉 | 缺 | 漲 | 財 | 估值 | 催化 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -164,7 +166,7 @@ diff -r .tmp/rs33/rebuild-check research/docs/imap/2027-renewal/rs32/bytes/2026-
 | --- | --- | --- |
 | M1 | 2883、2882 的 2026Q3 BVPS：財報已收，期末普通股流通股數與同口徑沒驗明 | 2883 PB 估值與 2882 同業 BVPS 仍無法算 |
 | M2 | 2327 的 11/30 後重查（第 2、3 輪都逾時）；6781 只比對了三欄 | 2327 財因子仍是 11/16 快照 |
-| M3 | 全部 20 個財因子的來源效期 | judgment 財 validUntil 20 欄空白 |
+| M3 | ~~全部 20 個財因子的來源效期~~ 12/06 依本人 F-A＋無期限例外補上 2027-03-31；financial-inputs 166 欄效期仍是 null（未授權批量改） | 財因子不再因效期被拒；G3 仍擋 financial-inputs 的「待核」標記 |
 | M4 | 轉 14、缺 19、漲 19 欄沒有本輪原件；RS-52 await_source 113 筆同樣沒到 | 這些欄位 level 仍 null，P4 收件拒收 |
 | M5 | 20 方向估值：四季 EPS 重建、同日倍數、可比性；RS-54 `valuation-context.json` 的同窗基準與 EPS 重建未做；20 欄估值效期都空 | 18 欄估值不可用；若最後仍缺，只能走合規 `none` 分支並附理由，但 pe→none 的 method 變更要另審。1303 已依本人 1B 改 `none`，3491 原本就是 `none`；兩者仍缺效期 |
 | M6 | 19 方向 2027Q1 具名催化（法說、財報日、具名事件、獲利連結） | 催化旗標沒有未知哨兵，必須有本輪查核原件才能填 false |
@@ -241,6 +243,43 @@ Q7-B 期末股本（TWSE `t187ap03_L`）要 2026-12-31（星期四）之後才�
 | 2 P5 紀錄 | A 補一筆引用 | [OWNER-RULINGS.md#p4-jc99-jc100-cite](../../rotation/OWNER-RULINGS.md#p4-jc99-jc100-cite) 分「P4 原裁示」與「這次准 P5 補引」兩段，附 P4 固定 commit、兩檔路徑、SHA、行號與逐字原文；測試用 `git show` 重算 SHA | 不重簽、不重設規則、不改 P4、不新增裁示編號；不據此替任何股票填代理值、期限或生效日 |
 
 整包證據問題**沒有**因此解除：M1～M10 仍在，gate 仍拒收。
+
+## <a id="本人-2026-12-06-裁示w-af-a無期限例外"></a>本人 2026-12-06 裁示（W-A、F-A、無期限例外）
+
+原件：HA 卡 `/Volumes/JCV-Projects/tools/prod-requests/jcv-self-media-RS-33-HA-message.md` 第 56–72 行「本人裁示（2026-12-06 03:5x 台北，HA 對話選項，本人親選）」（RS-33 讀取時 SHA-256 `f837954a0929eca8795885b4e9a0d3cfb655c14d8ed54e7b23c508de1ad15137`）；選項原稿 `tools/briefs/receipts/jcv-self-media-RS33-A-validity-20261206/`。時間只到 03:5x，原話是 HA 轉述。依 §4.5 落成候選側紀錄 [`decisions/`](decisions/README.md)（`owner-ruling/1` 3 筆、`imap.proposal/v1` 80 筆、審查請求），**沒有登錄 P4、沒有簽核**。
+
+| 裁示 | 本包處理 | 不做的事 |
+| --- | --- | --- |
+| W-A：3231「轉」要 S1、S2、S3 | S1＝rs54 v2 緯創法說簡報 `3231-deck-20261111m003`（SHA `e5b57e6c…1f51d`，p.4–6）在；S2 同期伺服器出貨、S3 同期可分離伺服器營益都缺 → 停用。judgment 該欄與 `0894509e` 逐字相同（0.5、gapStatus 原值、`validUntil` null）；field-evidence 該列加 `ownerRuling.requiredSources` | 不改級、不解除 gapStatus；未來法說公告不算 S2／S3。已持有的 2026Q3 合併季報本地讀過，沒有營運部門附註或伺服器營益拆分，不能當 S3 |
+| F-A：原 20 方向「財」R=2027-03-31，含當日 | 逐欄 `validUntil=min(各必要原件到期日, R)`。必要原件：一般公司 Q2／Q3 合併單季營業利益；2883 Q2／Q3 淨收益與本期淨利（同季兩項共用一份原件）。缺件、讀回未過、指紋不同、已知未解更正、結果早於觀測日都停用 | 不改 financial-inputs 166 欄、2882、EPS／BVPS／估值、其他因子、等級或 gapStatus；「已核為最新版本」本人沒列為必要，不當第四條裁示 |
+| 新例外：原件沒寫期限→到期日視同 R | 只用在上面 20 欄的必要原件；40 份原件都沒寫期限，都取 R | 不外推到沒有 R 的欄位 |
+
+**原件逐筆讀回**：[`read_fin_originals.py`](read_fin_originals.py) 在網路隔離沙箱讀工作樹 SSD 上的本地原件（RS-32 `.tmp/rs32/financial-first/`、第 2 輪 `.tmp/rs33/r2-public-evidence/`），42 個必要事實、40 份原件全部通過：SHA 等於候選來源指紋、RS-32 另核 wrapper SHA、報表標題是該公司該季、是合併財報、用 RS-32 `extract_fact` 重抽同一單季 context 的值與候選相同、原件沒寫效期。結果存在 [`evidence/2026-12-06-rs33-financial-originals-readback.json`](evidence/2026-12-06-rs33-financial-originals-readback.json)，`build_rs33.py` 只讀這份已提交紀錄。repo 內沒有任何已知未解的財報更正（`KNOWN_CORRECTIONS_UNRESOLVED` 為空）。2327 在 12/01 兩次重抓逾時，是沒能比對最新版，不是已知更正，依裁示照套 R；這點請審查注意。
+
+| 方向 | 代表 | 口徑 | 必要事實（期別／指標，原件 SHA 前 12 碼，定位） | 觀測日 | 兩期原件到期（依據） | 採用界限 | 財 `validUntil` |
+| ---: | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 3231 緯創 | 一般營業利益 | 2026Q2 operatingProfit `c513fc0bcd7d` `"From20260401To20260630"`；2026Q3 operatingProfit `0d0fb44a4a1a` `"From20260701To20260930"` | 2026-11-16 | 2026Q2 2027-03-31（原件無期限→R）、2026Q3 2027-03-31（原件無期限→R） | R=2027-03-31（含當日） | 2027-03-31 |
+| 2 | 2345 智邦 | 一般營業利益 | 2026Q2 operatingProfit `b20d15c237ea` `"From20260401To20260630"`；2026Q3 operatingProfit `e2de69d5fbf6` `"From20260701To20260930"` | 2026-11-16 | 2026Q2 2027-03-31（原件無期限→R）、2026Q3 2027-03-31（原件無期限→R） | R=2027-03-31（含當日） | 2027-03-31 |
+| 3 | 3017 奇鋐 | 一般營業利益 | 2026Q2 operatingProfit `d8c0068b9ec2` `"From20260401To20260630"`；2026Q3 operatingProfit `48e94c527716` `"From20260701To20260930"` | 2026-11-16 | 2026Q2 2027-03-31（原件無期限→R）、2026Q3 2027-03-31（原件無期限→R） | R=2027-03-31（含當日） | 2027-03-31 |
+| 4 | 2344 華邦電 | 一般營業利益 | 2026Q2 operatingProfit `b7bd3f7dd609` `"From20260401To20260630"`；2026Q3 operatingProfit `cdb1cbe91a50` `"From20260701To20260930"` | 2026-11-16 | 2026Q2 2027-03-31（原件無期限→R）、2026Q3 2027-03-31（原件無期限→R） | R=2027-03-31（含當日） | 2027-03-31 |
+| 5 | 6213 聯茂 | 一般營業利益 | 2026Q2 operatingProfit `69c85e8452ec` `"From20260401To20260630"`；2026Q3 operatingProfit `65413f43c45d` `"From20260701To20260930"` | 2026-11-16 | 2026Q2 2027-03-31（原件無期限→R）、2026Q3 2027-03-31（原件無期限→R） | R=2027-03-31（含當日） | 2027-03-31 |
+| 6 | 6442 光聖 | 一般營業利益 | 2026Q2 operatingProfit `df0dfad3253b` `"From20260401To20260630"`；2026Q3 operatingProfit `25cf746d4795` `"From20260701To20260930"` | 2026-11-16 | 2026Q2 2027-03-31（原件無期限→R）、2026Q3 2027-03-31（原件無期限→R） | R=2027-03-31（含當日） | 2027-03-31 |
+| 7 | 3661 世芯-KY | 一般營業利益 | 2026Q2 operatingProfit `3a1078e02762` `"From20260401To20260630"`；2026Q3 operatingProfit `dd862680c4ed` `"From20260701To20260930"` | 2026-11-16 | 2026Q2 2027-03-31（原件無期限→R）、2026Q3 2027-03-31（原件無期限→R） | R=2027-03-31（含當日） | 2027-03-31 |
+| 8 | 6781 AES-KY | 一般營業利益 | 2026Q2 operatingProfit `af79f58b03be` `"From20260401To20260630"`；2026Q3 operatingProfit `3150f953c3ec` `"From20260701To20260930"` | 2026-11-16 | 2026Q2 2027-03-31（原件無期限→R）、2026Q3 2027-03-31（原件無期限→R） | R=2027-03-31（含當日） | 2027-03-31 |
+| 9 | 1560 中砂 | 一般營業利益 | 2026Q2 operatingProfit `f89122ec0bd8` `"From20260401To20260630"`；2026Q3 operatingProfit `53308f8a9849` `"From20260701To20260930"` | 2026-11-16 | 2026Q2 2027-03-31（原件無期限→R）、2026Q3 2027-03-31（原件無期限→R） | R=2027-03-31（含當日） | 2027-03-31 |
+| 10 | 2330 台積電 | 一般營業利益 | 2026Q2 operatingProfit `5deed6203d9f` `"From20260401To20260630"`；2026Q3 operatingProfit `78a7c45d3d3d` `"From20260701To20260930"` | 2026-11-16 | 2026Q2 2027-03-31（原件無期限→R）、2026Q3 2027-03-31（原件無期限→R） | R=2027-03-31（含當日） | 2027-03-31 |
+| 11 | 3037 欣興 | 一般營業利益 | 2026Q2 operatingProfit `d4b6ce9c0fd6` `"From20260401To20260630"`；2026Q3 operatingProfit `f4fb0a2d057f` `"From20260701To20260930"` | 2026-11-16 | 2026Q2 2027-03-31（原件無期限→R）、2026Q3 2027-03-31（原件無期限→R） | R=2027-03-31（含當日） | 2027-03-31 |
+| 12 | 1519 華城 | 一般營業利益 | 2026Q2 operatingProfit `80d0ad5c7290` `"From20260401To20260630"`；2026Q3 operatingProfit `7de9d570dfdb` `"From20260701To20260930"` | 2026-11-16 | 2026Q2 2027-03-31（原件無期限→R）、2026Q3 2027-03-31（原件無期限→R） | R=2027-03-31（含當日） | 2027-03-31 |
+| 13 | 2404 漢唐 | 一般營業利益 | 2026Q2 operatingProfit `6f1a6d0a9daf` `"From20260401To20260630"`；2026Q3 operatingProfit `449af41e4562` `"From20260701To20260930"` | 2026-11-16 | 2026Q2 2027-03-31（原件無期限→R）、2026Q3 2027-03-31（原件無期限→R） | R=2027-03-31（含當日） | 2027-03-31 |
+| 14 | 2327 國巨 | 一般營業利益 | 2026Q2 operatingProfit `ac12b96e2dfc` `"From20260401To20260630"`；2026Q3 operatingProfit `9d06f0739de6` `"From20260701To20260930"` | 2026-11-16 | 2026Q2 2027-03-31（原件無期限→R）、2026Q3 2027-03-31（原件無期限→R） | R=2027-03-31（含當日） | 2027-03-31 |
+| 15 | 6446 藥華藥 | 一般營業利益 | 2026Q2 operatingProfit `2e17c52b3709` `"From20260401To20260630"`；2026Q3 operatingProfit `49b5917991e6` `"From20260701To20260930"` | 2026-11-16 | 2026Q2 2027-03-31（原件無期限→R）、2026Q3 2027-03-31（原件無期限→R） | R=2027-03-31（含當日） | 2027-03-31 |
+| 16 | 2883 凱基金 | 金融雙條件 | 2026Q2 netRevenue `1b28266cb756` `"From20260401To20260630"`；2026Q2 netProfit `1b28266cb756` `"From20260401To20260630"`；2026Q3 netRevenue `5378a3edf8a7` `"From20260701To20260930"`；2026Q3 netProfit `5378a3edf8a7` `"From20260701To20260930"` | 2026-12-01 | 2026Q2 2027-03-31（原件無期限→R）、2026Q3 2027-03-31（原件無期限→R） | R=2027-03-31（含當日） | 2027-03-31 |
+| 17 | 3029 零壹 | 一般營業利益 | 2026Q2 operatingProfit `34d77d1e0fb8` `"From20260401To20260630"`；2026Q3 operatingProfit `f96b909dd65a` `"From20260701To20260930"` | 2026-11-16 | 2026Q2 2027-03-31（原件無期限→R）、2026Q3 2027-03-31（原件無期限→R） | R=2027-03-31（含當日） | 2027-03-31 |
+| 18 | 6782 視陽 | 一般營業利益 | 2026Q2 operatingProfit `408547cba6fd` `"From20260401To20260630"`；2026Q3 operatingProfit `d84549b62d85` `"From20260701To20260930"` | 2026-11-16 | 2026Q2 2027-03-31（原件無期限→R）、2026Q3 2027-03-31（原件無期限→R） | R=2027-03-31（含當日） | 2027-03-31 |
+| 19 | 1303 南亞 | 一般營業利益 | 2026Q2 operatingProfit `d59f925427c4` `"From20260401To20260630"`；2026Q3 operatingProfit `aefb8f0e3575` `"From20260701To20260930"` | 2026-11-16 | 2026Q2 2027-03-31（原件無期限→R）、2026Q3 2027-03-31（原件無期限→R） | R=2027-03-31（含當日） | 2027-03-31 |
+| 20 | 3491 昇達科 | 一般營業利益 | 2026Q2 operatingProfit `70aac097a400` `"From20260401To20260630"`；2026Q3 operatingProfit `82385f2fd981` `"From20260701To20260930"` | 2026-11-16 | 2026Q2 2027-03-31（原件無期限→R）、2026Q3 2027-03-31（原件無期限→R） | R=2027-03-31（含當日） | 2027-03-31 |
+
+**兩道 gate 前後（同一命令、40628ac9 pin、Ajv 8.20.0、網路隔離沙箱）**：RS-42 1379→1279（SCHEMA 370→350、VALIDITY 418→338，其餘不變），P4 AJV 773→753，rubric 前後都 PASS；兩道 exit 都是 1。少掉的 100 處／20 個錯全是財效期；新增 0 處。首錯前後都是 `/directions/0/factors/轉/validUntil`（W-A 正確保留）。剩下的拒收：轉／缺／漲沒有本輪原件 468、financial-inputs「待核／PENDING」標記 320、RS-54 轉有值無效期 18（含 3231）、估值 282、催化 171、標題 20。
 
 ## 跟計畫不同的地方
 

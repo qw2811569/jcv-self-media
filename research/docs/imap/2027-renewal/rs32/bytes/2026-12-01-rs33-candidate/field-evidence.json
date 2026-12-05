@@ -5,7 +5,7 @@
     {
       "code": "3231",
       "pointer": "/directions/0/factors/轉",
-      "status": "RS54_VALUE_RS55_VERIFIED",
+      "status": "RS54_VALUE_KEPT_OWNER_W_A_DISABLED_S2_S3_MISSING",
       "sources": [
         {
           "label": "緯創資通 3231-deck-20261111m003",
@@ -25,7 +25,7 @@
       ],
       "observedAt": "2026-11-21",
       "validUntil": null,
-      "validUntilReason": "RS-54 原件沒有給效期；本輪沒有重查，維持 null。",
+      "validUntilReason": "本人 2026-12-06 W-A：S1、S2、S3 缺一份就停用；目前只有 S1，維持停用，既有 0.5 與 gapStatus 原樣不改寫，validUntil null。",
       "availableAt": "2026-11-21T05:51:44.792480+08:00",
       "validFrom": null,
       "provenance": {
@@ -51,6 +51,51 @@
         "basis": "AI 營收占比已發生，伺服器營益無法分離；比照 2026-10-09-c 中 2345、3661 轉因子「已見交付但利潤橋未拆」的同類寫法。",
         "by": "RS-33",
         "review": "需獨立研究審查"
+      },
+      "ownerRuling": {
+        "ruling": {
+          "id": "RS33-OR-20261206-1",
+          "item": "3231 緯創 /factors/轉",
+          "choice": "W-A",
+          "decidedAtTaipei": "2026-12-06（星期日）03:5x",
+          "source": {
+            "path": "/Volumes/JCV-Projects/tools/prod-requests/jcv-self-media-RS-33-HA-message.md",
+            "heading": "## 本人裁示（2026-12-06 03:5x 台北，HA 對話選項，本人親選）",
+            "lines": "56-72",
+            "sha256AtRead": "f837954a0929eca8795885b4e9a0d3cfb655c14d8ed54e7b23c508de1ad15137",
+            "note": "repo 外檔案，HA 之後可能再追加；SHA 是 RS-33 本次讀取時的值"
+          },
+          "record": "research/docs/imap/2027-renewal/rs32/decisions/2026-12-06-owner-rulings.jsonl"
+        },
+        "requiredSources": [
+          {
+            "id": "S1",
+            "what": "同期法說簡報（2026Q3）",
+            "present": true,
+            "sha256": "e5b57e6cdfd1d48a7a833005572844b8708180df29e94bb1fa883b6426c1f51d",
+            "locator": "PDF p.4–6，轉型、前三季 AI 營收及核心／成長事業",
+            "rawRef": {
+              "path": "research/docs/imap/rotation/rs54/v2/originals/3231-deck-20261111m003.pdf",
+              "sha256": "e5b57e6cdfd1d48a7a833005572844b8708180df29e94bb1fa883b6426c1f51d"
+            },
+            "availableAt": "2026-11-21T05:51:44.792480+08:00",
+            "statedValidUntil": null
+          },
+          {
+            "id": "S2",
+            "what": "同期伺服器出貨（公司定義的出貨量或指標、單位、期間）",
+            "present": false,
+            "note": "尚未取得；集團 AI 營收占比不算"
+          },
+          {
+            "id": "S3",
+            "what": "同期可分離的伺服器營業利益",
+            "present": false,
+            "note": "尚未取得；部門收入或集團營益率不能代替"
+          }
+        ],
+        "result": "disabled",
+        "note": "未來的法說公告不是 S2 或 S3；取得原件只供下一步查核，不自動改級或恢復。"
       }
     },
     {
@@ -80,7 +125,7 @@
     {
       "code": "3231",
       "pointer": "/directions/0/factors/財",
-      "status": "FINANCIAL_VALUES_EXTRACTED_NO_VALIDITY_DATE",
+      "status": "FINANCIAL_VALUES_EXTRACTED_OWNER_FA_VALIDITY_R",
       "sources": [
         {
           "label": "MOPS 3231 2026Q2 合併財報單季欄",
@@ -90,7 +135,7 @@
           "capturedAt": "2026-11-16T13:13:08.993136+00:00",
           "observedAt": "2026-11-16",
           "publicationDate": null,
-          "validUntil": null,
+          "validUntil": "2027-03-31",
           "readingStatus": "identity-and-single-quarter-facts-checked",
           "reportTitle": "3231 2026Q2 Financial report"
         },
@@ -102,18 +147,61 @@
           "capturedAt": "2026-11-16T13:13:14.670313+00:00",
           "observedAt": "2026-11-16",
           "publicationDate": null,
-          "validUntil": null,
+          "validUntil": "2027-03-31",
           "readingStatus": "identity-and-single-quarter-facts-checked",
           "reportTitle": "3231 2026Q3 Financial report"
         }
       ],
       "observedAt": "2026-11-16",
-      "validUntil": null,
-      "validUntilReason": "本輪沒有核定的來源效期或最早重驗點；不以 rubric 季底自動展延。",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-06 F-A：R=2027-03-31（20 欄共用，含當日）；兩期原件都沒寫期限，依無期限例外視同 R；取最早者 2027-03-31。R 之前讀到更正即停用，不倒填。",
       "collectionSeedIds": [
         "financial-3231-2026Q2",
         "financial-3231-2026Q3"
-      ]
+      ],
+      "validityDerivation": {
+        "rule": "min(各必要原件到期日, R)，含當日",
+        "earliestRecheck": "2027-03-31",
+        "ownerRulings": [
+          "RS33-OR-20261206-2",
+          "RS33-OR-20261206-3"
+        ],
+        "requiredFacts": [
+          {
+            "metric": "operatingProfit",
+            "period": "2026Q2",
+            "sha256": "c513fc0bcd7d8d12761e16b31e4acf688cfaf1fa822fbfcbe6ff1e2aee7f8bae",
+            "locator": "ix:nonfraction[name=\"ifrs-full:ProfitLossFromOperatingActivities\"][contextref=\"From20260401To20260630\"]",
+            "value": "33447284000",
+            "localPath": ".tmp/rs32/financial-first/financial-3231-2026Q2-1.html"
+          },
+          {
+            "metric": "operatingProfit",
+            "period": "2026Q3",
+            "sha256": "0d0fb44a4a1a01ceaceede18db1484d96bac6e011f39246fcd0bf4e2c6184d26",
+            "locator": "ix:nonfraction[name=\"ifrs-full:ProfitLossFromOperatingActivities\"][contextref=\"From20260701To20260930\"]",
+            "value": "48671931000",
+            "localPath": ".tmp/rs32/financial-first/financial-3231-2026Q3-1.html"
+          }
+        ],
+        "documentUntil": {
+          "2026Q2": {
+            "validUntil": "2027-03-31",
+            "basis": "no-term-in-original→R（RS33-OR-20261206-3）"
+          },
+          "2026Q3": {
+            "validUntil": "2027-03-31",
+            "basis": "no-term-in-original→R（RS33-OR-20261206-3）"
+          }
+        },
+        "result": "2027-03-31",
+        "problems": [],
+        "readback": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-financial-originals-readback.json",
+          "sha256": "83ff639d26a323a50ef0319f759f684b0af25c76c08c738f5458afc1ba2e8c16",
+          "bytes": 67245
+        }
+      }
     },
     {
       "code": "3231",
@@ -178,7 +266,7 @@
     {
       "code": "2345",
       "pointer": "/directions/1/factors/財",
-      "status": "FINANCIAL_VALUES_EXTRACTED_NO_VALIDITY_DATE",
+      "status": "FINANCIAL_VALUES_EXTRACTED_OWNER_FA_VALIDITY_R",
       "sources": [
         {
           "label": "MOPS 2345 2026Q2 合併財報單季欄",
@@ -188,7 +276,7 @@
           "capturedAt": "2026-11-16T13:13:20.584667+00:00",
           "observedAt": "2026-11-16",
           "publicationDate": null,
-          "validUntil": null,
+          "validUntil": "2027-03-31",
           "readingStatus": "identity-and-single-quarter-facts-checked",
           "reportTitle": "2345 2026Q2 Financial report"
         },
@@ -200,18 +288,61 @@
           "capturedAt": "2026-11-16T13:13:28.473314+00:00",
           "observedAt": "2026-11-16",
           "publicationDate": null,
-          "validUntil": null,
+          "validUntil": "2027-03-31",
           "readingStatus": "identity-and-single-quarter-facts-checked",
           "reportTitle": "2345 2026Q3 Financial report"
         }
       ],
       "observedAt": "2026-11-16",
-      "validUntil": null,
-      "validUntilReason": "本輪沒有核定的來源效期或最早重驗點；不以 rubric 季底自動展延。",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-06 F-A：R=2027-03-31（20 欄共用，含當日）；兩期原件都沒寫期限，依無期限例外視同 R；取最早者 2027-03-31。R 之前讀到更正即停用，不倒填。",
       "collectionSeedIds": [
         "financial-2345-2026Q2",
         "financial-2345-2026Q3"
-      ]
+      ],
+      "validityDerivation": {
+        "rule": "min(各必要原件到期日, R)，含當日",
+        "earliestRecheck": "2027-03-31",
+        "ownerRulings": [
+          "RS33-OR-20261206-2",
+          "RS33-OR-20261206-3"
+        ],
+        "requiredFacts": [
+          {
+            "metric": "operatingProfit",
+            "period": "2026Q2",
+            "sha256": "b20d15c237ead1407318de1bbc766bef047965d797b0ff8a31144788ae12cb33",
+            "locator": "ix:nonfraction[name=\"ifrs-full:ProfitLossFromOperatingActivities\"][contextref=\"From20260401To20260630\"]",
+            "value": "14331320000",
+            "localPath": ".tmp/rs32/financial-first/financial-2345-2026Q2-1.html"
+          },
+          {
+            "metric": "operatingProfit",
+            "period": "2026Q3",
+            "sha256": "e2de69d5fbf6bcee92bb07bbe964c389c610b601b90aea4bc7528a988d3369f1",
+            "locator": "ix:nonfraction[name=\"ifrs-full:ProfitLossFromOperatingActivities\"][contextref=\"From20260701To20260930\"]",
+            "value": "16121935000",
+            "localPath": ".tmp/rs32/financial-first/financial-2345-2026Q3-1.html"
+          }
+        ],
+        "documentUntil": {
+          "2026Q2": {
+            "validUntil": "2027-03-31",
+            "basis": "no-term-in-original→R（RS33-OR-20261206-3）"
+          },
+          "2026Q3": {
+            "validUntil": "2027-03-31",
+            "basis": "no-term-in-original→R（RS33-OR-20261206-3）"
+          }
+        },
+        "result": "2027-03-31",
+        "problems": [],
+        "readback": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-financial-originals-readback.json",
+          "sha256": "83ff639d26a323a50ef0319f759f684b0af25c76c08c738f5458afc1ba2e8c16",
+          "bytes": 67245
+        }
+      }
     },
     {
       "code": "2345",
@@ -276,7 +407,7 @@
     {
       "code": "3017",
       "pointer": "/directions/2/factors/財",
-      "status": "FINANCIAL_VALUES_EXTRACTED_NO_VALIDITY_DATE",
+      "status": "FINANCIAL_VALUES_EXTRACTED_OWNER_FA_VALIDITY_R",
       "sources": [
         {
           "label": "MOPS 3017 2026Q2 合併財報單季欄",
@@ -286,7 +417,7 @@
           "capturedAt": "2026-11-16T13:13:33.676922+00:00",
           "observedAt": "2026-11-16",
           "publicationDate": null,
-          "validUntil": null,
+          "validUntil": "2027-03-31",
           "readingStatus": "identity-and-single-quarter-facts-checked",
           "reportTitle": "3017 2026Q2 Financial report"
         },
@@ -298,18 +429,61 @@
           "capturedAt": "2026-11-16T13:13:38.693047+00:00",
           "observedAt": "2026-11-16",
           "publicationDate": null,
-          "validUntil": null,
+          "validUntil": "2027-03-31",
           "readingStatus": "identity-and-single-quarter-facts-checked",
           "reportTitle": "3017 2026Q3 Financial report"
         }
       ],
       "observedAt": "2026-11-16",
-      "validUntil": null,
-      "validUntilReason": "本輪沒有核定的來源效期或最早重驗點；不以 rubric 季底自動展延。",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-06 F-A：R=2027-03-31（20 欄共用，含當日）；兩期原件都沒寫期限，依無期限例外視同 R；取最早者 2027-03-31。R 之前讀到更正即停用，不倒填。",
       "collectionSeedIds": [
         "financial-3017-2026Q2",
         "financial-3017-2026Q3"
-      ]
+      ],
+      "validityDerivation": {
+        "rule": "min(各必要原件到期日, R)，含當日",
+        "earliestRecheck": "2027-03-31",
+        "ownerRulings": [
+          "RS33-OR-20261206-2",
+          "RS33-OR-20261206-3"
+        ],
+        "requiredFacts": [
+          {
+            "metric": "operatingProfit",
+            "period": "2026Q2",
+            "sha256": "d8c0068b9ec25bc8db1863c9c7a127de87d958a303f734bec16272ef1510d4a2",
+            "locator": "ix:nonfraction[name=\"ifrs-full:ProfitLossFromOperatingActivities\"][contextref=\"From20260401To20260630\"]",
+            "value": "13477619000",
+            "localPath": ".tmp/rs32/financial-first/financial-3017-2026Q2-1.html"
+          },
+          {
+            "metric": "operatingProfit",
+            "period": "2026Q3",
+            "sha256": "48e94c5277161fb5282eee228ee0b57c4ed2733ca818ae3ad50378bc8082f1bb",
+            "locator": "ix:nonfraction[name=\"ifrs-full:ProfitLossFromOperatingActivities\"][contextref=\"From20260701To20260930\"]",
+            "value": "16855545000",
+            "localPath": ".tmp/rs32/financial-first/financial-3017-2026Q3-1.html"
+          }
+        ],
+        "documentUntil": {
+          "2026Q2": {
+            "validUntil": "2027-03-31",
+            "basis": "no-term-in-original→R（RS33-OR-20261206-3）"
+          },
+          "2026Q3": {
+            "validUntil": "2027-03-31",
+            "basis": "no-term-in-original→R（RS33-OR-20261206-3）"
+          }
+        },
+        "result": "2027-03-31",
+        "problems": [],
+        "readback": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-financial-originals-readback.json",
+          "sha256": "83ff639d26a323a50ef0319f759f684b0af25c76c08c738f5458afc1ba2e8c16",
+          "bytes": 67245
+        }
+      }
     },
     {
       "code": "3017",
@@ -487,7 +661,7 @@
     {
       "code": "2344",
       "pointer": "/directions/3/factors/財",
-      "status": "FINANCIAL_VALUES_EXTRACTED_NO_VALIDITY_DATE",
+      "status": "FINANCIAL_VALUES_EXTRACTED_OWNER_FA_VALIDITY_R",
       "sources": [
         {
           "label": "MOPS 2344 2026Q2 合併財報單季欄",
@@ -497,7 +671,7 @@
           "capturedAt": "2026-11-16T13:13:41.985148+00:00",
           "observedAt": "2026-11-16",
           "publicationDate": null,
-          "validUntil": null,
+          "validUntil": "2027-03-31",
           "readingStatus": "identity-and-single-quarter-facts-checked",
           "reportTitle": "2344 2026Q2 Financial report"
         },
@@ -509,18 +683,61 @@
           "capturedAt": "2026-11-16T13:13:49.214857+00:00",
           "observedAt": "2026-11-16",
           "publicationDate": null,
-          "validUntil": null,
+          "validUntil": "2027-03-31",
           "readingStatus": "identity-and-single-quarter-facts-checked",
           "reportTitle": "2344 2026Q3 Financial report"
         }
       ],
       "observedAt": "2026-11-16",
-      "validUntil": null,
-      "validUntilReason": "本輪沒有核定的來源效期或最早重驗點；不以 rubric 季底自動展延。",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-06 F-A：R=2027-03-31（20 欄共用，含當日）；兩期原件都沒寫期限，依無期限例外視同 R；取最早者 2027-03-31。R 之前讀到更正即停用，不倒填。",
       "collectionSeedIds": [
         "financial-2344-2026Q2",
         "financial-2344-2026Q3"
-      ]
+      ],
+      "validityDerivation": {
+        "rule": "min(各必要原件到期日, R)，含當日",
+        "earliestRecheck": "2027-03-31",
+        "ownerRulings": [
+          "RS33-OR-20261206-2",
+          "RS33-OR-20261206-3"
+        ],
+        "requiredFacts": [
+          {
+            "metric": "operatingProfit",
+            "period": "2026Q2",
+            "sha256": "b7bd3f7dd6091f4adc8549ee9c2cc3c92bbc09b7be9f6da777769310546e8e61",
+            "locator": "ix:nonfraction[name=\"ifrs-full:ProfitLossFromOperatingActivities\"][contextref=\"From20260401To20260630\"]",
+            "value": "28979336000",
+            "localPath": ".tmp/rs32/financial-first/financial-2344-2026Q2-1.html"
+          },
+          {
+            "metric": "operatingProfit",
+            "period": "2026Q3",
+            "sha256": "cdb1cbe91a50ff3f3f9cd2e0400ad688abab47264f90a787ebf199de3a9cda34",
+            "locator": "ix:nonfraction[name=\"ifrs-full:ProfitLossFromOperatingActivities\"][contextref=\"From20260701To20260930\"]",
+            "value": "43783669000",
+            "localPath": ".tmp/rs32/financial-first/financial-2344-2026Q3-1.html"
+          }
+        ],
+        "documentUntil": {
+          "2026Q2": {
+            "validUntil": "2027-03-31",
+            "basis": "no-term-in-original→R（RS33-OR-20261206-3）"
+          },
+          "2026Q3": {
+            "validUntil": "2027-03-31",
+            "basis": "no-term-in-original→R（RS33-OR-20261206-3）"
+          }
+        },
+        "result": "2027-03-31",
+        "problems": [],
+        "readback": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-financial-originals-readback.json",
+          "sha256": "83ff639d26a323a50ef0319f759f684b0af25c76c08c738f5458afc1ba2e8c16",
+          "bytes": 67245
+        }
+      }
     },
     {
       "code": "2344",
@@ -585,7 +802,7 @@
     {
       "code": "6213",
       "pointer": "/directions/4/factors/財",
-      "status": "FINANCIAL_VALUES_EXTRACTED_NO_VALIDITY_DATE",
+      "status": "FINANCIAL_VALUES_EXTRACTED_OWNER_FA_VALIDITY_R",
       "sources": [
         {
           "label": "MOPS 6213 2026Q2 合併財報單季欄",
@@ -595,7 +812,7 @@
           "capturedAt": "2026-11-16T13:13:51.471440+00:00",
           "observedAt": "2026-11-16",
           "publicationDate": null,
-          "validUntil": null,
+          "validUntil": "2027-03-31",
           "readingStatus": "identity-and-single-quarter-facts-checked",
           "reportTitle": "6213 2026Q2 Financial report"
         },
@@ -607,18 +824,61 @@
           "capturedAt": "2026-11-16T13:13:53.274290+00:00",
           "observedAt": "2026-11-16",
           "publicationDate": null,
-          "validUntil": null,
+          "validUntil": "2027-03-31",
           "readingStatus": "identity-and-single-quarter-facts-checked",
           "reportTitle": "6213 2026Q3 Financial report"
         }
       ],
       "observedAt": "2026-11-16",
-      "validUntil": null,
-      "validUntilReason": "本輪沒有核定的來源效期或最早重驗點；不以 rubric 季底自動展延。",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-06 F-A：R=2027-03-31（20 欄共用，含當日）；兩期原件都沒寫期限，依無期限例外視同 R；取最早者 2027-03-31。R 之前讀到更正即停用，不倒填。",
       "collectionSeedIds": [
         "financial-6213-2026Q2",
         "financial-6213-2026Q3"
-      ]
+      ],
+      "validityDerivation": {
+        "rule": "min(各必要原件到期日, R)，含當日",
+        "earliestRecheck": "2027-03-31",
+        "ownerRulings": [
+          "RS33-OR-20261206-2",
+          "RS33-OR-20261206-3"
+        ],
+        "requiredFacts": [
+          {
+            "metric": "operatingProfit",
+            "period": "2026Q2",
+            "sha256": "69c85e8452ec87118a9d721276807c42a001765a1e97faa76da5b02cb587122a",
+            "locator": "ix:nonfraction[name=\"ifrs-full:ProfitLossFromOperatingActivities\"][contextref=\"From20260401To20260630\"]",
+            "value": "1848093000",
+            "localPath": ".tmp/rs32/financial-first/financial-6213-2026Q2-1.html"
+          },
+          {
+            "metric": "operatingProfit",
+            "period": "2026Q3",
+            "sha256": "65413f43c45d6ba0b78c9146e6d892e96202f5cdafd7de731af84441e9a00d1e",
+            "locator": "ix:nonfraction[name=\"ifrs-full:ProfitLossFromOperatingActivities\"][contextref=\"From20260701To20260930\"]",
+            "value": "4334465000",
+            "localPath": ".tmp/rs32/financial-first/financial-6213-2026Q3-1.html"
+          }
+        ],
+        "documentUntil": {
+          "2026Q2": {
+            "validUntil": "2027-03-31",
+            "basis": "no-term-in-original→R（RS33-OR-20261206-3）"
+          },
+          "2026Q3": {
+            "validUntil": "2027-03-31",
+            "basis": "no-term-in-original→R（RS33-OR-20261206-3）"
+          }
+        },
+        "result": "2027-03-31",
+        "problems": [],
+        "readback": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-financial-originals-readback.json",
+          "sha256": "83ff639d26a323a50ef0319f759f684b0af25c76c08c738f5458afc1ba2e8c16",
+          "bytes": 67245
+        }
+      }
     },
     {
       "code": "6213",
@@ -683,7 +943,7 @@
     {
       "code": "6442",
       "pointer": "/directions/5/factors/財",
-      "status": "FINANCIAL_VALUES_EXTRACTED_NO_VALIDITY_DATE",
+      "status": "FINANCIAL_VALUES_EXTRACTED_OWNER_FA_VALIDITY_R",
       "sources": [
         {
           "label": "MOPS 6442 2026Q2 合併財報單季欄",
@@ -693,7 +953,7 @@
           "capturedAt": "2026-11-16T13:13:57.054011+00:00",
           "observedAt": "2026-11-16",
           "publicationDate": null,
-          "validUntil": null,
+          "validUntil": "2027-03-31",
           "readingStatus": "identity-and-single-quarter-facts-checked",
           "reportTitle": "6442 2026Q2 Financial report"
         },
@@ -705,18 +965,61 @@
           "capturedAt": "2026-11-16T13:13:58.766619+00:00",
           "observedAt": "2026-11-16",
           "publicationDate": null,
-          "validUntil": null,
+          "validUntil": "2027-03-31",
           "readingStatus": "identity-and-single-quarter-facts-checked",
           "reportTitle": "6442 2026Q3 Financial report"
         }
       ],
       "observedAt": "2026-11-16",
-      "validUntil": null,
-      "validUntilReason": "本輪沒有核定的來源效期或最早重驗點；不以 rubric 季底自動展延。",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-06 F-A：R=2027-03-31（20 欄共用，含當日）；兩期原件都沒寫期限，依無期限例外視同 R；取最早者 2027-03-31。R 之前讀到更正即停用，不倒填。",
       "collectionSeedIds": [
         "financial-6442-2026Q2",
         "financial-6442-2026Q3"
-      ]
+      ],
+      "validityDerivation": {
+        "rule": "min(各必要原件到期日, R)，含當日",
+        "earliestRecheck": "2027-03-31",
+        "ownerRulings": [
+          "RS33-OR-20261206-2",
+          "RS33-OR-20261206-3"
+        ],
+        "requiredFacts": [
+          {
+            "metric": "operatingProfit",
+            "period": "2026Q2",
+            "sha256": "df0dfad3253bbbe96a43ab179f53709115d9bfc59d7cfd3eeda3297be24426c2",
+            "locator": "ix:nonfraction[name=\"ifrs-full:ProfitLossFromOperatingActivities\"][contextref=\"From20260401To20260630\"]",
+            "value": "1179950000",
+            "localPath": ".tmp/rs32/financial-first/financial-6442-2026Q2-1.html"
+          },
+          {
+            "metric": "operatingProfit",
+            "period": "2026Q3",
+            "sha256": "25cf746d4795fd3392b9e0ede03a56def90c5278a6801ee46a533ceeb6274ebb",
+            "locator": "ix:nonfraction[name=\"ifrs-full:ProfitLossFromOperatingActivities\"][contextref=\"From20260701To20260930\"]",
+            "value": "1596057000",
+            "localPath": ".tmp/rs32/financial-first/financial-6442-2026Q3-1.html"
+          }
+        ],
+        "documentUntil": {
+          "2026Q2": {
+            "validUntil": "2027-03-31",
+            "basis": "no-term-in-original→R（RS33-OR-20261206-3）"
+          },
+          "2026Q3": {
+            "validUntil": "2027-03-31",
+            "basis": "no-term-in-original→R（RS33-OR-20261206-3）"
+          }
+        },
+        "result": "2027-03-31",
+        "problems": [],
+        "readback": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-financial-originals-readback.json",
+          "sha256": "83ff639d26a323a50ef0319f759f684b0af25c76c08c738f5458afc1ba2e8c16",
+          "bytes": 67245
+        }
+      }
     },
     {
       "code": "6442",
@@ -820,7 +1123,7 @@
     {
       "code": "3661",
       "pointer": "/directions/6/factors/財",
-      "status": "FINANCIAL_VALUES_EXTRACTED_NO_VALIDITY_DATE",
+      "status": "FINANCIAL_VALUES_EXTRACTED_OWNER_FA_VALIDITY_R",
       "sources": [
         {
           "label": "MOPS 3661 2026Q2 合併財報單季欄",
@@ -830,7 +1133,7 @@
           "capturedAt": "2026-11-16T13:14:02.430080+00:00",
           "observedAt": "2026-11-16",
           "publicationDate": null,
-          "validUntil": null,
+          "validUntil": "2027-03-31",
           "readingStatus": "identity-and-single-quarter-facts-checked",
           "reportTitle": "3661 2026Q2 Financial report"
         },
@@ -842,18 +1145,61 @@
           "capturedAt": "2026-11-16T13:14:05.681702+00:00",
           "observedAt": "2026-11-16",
           "publicationDate": null,
-          "validUntil": null,
+          "validUntil": "2027-03-31",
           "readingStatus": "identity-and-single-quarter-facts-checked",
           "reportTitle": "3661 2026Q3 Financial report"
         }
       ],
       "observedAt": "2026-11-16",
-      "validUntil": null,
-      "validUntilReason": "本輪沒有核定的來源效期或最早重驗點；不以 rubric 季底自動展延。",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-06 F-A：R=2027-03-31（20 欄共用，含當日）；兩期原件都沒寫期限，依無期限例外視同 R；取最早者 2027-03-31。R 之前讀到更正即停用，不倒填。",
       "collectionSeedIds": [
         "financial-3661-2026Q2",
         "financial-3661-2026Q3"
-      ]
+      ],
+      "validityDerivation": {
+        "rule": "min(各必要原件到期日, R)，含當日",
+        "earliestRecheck": "2027-03-31",
+        "ownerRulings": [
+          "RS33-OR-20261206-2",
+          "RS33-OR-20261206-3"
+        ],
+        "requiredFacts": [
+          {
+            "metric": "operatingProfit",
+            "period": "2026Q2",
+            "sha256": "3a1078e027628bff9465e3b27249b75ffeb849f8c7b63dcf1042bf32f3f57ce7",
+            "locator": "ix:nonfraction[name=\"ifrs-full:ProfitLossFromOperatingActivities\"][contextref=\"From20260401To20260630\"]",
+            "value": "1646681000",
+            "localPath": ".tmp/rs32/financial-first/financial-3661-2026Q2-1.html"
+          },
+          {
+            "metric": "operatingProfit",
+            "period": "2026Q3",
+            "sha256": "dd862680c4ed6de750dd5609fdd90610cf234f8491f6e376a56e860d07ffd33b",
+            "locator": "ix:nonfraction[name=\"ifrs-full:ProfitLossFromOperatingActivities\"][contextref=\"From20260701To20260930\"]",
+            "value": "3629312000",
+            "localPath": ".tmp/rs32/financial-first/financial-3661-2026Q3-1.html"
+          }
+        ],
+        "documentUntil": {
+          "2026Q2": {
+            "validUntil": "2027-03-31",
+            "basis": "no-term-in-original→R（RS33-OR-20261206-3）"
+          },
+          "2026Q3": {
+            "validUntil": "2027-03-31",
+            "basis": "no-term-in-original→R（RS33-OR-20261206-3）"
+          }
+        },
+        "result": "2027-03-31",
+        "problems": [],
+        "readback": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-financial-originals-readback.json",
+          "sha256": "83ff639d26a323a50ef0319f759f684b0af25c76c08c738f5458afc1ba2e8c16",
+          "bytes": 67245
+        }
+      }
     },
     {
       "code": "3661",
@@ -918,7 +1264,7 @@
     {
       "code": "6781",
       "pointer": "/directions/7/factors/財",
-      "status": "FINANCIAL_VALUES_EXTRACTED_NO_VALIDITY_DATE",
+      "status": "FINANCIAL_VALUES_EXTRACTED_OWNER_FA_VALIDITY_R",
       "sources": [
         {
           "label": "MOPS 6781 2026Q2 合併財報單季欄",
@@ -928,7 +1274,7 @@
           "capturedAt": "2026-11-16T13:14:08.175424+00:00",
           "observedAt": "2026-11-16",
           "publicationDate": null,
-          "validUntil": null,
+          "validUntil": "2027-03-31",
           "readingStatus": "identity-and-single-quarter-facts-checked",
           "reportTitle": "6781 2026Q2 Financial report"
         },
@@ -940,18 +1286,61 @@
           "capturedAt": "2026-11-16T13:14:10.768551+00:00",
           "observedAt": "2026-11-16",
           "publicationDate": null,
-          "validUntil": null,
+          "validUntil": "2027-03-31",
           "readingStatus": "identity-and-single-quarter-facts-checked",
           "reportTitle": "6781 2026Q3 Financial report"
         }
       ],
       "observedAt": "2026-11-16",
-      "validUntil": null,
-      "validUntilReason": "本輪沒有核定的來源效期或最早重驗點；不以 rubric 季底自動展延。",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-06 F-A：R=2027-03-31（20 欄共用，含當日）；兩期原件都沒寫期限，依無期限例外視同 R；取最早者 2027-03-31。R 之前讀到更正即停用，不倒填。",
       "collectionSeedIds": [
         "financial-6781-2026Q2",
         "financial-6781-2026Q3"
-      ]
+      ],
+      "validityDerivation": {
+        "rule": "min(各必要原件到期日, R)，含當日",
+        "earliestRecheck": "2027-03-31",
+        "ownerRulings": [
+          "RS33-OR-20261206-2",
+          "RS33-OR-20261206-3"
+        ],
+        "requiredFacts": [
+          {
+            "metric": "operatingProfit",
+            "period": "2026Q2",
+            "sha256": "af79f58b03be5f23481a2227e445e2f7599ce4496612e75f02de437cfd2dcdfd",
+            "locator": "ix:nonfraction[name=\"ifrs-full:ProfitLossFromOperatingActivities\"][contextref=\"From20260401To20260630\"]",
+            "value": "1310750000",
+            "localPath": ".tmp/rs32/financial-first/financial-6781-2026Q2-1.html"
+          },
+          {
+            "metric": "operatingProfit",
+            "period": "2026Q3",
+            "sha256": "3150f953c3ec6e4db8f6e017ec7f5a495ad830d46f1cb85ca1c87741ab3fce3d",
+            "locator": "ix:nonfraction[name=\"ifrs-full:ProfitLossFromOperatingActivities\"][contextref=\"From20260701To20260930\"]",
+            "value": "1285156000",
+            "localPath": ".tmp/rs32/financial-first/financial-6781-2026Q3-1.html"
+          }
+        ],
+        "documentUntil": {
+          "2026Q2": {
+            "validUntil": "2027-03-31",
+            "basis": "no-term-in-original→R（RS33-OR-20261206-3）"
+          },
+          "2026Q3": {
+            "validUntil": "2027-03-31",
+            "basis": "no-term-in-original→R（RS33-OR-20261206-3）"
+          }
+        },
+        "result": "2027-03-31",
+        "problems": [],
+        "readback": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-financial-originals-readback.json",
+          "sha256": "83ff639d26a323a50ef0319f759f684b0af25c76c08c738f5458afc1ba2e8c16",
+          "bytes": 67245
+        }
+      }
     },
     {
       "code": "6781",
@@ -1070,7 +1459,7 @@
     {
       "code": "1560",
       "pointer": "/directions/8/factors/財",
-      "status": "FINANCIAL_VALUES_EXTRACTED_NO_VALIDITY_DATE",
+      "status": "FINANCIAL_VALUES_EXTRACTED_OWNER_FA_VALIDITY_R",
       "sources": [
         {
           "label": "MOPS 1560 2026Q2 合併財報單季欄",
@@ -1080,7 +1469,7 @@
           "capturedAt": "2026-11-16T13:14:12.752012+00:00",
           "observedAt": "2026-11-16",
           "publicationDate": null,
-          "validUntil": null,
+          "validUntil": "2027-03-31",
           "readingStatus": "identity-and-single-quarter-facts-checked",
           "reportTitle": "1560 2026Q2 Financial report"
         },
@@ -1092,18 +1481,61 @@
           "capturedAt": "2026-11-16T13:14:14.628433+00:00",
           "observedAt": "2026-11-16",
           "publicationDate": null,
-          "validUntil": null,
+          "validUntil": "2027-03-31",
           "readingStatus": "identity-and-single-quarter-facts-checked",
           "reportTitle": "1560 2026Q3 Financial report"
         }
       ],
       "observedAt": "2026-11-16",
-      "validUntil": null,
-      "validUntilReason": "本輪沒有核定的來源效期或最早重驗點；不以 rubric 季底自動展延。",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-06 F-A：R=2027-03-31（20 欄共用，含當日）；兩期原件都沒寫期限，依無期限例外視同 R；取最早者 2027-03-31。R 之前讀到更正即停用，不倒填。",
       "collectionSeedIds": [
         "financial-1560-2026Q2",
         "financial-1560-2026Q3"
-      ]
+      ],
+      "validityDerivation": {
+        "rule": "min(各必要原件到期日, R)，含當日",
+        "earliestRecheck": "2027-03-31",
+        "ownerRulings": [
+          "RS33-OR-20261206-2",
+          "RS33-OR-20261206-3"
+        ],
+        "requiredFacts": [
+          {
+            "metric": "operatingProfit",
+            "period": "2026Q2",
+            "sha256": "f89122ec0bd8284f088807a77efcd6403f70763bf1a2b1d90c969426d875d0a9",
+            "locator": "ix:nonfraction[name=\"ifrs-full:ProfitLossFromOperatingActivities\"][contextref=\"From20260401To20260630\"]",
+            "value": "603658000",
+            "localPath": ".tmp/rs32/financial-first/financial-1560-2026Q2-1.html"
+          },
+          {
+            "metric": "operatingProfit",
+            "period": "2026Q3",
+            "sha256": "53308f8a98490efa4e7e42f441484f9514755d0c7a3dbc34825c7615f4803926",
+            "locator": "ix:nonfraction[name=\"ifrs-full:ProfitLossFromOperatingActivities\"][contextref=\"From20260701To20260930\"]",
+            "value": "726235000",
+            "localPath": ".tmp/rs32/financial-first/financial-1560-2026Q3-1.html"
+          }
+        ],
+        "documentUntil": {
+          "2026Q2": {
+            "validUntil": "2027-03-31",
+            "basis": "no-term-in-original→R（RS33-OR-20261206-3）"
+          },
+          "2026Q3": {
+            "validUntil": "2027-03-31",
+            "basis": "no-term-in-original→R（RS33-OR-20261206-3）"
+          }
+        },
+        "result": "2027-03-31",
+        "problems": [],
+        "readback": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-financial-originals-readback.json",
+          "sha256": "83ff639d26a323a50ef0319f759f684b0af25c76c08c738f5458afc1ba2e8c16",
+          "bytes": 67245
+        }
+      }
     },
     {
       "code": "1560",
@@ -1168,7 +1600,7 @@
     {
       "code": "2330",
       "pointer": "/directions/9/factors/財",
-      "status": "FINANCIAL_VALUES_EXTRACTED_NO_VALIDITY_DATE",
+      "status": "FINANCIAL_VALUES_EXTRACTED_OWNER_FA_VALIDITY_R",
       "sources": [
         {
           "label": "MOPS 2330 2026Q2 合併財報單季欄",
@@ -1178,7 +1610,7 @@
           "capturedAt": "2026-11-16T13:14:17.573104+00:00",
           "observedAt": "2026-11-16",
           "publicationDate": null,
-          "validUntil": null,
+          "validUntil": "2027-03-31",
           "readingStatus": "identity-and-single-quarter-facts-checked",
           "reportTitle": "2330 2026Q2 Financial report"
         },
@@ -1190,18 +1622,61 @@
           "capturedAt": "2026-11-16T13:14:20.055708+00:00",
           "observedAt": "2026-11-16",
           "publicationDate": null,
-          "validUntil": null,
+          "validUntil": "2027-03-31",
           "readingStatus": "identity-and-single-quarter-facts-checked",
           "reportTitle": "2330 2026Q3 Financial report"
         }
       ],
       "observedAt": "2026-11-16",
-      "validUntil": null,
-      "validUntilReason": "本輪沒有核定的來源效期或最早重驗點；不以 rubric 季底自動展延。",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-06 F-A：R=2027-03-31（20 欄共用，含當日）；兩期原件都沒寫期限，依無期限例外視同 R；取最早者 2027-03-31。R 之前讀到更正即停用，不倒填。",
       "collectionSeedIds": [
         "financial-2330-2026Q2",
         "financial-2330-2026Q3"
-      ]
+      ],
+      "validityDerivation": {
+        "rule": "min(各必要原件到期日, R)，含當日",
+        "earliestRecheck": "2027-03-31",
+        "ownerRulings": [
+          "RS33-OR-20261206-2",
+          "RS33-OR-20261206-3"
+        ],
+        "requiredFacts": [
+          {
+            "metric": "operatingProfit",
+            "period": "2026Q2",
+            "sha256": "5deed6203d9fc3be63d75f9e30da3eda725a37e681b74aa3bade32d382f15749",
+            "locator": "ix:nonfraction[name=\"ifrs-full:ProfitLossFromOperatingActivities\"][contextref=\"From20260401To20260630\"]",
+            "value": "766602651000",
+            "localPath": ".tmp/rs32/financial-first/financial-2330-2026Q2-1.html"
+          },
+          {
+            "metric": "operatingProfit",
+            "period": "2026Q3",
+            "sha256": "78a7c45d3d3d8dd2bd4fc2d36ad196ba307ec979a31a651f5a239d38e5480bd2",
+            "locator": "ix:nonfraction[name=\"ifrs-full:ProfitLossFromOperatingActivities\"][contextref=\"From20260701To20260930\"]",
+            "value": "876445164000",
+            "localPath": ".tmp/rs32/financial-first/financial-2330-2026Q3-1.html"
+          }
+        ],
+        "documentUntil": {
+          "2026Q2": {
+            "validUntil": "2027-03-31",
+            "basis": "no-term-in-original→R（RS33-OR-20261206-3）"
+          },
+          "2026Q3": {
+            "validUntil": "2027-03-31",
+            "basis": "no-term-in-original→R（RS33-OR-20261206-3）"
+          }
+        },
+        "result": "2027-03-31",
+        "problems": [],
+        "readback": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-financial-originals-readback.json",
+          "sha256": "83ff639d26a323a50ef0319f759f684b0af25c76c08c738f5458afc1ba2e8c16",
+          "bytes": 67245
+        }
+      }
     },
     {
       "code": "2330",
@@ -1266,7 +1741,7 @@
     {
       "code": "3037",
       "pointer": "/directions/10/factors/財",
-      "status": "FINANCIAL_VALUES_EXTRACTED_NO_VALIDITY_DATE",
+      "status": "FINANCIAL_VALUES_EXTRACTED_OWNER_FA_VALIDITY_R",
       "sources": [
         {
           "label": "MOPS 3037 2026Q2 合併財報單季欄",
@@ -1276,7 +1751,7 @@
           "capturedAt": "2026-11-16T13:14:24.302451+00:00",
           "observedAt": "2026-11-16",
           "publicationDate": null,
-          "validUntil": null,
+          "validUntil": "2027-03-31",
           "readingStatus": "identity-and-single-quarter-facts-checked",
           "reportTitle": "3037 2026Q2 Financial report"
         },
@@ -1288,18 +1763,61 @@
           "capturedAt": "2026-11-16T13:14:32.965376+00:00",
           "observedAt": "2026-11-16",
           "publicationDate": null,
-          "validUntil": null,
+          "validUntil": "2027-03-31",
           "readingStatus": "identity-and-single-quarter-facts-checked",
           "reportTitle": "3037 2026Q3 Financial report"
         }
       ],
       "observedAt": "2026-11-16",
-      "validUntil": null,
-      "validUntilReason": "本輪沒有核定的來源效期或最早重驗點；不以 rubric 季底自動展延。",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-06 F-A：R=2027-03-31（20 欄共用，含當日）；兩期原件都沒寫期限，依無期限例外視同 R；取最早者 2027-03-31。R 之前讀到更正即停用，不倒填。",
       "collectionSeedIds": [
         "financial-3037-2026Q2",
         "financial-3037-2026Q3"
-      ]
+      ],
+      "validityDerivation": {
+        "rule": "min(各必要原件到期日, R)，含當日",
+        "earliestRecheck": "2027-03-31",
+        "ownerRulings": [
+          "RS33-OR-20261206-2",
+          "RS33-OR-20261206-3"
+        ],
+        "requiredFacts": [
+          {
+            "metric": "operatingProfit",
+            "period": "2026Q2",
+            "sha256": "d4b6ce9c0fd6230b251ee54520914e4bb1850ef9b076a72b745826e8fce5acc4",
+            "locator": "ix:nonfraction[name=\"ifrs-full:ProfitLossFromOperatingActivities\"][contextref=\"From20260401To20260630\"]",
+            "value": "6651152000",
+            "localPath": ".tmp/rs32/financial-first/financial-3037-2026Q2-1.html"
+          },
+          {
+            "metric": "operatingProfit",
+            "period": "2026Q3",
+            "sha256": "f4fb0a2d057f0b41aa7a80ea3bc849666c6df4cbc726aebb1b5fddebf9512aef",
+            "locator": "ix:nonfraction[name=\"ifrs-full:ProfitLossFromOperatingActivities\"][contextref=\"From20260701To20260930\"]",
+            "value": "10527733000",
+            "localPath": ".tmp/rs32/financial-first/financial-3037-2026Q3-1.html"
+          }
+        ],
+        "documentUntil": {
+          "2026Q2": {
+            "validUntil": "2027-03-31",
+            "basis": "no-term-in-original→R（RS33-OR-20261206-3）"
+          },
+          "2026Q3": {
+            "validUntil": "2027-03-31",
+            "basis": "no-term-in-original→R（RS33-OR-20261206-3）"
+          }
+        },
+        "result": "2027-03-31",
+        "problems": [],
+        "readback": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-financial-originals-readback.json",
+          "sha256": "83ff639d26a323a50ef0319f759f684b0af25c76c08c738f5458afc1ba2e8c16",
+          "bytes": 67245
+        }
+      }
     },
     {
       "code": "3037",
@@ -1364,7 +1882,7 @@
     {
       "code": "1519",
       "pointer": "/directions/11/factors/財",
-      "status": "FINANCIAL_VALUES_EXTRACTED_NO_VALIDITY_DATE",
+      "status": "FINANCIAL_VALUES_EXTRACTED_OWNER_FA_VALIDITY_R",
       "sources": [
         {
           "label": "MOPS 1519 2026Q2 合併財報單季欄",
@@ -1374,7 +1892,7 @@
           "capturedAt": "2026-11-16T13:14:36.654577+00:00",
           "observedAt": "2026-11-16",
           "publicationDate": null,
-          "validUntil": null,
+          "validUntil": "2027-03-31",
           "readingStatus": "identity-and-single-quarter-facts-checked",
           "reportTitle": "1519 2026Q2 Financial report"
         },
@@ -1386,18 +1904,61 @@
           "capturedAt": "2026-11-16T13:14:42.181469+00:00",
           "observedAt": "2026-11-16",
           "publicationDate": null,
-          "validUntil": null,
+          "validUntil": "2027-03-31",
           "readingStatus": "identity-and-single-quarter-facts-checked",
           "reportTitle": "1519 2026Q3 Financial report"
         }
       ],
       "observedAt": "2026-11-16",
-      "validUntil": null,
-      "validUntilReason": "本輪沒有核定的來源效期或最早重驗點；不以 rubric 季底自動展延。",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-06 F-A：R=2027-03-31（20 欄共用，含當日）；兩期原件都沒寫期限，依無期限例外視同 R；取最早者 2027-03-31。R 之前讀到更正即停用，不倒填。",
       "collectionSeedIds": [
         "financial-1519-2026Q2",
         "financial-1519-2026Q3"
-      ]
+      ],
+      "validityDerivation": {
+        "rule": "min(各必要原件到期日, R)，含當日",
+        "earliestRecheck": "2027-03-31",
+        "ownerRulings": [
+          "RS33-OR-20261206-2",
+          "RS33-OR-20261206-3"
+        ],
+        "requiredFacts": [
+          {
+            "metric": "operatingProfit",
+            "period": "2026Q2",
+            "sha256": "80d0ad5c72905479c9c04f13636f097bcefed4027938ed6d19c593b44a209352",
+            "locator": "ix:nonfraction[name=\"ifrs-full:ProfitLossFromOperatingActivities\"][contextref=\"From20260401To20260630\"]",
+            "value": "1206081000",
+            "localPath": ".tmp/rs32/financial-first/financial-1519-2026Q2-1.html"
+          },
+          {
+            "metric": "operatingProfit",
+            "period": "2026Q3",
+            "sha256": "7de9d570dfdbfdfd692bcb4123b830acfda8e6d4a60f773753a779681f776e13",
+            "locator": "ix:nonfraction[name=\"ifrs-full:ProfitLossFromOperatingActivities\"][contextref=\"From20260701To20260930\"]",
+            "value": "1798799000",
+            "localPath": ".tmp/rs32/financial-first/financial-1519-2026Q3-1.html"
+          }
+        ],
+        "documentUntil": {
+          "2026Q2": {
+            "validUntil": "2027-03-31",
+            "basis": "no-term-in-original→R（RS33-OR-20261206-3）"
+          },
+          "2026Q3": {
+            "validUntil": "2027-03-31",
+            "basis": "no-term-in-original→R（RS33-OR-20261206-3）"
+          }
+        },
+        "result": "2027-03-31",
+        "problems": [],
+        "readback": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-financial-originals-readback.json",
+          "sha256": "83ff639d26a323a50ef0319f759f684b0af25c76c08c738f5458afc1ba2e8c16",
+          "bytes": 67245
+        }
+      }
     },
     {
       "code": "1519",
@@ -1462,7 +2023,7 @@
     {
       "code": "2404",
       "pointer": "/directions/12/factors/財",
-      "status": "FINANCIAL_VALUES_EXTRACTED_NO_VALIDITY_DATE",
+      "status": "FINANCIAL_VALUES_EXTRACTED_OWNER_FA_VALIDITY_R",
       "sources": [
         {
           "label": "MOPS 2404 2026Q2 合併財報單季欄",
@@ -1472,7 +2033,7 @@
           "capturedAt": "2026-11-16T13:14:45.868979+00:00",
           "observedAt": "2026-11-16",
           "publicationDate": null,
-          "validUntil": null,
+          "validUntil": "2027-03-31",
           "readingStatus": "identity-and-single-quarter-facts-checked",
           "reportTitle": "2404 2026Q2 Financial report"
         },
@@ -1484,18 +2045,61 @@
           "capturedAt": "2026-11-16T13:14:51.301616+00:00",
           "observedAt": "2026-11-16",
           "publicationDate": null,
-          "validUntil": null,
+          "validUntil": "2027-03-31",
           "readingStatus": "identity-and-single-quarter-facts-checked",
           "reportTitle": "2404 2026Q3 Financial report"
         }
       ],
       "observedAt": "2026-11-16",
-      "validUntil": null,
-      "validUntilReason": "本輪沒有核定的來源效期或最早重驗點；不以 rubric 季底自動展延。",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-06 F-A：R=2027-03-31（20 欄共用，含當日）；兩期原件都沒寫期限，依無期限例外視同 R；取最早者 2027-03-31。R 之前讀到更正即停用，不倒填。",
       "collectionSeedIds": [
         "financial-2404-2026Q2",
         "financial-2404-2026Q3"
-      ]
+      ],
+      "validityDerivation": {
+        "rule": "min(各必要原件到期日, R)，含當日",
+        "earliestRecheck": "2027-03-31",
+        "ownerRulings": [
+          "RS33-OR-20261206-2",
+          "RS33-OR-20261206-3"
+        ],
+        "requiredFacts": [
+          {
+            "metric": "operatingProfit",
+            "period": "2026Q2",
+            "sha256": "6f1a6d0a9daf8541b982736ba4351ca4a11b4cb955d32b75546e11befff361d2",
+            "locator": "ix:nonfraction[name=\"ifrs-full:ProfitLossFromOperatingActivities\"][contextref=\"From20260401To20260630\"]",
+            "value": "5205062000",
+            "localPath": ".tmp/rs32/financial-first/financial-2404-2026Q2-1.html"
+          },
+          {
+            "metric": "operatingProfit",
+            "period": "2026Q3",
+            "sha256": "449af41e456257151216f92dc13bdb636ed905923e97299e63c72b4abbe2f49d",
+            "locator": "ix:nonfraction[name=\"ifrs-full:ProfitLossFromOperatingActivities\"][contextref=\"From20260701To20260930\"]",
+            "value": "6081326000",
+            "localPath": ".tmp/rs32/financial-first/financial-2404-2026Q3-1.html"
+          }
+        ],
+        "documentUntil": {
+          "2026Q2": {
+            "validUntil": "2027-03-31",
+            "basis": "no-term-in-original→R（RS33-OR-20261206-3）"
+          },
+          "2026Q3": {
+            "validUntil": "2027-03-31",
+            "basis": "no-term-in-original→R（RS33-OR-20261206-3）"
+          }
+        },
+        "result": "2027-03-31",
+        "problems": [],
+        "readback": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-financial-originals-readback.json",
+          "sha256": "83ff639d26a323a50ef0319f759f684b0af25c76c08c738f5458afc1ba2e8c16",
+          "bytes": 67245
+        }
+      }
     },
     {
       "code": "2404",
@@ -1560,7 +2164,7 @@
     {
       "code": "2327",
       "pointer": "/directions/13/factors/財",
-      "status": "FINANCIAL_VALUES_EXTRACTED_NO_VALIDITY_DATE",
+      "status": "FINANCIAL_VALUES_EXTRACTED_OWNER_FA_VALIDITY_R",
       "sources": [
         {
           "label": "MOPS 2327 2026Q2 合併財報單季欄",
@@ -1570,7 +2174,7 @@
           "capturedAt": "2026-11-16T13:14:57.685318+00:00",
           "observedAt": "2026-11-16",
           "publicationDate": null,
-          "validUntil": null,
+          "validUntil": "2027-03-31",
           "readingStatus": "identity-and-single-quarter-facts-checked",
           "reportTitle": "2327 2026Q2 Financial report"
         },
@@ -1582,18 +2186,61 @@
           "capturedAt": "2026-11-16T13:15:02.240505+00:00",
           "observedAt": "2026-11-16",
           "publicationDate": null,
-          "validUntil": null,
+          "validUntil": "2027-03-31",
           "readingStatus": "identity-and-single-quarter-facts-checked",
           "reportTitle": "2327 2026Q3 Financial report"
         }
       ],
       "observedAt": "2026-11-16",
-      "validUntil": null,
-      "validUntilReason": "本輪沒有核定的來源效期或最早重驗點；不以 rubric 季底自動展延。",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-06 F-A：R=2027-03-31（20 欄共用，含當日）；兩期原件都沒寫期限，依無期限例外視同 R；取最早者 2027-03-31。R 之前讀到更正即停用，不倒填。",
       "collectionSeedIds": [
         "financial-2327-2026Q2",
         "financial-2327-2026Q3"
-      ]
+      ],
+      "validityDerivation": {
+        "rule": "min(各必要原件到期日, R)，含當日",
+        "earliestRecheck": "2027-03-31",
+        "ownerRulings": [
+          "RS33-OR-20261206-2",
+          "RS33-OR-20261206-3"
+        ],
+        "requiredFacts": [
+          {
+            "metric": "operatingProfit",
+            "period": "2026Q2",
+            "sha256": "ac12b96e2dfc742b9652d5deb1e45c1203d6bae4cdbee00e263fc931f4fd9f49",
+            "locator": "ix:nonfraction[name=\"ifrs-full:ProfitLossFromOperatingActivities\"][contextref=\"From20260401To20260630\"]",
+            "value": "11748714000",
+            "localPath": ".tmp/rs32/financial-first/financial-2327-2026Q2-1.html"
+          },
+          {
+            "metric": "operatingProfit",
+            "period": "2026Q3",
+            "sha256": "9d06f0739de69e8a8b71471a1754900f063b0878c819d56eba9b74e08e7c91a5",
+            "locator": "ix:nonfraction[name=\"ifrs-full:ProfitLossFromOperatingActivities\"][contextref=\"From20260701To20260930\"]",
+            "value": "14602894000",
+            "localPath": ".tmp/rs32/financial-first/financial-2327-2026Q3-1.html"
+          }
+        ],
+        "documentUntil": {
+          "2026Q2": {
+            "validUntil": "2027-03-31",
+            "basis": "no-term-in-original→R（RS33-OR-20261206-3）"
+          },
+          "2026Q3": {
+            "validUntil": "2027-03-31",
+            "basis": "no-term-in-original→R（RS33-OR-20261206-3）"
+          }
+        },
+        "result": "2027-03-31",
+        "problems": [],
+        "readback": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-financial-originals-readback.json",
+          "sha256": "83ff639d26a323a50ef0319f759f684b0af25c76c08c738f5458afc1ba2e8c16",
+          "bytes": 67245
+        }
+      }
     },
     {
       "code": "2327",
@@ -1716,7 +2363,7 @@
     {
       "code": "6446",
       "pointer": "/directions/14/factors/財",
-      "status": "FINANCIAL_VALUES_EXTRACTED_NO_VALIDITY_DATE",
+      "status": "FINANCIAL_VALUES_EXTRACTED_OWNER_FA_VALIDITY_R",
       "sources": [
         {
           "label": "MOPS 6446 2026Q2 合併財報單季欄",
@@ -1726,7 +2373,7 @@
           "capturedAt": "2026-11-16T13:15:05.687178+00:00",
           "observedAt": "2026-11-16",
           "publicationDate": null,
-          "validUntil": null,
+          "validUntil": "2027-03-31",
           "readingStatus": "identity-and-single-quarter-facts-checked",
           "reportTitle": "6446 2026Q2 Financial report"
         },
@@ -1738,18 +2385,61 @@
           "capturedAt": "2026-11-16T13:15:08.057933+00:00",
           "observedAt": "2026-11-16",
           "publicationDate": null,
-          "validUntil": null,
+          "validUntil": "2027-03-31",
           "readingStatus": "identity-and-single-quarter-facts-checked",
           "reportTitle": "6446 2026Q3 Financial report"
         }
       ],
       "observedAt": "2026-11-16",
-      "validUntil": null,
-      "validUntilReason": "本輪沒有核定的來源效期或最早重驗點；不以 rubric 季底自動展延。",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-06 F-A：R=2027-03-31（20 欄共用，含當日）；兩期原件都沒寫期限，依無期限例外視同 R；取最早者 2027-03-31。R 之前讀到更正即停用，不倒填。",
       "collectionSeedIds": [
         "financial-6446-2026Q2",
         "financial-6446-2026Q3"
-      ]
+      ],
+      "validityDerivation": {
+        "rule": "min(各必要原件到期日, R)，含當日",
+        "earliestRecheck": "2027-03-31",
+        "ownerRulings": [
+          "RS33-OR-20261206-2",
+          "RS33-OR-20261206-3"
+        ],
+        "requiredFacts": [
+          {
+            "metric": "operatingProfit",
+            "period": "2026Q2",
+            "sha256": "2e17c52b3709f2ceee1931f2e1f8608e1fec55148cc5db88f175544956743aca",
+            "locator": "ix:nonfraction[name=\"ifrs-full:ProfitLossFromOperatingActivities\"][contextref=\"From20260401To20260630\"]",
+            "value": "3155413000",
+            "localPath": ".tmp/rs32/financial-first/financial-6446-2026Q2-1.html"
+          },
+          {
+            "metric": "operatingProfit",
+            "period": "2026Q3",
+            "sha256": "49b5917991e62c659078fa1ebcbc7e4a0d47484df021aa4480f3e9494bd6e28c",
+            "locator": "ix:nonfraction[name=\"ifrs-full:ProfitLossFromOperatingActivities\"][contextref=\"From20260701To20260930\"]",
+            "value": "3128958000",
+            "localPath": ".tmp/rs32/financial-first/financial-6446-2026Q3-1.html"
+          }
+        ],
+        "documentUntil": {
+          "2026Q2": {
+            "validUntil": "2027-03-31",
+            "basis": "no-term-in-original→R（RS33-OR-20261206-3）"
+          },
+          "2026Q3": {
+            "validUntil": "2027-03-31",
+            "basis": "no-term-in-original→R（RS33-OR-20261206-3）"
+          }
+        },
+        "result": "2027-03-31",
+        "problems": [],
+        "readback": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-financial-originals-readback.json",
+          "sha256": "83ff639d26a323a50ef0319f759f684b0af25c76c08c738f5458afc1ba2e8c16",
+          "bytes": 67245
+        }
+      }
     },
     {
       "code": "6446",
@@ -1814,7 +2504,7 @@
     {
       "code": "2883",
       "pointer": "/directions/15/factors/財",
-      "status": "RS33_Q3_REPORT_OBTAINED_REVIEW_NOT_DONE_NO_VALIDITY_DATE",
+      "status": "RS33_Q3_REPORT_OBTAINED_REVIEW_NOT_DONE_OWNER_FA_VALIDITY_R",
       "sources": [
         {
           "label": "MOPS 2883 2026Q2 合併財報單季欄",
@@ -1823,7 +2513,7 @@
           "renderedHtmlSha256": "1b28266cb75683a65721952c98d9bed129fe39412244ca761908658854b3afb9",
           "capturedAt": "2026-11-16T13:15:13.311565+00:00",
           "observedAt": "2026-11-16",
-          "validUntil": null
+          "validUntil": "2027-03-31"
         },
         {
           "label": "MOPS 2883 2026Q3 合併財報單季欄",
@@ -1831,14 +2521,14 @@
           "sha256": "5378a3edf8a786adbf6d2279c96687665c67a809d4ca02255c49ffe8837ca2b5",
           "capturedAt": "2026-12-01T02:46:49Z",
           "observedAt": "2026-12-01",
-          "validUntil": null,
+          "validUntil": "2027-03-31",
           "readingStatus": "identity-and-single-quarter-facts-checked",
           "reportTitle": "2883 2026Q3 Financial report"
         }
       ],
       "observedAt": "2026-12-01",
-      "validUntil": null,
-      "validUntilReason": "本輪沒有核定的來源效期或最早重驗點；不以 rubric 季底自動展延。",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-06 F-A：R=2027-03-31（20 欄共用，含當日）；兩期原件都沒寫期限，依無期限例外視同 R；取最早者 2027-03-31。R 之前讀到更正即停用，不倒填。",
       "r2Reading": {
         "file": {
           "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-01-rs33-r2-readings.json",
@@ -1846,6 +2536,65 @@
           "bytes": 15808
         },
         "id": "mops-2883-2026Q3"
+      },
+      "validityDerivation": {
+        "rule": "min(各必要原件到期日, R)，含當日",
+        "earliestRecheck": "2027-03-31",
+        "ownerRulings": [
+          "RS33-OR-20261206-2",
+          "RS33-OR-20261206-3"
+        ],
+        "requiredFacts": [
+          {
+            "metric": "netRevenue",
+            "period": "2026Q2",
+            "sha256": "1b28266cb75683a65721952c98d9bed129fe39412244ca761908658854b3afb9",
+            "locator": "ix:nonfraction[name=\"tifrs-bsci-fh:NetIncomeLoss\"][contextref=\"From20260401To20260630\"]",
+            "value": "38453989000",
+            "localPath": ".tmp/rs32/financial-first/financial-2883-2026Q2-1.html"
+          },
+          {
+            "metric": "netProfit",
+            "period": "2026Q2",
+            "sha256": "1b28266cb75683a65721952c98d9bed129fe39412244ca761908658854b3afb9",
+            "locator": "ix:nonfraction[name=\"ifrs-full:ProfitLoss\"][contextref=\"From20260401To20260630\"]",
+            "value": "16755995000",
+            "localPath": ".tmp/rs32/financial-first/financial-2883-2026Q2-1.html"
+          },
+          {
+            "metric": "netRevenue",
+            "period": "2026Q3",
+            "sha256": "5378a3edf8a786adbf6d2279c96687665c67a809d4ca02255c49ffe8837ca2b5",
+            "locator": "ix:nonfraction[name=\"tifrs-bsci-fh:NetIncomeLoss\"][contextref=\"From20260701To20260930\"]",
+            "value": "29781104000",
+            "localPath": ".tmp/rs33/r2-public-evidence/mops-2883-2026Q3.body"
+          },
+          {
+            "metric": "netProfit",
+            "period": "2026Q3",
+            "sha256": "5378a3edf8a786adbf6d2279c96687665c67a809d4ca02255c49ffe8837ca2b5",
+            "locator": "ix:nonfraction[name=\"ifrs-full:ProfitLoss\"][contextref=\"From20260701To20260930\"]",
+            "value": "10492417000",
+            "localPath": ".tmp/rs33/r2-public-evidence/mops-2883-2026Q3.body"
+          }
+        ],
+        "documentUntil": {
+          "2026Q2": {
+            "validUntil": "2027-03-31",
+            "basis": "no-term-in-original→R（RS33-OR-20261206-3）"
+          },
+          "2026Q3": {
+            "validUntil": "2027-03-31",
+            "basis": "no-term-in-original→R（RS33-OR-20261206-3）"
+          }
+        },
+        "result": "2027-03-31",
+        "problems": [],
+        "readback": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-financial-originals-readback.json",
+          "sha256": "83ff639d26a323a50ef0319f759f684b0af25c76c08c738f5458afc1ba2e8c16",
+          "bytes": 67245
+        }
       }
     },
     {
@@ -1911,7 +2660,7 @@
     {
       "code": "3029",
       "pointer": "/directions/16/factors/財",
-      "status": "FINANCIAL_VALUES_EXTRACTED_NO_VALIDITY_DATE",
+      "status": "FINANCIAL_VALUES_EXTRACTED_OWNER_FA_VALIDITY_R",
       "sources": [
         {
           "label": "MOPS 3029 2026Q2 合併財報單季欄",
@@ -1921,7 +2670,7 @@
           "capturedAt": "2026-11-16T13:15:16.756242+00:00",
           "observedAt": "2026-11-16",
           "publicationDate": null,
-          "validUntil": null,
+          "validUntil": "2027-03-31",
           "readingStatus": "identity-and-single-quarter-facts-checked",
           "reportTitle": "3029 2026Q2 Financial report"
         },
@@ -1933,18 +2682,61 @@
           "capturedAt": "2026-11-16T13:15:17.744025+00:00",
           "observedAt": "2026-11-16",
           "publicationDate": null,
-          "validUntil": null,
+          "validUntil": "2027-03-31",
           "readingStatus": "identity-and-single-quarter-facts-checked",
           "reportTitle": "3029 2026Q3 Financial report"
         }
       ],
       "observedAt": "2026-11-16",
-      "validUntil": null,
-      "validUntilReason": "本輪沒有核定的來源效期或最早重驗點；不以 rubric 季底自動展延。",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-06 F-A：R=2027-03-31（20 欄共用，含當日）；兩期原件都沒寫期限，依無期限例外視同 R；取最早者 2027-03-31。R 之前讀到更正即停用，不倒填。",
       "collectionSeedIds": [
         "financial-3029-2026Q2",
         "financial-3029-2026Q3"
-      ]
+      ],
+      "validityDerivation": {
+        "rule": "min(各必要原件到期日, R)，含當日",
+        "earliestRecheck": "2027-03-31",
+        "ownerRulings": [
+          "RS33-OR-20261206-2",
+          "RS33-OR-20261206-3"
+        ],
+        "requiredFacts": [
+          {
+            "metric": "operatingProfit",
+            "period": "2026Q2",
+            "sha256": "34d77d1e0fb86b63c05b0c8be53f3603b845abf090c6608ce247fb8920adedd4",
+            "locator": "ix:nonfraction[name=\"ifrs-full:ProfitLossFromOperatingActivities\"][contextref=\"From20260401To20260630\"]",
+            "value": "507284000",
+            "localPath": ".tmp/rs32/financial-first/financial-3029-2026Q2-1.html"
+          },
+          {
+            "metric": "operatingProfit",
+            "period": "2026Q3",
+            "sha256": "f96b909dd65aff847a7da32281c546d70744d27bc44126baab3768812fccd283",
+            "locator": "ix:nonfraction[name=\"ifrs-full:ProfitLossFromOperatingActivities\"][contextref=\"From20260701To20260930\"]",
+            "value": "513358000",
+            "localPath": ".tmp/rs32/financial-first/financial-3029-2026Q3-1.html"
+          }
+        ],
+        "documentUntil": {
+          "2026Q2": {
+            "validUntil": "2027-03-31",
+            "basis": "no-term-in-original→R（RS33-OR-20261206-3）"
+          },
+          "2026Q3": {
+            "validUntil": "2027-03-31",
+            "basis": "no-term-in-original→R（RS33-OR-20261206-3）"
+          }
+        },
+        "result": "2027-03-31",
+        "problems": [],
+        "readback": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-financial-originals-readback.json",
+          "sha256": "83ff639d26a323a50ef0319f759f684b0af25c76c08c738f5458afc1ba2e8c16",
+          "bytes": 67245
+        }
+      }
     },
     {
       "code": "3029",
@@ -2009,7 +2801,7 @@
     {
       "code": "6782",
       "pointer": "/directions/17/factors/財",
-      "status": "FINANCIAL_VALUES_EXTRACTED_NO_VALIDITY_DATE",
+      "status": "FINANCIAL_VALUES_EXTRACTED_OWNER_FA_VALIDITY_R",
       "sources": [
         {
           "label": "MOPS 6782 2026Q2 合併財報單季欄",
@@ -2019,7 +2811,7 @@
           "capturedAt": "2026-11-16T13:15:19.477707+00:00",
           "observedAt": "2026-11-16",
           "publicationDate": null,
-          "validUntil": null,
+          "validUntil": "2027-03-31",
           "readingStatus": "identity-and-single-quarter-facts-checked",
           "reportTitle": "6782 2026Q2 Financial report"
         },
@@ -2031,18 +2823,61 @@
           "capturedAt": "2026-11-16T13:15:21.163961+00:00",
           "observedAt": "2026-11-16",
           "publicationDate": null,
-          "validUntil": null,
+          "validUntil": "2027-03-31",
           "readingStatus": "identity-and-single-quarter-facts-checked",
           "reportTitle": "6782 2026Q3 Financial report"
         }
       ],
       "observedAt": "2026-11-16",
-      "validUntil": null,
-      "validUntilReason": "本輪沒有核定的來源效期或最早重驗點；不以 rubric 季底自動展延。",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-06 F-A：R=2027-03-31（20 欄共用，含當日）；兩期原件都沒寫期限，依無期限例外視同 R；取最早者 2027-03-31。R 之前讀到更正即停用，不倒填。",
       "collectionSeedIds": [
         "financial-6782-2026Q2",
         "financial-6782-2026Q3"
-      ]
+      ],
+      "validityDerivation": {
+        "rule": "min(各必要原件到期日, R)，含當日",
+        "earliestRecheck": "2027-03-31",
+        "ownerRulings": [
+          "RS33-OR-20261206-2",
+          "RS33-OR-20261206-3"
+        ],
+        "requiredFacts": [
+          {
+            "metric": "operatingProfit",
+            "period": "2026Q2",
+            "sha256": "408547cba6fd79b0dfc1915f0095720a498394191bccdd63f150e11cbd7106b6",
+            "locator": "ix:nonfraction[name=\"ifrs-full:ProfitLossFromOperatingActivities\"][contextref=\"From20260401To20260630\"]",
+            "value": "379307000",
+            "localPath": ".tmp/rs32/financial-first/financial-6782-2026Q2-1.html"
+          },
+          {
+            "metric": "operatingProfit",
+            "period": "2026Q3",
+            "sha256": "d84549b62d85cb979bb05d6d77b468f3cf589ae86e7b98cebe0af732392ba22b",
+            "locator": "ix:nonfraction[name=\"ifrs-full:ProfitLossFromOperatingActivities\"][contextref=\"From20260701To20260930\"]",
+            "value": "400603000",
+            "localPath": ".tmp/rs32/financial-first/financial-6782-2026Q3-1.html"
+          }
+        ],
+        "documentUntil": {
+          "2026Q2": {
+            "validUntil": "2027-03-31",
+            "basis": "no-term-in-original→R（RS33-OR-20261206-3）"
+          },
+          "2026Q3": {
+            "validUntil": "2027-03-31",
+            "basis": "no-term-in-original→R（RS33-OR-20261206-3）"
+          }
+        },
+        "result": "2027-03-31",
+        "problems": [],
+        "readback": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-financial-originals-readback.json",
+          "sha256": "83ff639d26a323a50ef0319f759f684b0af25c76c08c738f5458afc1ba2e8c16",
+          "bytes": 67245
+        }
+      }
     },
     {
       "code": "6782",
@@ -2211,7 +3046,7 @@
     {
       "code": "1303",
       "pointer": "/directions/18/factors/財",
-      "status": "FINANCIAL_VALUES_EXTRACTED_NO_VALIDITY_DATE",
+      "status": "FINANCIAL_VALUES_EXTRACTED_OWNER_FA_VALIDITY_R",
       "sources": [
         {
           "label": "MOPS 1303 2026Q2 合併財報單季欄",
@@ -2221,7 +3056,7 @@
           "capturedAt": "2026-11-16T13:15:23.854026+00:00",
           "observedAt": "2026-11-16",
           "publicationDate": null,
-          "validUntil": null,
+          "validUntil": "2027-03-31",
           "readingStatus": "identity-and-single-quarter-facts-checked",
           "reportTitle": "1303 2026Q2 Financial report"
         },
@@ -2233,18 +3068,61 @@
           "capturedAt": "2026-11-16T13:15:35.269435+00:00",
           "observedAt": "2026-11-16",
           "publicationDate": null,
-          "validUntil": null,
+          "validUntil": "2027-03-31",
           "readingStatus": "identity-and-single-quarter-facts-checked",
           "reportTitle": "1303 2026Q3 Financial report"
         }
       ],
       "observedAt": "2026-11-16",
-      "validUntil": null,
-      "validUntilReason": "本輪沒有核定的來源效期或最早重驗點；不以 rubric 季底自動展延。",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-06 F-A：R=2027-03-31（20 欄共用，含當日）；兩期原件都沒寫期限，依無期限例外視同 R；取最早者 2027-03-31。R 之前讀到更正即停用，不倒填。",
       "collectionSeedIds": [
         "financial-1303-2026Q2",
         "financial-1303-2026Q3"
-      ]
+      ],
+      "validityDerivation": {
+        "rule": "min(各必要原件到期日, R)，含當日",
+        "earliestRecheck": "2027-03-31",
+        "ownerRulings": [
+          "RS33-OR-20261206-2",
+          "RS33-OR-20261206-3"
+        ],
+        "requiredFacts": [
+          {
+            "metric": "operatingProfit",
+            "period": "2026Q2",
+            "sha256": "d59f925427c4e4096f13df3367009f15de0e013d1cc88df7c5fdea54fa78ebca",
+            "locator": "ix:nonfraction[name=\"ifrs-full:ProfitLossFromOperatingActivities\"][contextref=\"From20260401To20260630\"]",
+            "value": "11357281000",
+            "localPath": ".tmp/rs32/financial-first/financial-1303-2026Q2-1.html"
+          },
+          {
+            "metric": "operatingProfit",
+            "period": "2026Q3",
+            "sha256": "aefb8f0e3575cd79e9c0bb7bc3cb23f51253ed7ab52791254c56ed9981468a8f",
+            "locator": "ix:nonfraction[name=\"ifrs-full:ProfitLossFromOperatingActivities\"][contextref=\"From20260701To20260930\"]",
+            "value": "18291183000",
+            "localPath": ".tmp/rs32/financial-first/financial-1303-2026Q3-1.html"
+          }
+        ],
+        "documentUntil": {
+          "2026Q2": {
+            "validUntil": "2027-03-31",
+            "basis": "no-term-in-original→R（RS33-OR-20261206-3）"
+          },
+          "2026Q3": {
+            "validUntil": "2027-03-31",
+            "basis": "no-term-in-original→R（RS33-OR-20261206-3）"
+          }
+        },
+        "result": "2027-03-31",
+        "problems": [],
+        "readback": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-financial-originals-readback.json",
+          "sha256": "83ff639d26a323a50ef0319f759f684b0af25c76c08c738f5458afc1ba2e8c16",
+          "bytes": 67245
+        }
+      }
     },
     {
       "code": "1303",
@@ -2403,7 +3281,7 @@
     {
       "code": "3491",
       "pointer": "/directions/19/factors/財",
-      "status": "FINANCIAL_VALUES_EXTRACTED_NO_VALIDITY_DATE",
+      "status": "FINANCIAL_VALUES_EXTRACTED_OWNER_FA_VALIDITY_R",
       "sources": [
         {
           "label": "MOPS 3491 2026Q2 合併財報單季欄",
@@ -2413,7 +3291,7 @@
           "capturedAt": "2026-11-16T13:15:45.283363+00:00",
           "observedAt": "2026-11-16",
           "publicationDate": null,
-          "validUntil": null,
+          "validUntil": "2027-03-31",
           "readingStatus": "identity-and-single-quarter-facts-checked",
           "reportTitle": "3491 2026Q2 Financial report"
         },
@@ -2425,18 +3303,61 @@
           "capturedAt": "2026-11-16T13:15:48.697268+00:00",
           "observedAt": "2026-11-16",
           "publicationDate": null,
-          "validUntil": null,
+          "validUntil": "2027-03-31",
           "readingStatus": "identity-and-single-quarter-facts-checked",
           "reportTitle": "3491 2026Q3 Financial report"
         }
       ],
       "observedAt": "2026-11-16",
-      "validUntil": null,
-      "validUntilReason": "本輪沒有核定的來源效期或最早重驗點；不以 rubric 季底自動展延。",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-06 F-A：R=2027-03-31（20 欄共用，含當日）；兩期原件都沒寫期限，依無期限例外視同 R；取最早者 2027-03-31。R 之前讀到更正即停用，不倒填。",
       "collectionSeedIds": [
         "financial-3491-2026Q2",
         "financial-3491-2026Q3"
-      ]
+      ],
+      "validityDerivation": {
+        "rule": "min(各必要原件到期日, R)，含當日",
+        "earliestRecheck": "2027-03-31",
+        "ownerRulings": [
+          "RS33-OR-20261206-2",
+          "RS33-OR-20261206-3"
+        ],
+        "requiredFacts": [
+          {
+            "metric": "operatingProfit",
+            "period": "2026Q2",
+            "sha256": "70aac097a400c6f53b320eca4b25f0eda4504eaf48ecbe8387cb82aea7a51bef",
+            "locator": "ix:nonfraction[name=\"ifrs-full:ProfitLossFromOperatingActivities\"][contextref=\"From20260401To20260630\"]",
+            "value": "241443000",
+            "localPath": ".tmp/rs32/financial-first/financial-3491-2026Q2-1.html"
+          },
+          {
+            "metric": "operatingProfit",
+            "period": "2026Q3",
+            "sha256": "82385f2fd981439da55257801716ee76934a05d9c943d1462ee8d2b4e18a4641",
+            "locator": "ix:nonfraction[name=\"ifrs-full:ProfitLossFromOperatingActivities\"][contextref=\"From20260701To20260930\"]",
+            "value": "195445000",
+            "localPath": ".tmp/rs32/financial-first/financial-3491-2026Q3-1.html"
+          }
+        ],
+        "documentUntil": {
+          "2026Q2": {
+            "validUntil": "2027-03-31",
+            "basis": "no-term-in-original→R（RS33-OR-20261206-3）"
+          },
+          "2026Q3": {
+            "validUntil": "2027-03-31",
+            "basis": "no-term-in-original→R（RS33-OR-20261206-3）"
+          }
+        },
+        "result": "2027-03-31",
+        "problems": [],
+        "readback": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-financial-originals-readback.json",
+          "sha256": "83ff639d26a323a50ef0319f759f684b0af25c76c08c738f5458afc1ba2e8c16",
+          "bytes": 67245
+        }
+      }
     },
     {
       "code": "3491",

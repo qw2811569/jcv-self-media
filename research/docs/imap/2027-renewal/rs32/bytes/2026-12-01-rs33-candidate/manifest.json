@@ -68,6 +68,11 @@
       "sha256": "6a199a36d762c2ed05cdd3793534fd0ae6e88ec0cd03c7661ac3abd362ff0c5e",
       "bytes": 1760
     },
+    "finOriginalsReadback": {
+      "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-financial-originals-readback.json",
+      "sha256": "83ff639d26a323a50ef0319f759f684b0af25c76c08c738f5458afc1ba2e8c16",
+      "bytes": 67245
+    },
     "rs52": {
       "path": "research/docs/imap/expired-evidence/rs52/disposition.json",
       "sha256": "e3ccc70a03bc76378a0fe19a685fec4b2f12713b2bc8df8f840a82cc7436b19c",
@@ -98,19 +103,20 @@
     "judgment 仍有 null 與空效期，P4 原 schema 與 RS-42 gate 都拒收",
     "轉 14、缺 19、漲 19、催化 19 欄仍無值；估值 18 欄（pe 16、pb 1、conditional 1）數值仍 null，2 欄 none（3491 沿用、1303 本人 O6 裁 1B 本期不估），20 欄估值效期都空；有值欄位中只有 5 組有效期且都早於 2027-01-04",
     "2882／2883 BVPS 無法從原件驗明同口徑；2327 的 11/30 後兩次重抓都逾時；1303 轉 84.2／84.0 億元差異成因待對帳",
-    "財因子 20 欄全部沒有來源效期",
-    "本人 2026-12-03（星期四）22:1x 只裁了 O6 的南亞估值選項（1B）；全包 ownerRuling／adopted、R9、Q7-B exact 綁定未裁，也沒有獨立研究審查、P4 採用或發布"
+    "財因子 20 欄效期只依本人 2026-12-06 F-A 與無期限例外取 R=2027-03-31；未核最新版本或更正，financial-inputs 166 欄效期仍是 null；獨立逐欄審尚未做",
+    "3231 轉依 W-A 停用（缺 S2 伺服器出貨、S3 伺服器營益），validUntil null",
+    "本人 2026-12-03（星期四）22:1x 只裁了 O6 的南亞估值選項（1B）；2026-12-06（星期日）03:5x 只裁了 3231 轉 W-A、原 20 方向財 F-A（R=2027-03-31）與無期限例外；全包 ownerRuling／adopted、R9、Q7-B exact 綁定未裁，也沒有獨立研究審查、P4 採用或發布"
   ],
   "files": [
     {
       "path": "directions-diff.json",
-      "sha256": "805901c46d96830ac8d52f176318ecb1f4ee475912ab2f10989ab0c6cd3aecf6",
-      "bytes": 206818
+      "sha256": "947d4948c2b56ee2a849229aa6528f7f11109bd6bb6edc8c0e79d965666d1c64",
+      "bytes": 210978
     },
     {
       "path": "field-evidence.json",
-      "sha256": "2b1fb5b755121b7acde98ca9cf4234c5a01248846f7eee78a57835ae5ac9ed88",
-      "bytes": 98692
+      "sha256": "5b735514a27e156a3f8ed111d1ba7de8752bd956fe293d7f7afde73c6cd819bd",
+      "bytes": 140533
     },
     {
       "path": "financial-inputs.json",
@@ -119,13 +125,13 @@
     },
     {
       "path": "judgment.json",
-      "sha256": "7f0f019a446e930a3bc15c6d6b8b01176814dbc0fef6a0070354092882fd52a5",
-      "bytes": 70501
+      "sha256": "66987c94177185e6e812c00fe31ea092f70228e3bd74d19b29e1c902e04b75bd",
+      "bytes": 74661
     },
     {
       "path": "rs33-merge-log.json",
-      "sha256": "58a314bfa7bbf1b726b97304b48038aae65b9c31581de4c17505696e325894fd",
-      "bytes": 26906
+      "sha256": "7b3075fb2f0f4e01ed556e724ce798696c087d2b234fcbd88da45f9f2f5b8e2f",
+      "bytes": 32912
     },
     {
       "path": "rubric-diff.json",

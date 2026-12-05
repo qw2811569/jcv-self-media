@@ -18,6 +18,11 @@
       "sha256": "6a199a36d762c2ed05cdd3793534fd0ae6e88ec0cd03c7661ac3abd362ff0c5e",
       "bytes": 1760
     },
+    "finOriginalsReadback": {
+      "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-financial-originals-readback.json",
+      "sha256": "83ff639d26a323a50ef0319f759f684b0af25c76c08c738f5458afc1ba2e8c16",
+      "bytes": 67245
+    },
     "rs52": {
       "path": "research/docs/imap/expired-evidence/rs52/disposition.json",
       "sha256": "e3ccc70a03bc76378a0fe19a685fec4b2f12713b2bc8df8f840a82cc7436b19c",
@@ -134,6 +139,177 @@
         "Q7-B exact 綁定",
         "#116 合併、交 P4、啟用續期"
       ]
+    },
+    {
+      "pointer": "/directions/0/factors/轉",
+      "code": "3231",
+      "result": "disabled-kept-0.5-validUntil-null",
+      "id": "RS33-OR-20261206-1",
+      "item": "3231 緯創 /factors/轉",
+      "choice": "W-A",
+      "decidedAtTaipei": "2026-12-06（星期日）03:5x",
+      "source": {
+        "path": "/Volumes/JCV-Projects/tools/prod-requests/jcv-self-media-RS-33-HA-message.md",
+        "heading": "## 本人裁示（2026-12-06 03:5x 台北，HA 對話選項，本人親選）",
+        "lines": "56-72",
+        "sha256AtRead": "f837954a0929eca8795885b4e9a0d3cfb655c14d8ed54e7b23c508de1ad15137",
+        "note": "repo 外檔案，HA 之後可能再追加；SHA 是 RS-33 本次讀取時的值"
+      },
+      "record": "research/docs/imap/2027-renewal/rs32/decisions/2026-12-06-owner-rulings.jsonl"
+    },
+    {
+      "pointers": "/directions/0..19/factors/財",
+      "result": [
+        {
+          "pointer": "/directions/0/factors/財",
+          "code": "3231",
+          "validUntil": "2027-03-31",
+          "problems": []
+        },
+        {
+          "pointer": "/directions/1/factors/財",
+          "code": "2345",
+          "validUntil": "2027-03-31",
+          "problems": []
+        },
+        {
+          "pointer": "/directions/2/factors/財",
+          "code": "3017",
+          "validUntil": "2027-03-31",
+          "problems": []
+        },
+        {
+          "pointer": "/directions/3/factors/財",
+          "code": "2344",
+          "validUntil": "2027-03-31",
+          "problems": []
+        },
+        {
+          "pointer": "/directions/4/factors/財",
+          "code": "6213",
+          "validUntil": "2027-03-31",
+          "problems": []
+        },
+        {
+          "pointer": "/directions/5/factors/財",
+          "code": "6442",
+          "validUntil": "2027-03-31",
+          "problems": []
+        },
+        {
+          "pointer": "/directions/6/factors/財",
+          "code": "3661",
+          "validUntil": "2027-03-31",
+          "problems": []
+        },
+        {
+          "pointer": "/directions/7/factors/財",
+          "code": "6781",
+          "validUntil": "2027-03-31",
+          "problems": []
+        },
+        {
+          "pointer": "/directions/8/factors/財",
+          "code": "1560",
+          "validUntil": "2027-03-31",
+          "problems": []
+        },
+        {
+          "pointer": "/directions/9/factors/財",
+          "code": "2330",
+          "validUntil": "2027-03-31",
+          "problems": []
+        },
+        {
+          "pointer": "/directions/10/factors/財",
+          "code": "3037",
+          "validUntil": "2027-03-31",
+          "problems": []
+        },
+        {
+          "pointer": "/directions/11/factors/財",
+          "code": "1519",
+          "validUntil": "2027-03-31",
+          "problems": []
+        },
+        {
+          "pointer": "/directions/12/factors/財",
+          "code": "2404",
+          "validUntil": "2027-03-31",
+          "problems": []
+        },
+        {
+          "pointer": "/directions/13/factors/財",
+          "code": "2327",
+          "validUntil": "2027-03-31",
+          "problems": []
+        },
+        {
+          "pointer": "/directions/14/factors/財",
+          "code": "6446",
+          "validUntil": "2027-03-31",
+          "problems": []
+        },
+        {
+          "pointer": "/directions/15/factors/財",
+          "code": "2883",
+          "validUntil": "2027-03-31",
+          "problems": []
+        },
+        {
+          "pointer": "/directions/16/factors/財",
+          "code": "3029",
+          "validUntil": "2027-03-31",
+          "problems": []
+        },
+        {
+          "pointer": "/directions/17/factors/財",
+          "code": "6782",
+          "validUntil": "2027-03-31",
+          "problems": []
+        },
+        {
+          "pointer": "/directions/18/factors/財",
+          "code": "1303",
+          "validUntil": "2027-03-31",
+          "problems": []
+        },
+        {
+          "pointer": "/directions/19/factors/財",
+          "code": "3491",
+          "validUntil": "2027-03-31",
+          "problems": []
+        }
+      ],
+      "id": "RS33-OR-20261206-2",
+      "item": "原 20 方向 /factors/財",
+      "choice": "F-A",
+      "earliestRecheck": "2027-03-31",
+      "inclusive": true,
+      "decidedAtTaipei": "2026-12-06（星期日）03:5x",
+      "source": {
+        "path": "/Volumes/JCV-Projects/tools/prod-requests/jcv-self-media-RS-33-HA-message.md",
+        "heading": "## 本人裁示（2026-12-06 03:5x 台北，HA 對話選項，本人親選）",
+        "lines": "56-72",
+        "sha256AtRead": "f837954a0929eca8795885b4e9a0d3cfb655c14d8ed54e7b23c508de1ad15137",
+        "note": "repo 外檔案，HA 之後可能再追加；SHA 是 RS-33 本次讀取時的值"
+      },
+      "record": "research/docs/imap/2027-renewal/rs32/decisions/2026-12-06-owner-rulings.jsonl"
+    },
+    {
+      "id": "RS33-OR-20261206-3",
+      "item": "已取原件本身沒寫期限的來源",
+      "choice": "准：來源到期日視同最早重驗點 R",
+      "decidedAtTaipei": "2026-12-06（星期日）03:5x",
+      "source": {
+        "path": "/Volumes/JCV-Projects/tools/prod-requests/jcv-self-media-RS-33-HA-message.md",
+        "heading": "## 本人裁示（2026-12-06 03:5x 台北，HA 對話選項，本人親選）",
+        "lines": "56-72",
+        "sha256AtRead": "f837954a0929eca8795885b4e9a0d3cfb655c14d8ed54e7b23c508de1ad15137",
+        "note": "repo 外檔案，HA 之後可能再追加；SHA 是 RS-33 本次讀取時的值"
+      },
+      "record": "research/docs/imap/2027-renewal/rs32/decisions/2026-12-06-owner-rulings.jsonl",
+      "appliedHere": "只用在原 20 方向 /factors/財 的必要來源；不外推到其他欄位"
     }
   ],
   "rs52Counts": {

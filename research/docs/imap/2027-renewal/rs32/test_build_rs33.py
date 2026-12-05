@@ -46,6 +46,20 @@ def now(name):
     return json.loads(raw), raw
 
 
+POINTERS_1206 = {'/directions/0/factors/轉'} | {f'/directions/{i}/factors/財' for i in range(20)}
+
+
+def strip_1206(direction):
+    """剝掉 12/06 F-A 授權改的財效期、財理由與財來源效期，回到 12/03 的形狀供 1B 回歸比較。"""
+    d = json.loads(json.dumps(direction))
+    fin = d['factors']['財']
+    fin['validUntil'] = None
+    fin['reason'] = fin['reason'].replace(build_rs33.FIN_TAIL_R, build_rs33.FIN_TAIL)
+    for src in fin['sources']:
+        src.pop('validUntil', None)
+    return d
+
+
 @unittest.skipUnless((P4 / '.git').exists(), 'P4 repo 不在本機')
 class BuildRs33Tests(unittest.TestCase):
     def setUp(self):
@@ -141,11 +155,13 @@ class Owner1B2ATests(unittest.TestCase):
                 self.assertNotIn(n, text, p.name)
 
     def test_only_nanya_valuation_changed(self):
+        """1B 只動南亞估值；12/06 F-A／W-A 授權的財效期與 3231 轉證據另由 OwnerValidity1206Tests 核，這裡先剝掉。"""
         old_j, _ = pre_1b('judgment.json')
         new_j, _ = now('judgment.json')
         self.assertEqual({k: v for k, v in old_j.items() if k != 'directions'},
                          {k: v for k, v in new_j.items() if k != 'directions'})
         for i, (a, b) in enumerate(zip(old_j['directions'], new_j['directions'])):
+            b = strip_1206(b)
             if i == NANYA:
                 self.assertEqual(a['valuation']['method'], 'conditional')
                 a = {k: v for k, v in a.items() if k != 'valuation'}
@@ -154,7 +170,8 @@ class Owner1B2ATests(unittest.TestCase):
         old_e, _ = pre_1b('field-evidence.json')
         new_e, _ = now('field-evidence.json')
         changed = [a['pointer'] for a, b in zip(old_e['entries'], new_e['entries']) if a != b]
-        self.assertEqual(changed, [f'/directions/{NANYA}/valuation'])
+        self.assertIn(f'/directions/{NANYA}/valuation', changed)
+        self.assertEqual(set(changed) - POINTERS_1206, {f'/directions/{NANYA}/valuation'})
         entry = new_e['entries'][[e['pointer'] for e in new_e['entries']].index(f'/directions/{NANYA}/valuation')]
         self.assertEqual(entry['methodChange']['fromMethod'], 'conditional')
         self.assertEqual(entry['methodChange']['toMethod'], 'none')
@@ -166,7 +183,7 @@ class Owner1B2ATests(unittest.TestCase):
         old_d, _ = pre_1b('directions-diff.json')
         new_d, _ = now('directions-diff.json')
         self.assertEqual([r['from'] for r in old_d], [r['from'] for r in new_d])
-        changed = [r['pointer'] for r, s in zip(old_d, new_d) if r['to'] != s['to']]
+        changed = [r['pointer'] for r, s in zip(old_d, new_d) if r['to'] != strip_1206(s['to'])]
         self.assertEqual(changed, [f'/directions/{NANYA}'])
 
     def test_p4_rulings_cited_are_verifiable(self):
@@ -180,6 +197,188 @@ class Owner1B2ATests(unittest.TestCase):
             body = raw.decode('utf-8')
             self.assertIn('## 本人裁示紀錄', body)
             self.assertIn('2026-11-21 10:20 +08:00', body)
+
+
+BASE_1206 = '0894509ece4b842727ebadc99c68da4c34a545bb'
+
+
+def base_1206(name):
+    raw = subprocess.check_output(['git', '-C', str(REPO), 'show', f'{BASE_1206}:{REL}{name}'])
+    return json.loads(raw), raw
+
+
+def fixture(code):
+    """從已提交候選取該股財因子 field-evidence 與讀回紀錄，清掉已套的效期，當單元測試輸入。"""
+    fe, _ = now('field-evidence.json')
+    i = [d['representative']['code'] for d in now('judgment.json')[0]['directions']].index(code)
+    entry = json.loads(json.dumps(next(e for e in fe['entries'] if e['pointer'] == f'/directions/{i}/factors/財')))
+    for src in entry['sources']:
+        src['validUntil'] = None
+    readback = json.loads(build_rs33.FIN_READBACK.read_bytes())
+    return entry, readback
+
+
+class OwnerValidity1206Tests(unittest.TestCase):
+    """本人 2026-12-06：W-A（3231 轉）、F-A R=2027-03-31（原 20 方向財）、無期限例外。不需 P4 repo 的單元測試。"""
+
+    R = build_rs33.OWNER_R
+
+    def test_no_term_sources_take_r(self):
+        entry, rb = fixture('2345')
+        until, docs, der = build_rs33.fin_validity('2345', entry, rb)
+        self.assertEqual(until, self.R)
+        self.assertEqual(docs, {'2026Q2': self.R, '2026Q3': self.R})
+        self.assertEqual(der['problems'], [])
+        self.assertEqual(len(der['requiredFacts']), 2)
+
+    def test_missing_source_disables(self):
+        entry, rb = fixture('2345')
+        entry['sources'] = [s for s in entry['sources'] if 'SSEASON=3' not in s['url']]
+        until, _, der = build_rs33.fin_validity('2345', entry, rb)
+        self.assertIsNone(until)
+        self.assertIn('2026Q3 沒有來源', der['problems'])
+
+    def test_unverified_or_mismatched_original_disables(self):
+        entry, rb = fixture('2345')
+        for r in rb['facts']:
+            if r['code'] == '2345' and r['period'] == '2026Q2':
+                r['verified'] = False
+        self.assertIsNone(build_rs33.fin_validity('2345', entry, rb)[0])
+        entry, rb = fixture('2345')
+        for r in rb['facts']:
+            if r['code'] == '2345' and r['period'] == '2026Q3':
+                r['readSha256'] = '0' * 64
+        until, _, der = build_rs33.fin_validity('2345', entry, rb)
+        self.assertIsNone(until)
+        self.assertTrue(any('指紋不同' in p for p in der['problems']))
+
+    def test_earlier_stated_expiry_wins(self):
+        entry, rb = fixture('2345')
+        entry['sources'][0]['validUntil'] = '2027-02-15'
+        until, docs, _ = build_rs33.fin_validity('2345', entry, rb)
+        self.assertEqual(until, '2027-02-15')
+        self.assertEqual(docs['2026Q2'], '2027-02-15')
+        self.assertEqual(docs['2026Q3'], self.R)
+
+    def test_later_stated_expiry_is_capped_by_r(self):
+        entry, rb = fixture('2345')
+        entry['sources'][1]['validUntil'] = '2027-06-30'
+        self.assertEqual(build_rs33.fin_validity('2345', entry, rb)[0], self.R)
+
+    def test_financial_basis_needs_four_facts_and_shares_documents(self):
+        entry, rb = fixture('2883')
+        until, docs, der = build_rs33.fin_validity('2883', entry, rb)
+        self.assertEqual(until, self.R)
+        self.assertEqual(sorted((f['metric'], f['period']) for f in der['requiredFacts']),
+                         [('netProfit', '2026Q2'), ('netProfit', '2026Q3'), ('netRevenue', '2026Q2'), ('netRevenue', '2026Q3')])
+        self.assertEqual(len(docs), 2, '同季兩項共用一份原件，只算一份到期日')
+        rb['facts'] = [r for r in rb['facts'] if not (r['code'] == '2883' and r['metric'] == 'netProfit' and r['period'] == '2026Q3')]
+        self.assertIsNone(build_rs33.fin_validity('2883', entry, rb)[0])
+
+    def test_general_basis_uses_operating_profit_only(self):
+        entry, rb = fixture('2345')
+        rb['facts'] = [r for r in rb['facts'] if not (r['code'] == '2345' and r['metric'] == 'operatingProfit' and r['period'] == '2026Q2')]
+        self.assertIsNone(build_rs33.fin_validity('2345', entry, rb)[0])
+
+    def test_known_correction_disables(self):
+        entry, rb = fixture('2327')
+        until, _, der = build_rs33.fin_validity('2327', entry, rb, known={('2327', '2026Q3'): '測試用'})
+        self.assertIsNone(until)
+        self.assertTrue(any('已知未解更正' in p for p in der['problems']))
+
+    def test_no_backfill_before_observed(self):
+        entry, rb = fixture('2883')
+        until, _, der = build_rs33.fin_validity('2883', entry, rb, recheck='2026-11-30')
+        self.assertIsNone(until, '2883 Q3 觀測日 2026-12-01，R 早於它不能倒填')
+        self.assertTrue(any('不倒填' in p for p in der['problems']))
+
+    def test_committed_financial_validity(self):
+        j, _ = now('judgment.json')
+        fe, _ = now('field-evidence.json')
+        entries = {e['pointer']: e for e in fe['entries']}
+        for i, d in enumerate(j['directions']):
+            fin = d['factors']['財']
+            e = entries[f'/directions/{i}/factors/財']
+            self.assertEqual(fin['validUntil'], self.R, d['representative']['code'])
+            self.assertEqual(e['validUntil'], self.R)
+            self.assertTrue(all(s['validUntil'] == self.R for s in fin['sources'] + e['sources']))
+            self.assertGreaterEqual(self.R, fin['observedAt'])
+            self.assertEqual(e['validityDerivation']['problems'], [])
+
+    def test_wistron_turn_stays_disabled(self):
+        j, _ = now('judgment.json')
+        base, _ = base_1206('judgment.json')
+        self.assertEqual(j['directions'][0]['factors']['轉'], base['directions'][0]['factors']['轉'])
+        turn = j['directions'][0]['factors']['轉']
+        self.assertEqual(turn['level'], 0.5)
+        self.assertIsNone(turn['validUntil'])
+        fe, _ = now('field-evidence.json')
+        e = next(x for x in fe['entries'] if x['pointer'] == '/directions/0/factors/轉')
+        self.assertIsNone(e['validUntil'])
+        rs = {s['id']: s for s in e['ownerRuling']['requiredSources']}
+        self.assertTrue(rs['S1']['present'])
+        self.assertEqual(rs['S1']['sha256'], build_rs33.S1_3231_SHA)
+        self.assertFalse(rs['S2']['present'])
+        self.assertFalse(rs['S3']['present'])
+        self.assertEqual(e['ownerRuling']['result'], 'disabled')
+
+    def test_only_authorized_paths_changed_since_base(self):
+        import re
+
+        def walk(x, p=''):
+            if isinstance(x, dict):
+                for k, v in x.items():
+                    yield from walk(v, f'{p}/{k}')
+            elif isinstance(x, list):
+                for k, v in enumerate(x):
+                    yield from walk(v, f'{p}/{k}')
+            else:
+                yield p, x
+        old, new = dict(walk(base_1206('judgment.json')[0])), dict(walk(now('judgment.json')[0]))
+        changed = [p for p in set(old) | set(new) if old.get(p, '<absent>') != new.get(p, '<absent>')]
+        allow = re.compile(r'^/directions/\d+/factors/財/(validUntil|reason|sources/\d+/validUntil)$')
+        self.assertEqual([p for p in changed if not allow.match(p)], [])
+        self.assertEqual(len(changed), 80)
+        old_e, new_e = base_1206('field-evidence.json')[0], now('field-evidence.json')[0]
+        moved = {a['pointer'] for a, b in zip(old_e['entries'], new_e['entries']) if a != b}
+        self.assertEqual(moved, POINTERS_1206)
+        for name in ('financial-inputs.json', 'rubric.json', 'rubric-diff.json'):
+            self.assertEqual(base_1206(name)[1], now(name)[1], name)
+        self.assertEqual([r['from'] for r in base_1206('directions-diff.json')[0]],
+                         [r['from'] for r in now('directions-diff.json')[0]])
+
+    def test_readback_matches_candidate_fingerprints(self):
+        rb = json.loads(build_rs33.FIN_READBACK.read_bytes())
+        self.assertEqual((rb['factCount'], rb['verifiedFacts'], rb['distinctDocuments']), (42, 42, 40))
+        fin, _ = now('financial-inputs.json')
+        led = {(c['code'], f['metric'], f['period']): f for c in fin['companies'] for f in c['fields']}
+        for r in rb['facts']:
+            src = led[(r['code'], r['metric'], r['period'])]['sources'][0]
+            self.assertEqual(r['readSha256'], src.get('renderedHtmlSha256') or src.get('sha256'))
+            self.assertEqual(r['extractedValue'], led[(r['code'], r['metric'], r['period'])]['value'])
+            self.assertIsNone(r['statedValidUntil'])
+
+    @unittest.skipUnless((REPO / '.tmp/rs32/financial-first').is_dir(), '本機沒有 RS-32 原件存量')
+    def test_readback_reproduces_from_local_originals(self):
+        import read_fin_originals
+        out = read_fin_originals.read(REPO)
+        self.assertEqual((json.dumps(out, ensure_ascii=False, indent=2) + '\n').encode('utf-8'), build_rs33.FIN_READBACK.read_bytes())
+
+    def test_owner_records_regenerate(self):
+        import make_owner_validity_records as m
+        for name, raw in m.build().items():
+            self.assertEqual((HERE / 'decisions' / name).read_bytes(), raw, name)
+        recs = [json.loads(x) for x in (HERE / 'decisions/2026-12-06-owner-rulings.jsonl').read_text(encoding='utf-8').splitlines()]
+        self.assertEqual([r['id'] for r in recs], ['RS33-OR-20261206-1', 'RS33-OR-20261206-2', 'RS33-OR-20261206-3'])
+        for r in recs:
+            self.assertIs(r['owner_words_verbatim'], False)
+            self.assertIs(r['p4Registered'], False)
+            self.assertEqual(r['schema_version'], 'owner-ruling/1')
+            for k in ('owner_words', 'evidence', 'status', 'supersedes', 'superseded_by', 'recorded_by', 'operationalized'):
+                self.assertIn(k, r)
+        req = json.loads((HERE / 'decisions/2026-12-06-review-request.json').read_bytes())
+        self.assertIs(req['signed'], False)
+        self.assertEqual(req['bundle']['judgmentSha256'], hashlib.sha256((COMMITTED / 'judgment.json').read_bytes()).hexdigest())
 
 
 if __name__ == '__main__':

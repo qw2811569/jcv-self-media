@@ -9,6 +9,7 @@ import copy
 import hashlib
 import json
 from pathlib import Path
+import re
 import subprocess
 
 HERE = Path(__file__).resolve().parent
@@ -20,6 +21,7 @@ RS54 = IMAP_DOCS / 'rotation/rs54/v2/field-evidence.json'
 RS55 = IMAP_DOCS / 'rotation/rs55/field-review.json'
 R2 = HERE / 'evidence/2026-12-01-rs33-r2-readings.json'
 R3 = HERE / 'evidence/2026-12-01-rs33-r3-readings.json'
+FIN_READBACK = HERE / 'evidence/2026-12-06-rs33-financial-originals-readback.json'
 REVIEW_R2 = '/Volumes/JCV-Projects/tools/briefs/reviews/jcv-self-media-RS-33-r2.txt'
 PASS1_READ = ('judgment-skeleton.json', 'field-evidence.json', 'financial-inputs.json', 'rubric.json', 'rubric-diff.json')
 P4_COMMIT = '40628ac954ebaa8eb59998205f5b9aa6d8d666a8'
@@ -47,6 +49,29 @@ NANYA_O6_RULING = dict(
 NANYA_NONE_REASON = ('本期不估：本人 2026-12-03（星期四）22:1x（台北，HA 代問）就 O6 選 1B。RS-52 已撤回舊持平情境'
                      '（Q3 合併營收輸入與核閱報表不符），本輪也沒有重建完成的 EPS 窗口、歸母獲利、股數與可比倍數，'
                      '所以不提供合理價；這不是零元估值。之後有新證據，可再提新估值。')
+
+# 本人 2026-12-06 03:5x（台北）三項裁示，HA 對話選項、本人親選；原件是 HA 卡轉述，不是本人逐字原話。
+HA_CARD = dict(path='/Volumes/JCV-Projects/tools/prod-requests/jcv-self-media-RS-33-HA-message.md',
+               heading='## 本人裁示（2026-12-06 03:5x 台北，HA 對話選項，本人親選）', lines='56-72',
+               sha256AtRead='f837954a0929eca8795885b4e9a0d3cfb655c14d8ed54e7b23c508de1ad15137',
+               note='repo 外檔案，HA 之後可能再追加；SHA 是 RS-33 本次讀取時的值')
+OPTION_DRAFTS = dict(path='/Volumes/JCV-Projects/tools/briefs/receipts/jcv-self-media-RS33-A-validity-20261206/',
+                     files=['01-wistron-turn.md', '02-original20-financial.md'],
+                     sha256sumsSha256='afa77823e50e3962d74392d47eaff06ad187bfeaefe04ff3d8d1e197ee6409fc')
+OWNER_DECISIONS = 'research/docs/imap/2027-renewal/rs32/decisions/2026-12-06-owner-rulings.jsonl'
+OWNER_R = '2027-03-31'
+RULING_W_A = dict(id='RS33-OR-20261206-1', item='3231 緯創 /factors/轉', choice='W-A', decidedAtTaipei='2026-12-06（星期日）03:5x',
+                  source=HA_CARD, record=OWNER_DECISIONS)
+RULING_F_A = dict(id='RS33-OR-20261206-2', item='原 20 方向 /factors/財', choice='F-A', earliestRecheck=OWNER_R,
+                  inclusive=True, decidedAtTaipei='2026-12-06（星期日）03:5x', source=HA_CARD, record=OWNER_DECISIONS)
+RULING_NO_TERM = dict(id='RS33-OR-20261206-3', item='已取原件本身沒寫期限的來源', choice='准：來源到期日視同最早重驗點 R',
+                      decidedAtTaipei='2026-12-06（星期日）03:5x', source=HA_CARD, record=OWNER_DECISIONS,
+                      appliedHere='只用在原 20 方向 /factors/財 的必要來源；不外推到其他欄位')
+# 已知、未解的財報更正（code, period）→ 說明。repo 內目前沒有任何一筆；有就不能用 R 代替。
+KNOWN_CORRECTIONS_UNRESOLVED = {}
+FIN_TAIL_R = ('會計政策、重編與合併範圍變動及獨立研究審查尚未完成；來源效期依本人 2026-12-06 F-A 與無期限例外，'
+              '取重驗點 2027-03-31（含當日），R 之前讀到更正即停用。')
+S1_3231_SHA = 'e5b57e6cdfd1d48a7a833005572844b8708180df29e94bb1fa883b6426c1f51d'
 
 NO_SOURCE_REASON = ('截至 2026-12-01 本輪沒有取得 2027 續期可用的新原件；不沿用 2026-10-09-c 的舊等級，'
                     '重查入口與命令列在 RS-33-HANDOFF.md 取證清單。')
@@ -280,6 +305,100 @@ def await_status(code, field):
     return 'RS32_Q2_Q3_EXTRACTED_2026-11-16_RS52_Q1Q2_RECHECK_NOT_DONE'
 
 
+def fin_metrics(code):
+    return ('netRevenue', 'netProfit') if code == '2883' else ('operatingProfit',)
+
+
+def source_period(src):
+    m = re.search(r'SSEASON=(\d)', src.get('url', ''))
+    return f'2026Q{m.group(1)}' if m else None
+
+
+def source_fingerprint(src):
+    return src.get('renderedHtmlSha256') or src.get('sha256')
+
+
+def fin_validity(code, entry, readback, recheck=OWNER_R, known=None):
+    """F-A＋無期限例外：回 (validUntil 或 None, 各期原件到期日 dict, 推導紀錄)。
+
+    必要事實缺一筆、讀回未通過、指紋對不上、有已知未解更正，都回 None（停用）。
+    每份原件：原件寫明的到期日優先，沒寫才視同 R；欄位效期取全部原件與 R 的最早一天，含當日。
+    結果早於觀測日不成立（不倒填）。
+    """
+    known = KNOWN_CORRECTIONS_UNRESOLVED if known is None else known
+    rows = {(r['code'], r['metric'], r['period']): r for r in readback['facts']}
+    sources = {source_period(s): s for s in entry.get('sources') or []}
+    facts, problems, doc_until = [], [], {}
+    for period in ('2026Q2', '2026Q3'):
+        src = sources.get(period)
+        if src is None:
+            problems.append(f'{period} 沒有來源')
+            continue
+        if (code, period) in known:
+            problems.append(f'{period} 有已知未解更正：{known[(code, period)]}')
+        stated = src.get('validUntil')
+        for metric in fin_metrics(code):
+            r = rows.get((code, metric, period))
+            if r is None or not r.get('verified'):
+                problems.append(f'{metric}/{period} 原件讀回缺或未通過')
+                continue
+            if r.get('readSha256') != source_fingerprint(src):
+                problems.append(f'{metric}/{period} 讀回原件與候選來源指紋不同')
+                continue
+            stated = stated or r.get('statedValidUntil')
+            facts.append(dict(metric=metric, period=period, sha256=r['readSha256'], locator=r.get('locator'),
+                              value=r.get('extractedValue'), localPath=r.get('localPath')))
+        doc_until[period] = (stated, 'stated-by-original') if stated else (recheck, 'no-term-in-original→R（RS33-OR-20261206-3）')
+    observed = [s.get('observedAt') for s in sources.values() if s.get('observedAt')]
+    until = None
+    if not problems and len(doc_until) == 2:
+        until = min([d for d, _ in doc_until.values()] + [recheck])
+        if observed and until < max(observed):
+            problems.append(f'結果 {until} 早於觀測日 {max(observed)}，不倒填')
+            until = None
+    derivation = dict(rule='min(各必要原件到期日, R)，含當日', earliestRecheck=recheck,
+                      ownerRulings=[RULING_F_A['id'], RULING_NO_TERM['id']],
+                      requiredFacts=facts, documentUntil={p: dict(validUntil=d, basis=b) for p, (d, b) in doc_until.items()},
+                      result=until, problems=problems, readback=ref(FIN_READBACK) if FIN_READBACK.exists() else None)
+    return until, {p: d for p, (d, _) in doc_until.items()}, derivation
+
+
+def apply_fin_validity(node, entry, code, readback):
+    until, docs, derivation = fin_validity(code, entry, readback)
+    entry['validityDerivation'] = derivation
+    if until is None:
+        entry['validUntilReason'] = '依本人 2026-12-06 F-A 停用：' + '；'.join(derivation['problems'])
+        return False
+    for src in entry['sources']:
+        src['validUntil'] = docs[source_period(src)]
+    for src in node['sources']:
+        src['validUntil'] = docs[source_period(src)]
+    node['validUntil'] = entry['validUntil'] = until
+    node['reason'] = node['reason'].replace(FIN_TAIL, FIN_TAIL_R)
+    entry['status'] = entry['status'].replace('_NO_VALIDITY_DATE', '') + '_OWNER_FA_VALIDITY_R'
+    entry['validUntilReason'] = (f'本人 2026-12-06 F-A：R={OWNER_R}（20 欄共用，含當日）；兩期原件都沒寫期限，依無期限例外視同 R；'
+                                 f'取最早者 {until}。R 之前讀到更正即停用，不倒填。')
+    return True
+
+
+def apply_w_a(entry):
+    """3231 轉：W-A 要 S1、S2、S3；只有 S1，維持停用，0.5 不改寫、validUntil null。"""
+    s1 = entry['sources'][0]
+    if s1.get('sha256') != S1_3231_SHA:
+        raise SystemExit('3231 S1 fingerprint drifted')
+    entry['status'] = 'RS54_VALUE_KEPT_OWNER_W_A_DISABLED_S2_S3_MISSING'
+    entry['ownerRuling'] = dict(ruling=RULING_W_A, requiredSources=[
+        dict(id='S1', what='同期法說簡報（2026Q3）', present=True, sha256=s1['sha256'], locator=s1.get('locator'),
+             rawRef=s1.get('rawRef'), availableAt=s1.get('availableAt'), statedValidUntil=None),
+        dict(id='S2', what='同期伺服器出貨（公司定義的出貨量或指標、單位、期間）', present=False,
+             note='尚未取得；集團 AI 營收占比不算'),
+        dict(id='S3', what='同期可分離的伺服器營業利益', present=False,
+             note='尚未取得；部門收入或集團營益率不能代替'),
+    ], result='disabled', note='未來的法說公告不是 S2 或 S3；取得原件只供下一步查核，不自動改級或恢復。')
+    entry['validUntilReason'] = ('本人 2026-12-06 W-A：S1、S2、S3 缺一份就停用；目前只有 S1，維持停用，'
+                                 '既有 0.5 與 gapStatus 原樣不改寫，validUntil null。')
+
+
 def r2_records():
     data, raw = load(R2)
     return {r['id']: r for r in data['records']}, raw
@@ -293,6 +412,8 @@ def build(p4_repo, output, pass1=PASS1):
     financial = json.loads(pass1_bytes['financial-inputs.json'])
     r2, _ = r2_records()
     r3 = {r['id']: r for r in load(R3)[0]['records']}
+    fin_readback, _ = load(FIN_READBACK)
+    fin_applied = []
     rs52, _ = load(RS52)
     rs54, _ = load(RS54)
     rs55, _ = load(RS55)
@@ -332,6 +453,10 @@ def build(p4_repo, output, pass1=PASS1):
                     node['reason'] = base + tail
                     entry['status'] = 'FINANCIAL_VALUES_EXTRACTED_NO_VALIDITY_DATE'
                 entry['validUntilReason'] = '本輪沒有核定的來源效期或最早重驗點；不以 rubric 季底自動展延。'
+                if node['level'] is not None:
+                    ok = apply_fin_validity(node, entry, code, fin_readback)
+                    fin_applied.append(dict(pointer=pointer, code=code, validUntil=node['validUntil'] if ok else None,
+                                            problems=entry['validityDerivation']['problems']))
                 new_entries.append(entry)
                 continue
             r52 = u52.get((code, f'factors.{f}'))
@@ -389,6 +514,8 @@ def build(p4_repo, output, pass1=PASS1):
                 if gap:
                     entry['gapStatusProposal'] = dict(gapStatus=gap, basis=gap_basis, by='RS-33', review='需獨立研究審查')
                 entry.pop('collectionSeedIds', None)
+                if (code, f) == ('3231', '轉'):
+                    apply_w_a(entry)
                 merge_log.append(dict(pointer=pointer, code=code, source='RS-54 v2', rs55=v55.get((code, r54['field'])),
                                       gapStatusProposal=gap))
             else:
@@ -466,10 +593,14 @@ def build(p4_repo, output, pass1=PASS1):
                        disposition='await_source', rs33Status=await_status(r['code'], r['field']))
                   for r in rs52['rows'] if r['disposition'] == 'await_source']
     merge = dict(schema='rs.rs33-merge-log/v1', bundleId=BUNDLE, asOf=AS_OF,
-                 inputs=dict(pass1Manifest=dict(path=str((PASS1 / 'manifest.json').relative_to(ROOT)), sha256=sha(pass1_manifest_raw), bytes=len(pass1_manifest_raw)), r2Readings=ref(R2), r3Readings=ref(R3), rs52=ref(RS52), rs54=ref(RS54), rs55=ref(RS55),
+                 inputs=dict(pass1Manifest=dict(path=str((PASS1 / 'manifest.json').relative_to(ROOT)), sha256=sha(pass1_manifest_raw), bytes=len(pass1_manifest_raw)), r2Readings=ref(R2), r3Readings=ref(R3), finOriginalsReadback=ref(FIN_READBACK), rs52=ref(RS52), rs54=ref(RS54), rs55=ref(RS55),
                              p4BasedOn=dict(commit=P4_COMMIT, path=C_PATH, sha256=C_SHA, bytes=len(c_raw))),
                  merged=merge_log,
-                 ownerRulingsApplied=[dict(pointer='/directions/18/valuation', code='1303', **NANYA_O6_RULING)],
+                 ownerRulingsApplied=[dict(pointer='/directions/18/valuation', code='1303', **NANYA_O6_RULING),
+                                      dict(pointer='/directions/0/factors/轉', code='3231', result='disabled-kept-0.5-validUntil-null',
+                                           **RULING_W_A),
+                                      dict(pointers='/directions/0..19/factors/財', result=fin_applied, **RULING_F_A),
+                                      RULING_NO_TERM],
                  rs52Counts=dict(update=sum(r['disposition'] == 'update' for r in rs52['rows']),
                                  withdraw=sum(r['disposition'] == 'withdraw' for r in rs52['rows']),
                                  awaitSource=len(await_rows)),
@@ -496,8 +627,11 @@ def build(p4_repo, output, pass1=PASS1):
                                '轉 14、缺 19、漲 19、催化 19 欄仍無值；估值 18 欄（pe 16、pb 1、conditional 1）數值仍 null，'
                                '2 欄 none（3491 沿用、1303 本人 O6 裁 1B 本期不估），20 欄估值效期都空；有值欄位中只有 5 組有效期且都早於 2027-01-04',
                                '2882／2883 BVPS 無法從原件驗明同口徑；2327 的 11/30 後兩次重抓都逾時；1303 轉 84.2／84.0 億元差異成因待對帳',
-                               '財因子 20 欄全部沒有來源效期',
-                               '本人 2026-12-03（星期四）22:1x 只裁了 O6 的南亞估值選項（1B）；全包 ownerRuling／adopted、R9、'
+                               '財因子 20 欄效期只依本人 2026-12-06 F-A 與無期限例外取 R=2027-03-31；未核最新版本或更正，'
+                               'financial-inputs 166 欄效期仍是 null；獨立逐欄審尚未做',
+                               '3231 轉依 W-A 停用（缺 S2 伺服器出貨、S3 伺服器營益），validUntil null',
+                               '本人 2026-12-03（星期四）22:1x 只裁了 O6 的南亞估值選項（1B）；2026-12-06（星期日）03:5x 只裁了 3231 轉 W-A、'
+                               '原 20 方向財 F-A（R=2027-03-31）與無期限例外；全包 ownerRuling／adopted、R9、'
                                'Q7-B exact 綁定未裁，也沒有獨立研究審查、P4 採用或發布'],
                     files=[dict(path=n, sha256=sha(blobs[n]), bytes=len(blobs[n])) for n in sorted(blobs)])
     mraw = dump(manifest)
