@@ -294,8 +294,10 @@ class GuardTransport(SealedCase):
             response.msg = "OK"
             return response
 
+        # 本例只驗 read(5) 原樣到 transport，不驗維護窗：注入窗外（週五 03:00 台北）假時鐘，不受 CI 執行時間影響。
+        self.assertIsNone(finmind_window.maintenance_until(FRI_0300))
         with mock.patch.object(urllib.request.HTTPSHandler, "https_open", opener), \
-                finmind_window.Guard(stream=io.StringIO()):
+                finmind_window.Guard(clock=lambda: FRI_0300, stream=io.StringIO()):
             response = urllib.request.urlopen(FINMIND)
             head = response.read(5)
             rest = response.read()
