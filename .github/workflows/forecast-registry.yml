@@ -3,18 +3,35 @@ name: Forecast registry on main
 on:
   push:
     branches: [main]
+  # 只在本 workflow 檔本身被 PR 修改時跑，讓 runner 路由的變更能在 PR 上驗到這個真 job；
+  # 一般 PR 不會觸發（registry 驗證平常由 ci.yml 的 forecast-registry job 負責）。
+  # fork PR 若改到本檔，runs-on 會強制走 GitHub hosted。
+  pull_request:
+    paths:
+      - .github/workflows/forecast-registry.yml
 
 permissions:
   contents: read
 
 jobs:
   forecast-registry-main:
-    runs-on: [self-hosted, jcv-code-dev-ci]
+    # fork PR 一律 GitHub hosted；只有受信任事件在 CI_HOSTED_AVAILABLE 不是 'true' 時退回自架機。
+    runs-on: ${{ (vars.CI_HOSTED_AVAILABLE == 'true' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository)) && 'ubuntu-latest' || fromJSON('["self-hosted","jcv-code-dev-ci"]') }}
     steps:
       - name: Checkout full history
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      # hosted 釘 3.12（自架機一直用的版本）；自架機沿用 OPS 預裝的系統 Python。
+      - name: Setup Python (GitHub hosted)
+        if: runner.environment == 'github-hosted'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 'witness: runner 與 python3 版本'
+        run: |
+          echo "runner.environment=${{ runner.environment }} runner.os=${{ runner.os }} ImageOS=${ImageOS:-none} ImageVersion=${ImageVersion:-none}"
+          python3 --version
       - name: Validate registry after main merge
         run: |
           python3 .claude/skills/decision-calibration/scripts/test_validate_forecasts.py
