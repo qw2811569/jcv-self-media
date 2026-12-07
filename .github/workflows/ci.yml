@@ -8,7 +8,11 @@ name: CI
 # 沒有 CI，那些 gate 搬過來就等於降級成裝飾——replacement PR 也就無法宣稱
 # 與原本主 repo 的 gate 等價。所以 CI 是遷移的前置條件，不是附帶工作。
 #
-# 所有 job 都用 Mac 上 Linux 虛擬機的 self-hosted runner，不切換到 GitHub hosted runner。
+# runner（2026-12-07 repo 改公開後）：
+# - repo 變數 CI_HOSTED_AVAILABLE == 'true' → GitHub hosted（ubuntu-latest）。
+# - fork 來的 PR → 一律 GitHub hosted，不論變數為何；fork 程式碼絕不進自架機。
+# - 其餘受信任事件（同 repo 分支 PR、workflow_dispatch）且變數不是 'true' → 自架機。
+# 本檔不使用 secrets，權限只有 contents: read；不得改用 pull_request_target。
 
 on:
   # 刻意**不加 `branches:` 過濾**。
@@ -34,12 +38,24 @@ concurrency:
 
 jobs:
   forecast-registry:
-    runs-on: [self-hosted, jcv-code-dev-ci]
+    # fork PR 一律 GitHub hosted；只有受信任事件在 CI_HOSTED_AVAILABLE 不是 'true' 時退回自架機。
+    runs-on: ${{ (vars.CI_HOSTED_AVAILABLE == 'true' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository)) && 'ubuntu-latest' || fromJSON('["self-hosted","jcv-code-dev-ci"]') }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      # hosted 映像的 python3 會隨 ubuntu-latest 換代；釘成自架機一直在用的 3.12。
+      # 自架機（無 sudo）沿用 OPS 預裝的系統 Python，不在那裡下載 toolcache。
+      - name: Setup Python (GitHub hosted)
+        if: runner.environment == 'github-hosted'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 'witness: runner 與 python3 版本'
+        run: |
+          echo "runner.environment=${{ runner.environment }} runner.os=${{ runner.os }} ImageOS=${ImageOS:-none} ImageVersion=${ImageVersion:-none}"
+          python3 --version
       - name: Validate prospective forecast registry and Git history
         run: |
           python3 .claude/skills/decision-calibration/scripts/test_validate_forecasts.py
@@ -47,7 +63,8 @@ jobs:
           python3 .claude/skills/decision-calibration/scripts/check_registry_commits.py
 
   test:
-    runs-on: [self-hosted, jcv-code-dev-ci]
+    # fork PR 一律 GitHub hosted；只有受信任事件在 CI_HOSTED_AVAILABLE 不是 'true' 時退回自架機。
+    runs-on: ${{ (vars.CI_HOSTED_AVAILABLE == 'true' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository)) && 'ubuntu-latest' || fromJSON('["self-hosted","jcv-code-dev-ci"]') }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -65,6 +82,18 @@ jobs:
           # package.json engines 要求 >=22
           node-version: 22
           cache: npm
+
+      # 同 forecast-registry job：hosted 釘 3.12，自架機沿用系統 Python。
+      - name: Setup Python (GitHub hosted)
+        if: runner.environment == 'github-hosted'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 'witness: runner、node 與 python3 版本'
+        run: |
+          echo "runner.environment=${{ runner.environment }} runner.os=${{ runner.os }} ImageOS=${ImageOS:-none} ImageVersion=${ImageVersion:-none}"
+          node --version
+          python3 --version
 
       - name: Install dependencies
         run: npm ci
