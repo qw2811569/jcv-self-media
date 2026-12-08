@@ -9,7 +9,7 @@ from relaylib import citations, contract, jsjson, packet
 from relaylib.common import RelayError, clean_text
 
 REAL_PACKETS = os.environ.get("RELAY_PACKET_GLOB",
-                              "/home/chenkuichen/app/jcv-podcast/podcast/data/shared-research/versions/*.json")
+                              "/Volumes/JCV-Projects/app/jcv-podcast/podcast/data/shared-research/versions/*.json")
 
 
 def code(func, *args, **kwargs):

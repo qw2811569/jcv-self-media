@@ -177,8 +177,69 @@ class ContractTests(unittest.TestCase):
         self.assert_fail("output_blocked")
 
     def test_toolchain_missing_is_reported(self):
-        env = dict(os.environ, JCV_LIVE_NODE=str(self.base / "no-node"))
+        env = dict(os.environ, LIVE_EDIT_NODE=str(self.base / "no-node"), JCV_LIVE_NODE=str(self.base / "no-node"))
         self.assert_fail("toolchain_missing", env=env)
+
+    def _make_fake_node(self, name: str = "fake-node") -> Path:
+        p = self.base / name
+        p.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+        p.chmod(0o755)
+        return p
+
+    def test_node_candidates_use_runtime_toolchain_no_nvm(self):
+        self.assertEqual(
+            adapter.NODE_CANDIDATES[0],
+            "/Volumes/JCV-Projects/runtime/_toolchains/node-v24.13.1/bin/node",
+        )
+        for cand in adapter.NODE_CANDIDATES:
+            self.assertNotIn(".nvm", cand)
+
+    def test_live_edit_node_priority_and_fail_closed(self):
+        from unittest import mock
+
+        live_node = self._make_fake_node("live-node")
+        legacy_node = self._make_fake_node("legacy-node")
+        cand_node = self._make_fake_node("cand-node")
+
+        with mock.patch.dict(os.environ, {"LIVE_EDIT_NODE": str(live_node), "JCV_LIVE_NODE": str(legacy_node)}, clear=False):
+            self.assertEqual(adapter.find_node(), str(live_node))
+
+        # 無效的 LIVE_EDIT_NODE 必須 fail-closed，不可退回 JCV_LIVE_NODE 或 NODE_CANDIDATES
+        for bad in (str(self.base / "missing-node"), "relative/node"):
+            with mock.patch.dict(os.environ, {"LIVE_EDIT_NODE": bad, "JCV_LIVE_NODE": str(legacy_node)}, clear=False):
+                with self.assertRaises(adapter.AdapterError) as cm:
+                    adapter.find_node()
+                self.assertEqual(cm.exception.code, "toolchain_missing")
+
+        non_exec = self.base / "non-exec-node"
+        non_exec.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+        non_exec.chmod(0o644)
+        with mock.patch.dict(os.environ, {"LIVE_EDIT_NODE": str(non_exec), "JCV_LIVE_NODE": str(legacy_node)}, clear=False):
+            with self.assertRaises(adapter.AdapterError) as cm:
+                adapter.find_node()
+            self.assertEqual(cm.exception.code, "toolchain_missing")
+
+        env_no_live = {k: v for k, v in os.environ.items() if k not in ("LIVE_EDIT_NODE", "JCV_LIVE_NODE")}
+        with mock.patch.dict(os.environ, {**env_no_live, "JCV_LIVE_NODE": str(legacy_node)}, clear=True):
+            self.assertEqual(adapter.find_node(), str(legacy_node))
+
+        with mock.patch.dict(os.environ, env_no_live, clear=True), \
+                mock.patch.object(adapter, "NODE_CANDIDATES", [str(cand_node)]):
+            self.assertEqual(adapter.find_node(), str(cand_node))
+
+    def test_selfcheck_respects_live_edit_node(self):
+        fake_node = self._make_fake_node("selfcheck-node")
+        bad_env = dict(os.environ, LIVE_EDIT_NODE=str(self.base / "missing-node"))
+        bad_proc = subprocess.run([sys.executable, str(ADAPTER), "--selfcheck"], capture_output=True, env=bad_env, check=False)
+        self.assertEqual(bad_proc.returncode, 1)
+        bad_data = json.loads(bad_proc.stdout)
+        self.assertFalse(bad_data["ok"])
+        self.assertIsNone(bad_data["checks"]["node"])
+
+        good_env = dict(os.environ, LIVE_EDIT_NODE=str(fake_node))
+        good_proc = subprocess.run([sys.executable, str(ADAPTER), "--selfcheck"], capture_output=True, env=good_env, check=False)
+        good_data = json.loads(good_proc.stdout)
+        self.assertEqual(good_data["checks"]["node"], str(fake_node))
 
     def test_list_targets(self):
         proc = subprocess.run([sys.executable, str(ADAPTER), "--list-targets"], capture_output=True, check=True)

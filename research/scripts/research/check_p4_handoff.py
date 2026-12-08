@@ -3,7 +3,7 @@
 
 用法（repo root）：
   python3 research/scripts/research/check_p4_handoff.py --package <交件目錄> \
-      [--p4-repo /home/chenkuichen/app/jcv-courses] [--json]
+      [--p4-repo /Volumes/JCV-Projects/app/jcv-courses] [--json]
 
 結果：exit 0 通過、1 擋下（P4 會拒收或包內不一致）、2 拒用（P4 端 commit／schema
 與 pin 不符、P4 repo 讀不到或 schema 用了 gate 不認得的寫法）、64 用法錯誤。
@@ -39,8 +39,22 @@ Q7B_FIELDS = ("companyCategory", "exception", "officialRuleRef", "statutoryDeadl
 # P4's 115-year draft still lacks the year-end capital and extension originals.
 Q7B_PENDING_FIELDS = {"exception", "statutoryDeadlineDate"}
 OFFICIAL_HOSTS = ("law.moj.gov.tw", "twse.com.tw", "tpex.org.tw")
-# 開發機的 P4 工作樹；別台機器用 RS_P4_REPO 指定（只換讀取位置，pin 不變）。
-DEFAULT_P4_REPO = Path(os.environ.get("RS_P4_REPO", "/home/chenkuichen/app/jcv-courses"))
+# 優先讀 RS_P4_REPO；否則依序找 mac-mini 正式開發區與相鄰 checkout（只換讀取位置，pin 不變）。
+def default_p4_repo():
+    """優先讀 RS_P4_REPO；否則依序找 mac-mini 正式開發區與相鄰 checkout（只換讀取位置，pin 不變）。"""
+    env = os.environ.get("RS_P4_REPO")
+    if env:
+        return Path(os.path.expanduser(env))
+    for cand in (Path("/Volumes/JCV-Projects/app/jcv-courses"), ROOT.parent / "jcv-courses"):
+        try:
+            if (cand / ".git").exists():
+                return cand
+        except OSError:
+            continue
+    return Path("/Volumes/JCV-Projects/app/jcv-courses")
+
+
+DEFAULT_P4_REPO = default_p4_repo()
 
 EXIT_PASS, EXIT_REJECT, EXIT_REFUSED, EXIT_USAGE = 0, 1, 2, 64
 
@@ -164,7 +178,7 @@ def load_p4(repo, pin, requested_commit=None):
     if requested_commit and requested_commit != commit:
         raise Refused("P4_COMMIT_NOT_PINNED",
                       f"要求用 P4 commit {requested_commit}，但 pin 是 {commit}；gate 不自動換 pin，要換須另開任務審查")
-    repo = Path(repo)
+    repo = Path(os.path.expanduser(str(repo)))
     try:
         readable = (repo / ".git").exists() or git(repo, "rev-parse", "--git-dir").returncode == 0
     except OSError:  # 例如路徑看得到但沒權限（CI runner 讀開發機家目錄）
@@ -215,6 +229,7 @@ def q7b_rule_ref(ref):
 def run_q7b_proposal(proposal, p4_repo=DEFAULT_P4_REPO, p4_commit=None):
     """RS-42 F6 for open Q7-B proposals. The original rubric/judgment gate stays on its own pin."""
     report = Report()
+    p4_repo = Path(os.path.expanduser(str(p4_repo)))
     try:
         pin = strict_json(Q7B_PIN.read_bytes())
         commit = pin["commit"]

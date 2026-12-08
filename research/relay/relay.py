@@ -19,6 +19,20 @@ AREA = Path(__file__).resolve().parent
 REPO = AREA.parents[1]
 
 
+def default_p4_repo():
+    """優先讀 RS_P4_REPO；否則依序找 mac-mini 正式開發區與相鄰 checkout。"""
+    env = os.environ.get("RS_P4_REPO")
+    if env:
+        return str(Path(os.path.expanduser(env)))
+    for cand in (Path("/Volumes/JCV-Projects/app/jcv-courses"), REPO.parent / "jcv-courses"):
+        try:
+            if (cand / ".git").exists():
+                return str(cand)
+        except OSError:
+            continue
+    return "/Volumes/JCV-Projects/app/jcv-courses"
+
+
 def read_json(path):
     path = Path(path)
     if not path.is_file():
@@ -100,8 +114,20 @@ def cmd_run(args):
                         for s in receipt["stages"]])
 
 
+def finmind_env_file_of(args):
+    if getattr(args, "finmind_env_file", None):
+        return args.finmind_env_file
+    cfg = read_json(args.config)
+    return cfg.get("finmind_env_file") if isinstance(cfg, dict) and cfg.get("schema") == "relay-config/v1" else None
+
+
+def make_finmind_client(args):
+    env_file = finmind_env_file_of(args)
+    return prices.FinMindPrices(env_file=env_file) if env_file else prices.FinMindPrices()
+
+
 def source_of(args):
-    return prices.LocalPrices(args.prices) if args.prices else prices.FinMindPrices()
+    return prices.LocalPrices(args.prices) if args.prices else make_finmind_client(args)
 
 
 def cmd_resolve(args):
@@ -156,13 +182,14 @@ def cmd_trigger(args):
         data = read_json(path)
         rows += data if isinstance(data, list) else data.get("data", [])
     try:
+        client = None
+        if args.finmind_us or args.finmind_tw:
+            client = make_finmind_client(args)
         if args.finmind_us:
-            client = prices.FinMindPrices()
             start = (dt.date.fromisoformat(date) - dt.timedelta(days=10)).isoformat()
             for code in args.finmind_us:
                 rows += client.us_rows(code, start, date)
         if args.finmind_tw:
-            client = prices.FinMindPrices()
             start = (dt.date.fromisoformat(date) - dt.timedelta(days=10)).isoformat()
             for code in args.finmind_tw:
                 rows += [{"stock_id": code, "date": d, "close": c} for d, c in client.series(code, start, date)["rows"].items()]
@@ -184,7 +211,7 @@ def cmd_trigger(args):
 
 
 def cmd_pin_map(args):
-    pin = pins.make(args.p4_repo)
+    pin = pins.make(str(Path(os.path.expanduser(args.p4_repo))))
     action = exporters.write_once(pins.PIN_PATH, jsjson.pretty(pin))
     os.chmod(pins.PIN_PATH, 0o644)
     return {"path": str(pins.PIN_PATH.relative_to(REPO)), "action": action, "p4_commit": pin["p4_commit"]}
@@ -219,7 +246,9 @@ def parser():
     item.add_argument("--full", action="store_true")
     selection(item)
     item = add("resolve", cmd_resolve, "判到期題")
-    item.add_argument("--prices", help="本機行情資料夾；不給就用 FinMind（FINMIND_TOKEN）")
+    item.add_argument("--prices", help="本機行情資料夾；不給就用 FinMind（FINMIND_TOKEN 或 0600 憑證檔）")
+    item.add_argument("--finmind-env-file",
+                      help="0600 FinMind 憑證檔路徑（含 FINMIND_TOKEN）；未給則依 RELAY_FINMIND_ENV_FILE／FINMIND_ENV_FILE／FINMIND_TOKEN／預設檔")
     item.add_argument("--now")
     item = add("score", cmd_score, "命中率與 Brier")
     item.add_argument("--mode", choices=("live", "replay"), default="live")
@@ -247,12 +276,14 @@ def parser():
     item.add_argument("--prices", nargs="+")
     item.add_argument("--finmind-us", nargs="+")
     item.add_argument("--finmind-tw", nargs="+")
+    item.add_argument("--finmind-env-file",
+                      help="0600 FinMind 憑證檔路徑（含 FINMIND_TOKEN）；未給則依 RELAY_FINMIND_ENV_FILE／FINMIND_ENV_FILE／FINMIND_TOKEN／預設檔")
     item.add_argument("--news")
     item.add_argument("--packet", required=True, help="用來判斷受影響的方向有沒有料")
     item.add_argument("--seen", action="store_true", help="把 needs_human 裡的事件標成人看過")
     item.add_argument("--out")
     item = add("pin-map", cmd_pin_map, "重取 P4 地圖唯讀快照（維護用）")
-    item.add_argument("--p4-repo", default="/home/chenkuichen/app/jcv-courses")
+    item.add_argument("--p4-repo", default=default_p4_repo())
     return top
 
 

@@ -263,6 +263,29 @@ class InitLiveTests(_Fixture):
         rc, v = verify()
         self.assertEqual((rc, v["error"]), (1, "tree_mismatch"))
 
+    def test_default_content_root_and_symlink_verify_rejected(self):
+        sys.path.insert(0, str(TOOL_DIR))
+        import init_live  # noqa: E402
+        self.assertEqual(init_live.DEFAULT_CONTENT_ROOT, "/Volumes/JCV-Projects/runtime/live-edit/content/self-media")
+        env = dict(ENV, JCV_LIVE_CONTENT_ROOT=str(self.root))
+        p_init = subprocess.run(
+            [sys.executable, str(INIT), "init", "--source-repo", str(self.src), "--ref", "main", "--main-ref", "main"],
+            capture_output=True,
+            env=env,
+        )
+        self.assertEqual(p_init.returncode, 0, p_init.stdout)
+        p_verify = subprocess.run(
+            [sys.executable, str(INIT), "verify", "--source-repo", str(self.src), "--approved-sha", self.sha],
+            capture_output=True,
+            env=env,
+        )
+        self.assertEqual(p_verify.returncode, 0, p_verify.stdout)
+        self.assertEqual(json.loads(p_verify.stdout)["local_root_tree"], "match")
+        link = self.base / "link-content-root"
+        link.symlink_to(self.root, target_is_directory=True)
+        rc, out = run_init("verify", "--content-root", str(link), "--source-repo", str(self.src), "--approved-sha", self.sha)
+        self.assertEqual((rc, out["error"]), (1, "bad_content_root"))
+
 
 if __name__ == "__main__":
     unittest.main()

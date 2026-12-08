@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+import errno
 from http.client import HTTPException
 import json
 import os
 from pathlib import Path
 import re
+import stat
 from urllib import parse, request
 
 from . import jsjson
@@ -14,6 +16,100 @@ from .common import TAIPEI, RelayError, is_iso_date, taipei_now
 
 BENCHMARK = "TAIEX"
 PRICE = re.compile(r"[0-9]+(\.[0-9]+)?\Z")
+DEFAULT_FINMIND_ENV_REL = Path(".config") / "jcv-self-media" / "finmind.env"
+FINMIND_ENV_FILE_VARS = ("RELAY_FINMIND_ENV_FILE", "FINMIND_ENV_FILE")
+MAX_ENV_FILE_BYTES = 64 * 1024
+
+
+def default_finmind_env_file() -> Path:
+    return Path.home() / DEFAULT_FINMIND_ENV_REL
+
+
+def read_finmind_env_file(path) -> str:
+    """從獨立 0600 env 檔讀取 FINMIND_TOKEN；拒絕 symlink、過寬權限與多餘／空白值，錯誤不帶憑證值。"""
+    if not path or not isinstance(path, (str, os.PathLike)):
+        raise RelayError("finmind_env_file_invalid")
+    text_path = os.fspath(path)
+    if not text_path or "\x00" in text_path:
+        raise RelayError("finmind_env_file_invalid")
+    target = Path(os.path.expanduser(text_path))
+    flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0)
+    try:
+        fd = os.open(str(target), flags)
+    except FileNotFoundError:
+        raise RelayError("finmind_env_file_missing") from None
+    except OSError as error:
+        if error.errno == errno.ELOOP:
+            raise RelayError("finmind_env_file_unsafe", "symlink") from None
+        raise RelayError("finmind_env_file_unreadable") from None
+    with os.fdopen(fd, "rb") as stream:
+        st = os.fstat(stream.fileno())
+        if not stat.S_ISREG(st.st_mode):
+            raise RelayError("finmind_env_file_unsafe", "not_regular_file")
+        if st.st_uid != os.geteuid():
+            raise RelayError("finmind_env_file_unsafe", "wrong_owner")
+        if st.st_mode & 0o077:
+            raise RelayError("finmind_env_file_unsafe", "permissions_too_open")
+        if st.st_size > MAX_ENV_FILE_BYTES:
+            raise RelayError("finmind_env_file_invalid")
+        raw = stream.read(MAX_ENV_FILE_BYTES + 1)
+    if len(raw) > MAX_ENV_FILE_BYTES:
+        raise RelayError("finmind_env_file_invalid")
+    try:
+        text = raw.decode("utf-8")
+    except UnicodeDecodeError:
+        raise RelayError("finmind_env_file_invalid") from None
+    found = None
+    for raw_line in text.splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#"):
+            continue
+        exported = re.match(r"^export\s+(.+)$", line)
+        if exported:
+            line = exported.group(1).strip()
+        if "=" not in line:
+            raise RelayError("finmind_env_file_invalid")
+        key, _, raw_val = line.partition("=")
+        if key.strip() != "FINMIND_TOKEN":
+            continue
+        if found is not None:
+            raise RelayError("finmind_env_file_invalid")
+        val = raw_val.strip()
+        if len(val) >= 2 and val[0] == val[-1] and val[0] in ("'", '"'):
+            val = val[1:-1]
+        if not val:
+            raise RelayError("finmind_token_missing")
+        if val != val.strip() or any(c.isspace() or ord(c) < 32 or ord(c) == 127 for c in val):
+            raise RelayError("finmind_env_file_invalid")
+        found = val
+    if found is None:
+        raise RelayError("finmind_token_missing")
+    return found
+
+
+def load_finmind_token(token=None, env_file=None) -> str:
+    """依序從明確參數、指定／環境變數 0600 憑證檔、FINMIND_TOKEN 環境變數、預設 0600 憑證檔取得金鑰。"""
+    if token:
+        return token
+    chosen = env_file
+    if not chosen:
+        for var in FINMIND_ENV_FILE_VARS:
+            if os.environ.get(var):
+                chosen = os.environ[var]
+                break
+    if chosen:
+        return read_finmind_env_file(chosen)
+    env_token = os.environ.get("FINMIND_TOKEN")
+    if env_token:
+        return env_token
+    default = default_finmind_env_file()
+    try:
+        os.lstat(default)
+    except FileNotFoundError:
+        raise RelayError("finmind_token_missing") from None
+    except OSError:
+        raise RelayError("finmind_env_file_unreadable") from None
+    return read_finmind_env_file(default)
 
 
 def _close(value):
@@ -114,16 +210,14 @@ class NoRedirect(request.HTTPRedirectHandler):
 
 
 class FinMindPrices:
-    """FinMind v4。金鑰只從環境變數拿、只放在 Authorization 標頭，不進網址也不進錯誤訊息。"""
+    """FinMind v4。金鑰可從獨立 0600 憑證檔或環境變數拿、只放在 Authorization 標頭，不進網址也不進錯誤訊息。"""
 
     name = "finmind"
     url = "https://api.finmindtrade.com/api/v4/data"
 
-    def __init__(self, token=None, opener=None, clock=None):
+    def __init__(self, token=None, opener=None, clock=None, env_file=None):
         self.clock = clock or taipei_now
-        self.token = token or os.environ.get("FINMIND_TOKEN")
-        if not self.token:
-            raise RelayError("finmind_token_missing")
+        self.token = load_finmind_token(token=token, env_file=env_file)
         # 不跟轉址：urllib 會把 Authorization 一起帶去新網址。
         self.opener = opener or request.build_opener(NoRedirect()).open
         self.cache = {}

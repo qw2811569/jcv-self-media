@@ -168,11 +168,36 @@ class Cli(unittest.TestCase):
         code, got = self.call("run", "--packet", str(self.dir / "packet.json"), "--mode", "replay", "--cutoff", "2099-01-01")
         self.assertEqual((code, got["code"]), (2, "replay_future"))
         env = dict(os.environ)
-        os.environ.pop("FINMIND_TOKEN", None)
+        for key in ("FINMIND_TOKEN", "RELAY_FINMIND_ENV_FILE", "FINMIND_ENV_FILE"):
+            os.environ.pop(key, None)
+        os.environ["HOME"] = str(self.dir)
         self.addCleanup(os.environ.update, env)
         self.assertEqual(self.call("resolve")[1]["code"], "finmind_token_missing")
         code, got = self.call("resolve", "--prices", str(self.dir), "--now", "2099-01-01T00:00:00+08:00")
         self.assertEqual(got["code"], "now_in_future")
+
+    def test_cli_finmind_env_file_and_default_p4_repo(self):
+        env_file = self.dir / "finmind.env"
+        env_file.write_text("FINMIND_TOKEN=tok-cli-test\n", encoding="utf-8")
+        env_file.chmod(0o644)
+        code, got = self.call("resolve", "--finmind-env-file", str(env_file))
+        self.assertEqual((code, got["code"]), (2, "finmind_env_file_unsafe"))
+        code, got = self.call("trigger", "--finmind-us", "NVDA", "--packet", str(self.dir / "packet.json"),
+                              "--finmind-env-file", str(env_file))
+        self.assertEqual((code, got["code"]), (2, "finmind_env_file_unsafe"))
+        env_file.chmod(0o600)
+        code, got = self.call("resolve", "--finmind-env-file", str(env_file))
+        self.assertEqual(code, 0, got)
+        self.assertEqual(got["resolved"], 0)
+        with unittest.mock.patch.dict(os.environ, {"RS_P4_REPO": str(self.dir / "p4")}, clear=False):
+            parsed = relay.parser().parse_args(["pin-map"])
+            self.assertEqual(parsed.p4_repo, str(self.dir / "p4"))
+        self.assertFalse(relay.default_p4_repo().startswith("/home/"))
+        cfg = json.loads((self.dir / "config.json").read_text())
+        cfg["finmind_env_file"] = str(env_file)
+        (self.dir / "config.json").write_text(json.dumps(cfg))
+        code, got = self.call("resolve")
+        self.assertEqual((code, got["resolved"]), (0, 0), got)
 
 
 if __name__ == "__main__":

@@ -24,7 +24,7 @@ CONF=~/.config/jcv-live-edit                   # Ops 設定，留內碟（見下
 | Ops 設定 `config.json` | 內碟 `~/.config/jcv-live-edit/` | 設定不是 repo 內容；SSD 的 Owners 是 Disabled，設定與秘密放內碟較安全 |
 | 全域鎖 | 內碟 `~/.local/state/jcv-live-edit/locks/global.lock` | Ops 執行狀態，不是 repo 內容 |
 | 課程站設定與秘密 | 內碟 `~/app/jcv-course-site/{etc/site-install.json,secrets/,private/}` | 課程線的事（課程 adapter 寫死預設路徑，要移走得先改程式走 PR）；自媒體不碰 |
-| 工具鏈 | 內碟 node（`NODE_CANDIDATES`）、`~/Library/Caches/ms-playwright`、`~/Library/Fonts`、`/opt/homebrew/bin/python3` | 系統工具與字型，不是 repo |
+| 工具鏈 | SSD node（`/Volumes/JCV-Projects/runtime/_toolchains/node-v24.13.1/bin/node` 或 `LIVE_EDIT_NODE`）、瀏覽器快取（`PLAYWRIGHT_BROWSERS_PATH`，W2-2 就緒後可由 `adapter_env` 指到 `/Volumes/JCV-Projects/cache/ms-playwright`，否則退回 `~/Library/Caches/ms-playwright`）、`~/Library/Fonts`、`/opt/homebrew/bin/python3` | 系統工具與字型，不是 repo |
 
 - **只搬「設定／秘密」留內碟，不能把整個 `~/app/...` 或 `~/.local/share/jcv-live-edit/` 目錄照搬回來。** 內碟出現 repo clone、內容 git 或成品就是錯的。
 - SSD 是 case-sensitive APFS，內容 git 已設 `core.ignorecase=false`；日後若另案重新初始化也要設（重新初始化屬第 6 節停手點）。
@@ -54,7 +54,7 @@ CONF=~/.config/jcv-live-edit                   # Ops 設定，留內碟（見下
 - 已知限制（不宣稱有技術強制）：正式 MCP 每次 build 都直接執行 `$DEST` 的工作檔，**不核 commit、雜湊或 Python／Node 模組來源**。日常驗收前只能做下面的唯讀觀察：HEAD 等於上面的已裝 SHA、`status` 無輸出、查詢沒出錯。這只能發現明顯不符，**不能證明**實際執行的就是核准內容；有任何不符或查詢出錯，就照上面的停手點處理。
 - `$DEST` 不得在內容根裡，連接器也不得可寫；adapter 會拒絕重疊（`bad_content_root`）。
 - `--selfcheck` 只檢查：`render.mjs`、`node_modules/playwright`、node 執行檔、隨附字型、三個系統字型檔在不在。**不啟動 Chromium、不讀內容根**；Chromium 能不能跑、成品對不對，以第 5 節實際 build 為準。
-- Node 不靠 PATH（OPS-54 給 adapter 的 PATH 固定 `/usr/bin:/bin`，裡面沒有 node），依序找 `/Users/chenkuichen/.nvm/versions/node/v24.13.1/bin/node`、`/opt/homebrew/bin/node`、`/usr/bin/node`。nvm 換版本時要改 `NODE_CANDIDATES` 走 PR。
+- Node 不靠 PATH（OPS-54 給 adapter 的 PATH 固定 `/usr/bin:/bin`，裡面沒有 node）：`find_node()` 優先讀環境變數 `LIVE_EDIT_NODE`（相容舊名 `JCV_LIVE_NODE`），未設時依序找 `NODE_CANDIDATES`（`/Volumes/JCV-Projects/runtime/_toolchains/node-v24.13.1/bin/node`、`/opt/homebrew/opt/node@24/bin/node`、`/opt/homebrew/bin/node`、`/usr/bin/node`）。換版本時可透過 `adapter_env` 設 `LIVE_EDIT_NODE` 或更新 `NODE_CANDIDATES` 走 PR，不再綁定個人 nvm 目錄。
 - Chromium 用 `~/Library/Caches/ms-playwright`（Playwright 1.62.1 對應的 `chromium_headless_shell-1234` 已在）。缺的話照上面的停手點處理，**不在本卡補裝**，交 HA／Ops 另案。
 - 圖卡的 Noto Serif TC／Noto Sans TC 改用本機字型：`~/Library/Fonts/SourceHanSerifTC-Bold.otf`、`-Heavy.otf`、`NotoSansTC-VariableFont_wght.ttf`。`--selfcheck` 會列出找不找得到。
 
@@ -65,7 +65,7 @@ CONF=~/.config/jcv-live-edit                   # Ops 設定，留內碟（見下
 - **init 不推任何遠端**，本版也沒有任何首推。`--test-bare-remote` 只接受本機 bare repo 絕對路徑，URL、`host:path`、非 bare 一律回 `test_remote_only`，只給隔離測試；隔離測試必須另給一個**不在** `/Volumes/JCV-Projects/runtime/live-edit/` 底下的空 `--content-root` 和另一個收據路徑，不可指向正式 `$ROOT`。
 - 原始收據 JSON 只留在 `/Volumes/JCV-Projects/tools/prod-requests/`（私有，不進任何 repo、不貼聊天或 PR）；它含內容根絕對路徑與完整排除清單。驗收紀錄只抄白名單欄位：`source_main`、根提交 OID、tree、檔數、bytes。
 - 收據檔名不可和既有 `self-media-live-init-receipt.json`（12/3 首版）相同；工具不覆蓋既有檔。
-- 一次性：內容根已有任何檔 → `content_root_not_empty`，什麼都不寫。內容根本身或上層經過 symlink → `bad_content_root`。收據不得落在來源 repo、工具目錄或內容根，也不覆蓋既有檔（`bad_receipt_path`）。
+- 一次性：內容根已有任何檔 → `content_root_not_empty`，什麼都不寫。內容根本身或上層經過 symlink → `bad_content_root`。`init` 與 `verify` 的 `--content-root` 預設為 `/Volumes/JCV-Projects/runtime/live-edit/content/self-media`（亦可用 `JCV_LIVE_CONTENT_ROOT` 覆寫），`verify` 同樣會對 `--content-root` 做不可經過 symlink 檢查（`bad_content_root`）。收據不得落在來源 repo、工具目錄或內容根，也不覆蓋既有檔（`bad_receipt_path`）。
 - 重疊判斷用檔案系統身分：既有的部分逐段比 `(st_dev, st_ino)`（大小寫別名、Unicode 別名在不分大小寫的磁碟上是同一個 inode），尚未建立的末段以「不分大小寫＋NFC」保守比較。注意 mac-mini 系統碟不分大小寫，`/Volumes/JCV-Projects` 這顆 SSD 分大小寫。
 - 首版 tree 不經 `git add`：從來源 SHA 取 blob、以 `--no-filters` 寫入並核對 blob 相同，再直接組 tree；git 在隔離設定下跑（不讀系統／全域設定、不吃 replace、關換行轉換與 hooks）。提交後再把 tree 的每條路徑與 blob 和「來源 SHA＋受信任 manifest＋受信任 guide」重算的結果比一次。
 - 根提交帶 `Source-Repo: self-media`、`Source-Main: <SHA>`、`Live-Manifest: v1 sha256:…`、`Live-Guide: <blob>`。`verify` 的根提交 OID 只由 Git 歷史（`rev-list --max-parents=0`）決定，訊息裡只解析上面四個標記名稱（重複就 `bad_root_commit`，`root:` 之類其他欄位一律忽略）；期望值由 HA 給的 `--approved-sha`（init 收據的 `source_main`，記在 prod-requests）重算，**不採根提交自己的標記**：標記不是核准 SHA 回 `source_not_approved`；標記對但 tree 不符回 `tree_mismatch`。只核根提交，之後的合法改稿不影響。要用同一版工具核（manifest／guide 換過回 `manifest_changed`／`guide_changed`）。
@@ -93,7 +93,7 @@ CONF=~/.config/jcv-live-edit                   # Ops 設定，留內碟（見下
 }
 ```
 
-- `root`、`adapter` 一律寫 SSD 絕對路徑；改完 `python3 -B "$APP/deploy.py" check-config "$CONF/config.json"` 要 OK。六個 target 與 `public: false` 不變。
+- `root`、`adapter` 一律寫 SSD 絕對路徑；改完 `python3 -B "$APP/deploy.py" check-config "$CONF/config.json"` 要 OK。六個 target 與 `public: false` 不變。W2-2（`store.py` `adapter_env`）上線後，可於設定內補入 `LIVE_EDIT_NODE` 與 `PLAYWRIGHT_BROWSERS_PATH`；在此之前 `adapter.py` 仍會自動從 `NODE_CANDIDATES` 首選 `/Volumes/JCV-Projects/runtime/_toolchains/node-v24.13.1/bin/node`。換版與實機部署步驟見 repo 根目錄 `DEPLOY.md`。
 - 本版不設 `sync.repos.self-media`（或維持 `enabled: false`），內容 git 不加 GitHub remote。自媒體私有，沒有公開站、沒有網址。
 - `init_live.py verify` 仍保留 `--ops-config` 的唯讀遠端查證程式，但本版不用、也不是上線條件；它的 `PRIVATE` 查詢與實際 `ls-remote` 目的地尚未綁定（第三輪 minor，未修）。日後若要推 GitHub，須另開票處理。
 

@@ -37,6 +37,7 @@ TOOL_DIR = Path(__file__).resolve().parent
 MANIFEST = TOOL_DIR / "manifest.json"
 GUIDE_SRC = TOOL_DIR / "LIVE-GUIDE.md"
 GUIDE_NAME = "LIVE-GUIDE.md"
+DEFAULT_CONTENT_ROOT = "/Volumes/JCV-Projects/runtime/live-edit/content/self-media"
 BRANCH = "live"
 TRAILER_REPO = "Source-Repo"
 TRAILER_MAIN = "Source-Main"
@@ -52,6 +53,10 @@ class InitError(Exception):
 
 
 _GIT_HOME = tempfile.mkdtemp(prefix="jcv-live-init-home-")
+
+
+def default_content_root() -> str:
+    return os.environ.get("JCV_LIVE_CONTENT_ROOT") or DEFAULT_CONTENT_ROOT
 
 
 def git(args: list[str], cwd: Path | None = None, input_bytes: bytes | None = None, check: bool = True) -> subprocess.CompletedProcess:
@@ -77,7 +82,7 @@ def git(args: list[str], cwd: Path | None = None, input_bytes: bytes | None = No
         cmd += ["-c", kv]
     if cwd is not None:
         cmd += ["-C", str(cwd)]
-    proc = subprocess.run(cmd + args, input=input_bytes, capture_output=True, env=env, check=False)
+    proc = subprocess.run(cmd + args, cwd=_GIT_HOME if cwd is None else None, input=input_bytes, capture_output=True, env=env, check=False)
     if check and proc.returncode != 0:
         raise InitError("git_failed", f"git {args[0]}: {proc.stderr.decode('utf-8', 'replace').strip()[:300]}")
     return proc
@@ -524,7 +529,7 @@ def check_remote(root: Path, head: str, ops_config: Path) -> dict:
 
 
 def cmd_verify(args) -> dict:
-    root = _real(Path(args.content_root))
+    root = _lexical(args.content_root, "bad_content_root")
     if not (root / ".git").is_dir() or (root / ".git").is_symlink():
         raise InitError("not_live_repo")
     branch = git(["symbolic-ref", "--short", "HEAD"], cwd=root).stdout.decode().strip()
@@ -577,11 +582,13 @@ def main(argv: list[str]) -> int:
     b.add_argument("--ref", default="origin/main")
     b.add_argument("--main-ref", default="origin/main")
     b.add_argument("--expect-sha", help="HA 釘住的 SHA；跟 --ref 解出來的不同就停")
-    b.add_argument("--content-root", required=True)
+    b.add_argument("--content-root", default=default_content_root(),
+                   help=f"正式內容根絕對路徑（預設 JCV_LIVE_CONTENT_ROOT 或 {DEFAULT_CONTENT_ROOT}）")
     b.add_argument("--receipt")
     b.add_argument("--test-bare-remote", help="只給隔離測試：本機 bare repo 絕對路徑；正式首推一律交 Ops 日同步")
     c = sub.add_parser("verify")
-    c.add_argument("--content-root", required=True)
+    c.add_argument("--content-root", default=default_content_root(),
+                   help=f"正式內容根絕對路徑（預設 JCV_LIVE_CONTENT_ROOT 或 {DEFAULT_CONTENT_ROOT}）")
     c.add_argument("--source-repo", required=True, help="核對根提交用；只讀 Git 物件")
     c.add_argument("--approved-sha", required=True, help="HA 核准的起版來源 SHA（40 碼）；期望值由它重算，不採根提交自己的標記")
     c.add_argument("--ops-config", help="OPS-54 config.json；依其 sync.repos.self-media 做專用唯讀遠端查證（mapping、PRIVATE、ls-remote）")

@@ -26,11 +26,11 @@ python3 research/relay/relay.py doctor                         # 看各家在不
 python3 research/relay/relay.py packet --packet 包.json --chains advanced-packaging   # 驗包、看會挑哪些
 python3 research/relay/relay.py run --packet 包.json --chains advanced-packaging      # 跑一輪
 python3 research/relay/relay.py run --packet 包.json --mode replay --cutoff 2026-10-02  # 重播（不計入命中率）
-herdr-secret run FINMIND_TOKEN -- python3 research/relay/relay.py resolve             # 判到期題（或 --prices 本機資料夾）
+python3 research/relay/relay.py resolve --finmind-env-file ~/.config/jcv-self-media/finmind.env   # 判到期題（讀 0600 憑證檔，鍵名 FINMIND_TOKEN；預設 ~/.config/jcv-self-media/finmind.env，可用 RELAY_FINMIND_ENV_FILE 或 --prices 替代）
 python3 research/relay/relay.py score                          # 命中率與 Brier
 python3 research/relay/relay.py adjudicate --prediction P-… --outcome 0|1|void --reason '…' --by 代稱   # 人工判定
 python3 research/relay/relay.py repair                         # 登記到一半當掉時，照收據補登記
-python3 research/relay/relay.py export-research --run 輪次 --packet 父包.json --p1-repo /home/chenkuichen/app/test
+python3 research/relay/relay.py export-research --run 輪次 --packet 父包.json --p1-repo /Volumes/JCV-Projects/app/portfolio-dashboard
 python3 research/relay/relay.py export-map --run 輪次
 python3 research/relay/relay.py map-retract --run 輪次 --reason '為什麼'   # 或 --row 列、--to-version 版本
 python3 research/relay/relay.py trigger --finmind-us NVDA --packet 包.json --out 觸發.json   # 只判斷，不寫已觸發
