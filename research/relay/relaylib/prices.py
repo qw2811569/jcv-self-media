@@ -33,7 +33,7 @@ def read_finmind_env_file(path) -> str:
     if not text_path or "\x00" in text_path:
         raise RelayError("finmind_env_file_invalid")
     target = Path(os.path.expanduser(text_path))
-    flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0)
+    flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
     try:
         fd = os.open(str(target), flags)
     except FileNotFoundError:

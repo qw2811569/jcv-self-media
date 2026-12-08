@@ -57,8 +57,9 @@ NODE_BIN=/Volumes/JCV-Projects/runtime/_toolchains/node-v24.13.1/bin/node
 
 1. **備份 Ops 設定（保留權限）**：
    ```bash
-   cp -p "$CONF/config.json" "$CONF/config.json.bak-w2-3a-$(date +%Y%m%d%H%M%S)"
-   chmod 600 "$CONF/config.json.bak-w2-3a-"*
+   BACKUP_CFG="$CONF/config.json.bak-w2-3a-$(date +%Y%m%d%H%M%S)"
+   cp -p "$CONF/config.json" "$BACKUP_CFG"
+   chmod 600 "$BACKUP_CFG"
    ```
 2. **記下換版前 SHA（供秒級回退）**：
    ```bash
@@ -90,7 +91,7 @@ NODE_BIN=/Volumes/JCV-Projects/runtime/_toolchains/node-v24.13.1/bin/node
    - 確認 `"$CONF/config.json"` 的 `repos.self-media.root` 與 `adapter` 指向 SSD 路徑。
    - （待 W2-2 `store.py` 支援 `adapter_env` 上線後）在 `repos.self-media` 加入 `adapter_env`：
      - `"LIVE_EDIT_NODE": "/Volumes/JCV-Projects/runtime/_toolchains/node-v24.13.1/bin/node"`
-     - `"PLAYWRIGHT_BROWSERS_PATH": "/Volumes/JCV-Projects/cache/ms-playwright"`（須先確認該目錄內已有 Playwright `1.58.2` 對應的 Chromium headless shell，否則維持省略讓系統退回既有可用快取）。
+     - `"PLAYWRIGHT_BROWSERS_PATH": "/Volumes/JCV-Projects/cache/ms-playwright"`（須先確認該目錄內已有 Playwright `1.62.1` 對應的 `chromium_headless_shell-1234`，否則維持省略讓系統退回既有可用快取）。
    - 驗證設定檔並重載服務：
      ```bash
      /opt/homebrew/bin/python3 -B "$APP/deploy.py" check-config "$CONF/config.json"
@@ -148,7 +149,7 @@ NODE_BIN=/Volumes/JCV-Projects/runtime/_toolchains/node-v24.13.1/bin/node
    git -C "$DEST" checkout --detach "$DEST_BEFORE"
    cd "$DEST"
    npm ci --ignore-scripts
-   cp -p "$CONF/config.json.bak-w2-3a-"* "$CONF/config.json"   # 選本次換版前那份備份
+   cp -p "$BACKUP_CFG" "$CONF/config.json"   # 若已新開 shell，請改填第 3 節記下的單一備份檔路徑
    /opt/homebrew/bin/python3 -B "$APP/deploy.py" check-config "$CONF/config.json"
    launchctl kickstart -k "gui/$(id -u)/com.jcv.live-edit.mcp"
    ```

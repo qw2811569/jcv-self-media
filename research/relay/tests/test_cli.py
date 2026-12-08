@@ -189,15 +189,56 @@ class Cli(unittest.TestCase):
         code, got = self.call("resolve", "--finmind-env-file", str(env_file))
         self.assertEqual(code, 0, got)
         self.assertEqual(got["resolved"], 0)
-        with unittest.mock.patch.dict(os.environ, {"RS_P4_REPO": str(self.dir / "p4")}, clear=False):
-            parsed = relay.parser().parse_args(["pin-map"])
-            self.assertEqual(parsed.p4_repo, str(self.dir / "p4"))
-        self.assertFalse(relay.default_p4_repo().startswith("/home/"))
-        cfg = json.loads((self.dir / "config.json").read_text())
-        cfg["finmind_env_file"] = str(env_file)
-        (self.dir / "config.json").write_text(json.dumps(cfg))
-        code, got = self.call("resolve")
-        self.assertEqual((code, got["resolved"]), (0, 0), got)
+
+        clean_env = {k: v for k, v in os.environ.items()
+                     if k not in ("FINMIND_TOKEN", "RELAY_FINMIND_ENV_FILE", "FINMIND_ENV_FILE", "RS_P4_REPO")}
+        clean_env["HOME"] = str(self.dir)
+        with unittest.mock.patch.dict(os.environ, clean_env, clear=True):
+            with unittest.mock.patch.dict(os.environ, {"RS_P4_REPO": str(self.dir / "p4")}, clear=False):
+                parsed = relay.parser().parse_args(["pin-map"])
+                self.assertEqual(parsed.p4_repo, str(self.dir / "p4"))
+            missing_repo = self.dir / "ws" / "jcv-self-media"
+            missing_repo.mkdir(parents=True)
+            real_exists = Path.exists
+
+            def no_prod_p4(p):
+                if p == Path("/Volumes/JCV-Projects/app/jcv-courses/.git"):
+                    return False
+                return real_exists(p)
+
+            with unittest.mock.patch.object(relay, "REPO", missing_repo), \
+                    unittest.mock.patch.object(Path, "exists", no_prod_p4):
+                resolved_p4 = relay.default_p4_repo()
+                self.assertEqual(resolved_p4, "/Volumes/JCV-Projects/app/jcv-courses")
+                self.assertFalse(resolved_p4.startswith("/home/"))
+
+            bad_cfg_env = self.dir / "cfg-bad.env"
+            bad_cfg_env.write_text("FINMIND_TOKEN=tok-cfg\n", encoding="utf-8")
+            bad_cfg_env.chmod(0o644)
+            cfg = json.loads((self.dir / "config.json").read_text())
+            cfg["finmind_env_file"] = str(bad_cfg_env)
+            (self.dir / "config.json").write_text(json.dumps(cfg))
+            code, got = self.call("resolve")
+            self.assertEqual((code, got["code"]), (2, "finmind_env_file_unsafe"))
+
+            bad_cfg_env.chmod(0o600)
+            code, got = self.call("resolve")
+            self.assertEqual((code, got["resolved"]), (0, 0), got)
+
+            # RELAY_FINMIND_ENV_FILE 必須蓋過 config.json["finmind_env_file"]
+            override_bad = self.dir / "override.env"
+            override_bad.write_text("FINMIND_TOKEN=tok-override\n", encoding="utf-8")
+            override_bad.chmod(0o644)
+            with unittest.mock.patch.dict(os.environ, {"RELAY_FINMIND_ENV_FILE": str(override_bad)}, clear=False):
+                code, got = self.call("resolve")
+                self.assertEqual((code, got["code"]), (2, "finmind_env_file_unsafe"))
+
+            # --config 不存在時，有 RELAY_FINMIND_ENV_FILE 仍可正常 resolve
+            out = io.StringIO()
+            with unittest.mock.patch.dict(os.environ, {"RELAY_FINMIND_ENV_FILE": str(env_file)}, clear=False), \
+                    contextlib.redirect_stdout(out):
+                code = relay.main(["--config", str(self.dir / "missing-config.json"), "--state", str(self.dir / "state"), "resolve"])
+            self.assertEqual(code, 0, out.getvalue())
 
 
 if __name__ == "__main__":

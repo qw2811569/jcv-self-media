@@ -587,13 +587,6 @@ class FakeP4GateTests(unittest.TestCase):
         sibling = self.tmp / "ws" / "jcv-courses"
         (sibling / ".git").mkdir(parents=True)
         env = {k: v for k, v in os.environ.items() if k != "RS_P4_REPO"}
-        with unittest.mock.patch.dict(os.environ, env, clear=True), \
-                unittest.mock.patch.object(gate, "ROOT", fake_root):
-            # 若執行環境沒有 /Volumes/JCV-Projects/app/jcv-courses，會退回相鄰 checkout
-            resolved = gate.default_p4_repo()
-            self.assertIn(resolved, (Path("/Volumes/JCV-Projects/app/jcv-courses"), sibling))
-        missing_root = self.tmp / "empty-ws" / "jcv-self-media"
-        missing_root.mkdir(parents=True)
         real_exists = Path.exists
 
         def no_prod_p4(p):
@@ -601,6 +594,12 @@ class FakeP4GateTests(unittest.TestCase):
                 return False
             return real_exists(p)
 
+        with unittest.mock.patch.dict(os.environ, env, clear=True), \
+                unittest.mock.patch.object(gate, "ROOT", fake_root), \
+                unittest.mock.patch.object(Path, "exists", no_prod_p4):
+            self.assertEqual(gate.default_p4_repo(), sibling)
+        missing_root = self.tmp / "empty-ws" / "jcv-self-media"
+        missing_root.mkdir(parents=True)
         with unittest.mock.patch.dict(os.environ, env, clear=True), \
                 unittest.mock.patch.object(gate, "ROOT", missing_root), \
                 unittest.mock.patch.object(Path, "exists", no_prod_p4):

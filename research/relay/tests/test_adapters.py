@@ -226,6 +226,14 @@ class Prices(unittest.TestCase):
             self.assertEqual(caught.exception.detail, "symlink")
             self.assertNotIn(secret, str(caught.exception))
 
+            if hasattr(os, "mkfifo"):
+                fifo = root / "fifo.env"
+                os.mkfifo(fifo, 0o600)
+                with self.assertRaises(RelayError) as caught:
+                    prices.FinMindPrices(env_file=fifo)
+                self.assertEqual(caught.exception.code, "finmind_env_file_unsafe")
+                self.assertEqual(caught.exception.detail, "not_regular_file")
+
             with self.assertRaises(RelayError) as caught:
                 prices.FinMindPrices(env_file=root / "missing.env")
             self.assertEqual(caught.exception.code, "finmind_env_file_missing")

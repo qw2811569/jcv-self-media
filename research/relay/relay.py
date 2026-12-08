@@ -117,7 +117,13 @@ def cmd_run(args):
 def finmind_env_file_of(args):
     if getattr(args, "finmind_env_file", None):
         return args.finmind_env_file
-    cfg = read_json(args.config)
+    for var in prices.FINMIND_ENV_FILE_VARS:
+        if os.environ.get(var):
+            return None
+    config_path = Path(args.config)
+    if not config_path.is_file():
+        return None
+    cfg = read_json(config_path)
     return cfg.get("finmind_env_file") if isinstance(cfg, dict) and cfg.get("schema") == "relay-config/v1" else None
 
 
@@ -248,7 +254,7 @@ def parser():
     item = add("resolve", cmd_resolve, "判到期題")
     item.add_argument("--prices", help="本機行情資料夾；不給就用 FinMind（FINMIND_TOKEN 或 0600 憑證檔）")
     item.add_argument("--finmind-env-file",
-                      help="0600 FinMind 憑證檔路徑（含 FINMIND_TOKEN）；未給則依 RELAY_FINMIND_ENV_FILE／FINMIND_ENV_FILE／FINMIND_TOKEN／預設檔")
+                      help="0600 FinMind 憑證檔路徑（含 FINMIND_TOKEN）；未給則依 RELAY_FINMIND_ENV_FILE／FINMIND_ENV_FILE／config finmind_env_file／FINMIND_TOKEN／預設檔")
     item.add_argument("--now")
     item = add("score", cmd_score, "命中率與 Brier")
     item.add_argument("--mode", choices=("live", "replay"), default="live")
@@ -277,7 +283,7 @@ def parser():
     item.add_argument("--finmind-us", nargs="+")
     item.add_argument("--finmind-tw", nargs="+")
     item.add_argument("--finmind-env-file",
-                      help="0600 FinMind 憑證檔路徑（含 FINMIND_TOKEN）；未給則依 RELAY_FINMIND_ENV_FILE／FINMIND_ENV_FILE／FINMIND_TOKEN／預設檔")
+                      help="0600 FinMind 憑證檔路徑（含 FINMIND_TOKEN）；未給則依 RELAY_FINMIND_ENV_FILE／FINMIND_ENV_FILE／config finmind_env_file／FINMIND_TOKEN／預設檔")
     item.add_argument("--news")
     item.add_argument("--packet", required=True, help="用來判斷受影響的方向有沒有料")
     item.add_argument("--seen", action="store_true", help="把 needs_human 裡的事件標成人看過")
