@@ -8,7 +8,7 @@ RS 交給 P4 的 rubric／判斷包，交件前先用 P4 固定規格檢查一�
 
 ## RS-33 交件前怎麼跑
 
-在本 repo 根目錄、開發機（`jcv-code-dev`）執行。交件目錄就是要交給 P4 的那一版 `bytes/<日期>-<名稱>/`。
+在本 repo 根目錄、mac-mini 或開發機執行。交件目錄就是要交給 P4 的那一版 `bytes/<日期>-<名稱>/`。
 
 ```bash
 python3 research/scripts/research/check_p4_handoff.py \
@@ -20,7 +20,7 @@ python3 research/scripts/research/check_p4_handoff.py \
 3. 把 gate 輸出的第一行與 exit code 記進交件 README 的驗證紀錄。
 4. 要給程式讀的完整結果，加 `--json`。
 
-P4 repo 預設讀 `/home/chenkuichen/app/jcv-courses`。別台機器可用 `RS_P4_REPO=<路徑>` 換位置，pin 不會跟著換。gate 只執行 `git rev-parse` 與 `git show <pin commit>:<path>`，不改 P4、不 fetch、不跑 P4 的 pipeline。
+P4 repo 預設依序讀 `RS_P4_REPO`、`/Volumes/JCV-Projects/app/jcv-courses` 或相鄰 `jcv-courses` checkout。別台機器可用 `RS_P4_REPO=<路徑>` 指定，pin 不會跟著換。gate 只執行 `git rev-parse` 與 `git show <pin commit>:<path>`，不改 P4、不 fetch、不跑 P4 的 pipeline。
 
 P4 收件時實際做兩層檢查：先用 Ajv 跑 schema，再由 `lib/judgment-validation.mjs` 做 schema 之外的硬拒收。gate 兩層都比照：schema 用內建的標準庫子集跑，硬拒收照該檔在 pin commit 的內容逐條補上（輸出歸在 P4RULE 類別）。
 

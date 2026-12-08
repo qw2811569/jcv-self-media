@@ -192,6 +192,87 @@ class Prices(unittest.TestCase):
                 got = prices.LocalPrices(root).series("2330", "2026-11-06", "2026-11-26")
                 self.assertEqual((got["actions"], got["rows"]), (want, {"2026-11-20": "100"}))
 
+    def test_finmind_env_file_modes_and_precedence(self):
+        from relaylib import prices
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            secret = "tok-secret-never-print-98765"
+            good = root / "finmind.env"
+            good.write_text(f"# comment\nOTHER_KEY=1\nexport FINMIND_TOKEN=\"{secret}\"\n", encoding="utf-8")
+            good.chmod(0o600)
+            self.assertEqual(prices.read_finmind_env_file(good), secret)
+            good.chmod(0o400)
+            self.assertEqual(prices.FinMindPrices(env_file=good).token, secret)
+
+            single_q = root / "single.env"
+            single_q.write_text(f"FINMIND_TOKEN='{secret}'\n", encoding="utf-8")
+            single_q.chmod(0o600)
+            self.assertEqual(prices.read_finmind_env_file(single_q), secret)
+
+            for bad_mode in (0o644, 0o640, 0o604):
+                good.chmod(bad_mode)
+                with self.assertRaises(RelayError) as caught:
+                    prices.FinMindPrices(env_file=good)
+                self.assertEqual(caught.exception.code, "finmind_env_file_unsafe")
+                self.assertEqual(caught.exception.detail, "permissions_too_open")
+                self.assertNotIn(secret, str(caught.exception))
+            good.chmod(0o600)
+
+            link = root / "link.env"
+            link.symlink_to(good)
+            with self.assertRaises(RelayError) as caught:
+                prices.FinMindPrices(env_file=link)
+            self.assertEqual(caught.exception.code, "finmind_env_file_unsafe")
+            self.assertEqual(caught.exception.detail, "symlink")
+            self.assertNotIn(secret, str(caught.exception))
+
+            if hasattr(os, "mkfifo"):
+                fifo = root / "fifo.env"
+                os.mkfifo(fifo, 0o600)
+                with self.assertRaises(RelayError) as caught:
+                    prices.FinMindPrices(env_file=fifo)
+                self.assertEqual(caught.exception.code, "finmind_env_file_unsafe")
+                self.assertEqual(caught.exception.detail, "not_regular_file")
+
+            with self.assertRaises(RelayError) as caught:
+                prices.FinMindPrices(env_file=root / "missing.env")
+            self.assertEqual(caught.exception.code, "finmind_env_file_missing")
+
+            dup = root / "dup.env"
+            dup.write_text(f"FINMIND_TOKEN={secret}\nFINMIND_TOKEN=other\n", encoding="utf-8")
+            dup.chmod(0o600)
+            with self.assertRaises(RelayError) as caught:
+                prices.read_finmind_env_file(dup)
+            self.assertEqual(caught.exception.code, "finmind_env_file_invalid")
+            self.assertNotIn(secret, str(caught.exception))
+
+            empty = root / "empty.env"
+            empty.write_text("FINMIND_TOKEN=\n", encoding="utf-8")
+            empty.chmod(0o600)
+            with self.assertRaises(RelayError) as caught:
+                prices.read_finmind_env_file(empty)
+            self.assertEqual(caught.exception.code, "finmind_token_missing")
+
+            # 指定 env_file 優先於 FINMIND_TOKEN 環境變數，且失敗時 fail-closed 不退回環境變數
+            with mock.patch.dict(os.environ, {"FINMIND_TOKEN": "env-tok", "HOME": str(root)}, clear=False):
+                self.assertEqual(prices.FinMindPrices(env_file=good).token, secret)
+                with self.assertRaises(RelayError) as caught:
+                    prices.FinMindPrices(env_file=root / "missing.env")
+                self.assertEqual(caught.exception.code, "finmind_env_file_missing")
+
+            # RELAY_FINMIND_ENV_FILE 與預設 ~/.config/jcv-self-media/finmind.env 自動載入
+            with mock.patch.dict(os.environ, {"RELAY_FINMIND_ENV_FILE": str(good), "HOME": str(root)}, clear=False):
+                self.assertEqual(prices.FinMindPrices().token, secret)
+
+            default_dir = root / ".config" / "jcv-self-media"
+            default_dir.mkdir(parents=True)
+            default_file = default_dir / "finmind.env"
+            default_file.write_text(f"FINMIND_TOKEN={secret}\n", encoding="utf-8")
+            default_file.chmod(0o600)
+            clean_env = {k: v for k, v in os.environ.items() if k not in ("FINMIND_TOKEN", "RELAY_FINMIND_ENV_FILE", "FINMIND_ENV_FILE")}
+            with mock.patch.dict(os.environ, {**clean_env, "HOME": str(root)}, clear=True):
+                self.assertEqual(prices.FinMindPrices().token, secret)
+
 
 class FakeHttp:
     def __init__(self, chat, models=("gemma4-64k:latest",), tags_error=None):

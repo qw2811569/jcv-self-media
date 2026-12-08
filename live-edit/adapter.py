@@ -204,8 +204,10 @@ GOOGLE_FACES = [
 VENDOR_FILES = {"Gloock-Regular.ttf", "IBMPlexMono-Regular.ttf", "IBMPlexMono-Bold.ttf"}
 VENDOR_REWRITE = r"file:///[^'\")\s]*/canvas-fonts/(Gloock-Regular\.ttf|IBMPlexMono-Regular\.ttf|IBMPlexMono-Bold\.ttf)"
 
+DEFAULT_RUNTIME_NODE = "/Volumes/JCV-Projects/runtime/_toolchains/node-v24.13.1/bin/node"
 NODE_CANDIDATES = [
-    "/Users/chenkuichen/.nvm/versions/node/v24.13.1/bin/node",
+    DEFAULT_RUNTIME_NODE,
+    "/opt/homebrew/opt/node@24/bin/node",
     "/opt/homebrew/bin/node",
     "/usr/bin/node",
 ]
@@ -307,10 +309,10 @@ def walk(base: Path, rel: str, *, want: str) -> Path | None:
 
 
 def find_node() -> str:
-    env = os.environ.get("JCV_LIVE_NODE")
+    env = os.environ.get("LIVE_EDIT_NODE") or os.environ.get("JCV_LIVE_NODE")
     candidates = [env] if env else NODE_CANDIDATES
     for cand in candidates:
-        if cand and os.path.isabs(cand) and os.path.isfile(cand) and os.access(cand, os.X_OK):
+        if cand and "\x00" not in cand and os.path.isabs(cand) and os.path.isfile(cand) and os.access(cand, os.X_OK):
             return cand
     raise AdapterError("toolchain_missing")
 

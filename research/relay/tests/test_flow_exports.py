@@ -11,7 +11,7 @@ from helpers import AREA, CONFIG, PIN, TODAY, FakeAdapter, FakePrices, StateCase
 from relaylib import exporters, flow, jsjson, ledger, packet, triggers
 from relaylib.common import RelayError
 
-P1 = Path(os.environ.get("RELAY_P1_REPO", "/home/chenkuichen/app/test"))
+P1 = Path(os.environ.get("RELAY_P1_REPO", "/Volumes/JCV-Projects/app/portfolio-dashboard"))
 
 
 def run(case, made, **kwargs):

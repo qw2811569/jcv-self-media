@@ -26,6 +26,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import unittest.mock
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -61,7 +62,7 @@ def codes(result):
 
 
 def real_p4_available():
-    # CI runner 看得到 /home/chenkuichen 卻沒權限進 P4 目錄：stat 會丟 PermissionError，當成沒有 P4。
+    # CI runner 看得到上層目錄卻沒權限進 P4 目錄：stat 會丟 PermissionError，當成沒有 P4。
     repo = gate.DEFAULT_P4_REPO
     try:
         if not repo.is_dir():
@@ -577,6 +578,33 @@ class FakeP4GateTests(unittest.TestCase):
             self.assertEqual(gate.main([]), 64)
         self.assertIn("通過（exit 0）", sink.getvalue())
         self.assertIn("拒用（exit 2）", sink.getvalue())
+
+    def test_default_p4_repo_resolution(self):
+        with unittest.mock.patch.dict(os.environ, {"RS_P4_REPO": "~/custom-p4", "HOME": str(self.tmp)}):
+            self.assertEqual(gate.default_p4_repo(), self.tmp / "custom-p4")
+        fake_root = self.tmp / "ws" / "jcv-self-media"
+        fake_root.mkdir(parents=True)
+        sibling = self.tmp / "ws" / "jcv-courses"
+        (sibling / ".git").mkdir(parents=True)
+        env = {k: v for k, v in os.environ.items() if k != "RS_P4_REPO"}
+        real_exists = Path.exists
+
+        def no_prod_p4(p):
+            if p == Path("/Volumes/JCV-Projects/app/jcv-courses/.git"):
+                return False
+            return real_exists(p)
+
+        with unittest.mock.patch.dict(os.environ, env, clear=True), \
+                unittest.mock.patch.object(gate, "ROOT", fake_root), \
+                unittest.mock.patch.object(Path, "exists", no_prod_p4):
+            self.assertEqual(gate.default_p4_repo(), sibling)
+        missing_root = self.tmp / "empty-ws" / "jcv-self-media"
+        missing_root.mkdir(parents=True)
+        with unittest.mock.patch.dict(os.environ, env, clear=True), \
+                unittest.mock.patch.object(gate, "ROOT", missing_root), \
+                unittest.mock.patch.object(Path, "exists", no_prod_p4):
+            self.assertEqual(gate.default_p4_repo(), Path("/Volumes/JCV-Projects/app/jcv-courses"))
+            self.assertFalse(str(gate.default_p4_repo()).startswith("/home/"))
 
 
 @unittest.skipUnless(real_p4_available() or os.environ.get("RS_P4_GATE_REQUIRE_REAL") == "1",

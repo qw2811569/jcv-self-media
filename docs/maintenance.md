@@ -21,7 +21,7 @@
 | 研究報告交件 | `npm run verify:research -- report <corpus> --body 報告.md --scope 對照.json` | 同第一列 | 365 MB | 可以 |
 | 收聊天端回件 | `intake.py`、`frames.py`、`verification.py`（見 [INTAKE](../research/improvement/portable/INTAKE.md)、[FRAMES](../research/improvement/portable/FRAMES.md)、[VERIFICATION](../research/improvement/portable/VERIFICATION.md)） | 數秒 | 約 100 MB | 可以 |
 | 中繼跑一輪（只開 Claude、ChatGPT） | `python3 research/relay/relay.py run …`（見[操作卡](../research/relay/README.md)） | 每家約半分鐘到數分鐘 | 程式本身約 100 MB，每支官方 CLI 約 0.5～1 GB（開發機上現有程序的大小，沒有單獨量） | 可以，一次一輪 |
-| 中繼判到期題 | `herdr-secret run FINMIND_TOKEN -- python3 research/relay/relay.py resolve` | 數秒 | 約 100 MB | 可以 |
+| 中繼判到期題 | `python3 research/relay/relay.py resolve --finmind-env-file ~/.config/jcv-self-media/finmind.env`（0600 憑證檔，鍵名 `FINMIND_TOKEN`） | 數秒 | 約 100 MB | 可以 |
 
 第一次裝：Node 22 以上、Python 3.9～3.14（CI 與開發機用 3.12）、Git；`npm ci`。完整 clone（`.git` 約 520 MB、`node_modules` 約 22 MB），不要用 shallow，檢查要讀完整歷史與 `portable-src/*` tags。
 
