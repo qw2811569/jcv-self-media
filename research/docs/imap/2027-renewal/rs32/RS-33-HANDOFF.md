@@ -22,7 +22,7 @@ HA 2026-12-09（星期三）21:0x 轉本人方向給 t9，寫成 Herdr 任務 JS
 | --- | --- | --- |
 | D3b 18 欄估值 | B，只當格式佔位 | pe 16、pb 1（2883）、conditional 1（6782）整欄換成 P4 `none` 分支：comparable false、quality null、sources 空、validUntil 2027-03-31、reason「格式佔位：本人 2026-12-09 方向，本期不估；同窗 EPS 與可比倍數未重建，真資料補到即以新判斷包覆蓋。」不帶 `legacyBasis`；舊 EPS、倍數、BVPS 與 `legacyBasis` 只留在 `directions-diff.json` 的 `from`。field-evidence 觀測日 2026-12-09（查核日）、效期 2027-03-31（重查點），記 `methodChange` 與方向出處 |
 | D5 20 個標題 | B，只當格式佔位 | 只刪「待補研究；」，其他字不動；D3b 改 none 後合理價與空間沒有值，P4 對空值的呈現未確認 |
-| D6 financial-inputs 158 欄 | B，只當格式佔位 | 只改 status 與 validUntilReason：寫讀到哪份原件哪個事實與值、11/30 後重抓紀錄（6781 Q3 三欄相同、2327 Q3 兩次未收全、其餘尚未重抓）、來源效期未核、獨立審查未做、最早重驗點 2027-03-31、格式佔位、真資料補到即覆蓋。數值、口徑、來源、觀測日、validUntil（仍 null）都不動 |
+| D6 financial-inputs 158 欄 | B，只當格式佔位 | 只改 status 與 validUntilReason：寫讀到哪份原件哪個事實與值、11/30 後重抓紀錄（11/30 後重查組 22 欄：6781 Q3 三欄值相同、6781 Q3 營益率重抓但沒逐值比對、2327 Q3 四欄兩次未收全、其餘 14 欄尚未重抓；另 136 欄沒有這句）、來源效期未核、獨立審查未做、最早重驗點 2027-03-31、格式佔位、真資料補到即覆蓋。數值、口徑、來源、觀測日、validUntil（仍 null）都不動 |
 | D7 過期 5 組 | A | 不動 |
 | D4、D8 | 要上網，等本人明示 | 不碰催化、不上網 |
 | R1–R3 | 本人沒裁 | 3231 轉效期、2344 轉「待核」原文、2882／2883 BVPS 口徑（M1）都不動 |
@@ -40,7 +40,7 @@ HA 2026-12-09（星期三）21:0x 轉本人方向給 t9，寫成 Herdr 任務 JS
 
 和試算預期（D3b -270／-477、D5 -20／0、D6 -316／0 相加）完全相同；新增錯誤 0（逐筆比對）。剩下的：D4 171／76、R1 4／1、R2 1／0、R3 4／0（RS-42／P4），歸不進任何一題的 0。收據在 SSD `tools/briefs/receipts/jcv-self-media-RS33-placeholder-20261209/`。
 
-**檢查（網路隔離）**：`test_build_rs33.py` 70 項 OK（新增 `OwnerDirection1209Tests` 12 項：紀錄欄位與未裁題對得上、對 `cfa669b` 只動授權的葉節點與 18 筆證據且鍵受限、financial-inputs 只動 158 欄兩個鍵、D3b 是 P4 none 分支且不帶舊數字、舊 `legacyBasis` 只在 `from`、D5 只刪佔位字、D6 文字含讀到什麼／重驗點／審查未做／格式佔位且 BVPS 口徑不動、11/30 後重抓用語跟紀錄走、D4／D7／R1–R3 不動、新文字沒有待補標記、換掉日期與文字後輸出全跟著變、範圍違規 17 種負件拒絕產出、D6 只中一半或形狀不對就拒絕；`Owner1209Tests` 改核 `cfa669b` 快照）；rs32 目錄全部測試 88 項 OK；`npm test` exit 0、`npm run verify:research` exit 0。
+**檢查（網路隔離）**：`test_build_rs33.py` 71 項 OK（新增 `OwnerDirection1209Tests` 13 項：紀錄欄位與未裁題對得上、對 `cfa669b` 只動授權的葉節點與 18 筆證據且鍵受限、financial-inputs 只動 158 欄兩個鍵、D3b 是 P4 none 分支且不帶舊數字、舊 `legacyBasis` 只在 `from`、D5 只刪佔位字、D6 文字含讀到什麼／重驗點／審查未做／格式佔位且 BVPS 口徑不動、11/30 後重抓用語跟紀錄走、D4／D7／R1–R3 不動、新文字沒有待補標記、換掉日期與文字後輸出全跟著變、manifest 與 merge-log 的說明跟紀錄一致、範圍違規 21 種負件拒絕產出、D6 只中一半或形狀不對就拒絕；`Owner1209Tests` 改核 `cfa669b` 快照）；rs32 目錄全部測試 89 項 OK；`npm test` exit 0、`npm run verify:research` exit 0。審查（agy 唯讀，1 輪）在 `cc76786` 找到 2 major、3 minor：manifest `notProven` 末段因少一個 `+` 被重複拼接 5 次、日期／文字替換測試沒核日期與 manifest，另有紀錄一致性、舊數字逐個比對、證據 pointer 集合與本表 D6 摘要；都已修。
 
 ## <a id="2026-12-09-本人-d1d2d3a"></a>2026-12-09 本人 D1、D2、D3a
 

@@ -540,6 +540,11 @@ def load_owner_direction_1209(o1209):
     d3b, d6 = dirs['D3b'], dirs['D6']
     if d3b.get('observedAt') != check or d3b.get('validUntil') != recheck or d6.get('recheck') != recheck:
         raise SystemExit('12/09 方向紀錄的日期跟紀錄的查核日／重查點不一致')
+    if 'validUntil' not in d6 or d6['validUntil'] is not None:
+        raise SystemExit('D6 只改說明文字，紀錄的 validUntil 必須是 null')
+    cells = d3b['scope']['cells']
+    if d3b['scope']['count'] != len(cells) or d3b['scope']['byMethod'] != dict(sorted(collections.Counter(c['fromMethod'] for c in cells).items())):
+        raise SystemExit('D3b 紀錄的筆數或方法分布跟格清單對不上')
     if rec['date'] not in d3b['reason'] or '格式佔位' not in d3b['reason']:
         raise SystemExit('D3b 理由要寫明格式佔位與方向日期')
     if rec['date'].replace('-', '') not in d6['statusTag']:
@@ -921,7 +926,7 @@ def build(p4_repo, output, pass1=PASS1):
                      applied=[dict(pointers=sorted(d3b_done), observedAt=dirs1209['D3b']['observedAt'],
                                    validUntil=dirs1209['D3b']['validUntil'], **owner_dir_ref(odir, dirs1209['D3b'])),
                               dict(pointers=sorted(d5_done), **owner_dir_ref(odir, dirs1209['D5'])),
-                              dict(fields=len(d6_done), validUntil=None, recheck=dirs1209['D6']['recheck'],
+                              dict(fields=len(d6_done), validUntil=dirs1209['D6']['validUntil'], recheck=dirs1209['D6']['recheck'],
                                    statusCounts=dict(sorted(collections.Counter(x['status'] for x in d6_done).items())),
                                    **owner_dir_ref(odir, dirs1209['D6']))],
                      notApplied=odir['notApplied']),
@@ -973,8 +978,8 @@ def build(p4_repo, output, pass1=PASS1):
                                '3231 轉依 W-A 停用（缺 S2 伺服器出貨、S3 伺服器營益），validUntil null',
                                '本人 2026-12-03（星期四）22:1x 只裁了 O6 的南亞估值選項（1B）；2026-12-06（星期日）03:5x 只裁了 3231 轉 W-A、'
                                '原 20 方向財 F-A（R=2027-03-31）與無期限例外；2026-12-09（星期三）裁了 D1、D2、D3a，'
-                               f"同日另有 D3b、D5、D6 只當格式佔位的方向（{odir['condition']['text']}），"
-                               '、'.join(x['item'] for x in odir['notApplied']) + ' 本包沒套；全包 ownerRuling／adopted、R9、'
+                               + f"同日另有 D3b、D5、D6 只當格式佔位的方向（{odir['condition']['text']}），"
+                               + '、'.join(x['item'] for x in odir['notApplied']) + ' 本包沒套；全包 ownerRuling／adopted、R9、'
                                'Q7-B exact 綁定未裁，也沒有獨立研究審查、P4 採用或發布'],
                     files=[dict(path=n, sha256=sha(blobs[n]), bytes=len(blobs[n])) for n in sorted(blobs)])
     mraw = dump(manifest)

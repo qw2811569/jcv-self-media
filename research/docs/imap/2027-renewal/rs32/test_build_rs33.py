@@ -1116,7 +1116,6 @@ class OwnerDirection1209Tests(unittest.TestCase):
         self.assertIsNone(d['D6']['validUntil'])
 
     def test_only_authorized_leaves_changed_since_d123(self):
-        import re
         old, new = dict(leaves(self.old)), dict(leaves(self.j))
         changed = {p for p in set(old) | set(new) if old.get(p, '<absent>') != new.get(p, '<absent>')}
         heads = {f'/directions/{i}/headlineTemplate' for i in range(20)}
@@ -1124,6 +1123,7 @@ class OwnerDirection1209Tests(unittest.TestCase):
         rest = changed - heads
         self.assertTrue(rest and all(any(p.startswith(c + '/') for c in self.d3b) for p in rest), sorted(rest)[:5])
         self.assertEqual({'/'.join(p.split('/')[:4]) for p in rest}, set(self.d3b))
+        self.assertEqual(list(self.fe), list(self.old_fe), 'field-evidence pointer 不增不減、順序不變')
         moved = {p for p in self.fe if self.fe[p] != self.old_fe[p]}
         self.assertEqual(moved, set(self.d3b))
         allow = re.compile(r'^/(status|observedAt|validUntil|validUntilReason|methodChange/.+|ownerDirection/.+)$')
@@ -1174,6 +1174,32 @@ class OwnerDirection1209Tests(unittest.TestCase):
                 self.assertNotIn(basis, text, (p, name))
             self.assertNotIn(basis, json.dumps(diff[i]['to'], ensure_ascii=False), p)
             self.assertIn(basis, json.dumps(diff[i]['from'], ensure_ascii=False), p)
+            # 舊 EPS、倍數、BVPS、合理價的個別數字也不能出現在這一欄的新估值、新證據、merge-log 與 manifest。
+            near = json.dumps([cell(self.j, p), self.fe[p]], ensure_ascii=False) + texts['rs33-merge-log.json'] + texts['manifest.json']
+            for n in re.findall(r'\d+\.\d+', basis):
+                self.assertNotIn(n, near, (p, n))
+
+    def test_manifest_and_merge_log_describe_direction(self):
+        m = now('manifest.json')[0]
+        last = m['notProven'][-1]
+        self.assertEqual(last.count('本人 2026-12-03'), 1, '整段只出現一次，沒有被 join 重複拼接')
+        self.assertIn('、'.join(x['item'] for x in self.rec['notApplied']) + ' 本包沒套', last)
+        self.assertIn(self.rec['condition']['text'], last)
+        self.assertNotRegex(last, r'D4本人|R\d本人|D\d本人')
+        text = '\n'.join(m['notProven'])
+        for words in (f"依本人 {self.rec['date']} 方向 D3b 改成 none 的格式佔位", f"依本人 {self.rec['date']} 方向 D5",
+                      f"158 欄的狀態與效期理由依本人 {self.rec['date']} 方向 D6"):
+            self.assertIn(words, text)
+        self.assertEqual(m['rs33Inputs']['ownerDirection1209']['sha256'], hashlib.sha256(build_rs33.OWNER_DIR_1209.read_bytes()).hexdigest())
+        log = now('rs33-merge-log.json')[0]
+        od = log['ownerDirection1209']
+        self.assertEqual(od['condition'], self.rec['condition'])
+        self.assertEqual([a['id'] for a in od['applied']], [r['id'] for r in self.rec['directions']])
+        self.assertEqual(sorted(od['applied'][0]['pointers']), sorted(self.d3b))
+        self.assertEqual(len(od['applied'][1]['pointers']), 20)
+        self.assertEqual((od['applied'][2]['fields'], od['applied'][2]['validUntil']), (158, None))
+        self.assertEqual(od['notApplied'], self.rec['notApplied'])
+        self.assertEqual(log['ownerNotRuled1209']['items'], ['D4', 'D7', 'D8', 'R1', 'R2', 'R3'])
 
     def test_d5_only_removes_the_marker(self):
         remove = self.dirs['D5']['remove']
@@ -1250,11 +1276,12 @@ class OwnerDirection1209Tests(unittest.TestCase):
         mutate(rec)
         tmp = Path(tempfile.mkdtemp())
         try:
-            path = tmp / build_rs33.OWNER_DIR_1209.name
+            path = tmp / 'owner-direction-under-test.json'  # 檔名不帶日期，才能核輸出裡沒有殘留舊日期
             path.write_bytes(json.dumps(rec, ensure_ascii=False).encode('utf-8'))
             with mock.patch.object(build_rs33, 'OWNER_DIR_1209', path), mock.patch.object(build_rs33, 'ref', lambda p: dict(path=p.name)):
                 build_rs33.build(P4, tmp / 'out')
-            out = {n: json.loads((tmp / 'out' / n).read_bytes()) for n in ('judgment.json', 'field-evidence.json', 'financial-inputs.json')}
+            out = {n: json.loads((tmp / 'out' / n).read_bytes())
+                   for n in ('judgment.json', 'field-evidence.json', 'financial-inputs.json', 'manifest.json', 'rs33-merge-log.json')}
             out['field-evidence.json'] = {e['pointer']: e for e in out['field-evidence.json']['entries']}
             return out
         finally:
@@ -1263,34 +1290,58 @@ class OwnerDirection1209Tests(unittest.TestCase):
     @unittest.skipUnless((P4 / '.git').exists(), 'P4 repo 不在本機')
     def test_dates_and_words_come_from_record_not_code(self):
         """日期、條件、理由、狀態標記都換掉：輸出要全跟著變，程式裡沒有寫死。"""
-        check, recheck, day = '2026-12-08', '2027-03-30', '2026-12-08'
+        check, recheck, day = '2026-12-08', '2027-03-30', '2026-12-07'
+        old_marks = (self.R, self.CHECK, self.rec['date'], self.rec['date'].replace('-', ''))
 
         def shift(rec):
-            rec.update(date=day, checkDate=check, earliestRecheck=recheck)
+            rec.update(date=day, checkDate=check, earliestRecheck=recheck, relayedAtTaipei='測試轉述時間',
+                       role='測試角色：佔位，不是結論')
             rec['condition'].update(text='測試條件：某日前沒改方向才生效')
+            for r in rec['directions']:
+                r['id'] = r['id'].replace('20261209', '20261207')
             d = {r['id'].rsplit('-', 1)[1]: r for r in rec['directions']}
-            d['D3b'].update(observedAt=check, validUntil=recheck, reason=f'格式佔位：測試 {day} 方向。')
-            d['D6'].update(recheck=recheck, statusTag='OWNER_DIRECTION_20261208_D6_TEST', placeholderWords='測試佔位句。')
+            d['D3b'].update(observedAt=check, validUntil=recheck, reason=f'格式佔位：測試 {day} 方向。', keep='測試保留句')
+            d['D6'].update(recheck=recheck, statusTag='OWNER_DIRECTION_20261207_D6_TEST', placeholderWords='測試佔位句。',
+                           notDone='測試未做清單')
         out = self.run_with_direction(shift)
         j, fe, fin = out['judgment.json'], out['field-evidence.json'], fin_rows(out['financial-inputs.json'])
         for p in self.d3b:
             self.assertEqual((cell(j, p)['validUntil'], cell(j, p)['reason']), (recheck, f'格式佔位：測試 {day} 方向。'))
             self.assertEqual((fe[p]['observedAt'], fe[p]['validUntil']), (check, recheck))
-            self.assertIn('測試條件', fe[p]['validUntilReason'])
-            self.assertNotIn(self.R, json.dumps([cell(j, p), fe[p]], ensure_ascii=False))
+            self.assertTrue(fe[p]['status'].endswith('_OWNER_DIRECTION_20261207_D3B_NONE_FORMAT_ONLY'), fe[p]['status'])
+            for words in ('測試條件', '測試角色', f'本人 {day} 方向 D3b', 'RS33-OD-20261207-D3b'):
+                self.assertIn(words, fe[p]['validUntilReason'])
+            self.assertEqual(fe[p]['methodChange']['note'], '測試保留句')
+            self.assertEqual(fe[p]['ownerDirection']['relayedAtTaipei'], '測試轉述時間')
+            blob = json.dumps([cell(j, p), fe[p]], ensure_ascii=False)
+            for mark in old_marks:
+                self.assertNotIn(mark, blob, (p, mark))
         rewritten = [f for f in fin.values() if f['status'].endswith('_D6_TEST')]
         self.assertEqual(len(rewritten), 158)
         for f in rewritten:
             self.assertIn(f'RECHECK_{recheck}', f['status'])
-            self.assertIn(f'最早重驗點 {recheck}', f['validUntilReason'])
-            self.assertIn('測試條件', f['validUntilReason'])
+            for words in (f'最早重驗點 {recheck}', '測試條件', '測試未做清單', f'本人 {day} 方向 D6', 'RS33-OD-20261207-D6'):
+                self.assertIn(words, f['validUntilReason'])
             self.assertTrue(f['validUntilReason'].endswith('測試佔位句。'))
-            self.assertNotIn(self.R, f['validUntilReason'])
+            for mark in old_marks:
+                self.assertNotIn(mark, f['status'] + f['validUntilReason'], mark)
+        text = '\n'.join(out['manifest.json']['notProven'])
+        for words in (f'依本人 {day} 方向 D3b', f'依本人 {day} 方向 D5', f'依本人 {day} 方向 D6', '測試條件'):
+            self.assertIn(words, text)
+        self.assertNotRegex(text, r'2026-12-09 方向|本人 2026-12-11')
+        od = out['rs33-merge-log.json']['ownerDirection1209']
+        self.assertEqual((od['condition']['text'], od['relayedAtTaipei'], od['role']), ('測試條件：某日前沒改方向才生效', '測試轉述時間', '測試角色：佔位，不是結論'))
+        self.assertEqual(od['applied'][2]['recheck'], recheck)
 
     @unittest.skipUnless((P4 / '.git').exists(), 'P4 repo 不在本機')
     def test_direction_scope_violations_are_rejected(self):
         def d(rec):
             return {r['id'].rsplit('-', 1)[1]: r for r in rec['directions']}
+
+        def resync(rec):
+            """改格清單後把筆數與方法分布調成一致，讓負件打到套用時的檢查，而不是紀錄一致性檢查。"""
+            sc = d(rec)['D3b']['scope']
+            sc.update(count=len(sc['cells']), byMethod=dict(sorted(collections.Counter(c['fromMethod'] for c in sc['cells']).items())))
         cases = [
             (lambda rec: rec['directions'].append(dict(d(rec)['D5'], id='RS33-OD-20261209-D4')), '各一筆'),
             (lambda rec: d(rec)['D5'].update(choice='A'), '都選 B'),
@@ -1303,13 +1354,17 @@ class OwnerDirection1209Tests(unittest.TestCase):
             (lambda rec: d(rec)['D3b'].update(reason='本期不估。'), '格式佔位'),
             (lambda rec: d(rec)['D6'].update(statusTag='D6_FORMAT_ONLY'), '方向日期'),
             (lambda rec: d(rec)['D3b']['scope']['cells'][0].update(code='9999'), '代表股'),
-            (lambda rec: d(rec)['D3b']['scope']['cells'][0].update(fromMethod='pb'), '代表股'),
-            (lambda rec: d(rec)['D3b']['scope']['cells'].pop(), '不在 D3b 範圍'),
-            (lambda rec: d(rec)['D3b']['scope']['cells'].append(dict(pointer='/directions/19/valuation', code='3491', fromMethod='none')),
-             '實際套用的格不一致'),
+            (lambda rec: (d(rec)['D3b']['scope']['cells'][0].update(fromMethod='pb'), resync(rec)), '代表股'),
+            (lambda rec: (d(rec)['D3b']['scope']['cells'].pop(), resync(rec)), '不在 D3b 範圍'),
+            (lambda rec: (d(rec)['D3b']['scope']['cells'].append(dict(pointer='/directions/19/valuation', code='3491', fromMethod='none')),
+                          resync(rec)), '實際套用的格不一致'),
             (lambda rec: d(rec)['D5'].update(count=19), '實際套用的格不一致'),
             (lambda rec: d(rec)['D5'].update(remove='待補研究：'), '不是剛好一處'),
             (lambda rec: d(rec)['D6'].update(count=157), 'D6 改寫 158 欄'),
+            (lambda rec: d(rec)['D6'].update(validUntil='2027-03-31'), 'validUntil 必須是 null'),
+            (lambda rec: d(rec)['D6'].pop('validUntil'), 'validUntil 必須是 null'),
+            (lambda rec: d(rec)['D3b']['scope'].update(count=17), '筆數或方法分布'),
+            (lambda rec: d(rec)['D3b']['scope']['byMethod'].update(pe=15), '筆數或方法分布'),
         ]
         for mutate, expect in cases:
             with self.subTest(expect=expect):
