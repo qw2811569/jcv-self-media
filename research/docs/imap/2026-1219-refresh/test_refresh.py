@@ -1,0 +1,241 @@
+"""12/19 課堂版判斷包的測試。全部離線；不需要 jcv-courses 或收據，底稿由提案的 from 值還原後核 SHA。"""
+import copy
+from datetime import datetime, timedelta
+from decimal import Decimal
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tempfile
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build_bundle as bb
+import fetch_mops as fm
+import read_originals as ro
+
+OUT = bb.HERE / 'bytes'
+ID = '2026-12-12-a'
+CODES = {'3231', '3017', '6213'}
+EPS = {'3231': '16.15', '3017': '90.78', '6213': '13.98'}
+ALLOWED = re.compile(r'directions\[code=(3231|3017|6213)\]\.(factors\.[轉缺漲財]\.(level|gapStatus|reason|sources|observedAt|validUntil)'
+                     r'|valuation\.(quality|sources|validUntil|eps\.(value|note|periodEnd|dilution)|multiple\.sourceTier))')
+
+
+def read(name):
+    return json.loads((OUT / name).read_text('utf-8'))
+
+
+def rebuild_base():
+    """把每個提案的 from 寫回去，就應該逐 byte 還原 10/9-c。"""
+    base = read(f'judgment/{ID}.json')
+    base['bundleId'] = '2026-10-09-c'
+    base['basedOn'] = {'kind': 'judgment-v2', 'path': bb.RESEARCH + 'judgment/2026-10-09-b.json',
+                       'sha256': '149df2172374c78361d32e574218a2eb4851a3d5a8e9dbd2c930c2d72bfe36c7'}
+    for change in read(f'proposals/{ID}.open.json')['changes']:
+        code, path = re.fullmatch(r'directions\[code=(\d+)\]\.(.+)', change['field']).groups()
+        node = next(r for r in base['directions'] if r['representative']['code'] == code)
+        *parents, leaf = path.split('.')
+        for key in parents:
+            node = node[key]
+        if change['from'] is None:
+            node.pop(leaf)
+        else:
+            node[leaf] = change['from']
+    # 新增又刪除的鍵不影響順序；10/9-c 的 財 沒有 gapStatus，其餘鍵序固定。
+    for row in base['directions']:
+        for factor in row['factors'].values():
+            ordered = {k: factor[k] for k in ('level', 'gapStatus', 'reason', 'sources', 'observedAt', 'validUntil') if k in factor}
+            factor.clear()
+            factor.update(ordered)
+    return bb.dump(base)
+
+
+class Bundle(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.base = rebuild_base()
+        cls.new_raw = (OUT / f'judgment/{ID}.json').read_bytes()
+        cls.new = json.loads(cls.new_raw)
+        cls.rows = {r['representative']['code']: r for r in cls.new['directions']}
+
+    def test_base_restores_byte_for_byte(self):
+        self.assertEqual(bb.sha(self.base), bb.BASE_SHA)
+
+    def test_two_independent_rebuilds_match_committed_bytes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp) / 'base.json'
+            base.write_bytes(self.base)
+            for seed in ('1', '2'):
+                out = Path(tmp) / seed
+                subprocess.run([sys.executable, str(bb.HERE / 'build_bundle.py'), 'build', '--base', str(base), '--output', str(out)],
+                               check=True, capture_output=True, env={'PYTHONHASHSEED': seed, 'PYTHONDONTWRITEBYTECODE': '1'})
+                names = sorted(str(p.relative_to(out)) for p in out.rglob('*') if p.is_file())
+                self.assertEqual(names, sorted(str(p.relative_to(OUT)) for p in OUT.rglob('*') if p.is_file()))
+                for name in names:
+                    self.assertEqual((out / name).read_bytes(), (OUT / name).read_bytes(), name)
+
+    def test_wrong_base_is_refused(self):
+        with self.assertRaisesRegex(ValueError, 'base is not'):
+            bb.build_all(self.base + b' ')
+
+    def test_other_17_directions_keep_their_bytes(self):
+        def chunks(raw):
+            return {re.search(r'"code": "(\w+)"', part)[1]: part for part in raw.decode().split('\n    {\n')[1:]}
+        old, new = chunks(self.base), chunks(self.new_raw)
+        self.assertEqual(len(old), 20)
+        self.assertEqual({code for code in old if old[code] != new[code]}, CODES)
+
+    def test_only_the_five_items_changed(self):
+        fields = [c['field'] for c in read(f'proposals/{ID}.open.json')['changes']]
+        for field in fields:
+            self.assertRegex(field, ALLOWED)
+            self.assertIsNotNone(ALLOWED.fullmatch(field), field)
+        old = {r['representative']['code']: r for r in json.loads(self.base)['directions']}
+        for code in CODES:
+            for key in ('id', 'direction', 'representative', 'members', 'status', 'catalyst', 'headlineTemplate', 'legacy'):
+                self.assertEqual(old[code][key], self.rows[code][key])
+            self.assertEqual(old[code]['valuation']['legacyBasis'], self.rows[code]['valuation']['legacyBasis'])
+            self.assertEqual(Decimal(old[code]['valuation']['multiple']['value']), Decimal(self.rows[code]['valuation']['multiple']['value']))
+
+    def test_dates(self):
+        for code in CODES:
+            row = self.rows[code]
+            for factor in row['factors'].values():
+                self.assertEqual((factor['observedAt'], factor['validUntil']), ('2026-12-10', '2027-03-31'))
+            self.assertEqual(row['valuation']['validUntil'], '2027-03-31')
+            self.assertEqual(row['valuation']['eps']['periodEnd'], '2026-09-30')
+            self.assertGreaterEqual(row['catalyst']['validUntil'], '2026-12-31')
+
+    def test_levels_never_rise(self):
+        old = {r['representative']['code']: r for r in json.loads(self.base)['directions']}
+        levels = {code: {k: f['level'] for k, f in self.rows[code]['factors'].items()} for code in CODES}
+        self.assertEqual(levels, {'3231': {'漲': 0, '缺': 0, '財': 1, '轉': 0.5}, '3017': {'漲': 0, '缺': 0, '財': 1, '轉': 0}, '6213': {'漲': 0, '缺': 0, '財': 1, '轉': 0.5}})
+        for code in CODES:
+            for key, factor in old[code]['factors'].items():
+                self.assertLessEqual(levels[code][key], factor['level'])
+
+    def test_eps_from_originals(self):
+        facts = {r['id']: r for r in bb.load('evidence/financial-facts.json')['originals']}
+        decks = {d['code']: d for d in bb.load('evidence/deck-readings.json')['decks']}
+        for code, expected in EPS.items():
+            spec = bb.load('judgment-inputs.json')['directions'][code]['估值']
+            eps = bb.trailing_eps(code, facts, decks, spec)
+            self.assertEqual(format(eps['total'], 'f'), expected)
+            self.assertEqual(self.rows[code]['valuation']['eps']['value'], expected)
+            # 三個單季相加與累計只差股數四捨五入；差太多代表抓錯期間。
+            self.assertLessEqual(abs(sum(eps['singles']) - eps['nine']), Decimal('0.05'))
+        self.assertEqual({self.rows[c]['valuation']['quality'] for c in CODES}, {'research'})
+
+    def test_financial_factor_follows_the_facts(self):
+        facts = {r['id']: copy.deepcopy(r) for r in bb.load('evidence/financial-facts.json')['originals']}
+        self.assertEqual(bb.financial_factor('6213', facts)['level'], 1)
+        facts['6213-2026Q2']['facts']['operatingProfit/2026-04-01..2026-06-30'] = '424199000'
+        flat = bb.financial_factor('6213', facts)
+        self.assertEqual((flat['level'], flat['gapStatus']), (0, 'opposing'))
+
+    def test_sources_are_mops_or_the_prior_bundle(self):
+        for code in CODES:
+            row = self.rows[code]
+            for source in [s for f in row['factors'].values() for s in f['sources']] + row['valuation']['sources']:
+                self.assertTrue(source.get('url', '').startswith('https://mopsov.twse.com.tw/') or source.get('internalRef') == bb.BASE_PATH, source)
+
+    def test_draft_is_not_an_approval(self):
+        draft = read(f'approvals/{ID}.PENDING.json')
+        proposals = read(f'proposals/{ID}.open.json')
+        self.assertEqual((draft['status'], draft['reviews']), ('open', []))
+        self.assertEqual({c['status'] for c in proposals['changes']}, {'open'})
+        self.assertEqual(draft['bundleSha256'], bb.sha(self.new_raw))
+        self.assertEqual(draft['scope'], [c['field'] for c in proposals['changes']])
+        self.assertEqual(len(set(draft['proposalIds'])), len(draft['proposalIds']))
+
+    def test_adopt_needs_both_pass_reviews_and_keeps_the_bundle(self):
+        good = ('docs/a.md', '- 結論：PASS\n'.encode())
+        for bad in ('- 結論：FAIL\n', '還沒審\n', '- 結論：PASS\n- 結論：FAIL\n'):
+            with self.assertRaisesRegex(ValueError, 'review not PASS'):
+                bb.adopt(OUT, good, ('docs/b.md', bad.encode()), '2026-12-12', 'IMAP-R032')
+        files = bb.adopt(OUT, good, ('docs/b.md', good[1]), '2026-12-12', 'IMAP-R032')
+        self.assertEqual(files[f'judgment/{ID}.json'], self.new_raw)
+        approval = json.loads(files[f'approvals/{ID}.json'])
+        self.assertEqual(approval['status'], 'adopted')
+        self.assertEqual(approval['proposals'][0]['sha256'], bb.sha(files[f'proposals/{ID}.json']))
+
+    def test_documents_quote_the_simulated_numbers(self):
+        result = json.loads((bb.HERE / 'evidence/simulation-20261209.json').read_text('utf-8'))
+        self.assertEqual(result['bundleSha256'], bb.sha(self.new_raw))
+        self.assertTrue(result['beforeMatchesProduction'])
+        sheet = (bb.HERE / f'OWNER-SIGN-{ID}.md').read_text('utf-8')
+        for code in CODES:
+            row = result['directions'][code]
+            cells = [f"{row['before']['total']} 分", f"{row['after']['total']} 分", row['before']['upsidePct'] + '%', row['after']['upsidePct'].replace('-', '−') + '%', EPS[code]]
+            line = next(l for l in sheet.splitlines() if l.startswith('| ') and code in l)
+            for cell in cells:
+                self.assertIn(cell, line)
+        self.assertIn(bb.sha(self.new_raw), sheet)
+
+    def test_quotes_stay_short(self):
+        for deck in bb.load('evidence/deck-readings.json')['decks']:
+            for quote in deck['quotes']:
+                self.assertLessEqual(len(quote['text']), 40)
+
+
+class Originals(unittest.TestCase):
+    def test_extract_rejects_wrong_company_and_ambiguity(self):
+        page = ('<title> 6213 2026Q1 Financial report</title>2026Q1 Consolidated Financial Report'
+                '<xbrli:context id="A"><xbrli:identifier scheme="x">6213</xbrli:identifier><xbrli:startDate>2026-01-01</xbrli:startDate><xbrli:endDate>2026-03-31</xbrli:endDate></xbrli:context>'
+                '<ix:nonFraction name="ifrs-full:BasicEarningsLossPerShare" contextRef="A" format="ixt:numdotdecimal" scale="0" unitRef="EarningsPerShare"{}>{}</ix:nonFraction>')
+        self.assertEqual(ro.extract(page.format('', '0.87'), '6213', 2026, 1), {'basicEps/2026-01-01..2026-03-31': '0.87'})
+        self.assertEqual(ro.extract(page.format(' sign="-"', '0.87'), '6213', 2026, 1), {'basicEps/2026-01-01..2026-03-31': '-0.87'})
+        with self.assertRaisesRegex(ValueError, 'wrong report'):
+            ro.extract(page.format('', '0.87'), '3017', 2026, 1)
+        fact = page[page.index('<ix:'):]
+        with self.assertRaisesRegex(ValueError, 'ambiguous'):
+            ro.extract(page.format('', '0.87') + fact.format('', '0.88'), '6213', 2026, 1)
+
+    def test_quote_must_be_on_its_page(self):
+        deck = dict(code='1', pages=2, quotes=[dict(page=2, text='毛 利 率 30%')])
+        ro.check_decks([deck], {'1': '--- 第 1 頁 ---\n甲\n--- 第 2 頁 ---\n毛利率 30%\n'})
+        with self.assertRaisesRegex(ValueError, 'quote not on page'):
+            ro.check_decks([deck], {'1': '--- 第 1 頁 ---\n毛利率 30%\n--- 第 2 頁 ---\n乙\n'})
+
+
+class Fetcher(unittest.TestCase):
+    NOW = datetime(2026, 12, 10, 0, 10, tzinfo=fm.TAIPEI)
+
+    def ledger(self, items, seconds_ago=60):
+        stamp = (self.NOW - timedelta(seconds=seconds_ago)).isoformat()
+        return dict(count=len(items), gets=[dict(item=i, url=f'u{n}', finishedAt=stamp) for n, i in enumerate(items)])
+
+    def test_only_listed_urls(self):
+        for ident, url in (('E-9999-2025Q4', None), ('B-3017-deck', 'https://example.com/nas/STR/301720261202M001.pdf'),
+                           ('B-3017-deck', 'http://mopsov.twse.com.tw/nas/STR/301720261202M001.pdf'),
+                           ('B-3017-deck', fm.BASE + '/nas/STR/323120261202M001.pdf'), ('E-3017-2025Q4', fm.BASE + '/other')):
+            with self.assertRaises(ValueError):
+                fm.resolve(ident, url)
+        self.assertEqual(fm.resolve('B-3017-deck', fm.BASE + '/nas/STR/301720261202M001.pdf')[0], 'B-3017')
+
+    def test_limits_stop_and_gap(self):
+        admit = lambda ledger, item='C-3017', url='new', stopped=False: fm.admit(ledger, stopped, item, url, self.NOW)
+        self.assertEqual(admit(self.ledger([])), 0)
+        self.assertEqual(admit(self.ledger(['E-3017'])), 0)
+        self.assertGreater(admit(self.ledger(['E-3017'], 2)), 8)
+        for bad in (lambda: admit(self.ledger([]), stopped=True), lambda: admit(self.ledger(['x'] * 10)), lambda: admit(self.ledger(['C-3017'] * 4)),
+                    lambda: admit(self.ledger(['E-3017']), url='u0')):
+            with self.assertRaises(RuntimeError):
+                bad()
+
+    def test_blocked_pages(self):
+        self.assertIsNone(fm.blocked_reason(200, ('正常' * 200).encode()))
+        for status, body in ((403, b'x' * 999), (429, b'x' * 999), (302, b'x' * 999), (200, b''), (200, ('查詢過於頻繁' + ' ' * 999).encode()), (200, ('查詢過於頻繁' + ' ' * 999).encode('big5'))):
+            self.assertIsNotNone(fm.blocked_reason(status, body))
+
+    def test_record_matches_budget(self):
+        record = bb.load('evidence/mops-online-readings.json')
+        self.assertEqual(record['used'], len(record['readings']))
+        self.assertLessEqual(record['used'], fm.LIMIT)
+        self.assertEqual({r['id'] for r in record['readings']}, set(fm.FIXED))
+
+
+if __name__ == '__main__':
+    unittest.main()

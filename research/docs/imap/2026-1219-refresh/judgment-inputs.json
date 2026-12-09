@@ -1,0 +1,95 @@
+{
+  "schema": "imap-1219-judgment-inputs/v1",
+  "bundleId": "2026-12-12-a",
+  "observedAt": "2026-12-10",
+  "recheck": "2027-03-31",
+  "eps": {"window": "four-quarter", "periodEnd": "2026-09-30"},
+  "directions": {
+    "3231": {
+      "轉": {
+        "level": 0.5,
+        "gapStatus": "outlook",
+        "reason": "法說把雲端客戶伺服器（含ASIC）列為新成長引擎，2026前三季AI營收占80%；AI業務獲利沒有拆分，維持0.5",
+        "sources": ["deck"]
+      },
+      "缺": {
+        "level": 0,
+        "gapStatus": "pending",
+        "reason": "已查11/11法說簡報與11月公告，沒有供不應求、未交訂單或交期數據，仍未知",
+        "sources": ["deck", "news-11"]
+      },
+      "漲": {
+        "level": 0,
+        "gapStatus": "pending",
+        "reason": "已查11/11法說簡報與11月公告，沒有同規格伺服器調價數據，仍未知",
+        "sources": ["deck", "news-11"]
+      },
+      "估值": {
+        "multiple": "15.0",
+        "quality": "research",
+        "sourceTier": "內部研究倍數15倍：沿用10/9數值；原美銀15倍是2026-09-10媒體轉述，已過期且沒有新的外部倍數，由外部定價降為研究倍數",
+        "fullYearEpsFrom": "deck"
+      }
+    },
+    "3017": {
+      "轉": {
+        "level": 0,
+        "gapStatus": "pending",
+        "reason": "已查11/10法說簡報與11、12月公告，只有散熱與伺服器營收占比，沒有液冷量產、占比或獲利；10/9依據已到期，由0.5降為未知",
+        "sources": ["deck", "news-11", "news-12"]
+      },
+      "缺": {
+        "level": 0,
+        "gapStatus": "pending",
+        "reason": "已查11/10法說簡報與11、12月公告，沒有散熱件缺貨、未交訂單或交期數據，仍未知",
+        "sources": ["deck", "news-11", "news-12"]
+      },
+      "漲": {
+        "level": 0,
+        "gapStatus": "pending",
+        "reason": "已查11/10法說簡報與11、12月公告，沒有同規格售價或議價資料；10/9採購壓價的依據已到期，改列未知",
+        "sources": ["deck", "news-11", "news-12"]
+      },
+      "估值": {
+        "multiple": "30",
+        "quality": "research",
+        "sourceTier": "內部研究倍數30倍：沿用10/9，本次沒有重新評估",
+        "fullYearEpsFrom": "filing"
+      }
+    },
+    "6213": {
+      "轉": {
+        "level": 0.5,
+        "gapStatus": "pending",
+        "reason": "法說列出M8、M9高速材料並稱市占率將顯著提升，基礎建設占2026Q3營收74%；高階材料的量產、占比與獲利沒有拆分，維持0.5",
+        "sources": ["deck"]
+      },
+      "缺": {
+        "level": 0,
+        "gapStatus": "pending",
+        "reason": "11/17法說簡報只有產能與擴產規劃，沒有CCL成品供不應求、未交訂單或交期數據，仍未知",
+        "sources": ["deck", "news-11"]
+      },
+      "漲": {
+        "level": 0,
+        "gapStatus": "pending",
+        "reason": "11/17法說簡報沒有調價或成交價；毛利率由22.02%升到34.33%但沒有寫原因，不能當漲價證據。10/9依據已到期，由0.5降為未知",
+        "sources": ["deck", "news-11"]
+      },
+      "估值": {
+        "multiple": "25",
+        "quality": "research",
+        "sourceTier": "內部研究倍數25倍：沿用10/9，本次沒有重新評估",
+        "fullYearEpsFrom": "filing"
+      }
+    }
+  },
+  "news": {
+    "3231": {"news-11": {"label": "緯創2026年11月重大訊息列表（MOPS，11/21取得）", "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=3231&year=115&month=11"}},
+    "6213": {"news-11": {"label": "聯茂2026年11月重大訊息列表（MOPS，11/21取得）", "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=6213&year=115&month=11"}},
+    "3017": {
+      "news-11": {"label": "奇鋐2026年11月重大訊息列表（MOPS，12/10取得）", "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=3017&year=115&month=11"},
+      "news-12": {"label": "奇鋐2026年12月重大訊息列表（MOPS，12/10取得）", "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=3017&year=115&month=12"}
+    }
+  }
+}

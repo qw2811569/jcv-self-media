@@ -1,0 +1,3014 @@
+{
+  "schema": "imap.judgment/v2",
+  "bundleId": "2026-12-12-a",
+  "rubricVersion": "2026-10-09-negval",
+  "basedOn": {
+    "kind": "judgment-v2",
+    "path": "lecture/新手投資講座/industry-map/research/judgment/2026-10-09-c.json",
+    "sha256": "52f78cfe2105177691e7e1c4b1fed60dd1893e2ed7bcca95fd253ca0ef6c4c9c"
+  },
+  "directions": [
+    {
+      "id": 1,
+      "direction": "ODM／伺服器",
+      "representative": {
+        "code": "3231",
+        "name": "緯創"
+      },
+      "members": [
+        "3231"
+      ],
+      "status": "provisional",
+      "factors": {
+        "漲": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "已查11/11法說簡報與11月公告，沒有同規格伺服器調價數據，仍未知",
+          "sources": [
+            {
+              "label": "緯創法說簡報（2026-11-11）",
+              "url": "https://mopsov.twse.com.tw/nas/STR/323120261111M003.pdf",
+              "date": "2026-11-11"
+            },
+            {
+              "label": "緯創2026年11月重大訊息列表（MOPS，11/21取得）",
+              "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=3231&year=115&month=11"
+            }
+          ],
+          "observedAt": "2026-12-10",
+          "validUntil": "2027-03-31"
+        },
+        "缺": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "已查11/11法說簡報與11月公告，沒有供不應求、未交訂單或交期數據，仍未知",
+          "sources": [
+            {
+              "label": "緯創法說簡報（2026-11-11）",
+              "url": "https://mopsov.twse.com.tw/nas/STR/323120261111M003.pdf",
+              "date": "2026-11-11"
+            },
+            {
+              "label": "緯創2026年11月重大訊息列表（MOPS，11/21取得）",
+              "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=3231&year=115&month=11"
+            }
+          ],
+          "observedAt": "2026-12-10",
+          "validUntil": "2027-03-31"
+        },
+        "財": {
+          "level": 1,
+          "reason": "單季營業利益2026Q1 291.37億元、2026Q2 334.47億元；營益率3.44%、3.74%",
+          "sources": [
+            {
+              "label": "緯創2026Q1合併財報（MOPS）",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3231&SYEAR=2026&SSEASON=1&REPORT_ID=C"
+            },
+            {
+              "label": "緯創2026Q2合併財報（MOPS）",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3231&SYEAR=2026&SSEASON=2&REPORT_ID=C"
+            }
+          ],
+          "observedAt": "2026-12-10",
+          "validUntil": "2027-03-31"
+        },
+        "轉": {
+          "level": 0.5,
+          "gapStatus": "outlook",
+          "reason": "法說把雲端客戶伺服器（含ASIC）列為新成長引擎，2026前三季AI營收占80%；AI業務獲利沒有拆分，維持0.5",
+          "sources": [
+            {
+              "label": "緯創法說簡報（2026-11-11）",
+              "url": "https://mopsov.twse.com.tw/nas/STR/323120261111M003.pdf",
+              "date": "2026-11-11"
+            }
+          ],
+          "observedAt": "2026-12-10",
+          "validUntil": "2027-03-31"
+        }
+      },
+      "valuation": {
+        "method": "pe",
+        "comparable": true,
+        "quality": "research",
+        "sources": [
+          {
+            "label": "緯創法說簡報（2026-11-11）",
+            "url": "https://mopsov.twse.com.tw/nas/STR/323120261111M003.pdf",
+            "date": "2026-11-11"
+          },
+          {
+            "label": "緯創2026Q3合併財報（MOPS）",
+            "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3231&SYEAR=2026&SSEASON=3&REPORT_ID=C"
+          },
+          {
+            "label": "2026-10-09-c判斷包的倍數",
+            "internalRef": "lecture/新手投資講座/industry-map/research/judgment/2026-10-09-c.json"
+          }
+        ],
+        "validUntil": "2027-03-31",
+        "legacyBasis": "同窗模型基準價：同窗EPS 17.94 × 15.00倍 ≈ 269.11元；269.11 ÷ 2026-09-18(Fri)收盤 186.50 − 1 ≈ 44.29%",
+        "eps": {
+          "value": "16.15",
+          "window": "four-quarter",
+          "note": "已公布四季基本EPS：2025Q4 2.61（2025全年9.04－前三季6.43）＋2026前三季13.54＝16.15元。各期以公司當期加權平均股數計，沒有換算成同一股數，也不是稀釋口徑；2026三個單季相加為13.52元。10/9原為2026下半年至2027上半年的模型預估，這次改為已公布實績，兩者不可直接相比。效期是重查點，不是原件寫的期限。",
+          "periodEnd": "2026-09-30",
+          "dilution": "basic"
+        },
+        "multiple": {
+          "value": "15.0",
+          "sourceTier": "內部研究倍數15倍：沿用10/9數值；原美銀15倍是2026-09-10媒體轉述，已過期且沒有新的外部倍數，由外部定價降為研究倍數"
+        }
+      },
+      "catalyst": {
+        "event": true,
+        "dated": true,
+        "profitLink": false,
+        "reason": "Q4平台交貨有窗口，尚缺量價或利潤傳導",
+        "sources": [
+          {
+            "label": "r18-direction-evidence-matrix-20260918.json",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+          },
+          {
+            "label": "wistron-forward-model.json",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/wistron-forward-model.json"
+          },
+          {
+            "label": "www.moneydj.com",
+            "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=11213422-bb4c-48bf-82dd-b8c9731639cc"
+          }
+        ],
+        "validUntil": "2026-12-31"
+      },
+      "headlineTemplate": "新平台整櫃出貨接棒，基準估值空間{upsidePct}。",
+      "legacy": {
+        "headline": "新平台整櫃出貨接棒，基準估值空間44.29%（9/18）。"
+      }
+    },
+    {
+      "id": 2,
+      "direction": "高速交換器",
+      "representative": {
+        "code": "2345",
+        "name": "智邦"
+      },
+      "members": [
+        "2345"
+      ],
+      "status": "initial",
+      "factors": {
+        "漲": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "缺同規格調價數據",
+          "sources": [
+            {
+              "label": "r18-direction-evidence-matrix-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+            },
+            {
+              "label": "20260911-factset.html",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/2345/20260911-factset.html"
+            },
+            {
+              "label": "2026Q2.txt",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/2345/2026Q2.txt"
+            }
+          ],
+          "observedAt": "2026-09-18",
+          "validUntil": "2026-11-14"
+        },
+        "缺": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "缺成品供不應求數據",
+          "sources": [
+            {
+              "label": "r18-direction-evidence-matrix-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+            },
+            {
+              "label": "20260911-factset.html",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/2345/20260911-factset.html"
+            },
+            {
+              "label": "2026Q2.txt",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/2345/2026Q2.txt"
+            }
+          ],
+          "observedAt": "2026-09-18",
+          "validUntil": "2026-11-14"
+        },
+        "財": {
+          "level": 1,
+          "reason": "營益100.49→143.31億元；營益率14.33%→15.00%",
+          "sources": [
+            {
+              "label": "r18-direction-evidence-matrix-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+            },
+            {
+              "label": "20260911-factset.html",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/2345/20260911-factset.html"
+            },
+            {
+              "label": "2026Q2.txt",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/2345/2026Q2.txt"
+            },
+            {
+              "label": "ec.ltn.com.tw",
+              "url": "https://ec.ltn.com.tw/article/breakingnews/5531148"
+            },
+            {
+              "label": "news.cnyes.com",
+              "url": "https://news.cnyes.com/news/id/6604896"
+            },
+            {
+              "label": "challengers-frozen-inputs.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/challengers-frozen-inputs.json"
+            },
+            {
+              "label": "mops-2345-2026Q1.big5.html",
+              "internalRef": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R76/research/raw/financial-qoq/mops-2345-2026Q1.big5.html"
+            },
+            {
+              "label": "mops-2345-2026Q2.big5.html",
+              "internalRef": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R76/research/raw/financial-qoq/mops-2345-2026Q2.big5.html"
+            }
+          ],
+          "observedAt": "2026-09-18",
+          "validUntil": "2026-11-14"
+        },
+        "轉": {
+          "level": 0.5,
+          "gapStatus": "pending",
+          "reason": "800G新品交貨已見，系統整合占比與利潤橋未拆",
+          "sources": [
+            {
+              "label": "r18-direction-evidence-matrix-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+            },
+            {
+              "label": "20260911-factset.html",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/2345/20260911-factset.html"
+            },
+            {
+              "label": "2026Q2.txt",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/2345/2026Q2.txt"
+            },
+            {
+              "label": "www.cna.com.tw",
+              "url": "https://www.cna.com.tw/news/afe/202606110180.aspx"
+            },
+            {
+              "label": "ec.ltn.com.tw",
+              "url": "https://ec.ltn.com.tw/article/breakingnews/5531148"
+            }
+          ],
+          "observedAt": "2026-09-27",
+          "validUntil": "2026-11-14"
+        }
+      },
+      "valuation": {
+        "method": "pe",
+        "comparable": true,
+        "quality": "research",
+        "sources": [
+          {
+            "label": "challengers-models.json",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/challengers-models.json"
+          },
+          {
+            "label": "latest-comparison.json",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/latest-comparison.json"
+          }
+        ],
+        "validUntil": "2026-11-14",
+        "legacyBasis": "同窗模型基準價：同窗EPS 102.59 × 25.00倍 ≈ 2564.77元；2564.77 ÷ 2026-09-18(Fri)收盤 1855.00 − 1 ≈ 38.26%",
+        "eps": {
+          "value": "102.59080609809223",
+          "window": "four-quarter",
+          "note": "原模型口徑與股數見 p2-value-provenance.json 所列來源；未補推法定稀釋口徑。",
+          "periodEnd": "2026-06-30"
+        },
+        "multiple": {
+          "value": "25",
+          "sourceTier": "內部凍結研究情境倍數"
+        }
+      },
+      "catalyst": {
+        "event": false,
+        "dated": false,
+        "profitLink": false,
+        "reason": "來源明列Q3放量；Q4延續是模型假設，未找到具名Q4新增事件。",
+        "sources": [
+          {
+            "label": "www.cna.com.tw",
+            "url": "https://www.cna.com.tw/news/afe/202606110180.aspx"
+          },
+          {
+            "label": "ec.ltn.com.tw",
+            "url": "https://ec.ltn.com.tw/article/breakingnews/5531148"
+          },
+          {
+            "label": "challengers-research.md",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/challengers-research.md"
+          }
+        ],
+        "validUntil": "2026-12-31"
+      },
+      "headlineTemplate": "800G新品已出貨、獲利走高，龜山產能接續放量。",
+      "legacy": {
+        "headline": "800G新品已出貨、獲利走高，龜山產能接續放量。"
+      }
+    },
+    {
+      "id": 3,
+      "direction": "散熱",
+      "representative": {
+        "code": "3017",
+        "name": "奇鋐"
+      },
+      "members": [
+        "3017"
+      ],
+      "status": "initial",
+      "factors": {
+        "漲": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "已查11/10法說簡報與11、12月公告，沒有同規格售價或議價資料；10/9採購壓價的依據已到期，改列未知",
+          "sources": [
+            {
+              "label": "奇鋐法說簡報（2026-11-10）",
+              "url": "https://mopsov.twse.com.tw/nas/STR/301720261110M002.pdf",
+              "date": "2026-11-10"
+            },
+            {
+              "label": "奇鋐2026年11月重大訊息列表（MOPS，12/10取得）",
+              "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=3017&year=115&month=11"
+            },
+            {
+              "label": "奇鋐2026年12月重大訊息列表（MOPS，12/10取得）",
+              "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=3017&year=115&month=12"
+            }
+          ],
+          "observedAt": "2026-12-10",
+          "validUntil": "2027-03-31"
+        },
+        "缺": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "已查11/10法說簡報與11、12月公告，沒有散熱件缺貨、未交訂單或交期數據，仍未知",
+          "sources": [
+            {
+              "label": "奇鋐法說簡報（2026-11-10）",
+              "url": "https://mopsov.twse.com.tw/nas/STR/301720261110M002.pdf",
+              "date": "2026-11-10"
+            },
+            {
+              "label": "奇鋐2026年11月重大訊息列表（MOPS，12/10取得）",
+              "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=3017&year=115&month=11"
+            },
+            {
+              "label": "奇鋐2026年12月重大訊息列表（MOPS，12/10取得）",
+              "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=3017&year=115&month=12"
+            }
+          ],
+          "observedAt": "2026-12-10",
+          "validUntil": "2027-03-31"
+        },
+        "財": {
+          "level": 1,
+          "reason": "單季營業利益2026Q1 120.19億元、2026Q2 134.78億元；營益率24.51%、27.44%",
+          "sources": [
+            {
+              "label": "奇鋐2026Q1合併財報（MOPS）",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3017&SYEAR=2026&SSEASON=1&REPORT_ID=C"
+            },
+            {
+              "label": "奇鋐2026Q2合併財報（MOPS）",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3017&SYEAR=2026&SSEASON=2&REPORT_ID=C"
+            }
+          ],
+          "observedAt": "2026-12-10",
+          "validUntil": "2027-03-31"
+        },
+        "轉": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "已查11/10法說簡報與11、12月公告，只有散熱與伺服器營收占比，沒有液冷量產、占比或獲利；10/9依據已到期，由0.5降為未知",
+          "sources": [
+            {
+              "label": "奇鋐法說簡報（2026-11-10）",
+              "url": "https://mopsov.twse.com.tw/nas/STR/301720261110M002.pdf",
+              "date": "2026-11-10"
+            },
+            {
+              "label": "奇鋐2026年11月重大訊息列表（MOPS，12/10取得）",
+              "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=3017&year=115&month=11"
+            },
+            {
+              "label": "奇鋐2026年12月重大訊息列表（MOPS，12/10取得）",
+              "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=3017&year=115&month=12"
+            }
+          ],
+          "observedAt": "2026-12-10",
+          "validUntil": "2027-03-31"
+        }
+      },
+      "valuation": {
+        "method": "pe",
+        "comparable": true,
+        "quality": "research",
+        "sources": [
+          {
+            "label": "奇鋐2025年度合併財報（MOPS）",
+            "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3017&SYEAR=2025&SSEASON=4&REPORT_ID=C"
+          },
+          {
+            "label": "奇鋐2026Q3合併財報（MOPS）",
+            "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3017&SYEAR=2026&SSEASON=3&REPORT_ID=C"
+          },
+          {
+            "label": "2026-10-09-c判斷包的倍數",
+            "internalRef": "lecture/新手投資講座/industry-map/research/judgment/2026-10-09-c.json"
+          }
+        ],
+        "validUntil": "2027-03-31",
+        "legacyBasis": "同窗模型基準價：同窗EPS 135.72 × 30.00倍 ≈ 4071.49元；4071.49 ÷ 2026-09-18(Fri)收盤 3430.00 − 1 ≈ 18.70%",
+        "eps": {
+          "value": "90.78",
+          "window": "four-quarter",
+          "note": "已公布四季基本EPS：2025Q4 16.92（2025全年49.17－前三季32.25）＋2026前三季73.86＝90.78元。各期以公司當期加權平均股數計，沒有換算成同一股數，也不是稀釋口徑；2026三個單季相加為73.86元。10/9原為2026下半年至2027上半年的模型預估，這次改為已公布實績，兩者不可直接相比。效期是重查點，不是原件寫的期限。",
+          "periodEnd": "2026-09-30",
+          "dilution": "basic"
+        },
+        "multiple": {
+          "value": "30",
+          "sourceTier": "內部研究倍數30倍：沿用10/9，本次沒有重新評估"
+        }
+      },
+      "catalyst": {
+        "event": true,
+        "dated": true,
+        "profitLink": true,
+        "reason": "公司法說訪談：ASIC水冷產品Q4大批量生產",
+        "sources": [
+          {
+            "label": "r18-direction-evidence-matrix-20260918.json",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+          },
+          {
+            "label": "cooling-common-window.json",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/cooling-common-window.json"
+          },
+          {
+            "label": "3017-20260812-presentation.txt",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/cooling-sources/3017-20260812-presentation.txt"
+          },
+          {
+            "label": "gfemobile.cnyes.com",
+            "url": "https://gfemobile.cnyes.com/news/id/6573281"
+          },
+          {
+            "label": "finance.technews.tw",
+            "url": "https://finance.technews.tw/2026/09/10/avc-gb300-asic-cold-plate/"
+          }
+        ],
+        "validUntil": "2026-12-31"
+      },
+      "headlineTemplate": "ASIC水冷接續放量，毛利與營益率已改善。",
+      "legacy": {
+        "headline": "ASIC水冷接續放量，毛利與營益率已改善。"
+      }
+    },
+    {
+      "id": 4,
+      "direction": "NOR／一般DRAM",
+      "representative": {
+        "code": "2344",
+        "name": "華邦電"
+      },
+      "members": [
+        "2344"
+      ],
+      "status": "initial",
+      "factors": {
+        "漲": {
+          "level": 0.5,
+          "gapStatus": "outlook",
+          "reason": "TrendForce預估256Mb以上NOR於2026H2再漲90–110%；屬報價展望",
+          "sources": [
+            {
+              "label": "r18-direction-evidence-matrix-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+            },
+            {
+              "label": "winbond-common-window.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/winbond-common-window.json"
+            },
+            {
+              "label": "www.trendforce.com",
+              "url": "https://www.trendforce.com/presscenter/news/20260914-13235.html"
+            }
+          ],
+          "observedAt": "2026-09-18",
+          "validUntil": "2026-11-14"
+        },
+        "缺": {
+          "level": 0.5,
+          "gapStatus": "outlook",
+          "reason": "TrendForce：製程轉換、良率與客戶認證延後供給，中高容量NOR短期仍吃緊",
+          "sources": [
+            {
+              "label": "r18-direction-evidence-matrix-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+            },
+            {
+              "label": "winbond-common-window.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/winbond-common-window.json"
+            },
+            {
+              "label": "www.trendforce.com",
+              "url": "https://www.trendforce.com/presscenter/news/20260914-13235.html"
+            }
+          ],
+          "observedAt": "2026-09-18",
+          "validUntil": "2026-11-14"
+        },
+        "財": {
+          "level": 1,
+          "reason": "營益125.50→289.79億元；營益率32.81%→48.43%",
+          "sources": [
+            {
+              "label": "winbond-common-window.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/winbond-common-window.json"
+            },
+            {
+              "label": "winbond-common-window.md",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/winbond-common-window.md"
+            },
+            {
+              "label": "mops-2344-2026Q1.big5.html",
+              "internalRef": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R76/research/raw/financial-qoq/mops-2344-2026Q1.big5.html"
+            },
+            {
+              "label": "mops-2344-2026Q2.big5.html",
+              "internalRef": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R76/research/raw/financial-qoq/mops-2344-2026Q2.big5.html"
+            }
+          ],
+          "observedAt": "2026-09-18",
+          "validUntil": "2026-11-14"
+        },
+        "轉": {
+          "level": 0,
+          "gapStatus": "not_applicable",
+          "reason": "現有證據主要是既有記憶體產品供需與報價變動",
+          "sources": [
+            {
+              "label": "r18-direction-evidence-matrix-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+            },
+            {
+              "label": "winbond-common-window.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/winbond-common-window.json"
+            },
+            {
+              "label": "www.trendforce.com",
+              "url": "https://www.trendforce.com/presscenter/news/20260914-13235.html"
+            }
+          ],
+          "observedAt": "2026-09-27",
+          "validUntil": "2026-11-14"
+        }
+      },
+      "valuation": {
+        "method": "pe",
+        "comparable": true,
+        "quality": "research",
+        "sources": [
+          {
+            "label": "winbond-forward-model.json",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/winbond-forward-model.json"
+          },
+          {
+            "label": "latest-comparison.json",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/latest-comparison.json"
+          },
+          {
+            "label": "conditional-candidate-basket-20260918.json",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/conditional-candidate-basket-20260918.json"
+          }
+        ],
+        "validUntil": "2026-11-14",
+        "legacyBasis": "同窗模型基準價：同窗EPS 29.43 × 8.00倍 ≈ 235.42元；235.42 ÷ 2026-09-18(Fri)收盤 179.50 − 1 ≈ 31.15%",
+        "eps": {
+          "value": "29.427812334894355",
+          "window": "four-quarter",
+          "dilution": "fully-diluted",
+          "note": "原模型口徑與股數見 p2-value-provenance.json 所列來源；未補推法定稀釋口徑。",
+          "periodEnd": "2026-06-30"
+        },
+        "multiple": {
+          "value": "8",
+          "sourceTier": "內部凍結研究情境倍數"
+        }
+      },
+      "catalyst": {
+        "event": false,
+        "dated": false,
+        "profitLink": false,
+        "reason": "未找到2026-10至12具名日期；法說p21為3Q contract pricing potential與H2-26/2027展望，p22的16nm capacity ramp實質貢獻自2027年。2026-09-16(Wed)收購公告交割預計2027年下半年。",
+        "sources": [
+          {
+            "label": "www.trendforce.com",
+            "url": "https://www.trendforce.com/presscenter/news/20260914-13235.html"
+          },
+          {
+            "label": "winbond-common-window.md",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/winbond-common-window.md"
+          },
+          {
+            "label": "common-window-new-sources.json",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/winbond-sources/common-window-new-sources.json"
+          }
+        ],
+        "validUntil": "2026-12-31"
+      },
+      "headlineTemplate": "高容量NOR供給吃緊，報價回升接上獲利改善。",
+      "legacy": {
+        "headline": "高容量NOR供給吃緊，報價回升接上獲利改善。"
+      }
+    },
+    {
+      "id": 5,
+      "direction": "CCL",
+      "representative": {
+        "code": "6213",
+        "name": "聯茂"
+      },
+      "members": [
+        "6213"
+      ],
+      "status": "scored",
+      "factors": {
+        "漲": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "11/17法說簡報沒有調價或成交價；毛利率由22.02%升到34.33%但沒有寫原因，不能當漲價證據。10/9依據已到期，由0.5降為未知",
+          "sources": [
+            {
+              "label": "聯茂法說簡報（2026-11-17）",
+              "url": "https://mopsov.twse.com.tw/nas/STR/621320261117M001.pdf",
+              "date": "2026-11-17"
+            },
+            {
+              "label": "聯茂2026年11月重大訊息列表（MOPS，11/21取得）",
+              "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=6213&year=115&month=11"
+            }
+          ],
+          "observedAt": "2026-12-10",
+          "validUntil": "2027-03-31"
+        },
+        "缺": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "11/17法說簡報只有產能與擴產規劃，沒有CCL成品供不應求、未交訂單或交期數據，仍未知",
+          "sources": [
+            {
+              "label": "聯茂法說簡報（2026-11-17）",
+              "url": "https://mopsov.twse.com.tw/nas/STR/621320261117M001.pdf",
+              "date": "2026-11-17"
+            },
+            {
+              "label": "聯茂2026年11月重大訊息列表（MOPS，11/21取得）",
+              "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=6213&year=115&month=11"
+            }
+          ],
+          "observedAt": "2026-12-10",
+          "validUntil": "2027-03-31"
+        },
+        "財": {
+          "level": 1,
+          "reason": "單季營業利益2026Q1 4.24億元、2026Q2 18.48億元；營益率4.64%、16.03%",
+          "sources": [
+            {
+              "label": "聯茂2026Q1合併財報（MOPS）",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6213&SYEAR=2026&SSEASON=1&REPORT_ID=C"
+            },
+            {
+              "label": "聯茂2026Q2合併財報（MOPS）",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6213&SYEAR=2026&SSEASON=2&REPORT_ID=C"
+            }
+          ],
+          "observedAt": "2026-12-10",
+          "validUntil": "2027-03-31"
+        },
+        "轉": {
+          "level": 0.5,
+          "gapStatus": "pending",
+          "reason": "法說列出M8、M9高速材料並稱市占率將顯著提升，基礎建設占2026Q3營收74%；高階材料的量產、占比與獲利沒有拆分，維持0.5",
+          "sources": [
+            {
+              "label": "聯茂法說簡報（2026-11-17）",
+              "url": "https://mopsov.twse.com.tw/nas/STR/621320261117M001.pdf",
+              "date": "2026-11-17"
+            }
+          ],
+          "observedAt": "2026-12-10",
+          "validUntil": "2027-03-31"
+        }
+      },
+      "valuation": {
+        "method": "pe",
+        "comparable": true,
+        "quality": "research",
+        "sources": [
+          {
+            "label": "聯茂2025年度合併財報（MOPS）",
+            "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6213&SYEAR=2025&SSEASON=4&REPORT_ID=C"
+          },
+          {
+            "label": "聯茂2026Q3合併財報（MOPS）",
+            "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6213&SYEAR=2026&SSEASON=3&REPORT_ID=C"
+          },
+          {
+            "label": "2026-10-09-c判斷包的倍數",
+            "internalRef": "lecture/新手投資講座/industry-map/research/judgment/2026-10-09-c.json"
+          }
+        ],
+        "validUntil": "2027-03-31",
+        "legacyBasis": "同窗模型基準價：同窗EPS 27.57 × 25.00倍 ≈ 689.17元；689.17 ÷ 2026-09-18(Fri)收盤 505.00 − 1 ≈ 36.47%",
+        "eps": {
+          "value": "13.98",
+          "window": "four-quarter",
+          "note": "已公布四季基本EPS：2025Q4 1.18（2025全年4.16－前三季2.98）＋2026前三季12.80＝13.98元。各期以公司當期加權平均股數計，沒有換算成同一股數，也不是稀釋口徑；2026三個單季相加為12.80元。10/9原為2026下半年至2027上半年的模型預估，這次改為已公布實績，兩者不可直接相比。效期是重查點，不是原件寫的期限。",
+          "periodEnd": "2026-09-30",
+          "dilution": "basic"
+        },
+        "multiple": {
+          "value": "25",
+          "sourceTier": "內部研究倍數25倍：沿用10/9，本次沒有重新評估"
+        }
+      },
+      "catalyst": {
+        "event": true,
+        "dated": true,
+        "profitLink": true,
+        "reason": "聯茂Q4月產能增30萬張、稼動率70–75%（法人預期）",
+        "sources": [
+          {
+            "label": "money.udn.com",
+            "url": "https://money.udn.com/money/story/5607/9681787"
+          },
+          {
+            "label": "iteq-common-window.md",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/iteq-common-window.md"
+          },
+          {
+            "label": "iteq-common-window.json",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/iteq-common-window.json"
+          },
+          {
+            "label": "money.udn.com",
+            "url": "https://money.udn.com/money/story/5607/9681787?from=edn_newestlist_cate_side"
+          }
+        ],
+        "validUntil": "2026-12-31"
+      },
+      "headlineTemplate": "AI板材需求加上調價，Q4擴產接力。",
+      "legacy": {
+        "headline": "AI板材需求加上調價，Q4擴產接力。"
+      }
+    },
+    {
+      "id": 6,
+      "direction": "光通訊／矽光子",
+      "representative": {
+        "code": "6442",
+        "name": "光聖"
+      },
+      "members": [
+        "6442"
+      ],
+      "status": "initial",
+      "factors": {
+        "漲": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "頻寬升級未證同品漲價",
+          "sources": [
+            {
+              "label": "r18-direction-evidence-matrix-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+            },
+            {
+              "label": "optical-common-window.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/optical-common-window.json"
+            },
+            {
+              "label": "r18-unmodeled-directions-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json"
+            }
+          ],
+          "observedAt": "2026-09-18",
+          "validUntil": "2026-11-14"
+        },
+        "缺": {
+          "level": 0,
+          "gapStatus": "opposing",
+          "reason": "原料短缺卡出貨，屬反作用",
+          "sources": [
+            {
+              "label": "optical-common-window.md",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/optical-common-window.md"
+            },
+            {
+              "label": "claude-evidence.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/claude-evidence.json"
+            },
+            {
+              "label": "tweb.money-link.com.tw",
+              "url": "https://tweb.money-link.com.tw/RealtimeNews/NewsContent.aspx?PU=1002&SN=6300863001"
+            }
+          ],
+          "observedAt": "2026-09-18",
+          "validUntil": "2026-11-14"
+        },
+        "財": {
+          "level": 1,
+          "reason": "營益7.14→11.80億元；營益率26.40%→32.06%",
+          "sources": [
+            {
+              "label": "r18-direction-evidence-matrix-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+            },
+            {
+              "label": "optical-common-window.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/optical-common-window.json"
+            },
+            {
+              "label": "r18-unmodeled-directions-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json"
+            },
+            {
+              "label": "optical-common-window.md",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/optical-common-window.md"
+            },
+            {
+              "label": "mops-6442-2026Q1.big5.html",
+              "internalRef": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R76/research/raw/financial-qoq/mops-6442-2026Q1.big5.html"
+            },
+            {
+              "label": "mops-6442-2026Q2.big5.html",
+              "internalRef": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R76/research/raw/financial-qoq/mops-6442-2026Q2.big5.html"
+            }
+          ],
+          "observedAt": "2026-09-18",
+          "validUntil": "2026-11-14"
+        },
+        "轉": {
+          "level": 0,
+          "gapStatus": "not_applicable",
+          "reason": "光被動產品交貨屬既有業務，未證利潤引擎轉移",
+          "sources": [
+            {
+              "label": "r18-direction-evidence-matrix-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+            },
+            {
+              "label": "optical-common-window.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/optical-common-window.json"
+            },
+            {
+              "label": "r18-unmodeled-directions-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json"
+            },
+            {
+              "label": "www.ezconn.com",
+              "url": "https://www.ezconn.com/en/application/Data_Communication"
+            },
+            {
+              "label": "www.moneydj.com",
+              "url": "https://www.moneydj.com/KMDJ/News/NewsViewer.aspx?a=dac9ee94-2973-48b5-adef-8c9840b01745"
+            }
+          ],
+          "observedAt": "2026-09-27",
+          "validUntil": "2026-11-14"
+        }
+      },
+      "valuation": {
+        "method": "pe",
+        "comparable": true,
+        "quality": "research",
+        "sources": [
+          {
+            "label": "optical-common-window.json",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/optical-common-window.json"
+          },
+          {
+            "label": "latest-comparison.json",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/latest-comparison.json"
+          }
+        ],
+        "validUntil": "2026-11-14",
+        "legacyBasis": "同窗模型基準價：同窗EPS 52.69 × 35.00倍 ≈ 1843.99元；1843.99 ÷ 2026-09-18(Fri)收盤 1575.00 − 1 ≈ 17.08%",
+        "eps": {
+          "value": "52.685533081002056",
+          "window": "four-quarter",
+          "note": "原模型口徑與股數見 p2-value-provenance.json 所列來源；未補推法定稀釋口徑。",
+          "periodEnd": "2026-06-30"
+        },
+        "multiple": {
+          "value": "35",
+          "sourceTier": "內部凍結研究情境倍數"
+        }
+      },
+      "catalyst": {
+        "event": true,
+        "dated": true,
+        "profitLink": true,
+        "reason": "年底訂單大致在手，公司目標維持六成以上毛利",
+        "sources": [
+          {
+            "label": "optical-common-window.md",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/optical-common-window.md"
+          },
+          {
+            "label": "claude-evidence.json",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/claude-evidence.json"
+          },
+          {
+            "label": "tweb.money-link.com.tw",
+            "url": "https://tweb.money-link.com.tw/RealtimeNews/NewsContent.aspx?PU=1002&SN=6300863001"
+          }
+        ],
+        "validUntil": "2026-12-31"
+      },
+      "headlineTemplate": "光連接訂單增加，Q2淨利與利潤率同步走高。",
+      "legacy": {
+        "headline": "光連接訂單增加，Q2淨利與利潤率同步走高。"
+      }
+    },
+    {
+      "id": 7,
+      "direction": "ASIC",
+      "representative": {
+        "code": "3661",
+        "name": "世芯-KY"
+      },
+      "members": [
+        "3661"
+      ],
+      "status": "initial",
+      "factors": {
+        "漲": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "組合轉換不是同服務漲價",
+          "sources": [
+            {
+              "label": "r18-direction-evidence-matrix-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+            },
+            {
+              "label": "asic-common-window.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/asic-common-window.json"
+            },
+            {
+              "label": "r18-unmodeled-directions-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json"
+            }
+          ],
+          "observedAt": "2026-09-18",
+          "validUntil": "2026-11-14"
+        },
+        "缺": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "投片風險未證服務缺貨",
+          "sources": [
+            {
+              "label": "r18-direction-evidence-matrix-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+            },
+            {
+              "label": "asic-common-window.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/asic-common-window.json"
+            },
+            {
+              "label": "r18-unmodeled-directions-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json"
+            }
+          ],
+          "observedAt": "2026-09-18",
+          "validUntil": "2026-11-14"
+        },
+        "財": {
+          "level": 1,
+          "reason": "營益13.68→16.47億元；營益率32.66%→21.55%",
+          "sources": [
+            {
+              "label": "r18-direction-evidence-matrix-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+            },
+            {
+              "label": "asic-common-window.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/asic-common-window.json"
+            },
+            {
+              "label": "r18-unmodeled-directions-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json"
+            },
+            {
+              "label": "mops-3661-2026Q1.big5.html",
+              "internalRef": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R76/research/raw/financial-qoq/mops-3661-2026Q1.big5.html"
+            },
+            {
+              "label": "mops-3661-2026Q2.big5.html",
+              "internalRef": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R76/research/raw/financial-qoq/mops-3661-2026Q2.big5.html"
+            }
+          ],
+          "observedAt": "2026-09-18",
+          "validUntil": "2026-11-14"
+        },
+        "轉": {
+          "level": 0.5,
+          "gapStatus": "pending",
+          "reason": "先進製程收入占比升高，量產統包持續利潤未證",
+          "sources": [
+            {
+              "label": "r18-direction-evidence-matrix-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+            },
+            {
+              "label": "asic-common-window.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/asic-common-window.json"
+            },
+            {
+              "label": "r18-unmodeled-directions-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json"
+            }
+          ],
+          "observedAt": "2026-09-27",
+          "validUntil": "2026-11-14"
+        }
+      },
+      "valuation": {
+        "method": "pe",
+        "comparable": true,
+        "quality": "research",
+        "sources": [
+          {
+            "label": "r18-unmodeled-directions-20260918.json",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json"
+          },
+          {
+            "label": "latest-comparison.json",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/latest-comparison.json"
+          }
+        ],
+        "validUntil": "2026-11-14",
+        "legacyBasis": "條件模型價：同窗EPS 191.36 × 20.00倍 ≈ 3827.20元；3827.20 ÷ 2026-09-18(Fri)收盤 3540.00 − 1 ≈ 8.11%",
+        "eps": {
+          "value": "191.36",
+          "window": "four-quarter",
+          "note": "原模型口徑與股數見 p2-value-provenance.json 所列來源；未補推法定稀釋口徑。",
+          "periodEnd": "2026-06-30"
+        },
+        "multiple": {
+          "value": "20",
+          "sourceTier": "內部凍結研究情境倍數"
+        }
+      },
+      "catalyst": {
+        "event": false,
+        "dated": false,
+        "profitLink": false,
+        "reason": "官方法說p9只確認N3加速器自2026Q3持續爬坡；未見2026Q4日期、量產數字或具名新事件。",
+        "sources": [
+          {
+            "label": "r18-direction-evidence-matrix-20260918.json",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+          }
+        ],
+        "validUntil": "2026-12-31"
+      },
+      "headlineTemplate": "量產ASIC有轉機，Q2獲利提高；基準估值空間{upsidePct}。",
+      "legacy": {
+        "headline": "量產ASIC有轉機，Q2獲利提高；基準估值空間8.11%（9/18）。"
+      }
+    },
+    {
+      "id": 8,
+      "direction": "BBU備援電源",
+      "representative": {
+        "code": "6781",
+        "name": "AES-KY"
+      },
+      "members": [
+        "6781"
+      ],
+      "status": "initial",
+      "factors": {
+        "漲": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "容量增加不等於單位漲價",
+          "sources": [
+            {
+              "label": "r18-direction-evidence-matrix-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+            },
+            {
+              "label": "challengers-models.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/challengers-models.json"
+            },
+            {
+              "label": "r18-unmodeled-directions-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json"
+            }
+          ],
+          "observedAt": "2026-09-18",
+          "validUntil": "2026-11-14"
+        },
+        "缺": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "認證障礙不是產品缺貨",
+          "sources": [
+            {
+              "label": "r18-direction-evidence-matrix-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+            },
+            {
+              "label": "challengers-models.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/challengers-models.json"
+            },
+            {
+              "label": "r18-unmodeled-directions-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json"
+            }
+          ],
+          "observedAt": "2026-09-18",
+          "validUntil": "2026-11-14"
+        },
+        "財": {
+          "level": 1,
+          "reason": "營益10.95→13.11億元；營益率24.16%→27.26%",
+          "sources": [
+            {
+              "label": "r18-direction-evidence-matrix-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+            },
+            {
+              "label": "challengers-models.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/challengers-models.json"
+            },
+            {
+              "label": "r18-unmodeled-directions-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json"
+            },
+            {
+              "label": "challengers-frozen-inputs.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/challengers-frozen-inputs.json"
+            },
+            {
+              "label": "mops-6781-2026Q1.big5.html",
+              "internalRef": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R76/research/raw/financial-qoq/mops-6781-2026Q1.big5.html"
+            },
+            {
+              "label": "mops-6781-2026Q2.big5.html",
+              "internalRef": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R76/research/raw/financial-qoq/mops-6781-2026Q2.big5.html"
+            }
+          ],
+          "observedAt": "2026-09-18",
+          "validUntil": "2026-11-14"
+        },
+        "轉": {
+          "level": 0.5,
+          "gapStatus": "pending",
+          "reason": "BBU已有出貨，新業務占比與單組獲利未量化",
+          "sources": [
+            {
+              "label": "challengers-research.md",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/challengers-research.md"
+            },
+            {
+              "label": "gfe-desktop.cnyes.com",
+              "url": "https://gfe-desktop.cnyes.com/news/id/6597559"
+            }
+          ],
+          "observedAt": "2026-09-27",
+          "validUntil": "2026-11-14"
+        }
+      },
+      "valuation": {
+        "method": "pe",
+        "comparable": true,
+        "quality": "research",
+        "sources": [
+          {
+            "label": "challengers-models.json",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/challengers-models.json"
+          },
+          {
+            "label": "latest-comparison.json",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/latest-comparison.json"
+          }
+        ],
+        "validUntil": "2026-11-14",
+        "legacyBasis": "同窗模型基準價：同窗EPS 56.80 × 24.00倍 ≈ 1363.15元；1363.15 ÷ 2026-09-18(Fri)收盤 1010.00 − 1 ≈ 34.97%",
+        "eps": {
+          "value": "56.797779735119775",
+          "window": "four-quarter",
+          "note": "原模型口徑與股數見 p2-value-provenance.json 所列來源；未補推法定稀釋口徑。",
+          "periodEnd": "2026-06-30"
+        },
+        "multiple": {
+          "value": "24",
+          "sourceTier": "內部凍結研究情境倍數"
+        }
+      },
+      "catalyst": {
+        "event": false,
+        "dated": false,
+        "profitLink": false,
+        "reason": "官方法人說明會／IR頁截至查核只列2025；未取得可稽核2026Q4法說、產品、認證或出貨原件。",
+        "sources": [
+          {
+            "label": "r18-direction-evidence-matrix-20260918.json",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+          }
+        ],
+        "validUntil": "2026-12-31"
+      },
+      "headlineTemplate": "BBU產品升級、Q2獲利改善；下一個Q4事件尚缺。",
+      "legacy": {
+        "headline": "BBU產品升級、Q2獲利改善；下一個Q4事件尚缺。"
+      }
+    },
+    {
+      "id": 9,
+      "direction": "半導體製程耗材",
+      "representative": {
+        "code": "1560",
+        "name": "中砂"
+      },
+      "members": [
+        "1560"
+      ],
+      "status": "initial",
+      "factors": {
+        "漲": {
+          "level": 0.5,
+          "gapStatus": "outlook",
+          "reason": "ABU調價僅投顧報導",
+          "sources": [
+            {
+              "label": "r18-direction-evidence-matrix-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+            },
+            {
+              "label": "20260811-presentation.txt",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/1560/20260811-presentation.txt"
+            },
+            {
+              "label": "challengers-models.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/challengers-models.json"
+            }
+          ],
+          "observedAt": "2026-09-18",
+          "validUntil": "2026-11-14"
+        },
+        "缺": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "滿載目標不等於客戶買不到",
+          "sources": [
+            {
+              "label": "r18-direction-evidence-matrix-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+            },
+            {
+              "label": "20260811-presentation.txt",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/1560/20260811-presentation.txt"
+            },
+            {
+              "label": "challengers-models.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/challengers-models.json"
+            }
+          ],
+          "observedAt": "2026-09-18",
+          "validUntil": "2026-11-14"
+        },
+        "財": {
+          "level": 1,
+          "reason": "營益4.44→6.04億元；營益率19.38%→24.22%",
+          "sources": [
+            {
+              "label": "r18-direction-evidence-matrix-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+            },
+            {
+              "label": "20260811-presentation.txt",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/1560/20260811-presentation.txt"
+            },
+            {
+              "label": "challengers-models.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/challengers-models.json"
+            },
+            {
+              "label": "challengers-research.md",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/challengers-research.md"
+            },
+            {
+              "label": "mopsov.twse.com.tw",
+              "url": "https://mopsov.twse.com.tw/nas/STR/156020260811M001.pdf"
+            },
+            {
+              "label": "mops-1560-2026Q1.big5.html",
+              "internalRef": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R76/research/raw/financial-qoq/mops-1560-2026Q1.big5.html"
+            },
+            {
+              "label": "mops-1560-2026Q2.big5.html",
+              "internalRef": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R76/research/raw/financial-qoq/mops-1560-2026Q2.big5.html"
+            }
+          ],
+          "observedAt": "2026-09-18",
+          "validUntil": "2026-11-14"
+        },
+        "轉": {
+          "level": 0.5,
+          "gapStatus": "outlook",
+          "reason": "產品線升級與擴產已見，產品別獲利橋未拆",
+          "sources": [
+            {
+              "label": "r18-direction-evidence-matrix-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+            },
+            {
+              "label": "20260811-presentation.txt",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/1560/20260811-presentation.txt"
+            },
+            {
+              "label": "challengers-models.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/challengers-models.json"
+            },
+            {
+              "label": "mopsov.twse.com.tw",
+              "url": "https://mopsov.twse.com.tw/nas/STR/156020260811M001.pdf"
+            }
+          ],
+          "observedAt": "2026-09-27",
+          "validUntil": "2026-11-14"
+        }
+      },
+      "valuation": {
+        "method": "pe",
+        "comparable": true,
+        "quality": "research",
+        "sources": [
+          {
+            "label": "challengers-models.json",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/challengers-models.json"
+          },
+          {
+            "label": "latest-comparison.json",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/latest-comparison.json"
+          }
+        ],
+        "validUntil": "2026-11-14",
+        "legacyBasis": "同窗模型基準價：同窗EPS 17.93 × 30.00倍 ≈ 538.01元；538.01 ÷ 2026-09-18(Fri)收盤 896.00 − 1 ≈ -39.95%",
+        "eps": {
+          "value": "17.933660989440003",
+          "window": "four-quarter",
+          "note": "原模型口徑與股數見 p2-value-provenance.json 所列來源；未補推法定稀釋口徑。",
+          "periodEnd": "2026-06-30"
+        },
+        "multiple": {
+          "value": "30",
+          "sourceTier": "內部凍結研究情境倍數"
+        }
+      },
+      "catalyst": {
+        "event": true,
+        "dated": true,
+        "profitLink": true,
+        "reason": "年底再生晶圓滿載與DBU月產能7萬顆",
+        "sources": [
+          {
+            "label": "r18-direction-evidence-matrix-20260918.json",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+          },
+          {
+            "label": "20260811-presentation.txt",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/1560/20260811-presentation.txt"
+          },
+          {
+            "label": "challengers-models.json",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/challengers-models.json"
+          },
+          {
+            "label": "mopsov.twse.com.tw",
+            "url": "https://mopsov.twse.com.tw/nas/STR/156020260811M001.pdf"
+          }
+        ],
+        "validUntil": "2026-12-31"
+      },
+      "headlineTemplate": "中砂獲利改善與滿載展望成立，基準估值空間{upsidePct}。",
+      "legacy": {
+        "headline": "中砂獲利改善與滿載展望成立，但基準估值為負。"
+      }
+    },
+    {
+      "id": 10,
+      "direction": "先進封裝",
+      "representative": {
+        "code": "2330",
+        "name": "台積電"
+      },
+      "members": [
+        "2330"
+      ],
+      "status": "initial",
+      "factors": {
+        "漲": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "高階占比不等於同品漲價",
+          "sources": [
+            {
+              "label": "r18-direction-evidence-matrix-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+            },
+            {
+              "label": "r18-unmodeled-directions-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json"
+            }
+          ],
+          "observedAt": "2026-09-18",
+          "validUntil": "2026-11-14"
+        },
+        "缺": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "未提供當期缺口量或交期",
+          "sources": [
+            {
+              "label": "r18-direction-evidence-matrix-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+            },
+            {
+              "label": "r18-unmodeled-directions-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json"
+            }
+          ],
+          "observedAt": "2026-09-18",
+          "validUntil": "2026-11-14"
+        },
+        "財": {
+          "level": 1,
+          "reason": "營益6589.66→7666.03億元；營益率58.10%→60.34%",
+          "sources": [
+            {
+              "label": "r18-unmodeled-directions-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json"
+            },
+            {
+              "label": "r18-unmodeled-directions-20260918.md",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.md"
+            },
+            {
+              "label": "mops-2330-2026Q1.big5.html",
+              "internalRef": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R76/research/raw/financial-qoq/mops-2330-2026Q1.big5.html"
+            },
+            {
+              "label": "mops-2330-2026Q2.big5.html",
+              "internalRef": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R76/research/raw/financial-qoq/mops-2330-2026Q2.big5.html"
+            }
+          ],
+          "observedAt": "2026-09-18",
+          "validUntil": "2026-11-14"
+        },
+        "轉": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "先進封裝原有業務需求，未見新獲利引擎證據",
+          "sources": [
+            {
+              "label": "r18-direction-evidence-matrix-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+            },
+            {
+              "label": "r18-unmodeled-directions-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json"
+            },
+            {
+              "label": "investor.tsmc.com",
+              "url": "https://investor.tsmc.com/english/quarterly-results/2026/q2"
+            }
+          ],
+          "observedAt": "2026-09-27",
+          "validUntil": "2026-11-14"
+        }
+      },
+      "valuation": {
+        "method": "pe",
+        "comparable": true,
+        "quality": "research",
+        "sources": [
+          {
+            "label": "r18-unmodeled-directions-20260918.json",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json"
+          },
+          {
+            "label": "latest-comparison.json",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/latest-comparison.json"
+          }
+        ],
+        "validUntil": "2026-11-14",
+        "legacyBasis": "條件模型價：同窗EPS 111.13 × 25.00倍 ≈ 2778.28元；2778.28 ÷ 2026-09-18(Fri)收盤 2460.00 − 1 ≈ 12.94%",
+        "eps": {
+          "value": "111.13",
+          "window": "normalized",
+          "note": "原模型口徑與股數見 p2-value-provenance.json 所列來源；未補推法定稀釋口徑。",
+          "periodEnd": "2026-06-30"
+        },
+        "multiple": {
+          "value": "25",
+          "sourceTier": "內部凍結研究情境倍數"
+        }
+      },
+      "catalyst": {
+        "event": false,
+        "dated": false,
+        "profitLink": false,
+        "reason": "官方2Q26簡報p12的2026-10-08(Thu)是例行股利，不是催化；Transcript p3-4為3Q26指引與2026下半年2nm ramp，p12為封裝產能緊，均無2026Q4具名日期。",
+        "sources": [
+          {
+            "label": "r18-direction-evidence-matrix-20260918.json",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+          }
+        ],
+        "validUntil": "2026-12-31"
+      },
+      "headlineTemplate": "公司正常化獲利改善，基準估值空間{upsidePct}。",
+      "legacy": {
+        "headline": "公司正常化獲利改善，基準估值空間12.94%（9/18）。"
+      }
+    },
+    {
+      "id": 11,
+      "direction": "ABF載板",
+      "representative": {
+        "code": "3037",
+        "name": "欣興"
+      },
+      "members": [
+        "3037"
+      ],
+      "status": "initial",
+      "factors": {
+        "漲": {
+          "level": 0.5,
+          "gapStatus": "outlook",
+          "reason": "ABF報價上行屬外部研究",
+          "sources": [
+            {
+              "label": "r18-direction-evidence-matrix-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+            },
+            {
+              "label": "r18-unmodeled-directions-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json"
+            },
+            {
+              "label": "cmnews.com.tw",
+              "url": "https://cmnews.com.tw/article/cmoney-ad0e49b7-8b4f-11f1-896e-0247e0b10160"
+            }
+          ],
+          "observedAt": "2026-09-18",
+          "validUntil": "2026-11-14"
+        },
+        "缺": {
+          "level": 0,
+          "gapStatus": "opposing",
+          "reason": "原料壓力是反作用",
+          "sources": [
+            {
+              "label": "r18-direction-evidence-matrix-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+            },
+            {
+              "label": "r18-unmodeled-directions-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json"
+            },
+            {
+              "label": "cmnews.com.tw",
+              "url": "https://cmnews.com.tw/article/cmoney-ad0e49b7-8b4f-11f1-896e-0247e0b10160"
+            }
+          ],
+          "observedAt": "2026-09-18",
+          "validUntil": "2026-11-14"
+        },
+        "財": {
+          "level": 1,
+          "reason": "營益27.57→66.51億元；營益率7.36%→15.51%",
+          "sources": [
+            {
+              "label": "r18-unmodeled-directions-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json"
+            },
+            {
+              "label": "mops-3037-2026Q1.big5.html",
+              "internalRef": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R76/research/raw/mops-3037-2026Q1.big5.html"
+            },
+            {
+              "label": "mops-3037-2026Q2.big5.html",
+              "internalRef": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R76/research/raw/mops-3037-2026Q2.big5.html"
+            }
+          ],
+          "observedAt": "2026-09-18",
+          "validUntil": "2026-11-14"
+        },
+        "轉": {
+          "level": 0.5,
+          "gapStatus": "outlook",
+          "reason": "高階AI產品組合有線索，Q2獲利含大量業外，缺本業橋",
+          "sources": [
+            {
+              "label": "r18-direction-evidence-matrix-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+            },
+            {
+              "label": "r18-unmodeled-directions-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json"
+            },
+            {
+              "label": "cmnews.com.tw",
+              "url": "https://cmnews.com.tw/article/cmoney-ad0e49b7-8b4f-11f1-896e-0247e0b10160"
+            }
+          ],
+          "observedAt": "2026-09-27",
+          "validUntil": "2026-11-14"
+        }
+      },
+      "valuation": {
+        "method": "pe",
+        "comparable": true,
+        "quality": "research",
+        "sources": [
+          {
+            "label": "r18-unmodeled-directions-20260918.json",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json"
+          },
+          {
+            "label": "latest-comparison.json",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/latest-comparison.json"
+          }
+        ],
+        "validUntil": "2026-11-14",
+        "legacyBasis": "條件模型價：同窗EPS 22.01 × 25.00倍 ≈ 550.26元；550.26 ÷ 2026-09-18(Fri)收盤 981.00 − 1 ≈ -43.91%",
+        "eps": {
+          "value": "22.01",
+          "window": "core-same-window",
+          "note": "原模型口徑與股數見 p2-value-provenance.json 所列來源；未補推法定稀釋口徑。",
+          "periodEnd": "2026-06-30"
+        },
+        "multiple": {
+          "value": "25",
+          "sourceTier": "內部凍結研究情境倍數"
+        }
+      },
+      "catalyst": {
+        "event": false,
+        "dated": false,
+        "profitLink": false,
+        "reason": "r90法說p7只證明2Q26 ABF產品平台占52%、p8 AI Data Center占61%；官方原件未給2026Q4具名客戶、產品、認證、產能或日期。",
+        "sources": [
+          {
+            "label": "r18-direction-evidence-matrix-20260918.json",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+          }
+        ],
+        "validUntil": "2026-12-31"
+      },
+      "headlineTemplate": "ABF有調價線索，基準估值空間{upsidePct}。",
+      "legacy": {
+        "headline": "ABF有調價線索，基準估值已低於現價。"
+      }
+    },
+    {
+      "id": 12,
+      "direction": "重電／電網",
+      "representative": {
+        "code": "1519",
+        "name": "華城"
+      },
+      "members": [
+        "1519"
+      ],
+      "status": "initial",
+      "factors": {
+        "漲": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "未證同規格設備調價",
+          "sources": [
+            {
+              "label": "r18-direction-evidence-matrix-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+            },
+            {
+              "label": "r18-unmodeled-directions-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json"
+            }
+          ],
+          "observedAt": "2026-09-18",
+          "validUntil": "2026-11-14"
+        },
+        "缺": {
+          "level": 0.5,
+          "gapStatus": "outlook",
+          "reason": "長交期屬外部供需線索",
+          "sources": [
+            {
+              "label": "r18-direction-evidence-matrix-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+            },
+            {
+              "label": "r18-unmodeled-directions-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json"
+            },
+            {
+              "label": "www.cna.com.tw",
+              "url": "https://www.cna.com.tw/news/afe/202606120113.aspx"
+            }
+          ],
+          "observedAt": "2026-09-18",
+          "validUntil": "2026-11-14"
+        },
+        "財": {
+          "level": 1,
+          "reason": "營益10.08→12.06億元；營益率21.20%→22.11%",
+          "sources": [
+            {
+              "label": "r18-direction-evidence-matrix-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+            },
+            {
+              "label": "r18-unmodeled-directions-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json"
+            },
+            {
+              "label": "mops-1519-2026Q1.big5.html",
+              "internalRef": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R76/research/raw/mops-1519-2026Q1.big5.html"
+            },
+            {
+              "label": "mops-1519-2026Q2.big5.html",
+              "internalRef": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R76/research/raw/mops-1519-2026Q2.big5.html"
+            }
+          ],
+          "observedAt": "2026-09-18",
+          "validUntil": "2026-11-14"
+        },
+        "轉": {
+          "level": 0,
+          "gapStatus": "not_applicable",
+          "reason": "電網訂單交付屬既有重電業務",
+          "sources": [
+            {
+              "label": "r18-direction-evidence-matrix-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+            },
+            {
+              "label": "r18-unmodeled-directions-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json"
+            },
+            {
+              "label": "www.cna.com.tw",
+              "url": "https://www.cna.com.tw/news/afe/202606120113.aspx"
+            }
+          ],
+          "observedAt": "2026-09-27",
+          "validUntil": "2026-11-14"
+        }
+      },
+      "valuation": {
+        "method": "pe",
+        "comparable": true,
+        "quality": "research",
+        "sources": [
+          {
+            "label": "r18-unmodeled-directions-20260918.json",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json"
+          },
+          {
+            "label": "latest-comparison.json",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/latest-comparison.json"
+          },
+          {
+            "label": "www.moneydj.com",
+            "url": "https://www.moneydj.com/KMDJ/news/newsviewer.aspx?a=a36754f2-929a-45a8-9b33-2b692384a6b2"
+          }
+        ],
+        "validUntil": "2026-11-14",
+        "legacyBasis": "條件模型價：同窗EPS 14.27 × 30.00倍 ≈ 427.98元；427.98 ÷ 2026-09-18(Fri)收盤 721.00 − 1 ≈ -40.64%",
+        "eps": {
+          "value": "14.27",
+          "window": "four-quarter",
+          "note": "原模型口徑與股數見 p2-value-provenance.json 所列來源；未補推法定稀釋口徑。",
+          "periodEnd": "2026-06-30"
+        },
+        "multiple": {
+          "value": "30",
+          "sourceTier": "內部凍結研究情境倍數"
+        }
+      },
+      "catalyst": {
+        "event": false,
+        "dated": false,
+        "profitLink": false,
+        "reason": "最新可得官方簡報寫3B廠預計2026年投產、台中擴建廠預計2027年第二季；沒有2026Q4日期。2026法說原件遭Incapsula攔截。",
+        "sources": [
+          {
+            "label": "r18-direction-evidence-matrix-20260918.json",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+          }
+        ],
+        "validUntil": "2026-12-31"
+      },
+      "headlineTemplate": "華城訂單與本業獲利改善；以增資後股數重算，基準估值空間{upsidePct}。",
+      "legacy": {
+        "headline": "華城訂單與本業獲利改善；以增資後股數重算，基準估值低於現價。"
+      }
+    },
+    {
+      "id": 13,
+      "direction": "先進製程廠務",
+      "representative": {
+        "code": "2404",
+        "name": "漢唐"
+      },
+      "members": [
+        "2404"
+      ],
+      "status": "initial",
+      "factors": {
+        "漲": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "缺同服務調價數據",
+          "sources": [
+            {
+              "label": "r18-direction-evidence-matrix-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+            },
+            {
+              "label": "theme-cases.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/theme-cases.json"
+            }
+          ],
+          "observedAt": "2026-09-18",
+          "validUntil": "2026-11-14"
+        },
+        "缺": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "未證廠務供給缺口",
+          "sources": [
+            {
+              "label": "r18-direction-evidence-matrix-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+            },
+            {
+              "label": "theme-cases.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/theme-cases.json"
+            }
+          ],
+          "observedAt": "2026-09-18",
+          "validUntil": "2026-11-14"
+        },
+        "財": {
+          "level": 1,
+          "reason": "營益39.70→52.05億元；營益率19.57%→19.96%",
+          "sources": [
+            {
+              "label": "source-manifest.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/raw-new/source-manifest.json"
+            },
+            {
+              "label": "twse-income.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/raw-new/twse-income.json"
+            },
+            {
+              "label": "income-all-q1.meta.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/raw/income-all-q1.meta.json"
+            },
+            {
+              "label": "income-all-q1.original.bin.gz",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/raw/income-all-q1.original.bin.gz"
+            },
+            {
+              "label": "income-all-q2-probe.meta.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/raw/income-all-q2-probe.meta.json"
+            },
+            {
+              "label": "income-all-q2-probe.original.bin.gz",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/raw/income-all-q2-probe.original.bin.gz"
+            },
+            {
+              "label": "stocks.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/derived/stocks.json"
+            },
+            {
+              "label": "mops-2404-2026Q1.big5.html",
+              "internalRef": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R76/research/raw/financial-qoq/mops-2404-2026Q1.big5.html"
+            },
+            {
+              "label": "mops-2404-2026Q2.big5.html",
+              "internalRef": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R76/research/raw/financial-qoq/mops-2404-2026Q2.big5.html"
+            }
+          ],
+          "observedAt": "2026-09-18",
+          "validUntil": "2026-11-14"
+        },
+        "轉": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "在手廠務訂單未形成新業務結構證據",
+          "sources": [
+            {
+              "label": "r18-direction-evidence-matrix-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+            },
+            {
+              "label": "theme-cases.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/theme-cases.json"
+            }
+          ],
+          "observedAt": "2026-09-27",
+          "validUntil": "2026-11-14"
+        }
+      },
+      "valuation": {
+        "method": "pe",
+        "comparable": true,
+        "quality": "research",
+        "sources": [
+          {
+            "label": "r80-hantang-model.json",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r80-hantang-model.json"
+          },
+          {
+            "label": "twse-stockday-2404-202609.json",
+            "internalRef": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R79/research/hantang/raw/twse-stockday-2404-202609.json"
+          },
+          {
+            "label": "twse-bwibbu-2404-202609.json",
+            "internalRef": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R79/research/hantang/raw/twse-bwibbu-2404-202609.json"
+          },
+          {
+            "label": "twse-bwibbu-6139-202609.json",
+            "internalRef": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R79/research/hantang/raw/twse-bwibbu-6139-202609.json"
+          },
+          {
+            "label": "twse-bwibbu-6196-202609.json",
+            "internalRef": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R79/research/hantang/raw/twse-bwibbu-6196-202609.json"
+          },
+          {
+            "label": "twse-bwibbu-6691-202609.json",
+            "internalRef": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R79/research/hantang/raw/twse-bwibbu-6691-202609.json"
+          },
+          {
+            "label": "tpex-pe-20260916.json",
+            "internalRef": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R79/research/hantang/raw/tpex-pe-20260916.json"
+          }
+        ],
+        "validUntil": "2026-11-14",
+        "legacyBasis": "同窗模型基準價：同窗EPS 62.31 × 18.49倍 ≈ 1152.10元；1152.10 ÷ 2026-09-18(Fri)收盤 1125.00 − 1 ≈ 2.41%",
+        "eps": {
+          "value": "62.30909451474612",
+          "window": "2026H2-2027H1-scenario",
+          "note": "原模型口徑與股數見 p2-value-provenance.json 所列來源；未補推法定稀釋口徑。",
+          "periodEnd": "2026-06-30"
+        },
+        "multiple": {
+          "value": "18.49",
+          "sourceTier": "2026-09-16(Wed)官方PE；同業集合與中位數為研究選擇"
+        }
+      },
+      "catalyst": {
+        "event": false,
+        "dated": false,
+        "profitLink": false,
+        "reason": "完整法說25/25頁未見2026-10至12具名新合約、產能啟用、客戶里程碑或日期；未認列在手合約約1,939億元、2026年內認列逾50%是全年背景。",
+        "sources": [
+          {
+            "label": "r18-direction-evidence-matrix-20260918.json",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+          }
+        ],
+        "validUntil": "2026-12-31"
+      },
+      "headlineTemplate": "漢唐本業改善、同窗情境空間{upsidePct}，仍缺Q4具名事件。",
+      "legacy": {
+        "headline": "漢唐本業改善、同窗情境空間2.41%（9/18），仍缺Q4具名事件。"
+      }
+    },
+    {
+      "id": 14,
+      "direction": "被動元件",
+      "representative": {
+        "code": "2327",
+        "name": "國巨"
+      },
+      "members": [
+        "2327"
+      ],
+      "status": "initial",
+      "factors": {
+        "漲": {
+          "level": 0.5,
+          "gapStatus": "pending",
+          "reason": "公司2026Q2法說稱毛利率增加受價格調整與AI產品組合優化共同影響，且投入成本上升；未拆同規格成交價與成本轉嫁",
+          "sources": [
+            {
+              "label": "industry-b.md",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/evidence-closure/industry-b.md"
+            },
+            {
+              "label": "yageogroup.com",
+              "url": "https://yageogroup.com/content/Resource%20Library/Financial/YAGEO%202Q26_Earnings%20Conference%20Presentation_CH.pdf#page=4"
+            }
+          ],
+          "observedAt": "2026-09-29",
+          "validUntil": "2026-11-14"
+        },
+        "缺": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "產能題材未證產品缺貨",
+          "sources": [
+            {
+              "label": "r18-direction-evidence-matrix-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+            },
+            {
+              "label": "theme-cases.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/theme-cases.json"
+            }
+          ],
+          "observedAt": "2026-09-18",
+          "validUntil": "2026-11-14"
+        },
+        "財": {
+          "level": 1,
+          "reason": "營益96.13→117.49億元；營益率25.19%→26.43%",
+          "sources": [
+            {
+              "label": "source-manifest.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/raw-new/source-manifest.json"
+            },
+            {
+              "label": "twse-income.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/raw-new/twse-income.json"
+            },
+            {
+              "label": "income-all-q1.meta.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/raw/income-all-q1.meta.json"
+            },
+            {
+              "label": "income-all-q1.original.bin.gz",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/raw/income-all-q1.original.bin.gz"
+            },
+            {
+              "label": "income-all-q2-probe.meta.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/raw/income-all-q2-probe.meta.json"
+            },
+            {
+              "label": "income-all-q2-probe.original.bin.gz",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/raw/income-all-q2-probe.original.bin.gz"
+            },
+            {
+              "label": "stocks.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/derived/stocks.json"
+            },
+            {
+              "label": "mops-2327-2026Q1.big5.html",
+              "internalRef": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R76/research/raw/financial-qoq/mops-2327-2026Q1.big5.html"
+            },
+            {
+              "label": "mops-2327-2026Q2.big5.html",
+              "internalRef": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R76/research/raw/financial-qoq/mops-2327-2026Q2.big5.html"
+            }
+          ],
+          "observedAt": "2026-09-18",
+          "validUntil": "2026-11-14"
+        },
+        "轉": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "品項升級未落到新引擎收入與利潤實績",
+          "sources": [
+            {
+              "label": "r18-direction-evidence-matrix-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+            },
+            {
+              "label": "theme-cases.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/theme-cases.json"
+            }
+          ],
+          "observedAt": "2026-09-27",
+          "validUntil": "2026-11-14"
+        }
+      },
+      "valuation": {
+        "method": "pe",
+        "comparable": true,
+        "quality": "research",
+        "sources": [
+          {
+            "label": "r82-yageo-zerone-contract.json",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r82-yageo-zerone-contract.json"
+          }
+        ],
+        "validUntil": "2026-11-14",
+        "legacyBasis": "同窗模型基準價：同窗EPS 18.48 × 26.00倍 ≈ 480.49元；480.49 ÷ 2026-09-18(Fri)收盤 550.00 − 1 ≈ -12.64%",
+        "eps": {
+          "value": "18.480267295653555",
+          "window": "2026H2-2027H1-scenario",
+          "note": "原模型口徑與股數見 p2-value-provenance.json 所列來源；未補推法定稀釋口徑。",
+          "periodEnd": "2026-06-30"
+        },
+        "multiple": {
+          "value": "26",
+          "sourceTier": "9/15凱美TTM 28.25倍取約8%研究折讓為26倍；國巨自身TTM 36.16倍只作交叉參考"
+        }
+      },
+      "catalyst": {
+        "event": false,
+        "dated": false,
+        "profitLink": false,
+        "reason": "2026-07-29(Wed)法說只寫Q3利用率逾九成預期、下半年需求與成本反映；全文未見2026-10至12調價、客戶、產能或量產日期。",
+        "sources": [
+          {
+            "label": "r18-direction-evidence-matrix-20260918.json",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+          }
+        ],
+        "validUntil": "2026-12-31"
+      },
+      "headlineTemplate": "國巨同窗情境估值空間{upsidePct}，仍缺具名Q4事件。",
+      "legacy": {
+        "headline": "國巨同窗情境估值空間-12.64%（9/18），仍缺具名Q4事件。"
+      }
+    },
+    {
+      "id": 15,
+      "direction": "藥品／CDMO",
+      "representative": {
+        "code": "6446",
+        "name": "藥華藥"
+      },
+      "members": [
+        "6446"
+      ],
+      "status": "initial",
+      "factors": {
+        "漲": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "缺同品調價數據",
+          "sources": [
+            {
+              "label": "r18-direction-evidence-matrix-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+            }
+          ],
+          "observedAt": "2026-09-18",
+          "validUntil": "2026-11-14"
+        },
+        "缺": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "未證供給缺口",
+          "sources": [
+            {
+              "label": "r18-direction-evidence-matrix-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+            }
+          ],
+          "observedAt": "2026-09-18",
+          "validUntil": "2026-11-14"
+        },
+        "財": {
+          "level": 1,
+          "reason": "營益20.87→31.55億元；營益率40.75%→46.03%",
+          "sources": [
+            {
+              "label": "r18-direction-evidence-matrix-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+            },
+            {
+              "label": "mops-6446-2026Q1.big5.html",
+              "internalRef": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R76/research/raw/mops-6446-2026Q1.big5.html"
+            },
+            {
+              "label": "mops-6446-2026Q2.big5.html",
+              "internalRef": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R76/research/raw/mops-6446-2026Q2.big5.html"
+            }
+          ],
+          "observedAt": "2026-09-18",
+          "validUntil": "2026-11-14"
+        },
+        "轉": {
+          "level": 0.5,
+          "gapStatus": "pending",
+          "reason": "ET新適應症核准已見，新增銷售及獲利尚未驗收",
+          "sources": [
+            {
+              "label": "r18-direction-evidence-matrix-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+            },
+            {
+              "label": "us.pharmaessentia.com",
+              "url": "https://us.pharmaessentia.com/fda-approves-pharmaessentias-besremi-ropeginterferon-alfa-2b-njft-for-adults-with-essential-thrombocythemia-a-rare-blood-cancer/"
+            }
+          ],
+          "observedAt": "2026-09-27",
+          "validUntil": "2026-11-14"
+        }
+      },
+      "valuation": {
+        "method": "pe",
+        "comparable": true,
+        "quality": "research",
+        "sources": [
+          {
+            "label": "pec-common-window.json",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/pec-common-window.json"
+          },
+          {
+            "label": "latest-comparison.json",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/latest-comparison.json"
+          },
+          {
+            "label": "02-pec-6446-model.json",
+            "internalRef": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R76/research/02-pec-6446-model.json"
+          }
+        ],
+        "validUntil": "2026-11-14",
+        "legacyBasis": "同窗模型基準價：同窗EPS 28.60 × 40.00倍 ≈ 1143.84元；1143.84 ÷ 2026-09-18(Fri)收盤 1180.00 − 1 ≈ -3.06%",
+        "eps": {
+          "value": "28.59592811379899",
+          "window": "2026H2-2027H1-scenario",
+          "note": "原模型口徑與股數見 p2-value-provenance.json 所列來源；未補推法定稀釋口徑。",
+          "periodEnd": "2026-06-30"
+        },
+        "multiple": {
+          "value": "40.0",
+          "sourceTier": "具名2027FY倍數，跨窗口研究採用"
+        }
+      },
+      "catalyst": {
+        "event": true,
+        "dated": true,
+        "profitLink": false,
+        "reason": "公司法說簡報列中國ET預計2026.11取證（申請日期）；尚無公司Q4收入金額或認列時點，因此不給profitLink",
+        "sources": [
+          {
+            "label": "catalyst-mops-deck-kyi-20260825.json",
+            "internalRef": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R76/research/raw/catalyst-mops-deck-kyi-20260825.json"
+          },
+          {
+            "label": "catalyst-mops-deck-esun-20260812.json",
+            "internalRef": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R76/research/raw/catalyst-mops-deck-esun-20260812.json"
+          },
+          {
+            "label": "r18-direction-evidence-matrix-20260918.json",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+          },
+          {
+            "label": "mopsov.twse.com.tw",
+            "url": "https://mopsov.twse.com.tw/nas/STR/644620260825M001.pdf"
+          }
+        ],
+        "validUntil": "2026-12-31"
+      },
+      "headlineTemplate": "藥華藥已有同窗研究模型，base估值空間{upsidePct}；Q4事件為公司預計11月中國ET取證。",
+      "legacy": {
+        "headline": "藥華藥已有同窗研究模型：base估值低於9/18收盤價，Q4事件為公司預計11月中國ET取證。"
+      }
+    },
+    {
+      "id": 16,
+      "direction": "金融",
+      "representative": {
+        "code": "2883",
+        "name": "凱基金"
+      },
+      "members": [
+        "2883"
+      ],
+      "status": "initial",
+      "factors": {
+        "漲": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "未見具名價格改善",
+          "sources": [
+            {
+              "label": "r18-direction-evidence-matrix-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+            },
+            {
+              "label": "課堂主稿.json",
+              "internalRef": "docs/self-media/lecture/新手投資講座/課堂主稿.json"
+            }
+          ],
+          "observedAt": "2026-09-18",
+          "validUntil": "2026-11-14"
+        },
+        "缺": {
+          "level": 0,
+          "gapStatus": "not_applicable",
+          "reason": "金融業不直接適用缺貨",
+          "sources": [
+            {
+              "label": "r18-direction-evidence-matrix-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+            },
+            {
+              "label": "課堂主稿.json",
+              "internalRef": "docs/self-media/lecture/新手投資講座/課堂主稿.json"
+            }
+          ],
+          "observedAt": "2026-09-18",
+          "validUntil": "2026-11-14"
+        },
+        "財": {
+          "level": 1,
+          "reason": "淨收益235.66→384.54億元；本期淨利116.92→167.56億元",
+          "sources": [
+            {
+              "label": "kgi-h1-results.html",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/raw-new/kgi-h1-results.html"
+            },
+            {
+              "label": "twse-financial-holding-income.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/raw-new/twse-financial-holding-income.json"
+            },
+            {
+              "label": "mops-2883-2026Q1.big5.html",
+              "internalRef": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R76/research/raw/financial-qoq/mops-2883-2026Q1.big5.html"
+            },
+            {
+              "label": "mops-2883-2026Q2.big5.html",
+              "internalRef": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R76/research/raw/financial-qoq/mops-2883-2026Q2.big5.html"
+            }
+          ],
+          "observedAt": "2026-09-18",
+          "validUntil": "2026-11-14"
+        },
+        "轉": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "未見新的獲利結構已成形",
+          "sources": [
+            {
+              "label": "r18-direction-evidence-matrix-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+            },
+            {
+              "label": "課堂主稿.json",
+              "internalRef": "docs/self-media/lecture/新手投資講座/課堂主稿.json"
+            }
+          ],
+          "observedAt": "2026-09-27",
+          "validUntil": "2026-11-14"
+        }
+      },
+      "valuation": {
+        "method": "pb",
+        "comparable": true,
+        "quality": "research",
+        "sources": [
+          {
+            "label": "twse-financial-holding-balance.json",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/raw-new/twse-financial-holding-balance.json"
+          },
+          {
+            "label": "twse-20260918-live.json",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r103-financial-pb/twse-20260918-live.json"
+          },
+          {
+            "label": "comparison.json",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r103-financial-pb/comparison.json"
+          }
+        ],
+        "validUntil": "2026-11-14",
+        "legacyBasis": "同日PB條件比較：凱基金Q2參考淨值25.28 × 國泰金股價110.50 ÷ 國泰金Q2參考淨值69.37 ≈ 40.27元，對2026-09-18(Fri)凱基收盤39.30為+2.46%。",
+        "bvps": {
+          "value": "25.28",
+          "periodEnd": "2026-06-30"
+        },
+        "pb": {
+          "mode": "peer-same-day",
+          "peer": {
+            "code": "2882",
+            "name": "國泰金"
+          },
+          "peerBvps": {
+            "value": "69.37",
+            "periodEnd": "2026-06-30"
+          }
+        }
+      },
+      "catalyst": {
+        "event": true,
+        "dated": true,
+        "profitLink": false,
+        "reason": "中華開發資本的參號大健康基金與NexGen Fund II列2026 Q4籌資窗口；管理費與獲利貢獻未揭露。",
+        "sources": [
+          {
+            "label": "www.irpro.co",
+            "url": "https://www.irpro.co/2883/events/231/CH/20260831140317-1.pdf#page=35"
+          },
+          {
+            "label": "www.irpro.co",
+            "url": "https://www.irpro.co/2883/events/231/CH/20260831140317-1.pdf"
+          }
+        ],
+        "validUntil": "2026-12-31"
+      },
+      "headlineTemplate": "兩項基金籌資計畫落在Q4窗口；先看募資進度，再看管理費與收益貢獻。",
+      "legacy": {
+        "headline": "兩項基金籌資計畫落在Q4窗口；先看募資進度，再看管理費與收益貢獻。"
+      }
+    },
+    {
+      "id": 17,
+      "direction": "資訊服務",
+      "representative": {
+        "code": "3029",
+        "name": "零壹"
+      },
+      "members": [
+        "3029"
+      ],
+      "status": "initial",
+      "factors": {
+        "漲": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "缺同服務調價數據",
+          "sources": [
+            {
+              "label": "r18-direction-evidence-matrix-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+            },
+            {
+              "label": "課堂主稿.json",
+              "internalRef": "docs/self-media/lecture/新手投資講座/課堂主稿.json"
+            }
+          ],
+          "observedAt": "2026-09-18",
+          "validUntil": "2026-11-14"
+        },
+        "缺": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "缺服務供給缺口數據",
+          "sources": [
+            {
+              "label": "r18-direction-evidence-matrix-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+            },
+            {
+              "label": "課堂主稿.json",
+              "internalRef": "docs/self-media/lecture/新手投資講座/課堂主稿.json"
+            }
+          ],
+          "observedAt": "2026-09-18",
+          "validUntil": "2026-11-14"
+        },
+        "財": {
+          "level": 1,
+          "reason": "營益3.85→5.07億元；營益率5.61%→7.00%",
+          "sources": [
+            {
+              "label": "stocks.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/derived/stocks.json"
+            },
+            {
+              "label": "mops-3029-2026Q1.big5.html",
+              "internalRef": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R76/research/raw/financial-qoq/mops-3029-2026Q1.big5.html"
+            },
+            {
+              "label": "mops-3029-2026Q2.big5.html",
+              "internalRef": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R76/research/raw/financial-qoq/mops-3029-2026Q2.big5.html"
+            }
+          ],
+          "observedAt": "2026-09-18",
+          "validUntil": "2026-11-14"
+        },
+        "轉": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "新產品與新客戶的獲利引擎證據未見",
+          "sources": [
+            {
+              "label": "r18-direction-evidence-matrix-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+            },
+            {
+              "label": "課堂主稿.json",
+              "internalRef": "docs/self-media/lecture/新手投資講座/課堂主稿.json"
+            }
+          ],
+          "observedAt": "2026-09-27",
+          "validUntil": "2026-11-14"
+        }
+      },
+      "valuation": {
+        "method": "pe",
+        "comparable": true,
+        "quality": "research",
+        "sources": [
+          {
+            "label": "r82-yageo-zerone-contract.json",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r82-yageo-zerone-contract.json"
+          }
+        ],
+        "validUntil": "2026-11-14",
+        "legacyBasis": "同窗模型基準價：同窗EPS 7.35 × 16.90倍 ≈ 124.26元；124.26 ÷ 2026-09-18(Fri)收盤 125.00 − 1 ≈ -0.59%",
+        "eps": {
+          "value": "7.352766487278464",
+          "window": "2026H2-2027H1-scenario",
+          "note": "原模型口徑與股數見 p2-value-provenance.json 所列來源；未補推法定稀釋口徑。",
+          "periodEnd": "2026-06-30"
+        },
+        "multiple": {
+          "value": "16.9",
+          "sourceTier": "9/15零壹自身TTM 16.90倍套同窗EPS；獲利窗口不同，屬研究假設"
+        }
+      },
+      "catalyst": {
+        "event": false,
+        "dated": false,
+        "profitLink": false,
+        "reason": "官方2026H1法說23/23頁：Q4/4Q/第四季與10–12月字樣0次；p17只有2026 H2及2027廣泛需求展望。",
+        "sources": [
+          {
+            "label": "r18-direction-evidence-matrix-20260918.json",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+          }
+        ],
+        "validUntil": "2026-12-31"
+      },
+      "headlineTemplate": "零壹同窗情境估值空間{upsidePct}，仍缺具名Q4事件。",
+      "legacy": {
+        "headline": "零壹同窗情境估值空間-0.59%（9/18），仍缺具名Q4事件。"
+      }
+    },
+    {
+      "id": 18,
+      "direction": "醫材／隱形眼鏡",
+      "representative": {
+        "code": "6782",
+        "name": "視陽"
+      },
+      "members": [
+        "6782"
+      ],
+      "status": "initial",
+      "factors": {
+        "漲": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "缺同品調價數據",
+          "sources": [
+            {
+              "label": "r18-direction-evidence-matrix-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+            },
+            {
+              "label": "課堂主稿.json",
+              "internalRef": "docs/self-media/lecture/新手投資講座/課堂主稿.json"
+            }
+          ],
+          "observedAt": "2026-09-18",
+          "validUntil": "2026-11-14"
+        },
+        "缺": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "缺產品供給缺口數據",
+          "sources": [
+            {
+              "label": "r18-direction-evidence-matrix-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+            },
+            {
+              "label": "課堂主稿.json",
+              "internalRef": "docs/self-media/lecture/新手投資講座/課堂主稿.json"
+            }
+          ],
+          "observedAt": "2026-09-18",
+          "validUntil": "2026-11-14"
+        },
+        "財": {
+          "level": 1,
+          "reason": "營益3.45→3.79億元；營益率28.11%→29.92%",
+          "sources": [
+            {
+              "label": "r18-direction-evidence-matrix-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+            },
+            {
+              "label": "課堂主稿.json",
+              "internalRef": "docs/self-media/lecture/新手投資講座/課堂主稿.json"
+            },
+            {
+              "label": "www.viscovision.com.tw",
+              "url": "https://www.viscovision.com.tw/tw/pdf/report/%E8%A6%96%E9%99%BD115Q2%E8%B2%A1%E5%A0%B1.pdf"
+            },
+            {
+              "label": "independent-financial-anchors.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/independent-financial-anchors.json"
+            },
+            {
+              "label": "mops-6782-2026Q1.big5.html",
+              "internalRef": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R76/research/raw/financial-qoq/mops-6782-2026Q1.big5.html"
+            },
+            {
+              "label": "mops-6782-2026Q2.big5.html",
+              "internalRef": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R76/research/raw/financial-qoq/mops-6782-2026Q2.big5.html"
+            }
+          ],
+          "observedAt": "2026-09-18",
+          "validUntil": "2026-11-14"
+        },
+        "轉": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "新產品與新客戶的獲利引擎證據未見",
+          "sources": [
+            {
+              "label": "r18-direction-evidence-matrix-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+            },
+            {
+              "label": "課堂主稿.json",
+              "internalRef": "docs/self-media/lecture/新手投資講座/課堂主稿.json"
+            }
+          ],
+          "observedAt": "2026-09-27",
+          "validUntil": "2026-11-14"
+        }
+      },
+      "valuation": {
+        "method": "conditional",
+        "comparable": true,
+        "quality": "research",
+        "sources": [
+          {
+            "label": "finance.ftvnews.com.tw",
+            "url": "https://finance.ftvnews.com.tw/news/detail/2026824W0499"
+          },
+          {
+            "label": "verified-inputs.json",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r115-visco-policy-audit/verified-inputs.json"
+          }
+        ],
+        "validUntil": "2026-11-14",
+        "legacyBasis": "條件比較：2026H2＋2027H1 EPS20.9847×研究12.5倍＝262.31元，對240元+9.30%；2027H1比例沿用2026H1占年度預估比例。",
+        "eps": {
+          "value": "20.984739084132055",
+          "window": "2026H2-2027H1-scenario",
+          "note": "原模型口徑與股數見 p2-value-provenance.json 所列來源；未補推法定稀釋口徑。",
+          "periodEnd": "2026-06-30"
+        },
+        "multiple": {
+          "value": "12.5",
+          "sourceTier": "永豐2027年度12.5倍移用至四季研究窗口"
+        },
+        "scenario": {
+          "name": "2026H2＋2027H1 年度預估換算；2027H1 比例沿用 2026H1 占年度預估比例",
+          "assumptions": [
+            "2026H2＋2027H1 年度預估換算；2027H1 比例沿用 2026H1 占年度預估比例"
+          ]
+        }
+      },
+      "catalyst": {
+        "event": false,
+        "dated": false,
+        "profitLink": false,
+        "reason": "官方2026-08-21(Fri)法說10/10頁：Q4/第四季與10–12月0次；4Q僅p6歷史季度圖欄位，不是Q4事件。",
+        "sources": [
+          {
+            "label": "r18-direction-evidence-matrix-20260918.json",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+          }
+        ],
+        "validUntil": "2026-12-31"
+      },
+      "headlineTemplate": "營益率由28.11%升至29.92%；條件比較空間{upsidePct}。",
+      "legacy": {
+        "headline": "營益率由28.11%升至29.92%；年度預估橋的既有敏感度未達40%。"
+      }
+    },
+    {
+      "id": 19,
+      "direction": "塑化",
+      "representative": {
+        "code": "1303",
+        "name": "南亞"
+      },
+      "members": [
+        "1303"
+      ],
+      "status": "scored",
+      "factors": {
+        "漲": {
+          "level": 0.5,
+          "gapStatus": "pending",
+          "reason": "公司2026上半年簡報稱電子材料調漲售價，但同時產品升級、銅價、利用率與化工報價變動，未拆同規格成交價及成本轉嫁",
+          "sources": [
+            {
+              "label": "www.npc.com.tw",
+              "url": "https://www.npc.com.tw/npcfile/public/report/premat/20260910134353986.pdf#page=7"
+            },
+            {
+              "label": "1303-2026h1-presentation.txt",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r91-q4-audit/source-text/1303-2026h1-presentation.txt"
+            }
+          ],
+          "observedAt": "2026-09-29",
+          "validUntil": "2026-11-14"
+        },
+        "缺": {
+          "level": 0.5,
+          "gapStatus": "outlook",
+          "reason": "公司描述材料市場供應緊，並揭露自身高利用率；未列南亞未交訂單與交期。",
+          "sources": [
+            {
+              "label": "www.npc.com.tw",
+              "url": "https://www.npc.com.tw/npcfile/public/report/premat/20260910134353986.pdf#page=7"
+            }
+          ],
+          "observedAt": "2026-09-18",
+          "validUntil": "2026-11-14"
+        },
+        "財": {
+          "level": 1,
+          "reason": "Q1營業利益37.42億元，Q2為113.57億元，符合相鄰單季本業改善。",
+          "sources": [
+            {
+              "label": "www.npc.com.tw",
+              "url": "https://www.npc.com.tw/npcfile/public/report/finreport/20260814172944001.pdf#page=6"
+            }
+          ],
+          "observedAt": "2026-09-18",
+          "validUntil": "2026-11-14"
+        },
+        "轉": {
+          "level": 1,
+          "reason": "電子材料營收占比與本業營益同步改變；南亞科權益法收益分開計",
+          "sources": [
+            {
+              "label": "www.npc.com.tw",
+              "url": "https://www.npc.com.tw/npcfile/public/report/premat/20260910134353986.pdf#page=7"
+            },
+            {
+              "label": "www.npc.com.tw",
+              "url": "https://www.npc.com.tw/npcfile/public/report/premat/20260910134353986.pdf#page=11"
+            },
+            {
+              "label": "www.npc.com.tw",
+              "url": "https://www.npc.com.tw/npcfile/public/report/premat/20260910134353986.pdf#page=12"
+            },
+            {
+              "label": "factor-evidence-review.md",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r89-nanya/factor-evidence-review.md"
+            }
+          ],
+          "observedAt": "2026-09-27",
+          "validUntil": "2026-11-14"
+        }
+      },
+      "valuation": {
+        "method": "conditional",
+        "comparable": true,
+        "quality": "research",
+        "sources": [
+          {
+            "label": "tw.stock.yahoo.com",
+            "url": "https://tw.stock.yahoo.com/news/%E5%8D%97%E4%BA%9E-ai-etf-%E8%A8%98%E6%86%B6%E9%AB%94-%E8%BC%89%E6%9D%BF-020650069.html"
+          },
+          {
+            "label": "scenario-results.json",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r92-nanya-forward/scenario-results.json"
+          },
+          {
+            "label": "proposal.json",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r113-nanya-valuation-decision/proposal.json"
+          }
+        ],
+        "validUntil": "2026-11-14",
+        "legacyBasis": "條件比較：Q3營收持平情境四季EPS 16.0172 × 研究採用15倍 ≈ 240.26元，對2026-09-18(Fri)238元為+0.95%；中性比較起點，未分配機率。",
+        "eps": {
+          "value": "16.01717628088236",
+          "window": "2026H2-2027H1-scenario",
+          "note": "原模型口徑與股數見 p2-value-provenance.json 所列來源；未補推法定稀釋口徑。",
+          "periodEnd": "2026-06-30"
+        },
+        "multiple": {
+          "value": "15",
+          "sourceTier": "早期永豐2027年度15X報導；跨窗口研究採用，不代表350元方法"
+        },
+        "scenario": {
+          "name": "Q3 營收持平情境；中性比較起點，未分配機率",
+          "assumptions": [
+            "Q3 營收持平情境；中性比較起點，未分配機率"
+          ]
+        }
+      },
+      "catalyst": {
+        "event": true,
+        "dated": true,
+        "profitLink": false,
+        "reason": "公司列2026年10月離型膜兩套、軟質膠布預計投產；有事件與月份，新增獲利仍待量化。",
+        "sources": [
+          {
+            "label": "www.npc.com.tw",
+            "url": "https://www.npc.com.tw/npcfile/public/report/premat/20260910134353986.pdf#page=14"
+          },
+          {
+            "label": "www.npc.com.tw",
+            "url": "https://www.npc.com.tw/npcfile/public/report/premat/20260910134353986.pdf"
+          }
+        ],
+        "validUntil": "2026-12-31"
+      },
+      "headlineTemplate": "電子材料升級、Q2獲利改善；10月離型膜與軟質膠布計畫投產。",
+      "legacy": {
+        "headline": "電子材料升級、Q2獲利改善；10月離型膜與軟質膠布計畫投產。"
+      }
+    },
+    {
+      "id": 20,
+      "direction": "低軌衛星",
+      "representative": {
+        "code": "3491",
+        "name": "昇達科"
+      },
+      "members": [
+        "3491"
+      ],
+      "status": "initial",
+      "factors": {
+        "漲": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "缺同品調價數據",
+          "sources": [
+            {
+              "label": "r18-direction-evidence-matrix-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+            },
+            {
+              "label": "r18-unmodeled-directions-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json"
+            },
+            {
+              "label": "extra-challengers.md",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/extra-challengers.md"
+            }
+          ],
+          "observedAt": "2026-09-18",
+          "validUntil": "2026-11-14"
+        },
+        "缺": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "缺產品缺貨數據",
+          "sources": [
+            {
+              "label": "r18-direction-evidence-matrix-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+            },
+            {
+              "label": "r18-unmodeled-directions-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json"
+            },
+            {
+              "label": "extra-challengers.md",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/extra-challengers.md"
+            }
+          ],
+          "observedAt": "2026-09-18",
+          "validUntil": "2026-11-14"
+        },
+        "財": {
+          "level": 0,
+          "gapStatus": "opposing",
+          "reason": "營益3.14→2.41億元；營益率30.74%→26.77%",
+          "sources": [
+            {
+              "label": "r18-unmodeled-directions-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json"
+            },
+            {
+              "label": "mops-3491-2026Q1.big5.html",
+              "internalRef": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R76/research/raw/mops-3491-2026Q1.big5.html"
+            },
+            {
+              "label": "mops-3491-2026Q2.big5.html",
+              "internalRef": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R76/research/raw/mops-3491-2026Q2.big5.html"
+            }
+          ],
+          "observedAt": "2026-09-18",
+          "validUntil": "2026-11-14"
+        },
+        "轉": {
+          "level": 0.5,
+          "gapStatus": "outlook",
+          "reason": "併購切入AI RF有方向，併表與一次性項目干擾獲利",
+          "sources": [
+            {
+              "label": "r18-direction-evidence-matrix-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+            },
+            {
+              "label": "r18-unmodeled-directions-20260918.json",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json"
+            },
+            {
+              "label": "extra-challengers.md",
+              "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/extra-challengers.md"
+            },
+            {
+              "label": "news.cnyes.com",
+              "url": "https://news.cnyes.com/news/id/6562930"
+            }
+          ],
+          "observedAt": "2026-09-27",
+          "validUntil": "2026-11-14"
+        }
+      },
+      "valuation": {
+        "method": "none",
+        "comparable": false,
+        "quality": null,
+        "sources": [
+          {
+            "label": "r18-unmodeled-directions-20260918.json",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-unmodeled-directions-20260918.json"
+          },
+          {
+            "label": "latest-comparison.json",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/latest-comparison.json"
+          },
+          {
+            "label": "3491-profit-sensitivity.json",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r95-primary-outlook/3491-profit-sensitivity.json"
+          },
+          {
+            "label": "conditional-crosscheck.json",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r96-valuation-adoption/conditional-crosscheck.json"
+          }
+        ],
+        "validUntil": "2026-11-14",
+        "legacyBasis": "同窗估值重估中。舊563.32元保留為歷史情境；Q3、Q4收入假設已更新。沿用舊2027H1假設與35倍時，敏感度仍低於2026-09-18(Fri)收盤1,565元；併購後歸母獲利、稀釋股數及2027H1尚待重建。",
+        "reason": "同窗估值重估中。舊563.32元保留為歷史情境；Q3、Q4收入假設已更新。沿用舊2027H1假設與35倍時，敏感度仍低於2026-09-18(Fri)收盤1,565元；併購後歸母獲利、稀釋股數及2027H1尚待重建。"
+      },
+      "catalyst": {
+        "event": true,
+        "dated": true,
+        "profitLink": false,
+        "reason": "客戶衛星改版後訂單重啟，公司預期第四季為年內高峰；下半年毛利目標60%，尚未接入季度獲利模型。",
+        "sources": [
+          {
+            "label": "r18-direction-evidence-matrix-20260918.json",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+          },
+          {
+            "label": "www.cna.com.tw",
+            "url": "https://www.cna.com.tw/news/afe/202608060341.aspx"
+          }
+        ],
+        "validUntil": "2026-12-31"
+      },
+      "headlineTemplate": "低軌衛星新單重啟；同窗估值重估中，歸母估值待補。",
+      "legacy": {
+        "headline": "低軌衛星新單重啟；現價仍高於35倍研究情境，歸母估值待補。"
+      }
+    }
+  ]
+}
