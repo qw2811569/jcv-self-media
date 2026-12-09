@@ -870,13 +870,15 @@ class Owner1209Tests(unittest.TestCase):
         self.assertEqual((len(d1), len(d2), len(d3a)), (10, 156, 4))
         moved = {p for p in self.fe if self.fe[p] != self.old_fe[p]}
         self.assertEqual(moved, set(D1_CELLS) | self.sent | set(D3A_CELLS))
-        allow = re.compile(r'^/(status|observedAt|validUntil|validUntilReason|sources/\d+/validUntil|ownerRuling/.+)$')
+        allow_d1 = re.compile(r'^/(status|validUntil|validUntilReason|sources/\d+/validUntil|ownerRuling/.+)$')
+        allow = re.compile(r'^/(status|observedAt|validUntil|validUntilReason|ownerRuling/.+)$')
         for p in moved:
             a, b = dict(leaves(self.old_fe[p])), dict(leaves(self.fe[p]))
             keys = {k for k in set(a) | set(b) if a.get(k, '<absent>') != b.get(k, '<absent>')}
             if p == '/directions/18/valuation':
                 keys.discard('/methodChange/note')
-            self.assertEqual({k for k in keys if not allow.match(k)}, set(), p)
+            rule = allow_d1 if p in D1_CELLS else allow
+            self.assertEqual({k for k in keys if not rule.match(k)}, set(), p)
         for name in ('financial-inputs.json', 'rubric.json', 'rubric-diff.json'):
             self.assertEqual(snap_1209(name)[1], now(name)[1], name)
         self.assertEqual([r['from'] for r in snap_1209('directions-diff.json')[0]], [r['from'] for r in now('directions-diff.json')[0]])
@@ -888,6 +890,8 @@ class Owner1209Tests(unittest.TestCase):
             self.assertTrue(e['sources'], '只及已取得原件')
             self.assertTrue(all(s.get('validUntil') is None for s in old['sources'] + self.old_fe[p]['sources']), '原件未載期限')
             self.assertEqual((node['validUntil'], e['validUntil']), (self.R, self.R), p)
+            self.assertEqual((node['observedAt'], e['observedAt']), (old['observedAt'], self.old_fe[p]['observedAt']), 'D1 不改觀測日')
+            self.assertEqual([s['observedAt'] for s in e['sources']], [s['observedAt'] for s in self.old_fe[p]['sources']])
             self.assertTrue(all(s['validUntil'] == self.R for s in node['sources'] + e['sources']), p)
             self.assertTrue(all(s['observedAt'] <= self.R for s in e['sources']) and node['observedAt'] <= self.R, '不倒填')
             self.assertTrue(node['reason'].startswith(old['reason']), '原理由不改寫，只補效期句')
@@ -979,19 +983,39 @@ class Owner1209Tests(unittest.TestCase):
             path.write_bytes(json.dumps(rec, ensure_ascii=False).encode('utf-8'))
             with mock.patch.object(build_rs33, 'OWNER_1209', path), mock.patch.object(build_rs33, 'ref', lambda p: dict(path=p.name)):
                 build_rs33.build(P4, tmp / 'out')
-            return json.loads((tmp / 'out/judgment.json').read_bytes())
+            fe = json.loads((tmp / 'out/field-evidence.json').read_bytes())
+            return json.loads((tmp / 'out/judgment.json').read_bytes()), {e['pointer']: e for e in fe['entries']}
         finally:
             shutil.rmtree(tmp)
 
     @unittest.skipUnless((P4 / '.git').exists(), 'P4 repo 不在本機')
     def test_dates_come_from_record_not_code(self):
+        """查核日與重查點都換掉：兩份輸出的觀測日、效期、來源效期與理由文字都要跟著變，程式裡沒有寫死。"""
+        check, recheck = '2026-12-08', '2027-03-30'
+
         def shift(rec):
-            rec['earliestRecheck'] = '2027-03-30'
+            rec.update(checkDate=check, earliestRecheck=recheck)
             for r in rec['rulings']:
-                r['validUntil'] = '2027-03-30'
-        j = self.run_with_owner(shift)
+                r['validUntil'] = recheck
+                if 'observedAt' in r:
+                    r['observedAt'] = check
+        j, fe = self.run_with_owner(shift)
         for p in list(D1_CELLS) + sorted(self.sent) + list(D3A_CELLS):
-            self.assertEqual(cell(j, p)['validUntil'], '2027-03-30', p)
+            node, e = cell(j, p), fe[p]
+            self.assertEqual((node['validUntil'], e['validUntil']), (recheck, recheck), p)
+            self.assertNotIn(self.R, json.dumps([node, e], ensure_ascii=False), p)
+            self.assertIn(recheck, e['validUntilReason'], p)
+            self.assertIn(recheck, node['reason'], p)
+        for p in D1_CELLS:
+            self.assertTrue(all(s['validUntil'] == recheck for s in cell(j, p)['sources'] + fe[p]['sources']), p)
+            self.assertEqual(fe[p]['observedAt'], self.old_fe[p]['observedAt'], 'D1 觀測日沿用原件')
+        for p in self.sent:
+            self.assertEqual((cell(j, p)['observedAt'], fe[p]['observedAt']), (check, check), p)
+            self.assertIn(f'觀測日 {check}', cell(j, p)['reason'])
+            self.assertIn(f'觀測日 {check}', fe[p]['validUntilReason'])
+        for p in D3A_CELLS:
+            self.assertEqual(fe[p]['observedAt'], check, p)
+            self.assertIn(f'觀測日 {check}', fe[p]['validUntilReason'])
         self.assertTrue(all(d['factors']['財']['validUntil'] == build_rs33.OWNER_R for d in j['directions']),
                         '12/06 F-A 的 R 不跟著 12/09 紀錄變')
 
@@ -1008,6 +1032,15 @@ class Owner1209Tests(unittest.TestCase):
             (lambda rec: rulings_of(rec)['D2'].update(choice='A'), '都選 B'),
             (lambda rec: rulings_of(rec)['D2']['scope'].update(inventorySha256='0' * 64), '離線盤點的未知格名單'),
             (lambda rec: rulings_of(rec)['D2'].update(observedAt='2026-12-10'), '日期跟紀錄'),
+            (lambda rec: rulings_of(rec)['D2'].pop('observedAt'), '日期跟紀錄'),
+            (lambda rec: rulings_of(rec)['D1'].update(observedAt=rec['checkDate']), '日期跟紀錄'),
+            (lambda rec: rec['rulings'].append(dict(rulings_of(rec)['D2'], id='RS33-OR-20261209-D3b')), '各一筆'),
+            (lambda rec: rec['rulings'].append(dict(rulings_of(rec)['D1'], choice='A')), '各一筆'),
+            (lambda rec: [rec.update(checkDate='2027-04-01')] + [r.update(observedAt='2027-04-01') for r in rec['rulings'] if 'observedAt' in r],
+             '重查點早於查核日'),
+            # D7 過期組（1560 轉）帶 RS-54 自訂效期，不是「原件未載期限」，D1 擋下。
+            (lambda rec: rulings_of(rec)['D1']['scope']['cells'].append(dict(pointer='/directions/8/factors/轉', code='1560')),
+             '原件未載期限'),
         ]
         for mutate, expect in cases:
             with self.subTest(expect=expect):

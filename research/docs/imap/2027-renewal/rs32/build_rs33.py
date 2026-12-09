@@ -440,11 +440,12 @@ def load_owner_1209(inventory_raw):
     """本人 2026-12-09 D1、D2、D3a 裁示紀錄。日期、範圍都從紀錄讀，不在程式寫死；紀錄跟盤點或彼此對不上就不產出。"""
     rec = json.loads(OWNER_1209.read_bytes())
     rulings = {r['id'].rsplit('-', 1)[1]: r for r in rec['rulings']}
-    if sorted(rulings) != ['D1', 'D2', 'D3a'] or any(r['choice'] != 'B' for r in rulings.values()):
-        raise SystemExit('12/09 裁示紀錄只能有 D1、D2、D3a，且都選 B')
+    if len(rec['rulings']) != 3 or sorted(rulings) != ['D1', 'D2', 'D3a'] or any(r['choice'] != 'B' for r in rulings.values()):
+        raise SystemExit('12/09 裁示紀錄只能有 D1、D2、D3a 各一筆，且都選 B')
     check, recheck = rec['checkDate'], rec['earliestRecheck']
-    for r in rulings.values():
-        if r['validUntil'] != recheck or r.get('observedAt', check) != check:
+    for key, r in rulings.items():
+        # D1 只給效期（觀測日沿用原件）；D2、D3a 要同時給查核日與重查點。
+        if r.get('validUntil') != recheck or (key == 'D1') != ('observedAt' not in r) or r.get('observedAt', check) != check:
             raise SystemExit(f"{r['id']} 的日期跟紀錄的查核日／重查點不一致")
     if not check <= recheck:
         raise SystemExit('12/09 裁示紀錄的重查點早於查核日')
@@ -494,7 +495,7 @@ def apply_d2(node, entry, rec, ruling):
     node['validUntil'] = entry['validUntil'] = recheck
     entry['status'] += '_OWNER_1209_D2_RECHECK_R'
     entry['validUntilReason'] = (f"本人 {rec['date']} D2（{ruling['id']}）：觀測日 {observed} 是離線盤點查無可用原件的查核日，"
-                                 f'效期 {recheck} 是重查點，不是原件效期；沒有原件，所以來源仍是空陣列。')
+                                 f'效期 {recheck} 是重查點，不是原件效期；沒有可用原件，所以來源仍是空陣列。')
     entry['ownerRuling'] = owner_1209_ref(rec, ruling)
 
 
