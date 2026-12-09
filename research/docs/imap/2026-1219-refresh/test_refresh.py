@@ -11,14 +11,16 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_bundle as bb
+import eps_model as em
 import read_originals as ro
 
 OUT = bb.HERE / 'bytes'
 ID = '2026-12-12-a'
 CODES = {'3231', '3017', '6213'}
-EPS = {'3231': '16.15', '3017': '90.78', '6213': '13.98'}
+EPS = {'3231': ('17.94062071108976', '18.602106575438977', '16.15'), '3017': ('135.71640842342066', '137.2236278158229', '90.78'),
+       '6213': ('27.566918902287536', '30.35001448746883', '13.98')}  # 10/9、換 Q3 後、作廢的過去四季版
 ALLOWED = re.compile(r'directions\[code=(3231|3017|6213)\]\.(factors\.[轉缺漲財]\.(level|gapStatus|reason|sources|observedAt|validUntil)'
-                     r'|valuation\.(quality|sources|validUntil|eps\.(value|note|periodEnd|dilution)|multiple\.sourceTier))')
+                     r'|valuation\.(quality|sources|validUntil|eps\.(value|note|periodEnd)|multiple\.sourceTier))')
 
 
 def read(name):
@@ -114,17 +116,37 @@ class Bundle(unittest.TestCase):
             for key, factor in old[code]['factors'].items():
                 self.assertLessEqual(levels[code][key], factor['level'])
 
-    def test_eps_from_originals(self):
-        facts = {r['id']: r for r in bb.load('evidence/financial-facts.json')['originals']}
-        decks = {d['code']: d for d in bb.load('evidence/deck-readings.json')['decks']}
-        for code, expected in EPS.items():
-            spec = bb.load('judgment-inputs.json')['directions'][code]['估值']
-            eps = bb.trailing_eps(code, facts, decks, spec)
-            self.assertEqual(format(eps['total'], 'f'), expected)
-            self.assertEqual(self.rows[code]['valuation']['eps']['value'], expected)
-            # 三個單季相加與累計只差股數四捨五入；差太多代表抓錯期間。
-            self.assertLessEqual(abs(sum(eps['singles']) - eps['nine']), Decimal('0.05'))
+    def test_eps_reproduces_october_then_swaps_only_q3(self):
+        old = {r['representative']['code']: r for r in json.loads(self.base)['directions']}
+        models = em.build()
+        self.assertEqual(models, bb.load('evidence/eps-model.json'))
+        for code, (october, swapped, trailing) in EPS.items():
+            model, eps = models['companies'][code], self.rows[code]['valuation']['eps']
+            self.assertEqual((old[code]['valuation']['eps']['value'], model['reproducedEps']), (october, october))
+            self.assertEqual((eps['value'], model['eps'], model['supersededTrailingEps']), (swapped, swapped, trailing))
+            self.assertEqual(eps['window'], old[code]['valuation']['eps']['window'])
+            # 換 Q3 的差額，必須剛好等於 Q3 實績減 Q3 預估；後三季一分都沒動。
+            moved = model['q3Actual']['epsOnModelShares'] - model['frozenQuarters'][0]['eps']
+            self.assertAlmostEqual(float(swapped) - float(october), moved, places=10)
         self.assertEqual({self.rows[c]['valuation']['quality'] for c in CODES}, {'research'})
+
+    def test_eps_refuses_a_model_that_does_not_reproduce(self):
+        facts = {r['id']: r for r in bb.load('evidence/financial-facts.json')['originals']}
+        real = em.load_model
+        for code, path in (('3231', ('assumptions', 'base', 'q4_over_q3')), ('3017', ('assumptions', 'base', 'tax_rate')), ('6213', ('base_assumptions', 'tax'))):
+            def altered(wanted):
+                model = real(wanted)
+                node = model
+                for key in path[:-1]:
+                    node = node[key]
+                node[path[-1]] *= 1.0001
+                return model
+            em.load_model = altered
+            try:
+                with self.assertRaisesRegex(ValueError, 'does not reproduce'):
+                    em.forward_eps(code, facts)
+            finally:
+                em.load_model = real
 
     def test_financial_factor_follows_the_facts(self):
         facts = {r['id']: copy.deepcopy(r) for r in bb.load('evidence/financial-facts.json')['originals']}
@@ -133,11 +155,14 @@ class Bundle(unittest.TestCase):
         flat = bb.financial_factor('6213', facts)
         self.assertEqual((flat['level'], flat['gapStatus']), (0, 'opposing'))
 
-    def test_sources_are_mops_or_the_prior_bundle(self):
+    def test_sources_are_mops_and_the_frozen_model_stays_cited(self):
+        old = {r['representative']['code']: r for r in json.loads(self.base)['directions']}
         for code in CODES:
             row = self.rows[code]
-            for source in [s for f in row['factors'].values() for s in f['sources']] + row['valuation']['sources']:
-                self.assertTrue(source.get('url', '').startswith('https://mopsov.twse.com.tw/') or source.get('internalRef') == bb.BASE_PATH, source)
+            *kept, added = row['valuation']['sources']
+            self.assertEqual(kept, old[code]['valuation']['sources'])
+            for source in [s for f in row['factors'].values() for s in f['sources']] + [added]:
+                self.assertTrue(source['url'].startswith('https://mopsov.twse.com.tw/'), source)
 
     def test_draft_is_not_an_approval(self):
         draft = read(f'approvals/{ID}.PENDING.json')
@@ -180,13 +205,23 @@ class Bundle(unittest.TestCase):
         for outcome in result['fullAssemble'].values():
             self.assertRegex(outcome, r'^PASS .*sameAsCalculate=true .*reasonsOnPage=true$')
         sheet = (bb.HERE / f'OWNER-SIGN-{ID}.md').read_text('utf-8')
+        lines = sheet.splitlines()
+        sign = lambda value: value.replace('-', '−') + '%'
+        two = lambda value: str(Decimal(value).quantize(Decimal('0.01')))
+        seats = {'priority': '優先', 'watch': '觀察', 'none': '暫不列入'}
+        names = {'3231': '緯創', '3017': '奇鋐', '6213': '聯茂'}
         for code in CODES:
-            row = result['directions'][code]
-            cells = [f"{row['before']['total']} 分", f"{row['after']['total']} 分", row['before']['upsidePct'] + '%', row['after']['upsidePct'].replace('-', '−') + '%', EPS[code]]
-            line = next(l for l in sheet.splitlines() if l.startswith('| ') and code in l)
-            for cell in cells:
+            row, versions = result['directions'][code], result['epsVersions'][code]
+            line = next(l for l in lines if l.startswith('| ') and code in l)
+            for cell in (f"{row['before']['total']} 分，{seats[row['before']['seat']]}", f"{row['after']['total']} 分，{seats[row['after']['seat']]}",
+                         sign(row['before']['upsidePct']), sign(row['after']['upsidePct']), f'{two(EPS[code][0])} → {two(EPS[code][1])}'):
                 self.assertIn(cell, line)
+            line = next(l for l in lines if l.startswith(f'| {names[code]} | EPS '))
+            for version, eps in (('supersededTrailing', EPS[code][2]), ('adopted', EPS[code][1]), ('rebasedOnQ3', versions['rebasedOnQ3']['eps'])):
+                got = versions[version]
+                self.assertIn(f"EPS {two(eps)}，{sign(got['upsidePct'])}，{got['total']} 分，{seats[got['seat']]}", line)
         self.assertIn(bb.sha(self.new_raw), sheet)
+        self.assertIn(f"{len(read(f'proposals/{ID}.open.json')['changes'])} 個欄位", (bb.HERE / 'README.md').read_text('utf-8'))
 
     def test_quotes_stay_short(self):
         for deck in bb.load('evidence/deck-readings.json')['decks']:

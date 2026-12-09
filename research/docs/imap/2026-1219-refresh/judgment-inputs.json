@@ -27,8 +27,7 @@
       "估值": {
         "multiple": "15.0",
         "quality": "research",
-        "sourceTier": "內部研究倍數15倍：沿用10/9數值；原美銀15倍是2026-09-10媒體轉述，已過期且沒有新的外部倍數，由外部定價降為研究倍數",
-        "fullYearEpsFrom": "deck"
+        "sourceTier": "內部研究倍數15倍：沿用10/9數值；原美銀15倍是2026-09-10媒體轉述，已過期且沒有新的外部倍數，由外部定價降為研究倍數"
       }
     },
     "3017": {
@@ -53,8 +52,7 @@
       "估值": {
         "multiple": "30",
         "quality": "research",
-        "sourceTier": "內部研究倍數30倍：沿用10/9，本次沒有重新評估",
-        "fullYearEpsFrom": "filing"
+        "sourceTier": "內部研究倍數30倍：沿用10/9，本次沒有重新評估"
       }
     },
     "6213": {
@@ -79,8 +77,7 @@
       "估值": {
         "multiple": "25",
         "quality": "research",
-        "sourceTier": "內部研究倍數25倍：沿用10/9，本次沒有重新評估",
-        "fullYearEpsFrom": "filing"
+        "sourceTier": "內部研究倍數25倍：沿用10/9，本次沒有重新評估"
       }
     }
   },

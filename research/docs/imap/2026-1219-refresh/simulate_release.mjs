@@ -48,20 +48,33 @@ result.other17Unchanged = after.filter(row => !CODES.includes(row.representative
 });
 result.expiredOnDates = Object.fromEntries(['2026-12-18', '2026-12-31'].map(date => [date, Object.fromEntries(CODES.map(code => [code, expiredPaths(bundle.directions.find(row => row.representative.code === code), date)]))]));
 
-// 邊界：緯創剛好 50 分，收盤漲到哪裡會掉出優先席。
-const seatAt = (code, close, edit = row => row) => {
-  const changed = structuredClone(market); changed.stocks.find(row => row.code === code).close = close;
+// 敏感度：都只改記憶體裡的副本，不進判斷包。
+const seatAt = (code, edit = () => {}, close = null) => {
+  const changed = structuredClone(market); const stock = changed.stocks.find(row => row.code === code);
+  if (close !== null) stock.close = close;
   const judged = structuredClone(bundle); edit(judged.directions.find(row => row.representative.code === code));
   const row = calculateDirections({ judgment: judged, rubric, market: changed, filings, evaluationDate: '2026-12-09' }).find(item => item.representative.code === code);
-  return { close, total: row.scores.total, seat: row.seat, upsidePct: row.valuation.upsidePct?.display };
+  return { close: stock.close, total: row.scores.total, seat: row.seat, valuationPoints: row.scores.breakdown.valuation, fairValue: row.valuation.fairValue?.display, upsidePct: row.valuation.upsidePct?.display };
 };
-const closeOf = code => market.stocks.find(row => row.code === code).close;
-const level = (key, value, gap) => row => { Object.assign(row.factors[key], { level: value, gapStatus: gap }); };
+const level = (key, value, gapStatus) => row => Object.assign(row.factors[key], { level: value, gapStatus });
+const eps = value => row => { row.valuation.eps.value = value; };
+const models = JSON.parse(readFileSync(new URL('./evidence/eps-model.json', import.meta.url), 'utf8')).companies;
+// 收盤要漲到多少才換席：以 0.5 元為一格往上找第一個席位改變的價位。
+const seatChangeAbove = code => {
+  const start = seatAt(code); let close = Math.ceil(Number(start.close) * 2) / 2;
+  for (const limit = close * 2; close <= limit; close += 0.5) { const now = seatAt(code, undefined, close); if (now.seat !== start.seat) return now; }
+  return null;
+};
+result.epsVersions = Object.fromEntries(CODES.map(code => [code, {
+  adopted: seatAt(code), frozenForecastOnly: seatAt(code, eps(models[code].reproducedEps)),
+  supersededTrailing: { eps: models[code].supersededTrailingEps, ...seatAt(code, eps(models[code].supersededTrailingEps)) },
+  rebasedOnQ3: { eps: models[code].rebasedEps, ...seatAt(code, eps(models[code].rebasedEps)) } }]));
 result.sensitivity = {
-  wistronPrice: [173, 173.5].map(close => seatAt('3231', close)),
-  wistronTurnZero: seatAt('3231', closeOf('3231'), level('轉', 0, 'pending')),
-  avcTurnHalf: seatAt('3017', closeOf('3017'), level('轉', 0.5, 'outlook')),
-  iteqPriceHalf: seatAt('6213', closeOf('6213'), level('漲', 0.5, 'pending')),
+  firstSeatChangeAbove: Object.fromEntries(CODES.map(code => [code, seatChangeAbove(code)])),
+  wistronTurnZero: seatAt('3231', level('轉', 0, 'pending')),
+  avcTurnHalf: seatAt('3017', level('轉', 0.5, 'outlook')),
+  iteqTurnZero: seatAt('6213', level('轉', 0, 'pending')),
+  iteqPriceHalf: seatAt('6213', level('漲', 0.5, 'pending')),
 };
 
 const attempt = fn => { try { const value = fn(); return value?.status ?? 'PASS'; } catch (error) { return `REJECT ${error.message}`; } };

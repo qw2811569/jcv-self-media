@@ -1,7 +1,7 @@
 {
   "release": "4a853c2f7d017124e96f55630dd855ae93a9b2ef",
   "marketTradeDate": "2026-12-09",
-  "bundleSha256": "1b8c3ed7c5cf3027ddafe510a665f1ae3ac0f25cc9530f98f6bf6831655cb224",
+  "bundleSha256": "13770de867414d12c4c670c47c04f0b4cc419a7f55253c300ae3baf9d5ba7b3f",
   "validateJudgment": "PASS",
   "beforeMatchesProduction": true,
   "directions": {
@@ -171,7 +171,7 @@
         ]
       },
       "after": {
-        "rank": 7,
+        "rank": 9,
         "total": 35,
         "breakdown": {
           "轉": 10,
@@ -236,7 +236,7 @@
         ]
       },
       "after": {
-        "rank": 9,
+        "rank": 10,
         "total": 29,
         "breakdown": {
           "轉": 0,
@@ -366,7 +366,7 @@
         ]
       },
       "after": {
-        "rank": 4,
+        "rank": 6,
         "total": 41,
         "breakdown": {
           "轉": 0,
@@ -431,7 +431,7 @@
         ]
       },
       "after": {
-        "rank": 5,
+        "rank": 7,
         "total": 36,
         "breakdown": {
           "轉": 10,
@@ -558,7 +558,7 @@
         ]
       },
       "after": {
-        "rank": 10,
+        "rank": 11,
         "total": 28,
         "breakdown": {
           "轉": 0,
@@ -618,25 +618,23 @@
         ]
       },
       "after": {
-        "rank": 8,
-        "total": 30,
+        "rank": 4,
+        "total": 46,
         "breakdown": {
           "轉": 0,
           "缺": 0,
           "漲": 0,
           "財": 10,
-          "valuation": 0,
+          "valuation": 16,
           "catalyst": 20
         },
-        "seat": "none",
+        "seat": "watch",
         "seatExclusions": [],
         "close": "2545",
-        "fairValue": "2723.40",
-        "upsidePct": "7.01",
+        "fairValue": "4116.71",
+        "upsidePct": "61.76",
         "quality": "research",
-        "majorGaps": [
-          "估值空間不足10%"
-        ],
+        "majorGaps": [],
         "expired": []
       }
     },
@@ -806,7 +804,7 @@
         ]
       },
       "after": {
-        "rank": 2,
+        "rank": 3,
         "total": 50,
         "breakdown": {
           "轉": 10,
@@ -819,8 +817,8 @@
         "seat": "priority",
         "seatExclusions": [],
         "close": "155.5",
-        "fairValue": "242.25",
-        "upsidePct": "55.79",
+        "fairValue": "279.03",
+        "upsidePct": "79.44",
         "quality": "research",
         "majorGaps": [],
         "expired": []
@@ -859,7 +857,7 @@
         ]
       },
       "after": {
-        "rank": 12,
+        "rank": 13,
         "total": 24,
         "breakdown": {
           "轉": 10,
@@ -988,25 +986,23 @@
         ]
       },
       "after": {
-        "rank": 12,
-        "total": 24,
+        "rank": 2,
+        "total": 56,
         "breakdown": {
           "轉": 10,
           "缺": 0,
           "漲": 0,
           "財": 10,
-          "valuation": -16,
+          "valuation": 16,
           "catalyst": 20
         },
-        "seat": "none",
+        "seat": "priority",
         "seatExclusions": [],
         "close": "524",
-        "fairValue": "349.50",
-        "upsidePct": "-33.30",
+        "fairValue": "758.75",
+        "upsidePct": "44.80",
         "quality": "research",
-        "majorGaps": [
-          "基準估值低於現價"
-        ],
+        "majorGaps": [],
         "expired": []
       }
     },
@@ -1042,7 +1038,7 @@
         ]
       },
       "after": {
-        "rank": 3,
+        "rank": 4,
         "total": 46,
         "breakdown": {
           "轉": 0,
@@ -1105,7 +1101,7 @@
         ]
       },
       "after": {
-        "rank": 11,
+        "rank": 12,
         "total": 26,
         "breakdown": {
           "轉": 10,
@@ -1170,7 +1166,7 @@
         ]
       },
       "after": {
-        "rank": 5,
+        "rank": 7,
         "total": 36,
         "breakdown": {
           "轉": 10,
@@ -1275,25 +1271,25 @@
       "none": 14
     },
     "after": {
-      "priority": 1,
-      "none": 16,
-      "watch": 3
+      "priority": 2,
+      "none": 14,
+      "watch": 4
     }
   },
   "rankingAfter": [
     "1 塑化 59 watch",
-    "2 ODM／伺服器 50 priority",
-    "3 光通訊／矽光子 46 watch",
-    "4 NOR／一般DRAM 41 watch",
-    "5 高速交換器 36 none",
-    "5 BBU備援電源 36 none",
-    "7 半導體製程耗材 35 none",
-    "8 散熱 30 none",
-    "9 被動元件 29 none",
-    "10 金融 28 none",
-    "11 藥品／CDMO 26 none",
-    "12 CCL 24 none",
-    "12 低軌衛星 24 none",
+    "2 CCL 56 priority",
+    "3 ODM／伺服器 50 priority",
+    "4 散熱 46 watch",
+    "4 光通訊／矽光子 46 watch",
+    "6 NOR／一般DRAM 41 watch",
+    "7 高速交換器 36 none",
+    "7 BBU備援電源 36 none",
+    "9 半導體製程耗材 35 none",
+    "10 被動元件 29 none",
+    "11 金融 28 none",
+    "12 藥品／CDMO 26 none",
+    "13 低軌衛星 24 none",
     "14 先進封裝 22 none",
     "15 ASIC 20 none",
     "16 ABF載板 19 none",
@@ -1315,38 +1311,174 @@
       "6213": []
     }
   },
-  "sensitivity": {
-    "wistronPrice": [
-      {
-        "close": 173,
-        "total": 50,
-        "seat": "priority",
-        "upsidePct": "40.03"
-      },
-      {
-        "close": 173.5,
+  "epsVersions": {
+    "3017": {
+      "adopted": {
+        "close": "2545",
         "total": 46,
         "seat": "watch",
-        "upsidePct": "39.63"
+        "valuationPoints": 16,
+        "fairValue": "4116.71",
+        "upsidePct": "61.76"
+      },
+      "frozenForecastOnly": {
+        "close": "2545",
+        "total": 46,
+        "seat": "watch",
+        "valuationPoints": 16,
+        "fairValue": "4071.49",
+        "upsidePct": "59.98"
+      },
+      "supersededTrailing": {
+        "eps": "90.78",
+        "close": "2545",
+        "total": 30,
+        "seat": "none",
+        "valuationPoints": 0,
+        "fairValue": "2723.40",
+        "upsidePct": "7.01"
+      },
+      "rebasedOnQ3": {
+        "eps": "139.70448700681177",
+        "close": "2545",
+        "total": 46,
+        "seat": "watch",
+        "valuationPoints": 16,
+        "fairValue": "4191.13",
+        "upsidePct": "64.68"
       }
-    ],
+    },
+    "3231": {
+      "adopted": {
+        "close": "155.5",
+        "total": 50,
+        "seat": "priority",
+        "valuationPoints": 16,
+        "fairValue": "279.03",
+        "upsidePct": "79.44"
+      },
+      "frozenForecastOnly": {
+        "close": "155.5",
+        "total": 50,
+        "seat": "priority",
+        "valuationPoints": 16,
+        "fairValue": "269.11",
+        "upsidePct": "73.06"
+      },
+      "supersededTrailing": {
+        "eps": "16.15",
+        "close": "155.5",
+        "total": 50,
+        "seat": "priority",
+        "valuationPoints": 16,
+        "fairValue": "242.25",
+        "upsidePct": "55.79"
+      },
+      "rebasedOnQ3": {
+        "eps": "18.731204686985247",
+        "close": "155.5",
+        "total": 50,
+        "seat": "priority",
+        "valuationPoints": 16,
+        "fairValue": "280.97",
+        "upsidePct": "80.69"
+      }
+    },
+    "6213": {
+      "adopted": {
+        "close": "524",
+        "total": 56,
+        "seat": "priority",
+        "valuationPoints": 16,
+        "fairValue": "758.75",
+        "upsidePct": "44.80"
+      },
+      "frozenForecastOnly": {
+        "close": "524",
+        "total": 52,
+        "seat": "priority",
+        "valuationPoints": 12,
+        "fairValue": "689.17",
+        "upsidePct": "31.52"
+      },
+      "supersededTrailing": {
+        "eps": "13.98",
+        "close": "524",
+        "total": 24,
+        "seat": "none",
+        "valuationPoints": -16,
+        "fairValue": "349.50",
+        "upsidePct": "-33.30"
+      },
+      "rebasedOnQ3": {
+        "eps": "31.37041158656595",
+        "close": "524",
+        "total": 56,
+        "seat": "priority",
+        "valuationPoints": 16,
+        "fairValue": "784.26",
+        "upsidePct": "49.67"
+      }
+    }
+  },
+  "sensitivity": {
+    "firstSeatChangeAbove": {
+      "3017": {
+        "close": 3167,
+        "total": 38,
+        "seat": "none",
+        "valuationPoints": 8,
+        "fairValue": "4116.71",
+        "upsidePct": "29.99"
+      },
+      "3231": {
+        "close": 199.5,
+        "total": 46,
+        "seat": "watch",
+        "valuationPoints": 12,
+        "fairValue": "279.03",
+        "upsidePct": "39.87"
+      },
+      "6213": {
+        "close": 584,
+        "total": 48,
+        "seat": "watch",
+        "valuationPoints": 8,
+        "fairValue": "758.75",
+        "upsidePct": "29.92"
+      }
+    },
     "wistronTurnZero": {
       "close": "155.5",
       "total": 40,
       "seat": "watch",
-      "upsidePct": "55.79"
+      "valuationPoints": 16,
+      "fairValue": "279.03",
+      "upsidePct": "79.44"
     },
     "avcTurnHalf": {
       "close": "2545",
-      "total": 40,
+      "total": 56,
+      "seat": "priority",
+      "valuationPoints": 16,
+      "fairValue": "4116.71",
+      "upsidePct": "61.76"
+    },
+    "iteqTurnZero": {
+      "close": "524",
+      "total": 46,
       "seat": "watch",
-      "upsidePct": "7.01"
+      "valuationPoints": 16,
+      "fairValue": "758.75",
+      "upsidePct": "44.80"
     },
     "iteqPriceHalf": {
       "close": "524",
-      "total": 31,
-      "seat": "none",
-      "upsidePct": "-33.30"
+      "total": 63,
+      "seat": "priority",
+      "valuationPoints": 16,
+      "fairValue": "758.75",
+      "upsidePct": "44.80"
     }
   },
   "gate": {

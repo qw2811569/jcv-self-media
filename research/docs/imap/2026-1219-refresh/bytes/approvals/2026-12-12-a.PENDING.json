@@ -1,6 +1,6 @@
 {
   "schema": "imap.approval/v1",
-  "bundleSha256": "1b8c3ed7c5cf3027ddafe510a665f1ae3ac0f25cc9530f98f6bf6831655cb224",
+  "bundleSha256": "13770de867414d12c4c670c47c04f0b4cc419a7f55253c300ae3baf9d5ba7b3f",
   "role": "owner",
   "scope": [
     "directions[code=3231].factors.漲.observedAt",
@@ -19,7 +19,6 @@
     "directions[code=3231].factors.轉.reason",
     "directions[code=3231].factors.轉.sources",
     "directions[code=3231].factors.轉.validUntil",
-    "directions[code=3231].valuation.eps.dilution",
     "directions[code=3231].valuation.eps.note",
     "directions[code=3231].valuation.eps.periodEnd",
     "directions[code=3231].valuation.eps.value",
@@ -46,7 +45,6 @@
     "directions[code=3017].factors.轉.reason",
     "directions[code=3017].factors.轉.sources",
     "directions[code=3017].factors.轉.validUntil",
-    "directions[code=3017].valuation.eps.dilution",
     "directions[code=3017].valuation.eps.note",
     "directions[code=3017].valuation.eps.periodEnd",
     "directions[code=3017].valuation.eps.value",
@@ -70,7 +68,6 @@
     "directions[code=6213].factors.轉.reason",
     "directions[code=6213].factors.轉.sources",
     "directions[code=6213].factors.轉.validUntil",
-    "directions[code=6213].valuation.eps.dilution",
     "directions[code=6213].valuation.eps.note",
     "directions[code=6213].valuation.eps.periodEnd",
     "directions[code=6213].valuation.eps.value",
@@ -95,7 +92,6 @@
     "REFRESH1219-3231-factors.轉.reason",
     "REFRESH1219-3231-factors.轉.sources",
     "REFRESH1219-3231-factors.轉.validUntil",
-    "REFRESH1219-3231-valuation.eps.dilution",
     "REFRESH1219-3231-valuation.eps.note",
     "REFRESH1219-3231-valuation.eps.periodEnd",
     "REFRESH1219-3231-valuation.eps.value",
@@ -122,7 +118,6 @@
     "REFRESH1219-3017-factors.轉.reason",
     "REFRESH1219-3017-factors.轉.sources",
     "REFRESH1219-3017-factors.轉.validUntil",
-    "REFRESH1219-3017-valuation.eps.dilution",
     "REFRESH1219-3017-valuation.eps.note",
     "REFRESH1219-3017-valuation.eps.periodEnd",
     "REFRESH1219-3017-valuation.eps.value",
@@ -146,7 +141,6 @@
     "REFRESH1219-6213-factors.轉.reason",
     "REFRESH1219-6213-factors.轉.sources",
     "REFRESH1219-6213-factors.轉.validUntil",
-    "REFRESH1219-6213-valuation.eps.dilution",
     "REFRESH1219-6213-valuation.eps.note",
     "REFRESH1219-6213-valuation.eps.periodEnd",
     "REFRESH1219-6213-valuation.eps.value",
@@ -168,7 +162,7 @@
   "proposals": [
     {
       "path": "lecture/新手投資講座/industry-map/research/proposals/2026-12-12-a.json",
-      "sha256": "fb351757a7f8d1de62425f3911aaf91de4327c5558bdbbcd94ad0650b6dc5294"
+      "sha256": "ce2ee115f4db2b9853821a929910b2f1a88f03ac759168d2457fffc16a319809"
     }
   ],
   "rubricSha256": "a8dedafa389b69bcbd1ef42ac447cb53c6d47ad6c929b8d7f28a77dddd78e633"

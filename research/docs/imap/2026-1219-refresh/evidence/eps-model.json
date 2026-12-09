@@ -1,0 +1,136 @@
+{
+  "schema": "imap-1219-eps-model/v1",
+  "units": "TWD bn；股數 bn；EPS 為 TWD/share",
+  "rule": "窗口 2026Q3–2027Q2 不變；只把 2026Q3 換成已公布歸母淨利÷原模型股數；2026Q4 起沿用 2026-09-17 凍結的 base 預估",
+  "companies": {
+    "3231": {
+      "window": "2026Q3–2027Q2",
+      "modelFile": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/wistron-forward-model.json",
+      "modelSha256": "5256b241f55094c6a441b8b5220d9178834d75559d10269d06534e3b7e22aa17",
+      "sharesBn": 3.6778612500000003,
+      "frozenQuarters": [
+        {
+          "period": "2026Q3",
+          "revenueBn": 1138.284261,
+          "ownersProfitBn": 15.96880777208724,
+          "eps": 4.341873356991713
+        },
+        {
+          "period": "2026Q4",
+          "revenueBn": 1229.34700188,
+          "ownersProfitBn": 17.246312393854215,
+          "eps": 4.689223225551049
+        },
+        {
+          "period": "2027H1",
+          "revenueBn": 2335.759303572,
+          "ownersProfitBn": 32.76799354832301,
+          "eps": 8.909524128546995
+        }
+      ],
+      "reproducedEps": "17.94062071108976",
+      "q3Actual": {
+        "ownersProfitBn": 18.401661,
+        "revenueBn": 1149.090429,
+        "epsOnModelShares": 5.0033592213409355,
+        "reportedBasicEps": "5.74",
+        "reportedDilutedEps": "5.32",
+        "source": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3231&SYEAR=2026&SSEASON=3&REPORT_ID=C"
+      },
+      "eps": "18.602106575438977",
+      "rebasedEps": "18.731204686985247",
+      "rebasedNote": "敏感度，不進判斷包：Q4 起營收以 Q3 實績為底、照原模型季增；毛利率、費用率、稅率等假設不變",
+      "supersededTrailingEps": "16.15"
+    },
+    "3017": {
+      "window": "2026Q3–2027Q2",
+      "modelFile": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/cooling-common-window.json",
+      "modelSha256": "e2ea9958d939428cc412412929954f3ade1dc3d452a575a7429ca231a9e445a8",
+      "sharesBn": 0.4,
+      "frozenQuarters": [
+        {
+          "period": "2026Q3",
+          "revenueBn": 57.766253664000004,
+          "ownersProfitBn": 10.960872243039098,
+          "eps": 27.402180607597746
+        },
+        {
+          "period": "2026Q4",
+          "revenueBn": 69.3195043968,
+          "ownersProfitBn": 13.667934640430246,
+          "eps": 34.169836601075616
+        },
+        {
+          "period": "2027Q1",
+          "revenueBn": 71.399089528704,
+          "ownersProfitBn": 14.319033855664438,
+          "eps": 35.797584639161094
+        },
+        {
+          "period": "2027Q2",
+          "revenueBn": 74.9690440051392,
+          "ownersProfitBn": 15.338722630234482,
+          "eps": 38.3468065755862
+        }
+      ],
+      "reproducedEps": "135.71640842342066",
+      "q3Actual": {
+        "ownersProfitBn": 11.56376,
+        "revenueBn": 59.089348,
+        "epsOnModelShares": 28.909399999999998,
+        "reportedBasicEps": "29.32",
+        "reportedDilutedEps": "29.09",
+        "source": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3017&SYEAR=2026&SSEASON=3&REPORT_ID=C"
+      },
+      "eps": "137.2236278158229",
+      "rebasedEps": "139.70448700681177",
+      "rebasedNote": "敏感度，不進判斷包：Q4 起營收以 Q3 實績為底、照原模型季增；毛利率、費用率、稅率等假設不變",
+      "supersededTrailingEps": "90.78"
+    },
+    "6213": {
+      "window": "2026Q3–2027Q2",
+      "modelFile": "stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/iteq-common-window.json",
+      "modelSha256": "5bded72278d31c86f3c36c832a79952ae3557466a789d2d99a6c84f0cae31dfe",
+      "sharesBn": 0.363597218,
+      "frozenQuarters": [
+        {
+          "period": "2026Q3",
+          "revenueBn": 14.993208,
+          "ownersProfitBn": 2.0464041877999994,
+          "eps": 5.62821739686688
+        },
+        {
+          "period": "2026Q4",
+          "revenueBn": 17.4880778112,
+          "ownersProfitBn": 2.6247127558780803,
+          "eps": 7.218737179331445
+        },
+        {
+          "period": "2027Q1",
+          "revenueBn": 16.9459473990528,
+          "ownersProfitBn": 2.4997733205028596,
+          "eps": 6.875116741137606
+        },
+        {
+          "period": "2027Q2",
+          "revenueBn": 18.50158537028585,
+          "ownersProfitBn": 2.852364757522423,
+          "eps": 7.844847584951608
+        }
+      ],
+      "reproducedEps": "27.566918902287536",
+      "q3Actual": {
+        "ownersProfitBn": 3.05833,
+        "revenueBn": 15.61742,
+        "epsOnModelShares": 8.411312982048175,
+        "reportedBasicEps": "8.41",
+        "reportedDilutedEps": "8.41",
+        "source": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6213&SYEAR=2026&SSEASON=3&REPORT_ID=C"
+      },
+      "eps": "30.35001448746883",
+      "rebasedEps": "31.37041158656595",
+      "rebasedNote": "敏感度，不進判斷包：Q4 起營收以 Q3 實績為底、照原模型季增；毛利率、費用率、稅率等假設不變",
+      "supersededTrailingEps": "13.98"
+    }
+  }
+}

@@ -93,27 +93,25 @@
         "quality": "research",
         "sources": [
           {
-            "label": "緯創法說簡報（2026-11-11）",
-            "url": "https://mopsov.twse.com.tw/nas/STR/323120261111M003.pdf",
-            "date": "2026-11-11"
+            "label": "wistron-forward-model.json",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/wistron-forward-model.json"
+          },
+          {
+            "label": "latest-comparison.json",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/latest-comparison.json"
           },
           {
             "label": "緯創2026Q3合併財報（MOPS）",
             "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3231&SYEAR=2026&SSEASON=3&REPORT_ID=C"
-          },
-          {
-            "label": "2026-10-09-c判斷包的倍數",
-            "internalRef": "lecture/新手投資講座/industry-map/research/judgment/2026-10-09-c.json"
           }
         ],
         "validUntil": "2027-03-31",
         "legacyBasis": "同窗模型基準價：同窗EPS 17.94 × 15.00倍 ≈ 269.11元；269.11 ÷ 2026-09-18(Fri)收盤 186.50 − 1 ≈ 44.29%",
         "eps": {
-          "value": "16.15",
+          "value": "18.602106575438977",
           "window": "four-quarter",
-          "note": "已公布四季基本EPS：2025Q4 2.61（2025全年9.04－前三季6.43）＋2026前三季13.54＝16.15元。各期以公司當期加權平均股數計，沒有換算成同一股數，也不是稀釋口徑；2026三個單季相加為13.52元。10/9原為2026下半年至2027上半年的模型預估，這次改為已公布實績，兩者不可直接相比。效期是重查點，不是原件寫的期限。",
-          "periodEnd": "2026-09-30",
-          "dilution": "basic"
+          "note": "往後四季2026Q3–2027Q2，窗口、模型與股數同10/9。2026Q3改用已公布歸母淨利184.02億元÷原模型股數36.78億股＝5.00元（原預估4.34元；公司公告基本EPS 5.74、稀釋5.32元，差在股數口徑）。2026Q4–2027Q2沿用2026-09-17凍結的base預估，沒有依Q3實績重估。10/9全預估為17.94元。效期是重查點，不是原件寫的期限。",
+          "periodEnd": "2026-09-30"
         },
         "multiple": {
           "value": "15.0",
@@ -424,26 +422,25 @@
         "quality": "research",
         "sources": [
           {
-            "label": "奇鋐2025年度合併財報（MOPS）",
-            "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3017&SYEAR=2025&SSEASON=4&REPORT_ID=C"
+            "label": "cooling-common-window.json",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/cooling-common-window.json"
+          },
+          {
+            "label": "latest-comparison.json",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/latest-comparison.json"
           },
           {
             "label": "奇鋐2026Q3合併財報（MOPS）",
             "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3017&SYEAR=2026&SSEASON=3&REPORT_ID=C"
-          },
-          {
-            "label": "2026-10-09-c判斷包的倍數",
-            "internalRef": "lecture/新手投資講座/industry-map/research/judgment/2026-10-09-c.json"
           }
         ],
         "validUntil": "2027-03-31",
         "legacyBasis": "同窗模型基準價：同窗EPS 135.72 × 30.00倍 ≈ 4071.49元；4071.49 ÷ 2026-09-18(Fri)收盤 3430.00 − 1 ≈ 18.70%",
         "eps": {
-          "value": "90.78",
+          "value": "137.2236278158229",
           "window": "four-quarter",
-          "note": "已公布四季基本EPS：2025Q4 16.92（2025全年49.17－前三季32.25）＋2026前三季73.86＝90.78元。各期以公司當期加權平均股數計，沒有換算成同一股數，也不是稀釋口徑；2026三個單季相加為73.86元。10/9原為2026下半年至2027上半年的模型預估，這次改為已公布實績，兩者不可直接相比。效期是重查點，不是原件寫的期限。",
-          "periodEnd": "2026-09-30",
-          "dilution": "basic"
+          "note": "往後四季2026Q3–2027Q2，窗口、模型與股數同10/9。2026Q3改用已公布歸母淨利115.64億元÷原模型股數4.00億股＝28.91元（原預估27.40元；公司公告基本EPS 29.32、稀釋29.09元，差在股數口徑）。2026Q4–2027Q2沿用2026-09-17凍結的base預估，沒有依Q3實績重估。10/9全預估為135.72元。效期是重查點，不是原件寫的期限。",
+          "periodEnd": "2026-09-30"
         },
         "multiple": {
           "value": "30",
@@ -727,26 +724,29 @@
         "quality": "research",
         "sources": [
           {
-            "label": "聯茂2025年度合併財報（MOPS）",
-            "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6213&SYEAR=2025&SSEASON=4&REPORT_ID=C"
+            "label": "iteq-common-window.json",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/iteq-common-window.json"
+          },
+          {
+            "label": "latest-comparison.json",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/latest-comparison.json"
+          },
+          {
+            "label": "claude-evidence.json",
+            "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/claude-evidence.json"
           },
           {
             "label": "聯茂2026Q3合併財報（MOPS）",
             "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6213&SYEAR=2026&SSEASON=3&REPORT_ID=C"
-          },
-          {
-            "label": "2026-10-09-c判斷包的倍數",
-            "internalRef": "lecture/新手投資講座/industry-map/research/judgment/2026-10-09-c.json"
           }
         ],
         "validUntil": "2027-03-31",
         "legacyBasis": "同窗模型基準價：同窗EPS 27.57 × 25.00倍 ≈ 689.17元；689.17 ÷ 2026-09-18(Fri)收盤 505.00 − 1 ≈ 36.47%",
         "eps": {
-          "value": "13.98",
+          "value": "30.35001448746883",
           "window": "four-quarter",
-          "note": "已公布四季基本EPS：2025Q4 1.18（2025全年4.16－前三季2.98）＋2026前三季12.80＝13.98元。各期以公司當期加權平均股數計，沒有換算成同一股數，也不是稀釋口徑；2026三個單季相加為12.80元。10/9原為2026下半年至2027上半年的模型預估，這次改為已公布實績，兩者不可直接相比。效期是重查點，不是原件寫的期限。",
-          "periodEnd": "2026-09-30",
-          "dilution": "basic"
+          "note": "往後四季2026Q3–2027Q2，窗口、模型與股數同10/9。2026Q3改用已公布歸母淨利30.58億元÷原模型股數3.64億股＝8.41元（原預估5.63元；公司公告基本EPS 8.41、稀釋8.41元，差在股數口徑）。2026Q4–2027Q2沿用2026-09-17凍結的base預估，沒有依Q3實績重估。10/9全預估為27.57元。效期是重查點，不是原件寫的期限。",
+          "periodEnd": "2026-09-30"
         },
         "multiple": {
           "value": "25",

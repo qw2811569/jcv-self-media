@@ -14,6 +14,8 @@ import json
 from pathlib import Path
 import re
 
+import eps_model
+
 HERE = Path(__file__).resolve().parent
 BASE_SHA = '52f78cfe2105177691e7e1c4b1fed60dd1893e2ed7bcca95fd253ca0ef6c4c9c'
 RUBRIC_SHA = 'a8dedafa389b69bcbd1ef42ac447cb53c6d47ad6c929b8d7f28a77dddd78e633'
@@ -78,40 +80,24 @@ def deck_source(deck):
     return {'label': deck['label'], 'url': deck['url'], 'date': deck['meetingDate']}
 
 
-def trailing_eps(code, facts, decks, spec):
-    """2025Q4 單季（全年減前三季）＋2026 前三季累計；都是公司原申報的基本 EPS。"""
-    q3 = f'{code}-2026Q3'
-    prior, current = (fact(facts, q3, 'basicEps', f'{y}-01-01', f'{y}-09-30') for y in (2025, 2026))
-    if spec['fullYearEpsFrom'] == 'deck':
-        quote = next(q for q in decks[code]['quotes'] if q['page'] == 13 and q['text'].startswith('每股盈餘'))
-        full = Decimal(quote['text'].split()[1])
-    else:
-        full = fact(facts, f'{code}-2025Q4', 'basicEps', '2025-01-01', '2025-12-31')
-    fourth = full - prior
-    singles = [fact(facts, f'{code}-2026Q{n}', 'basicEps', s, e) for n, s, e in
-               ((1, '2026-01-01', '2026-03-31'), (2, '2026-04-01', '2026-06-30'), (3, '2026-07-01', '2026-09-30'))]
-    return dict(total=fourth + current, fullYear=full, priorNine=prior, fourth=fourth, nine=current, singles=singles)
-
-
-def valuation(old, code, facts, decks, spec, inputs):
-    eps = trailing_eps(code, facts, decks, spec)
+def valuation(old, code, facts, model, spec, inputs):
+    """窗口仍是往後四季 2026Q3–2027Q2；只有 2026Q3 由預估換成已公布實績（算法與重算證明在 eps_model.py）。"""
+    actual = model['q3Actual']
+    two = lambda value: format(Decimal(repr(value) if isinstance(value, float) else value).quantize(Decimal('0.01'), ROUND_HALF_UP), 'f')
     new = copy.deepcopy(old)
     new['quality'] = spec['quality']
     new['validUntil'] = inputs['recheck']
-    new['sources'] = ([deck_source(decks[code])] if spec['fullYearEpsFrom'] == 'deck' else [filing_source(code, '2025Q4', facts)]) + [
-        filing_source(code, '2026Q3', facts),
-        {'label': '2026-10-09-c判斷包的倍數', 'internalRef': BASE_PATH}]
-    new['eps'] = {
-        'value': format(eps['total'], 'f'), 'window': inputs['eps']['window'],
-        'note': (f"已公布四季基本EPS：2025Q4 {eps['fourth']}（2025全年{eps['fullYear']}－前三季{eps['priorNine']}）＋2026前三季{eps['nine']}＝{eps['total']}元。"
-                 f"各期以公司當期加權平均股數計，沒有換算成同一股數，也不是稀釋口徑；2026三個單季相加為{sum(eps['singles'])}元。"
-                 '10/9原為2026下半年至2027上半年的模型預估，這次改為已公布實績，兩者不可直接相比。效期是重查點，不是原件寫的期限。'),
-        'periodEnd': inputs['eps']['periodEnd'], 'dilution': 'basic'}
+    new['sources'].append(filing_source(code, '2026Q3', facts))
+    new['eps'].update(
+        value=model['eps'], window=inputs['eps']['window'], periodEnd=inputs['eps']['periodEnd'],
+        note=(f"往後四季2026Q3–2027Q2，窗口、模型與股數同10/9。2026Q3改用已公布歸母淨利{two(actual['ownersProfitBn'] * 10)}億元÷原模型股數{two(model['sharesBn'] * 10)}億股"
+              f"＝{two(actual['epsOnModelShares'])}元（原預估{two(model['frozenQuarters'][0]['eps'])}元；公司公告基本EPS {actual['reportedBasicEps']}、稀釋{actual['reportedDilutedEps']}元，差在股數口徑）。"
+              f"2026Q4–2027Q2沿用2026-09-17凍結的base預估，沒有依Q3實績重估。10/9全預估為{two(model['reproducedEps'])}元。效期是重查點，不是原件寫的期限。"))
     new['multiple'] = {'value': spec['multiple'], 'sourceTier': spec['sourceTier']}
     return new
 
 
-def build_judgment(base_raw, inputs, facts, decks):
+def build_judgment(base_raw, inputs, facts, decks, models):
     require(sha(base_raw) == BASE_SHA, 'base is not the adopted 2026-10-09-c')
     old = json.loads(base_raw)
     require(dump(old) == base_raw, 'base serialization is not reproducible')
@@ -130,7 +116,7 @@ def build_judgment(base_raw, inputs, facts, decks):
         row['factors']['財'] = financial_factor(code, facts)
         for factor in row['factors'].values():
             factor.update(observedAt=inputs['observedAt'], validUntil=inputs['recheck'])
-        row['valuation'] = valuation(row['valuation'], code, facts, decks, spec['估值'], inputs)
+        row['valuation'] = valuation(row['valuation'], code, facts, models[code], spec['估值'], inputs)
     return old, new
 
 
@@ -171,7 +157,8 @@ def build_all(base_raw):
     inputs = load('judgment-inputs.json')
     facts = {row['id']: row for row in load('evidence/financial-facts.json')['originals']}
     decks = {row['code']: row for row in load('evidence/deck-readings.json')['decks']}
-    old, new = build_judgment(base_raw, inputs, facts, decks)
+    models = eps_model.build()['companies']
+    old, new = build_judgment(base_raw, inputs, facts, decks, models)
     ident = inputs['bundleId']
     bundle_raw = dump(new)
     proposals = build_proposals(old, new)
