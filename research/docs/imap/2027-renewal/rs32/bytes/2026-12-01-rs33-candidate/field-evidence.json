@@ -256,14 +256,45 @@
     {
       "code": "3231",
       "pointer": "/directions/0/valuation",
-      "status": "NO_NEW_VALUATION_SOURCE_AS_OF_2026-12-01",
+      "status": "NO_NEW_VALUATION_SOURCE_AS_OF_2026-12-01_OWNER_DIRECTION_20261209_D3B_NONE_FORMAT_ONLY",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "估值原件與同窗模型本輪未重建；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 方向 D3b（RS33-OD-20261209-D3b；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：本期不估，method 由 pe 改 none；觀測日 2026-12-09 是離線盤點確認本輪沒有重建估值原件的查核日，效期 2027-03-31 是重查點，不是估值主張；格式佔位，不是研究結論；真資料補到即以新判斷包覆蓋。",
       "collectionSeedIds": [
         "company-3231"
-      ]
+      ],
+      "methodChange": {
+        "fromMethod": "pe",
+        "toMethod": "none",
+        "ownerDirection": {
+          "id": "RS33-OD-20261209-D3b",
+          "item": "D3b 18 欄估值本期改 none",
+          "choice": "B",
+          "relayedAtTaipei": "2026-12-09（星期三）21:0x",
+          "condition": "本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效",
+          "role": "格式佔位，不是研究結論；真資料補到即以新判斷包覆蓋",
+          "record": {
+            "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-placeholder-direction.json",
+            "sha256": "1d5a35cbf2450ad3c71327c70f29dba40a50d4290cc48f2415ef7c1fc4d1091d",
+            "bytes": 7741
+          }
+        },
+        "note": "舊 EPS、倍數、BVPS 與 legacyBasis 只留在 directions-diff.json 的 from"
+      },
+      "ownerDirection": {
+        "id": "RS33-OD-20261209-D3b",
+        "item": "D3b 18 欄估值本期改 none",
+        "choice": "B",
+        "relayedAtTaipei": "2026-12-09（星期三）21:0x",
+        "condition": "本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效",
+        "role": "格式佔位，不是研究結論；真資料補到即以新判斷包覆蓋",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-placeholder-direction.json",
+          "sha256": "1d5a35cbf2450ad3c71327c70f29dba40a50d4290cc48f2415ef7c1fc4d1091d",
+          "bytes": 7741
+        }
+      }
     },
     {
       "code": "3231",
@@ -469,14 +500,45 @@
     {
       "code": "2345",
       "pointer": "/directions/1/valuation",
-      "status": "NO_NEW_VALUATION_SOURCE_AS_OF_2026-12-01",
+      "status": "NO_NEW_VALUATION_SOURCE_AS_OF_2026-12-01_OWNER_DIRECTION_20261209_D3B_NONE_FORMAT_ONLY",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "估值原件與同窗模型本輪未重建；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 方向 D3b（RS33-OD-20261209-D3b；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：本期不估，method 由 pe 改 none；觀測日 2026-12-09 是離線盤點確認本輪沒有重建估值原件的查核日，效期 2027-03-31 是重查點，不是估值主張；格式佔位，不是研究結論；真資料補到即以新判斷包覆蓋。",
       "collectionSeedIds": [
         "company-2345"
-      ]
+      ],
+      "methodChange": {
+        "fromMethod": "pe",
+        "toMethod": "none",
+        "ownerDirection": {
+          "id": "RS33-OD-20261209-D3b",
+          "item": "D3b 18 欄估值本期改 none",
+          "choice": "B",
+          "relayedAtTaipei": "2026-12-09（星期三）21:0x",
+          "condition": "本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效",
+          "role": "格式佔位，不是研究結論；真資料補到即以新判斷包覆蓋",
+          "record": {
+            "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-placeholder-direction.json",
+            "sha256": "1d5a35cbf2450ad3c71327c70f29dba40a50d4290cc48f2415ef7c1fc4d1091d",
+            "bytes": 7741
+          }
+        },
+        "note": "舊 EPS、倍數、BVPS 與 legacyBasis 只留在 directions-diff.json 的 from"
+      },
+      "ownerDirection": {
+        "id": "RS33-OD-20261209-D3b",
+        "item": "D3b 18 欄估值本期改 none",
+        "choice": "B",
+        "relayedAtTaipei": "2026-12-09（星期三）21:0x",
+        "condition": "本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效",
+        "role": "格式佔位，不是研究結論；真資料補到即以新判斷包覆蓋",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-placeholder-direction.json",
+          "sha256": "1d5a35cbf2450ad3c71327c70f29dba40a50d4290cc48f2415ef7c1fc4d1091d",
+          "bytes": 7741
+        }
+      }
     },
     {
       "code": "2345",
@@ -689,14 +751,45 @@
     {
       "code": "3017",
       "pointer": "/directions/2/valuation",
-      "status": "NO_NEW_VALUATION_SOURCE_AS_OF_2026-12-01",
+      "status": "NO_NEW_VALUATION_SOURCE_AS_OF_2026-12-01_OWNER_DIRECTION_20261209_D3B_NONE_FORMAT_ONLY",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "估值原件與同窗模型本輪未重建；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 方向 D3b（RS33-OD-20261209-D3b；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：本期不估，method 由 pe 改 none；觀測日 2026-12-09 是離線盤點確認本輪沒有重建估值原件的查核日，效期 2027-03-31 是重查點，不是估值主張；格式佔位，不是研究結論；真資料補到即以新判斷包覆蓋。",
       "collectionSeedIds": [
         "company-3017"
-      ]
+      ],
+      "methodChange": {
+        "fromMethod": "pe",
+        "toMethod": "none",
+        "ownerDirection": {
+          "id": "RS33-OD-20261209-D3b",
+          "item": "D3b 18 欄估值本期改 none",
+          "choice": "B",
+          "relayedAtTaipei": "2026-12-09（星期三）21:0x",
+          "condition": "本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效",
+          "role": "格式佔位，不是研究結論；真資料補到即以新判斷包覆蓋",
+          "record": {
+            "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-placeholder-direction.json",
+            "sha256": "1d5a35cbf2450ad3c71327c70f29dba40a50d4290cc48f2415ef7c1fc4d1091d",
+            "bytes": 7741
+          }
+        },
+        "note": "舊 EPS、倍數、BVPS 與 legacyBasis 只留在 directions-diff.json 的 from"
+      },
+      "ownerDirection": {
+        "id": "RS33-OD-20261209-D3b",
+        "item": "D3b 18 欄估值本期改 none",
+        "choice": "B",
+        "relayedAtTaipei": "2026-12-09（星期三）21:0x",
+        "condition": "本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效",
+        "role": "格式佔位，不是研究結論；真資料補到即以新判斷包覆蓋",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-placeholder-direction.json",
+          "sha256": "1d5a35cbf2450ad3c71327c70f29dba40a50d4290cc48f2415ef7c1fc4d1091d",
+          "bytes": 7741
+        }
+      }
     },
     {
       "code": "3017",
@@ -960,14 +1053,45 @@
     {
       "code": "2344",
       "pointer": "/directions/3/valuation",
-      "status": "NO_NEW_VALUATION_SOURCE_AS_OF_2026-12-01",
+      "status": "NO_NEW_VALUATION_SOURCE_AS_OF_2026-12-01_OWNER_DIRECTION_20261209_D3B_NONE_FORMAT_ONLY",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "估值原件與同窗模型本輪未重建；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 方向 D3b（RS33-OD-20261209-D3b；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：本期不估，method 由 pe 改 none；觀測日 2026-12-09 是離線盤點確認本輪沒有重建估值原件的查核日，效期 2027-03-31 是重查點，不是估值主張；格式佔位，不是研究結論；真資料補到即以新判斷包覆蓋。",
       "collectionSeedIds": [
         "company-2344"
-      ]
+      ],
+      "methodChange": {
+        "fromMethod": "pe",
+        "toMethod": "none",
+        "ownerDirection": {
+          "id": "RS33-OD-20261209-D3b",
+          "item": "D3b 18 欄估值本期改 none",
+          "choice": "B",
+          "relayedAtTaipei": "2026-12-09（星期三）21:0x",
+          "condition": "本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效",
+          "role": "格式佔位，不是研究結論；真資料補到即以新判斷包覆蓋",
+          "record": {
+            "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-placeholder-direction.json",
+            "sha256": "1d5a35cbf2450ad3c71327c70f29dba40a50d4290cc48f2415ef7c1fc4d1091d",
+            "bytes": 7741
+          }
+        },
+        "note": "舊 EPS、倍數、BVPS 與 legacyBasis 只留在 directions-diff.json 的 from"
+      },
+      "ownerDirection": {
+        "id": "RS33-OD-20261209-D3b",
+        "item": "D3b 18 欄估值本期改 none",
+        "choice": "B",
+        "relayedAtTaipei": "2026-12-09（星期三）21:0x",
+        "condition": "本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效",
+        "role": "格式佔位，不是研究結論；真資料補到即以新判斷包覆蓋",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-placeholder-direction.json",
+          "sha256": "1d5a35cbf2450ad3c71327c70f29dba40a50d4290cc48f2415ef7c1fc4d1091d",
+          "bytes": 7741
+        }
+      }
     },
     {
       "code": "2344",
@@ -1187,14 +1311,45 @@
     {
       "code": "6213",
       "pointer": "/directions/4/valuation",
-      "status": "NO_NEW_VALUATION_SOURCE_AS_OF_2026-12-01",
+      "status": "NO_NEW_VALUATION_SOURCE_AS_OF_2026-12-01_OWNER_DIRECTION_20261209_D3B_NONE_FORMAT_ONLY",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "估值原件與同窗模型本輪未重建；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 方向 D3b（RS33-OD-20261209-D3b；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：本期不估，method 由 pe 改 none；觀測日 2026-12-09 是離線盤點確認本輪沒有重建估值原件的查核日，效期 2027-03-31 是重查點，不是估值主張；格式佔位，不是研究結論；真資料補到即以新判斷包覆蓋。",
       "collectionSeedIds": [
         "company-6213"
-      ]
+      ],
+      "methodChange": {
+        "fromMethod": "pe",
+        "toMethod": "none",
+        "ownerDirection": {
+          "id": "RS33-OD-20261209-D3b",
+          "item": "D3b 18 欄估值本期改 none",
+          "choice": "B",
+          "relayedAtTaipei": "2026-12-09（星期三）21:0x",
+          "condition": "本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效",
+          "role": "格式佔位，不是研究結論；真資料補到即以新判斷包覆蓋",
+          "record": {
+            "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-placeholder-direction.json",
+            "sha256": "1d5a35cbf2450ad3c71327c70f29dba40a50d4290cc48f2415ef7c1fc4d1091d",
+            "bytes": 7741
+          }
+        },
+        "note": "舊 EPS、倍數、BVPS 與 legacyBasis 只留在 directions-diff.json 的 from"
+      },
+      "ownerDirection": {
+        "id": "RS33-OD-20261209-D3b",
+        "item": "D3b 18 欄估值本期改 none",
+        "choice": "B",
+        "relayedAtTaipei": "2026-12-09（星期三）21:0x",
+        "condition": "本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效",
+        "role": "格式佔位，不是研究結論；真資料補到即以新判斷包覆蓋",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-placeholder-direction.json",
+          "sha256": "1d5a35cbf2450ad3c71327c70f29dba40a50d4290cc48f2415ef7c1fc4d1091d",
+          "bytes": 7741
+        }
+      }
     },
     {
       "code": "6213",
@@ -1400,14 +1555,45 @@
     {
       "code": "6442",
       "pointer": "/directions/5/valuation",
-      "status": "NO_NEW_VALUATION_SOURCE_AS_OF_2026-12-01",
+      "status": "NO_NEW_VALUATION_SOURCE_AS_OF_2026-12-01_OWNER_DIRECTION_20261209_D3B_NONE_FORMAT_ONLY",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "估值原件與同窗模型本輪未重建；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 方向 D3b（RS33-OD-20261209-D3b；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：本期不估，method 由 pe 改 none；觀測日 2026-12-09 是離線盤點確認本輪沒有重建估值原件的查核日，效期 2027-03-31 是重查點，不是估值主張；格式佔位，不是研究結論；真資料補到即以新判斷包覆蓋。",
       "collectionSeedIds": [
         "company-6442"
-      ]
+      ],
+      "methodChange": {
+        "fromMethod": "pe",
+        "toMethod": "none",
+        "ownerDirection": {
+          "id": "RS33-OD-20261209-D3b",
+          "item": "D3b 18 欄估值本期改 none",
+          "choice": "B",
+          "relayedAtTaipei": "2026-12-09（星期三）21:0x",
+          "condition": "本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效",
+          "role": "格式佔位，不是研究結論；真資料補到即以新判斷包覆蓋",
+          "record": {
+            "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-placeholder-direction.json",
+            "sha256": "1d5a35cbf2450ad3c71327c70f29dba40a50d4290cc48f2415ef7c1fc4d1091d",
+            "bytes": 7741
+          }
+        },
+        "note": "舊 EPS、倍數、BVPS 與 legacyBasis 只留在 directions-diff.json 的 from"
+      },
+      "ownerDirection": {
+        "id": "RS33-OD-20261209-D3b",
+        "item": "D3b 18 欄估值本期改 none",
+        "choice": "B",
+        "relayedAtTaipei": "2026-12-09（星期三）21:0x",
+        "condition": "本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效",
+        "role": "格式佔位，不是研究結論；真資料補到即以新判斷包覆蓋",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-placeholder-direction.json",
+          "sha256": "1d5a35cbf2450ad3c71327c70f29dba40a50d4290cc48f2415ef7c1fc4d1091d",
+          "bytes": 7741
+        }
+      }
     },
     {
       "code": "6442",
@@ -1641,14 +1827,45 @@
     {
       "code": "3661",
       "pointer": "/directions/6/valuation",
-      "status": "NO_NEW_VALUATION_SOURCE_AS_OF_2026-12-01",
+      "status": "NO_NEW_VALUATION_SOURCE_AS_OF_2026-12-01_OWNER_DIRECTION_20261209_D3B_NONE_FORMAT_ONLY",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "估值原件與同窗模型本輪未重建；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 方向 D3b（RS33-OD-20261209-D3b；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：本期不估，method 由 pe 改 none；觀測日 2026-12-09 是離線盤點確認本輪沒有重建估值原件的查核日，效期 2027-03-31 是重查點，不是估值主張；格式佔位，不是研究結論；真資料補到即以新判斷包覆蓋。",
       "collectionSeedIds": [
         "company-3661"
-      ]
+      ],
+      "methodChange": {
+        "fromMethod": "pe",
+        "toMethod": "none",
+        "ownerDirection": {
+          "id": "RS33-OD-20261209-D3b",
+          "item": "D3b 18 欄估值本期改 none",
+          "choice": "B",
+          "relayedAtTaipei": "2026-12-09（星期三）21:0x",
+          "condition": "本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效",
+          "role": "格式佔位，不是研究結論；真資料補到即以新判斷包覆蓋",
+          "record": {
+            "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-placeholder-direction.json",
+            "sha256": "1d5a35cbf2450ad3c71327c70f29dba40a50d4290cc48f2415ef7c1fc4d1091d",
+            "bytes": 7741
+          }
+        },
+        "note": "舊 EPS、倍數、BVPS 與 legacyBasis 只留在 directions-diff.json 的 from"
+      },
+      "ownerDirection": {
+        "id": "RS33-OD-20261209-D3b",
+        "item": "D3b 18 欄估值本期改 none",
+        "choice": "B",
+        "relayedAtTaipei": "2026-12-09（星期三）21:0x",
+        "condition": "本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效",
+        "role": "格式佔位，不是研究結論；真資料補到即以新判斷包覆蓋",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-placeholder-direction.json",
+          "sha256": "1d5a35cbf2450ad3c71327c70f29dba40a50d4290cc48f2415ef7c1fc4d1091d",
+          "bytes": 7741
+        }
+      }
     },
     {
       "code": "3661",
@@ -1861,14 +2078,45 @@
     {
       "code": "6781",
       "pointer": "/directions/7/valuation",
-      "status": "NO_NEW_VALUATION_SOURCE_AS_OF_2026-12-01",
+      "status": "NO_NEW_VALUATION_SOURCE_AS_OF_2026-12-01_OWNER_DIRECTION_20261209_D3B_NONE_FORMAT_ONLY",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "估值原件與同窗模型本輪未重建；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 方向 D3b（RS33-OD-20261209-D3b；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：本期不估，method 由 pe 改 none；觀測日 2026-12-09 是離線盤點確認本輪沒有重建估值原件的查核日，效期 2027-03-31 是重查點，不是估值主張；格式佔位，不是研究結論；真資料補到即以新判斷包覆蓋。",
       "collectionSeedIds": [
         "company-6781"
-      ]
+      ],
+      "methodChange": {
+        "fromMethod": "pe",
+        "toMethod": "none",
+        "ownerDirection": {
+          "id": "RS33-OD-20261209-D3b",
+          "item": "D3b 18 欄估值本期改 none",
+          "choice": "B",
+          "relayedAtTaipei": "2026-12-09（星期三）21:0x",
+          "condition": "本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效",
+          "role": "格式佔位，不是研究結論；真資料補到即以新判斷包覆蓋",
+          "record": {
+            "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-placeholder-direction.json",
+            "sha256": "1d5a35cbf2450ad3c71327c70f29dba40a50d4290cc48f2415ef7c1fc4d1091d",
+            "bytes": 7741
+          }
+        },
+        "note": "舊 EPS、倍數、BVPS 與 legacyBasis 只留在 directions-diff.json 的 from"
+      },
+      "ownerDirection": {
+        "id": "RS33-OD-20261209-D3b",
+        "item": "D3b 18 欄估值本期改 none",
+        "choice": "B",
+        "relayedAtTaipei": "2026-12-09（星期三）21:0x",
+        "condition": "本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效",
+        "role": "格式佔位，不是研究結論；真資料補到即以新判斷包覆蓋",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-placeholder-direction.json",
+          "sha256": "1d5a35cbf2450ad3c71327c70f29dba40a50d4290cc48f2415ef7c1fc4d1091d",
+          "bytes": 7741
+        }
+      }
     },
     {
       "code": "6781",
@@ -2120,14 +2368,45 @@
     {
       "code": "1560",
       "pointer": "/directions/8/valuation",
-      "status": "NO_NEW_VALUATION_SOURCE_AS_OF_2026-12-01",
+      "status": "NO_NEW_VALUATION_SOURCE_AS_OF_2026-12-01_OWNER_DIRECTION_20261209_D3B_NONE_FORMAT_ONLY",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "估值原件與同窗模型本輪未重建；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 方向 D3b（RS33-OD-20261209-D3b；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：本期不估，method 由 pe 改 none；觀測日 2026-12-09 是離線盤點確認本輪沒有重建估值原件的查核日，效期 2027-03-31 是重查點，不是估值主張；格式佔位，不是研究結論；真資料補到即以新判斷包覆蓋。",
       "collectionSeedIds": [
         "company-1560"
-      ]
+      ],
+      "methodChange": {
+        "fromMethod": "pe",
+        "toMethod": "none",
+        "ownerDirection": {
+          "id": "RS33-OD-20261209-D3b",
+          "item": "D3b 18 欄估值本期改 none",
+          "choice": "B",
+          "relayedAtTaipei": "2026-12-09（星期三）21:0x",
+          "condition": "本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效",
+          "role": "格式佔位，不是研究結論；真資料補到即以新判斷包覆蓋",
+          "record": {
+            "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-placeholder-direction.json",
+            "sha256": "1d5a35cbf2450ad3c71327c70f29dba40a50d4290cc48f2415ef7c1fc4d1091d",
+            "bytes": 7741
+          }
+        },
+        "note": "舊 EPS、倍數、BVPS 與 legacyBasis 只留在 directions-diff.json 的 from"
+      },
+      "ownerDirection": {
+        "id": "RS33-OD-20261209-D3b",
+        "item": "D3b 18 欄估值本期改 none",
+        "choice": "B",
+        "relayedAtTaipei": "2026-12-09（星期三）21:0x",
+        "condition": "本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效",
+        "role": "格式佔位，不是研究結論；真資料補到即以新判斷包覆蓋",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-placeholder-direction.json",
+          "sha256": "1d5a35cbf2450ad3c71327c70f29dba40a50d4290cc48f2415ef7c1fc4d1091d",
+          "bytes": 7741
+        }
+      }
     },
     {
       "code": "1560",
@@ -2360,14 +2639,45 @@
     {
       "code": "2330",
       "pointer": "/directions/9/valuation",
-      "status": "NO_NEW_VALUATION_SOURCE_AS_OF_2026-12-01",
+      "status": "NO_NEW_VALUATION_SOURCE_AS_OF_2026-12-01_OWNER_DIRECTION_20261209_D3B_NONE_FORMAT_ONLY",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "估值原件與同窗模型本輪未重建；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 方向 D3b（RS33-OD-20261209-D3b；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：本期不估，method 由 pe 改 none；觀測日 2026-12-09 是離線盤點確認本輪沒有重建估值原件的查核日，效期 2027-03-31 是重查點，不是估值主張；格式佔位，不是研究結論；真資料補到即以新判斷包覆蓋。",
       "collectionSeedIds": [
         "company-2330"
-      ]
+      ],
+      "methodChange": {
+        "fromMethod": "pe",
+        "toMethod": "none",
+        "ownerDirection": {
+          "id": "RS33-OD-20261209-D3b",
+          "item": "D3b 18 欄估值本期改 none",
+          "choice": "B",
+          "relayedAtTaipei": "2026-12-09（星期三）21:0x",
+          "condition": "本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效",
+          "role": "格式佔位，不是研究結論；真資料補到即以新判斷包覆蓋",
+          "record": {
+            "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-placeholder-direction.json",
+            "sha256": "1d5a35cbf2450ad3c71327c70f29dba40a50d4290cc48f2415ef7c1fc4d1091d",
+            "bytes": 7741
+          }
+        },
+        "note": "舊 EPS、倍數、BVPS 與 legacyBasis 只留在 directions-diff.json 的 from"
+      },
+      "ownerDirection": {
+        "id": "RS33-OD-20261209-D3b",
+        "item": "D3b 18 欄估值本期改 none",
+        "choice": "B",
+        "relayedAtTaipei": "2026-12-09（星期三）21:0x",
+        "condition": "本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效",
+        "role": "格式佔位，不是研究結論；真資料補到即以新判斷包覆蓋",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-placeholder-direction.json",
+          "sha256": "1d5a35cbf2450ad3c71327c70f29dba40a50d4290cc48f2415ef7c1fc4d1091d",
+          "bytes": 7741
+        }
+      }
     },
     {
       "code": "2330",
@@ -2580,14 +2890,45 @@
     {
       "code": "3037",
       "pointer": "/directions/10/valuation",
-      "status": "NO_NEW_VALUATION_SOURCE_AS_OF_2026-12-01",
+      "status": "NO_NEW_VALUATION_SOURCE_AS_OF_2026-12-01_OWNER_DIRECTION_20261209_D3B_NONE_FORMAT_ONLY",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "估值原件與同窗模型本輪未重建；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 方向 D3b（RS33-OD-20261209-D3b；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：本期不估，method 由 pe 改 none；觀測日 2026-12-09 是離線盤點確認本輪沒有重建估值原件的查核日，效期 2027-03-31 是重查點，不是估值主張；格式佔位，不是研究結論；真資料補到即以新判斷包覆蓋。",
       "collectionSeedIds": [
         "company-3037"
-      ]
+      ],
+      "methodChange": {
+        "fromMethod": "pe",
+        "toMethod": "none",
+        "ownerDirection": {
+          "id": "RS33-OD-20261209-D3b",
+          "item": "D3b 18 欄估值本期改 none",
+          "choice": "B",
+          "relayedAtTaipei": "2026-12-09（星期三）21:0x",
+          "condition": "本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效",
+          "role": "格式佔位，不是研究結論；真資料補到即以新判斷包覆蓋",
+          "record": {
+            "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-placeholder-direction.json",
+            "sha256": "1d5a35cbf2450ad3c71327c70f29dba40a50d4290cc48f2415ef7c1fc4d1091d",
+            "bytes": 7741
+          }
+        },
+        "note": "舊 EPS、倍數、BVPS 與 legacyBasis 只留在 directions-diff.json 的 from"
+      },
+      "ownerDirection": {
+        "id": "RS33-OD-20261209-D3b",
+        "item": "D3b 18 欄估值本期改 none",
+        "choice": "B",
+        "relayedAtTaipei": "2026-12-09（星期三）21:0x",
+        "condition": "本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效",
+        "role": "格式佔位，不是研究結論；真資料補到即以新判斷包覆蓋",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-placeholder-direction.json",
+          "sha256": "1d5a35cbf2450ad3c71327c70f29dba40a50d4290cc48f2415ef7c1fc4d1091d",
+          "bytes": 7741
+        }
+      }
     },
     {
       "code": "3037",
@@ -2806,14 +3147,45 @@
     {
       "code": "1519",
       "pointer": "/directions/11/valuation",
-      "status": "NO_NEW_VALUATION_SOURCE_AS_OF_2026-12-01",
+      "status": "NO_NEW_VALUATION_SOURCE_AS_OF_2026-12-01_OWNER_DIRECTION_20261209_D3B_NONE_FORMAT_ONLY",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "估值原件與同窗模型本輪未重建；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 方向 D3b（RS33-OD-20261209-D3b；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：本期不估，method 由 pe 改 none；觀測日 2026-12-09 是離線盤點確認本輪沒有重建估值原件的查核日，效期 2027-03-31 是重查點，不是估值主張；格式佔位，不是研究結論；真資料補到即以新判斷包覆蓋。",
       "collectionSeedIds": [
         "company-1519"
-      ]
+      ],
+      "methodChange": {
+        "fromMethod": "pe",
+        "toMethod": "none",
+        "ownerDirection": {
+          "id": "RS33-OD-20261209-D3b",
+          "item": "D3b 18 欄估值本期改 none",
+          "choice": "B",
+          "relayedAtTaipei": "2026-12-09（星期三）21:0x",
+          "condition": "本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效",
+          "role": "格式佔位，不是研究結論；真資料補到即以新判斷包覆蓋",
+          "record": {
+            "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-placeholder-direction.json",
+            "sha256": "1d5a35cbf2450ad3c71327c70f29dba40a50d4290cc48f2415ef7c1fc4d1091d",
+            "bytes": 7741
+          }
+        },
+        "note": "舊 EPS、倍數、BVPS 與 legacyBasis 只留在 directions-diff.json 的 from"
+      },
+      "ownerDirection": {
+        "id": "RS33-OD-20261209-D3b",
+        "item": "D3b 18 欄估值本期改 none",
+        "choice": "B",
+        "relayedAtTaipei": "2026-12-09（星期三）21:0x",
+        "condition": "本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效",
+        "role": "格式佔位，不是研究結論；真資料補到即以新判斷包覆蓋",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-placeholder-direction.json",
+          "sha256": "1d5a35cbf2450ad3c71327c70f29dba40a50d4290cc48f2415ef7c1fc4d1091d",
+          "bytes": 7741
+        }
+      }
     },
     {
       "code": "1519",
@@ -3019,14 +3391,45 @@
     {
       "code": "2404",
       "pointer": "/directions/12/valuation",
-      "status": "NO_NEW_VALUATION_SOURCE_AS_OF_2026-12-01",
+      "status": "NO_NEW_VALUATION_SOURCE_AS_OF_2026-12-01_OWNER_DIRECTION_20261209_D3B_NONE_FORMAT_ONLY",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "估值原件與同窗模型本輪未重建；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 方向 D3b（RS33-OD-20261209-D3b；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：本期不估，method 由 pe 改 none；觀測日 2026-12-09 是離線盤點確認本輪沒有重建估值原件的查核日，效期 2027-03-31 是重查點，不是估值主張；格式佔位，不是研究結論；真資料補到即以新判斷包覆蓋。",
       "collectionSeedIds": [
         "company-2404"
-      ]
+      ],
+      "methodChange": {
+        "fromMethod": "pe",
+        "toMethod": "none",
+        "ownerDirection": {
+          "id": "RS33-OD-20261209-D3b",
+          "item": "D3b 18 欄估值本期改 none",
+          "choice": "B",
+          "relayedAtTaipei": "2026-12-09（星期三）21:0x",
+          "condition": "本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效",
+          "role": "格式佔位，不是研究結論；真資料補到即以新判斷包覆蓋",
+          "record": {
+            "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-placeholder-direction.json",
+            "sha256": "1d5a35cbf2450ad3c71327c70f29dba40a50d4290cc48f2415ef7c1fc4d1091d",
+            "bytes": 7741
+          }
+        },
+        "note": "舊 EPS、倍數、BVPS 與 legacyBasis 只留在 directions-diff.json 的 from"
+      },
+      "ownerDirection": {
+        "id": "RS33-OD-20261209-D3b",
+        "item": "D3b 18 欄估值本期改 none",
+        "choice": "B",
+        "relayedAtTaipei": "2026-12-09（星期三）21:0x",
+        "condition": "本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效",
+        "role": "格式佔位，不是研究結論；真資料補到即以新判斷包覆蓋",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-placeholder-direction.json",
+          "sha256": "1d5a35cbf2450ad3c71327c70f29dba40a50d4290cc48f2415ef7c1fc4d1091d",
+          "bytes": 7741
+        }
+      }
     },
     {
       "code": "2404",
@@ -3246,14 +3649,45 @@
     {
       "code": "2327",
       "pointer": "/directions/13/valuation",
-      "status": "NO_NEW_VALUATION_SOURCE_AS_OF_2026-12-01",
+      "status": "NO_NEW_VALUATION_SOURCE_AS_OF_2026-12-01_OWNER_DIRECTION_20261209_D3B_NONE_FORMAT_ONLY",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "估值原件與同窗模型本輪未重建；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 方向 D3b（RS33-OD-20261209-D3b；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：本期不估，method 由 pe 改 none；觀測日 2026-12-09 是離線盤點確認本輪沒有重建估值原件的查核日，效期 2027-03-31 是重查點，不是估值主張；格式佔位，不是研究結論；真資料補到即以新判斷包覆蓋。",
       "collectionSeedIds": [
         "company-2327"
-      ]
+      ],
+      "methodChange": {
+        "fromMethod": "pe",
+        "toMethod": "none",
+        "ownerDirection": {
+          "id": "RS33-OD-20261209-D3b",
+          "item": "D3b 18 欄估值本期改 none",
+          "choice": "B",
+          "relayedAtTaipei": "2026-12-09（星期三）21:0x",
+          "condition": "本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效",
+          "role": "格式佔位，不是研究結論；真資料補到即以新判斷包覆蓋",
+          "record": {
+            "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-placeholder-direction.json",
+            "sha256": "1d5a35cbf2450ad3c71327c70f29dba40a50d4290cc48f2415ef7c1fc4d1091d",
+            "bytes": 7741
+          }
+        },
+        "note": "舊 EPS、倍數、BVPS 與 legacyBasis 只留在 directions-diff.json 的 from"
+      },
+      "ownerDirection": {
+        "id": "RS33-OD-20261209-D3b",
+        "item": "D3b 18 欄估值本期改 none",
+        "choice": "B",
+        "relayedAtTaipei": "2026-12-09（星期三）21:0x",
+        "condition": "本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效",
+        "role": "格式佔位，不是研究結論；真資料補到即以新判斷包覆蓋",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-placeholder-direction.json",
+          "sha256": "1d5a35cbf2450ad3c71327c70f29dba40a50d4290cc48f2415ef7c1fc4d1091d",
+          "bytes": 7741
+        }
+      }
     },
     {
       "code": "2327",
@@ -3506,14 +3940,45 @@
     {
       "code": "6446",
       "pointer": "/directions/14/valuation",
-      "status": "NO_NEW_VALUATION_SOURCE_AS_OF_2026-12-01",
+      "status": "NO_NEW_VALUATION_SOURCE_AS_OF_2026-12-01_OWNER_DIRECTION_20261209_D3B_NONE_FORMAT_ONLY",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "估值原件與同窗模型本輪未重建；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 方向 D3b（RS33-OD-20261209-D3b；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：本期不估，method 由 pe 改 none；觀測日 2026-12-09 是離線盤點確認本輪沒有重建估值原件的查核日，效期 2027-03-31 是重查點，不是估值主張；格式佔位，不是研究結論；真資料補到即以新判斷包覆蓋。",
       "collectionSeedIds": [
         "company-6446"
-      ]
+      ],
+      "methodChange": {
+        "fromMethod": "pe",
+        "toMethod": "none",
+        "ownerDirection": {
+          "id": "RS33-OD-20261209-D3b",
+          "item": "D3b 18 欄估值本期改 none",
+          "choice": "B",
+          "relayedAtTaipei": "2026-12-09（星期三）21:0x",
+          "condition": "本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效",
+          "role": "格式佔位，不是研究結論；真資料補到即以新判斷包覆蓋",
+          "record": {
+            "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-placeholder-direction.json",
+            "sha256": "1d5a35cbf2450ad3c71327c70f29dba40a50d4290cc48f2415ef7c1fc4d1091d",
+            "bytes": 7741
+          }
+        },
+        "note": "舊 EPS、倍數、BVPS 與 legacyBasis 只留在 directions-diff.json 的 from"
+      },
+      "ownerDirection": {
+        "id": "RS33-OD-20261209-D3b",
+        "item": "D3b 18 欄估值本期改 none",
+        "choice": "B",
+        "relayedAtTaipei": "2026-12-09（星期三）21:0x",
+        "condition": "本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效",
+        "role": "格式佔位，不是研究結論；真資料補到即以新判斷包覆蓋",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-placeholder-direction.json",
+          "sha256": "1d5a35cbf2450ad3c71327c70f29dba40a50d4290cc48f2415ef7c1fc4d1091d",
+          "bytes": 7741
+        }
+      }
     },
     {
       "code": "6446",
@@ -3738,14 +4203,45 @@
     {
       "code": "2883",
       "pointer": "/directions/15/valuation",
-      "status": "NO_NEW_VALUATION_SOURCE_AS_OF_2026-12-01",
+      "status": "NO_NEW_VALUATION_SOURCE_AS_OF_2026-12-01_OWNER_DIRECTION_20261209_D3B_NONE_FORMAT_ONLY",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "估值原件與同窗模型本輪未重建；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 方向 D3b（RS33-OD-20261209-D3b；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：本期不估，method 由 pb 改 none；觀測日 2026-12-09 是離線盤點確認本輪沒有重建估值原件的查核日，效期 2027-03-31 是重查點，不是估值主張；格式佔位，不是研究結論；真資料補到即以新判斷包覆蓋。",
       "collectionSeedIds": [
         "company-2883"
-      ]
+      ],
+      "methodChange": {
+        "fromMethod": "pb",
+        "toMethod": "none",
+        "ownerDirection": {
+          "id": "RS33-OD-20261209-D3b",
+          "item": "D3b 18 欄估值本期改 none",
+          "choice": "B",
+          "relayedAtTaipei": "2026-12-09（星期三）21:0x",
+          "condition": "本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效",
+          "role": "格式佔位，不是研究結論；真資料補到即以新判斷包覆蓋",
+          "record": {
+            "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-placeholder-direction.json",
+            "sha256": "1d5a35cbf2450ad3c71327c70f29dba40a50d4290cc48f2415ef7c1fc4d1091d",
+            "bytes": 7741
+          }
+        },
+        "note": "舊 EPS、倍數、BVPS 與 legacyBasis 只留在 directions-diff.json 的 from"
+      },
+      "ownerDirection": {
+        "id": "RS33-OD-20261209-D3b",
+        "item": "D3b 18 欄估值本期改 none",
+        "choice": "B",
+        "relayedAtTaipei": "2026-12-09（星期三）21:0x",
+        "condition": "本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效",
+        "role": "格式佔位，不是研究結論；真資料補到即以新判斷包覆蓋",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-placeholder-direction.json",
+          "sha256": "1d5a35cbf2450ad3c71327c70f29dba40a50d4290cc48f2415ef7c1fc4d1091d",
+          "bytes": 7741
+        }
+      }
     },
     {
       "code": "2883",
@@ -3951,14 +4447,45 @@
     {
       "code": "3029",
       "pointer": "/directions/16/valuation",
-      "status": "NO_NEW_VALUATION_SOURCE_AS_OF_2026-12-01",
+      "status": "NO_NEW_VALUATION_SOURCE_AS_OF_2026-12-01_OWNER_DIRECTION_20261209_D3B_NONE_FORMAT_ONLY",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "估值原件與同窗模型本輪未重建；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 方向 D3b（RS33-OD-20261209-D3b；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：本期不估，method 由 pe 改 none；觀測日 2026-12-09 是離線盤點確認本輪沒有重建估值原件的查核日，效期 2027-03-31 是重查點，不是估值主張；格式佔位，不是研究結論；真資料補到即以新判斷包覆蓋。",
       "collectionSeedIds": [
         "company-3029"
-      ]
+      ],
+      "methodChange": {
+        "fromMethod": "pe",
+        "toMethod": "none",
+        "ownerDirection": {
+          "id": "RS33-OD-20261209-D3b",
+          "item": "D3b 18 欄估值本期改 none",
+          "choice": "B",
+          "relayedAtTaipei": "2026-12-09（星期三）21:0x",
+          "condition": "本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效",
+          "role": "格式佔位，不是研究結論；真資料補到即以新判斷包覆蓋",
+          "record": {
+            "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-placeholder-direction.json",
+            "sha256": "1d5a35cbf2450ad3c71327c70f29dba40a50d4290cc48f2415ef7c1fc4d1091d",
+            "bytes": 7741
+          }
+        },
+        "note": "舊 EPS、倍數、BVPS 與 legacyBasis 只留在 directions-diff.json 的 from"
+      },
+      "ownerDirection": {
+        "id": "RS33-OD-20261209-D3b",
+        "item": "D3b 18 欄估值本期改 none",
+        "choice": "B",
+        "relayedAtTaipei": "2026-12-09（星期三）21:0x",
+        "condition": "本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效",
+        "role": "格式佔位，不是研究結論；真資料補到即以新判斷包覆蓋",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-placeholder-direction.json",
+          "sha256": "1d5a35cbf2450ad3c71327c70f29dba40a50d4290cc48f2415ef7c1fc4d1091d",
+          "bytes": 7741
+        }
+      }
     },
     {
       "code": "3029",
@@ -4171,14 +4698,45 @@
     {
       "code": "6782",
       "pointer": "/directions/17/valuation",
-      "status": "NO_NEW_VALUATION_SOURCE_AS_OF_2026-12-01",
+      "status": "NO_NEW_VALUATION_SOURCE_AS_OF_2026-12-01_OWNER_DIRECTION_20261209_D3B_NONE_FORMAT_ONLY",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "估值原件與同窗模型本輪未重建；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 方向 D3b（RS33-OD-20261209-D3b；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：本期不估，method 由 conditional 改 none；觀測日 2026-12-09 是離線盤點確認本輪沒有重建估值原件的查核日，效期 2027-03-31 是重查點，不是估值主張；格式佔位，不是研究結論；真資料補到即以新判斷包覆蓋。",
       "collectionSeedIds": [
         "company-6782"
-      ]
+      ],
+      "methodChange": {
+        "fromMethod": "conditional",
+        "toMethod": "none",
+        "ownerDirection": {
+          "id": "RS33-OD-20261209-D3b",
+          "item": "D3b 18 欄估值本期改 none",
+          "choice": "B",
+          "relayedAtTaipei": "2026-12-09（星期三）21:0x",
+          "condition": "本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效",
+          "role": "格式佔位，不是研究結論；真資料補到即以新判斷包覆蓋",
+          "record": {
+            "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-placeholder-direction.json",
+            "sha256": "1d5a35cbf2450ad3c71327c70f29dba40a50d4290cc48f2415ef7c1fc4d1091d",
+            "bytes": 7741
+          }
+        },
+        "note": "舊 EPS、倍數、BVPS 與 legacyBasis 只留在 directions-diff.json 的 from"
+      },
+      "ownerDirection": {
+        "id": "RS33-OD-20261209-D3b",
+        "item": "D3b 18 欄估值本期改 none",
+        "choice": "B",
+        "relayedAtTaipei": "2026-12-09（星期三）21:0x",
+        "condition": "本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效",
+        "role": "格式佔位，不是研究結論；真資料補到即以新判斷包覆蓋",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-placeholder-direction.json",
+          "sha256": "1d5a35cbf2450ad3c71327c70f29dba40a50d4290cc48f2415ef7c1fc4d1091d",
+          "bytes": 7741
+        }
+      }
     },
     {
       "code": "6782",

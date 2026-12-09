@@ -5,9 +5,12 @@
 （level 0＋gapStatus pending，2026-12-09 離線盤點後）。觀測日與效期只在本人裁示涵蓋的格才寫：
 2026-12-09 本人 D1（已取得、原件未載期限的非財來源視同 R）、D2（52 格未知寫查核日與重查點）、
 D3a（兩欄本期不估的重查點），日期與範圍都讀 evidence/2026-12-09-rs33-owner-rulings.json。
+同日本人另有方向（HA 轉，12/11 12:00 前沒改方向才生效）：D3b、D5、D6 只當格式佔位，等真資料覆蓋；
+文字、日期與範圍都讀 evidence/2026-12-09-rs33-owner-placeholder-direction.json。
 其餘照實留空讓 RS-42 gate 拒收；不用 0／false／假日期湊格式。
 """
 import argparse
+import collections
 import copy
 import hashlib
 import json
@@ -27,6 +30,7 @@ R3 = HERE / 'evidence/2026-12-01-rs33-r3-readings.json'
 FIN_READBACK = HERE / 'evidence/2026-12-06-rs33-financial-originals-readback.json'
 OFFLINE_INV = HERE / 'evidence/2026-12-09-rs33-offline-inventory.json'
 OWNER_1209 = HERE / 'evidence/2026-12-09-rs33-owner-rulings.json'
+OWNER_DIR_1209 = HERE / 'evidence/2026-12-09-rs33-owner-placeholder-direction.json'
 REVIEW_R2 = '/Volumes/JCV-Projects/tools/briefs/reviews/jcv-self-media-RS-33-r2.txt'
 PASS1_READ = ('judgment-skeleton.json', 'field-evidence.json', 'financial-inputs.json', 'rubric.json', 'rubric-diff.json')
 P4_COMMIT = '40628ac954ebaa8eb59998205f5b9aa6d8d666a8'
@@ -515,6 +519,140 @@ def apply_d3a(valuation, entry, code, rec, ruling):
     entry['ownerRuling'] = owner_1209_ref(rec, ruling)
 
 
+def load_owner_direction_1209(o1209):
+    """本人 2026-12-09 方向（HA 轉，條件生效）：D3b、D5、D6 只當格式佔位。文字、日期、範圍都從紀錄讀；
+    紀錄的題目必須是 12/09 裁示紀錄列為未裁的題，D4、D7、D8、R1–R3 必須列為不套。"""
+    rec = json.loads(OWNER_DIR_1209.read_bytes())
+    dirs = {r['id'].rsplit('-', 1)[1]: r for r in rec['directions']}
+    if len(rec['directions']) != 3 or sorted(dirs) != ['D3b', 'D5', 'D6'] or any(r['choice'] != 'B' for r in dirs.values()):
+        raise SystemExit('12/09 方向紀錄只能有 D3b、D5、D6 各一筆，且都選 B')
+    not_ruled = {x['item'] for x in o1209['notRuled']['items']}
+    if not set(dirs) <= not_ruled:
+        raise SystemExit('12/09 方向紀錄的題目不在 12/09 裁示紀錄的未裁清單')
+    if sorted(x['item'] for x in rec['notApplied']) != sorted(not_ruled - set(dirs)):
+        raise SystemExit('12/09 方向紀錄的不套清單要剛好是其餘未裁題（D4、D7、D8、R1–R3）')
+    cond = rec.get('condition') or {}
+    if not cond.get('text') or not cond.get('deadlineTaipei', '').endswith('+08:00'):
+        raise SystemExit('12/09 方向紀錄缺生效條件（期限要寫台北時間）')
+    check, recheck = rec['checkDate'], rec['earliestRecheck']
+    if not check <= recheck:
+        raise SystemExit('12/09 方向紀錄的重查點早於查核日')
+    d3b, d6 = dirs['D3b'], dirs['D6']
+    if d3b.get('observedAt') != check or d3b.get('validUntil') != recheck or d6.get('recheck') != recheck:
+        raise SystemExit('12/09 方向紀錄的日期跟紀錄的查核日／重查點不一致')
+    if 'validUntil' not in d6 or d6['validUntil'] is not None:
+        raise SystemExit('D6 只改說明文字，紀錄的 validUntil 必須是 null')
+    cells = d3b['scope']['cells']
+    if d3b['scope']['count'] != len(cells) or d3b['scope']['byMethod'] != dict(sorted(collections.Counter(c['fromMethod'] for c in cells).items())):
+        raise SystemExit('D3b 紀錄的筆數或方法分布跟格清單對不上')
+    if rec['date'] not in d3b['reason'] or '格式佔位' not in d3b['reason']:
+        raise SystemExit('D3b 理由要寫明格式佔位與方向日期')
+    if rec['date'].replace('-', '') not in d6['statusTag']:
+        raise SystemExit('D6 狀態標記要帶方向日期')
+    return rec, dirs
+
+
+def owner_dir_ref(rec, direction):
+    return dict(id=direction['id'], item=direction['item'], choice=direction['choice'], relayedAtTaipei=rec['relayedAtTaipei'],
+                condition=rec['condition']['text'], role=rec['role'], record=ref(OWNER_DIR_1209))
+
+
+def apply_d3b(d, entry, code, rec, direction):
+    """D3b：method 不是 none 的估值整欄換成 P4 none 分支的格式佔位；舊 EPS、倍數、BVPS、legacyBasis 只留在 from。"""
+    pointer = entry['pointer']
+    cell = next((c for c in direction['scope']['cells'] if c['pointer'] == pointer), None)
+    old = d['valuation']
+    if cell is None or cell['code'] != code or old['method'] == 'none' or cell['fromMethod'] != old['method']:
+        raise SystemExit(f'{pointer} 不在 D3b 範圍，或代表股／原 method 跟紀錄不符')
+    observed, recheck = direction['observedAt'], direction['validUntil']
+    d['valuation'] = dict(method='none', comparable=False, quality=None, sources=[], validUntil=recheck, reason=direction['reason'])
+    entry.update(observedAt=observed, validUntil=recheck)
+    entry['status'] += '_OWNER_DIRECTION_' + rec['date'].replace('-', '') + '_D3B_NONE_FORMAT_ONLY'
+    entry['validUntilReason'] = (f"本人 {rec['date']} 方向 D3b（{direction['id']}；{rec['condition']['text']}）：本期不估，"
+                                 f"method 由 {old['method']} 改 none；觀測日 {observed} 是離線盤點確認本輪沒有"
+                                 f'重建估值原件的查核日，效期 {recheck} 是重查點，不是估值主張；{rec["role"]}。')
+    entry['methodChange'] = dict(fromMethod=old['method'], toMethod='none', ownerDirection=owner_dir_ref(rec, direction),
+                                 note=direction['keep'])
+    entry['ownerDirection'] = owner_dir_ref(rec, direction)
+
+
+def apply_d5(d, direction):
+    """D5：標題模板只刪紀錄寫的那段佔位字，其他字不動。"""
+    remove, text = direction['remove'], d['headlineTemplate']
+    if text.count(remove) != 1:
+        raise SystemExit(f"{d['representative']['code']} 標題模板不是剛好一處「{remove}」")
+    d['headlineTemplate'] = text.replace(remove, '')
+
+
+READING_WORDS = {'identity-and-single-quarter-facts-checked': '身分與單季事實已核'}
+
+
+def d6_facts(field):
+    src = field['sources'][0]
+    if src.get('sourceFact'):
+        f = src['sourceFact']
+        return f"中的事實 {f['attributes']['name']}（顯示值 {f['displayValue']}）"
+    if src.get('inputFacts'):
+        return '中的 ' + '、'.join(f"{k}（{v['sourceFact']['attributes']['name']}）" for k, v in src['inputFacts'].items()) + '，本欄由這些事實計算'
+    raise SystemExit(f"{field['entity']} {field['metric']} {field['period']} 的來源沒有可陳述的事實")
+
+
+def d6_refetch(field, post1130):
+    """11/30 法定補正期限後的重抓：從 post1130Recheck 的紀錄陳述，回 (狀態片段, 文字)。"""
+    attempts = field.get('post1130Recheck') or []
+    if not post1130:
+        if attempts:
+            raise SystemExit(f"{field['entity']} {field['metric']} {field['period']} 有 11/30 後重抓紀錄，狀態卻不是 11/30 後重查")
+        return None, ''
+    if not attempts:
+        return 'POST1130_REFETCH_NOT_DONE', '11/30 法定補正期限後尚未重抓本期原件；'
+    ok = [a for a in attempts if a['curlExit'] == 0 and not a['problems']]
+    if ok:
+        a = ok[-1]
+        same = a.get('sameAsPass1')
+        tag, words = {True: ('SAME', f"本欄值與 {field['observedAt']} 抽數相同"), None: ('NOT_COMPARED', '本欄沒有逐值比對')}.get(
+            same, ('DIFFERENT', f"本欄值與 {field['observedAt']} 抽數不同"))
+        return (f'POST1130_REFETCH_{tag}', f"{a['round']} 於 {a['startedAt']} 重抓本期原件（HTTP {a['httpStatus']}，"
+                                           f"SHA {a['bodySha256'][:12]}…），{words}；")
+    rounds = '、'.join(a['round'] for a in attempts)
+    return 'POST1130_REFETCH_INCOMPLETE', f"{rounds} 重抓本期原件都未收全（{attempts[-1]['problems'][0]}），沒有併入；"
+
+
+D6_GROUPS = {'EXTRACTED_PENDING_VALIDITY_AND_REVIEW': False, 'EXTRACTED_PENDING_POST1130_RECHECK': True}
+
+
+def apply_d6(financial, rec, direction):
+    """D6：status 與 validUntilReason 改寫成具體陳述；數值、口徑、來源、觀測日、效期都不動。回改寫的欄位清單。"""
+    match, recheck = direction['match'], direction['recheck']
+    done = []
+    for company in financial['companies']:
+        for field in company['fields']:
+            hit_s = match['statusContains'] in str(field.get('status'))
+            hit_v = match['validUntilReasonContains'] in str(field.get('validUntilReason'))
+            if not (hit_s or hit_v):
+                continue
+            where = f"{company['code']} {field['metric']} {field['period']}"
+            if not (hit_s and hit_v) or field['status'] not in D6_GROUPS:
+                raise SystemExit(f'{where} 只中一半或狀態不在已知兩組，D6 不猜')
+            if field['validUntil'] is not None or len(field['sources']) != 1:
+                raise SystemExit(f'{where} 已有效期或來源不是一份，不是 D6 的形狀')
+            src = field['sources'][0]
+            reading = READING_WORDS.get(src.get('readingStatus'))
+            if reading is None:
+                raise SystemExit(f"{where} 的讀取狀態 {src.get('readingStatus')} 沒有對應陳述")
+            tag, refetch = d6_refetch(field, D6_GROUPS[field['status']])
+            field['status'] = '_'.join(x for x in (f"EXTRACTED_{field['observedAt']}", tag or 'SINGLE_QUARTER_CHECKED',
+                                                   'VALIDITY_NOT_SET_REVIEW_NOT_DONE', f'RECHECK_{recheck}', direction['statusTag']))
+            field['validUntilReason'] = (f"本人 {rec['date']} 方向 D6（{direction['id']}；{rec['condition']['text']}）："
+                                         f"讀到 {src['label']}（觀測日 {field['observedAt']}，{reading}）{d6_facts(field)}，"
+                                         f"本欄 {field.get('label') or field['metric']} {field['period']} 值 {field['value']}（{field['unit']}）；"
+                                         f"{refetch}{direction['notDone']}；最早重驗點 {recheck}。{direction['placeholderWords']}")
+            done.append(dict(code=company['code'], metric=field['metric'], period=field['period'], status=field['status']))
+    if len(done) != direction['count']:
+        raise SystemExit(f"D6 改寫 {len(done)} 欄，紀錄寫 {direction['count']} 欄")
+    return done
+
+
 def offline_ref(cell):
     """field-evidence 只放盤點格號、結論與相關候選的路徑、SHA、定位；摘錄與判讀在盤點檔。"""
     cands = [dict(id=c.get('id'), path=c.get('path'), sha256=c.get('sha256'), locator=c.get('locator'))
@@ -562,9 +700,14 @@ def build(p4_repo, output, pass1=PASS1):
     d1_cells = {c['pointer']: c['code'] for c in r1209['D1']['scope']['cells']}
     d3a_cells = {c['pointer']: c['code'] for c in r1209['D3a']['scope']['cells']}
     d1_done, d3a_done = [], []
+    odir, dirs1209 = load_owner_direction_1209(o1209)
+    d3b_cells = {c['pointer']: c['code'] for c in dirs1209['D3b']['scope']['cells']}
+    d3b_done, d5_done = [], []
 
     for i, d in enumerate(judgment['directions']):
         code = d['representative']['code']
+        apply_d5(d, dirs1209['D5'])
+        d5_done.append(f'/directions/{i}/headlineTemplate')
         for f in FACTORS:
             node = d['factors'][f]
             pointer = f'/directions/{i}/factors/{f}'
@@ -712,6 +855,9 @@ def build(p4_repo, output, pass1=PASS1):
         if pointer in d3a_cells or d['valuation']['method'] == 'none':
             apply_d3a(d['valuation'], entry, code, o1209, r1209['D3a'])
             d3a_done.append(pointer)
+        else:
+            apply_d3b(d, entry, code, odir, dirs1209['D3b'])
+            d3b_done.append(pointer)
         new_entries.append(entry)
 
         # catalyst
@@ -745,6 +891,10 @@ def build(p4_repo, output, pass1=PASS1):
         raise SystemExit(f'離線盤點列了未知格，候選卻沒有對應的空白格：{sorted(offline)}')
     if sorted(d1_done) != sorted(d1_cells) or sorted(d3a_done) != sorted(d3a_cells):
         raise SystemExit('12/09 D1／D3a 紀錄的格跟候選實際套用的格不一致')
+    if sorted(d3b_done) != sorted(d3b_cells) or len(d5_done) != dirs1209['D5']['count']:
+        raise SystemExit('12/09 方向 D3b／D5 紀錄的格跟候選實際套用的格不一致')
+    financial = update_financial(financial, r2, r3)
+    d6_done = apply_d6(financial, odir, dirs1209['D6'])
     field_evidence = dict(status='RS33_CANDIDATE_NOT_ADOPTABLE', bundleId=BUNDLE, entries=new_entries)
     diffs = []
     for i, (old, new) in enumerate(zip(c['directions'], judgment['directions'])):
@@ -754,7 +904,8 @@ def build(p4_repo, output, pass1=PASS1):
                        disposition='await_source', rs33Status=await_status(r['code'], r['field']))
                   for r in rs52['rows'] if r['disposition'] == 'await_source']
     merge = dict(schema='rs.rs33-merge-log/v1', bundleId=BUNDLE, asOf=AS_OF,
-                 inputs=dict(offlineInventory=ref(OFFLINE_INV), ownerRulings1209=ref(OWNER_1209), pass1Manifest=dict(path=str((PASS1 / 'manifest.json').relative_to(ROOT)), sha256=sha(pass1_manifest_raw), bytes=len(pass1_manifest_raw)), r2Readings=ref(R2), r3Readings=ref(R3), finOriginalsReadback=ref(FIN_READBACK), rs52=ref(RS52), rs54=ref(RS54), rs55=ref(RS55),
+                 inputs=dict(offlineInventory=ref(OFFLINE_INV), ownerRulings1209=ref(OWNER_1209),
+                             ownerDirection1209=ref(OWNER_DIR_1209), pass1Manifest=dict(path=str((PASS1 / 'manifest.json').relative_to(ROOT)), sha256=sha(pass1_manifest_raw), bytes=len(pass1_manifest_raw)), r2Readings=ref(R2), r3Readings=ref(R3), finOriginalsReadback=ref(FIN_READBACK), rs52=ref(RS52), rs54=ref(RS54), rs55=ref(RS55),
                              p4BasedOn=dict(commit=P4_COMMIT, path=C_PATH, sha256=C_SHA, bytes=len(c_raw))),
                  merged=merge_log,
                  ownerRulingsApplied=[dict(pointer='/directions/18/valuation', code='1303', **NANYA_O6_RULING),
@@ -769,8 +920,19 @@ def build(p4_repo, output, pass1=PASS1):
                                            **owner_1209_ref(o1209, r1209['D2'])),
                                       dict(pointers=sorted(d3a_done), observedAt=r1209['D3a']['observedAt'],
                                            validUntil=r1209['D3a']['validUntil'], **owner_1209_ref(o1209, r1209['D3a']))],
-                 ownerNotRuled1209=dict(items=[x['item'] for x in o1209['notRuled']['items']],
-                                        handling=o1209['notRuled']['handling'], record=ref(OWNER_1209)),
+                 ownerDirection1209=dict(
+                     relayedAtTaipei=odir['relayedAtTaipei'], condition=odir['condition'], role=odir['role'],
+                     record=ref(OWNER_DIR_1209),
+                     applied=[dict(pointers=sorted(d3b_done), observedAt=dirs1209['D3b']['observedAt'],
+                                   validUntil=dirs1209['D3b']['validUntil'], **owner_dir_ref(odir, dirs1209['D3b'])),
+                              dict(pointers=sorted(d5_done), **owner_dir_ref(odir, dirs1209['D5'])),
+                              dict(fields=len(d6_done), validUntil=dirs1209['D6']['validUntil'], recheck=dirs1209['D6']['recheck'],
+                                   statusCounts=dict(sorted(collections.Counter(x['status'] for x in d6_done).items())),
+                                   **owner_dir_ref(odir, dirs1209['D6']))],
+                     notApplied=odir['notApplied']),
+                 ownerNotRuled1209=dict(items=[x['item'] for x in o1209['notRuled']['items'] if x['item'] not in dirs1209],
+                                        handling=o1209['notRuled']['handling'], record=ref(OWNER_1209),
+                                        note='D3b、D5、D6 改由 ownerDirection1209（條件生效的格式佔位）處理；其餘照 12/09 裁示紀錄'),
                  rs52Counts=dict(update=sum(r['disposition'] == 'update' for r in rs52['rows']),
                                  withdraw=sum(r['disposition'] == 'withdraw' for r in rs52['rows']),
                                  awaitSource=len(await_rows)),
@@ -787,7 +949,7 @@ def build(p4_repo, output, pass1=PASS1):
     output.mkdir(parents=True, exist_ok=False)
     blobs = {'judgment.json': dump(judgment), 'field-evidence.json': dump(field_evidence),
              'directions-diff.json': dump(diffs), 'rs33-merge-log.json': dump(merge),
-             'financial-inputs.json': dump(update_financial(financial, r2, r3))}
+             'financial-inputs.json': dump(financial)}
     for name in COPY_AS_IS:
         blobs[name] = pass1_bytes[name]
     for name, raw in blobs.items():
@@ -801,17 +963,23 @@ def build(p4_repo, output, pass1=PASS1):
                     notProven=['judgment 仍有 null 與空效期，P4 原 schema 與 RS-42 gate 都拒收',
                                '轉 14、缺 19、漲 19 欄依 2026-12-09 離線盤點寫成未知（level 0＋gapStatus pending），'
                                '本機原件沒有一格內容足以判級；觀測日與效期依本人 2026-12-09 D2 寫查核日與重查點，不是原件效期；'
-                               '催化 19 欄仍無值；估值 18 欄（pe 16、pb 1、conditional 1）數值與效期仍 null，'
+                               '催化 19 欄仍無值；估值 ' + str(dirs1209['D3b']['scope']['count']) + ' 欄（'
+                               + '、'.join(f'{k} {v}' for k, v in dirs1209['D3b']['scope']['byMethod'].items())
+                               + f"）依本人 {odir['date']} 方向 D3b 改成 none 的格式佔位（{odir['condition']['text']}），"
+                               '不是研究結論、沒有合理價，效期是重查點；'
                                '2 欄 none（3491 沿用、1303 本人 O6 裁 1B 本期不估）效期依本人 2026-12-09 D3a 寫重查點；'
                                '2344、3661、6446 轉的效期依本人 2026-12-09 D1 視同重查點，不是原件效期；'
                                '有值欄位中另有 5 組效期早於 2027-01-04',
                                '2882／2883 BVPS 無法從原件驗明同口徑；2327 的 11/30 後兩次重抓都逾時；1303 轉 84.2／84.0 億元差異成因待對帳',
                                '財因子 20 欄效期只依本人 2026-12-06 F-A 與無期限例外取 R=2027-03-31；未核最新版本或更正，'
-                               'financial-inputs 166 欄效期仍是 null；獨立逐欄審尚未做',
+                               f"financial-inputs 166 欄效期仍是 null（其中 {len(d6_done)} 欄的狀態與效期理由依本人 {odir['date']} "
+                               '方向 D6 改寫成具體陳述，只是格式佔位）；獨立逐欄審尚未做',
+                               f"標題模板依本人 {odir['date']} 方向 D5 刪掉佔位字；D3b 改 none 後合理價與空間沒有值，P4 對空值的呈現未確認",
                                '3231 轉依 W-A 停用（缺 S2 伺服器出貨、S3 伺服器營益），validUntil null',
                                '本人 2026-12-03（星期四）22:1x 只裁了 O6 的南亞估值選項（1B）；2026-12-06（星期日）03:5x 只裁了 3231 轉 W-A、'
-                               '原 20 方向財 F-A（R=2027-03-31）與無期限例外；2026-12-09（星期三）只裁了 D1、D2、D3a，'
-                               'D3b–D8、R1–R3 本人交正式環境補資料，本包沒套；全包 ownerRuling／adopted、R9、'
+                               '原 20 方向財 F-A（R=2027-03-31）與無期限例外；2026-12-09（星期三）裁了 D1、D2、D3a，'
+                               + f"同日另有 D3b、D5、D6 只當格式佔位的方向（{odir['condition']['text']}），"
+                               + '、'.join(x['item'] for x in odir['notApplied']) + ' 本包沒套；全包 ownerRuling／adopted、R9、'
                                'Q7-B exact 綁定未裁，也沒有獨立研究審查、P4 採用或發布'],
                     files=[dict(path=n, sha256=sha(blobs[n]), bytes=len(blobs[n])) for n in sorted(blobs)])
     mraw = dump(manifest)

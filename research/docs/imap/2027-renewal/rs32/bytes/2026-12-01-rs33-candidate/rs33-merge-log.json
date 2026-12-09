@@ -13,6 +13,11 @@
       "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
       "bytes": 5574
     },
+    "ownerDirection1209": {
+      "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-placeholder-direction.json",
+      "sha256": "1d5a35cbf2450ad3c71327c70f29dba40a50d4290cc48f2415ef7c1fc4d1091d",
+      "bytes": 7741
+    },
     "pass1Manifest": {
       "path": "research/docs/imap/2027-renewal/rs32/bytes/2026-11-16-financial-pass1/manifest.json",
       "sha256": "9ae229ed7c61ed552f2ef2bef5472bc745dc1af10d77379107a9ae4c6d490cb1",
@@ -378,12 +383,151 @@
       }
     }
   ],
+  "ownerDirection1209": {
+    "relayedAtTaipei": "2026-12-09（星期三）21:0x",
+    "condition": {
+      "text": "本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效",
+      "deadlineTaipei": "2026-12-11T12:00:00+08:00",
+      "untilThen": "本分支只備妥、不合併，也不併進 #116 的 task/33-renewal-bytes；期限後由助理 t9 決定要不要併"
+    },
+    "role": "格式佔位，不是研究結論；真資料補到即以新判斷包覆蓋",
+    "record": {
+      "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-placeholder-direction.json",
+      "sha256": "1d5a35cbf2450ad3c71327c70f29dba40a50d4290cc48f2415ef7c1fc4d1091d",
+      "bytes": 7741
+    },
+    "applied": [
+      {
+        "pointers": [
+          "/directions/0/valuation",
+          "/directions/1/valuation",
+          "/directions/10/valuation",
+          "/directions/11/valuation",
+          "/directions/12/valuation",
+          "/directions/13/valuation",
+          "/directions/14/valuation",
+          "/directions/15/valuation",
+          "/directions/16/valuation",
+          "/directions/17/valuation",
+          "/directions/2/valuation",
+          "/directions/3/valuation",
+          "/directions/4/valuation",
+          "/directions/5/valuation",
+          "/directions/6/valuation",
+          "/directions/7/valuation",
+          "/directions/8/valuation",
+          "/directions/9/valuation"
+        ],
+        "observedAt": "2026-12-09",
+        "validUntil": "2027-03-31",
+        "id": "RS33-OD-20261209-D3b",
+        "item": "D3b 18 欄估值本期改 none",
+        "choice": "B",
+        "relayedAtTaipei": "2026-12-09（星期三）21:0x",
+        "condition": "本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效",
+        "role": "格式佔位，不是研究結論；真資料補到即以新判斷包覆蓋",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-placeholder-direction.json",
+          "sha256": "1d5a35cbf2450ad3c71327c70f29dba40a50d4290cc48f2415ef7c1fc4d1091d",
+          "bytes": 7741
+        }
+      },
+      {
+        "pointers": [
+          "/directions/0/headlineTemplate",
+          "/directions/1/headlineTemplate",
+          "/directions/10/headlineTemplate",
+          "/directions/11/headlineTemplate",
+          "/directions/12/headlineTemplate",
+          "/directions/13/headlineTemplate",
+          "/directions/14/headlineTemplate",
+          "/directions/15/headlineTemplate",
+          "/directions/16/headlineTemplate",
+          "/directions/17/headlineTemplate",
+          "/directions/18/headlineTemplate",
+          "/directions/19/headlineTemplate",
+          "/directions/2/headlineTemplate",
+          "/directions/3/headlineTemplate",
+          "/directions/4/headlineTemplate",
+          "/directions/5/headlineTemplate",
+          "/directions/6/headlineTemplate",
+          "/directions/7/headlineTemplate",
+          "/directions/8/headlineTemplate",
+          "/directions/9/headlineTemplate"
+        ],
+        "id": "RS33-OD-20261209-D5",
+        "item": "D5 20 個標題的佔位字",
+        "choice": "B",
+        "relayedAtTaipei": "2026-12-09（星期三）21:0x",
+        "condition": "本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效",
+        "role": "格式佔位，不是研究結論；真資料補到即以新判斷包覆蓋",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-placeholder-direction.json",
+          "sha256": "1d5a35cbf2450ad3c71327c70f29dba40a50d4290cc48f2415ef7c1fc4d1091d",
+          "bytes": 7741
+        }
+      },
+      {
+        "fields": 158,
+        "validUntil": null,
+        "recheck": "2027-03-31",
+        "statusCounts": {
+          "EXTRACTED_2026-11-16_POST1130_REFETCH_INCOMPLETE_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY": 4,
+          "EXTRACTED_2026-11-16_POST1130_REFETCH_NOT_COMPARED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY": 1,
+          "EXTRACTED_2026-11-16_POST1130_REFETCH_NOT_DONE_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY": 14,
+          "EXTRACTED_2026-11-16_POST1130_REFETCH_SAME_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY": 3,
+          "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY": 136
+        },
+        "id": "RS33-OD-20261209-D6",
+        "item": "D6 financial-inputs 158 欄的狀態與效期理由",
+        "choice": "B",
+        "relayedAtTaipei": "2026-12-09（星期三）21:0x",
+        "condition": "本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效",
+        "role": "格式佔位，不是研究結論；真資料補到即以新判斷包覆蓋",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-placeholder-direction.json",
+          "sha256": "1d5a35cbf2450ad3c71327c70f29dba40a50d4290cc48f2415ef7c1fc4d1091d",
+          "bytes": 7741
+        }
+      }
+    ],
+    "notApplied": [
+      {
+        "item": "D4",
+        "what": "19 欄催化查核後判 false",
+        "handling": "要上網，等本人明示才做；本包不碰催化"
+      },
+      {
+        "item": "D7",
+        "what": "已過期的 5 組",
+        "choice": "A",
+        "handling": "照建議 A 不動，等上網重驗"
+      },
+      {
+        "item": "D8",
+        "what": "上網批次",
+        "handling": "要上網，等本人明示才做"
+      },
+      {
+        "item": "R1",
+        "what": "3231 緯創轉寫重看日",
+        "handling": "本人沒裁，不動"
+      },
+      {
+        "item": "R2",
+        "what": "2344 華邦電轉 RS-54 原文理由用語",
+        "handling": "本人沒裁，不動"
+      },
+      {
+        "item": "R3",
+        "what": "2882／2883 BVPS 口徑（M1）",
+        "handling": "本人沒裁，不動"
+      }
+    ]
+  },
   "ownerNotRuled1209": {
     "items": [
-      "D3b",
       "D4",
-      "D5",
-      "D6",
       "D7",
       "D8",
       "R1",
@@ -395,7 +539,8 @@
       "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
       "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
       "bytes": 5574
-    }
+    },
+    "note": "D3b、D5、D6 改由 ownerDirection1209（條件生效的格式佔位）處理；其餘照 12/09 裁示紀錄"
   },
   "rs52Counts": {
     "update": 3,

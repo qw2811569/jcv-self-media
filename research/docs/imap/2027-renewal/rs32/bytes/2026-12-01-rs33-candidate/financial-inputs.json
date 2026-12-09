@@ -58,8 +58,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 3231 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:ProfitLossFromOperatingActivities（顯示值 33,447,284），本欄 營業利益 2026Q2 值 33447284000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-3231-2026Q2"
           ],
@@ -116,8 +116,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 3231 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:Revenue（顯示值 895,442,616），本欄 營業收入 2026Q2 值 895442616000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-3231-2026Q2"
           ],
@@ -207,8 +207,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 3231 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的 operatingProfit（ifrs-full:ProfitLossFromOperatingActivities）、revenue（ifrs-full:Revenue），本欄由這些事實計算，本欄 營業利益率 2026Q2 值 3.74（%）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-3231-2026Q2"
           ],
@@ -271,8 +271,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 3231 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:BasicEarningsLossPerShare（顯示值 4.72），本欄 基本每股盈餘 2026Q2 值 4.72（TWD/share）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-3231-2026Q2"
           ],
@@ -330,8 +330,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 3231 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:ProfitLossFromOperatingActivities（顯示值 48,671,931），本欄 營業利益 2026Q3 值 48671931000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-3231-2026Q3"
           ],
@@ -388,8 +388,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 3231 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:Revenue（顯示值 1,149,090,429），本欄 營業收入 2026Q3 值 1149090429000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-3231-2026Q3"
           ],
@@ -479,8 +479,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 3231 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的 operatingProfit（ifrs-full:ProfitLossFromOperatingActivities）、revenue（ifrs-full:Revenue），本欄由這些事實計算，本欄 營業利益率 2026Q3 值 4.24（%）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-3231-2026Q3"
           ],
@@ -543,8 +543,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 3231 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:BasicEarningsLossPerShare（顯示值 5.74），本欄 基本每股盈餘 2026Q3 值 5.74（TWD/share）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-3231-2026Q3"
           ],
@@ -610,8 +610,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 2345 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:ProfitLossFromOperatingActivities（顯示值 14,331,320），本欄 營業利益 2026Q2 值 14331320000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-2345-2026Q2"
           ],
@@ -668,8 +668,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 2345 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:Revenue（顯示值 95,537,694），本欄 營業收入 2026Q2 值 95537694000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-2345-2026Q2"
           ],
@@ -759,8 +759,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 2345 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的 operatingProfit（ifrs-full:ProfitLossFromOperatingActivities）、revenue（ifrs-full:Revenue），本欄由這些事實計算，本欄 營業利益率 2026Q2 值 15.00（%）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-2345-2026Q2"
           ],
@@ -823,8 +823,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 2345 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:BasicEarningsLossPerShare（顯示值 19.78），本欄 基本每股盈餘 2026Q2 值 19.78（TWD/share）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-2345-2026Q2"
           ],
@@ -882,8 +882,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 2345 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:ProfitLossFromOperatingActivities（顯示值 16,121,935），本欄 營業利益 2026Q3 值 16121935000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-2345-2026Q3"
           ],
@@ -940,8 +940,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 2345 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:Revenue（顯示值 120,743,710），本欄 營業收入 2026Q3 值 120743710000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-2345-2026Q3"
           ],
@@ -1031,8 +1031,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 2345 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的 operatingProfit（ifrs-full:ProfitLossFromOperatingActivities）、revenue（ifrs-full:Revenue），本欄由這些事實計算，本欄 營業利益率 2026Q3 值 13.35（%）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-2345-2026Q3"
           ],
@@ -1095,8 +1095,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 2345 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:BasicEarningsLossPerShare（顯示值 23.39），本欄 基本每股盈餘 2026Q3 值 23.39（TWD/share）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-2345-2026Q3"
           ],
@@ -1162,8 +1162,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 3017 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:ProfitLossFromOperatingActivities（顯示值 13,477,619），本欄 營業利益 2026Q2 值 13477619000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-3017-2026Q2"
           ],
@@ -1220,8 +1220,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 3017 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:Revenue（顯示值 49,120,964），本欄 營業收入 2026Q2 值 49120964000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-3017-2026Q2"
           ],
@@ -1311,8 +1311,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 3017 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的 operatingProfit（ifrs-full:ProfitLossFromOperatingActivities）、revenue（ifrs-full:Revenue），本欄由這些事實計算，本欄 營業利益率 2026Q2 值 27.44（%）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-3017-2026Q2"
           ],
@@ -1375,8 +1375,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 3017 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:BasicEarningsLossPerShare（顯示值 24.37），本欄 基本每股盈餘 2026Q2 值 24.37（TWD/share）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-3017-2026Q2"
           ],
@@ -1434,8 +1434,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 3017 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:ProfitLossFromOperatingActivities（顯示值 16,855,545），本欄 營業利益 2026Q3 值 16855545000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-3017-2026Q3"
           ],
@@ -1492,8 +1492,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 3017 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:Revenue（顯示值 59,089,348），本欄 營業收入 2026Q3 值 59089348000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-3017-2026Q3"
           ],
@@ -1583,8 +1583,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 3017 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的 operatingProfit（ifrs-full:ProfitLossFromOperatingActivities）、revenue（ifrs-full:Revenue），本欄由這些事實計算，本欄 營業利益率 2026Q3 值 28.53（%）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-3017-2026Q3"
           ],
@@ -1647,8 +1647,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 3017 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:BasicEarningsLossPerShare（顯示值 29.32），本欄 基本每股盈餘 2026Q3 值 29.32（TWD/share）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-3017-2026Q3"
           ],
@@ -1714,8 +1714,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 2344 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:ProfitLossFromOperatingActivities（顯示值 28,979,336），本欄 營業利益 2026Q2 值 28979336000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-2344-2026Q2"
           ],
@@ -1772,8 +1772,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 2344 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:Revenue（顯示值 59,843,265），本欄 營業收入 2026Q2 值 59843265000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-2344-2026Q2"
           ],
@@ -1863,8 +1863,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 2344 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的 operatingProfit（ifrs-full:ProfitLossFromOperatingActivities）、revenue（ifrs-full:Revenue），本欄由這些事實計算，本欄 營業利益率 2026Q2 值 48.43（%）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-2344-2026Q2"
           ],
@@ -1927,8 +1927,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 2344 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:BasicEarningsLossPerShare（顯示值 5.40），本欄 基本每股盈餘 2026Q2 值 5.40（TWD/share）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-2344-2026Q2"
           ],
@@ -1986,8 +1986,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 2344 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:ProfitLossFromOperatingActivities（顯示值 43,783,669），本欄 營業利益 2026Q3 值 43783669000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-2344-2026Q3"
           ],
@@ -2044,8 +2044,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 2344 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:Revenue（顯示值 82,330,805），本欄 營業收入 2026Q3 值 82330805000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-2344-2026Q3"
           ],
@@ -2135,8 +2135,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 2344 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的 operatingProfit（ifrs-full:ProfitLossFromOperatingActivities）、revenue（ifrs-full:Revenue），本欄由這些事實計算，本欄 營業利益率 2026Q3 值 53.18（%）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-2344-2026Q3"
           ],
@@ -2199,8 +2199,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 2344 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:BasicEarningsLossPerShare（顯示值 7.58），本欄 基本每股盈餘 2026Q3 值 7.58（TWD/share）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-2344-2026Q3"
           ],
@@ -2266,8 +2266,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 6213 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:ProfitLossFromOperatingActivities（顯示值 1,848,093），本欄 營業利益 2026Q2 值 1848093000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-6213-2026Q2"
           ],
@@ -2324,8 +2324,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 6213 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:Revenue（顯示值 11,530,007），本欄 營業收入 2026Q2 值 11530007000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-6213-2026Q2"
           ],
@@ -2415,8 +2415,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 6213 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的 operatingProfit（ifrs-full:ProfitLossFromOperatingActivities）、revenue（ifrs-full:Revenue），本欄由這些事實計算，本欄 營業利益率 2026Q2 值 16.03（%）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-6213-2026Q2"
           ],
@@ -2479,8 +2479,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 6213 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:BasicEarningsLossPerShare（顯示值 3.52），本欄 基本每股盈餘 2026Q2 值 3.52（TWD/share）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-6213-2026Q2"
           ],
@@ -2538,8 +2538,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 6213 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:ProfitLossFromOperatingActivities（顯示值 4,334,465），本欄 營業利益 2026Q3 值 4334465000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-6213-2026Q3"
           ],
@@ -2596,8 +2596,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 6213 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:Revenue（顯示值 15,617,420），本欄 營業收入 2026Q3 值 15617420000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-6213-2026Q3"
           ],
@@ -2687,8 +2687,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 6213 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的 operatingProfit（ifrs-full:ProfitLossFromOperatingActivities）、revenue（ifrs-full:Revenue），本欄由這些事實計算，本欄 營業利益率 2026Q3 值 27.75（%）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-6213-2026Q3"
           ],
@@ -2751,8 +2751,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 6213 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:BasicEarningsLossPerShare（顯示值 8.41），本欄 基本每股盈餘 2026Q3 值 8.41（TWD/share）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-6213-2026Q3"
           ],
@@ -2818,8 +2818,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 6442 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:ProfitLossFromOperatingActivities（顯示值 1,179,950），本欄 營業利益 2026Q2 值 1179950000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-6442-2026Q2"
           ],
@@ -2876,8 +2876,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 6442 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:Revenue（顯示值 3,680,968），本欄 營業收入 2026Q2 值 3680968000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-6442-2026Q2"
           ],
@@ -2967,8 +2967,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 6442 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的 operatingProfit（ifrs-full:ProfitLossFromOperatingActivities）、revenue（ifrs-full:Revenue），本欄由這些事實計算，本欄 營業利益率 2026Q2 值 32.06（%）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-6442-2026Q2"
           ],
@@ -3031,8 +3031,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 6442 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:BasicEarningsLossPerShare（顯示值 11.21），本欄 基本每股盈餘 2026Q2 值 11.21（TWD/share）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-6442-2026Q2"
           ],
@@ -3090,8 +3090,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 6442 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:ProfitLossFromOperatingActivities（顯示值 1,596,057），本欄 營業利益 2026Q3 值 1596057000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-6442-2026Q3"
           ],
@@ -3148,8 +3148,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 6442 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:Revenue（顯示值 4,919,933），本欄 營業收入 2026Q3 值 4919933000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-6442-2026Q3"
           ],
@@ -3239,8 +3239,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 6442 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的 operatingProfit（ifrs-full:ProfitLossFromOperatingActivities）、revenue（ifrs-full:Revenue），本欄由這些事實計算，本欄 營業利益率 2026Q3 值 32.44（%）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-6442-2026Q3"
           ],
@@ -3303,8 +3303,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 6442 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:BasicEarningsLossPerShare（顯示值 15.69），本欄 基本每股盈餘 2026Q3 值 15.69（TWD/share）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-6442-2026Q3"
           ],
@@ -3370,8 +3370,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 3661 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:ProfitLossFromOperatingActivities（顯示值 1,646,681），本欄 營業利益 2026Q2 值 1646681000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-3661-2026Q2"
           ],
@@ -3428,8 +3428,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 3661 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:Revenue（顯示值 7,639,767），本欄 營業收入 2026Q2 值 7639767000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-3661-2026Q2"
           ],
@@ -3519,8 +3519,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 3661 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的 operatingProfit（ifrs-full:ProfitLossFromOperatingActivities）、revenue（ifrs-full:Revenue），本欄由這些事實計算，本欄 營業利益率 2026Q2 值 21.55（%）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-3661-2026Q2"
           ],
@@ -3583,8 +3583,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 3661 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:BasicEarningsLossPerShare（顯示值 20.01），本欄 基本每股盈餘 2026Q2 值 20.01（TWD/share）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-3661-2026Q2"
           ],
@@ -3642,8 +3642,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 3661 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:ProfitLossFromOperatingActivities（顯示值 3,629,312），本欄 營業利益 2026Q3 值 3629312000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-3661-2026Q3"
           ],
@@ -3700,8 +3700,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 3661 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:Revenue（顯示值 26,050,940），本欄 營業收入 2026Q3 值 26050940000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-3661-2026Q3"
           ],
@@ -3791,8 +3791,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 3661 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的 operatingProfit（ifrs-full:ProfitLossFromOperatingActivities）、revenue（ifrs-full:Revenue），本欄由這些事實計算，本欄 營業利益率 2026Q3 值 13.93（%）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-3661-2026Q3"
           ],
@@ -3855,8 +3855,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 3661 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:BasicEarningsLossPerShare（顯示值 37.68），本欄 基本每股盈餘 2026Q3 值 37.68（TWD/share）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-3661-2026Q3"
           ],
@@ -3922,8 +3922,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_POST1130_RECHECK",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 6781 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:ProfitLossFromOperatingActivities（顯示值 1,310,750），本欄 營業利益 2026Q2 值 1310750000（TWD）；11/30 法定補正期限後尚未重抓本期原件；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_POST1130_REFETCH_NOT_DONE_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-6781-2026Q2"
           ],
@@ -3980,8 +3980,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_POST1130_RECHECK",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 6781 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:Revenue（顯示值 4,808,058），本欄 營業收入 2026Q2 值 4808058000（TWD）；11/30 法定補正期限後尚未重抓本期原件；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_POST1130_REFETCH_NOT_DONE_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-6781-2026Q2"
           ],
@@ -4071,8 +4071,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_POST1130_RECHECK",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 6781 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的 operatingProfit（ifrs-full:ProfitLossFromOperatingActivities）、revenue（ifrs-full:Revenue），本欄由這些事實計算，本欄 營業利益率 2026Q2 值 27.26（%）；11/30 法定補正期限後尚未重抓本期原件；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_POST1130_REFETCH_NOT_DONE_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-6781-2026Q2"
           ],
@@ -4135,8 +4135,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_POST1130_RECHECK",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 6781 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:BasicEarningsLossPerShare（顯示值 12.81），本欄 基本每股盈餘 2026Q2 值 12.81（TWD/share）；11/30 法定補正期限後尚未重抓本期原件；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_POST1130_REFETCH_NOT_DONE_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-6781-2026Q2"
           ],
@@ -4194,8 +4194,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_POST1130_RECHECK",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 6781 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:ProfitLossFromOperatingActivities（顯示值 1,285,156），本欄 營業利益 2026Q3 值 1285156000（TWD）；r2 於 2026-12-01T02:45:42Z 重抓本期原件（HTTP 200，SHA 25a2c5aa7053…），本欄值與 2026-11-16 抽數相同；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_POST1130_REFETCH_SAME_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-6781-2026Q3"
           ],
@@ -4266,8 +4266,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_POST1130_RECHECK",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 6781 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:Revenue（顯示值 5,234,408），本欄 營業收入 2026Q3 值 5234408000（TWD）；r2 於 2026-12-01T02:45:42Z 重抓本期原件（HTTP 200，SHA 25a2c5aa7053…），本欄值與 2026-11-16 抽數相同；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_POST1130_REFETCH_SAME_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-6781-2026Q3"
           ],
@@ -4371,8 +4371,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_POST1130_RECHECK",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 6781 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的 operatingProfit（ifrs-full:ProfitLossFromOperatingActivities）、revenue（ifrs-full:Revenue），本欄由這些事實計算，本欄 營業利益率 2026Q3 值 24.55（%）；r2 於 2026-12-01T02:45:42Z 重抓本期原件（HTTP 200，SHA 25a2c5aa7053…），本欄沒有逐值比對；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_POST1130_REFETCH_NOT_COMPARED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-6781-2026Q3"
           ],
@@ -4448,8 +4448,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_POST1130_RECHECK",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 6781 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:BasicEarningsLossPerShare（顯示值 12.50），本欄 基本每股盈餘 2026Q3 值 12.50（TWD/share）；r2 於 2026-12-01T02:45:42Z 重抓本期原件（HTTP 200，SHA 25a2c5aa7053…），本欄值與 2026-11-16 抽數相同；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_POST1130_REFETCH_SAME_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-6781-2026Q3"
           ],
@@ -4529,8 +4529,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 1560 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:ProfitLossFromOperatingActivities（顯示值 603,658），本欄 營業利益 2026Q2 值 603658000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-1560-2026Q2"
           ],
@@ -4587,8 +4587,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 1560 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:Revenue（顯示值 2,492,667），本欄 營業收入 2026Q2 值 2492667000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-1560-2026Q2"
           ],
@@ -4678,8 +4678,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 1560 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的 operatingProfit（ifrs-full:ProfitLossFromOperatingActivities）、revenue（ifrs-full:Revenue），本欄由這些事實計算，本欄 營業利益率 2026Q2 值 24.22（%）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-1560-2026Q2"
           ],
@@ -4742,8 +4742,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 1560 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:BasicEarningsLossPerShare（顯示值 3.49），本欄 基本每股盈餘 2026Q2 值 3.49（TWD/share）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-1560-2026Q2"
           ],
@@ -4801,8 +4801,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 1560 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:ProfitLossFromOperatingActivities（顯示值 726,235），本欄 營業利益 2026Q3 值 726235000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-1560-2026Q3"
           ],
@@ -4859,8 +4859,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 1560 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:Revenue（顯示值 2,693,673），本欄 營業收入 2026Q3 值 2693673000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-1560-2026Q3"
           ],
@@ -4950,8 +4950,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 1560 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的 operatingProfit（ifrs-full:ProfitLossFromOperatingActivities）、revenue（ifrs-full:Revenue），本欄由這些事實計算，本欄 營業利益率 2026Q3 值 26.96（%）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-1560-2026Q3"
           ],
@@ -5014,8 +5014,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 1560 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:BasicEarningsLossPerShare（顯示值 3.91），本欄 基本每股盈餘 2026Q3 值 3.91（TWD/share）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-1560-2026Q3"
           ],
@@ -5081,8 +5081,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 2330 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:ProfitLossFromOperatingActivities（顯示值 766,602,651），本欄 營業利益 2026Q2 值 766602651000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-2330-2026Q2"
           ],
@@ -5139,8 +5139,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 2330 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:Revenue（顯示值 1,270,380,250），本欄 營業收入 2026Q2 值 1270380250000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-2330-2026Q2"
           ],
@@ -5230,8 +5230,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 2330 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的 operatingProfit（ifrs-full:ProfitLossFromOperatingActivities）、revenue（ifrs-full:Revenue），本欄由這些事實計算，本欄 營業利益率 2026Q2 值 60.34（%）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-2330-2026Q2"
           ],
@@ -5294,8 +5294,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 2330 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:BasicEarningsLossPerShare（顯示值 27.25），本欄 基本每股盈餘 2026Q2 值 27.25（TWD/share）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-2330-2026Q2"
           ],
@@ -5353,8 +5353,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 2330 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:ProfitLossFromOperatingActivities（顯示值 876,445,164），本欄 營業利益 2026Q3 值 876445164000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-2330-2026Q3"
           ],
@@ -5411,8 +5411,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 2330 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:Revenue（顯示值 1,494,243,284），本欄 營業收入 2026Q3 值 1494243284000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-2330-2026Q3"
           ],
@@ -5502,8 +5502,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 2330 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的 operatingProfit（ifrs-full:ProfitLossFromOperatingActivities）、revenue（ifrs-full:Revenue），本欄由這些事實計算，本欄 營業利益率 2026Q3 值 58.65（%）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-2330-2026Q3"
           ],
@@ -5566,8 +5566,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 2330 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:BasicEarningsLossPerShare（顯示值 29.43），本欄 基本每股盈餘 2026Q3 值 29.43（TWD/share）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-2330-2026Q3"
           ],
@@ -5633,8 +5633,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 3037 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:ProfitLossFromOperatingActivities（顯示值 6,651,152），本欄 營業利益 2026Q2 值 6651152000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-3037-2026Q2"
           ],
@@ -5691,8 +5691,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 3037 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:Revenue（顯示值 42,889,818），本欄 營業收入 2026Q2 值 42889818000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-3037-2026Q2"
           ],
@@ -5782,8 +5782,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 3037 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的 operatingProfit（ifrs-full:ProfitLossFromOperatingActivities）、revenue（ifrs-full:Revenue），本欄由這些事實計算，本欄 營業利益率 2026Q2 值 15.51（%）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-3037-2026Q2"
           ],
@@ -5846,8 +5846,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 3037 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:BasicEarningsLossPerShare（顯示值 8.45），本欄 基本每股盈餘 2026Q2 值 8.45（TWD/share）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-3037-2026Q2"
           ],
@@ -5905,8 +5905,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 3037 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:ProfitLossFromOperatingActivities（顯示值 10,527,733），本欄 營業利益 2026Q3 值 10527733000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-3037-2026Q3"
           ],
@@ -5963,8 +5963,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 3037 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:Revenue（顯示值 52,649,835），本欄 營業收入 2026Q3 值 52649835000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-3037-2026Q3"
           ],
@@ -6054,8 +6054,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 3037 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的 operatingProfit（ifrs-full:ProfitLossFromOperatingActivities）、revenue（ifrs-full:Revenue），本欄由這些事實計算，本欄 營業利益率 2026Q3 值 20.00（%）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-3037-2026Q3"
           ],
@@ -6118,8 +6118,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 3037 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:BasicEarningsLossPerShare（顯示值 6.36），本欄 基本每股盈餘 2026Q3 值 6.36（TWD/share）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-3037-2026Q3"
           ],
@@ -6185,8 +6185,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 1519 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:ProfitLossFromOperatingActivities（顯示值 1,206,081），本欄 營業利益 2026Q2 值 1206081000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-1519-2026Q2"
           ],
@@ -6243,8 +6243,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 1519 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:Revenue（顯示值 5,455,671），本欄 營業收入 2026Q2 值 5455671000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-1519-2026Q2"
           ],
@@ -6334,8 +6334,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 1519 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的 operatingProfit（ifrs-full:ProfitLossFromOperatingActivities）、revenue（ifrs-full:Revenue），本欄由這些事實計算，本欄 營業利益率 2026Q2 值 22.11（%）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-1519-2026Q2"
           ],
@@ -6398,8 +6398,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 1519 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:BasicEarningsLossPerShare（顯示值 3.23），本欄 基本每股盈餘 2026Q2 值 3.23（TWD/share）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-1519-2026Q2"
           ],
@@ -6457,8 +6457,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 1519 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:ProfitLossFromOperatingActivities（顯示值 1,798,799），本欄 營業利益 2026Q3 值 1798799000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-1519-2026Q3"
           ],
@@ -6515,8 +6515,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 1519 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:Revenue（顯示值 5,994,850），本欄 營業收入 2026Q3 值 5994850000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-1519-2026Q3"
           ],
@@ -6606,8 +6606,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 1519 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的 operatingProfit（ifrs-full:ProfitLossFromOperatingActivities）、revenue（ifrs-full:Revenue），本欄由這些事實計算，本欄 營業利益率 2026Q3 值 30.01（%）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-1519-2026Q3"
           ],
@@ -6670,8 +6670,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 1519 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:BasicEarningsLossPerShare（顯示值 4.55），本欄 基本每股盈餘 2026Q3 值 4.55（TWD/share）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-1519-2026Q3"
           ],
@@ -6737,8 +6737,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 2404 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:ProfitLossFromOperatingActivities（顯示值 5,205,062），本欄 營業利益 2026Q2 值 5205062000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-2404-2026Q2"
           ],
@@ -6795,8 +6795,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 2404 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:Revenue（顯示值 26,080,492），本欄 營業收入 2026Q2 值 26080492000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-2404-2026Q2"
           ],
@@ -6886,8 +6886,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 2404 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的 operatingProfit（ifrs-full:ProfitLossFromOperatingActivities）、revenue（ifrs-full:Revenue），本欄由這些事實計算，本欄 營業利益率 2026Q2 值 19.96（%）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-2404-2026Q2"
           ],
@@ -6950,8 +6950,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 2404 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:BasicEarningsLossPerShare（顯示值 19.92），本欄 基本每股盈餘 2026Q2 值 19.92（TWD/share）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-2404-2026Q2"
           ],
@@ -7009,8 +7009,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 2404 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:ProfitLossFromOperatingActivities（顯示值 6,081,326），本欄 營業利益 2026Q3 值 6081326000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-2404-2026Q3"
           ],
@@ -7067,8 +7067,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 2404 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:Revenue（顯示值 27,537,769），本欄 營業收入 2026Q3 值 27537769000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-2404-2026Q3"
           ],
@@ -7158,8 +7158,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 2404 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的 operatingProfit（ifrs-full:ProfitLossFromOperatingActivities）、revenue（ifrs-full:Revenue），本欄由這些事實計算，本欄 營業利益率 2026Q3 值 22.08（%）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-2404-2026Q3"
           ],
@@ -7222,8 +7222,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 2404 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:BasicEarningsLossPerShare（顯示值 24.19），本欄 基本每股盈餘 2026Q3 值 24.19（TWD/share）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-2404-2026Q3"
           ],
@@ -7289,8 +7289,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_POST1130_RECHECK",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 2327 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:ProfitLossFromOperatingActivities（顯示值 11,748,714），本欄 營業利益 2026Q2 值 11748714000（TWD）；11/30 法定補正期限後尚未重抓本期原件；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_POST1130_REFETCH_NOT_DONE_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-2327-2026Q2"
           ],
@@ -7347,8 +7347,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_POST1130_RECHECK",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 2327 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:Revenue（顯示值 44,456,327），本欄 營業收入 2026Q2 值 44456327000（TWD）；11/30 法定補正期限後尚未重抓本期原件；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_POST1130_REFETCH_NOT_DONE_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-2327-2026Q2"
           ],
@@ -7438,8 +7438,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_POST1130_RECHECK",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 2327 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的 operatingProfit（ifrs-full:ProfitLossFromOperatingActivities）、revenue（ifrs-full:Revenue），本欄由這些事實計算，本欄 營業利益率 2026Q2 值 26.43（%）；11/30 法定補正期限後尚未重抓本期原件；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_POST1130_REFETCH_NOT_DONE_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-2327-2026Q2"
           ],
@@ -7502,8 +7502,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_POST1130_RECHECK",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 2327 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:BasicEarningsLossPerShare（顯示值 4.59），本欄 基本每股盈餘 2026Q2 值 4.59（TWD/share）；11/30 法定補正期限後尚未重抓本期原件；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_POST1130_REFETCH_NOT_DONE_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-2327-2026Q2"
           ],
@@ -7561,8 +7561,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_POST1130_RECHECK",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 2327 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:ProfitLossFromOperatingActivities（顯示值 14,602,894），本欄 營業利益 2026Q3 值 14602894000（TWD）；r2、r3 重抓本期原件都未收全（curl exit 28：傳輸未完成），沒有併入；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_POST1130_REFETCH_INCOMPLETE_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-2327-2026Q3"
           ],
@@ -7647,8 +7647,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_POST1130_RECHECK",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 2327 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:Revenue（顯示值 49,531,537），本欄 營業收入 2026Q3 值 49531537000（TWD）；r2、r3 重抓本期原件都未收全（curl exit 28：傳輸未完成），沒有併入；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_POST1130_REFETCH_INCOMPLETE_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-2327-2026Q3"
           ],
@@ -7766,8 +7766,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_POST1130_RECHECK",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 2327 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的 operatingProfit（ifrs-full:ProfitLossFromOperatingActivities）、revenue（ifrs-full:Revenue），本欄由這些事實計算，本欄 營業利益率 2026Q3 值 29.48（%）；r2、r3 重抓本期原件都未收全（curl exit 28：傳輸未完成），沒有併入；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_POST1130_REFETCH_INCOMPLETE_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-2327-2026Q3"
           ],
@@ -7858,8 +7858,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_POST1130_RECHECK",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 2327 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:BasicEarningsLossPerShare（顯示值 5.83），本欄 基本每股盈餘 2026Q3 值 5.83（TWD/share）；r2、r3 重抓本期原件都未收全（curl exit 28：傳輸未完成），沒有併入；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_POST1130_REFETCH_INCOMPLETE_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-2327-2026Q3"
           ],
@@ -7953,8 +7953,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 6446 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:ProfitLossFromOperatingActivities（顯示值 3,155,413），本欄 營業利益 2026Q2 值 3155413000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-6446-2026Q2"
           ],
@@ -8011,8 +8011,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 6446 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:Revenue（顯示值 6,855,431），本欄 營業收入 2026Q2 值 6855431000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-6446-2026Q2"
           ],
@@ -8102,8 +8102,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 6446 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的 operatingProfit（ifrs-full:ProfitLossFromOperatingActivities）、revenue（ifrs-full:Revenue），本欄由這些事實計算，本欄 營業利益率 2026Q2 值 46.03（%）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-6446-2026Q2"
           ],
@@ -8166,8 +8166,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 6446 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:BasicEarningsLossPerShare（顯示值 6.13），本欄 基本每股盈餘 2026Q2 值 6.13（TWD/share）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-6446-2026Q2"
           ],
@@ -8225,8 +8225,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 6446 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:ProfitLossFromOperatingActivities（顯示值 3,128,958），本欄 營業利益 2026Q3 值 3128958000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-6446-2026Q3"
           ],
@@ -8283,8 +8283,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 6446 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:Revenue（顯示值 7,759,864），本欄 營業收入 2026Q3 值 7759864000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-6446-2026Q3"
           ],
@@ -8374,8 +8374,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 6446 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的 operatingProfit（ifrs-full:ProfitLossFromOperatingActivities）、revenue（ifrs-full:Revenue），本欄由這些事實計算，本欄 營業利益率 2026Q3 值 40.32（%）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-6446-2026Q3"
           ],
@@ -8438,8 +8438,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 6446 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:BasicEarningsLossPerShare（顯示值 7.08），本欄 基本每股盈餘 2026Q3 值 7.08（TWD/share）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-6446-2026Q3"
           ],
@@ -8505,8 +8505,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_POST1130_RECHECK",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 2883 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 tifrs-bsci-fh:NetIncomeLoss（顯示值 38,453,989），本欄 淨收益 2026Q2 值 38453989000（TWD）；11/30 法定補正期限後尚未重抓本期原件；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_POST1130_REFETCH_NOT_DONE_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-2883-2026Q2"
           ],
@@ -8563,8 +8563,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_POST1130_RECHECK",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 2883 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:ProfitLoss（顯示值 16,755,995），本欄 本期淨利 2026Q2 值 16755995000（TWD）；11/30 法定補正期限後尚未重抓本期原件；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_POST1130_REFETCH_NOT_DONE_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-2883-2026Q2"
           ],
@@ -8623,8 +8623,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_POST1130_RECHECK",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 2883 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:BasicEarningsLossPerShare（顯示值 0.95），本欄 基本每股盈餘 2026Q2 值 0.95（TWD/share）；11/30 法定補正期限後尚未重抓本期原件；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_POST1130_REFETCH_NOT_DONE_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-2883-2026Q2"
           ],
@@ -8907,8 +8907,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 3029 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:ProfitLossFromOperatingActivities（顯示值 507,284），本欄 營業利益 2026Q2 值 507284000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-3029-2026Q2"
           ],
@@ -8965,8 +8965,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 3029 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:Revenue（顯示值 7,242,340），本欄 營業收入 2026Q2 值 7242340000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-3029-2026Q2"
           ],
@@ -9056,8 +9056,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 3029 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的 operatingProfit（ifrs-full:ProfitLossFromOperatingActivities）、revenue（ifrs-full:Revenue），本欄由這些事實計算，本欄 營業利益率 2026Q2 值 7.00（%）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-3029-2026Q2"
           ],
@@ -9120,8 +9120,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 3029 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:BasicEarningsLossPerShare（顯示值 1.86），本欄 基本每股盈餘 2026Q2 值 1.86（TWD/share）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-3029-2026Q2"
           ],
@@ -9179,8 +9179,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 3029 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:ProfitLossFromOperatingActivities（顯示值 513,358），本欄 營業利益 2026Q3 值 513358000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-3029-2026Q3"
           ],
@@ -9237,8 +9237,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 3029 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:Revenue（顯示值 9,501,280），本欄 營業收入 2026Q3 值 9501280000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-3029-2026Q3"
           ],
@@ -9328,8 +9328,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 3029 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的 operatingProfit（ifrs-full:ProfitLossFromOperatingActivities）、revenue（ifrs-full:Revenue），本欄由這些事實計算，本欄 營業利益率 2026Q3 值 5.40（%）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-3029-2026Q3"
           ],
@@ -9392,8 +9392,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 3029 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:BasicEarningsLossPerShare（顯示值 2.19），本欄 基本每股盈餘 2026Q3 值 2.19（TWD/share）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-3029-2026Q3"
           ],
@@ -9459,8 +9459,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 6782 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:ProfitLossFromOperatingActivities（顯示值 379,307），本欄 營業利益 2026Q2 值 379307000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-6782-2026Q2"
           ],
@@ -9517,8 +9517,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 6782 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:Revenue（顯示值 1,267,858），本欄 營業收入 2026Q2 值 1267858000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-6782-2026Q2"
           ],
@@ -9608,8 +9608,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 6782 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的 operatingProfit（ifrs-full:ProfitLossFromOperatingActivities）、revenue（ifrs-full:Revenue），本欄由這些事實計算，本欄 營業利益率 2026Q2 值 29.92（%）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-6782-2026Q2"
           ],
@@ -9672,8 +9672,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 6782 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:BasicEarningsLossPerShare（顯示值 4.63），本欄 基本每股盈餘 2026Q2 值 4.63（TWD/share）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-6782-2026Q2"
           ],
@@ -9731,8 +9731,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 6782 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:ProfitLossFromOperatingActivities（顯示值 400,603），本欄 營業利益 2026Q3 值 400603000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-6782-2026Q3"
           ],
@@ -9789,8 +9789,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 6782 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:Revenue（顯示值 1,452,968），本欄 營業收入 2026Q3 值 1452968000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-6782-2026Q3"
           ],
@@ -9880,8 +9880,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 6782 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的 operatingProfit（ifrs-full:ProfitLossFromOperatingActivities）、revenue（ifrs-full:Revenue），本欄由這些事實計算，本欄 營業利益率 2026Q3 值 27.57（%）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-6782-2026Q3"
           ],
@@ -9944,8 +9944,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 6782 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:BasicEarningsLossPerShare（顯示值 6.32），本欄 基本每股盈餘 2026Q3 值 6.32（TWD/share）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-6782-2026Q3"
           ],
@@ -10011,8 +10011,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 1303 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:ProfitLossFromOperatingActivities（顯示值 11,357,281），本欄 營業利益 2026Q2 值 11357281000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-1303-2026Q2"
           ],
@@ -10069,8 +10069,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 1303 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:Revenue（顯示值 83,646,883），本欄 營業收入 2026Q2 值 83646883000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-1303-2026Q2"
           ],
@@ -10160,8 +10160,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 1303 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的 operatingProfit（ifrs-full:ProfitLossFromOperatingActivities）、revenue（ifrs-full:Revenue），本欄由這些事實計算，本欄 營業利益率 2026Q2 值 13.58（%）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-1303-2026Q2"
           ],
@@ -10224,8 +10224,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 1303 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:BasicEarningsLossPerShare（顯示值 3.37），本欄 基本每股盈餘 2026Q2 值 3.37（TWD/share）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-1303-2026Q2"
           ],
@@ -10283,8 +10283,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 1303 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:ProfitLossFromOperatingActivities（顯示值 18,291,183），本欄 營業利益 2026Q3 值 18291183000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-1303-2026Q3"
           ],
@@ -10341,8 +10341,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 1303 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:Revenue（顯示值 95,597,010），本欄 營業收入 2026Q3 值 95597010000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-1303-2026Q3"
           ],
@@ -10432,8 +10432,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 1303 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的 operatingProfit（ifrs-full:ProfitLossFromOperatingActivities）、revenue（ifrs-full:Revenue），本欄由這些事實計算，本欄 營業利益率 2026Q3 值 19.13（%）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-1303-2026Q3"
           ],
@@ -10496,8 +10496,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 1303 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:BasicEarningsLossPerShare（顯示值 4.90），本欄 基本每股盈餘 2026Q3 值 4.90（TWD/share）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-1303-2026Q3"
           ],
@@ -10563,8 +10563,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 3491 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:ProfitLossFromOperatingActivities（顯示值 241,443），本欄 營業利益 2026Q2 值 241443000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-3491-2026Q2"
           ],
@@ -10621,8 +10621,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 3491 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:Revenue（顯示值 902,029），本欄 營業收入 2026Q2 值 902029000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-3491-2026Q2"
           ],
@@ -10712,8 +10712,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 3491 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的 operatingProfit（ifrs-full:ProfitLossFromOperatingActivities）、revenue（ifrs-full:Revenue），本欄由這些事實計算，本欄 營業利益率 2026Q2 值 26.77（%）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-3491-2026Q2"
           ],
@@ -10776,8 +10776,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 3491 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:BasicEarningsLossPerShare（顯示值 4.47），本欄 基本每股盈餘 2026Q2 值 4.47（TWD/share）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-3491-2026Q2"
           ],
@@ -10835,8 +10835,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 3491 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:ProfitLossFromOperatingActivities（顯示值 195,445），本欄 營業利益 2026Q3 值 195445000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-3491-2026Q3"
           ],
@@ -10893,8 +10893,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 3491 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:Revenue（顯示值 842,939），本欄 營業收入 2026Q3 值 842939000（TWD）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-3491-2026Q3"
           ],
@@ -10984,8 +10984,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 3491 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的 operatingProfit（ifrs-full:ProfitLossFromOperatingActivities）、revenue（ifrs-full:Revenue），本欄由這些事實計算，本欄 營業利益率 2026Q3 值 23.19（%）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-3491-2026Q3"
           ],
@@ -11048,8 +11048,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_VALIDITY_AND_REVIEW",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 3491 2026Q3 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:BasicEarningsLossPerShare（顯示值 3.67），本欄 基本每股盈餘 2026Q3 值 3.67（TWD/share）；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-3491-2026Q3"
           ],
@@ -11115,8 +11115,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_POST1130_RECHECK",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 2882 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 tifrs-bsci-fh:NetIncomeLoss（顯示值 88,335,024），本欄 淨收益 2026Q2 值 88335024000（TWD）；11/30 法定補正期限後尚未重抓本期原件；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_POST1130_REFETCH_NOT_DONE_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-2882-2026Q2"
           ],
@@ -11173,8 +11173,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_POST1130_RECHECK",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 2882 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:ProfitLoss（顯示值 44,860,214），本欄 本期淨利 2026Q2 值 44860214000（TWD）；11/30 法定補正期限後尚未重抓本期原件；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_POST1130_REFETCH_NOT_DONE_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-2882-2026Q2"
           ],
@@ -11233,8 +11233,8 @@
           ],
           "observedAt": "2026-11-16",
           "validUntil": null,
-          "validUntilReason": "待核來源效期／具名事件／最早重驗點，不預填季底",
-          "status": "EXTRACTED_PENDING_POST1130_RECHECK",
+          "validUntilReason": "本人 2026-12-09 方向 D6（RS33-OD-20261209-D6；本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效）：讀到 MOPS 2882 2026Q2 合併財報單季欄（觀測日 2026-11-16，身分與單季事實已核）中的事實 ifrs-full:BasicEarningsLossPerShare（顯示值 2.80），本欄 基本每股盈餘 2026Q2 值 2.80（TWD/share）；11/30 法定補正期限後尚未重抓本期原件；來源效期未核（validUntil 不填）、會計政策與重編未核、獨立審查未做；最早重驗點 2027-03-31。這是格式佔位，不是已核結論；真資料補到即覆蓋。",
+          "status": "EXTRACTED_2026-11-16_POST1130_REFETCH_NOT_DONE_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY",
           "collectionSeedIds": [
             "financial-2882-2026Q2"
           ],
