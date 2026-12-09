@@ -1,6 +1,5 @@
 """12/19 課堂版判斷包的測試。全部離線；不需要 jcv-courses 或收據，底稿由提案的 from 值還原後核 SHA。"""
 import copy
-from datetime import datetime, timedelta
 from decimal import Decimal
 import json
 from pathlib import Path
@@ -12,7 +11,6 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_bundle as bb
-import fetch_mops as fm
 import read_originals as ro
 
 OUT = bb.HERE / 'bytes'
@@ -161,10 +159,26 @@ class Bundle(unittest.TestCase):
         self.assertEqual(approval['status'], 'adopted')
         self.assertEqual(approval['proposals'][0]['sha256'], bb.sha(files[f'proposals/{ID}.json']))
 
+    def test_adopt_refuses_bad_days_and_outside_paths(self):
+        good = ('docs/a.md', '- 結論：PASS\n'.encode())
+        for day in ('2026-12-99', '2026-12-09', '2027-01-01'):
+            with self.assertRaises(ValueError):
+                bb.adopt(OUT, good, good, day, 'IMAP-R032')
+        for path in ('/docs/b.md', '../b.md', 'docs/../../b.md'):
+            with self.assertRaisesRegex(ValueError, 'inside the repo'):
+                bb.adopt(OUT, good, (path, good[1]), '2026-12-12', 'IMAP-R032')
+
+    def test_every_deck_reason_names_its_page(self):
+        for code in CODES:
+            for key in ('轉', '缺', '漲'):
+                self.assertRegex(self.rows[code]['factors'][key]['reason'], r'p\.\d+|全\d+頁')
+
     def test_documents_quote_the_simulated_numbers(self):
         result = json.loads((bb.HERE / 'evidence/simulation-20261209.json').read_text('utf-8'))
         self.assertEqual(result['bundleSha256'], bb.sha(self.new_raw))
-        self.assertTrue(result['beforeMatchesProduction'])
+        self.assertTrue(result['beforeMatchesProduction'] and result['other17Unchanged'])
+        for outcome in result['fullAssemble'].values():
+            self.assertRegex(outcome, r'^PASS .*sameAsCalculate=true .*reasonsOnPage=true$')
         sheet = (bb.HERE / f'OWNER-SIGN-{ID}.md').read_text('utf-8')
         for code in CODES:
             row = result['directions'][code]
@@ -193,6 +207,14 @@ class Originals(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'ambiguous'):
             ro.extract(page.format('', '0.87') + fact.format('', '0.88'), '6213', 2026, 1)
 
+    def test_extract_applies_scale_and_skips_segment_facts(self):
+        context = ('<xbrli:context id="{}"><xbrli:identifier scheme="x">6213</xbrli:identifier>{}<xbrli:startDate>2026-01-01</xbrli:startDate>'
+                   '<xbrli:endDate>2026-03-31</xbrli:endDate></xbrli:context>')
+        fact = '<ix:nonFraction name="ifrs-full:ProfitLossFromOperatingActivities" contextRef="{}" format="ixt:numdotdecimal" scale="3" unitRef="TWD">{}</ix:nonFraction>'
+        page = ('<title> 6213 2026Q1 Financial report</title>2026Q1 Consolidated Financial Report' + context.format('A', '')
+                + context.format('B', '<xbrli:segment>x</xbrli:segment>') + fact.format('A', '424,199') + fact.format('B', '999'))
+        self.assertEqual(ro.extract(page, '6213', 2026, 1), {'operatingProfit/2026-01-01..2026-03-31': '424199000'})
+
     def test_quote_must_be_on_its_page(self):
         deck = dict(code='1', pages=2, quotes=[dict(page=2, text='毛 利 率 30%')])
         ro.check_decks([deck], {'1': '--- 第 1 頁 ---\n甲\n--- 第 2 頁 ---\n毛利率 30%\n'})
@@ -200,41 +222,19 @@ class Originals(unittest.TestCase):
             ro.check_decks([deck], {'1': '--- 第 1 頁 ---\n毛利率 30%\n--- 第 2 頁 ---\n乙\n'})
 
 
-class Fetcher(unittest.TestCase):
-    NOW = datetime(2026, 12, 10, 0, 10, tzinfo=fm.TAIPEI)
-
-    def ledger(self, items, seconds_ago=60):
-        stamp = (self.NOW - timedelta(seconds=seconds_ago)).isoformat()
-        return dict(count=len(items), gets=[dict(item=i, url=f'u{n}', finishedAt=stamp) for n, i in enumerate(items)])
-
-    def test_only_listed_urls(self):
-        for ident, url in (('E-9999-2025Q4', None), ('B-3017-deck', 'https://example.com/nas/STR/301720261202M001.pdf'),
-                           ('B-3017-deck', 'http://mopsov.twse.com.tw/nas/STR/301720261202M001.pdf'),
-                           ('B-3017-deck', fm.BASE + '/nas/STR/323120261202M001.pdf'), ('E-3017-2025Q4', fm.BASE + '/other')):
-            with self.assertRaises(ValueError):
-                fm.resolve(ident, url)
-        self.assertEqual(fm.resolve('B-3017-deck', fm.BASE + '/nas/STR/301720261202M001.pdf')[0], 'B-3017')
-
-    def test_limits_stop_and_gap(self):
-        admit = lambda ledger, item='C-3017', url='new', stopped=False: fm.admit(ledger, stopped, item, url, self.NOW)
-        self.assertEqual(admit(self.ledger([])), 0)
-        self.assertEqual(admit(self.ledger(['E-3017'])), 0)
-        self.assertGreater(admit(self.ledger(['E-3017'], 2)), 8)
-        for bad in (lambda: admit(self.ledger([]), stopped=True), lambda: admit(self.ledger(['x'] * 10)), lambda: admit(self.ledger(['C-3017'] * 4)),
-                    lambda: admit(self.ledger(['E-3017']), url='u0')):
-            with self.assertRaises(RuntimeError):
-                bad()
-
-    def test_blocked_pages(self):
-        self.assertIsNone(fm.blocked_reason(200, ('正常' * 200).encode()))
-        for status, body in ((403, b'x' * 999), (429, b'x' * 999), (302, b'x' * 999), (200, b''), (200, ('查詢過於頻繁' + ' ' * 999).encode()), (200, ('查詢過於頻繁' + ' ' * 999).encode('big5'))):
-            self.assertIsNotNone(fm.blocked_reason(status, body))
-
-    def test_record_matches_budget(self):
+class Online(unittest.TestCase):
+    def test_request_record_stays_inside_the_budget(self):
         record = bb.load('evidence/mops-online-readings.json')
-        self.assertEqual(record['used'], len(record['readings']))
-        self.assertLessEqual(record['used'], fm.LIMIT)
-        self.assertEqual({r['id'] for r in record['readings']}, set(fm.FIXED))
+        ids = [r['id'] for r in record['readings']]
+        self.assertEqual((record['host'], record['limit'], record['used']), ('mopsov.twse.com.tw', 10, len(set(ids))))
+        self.assertLessEqual(record['used'], record['limit'])
+        for prefix, limit in (('B-3017', 2), ('C-3017', 4), ('E-3017', 2), ('E-6213', 2)):
+            self.assertLessEqual(sum(i.startswith(prefix) for i in ids), limit)
+
+    def test_no_network_code_in_this_folder(self):
+        for path in [*bb.HERE.glob('*.py'), *bb.HERE.glob('*.mjs')]:
+            if path.name != Path(__file__).name:
+                self.assertNotRegex(path.read_text('utf-8'), r'\b(curl|urllib|requests|http\.client|fetch\()')
 
 
 if __name__ == '__main__':

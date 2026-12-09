@@ -22,7 +22,7 @@
       "requiredRole": "owner",
       "field": "directions[code=3231].factors.漲.reason",
       "from": "缺同規格調價數據",
-      "to": "已查11/11法說簡報與11月公告，沒有同規格伺服器調價數據，仍未知",
+      "to": "已查11/11法說簡報（全18頁）與截至11/21的公告，沒有同規格伺服器調價數據，仍未知",
       "kind": "evidence-refresh",
       "status": "open"
     },
@@ -85,7 +85,7 @@
       "requiredRole": "owner",
       "field": "directions[code=3231].factors.缺.reason",
       "from": "缺成品供不應求數據",
-      "to": "已查11/11法說簡報與11月公告，沒有供不應求、未交訂單或交期數據，仍未知",
+      "to": "已查11/11法說簡報（全18頁）與截至11/21的公告，沒有供不應求、未交訂單或交期數據，仍未知",
       "kind": "evidence-refresh",
       "status": "open"
     },
@@ -218,7 +218,7 @@
       "requiredRole": "owner",
       "field": "directions[code=3231].factors.轉.reason",
       "from": "整櫃新平台交付有展望，新業務利潤尚未拆分",
-      "to": "法說把雲端客戶伺服器（含ASIC）列為新成長引擎，2026前三季AI營收占80%；AI業務獲利沒有拆分，維持0.5",
+      "to": "11/11法說簡報p.7把雲端客戶伺服器（含ASIC）列為新成長引擎，p.5寫2026前三季AI營收占80%；AI業務獲利沒有拆分，維持0.5",
       "kind": "evidence-refresh",
       "status": "open"
     },
@@ -403,7 +403,7 @@
       "requiredRole": "owner",
       "field": "directions[code=3017].factors.漲.reason",
       "from": "採購壓價，漲價項0分",
-      "to": "已查11/10法說簡報與11、12月公告，沒有同規格售價或議價資料；10/9採購壓價的依據已到期，改列未知",
+      "to": "已查11/10法說簡報（全20頁）與截至12/10的公告，沒有同規格售價或議價資料；10/9採購壓價的依據已到期，改列未知",
       "kind": "evidence-refresh",
       "status": "open"
     },
@@ -474,7 +474,7 @@
       "requiredRole": "owner",
       "field": "directions[code=3017].factors.缺.reason",
       "from": "缺產品缺貨數據",
-      "to": "已查11/10法說簡報與11、12月公告，沒有散熱件缺貨、未交訂單或交期數據，仍未知",
+      "to": "已查11/10法說簡報（全20頁）與截至12/10的公告，沒有散熱件缺貨、未交訂單或交期數據，仍未知",
       "kind": "evidence-refresh",
       "status": "open"
     },
@@ -641,7 +641,7 @@
       "requiredRole": "owner",
       "field": "directions[code=3017].factors.轉.reason",
       "from": "液冷新需求有具體展望，液冷獲利占比未拆",
-      "to": "已查11/10法說簡報與11、12月公告，只有散熱與伺服器營收占比，沒有液冷量產、占比或獲利；10/9依據已到期，由0.5降為未知",
+      "to": "已查11/10法說簡報與截至12/10的公告，p.10–14只有散熱與伺服器營收占比，沒有液冷量產、占比或獲利；10/9依據已到期，由0.5降為未知",
       "kind": "evidence-refresh",
       "status": "open"
     },
@@ -822,7 +822,7 @@
       "requiredRole": "owner",
       "field": "directions[code=6213].factors.漲.reason",
       "from": "公司8月營收申報稱受惠漲價效應與AI需求，未拆同規格CCL成交價、產品組合與原料成本後的利潤",
-      "to": "11/17法說簡報沒有調價或成交價；毛利率由22.02%升到34.33%但沒有寫原因，不能當漲價證據。10/9依據已到期，由0.5降為未知",
+      "to": "11/17法說簡報（全26頁）與截至11/21的公告沒有調價或成交價；p.17毛利率由2026Q2的22.02%升到2026Q3的34.33%，但沒有寫原因，不能當漲價證據。10/9依據已到期，由0.5降為未知",
       "kind": "evidence-refresh",
       "status": "open"
     },
@@ -897,7 +897,7 @@
       "requiredRole": "owner",
       "field": "directions[code=6213].factors.缺.reason",
       "from": "原料到料風險不是CCL缺貨",
-      "to": "11/17法說簡報只有產能與擴產規劃，沒有CCL成品供不應求、未交訂單或交期數據，仍未知",
+      "to": "11/17法說簡報p.11–12只有產能與擴產規劃，簡報與截至11/21的公告都沒有CCL成品供不應求、未交訂單或交期數據，仍未知",
       "kind": "evidence-refresh",
       "status": "open"
     },
@@ -1034,7 +1034,7 @@
       "requiredRole": "owner",
       "field": "directions[code=6213].factors.轉.reason",
       "from": "低損耗材料升級已見，量產與獲利占比未拆",
-      "to": "法說列出M8、M9高速材料並稱市占率將顯著提升，基礎建設占2026Q3營收74%；高階材料的量產、占比與獲利沒有拆分，維持0.5",
+      "to": "11/17法說簡報p.10列出M8、M9高速材料並稱「市占率將顯著提升」，p.20基礎建設占2026Q3營收74%；高階材料的量產、占比與獲利沒有拆分，維持0.5",
       "kind": "evidence-refresh",
       "status": "open"
     },

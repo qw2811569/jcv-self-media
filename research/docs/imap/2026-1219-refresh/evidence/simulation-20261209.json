@@ -1,7 +1,7 @@
 {
   "release": "4a853c2f7d017124e96f55630dd855ae93a9b2ef",
   "marketTradeDate": "2026-12-09",
-  "bundleSha256": "86b61dcdbdbb4497f0422676694e460c81215d0614abe0f24f4aeb905067e686",
+  "bundleSha256": "1b8c3ed7c5cf3027ddafe510a665f1ae3ac0f25cc9530f98f6bf6831655cb224",
   "validateJudgment": "PASS",
   "beforeMatchesProduction": true,
   "directions": {
@@ -1280,6 +1280,29 @@
       "watch": 3
     }
   },
+  "rankingAfter": [
+    "1 塑化 59 watch",
+    "2 ODM／伺服器 50 priority",
+    "3 光通訊／矽光子 46 watch",
+    "4 NOR／一般DRAM 41 watch",
+    "5 高速交換器 36 none",
+    "5 BBU備援電源 36 none",
+    "7 半導體製程耗材 35 none",
+    "8 散熱 30 none",
+    "9 被動元件 29 none",
+    "10 金融 28 none",
+    "11 藥品／CDMO 26 none",
+    "12 CCL 24 none",
+    "12 低軌衛星 24 none",
+    "14 先進封裝 22 none",
+    "15 ASIC 20 none",
+    "16 ABF載板 19 none",
+    "17 先進製程廠務 18 none",
+    "18 重電／電網 10 none",
+    "19 資訊服務 2 none",
+    "20 醫材／隱形眼鏡 -2 none"
+  ],
+  "other17Unchanged": true,
   "expiredOnDates": {
     "2026-12-18": {
       "3017": [],
@@ -1334,7 +1357,7 @@
     "simulatedSigned_20261209": "REJECT G-ENG-02: approval outside validity window"
   },
   "fullAssemble": {
-    "withoutBaseline": "PASS gates=10 sameAsCalculate=true",
-    "withProductionBaseline": "PASS gates=11 sameAsCalculate=true"
+    "withoutBaseline": "PASS gates=10 sameAsCalculate=true pageScan=4 reasonsOnPage=true",
+    "withProductionBaseline": "PASS gates=11 sameAsCalculate=true pageScan=4 reasonsOnPage=true"
   }
 }

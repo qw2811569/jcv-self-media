@@ -1,6 +1,6 @@
 // 用正式機 release 的程式離線驗新判斷包：格式、12/9 席位實算、核准關卡。只讀 release 與正式資料。
 // 用法：node simulate_release.mjs --release <codeRoot> --inputs <inputs.json> --candidate <bytes/> --base <10/9-c.json> 
-//   --sim-root／--sim-pending-root／--sim-1209-root <make_sim_roots.py 產的三個根目錄> --out <結果.json>
+//   --sim-root／--sim-pending-root／--sim-1209-root <make_sim_roots.py 產的三個根目錄> --out <結果.json> [--page-out <學員頁預覽.html>]
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -12,6 +12,8 @@ const { validateJudgment } = await load('lib/judgment-validation.mjs');
 const { canonicalJson, sha256 } = await load('lib/core-data.mjs');
 const { assemble, calculateDirections, expiredPaths } = await load('pipeline/assemble.mjs');
 const { checkApproval } = await load('pipeline/approval-gate.mjs');
+const { publicFiles } = await load('pipeline/publish.mjs');
+const { scanPageV2Bytes, PAGE_V2_RELEASE_FILES } = await load('render/output-gates-v2.mjs');
 
 const CODES = ['3231', '3017', '6213'];
 const ID = '2026-12-12-a';
@@ -39,6 +41,11 @@ result.directions = Object.fromEntries(after.map(row => [row.representative.code
   before: pick(before.find(item => item.directionId === row.directionId)), after: pick(row) }]));
 const counts = rows => rows.reduce((all, row) => ({ ...all, [row.seat]: (all[row.seat] ?? 0) + 1 }), {});
 result.seats = { before: counts(before), after: counts(after) };
+result.rankingAfter = [...after].sort((a, b) => a.scores.rank - b.scores.rank).map(row => `${row.scores.rank} ${row.direction} ${row.scores.total} ${row.seat}`);
+result.other17Unchanged = after.filter(row => !CODES.includes(row.representative.code)).every(row => {
+  const old = before.find(item => item.directionId === row.directionId);
+  return old.scores.total === row.scores.total && old.seat === row.seat;
+});
 result.expiredOnDates = Object.fromEntries(['2026-12-18', '2026-12-31'].map(date => [date, Object.fromEntries(CODES.map(code => [code, expiredPaths(bundle.directions.find(row => row.representative.code === code), date)]))]));
 
 // 邊界：緯創剛好 50 分，收盤漲到哪裡會掉出優先席。
@@ -70,7 +77,12 @@ result.gate = {
 const full = baseline => attempt(() => {
   const built = assemble({ ...inputs, judgment: bundle, judgmentBytes: bytes, runDate: '2026-12-12', root: args['sim-1209-root'], baseline, releaseId: undefined });
   const same = built.assembled.directions.every(row => canonicalJson(pick(row)) === canonicalJson(result.directions[row.representative.code].after));
-  return { status: `PASS gates=${built.gates.length} sameAsCalculate=${same}` };
+  // 學員頁：用正式機的產頁與掃描程式，確認新理由文字上得了頁面（財拿滿分時頁面本來就不印理由）。
+  const files = publicFiles(built, market, { rubric, rubricBytes });
+  const scanned = scanPageV2Bytes(files, { allowedFiles: PAGE_V2_RELEASE_FILES });
+  const shown = CODES.every(code => ['轉', '缺', '漲'].every(key => String(files['index.html']).includes(bundle.directions.find(row => row.representative.code === code).factors[key].reason)));
+  if (args['page-out']) writeFileSync(args['page-out'], files['index.html']);
+  return { status: `PASS gates=${built.gates.length} sameAsCalculate=${same} pageScan=${scanned.length} reasonsOnPage=${shown}` };
 });
 result.fullAssemble = { withoutBaseline: full(null), withProductionBaseline: full({ ...inputs, scope: inputs.scope }) };
 writeFileSync(args.out, JSON.stringify(result, null, 2) + '\n');

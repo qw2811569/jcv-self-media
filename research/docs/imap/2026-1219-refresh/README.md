@@ -17,11 +17,10 @@
 | `evidence/mops-online-readings.json` | 12/10 的 7 次 MOPS 取件與判讀（上限 10） |
 | `evidence/simulation-20261209.json` | 正式機程式用 12/9 行情的離線實算 |
 | `read_originals.py`、`build_bundle.py` | 抽數字、產判斷包 |
-| `fetch_mops.py` | 取件器（已用完，不要再跑） |
 | `make_sim_roots.py`、`simulate_release.mjs` | 離線實算與核准關卡模擬 |
 | `test_refresh.py` | 測試，不需要外部檔案 |
 
-財報與公告原件在收據 `/Volumes/JCV-Projects/tools/briefs/receipts/jcv-self-media-imap-1219-20261210/online/`，不進 repo。
+12/10 取得的財報與公告原件、取件程式、請求帳本都在收據 `jcv-self-media-imap-1219-20261210` 的 `online/`，不進 repo。上網額度已關帳，這個目錄沒有任何連網程式。
 
 ## 重建與測試
 
@@ -54,5 +53,6 @@ python3 research/docs/imap/2026-1219-refresh/build_bundle.py build --base <2026-
 - 12/10 之後的行情。緯創剛好 50 分，收盤高於約 173.04 元就掉出優先席。
 - 本人核准、非作者的 Claude 審查、正式機採用。模擬用的是假簽核，只證明格式走得通。
 - 緯創 2025 全年 EPS 9.04 只有簡報（第 12、13、17 頁），沒有抓該年度財報；前三季兩個數字有財報對過。
+- 其他方向的 EPS 仍是 10/9 的模型估算，榜單上兩種算法並存，名次不能直接比。
 - 倍數 15、25、30 沒有重新評估，只是沿用。
 - 緯創、聯茂的 11 月公告列表是 11/21 取得，沒有查 11/21 之後的。

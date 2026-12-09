@@ -7,6 +7,7 @@ adopt：本人簽完後，用同一份內容把草稿轉成 adopted；沒有簽�
 """
 import argparse
 import copy
+from datetime import date
 from decimal import Decimal, ROUND_HALF_UP
 import hashlib
 import json
@@ -190,8 +191,9 @@ def write_files(root, files):
 def adopt(candidate, owner_review, migration_review, decided, ruling):
     """簽核後的正式檔。兩份審查文件都要寫明「結論：PASS」；本函式不代寫、不代簽。"""
     ident = load('judgment-inputs.json')['bundleId']
-    require(re.fullmatch(r'2026-12-\d{2}', decided), 'decidedAt must be the real signing day')
+    require('2026-12-10' <= date.fromisoformat(decided).isoformat() <= '2026-12-31', 'decidedAt must be a signing day inside the approval window')
     for path, raw in (owner_review, migration_review):
+        require(not path.startswith('/') and '..' not in path.split('/'), 'review path must stay inside the repo: ' + path)
         text = raw.decode('utf-8')
         require(re.search(r'結論[：:]\s*\*{0,2}PASS\b', text) and not re.search(r'結論[：:]\s*\*{0,2}FAIL\b', text), 'review not PASS: ' + path)
     bundle_raw = (candidate / f'judgment/{ident}.json').read_bytes()
@@ -223,7 +225,8 @@ def main():
     if args.command == 'build':
         files = build_all(args.base.read_bytes())
     else:
-        files = adopt(args.candidate, *[(p, (args.root / p).read_bytes()) for p in (args.owner_review, args.migration_review)], args.decided_at, args.ruling_id)
+        reviews = [(p, (args.root / p).read_bytes()) for p in (args.owner_review, args.migration_review)]
+        files = adopt(args.candidate, *reviews, args.decided_at, args.ruling_id)
     write_files(args.output, files)
     print(json.dumps({name: sha(raw) for name, raw in files.items()}, ensure_ascii=False, indent=2))
 

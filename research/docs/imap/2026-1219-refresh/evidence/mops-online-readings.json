@@ -3,7 +3,7 @@
   "host": "mopsov.twse.com.tw",
   "limit": 10,
   "used": 7,
-  "ledger": "收據 online/get-ledger.json（原始回應不進 repo）",
+  "ledger": "收據 jcv-self-media-imap-1219-20261210 的 online/get-ledger.json；原始回應與取件程式也在那裡，不進 repo",
   "readings": [
     {"id": "E-6213-2025Q4", "sha256": "aa2bd5e4afa36318657969aa3a9ca0cd853ff7fd8bd1794a2b32d874711dc2cf", "finding": "2025 全年基本 EPS 4.16 元；與 11/17 簡報 p.21 相同"},
     {"id": "E-3017-2025Q4", "sha256": "7d13b8b237bee2b59e465f8c1dcaa2ec37f5b8863c592e2a687ed757f197b9a1", "finding": "2025 全年基本 EPS 49.17 元；RS-54 記的回應 SHA 是 e7bf5410…，兩次取件工具不同，SHA 不同，RS-54 沒留原件，不能逐 byte 比"},

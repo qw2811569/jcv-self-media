@@ -1,6 +1,6 @@
 {
   "schema": "imap.approval/v1",
-  "bundleSha256": "86b61dcdbdbb4497f0422676694e460c81215d0614abe0f24f4aeb905067e686",
+  "bundleSha256": "1b8c3ed7c5cf3027ddafe510a665f1ae3ac0f25cc9530f98f6bf6831655cb224",
   "role": "owner",
   "scope": [
     "directions[code=3231].factors.漲.observedAt",
@@ -168,7 +168,7 @@
   "proposals": [
     {
       "path": "lecture/新手投資講座/industry-map/research/proposals/2026-12-12-a.json",
-      "sha256": "99f1b08adf236211bd80d4c1a1274f93de4499cdcff53dcb1ad183ed6bc53003"
+      "sha256": "fb351757a7f8d1de62425f3911aaf91de4327c5558bdbbcd94ad0650b6dc5294"
     }
   ],
   "rubricSha256": "a8dedafa389b69bcbd1ef42ac447cb53c6d47ad6c929b8d7f28a77dddd78e633"
