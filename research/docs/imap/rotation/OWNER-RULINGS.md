@@ -34,6 +34,45 @@ ownerRuling 來源為 **Assistant 選項卡，2026-11-17（星期二）約 20:40
 
 20 個 `autoCompetitionEnabled=false` 與 40 個 `usableForRotation=false` 全數保留；40 份完整研究／效期／review 尚未齊。Q1 的「缺 R1」已由本次補足，但 seed 的 `effectiveFrom/baselineSha` 與逐股資格仍未補，不能由空 state 自選冠軍。
 
+## <a id="q7b-scope"></a>Q7-B 範圍補登（RS-33，2026-12-01（星期二）追加）
+
+本人在 2026-11-17（星期二）約 22:3x（Asia/Taipei）於 Assistant 選項卡簽了 Q7-B 的**範圍**。本節只補登這次範圍，原件是 Assistant 轉述，沒有選項卡匯出、卡片 ID 或精確秒數，所以不杜撰裁示編號，`decidedAt` 也不填。
+
+| 項目 | 內容 |
+| --- | --- |
+| 原件 | RS-33 任務說明「追加（2026-11-18（星期三），P4 U4b 後續）」第 2 點：「把本人 2026-11-17（星期二）約 22:3x 在 Assistant 選項卡簽的 Q7-B 範圍（3 試點、每方向≤1、全圖≤3、緊接上季、法定期限後 3 曆日）補登到研究原件」。檔案 `/Volumes/JCV-Projects/對話紀錄/jcv-self-media/03-任務清單（到11-25清晨）.md` 第 328 行（引文中的星期為本檔補註），本次讀到的 SHA256 `3e5192e0b5b409527cb9a2eb191830f0c2680b5418bdb19964004211152ec2b0`。 |
+| 旁證 | P4 `qw2811569/jcv-courses` commit `c938b562bfdbe75b2ef4dbd1c7af677efef16db3` 的 `docs/specs/imap/2026-11-18-q7b-r9-signing-draft.md` 第 8、15 行依同一範圍記「範圍已簽…exact bytes 待簽」。這是 P4 的轉記，不是本人原話。 |
+| 已簽範圍 | 試點 3 股：方向 1 的 3231 緯創、方向 3 的 3017 奇鋐、方向 11 的 3037 欣興（皆 TWSE）；每方向最多 1 股、全圖最多 3 股；只沿用同股緊接上一季；期限為法定公告期限翌日起 3 個曆日。 |
+| 仍未簽 | carry-binding manifest 的 exact bytes 與 SHA、有限 target judgment 清單、逐股絕對起迄、同事件舊 A 終點、工程閉包、R9、O6。[Q7-B-DRAFT.md](Q7-B-DRAFT.md) 的「送本人再簽的精確文字」仍要連同填齊的附件送簽。 |
+
+這次補登只把範圍寫進研究原件，**沒有**核准任何一筆 carry、沒有產生可用的期限，也不改 Q7 列「沒有核准新 judgment／工程／白名單／期限」的效力：白名單與上限已有範圍，exact 綁定仍待簽。三股的逐欄原件表見 [RS-33-HANDOFF.md](../2027-renewal/rs32/RS-33-HANDOFF.md#q7-b-三股原件欄位表)。
+
+## <a id="p4-jc99-jc100-cite"></a>P4 已記 JC-99 A、JC-100 四欄 A 的補引（RS-33，2026-12-03（星期四）追加）
+
+本節是**引用**，不是新的裁示。原始紀錄在 P4，P5 不重簽、不重設規則、不改 P4，也不據此替任何股票填值或生效日。兩段要分開讀：
+
+### 一、P4 原裁示（原始紀錄在 P4）
+
+固定版本：P4 `qw2811569/jcv-courses` commit `dd2ef0a3f56bdf33edda6f3a12107b1777a256ae`（2026-11-21（星期六）10:30:46 +08:00，「docs(imap): record November 21 owner rulings (#134)」）。兩份檔案的「本人裁示紀錄」都寫裁示時間 **2026-11-21 10:20 +08:00**（星期六，台北），來源為 APP Assistant t1h0 轉達的選項卡。
+
+| 項目 | P4 固定檔與指紋 | 原文（逐字） | 讀法 |
+| --- | --- | --- | --- |
+| <a id="jc99-a"></a>JC-99 年報季沿用政策：A | `docs/specs/imap/proposals/2027-annual-season-carry-v2/signing-draft.md`，SHA-256 `a18be4d7625a4670df706651ba9d436dcbd0e240aac115bd3ee2495c2687a193`、7678 bytes；「本人裁示紀錄」第 26–32 行 | 「本人選「暫用 Q3 財報＋寬限 3 天 A」，寬限 3 天。」（第 28 行）；同檔第 3 行「本人已在 **2026-12-31** 的選定期限前選 **A、寬限 3 個曆日**。」 | 有條件暫用 2026Q3 正式財報：同檔第 9–10 行的「建議送簽值」限 2026 年度財報在交易所換季後缺列、簽核名單內且期限已逐股確認的公司，逐股法定期限依法順延後再加 3 個曆日。JC-99 這個編號出自 P4 commit `56d77ab1`（#132）引入此草稿。`signedScope`、`scopeSha256`、`ruling.ownerRuling` 在 P4 仍待補（第 38 行），本節不代填。 |
+| <a id="jc100-a"></a>JC-100 輪替取證口徑：四欄 A | `docs/specs/imap/proposals/2026-11-rotation-disclosure-limits/signing-draft.md`，SHA-256 `ea58a054e6b8e7f28542c37d9ac5dbe1b1908d4b7ac87e68a6215df3bbfc614c`、6394 bytes；「本人裁示紀錄」第 22–28 行 | 「JC-100 輪替取證口徑：本人選「四欄都用代理值 A」：漲 A、缺 A、獲利連結 A、可比倍數 A。代理值須附官方原件，頁面標「代理值」與代理加分。」（第 24 行） | 漲、缺、獲利連結、可比倍數四欄按同檔第 11–20 行的原規格取證，代理值附官方原件並標示。第 28 行：只適用 2027Q1 輪替研究的取證方式；正式採用、影子試跑、沿用期限與範圍、R9 委任及發布仍走各自簽核。 |
+
+核對方式：`git -C <P4> show dd2ef0a3f56bdf33edda6f3a12107b1777a256ae:<上表路徑> | shasum -a 256` 應得上表 SHA；`test_build_rs33.py` 的 `test_p4_rulings_cited_are_verifiable` 會核。P4 的檔案若之後改版，以這個固定版本為本節引用對象。
+
+### 二、這次准 P5 補引（本人 2026-12-03（星期四）22:1x）
+
+| 項目 | 內容 |
+| --- | --- |
+| 原件 | `/Volumes/JCV-Projects/tools/prod-requests/jcv-self-media-open-pr-20261203.md` 第 25–27 行「本人裁示｜#116 兩題（12/3 22:1x，HA 代問）」：「本人選 **1B、2A**：南亞（1303）本期不估（`none`）；P5 補一筆引用 P4 原裁示的紀錄（P4 仍是原始紀錄）。不等於批准 #116 合併、交 P4 或啟用續期。」RS-33 本次讀到的檔案 SHA-256 `6e1986360a754fc3462c3c889c398442db4f5691f2106cae4010d290d991df6d`（repo 外檔案，之後可能再追加）。 |
+| 時間精度 | 台北 2026-12-03（星期四）22:1x。HA 代問後回傳原選項，沒有準確分鐘、秒或裁決 ID，不杜撰。 |
+| 准了什麼 | 2A：在 P5 留一筆可查的引用，研究交件時不必再把 JC-99 A、JC-100 四欄 A 寫成「待簽」。同次 1B 只裁 O6 的南亞估值選項，處理見 [RS-33-HANDOFF.md](../2027-renewal/rs32/RS-33-HANDOFF.md#本人-2026-12-03-裁示1b2a)。 |
+| 沒准什麼 | 不新增裁示編號；不代簽逐股證據、最終版本、`signedScope`／`scopeSha256`、續期 `ownerRuling`／`adopted`、R9、Q7-B exact 綁定；不據此替任何股票填代理值、期限或生效日；不批准 #116 合併、交 P4 或啟用續期。 |
+
+RS-33 交接表在 2026-12-01（星期二）寫「P5 是否另補登仍待確認（preflight G4／Q7）」；2026-12-03 起由本節取代，交接已同步改寫。
+
 ## 下一步
 
 Q7-B 可直接審的限定文字、待填 exact 附件與工程切片見 [Q7-B-DRAFT.md](Q7-B-DRAFT.md)；給 P4 的交接見 [P4-HANDOFF 的 RS-38 附錄](P4-HANDOFF.md#rs-38-本人簽核後交接)。合併後由 Assistant 轉 P4，本票不自行發送或改 P4。

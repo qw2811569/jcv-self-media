@@ -1,0 +1,348 @@
+[
+  {
+    "field": "version",
+    "from": "2026-10-09-negval",
+    "to": "2027-01-04-negval-q1-candidate"
+  },
+  {
+    "field": "valuation",
+    "from": {
+      "max": 20,
+      "bands": [
+        [
+          10,
+          8
+        ],
+        [
+          20,
+          12
+        ],
+        [
+          30,
+          16
+        ],
+        [
+          40,
+          20
+        ]
+      ],
+      "researchDeduction": 4,
+      "missing": 0,
+      "basis": "自 2026-10-08 行情日起每日以當日收盤計算；EPS 與倍數取已採用判斷包。歷史重現（9/29 課堂版）仍用 2026-09-27-legacy929。",
+      "multipleQuality": {
+        "anchored": "具名同窗口外部定價倍數",
+        "research": "研究定價或自行選用同業倍數"
+      },
+      "min": -20,
+      "negativeBands": [
+        [
+          -10,
+          -8
+        ],
+        [
+          -20,
+          -12
+        ],
+        [
+          -30,
+          -16
+        ],
+        [
+          -40,
+          -20
+        ]
+      ],
+      "negativeRule": "u < e 時取最負的 e 對應分數；邊界值歸較好的一級；負分不分 anchored／research；不可比或無估值為 0"
+    },
+    "to": {
+      "max": 20,
+      "bands": [
+        [
+          10,
+          8
+        ],
+        [
+          20,
+          12
+        ],
+        [
+          30,
+          16
+        ],
+        [
+          40,
+          20
+        ]
+      ],
+      "researchDeduction": 4,
+      "missing": 0,
+      "basis": "每日以評估日之當日收盤計算；EPS、BVPS、倍數與可比狀態只取有效且已採用的新判斷包。歷史重現仍讀原規則與原 bytes。",
+      "multipleQuality": {
+        "anchored": "具名同窗口外部定價倍數",
+        "research": "研究定價或自行選用同業倍數"
+      },
+      "min": -20,
+      "negativeBands": [
+        [
+          -10,
+          -8
+        ],
+        [
+          -20,
+          -12
+        ],
+        [
+          -30,
+          -16
+        ],
+        [
+          -40,
+          -20
+        ]
+      ],
+      "negativeRule": "u < e 時取最負的 e 對應分數；邊界值歸較好的一級；負分不分 anchored／research；不可比或無估值為 0"
+    }
+  },
+  {
+    "field": "majorGaps",
+    "from": [
+      "缺同窗估值",
+      "缺Q4事件",
+      "基準估值低於現價",
+      "估值空間不足10%"
+    ],
+    "to": [
+      "缺同窗估值",
+      "缺2027Q1事件",
+      "基準估值低於現價",
+      "估值空間不足10%"
+    ]
+  },
+  {
+    "field": "financialFactor",
+    "from": {
+      "nonFinancial": "一般公司比較相鄰單季同口徑營業利益：Q2金額高於Q1即為本業改善；營益率與EPS須另行揭露，不作為得分必要條件。",
+      "financial": "金融業比較相鄰單季同口徑淨收益與本期淨利；兩者Q2均高於Q1才算獲利改善，不套用一般公司的營業利益口徑。",
+      "periods": {
+        "from": "2026Q1",
+        "to": "2026Q2"
+      }
+    },
+    "to": {
+      "nonFinancial": "一般公司比較2026Q2與2026Q3單季同口徑營業利益：2026Q3金額高於2026Q2即為本業改善；營益率與EPS須另行揭露，不作為得分必要條件。",
+      "financial": "金融業比較2026Q2與2026Q3單季同口徑淨收益與本期淨利；兩者2026Q3均高於2026Q2才算獲利改善，不套用一般公司的營業利益口徑。",
+      "periods": {
+        "from": "2026Q2",
+        "to": "2026Q3"
+      }
+    }
+  },
+  {
+    "field": "effectiveFrom",
+    "from": "2026-10-08",
+    "to": "2027-01-04"
+  },
+  {
+    "field": "effectiveTo",
+    "from": "2026-12-31",
+    "to": "2027-03-31"
+  },
+  {
+    "field": "catalystQuarter",
+    "from": "2026Q4",
+    "to": "2027Q1"
+  },
+  {
+    "field": "derivedFrom",
+    "from": {
+      "version": "2026-09-27-legacy929",
+      "path": "lecture/新手投資講座/industry-map/research/rubric/2026-09-27-legacy929.json",
+      "sha256": "00a522e7c6a0027e2346e49ee4153b605114b3056354d9066d8ff75b90314ad5"
+    },
+    "to": {
+      "version": "2026-10-09-negval",
+      "path": "lecture/新手投資講座/industry-map/research/rubric/2026-10-09-negval.json",
+      "sha256": "a8dedafa389b69bcbd1ef42ac447cb53c6d47ad6c929b8d7f28a77dddd78e633"
+    }
+  },
+  {
+    "field": "ownerRuling",
+    "from": "IMAP-R011",
+    "to": "PENDING_OWNER_RULING"
+  },
+  {
+    "field": "changesFromPrevious",
+    "from": [
+      {
+        "field": "version",
+        "to": "2026-10-09-negval",
+        "reason": "新規則版本"
+      },
+      {
+        "field": "derivedFrom",
+        "reason": "新增：指向 v1 規則檔路徑與 sha256；v1 原有 basedOn（score-rubric.json 路徑、sha256、轉定義出處）原樣保留"
+      },
+      {
+        "field": "effectiveFrom",
+        "from": "2026-09-27",
+        "to": "2026-10-08",
+        "reason": "本人要求以新規則重算目前上線的 2026-10-08 版（IMAP-R011 對話脈絡）"
+      },
+      {
+        "field": "valuation.basis",
+        "reason": "v1 文字描述歷史重現用 9/18 收盤；v2 用於每日行情，改寫以免誤導"
+      },
+      {
+        "field": "valuation.min",
+        "to": -20,
+        "reason": "負分下限（IMAP-R011）"
+      },
+      {
+        "field": "valuation.negativeBands",
+        "reason": "負空間扣分級距（IMAP-R011）"
+      },
+      {
+        "field": "valuation.negativeRule",
+        "reason": "負級距判定與邊界歸屬（IMAP-R011）"
+      },
+      {
+        "field": "negativeValuationBands",
+        "reason": "頂層對應 valuationBands 的負級距（IMAP-R011）"
+      },
+      {
+        "field": "majorGapRule",
+        "reason": "負分後不能再以「估值分為 0」判斷缺口，改為 u < 10（規格 v1.4 §5.2）"
+      },
+      {
+        "field": "totalRange",
+        "to": [
+          -20,
+          100
+        ],
+        "reason": "總分可為負（IMAP-R011）"
+      },
+      {
+        "field": "ownerRuling",
+        "to": "IMAP-R011",
+        "reason": "核准依據"
+      },
+      {
+        "field": "interpretation",
+        "reason": "追加負空間扣分說明，日期與 effectiveFrom 一致"
+      },
+      {
+        "field": "changesFromPrevious",
+        "reason": "本清單；除列出欄位外與 v1 相同"
+      }
+    ],
+    "to": [
+      {
+        "proposal": "N01",
+        "field": "version",
+        "from": "2026-10-09-negval",
+        "to": "2027-01-04-negval-q1-candidate",
+        "reason": "RS-29 候選；未批准，須本人新裁示"
+      },
+      {
+        "proposal": "N02",
+        "field": "valuation.basis",
+        "from": "自 2026-10-08 行情日起每日以當日收盤計算；EPS 與倍數取已採用判斷包。歷史重現（9/29 課堂版）仍用 2026-09-27-legacy929。",
+        "to": "每日以評估日之當日收盤計算；EPS、BVPS、倍數與可比狀態只取有效且已採用的新判斷包。歷史重現仍讀原規則與原 bytes。",
+        "reason": "RS-29 候選；未批准，須本人新裁示"
+      },
+      {
+        "proposal": "N03",
+        "field": "financialFactor.nonFinancial",
+        "from": "一般公司比較相鄰單季同口徑營業利益：Q2金額高於Q1即為本業改善；營益率與EPS須另行揭露，不作為得分必要條件。",
+        "to": "一般公司比較2026Q2與2026Q3單季同口徑營業利益：2026Q3金額高於2026Q2即為本業改善；營益率與EPS須另行揭露，不作為得分必要條件。",
+        "reason": "RS-29 候選；未批准，須本人新裁示"
+      },
+      {
+        "proposal": "N04",
+        "field": "financialFactor.financial",
+        "from": "金融業比較相鄰單季同口徑淨收益與本期淨利；兩者Q2均高於Q1才算獲利改善，不套用一般公司的營業利益口徑。",
+        "to": "金融業比較2026Q2與2026Q3單季同口徑淨收益與本期淨利；兩者2026Q3均高於2026Q2才算獲利改善，不套用一般公司的營業利益口徑。",
+        "reason": "RS-29 候選；未批准，須本人新裁示"
+      },
+      {
+        "proposal": "N05",
+        "field": "financialFactor.periods.from",
+        "from": "2026Q1",
+        "to": "2026Q2",
+        "reason": "RS-29 候選；未批准，須本人新裁示"
+      },
+      {
+        "proposal": "N06",
+        "field": "financialFactor.periods.to",
+        "from": "2026Q2",
+        "to": "2026Q3",
+        "reason": "RS-29 候選；未批准，須本人新裁示"
+      },
+      {
+        "proposal": "N07",
+        "field": "catalystQuarter",
+        "from": "2026Q4",
+        "to": "2027Q1",
+        "reason": "RS-29 候選；未批准，須本人新裁示"
+      },
+      {
+        "proposal": "N08",
+        "field": "majorGaps",
+        "from": [
+          "缺同窗估值",
+          "缺Q4事件",
+          "基準估值低於現價",
+          "估值空間不足10%"
+        ],
+        "to": [
+          "缺同窗估值",
+          "缺2027Q1事件",
+          "基準估值低於現價",
+          "估值空間不足10%"
+        ],
+        "reason": "RS-29 候選；未批准，須本人新裁示"
+      },
+      {
+        "proposal": "N09",
+        "field": "effectiveFrom",
+        "from": "2026-10-08",
+        "to": "2027-01-04",
+        "reason": "RS-29 候選；未批准，須本人新裁示"
+      },
+      {
+        "proposal": "N10",
+        "field": "effectiveTo",
+        "from": "2026-12-31",
+        "to": "2027-03-31",
+        "reason": "RS-29 候選；未批准，須本人新裁示"
+      },
+      {
+        "proposal": "N11",
+        "field": "derivedFrom",
+        "from": {
+          "version": "2026-09-27-legacy929",
+          "path": "lecture/新手投資講座/industry-map/research/rubric/2026-09-27-legacy929.json",
+          "sha256": "00a522e7c6a0027e2346e49ee4153b605114b3056354d9066d8ff75b90314ad5"
+        },
+        "to": {
+          "version": "2026-10-09-negval",
+          "path": "lecture/新手投資講座/industry-map/research/rubric/2026-10-09-negval.json",
+          "sha256": "a8dedafa389b69bcbd1ef42ac447cb53c6d47ad6c929b8d7f28a77dddd78e633"
+        },
+        "reason": "RS-29 候選；未批准，須本人新裁示"
+      },
+      {
+        "proposal": "N12",
+        "field": "ownerRuling",
+        "from": "IMAP-R011",
+        "to": "PENDING_OWNER_RULING",
+        "reason": "RS-29 候選；未批准，須本人新裁示"
+      },
+      {
+        "proposal": "N13",
+        "field": "changesFromPrevious",
+        "reason": "本清單取代舊歷史清單；自身 from/to 見 rubric-diff.json，避免自我遞迴"
+      }
+    ]
+  }
+]
