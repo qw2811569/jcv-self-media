@@ -101,26 +101,48 @@
     {
       "code": "3231",
       "pointer": "/directions/0/factors/缺",
-      "status": "NO_NEW_SOURCE_AS_OF_2026-12-01",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
       "sources": [],
       "observedAt": null,
       "validUntil": null,
-      "validUntilReason": "沒有原件就沒有效期；不以 rubric 季底自動展延。",
+      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
       "collectionSeedIds": [
         "company-3231"
-      ]
+      ],
+      "offlineInventory": {
+        "file": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-offline-inventory.json",
+          "sha256": "296985b0ee1d2e1cea0e24845a345eda65eb3a8428731d35392799718f9ccafb",
+          "bytes": 240261
+        },
+        "cell": "D01-缺",
+        "conclusion": "NO_LOCAL_ORIGINAL",
+        "contentSplit": null,
+        "relevantCandidates": []
+      }
     },
     {
       "code": "3231",
       "pointer": "/directions/0/factors/漲",
-      "status": "NO_NEW_SOURCE_AS_OF_2026-12-01",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
       "sources": [],
       "observedAt": null,
       "validUntil": null,
-      "validUntilReason": "沒有原件就沒有效期；不以 rubric 季底自動展延。",
+      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
       "collectionSeedIds": [
         "company-3231"
-      ]
+      ],
+      "offlineInventory": {
+        "file": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-offline-inventory.json",
+          "sha256": "296985b0ee1d2e1cea0e24845a345eda65eb3a8428731d35392799718f9ccafb",
+          "bytes": 240261
+        },
+        "cell": "D01-漲",
+        "conclusion": "NO_LOCAL_ORIGINAL",
+        "contentSplit": null,
+        "relevantCandidates": []
+      }
     },
     {
       "code": "3231",
@@ -236,38 +258,71 @@
     {
       "code": "2345",
       "pointer": "/directions/1/factors/轉",
-      "status": "NO_NEW_SOURCE_AS_OF_2026-12-01",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
       "sources": [],
       "observedAt": null,
       "validUntil": null,
-      "validUntilReason": "沒有原件就沒有效期；不以 rubric 季底自動展延。",
+      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
       "collectionSeedIds": [
         "company-2345"
-      ]
+      ],
+      "offlineInventory": {
+        "file": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-offline-inventory.json",
+          "sha256": "296985b0ee1d2e1cea0e24845a345eda65eb3a8428731d35392799718f9ccafb",
+          "bytes": 240261
+        },
+        "cell": "D02-轉",
+        "conclusion": "NO_LOCAL_ORIGINAL",
+        "contentSplit": null,
+        "relevantCandidates": []
+      }
     },
     {
       "code": "2345",
       "pointer": "/directions/1/factors/缺",
-      "status": "NO_NEW_SOURCE_AS_OF_2026-12-01",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
       "sources": [],
       "observedAt": null,
       "validUntil": null,
-      "validUntilReason": "沒有原件就沒有效期；不以 rubric 季底自動展延。",
+      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
       "collectionSeedIds": [
         "company-2345"
-      ]
+      ],
+      "offlineInventory": {
+        "file": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-offline-inventory.json",
+          "sha256": "296985b0ee1d2e1cea0e24845a345eda65eb3a8428731d35392799718f9ccafb",
+          "bytes": 240261
+        },
+        "cell": "D02-缺",
+        "conclusion": "NO_LOCAL_ORIGINAL",
+        "contentSplit": null,
+        "relevantCandidates": []
+      }
     },
     {
       "code": "2345",
       "pointer": "/directions/1/factors/漲",
-      "status": "NO_NEW_SOURCE_AS_OF_2026-12-01",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
       "sources": [],
       "observedAt": null,
       "validUntil": null,
-      "validUntilReason": "沒有原件就沒有效期；不以 rubric 季底自動展延。",
+      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
       "collectionSeedIds": [
         "company-2345"
-      ]
+      ],
+      "offlineInventory": {
+        "file": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-offline-inventory.json",
+          "sha256": "296985b0ee1d2e1cea0e24845a345eda65eb3a8428731d35392799718f9ccafb",
+          "bytes": 240261
+        },
+        "cell": "D02-漲",
+        "conclusion": "NO_LOCAL_ORIGINAL",
+        "contentSplit": null,
+        "relevantCandidates": []
+      }
     },
     {
       "code": "2345",
@@ -383,38 +438,78 @@
     {
       "code": "3017",
       "pointer": "/directions/2/factors/轉",
-      "status": "NO_NEW_SOURCE_AS_OF_2026-12-01",
+      "status": "UNKNOWN_OFFLINE_ORIGINAL_INSUFFICIENT_AS_OF_2026-12-09",
       "sources": [],
       "observedAt": null,
       "validUntil": null,
-      "validUntilReason": "沒有原件就沒有效期；不以 rubric 季底自動展延。",
+      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
       "collectionSeedIds": [
         "company-3017"
-      ]
+      ],
+      "offlineInventory": {
+        "file": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-offline-inventory.json",
+          "sha256": "296985b0ee1d2e1cea0e24845a345eda65eb3a8428731d35392799718f9ccafb",
+          "bytes": 240261
+        },
+        "cell": "D03-轉",
+        "conclusion": "LOCAL_CANDIDATE_BLOCKED",
+        "contentSplit": "b",
+        "relevantCandidates": [
+          {
+            "id": "3017-deck-20261110m001",
+            "path": "research/docs/imap/rotation/rs54/v2/originals/3017-deck-20261110m001.pdf",
+            "sha256": "55434dc19237508325ab135eb68c596ce6f387417d1d592929f369a138a143cf",
+            "locator": "PDF p.13 應用別營收（Server 2026Q3 388 億元、占 65%，2025Q3 54%）"
+          }
+        ]
+      }
     },
     {
       "code": "3017",
       "pointer": "/directions/2/factors/缺",
-      "status": "NO_NEW_SOURCE_AS_OF_2026-12-01",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
       "sources": [],
       "observedAt": null,
       "validUntil": null,
-      "validUntilReason": "沒有原件就沒有效期；不以 rubric 季底自動展延。",
+      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
       "collectionSeedIds": [
         "company-3017"
-      ]
+      ],
+      "offlineInventory": {
+        "file": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-offline-inventory.json",
+          "sha256": "296985b0ee1d2e1cea0e24845a345eda65eb3a8428731d35392799718f9ccafb",
+          "bytes": 240261
+        },
+        "cell": "D03-缺",
+        "conclusion": "NO_LOCAL_ORIGINAL",
+        "contentSplit": null,
+        "relevantCandidates": []
+      }
     },
     {
       "code": "3017",
       "pointer": "/directions/2/factors/漲",
-      "status": "NO_NEW_SOURCE_AS_OF_2026-12-01",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
       "sources": [],
       "observedAt": null,
       "validUntil": null,
-      "validUntilReason": "沒有原件就沒有效期；不以 rubric 季底自動展延。",
+      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
       "collectionSeedIds": [
         "company-3017"
-      ]
+      ],
+      "offlineInventory": {
+        "file": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-offline-inventory.json",
+          "sha256": "296985b0ee1d2e1cea0e24845a345eda65eb3a8428731d35392799718f9ccafb",
+          "bytes": 240261
+        },
+        "cell": "D03-漲",
+        "conclusion": "NO_LOCAL_ORIGINAL",
+        "contentSplit": null,
+        "relevantCandidates": []
+      }
     },
     {
       "code": "3017",
@@ -790,38 +885,85 @@
     {
       "code": "6213",
       "pointer": "/directions/4/factors/轉",
-      "status": "NO_NEW_SOURCE_AS_OF_2026-12-01",
+      "status": "UNKNOWN_OFFLINE_ORIGINAL_INSUFFICIENT_AS_OF_2026-12-09",
       "sources": [],
       "observedAt": null,
       "validUntil": null,
-      "validUntilReason": "沒有原件就沒有效期；不以 rubric 季底自動展延。",
+      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
       "collectionSeedIds": [
         "company-6213"
-      ]
+      ],
+      "offlineInventory": {
+        "file": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-offline-inventory.json",
+          "sha256": "296985b0ee1d2e1cea0e24845a345eda65eb3a8428731d35392799718f9ccafb",
+          "bytes": 240261
+        },
+        "cell": "D05-轉",
+        "conclusion": "LOCAL_CANDIDATE_BLOCKED",
+        "contentSplit": "b",
+        "relevantCandidates": [
+          {
+            "id": "6213-deck-20261117m001",
+            "path": "research/docs/imap/rotation/rs54/v2/originals/6213-deck-20261117m001.pdf",
+            "sha256": "eb441e96e5a613773f18ecfd72e387b76d8606014837b7d0dd9bd9ded2945738",
+            "locator": "PDF p.10（高頻高速材料需求、M6–M8 產品線）、p.20（基礎建設占 3Q26 74%、季增 37.3%）、p.26（AI 伺服器用 CCL 規格）"
+          }
+        ]
+      }
     },
     {
       "code": "6213",
       "pointer": "/directions/4/factors/缺",
-      "status": "NO_NEW_SOURCE_AS_OF_2026-12-01",
+      "status": "UNKNOWN_OFFLINE_ORIGINAL_INSUFFICIENT_AS_OF_2026-12-09",
       "sources": [],
       "observedAt": null,
       "validUntil": null,
-      "validUntilReason": "沒有原件就沒有效期；不以 rubric 季底自動展延。",
+      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
       "collectionSeedIds": [
         "company-6213"
-      ]
+      ],
+      "offlineInventory": {
+        "file": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-offline-inventory.json",
+          "sha256": "296985b0ee1d2e1cea0e24845a345eda65eb3a8428731d35392799718f9ccafb",
+          "bytes": 240261
+        },
+        "cell": "D05-缺",
+        "conclusion": "LOCAL_CANDIDATE_BLOCKED",
+        "contentSplit": "b",
+        "relevantCandidates": [
+          {
+            "id": "6213-deck-20261117m001",
+            "path": "research/docs/imap/rotation/rs54/v2/originals/6213-deck-20261117m001.pdf",
+            "sha256": "eb441e96e5a613773f18ecfd72e387b76d8606014837b7d0dd9bd9ded2945738",
+            "locator": "PDF p.11–12（各廠產能與 2026–2030 擴產規劃）"
+          }
+        ]
+      }
     },
     {
       "code": "6213",
       "pointer": "/directions/4/factors/漲",
-      "status": "NO_NEW_SOURCE_AS_OF_2026-12-01",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
       "sources": [],
       "observedAt": null,
       "validUntil": null,
-      "validUntilReason": "沒有原件就沒有效期；不以 rubric 季底自動展延。",
+      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
       "collectionSeedIds": [
         "company-6213"
-      ]
+      ],
+      "offlineInventory": {
+        "file": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-offline-inventory.json",
+          "sha256": "296985b0ee1d2e1cea0e24845a345eda65eb3a8428731d35392799718f9ccafb",
+          "bytes": 240261
+        },
+        "cell": "D05-漲",
+        "conclusion": "NO_LOCAL_ORIGINAL",
+        "contentSplit": null,
+        "relevantCandidates": []
+      }
     },
     {
       "code": "6213",
@@ -937,38 +1079,71 @@
     {
       "code": "6442",
       "pointer": "/directions/5/factors/轉",
-      "status": "NO_NEW_SOURCE_AS_OF_2026-12-01",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
       "sources": [],
       "observedAt": null,
       "validUntil": null,
-      "validUntilReason": "沒有原件就沒有效期；不以 rubric 季底自動展延。",
+      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
       "collectionSeedIds": [
         "company-6442"
-      ]
+      ],
+      "offlineInventory": {
+        "file": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-offline-inventory.json",
+          "sha256": "296985b0ee1d2e1cea0e24845a345eda65eb3a8428731d35392799718f9ccafb",
+          "bytes": 240261
+        },
+        "cell": "D06-轉",
+        "conclusion": "NO_LOCAL_ORIGINAL",
+        "contentSplit": null,
+        "relevantCandidates": []
+      }
     },
     {
       "code": "6442",
       "pointer": "/directions/5/factors/缺",
-      "status": "NO_NEW_SOURCE_AS_OF_2026-12-01",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
       "sources": [],
       "observedAt": null,
       "validUntil": null,
-      "validUntilReason": "沒有原件就沒有效期；不以 rubric 季底自動展延。",
+      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
       "collectionSeedIds": [
         "company-6442"
-      ]
+      ],
+      "offlineInventory": {
+        "file": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-offline-inventory.json",
+          "sha256": "296985b0ee1d2e1cea0e24845a345eda65eb3a8428731d35392799718f9ccafb",
+          "bytes": 240261
+        },
+        "cell": "D06-缺",
+        "conclusion": "NO_LOCAL_ORIGINAL",
+        "contentSplit": null,
+        "relevantCandidates": []
+      }
     },
     {
       "code": "6442",
       "pointer": "/directions/5/factors/漲",
-      "status": "NO_NEW_SOURCE_AS_OF_2026-12-01",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
       "sources": [],
       "observedAt": null,
       "validUntil": null,
-      "validUntilReason": "沒有原件就沒有效期；不以 rubric 季底自動展延。",
+      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
       "collectionSeedIds": [
         "company-6442"
-      ]
+      ],
+      "offlineInventory": {
+        "file": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-offline-inventory.json",
+          "sha256": "296985b0ee1d2e1cea0e24845a345eda65eb3a8428731d35392799718f9ccafb",
+          "bytes": 240261
+        },
+        "cell": "D06-漲",
+        "conclusion": "NO_LOCAL_ORIGINAL",
+        "contentSplit": null,
+        "relevantCandidates": []
+      }
     },
     {
       "code": "6442",
@@ -1135,26 +1310,48 @@
     {
       "code": "3661",
       "pointer": "/directions/6/factors/缺",
-      "status": "NO_NEW_SOURCE_AS_OF_2026-12-01",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
       "sources": [],
       "observedAt": null,
       "validUntil": null,
-      "validUntilReason": "沒有原件就沒有效期；不以 rubric 季底自動展延。",
+      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
       "collectionSeedIds": [
         "company-3661"
-      ]
+      ],
+      "offlineInventory": {
+        "file": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-offline-inventory.json",
+          "sha256": "296985b0ee1d2e1cea0e24845a345eda65eb3a8428731d35392799718f9ccafb",
+          "bytes": 240261
+        },
+        "cell": "D07-缺",
+        "conclusion": "NO_LOCAL_ORIGINAL",
+        "contentSplit": null,
+        "relevantCandidates": []
+      }
     },
     {
       "code": "3661",
       "pointer": "/directions/6/factors/漲",
-      "status": "NO_NEW_SOURCE_AS_OF_2026-12-01",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
       "sources": [],
       "observedAt": null,
       "validUntil": null,
-      "validUntilReason": "沒有原件就沒有效期；不以 rubric 季底自動展延。",
+      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
       "collectionSeedIds": [
         "company-3661"
-      ]
+      ],
+      "offlineInventory": {
+        "file": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-offline-inventory.json",
+          "sha256": "296985b0ee1d2e1cea0e24845a345eda65eb3a8428731d35392799718f9ccafb",
+          "bytes": 240261
+        },
+        "cell": "D07-漲",
+        "conclusion": "NO_LOCAL_ORIGINAL",
+        "contentSplit": null,
+        "relevantCandidates": []
+      }
     },
     {
       "code": "3661",
@@ -1270,38 +1467,78 @@
     {
       "code": "6781",
       "pointer": "/directions/7/factors/轉",
-      "status": "NO_NEW_SOURCE_AS_OF_2026-12-01",
+      "status": "UNKNOWN_OFFLINE_ORIGINAL_INSUFFICIENT_AS_OF_2026-12-09",
       "sources": [],
       "observedAt": null,
       "validUntil": null,
-      "validUntilReason": "沒有原件就沒有效期；不以 rubric 季底自動展延。",
+      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
       "collectionSeedIds": [
         "company-6781"
-      ]
+      ],
+      "offlineInventory": {
+        "file": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-offline-inventory.json",
+          "sha256": "296985b0ee1d2e1cea0e24845a345eda65eb3a8428731d35392799718f9ccafb",
+          "bytes": 240261
+        },
+        "cell": "D08-轉",
+        "conclusion": "LOCAL_CANDIDATE_BLOCKED",
+        "contentSplit": "b",
+        "relevantCandidates": [
+          {
+            "id": "6781-deck-20261105m001",
+            "path": "research/docs/imap/rotation/rs54/v2/originals/6781-deck-20261105m001.pdf",
+            "sha256": "c2a3d188ad6f0da8dd895a2f4d0afdba06d6da476b1c47baafa163d046c31cb9",
+            "locator": "PDF p.4–9 單季營收、毛利、營益、EPS"
+          }
+        ]
+      }
     },
     {
       "code": "6781",
       "pointer": "/directions/7/factors/缺",
-      "status": "NO_NEW_SOURCE_AS_OF_2026-12-01",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
       "sources": [],
       "observedAt": null,
       "validUntil": null,
-      "validUntilReason": "沒有原件就沒有效期；不以 rubric 季底自動展延。",
+      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
       "collectionSeedIds": [
         "company-6781"
-      ]
+      ],
+      "offlineInventory": {
+        "file": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-offline-inventory.json",
+          "sha256": "296985b0ee1d2e1cea0e24845a345eda65eb3a8428731d35392799718f9ccafb",
+          "bytes": 240261
+        },
+        "cell": "D08-缺",
+        "conclusion": "NO_LOCAL_ORIGINAL",
+        "contentSplit": null,
+        "relevantCandidates": []
+      }
     },
     {
       "code": "6781",
       "pointer": "/directions/7/factors/漲",
-      "status": "NO_NEW_SOURCE_AS_OF_2026-12-01",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
       "sources": [],
       "observedAt": null,
       "validUntil": null,
-      "validUntilReason": "沒有原件就沒有效期；不以 rubric 季底自動展延。",
+      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
       "collectionSeedIds": [
         "company-6781"
-      ]
+      ],
+      "offlineInventory": {
+        "file": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-offline-inventory.json",
+          "sha256": "296985b0ee1d2e1cea0e24845a345eda65eb3a8428731d35392799718f9ccafb",
+          "bytes": 240261
+        },
+        "cell": "D08-漲",
+        "conclusion": "NO_LOCAL_ORIGINAL",
+        "contentSplit": null,
+        "relevantCandidates": []
+      }
     },
     {
       "code": "6781",
@@ -1483,26 +1720,62 @@
     {
       "code": "1560",
       "pointer": "/directions/8/factors/缺",
-      "status": "NO_NEW_SOURCE_AS_OF_2026-12-01",
+      "status": "UNKNOWN_OFFLINE_ORIGINAL_INSUFFICIENT_AS_OF_2026-12-09",
       "sources": [],
       "observedAt": null,
       "validUntil": null,
-      "validUntilReason": "沒有原件就沒有效期；不以 rubric 季底自動展延。",
+      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
       "collectionSeedIds": [
         "company-1560"
-      ]
+      ],
+      "offlineInventory": {
+        "file": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-offline-inventory.json",
+          "sha256": "296985b0ee1d2e1cea0e24845a345eda65eb3a8428731d35392799718f9ccafb",
+          "bytes": 240261
+        },
+        "cell": "D09-缺",
+        "conclusion": "LOCAL_CANDIDATE_BLOCKED",
+        "contentSplit": "b",
+        "relevantCandidates": [
+          {
+            "id": "1560-kinik-q3",
+            "path": "research/docs/imap/rotation/rs54/v2/originals/1560-kinik-q3.pdf",
+            "sha256": "79cab23a8d0052231c4eb0ffc35272c548375e988a213151a6be89185226c2a6",
+            "locator": "PDF p.6、p.10、p.13（12 吋再生晶圓月產能 40 萬片滿載）"
+          }
+        ]
+      }
     },
     {
       "code": "1560",
       "pointer": "/directions/8/factors/漲",
-      "status": "NO_NEW_SOURCE_AS_OF_2026-12-01",
+      "status": "UNKNOWN_OFFLINE_ORIGINAL_INSUFFICIENT_AS_OF_2026-12-09",
       "sources": [],
       "observedAt": null,
       "validUntil": null,
-      "validUntilReason": "沒有原件就沒有效期；不以 rubric 季底自動展延。",
+      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
       "collectionSeedIds": [
         "company-1560"
-      ]
+      ],
+      "offlineInventory": {
+        "file": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-offline-inventory.json",
+          "sha256": "296985b0ee1d2e1cea0e24845a345eda65eb3a8428731d35392799718f9ccafb",
+          "bytes": 240261
+        },
+        "cell": "D09-漲",
+        "conclusion": "LOCAL_CANDIDATE_BLOCKED",
+        "contentSplit": "b",
+        "relevantCandidates": [
+          {
+            "id": "1560-kinik-q3",
+            "path": "research/docs/imap/rotation/rs54/v2/originals/1560-kinik-q3.pdf",
+            "sha256": "79cab23a8d0052231c4eb0ffc35272c548375e988a213151a6be89185226c2a6",
+            "locator": "PDF p.10（部分產品 ASP 第三季開始調漲約 10%）、p.13（2026Q4 起部分產品價格調漲約 10%）"
+          }
+        ]
+      }
     },
     {
       "code": "1560",
@@ -1618,38 +1891,98 @@
     {
       "code": "2330",
       "pointer": "/directions/9/factors/轉",
-      "status": "NO_NEW_SOURCE_AS_OF_2026-12-01",
+      "status": "UNKNOWN_OFFLINE_ORIGINAL_INSUFFICIENT_AS_OF_2026-12-09",
       "sources": [],
       "observedAt": null,
       "validUntil": null,
-      "validUntilReason": "沒有原件就沒有效期；不以 rubric 季底自動展延。",
+      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
       "collectionSeedIds": [
         "company-2330"
-      ]
+      ],
+      "offlineInventory": {
+        "file": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-offline-inventory.json",
+          "sha256": "296985b0ee1d2e1cea0e24845a345eda65eb3a8428731d35392799718f9ccafb",
+          "bytes": 240261
+        },
+        "cell": "D10-轉",
+        "conclusion": "LOCAL_CANDIDATE_BLOCKED",
+        "contentSplit": "b",
+        "relevantCandidates": [
+          {
+            "id": "2330-tsmc-q3",
+            "path": "research/docs/imap/rotation/rs54/originals/2330-tsmc-q3.pdf",
+            "sha256": "bb1d3aeadac9f44189d9d36aa410b0c1c458f9f8b3d8aa63ecc71e6813c5f030",
+            "locator": "法說逐字稿 PDF p.12–13（先進封裝問答）"
+          },
+          {
+            "id": "2330-deck-20261015m001",
+            "path": "research/docs/imap/rotation/rs54/v2/originals/2330-deck-20261015m001.pdf",
+            "sha256": "0b03b9182d823a087475e2ea35867146623ad6bb874e84dcaab4bf6485b6c327",
+            "locator": "PDF p.11（近期重要事件摘要）"
+          }
+        ]
+      }
     },
     {
       "code": "2330",
       "pointer": "/directions/9/factors/缺",
-      "status": "NO_NEW_SOURCE_AS_OF_2026-12-01",
+      "status": "UNKNOWN_OFFLINE_ORIGINAL_INSUFFICIENT_AS_OF_2026-12-09",
       "sources": [],
       "observedAt": null,
       "validUntil": null,
-      "validUntilReason": "沒有原件就沒有效期；不以 rubric 季底自動展延。",
+      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
       "collectionSeedIds": [
         "company-2330"
-      ]
+      ],
+      "offlineInventory": {
+        "file": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-offline-inventory.json",
+          "sha256": "296985b0ee1d2e1cea0e24845a345eda65eb3a8428731d35392799718f9ccafb",
+          "bytes": 240261
+        },
+        "cell": "D10-缺",
+        "conclusion": "LOCAL_CANDIDATE_BLOCKED",
+        "contentSplit": "b",
+        "relevantCandidates": [
+          {
+            "id": "2330-tsmc-q3",
+            "path": "research/docs/imap/rotation/rs54/originals/2330-tsmc-q3.pdf",
+            "sha256": "bb1d3aeadac9f44189d9d36aa410b0c1c458f9f8b3d8aa63ecc71e6813c5f030",
+            "locator": "法說逐字稿 PDF p.15（需求仍遠高於公司目前供給能力）、p.4（設備供給吃緊）"
+          }
+        ]
+      }
     },
     {
       "code": "2330",
       "pointer": "/directions/9/factors/漲",
-      "status": "NO_NEW_SOURCE_AS_OF_2026-12-01",
+      "status": "UNKNOWN_OFFLINE_ORIGINAL_INSUFFICIENT_AS_OF_2026-12-09",
       "sources": [],
       "observedAt": null,
       "validUntil": null,
-      "validUntilReason": "沒有原件就沒有效期；不以 rubric 季底自動展延。",
+      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
       "collectionSeedIds": [
         "company-2330"
-      ]
+      ],
+      "offlineInventory": {
+        "file": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-offline-inventory.json",
+          "sha256": "296985b0ee1d2e1cea0e24845a345eda65eb3a8428731d35392799718f9ccafb",
+          "bytes": 240261
+        },
+        "cell": "D10-漲",
+        "conclusion": "LOCAL_CANDIDATE_BLOCKED",
+        "contentSplit": "b",
+        "relevantCandidates": [
+          {
+            "id": "2330-tsmc-q3",
+            "path": "research/docs/imap/rotation/rs54/originals/2330-tsmc-q3.pdf",
+            "sha256": "bb1d3aeadac9f44189d9d36aa410b0c1c458f9f8b3d8aa63ecc71e6813c5f030",
+            "locator": "法說逐字稿 PDF p.17–18（分析師問漲價報導、公司回應定價）"
+          }
+        ]
+      }
     },
     {
       "code": "2330",
@@ -1765,38 +2098,78 @@
     {
       "code": "3037",
       "pointer": "/directions/10/factors/轉",
-      "status": "NO_NEW_SOURCE_AS_OF_2026-12-01",
+      "status": "UNKNOWN_OFFLINE_ORIGINAL_INSUFFICIENT_AS_OF_2026-12-09",
       "sources": [],
       "observedAt": null,
       "validUntil": null,
-      "validUntilReason": "沒有原件就沒有效期；不以 rubric 季底自動展延。",
+      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
       "collectionSeedIds": [
         "company-3037"
-      ]
+      ],
+      "offlineInventory": {
+        "file": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-offline-inventory.json",
+          "sha256": "296985b0ee1d2e1cea0e24845a345eda65eb3a8428731d35392799718f9ccafb",
+          "bytes": 240261
+        },
+        "cell": "D11-轉",
+        "conclusion": "LOCAL_CANDIDATE_BLOCKED",
+        "contentSplit": "b",
+        "relevantCandidates": [
+          {
+            "id": "3037-deck-20261111m001",
+            "path": "research/docs/imap/rotation/rs54/v2/originals/3037-deck-20261111m001.pdf",
+            "sha256": "9ecaa4b0ca1aa6aa56073045eafb605915704fb09b232cae78a086d33a09e2b6",
+            "locator": "PDF p.8 依產品應用營收（AI Data Center 3Q25 49%→2Q26 61%→3Q26 68%）"
+          }
+        ]
+      }
     },
     {
       "code": "3037",
       "pointer": "/directions/10/factors/缺",
-      "status": "NO_NEW_SOURCE_AS_OF_2026-12-01",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
       "sources": [],
       "observedAt": null,
       "validUntil": null,
-      "validUntilReason": "沒有原件就沒有效期；不以 rubric 季底自動展延。",
+      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
       "collectionSeedIds": [
         "company-3037"
-      ]
+      ],
+      "offlineInventory": {
+        "file": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-offline-inventory.json",
+          "sha256": "296985b0ee1d2e1cea0e24845a345eda65eb3a8428731d35392799718f9ccafb",
+          "bytes": 240261
+        },
+        "cell": "D11-缺",
+        "conclusion": "NO_LOCAL_ORIGINAL",
+        "contentSplit": null,
+        "relevantCandidates": []
+      }
     },
     {
       "code": "3037",
       "pointer": "/directions/10/factors/漲",
-      "status": "NO_NEW_SOURCE_AS_OF_2026-12-01",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
       "sources": [],
       "observedAt": null,
       "validUntil": null,
-      "validUntilReason": "沒有原件就沒有效期；不以 rubric 季底自動展延。",
+      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
       "collectionSeedIds": [
         "company-3037"
-      ]
+      ],
+      "offlineInventory": {
+        "file": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-offline-inventory.json",
+          "sha256": "296985b0ee1d2e1cea0e24845a345eda65eb3a8428731d35392799718f9ccafb",
+          "bytes": 240261
+        },
+        "cell": "D11-漲",
+        "conclusion": "NO_LOCAL_ORIGINAL",
+        "contentSplit": null,
+        "relevantCandidates": []
+      }
     },
     {
       "code": "3037",
@@ -1912,38 +2285,84 @@
     {
       "code": "1519",
       "pointer": "/directions/11/factors/轉",
-      "status": "NO_NEW_SOURCE_AS_OF_2026-12-01",
+      "status": "UNKNOWN_OFFLINE_ORIGINAL_INSUFFICIENT_AS_OF_2026-12-09",
       "sources": [],
       "observedAt": null,
       "validUntil": null,
-      "validUntilReason": "沒有原件就沒有效期；不以 rubric 季底自動展延。",
+      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
       "collectionSeedIds": [
         "company-1519"
-      ]
+      ],
+      "offlineInventory": {
+        "file": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-offline-inventory.json",
+          "sha256": "296985b0ee1d2e1cea0e24845a345eda65eb3a8428731d35392799718f9ccafb",
+          "bytes": 240261
+        },
+        "cell": "D12-轉",
+        "conclusion": "LOCAL_CANDIDATE_BLOCKED",
+        "contentSplit": "b",
+        "relevantCandidates": [
+          {
+            "id": "1519-mops-20261103-1",
+            "path": "research/docs/imap/rotation/rs54/originals/1519-mops-20261103-1.html.gz",
+            "sha256": "c38ec1234de574f72b3fc93093a1c0fbc287cba74f63ceafda47752993b44563",
+            "locator": "主旨：澄清 11/03 工商時報（子公司投資 35 億元台中港智慧工廠）"
+          },
+          {
+            "id": "1519-mops-20261103-2",
+            "path": "research/docs/imap/rotation/rs54/originals/1519-mops-20261103-2.html.gz",
+            "sha256": "7ed8a3cc56a4edfe1dc550b6801392aa2d74dacdca9da77b73d07c0f0c028877",
+            "locator": "同上補充說明：以 MOPS 公告為準"
+          }
+        ]
+      }
     },
     {
       "code": "1519",
       "pointer": "/directions/11/factors/缺",
-      "status": "NO_NEW_SOURCE_AS_OF_2026-12-01",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
       "sources": [],
       "observedAt": null,
       "validUntil": null,
-      "validUntilReason": "沒有原件就沒有效期；不以 rubric 季底自動展延。",
+      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
       "collectionSeedIds": [
         "company-1519"
-      ]
+      ],
+      "offlineInventory": {
+        "file": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-offline-inventory.json",
+          "sha256": "296985b0ee1d2e1cea0e24845a345eda65eb3a8428731d35392799718f9ccafb",
+          "bytes": 240261
+        },
+        "cell": "D12-缺",
+        "conclusion": "NO_LOCAL_ORIGINAL",
+        "contentSplit": null,
+        "relevantCandidates": []
+      }
     },
     {
       "code": "1519",
       "pointer": "/directions/11/factors/漲",
-      "status": "NO_NEW_SOURCE_AS_OF_2026-12-01",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
       "sources": [],
       "observedAt": null,
       "validUntil": null,
-      "validUntilReason": "沒有原件就沒有效期；不以 rubric 季底自動展延。",
+      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
       "collectionSeedIds": [
         "company-1519"
-      ]
+      ],
+      "offlineInventory": {
+        "file": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-offline-inventory.json",
+          "sha256": "296985b0ee1d2e1cea0e24845a345eda65eb3a8428731d35392799718f9ccafb",
+          "bytes": 240261
+        },
+        "cell": "D12-漲",
+        "conclusion": "NO_LOCAL_ORIGINAL",
+        "contentSplit": null,
+        "relevantCandidates": []
+      }
     },
     {
       "code": "1519",
@@ -2059,38 +2478,71 @@
     {
       "code": "2404",
       "pointer": "/directions/12/factors/轉",
-      "status": "NO_NEW_SOURCE_AS_OF_2026-12-01",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
       "sources": [],
       "observedAt": null,
       "validUntil": null,
-      "validUntilReason": "沒有原件就沒有效期；不以 rubric 季底自動展延。",
+      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
       "collectionSeedIds": [
         "company-2404"
-      ]
+      ],
+      "offlineInventory": {
+        "file": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-offline-inventory.json",
+          "sha256": "296985b0ee1d2e1cea0e24845a345eda65eb3a8428731d35392799718f9ccafb",
+          "bytes": 240261
+        },
+        "cell": "D13-轉",
+        "conclusion": "NO_LOCAL_ORIGINAL",
+        "contentSplit": null,
+        "relevantCandidates": []
+      }
     },
     {
       "code": "2404",
       "pointer": "/directions/12/factors/缺",
-      "status": "NO_NEW_SOURCE_AS_OF_2026-12-01",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
       "sources": [],
       "observedAt": null,
       "validUntil": null,
-      "validUntilReason": "沒有原件就沒有效期；不以 rubric 季底自動展延。",
+      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
       "collectionSeedIds": [
         "company-2404"
-      ]
+      ],
+      "offlineInventory": {
+        "file": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-offline-inventory.json",
+          "sha256": "296985b0ee1d2e1cea0e24845a345eda65eb3a8428731d35392799718f9ccafb",
+          "bytes": 240261
+        },
+        "cell": "D13-缺",
+        "conclusion": "NO_LOCAL_ORIGINAL",
+        "contentSplit": null,
+        "relevantCandidates": []
+      }
     },
     {
       "code": "2404",
       "pointer": "/directions/12/factors/漲",
-      "status": "NO_NEW_SOURCE_AS_OF_2026-12-01",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
       "sources": [],
       "observedAt": null,
       "validUntil": null,
-      "validUntilReason": "沒有原件就沒有效期；不以 rubric 季底自動展延。",
+      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
       "collectionSeedIds": [
         "company-2404"
-      ]
+      ],
+      "offlineInventory": {
+        "file": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-offline-inventory.json",
+          "sha256": "296985b0ee1d2e1cea0e24845a345eda65eb3a8428731d35392799718f9ccafb",
+          "bytes": 240261
+        },
+        "cell": "D13-漲",
+        "conclusion": "NO_LOCAL_ORIGINAL",
+        "contentSplit": null,
+        "relevantCandidates": []
+      }
     },
     {
       "code": "2404",
@@ -2206,38 +2658,85 @@
     {
       "code": "2327",
       "pointer": "/directions/13/factors/轉",
-      "status": "NO_NEW_SOURCE_AS_OF_2026-12-01",
+      "status": "UNKNOWN_OFFLINE_ORIGINAL_INSUFFICIENT_AS_OF_2026-12-09",
       "sources": [],
       "observedAt": null,
       "validUntil": null,
-      "validUntilReason": "沒有原件就沒有效期；不以 rubric 季底自動展延。",
+      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
       "collectionSeedIds": [
         "company-2327"
-      ]
+      ],
+      "offlineInventory": {
+        "file": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-offline-inventory.json",
+          "sha256": "296985b0ee1d2e1cea0e24845a345eda65eb3a8428731d35392799718f9ccafb",
+          "bytes": 240261
+        },
+        "cell": "D14-轉",
+        "conclusion": "LOCAL_CANDIDATE_BLOCKED",
+        "contentSplit": "b",
+        "relevantCandidates": [
+          {
+            "id": "2327-deck-20261102m001",
+            "path": "research/docs/imap/rotation/rs54/v2/originals/2327-deck-20261102m001.pdf",
+            "sha256": "dac2cf040baae0903841553ff29e1949c72366827bf967dcb6d06bc86f287804",
+            "locator": "PDF p.13（產品別占比：MLCC、鉭電容等）、p.15（營收季增 11.4%，AI 為關鍵成長動能）"
+          }
+        ]
+      }
     },
     {
       "code": "2327",
       "pointer": "/directions/13/factors/缺",
-      "status": "NO_NEW_SOURCE_AS_OF_2026-12-01",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
       "sources": [],
       "observedAt": null,
       "validUntil": null,
-      "validUntilReason": "沒有原件就沒有效期；不以 rubric 季底自動展延。",
+      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
       "collectionSeedIds": [
         "company-2327"
-      ]
+      ],
+      "offlineInventory": {
+        "file": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-offline-inventory.json",
+          "sha256": "296985b0ee1d2e1cea0e24845a345eda65eb3a8428731d35392799718f9ccafb",
+          "bytes": 240261
+        },
+        "cell": "D14-缺",
+        "conclusion": "NO_LOCAL_ORIGINAL",
+        "contentSplit": null,
+        "relevantCandidates": []
+      }
     },
     {
       "code": "2327",
       "pointer": "/directions/13/factors/漲",
-      "status": "NO_NEW_SOURCE_AS_OF_2026-12-01",
+      "status": "UNKNOWN_OFFLINE_ORIGINAL_INSUFFICIENT_AS_OF_2026-12-09",
       "sources": [],
       "observedAt": null,
       "validUntil": null,
-      "validUntilReason": "沒有原件就沒有效期；不以 rubric 季底自動展延。",
+      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
       "collectionSeedIds": [
         "company-2327"
-      ]
+      ],
+      "offlineInventory": {
+        "file": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-offline-inventory.json",
+          "sha256": "296985b0ee1d2e1cea0e24845a345eda65eb3a8428731d35392799718f9ccafb",
+          "bytes": 240261
+        },
+        "cell": "D14-漲",
+        "conclusion": "LOCAL_CANDIDATE_BLOCKED",
+        "contentSplit": "b",
+        "relevantCandidates": [
+          {
+            "id": "2327-deck-20261102m001",
+            "path": "research/docs/imap/rotation/rs54/v2/originals/2327-deck-20261102m001.pdf",
+            "sha256": "dac2cf040baae0903841553ff29e1949c72366827bf967dcb6d06bc86f287804",
+            "locator": "PDF p.15（毛利率季增 2.5 個百分點，主要受惠價格調整及 A.I. 產品組合優化）"
+          }
+        ]
+      }
     },
     {
       "code": "2327",
@@ -2423,26 +2922,48 @@
     {
       "code": "6446",
       "pointer": "/directions/14/factors/缺",
-      "status": "NO_NEW_SOURCE_AS_OF_2026-12-01",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
       "sources": [],
       "observedAt": null,
       "validUntil": null,
-      "validUntilReason": "沒有原件就沒有效期；不以 rubric 季底自動展延。",
+      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
       "collectionSeedIds": [
         "company-6446"
-      ]
+      ],
+      "offlineInventory": {
+        "file": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-offline-inventory.json",
+          "sha256": "296985b0ee1d2e1cea0e24845a345eda65eb3a8428731d35392799718f9ccafb",
+          "bytes": 240261
+        },
+        "cell": "D15-缺",
+        "conclusion": "NO_LOCAL_ORIGINAL",
+        "contentSplit": null,
+        "relevantCandidates": []
+      }
     },
     {
       "code": "6446",
       "pointer": "/directions/14/factors/漲",
-      "status": "NO_NEW_SOURCE_AS_OF_2026-12-01",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
       "sources": [],
       "observedAt": null,
       "validUntil": null,
-      "validUntilReason": "沒有原件就沒有效期；不以 rubric 季底自動展延。",
+      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
       "collectionSeedIds": [
         "company-6446"
-      ]
+      ],
+      "offlineInventory": {
+        "file": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-offline-inventory.json",
+          "sha256": "296985b0ee1d2e1cea0e24845a345eda65eb3a8428731d35392799718f9ccafb",
+          "bytes": 240261
+        },
+        "cell": "D15-漲",
+        "conclusion": "NO_LOCAL_ORIGINAL",
+        "contentSplit": null,
+        "relevantCandidates": []
+      }
     },
     {
       "code": "6446",
@@ -2558,38 +3079,71 @@
     {
       "code": "2883",
       "pointer": "/directions/15/factors/轉",
-      "status": "NO_NEW_SOURCE_AS_OF_2026-12-01",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
       "sources": [],
       "observedAt": null,
       "validUntil": null,
-      "validUntilReason": "沒有原件就沒有效期；不以 rubric 季底自動展延。",
+      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
       "collectionSeedIds": [
         "company-2883"
-      ]
+      ],
+      "offlineInventory": {
+        "file": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-offline-inventory.json",
+          "sha256": "296985b0ee1d2e1cea0e24845a345eda65eb3a8428731d35392799718f9ccafb",
+          "bytes": 240261
+        },
+        "cell": "D16-轉",
+        "conclusion": "NO_LOCAL_ORIGINAL",
+        "contentSplit": null,
+        "relevantCandidates": []
+      }
     },
     {
       "code": "2883",
       "pointer": "/directions/15/factors/缺",
-      "status": "NO_NEW_SOURCE_AS_OF_2026-12-01",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
       "sources": [],
       "observedAt": null,
       "validUntil": null,
-      "validUntilReason": "沒有原件就沒有效期；不以 rubric 季底自動展延。",
+      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
       "collectionSeedIds": [
         "company-2883"
-      ]
+      ],
+      "offlineInventory": {
+        "file": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-offline-inventory.json",
+          "sha256": "296985b0ee1d2e1cea0e24845a345eda65eb3a8428731d35392799718f9ccafb",
+          "bytes": 240261
+        },
+        "cell": "D16-缺",
+        "conclusion": "NO_LOCAL_ORIGINAL",
+        "contentSplit": null,
+        "relevantCandidates": []
+      }
     },
     {
       "code": "2883",
       "pointer": "/directions/15/factors/漲",
-      "status": "NO_NEW_SOURCE_AS_OF_2026-12-01",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
       "sources": [],
       "observedAt": null,
       "validUntil": null,
-      "validUntilReason": "沒有原件就沒有效期；不以 rubric 季底自動展延。",
+      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
       "collectionSeedIds": [
         "company-2883"
-      ]
+      ],
+      "offlineInventory": {
+        "file": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-offline-inventory.json",
+          "sha256": "296985b0ee1d2e1cea0e24845a345eda65eb3a8428731d35392799718f9ccafb",
+          "bytes": 240261
+        },
+        "cell": "D16-漲",
+        "conclusion": "NO_LOCAL_ORIGINAL",
+        "contentSplit": null,
+        "relevantCandidates": []
+      }
     },
     {
       "code": "2883",
@@ -2724,38 +3278,71 @@
     {
       "code": "3029",
       "pointer": "/directions/16/factors/轉",
-      "status": "NO_NEW_SOURCE_AS_OF_2026-12-01",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
       "sources": [],
       "observedAt": null,
       "validUntil": null,
-      "validUntilReason": "沒有原件就沒有效期；不以 rubric 季底自動展延。",
+      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
       "collectionSeedIds": [
         "company-3029"
-      ]
+      ],
+      "offlineInventory": {
+        "file": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-offline-inventory.json",
+          "sha256": "296985b0ee1d2e1cea0e24845a345eda65eb3a8428731d35392799718f9ccafb",
+          "bytes": 240261
+        },
+        "cell": "D17-轉",
+        "conclusion": "NO_LOCAL_ORIGINAL",
+        "contentSplit": null,
+        "relevantCandidates": []
+      }
     },
     {
       "code": "3029",
       "pointer": "/directions/16/factors/缺",
-      "status": "NO_NEW_SOURCE_AS_OF_2026-12-01",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
       "sources": [],
       "observedAt": null,
       "validUntil": null,
-      "validUntilReason": "沒有原件就沒有效期；不以 rubric 季底自動展延。",
+      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
       "collectionSeedIds": [
         "company-3029"
-      ]
+      ],
+      "offlineInventory": {
+        "file": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-offline-inventory.json",
+          "sha256": "296985b0ee1d2e1cea0e24845a345eda65eb3a8428731d35392799718f9ccafb",
+          "bytes": 240261
+        },
+        "cell": "D17-缺",
+        "conclusion": "NO_LOCAL_ORIGINAL",
+        "contentSplit": null,
+        "relevantCandidates": []
+      }
     },
     {
       "code": "3029",
       "pointer": "/directions/16/factors/漲",
-      "status": "NO_NEW_SOURCE_AS_OF_2026-12-01",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
       "sources": [],
       "observedAt": null,
       "validUntil": null,
-      "validUntilReason": "沒有原件就沒有效期；不以 rubric 季底自動展延。",
+      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
       "collectionSeedIds": [
         "company-3029"
-      ]
+      ],
+      "offlineInventory": {
+        "file": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-offline-inventory.json",
+          "sha256": "296985b0ee1d2e1cea0e24845a345eda65eb3a8428731d35392799718f9ccafb",
+          "bytes": 240261
+        },
+        "cell": "D17-漲",
+        "conclusion": "NO_LOCAL_ORIGINAL",
+        "contentSplit": null,
+        "relevantCandidates": []
+      }
     },
     {
       "code": "3029",
@@ -2871,38 +3458,78 @@
     {
       "code": "6782",
       "pointer": "/directions/17/factors/轉",
-      "status": "NO_NEW_SOURCE_AS_OF_2026-12-01",
+      "status": "UNKNOWN_OFFLINE_ORIGINAL_INSUFFICIENT_AS_OF_2026-12-09",
       "sources": [],
       "observedAt": null,
       "validUntil": null,
-      "validUntilReason": "沒有原件就沒有效期；不以 rubric 季底自動展延。",
+      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
       "collectionSeedIds": [
         "company-6782"
-      ]
+      ],
+      "offlineInventory": {
+        "file": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-offline-inventory.json",
+          "sha256": "296985b0ee1d2e1cea0e24845a345eda65eb3a8428731d35392799718f9ccafb",
+          "bytes": 240261
+        },
+        "cell": "D18-轉",
+        "conclusion": "LOCAL_CANDIDATE_BLOCKED",
+        "contentSplit": "b",
+        "relevantCandidates": [
+          {
+            "id": "6782-deck-20261118m001",
+            "path": "research/docs/imap/rotation/rs54/v2/originals/6782-deck-20261118m001.pdf",
+            "sha256": "f3325fe9b109b0292105faff26329d837abc7edada9afd7cd6dc19f5a87a5fd6",
+            "locator": "PDF p.4–6（綜合損益、地區別營收）"
+          }
+        ]
+      }
     },
     {
       "code": "6782",
       "pointer": "/directions/17/factors/缺",
-      "status": "NO_NEW_SOURCE_AS_OF_2026-12-01",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
       "sources": [],
       "observedAt": null,
       "validUntil": null,
-      "validUntilReason": "沒有原件就沒有效期；不以 rubric 季底自動展延。",
+      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
       "collectionSeedIds": [
         "company-6782"
-      ]
+      ],
+      "offlineInventory": {
+        "file": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-offline-inventory.json",
+          "sha256": "296985b0ee1d2e1cea0e24845a345eda65eb3a8428731d35392799718f9ccafb",
+          "bytes": 240261
+        },
+        "cell": "D18-缺",
+        "conclusion": "NO_LOCAL_ORIGINAL",
+        "contentSplit": null,
+        "relevantCandidates": []
+      }
     },
     {
       "code": "6782",
       "pointer": "/directions/17/factors/漲",
-      "status": "NO_NEW_SOURCE_AS_OF_2026-12-01",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
       "sources": [],
       "observedAt": null,
       "validUntil": null,
-      "validUntilReason": "沒有原件就沒有效期；不以 rubric 季底自動展延。",
+      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
       "collectionSeedIds": [
         "company-6782"
-      ]
+      ],
+      "offlineInventory": {
+        "file": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-offline-inventory.json",
+          "sha256": "296985b0ee1d2e1cea0e24845a345eda65eb3a8428731d35392799718f9ccafb",
+          "bytes": 240261
+        },
+        "cell": "D18-漲",
+        "conclusion": "NO_LOCAL_ORIGINAL",
+        "contentSplit": null,
+        "relevantCandidates": []
+      }
     },
     {
       "code": "6782",
@@ -3134,26 +3761,62 @@
     {
       "code": "1303",
       "pointer": "/directions/18/factors/缺",
-      "status": "NO_NEW_SOURCE_AS_OF_2026-12-01",
+      "status": "UNKNOWN_OFFLINE_ORIGINAL_INSUFFICIENT_AS_OF_2026-12-09",
       "sources": [],
       "observedAt": null,
       "validUntil": null,
-      "validUntilReason": "沒有原件就沒有效期；不以 rubric 季底自動展延。",
+      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
       "collectionSeedIds": [
         "company-1303"
-      ]
+      ],
+      "offlineInventory": {
+        "file": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-offline-inventory.json",
+          "sha256": "296985b0ee1d2e1cea0e24845a345eda65eb3a8428731d35392799718f9ccafb",
+          "bytes": 240261
+        },
+        "cell": "D19-缺",
+        "conclusion": "LOCAL_CANDIDATE_BLOCKED",
+        "contentSplit": "b",
+        "relevantCandidates": [
+          {
+            "id": "1303-nanya-expansion",
+            "path": "research/docs/imap/rotation/rs54/originals/1303-nanya-expansion.pdf",
+            "sha256": "ea74c4d95b399c0b987873807f0775cf481ed4112b1ec1f8e6e83b6b38d8f428",
+            "locator": "PDF p.7–9、p.11（電子材料供給極度吃緊、供需缺口擴大、產能利用率趨近滿載）"
+          }
+        ]
+      }
     },
     {
       "code": "1303",
       "pointer": "/directions/18/factors/漲",
-      "status": "NO_NEW_SOURCE_AS_OF_2026-12-01",
+      "status": "UNKNOWN_OFFLINE_ORIGINAL_INSUFFICIENT_AS_OF_2026-12-09",
       "sources": [],
       "observedAt": null,
       "validUntil": null,
-      "validUntilReason": "沒有原件就沒有效期；不以 rubric 季底自動展延。",
+      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
       "collectionSeedIds": [
         "company-1303"
-      ]
+      ],
+      "offlineInventory": {
+        "file": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-offline-inventory.json",
+          "sha256": "296985b0ee1d2e1cea0e24845a345eda65eb3a8428731d35392799718f9ccafb",
+          "bytes": 240261
+        },
+        "cell": "D19-漲",
+        "conclusion": "LOCAL_CANDIDATE_BLOCKED",
+        "contentSplit": "b",
+        "relevantCandidates": [
+          {
+            "id": "1303-nanya-expansion",
+            "path": "research/docs/imap/rotation/rs54/originals/1303-nanya-expansion.pdf",
+            "sha256": "ea74c4d95b399c0b987873807f0775cf481ed4112b1ec1f8e6e83b6b38d8f428",
+            "locator": "PDF p.7–9（電子材料適時調漲售價、化工乙二醇市價走高）"
+          }
+        ]
+      }
     },
     {
       "code": "1303",
@@ -3363,38 +4026,78 @@
     {
       "code": "3491",
       "pointer": "/directions/19/factors/轉",
-      "status": "NO_NEW_SOURCE_AS_OF_2026-12-01",
+      "status": "UNKNOWN_OFFLINE_ORIGINAL_INSUFFICIENT_AS_OF_2026-12-09",
       "sources": [],
       "observedAt": null,
       "validUntil": null,
-      "validUntilReason": "沒有原件就沒有效期；不以 rubric 季底自動展延。",
+      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
       "collectionSeedIds": [
         "company-3491"
-      ]
+      ],
+      "offlineInventory": {
+        "file": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-offline-inventory.json",
+          "sha256": "296985b0ee1d2e1cea0e24845a345eda65eb3a8428731d35392799718f9ccafb",
+          "bytes": 240261
+        },
+        "cell": "D20-轉",
+        "conclusion": "LOCAL_CANDIDATE_BLOCKED",
+        "contentSplit": "b",
+        "relevantCandidates": [
+          {
+            "id": "3491-mops-20261111-1",
+            "path": "research/docs/imap/rotation/rs54/originals/3491-mops-20261111-1.html.gz",
+            "sha256": "15b61f9107c25ba6763396e665bf5a3bbbe5ce21987237c36a1b0a021f98176d",
+            "locator": "主旨：董事會決議美國子公司取得不動產（Ontario, CA，不高於 900 萬美元）"
+          }
+        ]
+      }
     },
     {
       "code": "3491",
       "pointer": "/directions/19/factors/缺",
-      "status": "NO_NEW_SOURCE_AS_OF_2026-12-01",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
       "sources": [],
       "observedAt": null,
       "validUntil": null,
-      "validUntilReason": "沒有原件就沒有效期；不以 rubric 季底自動展延。",
+      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
       "collectionSeedIds": [
         "company-3491"
-      ]
+      ],
+      "offlineInventory": {
+        "file": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-offline-inventory.json",
+          "sha256": "296985b0ee1d2e1cea0e24845a345eda65eb3a8428731d35392799718f9ccafb",
+          "bytes": 240261
+        },
+        "cell": "D20-缺",
+        "conclusion": "NO_LOCAL_ORIGINAL",
+        "contentSplit": null,
+        "relevantCandidates": []
+      }
     },
     {
       "code": "3491",
       "pointer": "/directions/19/factors/漲",
-      "status": "NO_NEW_SOURCE_AS_OF_2026-12-01",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
       "sources": [],
       "observedAt": null,
       "validUntil": null,
-      "validUntilReason": "沒有原件就沒有效期；不以 rubric 季底自動展延。",
+      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
       "collectionSeedIds": [
         "company-3491"
-      ]
+      ],
+      "offlineInventory": {
+        "file": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-offline-inventory.json",
+          "sha256": "296985b0ee1d2e1cea0e24845a345eda65eb3a8428731d35392799718f9ccafb",
+          "bytes": 240261
+        },
+        "cell": "D20-漲",
+        "conclusion": "NO_LOCAL_ORIGINAL",
+        "contentSplit": null,
+        "relevantCandidates": []
+      }
     },
     {
       "code": "3491",
@@ -3493,7 +4196,13 @@
       "validUntilReason": "估值原件與同窗模型本輪未重建；不以 rubric 季底自動展延。",
       "collectionSeedIds": [
         "company-3491"
-      ]
+      ],
+      "comparableFix": {
+        "fromValue": null,
+        "toValue": false,
+        "asOf": "2026-12-09",
+        "basis": "P4 judgment-v2 valuation none 分支 comparable const false；method 沿用 none，未改"
+      }
     },
     {
       "code": "3491",

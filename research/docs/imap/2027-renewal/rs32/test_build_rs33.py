@@ -46,6 +46,15 @@ def now(name):
     return json.loads(raw), raw
 
 
+# 本人 12/06 Accept 的 JSM-9 head。1B 與 12/06 的回歸核這一版；12/09 離線盤點的差異另由 OfflineFill1209Tests 核。
+SNAPSHOT_1206 = 'ba2f4e6e69c4a8e5ccfe5ecb449033adaf69dee6'
+
+
+def snap_1206(name):
+    raw = subprocess.check_output(['git', '-C', str(REPO), 'show', f'{SNAPSHOT_1206}:{REL}{name}'])
+    return json.loads(raw), raw
+
+
 POINTERS_1206 = {'/directions/0/factors/轉'} | {f'/directions/{i}/factors/財' for i in range(20)}
 
 
@@ -162,7 +171,7 @@ class Owner1B2ATests(unittest.TestCase):
     def test_only_nanya_valuation_changed(self):
         """1B 只動南亞估值；12/06 F-A／W-A 授權的財效期與 3231 轉證據另由 OwnerValidity1206Tests 核，這裡先剝掉。"""
         old_j, _ = pre_1b('judgment.json')
-        new_j, _ = now('judgment.json')
+        new_j, _ = snap_1206('judgment.json')
         self.assertEqual({k: v for k, v in old_j.items() if k != 'directions'},
                          {k: v for k, v in new_j.items() if k != 'directions'})
         for i, (a, b) in enumerate(zip(old_j['directions'], new_j['directions'])):
@@ -173,7 +182,7 @@ class Owner1B2ATests(unittest.TestCase):
                 b = {k: v for k, v in b.items() if k != 'valuation'}
             self.assertEqual(a, b, f'direction {i}')
         old_e, _ = pre_1b('field-evidence.json')
-        new_e, _ = now('field-evidence.json')
+        new_e, _ = snap_1206('field-evidence.json')
         changed = [a['pointer'] for a, b in zip(old_e['entries'], new_e['entries']) if a != b]
         self.assertIn(f'/directions/{NANYA}/valuation', changed)
         self.assertEqual(set(changed) - POINTERS_1206, {f'/directions/{NANYA}/valuation'})
@@ -182,11 +191,11 @@ class Owner1B2ATests(unittest.TestCase):
         self.assertEqual(entry['methodChange']['toMethod'], 'none')
         self.assertEqual(entry['methodChange']['ownerRuling']['decidedAtTaipei'], '2026-12-03（星期四）22:1x')
         for name in ('financial-inputs.json', 'rubric.json', 'rubric-diff.json'):
-            self.assertEqual(pre_1b(name)[1], now(name)[1], name)
+            self.assertEqual(pre_1b(name)[1], snap_1206(name)[1], name)
 
     def test_history_from_unchanged(self):
         old_d, _ = pre_1b('directions-diff.json')
-        new_d, _ = now('directions-diff.json')
+        new_d, _ = snap_1206('directions-diff.json')
         self.assertEqual([r['from'] for r in old_d], [r['from'] for r in new_d])
         changed = [r['pointer'] for r, s in zip(old_d, new_d) if r['to'] != strip_1206(s['to'])]
         self.assertEqual(changed, [f'/directions/{NANYA}'])
@@ -339,18 +348,18 @@ class OwnerValidity1206Tests(unittest.TestCase):
                     yield from walk(v, f'{p}/{k}')
             else:
                 yield p, x
-        old, new = dict(walk(base_1206('judgment.json')[0])), dict(walk(now('judgment.json')[0]))
+        old, new = dict(walk(base_1206('judgment.json')[0])), dict(walk(snap_1206('judgment.json')[0]))
         changed = [p for p in set(old) | set(new) if old.get(p, '<absent>') != new.get(p, '<absent>')]
         allow = re.compile(r'^/directions/\d+/factors/財/(validUntil|reason|sources/\d+/validUntil)$')
         self.assertEqual([p for p in changed if not allow.match(p)], [])
         self.assertEqual(len(changed), 80, '葉節點：20 欄 × validUntil、reason、兩份來源效期')
-        old_e, new_e = base_1206('field-evidence.json')[0], now('field-evidence.json')[0]
+        old_e, new_e = base_1206('field-evidence.json')[0], snap_1206('field-evidence.json')[0]
         moved = {a['pointer'] for a, b in zip(old_e['entries'], new_e['entries']) if a != b}
         self.assertEqual(moved, POINTERS_1206)
         for name in ('financial-inputs.json', 'rubric.json', 'rubric-diff.json'):
-            self.assertEqual(base_1206(name)[1], now(name)[1], name)
+            self.assertEqual(base_1206(name)[1], snap_1206(name)[1], name)
         self.assertEqual([r['from'] for r in base_1206('directions-diff.json')[0]],
-                         [r['from'] for r in now('directions-diff.json')[0]])
+                         [r['from'] for r in snap_1206('directions-diff.json')[0]])
 
     def test_readback_matches_candidate_fingerprints(self):
         rb = json.loads(build_rs33.FIN_READBACK.read_bytes())
@@ -383,7 +392,9 @@ class OwnerValidity1206Tests(unittest.TestCase):
                 self.assertIn(k, r)
         req = json.loads((HERE / 'decisions/2026-12-06-review-request.json').read_bytes())
         self.assertIs(req['signed'], False)
-        self.assertEqual(req['bundle']['judgmentSha256'], hashlib.sha256((COMMITTED / 'judgment.json').read_bytes()).hexdigest())
+        self.assertEqual(req['bundle']['judgmentSha256'], hashlib.sha256(snap_1206('judgment.json')[1]).hexdigest())
+        self.assertNotEqual(req['bundle']['judgmentSha256'], hashlib.sha256((COMMITTED / 'judgment.json').read_bytes()).hexdigest(),
+                            '12/09 候選已改；12/06 審查請求仍綁 12/06 那一版，不跟著改')
 
 
 P4_DIFF_COMMIT = 'f942faaa18e82f0306faf62e304ac0c044192e74'
@@ -422,7 +433,7 @@ class MajorFixes7429284cTests(unittest.TestCase):
     def test_proposals_pair_exactly_with_real_p4_direction_changes(self):
         tmp = Path(tempfile.mkdtemp())
         try:
-            changes = p4_direction_changes(tmp, base_1206('judgment.json')[1], (COMMITTED / 'judgment.json').read_bytes())
+            changes = p4_direction_changes(tmp, base_1206('judgment.json')[1], snap_1206('judgment.json')[1])
         finally:
             shutil.rmtree(tmp)
         proposal = json.loads((HERE / 'decisions/2026-12-06-proposals.json').read_bytes())
@@ -607,6 +618,170 @@ class MajorFixes7429284cTests(unittest.TestCase):
         self.assertIsNone(der['documentUntil']['2026Q3']['validUntil'])
         self.assertEqual(der['documentUntil']['2026Q2']['validUntil'], self.R)
         self.assertNotIn('2026Q2', ''.join(der['problems']))
+
+
+def leaves(x, p=''):
+    if isinstance(x, dict):
+        for k, v in x.items():
+            yield from leaves(v, f'{p}/{k}')
+    elif isinstance(x, list):
+        for k, v in enumerate(x):
+            yield from leaves(v, f'{p}/{k}')
+    else:
+        yield p, x
+
+
+class OfflineFill1209Tests(unittest.TestCase):
+    """12/09 離線盤點：只把 52 個空白轉／缺／漲改成 P4 未知寫法，另把 3491 none 的 comparable 改成 P4 固定值。"""
+
+    def setUp(self):
+        self.inv = json.loads(build_rs33.OFFLINE_INV.read_bytes())
+        self.sent = set(self.inv['sentinelPointers'])
+
+    def test_inventory_is_for_the_1206_snapshot_and_counts_add_up(self):
+        self.assertEqual(self.inv['base']['commit'], SNAPSHOT_1206)
+        self.assertEqual(len(self.inv['cells']), 120)
+        self.assertEqual(sum(sum(c.values()) for c in self.inv['counts'].values()), 120)
+        self.assertEqual(len(self.sent), 52)
+        split = self.inv['blockedSplit']
+        self.assertEqual((split['a']['count'], split['b']['count']), (0, 40))
+        blocked = [c['cell'] for c in self.inv['cells'] if c['conclusion'] == 'LOCAL_CANDIDATE_BLOCKED']
+        self.assertEqual(sorted(blocked), sorted(x for v in split['b']['byField'].values() for x in v))
+        old, _ = snap_1206('judgment.json')
+        for p in self.sent:
+            i, f = int(p.split('/')[2]), p.split('/')[-1]
+            node = old['directions'][i]['factors'][f]
+            self.assertIsNone(node['level'], p)
+            self.assertEqual(node['sources'], [], p)
+
+    def test_only_authorized_leaves_changed_since_1206(self):
+        old, new = dict(leaves(snap_1206('judgment.json')[0])), dict(leaves(now('judgment.json')[0]))
+        changed = {p for p in set(old) | set(new) if old.get(p, '<absent>') != new.get(p, '<absent>')}
+        want = {f'{p}/{k}' for p in self.sent for k in ('level', 'reason')} | {'/directions/19/valuation/comparable'}
+        self.assertEqual(changed, want)
+        self.assertEqual(len(changed), 105)
+        old_e, new_e = snap_1206('field-evidence.json')[0], now('field-evidence.json')[0]
+        moved = {a['pointer'] for a, b in zip(old_e['entries'], new_e['entries']) if a != b}
+        self.assertEqual(moved, self.sent | {'/directions/19/valuation'})
+        for name in ('financial-inputs.json', 'rubric.json', 'rubric-diff.json'):
+            self.assertEqual(snap_1206(name)[1], now(name)[1], name)
+        self.assertEqual([r['from'] for r in snap_1206('directions-diff.json')[0]],
+                         [r['from'] for r in now('directions-diff.json')[0]])
+
+    def test_unknown_cells_use_p4_sentinel_and_keep_dates_empty(self):
+        j, _ = now('judgment.json')
+        fe = {e['pointer']: e for e in now('field-evidence.json')[0]['entries']}
+        cells = {c['pointer']: c for c in self.inv['cells']}
+        for p in self.sent:
+            i, f = int(p.split('/')[2]), p.split('/')[-1]
+            node = j['directions'][i]['factors'][f]
+            self.assertIs(type(node['level']), int, p)
+            self.assertEqual((node['level'], node['gapStatus'], node['sources']), (0, 'pending', []), p)
+            self.assertIsNone(node['observedAt'], p)
+            self.assertIsNone(node['validUntil'], p)
+            e = fe[p]
+            self.assertEqual(e['status'], build_rs33.OFFLINE_STATUS[cells[p]['conclusion']], p)
+            self.assertEqual(e['offlineInventory']['cell'], cells[p]['cell'], p)
+            self.assertEqual(e['offlineInventory']['file']['sha256'],
+                             hashlib.sha256(build_rs33.OFFLINE_INV.read_bytes()).hexdigest())
+            self.assertIsNone(e['observedAt'], p)
+            self.assertIsNone(e['validUntil'], p)
+            self.assertIn(cells[p]['cell'], node['reason'])
+            self.assertNotIn(build_rs33.OWNER_R, node['reason'] + json.dumps(e, ensure_ascii=False), p)
+
+    def test_no_dangling_marker_in_new_text(self):
+        sys.path.insert(0, str(REPO / 'research/scripts/research'))
+        import check_p4_handoff as gate
+        j, _ = now('judgment.json')
+        fe = {e['pointer']: e for e in now('field-evidence.json')[0]['entries']}
+        for p in self.sent:
+            i, f = int(p.split('/')[2]), p.split('/')[-1]
+            texts = [j['directions'][i]['factors'][f]['reason']] + [v for k, v in leaves(fe[p]) if isinstance(v, str)]
+            for text in texts:
+                self.assertIsNone(gate.MARKER.search(text), (p, text[:60]))
+
+    def test_3491_comparable_is_p4_constant_and_method_unchanged(self):
+        old = snap_1206('judgment.json')[0]['directions'][19]['valuation']
+        new = now('judgment.json')[0]['directions'][19]['valuation']
+        self.assertEqual(old['method'], 'none')
+        self.assertIsNone(old['comparable'])
+        self.assertEqual({k: v for k, v in old.items() if k != 'comparable'}, {k: v for k, v in new.items() if k != 'comparable'})
+        self.assertIs(new['comparable'], False)
+        e = next(x for x in now('field-evidence.json')[0]['entries'] if x['pointer'] == '/directions/19/valuation')
+        self.assertEqual((e['comparableFix']['fromValue'], e['comparableFix']['toValue']), (None, False))
+
+    def test_valuation_methods_catalysts_headlines_untouched(self):
+        old, new = snap_1206('judgment.json')[0], now('judgment.json')[0]
+        for a, b in zip(old['directions'], new['directions']):
+            self.assertEqual(a['valuation']['method'], b['valuation']['method'])
+            self.assertEqual(a['catalyst'], b['catalyst'])
+            self.assertEqual(a['headlineTemplate'], b['headlineTemplate'])
+            for k in ('ownerRuling', 'decidedAt', 'adopted'):
+                self.assertEqual(a.get(k), b.get(k))
+        for k in ('ownerRuling', 'decidedAt', 'adopted'):
+            self.assertEqual(old.get(k), new.get(k))
+
+    def run_with_inventory(self, mutate):
+        inv = json.loads(build_rs33.OFFLINE_INV.read_bytes())
+        mutate(inv)
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            path = tmp / build_rs33.OFFLINE_INV.name
+            path.write_bytes(json.dumps(inv, ensure_ascii=False).encode('utf-8'))
+            with mock.patch.object(build_rs33, 'OFFLINE_INV', path), mock.patch.object(build_rs33, 'ref', lambda p: dict(path=p.name)):
+                build_rs33.build(P4, tmp / 'out')
+        finally:
+            shutil.rmtree(tmp)
+
+    @unittest.skipUnless((P4 / '.git').exists(), 'P4 repo 不在本機')
+    def test_inventory_for_another_base_is_rejected(self):
+        with self.assertRaises(SystemExit):
+            self.run_with_inventory(lambda inv: inv['base'].update(commit='0' * 40))
+
+    @unittest.skipUnless((P4 / '.git').exists(), 'P4 repo 不在本機')
+    def test_valued_cell_listed_as_unknown_is_rejected(self):
+        def add(inv):
+            inv['sentinelPointers'].append('/directions/3/factors/轉')
+        with self.assertRaises(SystemExit):
+            self.run_with_inventory(add)
+
+    @unittest.skipUnless((P4 / '.git').exists(), 'P4 repo 不在本機')
+    def test_blank_cell_missing_from_inventory_is_rejected(self):
+        with self.assertRaises(SystemExit):
+            self.run_with_inventory(lambda inv: inv['sentinelPointers'].remove('/directions/0/factors/缺'))
+
+    def test_inventory_repo_originals_match_recorded_sha(self):
+        checked = 0
+        for c in self.inv['cells']:
+            for x in c.get('candidates', []):
+                path = x.get('path') or ''
+                if path.startswith('research/') and x.get('sha256'):
+                    raw = (REPO / x['path']).read_bytes()
+                    self.assertEqual(hashlib.sha256(raw).hexdigest(), x['sha256'], x['path'])
+                    checked += 1
+        self.assertGreater(checked, 120)
+
+    @unittest.skipUnless((REPO / '.tmp/rs33/r2-public-evidence').is_dir(), '本機沒有 RS-33 r2 原件存量')
+    def test_inventory_and_online_request_regenerate(self):
+        import make_offline_inventory as mi
+        import make_online_request as mo
+        inv = mi.build()
+        self.assertEqual(mi.dump(inv), build_rs33.OFFLINE_INV.read_bytes())
+        self.assertEqual(mi.render_md(inv), mi.MD.read_bytes())
+        req = mo.build()
+        self.assertEqual(mo.dump(req), mo.OUT.read_bytes())
+        self.assertEqual(mo.render_md(req), mo.MD.read_bytes())
+        self.assertFalse(req['executed'])
+
+    def test_online_request_entries_are_official_https_hosts(self):
+        req = json.loads((HERE / 'evidence/2026-12-09-rs33-online-request.json').read_bytes())
+        hosts = set()
+        for it in req['items']:
+            for u in it['entry'] or []:
+                self.assertTrue(u.startswith('https://'), u)
+                hosts.add(u.split('/')[2])
+        self.assertEqual(hosts, {'mopsov.twse.com.tw', 'www.twse.com.tw'})
+        self.assertEqual(req['totalGets'], sum(it['gets'] for it in req['items']))
 
 
 if __name__ == '__main__':

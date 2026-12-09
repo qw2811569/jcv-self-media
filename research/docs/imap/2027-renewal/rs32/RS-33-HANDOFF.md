@@ -1,12 +1,45 @@
 # RS-33 2027 續期候選交接（A 套，第一段＋第 2、3 輪回修＋12/3 登記本人 1B、2A）
 
-**這一版不能交 P4 當確定件。** 2026-12-06（星期日）套用本人三項裁示（[見下節](#本人-2026-12-06-裁示w-af-a無期限例外)）：原 20 方向「財」`validUntil` 依 F-A 與無期限例外為 2027-03-31，3231「轉」依 W-A 維持停用。RS-42 由 1379 降到 1279、P4 AJV 由 773 降到 753，兩道都仍拒收（exit 1），首錯仍是 3231 轉 `validUntil`，這是 W-A 下正確保留的拒收。以下 12/03 與更早敘述保留原文作歷史。
+**這一版不能交 P4 當確定件。** 2026-12-09（星期三）離線盤點（JSM-12，[見下節](#2026-12-09-離線盤點與未知寫法)）：本機原件沒有一格能有據補值；52 個空白轉／缺／漲改成 P4 未知寫法（level 0＋gapStatus pending，觀測日與效期沒有原件依據仍是 null），3491 估值 none 的 `comparable` 由 null 改成 P4 固定值 false。RS-42 由 1279 降到 1121、P4 AJV 由 753 降到 697，兩道仍 exit 1，新增錯誤 0，首錯仍是 3231 轉 `validUntil`（W-A）。
+
+2026-12-06（星期日）套用本人三項裁示（[見下節](#本人-2026-12-06-裁示w-af-a無期限例外)）：原 20 方向「財」`validUntil` 依 F-A 與無期限例外為 2027-03-31，3231「轉」依 W-A 維持停用。RS-42 由 1379 降到 1279、P4 AJV 由 773 降到 753，兩道都仍拒收（exit 1），首錯仍是 3231 轉 `validUntil`，這是 W-A 下正確保留的拒收。以下 12/03 與更早敘述保留原文作歷史。
 
 2026-12-03（星期四）只登記本人對 #116 兩題的選擇（[見下節](#本人-2026-12-03-裁示1b2a)）：南亞（1303）估值從 `conditional` 改 `none`（本期不估），P5 在 [OWNER-RULINGS.md](../../rotation/OWNER-RULINGS.md#p4-jc99-jc100-cite) 補引 P4 的 JC-99 A、JC-100 四欄 A。其餘 19 方向、南亞轉因子與所有原料沒動；RS-42 gate 仍 exit 1（1379 處），證據缺口沒有解除。下文「第 3 輪」敘述是 2026-12-01（星期二）的狀態，南亞估值與裁示部分以 12/3 這節為準。
 
 第 3 輪修了第 2 輪複審的 4 個 minor：pass1 只讀一次、6781 說法收窄、取證狀態與 BVPS 狀態改正、讀取器逐筆核對核准 URL。另外用既有原件核了 BVPS 與南亞金額差異：BVPS 無法從原件驗明同口徑，仍是 null；南亞兩個讀數並列，差異成因沒證實。助理加核准的 2327 單次 GET 在 90 秒又逾時，仍待查、沒併入。當時 RS-42 gate exit 1（1391 處），因為轉／缺／漲、估值、催化與全部效期仍缺新原件。格式通過也不等於採用，本包更沒有通過。
 
 資料截至：2026-12-01（星期二）11:07 Asia/Taipei（第 3 輪 2327 取證結束時間）；12/3 沒有新取證，只加本人裁示。候選目錄 [`bytes/2026-12-01-rs33-candidate/`](bytes/2026-12-01-rs33-candidate/)，bundleId `2026-12-01-rs33-2027q1-renewal-01`。JC-103 v2 九檔與逐股輪替覆核另票，本票不做。
+
+## 2026-12-09 離線盤點與未知寫法
+
+依 HA 12/9 裁示（先只用離線語料），全程網路隔離（`sandbox-exec` 拒絕網路），沒有任何網路請求。
+
+| 項目 | 結果 |
+| --- | --- |
+| 盤點表 | [`make_offline_inventory.py`](make_offline_inventory.py) 對 12/06 固定候選 `ba2f4e6` 的 120 格（20 方向 × 轉、缺、漲、估值、催化、標題）逐格列本機原件路徑、SHA-256、PDF 頁、取得時點與自載期限，產出 [`evidence/2026-12-09-rs33-offline-inventory.json`](evidence/2026-12-09-rs33-offline-inventory.json) 與人讀版 [`RS-33-OFFLINE-INVENTORY-20261209.md`](RS-33-OFFLINE-INVENTORY-20261209.md)；連跑兩次逐 byte 相同。只提交路徑、SHA、定位與短摘錄，原件全文不進 Git |
+| 結論 | 已有值 11、本機有相關原件但不能補 40、無離線原件 69。本機 31 份簡報與 MOPS 公告都沒寫本件期限，非財因子又不適用 12/06 無期限例外；不能補的 40 格再拆：內容足以判級只缺期限 **0**、內容不足 **40**（判準照本人 W-A 與 RS-54 retainedGaps，RS-33 初判，未經獨立研究審查） |
+| 寫進候選的改動 | 只有兩項：52 個空白轉／缺／漲改 level 0＋gapStatus pending，reason 寫離線查核結果並指向盤點格號，field-evidence 加 `offlineInventory`；3491 none 的 `comparable` 改 false（method 沒動）。估值方法、催化、標題、financial-inputs、所有 `from`、`ownerRuling`／`decidedAt`／`adopted` 都沒動 |
+| 12/06 紀錄 | [`make_owner_validity_records.py`](make_owner_validity_records.py) 改讀 12/06 固定候選（git `ba2f4e6`），`decisions/2026-12-06-*` 四檔逐 byte 不變，審查請求仍綁 12/06 的 judgment SHA |
+| 上網清單（未執行） | [`make_online_request.py`](make_online_request.py) 產出 [`RS-33-ONLINE-REQUEST-20261209.md`](RS-33-ONLINE-REQUEST-20261209.md)：59 項、上限 169 次 GET，依每 GET 上限格數排序；網址都取自 repo 已記錄的官方入口，不為找網址發請求 |
+| 待決清單 | D1–D8 各附 A／B、建議與實跑的 gate 影響，見 SSD 收據 `tools/briefs/receipts/jcv-self-media-RS33-offline-fill-20261209/decisions/`；裁示回來前 B 選項一律不寫進候選 |
+| P4 讀取路徑 | `app/jcv-courses` 在 2026-12-09（星期三）01:05 換成沒有歷史的公開快照（HEAD `9e840f1`），讀不到 pin commit，gate 會 exit 2 `P4_COMMIT_MISSING`。本輪改設 `RS_P4_REPO=/Volumes/JCV-Projects/app/jcv-courses.bak-private-20261209`（HEAD `edfbe83e3e2a`），用 `git show` 讀 `40628ac9` 的 spec、rules、兩份 schema，SHA 與 bytes 四檔都等於 `p4_handoff_pin.json`；gate、pin、檢查器都沒改。預設路徑怎麼改另案處理 |
+
+**兩道 gate 前後（同一命令、`40628ac9` pin、Ajv 8.20.0、網路隔離）**：
+
+| | 修前 `ba2f4e6` | 修後 | 差 |
+| --- | ---: | ---: | ---: |
+| RS-42 合計（exit） | 1279（1） | 1121（1） | -158 |
+| SCHEMA | 350 | 297 | -53（`SCHEMA_ENUM` 52 個 level null、`SCHEMA_CONST` 1 個 3491 comparable） |
+| SENTINEL | 125 | 72 | -53（`UNKNOWN_AS_NULL`） |
+| TRACE | 89 | 37 | -52（`DETERMINED_WITHOUT_SOURCE`：未知不再算「已判定沒來源」） |
+| VALIDITY | 338 | 338 | 0（未知格觀測日與效期照實仍空） |
+| G3 | 377 | 377 | 0 |
+| P4 judgment AJV（exit） | 753（1） | 697（1） | -56 |
+| P4 rubric | PASS | PASS | |
+
+新增錯誤 0（RS-42 逐筆、P4 AJV 逐筆比對）。首錯前後都是 `/directions/0/factors/轉/validUntil`，是 W-A 正確保留的拒收。剩下的都是照實保留：轉缺漲 330（未知格與有值無效期的觀測日、效期）、financial-inputs 待核標記 320、估值 282、催化 171、標題 20。
+
+**檢查（網路隔離，`RS_P4_REPO` 同上）**：`test_build_rs33.py` 48 項 OK（新增 12 項：盤點對 12/06 固定版且格數相加、對 12/06 只動 105 個葉節點、未知格寫法與空日期、新文字沒有待補標記、3491 只改 comparable、估值方法／催化／標題未動、盤點換基準／把有值格列成未知／漏列空白格三種負件都拒絕產出、盤點引用的 repo 原件 SHA 可重算、盤點與上網清單可重產、上網入口只有兩個官方 HTTPS 主機）；rs32 目錄全部測試 66 項 OK；`test_read_r2_evidence.py` 5 項 OK；`RS_P4_GATE_REQUIRE_REAL=1 npm run test:p4-handoff-gate` 44 項 OK（Python 3.14 skip 1 jsonschema 差分，Python 3.10 skip 0）；`npm test`（node 324 項：323 pass、1 skip；python 29 OK；`MUTATION_GATE=PASS`）；`npm run verify:research` exit 0（gate 測試 skip 1、relay skip 2）；`npm run check:forecast-registry` exit 0；`git diff --check` 無輸出。收據在 SSD `tools/briefs/receipts/jcv-self-media-RS33-offline-fill-20261209/`。
 
 ## 範圍
 
@@ -40,25 +73,25 @@
 
 | 檔案 | SHA-256 | bytes |
 | --- | --- | ---: |
-| `judgment.json` | `a13df6209b8d45c0e3662028789fb8fa5402aea3bb3216e085cb793d393e000a` | 77861 |
+| `judgment.json` | `61a3d914528da88879a96e61335d0be90a5cd81f92e12d655f8289a4f6cdedc9` | 88145 |
 | `rubric.json` | `d0818e591691a1a2757cdd201ff1135fac2e53e5845e1e33a779a17280d1127c` | 8441 |
-| `field-evidence.json` | `013622d05dbfdbf70232c4753b992864a8c60b4f5b28a7d19614475d403fc558` | 156545 |
-| `directions-diff.json`（原 c → 本包，20 方向完整 from／to） | `036e663c86491289ef8dd7308e809885d99c4f8ff8be1f1ff9e5d8add5569947` | 214178 |
+| `field-evidence.json` | `fc33f976e64e926da8530cee85cea50509d982cfdeafe073732e083c60368fbb` | 191309 |
+| `directions-diff.json`（原 c → 本包，20 方向完整 from／to） | `64ec9c52ca678f45d0927e0e12f003ddddd82df3a4da115b73474c3342779dcf` | 224462 |
 | `rubric-diff.json` | `69cc5627cd4f8c43bacd2b969c53c9ed34dc81c23eb32772e2c90f12a2d642dc` | 10601 |
 | `financial-inputs.json` | `13117ff59b9417af3e68be4d80a5119f46995e322c5cd2cdf48990effe2218bc` | 481254 |
-| `rs33-merge-log.json`（併入來源、RS-52 113 筆狀態、RS-55 更正、`ownerRulingsApplied`） | `1a71acfb865787ace984d443bb893eb510d55ef899a27ddbbb9ec715d4c2fde0` | 32913 |
-| `manifest.json` | `643a93e34346fd2d34489ff75883601872d11397fa037fff1fc114dfc9181d23` | 6294 |
+| `rs33-merge-log.json`（併入來源、RS-52 113 筆狀態、RS-55 更正、`ownerRulingsApplied`） | `bb78fc0d90a8d1e1e72decad872854ef416e6a9f4fff0a00efbcc5ec537d6e04` | 41923 |
+| `manifest.json` | `2f7808ad1f58ea3bb931136b979fac848b95955cb1eeaa3efee775d40f7090cb` | 6734 |
 
-`SHA256SUMS` 含以上 8 檔，本身不自我雜湊。表內是 12/06 套用 W-A／F-A 後的值（12/03 的值見 git `0894509e`）；`financial-inputs.json`、`rubric.json`、`rubric-diff.json` 與 r3 相同。bundleId 與目錄名沿用，仍是候選。重建：
+`SHA256SUMS` 含以上 8 檔，本身不自我雜湊。表內是 12/09 離線盤點後的值（12/06 的值見 git `ba2f4e6`，12/03 見 `0894509e`）；`financial-inputs.json`、`rubric.json`、`rubric-diff.json` 與 r3 相同。bundleId 與目錄名沿用，仍是候選。重建：
 
 ```bash
-python3 -B research/docs/imap/2027-renewal/rs32/build_rs33.py --p4-repo /Volumes/JCV-Projects/app/jcv-courses --output .tmp/rs33/rebuild-check
+python3 -B research/docs/imap/2027-renewal/rs32/build_rs33.py --p4-repo /Volumes/JCV-Projects/app/jcv-courses.bak-private-20261209 --output .tmp/rs33/rebuild-check
 diff -r .tmp/rs33/rebuild-check research/docs/imap/2027-renewal/rs32/bytes/2026-12-01-rs33-candidate
 ```
 
 ## 20 方向欄位盤點
 
-**12/06 起「財」欄效期已改，以[下節](#本人-2026-12-06-裁示w-af-a無期限例外) 20 列為準；本表其餘欄位不變。** 格式：級別／gapStatus＠validUntil；「無值」是沒有原件、值仍為 null；估值欄是 method 與數值狀態；催化是 event／dated／profitLink＠validUntil。
+**12/06 起「財」欄效期已改，以[下節](#本人-2026-12-06-裁示w-af-a無期限例外) 20 列為準；本表其餘欄位不變。** **12/09 起：表中轉／缺／漲的「無值」52 格改成 P4 未知寫法 0/pending＠無效期；3491 估值 none 的 comparable 改 false。** 格式：級別／gapStatus＠validUntil；「無值」是沒有原件、值仍為 null；估值欄是 method 與數值狀態；催化是 event／dated／profitLink＠validUntil。
 
 | id | 代表股 | 轉 | 缺 | 漲 | 財 | 估值 | 催化 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -167,7 +200,7 @@ diff -r .tmp/rs33/rebuild-check research/docs/imap/2027-renewal/rs32/bytes/2026-
 | M1 | 2883、2882 的 2026Q3 BVPS：財報已收，期末普通股流通股數與同口徑沒驗明 | 2883 PB 估值與 2882 同業 BVPS 仍無法算 |
 | M2 | 2327 的 11/30 後重查（第 2、3 輪都逾時）；6781 只比對了三欄 | 2327 財因子仍是 11/16 快照 |
 | M3 | ~~全部 20 個財因子的來源效期~~ 12/06 依本人 F-A＋無期限例外補上 2027-03-31；financial-inputs 166 欄效期仍是 null（未授權批量改） | 財因子不再因效期被拒；G3 仍擋 financial-inputs 的「待核」標記 |
-| M4 | 轉 14、缺 19、漲 19 欄沒有本輪原件；RS-52 await_source 113 筆同樣沒到 | 這些欄位 level 仍 null，P4 收件拒收 |
+| M4 | 轉 14、缺 19、漲 19 欄沒有本輪原件；RS-52 await_source 113 筆同樣沒到；12/09 離線盤點本機也沒有可用原件 | 12/09 起寫成未知（level 0＋pending），觀測日與效期仍空，P4 收件照擋 |
 | M5 | 20 方向估值：四季 EPS 重建、同日倍數、可比性；RS-54 `valuation-context.json` 的同窗基準與 EPS 重建未做；20 欄估值效期都空 | 18 欄估值不可用；若最後仍缺，只能走合規 `none` 分支並附理由，但 pe→none 的 method 變更要另審。1303 已依本人 1B 改 `none`，3491 原本就是 `none`；兩者仍缺效期 |
 | M6 | 19 方向 2027Q1 具名催化（法說、財報日、具名事件、獲利連結） | 催化旗標沒有未知哨兵，必須有本輪查核原件才能填 false |
 | M7 | 已有效期的 5 組全早於 2027-01-04（星期一） | 使用前全部要重驗 |
@@ -294,6 +327,8 @@ Q7-B 期末股本（TWSE `t187ap03_L`）要 2026-12-31（星期四）之後才�
 
 ## 沒證明的事
 
+- 12/09 盤點的 a／b 拆類、各格「內容不足」的判讀，以及 52 格 reason 文字，都是 RS-33 初判，沒經獨立研究審查；盤點只涵蓋列出的本機位置，未掛載的 `jcv-imap-recovery-20261130.sparsebundle` 沒查。
+- 上網清單沒有執行，「每 GET 上限格數」是內容到位且效期可寫時的上限，不是預期值；待決 D1–D8 的 gate 影響是在副本上試算，沒有寫進候選。
 - 新公開原件只有第 2 輪 5 個、第 3 輪 1 個 GET（後者逾時沒用）；其他新增值來自 repo 內已合併的 RS-52／RS-54／RS-55。2882／2883 抽數沒經獨立覆核。
 - RS-33 對 5 欄 gapStatus 的提案、1560 轉理由改寫都還沒經獨立研究審查。
 - 沒判斷 20 個財因子提案是否正確；19 個沿用 RS-32 抽數，2883 用第 2 輪抽數。

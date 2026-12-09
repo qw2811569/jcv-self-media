@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """RS-33 候選包：以 RS-32 pass1 為底，只併入 repo 內已固定的 RS-52／RS-54／RS-55 原件。
 
-不上網、不改 P4、不改輸入檔；輸出目錄必須不存在。沒有新原件的欄位保持 null，
-讓 RS-42 gate 照實拒收，不用 0／false／假日期湊格式。
+不上網、不改 P4、不改輸入檔；輸出目錄必須不存在。沒有原件的轉／缺／漲寫成 P4 的未知寫法
+（level 0＋gapStatus pending，2026-12-09 離線盤點後），觀測日與效期沒有原件依據仍是 null，
+讓 RS-42 gate 照實拒收；估值、催化沒有可用的未知寫法，維持原樣。不用 0／false／假日期湊格式。
 """
 import argparse
 import copy
@@ -22,6 +23,7 @@ RS55 = IMAP_DOCS / 'rotation/rs55/field-review.json'
 R2 = HERE / 'evidence/2026-12-01-rs33-r2-readings.json'
 R3 = HERE / 'evidence/2026-12-01-rs33-r3-readings.json'
 FIN_READBACK = HERE / 'evidence/2026-12-06-rs33-financial-originals-readback.json'
+OFFLINE_INV = HERE / 'evidence/2026-12-09-rs33-offline-inventory.json'
 REVIEW_R2 = '/Volumes/JCV-Projects/tools/briefs/reviews/jcv-self-media-RS-33-r2.txt'
 PASS1_READ = ('judgment-skeleton.json', 'field-evidence.json', 'financial-inputs.json', 'rubric.json', 'rubric-diff.json')
 P4_COMMIT = '40628ac954ebaa8eb59998205f5b9aa6d8d666a8'
@@ -29,6 +31,8 @@ C_PATH = 'lecture/新手投資講座/industry-map/research/judgment/2026-10-09-c
 C_SHA = '52f78cfe2105177691e7e1c4b1fed60dd1893e2ed7bcca95fd253ca0ef6c4c9c'
 BUNDLE = '2026-12-01-rs33-2027q1-renewal-01'
 AS_OF = '2026-12-01'
+OFFLINE_AS_OF = '2026-12-09'
+OFFLINE_BASE = 'ba2f4e6e69c4a8e5ccfe5ecb449033adaf69dee6'
 FACTORS = ('轉', '缺', '漲', '財')
 COPY_AS_IS = ('rubric.json', 'rubric-diff.json')
 FIN_RECHECK = {'6781', '2327'}
@@ -71,8 +75,10 @@ RULING_NO_TERM = dict(id='RS33-OR-20261206-3', item='已取原件本身沒寫期
 KNOWN_CORRECTIONS_UNRESOLVED = {}
 S1_3231_SHA = 'e5b57e6cdfd1d48a7a833005572844b8708180df29e94bb1fa883b6426c1f51d'
 
-NO_SOURCE_REASON = ('截至 2026-12-01 本輪沒有取得 2027 續期可用的新原件；不沿用 2026-10-09-c 的舊等級，'
-                    '重查入口與命令列在 RS-33-HANDOFF.md 取證清單。')
+OFFLINE_STATUS = {'NO_LOCAL_ORIGINAL': 'UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09',
+                  'LOCAL_CANDIDATE_BLOCKED': 'UNKNOWN_OFFLINE_ORIGINAL_INSUFFICIENT_AS_OF_2026-12-09'}
+OFFLINE_VALIDITY_REASON = ('沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；'
+                           '不以 rubric 季底自動展延。')
 NO_CATALYST_REASON = ('截至 2026-12-01 本輪沒有 2027Q1 具名事件、日期或獲利連結的查核原件；'
                       '旗標不能用空頁判 false，取證清單見 RS-33-HANDOFF.md。')
 FIN_TAIL = '會計政策、重編與合併範圍變動、來源效期及獨立研究審查尚未完成。'
@@ -429,6 +435,23 @@ def apply_w_a(entry):
                                  '既有 0.5 與 gapStatus 原樣不改寫，validUntil null。')
 
 
+def offline_unknown_reason(cell):
+    if cell['conclusion'] == 'LOCAL_CANDIDATE_BLOCKED':
+        found = f"本機有相關原件，但內容不足以判級（{cell['contentSplit']['rule']}），原件也沒寫本件期限"
+    else:
+        found = '查過的本機原件沒有可判本欄的內容'
+    return (f'{OFFLINE_AS_OF} 離線盤點：{found}。沒有可回溯到原件的值、觀測日與效期，所以寫成未知（level 0 加 gapStatus 未知標記），'
+            f"不是判定為零；不沿用 2026-10-09-c 的舊等級。逐件定位見 {OFFLINE_INV.name} 的 {cell['cell']}。")
+
+
+def offline_ref(cell):
+    """field-evidence 只放盤點格號、結論與相關候選的路徑、SHA、定位；摘錄與判讀在盤點檔。"""
+    cands = [dict(id=c.get('id'), path=c.get('path'), sha256=c.get('sha256'), locator=c.get('locator'))
+             for c in cell.get('candidates', []) if c.get('relevant')]
+    return dict(file=ref(OFFLINE_INV), cell=cell['cell'], conclusion=cell['conclusion'],
+                contentSplit=(cell.get('contentSplit') or {}).get('group'), relevantCandidates=cands)
+
+
 def r2_records():
     data, raw = load(R2)
     return {r['id']: r for r in data['records']}, raw
@@ -458,6 +481,11 @@ def build(p4_repo, output, pass1=PASS1):
     ev_by_ptr = {e['pointer']: e for e in evidence['entries']}
     new_entries = []
     merge_log = []
+    inv = json.loads(OFFLINE_INV.read_bytes())
+    if inv['base']['commit'] != OFFLINE_BASE:
+        raise SystemExit('離線盤點不是對固定候選做的')
+    offline = {c['pointer']: c for c in inv['cells'] if c['pointer'] in set(inv['sentinelPointers'])}
+    offline_log = []
 
     for i, d in enumerate(judgment['directions']):
         code = d['representative']['code']
@@ -549,9 +577,16 @@ def build(p4_repo, output, pass1=PASS1):
                 merge_log.append(dict(pointer=pointer, code=code, source='RS-54 v2', rs55=v55.get((code, r54['field'])),
                                       gapStatusProposal=gap))
             else:
-                node['reason'] = NO_SOURCE_REASON
-                entry['status'] = 'NO_NEW_SOURCE_AS_OF_2026-12-01'
-                entry['validUntilReason'] = '沒有原件就沒有效期；不以 rubric 季底自動展延。'
+                cell = offline.pop(pointer, None)
+                if cell is None:
+                    raise SystemExit(f'{pointer} 沒有原件，也不在離線盤點的未知格名單；先補盤點再重建')
+                if node['level'] is not None or node.get('gapStatus') != 'pending' or node['sources']:
+                    raise SystemExit(f'{pointer} 不是空白的未知格，不能套離線盤點的未知寫法')
+                node['level'] = 0
+                node['reason'] = offline_unknown_reason(cell)
+                entry.update(status=OFFLINE_STATUS[cell['conclusion']], validUntilReason=OFFLINE_VALIDITY_REASON,
+                             offlineInventory=offline_ref(cell))
+                offline_log.append(dict(pointer=pointer, code=code, cell=cell['cell'], conclusion=cell['conclusion']))
             new_entries.append(entry)
 
         # valuation
@@ -562,6 +597,11 @@ def build(p4_repo, output, pass1=PASS1):
         if v['method'] == 'none':
             v['reason'] = ('沿用原 method=none；本輪沒有重建 EPS／BVPS 或同窗倍數的原件，'
                            '不臨造估值。')
+            if v.get('comparable') is None:
+                # P4 none 分支的 comparable 是固定值 false（未知估值的合法寫法）；null 是以 null 冒充未知。method 不動。
+                v['comparable'] = False
+                entry['comparableFix'] = dict(fromValue=None, toValue=False, asOf=OFFLINE_AS_OF,
+                                              basis='P4 judgment-v2 valuation none 分支 comparable const false；method 沿用 none，未改')
         if w:
             if code != '1303':
                 raise SystemExit(f'unexpected RS-52 valuation withdraw for {code}')
@@ -614,6 +654,8 @@ def build(p4_repo, output, pass1=PASS1):
             entry['validUntilReason'] = '沒有本輪查核原件；旗標與效期都不填。'
         new_entries.append(entry)
 
+    if offline:
+        raise SystemExit(f'離線盤點列了未知格，候選卻沒有對應的空白格：{sorted(offline)}')
     field_evidence = dict(status='RS33_CANDIDATE_NOT_ADOPTABLE', bundleId=BUNDLE, entries=new_entries)
     diffs = []
     for i, (old, new) in enumerate(zip(c['directions'], judgment['directions'])):
@@ -623,7 +665,7 @@ def build(p4_repo, output, pass1=PASS1):
                        disposition='await_source', rs33Status=await_status(r['code'], r['field']))
                   for r in rs52['rows'] if r['disposition'] == 'await_source']
     merge = dict(schema='rs.rs33-merge-log/v1', bundleId=BUNDLE, asOf=AS_OF,
-                 inputs=dict(pass1Manifest=dict(path=str((PASS1 / 'manifest.json').relative_to(ROOT)), sha256=sha(pass1_manifest_raw), bytes=len(pass1_manifest_raw)), r2Readings=ref(R2), r3Readings=ref(R3), finOriginalsReadback=ref(FIN_READBACK), rs52=ref(RS52), rs54=ref(RS54), rs55=ref(RS55),
+                 inputs=dict(offlineInventory=ref(OFFLINE_INV), pass1Manifest=dict(path=str((PASS1 / 'manifest.json').relative_to(ROOT)), sha256=sha(pass1_manifest_raw), bytes=len(pass1_manifest_raw)), r2Readings=ref(R2), r3Readings=ref(R3), finOriginalsReadback=ref(FIN_READBACK), rs52=ref(RS52), rs54=ref(RS54), rs55=ref(RS55),
                              p4BasedOn=dict(commit=P4_COMMIT, path=C_PATH, sha256=C_SHA, bytes=len(c_raw))),
                  merged=merge_log,
                  ownerRulingsApplied=[dict(pointer='/directions/18/valuation', code='1303', **NANYA_O6_RULING),
@@ -635,6 +677,9 @@ def build(p4_repo, output, pass1=PASS1):
                                  withdraw=sum(r['disposition'] == 'withdraw' for r in rs52['rows']),
                                  awaitSource=len(await_rows)),
                  rs52AwaitSource=await_rows,
+                 offlineUnknown=dict(asOf=OFFLINE_AS_OF, inventory=ref(OFFLINE_INV), count=len(offline_log),
+                                     rule='level 0＋gapStatus pending；observedAt／validUntil 沒有原件依據維持 null',
+                                     cells=offline_log),
                  rs55CorrectionsApplied=[dict(code=k[0], field=k[1], **{x: y for x, y in v.items() if x != 'reason'})
                                          for k, v in RS55_FIX.items()],
                  notApplied=['RS-55 對 3711／3443 的更正：這兩股不是 20 方向代表股，本包不收',
@@ -653,8 +698,11 @@ def build(p4_repo, output, pass1=PASS1):
                     sources=pass1_manifest['sources'], rs29Sources=pass1_manifest['rs29Sources'],
                     rs33Inputs=merge['inputs'],
                     copiedUnchangedFromPass1=list(COPY_AS_IS),
+                    offlineInventoryAsOf=OFFLINE_AS_OF,
                     notProven=['judgment 仍有 null 與空效期，P4 原 schema 與 RS-42 gate 都拒收',
-                               '轉 14、缺 19、漲 19、催化 19 欄仍無值；估值 18 欄（pe 16、pb 1、conditional 1）數值仍 null，'
+                               '轉 14、缺 19、漲 19 欄依 2026-12-09 離線盤點寫成未知（level 0＋gapStatus pending），'
+                               '本機原件沒有一格內容足以判級，observedAt／validUntil 仍是 null；'
+                               '催化 19 欄仍無值；估值 18 欄（pe 16、pb 1、conditional 1）數值仍 null，'
                                '2 欄 none（3491 沿用、1303 本人 O6 裁 1B 本期不估），20 欄估值效期都空；有值欄位中只有 5 組有效期且都早於 2027-01-04',
                                '2882／2883 BVPS 無法從原件驗明同口徑；2327 的 11/30 後兩次重抓都逾時；1303 轉 84.2／84.0 億元差異成因待對帳',
                                '財因子 20 欄效期只依本人 2026-12-06 F-A 與無期限例外取 R=2027-03-31；未核最新版本或更正，'

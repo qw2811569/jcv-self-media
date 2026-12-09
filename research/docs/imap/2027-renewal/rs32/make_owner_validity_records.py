@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """RS-33 12/06：依 §4.5 產生候選側的 owner-ruling 紀錄、imap.proposal/v1 提案、審查請求與 P4 追加候件。
 
-只讀固定原候選（git 0894509e）與目前候選 bytes；不寫 P4、不簽核、不登錄。
+只讀固定原候選（git 0894509e）與 12/06 收件時的候選（git ba2f4e6，之後候選再改也不重寫 12/06 紀錄）；
+不寫 P4、不簽核、不登錄。
 輸出放 decisions/；重跑必須逐 byte 相同（test_build_rs33.py 會核）。
 """
 import argparse
@@ -20,6 +21,8 @@ import build_rs33 as b  # noqa: E402
 BASE_COMMIT = '0894509ece4b842727ebadc99c68da4c34a545bb'
 REL = 'research/docs/imap/2027-renewal/rs32/bytes/2026-12-01-rs33-candidate/'
 CANDIDATE = HERE / 'bytes/2026-12-01-rs33-candidate'
+# 12/06 紀錄綁的候選：本人 12/06 Accept 的 JSM-9 head。12/09 起候選再改（離線盤點），12/06 紀錄不跟著動。
+SNAPSHOT_1206 = 'ba2f4e6e69c4a8e5ccfe5ecb449033adaf69dee6'
 OUT = HERE / 'decisions'
 P4_LEDGER = dict(repo='qw2811569/jcv-courses', commit='f942faaa18e82f0306faf62e304ac0c044192e74',
                  path='lecture/新手投資講座/industry-map/research/decisions/owner-rulings.jsonl', linesAtCommit=32,
@@ -134,9 +137,15 @@ def dump(v):
     return (json.dumps(v, ensure_ascii=False, indent=2) + '\n').encode('utf-8')
 
 
-def build(candidate=CANDIDATE):
-    old_raw = subprocess.check_output(['git', '-C', str(ROOT), 'show', f'{BASE_COMMIT}:{REL}judgment.json'])
-    new_raw = (candidate / 'judgment.json').read_bytes()
+def git_bytes(commit, name):
+    return subprocess.check_output(['git', '-C', str(ROOT), 'show', f'{commit}:{REL}{name}'])
+
+
+def build(candidate=None):
+    """candidate=None 讀 12/06 固定候選（git SNAPSHOT_1206）；測試可傳目錄。"""
+    read = (lambda n: git_bytes(SNAPSHOT_1206, n)) if candidate is None else (lambda n: (candidate / n).read_bytes())
+    old_raw = git_bytes(BASE_COMMIT, 'judgment.json')
+    new_raw = read('judgment.json')
     old_j, new_j = json.loads(old_raw), json.loads(new_raw)
     changes, rows = [], []
     for c in direction_changes(old_j, new_j):
@@ -151,8 +160,9 @@ def build(candidate=CANDIDATE):
               if old.get(p, '<absent>') != new.get(p, '<absent>')]
     proposal = dict(schema='imap.proposal/v1', id='P-20261206-RS33', author=AUTHOR, requiredRole='claude', changes=changes)
     praw = dump(proposal)
-    sums = (candidate / 'SHA256SUMS').read_bytes()
-    fe = json.loads((candidate / 'field-evidence.json').read_bytes())
+    sums = read('SHA256SUMS')
+    fe_raw = read('field-evidence.json')
+    fe = json.loads(fe_raw)
     jd = json.loads(new_raw)
     table = []
     for i, d in enumerate(jd['directions']):
@@ -166,7 +176,7 @@ def build(candidate=CANDIDATE):
     turn = next(x for x in fe['entries'] if x['pointer'] == '/directions/0/factors/轉')
     request = dict(schema='rs33-review-request/v1', baseCommit=BASE_COMMIT,
                    bundle=dict(judgmentSha256=sha(new_raw), judgmentBytes=len(new_raw), sha256sumsSha256=sha(sums),
-                               fieldEvidenceSha256=sha((candidate / 'field-evidence.json').read_bytes())),
+                               fieldEvidenceSha256=sha(fe_raw)),
                    proposals=dict(path='research/docs/imap/2027-renewal/rs32/decisions/2026-12-06-proposals.json',
                                   sha256=sha(praw), changes=len(changes)),
                    ownerRulings=dict(path=b.OWNER_DECISIONS, ids=[r['id'] for r in rulings()]),

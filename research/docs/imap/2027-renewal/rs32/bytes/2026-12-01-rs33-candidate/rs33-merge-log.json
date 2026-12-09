@@ -3,6 +3,11 @@
   "bundleId": "2026-12-01-rs33-2027q1-renewal-01",
   "asOf": "2026-12-01",
   "inputs": {
+    "offlineInventory": {
+      "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-offline-inventory.json",
+      "sha256": "296985b0ee1d2e1cea0e24845a345eda65eb3a8428731d35392799718f9ccafb",
+      "bytes": 240261
+    },
     "pass1Manifest": {
       "path": "research/docs/imap/2027-renewal/rs32/bytes/2026-11-16-financial-pass1/manifest.json",
       "sha256": "9ae229ed7c61ed552f2ef2bef5472bc745dc1af10d77379107a9ae4c6d490cb1",
@@ -1110,6 +1115,330 @@
       "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
     }
   ],
+  "offlineUnknown": {
+    "asOf": "2026-12-09",
+    "inventory": {
+      "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-offline-inventory.json",
+      "sha256": "296985b0ee1d2e1cea0e24845a345eda65eb3a8428731d35392799718f9ccafb",
+      "bytes": 240261
+    },
+    "count": 52,
+    "rule": "level 0＋gapStatus pending；observedAt／validUntil 沒有原件依據維持 null",
+    "cells": [
+      {
+        "pointer": "/directions/0/factors/缺",
+        "code": "3231",
+        "cell": "D01-缺",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/0/factors/漲",
+        "code": "3231",
+        "cell": "D01-漲",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/1/factors/轉",
+        "code": "2345",
+        "cell": "D02-轉",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/1/factors/缺",
+        "code": "2345",
+        "cell": "D02-缺",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/1/factors/漲",
+        "code": "2345",
+        "cell": "D02-漲",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/2/factors/轉",
+        "code": "3017",
+        "cell": "D03-轉",
+        "conclusion": "LOCAL_CANDIDATE_BLOCKED"
+      },
+      {
+        "pointer": "/directions/2/factors/缺",
+        "code": "3017",
+        "cell": "D03-缺",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/2/factors/漲",
+        "code": "3017",
+        "cell": "D03-漲",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/4/factors/轉",
+        "code": "6213",
+        "cell": "D05-轉",
+        "conclusion": "LOCAL_CANDIDATE_BLOCKED"
+      },
+      {
+        "pointer": "/directions/4/factors/缺",
+        "code": "6213",
+        "cell": "D05-缺",
+        "conclusion": "LOCAL_CANDIDATE_BLOCKED"
+      },
+      {
+        "pointer": "/directions/4/factors/漲",
+        "code": "6213",
+        "cell": "D05-漲",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/5/factors/轉",
+        "code": "6442",
+        "cell": "D06-轉",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/5/factors/缺",
+        "code": "6442",
+        "cell": "D06-缺",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/5/factors/漲",
+        "code": "6442",
+        "cell": "D06-漲",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/6/factors/缺",
+        "code": "3661",
+        "cell": "D07-缺",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/6/factors/漲",
+        "code": "3661",
+        "cell": "D07-漲",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/7/factors/轉",
+        "code": "6781",
+        "cell": "D08-轉",
+        "conclusion": "LOCAL_CANDIDATE_BLOCKED"
+      },
+      {
+        "pointer": "/directions/7/factors/缺",
+        "code": "6781",
+        "cell": "D08-缺",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/7/factors/漲",
+        "code": "6781",
+        "cell": "D08-漲",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/8/factors/缺",
+        "code": "1560",
+        "cell": "D09-缺",
+        "conclusion": "LOCAL_CANDIDATE_BLOCKED"
+      },
+      {
+        "pointer": "/directions/8/factors/漲",
+        "code": "1560",
+        "cell": "D09-漲",
+        "conclusion": "LOCAL_CANDIDATE_BLOCKED"
+      },
+      {
+        "pointer": "/directions/9/factors/轉",
+        "code": "2330",
+        "cell": "D10-轉",
+        "conclusion": "LOCAL_CANDIDATE_BLOCKED"
+      },
+      {
+        "pointer": "/directions/9/factors/缺",
+        "code": "2330",
+        "cell": "D10-缺",
+        "conclusion": "LOCAL_CANDIDATE_BLOCKED"
+      },
+      {
+        "pointer": "/directions/9/factors/漲",
+        "code": "2330",
+        "cell": "D10-漲",
+        "conclusion": "LOCAL_CANDIDATE_BLOCKED"
+      },
+      {
+        "pointer": "/directions/10/factors/轉",
+        "code": "3037",
+        "cell": "D11-轉",
+        "conclusion": "LOCAL_CANDIDATE_BLOCKED"
+      },
+      {
+        "pointer": "/directions/10/factors/缺",
+        "code": "3037",
+        "cell": "D11-缺",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/10/factors/漲",
+        "code": "3037",
+        "cell": "D11-漲",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/11/factors/轉",
+        "code": "1519",
+        "cell": "D12-轉",
+        "conclusion": "LOCAL_CANDIDATE_BLOCKED"
+      },
+      {
+        "pointer": "/directions/11/factors/缺",
+        "code": "1519",
+        "cell": "D12-缺",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/11/factors/漲",
+        "code": "1519",
+        "cell": "D12-漲",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/12/factors/轉",
+        "code": "2404",
+        "cell": "D13-轉",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/12/factors/缺",
+        "code": "2404",
+        "cell": "D13-缺",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/12/factors/漲",
+        "code": "2404",
+        "cell": "D13-漲",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/13/factors/轉",
+        "code": "2327",
+        "cell": "D14-轉",
+        "conclusion": "LOCAL_CANDIDATE_BLOCKED"
+      },
+      {
+        "pointer": "/directions/13/factors/缺",
+        "code": "2327",
+        "cell": "D14-缺",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/13/factors/漲",
+        "code": "2327",
+        "cell": "D14-漲",
+        "conclusion": "LOCAL_CANDIDATE_BLOCKED"
+      },
+      {
+        "pointer": "/directions/14/factors/缺",
+        "code": "6446",
+        "cell": "D15-缺",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/14/factors/漲",
+        "code": "6446",
+        "cell": "D15-漲",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/15/factors/轉",
+        "code": "2883",
+        "cell": "D16-轉",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/15/factors/缺",
+        "code": "2883",
+        "cell": "D16-缺",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/15/factors/漲",
+        "code": "2883",
+        "cell": "D16-漲",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/16/factors/轉",
+        "code": "3029",
+        "cell": "D17-轉",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/16/factors/缺",
+        "code": "3029",
+        "cell": "D17-缺",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/16/factors/漲",
+        "code": "3029",
+        "cell": "D17-漲",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/17/factors/轉",
+        "code": "6782",
+        "cell": "D18-轉",
+        "conclusion": "LOCAL_CANDIDATE_BLOCKED"
+      },
+      {
+        "pointer": "/directions/17/factors/缺",
+        "code": "6782",
+        "cell": "D18-缺",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/17/factors/漲",
+        "code": "6782",
+        "cell": "D18-漲",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/18/factors/缺",
+        "code": "1303",
+        "cell": "D19-缺",
+        "conclusion": "LOCAL_CANDIDATE_BLOCKED"
+      },
+      {
+        "pointer": "/directions/18/factors/漲",
+        "code": "1303",
+        "cell": "D19-漲",
+        "conclusion": "LOCAL_CANDIDATE_BLOCKED"
+      },
+      {
+        "pointer": "/directions/19/factors/轉",
+        "code": "3491",
+        "cell": "D20-轉",
+        "conclusion": "LOCAL_CANDIDATE_BLOCKED"
+      },
+      {
+        "pointer": "/directions/19/factors/缺",
+        "code": "3491",
+        "cell": "D20-缺",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/19/factors/漲",
+        "code": "3491",
+        "cell": "D20-漲",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      }
+    ]
+  },
   "rs55CorrectionsApplied": [
     {
       "code": "2344",
