@@ -3,10 +3,12 @@
 
 需要本機 P4 repo（RS_P4_REPO，預設 /home/chenkuichen/app/jcv-courses）；讀不到就 skip。
 """
+import collections
 import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -68,6 +70,19 @@ def snap_1209(name):
 
 def owner_1209():
     return json.loads(build_rs33.OWNER_1209.read_bytes())
+
+
+# 本人 12/09 D1、D2、D3a 套完那一版（JSM-13 head）。12/09 方向 D3b、D5、D6 格式佔位的差異由 OwnerDirection1209Tests 對這一版核。
+SNAPSHOT_D123 = 'cfa669bfb839d6841252d786836d76df4026eec7'
+
+
+def snap_d123(name):
+    raw = subprocess.check_output(['git', '-C', str(REPO), 'show', f'{SNAPSHOT_D123}:{REL}{name}'])
+    return json.loads(raw), raw
+
+
+def owner_dir_1209():
+    return json.loads(build_rs33.OWNER_DIR_1209.read_bytes())
 
 
 FIN_TAIL_1206 = '會計政策、重編與合併範圍變動及獨立研究審查尚未完成；來源效期：'
@@ -730,7 +745,7 @@ class OfflineFill1209Tests(unittest.TestCase):
         self.assertEqual((e['comparableFix']['fromValue'], e['comparableFix']['toValue']), (None, False))
 
     def test_valuation_methods_catalysts_headlines_untouched(self):
-        old, new = snap_1206('judgment.json')[0], now('judgment.json')[0]
+        old, new = snap_1206('judgment.json')[0], snap_1209('judgment.json')[0]
         for a, b in zip(old['directions'], new['directions']):
             self.assertEqual(a['valuation']['method'], b['valuation']['method'])
             self.assertEqual(a['catalyst'], b['catalyst'])
@@ -828,14 +843,17 @@ def rulings_of(rec):
 
 
 class Owner1209Tests(unittest.TestCase):
-    """本人 2026-12-09 D1、D2、D3a（HA hc 轉 t9）：對 SNAPSHOT_1209 只動這三題的格；D3b–D8、R1–R3 交正式環境，不套。"""
+    """本人 2026-12-09 D1、D2、D3a（HA hc 轉 t9）：SNAPSHOT_D123 對 SNAPSHOT_1209 只動這三題的格；當時 D3b–D8、R1–R3 不套。
+
+    之後同日方向的 D3b、D5、D6 格式佔位由 OwnerDirection1209Tests 對 SNAPSHOT_D123 核；重建類測試仍跑目前的生成器。
+    """
 
     def setUp(self):
         self.rec = owner_1209()
         self.R, self.CHECK = self.rec['earliestRecheck'], self.rec['checkDate']
         self.sent = set(json.loads(build_rs33.OFFLINE_INV.read_bytes())['sentinelPointers'])
-        self.j = now('judgment.json')[0]
-        self.fe = {e['pointer']: e for e in now('field-evidence.json')[0]['entries']}
+        self.j = snap_d123('judgment.json')[0]
+        self.fe = {e['pointer']: e for e in snap_d123('field-evidence.json')[0]['entries']}
         self.old = snap_1209('judgment.json')[0]
         self.old_fe = {e['pointer']: e for e in snap_1209('field-evidence.json')[0]['entries']}
 
@@ -880,8 +898,9 @@ class Owner1209Tests(unittest.TestCase):
             rule = allow_d1 if p in D1_CELLS else allow
             self.assertEqual({k for k in keys if not rule.match(k)}, set(), p)
         for name in ('financial-inputs.json', 'rubric.json', 'rubric-diff.json'):
-            self.assertEqual(snap_1209(name)[1], now(name)[1], name)
-        self.assertEqual([r['from'] for r in snap_1209('directions-diff.json')[0]], [r['from'] for r in now('directions-diff.json')[0]])
+            self.assertEqual(snap_1209(name)[1], snap_d123(name)[1], name)
+        self.assertEqual([r['from'] for r in snap_1209('directions-diff.json')[0]],
+                         [r['from'] for r in snap_d123('directions-diff.json')[0]])
 
     def test_d1_cells_take_r_and_wistron_stays_disabled(self):
         for p, code in D1_CELLS.items():
@@ -938,7 +957,7 @@ class Owner1209Tests(unittest.TestCase):
             self.assertEqual(a['catalyst'], b['catalyst'])                  # D4、D7 的 1303 催化
             self.assertEqual(a['headlineTemplate'], b['headlineTemplate'])  # D5
             self.assertEqual(a['valuation']['method'], b['valuation']['method'])  # D3b
-        self.assertEqual(snap_1209('financial-inputs.json')[1], now('financial-inputs.json')[1])  # D6、R3
+        self.assertEqual(snap_1209('financial-inputs.json')[1], snap_d123('financial-inputs.json')[1])  # D6、R3
         self.assertIn('待核', cell(self.j, '/directions/3/factors/轉')['reason'], 'R2 未裁：RS-54 原文不改寫')
         for p in EXPIRED_1209:  # D7
             self.assertEqual(cell(self.j, p), cell(self.old, p), p)
@@ -1047,6 +1066,272 @@ class Owner1209Tests(unittest.TestCase):
                 with self.assertRaises(SystemExit) as caught:
                     self.run_with_owner(mutate)
                 self.assertIn(expect, str(caught.exception))
+
+
+D3B_REASON = '格式佔位：本人 2026-12-09 方向，本期不估；同窗 EPS 與可比倍數未重建，真資料補到即以新判斷包覆蓋。'
+D6_STATUS = {'EXTRACTED_PENDING_VALIDITY_AND_REVIEW': 136, 'EXTRACTED_PENDING_POST1130_RECHECK': 22}
+# 本人 12/09 方向沒碰的項：D4 催化、D7 過期組（照 A）、R1 3231 轉、R2 2344 轉原文、R3 2882／2883 BVPS 口徑。
+UNTOUCHED_FACTORS = ('/directions/0/factors/轉', '/directions/3/factors/轉') + EXPIRED_1209
+
+
+def fin_rows(fin):
+    return {(c['code'], f['metric'], f['period']): f for c in fin['companies'] for f in c['fields']}
+
+
+class OwnerDirection1209Tests(unittest.TestCase):
+    """本人 2026-12-09 方向（HA 轉，12/11 12:00 前沒改方向才生效）：對 SNAPSHOT_D123 只動 D3b、D5、D6，且只當格式佔位。"""
+
+    def setUp(self):
+        self.rec = owner_dir_1209()
+        self.dirs = {r['id'].rsplit('-', 1)[1]: r for r in self.rec['directions']}
+        self.R, self.CHECK = self.rec['earliestRecheck'], self.rec['checkDate']
+        self.j, self.old = now('judgment.json')[0], snap_d123('judgment.json')[0]
+        self.fe = {e['pointer']: e for e in now('field-evidence.json')[0]['entries']}
+        self.old_fe = {e['pointer']: e for e in snap_d123('field-evidence.json')[0]['entries']}
+        self.d3b = {c['pointer']: c for c in self.dirs['D3b']['scope']['cells']}
+
+    def test_record_shape(self):
+        rec, d = self.rec, self.dirs
+        self.assertEqual(list(d), ['D3b', 'D5', 'D6'])
+        self.assertTrue(all(r['choice'] == 'B' for r in rec['directions']))
+        self.assertEqual(rec['condition']['deadlineTaipei'], '2026-12-11T12:00:00+08:00')
+        self.assertIn('沒改方向才生效', rec['condition']['text'])
+        self.assertIn('格式佔位', rec['role'])
+        self.assertIn('真資料補到即以新判斷包覆蓋', rec['role'])
+        self.assertEqual((rec['date'], rec['checkDate'], rec['earliestRecheck']), ('2026-12-09', '2026-12-09', '2027-03-31'))
+        self.assertIs(rec['ownerWordsVerbatim'], False)
+        self.assertIs(rec['p4Registered'], False)
+        self.assertIn('HA', rec['channel'])
+        na = {x['item']: x for x in rec['notApplied']}
+        self.assertEqual(sorted(na), ['D4', 'D7', 'D8', 'R1', 'R2', 'R3'])
+        self.assertEqual(na['D7']['choice'], 'A')
+        self.assertEqual(sorted(set(d) | set(na)), sorted(x['item'] for x in owner_1209()['notRuled']['items']),
+                         '方向與不套清單合起來剛好是 12/09 裁示紀錄的未裁題')
+        self.assertEqual(d['D3b']['reason'], D3B_REASON)
+        olds = {f'/directions/{i}/valuation': x['valuation']['method'] for i, x in enumerate(self.old['directions'])
+                if x['valuation']['method'] != 'none'}
+        self.assertEqual({p: c['fromMethod'] for p, c in self.d3b.items()}, olds)
+        self.assertEqual(d['D3b']['scope']['byMethod'], {'conditional': 1, 'pb': 1, 'pe': 16})
+        self.assertEqual((d['D5']['count'], d['D6']['count']), (20, 158))
+        self.assertIsNone(d['D6']['validUntil'])
+
+    def test_only_authorized_leaves_changed_since_d123(self):
+        import re
+        old, new = dict(leaves(self.old)), dict(leaves(self.j))
+        changed = {p for p in set(old) | set(new) if old.get(p, '<absent>') != new.get(p, '<absent>')}
+        heads = {f'/directions/{i}/headlineTemplate' for i in range(20)}
+        self.assertEqual(changed & heads, heads)
+        rest = changed - heads
+        self.assertTrue(rest and all(any(p.startswith(c + '/') for c in self.d3b) for p in rest), sorted(rest)[:5])
+        self.assertEqual({'/'.join(p.split('/')[:4]) for p in rest}, set(self.d3b))
+        moved = {p for p in self.fe if self.fe[p] != self.old_fe[p]}
+        self.assertEqual(moved, set(self.d3b))
+        allow = re.compile(r'^/(status|observedAt|validUntil|validUntilReason|methodChange/.+|ownerDirection/.+)$')
+        for p in moved:
+            a, b = dict(leaves(self.old_fe[p])), dict(leaves(self.fe[p]))
+            keys = {k for k in set(a) | set(b) if a.get(k, '<absent>') != b.get(k, '<absent>')}
+            self.assertEqual({k for k in keys if not allow.match(k)}, set(), p)
+        fo, fn = fin_rows(snap_d123('financial-inputs.json')[0]), fin_rows(now('financial-inputs.json')[0])
+        self.assertEqual(list(fo), list(fn))
+        touched = [k for k in fo if fo[k] != fn[k]]
+        self.assertEqual(len(touched), 158)
+        for k in touched:
+            a, b = fo[k], fn[k]
+            self.assertEqual({x for x in set(a) | set(b) if a.get(x) != b.get(x)}, {'status', 'validUntilReason'}, k)
+        self.assertEqual(snap_d123('financial-inputs.json')[0]['status'], now('financial-inputs.json')[0]['status'])
+        for name in ('rubric.json', 'rubric-diff.json'):
+            self.assertEqual(snap_d123(name)[1], now(name)[1], name)
+        self.assertEqual([r['from'] for r in snap_d123('directions-diff.json')[0]], [r['from'] for r in now('directions-diff.json')[0]])
+
+    def test_d3b_is_p4_none_branch_placeholder(self):
+        for p, c in self.d3b.items():
+            v, e, i = cell(self.j, p), self.fe[p], int(p.split('/')[2])
+            self.assertEqual(self.j['directions'][i]['representative']['code'], c['code'])
+            self.assertEqual(v, dict(method='none', comparable=False, quality=None, sources=[], validUntil=self.R, reason=D3B_REASON), p)
+            self.assertEqual(list(v), ['method', 'comparable', 'quality', 'sources', 'validUntil', 'reason'], 'P4 none 分支，不帶 legacyBasis')
+            self.assertEqual((e['observedAt'], e['validUntil'], e['sources']), (self.CHECK, self.R, []), p)
+            self.assertTrue(e['status'].startswith(self.old_fe[p]['status']))
+            self.assertTrue(e['status'].endswith('_D3B_NONE_FORMAT_ONLY'))
+            self.assertEqual((e['methodChange']['fromMethod'], e['methodChange']['toMethod']), (c['fromMethod'], 'none'))
+            self.assertEqual(e['ownerDirection']['id'], 'RS33-OD-20261209-D3b')
+            self.assertEqual(e['ownerDirection']['condition'], self.rec['condition']['text'])
+            for words in ('格式佔位', '不是研究結論', '不是估值主張', '真資料補到即以新判斷包覆蓋', self.rec['condition']['text']):
+                self.assertIn(words, e['validUntilReason'], p)
+        self.assertEqual({f'/directions/{i}/valuation' for i, d in enumerate(self.j['directions'])
+                          if d['valuation']['method'] != 'none'}, set(), '20 欄估值都是 none')
+        for p in D3A_CELLS:
+            self.assertEqual(cell(self.j, p), cell(self.old, p), 'D3a 兩欄不動')
+            self.assertEqual(self.fe[p], self.old_fe[p])
+
+    def test_old_valuation_numbers_only_in_from(self):
+        texts = {p.name: p.read_text(encoding='utf-8') for p in COMMITTED.iterdir() if p.name != 'directions-diff.json'}
+        diff = now('directions-diff.json')[0]
+        for p in self.d3b:
+            i = int(p.split('/')[2])
+            basis = cell(self.old, p)['legacyBasis']
+            self.assertTrue(re.search(r'\d+\.\d+', basis), p)
+            for name, text in texts.items():
+                self.assertNotIn(basis, text, (p, name))
+            self.assertNotIn(basis, json.dumps(diff[i]['to'], ensure_ascii=False), p)
+            self.assertIn(basis, json.dumps(diff[i]['from'], ensure_ascii=False), p)
+
+    def test_d5_only_removes_the_marker(self):
+        remove = self.dirs['D5']['remove']
+        for a, b in zip(self.old['directions'], self.j['directions']):
+            self.assertEqual(a['headlineTemplate'].count(remove), 1)
+            self.assertEqual(b['headlineTemplate'], a['headlineTemplate'].replace(remove, ''))
+            self.assertEqual(b['headlineTemplate'], '收盤{close}，合理價{fairValue}，空間{upsidePct}')
+
+    def test_d6_rewrites_only_status_and_reason(self):
+        sys.path.insert(0, str(REPO / 'research/scripts/research'))
+        import check_p4_handoff as gate
+        fo, fn = fin_rows(snap_d123('financial-inputs.json')[0]), fin_rows(now('financial-inputs.json')[0])
+        groups = collections.Counter()
+        for k, a in fo.items():
+            b = fn[k]
+            if 'PENDING' not in a['status']:
+                self.assertEqual(a, b, k)
+                continue
+            groups[a['status']] += 1
+            self.assertIn('待核', a['validUntilReason'])
+            self.assertIsNone(b['validUntil'], '數值與效期不動')
+            for text in (b['status'], b['validUntilReason']):
+                self.assertIsNone(gate.MARKER.search(text), (k, text[:60]))
+            self.assertTrue(b['status'].startswith(f"EXTRACTED_{a['observedAt']}_"), k)
+            self.assertTrue(b['status'].endswith(f"_RECHECK_{self.R}_{self.dirs['D6']['statusTag']}"), k)
+            for words in (f"讀到 {a['sources'][0]['label']}", f"值 {a['value']}", f'最早重驗點 {self.R}', '獨立審查未做',
+                          '格式佔位', '真資料補到即覆蓋', self.rec['condition']['text'], 'RS33-OD-20261209-D6'):
+                self.assertIn(words, b['validUntilReason'], k)
+        self.assertEqual(dict(groups), D6_STATUS)
+        for code in ('2882', '2883'):  # R3：BVPS 口徑不動
+            b = fn[(code, 'bvps', '2026Q3')]
+            self.assertEqual(b, fo[(code, 'bvps', '2026Q3')])
+            self.assertIn('待補', b['denominator'] + b['methodology'])
+
+    def test_d6_refetch_words_follow_post1130_records(self):
+        fn = fin_rows(now('financial-inputs.json')[0])
+        want = {('6781', 'operatingProfit', '2026Q3'): ('POST1130_REFETCH_SAME', '抽數相同'),
+                ('6781', 'operatingMargin', '2026Q3'): ('POST1130_REFETCH_NOT_COMPARED', '沒有逐值比對'),
+                ('2327', 'eps', '2026Q3'): ('POST1130_REFETCH_INCOMPLETE', '都未收全'),
+                ('6781', 'eps', '2026Q2'): ('POST1130_REFETCH_NOT_DONE', '尚未重抓'),
+                ('2883', 'netProfit', '2026Q2'): ('POST1130_REFETCH_NOT_DONE', '尚未重抓'),
+                ('3231', 'eps', '2026Q2'): ('_SINGLE_QUARTER_CHECKED_', '')}
+        for k, (tag, words) in want.items():
+            self.assertIn(tag, fn[k]['status'], k)
+            self.assertIn(words, fn[k]['validUntilReason'], k)
+        self.assertNotIn('11/30', fn[('3231', 'eps', '2026Q2')]['validUntilReason'])
+
+    def test_items_not_in_direction_untouched(self):
+        for a, b in zip(self.old['directions'], self.j['directions']):
+            self.assertEqual(a['catalyst'], b['catalyst'])  # D4、D7 的 1303 催化
+            self.assertEqual(a['factors'], b['factors'])
+        for p in UNTOUCHED_FACTORS:
+            self.assertEqual(self.fe[p], self.old_fe[p], p)
+        self.assertIsNone(cell(self.j, '/directions/0/factors/轉')['validUntil'], 'R1 沒裁')
+        self.assertIn('待核', cell(self.j, '/directions/3/factors/轉')['reason'], 'R2 沒裁')
+        for p in EXPIRED_1209:
+            self.assertLess(cell(self.j, p)['validUntil'], '2027-01-04', 'D7 照 A 不動')
+        self.assertEqual(cell(self.j, '/directions/18/catalyst')['validUntil'], '2026-12-31')
+        self.assertTrue(all(d['catalyst']['event'] is None for d in self.j['directions'] if d['representative']['code'] != '1303'),
+                        'D4 沒判 false')
+
+    def test_no_dangling_marker_in_new_text(self):
+        sys.path.insert(0, str(REPO / 'research/scripts/research'))
+        import check_p4_handoff as gate
+        texts = [d['headlineTemplate'] for d in self.j['directions']] + [cell(self.j, p)['reason'] for p in self.d3b]
+        for p in self.d3b:
+            a = dict(leaves(self.old_fe[p]))
+            texts += [v for k, v in leaves(self.fe[p]) if isinstance(v, str) and a.get(k) != v]
+        for text in texts:
+            self.assertIsNone(gate.MARKER.search(text), text[:60])
+
+    def run_with_direction(self, mutate):
+        rec = owner_dir_1209()
+        mutate(rec)
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            path = tmp / build_rs33.OWNER_DIR_1209.name
+            path.write_bytes(json.dumps(rec, ensure_ascii=False).encode('utf-8'))
+            with mock.patch.object(build_rs33, 'OWNER_DIR_1209', path), mock.patch.object(build_rs33, 'ref', lambda p: dict(path=p.name)):
+                build_rs33.build(P4, tmp / 'out')
+            out = {n: json.loads((tmp / 'out' / n).read_bytes()) for n in ('judgment.json', 'field-evidence.json', 'financial-inputs.json')}
+            out['field-evidence.json'] = {e['pointer']: e for e in out['field-evidence.json']['entries']}
+            return out
+        finally:
+            shutil.rmtree(tmp)
+
+    @unittest.skipUnless((P4 / '.git').exists(), 'P4 repo 不在本機')
+    def test_dates_and_words_come_from_record_not_code(self):
+        """日期、條件、理由、狀態標記都換掉：輸出要全跟著變，程式裡沒有寫死。"""
+        check, recheck, day = '2026-12-08', '2027-03-30', '2026-12-08'
+
+        def shift(rec):
+            rec.update(date=day, checkDate=check, earliestRecheck=recheck)
+            rec['condition'].update(text='測試條件：某日前沒改方向才生效')
+            d = {r['id'].rsplit('-', 1)[1]: r for r in rec['directions']}
+            d['D3b'].update(observedAt=check, validUntil=recheck, reason=f'格式佔位：測試 {day} 方向。')
+            d['D6'].update(recheck=recheck, statusTag='OWNER_DIRECTION_20261208_D6_TEST', placeholderWords='測試佔位句。')
+        out = self.run_with_direction(shift)
+        j, fe, fin = out['judgment.json'], out['field-evidence.json'], fin_rows(out['financial-inputs.json'])
+        for p in self.d3b:
+            self.assertEqual((cell(j, p)['validUntil'], cell(j, p)['reason']), (recheck, f'格式佔位：測試 {day} 方向。'))
+            self.assertEqual((fe[p]['observedAt'], fe[p]['validUntil']), (check, recheck))
+            self.assertIn('測試條件', fe[p]['validUntilReason'])
+            self.assertNotIn(self.R, json.dumps([cell(j, p), fe[p]], ensure_ascii=False))
+        rewritten = [f for f in fin.values() if f['status'].endswith('_D6_TEST')]
+        self.assertEqual(len(rewritten), 158)
+        for f in rewritten:
+            self.assertIn(f'RECHECK_{recheck}', f['status'])
+            self.assertIn(f'最早重驗點 {recheck}', f['validUntilReason'])
+            self.assertIn('測試條件', f['validUntilReason'])
+            self.assertTrue(f['validUntilReason'].endswith('測試佔位句。'))
+            self.assertNotIn(self.R, f['validUntilReason'])
+
+    @unittest.skipUnless((P4 / '.git').exists(), 'P4 repo 不在本機')
+    def test_direction_scope_violations_are_rejected(self):
+        def d(rec):
+            return {r['id'].rsplit('-', 1)[1]: r for r in rec['directions']}
+        cases = [
+            (lambda rec: rec['directions'].append(dict(d(rec)['D5'], id='RS33-OD-20261209-D4')), '各一筆'),
+            (lambda rec: d(rec)['D5'].update(choice='A'), '都選 B'),
+            (lambda rec: rec['notApplied'].pop(), '不套清單'),
+            (lambda rec: rec.pop('condition'), '生效條件'),
+            (lambda rec: rec['condition'].update(deadlineTaipei='2026-12-11T12:00:00Z'), '生效條件'),
+            (lambda rec: rec.update(checkDate='2027-04-01'), '重查點早於查核日'),
+            (lambda rec: d(rec)['D3b'].update(validUntil='2027-03-30'), '日期跟紀錄'),
+            (lambda rec: d(rec)['D6'].update(recheck='2027-03-30'), '日期跟紀錄'),
+            (lambda rec: d(rec)['D3b'].update(reason='本期不估。'), '格式佔位'),
+            (lambda rec: d(rec)['D6'].update(statusTag='D6_FORMAT_ONLY'), '方向日期'),
+            (lambda rec: d(rec)['D3b']['scope']['cells'][0].update(code='9999'), '代表股'),
+            (lambda rec: d(rec)['D3b']['scope']['cells'][0].update(fromMethod='pb'), '代表股'),
+            (lambda rec: d(rec)['D3b']['scope']['cells'].pop(), '不在 D3b 範圍'),
+            (lambda rec: d(rec)['D3b']['scope']['cells'].append(dict(pointer='/directions/19/valuation', code='3491', fromMethod='none')),
+             '實際套用的格不一致'),
+            (lambda rec: d(rec)['D5'].update(count=19), '實際套用的格不一致'),
+            (lambda rec: d(rec)['D5'].update(remove='待補研究：'), '不是剛好一處'),
+            (lambda rec: d(rec)['D6'].update(count=157), 'D6 改寫 158 欄'),
+        ]
+        for mutate, expect in cases:
+            with self.subTest(expect=expect):
+                with self.assertRaises(SystemExit) as caught:
+                    self.run_with_direction(mutate)
+                self.assertIn(expect, str(caught.exception))
+
+    def test_d6_refuses_half_match_and_unknown_shapes(self):
+        rec, d6 = self.rec, self.dirs['D6']
+
+        def attempt(fix):
+            fin = snap_d123('financial-inputs.json')[0]
+            fix(fin['companies'][0]['fields'][0])
+            with self.assertRaises(SystemExit) as caught:
+                build_rs33.apply_d6(fin, rec, d6)
+            return str(caught.exception)
+        self.assertIn('只中一半', attempt(lambda f: f.update(validUntilReason='其他理由')))
+        self.assertIn('只中一半', attempt(lambda f: f.update(status='EXTRACTED_PENDING_SOMETHING_ELSE')))
+        self.assertIn('不是 D6 的形狀', attempt(lambda f: f.update(validUntil='2027-03-31')))
+        self.assertIn('沒有對應陳述', attempt(lambda f: f['sources'][0].update(readingStatus='unknown')))
+        self.assertIn('狀態卻不是 11/30 後重查', attempt(lambda f: f.update(post1130Recheck=[dict(round='r2')])))
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

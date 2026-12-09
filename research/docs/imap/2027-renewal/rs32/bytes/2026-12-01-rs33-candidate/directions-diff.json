@@ -207,21 +207,12 @@
         }
       },
       "valuation": {
-        "method": "pe",
-        "comparable": null,
+        "method": "none",
+        "comparable": false,
         "quality": null,
         "sources": [],
-        "validUntil": null,
-        "legacyBasis": "同窗模型基準價：同窗EPS 17.94 × 15.00倍 ≈ 269.11元；269.11 ÷ 2026-09-18(Fri)收盤 186.50 − 1 ≈ 44.29%",
-        "eps": {
-          "value": null,
-          "window": "待補",
-          "periodEnd": null
-        },
-        "multiple": {
-          "value": null,
-          "sourceTier": "待補"
-        }
+        "validUntil": "2027-03-31",
+        "reason": "格式佔位：本人 2026-12-09 方向，本期不估；同窗 EPS 與可比倍數未重建，真資料補到即以新判斷包覆蓋。"
       },
       "catalyst": {
         "event": null,
@@ -231,7 +222,7 @@
         "sources": [],
         "validUntil": null
       },
-      "headlineTemplate": "待補研究；收盤{close}，合理價{fairValue}，空間{upsidePct}",
+      "headlineTemplate": "收盤{close}，合理價{fairValue}，空間{upsidePct}",
       "legacy": {
         "headline": "新平台整櫃出貨接棒，基準估值空間44.29%（9/18）。"
       }
@@ -472,21 +463,12 @@
         }
       },
       "valuation": {
-        "method": "pe",
-        "comparable": null,
+        "method": "none",
+        "comparable": false,
         "quality": null,
         "sources": [],
-        "validUntil": null,
-        "legacyBasis": "同窗模型基準價：同窗EPS 102.59 × 25.00倍 ≈ 2564.77元；2564.77 ÷ 2026-09-18(Fri)收盤 1855.00 − 1 ≈ 38.26%",
-        "eps": {
-          "value": null,
-          "window": "待補",
-          "periodEnd": null
-        },
-        "multiple": {
-          "value": null,
-          "sourceTier": "待補"
-        }
+        "validUntil": "2027-03-31",
+        "reason": "格式佔位：本人 2026-12-09 方向，本期不估；同窗 EPS 與可比倍數未重建，真資料補到即以新判斷包覆蓋。"
       },
       "catalyst": {
         "event": null,
@@ -496,7 +478,7 @@
         "sources": [],
         "validUntil": null
       },
-      "headlineTemplate": "待補研究；收盤{close}，合理價{fairValue}，空間{upsidePct}",
+      "headlineTemplate": "收盤{close}，合理價{fairValue}，空間{upsidePct}",
       "legacy": {
         "headline": "800G新品已出貨、獲利走高，龜山產能接續放量。"
       }
@@ -725,21 +707,12 @@
         }
       },
       "valuation": {
-        "method": "pe",
-        "comparable": null,
+        "method": "none",
+        "comparable": false,
         "quality": null,
         "sources": [],
-        "validUntil": null,
-        "legacyBasis": "同窗模型基準價：同窗EPS 135.72 × 30.00倍 ≈ 4071.49元；4071.49 ÷ 2026-09-18(Fri)收盤 3430.00 − 1 ≈ 18.70%",
-        "eps": {
-          "value": null,
-          "window": "待補",
-          "periodEnd": null
-        },
-        "multiple": {
-          "value": null,
-          "sourceTier": "待補"
-        }
+        "validUntil": "2027-03-31",
+        "reason": "格式佔位：本人 2026-12-09 方向，本期不估；同窗 EPS 與可比倍數未重建，真資料補到即以新判斷包覆蓋。"
       },
       "catalyst": {
         "event": null,
@@ -749,7 +722,7 @@
         "sources": [],
         "validUntil": null
       },
-      "headlineTemplate": "待補研究；收盤{close}，合理價{fairValue}，空間{upsidePct}",
+      "headlineTemplate": "收盤{close}，合理價{fairValue}，空間{upsidePct}",
       "legacy": {
         "headline": "ASIC水冷接續放量，毛利與營益率已改善。"
       }
@@ -989,21 +962,12 @@
         }
       },
       "valuation": {
-        "method": "pe",
-        "comparable": null,
+        "method": "none",
+        "comparable": false,
         "quality": null,
         "sources": [],
-        "validUntil": null,
-        "legacyBasis": "同窗模型基準價：同窗EPS 29.43 × 8.00倍 ≈ 235.42元；235.42 ÷ 2026-09-18(Fri)收盤 179.50 − 1 ≈ 31.15%",
-        "eps": {
-          "value": null,
-          "window": "待補",
-          "periodEnd": null
-        },
-        "multiple": {
-          "value": null,
-          "sourceTier": "待補"
-        }
+        "validUntil": "2027-03-31",
+        "reason": "格式佔位：本人 2026-12-09 方向，本期不估；同窗 EPS 與可比倍數未重建，真資料補到即以新判斷包覆蓋。"
       },
       "catalyst": {
         "event": null,
@@ -1013,7 +977,7 @@
         "sources": [],
         "validUntil": null
       },
-      "headlineTemplate": "待補研究；收盤{close}，合理價{fairValue}，空間{upsidePct}",
+      "headlineTemplate": "收盤{close}，合理價{fairValue}，空間{upsidePct}",
       "legacy": {
         "headline": "高容量NOR供給吃緊，報價回升接上獲利改善。"
       }
@@ -1246,21 +1210,12 @@
         }
       },
       "valuation": {
-        "method": "pe",
-        "comparable": null,
+        "method": "none",
+        "comparable": false,
         "quality": null,
         "sources": [],
-        "validUntil": null,
-        "legacyBasis": "同窗模型基準價：同窗EPS 27.57 × 25.00倍 ≈ 689.17元；689.17 ÷ 2026-09-18(Fri)收盤 505.00 − 1 ≈ 36.47%",
-        "eps": {
-          "value": null,
-          "window": "待補",
-          "periodEnd": null
-        },
-        "multiple": {
-          "value": null,
-          "sourceTier": "待補"
-        }
+        "validUntil": "2027-03-31",
+        "reason": "格式佔位：本人 2026-12-09 方向，本期不估；同窗 EPS 與可比倍數未重建，真資料補到即以新判斷包覆蓋。"
       },
       "catalyst": {
         "event": null,
@@ -1270,7 +1225,7 @@
         "sources": [],
         "validUntil": null
       },
-      "headlineTemplate": "待補研究；收盤{close}，合理價{fairValue}，空間{upsidePct}",
+      "headlineTemplate": "收盤{close}，合理價{fairValue}，空間{upsidePct}",
       "legacy": {
         "headline": "AI板材需求加上調價，Q4擴產接力。"
       }
@@ -1503,21 +1458,12 @@
         }
       },
       "valuation": {
-        "method": "pe",
-        "comparable": null,
+        "method": "none",
+        "comparable": false,
         "quality": null,
         "sources": [],
-        "validUntil": null,
-        "legacyBasis": "同窗模型基準價：同窗EPS 52.69 × 35.00倍 ≈ 1843.99元；1843.99 ÷ 2026-09-18(Fri)收盤 1575.00 − 1 ≈ 17.08%",
-        "eps": {
-          "value": null,
-          "window": "待補",
-          "periodEnd": null
-        },
-        "multiple": {
-          "value": null,
-          "sourceTier": "待補"
-        }
+        "validUntil": "2027-03-31",
+        "reason": "格式佔位：本人 2026-12-09 方向，本期不估；同窗 EPS 與可比倍數未重建，真資料補到即以新判斷包覆蓋。"
       },
       "catalyst": {
         "event": null,
@@ -1527,7 +1473,7 @@
         "sources": [],
         "validUntil": null
       },
-      "headlineTemplate": "待補研究；收盤{close}，合理價{fairValue}，空間{upsidePct}",
+      "headlineTemplate": "收盤{close}，合理價{fairValue}，空間{upsidePct}",
       "legacy": {
         "headline": "光連接訂單增加，Q2淨利與利潤率同步走高。"
       }
@@ -1746,21 +1692,12 @@
         }
       },
       "valuation": {
-        "method": "pe",
-        "comparable": null,
+        "method": "none",
+        "comparable": false,
         "quality": null,
         "sources": [],
-        "validUntil": null,
-        "legacyBasis": "條件模型價：同窗EPS 191.36 × 20.00倍 ≈ 3827.20元；3827.20 ÷ 2026-09-18(Fri)收盤 3540.00 − 1 ≈ 8.11%",
-        "eps": {
-          "value": null,
-          "window": "待補",
-          "periodEnd": null
-        },
-        "multiple": {
-          "value": null,
-          "sourceTier": "待補"
-        }
+        "validUntil": "2027-03-31",
+        "reason": "格式佔位：本人 2026-12-09 方向，本期不估；同窗 EPS 與可比倍數未重建，真資料補到即以新判斷包覆蓋。"
       },
       "catalyst": {
         "event": null,
@@ -1770,7 +1707,7 @@
         "sources": [],
         "validUntil": null
       },
-      "headlineTemplate": "待補研究；收盤{close}，合理價{fairValue}，空間{upsidePct}",
+      "headlineTemplate": "收盤{close}，合理價{fairValue}，空間{upsidePct}",
       "legacy": {
         "headline": "量產ASIC有轉機，Q2獲利提高；基準估值空間8.11%（9/18）。"
       }
@@ -1984,21 +1921,12 @@
         }
       },
       "valuation": {
-        "method": "pe",
-        "comparable": null,
+        "method": "none",
+        "comparable": false,
         "quality": null,
         "sources": [],
-        "validUntil": null,
-        "legacyBasis": "同窗模型基準價：同窗EPS 56.80 × 24.00倍 ≈ 1363.15元；1363.15 ÷ 2026-09-18(Fri)收盤 1010.00 − 1 ≈ 34.97%",
-        "eps": {
-          "value": null,
-          "window": "待補",
-          "periodEnd": null
-        },
-        "multiple": {
-          "value": null,
-          "sourceTier": "待補"
-        }
+        "validUntil": "2027-03-31",
+        "reason": "格式佔位：本人 2026-12-09 方向，本期不估；同窗 EPS 與可比倍數未重建，真資料補到即以新判斷包覆蓋。"
       },
       "catalyst": {
         "event": null,
@@ -2008,7 +1936,7 @@
         "sources": [],
         "validUntil": null
       },
-      "headlineTemplate": "待補研究；收盤{close}，合理價{fairValue}，空間{upsidePct}",
+      "headlineTemplate": "收盤{close}，合理價{fairValue}，空間{upsidePct}",
       "legacy": {
         "headline": "BBU產品升級、Q2獲利改善；下一個Q4事件尚缺。"
       }
@@ -2256,21 +2184,12 @@
         }
       },
       "valuation": {
-        "method": "pe",
-        "comparable": null,
+        "method": "none",
+        "comparable": false,
         "quality": null,
         "sources": [],
-        "validUntil": null,
-        "legacyBasis": "同窗模型基準價：同窗EPS 17.93 × 30.00倍 ≈ 538.01元；538.01 ÷ 2026-09-18(Fri)收盤 896.00 − 1 ≈ -39.95%",
-        "eps": {
-          "value": null,
-          "window": "待補",
-          "periodEnd": null
-        },
-        "multiple": {
-          "value": null,
-          "sourceTier": "待補"
-        }
+        "validUntil": "2027-03-31",
+        "reason": "格式佔位：本人 2026-12-09 方向，本期不估；同窗 EPS 與可比倍數未重建，真資料補到即以新判斷包覆蓋。"
       },
       "catalyst": {
         "event": null,
@@ -2280,7 +2199,7 @@
         "sources": [],
         "validUntil": null
       },
-      "headlineTemplate": "待補研究；收盤{close}，合理價{fairValue}，空間{upsidePct}",
+      "headlineTemplate": "收盤{close}，合理價{fairValue}，空間{upsidePct}",
       "legacy": {
         "headline": "中砂獲利改善與滿載展望成立，但基準估值為負。"
       }
@@ -2481,21 +2400,12 @@
         }
       },
       "valuation": {
-        "method": "pe",
-        "comparable": null,
+        "method": "none",
+        "comparable": false,
         "quality": null,
         "sources": [],
-        "validUntil": null,
-        "legacyBasis": "條件模型價：同窗EPS 111.13 × 25.00倍 ≈ 2778.28元；2778.28 ÷ 2026-09-18(Fri)收盤 2460.00 − 1 ≈ 12.94%",
-        "eps": {
-          "value": null,
-          "window": "待補",
-          "periodEnd": null
-        },
-        "multiple": {
-          "value": null,
-          "sourceTier": "待補"
-        }
+        "validUntil": "2027-03-31",
+        "reason": "格式佔位：本人 2026-12-09 方向，本期不估；同窗 EPS 與可比倍數未重建，真資料補到即以新判斷包覆蓋。"
       },
       "catalyst": {
         "event": null,
@@ -2505,7 +2415,7 @@
         "sources": [],
         "validUntil": null
       },
-      "headlineTemplate": "待補研究；收盤{close}，合理價{fairValue}，空間{upsidePct}",
+      "headlineTemplate": "收盤{close}，合理價{fairValue}，空間{upsidePct}",
       "legacy": {
         "headline": "公司正常化獲利改善，基準估值空間12.94%（9/18）。"
       }
@@ -2710,21 +2620,12 @@
         }
       },
       "valuation": {
-        "method": "pe",
-        "comparable": null,
+        "method": "none",
+        "comparable": false,
         "quality": null,
         "sources": [],
-        "validUntil": null,
-        "legacyBasis": "條件模型價：同窗EPS 22.01 × 25.00倍 ≈ 550.26元；550.26 ÷ 2026-09-18(Fri)收盤 981.00 − 1 ≈ -43.91%",
-        "eps": {
-          "value": null,
-          "window": "待補",
-          "periodEnd": null
-        },
-        "multiple": {
-          "value": null,
-          "sourceTier": "待補"
-        }
+        "validUntil": "2027-03-31",
+        "reason": "格式佔位：本人 2026-12-09 方向，本期不估；同窗 EPS 與可比倍數未重建，真資料補到即以新判斷包覆蓋。"
       },
       "catalyst": {
         "event": null,
@@ -2734,7 +2635,7 @@
         "sources": [],
         "validUntil": null
       },
-      "headlineTemplate": "待補研究；收盤{close}，合理價{fairValue}，空間{upsidePct}",
+      "headlineTemplate": "收盤{close}，合理價{fairValue}，空間{upsidePct}",
       "legacy": {
         "headline": "ABF有調價線索，基準估值已低於現價。"
       }
@@ -2943,21 +2844,12 @@
         }
       },
       "valuation": {
-        "method": "pe",
-        "comparable": null,
+        "method": "none",
+        "comparable": false,
         "quality": null,
         "sources": [],
-        "validUntil": null,
-        "legacyBasis": "條件模型價：同窗EPS 14.27 × 30.00倍 ≈ 427.98元；427.98 ÷ 2026-09-18(Fri)收盤 721.00 − 1 ≈ -40.64%",
-        "eps": {
-          "value": null,
-          "window": "待補",
-          "periodEnd": null
-        },
-        "multiple": {
-          "value": null,
-          "sourceTier": "待補"
-        }
+        "validUntil": "2027-03-31",
+        "reason": "格式佔位：本人 2026-12-09 方向，本期不估；同窗 EPS 與可比倍數未重建，真資料補到即以新判斷包覆蓋。"
       },
       "catalyst": {
         "event": null,
@@ -2967,7 +2859,7 @@
         "sources": [],
         "validUntil": null
       },
-      "headlineTemplate": "待補研究；收盤{close}，合理價{fairValue}，空間{upsidePct}",
+      "headlineTemplate": "收盤{close}，合理價{fairValue}，空間{upsidePct}",
       "legacy": {
         "headline": "華城訂單與本業獲利改善；以增資後股數重算，基準估值低於現價。"
       }
@@ -3204,21 +3096,12 @@
         }
       },
       "valuation": {
-        "method": "pe",
-        "comparable": null,
+        "method": "none",
+        "comparable": false,
         "quality": null,
         "sources": [],
-        "validUntil": null,
-        "legacyBasis": "同窗模型基準價：同窗EPS 62.31 × 18.49倍 ≈ 1152.10元；1152.10 ÷ 2026-09-18(Fri)收盤 1125.00 − 1 ≈ 2.41%",
-        "eps": {
-          "value": null,
-          "window": "待補",
-          "periodEnd": null
-        },
-        "multiple": {
-          "value": null,
-          "sourceTier": "待補"
-        }
+        "validUntil": "2027-03-31",
+        "reason": "格式佔位：本人 2026-12-09 方向，本期不估；同窗 EPS 與可比倍數未重建，真資料補到即以新判斷包覆蓋。"
       },
       "catalyst": {
         "event": null,
@@ -3228,7 +3111,7 @@
         "sources": [],
         "validUntil": null
       },
-      "headlineTemplate": "待補研究；收盤{close}，合理價{fairValue}，空間{upsidePct}",
+      "headlineTemplate": "收盤{close}，合理價{fairValue}，空間{upsidePct}",
       "legacy": {
         "headline": "漢唐本業改善、同窗情境空間2.41%（9/18），仍缺Q4具名事件。"
       }
@@ -3441,21 +3324,12 @@
         }
       },
       "valuation": {
-        "method": "pe",
-        "comparable": null,
+        "method": "none",
+        "comparable": false,
         "quality": null,
         "sources": [],
-        "validUntil": null,
-        "legacyBasis": "同窗模型基準價：同窗EPS 18.48 × 26.00倍 ≈ 480.49元；480.49 ÷ 2026-09-18(Fri)收盤 550.00 − 1 ≈ -12.64%",
-        "eps": {
-          "value": null,
-          "window": "待補",
-          "periodEnd": null
-        },
-        "multiple": {
-          "value": null,
-          "sourceTier": "待補"
-        }
+        "validUntil": "2027-03-31",
+        "reason": "格式佔位：本人 2026-12-09 方向，本期不估；同窗 EPS 與可比倍數未重建，真資料補到即以新判斷包覆蓋。"
       },
       "catalyst": {
         "event": null,
@@ -3465,7 +3339,7 @@
         "sources": [],
         "validUntil": null
       },
-      "headlineTemplate": "待補研究；收盤{close}，合理價{fairValue}，空間{upsidePct}",
+      "headlineTemplate": "收盤{close}，合理價{fairValue}，空間{upsidePct}",
       "legacy": {
         "headline": "國巨同窗情境估值空間-12.64%（9/18），仍缺具名Q4事件。"
       }
@@ -3680,21 +3554,12 @@
         }
       },
       "valuation": {
-        "method": "pe",
-        "comparable": null,
+        "method": "none",
+        "comparable": false,
         "quality": null,
         "sources": [],
-        "validUntil": null,
-        "legacyBasis": "同窗模型基準價：同窗EPS 28.60 × 40.00倍 ≈ 1143.84元；1143.84 ÷ 2026-09-18(Fri)收盤 1180.00 − 1 ≈ -3.06%",
-        "eps": {
-          "value": null,
-          "window": "待補",
-          "periodEnd": null
-        },
-        "multiple": {
-          "value": null,
-          "sourceTier": "待補"
-        }
+        "validUntil": "2027-03-31",
+        "reason": "格式佔位：本人 2026-12-09 方向，本期不估；同窗 EPS 與可比倍數未重建，真資料補到即以新判斷包覆蓋。"
       },
       "catalyst": {
         "event": null,
@@ -3704,7 +3569,7 @@
         "sources": [],
         "validUntil": null
       },
-      "headlineTemplate": "待補研究；收盤{close}，合理價{fairValue}，空間{upsidePct}",
+      "headlineTemplate": "收盤{close}，合理價{fairValue}，空間{upsidePct}",
       "legacy": {
         "headline": "藥華藥已有同窗研究模型：base估值低於9/18收盤價，Q4事件為公司預計11月中國ET取證。"
       }
@@ -3915,27 +3780,12 @@
         }
       },
       "valuation": {
-        "method": "pb",
-        "comparable": null,
+        "method": "none",
+        "comparable": false,
         "quality": null,
         "sources": [],
-        "validUntil": null,
-        "legacyBasis": "同日PB條件比較：凱基金Q2參考淨值25.28 × 國泰金股價110.50 ÷ 國泰金Q2參考淨值69.37 ≈ 40.27元，對2026-09-18(Fri)凱基收盤39.30為+2.46%。",
-        "bvps": {
-          "value": null,
-          "periodEnd": null
-        },
-        "pb": {
-          "mode": "peer-same-day",
-          "peer": {
-            "code": "2882",
-            "name": "國泰金"
-          },
-          "peerBvps": {
-            "value": null,
-            "periodEnd": null
-          }
-        }
+        "validUntil": "2027-03-31",
+        "reason": "格式佔位：本人 2026-12-09 方向，本期不估；同窗 EPS 與可比倍數未重建，真資料補到即以新判斷包覆蓋。"
       },
       "catalyst": {
         "event": null,
@@ -3945,7 +3795,7 @@
         "sources": [],
         "validUntil": null
       },
-      "headlineTemplate": "待補研究；收盤{close}，合理價{fairValue}，空間{upsidePct}",
+      "headlineTemplate": "收盤{close}，合理價{fairValue}，空間{upsidePct}",
       "legacy": {
         "headline": "兩項基金籌資計畫落在Q4窗口；先看募資進度，再看管理費與收益貢獻。"
       }
@@ -4134,21 +3984,12 @@
         }
       },
       "valuation": {
-        "method": "pe",
-        "comparable": null,
+        "method": "none",
+        "comparable": false,
         "quality": null,
         "sources": [],
-        "validUntil": null,
-        "legacyBasis": "同窗模型基準價：同窗EPS 7.35 × 16.90倍 ≈ 124.26元；124.26 ÷ 2026-09-18(Fri)收盤 125.00 − 1 ≈ -0.59%",
-        "eps": {
-          "value": null,
-          "window": "待補",
-          "periodEnd": null
-        },
-        "multiple": {
-          "value": null,
-          "sourceTier": "待補"
-        }
+        "validUntil": "2027-03-31",
+        "reason": "格式佔位：本人 2026-12-09 方向，本期不估；同窗 EPS 與可比倍數未重建，真資料補到即以新判斷包覆蓋。"
       },
       "catalyst": {
         "event": null,
@@ -4158,7 +3999,7 @@
         "sources": [],
         "validUntil": null
       },
-      "headlineTemplate": "待補研究；收盤{close}，合理價{fairValue}，空間{upsidePct}",
+      "headlineTemplate": "收盤{close}，合理價{fairValue}，空間{upsidePct}",
       "legacy": {
         "headline": "零壹同窗情境估值空間-0.59%（9/18），仍缺具名Q4事件。"
       }
@@ -4369,27 +4210,12 @@
         }
       },
       "valuation": {
-        "method": "conditional",
-        "comparable": null,
+        "method": "none",
+        "comparable": false,
         "quality": null,
         "sources": [],
-        "validUntil": null,
-        "legacyBasis": "條件比較：2026H2＋2027H1 EPS20.9847×研究12.5倍＝262.31元，對240元+9.30%；2027H1比例沿用2026H1占年度預估比例。",
-        "eps": {
-          "value": null,
-          "window": "待補",
-          "periodEnd": null
-        },
-        "multiple": {
-          "value": null,
-          "sourceTier": "待補"
-        },
-        "scenario": {
-          "name": "待補：不平移舊情境",
-          "assumptions": [
-            "待補"
-          ]
-        }
+        "validUntil": "2027-03-31",
+        "reason": "格式佔位：本人 2026-12-09 方向，本期不估；同窗 EPS 與可比倍數未重建，真資料補到即以新判斷包覆蓋。"
       },
       "catalyst": {
         "event": null,
@@ -4399,7 +4225,7 @@
         "sources": [],
         "validUntil": null
       },
-      "headlineTemplate": "待補研究；收盤{close}，合理價{fairValue}，空間{upsidePct}",
+      "headlineTemplate": "收盤{close}，合理價{fairValue}，空間{upsidePct}",
       "legacy": {
         "headline": "營益率由28.11%升至29.92%；年度預估橋的既有敏感度未達40%。"
       }
@@ -4632,7 +4458,7 @@
         ],
         "validUntil": "2026-12-31"
       },
-      "headlineTemplate": "待補研究；收盤{close}，合理價{fairValue}，空間{upsidePct}",
+      "headlineTemplate": "收盤{close}，合理價{fairValue}，空間{upsidePct}",
       "legacy": {
         "headline": "電子材料升級、Q2獲利改善；10月離型膜與軟質膠布計畫投產。"
       }
@@ -4862,7 +4688,7 @@
         "sources": [],
         "validUntil": null
       },
-      "headlineTemplate": "待補研究；收盤{close}，合理價{fairValue}，空間{upsidePct}",
+      "headlineTemplate": "收盤{close}，合理價{fairValue}，空間{upsidePct}",
       "legacy": {
         "headline": "低軌衛星新單重啟；現價仍高於35倍研究情境，歸母估值待補。"
       }
