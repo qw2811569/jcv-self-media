@@ -1,0 +1,1606 @@
+{
+  "schema": "imap.judgment/v2",
+  "bundleId": "2026-12-01-rs33-2027q1-renewal-01",
+  "rubricVersion": "2027-01-04-negval-q1-candidate",
+  "basedOn": {
+    "kind": "judgment-v2",
+    "path": "lecture/新手投資講座/industry-map/research/judgment/2026-10-09-c.json",
+    "sha256": "52f78cfe2105177691e7e1c4b1fed60dd1893e2ed7bcca95fd253ca0ef6c4c9c"
+  },
+  "directions": [
+    {
+      "id": 1,
+      "direction": "ODM／伺服器",
+      "status": "provisional",
+      "representative": {
+        "code": "3231",
+        "name": "緯創"
+      },
+      "members": [
+        "3231"
+      ],
+      "factors": {
+        "轉": {
+          "level": 0.5,
+          "gapStatus": "pending",
+          "reason": "法說把伺服器及運算設備列為 AI 成長事業，並載 2026 年前三季公司 AI 營收貢獻占 80%。公司已有具名 AI 伺服器／運算事業與營收占比，AI 占比涵蓋的範圍比單一伺服器產品大，缺可分離的營益。",
+          "sources": [
+            {
+              "label": "緯創資通 3231-deck-20261111m003",
+              "url": "https://mopsov.twse.com.tw/nas/STR/323120261111M003.pdf"
+            }
+          ],
+          "observedAt": "2026-11-21",
+          "validUntil": null
+        },
+        "缺": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D01-缺。",
+          "sources": [],
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
+        },
+        "漲": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D01-漲。",
+          "sources": [],
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
+        },
+        "財": {
+          "level": 1,
+          "reason": "2026Q2 operatingProfit=33447284000 元；2026Q3=48671931000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動及獨立研究審查尚未完成；來源效期：本人 2026-12-06 F-A：R=2027-03-31（20 欄共用，含當日）；2026Q2 原件已核未載期限，依無期限例外視同 R；2026Q3 原件已核未載期限，依無期限例外視同 R；取最早者 2027-03-31（即 R）。R 之前讀到更正即停用，不倒填。",
+          "sources": [
+            {
+              "label": "MOPS 3231 2026Q2 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3231&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+              "validUntil": "2027-03-31"
+            },
+            {
+              "label": "MOPS 3231 2026Q3 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3231&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+              "validUntil": "2027-03-31"
+            }
+          ],
+          "observedAt": "2026-11-16",
+          "validUntil": "2027-03-31"
+        }
+      },
+      "valuation": {
+        "method": "none",
+        "comparable": false,
+        "quality": null,
+        "sources": [],
+        "validUntil": "2027-03-31",
+        "reason": "格式佔位：本人 2026-12-09 方向，本期不估；同窗 EPS 與可比倍數未重建，真資料補到即以新判斷包覆蓋。"
+      },
+      "catalyst": {
+        "event": null,
+        "dated": null,
+        "profitLink": null,
+        "reason": "截至 2026-12-01 本輪沒有 2027Q1 具名事件、日期或獲利連結的查核原件；旗標不能用空頁判 false，取證清單見 RS-33-HANDOFF.md。",
+        "sources": [],
+        "validUntil": null
+      },
+      "headlineTemplate": "收盤{close}，合理價{fairValue}，空間{upsidePct}",
+      "legacy": {
+        "headline": "新平台整櫃出貨接棒，基準估值空間44.29%（9/18）。"
+      }
+    },
+    {
+      "id": 2,
+      "direction": "高速交換器",
+      "status": "initial",
+      "representative": {
+        "code": "2345",
+        "name": "智邦"
+      },
+      "members": [
+        "2345"
+      ],
+      "factors": {
+        "轉": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D02-轉。",
+          "sources": [],
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
+        },
+        "缺": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D02-缺。",
+          "sources": [],
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
+        },
+        "漲": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D02-漲。",
+          "sources": [],
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
+        },
+        "財": {
+          "level": 1,
+          "reason": "2026Q2 operatingProfit=14331320000 元；2026Q3=16121935000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動及獨立研究審查尚未完成；來源效期：本人 2026-12-06 F-A：R=2027-03-31（20 欄共用，含當日）；2026Q2 原件已核未載期限，依無期限例外視同 R；2026Q3 原件已核未載期限，依無期限例外視同 R；取最早者 2027-03-31（即 R）。R 之前讀到更正即停用，不倒填。",
+          "sources": [
+            {
+              "label": "MOPS 2345 2026Q2 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2345&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+              "validUntil": "2027-03-31"
+            },
+            {
+              "label": "MOPS 2345 2026Q3 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2345&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+              "validUntil": "2027-03-31"
+            }
+          ],
+          "observedAt": "2026-11-16",
+          "validUntil": "2027-03-31"
+        }
+      },
+      "valuation": {
+        "method": "none",
+        "comparable": false,
+        "quality": null,
+        "sources": [],
+        "validUntil": "2027-03-31",
+        "reason": "格式佔位：本人 2026-12-09 方向，本期不估；同窗 EPS 與可比倍數未重建，真資料補到即以新判斷包覆蓋。"
+      },
+      "catalyst": {
+        "event": null,
+        "dated": null,
+        "profitLink": null,
+        "reason": "截至 2026-12-01 本輪沒有 2027Q1 具名事件、日期或獲利連結的查核原件；旗標不能用空頁判 false，取證清單見 RS-33-HANDOFF.md。",
+        "sources": [],
+        "validUntil": null
+      },
+      "headlineTemplate": "收盤{close}，合理價{fairValue}，空間{upsidePct}",
+      "legacy": {
+        "headline": "800G新品已出貨、獲利走高，龜山產能接續放量。"
+      }
+    },
+    {
+      "id": 3,
+      "direction": "散熱",
+      "status": "initial",
+      "representative": {
+        "code": "3017",
+        "name": "奇鋐"
+      },
+      "members": [
+        "3017"
+      ],
+      "factors": {
+        "轉": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "2026-12-09 離線盤點：本機有相關原件，但內容不足以判級（本人 W-A：公司整體占比不能代替同期間該業務出貨與營益拆分；rubric turnLevels 0＝只有既有業務景氣），原件也沒寫本件期限。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D03-轉。",
+          "sources": [],
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
+        },
+        "缺": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D03-缺。",
+          "sources": [],
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
+        },
+        "漲": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D03-漲。",
+          "sources": [],
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
+        },
+        "財": {
+          "level": 1,
+          "reason": "2026Q2 operatingProfit=13477619000 元；2026Q3=16855545000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動及獨立研究審查尚未完成；來源效期：本人 2026-12-06 F-A：R=2027-03-31（20 欄共用，含當日）；2026Q2 原件已核未載期限，依無期限例外視同 R；2026Q3 原件已核未載期限，依無期限例外視同 R；取最早者 2027-03-31（即 R）。R 之前讀到更正即停用，不倒填。",
+          "sources": [
+            {
+              "label": "MOPS 3017 2026Q2 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3017&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+              "validUntil": "2027-03-31"
+            },
+            {
+              "label": "MOPS 3017 2026Q3 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3017&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+              "validUntil": "2027-03-31"
+            }
+          ],
+          "observedAt": "2026-11-16",
+          "validUntil": "2027-03-31"
+        }
+      },
+      "valuation": {
+        "method": "none",
+        "comparable": false,
+        "quality": null,
+        "sources": [],
+        "validUntil": "2027-03-31",
+        "reason": "格式佔位：本人 2026-12-09 方向，本期不估；同窗 EPS 與可比倍數未重建，真資料補到即以新判斷包覆蓋。"
+      },
+      "catalyst": {
+        "event": null,
+        "dated": null,
+        "profitLink": null,
+        "reason": "截至 2026-12-01 本輪沒有 2027Q1 具名事件、日期或獲利連結的查核原件；旗標不能用空頁判 false，取證清單見 RS-33-HANDOFF.md。",
+        "sources": [],
+        "validUntil": null
+      },
+      "headlineTemplate": "收盤{close}，合理價{fairValue}，空間{upsidePct}",
+      "legacy": {
+        "headline": "ASIC水冷接續放量，毛利與營益率已改善。"
+      }
+    },
+    {
+      "id": 4,
+      "direction": "NOR／一般DRAM",
+      "status": "initial",
+      "representative": {
+        "code": "2344",
+        "name": "華邦電"
+      },
+      "members": [
+        "2344"
+      ],
+      "factors": {
+        "轉": {
+          "level": 0.5,
+          "gapStatus": "outlook",
+          "reason": "CUBE 預計 2027 年進入量產，第三季簡報未分拆其營收與營益。CUBE 是具名的新記憶體方向，提議展望級別，獲利結構待核。來源效期：原件未載期限，依本人 2026-12-09 D1 裁示視同最早重驗點 R=2027-03-31（含當日）；只及已取得原件，不替代缺件、不推算發布日。",
+          "sources": [
+            {
+              "label": "華邦電子 2344-winbond-q3",
+              "url": "https://www.winbond.com.tw/export/sites/winbond/about-winbond/investor/investor-conference/3Q26-investor-conference_CH_Final.pdf",
+              "validUntil": "2027-03-31"
+            }
+          ],
+          "observedAt": "2026-11-21",
+          "validUntil": "2027-03-31"
+        },
+        "缺": {
+          "level": 0.5,
+          "gapStatus": "outlook",
+          "reason": "公司 Q3 法說稱高容量 NOR Flash 供給維持吃緊，營收與出貨占比創新高。具名客戶未交量或具體缺口仍缺，維持展望 0.5。",
+          "sources": [
+            {
+              "label": "RS-52 原件 2344 缺",
+              "url": "https://www.winbond.com/export/sites/winbond/about-winbond/investor/investor-conference/3Q26-investor-conference_CH_Final.pdf",
+              "validUntil": "2026-11-24"
+            }
+          ],
+          "observedAt": "2026-11-21",
+          "validUntil": "2026-11-24"
+        },
+        "漲": {
+          "level": 0.5,
+          "gapStatus": "outlook",
+          "reason": "公司 Q3 法說預期高容量 NOR Flash 價格上行。原引用的 256Mb 以上漲幅 90–110% 不帶入，沒有同規格成交價幅度，維持展望 0.5。",
+          "sources": [
+            {
+              "label": "RS-52 原件 2344 漲",
+              "url": "https://www.winbond.com/export/sites/winbond/about-winbond/investor/investor-conference/3Q26-investor-conference_CH_Final.pdf",
+              "validUntil": "2026-11-24"
+            }
+          ],
+          "observedAt": "2026-11-21",
+          "validUntil": "2026-11-24"
+        },
+        "財": {
+          "level": 1,
+          "reason": "2026Q2 operatingProfit=28979336000 元；2026Q3=43783669000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動及獨立研究審查尚未完成；來源效期：本人 2026-12-06 F-A：R=2027-03-31（20 欄共用，含當日）；2026Q2 原件已核未載期限，依無期限例外視同 R；2026Q3 原件已核未載期限，依無期限例外視同 R；取最早者 2027-03-31（即 R）。R 之前讀到更正即停用，不倒填。",
+          "sources": [
+            {
+              "label": "MOPS 2344 2026Q2 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2344&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+              "validUntil": "2027-03-31"
+            },
+            {
+              "label": "MOPS 2344 2026Q3 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2344&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+              "validUntil": "2027-03-31"
+            }
+          ],
+          "observedAt": "2026-11-16",
+          "validUntil": "2027-03-31"
+        }
+      },
+      "valuation": {
+        "method": "none",
+        "comparable": false,
+        "quality": null,
+        "sources": [],
+        "validUntil": "2027-03-31",
+        "reason": "格式佔位：本人 2026-12-09 方向，本期不估；同窗 EPS 與可比倍數未重建，真資料補到即以新判斷包覆蓋。"
+      },
+      "catalyst": {
+        "event": null,
+        "dated": null,
+        "profitLink": null,
+        "reason": "截至 2026-12-01 本輪沒有 2027Q1 具名事件、日期或獲利連結的查核原件；旗標不能用空頁判 false，取證清單見 RS-33-HANDOFF.md。",
+        "sources": [],
+        "validUntil": null
+      },
+      "headlineTemplate": "收盤{close}，合理價{fairValue}，空間{upsidePct}",
+      "legacy": {
+        "headline": "高容量NOR供給吃緊，報價回升接上獲利改善。"
+      }
+    },
+    {
+      "id": 5,
+      "direction": "CCL",
+      "status": "scored",
+      "representative": {
+        "code": "6213",
+        "name": "聯茂"
+      },
+      "members": [
+        "6213"
+      ],
+      "factors": {
+        "轉": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "2026-12-09 離線盤點：本機有相關原件，但內容不足以判級（本人 W-A：公司整體占比不能代替同期間該業務出貨與營益拆分；rubric turnLevels 0＝只有既有業務景氣），原件也沒寫本件期限。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D05-轉。",
+          "sources": [],
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
+        },
+        "缺": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "2026-12-09 離線盤點：本機有相關原件，但內容不足以判級（RS-54 retainedGaps 前例：供給或產能數字要對上同規格未交量、訂單或交期），原件也沒寫本件期限。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D05-缺。",
+          "sources": [],
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
+        },
+        "漲": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D05-漲。",
+          "sources": [],
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
+        },
+        "財": {
+          "level": 1,
+          "reason": "2026Q2 operatingProfit=1848093000 元；2026Q3=4334465000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動及獨立研究審查尚未完成；來源效期：本人 2026-12-06 F-A：R=2027-03-31（20 欄共用，含當日）；2026Q2 原件已核未載期限，依無期限例外視同 R；2026Q3 原件已核未載期限，依無期限例外視同 R；取最早者 2027-03-31（即 R）。R 之前讀到更正即停用，不倒填。",
+          "sources": [
+            {
+              "label": "MOPS 6213 2026Q2 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6213&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+              "validUntil": "2027-03-31"
+            },
+            {
+              "label": "MOPS 6213 2026Q3 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6213&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+              "validUntil": "2027-03-31"
+            }
+          ],
+          "observedAt": "2026-11-16",
+          "validUntil": "2027-03-31"
+        }
+      },
+      "valuation": {
+        "method": "none",
+        "comparable": false,
+        "quality": null,
+        "sources": [],
+        "validUntil": "2027-03-31",
+        "reason": "格式佔位：本人 2026-12-09 方向，本期不估；同窗 EPS 與可比倍數未重建，真資料補到即以新判斷包覆蓋。"
+      },
+      "catalyst": {
+        "event": null,
+        "dated": null,
+        "profitLink": null,
+        "reason": "截至 2026-12-01 本輪沒有 2027Q1 具名事件、日期或獲利連結的查核原件；旗標不能用空頁判 false，取證清單見 RS-33-HANDOFF.md。",
+        "sources": [],
+        "validUntil": null
+      },
+      "headlineTemplate": "收盤{close}，合理價{fairValue}，空間{upsidePct}",
+      "legacy": {
+        "headline": "AI板材需求加上調價，Q4擴產接力。"
+      }
+    },
+    {
+      "id": 6,
+      "direction": "光通訊／矽光子",
+      "status": "initial",
+      "representative": {
+        "code": "6442",
+        "name": "光聖"
+      },
+      "members": [
+        "6442"
+      ],
+      "factors": {
+        "轉": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D06-轉。",
+          "sources": [],
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
+        },
+        "缺": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D06-缺。",
+          "sources": [],
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
+        },
+        "漲": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D06-漲。",
+          "sources": [],
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
+        },
+        "財": {
+          "level": 1,
+          "reason": "2026Q2 operatingProfit=1179950000 元；2026Q3=1596057000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動及獨立研究審查尚未完成；來源效期：本人 2026-12-06 F-A：R=2027-03-31（20 欄共用，含當日）；2026Q2 原件已核未載期限，依無期限例外視同 R；2026Q3 原件已核未載期限，依無期限例外視同 R；取最早者 2027-03-31（即 R）。R 之前讀到更正即停用，不倒填。",
+          "sources": [
+            {
+              "label": "MOPS 6442 2026Q2 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6442&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+              "validUntil": "2027-03-31"
+            },
+            {
+              "label": "MOPS 6442 2026Q3 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6442&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+              "validUntil": "2027-03-31"
+            }
+          ],
+          "observedAt": "2026-11-16",
+          "validUntil": "2027-03-31"
+        }
+      },
+      "valuation": {
+        "method": "none",
+        "comparable": false,
+        "quality": null,
+        "sources": [],
+        "validUntil": "2027-03-31",
+        "reason": "格式佔位：本人 2026-12-09 方向，本期不估；同窗 EPS 與可比倍數未重建，真資料補到即以新判斷包覆蓋。"
+      },
+      "catalyst": {
+        "event": null,
+        "dated": null,
+        "profitLink": null,
+        "reason": "截至 2026-12-01 本輪沒有 2027Q1 具名事件、日期或獲利連結的查核原件；旗標不能用空頁判 false，取證清單見 RS-33-HANDOFF.md。",
+        "sources": [],
+        "validUntil": null
+      },
+      "headlineTemplate": "收盤{close}，合理價{fairValue}，空間{upsidePct}",
+      "legacy": {
+        "headline": "光連接訂單增加，Q2淨利與利潤率同步走高。"
+      }
+    },
+    {
+      "id": 7,
+      "direction": "ASIC",
+      "status": "initial",
+      "representative": {
+        "code": "3661",
+        "name": "世芯-KY"
+      },
+      "members": [
+        "3661"
+      ],
+      "factors": {
+        "轉": {
+          "level": 0.5,
+          "gapStatus": "pending",
+          "reason": "Q3 營收 8.19 億美元，主因是 N3 加速器量產。公司說量產占比提高拉低整體毛利率，未拆 N3 營益。新製程加速器有具名量產與營收結構原件。整體毛利率與營益率變動無法分離出新產品獲利。來源效期：原件未載期限，依本人 2026-12-09 D1 裁示視同最早重驗點 R=2027-03-31（含當日）；只及已取得原件，不替代缺件、不推算發布日。",
+          "sources": [
+            {
+              "label": "世芯電子 3661-deck-20261106m001",
+              "url": "https://mopsov.twse.com.tw/nas/STR/366120261106M001.pdf",
+              "validUntil": "2027-03-31"
+            }
+          ],
+          "observedAt": "2026-11-21",
+          "validUntil": "2027-03-31"
+        },
+        "缺": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D07-缺。",
+          "sources": [],
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
+        },
+        "漲": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D07-漲。",
+          "sources": [],
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
+        },
+        "財": {
+          "level": 1,
+          "reason": "2026Q2 operatingProfit=1646681000 元；2026Q3=3629312000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動及獨立研究審查尚未完成；來源效期：本人 2026-12-06 F-A：R=2027-03-31（20 欄共用，含當日）；2026Q2 原件已核未載期限，依無期限例外視同 R；2026Q3 原件已核未載期限，依無期限例外視同 R；取最早者 2027-03-31（即 R）。R 之前讀到更正即停用，不倒填。",
+          "sources": [
+            {
+              "label": "MOPS 3661 2026Q2 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3661&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+              "validUntil": "2027-03-31"
+            },
+            {
+              "label": "MOPS 3661 2026Q3 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3661&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+              "validUntil": "2027-03-31"
+            }
+          ],
+          "observedAt": "2026-11-16",
+          "validUntil": "2027-03-31"
+        }
+      },
+      "valuation": {
+        "method": "none",
+        "comparable": false,
+        "quality": null,
+        "sources": [],
+        "validUntil": "2027-03-31",
+        "reason": "格式佔位：本人 2026-12-09 方向，本期不估；同窗 EPS 與可比倍數未重建，真資料補到即以新判斷包覆蓋。"
+      },
+      "catalyst": {
+        "event": null,
+        "dated": null,
+        "profitLink": null,
+        "reason": "截至 2026-12-01 本輪沒有 2027Q1 具名事件、日期或獲利連結的查核原件；旗標不能用空頁判 false，取證清單見 RS-33-HANDOFF.md。",
+        "sources": [],
+        "validUntil": null
+      },
+      "headlineTemplate": "收盤{close}，合理價{fairValue}，空間{upsidePct}",
+      "legacy": {
+        "headline": "量產ASIC有轉機，Q2獲利提高；基準估值空間8.11%（9/18）。"
+      }
+    },
+    {
+      "id": 8,
+      "direction": "BBU備援電源",
+      "status": "initial",
+      "representative": {
+        "code": "6781",
+        "name": "AES-KY"
+      },
+      "members": [
+        "6781"
+      ],
+      "factors": {
+        "轉": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "2026-12-09 離線盤點：本機有相關原件，但內容不足以判級（本人 W-A：公司整體占比不能代替同期間該業務出貨與營益拆分；rubric turnLevels 0＝只有既有業務景氣），原件也沒寫本件期限。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D08-轉。",
+          "sources": [],
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
+        },
+        "缺": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D08-缺。",
+          "sources": [],
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
+        },
+        "漲": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D08-漲。",
+          "sources": [],
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
+        },
+        "財": {
+          "level": 0,
+          "gapStatus": "opposing",
+          "reason": "2026Q2 operatingProfit=1310750000 元；2026Q3=1285156000 元；未增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；本次比對三欄未變：2026-12-01 重抓 2026Q3 合併財報，營益、營收、EPS 與 11/16 抽數相同；其他欄位與來源效期沒有比對；會計政策、重編與合併範圍變動及獨立研究審查尚未完成；來源效期：本人 2026-12-06 F-A：R=2027-03-31（20 欄共用，含當日）；2026Q2 原件已核未載期限，依無期限例外視同 R；2026Q3 原件已核未載期限，依無期限例外視同 R；取最早者 2027-03-31（即 R）。R 之前讀到更正即停用，不倒填。",
+          "sources": [
+            {
+              "label": "MOPS 6781 2026Q2 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6781&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+              "validUntil": "2027-03-31"
+            },
+            {
+              "label": "MOPS 6781 2026Q3 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6781&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+              "validUntil": "2027-03-31"
+            }
+          ],
+          "observedAt": "2026-11-16",
+          "validUntil": "2027-03-31"
+        }
+      },
+      "valuation": {
+        "method": "none",
+        "comparable": false,
+        "quality": null,
+        "sources": [],
+        "validUntil": "2027-03-31",
+        "reason": "格式佔位：本人 2026-12-09 方向，本期不估；同窗 EPS 與可比倍數未重建，真資料補到即以新判斷包覆蓋。"
+      },
+      "catalyst": {
+        "event": null,
+        "dated": null,
+        "profitLink": null,
+        "reason": "截至 2026-12-01 本輪沒有 2027Q1 具名事件、日期或獲利連結的查核原件；旗標不能用空頁判 false，取證清單見 RS-33-HANDOFF.md。",
+        "sources": [],
+        "validUntil": null
+      },
+      "headlineTemplate": "收盤{close}，合理價{fairValue}，空間{upsidePct}",
+      "legacy": {
+        "headline": "BBU產品升級、Q2獲利改善；下一個Q4事件尚缺。"
+      }
+    },
+    {
+      "id": 9,
+      "direction": "半導體製程耗材",
+      "status": "initial",
+      "representative": {
+        "code": "1560",
+        "name": "中砂"
+      },
+      "members": [
+        "1560"
+      ],
+      "factors": {
+        "轉": {
+          "level": 0.5,
+          "gapStatus": "pending",
+          "reason": "單一最大客戶的 2nm 鑽石碟營收 +13.5%、先進封裝營收 +57.3%（p.9 註明資料對象為單一最大客戶）；同頁全事業部 DBU 營收 8.7 億元、季增 11.3%。11/10 董事會通過購買新北市土地廠房，用於擴增鑽石碟產能與開發先進封裝鑽石砂輪新產品（p.12）。事業部未拆這些產品的營業利益。",
+          "sources": [
+            {
+              "label": "中國砂輪 1560-kinik-q3",
+              "url": "https://www.kinik.com.tw/upload/Investors/Conference/2026Q3%20KINIK%20%E4%B8%AD%E7%A0%82%E5%85%AC%E5%8F%B8%E6%B3%95%E8%AA%AA%E6%9C%83.pdf",
+              "validUntil": "2026-11-24"
+            },
+            {
+              "label": "公開資訊觀測站 1560-ajax-calendar-115-11",
+              "url": "https://mopsov.twse.com.tw/mops/web/ajax_t100sb02_1?encodeURIComponent=1&firstin=true&step=1&TYPEK=all&co_id=1560&year=115&month=11",
+              "validUntil": "2026-11-24"
+            }
+          ],
+          "observedAt": "2026-11-21",
+          "validUntil": "2026-11-24"
+        },
+        "缺": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "2026-12-09 離線盤點：本機有相關原件，但內容不足以判級（RS-54 retainedGaps 前例：供給或產能數字要對上同規格未交量、訂單或交期），原件也沒寫本件期限。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D09-缺。",
+          "sources": [],
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
+        },
+        "漲": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "2026-12-09 離線盤點：本機有相關原件，但內容不足以判級（RS-54 retainedGaps 前例：要具名同規格品項、價格基期與生效日），原件也沒寫本件期限。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D09-漲。",
+          "sources": [],
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
+        },
+        "財": {
+          "level": 1,
+          "reason": "2026Q2 operatingProfit=603658000 元；2026Q3=726235000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動及獨立研究審查尚未完成；來源效期：本人 2026-12-06 F-A：R=2027-03-31（20 欄共用，含當日）；2026Q2 原件已核未載期限，依無期限例外視同 R；2026Q3 原件已核未載期限，依無期限例外視同 R；取最早者 2027-03-31（即 R）。R 之前讀到更正即停用，不倒填。",
+          "sources": [
+            {
+              "label": "MOPS 1560 2026Q2 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=1560&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+              "validUntil": "2027-03-31"
+            },
+            {
+              "label": "MOPS 1560 2026Q3 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=1560&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+              "validUntil": "2027-03-31"
+            }
+          ],
+          "observedAt": "2026-11-16",
+          "validUntil": "2027-03-31"
+        }
+      },
+      "valuation": {
+        "method": "none",
+        "comparable": false,
+        "quality": null,
+        "sources": [],
+        "validUntil": "2027-03-31",
+        "reason": "格式佔位：本人 2026-12-09 方向，本期不估；同窗 EPS 與可比倍數未重建，真資料補到即以新判斷包覆蓋。"
+      },
+      "catalyst": {
+        "event": null,
+        "dated": null,
+        "profitLink": null,
+        "reason": "截至 2026-12-01 本輪沒有 2027Q1 具名事件、日期或獲利連結的查核原件；旗標不能用空頁判 false，取證清單見 RS-33-HANDOFF.md。",
+        "sources": [],
+        "validUntil": null
+      },
+      "headlineTemplate": "收盤{close}，合理價{fairValue}，空間{upsidePct}",
+      "legacy": {
+        "headline": "中砂獲利改善與滿載展望成立，但基準估值為負。"
+      }
+    },
+    {
+      "id": 10,
+      "direction": "先進封裝",
+      "status": "initial",
+      "representative": {
+        "code": "2330",
+        "name": "台積電"
+      },
+      "members": [
+        "2330"
+      ],
+      "factors": {
+        "轉": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "2026-12-09 離線盤點：本機有相關原件，但內容不足以判級（本人 W-A：公司整體占比不能代替同期間該業務出貨與營益拆分；rubric turnLevels 0＝只有既有業務景氣），原件也沒寫本件期限。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D10-轉。",
+          "sources": [],
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
+        },
+        "缺": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "2026-12-09 離線盤點：本機有相關原件，但內容不足以判級（RS-54 retainedGaps 前例：供給或產能數字要對上同規格未交量、訂單或交期），原件也沒寫本件期限。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D10-缺。",
+          "sources": [],
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
+        },
+        "漲": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "2026-12-09 離線盤點：本機有相關原件，但內容不足以判級（RS-54 retainedGaps 前例：要具名同規格品項、價格基期與生效日），原件也沒寫本件期限。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D10-漲。",
+          "sources": [],
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
+        },
+        "財": {
+          "level": 1,
+          "reason": "2026Q2 operatingProfit=766602651000 元；2026Q3=876445164000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動及獨立研究審查尚未完成；來源效期：本人 2026-12-06 F-A：R=2027-03-31（20 欄共用，含當日）；2026Q2 原件已核未載期限，依無期限例外視同 R；2026Q3 原件已核未載期限，依無期限例外視同 R；取最早者 2027-03-31（即 R）。R 之前讀到更正即停用，不倒填。",
+          "sources": [
+            {
+              "label": "MOPS 2330 2026Q2 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2330&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+              "validUntil": "2027-03-31"
+            },
+            {
+              "label": "MOPS 2330 2026Q3 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2330&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+              "validUntil": "2027-03-31"
+            }
+          ],
+          "observedAt": "2026-11-16",
+          "validUntil": "2027-03-31"
+        }
+      },
+      "valuation": {
+        "method": "none",
+        "comparable": false,
+        "quality": null,
+        "sources": [],
+        "validUntil": "2027-03-31",
+        "reason": "格式佔位：本人 2026-12-09 方向，本期不估；同窗 EPS 與可比倍數未重建，真資料補到即以新判斷包覆蓋。"
+      },
+      "catalyst": {
+        "event": null,
+        "dated": null,
+        "profitLink": null,
+        "reason": "截至 2026-12-01 本輪沒有 2027Q1 具名事件、日期或獲利連結的查核原件；旗標不能用空頁判 false，取證清單見 RS-33-HANDOFF.md。",
+        "sources": [],
+        "validUntil": null
+      },
+      "headlineTemplate": "收盤{close}，合理價{fairValue}，空間{upsidePct}",
+      "legacy": {
+        "headline": "公司正常化獲利改善，基準估值空間12.94%（9/18）。"
+      }
+    },
+    {
+      "id": 11,
+      "direction": "ABF載板",
+      "status": "initial",
+      "representative": {
+        "code": "3037",
+        "name": "欣興"
+      },
+      "members": [
+        "3037"
+      ],
+      "factors": {
+        "轉": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "2026-12-09 離線盤點：本機有相關原件，但內容不足以判級（本人 W-A：公司整體占比不能代替同期間該業務出貨與營益拆分；rubric turnLevels 0＝只有既有業務景氣），原件也沒寫本件期限。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D11-轉。",
+          "sources": [],
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
+        },
+        "缺": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D11-缺。",
+          "sources": [],
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
+        },
+        "漲": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D11-漲。",
+          "sources": [],
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
+        },
+        "財": {
+          "level": 1,
+          "reason": "2026Q2 operatingProfit=6651152000 元；2026Q3=10527733000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動及獨立研究審查尚未完成；來源效期：本人 2026-12-06 F-A：R=2027-03-31（20 欄共用，含當日）；2026Q2 原件已核未載期限，依無期限例外視同 R；2026Q3 原件已核未載期限，依無期限例外視同 R；取最早者 2027-03-31（即 R）。R 之前讀到更正即停用，不倒填。",
+          "sources": [
+            {
+              "label": "MOPS 3037 2026Q2 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3037&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+              "validUntil": "2027-03-31"
+            },
+            {
+              "label": "MOPS 3037 2026Q3 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3037&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+              "validUntil": "2027-03-31"
+            }
+          ],
+          "observedAt": "2026-11-16",
+          "validUntil": "2027-03-31"
+        }
+      },
+      "valuation": {
+        "method": "none",
+        "comparable": false,
+        "quality": null,
+        "sources": [],
+        "validUntil": "2027-03-31",
+        "reason": "格式佔位：本人 2026-12-09 方向，本期不估；同窗 EPS 與可比倍數未重建，真資料補到即以新判斷包覆蓋。"
+      },
+      "catalyst": {
+        "event": null,
+        "dated": null,
+        "profitLink": null,
+        "reason": "截至 2026-12-01 本輪沒有 2027Q1 具名事件、日期或獲利連結的查核原件；旗標不能用空頁判 false，取證清單見 RS-33-HANDOFF.md。",
+        "sources": [],
+        "validUntil": null
+      },
+      "headlineTemplate": "收盤{close}，合理價{fairValue}，空間{upsidePct}",
+      "legacy": {
+        "headline": "ABF有調價線索，基準估值已低於現價。"
+      }
+    },
+    {
+      "id": 12,
+      "direction": "重電／電網",
+      "status": "initial",
+      "representative": {
+        "code": "1519",
+        "name": "華城"
+      },
+      "members": [
+        "1519"
+      ],
+      "factors": {
+        "轉": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "2026-12-09 離線盤點：本機有相關原件，但內容不足以判級（本人 W-A：公司整體占比不能代替同期間該業務出貨與營益拆分；rubric turnLevels 0＝只有既有業務景氣），原件也沒寫本件期限。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D12-轉。",
+          "sources": [],
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
+        },
+        "缺": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D12-缺。",
+          "sources": [],
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
+        },
+        "漲": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D12-漲。",
+          "sources": [],
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
+        },
+        "財": {
+          "level": 1,
+          "reason": "2026Q2 operatingProfit=1206081000 元；2026Q3=1798799000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動及獨立研究審查尚未完成；來源效期：本人 2026-12-06 F-A：R=2027-03-31（20 欄共用，含當日）；2026Q2 原件已核未載期限，依無期限例外視同 R；2026Q3 原件已核未載期限，依無期限例外視同 R；取最早者 2027-03-31（即 R）。R 之前讀到更正即停用，不倒填。",
+          "sources": [
+            {
+              "label": "MOPS 1519 2026Q2 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=1519&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+              "validUntil": "2027-03-31"
+            },
+            {
+              "label": "MOPS 1519 2026Q3 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=1519&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+              "validUntil": "2027-03-31"
+            }
+          ],
+          "observedAt": "2026-11-16",
+          "validUntil": "2027-03-31"
+        }
+      },
+      "valuation": {
+        "method": "none",
+        "comparable": false,
+        "quality": null,
+        "sources": [],
+        "validUntil": "2027-03-31",
+        "reason": "格式佔位：本人 2026-12-09 方向，本期不估；同窗 EPS 與可比倍數未重建，真資料補到即以新判斷包覆蓋。"
+      },
+      "catalyst": {
+        "event": null,
+        "dated": null,
+        "profitLink": null,
+        "reason": "截至 2026-12-01 本輪沒有 2027Q1 具名事件、日期或獲利連結的查核原件；旗標不能用空頁判 false，取證清單見 RS-33-HANDOFF.md。",
+        "sources": [],
+        "validUntil": null
+      },
+      "headlineTemplate": "收盤{close}，合理價{fairValue}，空間{upsidePct}",
+      "legacy": {
+        "headline": "華城訂單與本業獲利改善；以增資後股數重算，基準估值低於現價。"
+      }
+    },
+    {
+      "id": 13,
+      "direction": "先進製程廠務",
+      "status": "initial",
+      "representative": {
+        "code": "2404",
+        "name": "漢唐"
+      },
+      "members": [
+        "2404"
+      ],
+      "factors": {
+        "轉": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D13-轉。",
+          "sources": [],
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
+        },
+        "缺": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D13-缺。",
+          "sources": [],
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
+        },
+        "漲": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D13-漲。",
+          "sources": [],
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
+        },
+        "財": {
+          "level": 1,
+          "reason": "2026Q2 operatingProfit=5205062000 元；2026Q3=6081326000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動及獨立研究審查尚未完成；來源效期：本人 2026-12-06 F-A：R=2027-03-31（20 欄共用，含當日）；2026Q2 原件已核未載期限，依無期限例外視同 R；2026Q3 原件已核未載期限，依無期限例外視同 R；取最早者 2027-03-31（即 R）。R 之前讀到更正即停用，不倒填。",
+          "sources": [
+            {
+              "label": "MOPS 2404 2026Q2 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2404&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+              "validUntil": "2027-03-31"
+            },
+            {
+              "label": "MOPS 2404 2026Q3 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2404&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+              "validUntil": "2027-03-31"
+            }
+          ],
+          "observedAt": "2026-11-16",
+          "validUntil": "2027-03-31"
+        }
+      },
+      "valuation": {
+        "method": "none",
+        "comparable": false,
+        "quality": null,
+        "sources": [],
+        "validUntil": "2027-03-31",
+        "reason": "格式佔位：本人 2026-12-09 方向，本期不估；同窗 EPS 與可比倍數未重建，真資料補到即以新判斷包覆蓋。"
+      },
+      "catalyst": {
+        "event": null,
+        "dated": null,
+        "profitLink": null,
+        "reason": "截至 2026-12-01 本輪沒有 2027Q1 具名事件、日期或獲利連結的查核原件；旗標不能用空頁判 false，取證清單見 RS-33-HANDOFF.md。",
+        "sources": [],
+        "validUntil": null
+      },
+      "headlineTemplate": "收盤{close}，合理價{fairValue}，空間{upsidePct}",
+      "legacy": {
+        "headline": "漢唐本業改善、同窗情境空間2.41%（9/18），仍缺Q4具名事件。"
+      }
+    },
+    {
+      "id": 14,
+      "direction": "被動元件",
+      "status": "initial",
+      "representative": {
+        "code": "2327",
+        "name": "國巨"
+      },
+      "members": [
+        "2327"
+      ],
+      "factors": {
+        "轉": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "2026-12-09 離線盤點：本機有相關原件，但內容不足以判級（本人 W-A：公司整體占比不能代替同期間該業務出貨與營益拆分；rubric turnLevels 0＝只有既有業務景氣），原件也沒寫本件期限。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D14-轉。",
+          "sources": [],
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
+        },
+        "缺": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D14-缺。",
+          "sources": [],
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
+        },
+        "漲": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "2026-12-09 離線盤點：本機有相關原件，但內容不足以判級（RS-54 retainedGaps 前例：要具名同規格品項、價格基期與生效日），原件也沒寫本件期限。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D14-漲。",
+          "sources": [],
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
+        },
+        "財": {
+          "level": 1,
+          "reason": "2026Q2 operatingProfit=11748714000 元；2026Q3=14602894000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；2026-12-01 兩次重抓 2026Q3 合併財報都逾時未收全，補正狀態未核；會計政策、重編與合併範圍變動及獨立研究審查尚未完成；來源效期：本人 2026-12-06 F-A：R=2027-03-31（20 欄共用，含當日）；2026Q2 原件已核未載期限，依無期限例外視同 R；2026Q3 原件已核未載期限，依無期限例外視同 R；取最早者 2027-03-31（即 R）。R 之前讀到更正即停用，不倒填。",
+          "sources": [
+            {
+              "label": "MOPS 2327 2026Q2 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2327&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+              "validUntil": "2027-03-31"
+            },
+            {
+              "label": "MOPS 2327 2026Q3 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2327&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+              "validUntil": "2027-03-31"
+            }
+          ],
+          "observedAt": "2026-11-16",
+          "validUntil": "2027-03-31"
+        }
+      },
+      "valuation": {
+        "method": "none",
+        "comparable": false,
+        "quality": null,
+        "sources": [],
+        "validUntil": "2027-03-31",
+        "reason": "格式佔位：本人 2026-12-09 方向，本期不估；同窗 EPS 與可比倍數未重建，真資料補到即以新判斷包覆蓋。"
+      },
+      "catalyst": {
+        "event": null,
+        "dated": null,
+        "profitLink": null,
+        "reason": "截至 2026-12-01 本輪沒有 2027Q1 具名事件、日期或獲利連結的查核原件；旗標不能用空頁判 false，取證清單見 RS-33-HANDOFF.md。",
+        "sources": [],
+        "validUntil": null
+      },
+      "headlineTemplate": "收盤{close}，合理價{fairValue}，空間{upsidePct}",
+      "legacy": {
+        "headline": "國巨同窗情境估值空間-12.64%（9/18），仍缺具名Q4事件。"
+      }
+    },
+    {
+      "id": 15,
+      "direction": "藥品／CDMO",
+      "status": "initial",
+      "representative": {
+        "code": "6446",
+        "name": "藥華藥"
+      },
+      "members": [
+        "6446"
+      ],
+      "factors": {
+        "轉": {
+          "level": 0.5,
+          "gapStatus": "outlook",
+          "reason": "公司在加拿大及巴西申請 BESREMi 的 ET 新適應症。把同一產品延伸到原發性血小板過多症患者，兩地仍待審核。具名產品在這兩地有原 PV 適應症，新適應症拓展不同患者用途，尚無兩地核准、營收或營益結構證據。來源效期：原件未載期限，依本人 2026-12-09 D1 裁示視同最早重驗點 R=2027-03-31（含當日）；只及已取得原件，不替代缺件、不推算發布日。",
+          "sources": [
+            {
+              "label": "公開資訊觀測站（發行者公告） 6446-mops-20261111-1",
+              "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&firstin=true&step=2&off=1&year=115&month=11&seq_no=1&spoke_time=144037&spoke_date=20261111&co_id=6446&TYPEK=sii",
+              "date": "2026-11-11",
+              "validUntil": "2027-03-31"
+            },
+            {
+              "label": "公開資訊觀測站（發行者公告） 6446-mops-20261118-1",
+              "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&firstin=true&step=2&off=1&year=115&month=11&seq_no=1&spoke_time=224153&spoke_date=20261118&co_id=6446&TYPEK=sii",
+              "date": "2026-11-18",
+              "validUntil": "2027-03-31"
+            }
+          ],
+          "observedAt": "2026-11-18",
+          "validUntil": "2027-03-31"
+        },
+        "缺": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D15-缺。",
+          "sources": [],
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
+        },
+        "漲": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D15-漲。",
+          "sources": [],
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
+        },
+        "財": {
+          "level": 0,
+          "gapStatus": "opposing",
+          "reason": "2026Q2 operatingProfit=3155413000 元；2026Q3=3128958000 元；未增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動及獨立研究審查尚未完成；來源效期：本人 2026-12-06 F-A：R=2027-03-31（20 欄共用，含當日）；2026Q2 原件已核未載期限，依無期限例外視同 R；2026Q3 原件已核未載期限，依無期限例外視同 R；取最早者 2027-03-31（即 R）。R 之前讀到更正即停用，不倒填。",
+          "sources": [
+            {
+              "label": "MOPS 6446 2026Q2 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6446&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+              "validUntil": "2027-03-31"
+            },
+            {
+              "label": "MOPS 6446 2026Q3 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6446&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+              "validUntil": "2027-03-31"
+            }
+          ],
+          "observedAt": "2026-11-16",
+          "validUntil": "2027-03-31"
+        }
+      },
+      "valuation": {
+        "method": "none",
+        "comparable": false,
+        "quality": null,
+        "sources": [],
+        "validUntil": "2027-03-31",
+        "reason": "格式佔位：本人 2026-12-09 方向，本期不估；同窗 EPS 與可比倍數未重建，真資料補到即以新判斷包覆蓋。"
+      },
+      "catalyst": {
+        "event": null,
+        "dated": null,
+        "profitLink": null,
+        "reason": "截至 2026-12-01 本輪沒有 2027Q1 具名事件、日期或獲利連結的查核原件；旗標不能用空頁判 false，取證清單見 RS-33-HANDOFF.md。",
+        "sources": [],
+        "validUntil": null
+      },
+      "headlineTemplate": "收盤{close}，合理價{fairValue}，空間{upsidePct}",
+      "legacy": {
+        "headline": "藥華藥已有同窗研究模型：base估值低於9/18收盤價，Q4事件為公司預計11月中國ET取證。"
+      }
+    },
+    {
+      "id": 16,
+      "direction": "金融",
+      "status": "initial",
+      "representative": {
+        "code": "2883",
+        "name": "凱基金"
+      },
+      "members": [
+        "2883"
+      ],
+      "factors": {
+        "轉": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D16-轉。",
+          "sources": [],
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
+        },
+        "缺": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D16-缺。",
+          "sources": [],
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
+        },
+        "漲": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D16-漲。",
+          "sources": [],
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
+        },
+        "財": {
+          "level": 0,
+          "gapStatus": "opposing",
+          "reason": "金融業雙條件：2026Q2 淨收益 38453989000 元、本期淨利 16755995000 元；2026Q3 淨收益 29781104000 元、本期淨利 10492417000 元；兩者均未增加，不符獲利改善。會計政策、重編與合併範圍變動及獨立研究審查尚未完成；來源效期：本人 2026-12-06 F-A：R=2027-03-31（20 欄共用，含當日）；2026Q2 原件已核未載期限，依無期限例外視同 R；2026Q3 原件已核未載期限，依無期限例外視同 R；取最早者 2027-03-31（即 R）。R 之前讀到更正即停用，不倒填。",
+          "sources": [
+            {
+              "label": "MOPS 2883 2026Q2 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2883&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+              "validUntil": "2027-03-31"
+            },
+            {
+              "label": "MOPS 2883 2026Q3 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2883&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+              "validUntil": "2027-03-31"
+            }
+          ],
+          "observedAt": "2026-12-01",
+          "validUntil": "2027-03-31"
+        }
+      },
+      "valuation": {
+        "method": "none",
+        "comparable": false,
+        "quality": null,
+        "sources": [],
+        "validUntil": "2027-03-31",
+        "reason": "格式佔位：本人 2026-12-09 方向，本期不估；同窗 EPS 與可比倍數未重建，真資料補到即以新判斷包覆蓋。"
+      },
+      "catalyst": {
+        "event": null,
+        "dated": null,
+        "profitLink": null,
+        "reason": "截至 2026-12-01 本輪沒有 2027Q1 具名事件、日期或獲利連結的查核原件；旗標不能用空頁判 false，取證清單見 RS-33-HANDOFF.md。",
+        "sources": [],
+        "validUntil": null
+      },
+      "headlineTemplate": "收盤{close}，合理價{fairValue}，空間{upsidePct}",
+      "legacy": {
+        "headline": "兩項基金籌資計畫落在Q4窗口；先看募資進度，再看管理費與收益貢獻。"
+      }
+    },
+    {
+      "id": 17,
+      "direction": "資訊服務",
+      "status": "initial",
+      "representative": {
+        "code": "3029",
+        "name": "零壹"
+      },
+      "members": [
+        "3029"
+      ],
+      "factors": {
+        "轉": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D17-轉。",
+          "sources": [],
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
+        },
+        "缺": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D17-缺。",
+          "sources": [],
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
+        },
+        "漲": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D17-漲。",
+          "sources": [],
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
+        },
+        "財": {
+          "level": 1,
+          "reason": "2026Q2 operatingProfit=507284000 元；2026Q3=513358000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動及獨立研究審查尚未完成；來源效期：本人 2026-12-06 F-A：R=2027-03-31（20 欄共用，含當日）；2026Q2 原件已核未載期限，依無期限例外視同 R；2026Q3 原件已核未載期限，依無期限例外視同 R；取最早者 2027-03-31（即 R）。R 之前讀到更正即停用，不倒填。",
+          "sources": [
+            {
+              "label": "MOPS 3029 2026Q2 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3029&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+              "validUntil": "2027-03-31"
+            },
+            {
+              "label": "MOPS 3029 2026Q3 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3029&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+              "validUntil": "2027-03-31"
+            }
+          ],
+          "observedAt": "2026-11-16",
+          "validUntil": "2027-03-31"
+        }
+      },
+      "valuation": {
+        "method": "none",
+        "comparable": false,
+        "quality": null,
+        "sources": [],
+        "validUntil": "2027-03-31",
+        "reason": "格式佔位：本人 2026-12-09 方向，本期不估；同窗 EPS 與可比倍數未重建，真資料補到即以新判斷包覆蓋。"
+      },
+      "catalyst": {
+        "event": null,
+        "dated": null,
+        "profitLink": null,
+        "reason": "截至 2026-12-01 本輪沒有 2027Q1 具名事件、日期或獲利連結的查核原件；旗標不能用空頁判 false，取證清單見 RS-33-HANDOFF.md。",
+        "sources": [],
+        "validUntil": null
+      },
+      "headlineTemplate": "收盤{close}，合理價{fairValue}，空間{upsidePct}",
+      "legacy": {
+        "headline": "零壹同窗情境估值空間-0.59%（9/18），仍缺具名Q4事件。"
+      }
+    },
+    {
+      "id": 18,
+      "direction": "醫材／隱形眼鏡",
+      "status": "initial",
+      "representative": {
+        "code": "6782",
+        "name": "視陽"
+      },
+      "members": [
+        "6782"
+      ],
+      "factors": {
+        "轉": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "2026-12-09 離線盤點：本機有相關原件，但內容不足以判級（本人 W-A：公司整體占比不能代替同期間該業務出貨與營益拆分；rubric turnLevels 0＝只有既有業務景氣），原件也沒寫本件期限。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D18-轉。",
+          "sources": [],
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
+        },
+        "缺": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D18-缺。",
+          "sources": [],
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
+        },
+        "漲": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D18-漲。",
+          "sources": [],
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
+        },
+        "財": {
+          "level": 1,
+          "reason": "2026Q2 operatingProfit=379307000 元；2026Q3=400603000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動及獨立研究審查尚未完成；來源效期：本人 2026-12-06 F-A：R=2027-03-31（20 欄共用，含當日）；2026Q2 原件已核未載期限，依無期限例外視同 R；2026Q3 原件已核未載期限，依無期限例外視同 R；取最早者 2027-03-31（即 R）。R 之前讀到更正即停用，不倒填。",
+          "sources": [
+            {
+              "label": "MOPS 6782 2026Q2 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6782&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+              "validUntil": "2027-03-31"
+            },
+            {
+              "label": "MOPS 6782 2026Q3 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6782&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+              "validUntil": "2027-03-31"
+            }
+          ],
+          "observedAt": "2026-11-16",
+          "validUntil": "2027-03-31"
+        }
+      },
+      "valuation": {
+        "method": "none",
+        "comparable": false,
+        "quality": null,
+        "sources": [],
+        "validUntil": "2027-03-31",
+        "reason": "格式佔位：本人 2026-12-09 方向，本期不估；同窗 EPS 與可比倍數未重建，真資料補到即以新判斷包覆蓋。"
+      },
+      "catalyst": {
+        "event": null,
+        "dated": null,
+        "profitLink": null,
+        "reason": "截至 2026-12-01 本輪沒有 2027Q1 具名事件、日期或獲利連結的查核原件；旗標不能用空頁判 false，取證清單見 RS-33-HANDOFF.md。",
+        "sources": [],
+        "validUntil": null
+      },
+      "headlineTemplate": "收盤{close}，合理價{fairValue}，空間{upsidePct}",
+      "legacy": {
+        "headline": "營益率由28.11%升至29.92%；年度預估橋的既有敏感度未達40%。"
+      }
+    },
+    {
+      "id": 19,
+      "direction": "塑化",
+      "status": "scored",
+      "representative": {
+        "code": "1303",
+        "name": "南亞"
+      },
+      "members": [
+        "1303"
+      ],
+      "factors": {
+        "轉": {
+          "level": 1,
+          "reason": "公司 Q3 簡報：電子材料營收占比由 52.6% 升至 58.1%，電子材料營業利益季增；權益法投資收益另列。增加金額兩份公司簡報不同：2026-10-27 簡報標自結數 84.2 億元，2026-11-18 簡報 84.0 億元，兩個讀數都已各自獨立讀回，差異成因仍待對帳。兩份都支持結構已改變的轉因子 1，本包不選定金額。",
+          "sources": [
+            {
+              "label": "RS-52 原件 1303 轉",
+              "url": "https://www.npc.com.tw/npcfile/public/report/premat/20261027091430748.pdf",
+              "validUntil": "2026-11-24"
+            }
+          ],
+          "observedAt": "2026-11-21",
+          "validUntil": "2026-11-24"
+        },
+        "缺": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "2026-12-09 離線盤點：本機有相關原件，但內容不足以判級（RS-54 retainedGaps 前例：供給或產能數字要對上同規格未交量、訂單或交期），原件也沒寫本件期限。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D19-缺。",
+          "sources": [],
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
+        },
+        "漲": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "2026-12-09 離線盤點：本機有相關原件，但內容不足以判級（RS-54 retainedGaps 前例：要具名同規格品項、價格基期與生效日），原件也沒寫本件期限。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D19-漲。",
+          "sources": [],
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
+        },
+        "財": {
+          "level": 1,
+          "reason": "2026Q2 operatingProfit=11357281000 元；2026Q3=18291183000 元；增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動及獨立研究審查尚未完成；來源效期：本人 2026-12-06 F-A：R=2027-03-31（20 欄共用，含當日）；2026Q2 原件已核未載期限，依無期限例外視同 R；2026Q3 原件已核未載期限，依無期限例外視同 R；取最早者 2027-03-31（即 R）。R 之前讀到更正即停用，不倒填。",
+          "sources": [
+            {
+              "label": "MOPS 1303 2026Q2 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=1303&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+              "validUntil": "2027-03-31"
+            },
+            {
+              "label": "MOPS 1303 2026Q3 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=1303&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+              "validUntil": "2027-03-31"
+            }
+          ],
+          "observedAt": "2026-11-16",
+          "validUntil": "2027-03-31"
+        }
+      },
+      "valuation": {
+        "method": "none",
+        "comparable": false,
+        "quality": null,
+        "sources": [],
+        "validUntil": "2027-03-31",
+        "legacyBasis": "RS-52 撤回南亞舊持平情境：Q3 合併營收輸入 917.75 億元與核閱報表 955.97 億元不符，舊 EPS、倍數與合理價不再作為候選估值；歷史原文只留在 directions-diff.json 的 from。",
+        "reason": "本期不估：本人 2026-12-03（星期四）22:1x（台北，HA 代問）就 O6 選 1B。RS-52 已撤回舊持平情境（Q3 合併營收輸入與核閱報表不符），本輪也沒有重建完成的 EPS 窗口、歸母獲利、股數與可比倍數，所以不提供合理價；這不是零元估值。之後有新證據，可再提新估值。效期 2027-03-31 依本人 2026-12-09 D3a 裁示，是本期不估的重查點，不是估值主張。"
+      },
+      "catalyst": {
+        "event": true,
+        "dated": false,
+        "profitLink": false,
+        "window": {
+          "end": "2027-01-31",
+          "start": "2027-01-01"
+        },
+        "reason": "美國軟質膠布擴建計畫列 2027 年 1 月預計投產，年產能增加 1.4 萬噸。原件只給月份，未揭露該項出貨量、售價、認列或獲利傳導，本版不給日期及獲利加分。",
+        "sources": [
+          {
+            "label": "南亞塑膠 1303-nanya-expansion",
+            "url": "https://www.npc.com.tw/npcfile/public/report/premat/20261118164058210.pdf",
+            "validUntil": "2026-12-31"
+          }
+        ],
+        "validUntil": "2026-12-31"
+      },
+      "headlineTemplate": "收盤{close}，合理價{fairValue}，空間{upsidePct}",
+      "legacy": {
+        "headline": "電子材料升級、Q2獲利改善；10月離型膜與軟質膠布計畫投產。"
+      }
+    },
+    {
+      "id": 20,
+      "direction": "低軌衛星",
+      "status": "initial",
+      "representative": {
+        "code": "3491",
+        "name": "昇達科"
+      },
+      "members": [
+        "3491"
+      ],
+      "factors": {
+        "轉": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "2026-12-09 離線盤點：本機有相關原件，但內容不足以判級（本人 W-A：公司整體占比不能代替同期間該業務出貨與營益拆分；rubric turnLevels 0＝只有既有業務景氣），原件也沒寫本件期限。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D20-轉。",
+          "sources": [],
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
+        },
+        "缺": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D20-缺。",
+          "sources": [],
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
+        },
+        "漲": {
+          "level": 0,
+          "gapStatus": "pending",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D20-漲。",
+          "sources": [],
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
+        },
+        "財": {
+          "level": 0,
+          "gapStatus": "opposing",
+          "reason": "2026Q2 operatingProfit=241443000 元；2026Q3=195445000 元；未增加，按合併單季報值暫提此級別。營益率／EPS 逐欄見 financial-inputs.json；會計政策、重編與合併範圍變動及獨立研究審查尚未完成；來源效期：本人 2026-12-06 F-A：R=2027-03-31（20 欄共用，含當日）；2026Q2 原件已核未載期限，依無期限例外視同 R；2026Q3 原件已核未載期限，依無期限例外視同 R；取最早者 2027-03-31（即 R）。R 之前讀到更正即停用，不倒填。",
+          "sources": [
+            {
+              "label": "MOPS 3491 2026Q2 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3491&SYEAR=2026&SSEASON=2&REPORT_ID=C",
+              "validUntil": "2027-03-31"
+            },
+            {
+              "label": "MOPS 3491 2026Q3 合併財報單季欄",
+              "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3491&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+              "validUntil": "2027-03-31"
+            }
+          ],
+          "observedAt": "2026-11-16",
+          "validUntil": "2027-03-31"
+        }
+      },
+      "valuation": {
+        "method": "none",
+        "comparable": false,
+        "quality": null,
+        "sources": [],
+        "validUntil": "2027-03-31",
+        "legacyBasis": "同窗估值重估中。舊563.32元保留為歷史情境；Q3、Q4收入假設已更新。沿用舊2027H1假設與35倍時，敏感度仍低於2026-09-18(Fri)收盤1,565元；併購後歸母獲利、稀釋股數及2027H1尚待重建。",
+        "reason": "沿用原 method=none；本輪沒有重建 EPS／BVPS 或同窗倍數的原件，不臨造估值。效期 2027-03-31 依本人 2026-12-09 D3a 裁示，是本期不估的重查點，不是估值主張；比照 1B 原文，之後有新證據可再提估值。"
+      },
+      "catalyst": {
+        "event": null,
+        "dated": null,
+        "profitLink": null,
+        "reason": "截至 2026-12-01 本輪沒有 2027Q1 具名事件、日期或獲利連結的查核原件；旗標不能用空頁判 false，取證清單見 RS-33-HANDOFF.md。",
+        "sources": [],
+        "validUntil": null
+      },
+      "headlineTemplate": "收盤{close}，合理價{fairValue}，空間{upsidePct}",
+      "legacy": {
+        "headline": "低軌衛星新單重啟；現價仍高於35倍研究情境，歸母估值待補。"
+      }
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "schema": "rs.rs33-owner-rulings/v1",
+  "date": "2026-12-09",
+  "decidedAtTaipei": "2026-12-09（星期三）21:0x",
+  "precision": "只到十分鐘位；沒有準確分鐘、秒或裁決 ID",
+  "timeNote": "21:0x 照轉述原文；轉述檔建立時間是 2026-12-09 20:42:10 +08:00，早於 21:00，兩者不一致，RS-33 不自行更正，待 HA 確認",
+  "channel": "本人在 HA 對話逐題選；HA 用 hc 轉給 t9，t9 寫成 Herdr 任務 JSM-13 的 brief",
+  "ownerWordsVerbatim": false,
+  "wordsBoundary": "下列逐題原意是 brief 第 3–8 行的轉述，不是本人逐字原話；只有「不然就留給正式環境去補齊資料」一句標為本人原話",
+  "source": {
+    "path": "/Volumes/JCV-Projects/tools/briefs/jcv-self-media-RS-33-owner-D1-D2-D3a-20261209.md",
+    "lines": "3-8",
+    "sha256AtRead": "ab31e0405638d04facdfc7e006b2f18c6e76c177d9b710abf6093710cd19a8ed",
+    "note": "repo 外檔案；SHA 是 RS-33 本次讀取時的值"
+  },
+  "optionsDoc": {
+    "path": "/Volumes/JCV-Projects/tools/briefs/receipts/jcv-self-media-RS33-offline-fill-20261209/decisions/RS-33-DECISIONS-20261209.md",
+    "sha256AtRead": "573e3e445010ddbed00cff0488199ab14857f65b5b944104fca99f4c1a48d7c9",
+    "note": "12/09 待決清單 D1–D8 的 A／B 選項原文；每題範圍以這份為準"
+  },
+  "overall": "薄續期、2027-01-04 照發",
+  "checkDate": "2026-12-09",
+  "earliestRecheck": "2027-03-31",
+  "rulings": [
+    {
+      "id": "RS33-OR-20261209-D1",
+      "item": "D1 無期限例外放寬到非財因子",
+      "choice": "B",
+      "ownerIntent": "無期限例外放寬到「已取得、原件未載期限」的非財來源，效期視同 R＝2027-03-31",
+      "optionText": "放寬到「已取得、原件未載期限」的非財來源，來源到期日視同 R=2027-03-31；只及已取得原件，不替代缺件、不推算發布日",
+      "validUntil": "2027-03-31",
+      "scope": {
+        "cells": [
+          {
+            "pointer": "/directions/3/factors/轉",
+            "code": "2344"
+          },
+          {
+            "pointer": "/directions/6/factors/轉",
+            "code": "3661"
+          },
+          {
+            "pointer": "/directions/14/factors/轉",
+            "code": "6446"
+          }
+        ],
+        "excluded": [
+          {
+            "pointer": "/directions/0/factors/轉",
+            "code": "3231",
+            "why": "本人 2026-12-06 W-A 停用（缺 S2、S3）；R1（3231 轉寫重看日）這輪未裁，validUntil 維持 null"
+          }
+        ]
+      }
+    },
+    {
+      "id": "RS33-OR-20261209-D2",
+      "item": "D2 沒有原件的未知格，觀測日與效期",
+      "choice": "B",
+      "ownerIntent": "52 格未知（level 0＋gapStatus 未知標記）觀測日寫 2026-12-09（離線盤點查核日），效期寫 2027-03-31（重查點，不是效期主張）",
+      "optionText": "observedAt 寫離線盤點日 2026-12-09（查無可用原件的查核日），validUntil 寫 R=2027-03-31（最早重驗點，不是效期主張）；只限盤點表列名的 52 格",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "scope": {
+        "inventory": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-offline-inventory.json",
+        "inventorySha256": "296985b0ee1d2e1cea0e24845a345eda65eb3a8428731d35392799718f9ccafb",
+        "field": "sentinelPointers",
+        "count": 52,
+        "keep": "level 0、gapStatus 未知標記、sources 空陣列不變"
+      }
+    },
+    {
+      "id": "RS33-OR-20261209-D3a",
+      "item": "D3a 兩欄本期不估（none）的效期",
+      "choice": "B",
+      "ownerIntent": "1303、3491 本期不估（method none），效期 2027-03-31",
+      "optionText": "validUntil 寫 R=2027-03-31，當作「本期不估」的重驗點；之後有新證據可再提估值（1B 原文）",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "scope": {
+        "cells": [
+          {
+            "pointer": "/directions/18/valuation",
+            "code": "1303",
+            "basis": "本人 2026-12-03 O6 選 1B"
+          },
+          {
+            "pointer": "/directions/19/valuation",
+            "code": "3491",
+            "basis": "沿用原 method none"
+          }
+        ],
+        "rule": "只限 method 已是 none 的估值；不改其他 18 欄估值方法"
+      }
+    }
+  ],
+  "notRuled": {
+    "ownerWords": "不然就留給正式環境去補齊資料",
+    "handling": "本輪不套、不做任何離線佔位：不改 none、不判 false、不改寫未完成標記用語、不改過期組；維持 0f6b837 的樣子，交正式環境補資料",
+    "items": [
+      {
+        "item": "D3b",
+        "what": "18 欄估值本期改 none"
+      },
+      {
+        "item": "D4",
+        "what": "19 欄催化查核後判 false"
+      },
+      {
+        "item": "D5",
+        "what": "20 個標題刪佔位字"
+      },
+      {
+        "item": "D6",
+        "what": "financial-inputs 158 欄改寫狀態與效期理由"
+      },
+      {
+        "item": "D7",
+        "what": "已過期的 5 組"
+      },
+      {
+        "item": "D8",
+        "what": "上網批次"
+      },
+      {
+        "item": "R1",
+        "what": "3231 緯創轉寫重看日"
+      },
+      {
+        "item": "R2",
+        "what": "2344 華邦電轉改寫理由用語"
+      },
+      {
+        "item": "R3",
+        "what": "2882／2883 BVPS 口徑改寫說法"
+      }
+    ]
+  },
+  "p4Registered": false,
+  "recordedBy": "t1fs／claude-opus-5.5（RS-33 執行者，不是審查者）"
+}

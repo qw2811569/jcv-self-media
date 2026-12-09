@@ -1,0 +1,1691 @@
+{
+  "schema": "rs.rs33-merge-log/v1",
+  "bundleId": "2026-12-01-rs33-2027q1-renewal-01",
+  "asOf": "2026-12-01",
+  "inputs": {
+    "offlineInventory": {
+      "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-offline-inventory.json",
+      "sha256": "296985b0ee1d2e1cea0e24845a345eda65eb3a8428731d35392799718f9ccafb",
+      "bytes": 240261
+    },
+    "ownerRulings1209": {
+      "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+      "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+      "bytes": 5574
+    },
+    "ownerDirection1209": {
+      "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-placeholder-direction.json",
+      "sha256": "1d5a35cbf2450ad3c71327c70f29dba40a50d4290cc48f2415ef7c1fc4d1091d",
+      "bytes": 7741
+    },
+    "pass1Manifest": {
+      "path": "research/docs/imap/2027-renewal/rs32/bytes/2026-11-16-financial-pass1/manifest.json",
+      "sha256": "9ae229ed7c61ed552f2ef2bef5472bc745dc1af10d77379107a9ae4c6d490cb1",
+      "bytes": 4098
+    },
+    "r2Readings": {
+      "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-01-rs33-r2-readings.json",
+      "sha256": "37177fac6143d3a87ec4916be492fe0b56d425f12bba6f381a85b105bde259fd",
+      "bytes": 15808
+    },
+    "r3Readings": {
+      "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-01-rs33-r3-readings.json",
+      "sha256": "6a199a36d762c2ed05cdd3793534fd0ae6e88ec0cd03c7661ac3abd362ff0c5e",
+      "bytes": 1760
+    },
+    "finOriginalsReadback": {
+      "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-financial-originals-readback.json",
+      "sha256": "2d689eba3a31d1ad099bbf75e2c6c0b817e6515de077d997712e0ded87a66242",
+      "bytes": 100470
+    },
+    "rs52": {
+      "path": "research/docs/imap/expired-evidence/rs52/disposition.json",
+      "sha256": "e3ccc70a03bc76378a0fe19a685fec4b2f12713b2bc8df8f840a82cc7436b19c",
+      "bytes": 65748
+    },
+    "rs54": {
+      "path": "research/docs/imap/rotation/rs54/v2/field-evidence.json",
+      "sha256": "4d0037d0dea972d9ac9d81cba19547ee6dc5aac3f37a543dab3b750c2b173079",
+      "bytes": 766082
+    },
+    "rs55": {
+      "path": "research/docs/imap/rotation/rs55/field-review.json",
+      "sha256": "c0faf0ab2fbbd0ee6c75b01f9e09d219bfad96973c0ffb2cd8543422e1f74765",
+      "bytes": 69098
+    },
+    "p4BasedOn": {
+      "commit": "40628ac954ebaa8eb59998205f5b9aa6d8d666a8",
+      "path": "lecture/新手投資講座/industry-map/research/judgment/2026-10-09-c.json",
+      "sha256": "52f78cfe2105177691e7e1c4b1fed60dd1893e2ed7bcca95fd253ca0ef6c4c9c",
+      "bytes": 135950
+    }
+  },
+  "merged": [
+    {
+      "pointer": "/directions/0/factors/轉",
+      "code": "3231",
+      "source": "RS-54 v2",
+      "rs55": "verified",
+      "gapStatusProposal": "pending"
+    },
+    {
+      "pointer": "/directions/3/factors/轉",
+      "code": "2344",
+      "source": "RS-54 v2",
+      "rs55": "verified",
+      "gapStatusProposal": "outlook"
+    },
+    {
+      "pointer": "/directions/3/factors/缺",
+      "code": "2344",
+      "source": "RS-52 update",
+      "rs55": "contradicted"
+    },
+    {
+      "pointer": "/directions/3/factors/漲",
+      "code": "2344",
+      "source": "RS-52 update",
+      "rs55": "verified"
+    },
+    {
+      "pointer": "/directions/6/factors/轉",
+      "code": "3661",
+      "source": "RS-54 v2",
+      "rs55": "verified",
+      "gapStatusProposal": "pending"
+    },
+    {
+      "pointer": "/directions/8/factors/轉",
+      "code": "1560",
+      "source": "RS-54 v2",
+      "rs55": "contradicted",
+      "gapStatusProposal": "pending"
+    },
+    {
+      "pointer": "/directions/14/factors/轉",
+      "code": "6446",
+      "source": "RS-54 v2",
+      "rs55": "verified",
+      "gapStatusProposal": "outlook"
+    },
+    {
+      "pointer": "/directions/15/factors/財",
+      "code": "2883",
+      "source": "RS-33 r2 MOPS 2026Q3（2026-12-01 取得）"
+    },
+    {
+      "pointer": "/directions/18/factors/轉",
+      "code": "1303",
+      "source": "RS-52 update",
+      "rs55": "not-reviewed-rs55-checked-a-different-original"
+    },
+    {
+      "pointer": "/directions/18/valuation",
+      "code": "1303",
+      "source": "RS-52 withdraw ×2（valuation、valuation.eps）＋本人 O6 1B"
+    },
+    {
+      "pointer": "/directions/18/catalyst",
+      "code": "1303",
+      "source": "RS-54 v2",
+      "rs55": "verified"
+    }
+  ],
+  "ownerRulingsApplied": [
+    {
+      "pointer": "/directions/18/valuation",
+      "code": "1303",
+      "item": "O6 南亞（1303）估值選項",
+      "choice": "1B",
+      "ruling": "南亞（1303）本期不估（none）",
+      "decidedAtTaipei": "2026-12-03（星期四）22:1x",
+      "precision": "只到十分鐘位；沒有準確分鐘、秒或裁決 ID",
+      "channel": "HA 在本人對話代問，回傳原選項「1B、2A」",
+      "source": {
+        "path": "/Volumes/JCV-Projects/tools/prod-requests/jcv-self-media-open-pr-20261203.md",
+        "heading": "## 本人裁示｜#116 兩題（12/3 22:1x，HA 代問）",
+        "lines": "25-27",
+        "sha256AtRead": "6e1986360a754fc3462c3c889c398442db4f5691f2106cae4010d290d991df6d",
+        "note": "repo 外檔案，HA 之後可能再追加；SHA 是 RS-33 本次讀取時的值"
+      },
+      "notCovered": [
+        "全包 rubric.ownerRuling／adopted",
+        "R9",
+        "Q7-B exact 綁定",
+        "#116 合併、交 P4、啟用續期"
+      ]
+    },
+    {
+      "pointer": "/directions/0/factors/轉",
+      "code": "3231",
+      "result": "disabled-kept-0.5-validUntil-null",
+      "id": "RS33-OR-20261206-1",
+      "item": "3231 緯創 /factors/轉",
+      "choice": "W-A",
+      "decidedAtTaipei": "2026-12-06（星期日）03:5x",
+      "source": {
+        "path": "/Volumes/JCV-Projects/tools/prod-requests/jcv-self-media-RS-33-HA-message.md",
+        "heading": "## 本人裁示（2026-12-06 03:5x 台北，HA 對話選項，本人親選）",
+        "lines": "56-72",
+        "sha256AtRead": "f837954a0929eca8795885b4e9a0d3cfb655c14d8ed54e7b23c508de1ad15137",
+        "note": "repo 外檔案，HA 之後可能再追加；SHA 是 RS-33 本次讀取時的值"
+      },
+      "record": "research/docs/imap/2027-renewal/rs32/decisions/2026-12-06-owner-rulings.jsonl"
+    },
+    {
+      "pointers": "/directions/0..19/factors/財",
+      "result": [
+        {
+          "pointer": "/directions/0/factors/財",
+          "code": "3231",
+          "validUntil": "2027-03-31",
+          "problems": []
+        },
+        {
+          "pointer": "/directions/1/factors/財",
+          "code": "2345",
+          "validUntil": "2027-03-31",
+          "problems": []
+        },
+        {
+          "pointer": "/directions/2/factors/財",
+          "code": "3017",
+          "validUntil": "2027-03-31",
+          "problems": []
+        },
+        {
+          "pointer": "/directions/3/factors/財",
+          "code": "2344",
+          "validUntil": "2027-03-31",
+          "problems": []
+        },
+        {
+          "pointer": "/directions/4/factors/財",
+          "code": "6213",
+          "validUntil": "2027-03-31",
+          "problems": []
+        },
+        {
+          "pointer": "/directions/5/factors/財",
+          "code": "6442",
+          "validUntil": "2027-03-31",
+          "problems": []
+        },
+        {
+          "pointer": "/directions/6/factors/財",
+          "code": "3661",
+          "validUntil": "2027-03-31",
+          "problems": []
+        },
+        {
+          "pointer": "/directions/7/factors/財",
+          "code": "6781",
+          "validUntil": "2027-03-31",
+          "problems": []
+        },
+        {
+          "pointer": "/directions/8/factors/財",
+          "code": "1560",
+          "validUntil": "2027-03-31",
+          "problems": []
+        },
+        {
+          "pointer": "/directions/9/factors/財",
+          "code": "2330",
+          "validUntil": "2027-03-31",
+          "problems": []
+        },
+        {
+          "pointer": "/directions/10/factors/財",
+          "code": "3037",
+          "validUntil": "2027-03-31",
+          "problems": []
+        },
+        {
+          "pointer": "/directions/11/factors/財",
+          "code": "1519",
+          "validUntil": "2027-03-31",
+          "problems": []
+        },
+        {
+          "pointer": "/directions/12/factors/財",
+          "code": "2404",
+          "validUntil": "2027-03-31",
+          "problems": []
+        },
+        {
+          "pointer": "/directions/13/factors/財",
+          "code": "2327",
+          "validUntil": "2027-03-31",
+          "problems": []
+        },
+        {
+          "pointer": "/directions/14/factors/財",
+          "code": "6446",
+          "validUntil": "2027-03-31",
+          "problems": []
+        },
+        {
+          "pointer": "/directions/15/factors/財",
+          "code": "2883",
+          "validUntil": "2027-03-31",
+          "problems": []
+        },
+        {
+          "pointer": "/directions/16/factors/財",
+          "code": "3029",
+          "validUntil": "2027-03-31",
+          "problems": []
+        },
+        {
+          "pointer": "/directions/17/factors/財",
+          "code": "6782",
+          "validUntil": "2027-03-31",
+          "problems": []
+        },
+        {
+          "pointer": "/directions/18/factors/財",
+          "code": "1303",
+          "validUntil": "2027-03-31",
+          "problems": []
+        },
+        {
+          "pointer": "/directions/19/factors/財",
+          "code": "3491",
+          "validUntil": "2027-03-31",
+          "problems": []
+        }
+      ],
+      "id": "RS33-OR-20261206-2",
+      "item": "原 20 方向 /factors/財",
+      "choice": "F-A",
+      "earliestRecheck": "2027-03-31",
+      "inclusive": true,
+      "decidedAtTaipei": "2026-12-06（星期日）03:5x",
+      "source": {
+        "path": "/Volumes/JCV-Projects/tools/prod-requests/jcv-self-media-RS-33-HA-message.md",
+        "heading": "## 本人裁示（2026-12-06 03:5x 台北，HA 對話選項，本人親選）",
+        "lines": "56-72",
+        "sha256AtRead": "f837954a0929eca8795885b4e9a0d3cfb655c14d8ed54e7b23c508de1ad15137",
+        "note": "repo 外檔案，HA 之後可能再追加；SHA 是 RS-33 本次讀取時的值"
+      },
+      "record": "research/docs/imap/2027-renewal/rs32/decisions/2026-12-06-owner-rulings.jsonl"
+    },
+    {
+      "id": "RS33-OR-20261206-3",
+      "item": "已取原件本身沒寫期限的來源",
+      "choice": "准：來源到期日視同最早重驗點 R",
+      "decidedAtTaipei": "2026-12-06（星期日）03:5x",
+      "source": {
+        "path": "/Volumes/JCV-Projects/tools/prod-requests/jcv-self-media-RS-33-HA-message.md",
+        "heading": "## 本人裁示（2026-12-06 03:5x 台北，HA 對話選項，本人親選）",
+        "lines": "56-72",
+        "sha256AtRead": "f837954a0929eca8795885b4e9a0d3cfb655c14d8ed54e7b23c508de1ad15137",
+        "note": "repo 外檔案，HA 之後可能再追加；SHA 是 RS-33 本次讀取時的值"
+      },
+      "record": "research/docs/imap/2027-renewal/rs32/decisions/2026-12-06-owner-rulings.jsonl",
+      "appliedHere": "只用在原 20 方向 /factors/財 的必要來源；不外推到其他欄位"
+    },
+    {
+      "pointers": [
+        "/directions/14/factors/轉",
+        "/directions/3/factors/轉",
+        "/directions/6/factors/轉"
+      ],
+      "validUntil": "2027-03-31",
+      "excluded": [
+        {
+          "pointer": "/directions/0/factors/轉",
+          "code": "3231",
+          "why": "本人 2026-12-06 W-A 停用（缺 S2、S3）；R1（3231 轉寫重看日）這輪未裁，validUntil 維持 null"
+        }
+      ],
+      "id": "RS33-OR-20261209-D1",
+      "item": "D1 無期限例外放寬到非財因子",
+      "choice": "B",
+      "decidedAtTaipei": "2026-12-09（星期三）21:0x",
+      "record": {
+        "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+        "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+        "bytes": 5574
+      }
+    },
+    {
+      "pointers": "offlineUnknown.cells",
+      "count": 52,
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "id": "RS33-OR-20261209-D2",
+      "item": "D2 沒有原件的未知格，觀測日與效期",
+      "choice": "B",
+      "decidedAtTaipei": "2026-12-09（星期三）21:0x",
+      "record": {
+        "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+        "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+        "bytes": 5574
+      }
+    },
+    {
+      "pointers": [
+        "/directions/18/valuation",
+        "/directions/19/valuation"
+      ],
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "id": "RS33-OR-20261209-D3a",
+      "item": "D3a 兩欄本期不估（none）的效期",
+      "choice": "B",
+      "decidedAtTaipei": "2026-12-09（星期三）21:0x",
+      "record": {
+        "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+        "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+        "bytes": 5574
+      }
+    }
+  ],
+  "ownerDirection1209": {
+    "relayedAtTaipei": "2026-12-09（星期三）21:0x",
+    "condition": {
+      "text": "本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效",
+      "deadlineTaipei": "2026-12-11T12:00:00+08:00",
+      "untilThen": "本分支只備妥、不合併，也不併進 #116 的 task/33-renewal-bytes；期限後由助理 t9 決定要不要併"
+    },
+    "role": "格式佔位，不是研究結論；真資料補到即以新判斷包覆蓋",
+    "record": {
+      "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-placeholder-direction.json",
+      "sha256": "1d5a35cbf2450ad3c71327c70f29dba40a50d4290cc48f2415ef7c1fc4d1091d",
+      "bytes": 7741
+    },
+    "applied": [
+      {
+        "pointers": [
+          "/directions/0/valuation",
+          "/directions/1/valuation",
+          "/directions/10/valuation",
+          "/directions/11/valuation",
+          "/directions/12/valuation",
+          "/directions/13/valuation",
+          "/directions/14/valuation",
+          "/directions/15/valuation",
+          "/directions/16/valuation",
+          "/directions/17/valuation",
+          "/directions/2/valuation",
+          "/directions/3/valuation",
+          "/directions/4/valuation",
+          "/directions/5/valuation",
+          "/directions/6/valuation",
+          "/directions/7/valuation",
+          "/directions/8/valuation",
+          "/directions/9/valuation"
+        ],
+        "observedAt": "2026-12-09",
+        "validUntil": "2027-03-31",
+        "id": "RS33-OD-20261209-D3b",
+        "item": "D3b 18 欄估值本期改 none",
+        "choice": "B",
+        "relayedAtTaipei": "2026-12-09（星期三）21:0x",
+        "condition": "本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效",
+        "role": "格式佔位，不是研究結論；真資料補到即以新判斷包覆蓋",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-placeholder-direction.json",
+          "sha256": "1d5a35cbf2450ad3c71327c70f29dba40a50d4290cc48f2415ef7c1fc4d1091d",
+          "bytes": 7741
+        }
+      },
+      {
+        "pointers": [
+          "/directions/0/headlineTemplate",
+          "/directions/1/headlineTemplate",
+          "/directions/10/headlineTemplate",
+          "/directions/11/headlineTemplate",
+          "/directions/12/headlineTemplate",
+          "/directions/13/headlineTemplate",
+          "/directions/14/headlineTemplate",
+          "/directions/15/headlineTemplate",
+          "/directions/16/headlineTemplate",
+          "/directions/17/headlineTemplate",
+          "/directions/18/headlineTemplate",
+          "/directions/19/headlineTemplate",
+          "/directions/2/headlineTemplate",
+          "/directions/3/headlineTemplate",
+          "/directions/4/headlineTemplate",
+          "/directions/5/headlineTemplate",
+          "/directions/6/headlineTemplate",
+          "/directions/7/headlineTemplate",
+          "/directions/8/headlineTemplate",
+          "/directions/9/headlineTemplate"
+        ],
+        "id": "RS33-OD-20261209-D5",
+        "item": "D5 20 個標題的佔位字",
+        "choice": "B",
+        "relayedAtTaipei": "2026-12-09（星期三）21:0x",
+        "condition": "本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效",
+        "role": "格式佔位，不是研究結論；真資料補到即以新判斷包覆蓋",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-placeholder-direction.json",
+          "sha256": "1d5a35cbf2450ad3c71327c70f29dba40a50d4290cc48f2415ef7c1fc4d1091d",
+          "bytes": 7741
+        }
+      },
+      {
+        "fields": 158,
+        "validUntil": null,
+        "recheck": "2027-03-31",
+        "statusCounts": {
+          "EXTRACTED_2026-11-16_POST1130_REFETCH_INCOMPLETE_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY": 4,
+          "EXTRACTED_2026-11-16_POST1130_REFETCH_NOT_COMPARED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY": 1,
+          "EXTRACTED_2026-11-16_POST1130_REFETCH_NOT_DONE_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY": 14,
+          "EXTRACTED_2026-11-16_POST1130_REFETCH_SAME_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY": 3,
+          "EXTRACTED_2026-11-16_SINGLE_QUARTER_CHECKED_VALIDITY_NOT_SET_REVIEW_NOT_DONE_RECHECK_2027-03-31_OWNER_DIRECTION_20261209_D6_FORMAT_ONLY": 136
+        },
+        "id": "RS33-OD-20261209-D6",
+        "item": "D6 financial-inputs 158 欄的狀態與效期理由",
+        "choice": "B",
+        "relayedAtTaipei": "2026-12-09（星期三）21:0x",
+        "condition": "本人 2026-12-11（星期五）12:00（台北）前沒改方向才生效",
+        "role": "格式佔位，不是研究結論；真資料補到即以新判斷包覆蓋",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-placeholder-direction.json",
+          "sha256": "1d5a35cbf2450ad3c71327c70f29dba40a50d4290cc48f2415ef7c1fc4d1091d",
+          "bytes": 7741
+        }
+      }
+    ],
+    "notApplied": [
+      {
+        "item": "D4",
+        "what": "19 欄催化查核後判 false",
+        "handling": "要上網，等本人明示才做；本包不碰催化"
+      },
+      {
+        "item": "D7",
+        "what": "已過期的 5 組",
+        "choice": "A",
+        "handling": "照建議 A 不動，等上網重驗"
+      },
+      {
+        "item": "D8",
+        "what": "上網批次",
+        "handling": "要上網，等本人明示才做"
+      },
+      {
+        "item": "R1",
+        "what": "3231 緯創轉寫重看日",
+        "handling": "本人沒裁，不動"
+      },
+      {
+        "item": "R2",
+        "what": "2344 華邦電轉 RS-54 原文理由用語",
+        "handling": "本人沒裁，不動"
+      },
+      {
+        "item": "R3",
+        "what": "2882／2883 BVPS 口徑（M1）",
+        "handling": "本人沒裁，不動"
+      }
+    ]
+  },
+  "ownerNotRuled1209": {
+    "items": [
+      "D4",
+      "D7",
+      "D8",
+      "R1",
+      "R2",
+      "R3"
+    ],
+    "handling": "本輪不套、不做任何離線佔位：不改 none、不判 false、不改寫未完成標記用語、不改過期組；維持 0f6b837 的樣子，交正式環境補資料",
+    "record": {
+      "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+      "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+      "bytes": 5574
+    },
+    "note": "D3b、D5、D6 改由 ownerDirection1209（條件生效的格式佔位）處理；其餘照 12/09 裁示紀錄"
+  },
+  "rs52Counts": {
+    "update": 3,
+    "withdraw": 2,
+    "awaitSource": 113
+  },
+  "rs52AwaitSource": [
+    {
+      "directionId": 1,
+      "code": "3231",
+      "field": "factors.漲",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 1,
+      "code": "3231",
+      "field": "factors.缺",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 1,
+      "code": "3231",
+      "field": "factors.財",
+      "disposition": "await_source",
+      "rs33Status": "RS32_Q2_Q3_EXTRACTED_2026-11-16_RS52_Q1Q2_RECHECK_NOT_DONE"
+    },
+    {
+      "directionId": 1,
+      "code": "3231",
+      "field": "factors.轉",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 1,
+      "code": "3231",
+      "field": "valuation",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 1,
+      "code": "3231",
+      "field": "valuation.eps",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 2,
+      "code": "2345",
+      "field": "factors.漲",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 2,
+      "code": "2345",
+      "field": "factors.缺",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 2,
+      "code": "2345",
+      "field": "factors.財",
+      "disposition": "await_source",
+      "rs33Status": "RS32_Q2_Q3_EXTRACTED_2026-11-16_RS52_Q1Q2_RECHECK_NOT_DONE"
+    },
+    {
+      "directionId": 2,
+      "code": "2345",
+      "field": "factors.轉",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 2,
+      "code": "2345",
+      "field": "valuation",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 2,
+      "code": "2345",
+      "field": "valuation.eps",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 3,
+      "code": "3017",
+      "field": "factors.漲",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 3,
+      "code": "3017",
+      "field": "factors.缺",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 3,
+      "code": "3017",
+      "field": "factors.財",
+      "disposition": "await_source",
+      "rs33Status": "RS32_Q2_Q3_EXTRACTED_2026-11-16_RS52_Q1Q2_RECHECK_NOT_DONE"
+    },
+    {
+      "directionId": 3,
+      "code": "3017",
+      "field": "factors.轉",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 3,
+      "code": "3017",
+      "field": "valuation",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 3,
+      "code": "3017",
+      "field": "valuation.eps",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 4,
+      "code": "2344",
+      "field": "factors.財",
+      "disposition": "await_source",
+      "rs33Status": "RS32_Q2_Q3_EXTRACTED_2026-11-16_RS52_Q1Q2_RECHECK_NOT_DONE"
+    },
+    {
+      "directionId": 4,
+      "code": "2344",
+      "field": "factors.轉",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 4,
+      "code": "2344",
+      "field": "valuation",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 4,
+      "code": "2344",
+      "field": "valuation.eps",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 5,
+      "code": "6213",
+      "field": "factors.漲",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 5,
+      "code": "6213",
+      "field": "factors.缺",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 5,
+      "code": "6213",
+      "field": "factors.財",
+      "disposition": "await_source",
+      "rs33Status": "RS32_Q2_Q3_EXTRACTED_2026-11-16_RS52_Q1Q2_RECHECK_NOT_DONE"
+    },
+    {
+      "directionId": 5,
+      "code": "6213",
+      "field": "factors.轉",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 5,
+      "code": "6213",
+      "field": "valuation",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 5,
+      "code": "6213",
+      "field": "valuation.eps",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 6,
+      "code": "6442",
+      "field": "factors.漲",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 6,
+      "code": "6442",
+      "field": "factors.缺",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 6,
+      "code": "6442",
+      "field": "factors.財",
+      "disposition": "await_source",
+      "rs33Status": "RS32_Q2_Q3_EXTRACTED_2026-11-16_RS52_Q1Q2_RECHECK_NOT_DONE"
+    },
+    {
+      "directionId": 6,
+      "code": "6442",
+      "field": "factors.轉",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 6,
+      "code": "6442",
+      "field": "valuation",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 6,
+      "code": "6442",
+      "field": "valuation.eps",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 7,
+      "code": "3661",
+      "field": "factors.漲",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 7,
+      "code": "3661",
+      "field": "factors.缺",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 7,
+      "code": "3661",
+      "field": "factors.財",
+      "disposition": "await_source",
+      "rs33Status": "RS32_Q2_Q3_EXTRACTED_2026-11-16_RS52_Q1Q2_RECHECK_NOT_DONE"
+    },
+    {
+      "directionId": 7,
+      "code": "3661",
+      "field": "factors.轉",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 7,
+      "code": "3661",
+      "field": "valuation",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 7,
+      "code": "3661",
+      "field": "valuation.eps",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 8,
+      "code": "6781",
+      "field": "factors.漲",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 8,
+      "code": "6781",
+      "field": "factors.缺",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 8,
+      "code": "6781",
+      "field": "factors.財",
+      "disposition": "await_source",
+      "rs33Status": "RS33_Q3_THREE_FIELDS_UNCHANGED_2026-12-01_RS52_Q1Q2_RECHECK_NOT_DONE"
+    },
+    {
+      "directionId": 8,
+      "code": "6781",
+      "field": "factors.轉",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 8,
+      "code": "6781",
+      "field": "valuation",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 8,
+      "code": "6781",
+      "field": "valuation.eps",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 9,
+      "code": "1560",
+      "field": "factors.漲",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 9,
+      "code": "1560",
+      "field": "factors.缺",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 9,
+      "code": "1560",
+      "field": "factors.財",
+      "disposition": "await_source",
+      "rs33Status": "RS32_Q2_Q3_EXTRACTED_2026-11-16_RS52_Q1Q2_RECHECK_NOT_DONE"
+    },
+    {
+      "directionId": 9,
+      "code": "1560",
+      "field": "factors.轉",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 9,
+      "code": "1560",
+      "field": "valuation",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 9,
+      "code": "1560",
+      "field": "valuation.eps",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 10,
+      "code": "2330",
+      "field": "factors.漲",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 10,
+      "code": "2330",
+      "field": "factors.缺",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 10,
+      "code": "2330",
+      "field": "factors.財",
+      "disposition": "await_source",
+      "rs33Status": "RS32_Q2_Q3_EXTRACTED_2026-11-16_RS52_Q1Q2_RECHECK_NOT_DONE"
+    },
+    {
+      "directionId": 10,
+      "code": "2330",
+      "field": "factors.轉",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 10,
+      "code": "2330",
+      "field": "valuation",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 10,
+      "code": "2330",
+      "field": "valuation.eps",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 11,
+      "code": "3037",
+      "field": "factors.漲",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 11,
+      "code": "3037",
+      "field": "factors.缺",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 11,
+      "code": "3037",
+      "field": "factors.財",
+      "disposition": "await_source",
+      "rs33Status": "RS32_Q2_Q3_EXTRACTED_2026-11-16_RS52_Q1Q2_RECHECK_NOT_DONE"
+    },
+    {
+      "directionId": 11,
+      "code": "3037",
+      "field": "factors.轉",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 11,
+      "code": "3037",
+      "field": "valuation",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 11,
+      "code": "3037",
+      "field": "valuation.eps",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 12,
+      "code": "1519",
+      "field": "factors.漲",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 12,
+      "code": "1519",
+      "field": "factors.缺",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 12,
+      "code": "1519",
+      "field": "factors.財",
+      "disposition": "await_source",
+      "rs33Status": "RS32_Q2_Q3_EXTRACTED_2026-11-16_RS52_Q1Q2_RECHECK_NOT_DONE"
+    },
+    {
+      "directionId": 12,
+      "code": "1519",
+      "field": "factors.轉",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 12,
+      "code": "1519",
+      "field": "valuation",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 12,
+      "code": "1519",
+      "field": "valuation.eps",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 13,
+      "code": "2404",
+      "field": "factors.漲",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 13,
+      "code": "2404",
+      "field": "factors.缺",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 13,
+      "code": "2404",
+      "field": "factors.財",
+      "disposition": "await_source",
+      "rs33Status": "RS32_Q2_Q3_EXTRACTED_2026-11-16_RS52_Q1Q2_RECHECK_NOT_DONE"
+    },
+    {
+      "directionId": 13,
+      "code": "2404",
+      "field": "factors.轉",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 13,
+      "code": "2404",
+      "field": "valuation",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 13,
+      "code": "2404",
+      "field": "valuation.eps",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 14,
+      "code": "2327",
+      "field": "factors.漲",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 14,
+      "code": "2327",
+      "field": "factors.缺",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 14,
+      "code": "2327",
+      "field": "factors.財",
+      "disposition": "await_source",
+      "rs33Status": "RS33_Q3_REFETCH_TIMED_OUT_TWICE_RS52_Q1Q2_RECHECK_NOT_DONE"
+    },
+    {
+      "directionId": 14,
+      "code": "2327",
+      "field": "factors.轉",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 14,
+      "code": "2327",
+      "field": "valuation",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 14,
+      "code": "2327",
+      "field": "valuation.eps",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 15,
+      "code": "6446",
+      "field": "factors.漲",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 15,
+      "code": "6446",
+      "field": "factors.缺",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 15,
+      "code": "6446",
+      "field": "factors.財",
+      "disposition": "await_source",
+      "rs33Status": "RS32_Q2_Q3_EXTRACTED_2026-11-16_RS52_Q1Q2_RECHECK_NOT_DONE"
+    },
+    {
+      "directionId": 15,
+      "code": "6446",
+      "field": "factors.轉",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 15,
+      "code": "6446",
+      "field": "valuation",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 15,
+      "code": "6446",
+      "field": "valuation.eps",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 16,
+      "code": "2883",
+      "field": "factors.漲",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 16,
+      "code": "2883",
+      "field": "factors.缺",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 16,
+      "code": "2883",
+      "field": "factors.財",
+      "disposition": "await_source",
+      "rs33Status": "RS33_Q3_REPORT_OBTAINED_2026-12-01_MERGED_REVIEW_AND_RS52_Q1Q2_RECHECK_NOT_DONE"
+    },
+    {
+      "directionId": 16,
+      "code": "2883",
+      "field": "factors.轉",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 16,
+      "code": "2883",
+      "field": "valuation",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 17,
+      "code": "3029",
+      "field": "factors.漲",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 17,
+      "code": "3029",
+      "field": "factors.缺",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 17,
+      "code": "3029",
+      "field": "factors.財",
+      "disposition": "await_source",
+      "rs33Status": "RS32_Q2_Q3_EXTRACTED_2026-11-16_RS52_Q1Q2_RECHECK_NOT_DONE"
+    },
+    {
+      "directionId": 17,
+      "code": "3029",
+      "field": "factors.轉",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 17,
+      "code": "3029",
+      "field": "valuation",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 17,
+      "code": "3029",
+      "field": "valuation.eps",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 18,
+      "code": "6782",
+      "field": "factors.漲",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 18,
+      "code": "6782",
+      "field": "factors.缺",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 18,
+      "code": "6782",
+      "field": "factors.財",
+      "disposition": "await_source",
+      "rs33Status": "RS32_Q2_Q3_EXTRACTED_2026-11-16_RS52_Q1Q2_RECHECK_NOT_DONE"
+    },
+    {
+      "directionId": 18,
+      "code": "6782",
+      "field": "factors.轉",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 18,
+      "code": "6782",
+      "field": "valuation",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 18,
+      "code": "6782",
+      "field": "valuation.eps",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 19,
+      "code": "1303",
+      "field": "factors.漲",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 19,
+      "code": "1303",
+      "field": "factors.缺",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 19,
+      "code": "1303",
+      "field": "factors.財",
+      "disposition": "await_source",
+      "rs33Status": "RS32_Q2_Q3_EXTRACTED_2026-11-16_RS52_Q1Q2_RECHECK_NOT_DONE"
+    },
+    {
+      "directionId": 20,
+      "code": "3491",
+      "field": "factors.漲",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 20,
+      "code": "3491",
+      "field": "factors.缺",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 20,
+      "code": "3491",
+      "field": "factors.財",
+      "disposition": "await_source",
+      "rs33Status": "RS32_Q2_Q3_EXTRACTED_2026-11-16_RS52_Q1Q2_RECHECK_NOT_DONE"
+    },
+    {
+      "directionId": 20,
+      "code": "3491",
+      "field": "factors.轉",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    },
+    {
+      "directionId": 20,
+      "code": "3491",
+      "field": "valuation",
+      "disposition": "await_source",
+      "rs33Status": "NO_NEW_ORIGINAL_AS_OF_2026-12-01"
+    }
+  ],
+  "offlineUnknown": {
+    "asOf": "2026-12-09",
+    "inventory": {
+      "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-offline-inventory.json",
+      "sha256": "296985b0ee1d2e1cea0e24845a345eda65eb3a8428731d35392799718f9ccafb",
+      "bytes": 240261
+    },
+    "count": 52,
+    "rule": "level 0＋gapStatus pending；本人 2026-12-09 D2：observedAt 2026-12-09 是查核日、validUntil 2027-03-31 是重查點，不是原件效期",
+    "cells": [
+      {
+        "pointer": "/directions/0/factors/缺",
+        "code": "3231",
+        "cell": "D01-缺",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/0/factors/漲",
+        "code": "3231",
+        "cell": "D01-漲",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/1/factors/轉",
+        "code": "2345",
+        "cell": "D02-轉",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/1/factors/缺",
+        "code": "2345",
+        "cell": "D02-缺",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/1/factors/漲",
+        "code": "2345",
+        "cell": "D02-漲",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/2/factors/轉",
+        "code": "3017",
+        "cell": "D03-轉",
+        "conclusion": "LOCAL_CANDIDATE_BLOCKED"
+      },
+      {
+        "pointer": "/directions/2/factors/缺",
+        "code": "3017",
+        "cell": "D03-缺",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/2/factors/漲",
+        "code": "3017",
+        "cell": "D03-漲",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/4/factors/轉",
+        "code": "6213",
+        "cell": "D05-轉",
+        "conclusion": "LOCAL_CANDIDATE_BLOCKED"
+      },
+      {
+        "pointer": "/directions/4/factors/缺",
+        "code": "6213",
+        "cell": "D05-缺",
+        "conclusion": "LOCAL_CANDIDATE_BLOCKED"
+      },
+      {
+        "pointer": "/directions/4/factors/漲",
+        "code": "6213",
+        "cell": "D05-漲",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/5/factors/轉",
+        "code": "6442",
+        "cell": "D06-轉",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/5/factors/缺",
+        "code": "6442",
+        "cell": "D06-缺",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/5/factors/漲",
+        "code": "6442",
+        "cell": "D06-漲",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/6/factors/缺",
+        "code": "3661",
+        "cell": "D07-缺",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/6/factors/漲",
+        "code": "3661",
+        "cell": "D07-漲",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/7/factors/轉",
+        "code": "6781",
+        "cell": "D08-轉",
+        "conclusion": "LOCAL_CANDIDATE_BLOCKED"
+      },
+      {
+        "pointer": "/directions/7/factors/缺",
+        "code": "6781",
+        "cell": "D08-缺",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/7/factors/漲",
+        "code": "6781",
+        "cell": "D08-漲",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/8/factors/缺",
+        "code": "1560",
+        "cell": "D09-缺",
+        "conclusion": "LOCAL_CANDIDATE_BLOCKED"
+      },
+      {
+        "pointer": "/directions/8/factors/漲",
+        "code": "1560",
+        "cell": "D09-漲",
+        "conclusion": "LOCAL_CANDIDATE_BLOCKED"
+      },
+      {
+        "pointer": "/directions/9/factors/轉",
+        "code": "2330",
+        "cell": "D10-轉",
+        "conclusion": "LOCAL_CANDIDATE_BLOCKED"
+      },
+      {
+        "pointer": "/directions/9/factors/缺",
+        "code": "2330",
+        "cell": "D10-缺",
+        "conclusion": "LOCAL_CANDIDATE_BLOCKED"
+      },
+      {
+        "pointer": "/directions/9/factors/漲",
+        "code": "2330",
+        "cell": "D10-漲",
+        "conclusion": "LOCAL_CANDIDATE_BLOCKED"
+      },
+      {
+        "pointer": "/directions/10/factors/轉",
+        "code": "3037",
+        "cell": "D11-轉",
+        "conclusion": "LOCAL_CANDIDATE_BLOCKED"
+      },
+      {
+        "pointer": "/directions/10/factors/缺",
+        "code": "3037",
+        "cell": "D11-缺",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/10/factors/漲",
+        "code": "3037",
+        "cell": "D11-漲",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/11/factors/轉",
+        "code": "1519",
+        "cell": "D12-轉",
+        "conclusion": "LOCAL_CANDIDATE_BLOCKED"
+      },
+      {
+        "pointer": "/directions/11/factors/缺",
+        "code": "1519",
+        "cell": "D12-缺",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/11/factors/漲",
+        "code": "1519",
+        "cell": "D12-漲",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/12/factors/轉",
+        "code": "2404",
+        "cell": "D13-轉",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/12/factors/缺",
+        "code": "2404",
+        "cell": "D13-缺",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/12/factors/漲",
+        "code": "2404",
+        "cell": "D13-漲",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/13/factors/轉",
+        "code": "2327",
+        "cell": "D14-轉",
+        "conclusion": "LOCAL_CANDIDATE_BLOCKED"
+      },
+      {
+        "pointer": "/directions/13/factors/缺",
+        "code": "2327",
+        "cell": "D14-缺",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/13/factors/漲",
+        "code": "2327",
+        "cell": "D14-漲",
+        "conclusion": "LOCAL_CANDIDATE_BLOCKED"
+      },
+      {
+        "pointer": "/directions/14/factors/缺",
+        "code": "6446",
+        "cell": "D15-缺",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/14/factors/漲",
+        "code": "6446",
+        "cell": "D15-漲",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/15/factors/轉",
+        "code": "2883",
+        "cell": "D16-轉",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/15/factors/缺",
+        "code": "2883",
+        "cell": "D16-缺",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/15/factors/漲",
+        "code": "2883",
+        "cell": "D16-漲",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/16/factors/轉",
+        "code": "3029",
+        "cell": "D17-轉",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/16/factors/缺",
+        "code": "3029",
+        "cell": "D17-缺",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/16/factors/漲",
+        "code": "3029",
+        "cell": "D17-漲",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/17/factors/轉",
+        "code": "6782",
+        "cell": "D18-轉",
+        "conclusion": "LOCAL_CANDIDATE_BLOCKED"
+      },
+      {
+        "pointer": "/directions/17/factors/缺",
+        "code": "6782",
+        "cell": "D18-缺",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/17/factors/漲",
+        "code": "6782",
+        "cell": "D18-漲",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/18/factors/缺",
+        "code": "1303",
+        "cell": "D19-缺",
+        "conclusion": "LOCAL_CANDIDATE_BLOCKED"
+      },
+      {
+        "pointer": "/directions/18/factors/漲",
+        "code": "1303",
+        "cell": "D19-漲",
+        "conclusion": "LOCAL_CANDIDATE_BLOCKED"
+      },
+      {
+        "pointer": "/directions/19/factors/轉",
+        "code": "3491",
+        "cell": "D20-轉",
+        "conclusion": "LOCAL_CANDIDATE_BLOCKED"
+      },
+      {
+        "pointer": "/directions/19/factors/缺",
+        "code": "3491",
+        "cell": "D20-缺",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      },
+      {
+        "pointer": "/directions/19/factors/漲",
+        "code": "3491",
+        "cell": "D20-漲",
+        "conclusion": "NO_LOCAL_ORIGINAL"
+      }
+    ]
+  },
+  "rs55CorrectionsApplied": [
+    {
+      "code": "2344",
+      "field": "缺",
+      "locator": "PDF p.21（高容量 NOR Flash 供給吃緊）、p.29–30（華邦內部蒐集與估計的需求預測圖）",
+      "note": "RS-55 判 contradicted：原定位 p.24 是 Flash 產品組合，需求圖在 p.29–30；主張本身屬實。"
+    },
+    {
+      "code": "2344",
+      "field": "漲",
+      "locator": "PDF p.21（Code Storage Flash 展望：高容量 NOR 價格上行延續至 2027 年）",
+      "note": "RS-55 判 verified（p.21）。RS-52 原列 p.19、21、22、24、30，本包縮到 RS-55 核到的頁。"
+    },
+    {
+      "code": "1560",
+      "field": "轉",
+      "locator": "PDF p.9（DIAMOND 事業部，資料對象為單一最大客戶）、p.12（11/10 董事會購地擴鑽石碟產能與開發先進封裝鑽石砂輪）",
+      "note": "RS-55 判 contradicted：原文把單一最大客戶的成長寫成公司整體，且砂輪定位應為 p.12。"
+    }
+  ],
+  "notApplied": [
+    "RS-55 對 3711／3443 的更正：這兩股不是 20 方向代表股，本包不收",
+    "RS-54 valuation-context.json：同窗基準、EPS 重建、可比性未做，不能填 judgment 估值"
+  ]
+}
