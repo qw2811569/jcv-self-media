@@ -101,11 +101,11 @@
     {
       "code": "3231",
       "pointer": "/directions/0/factors/缺",
-      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09_OWNER_1209_D2_RECHECK_R",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 D2（RS33-OR-20261209-D2）：觀測日 2026-12-09 是離線盤點查無可用原件的查核日，效期 2027-03-31 是重查點，不是原件效期；沒有原件，所以來源仍是空陣列。",
       "collectionSeedIds": [
         "company-3231"
       ],
@@ -119,16 +119,27 @@
         "conclusion": "NO_LOCAL_ORIGINAL",
         "contentSplit": null,
         "relevantCandidates": []
+      },
+      "ownerRuling": {
+        "id": "RS33-OR-20261209-D2",
+        "item": "D2 沒有原件的未知格，觀測日與效期",
+        "choice": "B",
+        "decidedAtTaipei": "2026-12-09（星期三）21:0x",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+          "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+          "bytes": 5574
+        }
       }
     },
     {
       "code": "3231",
       "pointer": "/directions/0/factors/漲",
-      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09_OWNER_1209_D2_RECHECK_R",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 D2（RS33-OR-20261209-D2）：觀測日 2026-12-09 是離線盤點查無可用原件的查核日，效期 2027-03-31 是重查點，不是原件效期；沒有原件，所以來源仍是空陣列。",
       "collectionSeedIds": [
         "company-3231"
       ],
@@ -142,6 +153,17 @@
         "conclusion": "NO_LOCAL_ORIGINAL",
         "contentSplit": null,
         "relevantCandidates": []
+      },
+      "ownerRuling": {
+        "id": "RS33-OR-20261209-D2",
+        "item": "D2 沒有原件的未知格，觀測日與效期",
+        "choice": "B",
+        "decidedAtTaipei": "2026-12-09（星期三）21:0x",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+          "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+          "bytes": 5574
+        }
       }
     },
     {
@@ -258,11 +280,11 @@
     {
       "code": "2345",
       "pointer": "/directions/1/factors/轉",
-      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09_OWNER_1209_D2_RECHECK_R",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 D2（RS33-OR-20261209-D2）：觀測日 2026-12-09 是離線盤點查無可用原件的查核日，效期 2027-03-31 是重查點，不是原件效期；沒有原件，所以來源仍是空陣列。",
       "collectionSeedIds": [
         "company-2345"
       ],
@@ -276,16 +298,27 @@
         "conclusion": "NO_LOCAL_ORIGINAL",
         "contentSplit": null,
         "relevantCandidates": []
+      },
+      "ownerRuling": {
+        "id": "RS33-OR-20261209-D2",
+        "item": "D2 沒有原件的未知格，觀測日與效期",
+        "choice": "B",
+        "decidedAtTaipei": "2026-12-09（星期三）21:0x",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+          "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+          "bytes": 5574
+        }
       }
     },
     {
       "code": "2345",
       "pointer": "/directions/1/factors/缺",
-      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09_OWNER_1209_D2_RECHECK_R",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 D2（RS33-OR-20261209-D2）：觀測日 2026-12-09 是離線盤點查無可用原件的查核日，效期 2027-03-31 是重查點，不是原件效期；沒有原件，所以來源仍是空陣列。",
       "collectionSeedIds": [
         "company-2345"
       ],
@@ -299,16 +332,27 @@
         "conclusion": "NO_LOCAL_ORIGINAL",
         "contentSplit": null,
         "relevantCandidates": []
+      },
+      "ownerRuling": {
+        "id": "RS33-OR-20261209-D2",
+        "item": "D2 沒有原件的未知格，觀測日與效期",
+        "choice": "B",
+        "decidedAtTaipei": "2026-12-09（星期三）21:0x",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+          "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+          "bytes": 5574
+        }
       }
     },
     {
       "code": "2345",
       "pointer": "/directions/1/factors/漲",
-      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09_OWNER_1209_D2_RECHECK_R",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 D2（RS33-OR-20261209-D2）：觀測日 2026-12-09 是離線盤點查無可用原件的查核日，效期 2027-03-31 是重查點，不是原件效期；沒有原件，所以來源仍是空陣列。",
       "collectionSeedIds": [
         "company-2345"
       ],
@@ -322,6 +366,17 @@
         "conclusion": "NO_LOCAL_ORIGINAL",
         "contentSplit": null,
         "relevantCandidates": []
+      },
+      "ownerRuling": {
+        "id": "RS33-OR-20261209-D2",
+        "item": "D2 沒有原件的未知格，觀測日與效期",
+        "choice": "B",
+        "decidedAtTaipei": "2026-12-09（星期三）21:0x",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+          "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+          "bytes": 5574
+        }
       }
     },
     {
@@ -438,11 +493,11 @@
     {
       "code": "3017",
       "pointer": "/directions/2/factors/轉",
-      "status": "UNKNOWN_OFFLINE_ORIGINAL_INSUFFICIENT_AS_OF_2026-12-09",
+      "status": "UNKNOWN_OFFLINE_ORIGINAL_INSUFFICIENT_AS_OF_2026-12-09_OWNER_1209_D2_RECHECK_R",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 D2（RS33-OR-20261209-D2）：觀測日 2026-12-09 是離線盤點查無可用原件的查核日，效期 2027-03-31 是重查點，不是原件效期；沒有原件，所以來源仍是空陣列。",
       "collectionSeedIds": [
         "company-3017"
       ],
@@ -463,16 +518,27 @@
             "locator": "PDF p.13 應用別營收（Server 2026Q3 388 億元、占 65%，2025Q3 54%）"
           }
         ]
+      },
+      "ownerRuling": {
+        "id": "RS33-OR-20261209-D2",
+        "item": "D2 沒有原件的未知格，觀測日與效期",
+        "choice": "B",
+        "decidedAtTaipei": "2026-12-09（星期三）21:0x",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+          "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+          "bytes": 5574
+        }
       }
     },
     {
       "code": "3017",
       "pointer": "/directions/2/factors/缺",
-      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09_OWNER_1209_D2_RECHECK_R",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 D2（RS33-OR-20261209-D2）：觀測日 2026-12-09 是離線盤點查無可用原件的查核日，效期 2027-03-31 是重查點，不是原件效期；沒有原件，所以來源仍是空陣列。",
       "collectionSeedIds": [
         "company-3017"
       ],
@@ -486,16 +552,27 @@
         "conclusion": "NO_LOCAL_ORIGINAL",
         "contentSplit": null,
         "relevantCandidates": []
+      },
+      "ownerRuling": {
+        "id": "RS33-OR-20261209-D2",
+        "item": "D2 沒有原件的未知格，觀測日與效期",
+        "choice": "B",
+        "decidedAtTaipei": "2026-12-09（星期三）21:0x",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+          "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+          "bytes": 5574
+        }
       }
     },
     {
       "code": "3017",
       "pointer": "/directions/2/factors/漲",
-      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09_OWNER_1209_D2_RECHECK_R",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 D2（RS33-OR-20261209-D2）：觀測日 2026-12-09 是離線盤點查無可用原件的查核日，效期 2027-03-31 是重查點，不是原件效期；沒有原件，所以來源仍是空陣列。",
       "collectionSeedIds": [
         "company-3017"
       ],
@@ -509,6 +586,17 @@
         "conclusion": "NO_LOCAL_ORIGINAL",
         "contentSplit": null,
         "relevantCandidates": []
+      },
+      "ownerRuling": {
+        "id": "RS33-OR-20261209-D2",
+        "item": "D2 沒有原件的未知格，觀測日與效期",
+        "choice": "B",
+        "decidedAtTaipei": "2026-12-09（星期三）21:0x",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+          "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+          "bytes": 5574
+        }
       }
     },
     {
@@ -625,14 +713,14 @@
     {
       "code": "2344",
       "pointer": "/directions/3/factors/轉",
-      "status": "RS54_VALUE_RS55_VERIFIED",
+      "status": "RS54_VALUE_RS55_VERIFIED_OWNER_1209_D1_VALIDITY_R",
       "sources": [
         {
           "label": "華邦電子 2344-winbond-q3",
           "url": "https://www.winbond.com.tw/export/sites/winbond/about-winbond/investor/investor-conference/3Q26-investor-conference_CH_Final.pdf",
           "sha256": "d2d72227b9f1c85376303ff243d25c397cd883dbd5f06cf6e7f93c28e762196a",
           "observedAt": "2026-11-21",
-          "validUntil": null,
+          "validUntil": "2027-03-31",
           "locator": "PDF p.22，市場與營運展望（2）",
           "rawRef": {
             "path": "research/docs/imap/rotation/rs54/originals/2344-winbond-q3.pdf",
@@ -644,8 +732,8 @@
         }
       ],
       "observedAt": "2026-11-21",
-      "validUntil": null,
-      "validUntilReason": "RS-54 原件沒有給效期；本輪沒有重查，維持 null。",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 D1（RS33-OR-20261209-D1）：已取得、原件未載期限的非財來源，來源到期日視同 R=2027-03-31（含當日）。RS-54 原件沒有給效期，本輪沒有重查原件；只及已取得原件，不替代缺件、不推算發布日。",
       "availableAt": "2026-11-21T05:26:34.593970+08:00",
       "validFrom": null,
       "provenance": {
@@ -671,6 +759,17 @@
         "basis": "CUBE 只有「預計 2027 年進入量產」的展望，沒有出貨或營收。",
         "by": "RS-33",
         "review": "需獨立研究審查"
+      },
+      "ownerRuling": {
+        "id": "RS33-OR-20261209-D1",
+        "item": "D1 無期限例外放寬到非財因子",
+        "choice": "B",
+        "decidedAtTaipei": "2026-12-09（星期三）21:0x",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+          "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+          "bytes": 5574
+        }
       }
     },
     {
@@ -885,11 +984,11 @@
     {
       "code": "6213",
       "pointer": "/directions/4/factors/轉",
-      "status": "UNKNOWN_OFFLINE_ORIGINAL_INSUFFICIENT_AS_OF_2026-12-09",
+      "status": "UNKNOWN_OFFLINE_ORIGINAL_INSUFFICIENT_AS_OF_2026-12-09_OWNER_1209_D2_RECHECK_R",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 D2（RS33-OR-20261209-D2）：觀測日 2026-12-09 是離線盤點查無可用原件的查核日，效期 2027-03-31 是重查點，不是原件效期；沒有原件，所以來源仍是空陣列。",
       "collectionSeedIds": [
         "company-6213"
       ],
@@ -910,16 +1009,27 @@
             "locator": "PDF p.10（高頻高速材料需求、M6–M8 產品線）、p.20（基礎建設占 3Q26 74%、季增 37.3%）、p.26（AI 伺服器用 CCL 規格）"
           }
         ]
+      },
+      "ownerRuling": {
+        "id": "RS33-OR-20261209-D2",
+        "item": "D2 沒有原件的未知格，觀測日與效期",
+        "choice": "B",
+        "decidedAtTaipei": "2026-12-09（星期三）21:0x",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+          "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+          "bytes": 5574
+        }
       }
     },
     {
       "code": "6213",
       "pointer": "/directions/4/factors/缺",
-      "status": "UNKNOWN_OFFLINE_ORIGINAL_INSUFFICIENT_AS_OF_2026-12-09",
+      "status": "UNKNOWN_OFFLINE_ORIGINAL_INSUFFICIENT_AS_OF_2026-12-09_OWNER_1209_D2_RECHECK_R",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 D2（RS33-OR-20261209-D2）：觀測日 2026-12-09 是離線盤點查無可用原件的查核日，效期 2027-03-31 是重查點，不是原件效期；沒有原件，所以來源仍是空陣列。",
       "collectionSeedIds": [
         "company-6213"
       ],
@@ -940,16 +1050,27 @@
             "locator": "PDF p.11–12（各廠產能與 2026–2030 擴產規劃）"
           }
         ]
+      },
+      "ownerRuling": {
+        "id": "RS33-OR-20261209-D2",
+        "item": "D2 沒有原件的未知格，觀測日與效期",
+        "choice": "B",
+        "decidedAtTaipei": "2026-12-09（星期三）21:0x",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+          "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+          "bytes": 5574
+        }
       }
     },
     {
       "code": "6213",
       "pointer": "/directions/4/factors/漲",
-      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09_OWNER_1209_D2_RECHECK_R",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 D2（RS33-OR-20261209-D2）：觀測日 2026-12-09 是離線盤點查無可用原件的查核日，效期 2027-03-31 是重查點，不是原件效期；沒有原件，所以來源仍是空陣列。",
       "collectionSeedIds": [
         "company-6213"
       ],
@@ -963,6 +1084,17 @@
         "conclusion": "NO_LOCAL_ORIGINAL",
         "contentSplit": null,
         "relevantCandidates": []
+      },
+      "ownerRuling": {
+        "id": "RS33-OR-20261209-D2",
+        "item": "D2 沒有原件的未知格，觀測日與效期",
+        "choice": "B",
+        "decidedAtTaipei": "2026-12-09（星期三）21:0x",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+          "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+          "bytes": 5574
+        }
       }
     },
     {
@@ -1079,11 +1211,11 @@
     {
       "code": "6442",
       "pointer": "/directions/5/factors/轉",
-      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09_OWNER_1209_D2_RECHECK_R",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 D2（RS33-OR-20261209-D2）：觀測日 2026-12-09 是離線盤點查無可用原件的查核日，效期 2027-03-31 是重查點，不是原件效期；沒有原件，所以來源仍是空陣列。",
       "collectionSeedIds": [
         "company-6442"
       ],
@@ -1097,16 +1229,27 @@
         "conclusion": "NO_LOCAL_ORIGINAL",
         "contentSplit": null,
         "relevantCandidates": []
+      },
+      "ownerRuling": {
+        "id": "RS33-OR-20261209-D2",
+        "item": "D2 沒有原件的未知格，觀測日與效期",
+        "choice": "B",
+        "decidedAtTaipei": "2026-12-09（星期三）21:0x",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+          "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+          "bytes": 5574
+        }
       }
     },
     {
       "code": "6442",
       "pointer": "/directions/5/factors/缺",
-      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09_OWNER_1209_D2_RECHECK_R",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 D2（RS33-OR-20261209-D2）：觀測日 2026-12-09 是離線盤點查無可用原件的查核日，效期 2027-03-31 是重查點，不是原件效期；沒有原件，所以來源仍是空陣列。",
       "collectionSeedIds": [
         "company-6442"
       ],
@@ -1120,16 +1263,27 @@
         "conclusion": "NO_LOCAL_ORIGINAL",
         "contentSplit": null,
         "relevantCandidates": []
+      },
+      "ownerRuling": {
+        "id": "RS33-OR-20261209-D2",
+        "item": "D2 沒有原件的未知格，觀測日與效期",
+        "choice": "B",
+        "decidedAtTaipei": "2026-12-09（星期三）21:0x",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+          "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+          "bytes": 5574
+        }
       }
     },
     {
       "code": "6442",
       "pointer": "/directions/5/factors/漲",
-      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09_OWNER_1209_D2_RECHECK_R",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 D2（RS33-OR-20261209-D2）：觀測日 2026-12-09 是離線盤點查無可用原件的查核日，效期 2027-03-31 是重查點，不是原件效期；沒有原件，所以來源仍是空陣列。",
       "collectionSeedIds": [
         "company-6442"
       ],
@@ -1143,6 +1297,17 @@
         "conclusion": "NO_LOCAL_ORIGINAL",
         "contentSplit": null,
         "relevantCandidates": []
+      },
+      "ownerRuling": {
+        "id": "RS33-OR-20261209-D2",
+        "item": "D2 沒有原件的未知格，觀測日與效期",
+        "choice": "B",
+        "decidedAtTaipei": "2026-12-09（星期三）21:0x",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+          "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+          "bytes": 5574
+        }
       }
     },
     {
@@ -1259,14 +1424,14 @@
     {
       "code": "3661",
       "pointer": "/directions/6/factors/轉",
-      "status": "RS54_VALUE_RS55_VERIFIED",
+      "status": "RS54_VALUE_RS55_VERIFIED_OWNER_1209_D1_VALIDITY_R",
       "sources": [
         {
           "label": "世芯電子 3661-deck-20261106m001",
           "url": "https://mopsov.twse.com.tw/nas/STR/366120261106M001.pdf",
           "sha256": "5e1e02f71f716ba514d35821ddfe5bd9ea87cc3ae49817ab92b522703d7f7281",
           "observedAt": "2026-11-21",
-          "validUntil": null,
+          "validUntil": "2027-03-31",
           "locator": "PDF p.8–9，製程營收結構及 Q3 營運回顧",
           "rawRef": {
             "path": "research/docs/imap/rotation/rs54/v2/originals/3661-deck-20261106m001.pdf",
@@ -1278,8 +1443,8 @@
         }
       ],
       "observedAt": "2026-11-21",
-      "validUntil": null,
-      "validUntilReason": "RS-54 原件沒有給效期；本輪沒有重查，維持 null。",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 D1（RS33-OR-20261209-D1）：已取得、原件未載期限的非財來源，來源到期日視同 R=2027-03-31（含當日）。RS-54 原件沒有給效期，本輪沒有重查原件；只及已取得原件，不替代缺件、不推算發布日。",
       "availableAt": "2026-11-21T05:51:49.396619+08:00",
       "validFrom": null,
       "provenance": {
@@ -1305,16 +1470,27 @@
         "basis": "N3 量產已發生，新產品營益未拆；與 2026-10-09-c 同欄的 gapStatus 一致。",
         "by": "RS-33",
         "review": "需獨立研究審查"
+      },
+      "ownerRuling": {
+        "id": "RS33-OR-20261209-D1",
+        "item": "D1 無期限例外放寬到非財因子",
+        "choice": "B",
+        "decidedAtTaipei": "2026-12-09（星期三）21:0x",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+          "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+          "bytes": 5574
+        }
       }
     },
     {
       "code": "3661",
       "pointer": "/directions/6/factors/缺",
-      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09_OWNER_1209_D2_RECHECK_R",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 D2（RS33-OR-20261209-D2）：觀測日 2026-12-09 是離線盤點查無可用原件的查核日，效期 2027-03-31 是重查點，不是原件效期；沒有原件，所以來源仍是空陣列。",
       "collectionSeedIds": [
         "company-3661"
       ],
@@ -1328,16 +1504,27 @@
         "conclusion": "NO_LOCAL_ORIGINAL",
         "contentSplit": null,
         "relevantCandidates": []
+      },
+      "ownerRuling": {
+        "id": "RS33-OR-20261209-D2",
+        "item": "D2 沒有原件的未知格，觀測日與效期",
+        "choice": "B",
+        "decidedAtTaipei": "2026-12-09（星期三）21:0x",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+          "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+          "bytes": 5574
+        }
       }
     },
     {
       "code": "3661",
       "pointer": "/directions/6/factors/漲",
-      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09_OWNER_1209_D2_RECHECK_R",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 D2（RS33-OR-20261209-D2）：觀測日 2026-12-09 是離線盤點查無可用原件的查核日，效期 2027-03-31 是重查點，不是原件效期；沒有原件，所以來源仍是空陣列。",
       "collectionSeedIds": [
         "company-3661"
       ],
@@ -1351,6 +1538,17 @@
         "conclusion": "NO_LOCAL_ORIGINAL",
         "contentSplit": null,
         "relevantCandidates": []
+      },
+      "ownerRuling": {
+        "id": "RS33-OR-20261209-D2",
+        "item": "D2 沒有原件的未知格，觀測日與效期",
+        "choice": "B",
+        "decidedAtTaipei": "2026-12-09（星期三）21:0x",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+          "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+          "bytes": 5574
+        }
       }
     },
     {
@@ -1467,11 +1665,11 @@
     {
       "code": "6781",
       "pointer": "/directions/7/factors/轉",
-      "status": "UNKNOWN_OFFLINE_ORIGINAL_INSUFFICIENT_AS_OF_2026-12-09",
+      "status": "UNKNOWN_OFFLINE_ORIGINAL_INSUFFICIENT_AS_OF_2026-12-09_OWNER_1209_D2_RECHECK_R",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 D2（RS33-OR-20261209-D2）：觀測日 2026-12-09 是離線盤點查無可用原件的查核日，效期 2027-03-31 是重查點，不是原件效期；沒有原件，所以來源仍是空陣列。",
       "collectionSeedIds": [
         "company-6781"
       ],
@@ -1492,16 +1690,27 @@
             "locator": "PDF p.4–9 單季營收、毛利、營益、EPS"
           }
         ]
+      },
+      "ownerRuling": {
+        "id": "RS33-OR-20261209-D2",
+        "item": "D2 沒有原件的未知格，觀測日與效期",
+        "choice": "B",
+        "decidedAtTaipei": "2026-12-09（星期三）21:0x",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+          "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+          "bytes": 5574
+        }
       }
     },
     {
       "code": "6781",
       "pointer": "/directions/7/factors/缺",
-      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09_OWNER_1209_D2_RECHECK_R",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 D2（RS33-OR-20261209-D2）：觀測日 2026-12-09 是離線盤點查無可用原件的查核日，效期 2027-03-31 是重查點，不是原件效期；沒有原件，所以來源仍是空陣列。",
       "collectionSeedIds": [
         "company-6781"
       ],
@@ -1515,16 +1724,27 @@
         "conclusion": "NO_LOCAL_ORIGINAL",
         "contentSplit": null,
         "relevantCandidates": []
+      },
+      "ownerRuling": {
+        "id": "RS33-OR-20261209-D2",
+        "item": "D2 沒有原件的未知格，觀測日與效期",
+        "choice": "B",
+        "decidedAtTaipei": "2026-12-09（星期三）21:0x",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+          "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+          "bytes": 5574
+        }
       }
     },
     {
       "code": "6781",
       "pointer": "/directions/7/factors/漲",
-      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09_OWNER_1209_D2_RECHECK_R",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 D2（RS33-OR-20261209-D2）：觀測日 2026-12-09 是離線盤點查無可用原件的查核日，效期 2027-03-31 是重查點，不是原件效期；沒有原件，所以來源仍是空陣列。",
       "collectionSeedIds": [
         "company-6781"
       ],
@@ -1538,6 +1758,17 @@
         "conclusion": "NO_LOCAL_ORIGINAL",
         "contentSplit": null,
         "relevantCandidates": []
+      },
+      "ownerRuling": {
+        "id": "RS33-OR-20261209-D2",
+        "item": "D2 沒有原件的未知格，觀測日與效期",
+        "choice": "B",
+        "decidedAtTaipei": "2026-12-09（星期三）21:0x",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+          "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+          "bytes": 5574
+        }
       }
     },
     {
@@ -1720,11 +1951,11 @@
     {
       "code": "1560",
       "pointer": "/directions/8/factors/缺",
-      "status": "UNKNOWN_OFFLINE_ORIGINAL_INSUFFICIENT_AS_OF_2026-12-09",
+      "status": "UNKNOWN_OFFLINE_ORIGINAL_INSUFFICIENT_AS_OF_2026-12-09_OWNER_1209_D2_RECHECK_R",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 D2（RS33-OR-20261209-D2）：觀測日 2026-12-09 是離線盤點查無可用原件的查核日，效期 2027-03-31 是重查點，不是原件效期；沒有原件，所以來源仍是空陣列。",
       "collectionSeedIds": [
         "company-1560"
       ],
@@ -1745,16 +1976,27 @@
             "locator": "PDF p.6、p.10、p.13（12 吋再生晶圓月產能 40 萬片滿載）"
           }
         ]
+      },
+      "ownerRuling": {
+        "id": "RS33-OR-20261209-D2",
+        "item": "D2 沒有原件的未知格，觀測日與效期",
+        "choice": "B",
+        "decidedAtTaipei": "2026-12-09（星期三）21:0x",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+          "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+          "bytes": 5574
+        }
       }
     },
     {
       "code": "1560",
       "pointer": "/directions/8/factors/漲",
-      "status": "UNKNOWN_OFFLINE_ORIGINAL_INSUFFICIENT_AS_OF_2026-12-09",
+      "status": "UNKNOWN_OFFLINE_ORIGINAL_INSUFFICIENT_AS_OF_2026-12-09_OWNER_1209_D2_RECHECK_R",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 D2（RS33-OR-20261209-D2）：觀測日 2026-12-09 是離線盤點查無可用原件的查核日，效期 2027-03-31 是重查點，不是原件效期；沒有原件，所以來源仍是空陣列。",
       "collectionSeedIds": [
         "company-1560"
       ],
@@ -1775,6 +2017,17 @@
             "locator": "PDF p.10（部分產品 ASP 第三季開始調漲約 10%）、p.13（2026Q4 起部分產品價格調漲約 10%）"
           }
         ]
+      },
+      "ownerRuling": {
+        "id": "RS33-OR-20261209-D2",
+        "item": "D2 沒有原件的未知格，觀測日與效期",
+        "choice": "B",
+        "decidedAtTaipei": "2026-12-09（星期三）21:0x",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+          "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+          "bytes": 5574
+        }
       }
     },
     {
@@ -1891,11 +2144,11 @@
     {
       "code": "2330",
       "pointer": "/directions/9/factors/轉",
-      "status": "UNKNOWN_OFFLINE_ORIGINAL_INSUFFICIENT_AS_OF_2026-12-09",
+      "status": "UNKNOWN_OFFLINE_ORIGINAL_INSUFFICIENT_AS_OF_2026-12-09_OWNER_1209_D2_RECHECK_R",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 D2（RS33-OR-20261209-D2）：觀測日 2026-12-09 是離線盤點查無可用原件的查核日，效期 2027-03-31 是重查點，不是原件效期；沒有原件，所以來源仍是空陣列。",
       "collectionSeedIds": [
         "company-2330"
       ],
@@ -1922,16 +2175,27 @@
             "locator": "PDF p.11（近期重要事件摘要）"
           }
         ]
+      },
+      "ownerRuling": {
+        "id": "RS33-OR-20261209-D2",
+        "item": "D2 沒有原件的未知格，觀測日與效期",
+        "choice": "B",
+        "decidedAtTaipei": "2026-12-09（星期三）21:0x",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+          "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+          "bytes": 5574
+        }
       }
     },
     {
       "code": "2330",
       "pointer": "/directions/9/factors/缺",
-      "status": "UNKNOWN_OFFLINE_ORIGINAL_INSUFFICIENT_AS_OF_2026-12-09",
+      "status": "UNKNOWN_OFFLINE_ORIGINAL_INSUFFICIENT_AS_OF_2026-12-09_OWNER_1209_D2_RECHECK_R",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 D2（RS33-OR-20261209-D2）：觀測日 2026-12-09 是離線盤點查無可用原件的查核日，效期 2027-03-31 是重查點，不是原件效期；沒有原件，所以來源仍是空陣列。",
       "collectionSeedIds": [
         "company-2330"
       ],
@@ -1952,16 +2216,27 @@
             "locator": "法說逐字稿 PDF p.15（需求仍遠高於公司目前供給能力）、p.4（設備供給吃緊）"
           }
         ]
+      },
+      "ownerRuling": {
+        "id": "RS33-OR-20261209-D2",
+        "item": "D2 沒有原件的未知格，觀測日與效期",
+        "choice": "B",
+        "decidedAtTaipei": "2026-12-09（星期三）21:0x",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+          "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+          "bytes": 5574
+        }
       }
     },
     {
       "code": "2330",
       "pointer": "/directions/9/factors/漲",
-      "status": "UNKNOWN_OFFLINE_ORIGINAL_INSUFFICIENT_AS_OF_2026-12-09",
+      "status": "UNKNOWN_OFFLINE_ORIGINAL_INSUFFICIENT_AS_OF_2026-12-09_OWNER_1209_D2_RECHECK_R",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 D2（RS33-OR-20261209-D2）：觀測日 2026-12-09 是離線盤點查無可用原件的查核日，效期 2027-03-31 是重查點，不是原件效期；沒有原件，所以來源仍是空陣列。",
       "collectionSeedIds": [
         "company-2330"
       ],
@@ -1982,6 +2257,17 @@
             "locator": "法說逐字稿 PDF p.17–18（分析師問漲價報導、公司回應定價）"
           }
         ]
+      },
+      "ownerRuling": {
+        "id": "RS33-OR-20261209-D2",
+        "item": "D2 沒有原件的未知格，觀測日與效期",
+        "choice": "B",
+        "decidedAtTaipei": "2026-12-09（星期三）21:0x",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+          "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+          "bytes": 5574
+        }
       }
     },
     {
@@ -2098,11 +2384,11 @@
     {
       "code": "3037",
       "pointer": "/directions/10/factors/轉",
-      "status": "UNKNOWN_OFFLINE_ORIGINAL_INSUFFICIENT_AS_OF_2026-12-09",
+      "status": "UNKNOWN_OFFLINE_ORIGINAL_INSUFFICIENT_AS_OF_2026-12-09_OWNER_1209_D2_RECHECK_R",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 D2（RS33-OR-20261209-D2）：觀測日 2026-12-09 是離線盤點查無可用原件的查核日，效期 2027-03-31 是重查點，不是原件效期；沒有原件，所以來源仍是空陣列。",
       "collectionSeedIds": [
         "company-3037"
       ],
@@ -2123,16 +2409,27 @@
             "locator": "PDF p.8 依產品應用營收（AI Data Center 3Q25 49%→2Q26 61%→3Q26 68%）"
           }
         ]
+      },
+      "ownerRuling": {
+        "id": "RS33-OR-20261209-D2",
+        "item": "D2 沒有原件的未知格，觀測日與效期",
+        "choice": "B",
+        "decidedAtTaipei": "2026-12-09（星期三）21:0x",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+          "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+          "bytes": 5574
+        }
       }
     },
     {
       "code": "3037",
       "pointer": "/directions/10/factors/缺",
-      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09_OWNER_1209_D2_RECHECK_R",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 D2（RS33-OR-20261209-D2）：觀測日 2026-12-09 是離線盤點查無可用原件的查核日，效期 2027-03-31 是重查點，不是原件效期；沒有原件，所以來源仍是空陣列。",
       "collectionSeedIds": [
         "company-3037"
       ],
@@ -2146,16 +2443,27 @@
         "conclusion": "NO_LOCAL_ORIGINAL",
         "contentSplit": null,
         "relevantCandidates": []
+      },
+      "ownerRuling": {
+        "id": "RS33-OR-20261209-D2",
+        "item": "D2 沒有原件的未知格，觀測日與效期",
+        "choice": "B",
+        "decidedAtTaipei": "2026-12-09（星期三）21:0x",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+          "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+          "bytes": 5574
+        }
       }
     },
     {
       "code": "3037",
       "pointer": "/directions/10/factors/漲",
-      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09_OWNER_1209_D2_RECHECK_R",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 D2（RS33-OR-20261209-D2）：觀測日 2026-12-09 是離線盤點查無可用原件的查核日，效期 2027-03-31 是重查點，不是原件效期；沒有原件，所以來源仍是空陣列。",
       "collectionSeedIds": [
         "company-3037"
       ],
@@ -2169,6 +2477,17 @@
         "conclusion": "NO_LOCAL_ORIGINAL",
         "contentSplit": null,
         "relevantCandidates": []
+      },
+      "ownerRuling": {
+        "id": "RS33-OR-20261209-D2",
+        "item": "D2 沒有原件的未知格，觀測日與效期",
+        "choice": "B",
+        "decidedAtTaipei": "2026-12-09（星期三）21:0x",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+          "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+          "bytes": 5574
+        }
       }
     },
     {
@@ -2285,11 +2604,11 @@
     {
       "code": "1519",
       "pointer": "/directions/11/factors/轉",
-      "status": "UNKNOWN_OFFLINE_ORIGINAL_INSUFFICIENT_AS_OF_2026-12-09",
+      "status": "UNKNOWN_OFFLINE_ORIGINAL_INSUFFICIENT_AS_OF_2026-12-09_OWNER_1209_D2_RECHECK_R",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 D2（RS33-OR-20261209-D2）：觀測日 2026-12-09 是離線盤點查無可用原件的查核日，效期 2027-03-31 是重查點，不是原件效期；沒有原件，所以來源仍是空陣列。",
       "collectionSeedIds": [
         "company-1519"
       ],
@@ -2316,16 +2635,27 @@
             "locator": "同上補充說明：以 MOPS 公告為準"
           }
         ]
+      },
+      "ownerRuling": {
+        "id": "RS33-OR-20261209-D2",
+        "item": "D2 沒有原件的未知格，觀測日與效期",
+        "choice": "B",
+        "decidedAtTaipei": "2026-12-09（星期三）21:0x",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+          "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+          "bytes": 5574
+        }
       }
     },
     {
       "code": "1519",
       "pointer": "/directions/11/factors/缺",
-      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09_OWNER_1209_D2_RECHECK_R",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 D2（RS33-OR-20261209-D2）：觀測日 2026-12-09 是離線盤點查無可用原件的查核日，效期 2027-03-31 是重查點，不是原件效期；沒有原件，所以來源仍是空陣列。",
       "collectionSeedIds": [
         "company-1519"
       ],
@@ -2339,16 +2669,27 @@
         "conclusion": "NO_LOCAL_ORIGINAL",
         "contentSplit": null,
         "relevantCandidates": []
+      },
+      "ownerRuling": {
+        "id": "RS33-OR-20261209-D2",
+        "item": "D2 沒有原件的未知格，觀測日與效期",
+        "choice": "B",
+        "decidedAtTaipei": "2026-12-09（星期三）21:0x",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+          "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+          "bytes": 5574
+        }
       }
     },
     {
       "code": "1519",
       "pointer": "/directions/11/factors/漲",
-      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09_OWNER_1209_D2_RECHECK_R",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 D2（RS33-OR-20261209-D2）：觀測日 2026-12-09 是離線盤點查無可用原件的查核日，效期 2027-03-31 是重查點，不是原件效期；沒有原件，所以來源仍是空陣列。",
       "collectionSeedIds": [
         "company-1519"
       ],
@@ -2362,6 +2703,17 @@
         "conclusion": "NO_LOCAL_ORIGINAL",
         "contentSplit": null,
         "relevantCandidates": []
+      },
+      "ownerRuling": {
+        "id": "RS33-OR-20261209-D2",
+        "item": "D2 沒有原件的未知格，觀測日與效期",
+        "choice": "B",
+        "decidedAtTaipei": "2026-12-09（星期三）21:0x",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+          "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+          "bytes": 5574
+        }
       }
     },
     {
@@ -2478,11 +2830,11 @@
     {
       "code": "2404",
       "pointer": "/directions/12/factors/轉",
-      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09_OWNER_1209_D2_RECHECK_R",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 D2（RS33-OR-20261209-D2）：觀測日 2026-12-09 是離線盤點查無可用原件的查核日，效期 2027-03-31 是重查點，不是原件效期；沒有原件，所以來源仍是空陣列。",
       "collectionSeedIds": [
         "company-2404"
       ],
@@ -2496,16 +2848,27 @@
         "conclusion": "NO_LOCAL_ORIGINAL",
         "contentSplit": null,
         "relevantCandidates": []
+      },
+      "ownerRuling": {
+        "id": "RS33-OR-20261209-D2",
+        "item": "D2 沒有原件的未知格，觀測日與效期",
+        "choice": "B",
+        "decidedAtTaipei": "2026-12-09（星期三）21:0x",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+          "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+          "bytes": 5574
+        }
       }
     },
     {
       "code": "2404",
       "pointer": "/directions/12/factors/缺",
-      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09_OWNER_1209_D2_RECHECK_R",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 D2（RS33-OR-20261209-D2）：觀測日 2026-12-09 是離線盤點查無可用原件的查核日，效期 2027-03-31 是重查點，不是原件效期；沒有原件，所以來源仍是空陣列。",
       "collectionSeedIds": [
         "company-2404"
       ],
@@ -2519,16 +2882,27 @@
         "conclusion": "NO_LOCAL_ORIGINAL",
         "contentSplit": null,
         "relevantCandidates": []
+      },
+      "ownerRuling": {
+        "id": "RS33-OR-20261209-D2",
+        "item": "D2 沒有原件的未知格，觀測日與效期",
+        "choice": "B",
+        "decidedAtTaipei": "2026-12-09（星期三）21:0x",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+          "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+          "bytes": 5574
+        }
       }
     },
     {
       "code": "2404",
       "pointer": "/directions/12/factors/漲",
-      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09_OWNER_1209_D2_RECHECK_R",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 D2（RS33-OR-20261209-D2）：觀測日 2026-12-09 是離線盤點查無可用原件的查核日，效期 2027-03-31 是重查點，不是原件效期；沒有原件，所以來源仍是空陣列。",
       "collectionSeedIds": [
         "company-2404"
       ],
@@ -2542,6 +2916,17 @@
         "conclusion": "NO_LOCAL_ORIGINAL",
         "contentSplit": null,
         "relevantCandidates": []
+      },
+      "ownerRuling": {
+        "id": "RS33-OR-20261209-D2",
+        "item": "D2 沒有原件的未知格，觀測日與效期",
+        "choice": "B",
+        "decidedAtTaipei": "2026-12-09（星期三）21:0x",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+          "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+          "bytes": 5574
+        }
       }
     },
     {
@@ -2658,11 +3043,11 @@
     {
       "code": "2327",
       "pointer": "/directions/13/factors/轉",
-      "status": "UNKNOWN_OFFLINE_ORIGINAL_INSUFFICIENT_AS_OF_2026-12-09",
+      "status": "UNKNOWN_OFFLINE_ORIGINAL_INSUFFICIENT_AS_OF_2026-12-09_OWNER_1209_D2_RECHECK_R",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 D2（RS33-OR-20261209-D2）：觀測日 2026-12-09 是離線盤點查無可用原件的查核日，效期 2027-03-31 是重查點，不是原件效期；沒有原件，所以來源仍是空陣列。",
       "collectionSeedIds": [
         "company-2327"
       ],
@@ -2683,16 +3068,27 @@
             "locator": "PDF p.13（產品別占比：MLCC、鉭電容等）、p.15（營收季增 11.4%，AI 為關鍵成長動能）"
           }
         ]
+      },
+      "ownerRuling": {
+        "id": "RS33-OR-20261209-D2",
+        "item": "D2 沒有原件的未知格，觀測日與效期",
+        "choice": "B",
+        "decidedAtTaipei": "2026-12-09（星期三）21:0x",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+          "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+          "bytes": 5574
+        }
       }
     },
     {
       "code": "2327",
       "pointer": "/directions/13/factors/缺",
-      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09_OWNER_1209_D2_RECHECK_R",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 D2（RS33-OR-20261209-D2）：觀測日 2026-12-09 是離線盤點查無可用原件的查核日，效期 2027-03-31 是重查點，不是原件效期；沒有原件，所以來源仍是空陣列。",
       "collectionSeedIds": [
         "company-2327"
       ],
@@ -2706,16 +3102,27 @@
         "conclusion": "NO_LOCAL_ORIGINAL",
         "contentSplit": null,
         "relevantCandidates": []
+      },
+      "ownerRuling": {
+        "id": "RS33-OR-20261209-D2",
+        "item": "D2 沒有原件的未知格，觀測日與效期",
+        "choice": "B",
+        "decidedAtTaipei": "2026-12-09（星期三）21:0x",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+          "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+          "bytes": 5574
+        }
       }
     },
     {
       "code": "2327",
       "pointer": "/directions/13/factors/漲",
-      "status": "UNKNOWN_OFFLINE_ORIGINAL_INSUFFICIENT_AS_OF_2026-12-09",
+      "status": "UNKNOWN_OFFLINE_ORIGINAL_INSUFFICIENT_AS_OF_2026-12-09_OWNER_1209_D2_RECHECK_R",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 D2（RS33-OR-20261209-D2）：觀測日 2026-12-09 是離線盤點查無可用原件的查核日，效期 2027-03-31 是重查點，不是原件效期；沒有原件，所以來源仍是空陣列。",
       "collectionSeedIds": [
         "company-2327"
       ],
@@ -2736,6 +3143,17 @@
             "locator": "PDF p.15（毛利率季增 2.5 個百分點，主要受惠價格調整及 A.I. 產品組合優化）"
           }
         ]
+      },
+      "ownerRuling": {
+        "id": "RS33-OR-20261209-D2",
+        "item": "D2 沒有原件的未知格，觀測日與效期",
+        "choice": "B",
+        "decidedAtTaipei": "2026-12-09（星期三）21:0x",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+          "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+          "bytes": 5574
+        }
       }
     },
     {
@@ -2852,14 +3270,14 @@
     {
       "code": "6446",
       "pointer": "/directions/14/factors/轉",
-      "status": "RS54_VALUE_RS55_VERIFIED",
+      "status": "RS54_VALUE_RS55_VERIFIED_OWNER_1209_D1_VALIDITY_R",
       "sources": [
         {
           "label": "公開資訊觀測站（發行者公告） 6446-mops-20261111-1",
           "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&firstin=true&step=2&off=1&year=115&month=11&seq_no=1&spoke_time=144037&spoke_date=20261111&co_id=6446&TYPEK=sii",
           "sha256": "aabc81b71f105360dc5d8e2010b9902d0803e77b6034f3e64b480082192bdbb5",
           "observedAt": "2026-11-21",
-          "validUntil": null,
+          "validUntil": "2027-03-31",
           "locator": "公告第 5、6、8 項，加拿大 ET 新適應症",
           "rawRef": {
             "path": "research/docs/imap/rotation/rs54/originals/6446-mops-20261111-1.html.gz",
@@ -2876,7 +3294,7 @@
           "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&firstin=true&step=2&off=1&year=115&month=11&seq_no=1&spoke_time=224153&spoke_date=20261118&co_id=6446&TYPEK=sii",
           "sha256": "65aab5399de63cd493f3146a52ece42ba024dd244cc762d6911b61916b971661",
           "observedAt": "2026-11-21",
-          "validUntil": null,
+          "validUntil": "2027-03-31",
           "locator": "公告第 5、6、8 項，巴西 ET 新適應症",
           "rawRef": {
             "path": "research/docs/imap/rotation/rs54/originals/6446-mops-20261118-1.html.gz",
@@ -2890,8 +3308,8 @@
         }
       ],
       "observedAt": "2026-11-18",
-      "validUntil": null,
-      "validUntilReason": "RS-54 原件沒有給效期；本輪沒有重查，維持 null。",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 D1（RS33-OR-20261209-D1）：已取得、原件未載期限的非財來源，來源到期日視同 R=2027-03-31（含當日）。RS-54 原件沒有給效期，本輪沒有重查原件；只及已取得原件，不替代缺件、不推算發布日。",
       "availableAt": "2026-11-18T22:41:53+08:00",
       "validFrom": null,
       "provenance": {
@@ -2917,16 +3335,27 @@
         "basis": "加拿大、巴西 ET 新適應症只是送件，尚未核准或銷售。",
         "by": "RS-33",
         "review": "需獨立研究審查"
+      },
+      "ownerRuling": {
+        "id": "RS33-OR-20261209-D1",
+        "item": "D1 無期限例外放寬到非財因子",
+        "choice": "B",
+        "decidedAtTaipei": "2026-12-09（星期三）21:0x",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+          "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+          "bytes": 5574
+        }
       }
     },
     {
       "code": "6446",
       "pointer": "/directions/14/factors/缺",
-      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09_OWNER_1209_D2_RECHECK_R",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 D2（RS33-OR-20261209-D2）：觀測日 2026-12-09 是離線盤點查無可用原件的查核日，效期 2027-03-31 是重查點，不是原件效期；沒有原件，所以來源仍是空陣列。",
       "collectionSeedIds": [
         "company-6446"
       ],
@@ -2940,16 +3369,27 @@
         "conclusion": "NO_LOCAL_ORIGINAL",
         "contentSplit": null,
         "relevantCandidates": []
+      },
+      "ownerRuling": {
+        "id": "RS33-OR-20261209-D2",
+        "item": "D2 沒有原件的未知格，觀測日與效期",
+        "choice": "B",
+        "decidedAtTaipei": "2026-12-09（星期三）21:0x",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+          "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+          "bytes": 5574
+        }
       }
     },
     {
       "code": "6446",
       "pointer": "/directions/14/factors/漲",
-      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09_OWNER_1209_D2_RECHECK_R",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 D2（RS33-OR-20261209-D2）：觀測日 2026-12-09 是離線盤點查無可用原件的查核日，效期 2027-03-31 是重查點，不是原件效期；沒有原件，所以來源仍是空陣列。",
       "collectionSeedIds": [
         "company-6446"
       ],
@@ -2963,6 +3403,17 @@
         "conclusion": "NO_LOCAL_ORIGINAL",
         "contentSplit": null,
         "relevantCandidates": []
+      },
+      "ownerRuling": {
+        "id": "RS33-OR-20261209-D2",
+        "item": "D2 沒有原件的未知格，觀測日與效期",
+        "choice": "B",
+        "decidedAtTaipei": "2026-12-09（星期三）21:0x",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+          "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+          "bytes": 5574
+        }
       }
     },
     {
@@ -3079,11 +3530,11 @@
     {
       "code": "2883",
       "pointer": "/directions/15/factors/轉",
-      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09_OWNER_1209_D2_RECHECK_R",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 D2（RS33-OR-20261209-D2）：觀測日 2026-12-09 是離線盤點查無可用原件的查核日，效期 2027-03-31 是重查點，不是原件效期；沒有原件，所以來源仍是空陣列。",
       "collectionSeedIds": [
         "company-2883"
       ],
@@ -3097,16 +3548,27 @@
         "conclusion": "NO_LOCAL_ORIGINAL",
         "contentSplit": null,
         "relevantCandidates": []
+      },
+      "ownerRuling": {
+        "id": "RS33-OR-20261209-D2",
+        "item": "D2 沒有原件的未知格，觀測日與效期",
+        "choice": "B",
+        "decidedAtTaipei": "2026-12-09（星期三）21:0x",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+          "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+          "bytes": 5574
+        }
       }
     },
     {
       "code": "2883",
       "pointer": "/directions/15/factors/缺",
-      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09_OWNER_1209_D2_RECHECK_R",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 D2（RS33-OR-20261209-D2）：觀測日 2026-12-09 是離線盤點查無可用原件的查核日，效期 2027-03-31 是重查點，不是原件效期；沒有原件，所以來源仍是空陣列。",
       "collectionSeedIds": [
         "company-2883"
       ],
@@ -3120,16 +3582,27 @@
         "conclusion": "NO_LOCAL_ORIGINAL",
         "contentSplit": null,
         "relevantCandidates": []
+      },
+      "ownerRuling": {
+        "id": "RS33-OR-20261209-D2",
+        "item": "D2 沒有原件的未知格，觀測日與效期",
+        "choice": "B",
+        "decidedAtTaipei": "2026-12-09（星期三）21:0x",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+          "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+          "bytes": 5574
+        }
       }
     },
     {
       "code": "2883",
       "pointer": "/directions/15/factors/漲",
-      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09_OWNER_1209_D2_RECHECK_R",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 D2（RS33-OR-20261209-D2）：觀測日 2026-12-09 是離線盤點查無可用原件的查核日，效期 2027-03-31 是重查點，不是原件效期；沒有原件，所以來源仍是空陣列。",
       "collectionSeedIds": [
         "company-2883"
       ],
@@ -3143,6 +3616,17 @@
         "conclusion": "NO_LOCAL_ORIGINAL",
         "contentSplit": null,
         "relevantCandidates": []
+      },
+      "ownerRuling": {
+        "id": "RS33-OR-20261209-D2",
+        "item": "D2 沒有原件的未知格，觀測日與效期",
+        "choice": "B",
+        "decidedAtTaipei": "2026-12-09（星期三）21:0x",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+          "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+          "bytes": 5574
+        }
       }
     },
     {
@@ -3278,11 +3762,11 @@
     {
       "code": "3029",
       "pointer": "/directions/16/factors/轉",
-      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09_OWNER_1209_D2_RECHECK_R",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 D2（RS33-OR-20261209-D2）：觀測日 2026-12-09 是離線盤點查無可用原件的查核日，效期 2027-03-31 是重查點，不是原件效期；沒有原件，所以來源仍是空陣列。",
       "collectionSeedIds": [
         "company-3029"
       ],
@@ -3296,16 +3780,27 @@
         "conclusion": "NO_LOCAL_ORIGINAL",
         "contentSplit": null,
         "relevantCandidates": []
+      },
+      "ownerRuling": {
+        "id": "RS33-OR-20261209-D2",
+        "item": "D2 沒有原件的未知格，觀測日與效期",
+        "choice": "B",
+        "decidedAtTaipei": "2026-12-09（星期三）21:0x",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+          "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+          "bytes": 5574
+        }
       }
     },
     {
       "code": "3029",
       "pointer": "/directions/16/factors/缺",
-      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09_OWNER_1209_D2_RECHECK_R",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 D2（RS33-OR-20261209-D2）：觀測日 2026-12-09 是離線盤點查無可用原件的查核日，效期 2027-03-31 是重查點，不是原件效期；沒有原件，所以來源仍是空陣列。",
       "collectionSeedIds": [
         "company-3029"
       ],
@@ -3319,16 +3814,27 @@
         "conclusion": "NO_LOCAL_ORIGINAL",
         "contentSplit": null,
         "relevantCandidates": []
+      },
+      "ownerRuling": {
+        "id": "RS33-OR-20261209-D2",
+        "item": "D2 沒有原件的未知格，觀測日與效期",
+        "choice": "B",
+        "decidedAtTaipei": "2026-12-09（星期三）21:0x",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+          "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+          "bytes": 5574
+        }
       }
     },
     {
       "code": "3029",
       "pointer": "/directions/16/factors/漲",
-      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09_OWNER_1209_D2_RECHECK_R",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 D2（RS33-OR-20261209-D2）：觀測日 2026-12-09 是離線盤點查無可用原件的查核日，效期 2027-03-31 是重查點，不是原件效期；沒有原件，所以來源仍是空陣列。",
       "collectionSeedIds": [
         "company-3029"
       ],
@@ -3342,6 +3848,17 @@
         "conclusion": "NO_LOCAL_ORIGINAL",
         "contentSplit": null,
         "relevantCandidates": []
+      },
+      "ownerRuling": {
+        "id": "RS33-OR-20261209-D2",
+        "item": "D2 沒有原件的未知格，觀測日與效期",
+        "choice": "B",
+        "decidedAtTaipei": "2026-12-09（星期三）21:0x",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+          "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+          "bytes": 5574
+        }
       }
     },
     {
@@ -3458,11 +3975,11 @@
     {
       "code": "6782",
       "pointer": "/directions/17/factors/轉",
-      "status": "UNKNOWN_OFFLINE_ORIGINAL_INSUFFICIENT_AS_OF_2026-12-09",
+      "status": "UNKNOWN_OFFLINE_ORIGINAL_INSUFFICIENT_AS_OF_2026-12-09_OWNER_1209_D2_RECHECK_R",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 D2（RS33-OR-20261209-D2）：觀測日 2026-12-09 是離線盤點查無可用原件的查核日，效期 2027-03-31 是重查點，不是原件效期；沒有原件，所以來源仍是空陣列。",
       "collectionSeedIds": [
         "company-6782"
       ],
@@ -3483,16 +4000,27 @@
             "locator": "PDF p.4–6（綜合損益、地區別營收）"
           }
         ]
+      },
+      "ownerRuling": {
+        "id": "RS33-OR-20261209-D2",
+        "item": "D2 沒有原件的未知格，觀測日與效期",
+        "choice": "B",
+        "decidedAtTaipei": "2026-12-09（星期三）21:0x",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+          "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+          "bytes": 5574
+        }
       }
     },
     {
       "code": "6782",
       "pointer": "/directions/17/factors/缺",
-      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09_OWNER_1209_D2_RECHECK_R",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 D2（RS33-OR-20261209-D2）：觀測日 2026-12-09 是離線盤點查無可用原件的查核日，效期 2027-03-31 是重查點，不是原件效期；沒有原件，所以來源仍是空陣列。",
       "collectionSeedIds": [
         "company-6782"
       ],
@@ -3506,16 +4034,27 @@
         "conclusion": "NO_LOCAL_ORIGINAL",
         "contentSplit": null,
         "relevantCandidates": []
+      },
+      "ownerRuling": {
+        "id": "RS33-OR-20261209-D2",
+        "item": "D2 沒有原件的未知格，觀測日與效期",
+        "choice": "B",
+        "decidedAtTaipei": "2026-12-09（星期三）21:0x",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+          "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+          "bytes": 5574
+        }
       }
     },
     {
       "code": "6782",
       "pointer": "/directions/17/factors/漲",
-      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09_OWNER_1209_D2_RECHECK_R",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 D2（RS33-OR-20261209-D2）：觀測日 2026-12-09 是離線盤點查無可用原件的查核日，效期 2027-03-31 是重查點，不是原件效期；沒有原件，所以來源仍是空陣列。",
       "collectionSeedIds": [
         "company-6782"
       ],
@@ -3529,6 +4068,17 @@
         "conclusion": "NO_LOCAL_ORIGINAL",
         "contentSplit": null,
         "relevantCandidates": []
+      },
+      "ownerRuling": {
+        "id": "RS33-OR-20261209-D2",
+        "item": "D2 沒有原件的未知格，觀測日與效期",
+        "choice": "B",
+        "decidedAtTaipei": "2026-12-09（星期三）21:0x",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+          "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+          "bytes": 5574
+        }
       }
     },
     {
@@ -3761,11 +4311,11 @@
     {
       "code": "1303",
       "pointer": "/directions/18/factors/缺",
-      "status": "UNKNOWN_OFFLINE_ORIGINAL_INSUFFICIENT_AS_OF_2026-12-09",
+      "status": "UNKNOWN_OFFLINE_ORIGINAL_INSUFFICIENT_AS_OF_2026-12-09_OWNER_1209_D2_RECHECK_R",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 D2（RS33-OR-20261209-D2）：觀測日 2026-12-09 是離線盤點查無可用原件的查核日，效期 2027-03-31 是重查點，不是原件效期；沒有原件，所以來源仍是空陣列。",
       "collectionSeedIds": [
         "company-1303"
       ],
@@ -3786,16 +4336,27 @@
             "locator": "PDF p.7–9、p.11（電子材料供給極度吃緊、供需缺口擴大、產能利用率趨近滿載）"
           }
         ]
+      },
+      "ownerRuling": {
+        "id": "RS33-OR-20261209-D2",
+        "item": "D2 沒有原件的未知格，觀測日與效期",
+        "choice": "B",
+        "decidedAtTaipei": "2026-12-09（星期三）21:0x",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+          "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+          "bytes": 5574
+        }
       }
     },
     {
       "code": "1303",
       "pointer": "/directions/18/factors/漲",
-      "status": "UNKNOWN_OFFLINE_ORIGINAL_INSUFFICIENT_AS_OF_2026-12-09",
+      "status": "UNKNOWN_OFFLINE_ORIGINAL_INSUFFICIENT_AS_OF_2026-12-09_OWNER_1209_D2_RECHECK_R",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 D2（RS33-OR-20261209-D2）：觀測日 2026-12-09 是離線盤點查無可用原件的查核日，效期 2027-03-31 是重查點，不是原件效期；沒有原件，所以來源仍是空陣列。",
       "collectionSeedIds": [
         "company-1303"
       ],
@@ -3816,6 +4377,17 @@
             "locator": "PDF p.7–9（電子材料適時調漲售價、化工乙二醇市價走高）"
           }
         ]
+      },
+      "ownerRuling": {
+        "id": "RS33-OR-20261209-D2",
+        "item": "D2 沒有原件的未知格，觀測日與效期",
+        "choice": "B",
+        "decidedAtTaipei": "2026-12-09（星期三）21:0x",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+          "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+          "bytes": 5574
+        }
       }
     },
     {
@@ -3908,11 +4480,11 @@
     {
       "code": "1303",
       "pointer": "/directions/18/valuation",
-      "status": "OWNER_O6_1B_NONE_THIS_PERIOD_RS52_OLD_SCENARIO_WITHDRAWN",
+      "status": "OWNER_O6_1B_NONE_THIS_PERIOD_RS52_OLD_SCENARIO_WITHDRAWN_OWNER_1209_D3A_RECHECK_R",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "估值原件與同窗模型本輪未重建；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 D3a（RS33-OR-20261209-D3a）：method 已是 none（本人 2026-12-03 O6 選 1B），效期 2027-03-31 是本期不估的重查點，不是估值主張；觀測日 2026-12-09 是離線盤點確認本輪沒有重建估值原件的查核日。",
       "collectionSeedIds": [
         "company-1303"
       ],
@@ -3958,8 +4530,19 @@
             "#116 合併、交 P4、啟用續期"
           ]
         },
-        "note": "依本人 O6 裁示 1B 改 none。comparable 照 P4 none 分支固定值 false；沒有 EPS、倍數、合理價，也沒有效期依據，validUntil 維持 null。舊情境數字只在 directions-diff.json 的 from。",
+        "note": "依本人 O6 裁示 1B 改 none。comparable 照 P4 none 分支固定值 false；沒有 EPS、倍數、合理價。1B 本身沒有給效期（12/03 至 12/09 的候選 validUntil 是 null），效期依據見 validUntilReason。舊情境數字只在 directions-diff.json 的 from。",
         "supersedes": "2026-12-01 r2／r3 候選寫的「沒有改 method、維持 conditional」"
+      },
+      "ownerRuling": {
+        "id": "RS33-OR-20261209-D3a",
+        "item": "D3a 兩欄本期不估（none）的效期",
+        "choice": "B",
+        "decidedAtTaipei": "2026-12-09（星期三）21:0x",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+          "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+          "bytes": 5574
+        }
       }
     },
     {
@@ -4026,11 +4609,11 @@
     {
       "code": "3491",
       "pointer": "/directions/19/factors/轉",
-      "status": "UNKNOWN_OFFLINE_ORIGINAL_INSUFFICIENT_AS_OF_2026-12-09",
+      "status": "UNKNOWN_OFFLINE_ORIGINAL_INSUFFICIENT_AS_OF_2026-12-09_OWNER_1209_D2_RECHECK_R",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 D2（RS33-OR-20261209-D2）：觀測日 2026-12-09 是離線盤點查無可用原件的查核日，效期 2027-03-31 是重查點，不是原件效期；沒有原件，所以來源仍是空陣列。",
       "collectionSeedIds": [
         "company-3491"
       ],
@@ -4051,16 +4634,27 @@
             "locator": "主旨：董事會決議美國子公司取得不動產（Ontario, CA，不高於 900 萬美元）"
           }
         ]
+      },
+      "ownerRuling": {
+        "id": "RS33-OR-20261209-D2",
+        "item": "D2 沒有原件的未知格，觀測日與效期",
+        "choice": "B",
+        "decidedAtTaipei": "2026-12-09（星期三）21:0x",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+          "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+          "bytes": 5574
+        }
       }
     },
     {
       "code": "3491",
       "pointer": "/directions/19/factors/缺",
-      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09_OWNER_1209_D2_RECHECK_R",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 D2（RS33-OR-20261209-D2）：觀測日 2026-12-09 是離線盤點查無可用原件的查核日，效期 2027-03-31 是重查點，不是原件效期；沒有原件，所以來源仍是空陣列。",
       "collectionSeedIds": [
         "company-3491"
       ],
@@ -4074,16 +4668,27 @@
         "conclusion": "NO_LOCAL_ORIGINAL",
         "contentSplit": null,
         "relevantCandidates": []
+      },
+      "ownerRuling": {
+        "id": "RS33-OR-20261209-D2",
+        "item": "D2 沒有原件的未知格，觀測日與效期",
+        "choice": "B",
+        "decidedAtTaipei": "2026-12-09（星期三）21:0x",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+          "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+          "bytes": 5574
+        }
       }
     },
     {
       "code": "3491",
       "pointer": "/directions/19/factors/漲",
-      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09",
+      "status": "UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09_OWNER_1209_D2_RECHECK_R",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 D2（RS33-OR-20261209-D2）：觀測日 2026-12-09 是離線盤點查無可用原件的查核日，效期 2027-03-31 是重查點，不是原件效期；沒有原件，所以來源仍是空陣列。",
       "collectionSeedIds": [
         "company-3491"
       ],
@@ -4097,6 +4702,17 @@
         "conclusion": "NO_LOCAL_ORIGINAL",
         "contentSplit": null,
         "relevantCandidates": []
+      },
+      "ownerRuling": {
+        "id": "RS33-OR-20261209-D2",
+        "item": "D2 沒有原件的未知格，觀測日與效期",
+        "choice": "B",
+        "decidedAtTaipei": "2026-12-09（星期三）21:0x",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+          "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+          "bytes": 5574
+        }
       }
     },
     {
@@ -4189,11 +4805,11 @@
     {
       "code": "3491",
       "pointer": "/directions/19/valuation",
-      "status": "NO_NEW_VALUATION_SOURCE_AS_OF_2026-12-01",
+      "status": "NO_NEW_VALUATION_SOURCE_AS_OF_2026-12-01_OWNER_1209_D3A_RECHECK_R",
       "sources": [],
-      "observedAt": null,
-      "validUntil": null,
-      "validUntilReason": "估值原件與同窗模型本輪未重建；不以 rubric 季底自動展延。",
+      "observedAt": "2026-12-09",
+      "validUntil": "2027-03-31",
+      "validUntilReason": "本人 2026-12-09 D3a（RS33-OR-20261209-D3a）：method 已是 none（沿用原 method none），效期 2027-03-31 是本期不估的重查點，不是估值主張；觀測日 2026-12-09 是離線盤點確認本輪沒有重建估值原件的查核日。",
       "collectionSeedIds": [
         "company-3491"
       ],
@@ -4202,6 +4818,17 @@
         "toValue": false,
         "asOf": "2026-12-09",
         "basis": "P4 judgment-v2 valuation none 分支 comparable const false；method 沿用 none，未改"
+      },
+      "ownerRuling": {
+        "id": "RS33-OR-20261209-D3a",
+        "item": "D3a 兩欄本期不估（none）的效期",
+        "choice": "B",
+        "decidedAtTaipei": "2026-12-09（星期三）21:0x",
+        "record": {
+          "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+          "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+          "bytes": 5574
+        }
       }
     },
     {

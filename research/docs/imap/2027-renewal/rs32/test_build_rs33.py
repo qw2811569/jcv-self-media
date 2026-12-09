@@ -57,6 +57,18 @@ def snap_1206(name):
 
 POINTERS_1206 = {'/directions/0/factors/轉'} | {f'/directions/{i}/factors/財' for i in range(20)}
 
+# 12/09 離線盤點那一版（JSM-12 head）。本人 12/09 D1、D2、D3a 的差異由 Owner1209Tests 對這一版核。
+SNAPSHOT_1209 = '0f6b837765a8d1938b2910aeceb6bcbe47904843'
+
+
+def snap_1209(name):
+    raw = subprocess.check_output(['git', '-C', str(REPO), 'show', f'{SNAPSHOT_1209}:{REL}{name}'])
+    return json.loads(raw), raw
+
+
+def owner_1209():
+    return json.loads(build_rs33.OWNER_1209.read_bytes())
+
 
 FIN_TAIL_1206 = '會計政策、重編與合併範圍變動及獨立研究審查尚未完成；來源效期：'
 
@@ -152,7 +164,10 @@ class Owner1B2ATests(unittest.TestCase):
         # P4 none 分支 additionalProperties=false：不能留 eps／multiple／scenario／任何價格欄位
         self.assertEqual(set(v), {'method', 'comparable', 'quality', 'sources', 'validUntil', 'legacyBasis', 'reason'})
         self.assertEqual(v['sources'], [])
-        self.assertIsNone(v['validUntil'], '沒有效期依據，不能造日期')
+        before = snap_1209('judgment.json')[0]['directions'][NANYA]['valuation']
+        self.assertIsNone(before['validUntil'], '1B 本身沒給效期：12/09 裁示前是 null')
+        self.assertEqual(v['validUntil'], owner_1209()['earliestRecheck'], '效期只來自本人 12/09 D3a')
+        self.assertIn('D3a', v['reason'])
 
     def test_no_old_numbers_outside_from(self):
         for p in sorted(COMMITTED.iterdir()):
@@ -632,7 +647,10 @@ def leaves(x, p=''):
 
 
 class OfflineFill1209Tests(unittest.TestCase):
-    """12/09 離線盤點：只把 52 個空白轉／缺／漲改成 P4 未知寫法，另把 3491 none 的 comparable 改成 P4 固定值。"""
+    """12/09 離線盤點：只把 52 個空白轉／缺／漲改成 P4 未知寫法，另把 3491 none 的 comparable 改成 P4 固定值。
+
+    比對的是離線盤點那一版（SNAPSHOT_1209）；之後本人 12/09 D1、D2、D3a 的改動由 Owner1209Tests 核。
+    """
 
     def setUp(self):
         self.inv = json.loads(build_rs33.OFFLINE_INV.read_bytes())
@@ -655,22 +673,22 @@ class OfflineFill1209Tests(unittest.TestCase):
             self.assertEqual(node['sources'], [], p)
 
     def test_only_authorized_leaves_changed_since_1206(self):
-        old, new = dict(leaves(snap_1206('judgment.json')[0])), dict(leaves(now('judgment.json')[0]))
+        old, new = dict(leaves(snap_1206('judgment.json')[0])), dict(leaves(snap_1209('judgment.json')[0]))
         changed = {p for p in set(old) | set(new) if old.get(p, '<absent>') != new.get(p, '<absent>')}
         want = {f'{p}/{k}' for p in self.sent for k in ('level', 'reason')} | {'/directions/19/valuation/comparable'}
         self.assertEqual(changed, want)
         self.assertEqual(len(changed), 105)
-        old_e, new_e = snap_1206('field-evidence.json')[0], now('field-evidence.json')[0]
+        old_e, new_e = snap_1206('field-evidence.json')[0], snap_1209('field-evidence.json')[0]
         moved = {a['pointer'] for a, b in zip(old_e['entries'], new_e['entries']) if a != b}
         self.assertEqual(moved, self.sent | {'/directions/19/valuation'})
         for name in ('financial-inputs.json', 'rubric.json', 'rubric-diff.json'):
-            self.assertEqual(snap_1206(name)[1], now(name)[1], name)
+            self.assertEqual(snap_1206(name)[1], snap_1209(name)[1], name)
         self.assertEqual([r['from'] for r in snap_1206('directions-diff.json')[0]],
-                         [r['from'] for r in now('directions-diff.json')[0]])
+                         [r['from'] for r in snap_1209('directions-diff.json')[0]])
 
     def test_unknown_cells_use_p4_sentinel_and_keep_dates_empty(self):
-        j, _ = now('judgment.json')
-        fe = {e['pointer']: e for e in now('field-evidence.json')[0]['entries']}
+        j, _ = snap_1209('judgment.json')
+        fe = {e['pointer']: e for e in snap_1209('field-evidence.json')[0]['entries']}
         cells = {c['pointer']: c for c in self.inv['cells']}
         for p in self.sent:
             i, f = int(p.split('/')[2]), p.split('/')[-1]
@@ -702,11 +720,12 @@ class OfflineFill1209Tests(unittest.TestCase):
 
     def test_3491_comparable_is_p4_constant_and_method_unchanged(self):
         old = snap_1206('judgment.json')[0]['directions'][19]['valuation']
-        new = now('judgment.json')[0]['directions'][19]['valuation']
+        new = snap_1209('judgment.json')[0]['directions'][19]['valuation']
         self.assertEqual(old['method'], 'none')
         self.assertIsNone(old['comparable'])
         self.assertEqual({k: v for k, v in old.items() if k != 'comparable'}, {k: v for k, v in new.items() if k != 'comparable'})
         self.assertIs(new['comparable'], False)
+        self.assertIs(now('judgment.json')[0]['directions'][19]['valuation']['comparable'], False)
         e = next(x for x in now('field-evidence.json')[0]['entries'] if x['pointer'] == '/directions/19/valuation')
         self.assertEqual((e['comparableFix']['fromValue'], e['comparableFix']['toValue']), (None, False))
 
@@ -721,34 +740,41 @@ class OfflineFill1209Tests(unittest.TestCase):
         for k in ('ownerRuling', 'decidedAt', 'adopted'):
             self.assertEqual(old.get(k), new.get(k))
 
-    def run_with_inventory(self, mutate):
+    def run_with_inventory(self, mutate, expect):
+        """改過的盤點配一份跟它對得上的 12/09 裁示紀錄，確認擋下的是盤點檢查本身，不是 D2 的 SHA 比對。"""
         inv = json.loads(build_rs33.OFFLINE_INV.read_bytes())
         mutate(inv)
         tmp = Path(tempfile.mkdtemp())
         try:
             path = tmp / build_rs33.OFFLINE_INV.name
-            path.write_bytes(json.dumps(inv, ensure_ascii=False).encode('utf-8'))
-            with mock.patch.object(build_rs33, 'OFFLINE_INV', path), mock.patch.object(build_rs33, 'ref', lambda p: dict(path=p.name)):
-                build_rs33.build(P4, tmp / 'out')
+            raw = json.dumps(inv, ensure_ascii=False).encode('utf-8')
+            path.write_bytes(raw)
+            rec = owner_1209()
+            d2 = next(r for r in rec['rulings'] if r['id'].endswith('-D2'))
+            d2['scope'].update(inventorySha256=hashlib.sha256(raw).hexdigest(), count=len(inv['sentinelPointers']))
+            owner = tmp / build_rs33.OWNER_1209.name
+            owner.write_bytes(json.dumps(rec, ensure_ascii=False).encode('utf-8'))
+            with mock.patch.object(build_rs33, 'OFFLINE_INV', path), mock.patch.object(build_rs33, 'OWNER_1209', owner), \
+                    mock.patch.object(build_rs33, 'ref', lambda p: dict(path=p.name)):
+                with self.assertRaises(SystemExit) as caught:
+                    build_rs33.build(P4, tmp / 'out')
+            self.assertIn(expect, str(caught.exception))
         finally:
             shutil.rmtree(tmp)
 
     @unittest.skipUnless((P4 / '.git').exists(), 'P4 repo 不在本機')
     def test_inventory_for_another_base_is_rejected(self):
-        with self.assertRaises(SystemExit):
-            self.run_with_inventory(lambda inv: inv['base'].update(commit='0' * 40))
+        self.run_with_inventory(lambda inv: inv['base'].update(commit='0' * 40), '離線盤點不是對固定候選做的')
 
     @unittest.skipUnless((P4 / '.git').exists(), 'P4 repo 不在本機')
     def test_valued_cell_listed_as_unknown_is_rejected(self):
         def add(inv):
             inv['sentinelPointers'].append('/directions/3/factors/轉')
-        with self.assertRaises(SystemExit):
-            self.run_with_inventory(add)
+        self.run_with_inventory(add, '離線盤點列了未知格')
 
     @unittest.skipUnless((P4 / '.git').exists(), 'P4 repo 不在本機')
     def test_blank_cell_missing_from_inventory_is_rejected(self):
-        with self.assertRaises(SystemExit):
-            self.run_with_inventory(lambda inv: inv['sentinelPointers'].remove('/directions/0/factors/缺'))
+        self.run_with_inventory(lambda inv: inv['sentinelPointers'].remove('/directions/0/factors/缺'), '不在離線盤點的未知格名單')
 
     def test_inventory_repo_originals_match_recorded_sha(self):
         checked = 0
@@ -783,6 +809,211 @@ class OfflineFill1209Tests(unittest.TestCase):
         self.assertEqual(hosts, {'mopsov.twse.com.tw', 'www.twse.com.tw'})
         self.assertEqual(req['totalGets'], sum(it['gets'] for it in req['items']))
 
+
+
+D1_CELLS = {'/directions/3/factors/轉': '2344', '/directions/6/factors/轉': '3661', '/directions/14/factors/轉': '6446'}
+D3A_CELLS = {'/directions/18/valuation': '1303', '/directions/19/valuation': '3491'}
+# 本人 12/09 沒裁的 D7 過期組（2344 缺、漲，1560 轉，1303 轉）；1303 催化另核。
+EXPIRED_1209 = ('/directions/3/factors/缺', '/directions/3/factors/漲', '/directions/8/factors/轉', '/directions/18/factors/轉')
+
+
+def cell(j, pointer):
+    parts = pointer.split('/')
+    d = j['directions'][int(parts[2])]
+    return d['factors'][parts[4]] if parts[3] == 'factors' else d[parts[3]]
+
+
+def rulings_of(rec):
+    return {r['id'].rsplit('-', 1)[1]: r for r in rec['rulings']}
+
+
+class Owner1209Tests(unittest.TestCase):
+    """本人 2026-12-09 D1、D2、D3a（HA hc 轉 t9）：對 SNAPSHOT_1209 只動這三題的格；D3b–D8、R1–R3 交正式環境，不套。"""
+
+    def setUp(self):
+        self.rec = owner_1209()
+        self.R, self.CHECK = self.rec['earliestRecheck'], self.rec['checkDate']
+        self.sent = set(json.loads(build_rs33.OFFLINE_INV.read_bytes())['sentinelPointers'])
+        self.j = now('judgment.json')[0]
+        self.fe = {e['pointer']: e for e in now('field-evidence.json')[0]['entries']}
+        self.old = snap_1209('judgment.json')[0]
+        self.old_fe = {e['pointer']: e for e in snap_1209('field-evidence.json')[0]['entries']}
+
+    def test_record_shape(self):
+        rec = self.rec
+        self.assertEqual((rec['checkDate'], rec['earliestRecheck']), ('2026-12-09', '2027-03-31'))
+        self.assertEqual(list(rulings_of(rec)), ['D1', 'D2', 'D3a'])
+        self.assertTrue(all(r['choice'] == 'B' for r in rec['rulings']))
+        self.assertEqual([x['item'] for x in rec['notRuled']['items']], ['D3b', 'D4', 'D5', 'D6', 'D7', 'D8', 'R1', 'R2', 'R3'])
+        self.assertEqual(rec['notRuled']['ownerWords'], '不然就留給正式環境去補齊資料')
+        self.assertIs(rec['ownerWordsVerbatim'], False)
+        self.assertIs(rec['p4Registered'], False)
+        self.assertIn('HA', rec['channel'])
+        self.assertIn('hc', rec['channel'])
+        r = rulings_of(rec)
+        self.assertEqual({c['pointer']: c['code'] for c in r['D1']['scope']['cells']}, D1_CELLS)
+        self.assertEqual([c['pointer'] for c in r['D1']['scope']['excluded']], ['/directions/0/factors/轉'])
+        self.assertEqual(r['D2']['scope']['inventorySha256'], hashlib.sha256(build_rs33.OFFLINE_INV.read_bytes()).hexdigest())
+        self.assertEqual(r['D2']['scope']['count'], len(self.sent))
+        self.assertEqual({c['pointer']: c['code'] for c in r['D3a']['scope']['cells']}, D3A_CELLS)
+
+    def test_only_authorized_leaves_changed_since_1209(self):
+        import re
+        old, new = dict(leaves(self.old)), dict(leaves(self.j))
+        changed = {p for p in set(old) | set(new) if old.get(p, '<absent>') != new.get(p, '<absent>')}
+        d1 = set()
+        for p in D1_CELLS:
+            d1 |= {f'{p}/validUntil', f'{p}/reason'} | {f'{p}/sources/{k}/validUntil' for k in range(len(cell(self.j, p)['sources']))}
+        d2 = {f'{p}/{k}' for p in self.sent for k in ('observedAt', 'validUntil', 'reason')}
+        d3a = {f'{p}/{k}' for p in D3A_CELLS for k in ('validUntil', 'reason')}
+        self.assertEqual(changed, d1 | d2 | d3a)
+        self.assertEqual((len(d1), len(d2), len(d3a)), (10, 156, 4))
+        moved = {p for p in self.fe if self.fe[p] != self.old_fe[p]}
+        self.assertEqual(moved, set(D1_CELLS) | self.sent | set(D3A_CELLS))
+        allow = re.compile(r'^/(status|observedAt|validUntil|validUntilReason|sources/\d+/validUntil|ownerRuling/.+)$')
+        for p in moved:
+            a, b = dict(leaves(self.old_fe[p])), dict(leaves(self.fe[p]))
+            keys = {k for k in set(a) | set(b) if a.get(k, '<absent>') != b.get(k, '<absent>')}
+            if p == '/directions/18/valuation':
+                keys.discard('/methodChange/note')
+            self.assertEqual({k for k in keys if not allow.match(k)}, set(), p)
+        for name in ('financial-inputs.json', 'rubric.json', 'rubric-diff.json'):
+            self.assertEqual(snap_1209(name)[1], now(name)[1], name)
+        self.assertEqual([r['from'] for r in snap_1209('directions-diff.json')[0]], [r['from'] for r in now('directions-diff.json')[0]])
+
+    def test_d1_cells_take_r_and_wistron_stays_disabled(self):
+        for p, code in D1_CELLS.items():
+            node, e, old = cell(self.j, p), self.fe[p], cell(self.old, p)
+            self.assertEqual(e['code'], code)
+            self.assertTrue(e['sources'], '只及已取得原件')
+            self.assertTrue(all(s.get('validUntil') is None for s in old['sources'] + self.old_fe[p]['sources']), '原件未載期限')
+            self.assertEqual((node['validUntil'], e['validUntil']), (self.R, self.R), p)
+            self.assertTrue(all(s['validUntil'] == self.R for s in node['sources'] + e['sources']), p)
+            self.assertTrue(all(s['observedAt'] <= self.R for s in e['sources']) and node['observedAt'] <= self.R, '不倒填')
+            self.assertTrue(node['reason'].startswith(old['reason']), '原理由不改寫，只補效期句')
+            self.assertIn('D1 裁示', node['reason'])
+            self.assertIn('RS33-OR-20261209-D1', e['validUntilReason'])
+            self.assertEqual(e['ownerRuling']['id'], 'RS33-OR-20261209-D1')
+        w = '/directions/0/factors/轉'
+        self.assertEqual(cell(self.j, w), cell(self.old, w), '3231 轉 W-A 停用，R1 未裁')
+        self.assertEqual(self.fe[w], self.old_fe[w])
+        self.assertIsNone(self.fe[w]['validUntil'])
+
+    def test_d2_cells_get_check_date_and_recheck(self):
+        for p in self.sent:
+            node, e = cell(self.j, p), self.fe[p]
+            self.assertEqual((node['level'], node['gapStatus'], node['sources'], e['sources']), (0, 'pending', [], []), p)
+            self.assertEqual((node['observedAt'], node['validUntil'], e['observedAt'], e['validUntil']),
+                             (self.CHECK, self.R, self.CHECK, self.R), p)
+            self.assertIn(f'D2 裁示：觀測日 {self.CHECK} 是查無原件的查核日，效期 {self.R} 是重查點，不是原件效期', node['reason'])
+            self.assertIn(e['offlineInventory']['cell'], node['reason'])
+            self.assertTrue(e['status'].startswith(self.old_fe[p]['status']))
+            self.assertIn('不是原件效期', e['validUntilReason'])
+            self.assertEqual(e['ownerRuling']['id'], 'RS33-OR-20261209-D2')
+
+    def test_d3a_only_the_two_none_valuations(self):
+        nones = {f'/directions/{i}/valuation' for i, d in enumerate(self.j['directions']) if d['valuation']['method'] == 'none'}
+        self.assertEqual(nones, set(D3A_CELLS))
+        for p in D3A_CELLS:
+            v, e, old = cell(self.j, p), self.fe[p], cell(self.old, p)
+            self.assertEqual(v['validUntil'], self.R)
+            self.assertEqual((e['observedAt'], e['validUntil']), (self.CHECK, self.R))
+            self.assertEqual({k: x for k, x in v.items() if k not in ('validUntil', 'reason')},
+                             {k: x for k, x in old.items() if k not in ('validUntil', 'reason')}, '方法、comparable、quality、sources 不動')
+            self.assertTrue(v['reason'].startswith(old['reason']))
+            self.assertIn('D3a', v['reason'])
+            self.assertIn('1B', v['reason'])
+            self.assertEqual(e['ownerRuling']['id'], 'RS33-OR-20261209-D3a')
+        self.assertNotIn('validUntil 維持 null', self.fe['/directions/18/valuation']['methodChange']['note'])
+        others = [d['valuation'] for d in self.j['directions'] if d['valuation']['method'] != 'none']
+        self.assertEqual(len(others), 18)
+        self.assertTrue(all(v['validUntil'] is None for v in others), 'D3b 未裁：其他 18 欄估值效期不動')
+
+    def test_not_ruled_items_untouched(self):
+        for a, b in zip(self.old['directions'], self.j['directions']):
+            self.assertEqual(a['catalyst'], b['catalyst'])                  # D4、D7 的 1303 催化
+            self.assertEqual(a['headlineTemplate'], b['headlineTemplate'])  # D5
+            self.assertEqual(a['valuation']['method'], b['valuation']['method'])  # D3b
+        self.assertEqual(snap_1209('financial-inputs.json')[1], now('financial-inputs.json')[1])  # D6、R3
+        self.assertIn('待核', cell(self.j, '/directions/3/factors/轉')['reason'], 'R2 未裁：RS-54 原文不改寫')
+        for p in EXPIRED_1209:  # D7
+            self.assertEqual(cell(self.j, p), cell(self.old, p), p)
+            self.assertEqual(self.fe[p], self.old_fe[p], p)
+            self.assertLess(cell(self.j, p)['validUntil'], '2027-01-04', p)
+        self.assertEqual(cell(self.j, '/directions/18/catalyst')['validUntil'], '2026-12-31')
+
+    def test_no_dangling_marker_in_new_text(self):
+        sys.path.insert(0, str(REPO / 'research/scripts/research'))
+        import check_p4_handoff as gate
+        for p in set(D1_CELLS) | self.sent | set(D3A_CELLS):
+            old_reason = '' if p in self.sent else cell(self.old, p)['reason']
+            texts = [cell(self.j, p)['reason'][len(old_reason):]]
+            a = dict(leaves(self.old_fe[p]))
+            texts += [v for k, v in leaves(self.fe[p]) if isinstance(v, str) and a.get(k) != v]
+            for text in texts:
+                self.assertIsNone(gate.MARKER.search(text), (p, text[:60]))
+
+    def test_d1_refuses_stated_term_missing_source_or_backfill(self):
+        p = '/directions/3/factors/轉'
+        rec, d1 = self.rec, rulings_of(self.rec)['D1']
+
+        def attempt(node_fix=None, entry_fix=None, bounds=(), until=None):
+            node, entry = json.loads(json.dumps(cell(self.old, p))), json.loads(json.dumps(self.old_fe[p]))
+            (node_fix or (lambda n: None))(node)
+            (entry_fix or (lambda e: None))(entry)
+            ruling = dict(d1, validUntil=until or d1['validUntil'])
+            with self.assertRaises(SystemExit) as caught:
+                build_rs33.apply_d1(node, entry, dict(validityBounds=list(bounds)), rec, ruling)
+            return str(caught.exception)
+        self.assertIn('原件未載期限', attempt(entry_fix=lambda e: e['sources'][0].update(validUntil='2027-01-31')))
+        self.assertIn('原件未載期限', attempt(bounds=[dict(basis='測試')]))
+        self.assertIn('原件未載期限', attempt(entry_fix=lambda e: e.update(sources=[])))
+        self.assertIn('不倒填', attempt(until='2026-11-01'))
+
+    def run_with_owner(self, mutate):
+        rec = owner_1209()
+        mutate(rec)
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            path = tmp / build_rs33.OWNER_1209.name
+            path.write_bytes(json.dumps(rec, ensure_ascii=False).encode('utf-8'))
+            with mock.patch.object(build_rs33, 'OWNER_1209', path), mock.patch.object(build_rs33, 'ref', lambda p: dict(path=p.name)):
+                build_rs33.build(P4, tmp / 'out')
+            return json.loads((tmp / 'out/judgment.json').read_bytes())
+        finally:
+            shutil.rmtree(tmp)
+
+    @unittest.skipUnless((P4 / '.git').exists(), 'P4 repo 不在本機')
+    def test_dates_come_from_record_not_code(self):
+        def shift(rec):
+            rec['earliestRecheck'] = '2027-03-30'
+            for r in rec['rulings']:
+                r['validUntil'] = '2027-03-30'
+        j = self.run_with_owner(shift)
+        for p in list(D1_CELLS) + sorted(self.sent) + list(D3A_CELLS):
+            self.assertEqual(cell(j, p)['validUntil'], '2027-03-30', p)
+        self.assertTrue(all(d['factors']['財']['validUntil'] == build_rs33.OWNER_R for d in j['directions']),
+                        '12/06 F-A 的 R 不跟著 12/09 紀錄變')
+
+    @unittest.skipUnless((P4 / '.git').exists(), 'P4 repo 不在本機')
+    def test_scope_violations_are_rejected(self):
+        cases = [
+            (lambda rec: rulings_of(rec)['D1']['scope']['cells'].append(dict(pointer='/directions/0/factors/轉', code='3231')), 'W-A'),
+            (lambda rec: rulings_of(rec)['D1']['scope']['cells'][0].update(code='9999'), 'D1 紀錄寫 9999'),
+            (lambda rec: rulings_of(rec)['D1']['scope']['cells'].append(dict(pointer='/directions/3/factors/缺', code='2344')),
+             '實際套用的格不一致'),
+            (lambda rec: rulings_of(rec)['D3a']['scope']['cells'].append(dict(pointer='/directions/0/valuation', code='3231', basis='測試')),
+             'method 不是 none'),
+            (lambda rec: rulings_of(rec)['D3a']['scope']['cells'].pop(), 'method 不是 none'),
+            (lambda rec: rulings_of(rec)['D2'].update(choice='A'), '都選 B'),
+            (lambda rec: rulings_of(rec)['D2']['scope'].update(inventorySha256='0' * 64), '離線盤點的未知格名單'),
+            (lambda rec: rulings_of(rec)['D2'].update(observedAt='2026-12-10'), '日期跟紀錄'),
+        ]
+        for mutate, expect in cases:
+            with self.subTest(expect=expect):
+                with self.assertRaises(SystemExit) as caught:
+                    self.run_with_owner(mutate)
+                self.assertIn(expect, str(caught.exception))
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

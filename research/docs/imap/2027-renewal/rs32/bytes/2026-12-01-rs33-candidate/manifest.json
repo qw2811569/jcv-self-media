@@ -58,6 +58,11 @@
       "sha256": "296985b0ee1d2e1cea0e24845a345eda65eb3a8428731d35392799718f9ccafb",
       "bytes": 240261
     },
+    "ownerRulings1209": {
+      "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+      "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+      "bytes": 5574
+    },
     "pass1Manifest": {
       "path": "research/docs/imap/2027-renewal/rs32/bytes/2026-11-16-financial-pass1/manifest.json",
       "sha256": "9ae229ed7c61ed552f2ef2bef5472bc745dc1af10d77379107a9ae4c6d490cb1",
@@ -107,22 +112,22 @@
   "offlineInventoryAsOf": "2026-12-09",
   "notProven": [
     "judgment 仍有 null 與空效期，P4 原 schema 與 RS-42 gate 都拒收",
-    "轉 14、缺 19、漲 19 欄依 2026-12-09 離線盤點寫成未知（level 0＋gapStatus pending），本機原件沒有一格內容足以判級，observedAt／validUntil 仍是 null；催化 19 欄仍無值；估值 18 欄（pe 16、pb 1、conditional 1）數值仍 null，2 欄 none（3491 沿用、1303 本人 O6 裁 1B 本期不估），20 欄估值效期都空；有值欄位中只有 5 組有效期且都早於 2027-01-04",
+    "轉 14、缺 19、漲 19 欄依 2026-12-09 離線盤點寫成未知（level 0＋gapStatus pending），本機原件沒有一格內容足以判級；觀測日與效期依本人 2026-12-09 D2 寫查核日與重查點，不是原件效期；催化 19 欄仍無值；估值 18 欄（pe 16、pb 1、conditional 1）數值與效期仍 null，2 欄 none（3491 沿用、1303 本人 O6 裁 1B 本期不估）效期依本人 2026-12-09 D3a 寫重查點；2344、3661、6446 轉的效期依本人 2026-12-09 D1 視同重查點，不是原件效期；有值欄位中另有 5 組效期早於 2027-01-04",
     "2882／2883 BVPS 無法從原件驗明同口徑；2327 的 11/30 後兩次重抓都逾時；1303 轉 84.2／84.0 億元差異成因待對帳",
     "財因子 20 欄效期只依本人 2026-12-06 F-A 與無期限例外取 R=2027-03-31；未核最新版本或更正，financial-inputs 166 欄效期仍是 null；獨立逐欄審尚未做",
     "3231 轉依 W-A 停用（缺 S2 伺服器出貨、S3 伺服器營益），validUntil null",
-    "本人 2026-12-03（星期四）22:1x 只裁了 O6 的南亞估值選項（1B）；2026-12-06（星期日）03:5x 只裁了 3231 轉 W-A、原 20 方向財 F-A（R=2027-03-31）與無期限例外；全包 ownerRuling／adopted、R9、Q7-B exact 綁定未裁，也沒有獨立研究審查、P4 採用或發布"
+    "本人 2026-12-03（星期四）22:1x 只裁了 O6 的南亞估值選項（1B）；2026-12-06（星期日）03:5x 只裁了 3231 轉 W-A、原 20 方向財 F-A（R=2027-03-31）與無期限例外；2026-12-09（星期三）只裁了 D1、D2、D3a，D3b–D8、R1–R3 本人交正式環境補資料，本包沒套；全包 ownerRuling／adopted、R9、Q7-B exact 綁定未裁，也沒有獨立研究審查、P4 採用或發布"
   ],
   "files": [
     {
       "path": "directions-diff.json",
-      "sha256": "64ec9c52ca678f45d0927e0e12f003ddddd82df3a4da115b73474c3342779dcf",
-      "bytes": 224462
+      "sha256": "56eec818759c4ce1249266667e6094e1157129ee0feaf6499f957b4a68eaa4c5",
+      "bytes": 232234
     },
     {
       "path": "field-evidence.json",
-      "sha256": "fc33f976e64e926da8530cee85cea50509d982cfdeafe073732e083c60368fbb",
-      "bytes": 191309
+      "sha256": "efab1d2238ce791b9babba50b679d852567334655670e27f6d790ba175721db7",
+      "bytes": 224059
     },
     {
       "path": "financial-inputs.json",
@@ -131,13 +136,13 @@
     },
     {
       "path": "judgment.json",
-      "sha256": "61a3d914528da88879a96e61335d0be90a5cd81f92e12d655f8289a4f6cdedc9",
-      "bytes": 88145
+      "sha256": "3db4393d8a02d888dc71adf7a95924eb1aec0a81b28fe771f0a218e0a103c0ed",
+      "bytes": 95917
     },
     {
       "path": "rs33-merge-log.json",
-      "sha256": "bb78fc0d90a8d1e1e72decad872854ef416e6a9f4fff0a00efbcc5ec537d6e04",
-      "bytes": 41923
+      "sha256": "207c6c0c1ad035000e9a4fe9c098e2ed86db2600952aff6730092daf709f5ed8",
+      "bytes": 44795
     },
     {
       "path": "rubric-diff.json",

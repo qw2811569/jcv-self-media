@@ -174,18 +174,18 @@
         "缺": {
           "level": 0,
           "gapStatus": "pending",
-          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值、觀測日與效期，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D01-缺。",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D01-缺。",
           "sources": [],
-          "observedAt": null,
-          "validUntil": null
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
         },
         "漲": {
           "level": 0,
           "gapStatus": "pending",
-          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值、觀測日與效期，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D01-漲。",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D01-漲。",
           "sources": [],
-          "observedAt": null,
-          "validUntil": null
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
         },
         "財": {
           "level": 1,
@@ -431,26 +431,26 @@
         "轉": {
           "level": 0,
           "gapStatus": "pending",
-          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值、觀測日與效期，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D02-轉。",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D02-轉。",
           "sources": [],
-          "observedAt": null,
-          "validUntil": null
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
         },
         "缺": {
           "level": 0,
           "gapStatus": "pending",
-          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值、觀測日與效期，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D02-缺。",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D02-缺。",
           "sources": [],
-          "observedAt": null,
-          "validUntil": null
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
         },
         "漲": {
           "level": 0,
           "gapStatus": "pending",
-          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值、觀測日與效期，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D02-漲。",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D02-漲。",
           "sources": [],
-          "observedAt": null,
-          "validUntil": null
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
         },
         "財": {
           "level": 1,
@@ -684,26 +684,26 @@
         "轉": {
           "level": 0,
           "gapStatus": "pending",
-          "reason": "2026-12-09 離線盤點：本機有相關原件，但內容不足以判級（本人 W-A：公司整體占比不能代替同期間該業務出貨與營益拆分；rubric turnLevels 0＝只有既有業務景氣），原件也沒寫本件期限。沒有可回溯到原件的值、觀測日與效期，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D03-轉。",
+          "reason": "2026-12-09 離線盤點：本機有相關原件，但內容不足以判級（本人 W-A：公司整體占比不能代替同期間該業務出貨與營益拆分；rubric turnLevels 0＝只有既有業務景氣），原件也沒寫本件期限。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D03-轉。",
           "sources": [],
-          "observedAt": null,
-          "validUntil": null
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
         },
         "缺": {
           "level": 0,
           "gapStatus": "pending",
-          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值、觀測日與效期，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D03-缺。",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D03-缺。",
           "sources": [],
-          "observedAt": null,
-          "validUntil": null
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
         },
         "漲": {
           "level": 0,
           "gapStatus": "pending",
-          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值、觀測日與效期，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D03-漲。",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D03-漲。",
           "sources": [],
-          "observedAt": null,
-          "validUntil": null
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
         },
         "財": {
           "level": 1,
@@ -930,15 +930,16 @@
         "轉": {
           "level": 0.5,
           "gapStatus": "outlook",
-          "reason": "CUBE 預計 2027 年進入量產，第三季簡報未分拆其營收與營益。CUBE 是具名的新記憶體方向，提議展望級別，獲利結構待核。",
+          "reason": "CUBE 預計 2027 年進入量產，第三季簡報未分拆其營收與營益。CUBE 是具名的新記憶體方向，提議展望級別，獲利結構待核。來源效期：原件未載期限，依本人 2026-12-09 D1 裁示視同最早重驗點 R=2027-03-31（含當日）；只及已取得原件，不替代缺件、不推算發布日。",
           "sources": [
             {
               "label": "華邦電子 2344-winbond-q3",
-              "url": "https://www.winbond.com.tw/export/sites/winbond/about-winbond/investor/investor-conference/3Q26-investor-conference_CH_Final.pdf"
+              "url": "https://www.winbond.com.tw/export/sites/winbond/about-winbond/investor/investor-conference/3Q26-investor-conference_CH_Final.pdf",
+              "validUntil": "2027-03-31"
             }
           ],
           "observedAt": "2026-11-21",
-          "validUntil": null
+          "validUntil": "2027-03-31"
         },
         "缺": {
           "level": 0.5,
@@ -1204,26 +1205,26 @@
         "轉": {
           "level": 0,
           "gapStatus": "pending",
-          "reason": "2026-12-09 離線盤點：本機有相關原件，但內容不足以判級（本人 W-A：公司整體占比不能代替同期間該業務出貨與營益拆分；rubric turnLevels 0＝只有既有業務景氣），原件也沒寫本件期限。沒有可回溯到原件的值、觀測日與效期，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D05-轉。",
+          "reason": "2026-12-09 離線盤點：本機有相關原件，但內容不足以判級（本人 W-A：公司整體占比不能代替同期間該業務出貨與營益拆分；rubric turnLevels 0＝只有既有業務景氣），原件也沒寫本件期限。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D05-轉。",
           "sources": [],
-          "observedAt": null,
-          "validUntil": null
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
         },
         "缺": {
           "level": 0,
           "gapStatus": "pending",
-          "reason": "2026-12-09 離線盤點：本機有相關原件，但內容不足以判級（RS-54 retainedGaps 前例：供給或產能數字要對上同規格未交量、訂單或交期），原件也沒寫本件期限。沒有可回溯到原件的值、觀測日與效期，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D05-缺。",
+          "reason": "2026-12-09 離線盤點：本機有相關原件，但內容不足以判級（RS-54 retainedGaps 前例：供給或產能數字要對上同規格未交量、訂單或交期），原件也沒寫本件期限。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D05-缺。",
           "sources": [],
-          "observedAt": null,
-          "validUntil": null
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
         },
         "漲": {
           "level": 0,
           "gapStatus": "pending",
-          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值、觀測日與效期，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D05-漲。",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D05-漲。",
           "sources": [],
-          "observedAt": null,
-          "validUntil": null
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
         },
         "財": {
           "level": 1,
@@ -1461,26 +1462,26 @@
         "轉": {
           "level": 0,
           "gapStatus": "pending",
-          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值、觀測日與效期，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D06-轉。",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D06-轉。",
           "sources": [],
-          "observedAt": null,
-          "validUntil": null
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
         },
         "缺": {
           "level": 0,
           "gapStatus": "pending",
-          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值、觀測日與效期，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D06-缺。",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D06-缺。",
           "sources": [],
-          "observedAt": null,
-          "validUntil": null
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
         },
         "漲": {
           "level": 0,
           "gapStatus": "pending",
-          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值、觀測日與效期，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D06-漲。",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D06-漲。",
           "sources": [],
-          "observedAt": null,
-          "validUntil": null
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
         },
         "財": {
           "level": 1,
@@ -1698,31 +1699,32 @@
         "轉": {
           "level": 0.5,
           "gapStatus": "pending",
-          "reason": "Q3 營收 8.19 億美元，主因是 N3 加速器量產。公司說量產占比提高拉低整體毛利率，未拆 N3 營益。新製程加速器有具名量產與營收結構原件。整體毛利率與營益率變動無法分離出新產品獲利。",
+          "reason": "Q3 營收 8.19 億美元，主因是 N3 加速器量產。公司說量產占比提高拉低整體毛利率，未拆 N3 營益。新製程加速器有具名量產與營收結構原件。整體毛利率與營益率變動無法分離出新產品獲利。來源效期：原件未載期限，依本人 2026-12-09 D1 裁示視同最早重驗點 R=2027-03-31（含當日）；只及已取得原件，不替代缺件、不推算發布日。",
           "sources": [
             {
               "label": "世芯電子 3661-deck-20261106m001",
-              "url": "https://mopsov.twse.com.tw/nas/STR/366120261106M001.pdf"
+              "url": "https://mopsov.twse.com.tw/nas/STR/366120261106M001.pdf",
+              "validUntil": "2027-03-31"
             }
           ],
           "observedAt": "2026-11-21",
-          "validUntil": null
+          "validUntil": "2027-03-31"
         },
         "缺": {
           "level": 0,
           "gapStatus": "pending",
-          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值、觀測日與效期，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D07-缺。",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D07-缺。",
           "sources": [],
-          "observedAt": null,
-          "validUntil": null
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
         },
         "漲": {
           "level": 0,
           "gapStatus": "pending",
-          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值、觀測日與效期，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D07-漲。",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D07-漲。",
           "sources": [],
-          "observedAt": null,
-          "validUntil": null
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
         },
         "財": {
           "level": 1,
@@ -1940,26 +1942,26 @@
         "轉": {
           "level": 0,
           "gapStatus": "pending",
-          "reason": "2026-12-09 離線盤點：本機有相關原件，但內容不足以判級（本人 W-A：公司整體占比不能代替同期間該業務出貨與營益拆分；rubric turnLevels 0＝只有既有業務景氣），原件也沒寫本件期限。沒有可回溯到原件的值、觀測日與效期，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D08-轉。",
+          "reason": "2026-12-09 離線盤點：本機有相關原件，但內容不足以判級（本人 W-A：公司整體占比不能代替同期間該業務出貨與營益拆分；rubric turnLevels 0＝只有既有業務景氣），原件也沒寫本件期限。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D08-轉。",
           "sources": [],
-          "observedAt": null,
-          "validUntil": null
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
         },
         "缺": {
           "level": 0,
           "gapStatus": "pending",
-          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值、觀測日與效期，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D08-缺。",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D08-缺。",
           "sources": [],
-          "observedAt": null,
-          "validUntil": null
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
         },
         "漲": {
           "level": 0,
           "gapStatus": "pending",
-          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值、觀測日與效期，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D08-漲。",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D08-漲。",
           "sources": [],
-          "observedAt": null,
-          "validUntil": null
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
         },
         "財": {
           "level": 0,
@@ -2221,18 +2223,18 @@
         "缺": {
           "level": 0,
           "gapStatus": "pending",
-          "reason": "2026-12-09 離線盤點：本機有相關原件，但內容不足以判級（RS-54 retainedGaps 前例：供給或產能數字要對上同規格未交量、訂單或交期），原件也沒寫本件期限。沒有可回溯到原件的值、觀測日與效期，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D09-缺。",
+          "reason": "2026-12-09 離線盤點：本機有相關原件，但內容不足以判級（RS-54 retainedGaps 前例：供給或產能數字要對上同規格未交量、訂單或交期），原件也沒寫本件期限。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D09-缺。",
           "sources": [],
-          "observedAt": null,
-          "validUntil": null
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
         },
         "漲": {
           "level": 0,
           "gapStatus": "pending",
-          "reason": "2026-12-09 離線盤點：本機有相關原件，但內容不足以判級（RS-54 retainedGaps 前例：要具名同規格品項、價格基期與生效日），原件也沒寫本件期限。沒有可回溯到原件的值、觀測日與效期，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D09-漲。",
+          "reason": "2026-12-09 離線盤點：本機有相關原件，但內容不足以判級（RS-54 retainedGaps 前例：要具名同規格品項、價格基期與生效日），原件也沒寫本件期限。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D09-漲。",
           "sources": [],
-          "observedAt": null,
-          "validUntil": null
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
         },
         "財": {
           "level": 1,
@@ -2438,26 +2440,26 @@
         "轉": {
           "level": 0,
           "gapStatus": "pending",
-          "reason": "2026-12-09 離線盤點：本機有相關原件，但內容不足以判級（本人 W-A：公司整體占比不能代替同期間該業務出貨與營益拆分；rubric turnLevels 0＝只有既有業務景氣），原件也沒寫本件期限。沒有可回溯到原件的值、觀測日與效期，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D10-轉。",
+          "reason": "2026-12-09 離線盤點：本機有相關原件，但內容不足以判級（本人 W-A：公司整體占比不能代替同期間該業務出貨與營益拆分；rubric turnLevels 0＝只有既有業務景氣），原件也沒寫本件期限。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D10-轉。",
           "sources": [],
-          "observedAt": null,
-          "validUntil": null
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
         },
         "缺": {
           "level": 0,
           "gapStatus": "pending",
-          "reason": "2026-12-09 離線盤點：本機有相關原件，但內容不足以判級（RS-54 retainedGaps 前例：供給或產能數字要對上同規格未交量、訂單或交期），原件也沒寫本件期限。沒有可回溯到原件的值、觀測日與效期，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D10-缺。",
+          "reason": "2026-12-09 離線盤點：本機有相關原件，但內容不足以判級（RS-54 retainedGaps 前例：供給或產能數字要對上同規格未交量、訂單或交期），原件也沒寫本件期限。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D10-缺。",
           "sources": [],
-          "observedAt": null,
-          "validUntil": null
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
         },
         "漲": {
           "level": 0,
           "gapStatus": "pending",
-          "reason": "2026-12-09 離線盤點：本機有相關原件，但內容不足以判級（RS-54 retainedGaps 前例：要具名同規格品項、價格基期與生效日），原件也沒寫本件期限。沒有可回溯到原件的值、觀測日與效期，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D10-漲。",
+          "reason": "2026-12-09 離線盤點：本機有相關原件，但內容不足以判級（RS-54 retainedGaps 前例：要具名同規格品項、價格基期與生效日），原件也沒寫本件期限。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D10-漲。",
           "sources": [],
-          "observedAt": null,
-          "validUntil": null
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
         },
         "財": {
           "level": 1,
@@ -2667,26 +2669,26 @@
         "轉": {
           "level": 0,
           "gapStatus": "pending",
-          "reason": "2026-12-09 離線盤點：本機有相關原件，但內容不足以判級（本人 W-A：公司整體占比不能代替同期間該業務出貨與營益拆分；rubric turnLevels 0＝只有既有業務景氣），原件也沒寫本件期限。沒有可回溯到原件的值、觀測日與效期，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D11-轉。",
+          "reason": "2026-12-09 離線盤點：本機有相關原件，但內容不足以判級（本人 W-A：公司整體占比不能代替同期間該業務出貨與營益拆分；rubric turnLevels 0＝只有既有業務景氣），原件也沒寫本件期限。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D11-轉。",
           "sources": [],
-          "observedAt": null,
-          "validUntil": null
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
         },
         "缺": {
           "level": 0,
           "gapStatus": "pending",
-          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值、觀測日與效期，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D11-缺。",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D11-缺。",
           "sources": [],
-          "observedAt": null,
-          "validUntil": null
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
         },
         "漲": {
           "level": 0,
           "gapStatus": "pending",
-          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值、觀測日與效期，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D11-漲。",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D11-漲。",
           "sources": [],
-          "observedAt": null,
-          "validUntil": null
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
         },
         "財": {
           "level": 1,
@@ -2900,26 +2902,26 @@
         "轉": {
           "level": 0,
           "gapStatus": "pending",
-          "reason": "2026-12-09 離線盤點：本機有相關原件，但內容不足以判級（本人 W-A：公司整體占比不能代替同期間該業務出貨與營益拆分；rubric turnLevels 0＝只有既有業務景氣），原件也沒寫本件期限。沒有可回溯到原件的值、觀測日與效期，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D12-轉。",
+          "reason": "2026-12-09 離線盤點：本機有相關原件，但內容不足以判級（本人 W-A：公司整體占比不能代替同期間該業務出貨與營益拆分；rubric turnLevels 0＝只有既有業務景氣），原件也沒寫本件期限。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D12-轉。",
           "sources": [],
-          "observedAt": null,
-          "validUntil": null
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
         },
         "缺": {
           "level": 0,
           "gapStatus": "pending",
-          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值、觀測日與效期，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D12-缺。",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D12-缺。",
           "sources": [],
-          "observedAt": null,
-          "validUntil": null
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
         },
         "漲": {
           "level": 0,
           "gapStatus": "pending",
-          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值、觀測日與效期，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D12-漲。",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D12-漲。",
           "sources": [],
-          "observedAt": null,
-          "validUntil": null
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
         },
         "財": {
           "level": 1,
@@ -3161,26 +3163,26 @@
         "轉": {
           "level": 0,
           "gapStatus": "pending",
-          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值、觀測日與效期，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D13-轉。",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D13-轉。",
           "sources": [],
-          "observedAt": null,
-          "validUntil": null
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
         },
         "缺": {
           "level": 0,
           "gapStatus": "pending",
-          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值、觀測日與效期，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D13-缺。",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D13-缺。",
           "sources": [],
-          "observedAt": null,
-          "validUntil": null
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
         },
         "漲": {
           "level": 0,
           "gapStatus": "pending",
-          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值、觀測日與效期，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D13-漲。",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D13-漲。",
           "sources": [],
-          "observedAt": null,
-          "validUntil": null
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
         },
         "財": {
           "level": 1,
@@ -3398,26 +3400,26 @@
         "轉": {
           "level": 0,
           "gapStatus": "pending",
-          "reason": "2026-12-09 離線盤點：本機有相關原件，但內容不足以判級（本人 W-A：公司整體占比不能代替同期間該業務出貨與營益拆分；rubric turnLevels 0＝只有既有業務景氣），原件也沒寫本件期限。沒有可回溯到原件的值、觀測日與效期，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D14-轉。",
+          "reason": "2026-12-09 離線盤點：本機有相關原件，但內容不足以判級（本人 W-A：公司整體占比不能代替同期間該業務出貨與營益拆分；rubric turnLevels 0＝只有既有業務景氣），原件也沒寫本件期限。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D14-轉。",
           "sources": [],
-          "observedAt": null,
-          "validUntil": null
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
         },
         "缺": {
           "level": 0,
           "gapStatus": "pending",
-          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值、觀測日與效期，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D14-缺。",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D14-缺。",
           "sources": [],
-          "observedAt": null,
-          "validUntil": null
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
         },
         "漲": {
           "level": 0,
           "gapStatus": "pending",
-          "reason": "2026-12-09 離線盤點：本機有相關原件，但內容不足以判級（RS-54 retainedGaps 前例：要具名同規格品項、價格基期與生效日），原件也沒寫本件期限。沒有可回溯到原件的值、觀測日與效期，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D14-漲。",
+          "reason": "2026-12-09 離線盤點：本機有相關原件，但內容不足以判級（RS-54 retainedGaps 前例：要具名同規格品項、價格基期與生效日），原件也沒寫本件期限。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D14-漲。",
           "sources": [],
-          "observedAt": null,
-          "validUntil": null
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
         },
         "財": {
           "level": 1,
@@ -3623,37 +3625,39 @@
         "轉": {
           "level": 0.5,
           "gapStatus": "outlook",
-          "reason": "公司在加拿大及巴西申請 BESREMi 的 ET 新適應症。把同一產品延伸到原發性血小板過多症患者，兩地仍待審核。具名產品在這兩地有原 PV 適應症，新適應症拓展不同患者用途，尚無兩地核准、營收或營益結構證據。",
+          "reason": "公司在加拿大及巴西申請 BESREMi 的 ET 新適應症。把同一產品延伸到原發性血小板過多症患者，兩地仍待審核。具名產品在這兩地有原 PV 適應症，新適應症拓展不同患者用途，尚無兩地核准、營收或營益結構證據。來源效期：原件未載期限，依本人 2026-12-09 D1 裁示視同最早重驗點 R=2027-03-31（含當日）；只及已取得原件，不替代缺件、不推算發布日。",
           "sources": [
             {
               "label": "公開資訊觀測站（發行者公告） 6446-mops-20261111-1",
               "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&firstin=true&step=2&off=1&year=115&month=11&seq_no=1&spoke_time=144037&spoke_date=20261111&co_id=6446&TYPEK=sii",
-              "date": "2026-11-11"
+              "date": "2026-11-11",
+              "validUntil": "2027-03-31"
             },
             {
               "label": "公開資訊觀測站（發行者公告） 6446-mops-20261118-1",
               "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&firstin=true&step=2&off=1&year=115&month=11&seq_no=1&spoke_time=224153&spoke_date=20261118&co_id=6446&TYPEK=sii",
-              "date": "2026-11-18"
+              "date": "2026-11-18",
+              "validUntil": "2027-03-31"
             }
           ],
           "observedAt": "2026-11-18",
-          "validUntil": null
+          "validUntil": "2027-03-31"
         },
         "缺": {
           "level": 0,
           "gapStatus": "pending",
-          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值、觀測日與效期，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D15-缺。",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D15-缺。",
           "sources": [],
-          "observedAt": null,
-          "validUntil": null
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
         },
         "漲": {
           "level": 0,
           "gapStatus": "pending",
-          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值、觀測日與效期，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D15-漲。",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D15-漲。",
           "sources": [],
-          "observedAt": null,
-          "validUntil": null
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
         },
         "財": {
           "level": 0,
@@ -3869,26 +3873,26 @@
         "轉": {
           "level": 0,
           "gapStatus": "pending",
-          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值、觀測日與效期，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D16-轉。",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D16-轉。",
           "sources": [],
-          "observedAt": null,
-          "validUntil": null
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
         },
         "缺": {
           "level": 0,
           "gapStatus": "pending",
-          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值、觀測日與效期，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D16-缺。",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D16-缺。",
           "sources": [],
-          "observedAt": null,
-          "validUntil": null
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
         },
         "漲": {
           "level": 0,
           "gapStatus": "pending",
-          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值、觀測日與效期，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D16-漲。",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D16-漲。",
           "sources": [],
-          "observedAt": null,
-          "validUntil": null
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
         },
         "財": {
           "level": 0,
@@ -4089,26 +4093,26 @@
         "轉": {
           "level": 0,
           "gapStatus": "pending",
-          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值、觀測日與效期，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D17-轉。",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D17-轉。",
           "sources": [],
-          "observedAt": null,
-          "validUntil": null
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
         },
         "缺": {
           "level": 0,
           "gapStatus": "pending",
-          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值、觀測日與效期，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D17-缺。",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D17-缺。",
           "sources": [],
-          "observedAt": null,
-          "validUntil": null
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
         },
         "漲": {
           "level": 0,
           "gapStatus": "pending",
-          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值、觀測日與效期，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D17-漲。",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D17-漲。",
           "sources": [],
-          "observedAt": null,
-          "validUntil": null
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
         },
         "財": {
           "level": 1,
@@ -4324,26 +4328,26 @@
         "轉": {
           "level": 0,
           "gapStatus": "pending",
-          "reason": "2026-12-09 離線盤點：本機有相關原件，但內容不足以判級（本人 W-A：公司整體占比不能代替同期間該業務出貨與營益拆分；rubric turnLevels 0＝只有既有業務景氣），原件也沒寫本件期限。沒有可回溯到原件的值、觀測日與效期，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D18-轉。",
+          "reason": "2026-12-09 離線盤點：本機有相關原件，但內容不足以判級（本人 W-A：公司整體占比不能代替同期間該業務出貨與營益拆分；rubric turnLevels 0＝只有既有業務景氣），原件也沒寫本件期限。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D18-轉。",
           "sources": [],
-          "observedAt": null,
-          "validUntil": null
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
         },
         "缺": {
           "level": 0,
           "gapStatus": "pending",
-          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值、觀測日與效期，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D18-缺。",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D18-缺。",
           "sources": [],
-          "observedAt": null,
-          "validUntil": null
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
         },
         "漲": {
           "level": 0,
           "gapStatus": "pending",
-          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值、觀測日與效期，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D18-漲。",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D18-漲。",
           "sources": [],
-          "observedAt": null,
-          "validUntil": null
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
         },
         "財": {
           "level": 1,
@@ -4569,18 +4573,18 @@
         "缺": {
           "level": 0,
           "gapStatus": "pending",
-          "reason": "2026-12-09 離線盤點：本機有相關原件，但內容不足以判級（RS-54 retainedGaps 前例：供給或產能數字要對上同規格未交量、訂單或交期），原件也沒寫本件期限。沒有可回溯到原件的值、觀測日與效期，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D19-缺。",
+          "reason": "2026-12-09 離線盤點：本機有相關原件，但內容不足以判級（RS-54 retainedGaps 前例：供給或產能數字要對上同規格未交量、訂單或交期），原件也沒寫本件期限。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D19-缺。",
           "sources": [],
-          "observedAt": null,
-          "validUntil": null
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
         },
         "漲": {
           "level": 0,
           "gapStatus": "pending",
-          "reason": "2026-12-09 離線盤點：本機有相關原件，但內容不足以判級（RS-54 retainedGaps 前例：要具名同規格品項、價格基期與生效日），原件也沒寫本件期限。沒有可回溯到原件的值、觀測日與效期，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D19-漲。",
+          "reason": "2026-12-09 離線盤點：本機有相關原件，但內容不足以判級（RS-54 retainedGaps 前例：要具名同規格品項、價格基期與生效日），原件也沒寫本件期限。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D19-漲。",
           "sources": [],
-          "observedAt": null,
-          "validUntil": null
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
         },
         "財": {
           "level": 1,
@@ -4606,9 +4610,9 @@
         "comparable": false,
         "quality": null,
         "sources": [],
-        "validUntil": null,
+        "validUntil": "2027-03-31",
         "legacyBasis": "RS-52 撤回南亞舊持平情境：Q3 合併營收輸入 917.75 億元與核閱報表 955.97 億元不符，舊 EPS、倍數與合理價不再作為候選估值；歷史原文只留在 directions-diff.json 的 from。",
-        "reason": "本期不估：本人 2026-12-03（星期四）22:1x（台北，HA 代問）就 O6 選 1B。RS-52 已撤回舊持平情境（Q3 合併營收輸入與核閱報表不符），本輪也沒有重建完成的 EPS 窗口、歸母獲利、股數與可比倍數，所以不提供合理價；這不是零元估值。之後有新證據，可再提新估值。"
+        "reason": "本期不估：本人 2026-12-03（星期四）22:1x（台北，HA 代問）就 O6 選 1B。RS-52 已撤回舊持平情境（Q3 合併營收輸入與核閱報表不符），本輪也沒有重建完成的 EPS 窗口、歸母獲利、股數與可比倍數，所以不提供合理價；這不是零元估值。之後有新證據，可再提新估值。效期 2027-03-31 依本人 2026-12-09 D3a 裁示，是本期不估的重查點，不是估值主張。"
       },
       "catalyst": {
         "event": true,
@@ -4800,26 +4804,26 @@
         "轉": {
           "level": 0,
           "gapStatus": "pending",
-          "reason": "2026-12-09 離線盤點：本機有相關原件，但內容不足以判級（本人 W-A：公司整體占比不能代替同期間該業務出貨與營益拆分；rubric turnLevels 0＝只有既有業務景氣），原件也沒寫本件期限。沒有可回溯到原件的值、觀測日與效期，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D20-轉。",
+          "reason": "2026-12-09 離線盤點：本機有相關原件，但內容不足以判級（本人 W-A：公司整體占比不能代替同期間該業務出貨與營益拆分；rubric turnLevels 0＝只有既有業務景氣），原件也沒寫本件期限。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D20-轉。",
           "sources": [],
-          "observedAt": null,
-          "validUntil": null
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
         },
         "缺": {
           "level": 0,
           "gapStatus": "pending",
-          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值、觀測日與效期，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D20-缺。",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D20-缺。",
           "sources": [],
-          "observedAt": null,
-          "validUntil": null
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
         },
         "漲": {
           "level": 0,
           "gapStatus": "pending",
-          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值、觀測日與效期，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D20-漲。",
+          "reason": "2026-12-09 離線盤點：查過的本機原件沒有可判本欄的內容。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 2026-12-09 D2 裁示：觀測日 2026-12-09 是查無原件的查核日，效期 2027-03-31 是重查點，不是原件效期。逐件定位見 2026-12-09-rs33-offline-inventory.json 的 D20-漲。",
           "sources": [],
-          "observedAt": null,
-          "validUntil": null
+          "observedAt": "2026-12-09",
+          "validUntil": "2027-03-31"
         },
         "財": {
           "level": 0,
@@ -4846,9 +4850,9 @@
         "comparable": false,
         "quality": null,
         "sources": [],
-        "validUntil": null,
+        "validUntil": "2027-03-31",
         "legacyBasis": "同窗估值重估中。舊563.32元保留為歷史情境；Q3、Q4收入假設已更新。沿用舊2027H1假設與35倍時，敏感度仍低於2026-09-18(Fri)收盤1,565元；併購後歸母獲利、稀釋股數及2027H1尚待重建。",
-        "reason": "沿用原 method=none；本輪沒有重建 EPS／BVPS 或同窗倍數的原件，不臨造估值。"
+        "reason": "沿用原 method=none；本輪沒有重建 EPS／BVPS 或同窗倍數的原件，不臨造估值。效期 2027-03-31 依本人 2026-12-09 D3a 裁示，是本期不估的重查點，不是估值主張；比照 1B 原文，之後有新證據可再提估值。"
       },
       "catalyst": {
         "event": null,

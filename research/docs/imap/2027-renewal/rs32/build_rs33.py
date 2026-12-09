@@ -2,8 +2,10 @@
 """RS-33 候選包：以 RS-32 pass1 為底，只併入 repo 內已固定的 RS-52／RS-54／RS-55 原件。
 
 不上網、不改 P4、不改輸入檔；輸出目錄必須不存在。沒有原件的轉／缺／漲寫成 P4 的未知寫法
-（level 0＋gapStatus pending，2026-12-09 離線盤點後），觀測日與效期沒有原件依據仍是 null，
-讓 RS-42 gate 照實拒收；估值、催化沒有可用的未知寫法，維持原樣。不用 0／false／假日期湊格式。
+（level 0＋gapStatus pending，2026-12-09 離線盤點後）。觀測日與效期只在本人裁示涵蓋的格才寫：
+2026-12-09 本人 D1（已取得、原件未載期限的非財來源視同 R）、D2（52 格未知寫查核日與重查點）、
+D3a（兩欄本期不估的重查點），日期與範圍都讀 evidence/2026-12-09-rs33-owner-rulings.json。
+其餘照實留空讓 RS-42 gate 拒收；不用 0／false／假日期湊格式。
 """
 import argparse
 import copy
@@ -24,6 +26,7 @@ R2 = HERE / 'evidence/2026-12-01-rs33-r2-readings.json'
 R3 = HERE / 'evidence/2026-12-01-rs33-r3-readings.json'
 FIN_READBACK = HERE / 'evidence/2026-12-06-rs33-financial-originals-readback.json'
 OFFLINE_INV = HERE / 'evidence/2026-12-09-rs33-offline-inventory.json'
+OWNER_1209 = HERE / 'evidence/2026-12-09-rs33-owner-rulings.json'
 REVIEW_R2 = '/Volumes/JCV-Projects/tools/briefs/reviews/jcv-self-media-RS-33-r2.txt'
 PASS1_READ = ('judgment-skeleton.json', 'field-evidence.json', 'financial-inputs.json', 'rubric.json', 'rubric-diff.json')
 P4_COMMIT = '40628ac954ebaa8eb59998205f5b9aa6d8d666a8'
@@ -77,8 +80,6 @@ S1_3231_SHA = 'e5b57e6cdfd1d48a7a833005572844b8708180df29e94bb1fa883b6426c1f51d'
 
 OFFLINE_STATUS = {'NO_LOCAL_ORIGINAL': 'UNKNOWN_NO_OFFLINE_ORIGINAL_AS_OF_2026-12-09',
                   'LOCAL_CANDIDATE_BLOCKED': 'UNKNOWN_OFFLINE_ORIGINAL_INSUFFICIENT_AS_OF_2026-12-09'}
-OFFLINE_VALIDITY_REASON = ('沒有可用原件就沒有觀測日與效期；本人 2026-12-06 無期限例外只限原 20 方向「財」，不外推；'
-                           '不以 rubric 季底自動展延。')
 NO_CATALYST_REASON = ('截至 2026-12-01 本輪沒有 2027Q1 具名事件、日期或獲利連結的查核原件；'
                       '旗標不能用空頁判 false，取證清單見 RS-33-HANDOFF.md。')
 FIN_TAIL = '會計政策、重編與合併範圍變動、來源效期及獨立研究審查尚未完成。'
@@ -435,13 +436,82 @@ def apply_w_a(entry):
                                  '既有 0.5 與 gapStatus 原樣不改寫，validUntil null。')
 
 
-def offline_unknown_reason(cell):
+def load_owner_1209(inventory_raw):
+    """本人 2026-12-09 D1、D2、D3a 裁示紀錄。日期、範圍都從紀錄讀，不在程式寫死；紀錄跟盤點或彼此對不上就不產出。"""
+    rec = json.loads(OWNER_1209.read_bytes())
+    rulings = {r['id'].rsplit('-', 1)[1]: r for r in rec['rulings']}
+    if sorted(rulings) != ['D1', 'D2', 'D3a'] or any(r['choice'] != 'B' for r in rulings.values()):
+        raise SystemExit('12/09 裁示紀錄只能有 D1、D2、D3a，且都選 B')
+    check, recheck = rec['checkDate'], rec['earliestRecheck']
+    for r in rulings.values():
+        if r['validUntil'] != recheck or r.get('observedAt', check) != check:
+            raise SystemExit(f"{r['id']} 的日期跟紀錄的查核日／重查點不一致")
+    if not check <= recheck:
+        raise SystemExit('12/09 裁示紀錄的重查點早於查核日')
+    d2 = rulings['D2']['scope']
+    if d2['inventorySha256'] != sha(inventory_raw) or d2['count'] != len(json.loads(inventory_raw)['sentinelPointers']):
+        raise SystemExit('D2 範圍不是這份離線盤點的未知格名單')
+    return rec, rulings
+
+
+def owner_1209_ref(rec, ruling):
+    return dict(id=ruling['id'], item=ruling['item'], choice=ruling['choice'], decidedAtTaipei=rec['decidedAtTaipei'],
+                record=ref(OWNER_1209))
+
+
+def apply_d1(node, entry, r54, rec, ruling):
+    """D1：已取得、原件未載期限的非財來源，來源到期日視同 R；只及已取得原件，不替代缺件、不推算發布日。"""
+    recheck, day = ruling['validUntil'], rec['date']
+    pointer = entry['pointer']
+    if not entry['sources'] or r54['validityBounds'] or any(s.get('validUntil') for s in entry['sources'] + node['sources']):
+        raise SystemExit(f'{pointer} 不是「已取得、原件未載期限」的來源，D1 不適用')
+    if any(recheck < s['observedAt'] for s in entry['sources']) or recheck < node['observedAt']:
+        raise SystemExit(f'{pointer} 的 R 早於觀測日，不倒填')
+    for src in entry['sources'] + node['sources']:
+        src['validUntil'] = recheck
+    node['validUntil'] = entry['validUntil'] = recheck
+    node['reason'] += (f'來源效期：原件未載期限，依本人 {day} D1 裁示視同最早重驗點 R={recheck}（含當日）；'
+                       '只及已取得原件，不替代缺件、不推算發布日。')
+    entry['status'] += '_OWNER_1209_D1_VALIDITY_R'
+    entry['validUntilReason'] = (f"本人 {day} D1（{ruling['id']}）：已取得、原件未載期限的非財來源，來源到期日視同 R={recheck}"
+                                 '（含當日）。RS-54 原件沒有給效期，本輪沒有重查原件；只及已取得原件，不替代缺件、不推算發布日。')
+    entry['ownerRuling'] = owner_1209_ref(rec, ruling)
+
+
+def offline_unknown_reason(cell, rec, ruling):
     if cell['conclusion'] == 'LOCAL_CANDIDATE_BLOCKED':
         found = f"本機有相關原件，但內容不足以判級（{cell['contentSplit']['rule']}），原件也沒寫本件期限"
     else:
         found = '查過的本機原件沒有可判本欄的內容'
-    return (f'{OFFLINE_AS_OF} 離線盤點：{found}。沒有可回溯到原件的值、觀測日與效期，所以寫成未知（level 0 加 gapStatus 未知標記），'
-            f"不是判定為零；不沿用 2026-10-09-c 的舊等級。逐件定位見 {OFFLINE_INV.name} 的 {cell['cell']}。")
+    return (f'{OFFLINE_AS_OF} 離線盤點：{found}。沒有可回溯到原件的值，所以寫成未知（level 0 加 gapStatus 未知標記），'
+            f"不是判定為零；不沿用 2026-10-09-c 的舊等級。本人 {rec['date']} D2 裁示：觀測日 {ruling['observedAt']} 是查無原件的查核日，"
+            f"效期 {ruling['validUntil']} 是重查點，不是原件效期。逐件定位見 {OFFLINE_INV.name} 的 {cell['cell']}。")
+
+
+def apply_d2(node, entry, rec, ruling):
+    observed, recheck = ruling['observedAt'], ruling['validUntil']
+    node['observedAt'] = entry['observedAt'] = observed
+    node['validUntil'] = entry['validUntil'] = recheck
+    entry['status'] += '_OWNER_1209_D2_RECHECK_R'
+    entry['validUntilReason'] = (f"本人 {rec['date']} D2（{ruling['id']}）：觀測日 {observed} 是離線盤點查無可用原件的查核日，"
+                                 f'效期 {recheck} 是重查點，不是原件效期；沒有原件，所以來源仍是空陣列。')
+    entry['ownerRuling'] = owner_1209_ref(rec, ruling)
+
+
+def apply_d3a(valuation, entry, code, rec, ruling):
+    """D3a：method 已是 none 的兩欄，效期寫本期不估的重查點；方法、comparable、quality、sources 都不動。"""
+    cell = next((c for c in ruling['scope']['cells'] if c['code'] == code), None)
+    if cell is None or valuation['method'] != 'none' or cell['pointer'] != entry['pointer']:
+        raise SystemExit(f'{entry["pointer"]} 不在 D3a 範圍，或 method 不是 none')
+    observed, recheck, day = ruling['observedAt'], ruling['validUntil'], rec['date']
+    valuation['validUntil'] = recheck
+    tail = f'效期 {recheck} 依本人 {day} D3a 裁示，是本期不估的重查點，不是估值主張'
+    valuation['reason'] += tail + ('。' if code == '1303' else '；比照 1B 原文，之後有新證據可再提估值。')
+    entry.update(observedAt=observed, validUntil=recheck)
+    entry['status'] += '_OWNER_1209_D3A_RECHECK_R'
+    entry['validUntilReason'] = (f"本人 {day} D3a（{ruling['id']}）：method 已是 none（{cell['basis']}），效期 {recheck} 是本期不估的重查點，"
+                                 f'不是估值主張；觀測日 {observed} 是離線盤點確認本輪沒有重建估值原件的查核日。')
+    entry['ownerRuling'] = owner_1209_ref(rec, ruling)
 
 
 def offline_ref(cell):
@@ -481,11 +551,16 @@ def build(p4_repo, output, pass1=PASS1):
     ev_by_ptr = {e['pointer']: e for e in evidence['entries']}
     new_entries = []
     merge_log = []
-    inv = json.loads(OFFLINE_INV.read_bytes())
+    inv_raw = OFFLINE_INV.read_bytes()
+    inv = json.loads(inv_raw)
     if inv['base']['commit'] != OFFLINE_BASE:
         raise SystemExit('離線盤點不是對固定候選做的')
     offline = {c['pointer']: c for c in inv['cells'] if c['pointer'] in set(inv['sentinelPointers'])}
     offline_log = []
+    o1209, r1209 = load_owner_1209(inv_raw)
+    d1_cells = {c['pointer']: c['code'] for c in r1209['D1']['scope']['cells']}
+    d3a_cells = {c['pointer']: c['code'] for c in r1209['D3a']['scope']['cells']}
+    d1_done, d3a_done = [], []
 
     for i, d in enumerate(judgment['directions']):
         code = d['representative']['code']
@@ -573,7 +648,14 @@ def build(p4_repo, output, pass1=PASS1):
                     entry['gapStatusProposal'] = dict(gapStatus=gap, basis=gap_basis, by='RS-33', review='需獨立研究審查')
                 entry.pop('collectionSeedIds', None)
                 if (code, f) == ('3231', '轉'):
+                    if pointer in d1_cells:
+                        raise SystemExit('3231 轉有 W-A 停用裁示，D1 不蓋過它')
                     apply_w_a(entry)
+                if pointer in d1_cells:
+                    if d1_cells[pointer] != code:
+                        raise SystemExit(f'{pointer} 的代表股是 {code}，D1 紀錄寫 {d1_cells[pointer]}')
+                    apply_d1(node, entry, r54, o1209, r1209['D1'])
+                    d1_done.append(pointer)
                 merge_log.append(dict(pointer=pointer, code=code, source='RS-54 v2', rs55=v55.get((code, r54['field'])),
                                       gapStatusProposal=gap))
             else:
@@ -583,9 +665,9 @@ def build(p4_repo, output, pass1=PASS1):
                 if node['level'] is not None or node.get('gapStatus') != 'pending' or node['sources']:
                     raise SystemExit(f'{pointer} 不是空白的未知格，不能套離線盤點的未知寫法')
                 node['level'] = 0
-                node['reason'] = offline_unknown_reason(cell)
-                entry.update(status=OFFLINE_STATUS[cell['conclusion']], validUntilReason=OFFLINE_VALIDITY_REASON,
-                             offlineInventory=offline_ref(cell))
+                node['reason'] = offline_unknown_reason(cell, o1209, r1209['D2'])
+                entry.update(status=OFFLINE_STATUS[cell['conclusion']], offlineInventory=offline_ref(cell))
+                apply_d2(node, entry, o1209, r1209['D2'])
                 offline_log.append(dict(pointer=pointer, code=code, cell=cell['cell'], conclusion=cell['conclusion']))
             new_entries.append(entry)
 
@@ -606,7 +688,7 @@ def build(p4_repo, output, pass1=PASS1):
             if code != '1303':
                 raise SystemExit(f'unexpected RS-52 valuation withdraw for {code}')
             # 1B：照 P4 none 分支（method、comparable=false、quality=null、reason、sources、validUntil、legacyBasis），
-            # 拿掉 eps／multiple／scenario 待補殼；效期沒有依據，維持 null 讓 gate 照實擋。
+            # 拿掉 eps／multiple／scenario 待補殼。1B 本身沒給效期；效期另由 12/09 D3a 寫重查點（見下方 apply_d3a）。
             d['valuation'] = dict(method='none', comparable=False, quality=None, sources=[], validUntil=None,
                                   legacyBasis=WITHDRAWN_BASIS, reason=NANYA_NONE_REASON)
             src = w['sources'][0]
@@ -618,13 +700,17 @@ def build(p4_repo, output, pass1=PASS1):
                                        note=w['notes']),
                          methodChange=dict(
                              fromMethod=v['method'], toMethod='none', ownerRuling=NANYA_O6_RULING,
-                             note=('依本人 O6 裁示 1B 改 none。comparable 照 P4 none 分支固定值 false；沒有 EPS、倍數、合理價，'
-                                   '也沒有效期依據，validUntil 維持 null。舊情境數字只在 directions-diff.json 的 from。'),
+                             note=('依本人 O6 裁示 1B 改 none。comparable 照 P4 none 分支固定值 false；沒有 EPS、倍數、合理價。'
+                                   '1B 本身沒有給效期（12/03 至 12/09 的候選 validUntil 是 null），效期依據見 validUntilReason。'
+                                   '舊情境數字只在 directions-diff.json 的 from。'),
                              supersedes='2026-12-01 r2／r3 候選寫的「沒有改 method、維持 conditional」'))
             merge_log.append(dict(pointer=pointer, code=code, source='RS-52 withdraw ×2（valuation、valuation.eps）＋本人 O6 1B'))
         else:
             entry['status'] = 'NO_NEW_VALUATION_SOURCE_AS_OF_2026-12-01'
         entry['validUntilReason'] = '估值原件與同窗模型本輪未重建；不以 rubric 季底自動展延。'
+        if pointer in d3a_cells or d['valuation']['method'] == 'none':
+            apply_d3a(d['valuation'], entry, code, o1209, r1209['D3a'])
+            d3a_done.append(pointer)
         new_entries.append(entry)
 
         # catalyst
@@ -656,6 +742,8 @@ def build(p4_repo, output, pass1=PASS1):
 
     if offline:
         raise SystemExit(f'離線盤點列了未知格，候選卻沒有對應的空白格：{sorted(offline)}')
+    if sorted(d1_done) != sorted(d1_cells) or sorted(d3a_done) != sorted(d3a_cells):
+        raise SystemExit('12/09 D1／D3a 紀錄的格跟候選實際套用的格不一致')
     field_evidence = dict(status='RS33_CANDIDATE_NOT_ADOPTABLE', bundleId=BUNDLE, entries=new_entries)
     diffs = []
     for i, (old, new) in enumerate(zip(c['directions'], judgment['directions'])):
@@ -665,20 +753,30 @@ def build(p4_repo, output, pass1=PASS1):
                        disposition='await_source', rs33Status=await_status(r['code'], r['field']))
                   for r in rs52['rows'] if r['disposition'] == 'await_source']
     merge = dict(schema='rs.rs33-merge-log/v1', bundleId=BUNDLE, asOf=AS_OF,
-                 inputs=dict(offlineInventory=ref(OFFLINE_INV), pass1Manifest=dict(path=str((PASS1 / 'manifest.json').relative_to(ROOT)), sha256=sha(pass1_manifest_raw), bytes=len(pass1_manifest_raw)), r2Readings=ref(R2), r3Readings=ref(R3), finOriginalsReadback=ref(FIN_READBACK), rs52=ref(RS52), rs54=ref(RS54), rs55=ref(RS55),
+                 inputs=dict(offlineInventory=ref(OFFLINE_INV), ownerRulings1209=ref(OWNER_1209), pass1Manifest=dict(path=str((PASS1 / 'manifest.json').relative_to(ROOT)), sha256=sha(pass1_manifest_raw), bytes=len(pass1_manifest_raw)), r2Readings=ref(R2), r3Readings=ref(R3), finOriginalsReadback=ref(FIN_READBACK), rs52=ref(RS52), rs54=ref(RS54), rs55=ref(RS55),
                              p4BasedOn=dict(commit=P4_COMMIT, path=C_PATH, sha256=C_SHA, bytes=len(c_raw))),
                  merged=merge_log,
                  ownerRulingsApplied=[dict(pointer='/directions/18/valuation', code='1303', **NANYA_O6_RULING),
                                       dict(pointer='/directions/0/factors/轉', code='3231', result='disabled-kept-0.5-validUntil-null',
                                            **RULING_W_A),
                                       dict(pointers='/directions/0..19/factors/財', result=fin_applied, **RULING_F_A),
-                                      RULING_NO_TERM],
+                                      RULING_NO_TERM,
+                                      dict(pointers=sorted(d1_done), validUntil=r1209['D1']['validUntil'],
+                                           excluded=r1209['D1']['scope']['excluded'], **owner_1209_ref(o1209, r1209['D1'])),
+                                      dict(pointers='offlineUnknown.cells', count=len(offline_log),
+                                           observedAt=r1209['D2']['observedAt'], validUntil=r1209['D2']['validUntil'],
+                                           **owner_1209_ref(o1209, r1209['D2'])),
+                                      dict(pointers=sorted(d3a_done), observedAt=r1209['D3a']['observedAt'],
+                                           validUntil=r1209['D3a']['validUntil'], **owner_1209_ref(o1209, r1209['D3a']))],
+                 ownerNotRuled1209=dict(items=[x['item'] for x in o1209['notRuled']['items']],
+                                        handling=o1209['notRuled']['handling'], record=ref(OWNER_1209)),
                  rs52Counts=dict(update=sum(r['disposition'] == 'update' for r in rs52['rows']),
                                  withdraw=sum(r['disposition'] == 'withdraw' for r in rs52['rows']),
                                  awaitSource=len(await_rows)),
                  rs52AwaitSource=await_rows,
                  offlineUnknown=dict(asOf=OFFLINE_AS_OF, inventory=ref(OFFLINE_INV), count=len(offline_log),
-                                     rule='level 0＋gapStatus pending；observedAt／validUntil 沒有原件依據維持 null',
+                                     rule=(f"level 0＋gapStatus pending；本人 {o1209['date']} D2：observedAt {r1209['D2']['observedAt']} "
+                                           f"是查核日、validUntil {r1209['D2']['validUntil']} 是重查點，不是原件效期"),
                                      cells=offline_log),
                  rs55CorrectionsApplied=[dict(code=k[0], field=k[1], **{x: y for x, y in v.items() if x != 'reason'})
                                          for k, v in RS55_FIX.items()],
@@ -701,15 +799,18 @@ def build(p4_repo, output, pass1=PASS1):
                     offlineInventoryAsOf=OFFLINE_AS_OF,
                     notProven=['judgment 仍有 null 與空效期，P4 原 schema 與 RS-42 gate 都拒收',
                                '轉 14、缺 19、漲 19 欄依 2026-12-09 離線盤點寫成未知（level 0＋gapStatus pending），'
-                               '本機原件沒有一格內容足以判級，observedAt／validUntil 仍是 null；'
-                               '催化 19 欄仍無值；估值 18 欄（pe 16、pb 1、conditional 1）數值仍 null，'
-                               '2 欄 none（3491 沿用、1303 本人 O6 裁 1B 本期不估），20 欄估值效期都空；有值欄位中只有 5 組有效期且都早於 2027-01-04',
+                               '本機原件沒有一格內容足以判級；觀測日與效期依本人 2026-12-09 D2 寫查核日與重查點，不是原件效期；'
+                               '催化 19 欄仍無值；估值 18 欄（pe 16、pb 1、conditional 1）數值與效期仍 null，'
+                               '2 欄 none（3491 沿用、1303 本人 O6 裁 1B 本期不估）效期依本人 2026-12-09 D3a 寫重查點；'
+                               '2344、3661、6446 轉的效期依本人 2026-12-09 D1 視同重查點，不是原件效期；'
+                               '有值欄位中另有 5 組效期早於 2027-01-04',
                                '2882／2883 BVPS 無法從原件驗明同口徑；2327 的 11/30 後兩次重抓都逾時；1303 轉 84.2／84.0 億元差異成因待對帳',
                                '財因子 20 欄效期只依本人 2026-12-06 F-A 與無期限例外取 R=2027-03-31；未核最新版本或更正，'
                                'financial-inputs 166 欄效期仍是 null；獨立逐欄審尚未做',
                                '3231 轉依 W-A 停用（缺 S2 伺服器出貨、S3 伺服器營益），validUntil null',
                                '本人 2026-12-03（星期四）22:1x 只裁了 O6 的南亞估值選項（1B）；2026-12-06（星期日）03:5x 只裁了 3231 轉 W-A、'
-                               '原 20 方向財 F-A（R=2027-03-31）與無期限例外；全包 ownerRuling／adopted、R9、'
+                               '原 20 方向財 F-A（R=2027-03-31）與無期限例外；2026-12-09（星期三）只裁了 D1、D2、D3a，'
+                               'D3b–D8、R1–R3 本人交正式環境補資料，本包沒套；全包 ownerRuling／adopted、R9、'
                                'Q7-B exact 綁定未裁，也沒有獨立研究審查、P4 採用或發布'],
                     files=[dict(path=n, sha256=sha(blobs[n]), bytes=len(blobs[n])) for n in sorted(blobs)])
     mraw = dump(manifest)
