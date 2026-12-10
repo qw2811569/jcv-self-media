@@ -33,9 +33,10 @@ def read(name):
 
 
 def unsupported(headline, factors):
-    """標題逐句看：講到「未知」因子的事，那一句就必須是否定句。回傳違規的（因子, 句子）。"""
+    """標題逐句看：「未知」因子的事只能寫成「未列…」「未提…」「…未拆分」。先拿掉這三種寫法，剩下還講到就是違規。回傳（因子, 句子）。"""
     unknown = [key for key in CLAIMS if factors[key]['level'] == 0 and factors[key].get('gapStatus') == 'pending']
-    return [(key, part) for part in re.split('[，；。]', headline) for key in unknown if re.search(CLAIMS[key], part) and not re.search('未|沒有', part)]
+    parts = [(part, re.sub('(未列|未提(?![高升前])).*|.*未拆分$', '', part)) for part in re.split('[，；。]', headline)]
+    return [(key, part) for part, rest in parts for key in unknown if re.search(CLAIMS[key], rest)]
 
 
 def rebuild_base():
@@ -103,7 +104,11 @@ class Bundle(unittest.TestCase):
         for code in CODES:
             self.assertEqual(self.rows[code]['headlineTemplate'], HEADLINES[code])
             self.assertEqual(unsupported(HEADLINES[code], self.rows[code]['factors']), [])
-        # 這條規則要真的抓得到 10/9 的舊標題，不然等於沒檢查。
+        # 有「未」字不等於否定：這些都是肯定句，要擋。
+        for code, key, text in (('6213', '漲', '未來調價可期'), ('6213', '漲', '調價尚未反映'), ('6213', '漲', '調價未提高毛利'), ('6213', '漲', '沒有停止漲價'),
+                                ('6213', '缺', '訂單未減'), ('3017', '轉', '液冷未來放量'), ('3017', '轉', '水冷未受影響')):
+            self.assertIn(key, [k for k, _ in unsupported(text + '。', self.rows[code]['factors'])], text)
+        # 也要抓得到 10/9 的聯茂、奇鋐舊標題。緯創「轉」是 0.5、不是未知，舊標題不歸這條管，靠上面的逐字鎖定。
         self.assertEqual([k for k, _ in unsupported(old['6213']['headlineTemplate'], self.rows['6213']['factors'])], ['缺', '漲'])
         self.assertEqual([k for k, _ in unsupported(old['3017']['headlineTemplate'], self.rows['3017']['factors'])], ['轉'])
 
