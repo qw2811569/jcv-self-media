@@ -315,6 +315,29 @@ class DeckIntakeTests(unittest.TestCase):
         )
         self.assertTrue(ok_crlf["ok"], ok_crlf.get("codes"))
 
+    def test_duplicate_header_field_variants(self):
+        cases = [
+            ("來源網址：縮排", ("  - 來源網址：https://mopsov.twse.com.tw/nas/STR/999220261201M001.pdf",)),
+            ("來源網址：星號開頭", ("* 來源網址：https://mopsov.twse.com.tw/nas/STR/999220261201M001.pdf",)),
+            ("來源網址：加號與粗體", ("+ **來源網址**：https://mopsov.twse.com.tw/nas/STR/999220261201M001.pdf",)),
+            ("來源網址：欄位名有空白且無冒號", ("- 來 源 網 址 https://mopsov.twse.com.tw/nas/STR/999220261201M001.pdf",)),
+            ("SHA256：縮排", (f"  - 原件 SHA-256：`{'f' * 64}`",)),
+            ("SHA256：加號無連字號", (f"+ SHA256：`{'f' * 64}`",)),
+            ("SHA256：全形ＳＨＡ－２５６", (f"* ＳＨＡ－２５６：{'f' * 64}",)),
+            ("SHA256：粗體且字間空白", (f"- **S H A - 2 5 6**：{'f' * 64}",)),
+            ("頁數：縮排", ("  - 頁數：5",)),
+            ("頁數：星號與粗體", ("* **頁數**：5",)),
+            ("頁數：加號與字間空白無冒號", ("+ 頁 數 5",)),
+        ]
+        for label, extra in cases:
+            with self.subTest(label=label):
+                res = deck.parse_deck_text("9901-測試科-20261201.md", make_deck_md(extra_header=extra))
+                self.assertFalse(res["ok"], label)
+                self.assertEqual(res["codes"], ["deck_duplicate_header_field"], label)
+
+        clean = deck.parse_deck_text("9901-測試科-20261201.md", make_deck_md())
+        self.assertTrue(clean["ok"], clean.get("codes"))
+
     def test_symlink_inside_folder_is_refused_and_never_followed(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

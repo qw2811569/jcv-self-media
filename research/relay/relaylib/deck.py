@@ -15,6 +15,7 @@ import random
 import re
 import stat
 import statistics
+import unicodedata
 
 from . import citations, jsjson
 from .common import RelayError, TW_CODE, is_iso_date, sha256, well_formed
@@ -33,11 +34,9 @@ _DENOM_MIN_LEN = 20
 _FILENAME_RE = re.compile(r"^([0-9]{4,6}[A-Z]?)-(.+)-([0-9]{8})\.md\Z")
 _TITLE_RE = re.compile(r"^#\s+([0-9]{4,6}[A-Z]?)\s+(.+?)\s+法說會簡報文字[（(]([0-9]{4}-[0-9]{2}-[0-9]{2})[）)]\s*\Z")
 _TITLE_FALLBACK_RE = re.compile(r"^#\s*([0-9]{4,6}[A-Z]?)\b.*?([0-9]{4}-[0-9]{2}-[0-9]{2})")
-_URL_PRESENT_RE = re.compile(r"^-\s*來源網址\s*[：:]", re.M)
 _URL_LINE_RE = re.compile(r"^-\s*來源網址：(\S+)[ \t]*\r?$", re.M)
 _SHA_PRESENT_RE = re.compile(r"SHA-256\s*[：:]", re.I)
 _SHA_VALUE_RE = re.compile(r"SHA-256\s*[：:]\s*`?([^\s`；;，,]+)`?", re.I)
-_PAGE_COUNT_PRESENT_RE = re.compile(r"^-\s*頁數\s*[：:]", re.M)
 _PAGE_COUNT_RE = re.compile(r"^-\s*頁數：([0-9]{1,6})(?:[；;].*)?[ \t]*\r?$", re.M)
 _HEADER_DIVIDER_RE = re.compile(r"^---[ \t]*\r?$", re.M)
 _PAGE_MARKER_RE = re.compile(r"^--- 第 ([0-9]{1,6}) 頁 ---[ \t]*\r?$", re.M)
@@ -263,9 +262,10 @@ def parse_deck_text(filename, text, file_sha256=None):
             if fn_date and title_date != fn_date:
                 codes.append("deck_date_mismatch")
 
-    url_labels = _URL_PRESENT_RE.findall(header)
+    header_alnum = "".join(ch for ch in unicodedata.normalize("NFKC", header).casefold() if ch.isalnum())
+
     source_url = None
-    if len(url_labels) > 1:
+    if header_alnum.count("來源網址") > 1:
         codes.append("deck_duplicate_header_field")
     else:
         m_url = _URL_LINE_RE.search(header)
@@ -275,11 +275,10 @@ def parse_deck_text(filename, text, file_sha256=None):
             source_url = m_url.group(1).strip()
             codes.extend(_validate_url(source_url, fn_code or title_code, fn_date or title_date))
 
-    sha_labels = _SHA_PRESENT_RE.findall(header)
     original_sha256 = None
-    if len(sha_labels) > 1:
+    if header_alnum.count("sha256") > 1:
         codes.append("deck_duplicate_header_field")
-    elif not sha_labels:
+    elif not _SHA_PRESENT_RE.search(header):
         codes.append("deck_missing_sha256")
     else:
         m_sha = _SHA_VALUE_RE.search(header)
@@ -288,9 +287,8 @@ def parse_deck_text(filename, text, file_sha256=None):
         else:
             original_sha256 = m_sha.group(1)
 
-    pc_labels = _PAGE_COUNT_PRESENT_RE.findall(header)
     declared_pages = None
-    if len(pc_labels) > 1:
+    if header_alnum.count("頁數") > 1:
         codes.append("deck_duplicate_header_field")
     else:
         m_pc = _PAGE_COUNT_RE.search(header)
