@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """12/19 課堂版判斷包生成器（離線、決定性）。
 
-只改 10/9-c 的三個方向（3231、3017、6213）的轉／缺／漲／財／估值；其他位元組原樣。
+只改 10/9-c 的三個方向（3231、3017、6213）的轉／缺／漲／財／估值與標題；其他位元組原樣。
 build：產判斷包、逐欄提案、核准檔草稿（status open，待本人簽）。
 adopt：本人簽完後，用同一份內容把草稿轉成 adopted；沒有簽核文件與裁示編號就不產。
 """
@@ -109,6 +109,7 @@ def build_judgment(base_raw, inputs, facts, decks, models):
         spec = inputs['directions'].get(code)
         if not spec:
             continue
+        row['headlineTemplate'] = spec['headlineTemplate']
         cells = {'deck': deck_source(decks[code]), **inputs['news'][code]}
         for key in ('轉', '缺', '漲'):
             row['factors'][key] = {**{k: spec[key][k] for k in ('level', 'gapStatus', 'reason')},

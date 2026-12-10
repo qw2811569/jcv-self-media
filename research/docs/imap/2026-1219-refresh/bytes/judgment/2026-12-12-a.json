@@ -139,7 +139,7 @@
         ],
         "validUntil": "2026-12-31"
       },
-      "headlineTemplate": "新平台整櫃出貨接棒，基準估值空間{upsidePct}。",
+      "headlineTemplate": "AI占前三季營收80%，獲利尚未拆分；基準估值空間{upsidePct}。",
       "legacy": {
         "headline": "新平台整櫃出貨接棒，基準估值空間44.29%（9/18）。"
       }
@@ -476,7 +476,7 @@
         ],
         "validUntil": "2026-12-31"
       },
-      "headlineTemplate": "ASIC水冷接續放量，毛利與營益率已改善。",
+      "headlineTemplate": "2026Q2營益率升到27.44%；11月法說簡報未列液冷量產與占比。",
       "legacy": {
         "headline": "ASIC水冷接續放量，毛利與營益率已改善。"
       }
@@ -778,7 +778,7 @@
         ],
         "validUntil": "2026-12-31"
       },
-      "headlineTemplate": "AI板材需求加上調價，Q4擴產接力。",
+      "headlineTemplate": "2026Q2營業利益增到18.48億元；11月法說簡報未提調價，高階材料占比未拆分。",
       "legacy": {
         "headline": "AI板材需求加上調價，Q4擴產接力。"
       }

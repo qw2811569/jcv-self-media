@@ -11,6 +11,7 @@
       "sha256": "e5b57e6cdfd1d48a7a833005572844b8708180df29e94bb1fa883b6426c1f51d",
       "meetingDate": "2026-11-11",
       "pages": 18,
+      "pagesViewedAsImages": "1-18",
       "statedTerm": null,
       "quotes": [
         {"page": 5, "text": "1-3Q26 AI Revenue", "for": "轉", "visual": "看原頁圖：80% 標在「1-3Q26 AI Revenue Contribution」上方"},
@@ -34,11 +35,13 @@
       "sha256": "eb441e96e5a613773f18ecfd72e387b76d8606014837b7d0dd9bd9ded2945738",
       "meetingDate": "2026-11-17",
       "pages": 26,
+      "pagesViewedAsImages": "1-26",
       "statedTerm": null,
       "quotes": [
         {"page": 10, "text": "ITEQ在高頻高速材料市場的市占率將顯著提升", "for": "轉"},
         {"page": 10, "text": "IT-998GSE2", "for": "轉", "visual": "看原頁圖：M8 列 IT-998GSE2／IT-998GSE／IT-608GSE，M9 列 IT-999GSE2/3"},
         {"page": 11, "text": "廠區分布與產能 – 擴產", "for": "缺"},
+        {"page": 17, "text": "營業利益  4,334  1,848", "for": "標題"},
         {"page": 17, "text": "毛利率  34.33%  22.02%  13.74%", "for": "漲"},
         {"page": 17, "text": "每股盈餘（NTD）  8.41  3.52  0.89", "for": "估值"},
         {"page": 20, "text": "基礎建設  37.3%  120.0%", "for": "轉", "visual": "看原頁圖：3Q26 基礎建設占營收 74%"},
@@ -59,9 +62,11 @@
       "sameFile": "M001 與 M002 的 SHA-256 相同（RS-54 v2 collection.json 2026-11-21 兩次取件）；12/02、12/03 法說日曆掛的是 M002",
       "meetingDate": "2026-11-10",
       "pages": 20,
+      "pagesViewedAsImages": "1-20",
       "statedTerm": null,
       "quotes": [
         {"page": 3, "text": "營業淨利 16,856 13,478", "for": "財"},
+        {"page": 3, "text": "營業淨利率 28.53% 27.44%", "for": "標題"},
         {"page": 4, "text": "每股盈餘(台幣元) 73.86 32.25", "for": "估值"},
         {"page": 13, "text": "Server 38.8 65% 21.0 54%", "for": "轉"}
       ],

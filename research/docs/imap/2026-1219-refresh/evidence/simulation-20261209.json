@@ -1,7 +1,7 @@
 {
   "release": "4a853c2f7d017124e96f55630dd855ae93a9b2ef",
   "marketTradeDate": "2026-12-09",
-  "bundleSha256": "13770de867414d12c4c670c47c04f0b4cc419a7f55253c300ae3baf9d5ba7b3f",
+  "bundleSha256": "5d767db75e61b7d5ca5b057bbee30ccff477062a417c45a36e54a0ecb16f998c",
   "validateJudgment": "PASS",
   "beforeMatchesProduction": true,
   "directions": {
@@ -1487,6 +1487,60 @@
     "simulatedSigned_20261210": "PASS",
     "simulatedSigned_20261218": "PASS",
     "simulatedSigned_20261209": "REJECT G-ENG-02: approval outside validity window"
+  },
+  "afterYearEnd": {
+    "date": "2027-03-19",
+    "rubricEffectiveTo": "2026-12-31",
+    "gate": "REJECT G-ENG-02: approval outside validity window",
+    "directions": {
+      "3017": {
+        "total": 46,
+        "seat": "watch",
+        "seatExclusions": [
+          "expiredEvidence"
+        ],
+        "expired": [
+          "catalyst"
+        ]
+      },
+      "3231": {
+        "total": 50,
+        "seat": "watch",
+        "seatExclusions": [
+          "expiredEvidence"
+        ],
+        "expired": [
+          "catalyst"
+        ]
+      },
+      "6213": {
+        "total": 56,
+        "seat": "watch",
+        "seatExclusions": [
+          "expiredEvidence"
+        ],
+        "expired": [
+          "catalyst"
+        ]
+      }
+    }
+  },
+  "headlinesOnPage": {
+    "3017": {
+      "text": "2026Q2營益率升到27.44%；11月法說簡報未列液冷量產與占比。",
+      "shown": true,
+      "oldShown": false
+    },
+    "3231": {
+      "text": "AI占前三季營收80%，獲利尚未拆分；基準估值空間79.44%。",
+      "shown": true,
+      "oldShown": false
+    },
+    "6213": {
+      "text": "2026Q2營業利益增到18.48億元；11月法說簡報未提調價，高階材料占比未拆分。",
+      "shown": true,
+      "oldShown": false
+    }
   },
   "fullAssemble": {
     "withoutBaseline": "PASS gates=10 sameAsCalculate=true pageScan=4 reasonsOnPage=true",

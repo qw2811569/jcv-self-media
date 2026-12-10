@@ -86,6 +86,11 @@ result.gate = {
   simulatedSigned_20261218: gate(args['sim-root'], '2026-12-18'),
   simulatedSigned_20261209: gate(args['sim-root'], '2026-12-09'),
 };
+// 這一版預計掛到 2027-03-19 左右，但規則檔、核准檔與催化都只寫到 2026-12-31；這裡量出過年後會怎樣。
+const late = '2027-03-19';
+result.afterYearEnd = { date: late, rubricEffectiveTo: rubric.effectiveTo, gate: gate(args['sim-root'], late),
+  directions: Object.fromEntries(run(bundle, late).filter(row => CODES.includes(row.representative.code)).map(row => [row.representative.code,
+    { total: row.scores.total, seat: row.seat, seatExclusions: row.seatExclusions, expired: row.expiry.expired }])) };
 // 12/9 早於核准起日，完整組版另用只改 validFrom 的模擬根目錄；baseline 用正式機同一晚的輸入，驗日差歸因也走得過。
 const full = baseline => attempt(() => {
   const built = assemble({ ...inputs, judgment: bundle, judgmentBytes: bytes, runDate: '2026-12-12', root: args['sim-1209-root'], baseline, releaseId: undefined });
@@ -94,6 +99,14 @@ const full = baseline => attempt(() => {
   const files = publicFiles(built, market, { rubric, rubricBytes });
   const scanned = scanPageV2Bytes(files, { allowedFiles: PAGE_V2_RELEASE_FILES });
   const shown = CODES.every(code => ['轉', '缺', '漲'].every(key => String(files['index.html']).includes(bundle.directions.find(row => row.representative.code === code).factors[key].reason)));
+  // 標題：新句子（空間已代入）要在頁面上，10/9 的舊標題不能再出現。
+  const page = String(files['index.html']);
+  result.headlinesOnPage = Object.fromEntries(CODES.map(code => {
+    const text = built.assembled.directions.find(row => row.representative.code === code).headline;
+    const old = base.directions.find(row => row.representative.code === code);
+    const oldText = old.headlineTemplate.split('{')[0];
+    return [code, { text, shown: page.includes(text), oldShown: page.includes(oldText) || page.includes(old.legacy.headline) }];
+  }));
   if (args['page-out']) writeFileSync(args['page-out'], files['index.html']);
   return { status: `PASS gates=${built.gates.length} sameAsCalculate=${same} pageScan=${scanned.length} reasonsOnPage=${shown}` };
 });

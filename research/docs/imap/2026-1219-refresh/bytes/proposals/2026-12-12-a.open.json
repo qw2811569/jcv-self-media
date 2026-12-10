@@ -265,6 +265,17 @@
     },
     {
       "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-3231-headlineTemplate",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=3231].headlineTemplate",
+      "from": "新平台整櫃出貨接棒，基準估值空間{upsidePct}。",
+      "to": "AI占前三季營收80%，獲利尚未拆分；基準估值空間{upsidePct}。",
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
       "id": "REFRESH1219-3231-valuation.eps.note",
       "author": "claude",
       "requiredRole": "owner",
@@ -684,6 +695,17 @@
     },
     {
       "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-3017-headlineTemplate",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=3017].headlineTemplate",
+      "from": "ASIC水冷接續放量，毛利與營益率已改善。",
+      "to": "2026Q2營益率升到27.44%；11月法說簡報未列液冷量產與占比。",
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
       "id": "REFRESH1219-3017-valuation.eps.note",
       "author": "claude",
       "requiredRole": "owner",
@@ -1053,6 +1075,17 @@
       "field": "directions[code=6213].factors.轉.validUntil",
       "from": "2026-11-14",
       "to": "2027-03-31",
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-6213-headlineTemplate",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=6213].headlineTemplate",
+      "from": "AI板材需求加上調價，Q4擴產接力。",
+      "to": "2026Q2營業利益增到18.48億元；11月法說簡報未提調價，高階材料占比未拆分。",
       "kind": "evidence-refresh",
       "status": "open"
     },

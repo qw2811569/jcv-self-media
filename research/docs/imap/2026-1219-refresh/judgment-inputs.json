@@ -6,6 +6,7 @@
   "eps": {"window": "four-quarter", "periodEnd": "2026-09-30"},
   "directions": {
     "3231": {
+      "headlineTemplate": "AI占前三季營收80%，獲利尚未拆分；基準估值空間{upsidePct}。",
       "轉": {
         "level": 0.5,
         "gapStatus": "outlook",
@@ -31,6 +32,7 @@
       }
     },
     "3017": {
+      "headlineTemplate": "2026Q2營益率升到27.44%；11月法說簡報未列液冷量產與占比。",
       "轉": {
         "level": 0,
         "gapStatus": "pending",
@@ -56,6 +58,7 @@
       }
     },
     "6213": {
+      "headlineTemplate": "2026Q2營業利益增到18.48億元；11月法說簡報未提調價，高階材料占比未拆分。",
       "轉": {
         "level": 0.5,
         "gapStatus": "pending",

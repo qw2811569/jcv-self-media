@@ -19,12 +19,23 @@ ID = '2026-12-12-a'
 CODES = {'3231', '3017', '6213'}
 EPS = {'3231': ('17.94062071108976', '18.602106575438977', '16.15'), '3017': ('135.71640842342066', '137.2236278158229', '90.78'),
        '6213': ('27.566918902287536', '30.35001448746883', '13.98')}  # 10/9、換 Q3 後、作廢的過去四季版
-ALLOWED = re.compile(r'directions\[code=(3231|3017|6213)\]\.(factors\.[轉缺漲財]\.(level|gapStatus|reason|sources|observedAt|validUntil)'
+HEADLINES = {'3231': 'AI占前三季營收80%，獲利尚未拆分；基準估值空間{upsidePct}。',
+             '3017': '2026Q2營益率升到27.44%；11月法說簡報未列液冷量產與占比。',
+             '6213': '2026Q2營業利益增到18.48億元；11月法說簡報未提調價，高階材料占比未拆分。'}
+BEFORE_HEADLINES = '13770de867414d12c4c670c47c04f0b4cc419a7f55253c300ae3baf9d5ba7b3f'  # da1a7a4：只差三個標題的上一版
+CLAIMS = {'轉': '整櫃|ASIC|水冷|液冷|量產|放量|出貨|高階材料', '缺': '供不應求|缺貨|吃緊|滿載|訂單|交期|需求', '漲': '調價|漲價|報價|加價|售價|議價'}
+ALLOWED = re.compile(r'directions\[code=(3231|3017|6213)\]\.(headlineTemplate|factors\.[轉缺漲財]\.(level|gapStatus|reason|sources|observedAt|validUntil)'
                      r'|valuation\.(quality|sources|validUntil|eps\.(value|note|periodEnd)|multiple\.sourceTier))')
 
 
 def read(name):
     return json.loads((OUT / name).read_text('utf-8'))
+
+
+def unsupported(headline, factors):
+    """標題逐句看：講到「未知」因子的事，那一句就必須是否定句。回傳違規的（因子, 句子）。"""
+    unknown = [key for key in CLAIMS if factors[key]['level'] == 0 and factors[key].get('gapStatus') == 'pending']
+    return [(key, part) for part in re.split('[，；。]', headline) for key in unknown if re.search(CLAIMS[key], part) and not re.search('未|沒有', part)]
 
 
 def rebuild_base():
@@ -87,14 +98,45 @@ class Bundle(unittest.TestCase):
         self.assertEqual(len(old), 20)
         self.assertEqual({code for code in old if old[code] != new[code]}, CODES)
 
-    def test_only_the_five_items_changed(self):
+    def test_headlines_claim_nothing_that_is_unknown(self):
+        old = {r['representative']['code']: r for r in json.loads(self.base)['directions']}
+        for code in CODES:
+            self.assertEqual(self.rows[code]['headlineTemplate'], HEADLINES[code])
+            self.assertEqual(unsupported(HEADLINES[code], self.rows[code]['factors']), [])
+        # 這條規則要真的抓得到 10/9 的舊標題，不然等於沒檢查。
+        self.assertEqual([k for k, _ in unsupported(old['6213']['headlineTemplate'], self.rows['6213']['factors'])], ['缺', '漲'])
+        self.assertEqual([k for k, _ in unsupported(old['3017']['headlineTemplate'], self.rows['3017']['factors'])], ['轉'])
+
+    def test_headline_numbers_come_from_the_evidence(self):
+        facts = {r['id']: r for r in bb.load('evidence/financial-facts.json')['originals']}
+        decks = {d['code']: d for d in bb.load('evidence/deck-readings.json')['decks']}
+        quarters = (('2026Q1', '2026-01-01', '2026-03-31'), ('2026Q2', '2026-04-01', '2026-06-30'))
+        pick = lambda code, metric: [bb.fact(facts, f'{code}-{q}', metric, start, end) for q, start, end in quarters]
+        profit, revenue = pick('3017', 'operatingProfit'), pick('3017', 'revenue')
+        self.assertGreater(profit[1] / revenue[1], profit[0] / revenue[0])
+        self.assertIn(f'營益率升到{bb.percent(profit[1], revenue[1])}%', HEADLINES['3017'])
+        profit = pick('6213', 'operatingProfit')
+        self.assertGreater(profit[1], profit[0])
+        self.assertIn(f'營業利益增到{bb.hundred_million(profit[1])}億元', HEADLINES['6213'])
+        self.assertTrue(any(q['page'] == 5 and '80% 標在「1-3Q26 AI Revenue Contribution」' in q.get('visual', '') for q in decks['3231']['quotes']))
+        for deck in decks.values():  # 「未列／未提／未拆分」是整份看完才能寫的話
+            self.assertEqual(deck['pagesViewedAsImages'], f"1-{deck['pages']}")
+
+    def test_only_headlines_differ_from_the_previous_version(self):
+        bundle = json.loads(self.new_raw)
+        old = {r['representative']['code']: r for r in json.loads(self.base)['directions']}
+        for row in bundle['directions']:
+            row['headlineTemplate'] = old[row['representative']['code']]['headlineTemplate']
+        self.assertEqual(bb.sha(bb.dump(bundle)), BEFORE_HEADLINES)
+
+    def test_only_the_five_items_and_headlines_changed(self):
         fields = [c['field'] for c in read(f'proposals/{ID}.open.json')['changes']]
         for field in fields:
             self.assertRegex(field, ALLOWED)
             self.assertIsNotNone(ALLOWED.fullmatch(field), field)
         old = {r['representative']['code']: r for r in json.loads(self.base)['directions']}
         for code in CODES:
-            for key in ('id', 'direction', 'representative', 'members', 'status', 'catalyst', 'headlineTemplate', 'legacy'):
+            for key in ('id', 'direction', 'representative', 'members', 'status', 'catalyst', 'legacy'):
                 self.assertEqual(old[code][key], self.rows[code][key])
             self.assertEqual(old[code]['valuation']['legacyBasis'], self.rows[code]['valuation']['legacyBasis'])
             self.assertEqual(Decimal(old[code]['valuation']['multiple']['value']), Decimal(self.rows[code]['valuation']['multiple']['value']))
@@ -221,6 +263,13 @@ class Bundle(unittest.TestCase):
                 got = versions[version]
                 self.assertIn(f"EPS {two(eps)}，{sign(got['upsidePct'])}，{got['total']} 分，{seats[got['seat']]}", line)
         self.assertIn(bb.sha(self.new_raw), sheet)
+        old = {r['representative']['code']: r for r in json.loads(self.base)['directions']}
+        for code in CODES:
+            page = result['headlinesOnPage'][code]
+            self.assertEqual(page, {'text': HEADLINES[code].replace('{upsidePct}', result['directions'][code]['after']['upsidePct'] + '%'), 'shown': True, 'oldShown': False})
+            line = next(l for l in lines if l.startswith(f'| {names[code]} | 「'))
+            for text in (old[code]['headlineTemplate'], HEADLINES[code]):
+                self.assertIn(f'「{text}」', line)
         self.assertIn(f"{len(read(f'proposals/{ID}.open.json')['changes'])} 個欄位", (bb.HERE / 'README.md').read_text('utf-8'))
 
     def test_quotes_stay_short(self):
