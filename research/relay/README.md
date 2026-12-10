@@ -35,6 +35,7 @@ python3 research/relay/relay.py export-map --run 輪次
 python3 research/relay/relay.py map-retract --run 輪次 --reason '為什麼'   # 或 --row 列、--to-version 版本
 python3 research/relay/relay.py trigger --finmind-us NVDA --packet 包.json --out 觸發.json   # 只判斷，不寫已觸發
 python3 research/relay/relay.py run --packet 包.json --trigger 觸發.json     # 該輪成功才記成已觸發
+python3 research/relay/relay.py deck-measure --dir 本機簡報資料夾              # 離線收件檢查與整頁／逐行量測（不印原文）
 npm run test:research-relay                                    # 離線測試
 RELAY_REQUIRE_P1=1 RELAY_REQUIRE_PACKETS=1 npm run test:research-relay      # 開發機：加跑 P1 真驗證器與 P3 真包
 ```
@@ -72,6 +73,18 @@ claude-cli、codex-cli 開著就必須寫完整模型名；`sonnet` 這種別名
 - **重跑**：指紋＝小包＋轉接器設定＋提示版本＋日期＋模式＋P4 快照＋觸發＋審查角色＋attempt。同指紋不再叫模型、不再寫檔；中途當掉，下一次跑輪會先補登記，補的也是零重複。任何一輪收據列出的檔（小包、快照、主張、預測、各家原始回覆）被改過或不見，或收據本身不見，新輪就不跑（`run_file_changed`／`run_file_missing` 會印是哪一輪），要先把那輪還原。收據自己的內容不在核對範圍。要同日重跑用 `--attempt 2`。
 - **每日上限**：先記帳再叫；額度用完當天不再叫那一家；帳本壞掉就全部不准叫。
 - **不可信資料**：資料與模型輸出都不當指令；模型文字去控制字元與雙向覆寫字元、壓成一行、限長度，疑似金鑰整份不收；資料裡的 `<` 會跳脫，偽造不出結束標籤。錯誤印固定代碼，另附輪次、檔名這類定位；例外是 P1 拒收時附 P1 的最後一行錯誤。`trigger` 會印新聞標題原文。
+
+## 簡報收件與整頁證據引文核對（簡報模式，第 1 項）
+
+針對法說會簡報這類排版多變、沒有固定句號的資料，新增 `relaylib/deck.py` 與 `citations.py` 的簡報模式（`mode="deck"`、`find_in_deck`、`check_deck`）；既有的文章模式行為不變。
+
+- **收件檢查（`deck.ingest_dir`）**：唯讀掃描本機資料夾，略過並計數 `00-` 開頭索引檔，拒絕任何符號連結。必須同時具備公司代號、文件日（且與檔名、標題、網址內日期一致）、原件 SHA-256、頁數與連續頁碼標記；來源網址目前僅接受單一公開資訊觀測站完整格式 `https://mopsov.twse.com.tw/nas/STR/<代號><YYYYMMDD>M<三位數>.pdf`（固定主機、無帳密／port／query／fragment／百分比編碼，其餘來源留待第 4 項需要時再加），缺一或不符即拒收並回固定代碼。檔頭若重複出現來源網址、SHA-256 或頁數（`deck_duplicate_header_field`）、缺少檔頭分隔線 `---`（`deck_missing_header_divider`），或分隔線與第 1 頁之間夾帶任何文字（`deck_preamble_outside_pages`），亦一律拒收。
+- **尚未持有原件的限制**：僅收文字檔而不見原始 PDF 時，即使檔頭有寫 SHA-256，也一律標記 `original: "not_on_hand"` 與 `eligible: false`，**只能離線測試、不得進候選**，待第 4 項抓回原件並驗過 SHA 後才可放行。每頁一律標 `text_source: "unknown"`，預留 `text_layer`／`image_ocr` 介面由第 4 項填入。
+- **整頁當證據、引文只指位置**：**不再判斷段落邊界或切段**。簡報模式核對時 `page_number` 必填；通過後一定帶整頁原文 `evidence_text`、`context_required: true`，以及該頁所有符合的起迄位置 `highlights`（同時保留頁碼、頁標題、`page_text_sha256`、`original`、`eligible`、`text_source`）。任何輸出路徑都不會只給引文、不給整頁。
+- **逐行精確定位規則**：引文必須是該頁內完整的一行，或連續幾個完整的行（空白行不算中間行）。只容許空白與全半形標點差異（沿用 `normalize`），不准省略或補標點；半行、改字、漏掉中間行、跨頁、跨文件、缺頁碼或指紋不符一律不收；同頁出現多次完整匹配時，`highlights` 會全部列出。
+- **頁尾註解提示（`footnote_candidates`）**：僅依簡單關鍵字（註、備註、資料來源、Note、Source、`*`、※ 等）列出候選行與原文起迄位置，寧可多列。附帶明確聲明「可能漏列或多列，以整頁原文（`evidence_text`）為準；候選為空不代表沒有註解」，絕不輸出「沒有註解」這類結論。
+- **離線量測（`deck-measure`）**：只輸出件數、頁字數分布、完整行核對率、截首／截尾字擋下件數、頁碼、檔名、`doc_id`、`stock_code`、`doc_date` 與指紋，**絕不輸出任何簡報原文**。
+- **判讀界線**：通過簡報引文核對**只代表「原文真的有這幾行」，不代表這一段支持該結論，也不代表圖片辨識（OCR）認對了字或數字**。
 
 ## 出口
 

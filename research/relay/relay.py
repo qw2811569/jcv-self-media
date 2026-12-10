@@ -11,7 +11,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from relaylib import adapters, exporters, flow, jsjson, ledger, packet, pins, prices, triggers  # noqa: E402
+from relaylib import adapters, deck, exporters, flow, jsjson, ledger, packet, pins, prices, triggers  # noqa: E402
 from relaylib.budget import Budget  # noqa: E402
 from relaylib.common import TAIPEI, RelayError, is_iso_date, parse_time, taipei_now  # noqa: E402
 
@@ -223,6 +223,16 @@ def cmd_pin_map(args):
     return {"path": str(pins.PIN_PATH.relative_to(REPO)), "action": action, "p4_commit": pin["p4_commit"]}
 
 
+def cmd_deck_measure(args):
+    return deck.measure_dir(
+        args.dir,
+        sample=args.sample,
+        seed=args.seed,
+        rep_codes=args.rep_codes or (),
+        must_include=args.must_include or (),
+    )
+
+
 def parser():
     top = argparse.ArgumentParser(description=__doc__)
     top.add_argument("--config", default=str(AREA / "config.json"))
@@ -290,6 +300,12 @@ def parser():
     item.add_argument("--out")
     item = add("pin-map", cmd_pin_map, "重取 P4 地圖唯讀快照（維護用）")
     item.add_argument("--p4-repo", default=default_p4_repo())
+    item = add("deck-measure", cmd_deck_measure, "離線量測簡報資料夾（不連網、不印簡報原文）")
+    item.add_argument("--dir", required=True, help="本機簡報資料夾（唯讀）")
+    item.add_argument("--sample", type=int, default=0, help="抽樣頁數（只出檔名、頁碼與指紋）")
+    item.add_argument("--seed", type=int, default=None, help="抽樣亂數種子")
+    item.add_argument("--rep-codes", nargs="+", help="代表股代號（每檔至少抽 3 頁）")
+    item.add_argument("--must-include", nargs="+", help="必抽頁，格式為 檔名:頁碼")
     return top
 
 
