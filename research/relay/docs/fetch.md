@@ -30,9 +30,10 @@
 
 ## 禮貌、跨程序帳本與熔斷
 
-- **跨工作樹帳本與間隔**：透過本機使用者共用目錄（`~/.local/state/jcv-self-media/mops-fetch-ledger/`）的檔案鎖（`.lock-mops-fetch`）確保同台機器所有 worktree 與程序同一時間只有一條連線，每次請求至少間隔 **5 秒**（`pacing.json` 跨午夜仍保留間隔；`--min-interval` 不得低於 `5.0`），不隨 `--state` 歸零。
-- **每日上限**：預設 `120`（`--daily-limit` 可調），記在共用帳本 `<YYYY-MM-DD>.json`，**先記帳再連線**，跨程序共享；帳本毀損則 fail-closed 拒絕連線（`fetch_ledger_corrupt`）。
+- **跨工作樹帳本與間隔**：透過本機使用者共用目錄（`~/.local/state/jcv-self-media/mops-fetch-ledger/`）的檔案鎖（`.lock-mops-fetch`）確保同台機器所有 worktree 與程序同一時間只有一條連線，每次請求至少間隔 **5 秒**（`pacing.json` 跨午夜仍保留間隔；`--min-interval` 不得低於 `5.0`，正式連線 API 亦強制不得低於 `5.0`），不隨 `--state` 歸零。
+- **每日上限**：預設並上限為 `120`（`--daily-limit` 允許 `1..120`），記在共用帳本 `<YYYY-MM-DD>.json`，**先記帳再連線**，跨程序共享；帳本毀損則 fail-closed 拒絕連線（`fetch_ledger_corrupt`）。
 - **擋頁與限流熔斷（403 / 429 / 安全性擋頁）**：無論 HTTP 200 或非 200 回應命中擋頁／403／429，**立刻停止整輪**，寫入收據、在當日帳本標記冷卻並回傳結束碼 **`42`**，當天不再嘗試。
+- **存檔異常熔斷**：`url_index_corrupt`、磁碟寫入失敗或符號連結異常時**立刻停止整輪**（結束碼 `2`），不繼續耗用當日額度。
 - **有限重試**：僅非擋頁的 `502`、`503`、`504` 與連線逾時最多重試 **1 次**（回應結束後重設節流時間並先記帳，確保逾時後仍隔至少 5 秒）。TLS 憑證失敗獨立記為 `tls_cert_error`／`tls_error`（合併後首次連線應於 MacBook 與 mac-mini 實測確認 MOPS 憑證）。固定使用一般工具 `User-Agent: python-http-client/1.0`，絕不輪替標頭或繞過限制。
 
 ## 存檔與內容核對
@@ -71,7 +72,7 @@
 | `same` | 原始檔案 SHA-256 完全相同 |
 | `bytes_changed_text_same` | 僅 HTML：位元組不同，但去掉 `script`/`style`/`noscript` 與屬性後的可見文字 SHA-256 相同 |
 | `pending_text_compare` | 僅 PDF：檔案 SHA-256 不同，不直接判文字，標記 `handoff: "4b_pdf_extract"` 交由 4b 取字比對 |
-| `content_changed` | 僅 HTML：可見文字 SHA-256 亦不同 |
+| `content_changed` | 僅 HTML：可見文字 SHA-256 不同，或無法進行純淨文字比對（詳見 `text_compare_status`：`visible_text_changed`／`old_visible_text_unavailable`／`decode_lossy`） |
 | `fetch_failed` | 無法取得或未通過驗證（列於 `unverified_urls`） |
 
 ## 常用指令與結束碼

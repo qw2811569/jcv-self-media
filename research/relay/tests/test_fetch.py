@@ -107,13 +107,20 @@ def make_material_html(
     subject: str = "公告合成測試事項",
     seq_no: int = 1,
     spoke_date: str = "115/12/12",
+    spoke_time: str = "14:30:00",
     body: str = "合成測試內容",
 ) -> bytes:
     return (
-        "<html><head><meta charset='utf-8'><title>重大訊息</title></head><body>"
-        f"<table><tr><th>公司代號</th><td>{co_id}</td><th>序號</th><td>{seq_no}</td></tr>"
-        f"<tr><th>發言日期</th><td>{spoke_date}</td><th>主旨</th><td>{subject}</td></tr>"
-        f"<tr><th>符合條款</th><td>第51款</td><th>說明</th><td>{body}</td></tr>"
+        "<html><head><meta charset='utf-8'><title>公開資訊觀測站</title></head><body>"
+        "<table><tr><td class='compName'><b>本資料由　(上市公司) "
+        f"{co_id} 測試公司提供</b></td></tr></table>"
+        "<table>"
+        f"<tr><td class='tblHead'>序號</td><td class='odd'>&nbsp;{seq_no}</td>"
+        f"<td class='tblHead'>發言日期</td><td class='odd'>&nbsp;{spoke_date}</td>"
+        f"<td class='tblHead'>發言時間</td><td class='odd'>&nbsp;{spoke_time}</td></tr>"
+        f"<tr><td class='tblHead'>主旨</td><td colspan='5'>{subject}</td></tr>"
+        f"<tr><td class='tblHead'>符合條款</td><td>第51款</td>"
+        f"<td class='tblHead'>說明</td><td colspan='3'>{body}</td></tr>"
         "</table></body></html>"
     ).encode("utf-8")
 
@@ -239,7 +246,10 @@ class UrlAndCalendarTests(unittest.TestCase):
 
     def test_single_and_cross_year_multiday_conference_dates(self):
         d1 = fetch.parse_conference_date("115/11/10")
-        self.assertEqual(d1, {"raw": "115/11/10", "start": "2026-11-10", "end": "2026-11-10", "is_multi_day": False})
+        self.assertEqual(
+            d1,
+            {"raw": "115/11/10", "start": "2026-11-10", "end": "2026-11-10", "is_multi_day": False, "date_status": "parsed"},
+        )
 
         d2 = fetch.parse_conference_date("115/11/17 至 115/11/18")
         self.assertEqual(d2["start"], "2026-11-17")
@@ -703,8 +713,12 @@ class StorageResumeAndRecheckTests(FetchTestCase):
         f_crash = self.make_fetcher(srv, transport=CrashingTransport())
         with self.assertRaises(RuntimeError):
             f_crash.fetch_financials(["9901", "9902", "9903"], ["2026Q3"], job_id="job-resume-1")
-        # 9901 已成功、9902 請求剛送出或未記錄前當掉；確認部分收據與 checkpoint 已留存
-        self.assertEqual(len(list((self.state / "receipts").glob("*.json"))), 1)
+        # 9901 成功、9902 在 transport.get 拋錯：收據必須兩列皆留（含 9902 的 transport_error 列）
+        receipts = list((self.state / "receipts").glob("*.json"))
+        self.assertEqual(len(receipts), 1)
+        crash_receipt = jsjson.loads(receipts[0].read_bytes())
+        self.assertEqual(len(crash_receipt["rows"]), 2)
+        self.assertEqual([r["result_code"] for r in crash_receipt["rows"]], ["ok", "transport_error"])
         self.assertEqual(len(srv.requests), 1)
 
         # 用同一個 job_id 重跑：9901 不重抓，直接抓 9902 與 9903
@@ -832,7 +846,7 @@ class StorageResumeAndRecheckTests(FetchTestCase):
     def test_recheck_reads_visible_text_from_local_blob_and_batch_mode(self):
         old_fin = make_financial_html("9901", "測試甲", 2026, 3, script_nonce="1")
         new_fin = make_financial_html("9901", "測試甲", 2026, 3, script_nonce="2")
-        mat_html = make_material_html("9901", "合成測試主旨", 5)
+        mat_html = make_material_html("9901", "合成測試主旨", 5, spoke_time="09:00:00")
         state_flag = {"phase": 1}
 
         def handler(path, _idx):
@@ -920,9 +934,9 @@ class CliTests(FetchTestCase):
 
 class Round1ReviewRegressionTests(FetchTestCase):
     def test_malformed_row_and_fullwidth_url_and_store_error_keep_receipt_valid(self):
-        # 1. 混合一列壞日期、一列正常（且官網含全形冒號）、後續還有一家公司
+        # 1. 混合一列壞日期（但檔案欄有合格 PDF）、一列正常（且官網含全形冒號）、後續還有一家公司
         rows_9901 = (
-            conf_row("9901", "測試甲", "", "缺日期列", "&nbsp;")
+            conf_row("9901", "測試甲", "", "壞日期但有檔", pdf_anchor("990120261110M002.pdf"), site_html="&nbsp;")
             + conf_row(
                 "9901",
                 "測試甲",
@@ -934,8 +948,8 @@ class Round1ReviewRegressionTests(FetchTestCase):
         )
         list_9901 = make_conference_html(rows_9901)
         list_9902 = make_conference_html(conf_row("9902", "測試乙", "115/11/11", "場次", "&nbsp;"))
-        pdf1 = make_pdf(b"ok-pdf")
-
+        pdf1 = make_pdf(b"ok-pdf-1")
+        pdf2 = make_pdf(b"ok-pdf-2")
         fin1 = make_financial_html("9901", "測試甲", 2026, 3)
 
         def handler(path, _idx):
@@ -945,24 +959,46 @@ class Round1ReviewRegressionTests(FetchTestCase):
                 return {"status": 200, "body": list_9902}
             if "t164sb01" in path:
                 return {"status": 200, "body": fin1}
+            if "M002.pdf" in path:
+                return {"status": 200, "body": pdf2}
             return {"status": 200, "body": pdf1}
 
         srv = MockMopsServer(handler)
         self.addCleanup(srv.close)
         fetcher = self.make_fetcher(srv)
 
-        res = fetcher.fetch_decks(["9901", "9902"], "2026-11", "2026-11")
-        self.assertEqual(res["exit_code"], fetch.EXIT_OK)
+        res = fetcher.fetch_decks(["9901", "9902"], "2026-11", "2026-11", job_id="job-bad-row")
+        # 有壞列必算失敗（exit 3），但壞列裡的合格 PDF 仍應下載，且不標為完成
+        self.assertEqual(res["exit_code"], fetch.EXIT_FAILED)
         self.assertEqual(len(res["invalid_rows"]), 1)
-        self.assertEqual(res["summary"]["sessions_found_count"], 2)
+        self.assertEqual(res["summary"]["sessions_found_count"], 3)
+        self.assertEqual(res["summary"]["pdfs_discovered_count"], 2)
         self.assertEqual(res["company_websites"][0]["status"], "invalid_external_url")
 
-        # 2. url_index.json 毀損時，_fetch_one_url 不應崩潰，必須寫下失敗列並收尾收據
+        # 2. url_index.json 事前已毀損：連線前即拒絕
         (self.state / "url_index.json").write_text("{corrupt", encoding="utf-8")
-        res_err = fetcher.fetch_financials(["9901"], ["2026Q3"])
-        self.assertEqual(res_err["exit_code"], fetch.EXIT_FAILED)
-        self.assertEqual(res_err["status"], "completed_with_failures")
-        self.assertEqual(res_err["rows"][0]["result_code"], "url_index_corrupt")
+        reqs_before = len(srv.requests)
+        with self.assertRaises(RelayError) as ctx:
+            fetcher.fetch_financials(["9901"], ["2026Q3"])
+        self.assertEqual(ctx.exception.code, "url_index_corrupt")
+        self.assertEqual(len(srv.requests), reqs_before)
+
+        # 3. 執行中途寫檔／索引失敗：必須寫下失敗列並立刻停掉整輪，不浪費額度繼續抓下一家
+        (self.state / "url_index.json").unlink()
+        orig_store = fetcher.store.store
+
+        def failing_store(*args, **kwargs):
+            raise OSError("disk full")
+
+        fetcher.store.store = failing_store
+        try:
+            res_err = fetcher.fetch_financials(["9901", "9902"], ["2026Q3"])
+        finally:
+            fetcher.store.store = orig_store
+        self.assertEqual(res_err["exit_code"], fetch.EXIT_ERROR)
+        self.assertEqual(res_err["status"], "halted_storage_error")
+        self.assertEqual(len(res_err["rows"]), 1)
+        self.assertEqual(res_err["rows"][0]["result_code"], "storage_error")
 
     def test_security_incident_announcement_not_misclassified_as_block_page(self):
         # 正常公司資安事件重訊內文含「基於資安考量」「偵測到異常」「安全性考量」不可誤判為擋頁
@@ -971,7 +1007,8 @@ class Round1ReviewRegressionTests(FetchTestCase):
             "說明本公司偵測到異常網路連線",
             seq_no=3,
             spoke_date="115/12/12",
-            body="本公司基於資安考量與安全性考量啟動應變，營運未受影響。",
+            spoke_time="10:00:00",
+            body="本公司基於資安考量與安全性考量啟動應變，營運未受影響。1.第一項 2.第二項",
         )
         srv = MockMopsServer(lambda _path, _idx: {"status": 200, "body": mat})
         self.addCleanup(srv.close)
@@ -984,15 +1021,16 @@ class Round1ReviewRegressionTests(FetchTestCase):
         self.assertEqual(res["rows"][0]["result_code"], "ok")
         self.assertIsNone(fetcher.ledger_status()["blocked"])
 
-        # 日期或序號不符必須拒收
+        # 同公司同日但序號（即便內文有 1. / 2.）或發言時間不同，皆必須拒收
         res_bad = fetcher.fetch_material_info([
+            {"co_id": "9901", "spoke_date": "2026-12-12", "spoke_time": "100000", "seq_no": 1, "typek": "sii"},
+            {"co_id": "9901", "spoke_date": "2026-12-12", "spoke_time": "100001", "seq_no": 3, "typek": "sii"},
             {"co_id": "9901", "spoke_date": "2026-12-13", "spoke_time": "100000", "seq_no": 3, "typek": "sii"},
-            {"co_id": "9901", "spoke_date": "2026-12-12", "spoke_time": "100000", "seq_no": 99, "typek": "sii"},
         ])
         self.assertEqual(res_bad["exit_code"], fetch.EXIT_FAILED)
         self.assertEqual(
             [r["result_code"] for r in res_bad["rows"]],
-            ["material_info_date_mismatch", "material_info_seq_mismatch"],
+            ["material_info_seq_mismatch", "material_info_time_mismatch", "material_info_date_mismatch"],
         )
 
     def test_individual_financial_mentioning_consolidated_in_footnote_is_rejected(self):
@@ -1155,6 +1193,100 @@ class Round1ReviewRegressionTests(FetchTestCase):
         }])
         self.assertEqual(res["recheck_results"][0]["recheck_status"], "content_changed")
         self.assertEqual(res["recheck_results"][0]["text_compare_status"], "decode_lossy")
+
+
+class Round2ReviewRegressionTests(FetchTestCase):
+    def test_post_conference_notice_and_pptx_format_handled_cleanly(self):
+        rows = (
+            conf_row("9901", "測試甲", "115/11/10", "會後公告場次", "內容檔案於當日會後公告於公開資訊觀測站")
+            + conf_row("9901", "測試甲", "115/11/12", "簡報為 pptx", pdf_anchor("990120261112M001.pptx"))
+        )
+        list_html = make_conference_html(rows)
+        srv = MockMopsServer(lambda _path, _idx: {"status": 200, "body": list_html})
+        self.addCleanup(srv.close)
+        fetcher = self.make_fetcher(srv)
+
+        res = fetcher.fetch_decks(["9901"], "2026-11", "2026-11")
+        # 尚未上傳公告與不支援之 pptx 不應當成清單抓壞（list_all_filenames_invalid）
+        self.assertEqual(res["exit_code"], fetch.EXIT_OK)
+        self.assertEqual(res["rows"][0]["result_code"], "list_ok_no_files")
+        self.assertEqual(res["sessions"][0]["file_status"], "not_uploaded_yet")
+        self.assertEqual(res["sessions"][0]["file_notices"], ["內容檔案於當日會後公告於公開資訊觀測站"])
+        self.assertEqual(res["unsupported_deck_filenames"][0]["code"], "deck_format_unsupported")
+        self.assertEqual(len(res["invalid_deck_filenames"]), 0)
+        # 絕不向伺服器請求 .pptx
+        self.assertEqual(len(srv.requests), 1)
+
+    def test_canonical_url_strictness_limits_and_table_header_and_financial_title_year(self):
+        # 1. 非標準寫法（大寫主機、:443、month=7）一律拒收，防止索引分裂
+        for bad in (
+            "https://MOPSOV.TWSE.COM.TW/nas/STR/990120261110M001.pdf",
+            "https://mopsov.twse.com.tw:443/nas/STR/990120261110M001.pdf",
+            "https://mopsov.twse.com.tw/mops/web/ajax_t100sb02_1?encodeURIComponent=1&firstin=true&step=1&TYPEK=all&co_id=9901&year=115&month=7",
+        ):
+            with self.assertRaises(RelayError) as ctx:
+                fetch.validate_mops_url(bad)
+            self.assertEqual(ctx.exception.code, "url_not_allowed")
+
+        # 2. daily_limit > 120 與正式連線 min_interval < 5 必擋
+        with self.assertRaises(RelayError):
+            fetch.Fetcher(self.state, ledger_dir=self.ledger, daily_limit=121)
+        with self.assertRaises(RelayError):
+            fetch.Fetcher(self.state, ledger_dir=self.ledger, min_interval=1.0)
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = fetch_originals.main(
+                ["--state", str(self.state), "--daily-limit", "121", "status"],
+                ledger_dir=self.ledger,
+            )
+        self.assertEqual(rc, fetch.EXIT_ERROR)
+
+        # 3. pacing.json 若是陣列也必須回報 fetch_ledger_corrupt 而非 AttributeError
+        self.ledger.mkdir(parents=True, exist_ok=True)
+        (self.ledger / "pacing.json").write_text("[]", encoding="utf-8")
+        with self.assertRaises(RelayError) as ctx2:
+            fetch.FetchLedger(self.ledger, "2026-12-12").snapshot()
+        self.assertEqual(ctx2.exception.code, "fetch_ledger_corrupt")
+
+        # 4. 財報標題含「2026 年第3季」不應誤把 2026 當成另一家公司代號
+        html_year_space = (
+            "<html><head><meta charset='utf-8'>"
+            "<title>9901 2026 年第3季合併財務報告</title></head>"
+            "<body><div class='header'><div>9901 測試甲 2026年第3季合併財務報告</div></div></body></html>"
+        ).encode("utf-8")
+        v_fin = fetch.verify_financial_report(html_year_space, "9901", 2026, 3)
+        self.assertTrue(v_fin["ok"])
+
+        # 5. 法說列表表頭欄位順序改變時，必回 list_invalid_format
+        bad_header = (
+            "<html><body><table id='myTable'><thead><tr>"
+            "<th>公司名稱</th><th>公司代號</th><th>召開法人說明會日期</th><th>時間</th><th>地點</th><th>說明</th><th>中文檔案</th>"
+            "</tr></thead><tr><td>測試甲</td><td>9901</td><td>115/11/10</td><td>14:00</td><td>線上</td><td>說明</td><td>無</td></tr>"
+            "</table></body></html>"
+        ).encode("utf-8")
+        v_list = fetch.parse_conference_list(bad_header, "9901")
+        self.assertFalse(v_list["ok"])
+        self.assertEqual(v_list["code"], "list_invalid_format")
+
+    def test_midnight_wait_credits_post_sleep_date(self):
+        ok1 = make_financial_html("9901", "測試甲", 2026, 3)
+        ok2 = make_financial_html("9902", "測試乙", 2026, 3)
+        srv = MockMopsServer(lambda path, _idx: {"status": 200, "body": ok1 if "9901" in path else ok2})
+        self.addCleanup(srv.close)
+
+        # 模擬 23:59:58 送第 1 筆，等 5 秒後變成隔日 00:00:03，應記在 12/13 而非 12/12
+        wall = {"now": dt.datetime(2026, 12, 12, 23, 59, 58, tzinfo=TAIPEI)}
+
+        def adv_sleep(sec: float) -> None:
+            self.sleeps.append(sec)
+            self._clock += sec
+            wall["now"] = wall["now"] + dt.timedelta(seconds=sec)
+
+        fetcher = self.make_fetcher(srv, now_fn=lambda: wall["now"], sleep_fn=adv_sleep)
+        res = fetcher.fetch_financials(["9901", "9902"], ["2026Q3"])
+        self.assertEqual(res["exit_code"], fetch.EXIT_OK)
+        self.assertEqual(fetch.FetchLedger(self.ledger, "2026-12-12").snapshot()["count"], 1)
+        self.assertEqual(fetch.FetchLedger(self.ledger, "2026-12-13").snapshot()["count"], 1)
 
 
 if __name__ == "__main__":

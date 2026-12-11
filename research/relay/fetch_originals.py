@@ -97,8 +97,8 @@ def _build_fetcher(
     clock_fn=None,
     sleep_fn=None,
 ) -> fetchlib.Fetcher:
-    if args.daily_limit < 1:
-        raise RelayError("invalid_daily_limit")
+    if args.daily_limit < 1 or args.daily_limit > fetchlib.MAX_DAILY_LIMIT:
+        raise RelayError("invalid_daily_limit", f"allowed=1..{fetchlib.MAX_DAILY_LIMIT}")
     if args.min_interval < fetchlib.DEFAULT_MIN_INTERVAL:
         raise RelayError("min_interval_too_low", f"min={fetchlib.DEFAULT_MIN_INTERVAL}")
     kwargs = {
