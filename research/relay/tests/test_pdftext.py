@@ -10,6 +10,7 @@ from __future__ import annotations
 import contextlib
 import copy
 import io
+import itertools
 import json
 import os
 from pathlib import Path
@@ -136,40 +137,48 @@ class SelectionRuleTests(unittest.TestCase):
         self.assertEqual(sel_mixed["selection_reason"], "mixed_text_and_image_ocr")
         self.assertIn("45%", sel_mixed["page_text"])
 
-    def test_sparse_cover_without_ocr_gain_keeps_text_layer(self):
+    def test_sparse_cover_without_ocr_gain_marks_image_ocr_preserving_text(self):
         tl = "法說會封面頁"  # 6 non-ws chars (< 20)
         ocr = "法說會封面頁"
-        sel = pdftext.select_page_source(tl, ocr, embedded_image_count=0)
-        self.assertEqual(sel["page_kind"], "text_layer")
-        self.assertEqual(sel["text_source"], "text_layer")
-        self.assertEqual(sel["selection_reason"], "text_layer_short_no_ocr_gain")
+        sel = pdftext.select_page_source(tl, ocr, embedded_image_count=0, non_white_pixels=100)
+        self.assertEqual(sel["page_kind"], "image_ocr")
+        self.assertEqual(sel["text_source"], "image_ocr")
+        self.assertEqual(sel["adopted_layer"], "text_layer")
+        self.assertEqual(sel["selection_reason"], "text_layer_short_untrusted")
+        self.assertEqual(sel["page_text"], tl)
 
     def test_garbled_text_layer_switches_to_ocr_and_rejects_tiny_ocr(self):
         tl = "\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd正常字測試用"  # 6/12 garbled (> 0.15)
         ocr = "正常辨識文字：毛利率 48.2% 維持穩定"
-        sel = pdftext.select_page_source(tl, ocr, embedded_image_count=0)
+        sel = pdftext.select_page_source(tl, ocr, embedded_image_count=0, non_white_pixels=500)
         self.assertEqual(sel["page_kind"], "image_ocr")
         self.assertEqual(sel["text_source"], "image_ocr")
+        self.assertEqual(sel["adopted_layer"], "image_ocr")
         self.assertEqual(sel["selection_reason"], "text_layer_garbled_use_ocr")
 
-        # 亂碼長頁若 OCR 只讀到單一頁碼（覆蓋率不足），不得把整頁蓋掉
+        # 亂碼長頁若 OCR 只讀到單一頁碼（覆蓋率不足），對外標 image_ocr 但不丟失原內建文字
         tl_long = ("\ufffd" * 10) + "正常財報內文測試字元三十個以上保留結構用"
-        sel_insuff = pdftext.select_page_source(tl_long, "3", embedded_image_count=0)
-        self.assertEqual(sel_insuff["page_kind"], "text_layer")
-        self.assertEqual(sel_insuff["text_source"], "text_layer")
+        sel_insuff = pdftext.select_page_source(tl_long, "3", embedded_image_count=0, non_white_pixels=500)
+        self.assertEqual(sel_insuff["page_kind"], "image_ocr")
+        self.assertEqual(sel_insuff["text_source"], "image_ocr")
+        self.assertEqual(sel_insuff["adopted_layer"], "text_layer")
+        self.assertEqual(sel_insuff["page_text"], tl_long)
         self.assertEqual(sel_insuff["selection_reason"], "text_layer_garbled_ocr_insufficient")
 
         # 亂碼長頁若同時含內嵌圖片且 OCR 多出圖中文字（>= 6 字），即使覆蓋率不足仍須標為 mixed / image_ocr
-        sel_garbled_mixed = pdftext.select_page_source(tl_long, "圖表毛利率四十五點八趴", embedded_image_count=1)
+        sel_garbled_mixed = pdftext.select_page_source(tl_long, "圖表毛利率四十五點八趴", embedded_image_count=1, non_white_pixels=500)
         self.assertEqual(sel_garbled_mixed["page_kind"], "mixed")
         self.assertEqual(sel_garbled_mixed["text_source"], "image_ocr")
+        self.assertEqual(sel_garbled_mixed["adopted_layer"], "image_ocr")
         self.assertEqual(sel_garbled_mixed["selection_reason"], "mixed_text_garbled_ocr_partial")
 
-    def test_garbled_text_layer_when_ocr_empty_keeps_text_layer(self):
+    def test_garbled_text_layer_when_ocr_empty_keeps_text_layer_content_as_image_ocr(self):
         tl = "\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd正常字"
-        sel = pdftext.select_page_source(tl, "", embedded_image_count=0)
-        self.assertEqual(sel["page_kind"], "text_layer")
-        self.assertEqual(sel["text_source"], "text_layer")
+        sel = pdftext.select_page_source(tl, "", embedded_image_count=0, non_white_pixels=500)
+        self.assertEqual(sel["page_kind"], "image_ocr")
+        self.assertEqual(sel["text_source"], "image_ocr")
+        self.assertEqual(sel["adopted_layer"], "text_layer")
+        self.assertEqual(sel["page_text"], tl)
         self.assertEqual(sel["selection_reason"], "text_layer_garbled_ocr_empty")
 
     def test_mixed_page_with_embedded_image_marks_mixed_and_uses_image_ocr(self):
@@ -226,58 +235,174 @@ class SelectionRuleTests(unittest.TestCase):
         self.assertEqual(sel_use_ocr["text_source"], "image_ocr")
         self.assertEqual(sel_use_ocr["selection_reason"], "text_layer_fragmented_use_ocr")
 
-        sel_empty_ocr = pdftext.select_page_source(tl, "", embedded_image_count=0)
-        self.assertEqual(sel_empty_ocr["page_kind"], "text_layer")
-        self.assertEqual(sel_empty_ocr["text_source"], "text_layer")
+        sel_empty_ocr = pdftext.select_page_source(tl, "", embedded_image_count=0, non_white_pixels=1000)
+        self.assertEqual(sel_empty_ocr["page_kind"], "image_ocr")
+        self.assertEqual(sel_empty_ocr["text_source"], "image_ocr")
+        self.assertEqual(sel_empty_ocr["adopted_layer"], "text_layer")
+        self.assertEqual(sel_empty_ocr["page_text"], tl)
         self.assertEqual(sel_empty_ocr["selection_reason"], "text_layer_fragmented_ocr_empty")
 
-        # 直書 20 行以上但 OCR 只讀到橫排頁碼 "3"：不得用 "3" 覆蓋整頁內建文字
-        sel_page_num_only = pdftext.select_page_source(tl, "3", embedded_image_count=0)
-        self.assertEqual(sel_page_num_only["page_kind"], "text_layer")
-        self.assertEqual(sel_page_num_only["text_source"], "text_layer")
+        # 直書 20 行以上但 OCR 只讀到橫排頁碼 "3"：不信任（標 image_ocr），但不拿 "3" 蓋掉整頁內建文字
+        sel_page_num_only = pdftext.select_page_source(tl, "3", embedded_image_count=0, non_white_pixels=1000)
+        self.assertEqual(sel_page_num_only["page_kind"], "image_ocr")
+        self.assertEqual(sel_page_num_only["text_source"], "image_ocr")
+        self.assertEqual(sel_page_num_only["adopted_layer"], "text_layer")
         self.assertEqual(sel_page_num_only["selection_reason"], "text_layer_fragmented_ocr_insufficient")
         self.assertEqual(sel_page_num_only["page_text"], tl)
 
-        # 有內嵌圖＋直書 20 行但 OCR 只多出很少字（低於 6 字混合門檻）：仍不可用殘缺 OCR 覆蓋
-        sel_img_insuff = pdftext.select_page_source(tl, "附圖3", embedded_image_count=1)
-        self.assertEqual(sel_img_insuff["page_kind"], "text_layer")
+        # 有內嵌圖＋直書 20 行但 OCR 只多出很少字（低於 6 字混合門檻）：標 mixed / text_source=image_ocr，保留內建文字
+        sel_img_insuff = pdftext.select_page_source(tl, "附圖3", embedded_image_count=1, non_white_pixels=1000)
+        self.assertEqual(sel_img_insuff["page_kind"], "mixed")
+        self.assertEqual(sel_img_insuff["text_source"], "image_ocr")
+        self.assertEqual(sel_img_insuff["adopted_layer"], "text_layer")
+        self.assertEqual(sel_img_insuff["page_text"], tl)
         self.assertEqual(sel_img_insuff["selection_reason"], "text_layer_fragmented_ocr_insufficient")
 
         # 直書 120 字＋內嵌圖片 40 字橫排文字（覆蓋率 ~0.33 < 0.50，但多出遠超 6 字）：須標 mixed / image_ocr
         tl_120 = "\n".join(list("測試股份有限公司二零二六年第四季法人說明會營運重點報告毛利率維持穩定成長動能強勁產能利用率高" * 2 + "備註說明完整資訊內容共計百餘字"))
         ocr_chart_40 = "附圖橫排說明：二六年資本支出金額達兩百四十億元，年增百分之三十點五。"
-        sel_frag_img_mixed = pdftext.select_page_source(tl_120, ocr_chart_40, embedded_image_count=1)
+        sel_frag_img_mixed = pdftext.select_page_source(tl_120, ocr_chart_40, embedded_image_count=1, non_white_pixels=1000)
         self.assertEqual(sel_frag_img_mixed["page_kind"], "mixed")
         self.assertEqual(sel_frag_img_mixed["text_source"], "image_ocr")
+        self.assertEqual(sel_frag_img_mixed["adopted_layer"], "image_ocr")
         self.assertEqual(sel_frag_img_mixed["selection_reason"], "mixed_text_fragmented_ocr_partial")
 
         # 無內嵌圖＋直書 120 字＋向量轉曲圖文字 25 字（>= 15 字且 ratio >= 0.20）：須標 mixed / image_ocr
         ocr_vec_25 = "向量圖表：先進封裝產能擴增百分之三十，毛利率提升。"
-        sel_frag_vec_mixed = pdftext.select_page_source(tl_120, ocr_vec_25, embedded_image_count=0)
+        sel_frag_vec_mixed = pdftext.select_page_source(tl_120, ocr_vec_25, embedded_image_count=0, non_white_pixels=1000)
         self.assertEqual(sel_frag_vec_mixed["page_kind"], "mixed")
         self.assertEqual(sel_frag_vec_mixed["text_source"], "image_ocr")
+        self.assertEqual(sel_frag_vec_mixed["adopted_layer"], "image_ocr")
         self.assertEqual(sel_frag_vec_mixed["selection_reason"], "mixed_text_fragmented_ocr_partial")
 
     def test_text_layer_with_image_and_empty_ocr_explicitly_labeled(self):
-        sel = pdftext.select_page_source("簡報短標題", "", embedded_image_count=1)
-        self.assertEqual(sel["page_kind"], "text_layer")
-        self.assertEqual(sel["text_source"], "text_layer")
-        self.assertEqual(sel["selection_reason"], "text_layer_with_image_ocr_empty")
+        sel = pdftext.select_page_source("簡報短標題", "", embedded_image_count=1, non_white_pixels=1000)
+        self.assertEqual(sel["page_kind"], "mixed")
+        self.assertEqual(sel["text_source"], "image_ocr")
+        self.assertEqual(sel["adopted_layer"], "text_layer")
+        self.assertEqual(sel["page_text"], "簡報短標題")
+        self.assertEqual(sel["selection_reason"], "mixed_image_present_ocr_empty")
 
     def test_both_layers_retained_confidence_is_metadata_only(self):
         tl = "這是足夠長的內建文字內容，超過二十個字元以上，供測試規則使用。"
-        low_conf_doc = _build_doc([_make_raw_page(1, native_text=tl, ocr_lines=[("低信心辨識", 0.01)])])
-        high_conf_doc = _build_doc([_make_raw_page(1, native_text=tl, ocr_lines=[("低信心辨識", 0.99)])])
+        low_conf_doc = _build_doc([_make_raw_page(1, native_text=tl, ocr_lines=[(tl, 0.01)])])
+        high_conf_doc = _build_doc([_make_raw_page(1, native_text=tl, ocr_lines=[(tl, 0.99)])])
         p_low = low_conf_doc["pages"][0]
         p_high = high_conf_doc["pages"][0]
         self.assertEqual(p_low["text_source"], "text_layer")
         self.assertEqual(p_high["text_source"], "text_layer")
         self.assertEqual(p_low["text_layer"]["text"], tl)
-        self.assertEqual(p_low["image_ocr"]["text"], "低信心辨識")
+        self.assertEqual(p_low["image_ocr"]["text"], tl)
         self.assertEqual(p_low["image_ocr"]["confidence"]["mean"], 0.01)
         self.assertEqual(p_low["image_ocr"]["confidence"]["note"], pdftext.CONFIDENCE_NOTE)
         self.assertEqual(low_conf_doc["rule_version"], pdftext.RULE_VERSION)
         self.assertEqual(low_conf_doc["rule_thresholds"], pdftext.rule_thresholds())
+
+        # 低覆蓋率疑慮頁也不因信心高低改動採用結果
+        suspect_low = _build_doc([_make_raw_page(1, native_text=tl, ocr_lines=[("低信心辨識", 0.01)])])
+        suspect_high = _build_doc([_make_raw_page(1, native_text=tl, ocr_lines=[("低信心辨識", 0.99)])])
+        self.assertEqual(suspect_low["pages"][0]["text_source"], "image_ocr")
+        self.assertEqual(suspect_high["pages"][0]["text_source"], "image_ocr")
+        self.assertEqual(suspect_low["pages"][0]["page_text"], tl)
+
+    def test_exhaustive_signal_combinations_invariants(self):
+        # 列舉所有訊號組合：
+        # 1) 不乾淨或互相矛盾的組合絕不會得到 text_source == "text_layer" 或 page_kind == "text_layer"
+        # 2) 任何組合都完整保留 text_layer 與 image_ocr 兩份文字，絕不丟失
+        clean_long = "測試股份有限公司二六年第四季法說會報告毛利率維持四十五點八趴產能利用率達九成以上"
+        garbled_long = ("\ufffd" * 10) + "正常財報內文測試字元三十個以上保留結構用正常中文補充字"
+        frag_long = "\n".join(list("測試股份有限公司二零二六年法說會營運報告毛利率預估四成五"))
+        frag_garbled_long = "\n".join(["\ufffd"] * 8 + list("測試公司法說會報告毛利率預估四成五"))
+
+        tl_variants = {
+            ("empty", False, False): "",
+            ("short", False, False): "封面短標題",
+            ("short", True, False): "\ufffd\ufffd\ufffd封面",
+            ("sufficient", False, False): clean_long,
+            ("sufficient", True, False): garbled_long,
+            ("sufficient", False, True): frag_long,
+            ("sufficient", True, True): frag_garbled_long,
+        }
+        ocr_variants = {
+            "empty": (),
+            "tiny": [("3", 0.9)],
+            "match_clean": [(clean_long, 0.9)],
+            "match_short": [("封面短標題", 0.9)],
+            "surplus_img": [("附圖毛利率四十八趴", 0.9)],
+            "surplus_vec": [("向量圖表：先進封裝產能擴增百分之三十點五毛利率提升", 0.9)],
+            "frag_ocr": [(ch, 0.9) for ch in "測試公司法說會報告毛利率維持四十五點八趴"],
+        }
+
+        checked = 0
+        for (tl_kind, is_garbled, is_frag), ocr_kind, img_cnt, non_white in itertools.product(
+            tl_variants,
+            ocr_variants,
+            (0, 1),
+            (0, 1000),
+        ):
+            tl_text = tl_variants[(tl_kind, is_garbled, is_frag)]
+            ocr_lines = ocr_variants[ocr_kind]
+            ocr_text = "\n".join(t for t, _ in ocr_lines)
+            if non_white == 0 and (tl_text or ocr_lines or img_cnt > 0):
+                # 頁上有文字／OCR／圖片時，實體渲染不可能只有 0 個非白像素
+                continue
+
+            doc = _build_doc([
+                _make_raw_page(
+                    1,
+                    native_text=tl_text,
+                    ocr_lines=ocr_lines,
+                    embedded_image_count=img_cnt,
+                    non_white_pixels=non_white,
+                )
+            ])
+            pdftext.validate_document(doc)
+            page = doc["pages"][0]
+            metrics = page["selection_metrics"]
+            signals = metrics["signals"]
+            suspect = metrics["suspect_signals"]
+
+            # 不變數 2：兩份文字永遠完整保留，絕不遺失
+            self.assertEqual(page["text_layer"]["text"], tl_text)
+            self.assertEqual(page["image_ocr"]["text"], ocr_text)
+
+            is_blank = (
+                tl_kind == "empty"
+                and ocr_kind == "empty"
+                and img_cnt == 0
+                and non_white == 0
+            )
+            if is_blank:
+                self.assertEqual(page["page_kind"], "blank")
+                self.assertEqual(page["text_source"], "text_layer")
+                self.assertEqual(suspect, [])
+            else:
+                expected_clean = (
+                    signals["has_text_layer"]
+                    and signals["text_layer_sufficient_length"]
+                    and not signals["text_layer_garbled"]
+                    and not signals["text_layer_fragmented"]
+                    and not signals["has_embedded_image"]
+                    and not signals["ocr_has_image_surplus"]
+                    and not signals["ocr_has_vector_surplus"]
+                    and not signals["ocr_has_short_gain"]
+                    and signals["ocr_coverage_sufficient"]
+                    and signals["ocr_non_fragmented"]
+                )
+                # 不變數 1：凡有任何疑慮訊號或矛盾，絕不標 text_layer
+                if not expected_clean:
+                    self.assertTrue(len(suspect) > 0, f"missing suspect for {(tl_kind, is_garbled, is_frag, ocr_kind, img_cnt, non_white)}")
+                    self.assertEqual(page["text_source"], "image_ocr")
+                    self.assertIn(page["page_kind"], ("mixed", "image_ocr"))
+                    self.assertNotEqual(page["page_kind"], "text_layer")
+                else:
+                    self.assertEqual(suspect, [])
+                    self.assertEqual(page["text_source"], "text_layer")
+                    self.assertEqual(page["page_kind"], "text_layer")
+                    self.assertEqual(page["adopted_layer"], "text_layer")
+            checked += 1
+
+        self.assertGreaterEqual(checked, 90)
 
 
 class ErrorAndCompletenessTests(unittest.TestCase):
@@ -386,9 +511,10 @@ class ErrorAndCompletenessTests(unittest.TestCase):
             pdf.write_bytes(SAMPLE_PDF_BYTES)
 
             def fake_runner(_path, **kwargs):
+                p1_text = "測試科技 2026 Q4 法說會摘要：毛利率 45.8% 持平。"
                 return _make_raw_output(
                     [
-                        _make_raw_page(1, native_text="測試科技 2026 Q4 法說會摘要：毛利率 45.8% 持平。"),
+                        _make_raw_page(1, native_text=p1_text, ocr_lines=[(p1_text, 0.96)]),
                         _make_raw_page(2, native_text="", ocr_lines=[("附圖辨識文字 2026 營收成長 12%", 0.92)], embedded_image_count=1),
                     ],
                     dpi=kwargs["dpi"],
@@ -670,7 +796,8 @@ class CompareModeTests(unittest.TestCase):
 class CliTests(unittest.TestCase):
     def test_extract_default_does_not_print_original_text_and_writes_0600(self):
         secret_like_phrase = "機密合成測試原文九九八一"
-        doc = _build_doc([_make_raw_page(1, native_text=secret_like_phrase + "，超過二十個字元以上供測試使用。")])
+        full_text = secret_like_phrase + "，超過二十個字元以上供測試使用。"
+        doc = _build_doc([_make_raw_page(1, native_text=full_text, ocr_lines=[(full_text, 0.95)])])
 
         with tempfile.TemporaryDirectory() as tmp:
             pdf = Path(tmp) / "sample.pdf"
@@ -858,15 +985,17 @@ class MacOSPdfTextTests(unittest.TestCase):
         self.assertEqual(doc["page_count"], 2)
         p1, p2 = doc["pages"]
         if p1["image_ocr"]["non_ws_char_count"] == 0:
-            self.assertEqual(p1["page_kind"], "text_layer")
-            self.assertEqual(p1["text_source"], "text_layer")
+            self.assertEqual(p1["page_kind"], "image_ocr")
+            self.assertEqual(p1["text_source"], "image_ocr")
+            self.assertEqual(p1["adopted_layer"], "text_layer")
             self.assertEqual(p1["selection_reason"], "text_layer_fragmented_ocr_empty")
             compact_p1 = "".join(p1["page_text"].split())
             for token in ("測試", "法說會", "毛利率"):
                 self.assertIn(token, compact_p1)
         elif p1["selection_metrics"]["ocr_coverage_ratio"] < pdftext.MIN_OCR_COVERAGE_RATIO:
-            self.assertEqual(p1["page_kind"], "text_layer")
-            self.assertEqual(p1["text_source"], "text_layer")
+            self.assertEqual(p1["page_kind"], "image_ocr")
+            self.assertEqual(p1["text_source"], "image_ocr")
+            self.assertEqual(p1["adopted_layer"], "text_layer")
             self.assertEqual(p1["selection_reason"], "text_layer_fragmented_ocr_insufficient")
         else:
             self.assertEqual(p1["text_source"], "image_ocr")
@@ -919,6 +1048,7 @@ class MacOSPdfTextTests(unittest.TestCase):
             "page_number": target_page["page_number"],
             "page_kind": target_page["page_kind"],
             "text_source": target_page["text_source"],
+            "adopted_layer": target_page["adopted_layer"],
             "selection_reason": target_page["selection_reason"],
             "page_text_sha256": target_page["page_text_sha256"],
             "text_layer_sha256": target_page["text_layer"]["sha256"],

@@ -147,24 +147,111 @@ def single_char_line_ratio(text):
     return round(single / len(non_blank), 6), single, len(non_blank)
 
 
-def select_page_source(text_layer_text, image_ocr_text, *, embedded_image_count=0, non_white_pixels=None):
-    """依固定門檻常數決定每頁採用 text_layer 或 image_ocr，並標註 mixed / blank。
+def select_page_source(text_layer_text, image_ocr_text, *, embedded_image_count=0, non_white_pixels=0):
+    """先計算全部訊號再單次判定（無任何提前 return），只有全部訊號乾淨才標 text_layer。
 
-    信心分數絕不進入此函式，不可用來決定是否採用。
+    任何單一訊號有疑慮或矛盾，對外一律標為 mixed 或 image_ocr（text_source="image_ocr"），
+    同時完整保留 text_layer 與 image_ocr 兩份文字；信心分數絕不進入此函式。
     """
     if type(embedded_image_count) is not int or embedded_image_count < 0:
         raise RelayError("pdf_bad_embedded_image_count")
-    if non_white_pixels is not None and (type(non_white_pixels) is not int or non_white_pixels < 0):
+    if type(non_white_pixels) is not int or non_white_pixels < 0:
         raise RelayError("pdf_raw_invalid", "non_white_pixels")
 
     tl = normalize_newlines(text_layer_text)
     ocr = normalize_newlines(image_ocr_text)
     tl_ratio, tl_bad, tl_non_ws = garbled_ratio(tl)
     ocr_ratio, ocr_bad, ocr_non_ws = garbled_ratio(ocr)
-    tl_frag_ratio, tl_frag_lines, tl_lines = single_char_line_ratio(tl)
+    tl_frag_ratio, _tl_frag_lines, tl_lines = single_char_line_ratio(tl)
     ocr_frag_ratio, _ocr_frag_lines, ocr_lines = single_char_line_ratio(ocr)
     surplus_chars, surplus_ratio = ocr_surplus(tl, ocr)
     ocr_coverage_ratio = round(ocr_non_ws / tl_non_ws, 6) if tl_non_ws > 0 else 0.0
+
+    # 1. 先一次算完全部訊號，中間絕不 return
+    has_text_layer = tl_non_ws > 0
+    has_image_ocr = ocr_non_ws > 0
+    text_layer_sufficient_length = tl_non_ws >= MIN_TEXT_LAYER_NON_WS_CHARS
+    text_layer_garbled = tl_non_ws >= MIN_CHARS_FOR_GARBLED_CHECK and tl_ratio > MAX_GARBLED_RATIO
+    text_layer_fragmented = (
+        tl_lines >= MIN_LINES_FOR_FRAGMENTED_CHECK
+        and tl_frag_ratio > MAX_SINGLE_CHAR_LINE_RATIO
+    )
+    has_embedded_image = embedded_image_count > 0
+    is_visually_non_blank = non_white_pixels > 0
+    ocr_has_image_surplus = has_embedded_image and surplus_chars >= MIXED_IMAGE_OCR_ONLY_CHARS
+    ocr_has_vector_surplus = (
+        (not has_embedded_image)
+        and surplus_chars >= MIXED_VECTOR_OCR_ONLY_CHARS
+        and surplus_ratio >= MIXED_VECTOR_OCR_ONLY_RATIO
+    )
+    ocr_has_short_gain = (
+        has_text_layer
+        and (not text_layer_sufficient_length)
+        and surplus_chars >= MIN_OCR_ADVANTAGE_CHARS
+        and ocr_non_ws > tl_non_ws
+    )
+    ocr_coverage_sufficient = has_image_ocr and (tl_non_ws == 0 or ocr_coverage_ratio >= MIN_OCR_COVERAGE_RATIO)
+    ocr_non_fragmented = has_image_ocr and (
+        ocr_lines < MIN_LINES_FOR_FRAGMENTED_CHECK or ocr_frag_ratio <= MAX_SINGLE_CHAR_LINE_RATIO
+    )
+
+    signals = {
+        "has_text_layer": has_text_layer,
+        "has_image_ocr": has_image_ocr,
+        "text_layer_sufficient_length": text_layer_sufficient_length,
+        "text_layer_garbled": text_layer_garbled,
+        "text_layer_fragmented": text_layer_fragmented,
+        "has_embedded_image": has_embedded_image,
+        "is_visually_non_blank": is_visually_non_blank,
+        "ocr_has_image_surplus": ocr_has_image_surplus,
+        "ocr_has_vector_surplus": ocr_has_vector_surplus,
+        "ocr_has_short_gain": ocr_has_short_gain,
+        "ocr_coverage_sufficient": ocr_coverage_sufficient,
+        "ocr_non_fragmented": ocr_non_fragmented,
+    }
+
+    suspect_signals = []
+    if not has_text_layer and (has_image_ocr or has_embedded_image or is_visually_non_blank):
+        suspect_signals.append("text_layer_empty")
+    if has_text_layer and not text_layer_sufficient_length:
+        suspect_signals.append("text_layer_short")
+    if text_layer_garbled:
+        suspect_signals.append("text_layer_garbled")
+    if text_layer_fragmented:
+        suspect_signals.append("text_layer_fragmented")
+    if has_embedded_image:
+        suspect_signals.append("embedded_image_present")
+    if ocr_has_image_surplus:
+        suspect_signals.append("ocr_image_surplus")
+    if ocr_has_vector_surplus:
+        suspect_signals.append("ocr_vector_surplus")
+    if ocr_has_short_gain:
+        suspect_signals.append("ocr_short_gain")
+    if has_text_layer and not ocr_coverage_sufficient:
+        suspect_signals.append("ocr_coverage_insufficient")
+    if has_image_ocr and not ocr_non_fragmented:
+        suspect_signals.append("ocr_fragmented")
+    if not has_image_ocr and (has_embedded_image or is_visually_non_blank):
+        suspect_signals.append("ocr_empty_on_non_blank")
+
+    is_truly_blank = (
+        (not has_text_layer)
+        and (not has_image_ocr)
+        and (not has_embedded_image)
+        and (not is_visually_non_blank)
+    )
+    all_signals_clean_text_layer = (
+        has_text_layer
+        and text_layer_sufficient_length
+        and (not text_layer_garbled)
+        and (not text_layer_fragmented)
+        and (not has_embedded_image)
+        and (not ocr_has_image_surplus)
+        and (not ocr_has_vector_surplus)
+        and (not ocr_has_short_gain)
+        and ocr_coverage_sufficient
+        and ocr_non_fragmented
+    )
 
     metrics = {
         "text_layer_non_ws_chars": tl_non_ws,
@@ -180,163 +267,94 @@ def select_page_source(text_layer_text, image_ocr_text, *, embedded_image_count=
         "ocr_coverage_ratio": ocr_coverage_ratio,
         "embedded_image_count": embedded_image_count,
         "non_white_pixels": non_white_pixels,
+        "signals": signals,
+        "suspect_signals": suspect_signals,
     }
 
-    if tl_non_ws == 0 and ocr_non_ws == 0:
-        if embedded_image_count > 0:
-            return {
-                "page_kind": "image_ocr",
-                "text_source": "image_ocr",
-                "selection_reason": "image_present_ocr_empty",
-                "page_text": "",
-                "metrics": metrics,
-            }
-        if non_white_pixels is not None and non_white_pixels > 0:
-            return {
-                "page_kind": "image_ocr",
-                "text_source": "image_ocr",
-                "selection_reason": "non_blank_page_ocr_empty",
-                "page_text": "",
-                "metrics": metrics,
-            }
-        return {
-            "page_kind": "blank",
-            "text_source": "text_layer",
-            "selection_reason": "blank_page_both_empty",
-            "page_text": "",
-            "metrics": metrics,
-        }
+    # 2. 依全部訊號做單一最終判定
+    if is_truly_blank:
+        page_kind = "blank"
+        text_source = "text_layer"
+        adopted_layer = "text_layer"
+        page_text = ""
+        selection_reason = "blank_page_both_empty"
+    elif all_signals_clean_text_layer:
+        page_kind = "text_layer"
+        text_source = "text_layer"
+        adopted_layer = "text_layer"
+        page_text = tl
+        selection_reason = "text_layer_sufficient"
+    else:
+        # 任何訊號有疑慮或矛盾，對外一律標為不可信的 image_ocr（page_kind 為 mixed 或 image_ocr）。
+        text_source = "image_ocr"
+        use_ocr_text = (
+            (not has_text_layer)
+            or ocr_has_image_surplus
+            or ocr_has_vector_surplus
+            or ocr_has_short_gain
+            or (text_layer_garbled and ocr_coverage_sufficient)
+            or (text_layer_fragmented and ocr_non_fragmented and ocr_coverage_sufficient)
+        )
+        adopted_layer = "image_ocr" if use_ocr_text else "text_layer"
+        page_text = ocr if use_ocr_text else tl
 
-    if tl_non_ws == 0 and ocr_non_ws > 0:
-        return {
-            "page_kind": "image_ocr",
-            "text_source": "image_ocr",
-            "selection_reason": "text_layer_empty_use_ocr",
-            "page_text": ocr,
-            "metrics": metrics,
-        }
+        is_mixed_context = has_text_layer and (
+            has_embedded_image
+            or ((not text_layer_garbled) and ocr_has_vector_surplus)
+            or (text_layer_sufficient_length and (not text_layer_garbled) and (not text_layer_fragmented))
+        )
+        page_kind = "mixed" if is_mixed_context else "image_ocr"
 
-    is_mixed_image = embedded_image_count > 0 and surplus_chars >= MIXED_IMAGE_OCR_ONLY_CHARS
-    is_mixed_vector = (
-        embedded_image_count == 0
-        and surplus_chars >= MIXED_VECTOR_OCR_ONLY_CHARS
-        and surplus_ratio >= MIXED_VECTOR_OCR_ONLY_RATIO
-    )
-
-    if tl_non_ws >= MIN_CHARS_FOR_GARBLED_CHECK and tl_ratio > MAX_GARBLED_RATIO:
-        if ocr_non_ws > 0 and ocr_coverage_ratio >= MIN_OCR_COVERAGE_RATIO:
-            return {
-                "page_kind": "image_ocr",
-                "text_source": "image_ocr",
-                "selection_reason": "text_layer_garbled_use_ocr",
-                "page_text": ocr,
-                "metrics": metrics,
-            }
-        if ocr_non_ws > 0 and is_mixed_image:
-            return {
-                "page_kind": "mixed",
-                "text_source": "image_ocr",
-                "selection_reason": "mixed_text_garbled_ocr_partial",
-                "page_text": ocr,
-                "metrics": metrics,
-            }
-        return {
-            "page_kind": "text_layer",
-            "text_source": "text_layer",
-            "selection_reason": "text_layer_garbled_ocr_empty" if ocr_non_ws == 0 else "text_layer_garbled_ocr_insufficient",
-            "page_text": tl,
-            "metrics": metrics,
-        }
-
-    tl_fragmented = (
-        tl_lines >= MIN_LINES_FOR_FRAGMENTED_CHECK
-        and tl_frag_ratio > MAX_SINGLE_CHAR_LINE_RATIO
-    )
-    ocr_non_fragmented = ocr_non_ws > 0 and (
-        ocr_lines < MIN_LINES_FOR_FRAGMENTED_CHECK or ocr_frag_ratio <= MAX_SINGLE_CHAR_LINE_RATIO
-    )
-    if tl_fragmented:
-        if ocr_non_fragmented and ocr_coverage_ratio >= MIN_OCR_COVERAGE_RATIO:
-            if is_mixed_image:
-                return {
-                    "page_kind": "mixed",
-                    "text_source": "image_ocr",
-                    "selection_reason": "mixed_text_fragmented_use_ocr",
-                    "page_text": ocr,
-                    "metrics": metrics,
-                }
-            return {
-                "page_kind": "image_ocr",
-                "text_source": "image_ocr",
-                "selection_reason": "text_layer_fragmented_use_ocr",
-                "page_text": ocr,
-                "metrics": metrics,
-            }
-        if ocr_non_ws > 0 and (is_mixed_image or is_mixed_vector):
-            return {
-                "page_kind": "mixed",
-                "text_source": "image_ocr",
-                "selection_reason": "mixed_text_fragmented_ocr_partial",
-                "page_text": ocr,
-                "metrics": metrics,
-            }
-        return {
-            "page_kind": "text_layer",
-            "text_source": "text_layer",
-            "selection_reason": "text_layer_fragmented_ocr_empty" if ocr_non_ws == 0 else "text_layer_fragmented_ocr_insufficient",
-            "page_text": tl,
-            "metrics": metrics,
-        }
-
-    if is_mixed_image:
-        return {
-            "page_kind": "mixed",
-            "text_source": "image_ocr",
-            "selection_reason": "mixed_text_and_image_ocr",
-            "page_text": ocr,
-            "metrics": metrics,
-        }
-
-    if is_mixed_vector:
-        return {
-            "page_kind": "mixed",
-            "text_source": "image_ocr",
-            "selection_reason": "mixed_text_and_vector_ocr",
-            "page_text": ocr,
-            "metrics": metrics,
-        }
-
-    if embedded_image_count > 0 and ocr_non_ws == 0:
-        return {
-            "page_kind": "text_layer",
-            "text_source": "text_layer",
-            "selection_reason": "text_layer_with_image_ocr_empty",
-            "page_text": tl,
-            "metrics": metrics,
-        }
-
-    if tl_non_ws < MIN_TEXT_LAYER_NON_WS_CHARS:
-        if surplus_chars >= MIN_OCR_ADVANTAGE_CHARS and ocr_non_ws > tl_non_ws:
-            return {
-                "page_kind": "image_ocr",
-                "text_source": "image_ocr",
-                "selection_reason": "text_layer_too_short_use_ocr",
-                "page_text": ocr,
-                "metrics": metrics,
-            }
-        return {
-            "page_kind": "text_layer",
-            "text_source": "text_layer",
-            "selection_reason": "text_layer_short_no_ocr_gain",
-            "page_text": tl,
-            "metrics": metrics,
-        }
+        if not has_text_layer:
+            if has_image_ocr:
+                selection_reason = "text_layer_empty_use_ocr"
+            elif has_embedded_image:
+                selection_reason = "image_present_ocr_empty"
+            else:
+                selection_reason = "non_blank_page_ocr_empty"
+        elif text_layer_garbled:
+            if use_ocr_text:
+                if is_mixed_context and not ocr_coverage_sufficient:
+                    selection_reason = "mixed_text_garbled_ocr_partial"
+                elif is_mixed_context:
+                    selection_reason = "mixed_text_garbled_use_ocr"
+                else:
+                    selection_reason = "text_layer_garbled_use_ocr"
+            elif not has_image_ocr:
+                selection_reason = "text_layer_garbled_ocr_empty"
+            else:
+                selection_reason = "text_layer_garbled_ocr_insufficient"
+        elif text_layer_fragmented:
+            if use_ocr_text:
+                if is_mixed_context and not (ocr_non_fragmented and ocr_coverage_sufficient):
+                    selection_reason = "mixed_text_fragmented_ocr_partial"
+                elif is_mixed_context:
+                    selection_reason = "mixed_text_fragmented_use_ocr"
+                else:
+                    selection_reason = "text_layer_fragmented_use_ocr"
+            elif not has_image_ocr:
+                selection_reason = "text_layer_fragmented_ocr_empty"
+            else:
+                selection_reason = "text_layer_fragmented_ocr_insufficient"
+        elif ocr_has_image_surplus:
+            selection_reason = "mixed_text_and_image_ocr"
+        elif ocr_has_vector_surplus:
+            selection_reason = "mixed_text_and_vector_ocr"
+        elif has_embedded_image:
+            selection_reason = "mixed_image_present_ocr_empty" if not has_image_ocr else "mixed_image_present_no_ocr_surplus"
+        elif not text_layer_sufficient_length:
+            selection_reason = "text_layer_too_short_use_ocr" if ocr_has_short_gain else "text_layer_short_untrusted"
+        elif not ocr_coverage_sufficient:
+            selection_reason = "mixed_text_ocr_empty" if not has_image_ocr else "mixed_text_ocr_coverage_insufficient"
+        else:
+            selection_reason = "mixed_text_ocr_fragmented"
 
     return {
-        "page_kind": "text_layer",
-        "text_source": "text_layer",
-        "selection_reason": "text_layer_sufficient",
-        "page_text": tl,
+        "page_kind": page_kind,
+        "text_source": text_source,
+        "adopted_layer": adopted_layer,
+        "selection_reason": selection_reason,
+        "page_text": page_text,
         "metrics": metrics,
     }
 
@@ -638,6 +656,7 @@ def build_document_from_raw(raw, source_info, *, dpi=DEFAULT_DPI):
             "page_number": page_num,
             "page_kind": sel["page_kind"],
             "text_source": sel["text_source"],
+            "adopted_layer": sel["adopted_layer"],
             "selection_reason": sel["selection_reason"],
             "page_text_sha256": page_text_sha,
             "text_layer_sha256": tl_sha,
@@ -652,6 +671,7 @@ def build_document_from_raw(raw, source_info, *, dpi=DEFAULT_DPI):
             "page_number": page_num,
             "page_kind": sel["page_kind"],
             "text_source": sel["text_source"],
+            "adopted_layer": sel["adopted_layer"],
             "selection_reason": sel["selection_reason"],
             "page_text": page_text,
             "page_text_sha256": page_text_sha,
@@ -845,6 +865,7 @@ def redact_document_summary(doc, *, output_path=None):
             "page_number": p["page_number"],
             "page_kind": p["page_kind"],
             "text_source": p["text_source"],
+            "adopted_layer": p["adopted_layer"],
             "selection_reason": p["selection_reason"],
             "page_text_sha256": p["page_text_sha256"],
             "page_fingerprint": p["page_fingerprint"],
@@ -915,12 +936,19 @@ def validate_document(doc):
         if not isinstance(page, dict) or page.get("page_number") != expected_num:
             raise RelayError("compare_schema_invalid", f"page_number_{expected_num}")
         text_source = page.get("text_source")
+        adopted_layer = page.get("adopted_layer")
         page_kind = page.get("page_kind")
         sel_reason = page.get("selection_reason")
         if text_source not in TEXT_SOURCES:
             raise RelayError("compare_schema_invalid", f"text_source_{expected_num}")
+        if adopted_layer not in TEXT_SOURCES:
+            raise RelayError("compare_schema_invalid", f"adopted_layer_{expected_num}")
         if page_kind not in PAGE_KINDS:
             raise RelayError("compare_schema_invalid", f"page_kind_{expected_num}")
+        if page_kind == "text_layer" and (text_source != "text_layer" or adopted_layer != "text_layer"):
+            raise RelayError("compare_schema_invalid", f"text_layer_invariant_{expected_num}")
+        if page_kind == "mixed" and text_source != "image_ocr":
+            raise RelayError("compare_schema_invalid", f"mixed_invariant_{expected_num}")
         if not isinstance(sel_reason, str) or not sel_reason:
             raise RelayError("compare_schema_invalid", f"selection_reason_{expected_num}")
         pt = page.get("page_text")
@@ -935,10 +963,10 @@ def validate_document(doc):
             raise RelayError("compare_schema_invalid", f"image_ocr_{expected_num}")
 
         if sel_reason == "blank_page_both_empty":
-            if pt != "":
+            if pt != "" or page_kind != "blank":
                 raise RelayError("compare_schema_invalid", f"page_text_blank_mismatch_{expected_num}")
         else:
-            expected_layer_text = tl["text"] if text_source == "text_layer" else ocr["text"]
+            expected_layer_text = tl["text"] if adopted_layer == "text_layer" else ocr["text"]
             if pt != expected_layer_text:
                 raise RelayError("compare_schema_invalid", f"page_text_layer_mismatch_{expected_num}")
 
@@ -946,6 +974,7 @@ def validate_document(doc):
             "page_number": expected_num,
             "page_kind": page_kind,
             "text_source": text_source,
+            "adopted_layer": adopted_layer,
             "selection_reason": sel_reason,
             "page_text_sha256": pt_sha,
             "text_layer_sha256": tl["sha256"],
