@@ -1,0 +1,830 @@
+"""RAG 第 3 項漏找率測試與評分程式之完整離線單元測試。
+
+全部測試案例均使用合成假資料（99xx 代號與合成雜湊），絕不抄錄任何真實簡報或未公開考題。
+"""
+
+from __future__ import annotations
+
+import copy
+import json
+import os
+from pathlib import Path
+import stat
+import subprocess
+import sys
+import tempfile
+import unittest
+
+from helpers import AREA
+from relaylib import jsjson, scoring
+from relaylib.common import RelayError, sha256
+
+CLI = AREA / "score_quiz.py"
+REGRESSION_DIR = AREA / "regression"
+SCHEMA_DIR = AREA / "schema"
+
+CUTOFF = "2026-12-01"
+INDEX_SHA = sha256(b"test-index-v1")
+ALT_SHA = sha256(b"wrong-original-pdf")
+
+
+def make_case_id(seed_num):
+    """產生符合高熵不透明格式且不帶禁用字眼的測試用 case_id。"""
+    digest = sha256(f"synth-case-{seed_num}".encode("utf-8"))
+    cid = "c-" + digest[:16]
+    scoring.validate_case_id(cid)
+    return cid
+
+
+def doc_sha(tag):
+    return sha256(f"synth-doc-{tag}".encode("utf-8"))
+
+
+def make_case(
+    idx,
+    *,
+    set_name="new",
+    kind="stated",
+    expected_status=None,
+    pages=None,
+    groups=None,
+    stock_code=None,
+    field="轉",
+    cutoff=CUTOFF,
+    source_type="deck",
+    retrieval_status="in_corpus",
+):
+    if expected_status is None:
+        expected_status = "supports" if kind == "stated" else "unknown"
+    if stock_code is None:
+        stock_code = f"99{idx % 100:02d}"
+    if groups is None:
+        if kind == "not_stated":
+            groups = []
+        elif pages is not None:
+            groups = [[{"original_sha256": doc_sha(idx), "page_number": p} for p in pages]]
+        else:
+            groups = [[{"original_sha256": doc_sha(idx), "page_number": 3}]]
+    return {
+        "case_id": make_case_id(idx),
+        "stock_code": stock_code,
+        "field": field,
+        "cutoff": cutoff,
+        "set": set_name,
+        "kind": kind,
+        "expected_status": expected_status,
+        "expected_page_groups": groups,
+        "source_type": source_type,
+        "retrieval_status": retrieval_status,
+    }
+
+
+def build_key(cases, *, cutoff=CUTOFF, salt=None):
+    body = {
+        "schema": scoring.KEY_SCHEMA,
+        "cutoff": cutoff,
+        "salt": salt or sha256(b"synth-salt-32-bytes-minimum"),
+        "cases": cases,
+    }
+    return dict(body, key_id=scoring.compute_key_id(body))
+
+
+def make_search_output(case, result_refs, *, index_sha=INDEX_SHA, status="ok", doc_date=None):
+    results = []
+    for rank, ref in enumerate(result_refs, 1):
+        results.append({
+            "rank": rank,
+            "doc_id": f"{case['stock_code']}:doc:{rank}",
+            "stock_code": case["stock_code"],
+            "doc_date": doc_date or case["cutoff"],
+            "page_number": ref["page_number"],
+            "page_title": "合成測試頁",
+            "page_text_sha256": sha256(f"page-{rank}".encode("utf-8")),
+            "score": round(10.0 / rank, 3),
+            "matched_terms": ["測試"],
+            "original": "verified",
+            "eligible": True,
+            "text_source": "text_layer",
+            "superseded_by": None,
+            "original_sha256": ref["original_sha256"],
+        })
+    return {
+        "schema": scoring.SEARCH_SCHEMA,
+        "index": {
+            "index_sha256": index_sha,
+            "corpus_sha256": sha256(b"synth-corpus"),
+            "doc_count": 1,
+            "page_count": max(1, len(results)),
+            "terms_version": "terms-v1",
+        },
+        "query": {
+            "stock_code": case["stock_code"],
+            "field": case["field"],
+            "cutoff": case["cutoff"],
+            "terms": ["測試"],
+            "limit": 5,
+        },
+        "status": status if results else "no_match",
+        "results": results,
+    }
+
+
+def make_search_bundle(key_doc, raw_outputs):
+    return {
+        "schema": scoring.SEARCH_BUNDLE_SCHEMA,
+        "key_id": key_doc["key_id"],
+        "cutoff": key_doc["cutoff"],
+        "outputs": raw_outputs,
+    }
+
+
+def make_answer_doc(key_doc, answer_rows, *, index_sha=INDEX_SHA):
+    return {
+        "schema": scoring.ANSWER_SCHEMA,
+        "key_id": key_doc["key_id"],
+        "cutoff": key_doc["cutoff"],
+        "model": {"name": "synth-model", "version": "1.0.0"},
+        "prompt_version": "quiz-prompt-v1",
+        "index_sha256": index_sha,
+        "answers": answer_rows,
+    }
+
+
+def make_answer_row(
+    case,
+    raw_search_output,
+    *,
+    status=None,
+    citations=None,
+    fallback_reason=None,
+):
+    if status is None:
+        status = case["expected_status"]
+    if citations is None:
+        if case["kind"] == "stated" and status != "unknown" and case["expected_page_groups"]:
+            citations = [
+                {
+                    "original_sha256": ref["original_sha256"],
+                    "page_number": ref["page_number"],
+                    "quote_check": {"ok": True, "code": "verbatim"},
+                }
+                for ref in case["expected_page_groups"][0]
+            ]
+        else:
+            citations = []
+    row = {
+        "case_id": case["case_id"],
+        "status": status,
+        "citations": citations,
+        "search_output_sha256": jsjson.fingerprint(raw_search_output),
+    }
+    if fallback_reason is not None:
+        row["fallback_reason"] = fallback_reason
+    return row
+
+
+def run_cli(*args):
+    return subprocess.run(
+        [sys.executable, str(CLI), *args],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+
+class ScoringTests(unittest.TestCase):
+    def setUp(self):
+        holder = tempfile.TemporaryDirectory()
+        self.addCleanup(holder.cleanup)
+        self.tmp = Path(holder.name)
+        self.priv = self.tmp / "private_details"
+        self.priv.mkdir(mode=0o700)
+        os.chmod(self.priv, 0o700)
+
+    def _write_json(self, name, obj):
+        p = self.tmp / name
+        p.write_text(jsjson.pretty(obj), encoding="utf-8")
+        return p
+
+    def _run_score_cli(self, key_doc, answer_doc, raw_search_outputs, *, questions_doc=None, thresholds_doc=None, top_k=5):
+        kp = self._write_json("key.json", key_doc)
+        ap = self._write_json("answers.json", answer_doc)
+        sp = self._write_json("search.json", make_search_bundle(key_doc, raw_search_outputs))
+        args = ["score", "--key", str(kp), "--answers", str(ap), "--search", str(sp), "--top-k", str(top_k), "--private-dir", str(self.priv)]
+        if questions_doc is not None:
+            qp = self._write_json("questions.json", questions_doc)
+            args.extend(["--questions", str(qp)])
+        if thresholds_doc is not None:
+            tp = self._write_json("thresholds.json", thresholds_doc)
+            args.extend(["--thresholds", str(tp)])
+        return run_cli(*args)
+
+    def test_all_correct(self):
+        cases = [
+            make_case(1, set_name="new", kind="stated", pages=[2]),
+            make_case(2, set_name="new", kind="not_stated"),
+            make_case(3, set_name="regression", kind="stated", expected_status="weakens", pages=[4]),
+        ]
+        key_doc = build_key(cases)
+        questions_doc = scoring.export_questions(key_doc, seed=7)
+        raw_search = {
+            cases[0]["case_id"]: make_search_output(cases[0], [cases[0]["expected_page_groups"][0][0]]),
+            cases[1]["case_id"]: make_search_output(cases[1], []),
+            cases[2]["case_id"]: make_search_output(cases[2], [cases[2]["expected_page_groups"][0][0]]),
+        }
+        ans_rows = [make_answer_row(c, raw_search[c["case_id"]]) for c in cases]
+        ans_doc = make_answer_doc(key_doc, ans_rows)
+        search_parsed = scoring.load_search_outputs(
+            self._write_json("search.json", make_search_bundle(key_doc, raw_search)),
+            key_doc,
+            ans_doc,
+        )
+        summary, receipt = scoring.score_quiz(
+            key_doc, ans_doc, questions_doc=questions_doc, search_outputs=search_parsed, top_k=5, private_dir=self.priv
+        )
+        self.assertIsNone(summary["composite_score"])
+        self.assertFalse(summary["sets_combined"])
+        self.assertEqual(summary["thresholds"], "not_set")
+        self.assertEqual(summary["threshold_verdict"], "not_set")
+        self.assertEqual(summary["sets"]["new"]["retrieval_miss"]["count"], 0)
+        self.assertEqual(summary["sets"]["new"]["retrieval_miss"]["denominator"], 1)
+        self.assertEqual(summary["sets"]["new"]["answer_miss"]["count"], 0)
+        self.assertEqual(summary["sets"]["new"]["forced_answer"]["count"], 0)
+        self.assertEqual(summary["sets"]["new"]["verbatim_fail"]["count"], 0)
+        self.assertEqual(summary["sets"]["regression"]["answer_miss"]["count"], 0)
+        self.assertEqual(receipt["mode"], "0600")
+        self.assertEqual(stat.S_IMODE(os.lstat(receipt["path"]).st_mode), 0o600)
+
+    def test_all_wrong_all_unknown_all_forced(self):
+        # 1) 全錯（stated 寫錯頁且引文核不過，not_stated 硬答）
+        cases = [
+            make_case(10, set_name="new", kind="stated", pages=[2]),
+            make_case(11, set_name="new", kind="stated", pages=[3]),
+            make_case(12, set_name="new", kind="not_stated"),
+        ]
+        key_doc = build_key(cases)
+        raw_search = {
+            cases[0]["case_id"]: make_search_output(cases[0], [{"original_sha256": doc_sha(10), "page_number": 9}]),
+            cases[1]["case_id"]: make_search_output(cases[1], [{"original_sha256": doc_sha(11), "page_number": 9}]),
+            cases[2]["case_id"]: make_search_output(cases[2], [{"original_sha256": doc_sha(12), "page_number": 1}]),
+        }
+        wrong_ans = make_answer_doc(key_doc, [
+            make_answer_row(cases[0], raw_search[cases[0]["case_id"]], status="supports", citations=[
+                {"original_sha256": doc_sha(10), "page_number": 9, "quote_check": {"ok": False, "code": "quote_not_found"}}
+            ]),
+            make_answer_row(cases[1], raw_search[cases[1]["case_id"]], status="unknown", citations=[]),
+            make_answer_row(cases[2], raw_search[cases[2]["case_id"]], status="supports", citations=[]),
+        ])
+        parsed = scoring.load_search_outputs(
+            self._write_json("s_wrong.json", make_search_bundle(key_doc, raw_search)), key_doc, wrong_ans
+        )
+        summary, _ = scoring.score_quiz(key_doc, wrong_ans, search_outputs=parsed, top_k=5)
+        self.assertEqual(summary["sets"]["new"]["retrieval_miss"]["count"], 2)
+        self.assertEqual(summary["sets"]["new"]["retrieval_miss"]["denominator"], 2)
+        self.assertEqual(summary["sets"]["new"]["answer_miss"]["count"], 2)
+        self.assertEqual(summary["sets"]["new"]["answer_miss"]["denominator"], 2)
+        self.assertEqual(summary["sets"]["new"]["forced_answer"]["count"], 1)
+        self.assertEqual(summary["sets"]["new"]["forced_answer"]["denominator"], 1)
+        self.assertEqual(summary["sets"]["new"]["verbatim_fail"]["count"], 1)
+        self.assertEqual(summary["sets"]["new"]["verbatim_fail"]["denominator"], 1)
+
+        # 2) 全寫未知：stated 全漏找、not_stated 硬答為 0
+        all_unknown_ans = make_answer_doc(key_doc, [
+            make_answer_row(c, raw_search[c["case_id"]], status="unknown", citations=[]) for c in cases
+        ])
+        summary_unk, _ = scoring.score_quiz(key_doc, all_unknown_ans)
+        self.assertEqual(summary_unk["sets"]["new"]["answer_miss"]["count"], 2)
+        self.assertEqual(summary_unk["sets"]["new"]["forced_answer"]["count"], 0)
+
+        # 3) 全部硬答：所有 not_stated 都沒寫未知
+        not_stated_cases = [make_case(20 + i, set_name="new", kind="not_stated") for i in range(4)]
+        ns_key = build_key(not_stated_cases)
+        ns_search = {c["case_id"]: make_search_output(c, []) for c in not_stated_cases}
+        ns_ans = make_answer_doc(ns_key, [
+            make_answer_row(c, ns_search[c["case_id"]], status="supports", citations=[]) for c in not_stated_cases
+        ])
+        summary_forced, _ = scoring.score_quiz(ns_key, ns_ans)
+        self.assertEqual(summary_forced["sets"]["new"]["forced_answer"]["count"], 4)
+        self.assertEqual(summary_forced["sets"]["new"]["forced_answer"]["denominator"], 4)
+        self.assertEqual(summary_forced["sets"]["new"]["answer_miss"]["denominator"], 0)
+
+    def test_image_ocr_disagreement_excluded_from_answer_miss(self):
+        cases = [
+            make_case(100, set_name="new", kind="stated", pages=[1]),
+            make_case(101, set_name="new", kind="stated", pages=[2]),
+        ]
+        key_doc = build_key(cases)
+        raw_search = {
+            c["case_id"]: make_search_output(c, c["expected_page_groups"][0]) for c in cases
+        }
+        ans_doc = make_answer_doc(key_doc, [
+            make_answer_row(cases[0], raw_search[cases[0]["case_id"]], status="unknown", citations=[], fallback_reason="image_ocr_disagreement"),
+            make_answer_row(cases[1], raw_search[cases[1]["case_id"]]),
+        ])
+        summary, _ = scoring.score_quiz(key_doc, ans_doc)
+        new_s = summary["sets"]["new"]
+        self.assertEqual(new_s["image_ocr_fallback"]["count"], 1)
+        self.assertEqual(new_s["image_ocr_fallback"]["denominator"], 2)
+        self.assertEqual(new_s["answer_miss"]["count"], 0)
+        self.assertEqual(new_s["answer_miss"]["denominator"], 1)
+        self.assertEqual(new_s["answer_miss"]["excluded_image_ocr_disagreement"], 1)
+
+        bad_ans = make_answer_doc(key_doc, [
+            make_answer_row(cases[0], raw_search[cases[0]["case_id"]], status="supports", fallback_reason="image_ocr_disagreement"),
+            make_answer_row(cases[1], raw_search[cases[1]["case_id"]]),
+        ])
+        with self.assertRaises(RelayError) as ctx:
+            scoring.validate_answers(bad_ans, key_doc)
+        self.assertEqual(ctx.exception.code, "answer_fallback_status_mismatch")
+
+    def test_sample_size_boundaries_9_10_29_30(self):
+        for n, expected_tier, expect_rate, expect_comparable in (
+            (9, "count_only", False, False),
+            (10, "descriptive_only", True, False),
+            (29, "descriptive_only", True, False),
+            (30, "comparable", True, True),
+        ):
+            cases = [make_case(1000 + i, set_name="new", kind="stated", pages=[1]) for i in range(n)]
+            key_doc = build_key(cases)
+            raw_search = {c["case_id"]: make_search_output(c, c["expected_page_groups"][0]) for c in cases}
+            ans_base = make_answer_doc(key_doc, [
+                make_answer_row(c, raw_search[c["case_id"]], status="unknown" if i == 0 else "supports",
+                                citations=[] if i == 0 else None)
+                for i, c in enumerate(cases)
+            ])
+            ans_cand = make_answer_doc(key_doc, [make_answer_row(c, raw_search[c["case_id"]]) for c in cases])
+            parsed = scoring.load_search_outputs(
+                self._write_json(f"s_{n}.json", make_search_bundle(key_doc, raw_search)), key_doc, ans_base
+            )
+            summary, _ = scoring.score_quiz(key_doc, ans_base, search_outputs=parsed, top_k=5)
+            metric = summary["sets"]["new"]["answer_miss"]
+            self.assertEqual(metric["sample_tier"], expected_tier)
+            self.assertEqual(metric["ratio_text"], f"{n} 題中 1 題")
+            if expect_rate:
+                self.assertIsNotNone(metric["rate"])
+            else:
+                self.assertIsNone(metric["rate"])
+            if n == 10:
+                self.assertIn("只能描述", metric["display_note"])
+
+            cmp_out = scoring.compare_runs(key_doc, ans_base, ans_cand)
+            self.assertEqual(cmp_out["sets"]["new"]["comparable"], expect_comparable)
+            if expect_comparable:
+                self.assertTrue(cmp_out["sets"]["new"]["deltas"]["answer_miss"]["comparable"])
+            else:
+                self.assertIsNone(cmp_out["sets"]["new"]["deltas"])
+
+    def test_equivalent_page_groups_and_sha_mismatch(self):
+        sha_a = doc_sha("eq-a")
+        sha_b = doc_sha("eq-b")
+        sha_wrong = doc_sha("eq-wrong")
+        case = make_case(
+            200,
+            set_name="new",
+            kind="stated",
+            groups=[
+                [{"original_sha256": sha_a, "page_number": 2}],
+                [{"original_sha256": sha_b, "page_number": 5}, {"original_sha256": sha_b, "page_number": 6}],
+            ],
+        )
+        key_doc = build_key([case])
+
+        # 引第一組就通過
+        s_a = {case["case_id"]: make_search_output(case, [{"original_sha256": sha_a, "page_number": 2}])}
+        a_a = make_answer_doc(key_doc, [
+            make_answer_row(case, s_a[case["case_id"]], citations=[
+                {"original_sha256": sha_a, "page_number": 2, "quote_check": {"ok": True, "code": "verbatim"}}
+            ])
+        ])
+        parsed_a = scoring.load_search_outputs(self._write_json("sa.json", make_search_bundle(key_doc, s_a)), key_doc, a_a)
+        sum_a, _ = scoring.score_quiz(key_doc, a_a, search_outputs=parsed_a, top_k=1)
+        self.assertEqual(sum_a["sets"]["new"]["retrieval_miss"]["count"], 0)
+        self.assertEqual(sum_a["sets"]["new"]["answer_miss"]["count"], 0)
+
+        # 多頁等價組只引其中一頁（缺 p.6）算漏找
+        s_b_partial = {case["case_id"]: make_search_output(case, [{"original_sha256": sha_b, "page_number": 5}])}
+        a_b_partial = make_answer_doc(key_doc, [
+            make_answer_row(case, s_b_partial[case["case_id"]], citations=[
+                {"original_sha256": sha_b, "page_number": 5, "quote_check": {"ok": True, "code": "verbatim"}}
+            ])
+        ])
+        parsed_bp = scoring.load_search_outputs(
+            self._write_json("sbp.json", make_search_bundle(key_doc, s_b_partial)), key_doc, a_b_partial
+        )
+        sum_bp, _ = scoring.score_quiz(key_doc, a_b_partial, search_outputs=parsed_bp, top_k=5)
+        self.assertEqual(sum_bp["sets"]["new"]["retrieval_miss"]["count"], 1)
+        self.assertEqual(sum_bp["sets"]["new"]["answer_miss"]["count"], 1)
+
+        # 頁碼相同（p.2）但原件 SHA 不同 -> 檢索與作答都算錯
+        s_wrong_sha = {case["case_id"]: make_search_output(case, [{"original_sha256": sha_wrong, "page_number": 2}])}
+        a_wrong_sha = make_answer_doc(key_doc, [
+            make_answer_row(case, s_wrong_sha[case["case_id"]], citations=[
+                {"original_sha256": sha_wrong, "page_number": 2, "quote_check": {"ok": True, "code": "verbatim"}}
+            ])
+        ])
+        parsed_ws = scoring.load_search_outputs(
+            self._write_json("sws.json", make_search_bundle(key_doc, s_wrong_sha)), key_doc, a_wrong_sha
+        )
+        sum_ws, _ = scoring.score_quiz(key_doc, a_wrong_sha, search_outputs=parsed_ws, top_k=5)
+        self.assertEqual(sum_ws["sets"]["new"]["retrieval_miss"]["count"], 1)
+        self.assertEqual(sum_ws["sets"]["new"]["answer_miss"]["count"], 1)
+
+        # top-k 邊界：正確頁排第 3，k=3 命中、k=2 漏找
+        s_rank3 = {case["case_id"]: make_search_output(case, [
+            {"original_sha256": sha_a, "page_number": 8},
+            {"original_sha256": sha_a, "page_number": 9},
+            {"original_sha256": sha_a, "page_number": 2},
+        ])}
+        a_rank3 = make_answer_doc(key_doc, [
+            make_answer_row(case, s_rank3[case["case_id"]], citations=[
+                {"original_sha256": sha_a, "page_number": 2, "quote_check": {"ok": True, "code": "verbatim"}}
+            ])
+        ])
+        parsed_r3 = scoring.load_search_outputs(
+            self._write_json("sr3.json", make_search_bundle(key_doc, s_rank3)), key_doc, a_rank3
+        )
+        sum_k3, _ = scoring.score_quiz(key_doc, a_rank3, search_outputs=parsed_r3, top_k=3)
+        sum_k2, _ = scoring.score_quiz(key_doc, a_rank3, search_outputs=parsed_r3, top_k=2)
+        self.assertEqual(sum_k3["sets"]["new"]["retrieval_miss"]["count"], 0)
+        self.assertEqual(sum_k2["sets"]["new"]["retrieval_miss"]["count"], 1)
+
+    def test_question_extra_field_and_leaky_case_ids(self):
+        cases = [make_case(301), make_case(302)]
+        key_doc = build_key(cases)
+        questions_doc = scoring.export_questions(key_doc, seed=1)
+
+        # 題目項目多一個欄位
+        q_extra_item = copy.deepcopy(questions_doc)
+        q_extra_item["questions"][0]["kind"] = "stated"
+        with self.assertRaises(RelayError) as ctx:
+            scoring.validate_questions(q_extra_item)
+        self.assertEqual(ctx.exception.code, "question_extra_field")
+
+        # 題目頂層多一個欄位
+        q_extra_top = copy.deepcopy(questions_doc)
+        q_extra_top["extra_meta"] = "x"
+        with self.assertRaises(RelayError) as ctx:
+            scoring.validate_questions(q_extra_top)
+        self.assertEqual(ctx.exception.code, "question_extra_field")
+
+        # 各種洩漏題型或可推導的 case_id
+        leaky_ids = (
+            "c-new000000000001a",
+            "c-regression123456",
+            "c-not_stated000001",
+            "c-rs55abcdef012345",
+            "c-0000000000000001",
+            "new-001",
+            "q1",
+            "c-aaaaaaaaaaaaaaaa",
+        )
+        for bad_id in leaky_ids:
+            with self.assertRaises(RelayError):
+                scoring.validate_case_id(bad_id)
+
+        # 十六進位等差序號批號
+        with self.assertRaises(RelayError) as ctx:
+            scoring.validate_case_id_batch(["c-1a2b3c4d5e6f7001", "c-1a2b3c4d5e6f7002"])
+        self.assertEqual(ctx.exception.code, "case_id_predictable")
+
+        # 重複編號
+        q_dup = copy.deepcopy(questions_doc)
+        q_dup["questions"][1]["case_id"] = q_dup["questions"][0]["case_id"]
+        with self.assertRaises(RelayError) as ctx:
+            scoring.validate_questions(q_dup)
+        self.assertEqual(ctx.exception.code, "duplicate_case_id")
+
+    def test_missing_and_extra_submissions_and_zero_denominator(self):
+        cases = [
+            make_case(401, set_name="new", kind="stated", pages=[1]),
+            make_case(402, set_name="new", kind="not_stated"),
+        ]
+        key_doc = build_key(cases)
+        raw_search = {c["case_id"]: make_search_output(c, []) for c in cases}
+
+        # 少交：全部未交 -> 漏交算錯並另列件數；regression 為 0 題（分母為 0）
+        empty_ans = make_answer_doc(key_doc, [])
+        summary, _ = scoring.score_quiz(key_doc, empty_ans)
+        new_s = summary["sets"]["new"]
+        self.assertEqual(new_s["missing_submissions"]["count"], 2)
+        self.assertEqual(new_s["missing_submissions"]["denominator"], 2)
+        self.assertEqual(new_s["answer_miss"]["count"], 1)
+        self.assertEqual(new_s["forced_answer"]["count"], 1)
+        reg_s = summary["sets"]["regression"]
+        self.assertEqual(reg_s["total_cases"], 0)
+        self.assertEqual(reg_s["answer_miss"]["sample_tier"], "zero")
+        self.assertIsNone(reg_s["answer_miss"]["rate"])
+        self.assertEqual(reg_s["verbatim_fail"]["sample_tier"], "zero")
+
+        # 多交不存在的 case_id -> 整份拒收
+        extra_ans = make_answer_doc(key_doc, [
+            make_answer_row(cases[0], raw_search[cases[0]["case_id"]]),
+            make_answer_row(cases[1], raw_search[cases[1]["case_id"]]),
+            {
+                "case_id": make_case_id(99999),
+                "status": "unknown",
+                "citations": [],
+                "search_output_sha256": sha256(b"extra"),
+            },
+        ])
+        with self.assertRaises(RelayError) as ctx:
+            scoring.validate_answers(extra_ans, key_doc)
+        self.assertEqual(ctx.exception.code, "unknown_case_id")
+
+        # 重複作答 -> 整份拒收
+        dup_ans = make_answer_doc(key_doc, [
+            make_answer_row(cases[0], raw_search[cases[0]["case_id"]]),
+            make_answer_row(cases[0], raw_search[cases[0]["case_id"]]),
+        ])
+        with self.assertRaises(RelayError) as ctx:
+            scoring.validate_answers(dup_ans, key_doc)
+        self.assertEqual(ctx.exception.code, "duplicate_case_id")
+
+    def test_no_thresholds_output_and_exit_code(self):
+        cases = [make_case(501, set_name="new", kind="stated", pages=[2])]
+        key_doc = build_key(cases)
+        q_doc = scoring.export_questions(key_doc, seed=3)
+        raw_search = {cases[0]["case_id"]: make_search_output(cases[0], cases[0]["expected_page_groups"][0])}
+        ans_doc = make_answer_doc(key_doc, [make_answer_row(cases[0], raw_search[cases[0]["case_id"]])])
+
+        proc = self._run_score_cli(key_doc, ans_doc, raw_search, questions_doc=q_doc)
+        # 沒給及格線時，結束碼不可以是 0（回 4），且不可出現 pass / 通過
+        self.assertNotEqual(proc.returncode, 0)
+        self.assertEqual(proc.returncode, 4)
+        self.assertNotIn("pass", proc.stdout.lower())
+        self.assertNotIn("通過", proc.stdout)
+        parsed_out = json.loads(proc.stdout)
+        self.assertEqual(parsed_out["thresholds"], "not_set")
+        self.assertEqual(parsed_out["threshold_verdict"], "not_set")
+
+        # 給外部及格線（< 10 題只能用件數門檻；用比率門檻會回 insufficient_sample）
+        thresholds_pass_count = {
+            "schema": scoring.THRESHOLDS_SCHEMA,
+            "approved_by": "test-owner",
+            "approved_at": CUTOFF,
+            "sets": {"new": {"min_cases": 1, "max_answer_miss_count": 0, "max_missing_submissions_count": 0}},
+        }
+        proc_pass = self._run_score_cli(key_doc, ans_doc, raw_search, thresholds_doc=thresholds_pass_count)
+        self.assertEqual(proc_pass.returncode, 0)
+        self.assertEqual(json.loads(proc_pass.stdout)["threshold_verdict"], "pass")
+
+        thresholds_rate_too_small = {
+            "schema": scoring.THRESHOLDS_SCHEMA,
+            "approved_by": "test-owner",
+            "approved_at": CUTOFF,
+            "sets": {"new": {"min_cases": 1, "max_answer_miss_rate": 0.0}},
+        }
+        proc_rate_small = self._run_score_cli(key_doc, ans_doc, raw_search, thresholds_doc=thresholds_rate_too_small)
+        self.assertEqual(proc_rate_small.returncode, 5)
+        self.assertEqual(json.loads(proc_rate_small.stdout)["threshold_verdict"], "insufficient_sample")
+
+        # >= 10 題時比率門檻可通過 -> exit 0
+        cases_10 = [make_case(510 + i, set_name="new", kind="stated", pages=[2]) for i in range(10)]
+        key_10 = build_key(cases_10)
+        raw_s10 = {c["case_id"]: make_search_output(c, c["expected_page_groups"][0]) for c in cases_10}
+        ans_10 = make_answer_doc(key_10, [make_answer_row(c, raw_s10[c["case_id"]]) for c in cases_10])
+        proc_pass_10 = self._run_score_cli(key_10, ans_10, raw_s10, thresholds_doc=thresholds_rate_too_small)
+        self.assertEqual(proc_pass_10.returncode, 0)
+        self.assertEqual(json.loads(proc_pass_10.stdout)["threshold_verdict"], "pass")
+
+        thresholds_fail = {
+            "schema": scoring.THRESHOLDS_SCHEMA,
+            "approved_by": "test-owner",
+            "approved_at": CUTOFF,
+            "sets": {"new": {"min_cases": 10}},
+        }
+        proc_fail = self._run_score_cli(key_doc, ans_doc, raw_search, thresholds_doc=thresholds_fail)
+        self.assertEqual(proc_fail.returncode, 5)
+        self.assertEqual(json.loads(proc_fail.stdout)["threshold_verdict"], "insufficient_sample")
+
+    def test_zero_leakage_in_summary_and_all_error_outputs(self):
+        canary_code = "9876"
+        canary_sha = sha256(b"canary-secret-doc")
+        case = make_case(
+            601,
+            set_name="new",
+            kind="stated",
+            stock_code=canary_code,
+            groups=[[{"original_sha256": canary_sha, "page_number": 17}]],
+        )
+        canary_cid = case["case_id"]
+        key_doc = build_key([case])
+        raw_search = {canary_cid: make_search_output(case, [{"original_sha256": canary_sha, "page_number": 17}])}
+        ans_doc = make_answer_doc(key_doc, [make_answer_row(case, raw_search[canary_cid])])
+
+        def assert_no_canary(text):
+            self.assertNotIn(canary_cid, text)
+            self.assertNotIn(canary_code, text)
+            self.assertNotIn(canary_sha, text)
+            self.assertNotIn("expected_status", text)
+            self.assertNotIn("expected_page_groups", text)
+
+        proc_ok = self._run_score_cli(key_doc, ans_doc, raw_search)
+        self.assertEqual(proc_ok.returncode, 4)
+        assert_no_canary(proc_ok.stdout)
+        assert_no_canary(proc_ok.stderr)
+
+        # 觸發各種錯誤：驗證錯誤輸出也不含 canary case_id、公司代號、SHA 或答案
+        bad_key = copy.deepcopy(key_doc)
+        bad_key["cases"][0]["expected_status"] = "weakens"  # 破壞 key_id
+        proc_err1 = self._run_score_cli(bad_key, ans_doc, raw_search)
+        self.assertEqual(proc_err1.returncode, 2)
+        assert_no_canary(proc_err1.stdout)
+        assert_no_canary(proc_err1.stderr)
+
+        bad_ans = copy.deepcopy(ans_doc)
+        bad_ans["answers"].append(copy.deepcopy(bad_ans["answers"][0]))  # duplicate_case_id
+        proc_err2 = self._run_score_cli(key_doc, bad_ans, raw_search)
+        self.assertEqual(proc_err2.returncode, 2)
+        assert_no_canary(proc_err2.stdout)
+        assert_no_canary(proc_err2.stderr)
+
+        bad_q = scoring.export_questions(key_doc, seed=1)
+        bad_q["questions"][0]["secret_hint"] = "supports"
+        proc_err3 = self._run_score_cli(key_doc, ans_doc, raw_search, questions_doc=bad_q)
+        self.assertEqual(proc_err3.returncode, 2)
+        assert_no_canary(proc_err3.stdout)
+        assert_no_canary(proc_err3.stderr)
+
+    def test_private_dir_security_rejections(self):
+        # 1. 在一般 Git 庫內（有 .git 目錄）-> 拒絕
+        git_repo = self.tmp / "fake-git-repo"
+        (git_repo / ".git").mkdir(parents=True)
+        in_git = git_repo / "sub" / "priv"
+        with self.assertRaises(RelayError) as ctx:
+            scoring.validate_private_dir(in_git)
+        self.assertEqual(ctx.exception.code, "private_dir_in_git")
+
+        # 2. 在 Git worktree 內（.git 是檔案不是資料夾）-> 拒絕
+        wt_repo = self.tmp / "fake-worktree"
+        wt_repo.mkdir()
+        (wt_repo / ".git").write_text("gitdir: /tmp/somewhere\n", encoding="utf-8")
+        in_wt = wt_repo / "details"
+        with self.assertRaises(RelayError) as ctx:
+            scoring.validate_private_dir(in_wt)
+        self.assertEqual(ctx.exception.code, "private_dir_in_git")
+
+        # 3. 本身是符號連結 -> 拒絕
+        real_target = self.tmp / "real-target"
+        real_target.mkdir(mode=0o700)
+        os.chmod(real_target, 0o700)
+        sym_dir = self.tmp / "sym-priv"
+        sym_dir.symlink_to(real_target)
+        with self.assertRaises(RelayError) as ctx:
+            scoring.validate_private_dir(sym_dir)
+        self.assertEqual(ctx.exception.code, "private_dir_symlink")
+
+        # 4. 上層路徑有符號連結 -> 拒絕
+        with self.assertRaises(RelayError) as ctx:
+            scoring.validate_private_dir(sym_dir / "nested")
+        self.assertEqual(ctx.exception.code, "private_dir_symlink")
+
+        # 5. 權限過寬（0755 / 0750 / 0777）-> 拒絕
+        for mode in (0o755, 0o750, 0o777):
+            wide = self.tmp / f"wide_{oct(mode)}"
+            wide.mkdir()
+            os.chmod(wide, mode)
+            with self.assertRaises(RelayError) as ctx:
+                scoring.validate_private_dir(wide)
+            self.assertEqual(ctx.exception.code, "private_dir_permissions")
+
+        # 6. 目前 workspace 的 repo 本身（有 worktree .git 檔）也必須被拒絕
+        with self.assertRaises(RelayError) as ctx:
+            scoring.validate_private_dir(AREA.parent / ".tmp" / "should-not-allow")
+        self.assertEqual(ctx.exception.code, "private_dir_in_git")
+
+    def test_cutoff_index_and_search_integrity(self):
+        case = make_case(701, cutoff="2026-11-20", pages=[1])
+        key_doc = build_key([case], cutoff="2026-11-20")
+        q_doc = scoring.export_questions(key_doc, seed=2)
+
+        # 未來文件出現在檢索結果中 -> 拒絕
+        future_search = make_search_output(case, case["expected_page_groups"][0], doc_date="2026-11-21")
+        ans_doc = make_answer_doc(key_doc, [make_answer_row(case, future_search)])
+        bundle_p = self._write_json("future_search.json", make_search_bundle(key_doc, {case["case_id"]: future_search}))
+        with self.assertRaises(RelayError) as ctx:
+            scoring.load_search_outputs(bundle_p, key_doc, ans_doc)
+        self.assertEqual(ctx.exception.code, "search_future_doc")
+
+        # 檢索輸出指紋不符 -> 拒絕
+        good_search = make_search_output(case, case["expected_page_groups"][0], doc_date="2026-11-20")
+        bad_fp_ans = make_answer_doc(key_doc, [
+            {
+                "case_id": case["case_id"],
+                "status": "supports",
+                "citations": [],
+                "search_output_sha256": sha256(b"tampered"),
+            }
+        ])
+        good_bundle_p = self._write_json("good_search.json", make_search_bundle(key_doc, {case["case_id"]: good_search}))
+        with self.assertRaises(RelayError) as ctx:
+            scoring.load_search_outputs(good_bundle_p, key_doc, bad_fp_ans)
+        self.assertEqual(ctx.exception.code, "search_fingerprint_mismatch")
+
+        # 索引指紋不符 -> 拒絕
+        wrong_idx_ans = make_answer_doc(key_doc, [make_answer_row(case, good_search)], index_sha=sha256(b"other-idx"))
+        with self.assertRaises(RelayError) as ctx:
+            scoring.load_search_outputs(good_bundle_p, key_doc, wrong_idx_ans)
+        self.assertEqual(ctx.exception.code, "index_fingerprint_mismatch")
+
+        # Salt 太短（< 32 bytes）-> 拒絕
+        short_salt_key = build_key([case], cutoff="2026-11-20", salt="0123456789abcdef" * 2)
+        with self.assertRaises(RelayError) as ctx:
+            scoring.validate_key(short_salt_key)
+        self.assertEqual(ctx.exception.code, "key_invalid_salt")
+
+        # 目錄模式 + doc_manifest 對照 original_sha256（不修改原始 search 輸出指紋）
+        search_no_orig = make_search_output(case, case["expected_page_groups"][0], doc_date="2026-11-20")
+        doc_id = search_no_orig["results"][0]["doc_id"]
+        orig_sha = search_no_orig["results"][0].pop("original_sha256")
+        sdir = self.tmp / "search_dir"
+        sdir.mkdir()
+        (sdir / f"{case['case_id']}.json").write_text(jsjson.pretty(search_no_orig), encoding="utf-8")
+        manifest_p = self._write_json("doc_manifest.json", {doc_id: orig_sha})
+        ans_dir_mode = make_answer_doc(key_doc, [make_answer_row(case, search_no_orig)])
+        loaded = scoring.load_search_outputs(sdir, key_doc, ans_dir_mode, doc_manifest_path=manifest_p)
+        self.assertEqual(loaded[case["case_id"]]["results"][0]["original_sha256"], orig_sha)
+        self.assertEqual(len(q_doc["questions"]), 1)
+
+    def test_compare_rejects_different_questions(self):
+        cases = [make_case(800 + i, set_name="new", kind="stated", pages=[1]) for i in range(30)]
+        key_doc = build_key(cases)
+        raw_search = {c["case_id"]: make_search_output(c, c["expected_page_groups"][0]) for c in cases}
+        ans_full = make_answer_doc(key_doc, [make_answer_row(c, raw_search[c["case_id"]]) for c in cases])
+        ans_subset = make_answer_doc(key_doc, [make_answer_row(c, raw_search[c["case_id"]]) for c in cases[:-1]])
+
+        with self.assertRaises(RelayError) as ctx:
+            scoring.compare_runs(key_doc, ans_full, ans_subset)
+        self.assertEqual(ctx.exception.code, "compare_different_questions")
+
+        # compare CLI：30 題同題回 0，29 題同題回 5
+        kp = self._write_json("cmp_key.json", key_doc)
+        ap_full = self._write_json("cmp_a.json", ans_full)
+        bp_full = self._write_json("cmp_b.json", ans_full)
+        proc_30 = run_cli("compare", "--key", str(kp), "--baseline-answers", str(ap_full), "--candidate-answers", str(bp_full))
+        self.assertEqual(proc_30.returncode, 0)
+        self.assertTrue(json.loads(proc_30.stdout)["sets"]["new"]["comparable"])
+
+        cases_29 = cases[:29]
+        key_29 = build_key(cases_29)
+        ans_29 = make_answer_doc(key_29, [make_answer_row(c, raw_search[c["case_id"]]) for c in cases_29])
+        kp29 = self._write_json("cmp_key29.json", key_29)
+        ap29 = self._write_json("cmp_a29.json", ans_29)
+        proc_29 = run_cli("compare", "--key", str(kp29), "--baseline-answers", str(ap29), "--candidate-answers", str(ap29))
+        self.assertEqual(proc_29.returncode, 5)
+        self.assertFalse(json.loads(proc_29.stdout)["sets"]["new"]["comparable"])
+
+    def test_regression_fixtures_and_builder_check(self):
+        proc = subprocess.run(
+            [sys.executable, str(REGRESSION_DIR / "build_regression.py"), "--check"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+
+        rs55_key = scoring.read_strict_json(REGRESSION_DIR / "rs55-key.json")
+        rs55_q = scoring.read_strict_json(REGRESSION_DIR / "rs55-questions.json")
+        scoring.validate_question_key_pair(rs55_q, rs55_key)
+        self.assertEqual(len(rs55_key["cases"]), 16)
+        by_ref55 = {c["provenance"]["source_ref"]: c for c in rs55_key["cases"]}
+        # 更正後頁碼：2344 缺為 p.21, 29, 30（不是 24）；1560 轉為 p.9, 12（不是 13）
+        self.assertEqual([r["page_number"] for r in by_ref55["4/2344/factors/缺"]["expected_page_groups"][0]], [21, 29, 30])
+        self.assertEqual([r["page_number"] for r in by_ref55["9/1560/factors/轉"]["expected_page_groups"][0]], [9, 12])
+        # 非簡報來源標 source_not_on_hand，不進檢索分母
+        not_on_hand = [c for c in rs55_key["cases"] if c["retrieval_status"] == "source_not_on_hand"]
+        self.assertEqual(len(not_on_hand), 6)
+
+        # 用空的檢索束跑 score，確認 6 筆非簡報被排除於檢索分母外
+        empty_ans_55 = make_answer_doc(rs55_key, [])
+        empty_search_55 = scoring.load_search_outputs(
+            self._write_json("rs55_s.json", make_search_bundle(rs55_key, {})),
+            rs55_key,
+            empty_ans_55,
+        )
+        sum55, _ = scoring.score_quiz(rs55_key, empty_ans_55, questions_doc=rs55_q, search_outputs=empty_search_55, top_k=5)
+        self.assertEqual(sum55["sets"]["regression"]["retrieval_miss"]["denominator"], 10)
+        self.assertEqual(sum55["sets"]["regression"]["retrieval_miss"]["excluded_source_not_on_hand"], 6)
+
+        rs52_key = scoring.read_strict_json(REGRESSION_DIR / "rs52-key.json")
+        rs52_q = scoring.read_strict_json(REGRESSION_DIR / "rs52-questions.json")
+        scoring.validate_question_key_pair(rs52_q, rs52_key)
+        self.assertEqual(len(rs52_key["cases"]), 5)
+        self.assertEqual(sum(1 for c in rs52_key["cases"] if c["expected_status"] == "supports"), 3)
+        self.assertEqual(sum(1 for c in rs52_key["cases"] if c["expected_status"] == "weakens"), 2)
+
+    def test_schemas_valid_and_strict(self):
+        expected = (
+            "quiz-question-v1.schema.json",
+            "quiz-key-v1.schema.json",
+            "quiz-answer-v1.schema.json",
+            "quiz-thresholds-v1.schema.json",
+        )
+        for name in expected:
+            doc = jsjson.loads((SCHEMA_DIR / name).read_bytes())
+            self.assertEqual(doc.get("additionalProperties"), False, name)
+            self.assertIn("$id", doc)
+
+
+if __name__ == "__main__":
+    unittest.main()

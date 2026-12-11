@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "relay-quiz-thresholds/v1",
+  "description": "RAG 第 3 項外部及格線設定格式。由本人制定、以參數傳入，不得寫死在程式內。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "approved_by", "approved_at", "sets"],
+  "properties": {
+    "schema": {"const": "relay-quiz-thresholds/v1"},
+    "approved_by": {"type": "string", "minLength": 1},
+    "approved_at": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "sets": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "new": {"$ref": "#/$defs/setThreshold"},
+        "regression": {"$ref": "#/$defs/setThreshold"}
+      }
+    }
+  },
+  "$defs": {
+    "setThreshold": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "min_cases": {"type": "integer", "minimum": 1},
+        "max_retrieval_miss_rate": {"type": "number", "minimum": 0, "maximum": 1},
+        "max_answer_miss_rate": {"type": "number", "minimum": 0, "maximum": 1},
+        "max_forced_answer_rate": {"type": "number", "minimum": 0, "maximum": 1},
+        "max_verbatim_fail_rate": {"type": "number", "minimum": 0, "maximum": 1},
+        "max_retrieval_miss_count": {"type": "integer", "minimum": 0},
+        "max_answer_miss_count": {"type": "integer", "minimum": 0},
+        "max_forced_answer_count": {"type": "integer", "minimum": 0},
+        "max_verbatim_fail_count": {"type": "integer", "minimum": 0},
+        "max_missing_submissions_count": {"type": "integer", "minimum": 0}
+      }
+    }
+  }
+}
