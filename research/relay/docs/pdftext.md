@@ -8,43 +8,40 @@
 
 | 檔案 | 用途 |
 | --- | --- |
-| `research/relay/pdftext/main.swift` | macOS Swift 工具：PDF 驗檔、原件 SHA-256 計算、頁數／尺寸檢查、PDFKit 取字、CoreGraphics 確定性渲染（依 DPI 縮放全畫布）、Vision OCR、內嵌圖片與非白像素統計 |
-| `research/relay/pdftext/make_fixtures.swift` | 測試用合成 PDF 產生器（純文字、整頁圖片、混合、空白、直書、繁中英數混排、加密、超大頁） |
+| `research/relay/pdftext/main.swift` | macOS Swift 工具：PDF 驗檔、原件 SHA-256 計算、頁數／尺寸檢查、PDFKit 取字與註解繪製、CoreGraphics 確定性渲染（依 DPI 縮放全畫布，像素緩衝失敗即報錯）、Vision OCR、XObject／inline／Pattern／深層失敗關閉圖片與非白像素統計 |
+| `research/relay/pdftext/make_fixtures.swift` | 測試用合成 PDF 產生器（純文字、整頁圖片、混合、空白、直書、繁中英數混排、純註解、加密、超大頁） |
 | `research/relay/relaylib/pdftext.py` | Python 標準函式庫模組：Swift 編譯快取、process group 逾時清理、固定規則判定、完整度與指紋檢查、`relay-pdftext/v1` 建構與跨機比對 |
 | `research/relay/extract_text.py` | 獨立 CLI：`extract`、`compare`、`info`（預設不印任何 PDF 原文） |
-| `research/relay/tests/test_pdftext.py` | Linux CI 離線測試（規則、比對、錯誤碼、逾時清行程群組）與 macOS 實機測試 |
+| `research/relay/tests/test_pdftext.py` | Linux CI 離線測試（規則、比對、錯誤碼、逾時清行程群組、獨立預期窮舉不變數）與 macOS 實機測試 |
 
-## 固定規則與常數（`pdftext-rule/v1`）
+## 固定規則與常數（`pdftext-rule/v2`）
 
 門檻寫成全域常數並隨輸出記錄，**絕不依個別公司調整**。圖片辨識信心分數（`confidence`）只作記錄，**絕不進入規則判定**。
 
 | 常數 | 值 | 意義 |
 | --- | --- | --- |
-| `MIN_TEXT_LAYER_NON_WS_CHARS` | `20` | 內建文字少於此字數時，檢查 OCR 是否補出更多內容 |
-| `MIN_OCR_ADVANTAGE_CHARS` | `10` | 內建文字過短時，OCR 需至少多出此數非空白字元才改採 `image_ocr` |
-| `MAX_GARBLED_RATIO` | `0.15` | 非空白字元中亂碼（`U+FFFD` 或控制／未定義／私用／代理字元）比例超過此值，且 OCR 覆蓋率達標時改採 OCR |
-| `MIN_CHARS_FOR_GARBLED_CHECK` | `5` | 至少達此字數才套用亂碼比例檢查 |
-| `MIXED_IMAGE_OCR_ONLY_CHARS` | `6` | 頁內含內嵌圖片且 OCR 多出至少此字數時標 `mixed` |
-| `MIXED_VECTOR_OCR_ONLY_CHARS` | `15` | 無內嵌圖片（例如文字轉曲）時，OCR 多出至少此字數且比例達標即標 `mixed` |
-| `MIXED_VECTOR_OCR_ONLY_RATIO` | `0.20` | 無內嵌圖片標 `mixed` 之最小 OCR 多出比例 |
+| `MIN_TEXT_LAYER_NON_WS_CHARS` | `20` | 內建文字少於此字數一律不可標 `text_layer`（列入 `text_layer_short`） |
+| `MAX_GARBLED_CHARS` | `0` | 內建文字或圖片辨識任一邊只要出現 `1` 個亂碼字（`U+FFFD` 或控制／未定義／私用／代理字元）即列為疑慮 |
+| `MIXED_OCR_ONLY_CHARS` | `6` | 不論頁內是否偵測到內嵌圖片，只要 OCR 多出至少此非空白字數一律列入 `ocr_surplus`（不再要求比例達標） |
 | `MIN_LINES_FOR_FRAGMENTED_CHECK` | `8` | 至少達此行數才檢查直書／拆字單字行比例 |
 | `MAX_SINGLE_CHAR_LINE_RATIO` | `0.70` | 單一字元行比例超過此值視為斷行錯序，若 OCR 正常且覆蓋率達標則改採 `image_ocr` |
-| `MIN_OCR_COVERAGE_RATIO` | `0.50` | 亂碼或直書斷行替換時，OCR 非空白字元數至少須達 `text_layer` 之此比例 |
+| `MIN_OCR_COVERAGE_RATIO` | `0.50` | 有內建文字時，OCR 非空白字元數至少須達 `text_layer` 之此比例 |
+| `MIN_OCR_CORROBORATION_RATIO` | `0.70` | 雙層字元互相印證率（NFKC 重疊字元 / 內建非空白字元）至少須達此比例 |
 
-### 每頁單次判定原則（無提前 return）
+### 每頁單次判定原則（兩份文字互相印證，無提前 return）
 
-`select_page_source` 先一次算完全部訊號（內建文字量、亂碼比例、直書單字斷行、內嵌圖片數、非白像素、OCR 覆蓋率、OCR 多出字元、OCR 斷行），中間不作任何提前 return：
+`select_page_source` 先一次算完全部訊號（內建文字量、內建與 OCR 亂碼數、直書單字斷行、XObject／inline／Pattern／逾上限圖片與不確定旗標、註解數、非白像素 `non_white_pixels`（必填）、OCR 覆蓋率、雙層互相印證率、NFKC 有序數字比對、OCR 多出字元、OCR 斷行），中間不作任何提前 return：
 
-1. **真正空白頁**：`text_layer`、`image_ocr`、內嵌圖片、`non_white_pixels` 四者皆為空／零 → `page_kind = "blank"`、`text_source = "text_layer"`（`blank_page_both_empty`）。
-2. **完全乾淨頁**：僅當全部訊號均通過（內建文字達 `20` 字、無亂碼、無單字斷行、無內嵌圖片、無向量／圖片 OCR 多出、OCR 覆蓋率 `>= 0.50` 且 OCR 本身未單字碎裂）才標為 `page_kind = "text_layer"`、`text_source = "text_layer"`（`text_layer_sufficient`）。
-3. **其餘任何疑慮或互相矛盾組合**：一律標為 `page_kind = "mixed"` 或 `"image_ocr"`，對外 `text_source` 一律取較不可信的 `"image_ocr"`，並**同時保留 `text_layer` 與 `image_ocr` 兩份完整文字**；內部的 `adopted_layer` 另記 `page_text` 實際採用哪一份（例如直書斷行或亂碼但 OCR 為空／覆蓋率不足且無多出圖文字時，不拿殘缺 OCR 蓋掉內建文字，但對外 `text_source` 仍標 `"image_ocr"`）。
+1. **真正空白頁**：`text_layer`、`image_ocr`、內嵌／不確定圖片、`annotation_count`、`non_white_pixels` 五者皆為空／零 → `page_kind = "blank"`、`text_source = "text_layer"`（`blank_page_both_empty`）。僅有註解文字（`annotation_count > 0`）之頁面不可標 `blank`。
+2. **兩份文字互相印證且完全乾淨頁**：僅當全部訊號均通過（內建文字與 OCR 皆達門檻且均為 `0` 亂碼、無單字斷行、無內嵌或未定圖片、無註解、`non_white_pixels > 0`、無 OCR 多出 `>= 6` 字、OCR 覆蓋率 `>= 0.50`、雙層互相印證率 `>= 0.70`、兩份文字經 NFKC 與減號正規化後之數字序列（含負號、千分位、小數點、百分比、出現順序，雙向一致）完全相同、且 `suspect_signals` 為空）才標為 `page_kind = "text_layer"`、`text_source = "text_layer"`（`text_layer_sufficient`）。
+3. **其餘任何疑慮或互相矛盾組合**：包含有文字卻全白（`visual_blank_with_content`）、圖片偵測不確定（`image_detection_uncertain`）、任一邊亂碼或數字對調／不符，一律標為 `page_kind = "mixed"` 或 `"image_ocr"`，對外 `text_source` 一律取較不可信的 `"image_ocr"`，並**同時保留 `text_layer` 與 `image_ocr` 兩份完整文字**；內部 `adopted_layer` 另記 `page_text` 實際取哪一層，供稽核但不可作為已驗證依據。
 
-註：多出字元數（`ocr_surplus`）以 NFKC 正規化後的多重字元集合差集計算，避免雙欄排版順序差異把純文字頁誤判成 `mixed`。
+註：多出字元數（`ocr_surplus`）以 NFKC 正規化後的多重字元集合差集計算；`numbers_match` 則保留數字序列順序，確保如 `45.8%` 與 `54.8%` 或前後順序對調必能分出差異。
 
 ## 輸出格式（`relay-pdftext/v1`）
 
 - 頂層欄位：`schema`、`source`（`filename`、`sha256`、`bytes`）、`page_count`、`document_fingerprint`、`environment`（`tool_version`、`python_module_version`、`macos_version`、`macos_build`、`arch`、`vision_revision`、`vision_languages`、`dpi`）、`rule_version`、`rule_thresholds`、`confidence_note`、`summary`、`pages`。
-- 每頁欄位：`page_number`（嚴格 `1..page_count`，缺頁或跳號整份失敗）、`page_kind`、`text_source`、`adopted_layer`、`selection_reason`、`page_text`、`page_text_sha256`、`page_fingerprint`、`text_layer`（含 `text`、`sha256`、`char_count`、`non_ws_char_count`、`garbled_ratio`）、`image_ocr`（含 `text`、`sha256`、`line_count`、`confidence`、`lines`）、`embedded_image_count`、`page_size_pt`、`render_size_px`、`rotation`、`selection_metrics`（含 `signals` 與 `suspect_signals`）。
+- 每頁欄位：`page_number`（嚴格 `1..page_count`，缺頁或跳號整份失敗）、`page_kind`、`text_source`、`adopted_layer`、`selection_reason`、`page_text`、`page_text_sha256`、`page_fingerprint`（納入 `selection_metrics` 以防指標與訊號遭竄改）、`text_layer`（含 `text`、`sha256`、`char_count`、`non_ws_char_count`、`garbled_ratio`）、`image_ocr`（含 `text`、`sha256`、`line_count`、`confidence`、`lines`）、`embedded_image_count`、`image_detection_uncertain`、`annotation_count`、`page_size_pt`、`render_size_px`、`rotation`、`selection_metrics`（含 `signals` 與 `suspect_signals`）。
 
 ## 比對模式（`relay-pdftext-compare/v1`）
 

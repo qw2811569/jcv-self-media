@@ -25,20 +25,21 @@ from .common import RelayError, sha256, well_formed, write_atomic
 
 SCHEMA = "relay-pdftext/v1"
 COMPARE_SCHEMA = "relay-pdftext-compare/v1"
-RULE_VERSION = "pdftext-rule/v1"
-PYTHON_MODULE_VERSION = "relay-pdftext-py/1.0.0"
+RULE_VERSION = "pdftext-rule/v2"
+PYTHON_MODULE_VERSION = "relay-pdftext-py/1.1.0"
 
 # 固定規則門檻常數（不得依個別公司調整）
 MIN_TEXT_LAYER_NON_WS_CHARS = 20
-MIN_OCR_ADVANTAGE_CHARS = 10
-MAX_GARBLED_RATIO = 0.15
-MIN_CHARS_FOR_GARBLED_CHECK = 5
-MIXED_IMAGE_OCR_ONLY_CHARS = 6
-MIXED_VECTOR_OCR_ONLY_CHARS = 15
-MIXED_VECTOR_OCR_ONLY_RATIO = 0.20
+MAX_GARBLED_CHARS = 0
+MIXED_OCR_ONLY_CHARS = 6
 MIN_LINES_FOR_FRAGMENTED_CHECK = 8
 MAX_SINGLE_CHAR_LINE_RATIO = 0.70
 MIN_OCR_COVERAGE_RATIO = 0.50
+MIN_OCR_CORROBORATION_RATIO = 0.70
+
+NUMBER_TOKEN_RE = re.compile(
+    r"(?:(?<!\d)-)?(?:(?:\d{1,3}(?:,\d{3})+(?!\d)|\d+)(?:\.\d+)?|\.\d+)%?"
+)
 
 DEFAULT_DPI = 200
 MIN_DPI = 72
@@ -87,16 +88,19 @@ def rule_thresholds():
     return {
         "rule_version": RULE_VERSION,
         "min_text_layer_non_ws_chars": MIN_TEXT_LAYER_NON_WS_CHARS,
-        "min_ocr_advantage_chars": MIN_OCR_ADVANTAGE_CHARS,
-        "max_garbled_ratio": MAX_GARBLED_RATIO,
-        "min_chars_for_garbled_check": MIN_CHARS_FOR_GARBLED_CHECK,
-        "mixed_image_ocr_only_chars": MIXED_IMAGE_OCR_ONLY_CHARS,
-        "mixed_vector_ocr_only_chars": MIXED_VECTOR_OCR_ONLY_CHARS,
-        "mixed_vector_ocr_only_ratio": MIXED_VECTOR_OCR_ONLY_RATIO,
+        "max_garbled_chars": MAX_GARBLED_CHARS,
+        "mixed_ocr_only_chars": MIXED_OCR_ONLY_CHARS,
         "min_lines_for_fragmented_check": MIN_LINES_FOR_FRAGMENTED_CHECK,
         "max_single_char_line_ratio": MAX_SINGLE_CHAR_LINE_RATIO,
         "min_ocr_coverage_ratio": MIN_OCR_COVERAGE_RATIO,
+        "min_ocr_corroboration_ratio": MIN_OCR_CORROBORATION_RATIO,
     }
+
+
+def extract_number_tokens(text):
+    """NFKC 正規化後依出現順序擷取數字記號（含負號、千分位、小數點、百分比）。"""
+    norm = unicodedata.normalize("NFKC", text).replace("\u2212", "-")
+    return NUMBER_TOKEN_RE.findall(norm)
 
 
 def normalize_newlines(text):
@@ -147,8 +151,16 @@ def single_char_line_ratio(text):
     return round(single / len(non_blank), 6), single, len(non_blank)
 
 
-def select_page_source(text_layer_text, image_ocr_text, *, embedded_image_count=0, non_white_pixels=0):
-    """先計算全部訊號再單次判定（無任何提前 return），只有全部訊號乾淨才標 text_layer。
+def select_page_source(
+    text_layer_text,
+    image_ocr_text,
+    *,
+    embedded_image_count=0,
+    non_white_pixels,
+    annotation_count=0,
+    image_detection_uncertain=False,
+):
+    """先計算全部訊號再單次判定（無任何提前 return），只有兩份文字互相印證且全部訊號乾淨才標 text_layer。
 
     任何單一訊號有疑慮或矛盾，對外一律標為 mixed 或 image_ocr（text_source="image_ocr"），
     同時完整保留 text_layer 與 image_ocr 兩份文字；信心分數絕不進入此函式。
@@ -157,6 +169,10 @@ def select_page_source(text_layer_text, image_ocr_text, *, embedded_image_count=
         raise RelayError("pdf_bad_embedded_image_count")
     if type(non_white_pixels) is not int or non_white_pixels < 0:
         raise RelayError("pdf_raw_invalid", "non_white_pixels")
+    if type(annotation_count) is not int or annotation_count < 0:
+        raise RelayError("pdf_raw_invalid", "annotation_count")
+    if type(image_detection_uncertain) is not bool:
+        raise RelayError("pdf_raw_invalid", "image_detection_uncertain")
 
     tl = normalize_newlines(text_layer_text)
     ocr = normalize_newlines(image_ocr_text)
@@ -164,33 +180,37 @@ def select_page_source(text_layer_text, image_ocr_text, *, embedded_image_count=
     ocr_ratio, ocr_bad, ocr_non_ws = garbled_ratio(ocr)
     tl_frag_ratio, _tl_frag_lines, tl_lines = single_char_line_ratio(tl)
     ocr_frag_ratio, _ocr_frag_lines, ocr_lines = single_char_line_ratio(ocr)
+    tl_norm = _norm_char_bag(tl)
+    ocr_norm = _norm_char_bag(ocr)
     surplus_chars, surplus_ratio = ocr_surplus(tl, ocr)
+    ocr_overlap_chars = sum((Counter(tl_norm) & Counter(ocr_norm)).values()) if (tl_norm and ocr_norm) else 0
     ocr_coverage_ratio = round(ocr_non_ws / tl_non_ws, 6) if tl_non_ws > 0 else 0.0
+    ocr_corroboration_ratio = round(ocr_overlap_chars / len(tl_norm), 6) if tl_norm else 0.0
+    tl_numbers = extract_number_tokens(tl)
+    ocr_numbers = extract_number_tokens(ocr)
+    numbers_match = (tl_numbers == ocr_numbers)
 
     # 1. 先一次算完全部訊號，中間絕不 return
     has_text_layer = tl_non_ws > 0
     has_image_ocr = ocr_non_ws > 0
     text_layer_sufficient_length = tl_non_ws >= MIN_TEXT_LAYER_NON_WS_CHARS
-    text_layer_garbled = tl_non_ws >= MIN_CHARS_FOR_GARBLED_CHECK and tl_ratio > MAX_GARBLED_RATIO
+    text_layer_garbled = tl_bad > MAX_GARBLED_CHARS
+    image_ocr_garbled = ocr_bad > MAX_GARBLED_CHARS
     text_layer_fragmented = (
         tl_lines >= MIN_LINES_FOR_FRAGMENTED_CHECK
         and tl_frag_ratio > MAX_SINGLE_CHAR_LINE_RATIO
     )
-    has_embedded_image = embedded_image_count > 0
+    has_embedded_image = (embedded_image_count > 0) or image_detection_uncertain
+    has_annotations = annotation_count > 0
     is_visually_non_blank = non_white_pixels > 0
-    ocr_has_image_surplus = has_embedded_image and surplus_chars >= MIXED_IMAGE_OCR_ONLY_CHARS
-    ocr_has_vector_surplus = (
-        (not has_embedded_image)
-        and surplus_chars >= MIXED_VECTOR_OCR_ONLY_CHARS
-        and surplus_ratio >= MIXED_VECTOR_OCR_ONLY_RATIO
+    visual_blank_with_content = (not is_visually_non_blank) and (
+        has_text_layer or has_image_ocr or has_embedded_image or has_annotations
     )
-    ocr_has_short_gain = (
-        has_text_layer
-        and (not text_layer_sufficient_length)
-        and surplus_chars >= MIN_OCR_ADVANTAGE_CHARS
-        and ocr_non_ws > tl_non_ws
-    )
+    ocr_has_surplus = surplus_chars >= MIXED_OCR_ONLY_CHARS
     ocr_coverage_sufficient = has_image_ocr and (tl_non_ws == 0 or ocr_coverage_ratio >= MIN_OCR_COVERAGE_RATIO)
+    ocr_corroboration_sufficient = has_image_ocr and (
+        len(tl_norm) == 0 or ocr_corroboration_ratio >= MIN_OCR_CORROBORATION_RATIO
+    )
     ocr_non_fragmented = has_image_ocr and (
         ocr_lines < MIN_LINES_FOR_FRAGMENTED_CHECK or ocr_frag_ratio <= MAX_SINGLE_CHAR_LINE_RATIO
     )
@@ -200,57 +220,77 @@ def select_page_source(text_layer_text, image_ocr_text, *, embedded_image_count=
         "has_image_ocr": has_image_ocr,
         "text_layer_sufficient_length": text_layer_sufficient_length,
         "text_layer_garbled": text_layer_garbled,
+        "image_ocr_garbled": image_ocr_garbled,
         "text_layer_fragmented": text_layer_fragmented,
         "has_embedded_image": has_embedded_image,
+        "image_detection_uncertain": image_detection_uncertain,
+        "has_annotations": has_annotations,
         "is_visually_non_blank": is_visually_non_blank,
-        "ocr_has_image_surplus": ocr_has_image_surplus,
-        "ocr_has_vector_surplus": ocr_has_vector_surplus,
-        "ocr_has_short_gain": ocr_has_short_gain,
+        "visual_blank_with_content": visual_blank_with_content,
+        "ocr_has_surplus": ocr_has_surplus,
         "ocr_coverage_sufficient": ocr_coverage_sufficient,
+        "ocr_corroboration_sufficient": ocr_corroboration_sufficient,
         "ocr_non_fragmented": ocr_non_fragmented,
+        "numbers_match": numbers_match,
     }
 
     suspect_signals = []
-    if not has_text_layer and (has_image_ocr or has_embedded_image or is_visually_non_blank):
+    if not has_text_layer and (has_image_ocr or has_embedded_image or has_annotations or is_visually_non_blank):
         suspect_signals.append("text_layer_empty")
     if has_text_layer and not text_layer_sufficient_length:
         suspect_signals.append("text_layer_short")
     if text_layer_garbled:
         suspect_signals.append("text_layer_garbled")
+    if image_ocr_garbled:
+        suspect_signals.append("image_ocr_garbled")
     if text_layer_fragmented:
         suspect_signals.append("text_layer_fragmented")
     if has_embedded_image:
         suspect_signals.append("embedded_image_present")
-    if ocr_has_image_surplus:
-        suspect_signals.append("ocr_image_surplus")
-    if ocr_has_vector_surplus:
-        suspect_signals.append("ocr_vector_surplus")
-    if ocr_has_short_gain:
-        suspect_signals.append("ocr_short_gain")
+    if image_detection_uncertain:
+        suspect_signals.append("image_detection_uncertain")
+    if has_annotations:
+        suspect_signals.append("annotations_present")
+    if visual_blank_with_content:
+        suspect_signals.append("visual_blank_with_content")
+    if ocr_has_surplus:
+        suspect_signals.append("ocr_surplus")
     if has_text_layer and not ocr_coverage_sufficient:
         suspect_signals.append("ocr_coverage_insufficient")
+    if has_text_layer and not ocr_corroboration_sufficient:
+        suspect_signals.append("ocr_corroboration_insufficient")
     if has_image_ocr and not ocr_non_fragmented:
         suspect_signals.append("ocr_fragmented")
-    if not has_image_ocr and (has_embedded_image or is_visually_non_blank):
+    if not has_image_ocr and (has_embedded_image or has_annotations or is_visually_non_blank):
         suspect_signals.append("ocr_empty_on_non_blank")
+    if (has_text_layer or has_image_ocr) and not numbers_match:
+        suspect_signals.append("numbers_mismatch")
 
     is_truly_blank = (
         (not has_text_layer)
         and (not has_image_ocr)
         and (not has_embedded_image)
+        and (not has_annotations)
         and (not is_visually_non_blank)
     )
     all_signals_clean_text_layer = (
         has_text_layer
+        and has_image_ocr
         and text_layer_sufficient_length
         and (not text_layer_garbled)
+        and (not image_ocr_garbled)
         and (not text_layer_fragmented)
         and (not has_embedded_image)
-        and (not ocr_has_image_surplus)
-        and (not ocr_has_vector_surplus)
-        and (not ocr_has_short_gain)
+        and (not image_detection_uncertain)
+        and (not has_annotations)
+        and is_visually_non_blank
+        and (not visual_blank_with_content)
+        and (not ocr_has_surplus)
         and ocr_coverage_sufficient
+        and ocr_corroboration_sufficient
         and ocr_non_fragmented
+        and numbers_match
+        and (not suspect_signals)
     )
 
     metrics = {
@@ -265,7 +305,13 @@ def select_page_source(text_layer_text, image_ocr_text, *, embedded_image_count=
         "ocr_surplus_chars": surplus_chars,
         "ocr_surplus_ratio": surplus_ratio,
         "ocr_coverage_ratio": ocr_coverage_ratio,
+        "ocr_corroboration_ratio": ocr_corroboration_ratio,
+        "text_layer_number_count": len(tl_numbers),
+        "image_ocr_number_count": len(ocr_numbers),
+        "numbers_match": numbers_match,
         "embedded_image_count": embedded_image_count,
+        "image_detection_uncertain": image_detection_uncertain,
+        "annotation_count": annotation_count,
         "non_white_pixels": non_white_pixels,
         "signals": signals,
         "suspect_signals": suspect_signals,
@@ -287,31 +333,42 @@ def select_page_source(text_layer_text, image_ocr_text, *, embedded_image_count=
     else:
         # 任何訊號有疑慮或矛盾，對外一律標為不可信的 image_ocr（page_kind 為 mixed 或 image_ocr）。
         text_source = "image_ocr"
-        use_ocr_text = (
-            (not has_text_layer)
-            or ocr_has_image_surplus
-            or ocr_has_vector_surplus
-            or ocr_has_short_gain
-            or (text_layer_garbled and ocr_coverage_sufficient)
-            or (text_layer_fragmented and ocr_non_fragmented and ocr_coverage_sufficient)
+        use_ocr_text = (not has_text_layer) or (
+            (not image_ocr_garbled)
+            and (
+                ocr_has_surplus
+                or (text_layer_garbled and ocr_coverage_sufficient)
+                or (text_layer_fragmented and ocr_non_fragmented and ocr_coverage_sufficient)
+            )
         )
         adopted_layer = "image_ocr" if use_ocr_text else "text_layer"
         page_text = ocr if use_ocr_text else tl
 
         is_mixed_context = has_text_layer and (
             has_embedded_image
-            or ((not text_layer_garbled) and ocr_has_vector_surplus)
-            or (text_layer_sufficient_length and (not text_layer_garbled) and (not text_layer_fragmented))
+            or has_annotations
+            or (
+                is_visually_non_blank
+                and text_layer_sufficient_length
+                and (not text_layer_garbled)
+                and ((not text_layer_fragmented) or ocr_has_surplus)
+            )
         )
         page_kind = "mixed" if is_mixed_context else "image_ocr"
 
         if not has_text_layer:
             if has_image_ocr:
                 selection_reason = "text_layer_empty_use_ocr"
+            elif image_detection_uncertain:
+                selection_reason = "image_detection_uncertain_ocr_empty"
             elif has_embedded_image:
                 selection_reason = "image_present_ocr_empty"
+            elif has_annotations:
+                selection_reason = "annotation_present_ocr_empty"
             else:
                 selection_reason = "non_blank_page_ocr_empty"
+        elif visual_blank_with_content:
+            selection_reason = "visual_blank_with_content"
         elif text_layer_garbled:
             if use_ocr_text:
                 if is_mixed_context and not ocr_coverage_sufficient:
@@ -322,6 +379,8 @@ def select_page_source(text_layer_text, image_ocr_text, *, embedded_image_count=
                     selection_reason = "text_layer_garbled_use_ocr"
             elif not has_image_ocr:
                 selection_reason = "text_layer_garbled_ocr_empty"
+            elif image_ocr_garbled:
+                selection_reason = "both_layers_garbled"
             else:
                 selection_reason = "text_layer_garbled_ocr_insufficient"
         elif text_layer_fragmented:
@@ -334,18 +393,33 @@ def select_page_source(text_layer_text, image_ocr_text, *, embedded_image_count=
                     selection_reason = "text_layer_fragmented_use_ocr"
             elif not has_image_ocr:
                 selection_reason = "text_layer_fragmented_ocr_empty"
+            elif image_ocr_garbled:
+                selection_reason = "text_layer_fragmented_ocr_garbled"
             else:
                 selection_reason = "text_layer_fragmented_ocr_insufficient"
-        elif ocr_has_image_surplus:
-            selection_reason = "mixed_text_and_image_ocr"
-        elif ocr_has_vector_surplus:
-            selection_reason = "mixed_text_and_vector_ocr"
+        elif image_ocr_garbled:
+            selection_reason = "mixed_ocr_garbled" if is_mixed_context else "ocr_garbled_untrusted"
+        elif ocr_has_surplus:
+            if has_embedded_image:
+                selection_reason = "mixed_text_and_image_ocr"
+            elif is_mixed_context:
+                selection_reason = "mixed_text_and_vector_ocr"
+            else:
+                selection_reason = "text_layer_too_short_use_ocr"
+        elif image_detection_uncertain:
+            selection_reason = "mixed_image_detection_uncertain" if is_mixed_context else "image_detection_uncertain"
         elif has_embedded_image:
             selection_reason = "mixed_image_present_ocr_empty" if not has_image_ocr else "mixed_image_present_no_ocr_surplus"
+        elif has_annotations:
+            selection_reason = "mixed_annotations_present"
         elif not text_layer_sufficient_length:
-            selection_reason = "text_layer_too_short_use_ocr" if ocr_has_short_gain else "text_layer_short_untrusted"
+            selection_reason = "text_layer_short_untrusted"
         elif not ocr_coverage_sufficient:
             selection_reason = "mixed_text_ocr_empty" if not has_image_ocr else "mixed_text_ocr_coverage_insufficient"
+        elif not ocr_corroboration_sufficient:
+            selection_reason = "mixed_ocr_corroboration_insufficient"
+        elif not numbers_match:
+            selection_reason = "mixed_numbers_mismatch"
         else:
             selection_reason = "mixed_text_ocr_fragmented"
 
@@ -640,12 +714,24 @@ def build_document_from_raw(raw, source_info, *, dpi=DEFAULT_DPI):
         non_white_pixels = item["non_white_pixels"]
         if type(non_white_pixels) is not int or non_white_pixels < 0:
             raise RelayError("pdf_raw_invalid", f"page_{page_num}_non_white_pixels")
+        if "annotation_count" not in item:
+            raise RelayError("pdf_raw_invalid", f"page_{page_num}_annotation_count")
+        annotation_count = item["annotation_count"]
+        if type(annotation_count) is not int or annotation_count < 0:
+            raise RelayError("pdf_raw_invalid", f"page_{page_num}_annotation_count")
+        if "image_detection_uncertain" not in item:
+            raise RelayError("pdf_raw_invalid", f"page_{page_num}_image_detection_uncertain")
+        image_detection_uncertain = item["image_detection_uncertain"]
+        if type(image_detection_uncertain) is not bool:
+            raise RelayError("pdf_raw_invalid", f"page_{page_num}_image_detection_uncertain")
 
         sel = select_page_source(
             native_text,
             ocr_text,
             embedded_image_count=embedded_images,
             non_white_pixels=non_white_pixels,
+            annotation_count=annotation_count,
+            image_detection_uncertain=image_detection_uncertain,
         )
         page_text = sel["page_text"]
         page_text_sha = sha256(page_text)
@@ -661,6 +747,7 @@ def build_document_from_raw(raw, source_info, *, dpi=DEFAULT_DPI):
             "page_text_sha256": page_text_sha,
             "text_layer_sha256": tl_sha,
             "image_ocr_sha256": ocr_sha,
+            "selection_metrics": sel["metrics"],
         })
 
         kind_counts[sel["page_kind"]] += 1
@@ -694,6 +781,8 @@ def build_document_from_raw(raw, source_info, *, dpi=DEFAULT_DPI):
                 "lines": ocr_lines,
             },
             "embedded_image_count": embedded_images,
+            "image_detection_uncertain": image_detection_uncertain,
+            "annotation_count": annotation_count,
             "page_size_pt": page_size_pt,
             "render_size_px": render_size_px,
             "rotation": rotation,
@@ -877,6 +966,9 @@ def redact_document_summary(doc, *, output_path=None):
             "image_ocr_line_count": p["image_ocr"]["line_count"],
             "image_ocr_confidence": p["image_ocr"]["confidence"],
             "embedded_image_count": p["embedded_image_count"],
+            "image_detection_uncertain": p.get("image_detection_uncertain", False),
+            "annotation_count": p.get("annotation_count", 0),
+            "suspect_signals": list(p.get("selection_metrics", {}).get("suspect_signals", [])),
         }
         for p in doc["pages"]
     ]
@@ -949,6 +1041,17 @@ def validate_document(doc):
             raise RelayError("compare_schema_invalid", f"text_layer_invariant_{expected_num}")
         if page_kind == "mixed" and text_source != "image_ocr":
             raise RelayError("compare_schema_invalid", f"mixed_invariant_{expected_num}")
+        if page_kind == "image_ocr" and text_source != "image_ocr":
+            raise RelayError("compare_schema_invalid", f"image_ocr_invariant_{expected_num}")
+        if page_kind == "blank" and (
+            text_source != "text_layer"
+            or adopted_layer != "text_layer"
+            or sel_reason != "blank_page_both_empty"
+        ):
+            raise RelayError("compare_schema_invalid", f"blank_invariant_{expected_num}")
+        sel_metrics = page.get("selection_metrics")
+        if not isinstance(sel_metrics, dict):
+            raise RelayError("compare_schema_invalid", f"selection_metrics_{expected_num}")
         if not isinstance(sel_reason, str) or not sel_reason:
             raise RelayError("compare_schema_invalid", f"selection_reason_{expected_num}")
         pt = page.get("page_text")
@@ -963,7 +1066,7 @@ def validate_document(doc):
             raise RelayError("compare_schema_invalid", f"image_ocr_{expected_num}")
 
         if sel_reason == "blank_page_both_empty":
-            if pt != "" or page_kind != "blank":
+            if pt != "" or page_kind != "blank" or tl["text"].strip() or ocr["text"].strip():
                 raise RelayError("compare_schema_invalid", f"page_text_blank_mismatch_{expected_num}")
         else:
             expected_layer_text = tl["text"] if adopted_layer == "text_layer" else ocr["text"]
@@ -979,6 +1082,7 @@ def validate_document(doc):
             "page_text_sha256": pt_sha,
             "text_layer_sha256": tl["sha256"],
             "image_ocr_sha256": ocr["sha256"],
+            "selection_metrics": sel_metrics,
         })
         if page.get("page_fingerprint") != expected_page_fp:
             raise RelayError("compare_schema_invalid", f"page_fingerprint_{expected_num}")

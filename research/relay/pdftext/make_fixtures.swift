@@ -287,4 +287,27 @@ do {
     }
 }
 
+do {
+    let annotBase = dirURL.appendingPathComponent("_annot_base.pdf")
+    writeSinglePagePDF(url: annotBase, draw: drawBlankPage)
+    guard let doc = PDFDocument(url: annotBase), let page = doc.page(at: 0) else {
+        fail("failed to create annotation base page")
+    }
+    let annot = PDFAnnotation(
+        bounds: CGRect(x: 72, y: 600, width: 420, height: 60),
+        forType: .freeText,
+        withProperties: nil
+    )
+    annot.contents = "僅註解文字測試 2026 毛利率 45.8%"
+    annot.font = NSFont.systemFont(ofSize: 16)
+    annot.fontColor = NSColor.black
+    annot.color = NSColor.clear
+    page.addAnnotation(annot)
+    let annotOut = dirURL.appendingPathComponent("annotation_only.pdf")
+    if !doc.write(to: annotOut) {
+        fail("failed to write annotation_only.pdf")
+    }
+    try? FileManager.default.removeItem(at: annotBase)
+}
+
 print("OK")
