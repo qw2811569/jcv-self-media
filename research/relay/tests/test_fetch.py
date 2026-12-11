@@ -1295,11 +1295,11 @@ class Round2ReviewRegressionTests(FetchTestCase):
 
 
 class Round3ReviewRegressionTests(FetchTestCase):
-    def test_prose_notices_with_slash_or_url_unrecognized_link_and_company_mismatch(self):
-        # 1. 含斜線日期或純網址之說明文字應進 file_notices，不應誤判為無效檔名
+    def test_prose_notices_with_slash_unrecognized_link_and_company_mismatch(self):
+        # 1. 含斜線日期或純中文說明文字應進 file_notices，不應誤判為無效檔名
         rows_notices = (
             conf_row("9901", "測試甲", "115/11/10", "斜線日期說明", "內容檔案於115/11/10會後公告")
-            + conf_row("9901", "測試甲", "115/11/12", "網址說明", "https://ir.example.invalid/events")
+            + conf_row("9901", "測試甲", "115/11/12", "說明文字", "詳見會後公告說明")
         )
         # 2. 無文字亦無檔名之圖片連結應進 invalid_files (deck_link_unrecognized) 且 file_status 為 invalid_filename
         rows_img_link = conf_row("9901", "測試甲", "115/11/15", "圖片連結", "<a href='#'><img src='icon.gif'></a>")
@@ -1374,6 +1374,233 @@ class Round3ReviewRegressionTests(FetchTestCase):
         self.assertEqual(res["exit_code"], fetch.EXIT_OK)
         self.assertEqual(len(srv.requests), 1)
         self.assertEqual(len(res["skipped_resumed"]), 0)
+
+
+class FileCellMatrixTests(FetchTestCase):
+    def test_file_cell_matrix_statuses_result_codes_and_exit_codes(self):
+        """用對照表逐一驗證中文檔案欄所有型態與混合組合的場次狀態、列表結果碼與結束碼。"""
+        pdf_a = make_pdf(b"matrix-pdf-a")
+        pdf_b = make_pdf(b"matrix-pdf-b")
+
+        # (案例名稱, [每個場次的中文檔案格 HTML], 預期各場次 file_status, 預期列表 result_code, 預期 exit_code, 預期抓取 PDF 數)
+        cases = [
+            ("blank_nbsp", ["&nbsp;"], ["none"], "list_ok_no_files", fetch.EXIT_OK, 0),
+            ("blank_wu", ["無"], ["none"], "list_ok_no_files", fetch.EXIT_OK, 0),
+            (
+                "notice_text",
+                ["內容檔案於當日會後公告於公開資訊觀測站"],
+                ["not_uploaded_yet"],
+                "list_ok_no_files",
+                fetch.EXIT_OK,
+                0,
+            ),
+            (
+                "notice_with_roc_date_slash",
+                ["內容檔案於115/11/10會後公告"],
+                ["not_uploaded_yet"],
+                "list_ok_no_files",
+                fetch.EXIT_OK,
+                0,
+            ),
+            (
+                "blank_plus_notice",
+                ["&nbsp;", "內容檔案於當日會後公告於公開資訊觀測站"],
+                ["none", "not_uploaded_yet"],
+                "list_ok_no_files",
+                fetch.EXIT_OK,
+                0,
+            ),
+            (
+                "valid_pdf",
+                [pdf_anchor("990120261110M001.pdf")],
+                ["files_available"],
+                "list_ok_with_files",
+                fetch.EXIT_OK,
+                1,
+            ),
+            (
+                "pptx_only",
+                [pdf_anchor("990120261110M001.pptx")],
+                ["unsupported_format"],
+                "list_ok_unsupported_only",
+                fetch.EXIT_OK,
+                0,
+            ),
+            (
+                "docx_only",
+                [pdf_anchor("990120261110M001.docx")],
+                ["unsupported_format"],
+                "list_ok_unsupported_only",
+                fetch.EXIT_OK,
+                0,
+            ),
+            (
+                "english_pdf_in_zh_cell",
+                [pdf_anchor("990120261110E001.pdf")],
+                ["unsupported_format"],
+                "list_ok_unsupported_only",
+                fetch.EXIT_OK,
+                0,
+            ),
+            (
+                "company_url_text",
+                ["https://ir.example.invalid/events"],
+                ["external_link_only"],
+                "list_ok_external_only",
+                fetch.EXIT_OK,
+                0,
+            ),
+            (
+                "company_url_anchor",
+                ["<a href='https://ir.example.invalid/deck.pdf'>公司簡報</a>"],
+                ["external_link_only"],
+                "list_ok_external_only",
+                fetch.EXIT_OK,
+                0,
+            ),
+            (
+                "bad_filename_format",
+                [pdf_anchor("../evil.pdf")],
+                ["invalid_filename"],
+                "list_all_filenames_invalid",
+                fetch.EXIT_FAILED,
+                0,
+            ),
+            (
+                "bad_extension_txt",
+                [pdf_anchor("990120261110M001.txt")],
+                ["invalid_filename"],
+                "list_all_filenames_invalid",
+                fetch.EXIT_FAILED,
+                0,
+            ),
+            (
+                "other_company_code",
+                [pdf_anchor("990220261110M001.pdf")],
+                ["invalid_filename"],
+                "list_all_filenames_invalid",
+                fetch.EXIT_FAILED,
+                0,
+            ),
+            (
+                "link_without_filename",
+                ["<a href='#'><img src='icon.gif'></a>"],
+                ["invalid_filename"],
+                "list_all_filenames_invalid",
+                fetch.EXIT_FAILED,
+                0,
+            ),
+            (
+                "mix_pdf_and_pptx_same_cell",
+                [pdf_anchor("990120261110M001.pdf") + pdf_anchor("990120261110M002.pptx")],
+                ["files_partial"],
+                "list_ok_partial_files",
+                fetch.EXIT_OK,
+                1,
+            ),
+            (
+                "mix_pdf_and_pptx_two_sessions",
+                [pdf_anchor("990120261110M001.pdf"), pdf_anchor("990120261110M002.pptx")],
+                ["files_available", "unsupported_format"],
+                "list_ok_partial_files",
+                fetch.EXIT_OK,
+                1,
+            ),
+            (
+                "mix_pdf_and_company_url",
+                [pdf_anchor("990120261110M001.pdf"), "<a href='https://ir.example.invalid/decks'>官網</a>"],
+                ["files_available", "external_link_only"],
+                "list_ok_partial_files",
+                fetch.EXIT_OK,
+                1,
+            ),
+            (
+                "mix_pdf_and_bad_filename",
+                [pdf_anchor("990120261110M001.pdf") + pdf_anchor("../evil.pdf")],
+                ["files_partial"],
+                "list_ok_partial_files",
+                fetch.EXIT_FAILED,
+                1,
+            ),
+            (
+                "mix_pptx_and_notice",
+                [pdf_anchor("990120261110M001.pptx"), "內容檔案於當日會後公告於公開資訊觀測站"],
+                ["unsupported_format", "not_uploaded_yet"],
+                "list_ok_unsupported_only",
+                fetch.EXIT_OK,
+                0,
+            ),
+            (
+                "mix_pptx_and_other_company_code",
+                [pdf_anchor("990120261110M001.pptx"), pdf_anchor("990220261110M001.pdf")],
+                ["unsupported_format", "invalid_filename"],
+                "list_all_filenames_invalid",
+                fetch.EXIT_FAILED,
+                0,
+            ),
+            (
+                "mix_pdf_notice_pptx_url_bad_link",
+                [
+                    pdf_anchor("990120261110M001.pdf"),
+                    pdf_anchor("990120261110M002.pdf") + pdf_anchor("990120261110M003.pptx"),
+                    "內容檔案於當日會後公告於公開資訊觀測站",
+                    "https://ir.example.invalid/ir",
+                    "<a href='#'><img src='empty.png'></a>",
+                ],
+                ["files_available", "files_partial", "not_uploaded_yet", "external_link_only", "invalid_filename"],
+                "list_ok_partial_files",
+                fetch.EXIT_FAILED,
+                2,
+            ),
+        ]
+
+        current = {"html": b""}
+
+        def handler(path, _idx):
+            if path.startswith("/mops/web/ajax_t100sb02_1"):
+                return {"status": 200, "body": current["html"]}
+            if path == "/nas/STR/990120261110M001.pdf":
+                return {"status": 200, "body": pdf_a}
+            if path == "/nas/STR/990120261110M002.pdf":
+                return {"status": 200, "body": pdf_b}
+            return {"status": 404, "body": b"unexpected"}
+
+        srv = MockMopsServer(handler)
+        self.addCleanup(srv.close)
+
+        for idx, (name, zh_cells, exp_statuses, exp_list_code, exp_exit, exp_pdfs) in enumerate(cases):
+            with self.subTest(case=name):
+                rows_html = "".join(
+                    conf_row("9901", "測試甲", f"115/11/{10 + i:02d}", f"場次{i}", cell)
+                    for i, cell in enumerate(zh_cells)
+                )
+                current["html"] = make_conference_html(rows_html)
+                case_state = self.tmp / f"matrix-state-{idx}"
+                case_ledger = self.tmp / f"matrix-ledger-{idx}"
+                reqs_before = len(srv.requests)
+                fetcher = fetch.Fetcher(
+                    case_state,
+                    ledger_dir=case_ledger,
+                    transport=fetch.LocalTestTransport("127.0.0.1", srv.port),
+                    now_fn=lambda: FIXED_NOW,
+                    clock_fn=self.fake_clock,
+                    sleep_fn=self.fake_sleep,
+                )
+                res = fetcher.fetch_decks(["9901"], "2026-11", "2026-11")
+                got_statuses = [s["file_status"] for s in res["sessions"]]
+                got_list_code = res["rows"][0]["result_code"]
+                got_exit = res["exit_code"]
+
+                self.assertEqual(got_statuses, exp_statuses)
+                self.assertEqual(got_list_code, exp_list_code)
+                self.assertEqual(got_exit, exp_exit)
+                self.assertEqual(len(srv.requests) - reqs_before, 1 + exp_pdfs)
+
+                # 不變式：只有所有場次皆真的空白或明寫尚未上傳，列表才能回 list_ok_no_files
+                if got_list_code == "list_ok_no_files":
+                    self.assertTrue(all(st in ("none", "not_uploaded_yet") for st in got_statuses))
+                if any(st not in ("none", "not_uploaded_yet", "files_available") for st in got_statuses):
+                    self.assertNotIn(got_list_code, ("list_ok_no_files", "list_ok_with_files"))
 
 
 if __name__ == "__main__":

@@ -117,9 +117,11 @@ _STORAGE_HALT_CODES = frozenset({
 })
 _LIST_OK_CODES = frozenset({
     "list_ok_with_files",
+    "list_ok_partial_files",
     "list_ok_no_files",
     "list_no_sessions",
     "list_ok_unsupported_only",
+    "list_ok_external_only",
 })
 _SUCCESS_CODES = frozenset({"ok", "ok_content_changed"}) | _LIST_OK_CODES
 
@@ -925,33 +927,67 @@ _CJK_OR_SPACE_RE = re.compile(r"[\u4e00-\u9fff\s]")
 _FILE_EXT_END_RE = re.compile(r"\.[A-Za-z0-9]{2,5}\Z")
 
 
+def _classify_external_url(raw_u: str) -> dict | None:
+    """安全分類非 MOPS 外部網址；若為 ALLOWED_HOST 回傳 None。"""
+    try:
+        parsed = urlparse.urlsplit(raw_u)
+        _ = parsed.port
+        if parsed.scheme in ("http", "https") and parsed.hostname:
+            if parsed.hostname == ALLOWED_HOST:
+                return None
+            return {"url": raw_u, "status": "not_fetched_company_site"}
+        return {"url": raw_u, "status": "invalid_external_url"}
+    except ValueError:
+        return {"url": raw_u, "status": "invalid_external_url"}
+
+
 def _extract_chinese_file_candidates(cell: dict) -> dict:
-    """擷取中文檔案格的候選檔名或尚未上傳說明文字。"""
+    """擷取中文檔案格的候選檔名、外部網址與尚未上傳說明文字。"""
     file_candidates: list[tuple[str, str | None]] = []
     notices: list[str] = []
+    external_urls: list[str] = []
     for anchor in cell["anchors"]:
         text_fn = anchor["text"].strip()
+        href = anchor["href"].strip()
         m_oc = _ONCLICK_FILENAME_RE.search(anchor["onclick"])
         oc_fn = m_oc.group(1).strip() if m_oc else ""
-        if text_fn and oc_fn and text_fn != oc_fn:
-            file_candidates.append((oc_fn, "deck_filename_mismatch_attr"))
-        elif oc_fn:
-            file_candidates.append((oc_fn, None))
+        if oc_fn:
+            if text_fn and text_fn != oc_fn:
+                file_candidates.append((oc_fn, "deck_filename_mismatch_attr"))
+            else:
+                file_candidates.append((oc_fn, None))
+        elif href.startswith(("http://", "https://")):
+            ext = _classify_external_url(href)
+            if ext is not None:
+                external_urls.append(href)
+            else:
+                file_candidates.append((text_fn or href, None))
+        elif text_fn.startswith(("http://", "https://")) and not _FILE_EXT_END_RE.search(text_fn):
+            ext = _classify_external_url(text_fn)
+            if ext is not None:
+                external_urls.append(text_fn)
+            else:
+                file_candidates.append((text_fn, None))
         elif text_fn:
             file_candidates.append((text_fn, None))
         else:
-            file_candidates.append((anchor["href"].strip()[:80], "deck_link_unrecognized"))
+            file_candidates.append((href[:80], "deck_link_unrecognized"))
     if not cell["anchors"]:
         raw_text = cell["text"].strip()
         if raw_text and raw_text not in ("無", "-", "--", "N/A"):
-            # 含中文或空白且結尾不是副檔名（例如「內容檔案於115/11/10會後公告」）或純網址說明，一律視為尚未上傳／說明文字
-            is_prose_notice = bool(_CJK_OR_SPACE_RE.search(raw_text) and not _FILE_EXT_END_RE.search(raw_text))
-            is_url_notice = raw_text.startswith(("http://", "https://")) and not _FILE_EXT_END_RE.search(raw_text)
-            if not is_prose_notice and not is_url_notice and _FILENAME_LIKE_RE.search(raw_text):
-                file_candidates.append((raw_text, None))
+            if raw_text.startswith(("http://", "https://")):
+                ext = _classify_external_url(raw_text)
+                if ext is not None:
+                    external_urls.append(raw_text)
+                else:
+                    file_candidates.append((raw_text, None))
             else:
-                notices.append(raw_text)
-    return {"candidates": file_candidates, "notices": notices}
+                is_prose_notice = bool(_CJK_OR_SPACE_RE.search(raw_text) and not _FILE_EXT_END_RE.search(raw_text))
+                if not is_prose_notice and _FILENAME_LIKE_RE.search(raw_text):
+                    file_candidates.append((raw_text, None))
+                else:
+                    notices.append(raw_text)
+    return {"candidates": file_candidates, "notices": notices, "external_urls": external_urls}
 
 
 def _extract_external_urls(cell: dict) -> list[dict]:
@@ -970,17 +1006,9 @@ def _extract_external_urls(cell: dict) -> list[dict]:
         if raw_u in seen:
             continue
         seen.add(raw_u)
-        try:
-            parsed = urlparse.urlsplit(raw_u)
-            _ = parsed.port
-            if parsed.scheme in ("http", "https") and parsed.hostname:
-                if parsed.hostname == ALLOWED_HOST:
-                    continue
-                results.append({"url": raw_u, "status": "not_fetched_company_site"})
-            else:
-                results.append({"url": raw_u, "status": "invalid_external_url"})
-        except ValueError:
-            results.append({"url": raw_u, "status": "invalid_external_url"})
+        classified = _classify_external_url(raw_u)
+        if classified is not None:
+            results.append(classified)
     return results
 
 
@@ -1022,6 +1050,7 @@ def parse_conference_list(raw: bytes, expected_co_id: str, content_type: str | N
                 "valid_files": [],
                 "invalid_files": [],
                 "unsupported_files": [],
+                "external_file_urls": [],
                 "invalid_rows": [],
                 "skipped_other_company_rows": 0,
                 "company_websites": [],
@@ -1046,6 +1075,8 @@ def parse_conference_list(raw: bytes, expected_co_id: str, content_type: str | N
     seen_filenames: set[str] = set()
     invalid_files: list[dict] = []
     unsupported_files: list[dict] = []
+    external_file_urls: list[dict] = []
+    seen_file_ext_urls: set[str] = set()
     invalid_rows: list[dict] = []
     company_websites: list[dict] = []
     seen_ext_urls: set[str] = set()
@@ -1132,6 +1163,19 @@ def parse_conference_list(raw: bytes, expected_co_id: str, content_type: str | N
                 seen_filenames.add(checked["filename"])
                 valid_files.append(file_entry)
 
+        session_external_urls: list[dict] = []
+        for raw_ext_u in extracted["external_urls"]:
+            classified = _classify_external_url(raw_ext_u)
+            if classified is None:
+                continue
+            session_external_urls.append(classified)
+            if raw_ext_u not in seen_file_ext_urls:
+                seen_file_ext_urls.add(raw_ext_u)
+                external_file_urls.append(classified)
+            if raw_ext_u not in seen_ext_urls:
+                seen_ext_urls.add(raw_ext_u)
+                company_websites.append({"co_id": expected_co_id, **classified})
+
         ext_urls: list[str] = []
         for idx in (8, 9):
             if idx < len(cells):
@@ -1148,14 +1192,17 @@ def parse_conference_list(raw: bytes, expected_co_id: str, content_type: str | N
                         })
 
         non_en_session_invalid = [x for x in session_invalid if x["code"] != "deck_filename_english_skipped"]
+        has_unfetched = bool(session_unsupported or session_external_urls or session_invalid)
         if session_files:
-            file_status = "files_available"
-        elif session_unsupported:
-            file_status = "unsupported_format"
-        elif extracted["notices"]:
-            file_status = "not_uploaded_yet"
+            file_status = "files_partial" if has_unfetched else "files_available"
         elif non_en_session_invalid:
             file_status = "invalid_filename"
+        elif session_unsupported or session_invalid:
+            file_status = "unsupported_format"
+        elif session_external_urls:
+            file_status = "external_link_only"
+        elif extracted["notices"]:
+            file_status = "not_uploaded_yet"
         else:
             file_status = "none"
 
@@ -1171,6 +1218,7 @@ def parse_conference_list(raw: bytes, expected_co_id: str, content_type: str | N
             "files": session_files,
             "unsupported_files": session_unsupported,
             "invalid_files": session_invalid,
+            "external_file_urls": session_external_urls,
             "company_websites": ext_urls,
         })
 
@@ -1184,12 +1232,15 @@ def parse_conference_list(raw: bytes, expected_co_id: str, content_type: str | N
             "valid_files": valid_files,
             "invalid_files": invalid_files,
             "unsupported_files": unsupported_files,
+            "external_file_urls": external_file_urls,
             "invalid_rows": invalid_rows,
             "skipped_other_company_rows": skipped_other_company_rows,
             "company_websites": company_websites,
         }
 
     non_en_invalid = [x for x in invalid_files if x["code"] != "deck_filename_english_skipped"]
+    en_only_invalid = [x for x in invalid_files if x["code"] == "deck_filename_english_skipped"]
+    has_list_unfetched = bool(unsupported_files or external_file_urls or invalid_files)
     if not sessions:
         if skipped_other_company_rows > 0:
             return {
@@ -1201,15 +1252,14 @@ def parse_conference_list(raw: bytes, expected_co_id: str, content_type: str | N
                 "valid_files": valid_files,
                 "invalid_files": invalid_files,
                 "unsupported_files": unsupported_files,
+                "external_file_urls": external_file_urls,
                 "invalid_rows": invalid_rows,
                 "skipped_other_company_rows": skipped_other_company_rows,
                 "company_websites": company_websites,
             }
         code = "list_no_sessions"
     elif valid_files:
-        code = "list_ok_with_files"
-    elif unsupported_files and not non_en_invalid:
-        code = "list_ok_unsupported_only"
+        code = "list_ok_partial_files" if has_list_unfetched else "list_ok_with_files"
     elif non_en_invalid:
         return {
             "ok": False,
@@ -1220,10 +1270,15 @@ def parse_conference_list(raw: bytes, expected_co_id: str, content_type: str | N
             "valid_files": valid_files,
             "invalid_files": invalid_files,
             "unsupported_files": unsupported_files,
+            "external_file_urls": external_file_urls,
             "invalid_rows": invalid_rows,
             "skipped_other_company_rows": skipped_other_company_rows,
             "company_websites": company_websites,
         }
+    elif unsupported_files or en_only_invalid:
+        code = "list_ok_unsupported_only"
+    elif external_file_urls:
+        code = "list_ok_external_only"
     else:
         code = "list_ok_no_files"
 
@@ -1236,6 +1291,7 @@ def parse_conference_list(raw: bytes, expected_co_id: str, content_type: str | N
         "valid_files": valid_files,
         "invalid_files": invalid_files,
         "unsupported_files": unsupported_files,
+        "external_file_urls": external_file_urls,
         "invalid_rows": invalid_rows,
         "skipped_other_company_rows": skipped_other_company_rows,
         "company_websites": company_websites,
