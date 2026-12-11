@@ -28,17 +28,18 @@
 | `MIXED_VECTOR_OCR_ONLY_CHARS` | `15` | 無內嵌圖片（例如文字轉曲）時，OCR 多出至少此字數且比例達標即標 `mixed` |
 | `MIXED_VECTOR_OCR_ONLY_RATIO` | `0.20` | 無內嵌圖片標 `mixed` 之最小 OCR 多出比例 |
 | `MIN_LINES_FOR_FRAGMENTED_CHECK` | `8` | 至少達此行數才檢查直書／拆字單字行比例 |
-| `MAX_SINGLE_CHAR_LINE_RATIO` | `0.70` | 單一字元行比例超過此值視為斷行錯序，若 OCR 正常則改採 `image_ocr` |
+| `MAX_SINGLE_CHAR_LINE_RATIO` | `0.70` | 單一字元行比例超過此值視為斷行錯序，若 OCR 正常且覆蓋率達標則改採 `image_ocr` |
+| `MIN_OCR_COVERAGE_RATIO` | `0.50` | 亂碼或直書斷行替換時，OCR 非空白字元數至少須達 `text_layer` 之此比例 |
 
 ### 每頁判定流程
 
 1. 兩份皆空：只有同時無內嵌圖片且頁面全白（`non_white_pixels == 0`）才標 `page_kind = "blank"`（`blank_page_both_empty`）；若有內嵌圖或非白繪圖卻 OCR 為空，標 `page_kind = "image_ocr"`、`text_source = "image_ocr"`（`image_present_ocr_empty`／`non_blank_page_ocr_empty`），不可誤記為空白頁。
 2. `text_layer` 無非空白字元且 `image_ocr` 有字 → `page_kind = "image_ocr"`、`text_source = "image_ocr"`（`text_layer_empty_use_ocr`）。
-3. `text_layer` 亂碼比例超標 → 若 `image_ocr` 有字則採 `image_ocr`（`text_layer_garbled_use_ocr`）。
-4. `text_layer` 單字斷行錯序且 `image_ocr` 正常斷行 → 採 `image_ocr`（若同時含圖片多出文字則標 `mixed`）。
+3. `text_layer` 亂碼比例超標 → 僅當 `image_ocr` 達最低覆蓋率（`>= 0.50`）才改採 `image_ocr`（`text_layer_garbled_use_ocr`），否則保留 `text_layer` 並標 `text_layer_garbled_ocr_empty` 或 `text_layer_garbled_ocr_insufficient`。
+4. `text_layer` 單字斷行錯序 → 若 `image_ocr` 正常斷行且覆蓋率達標（`>= 0.50`）才採 `image_ocr`（若同時含圖片多出文字則標 `mixed`），否則保留 `text_layer` 並標 `text_layer_fragmented_ocr_empty`／`text_layer_fragmented_ocr_insufficient`。
 5. 同一頁部分為內建文字、部分為圖片／轉曲文字（即使內建文字為短標題）→ 標 `page_kind = "mixed"`，**同時列出 `text_layer` 與 `image_ocr` 兩份完整文字**，對外的 `text_source` 取較不可信的 `"image_ocr"`。
-6. `text_layer` 字數少於 `20`（且未達 `mixed` 門檻）→ 若 OCR 多出 `>= 10` 字且總字數更多則採 `image_ocr`（`text_layer_too_short_use_ocr`），否則維持 `text_layer`（`text_layer_short_no_ocr_gain`）。
-7. `text_layer` 斷行錯序但 OCR 為空 → 維持 `text_layer` 並明確標註 `text_layer_fragmented_ocr_empty`。
+6. `text_layer` 含內嵌圖但 OCR 為空（未達混合且非亂碼／斷行）→ 維持 `text_layer` 並標 `text_layer_with_image_ocr_empty`。
+7. `text_layer` 字數少於 `20`（且未達 `mixed` 門檻）→ 若 OCR 多出 `>= 10` 字且總字數更多則採 `image_ocr`（`text_layer_too_short_use_ocr`），否則維持 `text_layer`（`text_layer_short_no_ocr_gain`）。
 8. 其餘 → `page_kind = "text_layer"`、`text_source = "text_layer"`（`text_layer_sufficient`）。
 
 註：多出字元數（`ocr_surplus`）以 NFKC 正規化後的多重字元集合差集計算，避免雙欄排版順序差異把純文字頁誤判成 `mixed`。
@@ -52,9 +53,9 @@
 
 輸入兩份 `relay-pdftext/v1`（例如 MacBook 與 mac-mini 各跑一次），先核對 `source.sha256`、`page_count` 與 `rule_version` 完全一致：
 
-- 逐頁比較 `page_text` 與 `text_source`（並另統計 `text_layer`、`image_ocr`、`page_kind` 差異頁數），回報：
+- 逐頁比較 `page_text` 與 `text_source`（並另統計 `text_layer`、`image_ocr`、`page_kind` 差異頁數及 `environment_mismatches` 執行參數差異），回報：
   - `identical_pages_count`、`different_pages_count`、`different_page_ratio`
-  - 若提供引文位置（`--cite PAGE:LINE`、`--cite PAGE:START-END` 或 `--citations`）：以 `SequenceMatcher` 對齊等同行區塊，只把實際變動或被插入破壞的引文歸類為 `cited_lines_different_count`，未變動但僅因前方新增行而順移的引文列在 `shifted_cited_lines` 並歸類為 `other_lines_only_different_count`。
+  - 若提供引文位置（`--cite PAGE:LINE`、`--cite PAGE:START-END` 或 `--citations`，**行號一律以 `--left` 的 `page_text` 1-based 行號為準**）：以 `SequenceMatcher` 對齊等同行區塊，只把實際變動或被插入破壞的引文歸類為 `cited_lines_different_count`，未變動但僅因前方新增行而順移的引文列在 `shifted_cited_lines` 並歸類為 `other_lines_only_different_count`。
   - 另只針對實際差異行標示是否出現數字（`[0-9０-９]`）或否定／條件詞（`不`、`未`、`非`、`若`、`如`、`除`、`僅`）。
 - **只報數字與位置，不做放行決定**：放寬權限屬本人裁定，目前任何一處不同一律退回未知。輸出絕不含原文。
 

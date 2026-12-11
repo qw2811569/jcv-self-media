@@ -45,7 +45,10 @@ def _make_raw_page(
     render_size_px=(1700, 2200),
     rotation=0,
 ):
-    page = {
+    if non_white_pixels is None:
+        has_content = bool(native_text.strip() or ocr_lines or embedded_image_count > 0)
+        non_white_pixels = 1000 if has_content else 0
+    return {
         "page_number": page_number,
         "native_text": native_text,
         "ocr_lines": [
@@ -57,13 +60,11 @@ def _make_raw_page(
             for i, (text, conf) in enumerate(ocr_lines)
         ],
         "embedded_image_count": embedded_image_count,
+        "non_white_pixels": non_white_pixels,
         "page_size_pt": {"width": page_size_pt[0], "height": page_size_pt[1]},
         "render_size_px": {"width": render_size_px[0], "height": render_size_px[1]},
         "rotation": rotation,
     }
-    if non_white_pixels is not None:
-        page["non_white_pixels"] = non_white_pixels
-    return page
 
 
 def _make_raw_output(
@@ -143,13 +144,20 @@ class SelectionRuleTests(unittest.TestCase):
         self.assertEqual(sel["text_source"], "text_layer")
         self.assertEqual(sel["selection_reason"], "text_layer_short_no_ocr_gain")
 
-    def test_garbled_text_layer_switches_to_ocr(self):
-        tl = "\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd正常字"  # 6/9 garbled (> 0.15)
+    def test_garbled_text_layer_switches_to_ocr_and_rejects_tiny_ocr(self):
+        tl = "\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd正常字測試用"  # 6/12 garbled (> 0.15)
         ocr = "正常辨識文字：毛利率 48.2% 維持穩定"
         sel = pdftext.select_page_source(tl, ocr, embedded_image_count=0)
         self.assertEqual(sel["page_kind"], "image_ocr")
         self.assertEqual(sel["text_source"], "image_ocr")
         self.assertEqual(sel["selection_reason"], "text_layer_garbled_use_ocr")
+
+        # 亂碼長頁若 OCR 只讀到單一頁碼（覆蓋率不足），不得把整頁蓋掉
+        tl_long = ("\ufffd" * 10) + "正常財報內文測試字元三十個以上保留結構用"
+        sel_insuff = pdftext.select_page_source(tl_long, "3", embedded_image_count=0)
+        self.assertEqual(sel_insuff["page_kind"], "text_layer")
+        self.assertEqual(sel_insuff["text_source"], "text_layer")
+        self.assertEqual(sel_insuff["selection_reason"], "text_layer_garbled_ocr_insufficient")
 
     def test_garbled_text_layer_when_ocr_empty_keeps_text_layer(self):
         tl = "\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd正常字"
@@ -216,6 +224,24 @@ class SelectionRuleTests(unittest.TestCase):
         self.assertEqual(sel_empty_ocr["page_kind"], "text_layer")
         self.assertEqual(sel_empty_ocr["text_source"], "text_layer")
         self.assertEqual(sel_empty_ocr["selection_reason"], "text_layer_fragmented_ocr_empty")
+
+        # 直書 20 行以上但 OCR 只讀到橫排頁碼 "3"：不得用 "3" 覆蓋整頁內建文字
+        sel_page_num_only = pdftext.select_page_source(tl, "3", embedded_image_count=0)
+        self.assertEqual(sel_page_num_only["page_kind"], "text_layer")
+        self.assertEqual(sel_page_num_only["text_source"], "text_layer")
+        self.assertEqual(sel_page_num_only["selection_reason"], "text_layer_fragmented_ocr_insufficient")
+        self.assertEqual(sel_page_num_only["page_text"], tl)
+
+        # 有內嵌圖＋直書 20 行但 OCR 只多出很少字（覆蓋率不足）：仍不可用殘缺 OCR 覆蓋
+        sel_img_insuff = pdftext.select_page_source(tl, "附圖3", embedded_image_count=1)
+        self.assertEqual(sel_img_insuff["page_kind"], "text_layer")
+        self.assertEqual(sel_img_insuff["selection_reason"], "text_layer_fragmented_ocr_insufficient")
+
+    def test_text_layer_with_image_and_empty_ocr_explicitly_labeled(self):
+        sel = pdftext.select_page_source("簡報短標題", "", embedded_image_count=1)
+        self.assertEqual(sel["page_kind"], "text_layer")
+        self.assertEqual(sel["text_source"], "text_layer")
+        self.assertEqual(sel["selection_reason"], "text_layer_with_image_ocr_empty")
 
     def test_both_layers_retained_confidence_is_metadata_only(self):
         tl = "這是足夠長的內建文字內容，超過二十個字元以上，供測試規則使用。"
@@ -365,6 +391,21 @@ class ErrorAndCompletenessTests(unittest.TestCase):
         with self.assertRaises(RelayError) as ctx:
             pdftext.build_document_from_raw(raw_swapped, source_info)
         self.assertEqual(ctx.exception.code, "pdf_source_changed")
+
+        # 缺必填欄位（non_white_pixels / embedded_image_count / dpi / vision_languages）應回 pdf_raw_invalid
+        for drop_page_key in ("non_white_pixels", "embedded_image_count", "rotation"):
+            raw_missing_page_field = _make_raw_output([_make_raw_page(1, native_text="text")])
+            del raw_missing_page_field["pages"][0][drop_page_key]
+            with self.assertRaises(RelayError) as ctx_p:
+                pdftext.build_document_from_raw(raw_missing_page_field, source_info)
+            self.assertEqual(ctx_p.exception.code, "pdf_raw_invalid")
+
+        for drop_top_key in ("dpi", "vision_languages"):
+            raw_missing_top = _make_raw_output([_make_raw_page(1, native_text="text")])
+            del raw_missing_top[drop_top_key]
+            with self.assertRaises(RelayError) as ctx_t:
+                pdftext.build_document_from_raw(raw_missing_top, source_info)
+            self.assertEqual(ctx_t.exception.code, "pdf_raw_invalid")
 
         with tempfile.TemporaryDirectory() as tmp:
             pdf = Path(tmp) / "sample.pdf"
@@ -538,12 +579,19 @@ class CompareModeTests(unittest.TestCase):
         self.assertEqual(cmp_with_cite["other_lines_only_different_pages"], [1])
         self.assertEqual(cmp_with_cite["page_diffs"][0]["shifted_cited_lines"], {"2": 3})
 
+        # 引文行號超出 left 頁行數（即使 right 頁有第 3 行）應明確拒收 compare_citation_invalid
+        left_short = self._sample_doc([("", "A\nB", 1)])
+        right_longer = self._sample_doc([("", "A\nB\n毛利率 45%", 1)])
+        with self.assertRaises(RelayError) as ctx_left:
+            pdftext.compare_documents(left_short, right_longer, citations=[{"page_number": 1, "lines": [3]}])
+        self.assertEqual(ctx_left.exception.code, "compare_citation_invalid")
+
         # 引文行號超出頁行數應明確拒收
         with self.assertRaises(RelayError) as ctx:
             pdftext.compare_documents(left_shift, right_shift, citations=[{"page_number": 1, "lines": [999]}])
         self.assertEqual(ctx.exception.code, "compare_citation_invalid")
 
-    def test_rule_version_mismatch_and_tampered_fingerprint_rejected(self):
+    def test_rule_version_mismatch_env_mismatches_and_tampered_fingerprint(self):
         doc_a = self._sample_doc([("測試內建文字內容超過二十字以上供測試", "OCR 不相關", 0)])
         doc_b = copy.deepcopy(doc_a)
         doc_b["rule_version"] = "pdftext-rule/v999"
@@ -557,6 +605,14 @@ class CompareModeTests(unittest.TestCase):
         with self.assertRaises(RelayError) as ctx:
             pdftext.compare_documents(doc_a, doc_b)
         self.assertEqual(ctx.exception.code, "compare_rule_version_mismatch")
+
+        doc_dpi = self._sample_doc([("測試內建文字內容超過二十字以上供測試", "OCR 不相關", 0)])
+        doc_dpi["environment"]["dpi"] = 300
+        doc_dpi["environment"]["vision_languages"] = ["en-US"]
+        cmp_env = pdftext.compare_documents(doc_a, doc_dpi)
+        self.assertTrue(cmp_env["environment_mismatches"]["dpi_mismatch"])
+        self.assertTrue(cmp_env["environment_mismatches"]["vision_languages_mismatch"])
+        self.assertFalse(cmp_env["environment_mismatches"]["vision_revision_mismatch"])
 
         tampered = copy.deepcopy(doc_a)
         tampered["pages"][0]["image_ocr"]["sha256"] = "0" * 64
@@ -633,12 +689,20 @@ class CliTests(unittest.TestCase):
             self.assertFalse(err_obj["ok"])
             self.assertEqual(err_obj["code"], "pdf_not_found")
 
-            # --out 不得覆蓋輸入 PDF，且輸出目錄不存在須事前拒收
+            # --out 不得覆蓋輸入 PDF（含大小寫不敏感檔系統同檔檢測），且輸出目錄不存在須事前拒收
             same_buf = io.StringIO()
             with contextlib.redirect_stdout(same_buf):
                 same_rc = extract_text.main(["extract", "--pdf", str(p_a), "--out", str(p_a)])
             self.assertEqual(same_rc, 2)
             self.assertEqual(json.loads(same_buf.getvalue())["code"], "file_same_path")
+
+            upper_p_a = Path(tmp) / "A.JSON"
+            if upper_p_a.exists() and os.path.samefile(upper_p_a, p_a):
+                case_buf = io.StringIO()
+                with contextlib.redirect_stdout(case_buf):
+                    case_rc = extract_text.main(["extract", "--pdf", str(p_a), "--out", str(upper_p_a)])
+                self.assertEqual(case_rc, 2)
+                self.assertEqual(json.loads(case_buf.getvalue())["code"], "file_same_path")
 
             missing_dir_buf = io.StringIO()
             with contextlib.redirect_stdout(missing_dir_buf):
@@ -755,19 +819,23 @@ class MacOSPdfTextTests(unittest.TestCase):
         doc = self._extract("vertical.pdf")
         self.assertEqual(doc["page_count"], 2)
         p1, p2 = doc["pages"]
-        self.assertEqual(p1["page_kind"], "text_layer")
-        self.assertEqual(p1["text_source"], "text_layer")
-        # PDFKit 對直書內建文字採單字斷行且 Vision Rev 3 在此頁回 0 行，應標為 fragmented_ocr_empty。
-        self.assertEqual(p1["selection_reason"], "text_layer_fragmented_ocr_empty")
-        compact_p1 = "".join(p1["page_text"].split())
-        for token in ("測試", "法說會", "毛利率"):
-            self.assertIn(token, compact_p1)
-        # 有內嵌圖但 OCR 回 0 行：不可標成 blank，應維持 image_ocr 並標 image_present_ocr_empty。
+        if p1["image_ocr"]["non_ws_char_count"] == 0:
+            self.assertEqual(p1["page_kind"], "text_layer")
+            self.assertEqual(p1["text_source"], "text_layer")
+            self.assertEqual(p1["selection_reason"], "text_layer_fragmented_ocr_empty")
+            compact_p1 = "".join(p1["page_text"].split())
+            for token in ("測試", "法說會", "毛利率"):
+                self.assertIn(token, compact_p1)
+        else:
+            self.assertEqual(p1["text_source"], "image_ocr")
+
+        # 有內嵌圖的純直書影像頁：不論 Vision 是否讀得出字，皆不可標成 blank。
         self.assertEqual(p2["page_kind"], "image_ocr")
         self.assertEqual(p2["text_source"], "image_ocr")
-        self.assertEqual(p2["selection_reason"], "image_present_ocr_empty")
         self.assertGreaterEqual(p2["embedded_image_count"], 1)
         self.assertEqual(p2["text_layer"]["non_ws_char_count"], 0)
+        expected_p2_reason = "image_present_ocr_empty" if p2["image_ocr"]["non_ws_char_count"] == 0 else "text_layer_empty_use_ocr"
+        self.assertEqual(p2["selection_reason"], expected_p2_reason)
 
     def test_zh_en_num_mixed_pdf_on_macos(self):
         doc = self._extract("zh_en_num.pdf")

@@ -38,6 +38,7 @@ MIXED_VECTOR_OCR_ONLY_CHARS = 15
 MIXED_VECTOR_OCR_ONLY_RATIO = 0.20
 MIN_LINES_FOR_FRAGMENTED_CHECK = 8
 MAX_SINGLE_CHAR_LINE_RATIO = 0.70
+MIN_OCR_COVERAGE_RATIO = 0.50
 
 DEFAULT_DPI = 200
 MIN_DPI = 72
@@ -94,6 +95,7 @@ def rule_thresholds():
         "mixed_vector_ocr_only_ratio": MIXED_VECTOR_OCR_ONLY_RATIO,
         "min_lines_for_fragmented_check": MIN_LINES_FOR_FRAGMENTED_CHECK,
         "max_single_char_line_ratio": MAX_SINGLE_CHAR_LINE_RATIO,
+        "min_ocr_coverage_ratio": MIN_OCR_COVERAGE_RATIO,
     }
 
 
@@ -162,6 +164,7 @@ def select_page_source(text_layer_text, image_ocr_text, *, embedded_image_count=
     tl_frag_ratio, tl_frag_lines, tl_lines = single_char_line_ratio(tl)
     ocr_frag_ratio, _ocr_frag_lines, ocr_lines = single_char_line_ratio(ocr)
     surplus_chars, surplus_ratio = ocr_surplus(tl, ocr)
+    ocr_coverage_ratio = round(ocr_non_ws / tl_non_ws, 6) if tl_non_ws > 0 else 0.0
 
     metrics = {
         "text_layer_non_ws_chars": tl_non_ws,
@@ -174,6 +177,7 @@ def select_page_source(text_layer_text, image_ocr_text, *, embedded_image_count=
         "image_ocr_garbled_ratio": ocr_ratio,
         "ocr_surplus_chars": surplus_chars,
         "ocr_surplus_ratio": surplus_ratio,
+        "ocr_coverage_ratio": ocr_coverage_ratio,
         "embedded_image_count": embedded_image_count,
         "non_white_pixels": non_white_pixels,
     }
@@ -213,7 +217,7 @@ def select_page_source(text_layer_text, image_ocr_text, *, embedded_image_count=
         }
 
     if tl_non_ws >= MIN_CHARS_FOR_GARBLED_CHECK and tl_ratio > MAX_GARBLED_RATIO:
-        if ocr_non_ws > 0:
+        if ocr_non_ws > 0 and ocr_coverage_ratio >= MIN_OCR_COVERAGE_RATIO:
             return {
                 "page_kind": "image_ocr",
                 "text_source": "image_ocr",
@@ -224,7 +228,7 @@ def select_page_source(text_layer_text, image_ocr_text, *, embedded_image_count=
         return {
             "page_kind": "text_layer",
             "text_source": "text_layer",
-            "selection_reason": "text_layer_garbled_ocr_empty",
+            "selection_reason": "text_layer_garbled_ocr_empty" if ocr_non_ws == 0 else "text_layer_garbled_ocr_insufficient",
             "page_text": tl,
             "metrics": metrics,
         }
@@ -236,20 +240,28 @@ def select_page_source(text_layer_text, image_ocr_text, *, embedded_image_count=
     ocr_non_fragmented = ocr_non_ws > 0 and (
         ocr_lines < MIN_LINES_FOR_FRAGMENTED_CHECK or ocr_frag_ratio <= MAX_SINGLE_CHAR_LINE_RATIO
     )
-    if tl_fragmented and ocr_non_fragmented:
-        if embedded_image_count > 0 and surplus_chars >= MIXED_IMAGE_OCR_ONLY_CHARS:
+    if tl_fragmented:
+        if ocr_non_fragmented and ocr_coverage_ratio >= MIN_OCR_COVERAGE_RATIO:
+            if embedded_image_count > 0 and surplus_chars >= MIXED_IMAGE_OCR_ONLY_CHARS:
+                return {
+                    "page_kind": "mixed",
+                    "text_source": "image_ocr",
+                    "selection_reason": "mixed_text_fragmented_use_ocr",
+                    "page_text": ocr,
+                    "metrics": metrics,
+                }
             return {
-                "page_kind": "mixed",
+                "page_kind": "image_ocr",
                 "text_source": "image_ocr",
-                "selection_reason": "mixed_text_fragmented_use_ocr",
+                "selection_reason": "text_layer_fragmented_use_ocr",
                 "page_text": ocr,
                 "metrics": metrics,
             }
         return {
-            "page_kind": "image_ocr",
-            "text_source": "image_ocr",
-            "selection_reason": "text_layer_fragmented_use_ocr",
-            "page_text": ocr,
+            "page_kind": "text_layer",
+            "text_source": "text_layer",
+            "selection_reason": "text_layer_fragmented_ocr_empty" if ocr_non_ws == 0 else "text_layer_fragmented_ocr_insufficient",
+            "page_text": tl,
             "metrics": metrics,
         }
 
@@ -275,6 +287,15 @@ def select_page_source(text_layer_text, image_ocr_text, *, embedded_image_count=
             "metrics": metrics,
         }
 
+    if embedded_image_count > 0 and ocr_non_ws == 0:
+        return {
+            "page_kind": "text_layer",
+            "text_source": "text_layer",
+            "selection_reason": "text_layer_with_image_ocr_empty",
+            "page_text": tl,
+            "metrics": metrics,
+        }
+
     if tl_non_ws < MIN_TEXT_LAYER_NON_WS_CHARS:
         if surplus_chars >= MIN_OCR_ADVANTAGE_CHARS and ocr_non_ws > tl_non_ws:
             return {
@@ -288,15 +309,6 @@ def select_page_source(text_layer_text, image_ocr_text, *, embedded_image_count=
             "page_kind": "text_layer",
             "text_source": "text_layer",
             "selection_reason": "text_layer_short_no_ocr_gain",
-            "page_text": tl,
-            "metrics": metrics,
-        }
-
-    if tl_fragmented and ocr_non_ws == 0:
-        return {
-            "page_kind": "text_layer",
-            "text_source": "text_layer",
-            "selection_reason": "text_layer_fragmented_ocr_empty",
             "page_text": tl,
             "metrics": metrics,
         }
@@ -569,7 +581,9 @@ def build_document_from_raw(raw, source_info, *, dpi=DEFAULT_DPI):
             raise RelayError("pdf_raw_invalid", f"page_{page_num}_native_text")
         native_text = normalize_newlines(native_raw)
 
-        embedded_images = item.get("embedded_image_count", 0)
+        if "embedded_image_count" not in item:
+            raise RelayError("pdf_raw_invalid", f"page_{page_num}_embedded_image_count")
+        embedded_images = item["embedded_image_count"]
         if type(embedded_images) is not int or embedded_images < 0:
             raise RelayError("pdf_raw_invalid", f"page_{page_num}_embedded_image_count")
 
@@ -579,11 +593,15 @@ def build_document_from_raw(raw, source_info, *, dpi=DEFAULT_DPI):
 
         page_size_pt = _validate_size_pair(item.get("page_size_pt"), "page_size_pt", page_num)
         render_size_px = _validate_size_pair(item.get("render_size_px"), "render_size_px", page_num)
-        rotation = item.get("rotation", 0)
+        if "rotation" not in item:
+            raise RelayError("pdf_raw_invalid", f"page_{page_num}_rotation")
+        rotation = item["rotation"]
         if type(rotation) is not int:
             raise RelayError("pdf_raw_invalid", f"page_{page_num}_rotation")
-        non_white_pixels = item.get("non_white_pixels")
-        if non_white_pixels is not None and (type(non_white_pixels) is not int or non_white_pixels < 0):
+        if "non_white_pixels" not in item:
+            raise RelayError("pdf_raw_invalid", f"page_{page_num}_non_white_pixels")
+        non_white_pixels = item["non_white_pixels"]
+        if type(non_white_pixels) is not int or non_white_pixels < 0:
             raise RelayError("pdf_raw_invalid", f"page_{page_num}_non_white_pixels")
 
         sel = select_page_source(
@@ -651,7 +669,9 @@ def build_document_from_raw(raw, source_info, *, dpi=DEFAULT_DPI):
         "page_fingerprints": fp_basis,
     })
 
-    raw_dpi = raw.get("dpi", dpi)
+    if "dpi" not in raw:
+        raise RelayError("pdf_raw_invalid", "dpi")
+    raw_dpi = raw["dpi"]
     if type(raw_dpi) is not int or not (MIN_DPI <= raw_dpi <= MAX_DPI):
         raise RelayError("pdf_raw_invalid", "dpi")
 
@@ -659,8 +679,10 @@ def build_document_from_raw(raw, source_info, *, dpi=DEFAULT_DPI):
     if type(vision_rev) is not int:
         raise RelayError("pdf_raw_invalid", "vision_revision")
 
-    langs = raw.get("vision_languages", list(DEFAULT_LANGUAGES))
-    if not isinstance(langs, list) or not all(isinstance(x, str) for x in langs):
+    if "vision_languages" not in raw:
+        raise RelayError("pdf_raw_invalid", "vision_languages")
+    langs = raw["vision_languages"]
+    if not isinstance(langs, list) or not langs or not all(isinstance(x, str) and x for x in langs):
         raise RelayError("pdf_raw_invalid", "vision_languages")
 
     return {
@@ -926,17 +948,15 @@ def parse_cite_arg(spec):
     return {"page_number": page_num, "lines": [line_num]}
 
 
-def _normalize_citations(citations, pages_a, pages_b):
+def _normalize_citations(citations, pages_a):
     if citations is None:
         return None
     if not isinstance(citations, list):
         raise RelayError("compare_citation_invalid", "not_list")
     page_count = len(pages_a)
-    max_lines_by_page = {
-        idx: max(
-            len(pages_a[idx - 1]["page_text"].splitlines()),
-            len(pages_b[idx - 1]["page_text"].splitlines()),
-        )
+    # 引文行號一律以 left 文件的 page_text（1-based）為準。
+    left_lines_by_page = {
+        idx: len(pages_a[idx - 1]["page_text"].splitlines())
         for idx in range(1, page_count + 1)
     }
     by_page = {}
@@ -946,7 +966,7 @@ def _normalize_citations(citations, pages_a, pages_b):
         p = entry.get("page_number")
         if type(p) is not int or not (1 <= p <= page_count):
             raise RelayError("compare_citation_invalid", "page_out_of_range")
-        max_ln = max_lines_by_page[p]
+        max_ln = left_lines_by_page[p]
         bucket = by_page.setdefault(p, set())
         if "lines" in entry:
             lines = entry["lines"]
@@ -1036,7 +1056,7 @@ def compare_documents(doc_a, doc_b, *, citations=None):
         raise RelayError("compare_rule_version_mismatch")
 
     page_count = doc_a["page_count"]
-    cited_map = _normalize_citations(citations, doc_a["pages"], doc_b["pages"])
+    cited_map = _normalize_citations(citations, doc_a["pages"])
 
     identical_pages = []
     different_pages = []
@@ -1112,6 +1132,14 @@ def compare_documents(doc_a, doc_b, *, citations=None):
 
         page_diffs.append(entry)
 
+    env_a = doc_a.get("environment", {})
+    env_b = doc_b.get("environment", {})
+    env_mismatches = {
+        "dpi_mismatch": env_a.get("dpi") != env_b.get("dpi"),
+        "vision_languages_mismatch": env_a.get("vision_languages") != env_b.get("vision_languages"),
+        "vision_revision_mismatch": env_a.get("vision_revision") != env_b.get("vision_revision"),
+    }
+
     out = {
         "schema": COMPARE_SCHEMA,
         "source_sha256": doc_a["source"]["sha256"],
@@ -1130,8 +1158,9 @@ def compare_documents(doc_a, doc_b, *, citations=None):
         "pages_with_digits_in_diff": pages_with_digits,
         "pages_with_negation_or_condition_in_diff": pages_with_negation,
         "matched_terms_in_diff": [t for t in NEGATION_CONDITION_TERMS if t in all_matched_terms],
-        "left_environment": doc_a.get("environment", {}),
-        "right_environment": doc_b.get("environment", {}),
+        "left_environment": env_a,
+        "right_environment": env_b,
+        "environment_mismatches": env_mismatches,
         "left_document_fingerprint": doc_a.get("document_fingerprint", ""),
         "right_document_fingerprint": doc_b.get("document_fingerprint", ""),
         "decision_policy_note": DECISION_POLICY_NOTE,
@@ -1140,6 +1169,7 @@ def compare_documents(doc_a, doc_b, *, citations=None):
 
     if cited_map is not None:
         out["citations_provided"] = True
+        out["citation_line_reference"] = "left"
         out["cited_lines_different_count"] = len(cited_diff_pages)
         out["other_lines_only_different_count"] = len(other_diff_pages)
         out["cited_lines_different_pages"] = cited_diff_pages

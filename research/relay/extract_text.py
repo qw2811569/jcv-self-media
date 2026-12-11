@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 from pathlib import Path
 import sys
 
@@ -27,11 +28,17 @@ def _validate_out_path(out_str, *input_strs):
     if out_path.is_symlink():
         raise RelayError("file_symlink", out_path.name)
     parent = out_path.parent
-    if parent.is_symlink() or not parent.is_dir():
+    if not parent.is_dir():
         raise RelayError("output_dir_missing", parent.name)
     resolved_out = out_path.resolve()
+    out_exists = out_path.exists()
     for inp in input_strs:
-        if inp and Path(inp).resolve() == resolved_out:
+        if not inp:
+            continue
+        inp_path = Path(inp)
+        if inp_path.resolve() == resolved_out:
+            raise RelayError("file_same_path", out_path.name)
+        if out_exists and inp_path.exists() and os.path.samefile(out_path, inp_path):
             raise RelayError("file_same_path", out_path.name)
     return out_path
 
@@ -94,8 +101,8 @@ def parser():
     cmp_p = sub.add_parser("compare", help="比對兩份 relay-pdftext/v1 輸出（只報件數與位置，不印原文）")
     cmp_p.add_argument("--left", required=True, help="第一份（例如 MacBook）輸出 JSON")
     cmp_p.add_argument("--right", required=True, help="第二份（例如 mac-mini）輸出 JSON")
-    cmp_p.add_argument("--citations", help="引文位置清單 JSON 檔")
-    cmp_p.add_argument("--cite", action="append", help="引文位置 PAGE:LINE 或 PAGE:START-END（可重複指定）")
+    cmp_p.add_argument("--citations", help="引文位置清單 JSON 檔（行號以 --left 的 page_text 1-based 行號為準）")
+    cmp_p.add_argument("--cite", action="append", help="引文位置 PAGE:LINE 或 PAGE:START-END（以 --left 1-based 行號為準，可重複）")
     cmp_p.add_argument("--out", help="比對結果輸出檔路徑")
     cmp_p.set_defaults(func=cmd_compare)
 
