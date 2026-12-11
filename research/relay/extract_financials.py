@@ -88,30 +88,60 @@ def cmd_evaluate(args) -> dict:
             raise RelayError("financial_manifest_invalid")
         html_ref = Path(entry["html_path"])
         html_path = html_ref if html_ref.is_absolute() else (base_dir / html_ref)
-        raw = financials.read_html_bytes(html_path)
         code = entry["company_code"]
+        period = entry["period"]
         ctype = entry.get("company_type", "general")
         company_types.setdefault(code, ctype)
         if company_types[code] != ctype:
             raise RelayError("financial_company_type_conflict", code)
-        extracted.append(
-            financials.extract_report(
-                raw,
-                entry["receipt"],
-                code,
-                entry["period"],
-                ctype,
-                allow_partial=True,
+        try:
+            raw = financials.read_html_bytes(html_path)
+            extracted.append(
+                financials.extract_report(
+                    raw,
+                    entry["receipt"],
+                    code,
+                    period,
+                    ctype,
+                    allow_partial=True,
+                )
             )
-        )
+        except RelayError as err:
+            extracted.append(
+                {
+                    "schema": financials.EXTRACTION_SCHEMA,
+                    "status": "extraction_error",
+                    "reason_code": err.code,
+                    "detail": err.detail,
+                    "company_code": code,
+                    "company_type": ctype,
+                    "period": period,
+                    "basis": "consolidated_single_quarter",
+                    "metrics": {},
+                    "derived": {},
+                }
+            )
 
     consolidated = financials.consolidate_reports(extracted)
     share_counts = manifest.get("share_counts") or {}
     if not isinstance(share_counts, dict):
         raise RelayError("financial_manifest_invalid", "share_counts")
 
-    companies_out = []
     codes = sorted({code for code, _ in consolidated})
+    valid_codes = set(codes)
+    for sc_key, sc_val in share_counts.items():
+        if ":" in sc_key:
+            sc_code, _, sc_period = sc_key.partition(":")
+            if (sc_code, sc_period) not in consolidated:
+                raise RelayError("financial_share_counts_invalid_key", sc_key)
+        elif sc_key not in valid_codes:
+            raise RelayError("financial_share_counts_invalid_key", sc_key)
+        if not isinstance(sc_val, dict) or sc_val.get("share_count") is None:
+            raise RelayError("financial_invalid_share_count", sc_key)
+        if not sc_val.get("share_source"):
+            raise RelayError("financial_share_source_required", sc_key)
+
+    companies_out = []
     for code in codes:
         ctype = company_types[code]
         by_period = {period: slot for (c, period), slot in consolidated.items() if c == code}
@@ -128,8 +158,6 @@ def cmd_evaluate(args) -> dict:
                 share_entry = None
 
             if share_entry is not None:
-                if not isinstance(share_entry, dict) or share_entry.get("share_count") is None:
-                    raise RelayError("financial_invalid_share_count", key_period)
                 sc = share_entry.get("share_count")
                 ss = share_entry.get("share_source")
             else:
@@ -153,7 +181,9 @@ def cmd_evaluate(args) -> dict:
                         "restated": slot["restated"],
                         "version_count": len(slot["versions"]),
                         "versions": slot["versions"],
+                        "other_attempts": slot.get("other_attempts", []),
                         **({"differing_metrics": slot["differing_metrics"]} if "differing_metrics" in slot else {}),
+                        **({"incomplete_metrics": slot["incomplete_metrics"]} if "incomplete_metrics" in slot else {}),
                         **({"conflict_reason": slot["conflict_reason"]} if "conflict_reason" in slot else {}),
                     }
                     for period, slot in sorted(by_period.items())

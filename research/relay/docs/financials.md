@@ -56,8 +56,8 @@ MOPS 官方 HTML 檔頭常同時宣告 `<META ... charset=big5>` 與 `<?xml vers
   - 虧轉盈：`suggested_level: 1`（`outcome: "loss_to_profit"`）。
   - 虧損縮小（仍為負數）：`suggested_level: 1`（`outcome: "loss_narrowed"`，並於比較列標記 `still_negative: true`）。
 - **未知情形（一律回 `status: "unknown"`、`suggested_level: null`，不給 `0`）**：
-  - 缺任一期資料（`missing_period_data`）、檔案不存在（`file_not_found`）、無單季數字（`no_single_quarter_data`）、缺必要指標（`missing_required_metric`）、同公司同期重編衝突（`restated_conflict`）、口徑／幣別不一致（`incomparable_basis`／`currency_or_unit_mismatch`）。
-  - 規則檔未定義或缺少欄位（`rubric_incomplete`、`rubric_periods_unsupported`、`rubric_category_rule_missing`、`rubric_level_undefined`、`unsupported_company_type`），不自行補規則。
+  - 缺任一期資料（`missing_period_data`）、檔案不存在（`file_not_found`）、無單季數字（`no_single_quarter_data`）、缺必要指標（`missing_required_metric`）、同公司同期重編衝突（`restated_conflict`）、版本或狀態衝突（`report_conflict`）、報告或指標身分不符（`report_identity_mismatch`、`metric_identity_mismatch`）、數值格式無效（`invalid_metric_value`）、單份抽取失敗（`extraction_error`）、口徑／幣別不一致（`incomparable_basis`／`currency_or_unit_mismatch`）。
+  - 規則檔未定義、句型／期別與 `financialFactor.periods` 不符或含未知欄位（`rubric_incomplete`、`rubric_periods_unsupported`、`rubric_category_rule_missing`、`rubric_rule_unsupported`、`rubric_level_undefined`、`unsupported_company_type`），不自行補規則。
 
 ---
 
@@ -74,12 +74,16 @@ MOPS 官方 HTML 檔頭常同時宣告 `<META ... charset=big5>` 與 `<?xml vers
 ## 5. 重編處理（`restated`）
 
 `consolidate_reports` 依 `(company_code, period)` 彙整多份已抽取財報：
-- 若多份原件單季數字完全一致（例如僅編碼或擷取時間不同），合併為 `status: "ok"`、`restated: false`。
-- 若同公司同期出現兩份以上**數字不同**的財報，**兩份皆保留**於 `versions`，標記 `status: "restated"`、`restated: true`、`selected: null` 與 `differing_metrics`，**絕不自動挑選任一版**；「財」因子與 EPS 也會保留衝突狀態並回傳 `unknown`／待核。
+- 若多份原件單季數字完全一致（以 `Decimal` 比較，例如僅編碼、擷取時間或 `2.5` vs `2.50` 寫法不同），合併為 `status: "ok"`、`restated: false`。
+- 若同公司同期出現兩份以上**數值不同**的財報，**兩份皆保留**於 `versions`，標記 `status: "restated"`、`restated: true`、`selected: null` 與 `differing_metrics`，**絕不自動挑選任一版**；「財」因子與 EPS 也會保留衝突狀態並回傳 `unknown`／待核。
+- 若同公司同期混雜有單季欄與無單季欄／缺欄位版本（`partial`），標記 `status: "report_conflict"`，不誤標為 `restated`。
 
 ---
 
-## 6. CLI 用法與 RS-32 回歸結果
+## 6. CLI 用法、Manifest 格式與 RS-32 回歸結果
+
+- `extract`：預設嚴格模式，缺任一必要欄位即 exit `2`；加上 `--allow-partial` 可保留已抽取欄位並標 `status: "partial"`。
+- `evaluate`：`--manifest` 傳入 `{"reports": [{"html_path", "receipt", "company_code", "period", "company_type"}], "share_counts": {"<code[:period]>": {"share_count", "share_source"}}}`；單一公司缺欄位或壞檔（`partial`／`extraction_error`）僅使該公司回傳 `unknown`，不會中斷其餘公司。`share_counts` 鍵名或欄位無效會直接拒收（exit `2`）。
 
 ```bash
 # 1. 抽取單份官方財報 HTML（可選填計算季 EPS）

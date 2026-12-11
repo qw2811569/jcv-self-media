@@ -70,15 +70,18 @@ _HTML_STRUCTURE_RE = re.compile(
     re.I,
 )
 
-# 已知規則句型：必須核對方法與句中期別，不接受未定義文字或暗改規則。
+# 已知規則句型：必須整句吻合（fullmatch）並核對期別，不接受未定義文字、附加條件或暗改規則。
 _NON_FINANCIAL_RULE_RE = re.compile(
-    r"^一般公司比較\s*((?:19|20)\d{2}Q[1-4])\s*與\s*((?:19|20)\d{2}Q[1-4])\s*單季同口徑營業利益[：:]\s*"
+    r"一般公司比較\s*((?:19|20)\d{2}Q[1-4])\s*與\s*((?:19|20)\d{2}Q[1-4])\s*單季同口徑營業利益[：:]\s*"
     r"((?:19|20)\d{2}Q[1-4])\s*金額高於\s*((?:19|20)\d{2}Q[1-4])\s*即為本業改善"
+    r"(?:[；;]\s*營益率與\s*EPS\s*須另行揭露，不作為得分必要條件)?[。.]?"
 )
 _FINANCIAL_RULE_RE = re.compile(
-    r"^金融業比較\s*((?:19|20)\d{2}Q[1-4])\s*與\s*((?:19|20)\d{2}Q[1-4])\s*單季同口徑淨收益與本期淨利[；;]\s*"
+    r"金融業比較\s*((?:19|20)\d{2}Q[1-4])\s*與\s*((?:19|20)\d{2}Q[1-4])\s*單季同口徑淨收益與本期淨利[；;]\s*"
     r"兩者\s*((?:19|20)\d{2}Q[1-4])\s*均高於\s*((?:19|20)\d{2}Q[1-4])\s*才算獲利改善"
+    r"(?:[，,]\s*不套用一般公司的營業利益口徑)?[。.]?"
 )
+_ALLOWED_FINANCIAL_FACTOR_KEYS = {"periods", "nonFinancial", "financial"}
 
 _MOPS_ZH_MARKERS = (
     "財務報告",
@@ -708,44 +711,45 @@ def _extract_single_metric(
     ctx = single_quarter_contexts[ctx_id]
 
     fmt = (attrs.get("format") or "").strip().lower()
+    ctx_tag = f"{company_code}/{period}/{metric_key}"
     if fmt not in ("ixt:numdotdecimal", "ixt:num-dot-decimal"):
-        raise RelayError("financial_unsupported_format", fmt or "missing")
+        raise RelayError("financial_unsupported_format", f"{ctx_tag}:{fmt or 'missing'}")
 
     unit_ref = attrs.get("unitref")
     if not unit_ref or unit_ref not in parser.units:
-        raise RelayError("financial_unsupported_unit", str(unit_ref))
+        raise RelayError("financial_unsupported_unit", f"{ctx_tag}:{unit_ref}")
     unit_def = parser.units[unit_ref]
     if kind == "eps":
         expected_unit = {"measures": [], "numerator": ["iso4217:TWD"], "denominator": ["xbrli:shares"]}
         if unit_def != expected_unit:
-            raise RelayError("financial_unsupported_unit", unit_ref)
+            raise RelayError("financial_unsupported_unit", f"{ctx_tag}:{unit_ref}")
         canonical_unit = "TWD/share"
     else:
         expected_unit = {"measures": ["iso4217:TWD"], "numerator": [], "denominator": []}
         if unit_def != expected_unit:
-            raise RelayError("financial_unsupported_currency", unit_ref)
+            raise RelayError("financial_unsupported_currency", f"{ctx_tag}:{unit_ref}")
         canonical_unit = "TWD"
 
     sign = attrs.get("sign", "")
     if sign not in ("", "-"):
-        raise RelayError("financial_unsupported_sign", sign)
+        raise RelayError("financial_unsupported_sign", f"{ctx_tag}:{sign}")
 
     raw_display = fact["display_value"]
     cleaned_display = raw_display.replace("\xa0", "").replace("\u3000", "").strip()
     if not DECIMAL_DISPLAY_RE.match(cleaned_display):
-        raise RelayError("financial_invalid_number", raw_display)
+        raise RelayError("financial_invalid_number", f"{ctx_tag}:{raw_display}")
 
     scale_str = attrs.get("scale", "0").strip()
     if not SCALE_RE.match(scale_str):
-        raise RelayError("financial_unsupported_scale", scale_str)
+        raise RelayError("financial_unsupported_scale", f"{ctx_tag}:{scale_str}")
     scale = int(scale_str)
     if kind == "eps":
         if scale != 0:
-            raise RelayError("financial_unsupported_scale", f"eps_scale={scale}")
+            raise RelayError("financial_unsupported_scale", f"{ctx_tag}:eps_scale={scale}")
         raw_unit_label = "元/股"
     else:
         if scale < 0 or scale > 9:
-            raise RelayError("financial_unsupported_scale", f"monetary_scale={scale}")
+            raise RelayError("financial_unsupported_scale", f"{ctx_tag}:monetary_scale={scale}")
         raw_unit_label = {0: "元", 3: "仟元", 6: "百萬元"}.get(scale, f"TWD*10^{scale}")
 
     base = parse_exact_decimal(cleaned_display.replace(",", ""), "financial_invalid_number")
@@ -1000,22 +1004,6 @@ def extract_report(
     return out
 
 
-def _metric_signature(report: dict) -> dict:
-    metrics = report.get("metrics") or {}
-    sig = {}
-    for key, val in sorted(metrics.items()):
-        raw_val = val.get("value")
-        norm_val = parse_exact_decimal(raw_val) if raw_val is not None else None
-        sig[key] = (
-            norm_val,
-            val.get("unit"),
-            val.get("currency"),
-            val.get("basis"),
-            val.get("period"),
-        )
-    return sig
-
-
 def consolidate_reports(reports: list[dict]) -> dict[tuple[str, str], dict]:
     """依 (company_code, period) 彙整財報；同公司同期數字不同時兩份都留並標 restated。"""
     grouped: dict[tuple[str, str], list[dict]] = {}
@@ -1035,13 +1023,28 @@ def consolidate_reports(reports: list[dict]) -> dict[tuple[str, str], dict]:
         val_items = [item for item in items if item.get("status") in ("ok", "partial")]
         no_sq_items = [item for item in items if item.get("status") == "no_single_quarter_data"]
         fnf_items = [item for item in items if item.get("status") == "file_not_found"]
+        err_items = [item for item in items if item.get("status") == "extraction_error"]
         other_items = [
             item
             for item in items
-            if item.get("status") not in ("ok", "partial", "no_single_quarter_data", "file_not_found")
+            if item.get("status")
+            not in ("ok", "partial", "no_single_quarter_data", "file_not_found", "extraction_error")
         ]
         if other_items:
             raise RelayError("financial_invalid_report", f"{code}/{period}:{other_items[0].get('status')}")
+
+        if err_items and not val_items and not no_sq_items:
+            out[key] = {
+                "company_code": code,
+                "company_type": err_items[0].get("company_type"),
+                "period": period,
+                "status": "extraction_error",
+                "restated": False,
+                "selected": None,
+                "versions": err_items,
+                "other_attempts": fnf_items,
+            }
+            continue
 
         if val_items:
             dedup: dict[str, dict] = {}
@@ -1055,28 +1058,31 @@ def consolidate_reports(reports: list[dict]) -> dict[tuple[str, str], dict]:
                     (item.get("source") or {}).get("raw_sha256") or "",
                 ),
             )
-            if no_sq_items:
+            if no_sq_items or err_items:
                 out[key] = {
                     "company_code": code,
                     "company_type": versions[0].get("company_type"),
                     "period": period,
                     "status": "report_conflict",
                     "restated": False,
-                    "conflict_reason": "mixed_ok_and_no_single_quarter_data",
+                    "conflict_reason": "mixed_ok_and_error_or_no_single_quarter_data",
                     "selected": None,
-                    "versions": versions + no_sq_items,
+                    "versions": versions + no_sq_items + err_items,
                     "other_attempts": fnf_items,
                 }
                 continue
 
             all_keys = sorted({k for v in versions for k in (v.get("metrics") or {})})
             differing = []
+            incomplete_mismatch = []
             for metric_key in all_keys:
                 vals = []
-                comparable = []
+                non_null_comparable = []
+                missing_in_any = False
                 for v in versions:
                     m = (v.get("metrics") or {}).get(metric_key)
-                    if m is None:
+                    if m is None or m.get("value") is None:
+                        missing_in_any = True
                         vals.append(
                             {
                                 "value": None,
@@ -1085,7 +1091,6 @@ def consolidate_reports(reports: list[dict]) -> dict[tuple[str, str], dict]:
                                 "captured_at": (v.get("source") or {}).get("captured_at"),
                             }
                         )
-                        comparable.append(None)
                     else:
                         vals.append(
                             {
@@ -1095,30 +1100,20 @@ def consolidate_reports(reports: list[dict]) -> dict[tuple[str, str], dict]:
                                 "captured_at": (v.get("source") or {}).get("captured_at"),
                             }
                         )
-                        comparable.append(
+                        non_null_comparable.append(
                             (
-                                parse_exact_decimal(m.get("value")) if m.get("value") is not None else None,
+                                parse_exact_decimal(m.get("value")),
                                 m.get("unit"),
                                 m.get("currency"),
                                 m.get("basis"),
                             )
                         )
-                if len(set(comparable)) > 1:
+                if len(set(non_null_comparable)) > 1:
                     differing.append({"metric": metric_key, "versions": vals})
+                elif missing_in_any:
+                    incomplete_mismatch.append({"metric": metric_key, "versions": vals})
 
-            if not differing:
-                selected_status = "partial" if any(v.get("status") == "partial" for v in versions) else "ok"
-                out[key] = {
-                    "company_code": code,
-                    "company_type": versions[0].get("company_type"),
-                    "period": period,
-                    "status": selected_status,
-                    "restated": False,
-                    "selected": versions[0],
-                    "versions": versions,
-                    "other_attempts": fnf_items,
-                }
-            else:
+            if differing:
                 out[key] = {
                     "company_code": code,
                     "company_type": versions[0].get("company_type"),
@@ -1128,6 +1123,31 @@ def consolidate_reports(reports: list[dict]) -> dict[tuple[str, str], dict]:
                     "selected": None,
                     "versions": versions,
                     "differing_metrics": differing,
+                    "other_attempts": fnf_items,
+                }
+            elif incomplete_mismatch:
+                out[key] = {
+                    "company_code": code,
+                    "company_type": versions[0].get("company_type"),
+                    "period": period,
+                    "status": "report_conflict",
+                    "restated": False,
+                    "conflict_reason": "incomplete_version_mismatch",
+                    "selected": None,
+                    "versions": versions,
+                    "incomplete_metrics": incomplete_mismatch,
+                    "other_attempts": fnf_items,
+                }
+            else:
+                selected_status = "partial" if any(v.get("status") == "partial" for v in versions) else "ok"
+                out[key] = {
+                    "company_code": code,
+                    "company_type": versions[0].get("company_type"),
+                    "period": period,
+                    "status": selected_status,
+                    "restated": False,
+                    "selected": versions[0],
+                    "versions": versions,
                     "other_attempts": fnf_items,
                 }
         elif no_sq_items:
@@ -1231,20 +1251,20 @@ def _unwrap_period_slot(slot: dict | None) -> tuple[str, dict | None, dict | Non
             return "report_conflict", None, slot
         if status in ("ok", "partial") and isinstance(slot.get("selected"), dict):
             return status, slot["selected"], slot
-        if status in ("file_not_found", "no_single_quarter_data"):
+        if status in ("file_not_found", "no_single_quarter_data", "extraction_error"):
             return status, None, slot
         return "missing", None, slot
     status = slot.get("status")
     if status in ("ok", "partial"):
         return status, slot, None
-    if status in ("file_not_found", "no_single_quarter_data"):
+    if status in ("file_not_found", "no_single_quarter_data", "extraction_error"):
         return status, None, None
     return "missing", None, None
 
 
 def _validate_rubric_rule_text(company_type: str, rule_text: str, period_from: str, period_to: str) -> bool:
     pattern = _NON_FINANCIAL_RULE_RE if company_type == "general" else _FINANCIAL_RULE_RE
-    m = pattern.match(rule_text.strip())
+    m = pattern.fullmatch(rule_text.strip())
     if not m:
         return False
     p_a, p_b, p_to, p_from = m.groups()
@@ -1269,6 +1289,15 @@ def evaluate_financial_factor(
     levels = rubric.get("levels")
     if not isinstance(ff, dict) or not isinstance(levels, dict):
         return _unknown_factor(company_code, company_type, "rubric_incomplete", rubric_bundle)
+    unknown_ff_keys = set(ff.keys()) - _ALLOWED_FINANCIAL_FACTOR_KEYS
+    if unknown_ff_keys:
+        return _unknown_factor(
+            company_code,
+            company_type,
+            "rubric_rule_unsupported",
+            rubric_bundle,
+            detail="unknown_keys:" + ",".join(sorted(unknown_ff_keys)),
+        )
 
     periods = ff.get("periods")
     if not isinstance(periods, dict) or set(periods.keys()) != {"from", "to"}:
@@ -1383,6 +1412,15 @@ def evaluate_financial_factor(
                 company_code,
                 company_type,
                 "no_single_quarter_data",
+                rubric_bundle,
+                periods=period_pair,
+                detail=target_period,
+            )
+        if slot_status == "extraction_error":
+            return _unknown_factor(
+                company_code,
+                company_type,
+                "extraction_error",
                 rubric_bundle,
                 periods=period_pair,
                 detail=target_period,
@@ -1559,6 +1597,11 @@ def _compute_single_version_eps(
     *,
     allow_missing_metrics: bool = False,
 ) -> dict:
+    company_code = report.get("company_code")
+    if not isinstance(company_code, str) or not TW_CODE.match(company_code.strip()):
+        raise RelayError("financial_invalid_company_code", str(company_code))
+    company_code = company_code.strip()
+
     period = report.get("period")
     if not isinstance(period, str) or not period.strip():
         raise RelayError("financial_period_required")
@@ -1575,7 +1618,7 @@ def _compute_single_version_eps(
     if not isinstance(eps_metric, dict) or eps_metric.get("value") is None:
         if allow_missing_metrics:
             return {
-                "company_code": report.get("company_code"),
+                "company_code": company_code,
                 "company_type": report.get("company_type"),
                 "period": period,
                 "period_start": start_iso,
@@ -1588,7 +1631,9 @@ def _compute_single_version_eps(
                 "computed_eps": None,
                 "difference": None,
             }
-        raise RelayError("financial_missing_metric", f"{report.get('company_code')}/{period}/basic_eps")
+        raise RelayError("financial_missing_metric", f"{company_code}/{period}/basic_eps")
+    if eps_metric.get("company_code") and eps_metric.get("company_code") != company_code:
+        raise RelayError("financial_company_mismatch", f"basic_eps:{eps_metric.get('company_code')}")
     if eps_metric.get("period") != period or eps_metric.get("basis") != "consolidated_single_quarter":
         raise RelayError("financial_period_required", "basic_eps")
 
@@ -1629,7 +1674,9 @@ def _compute_single_version_eps(
                     "computed_eps": None,
                     "difference": None,
                 }
-            raise RelayError("financial_missing_metric", f"{report.get('company_code')}/{period}/net_profit_parent")
+            raise RelayError("financial_missing_metric", f"{company_code}/{period}/net_profit_parent")
+        if npp_metric.get("company_code") and npp_metric.get("company_code") != company_code:
+            raise RelayError("financial_company_mismatch", f"net_profit_parent:{npp_metric.get('company_code')}")
         if npp_metric.get("period") != period or npp_metric.get("basis") != "consolidated_single_quarter":
             raise RelayError("financial_period_required", "net_profit_parent")
         if npp_metric.get("unit") != "TWD":
@@ -1765,7 +1812,7 @@ def compute_published_eps(
                 share_source_norm,
                 allow_missing_metrics=allow_missing_metrics or status == "partial",
             )
-        if status in ("file_not_found", "no_single_quarter_data", "report_conflict"):
+        if status in ("file_not_found", "no_single_quarter_data", "report_conflict", "extraction_error"):
             period = report_or_consolidated.get("period")
             if not isinstance(period, str) or not period.strip():
                 raise RelayError("financial_period_required")
@@ -2068,8 +2115,9 @@ def regress_rs32(
         rs32_wrapper_sha = rs32_src.get("wrapperSha256")
         all_numbers_match = all(item["matches"] for item in numeric_comparisons)
         raw_matches = sample_raw_sha == rs32_rendered_sha
+        detected_enc = extracted["encoding"]["detected_encoding"]
         fp_note = (
-            "樣本檔為 MOPS 原始 cp950 位元組，RS-32 收據為瀏覽器渲染後的 UTF-8 字串與 wrapper JSON，"
+            f"樣本檔為 MOPS 原始 {detected_enc} 位元組，RS-32 收據為瀏覽器渲染後的 UTF-8 字串與 wrapper JSON，"
             + ("原件指紋相同，" if raw_matches else "原件指紋不同，")
             + ("單季數字完全一致" if all_numbers_match else "單季數字存在差異")
         )

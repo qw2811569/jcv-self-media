@@ -563,7 +563,7 @@ class FinancialFactorTests(unittest.TestCase):
             ("2027Q2", {"operating_profit": "1,500"}),
         )
 
-        # 規則檔文字與 periods 不一致或換成未知規則，回 unknown
+        # 規則檔文字與 periods 不一致或句尾附加未定義條件／未知欄位，皆須回 unknown
         rb_mismatch_rule = self._custom_rubric(
             financial_factor={
                 "periods": {"from": "2027Q1", "to": "2027Q2"},
@@ -574,6 +574,45 @@ class FinancialFactorTests(unittest.TestCase):
         self.assertEqual(res_rule["status"], "unknown")
         self.assertIsNone(res_rule["suggested_level"])
         self.assertEqual(res_rule["reason_code"], "rubric_rule_unsupported")
+
+        # 一般公司句尾加條件（必須 fullmatch 拒收）
+        rb_tail_general = self._custom_rubric(
+            financial_factor={
+                "periods": {"from": "2027Q1", "to": "2027Q2"},
+                "nonFinancial": "一般公司比較2027Q1與2027Q2單季同口徑營業利益：2027Q2金額高於2027Q1即為本業改善，但增幅須達10%才給1。",
+            }
+        )
+        res_tail_g = financials.evaluate_financial_factor("9901", "general", eq_map, rb_tail_general)
+        self.assertEqual(res_tail_g["status"], "unknown")
+        self.assertEqual(res_tail_g["reason_code"], "rubric_rule_unsupported")
+
+        # 金控句尾加條件（必須 fullmatch 拒收）
+        fh_map = self._make_period_map(
+            "2883", "financial_holding",
+            ("2027Q1", {"net_revenue": "5,000", "net_profit": "2,000"}),
+            ("2027Q2", {"net_revenue": "5,500", "net_profit": "2,200"}),
+        )
+        rb_tail_fh = self._custom_rubric(
+            financial_factor={
+                "periods": {"from": "2027Q1", "to": "2027Q2"},
+                "financial": "金融業比較2027Q1與2027Q2單季同口徑淨收益與本期淨利；兩者2027Q2均高於2027Q1才算獲利改善，但須扣掉股利收入。",
+            }
+        )
+        res_tail_fh = financials.evaluate_financial_factor("2883", "financial_holding", fh_map, rb_tail_fh)
+        self.assertEqual(res_tail_fh["status"], "unknown")
+        self.assertEqual(res_tail_fh["reason_code"], "rubric_rule_unsupported")
+
+        # financialFactor 含不認得的鍵也須回 unknown
+        rb_unknown_key = self._custom_rubric(
+            financial_factor={
+                "periods": {"from": "2027Q1", "to": "2027Q2"},
+                "nonFinancial": "一般公司比較2027Q1與2027Q2單季同口徑營業利益：2027Q2金額高於2027Q1即為本業改善；營益率與EPS須另行揭露，不作為得分必要條件。",
+                "minGrowthPct": 10,
+            }
+        )
+        res_uk = financials.evaluate_financial_factor("9901", "general", eq_map, rb_unknown_key)
+        self.assertEqual(res_uk["status"], "unknown")
+        self.assertEqual(res_uk["reason_code"], "rubric_rule_unsupported")
 
         # 兩季報告放反或放入別家公司報告，不得算出分數
         swapped = {"2027Q1": eq_map["2027Q2"], "2027Q2": eq_map["2027Q1"]}
@@ -669,13 +708,19 @@ class EpsAndRestatementTests(unittest.TestCase):
             financials.summarize_published_eps_quarters([dict(q1, period=None)])
         self.assertEqual(ctx.exception.code, "financial_period_required")
 
-        # 混入不同公司 EPS 必須拒收
+        # 混入不同公司 EPS 或指標公司代號不符必須拒收
         raw_other = build_synthetic_ixbrl(code="2330", period="2026Q3")
         q_other = financials.compute_published_eps(
             financials.extract_report(raw_other, _make_receipt(raw_other, code="2330", period="2026Q3"), "2330", "2026Q3")
         )
         with self.assertRaises(RelayError) as ctx:
             financials.summarize_published_eps_quarters([q1, q_other])
+        self.assertEqual(ctx.exception.code, "financial_company_mismatch")
+
+        bad_metric_co = json.loads(json.dumps(report))
+        bad_metric_co["metrics"]["basic_eps"]["company_code"] = "2330"
+        with self.assertRaises(RelayError) as ctx:
+            financials.compute_published_eps(bad_metric_co)
         self.assertEqual(ctx.exception.code, "financial_company_mismatch")
 
     def test_restated_same_company_same_period_keeps_both_and_never_auto_picks(self):
@@ -713,6 +758,25 @@ class EpsAndRestatementTests(unittest.TestCase):
         self.assertEqual(same_cons[("9901", "2026Q3")]["status"], "ok")
         self.assertFalse(same_cons[("9901", "2026Q3")]["restated"])
 
+        # 一份有值、另一份缺欄位（partial）：標 report_conflict 而非誤標 restated
+        raw_partial_missing = build_synthetic_ixbrl(
+            code="9901",
+            period="2026Q3",
+            values={"operating_profit": "1,000,000"},
+            skip_metrics={"net_profit_parent"},
+        )
+        r_partial = financials.extract_report(
+            raw_partial_missing,
+            _make_receipt(raw_partial_missing, captured_at="2026-11-12T10:00:00+08:00"),
+            "9901",
+            "2026Q3",
+            allow_partial=True,
+        )
+        inc_cons = financials.consolidate_reports([r1, r_partial])
+        self.assertEqual(inc_cons[("9901", "2026Q3")]["status"], "report_conflict")
+        self.assertFalse(inc_cons[("9901", "2026Q3")]["restated"])
+        self.assertEqual(inc_cons[("9901", "2026Q3")]["conflict_reason"], "incomplete_version_mismatch")
+
         # 一份有單季欄、另一份無單季欄：標 report_conflict 而非空 differing_metrics 的 restated
         raw_no_sq = build_synthetic_ixbrl(
             code="9901",
@@ -732,18 +796,25 @@ class CliAndRealSampleTests(unittest.TestCase):
             tmp_dir = Path(tmp)
             raw_q2 = build_synthetic_ixbrl(code="9901", period="2026Q2", values={"operating_profit": "1,000,000"})
             raw_q3 = build_synthetic_ixbrl(code="9901", period="2026Q3", values={"operating_profit": "1,500,000"})
-            # 第二家公司 9902 的 Q3 缺 operating_profit（但有其他欄位），不應拖垮整批 evaluate
+            # 第二家公司 9902 的 Q3 缺 operating_profit，第三家 9903 是壞檔（重複 fact），都不應拖垮 9901
             raw_9902_q2 = build_synthetic_ixbrl(code="9902", period="2026Q2", values={"operating_profit": "500,000"})
             raw_9902_q3_partial = build_synthetic_ixbrl(code="9902", period="2026Q3", skip_metrics={"operating_profit"})
+            dup_9903 = (
+                '<ix:nonFraction name="ifrs-full:ProfitLossFromOperatingActivities" contextRef="From20260701To20260930" '
+                'format="ixt:numdotdecimal" scale="3" unitRef="TWD">1,234,567</ix:nonFraction>'
+            )
+            raw_9903_bad = build_synthetic_ixbrl(code="9903", period="2026Q3", extra_facts=[dup_9903])
 
             p_q2 = tmp_dir / "q2.html"
             p_q3 = tmp_dir / "q3.html"
             p_9902_q2 = tmp_dir / "9902_q2.html"
             p_9902_q3 = tmp_dir / "9902_q3.html"
+            p_9903_q3 = tmp_dir / "9903_q3.html"
             p_q2.write_bytes(raw_q2)
             p_q3.write_bytes(raw_q3)
             p_9902_q2.write_bytes(raw_9902_q2)
             p_9902_q3.write_bytes(raw_9902_q3_partial)
+            p_9903_q3.write_bytes(raw_9903_bad)
 
             rec_q3 = tmp_dir / "q3.receipt.json"
             rec_q3.write_text(json.dumps(_make_receipt(raw_q3, code="9901", period="2026Q3")), encoding="utf-8")
@@ -773,6 +844,7 @@ class CliAndRealSampleTests(unittest.TestCase):
                             {"html_path": "q3.html", "receipt": _make_receipt(raw_q3, code="9901", period="2026Q3"), "company_code": "9901", "period": "2026Q3", "company_type": "general"},
                             {"html_path": "9902_q2.html", "receipt": _make_receipt(raw_9902_q2, code="9902", period="2026Q2"), "company_code": "9902", "period": "2026Q2", "company_type": "general"},
                             {"html_path": "9902_q3.html", "receipt": _make_receipt(raw_9902_q3_partial, code="9902", period="2026Q3"), "company_code": "9902", "period": "2026Q3", "company_type": "general"},
+                            {"html_path": "9903_q3.html", "receipt": _make_receipt(raw_9903_bad, code="9903", period="2026Q3"), "company_code": "9903", "period": "2026Q3", "company_type": "general"},
                         ],
                         "share_counts": {
                             "9901:2026Q3": {"share_count": "1000000000", "share_source": "caller:test"},
@@ -792,31 +864,38 @@ class CliAndRealSampleTests(unittest.TestCase):
             ev_out = json.loads(stdout2.getvalue())
             by_co = {c["company_code"]: c for c in ev_out["companies"]}
             self.assertEqual(by_co["9901"]["financial_factor"]["suggested_level"], 1)
+            self.assertIn("other_attempts", by_co["9901"]["periods"]["2026Q3"])
             self.assertEqual(by_co["9902"]["financial_factor"]["status"], "unknown")
             self.assertEqual(by_co["9902"]["financial_factor"]["reason_code"], "missing_required_metric")
+            self.assertEqual(by_co["9903"]["periods"]["2026Q3"]["status"], "extraction_error")
+            self.assertEqual(by_co["9903"]["financial_factor"]["status"], "unknown")
 
-            # share_counts 格式寫錯時不可靜默忽略
-            bad_manifest = tmp_dir / "bad_manifest.json"
-            bad_manifest.write_text(
-                json.dumps(
-                    {
-                        "reports": [
-                            {"html_path": "q3.html", "receipt": _make_receipt(raw_q3, code="9901", period="2026Q3"), "company_code": "9901", "period": "2026Q3"},
-                        ],
-                        "share_counts": {"9901:2026Q3": {"share_source": "missing_count"}},
-                    }
-                ),
-                encoding="utf-8",
-            )
-            stdout_bad_sc = io.StringIO()
-            with contextlib.redirect_stdout(stdout_bad_sc):
-                rc_bad_sc = extract_financials.main([
-                    "evaluate",
-                    "--manifest", str(bad_manifest),
-                    "--rubric", str(RS32_DIR / "rubric.json"),
-                ])
-            self.assertEqual(rc_bad_sc, 2)
-            self.assertEqual(json.loads(stdout_bad_sc.getvalue())["code"], "financial_invalid_share_count")
+            # share_counts 打錯鍵名或漏填 share_count 時不可靜默忽略
+            for bad_sc in (
+                {"9901:2026Q3": {"share_source": "missing_count"}},
+                {"9901:2026Q9": {"share_count": "1000000000", "share_source": "typo_period"}},
+            ):
+                bad_manifest = tmp_dir / "bad_manifest.json"
+                bad_manifest.write_text(
+                    json.dumps(
+                        {
+                            "reports": [
+                                {"html_path": "q3.html", "receipt": _make_receipt(raw_q3, code="9901", period="2026Q3"), "company_code": "9901", "period": "2026Q3"},
+                            ],
+                            "share_counts": bad_sc,
+                        }
+                    ),
+                    encoding="utf-8",
+                )
+                stdout_bad_sc = io.StringIO()
+                with contextlib.redirect_stdout(stdout_bad_sc):
+                    rc_bad_sc = extract_financials.main([
+                        "evaluate",
+                        "--manifest", str(bad_manifest),
+                        "--rubric", str(RS32_DIR / "rubric.json"),
+                    ])
+                self.assertEqual(rc_bad_sc, 2)
+                self.assertIn(json.loads(stdout_bad_sc.getvalue())["code"], ("financial_invalid_share_count", "financial_share_counts_invalid_key"))
 
             stdout3 = io.StringIO()
             with contextlib.redirect_stdout(stdout3):
