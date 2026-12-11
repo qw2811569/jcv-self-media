@@ -13,10 +13,11 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+import zlib
 
 from helpers import AREA
 from relaylib import citations, deck, jsjson
-from relaylib.common import RelayError
+from relaylib.common import RelayError, sha256
 
 sys.path.insert(0, str(AREA))
 import relay  # noqa: E402
@@ -30,13 +31,15 @@ def make_deck_md(
     name="測試科",
     date="2026-12-01",
     url=None,
-    sha=SAMPLE_SHA,
+    sha=None,
     declared_pages=None,
     pages=None,
     title_line=None,
     extra_header=(),
     tool_line="Apple PDFKit＋Vision 繁中 OCR（補抽 2 頁圖表）",
 ):
+    if sha is None:
+        sha = SAMPLE_SHA if (code, name, date) == ("9901", "測試科", "2026-12-01") else sha256(f"{code}|{name}|{date}")
     if url is None:
         url = f"https://mopsov.twse.com.tw/nas/STR/{code}{date.replace('-', '')}M001.pdf"
     if pages is None:
@@ -809,6 +812,827 @@ class DeckMeasureAndDeterminismTests(unittest.TestCase):
             parsed = json.loads(buf.getvalue())
             self.assertEqual(parsed["corpus_fingerprint"], r1["corpus_fingerprint"])
             self.assertNotIn(secret_phrase, buf.getvalue())
+
+
+def make_minimal_pdf(
+    page_count=2,
+    *,
+    corrupt_eof=False,
+    encrypted=False,
+    fake_header=False,
+    extra_bytes=b"",
+    objstm=False,
+):
+    """僅用標準函式庫產生最小合法（或刻意損壞）的測試 PDF 位元組。"""
+    if fake_header:
+        return b"NOT-A-PDF-FILE\n%%EOF\n"
+
+    if objstm:
+        parts = [f"{i + 1} 0 R".encode("ascii") for i in range(2, 2 + page_count)]
+        kids = b" ".join(parts)
+        objs = [
+            (1, b"<< /Type /Catalog /Pages 2 0 R >>"),
+            (2, f"<< /Type /Pages /Kids [{kids.decode('ascii')}] /Count {page_count} >>".encode("ascii")),
+        ]
+        for idx in range(page_count):
+            objs.append((3 + idx, b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] >>"))
+        header_tokens = []
+        body_chunks = []
+        offset = 0
+        for num, content in objs:
+            header_tokens.append(f"{num} {offset}")
+            body_chunks.append(content + b"\n")
+            offset += len(content) + 1
+        header_bytes = (" ".join(header_tokens) + "\n").encode("ascii")
+        compressed = zlib.compress(header_bytes + b"".join(body_chunks))
+        enc_entry = b" /Encrypt 99 0 R" if encrypted else b""
+        pdf_parts = [
+            b"%PDF-1.5\n",
+            (
+                f"10 0 obj\n<< /Type /ObjStm /N {len(objs)} /First {len(header_bytes)} "
+                f"/Filter /FlateDecode /Length {len(compressed)} >>\nstream\n"
+            ).encode("ascii"),
+            compressed,
+            b"\nendstream\nendobj\n",
+            (
+                f"11 0 obj\n<< /Type /XRef /Size 12 /Root 1 0 R{enc_entry.decode('ascii')} /Length 0 >>\n"
+                "stream\n\nendstream\nendobj\n"
+            ).encode("ascii"),
+        ]
+        if extra_bytes:
+            pdf_parts.append(b"% " + extra_bytes + b"\n")
+        if not corrupt_eof:
+            pdf_parts.append(b"startxref\n0\n%%EOF\n")
+        return b"".join(pdf_parts)
+
+    kids_str = " ".join(f"{3 + i} 0 R" for i in range(page_count))
+    chunks = [
+        b"%PDF-1.4\n",
+        b"1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n",
+        f"2 0 obj\n<< /Type /Pages /Kids [{kids_str}] /Count {page_count} >>\nendobj\n".encode("ascii"),
+    ]
+    for i in range(page_count):
+        chunks.append(f"{3 + i} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] >>\nendobj\n".encode("ascii"))
+    if extra_bytes:
+        chunks.append(b"% " + extra_bytes + b"\n")
+    enc_entry = " /Encrypt 99 0 R" if encrypted else ""
+    chunks.append(f"trailer\n<< /Size {3 + page_count} /Root 1 0 R{enc_entry} >>\n".encode("ascii"))
+    if not corrupt_eof:
+        chunks.append(b"startxref\n0\n%%EOF\n")
+    return b"".join(chunks)
+
+
+def make_pdftext(
+    pdf_bytes,
+    *,
+    code="9901",
+    name="測試科",
+    date="2026-12-01",
+    pages=None,
+    page_count=None,
+    original_sha256=None,
+    tool_version="pdftext/v1",
+    schema="relay-pdftext/v1",
+):
+    if pages is None:
+        pages = [
+            {
+                "page_number": 1,
+                "page_text": f"{code} {name} 法說會\n2026 年第四季營運說明。",
+                "page_text_sha256": sha256(f"{code} {name} 法說會\n2026 年第四季營運說明。"),
+                "text_source": "text_layer",
+                "page_kind": "text",
+            },
+            {
+                "page_number": 2,
+                "page_text": "圖表辨識摘要\n• 毛利率維持 45.8% 水準。",
+                "page_text_sha256": sha256("圖表辨識摘要\n• 毛利率維持 45.8% 水準。"),
+                "text_source": "image_ocr",
+                "page_kind": "mixed",
+            },
+        ]
+    return {
+        "schema": schema,
+        "original_sha256": sha256(pdf_bytes) if original_sha256 is None else original_sha256,
+        "page_count": len(pages) if page_count is None else page_count,
+        "tool_version": tool_version,
+        "stock_code": code,
+        "company_name": name,
+        "doc_date": date,
+        "pages": pages,
+    }
+
+
+def make_fetch_receipt(
+    pdf_bytes,
+    *,
+    code="9901",
+    date="2026-12-01",
+    name="測試科",
+    url=None,
+    captured_at="2026-12-11T10:00:00+08:00",
+    http_status=200,
+    result_code="ok",
+    sha256_val=None,
+    byte_len=None,
+    schema="relay-fetch/v1",
+    as_requests=True,
+):
+    if url is None:
+        url = f"https://mopsov.twse.com.tw/nas/STR/{code}{date.replace('-', '')}M001.pdf"
+    row = {
+        "url": url,
+        "captured_at": captured_at,
+        "http_status": http_status,
+        "bytes": len(pdf_bytes) if byte_len is None else byte_len,
+        "sha256": sha256(pdf_bytes) if sha256_val is None else sha256_val,
+        "result_code": result_code,
+        "stock_code": code,
+        "company_name": name,
+        "doc_date": date,
+    }
+    if as_requests:
+        return {"schema": schema, "requests": [row]}
+    return dict(row, schema=schema)
+
+
+class DeckHardeningTests(unittest.TestCase):
+    def test_header_whitelist_and_second_title_rejection(self):
+        # 該收：完整 8 行白名單檔頭（含本週法說登記內含「公司」字樣、下載時間、原文字數、總表、公司名稱）。
+        valid_full = make_deck_md(
+            extra_header=(
+                "- 公司名稱：測試科",
+                "- 本週法說登記：115/12/01 14:00（上市｜總公司會議室）",
+                "- 下載時間：2026-12-09 18:59:48 +08:00",
+                "- 原文字數：1,234",
+                "- 總表：[[00-總表]]",
+            )
+        )
+        ok_res = deck.parse_deck_text("9901-測試科-20261201.md", valid_full)
+        self.assertTrue(ok_res["ok"], ok_res.get("codes"))
+        self.assertEqual(ok_res["deck"]["intake_source"], "legacy")
+        self.assertEqual(ok_res["deck"]["original"], "not_on_hand")
+        self.assertFalse(ok_res["deck"]["eligible"])
+
+        # 該擋：第二行標題（含別家公司代號、H2、全形井號）、未列白名單欄位、純文字、自稱 eligible/verified、變形與重複可選欄位、偷渡。
+        reject_cases = [
+            ("第二行標題帶別家代號", ("# 9992 他公司 法說會簡報文字（2026-12-01）",), ["deck_duplicate_title"]),
+            ("第二行H2標題", ("## 附錄標題",), ["deck_duplicate_title"]),
+            ("全形井號第二行標題", ("＃ 9992 他公司",), ["deck_duplicate_title"]),
+            ("未列白名單欄位", ("- 備註：這是未允許的多餘欄位",), ["deck_unknown_header_line"]),
+            ("無列表符號純文字", ("這是一行夾帶的說明文字",), ["deck_unknown_header_line"]),
+            ("自稱eligible為true", ("- eligible：true",), ["deck_unknown_header_line"]),
+            ("自稱original為verified", ("- original：verified",), ["deck_unknown_header_line"]),
+            (
+                "重複本週法說登記（含符號變形）",
+                ("- 本週法說登記：115/12/01 14:00", "+ **本 週 法 說 登 記**：115/12/02 14:00"),
+                ["deck_duplicate_header_field"],
+            ),
+            (
+                "重複總表（全形星號變形）",
+                ("- 總表：[[00-索引]]", "* **總 表**：[[00-另一索引]]"),
+                ["deck_duplicate_header_field"],
+            ),
+            (
+                "重複公司名稱（公司與公司名稱）",
+                ("- 公司名稱：測試科", "- 公司：測試科"),
+                ["deck_duplicate_header_field"],
+            ),
+            ("重複下載時間", ("- 下載時間：2026-12-01 10:00:00 +08:00", "- 下載時間：2026-12-02 10:00:00 +08:00"), ["deck_duplicate_header_field"]),
+            ("重複原文字數", ("- 原文字數：100", "- 原文字數：200"), ["deck_duplicate_header_field"]),
+        ]
+        for label, extra, expected in reject_cases:
+            with self.subTest(label=label):
+                res = deck.parse_deck_text("9901-測試科-20261201.md", make_deck_md(extra_header=extra))
+                self.assertFalse(res["ok"], label)
+                self.assertEqual(res["codes"], expected, label)
+
+        # 欄位值內偷渡第二個 SHA-256 亦必擋下。
+        smuggled = make_deck_md(tool_line=f"pypdf；SHA-256：`{'f' * 64}`")
+        r_smug = deck.parse_deck_text("9901-測試科-20261201.md", smuggled)
+        self.assertFalse(r_smug["ok"])
+        self.assertEqual(r_smug["codes"], ["deck_duplicate_header_field"])
+
+        # 單一必備欄位若被寫成變形格式，不可放過。
+        deformed_only_url = make_deck_md(
+            url="__OMIT__",
+            extra_header=("+ **來 源 網 址**：https://mopsov.twse.com.tw/nas/STR/990120261201M001.pdf",),
+        )
+        r_def = deck.parse_deck_text("9901-測試科-20261201.md", deformed_only_url)
+        self.assertFalse(r_def["ok"])
+        self.assertIn("deck_unknown_header_line", r_def["codes"])
+
+    def test_company_name_equivalence_and_three_way_consistency(self):
+        # 該收：全半形、-KY/-DR/-創、彈性面額 *、大小寫。
+        accept_cases = [
+            ("三處完全相同", "9901-測試科-20261201.md", "9901", "測試科", "測試科", "測試科"),
+            ("全半形英數差異", "9901-ABC科-20261201.md", "9901", "ABC科", "ＡＢＣ科", "abc科"),
+            ("KY有無連字號與全形", "1590-亞德客-KY-20261201.md", "1590", "亞德客-KY", "亞德客－ＫＹ", "亞德客KY"),
+            ("KY有無後綴", "3661-世芯-KY-20261201.md", "3661", "世芯-KY", "世芯", "世芯-ky"),
+            ("彈性面額星號", "2327-國巨-20261201.md", "2327", "國巨", "國巨*", "國巨＊"),
+            ("星號加KY組合", "6415-矽力-KY-20261201.md", "6415", "矽力-KY", "矽力*-KY", "矽力＊-KY"),
+            ("DR與創新板", "9902-範例-DR-20261201.md", "9902", "範例-DR", "範例", "範例DR"),
+            ("創新板-創", "9903-新創-創-20261201.md", "9903", "新創-創", "新創", None),
+            ("KY創組合", "9904-跨境-KY-20261201.md", "9904", "跨境-KY", "跨境-KY創", None),
+        ]
+        for label, fname, code, fn_n, title_n, hdr_n in accept_cases:
+            with self.subTest(label=label):
+                extra = (f"- 公司名稱：{hdr_n}",) if hdr_n is not None else ()
+                md = make_deck_md(
+                    code=code,
+                    name=fn_n,
+                    title_line=f"# {code} {title_n} 法說會簡報文字（2026-12-01）",
+                    extra_header=extra,
+                )
+                res = deck.parse_deck_text(fname, md)
+                self.assertTrue(res["ok"], (label, res.get("codes")))
+
+        # 該擋：檔名／標題／檔頭公司名不一致、非表列字尾（例如「股份有限公司」）、不當星號、實名結尾「創」。
+        reject_cases = [
+            ("檔名與標題不同公司", "9901-測試科-20261201.md", "9901", "測試科", "他公司", None, "deck_company_name_mismatch"),
+            ("檔名標題一致但檔頭不同", "9901-測試科-20261201.md", "9901", "測試科", "測試科", "別家科", "deck_company_name_mismatch"),
+            ("南亞與南亞科不可混", "1303-南亞-20261201.md", "1303", "南亞", "南亞科", None, "deck_company_name_mismatch"),
+            ("股份有限公司不在等價表", "9901-測試科-20261201.md", "9901", "測試科", "測試科股份有限公司", None, "deck_company_name_mismatch"),
+            ("緯創不可簡寫成緯", "3231-緯創-20261201.md", "3231", "緯創", "緯", None, "deck_company_name_mismatch"),
+            ("星號不可出現在字中", "2327-國巨-20261201.md", "2327", "國巨", "國*巨", None, "deck_company_name_mismatch"),
+            ("雙星號不可接受", "2327-國巨-20261201.md", "2327", "國巨", "國巨**", None, "deck_company_name_mismatch"),
+            ("字間空白不可隨意移除", "9901-測試科-20261201.md", "9901", "測試科", "測 試科", None, "deck_company_name_mismatch"),
+            ("僅剩後綴視同缺公司名", "9901--KY-20261201.md", "9901", "-KY", "-KY", None, "deck_missing_company_name"),
+        ]
+        for label, fname, code, fn_n, title_n, hdr_n, expected_code in reject_cases:
+            with self.subTest(label=label):
+                extra = (f"- 公司名稱：{hdr_n}",) if hdr_n is not None else ()
+                md = make_deck_md(
+                    code=code,
+                    name=fn_n,
+                    title_line=f"# {code} {title_n} 法說會簡報文字（2026-12-01）",
+                    extra_header=extra,
+                )
+                res = deck.parse_deck_text(fname, md)
+                self.assertFalse(res["ok"], label)
+                self.assertIn(expected_code, res["codes"], label)
+
+    def test_duplicate_detection_by_original_sha_and_content_and_version_acceptance(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            shared_pages = [(1, "主文件第一頁。\n• 毛利率維持 45.8%。")]
+            base_sha = "a" * 64
+            alt_sha = "b" * 64
+
+            # 0. 被拒收的壞檔不可污染重複偵測。
+            (root / "0100-壞檔-20261201.md").write_text(
+                make_deck_md(code="0100", name="壞檔", sha="__OMIT__", pages=shared_pages),
+                encoding="utf-8",
+            )
+            # 1. 主檔（依檔名排序最先被收）。
+            (root / "9901-測試科-20261201.md").write_text(
+                make_deck_md(code="9901", name="測試科", date="2026-12-01", sha=base_sha, pages=shared_pages),
+                encoding="utf-8",
+            )
+            # 2. 同公司不同日期、不同原件 SHA 與不同內容：必須兩份都收！
+            (root / "9901-測試科-20261208.md").write_text(
+                make_deck_md(
+                    code="9901",
+                    name="測試科",
+                    date="2026-12-08",
+                    sha="c" * 64,
+                    pages=[(1, "新版第一頁。\n• 毛利率升至 47.2%。")],
+                ),
+                encoding="utf-8",
+            )
+            # 3. 不同檔名，僅原件 SHA-256 相同。
+            (root / "9992-分身甲-20261201.md").write_text(
+                make_deck_md(
+                    code="9992",
+                    name="分身甲",
+                    date="2026-12-01",
+                    sha=base_sha,
+                    pages=[(1, "不同文字內容。\n• 營收成長 10%。")],
+                ),
+                encoding="utf-8",
+            )
+            # 4. 不同檔名，僅全文指紋相同（原件 SHA 不同）。
+            (root / "9993-分身乙-20261201.md").write_text(
+                make_deck_md(
+                    code="9993",
+                    name="分身乙",
+                    date="2026-12-01",
+                    sha=alt_sha,
+                    pages=shared_pages,
+                ),
+                encoding="utf-8",
+            )
+            # 5. 不同檔名，原件 SHA-256 與全文指紋兩者皆相同。
+            (root / "9994-分身丙-20261201.md").write_text(
+                make_deck_md(
+                    code="9994",
+                    name="分身丙",
+                    date="2026-12-01",
+                    sha=base_sha,
+                    pages=shared_pages,
+                ),
+                encoding="utf-8",
+            )
+
+            out = deck.ingest_dir(root)
+            self.assertEqual(out["accepted_count"], 2)
+            self.assertEqual(
+                [d["filename"] for d in out["accepted"]],
+                ["9901-測試科-20261201.md", "9901-測試科-20261208.md"],
+            )
+            rej_map = {r["filename"]: r for r in out["rejected"]}
+            self.assertEqual(rej_map["0100-壞檔-20261201.md"]["codes"], ["deck_missing_sha256"])
+
+            self.assertEqual(rej_map["9992-分身甲-20261201.md"]["codes"], ["deck_duplicate_original_sha256"])
+            self.assertEqual(rej_map["9992-分身甲-20261201.md"]["duplicate_of"], "9901-測試科-20261201.md")
+
+            self.assertEqual(rej_map["9993-分身乙-20261201.md"]["codes"], ["deck_duplicate_content"])
+            self.assertEqual(rej_map["9993-分身乙-20261201.md"]["duplicate_of"], "9901-測試科-20261201.md")
+
+            self.assertEqual(
+                rej_map["9994-分身丙-20261201.md"]["codes"],
+                ["deck_duplicate_original_sha256", "deck_duplicate_content"],
+            )
+            self.assertEqual(rej_map["9994-分身丙-20261201.md"]["duplicate_of"], "9901-測試科-20261201.md")
+            self.assertEqual(
+                rej_map["9994-分身丙-20261201.md"]["duplicate_matches"]["original_sha256"]["filename"],
+                "9901-測試科-20261201.md",
+            )
+            self.assertEqual(
+                rej_map["9994-分身丙-20261201.md"]["duplicate_matches"]["content_sha256"]["filename"],
+                "9901-測試科-20261201.md",
+            )
+
+    def test_fullwidth_digits_rejected_in_metadata_and_allowed_in_body(self):
+        # 該收：全形數字僅出現在簡報內文（不影響結構欄位）。
+        ok_body = deck.parse_deck_text(
+            "9901-測試科-20261201.md",
+            make_deck_md(declared_pages=1, pages=[(1, "營運摘要\n• 毛利率維持 ４５.８％。")],),
+        )
+        self.assertTrue(ok_body["ok"], ok_body.get("codes"))
+
+        # 該擋：全形數字出現在檔名代號／日期、標題代號／日期、頁數、單頁頁碼、第二頁頁碼、原文字數。
+        cases = [
+            ("檔名全形代號", "９９０１-測試科-20261201.md", make_deck_md(), "deck_missing_stock_code"),
+            ("檔名全形日期", "9901-測試科-２０２６１２０１.md", make_deck_md(), "deck_missing_date"),
+            (
+                "標題全形代號",
+                "9901-測試科-20261201.md",
+                make_deck_md(title_line="# ９９０１ 測試科 法說會簡報文字（2026-12-01）"),
+                "deck_missing_stock_code",
+            ),
+            (
+                "標題全形日期",
+                "9901-測試科-20261201.md",
+                make_deck_md(title_line="# 9901 測試科 法說會簡報文字（２０２６-１２-０１）"),
+                "deck_missing_date",
+            ),
+            (
+                "檔頭頁數全形數字",
+                "9901-測試科-20261201.md",
+                make_deck_md(declared_pages="２"),
+                "deck_missing_page_count",
+            ),
+            (
+                "單頁頁碼全形數字",
+                "9901-測試科-20261201.md",
+                make_deck_md(declared_pages=1, pages=[("１", "第一頁測試內容。")]),
+                "deck_missing_page_markers",
+            ),
+            (
+                "第二頁頁碼全形數字",
+                "9901-測試科-20261201.md",
+                make_deck_md(declared_pages=2, pages=[(1, "第一頁內容。"), ("２", "第二頁內容。")]),
+                "deck_page_count_mismatch",
+            ),
+            (
+                "檔頭原文字數全形數字",
+                "9901-測試科-20261201.md",
+                make_deck_md(extra_header=("- 原文字數：１２３",)),
+                "deck_unknown_header_line",
+            ),
+        ]
+        for label, fname, text, expected_code in cases:
+            with self.subTest(label=label):
+                res = deck.parse_deck_text(fname, text)
+                self.assertFalse(res["ok"], label)
+                self.assertIn(expected_code, res["codes"], label)
+
+
+class DeckVerifiedIntakeTests(unittest.TestCase):
+    def test_verified_intake_happy_path_objstm_and_citations_integration(self):
+        for use_objstm in (False, True):
+            with self.subTest(objstm=use_objstm), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                pdf_bytes = make_minimal_pdf(2, objstm=use_objstm)
+                pdf_path = root / "9901-測試科-20261201.pdf"
+                pdf_path.write_bytes(pdf_bytes)
+
+                # 刻意在檔案內容裡夾帶假裝已過關的欄位，確認程式不受騙且照樣驗過三邊才算數。
+                pt = make_pdftext(pdf_bytes)
+                pt["eligible"] = False  # 反向假值也必須被程式重算覆寫為 True
+                pt_path = root / "pdftext.json"
+                pt_path.write_text(jsjson.pretty(pt), encoding="utf-8")
+
+                fr = make_fetch_receipt(pdf_bytes)
+                fr["requests"].append({
+                    "url": "https://mopsov.twse.com.tw/mops/web/ajax_t100sb02_1?co_id=9901",
+                    "captured_at": "2026-12-11T09:59:50+08:00",
+                    "http_status": 200,
+                    "bytes": 512,
+                    "sha256": "1" * 64,
+                    "result_code": "ok",
+                })
+                fr_path = root / "fetch.json"
+                fr_path.write_text(jsjson.pretty(fr), encoding="utf-8")
+
+                res = deck.ingest_verified(pdf_path, pt_path, fr_path, company_name="測試科*")
+                self.assertTrue(res["ok"], res.get("codes"))
+                d = res["deck"]
+                self.assertEqual(d["schema"], deck.SCHEMA)
+                self.assertEqual(d["intake_source"], "verified")
+                self.assertEqual(d["original"], "verified")
+                self.assertTrue(d["eligible"])
+                self.assertEqual(d["original_sha256"], sha256(pdf_bytes))
+                self.assertEqual(d["page_count"], 2)
+                self.assertEqual(d["pages"][0]["text_source"], "text_layer")
+                self.assertEqual(d["pages"][1]["text_source"], "image_ocr")
+                self.assertEqual(d["verification"]["pdf_bytes"], len(pdf_bytes))
+                self.assertEqual(d["verification"]["fetch_schema"], "relay-fetch/v1")
+                self.assertEqual(d["verification"]["pdftext_schema"], "relay-pdftext/v1")
+
+                # 既有 citations 簡報模式可直接吃 verified deck。
+                cit = citations.check(
+                    {"record": "D", "page_number": 2, "quote": "• 毛利率維持 45.8% 水準。"},
+                    {"D": d},
+                    mode="deck",
+                )
+                self.assertTrue(cit["ok"], cit)
+                self.assertEqual(cit["original"], "verified")
+                self.assertTrue(cit["eligible"])
+                self.assertEqual(cit["text_source"], "image_ocr")
+
+                # verify_deck_original 在原件未變動時通過。
+                v_ok = deck.verify_deck_original(d, pdf_path)
+                self.assertTrue(v_ok["ok"], v_ok)
+                self.assertTrue(v_ok["eligible"])
+
+    def test_verified_intake_rejects_all_adversarial_forgeries_and_never_sets_eligible(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            pdf_bytes = make_minimal_pdf(2)
+            pdf_path = root / "9901-測試科-20261201.pdf"
+            pdf_path.write_bytes(pdf_bytes)
+
+            def run_case(pt_mod=None, fr_mod=None, custom_pdf=None, custom_pdf_path=None):
+                p_bytes = pdf_bytes if custom_pdf is None else custom_pdf
+                p_path = pdf_path if custom_pdf_path is None else custom_pdf_path
+                pt = make_pdftext(pdf_bytes)
+                fr = make_fetch_receipt(pdf_bytes)
+                if pt_mod:
+                    pt_mod(pt)
+                if fr_mod:
+                    fr_mod(fr)
+                if custom_pdf is not None and custom_pdf_path is None:
+                    p_path = root / "9901-測試科-20261201-case.pdf"
+                    p_path.write_bytes(p_bytes)
+                return deck.ingest_verified(p_path, pt, fr)
+
+            # 1. 假造收據：錯 schema、無時區時間、非 200、非 ok 結果碼、假網站、錯 bytes、自填 eligible/verified。
+            r = run_case(fr_mod=lambda fr: fr.__setitem__("schema", "relay-fetch/v0"))
+            self.assertFalse(r["ok"])
+            self.assertFalse(r["eligible"])
+            self.assertIn("deck_fetch_receipt_invalid", r["codes"])
+
+            r = run_case(fr_mod=lambda fr: fr["requests"][0].__setitem__("captured_at", "2026-12-11T10:00:00"))
+            self.assertFalse(r["ok"])
+            self.assertFalse(r["eligible"])
+            self.assertIn("deck_fetch_receipt_invalid", r["codes"])
+
+            for bad_status in (404, 302, True):
+                r = run_case(fr_mod=lambda fr, s=bad_status: fr["requests"][0].__setitem__("http_status", s))
+                self.assertFalse(r["ok"])
+                self.assertFalse(r["eligible"])
+                self.assertIn("deck_fetch_receipt_not_ok", r["codes"])
+
+            r = run_case(fr_mod=lambda fr: fr["requests"][0].__setitem__("result_code", "blocked"))
+            self.assertFalse(r["ok"])
+            self.assertFalse(r["eligible"])
+            self.assertIn("deck_fetch_receipt_not_ok", r["codes"])
+
+            r = run_case(
+                fr_mod=lambda fr: fr["requests"][0].__setitem__(
+                    "url", "https://evil.example.com/nas/STR/990120261201M001.pdf"
+                )
+            )
+            self.assertFalse(r["ok"])
+            self.assertFalse(r["eligible"])
+            self.assertIn("deck_url_host_not_allowed", r["codes"])
+
+            r = run_case(fr_mod=lambda fr: fr["requests"][0].__setitem__("bytes", len(pdf_bytes) + 1))
+            self.assertFalse(r["ok"])
+            self.assertFalse(r["eligible"])
+            self.assertIn("deck_fetch_bytes_mismatch", r["codes"])
+
+            # 假造收據＋pdftext 自稱 eligible=true/original=verified，但 SHA 不符。
+            def forge_claim(pt, fr):
+                pt["eligible"] = True
+                pt["original"] = "verified"
+                fr["eligible"] = True
+                fr["original"] = "verified"
+                fr["requests"][0]["sha256"] = "a" * 64
+            pt_forged = make_pdftext(pdf_bytes)
+            fr_forged = make_fetch_receipt(pdf_bytes)
+            forge_claim(pt_forged, fr_forged)
+            r = deck.ingest_verified(pdf_path, pt_forged, fr_forged)
+            self.assertFalse(r["ok"])
+            self.assertFalse(r["eligible"])
+            self.assertIn("deck_sha256_mismatch", r["codes"])
+
+            # 2. PDF 換過（換位元組、假 PDF、截斷 PDF、加密 PDF）。
+            swapped_pdf = make_minimal_pdf(2, extra_bytes=b"SWAPPED")
+            r = run_case(custom_pdf=swapped_pdf)
+            self.assertFalse(r["ok"])
+            self.assertFalse(r["eligible"])
+            self.assertIn("deck_sha256_mismatch", r["codes"])
+
+            fake_pdf = make_minimal_pdf(2, fake_header=True)
+            fake_pdf_path = root / "9901-測試科-20261201-fake.pdf"
+            fake_pdf_path.write_bytes(fake_pdf)
+            r = deck.ingest_verified(
+                fake_pdf_path,
+                make_pdftext(fake_pdf),
+                make_fetch_receipt(fake_pdf),
+            )
+            self.assertFalse(r["ok"])
+            self.assertFalse(r["eligible"])
+            self.assertIn("deck_pdf_invalid", r["codes"])
+
+            trunc_pdf = make_minimal_pdf(2, corrupt_eof=True)
+            trunc_pdf_path = root / "9901-測試科-20261201-trunc.pdf"
+            trunc_pdf_path.write_bytes(trunc_pdf)
+            r = deck.ingest_verified(
+                trunc_pdf_path,
+                make_pdftext(trunc_pdf),
+                make_fetch_receipt(trunc_pdf),
+            )
+            self.assertFalse(r["ok"])
+            self.assertFalse(r["eligible"])
+            self.assertIn("deck_pdf_invalid", r["codes"])
+
+            enc_pdf = make_minimal_pdf(2, encrypted=True)
+            enc_pdf_path = root / "9901-測試科-20261201-enc.pdf"
+            enc_pdf_path.write_bytes(enc_pdf)
+            r = deck.ingest_verified(
+                enc_pdf_path,
+                make_pdftext(enc_pdf),
+                make_fetch_receipt(enc_pdf),
+            )
+            self.assertFalse(r["ok"])
+            self.assertFalse(r["eligible"])
+            self.assertIn("deck_pdf_encrypted", r["codes"])
+
+            # 3. 指紋大小寫（大寫 hex 必擋）。
+            r = run_case(fr_mod=lambda fr: fr["requests"][0].__setitem__("sha256", sha256(pdf_bytes).upper()))
+            self.assertFalse(r["ok"])
+            self.assertFalse(r["eligible"])
+            self.assertIn("deck_invalid_sha256", r["codes"])
+
+            r = run_case(pt_mod=lambda pt: pt.__setitem__("original_sha256", sha256(pdf_bytes).upper()))
+            self.assertFalse(r["ok"])
+            self.assertFalse(r["eligible"])
+            self.assertIn("deck_invalid_sha256", r["codes"])
+
+            r = run_case(
+                pt_mod=lambda pt: pt["pages"][0].__setitem__(
+                    "page_text_sha256", pt["pages"][0]["page_text_sha256"].upper()
+                )
+            )
+            self.assertFalse(r["ok"])
+            self.assertFalse(r["eligible"])
+            self.assertIn("deck_invalid_sha256", r["codes"])
+
+            # 4. 頁數差一（PDF=2 vs pdftext=3、PDF=2 vs pdftext=1、pdftext 宣告與實際頁數差一）。
+            three_page_pdf = make_minimal_pdf(3)
+            three_path = root / "9901-測試科-20261201-3p.pdf"
+            three_path.write_bytes(three_page_pdf)
+            r = deck.ingest_verified(three_path, make_pdftext(three_page_pdf), make_fetch_receipt(three_page_pdf))
+            self.assertFalse(r["ok"])
+            self.assertFalse(r["eligible"])
+            self.assertIn("deck_page_count_mismatch", r["codes"])
+
+            one_page_pdf = make_minimal_pdf(1)
+            one_path = root / "9901-測試科-20261201-1p.pdf"
+            one_path.write_bytes(one_page_pdf)
+            r = deck.ingest_verified(one_path, make_pdftext(one_page_pdf), make_fetch_receipt(one_page_pdf))
+            self.assertFalse(r["ok"])
+            self.assertFalse(r["eligible"])
+            self.assertIn("deck_page_count_mismatch", r["codes"])
+
+            r = run_case(pt_mod=lambda pt: pt.__setitem__("page_count", 3))
+            self.assertFalse(r["ok"])
+            self.assertFalse(r["eligible"])
+            self.assertIn("deck_page_count_mismatch", r["codes"])
+
+            # 5. 連結檔（PDF、pdftext、fetch_receipt 任一為 symlink 皆拒）。
+            sym_pdf = root / "9901-測試科-20261201-sym.pdf"
+            sym_pdf.symlink_to(pdf_path)
+            r = deck.ingest_verified(sym_pdf, make_pdftext(pdf_bytes), make_fetch_receipt(pdf_bytes))
+            self.assertFalse(r["ok"])
+            self.assertFalse(r["eligible"])
+            self.assertEqual(r["codes"], ["deck_symlink"])
+
+            pt_file = root / "real_pt.json"
+            pt_file.write_text(jsjson.pretty(make_pdftext(pdf_bytes)), encoding="utf-8")
+            sym_pt = root / "sym_pt.json"
+            sym_pt.symlink_to(pt_file)
+            r = deck.ingest_verified(pdf_path, sym_pt, make_fetch_receipt(pdf_bytes))
+            self.assertFalse(r["ok"])
+            self.assertFalse(r["eligible"])
+            self.assertIn("deck_symlink", r["codes"])
+
+            fr_file = root / "real_fr.json"
+            fr_file.write_text(jsjson.pretty(make_fetch_receipt(pdf_bytes)), encoding="utf-8")
+            sym_fr = root / "sym_fr.json"
+            sym_fr.symlink_to(fr_file)
+            r = deck.ingest_verified(pdf_path, pt_file, sym_fr)
+            self.assertFalse(r["ok"])
+            self.assertFalse(r["eligible"])
+            self.assertIn("deck_symlink", r["codes"])
+
+            # 6. text_source 不可為 unknown／mixed，且 mixed 頁若標 text_layer 必拒。
+            r = run_case(pt_mod=lambda pt: pt["pages"][0].__setitem__("text_source", "unknown"))
+            self.assertFalse(r["ok"])
+            self.assertIn("deck_verified_text_source_invalid", r["codes"])
+
+            r = run_case(pt_mod=lambda pt: pt["pages"][1].__setitem__("text_source", "mixed"))
+            self.assertFalse(r["ok"])
+            self.assertIn("deck_verified_text_source_invalid", r["codes"])
+
+            r = run_case(pt_mod=lambda pt: pt["pages"][1].__setitem__("text_source", "text_layer"))
+            self.assertFalse(r["ok"])
+            self.assertIn("deck_verified_text_source_invalid", r["codes"])
+
+            # 7. 不接受呼叫端傳入 eligible / original 參數。
+            with self.assertRaises(TypeError):
+                deck.ingest_verified(pdf_path, make_pdftext(pdf_bytes), make_fetch_receipt(pdf_bytes), eligible=True)
+            with self.assertRaises(TypeError):
+                deck.ingest_verified(pdf_path, make_pdftext(pdf_bytes), make_fetch_receipt(pdf_bytes), original="verified")
+
+    def test_verified_intake_blocks_swap_during_and_after_check_and_duplicates(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            pdf_bytes = make_minimal_pdf(2)
+            other_pdf_bytes = make_minimal_pdf(2, extra_bytes=b"EVIL")
+
+            # A. 檢查期間換檔（inode 換掉、改寫原檔、換成 symlink）。
+            target_a = root / "9901-測試科-20261201.pdf"
+            target_a.write_bytes(pdf_bytes)
+            replacement = root / "replacement.pdf"
+            replacement.write_bytes(other_pdf_bytes)
+
+            def swap_by_replace(p):
+                replacement.replace(p)
+
+            res_swap = deck.ingest_verified(
+                target_a,
+                make_pdftext(pdf_bytes),
+                make_fetch_receipt(pdf_bytes),
+                _after_read_hook=swap_by_replace,
+            )
+            self.assertFalse(res_swap["ok"])
+            self.assertFalse(res_swap["eligible"])
+            self.assertEqual(res_swap["codes"], ["deck_file_changed_during_check"])
+
+            target_b = root / "9902-測試乙-20261201.pdf"
+            target_b.write_bytes(pdf_bytes)
+
+            def swap_to_symlink(p):
+                p.unlink()
+                p.symlink_to(target_a)
+
+            res_sym_swap = deck.ingest_verified(
+                target_b,
+                make_pdftext(pdf_bytes, code="9902", name="測試乙"),
+                make_fetch_receipt(pdf_bytes, code="9902", name="測試乙"),
+                _after_read_hook=swap_to_symlink,
+            )
+            self.assertFalse(res_sym_swap["ok"])
+            self.assertFalse(res_sym_swap["eligible"])
+            self.assertEqual(res_sym_swap["codes"], ["deck_file_changed_during_check"])
+
+            # B. 通過收件後才把原件 PDF 換掉，verify_deck_original 必擋。
+            clean_pdf = root / "9901-測試科-20261208.pdf"
+            clean_pdf.write_bytes(pdf_bytes)
+            ok_res = deck.ingest_verified(
+                clean_pdf,
+                make_pdftext(pdf_bytes, date="2026-12-08"),
+                make_fetch_receipt(pdf_bytes, date="2026-12-08"),
+            )
+            self.assertTrue(ok_res["ok"], ok_res.get("codes"))
+            verified_deck = ok_res["deck"]
+
+            clean_pdf.write_bytes(other_pdf_bytes)
+            post_swap = deck.verify_deck_original(verified_deck, clean_pdf)
+            self.assertFalse(post_swap["ok"])
+            self.assertFalse(post_swap["eligible"])
+            self.assertIn("deck_sha256_mismatch", post_swap["codes"])
+
+            clean_pdf.unlink()
+            clean_pdf.symlink_to(target_a)
+            post_sym = deck.verify_deck_original(verified_deck, clean_pdf)
+            self.assertFalse(post_sym["ok"])
+            self.assertFalse(post_sym["eligible"])
+            self.assertEqual(post_sym["codes"], ["deck_symlink"])
+
+            # C. verified 收件亦阻擋重複原件 SHA-256 與重複全文。
+            dup_pdf = root / "9992-他公司-20261208.pdf"
+            dup_pdf.write_bytes(pdf_bytes)
+            dup_res = deck.ingest_verified(
+                dup_pdf,
+                make_pdftext(pdf_bytes, code="9992", name="他公司", date="2026-12-08"),
+                make_fetch_receipt(pdf_bytes, code="9992", name="他公司", date="2026-12-08"),
+                existing_decks=[verified_deck],
+            )
+            self.assertFalse(dup_res["ok"])
+            self.assertFalse(dup_res["eligible"])
+            self.assertEqual(dup_res["codes"], ["deck_duplicate_original_sha256"])
+            self.assertEqual(dup_res["duplicate_of"], "9901-測試科-20261208.pdf")
+
+            # D. 僅全文指紋重複（原件 PDF 位元組不同）亦須擋下。
+            diff_pdf_bytes = make_minimal_pdf(2, extra_bytes=b"DIFF-ORIG")
+            diff_pdf = root / "9993-丙公司-20261208.pdf"
+            diff_pdf.write_bytes(diff_pdf_bytes)
+            dup_content_res = deck.ingest_verified(
+                diff_pdf,
+                make_pdftext(diff_pdf_bytes, code="9993", name="丙公司", date="2026-12-08", pages=verified_deck["pages"]),
+                make_fetch_receipt(diff_pdf_bytes, code="9993", name="丙公司", date="2026-12-08"),
+                existing_decks=[verified_deck],
+            )
+            self.assertFalse(dup_content_res["ok"])
+            self.assertFalse(dup_content_res["eligible"])
+            self.assertEqual(dup_content_res["codes"], ["deck_duplicate_content"])
+            self.assertEqual(dup_content_res["duplicate_of"], "9901-測試科-20261208.pdf")
+
+    def test_verified_intake_nested_pages_content_changed_and_tampered_pdf_tree(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            # 1. 多層 /Pages 樹＋result_code="content_changed" 應通過。
+            nested_pdf = (
+                b"%PDF-1.4\n"
+                b"1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n"
+                b"2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 2 >>\nendobj\n"
+                b"3 0 obj\n<< /Type /Pages /Kids [4 0 R 5 0 R] /Count 2 >>\nendobj\n"
+                b"4 0 obj\n<< /Type /Page /Parent 3 0 R >>\nendobj\n"
+                b"5 0 obj\n<< /Type /Page /Parent 3 0 R >>\nendobj\n"
+                b"trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n0\n%%EOF\n"
+            )
+            nested_path = root / "9901-測試科-20261201.pdf"
+            nested_path.write_bytes(nested_pdf)
+            res = deck.ingest_verified(
+                nested_path,
+                make_pdftext(nested_pdf),
+                make_fetch_receipt(nested_pdf, result_code="content_changed", as_requests=False),
+            )
+            self.assertTrue(res["ok"], res.get("codes"))
+            self.assertTrue(res["deck"]["eligible"])
+
+            # 2. 舊批 legacy deck 拿去 verify_deck_original 絕不通過。
+            legacy_deck = ingest_one(make_deck_md())
+            v_legacy = deck.verify_deck_original(legacy_deck, nested_path)
+            self.assertFalse(v_legacy["ok"])
+            self.assertFalse(v_legacy["eligible"])
+            self.assertEqual(v_legacy["codes"], ["deck_metadata_missing"])
+
+            # 3. 竄改 /Pages /Count（實際 2 頁卻宣告 3 頁）或循環 /Kids 必拒。
+            bad_count_pdf = nested_pdf.replace(b"/Kids [3 0 R] /Count 2", b"/Kids [3 0 R] /Count 3")
+            bad_path = root / "9901-測試科-20261202.pdf"
+            bad_path.write_bytes(bad_count_pdf)
+            res_bad = deck.ingest_verified(
+                bad_path,
+                make_pdftext(bad_count_pdf, date="2026-12-02"),
+                make_fetch_receipt(bad_count_pdf, date="2026-12-02"),
+            )
+            self.assertFalse(res_bad["ok"])
+            self.assertFalse(res_bad["eligible"])
+            self.assertIn("deck_pdf_invalid", res_bad["codes"])
+
+            cyclic_pdf = (
+                b"%PDF-1.4\n"
+                b"1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n"
+                b"2 0 obj\n<< /Type /Pages /Kids [2 0 R] /Count 1 >>\nendobj\n"
+                b"trailer\n<< /Size 3 /Root 1 0 R >>\nstartxref\n0\n%%EOF\n"
+            )
+            cyc_path = root / "9901-測試科-20261203.pdf"
+            cyc_path.write_bytes(cyclic_pdf)
+            res_cyc = deck.ingest_verified(
+                cyc_path,
+                make_pdftext(cyclic_pdf, date="2026-12-03"),
+                make_fetch_receipt(cyclic_pdf, date="2026-12-03"),
+            )
+            self.assertFalse(res_cyc["ok"])
+            self.assertFalse(res_cyc["eligible"])
+            self.assertIn("deck_pdf_invalid", res_cyc["codes"])
 
 
 if __name__ == "__main__":
