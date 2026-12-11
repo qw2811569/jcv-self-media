@@ -813,6 +813,199 @@ class ScoringTests(unittest.TestCase):
         self.assertEqual(sum(1 for c in rs52_key["cases"] if c["expected_status"] == "supports"), 3)
         self.assertEqual(sum(1 for c in rs52_key["cases"] if c["expected_status"] == "weakens"), 2)
 
+        # RS-55 與 RS-52 重疊的 3 題（2344 缺、2344 漲、1303 轉）：單一 top-k=5 檢索與作答同時命中兩批
+        by_ref52 = {c["provenance"]["source_ref"]: c for c in rs52_key["cases"]}
+        self.assertEqual([r["page_number"] for r in by_ref52["4/2344/factors.缺"]["expected_page_groups"][0]], [21, 29, 30])
+        shared_specs = [
+            ("4/2344/factors/缺", "4/2344/factors.缺", [21, 29, 30]),
+            ("4/2344/factors/漲", "4/2344/factors.漲", [21]),
+            ("19/1303/factors/轉", "19/1303/factors.轉", [10, 11, 12]),
+        ]
+        for ref55, ref52, pages in shared_specs:
+            c55 = by_ref55[ref55]
+            c52 = by_ref52[ref52]
+            pdf_sha = c55["expected_page_groups"][0][0]["original_sha256"]
+            refs = [{"original_sha256": pdf_sha, "page_number": p} for p in pages]
+            cits = [
+                {"original_sha256": pdf_sha, "page_number": p, "quote_check": {"ok": True, "code": "verbatim"}}
+                for p in pages
+            ]
+            s55 = {c55["case_id"]: make_search_output(c55, refs)}
+            a55 = make_answer_doc(rs55_key, [make_answer_row(c55, s55[c55["case_id"]], status="supports", citations=cits)])
+            p55 = scoring.load_search_outputs(self._write_json(f"ov55_{c55['stock_code']}_{c55['field']}.json", make_search_bundle(rs55_key, s55)), rs55_key, a55)
+            out55, _ = scoring.score_quiz(rs55_key, a55, search_outputs=p55, top_k=5)
+
+            s52 = {c52["case_id"]: make_search_output(c52, refs)}
+            a52 = make_answer_doc(rs52_key, [make_answer_row(c52, s52[c52["case_id"]], status="supports", citations=cits)])
+            p52 = scoring.load_search_outputs(self._write_json(f"ov52_{c52['stock_code']}_{c52['field']}.json", make_search_bundle(rs52_key, s52)), rs52_key, a52)
+            out52, _ = scoring.score_quiz(rs52_key, a52, search_outputs=p52, top_k=5)
+            # 該題外其餘皆未交，因此若這 1 題命中，answer_miss 與 retrieval_miss 會少於 total-1 或分母少 1
+            # 直接在兩邊確認答對的這 1 題不是漏找
+            self.assertEqual(out55["sets"]["regression"]["retrieval_miss"]["count"], 9)
+            self.assertEqual(out52["sets"]["regression"]["retrieval_miss"]["count"], 4)
+
+    def test_zero_denominator_thresholds_and_new_threshold_rules(self):
+        # 全部 stated 題都退成 image_ocr_disagreement -> answer_miss 分母為 0；件數門檻不可回 pass
+        cases = [make_case(901, set_name="new", kind="stated", pages=[1]), make_case(902, set_name="new", kind="stated", pages=[2])]
+        key_doc = build_key(cases)
+        raw_search = {c["case_id"]: make_search_output(c, c["expected_page_groups"][0]) for c in cases}
+        ans_all_ocr = make_answer_doc(key_doc, [
+            make_answer_row(c, raw_search[c["case_id"]], status="unknown", citations=[], fallback_reason="image_ocr_disagreement")
+            for c in cases
+        ])
+        t_zero_count = {
+            "schema": scoring.THRESHOLDS_SCHEMA,
+            "approved_by": "test-owner",
+            "approved_at": CUTOFF,
+            "sets": {"new": {"max_answer_miss_count": 0}},
+        }
+        proc = self._run_score_cli(key_doc, ans_all_ocr, raw_search, thresholds_doc=t_zero_count)
+        self.assertEqual(proc.returncode, 5)
+        self.assertEqual(json.loads(proc.stdout)["threshold_verdict"], "insufficient_sample")
+
+        # max_image_ocr_fallback_count 擋住過度退回
+        t_ocr_limit = {
+            "schema": scoring.THRESHOLDS_SCHEMA,
+            "approved_by": "test-owner",
+            "approved_at": CUTOFF,
+            "sets": {"new": {"max_image_ocr_fallback_count": 0}},
+        }
+        proc_ocr = self._run_score_cli(key_doc, ans_all_ocr, raw_search, thresholds_doc=t_ocr_limit)
+        self.assertEqual(proc_ocr.returncode, 5)
+        self.assertEqual(json.loads(proc_ocr.stdout)["threshold_verdict"], "fail")
+
+        # 方向答反（supports 寫成 weakens）-> answer_miss=0 但 max_status_mismatch_count 擋下
+        ans_wrong_dir = make_answer_doc(key_doc, [
+            make_answer_row(c, raw_search[c["case_id"]], status="weakens", citations=[
+                {"original_sha256": c["expected_page_groups"][0][0]["original_sha256"], "page_number": c["expected_page_groups"][0][0]["page_number"], "quote_check": {"ok": True, "code": "verbatim"}}
+            ])
+            for c in cases
+        ])
+        t_dir = {
+            "schema": scoring.THRESHOLDS_SCHEMA,
+            "approved_by": "test-owner",
+            "approved_at": CUTOFF,
+            "sets": {"new": {"max_answer_miss_count": 0, "max_status_mismatch_count": 0}},
+        }
+        proc_dir = self._run_score_cli(key_doc, ans_wrong_dir, raw_search, thresholds_doc=t_dir)
+        self.assertEqual(proc_dir.returncode, 5)
+        self.assertEqual(json.loads(proc_dir.stdout)["threshold_verdict"], "fail")
+
+    def test_empty_expected_page_groups_excluded_from_answer_miss(self):
+        c_html = make_case(920, set_name="new", kind="stated", groups=[], source_type="press_release", retrieval_status="source_not_on_hand")
+        c_deck = make_case(921, set_name="new", kind="stated", pages=[2])
+        key_doc = build_key([c_html, c_deck])
+        s_html = make_search_output(c_html, [])
+        s_deck = make_search_output(c_deck, c_deck["expected_page_groups"][0])
+        ans_doc = make_answer_doc(key_doc, [
+            # 對沒有標準頁組的題亂引別頁，不能計為命中，應排除於 answer_miss 分母之外
+            make_answer_row(c_html, s_html, status="supports", citations=[
+                {"original_sha256": ALT_SHA, "page_number": 99, "quote_check": {"ok": True, "code": "verbatim"}}
+            ]),
+            make_answer_row(c_deck, s_deck),
+        ])
+        summary, _ = scoring.score_quiz(key_doc, ans_doc)
+        ans_m = summary["sets"]["new"]["answer_miss"]
+        self.assertEqual(ans_m["denominator"], 1)
+        self.assertEqual(ans_m["count"], 0)
+        self.assertEqual(ans_m["excluded_no_expected_pages"], 1)
+
+    def test_compare_asymmetric_ocr_intersection_and_verbatim_cases(self):
+        cases = [make_case(1100 + i, set_name="new", kind="stated", pages=[1]) for i in range(40)]
+        key_doc = build_key(cases)
+        raw_search = {c["case_id"]: make_search_output(c, c["expected_page_groups"][0]) for c in cases}
+
+        # baseline 全部正常作答；candidate 把 11 題標成 image_ocr_disagreement -> 交集剩 29 題 (< 30) 不可比較 answer_miss
+        ans_base = make_answer_doc(key_doc, [make_answer_row(c, raw_search[c["case_id"]]) for c in cases])
+        ans_cand_11_ocr = make_answer_doc(key_doc, [
+            make_answer_row(c, raw_search[c["case_id"]], status="unknown", citations=[], fallback_reason="image_ocr_disagreement")
+            if i < 11 else make_answer_row(c, raw_search[c["case_id"]])
+            for i, c in enumerate(cases)
+        ])
+        cmp_29 = scoring.compare_runs(key_doc, ans_base, ans_cand_11_ocr)
+        self.assertFalse(cmp_29["sets"]["new"]["deltas"]["answer_miss"]["comparable"])
+        self.assertEqual(cmp_29["sets"]["new"]["deltas"]["answer_miss"]["shared_cases"], 29)
+        self.assertFalse(cmp_29["sets"]["new"]["deltas"]["verbatim_fail"]["comparable"])
+        self.assertTrue(cmp_29["sets"]["new"]["deltas"]["cases_with_verbatim_fail"]["comparable"])
+
+        # candidate 標 10 題 OCR 退回 -> 交集剛好 30 題，而且只算這 30 題的差值
+        ans_cand_10_ocr = make_answer_doc(key_doc, [
+            make_answer_row(c, raw_search[c["case_id"]], status="unknown", citations=[], fallback_reason="image_ocr_disagreement")
+            if i < 10 else (
+                make_answer_row(c, raw_search[c["case_id"]], status="unknown", citations=[])
+                if i == 10 else make_answer_row(c, raw_search[c["case_id"]])
+            )
+            for i, c in enumerate(cases)
+        ])
+        ans_base_miss_in_ocr_slice = make_answer_doc(key_doc, [
+            make_answer_row(c, raw_search[c["case_id"]], status="unknown", citations=[])
+            if i < 5 else make_answer_row(c, raw_search[c["case_id"]])
+            for i, c in enumerate(cases)
+        ])
+        cmp_30 = scoring.compare_runs(key_doc, ans_base_miss_in_ocr_slice, ans_cand_10_ocr)
+        delta_ans = cmp_30["sets"]["new"]["deltas"]["answer_miss"]
+        self.assertTrue(delta_ans["comparable"])
+        self.assertEqual(delta_ans["shared_cases"], 30)
+        self.assertEqual(delta_ans["excluded_by_either_ocr_fallback"], 10)
+        # 在共同 30 題（i=10..39）裡 baseline 全對（0.0），candidate 錯 1 題（1/30）
+        self.assertEqual(delta_ans["baseline_rate"], 0.0)
+        self.assertEqual(delta_ans["candidate_rate"], round(1 / 30, 6))
+
+    def test_search_rank_limit_eligible_only_quote_consistency_and_no_overwrite(self):
+        case = make_case(950, set_name="new", kind="stated", pages=[2])
+        key_doc = build_key([case])
+
+        # 1. 重複 rank -> 拒收
+        dup_rank_s = make_search_output(case, [case["expected_page_groups"][0][0], {"original_sha256": ALT_SHA, "page_number": 3}])
+        dup_rank_s["results"][1]["rank"] = 1
+        dup_ans = make_answer_doc(key_doc, [make_answer_row(case, dup_rank_s)])
+        with self.assertRaises(RelayError) as ctx:
+            scoring.load_search_outputs(self._write_json("dup_rank.json", make_search_bundle(key_doc, {case["case_id"]: dup_rank_s})), key_doc, dup_ans)
+        self.assertEqual(ctx.exception.code, "search_duplicate_rank")
+
+        # 2. query.limit < top_k -> 拒收
+        lim_s = make_search_output(case, case["expected_page_groups"][0])
+        lim_s["query"]["limit"] = 3
+        lim_ans = make_answer_doc(key_doc, [make_answer_row(case, lim_s)])
+        parsed_lim = scoring.load_search_outputs(self._write_json("lim_s.json", make_search_bundle(key_doc, {case["case_id"]: lim_s})), key_doc, lim_ans)
+        with self.assertRaises(RelayError) as ctx:
+            scoring.score_quiz(key_doc, lim_ans, search_outputs=parsed_lim, top_k=5)
+        self.assertEqual(ctx.exception.code, "search_limit_lt_top_k")
+
+        # 3. eligible_only=True 時排除 eligible=false / not_on_hand 頁
+        inelig_s = make_search_output(case, case["expected_page_groups"][0])
+        inelig_s["results"][0]["eligible"] = False
+        inelig_s["results"][0]["original"] = "not_on_hand"
+        inelig_ans = make_answer_doc(key_doc, [make_answer_row(case, inelig_s)])
+        parsed_inelig = scoring.load_search_outputs(self._write_json("inelig_s.json", make_search_bundle(key_doc, {case["case_id"]: inelig_s})), key_doc, inelig_ans)
+        sum_off, _ = scoring.score_quiz(key_doc, inelig_ans, search_outputs=parsed_inelig, top_k=5, eligible_only=False)
+        sum_on, _ = scoring.score_quiz(key_doc, inelig_ans, search_outputs=parsed_inelig, top_k=5, eligible_only=True)
+        self.assertEqual(sum_off["sets"]["new"]["retrieval_miss"]["count"], 0)
+        self.assertEqual(sum_off["sets"]["new"]["retrieval_miss"]["ineligible_hit_count"], 1)
+        self.assertEqual(sum_on["sets"]["new"]["retrieval_miss"]["count"], 1)
+
+        # 4. quote_check 自相矛盾 -> 拒收
+        bad_qc_ans = make_answer_doc(key_doc, [
+            make_answer_row(case, inelig_s, citations=[
+                {"original_sha256": doc_sha(950), "page_number": 2, "quote_check": {"ok": True, "code": "quote_not_found"}}
+            ])
+        ])
+        with self.assertRaises(RelayError) as ctx:
+            scoring.validate_answers(bad_qc_ans, key_doc)
+        self.assertEqual(ctx.exception.code, "answer_quote_check_inconsistent")
+
+        # 5. 同答案檔再寫同檔名時拒寫（不靜默覆蓋），不同模型版次則寫不同預設檔名
+        good_s = make_search_output(case, case["expected_page_groups"][0])
+        good_a1 = make_answer_doc(key_doc, [make_answer_row(case, good_s)])
+        good_a2 = copy.deepcopy(good_a1)
+        good_a2["model"]["version"] = "2.0.0"
+        _, r1 = scoring.score_quiz(key_doc, good_a1, private_dir=self.priv)
+        _, r2 = scoring.score_quiz(key_doc, good_a2, private_dir=self.priv)
+        self.assertNotEqual(r1["path"], r2["path"])
+        with self.assertRaises(RelayError) as ctx:
+            scoring.score_quiz(key_doc, good_a1, private_dir=self.priv)
+        self.assertEqual(ctx.exception.code, "private_file_exists")
+
     def test_schemas_valid_and_strict(self):
         expected = (
             "quiz-question-v1.schema.json",

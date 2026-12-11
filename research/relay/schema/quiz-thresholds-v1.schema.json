@@ -30,10 +30,14 @@
         "max_answer_miss_rate": {"type": "number", "minimum": 0, "maximum": 1},
         "max_forced_answer_rate": {"type": "number", "minimum": 0, "maximum": 1},
         "max_verbatim_fail_rate": {"type": "number", "minimum": 0, "maximum": 1},
+        "max_status_mismatch_rate": {"type": "number", "minimum": 0, "maximum": 1},
+        "max_image_ocr_fallback_rate": {"type": "number", "minimum": 0, "maximum": 1},
         "max_retrieval_miss_count": {"type": "integer", "minimum": 0},
         "max_answer_miss_count": {"type": "integer", "minimum": 0},
         "max_forced_answer_count": {"type": "integer", "minimum": 0},
         "max_verbatim_fail_count": {"type": "integer", "minimum": 0},
+        "max_status_mismatch_count": {"type": "integer", "minimum": 0},
+        "max_image_ocr_fallback_count": {"type": "integer", "minimum": 0},
         "max_missing_submissions_count": {"type": "integer", "minimum": 0}
       }
     }

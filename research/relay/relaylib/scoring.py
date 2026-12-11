@@ -484,6 +484,8 @@ def validate_answers(doc, key_doc, questions_doc=None):
             )
             if type(qc["ok"]) is not bool or not _is_nonempty_str(qc["code"]):
                 raise RelayError("answer_quote_check")
+            if (qc["ok"] and qc["code"] != "verbatim") or (not qc["ok"] and qc["code"] == "verbatim"):
+                raise RelayError("answer_quote_check_inconsistent")
 
 
 def _load_doc_manifest(path):
@@ -527,6 +529,10 @@ def _parse_single_search_output(raw, case, expected_index_sha, expected_search_s
     if query.get("stock_code") != case["stock_code"] or query.get("field") != case["field"]:
         raise RelayError("search_query_mismatch")
 
+    query_limit = query.get("limit")
+    if query_limit is not None and (not _is_int(query_limit) or query_limit < 1):
+        raise RelayError("search_query")
+
     if raw.get("status") not in SEARCH_STATUSES:
         raise RelayError("search_status")
 
@@ -539,6 +545,7 @@ def _parse_single_search_output(raw, case, expected_index_sha, expected_search_s
             raise RelayError("search_fingerprint_mismatch")
 
     parsed_rows = []
+    seen_ranks = set()
     for row in results:
         if not isinstance(row, dict):
             raise RelayError("search_results")
@@ -547,6 +554,9 @@ def _parse_single_search_output(raw, case, expected_index_sha, expected_search_s
         doc_date = row.get("doc_date")
         if not _is_int(rank) or rank < 1:
             raise RelayError("search_rank")
+        if rank in seen_ranks:
+            raise RelayError("search_duplicate_rank")
+        seen_ranks.add(rank)
         if not _is_int(pnum) or pnum < 1:
             raise RelayError("search_page_number")
         if not is_iso_date(doc_date):
@@ -560,10 +570,16 @@ def _parse_single_search_output(raw, case, expected_index_sha, expected_search_s
                 orig_sha = doc_manifest.get(doc_id)
         if not _is_hex64(orig_sha):
             raise RelayError("search_missing_original_sha256")
-        parsed_rows.append({"rank": rank, "original_sha256": orig_sha, "page_number": pnum})
+        parsed_rows.append({
+            "rank": rank,
+            "original_sha256": orig_sha,
+            "page_number": pnum,
+            "eligible": row.get("eligible"),
+            "original": row.get("original"),
+        })
 
     parsed_rows.sort(key=lambda r: (r["rank"], r["original_sha256"], r["page_number"]))
-    return {"status": raw["status"], "results": parsed_rows}
+    return {"status": raw["status"], "query_limit": query_limit, "results": parsed_rows}
 
 
 def load_search_outputs(path, key_doc, answer_doc=None, doc_manifest_path=None):
@@ -647,12 +663,16 @@ def validate_thresholds(doc):
         "max_answer_miss_rate",
         "max_forced_answer_rate",
         "max_verbatim_fail_rate",
+        "max_status_mismatch_rate",
+        "max_image_ocr_fallback_rate",
     }
     count_keys = {
         "max_retrieval_miss_count",
         "max_answer_miss_count",
         "max_forced_answer_count",
         "max_verbatim_fail_count",
+        "max_status_mismatch_count",
+        "max_image_ocr_fallback_count",
         "max_missing_submissions_count",
     }
     allowed_set_keys = rate_keys | count_keys | {"min_cases"}
@@ -780,8 +800,10 @@ def write_private_json(private_dir, filename, payload):
     if not isinstance(filename, str) or not filename or "/" in filename or "\\" in filename or filename in (".", ".."):
         raise RelayError("private_filename_invalid")
     target = dir_path / filename
-    if os.path.lexists(str(target)) and stat.S_ISLNK(os.lstat(str(target)).st_mode):
-        raise RelayError("private_file_symlink")
+    if os.path.lexists(str(target)):
+        if stat.S_ISLNK(os.lstat(str(target)).st_mode):
+            raise RelayError("private_file_symlink")
+        raise RelayError("private_file_exists")
 
     data = jsjson.pretty(payload).encode("utf-8")
     fd, temp_name = tempfile.mkstemp(prefix=".tmp-detail-", dir=str(dir_path))
@@ -806,7 +828,7 @@ def write_private_json(private_dir, filename, payload):
 
 
 def make_metric(count, denominator, unit="題"):
-    """依題數門檻建立統一指標結構：0 算無分母、<10 只列件數、10-29 只能描述、>=30 可比較。"""
+    """依樣本數門檻建立統一指標結構：0 算無分母、<10 只列件數、10-29 只能描述、>=30 可比較。"""
     if denominator == 0:
         return {
             "count": count,
@@ -823,7 +845,7 @@ def make_metric(count, denominator, unit="題"):
             "rate": None,
             "ratio_text": f"{denominator} {unit}中 {count} {unit}",
             "sample_tier": "count_only",
-            "display_note": "少於 10 題，只列件數",
+            "display_note": f"少於 10 {unit}，只列件數",
         }
     rate = round(count / denominator, 6)
     if denominator < 30:
@@ -833,7 +855,7 @@ def make_metric(count, denominator, unit="題"):
             "rate": rate,
             "ratio_text": f"{denominator} {unit}中 {count} {unit}",
             "sample_tier": "descriptive_only",
-            "display_note": "只能描述（10–29 題，不可用於方法比較）",
+            "display_note": f"只能描述（10–29 {unit}，不可用於方法比較）",
         }
     return {
         "count": count,
@@ -841,7 +863,7 @@ def make_metric(count, denominator, unit="題"):
         "rate": rate,
         "ratio_text": f"{denominator} {unit}中 {count} {unit}",
         "sample_tier": "comparable",
-        "display_note": "達 30 題以上，可用於同題比較",
+        "display_note": f"達 30 {unit}以上，可用於同題比較",
     }
 
 
@@ -856,7 +878,18 @@ def matches_any_group(expected_page_groups, available_pages):
     return False
 
 
-def _score_single_set(cases, ans_by_id, search_outputs, top_k):
+def _case_answer_hit(case, ans, citations):
+    if ans is None or ans["status"] == "unknown":
+        return False
+    verified_pages = {
+        (c["original_sha256"], c["page_number"])
+        for c in citations
+        if c["quote_check"]["ok"]
+    }
+    return matches_any_group(case["expected_page_groups"], verified_pages)
+
+
+def _score_single_set(cases, ans_by_id, search_outputs, top_k, eligible_only=False):
     total_cases = len(cases)
     stated_cases = [c for c in cases if c["kind"] == "stated"]
     not_stated_cases = [c for c in cases if c["kind"] == "not_stated"]
@@ -868,13 +901,16 @@ def _score_single_set(cases, ans_by_id, search_outputs, top_k):
     retrieval_excluded_not_on_hand = 0
     retrieval_miss_count = 0
     missing_search_submissions = 0
+    ineligible_hit_count = 0
     answer_eligible = 0
+    answer_excluded_no_expected_pages = 0
     answer_miss_count = 0
     status_mismatch_count = 0
     status_mismatch_denom = 0
     forced_answer_count = 0
     verbatim_total = 0
     verbatim_fail_count = 0
+    cases_with_verbatim_fail = 0
 
     case_details = []
 
@@ -896,6 +932,8 @@ def _score_single_set(cases, ans_by_id, search_outputs, top_k):
         verbatim_total += len(citations)
         case_verbatim_fails = sum(1 for c in citations if not c["quote_check"]["ok"])
         verbatim_fail_count += case_verbatim_fails
+        if case_verbatim_fails > 0:
+            cases_with_verbatim_fail += 1
 
         retrieval_outcome = "not_evaluated"
         if case["kind"] == "stated" and search_outputs is not None:
@@ -910,8 +948,21 @@ def _score_single_set(cases, ans_by_id, search_outputs, top_k):
                     retrieval_miss_count += 1
                     retrieval_outcome = "miss_missing_search"
                 else:
-                    topk_pages = {(r["original_sha256"], r["page_number"]) for r in sout["results"][:top_k]}
-                    if matches_any_group(case["expected_page_groups"], topk_pages):
+                    if sout["query_limit"] is not None and sout["query_limit"] < top_k:
+                        raise RelayError("search_limit_lt_top_k")
+                    rows_top_k = [r for r in sout["results"] if r["rank"] <= top_k]
+                    all_pages = {(r["original_sha256"], r["page_number"]) for r in rows_top_k}
+                    eligible_pages = {
+                        (r["original_sha256"], r["page_number"])
+                        for r in rows_top_k
+                        if r.get("eligible") is True and r.get("original") == "verified"
+                    }
+                    all_hit = matches_any_group(case["expected_page_groups"], all_pages)
+                    elig_hit = matches_any_group(case["expected_page_groups"], eligible_pages)
+                    if all_hit and not elig_hit:
+                        ineligible_hit_count += 1
+                    hit = elig_hit if eligible_only else all_hit
+                    if hit:
                         retrieval_outcome = "hit"
                     else:
                         retrieval_miss_count += 1
@@ -924,6 +975,14 @@ def _score_single_set(cases, ans_by_id, search_outputs, top_k):
         if case["kind"] == "stated":
             if is_ocr_fallback:
                 answer_outcome = "excluded_image_ocr_disagreement"
+            elif not case["expected_page_groups"]:
+                answer_excluded_no_expected_pages += 1
+                answer_outcome = "excluded_no_expected_pages"
+                if submitted and ans["status"] != "unknown":
+                    status_mismatch_denom += 1
+                    status_match = ans["status"] == case["expected_status"]
+                    if not status_match:
+                        status_mismatch_count += 1
             else:
                 answer_eligible += 1
                 if not submitted:
@@ -933,17 +992,7 @@ def _score_single_set(cases, ans_by_id, search_outputs, top_k):
                     answer_miss_count += 1
                     answer_outcome = "miss_unknown"
                 else:
-                    verified_pages = {
-                        (c["original_sha256"], c["page_number"])
-                        for c in citations
-                        if c["quote_check"]["ok"]
-                    }
-                    page_ok = (
-                        matches_any_group(case["expected_page_groups"], verified_pages)
-                        if case["expected_page_groups"]
-                        else bool(verified_pages)
-                    )
-                    if page_ok:
+                    if _case_answer_hit(case, ans, citations):
                         answer_outcome = "hit"
                     else:
                         answer_miss_count += 1
@@ -990,6 +1039,8 @@ def _score_single_set(cases, ans_by_id, search_outputs, top_k):
         retrieval_metric.update({
             "evaluated": True,
             "top_k": top_k,
+            "eligible_only": eligible_only,
+            "ineligible_hit_count": ineligible_hit_count,
             "excluded_source_not_on_hand": retrieval_excluded_not_on_hand,
             "missing_search_submissions": missing_search_submissions,
         })
@@ -997,6 +1048,7 @@ def _score_single_set(cases, ans_by_id, search_outputs, top_k):
         retrieval_metric = {
             "evaluated": False,
             "top_k": top_k,
+            "eligible_only": eligible_only,
             "excluded_source_not_on_hand": sum(
                 1 for c in stated_cases if c["retrieval_status"] == "source_not_on_hand"
             ),
@@ -1005,9 +1057,11 @@ def _score_single_set(cases, ans_by_id, search_outputs, top_k):
 
     answer_metric = make_metric(answer_miss_count, answer_eligible, unit="題")
     answer_metric["excluded_image_ocr_disagreement"] = stated_ocr_fallback_count
+    answer_metric["excluded_no_expected_pages"] = answer_excluded_no_expected_pages
 
     forced_metric = make_metric(forced_answer_count, len(not_stated_cases), unit="題")
     verbatim_metric = make_metric(verbatim_fail_count, verbatim_total, unit="筆")
+    cases_verbatim_metric = make_metric(cases_with_verbatim_fail, total_cases - missing_submissions, unit="題")
     ocr_fallback_metric = make_metric(image_ocr_fallback_count, total_cases, unit="題")
     ocr_fallback_metric["stated_count"] = stated_ocr_fallback_count
     missing_metric = make_metric(missing_submissions, total_cases, unit="題")
@@ -1022,6 +1076,7 @@ def _score_single_set(cases, ans_by_id, search_outputs, top_k):
         "answer_miss": answer_metric,
         "forced_answer": forced_metric,
         "verbatim_fail": verbatim_metric,
+        "cases_with_verbatim_fail": cases_verbatim_metric,
         "image_ocr_fallback": ocr_fallback_metric,
         "missing_submissions": missing_metric,
         "status_mismatch": status_mismatch_metric,
@@ -1040,12 +1095,16 @@ def _evaluate_thresholds(sets_summary, thresholds_doc):
         "max_answer_miss_rate": "answer_miss",
         "max_forced_answer_rate": "forced_answer",
         "max_verbatim_fail_rate": "verbatim_fail",
+        "max_status_mismatch_rate": "status_mismatch",
+        "max_image_ocr_fallback_rate": "image_ocr_fallback",
     }
     metric_count_map = {
         "max_retrieval_miss_count": "retrieval_miss",
         "max_answer_miss_count": "answer_miss",
         "max_forced_answer_count": "forced_answer",
         "max_verbatim_fail_count": "verbatim_fail",
+        "max_status_mismatch_count": "status_mismatch",
+        "max_image_ocr_fallback_count": "image_ocr_fallback",
         "max_missing_submissions_count": "missing_submissions",
     }
 
@@ -1085,7 +1144,7 @@ def _evaluate_thresholds(sets_summary, thresholds_doc):
             if rule_key not in rules:
                 continue
             metric = set_data[metric_key]
-            if metric.get("evaluated") is False:
+            if metric.get("evaluated") is False or metric.get("denominator", 0) == 0:
                 status = "insufficient_sample"
                 actual = None
             elif metric["count"] > rules[rule_key]:
@@ -1129,6 +1188,7 @@ def score_quiz(
     questions_doc=None,
     search_outputs=None,
     top_k=5,
+    eligible_only=False,
     thresholds_doc=None,
     private_dir=None,
     detail_filename=None,
@@ -1147,7 +1207,9 @@ def score_quiz(
     all_details = []
     for set_name in SETS:
         subset = [c for c in key_doc["cases"] if c["set"] == set_name]
-        s_summary, s_details = _score_single_set(subset, ans_by_id, search_outputs, top_k)
+        s_summary, s_details = _score_single_set(
+            subset, ans_by_id, search_outputs, top_k, eligible_only=eligible_only
+        )
         sets_summary[set_name] = s_summary
         all_details.extend(s_details)
 
@@ -1165,6 +1227,7 @@ def score_quiz(
         "prompt_version": answer_doc["prompt_version"],
         "index_sha256": answer_doc["index_sha256"],
         "top_k": top_k,
+        "eligible_only": eligible_only,
         "composite_score": None,
         "sets_combined": False,
         "sets": sets_summary,
@@ -1175,7 +1238,13 @@ def score_quiz(
 
     detail_receipt = None
     if private_dir is not None:
-        fname = detail_filename or f"score-detail-{answer_doc['cutoff']}-{jsjson.sha256(answer_doc['key_id'])[:12]}.json"
+        run_sig = jsjson.fingerprint({
+            "answer_fp": jsjson.fingerprint(answer_doc),
+            "top_k": top_k,
+            "eligible_only": eligible_only,
+            "thresholds": thresholds_doc,
+        })[:12]
+        fname = detail_filename or f"score-detail-{answer_doc['cutoff']}-{jsjson.sha256(answer_doc['key_id'])[:8]}-{run_sig}.json"
         detail_payload = {
             "schema": DETAIL_SCHEMA,
             "recorded_at": taipei_now().isoformat(),
@@ -1194,6 +1263,23 @@ def score_quiz(
     return summary, detail_receipt
 
 
+def _shared_rate_delta(items, miss_fn):
+    denom = len(items)
+    if denom < 30:
+        return {"comparable": False, "reason": "shared_denominator_under_30", "shared_cases": denom}
+    base_miss = sum(1 for c, b, _ in items if miss_fn(c, b))
+    cand_miss = sum(1 for c, _, ca in items if miss_fn(c, ca))
+    b_rate = round(base_miss / denom, 6)
+    c_rate = round(cand_miss / denom, 6)
+    return {
+        "comparable": True,
+        "shared_cases": denom,
+        "baseline_rate": b_rate,
+        "candidate_rate": c_rate,
+        "delta_rate": round(c_rate - b_rate, 6),
+    }
+
+
 def compare_runs(
     key_doc,
     baseline_answer_doc,
@@ -1203,8 +1289,9 @@ def compare_runs(
     baseline_search_outputs=None,
     candidate_search_outputs=None,
     top_k=5,
+    eligible_only=False,
 ):
-    """比較兩種方法：僅允許同題集且該 set >= 30 題才可比較，new 與 regression 分開列出。"""
+    """比較兩種方法：僅允許同題集且兩邊實際計入的同一批題 >= 30 題才可比較，new 與 regression 分開列出。"""
     if not _is_int(top_k) or top_k < 1:
         raise RelayError("scoring_top_k")
 
@@ -1232,8 +1319,12 @@ def compare_runs(
             raise RelayError("compare_different_questions")
 
         n_submitted = len(base_ids)
-        base_summary, _ = _score_single_set(subset, base_by_id, baseline_search_outputs, top_k)
-        cand_summary, _ = _score_single_set(subset, cand_by_id, candidate_search_outputs, top_k)
+        base_summary, _ = _score_single_set(
+            subset, base_by_id, baseline_search_outputs, top_k, eligible_only=eligible_only
+        )
+        cand_summary, _ = _score_single_set(
+            subset, cand_by_id, candidate_search_outputs, top_k, eligible_only=eligible_only
+        )
 
         if n_submitted < 30:
             sets_out[set_name] = {
@@ -1249,7 +1340,7 @@ def compare_runs(
             continue
 
         deltas = {}
-        for metric_key in ("retrieval_miss", "answer_miss", "forced_answer", "verbatim_fail"):
+        for metric_key in ("retrieval_miss", "forced_answer"):
             bm = base_summary[metric_key]
             cm = cand_summary[metric_key]
             if (
@@ -1261,6 +1352,7 @@ def compare_runs(
                 and cm.get("rate") is not None
             ):
                 deltas[metric_key] = {
+                    "shared_cases": bm["denominator"],
                     "baseline_rate": bm["rate"],
                     "candidate_rate": cm["rate"],
                     "delta_rate": round(cm["rate"] - bm["rate"], 6),
@@ -1272,8 +1364,55 @@ def compare_runs(
                     "reason": "metric_denominator_under_30",
                 }
 
+        # 作答漏找僅在兩邊皆非圖片辨識退回且具備期望頁組的相同 stated 題交集 >= 30 題時比較。
+        shared_answer_items = []
+        excluded_by_either_ocr = 0
+        shared_status_items = []
+        for case in subset:
+            if case["kind"] != "stated":
+                continue
+            b_ans = base_by_id.get(case["case_id"])
+            c_ans = cand_by_id.get(case["case_id"])
+            b_ocr = b_ans is not None and b_ans.get("fallback_reason") == "image_ocr_disagreement"
+            c_ocr = c_ans is not None and c_ans.get("fallback_reason") == "image_ocr_disagreement"
+            if b_ocr or c_ocr:
+                excluded_by_either_ocr += 1
+                continue
+            if case["expected_page_groups"]:
+                shared_answer_items.append((case, b_ans, c_ans))
+            if b_ans is not None and c_ans is not None and b_ans["status"] != "unknown" and c_ans["status"] != "unknown":
+                shared_status_items.append((case, b_ans, c_ans))
+
+        ans_delta = _shared_rate_delta(
+            shared_answer_items,
+            lambda case, ans: not _case_answer_hit(case, ans, ans["citations"] if ans is not None else []),
+        )
+        ans_delta["excluded_by_either_ocr_fallback"] = excluded_by_either_ocr
+        deltas["answer_miss"] = ans_delta
+
+        deltas["status_mismatch"] = _shared_rate_delta(
+            shared_status_items,
+            lambda case, ans: ans["status"] != case["expected_status"],
+        )
+
+        # 引文逐字以筆為分母，兩邊總引用筆數不同；改以同題集合（題數）比較是否含未過引文。
+        deltas["verbatim_fail"] = {
+            "comparable": False,
+            "reason": "citation_denominator_varies_by_run",
+        }
+        submitted_items = [
+            (case, base_by_id[case["case_id"]], cand_by_id[case["case_id"]])
+            for case in subset
+            if case["case_id"] in base_ids
+        ]
+        deltas["cases_with_verbatim_fail"] = _shared_rate_delta(
+            submitted_items,
+            lambda _case, ans: any(not c["quote_check"]["ok"] for c in ans["citations"]),
+        )
+
+        any_metric_comparable = any(d.get("comparable") is True for d in deltas.values())
         sets_out[set_name] = {
-            "comparable": True,
+            "comparable": any_metric_comparable,
             "submitted_cases": n_submitted,
             "baseline": base_summary,
             "candidate": cand_summary,
@@ -1284,6 +1423,7 @@ def compare_runs(
         "schema": COMPARE_SCHEMA,
         "cutoff": key_doc["cutoff"],
         "top_k": top_k,
+        "eligible_only": eligible_only,
         "sets_combined": False,
         "baseline_model": baseline_answer_doc["model"],
         "candidate_model": candidate_answer_doc["model"],

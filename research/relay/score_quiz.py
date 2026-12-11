@@ -82,6 +82,7 @@ def cmd_score(args):
         questions_doc=questions_doc,
         search_outputs=search_outputs,
         top_k=args.top_k,
+        eligible_only=args.eligible_only,
         thresholds_doc=thresholds_doc,
         private_dir=args.private_dir,
         detail_filename=args.detail_name,
@@ -130,6 +131,7 @@ def cmd_compare(args):
         baseline_search_outputs=base_search,
         candidate_search_outputs=cand_search,
         top_k=args.top_k,
+        eligible_only=args.eligible_only,
     )
     if args.out:
         _write_public_output(args.out, result)
@@ -163,6 +165,7 @@ def build_parser():
     p_score.add_argument("--search", help="檢索輸出束檔或資料夾路徑（relay-search/v1）")
     p_score.add_argument("--doc-manifest", help="選用 doc_id -> original_sha256 對照表")
     p_score.add_argument("--top-k", type=int, default=5, help="檢索前 k 頁（預設 5）")
+    p_score.add_argument("--eligible-only", action="store_true", help="只將 eligible=true 且 original=verified 的檢索頁計為命中")
     p_score.add_argument("--thresholds", help="本人核准的外部及格線檔；不寫死於程式")
     p_score.add_argument("--private-dir", required=True, help="非 Git、非 symlink 之私有明細資料夾（0600 寫入）")
     p_score.add_argument("--detail-name", help="明細檔名（預設依截止日與 key_id 雜湊命名）")
@@ -178,6 +181,7 @@ def build_parser():
     p_cmp.add_argument("--candidate-search")
     p_cmp.add_argument("--doc-manifest")
     p_cmp.add_argument("--top-k", type=int, default=5)
+    p_cmp.add_argument("--eligible-only", action="store_true", help="只將 eligible=true 且 original=verified 的檢索頁計為命中")
     p_cmp.add_argument("--out")
     p_cmp.set_defaults(func=cmd_compare)
 

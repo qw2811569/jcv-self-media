@@ -27,15 +27,19 @@ Schema 定義位於 `research/relay/schema/quiz-*.schema.json`（均設 `additio
 
 3. **作答檔 `relay-quiz-answer/v1`**（[quiz-answer-v1.schema.json](../schema/quiz-answer-v1.schema.json)）
    - 頂層記 `key_id`、`cutoff`、`model`（`name`、`version`）、`prompt_version`、`index_sha256`、`answers`。
-   - 每題作答記 `case_id`、`status`（`supports`／`weakens`／`unknown`）、`citations`（含 `original_sha256`、`page_number`、`quote_check: {ok, code}`）、`search_output_sha256`，以及可選 `fallback_reason: "image_ocr_disagreement"`。
+   - 每題作答記 `case_id`、`status`（`supports`／`weakens`／`unknown`）、`citations`（含 `original_sha256`、`page_number`、`quote_check: {ok, code}`，且 `ok: true` 時 `code` 必須為 `"verbatim"`、`ok: false` 時不可為 `"verbatim"`）、`search_output_sha256`，以及可選 `fallback_reason: "image_ocr_disagreement"`。
+   - `search_output_sha256` 算法：`jsjson.fingerprint(raw_search_output)`，即對檢索輸出物件依鍵字典序排序後以 `json.dumps(..., ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)` 序列化之 UTF-8 SHA-256（**不是**檔案原始位元組雜湊）。
 
 4. **檢索輸入 `relay-search/v1`**
    - 不直接 import `search.py`，只讀取 `relay-search/v1` JSON（支援 `relay-quiz-search-bundle/v1` 單檔或 `<case_id>.json` 資料夾）。
    - 若 `relay-search/v1` 結果列未內嵌 `original_sha256`，可另傳 `--doc-manifest` 對照 `doc_id -> original_sha256`。
-   - 程式會核對 `index_sha256`、逐題 `search_output_sha256`、查詢條件與截止日（不可含 `doc_date > cutoff` 之文件）。
+   - 程式會核對 `index_sha256`、逐題 `search_output_sha256`、查詢條件、不重複 `rank`、`query.limit >= top_k` 與截止日（不可含 `doc_date > cutoff` 之文件）。
+   - 預設允許離線測試用 `eligible: false`／`original: "not_on_hand"` 結果列參與檢索命中判定（並於 `ineligible_hit_count` 另計）；加上 `--eligible-only` 時僅採計 `eligible == true` 且 `original == "verified"` 的頁。
 
 5. **外部及格線檔 `relay-quiz-thresholds/v1`**（[quiz-thresholds-v1.schema.json](../schema/quiz-thresholds-v1.schema.json)）
    - **及格線不寫死於程式內。** 僅由本人制定後以 `--thresholds` 傳入。
+   - 支援各指標的 `*_rate`／`*_count` 上限（包含 `max_status_mismatch_*` 與 `max_image_ocr_fallback_*`）及 `min_cases`。
+   - 任一受檢指標分母為 `0`（含件數門檻）時，該規則必判為 `insufficient_sample`（不可因此回傳 `pass`）。
    - 未傳入 `--thresholds` 時，摘要輸出 `thresholds: "not_set"`、`threshold_verdict: "not_set"`，絕不印出「通過」或 `pass`，且結束碼為 `4`（不為 `0`）。
 
 ---
@@ -44,11 +48,12 @@ Schema 定義位於 `research/relay/schema/quiz-*.schema.json`（均設 `additio
 
 | 指標 | 計算對象與定義 |
 | --- | --- |
-| 檢索漏找 (`retrieval_miss`) | `stated` 且 `retrieval_status == "in_corpus"` 的題目中，任一組等價正確頁（同 `original_sha256` 與 `page_number`）未全部出現在檢索前 `k` 頁的件數。`source_not_on_hand` 另計於 `excluded_source_not_on_hand`，不進分母。 |
-| 作答漏找 (`answer_miss`) | 扣除 `image_ocr_disagreement` 退回題後，`stated` 題目中寫「未知」（`unknown`）、漏交或未引到任何一組核對通過（`quote_check.ok == true`）之正確頁的件數。 |
+| 檢索漏找 (`retrieval_miss`) | `stated` 且 `retrieval_status == "in_corpus"` 的題目中，任一組等價正確頁（同 `original_sha256` 與 `page_number`）未全部出現在檢索 `rank <= top_k` 頁的件數。`source_not_on_hand` 另計於 `excluded_source_not_on_hand`，不進分母。 |
+| 作答漏找 (`answer_miss`) | 扣除 `image_ocr_disagreement` 退回題與未定頁碼之非簡報題（`excluded_no_expected_pages`）後，`stated` 題目中寫「未知」（`unknown`）、漏交或未引到任何一組核對通過（`quote_check.ok == true`）之正確頁的件數。 |
 | 硬答 (`forced_answer`) | `not_stated` 題目中，漏交或未寫「未知」（`status != "unknown"`）的件數。 |
-| 引文逐字 (`verbatim_fail`) | 所有已交作答之引用中，`quote_check.ok == false` 的筆數。 |
+| 引文逐字 (`verbatim_fail`) | 所有已交作答之引用中，`quote_check.ok == false` 的筆數（另計含未通過引文之題數 `cases_with_verbatim_fail`）。 |
 | 圖片頁退回 (`image_ocr_fallback`) | 因兩台圖片辨識不一致而退為「未知」（`fallback_reason == "image_ocr_disagreement"`）的件數；另列件數，不計入作答漏找分母。 |
+| 方向不符 (`status_mismatch`) | 已作答且非 `unknown`／非圖片退回之 `stated` 題中，`status != expected_status` 的件數；可另以 `max_status_mismatch_*` 設限。 |
 
 額外固定規則：
 - **不合成總分**（`composite_score: null`），**`new` 與 `regression` 永遠分開列**（`sets_combined: false`）。
@@ -57,7 +62,7 @@ Schema 定義位於 `research/relay/schema/quiz-*.schema.json`（均設 `additio
   - 分母 `0`：`sample_tier = "zero"`，`rate = null`。
   - `< 10`：`sample_tier = "count_only"`，**只列件數**（`rate = null`）。
   - `10–29`：`sample_tier = "descriptive_only"`，標「只能描述（10–29 題，不可用於方法比較）」。
-  - `>= 30`：`sample_tier = "comparable"`，方可用於 `compare` 同題比較。
+  - `>= 30`：`sample_tier = "comparable"`，方可用於 `compare` 同題比較。`compare` 計算 `answer_miss` 與 `status_mismatch` 差值時，只取兩邊同時計入（皆未因 `image_ocr_disagreement` 排除）的相同 `case_id` 交集，且交集須滿 30 題才給比；`verbatim_fail` 改以相同作答題集合的 `cases_with_verbatim_fail` 比對。
 - **漏交／重複交／不明 `case_id`：** 漏交算錯並另列件數（`missing_submissions`）；重複 `case_id` 或不明 `case_id` 直接整份拒收（exit 2）。
 
 ---
@@ -65,7 +70,7 @@ Schema 定義位於 `research/relay/schema/quiz-*.schema.json`（均設 `additio
 ## 4. 輸出安全與私有資料夾檢查
 
 - **摘要（stdout / `--summary-out`）：** 只含件數與門檻檢查狀態，**絕不含 `case_id`、公司代號、原件 SHA-256、頁碼或答案內容**。所有錯誤輸出亦絕不印出答案或 `case_id`。
-- **明細（`--private-dir`）：** 含逐題答案與判定明細，原子寫入並強制設定檔案權限 `0600`。若 `--private-dir` 位在 Git 庫（含 worktree `.git` 檔）內、為符號連結（或其祖先有非系統符號連結）、或既有目錄對同群組／其他人開放權限（`& 0o077 != 0`），**一律拒收**。
+- **明細（`--private-dir`）：** 含逐題答案與判定明細，原子寫入並強制設定檔案權限 `0600`。預設檔名帶入作答檔指紋以免同題多輪互相覆蓋，且目標檔已存在時一律拒寫。若 `--private-dir` 位在 Git 庫（含 worktree `.git` 檔）內、為符號連結（或其祖先有非系統符號連結）、或既有目錄對同群組／其他人開放權限（`& 0o077 != 0`），**一律拒收**。
 
 ---
 

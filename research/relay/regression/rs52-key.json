@@ -5,7 +5,7 @@
   "source_provenance": {
     "source_path": "research/docs/imap/expired-evidence/rs52/disposition.json",
     "source_sha256": "e3ccc70a03bc76378a0fe19a685fec4b2f12713b2bc8df8f840a82cc7436b19c",
-    "note": "RS-52 有答案之 5 筆（3 更新、2 撤回）公開處置紀錄。僅供回歸防再犯。"
+    "note": "RS-52 有答案之 5 筆（3 更新、2 撤回）公開處置紀錄；2344 缺／漲與 1303 轉已對齊 RS-55 獨立覆核等價頁組。僅供回歸防再犯。"
   },
   "cases": [
     {
@@ -17,6 +17,12 @@
       "kind": "stated",
       "expected_status": "supports",
       "expected_page_groups": [
+        [
+          {
+            "original_sha256": "d2d72227b9f1c85376303ff243d25c397cd883dbd5f06cf6e7f93c28e762196a",
+            "page_number": 21
+          }
+        ],
         [
           {
             "original_sha256": "d2d72227b9f1c85376303ff243d25c397cd883dbd5f06cf6e7f93c28e762196a",
@@ -59,19 +65,11 @@
         [
           {
             "original_sha256": "d2d72227b9f1c85376303ff243d25c397cd883dbd5f06cf6e7f93c28e762196a",
-            "page_number": 19
-          },
-          {
-            "original_sha256": "d2d72227b9f1c85376303ff243d25c397cd883dbd5f06cf6e7f93c28e762196a",
             "page_number": 21
           },
           {
             "original_sha256": "d2d72227b9f1c85376303ff243d25c397cd883dbd5f06cf6e7f93c28e762196a",
-            "page_number": 22
-          },
-          {
-            "original_sha256": "d2d72227b9f1c85376303ff243d25c397cd883dbd5f06cf6e7f93c28e762196a",
-            "page_number": 24
+            "page_number": 29
           },
           {
             "original_sha256": "d2d72227b9f1c85376303ff243d25c397cd883dbd5f06cf6e7f93c28e762196a",
@@ -83,7 +81,7 @@
       "retrieval_status": "in_corpus",
       "provenance": {
         "source_ref": "4/2344/factors.缺",
-        "corrected": false
+        "corrected": true
       }
     },
     {
@@ -106,6 +104,20 @@
           },
           {
             "original_sha256": "14de2446906f8f86ccc0683bbbcebd4edaabd342fe7390b4cb7f618269b693c2",
+            "page_number": 12
+          }
+        ],
+        [
+          {
+            "original_sha256": "ea74c4d95b399c0b987873807f0775cf481ed4112b1ec1f8e6e83b6b38d8f428",
+            "page_number": 10
+          },
+          {
+            "original_sha256": "ea74c4d95b399c0b987873807f0775cf481ed4112b1ec1f8e6e83b6b38d8f428",
+            "page_number": 11
+          },
+          {
+            "original_sha256": "ea74c4d95b399c0b987873807f0775cf481ed4112b1ec1f8e6e83b6b38d8f428",
             "page_number": 12
           }
         ]
@@ -180,5 +192,5 @@
       }
     }
   ],
-  "key_id": "d25886a8a7be2630372ff9a10948f636cba7b5f63bb28facdaf97f804be368f0"
+  "key_id": "56e6d9d116e522da1d7f2f0884a54981d068e891a9afc01f2eb776069b0406e7"
 }

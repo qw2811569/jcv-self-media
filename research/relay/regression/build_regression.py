@@ -100,7 +100,18 @@ def _classify_rs55_source(record):
     return "deck", "in_corpus", pdf_checks[0]["retrievedSha256"]
 
 
-def build_rs55():
+def _merge_equivalent_groups(primary_groups, secondary_groups):
+    seen = set()
+    merged = []
+    for grp in [*primary_groups, *secondary_groups]:
+        sig = tuple((ref["original_sha256"], ref["page_number"]) for ref in grp)
+        if sig and sig not in seen:
+            seen.add(sig)
+            merged.append(grp)
+    return merged
+
+
+def _build_rs55_raw():
     raw_bytes = RS55_SOURCE.read_bytes()
     source_sha = sha256(raw_bytes)
     doc = jsjson.loads(raw_bytes)
@@ -133,26 +144,10 @@ def build_rs55():
                 "corrected": rec["conclusion"] == "contradicted",
             },
         })
-
-    key_body = {
-        "schema": scoring.KEY_SCHEMA,
-        "cutoff": RS55_CUTOFF,
-        "salt": _deterministic_hex(f"salt:rs55:{source_sha}"),
-        "source_provenance": {
-            "source_path": "research/docs/imap/rotation/rs55/field-review.json",
-            "source_sha256": source_sha,
-            "note": "RS-55 16 格公開覆核紀錄；有更正的 5 格依更正後定位，非簡報來源標 source_not_on_hand。僅供回歸防再犯。",
-        },
-        "cases": cases,
-    }
-    key_doc = dict(key_body, key_id=scoring.compute_key_id(key_body))
-    scoring.validate_key(key_doc)
-    questions_doc = scoring.export_questions(key_doc, seed=int(source_sha[:8], 16))
-    scoring.validate_question_key_pair(questions_doc, key_doc)
-    return key_doc, questions_doc
+    return source_sha, cases
 
 
-def build_rs52():
+def _build_rs52_raw():
     raw_bytes = RS52_SOURCE.read_bytes()
     source_sha = sha256(raw_bytes)
     doc = jsjson.loads(raw_bytes)
@@ -185,28 +180,92 @@ def build_rs52():
                 "corrected": False,
             },
         })
+    return source_sha, cases
 
+
+def _finalize_pair(cutoff, salt_seed, seed_hex, provenance, cases):
     key_body = {
         "schema": scoring.KEY_SCHEMA,
-        "cutoff": RS52_CUTOFF,
-        "salt": _deterministic_hex(f"salt:rs52:{source_sha}"),
-        "source_provenance": {
-            "source_path": "research/docs/imap/expired-evidence/rs52/disposition.json",
-            "source_sha256": source_sha,
-            "note": "RS-52 有答案之 5 筆（3 更新、2 撤回）公開處置紀錄。僅供回歸防再犯。",
-        },
+        "cutoff": cutoff,
+        "salt": _deterministic_hex(salt_seed),
+        "source_provenance": provenance,
         "cases": cases,
     }
     key_doc = dict(key_body, key_id=scoring.compute_key_id(key_body))
     scoring.validate_key(key_doc)
-    questions_doc = scoring.export_questions(key_doc, seed=int(source_sha[:8], 16))
+    questions_doc = scoring.export_questions(key_doc, seed=int(seed_hex[:8], 16))
     scoring.validate_question_key_pair(questions_doc, key_doc)
     return key_doc, questions_doc
 
 
+def build_both():
+    """交叉對照 RS-55 與 RS-52 重疊題（1303 轉、2344 缺、2344 漲），確保同題單一作答可同時命中兩份回歸題。"""
+    rs55_sha, rs55_cases = _build_rs55_raw()
+    rs52_sha, rs52_cases = _build_rs52_raw()
+
+    rs55_by_key = {(c["stock_code"], c["field"]): c for c in rs55_cases if c["expected_status"] == "supports"}
+    rs52_by_key = {(c["stock_code"], c["field"]): c for c in rs52_cases if c["expected_status"] == "supports"}
+
+    # 1. 1303 轉：RS-55（11/18 簡報）與 RS-52（10/27 簡報）互列為等價頁組。
+    key_1303 = ("1303", "轉")
+    if key_1303 in rs55_by_key and key_1303 in rs52_by_key:
+        g55 = rs55_by_key[key_1303]["expected_page_groups"]
+        g52 = rs52_by_key[key_1303]["expected_page_groups"]
+        merged_1303 = _merge_equivalent_groups(g55, g52)
+        rs55_by_key[key_1303]["expected_page_groups"] = merged_1303
+        rs52_by_key[key_1303]["expected_page_groups"] = _merge_equivalent_groups(g52, g55)
+
+    # 2. 2344 缺：同一份 2344 簡報已由 RS-55 覆核剔除誤植之 p.24，RS-52 同步採用更正後頁碼 [21, 29, 30]。
+    key_2344_gap = ("2344", "缺")
+    if key_2344_gap in rs55_by_key and key_2344_gap in rs52_by_key:
+        rs52_by_key[key_2344_gap]["expected_page_groups"] = [
+            list(grp) for grp in rs55_by_key[key_2344_gap]["expected_page_groups"]
+        ]
+        rs52_by_key[key_2344_gap]["provenance"]["corrected"] = True
+
+    # 3. 2344 漲：同一份 2344 簡報，RS-55 定位精準頁 [21]，RS-52 附全欄位參考頁 [19,21,22,24,30]；
+    #    將精準頁 [21] 列為第一等價組、寬頁組列為第二等價組。
+    key_2344_up = ("2344", "漲")
+    if key_2344_up in rs55_by_key and key_2344_up in rs52_by_key:
+        g55 = rs55_by_key[key_2344_up]["expected_page_groups"]
+        g52 = rs52_by_key[key_2344_up]["expected_page_groups"]
+        rs52_by_key[key_2344_up]["expected_page_groups"] = _merge_equivalent_groups(g55, g52)
+
+    rs55_key, rs55_q = _finalize_pair(
+        RS55_CUTOFF,
+        f"salt:rs55:{rs55_sha}",
+        rs55_sha,
+        {
+            "source_path": "research/docs/imap/rotation/rs55/field-review.json",
+            "source_sha256": rs55_sha,
+            "note": "RS-55 16 格公開覆核紀錄；有更正的 5 格依更正後定位，非簡報來源標 source_not_on_hand，1303 轉並納 RS-52 同欄等價簡報。僅供回歸防再犯。",
+        },
+        rs55_cases,
+    )
+    rs52_key, rs52_q = _finalize_pair(
+        RS52_CUTOFF,
+        f"salt:rs52:{rs52_sha}",
+        rs52_sha,
+        {
+            "source_path": "research/docs/imap/expired-evidence/rs52/disposition.json",
+            "source_sha256": rs52_sha,
+            "note": "RS-52 有答案之 5 筆（3 更新、2 撤回）公開處置紀錄；2344 缺／漲與 1303 轉已對齊 RS-55 獨立覆核等價頁組。僅供回歸防再犯。",
+        },
+        rs52_cases,
+    )
+    return (rs55_key, rs55_q), (rs52_key, rs52_q)
+
+
+def build_rs55():
+    return build_both()[0]
+
+
+def build_rs52():
+    return build_both()[1]
+
+
 def expected_outputs():
-    rs55_key, rs55_q = build_rs55()
-    rs52_key, rs52_q = build_rs52()
+    (rs55_key, rs55_q), (rs52_key, rs52_q) = build_both()
     return {
         OUT_DIR / "rs55-key.json": jsjson.pretty(rs55_key),
         OUT_DIR / "rs55-questions.json": jsjson.pretty(rs55_q),

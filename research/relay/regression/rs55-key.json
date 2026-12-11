@@ -5,7 +5,7 @@
   "source_provenance": {
     "source_path": "research/docs/imap/rotation/rs55/field-review.json",
     "source_sha256": "c0faf0ab2fbbd0ee6c75b01f9e09d219bfad96973c0ffb2cd8543422e1f74765",
-    "note": "RS-55 16 格公開覆核紀錄；有更正的 5 格依更正後定位，非簡報來源標 source_not_on_hand。僅供回歸防再犯。"
+    "note": "RS-55 16 格公開覆核紀錄；有更正的 5 格依更正後定位，非簡報來源標 source_not_on_hand，1303 轉並納 RS-52 同欄等價簡報。僅供回歸防再犯。"
   },
   "cases": [
     {
@@ -28,6 +28,20 @@
           },
           {
             "original_sha256": "ea74c4d95b399c0b987873807f0775cf481ed4112b1ec1f8e6e83b6b38d8f428",
+            "page_number": 12
+          }
+        ],
+        [
+          {
+            "original_sha256": "14de2446906f8f86ccc0683bbbcebd4edaabd342fe7390b4cb7f618269b693c2",
+            "page_number": 10
+          },
+          {
+            "original_sha256": "14de2446906f8f86ccc0683bbbcebd4edaabd342fe7390b4cb7f618269b693c2",
+            "page_number": 11
+          },
+          {
+            "original_sha256": "14de2446906f8f86ccc0683bbbcebd4edaabd342fe7390b4cb7f618269b693c2",
             "page_number": 12
           }
         ]
@@ -389,5 +403,5 @@
       }
     }
   ],
-  "key_id": "0d13c3ba205bb36f2acbb5668b429f72f45799a875ecd770181172729321a285"
+  "key_id": "00da6fc9c9803b76e703fe44e200d4953edac139081ef9325965b012b0e260f9"
 }
