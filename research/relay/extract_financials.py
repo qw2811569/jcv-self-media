@@ -52,7 +52,14 @@ def _receipt_from_args(args) -> dict:
 def cmd_extract(args) -> dict:
     raw = financials.read_html_bytes(args.html)
     receipt = _receipt_from_args(args)
-    report = financials.extract_report(raw, receipt, args.code, args.period, args.company_type)
+    report = financials.extract_report(
+        raw,
+        receipt,
+        args.code,
+        args.period,
+        args.company_type,
+        allow_partial=args.allow_partial,
+    )
     if args.shares is not None:
         if args.share_source is None:
             raise RelayError("financial_share_source_required")
@@ -60,6 +67,7 @@ def cmd_extract(args) -> dict:
             report,
             share_count=args.shares,
             share_source=args.share_source,
+            allow_missing_metrics=args.allow_partial,
         )
     return report
 
@@ -87,7 +95,14 @@ def cmd_evaluate(args) -> dict:
         if company_types[code] != ctype:
             raise RelayError("financial_company_type_conflict", code)
         extracted.append(
-            financials.extract_report(raw, entry["receipt"], code, entry["period"], ctype)
+            financials.extract_report(
+                raw,
+                entry["receipt"],
+                code,
+                entry["period"],
+                ctype,
+                allow_partial=True,
+            )
         )
 
     consolidated = financials.consolidate_reports(extracted)
@@ -104,13 +119,29 @@ def cmd_evaluate(args) -> dict:
 
         eps_entries = []
         for period, slot in sorted(by_period.items()):
-            share_entry = share_counts.get(f"{code}:{period}") or share_counts.get(code)
-            if isinstance(share_entry, dict):
+            key_period = f"{code}:{period}"
+            if key_period in share_counts:
+                share_entry = share_counts[key_period]
+            elif code in share_counts:
+                share_entry = share_counts[code]
+            else:
+                share_entry = None
+
+            if share_entry is not None:
+                if not isinstance(share_entry, dict) or share_entry.get("share_count") is None:
+                    raise RelayError("financial_invalid_share_count", key_period)
                 sc = share_entry.get("share_count")
                 ss = share_entry.get("share_source")
             else:
                 sc, ss = None, None
-            eps_entries.append(financials.compute_published_eps(slot, share_count=sc, share_source=ss))
+            eps_entries.append(
+                financials.compute_published_eps(
+                    slot,
+                    share_count=sc,
+                    share_source=ss,
+                    allow_missing_metrics=True,
+                )
+            )
 
         companies_out.append(
             {
@@ -123,6 +154,7 @@ def cmd_evaluate(args) -> dict:
                         "version_count": len(slot["versions"]),
                         "versions": slot["versions"],
                         **({"differing_metrics": slot["differing_metrics"]} if "differing_metrics" in slot else {}),
+                        **({"conflict_reason": slot["conflict_reason"]} if "conflict_reason" in slot else {}),
                     }
                     for period, slot in sorted(by_period.items())
                 },
@@ -142,12 +174,18 @@ def cmd_evaluate(args) -> dict:
 def cmd_regress_rs32(args) -> dict:
     sample_receipt = None
     if args.sample_html:
-        raw = financials.read_html_bytes(args.sample_html)
-        sample_receipt = {
-            "url": args.sample_url or "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3231&SYEAR=2026&SSEASON=3&REPORT_ID=C",
-            "sha256": args.sample_sha256 or financials.sha256(raw),
-            "captured_at": args.sample_captured_at or "2026-12-11T23:33:00+08:00",
-        }
+        if args.sample_receipt:
+            sample_receipt = _read_json_file(Path(args.sample_receipt))
+            if not isinstance(sample_receipt, dict):
+                raise RelayError("financial_receipt_invalid")
+        else:
+            if not (args.sample_url and args.sample_sha256 and args.sample_captured_at):
+                raise RelayError("financial_receipt_invalid", "sample_receipt_or_fields_required")
+            sample_receipt = {
+                "url": args.sample_url,
+                "sha256": args.sample_sha256,
+                "captured_at": args.sample_captured_at,
+            }
     return financials.regress_rs32(
         args.rs32_inputs,
         args.rubric,
@@ -171,6 +209,7 @@ def parser() -> argparse.ArgumentParser:
     ext.add_argument("--captured-at", help="收據抓取時間（含時區 ISO 8601）")
     ext.add_argument("--shares", help="呼叫端給的股數（精確十進位字串）")
     ext.add_argument("--share-source", help="股數來源")
+    ext.add_argument("--allow-partial", action="store_true", help="缺欄位時保留已抽取欄位並標 partial，不直接失敗")
     ext.add_argument("--out", help="選填，輸出 JSON 檔路徑")
     ext.set_defaults(func=cmd_extract)
 
@@ -184,9 +223,10 @@ def parser() -> argparse.ArgumentParser:
     reg.add_argument("--rs32-inputs", default=str(DEFAULT_RS32_DIR / "financial-inputs.json"))
     reg.add_argument("--rubric", default=str(DEFAULT_RS32_DIR / "rubric.json"))
     reg.add_argument("--sample-html", help="選填，3231 Q3 樣本 HTML 路徑")
-    reg.add_argument("--sample-url", help="選填，樣本來源網址")
-    reg.add_argument("--sample-sha256", help="選填，樣本預期 SHA-256")
-    reg.add_argument("--sample-captured-at", help="選填，樣本抓取時間（含時區）")
+    reg.add_argument("--sample-receipt", help="樣本收據 JSON 檔（含 url、sha256、captured_at）")
+    reg.add_argument("--sample-url", help="樣本來源網址（未使用 --sample-receipt 時提供）")
+    reg.add_argument("--sample-sha256", help="樣本預期 SHA-256（未使用 --sample-receipt 時提供）")
+    reg.add_argument("--sample-captured-at", help="樣本抓取時間（含時區，未使用 --sample-receipt 時提供）")
     reg.add_argument("--out", help="選填，輸出 JSON 檔路徑")
     reg.set_defaults(func=cmd_regress_rs32)
 
@@ -204,6 +244,12 @@ def main(argv=None) -> int:
         print(jsjson.pretty({"ok": False, "code": "internal_error", "detail": type(error).__name__}), end="")
         return 2
     _write_output(getattr(args, "out", None), out)
+    if args.cmd == "regress-rs32":
+        if not out.get("factor_parity_ok"):
+            return 2
+        sample = out.get("sample_3231_q3")
+        if sample is not None and not sample.get("all_numbers_match"):
+            return 2
     return 0
 
 

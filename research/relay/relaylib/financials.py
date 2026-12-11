@@ -30,6 +30,7 @@ PERIOD_RE = re.compile(r"^((?:19|20)\d{2})Q([1-4])\Z")
 DECIMAL_DISPLAY_RE = re.compile(r"^(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?\Z")
 SCALE_RE = re.compile(r"^-?\d+\Z")
 MISSING_FILE_MARKER = "檔案不存在"
+ALLOWED_MOPS_HOSTS = ("mopsov.twse.com.tw", "mops.twse.com.tw")
 
 COMPANY_TYPES = ("general", "financial_holding")
 METRIC_SPECS = {
@@ -69,6 +70,16 @@ _HTML_STRUCTURE_RE = re.compile(
     re.I,
 )
 
+# 已知規則句型：必須核對方法與句中期別，不接受未定義文字或暗改規則。
+_NON_FINANCIAL_RULE_RE = re.compile(
+    r"^一般公司比較\s*((?:19|20)\d{2}Q[1-4])\s*與\s*((?:19|20)\d{2}Q[1-4])\s*單季同口徑營業利益[：:]\s*"
+    r"((?:19|20)\d{2}Q[1-4])\s*金額高於\s*((?:19|20)\d{2}Q[1-4])\s*即為本業改善"
+)
+_FINANCIAL_RULE_RE = re.compile(
+    r"^金融業比較\s*((?:19|20)\d{2}Q[1-4])\s*與\s*((?:19|20)\d{2}Q[1-4])\s*單季同口徑淨收益與本期淨利[；;]\s*"
+    r"兩者\s*((?:19|20)\d{2}Q[1-4])\s*均高於\s*((?:19|20)\d{2}Q[1-4])\s*才算獲利改善"
+)
+
 _MOPS_ZH_MARKERS = (
     "財務報告",
     "合併",
@@ -83,6 +94,12 @@ _MOPS_ZH_MARKERS = (
     "資產負債",
     "綜合損益",
     "母公司業主",
+)
+
+_EXPECTED_RS32_CODES = (
+    "3231", "2345", "3017", "2344", "6213", "6442", "3661",
+    "6781", "1560", "2330", "3037", "1519", "2404", "2327",
+    "6446", "2883", "3029", "6782", "1303", "3491", "2882",
 )
 
 
@@ -133,10 +150,8 @@ def format_decimal(value: Decimal) -> str:
     text = format(normalized, "f")
     if text == "-0":
         return "0"
-    if "." in text:
-        # 保留原有精度但避免無意義負號
-        if text.startswith("-0.") and set(text[3:]) == {"0"}:
-            return text[1:]
+    if "." in text and text.startswith("-0.") and set(text[3:]) == {"0"}:
+        return text[1:]
     return text
 
 
@@ -154,14 +169,17 @@ def quantize_half_away(frac: Fraction, places: int) -> Decimal:
     return abs(result) if result == 0 else result
 
 
-def _validate_https_url(url: str) -> str:
+def _validate_mops_url(url: str) -> str:
     if not isinstance(url, str) or not url or not url.isascii():
         raise RelayError("financial_url_invalid")
     if any(ch.isspace() or ord(ch) < 32 or ord(ch) == 127 for ch in url):
         raise RelayError("financial_url_invalid")
     parsed = parse.urlsplit(url)
-    if parsed.scheme.lower() != "https" or not parsed.netloc:
+    if parsed.scheme.lower() != "https" or not parsed.netloc or parsed.username or parsed.password:
         raise RelayError("financial_url_invalid")
+    host = (parsed.hostname or "").lower()
+    if host not in ALLOWED_MOPS_HOSTS or parsed.port is not None:
+        raise RelayError("financial_url_host_not_allowed", host)
     return url
 
 
@@ -177,7 +195,7 @@ def validate_receipt(receipt: dict, raw_bytes: bytes) -> dict:
     if not isinstance(receipt, dict):
         raise RelayError("financial_receipt_invalid", "dict_required")
 
-    url = _validate_https_url(receipt.get("url"))
+    url = _validate_mops_url(receipt.get("url"))
 
     expected_sha = receipt.get("sha256")
     if not isinstance(expected_sha, str) or not HEX64.match(expected_sha):
@@ -238,7 +256,6 @@ def _is_valid_non_ascii_char(ch: str) -> bool:
     cat = unicodedata.category(ch)
     if cat in ("Cc", "Cf", "Cs", "Co", "Cn"):
         return False
-    # CJK 統一表意文字、擴展、標點、全形、注音、通用標點、常見單位/符號
     if (
         0x4E00 <= code <= 0x9FFF
         or 0x3400 <= code <= 0x4DBF
@@ -282,6 +299,28 @@ def _compute_visible_text_sha256(html_text: str) -> str:
     return sha256(collapsed.encode("utf-8"))
 
 
+def _pick_big5_family_candidate(raw: bytes, has_non_ascii: bool) -> tuple[str, str] | None:
+    """在 Big5 家族內部擇優：純 Big5（與 cp950 完全同字）標 big5；含 ～/‧/碁 等 Windows/ETen 字標 cp950；其餘才退回 big5hkscs。"""
+    decoded_by_codec = {}
+    for codec in ("cp950", "big5", "big5hkscs"):
+        try:
+            text = raw.decode(codec, errors="strict")
+        except UnicodeDecodeError:
+            continue
+        if _is_plausible_decoded_text(text, has_non_ascii):
+            decoded_by_codec[codec] = text
+
+    if not decoded_by_codec:
+        return None
+    if "cp950" in decoded_by_codec:
+        if "big5" in decoded_by_codec and decoded_by_codec["big5"] == decoded_by_codec["cp950"]:
+            return ("big5", decoded_by_codec["big5"])
+        return ("cp950", decoded_by_codec["cp950"])
+    if "big5" in decoded_by_codec:
+        return ("big5", decoded_by_codec["big5"])
+    return ("big5hkscs", decoded_by_codec["big5hkscs"])
+
+
 def decode_html_bytes(raw: bytes) -> dict:
     """偵測並驗證 HTML 實際編碼；不輕信檔頭宣告，判不出來就拒收。"""
     if not isinstance(raw, (bytes, bytearray)) or not raw:
@@ -302,24 +341,28 @@ def decode_html_bytes(raw: bytes) -> dict:
                 declared.append(val)
 
     has_non_ascii = any(b >= 0x80 for b in raw)
-    if raw.startswith(b"\xef\xbb\xbf"):
-        probe_codecs = ("utf-8-sig",)
-    else:
-        probe_codecs = ("utf-8", "big5", "cp950", "big5hkscs")
-
     candidates = []
-    seen_texts = set()
-    for codec in probe_codecs:
+
+    if raw.startswith(b"\xef\xbb\xbf"):
         try:
-            text = raw.decode(codec, errors="strict")
+            text = raw.decode("utf-8-sig", errors="strict")
         except UnicodeDecodeError:
-            continue
-        if not _is_plausible_decoded_text(text, has_non_ascii):
-            continue
-        if text not in seen_texts:
-            seen_texts.add(text)
-            canonical = "utf-8" if codec == "utf-8-sig" else codec
-            candidates.append((canonical, text))
+            text = None
+        if text is not None and _is_plausible_decoded_text(text, has_non_ascii):
+            candidates.append(("utf-8", text))
+    else:
+        try:
+            utf8_text = raw.decode("utf-8", errors="strict")
+        except UnicodeDecodeError:
+            utf8_text = None
+        if utf8_text is not None and _is_plausible_decoded_text(utf8_text, has_non_ascii):
+            candidates.append(("utf-8", utf8_text))
+
+        # Big5 家族內部只取一個代表，避免 big5 / cp950 / big5hkscs 因少數標點（如 ～／•）互判歧義。
+        big5_cand = _pick_big5_family_candidate(raw, has_non_ascii)
+        if big5_cand is not None:
+            if not candidates or big5_cand[1] != candidates[0][1]:
+                candidates.append(big5_cand)
 
     if not candidates:
         raise RelayError("financial_encoding_unrecognized")
@@ -327,11 +370,11 @@ def decode_html_bytes(raw: bytes) -> dict:
     if len(candidates) == 1:
         detected_encoding, text = candidates[0]
     else:
-        # 不同編碼解出不同字串時，以實際財報中文關鍵詞消歧；無法消歧即拒收。
+        # 只有跨編碼家族（例如 UTF-8 與 CP950）解出不同字串時，才用中文關鍵詞消歧；打平即拒收。
         scored = []
-        for codec, text in candidates:
-            hits = sum(1 for marker in _MOPS_ZH_MARKERS if marker in text)
-            scored.append((hits, codec, text))
+        for codec, cand_text in candidates:
+            hits = sum(1 for marker in _MOPS_ZH_MARKERS if marker in cand_text)
+            scored.append((hits, codec, cand_text))
         scored.sort(key=lambda item: item[0], reverse=True)
         top_hits = scored[0][0]
         tied = [item for item in scored if item[0] == top_hits]
@@ -340,7 +383,6 @@ def decode_html_bytes(raw: bytes) -> dict:
         _, detected_encoding, text = scored[0]
 
     declared_lower = {item.lower() for item in declared}
-    # 檔頭只有一種宣告且與實測一致才視為一致；像 MOPS 同時寫 big5 與 UTF-8 時記為不一致。
     encoding_mismatch = bool(declared_lower) and declared_lower != {detected_encoding.lower()}
 
     return {
@@ -583,6 +625,10 @@ class ReportParser(HTMLParser):
 def _check_url_identity(url: str, company_code: str, year: int, quarter: int) -> None:
     parsed = parse.urlsplit(url)
     query = parse.parse_qs(parsed.query, keep_blank_values=True)
+    if "t164sb01" in parsed.path.lower():
+        for required_key in ("CO_ID", "SYEAR", "SSEASON", "REPORT_ID"):
+            if required_key not in query:
+                raise RelayError("financial_url_identity_mismatch", f"missing_{required_key}")
     if not query:
         return
     if "CO_ID" in query and query["CO_ID"] != [company_code]:
@@ -597,15 +643,13 @@ def _check_url_identity(url: str, company_code: str, year: int, quarter: int) ->
 
 def _verify_identity_and_scope(parser: ReportParser, text: str, company_code: str, period: str) -> str:
     matched_title = None
-    saw_title_identity = None
     for title in parser.titles:
         m = _TITLE_IDENTITY_RE.match(title)
         if m:
-            saw_title_identity = (m.group(1), m.group(2).upper())
-            if saw_title_identity[0] != company_code:
-                raise RelayError("financial_company_mismatch", saw_title_identity[0])
-            if saw_title_identity[1] != period:
-                raise RelayError("financial_period_mismatch", saw_title_identity[1])
+            if m.group(1) != company_code:
+                raise RelayError("financial_company_mismatch", m.group(1))
+            if m.group(2).upper() != period:
+                raise RelayError("financial_period_mismatch", m.group(2).upper())
             matched_title = title
             break
     if matched_title is None:
@@ -619,6 +663,9 @@ def _verify_identity_and_scope(parser: ReportParser, text: str, company_code: st
         raise RelayError("financial_scope_not_consolidated", "missing_consolidated_header")
     if period not in cons_matches:
         raise RelayError("financial_period_mismatch", ",".join(sorted(set(cons_matches))))
+
+    if not parser.contexts:
+        raise RelayError("financial_malformed_xbrl", "no_xbrl_contexts")
 
     identifiers = {
         ctx["identifier"]
@@ -744,12 +791,28 @@ def _extract_single_metric(
     }
 
 
+def _provenance_brief(metric: dict) -> dict:
+    return {
+        "value": metric.get("value"),
+        "unit": metric.get("unit"),
+        "period": metric.get("period"),
+        "basis": metric.get("basis"),
+        "raw_field_name": metric.get("raw_field_name"),
+        "raw_display_value": metric.get("raw_display_value"),
+        "raw_unit_label": metric.get("raw_unit_label"),
+        "locator": metric.get("locator"),
+        "source": metric.get("source"),
+    }
+
+
 def extract_report(
     raw_bytes: bytes,
     receipt: dict,
     company_code: str,
     period: str,
     company_type: str = "general",
+    *,
+    allow_partial: bool = False,
 ) -> dict:
     """解析並驗證單份官方財報 HTML，回傳單季數字與完整出處指紋。"""
     if not isinstance(company_code, str) or not TW_CODE.match(company_code.strip()):
@@ -855,7 +918,6 @@ def extract_report(
     specs = METRIC_SPECS[company_type]
     metrics = {}
     missing = []
-    first_error = None
     for metric_key, spec in specs.items():
         try:
             metrics[metric_key] = _extract_single_metric(
@@ -873,46 +935,53 @@ def extract_report(
         except RelayError as err:
             if err.code == "financial_missing_metric":
                 missing.append(metric_key)
-                if first_error is None:
-                    first_error = err
             else:
                 raise
-    if missing:
+    if missing and not allow_partial:
         raise RelayError("financial_missing_metric", f"{company_code}/{period}:{','.join(missing)}")
 
     derived = {}
-    if company_type == "general":
-        op = parse_exact_decimal(metrics["operating_profit"]["value"])
-        rev = parse_exact_decimal(metrics["revenue"]["value"])
+    if company_type == "general" and "operating_profit" in metrics and "revenue" in metrics:
+        op_m = metrics["operating_profit"]
+        rev_m = metrics["revenue"]
+        op = parse_exact_decimal(op_m["value"])
+        rev = parse_exact_decimal(rev_m["value"])
+        margin_common = {
+            "label_zh": "營業利益率",
+            "raw_field_name": "營業利益÷營業收入×100",
+            "unit": "%",
+            "period": period,
+            "period_start": start_iso,
+            "period_end": end_iso,
+            "basis": "consolidated_single_quarter",
+            "locator": {
+                "operating_profit": op_m["locator"],
+                "revenue": rev_m["locator"],
+            },
+            "source": dict(source_meta),
+            "input_facts": {
+                "operating_profit": _provenance_brief(op_m),
+                "revenue": _provenance_brief(rev_m),
+            },
+        }
         if rev == 0:
-            derived["operating_margin"] = {
-                "value": None,
-                "unit": "%",
-                "period": period,
-                "period_start": start_iso,
-                "period_end": end_iso,
-                "basis": "consolidated_single_quarter",
-                "reason_code": "zero_revenue",
-            }
+            derived["operating_margin"] = dict(margin_common, value=None, reason_code="zero_revenue")
         else:
             exact = Fraction(op) / Fraction(rev) * 100
             rounded = quantize_half_away(exact, 2)
-            derived["operating_margin"] = {
-                "value": format_decimal(rounded),
-                "unit": "%",
-                "period": period,
-                "period_start": start_iso,
-                "period_end": end_iso,
-                "basis": "consolidated_single_quarter",
-                "exact_fraction": {
+            derived["operating_margin"] = dict(
+                margin_common,
+                value=format_decimal(rounded),
+                exact_fraction={
                     "numerator": str(exact.numerator),
                     "denominator": str(exact.denominator),
                 },
-            }
+            )
 
-    return {
+    status = "partial" if missing else "ok"
+    out = {
         "schema": EXTRACTION_SCHEMA,
-        "status": "ok",
+        "status": status,
         "company_code": company_code,
         "company_type": company_type,
         "period": period,
@@ -925,20 +994,26 @@ def extract_report(
         "metrics": metrics,
         "derived": derived,
     }
+    if missing:
+        out["missing_metrics"] = missing
+        out["reason_code"] = "missing_required_metric"
+    return out
 
 
 def _metric_signature(report: dict) -> dict:
     metrics = report.get("metrics") or {}
-    return {
-        key: (
-            val.get("value"),
+    sig = {}
+    for key, val in sorted(metrics.items()):
+        raw_val = val.get("value")
+        norm_val = parse_exact_decimal(raw_val) if raw_val is not None else None
+        sig[key] = (
+            norm_val,
             val.get("unit"),
             val.get("currency"),
             val.get("basis"),
             val.get("period"),
         )
-        for key, val in sorted(metrics.items())
-    }
+    return sig
 
 
 def consolidate_reports(reports: list[dict]) -> dict[tuple[str, str], dict]:
@@ -957,20 +1032,20 @@ def consolidate_reports(reports: list[dict]) -> dict[tuple[str, str], dict]:
     out: dict[tuple[str, str], dict] = {}
     for key, items in sorted(grouped.items()):
         code, period = key
-        ok_items = [item for item in items if item.get("status") == "ok"]
+        val_items = [item for item in items if item.get("status") in ("ok", "partial")]
         no_sq_items = [item for item in items if item.get("status") == "no_single_quarter_data"]
         fnf_items = [item for item in items if item.get("status") == "file_not_found"]
         other_items = [
             item
             for item in items
-            if item.get("status") not in ("ok", "no_single_quarter_data", "file_not_found")
+            if item.get("status") not in ("ok", "partial", "no_single_quarter_data", "file_not_found")
         ]
         if other_items:
             raise RelayError("financial_invalid_report", f"{code}/{period}:{other_items[0].get('status')}")
 
-        if ok_items:
+        if val_items:
             dedup: dict[str, dict] = {}
-            for item in ok_items:
+            for item in val_items:
                 sha_key = (item.get("source") or {}).get("raw_sha256") or jsjson.fingerprint(item)
                 dedup.setdefault(sha_key, item)
             versions = sorted(
@@ -980,34 +1055,70 @@ def consolidate_reports(reports: list[dict]) -> dict[tuple[str, str], dict]:
                     (item.get("source") or {}).get("raw_sha256") or "",
                 ),
             )
-            signatures = [_metric_signature(v) for v in versions]
-            all_same = all(sig == signatures[0] for sig in signatures[1:])
-            if all_same and not no_sq_items:
+            if no_sq_items:
                 out[key] = {
                     "company_code": code,
                     "company_type": versions[0].get("company_type"),
                     "period": period,
-                    "status": "ok",
+                    "status": "report_conflict",
+                    "restated": False,
+                    "conflict_reason": "mixed_ok_and_no_single_quarter_data",
+                    "selected": None,
+                    "versions": versions + no_sq_items,
+                    "other_attempts": fnf_items,
+                }
+                continue
+
+            all_keys = sorted({k for v in versions for k in (v.get("metrics") or {})})
+            differing = []
+            for metric_key in all_keys:
+                vals = []
+                comparable = []
+                for v in versions:
+                    m = (v.get("metrics") or {}).get(metric_key)
+                    if m is None:
+                        vals.append(
+                            {
+                                "value": None,
+                                "unit": None,
+                                "raw_sha256": (v.get("source") or {}).get("raw_sha256"),
+                                "captured_at": (v.get("source") or {}).get("captured_at"),
+                            }
+                        )
+                        comparable.append(None)
+                    else:
+                        vals.append(
+                            {
+                                "value": m.get("value"),
+                                "unit": m.get("unit"),
+                                "raw_sha256": (v.get("source") or {}).get("raw_sha256"),
+                                "captured_at": (v.get("source") or {}).get("captured_at"),
+                            }
+                        )
+                        comparable.append(
+                            (
+                                parse_exact_decimal(m.get("value")) if m.get("value") is not None else None,
+                                m.get("unit"),
+                                m.get("currency"),
+                                m.get("basis"),
+                            )
+                        )
+                if len(set(comparable)) > 1:
+                    differing.append({"metric": metric_key, "versions": vals})
+
+            if not differing:
+                selected_status = "partial" if any(v.get("status") == "partial" for v in versions) else "ok"
+                out[key] = {
+                    "company_code": code,
+                    "company_type": versions[0].get("company_type"),
+                    "period": period,
+                    "status": selected_status,
                     "restated": False,
                     "selected": versions[0],
                     "versions": versions,
                     "other_attempts": fnf_items,
                 }
             else:
-                all_keys = sorted({k for v in versions for k in (v.get("metrics") or {})})
-                differing = []
-                for metric_key in all_keys:
-                    vals = [
-                        {
-                            "value": (v.get("metrics") or {}).get(metric_key, {}).get("value"),
-                            "unit": (v.get("metrics") or {}).get(metric_key, {}).get("unit"),
-                            "raw_sha256": (v.get("source") or {}).get("raw_sha256"),
-                            "captured_at": (v.get("source") or {}).get("captured_at"),
-                        }
-                        for v in versions
-                    ]
-                    if len({(row["value"], row["unit"]) for row in vals}) > 1:
-                        differing.append({"metric": metric_key, "versions": vals})
                 out[key] = {
                     "company_code": code,
                     "company_type": versions[0].get("company_type"),
@@ -1015,7 +1126,7 @@ def consolidate_reports(reports: list[dict]) -> dict[tuple[str, str], dict]:
                     "status": "restated",
                     "restated": True,
                     "selected": None,
-                    "versions": versions + no_sq_items,
+                    "versions": versions,
                     "differing_metrics": differing,
                     "other_attempts": fnf_items,
                 }
@@ -1116,17 +1227,28 @@ def _unwrap_period_slot(slot: dict | None) -> tuple[str, dict | None, dict | Non
         status = slot.get("status")
         if status == "restated" or slot.get("restated"):
             return "restated", None, slot
-        if status == "ok" and isinstance(slot.get("selected"), dict):
-            return "ok", slot["selected"], slot
+        if status == "report_conflict":
+            return "report_conflict", None, slot
+        if status in ("ok", "partial") and isinstance(slot.get("selected"), dict):
+            return status, slot["selected"], slot
         if status in ("file_not_found", "no_single_quarter_data"):
             return status, None, slot
         return "missing", None, slot
     status = slot.get("status")
-    if status == "ok":
-        return "ok", slot, None
+    if status in ("ok", "partial"):
+        return status, slot, None
     if status in ("file_not_found", "no_single_quarter_data"):
         return status, None, None
     return "missing", None, None
+
+
+def _validate_rubric_rule_text(company_type: str, rule_text: str, period_from: str, period_to: str) -> bool:
+    pattern = _NON_FINANCIAL_RULE_RE if company_type == "general" else _FINANCIAL_RULE_RE
+    m = pattern.match(rule_text.strip())
+    if not m:
+        return False
+    p_a, p_b, p_to, p_from = m.groups()
+    return p_a == period_from and p_b == period_to and p_to == period_to and p_from == period_from
 
 
 def evaluate_financial_factor(
@@ -1135,9 +1257,9 @@ def evaluate_financial_factor(
     period_records: dict[str, dict],
     rubric_bundle: dict,
 ) -> dict:
-    """完全照規則檔的 financialFactor.periods 與 levels 計算「財」建議值。
+    """完全照規則檔的 financialFactor.periods、規則句型與 levels 計算「財」建議值。
 
-    規則檔沒寫到的情形、缺任一數字、或存在未解決重編衝突，一律回 unknown 與代碼，不給 0、不自補規則。
+    規則檔沒寫到的情形、規則文字與期別不符、缺任一數字、身分不符、或存在重編衝突，一律回 unknown 與代碼，不給 0、不自補規則。
     """
     rubric = rubric_bundle.get("rubric") if isinstance(rubric_bundle, dict) else None
     if not isinstance(rubric, dict):
@@ -1194,6 +1316,15 @@ def evaluate_financial_factor(
             rubric_bundle,
             periods=period_pair,
         )
+    if not _validate_rubric_rule_text(company_type, rule_text, period_from, period_to):
+        return _unknown_factor(
+            company_code,
+            company_type,
+            "rubric_rule_unsupported",
+            rubric_bundle,
+            periods=period_pair,
+            detail=rule_key,
+        )
 
     if not isinstance(levels.get("0"), str) or not isinstance(levels.get("1"), str):
         return _unknown_factor(
@@ -1229,6 +1360,15 @@ def evaluate_financial_factor(
                     "differing_metrics": (raw_slot or {}).get("differing_metrics", []),
                 },
             )
+        if slot_status == "report_conflict":
+            return _unknown_factor(
+                company_code,
+                company_type,
+                "report_conflict",
+                rubric_bundle,
+                periods=period_pair,
+                detail=target_period,
+            )
         if slot_status == "file_not_found":
             return _unknown_factor(
                 company_code,
@@ -1247,7 +1387,7 @@ def evaluate_financial_factor(
                 periods=period_pair,
                 detail=target_period,
             )
-        if slot_status != "ok" or report is None:
+        if slot_status not in ("ok", "partial") or report is None:
             return _unknown_factor(
                 company_code,
                 company_type,
@@ -1255,6 +1395,15 @@ def evaluate_financial_factor(
                 rubric_bundle,
                 periods=period_pair,
                 detail=target_period,
+            )
+        if report.get("company_code") != company_code or report.get("period") != target_period:
+            return _unknown_factor(
+                company_code,
+                company_type,
+                "report_identity_mismatch",
+                rubric_bundle,
+                periods=period_pair,
+                detail=f"expected={company_code}/{target_period},actual={report.get('company_code')}/{report.get('period')}",
             )
         unwrapped[target_period] = report
 
@@ -1279,6 +1428,20 @@ def evaluate_financial_factor(
                 company_code,
                 company_type,
                 "missing_required_metric",
+                rubric_bundle,
+                periods=period_pair,
+                detail=metric_key,
+            )
+        if (
+            m_from.get("company_code") != company_code
+            or m_from.get("period") != period_from
+            or m_to.get("company_code") != company_code
+            or m_to.get("period") != period_to
+        ):
+            return _unknown_factor(
+                company_code,
+                company_type,
+                "metric_identity_mismatch",
                 rubric_bundle,
                 periods=period_pair,
                 detail=metric_key,
@@ -1337,8 +1500,12 @@ def evaluate_financial_factor(
                 "unit": m_to.get("unit"),
                 "currency": m_to.get("currency"),
                 "basis": "consolidated_single_quarter",
-                "from_raw_sha256": (m_from.get("source") or {}).get("raw_sha256"),
-                "to_raw_sha256": (m_to.get("source") or {}).get("raw_sha256"),
+                "from_raw_field_name": m_from.get("raw_field_name"),
+                "to_raw_field_name": m_to.get("raw_field_name"),
+                "from_locator": m_from.get("locator"),
+                "to_locator": m_to.get("locator"),
+                "from_source": m_from.get("source"),
+                "to_source": m_to.get("source"),
             }
         )
 
@@ -1385,7 +1552,13 @@ def _validate_share_source(share_source) -> str | dict:
     raise RelayError("financial_share_source_required")
 
 
-def _compute_single_version_eps(report: dict, share_count_dec: Decimal | None, share_source_norm) -> dict:
+def _compute_single_version_eps(
+    report: dict,
+    share_count_dec: Decimal | None,
+    share_source_norm,
+    *,
+    allow_missing_metrics: bool = False,
+) -> dict:
     period = report.get("period")
     if not isinstance(period, str) or not period.strip():
         raise RelayError("financial_period_required")
@@ -1398,7 +1571,23 @@ def _compute_single_version_eps(report: dict, share_count_dec: Decimal | None, s
     metrics = report.get("metrics") or {}
     eps_metric = metrics.get("basic_eps")
     npp_metric = metrics.get("net_profit_parent")
+
     if not isinstance(eps_metric, dict) or eps_metric.get("value") is None:
+        if allow_missing_metrics:
+            return {
+                "company_code": report.get("company_code"),
+                "company_type": report.get("company_type"),
+                "period": period,
+                "period_start": start_iso,
+                "period_end": end_iso,
+                "basis": "consolidated_single_quarter",
+                "status": "unknown",
+                "reason_code": "missing_required_metric",
+                "detail": "basic_eps",
+                "reported_basic_eps": None,
+                "computed_eps": None,
+                "difference": None,
+            }
         raise RelayError("financial_missing_metric", f"{report.get('company_code')}/{period}/basic_eps")
     if eps_metric.get("period") != period or eps_metric.get("basis") != "consolidated_single_quarter":
         raise RelayError("financial_period_required", "basic_eps")
@@ -1406,6 +1595,8 @@ def _compute_single_version_eps(report: dict, share_count_dec: Decimal | None, s
     reported_val = parse_exact_decimal(eps_metric["value"])
     reported_block = {
         "value": format_decimal(reported_val),
+        "raw_display_value": eps_metric.get("raw_display_value"),
+        "raw_sign": eps_metric.get("raw_sign", ""),
         "unit": eps_metric.get("unit", "TWD/share"),
         "currency": eps_metric.get("currency", "TWD"),
         "period": period,
@@ -1423,6 +1614,21 @@ def _compute_single_version_eps(report: dict, share_count_dec: Decimal | None, s
 
     if share_count_dec is not None:
         if not isinstance(npp_metric, dict) or npp_metric.get("value") is None:
+            if allow_missing_metrics:
+                return {
+                    "company_code": report.get("company_code"),
+                    "company_type": report.get("company_type"),
+                    "period": period,
+                    "period_start": start_iso,
+                    "period_end": end_iso,
+                    "basis": "consolidated_single_quarter",
+                    "status": "unknown",
+                    "reason_code": "missing_required_metric",
+                    "detail": "net_profit_parent",
+                    "reported_basic_eps": reported_block,
+                    "computed_eps": None,
+                    "difference": None,
+                }
             raise RelayError("financial_missing_metric", f"{report.get('company_code')}/{period}/net_profit_parent")
         if npp_metric.get("period") != period or npp_metric.get("basis") != "consolidated_single_quarter":
             raise RelayError("financial_period_required", "net_profit_parent")
@@ -1449,6 +1655,8 @@ def _compute_single_version_eps(report: dict, share_count_dec: Decimal | None, s
             "basis": "consolidated_single_quarter",
             "net_profit_parent": {
                 "value": format_decimal(npp_val),
+                "raw_display_value": npp_metric.get("raw_display_value"),
+                "raw_sign": npp_metric.get("raw_sign", ""),
                 "unit": npp_metric.get("unit", "TWD"),
                 "raw_field_name": npp_metric.get("raw_field_name"),
                 "raw_unit_label": npp_metric.get("raw_unit_label"),
@@ -1491,7 +1699,13 @@ def _compute_single_version_eps(report: dict, share_count_dec: Decimal | None, s
     }
 
 
-def compute_published_eps(report_or_consolidated: dict, share_count=None, share_source=None) -> dict:
+def compute_published_eps(
+    report_or_consolidated: dict,
+    share_count=None,
+    share_source=None,
+    *,
+    allow_missing_metrics: bool = False,
+) -> dict:
     """分開輸出公告基本 EPS 與「歸屬母公司淨利 ÷ 股數」，附股數來源與數值差異（不寫原因）。"""
     if not isinstance(report_or_consolidated, dict):
         raise RelayError("financial_invalid_report")
@@ -1513,8 +1727,15 @@ def compute_published_eps(report_or_consolidated: dict, share_count=None, share_
             _, _, start_iso, end_iso = parse_period(period)
             version_entries = []
             for ver in report_or_consolidated.get("versions") or []:
-                if ver.get("status") == "ok":
-                    version_entries.append(_compute_single_version_eps(ver, share_count_dec, share_source_norm))
+                if ver.get("status") in ("ok", "partial"):
+                    version_entries.append(
+                        _compute_single_version_eps(
+                            ver,
+                            share_count_dec,
+                            share_source_norm,
+                            allow_missing_metrics=allow_missing_metrics or ver.get("status") == "partial",
+                        )
+                    )
                 else:
                     version_entries.append(
                         {
@@ -1537,9 +1758,14 @@ def compute_published_eps(report_or_consolidated: dict, share_count=None, share_
                 "selected": None,
                 "versions": version_entries,
             }
-        if status == "ok" and isinstance(report_or_consolidated.get("selected"), dict):
-            return _compute_single_version_eps(report_or_consolidated["selected"], share_count_dec, share_source_norm)
-        if status in ("file_not_found", "no_single_quarter_data"):
+        if status in ("ok", "partial") and isinstance(report_or_consolidated.get("selected"), dict):
+            return _compute_single_version_eps(
+                report_or_consolidated["selected"],
+                share_count_dec,
+                share_source_norm,
+                allow_missing_metrics=allow_missing_metrics or status == "partial",
+            )
+        if status in ("file_not_found", "no_single_quarter_data", "report_conflict"):
             period = report_or_consolidated.get("period")
             if not isinstance(period, str) or not period.strip():
                 raise RelayError("financial_period_required")
@@ -1576,18 +1802,33 @@ def compute_published_eps(report_or_consolidated: dict, share_count=None, share_
             "difference": None,
         }
 
-    return _compute_single_version_eps(report_or_consolidated, share_count_dec, share_source_norm)
+    return _compute_single_version_eps(
+        report_or_consolidated,
+        share_count_dec,
+        share_source_norm,
+        allow_missing_metrics=allow_missing_metrics or report_or_consolidated.get("status") == "partial",
+    )
 
 
 def summarize_published_eps_quarters(eps_entries: list[dict], *, include_sum: bool = False) -> dict:
-    """整理多季已公布季 EPS；每筆期間必填，絕不輸出沒有期間的四季合計。"""
+    """整理多季已公布季 EPS；每筆期間與公司代號必填且須同一家公司，絕不輸出沒有期間的四季合計。"""
     if not isinstance(eps_entries, list):
         raise RelayError("financial_invalid_report")
     seen_periods = set()
     normalized = []
+    expected_code = None
     for entry in eps_entries:
         if not isinstance(entry, dict):
             raise RelayError("financial_invalid_report")
+        code = entry.get("company_code")
+        if not isinstance(code, str) or not TW_CODE.match(code.strip()):
+            raise RelayError("financial_invalid_company_code", str(code))
+        code = code.strip()
+        if expected_code is None:
+            expected_code = code
+        elif code != expected_code:
+            raise RelayError("financial_company_mismatch", f"expected={expected_code},actual={code}")
+
         period = entry.get("period")
         if not isinstance(period, str) or not period.strip():
             raise RelayError("financial_period_required")
@@ -1603,6 +1844,7 @@ def summarize_published_eps_quarters(eps_entries: list[dict], *, include_sum: bo
     periods = [item["period"] for item in normalized]
 
     out = {
+        "company_code": expected_code,
         "periods": periods,
         "quarters": normalized,
     }
@@ -1631,6 +1873,7 @@ def summarize_published_eps_quarters(eps_entries: list[dict], *, include_sum: bo
                 "unit": "TWD/share",
             }
         out["sum"] = {
+            "company_code": expected_code,
             "periods": periods,
             "period_count": len(periods),
             "basis": "consolidated_single_quarter",
@@ -1675,6 +1918,7 @@ def _rs32_field_to_record(company_code: str, company_type: str, period: str, fie
         if not field or field.get("value") is None:
             continue
         src0 = (field.get("sources") or [{}])[0]
+        sf = src0.get("sourceFact") or {}
         metrics_out[new_key] = {
             "metric": new_key,
             "label_zh": label_zh,
@@ -1687,9 +1931,12 @@ def _rs32_field_to_record(company_code: str, company_type: str, period: str, fie
             "value": str(field["value"]),
             "unit": field.get("unit"),
             "currency": "TWD",
+            "raw_field_name": (sf.get("attributes") or {}).get("name") or field.get("label") or new_key,
+            "raw_display_value": sf.get("displayValue"),
+            "locator": src0.get("locator"),
             "source": {
                 "url": src0.get("url"),
-                "raw_sha256": src0.get("renderedHtmlSha256") or src0.get("wrapperSha256"),
+                "raw_sha256": None,
                 "wrapper_sha256": src0.get("wrapperSha256"),
                 "rendered_html_sha256": src0.get("renderedHtmlSha256"),
                 "captured_at": src0.get("capturedAt"),
@@ -1755,6 +2002,12 @@ def regress_rs32(
     expected_zero = {"6781", "6446", "3491"}
     expected_unknown = {"2883", "2882"}
     factor_mismatches = []
+
+    actual_codes = {row["company_code"] for row in factor_results}
+    missing_expected = sorted(set(_EXPECTED_RS32_CODES) - actual_codes)
+    if missing_expected:
+        factor_mismatches.append({"missing_companies": missing_expected})
+
     for row in factor_results:
         code = row["company_code"]
         if code in expected_unknown:
@@ -1769,13 +2022,10 @@ def regress_rs32(
 
     sample_recomputation = None
     if sample_html_path is not None:
+        if not isinstance(sample_receipt, dict):
+            raise RelayError("financial_receipt_invalid", "sample_receipt_required")
         raw_bytes = read_html_bytes(sample_html_path)
-        receipt = dict(sample_receipt or {})
-        receipt.setdefault("url", "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3231&SYEAR=2026&SSEASON=3&REPORT_ID=C")
-        receipt.setdefault("sha256", sha256(raw_bytes))
-        receipt.setdefault("captured_at", "2026-12-11T23:33:00+08:00")
-
-        extracted = extract_report(raw_bytes, receipt, "3231", "2026Q3", "general")
+        extracted = extract_report(raw_bytes, sample_receipt, "3231", "2026Q3", "general")
         c3231 = next(c for c in companies if c["code"] == "3231")
         rs32_q3 = {f["metric"]: f for f in c3231["fields"] if f.get("period") == "2026Q3"}
         rs32_src = (rs32_q3["operatingProfit"].get("sources") or [{}])[0]
@@ -1816,12 +2066,19 @@ def regress_rs32(
         sample_raw_sha = extracted["source"]["raw_sha256"]
         rs32_rendered_sha = rs32_src.get("renderedHtmlSha256")
         rs32_wrapper_sha = rs32_src.get("wrapperSha256")
+        all_numbers_match = all(item["matches"] for item in numeric_comparisons)
+        raw_matches = sample_raw_sha == rs32_rendered_sha
+        fp_note = (
+            "樣本檔為 MOPS 原始 cp950 位元組，RS-32 收據為瀏覽器渲染後的 UTF-8 字串與 wrapper JSON，"
+            + ("原件指紋相同，" if raw_matches else "原件指紋不同，")
+            + ("單季數字完全一致" if all_numbers_match else "單季數字存在差異")
+        )
 
         sample_recomputation = {
             "company_code": "3231",
             "period": "2026Q3",
             "status": "recomputed",
-            "all_numbers_match": all(item["matches"] for item in numeric_comparisons),
+            "all_numbers_match": all_numbers_match,
             "numeric_comparisons": numeric_comparisons,
             "newly_extracted_metrics": {
                 "net_profit_parent": extracted["metrics"]["net_profit_parent"]["value"],
@@ -1833,8 +2090,8 @@ def regress_rs32(
                 "sample_visible_text_sha256": extracted["source"]["visible_text_sha256"],
                 "rs32_rendered_html_sha256": rs32_rendered_sha,
                 "rs32_wrapper_sha256": rs32_wrapper_sha,
-                "raw_matches_rs32_rendered": sample_raw_sha == rs32_rendered_sha,
-                "note": "樣本檔為 MOPS 原始 cp950 位元組，RS-32 收據為瀏覽器渲染後的 UTF-8 字串與 wrapper JSON，原件指紋不同但單季數字完全一致",
+                "raw_matches_rs32_rendered": raw_matches,
+                "note": fp_note,
             },
         }
 

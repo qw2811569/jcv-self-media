@@ -12,7 +12,7 @@
 
 ### 1.1 收據與 HTML 輸入
 每次抽取需同時傳入官方財報 HTML 原始位元組（或路徑）與收據物件：
-- `url`：必須為 `https://` 網址；若含 MOPS `t164sb01` 查詢參數（`CO_ID`、`SYEAR`、`SSEASON`、`REPORT_ID`），必與呼叫端指定的公司代號、年份、季度及合併報告代碼 `C` 一致。
+- `url`：必須為 MOPS 網域（`mopsov.twse.com.tw` 或 `mops.twse.com.tw`）的 `https://` 網址；若為 `t164sb01` 端點，必含 `CO_ID`、`SYEAR`、`SSEASON`、`REPORT_ID=C` 查詢參數並與呼叫端指定的公司代號、年份、季度及合併報告代碼一致。
 - `sha256`：必須與傳入 HTML 原始位元組的 SHA-256 完全相符。
 - `captured_at`（或 `capturedAt`）：必須為帶時區的 ISO 8601 時間字串。
 
@@ -21,9 +21,9 @@ MOPS 官方 HTML 檔頭常同時宣告 `<META ... charset=big5>` 與 `<?xml vers
 
 `decode_html_bytes` 不輕信檔頭宣告：
 1. 拒絕 NUL 位元組、UTF-16/UTF-32 BOM 與非法控制字元。
-2. 依序以嚴格模式測試 `utf-8`（含 BOM 時僅測 `utf-8-sig`）、`big5`、`cp950`、`big5hkscs`，合併文字完全相同的結果（取最先命中者）。
+2. 先測試 `utf-8`（含 BOM 時僅測 `utf-8-sig`）；Big5 家族內部依 `cp950`／`big5`／`big5hkscs` 擇優代表（純 Big5 與 CP950 完全同字時標 `big5`，含 `～`/`•`/`碁` 等延伸字時標 `cp950`，其餘才退回 `big5hkscs`），避免家族內部因單一標點碼位差異產生誤報歧義。
 3. 驗證每個候選結果不含置換字元 `\ufffd`、含有效 HTML/iXBRL 結構或「檔案不存在」字樣，且非 ASCII 字元達合理中文／符號比例。
-4. 若多種編碼解出不同字串，以 MOPS 財報中文關鍵詞消歧；判不出來一律以 `financial_encoding_unrecognized` 或 `financial_encoding_ambiguous` 拒收。
+4. 只有跨編碼家族（如 UTF-8 與 CP950）解出不同字串時，才以 MOPS 財報中文關鍵詞消歧；判不出來一律以 `financial_encoding_unrecognized` 或 `financial_encoding_ambiguous` 拒收。
 5. 同時輸出 `raw_sha256`、`decoded_utf8_sha256` 與去除 `<script>`／`<style>` 及標籤後的 `visible_text_sha256`，並標明 `encoding_mismatch`。
 
 ---
@@ -94,9 +94,12 @@ python3 research/relay/extract_financials.py evaluate \
   --manifest /path/to/manifest.json \
   --rubric research/docs/imap/2027-renewal/rs32/bytes/2026-11-16-financial-pass1/rubric.json
 
-# 3. 執行 RS-32 19 家回歸＋3231 Q3 樣本重算
+# 3. 執行 RS-32 19 家回歸＋3231 Q3 樣本重算（須附真實收據，比對不符時 exit 非零）
 python3 research/relay/extract_financials.py regress-rs32 \
-  --sample-html /Volumes/JCV-Projects/tools/briefs/jcv-self-media-RAG-4-samples-20261212/3231-2026Q3-t164sb01.html
+  --sample-html /Volumes/JCV-Projects/tools/briefs/jcv-self-media-RAG-4-samples-20261212/3231-2026Q3-t164sb01.html \
+  --sample-url "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3231&SYEAR=2026&SSEASON=3&REPORT_ID=C" \
+  --sample-sha256 "410b9a0031d85f1c1b61d9e80556e9ca9095538b682b7519e0d7ac4ba61d1730" \
+  --sample-captured-at "2026-12-11T23:33:00+08:00"
 ```
 
 RS-32 回歸核對摘要：
