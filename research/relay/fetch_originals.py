@@ -88,7 +88,15 @@ def _load_json_list(path: str | Path, err_code: str) -> list[dict]:
     return data
 
 
-def _build_fetcher(args, *, transport=None, now_fn=None, clock_fn=None, sleep_fn=None) -> fetchlib.Fetcher:
+def _build_fetcher(
+    args,
+    *,
+    transport=None,
+    ledger_dir=None,
+    now_fn=None,
+    clock_fn=None,
+    sleep_fn=None,
+) -> fetchlib.Fetcher:
     if args.daily_limit < 1:
         raise RelayError("invalid_daily_limit")
     if args.min_interval < fetchlib.DEFAULT_MIN_INTERVAL:
@@ -102,6 +110,8 @@ def _build_fetcher(args, *, transport=None, now_fn=None, clock_fn=None, sleep_fn
     }
     if transport is not None:
         kwargs["transport"] = transport
+    if ledger_dir is not None:
+        kwargs["ledger_dir"] = ledger_dir
     if now_fn is not None:
         kwargs["now_fn"] = now_fn
     if clock_fn is not None:
@@ -248,6 +258,7 @@ def main(
     argv=None,
     *,
     transport=None,
+    ledger_dir=None,
     now_fn=None,
     clock_fn=None,
     sleep_fn=None,
@@ -258,6 +269,7 @@ def main(
         fetcher = _build_fetcher(
             args,
             transport=transport,
+            ledger_dir=ledger_dir,
             now_fn=now_fn,
             clock_fn=clock_fn,
             sleep_fn=sleep_fn,

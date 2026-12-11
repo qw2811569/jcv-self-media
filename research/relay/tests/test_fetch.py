@@ -13,11 +13,13 @@ import json
 import os
 from pathlib import Path
 import socketserver
+import ssl
 import subprocess
 import sys
 import tempfile
 import threading
 import unittest
+from unittest import mock
 
 from helpers import AREA
 from relaylib import fetch, jsjson
@@ -100,12 +102,18 @@ def make_financial_html(
     return html.encode(encoding)
 
 
-def make_material_html(co_id: str = "9901", subject: str = "公告合成測試事項", seq_no: int = 1) -> bytes:
+def make_material_html(
+    co_id: str = "9901",
+    subject: str = "公告合成測試事項",
+    seq_no: int = 1,
+    spoke_date: str = "115/12/12",
+    body: str = "合成測試內容",
+) -> bytes:
     return (
         "<html><head><meta charset='utf-8'><title>重大訊息</title></head><body>"
         f"<table><tr><th>公司代號</th><td>{co_id}</td><th>序號</th><td>{seq_no}</td></tr>"
-        f"<tr><th>發言日期</th><td>115/12/12</td><th>主旨</th><td>{subject}</td></tr>"
-        "<tr><th>符合條款</th><td>第51款</td><th>說明</th><td>合成測試內容</td></tr>"
+        f"<tr><th>發言日期</th><td>{spoke_date}</td><th>主旨</th><td>{subject}</td></tr>"
+        f"<tr><th>符合條款</th><td>第51款</td><th>說明</th><td>{body}</td></tr>"
         "</table></body></html>"
     ).encode("utf-8")
 
@@ -186,6 +194,7 @@ class FetchTestCase(unittest.TestCase):
         self.addCleanup(holder.cleanup)
         self.tmp = Path(holder.name)
         self.state = self.tmp / "state"
+        self.ledger = self.tmp / "ledger"
         self._clock = 1000.0
         self.sleeps: list[float] = []
 
@@ -198,6 +207,7 @@ class FetchTestCase(unittest.TestCase):
 
     def make_fetcher(self, server: MockMopsServer, **kwargs) -> fetch.Fetcher:
         defaults = {
+            "ledger_dir": self.ledger,
             "transport": fetch.LocalTestTransport("127.0.0.1", server.port, timeout=kwargs.pop("timeout", 2.0)),
             "now_fn": lambda: FIXED_NOW,
             "clock_fn": self.fake_clock,
@@ -595,7 +605,7 @@ class TransportSecurityAndLimitsTests(FetchTestCase):
         self.assertEqual(self.sleeps, [3.0])
 
         # 帳本毀損時立即拒絕對外連線
-        ledger_path = self.state / "ledger" / f"{FIXED_NOW.date().isoformat()}.json"
+        ledger_path = self.ledger / f"{FIXED_NOW.date().isoformat()}.json"
         ledger_path.write_text("{corrupt", encoding="utf-8")
         with self.assertRaises(RelayError) as ctx:
             f2.fetch_financials(["9901"], ["2026Q3"])
@@ -614,23 +624,23 @@ class TransportSecurityAndLimitsTests(FetchTestCase):
             "from relaylib import fetch\n"
             "from relaylib.common import TAIPEI\n"
             "fixed = dt.datetime(2026, 12, 12, 10, 0, 0, tzinfo=TAIPEI)\n"
-            "f = fetch.Fetcher(sys.argv[1], daily_limit=3, min_interval=0.0,\n"
+            "f = fetch.Fetcher(sys.argv[1], ledger_dir=sys.argv[2], daily_limit=3, min_interval=0.0,\n"
             f"  transport=fetch.LocalTestTransport('127.0.0.1', {srv.port}),\n"
             "  now_fn=lambda: fixed)\n"
             "res = f.fetch_financials(['9901', '9901'], ['2026Q3'])\n"
             "sys.exit(res['exit_code'])\n"
         )
         # 程式 1 跑 2 次請求（上限 3）
-        p1 = subprocess.run([sys.executable, "-c", script, str(self.state)], capture_output=True, text=True)
+        p1 = subprocess.run([sys.executable, "-c", script, str(self.state), str(self.ledger)], capture_output=True, text=True)
         self.assertEqual(p1.returncode, fetch.EXIT_OK)
         self.assertEqual(len(srv.requests), 2)
 
-        # 程式 2 跑第 3 次成功、第 4 次觸發日上限停止（總伺服器請求數精準為 3）
-        p2 = subprocess.run([sys.executable, "-c", script, str(self.state)], capture_output=True, text=True)
+        # 程式 2 換不同的 state_dir 但共用同一帳本，第 3 次成功、第 4 次觸發日上限停止
+        p2 = subprocess.run([sys.executable, "-c", script, str(self.tmp / "state2"), str(self.ledger)], capture_output=True, text=True)
         self.assertEqual(p2.returncode, fetch.EXIT_DAILY_CAP)
         self.assertEqual(len(srv.requests), 3)
 
-        snap = fetch.FetchLedger(self.state, "2026-12-12").snapshot()
+        snap = fetch.FetchLedger(self.ledger, "2026-12-12").snapshot()
         self.assertEqual(snap["count"], 3)
 
 
@@ -885,6 +895,7 @@ class CliTests(FetchTestCase):
                     "--periods", "2026Q3",
                 ],
                 transport=fetch.LocalTestTransport("127.0.0.1", srv.port),
+                ledger_dir=self.ledger,
                 now_fn=lambda: FIXED_NOW,
                 clock_fn=self.fake_clock,
                 sleep_fn=self.fake_sleep,
@@ -897,6 +908,7 @@ class CliTests(FetchTestCase):
         with contextlib.redirect_stdout(buf):
             rc_status = fetch_originals.main(
                 ["--state", str(self.state), "status"],
+                ledger_dir=self.ledger,
                 now_fn=lambda: FIXED_NOW,
             )
         self.assertEqual(rc_status, fetch.EXIT_OK)
@@ -904,6 +916,245 @@ class CliTests(FetchTestCase):
         self.assertEqual(st["ledger"]["count"], 1)
 
         self.assertEqual(fetch_originals.load_codes_file(codes_txt), ["9901"])
+
+
+class Round1ReviewRegressionTests(FetchTestCase):
+    def test_malformed_row_and_fullwidth_url_and_store_error_keep_receipt_valid(self):
+        # 1. 混合一列壞日期、一列正常（且官網含全形冒號）、後續還有一家公司
+        rows_9901 = (
+            conf_row("9901", "測試甲", "", "缺日期列", "&nbsp;")
+            + conf_row(
+                "9901",
+                "測試甲",
+                "115/11/10",
+                "正常場次",
+                pdf_anchor("990120261110M001.pdf"),
+                site_html="<a href='http://ir.example.invalid：8080/zh'>官網</a>",
+            )
+        )
+        list_9901 = make_conference_html(rows_9901)
+        list_9902 = make_conference_html(conf_row("9902", "測試乙", "115/11/11", "場次", "&nbsp;"))
+        pdf1 = make_pdf(b"ok-pdf")
+
+        fin1 = make_financial_html("9901", "測試甲", 2026, 3)
+
+        def handler(path, _idx):
+            if "co_id=9901" in path:
+                return {"status": 200, "body": list_9901}
+            if "co_id=9902" in path:
+                return {"status": 200, "body": list_9902}
+            if "t164sb01" in path:
+                return {"status": 200, "body": fin1}
+            return {"status": 200, "body": pdf1}
+
+        srv = MockMopsServer(handler)
+        self.addCleanup(srv.close)
+        fetcher = self.make_fetcher(srv)
+
+        res = fetcher.fetch_decks(["9901", "9902"], "2026-11", "2026-11")
+        self.assertEqual(res["exit_code"], fetch.EXIT_OK)
+        self.assertEqual(len(res["invalid_rows"]), 1)
+        self.assertEqual(res["summary"]["sessions_found_count"], 2)
+        self.assertEqual(res["company_websites"][0]["status"], "invalid_external_url")
+
+        # 2. url_index.json 毀損時，_fetch_one_url 不應崩潰，必須寫下失敗列並收尾收據
+        (self.state / "url_index.json").write_text("{corrupt", encoding="utf-8")
+        res_err = fetcher.fetch_financials(["9901"], ["2026Q3"])
+        self.assertEqual(res_err["exit_code"], fetch.EXIT_FAILED)
+        self.assertEqual(res_err["status"], "completed_with_failures")
+        self.assertEqual(res_err["rows"][0]["result_code"], "url_index_corrupt")
+
+    def test_security_incident_announcement_not_misclassified_as_block_page(self):
+        # 正常公司資安事件重訊內文含「基於資安考量」「偵測到異常」「安全性考量」不可誤判為擋頁
+        mat = make_material_html(
+            "9901",
+            "說明本公司偵測到異常網路連線",
+            seq_no=3,
+            spoke_date="115/12/12",
+            body="本公司基於資安考量與安全性考量啟動應變，營運未受影響。",
+        )
+        srv = MockMopsServer(lambda _path, _idx: {"status": 200, "body": mat})
+        self.addCleanup(srv.close)
+        fetcher = self.make_fetcher(srv)
+
+        res = fetcher.fetch_material_info([
+            {"co_id": "9901", "spoke_date": "2026-12-12", "spoke_time": "100000", "seq_no": 3, "typek": "sii"},
+        ])
+        self.assertEqual(res["exit_code"], fetch.EXIT_OK)
+        self.assertEqual(res["rows"][0]["result_code"], "ok")
+        self.assertIsNone(fetcher.ledger_status()["blocked"])
+
+        # 日期或序號不符必須拒收
+        res_bad = fetcher.fetch_material_info([
+            {"co_id": "9901", "spoke_date": "2026-12-13", "spoke_time": "100000", "seq_no": 3, "typek": "sii"},
+            {"co_id": "9901", "spoke_date": "2026-12-12", "spoke_time": "100000", "seq_no": 99, "typek": "sii"},
+        ])
+        self.assertEqual(res_bad["exit_code"], fetch.EXIT_FAILED)
+        self.assertEqual(
+            [r["result_code"] for r in res_bad["rows"]],
+            ["material_info_date_mismatch", "material_info_seq_mismatch"],
+        )
+
+    def test_individual_financial_mentioning_consolidated_in_footnote_is_rejected(self):
+        indiv_with_footnote = make_financial_html(
+            "9901",
+            "測試甲",
+            2026,
+            3,
+            consolidated=False,
+            body_note="附註：子公司資訊請另參閱合併財務報告。",
+        )
+        srv = MockMopsServer(lambda _path, _idx: {"status": 200, "body": indiv_with_footnote})
+        self.addCleanup(srv.close)
+        fetcher = self.make_fetcher(srv)
+        res = fetcher.fetch_financials(["9901"], ["2026Q3"])
+        self.assertEqual(res["exit_code"], fetch.EXIT_FAILED)
+        self.assertEqual(res["rows"][0]["result_code"], "financial_scope_mismatch")
+
+    def test_list_script_not_found_short_columns_and_all_invalid_filenames(self):
+        script_fake = "<html><body><script>var msg='查無資料';</script><div>改版錯誤</div></body></html>".encode("utf-8")
+        file_missing = "<html><body>檔案不存在</body></html>".encode("utf-8")
+        short_row = make_conference_html("<tr><td>9903</td><td>測試丙</td><td>115/11/10</td></tr>")
+        all_bad_fn = make_conference_html(
+            conf_row("9904", "測試丁", "115/11/10", "壞檔名", pdf_anchor("../evil.pdf"))
+        )
+
+        def handler(path, _idx):
+            if "co_id=9901" in path:
+                return {"status": 200, "body": script_fake}
+            if "co_id=9902" in path:
+                return {"status": 200, "body": file_missing}
+            if "co_id=9903" in path:
+                return {"status": 200, "body": short_row}
+            return {"status": 200, "body": all_bad_fn}
+
+        srv = MockMopsServer(handler)
+        self.addCleanup(srv.close)
+        fetcher = self.make_fetcher(srv)
+
+        r1 = fetcher.fetch_decks(["9901"], "2026-11", "2026-11")
+        r2 = fetcher.fetch_decks(["9902"], "2026-11", "2026-11")
+        r3 = fetcher.fetch_decks(["9903"], "2026-11", "2026-11")
+        r4 = fetcher.fetch_decks(["9904"], "2026-11", "2026-11")
+
+        self.assertEqual(r1["exit_code"], fetch.EXIT_FAILED)
+        self.assertEqual(r1["rows"][0]["result_code"], "list_invalid_format")
+        self.assertEqual(r2["exit_code"], fetch.EXIT_FAILED)
+        self.assertEqual(r2["rows"][0]["result_code"], "soft_not_found")
+        self.assertEqual(r3["exit_code"], fetch.EXIT_FAILED)
+        self.assertEqual(r3["rows"][0]["result_code"], "list_invalid_format")
+        self.assertEqual(r4["exit_code"], fetch.EXIT_FAILED)
+        self.assertEqual(r4["rows"][0]["result_code"], "list_all_filenames_invalid")
+
+    def test_non_200_block_page_halts_without_retry(self):
+        waf_503 = b"<html><body><h1>Request Rejected</h1><p>Web Application Firewall</p></body></html>"
+        srv = MockMopsServer(lambda _path, _idx: {"status": 503, "body": waf_503})
+        self.addCleanup(srv.close)
+        fetcher = self.make_fetcher(srv)
+
+        res = fetcher.fetch_financials(["9901", "9902"], ["2026Q3"])
+        self.assertEqual(res["exit_code"], fetch.EXIT_BLOCKED)
+        self.assertEqual(res["rows"][0]["result_code"], "blocked_security_page")
+        self.assertEqual(res["rows"][0]["http_status"], 503)
+        self.assertEqual(len(srv.requests), 1)
+
+    def test_cross_worktree_default_ledger_and_cross_midnight_pacing_and_early_validation(self):
+        ok_html = make_financial_html("9901", "測試甲", 2026, 3)
+        srv = MockMopsServer(lambda _path, _idx: {"status": 200, "body": ok_html})
+        self.addCleanup(srv.close)
+
+        fake_home = self.tmp / "fake_home"
+        fake_home.mkdir()
+        day1 = dt.datetime(2026, 12, 12, 23, 59, 58, tzinfo=TAIPEI)
+        day2 = dt.datetime(2026, 12, 13, 0, 0, 0, tzinfo=TAIPEI)
+
+        with mock.patch("pathlib.Path.home", return_value=fake_home):
+            f_a = fetch.Fetcher(
+                self.tmp / "wt_a",
+                daily_limit=2,
+                min_interval=5.0,
+                transport=fetch.LocalTestTransport("127.0.0.1", srv.port),
+                now_fn=lambda: day1,
+                clock_fn=self.fake_clock,
+                sleep_fn=self.fake_sleep,
+            )
+            f_b = fetch.Fetcher(
+                self.tmp / "wt_b",
+                daily_limit=2,
+                min_interval=5.0,
+                transport=fetch.LocalTestTransport("127.0.0.1", srv.port),
+                now_fn=lambda: day1,
+                clock_fn=self.fake_clock,
+                sleep_fn=self.fake_sleep,
+            )
+            # 跨 worktree 共用同一份每日上限（2 次）
+            self.assertEqual(f_a.fetch_financials(["9901"], ["2026Q3"])["exit_code"], fetch.EXIT_OK)
+            self._clock += 1.0
+            r_b = f_b.fetch_financials(["9901", "9901"], ["2026Q3"])
+            self.assertEqual(r_b["exit_code"], fetch.EXIT_DAILY_CAP)
+            self.assertEqual(self.sleeps, [4.0])
+            self.assertEqual(r_b["summary"]["total_requests"], 1)
+            self.assertEqual(r_b["summary"]["skipped_blocked_or_capped"], 1)
+
+            # 跨午夜換日，仍應遵守 5 秒間隔（只過 2 秒需補睡 3 秒）
+            self._clock += 2.0
+            f_midnight = fetch.Fetcher(
+                self.tmp / "wt_a",
+                daily_limit=2,
+                min_interval=5.0,
+                transport=fetch.LocalTestTransport("127.0.0.1", srv.port),
+                now_fn=lambda: day2,
+                clock_fn=self.fake_clock,
+                sleep_fn=self.fake_sleep,
+            )
+            self.assertEqual(f_midnight.fetch_financials(["9901"], ["2026Q3"])["exit_code"], fetch.EXIT_OK)
+            self.assertEqual(self.sleeps, [4.0, 3.0])
+
+        # 重大訊息規格與 job_id 必須在任何連線或建收據前就檢查
+        receipts_before = len(list((self.state / "receipts").glob("*.json")))
+        f_val = self.make_fetcher(srv)
+        with self.assertRaises(RelayError):
+            f_val.fetch_batch(
+                codes=["9901"],
+                periods=["2026Q3"],
+                material_specs=[{"co_id": "9901", "spoke_date": "bad-date", "spoke_time": "100000", "seq_no": 1}],
+            )
+        with self.assertRaises(RelayError):
+            f_val.fetch_financials(["9901"], ["2026Q3"], job_id="bad/job")
+        self.assertEqual(len(list((self.state / "receipts").glob("*.json"))), receipts_before)
+
+    def test_tls_error_classification_and_invalid_port_and_lossy_decode(self):
+        class FakeTlsConn:
+            def request(self, *args, **kwargs):
+                raise ssl.SSLCertVerificationError("certificate verify failed")
+
+            def close(self):
+                pass
+
+        got = fetch._execute_http(FakeTlsConn(), fetch.build_financial_report_url("9901", 2026, 3), max_bytes=1024)
+        self.assertEqual(got["code"], "tls_cert_error")
+        self.assertEqual(got["error_detail"], "SSLCertVerificationError")
+
+        # 非數字 port 應回 url_not_allowed 而非 ValueError
+        with self.assertRaises(RelayError) as ctx:
+            fetch.validate_mops_url("https://mopsov.twse.com.tw:abc/nas/STR/990120261110M001.pdf")
+        self.assertEqual(ctx.exception.code, "url_not_allowed")
+
+        # 無法純淨解碼（utf-8-replace）不得判為 bytes_changed_text_same
+        bad_bytes = make_financial_html("9901", "測試甲", 2026, 3, encoding="utf-8") + b"\xff\xfe"
+        srv = MockMopsServer(lambda _path, _idx: {"status": 200, "body": bad_bytes})
+        self.addCleanup(srv.close)
+        fetcher = self.make_fetcher(srv)
+        _, enc = fetch.decode_html(bad_bytes)
+        self.assertEqual(enc, "utf-8-replace")
+        vsha = fetch.visible_text_sha256(fetch.decode_html(bad_bytes)[0])
+        res = fetcher.recheck([{
+            "url": fetch.build_financial_report_url("9901", 2026, 3),
+            "expected_sha256": "b" * 64,
+            "expected_visible_text_sha256": vsha,
+        }])
+        self.assertEqual(res["recheck_results"][0]["recheck_status"], "content_changed")
+        self.assertEqual(res["recheck_results"][0]["text_compare_status"], "decode_lossy")
 
 
 if __name__ == "__main__":

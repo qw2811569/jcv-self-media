@@ -30,10 +30,10 @@
 
 ## 禮貌、跨程序帳本與熔斷
 
-- **單連線與間隔**：透過本機檔案鎖（`ledger/.lock-mops-fetch`）確保同一時間只有一條連線，每次請求至少間隔 **5 秒**（`--min-interval` 不得低於 `5.0`）。
-- **每日上限**：預設 `120`（`--daily-limit` 可調），記在 `ledger/<YYYY-MM-DD>.json`，**先記帳再連線**，跨程序共享；帳本毀損則 fail-closed 拒絕連線（`fetch_ledger_corrupt`）。
-- **擋頁與限流熔斷（403 / 429 / 200 安全性擋頁）**：**立刻停止整輪**，寫入收據、在當日帳本標記冷卻並回傳結束碼 **`42`**，當天不再嘗試。
-- **有限重試**：僅 `502`、`503`、`504` 與連線逾時最多重試 **1 次**（同樣先記帳並遵守 5 秒間隔）。固定使用一般工具 `User-Agent: python-http-client/1.0`，絕不輪替標頭或繞過限制。
+- **跨工作樹帳本與間隔**：透過本機使用者共用目錄（`~/.local/state/jcv-self-media/mops-fetch-ledger/`）的檔案鎖（`.lock-mops-fetch`）確保同台機器所有 worktree 與程序同一時間只有一條連線，每次請求至少間隔 **5 秒**（`pacing.json` 跨午夜仍保留間隔；`--min-interval` 不得低於 `5.0`），不隨 `--state` 歸零。
+- **每日上限**：預設 `120`（`--daily-limit` 可調），記在共用帳本 `<YYYY-MM-DD>.json`，**先記帳再連線**，跨程序共享；帳本毀損則 fail-closed 拒絕連線（`fetch_ledger_corrupt`）。
+- **擋頁與限流熔斷（403 / 429 / 安全性擋頁）**：無論 HTTP 200 或非 200 回應命中擋頁／403／429，**立刻停止整輪**，寫入收據、在當日帳本標記冷卻並回傳結束碼 **`42`**，當天不再嘗試。
+- **有限重試**：僅非擋頁的 `502`、`503`、`504` 與連線逾時最多重試 **1 次**（回應結束後重設節流時間並先記帳，確保逾時後仍隔至少 5 秒）。TLS 憑證失敗獨立記為 `tls_cert_error`／`tls_error`（合併後首次連線應於 MacBook 與 mac-mini 實測確認 MOPS 憑證）。固定使用一般工具 `User-Agent: python-http-client/1.0`，絕不輪替標頭或繞過限制。
 
 ## 存檔與內容核對
 
@@ -48,14 +48,17 @@
 
 ## 狀態目錄結構
 
-預設位於工作區 `.tmp/relay/fetch`（可用 `--state` 或環境變數 `RELAY_FETCH_STATE_DIR` 覆寫）：
+預設位於工作區 `.tmp/relay/fetch`（可用 `--state` 或環境變數 `RELAY_FETCH_STATE_DIR` 覆寫）；每日限額與單連線鎖另集中於使用者目錄 `~/.local/state/jcv-self-media/mops-fetch-ledger/`：
 
 ```text
+~/.local/state/jcv-self-media/mops-fetch-ledger/
+  <YYYY-MM-DD>.json           # 跨工作樹與程序共用之每日請求計數與擋頁冷卻
+  pacing.json                 # 跨午夜保留之上次請求單調時鐘基準
+
 <state_dir>/
   blobs/<sha256>.(pdf|html)   # 原始 bytes（不可覆寫）
   url_index.json              # 網址對應最新 SHA-256、可見文字 SHA-256 與歷史
-  ledger/<YYYY-MM-DD>.json    # 跨程序每日請求計數、上次請求時間、擋頁冷卻
-  checkpoints/<job_id>.json   # 批次續跑紀錄（每成功一項即時寫入）
+  checkpoints/<job_id>.json   # 單次故障續跑紀錄（當月未結束時請勿跨日沿用同一 job-id，以免略過新場次）
   receipts/<run_id>.json      # relay-fetch/v1 收據（每請求一列，失敗亦留）
 ```
 
@@ -74,8 +77,8 @@
 ## 常用指令與結束碼
 
 ```bash
-# 抓法說列表與中文簡報 PDF（支援跨年區間與 --job-id 續跑）
-python3 research/relay/fetch_originals.py decks --codes-file research/relay/pins/p4-map.json --start 2026-10 --end 2026-12 --job-id map-202612
+# 抓法說列表與中文簡報 PDF（支援跨年區間與單次故障 --job-id 續跑；當月未結束請勿跨日沿用同一 job-id）
+python3 research/relay/fetch_originals.py decks --codes-file research/relay/pins/p4-map.json --start 2026-10 --end 2026-12 --job-id map-20261212-01
 
 # 抓合併財報
 python3 research/relay/fetch_originals.py financials --codes 2330 3231 --periods 2026Q2 2026Q3
