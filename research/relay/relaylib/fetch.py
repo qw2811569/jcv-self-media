@@ -66,7 +66,13 @@ _PDF_HEADER_RE = re.compile(rb"^%PDF-[12]\.[0-9]")
 _ROC_DATE_RE = re.compile(r"^([0-9]{2,3})/([0-9]{1,2})/([0-9]{1,2})\Z")
 _YM_RE = re.compile(r"^([0-9]{4})-([0-9]{2})\Z")
 _PERIOD_RE = re.compile(r"^([0-9]{4})Q([1-4])\Z")
-_ONCLICK_FILENAME_RE = re.compile(r"""fileName\.value\s*=\s*["']([^"']+)["']""")
+_DECK_LINK_RE = re.compile(
+    r"<a href='#' onclick='document\.fm_fileDownload\.fileName\.value=\"([^\"]+)\";"
+    r"document\.fm_fileDownload\.submit\(\);'>\s*<font color='blue'>\s*<u>([^<]+)</u>\s*</font>\s*</a>"
+)
+_FILENAME_LIKE_RE = re.compile(r"[A-Za-z0-9_.\-/%]+\.(?:pdf|pptx?|docx?|zip)(?![A-Za-z0-9_])", re.I)
+_TR_TAG_RE = re.compile(r"<tr(?=[\s>/]|$)", re.I)
+_TABLE_TAG_RE = re.compile(r"<table(?=[\s>/]|$)", re.I)
 _META_CHARSET_RE = re.compile(r"<meta\b[^>]*charset\s*=\s*['\"]?([A-Za-z0-9._-]+)", re.I)
 _CONTENT_TYPE_CHARSET_RE = re.compile(r"charset\s*=\s*['\"]?([A-Za-z0-9._-]+)", re.I)
 _TITLE_TAG_RE = re.compile(r"<title\b[^>]*>(.*?)</title>", re.I | re.S)
@@ -109,7 +115,7 @@ _STORAGE_HALT_CODES = frozenset({
     "state_symlink",
     "storage_error",
 })
-_LIST_OK_CODES = frozenset({"list_ok_all_pdf"})
+_LIST_OK_CODES = frozenset({"list_pending_human"})
 _SUCCESS_CODES = frozenset({"ok", "ok_content_changed"}) | _LIST_OK_CODES
 
 AVAILABILITY_NOTE = "檔名日期為法說會日期，上傳日不明；不可作為當時已公開之證明"
@@ -176,24 +182,6 @@ def parse_roc_date(text: str) -> str:
     if not is_iso_date(iso):
         raise RelayError("invalid_roc_date", iso)
     return iso
-
-
-def parse_conference_date(raw: str) -> dict:
-    """解析法說會單日（115/11/10）或多日場次（115/11/17 至 115/11/18）。"""
-    if not isinstance(raw, str) or not raw.strip():
-        raise RelayError("invalid_conference_date")
-    cleaned = " ".join(raw.split())
-    parts = re.split(r"\s*(?:至|到|[~～\-－])\s*", cleaned)
-    if len(parts) == 1:
-        start = parse_roc_date(parts[0])
-        return {"raw": cleaned, "start": start, "end": start, "is_multi_day": False, "date_status": "parsed"}
-    if len(parts) == 2:
-        start = parse_roc_date(parts[0])
-        end = parse_roc_date(parts[1])
-        if end < start:
-            raise RelayError("invalid_conference_date", "end_before_start")
-        return {"raw": cleaned, "start": start, "end": end, "is_multi_day": end > start, "date_status": "parsed"}
-    raise RelayError("invalid_conference_date", cleaned[:40])
 
 
 def parse_period(period: str) -> tuple[int, int]:
@@ -625,7 +613,7 @@ def detect_soft_not_found(visible_text: str) -> bool:
 # ---------------------------------------------------------------------------
 
 class _TableParser(HTMLParser):
-    """擷取 HTML 表格每一列與儲存格文字、class、超連結與 onclick 檔名；每格結束皆清除未閉合 <a>。"""
+    """擷取重大訊息全文頁 HTML 表格每一列與儲存格文字與 class（不作法說列表解析）。"""
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
@@ -635,118 +623,45 @@ class _TableParser(HTMLParser):
         self._row_in_thead = False
         self._in_thead = False
         self._cell: dict | None = None
-        self._anchor: dict | None = None
-
-    def _finalize_anchor(self, *, closed: bool) -> None:
-        if self._anchor is None:
-            return
-        if closed and self._cell is not None:
-            text = " ".join("".join(self._anchor["parts"]).split())
-            self._cell["anchors"].append({
-                "href": self._anchor["href"],
-                "onclick": self._anchor["onclick"],
-                "text": text,
-            })
-            self._cell["outside_parts"].append(" ")
-        elif not closed and self._cell is not None:
-            self._cell["has_unclosed_anchor"] = True
-        self._anchor = None
-
-    def _finalize_cell(self) -> None:
-        self._finalize_anchor(closed=False)
-        if self._cell is None:
-            return
-        if self._row is not None:
-            text = " ".join("".join(self._cell["parts"]).replace("\xa0", " ").split())
-            outside_text = " ".join("".join(self._cell["outside_parts"]).replace("\xa0", " ").split())
-            self._row.append({
-                "tag": self._cell["tag"],
-                "class": self._cell["class"],
-                "text": text,
-                "outside_text": outside_text,
-                "anchors": self._cell["anchors"],
-                "has_unclosed_anchor": self._cell["has_unclosed_anchor"],
-            })
-        self._cell = None
-
-    def _finalize_row(self) -> None:
-        self._finalize_cell()
-        if self._row is None:
-            return
-        if self._row and self._table is not None:
-            is_header = self._row_in_thead or all(c["tag"] == "th" for c in self._row)
-            self._table["rows"].append({"is_header": is_header, "cells": self._row})
-        self._row = None
-
-    def close(self):
-        super().close()
-        self._finalize_row()
-        if self._table is not None:
-            self.tables.append(self._table)
-            self._table = None
 
     def handle_starttag(self, tag, attrs):
         t = tag.lower()
         attr_map = {k.lower(): (v or "") for k, v in attrs}
         if t == "table":
-            self._finalize_row()
-            if self._table is not None:
-                self.tables.append(self._table)
             self._table = {"id": attr_map.get("id", ""), "rows": []}
         elif self._table is not None:
             if t == "thead":
                 self._in_thead = True
             elif t == "tr":
-                self._finalize_row()
                 self._row = []
                 self._row_in_thead = self._in_thead
             elif t in ("td", "th") and self._row is not None:
-                self._finalize_cell()
-                self._cell = {
-                    "tag": t,
-                    "class": attr_map.get("class", ""),
-                    "parts": [],
-                    "outside_parts": [],
-                    "anchors": [],
-                    "has_unclosed_anchor": False,
-                }
-            elif t == "br" and self._cell is not None:
-                self._cell["parts"].append(" ")
-                if self._anchor is not None:
-                    self._anchor["parts"].append(" ")
-                else:
-                    self._cell["outside_parts"].append(" ")
-            elif t == "a" and self._cell is not None:
-                self._finalize_anchor(closed=False)
-                self._anchor = {
-                    "href": attr_map.get("href", ""),
-                    "onclick": attr_map.get("onclick", ""),
-                    "parts": [],
-                }
+                self._cell = {"tag": t, "class": attr_map.get("class", ""), "parts": []}
 
     def handle_endtag(self, tag):
         t = tag.lower()
-        if t == "a":
-            self._finalize_anchor(closed=True)
-        elif t in ("td", "th"):
-            self._finalize_cell()
-        elif t == "tr":
-            self._finalize_row()
+        if t in ("td", "th") and self._cell is not None and self._row is not None:
+            text = " ".join("".join(self._cell["parts"]).replace("\xa0", " ").split())
+            self._row.append({
+                "tag": self._cell["tag"],
+                "class": self._cell["class"],
+                "text": text,
+            })
+            self._cell = None
+        elif t == "tr" and self._row is not None and self._table is not None:
+            if self._row:
+                is_header = self._row_in_thead or all(c["tag"] == "th" for c in self._row)
+                self._table["rows"].append({"is_header": is_header, "cells": self._row})
+            self._row = None
         elif t == "thead":
-            self._finalize_row()
             self._in_thead = False
         elif t == "table" and self._table is not None:
-            self._finalize_row()
             self.tables.append(self._table)
             self._table = None
 
     def handle_data(self, data):
         if self._cell is not None:
             self._cell["parts"].append(data)
-            if self._anchor is None:
-                self._cell["outside_parts"].append(data)
-        if self._anchor is not None:
-            self._anchor["parts"].append(data)
 
 
 def verify_pdf(raw: bytes, content_type: str | None = None) -> dict:
@@ -957,103 +872,16 @@ def verify_material_info(
     }
 
 
-def _extract_pdf_anchors(cell: dict, expected_co_id: str) -> dict:
-    """只收已閉合 <a> 且通過中文 PDF 驗證的檔名；其餘任何非 PDF 內容與未閉合標籤皆轉報 needs_human。"""
-    valid_pdfs: list[dict] = []
-    invalid_files: list[dict] = []
-    bad_reasons: list[str] = []
-    mops_pdf_prefix = f"https://{ALLOWED_HOST}/nas/STR/"
-
-    for anchor in cell["anchors"]:
-        text_fn = anchor["text"].strip()
-        href = anchor["href"].strip()
-        m_oc = _ONCLICK_FILENAME_RE.search(anchor["onclick"])
-        oc_fn = m_oc.group(1).strip() if m_oc else ""
-
-        href_fn = ""
-        if href.startswith(mops_pdf_prefix):
-            href_fn = href[len(mops_pdf_prefix):]
-        elif href.startswith("/nas/STR/"):
-            href_fn = href[len("/nas/STR/"):]
-        elif href.lower().startswith(("http://", "https://")):
-            bad_reasons.append("deck_link_non_pdf_url")
-            invalid_files.append({"raw_filename": href[:80], "code": "deck_link_non_pdf_url"})
-            continue
-        elif href and href != "#" and not href.lower().startswith("javascript:"):
-            href_fn = href
-
-        link_fn = oc_fn or href_fn
-        if link_fn and text_fn and link_fn != text_fn:
-            bad_reasons.append("deck_filename_mismatch_attr")
-            invalid_files.append({"raw_filename": link_fn[:80], "code": "deck_filename_mismatch_attr"})
-            continue
-
-        cand = link_fn or text_fn
-        if not cand:
-            bad_reasons.append("deck_link_unrecognized")
-            invalid_files.append({"raw_filename": href[:80], "code": "deck_link_unrecognized"})
-            continue
-
-        checked = validate_deck_filename(cand, expected_co_id=expected_co_id)
-        if not checked["ok"]:
-            bad_reasons.append(checked["code"])
-            invalid_files.append({"raw_filename": cand[:80], "code": checked["code"]})
-            continue
-        valid_pdfs.append(checked)
-
-    unclosed = bool(cell.get("has_unclosed_anchor"))
-    outside = cell.get("outside_text", "").strip()
-    if valid_pdfs:
-        file_status = "has_pdf"
-        if unclosed:
-            needs_human_reason: str | None = "unclosed_anchor"
-        elif bad_reasons:
-            needs_human_reason = bad_reasons[0]
-        elif outside:
-            needs_human_reason = "has_pdf_with_extra_text"
-        else:
-            needs_human_reason = None
-    else:
-        file_status = "needs_human"
-        if unclosed:
-            needs_human_reason = "unclosed_anchor"
-        elif bad_reasons:
-            needs_human_reason = bad_reasons[0]
-        elif not cell["text"].strip():
-            needs_human_reason = "empty_file_cell"
-        else:
-            needs_human_reason = "non_link_cell_text"
-
-    return {
-        "valid_pdfs": valid_pdfs,
-        "invalid_files": invalid_files,
-        "file_status": file_status,
-        "needs_human_reason": needs_human_reason,
-    }
-
-
-def _extract_site_links(cell: dict) -> list[str]:
-    """僅蒐集公司網站欄的連結供人查看，不解讀文字亦不連線抓取。"""
-    urls: list[str] = []
-    seen: set[str] = set()
-    for anchor in cell["anchors"]:
-        href = anchor["href"].strip()
-        if href and href != "#" and not href.lower().startswith("javascript:"):
-            if href not in seen:
-                seen.add(href)
-                urls.append(href)
-    return urls
-
-
 def parse_conference_list(
     raw: bytes,
     expected_co_id: str,
     content_type: str | None = None,
     *,
     year_month: str | None = None,
+    list_url: str | None = None,
     list_receipt_id: str | None = None,
 ) -> dict:
-    """解析法說會列表（ajax_t100sb02_1），只收已閉合 <a> 且合格的中文 PDF，其餘一律列 needs_human。"""
+    """從法說會列表原始 HTML 只擷取固定樣式中文 PDF 連結；不解析表格與場次，永遠回報待人工核對。"""
     expected_co_id = validate_co_id(expected_co_id)
     if not raw:
         return {"ok": False, "code": "empty_body"}
@@ -1064,217 +892,64 @@ def parse_conference_list(
     if _WAF_UNMISTAKABLE_RE.search(visible):
         return {"ok": False, "code": "blocked_security_page", "encoding": enc, "visible_text_sha256": vsha}
 
-    parser = _TableParser()
-    parser.feed(text)
-    parser.close()
-
-    def _make_needs_human(session_date: str | None, reason_code: str, raw_cell_text: str) -> dict:
-        return {
-            "co_id": expected_co_id,
-            "year_month": year_month,
-            "session_date": session_date,
-            "reason_code": reason_code,
-            "raw_cell_text": raw_cell_text,
-            "list_receipt_id": list_receipt_id,
-        }
-
-    conf_table = None
-    for table in parser.tables:
-        header_text = " ".join(
-            c["text"] for row in table["rows"] if row["is_header"] for c in row["cells"]
-        )
-        if table["id"] == "myTable" or ("公司代號" in header_text and "召開法人說明會日期" in header_text):
-            conf_table = table
-            break
-
-    if conf_table is None:
-        if detect_security_block(raw, visible):
-            return {"ok": False, "code": "blocked_security_page", "encoding": enc, "visible_text_sha256": vsha}
-        if re.search(r"查無資料|查無符合條件之資料|資料庫中查無需求資料", visible) and len(visible) < 16384:
-            return {
-                "ok": True,
-                "code": "list_needs_human",
-                "encoding": enc,
-                "visible_text_sha256": vsha,
-                "sessions": [],
-                "valid_files": [],
-                "invalid_files": [],
-                "needs_human": [_make_needs_human(None, "list_no_data_page", visible[:200])],
-                "invalid_rows": [],
-                "skipped_other_company_rows": 0,
-                "company_websites": [],
-            }
-        if detect_soft_not_found(visible):
-            return {"ok": False, "code": "soft_not_found", "encoding": enc, "visible_text_sha256": vsha}
-        return {"ok": False, "code": "list_invalid_format", "encoding": enc, "visible_text_sha256": vsha}
-
-    # 核對表頭欄位順序是否仍為預期版面（缺少表頭亦視為格式不符）
-    header_rows = [row for row in conf_table["rows"] if row["is_header"]]
-    if not header_rows:
-        return {"ok": False, "code": "list_invalid_format", "encoding": enc, "visible_text_sha256": vsha}
-    top_headers = [c["text"] for c in header_rows[0]["cells"]]
-    all_headers = [c["text"] for r in header_rows for c in r["cells"]]
-    if len(top_headers) < 7 or top_headers[0] != "公司代號" or "召開法人說明會日期" not in top_headers[2]:
-        return {"ok": False, "code": "list_invalid_format", "encoding": enc, "visible_text_sha256": vsha}
-    if "中文檔案" not in all_headers:
-        return {"ok": False, "code": "list_invalid_format", "encoding": enc, "visible_text_sha256": vsha}
-
-    sessions: list[dict] = []
+    picked_pdfs: list[str] = []
     valid_files: list[dict] = []
     seen_filenames: set[str] = set()
-    invalid_files: list[dict] = []
-    needs_human: list[dict] = []
-    invalid_rows: list[dict] = []
-    company_websites: list[dict] = []
-    seen_ext_urls: set[str] = set()
-    skipped_other_company_rows = 0
+    matched_link_count = 0
 
-    for row in conf_table["rows"]:
-        if row["is_header"]:
+    for x_onclick, x_text in _DECK_LINK_RE.findall(text):
+        if x_onclick != x_text:
             continue
-        cells = row["cells"]
-        if not cells:
+        checked = validate_deck_filename(x_onclick, expected_co_id=expected_co_id)
+        if not checked["ok"]:
             continue
-        row_code = cells[0]["text"].strip()
-        if row_code != expected_co_id:
-            row_joined = " ".join(c["text"].strip() for c in cells if c["text"].strip())
-            if row_code and TW_CODE.match(row_code):
-                skipped_other_company_rows += 1
-            else:
-                needs_human.append(_make_needs_human(None, "unrecognized_table_row", row_joined[:200]))
+        matched_link_count += 1
+        fn = checked["filename"]
+        if fn in seen_filenames:
             continue
-        if len(cells) < 7:
-            return {
-                "ok": False,
-                "code": "list_invalid_format",
-                "encoding": enc,
-                "visible_text_sha256": vsha,
-            }
-
-        try:
-            date_info = parse_conference_date(cells[2]["text"])
-        except RelayError as err:
-            date_info = {
-                "raw": " ".join(cells[2]["text"].split()),
-                "start": None,
-                "end": None,
-                "is_multi_day": None,
-                "date_status": "unknown_date",
-                "error_code": err.code,
-            }
-            invalid_rows.append({
-                "co_id": expected_co_id,
-                "raw_date": date_info["raw"][:60],
-                "code": err.code,
-            })
-            needs_human.append(_make_needs_human(date_info["raw"], err.code, cells[6]["text"]))
-
-        # 即使該列日期格式異常，仍照常抽出合格 PDF 與官網供下載或人工檢視
-        extracted = _extract_pdf_anchors(cells[6], expected_co_id)
-        session_files: list[dict] = []
-        session_invalid: list[dict] = []
-        for checked in extracted["valid_pdfs"]:
-            pdf_url = build_deck_pdf_url(expected_co_id, checked["filename"])
-            file_entry = {
-                "filename": checked["filename"],
-                "url": pdf_url,
-                "co_id": expected_co_id,
-                "filename_date": checked["filename_date"],
-                "filename_date_meaning": "conference_date_not_upload_date",
-                "upload_date": None,
-                "upload_date_status": "unknown",
-                "availability_note": AVAILABILITY_NOTE,
-            }
-            session_files.append(file_entry)
-            if checked["filename"] not in seen_filenames:
-                seen_filenames.add(checked["filename"])
-                valid_files.append(file_entry)
-
-        for inv in extracted["invalid_files"]:
-            entry_bad = {**inv, "session_date": date_info["raw"]}
-            invalid_files.append(entry_bad)
-            session_invalid.append(entry_bad)
-
-        if extracted["needs_human_reason"] is not None:
-            needs_human.append(
-                _make_needs_human(date_info["raw"], extracted["needs_human_reason"], cells[6]["text"])
-            )
-
-        ext_urls: list[str] = []
-        for idx in (8, 9):
-            if idx < len(cells):
-                for u in _extract_site_links(cells[idx]):
-                    if u not in ext_urls:
-                        ext_urls.append(u)
-                    if u not in seen_ext_urls:
-                        seen_ext_urls.add(u)
-                        company_websites.append({
-                            "co_id": expected_co_id,
-                            "url": u,
-                            "status": "not_fetched_company_site",
-                        })
-
-        sessions.append({
+        seen_filenames.add(fn)
+        picked_pdfs.append(fn)
+        valid_files.append({
+            "filename": fn,
+            "url": build_deck_pdf_url(expected_co_id, fn),
             "co_id": expected_co_id,
-            "company_name": cells[1]["text"].strip(),
-            "date": date_info,
-            "time": cells[3]["text"].strip(),
-            "location": cells[4]["text"].strip(),
-            "summary": cells[5]["text"].strip(),
-            "file_status": extracted["file_status"],
-            "files": session_files,
-            "invalid_files": session_invalid,
-            "company_websites": ext_urls,
+            "filename_date": checked["filename_date"],
+            "filename_date_meaning": "conference_date_not_upload_date",
+            "upload_date": None,
+            "upload_date_status": "unknown",
+            "availability_note": AVAILABILITY_NOTE,
         })
 
-    if invalid_rows and not valid_files and len(invalid_rows) == len(sessions):
-        return {
-            "ok": False,
-            "code": "list_invalid_format",
-            "encoding": enc,
-            "visible_text_sha256": vsha,
-            "sessions": sessions,
-            "valid_files": valid_files,
-            "invalid_files": invalid_files,
-            "needs_human": needs_human,
-            "invalid_rows": invalid_rows,
-            "skipped_other_company_rows": skipped_other_company_rows,
-            "company_websites": company_websites,
-        }
+    if not valid_files and detect_security_block(raw, visible):
+        return {"ok": False, "code": "blocked_security_page", "encoding": enc, "visible_text_sha256": vsha}
 
-    if not sessions:
-        if skipped_other_company_rows > 0 and not needs_human:
-            return {
-                "ok": False,
-                "code": "list_company_mismatch",
-                "encoding": enc,
-                "visible_text_sha256": vsha,
-                "sessions": sessions,
-                "valid_files": valid_files,
-                "invalid_files": invalid_files,
-                "needs_human": needs_human,
-                "invalid_rows": invalid_rows,
-                "skipped_other_company_rows": skipped_other_company_rows,
-                "company_websites": company_websites,
-            }
-        if not needs_human:
-            needs_human.append(_make_needs_human(None, "list_zero_sessions", ""))
-        code = "list_needs_human"
-    else:
-        code = "list_needs_human" if needs_human else "list_ok_all_pdf"
+    # 以下四項計數僅供人工對照，絕不用來判定成敗或「無簡報／無場次」
+    all_fn_like = sorted(set(_FILENAME_LIKE_RE.findall(text)))
+    unpicked_filenames = [fn for fn in all_fn_like if fn not in seen_filenames]
+    tr_count = len(_TR_TAG_RE.findall(text))
+    table_count = len(_TABLE_TAG_RE.findall(text))
+
+    review = {
+        "co_id": expected_co_id,
+        "year_month": year_month,
+        "list_url": list_url,
+        "blob_sha256": None,
+        "receipt_id": list_receipt_id,
+        "picked_pdfs": picked_pdfs,
+        "filename_like_count": len(all_fn_like),
+        "unpicked_filenames": unpicked_filenames,
+        "tr_count": tr_count,
+        "table_count": table_count,
+    }
 
     return {
         "ok": True,
-        "code": code,
+        "code": "list_pending_human",
         "encoding": enc,
         "visible_text_sha256": vsha,
-        "sessions": sessions,
         "valid_files": valid_files,
-        "invalid_files": invalid_files,
-        "needs_human": needs_human,
-        "invalid_rows": invalid_rows,
-        "skipped_other_company_rows": skipped_other_company_rows,
-        "company_websites": company_websites,
+        "matched_link_count": matched_link_count,
+        "review": review,
     }
 
 
@@ -1851,10 +1526,7 @@ class Fetcher:
             "min_interval_seconds": self.min_interval,
             "user_agent": USER_AGENT,
             "rows": [],
-            "company_websites": [],
-            "invalid_deck_filenames": [],
             "needs_human": [],
-            "invalid_rows": [],
             "skipped_resumed": [],
             "summary": {},
         }
@@ -2169,6 +1841,7 @@ class Fetcher:
         *,
         halted_reason: str | None,
         non_blocking_failures: int,
+        pending_human: bool = False,
         extra_summary: dict | None = None,
     ) -> dict:
         receipt["finished_at"] = self._now_iso()
@@ -2188,6 +1861,9 @@ class Fetcher:
         elif non_blocking_failures > 0:
             receipt["status"] = "completed_with_failures"
             receipt["exit_code"] = EXIT_FAILED
+        elif pending_human:
+            receipt["status"] = "pending_human"
+            receipt["exit_code"] = EXIT_FAILED
         else:
             receipt["status"] = "complete"
             receipt["exit_code"] = EXIT_OK
@@ -2202,10 +1878,7 @@ class Fetcher:
             "failed": sum(1 for r in attempted_rows if r["result_code"] not in _SUCCESS_CODES),
             "content_changed_count": sum(1 for r in attempted_rows if r.get("content_changed")),
             "skipped_resumed_count": len(receipt["skipped_resumed"]),
-            "company_websites_count": len(receipt["company_websites"]),
-            "invalid_deck_filenames_count": len(receipt["invalid_deck_filenames"]),
             "needs_human_count": len(receipt["needs_human"]),
-            "invalid_rows_count": len(receipt["invalid_rows"]),
             "receipt_path": str(receipt_path),
         }
         if extra_summary:
@@ -2214,39 +1887,41 @@ class Fetcher:
         self._flush_receipt(receipt, receipt_path)
         return receipt
 
-    @staticmethod
-    def _is_conference_list_complete(parsed: dict | None) -> bool:
-        """檢查法說會列表是否全部場次皆為 has_pdf 且無 needs_human 或壞列；否則不標記完成。"""
-        if not parsed or not parsed.get("ok"):
-            return False
-        if parsed.get("code") != "list_ok_all_pdf":
-            return False
-        if parsed.get("needs_human") or parsed.get("invalid_rows"):
-            return False
-        return True
-
     def fetch_batch(
         self,
         *,
         codes: list[str] | tuple[str, ...] = (),
         deck_start_ym: str | None = None,
         deck_end_ym: str | None = None,
+        deck_pdf_urls: list[str] | tuple[str, ...] = (),
         periods: list[str] | tuple[str, ...] = (),
         material_specs: list[dict] | tuple[dict, ...] = (),
         list_only: bool = False,
         job_id: str | None = None,
         resume: bool = True,
     ) -> dict:
-        """批次抓取法說列表／簡報 PDF、合併財報與重大訊息全文；連線前先驗證全部輸入與本機索引。"""
+        """批次抓取法說列表／簡報 PDF、合併財報與重大訊息全文；列表永遠視為 pending_human（exit 3）且不進續跑完成。"""
         clean_codes = [validate_co_id(c) for c in codes]
         ym_list = iter_year_months(deck_start_ym, deck_end_ym) if (deck_start_ym or deck_end_ym) else []
         parsed_periods = [(p, *parse_period(p)) for p in periods]
+
+        direct_pdfs: list[tuple[str, str]] = []
+        seen_direct_urls: set[str] = set()
+        for idx, raw_u in enumerate(deck_pdf_urls):
+            if not isinstance(raw_u, str):
+                raise RelayError("deck_pdf_url_invalid", f"index_{idx}")
+            meta_u = validate_mops_url(raw_u)
+            if meta_u["kind"] != "deck_pdf":
+                raise RelayError("deck_pdf_url_invalid", f"index_{idx}")
+            if raw_u not in seen_direct_urls:
+                seen_direct_urls.add(raw_u)
+                direct_pdfs.append((raw_u, meta_u["filename"]))
 
         if ym_list and not clean_codes:
             raise RelayError("codes_required")
         if parsed_periods and not clean_codes:
             raise RelayError("codes_required")
-        if not ym_list and not parsed_periods and not material_specs:
+        if not ym_list and not direct_pdfs and not parsed_periods and not material_specs:
             raise RelayError("nothing_to_fetch")
 
         mat_urls: list[str] = []
@@ -2268,105 +1943,85 @@ class Fetcher:
                 )
             )
 
-        ckpt = _Checkpoint(self.state_dir, job_id) if job_id else None
-        ckpt_data = ckpt.load() if (ckpt and resume) else (
-            {"schema": CHECKPOINT_SCHEMA, "job_id": job_id, "status": "in_progress", "completed": {}} if ckpt else None
-        )
         # 連線前預檢本機索引與當日帳本是否完好
         self.store.check_ready()
         FetchLedger(self.ledger_dir, self._today_str()).snapshot()
 
+        ckpt = _Checkpoint(self.state_dir, job_id) if job_id else None
+        ckpt_data: dict | None = None
+        if ckpt is not None:
+            if resume:
+                ckpt_data = ckpt.load()
+                ckpt_data["status"] = "in_progress"
+                # 續跑只保留單檔紀錄（pdf/fin/mat），絕不跳過列表
+                ckpt_data["completed"] = {
+                    k: v for k, v in ckpt_data.get("completed", {}).items() if not k.startswith("list:")
+                }
+                if ckpt.path.exists():
+                    ckpt.save(ckpt_data)
+            else:
+                ckpt_data = {"schema": CHECKPOINT_SCHEMA, "job_id": job_id, "status": "in_progress", "completed": {}}
+                ckpt.save(ckpt_data)
+
         receipt, receipt_path = self._init_receipt("batch", job_id)
         halted_reason: str | None = None
         failures = 0
-        sessions_found: list[dict] = []
-        seen_websites: set[tuple[str, str]] = set()
         discovered_pdfs: list[tuple[str, str]] = []
         seen_pdf_urls: set[str] = set()
-        skipped_other_company_total = 0
 
-        def _collect_list_parsed(parsed: dict, *, year_month: str) -> None:
-            nonlocal skipped_other_company_total
-            sessions_found.extend(parsed.get("sessions", []))
-            receipt["invalid_deck_filenames"].extend(parsed.get("invalid_files", []))
-            for nh in parsed.get("needs_human", []):
-                receipt["needs_human"].append({
-                    "co_id": nh.get("co_id"),
-                    "year_month": year_month,
-                    "session_date": nh.get("session_date"),
-                    "reason_code": nh.get("reason_code"),
-                    "raw_cell_text": nh.get("raw_cell_text", ""),
-                    "list_receipt_id": receipt["run_id"],
-                })
-            receipt["invalid_rows"].extend(parsed.get("invalid_rows", []))
-            skipped_other_company_total += int(parsed.get("skipped_other_company_rows", 0))
-            for cw in parsed.get("company_websites", []):
-                k = (cw["co_id"], cw["url"])
-                if k not in seen_websites:
-                    seen_websites.add(k)
-                    receipt["company_websites"].append(cw)
-            for f in parsed.get("valid_files", []):
-                if f["url"] not in seen_pdf_urls:
-                    seen_pdf_urls.add(f["url"])
-                    discovered_pdfs.append((f["url"], f["filename"]))
-
-        # 1. 法說會列表
+        # 1. 法說會列表（永遠重抓、永遠列 needs_human 且不寫入續跑完成）
         for code in clean_codes:
             for west_y, _roc_y, month in ym_list:
                 if halted_reason:
                     break
                 ym_str = f"{west_y:04d}-{month:02d}"
                 list_url = build_conference_list_url(code, west_y, month)
-                target_key = f"list:{list_url}"
-                done_entry = self._is_checkpoint_done(ckpt_data, target_key) if (ckpt_data and resume) else None
-                if done_entry is not None:
-                    cached_bytes = self.store.read_blob(done_entry["sha256"], "conference_list")
-                    if cached_bytes is not None:
-                        rec = self.store.find_record_for_sha(list_url, done_entry["sha256"])
-                        cached_ct = rec.get("content_type") if rec else None
-                        reparsed = parse_conference_list(
-                            cached_bytes,
-                            code,
-                            content_type=cached_ct,
-                            year_month=ym_str,
-                            list_receipt_id=receipt["run_id"],
-                        )
-                        if self._is_conference_list_complete(reparsed):
-                            receipt["skipped_resumed"].append({"target_key": target_key, **done_entry})
-                            _collect_list_parsed(reparsed, year_month=ym_str)
-                            self._flush_receipt(receipt, receipt_path)
-                            continue
-                    # 舊列表遺失或重解析異常：丟掉失效續跑點並改走正常抓取
-                    if ckpt and ckpt_data is not None:
-                        ckpt_data["completed"].pop(target_key, None)
-                        ckpt.save(ckpt_data)
-
                 res = self._fetch_one_url(list_url, receipt=receipt, receipt_path=receipt_path)
+                if res["parsed"] is not None and "review" in res["parsed"]:
+                    review = dict(res["parsed"]["review"])
+                    review["year_month"] = ym_str
+                    review["list_url"] = list_url
+                    review["blob_sha256"] = res["row"].get("sha256")
+                    review["receipt_id"] = receipt["run_id"]
+                    receipt["needs_human"].append(review)
+                    for f in res["parsed"].get("valid_files", []):
+                        if f["url"] not in seen_pdf_urls:
+                            seen_pdf_urls.add(f["url"])
+                            discovered_pdfs.append((f["url"], f["filename"]))
+                    self._flush_receipt(receipt, receipt_path)
+                elif not res["ok"]:
+                    receipt["needs_human"].append({
+                        "co_id": code,
+                        "year_month": ym_str,
+                        "list_url": list_url,
+                        "blob_sha256": None,
+                        "receipt_id": receipt["run_id"],
+                        "picked_pdfs": [],
+                        "filename_like_count": 0,
+                        "unpicked_filenames": [],
+                        "tr_count": 0,
+                        "table_count": 0,
+                        "fetch_error_code": res["row"]["result_code"],
+                    })
+                    self._flush_receipt(receipt, receipt_path)
+
                 if res["halted"]:
                     halted_reason = res["halt_reason"]
                     break
-                if res["parsed"] is not None:
-                    _collect_list_parsed(res["parsed"], year_month=ym_str)
-                    self._flush_receipt(receipt, receipt_path)
                 if not res["ok"]:
                     failures += 1
-                    continue
-                if not self._is_conference_list_complete(res["parsed"]):
-                    # 含任何 needs_human 或壞列時仍抓同列表內合格 PDF，但整輪必算失敗且不標記完成續跑點
-                    failures += 1
-                    continue
-                if ckpt and ckpt_data is not None:
-                    ckpt_data["completed"][target_key] = {
-                        "url": list_url,
-                        "sha256": res["row"]["sha256"],
-                        "blob_path": res["row"]["blob_path"],
-                        "result_code": res["row"]["result_code"],
-                    }
-                    ckpt.save(ckpt_data)
 
-        # 2. 法說會簡報中文 PDF
-        if not list_only and not halted_reason:
-            for pdf_url, _fn in discovered_pdfs:
+        pending_human = bool(ym_list)
+        pdf_targets: list[tuple[str, str]] = []
+        if not list_only:
+            pdf_targets.extend(discovered_pdfs)
+        for pdf_url, fn in direct_pdfs:
+            if pdf_url not in {u for u, _ in pdf_targets}:
+                pdf_targets.append((pdf_url, fn))
+
+        # 2. 法說會簡報中文 PDF（逐檔記錄續跑點）
+        if not halted_reason:
+            for pdf_url, _fn in pdf_targets:
                 if halted_reason:
                     break
                 target_key = f"pdf:{pdf_url}"
@@ -2447,22 +2102,42 @@ class Fetcher:
                     }
                     ckpt.save(ckpt_data)
 
-        if ckpt and ckpt_data is not None and not halted_reason and failures == 0:
-            ckpt_data["status"] = "complete"
+        if ckpt and ckpt_data is not None:
+            if halted_reason in _BLOCKING_CODES:
+                ckpt_data["status"] = "halted_blocked"
+            elif halted_reason == "daily_cap_reached":
+                ckpt_data["status"] = "halted_daily_cap"
+            elif halted_reason is not None:
+                ckpt_data["status"] = "halted_error"
+            elif failures > 0:
+                ckpt_data["status"] = "completed_with_failures"
+            elif pending_human:
+                ckpt_data["status"] = "pending_human"
+            else:
+                ckpt_data["status"] = "complete"
             ckpt.save(ckpt_data)
 
-        receipt["sessions"] = sessions_found
         return self._finalize_receipt(
             receipt,
             receipt_path,
             halted_reason=halted_reason,
             non_blocking_failures=failures,
+            pending_human=pending_human,
             extra_summary={
-                "sessions_found_count": len(sessions_found),
+                "lists_fetched_count": len(receipt["needs_human"]),
                 "pdfs_discovered_count": len(discovered_pdfs),
-                "skipped_other_company_rows": skipped_other_company_total,
             },
         )
+
+    def fetch_deck_pdfs(
+        self,
+        urls: list[str] | tuple[str, ...],
+        *,
+        job_id: str | None = None,
+        resume: bool = True,
+    ) -> dict:
+        """直接抓取已核定之中文簡報 PDF 網址；全部成功回傳 EXIT_OK (0)。"""
+        return self.fetch_batch(deck_pdf_urls=urls, job_id=job_id, resume=resume)
 
     def fetch_decks(
         self,
@@ -2524,6 +2199,8 @@ class Fetcher:
                 raise RelayError("recheck_item_invalid", f"index_{idx}")
             url = item.get("url")
             meta = validate_mops_url(url)
+            if meta["kind"] == "conference_list":
+                raise RelayError("recheck_conference_list_not_supported", f"index_{idx}")
             exp_sha = item.get("expected_sha256")
             if not isinstance(exp_sha, str) or not HEX64.match(exp_sha):
                 raise RelayError("recheck_invalid_sha256", f"index_{idx}")

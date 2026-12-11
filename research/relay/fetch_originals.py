@@ -78,6 +78,40 @@ def _collect_codes(args) -> list[str]:
     return codes
 
 
+def load_urls_file(path: str | Path) -> list[str]:
+    """從 JSON 陣列或純文字檔（每行一個網址）讀取已核定之中文簡報 PDF 網址清單。"""
+    p = Path(os.path.expanduser(str(path)))
+    if not p.is_file():
+        raise RelayError("urls_file_missing", p.name)
+    raw = p.read_bytes()
+    text = raw.decode("utf-8")
+    stripped = text.lstrip()
+    if stripped.startswith("["):
+        data = jsjson.loads(raw)
+        if not isinstance(data, list):
+            raise RelayError("urls_file_format")
+        urls = [str(item).strip() for item in data if str(item).strip()]
+    else:
+        urls = []
+        for line in text.splitlines():
+            item = line.split("#", 1)[0].strip()
+            if item:
+                urls.append(item)
+    if not urls:
+        raise RelayError("urls_empty")
+    return urls
+
+
+def _collect_urls(args) -> list[str]:
+    urls: list[str] = []
+    if getattr(args, "urls_file", None):
+        urls.extend(load_urls_file(args.urls_file))
+    for u in getattr(args, "urls", None) or ():
+        if u not in urls:
+            urls.append(u)
+    return urls
+
+
 def _load_json_list(path: str | Path, err_code: str) -> list[dict]:
     p = Path(os.path.expanduser(str(path)))
     if not p.is_file():
@@ -130,6 +164,17 @@ def cmd_decks(args, fetcher: fetchlib.Fetcher) -> dict:
         args.start,
         args.end,
         list_only=args.list_only,
+        job_id=args.job_id,
+        resume=not args.no_resume,
+    )
+
+
+def cmd_pdfs(args, fetcher: fetchlib.Fetcher) -> dict:
+    urls = _collect_urls(args)
+    if not urls:
+        raise RelayError("urls_required")
+    return fetcher.fetch_deck_pdfs(
+        urls,
         job_id=args.job_id,
         resume=not args.no_resume,
     )
@@ -221,6 +266,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_decks.add_argument("--start", required=True, help="起始年月 YYYY-MM")
     p_decks.add_argument("--end", required=True, help="結束年月 YYYY-MM")
     p_decks.add_argument("--list-only", action="store_true", help="只抓法說會列表，不下載 PDF")
+
+    p_pdfs = sub.add_parser("pdfs", help="直接抓取已核定之中文簡報 PDF 網址（唯一可回 exit 0 之簡報模式）")
+    p_pdfs.set_defaults(func=cmd_pdfs)
+    add_job_args(p_pdfs)
+    p_pdfs.add_argument("--urls", nargs="+", help="已核定之 MOPS 中文簡報 PDF 網址清單")
+    p_pdfs.add_argument("--urls-file", help="PDF 網址清單檔（JSON 陣列或純文字每行一個）")
 
     p_fin = sub.add_parser("financials", help="抓取 MOPS 合併財報頁（t164sb01）")
     p_fin.set_defaults(func=cmd_financials)
