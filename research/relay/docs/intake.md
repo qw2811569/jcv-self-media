@@ -90,13 +90,16 @@
    - `relay-fetch/v1`、`relay-pdftext/v1` 與 `relay-deck/v2` 目前皆為無密碼學簽章之本機 JSON；若呼叫端或有寫檔權限者偽造整套一致的假 PDF＋假收據＋假抽字 JSON，或將已收簡報的頁面文字與各頁／全文指紋一併重算改寫，僅憑雜湊核對無法偵測此類整套一致偽造——線上真實原件的可信度仰賴 4a 從 `mopsov.twse.com.tw` 直接抓取與 4b 雙機獨立複算（`pdftext.py` 比對模式）。
    - 4a 收據與 4b 輸出均不含中文公司名稱，因此當 PDF 以 `<sha256>.pdf` 或 MOPS 原名送件時，公司名稱來源為呼叫端傳入之 `company_name` 參數（若另有命名 PDF 檔名則與之互核）。
 
-## 7. `relay-deck/v2` 輸出相容方式
+## 7. `relay-deck/v2` 輸出相容方式與 `search.py` 行為說明
 
-- `SCHEMA` 維持 `"relay-deck/v2"`（`MEASURE_SCHEMA` 維持 `"relay-deck-measure/v2"`），既有欄位（`schema`、`doc_id`、`filename`、`stock_code`、`company_name`、`doc_date`、`source_url`、`original_sha256`、`file_sha256`、`declared_pages`、`page_count`、`original`、`eligible`、`pages`）**全部不改名、不刪除**，既有檢索（JSM-17）與引文核對（`citations.py`）可無痛續用。
+- `SCHEMA` 維持 `"relay-deck/v2"`（`MEASURE_SCHEMA` 維持 `"relay-deck-measure/v2"`），未升版；既有欄位（`schema`、`doc_id`、`filename`、`stock_code`、`company_name`、`doc_date`、`source_url`、`original_sha256`、`file_sha256`、`declared_pages`、`page_count`、`original`、`eligible`、`pages` 與逐頁 `text_source`）**全部不改名、不刪除**，既有檢索（`search.py` / `search_decks.py`）與引文核對（`citations.py`）可無痛續用。
 - 僅採**向後相容新增欄位**：
   - `intake_source`：`"legacy"` 或 `"verified"`
   - `content_sha256`：整份逐頁全文決定性指紋
   - `verification`（僅 `verified` 文件附帶）：`{fetch_schema, pdftext_schema, captured_at, pdf_bytes, tool_version}`（若撞到舊批 `legacy` 指紋另附 `legacy_duplicate_matches`）
+- `search.py` 對舊／新（`legacy`／`verified`）收件行為：
+  - **建索引**：`search.build_index` 呼叫 `deck.ingest_dir`，只讀取 `relay-deck/v2` 既有欄位（見 `search.py` `doc_corpus_sha` 與 `doc_index_sha` 計算）；新增的 `intake_source`、`content_sha256`、`verification` 不改變既定索引雜湊，`12/9` 舊語料產出的 `corpus_sha256`（`ee313571...`）與 `index_sha256`（`18c9417b...`）與 `origin/main` 完全一致。
+  - **查詢與讀頁**：`search` 與 `read_page` 會把 `original`、`eligible`、`text_source` 原樣帶入索引與回傳結果；未帶 `--eligible-only` 時，舊批（`original="not_on_hand"`、`eligible=False`、`text_source="unknown"`）與新版正式收件（`original="verified"`、`eligible=True`、`text_source="text_layer"`／`"image_ocr"`）皆可檢索；帶 `--eligible-only` 時僅回傳 `eligible=True` 頁面，且 `_superseded_map` 仍依截止日前該公司全部收件版本（含新舊日期）判定最新／已過期，不會誤把過期正式版當成最新。
 
 ## 8. 固定錯誤代碼表
 
