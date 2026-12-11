@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+"""PDF 取字與圖片辨識獨立指令入口（第 4b 項）。預設不印出任何 PDF 原文。"""
+
+from __future__ import annotations
+
+import argparse
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from relaylib import jsjson, pdftext  # noqa: E402
+from relaylib.common import RelayError  # noqa: E402
+
+
+def _read_json(path_str):
+    path = Path(path_str)
+    if path.is_symlink():
+        raise RelayError("file_symlink", path.name)
+    if not path.is_file():
+        raise RelayError("file_missing", path.name)
+    return jsjson.loads(path.read_bytes())
+
+
+def cmd_extract(args):
+    doc = pdftext.extract_pdf(
+        args.pdf,
+        dpi=args.dpi,
+        timeout_sec=args.timeout,
+        max_pages=args.max_pages,
+        max_page_dim_pt=args.max_page_dim_pt,
+        cache_dir=args.cache_dir,
+    )
+    out_path = None
+    if args.out:
+        out_path = Path(args.out)
+        pdftext.save_json_atomic(out_path, doc)
+    if args.print_text:
+        return doc
+    return pdftext.redact_document_summary(doc, output_path=out_path)
+
+
+def cmd_compare(args):
+    left = _read_json(args.left)
+    right = _read_json(args.right)
+    citations = []
+    if args.citations:
+        loaded = _read_json(args.citations)
+        if not isinstance(loaded, list):
+            raise RelayError("compare_citation_invalid", "citations_file_must_be_list")
+        citations.extend(loaded)
+    for spec in args.cite or ():
+        citations.append(pdftext.parse_cite_arg(spec))
+    result = pdftext.compare_documents(left, right, citations=citations or None)
+    if args.out:
+        pdftext.save_json_atomic(args.out, result)
+    return result
+
+
+def cmd_info(args):
+    return pdftext.swift_info(cache_dir=args.cache_dir)
+
+
+def parser():
+    top = argparse.ArgumentParser(description=__doc__)
+    sub = top.add_subparsers(dest="command", required=True)
+
+    ext = sub.add_parser("extract", help="擷取單份 PDF（預設只印指紋與統計，不印原文）")
+    ext.add_argument("--pdf", required=True, help="PDF 檔案路徑")
+    ext.add_argument("--out", help="完整 relay-pdftext/v1 JSON 輸出檔路徑（0600 原子寫入）")
+    ext.add_argument("--dpi", type=int, default=pdftext.DEFAULT_DPI, help="渲染解析度（預設 200）")
+    ext.add_argument("--timeout", type=float, default=pdftext.DEFAULT_TIMEOUT_SEC, help="Swift 子程序逾時秒數")
+    ext.add_argument("--max-pages", type=int, default=pdftext.MAX_PAGES, help="頁數上限")
+    ext.add_argument("--max-page-dim-pt", type=float, default=pdftext.MAX_PAGE_DIM_PT, help="單頁寬高上限（pt）")
+    ext.add_argument("--cache-dir", help="Swift 編譯快取目錄（預設 .tmp/relay-pdftext）")
+    ext.add_argument("--print-text", action="store_true", help="明示要求在 stdout 印出完整原文 JSON")
+    ext.set_defaults(func=cmd_extract)
+
+    cmp_p = sub.add_parser("compare", help="比對兩份 relay-pdftext/v1 輸出（只報件數與位置，不印原文）")
+    cmp_p.add_argument("--left", required=True, help="第一份（例如 MacBook）輸出 JSON")
+    cmp_p.add_argument("--right", required=True, help="第二份（例如 mac-mini）輸出 JSON")
+    cmp_p.add_argument("--citations", help="引文位置清單 JSON 檔")
+    cmp_p.add_argument("--cite", action="append", help="引文位置 PAGE:LINE 或 PAGE:START-END（可重複指定）")
+    cmp_p.add_argument("--out", help="比對結果輸出檔路徑")
+    cmp_p.set_defaults(func=cmd_compare)
+
+    info_p = sub.add_parser("info", help="顯示目前環境與規則版本（不讀 PDF）")
+    info_p.add_argument("--cache-dir", help="Swift 編譯快取目錄")
+    info_p.set_defaults(func=cmd_info)
+
+    return top
+
+
+def main(argv=None):
+    args = parser().parse_args(argv)
+    try:
+        out = args.func(args)
+    except RelayError as error:
+        print(jsjson.pretty({"ok": False, "code": error.code, "detail": error.detail}), end="")
+        return 2
+    except Exception as error:  # noqa: BLE001 - 僅印例外類別，不把檔案內容帶進輸出
+        print(jsjson.pretty({"ok": False, "code": "internal_error", "detail": type(error).__name__}), end="")
+        return 2
+    print(jsjson.pretty(out), end="")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,689 @@
+"""PDF 取字、圖片辨識、規則分類、逾時清理與比對模式之測試。
+
+全部使用程式合成之假輸出與程式產生之合成 PDF，絕不包含任何真實公司簡報。
+非 macOS 環境（例如 Linux CI）會執行所有 Python 規則／解析／比對／逾時測試，
+並於標準錯誤明確印出 macOS 實機測試略過件數，不可默默通過。
+"""
+
+from __future__ import annotations
+
+import contextlib
+import copy
+import io
+import json
+import os
+from pathlib import Path
+import shutil
+import stat
+import subprocess
+import sys
+import tempfile
+import time
+import unittest
+from unittest import mock
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from helpers import AREA  # noqa: E402
+from relaylib import jsjson, pdftext  # noqa: E402
+from relaylib.common import RelayError, sha256  # noqa: E402
+
+sys.path.insert(0, str(AREA))
+import extract_text  # noqa: E402
+
+SAMPLE_PDF_BYTES = b"%PDF-1.4\n1 0 obj\n<< /Type /Catalog >>\nendobj\n%%EOF\n"
+SAMPLE_SHA = sha256(SAMPLE_PDF_BYTES)
+
+
+def _make_raw_page(
+    page_number,
+    *,
+    native_text="",
+    ocr_lines=(),
+    embedded_image_count=0,
+    page_size_pt=(612.0, 792.0),
+    render_size_px=(1700, 2200),
+    rotation=0,
+):
+    return {
+        "page_number": page_number,
+        "native_text": native_text,
+        "ocr_lines": [
+            {
+                "text": text,
+                "confidence": conf,
+                "bbox": {"x": 0.1, "y": 0.8 - i * 0.05, "width": 0.6, "height": 0.04},
+            }
+            for i, (text, conf) in enumerate(ocr_lines)
+        ],
+        "embedded_image_count": embedded_image_count,
+        "page_size_pt": {"width": page_size_pt[0], "height": page_size_pt[1]},
+        "render_size_px": {"width": render_size_px[0], "height": render_size_px[1]},
+        "rotation": rotation,
+    }
+
+
+def _make_raw_output(pages, *, dpi=200, vision_revision=3, tool_version="relay-pdftext-swift/1.0.0"):
+    return {
+        "ok": True,
+        "tool_version": tool_version,
+        "macos_version": "26.6.2",
+        "macos_build": "25G83",
+        "arch": "arm64",
+        "vision_revision": vision_revision,
+        "vision_languages": ["zh-Hant", "en-US"],
+        "dpi": dpi,
+        "is_encrypted": False,
+        "page_count": len(pages),
+        "pages": pages,
+    }
+
+
+def _build_doc(pages, *, pdf_bytes=SAMPLE_PDF_BYTES, filename="synthetic.pdf", dpi=200):
+    source_info = {"filename": filename, "sha256": sha256(pdf_bytes), "bytes": len(pdf_bytes)}
+    return pdftext.build_document_from_raw(_make_raw_output(pages, dpi=dpi), source_info, dpi=dpi)
+
+
+class SelectionRuleTests(unittest.TestCase):
+    def test_pure_text_layer_sufficient(self):
+        tl = "測試科技 2026 年第四季法說會摘要：毛利率 45.8%，產能利用率維持高檔。"
+        ocr = "測試科技 2026 年第四季法說會摘要：毛利率 45.8%，產能利用率維持高檔。"
+        sel = pdftext.select_page_source(tl, ocr, embedded_image_count=0)
+        self.assertEqual(sel["page_kind"], "text_layer")
+        self.assertEqual(sel["text_source"], "text_layer")
+        self.assertEqual(sel["selection_reason"], "text_layer_sufficient")
+        self.assertEqual(sel["page_text"], tl)
+
+    def test_empty_text_layer_uses_image_ocr(self):
+        ocr = "圖片辨識文字：2026 年營收預期成長 18.5%"
+        sel = pdftext.select_page_source("   \n  ", ocr, embedded_image_count=1)
+        self.assertEqual(sel["page_kind"], "image_ocr")
+        self.assertEqual(sel["text_source"], "image_ocr")
+        self.assertEqual(sel["selection_reason"], "text_layer_empty_use_ocr")
+        self.assertEqual(sel["page_text"], ocr)
+
+    def test_short_text_layer_with_ocr_gain_uses_image_ocr(self):
+        tl = "簡報標題第 3 頁"  # 7 non-ws chars (< 20)
+        ocr = "簡報標題第 3 頁\n圖表顯示產能年增 30%，毛利率達 42.5%"
+        sel = pdftext.select_page_source(tl, ocr, embedded_image_count=1)
+        self.assertEqual(sel["page_kind"], "image_ocr")
+        self.assertEqual(sel["text_source"], "image_ocr")
+        self.assertEqual(sel["selection_reason"], "text_layer_too_short_use_ocr")
+
+    def test_sparse_cover_without_ocr_gain_keeps_text_layer(self):
+        tl = "法說會封面頁"  # 6 non-ws chars (< 20)
+        ocr = "法說會封面頁"
+        sel = pdftext.select_page_source(tl, ocr, embedded_image_count=0)
+        self.assertEqual(sel["page_kind"], "text_layer")
+        self.assertEqual(sel["text_source"], "text_layer")
+        self.assertEqual(sel["selection_reason"], "text_layer_short_no_ocr_gain")
+
+    def test_garbled_text_layer_switches_to_ocr(self):
+        tl = "\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd正常字"  # 6/9 garbled (> 0.15)
+        ocr = "正常辨識文字：毛利率 48.2% 維持穩定"
+        sel = pdftext.select_page_source(tl, ocr, embedded_image_count=0)
+        self.assertEqual(sel["page_kind"], "image_ocr")
+        self.assertEqual(sel["text_source"], "image_ocr")
+        self.assertEqual(sel["selection_reason"], "text_layer_garbled_use_ocr")
+
+    def test_garbled_text_layer_when_ocr_empty_keeps_text_layer(self):
+        tl = "\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd正常字"
+        sel = pdftext.select_page_source(tl, "", embedded_image_count=0)
+        self.assertEqual(sel["page_kind"], "text_layer")
+        self.assertEqual(sel["text_source"], "text_layer")
+        self.assertEqual(sel["selection_reason"], "text_layer_garbled_ocr_empty")
+
+    def test_mixed_page_with_embedded_image_marks_mixed_and_uses_image_ocr(self):
+        tl = "上半部內建文字：公司維持全年資本支出目標不變，產能利用率高。"
+        ocr = tl + "\n附圖文字：先進封裝產能擴增 30%"
+        sel = pdftext.select_page_source(tl, ocr, embedded_image_count=1)
+        self.assertEqual(sel["page_kind"], "mixed")
+        self.assertEqual(sel["text_source"], "image_ocr")
+        self.assertEqual(sel["selection_reason"], "mixed_text_and_image_ocr")
+        self.assertEqual(sel["page_text"], ocr)
+
+    def test_mixed_page_with_vector_outlined_text_marks_mixed_and_uses_image_ocr(self):
+        tl = "上半部內建文字：2026 年第三季營收表現穩定，毛利率維持在水準以上。"
+        ocr = tl + "\n轉曲向量圖文字：出貨量年增百分之二十五點四，營業利益率提升"
+        sel = pdftext.select_page_source(tl, ocr, embedded_image_count=0)
+        self.assertEqual(sel["page_kind"], "mixed")
+        self.assertEqual(sel["text_source"], "image_ocr")
+        self.assertEqual(sel["selection_reason"], "mixed_text_and_vector_ocr")
+        self.assertEqual(sel["page_text"], ocr)
+
+    def test_two_column_reading_order_permutation_stays_text_layer(self):
+        col1 = "左欄內容：第一季營收成長百分之十，產能利用率達九成。"
+        col2 = "右欄內容：第二季訂單能見度高，毛利率維持四成五以上。"
+        tl = col1 + "\n" + col2
+        ocr = col2 + "\n" + col1
+        sel = pdftext.select_page_source(tl, ocr, embedded_image_count=0)
+        self.assertEqual(sel["page_kind"], "text_layer")
+        self.assertEqual(sel["text_source"], "text_layer")
+        self.assertEqual(sel["metrics"]["ocr_surplus_chars"], 0)
+
+    def test_blank_page_classification(self):
+        sel0 = pdftext.select_page_source("", "   \n", embedded_image_count=0)
+        self.assertEqual(sel0["page_kind"], "blank")
+        self.assertEqual(sel0["text_source"], "text_layer")
+        self.assertEqual(sel0["selection_reason"], "blank_page_both_empty")
+
+        sel1 = pdftext.select_page_source("", "", embedded_image_count=1)
+        self.assertEqual(sel1["page_kind"], "blank")
+        self.assertEqual(sel1["text_source"], "image_ocr")
+
+    def test_both_layers_retained_confidence_is_metadata_only(self):
+        tl = "這是足夠長的內建文字內容，超過二十個字元以上，供測試規則使用。"
+        low_conf_doc = _build_doc([_make_raw_page(1, native_text=tl, ocr_lines=[("低信心辨識", 0.01)])])
+        high_conf_doc = _build_doc([_make_raw_page(1, native_text=tl, ocr_lines=[("低信心辨識", 0.99)])])
+        p_low = low_conf_doc["pages"][0]
+        p_high = high_conf_doc["pages"][0]
+        self.assertEqual(p_low["text_source"], "text_layer")
+        self.assertEqual(p_high["text_source"], "text_layer")
+        self.assertEqual(p_low["text_layer"]["text"], tl)
+        self.assertEqual(p_low["image_ocr"]["text"], "低信心辨識")
+        self.assertEqual(p_low["image_ocr"]["confidence"]["mean"], 0.01)
+        self.assertEqual(p_low["image_ocr"]["confidence"]["note"], pdftext.CONFIDENCE_NOTE)
+        self.assertEqual(low_conf_doc["rule_version"], pdftext.RULE_VERSION)
+        self.assertEqual(low_conf_doc["rule_thresholds"], pdftext.rule_thresholds())
+
+
+class ErrorAndCompletenessTests(unittest.TestCase):
+    def test_file_validation_errors(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            missing = root / "missing.pdf"
+            with self.assertRaises(RelayError) as ctx:
+                pdftext.inspect_pdf_file(missing)
+            self.assertEqual(ctx.exception.code, "pdf_not_found")
+
+            empty = root / "empty.pdf"
+            empty.write_bytes(b"")
+            with self.assertRaises(RelayError) as ctx:
+                pdftext.inspect_pdf_file(empty)
+            self.assertEqual(ctx.exception.code, "pdf_empty")
+
+            for name, payload in (
+                ("fake.html", b"<html><body>Not a PDF</body></html>"),
+                ("fake.txt", b"Plain text masquerading as PDF"),
+                ("fake.png", b"\x89PNG\r\n\x1a\n"),
+            ):
+                p = root / name
+                p.write_bytes(payload)
+                with self.assertRaises(RelayError) as ctx:
+                    pdftext.inspect_pdf_file(p)
+                self.assertEqual(ctx.exception.code, "pdf_invalid_magic")
+
+            big = root / "big.pdf"
+            big.write_bytes(b"%PDF-1.4\n" + b"0" * 100)
+            with self.assertRaises(RelayError) as ctx:
+                pdftext.inspect_pdf_file(big, max_bytes=32)
+            self.assertEqual(ctx.exception.code, "pdf_too_large")
+
+            subdir = root / "dir.pdf"
+            subdir.mkdir()
+            with self.assertRaises(RelayError) as ctx:
+                pdftext.inspect_pdf_file(subdir)
+            self.assertEqual(ctx.exception.code, "pdf_not_file")
+
+            real = root / "real.pdf"
+            real.write_bytes(SAMPLE_PDF_BYTES)
+            link = root / "link.pdf"
+            link.symlink_to(real)
+            with self.assertRaises(RelayError) as ctx:
+                pdftext.inspect_pdf_file(link)
+            self.assertEqual(ctx.exception.code, "pdf_symlink")
+
+    def test_swift_error_codes_mapped(self):
+        source_info = {"filename": "x.pdf", "sha256": SAMPLE_SHA, "bytes": len(SAMPLE_PDF_BYTES)}
+        for code in ("pdf_encrypted", "pdf_corrupt", "pdf_zero_pages", "pdf_too_many_pages", "pdf_page_too_large", "pdf_ocr_failed"):
+            with self.assertRaises(RelayError) as ctx:
+                pdftext.build_document_from_raw({"ok": False, "code": code, "detail": "synthetic"}, source_info)
+            self.assertEqual(ctx.exception.code, code)
+
+    def test_missing_extra_duplicate_or_out_of_order_pages_fail_whole_document(self):
+        source_info = {"filename": "x.pdf", "sha256": SAMPLE_SHA, "bytes": len(SAMPLE_PDF_BYTES)}
+        p1 = _make_raw_page(1, native_text="第一頁足夠長的測試內建文字內容超過二十字")
+        p2 = _make_raw_page(2, native_text="第二頁足夠長的測試內建文字內容超過二十字")
+        p3 = _make_raw_page(3, native_text="第三頁足夠長的測試內建文字內容超過二十字")
+
+        # 缺頁：宣告 3 頁只回 2 頁
+        raw_missing = _make_raw_output([p1, p2])
+        raw_missing["page_count"] = 3
+        with self.assertRaises(RelayError) as ctx:
+            pdftext.build_document_from_raw(raw_missing, source_info)
+        self.assertEqual(ctx.exception.code, "pdf_page_count_mismatch")
+
+        # 重複頁碼：1, 1
+        with self.assertRaises(RelayError) as ctx:
+            pdftext.build_document_from_raw(_make_raw_output([p1, copy.deepcopy(p1)]), source_info)
+        self.assertEqual(ctx.exception.code, "pdf_page_sequence_invalid")
+
+        # 跳號：1, 3
+        with self.assertRaises(RelayError) as ctx:
+            pdftext.build_document_from_raw(_make_raw_output([p1, p3]), source_info)
+        self.assertEqual(ctx.exception.code, "pdf_page_sequence_invalid")
+
+        # 零頁
+        raw_zero = _make_raw_output([])
+        raw_zero["page_count"] = 0
+        with self.assertRaises(RelayError) as ctx:
+            pdftext.build_document_from_raw(raw_zero, source_info)
+        self.assertEqual(ctx.exception.code, "pdf_zero_pages")
+
+    def test_invalid_confidence_or_nan_rejected(self):
+        source_info = {"filename": "x.pdf", "sha256": SAMPLE_SHA, "bytes": len(SAMPLE_PDF_BYTES)}
+        bad_conf = _make_raw_output([_make_raw_page(1, native_text="text", ocr_lines=[("ocr", 1.5)])])
+        with self.assertRaises(RelayError) as ctx:
+            pdftext.build_document_from_raw(bad_conf, source_info)
+        self.assertEqual(ctx.exception.code, "pdf_raw_invalid")
+
+        with self.assertRaises(RelayError) as ctx:
+            jsjson.loads('{"ok": true, "x": NaN}')
+        self.assertEqual(ctx.exception.code, "json_constant")
+
+    def test_non_macos_platform_rejected_cleanly(self):
+        with mock.patch.object(pdftext.sys, "platform", "linux"):
+            with self.assertRaises(RelayError) as ctx:
+                pdftext.ensure_swift_binary()
+            self.assertEqual(ctx.exception.code, "pdf_platform_unsupported")
+
+    def test_extract_pdf_with_injected_runner_offline(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pdf = Path(tmp) / "fake_valid_header.pdf"
+            pdf.write_bytes(SAMPLE_PDF_BYTES)
+
+            def fake_runner(_path, **kwargs):
+                return _make_raw_output(
+                    [
+                        _make_raw_page(1, native_text="測試科技 2026 Q4 法說會摘要：毛利率 45.8% 持平。"),
+                        _make_raw_page(2, native_text="", ocr_lines=[("附圖辨識文字 2026 營收成長 12%", 0.92)], embedded_image_count=1),
+                    ],
+                    dpi=kwargs["dpi"],
+                )
+
+            doc = pdftext.extract_pdf(pdf, dpi=200, runner=fake_runner)
+            self.assertEqual(doc["schema"], pdftext.SCHEMA)
+            self.assertEqual(doc["source"]["sha256"], SAMPLE_SHA)
+            self.assertEqual(doc["page_count"], 2)
+            self.assertEqual(doc["pages"][0]["text_source"], "text_layer")
+            self.assertEqual(doc["pages"][1]["text_source"], "image_ocr")
+            self.assertEqual(doc["summary"]["text_layer_pages"], 1)
+            self.assertEqual(doc["summary"]["image_ocr_pages"], 1)
+
+    def test_timeout_kills_entire_process_group_leaving_no_orphan(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pid_file = Path(tmp) / "child.pid"
+            script = Path(tmp) / "spawn_child.py"
+            script.write_text(
+                "import os, subprocess, sys, time\n"
+                "p = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(60)'])\n"
+                f"open({str(pid_file)!r}, 'w').write(str(p.pid))\n"
+                "time.sleep(60)\n",
+                encoding="utf-8",
+            )
+            with self.assertRaises(RelayError) as ctx:
+                pdftext.run_subprocess_with_timeout([sys.executable, str(script)], timeout_sec=0.4)
+            self.assertEqual(ctx.exception.code, "pdf_timeout")
+
+            # 等候核心完成行程群組清理後確認子行程不存在
+            child_pid = int(pid_file.read_text(encoding="utf-8").strip())
+            alive = True
+            for _ in range(20):
+                try:
+                    os.kill(child_pid, 0)
+                    time.sleep(0.05)
+                except ProcessLookupError:
+                    alive = False
+                    break
+            if alive:
+                with contextlib.suppress(OSError):
+                    os.kill(child_pid, 9)
+            self.assertFalse(alive, "逾時後孫行程仍殘留")
+
+
+class CompareModeTests(unittest.TestCase):
+    def _sample_doc(self, page_specs, *, macos_version="26.6.2", machine_note="mac-mini"):
+        pages = [
+            _make_raw_page(
+                idx + 1,
+                native_text=tl,
+                ocr_lines=[(line, 0.91) for line in ocr.splitlines()] if ocr else (),
+                embedded_image_count=img,
+            )
+            for idx, (tl, ocr, img) in enumerate(page_specs)
+        ]
+        raw = _make_raw_output(pages)
+        raw["macos_version"] = macos_version
+        raw["macos_build"] = machine_note
+        return pdftext.build_document_from_raw(raw, {"filename": "deck.pdf", "sha256": SAMPLE_SHA, "bytes": len(SAMPLE_PDF_BYTES)})
+
+    def test_identical_documents_report_zero_differences(self):
+        specs = [
+            ("測試科技 2026 Q4 法說會摘要，毛利率維持 45.8% 水準。", "", 0),
+            ("", "圖表辨識：2026 年產能年增 20%\n未見異常波動", 1),
+        ]
+        left = self._sample_doc(specs, macos_version="15.4.1", machine_note="macbook")
+        right = self._sample_doc(specs, macos_version="26.6.2", machine_note="mac-mini")
+        cmp_res = pdftext.compare_documents(left, right)
+        self.assertEqual(cmp_res["schema"], pdftext.COMPARE_SCHEMA)
+        self.assertEqual(cmp_res["identical_pages_count"], 2)
+        self.assertEqual(cmp_res["different_pages_count"], 0)
+        self.assertEqual(cmp_res["identical_pages"], [1, 2])
+        self.assertEqual(cmp_res["different_pages"], [])
+        self.assertFalse(cmp_res["citations_provided"])
+        self.assertNotIn("allow", cmp_res)
+        self.assertNotIn("pass", cmp_res)
+        self.assertNotIn("verdict", cmp_res)
+        serialized = jsjson.canonical(cmp_res)
+        self.assertNotIn("測試科技", serialized)
+        self.assertNotIn("圖表辨識", serialized)
+
+    def test_sha_and_page_count_mismatch_rejected(self):
+        doc_a = self._sample_doc([("測試內建文字內容超過二十字以上供測試", "", 0)])
+        doc_b = self._sample_doc([("測試內建文字內容超過二十字以上供測試", "", 0)])
+        doc_b["source"]["sha256"] = "b" * 64
+        with self.assertRaises(RelayError) as ctx:
+            pdftext.compare_documents(doc_a, doc_b)
+        self.assertEqual(ctx.exception.code, "compare_source_sha_mismatch")
+
+        doc_c = self._sample_doc([
+            ("第一頁內建文字內容超過二十字以上供測試", "", 0),
+            ("第二頁內建文字內容超過二十字以上供測試", "", 0),
+        ])
+        with self.assertRaises(RelayError) as ctx:
+            pdftext.compare_documents(doc_a, doc_c)
+        self.assertEqual(ctx.exception.code, "compare_page_count_mismatch")
+
+    def test_citations_split_and_digit_negation_condition_flags(self):
+        left = self._sample_doc([
+            ("第一頁相同內容超過二十個字元供測試使用。", "", 0),
+            ("", "第 2 頁標題\n產能不會擴張\n備註：僅供參考", 1),
+            ("", "第 3 頁標題\n若客戶延後拉貨\n頁尾附註文字", 1),
+        ])
+        right = self._sample_doc([
+            ("第一頁相同內容超過二十個字元供測試使用。", "", 0),
+            ("", "第 2 頁標題\n產能會擴張 15%\n備註：僅供參考", 1),
+            ("", "第 3 頁標題\n若客戶延後拉貨\n頁尾附註文字改版", 1),
+        ])
+        cmp_res = pdftext.compare_documents(
+            left,
+            right,
+            citations=[
+                {"page_number": 2, "lines": [2]},
+                {"page_number": 3, "line_start": 1, "line_end": 2},
+            ],
+        )
+        self.assertTrue(cmp_res["citations_provided"])
+        self.assertEqual(cmp_res["identical_pages_count"], 1)
+        self.assertEqual(cmp_res["different_pages_count"], 2)
+        self.assertEqual(cmp_res["cited_lines_different_count"], 1)
+        self.assertEqual(cmp_res["other_lines_only_different_count"], 1)
+        self.assertEqual(cmp_res["cited_lines_different_pages"], [2])
+        self.assertEqual(cmp_res["other_lines_only_different_pages"], [3])
+        self.assertEqual(cmp_res["pages_with_digits_in_diff"], [2])
+        self.assertEqual(cmp_res["pages_with_negation_or_condition_in_diff"], [2])
+        self.assertIn("不", cmp_res["matched_terms_in_diff"])
+        serialized = jsjson.canonical(cmp_res)
+        self.assertNotIn("產能", serialized)
+        self.assertNotIn("頁尾附註", serialized)
+
+    def test_all_negation_and_condition_terms_detected_across_both_sides(self):
+        for term in pdftext.NEGATION_CONDITION_TERMS:
+            left = self._sample_doc([("", f"標題行\n基準條件：{term}符合規定", 1)])
+            right = self._sample_doc([("", "標題行\n基準條件：符合規定", 1)])
+            cmp_res = pdftext.compare_documents(left, right)
+            self.assertTrue(cmp_res["page_diffs"][0]["has_negation_or_condition"], f"未偵測詞：{term}")
+            self.assertIn(term, cmp_res["matched_terms_in_diff"])
+
+        # 全形數字也要偵測到
+        left_num = self._sample_doc([("", "標題行\n成長百分之１２", 1)])
+        right_num = self._sample_doc([("", "標題行\n成長百分之十", 1)])
+        cmp_num = pdftext.compare_documents(left_num, right_num)
+        self.assertEqual(cmp_num["has_digits_in_diff_count"], 1)
+
+        # 沒有數字也沒有否定／條件詞的純文字差異
+        left_plain = self._sample_doc([("", "標題行\n測試文字甲乙丙", 1)])
+        right_plain = self._sample_doc([("", "標題行\n測試文字甲乙丁", 1)])
+        cmp_plain = pdftext.compare_documents(left_plain, right_plain)
+        self.assertEqual(cmp_plain["has_digits_in_diff_count"], 0)
+        self.assertEqual(cmp_plain["has_negation_or_condition_in_diff_count"], 0)
+
+    def test_citation_insertion_inside_cited_span_detected(self):
+        left = self._sample_doc([("", "L1\nL2\nL3", 1)])
+        right = self._sample_doc([("", "L1\nINSERTED\nL2\nL3", 1)])
+        cmp_res = pdftext.compare_documents(left, right, citations=[{"page_number": 1, "line_start": 1, "line_end": 2}])
+        self.assertEqual(cmp_res["cited_lines_different_pages"], [1])
+
+    def test_parse_cite_arg_validation(self):
+        self.assertEqual(pdftext.parse_cite_arg("3:5"), {"page_number": 3, "lines": [5]})
+        self.assertEqual(pdftext.parse_cite_arg("2:4-7"), {"page_number": 2, "line_start": 4, "line_end": 7})
+        for bad in ("bad", "0:1", "1:0", "1:5-3", "1:a"):
+            with self.assertRaises(RelayError) as ctx:
+                pdftext.parse_cite_arg(bad)
+            self.assertEqual(ctx.exception.code, "compare_citation_invalid")
+
+
+class CliTests(unittest.TestCase):
+    def test_extract_default_does_not_print_original_text_and_writes_0600(self):
+        secret_like_phrase = "機密合成測試原文九九八一"
+        doc = _build_doc([_make_raw_page(1, native_text=secret_like_phrase + "，超過二十個字元以上供測試使用。")])
+
+        with tempfile.TemporaryDirectory() as tmp:
+            pdf = Path(tmp) / "sample.pdf"
+            pdf.write_bytes(SAMPLE_PDF_BYTES)
+            out_json = Path(tmp) / "out.json"
+
+            with mock.patch.object(pdftext, "extract_pdf", return_value=doc):
+                buf = io.StringIO()
+                with contextlib.redirect_stdout(buf):
+                    rc = extract_text.main(["extract", "--pdf", str(pdf), "--out", str(out_json)])
+            self.assertEqual(rc, 0)
+            stdout_text = buf.getvalue()
+            self.assertNotIn(secret_like_phrase, stdout_text)
+            payload = json.loads(stdout_text)
+            self.assertTrue(payload["ok"])
+            self.assertEqual(payload["pages"][0]["text_source"], "text_layer")
+            self.assertNotIn("page_text", payload["pages"][0])
+            self.assertEqual(stat.S_IMODE(out_json.stat().st_mode), 0o600)
+            saved = json.loads(out_json.read_text(encoding="utf-8"))
+            self.assertIn(secret_like_phrase, saved["pages"][0]["page_text"])
+
+            # 明示 --print-text 才會印出原文
+            with mock.patch.object(pdftext, "extract_pdf", return_value=doc):
+                buf2 = io.StringIO()
+                with contextlib.redirect_stdout(buf2):
+                    rc2 = extract_text.main(["extract", "--pdf", str(pdf), "--print-text"])
+            self.assertEqual(rc2, 0)
+            self.assertIn(secret_like_phrase, buf2.getvalue())
+
+    def test_compare_cli_and_error_exit_code(self):
+        doc_a = _build_doc([_make_raw_page(1, native_text="", ocr_lines=[("首行", 0.9), ("產能不擴張", 0.9)], embedded_image_count=1)])
+        doc_b = _build_doc([_make_raw_page(1, native_text="", ocr_lines=[("首行", 0.9), ("產能擴張 10%", 0.9)], embedded_image_count=1)])
+
+        with tempfile.TemporaryDirectory() as tmp:
+            p_a = Path(tmp) / "a.json"
+            p_b = Path(tmp) / "b.json"
+            p_a.write_text(jsjson.pretty(doc_a), encoding="utf-8")
+            p_b.write_text(jsjson.pretty(doc_b), encoding="utf-8")
+
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc = extract_text.main(["compare", "--left", str(p_a), "--right", str(p_b), "--cite", "1:2"])
+            self.assertEqual(rc, 0)
+            res = json.loads(buf.getvalue())
+            self.assertEqual(res["cited_lines_different_pages"], [1])
+            self.assertNotIn("產能", buf.getvalue())
+
+            # 錯誤回傳固定代碼與 exit code 2
+            err_buf = io.StringIO()
+            with contextlib.redirect_stdout(err_buf):
+                err_rc = extract_text.main(["extract", "--pdf", str(Path(tmp) / "missing.pdf")])
+            self.assertEqual(err_rc, 2)
+            err_obj = json.loads(err_buf.getvalue())
+            self.assertFalse(err_obj["ok"])
+            self.assertEqual(err_obj["code"], "pdf_not_found")
+
+
+def _mac_only_test_count():
+    return sum(1 for name in dir(MacOSPdfTextTests) if name.startswith("test_"))
+
+
+@unittest.skipUnless(sys.platform == "darwin", "需要 macOS PDFKit 與 Vision，非 macOS 環境略過")
+class MacOSPdfTextTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        if sys.platform != "darwin":
+            return
+        cls._tmpdir = tempfile.TemporaryDirectory()
+        cls.work = Path(cls._tmpdir.name)
+        cls.cache_dir = cls.work / "cache"
+        cls.fixtures_dir = cls.work / "fixtures"
+        cls.fixtures_dir.mkdir()
+
+        maker_src = AREA / "pdftext" / "make_fixtures.swift"
+        maker_bin = pdftext.ensure_swift_binary(
+            source_path=maker_src,
+            cache_dir=cls.cache_dir,
+            binary_name="make-fixtures",
+        )
+        code, _out, err = pdftext.run_subprocess_with_timeout(
+            [str(maker_bin), "--out-dir", str(cls.fixtures_dir)],
+            timeout_sec=120.0,
+        )
+        if code != 0:
+            raise RuntimeError(f"make_fixtures failed ({code}): {err.decode('utf-8', 'replace')}")
+
+        # Python 產生之異常檔（依實際位元組位置計算 0 頁 xref、壞檔、假 PDF）
+        zero_objs = [
+            b"<< /Type /Catalog /Pages 2 0 R >>",
+            b"<< /Type /Pages /Kids [] /Count 0 >>",
+        ]
+        zero_buf = bytearray(b"%PDF-1.4\n")
+        zero_offs = [0]
+        for idx, obj in enumerate(zero_objs, 1):
+            zero_offs.append(len(zero_buf))
+            zero_buf += f"{idx} 0 obj\n".encode("ascii") + obj + b"\nendobj\n"
+        xref_off = len(zero_buf)
+        zero_buf += f"xref\n0 {len(zero_objs) + 1}\n0000000000 65535 f \n".encode("ascii")
+        for off in zero_offs[1:]:
+            zero_buf += f"{off:010d} 00000 n \n".encode("ascii")
+        zero_buf += (
+            f"trailer\n<< /Size {len(zero_objs) + 1} /Root 1 0 R >>\n"
+            f"startxref\n{xref_off}\n%%EOF\n"
+        ).encode("ascii")
+        (cls.fixtures_dir / "zero_pages.pdf").write_bytes(bytes(zero_buf))
+        (cls.fixtures_dir / "corrupt.pdf").write_bytes(b"%PDF-1.4\n%corrupted-body-without-xref-or-catalog\n")
+        (cls.fixtures_dir / "fake.pdf").write_bytes(b"<html><body>Not a real PDF</body></html>")
+
+    @classmethod
+    def tearDownClass(cls):
+        if hasattr(cls, "_tmpdir"):
+            cls._tmpdir.cleanup()
+
+    def _extract(self, name):
+        return pdftext.extract_pdf(self.fixtures_dir / name, cache_dir=self.cache_dir)
+
+    def test_pure_text_pdf_on_macos(self):
+        doc = self._extract("pure_text.pdf")
+        self.assertEqual(doc["page_count"], 1)
+        p = doc["pages"][0]
+        self.assertEqual(p["page_kind"], "text_layer")
+        self.assertEqual(p["text_source"], "text_layer")
+        self.assertIn("45.8%", p["text_layer"]["text"])
+        self.assertIn("45.8%", p["page_text"])
+        self.assertGreater(p["image_ocr"]["non_ws_char_count"], 0)
+        self.assertTrue(doc["environment"]["macos_version"])
+        self.assertIsInstance(doc["environment"]["vision_revision"], int)
+
+    def test_full_image_pdf_on_macos(self):
+        doc = self._extract("full_image.pdf")
+        self.assertEqual(doc["page_count"], 1)
+        p = doc["pages"][0]
+        self.assertEqual(p["page_kind"], "image_ocr")
+        self.assertEqual(p["text_source"], "image_ocr")
+        self.assertEqual(p["selection_reason"], "text_layer_empty_use_ocr")
+        self.assertEqual(p["text_layer"]["non_ws_char_count"], 0)
+        self.assertIn("18.5", p["page_text"])
+        self.assertIn("240", p["page_text"])
+
+    def test_mixed_pdf_on_macos(self):
+        doc = self._extract("mixed.pdf")
+        self.assertEqual(doc["page_count"], 1)
+        p = doc["pages"][0]
+        self.assertEqual(p["page_kind"], "mixed")
+        self.assertEqual(p["text_source"], "image_ocr")
+        self.assertGreater(p["embedded_image_count"], 0)
+        self.assertIn("資本支出", p["text_layer"]["text"])
+        self.assertIn("30%", p["image_ocr"]["text"])
+        self.assertIn("30%", p["page_text"])
+
+    def test_blank_pdf_on_macos(self):
+        doc = self._extract("blank.pdf")
+        self.assertEqual(doc["page_count"], 1)
+        p = doc["pages"][0]
+        self.assertEqual(p["page_kind"], "blank")
+        self.assertEqual(p["page_text"], "")
+
+    def test_vertical_cjk_pdf_on_macos(self):
+        doc = self._extract("vertical.pdf")
+        self.assertEqual(doc["page_count"], 2)
+        p1, p2 = doc["pages"]
+        self.assertEqual(p1["page_kind"], "text_layer")
+        self.assertEqual(p1["text_source"], "text_layer")
+        compact_p1 = "".join(p1["page_text"].split())
+        for token in ("測試", "法說會", "毛利率"):
+            self.assertIn(token, compact_p1)
+        # macOS 26.6.2 Vision Revision 3 對純直書（未旋轉字元）影像目前回傳 0 行；據實驗證不造假。
+        self.assertEqual(p2["text_source"], "image_ocr")
+        self.assertGreaterEqual(p2["embedded_image_count"], 1)
+        self.assertEqual(p2["text_layer"]["non_ws_char_count"], 0)
+
+    def test_zh_en_num_mixed_pdf_on_macos(self):
+        doc = self._extract("zh_en_num.pdf")
+        p = doc["pages"][0]
+        self.assertEqual(p["text_source"], "text_layer")
+        for token in ("2026H2", "25.4%", "USD", "1,280", "CoWoS-L", "53.2%", "97.5%", "800V"):
+            self.assertIn(token, p["page_text"])
+
+    def test_error_pdfs_on_macos(self):
+        for filename, expected_code in (
+            ("encrypted.pdf", "pdf_encrypted"),
+            ("zero_pages.pdf", "pdf_zero_pages"),
+            ("oversized.pdf", "pdf_page_too_large"),
+            ("corrupt.pdf", "pdf_corrupt"),
+            ("fake.pdf", "pdf_invalid_magic"),
+        ):
+            with self.assertRaises(RelayError) as ctx:
+                self._extract(filename)
+            self.assertEqual(ctx.exception.code, expected_code, f"filename={filename}")
+
+    def test_three_consecutive_runs_fingerprint_determinism_on_macos(self):
+        runs = [self._extract("determinism_combo.pdf") for _ in range(3)]
+        fps = [r["document_fingerprint"] for r in runs]
+        self.assertEqual(len(set(fps)), 1, f"連續 3 次輸出指紋不一致：{fps}")
+
+        cmp_12 = pdftext.compare_documents(runs[0], runs[1])
+        self.assertEqual(cmp_12["identical_pages_count"], runs[0]["page_count"])
+        self.assertEqual(cmp_12["different_pages_count"], 0)
+
+        # 合成對照變異（如兩台機器某一頁差一行含數字與否定詞）
+        perturbed = copy.deepcopy(runs[1])
+        target_page = perturbed["pages"][1]
+        target_page["page_text"] = target_page["page_text"] + "\n修正：不擴產 10%"
+        target_page["page_text_sha256"] = sha256(target_page["page_text"])
+        cmp_diff = pdftext.compare_documents(
+            runs[0],
+            perturbed,
+            citations=[{"page_number": 2, "lines": [1]}],
+        )
+        self.assertEqual(cmp_diff["different_pages_count"], 1)
+        self.assertEqual(cmp_diff["other_lines_only_different_pages"], [2])
+        self.assertEqual(cmp_diff["pages_with_digits_in_diff"], [2])
+        self.assertEqual(cmp_diff["pages_with_negation_or_condition_in_diff"], [2])
+
+
+if sys.platform != "darwin":
+    _SKIP_MSG = (
+        f"[test_pdftext] 略過 macOS PDFKit/Vision 實機測試 {_mac_only_test_count()} 件"
+        f"（目前平台：{sys.platform}）"
+    )
+    print(_SKIP_MSG, file=sys.stderr, flush=True)
