@@ -35,8 +35,7 @@
           "kind",
           "expected_status",
           "expected_page_groups",
-          "source_type",
-          "retrieval_status"
+          "source_type"
         ],
         "properties": {
           "case_id": {"$ref": "#/$defs/caseId"},
@@ -63,7 +62,6 @@
             }
           },
           "source_type": {"enum": ["deck", "press_release", "mops_announcement", "financial_report", "other"]},
-          "retrieval_status": {"enum": ["in_corpus", "source_not_on_hand"]},
           "provenance": {
             "type": "object",
             "additionalProperties": false,

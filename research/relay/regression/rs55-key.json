@@ -5,7 +5,7 @@
   "source_provenance": {
     "source_path": "research/docs/imap/rotation/rs55/field-review.json",
     "source_sha256": "c0faf0ab2fbbd0ee6c75b01f9e09d219bfad96973c0ffb2cd8543422e1f74765",
-    "note": "RS-55 16 格公開覆核紀錄；有更正的 5 格依更正後定位，非簡報來源標 source_not_on_hand，1303 轉並納 RS-52 同欄等價簡報。僅供回歸防再犯。"
+    "note": "RS-55 16 格公開覆核紀錄；有更正的 5 格依更正後定位，題庫只留不變的 source_type（原件是否在手上依 --doc-manifest 動態判定），1303 轉並納 RS-52 同欄等價簡報。僅供回歸防再犯。"
   },
   "cases": [
     {
@@ -47,7 +47,6 @@
         ]
       ],
       "source_type": "deck",
-      "retrieval_status": "in_corpus",
       "provenance": {
         "source_ref": "19/1303/factors/轉",
         "corrected": false
@@ -70,7 +69,6 @@
         ]
       ],
       "source_type": "deck",
-      "retrieval_status": "in_corpus",
       "provenance": {
         "source_ref": "4/2344/factors/轉",
         "corrected": false
@@ -101,7 +99,6 @@
         ]
       ],
       "source_type": "deck",
-      "retrieval_status": "in_corpus",
       "provenance": {
         "source_ref": "4/2344/factors/缺",
         "corrected": true
@@ -124,7 +121,6 @@
         ]
       ],
       "source_type": "deck",
-      "retrieval_status": "in_corpus",
       "provenance": {
         "source_ref": "4/2344/factors/漲",
         "corrected": false
@@ -140,7 +136,6 @@
       "expected_status": "supports",
       "expected_page_groups": [],
       "source_type": "press_release",
-      "retrieval_status": "source_not_on_hand",
       "provenance": {
         "source_ref": "10/3711/factors/轉",
         "corrected": true
@@ -167,7 +162,6 @@
         ]
       ],
       "source_type": "press_release",
-      "retrieval_status": "source_not_on_hand",
       "provenance": {
         "source_ref": "15/6472/factors/轉",
         "corrected": false
@@ -194,7 +188,6 @@
         ]
       ],
       "source_type": "press_release",
-      "retrieval_status": "source_not_on_hand",
       "provenance": {
         "source_ref": "15/6472/factors/缺",
         "corrected": false
@@ -210,7 +203,6 @@
       "expected_status": "supports",
       "expected_page_groups": [],
       "source_type": "mops_announcement",
-      "retrieval_status": "source_not_on_hand",
       "provenance": {
         "source_ref": "15/6446/factors/轉",
         "corrected": false
@@ -233,7 +225,6 @@
         ]
       ],
       "source_type": "deck",
-      "retrieval_status": "in_corpus",
       "provenance": {
         "source_ref": "19/1303/catalyst",
         "corrected": false
@@ -260,7 +251,6 @@
         ]
       ],
       "source_type": "deck",
-      "retrieval_status": "in_corpus",
       "provenance": {
         "source_ref": "1/3231/factors/轉",
         "corrected": false
@@ -287,7 +277,6 @@
         ]
       ],
       "source_type": "deck",
-      "retrieval_status": "in_corpus",
       "provenance": {
         "source_ref": "4/2337/factors/缺",
         "corrected": false
@@ -314,7 +303,6 @@
         ]
       ],
       "source_type": "deck",
-      "retrieval_status": "in_corpus",
       "provenance": {
         "source_ref": "9/1560/factors/轉",
         "corrected": true
@@ -341,7 +329,6 @@
         ]
       ],
       "source_type": "deck",
-      "retrieval_status": "in_corpus",
       "provenance": {
         "source_ref": "7/3661/factors/轉",
         "corrected": false
@@ -357,7 +344,6 @@
       "expected_status": "supports",
       "expected_page_groups": [],
       "source_type": "press_release",
-      "retrieval_status": "source_not_on_hand",
       "provenance": {
         "source_ref": "7/3443/factors/轉",
         "corrected": true
@@ -380,7 +366,6 @@
         ]
       ],
       "source_type": "deck",
-      "retrieval_status": "in_corpus",
       "provenance": {
         "source_ref": "9/8028/factors/轉",
         "corrected": false
@@ -396,12 +381,11 @@
       "expected_status": "supports",
       "expected_page_groups": [],
       "source_type": "press_release",
-      "retrieval_status": "source_not_on_hand",
       "provenance": {
         "source_ref": "10/3711/catalyst",
         "corrected": true
       }
     }
   ],
-  "key_id": "00da6fc9c9803b76e703fe44e200d4953edac139081ef9325965b012b0e260f9"
+  "key_id": "509adb5202e5dade80f88882cbd355b6ebd8fb78e640be991c3ca4ed343df23f"
 }

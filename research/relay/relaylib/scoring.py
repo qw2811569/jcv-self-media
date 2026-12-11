@@ -35,11 +35,11 @@ DETAIL_SCHEMA = "relay-quiz-detail/v1"
 COMPARE_SCHEMA = "relay-quiz-compare/v1"
 
 FIELDS = ("轉", "缺", "漲", "財", "催化", "估值", "估值.EPS")
+SEARCHABLE_FIELDS = ("轉", "缺", "漲", "財", "催化")
 SETS = ("new", "regression")
 KINDS = ("stated", "not_stated")
 STATUSES = ("supports", "weakens", "unknown")
 SOURCE_TYPES = ("deck", "press_release", "mops_announcement", "financial_report", "other")
-RETRIEVAL_STATUSES = ("in_corpus", "source_not_on_hand")
 FALLBACK_REASONS = ("image_ocr_disagreement",)
 SEARCH_STATUSES = ("ok", "no_match", "no_document")
 
@@ -314,7 +314,6 @@ def validate_key(doc):
                 "expected_status",
                 "expected_page_groups",
                 "source_type",
-                "retrieval_status",
             ),
             ("provenance",),
             extra_code="key_extra_field",
@@ -336,8 +335,6 @@ def validate_key(doc):
             raise RelayError("key_status")
         if case["source_type"] not in SOURCE_TYPES:
             raise RelayError("key_source_type")
-        if case["retrieval_status"] not in RETRIEVAL_STATUSES:
-            raise RelayError("key_retrieval_status")
 
         _validate_page_groups(case["expected_page_groups"])
 
@@ -347,12 +344,7 @@ def validate_key(doc):
         else:
             if case["expected_status"] not in ("supports", "weakens"):
                 raise RelayError("key_case_inconsistent")
-
-        if case["source_type"] != "deck" and case["retrieval_status"] != "source_not_on_hand":
-            raise RelayError("key_non_deck_in_corpus")
-
-        if case["kind"] == "stated" and case["retrieval_status"] == "in_corpus":
-            if not case["expected_page_groups"]:
+            if case["source_type"] == "deck" and not case["expected_page_groups"]:
                 raise RelayError("key_missing_expected_pages")
 
         if "provenance" in case:
@@ -470,8 +462,13 @@ def validate_answers(doc, key_doc, questions_doc=None):
                 raise RelayError("answer_fallback_reason")
             if ans["status"] != "unknown":
                 raise RelayError("answer_fallback_status_mismatch")
-        if not _is_hex64(ans["search_output_sha256"]):
-            raise RelayError("answer_search_sha256")
+        s_sha = ans["search_output_sha256"]
+        if cases_by_id[cid]["field"] in SEARCHABLE_FIELDS:
+            if not _is_hex64(s_sha):
+                raise RelayError("answer_search_sha256")
+        else:
+            if s_sha is not None and not _is_hex64(s_sha):
+                raise RelayError("answer_search_sha256")
         if not isinstance(ans["citations"], list):
             raise RelayError("answer_citations")
         for cit in ans["citations"]:
@@ -498,11 +495,9 @@ def validate_answers(doc, key_doc, questions_doc=None):
                 raise RelayError("answer_quote_check_inconsistent")
 
 
-def _load_doc_manifest(path):
-    if path is None:
-        return {}
-    raw = read_strict_json(path)
-    if not isinstance(raw, dict):
+def normalize_doc_manifest(raw):
+    """驗證並正規化 doc_id -> original_sha256 對照表（允許空物件 {}）。"""
+    if not isinstance(raw, dict) or not well_formed(raw):
         raise RelayError("doc_manifest_invalid")
     mapping = {}
     for doc_id, val in raw.items():
@@ -515,6 +510,13 @@ def _load_doc_manifest(path):
         else:
             raise RelayError("doc_manifest_invalid")
     return mapping
+
+
+def load_doc_manifest(path):
+    """唯讀載入 doc_id -> original_sha256 對照表。"""
+    if path is None:
+        raise RelayError("doc_manifest_required")
+    return normalize_doc_manifest(read_strict_json(path))
 
 
 def _parse_single_search_output(raw, case, expected_index_sha, expected_search_sha, doc_manifest):
@@ -573,9 +575,14 @@ def _parse_single_search_output(raw, case, expected_index_sha, expected_search_s
             raise RelayError("search_doc_date")
         if doc_date > case["cutoff"]:
             raise RelayError("search_future_doc")
+        doc_id = row.get("doc_id")
         orig_sha = row.get("original_sha256")
-        if orig_sha is None:
-            doc_id = row.get("doc_id")
+        if orig_sha is not None:
+            if not _is_hex64(orig_sha):
+                raise RelayError("search_missing_original_sha256")
+            if isinstance(doc_id, str) and doc_id in doc_manifest and doc_manifest[doc_id] != orig_sha:
+                raise RelayError("search_manifest_mismatch")
+        else:
             if isinstance(doc_id, str):
                 orig_sha = doc_manifest.get(doc_id)
         if not _is_hex64(orig_sha):
@@ -597,10 +604,15 @@ def _parse_single_search_output(raw, case, expected_index_sha, expected_search_s
     }
 
 
-def load_search_outputs(path, key_doc, answer_doc=None, doc_manifest_path=None):
-    """載入並驗證檢索輸出（支援 relay-quiz-search-bundle/v1 單檔或 <case_id>.json 資料夾）。"""
+def load_search_outputs(path, key_doc, answer_doc=None, doc_manifest_path=None, doc_manifest=None):
+    """載入並驗證檢索輸出（必須提供 doc_manifest；支援 bundle 單檔或 <case_id>.json 資料夾）。"""
     validate_key(key_doc)
-    doc_manifest = _load_doc_manifest(doc_manifest_path)
+    if answer_doc is not None:
+        validate_answers(answer_doc, key_doc)
+    if doc_manifest_path is None and doc_manifest is None:
+        raise RelayError("doc_manifest_required")
+    manifest = load_doc_manifest(doc_manifest_path) if doc_manifest_path is not None else normalize_doc_manifest(doc_manifest)
+
     cases_by_id = {c["case_id"]: c for c in key_doc["cases"]}
     ans_by_id = {a["case_id"]: a for a in answer_doc["answers"]} if answer_doc is not None else {}
     expected_by_cutoff = {}
@@ -667,7 +679,7 @@ def load_search_outputs(path, key_doc, answer_doc=None, doc_manifest_path=None):
         else:
             expected_index_sha = expected_by_cutoff.get(case["cutoff"])
         parsed_one = _parse_single_search_output(
-            raw, case, expected_index_sha, expected_search_sha, doc_manifest
+            raw, case, expected_index_sha, expected_search_sha, manifest
         )
         c_cutoff = case["cutoff"]
         idx_sha = parsed_one["index_sha256"]
@@ -700,6 +712,7 @@ def validate_thresholds(doc):
         "max_verbatim_fail_rate",
         "max_status_mismatch_rate",
         "max_image_ocr_fallback_rate",
+        "max_source_not_on_hand_rate",
     }
     count_keys = {
         "max_retrieval_miss_count",
@@ -708,6 +721,7 @@ def validate_thresholds(doc):
         "max_verbatim_fail_count",
         "max_status_mismatch_count",
         "max_image_ocr_fallback_count",
+        "max_source_not_on_hand_count",
         "max_missing_submissions_count",
     }
     allowed_set_keys = rate_keys | count_keys | {"min_cases"}
@@ -854,6 +868,8 @@ def write_private_json(private_dir, filename, payload):
             if os.path.lexists(str(target)) and stat.S_ISLNK(os.lstat(str(target)).st_mode):
                 raise RelayError("private_file_symlink") from None
             raise RelayError("private_file_exists") from None
+        except OSError:
+            raise RelayError("private_link_unsupported") from None
     finally:
         with contextlib.suppress(OSError):
             os.unlink(temp_name)
@@ -926,20 +942,56 @@ def _case_answer_hit(case, ans, citations):
     return matches_any_group(case["expected_page_groups"], verified_pages)
 
 
-def _score_single_set(cases, ans_by_id, search_outputs, top_k, eligible_only=False):
+def _is_case_on_hand(case, available_shas, *, for_retrieval=False):
+    """依對照表之原件 SHA-256 判斷該題是否原件在手上：任一等價頁組的所有原件皆在對照表內即為 True。"""
+    if not case["expected_page_groups"]:
+        return False
+    if for_retrieval and case["source_type"] != "deck":
+        return False
+    if available_shas is None:
+        return True
+    return any(
+        all(ref["original_sha256"] in available_shas for ref in grp)
+        for grp in case["expected_page_groups"]
+    )
+
+
+def _collect_index_by_cutoff(key_doc, answer_doc, search_outputs=None):
+    cases_by_id = {c["case_id"]: c for c in key_doc["cases"]}
+    by_cutoff = {answer_doc["cutoff"]: answer_doc["index_sha256"]}
+    for ans in answer_doc["answers"]:
+        c_cutoff = cases_by_id[ans["case_id"]]["cutoff"]
+        eff_idx = ans.get("index_sha256") or answer_doc["index_sha256"]
+        if c_cutoff in by_cutoff and by_cutoff[c_cutoff] != eff_idx:
+            raise RelayError("index_fingerprint_mismatch")
+        by_cutoff[c_cutoff] = eff_idx
+    if search_outputs is not None:
+        for cid, sout in search_outputs.items():
+            c_cutoff = cases_by_id[cid]["cutoff"]
+            idx_sha = sout["index_sha256"]
+            if c_cutoff in by_cutoff and by_cutoff[c_cutoff] != idx_sha:
+                raise RelayError("index_fingerprint_mismatch")
+            by_cutoff[c_cutoff] = idx_sha
+    return {k: by_cutoff[k] for k in sorted(by_cutoff)}
+
+
+def _score_single_set(cases, ans_by_id, search_outputs, top_k, eligible_only=False, available_shas=None):
     total_cases = len(cases)
     stated_cases = [c for c in cases if c["kind"] == "stated"]
     not_stated_cases = [c for c in cases if c["kind"] == "not_stated"]
+    manifest_provided = available_shas is not None
 
     missing_submissions = 0
     image_ocr_fallback_count = 0
     stated_ocr_fallback_count = 0
     retrieval_eligible = 0
     retrieval_excluded_not_on_hand = 0
+    retrieval_excluded_unsupported_field = 0
     retrieval_miss_count = 0
     missing_search_submissions = 0
     ineligible_hit_count = 0
     answer_eligible = 0
+    answer_excluded_not_on_hand = 0
     answer_excluded_no_expected_pages = 0
     answer_miss_count = 0
     status_mismatch_count = 0
@@ -972,12 +1024,23 @@ def _score_single_set(cases, ans_by_id, search_outputs, top_k, eligible_only=Fal
         if case_verbatim_fails > 0:
             cases_with_verbatim_fail += 1
 
+        retrieval_on_hand = (
+            case["field"] in SEARCHABLE_FIELDS
+            and _is_case_on_hand(case, available_shas, for_retrieval=True)
+        )
+        answer_on_hand = _is_case_on_hand(case, available_shas, for_retrieval=False)
+
         retrieval_outcome = "not_evaluated"
-        if case["kind"] == "stated" and search_outputs is not None:
-            if case["retrieval_status"] == "source_not_on_hand":
+        if case["kind"] == "stated":
+            if case["field"] not in SEARCHABLE_FIELDS:
+                retrieval_excluded_unsupported_field += 1
+                if search_outputs is not None:
+                    retrieval_outcome = "excluded_unsupported_search_field"
+            elif not retrieval_on_hand:
                 retrieval_excluded_not_on_hand += 1
-                retrieval_outcome = "excluded_source_not_on_hand"
-            else:
+                if search_outputs is not None:
+                    retrieval_outcome = "excluded_source_not_on_hand"
+            elif search_outputs is not None:
                 retrieval_eligible += 1
                 sout = search_outputs.get(cid)
                 if sout is None:
@@ -985,7 +1048,7 @@ def _score_single_set(cases, ans_by_id, search_outputs, top_k, eligible_only=Fal
                     retrieval_miss_count += 1
                     retrieval_outcome = "miss_missing_search"
                 else:
-                    if sout["query_limit"] is not None and sout["query_limit"] < top_k:
+                    if sout["query_limit"] < top_k:
                         raise RelayError("search_limit_lt_top_k")
                     rows_top_k = [r for r in sout["results"] if r["rank"] <= top_k]
                     all_pages = {(r["original_sha256"], r["page_number"]) for r in rows_top_k}
@@ -1013,8 +1076,20 @@ def _score_single_set(cases, ans_by_id, search_outputs, top_k, eligible_only=Fal
             if is_ocr_fallback:
                 answer_outcome = "excluded_image_ocr_disagreement"
             elif not case["expected_page_groups"]:
-                answer_excluded_no_expected_pages += 1
-                answer_outcome = "excluded_no_expected_pages"
+                if manifest_provided:
+                    answer_excluded_not_on_hand += 1
+                    answer_outcome = "excluded_source_not_on_hand"
+                else:
+                    answer_excluded_no_expected_pages += 1
+                    answer_outcome = "excluded_no_expected_pages"
+                if submitted and ans["status"] != "unknown":
+                    status_mismatch_denom += 1
+                    status_match = ans["status"] == case["expected_status"]
+                    if not status_match:
+                        status_mismatch_count += 1
+            elif manifest_provided and not answer_on_hand:
+                answer_excluded_not_on_hand += 1
+                answer_outcome = "excluded_source_not_on_hand"
                 if submitted and ans["status"] != "unknown":
                     status_mismatch_denom += 1
                     status_match = ans["status"] == case["expected_status"]
@@ -1057,7 +1132,8 @@ def _score_single_set(cases, ans_by_id, search_outputs, top_k, eligible_only=Fal
             "set": case["set"],
             "kind": case["kind"],
             "source_type": case["source_type"],
-            "retrieval_status": case["retrieval_status"],
+            "retrieval_on_hand": retrieval_on_hand if manifest_provided else None,
+            "answer_on_hand": answer_on_hand if manifest_provided else None,
             "expected_status": case["expected_status"],
             "expected_page_groups": case["expected_page_groups"],
             "submitted": submitted,
@@ -1079,6 +1155,7 @@ def _score_single_set(cases, ans_by_id, search_outputs, top_k, eligible_only=Fal
             "eligible_only": eligible_only,
             "ineligible_hit_count": ineligible_hit_count,
             "excluded_source_not_on_hand": retrieval_excluded_not_on_hand,
+            "excluded_unsupported_field": retrieval_excluded_unsupported_field,
             "missing_search_submissions": missing_search_submissions,
         })
     else:
@@ -1086,14 +1163,14 @@ def _score_single_set(cases, ans_by_id, search_outputs, top_k, eligible_only=Fal
             "evaluated": False,
             "top_k": top_k,
             "eligible_only": eligible_only,
-            "excluded_source_not_on_hand": sum(
-                1 for c in stated_cases if c["retrieval_status"] == "source_not_on_hand"
-            ),
+            "excluded_source_not_on_hand": retrieval_excluded_not_on_hand,
+            "excluded_unsupported_field": retrieval_excluded_unsupported_field,
             "note": "未提供檢索輸出，不計檢索漏找率",
         }
 
     answer_metric = make_metric(answer_miss_count, answer_eligible, unit="題")
     answer_metric["excluded_image_ocr_disagreement"] = stated_ocr_fallback_count
+    answer_metric["excluded_source_not_on_hand"] = answer_excluded_not_on_hand
     answer_metric["excluded_no_expected_pages"] = answer_excluded_no_expected_pages
 
     forced_metric = make_metric(forced_answer_count, len(not_stated_cases), unit="題")
@@ -1101,14 +1178,49 @@ def _score_single_set(cases, ans_by_id, search_outputs, top_k, eligible_only=Fal
     cases_verbatim_metric = make_metric(cases_with_verbatim_fail, total_cases - missing_submissions, unit="題")
     ocr_fallback_metric = make_metric(image_ocr_fallback_count, total_cases, unit="題")
     ocr_fallback_metric["stated_count"] = stated_ocr_fallback_count
+    stated_not_on_hand_count = sum(
+        1 for c in stated_cases
+        if not _is_case_on_hand(c, available_shas, for_retrieval=(c["field"] in SEARCHABLE_FIELDS))
+    )
+    source_not_on_hand_metric = make_metric(stated_not_on_hand_count, len(stated_cases), unit="題")
     missing_metric = make_metric(missing_submissions, total_cases, unit="題")
     status_mismatch_metric = make_metric(status_mismatch_count, status_mismatch_denom, unit="題")
+
+    stated_on_hand_retrieval = sum(
+        1 for c in stated_cases if c["field"] in SEARCHABLE_FIELDS and _is_case_on_hand(c, available_shas, for_retrieval=True)
+    )
+    stated_on_hand_answer = sum(
+        1 for c in stated_cases if _is_case_on_hand(c, available_shas, for_retrieval=False)
+    )
+    warn_parts = []
+    if retrieval_excluded_not_on_hand > 0:
+        warn_parts.append(f"檢索排除「原件不在手上」{retrieval_excluded_not_on_hand} 題")
+    if retrieval_excluded_unsupported_field > 0:
+        warn_parts.append(f"檢索排除不支援欄位 {retrieval_excluded_unsupported_field} 題")
+    if answer_excluded_not_on_hand > 0:
+        warn_parts.append(f"作答排除「原件不在手上」{answer_excluded_not_on_hand} 題")
+    if answer_excluded_no_expected_pages > 0:
+        warn_parts.append(f"作答排除無頁碼非簡報 {answer_excluded_no_expected_pages} 題")
+
+    corpus_coverage = {
+        "manifest_provided": manifest_provided,
+        "stated_total": len(stated_cases),
+        "stated_on_hand_for_retrieval": stated_on_hand_retrieval if manifest_provided else None,
+        "stated_on_hand_for_answer": stated_on_hand_answer if manifest_provided else None,
+        "excluded_retrieval_source_not_on_hand": retrieval_excluded_not_on_hand,
+        "excluded_retrieval_unsupported_field": retrieval_excluded_unsupported_field,
+        "excluded_answer_source_not_on_hand": answer_excluded_not_on_hand,
+        "excluded_answer_no_expected_pages": answer_excluded_no_expected_pages,
+        "warning": ("；".join(warn_parts) + "（已從對應分母排除，不可將排除視為命中）") if warn_parts else None,
+    }
 
     summary_set = {
         "total_cases": total_cases,
         "stated_cases": len(stated_cases),
         "not_stated_cases": len(not_stated_cases),
         "submitted_cases": total_cases - missing_submissions,
+        "corpus_coverage": corpus_coverage,
+        "source_not_on_hand": source_not_on_hand_metric,
         "retrieval_miss": retrieval_metric,
         "answer_miss": answer_metric,
         "forced_answer": forced_metric,
@@ -1134,6 +1246,7 @@ def _evaluate_thresholds(sets_summary, thresholds_doc):
         "max_verbatim_fail_rate": "verbatim_fail",
         "max_status_mismatch_rate": "status_mismatch",
         "max_image_ocr_fallback_rate": "image_ocr_fallback",
+        "max_source_not_on_hand_rate": "source_not_on_hand",
     }
     metric_count_map = {
         "max_retrieval_miss_count": "retrieval_miss",
@@ -1142,6 +1255,7 @@ def _evaluate_thresholds(sets_summary, thresholds_doc):
         "max_verbatim_fail_count": "verbatim_fail",
         "max_status_mismatch_count": "status_mismatch",
         "max_image_ocr_fallback_count": "image_ocr_fallback",
+        "max_source_not_on_hand_count": "source_not_on_hand",
         "max_missing_submissions_count": "missing_submissions",
     }
 
@@ -1232,6 +1346,7 @@ def score_quiz(
     *,
     questions_doc=None,
     search_outputs=None,
+    doc_manifest=None,
     top_k=5,
     eligible_only=False,
     thresholds_doc=None,
@@ -1248,16 +1363,31 @@ def score_quiz(
     validate_answers(answer_doc, key_doc, questions_doc)
     _check_search_limits(search_outputs, top_k)
 
+    if search_outputs is not None and doc_manifest is None:
+        raise RelayError("doc_manifest_required")
+    manifest = normalize_doc_manifest(doc_manifest) if doc_manifest is not None else None
+    available_shas = set(manifest.values()) if manifest is not None else None
+    manifest_sha = jsjson.fingerprint(manifest) if manifest is not None else None
+    index_by_cutoff = _collect_index_by_cutoff(key_doc, answer_doc, search_outputs)
+
     ans_by_id = {a["case_id"]: a for a in answer_doc["answers"]}
     sets_summary = {}
     all_details = []
+    exclusion_warnings = []
     for set_name in SETS:
         subset = [c for c in key_doc["cases"] if c["set"] == set_name]
         s_summary, s_details = _score_single_set(
-            subset, ans_by_id, search_outputs, top_k, eligible_only=eligible_only
+            subset,
+            ans_by_id,
+            search_outputs,
+            top_k,
+            eligible_only=eligible_only,
+            available_shas=available_shas,
         )
         sets_summary[set_name] = s_summary
         all_details.extend(s_details)
+        if s_summary["corpus_coverage"]["warning"]:
+            exclusion_warnings.append(f"{set_name}: {s_summary['corpus_coverage']['warning']}")
 
     thresholds_meta, verdict, checks = _evaluate_thresholds(sets_summary, thresholds_doc)
 
@@ -1272,10 +1402,14 @@ def score_quiz(
         },
         "prompt_version": answer_doc["prompt_version"],
         "index_sha256": answer_doc["index_sha256"],
+        "index_sha256_by_cutoff": index_by_cutoff,
+        "doc_manifest_sha256": manifest_sha,
+        "manifest_doc_count": len(manifest) if manifest is not None else None,
         "top_k": top_k,
         "eligible_only": eligible_only,
         "composite_score": None,
         "sets_combined": False,
+        "exclusion_warnings": exclusion_warnings,
         "sets": sets_summary,
         "thresholds": thresholds_meta,
         "threshold_verdict": verdict,
@@ -1287,6 +1421,7 @@ def score_quiz(
         run_sig = jsjson.fingerprint({
             "answer_fp": jsjson.fingerprint(answer_doc),
             "search_fp": jsjson.fingerprint(search_outputs) if search_outputs is not None else None,
+            "doc_manifest_sha256": manifest_sha,
             "top_k": top_k,
             "eligible_only": eligible_only,
             "thresholds": thresholds_doc,
@@ -1300,6 +1435,8 @@ def score_quiz(
             "model": summary["model"],
             "prompt_version": summary["prompt_version"],
             "index_sha256": summary["index_sha256"],
+            "index_sha256_by_cutoff": index_by_cutoff,
+            "doc_manifest_sha256": manifest_sha,
             "summary_sets": sets_summary,
             "thresholds": thresholds_meta,
             "threshold_verdict": verdict,
@@ -1335,6 +1472,7 @@ def compare_runs(
     questions_doc=None,
     baseline_search_outputs=None,
     candidate_search_outputs=None,
+    doc_manifest=None,
     top_k=5,
     eligible_only=False,
 ):
@@ -1350,6 +1488,12 @@ def compare_runs(
     _check_search_limits(baseline_search_outputs, top_k)
     _check_search_limits(candidate_search_outputs, top_k)
 
+    if (baseline_search_outputs is not None or candidate_search_outputs is not None) and doc_manifest is None:
+        raise RelayError("doc_manifest_required")
+    manifest = normalize_doc_manifest(doc_manifest) if doc_manifest is not None else None
+    available_shas = set(manifest.values()) if manifest is not None else None
+    manifest_sha = jsjson.fingerprint(manifest) if manifest is not None else None
+
     if baseline_answer_doc["key_id"] != candidate_answer_doc["key_id"]:
         raise RelayError("compare_different_quiz")
     if baseline_answer_doc["cutoff"] != candidate_answer_doc["cutoff"]:
@@ -1359,6 +1503,7 @@ def compare_runs(
     cand_by_id = {a["case_id"]: a for a in candidate_answer_doc["answers"]}
 
     sets_out = {}
+    exclusion_warnings = []
     for set_name in SETS:
         subset = [c for c in key_doc["cases"] if c["set"] == set_name]
         subset_ids = {c["case_id"] for c in subset}
@@ -1369,11 +1514,14 @@ def compare_runs(
 
         n_submitted = len(base_ids)
         base_summary, _ = _score_single_set(
-            subset, base_by_id, baseline_search_outputs, top_k, eligible_only=eligible_only
+            subset, base_by_id, baseline_search_outputs, top_k, eligible_only=eligible_only, available_shas=available_shas
         )
         cand_summary, _ = _score_single_set(
-            subset, cand_by_id, candidate_search_outputs, top_k, eligible_only=eligible_only
+            subset, cand_by_id, candidate_search_outputs, top_k, eligible_only=eligible_only, available_shas=available_shas
         )
+        set_warn = base_summary["corpus_coverage"]["warning"] or cand_summary["corpus_coverage"]["warning"]
+        if set_warn:
+            exclusion_warnings.append(f"{set_name}: {set_warn}")
 
         if n_submitted < 30:
             sets_out[set_name] = {
@@ -1413,7 +1561,7 @@ def compare_runs(
                     "reason": "metric_denominator_under_30",
                 }
 
-        # 作答漏找僅在兩邊皆非圖片辨識退回且具備期望頁組的相同 stated 題交集 >= 30 題時比較。
+        # 作答漏找僅在兩邊皆非圖片辨識退回且具備在手期望頁組的相同 stated 題交集 >= 30 題時比較。
         shared_answer_items = []
         excluded_by_either_ocr = 0
         shared_status_items = []
@@ -1427,7 +1575,9 @@ def compare_runs(
             if b_ocr or c_ocr:
                 excluded_by_either_ocr += 1
                 continue
-            if case["expected_page_groups"]:
+            if case["expected_page_groups"] and (
+                available_shas is None or _is_case_on_hand(case, available_shas, for_retrieval=False)
+            ):
                 shared_answer_items.append((case, b_ans, c_ans))
             if b_ans is not None and c_ans is not None and b_ans["status"] != "unknown" and c_ans["status"] != "unknown":
                 shared_status_items.append((case, b_ans, c_ans))
@@ -1473,9 +1623,11 @@ def compare_runs(
     return {
         "schema": COMPARE_SCHEMA,
         "cutoff": key_doc["cutoff"],
+        "doc_manifest_sha256": manifest_sha,
         "top_k": top_k,
         "eligible_only": eligible_only,
         "sets_combined": False,
+        "exclusion_warnings": exclusion_warnings,
         "baseline_model": baseline_answer_doc["model"],
         "candidate_model": candidate_answer_doc["model"],
         "sets": sets_out,

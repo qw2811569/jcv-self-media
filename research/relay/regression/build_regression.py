@@ -80,24 +80,24 @@ def _opaque_case_id(seed_text):
 
 
 def _classify_rs55_source(record):
-    """依來源實際型態分類：簡報 PDF 標 deck/in_corpus，非簡報（新聞稿、重大訊息、英文財報新聞）標 source_not_on_hand。"""
+    """依來源實際型態分類（不在題庫寫死原件是否在手上，改於評分時依 --doc-manifest 動態判定）。"""
     url = record["original"]["url"]
     checks = record.get("sourceChecks", [])
     pdf_checks = [s for s in checks if s.get("representation") == "pdf"]
     if not pdf_checks:
         if "mopsov.twse.com.tw/mops/web/" in url:
-            return "mops_announcement", "source_not_on_hand", None
-        return "press_release", "source_not_on_hand", None
+            return "mops_announcement", None
+        return "press_release", None
 
     # 日月光催化欄雖然附了 Q3 簡報 PDF，但原件紀錄載明 Q3 簡報全份未提該產線，證據來自五月／八月英文新聞與部落格。
     if record["assertion_id"] == "10/3711/catalyst":
-        return "press_release", "source_not_on_hand", None
+        return "press_release", None
 
     # 保瑞 3Q26 financial-results 為季度財報新聞PDF，非公司法說簡報。
     if "financial-results" in url:
-        return "press_release", "source_not_on_hand", pdf_checks[0]["retrievedSha256"]
+        return "press_release", pdf_checks[0]["retrievedSha256"]
 
-    return "deck", "in_corpus", pdf_checks[0]["retrievedSha256"]
+    return "deck", pdf_checks[0]["retrievedSha256"]
 
 
 def _merge_equivalent_groups(primary_groups, secondary_groups):
@@ -123,7 +123,7 @@ def _build_rs55_raw():
     for idx, rec in enumerate(records):
         target = rec["target"]
         field = _FIELD_MAP[target["field"]]
-        source_type, retrieval_status, pdf_sha = _classify_rs55_source(rec)
+        source_type, pdf_sha = _classify_rs55_source(rec)
         pages = parse_pdf_pages(rec["original"]["locator"]) if pdf_sha else []
         if source_type == "deck" and not pages:
             raise RelayError("regression_rs55_missing_pages")
@@ -138,7 +138,6 @@ def _build_rs55_raw():
             "expected_status": "supports",
             "expected_page_groups": groups,
             "source_type": source_type,
-            "retrieval_status": retrieval_status,
             "provenance": {
                 "source_ref": rec["assertion_id"],
                 "corrected": rec["conclusion"] == "contradicted",
@@ -174,7 +173,6 @@ def _build_rs52_raw():
             "expected_status": expected_status,
             "expected_page_groups": [[{"original_sha256": pdf_sha, "page_number": p} for p in pages]],
             "source_type": "deck",
-            "retrieval_status": "in_corpus",
             "provenance": {
                 "source_ref": f"{row['directionId']}/{row['code']}/{row['field']}",
                 "corrected": False,
@@ -239,7 +237,7 @@ def build_both():
         {
             "source_path": "research/docs/imap/rotation/rs55/field-review.json",
             "source_sha256": rs55_sha,
-            "note": "RS-55 16 格公開覆核紀錄；有更正的 5 格依更正後定位，非簡報來源標 source_not_on_hand，1303 轉並納 RS-52 同欄等價簡報。僅供回歸防再犯。",
+            "note": "RS-55 16 格公開覆核紀錄；有更正的 5 格依更正後定位，題庫只留不變的 source_type（原件是否在手上依 --doc-manifest 動態判定），1303 轉並納 RS-52 同欄等價簡報。僅供回歸防再犯。",
         },
         rs55_cases,
     )

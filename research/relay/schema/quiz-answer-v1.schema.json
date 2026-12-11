@@ -52,7 +52,12 @@
               }
             }
           },
-          "search_output_sha256": {"$ref": "#/$defs/sha256"}
+          "search_output_sha256": {
+            "anyOf": [
+              {"$ref": "#/$defs/sha256"},
+              {"type": "null"}
+            ]
+          }
         }
       }
     }

@@ -52,7 +52,6 @@ def make_case(
     field="轉",
     cutoff=CUTOFF,
     source_type="deck",
-    retrieval_status="in_corpus",
 ):
     if expected_status is None:
         expected_status = "supports" if kind == "stated" else "unknown"
@@ -75,8 +74,22 @@ def make_case(
         "expected_status": expected_status,
         "expected_page_groups": groups,
         "source_type": source_type,
-        "retrieval_status": retrieval_status,
     }
+
+
+def make_manifest_for_key(key_doc, *, include_shas=None, exclude_shas=None):
+    """為測試產生涵蓋考題原件 SHA-256 的預設對照表。"""
+    manifest = {}
+    for case in key_doc["cases"]:
+        for grp in case["expected_page_groups"]:
+            for ref in grp:
+                sha = ref["original_sha256"]
+                if include_shas is not None and sha not in include_shas:
+                    continue
+                if exclude_shas is not None and sha in exclude_shas:
+                    continue
+                manifest[f"doc:{sha[:16]}"] = sha
+    return manifest
 
 
 def build_key(cases, *, cutoff=CUTOFF, salt=None):
@@ -206,11 +219,26 @@ class ScoringTests(unittest.TestCase):
         p.write_text(jsjson.pretty(obj), encoding="utf-8")
         return p
 
-    def _run_score_cli(self, key_doc, answer_doc, raw_search_outputs, *, questions_doc=None, thresholds_doc=None, top_k=5):
+    def _run_score_cli(
+        self,
+        key_doc,
+        answer_doc,
+        raw_search_outputs,
+        *,
+        questions_doc=None,
+        thresholds_doc=None,
+        doc_manifest=None,
+        omit_manifest=False,
+        top_k=5,
+    ):
         kp = self._write_json("key.json", key_doc)
         ap = self._write_json("answers.json", answer_doc)
         sp = self._write_json("search.json", make_search_bundle(key_doc, raw_search_outputs))
         args = ["score", "--key", str(kp), "--answers", str(ap), "--search", str(sp), "--top-k", str(top_k), "--private-dir", str(self.priv)]
+        if not omit_manifest:
+            manifest = make_manifest_for_key(key_doc) if doc_manifest is None else doc_manifest
+            mp = self._write_json("doc_manifest.json", manifest)
+            args.extend(["--doc-manifest", str(mp)])
         if questions_doc is not None:
             qp = self._write_json("questions.json", questions_doc)
             args.extend(["--questions", str(qp)])
@@ -234,13 +262,21 @@ class ScoringTests(unittest.TestCase):
         }
         ans_rows = [make_answer_row(c, raw_search[c["case_id"]]) for c in cases]
         ans_doc = make_answer_doc(key_doc, ans_rows)
+        manifest = make_manifest_for_key(key_doc)
         search_parsed = scoring.load_search_outputs(
             self._write_json("search.json", make_search_bundle(key_doc, raw_search)),
             key_doc,
             ans_doc,
+            doc_manifest=manifest,
         )
         summary, receipt = scoring.score_quiz(
-            key_doc, ans_doc, questions_doc=questions_doc, search_outputs=search_parsed, top_k=5, private_dir=self.priv
+            key_doc,
+            ans_doc,
+            questions_doc=questions_doc,
+            search_outputs=search_parsed,
+            doc_manifest=manifest,
+            top_k=5,
+            private_dir=self.priv,
         )
         self.assertIsNone(summary["composite_score"])
         self.assertFalse(summary["sets_combined"])
@@ -275,10 +311,14 @@ class ScoringTests(unittest.TestCase):
             make_answer_row(cases[1], raw_search[cases[1]["case_id"]], status="unknown", citations=[]),
             make_answer_row(cases[2], raw_search[cases[2]["case_id"]], status="supports", citations=[]),
         ])
+        manifest = make_manifest_for_key(key_doc)
         parsed = scoring.load_search_outputs(
-            self._write_json("s_wrong.json", make_search_bundle(key_doc, raw_search)), key_doc, wrong_ans
+            self._write_json("s_wrong.json", make_search_bundle(key_doc, raw_search)),
+            key_doc,
+            wrong_ans,
+            doc_manifest=manifest,
         )
-        summary, _ = scoring.score_quiz(key_doc, wrong_ans, search_outputs=parsed, top_k=5)
+        summary, _ = scoring.score_quiz(key_doc, wrong_ans, search_outputs=parsed, doc_manifest=manifest, top_k=5)
         self.assertEqual(summary["sets"]["new"]["retrieval_miss"]["count"], 2)
         self.assertEqual(summary["sets"]["new"]["retrieval_miss"]["denominator"], 2)
         self.assertEqual(summary["sets"]["new"]["answer_miss"]["count"], 2)
@@ -353,10 +393,14 @@ class ScoringTests(unittest.TestCase):
                 for i, c in enumerate(cases)
             ])
             ans_cand = make_answer_doc(key_doc, [make_answer_row(c, raw_search[c["case_id"]]) for c in cases])
+            manifest_n = make_manifest_for_key(key_doc)
             parsed = scoring.load_search_outputs(
-                self._write_json(f"s_{n}.json", make_search_bundle(key_doc, raw_search)), key_doc, ans_base
+                self._write_json(f"s_{n}.json", make_search_bundle(key_doc, raw_search)),
+                key_doc,
+                ans_base,
+                doc_manifest=manifest_n,
             )
-            summary, _ = scoring.score_quiz(key_doc, ans_base, search_outputs=parsed, top_k=5)
+            summary, _ = scoring.score_quiz(key_doc, ans_base, search_outputs=parsed, doc_manifest=manifest_n, top_k=5)
             metric = summary["sets"]["new"]["answer_miss"]
             self.assertEqual(metric["sample_tier"], expected_tier)
             self.assertEqual(metric["ratio_text"], f"{n} 題中 1 題")
@@ -388,6 +432,7 @@ class ScoringTests(unittest.TestCase):
             ],
         )
         key_doc = build_key([case])
+        manifest_eq = make_manifest_for_key(key_doc)
 
         # 引第一組就通過
         s_a = {case["case_id"]: make_search_output(case, [{"original_sha256": sha_a, "page_number": 2}])}
@@ -396,8 +441,10 @@ class ScoringTests(unittest.TestCase):
                 {"original_sha256": sha_a, "page_number": 2, "quote_check": {"ok": True, "code": "verbatim"}}
             ])
         ])
-        parsed_a = scoring.load_search_outputs(self._write_json("sa.json", make_search_bundle(key_doc, s_a)), key_doc, a_a)
-        sum_a, _ = scoring.score_quiz(key_doc, a_a, search_outputs=parsed_a, top_k=1)
+        parsed_a = scoring.load_search_outputs(
+            self._write_json("sa.json", make_search_bundle(key_doc, s_a)), key_doc, a_a, doc_manifest=manifest_eq
+        )
+        sum_a, _ = scoring.score_quiz(key_doc, a_a, search_outputs=parsed_a, doc_manifest=manifest_eq, top_k=1)
         self.assertEqual(sum_a["sets"]["new"]["retrieval_miss"]["count"], 0)
         self.assertEqual(sum_a["sets"]["new"]["answer_miss"]["count"], 0)
 
@@ -409,9 +456,12 @@ class ScoringTests(unittest.TestCase):
             ])
         ])
         parsed_bp = scoring.load_search_outputs(
-            self._write_json("sbp.json", make_search_bundle(key_doc, s_b_partial)), key_doc, a_b_partial
+            self._write_json("sbp.json", make_search_bundle(key_doc, s_b_partial)),
+            key_doc,
+            a_b_partial,
+            doc_manifest=manifest_eq,
         )
-        sum_bp, _ = scoring.score_quiz(key_doc, a_b_partial, search_outputs=parsed_bp, top_k=5)
+        sum_bp, _ = scoring.score_quiz(key_doc, a_b_partial, search_outputs=parsed_bp, doc_manifest=manifest_eq, top_k=5)
         self.assertEqual(sum_bp["sets"]["new"]["retrieval_miss"]["count"], 1)
         self.assertEqual(sum_bp["sets"]["new"]["answer_miss"]["count"], 1)
 
@@ -423,9 +473,12 @@ class ScoringTests(unittest.TestCase):
             ])
         ])
         parsed_ws = scoring.load_search_outputs(
-            self._write_json("sws.json", make_search_bundle(key_doc, s_wrong_sha)), key_doc, a_wrong_sha
+            self._write_json("sws.json", make_search_bundle(key_doc, s_wrong_sha)),
+            key_doc,
+            a_wrong_sha,
+            doc_manifest=manifest_eq,
         )
-        sum_ws, _ = scoring.score_quiz(key_doc, a_wrong_sha, search_outputs=parsed_ws, top_k=5)
+        sum_ws, _ = scoring.score_quiz(key_doc, a_wrong_sha, search_outputs=parsed_ws, doc_manifest=manifest_eq, top_k=5)
         self.assertEqual(sum_ws["sets"]["new"]["retrieval_miss"]["count"], 1)
         self.assertEqual(sum_ws["sets"]["new"]["answer_miss"]["count"], 1)
 
@@ -441,10 +494,13 @@ class ScoringTests(unittest.TestCase):
             ])
         ])
         parsed_r3 = scoring.load_search_outputs(
-            self._write_json("sr3.json", make_search_bundle(key_doc, s_rank3)), key_doc, a_rank3
+            self._write_json("sr3.json", make_search_bundle(key_doc, s_rank3)),
+            key_doc,
+            a_rank3,
+            doc_manifest=manifest_eq,
         )
-        sum_k3, _ = scoring.score_quiz(key_doc, a_rank3, search_outputs=parsed_r3, top_k=3)
-        sum_k2, _ = scoring.score_quiz(key_doc, a_rank3, search_outputs=parsed_r3, top_k=2)
+        sum_k3, _ = scoring.score_quiz(key_doc, a_rank3, search_outputs=parsed_r3, doc_manifest=manifest_eq, top_k=3)
+        sum_k2, _ = scoring.score_quiz(key_doc, a_rank3, search_outputs=parsed_r3, doc_manifest=manifest_eq, top_k=2)
         self.assertEqual(sum_k3["sets"]["new"]["retrieval_miss"]["count"], 0)
         self.assertEqual(sum_k2["sets"]["new"]["retrieval_miss"]["count"], 1)
 
@@ -697,13 +753,14 @@ class ScoringTests(unittest.TestCase):
         case = make_case(701, cutoff="2026-11-20", pages=[1])
         key_doc = build_key([case], cutoff="2026-11-20")
         q_doc = scoring.export_questions(key_doc, seed=2)
+        manifest_cut = make_manifest_for_key(key_doc)
 
         # 未來文件出現在檢索結果中 -> 拒絕
         future_search = make_search_output(case, case["expected_page_groups"][0], doc_date="2026-11-21")
         ans_doc = make_answer_doc(key_doc, [make_answer_row(case, future_search)])
         bundle_p = self._write_json("future_search.json", make_search_bundle(key_doc, {case["case_id"]: future_search}))
         with self.assertRaises(RelayError) as ctx:
-            scoring.load_search_outputs(bundle_p, key_doc, ans_doc)
+            scoring.load_search_outputs(bundle_p, key_doc, ans_doc, doc_manifest=manifest_cut)
         self.assertEqual(ctx.exception.code, "search_future_doc")
 
         # 檢索輸出指紋不符 -> 拒絕
@@ -718,13 +775,13 @@ class ScoringTests(unittest.TestCase):
         ])
         good_bundle_p = self._write_json("good_search.json", make_search_bundle(key_doc, {case["case_id"]: good_search}))
         with self.assertRaises(RelayError) as ctx:
-            scoring.load_search_outputs(good_bundle_p, key_doc, bad_fp_ans)
+            scoring.load_search_outputs(good_bundle_p, key_doc, bad_fp_ans, doc_manifest=manifest_cut)
         self.assertEqual(ctx.exception.code, "search_fingerprint_mismatch")
 
         # 索引指紋不符 -> 拒絕
         wrong_idx_ans = make_answer_doc(key_doc, [make_answer_row(case, good_search)], index_sha=sha256(b"other-idx"))
         with self.assertRaises(RelayError) as ctx:
-            scoring.load_search_outputs(good_bundle_p, key_doc, wrong_idx_ans)
+            scoring.load_search_outputs(good_bundle_p, key_doc, wrong_idx_ans, doc_manifest=manifest_cut)
         self.assertEqual(ctx.exception.code, "index_fingerprint_mismatch")
 
         # Salt 太短（< 32 bytes）-> 拒絕
@@ -791,20 +848,43 @@ class ScoringTests(unittest.TestCase):
         # 更正後頁碼：2344 缺為 p.21, 29, 30（不是 24）；1560 轉為 p.9, 12（不是 13）
         self.assertEqual([r["page_number"] for r in by_ref55["4/2344/factors/缺"]["expected_page_groups"][0]], [21, 29, 30])
         self.assertEqual([r["page_number"] for r in by_ref55["9/1560/factors/轉"]["expected_page_groups"][0]], [9, 12])
-        # 非簡報來源標 source_not_on_hand，不進檢索分母
-        not_on_hand = [c for c in rs55_key["cases"] if c["retrieval_status"] == "source_not_on_hand"]
-        self.assertEqual(len(not_on_hand), 6)
+        # 題庫只保留不會變的 source_type，不寫死原件是否在手上
+        for c in rs55_key["cases"]:
+            self.assertNotIn("retrieval_status", c)
+        self.assertEqual(sum(1 for c in rs55_key["cases"] if c["source_type"] == "deck"), 10)
+        self.assertEqual(sum(1 for c in rs55_key["cases"] if c["source_type"] != "deck"), 6)
 
-        # 用空的檢索束跑 score，確認 6 筆非簡報被排除於檢索分母外
+        # 1) 全 10 筆簡報原件都在對照表時，檢索分母為 10，排除 6 筆非簡報（無頁碼）
         empty_ans_55 = make_answer_doc(rs55_key, [])
+        m55_all = make_manifest_for_key(rs55_key)
         empty_search_55 = scoring.load_search_outputs(
             self._write_json("rs55_s.json", make_search_bundle(rs55_key, {})),
             rs55_key,
             empty_ans_55,
+            doc_manifest=m55_all,
         )
-        sum55, _ = scoring.score_quiz(rs55_key, empty_ans_55, questions_doc=rs55_q, search_outputs=empty_search_55, top_k=5)
-        self.assertEqual(sum55["sets"]["regression"]["retrieval_miss"]["denominator"], 10)
-        self.assertEqual(sum55["sets"]["regression"]["retrieval_miss"]["excluded_source_not_on_hand"], 6)
+        sum55_all, _ = scoring.score_quiz(
+            rs55_key, empty_ans_55, questions_doc=rs55_q, search_outputs=empty_search_55, doc_manifest=m55_all, top_k=5
+        )
+        self.assertEqual(sum55_all["sets"]["regression"]["retrieval_miss"]["denominator"], 10)
+        self.assertEqual(sum55_all["sets"]["regression"]["retrieval_miss"]["excluded_source_not_on_hand"], 6)
+        self.assertEqual(sum55_all["sets"]["regression"]["answer_miss"]["denominator"], 12)
+
+        # 2) 若對照表只有 12/9 手上那 4 題簡報（1303 轉、1303 催化、3231 轉、3661 轉），分母動態降為 4、另列 12 題「原件不在手上」
+        on_hand_4_refs = ("19/1303/factors/轉", "19/1303/catalyst", "1/3231/factors/轉", "7/3661/factors/轉")
+        on_hand_4_shas = {
+            by_ref55[ref]["expected_page_groups"][0][0]["original_sha256"] for ref in on_hand_4_refs
+        }
+        m55_four = make_manifest_for_key(rs55_key, include_shas=on_hand_4_shas)
+        sum55_four, _ = scoring.score_quiz(
+            rs55_key, empty_ans_55, questions_doc=rs55_q, search_outputs=empty_search_55, doc_manifest=m55_four, top_k=5
+        )
+        self.assertEqual(sum55_four["sets"]["regression"]["retrieval_miss"]["denominator"], 4)
+        self.assertEqual(sum55_four["sets"]["regression"]["retrieval_miss"]["excluded_source_not_on_hand"], 12)
+        self.assertEqual(sum55_four["sets"]["regression"]["answer_miss"]["denominator"], 4)
+        self.assertEqual(sum55_four["sets"]["regression"]["answer_miss"]["excluded_source_not_on_hand"], 12)
+        self.assertEqual(sum55_four["sets"]["regression"]["source_not_on_hand"]["count"], 12)
+        self.assertTrue(sum55_four["sets"]["regression"]["corpus_coverage"]["warning"])
 
         rs52_key = scoring.read_strict_json(REGRESSION_DIR / "rs52-key.json")
         rs52_q = scoring.read_strict_json(REGRESSION_DIR / "rs52-questions.json")
@@ -813,8 +893,16 @@ class ScoringTests(unittest.TestCase):
         self.assertEqual(sum(1 for c in rs52_key["cases"] if c["expected_status"] == "supports"), 3)
         self.assertEqual(sum(1 for c in rs52_key["cases"] if c["expected_status"] == "weakens"), 2)
 
-        # RS-55 與 RS-52 重疊的 3 題（2344 缺、2344 漲、1303 轉）：單一 top-k=5 檢索與作答同時命中兩批
+        # RS-52 與 RS-55 重疊的 3 題（2344 缺、2344 漲、1303 轉）：單一 top-k=5 檢索與作答同時命中兩批
+        # 先確認 RS-52 用空對照表 {} 時，5 題（含 2 題估值）都計入 source_not_on_hand
+        empty_ans_52 = make_answer_doc(rs52_key, [])
+        sum52_empty_m, _ = scoring.score_quiz(rs52_key, empty_ans_52, questions_doc=rs52_q, doc_manifest={})
+        self.assertEqual(sum52_empty_m["sets"]["regression"]["source_not_on_hand"]["count"], 5)
+        self.assertEqual(sum52_empty_m["sets"]["regression"]["answer_miss"]["denominator"], 0)
+        self.assertEqual(sum52_empty_m["sets"]["regression"]["answer_miss"]["excluded_source_not_on_hand"], 5)
+
         by_ref52 = {c["provenance"]["source_ref"]: c for c in rs52_key["cases"]}
+        m52_all = make_manifest_for_key(rs52_key)
         self.assertEqual([r["page_number"] for r in by_ref52["4/2344/factors.缺"]["expected_page_groups"][0]], [21, 29, 30])
         shared_specs = [
             ("4/2344/factors/缺", "4/2344/factors.缺", [21, 29, 30]),
@@ -832,20 +920,31 @@ class ScoringTests(unittest.TestCase):
             ]
             s55 = {c55["case_id"]: make_search_output(c55, refs)}
             a55 = make_answer_doc(rs55_key, [make_answer_row(c55, s55[c55["case_id"]], status="supports", citations=cits)])
-            p55 = scoring.load_search_outputs(self._write_json(f"ov55_{c55['stock_code']}_{c55['field']}.json", make_search_bundle(rs55_key, s55)), rs55_key, a55)
-            out55, _ = scoring.score_quiz(rs55_key, a55, search_outputs=p55, top_k=5)
+            p55 = scoring.load_search_outputs(
+                self._write_json(f"ov55_{c55['stock_code']}_{c55['field']}.json", make_search_bundle(rs55_key, s55)),
+                rs55_key,
+                a55,
+                doc_manifest=m55_all,
+            )
+            out55, _ = scoring.score_quiz(rs55_key, a55, search_outputs=p55, doc_manifest=m55_all, top_k=5)
 
             s52 = {c52["case_id"]: make_search_output(c52, refs)}
             a52 = make_answer_doc(rs52_key, [make_answer_row(c52, s52[c52["case_id"]], status="supports", citations=cits)])
-            p52 = scoring.load_search_outputs(self._write_json(f"ov52_{c52['stock_code']}_{c52['field']}.json", make_search_bundle(rs52_key, s52)), rs52_key, a52)
-            out52, _ = scoring.score_quiz(rs52_key, a52, search_outputs=p52, top_k=5)
-            # 該題外其餘皆未交，因此確認該題在兩邊的 retrieval_miss 與 answer_miss 都不算漏找
+            p52 = scoring.load_search_outputs(
+                self._write_json(f"ov52_{c52['stock_code']}_{c52['field']}.json", make_search_bundle(rs52_key, s52)),
+                rs52_key,
+                a52,
+                doc_manifest=m52_all,
+            )
+            out52, _ = scoring.score_quiz(rs52_key, a52, search_outputs=p52, doc_manifest=m52_all, top_k=5)
+            # 該題外其餘皆未交；RS-52 含 2 題估值不進檢索分母（denominator=3），但全數進作答分母（denominator=5）
             self.assertEqual(out55["sets"]["regression"]["retrieval_miss"]["count"], 9)
             self.assertEqual(out55["sets"]["regression"]["retrieval_miss"]["denominator"], 10)
             self.assertEqual(out55["sets"]["regression"]["answer_miss"]["count"], 11)
             self.assertEqual(out55["sets"]["regression"]["answer_miss"]["denominator"], 12)
-            self.assertEqual(out52["sets"]["regression"]["retrieval_miss"]["count"], 4)
-            self.assertEqual(out52["sets"]["regression"]["retrieval_miss"]["denominator"], 5)
+            self.assertEqual(out52["sets"]["regression"]["retrieval_miss"]["count"], 2)
+            self.assertEqual(out52["sets"]["regression"]["retrieval_miss"]["denominator"], 3)
+            self.assertEqual(out52["sets"]["regression"]["retrieval_miss"]["excluded_unsupported_field"], 2)
             self.assertEqual(out52["sets"]["regression"]["answer_miss"]["count"], 4)
             self.assertEqual(out52["sets"]["regression"]["answer_miss"]["denominator"], 5)
 
@@ -897,7 +996,7 @@ class ScoringTests(unittest.TestCase):
         self.assertEqual(json.loads(proc_dir.stdout)["threshold_verdict"], "fail")
 
     def test_empty_expected_page_groups_excluded_from_answer_miss(self):
-        c_html = make_case(920, set_name="new", kind="stated", groups=[], source_type="press_release", retrieval_status="source_not_on_hand")
+        c_html = make_case(920, set_name="new", kind="stated", groups=[], source_type="press_release")
         c_deck = make_case(921, set_name="new", kind="stated", pages=[2])
         key_doc = build_key([c_html, c_deck])
         s_html = make_search_output(c_html, [])
@@ -914,6 +1013,11 @@ class ScoringTests(unittest.TestCase):
         self.assertEqual(ans_m["denominator"], 1)
         self.assertEqual(ans_m["count"], 0)
         self.assertEqual(ans_m["excluded_no_expected_pages"], 1)
+
+        manifest_deck = make_manifest_for_key(key_doc)
+        sum_with_m, _ = scoring.score_quiz(key_doc, ans_doc, doc_manifest=manifest_deck)
+        self.assertEqual(sum_with_m["sets"]["new"]["answer_miss"]["excluded_source_not_on_hand"], 1)
+        self.assertEqual(sum_with_m["sets"]["new"]["source_not_on_hand"]["count"], 1)
 
     def test_compare_asymmetric_ocr_intersection_and_verbatim_cases(self):
         cases = [make_case(1100 + i, set_name="new", kind="stated", pages=[1]) for i in range(40)]
@@ -959,22 +1063,33 @@ class ScoringTests(unittest.TestCase):
     def test_search_rank_limit_eligible_only_quote_consistency_and_no_overwrite(self):
         case = make_case(950, set_name="new", kind="stated", pages=[2])
         key_doc = build_key([case])
+        manifest_950 = make_manifest_for_key(key_doc)
 
         # 1. 重複 rank -> 拒收
         dup_rank_s = make_search_output(case, [case["expected_page_groups"][0][0], {"original_sha256": ALT_SHA, "page_number": 3}])
         dup_rank_s["results"][1]["rank"] = 1
         dup_ans = make_answer_doc(key_doc, [make_answer_row(case, dup_rank_s)])
         with self.assertRaises(RelayError) as ctx:
-            scoring.load_search_outputs(self._write_json("dup_rank.json", make_search_bundle(key_doc, {case["case_id"]: dup_rank_s})), key_doc, dup_ans)
+            scoring.load_search_outputs(
+                self._write_json("dup_rank.json", make_search_bundle(key_doc, {case["case_id"]: dup_rank_s})),
+                key_doc,
+                dup_ans,
+                doc_manifest=manifest_950,
+            )
         self.assertEqual(ctx.exception.code, "search_duplicate_rank")
 
         # 2. query.limit < top_k -> 拒收
         lim_s = make_search_output(case, case["expected_page_groups"][0])
         lim_s["query"]["limit"] = 3
         lim_ans = make_answer_doc(key_doc, [make_answer_row(case, lim_s)])
-        parsed_lim = scoring.load_search_outputs(self._write_json("lim_s.json", make_search_bundle(key_doc, {case["case_id"]: lim_s})), key_doc, lim_ans)
+        parsed_lim = scoring.load_search_outputs(
+            self._write_json("lim_s.json", make_search_bundle(key_doc, {case["case_id"]: lim_s})),
+            key_doc,
+            lim_ans,
+            doc_manifest=manifest_950,
+        )
         with self.assertRaises(RelayError) as ctx:
-            scoring.score_quiz(key_doc, lim_ans, search_outputs=parsed_lim, top_k=5)
+            scoring.score_quiz(key_doc, lim_ans, search_outputs=parsed_lim, doc_manifest=manifest_950, top_k=5)
         self.assertEqual(ctx.exception.code, "search_limit_lt_top_k")
 
         # 3. eligible_only=True 時排除 eligible=false / not_on_hand 頁
@@ -982,9 +1097,14 @@ class ScoringTests(unittest.TestCase):
         inelig_s["results"][0]["eligible"] = False
         inelig_s["results"][0]["original"] = "not_on_hand"
         inelig_ans = make_answer_doc(key_doc, [make_answer_row(case, inelig_s)])
-        parsed_inelig = scoring.load_search_outputs(self._write_json("inelig_s.json", make_search_bundle(key_doc, {case["case_id"]: inelig_s})), key_doc, inelig_ans)
-        sum_off, _ = scoring.score_quiz(key_doc, inelig_ans, search_outputs=parsed_inelig, top_k=5, eligible_only=False)
-        sum_on, _ = scoring.score_quiz(key_doc, inelig_ans, search_outputs=parsed_inelig, top_k=5, eligible_only=True)
+        parsed_inelig = scoring.load_search_outputs(
+            self._write_json("inelig_s.json", make_search_bundle(key_doc, {case["case_id"]: inelig_s})),
+            key_doc,
+            inelig_ans,
+            doc_manifest=manifest_950,
+        )
+        sum_off, _ = scoring.score_quiz(key_doc, inelig_ans, search_outputs=parsed_inelig, doc_manifest=manifest_950, top_k=5, eligible_only=False)
+        sum_on, _ = scoring.score_quiz(key_doc, inelig_ans, search_outputs=parsed_inelig, doc_manifest=manifest_950, top_k=5, eligible_only=True)
         self.assertEqual(sum_off["sets"]["new"]["retrieval_miss"]["count"], 0)
         self.assertEqual(sum_off["sets"]["new"]["retrieval_miss"]["ineligible_hit_count"], 1)
         self.assertEqual(sum_on["sets"]["new"]["retrieval_miss"]["count"], 1)
@@ -1008,9 +1128,12 @@ class ScoringTests(unittest.TestCase):
             self._write_json("good_s.json", make_search_bundle(key_doc, {case["case_id"]: good_s})),
             key_doc,
             good_a1,
+            doc_manifest=manifest_950,
         )
         _, r1 = scoring.score_quiz(key_doc, good_a1, private_dir=self.priv)
-        _, r1_with_s = scoring.score_quiz(key_doc, good_a1, search_outputs=parsed_good_s, private_dir=self.priv)
+        _, r1_with_s = scoring.score_quiz(
+            key_doc, good_a1, search_outputs=parsed_good_s, doc_manifest=manifest_950, private_dir=self.priv
+        )
         _, r2 = scoring.score_quiz(key_doc, good_a2, private_dir=self.priv)
         self.assertEqual(len({r1["path"], r1_with_s["path"], r2["path"]}), 3)
         with self.assertRaises(RelayError) as ctx:
@@ -1022,7 +1145,12 @@ class ScoringTests(unittest.TestCase):
         del no_lim_s["query"]["limit"]
         no_lim_ans = make_answer_doc(key_doc, [make_answer_row(case, no_lim_s)])
         with self.assertRaises(RelayError) as ctx:
-            scoring.load_search_outputs(self._write_json("no_lim.json", make_search_bundle(key_doc, {case["case_id"]: no_lim_s})), key_doc, no_lim_ans)
+            scoring.load_search_outputs(
+                self._write_json("no_lim.json", make_search_bundle(key_doc, {case["case_id"]: no_lim_s})),
+                key_doc,
+                no_lim_ans,
+                doc_manifest=manifest_950,
+            )
         self.assertEqual(ctx.exception.code, "search_query")
 
         ns_case = make_case(951, set_name="new", kind="not_stated")
@@ -1030,9 +1158,15 @@ class ScoringTests(unittest.TestCase):
         ns_s = make_search_output(ns_case, [])
         ns_s["query"]["limit"] = 2
         ns_ans = make_answer_doc(ns_key, [make_answer_row(ns_case, ns_s)])
-        parsed_ns = scoring.load_search_outputs(self._write_json("ns_lim.json", make_search_bundle(ns_key, {ns_case["case_id"]: ns_s})), ns_key, ns_ans)
+        ns_manifest = make_manifest_for_key(ns_key)
+        parsed_ns = scoring.load_search_outputs(
+            self._write_json("ns_lim.json", make_search_bundle(ns_key, {ns_case["case_id"]: ns_s})),
+            ns_key,
+            ns_ans,
+            doc_manifest=ns_manifest,
+        )
         with self.assertRaises(RelayError) as ctx:
-            scoring.score_quiz(ns_key, ns_ans, search_outputs=parsed_ns, top_k=5)
+            scoring.score_quiz(ns_key, ns_ans, search_outputs=parsed_ns, doc_manifest=ns_manifest, top_k=5)
         self.assertEqual(ctx.exception.code, "search_limit_lt_top_k")
 
     def test_mixed_cutoff_per_answer_index_sha256_and_compare_primary_metric_gate(self):
@@ -1050,6 +1184,7 @@ class ScoringTests(unittest.TestCase):
         row_late = make_answer_row(c_late, s_late)
         ans_doc = make_answer_doc(key_doc, [row_early, row_late], index_sha=idx_late)
 
+        manifest_mixed = make_manifest_for_key(key_doc)
         parsed = scoring.load_search_outputs(
             self._write_json("mixed_s.json", make_search_bundle(key_doc, {
                 c_early["case_id"]: s_early,
@@ -1057,10 +1192,19 @@ class ScoringTests(unittest.TestCase):
             })),
             key_doc,
             ans_doc,
+            doc_manifest=manifest_mixed,
         )
-        summary, _ = scoring.score_quiz(key_doc, ans_doc, search_outputs=parsed, top_k=5)
+        summary, _ = scoring.score_quiz(
+            key_doc, ans_doc, search_outputs=parsed, doc_manifest=manifest_mixed, top_k=5, private_dir=self.priv
+        )
         self.assertEqual(summary["sets"]["new"]["retrieval_miss"]["count"], 0)
         self.assertEqual(summary["sets"]["new"]["answer_miss"]["count"], 0)
+        # Minor 4：多截止日各自 index_sha256 出現在摘要與私有明細
+        self.assertEqual(summary["index_sha256_by_cutoff"], {"2026-11-20": idx_early, "2026-12-01": idx_late})
+        detail_files = list(self.priv.glob("*.json"))
+        self.assertEqual(len(detail_files), 1)
+        detail_doc = jsjson.loads(detail_files[0].read_bytes())
+        self.assertEqual(detail_doc["index_sha256_by_cutoff"], {"2026-11-20": idx_early, "2026-12-01": idx_late})
 
         # 同截止日卻出現不同 index_sha256 -> 拒收
         c_early_2 = make_case(1203, set_name="new", kind="stated", cutoff="2026-11-20", pages=[3])
@@ -1088,6 +1232,170 @@ class ScoringTests(unittest.TestCase):
         proc = run_cli("compare", "--key", str(kp), "--baseline-answers", str(ap), "--candidate-answers", str(ap))
         self.assertEqual(proc.returncode, 5)
         self.assertFalse(json.loads(proc.stdout)["sets"]["new"]["comparable"])
+
+    def test_dynamic_doc_manifest_exclusions_for_new_and_regression(self):
+        # 同一份題庫同時含 new 與 regression（每題不同原件 SHA，其中一題含兩組等價頁組）
+        sha_eq1 = doc_sha("dyn-eq1")
+        sha_eq2 = doc_sha("dyn-eq2")
+        c_new1 = make_case(1401, set_name="new", kind="stated", pages=[1])
+        c_new2 = make_case(1402, set_name="new", kind="stated", pages=[2])
+        c_new_eq = make_case(
+            1403,
+            set_name="new",
+            kind="stated",
+            groups=[
+                [{"original_sha256": sha_eq1, "page_number": 3}],
+                [{"original_sha256": sha_eq2, "page_number": 4}],
+            ],
+        )
+        c_reg1 = make_case(1404, set_name="regression", kind="stated", pages=[1])
+        c_reg2 = make_case(1405, set_name="regression", kind="stated", pages=[2])
+        cases = [c_new1, c_new2, c_new_eq, c_reg1, c_reg2]
+        key_doc = build_key(cases)
+
+        raw_search = {c["case_id"]: make_search_output(c, c["expected_page_groups"][0]) for c in cases}
+        ans_doc = make_answer_doc(key_doc, [make_answer_row(c, raw_search[c["case_id"]]) for c in cases])
+        bundle_p = self._write_json("dyn_search.json", make_search_bundle(key_doc, raw_search))
+
+        # 對照表 A：全部原件都在手上（含 c_new_eq 的第一組）
+        manifest_a = {
+            "d:new1": doc_sha(1401),
+            "d:new2": doc_sha(1402),
+            "d:eq1": sha_eq1,
+            "d:reg1": doc_sha(1404),
+            "d:reg2": doc_sha(1405),
+        }
+        parsed_a = scoring.load_search_outputs(bundle_p, key_doc, ans_doc, doc_manifest=manifest_a)
+        sum_a, _ = scoring.score_quiz(key_doc, ans_doc, search_outputs=parsed_a, doc_manifest=manifest_a, top_k=5)
+        self.assertEqual(sum_a["sets"]["new"]["retrieval_miss"]["denominator"], 3)
+        self.assertEqual(sum_a["sets"]["new"]["answer_miss"]["denominator"], 3)
+        self.assertEqual(sum_a["sets"]["regression"]["retrieval_miss"]["denominator"], 2)
+        self.assertEqual(sum_a["sets"]["regression"]["answer_miss"]["denominator"], 2)
+        self.assertEqual(sum_a["exclusion_warnings"], [])
+
+        # 對照表 B：少列 new2 與 reg2（並把 eq1 換成 eq2 驗證任一等價頁組在手上就算在手上）
+        manifest_b = {
+            "d:new1": doc_sha(1401),
+            "d:eq2": sha_eq2,
+            "d:reg1": doc_sha(1404),
+        }
+        parsed_b = scoring.load_search_outputs(bundle_p, key_doc, ans_doc, doc_manifest=manifest_b)
+        sum_b, _ = scoring.score_quiz(key_doc, ans_doc, search_outputs=parsed_b, doc_manifest=manifest_b, top_k=5)
+        self.assertEqual(sum_b["sets"]["new"]["retrieval_miss"]["denominator"], 2)
+        self.assertEqual(sum_b["sets"]["new"]["retrieval_miss"]["excluded_source_not_on_hand"], 1)
+        self.assertEqual(sum_b["sets"]["new"]["answer_miss"]["denominator"], 2)
+        self.assertEqual(sum_b["sets"]["new"]["answer_miss"]["excluded_source_not_on_hand"], 1)
+        self.assertEqual(sum_b["sets"]["new"]["source_not_on_hand"]["count"], 1)
+        self.assertEqual(sum_b["sets"]["regression"]["retrieval_miss"]["denominator"], 1)
+        self.assertEqual(sum_b["sets"]["regression"]["retrieval_miss"]["excluded_source_not_on_hand"], 1)
+        self.assertEqual(sum_b["sets"]["regression"]["answer_miss"]["denominator"], 1)
+        self.assertEqual(sum_b["sets"]["regression"]["answer_miss"]["excluded_source_not_on_hand"], 1)
+        self.assertEqual(len(sum_b["exclusion_warnings"]), 2)
+        self.assertTrue(any("new:" in w and "原件不在手上" in w for w in sum_b["exclusion_warnings"]))
+        self.assertTrue(any("regression:" in w and "原件不在手上" in w for w in sum_b["exclusion_warnings"]))
+
+        # 再從對照表 B 拿掉 eq2 -> new 的排除件數再增加（1 -> 2）
+        manifest_c = {"d:new1": doc_sha(1401), "d:reg1": doc_sha(1404)}
+        sum_c, _ = scoring.score_quiz(key_doc, ans_doc, search_outputs=parsed_b, doc_manifest=manifest_c, top_k=5)
+        self.assertEqual(sum_c["sets"]["new"]["retrieval_miss"]["denominator"], 1)
+        self.assertEqual(sum_c["sets"]["new"]["retrieval_miss"]["excluded_source_not_on_hand"], 2)
+        self.assertEqual(sum_c["sets"]["new"]["answer_miss"]["denominator"], 1)
+        self.assertEqual(sum_c["sets"]["new"]["answer_miss"]["excluded_source_not_on_hand"], 2)
+
+        # thresholds 用 max_source_not_on_hand_count=0 可擋下隱藏漏找
+        t_no_excl = {
+            "schema": scoring.THRESHOLDS_SCHEMA,
+            "approved_by": "test-owner",
+            "approved_at": CUTOFF,
+            "sets": {"new": {"max_source_not_on_hand_count": 0}},
+        }
+        proc_excl = self._run_score_cli(key_doc, ans_doc, raw_search, doc_manifest=manifest_b, thresholds_doc=t_no_excl)
+        self.assertEqual(proc_excl.returncode, 5)
+        self.assertEqual(json.loads(proc_excl.stdout)["threshold_verdict"], "fail")
+
+        # 帶 --search 卻沒給 --doc-manifest 必須拒收並回 doc_manifest_required
+        proc_no_m = self._run_score_cli(key_doc, ans_doc, raw_search, omit_manifest=True)
+        self.assertEqual(proc_no_m.returncode, 2)
+        self.assertEqual(proc_no_m.stderr, "")
+        self.assertEqual(json.loads(proc_no_m.stdout)["code"], "doc_manifest_required")
+
+        kp = self._write_json("dyn_k.json", key_doc)
+        ap = self._write_json("dyn_a.json", ans_doc)
+        proc_val_no_m = run_cli("validate", "--key", str(kp), "--answers", str(ap), "--search", str(bundle_p))
+        self.assertEqual(proc_val_no_m.returncode, 2)
+        self.assertEqual(proc_val_no_m.stderr, "")
+        self.assertEqual(json.loads(proc_val_no_m.stdout)["code"], "doc_manifest_required")
+
+        proc_cmp_no_m = run_cli(
+            "compare", "--key", str(kp),
+            "--baseline-answers", str(ap), "--candidate-answers", str(ap),
+            "--baseline-search", str(bundle_p),
+        )
+        self.assertEqual(proc_cmp_no_m.returncode, 2)
+        self.assertEqual(proc_cmp_no_m.stderr, "")
+        self.assertEqual(json.loads(proc_cmp_no_m.stdout)["code"], "doc_manifest_required")
+
+        with self.assertRaises(RelayError) as ctx_api1:
+            scoring.load_search_outputs(bundle_p, key_doc, ans_doc)
+        self.assertEqual(ctx_api1.exception.code, "doc_manifest_required")
+        with self.assertRaises(RelayError) as ctx_api2:
+            scoring.score_quiz(key_doc, ans_doc, search_outputs=parsed_a)
+        self.assertEqual(ctx_api2.exception.code, "doc_manifest_required")
+
+    def test_round3_minor_fixes(self):
+        # Minor 1: 帶 --search 時先驗證 answers，未知 case_id 回 unknown_case_id 而非 internal_error
+        c_valid = make_case(1501, set_name="new", kind="stated", pages=[1])
+        key_doc = build_key([c_valid])
+        s_valid = make_search_output(c_valid, c_valid["expected_page_groups"][0])
+        bad_ans = make_answer_doc(key_doc, [
+            make_answer_row(c_valid, s_valid),
+            {
+                "case_id": make_case_id(99998),
+                "status": "unknown",
+                "citations": [],
+                "search_output_sha256": None,
+            },
+        ])
+        proc_unk = self._run_score_cli(key_doc, bad_ans, {c_valid["case_id"]: s_valid})
+        self.assertEqual(proc_unk.returncode, 2)
+        self.assertEqual(proc_unk.stderr, "")
+        self.assertEqual(json.loads(proc_unk.stdout)["code"], "unknown_case_id")
+
+        # Minor 2: 估值／估值.EPS 允許 search_output_sha256=null 並排除於檢索分母外；一般欄位寫 null 必須拒收
+        c_val = make_case(1502, set_name="new", kind="stated", field="估值", pages=[4])
+        c_eps = make_case(1503, set_name="new", kind="stated", field="估值.EPS", pages=[5])
+        c_trn = make_case(1504, set_name="new", kind="stated", field="轉", pages=[2])
+        mix_key = build_key([c_val, c_eps, c_trn])
+        mix_m = make_manifest_for_key(mix_key)
+        s_trn = make_search_output(c_trn, c_trn["expected_page_groups"][0])
+        row_val = make_answer_row(c_val, s_trn)
+        row_val["search_output_sha256"] = None
+        row_eps = make_answer_row(c_eps, s_trn)
+        row_eps["search_output_sha256"] = None
+        row_trn = make_answer_row(c_trn, s_trn)
+        mix_ans = make_answer_doc(mix_key, [row_val, row_eps, row_trn])
+        bundle_mix = self._write_json("mix_val_s.json", make_search_bundle(mix_key, {c_trn["case_id"]: s_trn}))
+        parsed_mix = scoring.load_search_outputs(bundle_mix, mix_key, mix_ans, doc_manifest=mix_m)
+        sum_mix, _ = scoring.score_quiz(mix_key, mix_ans, search_outputs=parsed_mix, doc_manifest=mix_m, top_k=5)
+        self.assertEqual(sum_mix["sets"]["new"]["retrieval_miss"]["denominator"], 1)
+        self.assertEqual(sum_mix["sets"]["new"]["retrieval_miss"]["excluded_unsupported_field"], 2)
+        self.assertEqual(sum_mix["sets"]["new"]["answer_miss"]["denominator"], 3)
+        self.assertEqual(sum_mix["sets"]["new"]["answer_miss"]["count"], 0)
+
+        bad_null_trn = copy.deepcopy(row_trn)
+        bad_null_trn["search_output_sha256"] = None
+        with self.assertRaises(RelayError) as ctx_null:
+            scoring.validate_answers(make_answer_doc(mix_key, [row_val, row_eps, bad_null_trn]), mix_key)
+        self.assertEqual(ctx_null.exception.code, "answer_search_sha256")
+
+        # Minor 5: os.link 若因檔案系統不支援硬連結等非 FileExistsError 的 OSError 失敗，回 private_link_unsupported 且不留暫存檔
+        from unittest import mock
+        before_files = set(self.priv.iterdir())
+        with mock.patch("relaylib.scoring.os.link", side_effect=PermissionError("operation not permitted")):
+            with self.assertRaises(RelayError) as ctx_link:
+                scoring.write_private_json(self.priv, "detail.json", {"ok": True})
+        self.assertEqual(ctx_link.exception.code, "private_link_unsupported")
+        self.assertEqual(set(self.priv.iterdir()), before_files)
 
     def test_schemas_valid_and_strict(self):
         expected = (

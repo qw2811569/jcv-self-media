@@ -25,7 +25,6 @@
         ]
       ],
       "source_type": "deck",
-      "retrieval_status": "in_corpus",
       "provenance": {
         "source_ref": "4/2344/factors.漲",
         "corrected": true
@@ -56,7 +55,6 @@
         ]
       ],
       "source_type": "deck",
-      "retrieval_status": "in_corpus",
       "provenance": {
         "source_ref": "4/2344/factors.缺",
         "corrected": true
@@ -101,7 +99,6 @@
         ]
       ],
       "source_type": "deck",
-      "retrieval_status": "in_corpus",
       "provenance": {
         "source_ref": "19/1303/factors.轉",
         "corrected": false
@@ -132,7 +129,6 @@
         ]
       ],
       "source_type": "deck",
-      "retrieval_status": "in_corpus",
       "provenance": {
         "source_ref": "19/1303/valuation",
         "corrected": false
@@ -163,12 +159,11 @@
         ]
       ],
       "source_type": "deck",
-      "retrieval_status": "in_corpus",
       "provenance": {
         "source_ref": "19/1303/valuation.eps",
         "corrected": false
       }
     }
   ],
-  "key_id": "de3d1a652ac041772da5cb88d84c4a3bb2108ba9d942797c018ea9661231b1fe"
+  "key_id": "183771ad350451aaf1270a97336d84a3fd9bf56bfd1ea535194978e8821f122f"
 }

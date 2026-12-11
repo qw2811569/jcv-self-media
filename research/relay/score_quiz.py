@@ -45,10 +45,14 @@ def cmd_validate(args):
 
     search_count = 0
     if args.search:
+        if not args.doc_manifest:
+            raise RelayError("doc_manifest_required")
         search_outputs = scoring.load_search_outputs(
             args.search, key_doc, answer_doc, doc_manifest_path=args.doc_manifest
         )
         search_count = len(search_outputs)
+    elif args.doc_manifest:
+        scoring.load_doc_manifest(args.doc_manifest)
 
     if args.thresholds:
         scoring.validate_thresholds(scoring.read_strict_json(args.thresholds))
@@ -69,8 +73,11 @@ def cmd_score(args):
     key_doc = scoring.read_strict_json(args.key)
     questions_doc = scoring.read_strict_json(args.questions) if args.questions else None
     answer_doc = scoring.read_strict_json(args.answers)
+    if args.search and not args.doc_manifest:
+        raise RelayError("doc_manifest_required")
+    doc_manifest = scoring.load_doc_manifest(args.doc_manifest) if args.doc_manifest else None
     search_outputs = (
-        scoring.load_search_outputs(args.search, key_doc, answer_doc, doc_manifest_path=args.doc_manifest)
+        scoring.load_search_outputs(args.search, key_doc, answer_doc, doc_manifest=doc_manifest)
         if args.search
         else None
     )
@@ -81,6 +88,7 @@ def cmd_score(args):
         answer_doc,
         questions_doc=questions_doc,
         search_outputs=search_outputs,
+        doc_manifest=doc_manifest,
         top_k=args.top_k,
         eligible_only=args.eligible_only,
         thresholds_doc=thresholds_doc,
@@ -112,13 +120,16 @@ def cmd_compare(args):
     questions_doc = scoring.read_strict_json(args.questions) if args.questions else None
     base_ans = scoring.read_strict_json(args.baseline_answers)
     cand_ans = scoring.read_strict_json(args.candidate_answers)
+    if (args.baseline_search or args.candidate_search) and not args.doc_manifest:
+        raise RelayError("doc_manifest_required")
+    doc_manifest = scoring.load_doc_manifest(args.doc_manifest) if args.doc_manifest else None
     base_search = (
-        scoring.load_search_outputs(args.baseline_search, key_doc, base_ans, doc_manifest_path=args.doc_manifest)
+        scoring.load_search_outputs(args.baseline_search, key_doc, base_ans, doc_manifest=doc_manifest)
         if args.baseline_search
         else None
     )
     cand_search = (
-        scoring.load_search_outputs(args.candidate_search, key_doc, cand_ans, doc_manifest_path=args.doc_manifest)
+        scoring.load_search_outputs(args.candidate_search, key_doc, cand_ans, doc_manifest=doc_manifest)
         if args.candidate_search
         else None
     )
@@ -130,6 +141,7 @@ def cmd_compare(args):
         questions_doc=questions_doc,
         baseline_search_outputs=base_search,
         candidate_search_outputs=cand_search,
+        doc_manifest=doc_manifest,
         top_k=args.top_k,
         eligible_only=args.eligible_only,
     )
@@ -163,7 +175,7 @@ def build_parser():
     p_score.add_argument("--questions", help="題目檔路徑（可選，提供時嚴格對帳）")
     p_score.add_argument("--answers", required=True, help="作答檔路徑")
     p_score.add_argument("--search", help="檢索輸出束檔或資料夾路徑（relay-search/v1）")
-    p_score.add_argument("--doc-manifest", help="選用 doc_id -> original_sha256 對照表")
+    p_score.add_argument("--doc-manifest", help="doc_id -> original_sha256 對照表（帶 --search 時必填，亦用於動態判定原件是否在手上）")
     p_score.add_argument("--top-k", type=int, default=5, help="檢索前 k 頁（預設 5）")
     p_score.add_argument("--eligible-only", action="store_true", help="只將 eligible=true 且 original=verified 的檢索頁計為命中")
     p_score.add_argument("--thresholds", help="本人核准的外部及格線檔；不寫死於程式")
