@@ -4,7 +4,7 @@ import Foundation
 import PDFKit
 import Vision
 
-let TOOL_VERSION = "relay-pdftext-swift/1.1.0"
+let TOOL_VERSION = "relay-pdftext-swift/2.0.0"
 let DEFAULT_DPI = 200
 let MIN_DPI = 72
 let MAX_DPI = 600
@@ -58,248 +58,9 @@ func visionRevisionValue() -> Int {
     return req.revision
 }
 
-final class ImageScanState {
-    var count = 0
-    var inlineImageCount = 0
-    var uncertain = false
-    var inInlineImage = false
-    var depth: Int
-    var parentContentStream: CGPDFContentStreamRef?
-    var currentResources: CGPDFDictionaryRef?
-
-    init(depth: Int, parentContentStream: CGPDFContentStreamRef? = nil, currentResources: CGPDFDictionaryRef? = nil) {
-        self.depth = depth
-        self.parentContentStream = parentContentStream
-        self.currentResources = currentResources
-    }
-}
-
-func scanContentStreamForInlineImages(_ cs: CGPDFContentStreamRef, state: ImageScanState) {
-    guard let opTable = CGPDFOperatorTableCreate() else {
-        state.uncertain = true
-        return
-    }
-    defer { CGPDFOperatorTableRelease(opTable) }
-
-    let box = Unmanaged.passRetained(state)
-    let opBox = box.toOpaque()
-    defer { box.release() }
-
-    CGPDFOperatorTableSetCallback(opTable, "BI") { _, info in
-        guard let info = info else { return }
-        let st = Unmanaged<ImageScanState>.fromOpaque(info).takeUnretainedValue()
-        st.inInlineImage = true
-    }
-    CGPDFOperatorTableSetCallback(opTable, "EI") { _, info in
-        guard let info = info else { return }
-        let st = Unmanaged<ImageScanState>.fromOpaque(info).takeUnretainedValue()
-        st.inlineImageCount += 1
-        st.inInlineImage = false
-    }
-
-    let scanner = CGPDFScannerCreate(cs, opTable, opBox)
-    defer { CGPDFScannerRelease(scanner) }
-
-    let ok = CGPDFScannerScan(scanner)
-    if !ok || state.inInlineImage {
-        if state.inInlineImage {
-            state.inlineImageCount += 1
-            state.inInlineImage = false
-        }
-        state.uncertain = true
-    }
-}
-
-func inspectResourcesDict(_ res: CGPDFDictionaryRef, depth: Int, state: ImageScanState, parentCS: CGPDFContentStreamRef?) {
-    if depth > 8 {
-        state.uncertain = true
-        return
-    }
-
-    let prevDepth = state.depth
-    let prevCS = state.parentContentStream
-    let prevRes = state.currentResources
-    state.depth = depth
-    state.parentContentStream = parentCS
-    state.currentResources = res
-    defer {
-        state.depth = prevDepth
-        state.parentContentStream = prevCS
-        state.currentResources = prevRes
-    }
-
-    var xobjObj: CGPDFObjectRef?
-    if CGPDFDictionaryGetObject(res, "XObject", &xobjObj), let xo = xobjObj {
-        var xobjDict: CGPDFDictionaryRef?
-        if CGPDFObjectGetValue(xo, .dictionary, &xobjDict), let xd = xobjDict {
-            let box = Unmanaged.passRetained(state)
-            CGPDFDictionaryApplyFunction(xd, { _, obj, info in
-                guard let info = info else { return }
-                let st = Unmanaged<ImageScanState>.fromOpaque(info).takeUnretainedValue()
-                var stream: CGPDFStreamRef?
-                guard CGPDFObjectGetValue(obj, .stream, &stream),
-                      let s = stream,
-                      let sDict = CGPDFStreamGetDictionary(s) else {
-                    st.uncertain = true
-                    return
-                }
-                var subtypePtr: UnsafePointer<CChar>?
-                guard CGPDFDictionaryGetName(sDict, "Subtype", &subtypePtr), let sPtr = subtypePtr else {
-                    st.uncertain = true
-                    return
-                }
-                let subtype = String(cString: sPtr)
-                if subtype == "Image" {
-                    st.count += 1
-                } else if subtype == "Form" {
-                    if st.depth >= 8 {
-                        st.uncertain = true
-                        return
-                    }
-                    var formResObj: CGPDFObjectRef?
-                    var formResDict: CGPDFDictionaryRef?
-                    if CGPDFDictionaryGetObject(sDict, "Resources", &formResObj), let fro = formResObj {
-                        var fd: CGPDFDictionaryRef?
-                        if CGPDFObjectGetValue(fro, .dictionary, &fd), let resolved = fd {
-                            formResDict = resolved
-                            inspectResourcesDict(resolved, depth: st.depth + 1, state: st, parentCS: st.parentContentStream)
-                        } else {
-                            st.uncertain = true
-                        }
-                    }
-                    if let parent = st.parentContentStream, let resolvedRes = formResDict ?? st.currentResources {
-                        let subCS = CGPDFContentStreamCreateWithStream(s, resolvedRes, parent)
-                        scanContentStreamForInlineImages(subCS, state: st)
-                        CGPDFContentStreamRelease(subCS)
-                    } else {
-                        st.uncertain = true
-                    }
-                } else {
-                    st.uncertain = true
-                }
-            }, box.toOpaque())
-            box.release()
-        } else {
-            state.uncertain = true
-        }
-    }
-
-    var patObj: CGPDFObjectRef?
-    if CGPDFDictionaryGetObject(res, "Pattern", &patObj), let po = patObj {
-        var patDict: CGPDFDictionaryRef?
-        if CGPDFObjectGetValue(po, .dictionary, &patDict), let pd = patDict {
-            let box = Unmanaged.passRetained(state)
-            CGPDFDictionaryApplyFunction(pd, { _, obj, info in
-                guard let info = info else { return }
-                let st = Unmanaged<ImageScanState>.fromOpaque(info).takeUnretainedValue()
-                let objType = CGPDFObjectGetType(obj)
-                if objType == .stream {
-                    var stream: CGPDFStreamRef?
-                    guard CGPDFObjectGetValue(obj, .stream, &stream),
-                          let s = stream,
-                          let sDict = CGPDFStreamGetDictionary(s) else {
-                        st.uncertain = true
-                        return
-                    }
-                    if st.depth >= 8 {
-                        st.uncertain = true
-                        return
-                    }
-                    var patResObj: CGPDFObjectRef?
-                    var patResDict: CGPDFDictionaryRef?
-                    if CGPDFDictionaryGetObject(sDict, "Resources", &patResObj), let pro = patResObj {
-                        var pd2: CGPDFDictionaryRef?
-                        if CGPDFObjectGetValue(pro, .dictionary, &pd2), let resolved = pd2 {
-                            patResDict = resolved
-                            inspectResourcesDict(resolved, depth: st.depth + 1, state: st, parentCS: st.parentContentStream)
-                        } else {
-                            st.uncertain = true
-                        }
-                    }
-                    if let parent = st.parentContentStream, let resolvedRes = patResDict ?? st.currentResources {
-                        let patCS = CGPDFContentStreamCreateWithStream(s, resolvedRes, parent)
-                        scanContentStreamForInlineImages(patCS, state: st)
-                        CGPDFContentStreamRelease(patCS)
-                    } else {
-                        st.uncertain = true
-                    }
-                } else if objType == .dictionary {
-                    var shDict: CGPDFDictionaryRef?
-                    var patType: CGPDFInteger = 0
-                    if CGPDFObjectGetValue(obj, .dictionary, &shDict),
-                       let sd = shDict,
-                       CGPDFDictionaryGetInteger(sd, "PatternType", &patType),
-                       patType == 2 {
-                        // Shading pattern (PatternType 2): pure vector/shading, no bitmap inside.
-                    } else {
-                        st.uncertain = true
-                    }
-                } else {
-                    st.uncertain = true
-                }
-            }, box.toOpaque())
-            box.release()
-        } else {
-            state.uncertain = true
-        }
-    }
-}
-
 func sha256Hex(_ data: Data) -> String {
     let digest = SHA256.hash(data: data)
     return digest.map { String(format: "%02x", $0) }.joined()
-}
-
-func detectEmbeddedImages(cgPage: CGPDFPage) -> (count: Int, uncertain: Bool) {
-    let state = ImageScanState(depth: 0)
-    let pageCS = CGPDFContentStreamCreateWithPage(cgPage)
-    defer { CGPDFContentStreamRelease(pageCS) }
-    state.parentContentStream = pageCS
-
-    scanContentStreamForInlineImages(pageCS, state: state)
-
-    guard let pageDict = cgPage.dictionary else {
-        state.uncertain = true
-        let total = state.count + state.inlineImageCount
-        return (max(total, 1), true)
-    }
-
-    var cur: CGPDFDictionaryRef? = pageDict
-    var depth = 0
-    var foundResources = false
-    while let dict = cur, depth < 16 {
-        var resObj: CGPDFObjectRef?
-        if CGPDFDictionaryGetObject(dict, "Resources", &resObj), let ro = resObj {
-            foundResources = true
-            var resDict: CGPDFDictionaryRef?
-            if CGPDFObjectGetValue(ro, .dictionary, &resDict), let res = resDict {
-                inspectResourcesDict(res, depth: 0, state: state, parentCS: pageCS)
-            } else {
-                state.uncertain = true
-            }
-            break
-        }
-        var parentObj: CGPDFObjectRef?
-        if CGPDFDictionaryGetObject(dict, "Parent", &parentObj), let po = parentObj {
-            var parentDict: CGPDFDictionaryRef?
-            if CGPDFObjectGetValue(po, .dictionary, &parentDict) {
-                cur = parentDict
-                depth += 1
-            } else {
-                state.uncertain = true
-                break
-            }
-        } else {
-            break
-        }
-    }
-    if !foundResources && depth >= 16 {
-        state.uncertain = true
-    }
-
-    let total = state.count + state.inlineImageCount
-    let finalCount = state.uncertain ? max(total, 1) : total
-    return (finalCount, state.uncertain)
 }
 
 func countPageAnnotations(page: PDFPage, cgPage: CGPDFPage) -> Int {
@@ -492,9 +253,6 @@ func runExtract(_ opts: Options) {
                 fail("pdf_page_too_large", "page=\(pageNum),px=\(pxW)x\(pxH)")
             }
 
-            let imageScan = detectEmbeddedImages(cgPage: cgPage)
-            let embeddedImages = imageScan.count
-            let imageDetectionUncertain = imageScan.uncertain
             let annotationCount = countPageAnnotations(page: page, cgPage: cgPage)
             let nativeText = page.string ?? ""
 
@@ -583,8 +341,6 @@ func runExtract(_ opts: Options) {
                 "page_number": pageNum,
                 "native_text": nativeText,
                 "ocr_lines": ocrLines,
-                "embedded_image_count": embeddedImages,
-                "image_detection_uncertain": imageDetectionUncertain,
                 "annotation_count": annotationCount,
                 "non_white_pixels": nonWhitePixels,
                 "page_size_pt": [
