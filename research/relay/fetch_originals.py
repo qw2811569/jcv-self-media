@@ -283,6 +283,9 @@ def main(
         return fetchlib.EXIT_ERROR
 
     print(jsjson.pretty(out), end="")
+    nh_count = len(out.get("needs_human") or ())
+    if nh_count > 0:
+        print(f"needs_human: {nh_count}", file=sys.stderr)
     return int(out.get("exit_code", fetchlib.EXIT_OK))
 
 

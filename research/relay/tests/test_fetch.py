@@ -402,10 +402,14 @@ class ConferenceAndContentTests(FetchTestCase):
         r2 = fetcher.fetch_decks(["9902"], "2026-11", "2026-11")
         r3 = fetcher.fetch_decks(["9903"], "2026-11", "2026-11")
 
-        self.assertEqual(r1["rows"][0]["result_code"], "list_ok_no_files")
-        self.assertEqual(r2["rows"][0]["result_code"], "list_no_sessions")
+        self.assertEqual(r1["exit_code"], fetch.EXIT_FAILED)
+        self.assertEqual(r1["rows"][0]["result_code"], "list_needs_human")
+        self.assertEqual(len(r1["needs_human"]), 2)
+        self.assertEqual(r2["exit_code"], fetch.EXIT_FAILED)
+        self.assertEqual(r2["rows"][0]["result_code"], "list_needs_human")
+        self.assertEqual(len(r2["needs_human"]), 1)
         self.assertEqual(r3["rows"][0]["result_code"], "http_error")
-        self.assertEqual(len({r1["rows"][0]["result_code"], r2["rows"][0]["result_code"], r3["rows"][0]["result_code"]}), 3)
+        self.assertEqual(len({r1["rows"][0]["result_code"], r3["rows"][0]["result_code"]}), 2)
 
     def test_financial_report_cp950_and_mismatches(self):
         ok_cp950 = make_financial_html("9901", "測試電子", 2026, 3, consolidated=True, encoding="cp950")
@@ -976,7 +980,7 @@ class Round1ReviewRegressionTests(FetchTestCase):
         self.assertEqual(len(res["invalid_rows"]), 1)
         self.assertEqual(res["summary"]["sessions_found_count"], 3)
         self.assertEqual(res["summary"]["pdfs_discovered_count"], 2)
-        self.assertEqual(res["company_websites"][0]["status"], "invalid_external_url")
+        self.assertEqual(res["company_websites"][0]["status"], "not_fetched_company_site")
 
         # 2. url_index.json 事前已毀損：連線前即拒絕
         (self.state / "url_index.json").write_text("{corrupt", encoding="utf-8")
@@ -1085,7 +1089,8 @@ class Round1ReviewRegressionTests(FetchTestCase):
         self.assertEqual(r3["exit_code"], fetch.EXIT_FAILED)
         self.assertEqual(r3["rows"][0]["result_code"], "list_invalid_format")
         self.assertEqual(r4["exit_code"], fetch.EXIT_FAILED)
-        self.assertEqual(r4["rows"][0]["result_code"], "list_all_filenames_invalid")
+        self.assertEqual(r4["rows"][0]["result_code"], "list_needs_human")
+        self.assertEqual(r4["needs_human"][0]["reason_code"], "deck_filename_invalid")
 
     def test_non_200_block_page_halts_without_retry(self):
         waf_503 = b"<html><body><h1>Request Rejected</h1><p>Web Application Firewall</p></body></html>"
@@ -1199,29 +1204,6 @@ class Round1ReviewRegressionTests(FetchTestCase):
 
 
 class Round2ReviewRegressionTests(FetchTestCase):
-    def test_post_conference_notice_and_pptx_format_handled_cleanly(self):
-        rows = (
-            conf_row("9901", "測試甲", "115/11/10", "會後公告場次", "內容檔案於當日會後公告於公開資訊觀測站")
-            + conf_row("9901", "測試甲", "115/11/12", "簡報為 pptx", pdf_anchor("990120261112M001.pptx"))
-        )
-        list_html = make_conference_html(rows)
-        srv = MockMopsServer(lambda _path, _idx: {"status": 200, "body": list_html})
-        self.addCleanup(srv.close)
-        fetcher = self.make_fetcher(srv)
-
-        res = fetcher.fetch_decks(["9901"], "2026-11", "2026-11")
-        # 尚未上傳公告與不支援之 pptx 皆應如實區分且不誤當失敗
-        self.assertEqual(res["exit_code"], fetch.EXIT_OK)
-        self.assertEqual(res["rows"][0]["result_code"], "list_ok_unsupported_only")
-        self.assertEqual(res["sessions"][0]["file_status"], "not_uploaded_yet")
-        self.assertEqual(res["sessions"][0]["file_notices"], ["內容檔案於當日會後公告於公開資訊觀測站"])
-        self.assertEqual(res["sessions"][1]["file_status"], "unsupported_format")
-        self.assertEqual(res["sessions"][1]["unsupported_files"][0]["code"], "deck_format_unsupported")
-        self.assertEqual(res["unsupported_deck_filenames"][0]["code"], "deck_format_unsupported")
-        self.assertEqual(len(res["invalid_deck_filenames"]), 0)
-        # 絕不向伺服器請求 .pptx
-        self.assertEqual(len(srv.requests), 1)
-
     def test_canonical_url_strictness_limits_and_table_header_and_financial_title_year(self):
         # 1. 非標準寫法（大寫主機、:443、month=7）一律拒收，防止索引分裂
         for bad in (
@@ -1295,29 +1277,19 @@ class Round2ReviewRegressionTests(FetchTestCase):
 
 
 class Round3ReviewRegressionTests(FetchTestCase):
-    def test_prose_notices_with_slash_unrecognized_link_and_company_mismatch(self):
-        # 1. 含斜線日期或純中文說明文字應進 file_notices，不應誤判為無效檔名
-        rows_notices = (
-            conf_row("9901", "測試甲", "115/11/10", "斜線日期說明", "內容檔案於115/11/10會後公告")
-            + conf_row("9901", "測試甲", "115/11/12", "說明文字", "詳見會後公告說明")
-        )
-        # 2. 無文字亦無檔名之圖片連結應進 invalid_files (deck_link_unrecognized) 且 file_status 為 invalid_filename
+    def test_unrecognized_link_and_company_mismatch_and_missing_header(self):
+        # 1. 無文字亦無檔名之圖片連結應進 invalid_files (deck_link_unrecognized) 且 file_status 為 needs_human
         rows_img_link = conf_row("9901", "測試甲", "115/11/15", "圖片連結", "<a href='#'><img src='icon.gif'></a>")
-        # 3. 只有別家公司列應回 list_company_mismatch；無表頭表格應回 list_invalid_format
+        # 2. 只有別家公司列應回 list_company_mismatch；無表頭表格應回 list_invalid_format
         rows_other = make_conference_html(conf_row("9902", "測試乙", "115/11/10", "他家", "&nbsp;"))
         no_header = b"<html><body><table id='myTable'><tr><td>9901</td><td>a</td><td>115/11/10</td><td>14:00</td><td>x</td><td>y</td><td>z</td></tr></table></body></html>"
 
-        p_notices = fetch.parse_conference_list(make_conference_html(rows_notices), "9901")
-        self.assertTrue(p_notices["ok"])
-        self.assertEqual(p_notices["code"], "list_ok_no_files")
-        self.assertEqual(p_notices["sessions"][0]["file_status"], "not_uploaded_yet")
-        self.assertEqual(p_notices["sessions"][1]["file_status"], "not_uploaded_yet")
-
         p_img = fetch.parse_conference_list(make_conference_html(rows_img_link), "9901")
-        self.assertFalse(p_img["ok"])
-        self.assertEqual(p_img["code"], "list_all_filenames_invalid")
-        self.assertEqual(p_img["sessions"][0]["file_status"], "invalid_filename")
+        self.assertTrue(p_img["ok"])
+        self.assertEqual(p_img["code"], "list_needs_human")
+        self.assertEqual(p_img["sessions"][0]["file_status"], "needs_human")
         self.assertEqual(p_img["invalid_files"][0]["code"], "deck_link_unrecognized")
+        self.assertEqual(p_img["needs_human"][0]["reason_code"], "deck_link_unrecognized")
 
         p_other = fetch.parse_conference_list(rows_other, "9901")
         self.assertFalse(p_other["ok"])
@@ -1336,7 +1308,13 @@ class Round3ReviewRegressionTests(FetchTestCase):
             "urls": {"https://mopsov.twse.com.tw/nas/STR/990120261110M001.pdf": {"latest_sha256": "a" * 64}},
         }
         (self.state / "url_index.json").write_text(json.dumps(bad_idx), encoding="utf-8")
-        srv = MockMopsServer(lambda _p, _i: {"status": 200, "body": make_conference_html("")})
+        ok_html = make_conference_html(
+            conf_row("9901", "測試甲", "115/11/10", "場次", pdf_anchor("990120261110M001.pdf"))
+        )
+        ok_pdf = make_pdf(b"heal-pdf")
+        srv = MockMopsServer(
+            lambda p, _i: {"status": 200, "body": ok_pdf if p.endswith(".pdf") else ok_html}
+        )
         self.addCleanup(srv.close)
         fetcher = self.make_fetcher(srv)
         with self.assertRaises(RelayError) as ctx:
@@ -1344,7 +1322,7 @@ class Round3ReviewRegressionTests(FetchTestCase):
         self.assertEqual(ctx.exception.code, "url_index_corrupt")
         self.assertEqual(len(srv.requests), 0)
 
-        # 2. 續跑點指向無效舊列表時，應自動清掉失效續跑點並重抓成功
+        # 2. 續跑點指向無效或含 needs_human 舊列表時，應自動清掉失效續跑點並重抓
         (self.state / "url_index.json").unlink()
         list_url = fetch.build_conference_list_url("9901", 2026, 11)
         bad_raw = b"<html><body>corrupt list</body></html>"
@@ -1364,7 +1342,7 @@ class Round3ReviewRegressionTests(FetchTestCase):
                         "url": list_url,
                         "sha256": bad_sha,
                         "blob_path": f"blobs/{bad_sha}.html",
-                        "result_code": "list_ok_no_files",
+                        "result_code": "list_ok_all_pdf",
                     }
                 },
             }),
@@ -1372,277 +1350,84 @@ class Round3ReviewRegressionTests(FetchTestCase):
         )
         res = fetcher.fetch_decks(["9901"], "2026-11", "2026-11", job_id="job-heal")
         self.assertEqual(res["exit_code"], fetch.EXIT_OK)
-        self.assertEqual(len(srv.requests), 1)
+        self.assertEqual(len(srv.requests), 2)
         self.assertEqual(len(res["skipped_resumed"]), 0)
 
 
-class FileCellMatrixTests(FetchTestCase):
-    def test_file_cell_matrix_statuses_result_codes_and_exit_codes(self):
-        """用對照表逐一驗證中文檔案欄所有型態與混合組合的場次狀態、列表結果碼與結束碼。"""
-        pdf_a = make_pdf(b"matrix-pdf-a")
-        pdf_b = make_pdf(b"matrix-pdf-b")
+class NeedsHumanFallbackTests(FetchTestCase):
+    def test_round5_five_gaps_all_route_to_needs_human_without_leakage(self):
+        """驗證第 5 輪審查列出的 5 個缺口全數落入 needs_human 且不外漏或靜默成功。"""
+        pdf_m001 = make_pdf(b"gap-m001")
+        pdf_m002 = make_pdf(b"gap-m002")
 
-        # (案例名稱, [每個場次的中文檔案格 HTML], 預期各場次 file_status, 預期列表 result_code, 預期 exit_code, 預期抓取 PDF 數)
+        # 缺口 1~3：允許清單舊漏網文字；缺口 4：未閉合 <a>（含網站欄未閉合）；缺口 5：正常列混未知列
         cases = [
-            ("blank_nbsp", ["&nbsp;"], ["none"], "list_ok_no_files", fetch.EXIT_OK, 0),
-            ("blank_wu", ["無"], ["none"], "list_ok_no_files", fetch.EXIT_OK, 0),
-            ("blank_wu_period", ["無。"], ["none"], "list_ok_no_files", fetch.EXIT_OK, 0),
+            ("r5_gap1_multi_sentence", conf_row("9901", "測試甲", "115/11/10", "場1", "簡報已上傳本公司投資人專區。影音檔會後公告"), "non_link_cell_text", 0),
+            ("r5_gap2_br_split", conf_row("9901", "測試甲", "115/11/11", "場2", "簡報置於投資人專區<br>會後公告"), "non_link_cell_text", 0),
+            ("r5_gap3_already_uploaded", conf_row("9901", "測試甲", "115/11/12", "場3", "簡報已於會後上傳"), "non_link_cell_text", 0),
             (
-                "notice_text",
-                ["內容檔案於當日會後公告於公開資訊觀測站"],
-                ["not_uploaded_yet"],
-                "list_ok_no_files",
-                fetch.EXIT_OK,
-                0,
-            ),
-            (
-                "notice_with_roc_date_slash",
-                ["內容檔案於115/11/10會後公告"],
-                ["not_uploaded_yet"],
-                "list_ok_no_files",
-                fetch.EXIT_OK,
-                0,
-            ),
-            (
-                "blank_plus_notice",
-                ["&nbsp;", "內容檔案於當日會後公告於公開資訊觀測站"],
-                ["none", "not_uploaded_yet"],
-                "list_ok_no_files",
-                fetch.EXIT_OK,
-                0,
-            ),
-            (
-                "valid_pdf",
-                [pdf_anchor("990120261110M001.pdf")],
-                ["files_available"],
-                "list_ok_with_files",
-                fetch.EXIT_OK,
+                "r5_gap4_unclosed_anchor_isolated",
+                conf_row("9901", "測試甲", "115/11/13", "未閉合a", "<a href='#'>990120261110M001.pdf", site_html="<a href='https://ir.example.invalid'>官網")
+                + conf_row("9901", "測試甲", "115/11/14", "下一列正常", pdf_anchor("990120261110M002.pdf")),
+                "unclosed_anchor",
                 1,
             ),
             (
-                "pptx_only",
-                [pdf_anchor("990120261110M001.pptx")],
-                ["unsupported_format"],
-                "list_ok_unsupported_only",
-                fetch.EXIT_OK,
-                0,
-            ),
-            (
-                "docx_only",
-                [pdf_anchor("990120261110M001.docx")],
-                ["unsupported_format"],
-                "list_ok_unsupported_only",
-                fetch.EXIT_OK,
-                0,
-            ),
-            (
-                "english_pdf_in_zh_cell",
-                [pdf_anchor("990120261110E001.pdf")],
-                ["unsupported_format"],
-                "list_ok_unsupported_only",
-                fetch.EXIT_OK,
-                0,
-            ),
-            (
-                "company_url_text",
-                ["https://ir.example.invalid/events"],
-                ["external_link_only"],
-                "list_ok_external_only",
-                fetch.EXIT_OK,
-                0,
-            ),
-            (
-                "company_url_anchor",
-                ["<a href='https://ir.example.invalid/deck.pdf'>公司簡報</a>"],
-                ["external_link_only"],
-                "list_ok_external_only",
-                fetch.EXIT_OK,
-                0,
-            ),
-            (
-                "bad_filename_format",
-                [pdf_anchor("../evil.pdf")],
-                ["invalid_filename"],
-                "list_all_filenames_invalid",
-                fetch.EXIT_FAILED,
-                0,
-            ),
-            (
-                "bad_extension_txt",
-                [pdf_anchor("990120261110M001.txt")],
-                ["invalid_filename"],
-                "list_all_filenames_invalid",
-                fetch.EXIT_FAILED,
-                0,
-            ),
-            (
-                "other_company_code",
-                [pdf_anchor("990220261110M001.pdf")],
-                ["invalid_filename"],
-                "list_all_filenames_invalid",
-                fetch.EXIT_FAILED,
-                0,
-            ),
-            (
-                "link_without_filename",
-                ["<a href='#'><img src='icon.gif'></a>"],
-                ["invalid_filename"],
-                "list_all_filenames_invalid",
-                fetch.EXIT_FAILED,
-                0,
-            ),
-            (
-                "mix_pdf_and_pptx_same_cell",
-                [pdf_anchor("990120261110M001.pdf") + pdf_anchor("990120261110M002.pptx")],
-                ["files_partial"],
-                "list_ok_partial_files",
-                fetch.EXIT_OK,
+                "r5_gap5_mixed_normal_and_unknown_row",
+                conf_row("9901", "測試甲", "115/11/15", "正常", pdf_anchor("990120261110M001.pdf"))
+                + "<tr><td colspan='7'>待補充說明列</td></tr>",
+                "unrecognized_table_row",
                 1,
-            ),
-            (
-                "mix_pdf_and_pptx_two_sessions",
-                [pdf_anchor("990120261110M001.pdf"), pdf_anchor("990120261110M002.pptx")],
-                ["files_available", "unsupported_format"],
-                "list_ok_partial_files",
-                fetch.EXIT_OK,
-                1,
-            ),
-            (
-                "mix_pdf_and_company_url",
-                [pdf_anchor("990120261110M001.pdf"), "<a href='https://ir.example.invalid/decks'>官網</a>"],
-                ["files_available", "external_link_only"],
-                "list_ok_partial_files",
-                fetch.EXIT_OK,
-                1,
-            ),
-            (
-                "mix_pdf_and_bad_filename",
-                [pdf_anchor("990120261110M001.pdf") + pdf_anchor("../evil.pdf")],
-                ["files_partial"],
-                "list_ok_partial_files",
-                fetch.EXIT_FAILED,
-                1,
-            ),
-            (
-                "mix_pptx_and_notice",
-                [pdf_anchor("990120261110M001.pptx"), "內容檔案於當日會後公告於公開資訊觀測站"],
-                ["unsupported_format", "not_uploaded_yet"],
-                "list_ok_unsupported_only",
-                fetch.EXIT_OK,
-                0,
-            ),
-            (
-                "mix_pptx_and_other_company_code",
-                [pdf_anchor("990120261110M001.pptx"), pdf_anchor("990220261110M001.pdf")],
-                ["unsupported_format", "invalid_filename"],
-                "list_all_filenames_invalid",
-                fetch.EXIT_FAILED,
-                0,
-            ),
-            (
-                "company_url_in_prose",
-                ["相關資料內容請至本公司網頁查詢 https://ir.example.invalid/ir/"],
-                ["external_link_only"],
-                "list_ok_external_only",
-                fetch.EXIT_OK,
-                0,
-            ),
-            (
-                "filename_with_fullwidth_annotation",
-                ["990120261110M001.pdf（中文版）"],
-                ["files_available"],
-                "list_ok_with_files",
-                fetch.EXIT_OK,
-                1,
-            ),
-            (
-                "filename_in_fullwidth_parens",
-                ["（990120261110M001.pdf）"],
-                ["files_available"],
-                "list_ok_with_files",
-                fetch.EXIT_OK,
-                1,
-            ),
-            (
-                "bare_mops_stem_no_ext",
-                ["990120261110M001"],
-                ["invalid_filename"],
-                "list_all_filenames_invalid",
-                fetch.EXIT_FAILED,
-                0,
-            ),
-            (
-                "unrecognized_company_site_no_url",
-                ["詳公司網站"],
-                ["invalid_filename"],
-                "list_all_filenames_invalid",
-                fetch.EXIT_FAILED,
-                0,
-            ),
-            (
-                "mixed_meaning_site_and_notice",
-                ["詳公司網站，會後公告"],
-                ["invalid_filename"],
-                "list_all_filenames_invalid",
-                fetch.EXIT_FAILED,
-                0,
-            ),
-            (
-                "pdf_anchor_plus_inline_url",
-                [pdf_anchor("990120261110M001.pdf") + " 另見 https://ir.example.invalid/x"],
-                ["files_partial"],
-                "list_ok_partial_files",
-                fetch.EXIT_OK,
-                1,
-            ),
-            (
-                "pdf_anchor_plus_unrecognized_text",
-                [pdf_anchor("990120261110M001.pdf") + " 另有簡報詳公司網站"],
-                ["files_partial"],
-                "list_ok_partial_files",
-                fetch.EXIT_FAILED,
-                1,
-            ),
-            (
-                "anchor_url_text_with_tw_tld",
-                ["<a href='#'>https://ir.example.com.tw</a>"],
-                ["external_link_only"],
-                "list_ok_external_only",
-                fetch.EXIT_OK,
-                0,
-            ),
-            (
-                "anchor_href_and_inline_same_url_dedup",
-                ["<a href='https://ir.example.invalid/same'>官網</a> 另見 https://ir.example.invalid/same"],
-                ["external_link_only"],
-                "list_ok_external_only",
-                fetch.EXIT_OK,
-                0,
-            ),
-            (
-                "plain_text_path_traversal_prefix",
-                ["sub/990120261110M001.pdf"],
-                ["invalid_filename"],
-                "list_all_filenames_invalid",
-                fetch.EXIT_FAILED,
-                0,
-            ),
-            (
-                "mix_pdf_notice_pptx_url_bad_link",
-                [
-                    pdf_anchor("990120261110M001.pdf"),
-                    pdf_anchor("990120261110M002.pdf") + pdf_anchor("990120261110M003.pptx"),
-                    "內容檔案於當日會後公告於公開資訊觀測站",
-                    "https://ir.example.invalid/ir",
-                    "<a href='#'><img src='empty.png'></a>",
-                ],
-                ["files_available", "files_partial", "not_uploaded_yet", "external_link_only", "invalid_filename"],
-                "list_ok_partial_files",
-                fetch.EXIT_FAILED,
-                2,
             ),
         ]
 
+        current = {"html": b""}
+
+        def handler(path, _idx):
+            if path.startswith("/mops/web/ajax_t100sb02_1"):
+                return {"status": 200, "body": current["html"]}
+            if path == "/nas/STR/990120261110M001.pdf":
+                return {"status": 200, "body": pdf_m001}
+            if path == "/nas/STR/990120261110M002.pdf":
+                return {"status": 200, "body": pdf_m002}
+            return {"status": 404, "body": b"unexpected"}
+
+        srv = MockMopsServer(handler)
+        self.addCleanup(srv.close)
+
+        for idx, (name, rows_html, exp_reason, exp_pdfs) in enumerate(cases):
+            with self.subTest(case=name):
+                current["html"] = make_conference_html(rows_html)
+                reqs_before = len(srv.requests)
+                fetcher = fetch.Fetcher(
+                    self.tmp / f"gap-state-{idx}",
+                    ledger_dir=self.tmp / f"gap-ledger-{idx}",
+                    transport=fetch.LocalTestTransport("127.0.0.1", srv.port),
+                    now_fn=lambda: FIXED_NOW,
+                    clock_fn=self.fake_clock,
+                    sleep_fn=self.fake_sleep,
+                )
+                res = fetcher.fetch_decks(["9901"], "2026-11", "2026-11", job_id=f"job-gap-{idx}")
+                self.assertEqual(res["exit_code"], fetch.EXIT_FAILED)
+                self.assertEqual(res["rows"][0]["result_code"], "list_needs_human")
+                self.assertEqual(len(srv.requests) - reqs_before, 1 + exp_pdfs)
+                self.assertGreaterEqual(len(res["needs_human"]), 1)
+                self.assertIn(exp_reason, [item["reason_code"] for item in res["needs_human"]])
+                # 未閉合 <a> 不應外漏影響下一列
+                if name == "r5_gap4_unclosed_anchor_isolated":
+                    self.assertEqual([s["file_status"] for s in res["sessions"]], ["needs_human", "has_pdf"])
+                # 有 needs_human 的列表不得標為續跑完成
+                ckpt_path = self.tmp / f"gap-state-{idx}" / "checkpoints" / f"job-gap-{idx}.json"
+                if exp_pdfs == 0:
+                    self.assertFalse(ckpt_path.exists())
+                else:
+                    ckpt = jsjson.loads(ckpt_path.read_bytes())
+                    self.assertTrue(all(not k.startswith("list:") for k in ckpt["completed"]))
+
+    def test_only_pure_has_pdf_exits_zero_and_all_other_inputs_need_human(self):
+        """核心不變式：除了全部場次皆純 has_pdf 並成功下載，任何其他輸入都不會 exit 0。"""
+        pdf_a = make_pdf(b"pure-pdf-a")
+        pdf_b = make_pdf(b"pure-pdf-b")
         current = {"html": b""}
 
         def handler(path, _idx):
@@ -1657,147 +1442,125 @@ class FileCellMatrixTests(FetchTestCase):
         srv = MockMopsServer(handler)
         self.addCleanup(srv.close)
 
-        for idx, (name, zh_cells, exp_statuses, exp_list_code, exp_exit, exp_pdfs) in enumerate(cases):
-            with self.subTest(case=name):
-                rows_html = "".join(
-                    conf_row("9901", "測試甲", f"115/11/{10 + i:02d}", f"場次{i}", cell)
-                    for i, cell in enumerate(zh_cells)
-                )
-                current["html"] = make_conference_html(rows_html)
-                case_state = self.tmp / f"matrix-state-{idx}"
-                case_ledger = self.tmp / f"matrix-ledger-{idx}"
+        # A. 純 has_pdf 才可 exit 0
+        pure_html_cases = [
+            ("onclick_pdf", make_conference_html(conf_row("9901", "測試甲", "115/11/10", "場次", pdf_anchor("990120261110M001.pdf"))), 1),
+            ("relative_nas_href", make_conference_html(conf_row("9901", "測試甲", "115/11/10", "場次", "<a href='/nas/STR/990120261110M001.pdf'>990120261110M001.pdf</a>")), 1),
+            ("canonical_mops_href", make_conference_html(conf_row("9901", "測試甲", "115/11/10", "場次", "<a href='https://mopsov.twse.com.tw/nas/STR/990120261110M001.pdf'>990120261110M001.pdf</a>")), 1),
+            ("anchor_hash_text_pdf", make_conference_html(conf_row("9901", "測試甲", "115/11/10", "場次", "<a href='#'>990120261110M001.pdf</a>")), 1),
+            ("two_pdfs_one_cell", make_conference_html(conf_row("9901", "測試甲", "115/11/10", "場次", pdf_anchor("990120261110M001.pdf") + "&nbsp;" + pdf_anchor("990120261110M002.pdf"))), 2),
+        ]
+        for idx, (name, html_bytes, exp_pdfs) in enumerate(pure_html_cases):
+            with self.subTest(pure=name):
+                current["html"] = html_bytes
                 reqs_before = len(srv.requests)
                 fetcher = fetch.Fetcher(
-                    case_state,
-                    ledger_dir=case_ledger,
+                    self.tmp / f"pure-state-{idx}",
+                    ledger_dir=self.tmp / f"pure-ledger-{idx}",
                     transport=fetch.LocalTestTransport("127.0.0.1", srv.port),
                     now_fn=lambda: FIXED_NOW,
                     clock_fn=self.fake_clock,
                     sleep_fn=self.fake_sleep,
                 )
-                res = fetcher.fetch_decks(["9901"], "2026-11", "2026-11")
-                got_statuses = [s["file_status"] for s in res["sessions"]]
-                got_list_code = res["rows"][0]["result_code"]
-                got_exit = res["exit_code"]
-
-                self.assertEqual(got_statuses, exp_statuses)
-                self.assertEqual(got_list_code, exp_list_code)
-                self.assertEqual(got_exit, exp_exit)
+                res = fetcher.fetch_decks(["9901"], "2026-11", "2026-11", job_id=f"job-pure-{idx}")
+                self.assertEqual(res["exit_code"], fetch.EXIT_OK)
+                self.assertEqual(res["rows"][0]["result_code"], "list_ok_all_pdf")
+                self.assertEqual(res["needs_human"], [])
+                self.assertTrue(all(s["file_status"] == "has_pdf" for s in res["sessions"]))
                 self.assertEqual(len(srv.requests) - reqs_before, 1 + exp_pdfs)
 
-                # 不變式：只有所有場次皆真的空白或明寫尚未上傳，列表才能回 list_ok_no_files
-                if got_list_code == "list_ok_no_files":
-                    self.assertTrue(all(st in ("none", "not_uploaded_yet") for st in got_statuses))
-                if any(st not in ("none", "not_uploaded_yet", "files_available") for st in got_statuses):
-                    self.assertNotIn(got_list_code, ("list_ok_no_files", "list_ok_with_files"))
+        # B. 其餘任何輸入都不會 exit 0，必入 needs_human 且具完整 6 欄
+        fallback_cases = [
+            ("blank_nbsp", make_conference_html(conf_row("9901", "測試甲", "115/11/10", "s", "&nbsp;")), 0),
+            ("blank_wu", make_conference_html(conf_row("9901", "測試甲", "115/11/10", "s", "無")), 0),
+            ("blank_wu_period", make_conference_html(conf_row("9901", "測試甲", "115/11/10", "s", "無。")), 0),
+            ("blank_dash", make_conference_html(conf_row("9901", "測試甲", "115/11/10", "s", "-")), 0),
+            ("notice_post_conf", make_conference_html(conf_row("9901", "測試甲", "115/11/10", "s", "內容檔案於當日會後公告於公開資訊觀測站")), 0),
+            ("notice_with_dot_date", make_conference_html(conf_row("9901", "測試甲", "115/11/10", "s", "內容檔案於115.11.10會後公告")), 0),
+            ("notice_multi_clause", make_conference_html(conf_row("9901", "測試甲", "115/11/10", "s", "詳公司網站，會後公告")), 0),
+            ("notice_site_only", make_conference_html(conf_row("9901", "測試甲", "115/11/10", "s", "詳公司網站")), 0),
+            ("pptx_anchor", make_conference_html(conf_row("9901", "測試甲", "115/11/10", "s", pdf_anchor("990120261110M001.pptx"))), 0),
+            ("docx_anchor", make_conference_html(conf_row("9901", "測試甲", "115/11/10", "s", pdf_anchor("990120261110M001.docx"))), 0),
+            ("english_pdf", make_conference_html(conf_row("9901", "測試甲", "115/11/10", "s", pdf_anchor("990120261110E001.pdf"))), 0),
+            ("external_url_text", make_conference_html(conf_row("9901", "測試甲", "115/11/10", "s", "相關資料請見 https://ir.example.invalid/ir/")), 0),
+            ("external_url_anchor", make_conference_html(conf_row("9901", "測試甲", "115/11/10", "s", "<a href='https://ir.example.invalid/deck.pdf'>公司簡報</a>")), 0),
+            ("plain_text_pdf_name", make_conference_html(conf_row("9901", "測試甲", "115/11/10", "s", "990120261110M001.pdf（中文版）")), 0),
+            ("plain_text_stem", make_conference_html(conf_row("9901", "測試甲", "115/11/10", "s", "990120261110M001")), 0),
+            ("traversal_pdf", make_conference_html(conf_row("9901", "測試甲", "115/11/10", "s", pdf_anchor("../evil.pdf"))), 0),
+            ("other_company_pdf", make_conference_html(conf_row("9901", "測試甲", "115/11/10", "s", pdf_anchor("990220261110M001.pdf"))), 0),
+            ("mismatched_anchor_attr", make_conference_html(conf_row("9901", "測試甲", "115/11/10", "s", "<a href='#' onclick=\"fileName.value='990120261110M001.pdf'\">下載簡報</a>")), 0),
+            ("img_only_anchor", make_conference_html(conf_row("9901", "測試甲", "115/11/10", "s", "<a href='#'><img src='icon.gif'></a>")), 0),
+            ("unclosed_anchor", make_conference_html(conf_row("9901", "測試甲", "115/11/10", "s", "<a href='#'>990120261110M001.pdf")), 0),
+            ("pdf_plus_extra_text", make_conference_html(conf_row("9901", "測試甲", "115/11/10", "s", pdf_anchor("990120261110M001.pdf") + " 另見 https://ir.example.invalid/x")), 1),
+            ("pdf_plus_pptx", make_conference_html(conf_row("9901", "測試甲", "115/11/10", "s", pdf_anchor("990120261110M001.pdf") + pdf_anchor("990120261110M002.pptx"))), 1),
+            ("pdf_plus_english", make_conference_html(conf_row("9901", "測試甲", "115/11/10", "s", pdf_anchor("990120261110M001.pdf") + pdf_anchor("990120261110E001.pdf"))), 1),
+            ("pdf_plus_unclosed_anchor", make_conference_html(conf_row("9901", "測試甲", "115/11/10", "s", pdf_anchor("990120261110M001.pdf") + "<a href='#'>未關")), 1),
+            ("in_table_no_data_row", make_conference_html("<tr><td colspan='7'>查無符合條件之資料</td></tr>"), 0),
+            ("standalone_no_data_page", "<html><body>查無符合條件之資料</body></html>".encode("utf-8"), 0),
+            ("zero_rows_empty_table", make_conference_html(""), 0),
+        ]
 
+        for idx, (name, html_bytes, exp_pdfs) in enumerate(fallback_cases):
+            with self.subTest(fallback=name):
+                current["html"] = html_bytes
+                reqs_before = len(srv.requests)
+                state_dir = self.tmp / f"fb-state-{idx}"
+                fetcher = fetch.Fetcher(
+                    state_dir,
+                    ledger_dir=self.tmp / f"fb-ledger-{idx}",
+                    transport=fetch.LocalTestTransport("127.0.0.1", srv.port),
+                    now_fn=lambda: FIXED_NOW,
+                    clock_fn=self.fake_clock,
+                    sleep_fn=self.fake_sleep,
+                )
+                res = fetcher.fetch_decks(["9901"], "2026-11", "2026-11", job_id=f"job-fb-{idx}")
+                self.assertEqual(res["exit_code"], fetch.EXIT_FAILED)
+                self.assertNotEqual(res["exit_code"], fetch.EXIT_OK)
+                self.assertEqual(res["rows"][0]["result_code"], "list_needs_human")
+                self.assertEqual(len(srv.requests) - reqs_before, 1 + exp_pdfs)
+                self.assertTrue(all(s["file_status"] in ("has_pdf", "needs_human") for s in res["sessions"]))
+                self.assertGreaterEqual(len(res["needs_human"]), 1)
+                for nh in res["needs_human"]:
+                    self.assertEqual(
+                        set(nh.keys()),
+                        {"co_id", "year_month", "session_date", "reason_code", "raw_cell_text", "list_receipt_id"},
+                    )
+                    self.assertEqual(nh["co_id"], "9901")
+                    self.assertEqual(nh["year_month"], "2026-11")
+                    self.assertEqual(nh["list_receipt_id"], res["run_id"])
+                ckpt_path = state_dir / "checkpoints" / f"job-fb-{idx}.json"
+                if ckpt_path.exists():
+                    ckpt = jsjson.loads(ckpt_path.read_bytes())
+                    self.assertTrue(all(not k.startswith("list:") for k in ckpt["completed"]))
 
-class Round4ReviewRegressionTests(FetchTestCase):
-    def test_unrecognized_cell_text_inline_url_dedup_and_resume_consistency(self):
-        # 1. PDF 連結旁附內文外部網址時，外部網址必留進場次與 receipt["company_websites"]，且同網址與 href 去重
-        pdf1 = make_pdf(b"r4-pdf-1")
-        cell_pdf_and_url = pdf_anchor("990120261110M001.pdf") + " 另見 https://ir.example.invalid/x"
-        cell_dedup_url = "<a href='https://ir.example.invalid/x'>官網</a> 另見 https://ir.example.invalid/x"
-        html_ok = make_conference_html(
-            conf_row("9901", "測試甲", "115/11/10", "場1", cell_pdf_and_url, site_html="&nbsp;")
-            + conf_row("9901", "測試甲", "115/11/11", "場2", cell_dedup_url, site_html="&nbsp;")
+    def test_cli_prints_needs_human_count_and_try_finally_block_cooldown(self):
+        # 1. CLI 含 needs_human 時必印出件數到 stderr 且回傳 exit 3；純 has_pdf 回傳 exit 0
+        pdf_a = make_pdf(b"cli-pdf-a")
+        html_nh = make_conference_html(
+            conf_row("9901", "測試甲", "115/11/10", "s1", pdf_anchor("990120261110M001.pdf"))
+            + conf_row("9901", "測試甲", "115/11/11", "s2", "無。")
+            + conf_row("9901", "測試甲", "115/11/12", "s3", "會後公告")
         )
         srv = MockMopsServer(
-            lambda p, _i: {"status": 200, "body": pdf1 if p.endswith(".pdf") else html_ok}
+            lambda p, _i: {"status": 200, "body": pdf_a if p.endswith(".pdf") else html_nh}
         )
         self.addCleanup(srv.close)
-        fetcher = self.make_fetcher(srv)
-        res = fetcher.fetch_decks(["9901"], "2026-11", "2026-11", job_id="job-inline-url")
-        self.assertEqual(res["exit_code"], fetch.EXIT_OK)
-        self.assertEqual(res["sessions"][0]["file_status"], "files_partial")
-        self.assertEqual(
-            res["sessions"][0]["external_file_urls"],
-            [{"url": "https://ir.example.invalid/x", "status": "not_fetched_company_site"}],
-        )
-        self.assertEqual(
-            res["sessions"][1]["external_file_urls"],
-            [{"url": "https://ir.example.invalid/x", "status": "not_fetched_company_site"}],
-        )
-        self.assertEqual(
-            [w["url"] for w in res["company_websites"]],
-            ["https://ir.example.invalid/x"],
-        )
 
-        # 2. deck_cell_text_unrecognized 走失敗路徑（exit 3）、不標續跑完成、同一 job 重跑會重抓，且續跑重解析與新抓共用完成條件
-        html_bad_text = make_conference_html(
-            conf_row("9902", "測試乙", "115/11/10", "含pdf", pdf_anchor("990220261110M001.pdf"))
-            + conf_row("9902", "測試乙", "115/11/12", "混雜", "詳公司網站，會後公告")
-        )
-        srv2 = MockMopsServer(
-            lambda p, _i: {"status": 200, "body": pdf1 if p.endswith(".pdf") else html_bad_text}
-        )
-        self.addCleanup(srv2.close)
-        fetcher2 = self.make_fetcher(srv2)
-        res_fail = fetcher2.fetch_decks(["9902"], "2026-11", "2026-11", job_id="job-unrec")
-        self.assertEqual(res_fail["exit_code"], fetch.EXIT_FAILED)
-        self.assertEqual(res_fail["invalid_deck_filenames"][0]["code"], "deck_cell_text_unrecognized")
-
-        # 確認沒有標為完成：重跑同 job_id 必重新抓該列表（2 次請求皆打列表、PDF 則因完成而略過）
-        reqs_before = len(srv2.requests)
-        res_rerun = fetcher2.fetch_decks(["9902"], "2026-11", "2026-11", job_id="job-unrec")
-        self.assertEqual(res_rerun["exit_code"], fetch.EXIT_FAILED)
-        self.assertEqual(len(srv2.requests) - reqs_before, 1)
-        self.assertIn("ajax_t100sb02_1", srv2.requests[-1]["path"])
-
-        # 3. 舊 checkpoint 指向含 invalid_files 的快取列表（規則變嚴前留下的）：續跑重解析必須識破並重抓，不可直接 exit 0 通過
-        list_url_9903 = fetch.build_conference_list_url("9903", 2026, 11)
-        stale_html = make_conference_html(conf_row("9903", "測試丙", "115/11/10", "舊資料", "詳公司網站"))
-        stale_sha = sha256(stale_html)
-        blobs_dir = self.state / "blobs"
-        blobs_dir.mkdir(parents=True, exist_ok=True)
-        (blobs_dir / f"{stale_sha}.html").write_bytes(stale_html)
-        ckpt_dir = self.state / "checkpoints"
-        ckpt_dir.mkdir(parents=True, exist_ok=True)
-        (ckpt_dir / "job-stale-rule.json").write_text(
-            json.dumps({
-                "schema": fetch.CHECKPOINT_SCHEMA,
-                "job_id": "job-stale-rule",
-                "status": "in_progress",
-                "completed": {
-                    f"list:{list_url_9903}": {
-                        "url": list_url_9903,
-                        "sha256": stale_sha,
-                        "blob_path": f"blobs/{stale_sha}.html",
-                        "result_code": "list_ok_no_files",
-                    }
-                },
-            }),
-            encoding="utf-8",
-        )
-        fresh_html_9903 = make_conference_html(conf_row("9903", "測試丙", "115/11/10", "已更正", "無。"))
-        srv3 = MockMopsServer(lambda _p, _i: {"status": 200, "body": fresh_html_9903})
-        self.addCleanup(srv3.close)
-        fetcher3 = self.make_fetcher(srv3)
-        res_heal = fetcher3.fetch_decks(["9903"], "2026-11", "2026-11", job_id="job-stale-rule")
-        self.assertEqual(res_heal["exit_code"], fetch.EXIT_OK)
-        self.assertEqual(len(srv3.requests), 1)
-        self.assertEqual(len(res_heal["skipped_resumed"]), 0)
-
-    def test_in_table_no_data_row_vs_unrecognized_row_and_block_cooldown_on_receipt_error(self):
-        # 1. 表內「查無符合條件之資料」列 -> list_no_sessions；非代號未知列 -> list_invalid_format；別家代號 -> list_company_mismatch
-        in_table_no_data = (
-            "<html><body><table id='myTable'><thead><tr>"
-            "<th>公司代號</th><th>公司名稱</th><th>召開法人說明會日期</th><th>時間</th><th>地點</th><th>說明</th><th>中文檔案</th>"
-            "</tr></thead><tr><td colspan='7'>查無符合條件之資料</td></tr></table></body></html>"
-        ).encode("utf-8")
-        p_no = fetch.parse_conference_list(in_table_no_data, "9901")
-        self.assertTrue(p_no["ok"])
-        self.assertEqual(p_no["code"], "list_no_sessions")
-
-        unrec_row = make_conference_html("<tr><td>非代號文字</td><td>甲</td><td>115/11/10</td><td>14:00</td><td>線上</td><td>說明</td><td>無</td></tr>")
-        p_unrec = fetch.parse_conference_list(unrec_row, "9901")
-        self.assertFalse(p_unrec["ok"])
-        self.assertEqual(p_unrec["code"], "list_invalid_format")
-
-        other_row = make_conference_html(conf_row("9902", "乙", "115/11/10", "他家", "無"))
-        p_other = fetch.parse_conference_list(other_row, "9901")
-        self.assertFalse(p_other["ok"])
-        self.assertEqual(p_other["code"], "list_company_mismatch")
+        out_buf = io.StringIO()
+        err_buf = io.StringIO()
+        with contextlib.redirect_stdout(out_buf), contextlib.redirect_stderr(err_buf):
+            rc = fetch_originals.main(
+                ["--state", str(self.state), "decks", "--codes", "9901", "--start", "2026-11", "--end", "2026-11"],
+                transport=fetch.LocalTestTransport("127.0.0.1", srv.port),
+                ledger_dir=self.ledger,
+                now_fn=lambda: FIXED_NOW,
+                clock_fn=self.fake_clock,
+                sleep_fn=self.fake_sleep,
+            )
+        self.assertEqual(rc, fetch.EXIT_FAILED)
+        payload = json.loads(out_buf.getvalue())
+        self.assertEqual(payload["summary"]["needs_human_count"], 2)
+        self.assertIn("needs_human: 2", err_buf.getvalue())
 
         # 2. HTTP 429 與 HTTP 200 擋頁即使寫收據時磁碟滿拋 OSError，帳本冷卻仍必須透過 try/finally 寫入
         for idx, resp_payload in enumerate([
@@ -1806,12 +1569,12 @@ class Round4ReviewRegressionTests(FetchTestCase):
         ]):
             state_dir = self.tmp / f"blk-err-state-{idx}"
             ledger_dir = self.tmp / f"blk-err-ledger-{idx}"
-            srv = MockMopsServer(lambda _p, _i, payload=resp_payload: payload)
-            self.addCleanup(srv.close)
-            fetcher = fetch.Fetcher(
+            srv_blk = MockMopsServer(lambda _p, _i, pl=resp_payload: pl)
+            self.addCleanup(srv_blk.close)
+            fetcher_blk = fetch.Fetcher(
                 state_dir,
                 ledger_dir=ledger_dir,
-                transport=fetch.LocalTestTransport("127.0.0.1", srv.port),
+                transport=fetch.LocalTestTransport("127.0.0.1", srv_blk.port),
                 now_fn=lambda: FIXED_NOW,
                 clock_fn=self.fake_clock,
                 sleep_fn=self.fake_sleep,
@@ -1820,9 +1583,9 @@ class Round4ReviewRegressionTests(FetchTestCase):
             def fail_record(*_args, **_kwargs):
                 raise OSError("disk full on receipt")
 
-            fetcher._record_row = fail_record  # type: ignore[method-assign]
+            fetcher_blk._record_row = fail_record  # type: ignore[method-assign]
             with self.assertRaises(OSError):
-                fetcher.fetch_financials(["9901"], ["2026Q3"])
+                fetcher_blk.fetch_financials(["9901"], ["2026Q3"])
             snap = fetch.FetchLedger(ledger_dir, "2026-12-12").snapshot()
             self.assertIsNotNone(snap["blocked"])
             self.assertEqual(
