@@ -277,6 +277,7 @@ class SearchTests(unittest.TestCase):
                 code="23301",
                 name="乙權證",
                 date="2026-12-01",
+                sha="1" * 64,
                 pages=[(1, shared_line)],
             )
             search.build_index(corpus, idx)
