@@ -1,0 +1,169 @@
+{
+  "schema": "relay-quiz-key/v1",
+  "cutoff": "2026-11-21",
+  "salt": "ee315ee04b29458e833d23c79d19dcff98dd6e81ccf35357e5269defc028e04a",
+  "source_provenance": {
+    "source_path": "research/docs/imap/expired-evidence/rs52/disposition.json",
+    "source_sha256": "e3ccc70a03bc76378a0fe19a685fec4b2f12713b2bc8df8f840a82cc7436b19c",
+    "note": "RS-52 有答案之 5 筆（3 更新、2 撤回）公開處置紀錄；2344 缺／漲與 1303 轉已對齊 RS-55 獨立覆核等價頁組。僅供回歸防再犯。"
+  },
+  "cases": [
+    {
+      "case_id": "c-956ca20883ca0e58",
+      "stock_code": "2344",
+      "field": "漲",
+      "cutoff": "2026-11-21",
+      "set": "regression",
+      "kind": "stated",
+      "expected_status": "supports",
+      "expected_page_groups": [
+        [
+          {
+            "original_sha256": "d2d72227b9f1c85376303ff243d25c397cd883dbd5f06cf6e7f93c28e762196a",
+            "page_number": 21
+          }
+        ]
+      ],
+      "source_type": "deck",
+      "provenance": {
+        "source_ref": "4/2344/factors.漲",
+        "corrected": true
+      }
+    },
+    {
+      "case_id": "c-d2ba949432deec08",
+      "stock_code": "2344",
+      "field": "缺",
+      "cutoff": "2026-11-21",
+      "set": "regression",
+      "kind": "stated",
+      "expected_status": "supports",
+      "expected_page_groups": [
+        [
+          {
+            "original_sha256": "d2d72227b9f1c85376303ff243d25c397cd883dbd5f06cf6e7f93c28e762196a",
+            "page_number": 21
+          },
+          {
+            "original_sha256": "d2d72227b9f1c85376303ff243d25c397cd883dbd5f06cf6e7f93c28e762196a",
+            "page_number": 29
+          },
+          {
+            "original_sha256": "d2d72227b9f1c85376303ff243d25c397cd883dbd5f06cf6e7f93c28e762196a",
+            "page_number": 30
+          }
+        ]
+      ],
+      "source_type": "deck",
+      "provenance": {
+        "source_ref": "4/2344/factors.缺",
+        "corrected": true
+      }
+    },
+    {
+      "case_id": "c-7018c83bfa5f85fb",
+      "stock_code": "1303",
+      "field": "轉",
+      "cutoff": "2026-11-21",
+      "set": "regression",
+      "kind": "stated",
+      "expected_status": "supports",
+      "expected_page_groups": [
+        [
+          {
+            "original_sha256": "14de2446906f8f86ccc0683bbbcebd4edaabd342fe7390b4cb7f618269b693c2",
+            "page_number": 10
+          },
+          {
+            "original_sha256": "14de2446906f8f86ccc0683bbbcebd4edaabd342fe7390b4cb7f618269b693c2",
+            "page_number": 11
+          },
+          {
+            "original_sha256": "14de2446906f8f86ccc0683bbbcebd4edaabd342fe7390b4cb7f618269b693c2",
+            "page_number": 12
+          }
+        ],
+        [
+          {
+            "original_sha256": "ea74c4d95b399c0b987873807f0775cf481ed4112b1ec1f8e6e83b6b38d8f428",
+            "page_number": 10
+          },
+          {
+            "original_sha256": "ea74c4d95b399c0b987873807f0775cf481ed4112b1ec1f8e6e83b6b38d8f428",
+            "page_number": 11
+          },
+          {
+            "original_sha256": "ea74c4d95b399c0b987873807f0775cf481ed4112b1ec1f8e6e83b6b38d8f428",
+            "page_number": 12
+          }
+        ]
+      ],
+      "source_type": "deck",
+      "provenance": {
+        "source_ref": "19/1303/factors.轉",
+        "corrected": false
+      }
+    },
+    {
+      "case_id": "c-c4288fb80209768a",
+      "stock_code": "1303",
+      "field": "估值",
+      "cutoff": "2026-11-21",
+      "set": "regression",
+      "kind": "stated",
+      "expected_status": "weakens",
+      "expected_page_groups": [
+        [
+          {
+            "original_sha256": "14de2446906f8f86ccc0683bbbcebd4edaabd342fe7390b4cb7f618269b693c2",
+            "page_number": 10
+          },
+          {
+            "original_sha256": "14de2446906f8f86ccc0683bbbcebd4edaabd342fe7390b4cb7f618269b693c2",
+            "page_number": 11
+          },
+          {
+            "original_sha256": "14de2446906f8f86ccc0683bbbcebd4edaabd342fe7390b4cb7f618269b693c2",
+            "page_number": 12
+          }
+        ]
+      ],
+      "source_type": "deck",
+      "provenance": {
+        "source_ref": "19/1303/valuation",
+        "corrected": false
+      }
+    },
+    {
+      "case_id": "c-30d4174869b793e9",
+      "stock_code": "1303",
+      "field": "估值.EPS",
+      "cutoff": "2026-11-21",
+      "set": "regression",
+      "kind": "stated",
+      "expected_status": "weakens",
+      "expected_page_groups": [
+        [
+          {
+            "original_sha256": "14de2446906f8f86ccc0683bbbcebd4edaabd342fe7390b4cb7f618269b693c2",
+            "page_number": 10
+          },
+          {
+            "original_sha256": "14de2446906f8f86ccc0683bbbcebd4edaabd342fe7390b4cb7f618269b693c2",
+            "page_number": 11
+          },
+          {
+            "original_sha256": "14de2446906f8f86ccc0683bbbcebd4edaabd342fe7390b4cb7f618269b693c2",
+            "page_number": 12
+          }
+        ]
+      ],
+      "source_type": "deck",
+      "provenance": {
+        "source_ref": "19/1303/valuation.eps",
+        "corrected": false
+      }
+    }
+  ],
+  "key_id": "183771ad350451aaf1270a97336d84a3fd9bf56bfd1ea535194978e8821f122f"
+}

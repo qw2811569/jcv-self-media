@@ -1,0 +1,103 @@
+{
+  "schema": "relay-quiz-question/v1",
+  "key_id": "509adb5202e5dade80f88882cbd355b6ebd8fb78e640be991c3ca4ed343df23f",
+  "cutoff": "2026-11-21",
+  "questions": [
+    {
+      "case_id": "c-59c75169cabb4a3a",
+      "stock_code": "8028",
+      "field": "轉",
+      "cutoff": "2026-11-21"
+    },
+    {
+      "case_id": "c-c46a9087b7013646",
+      "stock_code": "2344",
+      "field": "缺",
+      "cutoff": "2026-11-21"
+    },
+    {
+      "case_id": "c-f2990f8c3c10d252",
+      "stock_code": "2337",
+      "field": "缺",
+      "cutoff": "2026-11-21"
+    },
+    {
+      "case_id": "c-0dd54131f77e2ea9",
+      "stock_code": "1303",
+      "field": "催化",
+      "cutoff": "2026-11-21"
+    },
+    {
+      "case_id": "c-e6cea3b0d6501d47",
+      "stock_code": "1303",
+      "field": "轉",
+      "cutoff": "2026-11-21"
+    },
+    {
+      "case_id": "c-957dee749aa20e50",
+      "stock_code": "3711",
+      "field": "催化",
+      "cutoff": "2026-11-21"
+    },
+    {
+      "case_id": "c-5b8446b595a645d1",
+      "stock_code": "6472",
+      "field": "轉",
+      "cutoff": "2026-11-21"
+    },
+    {
+      "case_id": "c-d75af8c4a0b541c1",
+      "stock_code": "2344",
+      "field": "轉",
+      "cutoff": "2026-11-21"
+    },
+    {
+      "case_id": "c-3d592f2017befa2f",
+      "stock_code": "3443",
+      "field": "轉",
+      "cutoff": "2026-11-21"
+    },
+    {
+      "case_id": "c-b808083b21f33b78",
+      "stock_code": "2344",
+      "field": "漲",
+      "cutoff": "2026-11-21"
+    },
+    {
+      "case_id": "c-98c3874aa0bbe492",
+      "stock_code": "3661",
+      "field": "轉",
+      "cutoff": "2026-11-21"
+    },
+    {
+      "case_id": "c-860e118ee1c92cb3",
+      "stock_code": "6446",
+      "field": "轉",
+      "cutoff": "2026-11-21"
+    },
+    {
+      "case_id": "c-29a24751476ac2ea",
+      "stock_code": "3711",
+      "field": "轉",
+      "cutoff": "2026-11-21"
+    },
+    {
+      "case_id": "c-d63cef82f67cb8d3",
+      "stock_code": "6472",
+      "field": "缺",
+      "cutoff": "2026-11-21"
+    },
+    {
+      "case_id": "c-ad3382d147c11814",
+      "stock_code": "1560",
+      "field": "轉",
+      "cutoff": "2026-11-21"
+    },
+    {
+      "case_id": "c-7af92c6b4eb46c64",
+      "stock_code": "3231",
+      "field": "轉",
+      "cutoff": "2026-11-21"
+    }
+  ]
+}

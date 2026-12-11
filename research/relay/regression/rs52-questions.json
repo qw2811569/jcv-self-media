@@ -1,0 +1,37 @@
+{
+  "schema": "relay-quiz-question/v1",
+  "key_id": "183771ad350451aaf1270a97336d84a3fd9bf56bfd1ea535194978e8821f122f",
+  "cutoff": "2026-11-21",
+  "questions": [
+    {
+      "case_id": "c-956ca20883ca0e58",
+      "stock_code": "2344",
+      "field": "漲",
+      "cutoff": "2026-11-21"
+    },
+    {
+      "case_id": "c-c4288fb80209768a",
+      "stock_code": "1303",
+      "field": "估值",
+      "cutoff": "2026-11-21"
+    },
+    {
+      "case_id": "c-d2ba949432deec08",
+      "stock_code": "2344",
+      "field": "缺",
+      "cutoff": "2026-11-21"
+    },
+    {
+      "case_id": "c-7018c83bfa5f85fb",
+      "stock_code": "1303",
+      "field": "轉",
+      "cutoff": "2026-11-21"
+    },
+    {
+      "case_id": "c-30d4174869b793e9",
+      "stock_code": "1303",
+      "field": "估值.EPS",
+      "cutoff": "2026-11-21"
+    }
+  ]
+}
