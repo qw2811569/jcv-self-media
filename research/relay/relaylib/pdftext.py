@@ -216,12 +216,27 @@ def select_page_source(text_layer_text, image_ocr_text, *, embedded_image_count=
             "metrics": metrics,
         }
 
+    is_mixed_image = embedded_image_count > 0 and surplus_chars >= MIXED_IMAGE_OCR_ONLY_CHARS
+    is_mixed_vector = (
+        embedded_image_count == 0
+        and surplus_chars >= MIXED_VECTOR_OCR_ONLY_CHARS
+        and surplus_ratio >= MIXED_VECTOR_OCR_ONLY_RATIO
+    )
+
     if tl_non_ws >= MIN_CHARS_FOR_GARBLED_CHECK and tl_ratio > MAX_GARBLED_RATIO:
         if ocr_non_ws > 0 and ocr_coverage_ratio >= MIN_OCR_COVERAGE_RATIO:
             return {
                 "page_kind": "image_ocr",
                 "text_source": "image_ocr",
                 "selection_reason": "text_layer_garbled_use_ocr",
+                "page_text": ocr,
+                "metrics": metrics,
+            }
+        if ocr_non_ws > 0 and is_mixed_image:
+            return {
+                "page_kind": "mixed",
+                "text_source": "image_ocr",
+                "selection_reason": "mixed_text_garbled_ocr_partial",
                 "page_text": ocr,
                 "metrics": metrics,
             }
@@ -242,7 +257,7 @@ def select_page_source(text_layer_text, image_ocr_text, *, embedded_image_count=
     )
     if tl_fragmented:
         if ocr_non_fragmented and ocr_coverage_ratio >= MIN_OCR_COVERAGE_RATIO:
-            if embedded_image_count > 0 and surplus_chars >= MIXED_IMAGE_OCR_ONLY_CHARS:
+            if is_mixed_image:
                 return {
                     "page_kind": "mixed",
                     "text_source": "image_ocr",
@@ -257,6 +272,14 @@ def select_page_source(text_layer_text, image_ocr_text, *, embedded_image_count=
                 "page_text": ocr,
                 "metrics": metrics,
             }
+        if ocr_non_ws > 0 and (is_mixed_image or is_mixed_vector):
+            return {
+                "page_kind": "mixed",
+                "text_source": "image_ocr",
+                "selection_reason": "mixed_text_fragmented_ocr_partial",
+                "page_text": ocr,
+                "metrics": metrics,
+            }
         return {
             "page_kind": "text_layer",
             "text_source": "text_layer",
@@ -265,7 +288,7 @@ def select_page_source(text_layer_text, image_ocr_text, *, embedded_image_count=
             "metrics": metrics,
         }
 
-    if embedded_image_count > 0 and surplus_chars >= MIXED_IMAGE_OCR_ONLY_CHARS:
+    if is_mixed_image:
         return {
             "page_kind": "mixed",
             "text_source": "image_ocr",
@@ -274,11 +297,7 @@ def select_page_source(text_layer_text, image_ocr_text, *, embedded_image_count=
             "metrics": metrics,
         }
 
-    if (
-        embedded_image_count == 0
-        and surplus_chars >= MIXED_VECTOR_OCR_ONLY_CHARS
-        and surplus_ratio >= MIXED_VECTOR_OCR_ONLY_RATIO
-    ):
+    if is_mixed_vector:
         return {
             "page_kind": "mixed",
             "text_source": "image_ocr",
@@ -674,6 +693,15 @@ def build_document_from_raw(raw, source_info, *, dpi=DEFAULT_DPI):
     raw_dpi = raw["dpi"]
     if type(raw_dpi) is not int or not (MIN_DPI <= raw_dpi <= MAX_DPI):
         raise RelayError("pdf_raw_invalid", "dpi")
+    if raw_dpi != dpi:
+        raise RelayError("pdf_raw_invalid", "dpi_mismatch")
+
+    tool_version = raw.get("tool_version")
+    if not isinstance(tool_version, str) or not tool_version.strip():
+        raise RelayError("pdf_raw_invalid", "tool_version")
+    macos_version = raw.get("macos_version")
+    if not isinstance(macos_version, str) or not macos_version.strip():
+        raise RelayError("pdf_raw_invalid", "macos_version")
 
     vision_rev = raw.get("vision_revision")
     if type(vision_rev) is not int:
@@ -695,9 +723,9 @@ def build_document_from_raw(raw, source_info, *, dpi=DEFAULT_DPI):
         "page_count": page_count,
         "document_fingerprint": doc_fp,
         "environment": {
-            "tool_version": str(raw.get("tool_version") or ""),
+            "tool_version": tool_version,
             "python_module_version": PYTHON_MODULE_VERSION,
-            "macos_version": str(raw.get("macos_version") or ""),
+            "macos_version": macos_version,
             "macos_build": str(raw.get("macos_build") or ""),
             "arch": str(raw.get("arch") or ""),
             "vision_revision": vision_rev,
@@ -859,6 +887,22 @@ def validate_document(doc):
     rule_ver = doc.get("rule_version")
     if not isinstance(rule_ver, str) or not rule_ver:
         raise RelayError("compare_schema_invalid", "rule_version")
+    if not isinstance(doc.get("rule_thresholds"), dict):
+        raise RelayError("compare_schema_invalid", "rule_thresholds")
+    env = doc.get("environment")
+    if not isinstance(env, dict):
+        raise RelayError("compare_schema_invalid", "environment")
+    if not isinstance(env.get("tool_version"), str) or not env["tool_version"].strip():
+        raise RelayError("compare_schema_invalid", "environment_tool_version")
+    if not isinstance(env.get("macos_version"), str) or not env["macos_version"].strip():
+        raise RelayError("compare_schema_invalid", "environment_macos_version")
+    if type(env.get("dpi")) is not int or not (MIN_DPI <= env["dpi"] <= MAX_DPI):
+        raise RelayError("compare_schema_invalid", "environment_dpi")
+    if type(env.get("vision_revision")) is not int:
+        raise RelayError("compare_schema_invalid", "environment_vision_revision")
+    env_langs = env.get("vision_languages")
+    if not isinstance(env_langs, list) or not env_langs or not all(isinstance(x, str) and x for x in env_langs):
+        raise RelayError("compare_schema_invalid", "environment_vision_languages")
     page_count = doc.get("page_count")
     pages = doc.get("pages")
     if type(page_count) is not int or page_count < 1:
@@ -1052,7 +1096,7 @@ def compare_documents(doc_a, doc_b, *, citations=None):
         raise RelayError("compare_source_sha_mismatch")
     if doc_a["page_count"] != doc_b["page_count"]:
         raise RelayError("compare_page_count_mismatch")
-    if doc_a.get("rule_version") != doc_b.get("rule_version"):
+    if doc_a.get("rule_version") != doc_b.get("rule_version") or doc_a.get("rule_thresholds") != doc_b.get("rule_thresholds"):
         raise RelayError("compare_rule_version_mismatch")
 
     page_count = doc_a["page_count"]

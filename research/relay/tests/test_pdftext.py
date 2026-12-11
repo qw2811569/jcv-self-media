@@ -159,6 +159,12 @@ class SelectionRuleTests(unittest.TestCase):
         self.assertEqual(sel_insuff["text_source"], "text_layer")
         self.assertEqual(sel_insuff["selection_reason"], "text_layer_garbled_ocr_insufficient")
 
+        # 亂碼長頁若同時含內嵌圖片且 OCR 多出圖中文字（>= 6 字），即使覆蓋率不足仍須標為 mixed / image_ocr
+        sel_garbled_mixed = pdftext.select_page_source(tl_long, "圖表毛利率四十五點八趴", embedded_image_count=1)
+        self.assertEqual(sel_garbled_mixed["page_kind"], "mixed")
+        self.assertEqual(sel_garbled_mixed["text_source"], "image_ocr")
+        self.assertEqual(sel_garbled_mixed["selection_reason"], "mixed_text_garbled_ocr_partial")
+
     def test_garbled_text_layer_when_ocr_empty_keeps_text_layer(self):
         tl = "\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd正常字"
         sel = pdftext.select_page_source(tl, "", embedded_image_count=0)
@@ -232,10 +238,25 @@ class SelectionRuleTests(unittest.TestCase):
         self.assertEqual(sel_page_num_only["selection_reason"], "text_layer_fragmented_ocr_insufficient")
         self.assertEqual(sel_page_num_only["page_text"], tl)
 
-        # 有內嵌圖＋直書 20 行但 OCR 只多出很少字（覆蓋率不足）：仍不可用殘缺 OCR 覆蓋
+        # 有內嵌圖＋直書 20 行但 OCR 只多出很少字（低於 6 字混合門檻）：仍不可用殘缺 OCR 覆蓋
         sel_img_insuff = pdftext.select_page_source(tl, "附圖3", embedded_image_count=1)
         self.assertEqual(sel_img_insuff["page_kind"], "text_layer")
         self.assertEqual(sel_img_insuff["selection_reason"], "text_layer_fragmented_ocr_insufficient")
+
+        # 直書 120 字＋內嵌圖片 40 字橫排文字（覆蓋率 ~0.33 < 0.50，但多出遠超 6 字）：須標 mixed / image_ocr
+        tl_120 = "\n".join(list("測試股份有限公司二零二六年第四季法人說明會營運重點報告毛利率維持穩定成長動能強勁產能利用率高" * 2 + "備註說明完整資訊內容共計百餘字"))
+        ocr_chart_40 = "附圖橫排說明：二六年資本支出金額達兩百四十億元，年增百分之三十點五。"
+        sel_frag_img_mixed = pdftext.select_page_source(tl_120, ocr_chart_40, embedded_image_count=1)
+        self.assertEqual(sel_frag_img_mixed["page_kind"], "mixed")
+        self.assertEqual(sel_frag_img_mixed["text_source"], "image_ocr")
+        self.assertEqual(sel_frag_img_mixed["selection_reason"], "mixed_text_fragmented_ocr_partial")
+
+        # 無內嵌圖＋直書 120 字＋向量轉曲圖文字 25 字（>= 15 字且 ratio >= 0.20）：須標 mixed / image_ocr
+        ocr_vec_25 = "向量圖表：先進封裝產能擴增百分之三十，毛利率提升。"
+        sel_frag_vec_mixed = pdftext.select_page_source(tl_120, ocr_vec_25, embedded_image_count=0)
+        self.assertEqual(sel_frag_vec_mixed["page_kind"], "mixed")
+        self.assertEqual(sel_frag_vec_mixed["text_source"], "image_ocr")
+        self.assertEqual(sel_frag_vec_mixed["selection_reason"], "mixed_text_fragmented_ocr_partial")
 
     def test_text_layer_with_image_and_empty_ocr_explicitly_labeled(self):
         sel = pdftext.select_page_source("簡報短標題", "", embedded_image_count=1)
@@ -400,12 +421,17 @@ class ErrorAndCompletenessTests(unittest.TestCase):
                 pdftext.build_document_from_raw(raw_missing_page_field, source_info)
             self.assertEqual(ctx_p.exception.code, "pdf_raw_invalid")
 
-        for drop_top_key in ("dpi", "vision_languages"):
+        for drop_top_key in ("dpi", "vision_languages", "tool_version", "macos_version"):
             raw_missing_top = _make_raw_output([_make_raw_page(1, native_text="text")])
             del raw_missing_top[drop_top_key]
             with self.assertRaises(RelayError) as ctx_t:
                 pdftext.build_document_from_raw(raw_missing_top, source_info)
             self.assertEqual(ctx_t.exception.code, "pdf_raw_invalid")
+
+        raw_dpi_mismatch = _make_raw_output([_make_raw_page(1, native_text="text")], dpi=300)
+        with self.assertRaises(RelayError) as ctx_dpi:
+            pdftext.build_document_from_raw(raw_dpi_mismatch, source_info, dpi=200)
+        self.assertEqual(ctx_dpi.exception.code, "pdf_raw_invalid")
 
         with tempfile.TemporaryDirectory() as tmp:
             pdf = Path(tmp) / "sample.pdf"
@@ -605,6 +631,18 @@ class CompareModeTests(unittest.TestCase):
         with self.assertRaises(RelayError) as ctx:
             pdftext.compare_documents(doc_a, doc_b)
         self.assertEqual(ctx.exception.code, "compare_rule_version_mismatch")
+
+        doc_diff_thresh = copy.deepcopy(doc_a)
+        doc_diff_thresh["rule_thresholds"]["min_ocr_coverage_ratio"] = 0.99
+        with self.assertRaises(RelayError) as ctx_th:
+            pdftext.compare_documents(doc_a, doc_diff_thresh)
+        self.assertEqual(ctx_th.exception.code, "compare_rule_version_mismatch")
+
+        bad_env_doc = copy.deepcopy(doc_a)
+        bad_env_doc["environment"] = "corrupt"
+        with self.assertRaises(RelayError) as ctx_env:
+            pdftext.validate_document(bad_env_doc)
+        self.assertEqual(ctx_env.exception.code, "compare_schema_invalid")
 
         doc_dpi = self._sample_doc([("測試內建文字內容超過二十字以上供測試", "OCR 不相關", 0)])
         doc_dpi["environment"]["dpi"] = 300
@@ -826,6 +864,10 @@ class MacOSPdfTextTests(unittest.TestCase):
             compact_p1 = "".join(p1["page_text"].split())
             for token in ("測試", "法說會", "毛利率"):
                 self.assertIn(token, compact_p1)
+        elif p1["selection_metrics"]["ocr_coverage_ratio"] < pdftext.MIN_OCR_COVERAGE_RATIO:
+            self.assertEqual(p1["page_kind"], "text_layer")
+            self.assertEqual(p1["text_source"], "text_layer")
+            self.assertEqual(p1["selection_reason"], "text_layer_fragmented_ocr_insufficient")
         else:
             self.assertEqual(p1["text_source"], "image_ocr")
 

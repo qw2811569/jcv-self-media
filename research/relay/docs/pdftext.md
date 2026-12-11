@@ -22,7 +22,7 @@
 | --- | --- | --- |
 | `MIN_TEXT_LAYER_NON_WS_CHARS` | `20` | 內建文字少於此字數時，檢查 OCR 是否補出更多內容 |
 | `MIN_OCR_ADVANTAGE_CHARS` | `10` | 內建文字過短時，OCR 需至少多出此數非空白字元才改採 `image_ocr` |
-| `MAX_GARBLED_RATIO` | `0.15` | 非空白字元中亂碼（`U+FFFD` 或控制／未定義／私用／代理字元）比例超過此值即改採 OCR |
+| `MAX_GARBLED_RATIO` | `0.15` | 非空白字元中亂碼（`U+FFFD` 或控制／未定義／私用／代理字元）比例超過此值，且 OCR 覆蓋率達標時改採 OCR |
 | `MIN_CHARS_FOR_GARBLED_CHECK` | `5` | 至少達此字數才套用亂碼比例檢查 |
 | `MIXED_IMAGE_OCR_ONLY_CHARS` | `6` | 頁內含內嵌圖片且 OCR 多出至少此字數時標 `mixed` |
 | `MIXED_VECTOR_OCR_ONLY_CHARS` | `15` | 無內嵌圖片（例如文字轉曲）時，OCR 多出至少此字數且比例達標即標 `mixed` |
@@ -35,8 +35,8 @@
 
 1. 兩份皆空：只有同時無內嵌圖片且頁面全白（`non_white_pixels == 0`）才標 `page_kind = "blank"`（`blank_page_both_empty`）；若有內嵌圖或非白繪圖卻 OCR 為空，標 `page_kind = "image_ocr"`、`text_source = "image_ocr"`（`image_present_ocr_empty`／`non_blank_page_ocr_empty`），不可誤記為空白頁。
 2. `text_layer` 無非空白字元且 `image_ocr` 有字 → `page_kind = "image_ocr"`、`text_source = "image_ocr"`（`text_layer_empty_use_ocr`）。
-3. `text_layer` 亂碼比例超標 → 僅當 `image_ocr` 達最低覆蓋率（`>= 0.50`）才改採 `image_ocr`（`text_layer_garbled_use_ocr`），否則保留 `text_layer` 並標 `text_layer_garbled_ocr_empty` 或 `text_layer_garbled_ocr_insufficient`。
-4. `text_layer` 單字斷行錯序 → 若 `image_ocr` 正常斷行且覆蓋率達標（`>= 0.50`）才採 `image_ocr`（若同時含圖片多出文字則標 `mixed`），否則保留 `text_layer` 並標 `text_layer_fragmented_ocr_empty`／`text_layer_fragmented_ocr_insufficient`。
+3. `text_layer` 亂碼比例超標 → 僅當 `image_ocr` 達最低覆蓋率（`>= 0.50`）才改採 `image_ocr`（`text_layer_garbled_use_ocr`）；若覆蓋率不足但含內嵌圖且多出達混合門檻，改標 `mixed`／`image_ocr`（`mixed_text_garbled_ocr_partial`），否則保留 `text_layer` 並標 `text_layer_garbled_ocr_empty` 或 `text_layer_garbled_ocr_insufficient`。
+4. `text_layer` 單字斷行錯序 → 若 `image_ocr` 正常斷行且覆蓋率達標（`>= 0.50`）才採 `image_ocr`（若同時含圖片多出文字則標 `mixed`）；若覆蓋率不足但達混合門檻（內嵌圖多出 `>= 6` 字或無內嵌圖多出 `>= 15` 字且比例 `>= 0.20`）改標 `mixed`／`image_ocr`（`mixed_text_fragmented_ocr_partial`），否則保留 `text_layer` 並標 `text_layer_fragmented_ocr_empty`／`text_layer_fragmented_ocr_insufficient`。
 5. 同一頁部分為內建文字、部分為圖片／轉曲文字（即使內建文字為短標題）→ 標 `page_kind = "mixed"`，**同時列出 `text_layer` 與 `image_ocr` 兩份完整文字**，對外的 `text_source` 取較不可信的 `"image_ocr"`。
 6. `text_layer` 含內嵌圖但 OCR 為空（未達混合且非亂碼／斷行）→ 維持 `text_layer` 並標 `text_layer_with_image_ocr_empty`。
 7. `text_layer` 字數少於 `20`（且未達 `mixed` 門檻）→ 若 OCR 多出 `>= 10` 字且總字數更多則採 `image_ocr`（`text_layer_too_short_use_ocr`），否則維持 `text_layer`（`text_layer_short_no_ocr_gain`）。
@@ -80,6 +80,8 @@ python3 research/relay/extract_text.py compare --left macbook.json --right macmi
 # 查詢環境與 Vision 版本
 python3 research/relay/extract_text.py info
 ```
+
+註：`--timeout` 預設為 `120` 秒（整份 PDF 合計）；長簡報（例如 100 頁以上）請視頁數調高 `--timeout`。
 
 ## 測試方式
 
