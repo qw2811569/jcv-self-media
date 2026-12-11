@@ -1715,9 +1715,13 @@ class DeckVerifiedIntakeTests(unittest.TestCase):
             diff_pdf_bytes = make_minimal_pdf(2, extra_bytes=b"DIFF-ORIG")
             diff_pdf = root / "9993-丙公司-20261208.pdf"
             diff_pdf.write_bytes(diff_pdf_bytes)
+            same_4b_pages = [
+                dict(p, page_kind="mixed" if p["text_source"] == "image_ocr" else "text_layer")
+                for p in verified_deck["pages"]
+            ]
             dup_content_res = deck.ingest_verified(
                 diff_pdf,
-                make_pdftext(diff_pdf_bytes, code="9993", name="丙公司", date="2026-12-08", pages=verified_deck["pages"]),
+                make_pdftext(diff_pdf_bytes, code="9993", name="丙公司", date="2026-12-08", pages=same_4b_pages),
                 make_fetch_receipt(diff_pdf_bytes, code="9993", date="2026-12-08"),
                 existing_decks=[verified_deck],
             )
@@ -1732,7 +1736,7 @@ class DeckVerifiedIntakeTests(unittest.TestCase):
             newer_pdf.write_bytes(newer_pdf_bytes)
             newer_res = deck.ingest_verified(
                 newer_pdf,
-                make_pdftext(newer_pdf_bytes, date="2026-12-10", pages=verified_deck["pages"]),
+                make_pdftext(newer_pdf_bytes, date="2026-12-10", pages=same_4b_pages),
                 make_fetch_receipt(newer_pdf_bytes, date="2026-12-10"),
                 existing_decks=[verified_deck],
             )
@@ -1797,6 +1801,199 @@ class DeckVerifiedIntakeTests(unittest.TestCase):
             self.assertFalse(res_cyc["ok"])
             self.assertFalse(res_cyc["eligible"])
             self.assertIn("deck_pdf_invalid", res_cyc["codes"])
+
+    def test_round2_fixes_batch_same_sha_page_kind_verify_metadata_and_chronological_dedup(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            pdf_bytes = make_minimal_pdf(2)
+            pdf_sha = sha256(pdf_bytes)
+
+            # 1. M1：4a 批次收據裡同一份 PDF（同 SHA）出現兩個日期，第一份收下、第二份以原件重複拒收，不應回 deck_fetch_receipt_invalid。
+            fr_two_dates = {
+                "schema": "relay-fetch/v1",
+                "rows": [
+                    {
+                        "url": "https://mopsov.twse.com.tw/nas/STR/990120261201M001.pdf",
+                        "kind": "deck_pdf",
+                        "co_id": "9901",
+                        "filename": "990120261201M001.pdf",
+                        "filename_date": "2026-12-01",
+                        "captured_at": "2026-12-11T10:00:00+08:00",
+                        "http_status": 200,
+                        "bytes": len(pdf_bytes),
+                        "sha256": pdf_sha,
+                        "result_code": "ok",
+                    },
+                    {
+                        "url": "https://mopsov.twse.com.tw/nas/STR/990120261208M001.pdf",
+                        "kind": "deck_pdf",
+                        "co_id": "9901",
+                        "filename": "990120261208M001.pdf",
+                        "filename_date": "2026-12-08",
+                        "captured_at": "2026-12-11T10:00:10+08:00",
+                        "http_status": 200,
+                        "bytes": len(pdf_bytes),
+                        "sha256": pdf_sha,
+                        "result_code": "ok",
+                    },
+                ],
+            }
+            p_dec01 = root / "9901-測試科-20261201.pdf"
+            p_dec01.write_bytes(pdf_bytes)
+            r_dec01 = deck.ingest_verified(p_dec01, make_pdftext(pdf_bytes, date="2026-12-01"), fr_two_dates)
+            self.assertTrue(r_dec01["ok"], r_dec01.get("codes"))
+            d1 = r_dec01["deck"]
+            self.assertEqual(d1["doc_date"], "2026-12-01")
+
+            p_dec08 = root / "9901-測試科-20261208.pdf"
+            p_dec08.write_bytes(pdf_bytes)
+            r_dec08 = deck.ingest_verified(
+                p_dec08,
+                make_pdftext(pdf_bytes, date="2026-12-08"),
+                fr_two_dates,
+                existing_decks=[d1],
+            )
+            self.assertFalse(r_dec08["ok"])
+            self.assertEqual(r_dec08["codes"], ["deck_duplicate_original_sha256"])
+
+            # 同日 M001／M002 同 SHA：用 MOPS 檔名消歧；用 <sha>.pdf 則因無法分辨 M001/M002 而拒收。
+            fr_m001_m002 = {
+                "schema": "relay-fetch/v1",
+                "rows": [
+                    {
+                        "url": "https://mopsov.twse.com.tw/nas/STR/990120261201M001.pdf",
+                        "kind": "deck_pdf",
+                        "co_id": "9901",
+                        "filename": "990120261201M001.pdf",
+                        "filename_date": "2026-12-01",
+                        "captured_at": "2026-12-11T10:00:00+08:00",
+                        "http_status": 200,
+                        "bytes": len(pdf_bytes),
+                        "sha256": pdf_sha,
+                        "result_code": "ok",
+                    },
+                    {
+                        "url": "https://mopsov.twse.com.tw/nas/STR/990120261201M002.pdf",
+                        "kind": "deck_pdf",
+                        "co_id": "9901",
+                        "filename": "990120261201M002.pdf",
+                        "filename_date": "2026-12-01",
+                        "captured_at": "2026-12-11T10:00:10+08:00",
+                        "http_status": 200,
+                        "bytes": len(pdf_bytes),
+                        "sha256": pdf_sha,
+                        "result_code": "ok",
+                    },
+                ],
+            }
+            p_m001 = root / "990120261201M001.pdf"
+            p_m001.write_bytes(pdf_bytes)
+            r_m001 = deck.ingest_verified(
+                p_m001,
+                make_pdftext(pdf_bytes, filename="990120261201M001.pdf"),
+                fr_m001_m002,
+                company_name="測試科",
+            )
+            self.assertTrue(r_m001["ok"], r_m001.get("codes"))
+            self.assertEqual(r_m001["deck"]["source_url"], "https://mopsov.twse.com.tw/nas/STR/990120261201M001.pdf")
+
+            p_m002 = root / "990120261201M002.pdf"
+            p_m002.write_bytes(pdf_bytes)
+            r_m002 = deck.ingest_verified(
+                p_m002,
+                make_pdftext(pdf_bytes, filename="990120261201M002.pdf"),
+                fr_m001_m002,
+                company_name="測試科",
+                existing_decks=[r_m001["deck"]],
+            )
+            self.assertFalse(r_m002["ok"])
+            self.assertEqual(r_m002["codes"], ["deck_duplicate_original_sha256", "deck_duplicate_content"])
+
+            p_ambig = root / f"{pdf_sha}.pdf"
+            p_ambig.write_bytes(pdf_bytes)
+            r_ambig = deck.ingest_verified(
+                p_ambig,
+                make_pdftext(pdf_bytes, filename=p_ambig.name),
+                fr_m001_m002,
+                company_name="測試科",
+            )
+            self.assertFalse(r_ambig["ok"])
+            self.assertIn("deck_fetch_receipt_invalid", r_ambig["codes"])
+
+            # 2. Minor 1 & 2：verify_deck_original 檢查日期／代號／網址／doc_id 與頁碼，且不拋 KeyError／TypeError。
+            for field, val, exp_code in (
+                ("doc_date", "2026-12-09", "deck_metadata_missing"),
+                ("stock_code", "9992", "deck_metadata_missing"),
+                ("source_url", "https://mopsov.twse.com.tw/nas/STR/999220261201M001.pdf", "deck_stock_code_mismatch"),
+                ("doc_id", "9901:2026-12-01:deadbeef0000", "deck_metadata_missing"),
+            ):
+                bad_d = copy.deepcopy(d1)
+                bad_d[field] = val
+                vr = deck.verify_deck_original(bad_d, p_dec01)
+                self.assertFalse(vr["ok"], field)
+                self.assertIn(exp_code, vr["codes"], field)
+
+            missing_pnum_d = copy.deepcopy(d1)
+            missing_pnum_d["pages"][0].pop("page_number")
+            vr_pnum = deck.verify_deck_original(missing_pnum_d, p_dec01)
+            self.assertFalse(vr_pnum["ok"])
+            self.assertIn("deck_page_sequence", vr_pnum["codes"])
+
+            fr_unhashable = copy.deepcopy(fr_m001_m002)
+            fr_unhashable["rows"][0]["bytes"] = [len(pdf_bytes)]
+            r_unhash = deck.ingest_verified(
+                p_ambig,
+                make_pdftext(pdf_bytes, filename=p_ambig.name),
+                fr_unhashable,
+                company_name="測試科",
+            )
+            self.assertFalse(r_unhash["ok"])
+            self.assertIn("deck_fetch_receipt_invalid", r_unhash["codes"])
+
+            # 3. Minor 3：page_kind 必填且須與 text_source／空白頁一致。
+            pt_no_kind = make_pdftext(pdf_bytes)
+            pt_no_kind["pages"][0].pop("page_kind")
+            r_nk = deck.ingest_verified(p_dec01, pt_no_kind, fr_two_dates)
+            self.assertFalse(r_nk["ok"])
+            self.assertIn("deck_verified_text_source_invalid", r_nk["codes"])
+
+            pt_bad_img = make_pdftext(pdf_bytes)
+            pt_bad_img["pages"][0]["page_kind"] = "image_ocr"
+            pt_bad_img["pages"][0]["text_source"] = "text_layer"
+            r_bi = deck.ingest_verified(p_dec01, pt_bad_img, fr_two_dates)
+            self.assertFalse(r_bi["ok"])
+            self.assertIn("deck_verified_text_source_invalid", r_bi["codes"])
+
+            pt_bad_tl = make_pdftext(pdf_bytes)
+            pt_bad_tl["pages"][0]["page_kind"] = "text_layer"
+            pt_bad_tl["pages"][0]["text_source"] = "image_ocr"
+            r_bt = deck.ingest_verified(p_dec01, pt_bad_tl, fr_two_dates)
+            self.assertFalse(r_bt["ok"])
+            self.assertIn("deck_verified_text_source_invalid", r_bt["codes"])
+
+            pt_bad_blank = make_pdftext(pdf_bytes)
+            pt_bad_blank["pages"][0]["page_kind"] = "blank"
+            r_bb = deck.ingest_verified(p_dec01, pt_bad_blank, fr_two_dates)
+            self.assertFalse(r_bb["ok"])
+            self.assertIn("deck_verified_text_source_invalid", r_bb["codes"])
+
+            # 4. Minor 4：ingest_dir 依 doc_date 先後去重，代號較小但日期較晚的未來檔不能擠掉較早的檔。
+            dir_chrono = root / "chrono"
+            dir_chrono.mkdir()
+            same_body = [(1, "相同全文內容，較早日期公司應保留。")]
+            (dir_chrono / "9901-舊公司-20261201.md").write_text(
+                make_deck_md(code="9901", name="舊公司", date="2026-12-01", sha="1" * 64, pages=same_body),
+                encoding="utf-8",
+            )
+            (dir_chrono / "1101-晚公司-20261205.md").write_text(
+                make_deck_md(code="1101", name="晚公司", date="2026-12-05", sha="2" * 64, pages=same_body),
+                encoding="utf-8",
+            )
+            chrono_out = deck.ingest_dir(dir_chrono)
+            self.assertEqual(chrono_out["accepted_count"], 1)
+            self.assertEqual(chrono_out["accepted"][0]["filename"], "9901-舊公司-20261201.md")
+            self.assertEqual(chrono_out["rejected"][0]["filename"], "1101-晚公司-20261205.md")
+            self.assertEqual(chrono_out["rejected"][0]["duplicate_of"], "9901-舊公司-20261201.md")
 
 
 if __name__ == "__main__":

@@ -57,6 +57,7 @@
      - **全空白簡報**：所有頁皆無非空白文字時略過全文指紋比對，避免兩份空檔誤互擋。
 - 拒收項目同時附上 `duplicate_of`（最早相符的既有檔名）與 `duplicate_matches`（分別記錄 `original_sha256` 與 `content_sha256` 的相符 `filename`、`doc_id`、`sha256`）。
 - 已被拒收的檔案不會進入比對集合，不污染後續正常檔案的收件。
+- `ingest_dir` 依文件日期由早到晚（同日再依檔名）執行去重比對，避免較晚日期但股票代號較小的檔案擠掉既有較早日期簡報。
 - `ingest_verified` 僅對 `intake_source == "verified"` 的已收簡報擋重複；若與舊批 `legacy` 撞到指紋，只記錄於 `verification.legacy_duplicate_matches`，不阻擋正式原件收件。
 
 ## 5. 全形數字限制
@@ -82,12 +83,12 @@
 4. **4a 抓取收據（`relay-fetch/v1`）與 4b 逐頁文字（`relay-pdftext/v1`）三邊核對**：
    - 4a 收據：`schema == "relay-fetch/v1"`，從 `rows` 中挑選 `kind == "deck_pdf"` 之請求列，檢查 `http_status == 200`（嚴格型別 `int`）、`result_code in ("ok", "ok_content_changed")`、`captured_at`（含時區 ISO 8601）、`bytes == len(pdf_bytes)`、`sha256 == actual_pdf_sha256`（嚴格小寫 `HEX64`）、`url` 通過 MOPS 單一白名單、`co_id` 符合 `TW_CODE`、`filename` 等於 URL 尾檔名、`filename_date` 為合法 ISO 日期。
    - 4b 輸出：`schema == "relay-pdftext/v1"`，檢查 `source.sha256 == actual_pdf_sha256`、`source.bytes == len(pdf_bytes)`、`source.filename` 通過檔名白名單、`environment.tool_version` 非空、`page_count == len(pages) == actual_pdf_pages`、頁碼為 `1..N` 連續整數、每頁 `page_text_sha256 == sha256(page_text)`、且全份不得為全空白頁（`deck_all_pages_blank`）。
-   - `text_source`：只許 `"text_layer"` 或 `"image_ocr"`（禁止 `"unknown"`、`"mixed"`）；若 `page_kind == "mixed"`，`text_source` 必須為 `"image_ocr"`，否則拒收（`deck_verified_text_source_invalid`）。
+   - `page_kind` 與 `text_source`：`page_kind` 必填且限 `"text_layer"`／`"image_ocr"`／`"mixed"`／`"blank"`；`text_source` 只許 `"text_layer"` 或 `"image_ocr"`（禁止 `"unknown"`、`"mixed"`）；`mixed` 與 `image_ocr` 頁的 `text_source` 必須為 `"image_ocr"`，`text_layer` 頁必須為 `"text_layer"`，`blank` 頁正文必須為空白，否則拒收（`deck_verified_text_source_invalid`）。
 5. **使用前原件與內容複查（`verify_deck_original`）**：
-   - 針對已收件之 `verified` 簡報，在使用前重新檢查 `verification` 全部必要欄位、每頁 `page_text_sha256`、`content_sha256` 以及磁碟 PDF 的檔型／SHA-256／位元組數／結構頁數；回傳 `original_intact: True/False`（不再重發 `eligible`），防止檢查後換檔、改頁文字或舊批改標籤繞過。
+   - 針對已收件之 `verified` 簡報，在使用前重新檢查 `verification` 全部必要欄位、`stock_code`／`doc_date`／`doc_id`／`source_url` 一致性、每頁頁碼與 `page_text_sha256`、`content_sha256` 以及磁碟 PDF 的檔型／SHA-256／位元組數／結構頁數；回傳 `original_intact: True/False`（不再重發 `eligible`）。
 6. **信任邊界說明**：
-   - `relay-fetch/v1` 與 `relay-pdftext/v1` 目前為無密碼學簽章之本機 JSON；若呼叫端本身在測試或惡意環境下偽造整套一致的假 PDF＋假收據＋假抽字 JSON，收件函式無法僅憑內容分辨真偽——線上真實原件的可信度仰賴 4a 從 `mopsov.twse.com.tw` 直接抓取與 4b 雙機獨立複算（`pdftext.py` 比對模式）。
-   - 4a 收據與 4b 輸出均不含中文公司名稱，因此當 PDF 以 `<sha256>.pdf` 或 MOPS 原名送件時，公司名稱來源為呼叫端傳入之 `company_name`（已於正式管線設定檔固定對照代號）。
+   - `relay-fetch/v1`、`relay-pdftext/v1` 與 `relay-deck/v2` 目前皆為無密碼學簽章之本機 JSON；若呼叫端或有寫檔權限者偽造整套一致的假 PDF＋假收據＋假抽字 JSON，或將已收簡報的頁面文字與各頁／全文指紋一併重算改寫，僅憑雜湊核對無法偵測此類整套一致偽造——線上真實原件的可信度仰賴 4a 從 `mopsov.twse.com.tw` 直接抓取與 4b 雙機獨立複算（`pdftext.py` 比對模式）。
+   - 4a 收據與 4b 輸出均不含中文公司名稱，因此當 PDF 以 `<sha256>.pdf` 或 MOPS 原名送件時，公司名稱來源為呼叫端傳入之 `company_name` 參數（若另有命名 PDF 檔名則與之互核）。
 
 ## 7. `relay-deck/v2` 輸出相容方式
 

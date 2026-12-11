@@ -684,18 +684,19 @@ _PDF_STREAM_KW_RE = re.compile(rb"(?:<<|>>|\bstream\r?\n|\bstream\r|\bendobj\b)"
 _PDF_ENDSTREAM_RE = re.compile(rb"\r?\n?endstream\b")
 _PDF_ENDOBJ_RE = re.compile(rb"\bendobj\b")
 _PDF_AFTER_LEN_ENDSTREAM_RE = re.compile(rb"[ \t\r\n]*endstream\b")
+_PDF_TRAILER_RE = re.compile(rb"\btrailer\b")
 
 
-def _extract_first_pdf_dict(raw):
-    """從 PDF 物件位元組中擷取最外層平衡的 `<< ... >>` 字典片段。"""
-    start = raw.find(b"<<")
+def _extract_first_pdf_dict(raw, start_pos=0, end_pos=None):
+    """從 PDF 物件位元組中擷取最外層平衡的 `<< ... >>` 字典片段（不切副本）。"""
+    limit = len(raw) if end_pos is None else min(len(raw), end_pos)
+    start = raw.find(b"<<", start_pos, limit)
     if start == -1:
         return None
     depth = 0
     i = start
-    n = len(raw)
     in_paren = 0
-    while i < n:
+    while i < limit:
         ch = raw[i:i + 1]
         if in_paren > 0:
             if ch == b"\\":
@@ -736,9 +737,8 @@ def _scan_pdf_objects_and_trailers(pdf_bytes):
     while pos < n:
         m_obj = _PDF_OBJ_START_RE.search(pdf_bytes, pos)
         gap_end = m_obj.start() if m_obj else n
-        gap = pdf_bytes[pos:gap_end]
-        for m_tr in re.finditer(rb"\btrailer\b", gap):
-            tr_dict = _extract_first_pdf_dict(gap[m_tr.end():])
+        for m_tr in _PDF_TRAILER_RE.finditer(pdf_bytes, pos, gap_end):
+            tr_dict = _extract_first_pdf_dict(pdf_bytes, m_tr.end(), gap_end)
             if tr_dict is not None:
                 trailers.append(tr_dict)
         if m_obj is None:
@@ -980,7 +980,16 @@ def _load_json_input(source, invalid_code, *, _after_read_hook=None):
     return None, invalid_code
 
 
-def _extract_fetch_row(receipt, actual_pdf_sha256, *, stock_code=None, doc_date=None):
+def _extract_fetch_row(
+    receipt,
+    actual_pdf_sha256,
+    *,
+    stock_code=None,
+    doc_date=None,
+    fn_code=None,
+    fn_date=None,
+    fn_mops_name=None,
+):
     """從 4a `relay-fetch/v1` 收據挑選對應的 `deck_pdf` 請求列。"""
     if not isinstance(receipt, dict) or receipt.get("schema") != FETCH_SCHEMA:
         return None, "deck_fetch_receipt_invalid"
@@ -1004,19 +1013,45 @@ def _extract_fetch_row(receipt, actual_pdf_sha256, *, stock_code=None, doc_date=
     if len(sha_ok_rows) == 1:
         return sha_ok_rows[0], None
     if len(sha_ok_rows) > 1:
-        sigs = {
-            (r.get("url"), r.get("co_id"), r.get("filename"), r.get("filename_date"), r.get("bytes"))
-            for r in sha_ok_rows
-        }
+        cand = list(sha_ok_rows)
+        if fn_mops_name is not None:
+            cand = [r for r in cand if r.get("filename") == fn_mops_name]
+        eff_code = stock_code or fn_code
+        if eff_code is not None:
+            cand = [r for r in cand if r.get("co_id") == eff_code]
+        eff_date = doc_date or fn_date
+        if eff_date is not None:
+            cand = [r for r in cand if r.get("filename_date") == eff_date]
+        if len(cand) == 1:
+            return cand[0], None
+        if not cand:
+            return None, "deck_fetch_receipt_invalid"
+        try:
+            sigs = {
+                jsjson.canonical([
+                    r.get("url"),
+                    r.get("co_id"),
+                    r.get("filename"),
+                    r.get("filename_date"),
+                    r.get("bytes"),
+                ])
+                for r in cand
+            }
+        except (TypeError, RelayError):
+            return None, "deck_fetch_receipt_invalid"
         if len(sigs) == 1:
-            return sha_ok_rows[0], None
+            return cand[0], None
         return None, "deck_fetch_receipt_invalid"
 
     cand = deck_rows
-    if stock_code is not None:
-        cand = [r for r in cand if r.get("co_id") == stock_code]
-    if doc_date is not None:
-        cand = [r for r in cand if r.get("filename_date") == doc_date]
+    eff_code = stock_code or fn_code
+    eff_date = doc_date or fn_date
+    if fn_mops_name is not None:
+        cand = [r for r in cand if r.get("filename") == fn_mops_name]
+    if eff_code is not None:
+        cand = [r for r in cand if r.get("co_id") == eff_code]
+    if eff_date is not None:
+        cand = [r for r in cand if r.get("filename_date") == eff_date]
     if len(cand) == 1:
         return cand[0], None
     return None, "deck_fetch_receipt_invalid"
@@ -1111,12 +1146,19 @@ def ingest_verified(
             "codes": _dedup(codes),
         }
 
+    # 先解析磁碟 PDF 檔名（供 4a 多列收據消歧與三邊比對）。
+    fn_code, fn_name, fn_date, pdf_fn_errs = _parse_pdf_filename(pdf_p.name, actual_pdf_sha256)
+    fn_mops_name = pdf_p.name if _PDF_MOPS_RE.match(pdf_p.name) else None
+
     # 1. 檢查 4a 抓取收據（relay-fetch/v1）。
     row, row_err = _extract_fetch_row(
         fr_data,
         actual_pdf_sha256,
         stock_code=stock_code,
         doc_date=doc_date,
+        fn_code=fn_code,
+        fn_date=fn_date,
+        fn_mops_name=fn_mops_name,
     )
     captured_at = None
     source_url = None
@@ -1272,11 +1314,14 @@ def ingest_verified(
 
             if tsrc not in VERIFIED_TEXT_SOURCES:
                 codes.append("deck_verified_text_source_invalid")
-            if has_pkind:
-                if pkind not in PDFTEXT_PAGE_KINDS:
-                    codes.append("deck_verified_text_source_invalid")
-                elif pkind == "mixed" and tsrc != "image_ocr":
-                    codes.append("deck_verified_text_source_invalid")
+            if not has_pkind or pkind not in PDFTEXT_PAGE_KINDS:
+                codes.append("deck_verified_text_source_invalid")
+            elif pkind in ("mixed", "image_ocr") and tsrc != "image_ocr":
+                codes.append("deck_verified_text_source_invalid")
+            elif pkind == "text_layer" and tsrc != "text_layer":
+                codes.append("deck_verified_text_source_invalid")
+            elif pkind == "blank" and (not isinstance(ptext, str) or ptext.strip()):
+                codes.append("deck_verified_text_source_invalid")
 
             if isinstance(ptext, str) and type(pnum) is int and tsrc in VERIFIED_TEXT_SOURCES:
                 built_inputs.append((pnum, ptext, tsrc))
@@ -1291,7 +1336,6 @@ def ingest_verified(
             codes.append("deck_all_pages_blank")
 
     # 3. 核對 PDF 檔名白名單與公司代號、日期、公司名稱一致。
-    fn_code, fn_name, fn_date, pdf_fn_errs = _parse_pdf_filename(pdf_p.name, actual_pdf_sha256)
     codes.extend(pdf_fn_errs)
 
     code_candidates = []
@@ -1441,6 +1485,17 @@ def verify_deck_original(deck_obj, pdf_path, *, _after_read_hook=None):
     if not verif_ok:
         codes.append("deck_metadata_missing")
 
+    d_code = deck_obj.get("stock_code")
+    d_date = deck_obj.get("doc_date")
+    d_id = deck_obj.get("doc_id")
+    d_url = deck_obj.get("source_url")
+    if not isinstance(d_code, str) or not TW_CODE.match(d_code) or not is_iso_date(d_date):
+        codes.append("deck_metadata_missing")
+    else:
+        if d_id != f"{d_code}:{d_date}:{expected_sha[:12]}":
+            codes.append("deck_metadata_missing")
+        codes.extend(_validate_url(d_url, d_code, d_date))
+
     actual_sha = sha256(pdf_bytes)
     if actual_sha != expected_sha:
         codes.append("deck_sha256_mismatch")
@@ -1459,11 +1514,18 @@ def verify_deck_original(deck_obj, pdf_path, *, _after_read_hook=None):
         codes.append("deck_metadata_missing")
     else:
         pages_valid = True
+        pnums = []
         for page in pages:
             if not isinstance(page, dict):
                 codes.append("deck_metadata_missing")
                 pages_valid = False
                 continue
+            pnum = page.get("page_number")
+            if type(pnum) is not int or pnum < 1:
+                codes.append("deck_page_sequence")
+                pages_valid = False
+            else:
+                pnums.append(pnum)
             ptext = page.get("page_text")
             psha = page.get("page_text_sha256")
             tsrc = page.get("text_source")
@@ -1474,6 +1536,8 @@ def verify_deck_original(deck_obj, pdf_path, *, _after_read_hook=None):
                 pages_valid = False
             elif sha256(ptext) != psha:
                 codes.append("deck_page_sha256_mismatch")
+        if len(pnums) == len(pages) and pnums != list(range(1, len(pages) + 1)):
+            codes.append("deck_page_sequence")
         if pages_valid:
             expected_csha = deck_obj.get("content_sha256")
             if not isinstance(expected_csha, str) or not HEX64.match(expected_csha):
@@ -1488,13 +1552,14 @@ def verify_deck_original(deck_obj, pdf_path, *, _after_read_hook=None):
 
 
 def ingest_dir(directory):
-    """唯讀掃描本機舊批 markdown 資料夾。略過 `00-` 開頭索引檔；拒絕任何符號連結與重複內容。"""
+    """唯讀掃描本機舊批 markdown 資料夾。略過 `00-` 開頭索引檔；依日期先後去重；拒絕任何符號連結。"""
     root = Path(directory)
     if root.is_symlink() or not root.is_dir():
         raise RelayError("deck_dir_invalid")
 
     entries = sorted(root.iterdir(), key=lambda p: p.name)
     skipped_index_files = []
+    parsed_ok = []
     accepted = []
     rejected = []
 
@@ -1526,18 +1591,24 @@ def ingest_dir(directory):
             rejected.append({"filename": entry.name, "file_sha256": file_sha, "codes": res["codes"]})
             continue
 
-        dup_codes, dup_of, dup_matches = check_duplicate(res["deck"], accepted)
+        parsed_ok.append((entry.name, file_sha, res["deck"]))
+
+    # 依文件日期先後（同日再依檔名）判重，確保較晚日期的檔案不會反過來擠掉較早的檔案。
+    for fname, file_sha, deck_obj in sorted(parsed_ok, key=lambda item: (item[2]["doc_date"], item[0])):
+        dup_codes, dup_of, dup_matches = check_duplicate(deck_obj, accepted)
         if dup_codes:
             rejected.append({
-                "filename": entry.name,
+                "filename": fname,
                 "file_sha256": file_sha,
                 "codes": dup_codes,
                 "duplicate_of": dup_of,
                 "duplicate_matches": dup_matches,
             })
             continue
+        accepted.append(deck_obj)
 
-        accepted.append(res["deck"])
+    accepted.sort(key=lambda d: d["filename"])
+    rejected.sort(key=lambda r: r["filename"])
 
     return {
         "dir_name": root.name,
