@@ -1,0 +1,2013 @@
+"""公開資訊觀測站（MOPS）原件抓取、驗證、去重存證與重核模組（RAG 第 4a 項）。
+
+僅使用 Python 標準函式庫與既有共用模組，不呼叫任何 AI、不依賴 Obsidian 或外部瀏覽器、
+不寫死本機路徑。所有對外網址一律由程式組裝並嚴格白名單驗證，不跟隨轉址，
+並以跨程序鎖、每日限額帳本、單線程最少間隔 5 秒與擋頁熔斷保護來源站點。
+"""
+
+from __future__ import annotations
+
+import contextlib
+import datetime as dt
+import errno
+import http.client
+from html.parser import HTMLParser
+import os
+from pathlib import Path
+import re
+import ssl
+import time
+from urllib import parse as urlparse
+
+from . import jsjson
+from .common import (
+    TAIPEI,
+    TW_CODE,
+    RelayError,
+    is_iso_date,
+    locked,
+    safe_dir,
+    sha256,
+    taipei_now,
+    write_atomic,
+)
+
+SCHEMA = "relay-fetch/v1"
+LEDGER_SCHEMA = "relay-fetch-ledger/v1"
+INDEX_SCHEMA = "relay-fetch-index/v1"
+CHECKPOINT_SCHEMA = "relay-fetch-checkpoint/v1"
+
+ALLOWED_HOST = "mopsov.twse.com.tw"
+ALLOWED_SCHEME = "https"
+ALLOWED_PORT = 443
+# 固定使用一般工具名稱，不含人名、信箱或專案名稱，且不輪替偽裝。
+USER_AGENT = "python-http-client/1.0"
+
+DEFAULT_DAILY_LIMIT = 120
+DEFAULT_MIN_INTERVAL = 5.0
+DEFAULT_TIMEOUT = 30.0
+DEFAULT_MAX_PDF_BYTES = 50 * 1024 * 1024
+DEFAULT_MAX_HTML_BYTES = 20 * 1024 * 1024
+MAX_RECEIPT_SCAN_BYTES = 1024
+
+EXIT_OK = 0
+EXIT_ERROR = 2
+EXIT_FAILED = 3
+EXIT_BLOCKED = 42
+EXIT_DAILY_CAP = 43
+
+HEX64 = re.compile(r"^[a-f0-9]{64}\Z")
+VALID_TYPEK = frozenset({"sii", "otc", "rotc", "pub", "all"})
+DECK_FILENAME_RE = re.compile(r"^([0-9]{4,6}[A-Z]?)((?:19|20)[0-9]{6})([ME])([0-9]{3})\.pdf\Z")
+_PDF_HEADER_RE = re.compile(rb"^%PDF-[12]\.[0-9]")
+_ROC_DATE_RE = re.compile(r"^([0-9]{2,3})/([0-9]{1,2})/([0-9]{1,2})\Z")
+_YM_RE = re.compile(r"^([0-9]{4})-([0-9]{2})\Z")
+_PERIOD_RE = re.compile(r"^([0-9]{4})Q([1-4])\Z")
+_ONCLICK_FILENAME_RE = re.compile(r"""fileName\.value\s*=\s*["']([^"']+)["']""")
+_EXTERNAL_URL_RE = re.compile(r"https?://[^\s<>\"'()]+")
+_META_CHARSET_RE = re.compile(r"<meta\b[^>]*charset\s*=\s*['\"]?([A-Za-z0-9._-]+)", re.I)
+_CONTENT_TYPE_CHARSET_RE = re.compile(r"charset\s*=\s*['\"]?([A-Za-z0-9._-]+)", re.I)
+_TITLE_TAG_RE = re.compile(r"<title\b[^>]*>(.*?)</title>", re.I | re.S)
+_HEADER_DIV_RE = re.compile(r"<div\b[^>]*class\s*=\s*['\"]?header['\"]?[^>]*>(.*?)</div>\s*</div>", re.I | re.S)
+
+_WAF_UNMISTAKABLE_RE = re.compile(
+    r"THE\s+PAGE\s+CANNOT\s+BE\s+ACCESSED"
+    r"|The\s+requested\s+URL\s+was\s+rejected"
+    r"|Your\s+support\s+ID\s+is"
+    r"|Web\s+Application\s+Firewall",
+    re.I,
+)
+_BLOCK_SHORT_PAGE_RE = re.compile(
+    r"over\s+query\s+limit"
+    r"|Access\s+Denied"
+    r"|Request\s+Rejected"
+    r"|Attention\s+Required"
+    r"|查詢過於頻繁|過度頻繁|請勿頻繁|請求過於頻繁"
+    r"|基於資安考量|安全性考量|安全機制阻擋|存取遭拒|禁止存取"
+    r"|IP\s*已被封鎖|暫時封鎖|偵測到異常|請輸入驗證碼",
+    re.I,
+)
+_SOFT_NOT_FOUND_RE = re.compile(
+    r"檔案不存在|無此檔案|找不到檔案|查無資料|查無符合條件之資料|資料庫中查無需求資料"
+)
+
+_BLOCKING_CODES = frozenset({
+    "http_403_blocked",
+    "http_429_rate_limited",
+    "blocked_security_page",
+    "blocked_cooldown_active",
+})
+_RETRYABLE_CODES = frozenset({"http_502", "http_503", "http_504", "timeout"})
+_LIST_OK_CODES = frozenset({"list_ok_with_files", "list_ok_no_files", "list_no_sessions"})
+_SUCCESS_CODES = frozenset({"ok", "ok_content_changed"}) | _LIST_OK_CODES
+
+AVAILABILITY_NOTE = "檔名日期為法說會日期，上傳日不明；不可作為當時已公開之證明"
+
+
+# ---------------------------------------------------------------------------
+# 民國年與日期工具
+# ---------------------------------------------------------------------------
+
+def gregorian_to_roc(year: int) -> int:
+    if type(year) is not int or year < 1912 or year > 2111:
+        raise RelayError("invalid_year", str(year))
+    return year - 1911
+
+
+def roc_to_gregorian(roc_year: int) -> int:
+    if type(roc_year) is not int or roc_year < 1 or roc_year > 200:
+        raise RelayError("invalid_roc_year", str(roc_year))
+    return roc_year + 1911
+
+
+def iter_year_months(start_ym: str, end_ym: str) -> list[tuple[int, int, int]]:
+    """依起訖年月（YYYY-MM）跨年逐月列舉 (西元年, 民國年, 月)。"""
+    if not isinstance(start_ym, str) or not isinstance(end_ym, str):
+        raise RelayError("invalid_year_month")
+    m1 = _YM_RE.match(start_ym.strip())
+    m2 = _YM_RE.match(end_ym.strip())
+    if not m1 or not m2:
+        raise RelayError("invalid_year_month")
+    y1, mo1 = int(m1.group(1)), int(m1.group(2))
+    y2, mo2 = int(m2.group(1)), int(m2.group(2))
+    if not (1 <= mo1 <= 12 and 1 <= mo2 <= 12):
+        raise RelayError("invalid_year_month")
+    gregorian_to_roc(y1)
+    gregorian_to_roc(y2)
+    if (y1, mo1) > (y2, mo2):
+        raise RelayError("invalid_year_month_range", f"{start_ym}>{end_ym}")
+    out: list[tuple[int, int, int]] = []
+    cy, cmo = y1, mo1
+    while (cy, cmo) <= (y2, mo2):
+        out.append((cy, gregorian_to_roc(cy), cmo))
+        cmo += 1
+        if cmo > 12:
+            cmo = 1
+            cy += 1
+    return out
+
+
+def parse_roc_date(text: str) -> str:
+    """民國日期 YYY/MM/DD（或 YYY/M/D）轉為 ISO YYYY-MM-DD。"""
+    if not isinstance(text, str):
+        raise RelayError("invalid_roc_date")
+    m = _ROC_DATE_RE.match(text.strip())
+    if not m:
+        raise RelayError("invalid_roc_date", text.strip()[:40])
+    roc_y, month, day = int(m.group(1)), int(m.group(2)), int(m.group(3))
+    west_y = roc_to_gregorian(roc_y)
+    iso = f"{west_y:04d}-{month:02d}-{day:02d}"
+    if not is_iso_date(iso):
+        raise RelayError("invalid_roc_date", iso)
+    return iso
+
+
+def parse_conference_date(raw: str) -> dict:
+    """解析法說會單日（115/11/10）或多日場次（115/11/17 至 115/11/18）。"""
+    if not isinstance(raw, str) or not raw.strip():
+        raise RelayError("invalid_conference_date")
+    cleaned = " ".join(raw.split())
+    parts = re.split(r"\s*(?:至|到|[~～\-－])\s*", cleaned)
+    if len(parts) == 1:
+        start = parse_roc_date(parts[0])
+        return {"raw": cleaned, "start": start, "end": start, "is_multi_day": False}
+    if len(parts) == 2:
+        start = parse_roc_date(parts[0])
+        end = parse_roc_date(parts[1])
+        if end < start:
+            raise RelayError("invalid_conference_date", "end_before_start")
+        return {"raw": cleaned, "start": start, "end": end, "is_multi_day": end > start}
+    raise RelayError("invalid_conference_date", cleaned[:40])
+
+
+def parse_period(period: str) -> tuple[int, int]:
+    """解析財報期別 YYYYQ1..YYYYQ4。"""
+    if not isinstance(period, str):
+        raise RelayError("invalid_period")
+    m = _PERIOD_RE.match(period.strip().upper())
+    if not m:
+        raise RelayError("invalid_period", str(period)[:20])
+    year, season = int(m.group(1)), int(m.group(2))
+    gregorian_to_roc(year)
+    return year, season
+
+
+# ---------------------------------------------------------------------------
+# 代號、檔名與網址白名單（只組裝不收任意網址）
+# ---------------------------------------------------------------------------
+
+def validate_co_id(co_id: str) -> str:
+    if not isinstance(co_id, str):
+        raise RelayError("invalid_co_id")
+    code = co_id.strip()
+    if not TW_CODE.match(code):
+        raise RelayError("invalid_co_id", code[:20])
+    return code
+
+
+def validate_deck_filename(filename: str, expected_co_id: str | None = None) -> dict:
+    """嚴格檢查法說會列表裡的簡報檔名；擋掉 ../、別家代號、英文版與非標準字元。"""
+    if not isinstance(filename, str):
+        return {"ok": False, "code": "deck_filename_invalid"}
+    fn = filename.strip()
+    if (
+        not fn
+        or not fn.isascii()
+        or any(ch.isspace() or ch in "/\\%?#" or ord(ch) < 32 for ch in fn)
+        or ".." in fn
+    ):
+        return {"ok": False, "code": "deck_filename_invalid"}
+    m = DECK_FILENAME_RE.match(fn)
+    if not m:
+        return {"ok": False, "code": "deck_filename_invalid"}
+    code, ymd, lang, seq = m.groups()
+    if lang == "E":
+        return {"ok": False, "code": "deck_filename_english_skipped"}
+    iso_date = f"{ymd[:4]}-{ymd[4:6]}-{ymd[6:8]}"
+    if not is_iso_date(iso_date):
+        return {"ok": False, "code": "deck_filename_invalid_date"}
+    if expected_co_id is not None and code != expected_co_id:
+        return {"ok": False, "code": "deck_filename_company_mismatch"}
+    return {
+        "ok": True,
+        "code": "ok",
+        "filename": fn,
+        "co_id": code,
+        "filename_date": iso_date,
+        "seq": seq,
+    }
+
+
+def build_conference_list_url(co_id: str, western_year: int, month: int | None = None) -> str:
+    code = validate_co_id(co_id)
+    roc_year = gregorian_to_roc(int(western_year))
+    if month is None:
+        mm = ""
+    else:
+        mo = int(month)
+        if not 1 <= mo <= 12:
+            raise RelayError("invalid_month", str(month))
+        mm = f"{mo:02d}"
+    return (
+        f"https://{ALLOWED_HOST}/mops/web/ajax_t100sb02_1"
+        f"?encodeURIComponent=1&firstin=true&step=1&TYPEK=all"
+        f"&co_id={code}&year={roc_year}&month={mm}"
+    )
+
+
+def build_deck_pdf_url(co_id: str, filename: str) -> str:
+    code = validate_co_id(co_id)
+    checked = validate_deck_filename(filename, expected_co_id=code)
+    if not checked["ok"]:
+        raise RelayError(checked["code"], str(filename)[:40])
+    return f"https://{ALLOWED_HOST}/nas/STR/{checked['filename']}"
+
+
+def build_financial_report_url(co_id: str, western_year: int, season: int) -> str:
+    code = validate_co_id(co_id)
+    if type(western_year) is not int or western_year < 1912 or western_year > 2111:
+        raise RelayError("invalid_year", str(western_year))
+    if type(season) is not int or season not in (1, 2, 3, 4):
+        raise RelayError("invalid_season", str(season))
+    return (
+        f"https://{ALLOWED_HOST}/server-java/t164sb01"
+        f"?step=1&CO_ID={code}&SYEAR={western_year}&SSEASON={season}&REPORT_ID=C"
+    )
+
+
+def _normalize_spoke_date(spoke_date: str) -> str:
+    if not isinstance(spoke_date, str):
+        raise RelayError("invalid_spoke_date")
+    s = spoke_date.strip()
+    if re.fullmatch(r"[0-9]{8}", s):
+        iso = f"{s[:4]}-{s[4:6]}-{s[6:8]}"
+    elif is_iso_date(s):
+        iso = s
+    else:
+        raise RelayError("invalid_spoke_date", s[:20])
+    if not is_iso_date(iso):
+        raise RelayError("invalid_spoke_date", s[:20])
+    return iso.replace("-", "")
+
+
+def _normalize_spoke_time(spoke_time: str) -> str:
+    if not isinstance(spoke_time, str):
+        raise RelayError("invalid_spoke_time")
+    s = spoke_time.strip().replace(":", "")
+    if not re.fullmatch(r"[0-9]{6}", s):
+        raise RelayError("invalid_spoke_time", spoke_time[:20])
+    hh, mm, ss = int(s[:2]), int(s[2:4]), int(s[4:6])
+    if not (0 <= hh <= 23 and 0 <= mm <= 59 and 0 <= ss <= 59):
+        raise RelayError("invalid_spoke_time", s)
+    return s
+
+
+def build_material_info_url(
+    co_id: str,
+    spoke_date: str,
+    spoke_time: str,
+    seq_no: int | str,
+    typek: str = "sii",
+    *,
+    roc_year: int | None = None,
+    month: int | None = None,
+) -> str:
+    code = validate_co_id(co_id)
+    ymd = _normalize_spoke_date(spoke_date)
+    hms = _normalize_spoke_time(spoke_time)
+    if isinstance(seq_no, bool):
+        raise RelayError("invalid_seq_no")
+    try:
+        seq_int = int(str(seq_no).strip())
+    except ValueError:
+        raise RelayError("invalid_seq_no") from None
+    if seq_int < 1:
+        raise RelayError("invalid_seq_no")
+    if not isinstance(typek, str) or typek not in VALID_TYPEK:
+        raise RelayError("invalid_typek", str(typek)[:20])
+
+    derived_roc = gregorian_to_roc(int(ymd[:4]))
+    derived_mo = int(ymd[4:6])
+    use_roc = derived_roc if roc_year is None else int(roc_year)
+    use_mo = derived_mo if month is None else int(month)
+    roc_to_gregorian(use_roc)
+    if not 1 <= use_mo <= 12:
+        raise RelayError("invalid_month", str(use_mo))
+    return (
+        f"https://{ALLOWED_HOST}/mops/web/ajax_t05st01"
+        f"?encodeURIComponent=1&firstin=true&step=2&off=1"
+        f"&year={use_roc}&month={use_mo:02d}&seq_no={seq_int}"
+        f"&spoke_time={hms}&spoke_date={ymd}&co_id={code}&TYPEK={typek}"
+    )
+
+
+def _parse_exact_query(query: str) -> dict[str, str]:
+    if not query:
+        return {}
+    pairs = urlparse.parse_qsl(query, keep_blank_values=True, strict_parsing=True)
+    out: dict[str, str] = {}
+    for k, v in pairs:
+        if k in out:
+            raise RelayError("url_not_allowed", "duplicate_query_key")
+        out[k] = v
+    return out
+
+
+def validate_mops_url(url: str) -> dict:
+    """驗證網址是否嚴格符合四種 MOPS 規範格式、主機、443 埠與無帳密；否則拒絕。"""
+    if not isinstance(url, str) or not url or not url.isascii():
+        raise RelayError("url_not_allowed", "invalid_string")
+    if any(ch.isspace() or ch in "\\%#" or ord(ch) < 32 for ch in url):
+        raise RelayError("url_not_allowed", "forbidden_chars")
+    try:
+        parsed = urlparse.urlsplit(url)
+    except ValueError:
+        raise RelayError("url_not_allowed", "parse_error") from None
+
+    if parsed.scheme != ALLOWED_SCHEME:
+        raise RelayError("url_not_allowed", "scheme")
+    if parsed.username is not None or parsed.password is not None or "@" in parsed.netloc:
+        raise RelayError("url_not_allowed", "userinfo")
+    if parsed.hostname != ALLOWED_HOST:
+        raise RelayError("url_not_allowed", "host")
+    if parsed.port not in (None, ALLOWED_PORT):
+        raise RelayError("url_not_allowed", "port")
+    if parsed.fragment:
+        raise RelayError("url_not_allowed", "fragment")
+
+    path = parsed.path
+    if path.startswith("/nas/STR/") and not parsed.query:
+        filename = path[len("/nas/STR/"):]
+        checked = validate_deck_filename(filename)
+        if not checked["ok"]:
+            raise RelayError("url_not_allowed", checked["code"])
+        return {
+            "kind": "deck_pdf",
+            "co_id": checked["co_id"],
+            "filename": checked["filename"],
+            "filename_date": checked["filename_date"],
+            "seq": checked["seq"],
+        }
+
+    try:
+        q = _parse_exact_query(parsed.query)
+    except ValueError:
+        raise RelayError("url_not_allowed", "bad_query") from None
+
+    if path == "/mops/web/ajax_t100sb02_1":
+        expected_keys = {"encodeURIComponent", "firstin", "step", "TYPEK", "co_id", "year", "month"}
+        if set(q) != expected_keys:
+            raise RelayError("url_not_allowed", "conference_list_keys")
+        if (
+            q["encodeURIComponent"] != "1"
+            or q["firstin"] != "true"
+            or q["step"] != "1"
+            or q["TYPEK"] != "all"
+        ):
+            raise RelayError("url_not_allowed", "conference_list_fixed_params")
+        code = validate_co_id(q["co_id"])
+        if not re.fullmatch(r"[0-9]{2,3}", q["year"]):
+            raise RelayError("url_not_allowed", "conference_list_year")
+        west_year = roc_to_gregorian(int(q["year"]))
+        mo_raw = q["month"]
+        if mo_raw != "":
+            if not re.fullmatch(r"[0-9]{1,2}", mo_raw) or not 1 <= int(mo_raw) <= 12:
+                raise RelayError("url_not_allowed", "conference_list_month")
+        return {
+            "kind": "conference_list",
+            "co_id": code,
+            "western_year": west_year,
+            "roc_year": int(q["year"]),
+            "month": int(mo_raw) if mo_raw else None,
+        }
+
+    if path == "/server-java/t164sb01":
+        expected_keys = {"step", "CO_ID", "SYEAR", "SSEASON", "REPORT_ID"}
+        if set(q) != expected_keys:
+            raise RelayError("url_not_allowed", "financial_keys")
+        if q["step"] != "1" or q["REPORT_ID"] != "C":
+            raise RelayError("url_not_allowed", "financial_fixed_params")
+        code = validate_co_id(q["CO_ID"])
+        if not re.fullmatch(r"[0-9]{4}", q["SYEAR"]):
+            raise RelayError("url_not_allowed", "financial_year")
+        year = int(q["SYEAR"])
+        gregorian_to_roc(year)
+        if q["SSEASON"] not in ("1", "2", "3", "4"):
+            raise RelayError("url_not_allowed", "financial_season")
+        season = int(q["SSEASON"])
+        return {
+            "kind": "financial_report",
+            "co_id": code,
+            "western_year": year,
+            "season": season,
+            "period": f"{year}Q{season}",
+        }
+
+    if path == "/mops/web/ajax_t05st01":
+        expected_keys = {
+            "encodeURIComponent",
+            "firstin",
+            "step",
+            "off",
+            "year",
+            "month",
+            "seq_no",
+            "spoke_time",
+            "spoke_date",
+            "co_id",
+            "TYPEK",
+        }
+        if set(q) != expected_keys:
+            raise RelayError("url_not_allowed", "material_info_keys")
+        if (
+            q["encodeURIComponent"] != "1"
+            or q["firstin"] != "true"
+            or q["step"] != "2"
+            or q["off"] != "1"
+        ):
+            raise RelayError("url_not_allowed", "material_info_fixed_params")
+        code = validate_co_id(q["co_id"])
+        if not re.fullmatch(r"[0-9]{2,3}", q["year"]):
+            raise RelayError("url_not_allowed", "material_info_year")
+        roc_to_gregorian(int(q["year"]))
+        if not re.fullmatch(r"[0-9]{1,2}", q["month"]) or not 1 <= int(q["month"]) <= 12:
+            raise RelayError("url_not_allowed", "material_info_month")
+        if not re.fullmatch(r"[0-9]+", q["seq_no"]) or int(q["seq_no"]) < 1:
+            raise RelayError("url_not_allowed", "material_info_seq_no")
+        _normalize_spoke_date(q["spoke_date"])
+        _normalize_spoke_time(q["spoke_time"])
+        if q["TYPEK"] not in VALID_TYPEK:
+            raise RelayError("url_not_allowed", "material_info_typek")
+        return {
+            "kind": "material_info",
+            "co_id": code,
+            "spoke_date": q["spoke_date"],
+            "spoke_time": q["spoke_time"],
+            "seq_no": int(q["seq_no"]),
+            "typek": q["TYPEK"],
+        }
+
+    raise RelayError("url_not_allowed", "unknown_path")
+
+
+# ---------------------------------------------------------------------------
+# HTML 解碼、可見文字抽取與擋頁／軟性不存在偵測
+# ---------------------------------------------------------------------------
+
+def decode_html(raw: bytes, content_type: str | None = None) -> tuple[str, str]:
+    """依 HTTP 標頭與檔案開頭第一個 meta charset 決定編碼順序；相容 MOPS Big5/CP950 與 UTF-8。"""
+    hints: list[str] = []
+    if content_type:
+        m_ct = _CONTENT_TYPE_CHARSET_RE.search(content_type)
+        if m_ct:
+            hints.append(m_ct.group(1).lower())
+    head_ascii = raw[:2048].decode("ascii", "ignore")
+    m_meta = _META_CHARSET_RE.search(head_ascii)
+    if m_meta:
+        hints.append(m_meta.group(1).lower())
+
+    prefer_big5 = any(h in ("big5", "big5-hkscs", "big5hkscs", "cp950", "ms950", "x-windows-950") for h in hints)
+    candidates = ("cp950", "big5hkscs", "utf-8") if prefer_big5 else ("utf-8", "cp950", "big5hkscs")
+    for enc in candidates:
+        try:
+            return raw.decode(enc, errors="strict"), enc
+        except UnicodeDecodeError:
+            continue
+    return raw.decode("utf-8", errors="replace"), "utf-8-replace"
+
+
+class _VisibleTextParser(HTMLParser):
+    _BREAK_TAGS = frozenset({
+        "p", "div", "tr", "td", "th", "br", "li", "ul", "ol",
+        "h1", "h2", "h3", "h4", "h5", "h6", "table", "section",
+        "header", "footer", "hr", "title", "span",
+    })
+    _SKIP_TAGS = frozenset({"script", "style", "noscript"})
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self._skip_depth = 0
+        self._parts: list[str] = []
+
+    def handle_starttag(self, tag, attrs):
+        t = tag.lower()
+        if t in self._SKIP_TAGS:
+            self._skip_depth += 1
+        elif self._skip_depth == 0 and t in self._BREAK_TAGS:
+            self._parts.append(" ")
+
+    def handle_endtag(self, tag):
+        t = tag.lower()
+        if t in self._SKIP_TAGS and self._skip_depth > 0:
+            self._skip_depth -= 1
+        elif self._skip_depth == 0 and t in self._BREAK_TAGS:
+            self._parts.append(" ")
+
+    def handle_data(self, data):
+        if self._skip_depth == 0 and data:
+            self._parts.append(data)
+
+    def visible_text(self) -> str:
+        return " ".join("".join(self._parts).split())
+
+
+def extract_visible_text(html_text: str) -> str:
+    """移除 script/style/noscript、註解與標籤屬性後，回傳正規化空白的可見文字。"""
+    parser = _VisibleTextParser()
+    parser.feed(html_text)
+    parser.close()
+    return parser.visible_text()
+
+
+def visible_text_sha256(html_text: str) -> str:
+    return sha256(extract_visible_text(html_text).encode("utf-8"))
+
+
+def detect_security_block(raw: bytes, text: str | None = None) -> str | None:
+    """偵測 MOPS／WAF 安全性擋頁或頻率限制頁。"""
+    if text is None:
+        text, _ = decode_html(raw[:131072])
+    if _WAF_UNMISTAKABLE_RE.search(text):
+        return "blocked_security_page"
+    if len(raw) <= 65536 and _BLOCK_SHORT_PAGE_RE.search(text):
+        return "blocked_security_page"
+    return None
+
+
+def detect_soft_not_found(text: str) -> bool:
+    """偵測 HTTP 200 但實為「檔案不存在」／「查無資料」的短頁。"""
+    if len(text) >= 32768:
+        return False
+    return bool(_SOFT_NOT_FOUND_RE.search(text))
+
+
+# ---------------------------------------------------------------------------
+# 四類原件核對與法說會列表解析
+# ---------------------------------------------------------------------------
+
+def verify_pdf(raw: bytes, content_type: str | None = None) -> dict:
+    """核對 PDF 檔頭 (%PDF-) 與檔尾 (%%EOF)，並先攔截 200 擋頁或不存在訊息。"""
+    if not raw:
+        return {"ok": False, "code": "empty_body"}
+    if not raw.startswith(b"%PDF-"):
+        text, _ = decode_html(raw[:131072], content_type=content_type)
+        if detect_security_block(raw, text):
+            return {"ok": False, "code": "blocked_security_page"}
+        if detect_soft_not_found(text):
+            return {"ok": False, "code": "soft_not_found"}
+        return {"ok": False, "code": "pdf_invalid_header"}
+    if not _PDF_HEADER_RE.match(raw[:10]):
+        return {"ok": False, "code": "pdf_invalid_header"}
+    if b"%%EOF" not in raw[-1024:]:
+        return {"ok": False, "code": "pdf_truncated_no_eof"}
+    return {"ok": True, "code": "ok"}
+
+
+def _contains_token(text: str, token: str) -> bool:
+    pat = re.compile(rf"(?<![0-9A-Za-z]){re.escape(token)}(?![0-9A-Za-z])")
+    return bool(pat.search(text))
+
+
+def verify_financial_report(
+    raw: bytes,
+    co_id: str,
+    western_year: int,
+    season: int,
+    content_type: str | None = None,
+) -> dict:
+    """核對 MOPS 合併財報頁的公司代號、期別與合併範圍（REPORT_ID=C）。"""
+    if not raw:
+        return {"ok": False, "code": "empty_body"}
+    text, enc = decode_html(raw, content_type=content_type)
+    if detect_security_block(raw, text):
+        return {"ok": False, "code": "blocked_security_page"}
+
+    m_title = _TITLE_TAG_RE.search(text)
+    title = " ".join(m_title.group(1).split()) if m_title else ""
+    m_hdr = _HEADER_DIV_RE.search(text)
+    header_visible = extract_visible_text(m_hdr.group(1)) if m_hdr else ""
+    identity_zone = f"{title} {header_visible}".strip()
+    if not identity_zone:
+        identity_zone = extract_visible_text(text[:16384])
+
+    expected_period = f"{western_year}Q{season}"
+    roc_year = gregorian_to_roc(western_year)
+    zh_period_west = f"{western_year}年第{season}季"
+    zh_period_roc = f"{roc_year}年第{season}季"
+
+    is_consolidated = (
+        f"{expected_period} Consolidated Financial Report" in text
+        or "Consolidated Financial Report" in text
+        or "合併財務報告" in text
+        or "合併財務報表" in text
+    )
+    if not title and not is_consolidated and detect_soft_not_found(text):
+        return {"ok": False, "code": "soft_not_found"}
+    if detect_soft_not_found(text) and "Financial report" not in title and not is_consolidated:
+        return {"ok": False, "code": "soft_not_found"}
+
+    # 1. 核對公司代號（若標題出現別家公司代號直接判定不符）
+    title_codes = re.findall(r"(?<![0-9A-Za-z])([0-9]{4,6}[A-Z]?)(?![0-9A-Za-z])", title)
+    if title_codes and co_id not in title_codes:
+        return {"ok": False, "code": "financial_company_mismatch"}
+    if not _contains_token(identity_zone, co_id):
+        return {"ok": False, "code": "financial_company_mismatch"}
+
+    # 2. 核對期別（YYYYQ1..4 或 YYYY年第S季）
+    title_periods = re.findall(r"\b[0-9]{4}Q[1-4]\b", title)
+    if title_periods and expected_period not in title_periods:
+        return {"ok": False, "code": "financial_period_mismatch"}
+    if (
+        expected_period not in identity_zone
+        and zh_period_west not in identity_zone
+        and zh_period_roc not in identity_zone
+    ):
+        return {"ok": False, "code": "financial_period_mismatch"}
+
+    # 3. 核對合併範圍（不可誤收個體／個別財報）
+    if not is_consolidated:
+        return {"ok": False, "code": "financial_scope_mismatch"}
+
+    vsha = visible_text_sha256(text)
+    return {"ok": True, "code": "ok", "encoding": enc, "visible_text_sha256": vsha}
+
+
+def verify_material_info(raw: bytes, co_id: str, content_type: str | None = None) -> dict:
+    """核對重大訊息全文頁（ajax_t05st01）：非擋頁、非查無資料、公司代號與結構欄位吻合。"""
+    if not raw:
+        return {"ok": False, "code": "empty_body"}
+    text, enc = decode_html(raw, content_type=content_type)
+    if detect_security_block(raw, text):
+        return {"ok": False, "code": "blocked_security_page"}
+    if detect_soft_not_found(text):
+        return {"ok": False, "code": "soft_not_found"}
+
+    visible = extract_visible_text(text)
+    if not _contains_token(visible, co_id):
+        return {"ok": False, "code": "material_info_company_mismatch"}
+    if not any(marker in visible for marker in ("主旨", "發言日期", "事實發生日", "符合條款", "序號")):
+        return {"ok": False, "code": "material_info_invalid_format"}
+    return {
+        "ok": True,
+        "code": "ok",
+        "encoding": enc,
+        "visible_text_sha256": sha256(visible.encode("utf-8")),
+    }
+
+
+class _TableParser(HTMLParser):
+    """擷取 HTML 表格每一列與儲存格文字、超連結與 onclick 檔名。"""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.tables: list[dict] = []
+        self._table: dict | None = None
+        self._row: list[dict] | None = None
+        self._row_in_thead = False
+        self._in_thead = False
+        self._cell: dict | None = None
+        self._anchor: dict | None = None
+
+    def handle_starttag(self, tag, attrs):
+        t = tag.lower()
+        attr_map = {k.lower(): (v or "") for k, v in attrs}
+        if t == "table":
+            self._table = {"id": attr_map.get("id", ""), "rows": []}
+        elif self._table is not None:
+            if t == "thead":
+                self._in_thead = True
+            elif t == "tr":
+                self._row = []
+                self._row_in_thead = self._in_thead
+            elif t in ("td", "th") and self._row is not None:
+                self._cell = {"tag": t, "parts": [], "anchors": []}
+            elif t == "a" and self._cell is not None:
+                self._anchor = {
+                    "href": attr_map.get("href", ""),
+                    "onclick": attr_map.get("onclick", ""),
+                    "parts": [],
+                }
+
+    def handle_endtag(self, tag):
+        t = tag.lower()
+        if t == "a" and self._anchor is not None and self._cell is not None:
+            text = " ".join("".join(self._anchor["parts"]).split())
+            self._cell["anchors"].append({
+                "href": self._anchor["href"],
+                "onclick": self._anchor["onclick"],
+                "text": text,
+            })
+            self._anchor = None
+        elif t in ("td", "th") and self._cell is not None and self._row is not None:
+            text = " ".join("".join(self._cell["parts"]).replace("\xa0", " ").split())
+            self._row.append({
+                "tag": self._cell["tag"],
+                "text": text,
+                "anchors": self._cell["anchors"],
+            })
+            self._cell = None
+        elif t == "tr" and self._row is not None and self._table is not None:
+            if self._row:
+                is_header = self._row_in_thead or all(c["tag"] == "th" for c in self._row)
+                self._table["rows"].append({"is_header": is_header, "cells": self._row})
+            self._row = None
+        elif t == "thead":
+            self._in_thead = False
+        elif t == "table" and self._table is not None:
+            self.tables.append(self._table)
+            self._table = None
+
+    def handle_data(self, data):
+        if self._cell is not None:
+            self._cell["parts"].append(data)
+        if self._anchor is not None:
+            self._anchor["parts"].append(data)
+
+
+def _extract_chinese_file_candidates(cell: dict) -> list[tuple[str, bool]]:
+    """回傳 [(檔名候選, 是否屬性不一致)]；空白／無一律回空。"""
+    candidates: list[tuple[str, bool]] = []
+    for anchor in cell["anchors"]:
+        text_fn = anchor["text"].strip()
+        m_oc = _ONCLICK_FILENAME_RE.search(anchor["onclick"])
+        oc_fn = m_oc.group(1).strip() if m_oc else ""
+        if text_fn and oc_fn and text_fn != oc_fn:
+            candidates.append((oc_fn, True))
+        elif oc_fn:
+            candidates.append((oc_fn, False))
+        elif text_fn:
+            candidates.append((text_fn, False))
+    if not cell["anchors"]:
+        raw_text = cell["text"].strip()
+        if raw_text and raw_text not in ("無", "-", "--", "N/A"):
+            candidates.append((raw_text, False))
+    return candidates
+
+
+def _extract_external_urls(cell: dict) -> list[str]:
+    urls: list[str] = []
+    for anchor in cell["anchors"]:
+        href = anchor["href"].strip()
+        if href.startswith(("http://", "https://")):
+            urls.append(href)
+    for m in _EXTERNAL_URL_RE.finditer(cell["text"]):
+        urls.append(m.group(0))
+    deduped: list[str] = []
+    for u in urls:
+        parsed = urlparse.urlsplit(u)
+        if parsed.hostname != ALLOWED_HOST and u not in deduped:
+            deduped.append(u)
+    return deduped
+
+
+def parse_conference_list(raw: bytes, expected_co_id: str, content_type: str | None = None) -> dict:
+    """解析法說會列表（ajax_t100sb02_1），嚴格比對公司代號並檢核簡報檔名。"""
+    expected_co_id = validate_co_id(expected_co_id)
+    if not raw:
+        return {"ok": False, "code": "empty_body"}
+    text, enc = decode_html(raw, content_type=content_type)
+    if detect_security_block(raw, text):
+        return {"ok": False, "code": "blocked_security_page"}
+    vsha = visible_text_sha256(text)
+
+    parser = _TableParser()
+    parser.feed(text)
+    parser.close()
+
+    conf_table = None
+    for table in parser.tables:
+        header_text = " ".join(
+            c["text"] for row in table["rows"] if row["is_header"] for c in row["cells"]
+        )
+        if table["id"] == "myTable" or ("公司代號" in header_text and "召開法人說明會日期" in header_text):
+            conf_table = table
+            break
+
+    if conf_table is None:
+        if detect_soft_not_found(text):
+            return {
+                "ok": True,
+                "code": "list_no_sessions",
+                "encoding": enc,
+                "visible_text_sha256": vsha,
+                "sessions": [],
+                "valid_files": [],
+                "invalid_files": [],
+                "company_websites": [],
+            }
+        return {"ok": False, "code": "list_invalid_format", "encoding": enc, "visible_text_sha256": vsha}
+
+    sessions: list[dict] = []
+    valid_files: list[dict] = []
+    seen_filenames: set[str] = set()
+    invalid_files: list[dict] = []
+    company_websites: list[dict] = []
+    seen_ext_urls: set[str] = set()
+
+    for row in conf_table["rows"]:
+        if row["is_header"]:
+            continue
+        cells = row["cells"]
+        if len(cells) < 7:
+            continue
+        row_code = cells[0]["text"].strip()
+        if row_code != expected_co_id:
+            continue
+
+        date_info = parse_conference_date(cells[2]["text"])
+        session_files: list[dict] = []
+        for raw_fn, attr_mismatch in _extract_chinese_file_candidates(cells[6]):
+            if attr_mismatch:
+                invalid_files.append({
+                    "raw_filename": raw_fn,
+                    "code": "deck_filename_mismatch_attr",
+                    "session_date": date_info["raw"],
+                })
+                continue
+            checked = validate_deck_filename(raw_fn, expected_co_id=expected_co_id)
+            if not checked["ok"]:
+                invalid_files.append({
+                    "raw_filename": raw_fn,
+                    "code": checked["code"],
+                    "session_date": date_info["raw"],
+                })
+                continue
+            pdf_url = build_deck_pdf_url(expected_co_id, checked["filename"])
+            file_entry = {
+                "filename": checked["filename"],
+                "url": pdf_url,
+                "co_id": expected_co_id,
+                "filename_date": checked["filename_date"],
+                "filename_date_meaning": "conference_date_not_upload_date",
+                "upload_date": None,
+                "upload_date_status": "unknown",
+                "availability_note": AVAILABILITY_NOTE,
+            }
+            session_files.append(file_entry)
+            if checked["filename"] not in seen_filenames:
+                seen_filenames.add(checked["filename"])
+                valid_files.append(file_entry)
+
+        ext_urls: list[str] = []
+        for idx in (8, 9):
+            if idx < len(cells):
+                for ext_url in _extract_external_urls(cells[idx]):
+                    if ext_url not in ext_urls:
+                        ext_urls.append(ext_url)
+                    if ext_url not in seen_ext_urls:
+                        seen_ext_urls.add(ext_url)
+                        company_websites.append({
+                            "co_id": expected_co_id,
+                            "url": ext_url,
+                            "status": "not_fetched_company_site",
+                        })
+
+        sessions.append({
+            "co_id": expected_co_id,
+            "company_name": cells[1]["text"].strip(),
+            "date": date_info,
+            "time": cells[3]["text"].strip(),
+            "location": cells[4]["text"].strip(),
+            "summary": cells[5]["text"].strip(),
+            "files": session_files,
+            "company_websites": ext_urls,
+        })
+
+    if not sessions:
+        code = "list_no_sessions"
+    elif valid_files:
+        code = "list_ok_with_files"
+    else:
+        code = "list_ok_no_files"
+
+    return {
+        "ok": True,
+        "code": code,
+        "encoding": enc,
+        "visible_text_sha256": vsha,
+        "sessions": sessions,
+        "valid_files": valid_files,
+        "invalid_files": invalid_files,
+        "company_websites": company_websites,
+    }
+
+
+# ---------------------------------------------------------------------------
+# 跨程序每日限額帳本、單連線節流與擋頁熔斷
+# ---------------------------------------------------------------------------
+
+class FetchLedger:
+    """本機跨程序帳本：鎖內先檢查冷卻／上限、補足間隔、先記帳再連線。"""
+
+    def __init__(self, state_dir: str | Path, date_str: str):
+        if not is_iso_date(date_str):
+            raise RelayError("invalid_date", str(date_str))
+        self.state_dir = safe_dir(state_dir)
+        self.dir = safe_dir(self.state_dir / "ledger")
+        self.date = date_str
+        self.path = self.dir / f"{date_str}.json"
+
+    def _read_locked(self) -> dict:
+        if not self.path.exists():
+            return {
+                "schema": LEDGER_SCHEMA,
+                "date": self.date,
+                "count": 0,
+                "last_request_epoch": None,
+                "blocked": None,
+            }
+        try:
+            data = jsjson.loads(self.path.read_bytes())
+            good = (
+                isinstance(data, dict)
+                and data.get("schema") == LEDGER_SCHEMA
+                and data.get("date") == self.date
+                and type(data.get("count")) is int
+                and data["count"] >= 0
+                and (data.get("last_request_epoch") is None or isinstance(data.get("last_request_epoch"), (int, float)))
+                and (data.get("blocked") is None or isinstance(data.get("blocked"), dict))
+            )
+        except (RelayError, OSError):
+            good = False
+        if not good:
+            raise RelayError("fetch_ledger_corrupt")
+        return data
+
+    def snapshot(self) -> dict:
+        with locked(self.dir, "mops-fetch"):
+            return self._read_locked()
+
+    @contextlib.contextmanager
+    def acquire_slot(
+        self,
+        *,
+        daily_limit: int,
+        min_interval: float,
+        clock_fn=time.monotonic,
+        sleep_fn=time.sleep,
+    ):
+        """取得單連線名額；若當天已被擋或達每日上限，絕不連線。"""
+        with locked(self.dir, "mops-fetch"):
+            data = self._read_locked()
+            if data["blocked"] is not None:
+                yield {
+                    "allowed": False,
+                    "code": "blocked_cooldown_active",
+                    "blocked": data["blocked"],
+                    "count": data["count"],
+                    "daily_limit": daily_limit,
+                }
+                return
+            if data["count"] >= daily_limit:
+                yield {
+                    "allowed": False,
+                    "code": "daily_cap_reached",
+                    "count": data["count"],
+                    "daily_limit": daily_limit,
+                }
+                return
+
+            last_ep = data["last_request_epoch"]
+            if last_ep is not None and min_interval > 0:
+                now_ep = float(clock_fn())
+                if now_ep < float(last_ep):
+                    # 跨程序 monotonic 時鐘可能因重開機或測試注入而不同；仍保護等待間隔。
+                    wait = float(min_interval)
+                else:
+                    wait = float(min_interval) - (now_ep - float(last_ep))
+                if wait > 0:
+                    sleep_fn(wait)
+
+            req_ep = float(clock_fn())
+            data["count"] += 1
+            data["last_request_epoch"] = req_ep
+            write_atomic(self.path, jsjson.pretty(data))
+
+            def mark_blocked(reason: str, url: str, at_iso: str) -> None:
+                latest = self._read_locked()
+                latest["blocked"] = {"reason": reason, "url": url, "at": at_iso}
+                write_atomic(self.path, jsjson.pretty(latest))
+
+            yield {
+                "allowed": True,
+                "count": data["count"],
+                "daily_limit": daily_limit,
+                "mark_blocked": mark_blocked,
+            }
+
+
+# ---------------------------------------------------------------------------
+# Content-addressed 不可覆寫倉庫與 URL 歷史索引
+# ---------------------------------------------------------------------------
+
+class BlobStore:
+    """以 SHA-256 命名的不可覆寫原件倉與網址歷程索引。"""
+
+    def __init__(self, state_dir: str | Path):
+        self.state_dir = safe_dir(state_dir)
+        self.blobs_dir = safe_dir(self.state_dir / "blobs")
+        self.index_path = self.state_dir / "url_index.json"
+
+    def _read_index_locked(self) -> dict:
+        if not self.index_path.exists():
+            return {"schema": INDEX_SCHEMA, "urls": {}}
+        data = jsjson.loads(self.index_path.read_bytes())
+        if not isinstance(data, dict) or data.get("schema") != INDEX_SCHEMA or not isinstance(data.get("urls"), dict):
+            raise RelayError("url_index_corrupt")
+        return data
+
+    def _write_blob_immutable(self, target: Path, raw: bytes, digest: str) -> None:
+        if target.is_symlink():
+            raise RelayError("state_symlink")
+        import tempfile
+        fd, temp = tempfile.mkstemp(prefix=".tmp-blob-", dir=str(self.blobs_dir))
+        try:
+            with os.fdopen(fd, "wb") as stream:
+                stream.write(raw)
+                stream.flush()
+                os.fsync(stream.fileno())
+            os.chmod(temp, 0o600)
+            try:
+                os.link(temp, target)
+            except FileExistsError:
+                if target.is_symlink():
+                    raise RelayError("state_symlink") from None
+                if sha256(target.read_bytes()) != digest:
+                    raise RelayError("blob_integrity_mismatch", target.name) from None
+        finally:
+            with contextlib.suppress(OSError):
+                os.unlink(temp)
+
+    def get_url_entry(self, url: str) -> dict | None:
+        with locked(self.state_dir, "store"):
+            idx = self._read_index_locked()
+            return idx["urls"].get(url)
+
+    def read_blob(self, sha_hex: str, kind: str) -> bytes | None:
+        if not HEX64.match(sha_hex):
+            return None
+        ext = ".pdf" if kind == "deck_pdf" else ".html"
+        path = self.blobs_dir / f"{sha_hex}{ext}"
+        if path.is_symlink():
+            raise RelayError("state_symlink")
+        if not path.is_file():
+            return None
+        return path.read_bytes()
+
+    def store(
+        self,
+        url: str,
+        kind: str,
+        raw: bytes,
+        *,
+        visible_text_sha256: str | None = None,
+        captured_at: str,
+    ) -> dict:
+        digest = sha256(raw)
+        ext = ".pdf" if kind == "deck_pdf" else ".html"
+        target = self.blobs_dir / f"{digest}{ext}"
+        rel_path = f"blobs/{digest}{ext}"
+
+        with locked(self.state_dir, "store"):
+            self._write_blob_immutable(target, raw, digest)
+            idx = self._read_index_locked()
+            entry = idx["urls"].get(url)
+            if entry is None:
+                storage_status = "stored_new"
+                content_changed = False
+                previous_sha = None
+                idx["urls"][url] = {
+                    "kind": kind,
+                    "latest_sha256": digest,
+                    "latest_visible_text_sha256": visible_text_sha256,
+                    "latest_blob_path": rel_path,
+                    "history": [{
+                        "sha256": digest,
+                        "visible_text_sha256": visible_text_sha256,
+                        "blob_path": rel_path,
+                        "bytes": len(raw),
+                        "captured_at": captured_at,
+                    }],
+                }
+            elif entry["latest_sha256"] == digest:
+                storage_status = "unchanged"
+                content_changed = False
+                previous_sha = digest
+                if visible_text_sha256 and not entry.get("latest_visible_text_sha256"):
+                    entry["latest_visible_text_sha256"] = visible_text_sha256
+            else:
+                storage_status = "content_changed"
+                content_changed = True
+                previous_sha = entry["latest_sha256"]
+                entry["latest_sha256"] = digest
+                entry["latest_visible_text_sha256"] = visible_text_sha256
+                entry["latest_blob_path"] = rel_path
+                entry["history"].append({
+                    "sha256": digest,
+                    "visible_text_sha256": visible_text_sha256,
+                    "blob_path": rel_path,
+                    "bytes": len(raw),
+                    "captured_at": captured_at,
+                })
+            write_atomic(self.index_path, jsjson.pretty(idx))
+
+        return {
+            "sha256": digest,
+            "blob_path": rel_path,
+            "storage_status": storage_status,
+            "content_changed": content_changed,
+            "previous_sha256": previous_sha,
+        }
+
+
+# ---------------------------------------------------------------------------
+# 低階 HTTP 傳輸（不跟隨轉址、大小上限、Content-Length 實長核對）
+# ---------------------------------------------------------------------------
+
+def _execute_http(conn: http.client.HTTPConnection, url: str, *, max_bytes: int) -> dict:
+    parsed = urlparse.urlsplit(url)
+    target = parsed.path + (f"?{parsed.query}" if parsed.query else "")
+    headers = {
+        "Host": ALLOWED_HOST,
+        "User-Agent": USER_AGENT,
+        "Accept": "*/*",
+        "Accept-Encoding": "identity",
+        "Connection": "close",
+    }
+    try:
+        conn.request("GET", target, headers=headers)
+        resp = conn.getresponse()
+        status = int(resp.status)
+        content_type = resp.getheader("Content-Type")
+
+        if 300 <= status < 400:
+            return {
+                "ok": False,
+                "http_status": status,
+                "code": "redirect_disallowed",
+                "redirect_location": resp.getheader("Location"),
+                "retryable": False,
+                "raw": b"",
+            }
+        if status == 403:
+            return {"ok": False, "http_status": 403, "code": "http_403_blocked", "retryable": False, "raw": b""}
+        if status == 429:
+            return {"ok": False, "http_status": 429, "code": "http_429_rate_limited", "retryable": False, "raw": b""}
+        if status in (502, 503, 504):
+            return {"ok": False, "http_status": status, "code": f"http_{status}", "retryable": True, "raw": b""}
+        if status != 200:
+            return {"ok": False, "http_status": status, "code": "http_error", "retryable": False, "raw": b""}
+
+        cl_headers = resp.headers.get_all("Content-Length") or []
+        if len(cl_headers) > 1:
+            return {"ok": False, "http_status": 200, "code": "invalid_content_length", "retryable": False, "raw": b""}
+        declared_len = None
+        if len(cl_headers) == 1:
+            cl_str = cl_headers[0].strip()
+            if not re.fullmatch(r"[0-9]+", cl_str):
+                return {"ok": False, "http_status": 200, "code": "invalid_content_length", "retryable": False, "raw": b""}
+            declared_len = int(cl_str)
+            if declared_len > max_bytes:
+                return {"ok": False, "http_status": 200, "code": "body_too_large", "retryable": False, "raw": b""}
+
+        chunks: list[bytes] = []
+        total = 0
+        while True:
+            chunk = resp.read(65536)
+            if not chunk:
+                break
+            total += len(chunk)
+            if total > max_bytes:
+                return {"ok": False, "http_status": 200, "code": "body_too_large", "retryable": False, "raw": b""}
+            chunks.append(chunk)
+        raw = b"".join(chunks)
+        if declared_len is not None and len(raw) != declared_len:
+            return {
+                "ok": False,
+                "http_status": 200,
+                "code": "content_length_mismatch",
+                "retryable": False,
+                "raw": b"",
+            }
+        return {"ok": True, "http_status": 200, "content_type": content_type, "raw": raw}
+    except http.client.IncompleteRead:
+        return {"ok": False, "http_status": 200, "code": "content_length_mismatch", "retryable": False, "raw": b""}
+    except TimeoutError:
+        return {"ok": False, "http_status": None, "code": "timeout", "retryable": True, "raw": b""}
+    except (OSError, http.client.HTTPException):
+        return {"ok": False, "http_status": None, "code": "network_error", "retryable": False, "raw": b""}
+    finally:
+        with contextlib.suppress(Exception):
+            conn.close()
+
+
+class MopsHttpsTransport:
+    """正式環境 HTTPS 傳輸器：只連 mopsov.twse.com.tw:443，不用系統 proxy、不跟隨轉址。"""
+
+    def __init__(self, timeout: float = DEFAULT_TIMEOUT):
+        self.timeout = float(timeout)
+        self._ssl_ctx = ssl.create_default_context()
+
+    def get(self, url: str, *, max_bytes: int) -> dict:
+        validate_mops_url(url)
+        conn = http.client.HTTPSConnection(ALLOWED_HOST, ALLOWED_PORT, timeout=self.timeout, context=self._ssl_ctx)
+        return _execute_http(conn, url, max_bytes=max_bytes)
+
+
+class LocalTestTransport:
+    """測試用本機假伺服器傳輸器（僅供 Python 測試注入，不暴露在 CLI）。"""
+
+    def __init__(self, host: str, port: int, timeout: float = DEFAULT_TIMEOUT):
+        self.host = host
+        self.port = int(port)
+        self.timeout = float(timeout)
+
+    def get(self, url: str, *, max_bytes: int) -> dict:
+        validate_mops_url(url)
+        conn = http.client.HTTPConnection(self.host, self.port, timeout=self.timeout)
+        return _execute_http(conn, url, max_bytes=max_bytes)
+
+
+# ---------------------------------------------------------------------------
+# Checkpoint（中途當掉續跑不重抓已成功的項目）
+# ---------------------------------------------------------------------------
+
+class _Checkpoint:
+    def __init__(self, state_dir: Path, job_id: str):
+        if not re.fullmatch(r"[A-Za-z0-9._-]+", job_id):
+            raise RelayError("invalid_job_id", job_id[:40])
+        self.dir = safe_dir(state_dir / "checkpoints")
+        self.path = self.dir / f"{job_id}.json"
+        self.job_id = job_id
+
+    def load(self) -> dict:
+        if not self.path.exists():
+            return {"schema": CHECKPOINT_SCHEMA, "job_id": self.job_id, "status": "in_progress", "completed": {}}
+        data = jsjson.loads(self.path.read_bytes())
+        if not isinstance(data, dict) or data.get("schema") != CHECKPOINT_SCHEMA:
+            raise RelayError("checkpoint_corrupt")
+        return data
+
+    def save(self, data: dict) -> None:
+        write_atomic(self.path, jsjson.pretty(data))
+
+
+# ---------------------------------------------------------------------------
+# 主協調器：Fetcher
+# ---------------------------------------------------------------------------
+
+class Fetcher:
+    """MOPS 原件抓取與重核協調器，產出 relay-fetch/v1 收據。"""
+
+    def __init__(
+        self,
+        state_dir: str | Path,
+        *,
+        daily_limit: int = DEFAULT_DAILY_LIMIT,
+        min_interval: float = DEFAULT_MIN_INTERVAL,
+        timeout: float = DEFAULT_TIMEOUT,
+        max_pdf_bytes: int = DEFAULT_MAX_PDF_BYTES,
+        max_html_bytes: int = DEFAULT_MAX_HTML_BYTES,
+        transport=None,
+        now_fn=taipei_now,
+        clock_fn=time.monotonic,
+        sleep_fn=time.sleep,
+    ):
+        if type(daily_limit) is not int or daily_limit < 1:
+            raise RelayError("invalid_daily_limit")
+        if float(min_interval) < 0:
+            raise RelayError("invalid_min_interval")
+        self.state_dir = safe_dir(state_dir)
+        self.receipts_dir = safe_dir(self.state_dir / "receipts")
+        self.daily_limit = daily_limit
+        self.min_interval = float(min_interval)
+        self.timeout = float(timeout)
+        self.max_pdf_bytes = int(max_pdf_bytes)
+        self.max_html_bytes = int(max_html_bytes)
+        self.transport = transport if transport is not None else MopsHttpsTransport(timeout=self.timeout)
+        self.now_fn = now_fn
+        self.clock_fn = clock_fn
+        self.sleep_fn = sleep_fn
+        self.store = BlobStore(self.state_dir)
+
+    def _now_iso(self) -> str:
+        return self.now_fn().astimezone(TAIPEI).isoformat()
+
+    def _today_str(self) -> str:
+        return self.now_fn().astimezone(TAIPEI).date().isoformat()
+
+    def ledger_status(self) -> dict:
+        return FetchLedger(self.state_dir, self._today_str()).snapshot()
+
+    def _init_receipt(self, mode: str, job_id: str | None) -> tuple[dict, Path]:
+        now = self.now_fn().astimezone(TAIPEI)
+        run_id = f"{now.strftime('%Y%m%dT%H%M%S')}-{mode}"
+        if job_id:
+            safe_job = re.sub(r"[^A-Za-z0-9._-]", "_", job_id)[:40]
+            run_id = f"{run_id}-{safe_job}"
+        # 避免同一秒內連跑兩次撞名
+        candidate = self.receipts_dir / f"{run_id}.json"
+        suffix = 1
+        while candidate.exists():
+            suffix += 1
+            candidate = self.receipts_dir / f"{run_id}-{suffix}.json"
+        receipt = {
+            "schema": SCHEMA,
+            "run_id": candidate.stem,
+            "mode": mode,
+            "job_id": job_id,
+            "started_at": now.isoformat(),
+            "finished_at": None,
+            "status": "in_progress",
+            "exit_code": EXIT_OK,
+            "halted_reason": None,
+            "daily_limit": self.daily_limit,
+            "min_interval_seconds": self.min_interval,
+            "user_agent": USER_AGENT,
+            "rows": [],
+            "company_websites": [],
+            "invalid_deck_filenames": [],
+            "skipped_resumed": [],
+            "summary": {},
+        }
+        write_atomic(candidate, jsjson.pretty(receipt))
+        return receipt, candidate
+
+    def _flush_receipt(self, receipt: dict, path: Path) -> None:
+        write_atomic(path, jsjson.pretty(receipt))
+
+    def _is_checkpoint_done(self, ckpt_data: dict, target_key: str) -> dict | None:
+        entry = ckpt_data.get("completed", {}).get(target_key)
+        if not isinstance(entry, dict):
+            return None
+        blob_path = entry.get("blob_path")
+        sha_hex = entry.get("sha256")
+        if not blob_path or not sha_hex or not HEX64.match(sha_hex):
+            return None
+        full = self.state_dir / blob_path
+        if full.is_symlink() or not full.is_file():
+            return None
+        if sha256(full.read_bytes()) != sha_hex:
+            return None
+        return entry
+
+    def _fetch_one_url(self, url: str, *, receipt: dict, receipt_path: Path) -> dict:
+        """對單一已驗證 MOPS 網址進行最多 1 次重試之請求、內容核對、存檔與記帳。"""
+        meta = validate_mops_url(url)
+        kind = meta["kind"]
+        max_bytes = self.max_pdf_bytes if kind == "deck_pdf" else self.max_html_bytes
+
+        last_outcome: dict = {}
+        for attempt in (1, 2):
+            ledger = FetchLedger(self.state_dir, self._today_str())
+            with ledger.acquire_slot(
+                daily_limit=self.daily_limit,
+                min_interval=self.min_interval,
+                clock_fn=self.clock_fn,
+                sleep_fn=self.sleep_fn,
+            ) as slot:
+                captured_at = self._now_iso()
+                if not slot["allowed"]:
+                    row = {
+                        "url": url,
+                        "kind": kind,
+                        "co_id": meta["co_id"],
+                        "attempt": attempt,
+                        "captured_at": captured_at,
+                        "http_status": None,
+                        "bytes": 0,
+                        "sha256": None,
+                        "visible_text_sha256": None,
+                        "result_code": slot["code"],
+                        "blob_path": None,
+                        "content_changed": False,
+                    }
+                    if kind == "deck_pdf":
+                        self._attach_deck_date_fields(row, meta)
+                    receipt["rows"].append(row)
+                    self._flush_receipt(receipt, receipt_path)
+                    return {
+                        "ok": False,
+                        "halted": True,
+                        "halt_reason": slot["code"],
+                        "row": row,
+                        "parsed": None,
+                    }
+
+                resp = self.transport.get(url, max_bytes=max_bytes)
+                captured_at = self._now_iso()
+
+                if not resp["ok"]:
+                    code = resp["code"]
+                    if code in _BLOCKING_CODES:
+                        slot["mark_blocked"](code, url, captured_at)
+                    row = {
+                        "url": url,
+                        "kind": kind,
+                        "co_id": meta["co_id"],
+                        "attempt": attempt,
+                        "captured_at": captured_at,
+                        "http_status": resp.get("http_status"),
+                        "bytes": 0,
+                        "sha256": None,
+                        "visible_text_sha256": None,
+                        "result_code": code,
+                        "blob_path": None,
+                        "content_changed": False,
+                    }
+                    if resp.get("redirect_location"):
+                        row["redirect_location"] = resp["redirect_location"]
+                    if kind == "deck_pdf":
+                        self._attach_deck_date_fields(row, meta)
+                    receipt["rows"].append(row)
+                    self._flush_receipt(receipt, receipt_path)
+
+                    if code in _BLOCKING_CODES:
+                        return {
+                            "ok": False,
+                            "halted": True,
+                            "halt_reason": code,
+                            "row": row,
+                            "parsed": None,
+                        }
+                    last_outcome = {"ok": False, "halted": False, "row": row, "parsed": None}
+                    if resp.get("retryable") and attempt == 1:
+                        continue
+                    return last_outcome
+
+                # HTTP 200：內容核對
+                raw = resp["raw"]
+                ctype = resp.get("content_type")
+                parsed = None
+                if kind == "deck_pdf":
+                    verified = verify_pdf(raw, content_type=ctype)
+                elif kind == "financial_report":
+                    verified = verify_financial_report(
+                        raw, meta["co_id"], meta["western_year"], meta["season"], content_type=ctype
+                    )
+                elif kind == "material_info":
+                    verified = verify_material_info(raw, meta["co_id"], content_type=ctype)
+                else:
+                    parsed = parse_conference_list(raw, meta["co_id"], content_type=ctype)
+                    verified = parsed
+
+                if not verified["ok"]:
+                    code = verified["code"]
+                    if code in _BLOCKING_CODES:
+                        slot["mark_blocked"](code, url, captured_at)
+                    row = {
+                        "url": url,
+                        "kind": kind,
+                        "co_id": meta["co_id"],
+                        "attempt": attempt,
+                        "captured_at": captured_at,
+                        "http_status": 200,
+                        "bytes": len(raw),
+                        "sha256": sha256(raw) if raw else None,
+                        "visible_text_sha256": verified.get("visible_text_sha256"),
+                        "result_code": code,
+                        "blob_path": None,
+                        "content_changed": False,
+                    }
+                    if kind == "deck_pdf":
+                        self._attach_deck_date_fields(row, meta)
+                    receipt["rows"].append(row)
+                    self._flush_receipt(receipt, receipt_path)
+                    return {
+                        "ok": False,
+                        "halted": code in _BLOCKING_CODES,
+                        "halt_reason": code if code in _BLOCKING_CODES else None,
+                        "row": row,
+                        "parsed": None,
+                    }
+
+                # 驗證通過 → 不可覆寫存入 blobs/
+                vsha = verified.get("visible_text_sha256")
+                stored = self.store.store(
+                    url, kind, raw, visible_text_sha256=vsha, captured_at=captured_at
+                )
+                result_code = verified["code"]
+                if kind != "conference_list" and stored["content_changed"]:
+                    result_code = "ok_content_changed"
+
+                row = {
+                    "url": url,
+                    "kind": kind,
+                    "co_id": meta["co_id"],
+                    "attempt": attempt,
+                    "captured_at": captured_at,
+                    "http_status": 200,
+                    "bytes": len(raw),
+                    "sha256": stored["sha256"],
+                    "visible_text_sha256": vsha,
+                    "result_code": result_code,
+                    "blob_path": stored["blob_path"],
+                    "storage_status": stored["storage_status"],
+                    "content_changed": stored["content_changed"],
+                    "previous_sha256": stored["previous_sha256"],
+                }
+                if kind == "deck_pdf":
+                    self._attach_deck_date_fields(row, meta)
+                receipt["rows"].append(row)
+                self._flush_receipt(receipt, receipt_path)
+                return {
+                    "ok": True,
+                    "halted": False,
+                    "row": row,
+                    "parsed": parsed,
+                }
+        return last_outcome
+
+    @staticmethod
+    def _attach_deck_date_fields(row: dict, meta: dict) -> None:
+        row["filename"] = meta["filename"]
+        row["filename_date"] = meta["filename_date"]
+        row["filename_date_meaning"] = "conference_date_not_upload_date"
+        row["upload_date"] = None
+        row["upload_date_status"] = "unknown"
+        row["availability_note"] = AVAILABILITY_NOTE
+
+    def _finalize_receipt(
+        self,
+        receipt: dict,
+        receipt_path: Path,
+        *,
+        halted_reason: str | None,
+        non_blocking_failures: int,
+        extra_summary: dict | None = None,
+    ) -> dict:
+        receipt["finished_at"] = self._now_iso()
+        receipt["halted_reason"] = halted_reason
+        if halted_reason in _BLOCKING_CODES:
+            receipt["status"] = "halted_blocked"
+            receipt["exit_code"] = EXIT_BLOCKED
+        elif halted_reason == "daily_cap_reached":
+            receipt["status"] = "halted_daily_cap"
+            receipt["exit_code"] = EXIT_DAILY_CAP
+        elif non_blocking_failures > 0:
+            receipt["status"] = "completed_with_failures"
+            receipt["exit_code"] = EXIT_FAILED
+        else:
+            receipt["status"] = "complete"
+            receipt["exit_code"] = EXIT_OK
+
+        summary = {
+            "total_requests": len(receipt["rows"]),
+            "succeeded": sum(1 for r in receipt["rows"] if r["result_code"] in _SUCCESS_CODES),
+            "failed": sum(1 for r in receipt["rows"] if r["result_code"] not in _SUCCESS_CODES),
+            "content_changed_count": sum(1 for r in receipt["rows"] if r.get("content_changed")),
+            "skipped_resumed_count": len(receipt["skipped_resumed"]),
+            "company_websites_count": len(receipt["company_websites"]),
+            "invalid_deck_filenames_count": len(receipt["invalid_deck_filenames"]),
+            "receipt_path": str(receipt_path),
+        }
+        if extra_summary:
+            summary.update(extra_summary)
+        receipt["summary"] = summary
+        self._flush_receipt(receipt, receipt_path)
+        return receipt
+
+    def fetch_batch(
+        self,
+        *,
+        codes: list[str] | tuple[str, ...] = (),
+        deck_start_ym: str | None = None,
+        deck_end_ym: str | None = None,
+        periods: list[str] | tuple[str, ...] = (),
+        material_specs: list[dict] | tuple[dict, ...] = (),
+        list_only: bool = False,
+        job_id: str | None = None,
+        resume: bool = True,
+    ) -> dict:
+        """批次抓取法說列表／簡報 PDF、合併財報與重大訊息全文；支援 checkpoint 續跑。"""
+        clean_codes = [validate_co_id(c) for c in codes]
+        ym_list = iter_year_months(deck_start_ym, deck_end_ym) if (deck_start_ym or deck_end_ym) else []
+        parsed_periods = [(p, *parse_period(p)) for p in periods]
+
+        if ym_list and not clean_codes:
+            raise RelayError("codes_required")
+        if parsed_periods and not clean_codes:
+            raise RelayError("codes_required")
+        if not ym_list and not parsed_periods and not material_specs:
+            raise RelayError("nothing_to_fetch")
+
+        receipt, receipt_path = self._init_receipt("batch", job_id)
+        ckpt = _Checkpoint(self.state_dir, job_id) if job_id else None
+        ckpt_data = ckpt.load() if (ckpt and resume) else (
+            {"schema": CHECKPOINT_SCHEMA, "job_id": job_id, "status": "in_progress", "completed": {}} if ckpt else None
+        )
+
+        halted_reason: str | None = None
+        failures = 0
+        sessions_found: list[dict] = []
+        seen_websites: set[tuple[str, str]] = set()
+        discovered_pdfs: list[tuple[str, str]] = []
+        seen_pdf_urls: set[str] = set()
+
+        # 1. 法說會列表
+        for code in clean_codes:
+            for west_y, roc_y, month in ym_list:
+                if halted_reason:
+                    break
+                list_url = build_conference_list_url(code, west_y, month)
+                target_key = f"list:{list_url}"
+                done_entry = self._is_checkpoint_done(ckpt_data, target_key) if (ckpt_data and resume) else None
+                if done_entry is not None:
+                    receipt["skipped_resumed"].append({"target_key": target_key, **done_entry})
+                    self._flush_receipt(receipt, receipt_path)
+                    # 從既有 blob 重建此月份發現的 PDF 與官網清單
+                    cached_bytes = self.store.read_blob(done_entry["sha256"], "conference_list")
+                    if cached_bytes is not None:
+                        reparsed = parse_conference_list(cached_bytes, code)
+                        if reparsed.get("ok"):
+                            for f in reparsed["valid_files"]:
+                                if f["url"] not in seen_pdf_urls:
+                                    seen_pdf_urls.add(f["url"])
+                                    discovered_pdfs.append((f["url"], f["filename"]))
+                            for cw in reparsed["company_websites"]:
+                                k = (cw["co_id"], cw["url"])
+                                if k not in seen_websites:
+                                    seen_websites.add(k)
+                                    receipt["company_websites"].append(cw)
+                            sessions_found.extend(reparsed["sessions"])
+                    continue
+
+                res = self._fetch_one_url(list_url, receipt=receipt, receipt_path=receipt_path)
+                if res["halted"]:
+                    halted_reason = res["halt_reason"]
+                    break
+                if not res["ok"]:
+                    failures += 1
+                    continue
+                parsed = res["parsed"]
+                sessions_found.extend(parsed["sessions"])
+                receipt["invalid_deck_filenames"].extend(parsed["invalid_files"])
+                for cw in parsed["company_websites"]:
+                    k = (cw["co_id"], cw["url"])
+                    if k not in seen_websites:
+                        seen_websites.add(k)
+                        receipt["company_websites"].append(cw)
+                for f in parsed["valid_files"]:
+                    if f["url"] not in seen_pdf_urls:
+                        seen_pdf_urls.add(f["url"])
+                        discovered_pdfs.append((f["url"], f["filename"]))
+                if ckpt and ckpt_data is not None:
+                    ckpt_data["completed"][target_key] = {
+                        "url": list_url,
+                        "sha256": res["row"]["sha256"],
+                        "blob_path": res["row"]["blob_path"],
+                        "result_code": res["row"]["result_code"],
+                    }
+                    ckpt.save(ckpt_data)
+
+        # 2. 法說會簡報中文 PDF
+        if not list_only and not halted_reason:
+            for pdf_url, _fn in discovered_pdfs:
+                if halted_reason:
+                    break
+                target_key = f"pdf:{pdf_url}"
+                done_entry = self._is_checkpoint_done(ckpt_data, target_key) if (ckpt_data and resume) else None
+                if done_entry is not None:
+                    receipt["skipped_resumed"].append({"target_key": target_key, **done_entry})
+                    self._flush_receipt(receipt, receipt_path)
+                    continue
+                res = self._fetch_one_url(pdf_url, receipt=receipt, receipt_path=receipt_path)
+                if res["halted"]:
+                    halted_reason = res["halt_reason"]
+                    break
+                if not res["ok"]:
+                    failures += 1
+                    continue
+                if ckpt and ckpt_data is not None:
+                    ckpt_data["completed"][target_key] = {
+                        "url": pdf_url,
+                        "sha256": res["row"]["sha256"],
+                        "blob_path": res["row"]["blob_path"],
+                        "result_code": res["row"]["result_code"],
+                    }
+                    ckpt.save(ckpt_data)
+
+        # 3. 合併財報
+        if not halted_reason:
+            for code in clean_codes:
+                for _p_str, west_y, season in parsed_periods:
+                    if halted_reason:
+                        break
+                    fin_url = build_financial_report_url(code, west_y, season)
+                    target_key = f"fin:{fin_url}"
+                    done_entry = self._is_checkpoint_done(ckpt_data, target_key) if (ckpt_data and resume) else None
+                    if done_entry is not None:
+                        receipt["skipped_resumed"].append({"target_key": target_key, **done_entry})
+                        self._flush_receipt(receipt, receipt_path)
+                        continue
+                    res = self._fetch_one_url(fin_url, receipt=receipt, receipt_path=receipt_path)
+                    if res["halted"]:
+                        halted_reason = res["halt_reason"]
+                        break
+                    if not res["ok"]:
+                        failures += 1
+                        continue
+                    if ckpt and ckpt_data is not None:
+                        ckpt_data["completed"][target_key] = {
+                            "url": fin_url,
+                            "sha256": res["row"]["sha256"],
+                            "blob_path": res["row"]["blob_path"],
+                            "result_code": res["row"]["result_code"],
+                        }
+                        ckpt.save(ckpt_data)
+
+        # 4. 重大訊息全文
+        if not halted_reason:
+            for spec in material_specs:
+                if halted_reason:
+                    break
+                mat_url = build_material_info_url(
+                    spec["co_id"],
+                    spec["spoke_date"],
+                    spec["spoke_time"],
+                    spec["seq_no"],
+                    spec.get("typek", "sii"),
+                    roc_year=spec.get("roc_year"),
+                    month=spec.get("month"),
+                )
+                target_key = f"mat:{mat_url}"
+                done_entry = self._is_checkpoint_done(ckpt_data, target_key) if (ckpt_data and resume) else None
+                if done_entry is not None:
+                    receipt["skipped_resumed"].append({"target_key": target_key, **done_entry})
+                    self._flush_receipt(receipt, receipt_path)
+                    continue
+                res = self._fetch_one_url(mat_url, receipt=receipt, receipt_path=receipt_path)
+                if res["halted"]:
+                    halted_reason = res["halt_reason"]
+                    break
+                if not res["ok"]:
+                    failures += 1
+                    continue
+                if ckpt and ckpt_data is not None:
+                    ckpt_data["completed"][target_key] = {
+                        "url": mat_url,
+                        "sha256": res["row"]["sha256"],
+                        "blob_path": res["row"]["blob_path"],
+                        "result_code": res["row"]["result_code"],
+                    }
+                    ckpt.save(ckpt_data)
+
+        if ckpt and ckpt_data is not None and not halted_reason and failures == 0:
+            ckpt_data["status"] = "complete"
+            ckpt.save(ckpt_data)
+
+        receipt["sessions"] = sessions_found
+        return self._finalize_receipt(
+            receipt,
+            receipt_path,
+            halted_reason=halted_reason,
+            non_blocking_failures=failures,
+            extra_summary={"sessions_found_count": len(sessions_found), "pdfs_discovered_count": len(discovered_pdfs)},
+        )
+
+    def fetch_decks(
+        self,
+        codes: list[str] | tuple[str, ...],
+        start_ym: str,
+        end_ym: str,
+        *,
+        list_only: bool = False,
+        job_id: str | None = None,
+        resume: bool = True,
+    ) -> dict:
+        return self.fetch_batch(
+            codes=codes,
+            deck_start_ym=start_ym,
+            deck_end_ym=end_ym,
+            list_only=list_only,
+            job_id=job_id,
+            resume=resume,
+        )
+
+    def fetch_financials(
+        self,
+        codes: list[str] | tuple[str, ...],
+        periods: list[str] | tuple[str, ...],
+        *,
+        job_id: str | None = None,
+        resume: bool = True,
+    ) -> dict:
+        return self.fetch_batch(
+            codes=codes,
+            periods=periods,
+            job_id=job_id,
+            resume=resume,
+        )
+
+    def fetch_material_info(
+        self,
+        specs: list[dict] | tuple[dict, ...],
+        *,
+        job_id: str | None = None,
+        resume: bool = True,
+    ) -> dict:
+        return self.fetch_batch(
+            material_specs=specs,
+            job_id=job_id,
+            resume=resume,
+        )
+
+    def recheck(self, items: list[dict], *, job_id: str | None = None) -> dict:
+        """重核模式：依「網址＋舊指紋」重抓並判定相同／檔異文同／待比文字／內容不同／抓不到。"""
+        if not isinstance(items, list) or not items:
+            raise RelayError("recheck_items_empty")
+
+        validated_items: list[dict] = []
+        for idx, item in enumerate(items):
+            if not isinstance(item, dict):
+                raise RelayError("recheck_item_invalid", f"index_{idx}")
+            url = item.get("url")
+            meta = validate_mops_url(url)
+            exp_sha = item.get("expected_sha256")
+            if not isinstance(exp_sha, str) or not HEX64.match(exp_sha):
+                raise RelayError("recheck_invalid_sha256", f"index_{idx}")
+            exp_vsha = item.get("expected_visible_text_sha256")
+            if exp_vsha is not None and (not isinstance(exp_vsha, str) or not HEX64.match(exp_vsha)):
+                raise RelayError("recheck_invalid_visible_sha256", f"index_{idx}")
+            validated_items.append({
+                "url": url,
+                "kind": meta["kind"],
+                "co_id": meta["co_id"],
+                "expected_sha256": exp_sha,
+                "expected_visible_text_sha256": exp_vsha,
+            })
+
+        receipt, receipt_path = self._init_receipt("recheck", job_id)
+        results: list[dict] = []
+        halted_reason: str | None = None
+        non_blocking_failures = 0
+
+        for item in validated_items:
+            url = item["url"]
+            kind = item["kind"]
+            exp_sha = item["expected_sha256"]
+            exp_vsha = item["expected_visible_text_sha256"]
+
+            # 若沒有帶入舊可見文字指紋，嘗試從本機舊檔補算（僅限 HTML 類）。
+            if kind != "deck_pdf" and exp_vsha is None:
+                old_raw = self.store.read_blob(exp_sha, kind)
+                if old_raw is not None:
+                    old_text, _ = decode_html(old_raw)
+                    exp_vsha = visible_text_sha256(old_text)
+
+            if halted_reason is not None:
+                results.append({
+                    "url": url,
+                    "kind": kind,
+                    "co_id": item["co_id"],
+                    "expected_sha256": exp_sha,
+                    "actual_sha256": None,
+                    "expected_visible_text_sha256": exp_vsha,
+                    "actual_visible_text_sha256": None,
+                    "recheck_status": "fetch_failed",
+                    "result_code": halted_reason,
+                    "unverified": True,
+                })
+                continue
+
+            res = self._fetch_one_url(url, receipt=receipt, receipt_path=receipt_path)
+            if res["halted"]:
+                halted_reason = res["halt_reason"]
+            if not res["ok"]:
+                if not res["halted"]:
+                    non_blocking_failures += 1
+                results.append({
+                    "url": url,
+                    "kind": kind,
+                    "co_id": item["co_id"],
+                    "expected_sha256": exp_sha,
+                    "actual_sha256": res["row"].get("sha256"),
+                    "expected_visible_text_sha256": exp_vsha,
+                    "actual_visible_text_sha256": res["row"].get("visible_text_sha256"),
+                    "recheck_status": "fetch_failed",
+                    "result_code": res["row"]["result_code"],
+                    "unverified": True,
+                })
+                continue
+
+            act_sha = res["row"]["sha256"]
+            act_vsha = res["row"].get("visible_text_sha256")
+            if act_sha == exp_sha:
+                recheck_status = "same"
+                entry = {
+                    "url": url,
+                    "kind": kind,
+                    "co_id": item["co_id"],
+                    "expected_sha256": exp_sha,
+                    "actual_sha256": act_sha,
+                    "expected_visible_text_sha256": exp_vsha,
+                    "actual_visible_text_sha256": act_vsha,
+                    "recheck_status": recheck_status,
+                    "result_code": "recheck_same",
+                    "unverified": False,
+                }
+            elif kind == "deck_pdf":
+                # PDF 指紋不同時不判文字，標「待比文字」，交由 4b 取字程式接手。
+                non_blocking_failures += 1
+                entry = {
+                    "url": url,
+                    "kind": kind,
+                    "co_id": item["co_id"],
+                    "expected_sha256": exp_sha,
+                    "actual_sha256": act_sha,
+                    "expected_visible_text_sha256": None,
+                    "actual_visible_text_sha256": None,
+                    "recheck_status": "pending_text_compare",
+                    "result_code": "recheck_pending_text_compare",
+                    "text_compare_pending": True,
+                    "handoff": "4b_pdf_extract",
+                    "unverified": False,
+                }
+            elif exp_vsha is not None and act_vsha == exp_vsha:
+                entry = {
+                    "url": url,
+                    "kind": kind,
+                    "co_id": item["co_id"],
+                    "expected_sha256": exp_sha,
+                    "actual_sha256": act_sha,
+                    "expected_visible_text_sha256": exp_vsha,
+                    "actual_visible_text_sha256": act_vsha,
+                    "recheck_status": "bytes_changed_text_same",
+                    "result_code": "recheck_bytes_changed_text_same",
+                    "unverified": False,
+                }
+            else:
+                non_blocking_failures += 1
+                entry = {
+                    "url": url,
+                    "kind": kind,
+                    "co_id": item["co_id"],
+                    "expected_sha256": exp_sha,
+                    "actual_sha256": act_sha,
+                    "expected_visible_text_sha256": exp_vsha,
+                    "actual_visible_text_sha256": act_vsha,
+                    "recheck_status": "content_changed",
+                    "result_code": "recheck_content_changed",
+                    "unverified": False,
+                }
+            results.append(entry)
+
+        receipt["recheck_results"] = results
+        counts = {
+            "same": sum(1 for r in results if r["recheck_status"] == "same"),
+            "bytes_changed_text_same": sum(1 for r in results if r["recheck_status"] == "bytes_changed_text_same"),
+            "pending_text_compare": sum(1 for r in results if r["recheck_status"] == "pending_text_compare"),
+            "content_changed": sum(1 for r in results if r["recheck_status"] == "content_changed"),
+            "fetch_failed": sum(1 for r in results if r["recheck_status"] == "fetch_failed"),
+        }
+        return self._finalize_receipt(
+            receipt,
+            receipt_path,
+            halted_reason=halted_reason,
+            non_blocking_failures=non_blocking_failures,
+            extra_summary={
+                "recheck_counts": counts,
+                "unverified_urls": [r["url"] for r in results if r["unverified"]],
+                "changed_urls": [r["url"] for r in results if r["recheck_status"] in ("content_changed", "pending_text_compare")],
+            },
+        )
