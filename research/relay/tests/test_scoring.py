@@ -839,10 +839,15 @@ class ScoringTests(unittest.TestCase):
             a52 = make_answer_doc(rs52_key, [make_answer_row(c52, s52[c52["case_id"]], status="supports", citations=cits)])
             p52 = scoring.load_search_outputs(self._write_json(f"ov52_{c52['stock_code']}_{c52['field']}.json", make_search_bundle(rs52_key, s52)), rs52_key, a52)
             out52, _ = scoring.score_quiz(rs52_key, a52, search_outputs=p52, top_k=5)
-            # 該題外其餘皆未交，因此若這 1 題命中，answer_miss 與 retrieval_miss 會少於 total-1 或分母少 1
-            # 直接在兩邊確認答對的這 1 題不是漏找
+            # 該題外其餘皆未交，因此確認該題在兩邊的 retrieval_miss 與 answer_miss 都不算漏找
             self.assertEqual(out55["sets"]["regression"]["retrieval_miss"]["count"], 9)
+            self.assertEqual(out55["sets"]["regression"]["retrieval_miss"]["denominator"], 10)
+            self.assertEqual(out55["sets"]["regression"]["answer_miss"]["count"], 11)
+            self.assertEqual(out55["sets"]["regression"]["answer_miss"]["denominator"], 12)
             self.assertEqual(out52["sets"]["regression"]["retrieval_miss"]["count"], 4)
+            self.assertEqual(out52["sets"]["regression"]["retrieval_miss"]["denominator"], 5)
+            self.assertEqual(out52["sets"]["regression"]["answer_miss"]["count"], 4)
+            self.assertEqual(out52["sets"]["regression"]["answer_miss"]["denominator"], 5)
 
     def test_zero_denominator_thresholds_and_new_threshold_rules(self):
         # 全部 stated 題都退成 image_ocr_disagreement -> answer_miss 分母為 0；件數門檻不可回 pass
@@ -994,17 +999,95 @@ class ScoringTests(unittest.TestCase):
             scoring.validate_answers(bad_qc_ans, key_doc)
         self.assertEqual(ctx.exception.code, "answer_quote_check_inconsistent")
 
-        # 5. 同答案檔再寫同檔名時拒寫（不靜默覆蓋），不同模型版次則寫不同預設檔名
+        # 5. 同答案檔再寫同檔名時拒寫（不靜默覆蓋），不同模型版次／有無檢索則寫不同預設檔名
         good_s = make_search_output(case, case["expected_page_groups"][0])
         good_a1 = make_answer_doc(key_doc, [make_answer_row(case, good_s)])
         good_a2 = copy.deepcopy(good_a1)
         good_a2["model"]["version"] = "2.0.0"
+        parsed_good_s = scoring.load_search_outputs(
+            self._write_json("good_s.json", make_search_bundle(key_doc, {case["case_id"]: good_s})),
+            key_doc,
+            good_a1,
+        )
         _, r1 = scoring.score_quiz(key_doc, good_a1, private_dir=self.priv)
+        _, r1_with_s = scoring.score_quiz(key_doc, good_a1, search_outputs=parsed_good_s, private_dir=self.priv)
         _, r2 = scoring.score_quiz(key_doc, good_a2, private_dir=self.priv)
-        self.assertNotEqual(r1["path"], r2["path"])
+        self.assertEqual(len({r1["path"], r1_with_s["path"], r2["path"]}), 3)
         with self.assertRaises(RelayError) as ctx:
             scoring.score_quiz(key_doc, good_a1, private_dir=self.priv)
         self.assertEqual(ctx.exception.code, "private_file_exists")
+
+        # 6. 缺 query.limit 拒收；not_stated 題的 query.limit < top_k 同樣拒收
+        no_lim_s = make_search_output(case, case["expected_page_groups"][0])
+        del no_lim_s["query"]["limit"]
+        no_lim_ans = make_answer_doc(key_doc, [make_answer_row(case, no_lim_s)])
+        with self.assertRaises(RelayError) as ctx:
+            scoring.load_search_outputs(self._write_json("no_lim.json", make_search_bundle(key_doc, {case["case_id"]: no_lim_s})), key_doc, no_lim_ans)
+        self.assertEqual(ctx.exception.code, "search_query")
+
+        ns_case = make_case(951, set_name="new", kind="not_stated")
+        ns_key = build_key([ns_case])
+        ns_s = make_search_output(ns_case, [])
+        ns_s["query"]["limit"] = 2
+        ns_ans = make_answer_doc(ns_key, [make_answer_row(ns_case, ns_s)])
+        parsed_ns = scoring.load_search_outputs(self._write_json("ns_lim.json", make_search_bundle(ns_key, {ns_case["case_id"]: ns_s})), ns_key, ns_ans)
+        with self.assertRaises(RelayError) as ctx:
+            scoring.score_quiz(ns_key, ns_ans, search_outputs=parsed_ns, top_k=5)
+        self.assertEqual(ctx.exception.code, "search_limit_lt_top_k")
+
+    def test_mixed_cutoff_per_answer_index_sha256_and_compare_primary_metric_gate(self):
+        # 1. 同一份考卷含兩個不同截止日（2026-11-20 與 2026-12-01），各自對應不同 index_sha256
+        c_early = make_case(1201, set_name="new", kind="stated", cutoff="2026-11-20", pages=[1])
+        c_late = make_case(1202, set_name="new", kind="stated", cutoff="2026-12-01", pages=[2])
+        key_doc = build_key([c_early, c_late], cutoff="2026-12-01")
+        idx_early = sha256(b"index-as-of-2026-11-20")
+        idx_late = INDEX_SHA
+        s_early = make_search_output(c_early, c_early["expected_page_groups"][0], index_sha=idx_early)
+        s_late = make_search_output(c_late, c_late["expected_page_groups"][0], index_sha=idx_late)
+
+        row_early = make_answer_row(c_early, s_early)
+        row_early["index_sha256"] = idx_early
+        row_late = make_answer_row(c_late, s_late)
+        ans_doc = make_answer_doc(key_doc, [row_early, row_late], index_sha=idx_late)
+
+        parsed = scoring.load_search_outputs(
+            self._write_json("mixed_s.json", make_search_bundle(key_doc, {
+                c_early["case_id"]: s_early,
+                c_late["case_id"]: s_late,
+            })),
+            key_doc,
+            ans_doc,
+        )
+        summary, _ = scoring.score_quiz(key_doc, ans_doc, search_outputs=parsed, top_k=5)
+        self.assertEqual(summary["sets"]["new"]["retrieval_miss"]["count"], 0)
+        self.assertEqual(summary["sets"]["new"]["answer_miss"]["count"], 0)
+
+        # 同截止日卻出現不同 index_sha256 -> 拒收
+        c_early_2 = make_case(1203, set_name="new", kind="stated", cutoff="2026-11-20", pages=[3])
+        key_conflict = build_key([c_early, c_early_2, c_late], cutoff="2026-12-01")
+        s_early_2 = make_search_output(c_early_2, c_early_2["expected_page_groups"][0], index_sha=sha256(b"other"))
+        r1 = make_answer_row(c_early, s_early)
+        r1["index_sha256"] = idx_early
+        r2 = make_answer_row(c_early_2, s_early_2)
+        r2["index_sha256"] = sha256(b"other")
+        r3 = make_answer_row(c_late, s_late)
+        with self.assertRaises(RelayError) as ctx:
+            scoring.validate_answers(make_answer_doc(key_conflict, [r1, r2, r3], index_sha=idx_late), key_conflict)
+        self.assertEqual(ctx.exception.code, "index_fingerprint_mismatch")
+
+        # 2. compare：15 stated + 15 not_stated（共 30 題，但三項主指標都未滿 30）-> comparable 必須為 False、exit 5
+        mix_cases = (
+            [make_case(1300 + i, set_name="new", kind="stated", pages=[1]) for i in range(15)]
+            + [make_case(1350 + i, set_name="new", kind="not_stated") for i in range(15)]
+        )
+        mix_key = build_key(mix_cases)
+        mix_s = {c["case_id"]: make_search_output(c, c["expected_page_groups"][0] if c["expected_page_groups"] else []) for c in mix_cases}
+        mix_ans = make_answer_doc(mix_key, [make_answer_row(c, mix_s[c["case_id"]]) for c in mix_cases])
+        kp = self._write_json("mix_k.json", mix_key)
+        ap = self._write_json("mix_a.json", mix_ans)
+        proc = run_cli("compare", "--key", str(kp), "--baseline-answers", str(ap), "--candidate-answers", str(ap))
+        self.assertEqual(proc.returncode, 5)
+        self.assertFalse(json.loads(proc.stdout)["sets"]["new"]["comparable"])
 
     def test_schemas_valid_and_strict(self):
         expected = (

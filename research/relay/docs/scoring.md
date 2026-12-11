@@ -27,13 +27,14 @@ Schema 定義位於 `research/relay/schema/quiz-*.schema.json`（均設 `additio
 
 3. **作答檔 `relay-quiz-answer/v1`**（[quiz-answer-v1.schema.json](../schema/quiz-answer-v1.schema.json)）
    - 頂層記 `key_id`、`cutoff`、`model`（`name`、`version`）、`prompt_version`、`index_sha256`、`answers`。
-   - 每題作答記 `case_id`、`status`（`supports`／`weakens`／`unknown`）、`citations`（含 `original_sha256`、`page_number`、`quote_check: {ok, code}`，且 `ok: true` 時 `code` 必須為 `"verbatim"`、`ok: false` 時不可為 `"verbatim"`）、`search_output_sha256`，以及可選 `fallback_reason: "image_ocr_disagreement"`。
+   - **索引指紋語意：** `index_sha256` 為該截止日前文件所建檢索結果 `relay-search/v1` 中的 `index.index_sha256`（由 `search()` 依 `doc_date <= cutoff` 計算，而非建索引時整庫的指紋）。若同一份考卷含多組不同逐題 `cutoff`，可在各作答列選擇性填入該題 `cutoff` 對應的 `index_sha256`（同一 `cutoff` 的所有題目與檢索輸出必須一致）。
+   - 每題作答記 `case_id`、`status`（`supports`／`weakens`／`unknown`）、`citations`（含 `original_sha256`、`page_number`、`quote_check: {ok, code}`，且 `ok: true` 時 `code` 必須為 `"verbatim"`、`ok: false` 時不可為 `"verbatim"`）、`search_output_sha256`，以及可選 `fallback_reason: "image_ocr_disagreement"` 與可選 `index_sha256`。
    - `search_output_sha256` 算法：`jsjson.fingerprint(raw_search_output)`，即對檢索輸出物件依鍵字典序排序後以 `json.dumps(..., ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)` 序列化之 UTF-8 SHA-256（**不是**檔案原始位元組雜湊）。
 
 4. **檢索輸入 `relay-search/v1`**
    - 不直接 import `search.py`，只讀取 `relay-search/v1` JSON（支援 `relay-quiz-search-bundle/v1` 單檔或 `<case_id>.json` 資料夾）。
    - 若 `relay-search/v1` 結果列未內嵌 `original_sha256`，可另傳 `--doc-manifest` 對照 `doc_id -> original_sha256`。
-   - 程式會核對 `index_sha256`、逐題 `search_output_sha256`、查詢條件、不重複 `rank`、`query.limit >= top_k` 與截止日（不可含 `doc_date > cutoff` 之文件）。
+   - 程式會核對每題對應 `cutoff` 之 `index_sha256`、逐題 `search_output_sha256`、查詢條件、不重複 `rank`、必填整數 `query.limit >= top_k` 與截止日（不可含 `doc_date > cutoff` 之文件）。
    - 預設允許離線測試用 `eligible: false`／`original: "not_on_hand"` 結果列參與檢索命中判定（並於 `ineligible_hit_count` 另計）；加上 `--eligible-only` 時僅採計 `eligible == true` 且 `original == "verified"` 的頁。
 
 5. **外部及格線檔 `relay-quiz-thresholds/v1`**（[quiz-thresholds-v1.schema.json](../schema/quiz-thresholds-v1.schema.json)）
@@ -62,7 +63,7 @@ Schema 定義位於 `research/relay/schema/quiz-*.schema.json`（均設 `additio
   - 分母 `0`：`sample_tier = "zero"`，`rate = null`。
   - `< 10`：`sample_tier = "count_only"`，**只列件數**（`rate = null`）。
   - `10–29`：`sample_tier = "descriptive_only"`，標「只能描述（10–29 題，不可用於方法比較）」。
-  - `>= 30`：`sample_tier = "comparable"`，方可用於 `compare` 同題比較。`compare` 計算 `answer_miss` 與 `status_mismatch` 差值時，只取兩邊同時計入（皆未因 `image_ocr_disagreement` 排除）的相同 `case_id` 交集，且交集須滿 30 題才給比；`verbatim_fail` 改以相同作答題集合的 `cases_with_verbatim_fail` 比對。
+  - `>= 30`：`sample_tier = "comparable"`，方可用於 `compare` 同題比較。`compare` 至少需一項主指標（`retrieval_miss`、`answer_miss`、`forced_answer`）達 30 題以上始判定該 `set` 為 `comparable: true`；計算 `answer_miss` 與 `status_mismatch` 差值時，只取兩邊同時計入（皆未因 `image_ocr_disagreement` 排除）的相同 `case_id` 交集，且交集須滿 30 題才給比；`verbatim_fail` 改以相同作答題集合的 `cases_with_verbatim_fail` 比對。
 - **漏交／重複交／不明 `case_id`：** 漏交算錯並另列件數（`missing_submissions`）；重複 `case_id` 或不明 `case_id` 直接整份拒收（exit 2）。
 
 ---

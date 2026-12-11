@@ -223,13 +223,14 @@ def build_both():
         ]
         rs52_by_key[key_2344_gap]["provenance"]["corrected"] = True
 
-    # 3. 2344 漲：同一份 2344 簡報，RS-55 定位精準頁 [21]，RS-52 附全欄位參考頁 [19,21,22,24,30]；
-    #    將精準頁 [21] 列為第一等價組、寬頁組列為第二等價組。
+    # 3. 2344 漲：同一份 2344 簡報，RS-55 定位精準頁 [21]，RS-52 原附全欄位參考頁 [19,21,22,24,30]（包含 [21]）；
+    #    採用 RS-55 覆核後精準頁 [21]，避免把額外無關參考頁列為必要條件。
     key_2344_up = ("2344", "漲")
     if key_2344_up in rs55_by_key and key_2344_up in rs52_by_key:
-        g55 = rs55_by_key[key_2344_up]["expected_page_groups"]
-        g52 = rs52_by_key[key_2344_up]["expected_page_groups"]
-        rs52_by_key[key_2344_up]["expected_page_groups"] = _merge_equivalent_groups(g55, g52)
+        rs52_by_key[key_2344_up]["expected_page_groups"] = [
+            list(grp) for grp in rs55_by_key[key_2344_up]["expected_page_groups"]
+        ]
+        rs52_by_key[key_2344_up]["provenance"]["corrected"] = True
 
     rs55_key, rs55_q = _finalize_pair(
         RS55_CUTOFF,

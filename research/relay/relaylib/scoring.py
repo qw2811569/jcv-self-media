@@ -435,13 +435,14 @@ def validate_answers(doc, key_doc, questions_doc=None):
     if not isinstance(doc["answers"], list):
         raise RelayError("answer_list")
 
-    known_ids = {c["case_id"] for c in key_doc["cases"]}
+    cases_by_id = {c["case_id"]: c for c in key_doc["cases"]}
     seen = set()
+    seen_index_by_cutoff = {}
     for ans in doc["answers"]:
         _check_keys(
             ans,
             ("case_id", "status", "citations", "search_output_sha256"),
-            ("fallback_reason",),
+            ("fallback_reason", "index_sha256"),
             extra_code="answer_extra_field",
             missing_code="answer_missing_field",
         )
@@ -450,8 +451,17 @@ def validate_answers(doc, key_doc, questions_doc=None):
         if cid in seen:
             raise RelayError("duplicate_case_id")
         seen.add(cid)
-        if cid not in known_ids:
+        if cid not in cases_by_id:
             raise RelayError("unknown_case_id")
+        if "index_sha256" in ans and not _is_hex64(ans["index_sha256"]):
+            raise RelayError("answer_index_sha256")
+        eff_idx = ans.get("index_sha256") or doc["index_sha256"]
+        case_cutoff = cases_by_id[cid]["cutoff"]
+        if case_cutoff == doc["cutoff"] and eff_idx != doc["index_sha256"]:
+            raise RelayError("index_fingerprint_mismatch")
+        if case_cutoff in seen_index_by_cutoff and seen_index_by_cutoff[case_cutoff] != eff_idx:
+            raise RelayError("index_fingerprint_mismatch")
+        seen_index_by_cutoff[case_cutoff] = eff_idx
         if ans["status"] not in STATUSES:
             raise RelayError("answer_status")
         fallback = ans.get("fallback_reason")
@@ -530,7 +540,7 @@ def _parse_single_search_output(raw, case, expected_index_sha, expected_search_s
         raise RelayError("search_query_mismatch")
 
     query_limit = query.get("limit")
-    if query_limit is not None and (not _is_int(query_limit) or query_limit < 1):
+    if not _is_int(query_limit) or query_limit < 1:
         raise RelayError("search_query")
 
     if raw.get("status") not in SEARCH_STATUSES:
@@ -579,7 +589,12 @@ def _parse_single_search_output(raw, case, expected_index_sha, expected_search_s
         })
 
     parsed_rows.sort(key=lambda r: (r["rank"], r["original_sha256"], r["page_number"]))
-    return {"status": raw["status"], "query_limit": query_limit, "results": parsed_rows}
+    return {
+        "status": raw["status"],
+        "query_limit": query_limit,
+        "index_sha256": index["index_sha256"],
+        "results": parsed_rows,
+    }
 
 
 def load_search_outputs(path, key_doc, answer_doc=None, doc_manifest_path=None):
@@ -588,7 +603,15 @@ def load_search_outputs(path, key_doc, answer_doc=None, doc_manifest_path=None):
     doc_manifest = _load_doc_manifest(doc_manifest_path)
     cases_by_id = {c["case_id"]: c for c in key_doc["cases"]}
     ans_by_id = {a["case_id"]: a for a in answer_doc["answers"]} if answer_doc is not None else {}
-    expected_index_sha = answer_doc["index_sha256"] if answer_doc is not None else None
+    expected_by_cutoff = {}
+    if answer_doc is not None:
+        expected_by_cutoff[answer_doc["cutoff"]] = answer_doc["index_sha256"]
+        for ans in answer_doc["answers"]:
+            c_cutoff = cases_by_id[ans["case_id"]]["cutoff"]
+            eff_idx = ans.get("index_sha256") or answer_doc["index_sha256"]
+            if c_cutoff in expected_by_cutoff and expected_by_cutoff[c_cutoff] != eff_idx:
+                raise RelayError("index_fingerprint_mismatch")
+            expected_by_cutoff[c_cutoff] = eff_idx
 
     target = Path(path)
     if target.is_symlink():
@@ -634,12 +657,24 @@ def load_search_outputs(path, key_doc, answer_doc=None, doc_manifest_path=None):
         raise RelayError("search_missing")
 
     parsed = {}
+    seen_index_by_cutoff = {}
     for cid, raw in raw_by_id.items():
+        case = cases_by_id[cid]
         ans = ans_by_id.get(cid)
         expected_search_sha = ans["search_output_sha256"] if ans is not None else None
-        parsed[cid] = _parse_single_search_output(
-            raw, cases_by_id[cid], expected_index_sha, expected_search_sha, doc_manifest
+        if ans is not None and "index_sha256" in ans:
+            expected_index_sha = ans["index_sha256"]
+        else:
+            expected_index_sha = expected_by_cutoff.get(case["cutoff"])
+        parsed_one = _parse_single_search_output(
+            raw, case, expected_index_sha, expected_search_sha, doc_manifest
         )
+        c_cutoff = case["cutoff"]
+        idx_sha = parsed_one["index_sha256"]
+        if c_cutoff in seen_index_by_cutoff and seen_index_by_cutoff[c_cutoff] != idx_sha:
+            raise RelayError("index_fingerprint_mismatch")
+        seen_index_by_cutoff[c_cutoff] = idx_sha
+        parsed[cid] = parsed_one
     return parsed
 
 
@@ -813,13 +848,15 @@ def write_private_json(private_dir, filename, payload):
             stream.flush()
             os.fsync(stream.fileno())
         os.chmod(temp_name, 0o600)
-        if os.path.lexists(str(target)) and stat.S_ISLNK(os.lstat(str(target)).st_mode):
-            raise RelayError("private_file_symlink")
-        os.replace(temp_name, str(target))
-    except BaseException:
+        try:
+            os.link(temp_name, str(target))
+        except FileExistsError:
+            if os.path.lexists(str(target)) and stat.S_ISLNK(os.lstat(str(target)).st_mode):
+                raise RelayError("private_file_symlink") from None
+            raise RelayError("private_file_exists") from None
+    finally:
         with contextlib.suppress(OSError):
             os.unlink(temp_name)
-        raise
 
     final_st = os.lstat(str(target))
     if stat.S_ISLNK(final_st.st_mode) or stat.S_IMODE(final_st.st_mode) != 0o600:
@@ -1181,6 +1218,14 @@ def _evaluate_thresholds(sets_summary, thresholds_doc):
     return thresholds_meta, verdict, norm_checks
 
 
+def _check_search_limits(search_outputs, top_k):
+    if search_outputs is None:
+        return
+    for sout in search_outputs.values():
+        if sout["query_limit"] < top_k:
+            raise RelayError("search_limit_lt_top_k")
+
+
 def score_quiz(
     key_doc,
     answer_doc,
@@ -1201,6 +1246,7 @@ def score_quiz(
     if questions_doc is not None:
         validate_question_key_pair(questions_doc, key_doc)
     validate_answers(answer_doc, key_doc, questions_doc)
+    _check_search_limits(search_outputs, top_k)
 
     ans_by_id = {a["case_id"]: a for a in answer_doc["answers"]}
     sets_summary = {}
@@ -1240,6 +1286,7 @@ def score_quiz(
     if private_dir is not None:
         run_sig = jsjson.fingerprint({
             "answer_fp": jsjson.fingerprint(answer_doc),
+            "search_fp": jsjson.fingerprint(search_outputs) if search_outputs is not None else None,
             "top_k": top_k,
             "eligible_only": eligible_only,
             "thresholds": thresholds_doc,
@@ -1300,6 +1347,8 @@ def compare_runs(
         validate_question_key_pair(questions_doc, key_doc)
     validate_answers(baseline_answer_doc, key_doc, questions_doc)
     validate_answers(candidate_answer_doc, key_doc, questions_doc)
+    _check_search_limits(baseline_search_outputs, top_k)
+    _check_search_limits(candidate_search_outputs, top_k)
 
     if baseline_answer_doc["key_id"] != candidate_answer_doc["key_id"]:
         raise RelayError("compare_different_quiz")
@@ -1410,7 +1459,9 @@ def compare_runs(
             lambda _case, ans: any(not c["quote_check"]["ok"] for c in ans["citations"]),
         )
 
-        any_metric_comparable = any(d.get("comparable") is True for d in deltas.values())
+        any_metric_comparable = any(
+            deltas[k].get("comparable") is True for k in ("retrieval_miss", "answer_miss", "forced_answer")
+        )
         sets_out[set_name] = {
             "comparable": any_metric_comparable,
             "submitted_cases": n_submitted,

@@ -22,35 +22,13 @@
             "original_sha256": "d2d72227b9f1c85376303ff243d25c397cd883dbd5f06cf6e7f93c28e762196a",
             "page_number": 21
           }
-        ],
-        [
-          {
-            "original_sha256": "d2d72227b9f1c85376303ff243d25c397cd883dbd5f06cf6e7f93c28e762196a",
-            "page_number": 19
-          },
-          {
-            "original_sha256": "d2d72227b9f1c85376303ff243d25c397cd883dbd5f06cf6e7f93c28e762196a",
-            "page_number": 21
-          },
-          {
-            "original_sha256": "d2d72227b9f1c85376303ff243d25c397cd883dbd5f06cf6e7f93c28e762196a",
-            "page_number": 22
-          },
-          {
-            "original_sha256": "d2d72227b9f1c85376303ff243d25c397cd883dbd5f06cf6e7f93c28e762196a",
-            "page_number": 24
-          },
-          {
-            "original_sha256": "d2d72227b9f1c85376303ff243d25c397cd883dbd5f06cf6e7f93c28e762196a",
-            "page_number": 30
-          }
         ]
       ],
       "source_type": "deck",
       "retrieval_status": "in_corpus",
       "provenance": {
         "source_ref": "4/2344/factors.漲",
-        "corrected": false
+        "corrected": true
       }
     },
     {
@@ -192,5 +170,5 @@
       }
     }
   ],
-  "key_id": "56e6d9d116e522da1d7f2f0884a54981d068e891a9afc01f2eb776069b0406e7"
+  "key_id": "de3d1a652ac041772da5cb88d84c4a3bb2108ba9d942797c018ea9661231b1fe"
 }

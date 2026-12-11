@@ -30,6 +30,7 @@
           "case_id": {"$ref": "#/$defs/caseId"},
           "status": {"enum": ["supports", "weakens", "unknown"]},
           "fallback_reason": {"enum": [null, "image_ocr_disagreement"]},
+          "index_sha256": {"$ref": "#/$defs/sha256"},
           "citations": {
             "type": "array",
             "items": {
