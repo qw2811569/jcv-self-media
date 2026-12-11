@@ -19,7 +19,8 @@
 ## 截止日隔離與分詞排名
 
 - **必填截止日（`cutoff`）**：格式 `YYYY-MM-DD`，沒有預設值；缺漏、空字串、`2026-02-30`、`20261212` 一律拒收。
-- **在取資料層隔離未來文件**：SQL 查詢於資料取出階段即以 `stock_code = ? AND doc_date <= ?` 篩選（可再加 `AND eligible = 1`），並僅將篩出的頁面送入記憶體 FTS5 虛擬表計算 BM25 分數；`index` 區塊的指紋與件數亦只依 `doc_date <= cutoff` 計算，`superseded_by` 亦只依截止日當時可見的文件判定，絕不指向截止日之後的版本。被排除的文件不影響分數、件數、順序或任何輸出欄位，且輸出絕不記載截止日後還有幾份文件。
+- **在取資料層隔離未來文件**：SQL 查詢於資料取出階段即以 `stock_code = ? AND doc_date <= ?` 篩選（可再加 `AND eligible = 1`），並僅將篩出的頁面送入記憶體 FTS5 虛擬表計算 BM25 分數；`index` 區塊的指紋與件數亦只依 `doc_date <= cutoff` 計算，`superseded_by` 依截止日當時該公司全部 `doc_date <= cutoff` 文件判定（不因 `--eligible-only` 而漏掉較新的不合格簡報，也絕不指向截止日之後的版本）。被排除的文件不影響分數、件數、順序或任何輸出欄位，且輸出絕不記載截止日後還有幾份文件。
+- **BM25 計分特性**：為保證被排除公司與未來文件完全不影響詞頻與分數，BM25 只在該公司截止日前的頁面集合內計算；依 SQLite FTS5 `bm25()` 規則，出現於半數以上頁面的高頻詞其 IDF 權重會被壓低至接近 `1e-6`，稀有命中詞權重較高。
 - **中文二字切詞＋英數整詞（`cjk-bigram-alnum/v1`）**：文字先經 `NFKC` 與 `casefold` 正規化；連續中文切為重疊二字詞（單字詞則改查單字索引欄），連續英數字保持整詞（例如 `2330` 不會誤中 `23301`、`ASP` 不分大小寫）。查詢詞一律經同規則掃描後以雙引號包成 FTS5 片語條件，避免引號、`*`、`OR`、`NEAR` 等符號成為 FTS 語法。
 - **欄位查詢詞表（`TERMS_VERSION = "field-terms/v1"`）**：支援 `轉`、`缺`、`漲`、`財`、`催化` 五個欄位（其他拒收），各配一般化領域關鍵詞表，並可透過 `--terms` 附加自訂詞。
 - **固定同分排序**：依 `(-score, doc_date DESC, doc_id ASC, page_number ASC)` 決定順序。
@@ -28,9 +29,10 @@
 
 ### 1. 檢索結果 `relay-search/v1`
 
+- `query` 含 `stock_code`、`field`、`cutoff`、`terms`、`limit`、`eligible_only`。
 - `status` 區分三種狀態：
   - `ok`：截止日前有該公司文件且至少一頁命中。
-  - `no_match`：截止日前有該公司文件，但無頁面命中。
+  - `no_match`：截止日前有該公司文件，但無頁面命中（含僅有 `eligible: false` 文件卻指定 `--eligible-only` 的情況）。
   - `no_document`：截止日前沒有該公司任何文件（與 `no_match` 嚴格區分）。
 - 每筆 `results[]` 含：`rank`、`doc_id`、`stock_code`、`doc_date`、`page_number`、`page_title`、`page_text_sha256`、`score`、`matched_terms`、`original`、`eligible`、`text_source`、`superseded_by`。
 

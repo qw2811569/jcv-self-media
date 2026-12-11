@@ -378,12 +378,14 @@ class SearchTests(unittest.TestCase):
                 search.read_page(idx, corpus, doc_id=doc_id, page_number=2, cutoff="2026-12-01")
             self.assertEqual(ctx_mod_page.exception.code, "index_corpus_changed")
 
-            # 還原後多一份檔：拒收。
+            # 還原後多一份檔：拒收，且錯誤訊息不可洩漏未來檔名。
             f1.write_text(orig_content, encoding="utf-8")
+            future_name = "9902-新增科-20261202.md"
             f2 = write_deck(corpus, code="9902", name="新增科", date="2026-12-02", sha="a" * 64)
             with self.assertRaises(RelayError) as ctx_extra:
                 search.search(idx, corpus, stock_code="9901", field="漲", cutoff="2026-12-01")
             self.assertEqual(ctx_extra.exception.code, "index_corpus_extra")
+            self.assertNotIn(future_name, str(ctx_extra.exception))
 
             # 刪掉原本的檔：拒收。
             f2.unlink()
@@ -391,6 +393,15 @@ class SearchTests(unittest.TestCase):
             with self.assertRaises(RelayError) as ctx_miss:
                 search.search(idx, corpus, stock_code="9901", field="漲", cutoff="2026-12-01")
             self.assertEqual(ctx_miss.exception.code, "index_corpus_missing")
+
+            # 還原檔案後，macOS .DS_Store 不應讓查詢失敗；--index-dir 指到語料資料夾內必須拒收。
+            f1.write_text(orig_content, encoding="utf-8")
+            (corpus / ".DS_Store").write_bytes(b"finder")
+            ok_ds = search.search(idx, corpus, stock_code="9901", field="漲", cutoff="2026-12-01")
+            self.assertEqual(ok_ds["status"], "ok")
+            with self.assertRaises(RelayError) as ctx_idir:
+                search.build_index(corpus, corpus / "sub_idx")
+            self.assertEqual(ctx_idir.exception.code, "index_dir_invalid")
 
             # 還原檔案後直接竄改 SQLite 頁面文字 -> read_page 驗 SHA 擋下。
             f1.write_text(orig_content, encoding="utf-8")
@@ -531,43 +542,61 @@ class SearchTests(unittest.TestCase):
             self.assertEqual(default_res["results"][0]["original"], "not_on_hand")
             self.assertEqual(default_res["results"][0]["text_source"], "unknown")
 
-            # --eligible-only 應將其過濾掉。
+            # --eligible-only：有文件但全不合格時回 no_match（不是 no_document），且 query 記錄 eligible_only。
             rc, out = run_cli([
                 "query", "--dir", str(corpus), "--index-dir", str(idx),
                 "--stock-code", "9901", "--field", "漲", "--cutoff", "2026-12-01", "--eligible-only",
             ])
             self.assertEqual(rc, 0)
             elig_res = json.loads(out)
-            self.assertEqual(elig_res["status"], "no_document")
+            self.assertEqual(elig_res["status"], "no_match")
+            self.assertTrue(elig_res["query"]["eligible_only"])
 
-            # 模擬第 4 項存在一份 eligible=True 與一份 eligible=False 的混合語料。
+            # 模擬第 4 項存在一份 eligible=True 舊版（12/01）與一份 eligible=False 新版（12/05）：
+            # 加 --eligible-only 查到舊版時，superseded_by 仍須指向 12/05 新版，不可偽裝成最新。
             real_ingest = search.deck.ingest_dir(corpus)
-            mixed_deck = dict(real_ingest["accepted"][0])
-            mixed_deck["doc_id"] = "9901:2026-12-02:ffffffffffff"
-            mixed_deck["filename"] = "9901-測試科-20261202.md"
-            mixed_deck["doc_date"] = "2026-12-02"
-            mixed_deck["original"] = "verified"
-            mixed_deck["eligible"] = True
-            mixed_ingest = dict(real_ingest, accepted=[real_ingest["accepted"][0], mixed_deck], accepted_count=2)
+            old_elig = dict(real_ingest["accepted"][0])
+            old_elig["original"] = "verified"
+            old_elig["eligible"] = True
+
+            newer_inelig = dict(real_ingest["accepted"][0])
+            newer_inelig["doc_id"] = "9901:2026-12-05:bbbbbbbbbbbb"
+            newer_inelig["filename"] = "9901-測試科-20261205.md"
+            newer_inelig["doc_date"] = "2026-12-05"
+            newer_inelig["original"] = "not_on_hand"
+            newer_inelig["eligible"] = False
+
+            mixed_ingest = dict(real_ingest, accepted=[old_elig, newer_inelig], accepted_count=2)
 
             with mock.patch.object(search.deck, "ingest_dir", return_value=mixed_ingest):
                 search.build_index(corpus, idx)
 
             only_elig = search.search(
-                idx, corpus, stock_code="9901", field="漲", cutoff="2026-12-05", eligible_only=True
+                idx, corpus, stock_code="9901", field="漲", cutoff="2026-12-10", eligible_only=True
             )
             self.assertEqual(only_elig["status"], "ok")
             self.assertEqual(len(only_elig["results"]), 1)
             self.assertTrue(only_elig["results"][0]["eligible"])
-            self.assertEqual(only_elig["results"][0]["doc_id"], mixed_deck["doc_id"])
+            self.assertEqual(only_elig["results"][0]["doc_id"], old_elig["doc_id"])
+            self.assertEqual(only_elig["results"][0]["superseded_by"], newer_inelig["doc_id"])
+
+            page_elig = search.read_page(
+                idx,
+                corpus,
+                doc_id=old_elig["doc_id"],
+                page_number=2,
+                cutoff="2026-12-10",
+                eligible_only=True,
+            )
+            self.assertEqual(page_elig["superseded_by"], newer_inelig["doc_id"])
 
             with self.assertRaises(RelayError) as ctx:
                 search.read_page(
                     idx,
                     corpus,
-                    doc_id=real_ingest["accepted"][0]["doc_id"],
+                    doc_id=newer_inelig["doc_id"],
                     page_number=2,
-                    cutoff="2026-12-05",
+                    cutoff="2026-12-10",
                     eligible_only=True,
                 )
             self.assertEqual(ctx.exception.code, "page_not_available")

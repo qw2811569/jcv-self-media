@@ -216,7 +216,7 @@ def _read_regular_file(entry):
 
 
 def _scan_corpus_manifest(corpus_dir):
-    """掃描語料資料夾全部項目與檔案指紋；拒絕資料夾本身的符號連結。"""
+    """掃描語料資料夾全部項目與檔案指紋；拒絕資料夾本身的符號連結，略過 macOS 中繼檔。"""
     root = Path(corpus_dir)
     if root.is_symlink() or not root.is_dir():
         raise RelayError("deck_dir_invalid")
@@ -224,6 +224,8 @@ def _scan_corpus_manifest(corpus_dir):
     for entry in sorted(root.iterdir(), key=lambda p: p.name):
         if entry.is_symlink():
             rows.append({"filename": entry.name, "kind": "symlink", "file_sha256": None})
+        elif entry.name == ".DS_Store" or entry.name.startswith("._"):
+            continue
         elif not entry.is_file():
             rows.append({"filename": entry.name, "kind": "non_file", "file_sha256": None})
         else:
@@ -249,13 +251,13 @@ def _verify_corpus_freshness(conn, corpus_dir):
 
     for filename in sorted(recorded):
         if filename not in current:
-            raise RelayError("index_corpus_missing", filename)
+            raise RelayError("index_corpus_missing")
     for filename in sorted(current):
         if filename not in recorded:
-            raise RelayError("index_corpus_extra", filename)
+            raise RelayError("index_corpus_extra")
     for filename in sorted(recorded):
         if current[filename] != recorded[filename]:
-            raise RelayError("index_corpus_changed", filename)
+            raise RelayError("index_corpus_changed")
 
 
 def _compute_index_summary(doc_rows):
@@ -384,11 +386,6 @@ def _write_sqlite_index(conn, manifest, doc_rows, page_rows, summary):
         "UNIQUE(doc_id, page_number))"
     )
     conn.execute("CREATE INDEX idx_pages_stock_date ON pages(stock_code, doc_date)")
-    conn.execute(
-        "CREATE VIRTUAL TABLE pages_fts USING fts5("
-        "title_tokens, body_tokens, title_chars, body_chars, "
-        "content='pages', content_rowid='page_id', tokenize='unicode61 remove_diacritics 0')"
-    )
     conn.executemany(
         "INSERT INTO corpus_manifest (filename, kind, file_sha256) VALUES (?, ?, ?)",
         [(m["filename"], m["kind"], m["file_sha256"]) for m in manifest],
@@ -423,9 +420,9 @@ def _write_sqlite_index(conn, manifest, doc_rows, page_rows, summary):
             for p in page_rows
         ],
     )
-    conn.execute("INSERT INTO pages_fts(pages_fts) VALUES('rebuild')")
     meta_rows = [
         ("schema", INDEX_SCHEMA),
+        ("deck_schema", deck.SCHEMA),
         ("tokenizer_version", TOKENIZER_VERSION),
         ("terms_version", TERMS_VERSION),
         ("corpus_sha256", summary["corpus_sha256"]),
@@ -441,11 +438,18 @@ def build_index(corpus_dir, index_dir=DEFAULT_INDEX_DIR):
     """由 `deck.ingest_dir` 建整頁檢索索引；先寫暫存檔再原子換名，失敗不留殘檔。"""
     ensure_fts5()
     manifest = _scan_corpus_manifest(corpus_dir)
+    corpus_resolved = Path(corpus_dir).resolve()
+    index_path = Path(index_dir)
+    if index_path.is_symlink():
+        raise RelayError("state_symlink")
+    if index_path.resolve().is_relative_to(corpus_resolved):
+        raise RelayError("index_dir_invalid", "index_dir_inside_corpus")
+    out_dir = safe_dir(index_dir)
+
     ingested = deck.ingest_dir(corpus_dir)
     doc_rows, page_rows = _prepare_documents(ingested["accepted"])
     summary = _compute_index_summary(doc_rows)
 
-    out_dir = safe_dir(index_dir)
     target = out_dir / INDEX_FILENAME
     if target.is_symlink():
         raise RelayError("state_symlink")
@@ -510,6 +514,7 @@ def _open_verified_index(index_dir, corpus_dir):
         meta = {row["key"]: row["value"] for row in meta_rows}
         if (
             meta.get("schema") != INDEX_SCHEMA
+            or meta.get("deck_schema") != deck.SCHEMA
             or meta.get("tokenizer_version") != TOKENIZER_VERSION
             or meta.get("terms_version") != TERMS_VERSION
         ):
@@ -640,13 +645,12 @@ def search(
         ]
         index_summary = _compute_index_summary(cutoff_docs)
 
-        elig_sql = " AND eligible = 1" if eligible_only else ""
-        visible_docs = [
+        all_stock_docs = [
             dict(row)
             for row in conn.execute(
-                f"SELECT doc_id, doc_date, eligible FROM documents "
-                f"WHERE stock_code = ? AND doc_date <= ?{elig_sql} "
-                f"ORDER BY doc_date DESC, doc_id ASC",
+                "SELECT doc_id, doc_date, eligible FROM documents "
+                "WHERE stock_code = ? AND doc_date <= ? "
+                "ORDER BY doc_date DESC, doc_id ASC",
                 (stock_code, cutoff),
             ).fetchall()
         ]
@@ -657,8 +661,9 @@ def search(
             "cutoff": cutoff,
             "terms": terms,
             "limit": limit,
+            "eligible_only": eligible_only,
         }
-        if not visible_docs:
+        if not all_stock_docs:
             return {
                 "schema": SCHEMA,
                 "index": index_summary,
@@ -667,7 +672,9 @@ def search(
                 "results": [],
             }
 
-        superseded = _superseded_map(visible_docs)
+        # 新舊版關係必須依截止日前該公司全部文件判定，不能因 --eligible-only 把過期舊版當成最新。
+        superseded = _superseded_map(all_stock_docs)
+        elig_sql = " AND eligible = 1" if eligible_only else ""
         scoped_pages = [
             dict(row)
             for row in conn.execute(
@@ -805,13 +812,12 @@ def read_page(index_dir, corpus_dir, *, doc_id, page_number, cutoff, eligible_on
         if row is None:
             raise RelayError("page_not_available", f"{doc_id}:{page_number}")
 
-        doc_elig_sql = " AND eligible = 1" if eligible_only else ""
         visible_docs = [
             dict(r)
             for r in conn.execute(
-                f"SELECT doc_id, doc_date, eligible FROM documents "
-                f"WHERE stock_code = ? AND doc_date <= ?{doc_elig_sql} "
-                f"ORDER BY doc_date DESC, doc_id ASC",
+                "SELECT doc_id, doc_date, eligible FROM documents "
+                "WHERE stock_code = ? AND doc_date <= ? "
+                "ORDER BY doc_date DESC, doc_id ASC",
                 (row["stock_code"], cutoff),
             ).fetchall()
         ]
@@ -824,19 +830,27 @@ def read_page(index_dir, corpus_dir, *, doc_id, page_number, cutoff, eligible_on
     source_path = Path(corpus_dir) / row["filename"]
     raw, read_err = _read_regular_file(source_path)
     if read_err is not None or raw is None:
-        raise RelayError("index_corpus_changed", row["filename"])
+        raise RelayError("index_corpus_changed")
     if sha256(raw) != row["file_sha256"]:
-        raise RelayError("index_corpus_changed", row["filename"])
+        raise RelayError("index_corpus_changed")
     try:
         text = raw.decode("utf-8")
     except UnicodeDecodeError:
-        raise RelayError("index_corpus_changed", row["filename"]) from None
+        raise RelayError("index_corpus_changed") from None
 
     parsed = deck.parse_deck_text(row["filename"], text, row["file_sha256"])
     if not parsed.get("ok"):
-        raise RelayError("index_corpus_changed", row["filename"])
+        raise RelayError("index_corpus_changed")
+    parsed_deck = parsed["deck"]
+    if (
+        parsed_deck["doc_id"] != row["doc_id"]
+        or parsed_deck["stock_code"] != row["stock_code"]
+        or parsed_deck["doc_date"] != row["doc_date"]
+        or parsed_deck["doc_date"] > cutoff
+    ):
+        raise RelayError("index_corpus_changed")
     parsed_page = next(
-        (p for p in parsed["deck"]["pages"] if p["page_number"] == page_number),
+        (p for p in parsed_deck["pages"] if p["page_number"] == page_number),
         None,
     )
     if (
