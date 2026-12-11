@@ -1,6 +1,6 @@
 # 公開資訊觀測站（MOPS）原件抓取器（RAG 第 4a 項）
 
-程式位於 [fetch.py](../relaylib/fetch.py) 與 [fetch_originals.py](../fetch_originals.py)，專責從公開資訊觀測站抓取三類官方原件並留下可核對的 `relay-fetch/v1` 收據。只使用 Python 標準函式庫，不呼叫 AI、不依賴 Obsidian 或外部瀏覽器，也不寫死本機路徑（MacBook 與 mac-mini 皆可直接執行）。
+程式位於 [fetch.py](../relaylib/fetch.py) 與 [fetch_originals.py](../fetch_originals.py)，專責從公開資訊觀測站抓取三類官方原件（對應四個規範端點：法說列表＋中文簡報 PDF、合併財報、重大訊息全文）並留下可核對的 `relay-fetch/v1` 收據。只使用 Python 標準函式庫，不呼叫 AI、不依賴 Obsidian 或外部瀏覽器，也不寫死本機路徑（MacBook 與 mac-mini 皆可直接執行）。
 
 ## 範圍與明確不做
 
@@ -25,7 +25,7 @@
 安全規則：
 - 主機固定 `mopsov.twse.com.tw`、協定固定 `https`、埠號固定 `443`、禁止帳密與 fragment。
 - **不跟隨轉址**：任何 `3xx` 立即中止並記為 `redirect_disallowed`。
-- **法說列表檔名再檢核**：必須嚴格符合 `^[0-9]{4,6}[A-Z]?(19|20)[0-9]{6}M[0-9]{3}\.pdf$` 且公司代號相符；包含 `../`、英文版 `E` 檔、別家代號或非法字元者直接記在 `invalid_deck_filenames`，絕不組進網址。
+- **法說列表檔名再檢核**：必須嚴格符合 `^[0-9]{4,6}[A-Z]?(19|20)[0-9]{6}M[0-9]{3}\.pdf$` 且公司代號相符；包含 `../`、英文版 `E` 檔、別家代號、無法辨識的連結或非法字元者直接記在 `invalid_deck_filenames`，而 `.pptx`／`.docx` 等非 PDF 簡報格式另記在 `unsupported_deck_filenames`（代碼 `deck_format_unsupported`），均絕不組進網址。
 - **法說簡報日期語意**：檔名中的 `YYYYMMDD` 是**法說會召開日期**，不是檔案上傳日期。收據另記 `captured_at`，並明標 `upload_date: null`、`upload_date_status: "unknown"`，不可當成「當時已看得到」的證明。
 
 ## 禮貌、跨程序帳本與熔斷
@@ -44,8 +44,10 @@
   - 通用：HTTP 200、大小上限（PDF 預設 50 MiB、HTML 預設 20 MiB）、`Content-Length` 與實際長度一致。
   - PDF：開頭須為 `%PDF-1.x` 或 `%PDF-2.x`，尾端 1024 bytes 須含 `%%EOF`；HTTP 200 卻收到 HTML 擋頁或「檔案不存在」會分別回報。
   - 合併財報：相容 MOPS 外層 `big5`（CP950）與內層 `utf-8` 混合標頭，核對公司代號、期別（`YYYYQ1..4`）與合併範圍（`Consolidated Financial Report`／`合併財務報告`）。
-  - 重大訊息：核對公司代號與公告欄位（主旨、發言日期、序號等）。
-  - 法說列表：區分有簡報（`list_ok_with_files`）、有場次但無簡報（`list_ok_no_files`）、查無場次（`list_no_sessions`）與抓取失敗（`http_error`／`network_error` 等）。
+  - 重大訊息：逐欄核對公司代號、序號、發言日期、發言時間與公告結構欄位（主旨等）。
+  - 法說列表：
+    - 列表結果代碼區分：`list_ok_with_files`（有合格中文 PDF）、`list_ok_unsupported_only`（僅有 `.pptx`／`.docx` 等不支援格式簡報）、`list_ok_no_files`（有場次但尚無簡報或尚未上傳）、`list_no_sessions`（查無場次）、`list_company_mismatch`（回傳列全屬別家公司）、`list_all_filenames_invalid`（有檔名但全被拒收），以及抓取失敗（`http_error`／`network_error` 等）。
+    - 單一場次另記 `file_status`（`files_available`／`unsupported_format`／`not_uploaded_yet`／`invalid_filename`／`none`）與 `file_notices`（無連結且非檔名的「會後公告」類文字）。
 
 ## 狀態目錄結構
 
@@ -91,7 +93,7 @@ python3 research/relay/fetch_originals.py recheck --items .tmp/recheck-items.jso
 python3 research/relay/fetch_originals.py status
 ```
 
-結束碼：`0` 成功；`2` 參數、網址或帳本驗證錯誤；`3` 部分或全部非擋頁失敗（或重核發現變動／待比文字／抓不到）；`42` 遭 403／429／擋頁熔斷或當日冷卻中；`43` 達每日請求上限。
+結束碼：`0` 成功；`2` 參數、網址、帳本驗證錯誤或存檔異常熔斷（`halted_storage_error`）；`3` 部分或全部非擋頁失敗（含壞日期列、無效簡報檔名，或重核發現變動／待比文字／抓不到）；`42` 遭 403／429／擋頁熔斷或當日冷卻中；`43` 達每日請求上限。
 
 ## 離線測試
 

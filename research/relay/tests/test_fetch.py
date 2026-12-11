@@ -349,7 +349,8 @@ class ConferenceAndContentTests(FetchTestCase):
         fetcher = self.make_fetcher(srv)
         receipt = fetcher.fetch_decks(["9901"], "2026-11", "2026-11")
 
-        self.assertEqual(receipt["exit_code"], fetch.EXIT_OK)
+        # 雖已抓回 2 份合格 PDF，但因列表同時含非英文版無效檔名，整體回傳 EXIT_FAILED
+        self.assertEqual(receipt["exit_code"], fetch.EXIT_FAILED)
         self.assertEqual(receipt["summary"]["sessions_found_count"], 2)
         self.assertEqual(receipt["summary"]["pdfs_discovered_count"], 2)
         # 絕不向伺服器請求 ../、別家代號、英文版或公司官網
@@ -713,10 +714,12 @@ class StorageResumeAndRecheckTests(FetchTestCase):
         f_crash = self.make_fetcher(srv, transport=CrashingTransport())
         with self.assertRaises(RuntimeError):
             f_crash.fetch_financials(["9901", "9902", "9903"], ["2026Q3"], job_id="job-resume-1")
-        # 9901 成功、9902 在 transport.get 拋錯：收據必須兩列皆留（含 9902 的 transport_error 列）
+        # 9901 成功、9902 在 transport.get 拋錯：收據必須兩列皆留，且收據狀態標為 crashed / EXIT_ERROR
         receipts = list((self.state / "receipts").glob("*.json"))
         self.assertEqual(len(receipts), 1)
         crash_receipt = jsjson.loads(receipts[0].read_bytes())
+        self.assertEqual(crash_receipt["status"], "crashed")
+        self.assertEqual(crash_receipt["exit_code"], fetch.EXIT_ERROR)
         self.assertEqual(len(crash_receipt["rows"]), 2)
         self.assertEqual([r["result_code"] for r in crash_receipt["rows"]], ["ok", "transport_error"])
         self.assertEqual(len(srv.requests), 1)
@@ -1207,11 +1210,13 @@ class Round2ReviewRegressionTests(FetchTestCase):
         fetcher = self.make_fetcher(srv)
 
         res = fetcher.fetch_decks(["9901"], "2026-11", "2026-11")
-        # 尚未上傳公告與不支援之 pptx 不應當成清單抓壞（list_all_filenames_invalid）
+        # 尚未上傳公告與不支援之 pptx 皆應如實區分且不誤當失敗
         self.assertEqual(res["exit_code"], fetch.EXIT_OK)
-        self.assertEqual(res["rows"][0]["result_code"], "list_ok_no_files")
+        self.assertEqual(res["rows"][0]["result_code"], "list_ok_unsupported_only")
         self.assertEqual(res["sessions"][0]["file_status"], "not_uploaded_yet")
         self.assertEqual(res["sessions"][0]["file_notices"], ["內容檔案於當日會後公告於公開資訊觀測站"])
+        self.assertEqual(res["sessions"][1]["file_status"], "unsupported_format")
+        self.assertEqual(res["sessions"][1]["unsupported_files"][0]["code"], "deck_format_unsupported")
         self.assertEqual(res["unsupported_deck_filenames"][0]["code"], "deck_format_unsupported")
         self.assertEqual(len(res["invalid_deck_filenames"]), 0)
         # 絕不向伺服器請求 .pptx
@@ -1287,6 +1292,88 @@ class Round2ReviewRegressionTests(FetchTestCase):
         self.assertEqual(res["exit_code"], fetch.EXIT_OK)
         self.assertEqual(fetch.FetchLedger(self.ledger, "2026-12-12").snapshot()["count"], 1)
         self.assertEqual(fetch.FetchLedger(self.ledger, "2026-12-13").snapshot()["count"], 1)
+
+
+class Round3ReviewRegressionTests(FetchTestCase):
+    def test_prose_notices_with_slash_or_url_unrecognized_link_and_company_mismatch(self):
+        # 1. 含斜線日期或純網址之說明文字應進 file_notices，不應誤判為無效檔名
+        rows_notices = (
+            conf_row("9901", "測試甲", "115/11/10", "斜線日期說明", "內容檔案於115/11/10會後公告")
+            + conf_row("9901", "測試甲", "115/11/12", "網址說明", "https://ir.example.invalid/events")
+        )
+        # 2. 無文字亦無檔名之圖片連結應進 invalid_files (deck_link_unrecognized) 且 file_status 為 invalid_filename
+        rows_img_link = conf_row("9901", "測試甲", "115/11/15", "圖片連結", "<a href='#'><img src='icon.gif'></a>")
+        # 3. 只有別家公司列應回 list_company_mismatch；無表頭表格應回 list_invalid_format
+        rows_other = make_conference_html(conf_row("9902", "測試乙", "115/11/10", "他家", "&nbsp;"))
+        no_header = b"<html><body><table id='myTable'><tr><td>9901</td><td>a</td><td>115/11/10</td><td>14:00</td><td>x</td><td>y</td><td>z</td></tr></table></body></html>"
+
+        p_notices = fetch.parse_conference_list(make_conference_html(rows_notices), "9901")
+        self.assertTrue(p_notices["ok"])
+        self.assertEqual(p_notices["code"], "list_ok_no_files")
+        self.assertEqual(p_notices["sessions"][0]["file_status"], "not_uploaded_yet")
+        self.assertEqual(p_notices["sessions"][1]["file_status"], "not_uploaded_yet")
+
+        p_img = fetch.parse_conference_list(make_conference_html(rows_img_link), "9901")
+        self.assertFalse(p_img["ok"])
+        self.assertEqual(p_img["code"], "list_all_filenames_invalid")
+        self.assertEqual(p_img["sessions"][0]["file_status"], "invalid_filename")
+        self.assertEqual(p_img["invalid_files"][0]["code"], "deck_link_unrecognized")
+
+        p_other = fetch.parse_conference_list(rows_other, "9901")
+        self.assertFalse(p_other["ok"])
+        self.assertEqual(p_other["code"], "list_company_mismatch")
+        self.assertEqual(p_other["skipped_other_company_rows"], 1)
+
+        p_no_hdr = fetch.parse_conference_list(no_header, "9901")
+        self.assertFalse(p_no_hdr["ok"])
+        self.assertEqual(p_no_hdr["code"], "list_invalid_format")
+
+    def test_url_index_nested_schema_validation_and_resume_self_heal(self):
+        # 1. url_index.json 單筆條目缺 history 欄位時，check_ready 連線前即攔下
+        self.state.mkdir(parents=True, exist_ok=True)
+        bad_idx = {
+            "schema": fetch.INDEX_SCHEMA,
+            "urls": {"https://mopsov.twse.com.tw/nas/STR/990120261110M001.pdf": {"latest_sha256": "a" * 64}},
+        }
+        (self.state / "url_index.json").write_text(json.dumps(bad_idx), encoding="utf-8")
+        srv = MockMopsServer(lambda _p, _i: {"status": 200, "body": make_conference_html("")})
+        self.addCleanup(srv.close)
+        fetcher = self.make_fetcher(srv)
+        with self.assertRaises(RelayError) as ctx:
+            fetcher.fetch_decks(["9901"], "2026-11", "2026-11")
+        self.assertEqual(ctx.exception.code, "url_index_corrupt")
+        self.assertEqual(len(srv.requests), 0)
+
+        # 2. 續跑點指向無效舊列表時，應自動清掉失效續跑點並重抓成功
+        (self.state / "url_index.json").unlink()
+        list_url = fetch.build_conference_list_url("9901", 2026, 11)
+        bad_raw = b"<html><body>corrupt list</body></html>"
+        bad_sha = sha256(bad_raw)
+        blobs_dir = self.state / "blobs"
+        blobs_dir.mkdir(parents=True, exist_ok=True)
+        (blobs_dir / f"{bad_sha}.html").write_bytes(bad_raw)
+        ckpt_dir = self.state / "checkpoints"
+        ckpt_dir.mkdir(parents=True, exist_ok=True)
+        (ckpt_dir / "job-heal.json").write_text(
+            json.dumps({
+                "schema": fetch.CHECKPOINT_SCHEMA,
+                "job_id": "job-heal",
+                "status": "in_progress",
+                "completed": {
+                    f"list:{list_url}": {
+                        "url": list_url,
+                        "sha256": bad_sha,
+                        "blob_path": f"blobs/{bad_sha}.html",
+                        "result_code": "list_ok_no_files",
+                    }
+                },
+            }),
+            encoding="utf-8",
+        )
+        res = fetcher.fetch_decks(["9901"], "2026-11", "2026-11", job_id="job-heal")
+        self.assertEqual(res["exit_code"], fetch.EXIT_OK)
+        self.assertEqual(len(srv.requests), 1)
+        self.assertEqual(len(res["skipped_resumed"]), 0)
 
 
 if __name__ == "__main__":

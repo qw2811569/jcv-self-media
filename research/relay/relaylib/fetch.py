@@ -115,7 +115,12 @@ _STORAGE_HALT_CODES = frozenset({
     "state_symlink",
     "storage_error",
 })
-_LIST_OK_CODES = frozenset({"list_ok_with_files", "list_ok_no_files", "list_no_sessions"})
+_LIST_OK_CODES = frozenset({
+    "list_ok_with_files",
+    "list_ok_no_files",
+    "list_no_sessions",
+    "list_ok_unsupported_only",
+})
 _SUCCESS_CODES = frozenset({"ok", "ok_content_changed"}) | _LIST_OK_CODES
 
 AVAILABILITY_NOTE = "檔名日期為法說會日期，上傳日不明；不可作為當時已公開之證明"
@@ -916,27 +921,35 @@ def verify_material_info(
     }
 
 
+_CJK_OR_SPACE_RE = re.compile(r"[\u4e00-\u9fff\s]")
+_FILE_EXT_END_RE = re.compile(r"\.[A-Za-z0-9]{2,5}\Z")
+
+
 def _extract_chinese_file_candidates(cell: dict) -> dict:
     """擷取中文檔案格的候選檔名或尚未上傳說明文字。"""
-    file_candidates: list[tuple[str, bool]] = []
+    file_candidates: list[tuple[str, str | None]] = []
     notices: list[str] = []
     for anchor in cell["anchors"]:
         text_fn = anchor["text"].strip()
         m_oc = _ONCLICK_FILENAME_RE.search(anchor["onclick"])
         oc_fn = m_oc.group(1).strip() if m_oc else ""
         if text_fn and oc_fn and text_fn != oc_fn:
-            file_candidates.append((oc_fn, True))
+            file_candidates.append((oc_fn, "deck_filename_mismatch_attr"))
         elif oc_fn:
-            file_candidates.append((oc_fn, False))
+            file_candidates.append((oc_fn, None))
         elif text_fn:
-            file_candidates.append((text_fn, False))
+            file_candidates.append((text_fn, None))
+        else:
+            file_candidates.append((anchor["href"].strip()[:80], "deck_link_unrecognized"))
     if not cell["anchors"]:
         raw_text = cell["text"].strip()
         if raw_text and raw_text not in ("無", "-", "--", "N/A"):
-            if _FILENAME_LIKE_RE.search(raw_text):
-                file_candidates.append((raw_text, False))
+            # 含中文或空白且結尾不是副檔名（例如「內容檔案於115/11/10會後公告」）或純網址說明，一律視為尚未上傳／說明文字
+            is_prose_notice = bool(_CJK_OR_SPACE_RE.search(raw_text) and not _FILE_EXT_END_RE.search(raw_text))
+            is_url_notice = raw_text.startswith(("http://", "https://")) and not _FILE_EXT_END_RE.search(raw_text)
+            if not is_prose_notice and not is_url_notice and _FILENAME_LIKE_RE.search(raw_text):
+                file_candidates.append((raw_text, None))
             else:
-                # 例如「內容檔案於當日會後公告於公開資訊觀測站」：非連結亦非檔名，視為尚未上傳說明
                 notices.append(raw_text)
     return {"candidates": file_candidates, "notices": notices}
 
@@ -1017,15 +1030,16 @@ def parse_conference_list(raw: bytes, expected_co_id: str, content_type: str | N
             return {"ok": False, "code": "soft_not_found", "encoding": enc, "visible_text_sha256": vsha}
         return {"ok": False, "code": "list_invalid_format", "encoding": enc, "visible_text_sha256": vsha}
 
-    # 核對表頭欄位順序是否仍為預期版面
+    # 核對表頭欄位順序是否仍為預期版面（缺少表頭亦視為格式不符）
     header_rows = [row for row in conf_table["rows"] if row["is_header"]]
-    if header_rows:
-        top_headers = [c["text"] for c in header_rows[0]["cells"]]
-        all_headers = [c["text"] for r in header_rows for c in r["cells"]]
-        if len(top_headers) < 7 or top_headers[0] != "公司代號" or "召開法人說明會日期" not in top_headers[2]:
-            return {"ok": False, "code": "list_invalid_format", "encoding": enc, "visible_text_sha256": vsha}
-        if "中文檔案" not in all_headers:
-            return {"ok": False, "code": "list_invalid_format", "encoding": enc, "visible_text_sha256": vsha}
+    if not header_rows:
+        return {"ok": False, "code": "list_invalid_format", "encoding": enc, "visible_text_sha256": vsha}
+    top_headers = [c["text"] for c in header_rows[0]["cells"]]
+    all_headers = [c["text"] for r in header_rows for c in r["cells"]]
+    if len(top_headers) < 7 or top_headers[0] != "公司代號" or "召開法人說明會日期" not in top_headers[2]:
+        return {"ok": False, "code": "list_invalid_format", "encoding": enc, "visible_text_sha256": vsha}
+    if "中文檔案" not in all_headers:
+        return {"ok": False, "code": "list_invalid_format", "encoding": enc, "visible_text_sha256": vsha}
 
     sessions: list[dict] = []
     valid_files: list[dict] = []
@@ -1076,13 +1090,17 @@ def parse_conference_list(raw: bytes, expected_co_id: str, content_type: str | N
         # 即使該列日期格式異常，仍照常檢查簡報檔名與官網，避免漏抓合格 PDF
         extracted = _extract_chinese_file_candidates(cells[6])
         session_files: list[dict] = []
-        for raw_fn, attr_mismatch in extracted["candidates"]:
-            if attr_mismatch:
-                invalid_files.append({
+        session_unsupported: list[dict] = []
+        session_invalid: list[dict] = []
+        for raw_fn, explicit_err in extracted["candidates"]:
+            if explicit_err is not None:
+                entry_bad = {
                     "raw_filename": raw_fn,
-                    "code": "deck_filename_mismatch_attr",
+                    "code": explicit_err,
                     "session_date": date_info["raw"],
-                })
+                }
+                invalid_files.append(entry_bad)
+                session_invalid.append(entry_bad)
                 continue
             checked = validate_deck_filename(raw_fn, expected_co_id=expected_co_id)
             if not checked["ok"]:
@@ -1093,8 +1111,10 @@ def parse_conference_list(raw: bytes, expected_co_id: str, content_type: str | N
                 }
                 if checked["code"] == "deck_format_unsupported":
                     unsupported_files.append(entry_bad)
+                    session_unsupported.append(entry_bad)
                 else:
                     invalid_files.append(entry_bad)
+                    session_invalid.append(entry_bad)
                 continue
             pdf_url = build_deck_pdf_url(expected_co_id, checked["filename"])
             file_entry = {
@@ -1127,11 +1147,18 @@ def parse_conference_list(raw: bytes, expected_co_id: str, content_type: str | N
                             "status": ext_item["status"],
                         })
 
-        file_status = (
-            "files_available"
-            if session_files
-            else ("not_uploaded_yet" if extracted["notices"] else "none")
-        )
+        non_en_session_invalid = [x for x in session_invalid if x["code"] != "deck_filename_english_skipped"]
+        if session_files:
+            file_status = "files_available"
+        elif session_unsupported:
+            file_status = "unsupported_format"
+        elif extracted["notices"]:
+            file_status = "not_uploaded_yet"
+        elif non_en_session_invalid:
+            file_status = "invalid_filename"
+        else:
+            file_status = "none"
+
         sessions.append({
             "co_id": expected_co_id,
             "company_name": cells[1]["text"].strip(),
@@ -1142,6 +1169,8 @@ def parse_conference_list(raw: bytes, expected_co_id: str, content_type: str | N
             "file_status": file_status,
             "file_notices": extracted["notices"],
             "files": session_files,
+            "unsupported_files": session_unsupported,
+            "invalid_files": session_invalid,
             "company_websites": ext_urls,
         })
 
@@ -1160,11 +1189,28 @@ def parse_conference_list(raw: bytes, expected_co_id: str, content_type: str | N
             "company_websites": company_websites,
         }
 
+    non_en_invalid = [x for x in invalid_files if x["code"] != "deck_filename_english_skipped"]
     if not sessions:
+        if skipped_other_company_rows > 0:
+            return {
+                "ok": False,
+                "code": "list_company_mismatch",
+                "encoding": enc,
+                "visible_text_sha256": vsha,
+                "sessions": sessions,
+                "valid_files": valid_files,
+                "invalid_files": invalid_files,
+                "unsupported_files": unsupported_files,
+                "invalid_rows": invalid_rows,
+                "skipped_other_company_rows": skipped_other_company_rows,
+                "company_websites": company_websites,
+            }
         code = "list_no_sessions"
     elif valid_files:
         code = "list_ok_with_files"
-    elif invalid_files:
+    elif unsupported_files and not non_en_invalid:
+        code = "list_ok_unsupported_only"
+    elif non_en_invalid:
         return {
             "ok": False,
             "code": "list_all_filenames_invalid",
@@ -1371,6 +1417,16 @@ class BlobStore:
             raise RelayError("url_index_corrupt") from err
         if not isinstance(data, dict) or data.get("schema") != INDEX_SCHEMA or not isinstance(data.get("urls"), dict):
             raise RelayError("url_index_corrupt")
+        for url_key, entry in data["urls"].items():
+            if (
+                not isinstance(url_key, str)
+                or not isinstance(entry, dict)
+                or not isinstance(entry.get("latest_sha256"), str)
+                or not HEX64.match(entry["latest_sha256"])
+                or not isinstance(entry.get("history"), list)
+                or not all(isinstance(item, dict) for item in entry["history"])
+            ):
+                raise RelayError("url_index_corrupt")
         return data
 
     def check_ready(self) -> None:
@@ -1753,7 +1809,7 @@ class Fetcher:
             "started_at": now.isoformat(),
             "finished_at": None,
             "status": "in_progress",
-            "exit_code": EXIT_OK,
+            "exit_code": None,
             "halted_reason": None,
             "daily_limit": self.daily_limit,
             "min_interval_seconds": self.min_interval,
@@ -1835,7 +1891,7 @@ class Fetcher:
                         "parsed": None,
                     }
 
-                # 連線本身也包入保護區段：任何非預期例外先留失敗收據列再收尾或往外拋
+                # 連線本身也包入保護區段：任何非預期例外先留失敗收據列與錯誤狀態，再往外拋
                 try:
                     resp = self.transport.get(url, max_bytes=max_bytes)
                 except Exception as exc:  # noqa: BLE001
@@ -1858,14 +1914,15 @@ class Fetcher:
                     }
                     if kind == "deck_pdf":
                         self._attach_deck_date_fields(row, meta)
+                    receipt["status"] = "crashed"
+                    receipt["exit_code"] = EXIT_ERROR
+                    receipt["finished_at"] = captured_at
                     self._record_row(receipt, receipt_path, row)
                     raise
 
                 captured_at = self._now_iso()
                 if not resp["ok"]:
                     code = resp["code"]
-                    if code in _BLOCKING_CODES:
-                        slot["mark_blocked"](code, url, captured_at)
                     row = {
                         "url": url,
                         "kind": kind,
@@ -1888,6 +1945,8 @@ class Fetcher:
                     if kind == "deck_pdf":
                         self._attach_deck_date_fields(row, meta)
                     self._record_row(receipt, receipt_path, row)
+                    if code in _BLOCKING_CODES:
+                        slot["mark_blocked"](code, url, captured_at)
 
                     if code in _BLOCKING_CODES:
                         return {
@@ -1949,8 +2008,6 @@ class Fetcher:
 
                 if not verified["ok"]:
                     code = verified["code"]
-                    if code in _BLOCKING_CODES:
-                        slot["mark_blocked"](code, url, captured_at)
                     row = {
                         "url": url,
                         "kind": kind,
@@ -1971,6 +2028,8 @@ class Fetcher:
                     if kind == "deck_pdf":
                         self._attach_deck_date_fields(row, meta)
                     self._record_row(receipt, receipt_path, row)
+                    if code in _BLOCKING_CODES:
+                        slot["mark_blocked"](code, url, captured_at)
                     return {
                         "ok": False,
                         "halted": code in _BLOCKING_CODES,
@@ -2080,8 +2139,11 @@ class Fetcher:
         elif halted_reason == "daily_cap_reached":
             receipt["status"] = "halted_daily_cap"
             receipt["exit_code"] = EXIT_DAILY_CAP
-        elif halted_reason is not None or halted_reason in _STORAGE_HALT_CODES:
+        elif halted_reason in _STORAGE_HALT_CODES:
             receipt["status"] = "halted_storage_error"
+            receipt["exit_code"] = EXIT_ERROR
+        elif halted_reason is not None:
+            receipt["status"] = "halted_error"
             receipt["exit_code"] = EXIT_ERROR
         elif non_blocking_failures > 0:
             receipt["status"] = "completed_with_failures"
@@ -2199,29 +2261,19 @@ class Fetcher:
                 done_entry = self._is_checkpoint_done(ckpt_data, target_key) if (ckpt_data and resume) else None
                 if done_entry is not None:
                     cached_bytes = self.store.read_blob(done_entry["sha256"], "conference_list")
-                    if cached_bytes is None:
-                        failures += 1
-                        receipt["invalid_rows"].append({"co_id": code, "url": list_url, "code": "resume_blob_missing"})
-                        self._flush_receipt(receipt, receipt_path)
-                        continue
-                    rec = self.store.find_record_for_sha(list_url, done_entry["sha256"])
-                    cached_ct = rec.get("content_type") if rec else None
-                    reparsed = parse_conference_list(cached_bytes, code, content_type=cached_ct)
-                    if reparsed.get("ok"):
-                        receipt["skipped_resumed"].append({"target_key": target_key, **done_entry})
-                        _collect_list_parsed(reparsed)
-                        if reparsed.get("invalid_rows"):
-                            failures += 1
-                        self._flush_receipt(receipt, receipt_path)
-                        continue
-                    failures += 1
-                    receipt["invalid_rows"].append({
-                        "co_id": code,
-                        "url": list_url,
-                        "code": reparsed.get("code", "resume_reparse_failed"),
-                    })
-                    self._flush_receipt(receipt, receipt_path)
-                    continue
+                    if cached_bytes is not None:
+                        rec = self.store.find_record_for_sha(list_url, done_entry["sha256"])
+                        cached_ct = rec.get("content_type") if rec else None
+                        reparsed = parse_conference_list(cached_bytes, code, content_type=cached_ct)
+                        if reparsed.get("ok") and not reparsed.get("invalid_rows"):
+                            receipt["skipped_resumed"].append({"target_key": target_key, **done_entry})
+                            _collect_list_parsed(reparsed)
+                            self._flush_receipt(receipt, receipt_path)
+                            continue
+                    # 舊列表遺失或重解析異常：丟掉失效續跑點並改走正常抓取
+                    if ckpt and ckpt_data is not None:
+                        ckpt_data["completed"].pop(target_key, None)
+                        ckpt.save(ckpt_data)
 
                 res = self._fetch_one_url(list_url, receipt=receipt, receipt_path=receipt_path)
                 if res["halted"]:
@@ -2233,8 +2285,12 @@ class Fetcher:
                 if not res["ok"]:
                     failures += 1
                     continue
-                if res["parsed"] and res["parsed"].get("invalid_rows"):
-                    # 有壞列時仍抓該列表內其他合格 PDF，但整輪必算失敗且不標記完成續跑點
+                has_non_en_invalid = any(
+                    x.get("code") != "deck_filename_english_skipped"
+                    for x in (res["parsed"] or {}).get("invalid_files", [])
+                )
+                if res["parsed"] and (res["parsed"].get("invalid_rows") or has_non_en_invalid):
+                    # 有壞列或非英文版異常檔名時仍抓該列表內其他合格 PDF，但整輪必算失敗且不標記完成續跑點
                     failures += 1
                     continue
                 if ckpt and ckpt_data is not None:
