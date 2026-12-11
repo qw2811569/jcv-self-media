@@ -22,7 +22,22 @@ def _read_json(path_str):
     return jsjson.loads(path.read_bytes())
 
 
+def _validate_out_path(out_str, *input_strs):
+    out_path = Path(out_str)
+    if out_path.is_symlink():
+        raise RelayError("file_symlink", out_path.name)
+    parent = out_path.parent
+    if parent.is_symlink() or not parent.is_dir():
+        raise RelayError("output_dir_missing", parent.name)
+    resolved_out = out_path.resolve()
+    for inp in input_strs:
+        if inp and Path(inp).resolve() == resolved_out:
+            raise RelayError("file_same_path", out_path.name)
+    return out_path
+
+
 def cmd_extract(args):
+    out_path = _validate_out_path(args.out, args.pdf) if args.out else None
     doc = pdftext.extract_pdf(
         args.pdf,
         dpi=args.dpi,
@@ -31,9 +46,7 @@ def cmd_extract(args):
         max_page_dim_pt=args.max_page_dim_pt,
         cache_dir=args.cache_dir,
     )
-    out_path = None
-    if args.out:
-        out_path = Path(args.out)
+    if out_path is not None:
         pdftext.save_json_atomic(out_path, doc)
     if args.print_text:
         return doc
@@ -41,19 +54,21 @@ def cmd_extract(args):
 
 
 def cmd_compare(args):
+    out_path = _validate_out_path(args.out, args.left, args.right, args.citations) if args.out else None
     left = _read_json(args.left)
     right = _read_json(args.right)
+    has_citations = args.citations is not None or bool(args.cite)
     citations = []
-    if args.citations:
+    if args.citations is not None:
         loaded = _read_json(args.citations)
         if not isinstance(loaded, list):
             raise RelayError("compare_citation_invalid", "citations_file_must_be_list")
         citations.extend(loaded)
     for spec in args.cite or ():
         citations.append(pdftext.parse_cite_arg(spec))
-    result = pdftext.compare_documents(left, right, citations=citations or None)
-    if args.out:
-        pdftext.save_json_atomic(args.out, result)
+    result = pdftext.compare_documents(left, right, citations=citations if has_citations else None)
+    if out_path is not None:
+        pdftext.save_json_atomic(out_path, result)
     return result
 
 

@@ -1,4 +1,5 @@
 import CoreGraphics
+import CryptoKit
 import Foundation
 import PDFKit
 import Vision
@@ -98,19 +99,34 @@ func countXObjectImages(_ xobjectDict: CGPDFDictionaryRef, depth: Int) -> Int {
     return state.count
 }
 
+func sha256Hex(_ data: Data) -> String {
+    let digest = SHA256.hash(data: data)
+    return digest.map { String(format: "%02x", $0) }.joined()
+}
+
 func countEmbeddedImages(cgPage: CGPDFPage) -> Int {
     guard let pageDict = cgPage.dictionary else {
         return 0
     }
-    var resDict: CGPDFDictionaryRef?
-    guard CGPDFDictionaryGetDictionary(pageDict, "Resources", &resDict), let res = resDict else {
-        return 0
+    var cur: CGPDFDictionaryRef? = pageDict
+    var depth = 0
+    while let dict = cur, depth < 16 {
+        var resDict: CGPDFDictionaryRef?
+        if CGPDFDictionaryGetDictionary(dict, "Resources", &resDict), let res = resDict {
+            var xobjDict: CGPDFDictionaryRef?
+            if CGPDFDictionaryGetDictionary(res, "XObject", &xobjDict), let xobj = xobjDict {
+                return countXObjectImages(xobj, depth: 0)
+            }
+        }
+        var parentDict: CGPDFDictionaryRef?
+        if CGPDFDictionaryGetDictionary(dict, "Parent", &parentDict) {
+            cur = parentDict
+            depth += 1
+        } else {
+            break
+        }
     }
-    var xobjDict: CGPDFDictionaryRef?
-    guard CGPDFDictionaryGetDictionary(res, "XObject", &xobjDict), let xobj = xobjDict else {
-        return 0
-    }
-    return countXObjectImages(xobj, depth: 0)
+    return 0
 }
 
 struct Options {
@@ -220,6 +236,7 @@ func runExtract(_ opts: Options) {
     if data.count < 5 || data.prefix(5) != magic {
         fail("pdf_invalid_magic", url.lastPathComponent)
     }
+    let sourceSha256 = sha256Hex(data)
 
     guard let provider = CGDataProvider(data: data as CFData),
           let cgDoc = CGPDFDocument(provider) else {
@@ -294,7 +311,7 @@ func runExtract(_ opts: Options) {
                 width: pxW,
                 height: pxH,
                 bitsPerComponent: 8,
-                bytesPerRow: 0,
+                bytesPerRow: pxW * 4,
                 space: srgb,
                 bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
             ) else {
@@ -302,14 +319,30 @@ func runExtract(_ opts: Options) {
             }
 
             ctx.setFillColor(red: 1.0, green: 1.0, blue: 1.0, alpha: 1.0)
-            let targetRect = CGRect(x: 0, y: 0, width: pxW, height: pxH)
-            ctx.fill(targetRect)
+            ctx.fill(CGRect(x: 0, y: 0, width: pxW, height: pxH))
 
             ctx.saveGState()
-            let transform = cgPage.getDrawingTransform(.cropBox, rect: targetRect, rotate: 0, preserveAspectRatio: true)
+            ctx.scaleBy(x: CGFloat(pxW) / CGFloat(displayW), y: CGFloat(pxH) / CGFloat(displayH))
+            let ptRect = CGRect(x: 0, y: 0, width: displayW, height: displayH)
+            let transform = cgPage.getDrawingTransform(.cropBox, rect: ptRect, rotate: 0, preserveAspectRatio: true)
             ctx.concatenate(transform)
             ctx.drawPDFPage(cgPage)
             ctx.restoreGState()
+
+            var nonWhitePixels = 0
+            if let rawBuf = ctx.data {
+                let bytesPerRow = ctx.bytesPerRow
+                let ptr = rawBuf.assumingMemoryBound(to: UInt8.self)
+                for y in 0..<pxH {
+                    let row = ptr + y * bytesPerRow
+                    for x in 0..<pxW {
+                        let off = x * 4
+                        if row[off] < 248 || row[off + 1] < 248 || row[off + 2] < 248 {
+                            nonWhitePixels += 1
+                        }
+                    }
+                }
+            }
 
             guard let cgImage = ctx.makeImage() else {
                 fail("pdf_corrupt", "cgimage_failed_\(pageNum)")
@@ -328,25 +361,26 @@ func runExtract(_ opts: Options) {
                 fail("pdf_ocr_failed", "page_\(pageNum)")
             }
 
+            guard let observations = request.results else {
+                fail("pdf_ocr_failed", "nil_results_page_\(pageNum)")
+            }
             var ocrLines: [[String: Any]] = []
-            if let observations = request.results {
-                ocrLines.reserveCapacity(observations.count)
-                for obs in observations {
-                    guard let candidate = obs.topCandidates(1).first else {
-                        continue
-                    }
-                    let box = obs.boundingBox
-                    ocrLines.append([
-                        "text": candidate.string,
-                        "confidence": Double(candidate.confidence),
-                        "bbox": [
-                            "x": Double(box.origin.x),
-                            "y": Double(box.origin.y),
-                            "width": Double(box.size.width),
-                            "height": Double(box.size.height),
-                        ],
-                    ])
+            ocrLines.reserveCapacity(observations.count)
+            for obs in observations {
+                guard let candidate = obs.topCandidates(1).first else {
+                    fail("pdf_ocr_failed", "missing_candidate_page_\(pageNum)")
                 }
+                let box = obs.boundingBox
+                ocrLines.append([
+                    "text": candidate.string,
+                    "confidence": Double(candidate.confidence),
+                    "bbox": [
+                        "x": Double(box.origin.x),
+                        "y": Double(box.origin.y),
+                        "width": Double(box.size.width),
+                        "height": Double(box.size.height),
+                    ],
+                ])
             }
 
             pagesOut.append([
@@ -354,6 +388,7 @@ func runExtract(_ opts: Options) {
                 "native_text": nativeText,
                 "ocr_lines": ocrLines,
                 "embedded_image_count": embeddedImages,
+                "non_white_pixels": nonWhitePixels,
                 "page_size_pt": [
                     "width": displayW,
                     "height": displayH,
@@ -369,6 +404,7 @@ func runExtract(_ opts: Options) {
 
     emitJSON([
         "ok": true,
+        "source_sha256": sourceSha256,
         "tool_version": TOOL_VERSION,
         "macos_version": macOSVersionString(),
         "macos_build": sysctlString("kern.osversion"),
