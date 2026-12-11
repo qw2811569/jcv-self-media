@@ -11,6 +11,7 @@
 | `original` | 固定 `"not_on_hand"` | 三邊驗證全過才設 `"verified"` |
 | `eligible` | 固定 `False`（**永遠不可升格**） | 僅在全部檢查通過後由程式設 `True` |
 | `text_source` | 每頁固定 `"unknown"` | 逐頁由 `relay-pdftext/v1` 帶入 `"text_layer"` 或 `"image_ocr"` |
+| 重複比對隔離 | 僅與同批 `legacy` 比對 | 僅對 `intake_source == "verified"` 擋重複；舊批僅附註不拒收 |
 | 呼叫端自填控制 | 檔頭寫 `eligible`／`original` 一律拒收 | 函式不接受 `eligible`／`original` 參數，忽略輸入檔自稱值 |
 
 ## 2. 舊批檔頭白名單與逐行比對
@@ -20,7 +21,7 @@
 - **第 1 行（標題）**：必須完全符合 `# <股票代號> <公司名> 法說會簡報文字（YYYY-MM-DD）`（僅接受半形 ASCII 數字）。
 - **其餘各行**：逐行比對白名單，不靠全文搜尋略過未知列：
   - 若出現第二行標題（`#`、`##` 或全形 `＃` 開頭，例如夾帶另一家公司代號），回 `deck_duplicate_title`。
-  - 若出現未列於白名單的行、空白縮排或符號變形（如 `+ **來源網址**`），回 `deck_unknown_header_line`。
+  - 若出現未列於白名單的行、空白縮排、符號變形（如 `+ **來源網址**`）、無效 `下載時間` 格式，或於欄位值後方以分號夾帶其他白名單欄位（如 `- 總表：[[x]]；公司名稱：別家`），回 `deck_unknown_header_line` 或 `deck_duplicate_header_field`。
   - 沿用第 8 輪 NFKC／去符號正規化辨識變形欄位名：若任一白名單欄位重複出現，或於欄位值內偷渡必備欄位關鍵字，回 `deck_duplicate_header_field`。
 
 | 欄位鍵 | 顯示標籤 | 必填 | 格式說明 |
@@ -29,14 +30,14 @@
 | `sha256` | `檔案大小`／`SHA-256` | 是 | `- 檔案大小：…；SHA-256：<64 位小寫 hex>` 或 `- SHA-256：<64 位小寫 hex>` |
 | `page_count` | `頁數` | 是 | `- 頁數：<半形正整數>`（可附 `；抽字工具：…`） |
 | `company_name` | `公司名稱`／`公司名`／`公司` | 否 | 若存在則納入檔名／標題／檔頭三處公司名比對 |
-| `schedule` | `本週法說登記` | 否 | 僅允許純欄位值（不作整段 `公司` 字串比對以免場地名稱誤判） |
-| `downloaded_at` | `下載時間` | 否 | 下載時間紀錄 |
+| `schedule` | `本週法說登記` | 否 | 僅允許純欄位值（不作整段 `公司` 字串比對以免場地名稱誤判；允許場地分隔分號） |
+| `downloaded_at` | `下載時間` | 否 | 須為含時區之 ISO 時間格式（如 `2026-12-09 18:59:48 +08:00`） |
 | `char_count` | `原文字數` | 否 | 僅接受半形數字與逗號 |
 | `index_ref` | `總表` | 否 | Obsidian 總表連結 |
 
 ## 3. 公司名等價表與三處一致比對
 
-`parse_deck_text` 會比對**檔名**、**標題**、**檔頭（若有寫）**的公司名；`ingest_verified` 則比對所有帶入的公司名來源（呼叫參數、抓取收據、`pdftext`、命名 PDF 檔名）。`normalize_company_name` 僅允許以下固定差異（`COMPANY_NAME_EQUIVALENCE_TABLE`）：
+`parse_deck_text` 會比對**檔名**、**標題**、**檔頭（若有寫）**的公司名；`ingest_verified` 則比對所有帶入的公司名來源（呼叫端 `company_name` 參數、命名 PDF 檔名、`pdftext.source.filename`）。`normalize_company_name` 僅允許以下固定差異（`COMPANY_NAME_EQUIVALENCE_TABLE`）：
 
 | 規則 | 允許差異 | 範例（可收） | 不可收反例（`deck_company_name_mismatch`） |
 | --- | --- | --- | --- |
@@ -50,36 +51,43 @@
 
 - `compute_content_sha256(pages)` 以所有頁的 `[page_number, page_text]` 依決定性 JSON 計算 SHA-256。
 - `check_duplicate(deck_obj, existing_decks)` 對已收件清單**各自獨立**檢查：
-  1. `original_sha256` 相同 → 回 `deck_duplicate_original_sha256`
-  2. `content_sha256` 相同 → 回 `deck_duplicate_content`
+  1. `original_sha256` 相同 → 一律回 `deck_duplicate_original_sha256`。
+  2. `content_sha256` 相同 → 回 `deck_duplicate_content`，但以下兩種情形**不判全文重複**：
+     - **同公司不同日期新舊版**：`stock_code` 相同且 `doc_date` 不同（只要 `original_sha256` 不同，即使文字相同兩份皆收）。
+     - **全空白簡報**：所有頁皆無非空白文字時略過全文指紋比對，避免兩份空檔誤互擋。
 - 拒收項目同時附上 `duplicate_of`（最早相符的既有檔名）與 `duplicate_matches`（分別記錄 `original_sha256` 與 `content_sha256` 的相符 `filename`、`doc_id`、`sha256`）。
-- **同公司不同日期新舊版**：只要 `original_sha256` 與 `content_sha256` 皆不同，不算重複，兩份皆收。
 - 已被拒收的檔案不會進入比對集合，不污染後續正常檔案的收件。
+- `ingest_verified` 僅對 `intake_source == "verified"` 的已收簡報擋重複；若與舊批 `legacy` 撞到指紋，只記錄於 `verification.legacy_duplicate_matches`，不阻擋正式原件收件。
 
 ## 5. 全形數字限制
 
-- 檔名（股票代號、日期）、標題（股票代號、日期）、檔頭頁數（`- 頁數：…`）、原文字數（`- 原文字數：…`）與頁碼標記（`--- 第 N 頁 ---`）一律只收半形 ASCII 數字 `[0-9]`；出現全形數字 `０`–`９` 一律拒收。
+- 檔名（股票代號、日期）、標題（股票代號、日期）、檔頭頁數（`- 頁數：…`）、原文字數（`- 原文字數：…`）與頁碼標記（`--- 第 N 頁 ---`）一律只收半形 ASCII 數字 `[0-9]`；出現全形數字 `０`–`９`（包含只宣告 1 頁但後文夾帶 `--- 第 ２ 頁 ---`）一律拒收。
 - 簡報正文內的數字（例如投影片中的全形數字）允許正常保留。
 
 ## 6. 已驗過原件正式收件（`ingest_verified`）與防竄改契約
 
-`ingest_verified(pdf_path, pdftext, fetch_receipt, *, company_name=None, stock_code=None, doc_date=None, existing_decks=(), _after_read_hook=None)` 必須同時通過以下全部條件，任一項缺漏或不符即拒收且 `eligible: false`：
+`ingest_verified(pdf_path, pdftext, fetch_receipt, *, company_name=None, stock_code=None, doc_date=None, existing_decks=(), _after_read_hook=None)` 對接第 4a 項（`relay-fetch/v1`）與第 4b 項（`relay-pdftext/v1`）實際輸出，必須同時通過以下全部條件，任一項缺漏或不符即拒收且 `eligible: false`：
 
-1. **檔案系統與 TOCTOU 防護**：
-   - PDF、`pdftext`、抓取收據皆以 `O_NOFOLLOW` 開啟並拒絕任何 symlink（`deck_symlink`）與非常規檔。
+1. **檔案系統、FIFO 與 TOCTOU 防護**：
+   - PDF、`pdftext`、抓取收據皆以 `O_NOFOLLOW | O_NONBLOCK` 開啟，拒絕 symlink（`deck_symlink`）、FIFO 與其他非常規檔。
    - 讀取後立即複核 `fstat(fd)` 與 `lstat(path)` 的 `dev`、`ino`、`size`、`mtime_ns`；若讀取期間檔案被換檔或改寫，回 `deck_file_changed_during_check`。
-2. **重算 PDF SHA-256 與結構頁數檢查**：
+2. **PDF 檔名白名單**：
+   - 磁碟 PDF 與 `pdftext.source.filename` 僅收三種格式，其餘（如 `-v2`、全形數字）回 `deck_invalid_filename`：
+     1. 命名格式 `<代號>-<公司名>-<YYYYMMDD>.pdf`
+     2. MOPS 原名 `<代號><YYYYMMDD>M<三位數>.pdf`
+     3. 4a 儲存檔名 `<64位小寫hex>.pdf`（須等於實算 PDF SHA-256）
+3. **重算 PDF SHA-256 與結構頁數檢查**：
    - 收件端親自重算 PDF 位元組的 SHA-256（小寫 64 字元 hex），不使用外部傳入值。
-   - 純標準函式庫 `inspect_pdf_bytes` 檢查 `%PDF-` 檔頭、`%%EOF` 檔尾、`/Encrypt`（加密即拒 `deck_pdf_encrypted`），並展開傳統及 PDF 1.5+ `/ObjStm` 物件樹，從 `/Root -> /Pages -> /Kids` 實際計數且核對 `/Count`，防範循環或虛報頁數。
-3. **三邊指紋與頁數一致**：
-   - PDF 實際 SHA-256 == `relay-pdftext/v1` 的 `original_sha256` == `relay-fetch/v1` 對應請求列的 `sha256`（皆須為嚴格小寫 `HEX64`，大寫即拒 `deck_invalid_sha256`）。
-   - PDF 實際位元組數 == `relay-fetch/v1` 的 `bytes`；`http_status == 200`（嚴格型別 `int`，排除 `bool`）；`result_code` 只許 `"ok"` 或 `"content_changed"`；`captured_at` 須為含時區之 ISO 8601；`url` 須通過 MOPS 單一白名單檢查。
-   - PDF 實際頁數 == `pdftext.page_count` == `len(pdftext.pages)`，且頁碼須為 `1..N` 連續整數、每頁 `page_text_sha256` 與實際 `sha256(page_text)` 相符。
-4. **`text_source` 規則**：
-   - `verified` 來源的每頁 `text_source` 只許 `"text_layer"` 或 `"image_ocr"`（禁止 `"unknown"`、`"mixed"`）。
-   - 若 4b 標記該頁 `page_kind == "mixed"`（或 `extraction_kind == "mixed"`），`text_source` 必須為 `"image_ocr"`，否則拒收（`deck_verified_text_source_invalid`）。
-5. **使用前原件複查（`verify_deck_original`）**：
-   - 針對已收件之 `verified` 簡報，在使用前重新檢查磁碟 PDF 是否仍為同一非連結常規檔、SHA-256／位元組數／PDF 結構頁數仍與紀錄相符；檢查完才換檔或換成 symlink 時必拒。
+   - 純標準函式庫 `inspect_pdf_bytes` 檢查 `%PDF-` 檔頭、`%%EOF` 檔尾、`/Encrypt`（加密即拒 `deck_pdf_encrypted`），並展開傳統及 PDF 1.5+ `/ObjStm` 物件樹（單段與全檔累積解壓上限分別為 16 MB／64 MB），從 `/Root -> /Pages -> /Kids` 實際計數且核對 `/Count`，防範循環或虛報頁數。
+4. **4a 抓取收據（`relay-fetch/v1`）與 4b 逐頁文字（`relay-pdftext/v1`）三邊核對**：
+   - 4a 收據：`schema == "relay-fetch/v1"`，從 `rows` 中挑選 `kind == "deck_pdf"` 之請求列，檢查 `http_status == 200`（嚴格型別 `int`）、`result_code in ("ok", "ok_content_changed")`、`captured_at`（含時區 ISO 8601）、`bytes == len(pdf_bytes)`、`sha256 == actual_pdf_sha256`（嚴格小寫 `HEX64`）、`url` 通過 MOPS 單一白名單、`co_id` 符合 `TW_CODE`、`filename` 等於 URL 尾檔名、`filename_date` 為合法 ISO 日期。
+   - 4b 輸出：`schema == "relay-pdftext/v1"`，檢查 `source.sha256 == actual_pdf_sha256`、`source.bytes == len(pdf_bytes)`、`source.filename` 通過檔名白名單、`environment.tool_version` 非空、`page_count == len(pages) == actual_pdf_pages`、頁碼為 `1..N` 連續整數、每頁 `page_text_sha256 == sha256(page_text)`、且全份不得為全空白頁（`deck_all_pages_blank`）。
+   - `text_source`：只許 `"text_layer"` 或 `"image_ocr"`（禁止 `"unknown"`、`"mixed"`）；若 `page_kind == "mixed"`，`text_source` 必須為 `"image_ocr"`，否則拒收（`deck_verified_text_source_invalid`）。
+5. **使用前原件與內容複查（`verify_deck_original`）**：
+   - 針對已收件之 `verified` 簡報，在使用前重新檢查 `verification` 全部必要欄位、每頁 `page_text_sha256`、`content_sha256` 以及磁碟 PDF 的檔型／SHA-256／位元組數／結構頁數；回傳 `original_intact: True/False`（不再重發 `eligible`），防止檢查後換檔、改頁文字或舊批改標籤繞過。
+6. **信任邊界說明**：
+   - `relay-fetch/v1` 與 `relay-pdftext/v1` 目前為無密碼學簽章之本機 JSON；若呼叫端本身在測試或惡意環境下偽造整套一致的假 PDF＋假收據＋假抽字 JSON，收件函式無法僅憑內容分辨真偽——線上真實原件的可信度仰賴 4a 從 `mopsov.twse.com.tw` 直接抓取與 4b 雙機獨立複算（`pdftext.py` 比對模式）。
+   - 4a 收據與 4b 輸出均不含中文公司名稱，因此當 PDF 以 `<sha256>.pdf` 或 MOPS 原名送件時，公司名稱來源為呼叫端傳入之 `company_name`（已於正式管線設定檔固定對照代號）。
 
 ## 7. `relay-deck/v2` 輸出相容方式
 
@@ -87,7 +95,7 @@
 - 僅採**向後相容新增欄位**：
   - `intake_source`：`"legacy"` 或 `"verified"`
   - `content_sha256`：整份逐頁全文決定性指紋
-  - `verification`（僅 `verified` 文件附帶）：`{fetch_schema, pdftext_schema, captured_at, pdf_bytes, tool_version}`
+  - `verification`（僅 `verified` 文件附帶）：`{fetch_schema, pdftext_schema, captured_at, pdf_bytes, tool_version}`（若撞到舊批 `legacy` 指紋另附 `legacy_duplicate_matches`）
 
 ## 8. 固定錯誤代碼表
 
@@ -95,20 +103,25 @@
 | --- | --- |
 | `deck_duplicate_title` | 檔頭出現第二行標題或 `#` 開頭列 |
 | `deck_invalid_title` | 標題行格式不符規定 |
-| `deck_unknown_header_line` | 檔頭出現未列於白名單的欄位或格式變形 |
+| `deck_unknown_header_line` | 檔頭出現未列於白名單的欄位、無效時間、後方夾帶或格式變形 |
 | `deck_duplicate_header_field` | 檔頭欄位重複或夾帶偷渡 |
+| `deck_invalid_page_marker` | 正文出現全形或格式錯誤的頁碼標記 |
+| `deck_invalid_filename` | 正式收件 PDF 檔名不在三種許可白名單格式內 |
 | `deck_missing_company_name` | 缺少或正規化後為空的公司名稱 |
 | `deck_company_name_mismatch` | 檔名、標題、檔頭或來源之公司名稱不一致 |
 | `deck_duplicate_original_sha256` | 原件 SHA-256 與既有收件重複 |
-| `deck_duplicate_content` | 全文指紋 `content_sha256` 與既有收件重複 |
-| `deck_pdf_invalid` | 非合法 PDF、檔尾截斷、無效頁面樹或頁數樹不一致 |
+| `deck_duplicate_content` | 全文指紋 `content_sha256` 與既有收件重複（不同日期同公司除外） |
+| `deck_pdf_invalid` | 非合法 PDF、檔尾截斷、無效頁面樹、頁數樹不一致或非常規檔 |
 | `deck_pdf_encrypted` | PDF 含 `/Encrypt` 加密字典 |
 | `deck_fetch_receipt_invalid` | 抓取收據結構、欄位或時區時間無效 |
 | `deck_fetch_receipt_not_ok` | 抓取收據非 HTTP 200 或 `result_code` 非成功狀態 |
 | `deck_fetch_bytes_mismatch` | 收據位元組數與實際 PDF 不符 |
-| `deck_pdftext_invalid` | `relay-pdftext/v1` 結構或工具版本無效 |
-| `deck_verified_text_source_invalid` | `verified` 頁面的 `text_source` 無效或 `mixed` 頁未取 `image_ocr` |
-| `deck_sha256_mismatch` | 實算 PDF SHA-256 與收據或 `pdftext` 不符 |
+| `deck_pdftext_invalid` | `relay-pdftext/v1` 結構、`source` 或 `environment.tool_version` 無效 |
+| `deck_pdftext_bytes_mismatch` | `pdftext.source.bytes` 與實際 PDF 位元組數不符 |
+| `deck_verified_text_source_invalid` | `verified` 頁面的 `text_source`／`page_kind` 無效或 `mixed` 頁未取 `image_ocr` |
+| `deck_all_pages_blank` | 正式收件全份所有頁皆為空白 |
+| `deck_sha256_mismatch` | 實算 PDF SHA-256 與收據、`pdftext` 或 SHA 檔名不符 |
+| `deck_content_sha256_mismatch` | `verify_deck_original` 複查發現 `content_sha256` 與逐頁文字不符 |
 | `deck_file_changed_during_check` | 讀檔檢查期間偵測到磁碟檔案遭換檔或改寫（TOCTOU） |
 | `deck_not_regular_file` | 目標非一般常規檔案 |
 

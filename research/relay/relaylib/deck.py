@@ -30,15 +30,17 @@ MEASURE_SCHEMA = "relay-deck-measure/v2"
 MAX_DECK_BYTES = 20 * 1024 * 1024
 MAX_PDF_BYTES = 100 * 1024 * 1024
 MAX_OBJSTM_BYTES = 16 * 1024 * 1024
+MAX_TOTAL_OBJSTM_BYTES = 64 * 1024 * 1024
 MAX_PDF_TREE_DEPTH = 64
 HEX64 = re.compile(r"[a-f0-9]{64}\Z")
 TEXT_SOURCES = ("unknown", "text_layer", "image_ocr")
 VERIFIED_TEXT_SOURCES = ("text_layer", "image_ocr")
+PDFTEXT_PAGE_KINDS = ("text_layer", "image_ocr", "mixed", "blank")
 ORIGINAL_STATUSES = ("not_on_hand", "verified")
 INTAKE_SOURCES = ("legacy", "verified")
 FETCH_SCHEMA = "relay-fetch/v1"
 PDFTEXT_SCHEMA = "relay-pdftext/v1"
-FETCH_ALLOWED_RESULT_CODES = ("ok", "content_changed")
+FETCH_ALLOWED_RESULT_CODES = ("ok", "ok_content_changed")
 ALLOWED_URL_HOST = "mopsov.twse.com.tw"
 FOOTNOTE_CANDIDATES_DISCLAIMER = citations.FOOTNOTE_CANDIDATES_DISCLAIMER
 
@@ -87,15 +89,17 @@ _DENOM_MIN_LEN = 20
 
 _ASCII_INT_RE = re.compile(r"[0-9]{1,6}\Z")
 _FILENAME_RE = re.compile(r"^([0-9]{4,6}[A-Z]?)-(.+)-([0-9]{8})\.md\Z")
-_PDF_NAMED_RE = re.compile(r"^([0-9]{4,6}[A-Z]?)-(.+)-([0-9]{8})\.pdf\Z", re.I)
+_PDF_NAMED_RE = re.compile(r"^([0-9]{4,6}[A-Z]?)-(.+)-([0-9]{8})\.pdf\Z")
 _PDF_MOPS_RE = re.compile(r"^([0-9]{4,6}[A-Z]?)((?:19|20)[0-9]{6})M[0-9]{3}\.pdf\Z")
+_PDF_SHA_RE = re.compile(r"^([a-f0-9]{64})\.pdf\Z")
 _TITLE_RE = re.compile(r"^#\s+([0-9]{4,6}[A-Z]?)\s+(.+?)\s+法說會簡報文字[（(]([0-9]{4}-[0-9]{2}-[0-9]{2})[）)]\s*\Z")
 _TITLE_NO_DATE_RE = re.compile(r"^#\s+([0-9]{4,6}[A-Z]?)\s+(.+?)\s+法說會簡報文字\s*\Z")
+_DOWNLOADED_AT_RE = re.compile(r"^[0-9]{4}-[0-9]{2}-[0-9]{2}[ T][0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]{1,6})?(?:Z|\s*[+-][0-9]{2}:[0-9]{2})\Z")
 
 _HEADER_STRICT_PATTERNS = (
     ("source_url", re.compile(r"^-\s*來源網址：(\S+)[ \t]*\Z")),
     ("sha256", re.compile(r"^-\s*(?:檔案大小：[^；;\r\n]+?[；;]\s*)?SHA-256\s*[：:]\s*`?([^\s`；;，,]+)`?[ \t]*\Z")),
-    ("page_count", re.compile(r"^-\s*頁數：([^\s；;]+)\s*(?:[；;]\s*抽字工具：[^\r\n]+)?[ \t]*\Z")),
+    ("page_count", re.compile(r"^-\s*頁數：([^\s；;]+)\s*(?:[；;]\s*抽字工具：([^\r\n]+))?[ \t]*\Z")),
     ("company_name", re.compile(r"^-\s*(?:公司名稱|公司名|公司)：(.+?)[ \t]*\Z")),
     ("schedule", re.compile(r"^-\s*本週法說登記：(.+?)[ \t]*\Z")),
     ("downloaded_at", re.compile(r"^-\s*下載時間：(.+?)[ \t]*\Z")),
@@ -105,6 +109,7 @@ _HEADER_STRICT_PATTERNS = (
 
 _HEADER_DIVIDER_RE = re.compile(r"^---[ \t]*\r?$", re.M)
 _PAGE_MARKER_RE = re.compile(r"^--- 第 ([0-9]{1,6}) 頁 ---[ \t]*\r?$", re.M)
+_SUSPECT_PAGE_MARKER_RE = re.compile(r"^[ \t]*(?:---|———|－－－)[ \t]*第.+?頁[ \t]*(?:---|———|－－－)[ \t]*\r?$", re.M)
 _MOPS_URL_RE = re.compile(
     r"^https://mopsov\.twse\.com\.tw/nas/STR/([0-9]{4,6}[A-Z]?)((?:19|20)[0-9]{6})M[0-9]{3}\.pdf\Z"
 )
@@ -182,20 +187,31 @@ def compute_content_sha256(pages):
 
 
 def check_duplicate(deck_obj, existing_decks):
-    """依原件 SHA-256 與全文指紋各判一次重複，並指出最早相符的來源檔。"""
+    """依原件 SHA-256 與全文指紋各判一次重複；同公司不同日期僅比原件指紋，全空白不比全文指紋。"""
     orig_sha = deck_obj.get("original_sha256")
-    content_sha = deck_obj.get("content_sha256") or compute_content_sha256(deck_obj["pages"])
+    has_text = any(p["page_text"].strip() for p in deck_obj["pages"])
+    content_sha = (deck_obj.get("content_sha256") or compute_content_sha256(deck_obj["pages"])) if has_text else None
+    cur_code = deck_obj.get("stock_code")
+    cur_date = deck_obj.get("doc_date")
 
     orig_match = None
     content_match = None
     for existing in existing_decks:
         if orig_match is None and orig_sha and existing.get("original_sha256") == orig_sha:
             orig_match = existing
-        if content_match is None:
-            ex_content_sha = existing.get("content_sha256") or compute_content_sha256(existing["pages"])
-            if ex_content_sha == content_sha:
-                content_match = existing
-        if orig_match is not None and content_match is not None:
+        if content_match is None and content_sha is not None:
+            same_company_diff_date = (
+                bool(cur_code)
+                and existing.get("stock_code") == cur_code
+                and bool(cur_date)
+                and bool(existing.get("doc_date"))
+                and existing.get("doc_date") != cur_date
+            )
+            if not same_company_diff_date and any(p["page_text"].strip() for p in existing["pages"]):
+                ex_content_sha = existing.get("content_sha256") or compute_content_sha256(existing["pages"])
+                if ex_content_sha == content_sha:
+                    content_match = existing
+        if orig_match is not None and (content_match is not None or content_sha is None):
             break
 
     codes = []
@@ -338,8 +354,13 @@ def _extract_pages_from_body(body):
     matches = list(_PAGE_MARKER_RE.finditer(body))
     if not matches:
         return [], ["deck_missing_page_markers"]
+    valid_starts = {m.start() for m in matches}
     nums = [int(m.group(1)) for m in matches]
     codes = []
+    for sm in _SUSPECT_PAGE_MARKER_RE.finditer(body):
+        if sm.start() not in valid_starts:
+            codes.append("deck_invalid_page_marker")
+            break
     if len(set(nums)) != len(nums):
         codes.append("deck_duplicate_page")
     if nums != list(range(1, len(nums) + 1)):
@@ -457,11 +478,14 @@ def parse_deck_text(filename, text, file_sha256=None):
 
         matched_field = None
         matched_val = None
+        matched_tail = None
         for field_name, rx in _HEADER_STRICT_PATTERNS:
             m_field = rx.match(raw_ln)
             if m_field:
                 matched_field = field_name
                 matched_val = m_field.group(1).strip()
+                if field_name == "page_count":
+                    matched_tail = m_field.group(2)
                 break
 
         if matched_field is not None:
@@ -469,6 +493,23 @@ def parse_deck_text(filename, text, file_sha256=None):
                 codes.append("deck_duplicate_header_field")
                 continue
             seen_fields.add(matched_field)
+
+            # 檢查該行後方分號片段是否偷渡其他白名單欄位。
+            if matched_field == "page_count":
+                tail_segments = re.split(r"[;；]", matched_tail) if matched_tail else []
+            elif matched_field in ("source_url", "sha256"):
+                tail_segments = []
+            else:
+                tail_segments = re.split(r"[;；]", matched_val)[1:]
+            smuggled = False
+            for seg in tail_segments:
+                seg_alias = _classify_header_alias(seg.strip())
+                if seg_alias is not None:
+                    codes.append("deck_duplicate_header_field" if seg_alias in seen_fields else "deck_unknown_header_line")
+                    smuggled = True
+            if smuggled:
+                continue
+
             if matched_field == "source_url":
                 source_url = matched_val
                 codes.extend(_validate_url(source_url, fn_code or title_code, fn_date or title_date))
@@ -488,6 +529,14 @@ def parse_deck_text(filename, text, file_sha256=None):
                         declared_pages = val_int
             elif matched_field == "company_name":
                 header_company_name = matched_val
+            elif matched_field == "downloaded_at":
+                if not _DOWNLOADED_AT_RE.match(matched_val):
+                    codes.append("deck_unknown_header_line")
+                else:
+                    try:
+                        parse_time(re.sub(r"\s+([+-][0-9]{2}:[0-9]{2})\Z", r"\1", matched_val).replace(" ", "T", 1))
+                    except RelayError:
+                        codes.append("deck_unknown_header_line")
             continue
 
         alias_field = _classify_header_alias(stripped_ln)
@@ -574,11 +623,11 @@ def parse_deck_text(filename, text, file_sha256=None):
 
 
 def _read_regular_file_checked(entry, *, max_bytes=MAX_DECK_BYTES, non_regular_code="deck_not_regular_file", _after_read_hook=None):
-    """安全讀取一般檔案：拒絕 symlink、大小超限與讀取期間換檔（TOCTOU）。"""
+    """安全讀取一般檔案：拒絕 symlink、FIFO／非常規檔、大小超限與讀取期間換檔（TOCTOU）。"""
     path = Path(entry)
     if path.is_symlink():
         return None, "deck_symlink"
-    flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0)
+    flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
     try:
         fd = os.open(str(path), flags)
     except OSError as exc:
@@ -630,8 +679,11 @@ def _read_regular_file(entry):
 
 
 _PDF_HEADER_RE = re.compile(rb"%PDF-[12]\.[0-9]")
-_PDF_OBJ_START_RE = re.compile(rb"(?:^|[\r\n\s])([0-9]+)\s+([0-9]+)\s+obj(?=\s|<<|\[|/|\(|<|%|$)")
+_PDF_OBJ_START_RE = re.compile(rb"(?:^|[\r\n\s])([0-9]{1,12})\s+([0-9]{1,12})\s+obj(?=\s|<<|\[|/|\(|<|%|$)")
 _PDF_STREAM_KW_RE = re.compile(rb"(?:<<|>>|\bstream\r?\n|\bstream\r|\bendobj\b)")
+_PDF_ENDSTREAM_RE = re.compile(rb"\r?\n?endstream\b")
+_PDF_ENDOBJ_RE = re.compile(rb"\bendobj\b")
+_PDF_AFTER_LEN_ENDSTREAM_RE = re.compile(rb"[ \t\r\n]*endstream\b")
 
 
 def _extract_first_pdf_dict(raw):
@@ -679,6 +731,7 @@ def _scan_pdf_objects_and_trailers(pdf_bytes):
     trailers = []
     pos = 0
     n = len(pdf_bytes)
+    total_objstm_bytes = 0
 
     while pos < n:
         m_obj = _PDF_OBJ_START_RE.search(pdf_bytes, pos)
@@ -723,36 +776,37 @@ def _scan_pdf_objects_and_trailers(pdf_bytes):
         if stream_pos is not None:
             header_bytes = pdf_bytes[cur:stream_pos.start()]
             s_data_start = stream_pos.end()
-            m_len = re.search(rb"/Length\s+([0-9]+)\b(?!\s+[0-9]+\s+R)", header_bytes)
-            endstream_m = None
+            m_len = re.search(rb"/Length\s+([0-9]{1,12})\b(?!\s+[0-9]+\s+R)", header_bytes)
+            endstream_found = False
             if m_len is not None:
                 slen = int(m_len.group(1))
                 cand_pos = s_data_start + slen
                 if cand_pos <= n:
-                    m_after = re.match(rb"[ \t\r\n]*endstream\b", pdf_bytes[cand_pos:cand_pos + 32])
+                    m_after = _PDF_AFTER_LEN_ENDSTREAM_RE.match(pdf_bytes, cand_pos, min(n, cand_pos + 32))
                     if m_after is not None:
                         stream_bytes = pdf_bytes[s_data_start:cand_pos]
-                        endstream_end = cand_pos + m_after.end()
-                        endstream_m = True
-            if not endstream_m:
-                m_es = re.search(rb"\r?\n?endstream\b", pdf_bytes[s_data_start:])
+                        endstream_end = m_after.end()
+                        endstream_found = True
+            if not endstream_found:
+                m_es = _PDF_ENDSTREAM_RE.search(pdf_bytes, s_data_start)
                 if m_es is None:
                     return None, None, "deck_pdf_invalid"
-                stream_bytes = pdf_bytes[s_data_start:s_data_start + m_es.start()]
-                endstream_end = s_data_start + m_es.end()
+                stream_bytes = pdf_bytes[s_data_start:m_es.start()]
+                endstream_end = m_es.end()
 
-            m_eo = re.search(rb"\bendobj\b", pdf_bytes[endstream_end:])
+            m_eo = _PDF_ENDOBJ_RE.search(pdf_bytes, endstream_end)
             if m_eo is None:
                 return None, None, "deck_pdf_invalid"
-            pos = endstream_end + m_eo.end()
+            pos = m_eo.end()
 
             obj_dict = _extract_first_pdf_dict(header_bytes)
             if obj_dict is not None and re.search(rb"/Type\s*/XRef\b", obj_dict):
                 trailers.append(obj_dict)
             if obj_dict is not None and re.search(rb"/Type\s*/ObjStm\b", obj_dict):
-                err = _expand_objstm(obj_dict, stream_bytes, objects)
+                added, err = _expand_objstm(obj_dict, stream_bytes, objects, total_objstm_bytes)
                 if err is not None:
                     return None, None, err
+                total_objstm_bytes += added
             objects[obj_num] = header_bytes
         elif endobj_pos is not None:
             objects[obj_num] = pdf_bytes[cur:endobj_pos.start()]
@@ -763,48 +817,57 @@ def _scan_pdf_objects_and_trailers(pdf_bytes):
     return objects, trailers, None
 
 
-def _expand_objstm(obj_dict, stream_bytes, objects):
-    m_n = re.search(rb"/N\s+([0-9]+)\b", obj_dict)
-    m_first = re.search(rb"/First\s+([0-9]+)\b", obj_dict)
+def _expand_objstm(obj_dict, stream_bytes, objects, total_so_far):
+    m_n = re.search(rb"/N\s+([0-9]{1,12})\b", obj_dict)
+    m_first = re.search(rb"/First\s+([0-9]{1,12})\b", obj_dict)
     if m_n is None or m_first is None:
-        return "deck_pdf_invalid"
+        return 0, "deck_pdf_invalid"
     count = int(m_n.group(1))
     first = int(m_first.group(1))
+
+    remaining = min(MAX_OBJSTM_BYTES, MAX_TOTAL_OBJSTM_BYTES - total_so_far)
+    if remaining <= 0:
+        return 0, "deck_pdf_invalid"
 
     m_filter = re.search(rb"/Filter\s*(\[[^\]]*\]|/[A-Za-z0-9]+)", obj_dict)
     if m_filter is not None:
         flt = m_filter.group(1)
         if b"FlateDecode" not in flt:
-            return "deck_pdf_invalid"
+            return 0, "deck_pdf_invalid"
         try:
             decomp = zlib.decompressobj()
-            data = decomp.decompress(stream_bytes, MAX_OBJSTM_BYTES + 1)
+            data = decomp.decompress(stream_bytes, remaining + 1)
         except zlib.error:
-            return "deck_pdf_invalid"
-        if len(data) > MAX_OBJSTM_BYTES:
-            return "deck_pdf_invalid"
+            return 0, "deck_pdf_invalid"
+        if len(data) > remaining:
+            return 0, "deck_pdf_invalid"
     else:
+        if len(stream_bytes) > remaining:
+            return 0, "deck_pdf_invalid"
         data = stream_bytes
 
     if first > len(data) or count <= 0:
-        return "deck_pdf_invalid"
+        return 0, "deck_pdf_invalid"
     tokens = data[:first].split()
     if len(tokens) < count * 2:
-        return "deck_pdf_invalid"
+        return 0, "deck_pdf_invalid"
     pairs = []
     for idx in range(count):
+        t_num, t_off = tokens[idx * 2], tokens[idx * 2 + 1]
+        if len(t_num) > 12 or len(t_off) > 12:
+            return 0, "deck_pdf_invalid"
         try:
-            sub_num = int(tokens[idx * 2])
-            rel_off = int(tokens[idx * 2 + 1])
+            sub_num = int(t_num)
+            rel_off = int(t_off)
         except ValueError:
-            return "deck_pdf_invalid"
+            return 0, "deck_pdf_invalid"
         pairs.append((sub_num, first + rel_off))
     for idx, (sub_num, start_off) in enumerate(pairs):
         end_off = pairs[idx + 1][1] if idx + 1 < len(pairs) else len(data)
         if not (first <= start_off <= end_off <= len(data)):
-            return "deck_pdf_invalid"
+            return 0, "deck_pdf_invalid"
         objects[sub_num] = data[start_off:end_off]
-    return None
+    return len(data), None
 
 
 def inspect_pdf_bytes(pdf_bytes):
@@ -824,7 +887,7 @@ def inspect_pdf_bytes(pdf_bytes):
     for tr in trailers:
         if re.search(rb"/Encrypt\b", tr):
             return None, "deck_pdf_encrypted"
-        m_root = re.search(rb"/Root\s+([0-9]+)\s+[0-9]+\s+R\b", tr)
+        m_root = re.search(rb"/Root\s+([0-9]{1,12})\s+[0-9]{1,12}\s+R\b", tr)
         if m_root is not None:
             root_num = int(m_root.group(1))
 
@@ -843,7 +906,7 @@ def inspect_pdf_bytes(pdf_bytes):
     root_dict = _extract_first_pdf_dict(root_body)
     if root_dict is None:
         return None, "deck_pdf_invalid"
-    m_pages = re.search(rb"/Pages\s+([0-9]+)\s+[0-9]+\s+R\b", root_dict)
+    m_pages = re.search(rb"/Pages\s+([0-9]{1,12})\s+[0-9]{1,12}\s+R\b", root_dict)
     if m_pages is None:
         return None, "deck_pdf_invalid"
     pages_root = int(m_pages.group(1))
@@ -861,14 +924,14 @@ def inspect_pdf_bytes(pdf_bytes):
         if d is None:
             return None
         if re.search(rb"/Type\s*/Pages\b", d):
-            m_cnt = re.search(rb"/Count\s+([0-9]+)\b", d)
+            m_cnt = re.search(rb"/Count\s+([0-9]{1,12})\b", d)
             m_kids = re.search(rb"/Kids\s*\[([^\]]*)\]", d, re.S)
             if m_cnt is None or m_kids is None:
                 return None
             declared_cnt = int(m_cnt.group(1))
             if declared_cnt <= 0:
                 return None
-            kids = [int(x) for x in re.findall(rb"([0-9]+)\s+[0-9]+\s+R\b", m_kids.group(1))]
+            kids = [int(x) for x in re.findall(rb"([0-9]{1,12})\s+[0-9]{1,12}\s+R\b", m_kids.group(1))]
             if not kids:
                 return None
             total = 0
@@ -917,46 +980,83 @@ def _load_json_input(source, invalid_code, *, _after_read_hook=None):
     return None, invalid_code
 
 
-def _extract_fetch_row(receipt, actual_pdf_sha256):
+def _extract_fetch_row(receipt, actual_pdf_sha256, *, stock_code=None, doc_date=None):
+    """從 4a `relay-fetch/v1` 收據挑選對應的 `deck_pdf` 請求列。"""
     if not isinstance(receipt, dict) or receipt.get("schema") != FETCH_SCHEMA:
         return None, "deck_fetch_receipt_invalid"
-    if "requests" in receipt:
-        reqs = receipt.get("requests")
-        if not isinstance(reqs, list) or not reqs:
-            return None, "deck_fetch_receipt_invalid"
-        if not all(isinstance(r, dict) for r in reqs):
-            return None, "deck_fetch_receipt_invalid"
-        if len(reqs) == 1:
-            return reqs[0], None
-        sha_matches = [r for r in reqs if r.get("sha256") == actual_pdf_sha256]
-        if len(sha_matches) == 1:
-            return sha_matches[0], None
-        if len(sha_matches) > 1:
-            return None, "deck_fetch_receipt_invalid"
-        pdf_rows = [
-            r for r in reqs
-            if isinstance(r.get("url"), str) and r["url"].endswith(".pdf")
-        ]
-        if len(pdf_rows) == 1:
-            return pdf_rows[0], None
+    rows = receipt.get("rows")
+    if not isinstance(rows, list) or not rows or not all(isinstance(r, dict) for r in rows):
         return None, "deck_fetch_receipt_invalid"
-    if "url" in receipt:
-        return receipt, None
+
+    deck_rows = [r for r in rows if r.get("kind") == "deck_pdf"]
+    if not deck_rows:
+        return None, "deck_fetch_receipt_invalid"
+    if len(deck_rows) == 1:
+        return deck_rows[0], None
+
+    sha_ok_rows = [
+        r for r in deck_rows
+        if r.get("sha256") == actual_pdf_sha256
+        and type(r.get("http_status")) is int
+        and r.get("http_status") == 200
+        and r.get("result_code") in FETCH_ALLOWED_RESULT_CODES
+    ]
+    if len(sha_ok_rows) == 1:
+        return sha_ok_rows[0], None
+    if len(sha_ok_rows) > 1:
+        sigs = {
+            (r.get("url"), r.get("co_id"), r.get("filename"), r.get("filename_date"), r.get("bytes"))
+            for r in sha_ok_rows
+        }
+        if len(sigs) == 1:
+            return sha_ok_rows[0], None
+        return None, "deck_fetch_receipt_invalid"
+
+    cand = deck_rows
+    if stock_code is not None:
+        cand = [r for r in cand if r.get("co_id") == stock_code]
+    if doc_date is not None:
+        cand = [r for r in cand if r.get("filename_date") == doc_date]
+    if len(cand) == 1:
+        return cand[0], None
     return None, "deck_fetch_receipt_invalid"
 
 
-def _parse_pdf_filename_meta(pdf_name):
+def _parse_pdf_filename(pdf_name, actual_pdf_sha256):
+    """僅接受三種 PDF 檔名（命名格式、MOPS 原名、4a SHA-256 檔名），其餘一律拒收。"""
     m_named = _PDF_NAMED_RE.match(pdf_name)
     if m_named:
         code, name, ymd = m_named.groups()
         date_str = f"{ymd[:4]}-{ymd[4:6]}-{ymd[6:8]}"
-        return code.upper(), name, date_str
+        errs = []
+        if not TW_CODE.match(code):
+            errs.append("deck_missing_stock_code")
+            code = None
+        if not is_iso_date(date_str):
+            errs.append("deck_missing_date")
+            date_str = None
+        return code, name, date_str, errs
+
     m_mops = _PDF_MOPS_RE.match(pdf_name)
     if m_mops:
         code, ymd = m_mops.groups()
         date_str = f"{ymd[:4]}-{ymd[4:6]}-{ymd[6:8]}"
-        return code, None, date_str
-    return None, None, None
+        errs = []
+        if not TW_CODE.match(code):
+            errs.append("deck_missing_stock_code")
+            code = None
+        if not is_iso_date(date_str):
+            errs.append("deck_missing_date")
+            date_str = None
+        return code, None, date_str, errs
+
+    m_sha = _PDF_SHA_RE.match(pdf_name)
+    if m_sha:
+        fn_sha = m_sha.group(1)
+        errs = [] if fn_sha == actual_pdf_sha256 else ["deck_sha256_mismatch"]
+        return None, None, None, errs
+
+    return None, None, None, ["deck_invalid_filename"]
 
 
 def ingest_verified(
@@ -1012,10 +1112,16 @@ def ingest_verified(
         }
 
     # 1. 檢查 4a 抓取收據（relay-fetch/v1）。
-    row, row_err = _extract_fetch_row(fr_data, actual_pdf_sha256)
+    row, row_err = _extract_fetch_row(
+        fr_data,
+        actual_pdf_sha256,
+        stock_code=stock_code,
+        doc_date=doc_date,
+    )
     captured_at = None
     source_url = None
-    url_code, url_date = None, None
+    url_code, url_date, url_mops_filename = None, None, None
+    row_co_id, row_filename_date = None, None
     if row_err is not None:
         codes.append(row_err)
     else:
@@ -1055,25 +1161,65 @@ def ingest_verified(
                 url_code = m_url.group(1)
                 ymd = m_url.group(2)
                 url_date = f"{ymd[:4]}-{ymd[4:6]}-{ymd[6:8]}"
+                url_mops_filename = source_url.rsplit("/", 1)[-1]
+
+        raw_co = row.get("co_id")
+        if not isinstance(raw_co, str) or not TW_CODE.match(raw_co):
+            codes.append("deck_fetch_receipt_invalid")
+        else:
+            row_co_id = raw_co
+
+        raw_rfn = row.get("filename")
+        if not isinstance(raw_rfn, str) or not _PDF_MOPS_RE.match(raw_rfn):
+            codes.append("deck_fetch_receipt_invalid")
+        elif url_mops_filename is not None and raw_rfn != url_mops_filename:
+            codes.append("deck_fetch_receipt_invalid")
+
+        raw_fdate = row.get("filename_date")
+        if not is_iso_date(raw_fdate):
+            codes.append("deck_fetch_receipt_invalid")
+        else:
+            row_filename_date = raw_fdate
 
     # 2. 檢查 4b 逐頁文字輸出（relay-pdftext/v1）。
     tool_version = None
     pt_page_count = None
     pt_pages = None
+    pt_fn_code, pt_fn_name, pt_fn_date = None, None, None
     if pt_data.get("schema") != PDFTEXT_SCHEMA:
         codes.append("deck_pdftext_invalid")
     else:
-        raw_tv = pt_data.get("tool_version")
+        pt_src = pt_data.get("source")
+        if not isinstance(pt_src, dict):
+            codes.append("deck_pdftext_invalid")
+        else:
+            pt_sha = pt_src.get("sha256")
+            if not isinstance(pt_sha, str) or not HEX64.match(pt_sha):
+                codes.append("deck_invalid_sha256")
+            elif pt_sha != actual_pdf_sha256:
+                codes.append("deck_sha256_mismatch")
+
+            pt_bytes = pt_src.get("bytes")
+            if type(pt_bytes) is not int or pt_bytes <= 0:
+                codes.append("deck_pdftext_invalid")
+            elif pt_bytes != actual_pdf_bytes:
+                codes.append("deck_pdftext_bytes_mismatch")
+
+            pt_fname = pt_src.get("filename")
+            if not isinstance(pt_fname, str) or not pt_fname.strip():
+                codes.append("deck_pdftext_invalid")
+            else:
+                pt_fn_code, pt_fn_name, pt_fn_date, pt_fn_errs = _parse_pdf_filename(
+                    pt_fname, actual_pdf_sha256
+                )
+                codes.extend(pt_fn_errs)
+
+        pt_env = pt_data.get("environment")
+        raw_tv = pt_env.get("tool_version") if isinstance(pt_env, dict) else None
         if not isinstance(raw_tv, str) or not raw_tv.strip():
             codes.append("deck_pdftext_invalid")
         else:
             tool_version = raw_tv.strip()
-
-        pt_sha = pt_data.get("original_sha256")
-        if not isinstance(pt_sha, str) or not HEX64.match(pt_sha):
-            codes.append("deck_invalid_sha256")
-        elif pt_sha != actual_pdf_sha256:
-            codes.append("deck_sha256_mismatch")
 
         pt_pc = pt_data.get("page_count")
         if type(pt_pc) is not int or pt_pc < 1:
@@ -1087,6 +1233,7 @@ def ingest_verified(
         else:
             pt_pages = raw_pages
 
+    built_inputs = []
     if pt_pages is not None:
         if pt_page_count is not None and len(pt_pages) != pt_page_count:
             codes.append("deck_page_count_mismatch")
@@ -1097,7 +1244,6 @@ def ingest_verified(
                 codes.append("deck_page_count_mismatch")
 
         pnums = []
-        built_inputs = []
         for item in pt_pages:
             if not isinstance(item, dict):
                 codes.append("deck_pdftext_invalid")
@@ -1106,7 +1252,8 @@ def ingest_verified(
             ptext = item.get("page_text")
             psha = item.get("page_text_sha256")
             tsrc = item.get("text_source")
-            pkind = item.get("page_kind", item.get("extraction_kind"))
+            has_pkind = "page_kind" in item
+            pkind = item.get("page_kind")
 
             if type(pnum) is not int or pnum < 1:
                 codes.append("deck_page_sequence")
@@ -1125,8 +1272,11 @@ def ingest_verified(
 
             if tsrc not in VERIFIED_TEXT_SOURCES:
                 codes.append("deck_verified_text_source_invalid")
-            elif pkind == "mixed" and tsrc != "image_ocr":
-                codes.append("deck_verified_text_source_invalid")
+            if has_pkind:
+                if pkind not in PDFTEXT_PAGE_KINDS:
+                    codes.append("deck_verified_text_source_invalid")
+                elif pkind == "mixed" and tsrc != "image_ocr":
+                    codes.append("deck_verified_text_source_invalid")
 
             if isinstance(ptext, str) and type(pnum) is int and tsrc in VERIFIED_TEXT_SOURCES:
                 built_inputs.append((pnum, ptext, tsrc))
@@ -1137,17 +1287,15 @@ def ingest_verified(
             if pnums != list(range(1, len(pnums) + 1)):
                 codes.append("deck_page_sequence")
 
-    # 3. 核對公司代號、日期與公司名稱三邊一致。
-    fn_code, fn_name, fn_date = _parse_pdf_filename_meta(pdf_p.name)
+        if built_inputs and not any(ptext.strip() for _, ptext, _ in built_inputs):
+            codes.append("deck_all_pages_blank")
+
+    # 3. 核對 PDF 檔名白名單與公司代號、日期、公司名稱一致。
+    fn_code, fn_name, fn_date, pdf_fn_errs = _parse_pdf_filename(pdf_p.name, actual_pdf_sha256)
+    codes.extend(pdf_fn_errs)
+
     code_candidates = []
-    for cand in (
-        stock_code,
-        url_code,
-        row.get("stock_code") if isinstance(row, dict) else None,
-        fr_data.get("stock_code"),
-        pt_data.get("stock_code"),
-        fn_code,
-    ):
+    for cand in (stock_code, url_code, row_co_id, fn_code, pt_fn_code):
         if cand is not None:
             if not isinstance(cand, str) or not TW_CODE.match(cand):
                 codes.append("deck_missing_stock_code")
@@ -1159,14 +1307,7 @@ def ingest_verified(
         codes.append("deck_stock_code_mismatch")
 
     date_candidates = []
-    for cand in (
-        doc_date,
-        url_date,
-        row.get("doc_date") if isinstance(row, dict) else None,
-        fr_data.get("doc_date"),
-        pt_data.get("doc_date"),
-        fn_date,
-    ):
+    for cand in (doc_date, url_date, row_filename_date, fn_date, pt_fn_date):
         if cand is not None:
             if not is_iso_date(cand):
                 codes.append("deck_missing_date")
@@ -1177,16 +1318,7 @@ def ingest_verified(
     elif len(set(date_candidates)) > 1:
         codes.append("deck_date_mismatch")
 
-    raw_company_candidates = [
-        c for c in (
-            company_name,
-            row.get("company_name") if isinstance(row, dict) else None,
-            fr_data.get("company_name"),
-            pt_data.get("company_name"),
-            fn_name,
-        )
-        if c is not None
-    ]
+    raw_company_candidates = [c for c in (company_name, fn_name, pt_fn_name) if c is not None]
     if not raw_company_candidates:
         codes.append("deck_missing_company_name")
     else:
@@ -1245,7 +1377,9 @@ def ingest_verified(
     }
 
     if existing_decks:
-        dup_codes, dup_of, dup_matches = check_duplicate(deck_obj, existing_decks)
+        verified_existing = [d for d in existing_decks if d.get("intake_source") == "verified"]
+        legacy_existing = [d for d in existing_decks if d.get("intake_source") != "verified"]
+        dup_codes, dup_of, dup_matches = check_duplicate(deck_obj, verified_existing)
         if dup_codes:
             return {
                 "ok": False,
@@ -1256,23 +1390,43 @@ def ingest_verified(
                 "duplicate_of": dup_of,
                 "duplicate_matches": dup_matches,
             }
+        _, _, legacy_matches = check_duplicate(deck_obj, legacy_existing)
+        if legacy_matches:
+            deck_obj["verification"]["legacy_duplicate_matches"] = legacy_matches
 
     return {"ok": True, "deck": deck_obj}
 
 
 def verify_deck_original(deck_obj, pdf_path, *, _after_read_hook=None):
-    """使用前再次複查已驗證簡報對應的磁碟 PDF 原件是否仍完好一致。"""
+    """使用前再次複查已驗證簡報之磁碟 PDF 原件與逐頁文字指紋是否仍完好一致（不重發 eligible）。"""
     if (
         not isinstance(deck_obj, dict)
         or deck_obj.get("intake_source") != "verified"
         or deck_obj.get("original") != "verified"
         or deck_obj.get("eligible") is not True
     ):
-        return {"ok": False, "eligible": False, "codes": ["deck_metadata_missing"]}
+        return {"ok": False, "original_intact": False, "codes": ["deck_metadata_missing"]}
 
     expected_sha = deck_obj.get("original_sha256")
     if not isinstance(expected_sha, str) or not HEX64.match(expected_sha):
-        return {"ok": False, "eligible": False, "codes": ["deck_invalid_sha256"]}
+        return {"ok": False, "original_intact": False, "codes": ["deck_invalid_sha256"]}
+
+    verif = deck_obj.get("verification")
+    verif_ok = (
+        isinstance(verif, dict)
+        and verif.get("fetch_schema") == FETCH_SCHEMA
+        and verif.get("pdftext_schema") == PDFTEXT_SCHEMA
+        and isinstance(verif.get("captured_at"), str)
+        and type(verif.get("pdf_bytes")) is int
+        and verif["pdf_bytes"] > 0
+        and isinstance(verif.get("tool_version"), str)
+        and bool(verif["tool_version"].strip())
+    )
+    if verif_ok:
+        try:
+            parse_time(verif["captured_at"])
+        except RelayError:
+            verif_ok = False
 
     pdf_bytes, pdf_err = _read_regular_file_checked(
         pdf_path,
@@ -1281,17 +1435,17 @@ def verify_deck_original(deck_obj, pdf_path, *, _after_read_hook=None):
         _after_read_hook=_after_read_hook,
     )
     if pdf_err is not None:
-        return {"ok": False, "eligible": False, "codes": [pdf_err]}
+        return {"ok": False, "original_intact": False, "codes": [pdf_err]}
 
     codes = []
+    if not verif_ok:
+        codes.append("deck_metadata_missing")
+
     actual_sha = sha256(pdf_bytes)
     if actual_sha != expected_sha:
         codes.append("deck_sha256_mismatch")
 
-    verif = deck_obj.get("verification")
-    if not isinstance(verif, dict) or type(verif.get("pdf_bytes")) is not int:
-        codes.append("deck_metadata_missing")
-    elif len(pdf_bytes) != verif["pdf_bytes"]:
+    if verif_ok and len(pdf_bytes) != verif["pdf_bytes"]:
         codes.append("deck_fetch_bytes_mismatch")
 
     actual_pages, pdf_struct_err = inspect_pdf_bytes(pdf_bytes)
@@ -1300,10 +1454,37 @@ def verify_deck_original(deck_obj, pdf_path, *, _after_read_hook=None):
     elif actual_pages != deck_obj.get("page_count"):
         codes.append("deck_page_count_mismatch")
 
+    pages = deck_obj.get("pages")
+    if not isinstance(pages, list) or not pages or len(pages) != deck_obj.get("page_count"):
+        codes.append("deck_metadata_missing")
+    else:
+        pages_valid = True
+        for page in pages:
+            if not isinstance(page, dict):
+                codes.append("deck_metadata_missing")
+                pages_valid = False
+                continue
+            ptext = page.get("page_text")
+            psha = page.get("page_text_sha256")
+            tsrc = page.get("text_source")
+            if tsrc not in VERIFIED_TEXT_SOURCES:
+                codes.append("deck_verified_text_source_invalid")
+            if not isinstance(ptext, str) or not well_formed(ptext) or not isinstance(psha, str) or not HEX64.match(psha):
+                codes.append("deck_metadata_missing")
+                pages_valid = False
+            elif sha256(ptext) != psha:
+                codes.append("deck_page_sha256_mismatch")
+        if pages_valid:
+            expected_csha = deck_obj.get("content_sha256")
+            if not isinstance(expected_csha, str) or not HEX64.match(expected_csha):
+                codes.append("deck_metadata_missing")
+            elif compute_content_sha256(pages) != expected_csha:
+                codes.append("deck_content_sha256_mismatch")
+
     codes = _dedup(codes)
     if codes:
-        return {"ok": False, "eligible": False, "codes": codes}
-    return {"ok": True, "eligible": True, "original_sha256": actual_sha}
+        return {"ok": False, "original_intact": False, "codes": codes}
+    return {"ok": True, "original_intact": True, "original_sha256": actual_sha}
 
 
 def ingest_dir(directory):
