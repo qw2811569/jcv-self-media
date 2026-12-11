@@ -19,6 +19,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
 import unittest
 from unittest import mock
 
@@ -1622,6 +1623,58 @@ class ConferenceListPendingHumanTests(FetchTestCase):
                 ckpt_obj = jsjson.loads(ckpt_path.read_bytes())
                 self.assertNotEqual(ckpt_obj["status"], "complete")
                 self.assertTrue(all(not k.startswith("list:") for k in ckpt_obj["completed"]))
+
+    def test_long_alnum_no_redos_and_halted_multicompany_backfills_not_attempted(self):
+        # 1. 100 萬字長英數字串（含內嵌基底資料與大量點號字元）不可觸發 _FILENAME_LIKE_RE 回溯卡頓
+        long_blob = ("A" * 500_000) + ("a." * 250_000)
+        long_html = make_conference_html(
+            conf_row(
+                "9901",
+                "測試甲",
+                "115/11/10",
+                "超長內嵌字串",
+                pdf_anchor("990120261110M001.pdf") + f" <img src='data:image/png;base64,{long_blob}'> 990120261110M002.pptx",
+            )
+        )
+        t0 = time.monotonic()
+        parsed = fetch.parse_conference_list(long_html, "9901")
+        elapsed = time.monotonic() - t0
+        self.assertLess(elapsed, 2.0)
+        self.assertTrue(parsed["ok"])
+        self.assertEqual(parsed["review"]["picked_pdfs"], ["990120261110M001.pdf"])
+        self.assertIn("990120261110M002.pptx", parsed["review"]["unpicked_filenames"])
+
+        # 2. 多家跨月查詢時，第一家就被擋／熔斷，後續未查的公司與月份仍須逐一補進 needs_human (not_attempted)，結束碼不變
+        srv = MockMopsServer(lambda _p, _i: {"status": 429, "body": b"rate limited"})
+        self.addCleanup(srv.close)
+        fetcher = self.make_fetcher(srv)
+        res = fetcher.fetch_decks(["9901", "9902", "9903"], "2026-10", "2026-11")
+
+        self.assertEqual(res["exit_code"], fetch.EXIT_BLOCKED)
+        self.assertEqual(res["status"], "halted_blocked")
+        self.assertEqual(len(srv.requests), 1)
+        self.assertEqual(len(res["needs_human"]), 6)
+
+        first = res["needs_human"][0]
+        self.assertEqual((first["co_id"], first["year_month"]), ("9901", "2026-10"))
+        self.assertEqual(first["fetch_error_code"], "http_429_rate_limited")
+
+        expected_rest = [
+            ("9901", "2026-11"),
+            ("9902", "2026-10"),
+            ("9902", "2026-11"),
+            ("9903", "2026-10"),
+            ("9903", "2026-11"),
+        ]
+        self.assertEqual(
+            [(nh["co_id"], nh["year_month"]) for nh in res["needs_human"][1:]],
+            expected_rest,
+        )
+        for nh in res["needs_human"][1:]:
+            self.assertEqual(nh["fetch_error_code"], "not_attempted")
+            self.assertIsNone(nh["blob_sha256"])
+            self.assertEqual(nh["picked_pdfs"], [])
+            self.assertEqual(nh["receipt_id"], res["run_id"])
 
 
 if __name__ == "__main__":

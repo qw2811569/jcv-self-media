@@ -70,7 +70,10 @@ _DECK_LINK_RE = re.compile(
     r"<a href='#' onclick='document\.fm_fileDownload\.fileName\.value=\"([^\"]+)\";"
     r"document\.fm_fileDownload\.submit\(\);'>\s*<font color='blue'>\s*<u>([^<]+)</u>\s*</font>\s*</a>"
 )
-_FILENAME_LIKE_RE = re.compile(r"[A-Za-z0-9_.\-/%]+\.(?:pdf|pptx?|docx?|zip)(?![A-Za-z0-9_])", re.I)
+_FILENAME_LIKE_RE = re.compile(
+    r"(?<![A-Za-z0-9_.\-/%])[A-Za-z0-9_.\-/%]+\.(?:pdf|pptx?|docx?|zip)(?![A-Za-z0-9_])",
+    re.I,
+)
 _TR_TAG_RE = re.compile(r"<tr(?=[\s>/]|$)", re.I)
 _TABLE_TAG_RE = re.compile(r"<table(?=[\s>/]|$)", re.I)
 _META_CHARSET_RE = re.compile(r"<meta\b[^>]*charset\s*=\s*['\"]?([A-Za-z0-9._-]+)", re.I)
@@ -1969,15 +1972,28 @@ class Fetcher:
         discovered_pdfs: list[tuple[str, str]] = []
         seen_pdf_urls: set[str] = set()
 
-        # 1. 法說會列表（永遠重抓、永遠列 needs_human 且不寫入續跑完成）
+        # 1. 法說會列表（永遠重抓、永遠列 needs_human 且不寫入續跑完成；中途熔斷後仍補齊未抓到的公司月份）
         for code in clean_codes:
             for west_y, _roc_y, month in ym_list:
-                if halted_reason:
-                    break
                 ym_str = f"{west_y:04d}-{month:02d}"
                 list_url = build_conference_list_url(code, west_y, month)
+                if halted_reason:
+                    receipt["needs_human"].append({
+                        "co_id": code,
+                        "year_month": ym_str,
+                        "list_url": list_url,
+                        "blob_sha256": None,
+                        "receipt_id": receipt["run_id"],
+                        "picked_pdfs": [],
+                        "filename_like_count": 0,
+                        "unpicked_filenames": [],
+                        "tr_count": 0,
+                        "table_count": 0,
+                        "fetch_error_code": "not_attempted",
+                    })
+                    continue
                 res = self._fetch_one_url(list_url, receipt=receipt, receipt_path=receipt_path)
-                if res["parsed"] is not None and "review" in res["parsed"]:
+                if res["ok"] and res["parsed"] is not None and "review" in res["parsed"]:
                     review = dict(res["parsed"]["review"])
                     review["year_month"] = ym_str
                     review["list_url"] = list_url
@@ -2007,9 +2023,11 @@ class Fetcher:
 
                 if res["halted"]:
                     halted_reason = res["halt_reason"]
-                    break
+                    continue
                 if not res["ok"]:
                     failures += 1
+        if halted_reason and ym_list:
+            self._flush_receipt(receipt, receipt_path)
 
         pending_human = bool(ym_list)
         pdf_targets: list[tuple[str, str]] = []
