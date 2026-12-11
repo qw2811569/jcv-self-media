@@ -25,7 +25,7 @@
 安全規則：
 - 主機固定 `mopsov.twse.com.tw`、協定固定 `https`、埠號固定 `443`、禁止帳密與 fragment。
 - **不跟隨轉址**：任何 `3xx` 立即中止並記為 `redirect_disallowed`。
-- **法說列表檔名再檢核**：必須嚴格符合 `^[0-9]{4,6}[A-Z]?(19|20)[0-9]{6}M[0-9]{3}\.pdf$` 且公司代號相符；包含 `../`、英文版 `E` 檔、別家代號、無法辨識的連結或非法字元者直接記在 `invalid_deck_filenames`，而 `.pptx`／`.docx` 等非 PDF 簡報格式另記在 `unsupported_deck_filenames`（代碼 `deck_format_unsupported`），均絕不組進網址。
+- **法說列表檔名與檔案格再檢核**：必須嚴格符合 `^[0-9]{4,6}[A-Z]?(19|20)[0-9]{6}M[0-9]{3}\.pdf$` 且公司代號相符；包含 `../`、英文版 `E` 檔、別家代號、無法辨識的連結或文字（`deck_cell_text_unrecognized`）與非法字元者直接記在 `invalid_deck_filenames`（其中英文版 `E` 檔屬刻意略過項目：代碼 `deck_filename_english_skipped`，單獨出現時不觸發結束碼 `3`），而 `.pptx`／`.docx` 等非 PDF 簡報格式另記在 `unsupported_deck_filenames`（代碼 `deck_format_unsupported`），均絕不組進網址。
 - **法說簡報日期語意**：檔名中的 `YYYYMMDD` 是**法說會召開日期**，不是檔案上傳日期。收據另記 `captured_at`，並明標 `upload_date: null`、`upload_date_status: "unknown"`，不可當成「當時已看得到」的證明。
 
 ## 禮貌、跨程序帳本與熔斷
@@ -46,8 +46,8 @@
   - 合併財報：相容 MOPS 外層 `big5`（CP950）與內層 `utf-8` 混合標頭，核對公司代號、期別（`YYYYQ1..4`）與合併範圍（`Consolidated Financial Report`／`合併財務報告`）。
   - 重大訊息：逐欄核對公司代號、序號、發言日期、發言時間與公告結構欄位（主旨等）。
   - 法說列表：
-    - 列表結果代碼區分：`list_ok_with_files`（有合格中文 PDF 且無未抓項目）、`list_ok_partial_files`（有抓到中文 PDF，但同列表尚有未抓項目如 `.pptx`／外部網址／無效檔名）、`list_ok_unsupported_only`（僅有 `.pptx`／`.docx` 等不支援格式或英文版）、`list_ok_external_only`（僅有公司官網連結，未連線抓取）、`list_ok_no_files`（僅當所有場次皆真的空白或明寫尚未上傳時才給）、`list_no_sessions`（查無場次）、`list_company_mismatch`（回傳列全屬別家公司）、`list_all_filenames_invalid`（有檔名但全被拒收），以及抓取失敗（`http_error`／`network_error` 等）。
-    - 單一場次另記 `file_status`（`files_available`／`files_partial`／`unsupported_format`／`external_link_only`／`not_uploaded_yet`／`invalid_filename`／`none`）、`file_notices`（無連結且非檔名的「會後公告」類文字）與 `external_file_urls`。只有 `none` 與 `not_uploaded_yet` 代表真的沒有簡報，其餘皆明確保留未取得來源的訊號。
+    - 列表結果代碼區分：`list_ok_with_files`（有合格中文 PDF 且無未抓項目）、`list_ok_partial_files`（有抓到中文 PDF，但同列表尚有未抓項目如 `.pptx`／英文版 `E` 檔／外部網址／無效檔名／無法辨識文字）、`list_ok_unsupported_only`（僅有 `.pptx`／`.docx` 等不支援格式或英文版 `E` 檔）、`list_ok_external_only`（僅有公司官網連結，未連線抓取）、`list_ok_no_files`（僅當所有場次皆真的空白含 `無`／`無。`，或符合允許清單的單一「尚未上傳／會後或會前公告」句型時才給；混雜公司網站與會後公告的雙重語意文字會被判為 `deck_cell_text_unrecognized`）、`list_no_sessions`（查無場次）、`list_company_mismatch`（回傳列全屬別家公司）、`list_all_filenames_invalid`（有檔名或無法辨識文字但全被拒收），以及抓取失敗（`http_error`／`network_error` 等）。
+    - 單一場次另記 `file_status`（`files_available`／`files_partial`／`unsupported_format`／`external_link_only`／`not_uploaded_yet`／`invalid_filename`／`none`）、`file_notices`（無連結且非檔名的允許清單內「會後／會前公告」類單一句型）與 `external_file_urls`。只有 `none` 與 `not_uploaded_yet` 代表真的沒有簡報，其餘皆明確保留未取得來源的訊號。
 
 ## 狀態目錄結構
 
@@ -93,7 +93,7 @@ python3 research/relay/fetch_originals.py recheck --items .tmp/recheck-items.jso
 python3 research/relay/fetch_originals.py status
 ```
 
-結束碼：`0` 成功；`2` 參數、網址、帳本驗證錯誤或存檔異常熔斷（`halted_storage_error`）；`3` 部分或全部非擋頁失敗（含壞日期列、無效簡報檔名，或重核發現變動／待比文字／抓不到）；`42` 遭 403／429／擋頁熔斷或當日冷卻中；`43` 達每日請求上限。
+結束碼：`0` 成功；`2` 參數、網址、帳本驗證錯誤或存檔異常熔斷（`halted_storage_error`）；`3` 部分或全部非擋頁失敗（含壞日期列、非英文版 `E` 檔之無效簡報檔名或無法辨識儲存格文字 `deck_cell_text_unrecognized`，或重核發現變動／待比文字／抓不到；僅含英文版 `E` 檔與可跳過格式者維持 `0`）；`42` 遭 403／429／擋頁熔斷或當日冷卻中；`43` 達每日請求上限。
 
 ## 離線測試
 

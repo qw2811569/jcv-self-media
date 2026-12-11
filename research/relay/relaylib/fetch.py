@@ -66,13 +66,12 @@ _DECK_UNSUPPORTED_FMT_RE = re.compile(
     r"^([0-9]{4,6}[A-Z]?)((?:19|20)[0-9]{6})([ME])([0-9]{3})\.(?:pptx?|docx?|xlsx?|zip)\Z",
     re.I,
 )
-_FILENAME_LIKE_RE = re.compile(r"(?:\.[A-Za-z0-9]{2,5}\Z|[/\\]|%|\.\.)")
 _PDF_HEADER_RE = re.compile(rb"^%PDF-[12]\.[0-9]")
 _ROC_DATE_RE = re.compile(r"^([0-9]{2,3})/([0-9]{1,2})/([0-9]{1,2})\Z")
 _YM_RE = re.compile(r"^([0-9]{4})-([0-9]{2})\Z")
 _PERIOD_RE = re.compile(r"^([0-9]{4})Q([1-4])\Z")
 _ONCLICK_FILENAME_RE = re.compile(r"""fileName\.value\s*=\s*["']([^"']+)["']""")
-_EXTERNAL_URL_RE = re.compile(r"https?://[^\s<>\"'()]+")
+_EXTERNAL_URL_RE = re.compile(r"https?://[^\s<>\"'()（）「」『』【】、，。；！？\u4e00-\u9fff]+")
 _META_CHARSET_RE = re.compile(r"<meta\b[^>]*charset\s*=\s*['\"]?([A-Za-z0-9._-]+)", re.I)
 _CONTENT_TYPE_CHARSET_RE = re.compile(r"charset\s*=\s*['\"]?([A-Za-z0-9._-]+)", re.I)
 _TITLE_TAG_RE = re.compile(r"<title\b[^>]*>(.*?)</title>", re.I | re.S)
@@ -670,7 +669,19 @@ class _TableParser(HTMLParser):
                 self._row = []
                 self._row_in_thead = self._in_thead
             elif t in ("td", "th") and self._row is not None:
-                self._cell = {"tag": t, "class": attr_map.get("class", ""), "parts": [], "anchors": []}
+                self._cell = {
+                    "tag": t,
+                    "class": attr_map.get("class", ""),
+                    "parts": [],
+                    "outside_parts": [],
+                    "anchors": [],
+                }
+            elif t == "br" and self._cell is not None:
+                self._cell["parts"].append(" ")
+                if self._anchor is not None:
+                    self._anchor["parts"].append(" ")
+                else:
+                    self._cell["outside_parts"].append(" ")
             elif t == "a" and self._cell is not None:
                 self._anchor = {
                     "href": attr_map.get("href", ""),
@@ -687,13 +698,16 @@ class _TableParser(HTMLParser):
                 "onclick": self._anchor["onclick"],
                 "text": text,
             })
+            self._cell["outside_parts"].append(" ")
             self._anchor = None
         elif t in ("td", "th") and self._cell is not None and self._row is not None:
             text = " ".join("".join(self._cell["parts"]).replace("\xa0", " ").split())
+            outside_text = " ".join("".join(self._cell["outside_parts"]).replace("\xa0", " ").split())
             self._row.append({
                 "tag": self._cell["tag"],
                 "class": self._cell["class"],
                 "text": text,
+                "outside_text": outside_text,
                 "anchors": self._cell["anchors"],
             })
             self._cell = None
@@ -711,6 +725,8 @@ class _TableParser(HTMLParser):
     def handle_data(self, data):
         if self._cell is not None:
             self._cell["parts"].append(data)
+            if self._anchor is None:
+                self._cell["outside_parts"].append(data)
         if self._anchor is not None:
             self._anchor["parts"].append(data)
 
@@ -923,8 +939,46 @@ def verify_material_info(
     }
 
 
-_CJK_OR_SPACE_RE = re.compile(r"[\u4e00-\u9fff\s]")
-_FILE_EXT_END_RE = re.compile(r"\.[A-Za-z0-9]{2,5}\Z")
+_BLANK_CELL_VALUES = frozenset({"", "無", "無。", "-", "--", "－", "—", "N/A", "n/a"})
+_EMBEDDED_FILENAME_RE = re.compile(
+    r"(?<![A-Za-z0-9_./\\%?#-])"
+    r"(?:[A-Za-z0-9_.%/\\-]*[A-Za-z0-9_-]+\.[A-Za-z0-9]{2,5}"
+    r"(?:[?#][^\s<>\"'()（）「」『』【】、，。；！？\u4e00-\u9fff]*)?)"
+    r"(?![A-Za-z0-9_./\\%?#-])"
+)
+_BARE_MOPS_STEM_RE = re.compile(
+    r"(?<![A-Za-z0-9_./\\%?#-])[0-9]{4,6}[A-Z]?(?:19|20)[0-9]{6}[ME][0-9]{3}(?![A-Za-z0-9_./\\%?#-])"
+)
+_NOT_UPLOADED_NOTICE_RE = re.compile(
+    r"(?:會後|會前|當日|尚未|稍後|另行|預計|後續|待).{0,16}(?:公告|上傳|揭露|補傳|提供)"
+)
+_NOTICE_CONFLICT_RE = re.compile(
+    r"公司網站|本公司網|官網|網頁|網址|公司網頁|詳公司|另見|請至|請參|http|www\.",
+    re.I,
+)
+_URL_CAPTION_RE = re.compile(
+    r"^(?:(?:相關)?(?:資料|簡報|檔案)?(?:內容)?(?:請)?(?:至|見|詳|參|參考|查詢|參閱|另見|另詳|詳見|請見|請至|請詳)"
+    r"(?:本)?(?:公司)?(?:網站|網頁|官網)?(?:查詢|查閱|參閱|下載)?|"
+    r"(?:另見|詳見|詳|見|官網|公司網站|本公司網頁|連結|網址))[:：]?$"
+)
+_FILENAME_ANNOTATION_RE = re.compile(
+    r"^[（(\[【「]?\s*(?:中文版?|簡報(?:檔|檔案)?|PDF)\s*[）)\]】」]?$",
+    re.I,
+)
+_PUNCT_SEP_ONLY_RE = re.compile(r"^[\s()（）\[\]【】「」『』、，,。；;:：/／|｜\-－—–·•]+$")
+_NO_DATA_ROW_RE = re.compile(r"查無資料|查無符合條件之資料|資料庫中查無需求資料")
+
+
+def _is_allowed_not_uploaded_notice(text: str) -> bool:
+    """只允許單純說明稍後／會後公告或尚未上傳之單一句型，排除混合語意或公司網站引導文字。"""
+    cleaned = text.strip().rstrip("。")
+    if not cleaned or len(cleaned) > 80:
+        return False
+    if re.search(r"[，,；;、]", cleaned):
+        return False
+    if _NOTICE_CONFLICT_RE.search(cleaned):
+        return False
+    return bool(_NOT_UPLOADED_NOTICE_RE.search(cleaned))
 
 
 def _classify_external_url(raw_u: str) -> dict | None:
@@ -942,10 +996,17 @@ def _classify_external_url(raw_u: str) -> dict | None:
 
 
 def _extract_chinese_file_candidates(cell: dict) -> dict:
-    """擷取中文檔案格的候選檔名、外部網址與尚未上傳說明文字。"""
+    """擷取中文檔案格的候選檔名、外部網址與允許清單內之尚未上傳說明文字。"""
     file_candidates: list[tuple[str, str | None]] = []
     notices: list[str] = []
     external_urls: list[str] = []
+    seen_ext_urls: set[str] = set()
+
+    def _add_external(raw_u: str) -> None:
+        if raw_u not in seen_ext_urls:
+            seen_ext_urls.add(raw_u)
+            external_urls.append(raw_u)
+
     for anchor in cell["anchors"]:
         text_fn = anchor["text"].strip()
         href = anchor["href"].strip()
@@ -959,34 +1020,64 @@ def _extract_chinese_file_candidates(cell: dict) -> dict:
         elif href.startswith(("http://", "https://")):
             ext = _classify_external_url(href)
             if ext is not None:
-                external_urls.append(href)
+                _add_external(href)
             else:
                 file_candidates.append((text_fn or href, None))
-        elif text_fn.startswith(("http://", "https://")) and not _FILE_EXT_END_RE.search(text_fn):
+        elif text_fn.startswith(("http://", "https://")):
             ext = _classify_external_url(text_fn)
             if ext is not None:
-                external_urls.append(text_fn)
+                _add_external(text_fn)
             else:
                 file_candidates.append((text_fn, None))
         elif text_fn:
             file_candidates.append((text_fn, None))
         else:
             file_candidates.append((href[:80], "deck_link_unrecognized"))
-    if not cell["anchors"]:
-        raw_text = cell["text"].strip()
-        if raw_text and raw_text not in ("無", "-", "--", "N/A"):
-            if raw_text.startswith(("http://", "https://")):
-                ext = _classify_external_url(raw_text)
-                if ext is not None:
-                    external_urls.append(raw_text)
-                else:
-                    file_candidates.append((raw_text, None))
+
+    # 先從整格文字抽出外部網址（含已有超連結的儲存格），並與 href 去重
+    for m_u in _EXTERNAL_URL_RE.finditer(cell["text"]):
+        raw_u = m_u.group(0).rstrip(".,;:!?")
+        if _classify_external_url(raw_u) is not None:
+            _add_external(raw_u)
+
+    # 再處理超連結以外的純文字（網址 -> 內嵌檔名樣式 -> 允許清單 / 未辨識失敗）
+    outside_text = cell.get("outside_text", cell["text"]).strip()
+    if outside_text and outside_text not in _BLANK_CELL_VALUES:
+        found_outside_url = False
+        for m_u in _EXTERNAL_URL_RE.finditer(outside_text):
+            raw_u = m_u.group(0).rstrip(".,;:!?")
+            if _classify_external_url(raw_u) is not None:
+                _add_external(raw_u)
             else:
-                is_prose_notice = bool(_CJK_OR_SPACE_RE.search(raw_text) and not _FILE_EXT_END_RE.search(raw_text))
-                if not is_prose_notice and _FILENAME_LIKE_RE.search(raw_text):
-                    file_candidates.append((raw_text, None))
-                else:
-                    notices.append(raw_text)
+                file_candidates.append((raw_u, None))
+            found_outside_url = True
+
+        rem = " ".join(_EXTERNAL_URL_RE.sub(" ", outside_text).split())
+
+        found_outside_filename = False
+        if rem:
+            for m_fn in _EMBEDDED_FILENAME_RE.finditer(rem):
+                file_candidates.append((m_fn.group(0), None))
+                found_outside_filename = True
+            rem = _EMBEDDED_FILENAME_RE.sub(" ", rem)
+
+            for m_stem in _BARE_MOPS_STEM_RE.finditer(rem):
+                file_candidates.append((m_stem.group(0), None))
+                found_outside_filename = True
+            rem = " ".join(_BARE_MOPS_STEM_RE.sub(" ", rem).split())
+
+        if rem and rem not in _BLANK_CELL_VALUES:
+            if (found_outside_filename or found_outside_url or cell["anchors"]) and _PUNCT_SEP_ONLY_RE.match(rem):
+                pass
+            elif (found_outside_filename or cell["anchors"]) and _FILENAME_ANNOTATION_RE.match(rem):
+                pass
+            elif found_outside_url and _URL_CAPTION_RE.match(rem):
+                pass
+            elif _is_allowed_not_uploaded_notice(rem):
+                notices.append(rem)
+            else:
+                file_candidates.append((rem[:80], "deck_cell_text_unrecognized"))
+
     return {"candidates": file_candidates, "notices": notices, "external_urls": external_urls}
 
 
@@ -1081,6 +1172,7 @@ def parse_conference_list(raw: bytes, expected_co_id: str, content_type: str | N
     company_websites: list[dict] = []
     seen_ext_urls: set[str] = set()
     skipped_other_company_rows = 0
+    unrecognized_rows = 0
 
     for row in conf_table["rows"]:
         if row["is_header"]:
@@ -1090,8 +1182,15 @@ def parse_conference_list(raw: bytes, expected_co_id: str, content_type: str | N
             continue
         row_code = cells[0]["text"].strip()
         if row_code != expected_co_id:
-            if row_code:
+            row_joined = " ".join(c["text"].strip() for c in cells if c["text"].strip())
+            if not row_joined:
+                continue
+            if row_code and TW_CODE.match(row_code):
                 skipped_other_company_rows += 1
+            elif _NO_DATA_ROW_RE.search(row_joined):
+                pass
+            else:
+                unrecognized_rows += 1
             continue
         if len(cells) < 7:
             return {
@@ -1246,6 +1345,21 @@ def parse_conference_list(raw: bytes, expected_co_id: str, content_type: str | N
             return {
                 "ok": False,
                 "code": "list_company_mismatch",
+                "encoding": enc,
+                "visible_text_sha256": vsha,
+                "sessions": sessions,
+                "valid_files": valid_files,
+                "invalid_files": invalid_files,
+                "unsupported_files": unsupported_files,
+                "external_file_urls": external_file_urls,
+                "invalid_rows": invalid_rows,
+                "skipped_other_company_rows": skipped_other_company_rows,
+                "company_websites": company_websites,
+            }
+        if unrecognized_rows > 0:
+            return {
+                "ok": False,
+                "code": "list_invalid_format",
                 "encoding": enc,
                 "visible_text_sha256": vsha,
                 "sessions": sessions,
@@ -2000,9 +2114,11 @@ class Fetcher:
                         row["error_detail"] = resp["error_detail"]
                     if kind == "deck_pdf":
                         self._attach_deck_date_fields(row, meta)
-                    self._record_row(receipt, receipt_path, row)
-                    if code in _BLOCKING_CODES:
-                        slot["mark_blocked"](code, url, captured_at)
+                    try:
+                        self._record_row(receipt, receipt_path, row)
+                    finally:
+                        if code in _BLOCKING_CODES:
+                            slot["mark_blocked"](code, url, captured_at)
 
                     if code in _BLOCKING_CODES:
                         return {
@@ -2083,9 +2199,11 @@ class Fetcher:
                         row["encoding"] = verified["encoding"]
                     if kind == "deck_pdf":
                         self._attach_deck_date_fields(row, meta)
-                    self._record_row(receipt, receipt_path, row)
-                    if code in _BLOCKING_CODES:
-                        slot["mark_blocked"](code, url, captured_at)
+                    try:
+                        self._record_row(receipt, receipt_path, row)
+                    finally:
+                        if code in _BLOCKING_CODES:
+                            slot["mark_blocked"](code, url, captured_at)
                     return {
                         "ok": False,
                         "halted": code in _BLOCKING_CODES,
@@ -2230,6 +2348,18 @@ class Fetcher:
         self._flush_receipt(receipt, receipt_path)
         return receipt
 
+    @staticmethod
+    def _is_conference_list_complete(parsed: dict | None) -> bool:
+        """檢查法說會列表是否可標記為續跑完成（有壞列或非英文版異常檔名時不可略過）。"""
+        if not parsed or not parsed.get("ok"):
+            return False
+        if parsed.get("invalid_rows"):
+            return False
+        return not any(
+            x.get("code") != "deck_filename_english_skipped"
+            for x in parsed.get("invalid_files", [])
+        )
+
     def fetch_batch(
         self,
         *,
@@ -2321,7 +2451,7 @@ class Fetcher:
                         rec = self.store.find_record_for_sha(list_url, done_entry["sha256"])
                         cached_ct = rec.get("content_type") if rec else None
                         reparsed = parse_conference_list(cached_bytes, code, content_type=cached_ct)
-                        if reparsed.get("ok") and not reparsed.get("invalid_rows"):
+                        if self._is_conference_list_complete(reparsed):
                             receipt["skipped_resumed"].append({"target_key": target_key, **done_entry})
                             _collect_list_parsed(reparsed)
                             self._flush_receipt(receipt, receipt_path)
@@ -2341,11 +2471,7 @@ class Fetcher:
                 if not res["ok"]:
                     failures += 1
                     continue
-                has_non_en_invalid = any(
-                    x.get("code") != "deck_filename_english_skipped"
-                    for x in (res["parsed"] or {}).get("invalid_files", [])
-                )
-                if res["parsed"] and (res["parsed"].get("invalid_rows") or has_non_en_invalid):
+                if not self._is_conference_list_complete(res["parsed"]):
                     # 有壞列或非英文版異常檔名時仍抓該列表內其他合格 PDF，但整輪必算失敗且不標記完成續跑點
                     failures += 1
                     continue
