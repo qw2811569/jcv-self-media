@@ -1228,6 +1228,30 @@ class RkReviewRound3Tests(unittest.TestCase):
         self.assertIn("圖片辨識：-200", out)
         self.assertIn("圖片辨識：-1000", out)
 
+    def test_number_check_keeps_signs_percent_parentheses_and_triangle_marks(self):
+        mismatches = [
+            ("YoY-5%", "YoY 5%"),
+            ("QoQ−3.2%", "QoQ+3.2%"),
+            ("(5.2%)", "5.2%"),
+            ("▲5%", "△5%"),
+            ("▼ 5%", "▽ 5%"),
+            ("▲5%", "5%"),
+            ("▲-5%", "▲+5%"),
+            ("-▲5%", "▲5%"),
+            ("▲(5.2%)", "△(5.2%)"),
+            ("5% ▲", "5% ▼"),
+        ]
+        mismatches.extend((f"{sign}200", "200") for sign in "‐‑‒—")
+        for ocr, native in mismatches:
+            with self.subTest(ocr=ocr, native=native):
+                self.assertTrue(toolbox.compare_page_numbers(ocr, native)["needs_human"])
+
+        self.assertEqual(toolbox.extract_number_tokens("2025–2026 M001"), ["2025", "2026"])
+        self.assertEqual(toolbox.extract_number_tokens("3% ▲5%"), ["3%", "▲5%"])
+        for left, right in (("(5.2%)", "-5.2%"), ("(5.2)%", "-5.2%"), ("YoY▲ 5%", "▲5%")):
+            with self.subTest(left=left, right=right):
+                self.assertFalse(toolbox.compare_page_numbers(left, right)["needs_human"])
+
     # Blocker 2
     def test_b2_index_oserror_keeps_run_summary_and_needs_human_list(self):
         import errno
@@ -1287,6 +1311,40 @@ class RkReviewRound3Tests(unittest.TestCase):
         self.assertEqual(last["total_pdfs_ingested"], 0)
         codes = [item.get("code") for item in last["needs_human"]]
         self.assertEqual(codes.count("verified_receipt_missing"), 1)
+
+        ask_args = ["--home", str(self.home), "ask", "9901", "轉", "--cutoff"]
+        rc, out, err = _run_rk(ask_args + ["2026-12-12"], pins_path=None)
+        self.assertEqual(rc, 3, out + err)
+        self.assertIn("有 1 份已驗簡報未納入索引", out)
+        self.assertNotIn("無符合此格子的簡報頁", out)
+
+        rc, out, err = _run_rk(ask_args + ["2026-11-09"], pins_path=None)
+        self.assertEqual(rc, 0, out + err)
+        self.assertNotIn("未納入索引", out)
+
+    def test_initial_ingest_writes_receipt_before_the_verified_deck(self):
+        import errno
+
+        pdf = make_synthetic_pdf(1, "RECEIPT-WRITE")
+        specs = {sha256(pdf): [{"ocr": "轉型 7", "native": "轉型 7"}]}
+        decks = {"990120261110M001.pdf": pdf}
+        write_atomic = toolbox.write_atomic
+
+        def fail_receipt_write(path, data):
+            if Path(path).parent.name == "verified-receipts":
+                raise OSError(errno.ENOSPC, "No space left on device")
+            return write_atomic(path, data)
+
+        with unittest.mock.patch.object(toolbox, "write_atomic", side_effect=fail_receipt_write):
+            rc, out, err = self._get(decks, specs)
+        self.assertEqual(rc, 2, out + err)
+        self.assertEqual(list((self.home / "verified").glob("*.json")), [])
+
+        rc, out, err = self._get(decks, specs)
+        self.assertEqual(rc, 3, out + err)
+        last = json.loads((self.home / "runs" / "last_get.json").read_text(encoding="utf-8"))
+        self.assertEqual(last["index"]["doc_count"], 1)
+        self.assertEqual(last["total_pdfs_ingested"], 1)
 
     # Major 1
     def test_m1_display_name_follows_source_tier_not_load_order(self):

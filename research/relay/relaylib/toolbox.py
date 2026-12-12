@@ -69,17 +69,25 @@ _SUSPECT_PAGE_MARKER_RE = re.compile(
     re.M,
 )
 
-# 會改變數值的記號全部保留：前導小數點（.5）、Unicode 負號（−、–）與會計括號（(1,000) 視同 -1000）。
+_MINUS_SIGNS = "-\u2212\u2010\u2011\u2012\u2013\u2014"
+_TRIANGLE_MARKS = "▲▼△▽"
+_NUMBER_PREFIX_CHARS = re.escape("(" + _TRIANGLE_MARKS + "+" + _MINUS_SIGNS)
 _NUMBER_TOKEN_RE = re.compile(
-    r"(?<![A-Za-z0-9_.])"
+    # 數字後的連字號可作為區間分隔。英文字後只接收帶記號的數字，避免把 M001 當成數值。
+    r"(?<![\d_.])"
+    rf"(?:(?<![A-Za-z])|(?=[{_NUMBER_PREFIX_CHARS}]))"
+    rf"(?:(?P<before_paren>[{_TRIANGLE_MARKS}])[ \t]*(?=\())?"
     r"(?P<paren>\()?"
-    r"(?P<sign>[+\-\u2212\u2013])?"
+    rf"(?:(?P<before_sign>[{_TRIANGLE_MARKS}])[ \t]*)?"
+    rf"(?P<sign>[+{re.escape(_MINUS_SIGNS)}])?"
+    rf"(?:(?P<after_sign>[{_TRIANGLE_MARKS}])[ \t]*)?"
     r"(?P<num>(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?|\.\d+)"
-    r"(?(paren)\))"
     r"(?P<pct>%)?"
+    r"(?(paren)\)(?(pct)|(?P<outer_pct>%)?))"
     r"(?![A-Za-z0-9_])"
+    # 若三角記號開頭還有另一個數值，保留給下一個數字讀取。
+    rf"(?:[ \t]*(?P<after_num>[{_TRIANGLE_MARKS}])(?![ \t]*[\d.{_NUMBER_PREFIX_CHARS}]))?"
 )
-_MINUS_SIGNS = ("-", "\u2212", "\u2013")
 # T2 v2 排序固定為「命中頁→相鄰頁→未命中頁」的版本；只有認得的版本才能推論截斷只截到未命中頁。
 _KNOWN_V2_RANKING = "keyword-neighbor-none/v1"
 _CJK_TOKEN_CHAR_RE = re.compile(
@@ -1332,11 +1340,11 @@ def run_get(
 
             deck_obj = ingested["deck"]
             out_name = f"{deck_obj['stock_code']}-{deck_obj['doc_date']}-{pdf_sha[:12]}.json"
-            write_atomic(dirs["verified"] / out_name, jsjson.pretty(deck_obj))
             write_atomic(
                 rk_home / _verified_receipt_relpath(deck_obj["stock_code"], deck_obj["doc_date"], pdf_sha),
                 jsjson.pretty(single_deck_receipt),
             )
+            write_atomic(dirs["verified"] / out_name, jsjson.pretty(deck_obj))
             existing_verified.append(deck_obj)
             verified_by_sha[pdf_sha] = deck_obj
             learn_company_name(rk_home, co_id, co_name, source="rk_get")
@@ -1492,8 +1500,11 @@ def _canonicalize_number_match(m: re.Match) -> str:
     num = m.group("num").replace(",", "")
     if num.startswith("."):
         num = "0" + num
-    negative = bool(m.group("paren")) or (m.group("sign") in _MINUS_SIGNS)
-    return ("-" if negative else "") + num + (m.group("pct") or "")
+    sign = m.group("sign")
+    negative = bool(m.group("paren")) or (sign is not None and sign in _MINUS_SIGNS)
+    percent = m.group("pct") or m.group("outer_pct") or ""
+    marks = "".join(m.group(name) or "" for name in ("before_paren", "before_sign", "after_sign", "after_num"))
+    return marks + ("-" if negative else "") + num + percent
 
 
 def extract_number_tokens(text: str) -> list[str]:
@@ -1891,6 +1902,10 @@ def run_ask(
         hits = raw_hits
 
     doc_id_map = index_meta.get("doc_id_map") or {}
+    unindexed_decks = 0
+    if mode == "verified_manifest":
+        indexed_doc_ids = set(doc_id_map.values())
+        unindexed_decks = sum(d["doc_id"] not in indexed_doc_ids for d in visible_decks)
     pdftext_cache: dict[str, dict | None] = {}
     verified_checked: set[str] = set()
     page_blocks: list[dict] = []
@@ -1983,6 +1998,9 @@ def run_ask(
         )
     if missing_verified_pages > 0:
         extra_warnings.append(f"（注意：索引中有 {missing_verified_pages} 頁找不到對應的已驗原件 JSON，請重跑 rk get 重建索引）")
+    if unindexed_decks > 0:
+        extra_warnings.append(f"（注意：有 {unindexed_decks} 份已驗簡報未納入索引，請查 `rk get` 的待確認項目）")
+    incomplete_search = search_truncated_hits or missing_verified_pages > 0 or unindexed_decks > 0
 
     # 依預算組合一頁包：首行、財報段、每頁出處行與 rk page 提示、末尾警告與省略數量全部計入預算。
     def join_parts(parts: list[str]) -> str:
@@ -2037,15 +2055,16 @@ def run_ask(
         return "\n".join([title] + kept + [note])
 
     if not page_blocks:
-        no_hit_msg = (
-            "## 相關簡報頁\n（無符合此格子的簡報頁）"
-            if visible_decks
-            else "## 相關簡報頁\n（截止日前無已收簡報）"
-        )
+        if unindexed_decks > 0:
+            no_hit_msg = "## 相關簡報頁\n（本次未找到可列出的簡報頁）"
+        elif visible_decks:
+            no_hit_msg = "## 相關簡報頁\n（無符合此格子的簡報頁）"
+        else:
+            no_hit_msg = "## 相關簡報頁\n（截止日前無已收簡報）"
         reserve = estimate_tokens(join_parts([header_line, no_hit_msg] + extra_warnings))
         fin_part = fit_fin_section(max(0, budget - reserve))
         full_text = join_parts([header_line, fin_part, no_hit_msg] + extra_warnings)
-        nh_empty = fin_needs_human or search_truncated_hits or (missing_verified_pages > 0)
+        nh_empty = fin_needs_human or incomplete_search
         return {
             "stock_code": co_id,
             "company_name": co_name,
@@ -2060,6 +2079,7 @@ def run_ask(
             "search_truncated": search_truncated,
             "search_truncated_hits": search_truncated_hits,
             "missing_verified_pages": missing_verified_pages,
+            "unindexed_decks": unindexed_decks,
             "needs_human_pages": 0,
             "needs_human": nh_empty,
             "exit_code": EXIT_NEEDS_HUMAN if nh_empty else EXIT_OK,
@@ -2115,7 +2135,7 @@ def run_ask(
     full_text = join_parts(final_parts)
     nh_pages_included = sum(1 for b in included_blocks if b["needs_human"])
     nh_pages_total = sum(1 for b in page_blocks if b["needs_human"])
-    needs_human = fin_needs_human or (nh_pages_total > 0) or search_truncated_hits or (missing_verified_pages > 0)
+    needs_human = fin_needs_human or nh_pages_total > 0 or incomplete_search
     return {
         "stock_code": co_id,
         "company_name": co_name,
@@ -2130,6 +2150,7 @@ def run_ask(
         "search_truncated": search_truncated,
         "search_truncated_hits": search_truncated_hits,
         "missing_verified_pages": missing_verified_pages,
+        "unindexed_decks": unindexed_decks,
         "needs_human_pages": nh_pages_total,
         "needs_human_pages_included": nh_pages_included,
         "needs_human_pages_omitted": omitted_nh,
