@@ -311,6 +311,25 @@ class BrainCLI(unittest.TestCase):
         for phrase in ("status needs evidence", "relaxation requires", "sample_note", "win-rate conclusion"):
             self.assertTrue(any(phrase in issue for issue in errors), errors)
 
+    def test_claim_accepts_original_publication_flags_and_version_metadata(self):
+        stamp = {"value": None, "proof": None}
+        claims = [{
+            "schema": "brain-claim/v1", "claim_id": "podcast-0123456789ab-1",
+            "source_kind": "podcast",
+            "source_ref": {
+                "repo": "fixture", "commit": self.source_commit, "path": "fixture.json", "sha256": ZERO,
+                "publication_flags": [{"waived_gates": ["synthetic"]}, {"finalization_gap": {"fixture": True}}],
+                "published_version_count": 0, "matched_version": None,
+            },
+            "text_sha256": ZERO, "stock_codes": None, "direction": None, "horizon": None,
+            "written_at": stamp, "published_at": stamp, "imported_at": stamp,
+            "first_available_at": stamp, "time_grade": "B", "strategy_refs": [],
+        }]
+        self.data.mkdir()
+        (self.data / "claims.jsonl").write_bytes(json_bytes(claims[0]))
+        result = self.run_cli("check")
+        self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_check_uses_the_shared_directory_lock(self):
         self.imported()
         with (self.data / ".brain.lock").open("rb") as lock:

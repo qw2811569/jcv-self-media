@@ -78,8 +78,10 @@
         },
         "publication_flags": {
           "type": "array",
-          "items": {"type": "string"}
+          "items": {"type": ["object", "string"], "minProperties": 1}
         },
+        "published_version_count": {"type": "integer", "minimum": 0},
+        "matched_version": {"type": ["string", "null"], "minLength": 1},
         "release_id": {
           "type": [
             "string",
