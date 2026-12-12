@@ -382,7 +382,9 @@ class RkToolboxTests(unittest.TestCase):
             self.assertEqual(len(pdf_blobs), 1)
             self.assertEqual(len(verified_files), 1)
 
-            # rk ask 預設今天截止日、第一行必印截止日、每頁出處齊全、無判斷
+            # rk ask 預設今天截止日、第一行必印截止日、每頁出處齊全、無判斷；T2 schema=v2 亦帶入第 2 頁相鄰的第 1 頁
+            meta_now = json.loads((self.home / "index" / "rk-index-meta.json").read_text(encoding="utf-8"))
+            self.assertEqual(meta_now["mode"], "verified_manifest")
             rc_ask, ask_out, _ = _run_rk(
                 ["--home", str(self.home), "ask", "測試科", "轉"],
                 pins_path=None,
@@ -391,6 +393,7 @@ class RkToolboxTests(unittest.TestCase):
             first_line = ask_out.splitlines()[0]
             self.assertTrue(first_line.startswith("截止日："))
             self.assertIn(f"## 9901 測試科｜2026-11-10｜第 2 頁｜原件 SHA：{pdf1_sha[:12]}｜https://mopsov.twse.com.tw/nas/STR/{fn1}", ask_out)
+            self.assertIn(f"## 9901 測試科｜2026-11-10｜第 1 頁｜原件 SHA：{pdf1_sha[:12]}｜https://mopsov.twse.com.tw/nas/STR/{fn1}", ask_out)
             self.assertIn("2026Q2", ask_out)
             self.assertIn("2026Q3", ask_out)
             self.assertNotIn("支持", ask_out)
@@ -706,7 +709,7 @@ class RkToolboxTests(unittest.TestCase):
         self.assertNotIn("未來十二月簡報", out_full)
         self.assertNotIn("2026Q4", out_full)
 
-    def test_post_t2_verified_list_search_seam_and_restated_financials(self):
+    def test_pre_t2_legacy_md_mirror_seam_and_restated_financials(self):
         self._company_map_file({"2882": {"name": "合成金", "company_type": "financial_holding"}})
         pdf1 = make_synthetic_pdf(1, "FH")
         sha1 = sha256(pdf1)
@@ -730,27 +733,26 @@ class RkToolboxTests(unittest.TestCase):
                 return 200, "text/html; charset=utf-8", fin_q2 if qs["SSEASON"][0] == "2" else fin_q3
             return 404, "text/plain", b"not found"
 
-        # 模擬 T2 合併後的 search 模組：直接吃 verified 清單與 eligible_only=True
-        seen_calls: list[dict] = []
-
-        class PostT2SearchStub:
+        # 包裝真實 search，模擬 T2 合併前只收舊格式 .md 資料夾（無 verified_manifest 參數）的介面
+        class PreT2SearchAdapter:
             VALID_FIELDS = search.VALID_FIELDS
             MAX_LIMIT = search.MAX_LIMIT
 
             @staticmethod
-            def build_index_from_verified(verified_decks, *, index_dir):
-                seen_calls.append({"fn": "build_index_from_verified", "count": len(verified_decks)})
-                return {"schema": "relay-search-build/v1", "index": {"index_sha256": "a" * 64, "corpus_sha256": "b" * 64, "doc_count": len(verified_decks), "page_count": sum(d["page_count"] for d in verified_decks)}}
+            def build_index(corpus_dir, index_dir=search.DEFAULT_INDEX_DIR):
+                return search.build_index(corpus_dir, index_dir=index_dir)
 
             @staticmethod
-            def search(index_dir, corpus, *, stock_code, field, cutoff, limit, eligible_only):
-                seen_calls.append({"fn": "search", "is_list": isinstance(corpus, list), "eligible_only": eligible_only})
-                hits = []
-                for d in corpus:
-                    if d["stock_code"] == stock_code and d["doc_date"] <= cutoff and (not eligible_only or d["eligible"]):
-                        for p in d["pages"]:
-                            hits.append({"doc_id": d["doc_id"], "page_number": p["page_number"], "score": 1.0})
-                return {"schema": "relay-search/v1", "status": "ok" if hits else "no_match", "results": hits}
+            def search(index_dir, corpus_dir, *, stock_code, field, cutoff, limit=10, eligible_only=False):
+                return search.search(
+                    index_dir,
+                    corpus_dir,
+                    stock_code=stock_code,
+                    field=field,
+                    cutoff=cutoff,
+                    limit=limit,
+                    eligible_only=eligible_only,
+                )
 
         runner = make_pdftext_runner({sha1: [{"ocr": "金控新產品轉型策略", "native": "金控新產品轉型策略"}]})
         with FakeMopsServer(handle) as srv:
@@ -759,7 +761,7 @@ class RkToolboxTests(unittest.TestCase):
                 ["--home", str(self.home), "get", "2882"],
                 fetcher_factory=ff,
                 pdftext_runner=runner,
-                search_mod=PostT2SearchStub,
+                search_mod=PreT2SearchAdapter,
                 pins_path=None,
                 today=FIXED_TODAY,
                 ledger_dir=self.ledger,
@@ -767,14 +769,21 @@ class RkToolboxTests(unittest.TestCase):
             )
             self.assertEqual(rc, 3)
 
+        meta = json.loads((self.home / "index" / "rk-index-meta.json").read_text(encoding="utf-8"))
+        self.assertEqual(meta["mode"], "legacy_md_mirror")
+        md_files = list((self.home / "decks-md").glob("*.md"))
+        self.assertEqual(len(md_files), 1)
+        md_txt = md_files[0].read_text(encoding="utf-8")
+        self.assertIn(sha1, md_txt)
+        self.assertIn(f"https://mopsov.twse.com.tw/nas/STR/{fn1}", md_txt)
+
         rc_ask, out_ask, _ = _run_rk(
             ["--home", str(self.home), "ask", "2882", "轉"],
-            search_mod=PostT2SearchStub,
+            search_mod=PreT2SearchAdapter,
             pins_path=None,
         )
         self.assertEqual(rc_ask, 0, out_ask)
-        self.assertIn({"fn": "build_index_from_verified", "count": 1}, seen_calls)
-        self.assertIn({"fn": "search", "is_list": True, "eligible_only": True}, seen_calls)
+        self.assertIn(f"原件 SHA：{sha1[:12]}", out_ask)
         self.assertIn("淨收益（2026Q3）", out_ask)
         self.assertIn("本期淨利（2026Q3）", out_ask)
 

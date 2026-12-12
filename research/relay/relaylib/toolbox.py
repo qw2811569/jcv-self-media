@@ -226,6 +226,7 @@ def ensure_rk_layout(home: Path) -> dict[str, Path]:
         "pdftext": safe_dir(root / "pdftext"),
         "pdftext_cache": safe_dir(root / "pdftext-cache"),
         "verified": safe_dir(root / "verified"),
+        "verified_receipts": safe_dir(root / "verified-receipts"),
         "decks_md": safe_dir(root / "decks-md"),
         "index": safe_dir(root / "index"),
         "financials": safe_dir(root / "financials"),
@@ -811,18 +812,33 @@ def load_verified_decks(home: Path) -> list[dict]:
     return out
 
 
-def _supports_verified_index(search_mod) -> bool:
-    if hasattr(search_mod, "build_index_from_verified"):
-        return True
+def _supports_verified_index(search_mod) -> str | None:
+    """回傳支援的已驗清單模式：`'verified_manifest'`（T2 正式版）、`'verified_list'` 或 `None`（舊 `.md` 替身）。"""
     try:
         sig = inspect.signature(search_mod.build_index)
-        return "verified_decks" in sig.parameters
+        if "verified_manifest" in sig.parameters:
+            return "verified_manifest"
+        if "verified_decks" in sig.parameters:
+            return "verified_list"
     except (TypeError, ValueError):
-        return False
+        pass
+    if hasattr(search_mod, "build_index_from_verified"):
+        return "verified_list"
+    return None
+
+
+def _verified_receipt_relpath(stock_code: str, doc_date: str, orig_sha: str) -> str:
+    return f"verified-receipts/{stock_code}-{doc_date}-{orig_sha[:12]}.receipt.json"
+
+
+def _clear_legacy_md_dir(decks_md_dir: Path) -> None:
+    for existing in list(decks_md_dir.iterdir()):
+        if existing.is_symlink() or existing.is_file():
+            existing.unlink()
 
 
 def rebuild_search_index(home: Path, *, search_mod=search) -> dict:
-    """依 T2 是否已合併自動選擇直接給已驗清單或轉存舊格式 `.md` 建索引。"""
+    """依 T2 是否已合併自動選擇直接給已驗清單（`verified_manifest`）或轉存舊格式 `.md` 建索引。"""
     dirs = ensure_rk_layout(home)
     verified = load_verified_decks(home)
     verified_sorted = sorted(
@@ -838,8 +854,50 @@ def rebuild_search_index(home: Path, *, search_mod=search) -> dict:
     warnings: list[dict] = []
     doc_id_map: dict[str, str] = {}
     verified_by_id = {d["doc_id"]: d for d in verified_sorted}
+    verified_mode = _supports_verified_index(search_mod)
 
-    if _supports_verified_index(search_mod):
+    if verified_mode == "verified_manifest":
+        mode = "verified_manifest"
+        _clear_legacy_md_dir(dirs["decks_md"])
+        manifest_entries: list[dict] = []
+        for d in verified_sorted:
+            orig_sha = d["original_sha256"]
+            fr_rel = _verified_receipt_relpath(d["stock_code"], d["doc_date"], orig_sha)
+            if not (home / fr_rel).is_file():
+                warnings.append(
+                    {
+                        "code": "verified_receipt_missing",
+                        "doc_id": d["doc_id"],
+                        "path": fr_rel,
+                    }
+                )
+                continue
+            manifest_entries.append(
+                {
+                    "pdf_path": f"fetch/blobs/{orig_sha}.pdf",
+                    "pdftext_path": f"pdftext/{orig_sha}.pdftext.json",
+                    "fetch_receipt_path": fr_rel,
+                    "stock_code": d["stock_code"],
+                    "company_name": d["company_name"],
+                    "doc_date": d["doc_date"],
+                }
+            )
+            doc_id_map[f"verified:{d['doc_id']}"] = d["doc_id"]
+
+        manifest_path = home / "verified-manifest.json"
+        manifest_payload = {
+            "schema": getattr(search_mod, "VERIFIED_MANIFEST_SCHEMA", "relay-verified-manifest/v1"),
+            "entries": manifest_entries,
+        }
+        write_atomic(manifest_path, jsjson.pretty(manifest_payload))
+        built = search_mod.build_index(
+            dirs["decks_md"],
+            index_dir=dirs["index"],
+            verified_manifest=manifest_path,
+        )
+        for rej in (built.get("verified_intake") or {}).get("rejected") or ():
+            warnings.append({"code": "verified_index_rejected", **rej})
+    elif verified_mode == "verified_list":
         mode = "verified_list"
         if hasattr(search_mod, "build_index_from_verified"):
             built = search_mod.build_index_from_verified(verified_sorted, index_dir=dirs["index"])
@@ -866,10 +924,7 @@ def rebuild_search_index(home: Path, *, search_mod=search) -> dict:
                 )
             chosen_by_fn[fn] = d
 
-        # 清空舊 `.md` 再重寫，確保刪掉重建與刪除過期簡報一致。
-        for existing in list(dirs["decks_md"].iterdir()):
-            if existing.is_symlink() or existing.is_file():
-                existing.unlink()
+        _clear_legacy_md_dir(dirs["decks_md"])
 
         for fn, d in sorted(chosen_by_fn.items()):
             md_text = format_verified_as_legacy_md(d)
@@ -1197,6 +1252,10 @@ def run_get(
             deck_obj = ingested["deck"]
             out_name = f"{deck_obj['stock_code']}-{deck_obj['doc_date']}-{pdf_sha[:12]}.json"
             write_atomic(dirs["verified"] / out_name, jsjson.pretty(deck_obj))
+            write_atomic(
+                rk_home / _verified_receipt_relpath(deck_obj["stock_code"], deck_obj["doc_date"], pdf_sha),
+                jsjson.pretty(single_deck_receipt),
+            )
             existing_verified.append(deck_obj)
             verified_by_sha[pdf_sha] = deck_obj
             learn_company_name(rk_home, co_id, co_name, source="rk_get")
@@ -1690,17 +1749,29 @@ def run_ask(
 
     mode = index_meta.get("mode", "legacy_md_mirror")
     corpus_arg = verified_all if mode == "verified_list" else (rk_home / "decks-md")
-    eligible_only = mode == "verified_list"
-    search_res = search_mod.search(
-        rk_home / "index",
-        corpus_arg,
-        stock_code=co_id,
-        field=field,
-        cutoff=eff_cutoff,
-        limit=search.MAX_LIMIT,
-        eligible_only=eligible_only,
-    )
-    hits = search_res.get("results") or []
+    eligible_only = mode in ("verified_manifest", "verified_list")
+    search_kwargs: dict = {
+        "stock_code": co_id,
+        "field": field,
+        "cutoff": eff_cutoff,
+        "limit": search.MAX_LIMIT,
+        "eligible_only": eligible_only,
+    }
+    try:
+        if mode == "verified_manifest" and "schema" in inspect.signature(search_mod.search).parameters:
+            search_kwargs["schema"] = "v2"
+    except (TypeError, ValueError):
+        pass
+
+    search_res = search_mod.search(rk_home / "index", corpus_arg, **search_kwargs)
+    raw_hits = search_res.get("results") or []
+    if mode == "verified_manifest" and search_kwargs.get("schema") == "v2":
+        if search_res.get("status") != "ok":
+            hits = []
+        else:
+            hits = [h for h in raw_hits if h.get("match_type") in ("keyword", "neighbor")]
+    else:
+        hits = raw_hits
 
     doc_id_map = index_meta.get("doc_id_map") or {}
     pdftext_cache: dict[str, dict | None] = {}
@@ -1714,32 +1785,50 @@ def run_ask(
             continue
 
         orig_sha = v_deck["original_sha256"]
-        if v_doc_id not in verified_checked:
-            blob_pdf = rk_home / "fetch" / "blobs" / f"{orig_sha}.pdf"
-            orig_check = deck.verify_deck_original(v_deck, blob_pdf)
-            if not orig_check.get("ok") or not orig_check.get("original_intact"):
-                raise RkError("verified_original_tampered", f"{v_doc_id}:{','.join(orig_check.get('codes') or ())}")
-            verified_checked.add(v_doc_id)
-
         pnum = int(hit["page_number"])
-        v_page = next((p for p in v_deck["pages"] if p["page_number"] == pnum), None)
-        if v_page is None:
-            continue
-
-        if orig_sha not in pdftext_cache:
-            pdftext_cache[orig_sha] = _load_pdftext_for_sha(rk_home, orig_sha)
-        pt_doc = pdftext_cache[orig_sha]
-        if pt_doc is None:
-            check_res = {"needs_human": True, "reason": "no_pdftext", "mismatches": []}
+        if mode == "verified_manifest" and hasattr(search_mod, "read_page"):
+            page_data = search_mod.read_page(
+                rk_home / "index",
+                rk_home / "decks-md",
+                doc_id=hit["doc_id"],
+                page_number=pnum,
+                cutoff=eff_cutoff,
+                eligible_only=True,
+            )
+            page_body = page_data["page_text"]
+            tl_info = page_data.get("pdf_text_layer")
+            if isinstance(tl_info, dict):
+                tl_text = (tl_info.get("text") or "") if tl_info.get("available") else ""
+                check_res = compare_page_numbers(page_body, tl_text)
+            else:
+                check_res = {"needs_human": True, "reason": "no_pdftext", "mismatches": []}
         else:
-            pt_page = next((p for p in pt_doc["pages"] if p["page_number"] == pnum), None)
-            if pt_page is None:
+            if v_doc_id not in verified_checked:
+                blob_pdf = rk_home / "fetch" / "blobs" / f"{orig_sha}.pdf"
+                orig_check = deck.verify_deck_original(v_deck, blob_pdf)
+                if not orig_check.get("ok") or not orig_check.get("original_intact"):
+                    raise RkError("verified_original_tampered", f"{v_doc_id}:{','.join(orig_check.get('codes') or ())}")
+                verified_checked.add(v_doc_id)
+
+            v_page = next((p for p in v_deck["pages"] if p["page_number"] == pnum), None)
+            if v_page is None:
+                continue
+            page_body = v_page["page_text"]
+
+            if orig_sha not in pdftext_cache:
+                pdftext_cache[orig_sha] = _load_pdftext_for_sha(rk_home, orig_sha)
+            pt_doc = pdftext_cache[orig_sha]
+            if pt_doc is None:
                 check_res = {"needs_human": True, "reason": "no_pdftext", "mismatches": []}
             else:
-                check_res = compare_page_numbers(
-                    (pt_page.get("image_ocr") or {}).get("text", ""),
-                    (pt_page.get("text_layer") or {}).get("text", ""),
-                )
+                pt_page = next((p for p in pt_doc["pages"] if p["page_number"] == pnum), None)
+                if pt_page is None:
+                    check_res = {"needs_human": True, "reason": "no_pdftext", "mismatches": []}
+                else:
+                    check_res = compare_page_numbers(
+                        (pt_page.get("image_ocr") or {}).get("text", ""),
+                        (pt_page.get("text_layer") or {}).get("text", ""),
+                    )
 
         page_header = (
             f"## {co_id} {v_deck['company_name']}｜{v_deck['doc_date']}｜"
@@ -1754,7 +1843,7 @@ def run_ask(
                 "original_sha256": orig_sha,
                 "source_url": v_deck["source_url"],
                 "header": page_header,
-                "body": v_page["page_text"],
+                "body": page_body,
                 "footer_lines": footer_lines,
                 "needs_human": bool(check_res.get("needs_human")),
                 "check_reason": check_res.get("reason"),

@@ -19,7 +19,9 @@ $RK_HOME/
   pdftext/                # 4b 取字快取 <sha256>.pdftext.json（relay-pdftext/v1）
   pdftext-cache/          # macOS Swift 編譯快取（pdftext 與 rk-render-page）
   verified/               # 4d 已驗過原件簡報 <代號>-<日期>-<sha12>.json（relay-deck/v2）
-  decks-md/               # T2 合併前給 search.py 建索引用之舊格式文字檔（檔頭保留原件 SHA 與網址）
+  verified-receipts/      # 供 T2 verified-manifest 驗證之單列 4a 收據
+  verified-manifest.json  # T2 search.build_index 用的驗過原件清單（relay-verified-manifest/v1）
+  decks-md/               # 舊格式相容目錄（僅未支援 verified_manifest 之舊版 search 使用）
   index/                  # search.py SQLite FTS5 索引與 rk-index-meta.json
   financials/<代號>/      # 4c 單季財報抽取結果 <期別>-<raw_sha12>.json
   pages/                  # rk page 轉出之單頁 PNG
@@ -70,7 +72,9 @@ $RK_HOME/
 
 1. **收件公司名稱**：4a 抓檔收據不含中文公司名，由 `rk` 從對照表或簡報檔名帶入 `deck.ingest_verified`。
 2. **財報收據單列**：T3 合併前 `extract_financial_receipt_row` 會從整份 `relay-fetch/v1` 收據中挑出對應 `url` 與 `sha256` 的單一列傳給 `financials.extract_report`。
-3. **檢索索引**：`rebuild_search_index` 會檢查 `search` 模組是否已支援直接收 verified 清單（`build_index_from_verified` 或 `build_index(..., verified_decks=...)`）；T2 合併前自動轉存保留原件 SHA 與網址的舊格式 `.md` 至 `decks-md/` 建索引，查詢後再映射回 `verified/` 的原件 SHA 與網址；T2 合併後自動改用直接清單模式與 `eligible_only=True`。
+3. **檢索索引**：`rebuild_search_index` 會檢查 `search.build_index` 是否支援 `verified_manifest`（T2 已合併）：
+   - 支援時採 `verified_manifest` 模式：直接把每份已驗過 PDF、4b `pdftext`、4a 單列收據與公司名稱寫進 `verified-manifest.json` 交給 `search.build_index`，並於 `rk ask` 以 `schema="v2"`（含命中頁前後相鄰頁）＋ `eligible_only=True` 檢索，再由 `search.read_page` 取回原文與 `pdf_text_layer` 核對數字。
+   - 若接舊版 `search` 模組（無 `verified_manifest` 參數），自動退回 `legacy_md_mirror` 模式（轉存保留原件 SHA 與網址的 `.md` 至 `decks-md/` 建索引），兩種路徑皆有離線測試驗證。
 
 ---
 
