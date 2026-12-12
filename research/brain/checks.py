@@ -9,6 +9,7 @@ from storage import LEDGERS, fingerprint, validate_schemas
 
 COUNT_FIELDS = ("settled_n", "hit", "miss", "void")
 WIN_RATE_FIELDS = re.compile(r"win_?rate|hit_?rate|勝率|命中率", re.I)
+# 暫定，待本人裁示（B4 第 6 題）。
 MIN_INFORMATIVE_WINDOWS = 20
 
 

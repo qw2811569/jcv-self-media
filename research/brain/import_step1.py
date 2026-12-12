@@ -368,6 +368,14 @@ def import_episode(entry, reader, manifest, strategies, program, conflicts, gaps
     if forecast is None:
         gaps.append({"kind": "forecast_contract_missing", "ep": ep})
     published_time = publication(calls, call_source.ref)
+    publication_proofs = [
+        {key: row[key] for key in ("version", "url", "published_at", "proof") if key in row}
+        for row in calls.get("published_versions", [])
+    ]
+    publication_flags = sorted({
+        row["proof"]["type"] for row in publication_proofs
+        if isinstance(row.get("proof"), dict) and isinstance(row["proof"].get("type"), str)
+    } | ({"finalization_gap"} if calls.get("finalization_gap") is not None else set()))
     recorded = calls.get("published_at")
     if recorded and published_time["proof"] is None:
         gaps.append({"kind": "published_time_unverified", "ep": ep, "recorded": recorded})
@@ -408,7 +416,7 @@ def import_episode(entry, reader, manifest, strategies, program, conflicts, gaps
                     "source": sources["forecast"], "window": forecast["window"],
                     "benchmark": forecast.get("benchmark"),
                     "contract": contract,
-                "contract_source": "step1_jsonl_shared",
+                    "contract_source": "podcast_forecast_contract",
                     "profile_snapshot": forecast.get("profile_snapshots", {}).get(issued_profile),
                 }
             if matched.get("step1_exclusions"):
@@ -437,8 +445,10 @@ def import_episode(entry, reader, manifest, strategies, program, conflicts, gaps
                 "reported_effective_profile": result.get("profile"),
                 "reported_baseline_verdict": baseline, "reported_effective_verdict": result.get("verdict"),
                 "baseline_fallback": "baseline_verdict" not in result, "post_result_ruling": result.get("post_result_ruling"),
-                "publication_flags": {
-                    "proof_types": [(row.get("proof") or {}).get("type") for row in calls.get("published_versions", [])],
+                "publication_flags": publication_flags,
+                "publication_evidence": {
+                    "published_versions": publication_proofs,
+                    "published_urls": calls.get("published_urls", []),
                     "finalization_gap": calls.get("finalization_gap"),
                 },
             },

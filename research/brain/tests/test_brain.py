@@ -162,6 +162,14 @@ class BrainCLI(unittest.TestCase):
         self.assertEqual(first["population"], {"official": 2, "shadow": 1})
         self.assertEqual((official["verdict"], official["big"]), ("hit", True))
         self.assertEqual(official["published_at"], {"value": None, "proof": None})
+        self.assertEqual(official["source_evidence"]["publication_flags"], ["local_seal"])
+        self.assertEqual(official["source_evidence"]["publication_evidence"]["published_versions"][0]["proof"],
+                         {"type": "local_seal"})
+        version = json.loads((self.data / "strategies" / "synthetic-flow.json").read_text())["versions"][0]
+        self.assertEqual(version["contract_source"], "step1_jsonl_shared")
+        issuance = version["issuance_rules"]["fake-a"]
+        self.assertEqual(issuance["contract_source"], "podcast_forecast_contract")
+        self.assertEqual(issuance["source"]["path"], "podcast/ep4/forecast-contracts.json")
         self.assertEqual(miss["verdict"], "miss")
         self.assertEqual(shadow["source_evidence"]["source_call_id"], official["call_id"])
         self.assertIsNone(shadow["strategy_version"])
