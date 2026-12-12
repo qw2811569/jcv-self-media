@@ -78,6 +78,13 @@ def build_parser() -> argparse.ArgumentParser:
     p_check.add_argument("--json", action="store_true", default=argparse.SUPPRESS, help="輸出 rk-check/v1")
     p_check.add_argument("--input", type=Path, metavar="檔案", help="rk-check-input/v1 JSON 檔名，搭配 --json")
 
+    p_diff = sub.add_parser("diff", help="唯讀比對同一家公司兩份已收簡報，只列改動")
+    p_diff.add_argument("company", metavar="公司", help="公司代號或名稱")
+    p_diff.add_argument("--from", dest="from_date", help="舊簡報日期 YYYY-MM-DD（預設前一份）")
+    p_diff.add_argument("--to", dest="to_date", help="新簡報日期 YYYY-MM-DD（預設截止日前最新一份）")
+    p_diff.add_argument("--cutoff", help="截止日 YYYY-MM-DD（含當天，預設今天）")
+    p_diff.add_argument("--budget", type=int, default=toolbox.DEFAULT_BUDGET_TOKENS, help="約略 token 上限（預設 2000）")
+
     return top
 
 
@@ -180,6 +187,19 @@ def main(
             res = toolbox.run_status(home=home, ledger_dir=ledger_dir, pins_path=pins_path)
             rendered = jsjson.pretty(res) if args.json else toolbox.format_status_report(res)
             print(rendered, end="")
+            return int(res["exit_code"])
+
+        if args.command == "diff":
+            res = toolbox.run_diff(
+                args.company,
+                home=home,
+                from_date=args.from_date,
+                to_date=args.to_date,
+                cutoff=args.cutoff,
+                budget=args.budget,
+                pins_path=pins_path,
+            )
+            print(jsjson.pretty(res) if args.json else res["text"], end="")
             return int(res["exit_code"])
 
         if args.command == "check":

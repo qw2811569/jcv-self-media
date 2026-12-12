@@ -9,8 +9,11 @@ from __future__ import annotations
 import calendar
 from collections import Counter
 import contextlib
+from dataclasses import dataclass
 import datetime as dt
+from difflib import SequenceMatcher
 import inspect
+from itertools import zip_longest
 import math
 import os
 from pathlib import Path
@@ -2643,6 +2646,301 @@ def run_find(
 # ---------------------------------------------------------------------------
 # `rk page`（macOS 限定，非 macOS 明確報錯不可略過）
 # ---------------------------------------------------------------------------
+
+# ---------------------------------------------------------------------------
+# rk diff
+# ---------------------------------------------------------------------------
+
+@dataclass(frozen=True)
+class _DiffPage:
+    number: int
+    title: str
+    lines: tuple[str, ...]
+    native: str
+    ocr: str
+    blank: bool
+
+
+def _select_diff_decks(
+    home: Path, code: str, from_date: str | None, to_date: str | None, cutoff: str,
+) -> tuple[dict, ...]:
+    by_date: dict[str, list[dict]] = {}
+    for doc in load_verified_decks(home):
+        if doc.get("stock_code") != code or doc.get("intake_source") != "verified":
+            continue
+        date = doc.get("doc_date")
+        if not is_iso_date(date):
+            raise RkError("verified_deck_corrupt")
+        if date <= cutoff:
+            by_date.setdefault(date, []).append(doc)
+
+    if not by_date:
+        return ()
+    if len(by_date) == 1:
+        only_date, candidates = next(iter(by_date.items()))
+        if len(candidates) == 1:
+            return (candidates[0],) if to_date is None or only_date <= to_date else ()
+    for date in (from_date, to_date):
+        if date is not None and date not in by_date:
+            raise RkError("deck_not_found_for_date", f"{code}:{date}")
+
+    newer = to_date or max(by_date)
+    older = from_date or max((date for date in by_date if date < newer), default=None)
+    selected = []
+    dates = (older, newer) if older is not None and older < newer else (newer,)
+    for date in dates:
+        candidates = by_date[date]
+        if len(candidates) != 1:
+            raise RkError("multiple_decks_on_date", f"{code}:{date}（該日有多份已收簡報，請改選日期）")
+        selected.append(candidates[0])
+    return tuple(selected)
+
+
+def _load_diff_pages(home: Path, document: dict) -> list[_DiffPage]:
+    original_sha = document.get("original_sha256")
+    if not isinstance(original_sha, str) or not deck.HEX64.fullmatch(original_sha):
+        raise RkError("verified_deck_corrupt")
+    original = home / "fetch" / "blobs" / f"{original_sha}.pdf"
+    checked = deck.verify_deck_original(document, original)
+    if not checked.get("ok"):
+        raise RkError("verified_original_tampered", f"{document['doc_date']}:{','.join(checked['codes'])}")
+
+    extracted = _load_pdftext_for_sha(home, original_sha)
+    if (
+        extracted is None
+        or extracted["source"]["sha256"] != original_sha
+        or extracted["source"].get("bytes") != document["verification"]["pdf_bytes"]
+        or extracted["page_count"] != document["page_count"]
+    ):
+        raise RkError("diff_pdftext_invalid", f"{document['doc_date']}:{original_sha[:12]}（缺少可核對的取字紀錄）")
+
+    pages = []
+    for cached, verified in zip(extracted["pages"], document["pages"]):
+        image = cached["image_ocr"]
+        layer = cached["text_layer"]
+        bundle = layer if verified["text_source"] == "text_layer" else image
+        if bundle["sha256"] != verified["page_text_sha256"]:
+            raise RkError("diff_pdftext_invalid", f"{document['doc_date']}:{original_sha[:12]} 第 {cached['page_number']} 頁")
+        native, ocr = layer["text"], image["text"]
+        body = native if native.strip() else ocr
+        lines = tuple(line.strip() for line in body.splitlines() if line.strip())
+        number = cached["page_number"]
+        title = deck.extract_page_title(citations.line_records(body), number)
+        pages.append(_DiffPage(number, title, lines, native, ocr, cached["page_kind"] == "blank"))
+    return pages
+
+
+def _diff_page_features(pages: list[_DiffPage]) -> list[tuple[str, set[str]]]:
+    def normalized(text: str) -> str:
+        return " ".join(unicodedata.normalize("NFKC", text).casefold().split())
+
+    titles = [normalized(page.title) for page in pages]
+    title_frequency = Counter(titles)
+    page_lines = [[normalized(line) for line in page.lines] for page in pages]
+    first_line_frequency = Counter(lines[0] for lines in page_lines if lines)
+    features = []
+    for title, lines in zip(titles, page_lines):
+        unique_title = title if title_frequency[title] == 1 and any(ch.isalpha() for ch in title) else ""
+        content = lines[1:] if lines and first_line_frequency[lines[0]] > 1 else lines
+        shingles = {
+            line[i:i + 3]
+            for line in content
+            for i in range(max(1, len(line) - 2))
+        }
+        features.append((unique_title, shingles))
+    return features
+
+
+def _align_diff_pages(
+    old_pages: list[_DiffPage], new_pages: list[_DiffPage],
+) -> list[tuple[_DiffPage | None, _DiffPage | None]]:
+    old_features = _diff_page_features(old_pages)
+    new_features = _diff_page_features(new_pages)
+    candidates = []
+    for old, (old_title, old_shingles) in zip(old_pages, old_features):
+        for new, (new_title, new_shingles) in zip(new_pages, new_features):
+            combined_size = len(old_shingles) + len(new_shingles)
+            similarity = 2 * len(old_shingles & new_shingles) / combined_size if combined_size else 0
+            if old.lines == new.lines and (old.lines or old.blank and new.blank):
+                priority = 2
+            elif old_title and old_title == new_title:
+                priority = 1
+            elif similarity >= 0.5:
+                priority = 0
+            else:
+                continue
+            candidates.append((-priority, -similarity, abs(old.number - new.number), old.number, new.number))
+
+    matches = {}
+    used_new = set()
+    for _, _, _, old_num, new_num in sorted(candidates):
+        if old_num not in matches and new_num not in used_new:
+            matches[old_num] = new_pages[new_num - 1]
+            used_new.add(new_num)
+    pairs = [(old, matches.get(old.number)) for old in old_pages]
+    pairs.extend((None, new) for new in new_pages if new.number not in used_new)
+    return pairs
+
+
+def _diff_line_changes(old_lines: tuple[str, ...], new_lines: tuple[str, ...]) -> list[str]:
+    lines = []
+    matcher = SequenceMatcher(None, old_lines, new_lines, autojunk=False)
+    for opcode, old_start, old_stop, new_start, new_stop in matcher.get_opcodes():
+        if opcode == "equal":
+            continue
+        for old, new in zip_longest(old_lines[old_start:old_stop], new_lines[new_start:new_stop]):
+            marker = "【含數字】" if _numeric_token_counts(old or "") or _numeric_token_counts(new or "") else ""
+            lines.append(f"- {marker}舊：{old or '（無）'} ｜ 新：{new or '（無）'}")
+    return lines
+
+
+def _diff_page_section(
+    code: str, name: str, older: dict, newer: dict, old: _DiffPage | None, new: _DiffPage | None,
+) -> list[tuple[str, int, int]]:
+    changes = _diff_line_changes(old.lines if old else (), new.lines if new else ())
+    kind = "新增頁" if old is None else "刪除頁" if new is None else "改動頁"
+    if not changes and (old is None or new is None):
+        changes.append("- 頁面無可列文字")
+
+    citations = []
+    number_notes = []
+    warnings = 0
+    for side, doc, page in (("舊", older, old), ("新", newer, new)):
+        sha_prefix = doc["original_sha256"][:12]
+        page_label = f"第 {page.number} 頁" if page else "無對應頁"
+        citation = f"{side} {doc['doc_date']}｜{page_label}｜SHA {sha_prefix}｜{doc['source_url']}"
+        if page and (changes or not page.native.strip()):
+            checked = compare_page_numbers(page.ocr, page.native)
+            if checked["needs_human"]:
+                warnings += 1
+                if checked["reason"] == "no_text_layer":
+                    reason = "圖片辨識" if page.ocr.strip() else "無內建文字，圖片辨識無字"
+                else:
+                    reason = "圖片辨識與內建文字數字不同"
+                citation += f" [要人看：{reason}]"
+                for pair in checked["mismatches"]:
+                    image = pair["image_ocr"] or "（無）"
+                    layer = pair["text_layer"] or "（無）"
+                    number_notes.append(f"- {side}版數字核對｜圖片辨識：{image} ｜ PDF 內建文字：{layer}")
+        citations.append(citation)
+
+    if not changes and not warnings:
+        return []
+    if not changes:
+        kind = "待確認頁"
+    header = f"\n## {code} {name}｜{kind}｜{' ／ '.join(citations)}\n"
+    entries = [(line + "\n", 1, 0) for line in changes]
+    entries.extend((line + "\n", 0, 1) for line in number_notes)
+    first_line, first_change, first_warning = entries[0] if entries else ("", 0, 0)
+    return [(header + first_line, first_change, first_warning + warnings), *entries[1:]]
+
+
+def _render_diff(
+    title: str, entries: list[tuple[str, int, int]], budget: int,
+) -> tuple[str, int, int]:
+    remaining_changes = sum(changes for _, changes, _ in entries)
+    remaining_warnings = sum(warnings for _, _, warnings in entries)
+    complete = title + "".join(chunk for chunk, _, _ in entries)
+    if estimate_tokens(complete) <= budget:
+        return complete, remaining_changes, 0
+
+    def omission(changes: int, warnings: int) -> str:
+        notes = []
+        if changes:
+            notes.append(f"還有 {changes} 處改動沒列")
+        if warnings:
+            notes.append(f"還有 {warnings} 筆待確認資訊沒列")
+        return "，".join(notes) + "，加 --budget 看更多\n" if notes else ""
+
+    output = title
+    shown = 0
+    for chunk, changes, warnings in entries:
+        candidate = output + chunk
+        footer = omission(remaining_changes - changes, remaining_warnings - warnings)
+        if estimate_tokens(candidate + footer) > budget:
+            break
+        output = candidate
+        shown += changes
+        remaining_changes -= changes
+        remaining_warnings -= warnings
+    footer = omission(remaining_changes, remaining_warnings)
+    if estimate_tokens(output + footer) > budget:
+        return footer, shown, remaining_changes
+    return output + footer, shown, remaining_changes
+
+
+def run_diff(
+    company: str,
+    *,
+    home: str | Path | None = None,
+    from_date: str | None = None,
+    to_date: str | None = None,
+    cutoff: str | None = None,
+    budget: int = DEFAULT_BUDGET_TOKENS,
+    pins_path: Path | None = DEFAULT_PINS_PATH,
+) -> dict:
+    """唯讀比較兩份已收簡報的文字，保留兩邊原頁出處。"""
+    if type(budget) is not int or budget < 1:
+        raise RkError("budget_invalid", str(budget))
+    cutoff = cutoff if cutoff is not None else taipei_now().date().isoformat()
+    for flag, date in (("--cutoff", cutoff), ("--from", from_date), ("--to", to_date)):
+        if date is not None and not is_iso_date(date):
+            raise RkError("date_invalid", f"{flag} {date}")
+        if date is not None and date > cutoff:
+            raise RkError("date_after_cutoff", f"{flag} {date} > {cutoff}")
+    if from_date is not None and to_date is not None and from_date >= to_date:
+        raise RkError("date_order_invalid", "--from 必須早於 --to")
+
+    rk_home = resolve_rk_home(home)
+    for folder in (rk_home / "verified", rk_home / "pdftext", rk_home / "fetch", rk_home / "fetch" / "blobs"):
+        if folder.is_symlink():
+            raise RkError("state_symlink", folder.name)
+    target = resolve_company(company, load_company_registry(rk_home, pins_path=pins_path))
+    code = target["stock_code"]
+    decks = _select_diff_decks(rk_home, code, from_date, to_date, cutoff)
+    name = target["company_name"] or (decks[-1]["company_name"] if decks else "")
+    title = f"截止日：{cutoff}｜公司：{code} {name}".rstrip()
+    entries = []
+    if len(decks) == 2:
+        older, newer = decks
+        title += f"｜舊：{older['doc_date']}｜新：{newer['doc_date']}\n"
+        old_pages = _load_diff_pages(rk_home, older)
+        new_pages = _load_diff_pages(rk_home, newer)
+        for old, new in _align_diff_pages(old_pages, new_pages):
+            entries.extend(_diff_page_section(code, name, older, newer, old, new))
+    else:
+        title += "\n"
+
+    if entries:
+        if not any(changes for _, changes, _ in entries):
+            title += "兩份簡報的比對文字一樣。\n"
+        text, shown, omitted = _render_diff(title, entries, budget)
+    else:
+        shown = omitted = 0
+        message = {
+            0: "比對範圍內沒有已收簡報，無從比較。",
+            1: "只收過一份，無從比較。",
+            2: "兩份簡報的比對文字一樣。",
+        }[len(decks)]
+        text = title + message + "\n"
+        if estimate_tokens(text) > budget:
+            text = message + "\n"
+    needs_human = len(decks) < 2 or any(warnings for _, _, warnings in entries)
+    return {
+        "stock_code": code,
+        "company_name": name,
+        "cutoff": cutoff,
+        "from_date": decks[0]["doc_date"] if len(decks) == 2 else None,
+        "to_date": decks[-1]["doc_date"] if decks else None,
+        "budget": budget,
+        "estimated_tokens": estimate_tokens(text),
+        "changes_included": shown,
+        "changes_omitted": omitted,
+        "needs_human": needs_human,
+        "exit_code": EXIT_NEEDS_HUMAN if needs_human else EXIT_OK,
+        "text": text,
+    }
+
 
 def render_pdf_page_png_macos(
     pdf_path: Path,
