@@ -2181,12 +2181,16 @@ class RkDiffTests(unittest.TestCase):
         self.assertEqual((rc, err), (3, ""))
         self.assertIn("沒有已收簡報", out)
         self.assertFalse(self.home.exists())
-        self._ingest([{"ocr": body, "native": body}], "2026-11-01")
+        same_pages = [{"ocr": body, "native": body}, {"ocr": "合成圖片內容", "native": ""}]
+        self._ingest(same_pages, "2026-11-01")
         self._ingest([{"ocr": body, "native": body}], "2026-11-02", code="9902")
         rc, out, err = self._diff("--cutoff", "2026-12-01")
         self.assertEqual((rc, err), (3, ""))
         self.assertIn("只收過一份，無從比較", out)
-        self._ingest([{"ocr": body, "native": body}], "2026-11-30")
+        rc, out, err = self._diff("--to", "2026-11-15", "--cutoff", "2026-12-01")
+        self.assertEqual((rc, out), (2, ""))
+        self.assertIn("deck_not_found_for_date", err)
+        self._ingest(same_pages, "2026-11-30")
         rc, out, err = self._diff("--cutoff", "2026-12-01")
         self.assertEqual((rc, err), (0, ""))
         self.assertIn("比對文字一樣", out)
@@ -2195,6 +2199,7 @@ class RkDiffTests(unittest.TestCase):
             (("--cutoff", "2026-02-30"), "date_invalid"),
             (("--to", "2026-12-02"), "date_after_cutoff"),
             (("--from", "2026-11-30", "--to", "2026-11-01"), "date_order_invalid"),
+            (("--from", "2026-11-30"), "date_order_invalid"),
             (("--from", "2026-11-03"), "deck_not_found_for_date"),
         ):
             with self.subTest(args=args):
@@ -2211,8 +2216,8 @@ class RkDiffTests(unittest.TestCase):
         old_lines = ["合成大表"] + [f"原先列值 1,000 項目甲乙丙 {i}" for i in range(total)]
         new_lines = ["合成大表"] + [f"更新列值 2,000 項目甲乙丙 {i}" for i in range(total)]
         older, newer = "\n".join(old_lines), "\n".join(new_lines)
-        self._ingest([{"ocr": older, "native": older}, {"ocr": "相同圖片頁", "native": ""}], "2026-11-01")
-        self._ingest([{"ocr": newer, "native": newer}, {"ocr": "相同圖片頁", "native": ""}], "2026-12-01")
+        self._ingest([{"ocr": older, "native": older}, {"ocr": "合成圖表\n100", "native": "合成圖表"}], "2026-11-01")
+        self._ingest([{"ocr": newer, "native": newer}, {"ocr": "合成圖表\n150", "native": "合成圖表"}], "2026-12-01")
 
         rc, out, err = self._diff("--cutoff", "2026-12-01", "--budget", "360", json_output=True)
         self.assertEqual((rc, err), (3, ""))
@@ -2223,12 +2228,39 @@ class RkDiffTests(unittest.TestCase):
         self.assertEqual(result["changes_omitted"], total - included)
         self.assertLessEqual(result["estimated_tokens"], 360)
         self.assertIn(f"還有 {total - included} 處改動沒列", result["text"])
-        self.assertIn("還有 2 筆待確認資訊沒列", result["text"])
+        self.assertIn("還有 4 筆待確認資訊沒列", result["text"])
         self.assertEqual(result["text"].count(" ｜ 新："), included)
+        rc, out, _ = self._diff("--cutoff", "2026-12-01", "--budget", "1")
+        self.assertEqual(rc, 3)
+        self.assertTrue(out.startswith("截止日：2026-12-01｜公司：9901 合成公司｜舊：2026-11-01｜新：2026-12-01\n"))
+        self.assertIn(f"還有 {total} 處改動沒列", out)
         rc, out, _ = self._diff("--cutoff", "2026-12-01", "--budget", "12000")
         self.assertEqual(rc, 3)
         self.assertIn("待確認頁", out)
-        self.assertNotIn("舊：相同圖片頁", out)
+        self.assertNotIn("舊：合成圖表", out)
+
+    def test_diff_checks_numbers_in_unchanged_native_pages_and_lists_changes_first(self):
+        def specs(chart_number, label):
+            return [
+                {"ocr": f"合成營收圖\n營收 {chart_number} 億", "native": "合成營收圖"},
+                {"ocr": f"合成標籤\n{label}", "native": f"合成標籤\n{label}"},
+            ]
+
+        self._ingest(specs(100, "舊標記"), "2026-11-01")
+        self._ingest(specs(150, "舊標記"), "2026-11-30")
+        rc, out, err = self._diff("--cutoff", "2026-11-30")
+        self.assertEqual((rc, err), (3, ""))
+        self.assertIn("待確認頁", out)
+        self.assertIn("[要人看：圖片辨識與內建文字數字不同]", out)
+        self.assertIn("舊版數字核對｜圖片辨識：100", out)
+        self.assertIn("新版數字核對｜圖片辨識：150", out)
+        self.assertNotIn("比對文字一樣", out)
+        self.assertNotIn("舊：合成營收圖", out)
+
+        self._ingest(specs(200, "新標記"), "2026-12-01")
+        rc, out, err = self._diff("--cutoff", "2026-12-01")
+        self.assertEqual((rc, err), (3, ""))
+        self.assertLess(out.index("舊：舊標記 ｜ 新：新標記"), out.index("待確認頁"))
 
     def test_diff_rejects_missing_extraction_and_tampered_original(self):
         specs = [{"ocr": "合成核對頁", "native": "合成核對頁"}]

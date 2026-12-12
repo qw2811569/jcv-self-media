@@ -2674,17 +2674,15 @@ def _select_diff_decks(
         if date <= cutoff:
             by_date.setdefault(date, []).append(doc)
 
-    if not by_date:
-        return ()
-    if len(by_date) == 1:
-        only_date, candidates = next(iter(by_date.items()))
-        if len(candidates) == 1:
-            return (candidates[0],) if to_date is None or only_date <= to_date else ()
     for date in (from_date, to_date):
         if date is not None and date not in by_date:
             raise RkError("deck_not_found_for_date", f"{code}:{date}")
+    if not by_date:
+        return ()
 
     newer = to_date or max(by_date)
+    if from_date == newer and len(by_date) > 1:
+        raise RkError("date_order_invalid", "--from 必須早於新版日期")
     older = from_date or max((date for date in by_date if date < newer), default=None)
     selected = []
     dates = (older, newer) if older is not None and older < newer else (newer,)
@@ -2801,6 +2799,8 @@ def _diff_page_section(
     kind = "新增頁" if old is None else "刪除頁" if new is None else "改動頁"
     if not changes and (old is None or new is None):
         changes.append("- 頁面無可列文字")
+    if old and new and not changes and _numeric_token_counts(old.ocr) == _numeric_token_counts(new.ocr):
+        return []
 
     citations = []
     number_notes = []
@@ -2809,7 +2809,7 @@ def _diff_page_section(
         sha_prefix = doc["original_sha256"][:12]
         page_label = f"第 {page.number} 頁" if page else "無對應頁"
         citation = f"{side} {doc['doc_date']}｜{page_label}｜SHA {sha_prefix}｜{doc['source_url']}"
-        if page and (changes or not page.native.strip()):
+        if page:
             checked = compare_page_numbers(page.ocr, page.native)
             if checked["needs_human"]:
                 warnings += 1
@@ -2863,10 +2863,7 @@ def _render_diff(
         shown += changes
         remaining_changes -= changes
         remaining_warnings -= warnings
-    footer = omission(remaining_changes, remaining_warnings)
-    if estimate_tokens(output + footer) > budget:
-        return footer, shown, remaining_changes
-    return output + footer, shown, remaining_changes
+    return output + omission(remaining_changes, remaining_warnings), shown, remaining_changes
 
 
 def run_diff(
@@ -2901,20 +2898,26 @@ def run_diff(
     name = target["company_name"] or (decks[-1]["company_name"] if decks else "")
     title = f"截止日：{cutoff}｜公司：{code} {name}".rstrip()
     entries = []
+    review_entries = []
     if len(decks) == 2:
         older, newer = decks
         title += f"｜舊：{older['doc_date']}｜新：{newer['doc_date']}\n"
         old_pages = _load_diff_pages(rk_home, older)
         new_pages = _load_diff_pages(rk_home, newer)
         for old, new in _align_diff_pages(old_pages, new_pages):
-            entries.extend(_diff_page_section(code, name, older, newer, old, new))
+            section = _diff_page_section(code, name, older, newer, old, new)
+            if section:
+                if section[0][1]:
+                    entries.extend(section)
+                else:
+                    review_entries.extend(section)
     else:
         title += "\n"
 
-    if entries:
-        if not any(changes for _, changes, _ in entries):
-            title += "兩份簡報的比對文字一樣。\n"
-        text, shown, omitted = _render_diff(title, entries, budget)
+    if entries or review_entries:
+        if not entries:
+            title += "頁面文字無改動行，圖片辨識的數字要人看。\n"
+        text, shown, omitted = _render_diff(title, entries + review_entries, budget)
     else:
         shown = omitted = 0
         message = {
@@ -2923,9 +2926,7 @@ def run_diff(
             2: "兩份簡報的比對文字一樣。",
         }[len(decks)]
         text = title + message + "\n"
-        if estimate_tokens(text) > budget:
-            text = message + "\n"
-    needs_human = len(decks) < 2 or any(warnings for _, _, warnings in entries)
+    needs_human = len(decks) < 2 or bool(review_entries) or any(warnings for _, _, warnings in entries)
     return {
         "stock_code": code,
         "company_name": name,
