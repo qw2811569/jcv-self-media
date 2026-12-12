@@ -76,7 +76,7 @@
    - 磁碟 PDF 與 `pdftext.source.filename` 僅收三種格式，其餘（如 `-v2`、全形數字）回 `deck_invalid_filename`：
      1. 命名格式 `<代號>-<公司名>-<YYYYMMDD>.pdf`
      2. MOPS 原名 `<代號><YYYYMMDD>M<三位數>.pdf`
-     3. 4a 儲存檔名 `<64位小寫hex>.pdf`（須等於實算 PDF SHA-256）
+     3. 4a 儲存檔名 `<64位小寫hex>.pdf`（須等於實算 PDF SHA-256；同一天兩個檔內容相同時用 `<sha256>.pdf` 送件會被拒，須改用官方原檔名）
 3. **重算 PDF SHA-256 與結構頁數檢查**：
    - 收件端親自重算 PDF 位元組的 SHA-256（小寫 64 字元 hex），不使用外部傳入值。
    - 純標準函式庫 `inspect_pdf_bytes` 檢查 `%PDF-` 檔頭、`%%EOF` 檔尾、`/Encrypt`（加密即拒 `deck_pdf_encrypted`），並展開傳統及 PDF 1.5+ `/ObjStm` 物件樹（單段與全檔累積解壓上限分別為 16 MB／64 MB），從 `/Root -> /Pages -> /Kids` 實際計數且核對 `/Count`，防範循環或虛報頁數。
@@ -98,7 +98,7 @@
   - `content_sha256`：整份逐頁全文決定性指紋
   - `verification`（僅 `verified` 文件附帶）：`{fetch_schema, pdftext_schema, captured_at, pdf_bytes, tool_version}`（若撞到舊批 `legacy` 指紋另附 `legacy_duplicate_matches`）
 - `search.py` 對舊／新（`legacy`／`verified`）收件行為：
-  - **建索引**：`search.build_index` 呼叫 `deck.ingest_dir`，只讀取 `relay-deck/v2` 既有欄位（見 `search.py` `doc_corpus_sha` 與 `doc_index_sha` 計算）；新增的 `intake_source`、`content_sha256`、`verification` 不改變既定索引雜湊，`12/9` 舊語料產出的 `corpus_sha256`（`ee313571...`）與 `index_sha256`（`18c9417b...`）與 `origin/main` 完全一致。
+  - **建索引**：`search.build_index` 預設呼叫 `deck.ingest_dir` 讀入舊批（維持 `12/9` 舊語料 `corpus_sha256` 與 `index_sha256` 與 `origin/main` 完全一致），若帶入 `--verified-manifest` 則逐筆重跑 `deck.ingest_verified` 讓已驗過原件進入索引並可被 `--eligible-only` 檢索（不接受外部自填 `eligible: true`，亦不降級為舊批）。
   - **查詢與讀頁**：`search` 與 `read_page` 會把 `original`、`eligible`、`text_source` 原樣帶入索引與回傳結果；未帶 `--eligible-only` 時，舊批（`original="not_on_hand"`、`eligible=False`、`text_source="unknown"`）與新版正式收件（`original="verified"`、`eligible=True`、`text_source="text_layer"`／`"image_ocr"`）皆可檢索；帶 `--eligible-only` 時僅回傳 `eligible=True` 頁面，且 `_superseded_map` 仍依截止日前該公司全部收件版本（含新舊日期）判定最新／已過期，不會誤把過期正式版當成最新。
 
 ## 8. 固定錯誤代碼表
