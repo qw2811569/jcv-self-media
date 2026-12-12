@@ -2086,5 +2086,195 @@ class RkCheckTests(unittest.TestCase):
         self.assertIn("要人看｜筆記第 3 行｜PDF 內建文字找不到含「5%」的原句", out)
 
 
+class RkDiffTests(unittest.TestCase):
+    def setUp(self):
+        holder = tempfile.TemporaryDirectory()
+        self.addCleanup(holder.cleanup)
+        self.home = Path(holder.name) / "rk-home"
+
+    def _ingest(self, specs, date, *, code="9901", tag=""):
+        from test_search import make_fetch_receipt
+
+        dirs = toolbox.ensure_rk_layout(self.home)
+        raw = make_synthetic_pdf(len(specs), tag=f"{code}-{date}-{tag}")
+        original_sha = sha256(raw)
+        blob = dirs["fetch"] / "blobs" / f"{original_sha}.pdf"
+        blob.parent.mkdir(exist_ok=True)
+        blob.write_bytes(raw)
+        extracted = pdftext.extract_pdf(blob, runner=make_pdftext_runner({original_sha: specs}))
+        text_path = dirs["pdftext"] / f"{original_sha}.pdftext.json"
+        pdftext.save_json_atomic(text_path, extracted)
+        receipt = make_fetch_receipt(raw, code=code, date=date)
+        result = deck.ingest_verified(blob, text_path, receipt, company_name="合成公司", stock_code=code, doc_date=date)
+        self.assertTrue(result["ok"], result.get("codes"))
+        doc_path = dirs["verified"] / f"{code}-{date}-{original_sha[:12]}.json"
+        doc_path.write_text(jsjson.pretty(result["deck"]), encoding="utf-8")
+        return result["deck"]
+
+    def _diff(self, *args, company="9901", json_output=False):
+        flags = ["--json"] if json_output else []
+        return _run_rk(["--home", str(self.home), *flags, "diff", company, *args], pins_path=None)
+
+    def test_diff_aligns_pages_uses_native_lines_and_reports_numeric_evidence(self):
+        common = "每月依照驗收記錄更新各區倉庫的備料與配送流程"
+        old = self._ingest([
+            {"ocr": "合成營運\n營收 ▲ 5%\n這行從未變動", "native": "合成營運\n營收 ▲ 5%\n這行從未變動"},
+            {"ocr": "舊版獨有的橘子頁", "native": "舊版獨有的橘子頁"},
+            {"ocr": f"流程草案\n{common}", "native": f"流程草案\n{common}"},
+            {"ocr": "影像章節\n舊版影像說明", "native": ""},
+        ], "2026-12-01")
+        new = self._ingest([
+            {"ocr": "新版獨有的火車頁", "native": "新版獨有的火車頁"},
+            {"ocr": "合成營運\n營收 ▲ 6%\n影像獨有雜訊", "native": "合成營運\n營收 ▼ 6%\n這行從未變動"},
+            {"ocr": "影像章節\n新版影像說明", "native": ""},
+            {"ocr": f"改名後的新流程\n{common}", "native": f"改名後的新流程\n{common}"},
+        ], "2026-12-02")
+
+        rc, out, err = self._diff("--cutoff", "2026-12-02", company="合成公司")
+        self.assertEqual((rc, err), (3, ""))
+        self.assertIn(f"舊 2026-12-01｜第 1 頁｜SHA {old['original_sha256'][:12]}｜{old['source_url']}", out)
+        self.assertIn(f"新 2026-12-02｜第 2 頁｜SHA {new['original_sha256'][:12]}｜{new['source_url']}", out)
+        self.assertIn("【含數字】舊：營收 ▲ 5% ｜ 新：營收 ▼ 6%", out)
+        self.assertIn("[要人看：圖片辨識與內建文字數字不同]", out)
+        self.assertIn("圖片辨識：▲ ｜ PDF 內建文字：", out)
+        self.assertIn("PDF 內建文字：▼", out)
+        self.assertIn("舊：流程草案 ｜ 新：改名後的新流程", out)
+        self.assertIn("舊：舊版影像說明 ｜ 新：新版影像說明", out)
+        self.assertIn("[要人看：圖片辨識]", out)
+        self.assertEqual(out.count("｜新增頁｜"), 1)
+        self.assertEqual(out.count("｜刪除頁｜"), 1)
+        self.assertNotIn("這行從未變動", out)
+        self.assertNotIn("影像獨有雜訊", out)
+        self.assertNotIn(common, out)
+
+    def test_diff_cutoff_and_exact_dates_do_not_create_an_index(self):
+        for date, content in (
+            ("2026-11-01", "秋季"),
+            ("2026-11-15", "秋末"),
+            ("2026-12-01", "冬季"),
+            ("2026-12-02", "未來"),
+        ):
+            body = f"合成圖表\n{content}說明"
+            self._ingest([{"ocr": body, "native": body}], date)
+        before = {path.relative_to(self.home): path.read_bytes() for path in self.home.rglob("*") if path.is_file()}
+        rc, out, err = self._diff("--cutoff", "2026-12-01", json_output=True)
+        self.assertEqual((rc, err), (0, ""))
+        result = json.loads(out)
+        self.assertEqual((result["from_date"], result["to_date"]), ("2026-11-15", "2026-12-01"))
+        self.assertNotIn("未來", result["text"])
+        rc, out, _ = self._diff("--from", "2026-11-01", "--to", "2026-11-15", "--cutoff", "2026-12-01")
+        self.assertEqual(rc, 0)
+        self.assertIn("舊：秋季說明 ｜ 新：秋末說明", out)
+        rc, out, _ = self._diff("--to", "2026-11-15", "--cutoff", "2026-12-01")
+        self.assertEqual(rc, 0)
+        self.assertIn("舊：秋季說明 ｜ 新：秋末說明", out)
+        rc, out, _ = self._diff("--from", "2026-11-01", "--cutoff", "2026-12-01")
+        self.assertEqual(rc, 0)
+        self.assertIn("舊：秋季說明 ｜ 新：冬季說明", out)
+        after = {path.relative_to(self.home): path.read_bytes() for path in self.home.rglob("*") if path.is_file()}
+        self.assertEqual(after, before)
+        self.assertEqual(list((self.home / "index").iterdir()), [])
+
+    def test_diff_handles_identical_text_insufficient_data_and_bad_selection(self):
+        body = "合成頁標題\n重複原文"
+        rc, out, err = self._diff("--cutoff", "2026-12-01")
+        self.assertEqual((rc, err), (3, ""))
+        self.assertIn("沒有已收簡報", out)
+        self.assertFalse(self.home.exists())
+        same_pages = [{"ocr": body, "native": body}, {"ocr": "合成圖片內容", "native": ""}]
+        self._ingest(same_pages, "2026-11-01")
+        self._ingest([{"ocr": body, "native": body}], "2026-11-02", code="9902")
+        rc, out, err = self._diff("--cutoff", "2026-12-01")
+        self.assertEqual((rc, err), (3, ""))
+        self.assertIn("只收過一份，無從比較", out)
+        rc, out, err = self._diff("--to", "2026-11-15", "--cutoff", "2026-12-01")
+        self.assertEqual((rc, out), (2, ""))
+        self.assertIn("deck_not_found_for_date", err)
+        self._ingest(same_pages, "2026-11-30")
+        rc, out, err = self._diff("--cutoff", "2026-12-01")
+        self.assertEqual((rc, err), (0, ""))
+        self.assertIn("比對文字一樣", out)
+        for args, code in (
+            (("--budget", "0"), "budget_invalid"),
+            (("--cutoff", "2026-02-30"), "date_invalid"),
+            (("--to", "2026-12-02"), "date_after_cutoff"),
+            (("--from", "2026-11-30", "--to", "2026-11-01"), "date_order_invalid"),
+            (("--from", "2026-11-30"), "date_order_invalid"),
+            (("--from", "2026-11-03"), "deck_not_found_for_date"),
+        ):
+            with self.subTest(args=args):
+                rc, out, err = self._diff("--cutoff", "2026-12-01", *args)
+                self.assertEqual((rc, out), (2, ""))
+                self.assertIn(code, err)
+        self._ingest([{"ocr": body, "native": body}], "2026-11-30", tag="other")
+        rc, out, err = self._diff("--cutoff", "2026-12-01")
+        self.assertEqual((rc, out), (2, ""))
+        self.assertIn("multiple_decks_on_date", err)
+
+    def test_diff_budget_counts_whole_rows_and_preserves_omitted_warnings(self):
+        total = 13
+        old_lines = ["合成大表"] + [f"原先列值 1,000 項目甲乙丙 {i}" for i in range(total)]
+        new_lines = ["合成大表"] + [f"更新列值 2,000 項目甲乙丙 {i}" for i in range(total)]
+        older, newer = "\n".join(old_lines), "\n".join(new_lines)
+        self._ingest([{"ocr": older, "native": older}, {"ocr": "合成圖表\n100", "native": "合成圖表"}], "2026-11-01")
+        self._ingest([{"ocr": newer, "native": newer}, {"ocr": "合成圖表\n150", "native": "合成圖表"}], "2026-12-01")
+
+        rc, out, err = self._diff("--cutoff", "2026-12-01", "--budget", "360", json_output=True)
+        self.assertEqual((rc, err), (3, ""))
+        result = json.loads(out)
+        included = result["changes_included"]
+        self.assertGreater(included, 0)
+        self.assertLess(included, total)
+        self.assertEqual(result["changes_omitted"], total - included)
+        self.assertLessEqual(result["estimated_tokens"], 360)
+        self.assertIn(f"還有 {total - included} 處改動沒列", result["text"])
+        self.assertIn("還有 4 筆待確認資訊沒列", result["text"])
+        self.assertEqual(result["text"].count(" ｜ 新："), included)
+        rc, out, _ = self._diff("--cutoff", "2026-12-01", "--budget", "1")
+        self.assertEqual(rc, 3)
+        self.assertTrue(out.startswith("截止日：2026-12-01｜公司：9901 合成公司｜舊：2026-11-01｜新：2026-12-01\n"))
+        self.assertIn(f"還有 {total} 處改動沒列", out)
+        rc, out, _ = self._diff("--cutoff", "2026-12-01", "--budget", "12000")
+        self.assertEqual(rc, 3)
+        self.assertIn("待確認頁", out)
+        self.assertNotIn("舊：合成圖表", out)
+
+    def test_diff_checks_numbers_in_unchanged_native_pages_and_lists_changes_first(self):
+        def specs(chart_number, label):
+            return [
+                {"ocr": f"合成營收圖\n營收 {chart_number} 億", "native": "合成營收圖"},
+                {"ocr": f"合成標籤\n{label}", "native": f"合成標籤\n{label}"},
+            ]
+
+        self._ingest(specs(100, "舊標記"), "2026-11-01")
+        self._ingest(specs(150, "舊標記"), "2026-11-30")
+        rc, out, err = self._diff("--cutoff", "2026-11-30")
+        self.assertEqual((rc, err), (3, ""))
+        self.assertIn("待確認頁", out)
+        self.assertIn("[要人看：圖片辨識與內建文字數字不同]", out)
+        self.assertIn("舊版數字核對｜圖片辨識：100", out)
+        self.assertIn("新版數字核對｜圖片辨識：150", out)
+        self.assertNotIn("比對文字一樣", out)
+        self.assertNotIn("舊：合成營收圖", out)
+
+        self._ingest(specs(200, "新標記"), "2026-12-01")
+        rc, out, err = self._diff("--cutoff", "2026-12-01")
+        self.assertEqual((rc, err), (3, ""))
+        self.assertLess(out.index("舊：舊標記 ｜ 新：新標記"), out.index("待確認頁"))
+
+    def test_diff_rejects_missing_extraction_and_tampered_original(self):
+        specs = [{"ocr": "合成核對頁", "native": "合成核對頁"}]
+        old = self._ingest(specs, "2026-11-01")
+        new = self._ingest(specs, "2026-12-01")
+        (self.home / "pdftext" / f"{new['original_sha256']}.pdftext.json").unlink()
+        rc, out, err = self._diff("--cutoff", "2026-12-01")
+        self.assertEqual((rc, out), (2, ""))
+        self.assertIn("diff_pdftext_invalid", err)
+        (self.home / "fetch" / "blobs" / f"{old['original_sha256']}.pdf").write_bytes(b"synthetic tamper")
+        rc, out, err = self._diff("--cutoff", "2026-12-01")
+        self.assertEqual((rc, out), (2, ""))
+        self.assertIn("verified_original_tampered", err)
+
+
 if __name__ == "__main__":
     unittest.main()
