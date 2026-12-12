@@ -1215,42 +1215,51 @@ class RkReviewRound3Tests(unittest.TestCase):
 
     # Blocker 1
     def test_b1_number_check_keeps_leading_decimal_unicode_minus_and_parentheses(self):
-        for ocr, native in ((".5%", "5%"), ("−200", "200"), ("(1,000)", "1,000"), ("–3.2", "3.2")):
-            self.assertTrue(toolbox.compare_page_numbers(ocr, native)["needs_human"], (ocr, native))
-        self.assertFalse(toolbox.compare_page_numbers("(1,000)", "-1,000")["needs_human"])
-        self.assertFalse(toolbox.compare_page_numbers("毛利率 .5%", "毛利率 0.5%")["needs_human"])
-
         self._one_deck([{"ocr": "轉型 毛利率 .5% 虧損 −200 費用 (1,000)", "native": "轉型 毛利率 5% 虧損 200 費用 1,000"}])
         rc, out, _ = _run_rk(["--home", str(self.home), "ask", "9901", "轉", "--cutoff", "2026-12-12"], pins_path=None)
         self.assertEqual(rc, 3, out)
         self.assertIn("圖片辨識與 PDF 內建文字數字對不上", out)
-        self.assertIn("圖片辨識：0.5%", out)
-        self.assertIn("圖片辨識：-200", out)
-        self.assertIn("圖片辨識：-1000", out)
+        self.assertIn("圖片辨識：.5%", out)
+        self.assertIn("圖片辨識：−200 ｜ PDF 內建文字：200", out)
+        self.assertIn("圖片辨識：(1,000) ｜ PDF 內建文字：1,000", out)
 
-    def test_number_check_keeps_signs_percent_parentheses_and_triangle_marks(self):
+    def test_number_check_compares_whole_tokens(self):
         mismatches = [
-            ("YoY-5%", "YoY 5%"),
-            ("QoQ−3.2%", "QoQ+3.2%"),
-            ("(5.2%)", "5.2%"),
-            ("▲5%", "△5%"),
-            ("▼ 5%", "▽ 5%"),
-            ("▲5%", "5%"),
-            ("▲-5%", "▲+5%"),
-            ("-▲5%", "▲5%"),
-            ("▲(5.2%)", "△(5.2%)"),
-            ("5% ▲", "5% ▼"),
+            ("3.5bn", "3.8bn"),
+            ("▲1.2ppt", "▲1.5ppt"),
+            ("120bps", "150bps"),
+            ("1.2x", "1.7x"),
+            ("1,234▲5%", "1,234△5%"),
+            ("1,234(5.2%)", "1,234 5.2%"),
+            ("FY-2026", "FY2026"),
+            ("- 5%", "5%"),
+            ("(1,000)", "-1,000"),
+            (".5%", "0.5%"),
+            ("4,476", "4476"),
+            ("營收年增12%", "營業年增12%"),
+            ("12% 12%", "12%"),
         ]
-        mismatches.extend((f"{sign}200", "200") for sign in "‐‑‒—")
         for ocr, native in mismatches:
             with self.subTest(ocr=ocr, native=native):
-                self.assertTrue(toolbox.compare_page_numbers(ocr, native)["needs_human"])
+                result = toolbox.compare_page_numbers(ocr, native)
+                self.assertTrue(result["needs_human"])
+                self.assertEqual(result["reason"], "number_mismatch")
 
-        self.assertEqual(toolbox.extract_number_tokens("2025–2026 M001"), ["2025", "2026"])
-        self.assertEqual(toolbox.extract_number_tokens("3% ▲5%"), ["3%", "▲5%"])
-        for left, right in (("(5.2%)", "-5.2%"), ("(5.2)%", "-5.2%"), ("YoY▲ 5%", "▲5%")):
-            with self.subTest(left=left, right=right):
-                self.assertFalse(toolbox.compare_page_numbers(left, right)["needs_human"])
+        matches = [
+            ("營收 3.5bn", "營收 3.5bn"),
+            ("營收 3.5bn", "營收\n  3.5bn"),
+            ("營收 3.5bn", "營业 3.5bn"),
+            ("１２％", "12%"),
+            ("‑ 5%", "‐ 5%"),
+            ("2026Q3 12%", "12% 2026Q3"),
+        ]
+        for ocr, native in matches:
+            with self.subTest(ocr=ocr, native=native):
+                self.assertFalse(toolbox.compare_page_numbers(ocr, native)["needs_human"])
+
+        result = toolbox.compare_page_numbers("1,234▲5%", "1,234△5%")
+        self.assertEqual(result["mismatches"], [{"image_ocr": "1,234▲5%", "text_layer": "1,234△5%"}])
+        self.assertEqual(toolbox.compare_page_numbers("3.5bn", " \n")["reason"], "no_text_layer")
 
     # Blocker 2
     def test_b2_index_oserror_keeps_run_summary_and_needs_human_list(self):
@@ -1345,6 +1354,48 @@ class RkReviewRound3Tests(unittest.TestCase):
         last = json.loads((self.home / "runs" / "last_get.json").read_text(encoding="utf-8"))
         self.assertEqual(last["index"]["doc_count"], 1)
         self.assertEqual(last["total_pdfs_ingested"], 1)
+
+    def test_ask_warns_for_deck_rejected_by_verified_index(self):
+        accepted_pdf = make_synthetic_pdf(1, "INDEX-ACCEPTED")
+        rejected_pdf = make_synthetic_pdf(1, "INDEX-REJECTED")
+        rejected_sha = sha256(rejected_pdf)
+        specs = {
+            sha256(accepted_pdf): [{"ocr": "轉型 7", "native": "轉型 7"}],
+            rejected_sha: [{"ocr": "轉型 8", "native": "轉型 8"}],
+        }
+        decks = {"990120261109M001.pdf": accepted_pdf, "990120261110M001.pdf": rejected_pdf}
+        rc, out, err = self._get(decks, specs)
+        self.assertEqual(rc, 3, out + err)
+
+        pdftext_file = self.home / "pdftext" / f"{rejected_sha}.pdftext.json"
+        pdftext_file.write_text("{", encoding="utf-8")
+        index = toolbox.rebuild_search_index(self.home)
+        self.assertEqual(index["meta"]["doc_count"], 1)
+        self.assertEqual(index["warnings"][0]["entry_index"], 1)
+        self.assertEqual(index["warnings"][0]["code"], "verified_index_rejected")
+        rejected_doc_id = next(
+            doc_id for doc_id, metadata in index["meta"]["verified_index"].items()
+            if metadata["original_sha256"] == rejected_sha
+        )
+
+        ask_args = ["--home", str(self.home), "ask", "9901", "轉", "--cutoff"]
+        rc, out, err = _run_rk(ask_args + ["2026-12-12"], pins_path=None)
+        self.assertEqual(rc, 3, out + err)
+        self.assertIn("有 1 份已驗簡報未納入索引", out)
+        self.assertIn("轉型 7", out)
+        self.assertNotIn(rejected_doc_id, index["meta"]["doc_id_map"].values())
+
+        rc, out, err = _run_rk(ask_args + ["2026-11-09"], pins_path=None)
+        self.assertEqual(rc, 0, out + err)
+        self.assertNotIn("未納入索引", out)
+
+        # 舊版索引的映射仍包含拒收紀錄。用原有警告辨認缺件即可，不必先重建。
+        index["meta"]["doc_id_map"][f"verified:{rejected_doc_id}"] = rejected_doc_id
+        meta_path = self.home / "index" / "rk-index-meta.json"
+        meta_path.write_text(jsjson.pretty(index["meta"]), encoding="utf-8")
+        rc, out, err = _run_rk(ask_args + ["2026-12-12"], pins_path=None)
+        self.assertEqual(rc, 3, out + err)
+        self.assertIn("有 1 份已驗簡報未納入索引", out)
 
     # Major 1
     def test_m1_display_name_follows_source_tier_not_load_order(self):

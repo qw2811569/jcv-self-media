@@ -69,25 +69,7 @@ _SUSPECT_PAGE_MARKER_RE = re.compile(
     re.M,
 )
 
-_MINUS_SIGNS = "-\u2212\u2010\u2011\u2012\u2013\u2014"
-_TRIANGLE_MARKS = "▲▼△▽"
-_NUMBER_PREFIX_CHARS = re.escape("(" + _TRIANGLE_MARKS + "+" + _MINUS_SIGNS)
-_NUMBER_TOKEN_RE = re.compile(
-    # 數字後的連字號可作為區間分隔。英文字後只接收帶記號的數字，避免把 M001 當成數值。
-    r"(?<![\d_.])"
-    rf"(?:(?<![A-Za-z])|(?=[{_NUMBER_PREFIX_CHARS}]))"
-    rf"(?:(?P<before_paren>[{_TRIANGLE_MARKS}])[ \t]*(?=\())?"
-    r"(?P<paren>\()?"
-    rf"(?:(?P<before_sign>[{_TRIANGLE_MARKS}])[ \t]*)?"
-    rf"(?P<sign>[+{re.escape(_MINUS_SIGNS)}])?"
-    rf"(?:(?P<after_sign>[{_TRIANGLE_MARKS}])[ \t]*)?"
-    r"(?P<num>(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?|\.\d+)"
-    r"(?P<pct>%)?"
-    r"(?(paren)\)(?(pct)|(?P<outer_pct>%)?))"
-    r"(?![A-Za-z0-9_])"
-    # 若三角記號開頭還有另一個數值，保留給下一個數字讀取。
-    rf"(?:[ \t]*(?P<after_num>[{_TRIANGLE_MARKS}])(?![ \t]*[\d.{_NUMBER_PREFIX_CHARS}]))?"
-)
+_NUMBER_MARKS = frozenset(unicodedata.normalize("NFKC", "+-−‐‑‒–—▲▼△▽()"))
 # T2 v2 排序固定為「命中頁→相鄰頁→未命中頁」的版本；只有認得的版本才能推論截斷只截到未命中頁。
 _KNOWN_V2_RANKING = "keyword-neighbor-none/v1"
 _CJK_TOKEN_CHAR_RE = re.compile(
@@ -930,6 +912,7 @@ def rebuild_search_index(home: Path, *, search_mod=search) -> dict:
         mode = "verified_manifest"
         _clear_legacy_md_dir(dirs["decks_md"])
         manifest_entries: list[dict] = []
+        manifest_doc_ids: list[str] = []
         for d in verified_sorted:
             orig_sha = d["original_sha256"]
             fr_rel = _verified_receipt_relpath(d["stock_code"], d["doc_date"], orig_sha)
@@ -952,7 +935,7 @@ def rebuild_search_index(home: Path, *, search_mod=search) -> dict:
                     "doc_date": d["doc_date"],
                 }
             )
-            doc_id_map[f"verified:{d['doc_id']}"] = d["doc_id"]
+            manifest_doc_ids.append(d["doc_id"])
 
         manifest_path = home / "verified-manifest.json"
         manifest_payload = {
@@ -977,7 +960,14 @@ def rebuild_search_index(home: Path, *, search_mod=search) -> dict:
                 else:
                     write_atomic(manifest_path, old_manifest)
             raise
-        for rej in (built.get("verified_intake") or {}).get("rejected") or ():
+        rejected_entries = (built.get("verified_intake") or {}).get("rejected") or ()
+        rejected_indices = {rej.get("entry_index") for rej in rejected_entries}
+        doc_id_map = {
+            f"verified:{doc_id}": doc_id
+            for idx, doc_id in enumerate(manifest_doc_ids)
+            if idx not in rejected_indices
+        }
+        for rej in rejected_entries:
             warnings.append({"code": "verified_index_rejected", **rej})
     elif verified_mode == "verified_list":
         mode = "verified_list"
@@ -1495,21 +1485,12 @@ def run_get(
 # 數字核對與 token 估算
 # ---------------------------------------------------------------------------
 
-def _canonicalize_number_match(m: re.Match) -> str:
-    # 只去掉千分位逗號；小數點 `.`、負號與百分比 `%` 嚴格保留（4.476 != 4,476、.5 != 5、−200 != 200）
-    num = m.group("num").replace(",", "")
-    if num.startswith("."):
-        num = "0" + num
-    sign = m.group("sign")
-    negative = bool(m.group("paren")) or (sign is not None and sign in _MINUS_SIGNS)
-    percent = m.group("pct") or m.group("outer_pct") or ""
-    marks = "".join(m.group(name) or "" for name in ("before_paren", "before_sign", "after_sign", "after_num"))
-    return marks + ("-" if negative else "") + num + percent
-
-
-def extract_number_tokens(text: str) -> list[str]:
-    norm = unicodedata.normalize("NFKC", text)
-    return [_canonicalize_number_match(m) for m in _NUMBER_TOKEN_RE.finditer(norm)]
+def _numeric_token_counts(text: str) -> Counter[str]:
+    return Counter(
+        token
+        for token in unicodedata.normalize("NFKC", text).split()
+        if any(ch.isdigit() for ch in token) or _NUMBER_MARKS.issuperset(token)
+    )
 
 
 def _pair_mismatches(ocr_counter: Counter, tl_counter: Counter) -> list[dict]:
@@ -1556,21 +1537,20 @@ def _pair_mismatches(ocr_counter: Counter, tl_counter: Counter) -> list[dict]:
 
 
 def compare_page_numbers(image_ocr_text: str, text_layer_text: str) -> dict:
-    """比對同一頁圖片辨識與 PDF 內建文字的數字是否一致（HA 12/12 裁示加嚴）。"""
+    """比對同一頁兩種文字中含數字或只含核對記號的整串字。"""
     if not isinstance(text_layer_text, str) or not text_layer_text.strip():
         return {
             "needs_human": True,
             "reason": "no_text_layer",
             "mismatches": [],
         }
-    ocr_tokens = Counter(extract_number_tokens(image_ocr_text or ""))
-    tl_tokens = Counter(extract_number_tokens(text_layer_text))
-    mismatches = _pair_mismatches(ocr_tokens, tl_tokens)
-    if mismatches:
+    ocr_tokens = _numeric_token_counts(image_ocr_text or "")
+    tl_tokens = _numeric_token_counts(text_layer_text)
+    if ocr_tokens != tl_tokens:
         return {
             "needs_human": True,
             "reason": "number_mismatch",
-            "mismatches": mismatches,
+            "mismatches": _pair_mismatches(ocr_tokens, tl_tokens),
         }
     return {
         "needs_human": False,
@@ -1905,7 +1885,17 @@ def run_ask(
     unindexed_decks = 0
     if mode == "verified_manifest":
         indexed_doc_ids = set(doc_id_map.values())
-        unindexed_decks = sum(d["doc_id"] not in indexed_doc_ids for d in visible_decks)
+        # 舊索引的 doc_id_map 含送件時的全部簡報，拒收紀錄仍可用來辨認未索引的簡報。
+        rejected_decks = {
+            (warning.get("stock_code"), warning.get("doc_date"), warning.get("filename"))
+            for warning in index_meta.get("warnings", ())
+            if warning.get("code") == "verified_index_rejected" and not warning.get("duplicate_of")
+        }
+        unindexed_decks = sum(
+            d["doc_id"] not in indexed_doc_ids
+            or (d["stock_code"], d["doc_date"], f"{d['original_sha256']}.pdf") in rejected_decks
+            for d in visible_decks
+        )
     pdftext_cache: dict[str, dict | None] = {}
     verified_checked: set[str] = set()
     page_blocks: list[dict] = []
