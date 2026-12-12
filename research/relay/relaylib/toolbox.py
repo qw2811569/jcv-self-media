@@ -1862,38 +1862,48 @@ def _load_check_corpus(home: Path, stock_codes: set[str]) -> tuple[dict, dict, s
     return companies, extracts, jsjson.fingerprint(sorted(fingerprints))
 
 
-def _compact_number_context(text: str) -> tuple[str, dict[int, int], list[tuple[int, int]]]:
-    tokens, checked = _number_tokens(text)
-    parts = []
-    checked_spans = {}
-    token_spans = []
-    offset = 0
-    for i, token in enumerate(tokens):
-        if i in checked:
-            checked_spans[offset] = offset + len(token)
-        else:
-            token = "".join(ch for ch in token if not _is_punctuation_or_symbol(ch))
-        parts.append(token)
-        token_spans.append((offset, offset + len(token)))
-        offset += len(token)
-    return "".join(parts), checked_spans, token_spans
+def _compact_number_lines(text: str, before: str, after: str) -> list[tuple[str, list[tuple[int, int]]]]:
+    text = unicodedata.normalize("NFKC", text)
+    # 把外側相鄰的串納入記號判定，只比對引文範圍內的內容。
+    _, checked = _number_tokens(f"{before}\n{text}\n{after}")
+    lines = []
+    token_index = int(bool(before))
+    for line in text.split("\n"):
+        parts = []
+        checked_spans = []
+        offset = 0
+        for token in line.split():
+            if token_index in checked:
+                checked_spans.append((offset, offset + len(token)))
+            else:
+                token = "".join(ch for ch in token if not _is_punctuation_or_symbol(ch))
+            parts.append(token)
+            offset += len(token)
+            token_index += 1
+        lines.append(("".join(parts), checked_spans))
+    return lines
 
 
 def _native_contains_numeric_quote(quote: str, native_text: str) -> bool:
-    quote_compact, quote_spans, _ = _compact_number_context(quote)
-    layer_compact, layer_spans, layer_tokens = _compact_number_context(native_text)
-    token_starts = {left for left, _ in layer_tokens}
-    token_ends = {right for _, right in layer_tokens}
-    start = layer_compact.find(quote_compact)
-    while start != -1:
-        end = start + len(quote_compact)
-        # 引文的頭尾和其中須核對的字串，都要在命中位置對到完整的串。
-        if (
-            start in token_starts and end in token_ends
-            and all(layer_spans.get(start + left) == start + right for left, right in quote_spans.items())
-        ):
+    quote = quote.strip()
+    line_count = quote.count("\n") + 1
+    layer_lines = unicodedata.normalize("NFKC", native_text).split("\n")
+    # 預先找出每個行界後的第一串。空行沒有串，沿用下一個行界的結果。
+    following_tokens = [""] * (len(layer_lines) + 1)
+    for i in range(len(layer_lines) - 1, -1, -1):
+        words = layer_lines[i].split(maxsplit=1)
+        following_tokens[i] = words[0] if words else following_tokens[i + 1]
+
+    before = ""
+    for start in range(len(layer_lines) - line_count + 1):
+        end = start + line_count
+        after = following_tokens[end]
+        candidate = "\n".join(layer_lines[start:end])
+        if _compact_number_lines(candidate, before, after) == _compact_number_lines(quote, before, after):
             return True
-        start = layer_compact.find(quote_compact, start + 1)
+        words = layer_lines[start].rsplit(maxsplit=1)
+        if words:
+            before = words[-1]
     return False
 
 
@@ -1924,11 +1934,9 @@ def _check_quote_numbers(quote: str, match: dict, extracted: dict | None) -> tup
     if missing:
         details = "、".join(f"「{token}」（少 {count} 次）" for token, count in missing.items())
         return numbers, f"PDF 內建文字找不到足夠次數的{details}"
-    if required:
-        if not _native_contains_numeric_quote(quote, native_text):
-            details = "、".join(f"「{token}」" for token in required)
-            return numbers, f"PDF 內建文字找不到含{details}的原句"
-        return numbers, "含數字的引文目前一律回原頁核對（逐行對位未完成，另開單）"
+    if required and not _native_contains_numeric_quote(quote, native_text):
+        details = "、".join(f"「{token}」" for token in required)
+        return numbers, f"PDF 內建文字找不到含{details}的原句"
     return numbers, None
 
 
