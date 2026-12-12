@@ -15,7 +15,6 @@ import math
 import os
 from pathlib import Path
 import re
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -48,9 +47,20 @@ DEFAULT_BUDGET_TOKENS = 2000
 DEFAULT_PAGE_DPI = 200
 DEFAULT_RENDER_TIMEOUT_SEC = 60.0
 
-_REPO_ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_PINS_PATH = Path(__file__).resolve().parents[1] / "pins" / "p4-map.json"
 DEFAULT_RK_HOME_FALLBACK = "~/rk-data"
+
+# 法定公告期限（(月份, 日, 跨年偏移)）：嚴格避免截止日前偷看尚未公布的季報。
+_QUARTER_FILING_DEADLINE = {
+    1: (5, 15, 0),
+    2: (8, 14, 0),
+    3: (11, 14, 0),
+    4: (3, 31, 1),
+}
+_SUSPECT_PAGE_MARKER_RE = re.compile(
+    r"^[ \t]*(?:---|———|－－－)[ \t]*第.+?頁[ \t]*(?:---|———|－－－)[ \t]*\r?$",
+    re.M,
+)
 
 _NUMBER_TOKEN_RE = re.compile(
     r"(?<![A-Za-z0-9_])[+-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?%?(?![A-Za-z0-9_])"
@@ -258,18 +268,25 @@ def compute_window(today: dt.date, months: int) -> tuple[str, str, list[int]]:
     return start_day.isoformat(), today.isoformat(), years
 
 
+def quarter_available_on(period: str) -> str:
+    """回傳該季合併財報依台股法定公告期限最早可取得的日期（YYYY-MM-DD）。"""
+    year, quarter, _, _ = financials.parse_period(period)
+    month, day, year_offset = _QUARTER_FILING_DEADLINE[quarter]
+    return dt.date(year + year_offset, month, day).isoformat()
+
+
 def recent_two_quarters(today: dt.date) -> list[str]:
     """依台股法定財報公告期限回推最近兩季已公告之合併財報期別。"""
-    y = today.year
-    if today >= dt.date(y, 11, 14):
-        return [f"{y}Q2", f"{y}Q3"]
-    if today >= dt.date(y, 8, 14):
-        return [f"{y}Q1", f"{y}Q2"]
-    if today >= dt.date(y, 5, 15):
-        return [f"{y - 1}Q4", f"{y}Q1"]
-    if today >= dt.date(y, 3, 31):
-        return [f"{y - 1}Q3", f"{y - 1}Q4"]
-    return [f"{y - 1}Q2", f"{y - 1}Q3"]
+    today_iso = today.isoformat()
+    candidates: list[tuple[str, str]] = []
+    for y in (today.year - 1, today.year):
+        for q in (1, 2, 3, 4):
+            period = f"{y}Q{q}"
+            avail = quarter_available_on(period)
+            if avail <= today_iso:
+                candidates.append((avail, period))
+    candidates.sort(key=lambda item: (item[0], item[1]))
+    return [period for _, period in candidates[-2:]]
 
 
 # ---------------------------------------------------------------------------
@@ -400,6 +417,7 @@ def _load_learned_companies(entries: dict[str, dict], learned_path: Path) -> Non
             name=info.get("name"),
             aliases=info.get("aliases") or [],
             source="companies.json",
+            overwrite_name=True,
         )
 
 
@@ -729,7 +747,7 @@ def _escape_suspect_page_markers(page_text: str) -> str:
     """僅用於舊格式 `.md` 索引替身：避免簡報正文內出現假分頁線造成 `deck.parse_deck_text` 拒收。"""
     out_lines = []
     for line in page_text.splitlines():
-        if deck._SUSPECT_PAGE_MARKER_RE.match(line):
+        if _SUSPECT_PAGE_MARKER_RE.match(line):
             out_lines.append("[內文] " + line)
         else:
             out_lines.append(line)
@@ -953,6 +971,10 @@ def run_get(
             seen_codes.add(resolved["stock_code"])
             targets.append(resolved)
 
+    eff_platform = sys.platform if platform_name is None else platform_name
+    if pdftext_runner is None and eff_platform != "darwin":
+        raise RkError("pdf_platform_unsupported", eff_platform)
+
     now_day = today or taipei_now().date()
     window_start, window_end, years = compute_window(now_day, months)
     periods = recent_two_quarters(now_day)
@@ -970,8 +992,6 @@ def run_get(
 
     existing_verified = load_verified_decks(rk_home)
     verified_by_sha = _existing_verified_by_sha(existing_verified)
-
-    eff_platform = sys.platform if platform_name is None else platform_name
 
     company_results: list[dict] = []
     needs_human_items: list[dict] = []
@@ -1188,23 +1208,24 @@ def run_get(
         for row in receipt.get("rows") or ():
             if row.get("kind") != "financial_report":
                 continue
-            meta = fetch.validate_mops_url(row["url"])
-            period = meta["period"]
-            if row.get("result_code") not in ("ok", "ok_content_changed"):
-                any_company_failed = True
-                err_item = {
-                    "kind": "financial_fetch_failed",
-                    "stock_code": co_id,
-                    "period": period,
-                    "code": row.get("result_code"),
-                }
-                co_errors.append(err_item)
-                needs_human_items.append(err_item)
-                continue
-
-            html_sha = row["sha256"]
-            html_path = _find_blob_path(rk_home, row["blob_path"])
+            period = None
             try:
+                meta = fetch.validate_mops_url(row["url"])
+                period = meta["period"]
+                if row.get("result_code") not in ("ok", "ok_content_changed"):
+                    any_company_failed = True
+                    err_item = {
+                        "kind": "financial_fetch_failed",
+                        "stock_code": co_id,
+                        "period": period,
+                        "code": row.get("result_code"),
+                    }
+                    co_errors.append(err_item)
+                    needs_human_items.append(err_item)
+                    continue
+
+                html_sha = row["sha256"]
+                html_path = _find_blob_path(rk_home, row["blob_path"])
                 raw_html = financials.read_html_bytes(html_path)
                 single_receipt = extract_financial_receipt_row(
                     receipt, url=row["url"], sha256_hex=html_sha
@@ -1412,13 +1433,12 @@ def load_company_financials(home: Path, co_id: str, *, cutoff: str | None = None
         if not isinstance(rep, dict) or rep.get("company_code") != co_id:
             continue
         if cutoff is not None:
-            p_end = rep.get("period_end")
-            if not p_end and rep.get("period"):
-                try:
-                    _, _, _, p_end = financials.parse_period(rep["period"])
-                except RelayError:
-                    p_end = None
-            if not p_end or p_end > cutoff:
+            period_str = rep.get("period")
+            try:
+                avail_on = quarter_available_on(period_str) if period_str else None
+            except RelayError:
+                avail_on = None
+            if not avail_on or avail_on > cutoff:
                 continue
         reports.append(rep)
     if not reports:
@@ -1780,13 +1800,19 @@ def run_ask(
             parts.extend(blk["footer_lines"])
         return "\n".join(parts)
 
+    def _omitted_notice(count: int, nh_count: int) -> str:
+        if nh_count > 0:
+            return f"還有 {count} 頁沒列（其中 {nh_count} 頁數字待核或無內建文字，要人看），加 --budget 看更多"
+        return f"還有 {count} 頁沒列，加 --budget 看更多"
+
     # 先預留最後截斷提示行的估算空間
     for idx, blk in enumerate(page_blocks):
         block_text = format_block(blk)
         remaining_after = len(page_blocks) - (idx + 1)
+        rem_nh = sum(1 for b in page_blocks[idx + 1:] if b["needs_human"])
         cand_parts = [preamble] + included_texts + [block_text]
         if remaining_after > 0:
-            cand_parts.append(f"還有 {remaining_after} 頁沒列，加 --budget 看更多")
+            cand_parts.append(_omitted_notice(remaining_after, rem_nh))
         cand_text = "\n\n".join(cand_parts) + "\n"
         if estimate_tokens(cand_text) <= budget:
             included_texts.append(block_text)
@@ -1795,7 +1821,7 @@ def run_ask(
             if not included_texts:
                 # 連第 1 頁都超過預算時，保留檔頭與要人看標記並截斷內文，仍不無聲丟失第一頁
                 trunc_notice = (
-                    f"還有 {remaining_after} 頁沒列，加 --budget 看更多"
+                    _omitted_notice(remaining_after, rem_nh)
                     if remaining_after > 0
                     else "還有 0 頁沒列（本頁已截斷），加 --budget 看更多"
                 )
@@ -1810,16 +1836,19 @@ def run_ask(
                 truncated_single = True
             break
 
-    pages_omitted = len(page_blocks) - len(included_blocks)
+    omitted_blocks = page_blocks[len(included_blocks):]
+    omitted_nh = sum(1 for b in omitted_blocks if b["needs_human"])
+    pages_omitted = len(omitted_blocks)
     final_parts = [preamble] + included_texts
     if pages_omitted > 0:
-        final_parts.append(f"還有 {pages_omitted} 頁沒列，加 --budget 看更多")
+        final_parts.append(_omitted_notice(pages_omitted, omitted_nh))
     elif truncated_single:
         final_parts.append("還有 0 頁沒列（本頁已截斷），加 --budget 看更多")
 
     full_text = "\n\n".join(final_parts) + "\n"
-    nh_pages = sum(1 for b in included_blocks if b["needs_human"])
-    needs_human = fin_needs_human or (nh_pages > 0)
+    nh_pages_included = sum(1 for b in included_blocks if b["needs_human"])
+    nh_pages_total = sum(1 for b in page_blocks if b["needs_human"])
+    needs_human = fin_needs_human or (nh_pages_total > 0)
     return {
         "stock_code": co_id,
         "company_name": co_name,
@@ -1831,7 +1860,9 @@ def run_ask(
         "pages_included": len(included_blocks),
         "pages_omitted": pages_omitted,
         "truncated": pages_omitted > 0 or truncated_single,
-        "needs_human_pages": nh_pages,
+        "needs_human_pages": nh_pages_total,
+        "needs_human_pages_included": nh_pages_included,
+        "needs_human_pages_omitted": omitted_nh,
         "needs_human": needs_human,
         "exit_code": EXIT_NEEDS_HUMAN if needs_human else EXIT_OK,
         "text": full_text,

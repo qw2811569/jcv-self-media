@@ -577,12 +577,20 @@ class RkToolboxTests(unittest.TestCase):
         self.assertEqual(rc_bad, 2)
         self.assertIn("invalid_co_id", err_bad)
 
-        # 4. 從收過的簡報檔名學習公司名稱
+        # 4. 從收過的簡報檔名學習公司名稱，且優先序為 company-names.json > companies.json > p4-map.json
         learned = toolbox.learn_from_deck_filename(self.home, "8888-學到科-20261110.pdf")
         self.assertEqual(learned, ("8888", "學到科"))
         reg = toolbox.load_company_registry(self.home, pins_path=None)
         resolved = toolbox.resolve_company("學到科", reg)
         self.assertEqual(resolved["stock_code"], "8888")
+
+        # p4-map 已有 3231=緯創，companies.json 應可覆寫 p4-map，而 company-names.json 又覆寫 companies.json
+        toolbox.learn_company_name(self.home, "3231", "緯創學名", source="deck_filename")
+        reg2 = toolbox.load_company_registry(self.home)
+        self.assertEqual(reg2["3231"]["name"], "緯創學名")
+        self._company_map_file({"3231": "緯創自訂"})
+        reg3 = toolbox.load_company_registry(self.home)
+        self.assertEqual(reg3["3231"]["name"], "緯創自訂")
 
     def test_ask_budget_truncation_numeric_mismatch_and_cutoff_isolation(self):
         self._company_map_file({"9901": "測試科"})
@@ -662,17 +670,28 @@ class RkToolboxTests(unittest.TestCase):
             jsjson.pretty(rep_q4), encoding="utf-8"
         )
 
-        # 1. 截斷測試（--budget 450）：第 3 頁乾淨，僅列截斷後的第 3 頁並註明還有 2 頁
+        # 1. 截斷測試（--budget 450）：被略過的 2 頁有數字待核／無內建文字，必須明講且回 exit 3
         rc_bud, out_bud, _ = _run_rk(
             ["--home", str(self.home), "ask", "9901", "轉", "--cutoff", "2026-11-30", "--budget", "450"],
             pins_path=None,
         )
-        self.assertEqual(rc_bud, 0, out_bud)
+        self.assertEqual(rc_bud, 3, out_bud)
         self.assertTrue(out_bud.splitlines()[0].startswith("截止日：2026-11-30｜"))
         self.assertTrue(out_bud.strip().splitlines()[-1].startswith("還有 2 頁沒列"))
+        self.assertIn("其中 2 頁數字待核或無內建文字，要人看", out_bud.strip().splitlines()[-1])
         self.assertIn("加 --budget 看更多", out_bud.strip().splitlines()[-1])
         self.assertNotIn("未來十二月簡報", out_bud)
         self.assertNotIn("2026Q4", out_bud)
+
+        # 1b. 財報公告期限隔離：2026Q3 季末為 09-30，但法定公告期限為 11-14，cutoff 10-15 不可偷看 2026Q3
+        rc_pre_q3, out_pre_q3, _ = _run_rk(
+            ["--home", str(self.home), "ask", "9901", "轉", "--cutoff", "2026-10-15"],
+            pins_path=None,
+        )
+        self.assertEqual(rc_pre_q3, 0, out_pre_q3)
+        self.assertIn("2026Q2", out_pre_q3)
+        self.assertNotIn("2026Q3", out_pre_q3)
+        self.assertNotIn("2026Q4", out_pre_q3)
 
         # 2. 放寬預算查看所有 2026-11-10 命中頁：數字對不上 + 無內建文字都有標
         rc_full, out_full, _ = _run_rk(
@@ -816,6 +835,7 @@ class RkToolboxTests(unittest.TestCase):
             )
             self.assertEqual(rc_linux_get, 2)
             self.assertIn("pdf_platform_unsupported", err_linux_get)
+            self.assertEqual(srv.requests, [])
 
             # 用注入 runner 在 darwin 模式建置好資料
             rc_ok, _, _ = _run_rk(
