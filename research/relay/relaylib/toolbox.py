@@ -1487,12 +1487,23 @@ def run_get(
 # 數字核對與 token 估算
 # ---------------------------------------------------------------------------
 
+def _is_punctuation_or_symbol(ch: str) -> bool:
+    return unicodedata.category(ch)[0] in "PS"
+
+
+def _number_tokens(text: str) -> tuple[list[str], set[int]]:
+    tokens = unicodedata.normalize("NFKC", text).split()
+    numeric = {i for i, token in enumerate(tokens) if any(ch.isdigit() for ch in token)}
+    marked_neighbors = {
+        i for i, token in enumerate(tokens)
+        if (i - 1 in numeric or i + 1 in numeric) and any(_is_punctuation_or_symbol(ch) for ch in token)
+    }
+    return tokens, numeric | marked_neighbors
+
+
 def _numeric_token_counts(text: str) -> Counter[str]:
-    return Counter(
-        token
-        for token in unicodedata.normalize("NFKC", text).split()
-        if any(ch.isdigit() or unicodedata.category(ch)[0] in "PS" for ch in token)
-    )
+    tokens, checked = _number_tokens(text)
+    return Counter(token for i, token in enumerate(tokens) if i in checked)
 
 
 def _pair_mismatches(ocr_counter: Counter, tl_counter: Counter) -> list[dict]:
@@ -1542,7 +1553,7 @@ def _pair_mismatches(ocr_counter: Counter, tl_counter: Counter) -> list[dict]:
 
 
 def compare_page_numbers(image_ocr_text: str, text_layer_text: str) -> dict:
-    """比對同一頁兩種文字中含數字或核對記號的整串字。"""
+    """比對兩層文字中的數字串，以及緊鄰數字串且含記號的整串字。"""
     if not isinstance(text_layer_text, str) or not text_layer_text.strip():
         return {
             "needs_human": True,
@@ -1851,6 +1862,33 @@ def _load_check_corpus(home: Path, stock_codes: set[str]) -> tuple[dict, dict, s
     return companies, extracts, jsjson.fingerprint(sorted(fingerprints))
 
 
+def _compact_number_context(text: str) -> tuple[str, dict[int, int]]:
+    tokens, checked = _number_tokens(text)
+    parts = []
+    spans = {}
+    offset = 0
+    for i, token in enumerate(tokens):
+        if i in checked:
+            spans[offset] = offset + len(token)
+        else:
+            token = "".join(ch for ch in token if not _is_punctuation_or_symbol(ch))
+        parts.append(token)
+        offset += len(token)
+    return "".join(parts), spans
+
+
+def _native_contains_numeric_quote(quote: str, native_text: str) -> bool:
+    quote_compact, quote_spans = _compact_number_context(quote)
+    layer_compact, layer_spans = _compact_number_context(native_text)
+    start = layer_compact.find(quote_compact)
+    while start != -1:
+        # 引文的數字串與相鄰記號須在命中位置各自完整，不能借用同頁別處的出現次數。
+        if all(layer_spans.get(start + left) == start + right for left, right in quote_spans.items()):
+            return True
+        start = layer_compact.find(quote_compact, start + 1)
+    return False
+
+
 def _check_quote_numbers(quote: str, match: dict, extracted: dict | None) -> tuple[list[dict], str | None]:
     page_number = match["page_number"]
     cached_pages = extracted["pages"] if extracted else []
@@ -1878,12 +1916,9 @@ def _check_quote_numbers(quote: str, match: dict, extracted: dict | None) -> tup
     if missing:
         details = "、".join(f"「{token}」（少 {count} 次）" for token, count in missing.items())
         return numbers, f"PDF 內建文字找不到足夠次數的{details}"
-    if required:
-        quote_compact = "".join(unicodedata.normalize("NFKC", quote).split())
-        layer_compact = "".join(unicodedata.normalize("NFKC", native_text).split())
-        if quote_compact not in layer_compact:
-            details = "、".join(f"「{token}」" for token in required)
-            return numbers, f"PDF 內建文字找不到含{details}的原句"
+    if required and not _native_contains_numeric_quote(quote, native_text):
+        details = "、".join(f"「{token}」" for token in required)
+        return numbers, f"PDF 內建文字找不到含{details}的原句"
     return numbers, None
 
 

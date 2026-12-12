@@ -1660,14 +1660,28 @@ class RkCheckTests(unittest.TestCase):
         path.write_text(jsjson.pretty({"schema": "rk-check-input/v1", "items": items}), encoding="utf-8")
         return _run_rk(["--home", str(self.home), "check", "--json", "--input", str(path)])
 
-    def test_ask_compares_all_punctuation_and_symbols(self):
-        for image, layer in [("YoY↑ 5%", "YoY↓ 5%"), ("▴3%", "▾3%"), ("±5%", "+5%"), ("▲５％", "△５％")]:
+    def test_ask_compares_numeric_tokens_and_adjacent_symbols(self):
+        mismatches = [
+            ("YoY↑ 5%", "YoY↓ 5%"), ("5% ↑", "5% ↓"), ("▲ 5%", "△ 5%"),
+            ("▴3%", "▾3%"), ("±5%", "+5%"), ("▲５％", "△５％"),
+        ]
+        for image, layer in mismatches:
             with self.subTest(image=image, layer=layer):
                 self.assertEqual(toolbox.compare_page_numbers(image, layer)["reason"], "number_mismatch")
-        self.assertEqual(toolbox.compare_page_numbers("（５．２％）", "(5.2%)")["reason"], "ok")
+
+    def test_ask_ignores_punctuation_away_from_numbers(self):
+        matches = [
+            ("需求強勁、 出貨 成長 5%", "需求強勁， 出貨 成長 5%"),
+            ("AI-server 出貨 5%", "AI–server 出貨 5%"),
+            ("合成資料、 出貨", "合成資料， 出貨"),
+            ("（５．２％）", "(5.2%)"),
+        ]
+        for image, layer in matches:
+            with self.subTest(image=image, layer=layer):
+                self.assertEqual(toolbox.compare_page_numbers(image, layer)["reason"], "ok")
 
     def test_ask_lists_symbol_only_mismatches_separately(self):
-        result = toolbox.compare_page_numbers("AI-server", "YoY△")
+        result = toolbox.compare_page_numbers("AI-server 5%", "YoY△ 5%")
         self.assertEqual(result["mismatches"], [
             {"image_ocr": "AI-server", "text_layer": None},
             {"image_ocr": None, "text_layer": "YoY△"},
@@ -1738,6 +1752,31 @@ class RkCheckTests(unittest.TestCase):
         self.assertEqual((misplaced["ok"], misplaced["code"], misplaced["needs_human"]), (False, "number_mismatch", True))
         self.assertEqual(misplaced["numbers"], [{"text": "5%", "in_image_ocr": True, "in_text_layer": True}])
         self.assertEqual((wrapped["ok"], wrapped["code"], wrapped["needs_human"]), (True, "verbatim", False))
+
+    def test_check_ignores_distant_punctuation_in_numeric_quote(self):
+        quote = "需求強勁、 出貨 成長 5%"
+        doc = self._ingest([{"ocr": quote, "native": "需求強勁， 出貨 成長 5%"}])
+        result = toolbox.check_items([self._item(quote, doc)], self.home)["items"][0]
+        self.assertEqual(result["code"], "verbatim")
+        self.assertEqual(result["numbers"], [{"text": "5%", "in_image_ocr": True, "in_text_layer": True}])
+
+    def test_check_counts_one_marker_between_two_numbers_once(self):
+        quote = "合成數字更新 5% ↑ 6%"
+        doc = self._ingest([{"ocr": quote, "native": quote}])
+        result = toolbox.check_items([self._item(quote, doc)], self.home)["items"][0]
+        self.assertEqual(result["code"], "verbatim")
+        self.assertEqual([entry["text"] for entry in result["numbers"]], ["5%", "↑", "6%"])
+
+    def test_check_keeps_numeric_token_boundaries_at_the_matched_location(self):
+        cases = [
+            ("本季營收成長 5", "本季營收成長 51%\n第 5 頁", "number_mismatch"),
+            ("5% 為本季成長", "15% 為本季成長\n合成毛利率 5%", "number_mismatch"),
+            ("本季營收成長 5", "本季營收成長 51%\n本季營收成長 5\n51% 為其他數字", "verbatim"),
+        ]
+        doc = self._ingest([{"ocr": quote, "native": native} for quote, native, _ in cases])
+        items = [self._item(quote, doc, i) for i, (quote, _, _) in enumerate(cases, 1)]
+        report = toolbox.check_items(items, self.home)
+        self.assertEqual([row["code"] for row in report["items"]], [code for _, _, code in cases])
 
     def test_check_limits_scope_and_reports_citation_failures(self):
         shared = "這是一段合成共用引文"
