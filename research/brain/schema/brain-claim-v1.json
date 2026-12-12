@@ -1,0 +1,266 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:jcv:brain-claim:v1",
+  "type": "object",
+  "required": [
+    "schema",
+    "claim_id",
+    "source_kind",
+    "source_ref",
+    "text_sha256",
+    "stock_codes",
+    "direction",
+    "horizon",
+    "written_at",
+    "published_at",
+    "imported_at",
+    "first_available_at",
+    "time_grade",
+    "strategy_refs"
+  ],
+  "properties": {
+    "schema": {
+      "const": "brain-claim/v1"
+    },
+    "claim_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]*-[a-f0-9]{12}-[0-9]+$"
+    },
+    "source_kind": {
+      "enum": [
+        "podcast",
+        "map",
+        "ig"
+      ]
+    },
+    "source_ref": {
+      "type": "object",
+      "properties": {
+        "repo": {
+          "type": "string",
+          "minLength": 1
+        },
+        "commit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1
+        },
+        "receipt": {
+          "type": [
+            "string",
+            "object"
+          ],
+          "minLength": 1,
+          "minProperties": 1
+        },
+        "pointer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "key": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "release_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "approval_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "release_manifest_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "approved_copy_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "release_receipt_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "repo",
+            "commit",
+            "path",
+            "sha256"
+          ]
+        },
+        {
+          "required": [
+            "url",
+            "receipt"
+          ]
+        }
+      ]
+    },
+    "text_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "stock_codes": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "direction": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "horizon": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "start": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "end": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        }
+      }
+    },
+    "written_at": {
+      "$ref": "#/$defs/time"
+    },
+    "published_at": {
+      "$ref": "#/$defs/time"
+    },
+    "imported_at": {
+      "$ref": "#/$defs/time"
+    },
+    "time_grade": {
+      "enum": [
+        "A",
+        "B"
+      ]
+    },
+    "strategy_refs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "strategy_id",
+          "strategy_version",
+          "source_ref"
+        ],
+        "properties": {
+          "strategy_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "strategy_version": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "source_ref": {
+            "type": "object",
+            "minProperties": 1
+          }
+        }
+      }
+    },
+    "supersedes": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "first_available_at": {
+      "$ref": "#/$defs/time"
+    }
+  },
+  "$defs": {
+    "time": {
+      "type": "object",
+      "required": [
+        "value",
+        "proof"
+      ],
+      "properties": {
+        "value": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "proof": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "kind",
+            "ref"
+          ],
+          "properties": {
+            "kind": {
+              "type": "string",
+              "minLength": 1
+            },
+            "ref": {
+              "type": [
+                "string",
+                "object"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}
