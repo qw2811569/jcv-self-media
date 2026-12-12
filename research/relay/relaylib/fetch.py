@@ -691,6 +691,46 @@ def _contains_token(text: str, token: str) -> bool:
     return bool(pat.search(text))
 
 
+_FIN_PERIOD_TOKEN_RE = re.compile(
+    r"\b(?:(?:19|20)\d{2}[\s./-]*(?:Q[1-4]|H[12])|(?:Q[1-4]|H[12])[\s./-]*(?:19|20)\d{2})\b",
+    re.I,
+)
+_FIN_ZH_YEAR_RE = re.compile(r"(?<![0-9A-Za-z])(?:19|20)\d{2}\s*(?:年|第[1-4]季)")
+_FIN_ISO_DATE_RE = re.compile(
+    r"(?<![0-9A-Za-z])(?:19|20)\d{2}[-/.](?:0?[1-9]|1[0-2])[-/.](?:0?[1-9]|[12]\d|3[01])(?![0-9A-Za-z])"
+)
+_FIN_EN_MONTH_DATE_RE = re.compile(
+    r"\b(?:January|February|March|April|May|June|July|August|September|October|November|December|"
+    r"Jan\.?|Feb\.?|Mar\.?|Apr\.?|Jun\.?|Jul\.?|Aug\.?|Sep\.?|Sept\.?|Oct\.?|Nov\.?|Dec\.?)"
+    r"\s+\d{1,2},?\s+(?:19|20)\d{2}(?:\s+and\s+(?:19|20)\d{2})*\b",
+    re.I,
+)
+_FIN_YEAR_BEFORE_REPORT_RE = re.compile(
+    r"(?<![0-9A-Za-z])(?:19|20)\d{2}(?=\s+(?:Consolidated|Individual|Parent\s+Company\s+Only)?\s*Financial\s+Report\b)",
+    re.I,
+)
+_FIN_ZH_PREFIX_YEAR_RE = re.compile(r"(?<![0-9A-Za-z])(?:西元|民國)\s*(?:19|20)?\d{2,4}\b")
+_FIN_FY_YEAR_RE = re.compile(r"(?<![0-9A-Za-z])(?:FY|CY)\s*(?:19|20)\d{2}\b", re.I)
+_FIN_CONJ_YEAR_RE = re.compile(
+    r"(?<![0-9A-Za-z])(?:19|20)\d{2}(?:\s*(?:,|/|、)\s*(?:19|20)\d{2})*\s*"
+    r"(?:\b(?:and|to|through|vs\.?|versus)\b|&)\s*(?:19|20)\d{2}(?![0-9A-Za-z])",
+    re.I,
+)
+
+
+def _strip_financial_year_tokens(text: str) -> str:
+    """移除標題與頁首中的期別、日期、西元／民國年份標記，避免把年份誤當公司代號。"""
+    cleaned = _FIN_CONJ_YEAR_RE.sub(" __YEAR__ ", text)
+    cleaned = _FIN_PERIOD_TOKEN_RE.sub(" __PERIOD__ ", cleaned)
+    cleaned = _FIN_ZH_YEAR_RE.sub(" __YEAR__ ", cleaned)
+    cleaned = _FIN_ISO_DATE_RE.sub(" __DATE__ ", cleaned)
+    cleaned = _FIN_EN_MONTH_DATE_RE.sub(" __DATE__ ", cleaned)
+    cleaned = _FIN_YEAR_BEFORE_REPORT_RE.sub(" __YEAR__ ", cleaned)
+    cleaned = _FIN_ZH_PREFIX_YEAR_RE.sub(" __YEAR__ ", cleaned)
+    cleaned = _FIN_FY_YEAR_RE.sub(" __YEAR__ ", cleaned)
+    return cleaned
+
+
 def verify_financial_report(
     raw: bytes,
     co_id: str,
@@ -731,11 +771,13 @@ def verify_financial_report(
         if detect_soft_not_found(visible):
             return {"ok": False, "code": "soft_not_found"}
 
-    # 1. 核對公司代號（排除後接「年」或 Q 的西元年份數字，避免如「2026 年第2季」誤當公司代號）
-    title_codes = re.findall(r"(?<![0-9A-Za-z])([0-9]{4,6}[A-Z]?)(?![0-9A-Za-z]|\s*年|\s*Q[1-4])", title)
+    # 1. 核對公司代號（先移除期別、日期與年份語境，避免把例如 2025 年誤當公司代號 2025）
+    title_for_code = _strip_financial_year_tokens(title)
+    identity_for_code = _strip_financial_year_tokens(identity_zone)
+    title_codes = re.findall(r"(?<![0-9A-Za-z])([0-9]{4,6}[A-Z]?)(?![0-9A-Za-z])", title_for_code)
     if title_codes and co_id not in title_codes:
         return {"ok": False, "code": "financial_company_mismatch"}
-    if not _contains_token(identity_zone, co_id):
+    if not _contains_token(identity_for_code, co_id):
         return {"ok": False, "code": "financial_company_mismatch"}
 
     # 2. 核對期別（YYYYQ1..4 或 YYYY年第S季）
@@ -1094,9 +1136,21 @@ class FetchLedger:
             write_atomic(self.pacing_path, jsjson.pretty(pacing))
 
             def mark_blocked(reason: str, url: str, at_iso: str) -> None:
-                latest = self._read_locked(active_path, active_date)
-                latest["blocked"] = {"reason": reason, "url": url, "at": at_iso}
-                write_atomic(active_path, jsjson.pretty(latest))
+                dates = [active_date]
+                cur_date = now_fn().astimezone(TAIPEI).date().isoformat()
+                if cur_date not in dates:
+                    dates.append(cur_date)
+                try:
+                    at_date = dt.datetime.fromisoformat(at_iso).astimezone(TAIPEI).date().isoformat()
+                    if at_date not in dates:
+                        dates.append(at_date)
+                except (TypeError, ValueError):
+                    pass
+                for d_str in dates:
+                    d_path = self.dir / f"{d_str}.json"
+                    latest = self._read_locked(d_path, d_str)
+                    latest["blocked"] = {"reason": reason, "url": url, "at": at_iso}
+                    write_atomic(d_path, jsjson.pretty(latest))
 
             try:
                 yield {
@@ -1567,15 +1621,272 @@ class Fetcher:
         last_outcome: dict = {}
         for attempt in (1, 2):
             ledger = FetchLedger(self.ledger_dir, self._today_str())
-            with ledger.acquire_slot(
-                daily_limit=self.daily_limit,
-                min_interval=self.min_interval,
-                now_fn=self.now_fn,
-                clock_fn=self.clock_fn,
-                sleep_fn=self.sleep_fn,
-            ) as slot:
-                captured_at = self._now_iso()
-                if not slot["allowed"]:
+            slot_entered = False
+            try:
+                with ledger.acquire_slot(
+                    daily_limit=self.daily_limit,
+                    min_interval=self.min_interval,
+                    now_fn=self.now_fn,
+                    clock_fn=self.clock_fn,
+                    sleep_fn=self.sleep_fn,
+                ) as slot:
+                    slot_entered = True
+                    captured_at = self._now_iso()
+                    if not slot["allowed"]:
+                        row = {
+                            "url": url,
+                            "kind": kind,
+                            "co_id": meta["co_id"],
+                            "attempt": attempt,
+                            "attempted": False,
+                            "captured_at": captured_at,
+                            "http_status": None,
+                            "bytes": 0,
+                            "sha256": None,
+                            "visible_text_sha256": None,
+                            "result_code": slot["code"],
+                            "blob_path": None,
+                            "content_changed": False,
+                        }
+                        if kind == "deck_pdf":
+                            self._attach_deck_date_fields(row, meta)
+                        self._record_row(receipt, receipt_path, row)
+                        return {
+                            "ok": False,
+                            "halted": True,
+                            "halt_reason": slot["code"],
+                            "row": row,
+                            "parsed": None,
+                        }
+
+                    # 連線本身也包入保護區段：任何非預期例外先留失敗收據列與錯誤狀態，再往外拋
+                    try:
+                        resp = self.transport.get(url, max_bytes=max_bytes)
+                    except Exception as exc:  # noqa: BLE001
+                        captured_at = self._now_iso()
+                        row = {
+                            "url": url,
+                            "kind": kind,
+                            "co_id": meta["co_id"],
+                            "attempt": attempt,
+                            "attempted": True,
+                            "captured_at": captured_at,
+                            "http_status": None,
+                            "bytes": 0,
+                            "sha256": None,
+                            "visible_text_sha256": None,
+                            "result_code": exc.code if isinstance(exc, RelayError) else "transport_error",
+                            "error_detail": type(exc).__name__,
+                            "blob_path": None,
+                            "content_changed": False,
+                        }
+                        if kind == "deck_pdf":
+                            self._attach_deck_date_fields(row, meta)
+                        receipt["status"] = "crashed"
+                        receipt["exit_code"] = EXIT_ERROR
+                        receipt["finished_at"] = captured_at
+                        self._record_row(receipt, receipt_path, row)
+                        raise
+
+                    captured_at = self._now_iso()
+                    if not resp["ok"]:
+                        code = resp["code"]
+                        row = {
+                            "url": url,
+                            "kind": kind,
+                            "co_id": meta["co_id"],
+                            "attempt": attempt,
+                            "attempted": True,
+                            "captured_at": captured_at,
+                            "http_status": resp.get("http_status"),
+                            "bytes": 0,
+                            "sha256": None,
+                            "visible_text_sha256": None,
+                            "result_code": code,
+                            "blob_path": None,
+                            "content_changed": False,
+                        }
+                        if resp.get("redirect_location"):
+                            row["redirect_location"] = resp["redirect_location"]
+                        if resp.get("error_detail"):
+                            row["error_detail"] = resp["error_detail"]
+                        if kind == "deck_pdf":
+                            self._attach_deck_date_fields(row, meta)
+                        try:
+                            self._record_row(receipt, receipt_path, row)
+                        finally:
+                            if code in _BLOCKING_CODES:
+                                slot["mark_blocked"](code, url, captured_at)
+
+                        if code in _BLOCKING_CODES:
+                            return {
+                                "ok": False,
+                                "halted": True,
+                                "halt_reason": code,
+                                "row": row,
+                                "parsed": None,
+                            }
+                        last_outcome = {"ok": False, "halted": False, "row": row, "parsed": None}
+                        if resp.get("retryable") and attempt == 1:
+                            continue
+                        return last_outcome
+
+                    raw = resp["raw"]
+                    ctype = resp.get("content_type")
+                    parsed = None
+                    try:
+                        if kind == "deck_pdf":
+                            verified = verify_pdf(raw, content_type=ctype)
+                        elif kind == "financial_report":
+                            verified = verify_financial_report(
+                                raw, meta["co_id"], meta["western_year"], meta["season"], content_type=ctype
+                            )
+                        elif kind == "material_info":
+                            verified = verify_material_info(
+                                raw,
+                                meta["co_id"],
+                                content_type=ctype,
+                                spoke_date=meta["spoke_date"],
+                                spoke_time=meta["spoke_time"],
+                                seq_no=meta["seq_no"],
+                            )
+                        else:
+                            parsed = parse_conference_list(raw, meta["co_id"], content_type=ctype)
+                            verified = parsed
+                    except Exception as exc:  # noqa: BLE001
+                        err_code = exc.code if isinstance(exc, RelayError) else "parse_error"
+                        row = {
+                            "url": url,
+                            "kind": kind,
+                            "co_id": meta["co_id"],
+                            "attempt": attempt,
+                            "attempted": True,
+                            "captured_at": captured_at,
+                            "http_status": 200,
+                            "bytes": len(raw),
+                            "sha256": sha256(raw) if raw else None,
+                            "visible_text_sha256": None,
+                            "result_code": err_code,
+                            "error_detail": type(exc).__name__,
+                            "blob_path": None,
+                            "content_changed": False,
+                        }
+                        if kind == "deck_pdf":
+                            self._attach_deck_date_fields(row, meta)
+                        self._record_row(receipt, receipt_path, row)
+                        return {"ok": False, "halted": False, "halt_reason": None, "row": row, "parsed": None}
+
+                    if not verified["ok"]:
+                        code = verified["code"]
+                        row = {
+                            "url": url,
+                            "kind": kind,
+                            "co_id": meta["co_id"],
+                            "attempt": attempt,
+                            "attempted": True,
+                            "captured_at": captured_at,
+                            "http_status": 200,
+                            "bytes": len(raw),
+                            "sha256": sha256(raw) if raw else None,
+                            "visible_text_sha256": verified.get("visible_text_sha256"),
+                            "result_code": code,
+                            "blob_path": None,
+                            "content_changed": False,
+                        }
+                        if verified.get("encoding"):
+                            row["encoding"] = verified["encoding"]
+                        if kind == "deck_pdf":
+                            self._attach_deck_date_fields(row, meta)
+                        try:
+                            self._record_row(receipt, receipt_path, row)
+                        finally:
+                            if code in _BLOCKING_CODES:
+                                slot["mark_blocked"](code, url, captured_at)
+                        return {
+                            "ok": False,
+                            "halted": code in _BLOCKING_CODES,
+                            "halt_reason": code if code in _BLOCKING_CODES else None,
+                            "row": row,
+                            "parsed": parsed,
+                        }
+
+                    # 存檔錯誤（索引毀損、符號連結、磁碟滿等）會影響後續每一筆，必須立即停掉整輪
+                    vsha = verified.get("visible_text_sha256")
+                    try:
+                        stored = self.store.store(
+                            url,
+                            kind,
+                            raw,
+                            visible_text_sha256=vsha,
+                            content_type=ctype,
+                            captured_at=captured_at,
+                        )
+                    except (RelayError, OSError) as exc:
+                        err_code = exc.code if isinstance(exc, RelayError) else "storage_error"
+                        row = {
+                            "url": url,
+                            "kind": kind,
+                            "co_id": meta["co_id"],
+                            "attempt": attempt,
+                            "attempted": True,
+                            "captured_at": captured_at,
+                            "http_status": 200,
+                            "bytes": len(raw),
+                            "sha256": sha256(raw) if raw else None,
+                            "visible_text_sha256": vsha,
+                            "result_code": err_code,
+                            "error_detail": type(exc).__name__,
+                            "blob_path": None,
+                            "content_changed": False,
+                        }
+                        if kind == "deck_pdf":
+                            self._attach_deck_date_fields(row, meta)
+                        self._record_row(receipt, receipt_path, row)
+                        return {
+                            "ok": False,
+                            "halted": True,
+                            "halt_reason": err_code,
+                            "row": row,
+                            "parsed": parsed,
+                        }
+
+                    result_code = verified["code"]
+                    if kind != "conference_list" and stored["content_changed"]:
+                        result_code = "ok_content_changed"
+
+                    row = {
+                        "url": url,
+                        "kind": kind,
+                        "co_id": meta["co_id"],
+                        "attempt": attempt,
+                        "attempted": True,
+                        "captured_at": captured_at,
+                        "http_status": 200,
+                        "bytes": len(raw),
+                        "sha256": stored["sha256"],
+                        "visible_text_sha256": vsha,
+                        "content_type": ctype,
+                        "result_code": result_code,
+                        "blob_path": stored["blob_path"],
+                        "storage_status": stored["storage_status"],
+                        "content_changed": stored["content_changed"],
+                        "previous_sha256": stored["previous_sha256"],
+                    }
+                    if verified.get("encoding"):
+                        row["encoding"] = verified["encoding"]
+                    if kind == "deck_pdf":
+                        self._attach_deck_date_fields(row, meta)
+                    self._record_row(receipt, receipt_path, row)
+                    return {
+                        "ok": True,
+                        "halted": False,
+                        "row": row,
+                        "parsed": parsed,
+                    }
+            except Exception as exc:  # noqa: BLE001
+                if not slot_entered:
+                    captured_at = self._now_iso()
+                    err_code = exc.code if isinstance(exc, RelayError) else "ledger_error"
                     row = {
                         "url": url,
                         "kind": kind,
@@ -1587,38 +1898,7 @@ class Fetcher:
                         "bytes": 0,
                         "sha256": None,
                         "visible_text_sha256": None,
-                        "result_code": slot["code"],
-                        "blob_path": None,
-                        "content_changed": False,
-                    }
-                    if kind == "deck_pdf":
-                        self._attach_deck_date_fields(row, meta)
-                    self._record_row(receipt, receipt_path, row)
-                    return {
-                        "ok": False,
-                        "halted": True,
-                        "halt_reason": slot["code"],
-                        "row": row,
-                        "parsed": None,
-                    }
-
-                # 連線本身也包入保護區段：任何非預期例外先留失敗收據列與錯誤狀態，再往外拋
-                try:
-                    resp = self.transport.get(url, max_bytes=max_bytes)
-                except Exception as exc:  # noqa: BLE001
-                    captured_at = self._now_iso()
-                    row = {
-                        "url": url,
-                        "kind": kind,
-                        "co_id": meta["co_id"],
-                        "attempt": attempt,
-                        "attempted": True,
-                        "captured_at": captured_at,
-                        "http_status": None,
-                        "bytes": 0,
-                        "sha256": None,
-                        "visible_text_sha256": None,
-                        "result_code": exc.code if isinstance(exc, RelayError) else "transport_error",
+                        "result_code": err_code,
                         "error_detail": type(exc).__name__,
                         "blob_path": None,
                         "content_changed": False,
@@ -1627,205 +1907,11 @@ class Fetcher:
                         self._attach_deck_date_fields(row, meta)
                     receipt["status"] = "crashed"
                     receipt["exit_code"] = EXIT_ERROR
+                    receipt["halted_reason"] = err_code
                     receipt["finished_at"] = captured_at
-                    self._record_row(receipt, receipt_path, row)
-                    raise
-
-                captured_at = self._now_iso()
-                if not resp["ok"]:
-                    code = resp["code"]
-                    row = {
-                        "url": url,
-                        "kind": kind,
-                        "co_id": meta["co_id"],
-                        "attempt": attempt,
-                        "attempted": True,
-                        "captured_at": captured_at,
-                        "http_status": resp.get("http_status"),
-                        "bytes": 0,
-                        "sha256": None,
-                        "visible_text_sha256": None,
-                        "result_code": code,
-                        "blob_path": None,
-                        "content_changed": False,
-                    }
-                    if resp.get("redirect_location"):
-                        row["redirect_location"] = resp["redirect_location"]
-                    if resp.get("error_detail"):
-                        row["error_detail"] = resp["error_detail"]
-                    if kind == "deck_pdf":
-                        self._attach_deck_date_fields(row, meta)
-                    try:
+                    with contextlib.suppress(OSError):
                         self._record_row(receipt, receipt_path, row)
-                    finally:
-                        if code in _BLOCKING_CODES:
-                            slot["mark_blocked"](code, url, captured_at)
-
-                    if code in _BLOCKING_CODES:
-                        return {
-                            "ok": False,
-                            "halted": True,
-                            "halt_reason": code,
-                            "row": row,
-                            "parsed": None,
-                        }
-                    last_outcome = {"ok": False, "halted": False, "row": row, "parsed": None}
-                    if resp.get("retryable") and attempt == 1:
-                        continue
-                    return last_outcome
-
-                raw = resp["raw"]
-                ctype = resp.get("content_type")
-                parsed = None
-                try:
-                    if kind == "deck_pdf":
-                        verified = verify_pdf(raw, content_type=ctype)
-                    elif kind == "financial_report":
-                        verified = verify_financial_report(
-                            raw, meta["co_id"], meta["western_year"], meta["season"], content_type=ctype
-                        )
-                    elif kind == "material_info":
-                        verified = verify_material_info(
-                            raw,
-                            meta["co_id"],
-                            content_type=ctype,
-                            spoke_date=meta["spoke_date"],
-                            spoke_time=meta["spoke_time"],
-                            seq_no=meta["seq_no"],
-                        )
-                    else:
-                        parsed = parse_conference_list(raw, meta["co_id"], content_type=ctype)
-                        verified = parsed
-                except Exception as exc:  # noqa: BLE001
-                    err_code = exc.code if isinstance(exc, RelayError) else "parse_error"
-                    row = {
-                        "url": url,
-                        "kind": kind,
-                        "co_id": meta["co_id"],
-                        "attempt": attempt,
-                        "attempted": True,
-                        "captured_at": captured_at,
-                        "http_status": 200,
-                        "bytes": len(raw),
-                        "sha256": sha256(raw) if raw else None,
-                        "visible_text_sha256": None,
-                        "result_code": err_code,
-                        "error_detail": type(exc).__name__,
-                        "blob_path": None,
-                        "content_changed": False,
-                    }
-                    if kind == "deck_pdf":
-                        self._attach_deck_date_fields(row, meta)
-                    self._record_row(receipt, receipt_path, row)
-                    return {"ok": False, "halted": False, "halt_reason": None, "row": row, "parsed": None}
-
-                if not verified["ok"]:
-                    code = verified["code"]
-                    row = {
-                        "url": url,
-                        "kind": kind,
-                        "co_id": meta["co_id"],
-                        "attempt": attempt,
-                        "attempted": True,
-                        "captured_at": captured_at,
-                        "http_status": 200,
-                        "bytes": len(raw),
-                        "sha256": sha256(raw) if raw else None,
-                        "visible_text_sha256": verified.get("visible_text_sha256"),
-                        "result_code": code,
-                        "blob_path": None,
-                        "content_changed": False,
-                    }
-                    if verified.get("encoding"):
-                        row["encoding"] = verified["encoding"]
-                    if kind == "deck_pdf":
-                        self._attach_deck_date_fields(row, meta)
-                    try:
-                        self._record_row(receipt, receipt_path, row)
-                    finally:
-                        if code in _BLOCKING_CODES:
-                            slot["mark_blocked"](code, url, captured_at)
-                    return {
-                        "ok": False,
-                        "halted": code in _BLOCKING_CODES,
-                        "halt_reason": code if code in _BLOCKING_CODES else None,
-                        "row": row,
-                        "parsed": parsed,
-                    }
-
-                # 存檔錯誤（索引毀損、符號連結、磁碟滿等）會影響後續每一筆，必須立即停掉整輪
-                vsha = verified.get("visible_text_sha256")
-                try:
-                    stored = self.store.store(
-                        url,
-                        kind,
-                        raw,
-                        visible_text_sha256=vsha,
-                        content_type=ctype,
-                        captured_at=captured_at,
-                    )
-                except (RelayError, OSError) as exc:
-                    err_code = exc.code if isinstance(exc, RelayError) else "storage_error"
-                    row = {
-                        "url": url,
-                        "kind": kind,
-                        "co_id": meta["co_id"],
-                        "attempt": attempt,
-                        "attempted": True,
-                        "captured_at": captured_at,
-                        "http_status": 200,
-                        "bytes": len(raw),
-                        "sha256": sha256(raw) if raw else None,
-                        "visible_text_sha256": vsha,
-                        "result_code": err_code,
-                        "error_detail": type(exc).__name__,
-                        "blob_path": None,
-                        "content_changed": False,
-                    }
-                    if kind == "deck_pdf":
-                        self._attach_deck_date_fields(row, meta)
-                    self._record_row(receipt, receipt_path, row)
-                    return {
-                        "ok": False,
-                        "halted": True,
-                        "halt_reason": err_code,
-                        "row": row,
-                        "parsed": parsed,
-                    }
-
-                result_code = verified["code"]
-                if kind != "conference_list" and stored["content_changed"]:
-                    result_code = "ok_content_changed"
-
-                row = {
-                    "url": url,
-                    "kind": kind,
-                    "co_id": meta["co_id"],
-                    "attempt": attempt,
-                    "attempted": True,
-                    "captured_at": captured_at,
-                    "http_status": 200,
-                    "bytes": len(raw),
-                    "sha256": stored["sha256"],
-                    "visible_text_sha256": vsha,
-                    "content_type": ctype,
-                    "result_code": result_code,
-                    "blob_path": stored["blob_path"],
-                    "storage_status": stored["storage_status"],
-                    "content_changed": stored["content_changed"],
-                    "previous_sha256": stored["previous_sha256"],
-                }
-                if verified.get("encoding"):
-                    row["encoding"] = verified["encoding"]
-                if kind == "deck_pdf":
-                    self._attach_deck_date_fields(row, meta)
-                self._record_row(receipt, receipt_path, row)
-                return {
-                    "ok": True,
-                    "halted": False,
-                    "row": row,
-                    "parsed": parsed,
-                }
+                raise
         return last_outcome
 
     @staticmethod
@@ -1903,7 +1989,7 @@ class Fetcher:
         job_id: str | None = None,
         resume: bool = True,
     ) -> dict:
-        """批次抓取法說列表／簡報 PDF、合併財報與重大訊息全文；列表永遠視為 pending_human（exit 3）且不進續跑完成。"""
+        """批次抓取法說列表／簡報 PDF、合併財報與重大訊息全文；抓列表永不回 complete/exit 0 且必列 needs_human，不進續跑完成。"""
         clean_codes = [validate_co_id(c) for c in codes]
         ym_list = iter_year_months(deck_start_ym, deck_end_ym) if (deck_start_ym or deck_end_ym) else []
         parsed_periods = [(p, *parse_period(p)) for p in periods]
@@ -1967,91 +2053,111 @@ class Fetcher:
                 ckpt.save(ckpt_data)
 
         receipt, receipt_path = self._init_receipt("batch", job_id)
-        halted_reason: str | None = None
-        failures = 0
-        discovered_pdfs: list[tuple[str, str]] = []
-        seen_pdf_urls: set[str] = set()
+        try:
+            halted_reason: str | None = None
+            failures = 0
+            discovered_pdfs: list[tuple[str, str]] = []
+            seen_pdf_urls: set[str] = set()
 
-        # 1. 法說會列表（永遠重抓、永遠列 needs_human 且不寫入續跑完成；中途熔斷後仍補齊未抓到的公司月份）
-        for code in clean_codes:
-            for west_y, _roc_y, month in ym_list:
-                ym_str = f"{west_y:04d}-{month:02d}"
-                list_url = build_conference_list_url(code, west_y, month)
-                if halted_reason:
-                    receipt["needs_human"].append({
-                        "co_id": code,
-                        "year_month": ym_str,
-                        "list_url": list_url,
-                        "blob_sha256": None,
-                        "receipt_id": receipt["run_id"],
-                        "picked_pdfs": [],
-                        "filename_like_count": 0,
-                        "unpicked_filenames": [],
-                        "tr_count": 0,
-                        "table_count": 0,
-                        "fetch_error_code": "not_attempted",
-                    })
-                    continue
-                res = self._fetch_one_url(list_url, receipt=receipt, receipt_path=receipt_path)
-                if res["ok"] and res["parsed"] is not None and "review" in res["parsed"]:
-                    review = dict(res["parsed"]["review"])
-                    review["year_month"] = ym_str
-                    review["list_url"] = list_url
-                    review["blob_sha256"] = res["row"].get("sha256")
-                    review["receipt_id"] = receipt["run_id"]
-                    receipt["needs_human"].append(review)
-                    for f in res["parsed"].get("valid_files", []):
-                        if f["url"] not in seen_pdf_urls:
-                            seen_pdf_urls.add(f["url"])
-                            discovered_pdfs.append((f["url"], f["filename"]))
-                    self._flush_receipt(receipt, receipt_path)
-                elif not res["ok"]:
-                    receipt["needs_human"].append({
-                        "co_id": code,
-                        "year_month": ym_str,
-                        "list_url": list_url,
-                        "blob_sha256": None,
-                        "receipt_id": receipt["run_id"],
-                        "picked_pdfs": [],
-                        "filename_like_count": 0,
-                        "unpicked_filenames": [],
-                        "tr_count": 0,
-                        "table_count": 0,
-                        "fetch_error_code": res["row"]["result_code"],
-                    })
-                    self._flush_receipt(receipt, receipt_path)
+            # 1. 法說會列表（永遠重抓、永遠列 needs_human 且不寫入續跑完成；中途熔斷後仍補齊未抓到的公司月份）
+            for code in clean_codes:
+                for west_y, _roc_y, month in ym_list:
+                    ym_str = f"{west_y:04d}-{month:02d}"
+                    list_url = build_conference_list_url(code, west_y, month)
+                    if halted_reason:
+                        receipt["needs_human"].append({
+                            "co_id": code,
+                            "year_month": ym_str,
+                            "list_url": list_url,
+                            "blob_sha256": None,
+                            "receipt_id": receipt["run_id"],
+                            "picked_pdfs": [],
+                            "filename_like_count": 0,
+                            "unpicked_filenames": [],
+                            "tr_count": 0,
+                            "table_count": 0,
+                            "fetch_error_code": "not_attempted",
+                        })
+                        continue
+                    res = self._fetch_one_url(list_url, receipt=receipt, receipt_path=receipt_path)
+                    if res["ok"] and res["parsed"] is not None and "review" in res["parsed"]:
+                        review = dict(res["parsed"]["review"])
+                        review["year_month"] = ym_str
+                        review["list_url"] = list_url
+                        review["blob_sha256"] = res["row"].get("sha256")
+                        review["receipt_id"] = receipt["run_id"]
+                        receipt["needs_human"].append(review)
+                        for f in res["parsed"].get("valid_files", []):
+                            if f["url"] not in seen_pdf_urls:
+                                seen_pdf_urls.add(f["url"])
+                                discovered_pdfs.append((f["url"], f["filename"]))
+                        self._flush_receipt(receipt, receipt_path)
+                    elif not res["ok"]:
+                        receipt["needs_human"].append({
+                            "co_id": code,
+                            "year_month": ym_str,
+                            "list_url": list_url,
+                            "blob_sha256": None,
+                            "receipt_id": receipt["run_id"],
+                            "picked_pdfs": [],
+                            "filename_like_count": 0,
+                            "unpicked_filenames": [],
+                            "tr_count": 0,
+                            "table_count": 0,
+                            "fetch_error_code": res["row"]["result_code"],
+                        })
+                        self._flush_receipt(receipt, receipt_path)
 
-                if res["halted"]:
-                    halted_reason = res["halt_reason"]
-                    continue
-                if not res["ok"]:
-                    failures += 1
-        if halted_reason and ym_list:
-            self._flush_receipt(receipt, receipt_path)
+                    if res["halted"]:
+                        halted_reason = res["halt_reason"]
+                        continue
+                    if not res["ok"]:
+                        failures += 1
+            if halted_reason and ym_list:
+                self._flush_receipt(receipt, receipt_path)
 
-        pending_human = bool(ym_list)
-        pdf_targets: list[tuple[str, str]] = []
-        if not list_only:
-            pdf_targets.extend(discovered_pdfs)
-        for pdf_url, fn in direct_pdfs:
-            if pdf_url not in {u for u, _ in pdf_targets}:
-                pdf_targets.append((pdf_url, fn))
+            pending_human = bool(ym_list)
+            pdf_targets: list[tuple[str, str]] = []
+            if not list_only:
+                pdf_targets.extend(discovered_pdfs)
+            for pdf_url, fn in direct_pdfs:
+                if pdf_url not in {u for u, _ in pdf_targets}:
+                    pdf_targets.append((pdf_url, fn))
 
-        # 2. 法說會簡報中文 PDF（逐檔記錄續跑點）
-        if not halted_reason:
+            # 2. 法說會簡報中文 PDF（逐檔記錄續跑點；已續跑完成先略過，其餘中途停掉時記為 not_attempted）
+            not_attempted_pdfs = 0
             for pdf_url, _fn in pdf_targets:
-                if halted_reason:
-                    break
                 target_key = f"pdf:{pdf_url}"
                 done_entry = self._is_checkpoint_done(ckpt_data, target_key) if (ckpt_data and resume) else None
                 if done_entry is not None:
                     receipt["skipped_resumed"].append({"target_key": target_key, **done_entry})
                     self._flush_receipt(receipt, receipt_path)
                     continue
+                if halted_reason:
+                    meta = validate_mops_url(pdf_url)
+                    row = {
+                        "url": pdf_url,
+                        "kind": "deck_pdf",
+                        "co_id": meta["co_id"],
+                        "attempt": 0,
+                        "attempted": False,
+                        "captured_at": self._now_iso(),
+                        "http_status": None,
+                        "bytes": 0,
+                        "sha256": None,
+                        "visible_text_sha256": None,
+                        "result_code": "not_attempted",
+                        "blob_path": None,
+                        "content_changed": False,
+                    }
+                    self._attach_deck_date_fields(row, meta)
+                    receipt["rows"].append(row)
+                    not_attempted_pdfs += 1
+                    continue
                 res = self._fetch_one_url(pdf_url, receipt=receipt, receipt_path=receipt_path)
                 if res["halted"]:
                     halted_reason = res["halt_reason"]
-                    break
+                    continue
                 if not res["ok"]:
                     failures += 1
                     continue
@@ -2063,21 +2169,50 @@ class Fetcher:
                         "result_code": res["row"]["result_code"],
                     }
                     ckpt.save(ckpt_data)
+            if not_attempted_pdfs:
+                self._flush_receipt(receipt, receipt_path)
 
-        # 3. 合併財報
-        if not halted_reason:
-            for code in clean_codes:
-                for _p_str, west_y, season in parsed_periods:
+            # 3. 合併財報
+            if not halted_reason:
+                for code in clean_codes:
+                    for _p_str, west_y, season in parsed_periods:
+                        if halted_reason:
+                            break
+                        fin_url = build_financial_report_url(code, west_y, season)
+                        target_key = f"fin:{fin_url}"
+                        done_entry = self._is_checkpoint_done(ckpt_data, target_key) if (ckpt_data and resume) else None
+                        if done_entry is not None:
+                            receipt["skipped_resumed"].append({"target_key": target_key, **done_entry})
+                            self._flush_receipt(receipt, receipt_path)
+                            continue
+                        res = self._fetch_one_url(fin_url, receipt=receipt, receipt_path=receipt_path)
+                        if res["halted"]:
+                            halted_reason = res["halt_reason"]
+                            break
+                        if not res["ok"]:
+                            failures += 1
+                            continue
+                        if ckpt and ckpt_data is not None:
+                            ckpt_data["completed"][target_key] = {
+                                "url": fin_url,
+                                "sha256": res["row"]["sha256"],
+                                "blob_path": res["row"]["blob_path"],
+                                "result_code": res["row"]["result_code"],
+                            }
+                            ckpt.save(ckpt_data)
+
+            # 4. 重大訊息全文
+            if not halted_reason:
+                for mat_url in mat_urls:
                     if halted_reason:
                         break
-                    fin_url = build_financial_report_url(code, west_y, season)
-                    target_key = f"fin:{fin_url}"
+                    target_key = f"mat:{mat_url}"
                     done_entry = self._is_checkpoint_done(ckpt_data, target_key) if (ckpt_data and resume) else None
                     if done_entry is not None:
                         receipt["skipped_resumed"].append({"target_key": target_key, **done_entry})
                         self._flush_receipt(receipt, receipt_path)
                         continue
-                    res = self._fetch_one_url(fin_url, receipt=receipt, receipt_path=receipt_path)
+                    res = self._fetch_one_url(mat_url, receipt=receipt, receipt_path=receipt_path)
                     if res["halted"]:
                         halted_reason = res["halt_reason"]
                         break
@@ -2086,66 +2221,53 @@ class Fetcher:
                         continue
                     if ckpt and ckpt_data is not None:
                         ckpt_data["completed"][target_key] = {
-                            "url": fin_url,
+                            "url": mat_url,
                             "sha256": res["row"]["sha256"],
                             "blob_path": res["row"]["blob_path"],
                             "result_code": res["row"]["result_code"],
                         }
                         ckpt.save(ckpt_data)
 
-        # 4. 重大訊息全文
-        if not halted_reason:
-            for mat_url in mat_urls:
-                if halted_reason:
-                    break
-                target_key = f"mat:{mat_url}"
-                done_entry = self._is_checkpoint_done(ckpt_data, target_key) if (ckpt_data and resume) else None
-                if done_entry is not None:
-                    receipt["skipped_resumed"].append({"target_key": target_key, **done_entry})
+            if ckpt and ckpt_data is not None:
+                if halted_reason in _BLOCKING_CODES:
+                    ckpt_data["status"] = "halted_blocked"
+                elif halted_reason == "daily_cap_reached":
+                    ckpt_data["status"] = "halted_daily_cap"
+                elif halted_reason is not None:
+                    ckpt_data["status"] = "halted_error"
+                elif failures > 0:
+                    ckpt_data["status"] = "completed_with_failures"
+                elif pending_human:
+                    ckpt_data["status"] = "pending_human"
+                else:
+                    ckpt_data["status"] = "complete"
+                ckpt.save(ckpt_data)
+
+            lists_fetched_count = sum(
+                1
+                for nh in receipt["needs_human"]
+                if not nh.get("fetch_error_code") and nh.get("blob_sha256") is not None
+            )
+            return self._finalize_receipt(
+                receipt,
+                receipt_path,
+                halted_reason=halted_reason,
+                non_blocking_failures=failures,
+                pending_human=pending_human,
+                extra_summary={
+                    "lists_fetched_count": lists_fetched_count,
+                    "pdfs_discovered_count": len(discovered_pdfs),
+                },
+            )
+        except Exception as exc:  # noqa: BLE001
+            if receipt.get("status") == "in_progress":
+                receipt["status"] = "crashed"
+                receipt["exit_code"] = EXIT_ERROR
+                receipt["halted_reason"] = exc.code if isinstance(exc, RelayError) else type(exc).__name__
+                receipt["finished_at"] = self._now_iso()
+                with contextlib.suppress(OSError):
                     self._flush_receipt(receipt, receipt_path)
-                    continue
-                res = self._fetch_one_url(mat_url, receipt=receipt, receipt_path=receipt_path)
-                if res["halted"]:
-                    halted_reason = res["halt_reason"]
-                    break
-                if not res["ok"]:
-                    failures += 1
-                    continue
-                if ckpt and ckpt_data is not None:
-                    ckpt_data["completed"][target_key] = {
-                        "url": mat_url,
-                        "sha256": res["row"]["sha256"],
-                        "blob_path": res["row"]["blob_path"],
-                        "result_code": res["row"]["result_code"],
-                    }
-                    ckpt.save(ckpt_data)
-
-        if ckpt and ckpt_data is not None:
-            if halted_reason in _BLOCKING_CODES:
-                ckpt_data["status"] = "halted_blocked"
-            elif halted_reason == "daily_cap_reached":
-                ckpt_data["status"] = "halted_daily_cap"
-            elif halted_reason is not None:
-                ckpt_data["status"] = "halted_error"
-            elif failures > 0:
-                ckpt_data["status"] = "completed_with_failures"
-            elif pending_human:
-                ckpt_data["status"] = "pending_human"
-            else:
-                ckpt_data["status"] = "complete"
-            ckpt.save(ckpt_data)
-
-        return self._finalize_receipt(
-            receipt,
-            receipt_path,
-            halted_reason=halted_reason,
-            non_blocking_failures=failures,
-            pending_human=pending_human,
-            extra_summary={
-                "lists_fetched_count": len(receipt["needs_human"]),
-                "pdfs_discovered_count": len(discovered_pdfs),
-            },
-        )
+            raise
 
     def fetch_deck_pdfs(
         self,
@@ -2238,151 +2360,161 @@ class Fetcher:
         FetchLedger(self.ledger_dir, self._today_str()).snapshot()
 
         receipt, receipt_path = self._init_receipt("recheck", job_id)
-        results: list[dict] = []
-        halted_reason: str | None = None
-        non_blocking_failures = 0
+        try:
+            results: list[dict] = []
+            halted_reason: str | None = None
+            non_blocking_failures = 0
 
-        for item in validated_items:
-            url = item["url"]
-            kind = item["kind"]
-            exp_sha = item["expected_sha256"]
-            exp_vsha = item["expected_visible_text_sha256"]
-            old_lossy = False
+            for item in validated_items:
+                url = item["url"]
+                kind = item["kind"]
+                exp_sha = item["expected_sha256"]
+                exp_vsha = item["expected_visible_text_sha256"]
+                old_lossy = False
 
-            # 優先讀取索引已存的可見文字指紋或原始 Content-Type，避免無標頭重解碼偏差
-            if kind != "deck_pdf" and exp_vsha is None:
-                hist_rec = self.store.find_record_for_sha(url, exp_sha)
-                if hist_rec and hist_rec.get("visible_text_sha256"):
-                    exp_vsha = hist_rec["visible_text_sha256"]
-                else:
-                    old_raw = self.store.read_blob(exp_sha, kind)
-                    if old_raw is not None:
-                        old_ct = hist_rec.get("content_type") if hist_rec else None
-                        old_text, old_enc = decode_html(old_raw, content_type=old_ct)
-                        if old_enc == "utf-8-replace":
-                            old_lossy = True
-                        else:
-                            exp_vsha = visible_text_sha256(old_text)
+                # 優先讀取索引已存的可見文字指紋或原始 Content-Type，避免無標頭重解碼偏差
+                if kind != "deck_pdf" and exp_vsha is None:
+                    hist_rec = self.store.find_record_for_sha(url, exp_sha)
+                    if hist_rec and hist_rec.get("visible_text_sha256"):
+                        exp_vsha = hist_rec["visible_text_sha256"]
+                    else:
+                        old_raw = self.store.read_blob(exp_sha, kind)
+                        if old_raw is not None:
+                            old_ct = hist_rec.get("content_type") if hist_rec else None
+                            old_text, old_enc = decode_html(old_raw, content_type=old_ct)
+                            if old_enc == "utf-8-replace":
+                                old_lossy = True
+                            else:
+                                exp_vsha = visible_text_sha256(old_text)
 
-            if halted_reason is not None:
-                results.append({
-                    "url": url,
-                    "kind": kind,
-                    "co_id": item["co_id"],
-                    "expected_sha256": exp_sha,
-                    "actual_sha256": None,
-                    "expected_visible_text_sha256": exp_vsha,
-                    "actual_visible_text_sha256": None,
-                    "recheck_status": "fetch_failed",
-                    "result_code": halted_reason,
-                    "unverified": True,
-                })
-                continue
+                if halted_reason is not None:
+                    results.append({
+                        "url": url,
+                        "kind": kind,
+                        "co_id": item["co_id"],
+                        "expected_sha256": exp_sha,
+                        "actual_sha256": None,
+                        "expected_visible_text_sha256": exp_vsha,
+                        "actual_visible_text_sha256": None,
+                        "recheck_status": "fetch_failed",
+                        "result_code": halted_reason,
+                        "unverified": True,
+                    })
+                    continue
 
-            res = self._fetch_one_url(url, receipt=receipt, receipt_path=receipt_path)
-            if res["halted"]:
-                halted_reason = res["halt_reason"]
-            if not res["ok"]:
-                if not res["halted"]:
+                res = self._fetch_one_url(url, receipt=receipt, receipt_path=receipt_path)
+                if res["halted"]:
+                    halted_reason = res["halt_reason"]
+                if not res["ok"]:
+                    if not res["halted"]:
+                        non_blocking_failures += 1
+                    results.append({
+                        "url": url,
+                        "kind": kind,
+                        "co_id": item["co_id"],
+                        "expected_sha256": exp_sha,
+                        "actual_sha256": res["row"].get("sha256"),
+                        "expected_visible_text_sha256": exp_vsha,
+                        "actual_visible_text_sha256": res["row"].get("visible_text_sha256"),
+                        "recheck_status": "fetch_failed",
+                        "result_code": res["row"]["result_code"],
+                        "unverified": True,
+                    })
+                    continue
+
+                act_sha = res["row"]["sha256"]
+                act_vsha = res["row"].get("visible_text_sha256")
+                act_lossy = res["row"].get("encoding") == "utf-8-replace"
+                if act_sha == exp_sha:
+                    entry = {
+                        "url": url,
+                        "kind": kind,
+                        "co_id": item["co_id"],
+                        "expected_sha256": exp_sha,
+                        "actual_sha256": act_sha,
+                        "expected_visible_text_sha256": exp_vsha,
+                        "actual_visible_text_sha256": act_vsha,
+                        "recheck_status": "same",
+                        "result_code": "recheck_same",
+                        "unverified": False,
+                    }
+                elif kind == "deck_pdf":
+                    # PDF 指紋不同時不判文字，標「待比文字」，交由 4b 取字程式接手。
                     non_blocking_failures += 1
-                results.append({
-                    "url": url,
-                    "kind": kind,
-                    "co_id": item["co_id"],
-                    "expected_sha256": exp_sha,
-                    "actual_sha256": res["row"].get("sha256"),
-                    "expected_visible_text_sha256": exp_vsha,
-                    "actual_visible_text_sha256": res["row"].get("visible_text_sha256"),
-                    "recheck_status": "fetch_failed",
-                    "result_code": res["row"]["result_code"],
-                    "unverified": True,
-                })
-                continue
+                    entry = {
+                        "url": url,
+                        "kind": kind,
+                        "co_id": item["co_id"],
+                        "expected_sha256": exp_sha,
+                        "actual_sha256": act_sha,
+                        "expected_visible_text_sha256": None,
+                        "actual_visible_text_sha256": None,
+                        "recheck_status": "pending_text_compare",
+                        "result_code": "recheck_pending_text_compare",
+                        "text_compare_pending": True,
+                        "handoff": "4b_pdf_extract",
+                        "unverified": False,
+                    }
+                elif exp_vsha is not None and not old_lossy and not act_lossy and act_vsha == exp_vsha:
+                    entry = {
+                        "url": url,
+                        "kind": kind,
+                        "co_id": item["co_id"],
+                        "expected_sha256": exp_sha,
+                        "actual_sha256": act_sha,
+                        "expected_visible_text_sha256": exp_vsha,
+                        "actual_visible_text_sha256": act_vsha,
+                        "recheck_status": "bytes_changed_text_same",
+                        "result_code": "recheck_bytes_changed_text_same",
+                        "unverified": False,
+                    }
+                else:
+                    non_blocking_failures += 1
+                    text_cmp_status = (
+                        "decode_lossy"
+                        if (old_lossy or act_lossy)
+                        else ("old_visible_text_unavailable" if exp_vsha is None else "visible_text_changed")
+                    )
+                    entry = {
+                        "url": url,
+                        "kind": kind,
+                        "co_id": item["co_id"],
+                        "expected_sha256": exp_sha,
+                        "actual_sha256": act_sha,
+                        "expected_visible_text_sha256": exp_vsha,
+                        "actual_visible_text_sha256": act_vsha,
+                        "recheck_status": "content_changed",
+                        "result_code": "recheck_content_changed",
+                        "text_compare_status": text_cmp_status,
+                        "unverified": False,
+                    }
+                results.append(entry)
 
-            act_sha = res["row"]["sha256"]
-            act_vsha = res["row"].get("visible_text_sha256")
-            act_lossy = res["row"].get("encoding") == "utf-8-replace"
-            if act_sha == exp_sha:
-                entry = {
-                    "url": url,
-                    "kind": kind,
-                    "co_id": item["co_id"],
-                    "expected_sha256": exp_sha,
-                    "actual_sha256": act_sha,
-                    "expected_visible_text_sha256": exp_vsha,
-                    "actual_visible_text_sha256": act_vsha,
-                    "recheck_status": "same",
-                    "result_code": "recheck_same",
-                    "unverified": False,
-                }
-            elif kind == "deck_pdf":
-                # PDF 指紋不同時不判文字，標「待比文字」，交由 4b 取字程式接手。
-                non_blocking_failures += 1
-                entry = {
-                    "url": url,
-                    "kind": kind,
-                    "co_id": item["co_id"],
-                    "expected_sha256": exp_sha,
-                    "actual_sha256": act_sha,
-                    "expected_visible_text_sha256": None,
-                    "actual_visible_text_sha256": None,
-                    "recheck_status": "pending_text_compare",
-                    "result_code": "recheck_pending_text_compare",
-                    "text_compare_pending": True,
-                    "handoff": "4b_pdf_extract",
-                    "unverified": False,
-                }
-            elif exp_vsha is not None and not old_lossy and not act_lossy and act_vsha == exp_vsha:
-                entry = {
-                    "url": url,
-                    "kind": kind,
-                    "co_id": item["co_id"],
-                    "expected_sha256": exp_sha,
-                    "actual_sha256": act_sha,
-                    "expected_visible_text_sha256": exp_vsha,
-                    "actual_visible_text_sha256": act_vsha,
-                    "recheck_status": "bytes_changed_text_same",
-                    "result_code": "recheck_bytes_changed_text_same",
-                    "unverified": False,
-                }
-            else:
-                non_blocking_failures += 1
-                text_cmp_status = (
-                    "decode_lossy"
-                    if (old_lossy or act_lossy)
-                    else ("old_visible_text_unavailable" if exp_vsha is None else "visible_text_changed")
-                )
-                entry = {
-                    "url": url,
-                    "kind": kind,
-                    "co_id": item["co_id"],
-                    "expected_sha256": exp_sha,
-                    "actual_sha256": act_sha,
-                    "expected_visible_text_sha256": exp_vsha,
-                    "actual_visible_text_sha256": act_vsha,
-                    "recheck_status": "content_changed",
-                    "result_code": "recheck_content_changed",
-                    "text_compare_status": text_cmp_status,
-                    "unverified": False,
-                }
-            results.append(entry)
-
-        receipt["recheck_results"] = results
-        counts = {
-            "same": sum(1 for r in results if r["recheck_status"] == "same"),
-            "bytes_changed_text_same": sum(1 for r in results if r["recheck_status"] == "bytes_changed_text_same"),
-            "pending_text_compare": sum(1 for r in results if r["recheck_status"] == "pending_text_compare"),
-            "content_changed": sum(1 for r in results if r["recheck_status"] == "content_changed"),
-            "fetch_failed": sum(1 for r in results if r["recheck_status"] == "fetch_failed"),
-        }
-        return self._finalize_receipt(
-            receipt,
-            receipt_path,
-            halted_reason=halted_reason,
-            non_blocking_failures=non_blocking_failures,
-            extra_summary={
-                "recheck_counts": counts,
-                "unverified_urls": [r["url"] for r in results if r["unverified"]],
-                "changed_urls": [r["url"] for r in results if r["recheck_status"] in ("content_changed", "pending_text_compare")],
-            },
-        )
+            receipt["recheck_results"] = results
+            counts = {
+                "same": sum(1 for r in results if r["recheck_status"] == "same"),
+                "bytes_changed_text_same": sum(1 for r in results if r["recheck_status"] == "bytes_changed_text_same"),
+                "pending_text_compare": sum(1 for r in results if r["recheck_status"] == "pending_text_compare"),
+                "content_changed": sum(1 for r in results if r["recheck_status"] == "content_changed"),
+                "fetch_failed": sum(1 for r in results if r["recheck_status"] == "fetch_failed"),
+            }
+            return self._finalize_receipt(
+                receipt,
+                receipt_path,
+                halted_reason=halted_reason,
+                non_blocking_failures=non_blocking_failures,
+                extra_summary={
+                    "recheck_counts": counts,
+                    "unverified_urls": [r["url"] for r in results if r["unverified"]],
+                    "changed_urls": [r["url"] for r in results if r["recheck_status"] in ("content_changed", "pending_text_compare")],
+                },
+            )
+        except Exception as exc:  # noqa: BLE001
+            if receipt.get("status") == "in_progress":
+                receipt["status"] = "crashed"
+                receipt["exit_code"] = EXIT_ERROR
+                receipt["halted_reason"] = exc.code if isinstance(exc, RelayError) else type(exc).__name__
+                receipt["finished_at"] = self._now_iso()
+                with contextlib.suppress(OSError):
+                    self._flush_receipt(receipt, receipt_path)
+            raise
