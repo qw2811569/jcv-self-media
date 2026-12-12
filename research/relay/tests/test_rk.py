@@ -731,8 +731,8 @@ class RkToolboxTests(unittest.TestCase):
             pins_path=None,
         )
         self.assertEqual(rc_full, 3, out_full)
-        self.assertIn("圖片辨識：63056 ｜ PDF 內建文字：63066", out_full)
-        self.assertIn("圖片辨識：4.476% ｜ PDF 內建文字：4476%", out_full)
+        self.assertIn("圖片辨識：63,056 ｜ PDF 內建文字：63,066", out_full)
+        self.assertIn("圖片辨識：4.476% ｜ PDF 內建文字：4,476%", out_full)
         self.assertIn("整頁沒有 PDF 內建文字", out_full)
         self.assertIn("rk page 9901", out_full)
         self.assertNotIn("未來十二月簡報", out_full)
