@@ -1623,6 +1623,129 @@ class RkReviewRound3Tests(unittest.TestCase):
         self.assertIn("刪整個資料夾前先備份 `company-names.json`", doc)
 
 
+class RkFindTests(unittest.TestCase):
+    def setUp(self):
+        holder = tempfile.TemporaryDirectory()
+        self.addCleanup(holder.cleanup)
+        self.home = Path(holder.name) / "rk-home"
+        env = unittest.mock.patch.dict(os.environ, {"RK_HOME": str(self.home)})
+        env.start()
+        self.addCleanup(env.stop)
+
+    def _collect(self, code, name, date, specs):
+        from test_search import make_fetch_receipt
+
+        dirs = toolbox.ensure_rk_layout(self.home)
+        raw = make_synthetic_pdf(len(specs), f"{code}-{date}")
+        original_sha = sha256(raw)
+        original = dirs["fetch"] / "blobs" / f"{original_sha}.pdf"
+        original.parent.mkdir(exist_ok=True)
+        original.write_bytes(raw)
+        extracted = pdftext.extract_pdf(original, runner=make_pdftext_runner({original_sha: specs}))
+        text_path = dirs["pdftext"] / f"{original_sha}.pdftext.json"
+        pdftext.save_json_atomic(text_path, extracted)
+        receipt = make_fetch_receipt(raw, code=code, date=date)
+        receipt_path = self.home / toolbox._verified_receipt_relpath(code, date, original_sha)
+        receipt_path.write_text(jsjson.pretty(receipt), encoding="utf-8")
+        ingested = deck.ingest_verified(original, text_path, receipt, company_name=name, stock_code=code, doc_date=date)
+        self.assertTrue(ingested["ok"], ingested.get("codes"))
+        doc = ingested["deck"]
+        (dirs["verified"] / f"{code}-{date}-{original_sha[:12]}.json").write_text(jsjson.pretty(doc), encoding="utf-8")
+        return doc
+
+    def test_find_cross_company_excerpts_provenance_cutoff_and_cap(self):
+        line_a = "甲組合成品項漲價 8%"
+        line_b = "乙組合成品項缺貨 6%"
+        old = self._collect("9901", "合成甲", "2026-12-01", [
+            {"ocr": "無關合成內文\n" + line_a, "native": "無關合成內文\n" + line_a},
+        ])
+        self._collect("9901", "合成甲", "2026-12-02", [
+            {"ocr": "第二份合成品項漲價", "native": "第二份合成品項漲價"},
+        ])
+        other = self._collect("9902", "合成乙", "2026-12-12", [{"ocr": line_b, "native": line_b}])
+        self._collect("9903", "合成丙", "2026-12-13", [
+            {"ocr": "未來合成資料漲價", "native": "未來合成資料漲價"},
+        ])
+        toolbox.rebuild_search_index(self.home)
+
+        with unittest.mock.patch.object(toolbox, "taipei_now", return_value=FIXED_NOW):
+            rc, out, err = _run_rk(["find", "漲價", "缺貨"])
+        self.assertEqual((rc, err), (0, ""), out)
+        self.assertTrue(out.startswith("截止日：2026-12-12｜詞：漲價、缺貨｜"))
+        for doc, line in [(old, line_a), (other, line_b)]:
+            self.assertIn(
+                f"## {doc['stock_code']} {doc['company_name']}｜{doc['doc_date']}｜第 1 頁｜"
+                f"原件 SHA：{doc['original_sha256'][:12]}｜{doc['source_url']}\n{line}\n",
+                out,
+            )
+        self.assertNotIn("無關合成內文", out)
+        self.assertNotIn("未來合成資料", out)
+        self.assertEqual(out.count("## 9901 "), 2)
+
+        rc, out, err = _run_rk(["find", "漲價", "缺貨", "--per-company", "1", "--cutoff", "2026-12-12"])
+        self.assertEqual((rc, err), (0, ""), out)
+        self.assertEqual(out.count("## 9901 "), 1)
+        self.assertEqual(out.count("## 9902 "), 1)
+
+        with unittest.mock.patch.object(search, "MAX_LIMIT", 1):
+            rc, out, err = _run_rk(["find", "漲價", "缺貨", "--cutoff", "2026-12-12"])
+        self.assertEqual((rc, err), (3, ""), out)
+        self.assertIn("另有 2 頁未進候選", out)
+
+    def test_find_checks_numbers_and_reports_budget_omissions(self):
+        long_hit = "合成缺貨說明 " * 160
+        doc = self._collect("9901", "合成甲", "2026-12-01", [
+            {"ocr": long_hit + "42%", "native": long_hit + "42%"},
+            {"ocr": long_hit + "42%", "native": long_hit + "43%"},
+        ])
+        toolbox.rebuild_search_index(self.home)
+
+        argv = ["find", "缺貨", "--cutoff", "2026-12-12"]
+        rc, out, err = _run_rk(argv)
+        self.assertEqual((rc, err), (3, ""), out)
+        self.assertLessEqual(toolbox.estimate_tokens(out), toolbox.DEFAULT_BUDGET_TOKENS)
+        self.assertEqual(out.count("## 9901 "), 1)
+        self.assertIn("第 1 頁｜", out)
+        self.assertNotIn("要人看，用 `rk page 9901 ", out)
+        self.assertEqual(out.splitlines()[-1], "還有 1 頁沒列（其中 1 頁數字待核或無內建文字，要人看），加 --budget 看更多")
+
+        rc, out, err = _run_rk(argv + ["--budget", "8000"])
+        self.assertEqual((rc, err), (3, ""), out)
+        self.assertEqual(out.count("## 9901 "), 2)
+        self.assertIn("圖片辨識：42% ｜ PDF 內建文字：43%", out)
+        self.assertIn(
+            f"[要人看，用 `rk page 9901 2 --date 2026-12-01 --sha {doc['original_sha256'][:12]}` 看原頁]",
+            out,
+        )
+
+    def test_find_empty_index_no_match_and_errors(self):
+        argv = ["find", "漲價", "--cutoff", "2026-12-12"]
+        for built in (False, True):
+            with self.subTest(built=built):
+                if built:
+                    toolbox.rebuild_search_index(self.home)
+                rc, out, err = _run_rk(argv)
+                self.assertEqual((rc, err), (3, ""))
+                self.assertIn("還沒收過簡報，先跑 `rk get`", out)
+                self.assertEqual(self.home.exists(), built)
+
+        text = "僅供測試的合成段落"
+        self._collect("9901", "合成甲", "2026-12-13", [{"ocr": text, "native": text}])
+        toolbox.rebuild_search_index(self.home)
+        for cutoff in ("2026-12-12", "2026-12-13"):
+            rc, out, err = _run_rk(["find", "漲價", "--cutoff", cutoff])
+            self.assertEqual((rc, err), (3, ""))
+            self.assertIn("找不到符合的簡報頁", out)
+        for options in (["--budget", "0"], ["--per-company", "0"], ["--cutoff", "2026-13-01"]):
+            rc, out, err = _run_rk(argv + options)
+            self.assertEqual((rc, out), (2, ""))
+            self.assertTrue(err)
+        (self.home / "index" / search.INDEX_FILENAME).unlink()
+        rc, out, err = _run_rk(argv)
+        self.assertEqual((rc, out), (2, ""))
+        self.assertIn("index_missing", err)
+
+
 class RkCheckTests(unittest.TestCase):
     def setUp(self):
         holder = tempfile.TemporaryDirectory()

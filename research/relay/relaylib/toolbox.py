@@ -2475,6 +2475,164 @@ def run_ask(
 
 
 # ---------------------------------------------------------------------------
+# `rk find`
+# ---------------------------------------------------------------------------
+
+def _find_excerpt(page_text: str, matched_lines: list[dict]) -> str:
+    spans = []
+    for start, end in sorted((line["start"], line["end"]) for line in matched_lines):
+        if spans and start <= spans[-1][1]:
+            start, previous_end = spans.pop()
+            end = max(end, previous_end)
+        spans.append((start, end))
+    return "\n\n".join(page_text[start:end] for start, end in spans) if spans else page_text
+
+
+def _find_index_meta(path: Path) -> dict:
+    meta = _read_json_safe(path, "index_meta_invalid")
+    if (
+        not isinstance(meta, dict) or meta.get("schema") != SCHEMA_INDEX_META
+        or type(meta.get("doc_count")) is not int or meta["doc_count"] < 0
+        or not isinstance(meta.get("verified_index"), dict)
+    ):
+        raise RkError("index_meta_invalid")
+    return meta
+
+
+def _find_omitted_notice(pages: int, needs_human: int) -> str:
+    detail = f"（其中 {needs_human} 頁數字待核或無內建文字，要人看）" if needs_human else ""
+    return f"還有 {pages} 頁沒列{detail}，加 --budget 看更多"
+
+
+def run_find(
+    terms: list[str],
+    *,
+    home=None,
+    cutoff=None,
+    budget: int = DEFAULT_BUDGET_TOKENS,
+    per_company: int = search.DEFAULT_PER_DOC_LIMIT,
+    search_mod=search,
+) -> dict:
+    """跨公司列出已收簡報的命中原文，每頁保留可核對的出處。"""
+    if type(budget) is not int or budget < 1:
+        raise RkError("budget_invalid", str(budget))
+
+    cutoff = cutoff if cutoff is not None else taipei_now().date().isoformat()
+    rk_home = resolve_rk_home(home)
+    index_dir = rk_home / "index"
+    corpus_dir = rk_home / "decks-md"
+    meta_path = index_dir / "rk-index-meta.json"
+    if index_dir.is_symlink():
+        raise RkError("state_symlink", index_dir.name)
+    if rk_home.is_file() or index_dir.is_file():
+        raise RkError("index_meta_invalid", "RK_HOME 或索引路徑不是資料夾")
+
+    result = None
+    try:
+        result = search_mod.find(
+            index_dir, corpus_dir, terms=terms, cutoff=cutoff,
+            per_doc_limit=per_company, limit=search.MAX_LIMIT, eligible_only=True,
+        )
+    except RelayError as error:
+        if error.code != "index_missing":
+            raise
+        if (
+            meta_path.exists() or meta_path.is_symlink()
+            or (rk_home / "verified-manifest.json").exists() or load_verified_decks(rk_home)
+        ):
+            raise RkError("index_missing", "請重跑 rk get 重建索引") from None
+
+    if result is not None:
+        terms = result["query"]["terms"]
+    header = f"截止日：{cutoff}｜詞：{'、'.join(terms)}｜預算：約 {budget} token"
+    if result is None or not result["results"]:
+        empty = result is None
+        if result is not None and result["status"] == "no_document":
+            if meta_path.exists() or meta_path.is_symlink():
+                empty = _find_index_meta(meta_path)["doc_count"] == 0
+        message = "還沒收過簡報，先跑 `rk get`" if empty else "找不到符合的簡報頁"
+        return {
+            "pages_included": 0,
+            "pages_omitted": 0,
+            "exit_code": EXIT_NEEDS_HUMAN,
+            "text": f"{header}\n\n{message}\n",
+        }
+
+    sources = _find_index_meta(meta_path)["verified_index"]
+    company_counts = Counter()
+    hits = []
+    for hit in result["results"]:
+        code = hit["stock_code"]
+        if company_counts[code] < per_company:
+            hits.append(hit)
+            company_counts[code] += 1
+
+    beyond_search_limit = result["total_matched_pages"] - len(result["results"])
+    sections = [header]
+    warnings = []
+    if beyond_search_limit:
+        warnings.append(
+            f"檢索最多取 {search.MAX_LIMIT} 頁，另有 {beyond_search_limit} 頁未進候選。"
+            "可能有公司未列到，可改用更明確的詞。"
+        )
+
+    checked_pages = []
+    for hit in hits:
+        code, date, page_num = hit["stock_code"], hit["doc_date"], hit["page_number"]
+        source = sources.get(hit["doc_id"].removeprefix("verified:"))
+        if not isinstance(source, dict):
+            raise RkError("index_meta_invalid", "命中頁找不到原件出處，請重跑 rk get")
+        orig_sha, url = source.get("original_sha256"), source.get("source_url")
+        if (
+            not isinstance(orig_sha, str) or not deck.HEX64.fullmatch(orig_sha)
+            or hit["doc_id"] != f"verified:{code}:{date}:{orig_sha[:12]}"
+            or not isinstance(url, str) or not url
+        ):
+            raise RkError("index_meta_invalid", "原件出處與命中頁不符，請重跑 rk get")
+        page = search_mod.read_page(
+            index_dir, corpus_dir, doc_id=hit["doc_id"], page_number=page_num,
+            cutoff=cutoff, eligible_only=True,
+        )
+        if page["page_text_sha256"] != hit["page_text_sha256"]:
+            raise RkError("index_corpus_changed", "查詢途中索引已更新，請重跑 rk find")
+        body = page["page_text"]
+        layer = page["pdf_text_layer"]
+        check = compare_page_numbers(body, layer["text"] if layer["available"] else "")
+        page_header = (
+            f"## {code} {hit['company_name']}｜{date}｜第 {page_num} 頁｜原件 SHA：{orig_sha[:12]}｜{url}"
+        )
+        excerpt = _find_excerpt(body, hit["matched_lines"])
+        footer = _build_page_footer_lines(code, page_num, date, check, orig_sha)
+        section = "\n".join([page_header, excerpt] + footer)
+        checked_pages.append((section, check["needs_human"]))
+
+    needs_human_pages = sum(flag for _, flag in checked_pages)
+    omitted_needs_human = needs_human_pages
+    pages_included = 0
+    for section, page_needs_human in checked_pages:
+        remaining = len(checked_pages) - pages_included - 1
+        remaining_needs_human = omitted_needs_human - page_needs_human
+        notice = [_find_omitted_notice(remaining, remaining_needs_human)] if remaining else []
+        candidate = "\n\n".join(sections + [section] + warnings + notice) + "\n"
+        if estimate_tokens(candidate) > budget:
+            break
+        sections.append(section)
+        pages_included += 1
+        omitted_needs_human = remaining_needs_human
+
+    pages_omitted = len(checked_pages) - pages_included
+    if pages_omitted:
+        warnings.append(_find_omitted_notice(pages_omitted, omitted_needs_human))
+    needs_human = needs_human_pages > 0 or beyond_search_limit > 0 or not pages_included
+    return {
+        "pages_included": pages_included,
+        "pages_omitted": pages_omitted,
+        "exit_code": EXIT_NEEDS_HUMAN if needs_human else EXIT_OK,
+        "text": "\n\n".join(sections + warnings) + "\n",
+    }
+
+
+# ---------------------------------------------------------------------------
 # `rk page`（macOS 限定，非 macOS 明確報錯不可略過）
 # ---------------------------------------------------------------------------
 
