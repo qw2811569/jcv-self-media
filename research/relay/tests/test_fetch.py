@@ -1887,6 +1887,8 @@ class Round8MinorFixesTests(FetchTestCase):
             "<html><head><title>2025年第3季合併財務報告</title></head><body><div class='header'><div>9901 測試甲 2025年第3季合併財務報告</div></div></body></html>",
             "<html><head><title>2025 Consolidated Financial Report</title></head><body><div class='header'><div>9901 測試甲 2025Q3 Consolidated Financial Report</div></div></body></html>",
             "<html><head><title>Financial report</title></head><body><div class='header'><div>9901 測試甲 2025-09-30 September 30, 2026 and 2025 2025Q3 Consolidated Financial Report</div></div></body></html>",
+            "<html><head><title>Financial report</title></head><body><div class='header'><div>9901 測試甲 2026 &amp; 2025 2025Q3 Consolidated Financial Report</div></div></body></html>",
+            "<html><head><title>Financial report</title></head><body><div class='header'><div>9901 測試甲 Q3 2025 2025.Q3 2025H1 H1 2025 2025Q3 Consolidated Financial Report</div></div></body></html>",
             make_financial_html("9901", "測試甲", 2025, 3).decode("cp950"),
         ]
         for idx, html_str in enumerate(bad_pages):
@@ -1899,6 +1901,79 @@ class Round8MinorFixesTests(FetchTestCase):
         real_2025 = make_financial_html("2025", "測試鋼鐵", 2025, 3, encoding="cp950")
         v_ok = fetch.verify_financial_report(real_2025, "2025", 2025, 3)
         self.assertTrue(v_ok["ok"])
+
+    def test_lock_held_during_request_post_response_pacing_and_resume_before_not_attempted(self):
+        import fcntl
+
+        fin1 = make_financial_html("9901", "測試甲", 2026, 3)
+        srv = MockMopsServer(lambda _p, _i: {"status": 200, "body": fin1})
+        self.addCleanup(srv.close)
+        base_transport = fetch.LocalTestTransport("127.0.0.1", srv.port)
+        lock_file = self.ledger / ".lock-mops-fetch"
+        observed = {"lock_blocked": False}
+
+        class LockAndClockTransport:
+            def __init__(self, test_case):
+                self.tc = test_case
+
+            def get(self, url, *, max_bytes):
+                # 連線當下必須仍持有 .lock-mops-fetch（非阻塞 flock 必須失敗）
+                with open(lock_file, "a+", encoding="utf-8") as fh:
+                    try:
+                        fcntl.flock(fh.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    except BlockingIOError:
+                        observed["lock_blocked"] = True
+                    else:
+                        fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
+                # 模擬連線耗時 3.5 秒，pacing.json 必須記回應結束後的時間（1003.5）
+                self.tc._clock += 3.5
+                return base_transport.get(url, max_bytes=max_bytes)
+
+        fetcher = self.make_fetcher(srv, transport=LockAndClockTransport(self))
+        res = fetcher.fetch_financials(["9901"], ["2026Q3"])
+        self.assertEqual(res["exit_code"], fetch.EXIT_OK)
+        self.assertTrue(observed["lock_blocked"])
+        pacing = jsjson.loads((self.ledger / "pacing.json").read_bytes())
+        self.assertEqual(pacing["last_request_epoch"], 1003.5)
+
+        # 續跑已完成 PDF 遇後續熔斷時，已完成者應列 skipped_resumed，未抓到者列 not_attempted
+        list_two = make_conference_html(
+            conf_row("9901", "測試甲", "115/11/10", "場次", pdf_anchor("990120261110M001.pdf") + pdf_anchor("990120261110M002.pdf"))
+        )
+        pdf1 = make_pdf(b"resumed-pdf-1")
+
+        def handler_res(path, _idx):
+            if "co_id=9901" in path:
+                return {"status": 200, "body": list_two}
+            if "co_id=9902" in path:
+                return {"status": 429, "body": b"rate limited"}
+            if path == "/nas/STR/990120261110M001.pdf":
+                return {"status": 200, "body": pdf1}
+            return {"status": 404}
+
+        srv_res = MockMopsServer(handler_res)
+        self.addCleanup(srv_res.close)
+        state_res = self.tmp / "state-resume-halt"
+        ledger_res = self.tmp / "ledger-resume-halt"
+        f_res = fetch.Fetcher(
+            state_res,
+            ledger_dir=ledger_res,
+            transport=fetch.LocalTestTransport("127.0.0.1", srv_res.port),
+            now_fn=lambda: FIXED_NOW,
+            clock_fn=self.fake_clock,
+            sleep_fn=self.fake_sleep,
+        )
+        pdf1_url = fetch.build_deck_pdf_url("9901", "990120261110M001.pdf")
+        r_pre = f_res.fetch_deck_pdfs([pdf1_url], job_id="job-res-halt")
+        self.assertEqual(r_pre["exit_code"], fetch.EXIT_OK)
+
+        r_halt = f_res.fetch_decks(["9901", "9902"], "2026-11", "2026-11", job_id="job-res-halt", resume=True)
+        self.assertEqual(r_halt["exit_code"], fetch.EXIT_BLOCKED)
+        self.assertEqual([s["target_key"] for s in r_halt["skipped_resumed"]], [f"pdf:{pdf1_url}"])
+        pdf_rows = [r for r in r_halt["rows"] if r["kind"] == "deck_pdf"]
+        self.assertEqual(len(pdf_rows), 1)
+        self.assertTrue(pdf_rows[0]["url"].endswith("990120261110M002.pdf"))
+        self.assertEqual(pdf_rows[0]["result_code"], "not_attempted")
 
 
 if __name__ == "__main__":

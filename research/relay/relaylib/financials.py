@@ -251,11 +251,13 @@ def validate_receipt(receipt: dict, raw_bytes: bytes) -> dict:
 
         def _validate_fetch_row(row: dict) -> dict:
             kind = row.get("kind")
-            if kind is not None and kind != "financial_report":
+            if kind != "financial_report":
                 raise RelayError("financial_receipt_invalid", f"unsupported_kind:{kind}")
             result_code = row.get("result_code")
-            if result_code is not None and result_code not in ("ok", "ok_content_changed", "soft_not_found"):
-                raise RelayError("financial_receipt_row_failed", str(result_code))
+            if not isinstance(result_code, str) or not result_code:
+                raise RelayError("financial_receipt_invalid", "missing_result_code")
+            if result_code not in ("ok", "ok_content_changed", "soft_not_found"):
+                raise RelayError("financial_receipt_row_failed", result_code)
             return _validate_single_receipt_row(row, actual_sha)
 
         if len(matched) == 1:

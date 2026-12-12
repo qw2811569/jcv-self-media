@@ -691,7 +691,10 @@ def _contains_token(text: str, token: str) -> bool:
     return bool(pat.search(text))
 
 
-_FIN_PERIOD_TOKEN_RE = re.compile(r"\b(?:19|20)\d{2}[\s/-]*Q[1-4]\b", re.I)
+_FIN_PERIOD_TOKEN_RE = re.compile(
+    r"\b(?:(?:19|20)\d{2}[\s./-]*(?:Q[1-4]|H[12])|(?:Q[1-4]|H[12])[\s./-]*(?:19|20)\d{2})\b",
+    re.I,
+)
 _FIN_ZH_YEAR_RE = re.compile(r"(?<![0-9A-Za-z])(?:19|20)\d{2}\s*(?:年|第[1-4]季)")
 _FIN_ISO_DATE_RE = re.compile(
     r"(?<![0-9A-Za-z])(?:19|20)\d{2}[-/.](?:0?[1-9]|1[0-2])[-/.](?:0?[1-9]|[12]\d|3[01])(?![0-9A-Za-z])"
@@ -708,19 +711,19 @@ _FIN_YEAR_BEFORE_REPORT_RE = re.compile(
 )
 _FIN_ZH_PREFIX_YEAR_RE = re.compile(r"(?<![0-9A-Za-z])(?:西元|民國)\s*(?:19|20)?\d{2,4}\b")
 _FIN_FY_YEAR_RE = re.compile(r"(?<![0-9A-Za-z])(?:FY|CY)\s*(?:19|20)\d{2}\b", re.I)
-_FIN_CONJ_YEAR_RE = re.compile(r"\b(?:and|to|through|vs\.?|versus|&)\s+(?:19|20)\d{2}\b", re.I)
+_FIN_CONJ_YEAR_RE = re.compile(r"(?:\b(?:and|to|through|vs\.?|versus)|&)\s+(?:19|20)\d{2}\b", re.I)
 
 
 def _strip_financial_year_tokens(text: str) -> str:
     """移除標題與頁首中的期別、日期、西元／民國年份標記，避免把年份誤當公司代號。"""
-    cleaned = _FIN_PERIOD_TOKEN_RE.sub(" __PERIOD__ ", text)
+    cleaned = _FIN_CONJ_YEAR_RE.sub(" __YEAR__ ", text)
+    cleaned = _FIN_PERIOD_TOKEN_RE.sub(" __PERIOD__ ", cleaned)
     cleaned = _FIN_ZH_YEAR_RE.sub(" __YEAR__ ", cleaned)
     cleaned = _FIN_ISO_DATE_RE.sub(" __DATE__ ", cleaned)
     cleaned = _FIN_EN_MONTH_DATE_RE.sub(" __DATE__ ", cleaned)
     cleaned = _FIN_YEAR_BEFORE_REPORT_RE.sub(" __YEAR__ ", cleaned)
     cleaned = _FIN_ZH_PREFIX_YEAR_RE.sub(" __YEAR__ ", cleaned)
     cleaned = _FIN_FY_YEAR_RE.sub(" __YEAR__ ", cleaned)
-    cleaned = _FIN_CONJ_YEAR_RE.sub(" __YEAR__ ", cleaned)
     return cleaned
 
 
@@ -1625,152 +1628,228 @@ class Fetcher:
                 ) as slot:
                     slot_entered = True
                     captured_at = self._now_iso()
-                if not slot["allowed"]:
-                    row = {
-                        "url": url,
-                        "kind": kind,
-                        "co_id": meta["co_id"],
-                        "attempt": attempt,
-                        "attempted": False,
-                        "captured_at": captured_at,
-                        "http_status": None,
-                        "bytes": 0,
-                        "sha256": None,
-                        "visible_text_sha256": None,
-                        "result_code": slot["code"],
-                        "blob_path": None,
-                        "content_changed": False,
-                    }
-                    if kind == "deck_pdf":
-                        self._attach_deck_date_fields(row, meta)
-                    self._record_row(receipt, receipt_path, row)
-                    return {
-                        "ok": False,
-                        "halted": True,
-                        "halt_reason": slot["code"],
-                        "row": row,
-                        "parsed": None,
-                    }
-
-                # 連線本身也包入保護區段：任何非預期例外先留失敗收據列與錯誤狀態，再往外拋
-                try:
-                    resp = self.transport.get(url, max_bytes=max_bytes)
-                except Exception as exc:  # noqa: BLE001
-                    captured_at = self._now_iso()
-                    row = {
-                        "url": url,
-                        "kind": kind,
-                        "co_id": meta["co_id"],
-                        "attempt": attempt,
-                        "attempted": True,
-                        "captured_at": captured_at,
-                        "http_status": None,
-                        "bytes": 0,
-                        "sha256": None,
-                        "visible_text_sha256": None,
-                        "result_code": exc.code if isinstance(exc, RelayError) else "transport_error",
-                        "error_detail": type(exc).__name__,
-                        "blob_path": None,
-                        "content_changed": False,
-                    }
-                    if kind == "deck_pdf":
-                        self._attach_deck_date_fields(row, meta)
-                    receipt["status"] = "crashed"
-                    receipt["exit_code"] = EXIT_ERROR
-                    receipt["finished_at"] = captured_at
-                    self._record_row(receipt, receipt_path, row)
-                    raise
-
-                captured_at = self._now_iso()
-                if not resp["ok"]:
-                    code = resp["code"]
-                    row = {
-                        "url": url,
-                        "kind": kind,
-                        "co_id": meta["co_id"],
-                        "attempt": attempt,
-                        "attempted": True,
-                        "captured_at": captured_at,
-                        "http_status": resp.get("http_status"),
-                        "bytes": 0,
-                        "sha256": None,
-                        "visible_text_sha256": None,
-                        "result_code": code,
-                        "blob_path": None,
-                        "content_changed": False,
-                    }
-                    if resp.get("redirect_location"):
-                        row["redirect_location"] = resp["redirect_location"]
-                    if resp.get("error_detail"):
-                        row["error_detail"] = resp["error_detail"]
-                    if kind == "deck_pdf":
-                        self._attach_deck_date_fields(row, meta)
-                    try:
+                    if not slot["allowed"]:
+                        row = {
+                            "url": url,
+                            "kind": kind,
+                            "co_id": meta["co_id"],
+                            "attempt": attempt,
+                            "attempted": False,
+                            "captured_at": captured_at,
+                            "http_status": None,
+                            "bytes": 0,
+                            "sha256": None,
+                            "visible_text_sha256": None,
+                            "result_code": slot["code"],
+                            "blob_path": None,
+                            "content_changed": False,
+                        }
+                        if kind == "deck_pdf":
+                            self._attach_deck_date_fields(row, meta)
                         self._record_row(receipt, receipt_path, row)
-                    finally:
-                        if code in _BLOCKING_CODES:
-                            slot["mark_blocked"](code, url, captured_at)
-
-                    if code in _BLOCKING_CODES:
                         return {
                             "ok": False,
                             "halted": True,
-                            "halt_reason": code,
+                            "halt_reason": slot["code"],
                             "row": row,
                             "parsed": None,
                         }
-                    last_outcome = {"ok": False, "halted": False, "row": row, "parsed": None}
-                    if resp.get("retryable") and attempt == 1:
-                        continue
-                    return last_outcome
 
-                raw = resp["raw"]
-                ctype = resp.get("content_type")
-                parsed = None
-                try:
-                    if kind == "deck_pdf":
-                        verified = verify_pdf(raw, content_type=ctype)
-                    elif kind == "financial_report":
-                        verified = verify_financial_report(
-                            raw, meta["co_id"], meta["western_year"], meta["season"], content_type=ctype
-                        )
-                    elif kind == "material_info":
-                        verified = verify_material_info(
+                    # 連線本身也包入保護區段：任何非預期例外先留失敗收據列與錯誤狀態，再往外拋
+                    try:
+                        resp = self.transport.get(url, max_bytes=max_bytes)
+                    except Exception as exc:  # noqa: BLE001
+                        captured_at = self._now_iso()
+                        row = {
+                            "url": url,
+                            "kind": kind,
+                            "co_id": meta["co_id"],
+                            "attempt": attempt,
+                            "attempted": True,
+                            "captured_at": captured_at,
+                            "http_status": None,
+                            "bytes": 0,
+                            "sha256": None,
+                            "visible_text_sha256": None,
+                            "result_code": exc.code if isinstance(exc, RelayError) else "transport_error",
+                            "error_detail": type(exc).__name__,
+                            "blob_path": None,
+                            "content_changed": False,
+                        }
+                        if kind == "deck_pdf":
+                            self._attach_deck_date_fields(row, meta)
+                        receipt["status"] = "crashed"
+                        receipt["exit_code"] = EXIT_ERROR
+                        receipt["finished_at"] = captured_at
+                        self._record_row(receipt, receipt_path, row)
+                        raise
+
+                    captured_at = self._now_iso()
+                    if not resp["ok"]:
+                        code = resp["code"]
+                        row = {
+                            "url": url,
+                            "kind": kind,
+                            "co_id": meta["co_id"],
+                            "attempt": attempt,
+                            "attempted": True,
+                            "captured_at": captured_at,
+                            "http_status": resp.get("http_status"),
+                            "bytes": 0,
+                            "sha256": None,
+                            "visible_text_sha256": None,
+                            "result_code": code,
+                            "blob_path": None,
+                            "content_changed": False,
+                        }
+                        if resp.get("redirect_location"):
+                            row["redirect_location"] = resp["redirect_location"]
+                        if resp.get("error_detail"):
+                            row["error_detail"] = resp["error_detail"]
+                        if kind == "deck_pdf":
+                            self._attach_deck_date_fields(row, meta)
+                        try:
+                            self._record_row(receipt, receipt_path, row)
+                        finally:
+                            if code in _BLOCKING_CODES:
+                                slot["mark_blocked"](code, url, captured_at)
+
+                        if code in _BLOCKING_CODES:
+                            return {
+                                "ok": False,
+                                "halted": True,
+                                "halt_reason": code,
+                                "row": row,
+                                "parsed": None,
+                            }
+                        last_outcome = {"ok": False, "halted": False, "row": row, "parsed": None}
+                        if resp.get("retryable") and attempt == 1:
+                            continue
+                        return last_outcome
+
+                    raw = resp["raw"]
+                    ctype = resp.get("content_type")
+                    parsed = None
+                    try:
+                        if kind == "deck_pdf":
+                            verified = verify_pdf(raw, content_type=ctype)
+                        elif kind == "financial_report":
+                            verified = verify_financial_report(
+                                raw, meta["co_id"], meta["western_year"], meta["season"], content_type=ctype
+                            )
+                        elif kind == "material_info":
+                            verified = verify_material_info(
+                                raw,
+                                meta["co_id"],
+                                content_type=ctype,
+                                spoke_date=meta["spoke_date"],
+                                spoke_time=meta["spoke_time"],
+                                seq_no=meta["seq_no"],
+                            )
+                        else:
+                            parsed = parse_conference_list(raw, meta["co_id"], content_type=ctype)
+                            verified = parsed
+                    except Exception as exc:  # noqa: BLE001
+                        err_code = exc.code if isinstance(exc, RelayError) else "parse_error"
+                        row = {
+                            "url": url,
+                            "kind": kind,
+                            "co_id": meta["co_id"],
+                            "attempt": attempt,
+                            "attempted": True,
+                            "captured_at": captured_at,
+                            "http_status": 200,
+                            "bytes": len(raw),
+                            "sha256": sha256(raw) if raw else None,
+                            "visible_text_sha256": None,
+                            "result_code": err_code,
+                            "error_detail": type(exc).__name__,
+                            "blob_path": None,
+                            "content_changed": False,
+                        }
+                        if kind == "deck_pdf":
+                            self._attach_deck_date_fields(row, meta)
+                        self._record_row(receipt, receipt_path, row)
+                        return {"ok": False, "halted": False, "halt_reason": None, "row": row, "parsed": None}
+
+                    if not verified["ok"]:
+                        code = verified["code"]
+                        row = {
+                            "url": url,
+                            "kind": kind,
+                            "co_id": meta["co_id"],
+                            "attempt": attempt,
+                            "attempted": True,
+                            "captured_at": captured_at,
+                            "http_status": 200,
+                            "bytes": len(raw),
+                            "sha256": sha256(raw) if raw else None,
+                            "visible_text_sha256": verified.get("visible_text_sha256"),
+                            "result_code": code,
+                            "blob_path": None,
+                            "content_changed": False,
+                        }
+                        if verified.get("encoding"):
+                            row["encoding"] = verified["encoding"]
+                        if kind == "deck_pdf":
+                            self._attach_deck_date_fields(row, meta)
+                        try:
+                            self._record_row(receipt, receipt_path, row)
+                        finally:
+                            if code in _BLOCKING_CODES:
+                                slot["mark_blocked"](code, url, captured_at)
+                        return {
+                            "ok": False,
+                            "halted": code in _BLOCKING_CODES,
+                            "halt_reason": code if code in _BLOCKING_CODES else None,
+                            "row": row,
+                            "parsed": parsed,
+                        }
+
+                    # 存檔錯誤（索引毀損、符號連結、磁碟滿等）會影響後續每一筆，必須立即停掉整輪
+                    vsha = verified.get("visible_text_sha256")
+                    try:
+                        stored = self.store.store(
+                            url,
+                            kind,
                             raw,
-                            meta["co_id"],
+                            visible_text_sha256=vsha,
                             content_type=ctype,
-                            spoke_date=meta["spoke_date"],
-                            spoke_time=meta["spoke_time"],
-                            seq_no=meta["seq_no"],
+                            captured_at=captured_at,
                         )
-                    else:
-                        parsed = parse_conference_list(raw, meta["co_id"], content_type=ctype)
-                        verified = parsed
-                except Exception as exc:  # noqa: BLE001
-                    err_code = exc.code if isinstance(exc, RelayError) else "parse_error"
-                    row = {
-                        "url": url,
-                        "kind": kind,
-                        "co_id": meta["co_id"],
-                        "attempt": attempt,
-                        "attempted": True,
-                        "captured_at": captured_at,
-                        "http_status": 200,
-                        "bytes": len(raw),
-                        "sha256": sha256(raw) if raw else None,
-                        "visible_text_sha256": None,
-                        "result_code": err_code,
-                        "error_detail": type(exc).__name__,
-                        "blob_path": None,
-                        "content_changed": False,
-                    }
-                    if kind == "deck_pdf":
-                        self._attach_deck_date_fields(row, meta)
-                    self._record_row(receipt, receipt_path, row)
-                    return {"ok": False, "halted": False, "halt_reason": None, "row": row, "parsed": None}
+                    except (RelayError, OSError) as exc:
+                        err_code = exc.code if isinstance(exc, RelayError) else "storage_error"
+                        row = {
+                            "url": url,
+                            "kind": kind,
+                            "co_id": meta["co_id"],
+                            "attempt": attempt,
+                            "attempted": True,
+                            "captured_at": captured_at,
+                            "http_status": 200,
+                            "bytes": len(raw),
+                            "sha256": sha256(raw) if raw else None,
+                            "visible_text_sha256": vsha,
+                            "result_code": err_code,
+                            "error_detail": type(exc).__name__,
+                            "blob_path": None,
+                            "content_changed": False,
+                        }
+                        if kind == "deck_pdf":
+                            self._attach_deck_date_fields(row, meta)
+                        self._record_row(receipt, receipt_path, row)
+                        return {
+                            "ok": False,
+                            "halted": True,
+                            "halt_reason": err_code,
+                            "row": row,
+                            "parsed": parsed,
+                        }
 
-                if not verified["ok"]:
-                    code = verified["code"]
+                    result_code = verified["code"]
+                    if kind != "conference_list" and stored["content_changed"]:
+                        result_code = "ok_content_changed"
+
                     row = {
                         "url": url,
                         "kind": kind,
@@ -1780,102 +1859,26 @@ class Fetcher:
                         "captured_at": captured_at,
                         "http_status": 200,
                         "bytes": len(raw),
-                        "sha256": sha256(raw) if raw else None,
-                        "visible_text_sha256": verified.get("visible_text_sha256"),
-                        "result_code": code,
-                        "blob_path": None,
-                        "content_changed": False,
+                        "sha256": stored["sha256"],
+                        "visible_text_sha256": vsha,
+                        "content_type": ctype,
+                        "result_code": result_code,
+                        "blob_path": stored["blob_path"],
+                        "storage_status": stored["storage_status"],
+                        "content_changed": stored["content_changed"],
+                        "previous_sha256": stored["previous_sha256"],
                     }
                     if verified.get("encoding"):
                         row["encoding"] = verified["encoding"]
                     if kind == "deck_pdf":
                         self._attach_deck_date_fields(row, meta)
-                    try:
-                        self._record_row(receipt, receipt_path, row)
-                    finally:
-                        if code in _BLOCKING_CODES:
-                            slot["mark_blocked"](code, url, captured_at)
-                    return {
-                        "ok": False,
-                        "halted": code in _BLOCKING_CODES,
-                        "halt_reason": code if code in _BLOCKING_CODES else None,
-                        "row": row,
-                        "parsed": parsed,
-                    }
-
-                # 存檔錯誤（索引毀損、符號連結、磁碟滿等）會影響後續每一筆，必須立即停掉整輪
-                vsha = verified.get("visible_text_sha256")
-                try:
-                    stored = self.store.store(
-                        url,
-                        kind,
-                        raw,
-                        visible_text_sha256=vsha,
-                        content_type=ctype,
-                        captured_at=captured_at,
-                    )
-                except (RelayError, OSError) as exc:
-                    err_code = exc.code if isinstance(exc, RelayError) else "storage_error"
-                    row = {
-                        "url": url,
-                        "kind": kind,
-                        "co_id": meta["co_id"],
-                        "attempt": attempt,
-                        "attempted": True,
-                        "captured_at": captured_at,
-                        "http_status": 200,
-                        "bytes": len(raw),
-                        "sha256": sha256(raw) if raw else None,
-                        "visible_text_sha256": vsha,
-                        "result_code": err_code,
-                        "error_detail": type(exc).__name__,
-                        "blob_path": None,
-                        "content_changed": False,
-                    }
-                    if kind == "deck_pdf":
-                        self._attach_deck_date_fields(row, meta)
                     self._record_row(receipt, receipt_path, row)
                     return {
-                        "ok": False,
-                        "halted": True,
-                        "halt_reason": err_code,
+                        "ok": True,
+                        "halted": False,
                         "row": row,
                         "parsed": parsed,
                     }
-
-                result_code = verified["code"]
-                if kind != "conference_list" and stored["content_changed"]:
-                    result_code = "ok_content_changed"
-
-                row = {
-                    "url": url,
-                    "kind": kind,
-                    "co_id": meta["co_id"],
-                    "attempt": attempt,
-                    "attempted": True,
-                    "captured_at": captured_at,
-                    "http_status": 200,
-                    "bytes": len(raw),
-                    "sha256": stored["sha256"],
-                    "visible_text_sha256": vsha,
-                    "content_type": ctype,
-                    "result_code": result_code,
-                    "blob_path": stored["blob_path"],
-                    "storage_status": stored["storage_status"],
-                    "content_changed": stored["content_changed"],
-                    "previous_sha256": stored["previous_sha256"],
-                }
-                if verified.get("encoding"):
-                    row["encoding"] = verified["encoding"]
-                if kind == "deck_pdf":
-                    self._attach_deck_date_fields(row, meta)
-                self._record_row(receipt, receipt_path, row)
-                return {
-                    "ok": True,
-                    "halted": False,
-                    "row": row,
-                    "parsed": parsed,
-                }
             except Exception as exc:  # noqa: BLE001
                 if not slot_entered:
                     captured_at = self._now_iso()
@@ -2117,9 +2120,15 @@ class Fetcher:
                 if pdf_url not in {u for u, _ in pdf_targets}:
                     pdf_targets.append((pdf_url, fn))
 
-            # 2. 法說會簡報中文 PDF（逐檔記錄續跑點；中途停掉時未嘗試的 PDF 記為 not_attempted）
+            # 2. 法說會簡報中文 PDF（逐檔記錄續跑點；已續跑完成先略過，其餘中途停掉時記為 not_attempted）
             not_attempted_pdfs = 0
             for pdf_url, _fn in pdf_targets:
+                target_key = f"pdf:{pdf_url}"
+                done_entry = self._is_checkpoint_done(ckpt_data, target_key) if (ckpt_data and resume) else None
+                if done_entry is not None:
+                    receipt["skipped_resumed"].append({"target_key": target_key, **done_entry})
+                    self._flush_receipt(receipt, receipt_path)
+                    continue
                 if halted_reason:
                     meta = validate_mops_url(pdf_url)
                     row = {
@@ -2140,12 +2149,6 @@ class Fetcher:
                     self._attach_deck_date_fields(row, meta)
                     receipt["rows"].append(row)
                     not_attempted_pdfs += 1
-                    continue
-                target_key = f"pdf:{pdf_url}"
-                done_entry = self._is_checkpoint_done(ckpt_data, target_key) if (ckpt_data and resume) else None
-                if done_entry is not None:
-                    receipt["skipped_resumed"].append({"target_key": target_key, **done_entry})
-                    self._flush_receipt(receipt, receipt_path)
                     continue
                 res = self._fetch_one_url(pdf_url, receipt=receipt, receipt_path=receipt_path)
                 if res["halted"]:

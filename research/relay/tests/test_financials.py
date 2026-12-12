@@ -1277,11 +1277,23 @@ class T3FinancialsFixesTests(unittest.TestCase):
             financials.validate_receipt(failed_row, raw_target)
         self.assertEqual(ctx_fail.exception.code, "financial_receipt_row_failed")
 
-        # 對應列為非財報 kind
+        # 對應列為非財報 kind 或缺 kind／缺 result_code
         wrong_kind = dict(full_receipt, rows=[dict(full_receipt["rows"][1], kind="conference_list")])
         with self.assertRaises(RelayError) as ctx_kind:
             financials.validate_receipt(wrong_kind, raw_target)
         self.assertEqual(ctx_kind.exception.code, "financial_receipt_invalid")
+
+        row_no_kind = dict(full_receipt["rows"][1])
+        del row_no_kind["kind"]
+        with self.assertRaises(RelayError) as ctx_no_kind:
+            financials.validate_receipt(dict(full_receipt, rows=[row_no_kind]), raw_target)
+        self.assertEqual(ctx_no_kind.exception.code, "financial_receipt_invalid")
+
+        row_no_rc = dict(full_receipt["rows"][1])
+        del row_no_rc["result_code"]
+        with self.assertRaises(RelayError) as ctx_no_rc:
+            financials.validate_receipt(dict(full_receipt, rows=[row_no_rc]), raw_target)
+        self.assertEqual(ctx_no_rc.exception.code, "financial_receipt_invalid")
 
         # 不支援的 relay-fetch schema 版本
         bad_schema = dict(full_receipt, schema="relay-fetch/v2")
