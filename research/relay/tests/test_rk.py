@@ -19,6 +19,7 @@ import sys
 import tempfile
 import threading
 import unittest
+import unittest.mock
 from urllib import parse as urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -929,6 +930,93 @@ class RkToolboxTests(unittest.TestCase):
         img = Path(info["image_path"])
         self.assertTrue(img.is_file())
         self.assertTrue(img.read_bytes().startswith(b"\x89PNG\r\n\x1a\n"))
+
+    def test_t3_full_receipt_passed_to_financials_and_fetcher_crashed_count(self):
+        self._company_map_file({"9901": "測試科"})
+        pdf1 = make_synthetic_pdf(2, "T3-RECEIPT")
+        sha1 = sha256(pdf1)
+        fn1 = "990120261110M001.pdf"
+
+        def handle(path: str):
+            parsed = urlparse.urlsplit(path)
+            if parsed.path == "/mops/web/ajax_t100sb02_1":
+                return 200, "text/html; charset=utf-8", make_conference_html("9901", "測試科", [fn1])
+            if parsed.path == f"/nas/STR/{fn1}":
+                return 200, "application/pdf", pdf1
+            if parsed.path == "/server-java/t164sb01":
+                qs = urlparse.parse_qs(parsed.query)
+                return 200, "text/html; charset=utf-8", make_synthetic_ixbrl(code="9901", period=f"2026Q{qs['SSEASON'][0]}")
+            return 404, "text/plain", b"not found"
+
+        captured_receipts: list[dict] = []
+        orig_extract = financials.extract_report
+
+        def wrapped_extract(raw_html, receipt_arg, *args, **kwargs):
+            captured_receipts.append(receipt_arg)
+            return orig_extract(raw_html, receipt_arg, *args, **kwargs)
+
+        with FakeMopsServer(handle) as srv:
+            ff = _make_fetcher_factory(srv, self.ledger)
+            with unittest.mock.patch.object(financials, "extract_report", side_effect=wrapped_extract):
+                rc_get, out_get, err_get = _run_rk(
+                    ["--home", str(self.home), "--json", "get", "9901"],
+                    fetcher_factory=ff,
+                    pdftext_runner=make_pdftext_runner(
+                        {sha1: [{"ocr": "p1", "native": "p1"}, {"ocr": "p2", "native": "p2"}]}
+                    ),
+                    pins_path=None,
+                    today=FIXED_TODAY,
+                    ledger_dir=self.ledger,
+                    platform_name="darwin",
+                )
+            self.assertEqual(rc_get, 3, out_get + err_get)
+            payload = json.loads(out_get)
+            self.assertEqual(payload["companies"][0]["financials_extracted"], 2)
+            self.assertEqual(len(captured_receipts), 2)
+            for rec in captured_receipts:
+                self.assertEqual(rec.get("schema"), "relay-fetch/v1")
+                self.assertGreater(len(rec.get("rows", [])), 1)
+                self.assertTrue(any(r.get("kind") == "financial_report" for r in rec["rows"]))
+
+            # 驗證失敗列表不計入 lists_fetched_count，且意外例外會把 in_progress 收據標成 crashed
+            fetcher = ff(self.home / "fetch")
+            with unittest.mock.patch.object(
+                fetcher,
+                "_fetch_one_url",
+                return_value={
+                    "ok": False,
+                    "halted": True,
+                    "halt_reason": "blocked",
+                    "row": {"result_code": "blocked_by_mops"},
+                    "parsed": None,
+                },
+            ):
+                halt_res = fetcher.fetch_company_bundle(
+                    "9901",
+                    years=[2026],
+                    window_start="2026-06-12",
+                    window_end="2026-12-12",
+                    periods=["2026Q3"],
+                )
+            self.assertEqual(halt_res["receipt"]["summary"]["lists_fetched_count"], 0)
+
+            receipts_dir = self.home / "fetch" / "receipts"
+            before_files = {p.name for p in receipts_dir.glob("*.json")}
+            with unittest.mock.patch.object(fetcher, "_fetch_one_url", side_effect=RuntimeError("boom")):
+                with self.assertRaises(RuntimeError):
+                    fetcher.fetch_company_bundle(
+                        "9901",
+                        years=[2026],
+                        window_start="2026-06-12",
+                        window_end="2026-12-12",
+                        periods=["2026Q3"],
+                    )
+            new_files = [p for p in receipts_dir.glob("*.json") if p.name not in before_files]
+            self.assertEqual(len(new_files), 1)
+            crashed_data = json.loads(new_files[0].read_text(encoding="utf-8"))
+            self.assertEqual(crashed_data["status"], "crashed")
+            self.assertEqual(crashed_data["halted_reason"], "RuntimeError")
+            self.assertEqual(crashed_data["exit_code"], 2)
 
 
 if __name__ == "__main__":

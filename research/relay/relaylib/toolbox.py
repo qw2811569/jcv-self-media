@@ -594,147 +594,139 @@ class ToolboxFetcher(fetch.Fetcher):
         out_of_window_pdfs: list[dict] = []
         unfinished: list[dict] = []
 
-        # 1. 一次查整年法說列表（不逐月查）
-        for year in years:
-            list_url = fetch.build_conference_list_url(co_id, year, month=None)
-            if halted_reason:
-                receipt["needs_human"].append(
-                    {
-                        "co_id": co_id,
-                        "year_month": f"{year:04d}",
-                        "list_url": list_url,
-                        "blob_sha256": None,
-                        "receipt_id": receipt["run_id"],
-                        "picked_pdfs": [],
-                        "filename_like_count": 0,
-                        "unpicked_filenames": [],
-                        "tr_count": 0,
-                        "table_count": 0,
-                        "fetch_error_code": "not_attempted",
-                    }
-                )
-                unfinished.append({"kind": "conference_list", "target": f"{year}", "reason": halted_reason})
-                continue
+        try:
+            # 1. 一次查整年法說列表（不逐月查）
+            for year in years:
+                list_url = fetch.build_conference_list_url(co_id, year, month=None)
+                if halted_reason:
+                    receipt["needs_human"].append(
+                        {
+                            "co_id": co_id,
+                            "year_month": f"{year:04d}",
+                            "list_url": list_url,
+                            "blob_sha256": None,
+                            "receipt_id": receipt["run_id"],
+                            "picked_pdfs": [],
+                            "filename_like_count": 0,
+                            "unpicked_filenames": [],
+                            "tr_count": 0,
+                            "table_count": 0,
+                            "fetch_error_code": "not_attempted",
+                        }
+                    )
+                    unfinished.append({"kind": "conference_list", "target": f"{year}", "reason": halted_reason})
+                    continue
 
-            res = self._fetch_one_url(list_url, receipt=receipt, receipt_path=receipt_path)
-            if res["ok"] and res["parsed"] is not None and "review" in res["parsed"]:
-                review = dict(res["parsed"]["review"])
-                review["year_month"] = f"{year:04d}"
-                review["list_url"] = list_url
-                review["blob_sha256"] = res["row"].get("sha256")
-                review["receipt_id"] = receipt["run_id"]
-                receipt["needs_human"].append(review)
-                for f in res["parsed"].get("valid_files", []):
-                    fdate = f.get("filename_date") or ""
-                    if window_start <= fdate <= window_end:
-                        if f["url"] not in seen_pdf_urls:
-                            seen_pdf_urls.add(f["url"])
-                            discovered_pdfs.append(f)
+                res = self._fetch_one_url(list_url, receipt=receipt, receipt_path=receipt_path)
+                if res["ok"] and res["parsed"] is not None and "review" in res["parsed"]:
+                    review = dict(res["parsed"]["review"])
+                    review["year_month"] = f"{year:04d}"
+                    review["list_url"] = list_url
+                    review["blob_sha256"] = res["row"].get("sha256")
+                    review["receipt_id"] = receipt["run_id"]
+                    receipt["needs_human"].append(review)
+                    for f in res["parsed"].get("valid_files", []):
+                        fdate = f.get("filename_date") or ""
+                        if window_start <= fdate <= window_end:
+                            if f["url"] not in seen_pdf_urls:
+                                seen_pdf_urls.add(f["url"])
+                                discovered_pdfs.append(f)
+                        else:
+                            out_of_window_pdfs.append(f)
+                    self._flush_receipt(receipt, receipt_path)
+                else:
+                    err_code = res["row"]["result_code"]
+                    receipt["needs_human"].append(
+                        {
+                            "co_id": co_id,
+                            "year_month": f"{year:04d}",
+                            "list_url": list_url,
+                            "blob_sha256": None,
+                            "receipt_id": receipt["run_id"],
+                            "picked_pdfs": [],
+                            "filename_like_count": 0,
+                            "unpicked_filenames": [],
+                            "tr_count": 0,
+                            "table_count": 0,
+                            "fetch_error_code": err_code,
+                        }
+                    )
+                    self._flush_receipt(receipt, receipt_path)
+                    if res["halted"]:
+                        halted_reason = res["halt_reason"]
+                        unfinished.append({"kind": "conference_list", "target": f"{year}", "reason": halted_reason})
                     else:
-                        out_of_window_pdfs.append(f)
-                self._flush_receipt(receipt, receipt_path)
-            else:
-                err_code = res["row"]["result_code"]
-                receipt["needs_human"].append(
-                    {
-                        "co_id": co_id,
-                        "year_month": f"{year:04d}",
-                        "list_url": list_url,
-                        "blob_sha256": None,
-                        "receipt_id": receipt["run_id"],
-                        "picked_pdfs": [],
-                        "filename_like_count": 0,
-                        "unpicked_filenames": [],
-                        "tr_count": 0,
-                        "table_count": 0,
-                        "fetch_error_code": err_code,
-                    }
-                )
-                self._flush_receipt(receipt, receipt_path)
+                        failures += 1
+
+            # 2. 下載視窗內發現的簡報中文 PDF
+            for idx, item in enumerate(discovered_pdfs):
+                if halted_reason:
+                    for rem in discovered_pdfs[idx:]:
+                        unfinished.append({"kind": "deck_pdf", "target": rem["filename"], "reason": halted_reason})
+                    break
+                res = self._fetch_one_url(item["url"], receipt=receipt, receipt_path=receipt_path)
                 if res["halted"]:
                     halted_reason = res["halt_reason"]
-                    unfinished.append({"kind": "conference_list", "target": f"{year}", "reason": halted_reason})
-                else:
+                    for rem in discovered_pdfs[idx:]:
+                        unfinished.append({"kind": "deck_pdf", "target": rem["filename"], "reason": halted_reason})
+                    break
+                if not res["ok"]:
                     failures += 1
 
-        # 2. 下載視窗內發現的簡報中文 PDF
-        for idx, item in enumerate(discovered_pdfs):
-            if halted_reason:
-                for rem in discovered_pdfs[idx:]:
-                    unfinished.append({"kind": "deck_pdf", "target": rem["filename"], "reason": halted_reason})
-                break
-            res = self._fetch_one_url(item["url"], receipt=receipt, receipt_path=receipt_path)
-            if res["halted"]:
-                halted_reason = res["halt_reason"]
-                for rem in discovered_pdfs[idx:]:
-                    unfinished.append({"kind": "deck_pdf", "target": rem["filename"], "reason": halted_reason})
-                break
-            if not res["ok"]:
-                failures += 1
+            # 3. 抓取最近兩季合併財報
+            for idx, (p_str, west_y, season) in enumerate(parsed_periods):
+                if halted_reason:
+                    for rem_p, _, _ in parsed_periods[idx:]:
+                        unfinished.append({"kind": "financial_report", "target": rem_p, "reason": halted_reason})
+                    break
+                fin_url = fetch.build_financial_report_url(co_id, west_y, season)
+                res = self._fetch_one_url(fin_url, receipt=receipt, receipt_path=receipt_path)
+                if res["halted"]:
+                    halted_reason = res["halt_reason"]
+                    for rem_p, _, _ in parsed_periods[idx:]:
+                        unfinished.append({"kind": "financial_report", "target": rem_p, "reason": halted_reason})
+                    break
+                if not res["ok"]:
+                    failures += 1
 
-        # 3. 抓取最近兩季合併財報
-        for idx, (p_str, west_y, season) in enumerate(parsed_periods):
-            if halted_reason:
-                for rem_p, _, _ in parsed_periods[idx:]:
-                    unfinished.append({"kind": "financial_report", "target": rem_p, "reason": halted_reason})
-                break
-            fin_url = fetch.build_financial_report_url(co_id, west_y, season)
-            res = self._fetch_one_url(fin_url, receipt=receipt, receipt_path=receipt_path)
-            if res["halted"]:
-                halted_reason = res["halt_reason"]
-                for rem_p, _, _ in parsed_periods[idx:]:
-                    unfinished.append({"kind": "financial_report", "target": rem_p, "reason": halted_reason})
-                break
-            if not res["ok"]:
-                failures += 1
-
-        final_receipt = self._finalize_receipt(
-            receipt,
-            receipt_path,
-            halted_reason=halted_reason,
-            non_blocking_failures=failures,
-            pending_human=bool(years),
-            extra_summary={
-                "lists_fetched_count": len(receipt["needs_human"]),
-                "pdfs_discovered_count": len(discovered_pdfs),
-                "pdfs_out_of_window_count": len(out_of_window_pdfs),
-            },
-        )
-        return {
-            "receipt": final_receipt,
-            "receipt_path": receipt_path,
-            "discovered_pdfs": discovered_pdfs,
-            "out_of_window_pdfs": out_of_window_pdfs,
-            "unfinished": unfinished,
-        }
-
-
-# ---------------------------------------------------------------------------
-# 縫 #2（財報收據挑單列）與縫 #3（檢索索引建置／查詢）
-# ---------------------------------------------------------------------------
-
-def extract_financial_receipt_row(fetch_receipt: dict, *, url: str, sha256_hex: str) -> dict:
-    """從多列 `relay-fetch/v1` 收據挑出單一財報列，供 `financials.extract_report` 使用。"""
-    if not isinstance(fetch_receipt, dict) or fetch_receipt.get("schema") != fetch.SCHEMA:
-        raise RkError("financial_receipt_invalid", "bad_schema")
-    rows = fetch_receipt.get("rows")
-    if not isinstance(rows, list):
-        raise RkError("financial_receipt_invalid", "missing_rows")
-    for row in rows:
-        if (
-            isinstance(row, dict)
-            and row.get("kind") == "financial_report"
-            and row.get("url") == url
-            and row.get("sha256") == sha256_hex
-            and row.get("result_code") in ("ok", "ok_content_changed")
-            and row.get("captured_at")
-        ):
+            lists_fetched_count = sum(
+                1
+                for nh in receipt["needs_human"]
+                if not nh.get("fetch_error_code") and nh.get("blob_sha256") is not None
+            )
+            final_receipt = self._finalize_receipt(
+                receipt,
+                receipt_path,
+                halted_reason=halted_reason,
+                non_blocking_failures=failures,
+                pending_human=bool(years),
+                extra_summary={
+                    "lists_fetched_count": lists_fetched_count,
+                    "pdfs_discovered_count": len(discovered_pdfs),
+                    "pdfs_out_of_window_count": len(out_of_window_pdfs),
+                },
+            )
             return {
-                "url": row["url"],
-                "sha256": row["sha256"],
-                "captured_at": row["captured_at"],
+                "receipt": final_receipt,
+                "receipt_path": receipt_path,
+                "discovered_pdfs": discovered_pdfs,
+                "out_of_window_pdfs": out_of_window_pdfs,
+                "unfinished": unfinished,
             }
-    raise RkError("financial_receipt_row_not_found", url)
+        except Exception as exc:  # noqa: BLE001
+            if receipt.get("status") == "in_progress":
+                receipt["status"] = "crashed"
+                receipt["exit_code"] = fetch.EXIT_ERROR
+                receipt["halted_reason"] = exc.code if isinstance(exc, RelayError) else type(exc).__name__
+                receipt["finished_at"] = self._now_iso()
+                with contextlib.suppress(OSError):
+                    self._flush_receipt(receipt, receipt_path)
+            raise
+
+
+# ---------------------------------------------------------------------------
+# 檢索索引建置與查詢（T2 verified-manifest 為主，保留前版 .md 相容路徑）
+# ---------------------------------------------------------------------------
 
 
 def _sanitize_tool_version(tool_version: str) -> str:
@@ -1140,7 +1132,7 @@ def run_get(
                 "blocked" if receipt["exit_code"] == EXIT_BLOCKED else "daily_cap_reached"
             )
             halted_exit_code = int(receipt["exit_code"])
-        elif receipt.get("status") in ("halted_storage_error", "halted_error"):
+        elif receipt.get("status") in ("halted_storage_error", "halted_error", "crashed"):
             halted_reason = receipt.get("halted_reason") or receipt["status"]
             halted_exit_code = EXIT_ERROR
 
@@ -1286,13 +1278,10 @@ def run_get(
                 html_sha = row["sha256"]
                 html_path = _find_blob_path(rk_home, row["blob_path"])
                 raw_html = financials.read_html_bytes(html_path)
-                single_receipt = extract_financial_receipt_row(
-                    receipt, url=row["url"], sha256_hex=html_sha
-                )
                 eff_type = _detect_financial_company_type(raw_html, co_type_cfg)
                 report = financials.extract_report(
                     raw_html,
-                    single_receipt,
+                    receipt,
                     co_id,
                     period,
                     eff_type,

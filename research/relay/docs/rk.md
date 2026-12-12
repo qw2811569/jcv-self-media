@@ -71,7 +71,7 @@ $RK_HOME/
 ## 串接縫說明（T2／T3 並進期間）
 
 1. **收件公司名稱**：4a 抓檔收據不含中文公司名，由 `rk` 從對照表或簡報檔名帶入 `deck.ingest_verified`。
-2. **財報收據單列**：T3 合併前 `extract_financial_receipt_row` 會從整份 `relay-fetch/v1` 收據中挑出對應 `url` 與 `sha256` 的單一列傳給 `financials.extract_report`。
+2. **財報整份收據（T3 已合併）**：`rk get` 直接把整份 `relay-fetch/v1` 收據傳給 `financials.extract_report`，不再自行挑單列；只有簡報收件（`deck.ingest_verified`）與 T2 `verified-manifest` 仍在 `verified-receipts/` 保留各別單列收據，以相容同日多場次分享同一份 PDF SHA-256 的情況。
 3. **檢索索引**：`rebuild_search_index` 會檢查 `search.build_index` 是否支援 `verified_manifest`（T2 已合併）：
    - 支援時採 `verified_manifest` 模式：直接把每份已驗過 PDF、4b `pdftext`、4a 單列收據與公司名稱寫進 `verified-manifest.json` 交給 `search.build_index`，並於 `rk ask` 以 `schema="v2"`（含命中頁前後相鄰頁）＋ `eligible_only=True` 檢索，再由 `search.read_page` 取回原文與 `pdf_text_layer` 核對數字。
    - 若接舊版 `search` 模組（無 `verified_manifest` 參數），自動退回 `legacy_md_mirror` 模式（轉存保留原件 SHA 與網址的 `.md` 至 `decks-md/` 建索引），兩種路徑皆有離線測試驗證。
