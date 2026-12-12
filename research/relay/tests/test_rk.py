@@ -25,7 +25,7 @@ from urllib import parse as urlparse
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from helpers import AREA  # noqa: E402
 from relaylib import deck, fetch, financials, jsjson, pdftext, search, toolbox  # noqa: E402
-from relaylib.common import TAIPEI, RelayError, sha256  # noqa: E402
+from relaylib.common import TAIPEI, RelayError, sha256, taipei_now  # noqa: E402
 
 sys.path.insert(0, str(AREA))
 import rk  # noqa: E402
@@ -383,16 +383,23 @@ class RkToolboxTests(unittest.TestCase):
             self.assertEqual(len(pdf_blobs), 1)
             self.assertEqual(len(verified_files), 1)
 
-            # rk ask 預設今天截止日、第一行必印截止日、每頁出處齊全、無判斷；T2 schema=v2 亦帶入第 2 頁相鄰的第 1 頁
+            # rk ask 預設今天截止日（台北時區）、第一行必印截止日；指定同一截止日以供重建前後對照
             meta_now = json.loads((self.home / "index" / "rk-index-meta.json").read_text(encoding="utf-8"))
             self.assertEqual(meta_now["mode"], "verified_manifest")
-            rc_ask, ask_out, _ = _run_rk(
+            rc_def, ask_def, _ = _run_rk(
                 ["--home", str(self.home), "ask", "測試科", "轉"],
+                pins_path=None,
+            )
+            self.assertEqual(rc_def, 0, ask_def)
+            self.assertTrue(ask_def.splitlines()[0].startswith(f"截止日：{taipei_now().date().isoformat()}｜"))
+
+            rc_ask, ask_out, _ = _run_rk(
+                ["--home", str(self.home), "ask", "測試科", "轉", "--cutoff", "2026-12-12"],
                 pins_path=None,
             )
             self.assertEqual(rc_ask, 0, ask_out)
             first_line = ask_out.splitlines()[0]
-            self.assertTrue(first_line.startswith("截止日："))
+            self.assertTrue(first_line.startswith("截止日：2026-12-12｜"))
             self.assertIn(f"## 9901 測試科｜2026-11-10｜第 2 頁｜原件 SHA：{pdf1_sha[:12]}｜https://mopsov.twse.com.tw/nas/STR/{fn1}", ask_out)
             self.assertIn(f"## 9901 測試科｜2026-11-10｜第 1 頁｜原件 SHA：{pdf1_sha[:12]}｜https://mopsov.twse.com.tw/nas/STR/{fn1}", ask_out)
             self.assertIn("2026Q2", ask_out)
@@ -438,7 +445,7 @@ class RkToolboxTests(unittest.TestCase):
             meta_after = json.loads((self.home / "index" / "rk-index-meta.json").read_text(encoding="utf-8"))
             self.assertEqual(meta_before["index_sha256"], meta_after["index_sha256"])
             rc_ask2, ask_out2, _ = _run_rk(
-                ["--home", str(self.home), "ask", "測試科", "轉", "--cutoff", dt.date.today().isoformat()],
+                ["--home", str(self.home), "ask", "測試科", "轉", "--cutoff", "2026-12-12"],
                 pins_path=None,
             )
             self.assertEqual(rc_ask2, 0)
@@ -595,6 +602,27 @@ class RkToolboxTests(unittest.TestCase):
         self._company_map_file({"3231": "緯創自訂"})
         reg3 = toolbox.load_company_registry(self.home)
         self.assertEqual(reg3["3231"]["name"], "緯創自訂")
+
+        # 5. 未登記名稱的新代號跑 rk get 應在建立 fetcher 前立刻停下（0 requests），且高優先別名可覆寫低層 p4-map 名稱
+        with FakeMopsServer(lambda _p: (404, "text/plain", b"not found")) as srv_unreg:
+            rc_unreg, out_unreg, err_unreg = _run_rk(
+                ["--home", str(self.home), "--json", "get", "9999"],
+                fetcher_factory=_make_fetcher_factory(srv_unreg, self.ledger),
+                pdftext_runner=make_pdftext_runner({}),
+                pins_path=None,
+                today=FIXED_TODAY,
+                ledger_dir=self.ledger,
+                platform_name="darwin",
+            )
+            self.assertEqual(rc_unreg, 2)
+            self.assertEqual(json.loads(out_unreg)["code"], "company_name_not_found")
+            self.assertEqual(err_unreg, "")
+            self.assertEqual(srv_unreg.requests, [])
+
+        self._company_map_file({"9988": "緯創"})
+        reg_tier = toolbox.load_company_registry(self.home)
+        resolved_tier = toolbox.resolve_company("緯創", reg_tier)
+        self.assertEqual(resolved_tier["stock_code"], "9988")
 
     def test_ask_budget_truncation_numeric_mismatch_and_cutoff_isolation(self):
         self._company_map_file({"9901": "測試科"})
@@ -1017,6 +1045,132 @@ class RkToolboxTests(unittest.TestCase):
             self.assertEqual(crashed_data["status"], "crashed")
             self.assertEqual(crashed_data["halted_reason"], "RuntimeError")
             self.assertEqual(crashed_data["exit_code"], 2)
+
+    def test_r2_minor_receipt_repair_index_error_and_ask_edge_cases(self):
+        self._company_map_file({"9901": "測試科"})
+        pdf1 = make_synthetic_pdf(1, "REPAIR-A")
+        sha1 = sha256(pdf1)
+        fn1 = "990120261110M001.pdf"
+
+        pdf2 = make_synthetic_pdf(1, "REPAIR-B")
+        sha2 = sha256(pdf2)
+        fn2 = "990120261111M001.pdf"
+
+        def handle(path: str):
+            parsed = urlparse.urlsplit(path)
+            if parsed.path == "/mops/web/ajax_t100sb02_1":
+                return 200, "text/html; charset=utf-8", make_conference_html("9901", "測試科", [fn1, fn2])
+            if parsed.path == f"/nas/STR/{fn1}":
+                return 200, "application/pdf", pdf1
+            if parsed.path == f"/nas/STR/{fn2}":
+                return 200, "application/pdf", pdf2
+            if parsed.path == "/server-java/t164sb01":
+                qs = urlparse.parse_qs(parsed.query)
+                return 200, "text/html; charset=utf-8", make_synthetic_ixbrl(code="9901", period=f"2026Q{qs['SSEASON'][0]}")
+            return 404, "text/plain", b"not found"
+
+        runner = make_pdftext_runner(
+            {
+                sha1: [{"ocr": "新產品轉型放量 100 元", "native": "新產品轉型放量 100 元"}],
+                sha2: [{"ocr": "另一份轉型簡報 200 元", "native": "另一份轉型簡報 200 元"}],
+            }
+        )
+        with FakeMopsServer(handle) as srv:
+            ff = _make_fetcher_factory(srv, self.ledger)
+            rc1, _, err1 = _run_rk(
+                ["--home", str(self.home), "get", "9901"],
+                fetcher_factory=ff,
+                pdftext_runner=runner,
+                pins_path=None,
+                today=FIXED_TODAY,
+                ledger_dir=self.ledger,
+                platform_name="darwin",
+            )
+            self.assertEqual(rc1, 3, err1)
+
+            # 1) 刪除 verified-receipts/*.receipt.json 後重跑 rk get，應自動補回單列收據且索引無 verified_receipt_missing
+            rec_dir = self.home / "verified-receipts"
+            deleted = list(rec_dir.glob("*.receipt.json"))
+            self.assertEqual(len(deleted), 2)
+            for p in deleted:
+                p.unlink()
+            rc2, out2, err2 = _run_rk(
+                ["--home", str(self.home), "--json", "get", "9901"],
+                fetcher_factory=ff,
+                pdftext_runner=runner,
+                pins_path=None,
+                today=FIXED_TODAY,
+                ledger_dir=self.ledger,
+                platform_name="darwin",
+            )
+            self.assertEqual(rc2, 3, out2 + err2)
+            self.assertEqual(len(list(rec_dir.glob("*.receipt.json"))), 2)
+            meta2 = json.loads((self.home / "index" / "rk-index-meta.json").read_text(encoding="utf-8"))
+            self.assertEqual(meta2["doc_count"], 2)
+
+            # 2) rebuild_search_index 失敗時，仍寫出 last_get.json 與印出要人看清單，並回 exit 2
+            with unittest.mock.patch.object(
+                toolbox, "rebuild_search_index", side_effect=RelayError("index_failed", "simulated")
+            ):
+                rc_idx_err, out_idx_err, err_idx_err = _run_rk(
+                    ["--home", str(self.home), "get", "9901"],
+                    fetcher_factory=ff,
+                    pdftext_runner=runner,
+                    pins_path=None,
+                    today=FIXED_TODAY,
+                    ledger_dir=self.ledger,
+                    platform_name="darwin",
+                )
+            self.assertEqual(rc_idx_err, 2, out_idx_err + err_idx_err)
+            self.assertIn("## 要你看一眼", out_idx_err)
+            self.assertIn("index_rebuild_failed", out_idx_err)
+            last_get = json.loads((self.home / "runs" / "last_get.json").read_text(encoding="utf-8"))
+            self.assertEqual(last_get["exit_code"], 2)
+            self.assertTrue(any(i.get("kind") == "index_rebuild_failed" for i in last_get["needs_human"]))
+
+        # 重建回正常索引後再測 ask 截斷與缺少 verified JSON
+        with FakeMopsServer(handle) as srv2:
+            ff2 = _make_fetcher_factory(srv2, self.ledger)
+            _run_rk(
+                ["--home", str(self.home), "get", "9901"],
+                fetcher_factory=ff2,
+                pdftext_runner=runner,
+                pins_path=None,
+                today=FIXED_TODAY,
+                ledger_dir=self.ledger,
+                platform_name="darwin",
+            )
+
+        # 3) search 回 truncated=True（且最後一筆非 none）時，rk ask 須加註並回 exit 3
+        orig_search = search.search
+
+        def truncated_search(*args, **kwargs):
+            res = orig_search(*args, **kwargs)
+            res = dict(res)
+            res["truncated"] = True
+            return res
+
+        fake_search_mod = unittest.mock.Mock(wraps=search)
+        fake_search_mod.MAX_LIMIT = search.MAX_LIMIT
+        fake_search_mod.search.side_effect = truncated_search
+        fake_search_mod.read_page.side_effect = search.read_page
+        trunc_res = toolbox.run_ask(
+            "9901", "轉", home=self.home, cutoff="2026-12-12", search_mod=fake_search_mod
+        )
+        self.assertEqual(trunc_res["exit_code"], 3)
+        self.assertTrue(trunc_res["search_truncated"])
+        self.assertIn("超過上限被截斷", trunc_res["text"])
+
+        # 4) 索引有命中但對應 verified/*.json 遺失時，rk ask 須警告並回 exit 3
+        v_files = sorted((self.home / "verified").glob("9901-2026-11-10-*.json"))
+        self.assertEqual(len(v_files), 1)
+        v_files[0].unlink()
+        rc_miss, out_miss, _ = _run_rk(
+            ["--home", str(self.home), "ask", "9901", "轉", "--cutoff", "2026-12-12"],
+            pins_path=None,
+        )
+        self.assertEqual(rc_miss, 3, out_miss)
+        self.assertIn("找不到對應的已驗原件 JSON", out_miss)
 
 
 if __name__ == "__main__":

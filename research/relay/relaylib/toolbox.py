@@ -50,6 +50,13 @@ DEFAULT_RENDER_TIMEOUT_SEC = 60.0
 DEFAULT_PINS_PATH = Path(__file__).resolve().parents[1] / "pins" / "p4-map.json"
 DEFAULT_RK_HOME_FALLBACK = "~/rk-data"
 
+_SOURCE_TIERS = (
+    ("company-names.json",),
+    ("companies.json",),
+    ("verified", "decks-md"),
+    ("p4-map",),
+)
+
 # 法定公告期限（(月份, 日, 跨年偏移)）：嚴格避免截止日前偷看尚未公布的季報。
 _QUARTER_FILING_DEADLINE = {
     1: (5, 15, 0),
@@ -308,8 +315,9 @@ def _upsert_company_entry(
         raise RkError("company_map_invalid", f"bad_code:{code}")
     slot = entries.setdefault(
         code,
-        {"stock_code": code, "name": None, "aliases": [], "company_type": None, "sources": []},
+        {"stock_code": code, "name": None, "aliases": [], "source_aliases": {}, "company_type": None, "sources": []},
     )
+    src_bucket = slot.setdefault("source_aliases", {}).setdefault(source, [])
     if name is not None:
         cleaned = name.strip()
         if cleaned:
@@ -317,11 +325,15 @@ def _upsert_company_entry(
                 slot["name"] = cleaned
             if cleaned not in slot["aliases"]:
                 slot["aliases"].append(cleaned)
+            if cleaned not in src_bucket:
+                src_bucket.append(cleaned)
     for alias in aliases or ():
         if isinstance(alias, str) and alias.strip():
             a = alias.strip()
             if a not in slot["aliases"]:
                 slot["aliases"].append(a)
+            if a not in src_bucket:
+                src_bucket.append(a)
     if company_type is not None:
         if company_type not in financials.COMPANY_TYPES:
             raise RkError("company_map_invalid", f"bad_company_type:{company_type}")
@@ -529,19 +541,47 @@ def resolve_company(query: str, registry: dict[str, dict]) -> dict:
 
     exact_matches: list[dict] = []
     partial_candidates: list[dict] = []
+
+    for tier_sources in _SOURCE_TIERS:
+        tier_hits: list[dict] = []
+        for code in sorted(registry):
+            slot = registry[code]
+            sa = slot.get("source_aliases") or {}
+            t_aliases = [a for src in tier_sources for a in (sa.get(src) or ()) if a]
+            norm_aliases = [deck.normalize_company_name(a) for a in t_aliases if deck.normalize_company_name(a)]
+            if norm_q in norm_aliases:
+                tier_hits.append(
+                    {
+                        "stock_code": code,
+                        "company_name": slot.get("name") or (t_aliases[0] if t_aliases else ""),
+                        "company_type": slot.get("company_type"),
+                    }
+                )
+        if tier_hits:
+            exact_matches = tier_hits
+            break
+
+    if not exact_matches:
+        for code in sorted(registry):
+            slot = registry[code]
+            if slot.get("source_aliases"):
+                continue
+            aliases = [a for a in ([slot.get("name")] + list(slot.get("aliases") or ())) if a]
+            norm_aliases = [deck.normalize_company_name(a) for a in aliases if deck.normalize_company_name(a)]
+            if norm_q in norm_aliases:
+                exact_matches.append(
+                    {
+                        "stock_code": code,
+                        "company_name": slot.get("name") or (aliases[0] if aliases else ""),
+                        "company_type": slot.get("company_type"),
+                    }
+                )
+
     for code in sorted(registry):
         slot = registry[code]
         aliases = [a for a in ([slot.get("name")] + list(slot.get("aliases") or ())) if a]
         norm_aliases = [deck.normalize_company_name(a) for a in aliases if deck.normalize_company_name(a)]
-        if norm_q in norm_aliases:
-            exact_matches.append(
-                {
-                    "stock_code": code,
-                    "company_name": slot.get("name") or (aliases[0] if aliases else ""),
-                    "company_type": slot.get("company_type"),
-                }
-            )
-        elif any((norm_q in na) or (na in norm_q) for na in norm_aliases):
+        if norm_q not in norm_aliases and any((norm_q in na) or (na in norm_q) for na in norm_aliases):
             partial_candidates.append(
                 {
                     "stock_code": code,
@@ -1018,6 +1058,13 @@ def run_get(
             seen_codes.add(resolved["stock_code"])
             targets.append(resolved)
 
+    missing_names = [t["stock_code"] for t in targets if not t.get("company_name")]
+    if missing_names:
+        raise RkError(
+            "company_name_not_found",
+            f"代號 {', '.join(missing_names)} 尚無公司名稱",
+        )
+
     eff_platform = sys.platform if platform_name is None else platform_name
     if pdftext_runner is None and eff_platform != "darwin":
         raise RkError("pdf_platform_unsupported", eff_platform)
@@ -1194,11 +1241,21 @@ def run_get(
                     needs_human_items.append(err_item)
                     continue
 
-            # 2) 收件（4d）：相同原件 SHA 已收過且完整就不重複存
+            # 2) 收件（4d）：相同原件 SHA 已收過且完整就不重複存（若 verified-receipts 遺失則補寫）
             existing_same = verified_by_sha.get(pdf_sha)
             if existing_same is not None:
                 check = deck.verify_deck_original(existing_same, pdf_path)
                 if check.get("ok") and check.get("original_intact"):
+                    rec_file = rk_home / _verified_receipt_relpath(
+                        existing_same["stock_code"], existing_same["doc_date"], pdf_sha
+                    )
+                    if not rec_file.is_file():
+                        repair_receipt = {
+                            "schema": receipt["schema"],
+                            "run_id": receipt.get("run_id"),
+                            "rows": [row],
+                        }
+                        write_atomic(rec_file, jsjson.pretty(repair_receipt))
                     co_pdfs_ingested += 1
                     continue
 
@@ -1330,13 +1387,24 @@ def run_get(
             }
         )
 
-    # 重建檢索索引（即使中途部分完成，仍重建目前已驗收簡報的索引）
-    index_res = rebuild_search_index(rk_home, search_mod=search_mod)
-    for warn in index_res["warnings"]:
-        needs_human_items.append({"kind": "index_warning", **warn})
+    # 重建檢索索引（即使中途部分完成，仍重建目前已驗收簡報的索引；若建索引失敗仍保留摘要與要人看清單）
+    index_error = False
+    try:
+        index_res = rebuild_search_index(rk_home, search_mod=search_mod)
+        for warn in index_res["warnings"]:
+            needs_human_items.append({"kind": "index_warning", **warn})
+    except RelayError as err:
+        index_error = True
+        needs_human_items.append({"kind": "index_rebuild_failed", "code": err.code, "detail": err.detail})
+        index_res = {
+            "meta": {"mode": "error", "index_sha256": None, "doc_count": 0, "page_count": 0},
+            "warnings": [],
+        }
 
     if halted_exit_code is not None:
         exit_code = halted_exit_code
+    elif index_error:
+        exit_code = EXIT_ERROR
     elif needs_human_items or any_company_failed or years:
         exit_code = EXIT_NEEDS_HUMAN
     else:
@@ -1754,6 +1822,9 @@ def run_ask(
 
     search_res = search_mod.search(rk_home / "index", corpus_arg, **search_kwargs)
     raw_hits = search_res.get("results") or []
+    search_truncated = bool(search_res.get("truncated")) and (
+        not raw_hits or raw_hits[-1].get("match_type") != "none"
+    )
     if mode == "verified_manifest" and search_kwargs.get("schema") == "v2":
         if search_res.get("status") != "ok":
             hits = []
@@ -1766,11 +1837,15 @@ def run_ask(
     pdftext_cache: dict[str, dict | None] = {}
     verified_checked: set[str] = set()
     page_blocks: list[dict] = []
+    missing_verified_pages = 0
 
     for hit in hits:
         v_doc_id = doc_id_map.get(hit["doc_id"], hit["doc_id"])
         v_deck = verified_by_id.get(v_doc_id)
-        if v_deck is None or v_deck.get("doc_date", "") > eff_cutoff:
+        if v_deck is None:
+            missing_verified_pages += 1
+            continue
+        if v_deck.get("doc_date", "") > eff_cutoff:
             continue
 
         orig_sha = v_deck["original_sha256"]
@@ -1801,6 +1876,7 @@ def run_ask(
 
             v_page = next((p for p in v_deck["pages"] if p["page_number"] == pnum), None)
             if v_page is None:
+                missing_verified_pages += 1
                 continue
             page_body = v_page["page_text"]
 
@@ -1839,6 +1915,12 @@ def run_ask(
             }
         )
 
+    extra_warnings: list[str] = []
+    if search_truncated:
+        extra_warnings.append("（注意：檢索命中頁數超過上限被截斷，仍有未列出之命中頁，請縮小查詢條件或直接核對原件）")
+    if missing_verified_pages > 0:
+        extra_warnings.append(f"（注意：索引中有 {missing_verified_pages} 頁找不到對應的已驗原件 JSON，請重跑 rk get 重建索引）")
+
     # 依預算組合一頁包
     preamble = f"{header_line}\n\n{fin_section}"
     if not page_blocks:
@@ -1847,7 +1929,9 @@ def run_ask(
             if visible_decks
             else "## 相關簡報頁\n（截止日前無已收簡報）"
         )
-        full_text = f"{preamble}\n\n{no_hit_msg}\n"
+        no_hit_parts = [preamble, no_hit_msg] + extra_warnings
+        full_text = "\n\n".join(no_hit_parts) + "\n"
+        nh_empty = fin_needs_human or search_truncated or (missing_verified_pages > 0)
         return {
             "stock_code": co_id,
             "company_name": co_name,
@@ -1859,9 +1943,11 @@ def run_ask(
             "pages_included": 0,
             "pages_omitted": 0,
             "truncated": False,
+            "search_truncated": search_truncated,
+            "missing_verified_pages": missing_verified_pages,
             "needs_human_pages": 0,
-            "needs_human": fin_needs_human,
-            "exit_code": EXIT_NEEDS_HUMAN if fin_needs_human else EXIT_OK,
+            "needs_human": nh_empty,
+            "exit_code": EXIT_NEEDS_HUMAN if nh_empty else EXIT_OK,
             "text": full_text,
         }
 
@@ -1917,7 +2003,7 @@ def run_ask(
     omitted_blocks = page_blocks[len(included_blocks):]
     omitted_nh = sum(1 for b in omitted_blocks if b["needs_human"])
     pages_omitted = len(omitted_blocks)
-    final_parts = [preamble] + included_texts
+    final_parts = [preamble] + included_texts + extra_warnings
     if pages_omitted > 0:
         final_parts.append(_omitted_notice(pages_omitted, omitted_nh))
     elif truncated_single:
@@ -1926,7 +2012,7 @@ def run_ask(
     full_text = "\n\n".join(final_parts) + "\n"
     nh_pages_included = sum(1 for b in included_blocks if b["needs_human"])
     nh_pages_total = sum(1 for b in page_blocks if b["needs_human"])
-    needs_human = fin_needs_human or (nh_pages_total > 0)
+    needs_human = fin_needs_human or (nh_pages_total > 0) or search_truncated or (missing_verified_pages > 0)
     return {
         "stock_code": co_id,
         "company_name": co_name,
@@ -1938,6 +2024,8 @@ def run_ask(
         "pages_included": len(included_blocks),
         "pages_omitted": pages_omitted,
         "truncated": pages_omitted > 0 or truncated_single,
+        "search_truncated": search_truncated,
+        "missing_verified_pages": missing_verified_pages,
         "needs_human_pages": nh_pages_total,
         "needs_human_pages_included": nh_pages_included,
         "needs_human_pages_omitted": omitted_nh,
@@ -2217,7 +2305,7 @@ def format_get_report(summary: dict) -> str:
         f"簡報查詢區間：{summary['window_start']} ～ {summary['window_end']}（一次查整年：{','.join(str(y) for y in summary['years_queried'])}）",
         f"財報期別：{', '.join(summary['periods_queried'])}",
         f"連線數：{summary['total_requests']}｜抓到 PDF：{summary['total_pdfs_fetched']} 份｜收件：{summary['total_pdfs_ingested']} 份｜財報：{summary['total_financials_extracted']} 份",
-        f"索引：{summary['index']['mode']}｜{summary['index']['doc_count']} 份 / {summary['index']['page_count']} 頁｜SHA：{summary['index']['index_sha256'][:12]}",
+        f"索引：{summary['index']['mode']}｜{summary['index']['doc_count']} 份 / {summary['index']['page_count']} 頁｜SHA：{(summary['index'].get('index_sha256') or 'none')[:12]}",
         "",
         "## 各公司結果",
     ]
@@ -2285,7 +2373,7 @@ def format_status_report(status: dict) -> str:
     if status["index"]:
         idx = status["index"]
         lines.append(
-            f"\n索引：{idx['mode']}｜{idx['doc_count']} 份 / {idx['page_count']} 頁｜SHA：{idx['index_sha256'][:12]}"
+            f"\n索引：{idx['mode']}｜{idx['doc_count']} 份 / {idx['page_count']} 頁｜SHA：{(idx.get('index_sha256') or 'none')[:12]}"
         )
     if status["last_get"]:
         lg = status["last_get"]
@@ -2306,6 +2394,8 @@ def format_error_report(error: RelayError) -> str:
     code = error.code
     cands = getattr(error, "candidates", None) or []
     if code == "company_name_not_found":
+        if str(error.detail).startswith("代號 "):
+            return f"找不到公司名稱（{error.detail}），程式不猜測。請先在 company-names.json 補上公司名稱後重跑。\n"
         base = f"找不到公司名稱「{error.detail}」，程式不猜測。請改用股票代號，或寫入 company-names.json。"
         if cands:
             cand_txt = "、".join(f"{c['stock_code']} {c['company_name']}" for c in cands)

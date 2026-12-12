@@ -36,10 +36,10 @@ $RK_HOME/
 
 ## 公司名稱與代號對照
 
-解析優先序：`company-names.json`（本人維護）＞ `companies.json`（從收過的簡報檔名 `<代號>-<公司名>-<YYYYMMDD>.(pdf|md)` 自動學習）＞ `research/relay/pins/p4-map.json`。
+解析優先序：`company-names.json`（本人維護）＞ `companies.json`（從收過的簡報檔名 `<代號>-<公司名>-<YYYYMMDD>.(pdf|md)` 自動學習）＞ 已收簡報 ＞ `research/relay/pins/p4-map.json`（名稱比對亦照此階層優先解析，高層命中不再被低層過時別名混成模糊）。
 
 - 名稱比對沿用 `deck.normalize_company_name`（支援全半形、`-KY`／`-DR`／`-創`、`*`）。
-- 找不到名稱或同一名稱對到兩家以上公司時，程式立即停止、列出候選，絕不猜測。
+- 找不到名稱、名稱對到同層兩家以上公司、或 `rk get` 傳入對照表尚無公司名稱的新代號時，程式一律在出網前立即停止（結束碼 `2`）並列出候選或提示寫入 `company-names.json`，絕不猜測也不浪費請求額度。
 - `company-names.json` 支援三種寫法：
   - `"3231": "緯創"`
   - `"3231": ["緯創", "緯創資通"]`
