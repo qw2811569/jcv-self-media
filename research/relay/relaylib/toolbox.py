@@ -2499,6 +2499,11 @@ def _find_index_meta(path: Path) -> dict:
     return meta
 
 
+def _find_omitted_notice(pages: int, needs_human: int) -> str:
+    detail = f"（其中 {needs_human} 頁數字待核或無內建文字，要人看）" if needs_human else ""
+    return f"還有 {pages} 頁沒列{detail}，加 --budget 看更多"
+
+
 def run_find(
     terms: list[str],
     *,
@@ -2546,7 +2551,12 @@ def run_find(
             if meta_path.exists() or meta_path.is_symlink():
                 empty = _find_index_meta(meta_path)["doc_count"] == 0
         message = "還沒收過簡報，先跑 `rk get`" if empty else "找不到符合的簡報頁"
-        return {"exit_code": EXIT_NEEDS_HUMAN, "text": f"{header}\n\n{message}\n"}
+        return {
+            "pages_included": 0,
+            "pages_omitted": 0,
+            "exit_code": EXIT_NEEDS_HUMAN,
+            "text": f"{header}\n\n{message}\n",
+        }
 
     sources = _find_index_meta(meta_path)["verified_index"]
     company_counts = Counter()
@@ -2561,10 +2571,12 @@ def run_find(
     sections = [header]
     warnings = []
     if beyond_search_limit:
-        warnings.append(f"另有 {beyond_search_limit} 頁超過檢索上限，縮小查詢範圍可查看。")
+        warnings.append(
+            f"檢索最多取 {search.MAX_LIMIT} 頁，另有 {beyond_search_limit} 頁未進候選。"
+            "可能有公司未列到，可改用更明確的詞。"
+        )
 
-    needs_human = bool(beyond_search_limit)
-    pages_included = 0
+    checked_pages = []
     for hit in hits:
         code, date, page_num = hit["stock_code"], hit["doc_date"], hit["page_number"]
         source = sources.get(hit["doc_id"].removeprefix("verified:"))
@@ -2592,22 +2604,30 @@ def run_find(
         excerpt = _find_excerpt(body, hit["matched_lines"])
         footer = _build_page_footer_lines(code, page_num, date, check, orig_sha)
         section = "\n".join([page_header, excerpt] + footer)
-        remaining = len(hits) - pages_included - 1
-        notice = [f"還有 {remaining} 頁沒列，加 --budget 看更多"] if remaining else []
+        checked_pages.append((section, check["needs_human"]))
+
+    needs_human_pages = sum(flag for _, flag in checked_pages)
+    omitted_needs_human = needs_human_pages
+    pages_included = 0
+    for section, page_needs_human in checked_pages:
+        remaining = len(checked_pages) - pages_included - 1
+        remaining_needs_human = omitted_needs_human - page_needs_human
+        notice = [_find_omitted_notice(remaining, remaining_needs_human)] if remaining else []
         candidate = "\n\n".join(sections + [section] + warnings + notice) + "\n"
         if estimate_tokens(candidate) > budget:
             break
         sections.append(section)
         pages_included += 1
-        needs_human |= check["needs_human"]
+        omitted_needs_human = remaining_needs_human
 
-    pages_omitted = len(hits) - pages_included
+    pages_omitted = len(checked_pages) - pages_included
     if pages_omitted:
-        warnings.append(f"還有 {pages_omitted} 頁沒列，加 --budget 看更多")
+        warnings.append(_find_omitted_notice(pages_omitted, omitted_needs_human))
+    needs_human = needs_human_pages > 0 or beyond_search_limit > 0 or not pages_included
     return {
         "pages_included": pages_included,
         "pages_omitted": pages_omitted,
-        "exit_code": EXIT_NEEDS_HUMAN if needs_human or not pages_included else EXIT_OK,
+        "exit_code": EXIT_NEEDS_HUMAN if needs_human else EXIT_OK,
         "text": "\n\n".join(sections + warnings) + "\n",
     }
 

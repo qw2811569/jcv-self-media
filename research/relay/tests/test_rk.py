@@ -1662,7 +1662,7 @@ class RkFindTests(unittest.TestCase):
         self._collect("9901", "合成甲", "2026-12-02", [
             {"ocr": "第二份合成品項漲價", "native": "第二份合成品項漲價"},
         ])
-        other = self._collect("9902", "合成乙", "2026-12-02", [{"ocr": line_b, "native": line_b}])
+        other = self._collect("9902", "合成乙", "2026-12-12", [{"ocr": line_b, "native": line_b}])
         self._collect("9903", "合成丙", "2026-12-13", [
             {"ocr": "未來合成資料漲價", "native": "未來合成資料漲價"},
         ])
@@ -1687,11 +1687,16 @@ class RkFindTests(unittest.TestCase):
         self.assertEqual(out.count("## 9901 "), 1)
         self.assertEqual(out.count("## 9902 "), 1)
 
+        with unittest.mock.patch.object(search, "MAX_LIMIT", 1):
+            rc, out, err = _run_rk(["find", "漲價", "缺貨", "--cutoff", "2026-12-12"])
+        self.assertEqual((rc, err), (3, ""), out)
+        self.assertIn("另有 2 頁未進候選", out)
+
     def test_find_checks_numbers_and_reports_budget_omissions(self):
         long_hit = "合成缺貨說明 " * 160
         doc = self._collect("9901", "合成甲", "2026-12-01", [
+            {"ocr": long_hit + "42%", "native": long_hit + "42%"},
             {"ocr": long_hit + "42%", "native": long_hit + "43%"},
-            {"ocr": long_hit + "62%", "native": ""},
         ])
         toolbox.rebuild_search_index(self.home)
 
@@ -1700,16 +1705,16 @@ class RkFindTests(unittest.TestCase):
         self.assertEqual((rc, err), (3, ""), out)
         self.assertLessEqual(toolbox.estimate_tokens(out), toolbox.DEFAULT_BUDGET_TOKENS)
         self.assertEqual(out.count("## 9901 "), 1)
-        self.assertEqual(out.splitlines()[-1], "還有 1 頁沒列，加 --budget 看更多")
-        self.assertIn("要人看，用 `rk page 9901 ", out)
+        self.assertIn("第 1 頁｜", out)
+        self.assertNotIn("要人看，用 `rk page 9901 ", out)
+        self.assertEqual(out.splitlines()[-1], "還有 1 頁沒列（其中 1 頁數字待核或無內建文字，要人看），加 --budget 看更多")
 
         rc, out, err = _run_rk(argv + ["--budget", "8000"])
         self.assertEqual((rc, err), (3, ""), out)
         self.assertEqual(out.count("## 9901 "), 2)
         self.assertIn("圖片辨識：42% ｜ PDF 內建文字：43%", out)
-        self.assertIn("整頁沒有 PDF 內建文字", out)
         self.assertIn(
-            f"[要人看，用 `rk page 9901 1 --date 2026-12-01 --sha {doc['original_sha256'][:12]}` 看原頁]",
+            f"[要人看，用 `rk page 9901 2 --date 2026-12-01 --sha {doc['original_sha256'][:12]}` 看原頁]",
             out,
         )
 
