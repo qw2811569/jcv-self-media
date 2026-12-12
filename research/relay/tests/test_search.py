@@ -961,6 +961,12 @@ class SearchTests(unittest.TestCase):
                 ("只改FTS表_insert", "INSERT INTO pages_fts(rowid, title_tokens, body_tokens, title_chars, body_chars) VALUES (999, '假', '假', '假', '假')"),
                 ("改FTS_docsize底表", "UPDATE pages_fts_docsize SET sz = X'0000' WHERE id = 1"),
                 ("改verified_page_layers", "UPDATE verified_page_layers SET text_layer_text = '改過內建字' WHERE page_number = 2"),
+                ("改meta指紋", "UPDATE meta SET value = '0000' WHERE key = 'index_sha256'"),
+                ("改corpus_manifest", "UPDATE corpus_manifest SET file_sha256 = '0000'"),
+                ("改verified_entries", "UPDATE verified_entries SET doc_date = '2026-11-01'"),
+                ("改verified_files", "UPDATE verified_files SET file_sha256 = '0000' WHERE role = 'pdf'"),
+                ("改documents_intake_source", "UPDATE documents SET intake_source = 'verified' WHERE stock_code = '9901'"),
+                ("改page_text為BLOB", "UPDATE pages SET page_text = X'4142', page_text_sha256 = '6072578535069a9464eb0d8bf5a8cd8804a1e16df0d7d82362a684fb4a98cb5c' WHERE stock_code = '9901' AND page_number = 2"),
             ]
             for label, sql in tamper_sqls:
                 with self.subTest(tamper=label):
@@ -1307,6 +1313,26 @@ class SearchTests(unittest.TestCase):
                 with self.assertRaises(RelayError) as ctx_dt:
                     search.read_page(idx, corpus, doc_id=doc_id, page_number=2, cutoff="2026-12-01")
                 self.assertEqual(ctx_dt.exception.code, "index_corpus_changed")
+
+    def test_v1_golden_parity_against_origin_main(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            corpus = root / "corpus"
+            idx = root / "idx"
+            corpus.mkdir()
+            write_deck(corpus, code="9901", name="測試科", date="2026-12-01")
+
+            b = search.build_index(corpus, idx)
+            q = search.search(idx, corpus, stock_code="9901", field="漲", cutoff="2026-12-05")
+            doc_id = q["results"][0]["doc_id"]
+            p = search.read_page(idx, corpus, doc_id=doc_id, page_number=2, cutoff="2026-12-05")
+
+            # 固定期望值取自 origin/main 之 search.py（確保 v1 輸出逐位元組相容）。
+            self.assertEqual(b["index"]["corpus_sha256"], "12ebadfebb4f09dffacd59adca456dfa9537cc57194abf282950e97bb213121d")
+            self.assertEqual(b["index"]["index_sha256"], "ca5d675fc9481a563bc1122d0edc89d52942bd030de39c54409839e9b0a64c9a")
+            self.assertEqual(sha256(jsjson.pretty(b)), "b0e2fb468cda646e835989b0aadbb04be26dc3680fb78ea99c2284e4ab6ca475")
+            self.assertEqual(sha256(jsjson.pretty(q)), "5e32979bba4c694336f2712177110a0590f2431331164f653f5c7943560ff096")
+            self.assertEqual(sha256(jsjson.pretty(p)), "e8fff91f584c6b57d0b4c423ddc8651c6b3c97448b4221f78bb9a3c3f44093ad")
 
 
 if __name__ == "__main__":

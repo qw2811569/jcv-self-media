@@ -383,12 +383,30 @@ def _load_verified_manifest(verified_manifest):
     raise RelayError("verified_manifest_invalid", "type")
 
 
-def _extract_verified_page_layers(pt_raw, expected_deck):
-    """從 4b 輸出 JSON 擷取逐頁 `text_layer`（只供核對數字用）並與收件頁比對。"""
+def _load_verified_json_bytes(path, invalid_code):
+    """安全讀取並解析 4a/4b JSON 檔，同時回傳原始位元組、物件與 SHA-256（消除兩次讀檔 TOCTOU）。"""
+    raw, err = _read_regular_file_strict(path, max_bytes=deck.MAX_DECK_BYTES)
+    if err is not None or raw is None:
+        if err == "symlink":
+            return None, None, None, "deck_symlink"
+        if err == "too_large":
+            return None, None, None, "deck_too_large"
+        if err == "changed":
+            return None, None, None, "deck_file_changed_during_check"
+        return None, None, None, invalid_code
     try:
-        pt_data = jsjson.loads(pt_raw)
-    except RelayError:
-        return None, "deck_pdftext_invalid"
+        data = jsjson.loads(raw)
+    except RelayError as exc:
+        if exc.code == "json_utf8":
+            return None, None, None, "deck_utf8"
+        return None, None, None, invalid_code
+    if not isinstance(data, dict) or not well_formed(data):
+        return None, None, None, invalid_code
+    return raw, data, sha256(raw), None
+
+
+def _extract_verified_page_layers(pt_data, expected_deck):
+    """從已解析之 4b 輸出物件擷取逐頁 `text_layer`（只供核對數字用）並與收件頁比對。"""
     if not isinstance(pt_data, dict):
         return None, "deck_pdftext_invalid"
     raw_pages = pt_data.get("pages")
@@ -488,10 +506,17 @@ def _ingest_verified_entries(entries, legacy_accepted, base_dir, initial_track_r
         pt_p = _resolve_manifest_path(raw_pt.strip(), base_dir)
         fr_p = _resolve_manifest_path(raw_fr.strip(), base_dir)
 
+        _pt_raw, pt_data, pt_sha, pt_load_err = _load_verified_json_bytes(pt_p, "deck_pdftext_invalid")
+        _fr_raw, fr_data, fr_sha, fr_load_err = _load_verified_json_bytes(fr_p, "deck_fetch_receipt_invalid")
+        if pt_load_err is not None or fr_load_err is not None:
+            pre_load_codes = [c for c in (pt_load_err, fr_load_err) if c is not None]
+            reject_entry(idx, filename=pdf_name, stock_code=raw_code, doc_date=raw_date, codes=pre_load_codes)
+            continue
+
         res = deck.ingest_verified(
             pdf_p,
-            pt_p,
-            fr_p,
+            pt_data,
+            fr_data,
             company_name=raw_company,
             stock_code=raw_code,
             doc_date=raw_date,
@@ -516,9 +541,7 @@ def _ingest_verified_entries(entries, legacy_accepted, base_dir, initial_track_r
 
         d = res["deck"]
         pdf_raw, pdf_err = _read_regular_file_strict(pdf_p, max_bytes=deck.MAX_PDF_BYTES)
-        pt_raw, pt_err = _read_regular_file_strict(pt_p, max_bytes=deck.MAX_DECK_BYTES)
-        fr_raw, fr_err = _read_regular_file_strict(fr_p, max_bytes=deck.MAX_DECK_BYTES)
-        if pdf_err is not None or pt_err is not None or fr_err is not None:
+        if pdf_err is not None or pdf_raw is None:
             reject_entry(
                 idx,
                 filename=d["filename"],
@@ -529,8 +552,6 @@ def _ingest_verified_entries(entries, legacy_accepted, base_dir, initial_track_r
             continue
 
         pdf_sha = sha256(pdf_raw)
-        pt_sha = sha256(pt_raw)
-        fr_sha = sha256(fr_raw)
         if pdf_sha != d["original_sha256"]:
             reject_entry(
                 idx,
@@ -541,7 +562,7 @@ def _ingest_verified_entries(entries, legacy_accepted, base_dir, initial_track_r
             )
             continue
 
-        layers, layer_err = _extract_verified_page_layers(pt_raw, d)
+        layers, layer_err = _extract_verified_page_layers(pt_data, d)
         if layer_err is not None:
             reject_entry(
                 idx,
@@ -1048,6 +1069,15 @@ def _verify_index_integrity(conn, meta):
     ]
     doc_by_id = {}
     for doc in all_docs:
+        for k in (
+            "doc_id", "filename", "stock_code", "company_name", "doc_date",
+            "file_sha256", "original_sha256", "original", "intake_source",
+            "doc_corpus_sha256", "doc_index_sha256",
+        ):
+            if not isinstance(doc[k], str):
+                raise RelayError("index_tampered", "column_type")
+        if type(doc["eligible"]) is not int or type(doc["page_count"]) is not int:
+            raise RelayError("index_tampered", "column_type")
         if doc["eligible"] not in (0, 1):
             raise RelayError("index_tampered", "doc_eligible_value")
         if doc["intake_source"] == "legacy":
@@ -1087,6 +1117,15 @@ def _verify_index_integrity(conn, meta):
     pages_by_doc = {doc_id: [] for doc_id in doc_by_id}
     page_rows_by_id = {}
     for page in all_pages:
+        for k in (
+            "doc_id", "stock_code", "company_name", "doc_date", "page_title",
+            "page_text", "page_text_sha256", "original", "text_source",
+            "title_tokens", "body_tokens", "title_chars", "body_chars",
+        ):
+            if not isinstance(page[k], str):
+                raise RelayError("index_tampered", "column_type")
+        if type(page["page_id"]) is not int or type(page["page_number"]) is not int or type(page["eligible"]) is not int:
+            raise RelayError("index_tampered", "column_type")
         doc = doc_by_id.get(page["doc_id"])
         if doc is None:
             raise RelayError("index_tampered", "orphan_page")
@@ -1147,6 +1186,11 @@ def _verify_index_integrity(conn, meta):
     if len(fts_rows) != len(all_pages):
         raise RelayError("index_tampered", "fts_row_count")
     for fts_row in fts_rows:
+        if type(fts_row["rowid"]) is not int:
+            raise RelayError("index_tampered", "column_type")
+        for k in ("title_tokens", "body_tokens", "title_chars", "body_chars"):
+            if not isinstance(fts_row[k], str):
+                raise RelayError("index_tampered", "column_type")
         page = page_rows_by_id.get(fts_row["rowid"])
         if page is None:
             raise RelayError("index_tampered", "fts_rowid")
@@ -1164,6 +1208,11 @@ def _verify_index_integrity(conn, meta):
         dict(row)
         for row in conn.execute("SELECT filename, kind, file_sha256 FROM corpus_manifest ORDER BY filename ASC").fetchall()
     ]
+    for mr in manifest_rows:
+        if not isinstance(mr["filename"], str) or not isinstance(mr["kind"], str):
+            raise RelayError("index_tampered", "column_type")
+        if mr["file_sha256"] is not None and not isinstance(mr["file_sha256"], str):
+            raise RelayError("index_tampered", "column_type")
     if _compute_corpus_manifest_sha256(manifest_rows) != meta.get("corpus_manifest_sha256"):
         raise RelayError("index_tampered", "corpus_manifest")
 
@@ -1175,12 +1224,29 @@ def _verify_index_integrity(conn, meta):
             "FROM verified_entries ORDER BY entry_index ASC"
         ).fetchall()
     ]
+    for ve in ve_rows:
+        if type(ve["entry_index"]) is not int:
+            raise RelayError("index_tampered", "column_type")
+        for k in (
+            "doc_id", "stock_code", "company_name", "doc_date", "pdf_path",
+            "pdftext_path", "fetch_receipt_path", "pdf_sha256", "pdftext_sha256", "fetch_receipt_sha256",
+        ):
+            if not isinstance(ve[k], str):
+                raise RelayError("index_tampered", "column_type")
     vf_rows = [
         dict(row)
         for row in conn.execute(
             "SELECT entry_index, role, path, kind, file_sha256 FROM verified_files ORDER BY file_id ASC"
         ).fetchall()
     ]
+    for vf in vf_rows:
+        if type(vf["entry_index"]) is not int:
+            raise RelayError("index_tampered", "column_type")
+        for k in ("role", "path", "kind"):
+            if not isinstance(vf[k], str):
+                raise RelayError("index_tampered", "column_type")
+        if vf["file_sha256"] is not None and not isinstance(vf["file_sha256"], str):
+            raise RelayError("index_tampered", "column_type")
     if _compute_verified_files_sha256(ve_rows, vf_rows) != meta.get("verified_files_sha256"):
         raise RelayError("index_tampered", "verified_files")
 
@@ -1206,11 +1272,15 @@ def _verify_index_integrity(conn, meta):
         ).fetchall()
     ]
     for vl in vl_rows:
+        if not isinstance(vl["doc_id"], str) or type(vl["page_number"]) is not int:
+            raise RelayError("index_tampered", "column_type")
         if vl["doc_id"] not in verified_doc_ids:
             raise RelayError("index_tampered", "verified_layer_orphan")
         if vl["text_layer_text"] is None:
             if vl["text_layer_sha256"] is not None:
                 raise RelayError("index_tampered", "verified_layer_sha256")
+        elif not isinstance(vl["text_layer_text"], str) or not isinstance(vl["text_layer_sha256"], str):
+            raise RelayError("index_tampered", "column_type")
         elif sha256(vl["text_layer_text"]) != vl["text_layer_sha256"]:
             raise RelayError("index_tampered", "verified_layer_sha256")
     if _compute_verified_layers_sha256(vl_rows) != meta.get("verified_layers_sha256"):
@@ -1873,22 +1943,27 @@ def read_page(index_dir, corpus_dir, *, doc_id, page_number, cutoff, eligible_on
         if ve_row is None:
             raise RelayError("index_tampered", "verified_entry_missing")
         pdf_raw, pdf_err = _read_regular_file_strict(ve_row["pdf_path"], max_bytes=deck.MAX_PDF_BYTES)
-        pt_raw, pt_err = _read_regular_file_strict(ve_row["pdftext_path"], max_bytes=deck.MAX_DECK_BYTES)
-        fr_raw, fr_err = _read_regular_file_strict(ve_row["fetch_receipt_path"], max_bytes=deck.MAX_DECK_BYTES)
+        pt_raw, pt_data, pt_sha, pt_load_err = _load_verified_json_bytes(
+            ve_row["pdftext_path"], "deck_pdftext_invalid"
+        )
+        fr_raw, fr_data, fr_sha, fr_load_err = _load_verified_json_bytes(
+            ve_row["fetch_receipt_path"], "deck_fetch_receipt_invalid"
+        )
         if (
             pdf_err is not None
-            or pt_err is not None
-            or fr_err is not None
+            or pdf_raw is None
+            or pt_load_err is not None
+            or fr_load_err is not None
             or sha256(pdf_raw) != ve_row["pdf_sha256"]
-            or sha256(pt_raw) != ve_row["pdftext_sha256"]
-            or sha256(fr_raw) != ve_row["fetch_receipt_sha256"]
+            or pt_sha != ve_row["pdftext_sha256"]
+            or fr_sha != ve_row["fetch_receipt_sha256"]
         ):
             raise RelayError("index_corpus_changed")
 
         re_res = deck.ingest_verified(
             ve_row["pdf_path"],
-            ve_row["pdftext_path"],
-            ve_row["fetch_receipt_path"],
+            pt_data,
+            fr_data,
             company_name=ve_row["company_name"],
             stock_code=ve_row["stock_code"],
             doc_date=ve_row["doc_date"],
@@ -1918,7 +1993,7 @@ def read_page(index_dir, corpus_dir, *, doc_id, page_number, cutoff, eligible_on
         ):
             raise RelayError("page_text_sha256_mismatch")
 
-        layers, layer_err = _extract_verified_page_layers(pt_raw, re_deck)
+        layers, layer_err = _extract_verified_page_layers(pt_data, re_deck)
         if layer_err is not None:
             raise RelayError("index_corpus_changed")
         layer_entry = next((item for item in layers if item[0] == page_number), None)

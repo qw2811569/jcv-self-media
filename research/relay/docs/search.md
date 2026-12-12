@@ -23,7 +23,7 @@
   - 每次查詢、跨公司搜尋或讀頁前都會重新掃描核對，只要任何檔案被修改（`index_corpus_changed`）、刪除（`index_corpus_missing`）或多出新檔（`index_corpus_extra`），立即停止。
 - **防改索引核對（`index_tampered` 與 `index_corrupted`）**：
   - 建索引時把每頁的 `doc_id`、`stock_code`、`company_name`、`doc_date`、`page_number`、`page_title`、`page_text_sha256`、`original`、`eligible`、`text_source` 與分詞指紋算進 `doc_index_sha256`／`index_sha256`，並寫入持久化 `pages_fts` 表及其 shadow table 指紋（`fts_shadow_sha256`）與 `verified_entries`／`verified_page_layers` 指紋。
-  - 每次 `search`、`find`、`read_page` 開索引時都會重算全部 `documents`、`pages`（**包含截止日之後的列**）、`pages_fts` 與 shadow tables，對不起來一律拒停並回 `index_tampered`（防止靠直接改 SQLite 把 `doc_date` 改早或把 `eligible` 改真）。
+  - 每次 `search`、`find`、`read_page` 開索引時都會重算全部 `documents`、`pages`（**包含截止日之後的列**）、`pages_fts` 與 shadow tables，對不起來一律拒停並回 `index_tampered`（防止靠直接改 SQLite 把 `doc_date` 改早或把 `eligible` 改真）。指紋不含密碼學密鑰（與 `intake.md` 信任邊界一致），可偵測直接改表，而 `read_page` 會對已驗原件重跑 `deck.ingest_verified` 複查原件。
   - 開索引與後續查詢／讀頁期間發生的任何 SQLite 錯誤一律轉為 `index_corrupted`，不外洩原始資料庫錯誤訊息；`meta` 內的 `schema`、`db_format_version`、`deck_schema`、`tokenizer_version`、`terms_version`、`ranking_version` 不符時回 `index_schema_invalid`。
 
 ## 截止日隔離與分詞排名
