@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import stat
+from tempfile import NamedTemporaryFile
 
 
 def private_path(path):
@@ -53,51 +54,81 @@ class PrivateStore:
         private_directory(self.root)
         receipts = self.root / "receipts"
         private_directory(receipts)
+        with private_file(self.root / ".brain.lock", os.O_RDWR | os.O_CREAT) as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            if append and receipt["status"] in ("hit", "miss", "void"):
+                row, previous, changed = self.prepare_row(receipt["settlement"], encode)
+                receipt = {**receipt, "settlement": row}
+                self.save_receipt(receipts, receipt, encode)
+                if changed:
+                    self.atomic_write(self.root / "settlements.jsonl", previous + encode(row), replace=True)
+            else:
+                self.save_receipt(receipts, receipt, encode)
+        return receipt
+
+    @classmethod
+    def save_receipt(cls, receipts, receipt, encode):
         body = encode(receipt)
         digest = hashlib.sha256(body).hexdigest()
         path = receipts / f"{receipt['date']}-settle-{digest[:12]}.json"
-        self.write_receipt(path, body)
-        if append and receipt["status"] in ("hit", "miss", "void"):
-            self.append_row(receipt["settlement"], encode)
+        cls.write_receipt(path, body)
+
+    @classmethod
+    def write_receipt(cls, path, body):
+        try:
+            with private_file(path, os.O_RDONLY) as stream:
+                if stream.read() != body:
+                    raise ValueError("receipt_content_conflict")
+        except FileNotFoundError:
+            try:
+                cls.atomic_write(path, body, replace=False)
+            except FileExistsError:
+                with private_file(path, os.O_RDONLY) as stream:
+                    if stream.read() != body:
+                        raise ValueError("receipt_content_conflict") from None
+
+    def prepare_row(self, row, encode):
+        path = self.root / "settlements.jsonl"
+        try:
+            with private_file(path, os.O_RDONLY) as stream:
+                previous = stream.read()
+        except FileNotFoundError:
+            previous = b""
+        if previous and not previous.endswith(b"\n"):
+            raise ValueError("incomplete_settlement_ledger")
+        rows = [json.loads(line) for line in previous.splitlines()]
+        revisions = [old for old in rows if old["origin"] == "computed"
+                     and (old["ep"], old["call_id"]) == (row["ep"], row["call_id"])]
+        base = f"{row['ep']}-{row['call_id']}"
+        for index, old in enumerate(revisions, 1):
+            parent = f"{base}-c{index - 1}" if index > 1 else None
+            if old["settlement_id"] != f"{base}-c{index}" or old.get("supersedes") != parent:
+                raise ValueError("invalid_computed_revision_chain")
+        last = revisions[-1] if revisions else None
+        volatile = {"settlement_id", "program", "supersedes"}
+        if last and encode({k: v for k, v in last.items() if k not in volatile}) == encode(
+            {k: v for k, v in row.items() if k not in volatile}
+        ):
+            return last, previous, False
+        old_id = last["settlement_id"] if last else None
+        if row.get("supersedes") is not None and row["supersedes"] != old_id:
+            raise ValueError("supersedes_must_match_latest_computed")
+        row = {**row, "settlement_id": f"{base}-c{len(revisions) + 1}"}
+        if old_id is not None:
+            row["supersedes"] = old_id
+        return row, previous, True
 
     @staticmethod
-    def write_receipt(path, body):
-        flags = os.O_RDWR | os.O_CREAT
-        with private_file(path, flags) as stream:
-            fcntl.flock(stream, fcntl.LOCK_EX)
-            previous = stream.read()
-            if previous == body:
-                return
-            if previous and not body.startswith(previous):
-                raise ValueError("receipt_content_conflict")
-            stream.seek(len(previous))
-            stream.write(body[len(previous):])
-            stream.flush()
-            os.fsync(stream.fileno())
-
-    def append_row(self, row, encode):
-        path = self.root / "settlements.jsonl"
-        with private_file(path, os.O_RDWR | os.O_CREAT) as stream:
-            fcntl.flock(stream, fcntl.LOCK_EX)
-            previous = stream.read()
-            if previous and not previous.endswith(b"\n"):
-                raise ValueError("incomplete_settlement_ledger")
-            rows = [json.loads(line) for line in previous.splitlines()]
-            exists = [old for old in rows if old["settlement_id"] == row["settlement_id"]]
-            if exists:
-                if len(exists) != 1 or encode(exists[0]) != encode(row):
-                    raise ValueError("settlement_id_conflict")
-                return
-            old_id = row.get("supersedes")
-            if old_id is not None and not any(old["settlement_id"] == old_id for old in rows):
-                raise ValueError("superseded_settlement_missing")
+    def atomic_write(path, body, replace):
+        with NamedTemporaryFile(dir=path.parent, prefix=".brain-", delete=False) as stream:
+            staged = Path(stream.name)
             try:
-                stream.write(encode(row))
+                stream.write(body)
                 stream.flush()
                 os.fsync(stream.fileno())
-            except OSError:
-                stream.seek(len(previous))
-                stream.truncate()
-                stream.flush()
-                os.fsync(stream.fileno())
-                raise
+                if replace:
+                    os.replace(staged, path)
+                else:
+                    os.link(staged, path)
+            finally:
+                staged.unlink(missing_ok=True)

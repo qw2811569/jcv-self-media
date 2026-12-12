@@ -75,9 +75,12 @@ def compile_profile(document, call_id):
         if profile.get("stage_a_red_day_guard"):
             stage = profile["stage_a_red_day_guard"]
             if "一律只用觀察窗期末超額報酬" not in profile.get("note", ""):
-                if (stage.get("metric"), stage.get("threshold"), stage.get("verdict_if_fired")) != (
-                    "red_days_in_window", ">= 3 of 5 trading days", "失準"
-                ):
+                definition = stage.get("definition", "")
+                basis = stage.get("price_basis", "")
+                if ((stage.get("metric"), stage.get("threshold"), stage.get("verdict_if_fired")) !=
+                    ("red_days_in_window", ">= 3 of 5 trading days", "失準")
+                    or not all(clause in definition for clause in ("收盤 > 前一交易日收盤", "收盤 > 開盤", "取較大值"))
+                    or "除權息還原" not in basis):
                     raise ValueError("unsupported_red_day_rule")
                 rule["red_days"] = {"min_fraction": "0.6"}
         if profile.get("large_hit_policy") == "none":

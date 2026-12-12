@@ -11,6 +11,7 @@ import subprocess
 import sys
 
 from settle_prices import LocalPrices, PaidPrices, RelayError, Unavailable
+from settle_podcast import from_files
 from settle_rules import evaluate, number, validate_rule
 from settle_store import PrivateStore
 
@@ -19,6 +20,7 @@ SOURCES = ("strategies.jsonl", "strategies.md", "forecast-contracts.json")
 TAIPEI = timezone(timedelta(hours=8))
 SAFE_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.@-]{0,159}\Z")
 COMMIT = re.compile(r"[0-9a-f]{40}|[0-9a-f]{64}")
+SHA256 = re.compile(r"[0-9a-f]{64}\Z")
 BENCHMARKS = {
     "taiex_total": ("index_total", "TAIEX"),
     "taiex_price": ("index_price", "TAIEX"),
@@ -64,6 +66,8 @@ def select_version(strategy, claim):
     if len(candidates) != 1:
         return None
     item = candidates[0]
+    if "episodes" in item and episode not in {ep_number(ep) for ep in item["episodes"]}:
+        return None
     if item["first_ep"] is not None and episode < ep_number(item["first_ep"]):
         return None
     if item["last_ep"] is not None and episode > ep_number(item["last_ep"]):
@@ -128,6 +132,19 @@ def validate_window(spec):
         or sessions[0] != start or sessions[-1] != end
     ):
         raise ValueError("invalid_rule_sessions")
+
+
+def validate_source_ref(ref):
+    if not isinstance(ref, dict) or not ref:
+        raise ValueError("missing_source_ref")
+    if ref.get("kind") == "runtime_copy":
+        path, sha, modified = (ref.get(key) for key in ("path", "sha256", "mtime"))
+        if (not isinstance(path, str) or not path or Path(path).is_absolute() or ".." in Path(path).parts
+                or not isinstance(sha, str) or not SHA256.fullmatch(sha)
+                or not isinstance(modified, str) or not re.match(r"^\d{4}-\d\d-\d\d[T ]\d\d:\d\d:\d\d", modified)):
+            raise ValueError("invalid_runtime_copy_ref")
+        datetime.fromisoformat(modified)
+    return ref
 
 
 class Market:
@@ -207,8 +224,8 @@ def settle(item, prices_source, as_of, program):
         raise ValueError("missing_as_of_timezone_or_commit")
     current = as_of.astimezone(TAIPEI)
     claim, strategy = item["claim"], item["strategy"]
-    ep = claim["ep"]
-    ep_number(ep)
+    ep = f"EP{ep_number(claim['ep'])}"
+    claim = {**claim, "ep": ep}
     call_id = identity(claim["call_id"])
     strategy_id = identity(claim["strategy_id"])
     strategy_version = claim["strategy_version"]
@@ -222,15 +239,28 @@ def settle(item, prices_source, as_of, program):
         raise ValueError("invalid_claim_window")
     validate_window(window)
     publication = claim["published_at"]
-    if set(publication) != {"value", "proof"} or (publication["value"] is not None and not publication["proof"]):
+    if set(publication) != {"value", "proof"}:
         raise ValueError("invalid_publication_proof")
+    proof = publication["proof"]
+    if proof is not None:
+        if not isinstance(proof, dict) or set(proof) != {"kind", "ref"} or not proof["kind"]:
+            raise ValueError("invalid_publication_proof")
+        validate_source_ref(proof["ref"])
     if publication["value"] is not None:
+        if proof is None or proof["kind"] == "rss":
+            raise ValueError("missing_call_publication_proof")
         parse_as_of(publication["value"])
+    refs = [validate_source_ref(source["ref"]) for source in item["sources"]]
+    refs.extend(validate_source_ref(ref) for ref in item.get("source_refs", []))
     version = select_version(strategy, claim)
     binding, conflicts, missing = normalized_sources(item["sources"], version, window)
     # Additional contradictions can be recorded by the source adapter, such as
     # a conflicting historical settlement ruler or two different pinned rosters.
     conflicts.extend(item.get("conflicts", []))
+    if version is None:
+        conflicts.append({"field": "strategy_version", "reason": "unverified_historical_version",
+                          "values": [strategy_version], "sources": refs})
+        strategy_version = None
     market = Market(prices_source)
     prices = dict.fromkeys(("base", "end", "benchmark_base", "benchmark_end"))
     excess = None
@@ -258,7 +288,7 @@ def settle(item, prices_source, as_of, program):
                 validate_window(evidence["window"])
                 if all(evidence["window"][key] == window[key] for key in ("start", "end")):
                     compute(stock_code, evidence["rule"], evidence["window"], market, prices, score=False)
-        row = {"schema": "brain-settlement/v1", "settlement_id": f"{ep}-{call_id}",
+        row = {"schema": "brain-settlement/v1", "settlement_id": f"{ep}-{call_id}-c1",
                "strategy_id": strategy_id, "strategy_version": strategy_version, "ep": ep,
                "call_id": call_id, "stock_code": stock_code, "direction": claim["direction"],
                "published_at": publication, "window": window, "prices": prices,
@@ -268,6 +298,10 @@ def settle(item, prices_source, as_of, program):
                "program": program}
         if claim.get("supersedes") is not None:
             row["supersedes"] = identity(claim["supersedes"])
+        runtime = [{key: ref[key] for key in ("kind", "path", "sha256", "mtime")}
+                   for ref in refs if ref.get("kind") == "runtime_copy"]
+        if runtime:
+            row["inputs"] = {"source_refs": runtime}
     inputs = {"claim": claim, "version": version, "sources": item["sources"],
               "source_refs": item.get("source_refs", []),
               "prices": market.evidence, "conflicts": conflicts, "reason": reason}
@@ -277,8 +311,7 @@ def settle(item, prices_source, as_of, program):
     return {"schema": "brain-settlement-receipt/v1", "date": current.date().isoformat(),
             "status": "pending" if pending else row["verdict"], "reason": reason,
             "program": program, "inputs_sha256": sha, "settlement": row,
-            "source_refs": [s["ref"] for s in item["sources"]] + item.get("source_refs", []), "conflicts": conflicts,
-            "missing": missing, "market_evidence": market.evidence, "sample_note": "樣本不足"}
+            "source_refs": refs, "conflicts": conflicts, "missing": missing, "market_evidence": market.evidence}
 
 
 def parse_as_of(value):
@@ -317,15 +350,23 @@ def main():
             raise ValueError("missing_settlement_requests")
         source = LocalPrices(json.loads(args.price_file.read_bytes())) if args.price_file else PaidPrices(args.finmind_env_file)
         counts = {}
-        for item in items:
-            if "strategy" not in item:
-                strategy_id = identity(item["claim"]["strategy_id"])
-                item["strategy"] = json.loads((store.root / "strategies" / (strategy_id + ".json")).read_bytes())
-            receipt = settle(item, source, as_of, program)
-            store.write(receipt, json_bytes, append=not args.receipt_only)
+        failures = []
+        for index, item in enumerate(items, 1):
+            try:
+                if "strategy" not in item:
+                    strategy_id = identity(item["claim"]["strategy_id"])
+                    item["strategy"] = json.loads((store.root / "strategies" / (strategy_id + ".json")).read_bytes())
+                receipt = settle(from_files(item), source, as_of, program)
+                store.write(receipt, json_bytes, append=not args.receipt_only)
+            except (KeyError, TypeError, ValueError, ZeroDivisionError, OSError) as error:
+                failures.append({"item": index, "error": type(error).__name__})
+                continue
             status = receipt["status"]
             counts[status] = counts.get(status, 0) + 1
-        print(json_bytes({"program": program, "counts": counts, "sample_note": "樣本不足"}).decode(), end="")
+        print(json_bytes({"program": program, "counts": counts, "failures": failures,
+                          "sample_note": "樣本不足"}).decode(), end="")
+        if failures:
+            return 1
     except RelayError as error:
         parser.exit(1, "settlement source setup failed: " + error.code + "\n")
     except (KeyError, TypeError, ValueError, ZeroDivisionError, OSError, subprocess.CalledProcessError) as error:
@@ -333,4 +374,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

@@ -12,6 +12,7 @@
 - `strategy` 可傳入 `brain-strategy/v1`。省略時讀 `--data-dir/strategies/<id>.json`。
 - `sources` 含 `strategies.jsonl`、`strategies.md` 和 `forecast-contracts.json` 的逐筆證據。每筆有 `kind`、`ref`（如原檔、版本、指紋）、`rule`、`window`。`strategies.jsonl` 須附 `contract_sha256`，取所選版本原文的 `settle_rule`、`window` 鍵，以 `settle.fingerprint` 計算。散文由資料準備方據原文轉為下述欄位。各來源只填有證據的欄位，凍結契約須有完整尺；重疊欄位有出入時，程式保留雙方證據並回 `unknown`。
 - `source_refs` 可附其他來源，`conflicts` 可附資料準備時發現的矛盾。缺策略版號或遇到衝突時，可設 `diagnose_prices: true`，以有完整日期的凍結契約查詢價格端點，收據的判定仍為 `unknown`。
+- `podcast` 可直接指定 `published_calls` 與 `forecast_contracts`，格式為 `{file, ref}`，`ref.sha256` 必須符合檔案。程式核對母體中的計分主張，編譯逐筆凍結尺。此時 `sources` 只附兩份策略文件的證據，交易日可放 `podcast.window_evidence`。正式機副本的來源另須 `kind: "runtime_copy"`、`path` 和原件的 `mtime`。RSS 音檔時間只能記在證據中，不能當成卡片發布時間。
 
 `rule` 的欄位：
 
@@ -24,6 +25,6 @@
 
 ## 收據與開獎帳
 
-觀察窗到期前只記 `pending` 收據。缺價時記 `unknown`，包括 FinMind 台北週日 00:00–07:00 維護。確定的結算才加到 `settlements.jsonl`，收據含這次使用的策略版號、程式提交、價格來源、日期和資料指紋。相同結果再次執行會沿用同一收據及帳列。試算與舊帳重播使用 `--receipt-only`。更正以新 ID 加一筆並指向舊 ID。
+觀察窗到期前只記 `pending` 收據。缺價時記 `unknown`，包括 FinMind 台北週日 00:00–07:00 維護。確定的結算才加到 `settlements.jsonl`，收據含這次使用的策略版號、程式提交、價格來源、日期和資料指紋。帳列以 `EP<集>-<call_id>-c1` 起算，重算有變動才加新列，並以 `supersedes` 指向上一版。試算與舊帳重播使用 `--receipt-only`。
 
 資料目錄需在 Git 工作樹之外，目錄權限為 0700，寫入的檔案權限為 0600。請將真實請求、收據與比對結果留在私有資料目錄。

@@ -9,6 +9,7 @@ from urllib.error import URLError
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from settle import fingerprint, json_bytes, settle
+from settle_podcast import build_request, from_files
 from settle_prices import LocalPrices, PaidPrices
 from settle_profiles import band, compile_profile
 from settle_store import PrivateStore
@@ -61,7 +62,7 @@ class SettlementTests(unittest.TestCase):
         row = first["settlement"]
         self.assertEqual(json_bytes(first), json_bytes(second))
         self.assertEqual((row["settlement_id"], row["excess_pp"], row["verdict"], row["big"]),
-                         ("1-sample-a", 10, "hit", True))
+                         ("EP1-sample-a-c1", 10, "hit", True))
         self.assertEqual(row["prices"]["base"], {"date": BASE, "source": "synthetic/adjusted", "value": 100})
         self.assertEqual(row["program"], PROGRAM)
         self.assertNotEqual(row["inputs_sha256"], settle(item, prices(113), AFTER, PROGRAM)["inputs_sha256"])
@@ -71,13 +72,38 @@ class SettlementTests(unittest.TestCase):
             store.write(second, json_bytes, append=True)
             self.assertEqual((store.root / "settlements.jsonl").read_bytes(), json_bytes(row))
             self.assertEqual(len(list((store.root / "receipts").iterdir())), 1)
-            with self.assertRaisesRegex(ValueError, "settlement_id_conflict"):
-                store.write(settle(item, prices(113), AFTER, PROGRAM), json_bytes, append=True)
-            item["claim"].update(call_id="sample-a-correction", supersedes=row["settlement_id"])
             correction = settle(item, prices(113), AFTER, PROGRAM)
-            store.write(correction, json_bytes, append=True)
+            corrected = store.write(correction, json_bytes, append=True)["settlement"]
+            self.assertEqual(corrected["settlement_id"], "EP1-sample-a-c2")
+            self.assertEqual(corrected["supersedes"], row["settlement_id"])
+            self.assertEqual(corrected["call_id"], row["call_id"])
+            item["claim"]["ep"] = "EP1"
+            third = settle(item, prices(113), AFTER, "b" * 40)
+            self.assertEqual(store.write(third, json_bytes, append=True)["settlement"], corrected)
             self.assertEqual((store.root / "settlements.jsonl").read_bytes(),
-                             json_bytes(row) + json_bytes(correction["settlement"]))
+                             json_bytes(row) + json_bytes(corrected))
+
+    def test_imported_and_computed_coexist(self):
+        receipt = settle(request(), prices(), AFTER, PROGRAM)
+        with TemporaryDirectory() as directory:
+            store = PrivateStore(Path(directory))
+            imported = {**receipt["settlement"], "settlement_id": "EP1-sample-a", "origin": "imported"}
+            path = store.root / "settlements.jsonl"
+            path.write_bytes(json_bytes(imported))
+            path.chmod(0o600)
+            row = store.write(receipt, json_bytes, append=True)["settlement"]
+            self.assertEqual(path.read_bytes(), json_bytes(imported) + json_bytes(row))
+
+    def test_absent_or_out_of_range_version_clears_version_and_rule_ref(self):
+        for version in ("missing", "測試版 next"):
+            with self.subTest(version=version):
+                item = request()
+                item["claim"]["strategy_version"] = version
+                receipt = settle(item, prices(), AFTER, PROGRAM)
+                self.assertIsNone(receipt["settlement"]["strategy_version"])
+                self.assertIsNone(receipt["settlement"]["rule_ref"])
+                self.assertEqual(receipt["conflicts"][0]["field"], "strategy_version")
+                self.assertEqual(receipt["conflicts"][0]["values"], [version])
 
     def test_window_open_skips_price_source_and_ledger(self):
         class NoRead:
@@ -188,6 +214,42 @@ class SettlementTests(unittest.TestCase):
         first["hit"] = "excess <= 0 or if otherwise agreed"
         with self.assertRaisesRegex(ValueError, "unsupported_frozen_threshold"):
             compile_profile(doc, "sample-a")
+
+    def test_podcast_file_entry_compiles_frozen_rule_and_keeps_runtime_provenance(self):
+        item = request()
+        threshold = {"metric": "excess_return_vs_taiex_total_return_pp", "hit": "excess > +2",
+                     "miss": "excess < -2", "partial": "-2 <= excess <= +2"}
+        forecast = {"episode": "EP1", "window": item["claim"]["window"],
+                    "contracts": [{"call_id": "sample-a", "contract_profile": "frozen"}],
+                    "profile_snapshots": {"frozen": {"threshold": threshold}},
+                    "large_hit_rule": "hit 且 |excess| >= 10pp"}
+        item["sources"] = item["sources"][:2]
+        for entry in item["sources"]:
+            entry["rule"] = compile_profile(forecast, "sample-a")
+        roster = {"episode": "EP1", "window": item["claim"]["window"],
+                  "calls": [{"call_id": "sample-a", "scored": True, "code": "SAMPLE"}]}
+        with TemporaryDirectory() as directory:
+            item["podcast"] = {"window_evidence": {"base_date": BASE}}
+            for name, document in (("published_calls", roster), ("forecast_contracts", forecast)):
+                path = Path(directory) / (name + ".json")
+                path.write_bytes(json_bytes(document))
+                item["podcast"][name] = {"file": str(path), "ref": {
+                    "kind": "runtime_copy", "path": "sample/" + path.name,
+                    "sha256": fingerprint(document), "mtime": "2025-02-02 10:30:00"}}
+            assembled = from_files(item)
+            receipt = settle(assembled, prices(), AFTER, PROGRAM)
+            self.assertEqual(receipt["status"], "hit")
+            self.assertEqual(len(receipt["settlement"]["inputs"]["source_refs"]), 2)
+            ref = item["podcast"]["published_calls"]["ref"]
+            del ref["mtime"]
+            with self.assertRaisesRegex(ValueError, "invalid_runtime_copy_ref"):
+                settle(from_files(item), prices(), AFTER, PROGRAM)
+            item["podcast"]["published_calls"]["ref"]["sha256"] = "0" * 64
+            with self.assertRaisesRegex(ValueError, "podcast_source_hash_mismatch"):
+                from_files(item)
+        roster["calls"][0]["scored"] = False
+        with self.assertRaisesRegex(ValueError, "missing_or_unscored_podcast_call"):
+            build_request(item, roster, {})
 
 
 if __name__ == "__main__":
