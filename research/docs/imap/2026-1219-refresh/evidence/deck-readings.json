@@ -1,0 +1,80 @@
+{
+  "schema": "imap-1219-deck-readings/v1",
+  "checkedAt": "2026-12-10",
+  "rule": "只收頁碼與短引；簡報全文不進 repo。statedTerm 為 null 代表原件沒寫期限，套本人 12/9 D1（效期視同 2027-03-31）。",
+  "decks": [
+    {
+      "code": "3231",
+      "label": "緯創法說簡報（2026-11-11）",
+      "url": "https://mopsov.twse.com.tw/nas/STR/323120261111M003.pdf",
+      "path": "research/docs/imap/rotation/rs54/v2/originals/3231-deck-20261111m003.pdf",
+      "sha256": "e5b57e6cdfd1d48a7a833005572844b8708180df29e94bb1fa883b6426c1f51d",
+      "meetingDate": "2026-11-11",
+      "pages": 18,
+      "pagesViewedAsImages": "1-18",
+      "statedTerm": null,
+      "quotes": [
+        {"page": 5, "text": "1-3Q26 AI Revenue", "for": "轉", "visual": "看原頁圖：80% 標在「1-3Q26 AI Revenue Contribution」上方"},
+        {"page": 7, "text": "New Growth Engines", "for": "轉", "visual": "看原頁圖：新成長引擎是「CSP: Nvidia, AMD, ASIC and General Server」與「Components and New Products」；L10 Full rack delivery 列在 Core Backbone 的 Enterprise AI"},
+        {"page": 7, "text": "L10 Full rack delivery", "for": "轉"},
+        {"page": 13, "text": "每股盈餘  9.04  6.11", "for": "估值"},
+        {"page": 14, "text": "EPS  13.54  6.43", "for": "估值"},
+        {"page": 15, "text": "營業淨利  48,672  4.24%  33,447  3.74%", "for": "財"}
+      ],
+      "notFound": {
+        "轉": "沒有 AI 或伺服器業務單獨的營業利益、毛利",
+        "缺": "p.1–18 沒有供不應求、未交訂單或交期",
+        "漲": "p.1–18 沒有同規格調價或成交價"
+      }
+    },
+    {
+      "code": "6213",
+      "label": "聯茂法說簡報（2026-11-17）",
+      "url": "https://mopsov.twse.com.tw/nas/STR/621320261117M001.pdf",
+      "path": "research/docs/imap/rotation/rs54/v2/originals/6213-deck-20261117m001.pdf",
+      "sha256": "eb441e96e5a613773f18ecfd72e387b76d8606014837b7d0dd9bd9ded2945738",
+      "meetingDate": "2026-11-17",
+      "pages": 26,
+      "pagesViewedAsImages": "1-26",
+      "statedTerm": null,
+      "quotes": [
+        {"page": 10, "text": "ITEQ在高頻高速材料市場的市占率將顯著提升", "for": "轉"},
+        {"page": 10, "text": "IT-998GSE2", "for": "轉", "visual": "看原頁圖：M8 列 IT-998GSE2／IT-998GSE／IT-608GSE，M9 列 IT-999GSE2/3"},
+        {"page": 11, "text": "廠區分布與產能 – 擴產", "for": "缺"},
+        {"page": 17, "text": "營業利益  4,334  1,848", "for": "標題"},
+        {"page": 17, "text": "毛利率  34.33%  22.02%  13.74%", "for": "漲"},
+        {"page": 17, "text": "每股盈餘（NTD）  8.41  3.52  0.89", "for": "估值"},
+        {"page": 20, "text": "基礎建設  37.3%  120.0%", "for": "轉", "visual": "看原頁圖：3Q26 基礎建設占營收 74%"},
+        {"page": 21, "text": "2025 4.16", "for": "估值"}
+      ],
+      "notFound": {
+        "轉": "沒有 M7 以上高階材料的量產、營收占比或獲利",
+        "缺": "p.11–12 只有各廠產能與 2026–2030 擴產規劃，沒有 CCL 成品供不應求、未交訂單或交期",
+        "漲": "沒有調價或成交價；「價格波動」只出現在 p.2 免責聲明；p.17 毛利率上升沒有寫原因"
+      }
+    },
+    {
+      "code": "3017",
+      "label": "奇鋐法說簡報（2026-11-10）",
+      "url": "https://mopsov.twse.com.tw/nas/STR/301720261110M002.pdf",
+      "path": "research/docs/imap/rotation/rs54/v2/originals/3017-deck-20261110m001.pdf",
+      "sha256": "55434dc19237508325ab135eb68c596ce6f387417d1d592929f369a138a143cf",
+      "sameFile": "M001 與 M002 的 SHA-256 相同（RS-54 v2 collection.json 2026-11-21 兩次取件）；12/02、12/03 法說日曆掛的是 M002",
+      "meetingDate": "2026-11-10",
+      "pages": 20,
+      "pagesViewedAsImages": "1-20",
+      "statedTerm": null,
+      "quotes": [
+        {"page": 3, "text": "營業淨利 16,856 13,478", "for": "財"},
+        {"page": 3, "text": "營業淨利率 28.53% 27.44%", "for": "標題"},
+        {"page": 4, "text": "每股盈餘(台幣元) 73.86 32.25", "for": "估值"},
+        {"page": 13, "text": "Server 38.8 65% 21.0 54%", "for": "轉"}
+      ],
+      "notFound": {
+        "轉": "p.10–14 只有散熱產品、伺服器應用的營收占比；全份沒有液冷、水冷或 ASIC 產品，也沒有對應獲利",
+        "缺": "沒有散熱件缺貨、未交訂單或交期",
+        "漲": "沒有同規格售價、客戶議價或降價"
+      }
+    }
+  ]
+}

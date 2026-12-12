@@ -1,0 +1,1549 @@
+{
+  "release": "4a853c2f7d017124e96f55630dd855ae93a9b2ef",
+  "marketTradeDate": "2026-12-09",
+  "bundleSha256": "5d767db75e61b7d5ca5b057bbee30ccff477062a417c45a36e54a0ecb16f998c",
+  "validateJudgment": "PASS",
+  "beforeMatchesProduction": true,
+  "directions": {
+    "1303": {
+      "direction": "塑化",
+      "before": {
+        "rank": 1,
+        "total": 59,
+        "breakdown": {
+          "轉": 20,
+          "缺": 8,
+          "漲": 7,
+          "財": 10,
+          "valuation": 0,
+          "catalyst": 14
+        },
+        "seat": "watch",
+        "seatExclusions": [
+          "expiredEvidence",
+          "epsWindowStale"
+        ],
+        "close": "239",
+        "fairValue": "240.26",
+        "upsidePct": "0.53",
+        "quality": "research",
+        "majorGaps": [
+          "估值空間不足10%"
+        ],
+        "expired": [
+          "factors.漲",
+          "factors.缺",
+          "factors.財",
+          "factors.轉",
+          "valuation"
+        ]
+      },
+      "after": {
+        "rank": 1,
+        "total": 59,
+        "breakdown": {
+          "轉": 20,
+          "缺": 8,
+          "漲": 7,
+          "財": 10,
+          "valuation": 0,
+          "catalyst": 14
+        },
+        "seat": "watch",
+        "seatExclusions": [
+          "expiredEvidence",
+          "epsWindowStale"
+        ],
+        "close": "239",
+        "fairValue": "240.26",
+        "upsidePct": "0.53",
+        "quality": "research",
+        "majorGaps": [
+          "估值空間不足10%"
+        ],
+        "expired": [
+          "factors.漲",
+          "factors.缺",
+          "factors.財",
+          "factors.轉",
+          "valuation"
+        ]
+      }
+    },
+    "1519": {
+      "direction": "重電／電網",
+      "before": {
+        "rank": 18,
+        "total": 10,
+        "breakdown": {
+          "轉": 0,
+          "缺": 8,
+          "漲": 0,
+          "財": 10,
+          "valuation": -8,
+          "catalyst": 0
+        },
+        "seat": "none",
+        "seatExclusions": [
+          "expiredEvidence",
+          "epsWindowStale"
+        ],
+        "close": "492.5",
+        "fairValue": "428.10",
+        "upsidePct": "-13.08",
+        "quality": "research",
+        "majorGaps": [
+          "缺Q4事件",
+          "基準估值低於現價"
+        ],
+        "expired": [
+          "factors.漲",
+          "factors.缺",
+          "factors.財",
+          "factors.轉",
+          "valuation"
+        ]
+      },
+      "after": {
+        "rank": 18,
+        "total": 10,
+        "breakdown": {
+          "轉": 0,
+          "缺": 8,
+          "漲": 0,
+          "財": 10,
+          "valuation": -8,
+          "catalyst": 0
+        },
+        "seat": "none",
+        "seatExclusions": [
+          "expiredEvidence",
+          "epsWindowStale"
+        ],
+        "close": "492.5",
+        "fairValue": "428.10",
+        "upsidePct": "-13.08",
+        "quality": "research",
+        "majorGaps": [
+          "缺Q4事件",
+          "基準估值低於現價"
+        ],
+        "expired": [
+          "factors.漲",
+          "factors.缺",
+          "factors.財",
+          "factors.轉",
+          "valuation"
+        ]
+      }
+    },
+    "1560": {
+      "direction": "半導體製程耗材",
+      "before": {
+        "rank": 9,
+        "total": 35,
+        "breakdown": {
+          "轉": 10,
+          "缺": 0,
+          "漲": 7,
+          "財": 10,
+          "valuation": -12,
+          "catalyst": 20
+        },
+        "seat": "none",
+        "seatExclusions": [
+          "expiredEvidence",
+          "epsWindowStale"
+        ],
+        "close": "700",
+        "fairValue": "538.01",
+        "upsidePct": "-23.14",
+        "quality": "research",
+        "majorGaps": [
+          "基準估值低於現價"
+        ],
+        "expired": [
+          "factors.漲",
+          "factors.缺",
+          "factors.財",
+          "factors.轉",
+          "valuation"
+        ]
+      },
+      "after": {
+        "rank": 9,
+        "total": 35,
+        "breakdown": {
+          "轉": 10,
+          "缺": 0,
+          "漲": 7,
+          "財": 10,
+          "valuation": -12,
+          "catalyst": 20
+        },
+        "seat": "none",
+        "seatExclusions": [
+          "expiredEvidence",
+          "epsWindowStale"
+        ],
+        "close": "700",
+        "fairValue": "538.01",
+        "upsidePct": "-23.14",
+        "quality": "research",
+        "majorGaps": [
+          "基準估值低於現價"
+        ],
+        "expired": [
+          "factors.漲",
+          "factors.缺",
+          "factors.財",
+          "factors.轉",
+          "valuation"
+        ]
+      }
+    },
+    "2327": {
+      "direction": "被動元件",
+      "before": {
+        "rank": 10,
+        "total": 29,
+        "breakdown": {
+          "轉": 0,
+          "缺": 0,
+          "漲": 7,
+          "財": 10,
+          "valuation": 12,
+          "catalyst": 0
+        },
+        "seat": "none",
+        "seatExclusions": [
+          "expiredEvidence",
+          "epsWindowStale"
+        ],
+        "close": "356",
+        "fairValue": "480.49",
+        "upsidePct": "34.97",
+        "quality": "research",
+        "majorGaps": [
+          "缺Q4事件"
+        ],
+        "expired": [
+          "factors.漲",
+          "factors.缺",
+          "factors.財",
+          "factors.轉",
+          "valuation"
+        ]
+      },
+      "after": {
+        "rank": 10,
+        "total": 29,
+        "breakdown": {
+          "轉": 0,
+          "缺": 0,
+          "漲": 7,
+          "財": 10,
+          "valuation": 12,
+          "catalyst": 0
+        },
+        "seat": "none",
+        "seatExclusions": [
+          "expiredEvidence",
+          "epsWindowStale"
+        ],
+        "close": "356",
+        "fairValue": "480.49",
+        "upsidePct": "34.97",
+        "quality": "research",
+        "majorGaps": [
+          "缺Q4事件"
+        ],
+        "expired": [
+          "factors.漲",
+          "factors.缺",
+          "factors.財",
+          "factors.轉",
+          "valuation"
+        ]
+      }
+    },
+    "2330": {
+      "direction": "先進封裝",
+      "before": {
+        "rank": 14,
+        "total": 22,
+        "breakdown": {
+          "轉": 0,
+          "缺": 0,
+          "漲": 0,
+          "財": 10,
+          "valuation": 12,
+          "catalyst": 0
+        },
+        "seat": "none",
+        "seatExclusions": [
+          "expiredEvidence",
+          "epsWindowStale"
+        ],
+        "close": "2120",
+        "fairValue": "2778.25",
+        "upsidePct": "31.05",
+        "quality": "research",
+        "majorGaps": [
+          "缺Q4事件"
+        ],
+        "expired": [
+          "factors.漲",
+          "factors.缺",
+          "factors.財",
+          "factors.轉",
+          "valuation"
+        ]
+      },
+      "after": {
+        "rank": 14,
+        "total": 22,
+        "breakdown": {
+          "轉": 0,
+          "缺": 0,
+          "漲": 0,
+          "財": 10,
+          "valuation": 12,
+          "catalyst": 0
+        },
+        "seat": "none",
+        "seatExclusions": [
+          "expiredEvidence",
+          "epsWindowStale"
+        ],
+        "close": "2120",
+        "fairValue": "2778.25",
+        "upsidePct": "31.05",
+        "quality": "research",
+        "majorGaps": [
+          "缺Q4事件"
+        ],
+        "expired": [
+          "factors.漲",
+          "factors.缺",
+          "factors.財",
+          "factors.轉",
+          "valuation"
+        ]
+      }
+    },
+    "2344": {
+      "direction": "NOR／一般DRAM",
+      "before": {
+        "rank": 6,
+        "total": 41,
+        "breakdown": {
+          "轉": 0,
+          "缺": 8,
+          "漲": 7,
+          "財": 10,
+          "valuation": 16,
+          "catalyst": 0
+        },
+        "seat": "watch",
+        "seatExclusions": [
+          "expiredEvidence",
+          "epsWindowStale"
+        ],
+        "close": "109",
+        "fairValue": "235.42",
+        "upsidePct": "115.98",
+        "quality": "research",
+        "majorGaps": [
+          "缺Q4事件"
+        ],
+        "expired": [
+          "factors.漲",
+          "factors.缺",
+          "factors.財",
+          "factors.轉",
+          "valuation"
+        ]
+      },
+      "after": {
+        "rank": 6,
+        "total": 41,
+        "breakdown": {
+          "轉": 0,
+          "缺": 8,
+          "漲": 7,
+          "財": 10,
+          "valuation": 16,
+          "catalyst": 0
+        },
+        "seat": "watch",
+        "seatExclusions": [
+          "expiredEvidence",
+          "epsWindowStale"
+        ],
+        "close": "109",
+        "fairValue": "235.42",
+        "upsidePct": "115.98",
+        "quality": "research",
+        "majorGaps": [
+          "缺Q4事件"
+        ],
+        "expired": [
+          "factors.漲",
+          "factors.缺",
+          "factors.財",
+          "factors.轉",
+          "valuation"
+        ]
+      }
+    },
+    "2345": {
+      "direction": "高速交換器",
+      "before": {
+        "rank": 7,
+        "total": 36,
+        "breakdown": {
+          "轉": 10,
+          "缺": 0,
+          "漲": 0,
+          "財": 10,
+          "valuation": 16,
+          "catalyst": 0
+        },
+        "seat": "none",
+        "seatExclusions": [
+          "expiredEvidence",
+          "epsWindowStale"
+        ],
+        "close": "1660",
+        "fairValue": "2564.77",
+        "upsidePct": "54.50",
+        "quality": "research",
+        "majorGaps": [
+          "缺Q4事件"
+        ],
+        "expired": [
+          "factors.漲",
+          "factors.缺",
+          "factors.財",
+          "factors.轉",
+          "valuation"
+        ]
+      },
+      "after": {
+        "rank": 7,
+        "total": 36,
+        "breakdown": {
+          "轉": 10,
+          "缺": 0,
+          "漲": 0,
+          "財": 10,
+          "valuation": 16,
+          "catalyst": 0
+        },
+        "seat": "none",
+        "seatExclusions": [
+          "expiredEvidence",
+          "epsWindowStale"
+        ],
+        "close": "1660",
+        "fairValue": "2564.77",
+        "upsidePct": "54.50",
+        "quality": "research",
+        "majorGaps": [
+          "缺Q4事件"
+        ],
+        "expired": [
+          "factors.漲",
+          "factors.缺",
+          "factors.財",
+          "factors.轉",
+          "valuation"
+        ]
+      }
+    },
+    "2404": {
+      "direction": "先進製程廠務",
+      "before": {
+        "rank": 17,
+        "total": 18,
+        "breakdown": {
+          "轉": 0,
+          "缺": 0,
+          "漲": 0,
+          "財": 10,
+          "valuation": 8,
+          "catalyst": 0
+        },
+        "seat": "none",
+        "seatExclusions": [
+          "expiredEvidence",
+          "epsWindowStale"
+        ],
+        "close": "932",
+        "fairValue": "1152.10",
+        "upsidePct": "23.62",
+        "quality": "research",
+        "majorGaps": [
+          "缺Q4事件"
+        ],
+        "expired": [
+          "factors.漲",
+          "factors.缺",
+          "factors.財",
+          "factors.轉",
+          "valuation"
+        ]
+      },
+      "after": {
+        "rank": 17,
+        "total": 18,
+        "breakdown": {
+          "轉": 0,
+          "缺": 0,
+          "漲": 0,
+          "財": 10,
+          "valuation": 8,
+          "catalyst": 0
+        },
+        "seat": "none",
+        "seatExclusions": [
+          "expiredEvidence",
+          "epsWindowStale"
+        ],
+        "close": "932",
+        "fairValue": "1152.10",
+        "upsidePct": "23.62",
+        "quality": "research",
+        "majorGaps": [
+          "缺Q4事件"
+        ],
+        "expired": [
+          "factors.漲",
+          "factors.缺",
+          "factors.財",
+          "factors.轉",
+          "valuation"
+        ]
+      }
+    },
+    "2883": {
+      "direction": "金融",
+      "before": {
+        "rank": 11,
+        "total": 28,
+        "breakdown": {
+          "轉": 0,
+          "缺": 0,
+          "漲": 0,
+          "財": 10,
+          "valuation": 4,
+          "catalyst": 14
+        },
+        "seat": "none",
+        "seatExclusions": [
+          "expiredEvidence"
+        ],
+        "close": "28.8",
+        "fairValue": "34.11",
+        "upsidePct": "18.44",
+        "quality": "research",
+        "majorGaps": [],
+        "expired": [
+          "factors.漲",
+          "factors.缺",
+          "factors.財",
+          "factors.轉",
+          "valuation"
+        ]
+      },
+      "after": {
+        "rank": 11,
+        "total": 28,
+        "breakdown": {
+          "轉": 0,
+          "缺": 0,
+          "漲": 0,
+          "財": 10,
+          "valuation": 4,
+          "catalyst": 14
+        },
+        "seat": "none",
+        "seatExclusions": [
+          "expiredEvidence"
+        ],
+        "close": "28.8",
+        "fairValue": "34.11",
+        "upsidePct": "18.44",
+        "quality": "research",
+        "majorGaps": [],
+        "expired": [
+          "factors.漲",
+          "factors.缺",
+          "factors.財",
+          "factors.轉",
+          "valuation"
+        ]
+      }
+    },
+    "3017": {
+      "direction": "散熱",
+      "before": {
+        "rank": 3,
+        "total": 56,
+        "breakdown": {
+          "轉": 10,
+          "缺": 0,
+          "漲": 0,
+          "財": 10,
+          "valuation": 16,
+          "catalyst": 20
+        },
+        "seat": "watch",
+        "seatExclusions": [
+          "expiredEvidence",
+          "epsWindowStale"
+        ],
+        "close": "2545",
+        "fairValue": "4071.49",
+        "upsidePct": "59.98",
+        "quality": "research",
+        "majorGaps": [],
+        "expired": [
+          "factors.漲",
+          "factors.缺",
+          "factors.財",
+          "factors.轉",
+          "valuation"
+        ]
+      },
+      "after": {
+        "rank": 4,
+        "total": 46,
+        "breakdown": {
+          "轉": 0,
+          "缺": 0,
+          "漲": 0,
+          "財": 10,
+          "valuation": 16,
+          "catalyst": 20
+        },
+        "seat": "watch",
+        "seatExclusions": [],
+        "close": "2545",
+        "fairValue": "4116.71",
+        "upsidePct": "61.76",
+        "quality": "research",
+        "majorGaps": [],
+        "expired": []
+      }
+    },
+    "3029": {
+      "direction": "資訊服務",
+      "before": {
+        "rank": 19,
+        "total": 2,
+        "breakdown": {
+          "轉": 0,
+          "缺": 0,
+          "漲": 0,
+          "財": 10,
+          "valuation": -8,
+          "catalyst": 0
+        },
+        "seat": "none",
+        "seatExclusions": [
+          "expiredEvidence",
+          "epsWindowStale"
+        ],
+        "close": "145",
+        "fairValue": "124.26",
+        "upsidePct": "-14.30",
+        "quality": "research",
+        "majorGaps": [
+          "缺Q4事件",
+          "基準估值低於現價"
+        ],
+        "expired": [
+          "factors.漲",
+          "factors.缺",
+          "factors.財",
+          "factors.轉",
+          "valuation"
+        ]
+      },
+      "after": {
+        "rank": 19,
+        "total": 2,
+        "breakdown": {
+          "轉": 0,
+          "缺": 0,
+          "漲": 0,
+          "財": 10,
+          "valuation": -8,
+          "catalyst": 0
+        },
+        "seat": "none",
+        "seatExclusions": [
+          "expiredEvidence",
+          "epsWindowStale"
+        ],
+        "close": "145",
+        "fairValue": "124.26",
+        "upsidePct": "-14.30",
+        "quality": "research",
+        "majorGaps": [
+          "缺Q4事件",
+          "基準估值低於現價"
+        ],
+        "expired": [
+          "factors.漲",
+          "factors.缺",
+          "factors.財",
+          "factors.轉",
+          "valuation"
+        ]
+      }
+    },
+    "3037": {
+      "direction": "ABF載板",
+      "before": {
+        "rank": 16,
+        "total": 19,
+        "breakdown": {
+          "轉": 10,
+          "缺": 0,
+          "漲": 7,
+          "財": 10,
+          "valuation": -8,
+          "catalyst": 0
+        },
+        "seat": "none",
+        "seatExclusions": [
+          "expiredEvidence",
+          "epsWindowStale"
+        ],
+        "close": "670",
+        "fairValue": "550.25",
+        "upsidePct": "-17.87",
+        "quality": "research",
+        "majorGaps": [
+          "缺Q4事件",
+          "基準估值低於現價"
+        ],
+        "expired": [
+          "factors.漲",
+          "factors.缺",
+          "factors.財",
+          "factors.轉",
+          "valuation"
+        ]
+      },
+      "after": {
+        "rank": 16,
+        "total": 19,
+        "breakdown": {
+          "轉": 10,
+          "缺": 0,
+          "漲": 7,
+          "財": 10,
+          "valuation": -8,
+          "catalyst": 0
+        },
+        "seat": "none",
+        "seatExclusions": [
+          "expiredEvidence",
+          "epsWindowStale"
+        ],
+        "close": "670",
+        "fairValue": "550.25",
+        "upsidePct": "-17.87",
+        "quality": "research",
+        "majorGaps": [
+          "缺Q4事件",
+          "基準估值低於現價"
+        ],
+        "expired": [
+          "factors.漲",
+          "factors.缺",
+          "factors.財",
+          "factors.轉",
+          "valuation"
+        ]
+      }
+    },
+    "3231": {
+      "direction": "ODM／伺服器",
+      "before": {
+        "rank": 4,
+        "total": 54,
+        "breakdown": {
+          "轉": 10,
+          "缺": 0,
+          "漲": 0,
+          "財": 10,
+          "valuation": 20,
+          "catalyst": 14
+        },
+        "seat": "watch",
+        "seatExclusions": [
+          "expiredEvidence",
+          "epsWindowStale"
+        ],
+        "close": "155.5",
+        "fairValue": "269.11",
+        "upsidePct": "73.06",
+        "quality": "anchored",
+        "majorGaps": [],
+        "expired": [
+          "factors.漲",
+          "factors.缺",
+          "factors.財",
+          "factors.轉",
+          "valuation"
+        ]
+      },
+      "after": {
+        "rank": 3,
+        "total": 50,
+        "breakdown": {
+          "轉": 10,
+          "缺": 0,
+          "漲": 0,
+          "財": 10,
+          "valuation": 16,
+          "catalyst": 14
+        },
+        "seat": "priority",
+        "seatExclusions": [],
+        "close": "155.5",
+        "fairValue": "279.03",
+        "upsidePct": "79.44",
+        "quality": "research",
+        "majorGaps": [],
+        "expired": []
+      }
+    },
+    "3491": {
+      "direction": "低軌衛星",
+      "before": {
+        "rank": 13,
+        "total": 24,
+        "breakdown": {
+          "轉": 10,
+          "缺": 0,
+          "漲": 0,
+          "財": 0,
+          "valuation": 0,
+          "catalyst": 14
+        },
+        "seat": "none",
+        "seatExclusions": [
+          "expiredEvidence"
+        ],
+        "close": "1550",
+        "fairValue": null,
+        "upsidePct": null,
+        "quality": null,
+        "majorGaps": [
+          "缺同窗估值"
+        ],
+        "expired": [
+          "factors.漲",
+          "factors.缺",
+          "factors.財",
+          "factors.轉",
+          "valuation"
+        ]
+      },
+      "after": {
+        "rank": 13,
+        "total": 24,
+        "breakdown": {
+          "轉": 10,
+          "缺": 0,
+          "漲": 0,
+          "財": 0,
+          "valuation": 0,
+          "catalyst": 14
+        },
+        "seat": "none",
+        "seatExclusions": [
+          "expiredEvidence"
+        ],
+        "close": "1550",
+        "fairValue": null,
+        "upsidePct": null,
+        "quality": null,
+        "majorGaps": [
+          "缺同窗估值"
+        ],
+        "expired": [
+          "factors.漲",
+          "factors.缺",
+          "factors.財",
+          "factors.轉",
+          "valuation"
+        ]
+      }
+    },
+    "3661": {
+      "direction": "ASIC",
+      "before": {
+        "rank": 15,
+        "total": 20,
+        "breakdown": {
+          "轉": 10,
+          "缺": 0,
+          "漲": 0,
+          "財": 10,
+          "valuation": 0,
+          "catalyst": 0
+        },
+        "seat": "none",
+        "seatExclusions": [
+          "expiredEvidence",
+          "epsWindowStale"
+        ],
+        "close": "4050",
+        "fairValue": "3827.20",
+        "upsidePct": "-5.50",
+        "quality": "research",
+        "majorGaps": [
+          "缺Q4事件",
+          "基準估值低於現價"
+        ],
+        "expired": [
+          "factors.漲",
+          "factors.缺",
+          "factors.財",
+          "factors.轉",
+          "valuation"
+        ]
+      },
+      "after": {
+        "rank": 15,
+        "total": 20,
+        "breakdown": {
+          "轉": 10,
+          "缺": 0,
+          "漲": 0,
+          "財": 10,
+          "valuation": 0,
+          "catalyst": 0
+        },
+        "seat": "none",
+        "seatExclusions": [
+          "expiredEvidence",
+          "epsWindowStale"
+        ],
+        "close": "4050",
+        "fairValue": "3827.20",
+        "upsidePct": "-5.50",
+        "quality": "research",
+        "majorGaps": [
+          "缺Q4事件",
+          "基準估值低於現價"
+        ],
+        "expired": [
+          "factors.漲",
+          "factors.缺",
+          "factors.財",
+          "factors.轉",
+          "valuation"
+        ]
+      }
+    },
+    "6213": {
+      "direction": "CCL",
+      "before": {
+        "rank": 1,
+        "total": 59,
+        "breakdown": {
+          "轉": 10,
+          "缺": 0,
+          "漲": 7,
+          "財": 10,
+          "valuation": 12,
+          "catalyst": 20
+        },
+        "seat": "watch",
+        "seatExclusions": [
+          "expiredEvidence",
+          "epsWindowStale"
+        ],
+        "close": "524",
+        "fairValue": "689.17",
+        "upsidePct": "31.52",
+        "quality": "research",
+        "majorGaps": [],
+        "expired": [
+          "factors.漲",
+          "factors.缺",
+          "factors.財",
+          "factors.轉",
+          "valuation"
+        ]
+      },
+      "after": {
+        "rank": 2,
+        "total": 56,
+        "breakdown": {
+          "轉": 10,
+          "缺": 0,
+          "漲": 0,
+          "財": 10,
+          "valuation": 16,
+          "catalyst": 20
+        },
+        "seat": "priority",
+        "seatExclusions": [],
+        "close": "524",
+        "fairValue": "758.75",
+        "upsidePct": "44.80",
+        "quality": "research",
+        "majorGaps": [],
+        "expired": []
+      }
+    },
+    "6442": {
+      "direction": "光通訊／矽光子",
+      "before": {
+        "rank": 5,
+        "total": 46,
+        "breakdown": {
+          "轉": 0,
+          "缺": 0,
+          "漲": 0,
+          "財": 10,
+          "valuation": 16,
+          "catalyst": 20
+        },
+        "seat": "watch",
+        "seatExclusions": [
+          "expiredEvidence",
+          "epsWindowStale"
+        ],
+        "close": "1000",
+        "fairValue": "1843.99",
+        "upsidePct": "84.40",
+        "quality": "research",
+        "majorGaps": [],
+        "expired": [
+          "factors.漲",
+          "factors.缺",
+          "factors.財",
+          "factors.轉",
+          "valuation"
+        ]
+      },
+      "after": {
+        "rank": 4,
+        "total": 46,
+        "breakdown": {
+          "轉": 0,
+          "缺": 0,
+          "漲": 0,
+          "財": 10,
+          "valuation": 16,
+          "catalyst": 20
+        },
+        "seat": "watch",
+        "seatExclusions": [
+          "expiredEvidence",
+          "epsWindowStale"
+        ],
+        "close": "1000",
+        "fairValue": "1843.99",
+        "upsidePct": "84.40",
+        "quality": "research",
+        "majorGaps": [],
+        "expired": [
+          "factors.漲",
+          "factors.缺",
+          "factors.財",
+          "factors.轉",
+          "valuation"
+        ]
+      }
+    },
+    "6446": {
+      "direction": "藥品／CDMO",
+      "before": {
+        "rank": 12,
+        "total": 26,
+        "breakdown": {
+          "轉": 10,
+          "缺": 0,
+          "漲": 0,
+          "財": 10,
+          "valuation": -8,
+          "catalyst": 14
+        },
+        "seat": "none",
+        "seatExclusions": [
+          "expiredEvidence",
+          "epsWindowStale"
+        ],
+        "close": "1280",
+        "fairValue": "1143.84",
+        "upsidePct": "-10.64",
+        "quality": "research",
+        "majorGaps": [
+          "基準估值低於現價"
+        ],
+        "expired": [
+          "factors.漲",
+          "factors.缺",
+          "factors.財",
+          "factors.轉",
+          "valuation"
+        ]
+      },
+      "after": {
+        "rank": 12,
+        "total": 26,
+        "breakdown": {
+          "轉": 10,
+          "缺": 0,
+          "漲": 0,
+          "財": 10,
+          "valuation": -8,
+          "catalyst": 14
+        },
+        "seat": "none",
+        "seatExclusions": [
+          "expiredEvidence",
+          "epsWindowStale"
+        ],
+        "close": "1280",
+        "fairValue": "1143.84",
+        "upsidePct": "-10.64",
+        "quality": "research",
+        "majorGaps": [
+          "基準估值低於現價"
+        ],
+        "expired": [
+          "factors.漲",
+          "factors.缺",
+          "factors.財",
+          "factors.轉",
+          "valuation"
+        ]
+      }
+    },
+    "6781": {
+      "direction": "BBU備援電源",
+      "before": {
+        "rank": 7,
+        "total": 36,
+        "breakdown": {
+          "轉": 10,
+          "缺": 0,
+          "漲": 0,
+          "財": 10,
+          "valuation": 16,
+          "catalyst": 0
+        },
+        "seat": "none",
+        "seatExclusions": [
+          "expiredEvidence",
+          "epsWindowStale"
+        ],
+        "close": "646",
+        "fairValue": "1363.15",
+        "upsidePct": "111.01",
+        "quality": "research",
+        "majorGaps": [
+          "缺Q4事件"
+        ],
+        "expired": [
+          "factors.漲",
+          "factors.缺",
+          "factors.財",
+          "factors.轉",
+          "valuation"
+        ]
+      },
+      "after": {
+        "rank": 7,
+        "total": 36,
+        "breakdown": {
+          "轉": 10,
+          "缺": 0,
+          "漲": 0,
+          "財": 10,
+          "valuation": 16,
+          "catalyst": 0
+        },
+        "seat": "none",
+        "seatExclusions": [
+          "expiredEvidence",
+          "epsWindowStale"
+        ],
+        "close": "646",
+        "fairValue": "1363.15",
+        "upsidePct": "111.01",
+        "quality": "research",
+        "majorGaps": [
+          "缺Q4事件"
+        ],
+        "expired": [
+          "factors.漲",
+          "factors.缺",
+          "factors.財",
+          "factors.轉",
+          "valuation"
+        ]
+      }
+    },
+    "6782": {
+      "direction": "醫材／隱形眼鏡",
+      "before": {
+        "rank": 20,
+        "total": -2,
+        "breakdown": {
+          "轉": 0,
+          "缺": 0,
+          "漲": 0,
+          "財": 10,
+          "valuation": -12,
+          "catalyst": 0
+        },
+        "seat": "none",
+        "seatExclusions": [
+          "expiredEvidence",
+          "epsWindowStale"
+        ],
+        "close": "337.5",
+        "fairValue": "262.31",
+        "upsidePct": "-22.28",
+        "quality": "research",
+        "majorGaps": [
+          "缺Q4事件",
+          "基準估值低於現價"
+        ],
+        "expired": [
+          "factors.漲",
+          "factors.缺",
+          "factors.財",
+          "factors.轉",
+          "valuation"
+        ]
+      },
+      "after": {
+        "rank": 20,
+        "total": -2,
+        "breakdown": {
+          "轉": 0,
+          "缺": 0,
+          "漲": 0,
+          "財": 10,
+          "valuation": -12,
+          "catalyst": 0
+        },
+        "seat": "none",
+        "seatExclusions": [
+          "expiredEvidence",
+          "epsWindowStale"
+        ],
+        "close": "337.5",
+        "fairValue": "262.31",
+        "upsidePct": "-22.28",
+        "quality": "research",
+        "majorGaps": [
+          "缺Q4事件",
+          "基準估值低於現價"
+        ],
+        "expired": [
+          "factors.漲",
+          "factors.缺",
+          "factors.財",
+          "factors.轉",
+          "valuation"
+        ]
+      }
+    }
+  },
+  "seats": {
+    "before": {
+      "watch": 6,
+      "none": 14
+    },
+    "after": {
+      "priority": 2,
+      "none": 14,
+      "watch": 4
+    }
+  },
+  "rankingAfter": [
+    "1 塑化 59 watch",
+    "2 CCL 56 priority",
+    "3 ODM／伺服器 50 priority",
+    "4 散熱 46 watch",
+    "4 光通訊／矽光子 46 watch",
+    "6 NOR／一般DRAM 41 watch",
+    "7 高速交換器 36 none",
+    "7 BBU備援電源 36 none",
+    "9 半導體製程耗材 35 none",
+    "10 被動元件 29 none",
+    "11 金融 28 none",
+    "12 藥品／CDMO 26 none",
+    "13 低軌衛星 24 none",
+    "14 先進封裝 22 none",
+    "15 ASIC 20 none",
+    "16 ABF載板 19 none",
+    "17 先進製程廠務 18 none",
+    "18 重電／電網 10 none",
+    "19 資訊服務 2 none",
+    "20 醫材／隱形眼鏡 -2 none"
+  ],
+  "other17Unchanged": true,
+  "expiredOnDates": {
+    "2026-12-18": {
+      "3017": [],
+      "3231": [],
+      "6213": []
+    },
+    "2026-12-31": {
+      "3017": [],
+      "3231": [],
+      "6213": []
+    }
+  },
+  "epsVersions": {
+    "3017": {
+      "adopted": {
+        "close": "2545",
+        "total": 46,
+        "seat": "watch",
+        "valuationPoints": 16,
+        "fairValue": "4116.71",
+        "upsidePct": "61.76"
+      },
+      "frozenForecastOnly": {
+        "close": "2545",
+        "total": 46,
+        "seat": "watch",
+        "valuationPoints": 16,
+        "fairValue": "4071.49",
+        "upsidePct": "59.98"
+      },
+      "supersededTrailing": {
+        "eps": "90.78",
+        "close": "2545",
+        "total": 30,
+        "seat": "none",
+        "valuationPoints": 0,
+        "fairValue": "2723.40",
+        "upsidePct": "7.01"
+      },
+      "rebasedOnQ3": {
+        "eps": "139.70448700681177",
+        "close": "2545",
+        "total": 46,
+        "seat": "watch",
+        "valuationPoints": 16,
+        "fairValue": "4191.13",
+        "upsidePct": "64.68"
+      }
+    },
+    "3231": {
+      "adopted": {
+        "close": "155.5",
+        "total": 50,
+        "seat": "priority",
+        "valuationPoints": 16,
+        "fairValue": "279.03",
+        "upsidePct": "79.44"
+      },
+      "frozenForecastOnly": {
+        "close": "155.5",
+        "total": 50,
+        "seat": "priority",
+        "valuationPoints": 16,
+        "fairValue": "269.11",
+        "upsidePct": "73.06"
+      },
+      "supersededTrailing": {
+        "eps": "16.15",
+        "close": "155.5",
+        "total": 50,
+        "seat": "priority",
+        "valuationPoints": 16,
+        "fairValue": "242.25",
+        "upsidePct": "55.79"
+      },
+      "rebasedOnQ3": {
+        "eps": "18.731204686985247",
+        "close": "155.5",
+        "total": 50,
+        "seat": "priority",
+        "valuationPoints": 16,
+        "fairValue": "280.97",
+        "upsidePct": "80.69"
+      }
+    },
+    "6213": {
+      "adopted": {
+        "close": "524",
+        "total": 56,
+        "seat": "priority",
+        "valuationPoints": 16,
+        "fairValue": "758.75",
+        "upsidePct": "44.80"
+      },
+      "frozenForecastOnly": {
+        "close": "524",
+        "total": 52,
+        "seat": "priority",
+        "valuationPoints": 12,
+        "fairValue": "689.17",
+        "upsidePct": "31.52"
+      },
+      "supersededTrailing": {
+        "eps": "13.98",
+        "close": "524",
+        "total": 24,
+        "seat": "none",
+        "valuationPoints": -16,
+        "fairValue": "349.50",
+        "upsidePct": "-33.30"
+      },
+      "rebasedOnQ3": {
+        "eps": "31.37041158656595",
+        "close": "524",
+        "total": 56,
+        "seat": "priority",
+        "valuationPoints": 16,
+        "fairValue": "784.26",
+        "upsidePct": "49.67"
+      }
+    }
+  },
+  "sensitivity": {
+    "firstSeatChangeAbove": {
+      "3017": {
+        "close": 3167,
+        "total": 38,
+        "seat": "none",
+        "valuationPoints": 8,
+        "fairValue": "4116.71",
+        "upsidePct": "29.99"
+      },
+      "3231": {
+        "close": 199.5,
+        "total": 46,
+        "seat": "watch",
+        "valuationPoints": 12,
+        "fairValue": "279.03",
+        "upsidePct": "39.87"
+      },
+      "6213": {
+        "close": 584,
+        "total": 48,
+        "seat": "watch",
+        "valuationPoints": 8,
+        "fairValue": "758.75",
+        "upsidePct": "29.92"
+      }
+    },
+    "wistronTurnZero": {
+      "close": "155.5",
+      "total": 40,
+      "seat": "watch",
+      "valuationPoints": 16,
+      "fairValue": "279.03",
+      "upsidePct": "79.44"
+    },
+    "avcTurnHalf": {
+      "close": "2545",
+      "total": 56,
+      "seat": "priority",
+      "valuationPoints": 16,
+      "fairValue": "4116.71",
+      "upsidePct": "61.76"
+    },
+    "iteqTurnZero": {
+      "close": "524",
+      "total": 46,
+      "seat": "watch",
+      "valuationPoints": 16,
+      "fairValue": "758.75",
+      "upsidePct": "44.80"
+    },
+    "iteqPriceHalf": {
+      "close": "524",
+      "total": 63,
+      "seat": "priority",
+      "valuationPoints": 16,
+      "fairValue": "758.75",
+      "upsidePct": "44.80"
+    }
+  },
+  "gate": {
+    "note": "模擬根目錄放的是假的簽核文件，只證明格式走得通；不是本人核准",
+    "pendingDraftOnly": "REJECT G-ENG-02: missing or ambiguous adopted approval",
+    "simulatedSigned_20261210": "PASS",
+    "simulatedSigned_20261218": "PASS",
+    "simulatedSigned_20261209": "REJECT G-ENG-02: approval outside validity window"
+  },
+  "afterYearEnd": {
+    "date": "2027-03-19",
+    "rubricEffectiveTo": "2026-12-31",
+    "gate": "REJECT G-ENG-02: approval outside validity window",
+    "directions": {
+      "3017": {
+        "total": 46,
+        "seat": "watch",
+        "seatExclusions": [
+          "expiredEvidence"
+        ],
+        "expired": [
+          "catalyst"
+        ]
+      },
+      "3231": {
+        "total": 50,
+        "seat": "watch",
+        "seatExclusions": [
+          "expiredEvidence"
+        ],
+        "expired": [
+          "catalyst"
+        ]
+      },
+      "6213": {
+        "total": 56,
+        "seat": "watch",
+        "seatExclusions": [
+          "expiredEvidence"
+        ],
+        "expired": [
+          "catalyst"
+        ]
+      }
+    }
+  },
+  "headlinesOnPage": {
+    "3017": {
+      "text": "2026Q2營益率升到27.44%；11月法說簡報未列液冷量產與占比。",
+      "shown": true,
+      "oldShown": false
+    },
+    "3231": {
+      "text": "AI占前三季營收80%，獲利尚未拆分；基準估值空間79.44%。",
+      "shown": true,
+      "oldShown": false
+    },
+    "6213": {
+      "text": "2026Q2營業利益增到18.48億元；11月法說簡報未提調價，高階材料占比未拆分。",
+      "shown": true,
+      "oldShown": false
+    }
+  },
+  "fullAssemble": {
+    "withoutBaseline": "PASS gates=10 sameAsCalculate=true pageScan=4 reasonsOnPage=true",
+    "withProductionBaseline": "PASS gates=11 sameAsCalculate=true pageScan=4 reasonsOnPage=true"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "schema": "imap-1219-mops-online-readings/v1",
+  "host": "mopsov.twse.com.tw",
+  "limit": 10,
+  "used": 7,
+  "ledger": "收據 jcv-self-media-imap-1219-20261210 的 online/get-ledger.json；原始回應與取件程式也在那裡，不進 repo",
+  "readings": [
+    {"id": "E-6213-2025Q4", "sha256": "aa2bd5e4afa36318657969aa3a9ca0cd853ff7fd8bd1794a2b32d874711dc2cf", "finding": "2025 全年基本 EPS 4.16 元；與 11/17 簡報 p.21 相同"},
+    {"id": "E-3017-2025Q4", "sha256": "7d13b8b237bee2b59e465f8c1dcaa2ec37f5b8863c592e2a687ed757f197b9a1", "finding": "2025 全年基本 EPS 49.17 元；RS-54 記的回應 SHA 是 e7bf5410…，兩次取件工具不同，SHA 不同，RS-54 沒留原件，不能逐 byte 比"},
+    {"id": "E-6213-2026Q1", "sha256": "bd779ab0dd6245f25c1939294750474761da2a78bd9d98d0c158750b85923939", "finding": "與 10/9 判斷包引用的 mops-6213-2026Q1.big5.html 逐 byte 相同，沒有重編"},
+    {"id": "E-3017-2026Q1", "sha256": "687aeefd776bb23ec3f214fae707b7b9e2b0d669650bec3383c4dcd12117546e", "finding": "與 10/9 判斷包引用的 mops-3017-2026Q1.big5.html 逐 byte 相同，沒有重編；RS-54 記的回應 SHA 是 d34d4c79…，原因同上"},
+    {"id": "B-3017-calendar-115-12", "sha256": "50e74f617a949ad85ef11df856e1f8a9ac5780891f59dbac22948d5cc3b9675f", "finding": "12/02、12/03 兩場都掛 301720261110M002.pdf；本機已有同 SHA 的檔，照清單停點不再抓"},
+    {"id": "C-3017-list-115-11", "sha256": "e837f90038beaebfa4b485641c9783ff69642229512edb249d36cdbc2a9fde5f", "finding": "12 列：越南子公司租地與工程、Q3 財報、認股權、治理人事、背書保證、法說邀請；沒有液冷量產、缺貨或售價的標題，照清單停點不抓正文"},
+    {"id": "C-3017-list-115-12", "sha256": "38660b1026fffa8fc53cf332b158727da36037a7b434523e7f9780848dc8bdf1", "finding": "2 列，都是受邀參加法說；不抓正文"}
+  ],
+  "notUsed": "剩 3 次（B 的新附件 1、C 的正文 2）沒有符合條件的對象，沒有打"
+}
