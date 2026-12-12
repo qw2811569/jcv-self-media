@@ -1862,28 +1862,36 @@ def _load_check_corpus(home: Path, stock_codes: set[str]) -> tuple[dict, dict, s
     return companies, extracts, jsjson.fingerprint(sorted(fingerprints))
 
 
-def _compact_number_context(text: str) -> tuple[str, dict[int, int]]:
+def _compact_number_context(text: str) -> tuple[str, dict[int, int], list[tuple[int, int]]]:
     tokens, checked = _number_tokens(text)
     parts = []
-    spans = {}
+    checked_spans = {}
+    token_spans = []
     offset = 0
     for i, token in enumerate(tokens):
         if i in checked:
-            spans[offset] = offset + len(token)
+            checked_spans[offset] = offset + len(token)
         else:
             token = "".join(ch for ch in token if not _is_punctuation_or_symbol(ch))
         parts.append(token)
+        token_spans.append((offset, offset + len(token)))
         offset += len(token)
-    return "".join(parts), spans
+    return "".join(parts), checked_spans, token_spans
 
 
 def _native_contains_numeric_quote(quote: str, native_text: str) -> bool:
-    quote_compact, quote_spans = _compact_number_context(quote)
-    layer_compact, layer_spans = _compact_number_context(native_text)
+    quote_compact, quote_spans, _ = _compact_number_context(quote)
+    layer_compact, layer_spans, layer_tokens = _compact_number_context(native_text)
+    token_starts = {left for left, _ in layer_tokens}
+    token_ends = {right for _, right in layer_tokens}
     start = layer_compact.find(quote_compact)
     while start != -1:
-        # 引文的數字串與相鄰記號須在命中位置各自完整，不能借用同頁別處的出現次數。
-        if all(layer_spans.get(start + left) == start + right for left, right in quote_spans.items()):
+        end = start + len(quote_compact)
+        # 引文的頭尾和其中須核對的字串，都要在命中位置對到完整的串。
+        if (
+            start in token_starts and end in token_ends
+            and all(layer_spans.get(start + left) == start + right for left, right in quote_spans.items())
+        ):
             return True
         start = layer_compact.find(quote_compact, start + 1)
     return False
@@ -2041,10 +2049,7 @@ def check_note(note: str, data_dir=None) -> tuple[dict, str]:
             continue
         items.append({"id": str(line_no), "stock_code": source[1], "quote": quote})
         if source[2]:
-            try:
-                note_pages[str(line_no)] = int(source[2])
-            except ValueError:
-                raise RkError("check_input_invalid", f"筆記第 {line_no} 行的頁碼格式錯誤") from None
+            note_pages[str(line_no)] = int(source[2])
 
     report, number_issues = _check_items(items, data_dir, note_pages)
     for item, row, number_issue in zip(items, report["items"], number_issues):

@@ -1778,6 +1778,24 @@ class RkCheckTests(unittest.TestCase):
         report = toolbox.check_items(items, self.home)
         self.assertEqual([row["code"] for row in report["items"]], [code for _, _, code in cases])
 
+    def test_check_does_not_start_numeric_quote_inside_native_token(self):
+        quote = "本季營收成長 5%"
+        doc = self._ingest([{
+            "ocr": f"{quote}\n子公司本季營收成長 5%",
+            "native": "本季營收成長 3%\n子公司本季營收成長 5%",
+        }])
+        result = toolbox.check_items([self._item(quote, doc)], self.home)["items"][0]
+        self.assertEqual((result["ok"], result["code"], result["needs_human"]), (False, "number_mismatch", True))
+
+    def test_check_does_not_end_numeric_quote_inside_native_token(self):
+        quote = "5% 為本季成長"
+        doc = self._ingest([{
+            "ocr": f"{quote}\n5% 為本季成長率",
+            "native": "3% 為本季成長\n5% 為本季成長率",
+        }])
+        result = toolbox.check_items([self._item(quote, doc)], self.home)["items"][0]
+        self.assertEqual((result["ok"], result["code"], result["needs_human"]), (False, "number_mismatch", True))
+
     def test_check_limits_scope_and_reports_citation_failures(self):
         shared = "這是一段合成共用引文"
         first = "這是跨頁引文的前半"

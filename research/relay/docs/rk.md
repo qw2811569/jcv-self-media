@@ -111,7 +111,9 @@ $RK_HOME/
 
 - `code` 固定為 `verbatim`、`quote_not_found`、`quote_not_whole_sentence`、`quote_cross_page`、`quote_ambiguous`、`page_unknown`、`original_missing` 或 `number_mismatch`。引文沿用 `citations.py` 的整行或連續完整行比對。無法定位的出處欄位填 `null`。
 - `data_dir_fingerprint` 反映已收件清單、原件是否在庫和取字紀錄的指紋，與這次要核哪些引文無關。
-- 找到引文後，按 `rk ask` 的規則核對字串次數，並記錄圖片辨識是否也有該次出現。引文含有須核對的字串時，兩邊去掉未納入核對的標點、符號和空白後，原句須在同頁 PDF 內建文字裡出現。每個須核對的字串也須在該位置完整對上。次數不夠、找不到符合的原句或沒有內建文字時回 `number_mismatch`，`ok: false`、`needs_human: true`。`numbers` 只列引文自己的字串。
+- 找到引文後，按 `rk ask` 的規則核對字串次數，並記錄圖片辨識是否也有該次出現。引文含有須核對的字串時，兩邊去掉未納入核對的標點、符號和空白後，原句須在同頁 PDF 內建文字裡出現。引文頭尾須落在完整字串的邊界，各須核對的字串也須在該位置完整對上。次數不夠、找不到符合的原句或沒有內建文字時回 `number_mismatch`，`ok: false`、`needs_human: true`。
+- `numbers` 只列引文自己的字串。`numbers[].in_text_layer` 記錄該串在整頁 PDF 內建文字裡的出現次數是否足夠，原句的位置是否通過要看 `ok`。
+- 同一頁兩行字完全一樣時，分不出引文對的是哪一行。
 - 地圖工具看 `ok` 即可，其他欄位供帶回出處和指紋。
 - 結束碼 `0` 表示全部通過，`3` 表示至少一筆未通過，`2` 表示輸入格式錯。輸入錯誤寫到 stderr。
 
