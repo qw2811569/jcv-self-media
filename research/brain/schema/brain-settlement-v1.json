@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:jcv:brain-settlement:v1",
+  "type": "object",
+  "required": ["schema", "settlement_id", "strategy_id", "strategy_version", "ep", "call_id", "stock_code", "direction", "published_at", "window", "prices", "excess_pp", "verdict", "origin", "rule_ref", "inputs_sha256", "program"],
+  "properties": {
+    "schema": {"const": "brain-settlement/v1"},
+    "settlement_id": {"type": "string", "minLength": 1},
+    "strategy_id": {"type": "string", "minLength": 1},
+    "strategy_version": {"type": ["string", "null"], "minLength": 1},
+    "ep": {"type": "string", "pattern": "^EP[1-9][0-9]*$"},
+    "call_id": {"type": "string", "minLength": 1},
+    "stock_code": {"type": "string", "minLength": 1},
+    "direction": {"type": "string", "minLength": 1},
+    "published_at": {
+      "type": "object",
+      "required": ["value", "proof"],
+      "properties": {"value": {"type": ["string", "null"]}, "proof": {"type": ["object", "array", "string", "null"]}}
+    },
+    "window": {
+      "type": "object",
+      "required": ["start", "end"],
+      "properties": {"start": {"type": ["string", "null"], "format": "date"}, "end": {"type": ["string", "null"], "format": "date"}}
+    },
+    "prices": {
+      "type": ["object", "null"],
+      "required": ["base", "end", "benchmark_base", "benchmark_end"],
+      "properties": {
+        "base": {"$ref": "#/$defs/price"},
+        "end": {"$ref": "#/$defs/price"},
+        "benchmark_base": {"$ref": "#/$defs/price"},
+        "benchmark_end": {"$ref": "#/$defs/price"}
+      }
+    },
+    "excess_pp": {"type": ["number", "null"]},
+    "verdict": {"enum": ["hit", "miss", "void", "unknown"]},
+    "big": {"type": "boolean"},
+    "origin": {"enum": ["imported", "computed"]},
+    "population": {"enum": ["official", "shadow"]},
+    "rule_ref": {
+      "anyOf": [
+        {"type": ["string", "null"], "minLength": 1},
+        {"type": "object", "required": ["strategy_id", "version"], "properties": {"strategy_id": {"type": "string", "minLength": 1}, "version": {"type": "string", "minLength": 1}}}
+      ]
+    },
+    "inputs": {
+      "type": "object",
+      "required": ["source_refs"],
+      "properties": {
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["kind", "path", "sha256", "mtime"],
+            "properties": {
+              "kind": {"type": "string", "minLength": 1},
+              "path": {"type": "string", "minLength": 1},
+              "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+              "mtime": {"type": ["string", "number", "null"]}
+            }
+          }
+        }
+      }
+    },
+    "inputs_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "program": {"type": "string", "pattern": "^[a-f0-9]{7,64}$"},
+    "supersedes": {"type": ["string", "null"], "minLength": 1}
+  },
+  "$defs": {
+    "price": {
+      "type": ["object", "null"],
+      "required": ["value", "date", "source"],
+      "properties": {
+        "value": {"type": ["number", "null"]},
+        "date": {"type": ["string", "null"], "format": "date"},
+        "source": {"type": ["string", "object", "null"]}
+      }
+    }
+  }
+}

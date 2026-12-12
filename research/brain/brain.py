@@ -1,0 +1,138 @@
+#!/usr/bin/env python3
+"""Import and check the private strategy-brain ledger."""
+
+import argparse
+import subprocess
+import sys
+from pathlib import Path
+
+from checks import audit
+from import_step1 import build_import, by_key
+from storage import (
+    BrainError, advance_integrity, atomic_write, child, json_bytes, lock_data,
+    prior_report, read_records, receipt,
+)
+
+
+def current_program():
+    root = Path(__file__).resolve().parents[2]
+    try:
+        commit = subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip()
+        path = str(Path(__file__).resolve().parent.relative_to(root))
+        changed = subprocess.check_output(
+            ["git", "-C", str(root), "status", "--porcelain", "--", path], text=True,
+        )
+    except (OSError, subprocess.CalledProcessError) as exc:
+        raise BrainError("cannot establish the import program commit") from exc
+    if changed:
+        raise BrainError("commit changes to research/brain before importing")
+    return commit
+
+
+def merge_import(records, strategies, settlements):
+    existing = by_key(records["strategies"], "strategy_id", "existing strategies")
+    new_strategies = []
+    for row in strategies:
+        if row["strategy_id"] not in existing:
+            new_strategies.append(row)
+            continue
+        old = existing[row["strategy_id"]]
+        known_version_count = len(row["versions"])
+        prefix = {**old, "versions": old["versions"][:known_version_count]}
+        if prefix != row:
+            raise BrainError(f"strategy content already recorded under {row['strategy_id']}")
+    prior = by_key(records["settlements"], "settlement_id", "existing settlements")
+    new_settlements = []
+    for row in settlements:
+        if row["settlement_id"] not in prior:
+            new_settlements.append(row)
+            continue
+        old = prior[row["settlement_id"]]
+        if old != {**row, "program": old["program"]}:
+            raise BrainError(f"settlement content already recorded under {row['settlement_id']}")
+    records["strategies"].extend(new_strategies)
+    records["settlements"].extend(new_settlements)
+    return new_strategies, new_settlements
+
+
+def append_rows(path, rows):
+    if not rows:
+        return
+    existing = path.read_bytes() if path.exists() else b""
+    if existing and not existing.endswith(b"\n"):
+        existing += b"\n"
+    atomic_write(path, existing + b"".join(json_bytes(row) for row in rows))
+
+
+def finish(root, action, errors, details, integrity=None):
+    payload = {"ok": not errors, "errors": errors, **details}
+    if not errors:
+        payload["integrity"] = integrity
+    path = receipt(root, action, payload)
+    if errors:
+        print(f"{action}: failed ({len(errors)} issues); receipt: {path.name}", file=sys.stderr)
+        return 1
+    advance_integrity(root, path)
+    population = details["population"]
+    print(f"{action}: ok; strategies={details['strategies']}, official={population['official']}, "
+          f"shadow={population['shadow']}, conflicts={len(details.get('conflicts', []))}; receipt: {path.name}")
+    return 0
+
+
+def run(args):
+    with lock_data(args.data_dir, create=args.action == "import-step1") as root:
+        details = {}
+        try:
+            records = read_records(root)
+            prior = prior_report(root)
+            details = {
+                key: prior[key] for key in (
+                    "sources", "conflicts", "source_gaps", "step1_contract_checks",
+                    "candidate_differences", "candidate_difference_counts",
+                ) if key in prior
+            }
+            if args.action == "import-step1":
+                strategies, settlements, details = build_import(
+                    args.step1, args.sources, args.podcast_repo, current_program(),
+                )
+                new_strategies, new_settlements = merge_import(records, strategies, settlements)
+            errors, summary, integrity = audit(records, prior.get("integrity"))
+            if not any(records.values()):
+                errors.append("no private strategy-brain records found")
+            details.update(summary)
+            if args.action == "import-step1" and not errors:
+                parent = child(root, "strategies", directory=True)
+                parent.mkdir(mode=0o700, exist_ok=True)
+                for row in new_strategies:
+                    path = child(parent, f"{row['strategy_id']}.json")
+                    atomic_write(path, json_bytes(row))
+                append_rows(child(root, "settlements.jsonl"), new_settlements)
+                details["added"] = {"strategies": len(new_strategies), "settlements": len(new_settlements)}
+        except (BrainError, ValueError, OSError, KeyError, TypeError) as exc:
+            errors = [str(exc)]
+            integrity = None
+        return finish(root, args.action, errors, details, integrity)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    actions = parser.add_subparsers(dest="action", required=True)
+    check = actions.add_parser("check", help="validate the private data and write a receipt")
+    import_step1 = actions.add_parser("import-step1", help="import the Step1 historical account")
+    for action in (check, import_step1):
+        action.add_argument("--data-dir", required=True, type=Path)
+    import_step1.add_argument("--step1", required=True, type=Path)
+    import_step1.add_argument("--podcast-repo", required=True, type=Path)
+    import_step1.add_argument("--sources", required=True, type=Path, help="private pinned sources manifest")
+    args = parser.parse_args()
+    try:
+        return run(args)
+    except BrainError as exc:
+        print(f"{args.action}: {exc}", file=sys.stderr)
+    except OSError:
+        print(f"{args.action}: cannot open the private data directory or receipt", file=sys.stderr)
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

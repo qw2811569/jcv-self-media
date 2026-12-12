@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:jcv:brain-strategy:v1",
+  "type": "object",
+  "required": ["schema", "strategy_id", "name", "direction", "versions", "status", "status_evidence", "sample_note", "source_sha256"],
+  "properties": {
+    "schema": {"const": "brain-strategy/v1"},
+    "strategy_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$"},
+    "name": {"type": "string", "minLength": 1},
+    "direction": {"type": "string", "minLength": 1},
+    "versions": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["version", "contract", "first_ep", "last_ep", "adopted_on", "enabled_from", "disabled_on", "source_refs"],
+        "properties": {
+          "version": {"type": "string", "minLength": 1},
+          "contract": {
+            "type": "object",
+            "required": ["conditions", "params", "window", "settle_rule", "data_sources"],
+            "properties": {
+              "conditions": {"type": "array", "items": {"type": "string"}},
+              "params": {"type": "object"},
+              "window": {"type": ["string", "object", "null"]},
+              "settle_rule": {"type": ["string", "object", "null"]},
+              "data_sources": {"type": "array"}
+            }
+          },
+          "first_ep": {"type": ["integer", "string", "null"]},
+          "last_ep": {"type": ["integer", "string", "null"]},
+          "adopted_on": {"type": ["string", "null"], "format": "date"},
+          "enabled_from": {"type": ["string", "null"], "format": "date"},
+          "disabled_on": {"type": ["string", "null"], "format": "date"},
+          "source_refs": {"type": "array", "items": {"$ref": "#/$defs/source"}},
+          "status": {"enum": ["none", "designed", "replica_run", "production_used", "output_improved"]},
+          "status_evidence": {"type": "array", "items": {"$ref": "#/$defs/evidence"}},
+          "change_risk": {"enum": ["unchanged", "tightening", "relaxation", "unknown"]},
+          "owner_ruling": {"type": ["object", "null"], "required": ["text", "date"], "properties": {"text": {"type": "string", "minLength": 1}, "date": {"type": "string", "format": "date"}}},
+          "counted_episodes": {"type": "array", "items": {"type": "integer"}}
+        }
+      }
+    },
+    "status": {"enum": ["none", "designed", "replica_run", "production_used", "output_improved"]},
+    "status_evidence": {"type": "array", "items": {"$ref": "#/$defs/evidence"}},
+    "sample_note": {"type": ["string", "null"]},
+    "source_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "population": {"enum": ["official", "shadow"]},
+    "settled_n": {"type": "integer", "minimum": 0},
+    "hit": {"type": "integer", "minimum": 0},
+    "miss": {"type": "integer", "minimum": 0},
+    "void": {"type": "integer", "minimum": 0},
+    "uses_exam_items": {"type": "boolean"},
+    "protected_ids": {"type": "array", "items": {"type": "string"}}
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "required": ["repo", "commit", "path", "lines"],
+      "properties": {
+        "repo": {"type": ["string", "null"]},
+        "commit": {"type": ["string", "null"]},
+        "path": {"type": "string", "minLength": 1},
+        "lines": {"type": ["array", "string", "null"], "items": {"type": "integer", "minimum": 1}}
+      }
+    },
+    "evidence": {"type": ["string", "object"], "minLength": 1, "minProperties": 1}
+  }
+}

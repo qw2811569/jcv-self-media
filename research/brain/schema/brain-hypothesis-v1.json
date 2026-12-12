@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:jcv:brain-hypothesis:v1",
+  "type": "object",
+  "required": ["schema", "hyp_id", "registered_at", "frozen", "holdout_rule", "owner_ruling", "status"],
+  "properties": {
+    "schema": {"const": "brain-hypothesis/v1"},
+    "hyp_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"},
+    "registered_at": {
+      "type": "object",
+      "required": ["value", "proof"],
+      "properties": {
+        "value": {"type": "string", "minLength": 1},
+        "proof": {"type": ["object", "array", "string"], "minProperties": 1, "minItems": 1, "minLength": 1}
+      }
+    },
+    "frozen": {
+      "type": "object",
+      "required": ["baseline_version", "change", "test_cases", "scoring", "budget", "stop_conditions"],
+      "properties": {
+        "baseline_version": {"type": "string", "minLength": 1},
+        "change": {"type": ["string", "object"]},
+        "test_cases": {"type": ["array", "object", "string"]},
+        "scoring": {"type": ["object", "string"]},
+        "budget": {"type": ["object", "string", "number"]},
+        "stop_conditions": {"type": ["array", "object", "string"]}
+      }
+    },
+    "holdout_rule": {"type": ["string", "object"]},
+    "owner_ruling": {
+      "type": ["object", "null"],
+      "required": ["text", "date"],
+      "properties": {"text": {"type": "string", "minLength": 1}, "date": {"type": "string", "format": "date"}}
+    },
+    "status": {"type": "string", "minLength": 1}
+  }
+}
