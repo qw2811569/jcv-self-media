@@ -1,0 +1,175 @@
+#!/usr/bin/env python3
+"""研究工具箱統一入口 `rk`：只把相關簡報頁、財報數字與出處拿出來，不叫 AI、不下判斷。"""
+
+from __future__ import annotations
+
+import argparse
+from pathlib import Path
+import sys
+
+AREA = Path(__file__).resolve().parent
+if str(AREA) not in sys.path:
+    sys.path.insert(0, str(AREA))
+
+from relaylib import jsjson, search, toolbox  # noqa: E402
+from relaylib.common import RelayError  # noqa: E402
+
+
+def build_parser() -> argparse.ArgumentParser:
+    top = argparse.ArgumentParser(
+        prog="rk",
+        description="個人研究工具箱：抓原件、取字、收件、建索引、一頁包、財報小表與原頁檢視（不叫 AI）",
+    )
+    top.add_argument("--home", help="資料夾路徑（預設讀 RK_HOME，再預設 ~/rk-data）")
+    top.add_argument("--json", action="store_true", help="改以 JSON 格式輸出")
+
+    sub = top.add_subparsers(dest="command", required=True)
+
+    p_get = sub.add_parser("get", help="抓法說列表與簡報 PDF、近兩季財報，取字收件並重建索引")
+    p_get.add_argument("companies", nargs="+", metavar="公司", help="公司代號或名稱（可多家）")
+    p_get.add_argument(
+        "--months",
+        type=int,
+        default=toolbox.DEFAULT_MONTHS,
+        help=f"簡報回溯月數（預設 {toolbox.DEFAULT_MONTHS} 個月；列表仍一次查整年）",
+    )
+
+    p_ask = sub.add_parser("ask", help="產出一頁包：相關簡報頁全文、近兩季財報數字與每段出處")
+    p_ask.add_argument("company", metavar="公司", help="公司代號或名稱")
+    p_ask.add_argument(
+        "field",
+        metavar="格子",
+        help=f"查詢格子（{'／'.join(search.VALID_FIELDS)}）",
+    )
+    p_ask.add_argument("--cutoff", help="截止日 YYYY-MM-DD（預設今天，會印在第一行）")
+    p_ask.add_argument(
+        "--budget",
+        type=int,
+        default=toolbox.DEFAULT_BUDGET_TOKENS,
+        help=f"約略 token 上限（預設 {toolbox.DEFAULT_BUDGET_TOKENS}）",
+    )
+
+    p_num = sub.add_parser("num", help="顯示該公司合併財報小表（含期別、單位、出處）")
+    p_num.add_argument("company", metavar="公司", help="公司代號或名稱")
+
+    p_page = sub.add_parser("page", help="將指定簡報頁轉成 PNG 圖片並開啟（限 macOS）")
+    p_page.add_argument("company", metavar="公司", help="公司代號或名稱")
+    p_page.add_argument("page_number", type=int, metavar="頁碼", help="1-based 頁碼")
+    p_page.add_argument("--date", help="簡報日期 YYYY-MM-DD（省略時開最新一份）")
+    p_page.add_argument("--no-open", action="store_true", help="只產生 PNG 圖片檔，不呼叫 open 開啟")
+
+    sub.add_parser("status", help="顯示資料夾內公司、最新日期、索引與上次抓取結果")
+
+    return top
+
+
+def main(
+    argv: list[str] | None = None,
+    *,
+    fetcher_factory=None,
+    pdftext_runner=None,
+    search_mod=search,
+    pins_path: Path | None = toolbox.DEFAULT_PINS_PATH,
+    today=None,
+    platform_name: str | None = None,
+    renderer=None,
+    opener=None,
+    ledger_dir: str | Path | None = None,
+) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    home = args.home
+
+    try:
+        if args.command == "get":
+            res = toolbox.run_get(
+                args.companies,
+                home=home,
+                months=args.months,
+                today=today,
+                fetcher_factory=fetcher_factory,
+                pdftext_runner=pdftext_runner,
+                search_mod=search_mod,
+                pins_path=pins_path,
+                ledger_dir=ledger_dir,
+                platform_name=platform_name,
+            )
+            rendered = jsjson.pretty(res) if args.json else toolbox.format_get_report(res)
+            print(rendered, end="")
+            return int(res["exit_code"])
+
+        if args.command == "ask":
+            res = toolbox.run_ask(
+                args.company,
+                args.field,
+                home=home,
+                cutoff=args.cutoff,
+                budget=args.budget,
+                search_mod=search_mod,
+                pins_path=pins_path,
+            )
+            if args.json:
+                print(jsjson.pretty(res), end="")
+            else:
+                print(res["text"], end="")
+            return int(res["exit_code"])
+
+        if args.command == "num":
+            res = toolbox.run_num(args.company, home=home, pins_path=pins_path)
+            if args.json:
+                print(jsjson.pretty(res), end="")
+            else:
+                print(res["text"], end="")
+            return int(res["exit_code"])
+
+        if args.command == "page":
+            res = toolbox.run_page(
+                args.company,
+                args.page_number,
+                home=home,
+                date=args.date,
+                open_image=not args.no_open,
+                platform_name=platform_name,
+                renderer=renderer,
+                opener=opener,
+                pins_path=pins_path,
+            )
+            if args.json:
+                print(jsjson.pretty(res), end="")
+            else:
+                print(
+                    f"已轉出原頁：{res['stock_code']} {res['company_name']}｜{res['doc_date']}｜"
+                    f"第 {res['page_number']} 頁｜原件 SHA：{res['original_sha256'][:12]}\n"
+                    f"圖片：{res['image_path']}\n",
+                    end="",
+                )
+            return int(res["exit_code"])
+
+        if args.command == "status":
+            res = toolbox.run_status(home=home, ledger_dir=ledger_dir, pins_path=pins_path)
+            rendered = jsjson.pretty(res) if args.json else toolbox.format_status_report(res)
+            print(rendered, end="")
+            return int(res["exit_code"])
+
+    except RelayError as error:
+        if args.json:
+            payload = {"ok": False, "code": error.code, "detail": error.detail}
+            cands = getattr(error, "candidates", None)
+            if cands:
+                payload["candidates"] = cands
+            print(jsjson.pretty(payload), end="")
+        else:
+            print(toolbox.format_error_report(error), end="", file=sys.stderr)
+        return toolbox.EXIT_ERROR
+    except Exception as error:  # noqa: BLE001 - 不把檔案內容或秘密帶進 log
+        if args.json:
+            print(jsjson.pretty({"ok": False, "code": "internal_error", "detail": type(error).__name__}), end="")
+        else:
+            print(f"錯誤（internal_error）：{type(error).__name__}\n", end="", file=sys.stderr)
+        return toolbox.EXIT_ERROR
+
+    return toolbox.EXIT_ERROR
+
+
+if __name__ == "__main__":
+    sys.exit(main())

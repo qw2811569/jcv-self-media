@@ -1,0 +1,84 @@
+# `rk` 研究工具箱入口說明
+
+`rk`（`research/relay/rk.py`）把既有的 MOPS 原件抓取（4a）、PDF 取字與圖片辨識（4b）、原件收件核對（4d）、整頁檢索（search）與財報取數（4c）串成單一命令列入口。
+
+**設計邊界**：
+- 只使用 Python 標準函式庫，**不呼叫任何 AI、不產出摘要或「支持／不支持」判斷**。
+- 只把相關簡報頁全文、近兩季財報數字與可點回原件的出處印出來。
+- macOS 限定的步驟（`PDFKit + Vision` 取字、`rk page` 轉圖片開啟）在其他作業系統會直接報錯（結束碼 `2`），絕不默默略過。
+
+---
+
+## 資料夾位置（`RK_HOME`）
+
+預設為 `~/rk-data`，可用環境變數 `RK_HOME` 或 `--home <路徑>` 覆寫。所有資料皆可由 `rk get` 重建，不寫入 Git 庫或 Obsidian。
+
+```text
+$RK_HOME/
+  fetch/                  # 4a 原件倉 blobs/<sha256>.(pdf|html)、url_index.json、receipts/
+  pdftext/                # 4b 取字快取 <sha256>.pdftext.json（relay-pdftext/v1）
+  pdftext-cache/          # macOS Swift 編譯快取（pdftext 與 rk-render-page）
+  verified/               # 4d 已驗過原件簡報 <代號>-<日期>-<sha12>.json（relay-deck/v2）
+  decks-md/               # T2 合併前給 search.py 建索引用之舊格式文字檔（檔頭保留原件 SHA 與網址）
+  index/                  # search.py SQLite FTS5 索引與 rk-index-meta.json
+  financials/<代號>/      # 4c 單季財報抽取結果 <期別>-<raw_sha12>.json
+  pages/                  # rk page 轉出之單頁 PNG
+  runs/last_get.json      # 最近一次 rk get 摘要（只記件數、狀態與指紋）
+  companies.json          # 從已收簡報檔名自動學到的代號↔名稱對照
+  company-names.json      # 本人可自行維護的對照檔（程式只讀不寫）
+```
+
+> 跨程序 MOPS 請求限額與 5 秒間隔帳本沿用 4a 的 `~/.local/state/jcv-self-media/mops-fetch-ledger/`。
+
+---
+
+## 公司名稱與代號對照
+
+解析優先序：`company-names.json`（本人維護）＞ `companies.json`（從收過的簡報檔名 `<代號>-<公司名>-<YYYYMMDD>.(pdf|md)` 自動學習）＞ `research/relay/pins/p4-map.json`。
+
+- 名稱比對沿用 `deck.normalize_company_name`（支援全半形、`-KY`／`-DR`／`-創`、`*`）。
+- 找不到名稱或同一名稱對到兩家以上公司時，程式立即停止、列出候選，絕不猜測。
+- `company-names.json` 支援三種寫法：
+  - `"3231": "緯創"`
+  - `"3231": ["緯創", "緯創資通"]`
+  - `"3231": {"name": "緯創", "aliases": ["緯創資通"], "company_type": "general"}`（金控可指定 `"financial_holding"`）
+
+---
+
+## 五個動作
+
+| 指令 | 做什麼 |
+| --- | --- |
+| `rk get <公司>... [--months N]` | 一次查整年 MOPS 法說列表（不逐月查）、下載視窗內中文簡報 PDF（預設最近 6 個月）與最近兩季合併財報、取字、收件、抽數並重建索引。結束必列「要你看一眼」清單。 |
+| `rk ask <公司> <格子> [--cutoff YYYY-MM-DD] [--budget N]` | 產出一頁包：第 1 行必印截止日（預設今天）、最近兩季合併財報數字、依格子（`轉`／`缺`／`漲`／`財`／`催化`）排名的相關頁全文與出處。 |
+| `rk num <公司>` | 列出單季合併財報小表（一般公司：營收、營業利益、歸屬母公司淨利、基本 EPS；金控：淨收益、本期淨利、歸屬母公司淨利、基本 EPS），每筆附期別、單位與原件出處。 |
+| `rk page <公司> <頁碼> [--date YYYY-MM-DD] [--no-open]` | 將驗證過的原始 PDF 指定頁轉成 PNG 並開啟（限 macOS）。 |
+| `rk status` | 顯示資料夾內公司、最新簡報日期、財報期別、索引狀態、上次 `rk get` 結果與今日 MOPS 帳本餘額。 |
+
+### 一頁包（`rk ask`）規則
+
+1. **首行與出處**：第 1 行必印 `截止日：YYYY-MM-DD｜公司：...｜格子：...｜預算：約 N token`；每頁開頭必印 `## <代號> <公司名>｜<日期>｜第 <N> 頁｜原件 SHA：<前12碼>｜<原始網址>`。
+2. **Token 估算與截斷**：不呼叫 AI，以字數估算：`ceil(CJK字元數 × 1.5 + 非CJK字元數 × 0.25)`，預設 `--budget 2000`。超過上限即停止加入後續頁面（連第 1 頁都超過時會保留頁首與核對標記並截斷內文），最後一行固定寫明 `還有 K 頁沒列，加 --budget 看更多`。
+3. **數字核對（HA 12/12 裁示）**：比對同一頁 `image_ocr` 與 PDF 內建 `text_layer` 的所有數字（嚴格區分小數點 `.` 與千分位 `,`）：
+   - 數字對不上：於該頁末尾同時列出「圖片辨識」與「PDF 內建文字」兩邊數字，標記 `[要人看，用 rk page <代號> <頁碼> --date <日期> 看原頁]`，不可直接引用。
+   - 整頁無 PDF 內建文字：同樣於頁尾標記要人看原頁。
+
+---
+
+## 串接縫說明（T2／T3 並進期間）
+
+1. **收件公司名稱**：4a 抓檔收據不含中文公司名，由 `rk` 從對照表或簡報檔名帶入 `deck.ingest_verified`。
+2. **財報收據單列**：T3 合併前 `extract_financial_receipt_row` 會從整份 `relay-fetch/v1` 收據中挑出對應 `url` 與 `sha256` 的單一列傳給 `financials.extract_report`。
+3. **檢索索引**：`rebuild_search_index` 會檢查 `search` 模組是否已支援直接收 verified 清單（`build_index_from_verified` 或 `build_index(..., verified_decks=...)`）；T2 合併前自動轉存保留原件 SHA 與網址的舊格式 `.md` 至 `decks-md/` 建索引，查詢後再映射回 `verified/` 的原件 SHA 與網址；T2 合併後自動改用直接清單模式與 `eligible_only=True`。
+
+---
+
+## 結束碼
+
+| 結束碼 | 意義 |
+| --- | --- |
+| `0` | 全部成功，且沒有需要人確認的項目 |
+| `2` | 輸入／參數／名稱解析／資料損毀／平台不支援（非 macOS）或存檔錯誤 |
+| `3` | 有項目要人看（`rk get` 只要查過法說列表即固定為 `3`；`rk ask` 有數字對不上或無內建文字頁；`rk num` 遇重編衝突、版本衝突或無單季欄） |
+| `42` | 遭 MOPS 擋頁／403／429 熔斷或當日冷卻中（沿用 4a） |
+| `43` | 達今日 MOPS 請求上限（沿用 4a） |

@@ -1,0 +1,2211 @@
+"""個人研究工具箱 `rk` 核心邏輯：整合抓檔、取字、收件、索引、一頁包、財報與原頁檢視。
+
+只使用 Python 標準函式庫與既有 `relaylib` 模組；不呼叫 AI、不產出判斷、不寫入 Git 或 Obsidian。
+所有資料存放於 `RK_HOME`（預設 `~/rk-data`），整包刪除後可由 `rk get` 重建。
+"""
+
+from __future__ import annotations
+
+import calendar
+from collections import Counter
+import contextlib
+import datetime as dt
+import inspect
+import math
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import unicodedata
+
+from . import deck, fetch, financials, jsjson, pdftext, search
+from .common import (
+    TAIPEI,
+    TW_CODE,
+    RelayError,
+    is_iso_date,
+    safe_dir,
+    sha256,
+    taipei_now,
+    write_atomic,
+)
+
+SCHEMA_RUN = "rk-run/v1"
+SCHEMA_COMPANIES = "rk-companies/v1"
+SCHEMA_INDEX_META = "rk-index-meta/v1"
+
+EXIT_OK = 0
+EXIT_ERROR = 2
+EXIT_NEEDS_HUMAN = 3
+EXIT_BLOCKED = fetch.EXIT_BLOCKED
+EXIT_DAILY_CAP = fetch.EXIT_DAILY_CAP
+
+DEFAULT_MONTHS = 6
+DEFAULT_BUDGET_TOKENS = 2000
+DEFAULT_PAGE_DPI = 200
+DEFAULT_RENDER_TIMEOUT_SEC = 60.0
+
+_REPO_ROOT = Path(__file__).resolve().parents[3]
+DEFAULT_PINS_PATH = Path(__file__).resolve().parents[1] / "pins" / "p4-map.json"
+DEFAULT_RK_HOME_FALLBACK = "~/rk-data"
+
+_NUMBER_TOKEN_RE = re.compile(
+    r"(?<![A-Za-z0-9_])[+-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?%?(?![A-Za-z0-9_])"
+)
+_CJK_TOKEN_CHAR_RE = re.compile(
+    r"[\u3000-\u303f\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uff00-\uffef]"
+)
+_FH_TAXONOMY_MARKER = "tifrs-bsci-fh:NetIncomeLoss"
+_NAMED_PDF_RE = re.compile(r"^([0-9]{4,6}[A-Z]?)-(.+?)-([0-9]{8})\.pdf\Z")
+_NAMED_MD_RE = re.compile(r"^([0-9]{4,6}[A-Z]?)-(.+?)-([0-9]{8})\.md\Z")
+
+_SWIFT_RENDER_SOURCE = r"""import CoreGraphics
+import Foundation
+import ImageIO
+import PDFKit
+import UniformTypeIdentifiers
+
+func fail(_ code: String, _ detail: String = "") -> Never {
+    let msg = "{\"ok\":false,\"code\":\"\(code)\",\"detail\":\"\(detail)\"}"
+    print(msg)
+    exit(2)
+}
+
+let args = CommandLine.arguments
+var inputPath: String?
+var outputPath: String?
+var pageNumber: Int = 0
+var dpi: Int = 200
+
+var i = 1
+while i < args.count {
+    switch args[i] {
+    case "--input":
+        guard i + 1 < args.count else { fail("pdf_bad_args", "missing_input") }
+        inputPath = args[i + 1]
+        i += 2
+    case "--output":
+        guard i + 1 < args.count else { fail("pdf_bad_args", "missing_output") }
+        outputPath = args[i + 1]
+        i += 2
+    case "--page":
+        guard i + 1 < args.count, let v = Int(args[i + 1]), v >= 1 else {
+            fail("pdf_bad_args", "invalid_page")
+        }
+        pageNumber = v
+        i += 2
+    case "--dpi":
+        guard i + 1 < args.count, let v = Int(args[i + 1]), v >= 72, v <= 600 else {
+            fail("pdf_bad_args", "invalid_dpi")
+        }
+        dpi = v
+        i += 2
+    default:
+        fail("pdf_bad_args", "unknown_arg")
+    }
+}
+
+guard let pdfPath = inputPath, !pdfPath.isEmpty,
+      let pngPath = outputPath, !pngPath.isEmpty,
+      pageNumber >= 1 else {
+    fail("pdf_bad_args", "missing_required")
+}
+
+let pdfUrl = URL(fileURLWithPath: pdfPath)
+guard let data = try? Data(contentsOf: pdfUrl) else {
+    fail("pdf_not_found", pdfUrl.lastPathComponent)
+}
+guard let doc = PDFDocument(data: data) else {
+    fail("pdf_corrupt", "pdfdocument_init_failed")
+}
+if doc.isLocked {
+    fail("pdf_encrypted", "pdfdocument_locked")
+}
+if pageNumber > doc.pageCount {
+    fail("page_out_of_range", "\(pageNumber)>\(doc.pageCount)")
+}
+guard let page = doc.page(at: pageNumber - 1),
+      let cgPage = page.pageRef else {
+    fail("pdf_corrupt", "missing_page")
+}
+let cropBox = cgPage.getBoxRect(.cropBox)
+let rotation = ((Int(cgPage.rotationAngle) % 360) + 360) % 360
+let swapped = (rotation == 90 || rotation == 270)
+let displayW = Double(swapped ? cropBox.height : cropBox.width)
+let displayH = Double(swapped ? cropBox.width : cropBox.height)
+if !displayW.isFinite || !displayH.isFinite || displayW <= 0 || displayH <= 0 {
+    fail("pdf_corrupt", "invalid_page_bounds")
+}
+
+let scale = Double(dpi) / 72.0
+let pxW = max(1, Int((displayW * scale).rounded()))
+let pxH = max(1, Int((displayH * scale).rounded()))
+guard let srgb = CGColorSpace(name: CGColorSpace.sRGB),
+      let ctx = CGContext(
+          data: nil,
+          width: pxW,
+          height: pxH,
+          bitsPerComponent: 8,
+          bytesPerRow: pxW * 4,
+          space: srgb,
+          bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+      ) else {
+    fail("pdf_corrupt", "cgcontext_failed")
+}
+
+ctx.setFillColor(red: 1.0, green: 1.0, blue: 1.0, alpha: 1.0)
+ctx.fill(CGRect(x: 0, y: 0, width: pxW, height: pxH))
+ctx.saveGState()
+ctx.scaleBy(x: CGFloat(pxW) / CGFloat(displayW), y: CGFloat(pxH) / CGFloat(displayH))
+let ptRect = CGRect(x: 0, y: 0, width: displayW, height: displayH)
+let transform = cgPage.getDrawingTransform(.cropBox, rect: ptRect, rotate: 0, preserveAspectRatio: true)
+ctx.concatenate(transform)
+ctx.drawPDFPage(cgPage)
+for annot in page.annotations {
+    annot.draw(with: .cropBox, in: ctx)
+}
+ctx.restoreGState()
+
+guard let cgImage = ctx.makeImage() else {
+    fail("pdf_corrupt", "cgimage_failed")
+}
+let outUrl = URL(fileURLWithPath: pngPath)
+guard let dest = CGImageDestinationCreateWithURL(outUrl as CFURL, UTType.png.identifier as CFString, 1, nil) else {
+    fail("png_write_failed", "dest_init")
+}
+CGImageDestinationAddImage(dest, cgImage, nil)
+if !CGImageDestinationFinalize(dest) {
+    fail("png_write_failed", "finalize")
+}
+print("{\"ok\":true,\"width\":\(pxW),\"height\":\(pxH)}")
+"""
+
+
+class RkError(RelayError):
+    """帶候選清單或結構化說明的 `rk` 錯誤（仍屬 `RelayError`）。"""
+
+    def __init__(self, code: str, detail: str = "", *, candidates: list[dict] | None = None):
+        super().__init__(code, detail)
+        self.candidates = candidates or []
+
+
+def resolve_rk_home(home: str | Path | None = None) -> Path:
+    """解析 `RK_HOME` 目錄並拒絕 symlink，不建立尚未要求的目錄。"""
+    if home is not None:
+        raw = str(home)
+    else:
+        raw = os.environ.get("RK_HOME") or DEFAULT_RK_HOME_FALLBACK
+    expanded = os.path.expanduser(raw)
+    if not expanded.strip():
+        raise RkError("rk_home_invalid")
+    path = Path(expanded)
+    if path.is_symlink():
+        raise RkError("state_symlink", path.name)
+    return path
+
+
+def ensure_rk_layout(home: Path) -> dict[str, Path]:
+    """建立並檢查 `RK_HOME` 子目錄（全部可由 `rk get` 重建）。"""
+    root = safe_dir(home)
+    dirs = {
+        "home": root,
+        "fetch": safe_dir(root / "fetch"),
+        "pdftext": safe_dir(root / "pdftext"),
+        "pdftext_cache": safe_dir(root / "pdftext-cache"),
+        "verified": safe_dir(root / "verified"),
+        "decks_md": safe_dir(root / "decks-md"),
+        "index": safe_dir(root / "index"),
+        "financials": safe_dir(root / "financials"),
+        "pages": safe_dir(root / "pages"),
+        "runs": safe_dir(root / "runs"),
+    }
+    return dirs
+
+
+def _read_json_safe(path: Path, err_code: str) -> dict | list:
+    if path.is_symlink():
+        raise RkError("state_symlink", path.name)
+    if not path.is_file():
+        raise RkError(err_code, path.name)
+    try:
+        return jsjson.loads(path.read_bytes())
+    except RelayError as err:
+        raise RkError(err_code, f"{path.name}:{err.code}") from None
+
+
+# ---------------------------------------------------------------------------
+# 日期視窗與近期兩季計算
+# ---------------------------------------------------------------------------
+
+def subtract_months(day: dt.date, months: int) -> dt.date:
+    """精確減去曆法月數，月底日期超過目標月天數時取目標月底。"""
+    if type(months) is not int or months < 1 or months > 120:
+        raise RkError("invalid_months", str(months))
+    total_months = day.year * 12 + (day.month - 1) - months
+    target_year = total_months // 12
+    target_month = (total_months % 12) + 1
+    max_day = calendar.monthrange(target_year, target_month)[1]
+    return dt.date(target_year, target_month, min(day.day, max_day))
+
+
+def compute_window(today: dt.date, months: int) -> tuple[str, str, list[int]]:
+    """回傳 `(起始日期, 截止日期, 應查詢的西元年清單)`。"""
+    start_day = subtract_months(today, months)
+    years = list(range(start_day.year, today.year + 1))
+    return start_day.isoformat(), today.isoformat(), years
+
+
+def recent_two_quarters(today: dt.date) -> list[str]:
+    """依台股法定財報公告期限回推最近兩季已公告之合併財報期別。"""
+    y = today.year
+    if today >= dt.date(y, 11, 14):
+        return [f"{y}Q2", f"{y}Q3"]
+    if today >= dt.date(y, 8, 14):
+        return [f"{y}Q1", f"{y}Q2"]
+    if today >= dt.date(y, 5, 15):
+        return [f"{y - 1}Q4", f"{y}Q1"]
+    if today >= dt.date(y, 3, 31):
+        return [f"{y - 1}Q3", f"{y - 1}Q4"]
+    return [f"{y - 1}Q2", f"{y - 1}Q3"]
+
+
+# ---------------------------------------------------------------------------
+# 公司名稱 <-> 代號對照表（只收明確對照；不到或重複就停，不猜）
+# ---------------------------------------------------------------------------
+
+def _upsert_company_entry(
+    entries: dict[str, dict],
+    code: str,
+    *,
+    name: str | None = None,
+    aliases: list[str] | None = None,
+    company_type: str | None = None,
+    source: str,
+    overwrite_name: bool = False,
+) -> None:
+    if not TW_CODE.match(code):
+        raise RkError("company_map_invalid", f"bad_code:{code}")
+    slot = entries.setdefault(
+        code,
+        {"stock_code": code, "name": None, "aliases": [], "company_type": None, "sources": []},
+    )
+    if name is not None:
+        cleaned = name.strip()
+        if cleaned:
+            if slot["name"] is None or overwrite_name:
+                slot["name"] = cleaned
+            if cleaned not in slot["aliases"]:
+                slot["aliases"].append(cleaned)
+    for alias in aliases or ():
+        if isinstance(alias, str) and alias.strip():
+            a = alias.strip()
+            if a not in slot["aliases"]:
+                slot["aliases"].append(a)
+    if company_type is not None:
+        if company_type not in financials.COMPANY_TYPES:
+            raise RkError("company_map_invalid", f"bad_company_type:{company_type}")
+        if slot["company_type"] is None or overwrite_name:
+            slot["company_type"] = company_type
+    if source not in slot["sources"]:
+        slot["sources"].append(source)
+
+
+def _load_pins_companies(entries: dict[str, dict], pins_path: Path | None) -> None:
+    if pins_path is None or not pins_path.exists():
+        return
+    data = _read_json_safe(pins_path, "company_map_invalid")
+    if not isinstance(data, dict) or not isinstance(data.get("directions"), list):
+        return
+    for direction in data["directions"]:
+        if not isinstance(direction, dict):
+            continue
+        rep = direction.get("representative")
+        if isinstance(rep, dict) and rep.get("code") and rep.get("name"):
+            _upsert_company_entry(
+                entries,
+                str(rep["code"]).strip(),
+                name=str(rep["name"]).strip(),
+                source="p4-map",
+            )
+        for item in direction.get("pool") or ():
+            if isinstance(item, dict) and item.get("code") and item.get("name"):
+                _upsert_company_entry(
+                    entries,
+                    str(item["code"]).strip(),
+                    name=str(item["name"]).strip(),
+                    source="p4-map",
+                )
+
+
+def _load_user_company_names(entries: dict[str, dict], user_map_path: Path) -> None:
+    if not user_map_path.exists():
+        return
+    data = _read_json_safe(user_map_path, "company_map_invalid")
+    if not isinstance(data, dict):
+        raise RkError("company_map_invalid", "expected_object")
+    for raw_code, raw_val in data.items():
+        code = str(raw_code).strip()
+        if isinstance(raw_val, str):
+            _upsert_company_entry(
+                entries, code, name=raw_val, source="company-names.json", overwrite_name=True
+            )
+        elif isinstance(raw_val, list):
+            if not raw_val or not all(isinstance(x, str) and x.strip() for x in raw_val):
+                raise RkError("company_map_invalid", f"bad_aliases:{code}")
+            _upsert_company_entry(
+                entries,
+                code,
+                name=raw_val[0],
+                aliases=raw_val,
+                source="company-names.json",
+                overwrite_name=True,
+            )
+        elif isinstance(raw_val, dict):
+            name = raw_val.get("name")
+            if name is not None and (not isinstance(name, str) or not name.strip()):
+                raise RkError("company_map_invalid", f"bad_name:{code}")
+            aliases = raw_val.get("aliases") or []
+            if not isinstance(aliases, list) or not all(isinstance(x, str) and x.strip() for x in aliases):
+                raise RkError("company_map_invalid", f"bad_aliases:{code}")
+            ctype = raw_val.get("company_type")
+            _upsert_company_entry(
+                entries,
+                code,
+                name=name,
+                aliases=aliases,
+                company_type=ctype,
+                source="company-names.json",
+                overwrite_name=True,
+            )
+        else:
+            raise RkError("company_map_invalid", f"bad_entry:{code}")
+
+
+def _load_learned_companies(entries: dict[str, dict], learned_path: Path) -> None:
+    if not learned_path.exists():
+        return
+    data = _read_json_safe(learned_path, "company_map_invalid")
+    if not isinstance(data, dict) or not isinstance(data.get("companies"), dict):
+        raise RkError("company_map_invalid", "learned_schema")
+    for raw_code, info in data["companies"].items():
+        code = str(raw_code).strip()
+        if not isinstance(info, dict):
+            raise RkError("company_map_invalid", f"learned_entry:{code}")
+        _upsert_company_entry(
+            entries,
+            code,
+            name=info.get("name"),
+            aliases=info.get("aliases") or [],
+            source="companies.json",
+        )
+
+
+def learn_company_name(home: Path, stock_code: str, company_name: str, *, source: str = "deck_filename") -> None:
+    """從已收簡報檔名或已驗原件學進 `RK_HOME/companies.json`（不改使用者對照檔）。"""
+    code = str(stock_code).strip()
+    name = str(company_name).strip()
+    if not TW_CODE.match(code) or not name:
+        return
+    learned_path = home / "companies.json"
+    if learned_path.exists():
+        data = _read_json_safe(learned_path, "company_map_invalid")
+        if not isinstance(data, dict) or not isinstance(data.get("companies"), dict):
+            data = {"schema": SCHEMA_COMPANIES, "companies": {}}
+    else:
+        data = {"schema": SCHEMA_COMPANIES, "companies": {}}
+    companies = data["companies"]
+    slot = companies.setdefault(code, {"name": name, "aliases": [], "learned_from": []})
+    if not slot.get("name"):
+        slot["name"] = name
+    aliases = slot.setdefault("aliases", [])
+    if name not in aliases:
+        aliases.append(name)
+    learned_from = slot.setdefault("learned_from", [])
+    if source not in learned_from:
+        learned_from.append(source)
+    data["schema"] = SCHEMA_COMPANIES
+    data["updated_at"] = taipei_now().isoformat()
+    write_atomic(learned_path, jsjson.pretty(data))
+
+
+def learn_from_deck_filename(home: Path, filename: str) -> tuple[str, str] | None:
+    """若檔名為 `<代號>-<公司名>-<YYYYMMDD>.(pdf|md)`，抽出並記錄公司名稱。"""
+    for rx in (_NAMED_PDF_RE, _NAMED_MD_RE):
+        m = rx.match(filename)
+        if m:
+            code, name, _ymd = m.groups()
+            if TW_CODE.match(code) and name.strip():
+                learn_company_name(home, code, name.strip(), source=f"filename:{filename}")
+                return code, name.strip()
+    return None
+
+
+def _scan_learned_sources(home: Path, entries: dict[str, dict]) -> None:
+    for subdir, pattern in (("verified", "*.json"), ("decks-md", "*.md")):
+        folder = home / subdir
+        if not folder.is_dir() or folder.is_symlink():
+            continue
+        for item in sorted(folder.iterdir(), key=lambda p: p.name):
+            if item.is_symlink() or not item.is_file():
+                continue
+            if subdir == "verified" and item.suffix == ".json":
+                try:
+                    data = jsjson.loads(item.read_bytes())
+                except RelayError:
+                    continue
+                if isinstance(data, dict) and data.get("stock_code") and data.get("company_name"):
+                    _upsert_company_entry(
+                        entries,
+                        str(data["stock_code"]),
+                        name=str(data["company_name"]),
+                        source="verified",
+                    )
+            elif subdir == "decks-md" and item.suffix == ".md":
+                m = _NAMED_MD_RE.match(item.name)
+                if m:
+                    code, name, _ymd = m.groups()
+                    if TW_CODE.match(code):
+                        _upsert_company_entry(entries, code, name=name, source="decks-md")
+
+
+def load_company_registry(
+    home: Path,
+    *,
+    pins_path: Path | None = DEFAULT_PINS_PATH,
+) -> dict[str, dict]:
+    """依優先序載入公司對照表：`company-names.json` > `companies.json` > 已收簡報 > `p4-map.json`。"""
+    entries: dict[str, dict] = {}
+    _load_pins_companies(entries, pins_path)
+    _scan_learned_sources(home, entries)
+    _load_learned_companies(entries, home / "companies.json")
+    _load_user_company_names(entries, home / "company-names.json")
+    return entries
+
+
+def resolve_company(query: str, registry: dict[str, dict]) -> dict:
+    """把使用者輸入的公司代號或名稱解成唯一一檔；找不到或對到兩家以上就停並附候選。"""
+    if not isinstance(query, str) or not query.strip():
+        raise RkError("company_query_invalid", "empty")
+    q = query.strip()
+
+    if TW_CODE.match(q):
+        slot = registry.get(q)
+        return {
+            "stock_code": q,
+            "company_name": slot["name"] if slot else None,
+            "company_type": slot["company_type"] if slot else None,
+            "matched_by": "code",
+        }
+
+    # 全數字但不符台灣股票代號格式（例如 2 碼或 7 碼以上），明確報錯而非當名稱模糊猜。
+    if q.isdigit():
+        raise RkError("invalid_co_id", q)
+
+    norm_q = deck.normalize_company_name(q)
+    if not norm_q:
+        raise RkError("company_name_not_found", q)
+
+    exact_matches: list[dict] = []
+    partial_candidates: list[dict] = []
+    for code in sorted(registry):
+        slot = registry[code]
+        aliases = [a for a in ([slot.get("name")] + list(slot.get("aliases") or ())) if a]
+        norm_aliases = [deck.normalize_company_name(a) for a in aliases if deck.normalize_company_name(a)]
+        if norm_q in norm_aliases:
+            exact_matches.append(
+                {
+                    "stock_code": code,
+                    "company_name": slot.get("name") or (aliases[0] if aliases else ""),
+                    "company_type": slot.get("company_type"),
+                }
+            )
+        elif any((norm_q in na) or (na in norm_q) for na in norm_aliases):
+            partial_candidates.append(
+                {
+                    "stock_code": code,
+                    "company_name": slot.get("name") or (aliases[0] if aliases else ""),
+                }
+            )
+
+    if len(exact_matches) == 1:
+        hit = exact_matches[0]
+        return {
+            "stock_code": hit["stock_code"],
+            "company_name": hit["company_name"],
+            "company_type": hit["company_type"],
+            "matched_by": "name",
+        }
+    if len(exact_matches) > 1:
+        cand_list = [{"stock_code": m["stock_code"], "company_name": m["company_name"]} for m in exact_matches]
+        raise RkError("company_name_ambiguous", q, candidates=cand_list)
+
+    raise RkError("company_name_not_found", q, candidates=partial_candidates)
+
+
+# ---------------------------------------------------------------------------
+# MOPS 整年抓取子類別（不改 fetch.py，重用其傳輸、限流帳本、熔斷與驗證）
+# ---------------------------------------------------------------------------
+
+class ToolboxFetcher(fetch.Fetcher):
+    """一次查整年法說列表（`month=` 空字串），並續抓視窗內 PDF 與最近兩季財報。"""
+
+    def fetch_company_bundle(
+        self,
+        co_id: str,
+        *,
+        years: list[int],
+        window_start: str,
+        window_end: str,
+        periods: list[str],
+    ) -> dict:
+        co_id = fetch.validate_co_id(co_id)
+        parsed_periods = [(p, *fetch.parse_period(p)) for p in periods]
+
+        self.store.check_ready()
+        fetch.FetchLedger(self.ledger_dir, self._today_str()).snapshot()
+
+        receipt, receipt_path = self._init_receipt("rk_get", job_id=None)
+        halted_reason: str | None = None
+        failures = 0
+        discovered_pdfs: list[dict] = []
+        seen_pdf_urls: set[str] = set()
+        out_of_window_pdfs: list[dict] = []
+        unfinished: list[dict] = []
+
+        # 1. 一次查整年法說列表（不逐月查）
+        for year in years:
+            list_url = fetch.build_conference_list_url(co_id, year, month=None)
+            if halted_reason:
+                receipt["needs_human"].append(
+                    {
+                        "co_id": co_id,
+                        "year_month": f"{year:04d}",
+                        "list_url": list_url,
+                        "blob_sha256": None,
+                        "receipt_id": receipt["run_id"],
+                        "picked_pdfs": [],
+                        "filename_like_count": 0,
+                        "unpicked_filenames": [],
+                        "tr_count": 0,
+                        "table_count": 0,
+                        "fetch_error_code": "not_attempted",
+                    }
+                )
+                unfinished.append({"kind": "conference_list", "target": f"{year}", "reason": halted_reason})
+                continue
+
+            res = self._fetch_one_url(list_url, receipt=receipt, receipt_path=receipt_path)
+            if res["ok"] and res["parsed"] is not None and "review" in res["parsed"]:
+                review = dict(res["parsed"]["review"])
+                review["year_month"] = f"{year:04d}"
+                review["list_url"] = list_url
+                review["blob_sha256"] = res["row"].get("sha256")
+                review["receipt_id"] = receipt["run_id"]
+                receipt["needs_human"].append(review)
+                for f in res["parsed"].get("valid_files", []):
+                    fdate = f.get("filename_date") or ""
+                    if window_start <= fdate <= window_end:
+                        if f["url"] not in seen_pdf_urls:
+                            seen_pdf_urls.add(f["url"])
+                            discovered_pdfs.append(f)
+                    else:
+                        out_of_window_pdfs.append(f)
+                self._flush_receipt(receipt, receipt_path)
+            else:
+                err_code = res["row"]["result_code"]
+                receipt["needs_human"].append(
+                    {
+                        "co_id": co_id,
+                        "year_month": f"{year:04d}",
+                        "list_url": list_url,
+                        "blob_sha256": None,
+                        "receipt_id": receipt["run_id"],
+                        "picked_pdfs": [],
+                        "filename_like_count": 0,
+                        "unpicked_filenames": [],
+                        "tr_count": 0,
+                        "table_count": 0,
+                        "fetch_error_code": err_code,
+                    }
+                )
+                self._flush_receipt(receipt, receipt_path)
+                if res["halted"]:
+                    halted_reason = res["halt_reason"]
+                    unfinished.append({"kind": "conference_list", "target": f"{year}", "reason": halted_reason})
+                else:
+                    failures += 1
+
+        # 2. 下載視窗內發現的簡報中文 PDF
+        for idx, item in enumerate(discovered_pdfs):
+            if halted_reason:
+                for rem in discovered_pdfs[idx:]:
+                    unfinished.append({"kind": "deck_pdf", "target": rem["filename"], "reason": halted_reason})
+                break
+            res = self._fetch_one_url(item["url"], receipt=receipt, receipt_path=receipt_path)
+            if res["halted"]:
+                halted_reason = res["halt_reason"]
+                for rem in discovered_pdfs[idx:]:
+                    unfinished.append({"kind": "deck_pdf", "target": rem["filename"], "reason": halted_reason})
+                break
+            if not res["ok"]:
+                failures += 1
+
+        # 3. 抓取最近兩季合併財報
+        for idx, (p_str, west_y, season) in enumerate(parsed_periods):
+            if halted_reason:
+                for rem_p, _, _ in parsed_periods[idx:]:
+                    unfinished.append({"kind": "financial_report", "target": rem_p, "reason": halted_reason})
+                break
+            fin_url = fetch.build_financial_report_url(co_id, west_y, season)
+            res = self._fetch_one_url(fin_url, receipt=receipt, receipt_path=receipt_path)
+            if res["halted"]:
+                halted_reason = res["halt_reason"]
+                for rem_p, _, _ in parsed_periods[idx:]:
+                    unfinished.append({"kind": "financial_report", "target": rem_p, "reason": halted_reason})
+                break
+            if not res["ok"]:
+                failures += 1
+
+        final_receipt = self._finalize_receipt(
+            receipt,
+            receipt_path,
+            halted_reason=halted_reason,
+            non_blocking_failures=failures,
+            pending_human=bool(years),
+            extra_summary={
+                "lists_fetched_count": len(receipt["needs_human"]),
+                "pdfs_discovered_count": len(discovered_pdfs),
+                "pdfs_out_of_window_count": len(out_of_window_pdfs),
+            },
+        )
+        return {
+            "receipt": final_receipt,
+            "receipt_path": receipt_path,
+            "discovered_pdfs": discovered_pdfs,
+            "out_of_window_pdfs": out_of_window_pdfs,
+            "unfinished": unfinished,
+        }
+
+
+# ---------------------------------------------------------------------------
+# 縫 #2（財報收據挑單列）與縫 #3（檢索索引建置／查詢）
+# ---------------------------------------------------------------------------
+
+def extract_financial_receipt_row(fetch_receipt: dict, *, url: str, sha256_hex: str) -> dict:
+    """從多列 `relay-fetch/v1` 收據挑出單一財報列，供 `financials.extract_report` 使用。"""
+    if not isinstance(fetch_receipt, dict) or fetch_receipt.get("schema") != fetch.SCHEMA:
+        raise RkError("financial_receipt_invalid", "bad_schema")
+    rows = fetch_receipt.get("rows")
+    if not isinstance(rows, list):
+        raise RkError("financial_receipt_invalid", "missing_rows")
+    for row in rows:
+        if (
+            isinstance(row, dict)
+            and row.get("kind") == "financial_report"
+            and row.get("url") == url
+            and row.get("sha256") == sha256_hex
+            and row.get("result_code") in ("ok", "ok_content_changed")
+            and row.get("captured_at")
+        ):
+            return {
+                "url": row["url"],
+                "sha256": row["sha256"],
+                "captured_at": row["captured_at"],
+            }
+    raise RkError("financial_receipt_row_not_found", url)
+
+
+def _sanitize_tool_version(tool_version: str) -> str:
+    cleaned = " ".join(str(tool_version or "unknown").replace(";", " ").replace("；", " ").split())
+    for forbidden in ("來源網址", "SHA-256", "sha256", "頁數"):
+        cleaned = cleaned.replace(forbidden, "")
+    return cleaned.strip() or "relay-pdftext"
+
+
+def _escape_suspect_page_markers(page_text: str) -> str:
+    """僅用於舊格式 `.md` 索引替身：避免簡報正文內出現假分頁線造成 `deck.parse_deck_text` 拒收。"""
+    out_lines = []
+    for line in page_text.splitlines():
+        if deck._SUSPECT_PAGE_MARKER_RE.match(line):
+            out_lines.append("[內文] " + line)
+        else:
+            out_lines.append(line)
+    return "\n".join(out_lines)
+
+
+def _safe_md_filename(stock_code: str, company_name: str, doc_date: str) -> str:
+    safe_name = company_name.strip().replace("/", "_").replace("\\", "_")
+    if safe_name.endswith("*"):
+        safe_name = safe_name[:-1].strip()
+    if not safe_name:
+        safe_name = stock_code
+    return f"{stock_code}-{safe_name}-{doc_date.replace('-', '')}.md"
+
+
+def format_verified_as_legacy_md(deck_obj: dict) -> str:
+    """將已驗過原件轉成 `deck.parse_deck_text` 可讀的舊格式文字檔，檔頭保留原件 SHA 與網址。"""
+    code = deck_obj["stock_code"]
+    name = deck_obj["company_name"]
+    date = deck_obj["doc_date"]
+    url = deck_obj["source_url"]
+    orig_sha = deck_obj["original_sha256"]
+    verif = deck_obj.get("verification") or {}
+    pdf_bytes = verif.get("pdf_bytes") or 0
+    tool_ver = _sanitize_tool_version(verif.get("tool_version") or "relay-pdftext")
+    captured_at = verif.get("captured_at") or ""
+
+    lines = [
+        f"# {code} {name} 法說會簡報文字（{date}）",
+        "",
+        f"- 來源網址：{url}",
+        f"- 檔案大小：{pdf_bytes} bytes；SHA-256：{orig_sha}",
+        f"- 頁數：{len(deck_obj['pages'])}；抽字工具：{tool_ver}",
+    ]
+    if captured_at:
+        lines.append(f"- 下載時間：{captured_at}")
+    lines.append("")
+    lines.append("---")
+
+    for page in sorted(deck_obj["pages"], key=lambda p: p["page_number"]):
+        lines.append(f"--- 第 {page['page_number']} 頁 ---")
+        body = _escape_suspect_page_markers(page["page_text"])
+        if body:
+            lines.append(body)
+    return "\n".join(lines) + "\n"
+
+
+def load_verified_decks(home: Path) -> list[dict]:
+    """從 `RK_HOME/verified/` 讀取全部已驗過原件簡報。"""
+    vdir = home / "verified"
+    if not vdir.is_dir():
+        return []
+    out: list[dict] = []
+    for path in sorted(vdir.iterdir(), key=lambda p: p.name):
+        if path.is_symlink() or not path.is_file() or path.suffix != ".json":
+            continue
+        data = _read_json_safe(path, "verified_deck_corrupt")
+        if not isinstance(data, dict) or data.get("schema") != deck.SCHEMA:
+            raise RkError("verified_deck_corrupt", path.name)
+        out.append(data)
+    return out
+
+
+def _supports_verified_index(search_mod) -> bool:
+    if hasattr(search_mod, "build_index_from_verified"):
+        return True
+    try:
+        sig = inspect.signature(search_mod.build_index)
+        return "verified_decks" in sig.parameters
+    except (TypeError, ValueError):
+        return False
+
+
+def rebuild_search_index(home: Path, *, search_mod=search) -> dict:
+    """依 T2 是否已合併自動選擇直接給已驗清單或轉存舊格式 `.md` 建索引。"""
+    dirs = ensure_rk_layout(home)
+    verified = load_verified_decks(home)
+    verified_sorted = sorted(
+        verified,
+        key=lambda d: (
+            d.get("stock_code", ""),
+            d.get("doc_date", ""),
+            (d.get("verification") or {}).get("captured_at", ""),
+            d.get("doc_id", ""),
+        ),
+    )
+
+    warnings: list[dict] = []
+    doc_id_map: dict[str, str] = {}
+    verified_by_id = {d["doc_id"]: d for d in verified_sorted}
+
+    if _supports_verified_index(search_mod):
+        mode = "verified_list"
+        if hasattr(search_mod, "build_index_from_verified"):
+            built = search_mod.build_index_from_verified(verified_sorted, index_dir=dirs["index"])
+        else:
+            built = search_mod.build_index(verified_decks=verified_sorted, index_dir=dirs["index"])
+        for d in verified_sorted:
+            doc_id_map[d["doc_id"]] = d["doc_id"]
+    else:
+        mode = "legacy_md_mirror"
+        # 同公司同日期多份簡報時，舊格式檔名只有一個位置，保留最新一份並明確列要人看。
+        chosen_by_fn: dict[str, dict] = {}
+        for d in verified_sorted:
+            fn = _safe_md_filename(d["stock_code"], d["company_name"], d["doc_date"])
+            if fn in chosen_by_fn:
+                prev = chosen_by_fn[fn]
+                warnings.append(
+                    {
+                        "code": "same_date_multiple_decks",
+                        "stock_code": d["stock_code"],
+                        "doc_date": d["doc_date"],
+                        "kept_doc_id": d["doc_id"],
+                        "omitted_from_legacy_index": prev["doc_id"],
+                    }
+                )
+            chosen_by_fn[fn] = d
+
+        # 清空舊 `.md` 再重寫，確保刪掉重建與刪除過期簡報一致。
+        for existing in list(dirs["decks_md"].iterdir()):
+            if existing.is_symlink() or existing.is_file():
+                existing.unlink()
+
+        for fn, d in sorted(chosen_by_fn.items()):
+            md_text = format_verified_as_legacy_md(d)
+            md_bytes = md_text.encode("utf-8")
+            md_sha = sha256(md_bytes)
+            md_doc_id = f"{d['stock_code']}:{d['doc_date']}:{md_sha[:12]}"
+            doc_id_map[md_doc_id] = d["doc_id"]
+            write_atomic(dirs["decks_md"] / fn, md_bytes)
+
+        built = search_mod.build_index(dirs["decks_md"], index_dir=dirs["index"])
+
+    meta = {
+        "schema": SCHEMA_INDEX_META,
+        "mode": mode,
+        "index_sha256": built["index"]["index_sha256"],
+        "corpus_sha256": built["index"]["corpus_sha256"],
+        "doc_count": built["index"]["doc_count"],
+        "page_count": built["index"]["page_count"],
+        "doc_id_map": doc_id_map,
+        "verified_index": {
+            doc_id: {
+                "stock_code": d["stock_code"],
+                "company_name": d["company_name"],
+                "doc_date": d["doc_date"],
+                "original_sha256": d["original_sha256"],
+                "source_url": d["source_url"],
+            }
+            for doc_id, d in verified_by_id.items()
+        },
+        "warnings": warnings,
+    }
+    write_atomic(dirs["index"] / "rk-index-meta.json", jsjson.pretty(meta))
+    return {"build": built, "meta": meta, "warnings": warnings}
+
+
+# ---------------------------------------------------------------------------
+# `rk get`
+# ---------------------------------------------------------------------------
+
+def _existing_verified_by_sha(verified_decks: list[dict]) -> dict[str, dict]:
+    return {
+        d["original_sha256"]: d
+        for d in verified_decks
+        if isinstance(d.get("original_sha256"), str)
+    }
+
+
+def _find_blob_path(home: Path, blob_rel: str) -> Path:
+    path = (home / "fetch" / blob_rel).resolve()
+    fetch_root = (home / "fetch").resolve()
+    if not path.is_relative_to(fetch_root):
+        raise RkError("state_symlink", "blob_escape")
+    return path
+
+
+def _detect_financial_company_type(raw_html: bytes, configured_type: str | None) -> str:
+    if configured_type in financials.COMPANY_TYPES:
+        return configured_type
+    try:
+        decoded = financials.decode_html_bytes(raw_html)["text"]
+    except RelayError:
+        return "general"
+    if _FH_TAXONOMY_MARKER in decoded:
+        return "financial_holding"
+    return "general"
+
+
+def run_get(
+    companies: list[str],
+    *,
+    home: str | Path | None = None,
+    months: int = DEFAULT_MONTHS,
+    today: dt.date | None = None,
+    fetcher_factory=None,
+    pdftext_runner=None,
+    search_mod=search,
+    pins_path: Path | None = DEFAULT_PINS_PATH,
+    ledger_dir: str | Path | None = None,
+    daily_limit: int = fetch.DEFAULT_DAILY_LIMIT,
+    min_interval: float = fetch.DEFAULT_MIN_INTERVAL,
+    platform_name: str | None = None,
+) -> dict:
+    """執行 `rk get`：抓法說列表＋PDF＋近兩季財報、取字、收件、財報抽數、建索引。"""
+    if not companies:
+        raise RkError("companies_required")
+    if type(months) is not int or months < 1 or months > 120:
+        raise RkError("invalid_months", str(months))
+
+    rk_home = resolve_rk_home(home)
+    dirs = ensure_rk_layout(rk_home)
+    registry = load_company_registry(rk_home, pins_path=pins_path)
+
+    # 先全部解析公司名／代號，任何一家對不到或重複就停下來列候選（不出網）
+    targets: list[dict] = []
+    seen_codes: set[str] = set()
+    for raw_q in companies:
+        resolved = resolve_company(raw_q, registry)
+        if resolved["stock_code"] not in seen_codes:
+            seen_codes.add(resolved["stock_code"])
+            targets.append(resolved)
+
+    now_day = today or taipei_now().date()
+    window_start, window_end, years = compute_window(now_day, months)
+    periods = recent_two_quarters(now_day)
+
+    if fetcher_factory is not None:
+        fetcher = fetcher_factory(dirs["fetch"])
+    else:
+        fetcher_kwargs = {
+            "daily_limit": daily_limit,
+            "min_interval": min_interval,
+        }
+        if ledger_dir is not None:
+            fetcher_kwargs["ledger_dir"] = ledger_dir
+        fetcher = ToolboxFetcher(dirs["fetch"], **fetcher_kwargs)
+
+    existing_verified = load_verified_decks(rk_home)
+    verified_by_sha = _existing_verified_by_sha(existing_verified)
+
+    eff_platform = sys.platform if platform_name is None else platform_name
+
+    company_results: list[dict] = []
+    needs_human_items: list[dict] = []
+    unfinished_items: list[dict] = []
+    halted_reason: str | None = None
+    halted_exit_code: int | None = None
+    total_requests = 0
+    total_pdfs_fetched = 0
+    total_pdfs_ingested = 0
+    total_financials_extracted = 0
+    any_company_failed = False
+
+    for target in targets:
+        co_id = target["stock_code"]
+        co_name = target["company_name"]
+        co_type_cfg = target["company_type"]
+
+        if halted_reason is not None:
+            unfinished_items.append(
+                {
+                    "stock_code": co_id,
+                    "company_name": co_name,
+                    "stage": "not_attempted",
+                    "reason": halted_reason,
+                }
+            )
+            company_results.append(
+                {
+                    "stock_code": co_id,
+                    "company_name": co_name,
+                    "status": "not_attempted",
+                    "reason": halted_reason,
+                }
+            )
+            continue
+
+        co_errors: list[dict] = []
+        bundle = None
+        try:
+            bundle = fetcher.fetch_company_bundle(
+                co_id,
+                years=years,
+                window_start=window_start,
+                window_end=window_end,
+                periods=periods,
+            )
+        except RelayError as err:
+            any_company_failed = True
+            co_errors.append({"stage": "fetch", "code": err.code, "detail": err.detail})
+            needs_human_items.append(
+                {
+                    "kind": "company_error",
+                    "stock_code": co_id,
+                    "stage": "fetch",
+                    "code": err.code,
+                    "detail": err.detail,
+                }
+            )
+            if err.code in ("url_index_corrupt", "fetch_ledger_corrupt", "state_symlink", "storage_error"):
+                halted_reason = err.code
+                halted_exit_code = EXIT_ERROR
+                unfinished_items.append(
+                    {"stock_code": co_id, "company_name": co_name, "stage": "fetch", "reason": err.code}
+                )
+            company_results.append(
+                {
+                    "stock_code": co_id,
+                    "company_name": co_name,
+                    "status": "failed",
+                    "errors": co_errors,
+                }
+            )
+            continue
+
+        receipt = bundle["receipt"]
+        receipt_path = bundle["receipt_path"]
+        total_requests += int((receipt.get("summary") or {}).get("total_requests", 0))
+
+        for nh in receipt.get("needs_human") or ():
+            nh_item = dict(nh)
+            nh_item["kind"] = "conference_list"
+            nh_item["stock_code"] = co_id
+            nh_item["company_name"] = co_name
+            needs_human_items.append(nh_item)
+
+        for unfin in bundle.get("unfinished") or ():
+            unfinished_items.append({"stock_code": co_id, "company_name": co_name, **unfin})
+
+        if receipt.get("exit_code") in (EXIT_BLOCKED, EXIT_DAILY_CAP):
+            halted_reason = receipt.get("halted_reason") or (
+                "blocked" if receipt["exit_code"] == EXIT_BLOCKED else "daily_cap_reached"
+            )
+            halted_exit_code = int(receipt["exit_code"])
+        elif receipt.get("status") in ("halted_storage_error", "halted_error"):
+            halted_reason = receipt.get("halted_reason") or receipt["status"]
+            halted_exit_code = EXIT_ERROR
+
+        # 處理該公司已抓到的 PDF（取字 + 驗收）
+        co_pdfs_ingested = 0
+        for row in receipt.get("rows") or ():
+            if row.get("kind") != "deck_pdf":
+                continue
+            if row.get("result_code") not in ("ok", "ok_content_changed"):
+                any_company_failed = True
+                err_item = {
+                    "kind": "pdf_fetch_failed",
+                    "stock_code": co_id,
+                    "filename": row.get("filename"),
+                    "code": row.get("result_code"),
+                }
+                co_errors.append(err_item)
+                needs_human_items.append(err_item)
+                continue
+
+            total_pdfs_fetched += 1
+            pdf_sha = row["sha256"]
+            pdf_path = _find_blob_path(rk_home, row["blob_path"])
+
+            # 1) 取字（4b），非 macOS 且無注入 runner 時立刻清楚報錯，不可默默略過
+            pt_path = dirs["pdftext"] / f"{pdf_sha}.pdftext.json"
+            pt_doc = None
+            if pt_path.exists():
+                try:
+                    cached = _read_json_safe(pt_path, "pdftext_cache_corrupt")
+                    pdftext.validate_document(cached)
+                    if (cached.get("source") or {}).get("sha256") == pdf_sha:
+                        pt_doc = cached
+                except RelayError:
+                    pt_doc = None
+
+            if pt_doc is None:
+                if pdftext_runner is None and eff_platform != "darwin":
+                    raise RkError("pdf_platform_unsupported", eff_platform)
+                try:
+                    pt_doc = pdftext.extract_pdf(
+                        pdf_path,
+                        cache_dir=dirs["pdftext_cache"],
+                        runner=pdftext_runner,
+                    )
+                    pdftext.save_json_atomic(pt_path, pt_doc)
+                except RelayError as err:
+                    if err.code == "pdf_platform_unsupported":
+                        raise RkError(err.code, err.detail) from None
+                    any_company_failed = True
+                    err_item = {
+                        "kind": "pdftext_failed",
+                        "stock_code": co_id,
+                        "filename": row.get("filename"),
+                        "code": err.code,
+                        "detail": err.detail,
+                    }
+                    co_errors.append(err_item)
+                    needs_human_items.append(err_item)
+                    continue
+
+            # 2) 收件（4d）：相同原件 SHA 已收過且完整就不重複存
+            existing_same = verified_by_sha.get(pdf_sha)
+            if existing_same is not None:
+                check = deck.verify_deck_original(existing_same, pdf_path)
+                if check.get("ok") and check.get("original_intact"):
+                    co_pdfs_ingested += 1
+                    continue
+
+            if not co_name:
+                any_company_failed = True
+                err_item = {
+                    "kind": "company_name_missing",
+                    "stock_code": co_id,
+                    "filename": row.get("filename"),
+                    "code": "company_name_missing",
+                    "detail": "請在 company-names.json 補上公司名稱後重跑",
+                }
+                co_errors.append(err_item)
+                needs_human_items.append(err_item)
+                continue
+
+            ingested = deck.ingest_verified(
+                pdf_path,
+                pt_path,
+                receipt_path,
+                company_name=co_name,
+                stock_code=co_id,
+                doc_date=row.get("filename_date"),
+                existing_decks=existing_verified,
+            )
+            if not ingested.get("ok"):
+                any_company_failed = True
+                err_item = {
+                    "kind": "deck_ingest_failed",
+                    "stock_code": co_id,
+                    "filename": row.get("filename"),
+                    "codes": ingested.get("codes"),
+                }
+                co_errors.append(err_item)
+                needs_human_items.append(err_item)
+                continue
+
+            deck_obj = ingested["deck"]
+            out_name = f"{deck_obj['stock_code']}-{deck_obj['doc_date']}-{pdf_sha[:12]}.json"
+            write_atomic(dirs["verified"] / out_name, jsjson.pretty(deck_obj))
+            existing_verified.append(deck_obj)
+            verified_by_sha[pdf_sha] = deck_obj
+            learn_company_name(rk_home, co_id, co_name, source="rk_get")
+            co_pdfs_ingested += 1
+            total_pdfs_ingested += 1
+
+        # 處理該公司已抓到的財報（4c，逐一隔離避免一家壞掉拖累其他家）
+        co_fin_extracted = 0
+        for row in receipt.get("rows") or ():
+            if row.get("kind") != "financial_report":
+                continue
+            meta = fetch.validate_mops_url(row["url"])
+            period = meta["period"]
+            if row.get("result_code") not in ("ok", "ok_content_changed"):
+                any_company_failed = True
+                err_item = {
+                    "kind": "financial_fetch_failed",
+                    "stock_code": co_id,
+                    "period": period,
+                    "code": row.get("result_code"),
+                }
+                co_errors.append(err_item)
+                needs_human_items.append(err_item)
+                continue
+
+            html_sha = row["sha256"]
+            html_path = _find_blob_path(rk_home, row["blob_path"])
+            try:
+                raw_html = financials.read_html_bytes(html_path)
+                single_receipt = extract_financial_receipt_row(
+                    receipt, url=row["url"], sha256_hex=html_sha
+                )
+                eff_type = _detect_financial_company_type(raw_html, co_type_cfg)
+                report = financials.extract_report(
+                    raw_html,
+                    single_receipt,
+                    co_id,
+                    period,
+                    eff_type,
+                    allow_partial=True,
+                )
+            except RelayError as err:
+                any_company_failed = True
+                err_item = {
+                    "kind": "financial_extract_failed",
+                    "stock_code": co_id,
+                    "period": period,
+                    "code": err.code,
+                    "detail": err.detail,
+                }
+                co_errors.append(err_item)
+                needs_human_items.append(err_item)
+                continue
+
+            fin_dir = safe_dir(dirs["financials"] / co_id)
+            fin_out = fin_dir / f"{period}-{html_sha[:12]}.json"
+            write_atomic(fin_out, jsjson.pretty(report))
+            co_fin_extracted += 1
+            total_financials_extracted += 1
+            if report.get("status") != "ok":
+                needs_human_items.append(
+                    {
+                        "kind": "financial_needs_human",
+                        "stock_code": co_id,
+                        "period": period,
+                        "status": report.get("status"),
+                        "reason_code": report.get("reason_code"),
+                    }
+                )
+
+        company_results.append(
+            {
+                "stock_code": co_id,
+                "company_name": co_name,
+                "status": "halted" if halted_reason else ("partial" if co_errors else "ok"),
+                "receipt_path": str(receipt_path),
+                "pdfs_discovered": len(bundle["discovered_pdfs"]),
+                "pdfs_out_of_window": len(bundle["out_of_window_pdfs"]),
+                "pdfs_ingested": co_pdfs_ingested,
+                "financials_extracted": co_fin_extracted,
+                "errors": co_errors,
+            }
+        )
+
+    # 重建檢索索引（即使中途部分完成，仍重建目前已驗收簡報的索引）
+    index_res = rebuild_search_index(rk_home, search_mod=search_mod)
+    for warn in index_res["warnings"]:
+        needs_human_items.append({"kind": "index_warning", **warn})
+
+    if halted_exit_code is not None:
+        exit_code = halted_exit_code
+    elif needs_human_items or any_company_failed or years:
+        exit_code = EXIT_NEEDS_HUMAN
+    else:
+        exit_code = EXIT_OK
+
+    summary = {
+        "schema": SCHEMA_RUN,
+        "ran_at": taipei_now().isoformat(),
+        "rk_home": str(rk_home),
+        "window_start": window_start,
+        "window_end": window_end,
+        "years_queried": years,
+        "periods_queried": periods,
+        "targets": [{"stock_code": t["stock_code"], "company_name": t["company_name"]} for t in targets],
+        "exit_code": exit_code,
+        "halted_reason": halted_reason,
+        "total_requests": total_requests,
+        "total_pdfs_fetched": total_pdfs_fetched,
+        "total_pdfs_ingested": total_pdfs_ingested,
+        "total_financials_extracted": total_financials_extracted,
+        "index": {
+            "mode": index_res["meta"]["mode"],
+            "index_sha256": index_res["meta"]["index_sha256"],
+            "doc_count": index_res["meta"]["doc_count"],
+            "page_count": index_res["meta"]["page_count"],
+        },
+        "companies": company_results,
+        "needs_human": needs_human_items,
+        "unfinished": unfinished_items,
+    }
+    write_atomic(dirs["runs"] / "last_get.json", jsjson.pretty(summary))
+    return summary
+
+
+# ---------------------------------------------------------------------------
+# 數字核對與 token 估算
+# ---------------------------------------------------------------------------
+
+def _canonicalize_number_token(token: str) -> str:
+    s = unicodedata.normalize("NFKC", token).strip()
+    if s.startswith("+"):
+        s = s[1:]
+    # 只去掉千分位逗號；小數點 `.`、負號 `-` 與百分比 `%` 嚴格保留（4.476 != 4,476）
+    return s.replace(",", "")
+
+
+def extract_number_tokens(text: str) -> list[str]:
+    norm = unicodedata.normalize("NFKC", text)
+    return [_canonicalize_number_token(m.group(0)) for m in _NUMBER_TOKEN_RE.finditer(norm)]
+
+
+def _pair_mismatches(ocr_counter: Counter, tl_counter: Counter) -> list[dict]:
+    ocr_extra = list((ocr_counter - tl_counter).elements())
+    tl_extra = list((tl_counter - ocr_counter).elements())
+    if not ocr_extra and not tl_extra:
+        return []
+
+    def skeleton(val: str) -> str:
+        return "".join(ch for ch in val if ch.isdigit())
+
+    used_tl: set[int] = set()
+    pairs: list[dict] = []
+
+    # 依數字骨架相似度先配對（例如 63056 vs 63066、4.476 vs 4476）
+    for o_val in ocr_extra:
+        o_skel = skeleton(o_val)
+        best_idx = None
+        best_score = -1
+        for idx, t_val in enumerate(tl_extra):
+            if idx in used_tl:
+                continue
+            t_skel = skeleton(t_val)
+            if o_skel == t_skel:
+                score = 1000
+            elif len(o_skel) == len(t_skel) and len(o_skel) >= 2:
+                diff = sum(1 for a, b in zip(o_skel, t_skel) if a != b)
+                score = 500 - diff * 100 if diff <= 2 else -1
+            else:
+                score = -1
+            if score > best_score:
+                best_score = score
+                best_idx = idx
+        if best_idx is not None and best_score > 0:
+            used_tl.add(best_idx)
+            pairs.append({"image_ocr": o_val, "text_layer": tl_extra[best_idx]})
+        else:
+            pairs.append({"image_ocr": o_val, "text_layer": None})
+
+    for idx, t_val in enumerate(tl_extra):
+        if idx not in used_tl:
+            pairs.append({"image_ocr": None, "text_layer": t_val})
+    return pairs
+
+
+def compare_page_numbers(image_ocr_text: str, text_layer_text: str) -> dict:
+    """比對同一頁圖片辨識與 PDF 內建文字的數字是否一致（HA 12/12 裁示加嚴）。"""
+    if not isinstance(text_layer_text, str) or not text_layer_text.strip():
+        return {
+            "needs_human": True,
+            "reason": "no_text_layer",
+            "mismatches": [],
+        }
+    ocr_tokens = Counter(extract_number_tokens(image_ocr_text or ""))
+    tl_tokens = Counter(extract_number_tokens(text_layer_text))
+    mismatches = _pair_mismatches(ocr_tokens, tl_tokens)
+    if mismatches:
+        return {
+            "needs_human": True,
+            "reason": "number_mismatch",
+            "mismatches": mismatches,
+        }
+    return {
+        "needs_human": False,
+        "reason": "ok",
+        "mismatches": [],
+    }
+
+
+def estimate_tokens(text: str) -> int:
+    """不連網、不叫 AI 的文字 token 粗估：中文約 1.5 token/字，其餘約 0.25 token/字。"""
+    if not text:
+        return 0
+    cjk = len(_CJK_TOKEN_CHAR_RE.findall(text))
+    other = len(text) - cjk
+    return math.ceil(cjk * 1.5 + other * 0.25)
+
+
+# ---------------------------------------------------------------------------
+# 財報讀取與格式化（`rk num` 與 `rk ask` 共用）
+# ---------------------------------------------------------------------------
+
+def load_company_financials(home: Path, co_id: str, *, cutoff: str | None = None) -> dict:
+    """載入該公司已抽取財報並以 `financials.consolidate_reports` 整合（偵測 restated）。"""
+    fin_dir = home / "financials" / co_id
+    if not fin_dir.is_dir():
+        return {}
+    reports: list[dict] = []
+    for path in sorted(fin_dir.iterdir(), key=lambda p: p.name):
+        if path.is_symlink() or not path.is_file() or path.suffix != ".json":
+            continue
+        rep = _read_json_safe(path, "financial_record_corrupt")
+        if not isinstance(rep, dict) or rep.get("company_code") != co_id:
+            continue
+        if cutoff is not None:
+            p_end = rep.get("period_end")
+            if not p_end and rep.get("period"):
+                try:
+                    _, _, _, p_end = financials.parse_period(rep["period"])
+                except RelayError:
+                    p_end = None
+            if not p_end or p_end > cutoff:
+                continue
+        reports.append(rep)
+    if not reports:
+        return {}
+    return financials.consolidate_reports(reports)
+
+
+def _format_decimal_commas(value_str: str) -> str:
+    sign = ""
+    s = value_str
+    if s.startswith("-"):
+        sign = "-"
+        s = s[1:]
+    if "." in s:
+        whole, frac = s.split(".", 1)
+        return f"{sign}{int(whole):,}.{frac}"
+    return f"{sign}{int(s):,}"
+
+
+def _format_metric_cell(metric: dict | None) -> str:
+    if not isinstance(metric, dict) or metric.get("value") is None:
+        return "（缺）"
+    val_fmt = _format_decimal_commas(str(metric["value"]))
+    unit = metric.get("unit") or ""
+    unit_zh = {"TWD": "元", "TWD/share": "元/股"}.get(unit, unit)
+    raw_disp = metric.get("raw_display_value")
+    raw_unit = metric.get("raw_unit_label") or ""
+    raw_note = f"原表 {raw_disp} {raw_unit}；" if raw_disp and raw_unit and raw_unit != unit_zh else ""
+    raw_name = metric.get("raw_field_name") or ""
+    src = metric.get("source") or {}
+    sha12 = (src.get("raw_sha256") or "")[:12]
+    url = src.get("url") or ""
+    return f"{val_fmt} {unit_zh}（{raw_note}{raw_name}；SHA:{sha12}；{url}）"
+
+
+def _render_financial_lines(consolidated: dict, *, max_periods: int | None = None) -> tuple[list[str], bool]:
+    """回傳 `(文字行列表, 是否有人需確認)`。"""
+    if not consolidated:
+        return ["（尚無該截止日前之已抓取財報資料）"], False
+
+    keys = sorted(consolidated.keys(), key=lambda k: k[1], reverse=True)
+    if max_periods is not None:
+        keys = keys[:max_periods]
+    keys = list(reversed(keys))
+
+    lines: list[str] = []
+    needs_human = False
+
+    for code, period in keys:
+        slot = consolidated[(code, period)]
+        status = slot.get("status")
+        ctype = slot.get("company_type") or "general"
+        metric_order = (
+            ("revenue", "營業收入"),
+            ("operating_profit", "營業利益"),
+            ("net_profit_parent", "歸屬母公司淨利"),
+            ("basic_eps", "基本EPS"),
+        ) if ctype == "general" else (
+            ("net_revenue", "淨收益"),
+            ("net_profit", "本期淨利"),
+            ("net_profit_parent", "歸屬母公司淨利"),
+            ("basic_eps", "基本EPS"),
+        )
+
+        if status == "restated" or slot.get("restated"):
+            needs_human = True
+            lines.append(f"### {period}｜狀態：重編衝突（要人看，不自動選版）")
+            for idx, ver in enumerate(slot.get("versions") or (), 1):
+                src = ver.get("source") or {}
+                lines.append(
+                    f"- 版本 {idx}（SHA:{(src.get('raw_sha256') or '')[:12]}｜抓取：{src.get('captured_at', '')}）："
+                )
+                metrics = ver.get("metrics") or {}
+                for m_key, m_zh in metric_order:
+                    lines.append(f"  - {m_zh}（{period}）：{_format_metric_cell(metrics.get(m_key))}")
+        elif status == "report_conflict":
+            needs_human = True
+            lines.append(f"### {period}｜狀態：版本衝突（{slot.get('conflict_reason', '')}，要人看）")
+            for idx, ver in enumerate(slot.get("versions") or (), 1):
+                src = ver.get("source") or {}
+                lines.append(
+                    f"- 嘗試 {idx}（status={ver.get('status')}｜SHA:{(src.get('raw_sha256') or '')[:12]}）："
+                )
+                metrics = ver.get("metrics") or {}
+                for m_key, m_zh in metric_order:
+                    if m_key in metrics:
+                        lines.append(f"  - {m_zh}（{period}）：{_format_metric_cell(metrics.get(m_key))}")
+        elif status in ("no_single_quarter_data", "file_not_found"):
+            needs_human = True
+            ver = (slot.get("versions") or [{}])[0]
+            src = ver.get("source") or {}
+            lines.append(
+                f"### {period}｜狀態：{ver.get('status_zh') or status}（{ver.get('note', '')}；SHA:{(src.get('raw_sha256') or '')[:12]}；{src.get('url', '')}）"
+            )
+        else:
+            if status != "ok":
+                needs_human = True
+            rep = slot.get("selected") or {}
+            metrics = rep.get("metrics") or {}
+            status_note = "（部分欄位缺漏，要人看）" if status != "ok" else ""
+            lines.append(f"### {period}{status_note}")
+            for m_key, m_zh in metric_order:
+                lines.append(f"- {m_zh}（{period}）：{_format_metric_cell(metrics.get(m_key))}")
+
+    return lines, needs_human
+
+
+# ---------------------------------------------------------------------------
+# `rk num`
+# ---------------------------------------------------------------------------
+
+def run_num(
+    company: str,
+    *,
+    home: str | Path | None = None,
+    pins_path: Path | None = DEFAULT_PINS_PATH,
+) -> dict:
+    rk_home = resolve_rk_home(home)
+    registry = load_company_registry(rk_home, pins_path=pins_path)
+    target = resolve_company(company, registry)
+    co_id = target["stock_code"]
+    co_name = target["company_name"] or ""
+
+    consolidated = load_company_financials(rk_home, co_id)
+    if not consolidated:
+        raise RkError("no_financial_data", f"{co_id} {co_name}".strip())
+
+    fin_lines, needs_human = _render_financial_lines(consolidated)
+    header = f"# {co_id} {co_name}".strip() + "｜合併財報單季數字"
+    rendered = "\n".join([header, ""] + fin_lines) + "\n"
+    return {
+        "stock_code": co_id,
+        "company_name": co_name,
+        "needs_human": needs_human,
+        "exit_code": EXIT_NEEDS_HUMAN if needs_human else EXIT_OK,
+        "period_count": len(consolidated),
+        "text": rendered,
+    }
+
+
+# ---------------------------------------------------------------------------
+# `rk ask`
+# ---------------------------------------------------------------------------
+
+def _truncate_text_to_token_budget(text: str, max_tokens: int) -> str:
+    if max_tokens <= 0 or not text:
+        return ""
+    if estimate_tokens(text) <= max_tokens:
+        return text
+    lo, hi = 0, len(text)
+    while lo < hi:
+        mid = (lo + hi + 1) // 2
+        if estimate_tokens(text[:mid]) <= max_tokens:
+            lo = mid
+        else:
+            hi = mid - 1
+    return text[:lo].rstrip()
+
+
+def _load_pdftext_for_sha(home: Path, pdf_sha: str) -> dict | None:
+    pt_path = home / "pdftext" / f"{pdf_sha}.pdftext.json"
+    if not pt_path.is_file() or pt_path.is_symlink():
+        return None
+    try:
+        doc = jsjson.loads(pt_path.read_bytes())
+        pdftext.validate_document(doc)
+        return doc
+    except RelayError:
+        return None
+
+
+def _build_page_footer_lines(
+    co_id: str,
+    page_num: int,
+    doc_date: str,
+    check_res: dict,
+) -> list[str]:
+    if not check_res.get("needs_human"):
+        return []
+    reason = check_res.get("reason")
+    cmd_hint = f"rk page {co_id} {page_num} --date {doc_date}"
+    if reason == "no_text_layer":
+        return [
+            f"[要人看，用 `{cmd_hint}` 看原頁] 整頁沒有 PDF 內建文字，圖片辨識數字不可直接引用（HA 12/12 裁示）。"
+        ]
+    if reason == "no_pdftext":
+        return [
+            f"[要人看，用 `{cmd_hint}` 看原頁] 找不到取字紀錄供雙層數字核對，數字不可直接引用。"
+        ]
+    lines = [
+        f"[要人看，用 `{cmd_hint}` 看原頁] 圖片辨識與 PDF 內建文字數字對不上，不可直接引用（HA 12/12 裁示）："
+    ]
+    for pair in check_res.get("mismatches") or ():
+        ocr_s = pair["image_ocr"] if pair["image_ocr"] is not None else "（無對應）"
+        tl_s = pair["text_layer"] if pair["text_layer"] is not None else "（無對應）"
+        lines.append(f"- 圖片辨識：{ocr_s} ｜ PDF 內建文字：{tl_s}")
+    return lines
+
+
+def run_ask(
+    company: str,
+    field: str,
+    *,
+    home: str | Path | None = None,
+    cutoff: str | None = None,
+    budget: int = DEFAULT_BUDGET_TOKENS,
+    search_mod=search,
+    pins_path: Path | None = DEFAULT_PINS_PATH,
+) -> dict:
+    """組合一頁包：只出相關簡報頁全文、近兩季財報數字與每段出處，不產判斷。"""
+    if field not in search.VALID_FIELDS:
+        raise RkError("field_invalid", f"{field}（可用：{'／'.join(search.VALID_FIELDS)}）")
+    if type(budget) is not int or budget < 1:
+        raise RkError("budget_invalid", str(budget))
+
+    eff_cutoff = cutoff if cutoff is not None else taipei_now().date().isoformat()
+    if not is_iso_date(eff_cutoff):
+        raise RkError("cutoff_invalid", str(eff_cutoff))
+
+    rk_home = resolve_rk_home(home)
+    registry = load_company_registry(rk_home, pins_path=pins_path)
+    target = resolve_company(company, registry)
+    co_id = target["stock_code"]
+    co_name = target["company_name"] or ""
+
+    meta_path = rk_home / "index" / "rk-index-meta.json"
+    if not meta_path.is_file():
+        raise RkError("no_data_for_company", f"{co_id} {co_name}（請先執行 rk get）".strip())
+    index_meta = _read_json_safe(meta_path, "index_meta_invalid")
+    if not isinstance(index_meta, dict) or index_meta.get("schema") != SCHEMA_INDEX_META:
+        raise RkError("index_meta_invalid")
+
+    verified_all = load_verified_decks(rk_home)
+    verified_by_id = {d["doc_id"]: d for d in verified_all}
+    visible_decks = [
+        d for d in verified_all if d.get("stock_code") == co_id and d.get("doc_date", "") <= eff_cutoff
+    ]
+    consolidated = load_company_financials(rk_home, co_id, cutoff=eff_cutoff)
+
+    if not visible_decks and not consolidated:
+        raise RkError(
+            "no_data_for_company",
+            f"截止日 {eff_cutoff} 前找不到 {co_id} {co_name}".strip(),
+        )
+
+    header_line = f"截止日：{eff_cutoff}｜公司：{co_id} {co_name}".strip() + f"｜格子：{field}｜預算：約 {budget} token"
+    fin_lines, fin_needs_human = _render_financial_lines(consolidated, max_periods=2)
+    fin_section = "\n".join(["## 最近兩季合併財報數字"] + fin_lines)
+
+    mode = index_meta.get("mode", "legacy_md_mirror")
+    corpus_arg = verified_all if mode == "verified_list" else (rk_home / "decks-md")
+    eligible_only = mode == "verified_list"
+    search_res = search_mod.search(
+        rk_home / "index",
+        corpus_arg,
+        stock_code=co_id,
+        field=field,
+        cutoff=eff_cutoff,
+        limit=search.MAX_LIMIT,
+        eligible_only=eligible_only,
+    )
+    hits = search_res.get("results") or []
+
+    doc_id_map = index_meta.get("doc_id_map") or {}
+    pdftext_cache: dict[str, dict | None] = {}
+    verified_checked: set[str] = set()
+    page_blocks: list[dict] = []
+
+    for hit in hits:
+        v_doc_id = doc_id_map.get(hit["doc_id"], hit["doc_id"])
+        v_deck = verified_by_id.get(v_doc_id)
+        if v_deck is None or v_deck.get("doc_date", "") > eff_cutoff:
+            continue
+
+        orig_sha = v_deck["original_sha256"]
+        if v_doc_id not in verified_checked:
+            blob_pdf = rk_home / "fetch" / "blobs" / f"{orig_sha}.pdf"
+            orig_check = deck.verify_deck_original(v_deck, blob_pdf)
+            if not orig_check.get("ok") or not orig_check.get("original_intact"):
+                raise RkError("verified_original_tampered", f"{v_doc_id}:{','.join(orig_check.get('codes') or ())}")
+            verified_checked.add(v_doc_id)
+
+        pnum = int(hit["page_number"])
+        v_page = next((p for p in v_deck["pages"] if p["page_number"] == pnum), None)
+        if v_page is None:
+            continue
+
+        if orig_sha not in pdftext_cache:
+            pdftext_cache[orig_sha] = _load_pdftext_for_sha(rk_home, orig_sha)
+        pt_doc = pdftext_cache[orig_sha]
+        if pt_doc is None:
+            check_res = {"needs_human": True, "reason": "no_pdftext", "mismatches": []}
+        else:
+            pt_page = next((p for p in pt_doc["pages"] if p["page_number"] == pnum), None)
+            if pt_page is None:
+                check_res = {"needs_human": True, "reason": "no_pdftext", "mismatches": []}
+            else:
+                check_res = compare_page_numbers(
+                    (pt_page.get("image_ocr") or {}).get("text", ""),
+                    (pt_page.get("text_layer") or {}).get("text", ""),
+                )
+
+        page_header = (
+            f"## {co_id} {v_deck['company_name']}｜{v_deck['doc_date']}｜"
+            f"第 {pnum} 頁｜原件 SHA：{orig_sha[:12]}｜{v_deck['source_url']}"
+        )
+        footer_lines = _build_page_footer_lines(co_id, pnum, v_deck["doc_date"], check_res)
+        page_blocks.append(
+            {
+                "doc_id": v_doc_id,
+                "doc_date": v_deck["doc_date"],
+                "page_number": pnum,
+                "original_sha256": orig_sha,
+                "source_url": v_deck["source_url"],
+                "header": page_header,
+                "body": v_page["page_text"],
+                "footer_lines": footer_lines,
+                "needs_human": bool(check_res.get("needs_human")),
+                "check_reason": check_res.get("reason"),
+            }
+        )
+
+    # 依預算組合一頁包
+    preamble = f"{header_line}\n\n{fin_section}"
+    if not page_blocks:
+        no_hit_msg = (
+            "## 相關簡報頁\n（無符合此格子的簡報頁）"
+            if visible_decks
+            else "## 相關簡報頁\n（截止日前無已收簡報）"
+        )
+        full_text = f"{preamble}\n\n{no_hit_msg}\n"
+        return {
+            "stock_code": co_id,
+            "company_name": co_name,
+            "field": field,
+            "cutoff": eff_cutoff,
+            "budget": budget,
+            "estimated_tokens": estimate_tokens(full_text),
+            "char_count": len(full_text),
+            "pages_included": 0,
+            "pages_omitted": 0,
+            "truncated": False,
+            "needs_human_pages": 0,
+            "needs_human": fin_needs_human,
+            "exit_code": EXIT_NEEDS_HUMAN if fin_needs_human else EXIT_OK,
+            "text": full_text,
+        }
+
+    included_texts: list[str] = []
+    included_blocks: list[dict] = []
+    truncated_single = False
+
+    def format_block(blk: dict, body_text: str | None = None) -> str:
+        parts = [blk["header"]]
+        b = blk["body"] if body_text is None else body_text
+        if b:
+            parts.append(b)
+        if blk["footer_lines"]:
+            parts.extend(blk["footer_lines"])
+        return "\n".join(parts)
+
+    # 先預留最後截斷提示行的估算空間
+    for idx, blk in enumerate(page_blocks):
+        block_text = format_block(blk)
+        remaining_after = len(page_blocks) - (idx + 1)
+        cand_parts = [preamble] + included_texts + [block_text]
+        if remaining_after > 0:
+            cand_parts.append(f"還有 {remaining_after} 頁沒列，加 --budget 看更多")
+        cand_text = "\n\n".join(cand_parts) + "\n"
+        if estimate_tokens(cand_text) <= budget:
+            included_texts.append(block_text)
+            included_blocks.append(blk)
+        else:
+            if not included_texts:
+                # 連第 1 頁都超過預算時，保留檔頭與要人看標記並截斷內文，仍不無聲丟失第一頁
+                trunc_notice = (
+                    f"還有 {remaining_after} 頁沒列，加 --budget 看更多"
+                    if remaining_after > 0
+                    else "還有 0 頁沒列（本頁已截斷），加 --budget 看更多"
+                )
+                overhead = "\n\n".join(
+                    [preamble, format_block(blk, "...（已截斷）"), trunc_notice]
+                ) + "\n"
+                avail_tokens = max(0, budget - estimate_tokens(overhead))
+                clipped = _truncate_text_to_token_budget(blk["body"], avail_tokens)
+                body_clipped = f"{clipped}\n...（已截斷）" if clipped else "...（已截斷）"
+                included_texts.append(format_block(blk, body_clipped))
+                included_blocks.append(blk)
+                truncated_single = True
+            break
+
+    pages_omitted = len(page_blocks) - len(included_blocks)
+    final_parts = [preamble] + included_texts
+    if pages_omitted > 0:
+        final_parts.append(f"還有 {pages_omitted} 頁沒列，加 --budget 看更多")
+    elif truncated_single:
+        final_parts.append("還有 0 頁沒列（本頁已截斷），加 --budget 看更多")
+
+    full_text = "\n\n".join(final_parts) + "\n"
+    nh_pages = sum(1 for b in included_blocks if b["needs_human"])
+    needs_human = fin_needs_human or (nh_pages > 0)
+    return {
+        "stock_code": co_id,
+        "company_name": co_name,
+        "field": field,
+        "cutoff": eff_cutoff,
+        "budget": budget,
+        "estimated_tokens": estimate_tokens(full_text),
+        "char_count": len(full_text),
+        "pages_included": len(included_blocks),
+        "pages_omitted": pages_omitted,
+        "truncated": pages_omitted > 0 or truncated_single,
+        "needs_human_pages": nh_pages,
+        "needs_human": needs_human,
+        "exit_code": EXIT_NEEDS_HUMAN if needs_human else EXIT_OK,
+        "text": full_text,
+    }
+
+
+# ---------------------------------------------------------------------------
+# `rk page`（macOS 限定，非 macOS 明確報錯不可略過）
+# ---------------------------------------------------------------------------
+
+def render_pdf_page_png_macos(
+    pdf_path: Path,
+    page_number: int,
+    output_png: Path,
+    *,
+    cache_dir: Path,
+    dpi: int = DEFAULT_PAGE_DPI,
+    timeout_sec: float = DEFAULT_RENDER_TIMEOUT_SEC,
+) -> Path:
+    if sys.platform != "darwin":
+        raise RkError("page_platform_unsupported", sys.platform)
+    swift_src = cache_dir / "rk_render_page.swift"
+    if swift_src.is_symlink():
+        raise RkError("state_symlink", swift_src.name)
+    if not swift_src.exists() or swift_src.read_text(encoding="utf-8") != _SWIFT_RENDER_SOURCE:
+        safe_dir(cache_dir)
+        write_atomic(swift_src, _SWIFT_RENDER_SOURCE)
+    binary = pdftext.ensure_swift_binary(
+        source_path=swift_src,
+        cache_dir=cache_dir,
+        binary_name="rk-render-page",
+    )
+    if output_png.is_symlink():
+        raise RkError("state_symlink", output_png.name)
+    safe_dir(output_png.parent)
+    fd, tmp_name = tempfile.mkstemp(prefix=".tmp-page-", suffix=".png", dir=str(output_png.parent))
+    os.close(fd)
+    tmp_path = Path(tmp_name)
+    try:
+        rc, stdout, _stderr = pdftext.run_subprocess_with_timeout(
+            [
+                str(binary),
+                "--input",
+                str(pdf_path),
+                "--output",
+                str(tmp_path),
+                "--page",
+                str(page_number),
+                "--dpi",
+                str(dpi),
+            ],
+            timeout_sec=timeout_sec,
+        )
+        if rc != 0:
+            code = "page_render_failed"
+            detail = f"exit={rc}"
+            if stdout.strip():
+                with contextlib.suppress(RelayError):
+                    err_obj = jsjson.loads(stdout)
+                    code = err_obj.get("code") or code
+                    detail = err_obj.get("detail") or detail
+            raise RkError(code, detail)
+        os.chmod(tmp_path, 0o600)
+        os.replace(tmp_path, output_png)
+        return output_png
+    except BaseException:
+        with contextlib.suppress(OSError):
+            os.unlink(tmp_path)
+        raise
+
+
+def run_page(
+    company: str,
+    page_number: int,
+    *,
+    home: str | Path | None = None,
+    date: str | None = None,
+    open_image: bool = True,
+    dpi: int = DEFAULT_PAGE_DPI,
+    platform_name: str | None = None,
+    renderer=None,
+    opener=None,
+    pins_path: Path | None = DEFAULT_PINS_PATH,
+) -> dict:
+    eff_platform = sys.platform if platform_name is None else platform_name
+    if eff_platform != "darwin":
+        raise RkError("page_platform_unsupported", eff_platform)
+    if type(page_number) is not int or page_number < 1:
+        raise RkError("page_number_invalid", str(page_number))
+    if date is not None and not is_iso_date(date):
+        raise RkError("date_invalid", str(date))
+
+    rk_home = resolve_rk_home(home)
+    dirs = ensure_rk_layout(rk_home)
+    registry = load_company_registry(rk_home, pins_path=pins_path)
+    target = resolve_company(company, registry)
+    co_id = target["stock_code"]
+
+    verified_all = [d for d in load_verified_decks(rk_home) if d.get("stock_code") == co_id]
+    if not verified_all:
+        raise RkError("no_deck_for_company", co_id)
+
+    if date is not None:
+        matched = [d for d in verified_all if d.get("doc_date") == date]
+        if not matched:
+            raise RkError("deck_not_found_for_date", f"{co_id}:{date}")
+    else:
+        latest_date = max(d["doc_date"] for d in verified_all)
+        matched = [d for d in verified_all if d.get("doc_date") == latest_date]
+
+    if len(matched) > 1:
+        cands = [
+            {
+                "stock_code": d["stock_code"],
+                "doc_date": d["doc_date"],
+                "original_sha12": d["original_sha256"][:12],
+            }
+            for d in matched
+        ]
+        raise RkError("multiple_decks_on_date", f"{co_id}:{matched[0]['doc_date']}", candidates=cands)
+
+    deck_obj = matched[0]
+    if page_number > int(deck_obj["page_count"]):
+        raise RkError("page_out_of_range", f"{page_number}>{deck_obj['page_count']}")
+
+    orig_sha = deck_obj["original_sha256"]
+    pdf_path = rk_home / "fetch" / "blobs" / f"{orig_sha}.pdf"
+    check = deck.verify_deck_original(deck_obj, pdf_path)
+    if not check.get("ok") or not check.get("original_intact"):
+        raise RkError("verified_original_tampered", ",".join(check.get("codes") or ()))
+
+    png_name = f"{co_id}-{deck_obj['doc_date']}-p{page_number}-{orig_sha[:12]}.png"
+    out_png = dirs["pages"] / png_name
+
+    if renderer is not None:
+        renderer(pdf_path, page_number, out_png, dpi=dpi)
+    else:
+        render_pdf_page_png_macos(
+            pdf_path,
+            page_number,
+            out_png,
+            cache_dir=dirs["pdftext_cache"],
+            dpi=dpi,
+        )
+
+    opened = False
+    if open_image:
+        if opener is not None:
+            opener(out_png)
+        else:
+            subprocess.run(["open", str(out_png)], check=True)
+        opened = True
+
+    return {
+        "stock_code": co_id,
+        "company_name": deck_obj["company_name"],
+        "doc_date": deck_obj["doc_date"],
+        "page_number": page_number,
+        "original_sha256": orig_sha,
+        "image_path": str(out_png),
+        "opened": opened,
+        "exit_code": EXIT_OK,
+    }
+
+
+# ---------------------------------------------------------------------------
+# `rk status`
+# ---------------------------------------------------------------------------
+
+def run_status(
+    *,
+    home: str | Path | None = None,
+    ledger_dir: str | Path | None = None,
+    pins_path: Path | None = DEFAULT_PINS_PATH,
+) -> dict:
+    rk_home = resolve_rk_home(home)
+    exists = rk_home.exists()
+    registry = load_company_registry(rk_home, pins_path=pins_path) if exists else {}
+    verified = load_verified_decks(rk_home) if exists else []
+
+    by_code: dict[str, dict] = {}
+    for d in verified:
+        code = d["stock_code"]
+        slot = by_code.setdefault(
+            code,
+            {
+                "stock_code": code,
+                "company_name": d["company_name"],
+                "deck_count": 0,
+                "total_pages": 0,
+                "latest_deck_date": None,
+                "financial_periods": [],
+                "financial_flags": [],
+            },
+        )
+        slot["deck_count"] += 1
+        slot["total_pages"] += int(d["page_count"])
+        if slot["latest_deck_date"] is None or d["doc_date"] > slot["latest_deck_date"]:
+            slot["latest_deck_date"] = d["doc_date"]
+
+    fin_root = rk_home / "financials"
+    if fin_root.is_dir() and not fin_root.is_symlink():
+        for code_dir in sorted(fin_root.iterdir(), key=lambda p: p.name):
+            if code_dir.is_symlink() or not code_dir.is_dir():
+                continue
+            code = code_dir.name
+            consolidated = load_company_financials(rk_home, code)
+            if not consolidated:
+                continue
+            reg_entry = registry.get(code)
+            slot = by_code.setdefault(
+                code,
+                {
+                    "stock_code": code,
+                    "company_name": reg_entry["name"] if reg_entry else "",
+                    "deck_count": 0,
+                    "total_pages": 0,
+                    "latest_deck_date": None,
+                    "financial_periods": [],
+                    "financial_flags": [],
+                },
+            )
+            for (_c, period), fslot in sorted(consolidated.items(), key=lambda kv: kv[0][1]):
+                slot["financial_periods"].append(period)
+                if fslot.get("status") != "ok":
+                    slot["financial_flags"].append(f"{period}:{fslot.get('status')}")
+
+    last_get = None
+    last_get_path = rk_home / "runs" / "last_get.json"
+    if last_get_path.is_file():
+        last_get = _read_json_safe(last_get_path, "run_summary_invalid")
+
+    index_meta = None
+    meta_path = rk_home / "index" / "rk-index-meta.json"
+    if meta_path.is_file():
+        index_meta = _read_json_safe(meta_path, "index_meta_invalid")
+
+    eff_ledger_dir = Path(ledger_dir) if ledger_dir is not None else fetch.default_ledger_dir()
+    ledger_snap = None
+    if eff_ledger_dir.exists() and not eff_ledger_dir.is_symlink():
+        with contextlib.suppress(RelayError):
+            ledger_snap = fetch.FetchLedger(
+                eff_ledger_dir, taipei_now().date().isoformat()
+            ).snapshot()
+
+    return {
+        "rk_home": str(rk_home),
+        "exists": exists,
+        "company_count": len(by_code),
+        "companies": [by_code[k] for k in sorted(by_code)],
+        "index": (
+            {
+                "mode": index_meta.get("mode"),
+                "index_sha256": index_meta.get("index_sha256"),
+                "doc_count": index_meta.get("doc_count"),
+                "page_count": index_meta.get("page_count"),
+            }
+            if index_meta
+            else None
+        ),
+        "last_get": last_get,
+        "ledger": ledger_snap,
+        "exit_code": EXIT_OK,
+    }
+
+
+# ---------------------------------------------------------------------------
+# 人類可讀輸出格式化
+# ---------------------------------------------------------------------------
+
+def format_get_report(summary: dict) -> str:
+    lines = [
+        f"RK_HOME：{summary['rk_home']}",
+        f"簡報查詢區間：{summary['window_start']} ～ {summary['window_end']}（一次查整年：{','.join(str(y) for y in summary['years_queried'])}）",
+        f"財報期別：{', '.join(summary['periods_queried'])}",
+        f"連線數：{summary['total_requests']}｜抓到 PDF：{summary['total_pdfs_fetched']} 份｜收件：{summary['total_pdfs_ingested']} 份｜財報：{summary['total_financials_extracted']} 份",
+        f"索引：{summary['index']['mode']}｜{summary['index']['doc_count']} 份 / {summary['index']['page_count']} 頁｜SHA：{summary['index']['index_sha256'][:12]}",
+        "",
+        "## 各公司結果",
+    ]
+    for co in summary["companies"]:
+        name = co.get("company_name") or "（未命名）"
+        if co["status"] == "not_attempted":
+            lines.append(f"- {co['stock_code']} {name}：未執行（{co.get('reason')}）")
+        else:
+            lines.append(
+                f"- {co['stock_code']} {name}：{co['status']}｜發現 PDF {co.get('pdfs_discovered', 0)} 份"
+                f"（窗外 {co.get('pdfs_out_of_window', 0)} 份）｜收件 {co.get('pdfs_ingested', 0)} 份｜財報 {co.get('financials_extracted', 0)} 份"
+            )
+            for err in co.get("errors") or ():
+                lines.append(f"  - 失敗：{err}")
+
+    lines.append("")
+    lines.append("## 要你看一眼")
+    for item in summary["needs_human"]:
+        kind = item.get("kind")
+        if kind == "conference_list":
+            picked = item.get("picked_pdfs") or []
+            unpicked = item.get("unpicked_filenames") or []
+            err = item.get("fetch_error_code")
+            if err:
+                lines.append(
+                    f"- [法說列表] {item['stock_code']} {item.get('company_name') or ''} "
+                    f"{item.get('year_month')}：未抓到（{err}）｜{item.get('list_url')}"
+                )
+            else:
+                lines.append(
+                    f"- [法說列表] {item['stock_code']} {item.get('company_name') or ''} "
+                    f"{item.get('year_month')}：程式只抓固定連結 {len(picked)} 份，請親自對一次官網列表"
+                    f"（像檔名未收 {len(unpicked)} 筆：{', '.join(unpicked[:5])}；<tr> {item.get('tr_count', 0)} 列）"
+                    f"｜收據 {item.get('receipt_id')}｜SHA {(item.get('blob_sha256') or '')[:12]}"
+                )
+        else:
+            lines.append(f"- [{kind}] {jsjson.canonical(item)}")
+
+    if summary["unfinished"]:
+        lines.append("")
+        lines.append("## 中途停止，尚未處理項目")
+        for u in summary["unfinished"]:
+            lines.append(
+                f"- {u.get('stock_code')} {u.get('company_name') or ''}｜{u.get('stage') or u.get('kind')}："
+                f"{u.get('target', '')}（原因：{u.get('reason')}）"
+            )
+    return "\n".join(lines) + "\n"
+
+
+def format_status_report(status: dict) -> str:
+    lines = [f"RK_HOME：{status['rk_home']}（{'已存在' if status['exists'] else '尚未建立'}）"]
+    if not status["companies"]:
+        lines.append("資料夾內尚無已收簡報或財報。")
+    else:
+        lines.append("")
+        lines.append("## 資料夾內公司")
+        for co in status["companies"]:
+            latest = co["latest_deck_date"] or "無簡報"
+            fins = ", ".join(co["financial_periods"]) if co["financial_periods"] else "無財報"
+            flags = f"｜警示：{','.join(co['financial_flags'])}" if co["financial_flags"] else ""
+            lines.append(
+                f"- {co['stock_code']} {co['company_name']}｜簡報 {co['deck_count']} 份 / {co['total_pages']} 頁（最新：{latest}）｜財報：{fins}{flags}"
+            )
+
+    if status["index"]:
+        idx = status["index"]
+        lines.append(
+            f"\n索引：{idx['mode']}｜{idx['doc_count']} 份 / {idx['page_count']} 頁｜SHA：{idx['index_sha256'][:12]}"
+        )
+    if status["last_get"]:
+        lg = status["last_get"]
+        lines.append(
+            f"上次 rk get：{lg['ran_at']}｜exit={lg['exit_code']}｜請求={lg['total_requests']}｜要人看={len(lg.get('needs_human') or ())}"
+        )
+        if lg.get("halted_reason"):
+            lines.append(f"上次中止原因：{lg['halted_reason']}（未完成 {len(lg.get('unfinished') or ())} 項）")
+    if status["ledger"]:
+        led = status["ledger"]
+        blk = led.get("blocked")
+        blk_note = f"｜冷卻中：{blk.get('reason')}" if blk else ""
+        lines.append(f"今日 MOPS 帳本（{led['date']}）：已用 {led['count']} 次{blk_note}")
+    return "\n".join(lines) + "\n"
+
+
+def format_error_report(error: RelayError) -> str:
+    code = error.code
+    cands = getattr(error, "candidates", None) or []
+    if code == "company_name_not_found":
+        base = f"找不到公司名稱「{error.detail}」，程式不猜測。請改用股票代號，或寫入 company-names.json。"
+        if cands:
+            cand_txt = "、".join(f"{c['stock_code']} {c['company_name']}" for c in cands)
+            return f"{base}\n相近候選：{cand_txt}\n"
+        return base + "\n"
+    if code == "company_name_ambiguous":
+        cand_txt = "、".join(f"{c['stock_code']} {c['company_name']}" for c in cands)
+        return f"公司名稱「{error.detail}」對應到多家公司，請改用代號。\n候選：{cand_txt}\n"
+    if code == "pdf_platform_unsupported":
+        return f"錯誤（{code}）：目前平台為 {error.detail}，PDF 圖片辨識取字僅支援 macOS（PDFKit + Vision）。\n"
+    if code == "page_platform_unsupported":
+        return f"錯誤（{code}）：目前平台為 {error.detail}，rk page 開啟原頁僅支援 macOS。\n"
+    if cands:
+        cand_txt = "、".join(jsjson.canonical(c) for c in cands)
+        return f"錯誤（{code}）：{error.detail}\n候選：{cand_txt}\n"
+    detail = f"：{error.detail}" if error.detail else ""
+    return f"錯誤（{code}）{detail}\n"
