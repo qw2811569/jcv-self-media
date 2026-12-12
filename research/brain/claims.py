@@ -18,7 +18,7 @@ from urllib.parse import urlsplit
 SCHEMA = "brain-claim/v1"
 MAP_FACTORS = ("漲", "缺", "財", "轉")
 TAIPEI = timezone(timedelta(hours=8))
-EXTERNAL_PROOF = {"remote_observation", "platform_observation", "rss"}
+EXTERNAL_PROOF = {"remote_observation", "platform_observation"}
 COMMIT = re.compile(r"(?:[0-9a-f]{40}|[0-9a-f]{64})")
 CLAIM_ID = re.compile(r"(?:podcast|map|ig)-[0-9a-f]{12}-[1-9][0-9]*")
 
@@ -162,8 +162,11 @@ def evidence_time(item, kinds):
             and bool(ref.strip())
             and (timestamp(value) is not None or (value is None and kind == "source_report")),
             "Invalid time evidence")
-    require(kind not in EXTERNAL_PROOF or is_https(ref),
-            "External time evidence requires an HTTPS reference")
+    require(kind not in EXTERNAL_PROOF | {"rss"} or is_https(ref),
+            "External and RSS time evidence require an HTTPS reference")
+    if kind == "remote_observation":
+        require(not re.search(r"/(?:commit|commits)/[0-9a-f]+/?$", urlsplit(ref).path, re.I),
+                "A Git commit page does not prove when the remote first saw it")
     return time_proof(value, kind, ref)
 
 
@@ -198,6 +201,14 @@ def source_ref(repo, commit, path, raw):
     return {"repo": repo, "commit": commit, "path": path, "sha256": sha256(raw)}
 
 
+def check_repo_origin(repo, expected):
+    configured = git(repo, "remote", "get-url", "origin", check=False)
+    if configured.returncode == 0:
+        origin = configured.stdout.decode("utf-8").strip().rstrip("/")
+        name = re.split(r"[/\\:]", origin)[-1].removesuffix(".git")
+        require(name == expected, "Source repository origin does not match the import kind")
+
+
 def strategy_refs(entry):
     refs = entry.get("strategy_refs", [])
     require(isinstance(refs, list), "Strategy references must be a list")
@@ -212,11 +223,11 @@ def strategy_refs(entry):
 def make_claim(kind, source, ordinal, key, pointer, item, text, written, published,
                horizon, entry, imported):
     start = window_start(horizon.get("start")) if horizon else None
-    observed = [stamp for stamp in (external_time(written), external_time(published))
-                if stamp is not None]
-    require(all(stamp <= timestamp(imported) for stamp in observed),
+    observed = [proof for proof in (written, published) if external_time(proof) is not None]
+    require(all(external_time(proof) <= timestamp(imported) for proof in observed),
             "An external observation cannot be later than the import")
-    first = min(observed, default=None)
+    first = min(observed, key=external_time, default=time_proof())
+    first_time = external_time(first)
     row = {
         "schema": SCHEMA,
         "claim_id": f"{kind}-{source['sha256'][:12]}-{ordinal}",
@@ -228,9 +239,9 @@ def make_claim(kind, source, ordinal, key, pointer, item, text, written, publish
         "horizon": horizon or None,
         "written_at": written,
         "published_at": published,
-        "imported_at": imported,
-        "first_available_at": first.isoformat() if first else None,
-        "time_grade": "A" if first and start and first < start else "B",
+        "imported_at": time_proof(imported, "import_clock", "UTC clock on importing host"),
+        "first_available_at": first,
+        "time_grade": "A" if first_time and start and first_time < start else "B",
         "strategy_refs": strategy_refs(entry),
     }
     if "supersedes" in entry:
@@ -247,7 +258,7 @@ def source_horizon(window):
     return {key: window[key] for key in ("start", "end") if window_start(window.get(key))}
 
 
-def podcast_publication(document, code):
+def podcast_publication(document, code, unique_code):
     versions = document.get("published_versions", [])
     require(isinstance(versions, list), "Invalid Podcast publication versions")
     matches = [version for version in versions
@@ -255,21 +266,23 @@ def podcast_publication(document, code):
                and code in version["calls"]]
     # A later correction can change the wording of a call with the same stock code.
     # Use that version's proof or require a receipt for the exact pinned call.
-    if not matches:
-        return time_proof()
-    version = matches[-1]
+    version = matches[-1] if matches else {}
     url = version.get("url")
     card = document.get("card_html_sha256")
-    if not (is_https(url) and isinstance(card, str)
-            and re.fullmatch(r"[0-9a-f]{64}", card) and version.get("card_html_sha256") == card):
-        return time_proof()
-    return time_proof(None, "source_report", url)
+    proof = version.get("proof")
+    flags = [field for field in ("_posting_confirmed", "finalization_gap") if field in document]
+    if isinstance(proof, dict) and isinstance(proof.get("type"), str):
+        flags.append(proof["type"])
+    linked = (unique_code and is_https(url) and isinstance(card, str)
+              and re.fullmatch(r"[0-9a-f]{64}", card) and version.get("card_html_sha256") == card)
+    return (time_proof(None, "source_report", url) if linked else time_proof()), flags
 
 
 def import_podcast(args, imported):
     path = args.path
     require(re.fullmatch(r"podcast/ep[0-9]+/published-calls\.json", path),
             "Podcast imports require an episode published-calls.json path")
+    check_repo_origin(args.repo, "jcv-podcast")
     raw = git_blob(args.repo, args.commit, path)
     document = json_object(raw)
     source = source_ref("jcv-podcast", args.commit, path, raw)
@@ -277,6 +290,7 @@ def import_podcast(args, imported):
     calls = document.get("calls")
     require(isinstance(calls, list) and all(isinstance(call, dict) for call in calls),
             "Invalid Podcast calls")
+    codes = [call.get("code") for call in calls]
     seen = set()
     claims = []
     for index, call in enumerate(calls):
@@ -286,19 +300,23 @@ def import_podcast(args, imported):
         entry = entries.get(key, {})
         published = evidence_time(entry.get("published_at"),
                                   {"platform_observation", "rss", "source_report"})
+        reported, flags = podcast_publication(document, call.get("code"),
+                                              codes.count(call.get("code")) == 1)
         if published["proof"] is None:
-            published = podcast_publication(document, call.get("code"))
-        if published["proof"] is None:
-            continue
+            published = reported
         horizon = source_horizon(document.get("window"))
-        text = claim_text(call, ("code", "signal", "direction"))
-        claims.append(make_claim(
+        text = claim_text(call, ("code", "name", "slot", "quadrant", "signal", "price_at_issue",
+                                 "direction"))
+        row, original = make_claim(
             "podcast", source, index + 1, key, f"/calls/{index}", call, text, written,
             published, horizon, entry, imported
-        ))
+        )
+        if flags:
+            row["source_ref"]["publication_flags"] = flags
+        claims.append((row, original))
     require(entries.keys() <= seen, "Evidence references an unknown Podcast claim")
-    require(claims, "No Podcast call has publication evidence")
-    return claims, source, len(calls) - len(claims)
+    require(claims, "Podcast source has no calls")
+    return claims, source
 
 
 def import_map(args, imported):
@@ -306,6 +324,7 @@ def import_map(args, imported):
     require(not path.is_absolute() and ".." not in path.parts
             and path.parent.name == "judgment" and path.suffix == ".json",
             "Map imports require a Git judgment/<bundleId>.json path")
+    check_repo_origin(args.repo, "jcv-courses")
     raw = git_blob(args.repo, args.commit, path.as_posix())
     bundle = json_object(raw)
     bundle_id = path.stem
@@ -360,7 +379,7 @@ def import_map(args, imported):
         direction_id = direction.get("id")
         require(type(direction_id) is int, "Map direction has no numeric ID")
         representative = direction.get("representative")
-        item = {"direction": direction.get("direction")}
+        item = {}
         if isinstance(representative, dict):
             item["code"] = representative.get("code")
         for factor_name in MAP_FACTORS:
@@ -379,7 +398,7 @@ def import_map(args, imported):
             ))
     require(entries.keys() <= seen, "Evidence references an unknown map judgment")
     require(claims, "Map bundle has no factor judgments")
-    return claims, source, 0
+    return claims, source
 
 
 def read_ledger(path):
@@ -425,6 +444,10 @@ def new_rows(incoming, existing):
             require(previous["source_ref"]["sha256"] == row["source_ref"]["sha256"]
                     and previous["text_sha256"] == row["text_sha256"],
                     "Claim ID collision")
+            evidence_fields = ("written_at", "published_at", "horizon", "strategy_refs",
+                               "supersedes")
+            require(all(previous.get(field) == row.get(field) for field in evidence_fields),
+                    "Existing claim has different evidence; no rows were updated")
             continue
         if "supersedes" in row:
             old_id = row["supersedes"]
@@ -440,9 +463,9 @@ def new_rows(incoming, existing):
     return added
 
 
-def store(args, incoming, source, skipped, imported):
+def store(args, incoming, source, imported):
     root = private_dir(args.data_dir, create=True)
-    lock = regular_file(root / ".lock-claims")
+    lock = regular_file(root / ".brain.lock")
     with os.fdopen(os.open(lock, os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o600), "rb") as handle:
         fcntl.flock(handle, fcntl.LOCK_EX)
         ledger = root / "claims.jsonl"
@@ -456,7 +479,6 @@ def store(args, incoming, source, skipped, imported):
             "source_ref": source,
             "added": len(added),
             "duplicates": len(incoming) - len(added),
-            "skipped_unpublished": skipped,
             "by_time_grade": time_counts(
                 existing.get(row["claim_id"], row) for row, _ in incoming
             ),
@@ -516,8 +538,8 @@ def main(argv=None):
             private_dir(args.data_dir)
             imported = datetime.now(timezone.utc).isoformat()
             loader = import_podcast if args.command == "import-podcast" else import_map
-            incoming, source, skipped = loader(args, imported)
-            result = store(args, incoming, source, skipped, imported)
+            incoming, source = loader(args, imported)
+            result = store(args, incoming, source, imported)
         print(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True))
     except ClaimError as exc:
         print(f"claims: {exc}", file=sys.stderr)

@@ -138,44 +138,76 @@ class ClaimsCLI(unittest.TestCase):
                                          "source_ref": "synthetic rule"}]}
                 for key, value in (("synthetic-1", "2026-01-01T23:59:59+08:00"),
                                    ("synthetic-2", "2026-01-02T00:00:00+08:00"))
+            } | {
+                "synthetic-3": {
+                    "published_at": {"value": "2026-01-01T08:00:00+08:00",
+                                     "proof_kind": "rss",
+                                     "proof_ref": "https://example.invalid/feed"}
+                }
             },
         })
         opts = (*self.repo_args(commit, PODCAST), "--evidence", evidence)
         receipt = self.run_cli("import-podcast", *opts)
-        self.assertEqual((receipt["added"], receipt["skipped_unpublished"]), (3, 1))
+        self.assertEqual(receipt["added"], 4)
         ledger = self.data / "claims.jsonl"
         old = ledger.read_bytes()
         second = self.run_cli("import-podcast", *opts)
-        self.assertEqual((second["added"], second["duplicates"]), (0, 3))
+        self.assertEqual((second["added"], second["duplicates"]), (0, 4))
         self.assertEqual(ledger.read_bytes(), old)
-        for i, grade in enumerate(("A", "B", "B"), 1):
+        for i, grade in enumerate(("A", "B", "B", "B"), 1):
             row = self.run_cli("show", f"podcast-{source_sha[:12]}-{i}")
             self.assertEqual(row["time_grade"], grade)
             self.assertEqual(row["source_ref"]["sha256"], source_sha)
             self.assertEqual(row["source_ref"]["pointer"], f"/calls/{i - 1}")
             self.assertIsNone(row["written_at"]["value"])
-            self.assertIsNotNone(row["imported_at"])
+            self.assertIsNotNone(row["imported_at"]["value"])
             text = self.data / "claim-texts" / (row["text_sha256"] + ".txt")
             self.assertEqual(digest(text.read_bytes()), row["text_sha256"])
         first = self.run_cli("show", f"podcast-{source_sha[:12]}-1")
-        self.assertEqual(first["first_available_at"], "2026-01-01T23:59:59+08:00")
+        self.assertEqual(first["first_available_at"], first["published_at"])
+        self.assertEqual(first["first_available_at"]["value"], "2026-01-01T23:59:59+08:00")
         self.assertEqual(first["strategy_refs"][0]["strategy_version"], "v1")
+        rss = self.run_cli("show", f"podcast-{source_sha[:12]}-3")
+        self.assertEqual(rss["published_at"]["proof"]["kind"], "rss")
+        self.assertIsNone(rss["first_available_at"]["value"])
         self.assertNotIn("synthetic signal", old.decode())
         stats = self.run_cli("stats")["by_time_grade"]
-        self.assertEqual((stats["A"]["claims"], stats["B"]["claims"]), (1, 2))
-        self.assertEqual(stats["B"]["missing_time_proof"], 1)
+        self.assertEqual((stats["A"]["claims"], stats["B"]["claims"]), (1, 3))
+        self.assertEqual(stats["B"]["missing_time_proof"], 2)
 
-    def test_unpublished_or_mismatched_card_does_not_write(self):
+    def test_published_git_source_keeps_missing_time_and_rejects_other_paths(self):
         document, _, _ = self.make_podcast()
         document["card_html_sha256"] = "b" * 64
-        save(self.repo / PODCAST, document)
+        document["finalization_gap"] = {"note": "Synthetic flag"}
+        document["published_versions"][0]["proof"] = {"type": "local_seal"}
+        source_sha = save(self.repo / PODCAST, document)
         commit = self.commit()
-        error = self.run_cli("import-podcast", *self.repo_args(commit, PODCAST), ok=False)
-        self.assertIn("No Podcast call has publication evidence", error)
-        self.assertFalse(self.data.exists())
+        result = self.run_cli("import-podcast", *self.repo_args(commit, PODCAST))
+        self.assertEqual(result["by_time_grade"]["B"]["missing_time_proof"], 4)
+        row = self.run_cli("show", f"podcast-{source_sha[:12]}-1")
+        self.assertEqual(row["source_ref"]["publication_flags"], ["finalization_gap", "local_seal"])
+        self.assertIsNone(row["published_at"]["proof"])
         error = self.run_cli("import-podcast",
                              *self.repo_args(commit, "podcast/ep901/frozen-calls.json"), ok=False)
         self.assertIn("published-calls.json", error)
+
+    def test_changed_evidence_requires_explicit_correction(self):
+        _, source_sha, commit = self.make_podcast()
+        opts = self.repo_args(commit, PODCAST)
+        self.run_cli("import-podcast", *opts)
+        ledger = self.data / "claims.jsonl"
+        old = ledger.read_bytes()
+        evidence = self.root / "new-evidence.json"
+        save(evidence, {
+            "schema": "brain-claim-evidence/v1", "source_sha256": source_sha,
+            "written_at": {"value": "2026-01-01T09:00:00+08:00",
+                           "proof_kind": "remote_observation",
+                           "proof_ref": "https://example.invalid/event"},
+        })
+        error = self.run_cli("import-podcast", *opts, "--evidence", evidence, ok=False)
+        self.assertIn("Existing claim has different evidence", error)
+        self.assertEqual(ledger.read_bytes(), old)
+        self.assertEqual(len(list((self.data / "receipts").glob("*.json"))), 1)
 
     def test_map_release_and_adoption_bindings_and_missing_window(self):
         opts, source_sha = self.make_map()
@@ -187,8 +219,9 @@ class ClaimsCLI(unittest.TestCase):
         self.assertEqual(row["stock_codes"], ["0990"])
         self.assertEqual(row["source_ref"]["key"], "11/缺")
         self.assertIsNone(row["written_at"]["value"])
-        self.assertIsNone(row["first_available_at"])
+        self.assertIsNone(row["first_available_at"]["value"])
         self.assertIsNone(row["horizon"])
+        self.assertIsNone(row["direction"])
         self.assertEqual(row["published_at"]["proof"]["kind"], "release_receipt")
         ledger = self.data / "claims.jsonl"
         old = ledger.read_bytes()
@@ -230,8 +263,8 @@ class ClaimsCLI(unittest.TestCase):
             with subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE) as right:
                 results = [proc.communicate(timeout=20) for proc in (left, right)]
                 self.assertEqual((left.returncode, right.returncode), (0, 0), results)
-        self.assertEqual(sorted(json.loads(out)["added"] for out, _ in results), [0, 3])
-        self.assertEqual(len((self.data / "claims.jsonl").read_bytes().splitlines()), 3)
+        self.assertEqual(sorted(json.loads(out)["added"] for out, _ in results), [0, 4])
+        self.assertEqual(len((self.data / "claims.jsonl").read_bytes().splitlines()), 4)
         self.assertEqual(len(list((self.data / "receipts").glob("*.json"))), 2)
 
 
