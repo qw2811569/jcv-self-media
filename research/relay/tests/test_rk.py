@@ -1705,7 +1705,6 @@ class RkCheckTests(unittest.TestCase):
             {"text": "YoY↑", "in_image_ocr": True, "in_text_layer": False},
             {"text": "5%", "in_image_ocr": True, "in_text_layer": True},
             {"text": "5%", "in_image_ocr": True, "in_text_layer": False},
-            {"text": "YoY↓", "in_image_ocr": False, "in_text_layer": True},
         ])
         self.assertEqual(self._json_cli([matched])[0], 0)
         after = {p.relative_to(self.home): sha256(p.read_bytes()) for p in self.home.rglob("*") if p.is_file()}
@@ -1717,13 +1716,28 @@ class RkCheckTests(unittest.TestCase):
             ("純中文字", ""),
         ]
         quotes = [f"這是合成資料 {ocr}" for ocr, _ in forms]
-        doc = self._ingest([{"ocr": quote, "native": native} for quote, (_, native) in zip(quotes, forms)])
+        doc = self._ingest([
+            {"ocr": quote, "native": f"這是合成資料 {native}" if native else ""}
+            for quote, (_, native) in zip(quotes, forms)
+        ])
         items = [self._item(quote, doc, n) for n, quote in enumerate(quotes, 1)]
         result = toolbox.check_items(items, self.home)["items"]
         self.assertEqual([row["code"] for row in result], ["number_mismatch"] * 3 + ["verbatim", "number_mismatch"])
         self.assertEqual(result[3]["numbers"], [{"text": "(5.2%)", "in_image_ocr": True, "in_text_layer": True}])
         self.assertEqual(result[4]["numbers"], [])
         self.assertTrue(result[4]["needs_human"])
+
+    def test_check_requires_numeric_quote_at_one_place_in_native_text(self):
+        quote = "本季營收成長 5%"
+        doc = self._ingest([
+            {"ocr": quote, "native": "本季營收成長 3%／本季毛利率 5%"},
+            {"ocr": quote, "native": "本季營收\n成長 5%"},
+        ])
+        report = toolbox.check_items([self._item(quote, doc, 1), self._item(quote, doc, 2)], self.home)
+        misplaced, wrapped = report["items"]
+        self.assertEqual((misplaced["ok"], misplaced["code"], misplaced["needs_human"]), (False, "number_mismatch", True))
+        self.assertEqual(misplaced["numbers"], [{"text": "5%", "in_image_ocr": True, "in_text_layer": True}])
+        self.assertEqual((wrapped["ok"], wrapped["code"], wrapped["needs_human"]), (True, "verbatim", False))
 
     def test_check_limits_scope_and_reports_citation_failures(self):
         shared = "這是一段合成共用引文"
@@ -1760,7 +1774,7 @@ class RkCheckTests(unittest.TestCase):
     def test_check_rejects_invalid_input_before_reading_home(self):
         item = self._item("測試輸入格式")
         with unittest.mock.patch.object(toolbox, "load_verified_decks", side_effect=AssertionError("read home")):
-            for items in [None, [dict(item, id="")], [dict(item, stock_code="公司")], [dict(item, page=None)],
+            for items in [None, [dict(item, id="")], [dict(item, quote=" ")], [dict(item, stock_code="公司")], [dict(item, page=None)],
                           [dict(item, page={"original_sha256": "f" * 64, "page_number": True})]]:
                 with self.subTest(items=items):
                     rc, out, err = self._json_cli(items)
@@ -1795,6 +1809,33 @@ class RkCheckTests(unittest.TestCase):
         self.assertLessEqual(toolbox.estimate_tokens(out), 2000)
         shown = sum(line.startswith(("ok｜", "- 筆記第")) for line in out.splitlines())
         self.assertIn(f"還有 {101 - shown} 筆沒列", out)
+
+    def test_markdown_accepts_page_marker_without_space_and_skips_blank_quotes(self):
+        quote = "合成筆記可核對的引文"
+        self._ingest([{"ocr": quote, "native": quote}])
+        note = self.root / "樣本筆記.md"
+        note.write_text(f"前言\n> 〔9901〕\n> {quote}〔9901第1頁〕\n> \n> 沒有代號的引文\n", encoding="utf-8")
+        rc, out, err = _run_rk(["--home", str(self.home), "check", str(note)])
+        self.assertEqual((rc, err), (0, ""))
+        self.assertIn("略過：引文是空的｜筆記第 2 行", out)
+        self.assertIn("ok｜筆記第 3 行", out)
+        self.assertIn("略過：引文是空的｜筆記第 4 行", out)
+        self.assertTrue(out.endswith("略過：沒標代號\n- 筆記第 5 行\n"))
+
+    def test_markdown_explains_missing_text_layer_tokens_and_full_quote(self):
+        quote = "本季營收成長 5%"
+        self._ingest([
+            {"ocr": quote, "native": ""},
+            {"ocr": quote, "native": "本季營收成長 3%"},
+            {"ocr": quote, "native": "本季營收成長 3%／本季毛利率 5%"},
+        ])
+        note = self.root / "樣本筆記.md"
+        note.write_text("".join(f"> {quote}〔9901 第{n}頁〕\n" for n in (1, 2, 3)), encoding="utf-8")
+        rc, out, err = _run_rk(["--home", str(self.home), "check", str(note)])
+        self.assertEqual((rc, err), (3, ""))
+        self.assertIn("要人看｜筆記第 1 行｜整頁沒有 PDF 內建文字", out)
+        self.assertIn("要人看｜筆記第 2 行｜PDF 內建文字找不到足夠次數的「5%」（少 1 次）", out)
+        self.assertIn("要人看｜筆記第 3 行｜PDF 內建文字找不到含「5%」的原句", out)
 
 
 if __name__ == "__main__":

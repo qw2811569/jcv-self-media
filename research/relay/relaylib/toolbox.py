@@ -1771,7 +1771,7 @@ def _load_pdftext_for_sha(home: Path, pdf_sha: str) -> dict | None:
 # `rk check`
 # ---------------------------------------------------------------------------
 
-_CHECK_NOTE_SOURCE = re.compile(r"\s*〔([0-9]{4,6}[A-Z]?)(?:\s+第\s*([0-9]+)\s*頁)?〕\s*\Z")
+_CHECK_NOTE_SOURCE = re.compile(r"\s*〔([0-9]{4,6}[A-Z]?)(?:\s*第\s*([0-9]+)\s*頁)?〕\s*\Z")
 _CHECK_REASONS = {
     "verbatim": "引文與內建文字核對通過",
     "quote_not_found": "找不到引文",
@@ -1780,7 +1780,6 @@ _CHECK_REASONS = {
     "quote_ambiguous": "找到多處相同引文",
     "page_unknown": "找不到指定頁碼",
     "original_missing": "原件缺失或無法驗證",
-    "number_mismatch": "PDF 內建文字缺失或字串及次數不符",
 }
 
 
@@ -1852,10 +1851,10 @@ def _load_check_corpus(home: Path, stock_codes: set[str]) -> tuple[dict, dict, s
     return companies, extracts, jsjson.fingerprint(sorted(fingerprints))
 
 
-def _check_quote_numbers(quote: str, match: dict, extracted: dict | None) -> tuple[bool, list[dict]]:
+def _check_quote_numbers(quote: str, match: dict, extracted: dict | None) -> tuple[list[dict], str | None]:
     page_number = match["page_number"]
     cached_pages = extracted["pages"] if extracted else []
-    native_text = ""
+    native_text = None
     ocr_text = match["evidence_text"] if match["text_source"] == "image_ocr" else ""
     if page_number <= len(cached_pages):
         cached = cached_pages[page_number - 1]
@@ -1865,20 +1864,27 @@ def _check_quote_numbers(quote: str, match: dict, extracted: dict | None) -> tup
 
     required = _numeric_token_counts(quote)
     from_ocr = _numeric_token_counts(ocr_text)
-    from_layer = _numeric_token_counts(native_text)
-    ok = bool(native_text.strip()) and not (required - from_layer)
+    from_layer = _numeric_token_counts(native_text or "")
     numbers = [
         {"text": token, "in_image_ocr": count <= from_ocr[token], "in_text_layer": count <= from_layer[token]}
         for token, qty in required.items()
         for count in range(1, qty + 1)
     ]
-    if not ok:
-        # 保留 PDF 內建文字多出來的字串。沒有足夠證據把它們和引用逐一配對。
-        numbers.extend(
-            {"text": token, "in_image_ocr": False, "in_text_layer": True}
-            for token in (from_layer - (from_ocr | required)).elements()
-        )
-    return ok, numbers
+    if native_text is None:
+        return numbers, "找不到可核對的 PDF 內建文字取字紀錄"
+    if not native_text.strip():
+        return numbers, "整頁沒有 PDF 內建文字"
+    missing = required - from_layer
+    if missing:
+        details = "、".join(f"「{token}」（少 {count} 次）" for token, count in missing.items())
+        return numbers, f"PDF 內建文字找不到足夠次數的{details}"
+    if required:
+        quote_compact = "".join(unicodedata.normalize("NFKC", quote).split())
+        layer_compact = "".join(unicodedata.normalize("NFKC", native_text).split())
+        if quote_compact not in layer_compact:
+            details = "、".join(f"「{token}」" for token in required)
+            return numbers, f"PDF 內建文字找不到含{details}的原句"
+    return numbers, None
 
 
 def _check_item(item, documents, blobs, verified, extracts, note_page):
@@ -1894,11 +1900,11 @@ def _check_item(item, documents, blobs, verified, extracts, note_page):
     elif note_page is not None:
         documents = [d for d in documents if any(p.get("page_number") == note_page for p in d["pages"])]
         if not documents:
-            return dict(result, code="page_unknown", page_number=note_page)
+            return dict(result, code="page_unknown", page_number=note_page), None
         latest = max(d["doc_date"] for d in documents)
         documents = [d for d in documents if d["doc_date"] == latest]
     if not documents:
-        return result
+        return result, None
 
     quote = item["quote"]
     matches = []
@@ -1911,7 +1917,7 @@ def _check_item(item, documents, blobs, verified, extracts, note_page):
             original = blobs / f"{original_sha}.pdf"
             verified[key] = deck.verify_deck_original(document, original)["ok"]
         if not verified[key]:
-            return result
+            return result, None
 
         source = {"original_sha256": original_sha, "url": document["source_url"], "doc_date": document["doc_date"]}
         pages = document["pages"]
@@ -1922,7 +1928,7 @@ def _check_item(item, documents, blobs, verified, extracts, note_page):
                 if pages:
                     pinned_source["page_text_sha256"] = pages[0]["page_text_sha256"]
             if not pages:
-                return dict(result, code="page_unknown", **pinned_source)
+                return dict(result, code="page_unknown", **pinned_source), None
             citation_deck = dict(document, pages=pages)
         else:
             needle = citations.normalize(quote)[0]
@@ -1934,11 +1940,11 @@ def _check_item(item, documents, blobs, verified, extracts, note_page):
             found = citations.find_in_deck(quote, citation_deck, page_number=page["page_number"])
             if not found["ok"]:
                 if found["code"] in {"deck_metadata_missing", "deck_page_sha256_mismatch"}:
-                    return result
+                    return result, None
                 failure_codes.add(found["code"])
                 continue
             if matches or (page_number is None and len(found["highlights"]) > 1):
-                return dict(result, code="quote_ambiguous")
+                return dict(result, code="quote_ambiguous"), None
             matches.append((found, source))
 
     if not matches:
@@ -1947,14 +1953,15 @@ def _check_item(item, documents, blobs, verified, extracts, note_page):
             code = "quote_cross_page"
         elif "quote_not_whole_line" in failure_codes:
             code = "quote_not_whole_sentence"
-        return dict(result, code=code, **pinned_source)
+        return dict(result, code=code, **pinned_source), None
 
     match, source = matches[0]
-    ok, numbers = _check_quote_numbers(quote, match, extracts.get(source["original_sha256"]))
+    numbers, number_issue = _check_quote_numbers(quote, match, extracts.get(source["original_sha256"]))
+    ok = number_issue is None
     return dict(
         result, **source, ok=ok, code="verbatim" if ok else "number_mismatch", needs_human=not ok,
         page_number=match["page_number"], page_text_sha256=match["page_text_sha256"], numbers=numbers,
-    )
+    ), number_issue
 
 
 def _check_items(items, data_dir, note_pages):
@@ -1963,45 +1970,54 @@ def _check_items(items, data_dir, note_pages):
     companies, extracts, fingerprint = _load_check_corpus(home, {item["stock_code"] for item in items})
     blobs = home / "fetch" / "blobs"
     verified = {}
-    checked = [
-        _check_item(item, companies.get(item["stock_code"], []), blobs, verified, extracts, note_pages.get(item["id"]))
-        for item in items
-    ]
+    checked, number_issues = [], []
+    for item in items:
+        row, issue = _check_item(item, companies.get(item["stock_code"], []), blobs, verified, extracts, note_pages.get(item["id"]))
+        checked.append(row)
+        number_issues.append(issue)
     ok = sum(row["ok"] for row in checked)
     return {
         "schema": SCHEMA_CHECK,
         "data_dir_fingerprint": fingerprint,
         "items": checked,
         "summary": {"ok": ok, "failed": len(checked) - ok, "needs_human": sum(row["needs_human"] for row in checked)},
-    }
+    }, number_issues
 
 
 def check_items(items, data_dir=None):
     """唯讀核對 rk-check/v1，`items` 為 rk-check-input/v1 的陣列。"""
-    return _check_items(items, data_dir, {})
+    report, _ = _check_items(items, data_dir, {})
+    return report
 
 
 def check_note(note: str, data_dir=None) -> tuple[dict, str]:
     items, note_pages, skipped = [], {}, []
+    lines = []
     for line_no, line in enumerate(note.splitlines(), 1):
         if not line.startswith("> "):
             continue
         source = _CHECK_NOTE_SOURCE.search(line, 2)
+        quote = line[2:source.start() if source else len(line)].strip()
+        if not quote:
+            lines.append((line_no, f"略過：引文是空的｜筆記第 {line_no} 行"))
+            continue
         if source is None:
             skipped.append(line_no)
             continue
-        items.append({"id": str(line_no), "stock_code": source[1], "quote": line[2:source.start()].strip()})
+        items.append({"id": str(line_no), "stock_code": source[1], "quote": quote})
         if source[2]:
-            note_pages[str(line_no)] = int(source[2])
+            try:
+                note_pages[str(line_no)] = int(source[2])
+            except ValueError:
+                raise RkError("check_input_invalid", f"筆記第 {line_no} 行的頁碼格式錯誤") from None
 
-    report = _check_items(items, data_dir, note_pages)
-    lines = []
-    for item, row in zip(items, report["items"]):
+    report, number_issues = _check_items(items, data_dir, note_pages)
+    for item, row, number_issue in zip(items, report["items"], number_issues):
         status = "ok" if row["ok"] else "要人看" if row["needs_human"] else "不符"
-        reason = _CHECK_REASONS[row["code"]]
+        reason = number_issue or _CHECK_REASONS[row["code"]]
         date, page, sha, url = (row[k] for k in ("doc_date", "page_number", "original_sha256", "url"))
         where = f"{item['stock_code']}｜{date or '—'}｜第 {page if page is not None else '—'} 頁｜{sha[:12] if sha else '—'}｜{url or '—'}"
-        lines.append(f"{status}｜筆記第 {row['id']} 行｜{reason}｜{where}")
+        lines.append((int(row["id"]), f"{status}｜筆記第 {row['id']} 行｜{reason}｜{where}"))
 
     rendered = []
     omitted = len(lines) + len(skipped)
@@ -2017,7 +2033,7 @@ def check_note(note: str, data_dir=None) -> tuple[dict, str]:
             rendered.append(line)
             omitted -= 1
 
-    append_rows(lines, skip_heading)
+    append_rows((line for _, line in sorted(lines)), skip_heading)
     if skipped:
         rendered.extend(skip_heading)
         append_rows(f"- 筆記第 {line_no} 行" for line_no in skipped)
