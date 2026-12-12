@@ -77,6 +77,7 @@ $RK_HOME/
 2. **財報整份收據（T3 已合併）**：`rk get` 直接把整份 `relay-fetch/v1` 收據傳給 `financials.extract_report`，不再自行挑單列；只有簡報收件（`deck.ingest_verified`）與 T2 `verified-manifest` 仍在 `verified-receipts/` 保留各別單列收據，以相容同日多場次分享同一份 PDF SHA-256 的情況。
 3. **檢索索引**：`rebuild_search_index` 會檢查 `search.build_index` 是否支援 `verified_manifest`（T2 已合併）：
    - 支援時採 `verified_manifest` 模式：直接把每份已驗過 PDF、4b `pdftext`、4a 單列收據與公司名稱寫進 `verified-manifest.json` 交給 `search.build_index`，並於 `rk ask` 以 `schema="v2"`（含命中頁前後相鄰頁）＋ `eligible_only=True` 檢索，再由 `search.read_page` 取回原文與 `pdf_text_layer` 核對數字。
+   - 若已驗簡報的單列收據遺失，`rk get` 會在「要你看一眼」列出 `verified_receipt_missing`，該簡報暫時排除於索引。可還原原收據後重跑，或依前述方式用新資料夾重建。
    - 若接舊版 `search` 模組（無 `verified_manifest` 參數），自動退回 `legacy_md_mirror` 模式（轉存保留原件 SHA 與網址的 `.md` 至 `decks-md/` 建索引），兩種路徑皆有離線測試驗證。
 
 ---

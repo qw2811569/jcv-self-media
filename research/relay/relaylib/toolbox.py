@@ -1046,44 +1046,6 @@ def _existing_verified_by_sha(verified_decks: list[dict]) -> dict[str, dict]:
     }
 
 
-def _row_matches_verified_deck(row: dict, deck_obj: dict) -> bool:
-    """抓取列必須與已驗簡報的公司、日期、原始網址、SHA 全部一致，才能拿來補寫收據。"""
-    return (
-        isinstance(row, dict)
-        and row.get("kind") == "deck_pdf"
-        and row.get("result_code") in ("ok", "ok_content_changed")
-        and row.get("sha256") == deck_obj.get("original_sha256")
-        and row.get("co_id") == deck_obj.get("stock_code")
-        and row.get("filename_date") == deck_obj.get("doc_date")
-        and row.get("url") == deck_obj.get("source_url")
-    )
-
-
-def _find_repair_receipt(home: Path, deck_obj: dict, current_receipt: dict) -> dict | None:
-    """從本輪收據、再從 `fetch/receipts/` 的完整收據找出當初收件的那一列；找不到就回 None（不拿別場次的列頂替）。"""
-    candidates: list[dict] = [current_receipt]
-    receipts_dir = home / "fetch" / "receipts"
-    if receipts_dir.is_dir() and not receipts_dir.is_symlink():
-        for path in sorted(receipts_dir.iterdir(), key=lambda p: p.name):
-            if path.is_symlink() or not path.is_file() or path.suffix != ".json":
-                continue
-            try:
-                data = jsjson.loads(path.read_bytes())
-            except (OSError, RelayError):
-                continue
-            if isinstance(data, dict):
-                candidates.append(data)
-    for rec in candidates:
-        for row in rec.get("rows") or ():
-            if _row_matches_verified_deck(row, deck_obj):
-                return {
-                    "schema": rec.get("schema") or current_receipt["schema"],
-                    "run_id": rec.get("run_id"),
-                    "rows": [row],
-                }
-    return None
-
-
 def _find_blob_path(home: Path, blob_rel: str) -> Path:
     path = (home / "fetch" / blob_rel).resolve()
     fetch_root = (home / "fetch").resolve()
@@ -1177,7 +1139,6 @@ def run_get(
     total_pdfs_ingested = 0
     total_financials_extracted = 0
     any_company_failed = False
-    unrepairable_reported: set[str] = set()
 
     for target in targets:
         co_id = target["stock_code"]
@@ -1322,29 +1283,11 @@ def run_get(
                     needs_human_items.append(err_item)
                     continue
 
-            # 2) 收件（4d）：相同原件 SHA 已收過且完整就不重複存（若 verified-receipts 遺失則補寫）
+            # 2) 收件（4d）：相同原件已收過且完整就不重複存。缺收據由索引列警告。
             existing_same = verified_by_sha.get(pdf_sha)
             if existing_same is not None:
                 check = deck.verify_deck_original(existing_same, pdf_path)
                 if check.get("ok") and check.get("original_intact"):
-                    rec_file = rk_home / _verified_receipt_relpath(
-                        existing_same["stock_code"], existing_same["doc_date"], pdf_sha
-                    )
-                    if not rec_file.is_file():
-                        repair_receipt = _find_repair_receipt(rk_home, existing_same, receipt)
-                        if repair_receipt is not None:
-                            write_atomic(rec_file, jsjson.pretty(repair_receipt))
-                        elif pdf_sha not in unrepairable_reported:
-                            unrepairable_reported.add(pdf_sha)
-                            err_item = {
-                                "kind": "verified_receipt_unrepairable",
-                                "stock_code": existing_same["stock_code"],
-                                "doc_date": existing_same["doc_date"],
-                                "original_sha12": pdf_sha[:12],
-                                "detail": "找不到當初收件那一列抓取收據，不拿別場次頂替；刪掉此份已驗簡報後重跑 rk get",
-                            }
-                            co_errors.append(err_item)
-                            needs_human_items.append(err_item)
                     co_pdfs_ingested += 1
                     continue
 

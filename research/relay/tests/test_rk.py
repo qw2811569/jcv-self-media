@@ -1046,13 +1046,13 @@ class RkToolboxTests(unittest.TestCase):
             self.assertEqual(crashed_data["halted_reason"], "RuntimeError")
             self.assertEqual(crashed_data["exit_code"], 2)
 
-    def test_r2_minor_receipt_repair_index_error_and_ask_edge_cases(self):
+    def test_r2_index_error_and_ask_edge_cases(self):
         self._company_map_file({"9901": "測試科"})
-        pdf1 = make_synthetic_pdf(1, "REPAIR-A")
+        pdf1 = make_synthetic_pdf(1, "INDEX-A")
         sha1 = sha256(pdf1)
         fn1 = "990120261110M001.pdf"
 
-        pdf2 = make_synthetic_pdf(1, "REPAIR-B")
+        pdf2 = make_synthetic_pdf(1, "INDEX-B")
         sha2 = sha256(pdf2)
         fn2 = "990120261111M001.pdf"
 
@@ -1088,27 +1088,7 @@ class RkToolboxTests(unittest.TestCase):
             )
             self.assertEqual(rc1, 3, err1)
 
-            # 1) 刪除 verified-receipts/*.receipt.json 後重跑 rk get，應自動補回單列收據且索引無 verified_receipt_missing
-            rec_dir = self.home / "verified-receipts"
-            deleted = list(rec_dir.glob("*.receipt.json"))
-            self.assertEqual(len(deleted), 2)
-            for p in deleted:
-                p.unlink()
-            rc2, out2, err2 = _run_rk(
-                ["--home", str(self.home), "--json", "get", "9901"],
-                fetcher_factory=ff,
-                pdftext_runner=runner,
-                pins_path=None,
-                today=FIXED_TODAY,
-                ledger_dir=self.ledger,
-                platform_name="darwin",
-            )
-            self.assertEqual(rc2, 3, out2 + err2)
-            self.assertEqual(len(list(rec_dir.glob("*.receipt.json"))), 2)
-            meta2 = json.loads((self.home / "index" / "rk-index-meta.json").read_text(encoding="utf-8"))
-            self.assertEqual(meta2["doc_count"], 2)
-
-            # 2) rebuild_search_index 失敗時，仍寫出 last_get.json 與印出要人看清單，並回 exit 2
+            # rebuild_search_index 失敗時，仍寫出 last_get.json 與印出要人看清單，並回 exit 2
             with unittest.mock.patch.object(
                 toolbox, "rebuild_search_index", side_effect=RelayError("index_failed", "simulated")
             ):
@@ -1141,7 +1121,7 @@ class RkToolboxTests(unittest.TestCase):
                 platform_name="darwin",
             )
 
-        # 3) search 回 truncated=True（且最後一筆非 none）時，rk ask 須加註並回 exit 3
+        # search 回 truncated=True（且最後一筆非 none）時，rk ask 須加註並回 exit 3
         orig_search = search.search
 
         def truncated_search(*args, **kwargs):
@@ -1161,7 +1141,7 @@ class RkToolboxTests(unittest.TestCase):
         self.assertTrue(trunc_res["search_truncated"])
         self.assertIn("上限被截斷，可能有命中頁沒列出", trunc_res["text"])
 
-        # 4) 索引有命中但對應 verified/*.json 遺失時，rk ask 須警告並回 exit 3
+        # 索引有命中但對應 verified/*.json 遺失時，rk ask 須警告並回 exit 3
         v_files = sorted((self.home / "verified").glob("9901-2026-11-10-*.json"))
         self.assertEqual(len(v_files), 1)
         v_files[0].unlink()
@@ -1285,41 +1265,28 @@ class RkReviewRound3Tests(unittest.TestCase):
         self.assertIn("run_summary_save_failed", out2)
 
     # Blocker 3
-    def test_b3_receipt_repair_needs_original_row_not_any_same_sha_row(self):
+    def test_b3_missing_verified_receipt_is_reported_without_repair(self):
         pdf = make_synthetic_pdf(1, "B3")
         sha = sha256(pdf)
         specs = {sha: [{"ocr": "轉型 7", "native": "轉型 7"}]}
         fn_orig = "990120261110M001.pdf"
         rc1, out1, err1 = self._get({fn_orig: pdf}, specs)
         self.assertEqual(rc1, 3, out1 + err1)
-        run1_receipts = set((self.home / "fetch" / "receipts").glob("*.json"))
         rec_dir = self.home / "verified-receipts"
         rec_files = list(rec_dir.glob("*.receipt.json"))
         self.assertEqual(len(rec_files), 1)
         rec_files[0].unlink()
 
-        # 第二次：同一份 PDF 換了場次（同日 M002、隔天 M001），不可拿來頂替 11/10 M001 的收據
+        # 同份 PDF 換了場次，即使舊抓檔收據仍在，也不重建遺失的簡報收據。
         later = {"990120261110M002.pdf": pdf, "990120261111M001.pdf": pdf}
         rc2, out2, err2 = self._get(later, specs)
         self.assertEqual(rc2, 3, out2 + err2)
-        repaired = json.loads(rec_files[0].read_text(encoding="utf-8"))
-        self.assertEqual(len(repaired["rows"]), 1)
-        self.assertTrue(repaired["rows"][0]["url"].endswith("/" + fn_orig), repaired["rows"][0]["url"])
-        self.assertEqual(repaired["rows"][0]["filename_date"], "2026-11-10")
-        meta = json.loads((self.home / "index" / "rk-index-meta.json").read_text(encoding="utf-8"))
-        self.assertEqual(meta["doc_count"], 1)
-        self.assertEqual(meta["warnings"], [])
-
-        # 當初那份完整收據也不在了：不補寫，列要人看
-        rec_files[0].unlink()
-        for path in run1_receipts:
-            path.unlink()
-        rc3, out3, err3 = self._get(later, specs)
-        self.assertEqual(rc3, 3, out3 + err3)
         self.assertFalse(rec_files[0].exists())
         last = json.loads((self.home / "runs" / "last_get.json").read_text(encoding="utf-8"))
-        kinds = [i.get("kind") for i in last["needs_human"]]
-        self.assertEqual(kinds.count("verified_receipt_unrepairable"), 1)
+        self.assertEqual(last["index"]["doc_count"], 0)
+        self.assertEqual(last["total_pdfs_ingested"], 0)
+        codes = [item.get("code") for item in last["needs_human"]]
+        self.assertEqual(codes.count("verified_receipt_missing"), 1)
 
     # Major 1
     def test_m1_display_name_follows_source_tier_not_load_order(self):
