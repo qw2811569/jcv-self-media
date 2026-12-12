@@ -49,6 +49,18 @@ def build_parser() -> argparse.ArgumentParser:
         help=f"約略 token 上限（預設 {toolbox.DEFAULT_BUDGET_TOKENS}）",
     )
 
+    p_find = sub.add_parser("find", help="跨公司找簡報中的關鍵詞，列出命中原文與出處")
+    p_find.add_argument("terms", nargs="+", metavar="詞", help="要找的一個或多個關鍵詞")
+    p_find.add_argument("--cutoff", help="截止日 YYYY-MM-DD（預設今天）")
+    p_find.add_argument(
+        "--budget", type=int, default=toolbox.DEFAULT_BUDGET_TOKENS,
+        help=f"約略 token 上限（預設 {toolbox.DEFAULT_BUDGET_TOKENS}）",
+    )
+    p_find.add_argument(
+        "--per-company", type=int, default=search.DEFAULT_PER_DOC_LIMIT,
+        help=f"每家公司最多列幾頁（預設 {search.DEFAULT_PER_DOC_LIMIT}）",
+    )
+
     p_num = sub.add_parser("num", help="顯示該公司合併財報小表（含期別、單位、出處）")
     p_num.add_argument("company", metavar="公司", help="公司代號或名稱")
 
@@ -119,6 +131,18 @@ def main(
             else:
                 print(res["text"], end="")
             return int(res["exit_code"])
+
+        if args.command == "find":
+            res = toolbox.run_find(
+                args.terms,
+                home=home,
+                cutoff=args.cutoff,
+                budget=args.budget,
+                per_company=args.per_company,
+                search_mod=search_mod,
+            )
+            print(jsjson.pretty(res) if args.json else res["text"], end="")
+            return res["exit_code"]
 
         if args.command == "num":
             res = toolbox.run_num(args.company, home=home, pins_path=pins_path)
