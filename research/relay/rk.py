@@ -56,6 +56,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_page.add_argument("company", metavar="公司", help="公司代號或名稱")
     p_page.add_argument("page_number", type=int, metavar="頁碼", help="1-based 頁碼")
     p_page.add_argument("--date", help="簡報日期 YYYY-MM-DD（省略時開最新一份）")
+    p_page.add_argument("--sha", help="原件 SHA 前 8 碼以上（同一天有兩份簡報時用，rk ask 頁首印的是前 12 碼）")
     p_page.add_argument("--no-open", action="store_true", help="只產生 PNG 圖片檔，不呼叫 open 開啟")
 
     sub.add_parser("status", help="顯示資料夾內公司、最新日期、索引與上次抓取結果")
@@ -128,6 +129,7 @@ def main(
                 args.page_number,
                 home=home,
                 date=args.date,
+                sha=args.sha,
                 open_image=not args.no_open,
                 platform_name=platform_name,
                 renderer=renderer,

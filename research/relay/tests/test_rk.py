@@ -1159,7 +1159,7 @@ class RkToolboxTests(unittest.TestCase):
         )
         self.assertEqual(trunc_res["exit_code"], 3)
         self.assertTrue(trunc_res["search_truncated"])
-        self.assertIn("超過上限被截斷", trunc_res["text"])
+        self.assertIn("上限被截斷，可能有命中頁沒列出", trunc_res["text"])
 
         # 4) 索引有命中但對應 verified/*.json 遺失時，rk ask 須警告並回 exit 3
         v_files = sorted((self.home / "verified").glob("9901-2026-11-10-*.json"))
@@ -1171,6 +1171,354 @@ class RkToolboxTests(unittest.TestCase):
         )
         self.assertEqual(rc_miss, 3, out_miss)
         self.assertIn("找不到對應的已驗原件 JSON", out_miss)
+
+
+
+def _search_namespace(**overrides):
+    """複製 search 模組的公開屬性成可替換的命名空間（保留 build_index 的參數簽名供模式偵測）。"""
+    import types
+
+    ns = types.SimpleNamespace(**{k: getattr(search, k) for k in dir(search) if not k.startswith("__")})
+    for key, val in overrides.items():
+        setattr(ns, key, val)
+    return ns
+
+
+class RkReviewRound3Tests(unittest.TestCase):
+    """第 3 輪審查（Codex，64669fc）各條的重現測試：修前紅、修後綠。全部用合成資料。"""
+
+    def setUp(self):
+        holder = tempfile.TemporaryDirectory()
+        self.addCleanup(holder.cleanup)
+        self.root = Path(holder.name)
+        self.home = self.root / "rk-home"
+        self.ledger = self.root / "ledger"
+        self.home.mkdir(parents=True)
+        (self.home / "company-names.json").write_text(
+            json.dumps({"9901": "測試科"}, ensure_ascii=False), encoding="utf-8"
+        )
+
+    def _get(self, pdf_by_fn: dict[str, bytes], specs: dict[str, list[dict]], *, list_fns=None, fin=True, **kwargs):
+        names = list(pdf_by_fn) if list_fns is None else list_fns
+
+        def handle(path: str):
+            parsed = urlparse.urlsplit(path)
+            if parsed.path == "/mops/web/ajax_t100sb02_1":
+                return 200, "text/html; charset=utf-8", make_conference_html("9901", "測試科", names)
+            fn = parsed.path.rsplit("/", 1)[-1]
+            if parsed.path.startswith("/nas/STR/") and fn in pdf_by_fn:
+                return 200, "application/pdf", pdf_by_fn[fn]
+            if parsed.path == "/server-java/t164sb01" and fin:
+                qs = urlparse.parse_qs(parsed.query)
+                return 200, "text/html; charset=utf-8", make_synthetic_ixbrl(
+                    code="9901", period=f"2026Q{qs['SSEASON'][0]}"
+                )
+            return 404, "text/plain", b"not found"
+
+        with FakeMopsServer(handle) as srv:
+            return _run_rk(
+                ["--home", str(self.home), "get", "9901"],
+                fetcher_factory=_make_fetcher_factory(srv, self.ledger),
+                pdftext_runner=make_pdftext_runner(specs),
+                pins_path=None,
+                today=FIXED_TODAY,
+                ledger_dir=self.ledger,
+                platform_name="darwin",
+                **kwargs,
+            )
+
+    def _one_deck(self, specs_pages: list[dict], tag: str = "R3", fn: str = "990120261110M001.pdf"):
+        pdf = make_synthetic_pdf(len(specs_pages), tag)
+        rc, out, err = self._get({fn: pdf}, {sha256(pdf): specs_pages})
+        self.assertEqual(rc, 3, out + err)
+        return pdf, sha256(pdf)
+
+    # Blocker 1
+    def test_b1_number_check_keeps_leading_decimal_unicode_minus_and_parentheses(self):
+        for ocr, native in ((".5%", "5%"), ("−200", "200"), ("(1,000)", "1,000"), ("–3.2", "3.2")):
+            self.assertTrue(toolbox.compare_page_numbers(ocr, native)["needs_human"], (ocr, native))
+        self.assertFalse(toolbox.compare_page_numbers("(1,000)", "-1,000")["needs_human"])
+        self.assertFalse(toolbox.compare_page_numbers("毛利率 .5%", "毛利率 0.5%")["needs_human"])
+
+        self._one_deck([{"ocr": "轉型 毛利率 .5% 虧損 −200 費用 (1,000)", "native": "轉型 毛利率 5% 虧損 200 費用 1,000"}])
+        rc, out, _ = _run_rk(["--home", str(self.home), "ask", "9901", "轉", "--cutoff", "2026-12-12"], pins_path=None)
+        self.assertEqual(rc, 3, out)
+        self.assertIn("圖片辨識與 PDF 內建文字數字對不上", out)
+        self.assertIn("圖片辨識：0.5%", out)
+        self.assertIn("圖片辨識：-200", out)
+        self.assertIn("圖片辨識：-1000", out)
+
+    # Blocker 2
+    def test_b2_index_oserror_keeps_run_summary_and_needs_human_list(self):
+        import errno
+
+        def failing_build(corpus_dir, index_dir=None, *, verified_manifest=None):
+            raise OSError(errno.ENOSPC, "No space left on device")
+
+        pdf = make_synthetic_pdf(1, "B2")
+        specs = {sha256(pdf): [{"ocr": "轉型 1", "native": "轉型 1"}]}
+        rc, out, err = self._get(
+            {"990120261110M001.pdf": pdf}, specs, search_mod=_search_namespace(build_index=failing_build)
+        )
+        self.assertEqual(rc, 2, out + err)
+        self.assertIn("## 要你看一眼", out)
+        self.assertIn("[法說列表] 9901", out)
+        self.assertIn("index_rebuild_failed", out)
+        last = json.loads((self.home / "runs" / "last_get.json").read_text(encoding="utf-8"))
+        self.assertEqual(last["exit_code"], 2)
+        kinds = [i.get("kind") for i in last["needs_human"]]
+        self.assertIn("conference_list", kinds)
+        self.assertIn("index_rebuild_failed", kinds)
+
+        # 摘要本身寫不進去（磁碟滿）時：CLI 仍印出要人看清單並回 2
+        real_write = toolbox.write_atomic
+
+        def write_or_enospc(path, data, *a, **kw):
+            if Path(path).name == "last_get.json":
+                raise OSError(errno.ENOSPC, "No space left on device")
+            return real_write(path, data, *a, **kw)
+
+        with unittest.mock.patch.object(toolbox, "write_atomic", side_effect=write_or_enospc):
+            rc2, out2, err2 = self._get({"990120261110M001.pdf": pdf}, specs)
+        self.assertEqual(rc2, 2, out2 + err2)
+        self.assertIn("[法說列表] 9901", out2)
+        self.assertIn("run_summary_save_failed", out2)
+
+    # Blocker 3
+    def test_b3_receipt_repair_needs_original_row_not_any_same_sha_row(self):
+        pdf = make_synthetic_pdf(1, "B3")
+        sha = sha256(pdf)
+        specs = {sha: [{"ocr": "轉型 7", "native": "轉型 7"}]}
+        fn_orig = "990120261110M001.pdf"
+        rc1, out1, err1 = self._get({fn_orig: pdf}, specs)
+        self.assertEqual(rc1, 3, out1 + err1)
+        run1_receipts = set((self.home / "fetch" / "receipts").glob("*.json"))
+        rec_dir = self.home / "verified-receipts"
+        rec_files = list(rec_dir.glob("*.receipt.json"))
+        self.assertEqual(len(rec_files), 1)
+        rec_files[0].unlink()
+
+        # 第二次：同一份 PDF 換了場次（同日 M002、隔天 M001），不可拿來頂替 11/10 M001 的收據
+        later = {"990120261110M002.pdf": pdf, "990120261111M001.pdf": pdf}
+        rc2, out2, err2 = self._get(later, specs)
+        self.assertEqual(rc2, 3, out2 + err2)
+        repaired = json.loads(rec_files[0].read_text(encoding="utf-8"))
+        self.assertEqual(len(repaired["rows"]), 1)
+        self.assertTrue(repaired["rows"][0]["url"].endswith("/" + fn_orig), repaired["rows"][0]["url"])
+        self.assertEqual(repaired["rows"][0]["filename_date"], "2026-11-10")
+        meta = json.loads((self.home / "index" / "rk-index-meta.json").read_text(encoding="utf-8"))
+        self.assertEqual(meta["doc_count"], 1)
+        self.assertEqual(meta["warnings"], [])
+
+        # 當初那份完整收據也不在了：不補寫，列要人看
+        rec_files[0].unlink()
+        for path in run1_receipts:
+            path.unlink()
+        rc3, out3, err3 = self._get(later, specs)
+        self.assertEqual(rc3, 3, out3 + err3)
+        self.assertFalse(rec_files[0].exists())
+        last = json.loads((self.home / "runs" / "last_get.json").read_text(encoding="utf-8"))
+        kinds = [i.get("kind") for i in last["needs_human"]]
+        self.assertEqual(kinds.count("verified_receipt_unrepairable"), 1)
+
+    # Major 1
+    def test_m1_display_name_follows_source_tier_not_load_order(self):
+        pins = self.root / "pins.json"
+        pins.write_text(
+            json.dumps({"directions": [{"representative": {"code": "9902", "name": "舊名"}, "pool": []}]}, ensure_ascii=False),
+            encoding="utf-8",
+        )
+        (self.home / "decks-md").mkdir()
+        (self.home / "decks-md" / "9902-新名-20261110.md").write_text("合成", encoding="utf-8")
+        registry = toolbox.load_company_registry(self.home, pins_path=pins)
+        self.assertEqual(toolbox.resolve_company("9902", registry)["company_name"], "新名")
+        self.assertEqual(toolbox.resolve_company("新名", registry)["company_name"], "新名")
+
+    # Major 2
+    def test_m2_ask_warns_when_last_verified_json_lost_and_no_financials(self):
+        self._one_deck([{"ocr": "轉型 3", "native": "轉型 3"}])
+        for path in (self.home / "verified").glob("*.json"):
+            path.unlink()
+        shutil.rmtree(self.home / "financials" / "9901")
+        rc, out, err = _run_rk(["--home", str(self.home), "ask", "9901", "轉", "--cutoff", "2026-12-12"], pins_path=None)
+        self.assertEqual(rc, 3, out + err)
+        self.assertIn("找不到對應的已驗原件 JSON", out)
+
+    # Major 3
+    def test_m3_t2_truncation_signal_is_kept(self):
+        self._one_deck(
+            [
+                {"ocr": "轉型 1", "native": "轉型 1"},
+                {"ocr": "其他 2", "native": "其他 2"},
+                {"ocr": "其他 3", "native": "其他 3"},
+            ]
+        )
+
+        def make_ns(ranking):
+            import functools
+
+            @functools.wraps(search.search)
+            def truncated(*args, **kwargs):
+                res = dict(search.search(*args, **kwargs))
+                res["truncated"] = True
+                if ranking is not None:
+                    res["ranking_version"] = ranking
+                return res
+
+            return _search_namespace(search=truncated)
+
+        known = toolbox.run_ask("9901", "轉", home=self.home, cutoff="2026-12-12", search_mod=make_ns(None), pins_path=None)
+        self.assertTrue(known["search_truncated"])
+        self.assertFalse(known["search_truncated_hits"])
+        self.assertIn("被截掉的都是沒命中關鍵字的頁", known["text"])
+
+        unknown = toolbox.run_ask(
+            "9901", "轉", home=self.home, cutoff="2026-12-12", search_mod=make_ns("other/v9"), pins_path=None
+        )
+        self.assertTrue(unknown["search_truncated_hits"])
+        self.assertEqual(unknown["exit_code"], 3)
+        self.assertIn("可能有命中頁沒列出", unknown["text"])
+
+    # Major 4
+    def test_m4_default_budget_caps_long_mismatch_list(self):
+        ocr = "轉型 " + " ".join(str(1000 + i * 7) for i in range(100))
+        native = "轉型 " + " ".join(str(50000 + i * 13) for i in range(100))
+        self._one_deck([{"ocr": ocr, "native": native}])
+        res = toolbox.run_ask("9901", "轉", home=self.home, cutoff="2026-12-12", pins_path=None)
+        self.assertLessEqual(res["estimated_tokens"], toolbox.DEFAULT_BUDGET_TOKENS, res["text"][-400:])
+        self.assertEqual(res["exit_code"], 3)
+        self.assertIn("rk page 9901 1 --date 2026-11-10", res["text"])
+        self.assertIn("組對不上的數字沒列", res["text"])
+        self.assertIn("加 --budget 看更多", res["text"].splitlines()[-1])
+
+    # Major 5
+    def test_m5_ctrl_c_does_not_leave_receipt_in_progress(self):
+        pdf_fn = "990120261110M001.pdf"
+
+        def handle(path: str):
+            if urlparse.urlsplit(path).path == "/mops/web/ajax_t100sb02_1":
+                return 200, "text/html; charset=utf-8", make_conference_html("9901", "測試科", [pdf_fn])
+            return 404, "text/plain", b"not found"
+
+        class InterruptingFetcher(toolbox.ToolboxFetcher):
+            def _fetch_one_url(self, url, **kwargs):
+                if "/nas/" in url:
+                    raise KeyboardInterrupt
+                return super()._fetch_one_url(url, **kwargs)
+
+        state = self.root / "fetch-state"
+        with FakeMopsServer(handle) as srv:
+            fetcher = InterruptingFetcher(
+                state,
+                ledger_dir=self.ledger,
+                min_interval=0.0,
+                transport=fetch.LocalTestTransport(srv.host, srv.port),
+                now_fn=lambda: FIXED_NOW,
+                sleep_fn=lambda _s: None,
+            )
+            with self.assertRaises(KeyboardInterrupt):
+                fetcher.fetch_company_bundle(
+                    "9901", years=[2026], window_start="2026-06-12", window_end="2026-12-12", periods=["2026Q3"]
+                )
+        receipts = list((state / "receipts").glob("*.json"))
+        self.assertEqual(len(receipts), 1)
+        data = json.loads(receipts[0].read_text(encoding="utf-8"))
+        self.assertEqual(data["status"], "interrupted")
+        self.assertEqual(data["halted_reason"], "KeyboardInterrupt")
+
+    # Major 6
+    def test_m6_same_day_two_decks_hint_opens_the_right_one(self):
+        pdf_a = make_synthetic_pdf(1, "M6-A")
+        pdf_b = make_synthetic_pdf(1, "M6-B")
+        sha_a, sha_b = sha256(pdf_a), sha256(pdf_b)
+        rc, out, err = self._get(
+            {"990120261110M001.pdf": pdf_a, "990120261110M002.pdf": pdf_b},
+            {
+                sha_a: [{"ocr": "轉型 11", "native": "轉型 12"}],
+                sha_b: [{"ocr": "轉型 21", "native": "轉型 22"}],
+            },
+        )
+        self.assertEqual(rc, 3, out + err)
+        _, ask_out, _ = _run_rk(["--home", str(self.home), "ask", "9901", "轉", "--cutoff", "2026-12-12"], pins_path=None)
+        self.assertIn(f"rk page 9901 1 --date 2026-11-10 --sha {sha_a[:12]}", ask_out)
+        self.assertIn(f"rk page 9901 1 --date 2026-11-10 --sha {sha_b[:12]}", ask_out)
+
+        rendered: list[Path] = []
+
+        def fake_renderer(pdf_path, page_number, out_png, *, dpi):
+            rendered.append(Path(pdf_path))
+            out_png.write_bytes(b"\x89PNG synthetic")
+
+        rc_p, out_p, err_p = _run_rk(
+            ["--home", str(self.home), "page", "9901", "1", "--date", "2026-11-10", "--sha", sha_b[:12], "--no-open"],
+            pins_path=None,
+            platform_name="darwin",
+            renderer=fake_renderer,
+        )
+        self.assertEqual(rc_p, 0, out_p + err_p)
+        self.assertIn(f"原件 SHA：{sha_b[:12]}", out_p)
+        self.assertEqual(rendered[-1].name, f"{sha_b}.pdf")
+
+        rc_amb, _, err_amb = _run_rk(
+            ["--home", str(self.home), "page", "9901", "1", "--date", "2026-11-10", "--no-open"],
+            pins_path=None,
+            platform_name="darwin",
+            renderer=fake_renderer,
+        )
+        self.assertEqual(rc_amb, 2)
+        self.assertIn("--sha", err_amb)
+
+    # Major 7
+    def test_m7_failed_rebuild_restores_manifest_so_old_index_still_works(self):
+        self._one_deck([{"ocr": "轉型 5", "native": "轉型 5"}])
+        manifest = self.home / "verified-manifest.json"
+        before = manifest.read_bytes()
+        # 讓下一輪清單內容不同（已驗簡報的公司名稱改了），再讓建庫失敗
+        vfile = next((self.home / "verified").glob("*.json"))
+        vdata = json.loads(vfile.read_text(encoding="utf-8"))
+        vdata["company_name"] = "測試科改"
+        vfile.write_text(json.dumps(vdata, ensure_ascii=False), encoding="utf-8")
+
+        def failing_build(corpus_dir, index_dir=None, *, verified_manifest=None):
+            raise OSError(28, "No space left on device")
+
+        with self.assertRaises(OSError):
+            toolbox.rebuild_search_index(self.home, search_mod=_search_namespace(build_index=failing_build))
+        self.assertEqual(manifest.read_bytes(), before)
+        res = search.search(
+            self.home / "index",
+            self.home / "decks-md",
+            stock_code="9901",
+            field="轉",
+            cutoff="2026-12-12",
+            eligible_only=True,
+            schema="v2",
+        )
+        self.assertEqual(res["status"], "ok")
+
+    # Major 8
+    def test_m8_status_reports_missing_index_and_corrupt_ledger(self):
+        self._one_deck([{"ocr": "轉型 9", "native": "轉型 9"}])
+        rc_ok, out_ok, _ = _run_rk(["--home", str(self.home), "status"], pins_path=None, ledger_dir=self.ledger)
+        self.assertEqual(rc_ok, 0, out_ok)
+
+        (self.home / "index" / search.INDEX_FILENAME).unlink()
+        rc_idx, out_idx, _ = _run_rk(["--home", str(self.home), "status"], pins_path=None, ledger_dir=self.ledger)
+        self.assertEqual(rc_idx, 2, out_idx)
+        self.assertIn("索引：遺失", out_idx)
+        self.assertIn("index_missing", out_idx)
+
+        bad_ledger = self.root / "bad-ledger"
+        bad_ledger.mkdir()
+        (bad_ledger / f"{taipei_now().date().isoformat()}.json").write_text("{not json", encoding="utf-8")
+        rc_led, out_led, _ = _run_rk(["--home", str(self.home), "status"], pins_path=None, ledger_dir=bad_ledger)
+        self.assertEqual(rc_led, 2, out_led)
+        self.assertIn("fetch_ledger_corrupt", out_led)
+
+    # Minor 1
+    def test_minor1_docs_say_back_up_company_names_before_deleting_home(self):
+        doc = (AREA / "docs" / "rk.md").read_text(encoding="utf-8")
+        self.assertIn("刪整個資料夾前先備份 `company-names.json`", doc)
 
 
 if __name__ == "__main__":

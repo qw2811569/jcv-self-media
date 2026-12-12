@@ -69,9 +69,19 @@ _SUSPECT_PAGE_MARKER_RE = re.compile(
     re.M,
 )
 
+# 會改變數值的記號全部保留：前導小數點（.5）、Unicode 負號（−、–）與會計括號（(1,000) 視同 -1000）。
 _NUMBER_TOKEN_RE = re.compile(
-    r"(?<![A-Za-z0-9_])[+-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?%?(?![A-Za-z0-9_])"
+    r"(?<![A-Za-z0-9_.])"
+    r"(?P<paren>\()?"
+    r"(?P<sign>[+\-\u2212\u2013])?"
+    r"(?P<num>(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?|\.\d+)"
+    r"(?(paren)\))"
+    r"(?P<pct>%)?"
+    r"(?![A-Za-z0-9_])"
 )
+_MINUS_SIGNS = ("-", "\u2212", "\u2013")
+# T2 v2 排序固定為「命中頁→相鄰頁→未命中頁」的版本；只有認得的版本才能推論截斷只截到未命中頁。
+_KNOWN_V2_RANKING = "keyword-neighbor-none/v1"
 _CJK_TOKEN_CHAR_RE = re.compile(
     r"[\u3000-\u303f\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uff00-\uffef]"
 )
@@ -301,6 +311,13 @@ def recent_two_quarters(today: dt.date) -> list[str]:
 # 公司名稱 <-> 代號對照表（只收明確對照；不到或重複就停，不猜）
 # ---------------------------------------------------------------------------
 
+def _source_rank(source: str) -> int:
+    for rank, tier_sources in enumerate(_SOURCE_TIERS):
+        if source in tier_sources:
+            return rank
+    return len(_SOURCE_TIERS)
+
+
 def _upsert_company_entry(
     entries: dict[str, dict],
     code: str,
@@ -315,14 +332,27 @@ def _upsert_company_entry(
         raise RkError("company_map_invalid", f"bad_code:{code}")
     slot = entries.setdefault(
         code,
-        {"stock_code": code, "name": None, "aliases": [], "source_aliases": {}, "company_type": None, "sources": []},
+        {
+            "stock_code": code,
+            "name": None,
+            "name_rank": None,
+            "aliases": [],
+            "source_aliases": {},
+            "company_type": None,
+            "sources": [],
+        },
     )
     src_bucket = slot.setdefault("source_aliases", {}).setdefault(source, [])
+    rank = _source_rank(source)
+    cur_rank = slot.get("name_rank")
+    # 顯示名稱照來源層級挑（與名稱比對同一套優先序），不受載入先後影響
+    takes_name = cur_rank is None or rank < cur_rank or (rank == cur_rank and overwrite_name)
     if name is not None:
         cleaned = name.strip()
         if cleaned:
-            if slot["name"] is None or overwrite_name:
+            if slot["name"] is None or takes_name:
                 slot["name"] = cleaned
+                slot["name_rank"] = rank
             if cleaned not in slot["aliases"]:
                 slot["aliases"].append(cleaned)
             if cleaned not in src_bucket:
@@ -337,7 +367,7 @@ def _upsert_company_entry(
     if company_type is not None:
         if company_type not in financials.COMPANY_TYPES:
             raise RkError("company_map_invalid", f"bad_company_type:{company_type}")
-        if slot["company_type"] is None or overwrite_name:
+        if slot["company_type"] is None or takes_name:
             slot["company_type"] = company_type
     if source not in slot["sources"]:
         slot["sources"].append(source)
@@ -753,9 +783,9 @@ class ToolboxFetcher(fetch.Fetcher):
                 "out_of_window_pdfs": out_of_window_pdfs,
                 "unfinished": unfinished,
             }
-        except Exception as exc:  # noqa: BLE001
+        except BaseException as exc:  # noqa: BLE001 - 含 Ctrl-C（KeyboardInterrupt），收據不可停在 in_progress
             if receipt.get("status") == "in_progress":
-                receipt["status"] = "crashed"
+                receipt["status"] = "interrupted" if isinstance(exc, KeyboardInterrupt) else "crashed"
                 receipt["exit_code"] = fetch.EXIT_ERROR
                 receipt["halted_reason"] = exc.code if isinstance(exc, RelayError) else type(exc).__name__
                 receipt["finished_at"] = self._now_iso()
@@ -921,12 +951,24 @@ def rebuild_search_index(home: Path, *, search_mod=search) -> dict:
             "schema": getattr(search_mod, "VERIFIED_MANIFEST_SCHEMA", "relay-verified-manifest/v1"),
             "entries": manifest_entries,
         }
+        if manifest_path.is_symlink():
+            raise RkError("state_symlink", manifest_path.name)
+        # 建新索引失敗時要把舊清單換回去，否則舊 SQLite 會因清單指紋改變而整個不能查
+        old_manifest = manifest_path.read_bytes() if manifest_path.is_file() else None
         write_atomic(manifest_path, jsjson.pretty(manifest_payload))
-        built = search_mod.build_index(
-            dirs["decks_md"],
-            index_dir=dirs["index"],
-            verified_manifest=manifest_path,
-        )
+        try:
+            built = search_mod.build_index(
+                dirs["decks_md"],
+                index_dir=dirs["index"],
+                verified_manifest=manifest_path,
+            )
+        except BaseException:
+            with contextlib.suppress(OSError, RelayError):
+                if old_manifest is None:
+                    manifest_path.unlink()
+                else:
+                    write_atomic(manifest_path, old_manifest)
+            raise
         for rej in (built.get("verified_intake") or {}).get("rejected") or ():
             warnings.append({"code": "verified_index_rejected", **rej})
     elif verified_mode == "verified_list":
@@ -1002,6 +1044,44 @@ def _existing_verified_by_sha(verified_decks: list[dict]) -> dict[str, dict]:
         for d in verified_decks
         if isinstance(d.get("original_sha256"), str)
     }
+
+
+def _row_matches_verified_deck(row: dict, deck_obj: dict) -> bool:
+    """抓取列必須與已驗簡報的公司、日期、原始網址、SHA 全部一致，才能拿來補寫收據。"""
+    return (
+        isinstance(row, dict)
+        and row.get("kind") == "deck_pdf"
+        and row.get("result_code") in ("ok", "ok_content_changed")
+        and row.get("sha256") == deck_obj.get("original_sha256")
+        and row.get("co_id") == deck_obj.get("stock_code")
+        and row.get("filename_date") == deck_obj.get("doc_date")
+        and row.get("url") == deck_obj.get("source_url")
+    )
+
+
+def _find_repair_receipt(home: Path, deck_obj: dict, current_receipt: dict) -> dict | None:
+    """從本輪收據、再從 `fetch/receipts/` 的完整收據找出當初收件的那一列；找不到就回 None（不拿別場次的列頂替）。"""
+    candidates: list[dict] = [current_receipt]
+    receipts_dir = home / "fetch" / "receipts"
+    if receipts_dir.is_dir() and not receipts_dir.is_symlink():
+        for path in sorted(receipts_dir.iterdir(), key=lambda p: p.name):
+            if path.is_symlink() or not path.is_file() or path.suffix != ".json":
+                continue
+            try:
+                data = jsjson.loads(path.read_bytes())
+            except (OSError, RelayError):
+                continue
+            if isinstance(data, dict):
+                candidates.append(data)
+    for rec in candidates:
+        for row in rec.get("rows") or ():
+            if _row_matches_verified_deck(row, deck_obj):
+                return {
+                    "schema": rec.get("schema") or current_receipt["schema"],
+                    "run_id": rec.get("run_id"),
+                    "rows": [row],
+                }
+    return None
 
 
 def _find_blob_path(home: Path, blob_rel: str) -> Path:
@@ -1097,6 +1177,7 @@ def run_get(
     total_pdfs_ingested = 0
     total_financials_extracted = 0
     any_company_failed = False
+    unrepairable_reported: set[str] = set()
 
     for target in targets:
         co_id = target["stock_code"]
@@ -1250,12 +1331,20 @@ def run_get(
                         existing_same["stock_code"], existing_same["doc_date"], pdf_sha
                     )
                     if not rec_file.is_file():
-                        repair_receipt = {
-                            "schema": receipt["schema"],
-                            "run_id": receipt.get("run_id"),
-                            "rows": [row],
-                        }
-                        write_atomic(rec_file, jsjson.pretty(repair_receipt))
+                        repair_receipt = _find_repair_receipt(rk_home, existing_same, receipt)
+                        if repair_receipt is not None:
+                            write_atomic(rec_file, jsjson.pretty(repair_receipt))
+                        elif pdf_sha not in unrepairable_reported:
+                            unrepairable_reported.add(pdf_sha)
+                            err_item = {
+                                "kind": "verified_receipt_unrepairable",
+                                "stock_code": existing_same["stock_code"],
+                                "doc_date": existing_same["doc_date"],
+                                "original_sha12": pdf_sha[:12],
+                                "detail": "找不到當初收件那一列抓取收據，不拿別場次頂替；刪掉此份已驗簡報後重跑 rk get",
+                            }
+                            co_errors.append(err_item)
+                            needs_human_items.append(err_item)
                     co_pdfs_ingested += 1
                     continue
 
@@ -1393,9 +1482,14 @@ def run_get(
         index_res = rebuild_search_index(rk_home, search_mod=search_mod)
         for warn in index_res["warnings"]:
             needs_human_items.append({"kind": "index_warning", **warn})
-    except RelayError as err:
+    except Exception as err:  # noqa: BLE001 - 磁碟滿（OSError）等任何建索引失敗都要保住本輪摘要與要人看清單
         index_error = True
-        needs_human_items.append({"kind": "index_rebuild_failed", "code": err.code, "detail": err.detail})
+        if isinstance(err, RelayError):
+            err_code, err_detail = err.code, err.detail
+        else:
+            err_code = type(err).__name__
+            err_detail = os.strerror(err.errno) if isinstance(err, OSError) and err.errno else ""
+        needs_human_items.append({"kind": "index_rebuild_failed", "code": err_code, "detail": err_detail})
         index_res = {
             "meta": {"mode": "error", "index_sha256": None, "doc_count": 0, "page_count": 0},
             "warnings": [],
@@ -1435,7 +1529,14 @@ def run_get(
         "needs_human": needs_human_items,
         "unfinished": unfinished_items,
     }
-    write_atomic(dirs["runs"] / "last_get.json", jsjson.pretty(summary))
+    try:
+        write_atomic(dirs["runs"] / "last_get.json", jsjson.pretty(summary))
+    except (OSError, RelayError) as err:
+        # 摘要存不進去時仍回傳給 CLI 印出要人看清單，結束碼改為資料錯誤
+        err_code = err.code if isinstance(err, RelayError) else type(err).__name__
+        summary["needs_human"].append({"kind": "run_summary_save_failed", "code": err_code})
+        summary["exit_code"] = EXIT_ERROR if halted_exit_code is None else halted_exit_code
+        summary["summary_saved"] = False
     return summary
 
 
@@ -1443,17 +1544,18 @@ def run_get(
 # 數字核對與 token 估算
 # ---------------------------------------------------------------------------
 
-def _canonicalize_number_token(token: str) -> str:
-    s = unicodedata.normalize("NFKC", token).strip()
-    if s.startswith("+"):
-        s = s[1:]
-    # 只去掉千分位逗號；小數點 `.`、負號 `-` 與百分比 `%` 嚴格保留（4.476 != 4,476）
-    return s.replace(",", "")
+def _canonicalize_number_match(m: re.Match) -> str:
+    # 只去掉千分位逗號；小數點 `.`、負號與百分比 `%` 嚴格保留（4.476 != 4,476、.5 != 5、−200 != 200）
+    num = m.group("num").replace(",", "")
+    if num.startswith("."):
+        num = "0" + num
+    negative = bool(m.group("paren")) or (m.group("sign") in _MINUS_SIGNS)
+    return ("-" if negative else "") + num + (m.group("pct") or "")
 
 
 def extract_number_tokens(text: str) -> list[str]:
     norm = unicodedata.normalize("NFKC", text)
-    return [_canonicalize_number_token(m.group(0)) for m in _NUMBER_TOKEN_RE.finditer(norm)]
+    return [_canonicalize_number_match(m) for m in _NUMBER_TOKEN_RE.finditer(norm)]
 
 
 def _pair_mismatches(ocr_counter: Counter, tl_counter: Counter) -> list[dict]:
@@ -1731,11 +1833,13 @@ def _build_page_footer_lines(
     page_num: int,
     doc_date: str,
     check_res: dict,
+    orig_sha: str = "",
 ) -> list[str]:
     if not check_res.get("needs_human"):
         return []
     reason = check_res.get("reason")
-    cmd_hint = f"rk page {co_id} {page_num} --date {doc_date}"
+    # 帶 --sha：同一天有兩份簡報時，這行指令仍能直接開對那一份
+    cmd_hint = f"rk page {co_id} {page_num} --date {doc_date}" + (f" --sha {orig_sha[:12]}" if orig_sha else "")
     if reason == "no_text_layer":
         return [
             f"[要人看，用 `{cmd_hint}` 看原頁] 整頁沒有 PDF 內建文字，圖片辨識數字不可直接引用（HA 12/12 裁示）。"
@@ -1794,7 +1898,13 @@ def run_ask(
     ]
     consolidated = load_company_financials(rk_home, co_id, cutoff=eff_cutoff)
 
-    if not visible_decks and not consolidated:
+    # 已驗簡報 JSON 遺失但索引仍記得這家公司截止日前的簡報時，不可直接回「沒資料」：照樣檢索並警告遺失頁數。
+    indexed_visible = [
+        v
+        for v in (index_meta.get("verified_index") or {}).values()
+        if isinstance(v, dict) and v.get("stock_code") == co_id and str(v.get("doc_date") or "") <= eff_cutoff
+    ]
+    if not visible_decks and not consolidated and not indexed_visible:
         raise RkError(
             "no_data_for_company",
             f"截止日 {eff_cutoff} 前找不到 {co_id} {co_name}".strip(),
@@ -1822,8 +1932,12 @@ def run_ask(
 
     search_res = search_mod.search(rk_home / "index", corpus_arg, **search_kwargs)
     raw_hits = search_res.get("results") or []
-    search_truncated = bool(search_res.get("truncated")) and (
-        not raw_hits or raw_hits[-1].get("match_type") != "none"
+    # 保留 T2 的截斷訊號本身；只有在 T2 已知排序（命中頁→相鄰頁→未命中頁）下、且被截掉的只可能是未命中頁時，
+    # 才判定「已知命中頁都列到了」。排序版本不認得或最後一筆不是未命中頁，一律當作可能漏掉命中頁。
+    search_truncated = bool(search_res.get("truncated"))
+    known_ranking = search_res.get("ranking_version") == _KNOWN_V2_RANKING
+    search_truncated_hits = search_truncated and not (
+        known_ranking and raw_hits and raw_hits[-1].get("match_type") == "none"
     )
     if mode == "verified_manifest" and search_kwargs.get("schema") == "v2":
         if search_res.get("status") != "ok":
@@ -1899,7 +2013,7 @@ def run_ask(
             f"## {co_id} {v_deck['company_name']}｜{v_deck['doc_date']}｜"
             f"第 {pnum} 頁｜原件 SHA：{orig_sha[:12]}｜{v_deck['source_url']}"
         )
-        footer_lines = _build_page_footer_lines(co_id, pnum, v_deck["doc_date"], check_res)
+        footer_lines = _build_page_footer_lines(co_id, pnum, v_deck["doc_date"], check_res, orig_sha)
         page_blocks.append(
             {
                 "doc_id": v_doc_id,
@@ -1916,44 +2030,25 @@ def run_ask(
         )
 
     extra_warnings: list[str] = []
-    if search_truncated:
-        extra_warnings.append("（注意：檢索命中頁數超過上限被截斷，仍有未列出之命中頁，請縮小查詢條件或直接核對原件）")
+    if search_truncated_hits:
+        extra_warnings.append(
+            f"（注意：檢索結果超過 {search_kwargs['limit']} 頁上限被截斷，可能有命中頁沒列出，請縮短截止日範圍或直接核對原件）"
+        )
+    elif search_truncated:
+        extra_warnings.append(
+            f"（注意：檢索結果超過 {search_kwargs['limit']} 頁上限被截斷；被截掉的都是沒命中關鍵字的頁，命中頁與相鄰頁都已排進來）"
+        )
     if missing_verified_pages > 0:
         extra_warnings.append(f"（注意：索引中有 {missing_verified_pages} 頁找不到對應的已驗原件 JSON，請重跑 rk get 重建索引）")
 
-    # 依預算組合一頁包
-    preamble = f"{header_line}\n\n{fin_section}"
-    if not page_blocks:
-        no_hit_msg = (
-            "## 相關簡報頁\n（無符合此格子的簡報頁）"
-            if visible_decks
-            else "## 相關簡報頁\n（截止日前無已收簡報）"
-        )
-        no_hit_parts = [preamble, no_hit_msg] + extra_warnings
-        full_text = "\n\n".join(no_hit_parts) + "\n"
-        nh_empty = fin_needs_human or search_truncated or (missing_verified_pages > 0)
-        return {
-            "stock_code": co_id,
-            "company_name": co_name,
-            "field": field,
-            "cutoff": eff_cutoff,
-            "budget": budget,
-            "estimated_tokens": estimate_tokens(full_text),
-            "char_count": len(full_text),
-            "pages_included": 0,
-            "pages_omitted": 0,
-            "truncated": False,
-            "search_truncated": search_truncated,
-            "missing_verified_pages": missing_verified_pages,
-            "needs_human_pages": 0,
-            "needs_human": nh_empty,
-            "exit_code": EXIT_NEEDS_HUMAN if nh_empty else EXIT_OK,
-            "text": full_text,
-        }
+    # 依預算組合一頁包：首行、財報段、每頁出處行與 rk page 提示、末尾警告與省略數量全部計入預算。
+    def join_parts(parts: list[str]) -> str:
+        return "\n\n".join(p for p in parts if p) + "\n"
 
-    included_texts: list[str] = []
-    included_blocks: list[dict] = []
-    truncated_single = False
+    def _omitted_notice(count: int, nh_count: int) -> str:
+        if nh_count > 0:
+            return f"還有 {count} 頁沒列（其中 {nh_count} 頁數字待核或無內建文字，要人看），加 --budget 看更多"
+        return f"還有 {count} 頁沒列，加 --budget 看更多"
 
     def format_block(blk: dict, body_text: str | None = None) -> str:
         parts = [blk["header"]]
@@ -1964,38 +2059,103 @@ def run_ask(
             parts.extend(blk["footer_lines"])
         return "\n".join(parts)
 
-    def _omitted_notice(count: int, nh_count: int) -> str:
-        if nh_count > 0:
-            return f"還有 {count} 頁沒列（其中 {nh_count} 頁數字待核或無內建文字，要人看），加 --budget 看更多"
-        return f"還有 {count} 頁沒列，加 --budget 看更多"
+    def compact_block(blk: dict, avail_tokens: int) -> str:
+        """預算不夠放整頁時：先保頁首、rk page 提示與省略數量，再依剩餘預算列差異，最後才放內文。"""
+        hint = blk["footer_lines"][:1]
+        pairs = blk["footer_lines"][1:]
+        trunc_mark = "...（已截斷）"
 
-    # 先預留最後截斷提示行的估算空間
+        def pairs_note(left: int) -> list[str]:
+            return [f"（還有 {left} 組對不上的數字沒列，用 rk page 看原頁）"] if left else []
+
+        def render(body: str, shown: list[str]) -> str:
+            return "\n".join([blk["header"], body] + hint + shown + pairs_note(len(pairs) - len(shown)))
+
+        shown: list[str] = []
+        for line in pairs:
+            if estimate_tokens(render(trunc_mark, shown + [line])) > avail_tokens:
+                break
+            shown.append(line)
+        body_avail = max(0, avail_tokens - estimate_tokens(render(trunc_mark, shown)))
+        clipped = _truncate_text_to_token_budget(blk["body"], body_avail)
+        return render(f"{clipped}\n{trunc_mark}" if clipped else trunc_mark, shown)
+
+    def fit_fin_section(avail_tokens: int) -> str:
+        if estimate_tokens(fin_section) <= avail_tokens:
+            return fin_section
+        title = "## 最近兩季合併財報數字"
+        kept: list[str] = []
+        for idx, line in enumerate(fin_lines):
+            note = f"（財報還有 {len(fin_lines) - idx - 1} 行沒列，用 `rk num {co_id}` 看全部）"
+            if estimate_tokens("\n".join([title] + kept + [line, note])) > avail_tokens:
+                break
+            kept.append(line)
+        note = f"（財報還有 {len(fin_lines) - len(kept)} 行沒列，用 `rk num {co_id}` 看全部）"
+        return "\n".join([title] + kept + [note])
+
+    if not page_blocks:
+        no_hit_msg = (
+            "## 相關簡報頁\n（無符合此格子的簡報頁）"
+            if visible_decks
+            else "## 相關簡報頁\n（截止日前無已收簡報）"
+        )
+        reserve = estimate_tokens(join_parts([header_line, no_hit_msg] + extra_warnings))
+        fin_part = fit_fin_section(max(0, budget - reserve))
+        full_text = join_parts([header_line, fin_part, no_hit_msg] + extra_warnings)
+        nh_empty = fin_needs_human or search_truncated_hits or (missing_verified_pages > 0)
+        return {
+            "stock_code": co_id,
+            "company_name": co_name,
+            "field": field,
+            "cutoff": eff_cutoff,
+            "budget": budget,
+            "estimated_tokens": estimate_tokens(full_text),
+            "char_count": len(full_text),
+            "pages_included": 0,
+            "pages_omitted": 0,
+            "truncated": fin_part != fin_section,
+            "search_truncated": search_truncated,
+            "search_truncated_hits": search_truncated_hits,
+            "missing_verified_pages": missing_verified_pages,
+            "needs_human_pages": 0,
+            "needs_human": nh_empty,
+            "exit_code": EXIT_NEEDS_HUMAN if nh_empty else EXIT_OK,
+            "text": full_text,
+        }
+
+    # 財報段的上限：先替第一頁的最小骨架（頁首＋提示＋省略說明）與末尾警告留位置
+    first_blk = page_blocks[0]
+    first_skeleton = compact_block(first_blk, 0)
+    worst_notice = _omitted_notice(len(page_blocks), sum(1 for b in page_blocks if b["needs_human"]))
+    reserve = estimate_tokens(join_parts([header_line, first_skeleton] + extra_warnings + [worst_notice]))
+    fin_part = fit_fin_section(max(0, budget - reserve))
+    fin_clipped = fin_part != fin_section
+    preamble_parts = [header_line, fin_part]
+
+    included_texts: list[str] = []
+    included_blocks: list[dict] = []
+    truncated_single = False
+
     for idx, blk in enumerate(page_blocks):
         block_text = format_block(blk)
         remaining_after = len(page_blocks) - (idx + 1)
         rem_nh = sum(1 for b in page_blocks[idx + 1:] if b["needs_human"])
-        cand_parts = [preamble] + included_texts + [block_text]
-        if remaining_after > 0:
-            cand_parts.append(_omitted_notice(remaining_after, rem_nh))
-        cand_text = "\n\n".join(cand_parts) + "\n"
+        tail = [_omitted_notice(remaining_after, rem_nh)] if remaining_after > 0 else []
+        cand_text = join_parts(preamble_parts + included_texts + [block_text] + extra_warnings + tail)
         if estimate_tokens(cand_text) <= budget:
             included_texts.append(block_text)
             included_blocks.append(blk)
         else:
             if not included_texts:
-                # 連第 1 頁都超過預算時，保留檔頭與要人看標記並截斷內文，仍不無聲丟失第一頁
+                # 連第 1 頁都超過預算時，保留頁首、要人看提示與省略數量，差異清單與內文依剩餘預算截斷
                 trunc_notice = (
                     _omitted_notice(remaining_after, rem_nh)
                     if remaining_after > 0
                     else "還有 0 頁沒列（本頁已截斷），加 --budget 看更多"
                 )
-                overhead = "\n\n".join(
-                    [preamble, format_block(blk, "...（已截斷）"), trunc_notice]
-                ) + "\n"
-                avail_tokens = max(0, budget - estimate_tokens(overhead))
-                clipped = _truncate_text_to_token_budget(blk["body"], avail_tokens)
-                body_clipped = f"{clipped}\n...（已截斷）" if clipped else "...（已截斷）"
-                included_texts.append(format_block(blk, body_clipped))
+                overhead = join_parts(preamble_parts + extra_warnings + [trunc_notice])
+                avail_tokens = max(0, budget - estimate_tokens(overhead) - 1)
+                included_texts.append(compact_block(blk, avail_tokens))
                 included_blocks.append(blk)
                 truncated_single = True
             break
@@ -2003,16 +2163,16 @@ def run_ask(
     omitted_blocks = page_blocks[len(included_blocks):]
     omitted_nh = sum(1 for b in omitted_blocks if b["needs_human"])
     pages_omitted = len(omitted_blocks)
-    final_parts = [preamble] + included_texts + extra_warnings
+    final_parts = preamble_parts + included_texts + extra_warnings
     if pages_omitted > 0:
         final_parts.append(_omitted_notice(pages_omitted, omitted_nh))
     elif truncated_single:
         final_parts.append("還有 0 頁沒列（本頁已截斷），加 --budget 看更多")
 
-    full_text = "\n\n".join(final_parts) + "\n"
+    full_text = join_parts(final_parts)
     nh_pages_included = sum(1 for b in included_blocks if b["needs_human"])
     nh_pages_total = sum(1 for b in page_blocks if b["needs_human"])
-    needs_human = fin_needs_human or (nh_pages_total > 0) or search_truncated or (missing_verified_pages > 0)
+    needs_human = fin_needs_human or (nh_pages_total > 0) or search_truncated_hits or (missing_verified_pages > 0)
     return {
         "stock_code": co_id,
         "company_name": co_name,
@@ -2023,8 +2183,9 @@ def run_ask(
         "char_count": len(full_text),
         "pages_included": len(included_blocks),
         "pages_omitted": pages_omitted,
-        "truncated": pages_omitted > 0 or truncated_single,
+        "truncated": pages_omitted > 0 or truncated_single or fin_clipped,
         "search_truncated": search_truncated,
+        "search_truncated_hits": search_truncated_hits,
         "missing_verified_pages": missing_verified_pages,
         "needs_human_pages": nh_pages_total,
         "needs_human_pages_included": nh_pages_included,
@@ -2106,6 +2267,7 @@ def run_page(
     *,
     home: str | Path | None = None,
     date: str | None = None,
+    sha: str | None = None,
     open_image: bool = True,
     dpi: int = DEFAULT_PAGE_DPI,
     platform_name: str | None = None,
@@ -2120,6 +2282,10 @@ def run_page(
         raise RkError("page_number_invalid", str(page_number))
     if date is not None and not is_iso_date(date):
         raise RkError("date_invalid", str(date))
+    if sha is not None:
+        sha = sha.strip().lower()
+        if not re.fullmatch(r"[0-9a-f]{8,64}", sha):
+            raise RkError("sha_invalid", "請給原件 SHA 前 8～64 碼（rk ask 頁首印的是前 12 碼）")
 
     rk_home = resolve_rk_home(home)
     dirs = ensure_rk_layout(rk_home)
@@ -2131,7 +2297,13 @@ def run_page(
     if not verified_all:
         raise RkError("no_deck_for_company", co_id)
 
-    if date is not None:
+    if sha is not None:
+        matched = [d for d in verified_all if d["original_sha256"].startswith(sha)]
+        if date is not None:
+            matched = [d for d in matched if d.get("doc_date") == date]
+        if not matched:
+            raise RkError("deck_not_found_for_sha", f"{co_id}:{sha}")
+    elif date is not None:
         matched = [d for d in verified_all if d.get("doc_date") == date]
         if not matched:
             raise RkError("deck_not_found_for_date", f"{co_id}:{date}")
@@ -2148,7 +2320,11 @@ def run_page(
             }
             for d in matched
         ]
-        raise RkError("multiple_decks_on_date", f"{co_id}:{matched[0]['doc_date']}", candidates=cands)
+        raise RkError(
+            "multiple_decks_on_date",
+            f"{co_id}:{matched[0]['doc_date']}（加 --sha <原件 SHA 前 12 碼> 指定哪一份）",
+            candidates=cands,
+        )
 
     deck_obj = matched[0]
     if page_number > int(deck_obj["page_count"]):
@@ -2266,13 +2442,27 @@ def run_status(
     if meta_path.is_file():
         index_meta = _read_json_safe(meta_path, "index_meta_invalid")
 
+    problems: list[dict] = []
+    index_file_present = None
+    if index_meta:
+        index_file = rk_home / "index" / search.INDEX_FILENAME
+        index_file_present = index_file.is_file() and not index_file.is_symlink()
+        if not index_file_present:
+            problems.append(
+                {"code": "index_missing", "detail": f"索引檔 {search.INDEX_FILENAME} 不在，rk ask 查不到；重跑 rk get 重建"}
+            )
+
     eff_ledger_dir = Path(ledger_dir) if ledger_dir is not None else fetch.default_ledger_dir()
     ledger_snap = None
-    if eff_ledger_dir.exists() and not eff_ledger_dir.is_symlink():
-        with contextlib.suppress(RelayError):
+    if eff_ledger_dir.is_symlink():
+        problems.append({"code": "state_symlink", "detail": "MOPS 帳本目錄是 symlink"})
+    elif eff_ledger_dir.exists():
+        try:
             ledger_snap = fetch.FetchLedger(
                 eff_ledger_dir, taipei_now().date().isoformat()
             ).snapshot()
+        except RelayError as err:
+            problems.append({"code": err.code, "detail": "MOPS 請求帳本讀不出來，rk get 會被擋；要人看"})
 
     return {
         "rk_home": str(rk_home),
@@ -2285,13 +2475,15 @@ def run_status(
                 "index_sha256": index_meta.get("index_sha256"),
                 "doc_count": index_meta.get("doc_count"),
                 "page_count": index_meta.get("page_count"),
+                "index_file_present": index_file_present,
             }
             if index_meta
             else None
         ),
         "last_get": last_get,
         "ledger": ledger_snap,
-        "exit_code": EXIT_OK,
+        "problems": problems,
+        "exit_code": EXIT_ERROR if problems else EXIT_OK,
     }
 
 
@@ -2372,9 +2564,12 @@ def format_status_report(status: dict) -> str:
 
     if status["index"]:
         idx = status["index"]
-        lines.append(
-            f"\n索引：{idx['mode']}｜{idx['doc_count']} 份 / {idx['page_count']} 頁｜SHA：{(idx.get('index_sha256') or 'none')[:12]}"
-        )
+        if idx.get("index_file_present") is False:
+            lines.append(f"\n索引：遺失（紀錄寫 {idx['doc_count']} 份 / {idx['page_count']} 頁，但索引檔不在）")
+        else:
+            lines.append(
+                f"\n索引：{idx['mode']}｜{idx['doc_count']} 份 / {idx['page_count']} 頁｜SHA：{(idx.get('index_sha256') or 'none')[:12]}"
+            )
     if status["last_get"]:
         lg = status["last_get"]
         lines.append(
@@ -2387,6 +2582,11 @@ def format_status_report(status: dict) -> str:
         blk = led.get("blocked")
         blk_note = f"｜冷卻中：{blk.get('reason')}" if blk else ""
         lines.append(f"今日 MOPS 帳本（{led['date']}）：已用 {led['count']} 次{blk_note}")
+    if status.get("problems"):
+        lines.append("")
+        lines.append("## 資料錯誤（要人看）")
+        for prob in status["problems"]:
+            lines.append(f"- {prob['code']}：{prob['detail']}")
     return "\n".join(lines) + "\n"
 
 
