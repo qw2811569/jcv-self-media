@@ -318,13 +318,13 @@ class RkToolboxTests(unittest.TestCase):
         fin_q3 = make_synthetic_ixbrl(
             code="9901", period="2026Q3", revenue="10,000,000", operating_profit="1,500,000", net_profit_parent="1,200,000", basic_eps="3.00"
         )
-        conf_html = make_conference_html("9901", "測試科", [fn1, "990120260110M001.pdf"])
+        conf_html = make_conference_html("9901", "測試科", [fn1, "990120261110M002.pdf", "990120260110M001.pdf"])
 
         def handle(path: str):
             parsed = urlparse.urlsplit(path)
             if parsed.path == "/mops/web/ajax_t100sb02_1":
                 return 200, "text/html; charset=utf-8", conf_html
-            if parsed.path == f"/nas/STR/{fn1}":
+            if parsed.path in (f"/nas/STR/{fn1}", "/nas/STR/990120261110M002.pdf"):
                 return 200, "application/pdf", pdf1
             if parsed.path == "/server-java/t164sb01":
                 qs = urlparse.parse_qs(parsed.query)

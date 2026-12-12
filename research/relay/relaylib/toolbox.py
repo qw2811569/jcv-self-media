@@ -1148,10 +1148,15 @@ def run_get(
                 needs_human_items.append(err_item)
                 continue
 
+            single_deck_receipt = {
+                "schema": receipt["schema"],
+                "run_id": receipt.get("run_id"),
+                "rows": [row],
+            }
             ingested = deck.ingest_verified(
                 pdf_path,
                 pt_path,
-                receipt_path,
+                single_deck_receipt,
                 company_name=co_name,
                 stock_code=co_id,
                 doc_date=row.get("filename_date"),
