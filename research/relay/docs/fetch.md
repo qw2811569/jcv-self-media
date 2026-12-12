@@ -25,7 +25,7 @@
 安全規則：
 - 主機固定 `mopsov.twse.com.tw`、協定固定 `https`、埠號固定 `443`、禁止帳密與 fragment。
 - **不跟隨轉址**：任何 `3xx` 立即中止並記為 `redirect_disallowed`。
-- **法說列表中文簡報 PDF 擷取規則（只比對固定連結寫法，列表永遠待人核對）**：程式不使用 HTML 表格解析器，只在解碼後的原始 HTML 找完全符合 `<a href='#' onclick='document.fm_fileDownload.fileName.value="X";document.fm_fileDownload.submit();'><font color='blue'><u>X</u></font></a>`（僅標籤之間允許空白）的片段，且兩個 `X` 必須完全相同、通過 `^[0-9]{4,6}[A-Z]?(19|20)[0-9]{6}M[0-9]{3}\.pdf$`（中文版 `M` 檔、公司代號與日期合法）。重複檔名僅抓一次。列表**永遠沒有完成狀態**：任何抓列表的執行皆結束碼 **`3`**、`status` 為 `pending_human` 且不寫入續跑完成點；僅有直接指定已核定 PDF 網址的 `pdfs` 子命令在全數成功時會回結束碼 `0`。
+- **法說列表中文簡報 PDF 擷取規則（只比對固定連結寫法，列表永遠待人核對）**：程式不使用 HTML 表格解析器，只在解碼後的原始 HTML 找完全符合 `<a href='#' onclick='document.fm_fileDownload.fileName.value="X";document.fm_fileDownload.submit();'><font color='blue'><u>X</u></font></a>`（僅標籤之間允許空白）的片段，且兩個 `X` 必須完全相同、通過 `^[0-9]{4,6}[A-Z]?(19|20)[0-9]{6}M[0-9]{3}\.pdf$`（中文版 `M` 檔、公司代號與日期合法）。重複檔名僅抓一次。列表**永遠沒有完成狀態**：任何抓列表的執行皆不回 `complete` 也不回結束碼 `0`（無失敗／熔斷時為 `status: "pending_human"`、結束碼 `3`，若列表失敗或遭熔斷則依失敗原因為 `completed_with_failures`／`halted_blocked`／`halted_daily_cap`／`halted_storage_error`），且不寫入續跑完成點；**呼叫端判斷是否需要人審必須檢查 `needs_human`（非空即須人審），不可只看頂層 `status == "pending_human"`**。僅有直接指定已核定 PDF 網址的 `pdfs` 子命令在全數成功時會回結束碼 `0`。
 - **法說簡報日期語意**：檔名中的 `YYYYMMDD` 是**法說會召開日期**，不是檔案上傳日期。收據另記 `captured_at`，並明標 `upload_date: null`、`upload_date_status: "unknown"`，不可當成「當時已看得到」的證明。
 
 ## 禮貌、跨程序帳本與熔斷
@@ -46,8 +46,8 @@
   - 合併財報：相容 MOPS 外層 `big5`（CP950）與內層 `utf-8` 混合標頭，核對公司代號、期別（`YYYYQ1..4`）與合併範圍（`Consolidated Financial Report`／`合併財務報告`）。
   - 重大訊息：逐欄核對公司代號、序號、發言日期、發言時間與公告結構欄位（主旨等）。
   - 法說列表：
-    - 列表結果一律回 `list_pending_human`（即使只見 `0` 筆或全部合格 PDF 皆抓成功，也不宣稱「沒有場次」「沒有簡報」或「抓齊」）。
-    - 收據 `needs_human` 每筆列表產生一筆待人核對紀錄：`co_id`（公司代號）、`year_month`（查詢年月）、`list_url`（列表網址）、`blob_sha256`（存檔 SHA-256）、`receipt_id`（收據編號）、`picked_pdfs`（已抽出下載之合格 PDF 清單），以及僅供人對照的原始碼參考計數：`filename_like_count`（像檔名的字串種類數）、`unpicked_filenames`（未被收進來的檔名樣式清單）、`tr_count`（`<tr` 次數）、`table_count`（`<table` 次數）。程式不得拿這些計數決定成敗。
+    - 列表成功取得時一律回 `list_pending_human`（即使只見 `0` 筆或全部合格 PDF 皆抓成功，也不宣稱「沒有場次」「沒有簡報」或「抓齊」）；若列表抓取失敗或中途停掉，頂層 `status` 會是 `completed_with_failures`／`halted_*`，呼叫端應檢查 `needs_human` 與各筆 `fetch_error_code`。
+    - 收據 `needs_human` 每筆列表產生一筆待人核對紀錄：`co_id`（公司代號）、`year_month`（查詢年月）、`list_url`（列表網址）、`blob_sha256`（存檔 SHA-256）、`receipt_id`（收據編號）、`picked_pdfs`（已找到之合格 PDF 清單，是否下載看 `rows`；中途停掉時未下載的 PDF 會在 `rows` 記為 `result_code: "not_attempted"`、`attempted: false`），以及僅供人對照的原始碼參考計數：`filename_like_count`（像檔名的字串種類數）、`unpicked_filenames`（未被收進來的檔名樣式清單）、`tr_count`（`<tr` 次數）、`table_count`（`<table` 次數）。程式不得拿這些計數決定成敗。`summary.lists_fetched_count` 只計算實際成功抓回之列表數（不含失敗或 `not_attempted`）。
     - 續跑點只記錄單一 PDF／財報／重訊檔案，**永不記錄列表**，每次執行皆會重抓列表；帶 `--no-resume` 時會在連線前立刻清除同 `job-id` 的舊續跑點，且每次執行結束皆依本次結果重算頂層 `status`（不沿用舊 `complete`）。
 
 ## 狀態目錄結構
@@ -81,7 +81,7 @@
 ## 常用指令與結束碼
 
 ```bash
-# 抓法說列表並下載符合固定連結樣式的中文 PDF（永遠待人核對、必回 exit 3 且每次重抓列表）
+# 抓法說列表並下載符合固定連結樣式的中文 PDF（永遠待人核對、不回 exit 0 且每次重抓列表；無失敗時為 pending_human / exit 3）
 python3 research/relay/fetch_originals.py decks --codes-file research/relay/pins/p4-map.json --start 2026-10 --end 2026-12 --job-id map-20261212-01
 
 # 直接抓取已核定之中文簡報 PDF 網址（唯一可回 exit 0 之簡報模式）
@@ -97,7 +97,7 @@ python3 research/relay/fetch_originals.py recheck --items .tmp/recheck-items.jso
 python3 research/relay/fetch_originals.py status
 ```
 
-結束碼：`0` 成功（僅限不抓列表的 `pdfs`、`financials`、`material`、`recheck`、`status` 全數成功時）；`2` 參數、網址、帳本驗證錯誤（含對列表呼叫 `recheck`）或存檔異常熔斷（`halted_storage_error`）；`3` 抓過法說列表（一律列 `pending_human` 並於 stderr 印出 `needs_human: <N>`）或部分／全部非擋頁失敗（重核發現變動／待比文字／抓不到）；`42` 遭 403／429／擋頁熔斷或當日冷卻中；`43` 達每日請求上限。
+結束碼：`0` 成功（僅限不抓列表的 `pdfs`、`financials`、`material`、`recheck`、`status` 全數成功時）；`2` 參數、網址、帳本驗證錯誤（含對列表呼叫 `recheck`）或存檔異常熔斷（`halted_storage_error`）；`3` 抓過法說列表且無更嚴重熔斷（無失敗時 `status` 為 `pending_human`，有失敗時為 `completed_with_failures`，皆於 stderr 印出 `needs_human: <N>`）或部分／全部非擋頁失敗（重核發現變動／待比文字／抓不到）；`42` 遭 403／429／擋頁熔斷或當日冷卻中（跨午夜收到擋頁會同時在當天與前一天帳本標記冷卻）；`43` 達每日請求上限。執行中若因帳本損毀或寫檔錯誤中止，收據狀態會轉為 `crashed`（不會停留在 `in_progress`）。
 
 ## 離線測試
 

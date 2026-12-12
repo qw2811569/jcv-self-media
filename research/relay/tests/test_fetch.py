@@ -1677,5 +1677,229 @@ class ConferenceListPendingHumanTests(FetchTestCase):
             self.assertEqual(nh["receipt_id"], res["run_id"])
 
 
+class Round8MinorFixesTests(FetchTestCase):
+    def test_lists_fetched_count_excludes_failed_and_not_attempted_lists(self):
+        ok_html = make_conference_html(conf_row("9901", "測試甲", "115/11/10", "場次", "&nbsp;"))
+
+        def handler(path, _idx):
+            if "co_id=9901" in path:
+                return {"status": 200, "body": ok_html}
+            if "co_id=9902" in path:
+                return {"status": 500, "body": b"server error"}
+            return {"status": 429, "body": b"rate limited"}
+
+        srv = MockMopsServer(handler)
+        self.addCleanup(srv.close)
+        fetcher = self.make_fetcher(srv)
+        res = fetcher.fetch_decks(["9901", "9902", "9903", "9904"], "2026-11", "2026-11")
+        self.assertEqual(len(res["needs_human"]), 4)
+        self.assertEqual(res["summary"]["lists_fetched_count"], 1)
+        self.assertIsNotNone(res["needs_human"][0]["blob_sha256"])
+        self.assertEqual(res["needs_human"][1]["fetch_error_code"], "http_error")
+        self.assertEqual(res["needs_human"][2]["fetch_error_code"], "http_429_rate_limited")
+        self.assertEqual(res["needs_human"][3]["fetch_error_code"], "not_attempted")
+
+        day2 = dt.datetime(2026, 12, 13, 10, 0, 0, tzinfo=TAIPEI)
+        srv_blk = MockMopsServer(lambda _p, _i: {"status": 429, "body": b"rate limited"})
+        self.addCleanup(srv_blk.close)
+        f_blk = self.make_fetcher(srv_blk, now_fn=lambda: day2)
+        res_blk = f_blk.fetch_decks(["9901", "9902"], "2026-11", "2026-11")
+        self.assertEqual(len(res_blk["needs_human"]), 2)
+        self.assertEqual(res_blk["summary"]["lists_fetched_count"], 0)
+
+    def test_mid_run_halt_records_not_attempted_pdfs_and_docs_aligned(self):
+        list_two_pdfs = make_conference_html(
+            conf_row("9901", "測試甲", "115/11/10", "場次", pdf_anchor("990120261110M001.pdf") + pdf_anchor("990120261110M002.pdf"))
+        )
+        list_three_pdfs = make_conference_html(
+            conf_row(
+                "9901",
+                "測試甲",
+                "115/11/10",
+                "場次",
+                pdf_anchor("990120261110M001.pdf") + pdf_anchor("990120261110M002.pdf") + pdf_anchor("990120261110M003.pdf"),
+            )
+        )
+        pdf1 = make_pdf(b"p1")
+
+        # Case A: 第 1 家抓到 2 份 PDF，第 2 家列表遇 429 熔斷 -> 2 份未下載 PDF 皆須留 not_attempted
+        def handler_a(path, _idx):
+            if "co_id=9901" in path:
+                return {"status": 200, "body": list_two_pdfs}
+            return {"status": 429, "body": b"rate limited"}
+
+        srv_a = MockMopsServer(handler_a)
+        self.addCleanup(srv_a.close)
+        res_a = self.make_fetcher(srv_a).fetch_decks(["9901", "9902"], "2026-11", "2026-11")
+        pdf_rows_a = [r for r in res_a["rows"] if r["kind"] == "deck_pdf"]
+        self.assertEqual(len(pdf_rows_a), 2)
+        self.assertEqual([r["result_code"] for r in pdf_rows_a], ["not_attempted", "not_attempted"])
+        self.assertTrue(all(r["attempted"] is False for r in pdf_rows_a))
+        self.assertEqual(res_a["summary"]["total_requests"], 2)
+        self.assertEqual(res_a["summary"]["failed"], 1)
+
+        # Case B: 下載 PDF 中途第 2 份遇 429 -> 第 3 份須留 not_attempted
+        def handler_b(path, _idx):
+            if path.startswith("/mops/web/ajax_t100sb02_1"):
+                return {"status": 200, "body": list_three_pdfs}
+            if path == "/nas/STR/990120261110M001.pdf":
+                return {"status": 200, "body": pdf1}
+            return {"status": 429, "body": b"rate limited"}
+
+        srv_b = MockMopsServer(handler_b)
+        self.addCleanup(srv_b.close)
+        day2 = dt.datetime(2026, 12, 13, 10, 0, 0, tzinfo=TAIPEI)
+        res_b = self.make_fetcher(srv_b, now_fn=lambda: day2).fetch_decks(["9901"], "2026-11", "2026-11")
+        pdf_rows_b = [r for r in res_b["rows"] if r["kind"] == "deck_pdf"]
+        self.assertEqual(len(pdf_rows_b), 3)
+        self.assertEqual([r["result_code"] for r in pdf_rows_b], ["ok", "http_429_rate_limited", "not_attempted"])
+        self.assertFalse(pdf_rows_b[2]["attempted"])
+
+        doc_text = (AREA / "docs" / "fetch.md").read_text(encoding="utf-8")
+        self.assertIn("已找到之合格 PDF 清單", doc_text)
+        self.assertIn("not_attempted", doc_text)
+        self.assertNotIn("picked_pdfs（已抽出下載之合格 PDF 清單）", doc_text)
+
+    def test_list_failure_statuses_not_pending_human_and_docs_point_to_needs_human(self):
+        ok_html = make_conference_html(conf_row("9901", "測試甲", "115/11/10", "場次", "&nbsp;"))
+
+        def handler(path, _idx):
+            if "co_id=9901" in path:
+                return {"status": 200, "body": ok_html}
+            if "co_id=9902" in path:
+                return {"status": 500, "body": b"err"}
+            return {"status": 429, "body": b"blocked"}
+
+        srv = MockMopsServer(handler)
+        self.addCleanup(srv.close)
+
+        r_fail = self.make_fetcher(srv).fetch_decks(["9902"], "2026-11", "2026-11")
+        self.assertEqual(r_fail["status"], "completed_with_failures")
+        self.assertEqual(r_fail["exit_code"], fetch.EXIT_FAILED)
+        self.assertTrue(r_fail["needs_human"])
+
+        r_cap = self.make_fetcher(srv, ledger_dir=self.tmp / "cap-ledger", daily_limit=1).fetch_decks(["9901", "9901"], "2026-11", "2026-11")
+        self.assertEqual(r_cap["status"], "halted_daily_cap")
+        self.assertEqual(r_cap["exit_code"], fetch.EXIT_DAILY_CAP)
+        self.assertTrue(r_cap["needs_human"])
+
+        r_blk = self.make_fetcher(srv, ledger_dir=self.tmp / "blk-ledger").fetch_decks(["9903"], "2026-11", "2026-11")
+        self.assertEqual(r_blk["status"], "halted_blocked")
+        self.assertEqual(r_blk["exit_code"], fetch.EXIT_BLOCKED)
+        self.assertTrue(r_blk["needs_human"])
+
+        doc_text = (AREA / "docs" / "fetch.md").read_text(encoding="utf-8")
+        self.assertIn("檢查 `needs_human`", doc_text)
+        self.assertNotIn("任何抓列表的執行皆結束碼 **`3`**、`status` 為 `pending_human`", doc_text)
+
+    def test_cross_midnight_block_writes_cooldown_to_new_day(self):
+        srv = MockMopsServer(lambda _p, _i: {"status": 429, "body": b"rate limited"})
+        self.addCleanup(srv.close)
+
+        wall = {"now": dt.datetime(2026, 12, 12, 23, 59, 59, tzinfo=TAIPEI)}
+        base_transport = fetch.LocalTestTransport("127.0.0.1", srv.port)
+
+        class MidnightCrossingTransport:
+            def get(self, url, *, max_bytes):
+                wall["now"] = dt.datetime(2026, 12, 13, 0, 0, 2, tzinfo=TAIPEI)
+                return base_transport.get(url, max_bytes=max_bytes)
+
+        fetcher = self.make_fetcher(
+            srv,
+            transport=MidnightCrossingTransport(),
+            now_fn=lambda: wall["now"],
+        )
+        res = fetcher.fetch_financials(["9901"], ["2026Q3"])
+        self.assertEqual(res["exit_code"], fetch.EXIT_BLOCKED)
+        self.assertIsNotNone(fetch.FetchLedger(self.ledger, "2026-12-12").snapshot()["blocked"])
+        self.assertIsNotNone(fetch.FetchLedger(self.ledger, "2026-12-13").snapshot()["blocked"])
+
+        # 隔日（2026-12-13）再跑必須直接命中冷卻、0 連線
+        reqs_before = len(srv.requests)
+        fetcher_next = self.make_fetcher(srv, now_fn=lambda: wall["now"])
+        res_next = fetcher_next.fetch_financials(["9902"], ["2026Q3"])
+        self.assertEqual(res_next["exit_code"], fetch.EXIT_BLOCKED)
+        self.assertEqual(res_next["rows"][0]["result_code"], "blocked_cooldown_active")
+        self.assertEqual(len(srv.requests), reqs_before)
+
+    def test_mid_run_corrupt_ledger_or_write_error_marks_receipt_crashed(self):
+        fin1 = make_financial_html("9901", "測試甲", 2026, 3)
+        srv = MockMopsServer(lambda _p, _i: {"status": 200, "body": fin1})
+        self.addCleanup(srv.close)
+
+        base_transport = fetch.LocalTestTransport("127.0.0.1", srv.port)
+        ledger_file = self.ledger / f"{FIXED_NOW.date().isoformat()}.json"
+
+        class CorruptLedgerMidRunTransport:
+            def get(self, url, *, max_bytes):
+                resp = base_transport.get(url, max_bytes=max_bytes)
+                ledger_file.write_text("{corrupt", encoding="utf-8")
+                return resp
+
+        f_corrupt = self.make_fetcher(srv, transport=CorruptLedgerMidRunTransport())
+        with self.assertRaises(RelayError) as ctx:
+            f_corrupt.fetch_financials(["9901", "9902"], ["2026Q3"])
+        self.assertEqual(ctx.exception.code, "fetch_ledger_corrupt")
+
+        receipts = sorted((self.state / "receipts").glob("*.json"))
+        self.assertEqual(len(receipts), 1)
+        rec_a = jsjson.loads(receipts[0].read_bytes())
+        self.assertEqual(rec_a["status"], "crashed")
+        self.assertEqual(rec_a["exit_code"], fetch.EXIT_ERROR)
+        self.assertEqual(rec_a["halted_reason"], "fetch_ledger_corrupt")
+        self.assertIsNotNone(rec_a["finished_at"])
+        self.assertEqual([r["result_code"] for r in rec_a["rows"]], ["ok", "fetch_ledger_corrupt"])
+        self.assertFalse(rec_a["rows"][1]["attempted"])
+
+        # Case B: acquire_slot finally 寫 pacing.json 失敗時，recheck 收據也不可停在 in_progress
+        state_b = self.tmp / "state-b"
+        ledger_b = self.tmp / "ledger-b"
+        f_b = fetch.Fetcher(
+            state_b,
+            ledger_dir=ledger_b,
+            transport=fetch.LocalTestTransport("127.0.0.1", srv.port),
+            now_fn=lambda: FIXED_NOW,
+            clock_fn=self.fake_clock,
+            sleep_fn=self.fake_sleep,
+        )
+        orig_write_atomic = fetch.write_atomic
+
+        def fail_pacing_write(path, data):
+            if Path(path).name == "pacing.json":
+                # 第一次記帳前寫入放行，finally 收尾寫入拋錯
+                if getattr(fail_pacing_write, "calls", 0) >= 1:
+                    raise OSError("disk full on pacing")
+                fail_pacing_write.calls = getattr(fail_pacing_write, "calls", 0) + 1
+            return orig_write_atomic(path, data)
+
+        with mock.patch.object(fetch, "write_atomic", side_effect=fail_pacing_write):
+            with self.assertRaises(OSError):
+                f_b.recheck([
+                    {"url": fetch.build_financial_report_url("9901", 2026, 3), "expected_sha256": sha256(fin1)}
+                ])
+        rec_b = jsjson.loads(next((state_b / "receipts").glob("*.json")).read_bytes())
+        self.assertEqual(rec_b["status"], "crashed")
+        self.assertEqual(rec_b["exit_code"], fetch.EXIT_ERROR)
+        self.assertIsNotNone(rec_b["finished_at"])
+
+    def test_financial_verification_does_not_confuse_year_with_company_code(self):
+        bad_pages = [
+            "<html><head><title>2025年第3季合併財務報告</title></head><body><div class='header'><div>9901 測試甲 2025年第3季合併財務報告</div></div></body></html>",
+            "<html><head><title>2025 Consolidated Financial Report</title></head><body><div class='header'><div>9901 測試甲 2025Q3 Consolidated Financial Report</div></div></body></html>",
+            "<html><head><title>Financial report</title></head><body><div class='header'><div>9901 測試甲 2025-09-30 September 30, 2026 and 2025 2025Q3 Consolidated Financial Report</div></div></body></html>",
+            make_financial_html("9901", "測試甲", 2025, 3).decode("cp950"),
+        ]
+        for idx, html_str in enumerate(bad_pages):
+            with self.subTest(idx=idx):
+                v = fetch.verify_financial_report(html_str.encode("utf-8"), "2025", 2025, 3)
+                self.assertFalse(v["ok"])
+                self.assertEqual(v["code"], "financial_company_mismatch")
+
+        # 真正公司代號為 2025 的 2025Q3 合併財報必須正常通過
+        real_2025 = make_financial_html("2025", "測試鋼鐵", 2025, 3, encoding="cp950")
+        v_ok = fetch.verify_financial_report(real_2025, "2025", 2025, 3)
+        self.assertTrue(v_ok["ok"])
+
+
 if __name__ == "__main__":
     unittest.main()

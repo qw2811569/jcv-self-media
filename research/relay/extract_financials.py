@@ -82,26 +82,66 @@ def cmd_evaluate(args) -> dict:
     base_dir = manifest_path.resolve().parent
 
     extracted = []
+    entry_errors = []
     company_types = {}
-    for entry in manifest["reports"]:
+    for idx, entry in enumerate(manifest["reports"]):
         if not isinstance(entry, dict):
             raise RelayError("financial_manifest_invalid")
-        html_ref = Path(entry["html_path"])
-        html_path = html_ref if html_ref.is_absolute() else (base_dir / html_ref)
-        code = entry["company_code"]
-        period = entry["period"]
+        raw_code = entry.get("company_code")
+        period = entry.get("period")
         ctype = entry.get("company_type", "general")
-        company_types.setdefault(code, ctype)
-        if company_types[code] != ctype:
-            raise RelayError("financial_company_type_conflict", code)
+
+        stripped_code = raw_code.strip() if isinstance(raw_code, str) else None
+        has_slot_code = bool(stripped_code and financials.TW_CODE.match(stripped_code))
+        slot_period = None
+        if isinstance(period, str):
+            try:
+                year, quarter, _, _ = financials.parse_period(period)
+                slot_period = f"{year:04d}Q{quarter}"
+            except RelayError:
+                slot_period = None
+
+        if not has_slot_code or slot_period is None:
+            err_code = "financial_invalid_company_code" if not has_slot_code else "financial_invalid_period"
+            err_detail = str(raw_code) if not has_slot_code else str(period)
+            entry_errors.append(
+                {
+                    "index": idx,
+                    "schema": financials.EXTRACTION_SCHEMA,
+                    "status": "extraction_error",
+                    "reason_code": err_code,
+                    "detail": err_detail,
+                    "company_code": raw_code,
+                    "company_type": ctype,
+                    "period": period,
+                }
+            )
+            continue
+
+        slot_code = stripped_code
+        if ctype in financials.COMPANY_TYPES:
+            company_types.setdefault(slot_code, ctype)
+            if company_types[slot_code] != ctype:
+                raise RelayError("financial_company_type_conflict", slot_code)
+
         try:
+            financials._validate_company_code(raw_code)
+            if ctype not in financials.COMPANY_TYPES:
+                raise RelayError("financial_unsupported_company_type", str(ctype))
+            html_ref_raw = entry.get("html_path")
+            if not isinstance(html_ref_raw, str) or not html_ref_raw.strip():
+                raise RelayError("financial_html_path_invalid")
+            if "receipt" not in entry:
+                raise RelayError("financial_receipt_invalid", "missing_receipt")
+            html_ref = Path(html_ref_raw)
+            html_path = html_ref if html_ref.is_absolute() else (base_dir / html_ref)
             raw = financials.read_html_bytes(html_path)
             extracted.append(
                 financials.extract_report(
                     raw,
                     entry["receipt"],
-                    code,
-                    period,
+                    raw_code,
+                    slot_period,
                     ctype,
                     allow_partial=True,
                 )
@@ -113,9 +153,9 @@ def cmd_evaluate(args) -> dict:
                     "status": "extraction_error",
                     "reason_code": err.code,
                     "detail": err.detail,
-                    "company_code": code,
+                    "company_code": slot_code,
                     "company_type": ctype,
-                    "period": period,
+                    "period": slot_period,
                     "basis": "consolidated_single_quarter",
                     "metrics": {},
                     "derived": {},
@@ -143,8 +183,8 @@ def cmd_evaluate(args) -> dict:
 
     companies_out = []
     for code in codes:
-        ctype = company_types[code]
         by_period = {period: slot for (c, period), slot in consolidated.items() if c == code}
+        ctype = company_types.get(code, next(iter(by_period.values())).get("company_type", "general"))
         factor_res = financials.evaluate_financial_factor(code, ctype, by_period, rubric_bundle)
 
         eps_entries = []
@@ -193,12 +233,15 @@ def cmd_evaluate(args) -> dict:
             }
         )
 
-    return {
+    result = {
         "schema": financials.EVALUATION_SCHEMA,
         "rubric_version": rubric_bundle.get("version"),
         "rubric_sha256": rubric_bundle.get("rubric_sha256"),
         "companies": companies_out,
     }
+    if entry_errors:
+        result["entry_errors"] = entry_errors
+    return result
 
 
 def cmd_regress_rs32(args) -> dict:
@@ -233,7 +276,7 @@ def parser() -> argparse.ArgumentParser:
     ext.add_argument("--code", required=True, help="公司代號")
     ext.add_argument("--period", required=True, help="季度（如 2026Q3）")
     ext.add_argument("--company-type", choices=financials.COMPANY_TYPES, default="general")
-    ext.add_argument("--receipt", help="收據 JSON 檔（含 url、sha256、captured_at）")
+    ext.add_argument("--receipt", help="收據 JSON 檔（單一列物件或 relay-fetch/v1 整份收據）")
     ext.add_argument("--url", help="收據網址（未使用 --receipt 時提供）")
     ext.add_argument("--sha256", help="收據 SHA-256（未使用 --receipt 時提供）")
     ext.add_argument("--captured-at", help="收據抓取時間（含時區 ISO 8601）")
@@ -274,6 +317,15 @@ def main(argv=None) -> int:
         print(jsjson.pretty({"ok": False, "code": "internal_error", "detail": type(error).__name__}), end="")
         return 2
     _write_output(getattr(args, "out", None), out)
+    if args.cmd == "evaluate":
+        if out.get("entry_errors"):
+            return 3
+        for company in out.get("companies") or ():
+            for slot in (company.get("periods") or {}).values():
+                if slot.get("status") == "extraction_error":
+                    return 3
+                if any(ver.get("status") == "extraction_error" for ver in (slot.get("versions") or ())):
+                    return 3
     if args.cmd == "regress-rs32":
         if not out.get("factor_parity_ok"):
             return 2

@@ -796,9 +796,11 @@ class CliAndRealSampleTests(unittest.TestCase):
             tmp_dir = Path(tmp)
             raw_q2 = build_synthetic_ixbrl(code="9901", period="2026Q2", values={"operating_profit": "1,000,000"})
             raw_q3 = build_synthetic_ixbrl(code="9901", period="2026Q3", values={"operating_profit": "1,500,000"})
-            # 第二家公司 9902 的 Q3 缺 operating_profit，第三家 9903 是壞檔（重複 fact），都不應拖垮 9901
+            raw_fnf_q3 = "<html><body><h4>檔案不存在</h4></body></html>".encode("utf-8")
+            # 第二家公司 9902 的 Q3 缺 operating_profit，第三家 9903 有 Q2 但 Q3 是壞檔（重複 fact），都不應拖垮 9901
             raw_9902_q2 = build_synthetic_ixbrl(code="9902", period="2026Q2", values={"operating_profit": "500,000"})
             raw_9902_q3_partial = build_synthetic_ixbrl(code="9902", period="2026Q3", skip_metrics={"operating_profit"})
+            raw_9903_q2 = build_synthetic_ixbrl(code="9903", period="2026Q2", values={"operating_profit": "300,000"})
             dup_9903 = (
                 '<ix:nonFraction name="ifrs-full:ProfitLossFromOperatingActivities" contextRef="From20260701To20260930" '
                 'format="ixt:numdotdecimal" scale="3" unitRef="TWD">1,234,567</ix:nonFraction>'
@@ -807,13 +809,17 @@ class CliAndRealSampleTests(unittest.TestCase):
 
             p_q2 = tmp_dir / "q2.html"
             p_q3 = tmp_dir / "q3.html"
+            p_fnf_q3 = tmp_dir / "fnf_q3.html"
             p_9902_q2 = tmp_dir / "9902_q2.html"
             p_9902_q3 = tmp_dir / "9902_q3.html"
+            p_9903_q2 = tmp_dir / "9903_q2.html"
             p_9903_q3 = tmp_dir / "9903_q3.html"
             p_q2.write_bytes(raw_q2)
             p_q3.write_bytes(raw_q3)
+            p_fnf_q3.write_bytes(raw_fnf_q3)
             p_9902_q2.write_bytes(raw_9902_q2)
             p_9902_q3.write_bytes(raw_9902_q3_partial)
+            p_9903_q2.write_bytes(raw_9903_q2)
             p_9903_q3.write_bytes(raw_9903_bad)
 
             rec_q3 = tmp_dir / "q3.receipt.json"
@@ -835,6 +841,32 @@ class CliAndRealSampleTests(unittest.TestCase):
             self.assertEqual(ext_out["metrics"]["operating_profit"]["value"], "1500000000")
             self.assertEqual(ext_out["published_eps"]["computed_eps"]["value_2dp"], "1.00")
 
+            clean_manifest = tmp_dir / "clean_manifest.json"
+            clean_manifest.write_text(
+                json.dumps(
+                    {
+                        "reports": [
+                            {"html_path": "q2.html", "receipt": _make_receipt(raw_q2, code="9901", period="2026Q2"), "company_code": "9901", "period": "2026Q2", "company_type": "general"},
+                            {"html_path": "q3.html", "receipt": _make_receipt(raw_q3, code="9901", period="2026Q3"), "company_code": "9901", "period": "2026Q3", "company_type": "general"},
+                        ],
+                        "share_counts": {
+                            "9901": {"share_count": "1000000000", "share_source": "caller:fallback"},
+                        },
+                    }
+                ),
+                encoding="utf-8",
+            )
+            stdout_clean = io.StringIO()
+            with contextlib.redirect_stdout(stdout_clean):
+                rc_clean = extract_financials.main([
+                    "evaluate",
+                    "--manifest", str(clean_manifest),
+                    "--rubric", str(RS32_DIR / "rubric.json"),
+                ])
+            self.assertEqual(rc_clean, 0)
+            clean_ev = json.loads(stdout_clean.getvalue())
+            self.assertEqual(clean_ev["companies"][0]["published_eps"]["quarters"][0]["computed_eps"]["value_2dp"], "1.00")
+
             manifest_path = tmp_dir / "manifest.json"
             manifest_path.write_text(
                 json.dumps(
@@ -842,8 +874,10 @@ class CliAndRealSampleTests(unittest.TestCase):
                         "reports": [
                             {"html_path": "q2.html", "receipt": _make_receipt(raw_q2, code="9901", period="2026Q2"), "company_code": "9901", "period": "2026Q2", "company_type": "general"},
                             {"html_path": "q3.html", "receipt": _make_receipt(raw_q3, code="9901", period="2026Q3"), "company_code": "9901", "period": "2026Q3", "company_type": "general"},
+                            {"html_path": "fnf_q3.html", "receipt": _make_receipt(raw_fnf_q3, code="9901", period="2026Q3"), "company_code": "9901", "period": "2026Q3", "company_type": "general"},
                             {"html_path": "9902_q2.html", "receipt": _make_receipt(raw_9902_q2, code="9902", period="2026Q2"), "company_code": "9902", "period": "2026Q2", "company_type": "general"},
                             {"html_path": "9902_q3.html", "receipt": _make_receipt(raw_9902_q3_partial, code="9902", period="2026Q3"), "company_code": "9902", "period": "2026Q3", "company_type": "general"},
+                            {"html_path": "9903_q2.html", "receipt": _make_receipt(raw_9903_q2, code="9903", period="2026Q2"), "company_code": "9903", "period": "2026Q2", "company_type": "general"},
                             {"html_path": "9903_q3.html", "receipt": _make_receipt(raw_9903_bad, code="9903", period="2026Q3"), "company_code": "9903", "period": "2026Q3", "company_type": "general"},
                         ],
                         "share_counts": {
@@ -860,20 +894,25 @@ class CliAndRealSampleTests(unittest.TestCase):
                     "--manifest", str(manifest_path),
                     "--rubric", str(RS32_DIR / "rubric.json"),
                 ])
-            self.assertEqual(rc2, 0)
+            self.assertEqual(rc2, 3)
             ev_out = json.loads(stdout2.getvalue())
             by_co = {c["company_code"]: c for c in ev_out["companies"]}
             self.assertEqual(by_co["9901"]["financial_factor"]["suggested_level"], 1)
-            self.assertIn("other_attempts", by_co["9901"]["periods"]["2026Q3"])
+            self.assertEqual(len(by_co["9901"]["periods"]["2026Q3"]["other_attempts"]), 1)
+            self.assertEqual(by_co["9901"]["periods"]["2026Q3"]["other_attempts"][0]["status"], "file_not_found")
             self.assertEqual(by_co["9902"]["financial_factor"]["status"], "unknown")
             self.assertEqual(by_co["9902"]["financial_factor"]["reason_code"], "missing_required_metric")
             self.assertEqual(by_co["9903"]["periods"]["2026Q3"]["status"], "extraction_error")
             self.assertEqual(by_co["9903"]["financial_factor"]["status"], "unknown")
+            self.assertEqual(by_co["9903"]["financial_factor"]["reason_code"], "extraction_error")
+            self.assertEqual(by_co["9903"]["financial_factor"]["detail"], "2026Q3")
 
-            # share_counts 打錯鍵名或漏填 share_count 時不可靜默忽略
-            for bad_sc in (
-                {"9901:2026Q3": {"share_source": "missing_count"}},
-                {"9901:2026Q9": {"share_count": "1000000000", "share_source": "typo_period"}},
+            # share_counts 打錯鍵名或漏填欄位時不可靜默忽略
+            for bad_sc, expected_err_code in (
+                ({"9901:2026Q3": {"share_source": "missing_count"}}, "financial_invalid_share_count"),
+                ({"9901:2026Q3": {"share_count": "1000000000"}}, "financial_share_source_required"),
+                ({"9901:2026Q9": {"share_count": "1000000000", "share_source": "typo_period"}}, "financial_share_counts_invalid_key"),
+                ({"9999": {"share_count": "1000000000", "share_source": "unknown_co"}}, "financial_share_counts_invalid_key"),
             ):
                 bad_manifest = tmp_dir / "bad_manifest.json"
                 bad_manifest.write_text(
@@ -895,7 +934,7 @@ class CliAndRealSampleTests(unittest.TestCase):
                         "--rubric", str(RS32_DIR / "rubric.json"),
                     ])
                 self.assertEqual(rc_bad_sc, 2)
-                self.assertIn(json.loads(stdout_bad_sc.getvalue())["code"], ("financial_invalid_share_count", "financial_share_counts_invalid_key"))
+                self.assertEqual(json.loads(stdout_bad_sc.getvalue())["code"], expected_err_code)
 
             stdout3 = io.StringIO()
             with contextlib.redirect_stdout(stdout3):
@@ -951,6 +990,382 @@ class CliAndRealSampleTests(unittest.TestCase):
         self.assertFalse(s3231["fingerprint_comparison"]["raw_matches_rs32_rendered"])
         self.assertEqual(len(res["other_originals"]), 41)
         self.assertTrue(all(row["label_zh"] == "未重算" for row in res["other_originals"]))
+
+
+class T3FinancialsFixesTests(unittest.TestCase):
+    def test_evaluate_isolates_missing_receipt_bad_port_and_whitespace_code_with_nonzero_exit(self):
+        raw_ok = build_synthetic_ixbrl(code="9901", period="2026Q3")
+        with self.assertRaises(RelayError) as port_ctx:
+            financials.validate_receipt(
+                _make_receipt(raw_ok, url="https://mopsov.twse.com.tw:abc/server-java/t164sb01?step=1&CO_ID=9901&SYEAR=2026&SSEASON=3&REPORT_ID=C"),
+                raw_ok,
+            )
+        self.assertEqual(port_ctx.exception.code, "financial_url_invalid")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            raw_q2 = build_synthetic_ixbrl(code="9901", period="2026Q2", values={"operating_profit": "1,000,000"})
+            raw_q3 = build_synthetic_ixbrl(code="9901", period="2026Q3", values={"operating_profit": "1,500,000"})
+            raw_9902 = build_synthetic_ixbrl(code="9902", period="2026Q3")
+            raw_9903 = build_synthetic_ixbrl(code="9903", period="2026Q3")
+            raw_9904 = build_synthetic_ixbrl(code="9904", period="2026Q3")
+
+            (tmp_dir / "9901_q2.html").write_bytes(raw_q2)
+            (tmp_dir / "9901_q3.html").write_bytes(raw_q3)
+            (tmp_dir / "9902_q3.html").write_bytes(raw_9902)
+            (tmp_dir / "9903_q3.html").write_bytes(raw_9903)
+            (tmp_dir / "9904_q3.html").write_bytes(raw_9904)
+
+            manifest_path = tmp_dir / "manifest.json"
+            manifest_path.write_text(
+                json.dumps(
+                    {
+                        "reports": [
+                            {"html_path": "9901_q2.html", "receipt": _make_receipt(raw_q2, code="9901", period="2026Q2"), "company_code": "9901", "period": "2026Q2", "company_type": "general"},
+                            {"html_path": "9901_q3.html", "receipt": _make_receipt(raw_q3, code="9901", period="2026Q3"), "company_code": "9901", "period": "2026Q3", "company_type": "general"},
+                            # 9902: 缺 receipt
+                            {"html_path": "9902_q3.html", "company_code": "9902", "period": "2026Q3", "company_type": "general"},
+                            # 9903: 網址埠號非數字
+                            {
+                                "html_path": "9903_q3.html",
+                                "receipt": _make_receipt(
+                                    raw_9903,
+                                    url="https://mopsov.twse.com.tw:abc/server-java/t164sb01?step=1&CO_ID=9903&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+                                ),
+                                "company_code": "9903",
+                                "period": "2026Q3",
+                                "company_type": "general",
+                            },
+                            # 9904: 公司代號前後有空白
+                            {"html_path": "9904_q3.html", "receipt": _make_receipt(raw_9904, code="9904", period="2026Q3"), "company_code": " 9904 ", "period": "2026Q3", "company_type": "general"},
+                            # 無效鍵值筆也不可中斷 9901
+                            {"html_path": "9904_q3.html", "receipt": _make_receipt(raw_9904, code="9904", period="2026Q3"), "company_code": "BAD!", "period": "2026Q3", "company_type": "general"},
+                        ]
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+            stdout = io.StringIO()
+            with contextlib.redirect_stdout(stdout):
+                rc = extract_financials.main([
+                    "evaluate",
+                    "--manifest", str(manifest_path),
+                    "--rubric", str(RS32_DIR / "rubric.json"),
+                ])
+            self.assertEqual(rc, 3)
+            ev_out = json.loads(stdout.getvalue())
+            by_co = {c["company_code"]: c for c in ev_out["companies"]}
+            self.assertEqual(by_co["9901"]["financial_factor"]["status"], "suggested")
+            self.assertEqual(by_co["9901"]["financial_factor"]["suggested_level"], 1)
+
+            self.assertEqual(by_co["9902"]["periods"]["2026Q3"]["status"], "extraction_error")
+            self.assertEqual(by_co["9902"]["periods"]["2026Q3"]["versions"][0]["reason_code"], "financial_receipt_invalid")
+            self.assertEqual(by_co["9903"]["periods"]["2026Q3"]["status"], "extraction_error")
+            self.assertEqual(by_co["9903"]["periods"]["2026Q3"]["versions"][0]["reason_code"], "financial_url_invalid")
+            self.assertEqual(by_co["9904"]["periods"]["2026Q3"]["status"], "extraction_error")
+            self.assertEqual(by_co["9904"]["periods"]["2026Q3"]["versions"][0]["reason_code"], "financial_invalid_company_code")
+            self.assertEqual(len(ev_out["entry_errors"]), 1)
+            self.assertEqual(ev_out["entry_errors"][0]["reason_code"], "financial_invalid_company_code")
+
+    def test_consolidate_keeps_both_extraction_error_and_no_single_quarter_data(self):
+        raw_no_sq = build_synthetic_ixbrl(
+            code="9901",
+            period="2026Q3",
+            include_single_quarter=False,
+            extra_contexts=[
+                '<xbrli:context id="From20260101To20260930"><xbrli:entity><xbrli:identifier>9901</xbrli:identifier></xbrli:entity><xbrli:period><xbrli:startDate>2026-01-01</xbrli:startDate><xbrli:endDate>2026-09-30</xbrli:endDate></xbrli:period></xbrli:context>'
+            ],
+        )
+        r_no_sq = financials.extract_report(raw_no_sq, _make_receipt(raw_no_sq, code="9901", period="2026Q3"), "9901", "2026Q3")
+        r_err = {
+            "schema": financials.EXTRACTION_SCHEMA,
+            "status": "extraction_error",
+            "reason_code": "financial_malformed_xbrl",
+            "detail": "corrupt",
+            "company_code": "9901",
+            "company_type": "general",
+            "period": "2026Q3",
+            "basis": "consolidated_single_quarter",
+            "metrics": {},
+            "derived": {},
+        }
+        r_fnf = {
+            "schema": financials.EXTRACTION_SCHEMA,
+            "status": "file_not_found",
+            "company_code": "9901",
+            "company_type": "general",
+            "period": "2026Q3",
+            "basis": "consolidated_single_quarter",
+            "metrics": {},
+            "derived": {},
+        }
+
+        cons = financials.consolidate_reports([r_no_sq, r_err, r_fnf])
+        slot = cons[("9901", "2026Q3")]
+        self.assertEqual(slot["status"], "report_conflict")
+        self.assertFalse(slot["restated"])
+        self.assertEqual(slot["conflict_reason"], "mixed_no_single_quarter_data_and_extraction_error")
+        self.assertEqual(len(slot["versions"]), 2)
+        self.assertEqual({v["status"] for v in slot["versions"]}, {"no_single_quarter_data", "extraction_error"})
+        self.assertEqual(len(slot["other_attempts"]), 1)
+
+        raw_q2 = build_synthetic_ixbrl(code="9901", period="2026Q2", values={"operating_profit": "1,000,000"})
+        r_q2 = financials.extract_report(raw_q2, _make_receipt(raw_q2, code="9901", period="2026Q2"), "9901", "2026Q2")
+        rb = financials.load_rubric(RS32_DIR / "rubric.json")
+        fac = financials.evaluate_financial_factor("9901", "general", {"2026Q2": r_q2, "2026Q3": slot}, rb)
+        self.assertEqual(fac["status"], "unknown")
+        self.assertEqual(fac["reason_code"], "report_conflict")
+
+        eps = financials.compute_published_eps(slot)
+        self.assertEqual(eps["status"], "report_conflict")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            p_no_sq = tmp_dir / "no_sq.html"
+            p_bad = tmp_dir / "bad.html"
+            p_no_sq.write_bytes(raw_no_sq)
+            p_bad.write_bytes(b"<html><body>broken</body></html>")
+            m_path = tmp_dir / "manifest.json"
+            m_path.write_text(
+                json.dumps(
+                    {
+                        "reports": [
+                            {"html_path": "no_sq.html", "receipt": _make_receipt(raw_no_sq, code="9901", period="2026Q3"), "company_code": "9901", "period": "2026Q3"},
+                            {"html_path": "bad.html", "receipt": _make_receipt(b"<html><body>broken</body></html>", code="9901", period="2026Q3"), "company_code": "9901", "period": "2026Q3"},
+                        ]
+                    }
+                ),
+                encoding="utf-8",
+            )
+            stdout = io.StringIO()
+            with contextlib.redirect_stdout(stdout):
+                rc = extract_financials.main(["evaluate", "--manifest", str(m_path), "--rubric", str(RS32_DIR / "rubric.json")])
+            self.assertEqual(rc, 3)
+            ev_out = json.loads(stdout.getvalue())
+            p_slot = ev_out["companies"][0]["periods"]["2026Q3"]
+            self.assertEqual(p_slot["status"], "report_conflict")
+            self.assertEqual({v["status"] for v in p_slot["versions"]}, {"no_single_quarter_data", "extraction_error"})
+
+    def test_compute_published_eps_rejects_missing_company_code_in_all_branches(self):
+        raw = build_synthetic_ixbrl(code="3231", period="2026Q3")
+        report = financials.extract_report(raw, _make_receipt(raw, code="3231", period="2026Q3"), "3231", "2026Q3")
+
+        bad_inputs = [
+            {"status": "file_not_found", "period": "2026Q3", "basis": "consolidated_single_quarter"},
+            {"status": "no_single_quarter_data", "company_code": "", "period": "2026Q3", "basis": "consolidated_single_quarter"},
+            {"status": "no_single_quarter_data", "company_code": " 3231 ", "period": "2026Q3", "basis": "consolidated_single_quarter"},
+            {"status": "extraction_error", "period": "2026Q3", "basis": "consolidated_single_quarter"},
+            {"status": "report_conflict", "versions": [], "restated": False, "period": "2026Q3"},
+            {"status": "restated", "restated": True, "period": "2026Q3", "versions": [report]},
+            {"status": "restated", "company_code": "3231", "restated": True, "period": "2026Q3", "versions": [{"status": "file_not_found", "period": "2026Q3"}]},
+            {"status": "ok", "restated": False, "selected": report, "versions": [report], "period": "2026Q3"},
+        ]
+        for payload in bad_inputs:
+            with self.assertRaises(RelayError) as ctx:
+                financials.compute_published_eps(payload)
+            self.assertEqual(ctx.exception.code, "financial_invalid_company_code")
+
+        bad_eps_metric = json.loads(json.dumps(report))
+        del bad_eps_metric["metrics"]["basic_eps"]["company_code"]
+        with self.assertRaises(RelayError) as ctx_eps:
+            financials.compute_published_eps(bad_eps_metric)
+        self.assertEqual(ctx_eps.exception.code, "financial_invalid_company_code")
+
+        bad_npp_metric = json.loads(json.dumps(report))
+        bad_npp_metric["metrics"]["net_profit_parent"]["company_code"] = ""
+        with self.assertRaises(RelayError) as ctx_npp:
+            financials.compute_published_eps(bad_npp_metric, share_count="1000000000", share_source="caller:test")
+        self.assertEqual(ctx_npp.exception.code, "financial_invalid_company_code")
+
+    def test_relay_fetch_v1_receipt_resolution_and_error_codes(self):
+        raw_other = build_synthetic_ixbrl(code="2330", period="2026Q3")
+        raw_target = build_synthetic_ixbrl(code="3231", period="2026Q3", values={"operating_profit": "2,000,000"})
+        target_sha = sha256(raw_target)
+        target_url = "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3231&SYEAR=2026&SSEASON=3&REPORT_ID=C"
+        captured_at = "2026-12-12T01:00:00+08:00"
+
+        single_receipt = {
+            "url": target_url,
+            "sha256": target_sha,
+            "captured_at": captured_at,
+        }
+        full_receipt = {
+            "schema": "relay-fetch/v1",
+            "run_id": "20261212T010000-financials-1",
+            "mode": "financials",
+            "status": "complete",
+            "rows": [
+                {
+                    "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=2330&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+                    "kind": "financial_report",
+                    "co_id": "2330",
+                    "captured_at": "2026-12-12T00:59:50+08:00",
+                    "sha256": sha256(raw_other),
+                    "result_code": "ok",
+                },
+                {
+                    "url": target_url,
+                    "kind": "financial_report",
+                    "co_id": "3231",
+                    "captured_at": captured_at,
+                    "sha256": target_sha,
+                    "result_code": "ok",
+                },
+            ],
+        }
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            p_html = tmp_dir / "3231.html"
+            p_single = tmp_dir / "single.json"
+            p_full = tmp_dir / "full.json"
+            p_html.write_bytes(raw_target)
+            p_single.write_text(json.dumps(single_receipt), encoding="utf-8")
+            p_full.write_text(json.dumps(full_receipt), encoding="utf-8")
+
+            out_single = io.StringIO()
+            with contextlib.redirect_stdout(out_single):
+                rc1 = extract_financials.main(["extract", "--html", str(p_html), "--code", "3231", "--period", "2026Q3", "--receipt", str(p_single)])
+            out_full = io.StringIO()
+            with contextlib.redirect_stdout(out_full):
+                rc2 = extract_financials.main(["extract", "--html", str(p_html), "--code", "3231", "--period", "2026Q3", "--receipt", str(p_full)])
+            self.assertEqual(rc1, 0)
+            self.assertEqual(rc2, 0)
+            self.assertEqual(out_single.getvalue(), out_full.getvalue())
+
+        # 重複完全相同列仍可通過
+        dup_same = dict(full_receipt, rows=[full_receipt["rows"][1], dict(full_receipt["rows"][1])])
+        norm = financials.validate_receipt(dup_same, raw_target)
+        self.assertEqual(norm["sha256"], target_sha)
+
+        # 找不到對應 SHA-256
+        missing_row = dict(full_receipt, rows=[full_receipt["rows"][0]])
+        with self.assertRaises(RelayError) as ctx_nf:
+            financials.validate_receipt(missing_row, raw_target)
+        self.assertEqual(ctx_nf.exception.code, "financial_receipt_row_not_found")
+
+        # 找到多列但網址不一致
+        diff_url = dict(
+            full_receipt,
+            rows=[
+                full_receipt["rows"][1],
+                dict(full_receipt["rows"][1], url="https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=9999&SYEAR=2026&SSEASON=3&REPORT_ID=C"),
+            ],
+        )
+        with self.assertRaises(RelayError) as ctx_du:
+            financials.validate_receipt(diff_url, raw_target)
+        self.assertEqual(ctx_du.exception.code, "financial_receipt_ambiguous_rows")
+        self.assertEqual(ctx_du.exception.detail, "url_mismatch")
+
+        # 找到多列但抓取時間不一致
+        diff_ts = dict(
+            full_receipt,
+            rows=[
+                full_receipt["rows"][1],
+                dict(full_receipt["rows"][1], captured_at="2026-12-12T02:00:00+08:00"),
+            ],
+        )
+        with self.assertRaises(RelayError) as ctx_dt:
+            financials.validate_receipt(diff_ts, raw_target)
+        self.assertEqual(ctx_dt.exception.code, "financial_receipt_ambiguous_rows")
+        self.assertEqual(ctx_dt.exception.detail, "captured_at_mismatch")
+
+        # 對應列為失敗列
+        failed_row = dict(full_receipt, rows=[dict(full_receipt["rows"][1], result_code="blocked_security_page")])
+        with self.assertRaises(RelayError) as ctx_fail:
+            financials.validate_receipt(failed_row, raw_target)
+        self.assertEqual(ctx_fail.exception.code, "financial_receipt_row_failed")
+
+        # 對應列為非財報 kind
+        wrong_kind = dict(full_receipt, rows=[dict(full_receipt["rows"][1], kind="conference_list")])
+        with self.assertRaises(RelayError) as ctx_kind:
+            financials.validate_receipt(wrong_kind, raw_target)
+        self.assertEqual(ctx_kind.exception.code, "financial_receipt_invalid")
+
+        # 不支援的 relay-fetch schema 版本
+        bad_schema = dict(full_receipt, schema="relay-fetch/v2")
+        with self.assertRaises(RelayError) as ctx_sch:
+            financials.validate_receipt(bad_schema, raw_target)
+        self.assertEqual(ctx_sch.exception.code, "financial_receipt_schema_unsupported")
+
+    def test_previously_uncovered_jsm21_branches_fail_if_removed(self):
+        rb = financials.load_rubric(RS32_DIR / "rubric.json")
+        raw_q2 = build_synthetic_ixbrl(code="9901", period="2026Q2", values={"operating_profit": "1,000,000"})
+        r_q2 = financials.extract_report(raw_q2, _make_receipt(raw_q2, code="9901", period="2026Q2"), "9901", "2026Q2")
+
+        # 1. evaluate_financial_factor 遇到 report_conflict / no_single_quarter_data / extraction_error / metric_identity_mismatch
+        raw_no_sq = build_synthetic_ixbrl(
+            code="9901",
+            period="2026Q3",
+            include_single_quarter=False,
+            extra_contexts=['<xbrli:context id="From20260101To20260930"><xbrli:entity><xbrli:identifier>9901</xbrli:identifier></xbrli:entity><xbrli:period><xbrli:startDate>2026-01-01</xbrli:startDate><xbrli:endDate>2026-09-30</xbrli:endDate></xbrli:period></xbrli:context>'],
+        )
+        r_no_sq = financials.extract_report(raw_no_sq, _make_receipt(raw_no_sq, code="9901", period="2026Q3"), "9901", "2026Q3")
+        r_err = {"status": "extraction_error", "company_code": "9901", "period": "2026Q3", "company_type": "general"}
+        r_conflict = {"status": "report_conflict", "restated": False, "versions": [r_no_sq], "company_code": "9901", "period": "2026Q3"}
+
+        self.assertEqual(financials.evaluate_financial_factor("9901", "general", {"2026Q2": r_q2, "2026Q3": r_no_sq}, rb)["reason_code"], "no_single_quarter_data")
+        self.assertEqual(financials.evaluate_financial_factor("9901", "general", {"2026Q2": r_q2, "2026Q3": r_err}, rb)["reason_code"], "extraction_error")
+        self.assertEqual(financials.evaluate_financial_factor("9901", "general", {"2026Q2": r_q2, "2026Q3": r_conflict}, rb)["reason_code"], "report_conflict")
+
+        raw_q3 = build_synthetic_ixbrl(code="9901", period="2026Q3", values={"operating_profit": "1,500,000"})
+        r_q3_bad_metric = financials.extract_report(raw_q3, _make_receipt(raw_q3, code="9901", period="2026Q3"), "9901", "2026Q3")
+        r_q3_bad_metric["metrics"]["operating_profit"]["company_code"] = "2330"
+        self.assertEqual(
+            financials.evaluate_financial_factor("9901", "general", {"2026Q2": r_q2, "2026Q3": r_q3_bad_metric}, rb)["reason_code"],
+            "metric_identity_mismatch",
+        )
+
+        # 2. net_profit_parent 公司代號不符 -> financial_company_mismatch
+        r_q3_bad_npp = financials.extract_report(raw_q3, _make_receipt(raw_q3, code="9901", period="2026Q3"), "9901", "2026Q3")
+        r_q3_bad_npp["metrics"]["net_profit_parent"]["company_code"] = "2330"
+        with self.assertRaises(RelayError) as ctx_npp:
+            financials.compute_published_eps(r_q3_bad_npp, share_count="1000000000", share_source="caller:test")
+        self.assertEqual(ctx_npp.exception.code, "financial_company_mismatch")
+
+        # 3. UTF-8 與 CP950 皆可合法解碼時的歧義拒收與關鍵字消歧分支
+        # 選用 3-byte UTF-8 序列 (\xe8\xa6\xaa = 親, 沒有 \x00..控制字元):
+        # 在 CP950 中 0xe8 0xa6 -> 趮，0xaa... 找能完全合法解碼且兩邊都通過 _is_plausible_decoded_text 的雙語意位元組：
+        # "親親" UTF-8: e8 a6 aa e8 a6 aa -> CP950: e8a6='趮', aae8='芺', a6aa='扂' (6 bytes -> 3 chars)
+        polyglot_tie = "<html><body>親親</body></html>".encode("utf-8")
+        # 先確認這組位元組真的同時能用 utf-8 與 cp950 嚴格解開且無任何關鍵詞
+        self.assertNotEqual(polyglot_tie.decode("utf-8"), polyglot_tie.decode("cp950"))
+        with self.assertRaises(RelayError) as ctx_amb:
+            financials.decode_html_bytes(polyglot_tie)
+        self.assertEqual(ctx_amb.exception.code, "financial_encoding_ambiguous")
+
+        # 加上只對其中一方有意義的財報關鍵詞（UTF-8 的「合併財務報告」在 CP950 會變成無關字），應該消歧為 utf-8
+        polyglot_zh = "<html><body>合併財務報告 營業利益 親親</body></html>".encode("utf-8")
+        dec = financials.decode_html_bytes(polyglot_zh)
+        self.assertEqual(dec["detected_encoding"], "utf-8")
+
+        # 4. regress-rs32 --sample-html 數字不符時回 exit 2 且 all_numbers_match=False
+        tampered = build_synthetic_ixbrl(
+            code="3231",
+            period="2026Q3",
+            values={
+                "operating_profit": "999,999",
+                "revenue": "1,149,090,429",
+                "basic_eps": "5.74",
+                "net_profit_parent": "18,401,661",
+            },
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            p_tampered = Path(tmp) / "tampered_3231.html"
+            p_tampered.write_bytes(tampered)
+            stdout_reg = io.StringIO()
+            with contextlib.redirect_stdout(stdout_reg):
+                rc_reg = extract_financials.main([
+                    "regress-rs32",
+                    "--sample-html", str(p_tampered),
+                    "--sample-url", "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3231&SYEAR=2026&SSEASON=3&REPORT_ID=C",
+                    "--sample-sha256", sha256(tampered),
+                    "--sample-captured-at", "2026-12-12T01:00:00+08:00",
+                ])
+            self.assertEqual(rc_reg, 2)
+            reg_out = json.loads(stdout_reg.getvalue())
+            self.assertFalse(reg_out["sample_3231_q3"]["all_numbers_match"])
 
 
 if __name__ == "__main__":

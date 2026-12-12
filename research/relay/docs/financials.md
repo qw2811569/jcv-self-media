@@ -11,10 +11,11 @@
 ## 1. 輸入契約與編碼驗證
 
 ### 1.1 收據與 HTML 輸入
-每次抽取需同時傳入官方財報 HTML 原始位元組（或路徑）與收據物件：
-- `url`：必須為 MOPS 網域（`mopsov.twse.com.tw` 或 `mops.twse.com.tw`）的 `https://` 網址；若為 `t164sb01` 端點，必含 `CO_ID`、`SYEAR`、`SSEASON`、`REPORT_ID=C` 查詢參數並與呼叫端指定的公司代號、年份、季度及合併報告代碼一致。
-- `sha256`：必須與傳入 HTML 原始位元組的 SHA-256 完全相符。
+每次抽取需同時傳入官方財報 HTML 原始位元組（或路徑）與收據物件（支援單一列物件或 `fetch_originals.py` 產出的 `relay-fetch/v1` 整份收據，後者以原始位元組 SHA-256 對應 `rows` 內之唯一紀錄）：
+- `url`：必須為 MOPS 網域（`mopsov.twse.com.tw` 或 `mops.twse.com.tw`）的 `https://` 網址（非數字或異常埠號回 `financial_url_invalid`）；若為 `t164sb01` 端點，必含 `CO_ID`、`SYEAR`、`SSEASON`、`REPORT_ID=C` 查詢參數並與呼叫端指定的公司代號、年份、季度及合併報告代碼一致。
+- `sha256`：必須與傳入 HTML 原始位元組的 SHA-256 完全相符；傳入 `relay-fetch/v1` 整份收據時，找不到對應列回 `financial_receipt_row_not_found`，多列內容不一致回 `financial_receipt_ambiguous_rows`，對應列為抓取失敗列回 `financial_receipt_row_failed`，不支援的收據版次回 `financial_receipt_schema_unsupported`。
 - `captured_at`（或 `capturedAt`）：必須為帶時區的 ISO 8601 時間字串。
+- `company_code`：必須為無前後空白的合法台股公司代號，含空白或缺漏一律以 `financial_invalid_company_code` 拒收。
 
 ### 1.2 實際編碼判斷與驗證
 MOPS 官方 HTML 檔頭常同時宣告 `<META ... charset=big5>` 與 `<?xml version="1.0" encoding="UTF-8"?>`，實際位元組卻可能包含 CP950 延伸字元（例如 3231 2026Q3 樣本中的「碁」`0xf9 0xd6`，嚴格 `utf-8` 與 `big5` 皆會解碼失敗，只有 `cp950`／`big5hkscs` 能完整還原）。
@@ -63,7 +64,7 @@ MOPS 官方 HTML 檔頭常同時宣告 `<META ... charset=big5>` 與 `<?xml vers
 
 ## 4. 已公布季 EPS
 
-`compute_published_eps` 分開列出兩個口徑，且 `period`、`basis` 必填：
+`compute_published_eps` 分開列出兩個口徑，且所有輸入（含單份／彙整之無數值／重編物件及 `basic_eps`／`net_profit_parent` 指標）之 `company_code`、`period`、`basis` 皆必填：
 1. `reported_basic_eps`：照錄官方財報公告的基本 EPS（`Decimal` 原值、單位、定位與原件指紋）。
 2. `computed_eps`：若呼叫端提供 `share_count`（拒絕 `float`、須正數）與必填 `share_source`，精算 `歸屬母公司淨利 ÷ 股數`（保留 `exact_fraction`、`value_4dp`、`value_2dp` 與 `share_source`）。
 3. `difference`：只照實列出數值差（`exact_fraction`、`computed_minus_reported_4dp`、`computed_minus_reported_2dp`、`matches_at_2dp`），**不寫原因推測**。
@@ -76,14 +77,14 @@ MOPS 官方 HTML 檔頭常同時宣告 `<META ... charset=big5>` 與 `<?xml vers
 `consolidate_reports` 依 `(company_code, period)` 彙整多份已抽取財報：
 - 若多份原件單季數字完全一致（以 `Decimal` 比較，例如僅編碼、擷取時間或 `2.5` vs `2.50` 寫法不同），合併為 `status: "ok"`、`restated: false`。
 - 若同公司同期出現兩份以上**數值不同**的財報，**兩份皆保留**於 `versions`，標記 `status: "restated"`、`restated: true`、`selected: null` 與 `differing_metrics`，**絕不自動挑選任一版**；「財」因子與 EPS 也會保留衝突狀態並回傳 `unknown`／待核。
-- 若同公司同期混雜有單季欄與無單季欄／缺欄位版本（`partial`），標記 `status: "report_conflict"`，不誤標為 `restated`。
+- 若同公司同期混雜有單季欄與無單季欄／缺欄位版本（`partial`），或混雜無單季欄（`no_single_quarter_data`）與壞檔（`extraction_error`），兩筆紀錄皆保留於 `versions` 並標記 `status: "report_conflict"`，不誤標為 `restated` 也不遺漏壞檔紀錄。
 
 ---
 
 ## 6. CLI 用法、Manifest 格式與 RS-32 回歸結果
 
-- `extract`：預設嚴格模式，缺任一必要欄位即 exit `2`；加上 `--allow-partial` 可保留已抽取欄位並標 `status: "partial"`。
-- `evaluate`：`--manifest` 傳入 `{"reports": [{"html_path", "receipt", "company_code", "period", "company_type"}], "share_counts": {"<code[:period]>": {"share_count", "share_source"}}}`；單一公司缺欄位或壞檔（`partial`／`extraction_error`）僅使該公司回傳 `unknown`，不會中斷其餘公司。`share_counts` 鍵名或欄位無效會直接拒收（exit `2`）。
+- `extract`：預設嚴格模式，缺任一必要欄位即 exit `2`；加上 `--allow-partial` 可保留已抽取欄位並標 `status: "partial"`。`--receipt` 同時接受單一列收據 JSON 或 `relay-fetch/v1` 整份收據 JSON。
+- `evaluate`：`--manifest` 傳入 `{"reports": [{"html_path", "receipt", "company_code", "period", "company_type"}], "share_counts": {"<code[:period]>": {"share_count", "share_source"}}}`；單一公司資料壞掉（缺 `receipt`、網址埠號非數字、代號前後空白、`partial`／`extraction_error`）僅使該筆或該公司記成失敗並回傳 `unknown`，不會中斷其餘公司。全數無 `extraction_error` 時 exit `0`，若任一公司或紀錄出現 `extraction_error`（含無法歸入公司時段之 `entry_errors`）時 exit `3`；`share_counts` 鍵名或欄位無效、manifest 格式錯誤等致命錯誤會直接拒收（exit `2`）。
 
 ```bash
 # 1. 抽取單份官方財報 HTML（可選填計算季 EPS）

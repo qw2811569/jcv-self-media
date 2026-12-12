@@ -172,38 +172,36 @@ def quantize_half_away(frac: Fraction, places: int) -> Decimal:
     return abs(result) if result == 0 else result
 
 
+def _validate_company_code(company_code) -> str:
+    if not isinstance(company_code, str) or company_code != company_code.strip() or not TW_CODE.match(company_code):
+        raise RelayError("financial_invalid_company_code", str(company_code))
+    return company_code
+
+
 def _validate_mops_url(url: str) -> str:
     if not isinstance(url, str) or not url or not url.isascii():
         raise RelayError("financial_url_invalid")
     if any(ch.isspace() or ord(ch) < 32 or ord(ch) == 127 for ch in url):
         raise RelayError("financial_url_invalid")
-    parsed = parse.urlsplit(url)
+    try:
+        parsed = parse.urlsplit(url)
+        port = parsed.port
+    except ValueError:
+        raise RelayError("financial_url_invalid") from None
     if parsed.scheme.lower() != "https" or not parsed.netloc or parsed.username or parsed.password:
         raise RelayError("financial_url_invalid")
     host = (parsed.hostname or "").lower()
-    if host not in ALLOWED_MOPS_HOSTS or parsed.port is not None:
+    if host not in ALLOWED_MOPS_HOSTS or port is not None:
         raise RelayError("financial_url_host_not_allowed", host)
     return url
 
 
-def validate_receipt(receipt: dict, raw_bytes: bytes) -> dict:
-    """核對輸入 HTML bytes 與收據（網址、SHA-256、抓取時間）。"""
-    if not isinstance(raw_bytes, (bytes, bytearray)):
-        raise RelayError("financial_receipt_invalid", "bytes_required")
-    raw = bytes(raw_bytes)
-    if not raw:
-        raise RelayError("financial_empty_html")
-    if len(raw) > MAX_HTML_BYTES:
-        raise RelayError("financial_html_too_large")
-    if not isinstance(receipt, dict):
-        raise RelayError("financial_receipt_invalid", "dict_required")
-
+def _validate_single_receipt_row(receipt: dict, actual_sha: str) -> dict:
     url = _validate_mops_url(receipt.get("url"))
 
     expected_sha = receipt.get("sha256")
     if not isinstance(expected_sha, str) or not HEX64.match(expected_sha):
         raise RelayError("financial_receipt_invalid", "sha256_format")
-    actual_sha = sha256(raw)
     if actual_sha != expected_sha:
         raise RelayError("financial_sha256_mismatch", f"expected={expected_sha},actual={actual_sha}")
 
@@ -224,6 +222,86 @@ def validate_receipt(receipt: dict, raw_bytes: bytes) -> dict:
         "sha256": actual_sha,
         "captured_at": parsed_time.isoformat(),
     }
+
+
+def validate_receipt(receipt: dict, raw_bytes: bytes) -> dict:
+    """核對輸入 HTML bytes 與收據（單一列物件或 relay-fetch/v1 整份收據）。"""
+    if not isinstance(raw_bytes, (bytes, bytearray)):
+        raise RelayError("financial_receipt_invalid", "bytes_required")
+    raw = bytes(raw_bytes)
+    if not raw:
+        raise RelayError("financial_empty_html")
+    if len(raw) > MAX_HTML_BYTES:
+        raise RelayError("financial_html_too_large")
+    if not isinstance(receipt, dict):
+        raise RelayError("financial_receipt_invalid", "dict_required")
+
+    actual_sha = sha256(raw)
+    schema = receipt.get("schema")
+    if schema == "relay-fetch/v1":
+        rows = receipt.get("rows")
+        if not isinstance(rows, list):
+            raise RelayError("financial_receipt_invalid", "rows_must_be_list")
+        if any(not isinstance(row, dict) for row in rows):
+            raise RelayError("financial_receipt_invalid", "row_not_dict")
+
+        matched = [row for row in rows if row.get("sha256") == actual_sha]
+        if not matched:
+            raise RelayError("financial_receipt_row_not_found", f"sha256={actual_sha}")
+
+        def _validate_fetch_row(row: dict) -> dict:
+            kind = row.get("kind")
+            if kind is not None and kind != "financial_report":
+                raise RelayError("financial_receipt_invalid", f"unsupported_kind:{kind}")
+            result_code = row.get("result_code")
+            if result_code is not None and result_code not in ("ok", "ok_content_changed", "soft_not_found"):
+                raise RelayError("financial_receipt_row_failed", str(result_code))
+            return _validate_single_receipt_row(row, actual_sha)
+
+        if len(matched) == 1:
+            return _validate_fetch_row(matched[0])
+
+        validated_pairs = []
+        for row in matched:
+            try:
+                validated_pairs.append((_validate_fetch_row(row), None))
+            except RelayError as err:
+                validated_pairs.append((None, err))
+        errors = [err for _, err in validated_pairs if err is not None]
+        norms = [norm for norm, err in validated_pairs if err is None]
+        if errors and norms:
+            raise RelayError("financial_receipt_ambiguous_rows", "inconsistent_rows")
+        if errors:
+            first_sig = (errors[0].code, errors[0].detail)
+            if any((e.code, e.detail) != first_sig for e in errors[1:]):
+                raise RelayError("financial_receipt_ambiguous_rows", "inconsistent_rows")
+            raise errors[0]
+
+        sigs = {
+            (
+                norm["url"],
+                norm["sha256"],
+                norm["captured_at"],
+                row.get("kind"),
+                row.get("co_id"),
+                row.get("result_code"),
+            )
+            for row, (norm, _) in zip(matched, validated_pairs)
+        }
+        if len(sigs) > 1:
+            if len({norm["url"] for norm in norms}) > 1:
+                detail = "url_mismatch"
+            elif len({norm["captured_at"] for norm in norms}) > 1:
+                detail = "captured_at_mismatch"
+            else:
+                detail = "metadata_mismatch"
+            raise RelayError("financial_receipt_ambiguous_rows", detail)
+        return norms[0]
+
+    if isinstance(schema, str) and schema.startswith("relay-fetch/"):
+        raise RelayError("financial_receipt_schema_unsupported", schema)
+
+    return _validate_single_receipt_row(receipt, actual_sha)
 
 
 def read_html_bytes(path) -> bytes:
@@ -819,9 +897,7 @@ def extract_report(
     allow_partial: bool = False,
 ) -> dict:
     """解析並驗證單份官方財報 HTML，回傳單季數字與完整出處指紋。"""
-    if not isinstance(company_code, str) or not TW_CODE.match(company_code.strip()):
-        raise RelayError("financial_invalid_company_code", str(company_code))
-    company_code = company_code.strip()
+    company_code = _validate_company_code(company_code)
     if company_type not in COMPANY_TYPES:
         raise RelayError("financial_unsupported_company_type", str(company_type))
     year, quarter, start_iso, end_iso = parse_period(period)
@@ -1150,6 +1226,18 @@ def consolidate_reports(reports: list[dict]) -> dict[tuple[str, str], dict]:
                     "versions": versions,
                     "other_attempts": fnf_items,
                 }
+        elif no_sq_items and err_items:
+            out[key] = {
+                "company_code": code,
+                "company_type": no_sq_items[0].get("company_type") or err_items[0].get("company_type"),
+                "period": period,
+                "status": "report_conflict",
+                "restated": False,
+                "conflict_reason": "mixed_no_single_quarter_data_and_extraction_error",
+                "selected": None,
+                "versions": no_sq_items + err_items,
+                "other_attempts": fnf_items,
+            }
         elif no_sq_items:
             out[key] = {
                 "company_code": code,
@@ -1597,10 +1685,7 @@ def _compute_single_version_eps(
     *,
     allow_missing_metrics: bool = False,
 ) -> dict:
-    company_code = report.get("company_code")
-    if not isinstance(company_code, str) or not TW_CODE.match(company_code.strip()):
-        raise RelayError("financial_invalid_company_code", str(company_code))
-    company_code = company_code.strip()
+    company_code = _validate_company_code(report.get("company_code"))
 
     period = report.get("period")
     if not isinstance(period, str) or not period.strip():
@@ -1632,8 +1717,11 @@ def _compute_single_version_eps(
                 "difference": None,
             }
         raise RelayError("financial_missing_metric", f"{company_code}/{period}/basic_eps")
-    if eps_metric.get("company_code") and eps_metric.get("company_code") != company_code:
-        raise RelayError("financial_company_mismatch", f"basic_eps:{eps_metric.get('company_code')}")
+    eps_co = eps_metric.get("company_code")
+    if eps_co is None or eps_co == "":
+        raise RelayError("financial_invalid_company_code", "basic_eps:missing_company_code")
+    if _validate_company_code(eps_co) != company_code:
+        raise RelayError("financial_company_mismatch", f"basic_eps:{eps_co}")
     if eps_metric.get("period") != period or eps_metric.get("basis") != "consolidated_single_quarter":
         raise RelayError("financial_period_required", "basic_eps")
 
@@ -1661,7 +1749,7 @@ def _compute_single_version_eps(
         if not isinstance(npp_metric, dict) or npp_metric.get("value") is None:
             if allow_missing_metrics:
                 return {
-                    "company_code": report.get("company_code"),
+                    "company_code": company_code,
                     "company_type": report.get("company_type"),
                     "period": period,
                     "period_start": start_iso,
@@ -1675,8 +1763,11 @@ def _compute_single_version_eps(
                     "difference": None,
                 }
             raise RelayError("financial_missing_metric", f"{company_code}/{period}/net_profit_parent")
-        if npp_metric.get("company_code") and npp_metric.get("company_code") != company_code:
-            raise RelayError("financial_company_mismatch", f"net_profit_parent:{npp_metric.get('company_code')}")
+        npp_co = npp_metric.get("company_code")
+        if npp_co is None or npp_co == "":
+            raise RelayError("financial_invalid_company_code", "net_profit_parent:missing_company_code")
+        if _validate_company_code(npp_co) != company_code:
+            raise RelayError("financial_company_mismatch", f"net_profit_parent:{npp_co}")
         if npp_metric.get("period") != period or npp_metric.get("basis") != "consolidated_single_quarter":
             raise RelayError("financial_period_required", "net_profit_parent")
         if npp_metric.get("unit") != "TWD":
@@ -1733,7 +1824,7 @@ def _compute_single_version_eps(
         }
 
     return {
-        "company_code": report.get("company_code"),
+        "company_code": company_code,
         "company_type": report.get("company_type"),
         "period": period,
         "period_start": start_iso,
@@ -1766,6 +1857,7 @@ def compute_published_eps(
         share_source_norm = _validate_share_source(share_source)
 
     if "restated" in report_or_consolidated or "versions" in report_or_consolidated:
+        outer_code = _validate_company_code(report_or_consolidated.get("company_code"))
         status = report_or_consolidated.get("status")
         if status == "restated" or report_or_consolidated.get("restated"):
             period = report_or_consolidated.get("period")
@@ -1775,18 +1867,22 @@ def compute_published_eps(
             version_entries = []
             for ver in report_or_consolidated.get("versions") or []:
                 if ver.get("status") in ("ok", "partial"):
-                    version_entries.append(
-                        _compute_single_version_eps(
-                            ver,
-                            share_count_dec,
-                            share_source_norm,
-                            allow_missing_metrics=allow_missing_metrics or ver.get("status") == "partial",
-                        )
+                    ver_eps = _compute_single_version_eps(
+                        ver,
+                        share_count_dec,
+                        share_source_norm,
+                        allow_missing_metrics=allow_missing_metrics or ver.get("status") == "partial",
                     )
+                    if ver_eps["company_code"] != outer_code:
+                        raise RelayError("financial_company_mismatch", f"{ver_eps['company_code']}!={outer_code}")
+                    version_entries.append(ver_eps)
                 else:
+                    ver_code = _validate_company_code(ver.get("company_code"))
+                    if ver_code != outer_code:
+                        raise RelayError("financial_company_mismatch", f"{ver_code}!={outer_code}")
                     version_entries.append(
                         {
-                            "company_code": ver.get("company_code"),
+                            "company_code": ver_code,
                             "period": ver.get("period"),
                             "basis": ver.get("basis"),
                             "status": ver.get("status"),
@@ -1794,7 +1890,7 @@ def compute_published_eps(
                         }
                     )
             return {
-                "company_code": report_or_consolidated.get("company_code"),
+                "company_code": outer_code,
                 "company_type": report_or_consolidated.get("company_type"),
                 "period": period,
                 "period_start": start_iso,
@@ -1806,19 +1902,22 @@ def compute_published_eps(
                 "versions": version_entries,
             }
         if status in ("ok", "partial") and isinstance(report_or_consolidated.get("selected"), dict):
-            return _compute_single_version_eps(
+            selected_eps = _compute_single_version_eps(
                 report_or_consolidated["selected"],
                 share_count_dec,
                 share_source_norm,
                 allow_missing_metrics=allow_missing_metrics or status == "partial",
             )
+            if selected_eps["company_code"] != outer_code:
+                raise RelayError("financial_company_mismatch", f"{selected_eps['company_code']}!={outer_code}")
+            return selected_eps
         if status in ("file_not_found", "no_single_quarter_data", "report_conflict", "extraction_error"):
             period = report_or_consolidated.get("period")
             if not isinstance(period, str) or not period.strip():
                 raise RelayError("financial_period_required")
             _, _, start_iso, end_iso = parse_period(period)
             return {
-                "company_code": report_or_consolidated.get("company_code"),
+                "company_code": outer_code,
                 "company_type": report_or_consolidated.get("company_type"),
                 "period": period,
                 "period_start": start_iso,
@@ -1831,13 +1930,14 @@ def compute_published_eps(
             }
         raise RelayError("financial_invalid_report")
 
-    if report_or_consolidated.get("status") in ("file_not_found", "no_single_quarter_data"):
+    if report_or_consolidated.get("status") in ("file_not_found", "no_single_quarter_data", "extraction_error"):
+        single_code = _validate_company_code(report_or_consolidated.get("company_code"))
         period = report_or_consolidated.get("period")
         if not isinstance(period, str) or not period.strip():
             raise RelayError("financial_period_required")
         _, _, start_iso, end_iso = parse_period(period)
         return {
-            "company_code": report_or_consolidated.get("company_code"),
+            "company_code": single_code,
             "company_type": report_or_consolidated.get("company_type"),
             "period": period,
             "period_start": start_iso,
@@ -1867,10 +1967,7 @@ def summarize_published_eps_quarters(eps_entries: list[dict], *, include_sum: bo
     for entry in eps_entries:
         if not isinstance(entry, dict):
             raise RelayError("financial_invalid_report")
-        code = entry.get("company_code")
-        if not isinstance(code, str) or not TW_CODE.match(code.strip()):
-            raise RelayError("financial_invalid_company_code", str(code))
-        code = code.strip()
+        code = _validate_company_code(entry.get("company_code"))
         if expected_code is None:
             expected_code = code
         elif code != expected_code:
