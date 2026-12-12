@@ -258,7 +258,14 @@ def validate_receipt(receipt: dict, raw_bytes: bytes) -> dict:
                 raise RelayError("financial_receipt_invalid", "missing_result_code")
             if result_code not in ("ok", "ok_content_changed", "soft_not_found"):
                 raise RelayError("financial_receipt_row_failed", result_code)
-            return _validate_single_receipt_row(row, actual_sha)
+            row_co_id = row.get("co_id")
+            if not isinstance(row_co_id, str) or row_co_id != row_co_id.strip() or not TW_CODE.match(row_co_id):
+                raise RelayError("financial_receipt_invalid", f"invalid_co_id:{row_co_id}")
+            norm = _validate_single_receipt_row(row, actual_sha)
+            query = parse.parse_qs(parse.urlsplit(norm["url"]).query, keep_blank_values=True)
+            if "CO_ID" in query and query["CO_ID"] != [row_co_id]:
+                raise RelayError("financial_receipt_invalid", "row_co_id_url_mismatch")
+            return norm
 
         if len(matched) == 1:
             return _validate_fetch_row(matched[0])

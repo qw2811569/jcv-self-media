@@ -1888,6 +1888,8 @@ class Round8MinorFixesTests(FetchTestCase):
             "<html><head><title>2025 Consolidated Financial Report</title></head><body><div class='header'><div>9901 測試甲 2025Q3 Consolidated Financial Report</div></div></body></html>",
             "<html><head><title>Financial report</title></head><body><div class='header'><div>9901 測試甲 2025-09-30 September 30, 2026 and 2025 2025Q3 Consolidated Financial Report</div></div></body></html>",
             "<html><head><title>Financial report</title></head><body><div class='header'><div>9901 測試甲 2026 &amp; 2025 2025Q3 Consolidated Financial Report</div></div></body></html>",
+            "<html><head><title>Financial report</title></head><body><div class='header'><div>9901 測試甲 2025 &amp; 2024 2025Q3 Consolidated Financial Report</div></div></body></html>",
+            "<html><head><title>Financial report</title></head><body><div class='header'><div>9901 測試甲 2025 and 2024 2025Q3 Consolidated Financial Report</div></div></body></html>",
             "<html><head><title>Financial report</title></head><body><div class='header'><div>9901 測試甲 Q3 2025 2025.Q3 2025H1 H1 2025 2025Q3 Consolidated Financial Report</div></div></body></html>",
             make_financial_html("9901", "測試甲", 2025, 3).decode("cp950"),
         ]

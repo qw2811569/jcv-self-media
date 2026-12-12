@@ -711,7 +711,11 @@ _FIN_YEAR_BEFORE_REPORT_RE = re.compile(
 )
 _FIN_ZH_PREFIX_YEAR_RE = re.compile(r"(?<![0-9A-Za-z])(?:西元|民國)\s*(?:19|20)?\d{2,4}\b")
 _FIN_FY_YEAR_RE = re.compile(r"(?<![0-9A-Za-z])(?:FY|CY)\s*(?:19|20)\d{2}\b", re.I)
-_FIN_CONJ_YEAR_RE = re.compile(r"(?:\b(?:and|to|through|vs\.?|versus)|&)\s+(?:19|20)\d{2}\b", re.I)
+_FIN_CONJ_YEAR_RE = re.compile(
+    r"(?<![0-9A-Za-z])(?:19|20)\d{2}(?:\s*(?:,|/|、)\s*(?:19|20)\d{2})*\s*"
+    r"(?:\b(?:and|to|through|vs\.?|versus)\b|&)\s*(?:19|20)\d{2}(?![0-9A-Za-z])",
+    re.I,
+)
 
 
 def _strip_financial_year_tokens(text: str) -> str:

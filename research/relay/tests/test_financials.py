@@ -1036,8 +1036,9 @@ class T3FinancialsFixesTests(unittest.TestCase):
                                 "period": "2026Q3",
                                 "company_type": "general",
                             },
-                            # 9904: 公司代號前後有空白
-                            {"html_path": "9904_q3.html", "receipt": _make_receipt(raw_9904, code="9904", period="2026Q3"), "company_code": " 9904 ", "period": "2026Q3", "company_type": "general"},
+                            # 9904: 公司代號前後有空白且 company_type 不同於後續正常 9904，不得拖垮整批或污染正常 9904 的類型
+                            {"html_path": "9904_q3.html", "receipt": _make_receipt(raw_9904, code="9904", period="2026Q3"), "company_code": " 9904 ", "period": "2026Q3", "company_type": "financial_holding"},
+                            {"html_path": "9904_q3.html", "receipt": _make_receipt(raw_9904, code="9904", period="2026Q3"), "company_code": "9904", "period": "2026Q3", "company_type": "general"},
                             # 無效鍵值筆也不可中斷 9901
                             {"html_path": "9904_q3.html", "receipt": _make_receipt(raw_9904, code="9904", period="2026Q3"), "company_code": "BAD!", "period": "2026Q3", "company_type": "general"},
                         ]
@@ -1063,8 +1064,13 @@ class T3FinancialsFixesTests(unittest.TestCase):
             self.assertEqual(by_co["9902"]["periods"]["2026Q3"]["versions"][0]["reason_code"], "financial_receipt_invalid")
             self.assertEqual(by_co["9903"]["periods"]["2026Q3"]["status"], "extraction_error")
             self.assertEqual(by_co["9903"]["periods"]["2026Q3"]["versions"][0]["reason_code"], "financial_url_invalid")
-            self.assertEqual(by_co["9904"]["periods"]["2026Q3"]["status"], "extraction_error")
-            self.assertEqual(by_co["9904"]["periods"]["2026Q3"]["versions"][0]["reason_code"], "financial_invalid_company_code")
+            self.assertEqual(by_co["9904"]["periods"]["2026Q3"]["status"], "report_conflict")
+            self.assertEqual(
+                {v["status"] for v in by_co["9904"]["periods"]["2026Q3"]["versions"]},
+                {"ok", "extraction_error"},
+            )
+            err_9904 = next(v for v in by_co["9904"]["periods"]["2026Q3"]["versions"] if v["status"] == "extraction_error")
+            self.assertEqual(err_9904["reason_code"], "financial_invalid_company_code")
             self.assertEqual(len(ev_out["entry_errors"]), 1)
             self.assertEqual(ev_out["entry_errors"][0]["reason_code"], "financial_invalid_company_code")
 
@@ -1250,7 +1256,7 @@ class T3FinancialsFixesTests(unittest.TestCase):
             full_receipt,
             rows=[
                 full_receipt["rows"][1],
-                dict(full_receipt["rows"][1], url="https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=9999&SYEAR=2026&SSEASON=3&REPORT_ID=C"),
+                dict(full_receipt["rows"][1], co_id="9999", url="https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=9999&SYEAR=2026&SSEASON=3&REPORT_ID=C"),
             ],
         )
         with self.assertRaises(RelayError) as ctx_du:
@@ -1294,6 +1300,12 @@ class T3FinancialsFixesTests(unittest.TestCase):
         with self.assertRaises(RelayError) as ctx_no_rc:
             financials.validate_receipt(dict(full_receipt, rows=[row_no_rc]), raw_target)
         self.assertEqual(ctx_no_rc.exception.code, "financial_receipt_invalid")
+
+        row_bad_coid = dict(full_receipt["rows"][1], co_id="2330")
+        with self.assertRaises(RelayError) as ctx_coid:
+            financials.validate_receipt(dict(full_receipt, rows=[row_bad_coid]), raw_target)
+        self.assertEqual(ctx_coid.exception.code, "financial_receipt_invalid")
+        self.assertEqual(ctx_coid.exception.detail, "row_co_id_url_mismatch")
 
         # 不支援的 relay-fetch schema 版本
         bad_schema = dict(full_receipt, schema="relay-fetch/v2")
@@ -1347,8 +1359,10 @@ class T3FinancialsFixesTests(unittest.TestCase):
             financials.decode_html_bytes(polyglot_tie)
         self.assertEqual(ctx_amb.exception.code, "financial_encoding_ambiguous")
 
-        # 加上只對其中一方有意義的財報關鍵詞（UTF-8 的「合併財務報告」在 CP950 會變成無關字），應該消歧為 utf-8
-        polyglot_zh = "<html><body>合併財務報告 營業利益 親親</body></html>".encode("utf-8")
+        # 加上只對其中一方有意義的財報關鍵詞（UTF-8 的「淨利」在 big5hkscs 也可嚴格解碼為「瘛典⏚」），確保真的進入關鍵詞消歧分支
+        polyglot_zh = "<html><body>淨利</body></html>".encode("utf-8")
+        self.assertNotEqual(polyglot_zh.decode("utf-8"), polyglot_zh.decode("big5hkscs"))
+        self.assertTrue(financials._is_plausible_decoded_text(polyglot_zh.decode("big5hkscs"), True))
         dec = financials.decode_html_bytes(polyglot_zh)
         self.assertEqual(dec["detected_encoding"], "utf-8")
 

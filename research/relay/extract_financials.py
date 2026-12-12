@@ -119,15 +119,12 @@ def cmd_evaluate(args) -> dict:
             continue
 
         slot_code = stripped_code
-        if ctype in financials.COMPANY_TYPES:
-            company_types.setdefault(slot_code, ctype)
-            if company_types[slot_code] != ctype:
-                raise RelayError("financial_company_type_conflict", slot_code)
-
         try:
             financials._validate_company_code(raw_code)
             if ctype not in financials.COMPANY_TYPES:
                 raise RelayError("financial_unsupported_company_type", str(ctype))
+            if slot_code in company_types and company_types[slot_code] != ctype:
+                raise RelayError("financial_company_type_conflict", slot_code)
             html_ref_raw = entry.get("html_path")
             if not isinstance(html_ref_raw, str) or not html_ref_raw.strip():
                 raise RelayError("financial_html_path_invalid")
@@ -136,16 +133,16 @@ def cmd_evaluate(args) -> dict:
             html_ref = Path(html_ref_raw)
             html_path = html_ref if html_ref.is_absolute() else (base_dir / html_ref)
             raw = financials.read_html_bytes(html_path)
-            extracted.append(
-                financials.extract_report(
-                    raw,
-                    entry["receipt"],
-                    raw_code,
-                    slot_period,
-                    ctype,
-                    allow_partial=True,
-                )
+            report = financials.extract_report(
+                raw,
+                entry["receipt"],
+                raw_code,
+                slot_period,
+                ctype,
+                allow_partial=True,
             )
+            company_types.setdefault(slot_code, ctype)
+            extracted.append(report)
         except RelayError as err:
             extracted.append(
                 {
