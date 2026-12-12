@@ -20,7 +20,7 @@ import sys
 import tempfile
 import unicodedata
 
-from . import deck, fetch, financials, jsjson, pdftext, search
+from . import citations, deck, fetch, financials, jsjson, pdftext, search
 from .common import (
     TAIPEI,
     TW_CODE,
@@ -29,12 +29,15 @@ from .common import (
     safe_dir,
     sha256,
     taipei_now,
+    well_formed,
     write_atomic,
 )
 
 SCHEMA_RUN = "rk-run/v1"
 SCHEMA_COMPANIES = "rk-companies/v1"
 SCHEMA_INDEX_META = "rk-index-meta/v1"
+SCHEMA_CHECK_INPUT = "rk-check-input/v1"
+SCHEMA_CHECK = "rk-check/v1"
 
 EXIT_OK = 0
 EXIT_ERROR = 2
@@ -69,7 +72,6 @@ _SUSPECT_PAGE_MARKER_RE = re.compile(
     re.M,
 )
 
-_NUMBER_MARKS = frozenset(unicodedata.normalize("NFKC", "+-−‐‑‒–—▲▼△▽()"))
 # T2 v2 排序固定為「命中頁→相鄰頁→未命中頁」的版本；只有認得的版本才能推論截斷只截到未命中頁。
 _KNOWN_V2_RANKING = "keyword-neighbor-none/v1"
 _CJK_TOKEN_CHAR_RE = re.compile(
@@ -1485,12 +1487,23 @@ def run_get(
 # 數字核對與 token 估算
 # ---------------------------------------------------------------------------
 
+def _is_punctuation_or_symbol(ch: str) -> bool:
+    return unicodedata.category(ch)[0] in "PS"
+
+
+def _number_tokens(text: str) -> tuple[list[str], set[int]]:
+    tokens = unicodedata.normalize("NFKC", text).split()
+    numeric = {i for i, token in enumerate(tokens) if any(ch.isdigit() for ch in token)}
+    marked_neighbors = {
+        i for i, token in enumerate(tokens)
+        if (i - 1 in numeric or i + 1 in numeric) and any(_is_punctuation_or_symbol(ch) for ch in token)
+    }
+    return tokens, numeric | marked_neighbors
+
+
 def _numeric_token_counts(text: str) -> Counter[str]:
-    return Counter(
-        token
-        for token in unicodedata.normalize("NFKC", text).split()
-        if any(ch.isdigit() or ch in _NUMBER_MARKS for ch in token)
-    )
+    tokens, checked = _number_tokens(text)
+    return Counter(token for i, token in enumerate(tokens) if i in checked)
 
 
 def _pair_mismatches(ocr_counter: Counter, tl_counter: Counter) -> list[dict]:
@@ -1508,6 +1521,9 @@ def _pair_mismatches(ocr_counter: Counter, tl_counter: Counter) -> list[dict]:
     # 依數字骨架相似度先配對（例如 63056 vs 63066、4.476 vs 4476）
     for o_val in ocr_extra:
         o_skel = skeleton(o_val)
+        if not o_skel:
+            pairs.append({"image_ocr": o_val, "text_layer": None})
+            continue
         best_idx = None
         best_score = -1
         for idx, t_val in enumerate(tl_extra):
@@ -1537,7 +1553,7 @@ def _pair_mismatches(ocr_counter: Counter, tl_counter: Counter) -> list[dict]:
 
 
 def compare_page_numbers(image_ocr_text: str, text_layer_text: str) -> dict:
-    """比對同一頁兩種文字中含數字或核對記號的整串字。"""
+    """比對兩層文字中的數字串，以及緊鄰數字串且含記號的整串字。"""
     if not isinstance(text_layer_text, str) or not text_layer_text.strip():
         return {
             "needs_human": True,
@@ -1762,6 +1778,314 @@ def _load_pdftext_for_sha(home: Path, pdf_sha: str) -> dict | None:
         return None
 
 
+# ---------------------------------------------------------------------------
+# `rk check`
+# ---------------------------------------------------------------------------
+
+_CHECK_NOTE_SOURCE = re.compile(r"\s*〔([0-9]{4,6}[A-Z]?)(?:\s*第\s*([0-9]+)\s*頁)?〕\s*\Z")
+_CHECK_REASONS = {
+    "verbatim": "引文與內建文字核對通過",
+    "quote_not_found": "找不到引文",
+    "quote_not_whole_sentence": "引文只符合原頁的一部分",
+    "quote_cross_page": "引文跨頁",
+    "quote_ambiguous": "找到多處相同引文",
+    "page_unknown": "找不到指定頁碼",
+    "original_missing": "原件缺失或無法驗證",
+}
+
+
+def _validate_check_items(items: list[dict]) -> None:
+    required = {"id", "stock_code", "quote"}
+    if not isinstance(items, list):
+        raise RkError("check_input_invalid", "items 必須是陣列")
+    for i, item in enumerate(items, 1):
+        if (
+            not isinstance(item, dict)
+            or set(item) - (required | {"page"})
+            or not all(
+                isinstance(item.get(key), str) and item[key].strip() and well_formed(item[key])
+                for key in required
+            )
+            or not TW_CODE.fullmatch(item["stock_code"])
+        ):
+            raise RkError("check_input_invalid", f"第 {i} 筆的 id、stock_code 或 quote 格式錯誤")
+        if "page" in item:
+            page = item["page"]
+            if (
+                not isinstance(page, dict)
+                or set(page) != {"original_sha256", "page_number"}
+                or not isinstance(page["original_sha256"], str)
+                or not deck.HEX64.fullmatch(page["original_sha256"])
+                or type(page["page_number"]) is not int
+                or page["page_number"] < 1
+            ):
+                raise RkError("check_input_invalid", f"第 {i} 筆的 page 格式錯誤")
+
+
+def _load_check_corpus(home: Path, stock_codes: set[str]) -> tuple[dict, dict, str]:
+    blobs = home / "fetch" / "blobs"
+    for folder in (home / "verified", home / "pdftext", blobs.parent, blobs):
+        if folder.is_symlink():
+            raise RkError("state_symlink", folder.name)
+
+    companies: dict[str, list[dict]] = {}
+    extracts = {}
+    fingerprints = []
+    for document in load_verified_decks(home):
+        if document.get("intake_source") != "verified":
+            continue
+        code = document.get("stock_code")
+        original_sha = document.get("original_sha256")
+        if (
+            not isinstance(code, str) or not TW_CODE.fullmatch(code)
+            or not isinstance(original_sha, str) or not deck.HEX64.fullmatch(original_sha)
+            or not is_iso_date(document.get("doc_date"))
+            or not isinstance(document.get("pages"), list)
+            or any(not isinstance(page, dict) for page in document["pages"])
+        ):
+            raise RkError("verified_deck_corrupt")
+        companies.setdefault(code, []).append(document)
+
+        extracted = _load_pdftext_for_sha(home, original_sha)
+        if extracted and extracted["source"]["sha256"] != original_sha:
+            extracted = None
+        if code in stock_codes:
+            extracts[original_sha] = extracted
+
+        original = blobs / f"{original_sha}.pdf"
+        fingerprints.append((
+            jsjson.fingerprint(document),
+            extracted["document_fingerprint"] if extracted else "",
+            not original.is_symlink() and original.is_file(),
+        ))
+
+    return companies, extracts, jsjson.fingerprint(sorted(fingerprints))
+
+
+def _compact_number_context(text: str) -> tuple[str, dict[int, int], list[tuple[int, int]]]:
+    tokens, checked = _number_tokens(text)
+    parts = []
+    checked_spans = {}
+    token_spans = []
+    offset = 0
+    for i, token in enumerate(tokens):
+        if i in checked:
+            checked_spans[offset] = offset + len(token)
+        else:
+            token = "".join(ch for ch in token if not _is_punctuation_or_symbol(ch))
+        parts.append(token)
+        token_spans.append((offset, offset + len(token)))
+        offset += len(token)
+    return "".join(parts), checked_spans, token_spans
+
+
+def _native_contains_numeric_quote(quote: str, native_text: str) -> bool:
+    quote_compact, quote_spans, _ = _compact_number_context(quote)
+    layer_compact, layer_spans, layer_tokens = _compact_number_context(native_text)
+    token_starts = {left for left, _ in layer_tokens}
+    token_ends = {right for _, right in layer_tokens}
+    start = layer_compact.find(quote_compact)
+    while start != -1:
+        end = start + len(quote_compact)
+        # 引文的頭尾和其中須核對的字串，都要在命中位置對到完整的串。
+        if (
+            start in token_starts and end in token_ends
+            and all(layer_spans.get(start + left) == start + right for left, right in quote_spans.items())
+        ):
+            return True
+        start = layer_compact.find(quote_compact, start + 1)
+    return False
+
+
+def _check_quote_numbers(quote: str, match: dict, extracted: dict | None) -> tuple[list[dict], str | None]:
+    page_number = match["page_number"]
+    cached_pages = extracted["pages"] if extracted else []
+    native_text = None
+    ocr_text = match["evidence_text"] if match["text_source"] == "image_ocr" else ""
+    if page_number <= len(cached_pages):
+        cached = cached_pages[page_number - 1]
+        if cached["page_text_sha256"] == match["page_text_sha256"]:
+            native_text = cached["text_layer"]["text"]
+            ocr_text = cached["image_ocr"]["text"]
+
+    required = _numeric_token_counts(quote)
+    from_ocr = _numeric_token_counts(ocr_text)
+    from_layer = _numeric_token_counts(native_text or "")
+    numbers = [
+        {"text": token, "in_image_ocr": count <= from_ocr[token], "in_text_layer": count <= from_layer[token]}
+        for token, qty in required.items()
+        for count in range(1, qty + 1)
+    ]
+    if native_text is None:
+        return numbers, "找不到可核對的 PDF 內建文字取字紀錄"
+    if not native_text.strip():
+        return numbers, "整頁沒有 PDF 內建文字"
+    missing = required - from_layer
+    if missing:
+        details = "、".join(f"「{token}」（少 {count} 次）" for token, count in missing.items())
+        return numbers, f"PDF 內建文字找不到足夠次數的{details}"
+    if required:
+        if not _native_contains_numeric_quote(quote, native_text):
+            details = "、".join(f"「{token}」" for token in required)
+            return numbers, f"PDF 內建文字找不到含{details}的原句"
+        return numbers, "含數字的引文目前一律回原頁核對（逐行對位未完成，另開單）"
+    return numbers, None
+
+
+def _check_item(item, documents, blobs, verified, extracts, note_page):
+    result = {
+        "id": item["id"], "ok": False, "code": "original_missing",
+        "original_sha256": None, "url": None, "doc_date": None, "page_number": None,
+        "page_text_sha256": None, "numbers": [], "needs_human": False,
+    }
+    locator = item.get("page")
+    page_number = locator["page_number"] if locator else note_page
+    if locator:
+        documents = [d for d in documents if d["original_sha256"] == locator["original_sha256"]]
+    elif note_page is not None:
+        documents = [d for d in documents if any(p.get("page_number") == note_page for p in d["pages"])]
+        if not documents:
+            return dict(result, code="page_unknown", page_number=note_page), None
+        latest = max(d["doc_date"] for d in documents)
+        documents = [d for d in documents if d["doc_date"] == latest]
+    if not documents:
+        return result, None
+
+    quote = item["quote"]
+    matches = []
+    failure_codes = set()
+    pinned_source = {}
+    for document in documents:
+        original_sha = document["original_sha256"]
+        key = id(document)
+        if key not in verified:
+            original = blobs / f"{original_sha}.pdf"
+            verified[key] = deck.verify_deck_original(document, original)["ok"]
+        if not verified[key]:
+            return result, None
+
+        source = {"original_sha256": original_sha, "url": document["source_url"], "doc_date": document["doc_date"]}
+        pages = document["pages"]
+        if page_number is not None:
+            pages = [p for p in pages if p["page_number"] == page_number]
+            if len(documents) == 1:
+                pinned_source = dict(source, page_number=page_number)
+                if pages:
+                    pinned_source["page_text_sha256"] = pages[0]["page_text_sha256"]
+            if not pages:
+                return dict(result, code="page_unknown", **pinned_source), None
+            citation_deck = dict(document, pages=pages)
+        else:
+            needle = citations.normalize(quote)[0]
+            # 無單頁命中時仍請 citations 核一次，以保留跨頁結果。
+            pages = [p for p in pages if needle in citations.normalize(p["page_text"])[0]] or pages[:1]
+            citation_deck = document
+
+        for page in pages:
+            found = citations.find_in_deck(quote, citation_deck, page_number=page["page_number"])
+            if not found["ok"]:
+                if found["code"] in {"deck_metadata_missing", "deck_page_sha256_mismatch"}:
+                    return result, None
+                failure_codes.add(found["code"])
+                continue
+            if matches or (page_number is None and len(found["highlights"]) > 1):
+                return dict(result, code="quote_ambiguous"), None
+            matches.append((found, source))
+
+    if not matches:
+        code = "quote_not_found"
+        if "quote_cross_page" in failure_codes:
+            code = "quote_cross_page"
+        elif "quote_not_whole_line" in failure_codes:
+            code = "quote_not_whole_sentence"
+        return dict(result, code=code, **pinned_source), None
+
+    match, source = matches[0]
+    numbers, number_issue = _check_quote_numbers(quote, match, extracts.get(source["original_sha256"]))
+    ok = number_issue is None
+    return dict(
+        result, **source, ok=ok, code="verbatim" if ok else "number_mismatch", needs_human=not ok,
+        page_number=match["page_number"], page_text_sha256=match["page_text_sha256"], numbers=numbers,
+    ), number_issue
+
+
+def _check_items(items, data_dir, note_pages):
+    _validate_check_items(items)
+    home = resolve_rk_home(data_dir)
+    companies, extracts, fingerprint = _load_check_corpus(home, {item["stock_code"] for item in items})
+    blobs = home / "fetch" / "blobs"
+    verified = {}
+    checked, number_issues = [], []
+    for item in items:
+        row, issue = _check_item(item, companies.get(item["stock_code"], []), blobs, verified, extracts, note_pages.get(item["id"]))
+        checked.append(row)
+        number_issues.append(issue)
+    ok = sum(row["ok"] for row in checked)
+    return {
+        "schema": SCHEMA_CHECK,
+        "data_dir_fingerprint": fingerprint,
+        "items": checked,
+        "summary": {"ok": ok, "failed": len(checked) - ok, "needs_human": sum(row["needs_human"] for row in checked)},
+    }, number_issues
+
+
+def check_items(items, data_dir=None):
+    """唯讀核對 rk-check/v1，`items` 為 rk-check-input/v1 的陣列。"""
+    report, _ = _check_items(items, data_dir, {})
+    return report
+
+
+def check_note(note: str, data_dir=None) -> tuple[dict, str]:
+    items, note_pages, skipped = [], {}, []
+    lines = []
+    for line_no, line in enumerate(note.splitlines(), 1):
+        if not line.startswith("> "):
+            continue
+        source = _CHECK_NOTE_SOURCE.search(line, 2)
+        quote = line[2:source.start() if source else len(line)].strip()
+        if not quote:
+            lines.append((line_no, f"略過：引文是空的｜筆記第 {line_no} 行"))
+            continue
+        if source is None:
+            skipped.append(line_no)
+            continue
+        items.append({"id": str(line_no), "stock_code": source[1], "quote": quote})
+        if source[2]:
+            note_pages[str(line_no)] = int(source[2])
+
+    report, number_issues = _check_items(items, data_dir, note_pages)
+    for item, row, number_issue in zip(items, report["items"], number_issues):
+        status = "ok" if row["ok"] else "要人看" if row["needs_human"] else "不符"
+        reason = number_issue or _CHECK_REASONS[row["code"]]
+        date, page, sha, url = (row[k] for k in ("doc_date", "page_number", "original_sha256", "url"))
+        where = f"{item['stock_code']}｜{date or '—'}｜第 {page if page is not None else '—'} 頁｜{sha[:12] if sha else '—'}｜{url or '—'}"
+        lines.append((int(row["id"]), f"{status}｜筆記第 {row['id']} 行｜{reason}｜{where}"))
+
+    rendered = []
+    omitted = len(lines) + len(skipped)
+    skip_heading = ["略過：沒標代號"] if skipped else []
+
+    def append_rows(rows, reserved=()):
+        nonlocal omitted
+        for line in rows:
+            notice = [f"還有 {omitted - 1} 筆沒列"] if omitted > 1 else []
+            candidate = "\n".join([*rendered, line, *reserved, *notice]) + "\n"
+            if estimate_tokens(candidate) > DEFAULT_BUDGET_TOKENS:
+                break
+            rendered.append(line)
+            omitted -= 1
+
+    append_rows((line for _, line in sorted(lines)), skip_heading)
+    if skipped:
+        rendered.extend(skip_heading)
+        append_rows(f"- 筆記第 {line_no} 行" for line_no in skipped)
+    if omitted:
+        rendered.append(f"還有 {omitted} 筆沒列")
+    if not rendered:
+        rendered.append("沒有可核對的引用行")
+    return report, "\n".join(rendered) + "\n"
+
+
 def _build_page_footer_lines(
     co_id: str,
     page_num: int,
@@ -1786,8 +2110,8 @@ def _build_page_footer_lines(
         f"[要人看，用 `{cmd_hint}` 看原頁] 圖片辨識與 PDF 內建文字數字對不上，不可直接引用（HA 12/12 裁示）："
     ]
     for pair in check_res.get("mismatches") or ():
-        ocr_s = pair["image_ocr"] if pair["image_ocr"] is not None else "（無對應）"
-        tl_s = pair["text_layer"] if pair["text_layer"] is not None else "（無對應）"
+        ocr_s = pair["image_ocr"] if pair["image_ocr"] is not None else "（無）"
+        tl_s = pair["text_layer"] if pair["text_layer"] is not None else "（無）"
         lines.append(f"- 圖片辨識：{ocr_s} ｜ PDF 內建文字：{tl_s}")
     return lines
 

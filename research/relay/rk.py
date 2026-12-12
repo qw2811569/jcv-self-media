@@ -18,7 +18,7 @@ from relaylib.common import RelayError  # noqa: E402
 def build_parser() -> argparse.ArgumentParser:
     top = argparse.ArgumentParser(
         prog="rk",
-        description="個人研究工具箱：抓原件、取字、收件、建索引、一頁包、財報小表與原頁檢視（不叫 AI）",
+        description="個人研究工具箱：抓原件、取字、收件、建索引、一頁包、財報小表、原頁檢視與引文核對（不叫 AI）",
     )
     top.add_argument("--home", help="資料夾路徑（預設讀 RK_HOME，再預設 ~/rk-data）")
     top.add_argument("--json", action="store_true", help="改以 JSON 格式輸出")
@@ -60,6 +60,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_page.add_argument("--no-open", action="store_true", help="只產生 PNG 圖片檔，不呼叫 open 開啟")
 
     sub.add_parser("status", help="顯示資料夾內公司、最新日期、索引與上次抓取結果")
+
+    p_check = sub.add_parser("check", help="唯讀核對筆記.md 或 JSON 裡的引文和數字")
+    p_check.add_argument("note", nargs="?", type=Path, metavar="筆記.md", help="Markdown 筆記檔名")
+    p_check.add_argument("--json", action="store_true", default=argparse.SUPPRESS, help="輸出 rk-check/v1")
+    p_check.add_argument("--input", type=Path, metavar="檔案", help="rk-check-input/v1 JSON 檔名，搭配 --json")
 
     return top
 
@@ -153,8 +158,25 @@ def main(
             print(rendered, end="")
             return int(res["exit_code"])
 
+        if args.command == "check":
+            if args.json and args.input is not None and args.note is None:
+                data = jsjson.loads(args.input.read_bytes())
+                if (
+                    not isinstance(data, dict) or set(data) != {"schema", "items"}
+                    or data["schema"] != toolbox.SCHEMA_CHECK_INPUT
+                ):
+                    raise toolbox.RkError("check_input_invalid", "請提供 rk-check-input/v1")
+                res = toolbox.check_items(data["items"], data_dir=home)
+                rendered = jsjson.pretty(res)
+            elif not args.json and args.input is None and args.note is not None:
+                res, rendered = toolbox.check_note(args.note.read_text(encoding="utf-8"), data_dir=home)
+            else:
+                raise toolbox.RkError("check_input_invalid", "用法：rk check 筆記.md 或 rk check --json --input 檔案")
+            print(rendered, end="")
+            return toolbox.EXIT_NEEDS_HUMAN if res["summary"]["failed"] else toolbox.EXIT_OK
+
     except RelayError as error:
-        if args.json:
+        if args.json and args.command != "check":
             payload = {"ok": False, "code": error.code, "detail": error.detail}
             cands = getattr(error, "candidates", None)
             if cands:
@@ -164,7 +186,7 @@ def main(
             print(toolbox.format_error_report(error), end="", file=sys.stderr)
         return toolbox.EXIT_ERROR
     except Exception as error:  # noqa: BLE001 - 不把檔案內容或秘密帶進 log
-        if args.json:
+        if args.json and args.command != "check":
             print(jsjson.pretty({"ok": False, "code": "internal_error", "detail": type(error).__name__}), end="")
         else:
             print(f"錯誤（internal_error）：{type(error).__name__}\n", end="", file=sys.stderr)
