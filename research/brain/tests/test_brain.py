@@ -1,6 +1,6 @@
+import fcntl
 import hashlib
 import json
-import os
 import subprocess
 import sys
 import tempfile
@@ -173,6 +173,7 @@ class BrainCLI(unittest.TestCase):
         kinds = {conflict["kind"] for conflict in report["conflicts"]}
         self.assertIn("forecast_reveal_profile_mismatch", kinds)
         self.assertIn("post_result_ruling", kinds)
+        self.assertIn("step1_version_unresolved", kinds)
         self.assertEqual(report["candidate_difference_counts"], {
             "candidate_pool_verdict_differs": 1, "official_slot_missing_from_candidate_pool": 1,
         })
@@ -184,7 +185,7 @@ class BrainCLI(unittest.TestCase):
         result = self.run_cli("import-step1")
         self.assertEqual(result.returncode, 1)
         self.assertIn("fingerprint", self.report(result)["errors"][0])
-        self.assertEqual((self.data / "settlements.jsonl").read_bytes(), b"")
+        self.assertFalse((self.data / "settlements.jsonl").exists())
 
         path = self.podcast / "podcast/ep6/verdicts.computed.json"
         payload = json.loads(path.read_text())
@@ -215,7 +216,7 @@ class BrainCLI(unittest.TestCase):
         path = self.data / "settlements.jsonl"
         original = path.read_bytes()
         prior = jsonl(original)[0]
-        correction = {**prior, "settlement_id": "EP4-fake-a-r1", "call_id": "fake-a-r1",
+        correction = {**prior, "settlement_id": "EP4-fake-a-i2",
                       "supersedes": prior["settlement_id"], "verdict": "miss", "big": False}
         with path.open("ab") as handle:
             handle.write(json_bytes(correction))
@@ -223,6 +224,71 @@ class BrainCLI(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(path.read_bytes(), original + json_bytes(correction))
         self.assertEqual(self.report(result)["population"]["official"], 2)
+
+    def test_conflicting_markdown_rule_and_window_are_preserved_in_check_receipt(self):
+        strategy_doc = self.step1 / "strategies.md"
+        with strategy_doc.open("a", encoding="utf-8") as output:
+            output.write("Synthetic scope: different rule.\n")
+        (self.step1 / "method.md").write_text("Observation: two weeks.\n", encoding="utf-8")
+        self.manifest["step1_rule_checks"] = [
+            {"strategy_id": "synthetic-flow", "field": "settle_rule", "facet": "rule",
+             "document": "strategies.md", "lines": [3, 3],
+             "jsonl_pattern": "(synthetic rule)", "markdown_pattern": "scope: ([^.]+)"},
+            {"strategy_id": "synthetic-flow", "field": "window", "facet": "window",
+             "document": "method.md", "lines": [1, 1],
+             "jsonl_pattern": "(one week)", "markdown_pattern": "Observation: ([^.]+)"},
+        ]
+        self.write_json(self.sources, self.manifest)
+        self.imported()
+        (self.data / "receipts" / ".integrity.json").unlink()
+        result = self.run_cli("check")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        report = self.report(result)
+        conflicts = [row for row in report["conflicts"] if row["kind"] == "step1_settle_rule_conflict"]
+        self.assertEqual({row["field"] for row in conflicts}, {"settle_rule", "window"})
+        conflict = conflicts[0]
+        self.assertEqual(conflict["jsonl"]["text"], "synthetic rule")
+        self.assertEqual(conflict["markdown"]["source"]["lines"], [3, 3])
+        self.assertTrue(any(row["strategy_id"] == "synthetic-shadow"
+                            and row["kind"] == "settle_rule_not_cross_checked" for row in report["source_gaps"]))
+
+    def test_computed_revision_is_current_and_preserves_the_imported_base(self):
+        self.imported()
+        path = self.data / "settlements.jsonl"
+        original = path.read_bytes()
+        first = jsonl(original)[0]
+        computed = {**first, "origin": "computed", "settlement_id": "EP4-fake-a-c1",
+                    "inputs": {"source_refs": [{"kind": "runtime_copy", "path": "fixture",
+                                                "sha256": ZERO, "mtime": None}]}}
+        followup = {**computed, "settlement_id": "EP4-fake-a-c2", "supersedes": computed["settlement_id"],
+                    "verdict": "miss", "big": False}
+        path.write_bytes(original + json_bytes(computed) + json_bytes(followup))
+        result = self.run_cli("check")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self.report(result)["population"]["official"], 2)
+        wrong_revision = {**followup, "settlement_id": "EP4-fake-a-c4", "supersedes": followup["settlement_id"]}
+        with path.open("ab") as output:
+            output.write(json_bytes(wrong_revision))
+        result = self.run_cli("check")
+        self.assertEqual(result.returncode, 1)
+        self.assertTrue(any("revision" in issue for issue in self.report(result)["errors"]))
+
+    def test_changed_contract_requires_owner_ruling(self):
+        self.imported()
+        path = self.data / "strategies" / "synthetic-flow.json"
+        strategy = json.loads(path.read_text())
+        previous = strategy["versions"][0]
+        version = {key: value for key, value in previous.items() if key != "step1_counts"}
+        version.update(version="revision", contract={**previous["contract"], "params": {"threshold": 0}})
+        strategy["versions"].append(version)
+        self.write_json(path, strategy)
+        result = self.run_cli("check")
+        self.assertEqual(result.returncode, 1)
+        self.assertTrue(any("requires a documented owner ruling" in issue for issue in self.report(result)["errors"]))
+        version["owner_ruling"] = {"text": "Synthetic decision.", "date": "2000-02-01"}
+        self.write_json(path, strategy)
+        result = self.run_cli("check")
+        self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_gate_checks_evidence_risk_and_sample(self):
         self.imported()
@@ -237,9 +303,27 @@ class BrainCLI(unittest.TestCase):
         for phrase in ("status needs evidence", "relaxation requires", "sample_note", "win-rate conclusion"):
             self.assertTrue(any(phrase in issue for issue in errors), errors)
 
+    def test_check_uses_the_shared_directory_lock(self):
+        self.imported()
+        with (self.data / ".brain.lock").open("rb") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            with subprocess.Popen(
+                [sys.executable, str(CLI), "check", "--data-dir", str(self.data)],
+                stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+            ) as process:
+                try:
+                    with self.assertRaises(subprocess.TimeoutExpired):
+                        process.wait(timeout=0.2)
+                finally:
+                    fcntl.flock(lock, fcntl.LOCK_UN)
+                _, stderr = process.communicate(timeout=10)
+                self.assertEqual(process.returncode, 0, stderr)
+
     def test_writers_reject_git_worktrees_and_private_path_aliases(self):
         linked = self.root / "linked"
         self.git("worktree", "add", "-q", "--detach", str(linked))
+        bare = self.root / "bare"
+        self.git("init", "--bare", "-q", str(bare))
         alias = self.root / "git-alias"
         alias.symlink_to(linked, target_is_directory=True)
         for command in ("check", "import-step1"):
@@ -249,6 +333,13 @@ class BrainCLI(unittest.TestCase):
                     self.assertEqual(result.returncode, 1)
                     self.assertIn("inside a Git working tree", result.stderr)
                     self.assertFalse(invalid.exists())
+        for command in ("check", "import-step1"):
+            result = self.run_cli(command, bare / "private")
+            self.assertEqual(result.returncode, 1)
+            self.assertIn("bare Git repository", result.stderr)
+        result = self.run_cli("check")
+        self.assertEqual(result.returncode, 1)
+        self.assertFalse(self.data.exists())
         self.data.mkdir()
         (self.data / "settlements.jsonl").symlink_to(self.podcast / "never-write")
         result = self.run_cli("check")

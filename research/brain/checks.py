@@ -1,6 +1,7 @@
 """Cross-record checks and auditable append-only state."""
 
 import re
+from datetime import date
 from collections import Counter, defaultdict
 
 from storage import LEDGERS, fingerprint, validate_schemas
@@ -27,10 +28,6 @@ def counts(rows):
         "miss": verdicts["miss"],
         "void": verdicts["void"],
     }
-
-
-def empty_counts():
-    return dict.fromkeys(COUNT_FIELDS, 0)
 
 
 def checkpoint(records):
@@ -105,14 +102,45 @@ def active_ledger(ledger, rows):
             if previous not in known or previous in superseded:
                 errors.append(f"{ledger}/{identifier}: supersedes must point to an earlier active id")
             elif ledger == "settlements" and (
-                episode_number(known[previous]["ep"]), known[previous]["stock_code"],
-                known[previous].get("population", "official")
-            ) != (episode_number(row["ep"]), row["stock_code"], row.get("population", "official")):
-                errors.append(f"{ledger}/{identifier}: correction changes episode, stock or population")
+                known[previous]["ep"], known[previous]["call_id"], known[previous]["stock_code"],
+                known[previous].get("population", "official"), known[previous]["origin"]
+            ) != (row["ep"], row["call_id"], row["stock_code"], row.get("population", "official"), row["origin"]):
+                errors.append(f"{ledger}/{identifier}: correction changes episode, call, stock, population or origin")
             else:
                 superseded.add(previous)
         known[identifier] = row
     return [row for row in rows if row[id_key] not in superseded], errors
+
+
+def settlement_revision_errors(row):
+    base = f"{row['ep']}-{row['call_id']}"
+    identifier = row["settlement_id"]
+    predecessor = row.get("supersedes")
+    if row["origin"] == "imported" and identifier == base:
+        if predecessor is None:
+            return []
+    else:
+        tag = "i" if row["origin"] == "imported" else "c"
+        revision = re.fullmatch(re.escape(base) + rf"-{tag}([1-9]\d*)", identifier)
+        if revision:
+            number = int(revision.group(1))
+            if tag == "i":
+                expected = base if number == 2 else f"{base}-i{number - 1}"
+                if number >= 2 and predecessor == expected:
+                    return []
+            elif predecessor == (None if number == 1 else f"{base}-c{number - 1}"):
+                return []
+    return [f"{identifier}: settlement id or supersedes does not match episode, call and revision"]
+
+
+def current_settlements(rows):
+    current = {}
+    for row in rows:
+        key = (row["ep"], row["call_id"])
+        if key not in current or row["origin"] == "computed":
+            current[key] = row
+    return list(current.values())
+
 
 
 def version_key(strategy, version):
@@ -126,6 +154,7 @@ def audit(records, previous):
 
     active, ledger_errors = active_ledger("settlements", records["settlements"])
     errors.extend(ledger_errors)
+    active = current_settlements(active)
     _, ledger_errors = active_ledger("claims", records["claims"])
     errors.extend(ledger_errors)
 
@@ -157,16 +186,15 @@ def audit(records, previous):
         strategy_id = row["strategy_id"]
         version = row["strategy_version"]
         key = version_key(strategy_id, version)
-        ep = episode_number(row["ep"])
-        expected_id = f"EP{ep}-{row['call_id']}" if isinstance(row["ep"], str) else f"{ep}-{row['call_id']}"
-        if ep is None or identifier != expected_id:
-            errors.append(f"{identifier}: settlement id does not match episode and call id")
+        errors.extend(settlement_revision_errors(row))
+        if strategy_id not in strategies:
+            errors.append(f"{identifier}: missing strategy {strategy_id}")
         if version is not None and key not in versions:
             errors.append(f"{identifier}: missing strategy version {key}")
         ref = row["rule_ref"]
         if version is None:
-            if row["origin"] != "imported" or ref is not None:
-                errors.append(f"{identifier}: unresolved version is only allowed for a historical import")
+            if ref is not None or (row["origin"] == "computed" and row["verdict"] != "unknown"):
+                errors.append(f"{identifier}: unresolved version requires a null rule and an unknown computed verdict")
         elif ref != key and not (isinstance(ref, dict) and (ref["strategy_id"], ref["version"]) == (strategy_id, version)):
             errors.append(f"{identifier}: rule_ref does not match strategy version")
         start, end = row["window"]["start"], row["window"]["end"]
@@ -188,9 +216,14 @@ def audit(records, previous):
         if (row["verdict"] in {"hit", "miss"} and start and end
                 and row.get("population", "official") == "official"
                 and row.get("prospective_verified") is True
-                and row["published_at"]["proof"] and row["published_at"]["value"]
-                and row["published_at"]["value"][:10] < start):
-            windows[version_key(row["strategy_id"], row["strategy_version"])].add((start, end))
+                and row["published_at"]["proof"] and row["published_at"]["value"]):
+            try:
+                published = date.fromisoformat(row["published_at"]["value"][:10])
+            except ValueError:
+                errors.append(f"{row['settlement_id']}: invalid verified publication date")
+                continue
+            if published.isoformat() < start:
+                windows[version_key(row["strategy_id"], row["strategy_version"])].add((start, end))
 
     reconciliation = {}
     for identifier, strategy in strategies.items():

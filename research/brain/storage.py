@@ -9,6 +9,7 @@ import re
 import tempfile
 from datetime import date, datetime, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 
 SCHEMA_DIR = Path(__file__).with_name("schema")
@@ -98,13 +99,18 @@ def child(root, name, directory=False):
             raise BrainError("expected a private data directory")
         if not directory and (not path.is_file() or path.stat().st_nlink != 1):
             raise BrainError("expected an unlinked regular private data file")
+    if directory:
+        private_root(path)
     return path
 
 
 @contextlib.contextmanager
-def lock_data(value):
+def lock_data(value, create=False):
     root = private_root(value)
-    root.mkdir(mode=0o700, parents=True, exist_ok=True)
+    if create:
+        root.mkdir(mode=0o700, parents=True, exist_ok=True)
+    if not root.is_dir():
+        raise BrainError("--data-dir must be an existing private directory for check")
     lock = child(root, ".brain.lock")
     fd = os.open(lock, os.O_CREAT | os.O_NOFOLLOW | os.O_RDWR, 0o600)
     with os.fdopen(fd, "r+b") as handle:
@@ -143,12 +149,13 @@ def receipt(root, action, payload):
         **payload,
     }
     raw = json_bytes(document)
-    path = receipt_dir(root) / f"{now.date()}-{action}-{sha256(raw)[:12]}.json"
+    local_date = now.astimezone(ZoneInfo("Asia/Taipei")).date()
+    path = receipt_dir(root) / f"{local_date}-{action}-{sha256(raw)[:12]}.json"
     atomic_write(path, raw)
     return path
 
 
-def prior_integrity(root):
+def prior_report(root):
     directory = receipt_dir(root)
     checkpoint = child(directory, ".integrity.json")
     if not checkpoint.exists():
@@ -160,7 +167,7 @@ def prior_integrity(root):
             report = parse_json(child(directory, path.name).read_bytes())
             if report.get("ok") and report.get("integrity") is not None:
                 candidates.append((report["recorded_at"], path.name))
-        return read_integrity_receipt(directory, max(candidates)[1]) if candidates else None
+        return read_integrity_receipt(directory, max(candidates)[1]) if candidates else {}
     name = parse_json(checkpoint.read_bytes())
     return read_integrity_receipt(directory, name)
 
@@ -177,7 +184,7 @@ def read_integrity_receipt(directory, name):
     report = parse_json(raw)
     if not report.get("ok") or not isinstance(report.get("integrity"), dict):
         raise BrainError("invalid integrity receipt")
-    return report["integrity"]
+    return report
 
 
 def advance_integrity(root, path):

@@ -3,6 +3,7 @@
 import csv
 import re
 import subprocess
+import unicodedata
 from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
@@ -96,6 +97,7 @@ def strategy_rows(evidence):
             versions.append({
                 "version": cohort["label"] if cohort else "unversioned",
                 "contract": contract,
+                "contract_source": "step1_jsonl_shared",
                 "first_ep": min(episodes) if episodes else source.get("first_seen_ep"),
                 "last_ep": max(episodes) if episodes else source.get("last_seen_ep"),
                 "adopted_on": None,
@@ -167,6 +169,69 @@ def compare_markdown(strategies, markdown):
         conflicts.append({"kind": "step1_markdown_version_missing", "strategy_id": identifier,
                           "version": label, "source": markdown.ref})
     return conflicts
+
+
+def projected_value(pattern, text):
+    try:
+        matches = list(re.finditer(pattern, text))
+    except re.error as exc:
+        raise BrainError("invalid Step1 contract comparison pattern") from exc
+    if len(matches) != 1:
+        return None
+    match = matches[0]
+    values = match.groups() or (match.group(),)
+    if any(value is None for value in values):
+        return None
+    return [
+        re.sub(r"\s+", "", unicodedata.normalize("NFKC", value))
+        .replace("−", "-").replace("～", "~").replace("–", "~").replace("≤", "<=").replace("≥", ">=")
+        for value in values
+    ]
+
+
+def compare_step1_contracts(strategies, documents, projections):
+    """Compare identifiable facets of the Markdown prose without treating paraphrases as rules."""
+    checks = []
+    covered = set()
+    for projection in projections:
+        strategy_id, field = projection["strategy_id"], projection["field"]
+        document = projection["document"]
+        if field not in {"settle_rule", "window"} or document not in documents:
+            raise BrainError("invalid Step1 contract comparison projection")
+        evidence = documents[document]
+        lines = evidence.raw.decode().splitlines()
+        first, last = projection["lines"]
+        if type(first) is not int or type(last) is not int or first < 1 or last < first:
+            raise BrainError("invalid Step1 contract comparison line range")
+        excerpt = "\n".join(lines[first - 1:last])
+        strategy = strategies[strategy_id]
+        original = strategy["versions"][0]["contract"][field]
+        left = projected_value(projection["jsonl_pattern"], original) if isinstance(original, str) else None
+        right = projected_value(projection["markdown_pattern"], excerpt)
+        status = "unresolved" if left is None or right is None else ("match" if left == right else "conflict")
+        item = {
+            "strategy_id": strategy_id, "field": field, "facet": projection["facet"], "status": status,
+            "jsonl": {"value": left, "text": original, "source": strategy["status_evidence"][0]},
+            "markdown": {"value": right, "text": excerpt, "source": {**evidence.ref, "lines": [first, last]}},
+        }
+        checks.append(item)
+        if status != "unresolved":
+            covered.add((strategy_id, field, document))
+    gaps = []
+    for strategy_id in strategies:
+        missing = [
+            {"field": field, "document": document}
+            for field in ("settle_rule", "window") for document in documents
+            if (strategy_id, field, document) not in covered
+        ]
+        unresolved = [item["facet"] for item in checks
+                      if item["strategy_id"] == strategy_id and item["status"] == "unresolved"]
+        if missing or unresolved:
+            gaps.append({"kind": "settle_rule_not_cross_checked", "strategy_id": strategy_id,
+                         "missing": missing, "unresolved_facets": unresolved})
+    conflicts = [{"kind": "step1_settle_rule_conflict", **check}
+                 for check in checks if check["status"] == "conflict"]
+    return checks, conflicts, gaps
 
 
 def observation_window(raw):
@@ -343,6 +408,7 @@ def import_episode(entry, reader, manifest, strategies, program, conflicts, gaps
                     "source": sources["forecast"], "window": forecast["window"],
                     "benchmark": forecast.get("benchmark"),
                     "contract": contract,
+                "contract_source": "step1_jsonl_shared",
                     "profile_snapshot": forecast.get("profile_snapshots", {}).get(issued_profile),
                 }
             if matched.get("step1_exclusions"):
@@ -371,6 +437,10 @@ def import_episode(entry, reader, manifest, strategies, program, conflicts, gaps
                 "reported_effective_profile": result.get("profile"),
                 "reported_baseline_verdict": baseline, "reported_effective_verdict": result.get("verdict"),
                 "baseline_fallback": "baseline_verdict" not in result, "post_result_ruling": result.get("post_result_ruling"),
+                "publication_flags": {
+                    "proof_types": [(row.get("proof") or {}).get("type") for row in calls.get("published_versions", [])],
+                    "finalization_gap": calls.get("finalization_gap"),
+                },
             },
         })
     gaps.extend({"kind": "verdict_without_published_call", "ep": ep, "call_id": call_id}
@@ -498,7 +568,10 @@ def build_import(step1, manifest_path, podcast_repo, program):
     reader = PodcastGit(podcast_repo)
     strategies = strategy_rows(jsonl_source)
     conflicts = compare_markdown(strategies, markdown)
-    gaps = []
+    contract_checks, rule_conflicts, gaps = compare_step1_contracts(
+        strategies, {"strategies.md": markdown, "method.md": method}, manifest.get("step1_rule_checks", []),
+    )
+    conflicts.extend(rule_conflicts)
     episodes = set()
     official = []
     for entry in sorted(manifest["episodes"], key=lambda row: episode_number(row["ep"])):
@@ -523,6 +596,7 @@ def build_import(step1, manifest_path, podcast_repo, program):
         },
         "conflicts": conflicts,
         "source_gaps": gaps,
+        "step1_contract_checks": contract_checks,
         "candidate_differences": differences,
         "candidate_difference_counts": dict(Counter(row["kind"] for row in differences)),
     }

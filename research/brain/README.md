@@ -4,7 +4,7 @@
 
 ## 私有資料
 
-建議存放在 `/Volumes/JCV-Projects/runtime/strategy-brain/`，等本人核定後使用。驗收暫用 `/Volumes/JCV-Projects/runtime/strategy-brain-staging/b1/`。兩個指令都要求 `--data-dir`，並檢查原始路徑、解開 symlink 後的路徑和上層目錄。Git 工作樹、Worktree 的 `.git` 指標與 bare repo 路徑均拒絕寫入。
+HA 已核定正式私有資料目錄為 `/Volumes/JCV-Projects/runtime/strategy-brain/`，權限為 `0700`。驗收暫用 `/Volumes/JCV-Projects/runtime/strategy-brain-staging/b1/`。兩個指令都要求 `--data-dir`，並檢查原始路徑、解開 symlink 後的路徑和上層目錄。Git 工作樹、Worktree 的 `.git` 指標與 bare repo 路徑均拒絕寫入。
 
 | 私有檔案 | 內容 |
 | --- | --- |
@@ -35,8 +35,9 @@ npm run test:research-brain
 - `strategy_by_quadrant` 對應象限字串和策略 ID。`strategy_by_profile_prefix` 可加特殊 profile 前綴的對應。
 - `episodes[]` 每項為 `{ep, published, verdict, forecast?, reveal?}`。來源引用含完整 `commit`、Git 路徑 `path`，可加 `sha256` 核對原始位元組。匯入以 `git show` 讀固定物件。
 - `shadow` 含 `strategy_id`、`report` 和 `issuances[]`。每筆影子席由 B、C 都保留的凍結名單與原判定核對。`call_id` 以 `-shadow` 標示，原呼叫 ID 留在 `source_evidence.source_call_id`。
+- `step1_rule_checks[]` 指定可從 Markdown 抽取的結算尺或觀察窗項目。每項帶 `strategy_id`、`field`、`facet`、`document`、行範圍 `lines: [first, last]`，以及兩個對應的正規表示式 `jsonl_pattern`／`markdown_pattern`。兩邊各須唯一命中。分組內容經字形及空白正規化後比對。收據保存兩邊原文、行號與結果；無法可靠對位的欄位列為缺口。
 - `candidate_pools[]` 以相同來源引用列出復盤 CSV。收據逐筆列出缺席與判定差異。
-- `strategy_version` 沿用 Step1 的結算分組標籤。缺少對應或同集有多個候選時，版本及 `rule_ref` 填 `null`，收據記入 `conflicts`。各版保留原始 Step1 契約文字及取得的凍結發行尺。發行、開獎及事後改判的出處各自保留。收到衝突時，由本人裁示。
+- `strategy_version` 沿用 Step1 的結算分組標籤。缺少對應或同集有多個候選時，版本及 `rule_ref` 填 `null`，收據記入 `conflicts`。各版保留 Step1 的共用契約原文（`contract_source: step1_jsonl_shared`）和能取得的個別凍結發行尺。`unversioned` 是無分組資料的策略文件佔位字串，開獎帳仍用 `null`。發行、開獎及事後改判的出處各自保留。收到衝突時，由本人裁示。
 - `settled_n` 逐版、逐策略對帳，包含中、大中、失準及平手。大中算一筆中，未知及未出席不算結算。歷史匯入的統計以原始帳為準。
 
 ## 五級狀態
@@ -49,8 +50,10 @@ npm run test:research-brain
 | `production_used` | 正式工作流程有實際使用的證據 |
 | `output_improved` | 有可對照的改前、改後量測 |
 
-使用 `none` 以上的級別時，附路徑、commit 或收據。匯入先以 Step1 原文件作設計證據。依 RS-69 暫以同版同尺、具事前證據的 20 個有輸贏週窗作為樣本門檻，同週多檔合計一窗。未達門檻寫「樣本不足」，省略勝率結論。
+使用 `none` 以上的級別時，附路徑、commit 或收據。匯入先以 Step1 原文件作設計證據。依 RS-69，以同版同尺、具事前證據的 20 個有輸贏週窗作為樣本門檻（暫定，待本人裁示，見 B4 第 6 題），同週多檔合計一窗。未達門檻寫「樣本不足」，省略勝率結論。
 
 ## 只增不改
 
-初次成功的匯入或檢查建立私有指紋基準。後續檢查核對既有策略、版本、假說及帳本的既有列。帳本更正用新 ID，`supersedes` 指向前一筆有效列，保存更正前後的記錄。策略可在末尾新增版本，契約變更須帶本人裁示，以供檢查確認規則放寬有據。相同來源重跑時驗證既有內容，只有新列才寫入。匯入與檢查共用目錄鎖，兩份 JSONL 也各用 `flock` 協調寫入。
+初次成功的匯入或檢查建立私有指紋基準。後續檢查核對既有策略、版本、假說及帳本的既有列。帳本更正用新 ID，`supersedes` 指向前一筆有效列，保存更正前後的記錄。策略可在末尾新增版本，契約變更須帶本人裁示，以供檢查確認規則放寬有據。相同來源重跑時驗證既有內容，只有新列才寫入。匯入、檢查及其他寫帳程式都以同一個 `<data-dir>/.brain.lock` 取得排他 `flock`。匯入用原子換名補上新帳列，保留已存在的內容。收據檔名日期用台北時間，內文記錄時間用 UTC。
+
+開獎 ID 固定以 `EP<集>-<call_id>` 為根。歷史匯入的更正依序加 `-i2`、`-i3`，新算從 `-c1` 起，每次更正連向同來源的上一版。兩種來源都保留，查現行列時優先採最新的 computed。

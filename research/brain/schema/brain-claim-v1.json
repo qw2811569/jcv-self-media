@@ -76,6 +76,10 @@
             "null"
           ]
         },
+        "publication_flags": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
         "release_id": {
           "type": [
             "string",

@@ -8,7 +8,7 @@
     "settlement_id": {"type": "string", "minLength": 1},
     "strategy_id": {"type": "string", "minLength": 1},
     "strategy_version": {"type": ["string", "null"], "minLength": 1},
-    "ep": {"type": ["string", "integer"]},
+    "ep": {"type": "string", "pattern": "^EP[1-9][0-9]*$"},
     "call_id": {"type": "string", "minLength": 1},
     "stock_code": {"type": "string", "minLength": 1},
     "direction": {"type": "string", "minLength": 1},
@@ -42,6 +42,25 @@
         {"type": ["string", "null"], "minLength": 1},
         {"type": "object", "required": ["strategy_id", "version"], "properties": {"strategy_id": {"type": "string", "minLength": 1}, "version": {"type": "string", "minLength": 1}}}
       ]
+    },
+    "inputs": {
+      "type": "object",
+      "required": ["source_refs"],
+      "properties": {
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["kind", "path", "sha256", "mtime"],
+            "properties": {
+              "kind": {"type": "string", "minLength": 1},
+              "path": {"type": "string", "minLength": 1},
+              "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+              "mtime": {"type": ["string", "number", "null"]}
+            }
+          }
+        }
+      }
     },
     "inputs_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
     "program": {"type": "string", "pattern": "^[a-f0-9]{7,64}$"},
