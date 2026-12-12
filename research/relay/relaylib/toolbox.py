@@ -1862,12 +1862,12 @@ def _load_check_corpus(home: Path, stock_codes: set[str]) -> tuple[dict, dict, s
     return companies, extracts, jsjson.fingerprint(sorted(fingerprints))
 
 
-def _compact_number_lines(text: str) -> list[tuple[str, list[tuple[int, int]]]]:
+def _compact_number_lines(text: str, before: str, after: str) -> list[tuple[str, list[tuple[int, int]]]]:
     text = unicodedata.normalize("NFKC", text)
-    # 先按整段選出須核對的串，換行兩側相鄰的記號也要保留。
-    _, checked = _number_tokens(text)
+    # 把外側相鄰的串納入記號判定，只比對引文範圍內的內容。
+    _, checked = _number_tokens(f"{before}\n{text}\n{after}")
     lines = []
-    token_index = 0
+    token_index = int(bool(before))
     for line in text.split("\n"):
         parts = []
         checked_spans = []
@@ -1885,13 +1885,26 @@ def _compact_number_lines(text: str) -> list[tuple[str, list[tuple[int, int]]]]:
 
 
 def _native_contains_numeric_quote(quote: str, native_text: str) -> bool:
-    quote_lines = _compact_number_lines(quote.strip())
-    layer_lines = _compact_number_lines(native_text)
-    line_count = len(quote_lines)
-    return any(
-        layer_lines[start:start + line_count] == quote_lines
-        for start in range(len(layer_lines) - line_count + 1)
-    )
+    quote = quote.strip()
+    line_count = quote.count("\n") + 1
+    layer_lines = unicodedata.normalize("NFKC", native_text).split("\n")
+    # 預先找出每個行界後的第一串。空行沒有串，沿用下一個行界的結果。
+    following_tokens = [""] * (len(layer_lines) + 1)
+    for i in range(len(layer_lines) - 1, -1, -1):
+        words = layer_lines[i].split(maxsplit=1)
+        following_tokens[i] = words[0] if words else following_tokens[i + 1]
+
+    before = ""
+    for start in range(len(layer_lines) - line_count + 1):
+        end = start + line_count
+        after = following_tokens[end]
+        candidate = "\n".join(layer_lines[start:end])
+        if _compact_number_lines(candidate, before, after) == _compact_number_lines(quote, before, after):
+            return True
+        words = layer_lines[start].rsplit(maxsplit=1)
+        if words:
+            before = words[-1]
+    return False
 
 
 def _check_quote_numbers(quote: str, match: dict, extracted: dict | None) -> tuple[list[dict], str | None]:

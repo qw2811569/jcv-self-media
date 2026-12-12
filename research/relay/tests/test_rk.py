@@ -1837,6 +1837,21 @@ class RkCheckTests(unittest.TestCase):
         for row, (_, code) in zip(report["items"], cases):
             self.assertEqual((row["ok"], row["needs_human"]), (code == "verbatim", code != "verbatim"))
 
+    def test_check_compares_markers_adjacent_to_numbers_across_lines(self):
+        quote = "• 本季毛利率、 預估 為 30%"
+        native = "合成營收 63,066\n• 本季毛利率， 預估 為 30%"
+        cases = [
+            (quote, native, "verbatim"),
+            (quote, native.replace("•", "▼"), "number_mismatch"),
+            (quote.removeprefix("• "), native, "number_mismatch"),
+            ("本季毛利率 30% 不變 。", "本季毛利率 30% 不變 。\n2027 年展望", "verbatim"),
+            ("本季毛利率 ↑\n30% 為預估", "本季毛利率 ↓\n30% 為預估\n另組數字 ↑ 9%", "number_mismatch"),
+        ]
+        doc = self._ingest([{"ocr": ocr, "native": text} for ocr, text, _ in cases])
+        items = [self._item(ocr, doc, page) for page, (ocr, _, _) in enumerate(cases, 1)]
+        report = toolbox.check_items(items, self.home)
+        self.assertEqual([row["code"] for row in report["items"]], [code for _, _, code in cases])
+
     def test_markdown_passes_when_numeric_quote_matches_a_whole_line(self):
         numeric = "本季營收成長 5%"
         plain = "本季營收維持成長"
