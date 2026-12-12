@@ -80,7 +80,8 @@ $RK_HOME/
 已收的簡報都沒有該頁時回 `page_unknown`。
 
 每筆列出筆記行號、`ok`／`要人看`／`不符`、原因和可定位的公司、簡報日期、頁碼、原件 SHA-256 前 12 碼、網址。
-空引文當行列為「略過：引文是空的」。未標代號的其他引用行列在末尾「略過：沒標代號」。數字未通過時列出待核字串或整頁沒有 PDF 內建文字的原因。輸出上限約 2,000 token，截斷時列出還有幾筆。
+含數字的引文目前一律要人看，請回原頁核對。逐行對位另開單補。無數字的引文通過核對時可標 `ok`。
+空引文當行列為「略過：引文是空的」。未標代號的其他引用行列在末尾「略過：沒標代號」。有具體差異時列出待核字串或說明該頁缺少 PDF 內建文字。輸出上限約 2,000 token，截斷時列出還有幾筆。
 
 **給地圖工具的接口**
 
@@ -91,7 +92,7 @@ $RK_HOME/
 
 ```json
 {"schema": "rk-check-input/v1",
- "items": [{"id": "3231-缺-1", "stock_code": "3231", "quote": "原句",
+ "items": [{"id": "3231-缺-1", "stock_code": "3231", "quote": "合成引文 63,066",
             "page": {"original_sha256": "64 碼", "page_number": 5}}]}
 ```
 
@@ -101,18 +102,18 @@ $RK_HOME/
 
 ```json
 {"schema": "rk-check/v1", "data_dir_fingerprint": "…",
- "items": [{"id": "3231-缺-1", "ok": true, "code": "verbatim",
+ "items": [{"id": "3231-缺-1", "ok": false, "code": "number_mismatch",
             "original_sha256": "…", "url": "https://mopsov.twse.com.tw/nas/STR/…pdf",
             "doc_date": "2026-11-11", "page_number": 5, "page_text_sha256": "…",
             "numbers": [{"text": "63,066", "in_image_ocr": true, "in_text_layer": true}],
-            "needs_human": false}],
- "summary": {"ok": 1, "failed": 0, "needs_human": 0}}
+            "needs_human": true}],
+ "summary": {"ok": 0, "failed": 1, "needs_human": 1}}
 ```
 
 - `code` 固定為 `verbatim`、`quote_not_found`、`quote_not_whole_sentence`、`quote_cross_page`、`quote_ambiguous`、`page_unknown`、`original_missing` 或 `number_mismatch`。引文沿用 `citations.py` 的整行或連續完整行比對。無法定位的出處欄位填 `null`。
 - `data_dir_fingerprint` 反映已收件清單、原件是否在庫和取字紀錄的指紋，與這次要核哪些引文無關。
-- 找到引文後，按 `rk ask` 的規則核對字串次數，並記錄圖片辨識是否也有該次出現。引文含有須核對的字串時，兩邊去掉未納入核對的標點、符號和空白後，原句須在同頁 PDF 內建文字裡出現。引文頭尾須落在完整字串的邊界，各須核對的字串也須在該位置完整對上。次數不夠、找不到符合的原句或沒有內建文字時回 `number_mismatch`，`ok: false`、`needs_human: true`。
-- `numbers` 只列引文自己的字串。`numbers[].in_text_layer` 記錄該串在整頁 PDF 內建文字裡的出現次數是否足夠，原句的位置是否通過要看 `ok`。
+- 找到引文後，按 `rk ask` 的規則核對字串次數，並記錄圖片辨識是否也有該次出現。引文含有須核對的字串時，工具仍檢查同頁內建文字能否在完整字串的邊界上對回原句。找到引文後，這類案例一律回 `number_mismatch`、`ok: false`、`needs_human: true`，包含字串次數和位置檢查都通過的情況。
+- `numbers` 只列引文自己的字串。`numbers[].in_text_layer` 記錄該串在整頁 PDF 內建文字裡的出現次數是否足夠，整筆引文是否通過自動核對要看 `ok`。
 - 同一頁兩行字完全一樣時，分不出引文對的是哪一行。
 - 地圖工具看 `ok` 即可，其他欄位供帶回出處和指紋。
 - 結束碼 `0` 表示全部通過，`3` 表示至少一筆未通過，`2` 表示輸入格式錯。輸入錯誤寫到 stderr。

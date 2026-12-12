@@ -1924,9 +1924,11 @@ def _check_quote_numbers(quote: str, match: dict, extracted: dict | None) -> tup
     if missing:
         details = "、".join(f"「{token}」（少 {count} 次）" for token, count in missing.items())
         return numbers, f"PDF 內建文字找不到足夠次數的{details}"
-    if required and not _native_contains_numeric_quote(quote, native_text):
-        details = "、".join(f"「{token}」" for token in required)
-        return numbers, f"PDF 內建文字找不到含{details}的原句"
+    if required:
+        if not _native_contains_numeric_quote(quote, native_text):
+            details = "、".join(f"「{token}」" for token in required)
+            return numbers, f"PDF 內建文字找不到含{details}的原句"
+        return numbers, "含數字的引文目前一律回原頁核對（逐行對位未完成，另開單）"
     return numbers, None
 
 
