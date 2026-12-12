@@ -255,6 +255,10 @@ class FinMindPrices:
         return {"rows": rows_to_series(prices, code), "actions": sorted(set(actions)), "source": self.name,
                 "fingerprint": jsjson.fingerprint([prices, actions])}
 
+    def dataset_rows(self, dataset, code, start, end):
+        """Read a FinMind series using the existing auth, cache and maintenance gate."""
+        return self._get(dataset, code, start, end)
+
     def us_rows(self, code, start, end):
         """美股只給觸發器看大漲跌，不拿來判預測。"""
         return self._get("USStockPrice", code, start, end)
