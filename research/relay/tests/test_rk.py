@@ -1623,5 +1623,179 @@ class RkReviewRound3Tests(unittest.TestCase):
         self.assertIn("刪整個資料夾前先備份 `company-names.json`", doc)
 
 
+class RkCheckTests(unittest.TestCase):
+    def setUp(self):
+        holder = tempfile.TemporaryDirectory()
+        self.addCleanup(holder.cleanup)
+        self.root = Path(holder.name)
+        self.home = self.root / "rk-home"
+
+    def _ingest(self, specs, date="2026-12-01", code="9901"):
+        from test_search import make_fetch_receipt
+
+        dirs = toolbox.ensure_rk_layout(self.home)
+        raw = make_synthetic_pdf(len(specs), tag=f"{code}-{date}")
+        original_sha = sha256(raw)
+        original = dirs["fetch"] / "blobs" / f"{original_sha}.pdf"
+        original.parent.mkdir(exist_ok=True)
+        original.write_bytes(raw)
+        extracted = pdftext.extract_pdf(original, runner=make_pdftext_runner({original_sha: specs}))
+        text_path = dirs["pdftext"] / f"{original_sha}.pdftext.json"
+        pdftext.save_json_atomic(text_path, extracted)
+        receipt = make_fetch_receipt(raw, code=code, date=date)
+        ingested = deck.ingest_verified(original, text_path, receipt, company_name="合成公司", stock_code=code, doc_date=date)
+        self.assertTrue(ingested["ok"], ingested.get("codes"))
+        doc = ingested["deck"]
+        (dirs["verified"] / f"{code}-{date}-{original_sha[:12]}.json").write_text(jsjson.pretty(doc), encoding="utf-8")
+        return doc
+
+    def _item(self, quote, doc=None, page=1, *, row_id="測試", code="9901"):
+        value = {"id": row_id, "stock_code": code, "quote": quote}
+        if doc is not None:
+            value["page"] = {"original_sha256": doc["original_sha256"], "page_number": page}
+        return value
+
+    def _json_cli(self, items):
+        path = self.root / "input.json"
+        path.write_text(jsjson.pretty({"schema": "rk-check-input/v1", "items": items}), encoding="utf-8")
+        return _run_rk(["--home", str(self.home), "check", "--json", "--input", str(path)])
+
+    def test_ask_compares_all_punctuation_and_symbols(self):
+        for image, layer in [("YoY↑ 5%", "YoY↓ 5%"), ("▴3%", "▾3%"), ("±5%", "+5%"), ("▲５％", "△５％")]:
+            with self.subTest(image=image, layer=layer):
+                self.assertEqual(toolbox.compare_page_numbers(image, layer)["reason"], "number_mismatch")
+        self.assertEqual(toolbox.compare_page_numbers("（５．２％）", "(5.2%)")["reason"], "ok")
+
+    def test_ask_lists_symbol_only_mismatches_separately(self):
+        result = toolbox.compare_page_numbers("AI-server", "YoY△")
+        self.assertEqual(result["mismatches"], [
+            {"image_ocr": "AI-server", "text_layer": None},
+            {"image_ocr": None, "text_layer": "YoY△"},
+        ])
+        lines = toolbox._build_page_footer_lines("9901", 1, "2026-12-01", result)
+        self.assertEqual(lines[1:], [
+            "- 圖片辨識：AI-server ｜ PDF 內建文字：（無）",
+            "- 圖片辨識：（無） ｜ PDF 內建文字：YoY△",
+        ])
+
+    def test_json_and_python_report_same_evidence_and_require_each_occurrence(self):
+        doc = self._ingest([{
+            "ocr": "合成營收變化 YoY↑ 5% 5%\n另一組合成數字 22%",
+            "native": "合成營收變化 YoY↓ 5%\n另一組合成數字 22%",
+        }])
+        matched = self._item("另一組合成數字 22%", doc, row_id="相符")
+        mismatch = self._item("合成營收變化 YoY↑ 5% 5%", doc, row_id="不符")
+        before = {p.relative_to(self.home): sha256(p.read_bytes()) for p in self.home.rglob("*") if p.is_file()}
+        rc, out, err = self._json_cli([matched, mismatch])
+        self.assertEqual((rc, err), (3, ""))
+        report = jsjson.loads(out)
+        with unittest.mock.patch.dict(os.environ, {"RK_HOME": str(self.home)}):
+            self.assertEqual(report, toolbox.check_items([matched, mismatch]))
+        self.assertEqual(report["schema"], "rk-check/v1")
+        self.assertEqual(report["summary"], {"ok": 1, "failed": 1, "needs_human": 1})
+        good, bad = report["items"]
+        self.assertEqual(good, {
+            "id": "相符", "ok": True, "code": "verbatim", "original_sha256": doc["original_sha256"],
+            "url": doc["source_url"], "doc_date": doc["doc_date"], "page_number": 1,
+            "page_text_sha256": doc["pages"][0]["page_text_sha256"], "needs_human": False,
+            "numbers": [{"text": "22%", "in_image_ocr": True, "in_text_layer": True}],
+        })
+        self.assertEqual(bad["code"], "number_mismatch")
+        self.assertEqual(bad["numbers"], [
+            {"text": "YoY↑", "in_image_ocr": True, "in_text_layer": False},
+            {"text": "5%", "in_image_ocr": True, "in_text_layer": True},
+            {"text": "5%", "in_image_ocr": True, "in_text_layer": False},
+            {"text": "YoY↓", "in_image_ocr": False, "in_text_layer": True},
+        ])
+        self.assertEqual(self._json_cli([matched])[0], 0)
+        after = {p.relative_to(self.home): sha256(p.read_bytes()) for p in self.home.rglob("*") if p.is_file()}
+        self.assertEqual(after, before)
+
+    def test_check_uses_same_unicode_rules_without_allowing_missing_text(self):
+        forms = [
+            ("▴3%", "▾3%"), ("±5%", "+5%"), ("▲５％", "△５％"), ("（５．２％）", "(5.2%)"),
+            ("純中文字", ""),
+        ]
+        quotes = [f"這是合成資料 {ocr}" for ocr, _ in forms]
+        doc = self._ingest([{"ocr": quote, "native": native} for quote, (_, native) in zip(quotes, forms)])
+        items = [self._item(quote, doc, n) for n, quote in enumerate(quotes, 1)]
+        result = toolbox.check_items(items, self.home)["items"]
+        self.assertEqual([row["code"] for row in result], ["number_mismatch"] * 3 + ["verbatim", "number_mismatch"])
+        self.assertEqual(result[3]["numbers"], [{"text": "(5.2%)", "in_image_ocr": True, "in_text_layer": True}])
+        self.assertEqual(result[4]["numbers"], [])
+        self.assertTrue(result[4]["needs_human"])
+
+    def test_check_limits_scope_and_reports_citation_failures(self):
+        shared = "這是一段合成共用引文"
+        first = "這是跨頁引文的前半"
+        second = "這是跨頁引文的後半"
+        old = self._ingest([{"ocr": f"{shared}\n{first}", "native": f"{shared}\n{first}"},
+                            {"ocr": f"{second}\n另有合成內容可引用", "native": f"{second}\n另有合成內容可引用"}])
+        new = self._ingest([{"ocr": shared, "native": shared}], date="2026-12-02")
+        items = [
+            self._item(shared), self._item(shared, new), self._item(shared, old, 2),
+            self._item("另有合成內容可引用", old, 3), self._item("一段合成共用引文", new),
+            self._item(f"{first} {second}"), self._item(f"{first} {second}", old),
+            self._item(shared, new, code="9903"),
+        ]
+        report = toolbox.check_items(items, self.home)
+        self.assertEqual([row["code"] for row in report["items"]], [
+            "quote_ambiguous", "verbatim", "quote_not_found", "page_unknown",
+            "quote_not_whole_sentence", "quote_cross_page", "quote_not_found", "original_missing",
+        ])
+        self.assertEqual(report["data_dir_fingerprint"], toolbox.check_items([], self.home)["data_dir_fingerprint"])
+        (self.home / "fetch" / "blobs" / f"{new['original_sha256']}.pdf").unlink()
+        after = toolbox.check_items([self._item(shared, new)], self.home)
+        self.assertEqual(after["items"][0]["code"], "original_missing")
+        self.assertNotEqual(after["data_dir_fingerprint"], report["data_dir_fingerprint"])
+
+    def test_check_marks_repeated_unpinned_quote_within_one_page_ambiguous(self):
+        quote = "一段重複出現的假引文"
+        text = f"{quote}\n{quote}"
+        doc = self._ingest([{"ocr": text, "native": text}])
+        items = [self._item(quote), self._item(quote, doc)]
+        report = toolbox.check_items(items, self.home)
+        self.assertEqual([row["code"] for row in report["items"]], ["quote_ambiguous", "verbatim"])
+
+    def test_check_rejects_invalid_input_before_reading_home(self):
+        item = self._item("測試輸入格式")
+        with unittest.mock.patch.object(toolbox, "load_verified_decks", side_effect=AssertionError("read home")):
+            for items in [None, [dict(item, id="")], [dict(item, stock_code="公司")], [dict(item, page=None)],
+                          [dict(item, page={"original_sha256": "f" * 64, "page_number": True})]]:
+                with self.subTest(items=items):
+                    rc, out, err = self._json_cli(items)
+                    self.assertEqual((rc, out), (2, ""))
+                    self.assertIn("check_input_invalid", err)
+            invalid = self.root / "invalid.json"
+            invalid.write_text('{"schema":"wrong/v1","items":[]}', encoding="utf-8")
+            rc, out, err = _run_rk(["check", "--json", "--input", str(invalid)])
+            self.assertEqual((rc, out), (2, ""))
+            self.assertIn("rk-check-input/v1", err)
+
+    def test_markdown_uses_latest_deck_with_page_lists_skips_and_caps_output(self):
+        quote = "這是一段舊版第二頁合成引文"
+        new_text = "這是一段新版第一頁合成引文"
+        older = self._ingest([{"ocr": "舊版封面合成資料", "native": "舊版封面合成資料"},
+                              {"ocr": quote, "native": quote}])
+        self._ingest([{"ocr": new_text, "native": new_text}], date="2026-12-02")
+        note = self.root / "樣本筆記.md"
+        content = f"> {quote}〔9901 第2頁〕\n> {new_text}〔9901〕\n> 無代號\n> {quote}〔9901 第3頁〕\n"
+        note.write_text(content, encoding="utf-8")
+        args = ["--home", str(self.home), "check", str(note)]
+        rc, out, err = _run_rk(args)
+        self.assertEqual((rc, err), (3, ""))
+        self.assertIn(f"2026-12-01｜第 2 頁｜{older['original_sha256'][:12]}｜{older['source_url']}", out)
+        self.assertIn("不符｜筆記第 4 行｜找不到指定頁碼", out)
+        self.assertTrue(out.endswith("略過：沒標代號\n- 筆記第 3 行\n"))
+        self.assertEqual(note.read_text(encoding="utf-8"), content)
+
+        note.write_text(f"> {new_text}〔9901〕\n" * 100 + "> 未標代號\n", encoding="utf-8")
+        rc, out, _ = _run_rk(args)
+        self.assertEqual(rc, 0)
+        self.assertLessEqual(toolbox.estimate_tokens(out), 2000)
+        shown = sum(line.startswith(("ok｜", "- 筆記第")) for line in out.splitlines())
+        self.assertIn(f"還有 {101 - shown} 筆沒列", out)
+
+
 if __name__ == "__main__":
     unittest.main()
