@@ -1707,12 +1707,12 @@ class RkCheckTests(unittest.TestCase):
         with unittest.mock.patch.dict(os.environ, {"RK_HOME": str(self.home)}):
             self.assertEqual(report, toolbox.check_items([matched, mismatch, plain]))
         self.assertEqual(report["schema"], "rk-check/v1")
-        self.assertEqual(report["summary"], {"ok": 1, "failed": 2, "needs_human": 2})
+        self.assertEqual(report["summary"], {"ok": 2, "failed": 1, "needs_human": 1})
         aligned, bad, good = report["items"]
         self.assertEqual(aligned, {
-            "id": "相符", "ok": False, "code": "number_mismatch", "original_sha256": doc["original_sha256"],
+            "id": "相符", "ok": True, "code": "verbatim", "original_sha256": doc["original_sha256"],
             "url": doc["source_url"], "doc_date": doc["doc_date"], "page_number": 1,
-            "page_text_sha256": doc["pages"][0]["page_text_sha256"], "needs_human": True,
+            "page_text_sha256": doc["pages"][0]["page_text_sha256"], "needs_human": False,
             "numbers": [{"text": "22%", "in_image_ocr": True, "in_text_layer": True}],
         })
         self.assertEqual(bad["code"], "number_mismatch")
@@ -1722,7 +1722,7 @@ class RkCheckTests(unittest.TestCase):
             {"text": "5%", "in_image_ocr": True, "in_text_layer": False},
         ])
         self.assertEqual((good["ok"], good["code"], good["needs_human"], good["numbers"]), (True, "verbatim", False, []))
-        self.assertEqual(self._json_cli([plain])[0], 0)
+        self.assertEqual(self._json_cli([matched, plain])[0], 0)
         after = {p.relative_to(self.home): sha256(p.read_bytes()) for p in self.home.rglob("*") if p.is_file()}
         self.assertEqual(after, before)
 
@@ -1738,8 +1738,10 @@ class RkCheckTests(unittest.TestCase):
         ])
         items = [self._item(quote, doc, n) for n, quote in enumerate(quotes, 1)]
         result = toolbox.check_items(items, self.home)["items"]
-        self.assertEqual([row["code"] for row in result], ["number_mismatch"] * 5)
+        self.assertEqual([row["code"] for row in result], ["number_mismatch"] * 3 + ["verbatim", "number_mismatch"])
         self.assertEqual(result[3]["numbers"], [{"text": "(5.2%)", "in_image_ocr": True, "in_text_layer": True}])
+        _, note = toolbox.check_note(f"> {quotes[3]}〔9901 第4頁〕\n", self.home)
+        self.assertIn("ok｜筆記第 1 行｜引文與內建文字核對通過", note)
         self.assertEqual(result[4]["numbers"], [])
         self.assertTrue(result[4]["needs_human"])
 
@@ -1755,29 +1757,29 @@ class RkCheckTests(unittest.TestCase):
         self.assertEqual(misplaced["numbers"], [{"text": "5%", "in_image_ocr": True, "in_text_layer": True}])
         self.assertEqual((wrapped["ok"], wrapped["code"], wrapped["needs_human"]), (False, "number_mismatch", True))
         _, note = toolbox.check_note(f"> {quote}〔9901 第2頁〕\n", self.home)
-        self.assertIn("含數字的引文目前一律回原頁核對", note)
+        self.assertIn("要人看｜筆記第 1 行｜PDF 內建文字找不到含「5%」的原句", note)
 
     def test_check_ignores_distant_punctuation_in_numeric_quote(self):
         quote = "需求強勁、 出貨 成長 5%"
         doc = self._ingest([{"ocr": quote, "native": "需求強勁， 出貨 成長 5%"}])
         result = toolbox.check_items([self._item(quote, doc)], self.home)["items"][0]
-        self.assertEqual(result["code"], "number_mismatch")
+        self.assertEqual((result["ok"], result["code"], result["needs_human"]), (True, "verbatim", False))
         self.assertEqual(result["numbers"], [{"text": "5%", "in_image_ocr": True, "in_text_layer": True}])
         _, note = toolbox.check_note(f"> {quote}〔9901 第1頁〕\n", self.home)
-        self.assertIn("含數字的引文目前一律回原頁核對", note)
+        self.assertIn("ok｜筆記第 1 行｜引文與內建文字核對通過", note)
 
     def test_check_counts_one_marker_between_two_numbers_once(self):
         quote = "合成數字更新 5% ↑ 6%"
         doc = self._ingest([{"ocr": quote, "native": quote}])
         result = toolbox.check_items([self._item(quote, doc)], self.home)["items"][0]
-        self.assertEqual(result["code"], "number_mismatch")
+        self.assertEqual(result["code"], "verbatim")
         self.assertEqual([entry["text"] for entry in result["numbers"]], ["5%", "↑", "6%"])
 
     def test_check_keeps_numeric_token_boundaries_at_the_matched_location(self):
         cases = [
             ("本季營收成長 5", "本季營收成長 51%\n第 5 頁", "number_mismatch"),
             ("5% 為本季成長", "15% 為本季成長\n合成毛利率 5%", "number_mismatch"),
-            ("本季營收成長 5", "本季營收成長 51%\n本季營收成長 5\n51% 為其他數字", "number_mismatch"),
+            ("本季營收成長 5", "本季營收成長 51%\n本季營收成長 5\n51% 為其他數字", "verbatim"),
         ]
         doc = self._ingest([{"ocr": quote, "native": native} for quote, native, _ in cases])
         items = [self._item(quote, doc, i) for i, (quote, _, _) in enumerate(cases, 1)]
@@ -1785,7 +1787,7 @@ class RkCheckTests(unittest.TestCase):
         self.assertEqual([row["code"] for row in report["items"]], [code for _, _, code in cases])
         _, note = toolbox.check_note("".join(f"> {quote}〔9901 第{i}頁〕\n" for i, (quote, _, _) in enumerate(cases, 1)), self.home)
         self.assertEqual(note.count("PDF 內建文字找不到含"), 2)
-        self.assertEqual(note.count("含數字的引文目前一律回原頁核對"), 1)
+        self.assertIn("ok｜筆記第 3 行｜引文與內建文字核對通過", note)
 
     def test_check_does_not_start_numeric_quote_inside_native_token(self):
         quote = "本季營收成長 5%"
@@ -1805,7 +1807,7 @@ class RkCheckTests(unittest.TestCase):
         result = toolbox.check_items([self._item(quote, doc)], self.home)["items"][0]
         self.assertEqual((result["ok"], result["code"], result["needs_human"]), (False, "number_mismatch", True))
 
-    def test_check_holds_numeric_quotes_with_other_line_matches(self):
+    def test_check_rejects_numeric_quotes_with_other_line_matches(self):
         cases = [
             ("本季營收成長 5%", "本季營收成長 5%\n子公司 本季營收成長 5%", "本季營收成長 3%\n子公司 本季營收成長 5%"),
             ("營收 成長 5%", "營收 成長 5% 目標\n營收 成長 5%", "營收 成長\n5% 目標\n營收 成長 3%"),
@@ -1818,8 +1820,24 @@ class RkCheckTests(unittest.TestCase):
         for row, code in zip(report["items"], ("number_mismatch", "quote_not_found", "number_mismatch")):
             with self.subTest(page=row["page_number"]):
                 self.assertEqual((row["ok"], row["code"]), (False, code))
+        # 短例未達 citations 的六字門檻，直接驗證它的數字對位。
+        self.assertFalse(toolbox._native_contains_numeric_quote(cases[1][0], cases[1][2]))
 
-    def test_markdown_requires_manual_review_even_when_numeric_quote_matches(self):
+    def test_check_requires_same_contiguous_lines_for_multiline_numeric_quote(self):
+        quote = "本季營收成長\n5% 為預估"
+        cases = [
+            (f"合成標題\n{quote}\n合成備註", "verbatim"),
+            ("本季營收\n成長 5% 為預估", "number_mismatch"),
+            ("本季營收成長\n合成備註\n5% 為預估", "number_mismatch"),
+        ]
+        doc = self._ingest([{"ocr": quote, "native": native} for native, _ in cases])
+        items = [self._item(quote, doc, page) for page in range(1, len(cases) + 1)]
+        report = toolbox.check_items(items, self.home)
+        self.assertEqual([row["code"] for row in report["items"]], [code for _, code in cases])
+        for row, (_, code) in zip(report["items"], cases):
+            self.assertEqual((row["ok"], row["needs_human"]), (code == "verbatim", code != "verbatim"))
+
+    def test_markdown_passes_when_numeric_quote_matches_a_whole_line(self):
         numeric = "本季營收成長 5%"
         plain = "本季營收維持成長"
         text = f"{numeric}\n{plain}"
@@ -1827,8 +1845,8 @@ class RkCheckTests(unittest.TestCase):
         note = self.root / "樣本筆記.md"
         note.write_text(f"> {numeric}〔9901 第1頁〕\n> {plain}〔9901 第1頁〕\n", encoding="utf-8")
         rc, out, err = _run_rk(["--home", str(self.home), "check", str(note)])
-        self.assertEqual((rc, err), (3, ""))
-        self.assertIn("要人看｜筆記第 1 行｜含數字的引文目前一律回原頁核對（逐行對位未完成，另開單）", out)
+        self.assertEqual((rc, err), (0, ""))
+        self.assertIn("ok｜筆記第 1 行｜引文與內建文字核對通過", out)
         self.assertIn("ok｜筆記第 2 行", out)
 
     def test_check_limits_scope_and_reports_citation_failures(self):
