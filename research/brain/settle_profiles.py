@@ -92,6 +92,8 @@ def compile_profile(document, call_id):
                 rule["large_hit_min_abs"] = minimum[1]
             elif upgrade is not None:
                 raise ValueError("unsupported_large_hit_rule")
+            elif "large_hit_upgrade" in document.get("evaluation_order", []):
+                rule["large_hit_min_abs"] = None
     elif metric == ABSOLUTE:
         rule.update(metric="stock_return_pct", precision=6, bands=[
             band("hit", ("<", threshold["hit_lt"])),

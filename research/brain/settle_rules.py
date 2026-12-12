@@ -59,7 +59,10 @@ def evaluate(rule, price, raw_rows, adjusted, flows, sessions, base_date):
         if not confirmed:
             return "void", False, "confirmation_not_met"
     if verdict == "hit" and "large_hit_min_abs" in rule:
-        big = big or abs(value) >= number(rule["large_hit_min_abs"])
+        minimum = rule["large_hit_min_abs"]
+        if minimum is None:
+            return "unknown", False, "missing_large_hit_threshold"
+        big = big or abs(value) >= number(minimum)
     return verdict, big, "threshold"
 
 
@@ -119,7 +122,8 @@ def validate_rule(rule):
         raise ValueError("open_baseline_benchmark_unsupported")
     if "precision" in rule and (type(rule["precision"]) is not int or not 0 <= rule["precision"] <= 12):
         raise ValueError("invalid_rule_precision")
-    if "large_hit_min_abs" in rule and number(rule["large_hit_min_abs"]) <= 0:
+    minimum = rule.get("large_hit_min_abs")
+    if minimum is not None and number(minimum) <= 0:
         raise ValueError("invalid_large_hit_rule")
     bands = rule.get("bands")
     if not isinstance(bands, list) or not bands:

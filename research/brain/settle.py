@@ -274,7 +274,10 @@ def settle(item, prices_source, as_of, program):
             verdict, big, reason = "unknown", False, "missing_rule_source"
         else:
             excess, (verdict, big, reason) = compute(stock_code, binding["rule"], binding["window"], market, prices)
-            if verdict == "unknown":
+            if reason == "missing_large_hit_threshold":
+                conflicts.append({"field": "settle_rule.large_hit_min_abs", "reason": reason,
+                                  "values": [None], "sources": [entry["ref"] for entry in item["sources"]]})
+            elif verdict == "unknown":
                 failures = {entry.get("reason") for entry in market.evidence}
                 if "finmind_maintenance" in failures:
                     reason = "finmind_maintenance"

@@ -18,6 +18,7 @@
 
 - `metric` 為 `excess_pp` 或 `stock_return_pct`；`price_basis` 為 `adjusted_prior_close` 或 `adjusted_first_open`。超額報酬需指定 `benchmark`，可為 `taiex_total`、`taiex_price`、`tpex_total`、`tpex_price`。
 - `bands` 每組有 `verdict` 和 `when`。例如 `{"verdict":"hit","when":[[">",2]]}`。同一組條件須都成立。平手對應 `void`。可在命中區間加 `big: true`，或用 `large_hit_min_abs` 設絕對門檻。有指定小數口徑時填 `precision`。
+- 凍結契約有大中升級步驟但缺門檻時，`large_hit_min_abs` 記為 `null`。落在命中帶的列保留價格和超額，判定為 `unknown`，衝突記在收據。失準和平手依原區間判定。
 - `invalidation` 和 `confirmation` 可附 `connector` 與 `atoms`。原子有 `metric`、`reducer`、`op`、`value`，用 `sustained_n_of_window` 時須附 `min_days`。法人的資料單位是張。舊式紅天數規則可用 `red_days: {"min_fraction":"0.6"}`。
 - 凍結 `window` 有 `start`、`end`。前收尺另需 `base_date`。依週內逐日資料判斷時另需提供官方交易日的 `sessions`。所有端點用原日期，休市與停牌不以其他日期遞補。
 

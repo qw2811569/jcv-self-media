@@ -215,6 +215,36 @@ class SettlementTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unsupported_frozen_threshold"):
             compile_profile(doc, "sample-a")
 
+    def test_missing_frozen_upgrade_threshold_cannot_finalize_a_hit(self):
+        threshold = {"metric": "excess_return_vs_taiex_total_return_pp", "hit": "excess < -2",
+                     "miss": "excess > +2", "partial": "-2 <= excess <= +2"}
+        doc = {"contracts": [{"call_id": "sample-a", "contract_profile": "frozen"}],
+               "profile_snapshots": {"frozen": {"threshold": threshold}},
+               "evaluation_order": ["threshold", "large_hit_upgrade"],
+               "profile_snapshot_sources": {"frozen": "sample-earlier/forecast-contracts.json"}}
+        rule = compile_profile(doc, "sample-a")
+        item = request(rule)
+        receipt = settle(item, prices(88), AFTER, PROGRAM)
+        self.assertEqual(receipt["status"], "unknown")
+        self.assertEqual(receipt["reason"], "missing_large_hit_threshold")
+        self.assertEqual(receipt["conflicts"][0]["field"], "settle_rule.large_hit_min_abs")
+        self.assertEqual(receipt["settlement"]["excess_pp"], -14)
+        self.assertEqual(receipt["settlement"]["prices"]["end"]["value"], 88)
+        with TemporaryDirectory() as directory:
+            store = PrivateStore(Path(directory))
+            store.write(receipt, json_bytes, append=True)
+            self.assertFalse((store.root / "settlements.jsonl").exists())
+        self.assertEqual(settle(item, prices(100), AFTER, PROGRAM)["status"], "void")
+        self.assertEqual(settle(item, prices(105), AFTER, PROGRAM)["status"], "miss")
+        doc["large_hit_rule"] = "hit 且 |excess| >= 10pp"
+        declared = settle(request(compile_profile(doc, "sample-a")), prices(88), AFTER, PROGRAM)
+        self.assertTrue(declared["settlement"]["big"])
+        del doc["large_hit_rule"]
+        doc["profile_snapshots"]["frozen"]["large_hit_policy"] = "none"
+        disabled = settle(request(compile_profile(doc, "sample-a")), prices(88), AFTER, PROGRAM)
+        self.assertEqual(disabled["status"], "hit")
+        self.assertFalse(disabled["settlement"]["big"])
+
     def test_podcast_file_entry_compiles_frozen_rule_and_keeps_runtime_provenance(self):
         item = request()
         threshold = {"metric": "excess_return_vs_taiex_total_return_pp", "hit": "excess > +2",
