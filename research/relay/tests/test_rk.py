@@ -1233,6 +1233,8 @@ class RkReviewRound3Tests(unittest.TestCase):
             ("1,234(5.2%)", "1,234 5.2%"),
             ("FY-2026", "FY2026"),
             ("- 5%", "5%"),
+            ("YoY▲ 5%", "YoY△ 5%"),
+            ("毛利率▲ 1.2ppt", "毛利率△ 1.2ppt"),
             ("(1,000)", "-1,000"),
             (".5%", "0.5%"),
             ("4,476", "4476"),
@@ -1396,6 +1398,30 @@ class RkReviewRound3Tests(unittest.TestCase):
         rc, out, err = _run_rk(ask_args + ["2026-12-12"], pins_path=None)
         self.assertEqual(rc, 3, out + err)
         self.assertIn("有 1 份已驗簡報未納入索引", out)
+
+    def test_ask_does_not_warn_about_duplicate_index_entry(self):
+        pages = [{"ocr": "轉型 7", "native": "轉型 7"}]
+        self._one_deck(pages, tag="DUPLICATE-A")
+        first_deck = next((self.home / "verified").glob("*.json"))
+        saved_deck = first_deck.rename(self.root / first_deck.name)
+        # 模擬兩份各自驗過的同日簡報被放進同一索引，由 T2 判定為重複送件。
+        self._one_deck(pages, tag="DUPLICATE-B", fn="990120261110M002.pdf")
+        saved_deck.rename(first_deck)
+
+        index = toolbox.rebuild_search_index(self.home)
+        self.assertEqual(index["meta"]["doc_count"], 1)
+        self.assertEqual(len(index["warnings"]), 1)
+        self.assertEqual(index["warnings"][0]["code"], "verified_index_rejected")
+        self.assertIn("deck_duplicate_content", index["warnings"][0]["codes"])
+        self.assertTrue(index["warnings"][0]["duplicate_of"])
+
+        rc, out, err = _run_rk(
+            ["--home", str(self.home), "ask", "9901", "轉", "--cutoff", "2026-12-12"],
+            pins_path=None,
+        )
+        self.assertEqual(rc, 0, out + err)
+        self.assertNotIn("未納入索引", out)
+        self.assertIn("轉型 7", out)
 
     # Major 1
     def test_m1_display_name_follows_source_tier_not_load_order(self):

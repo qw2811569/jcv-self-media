@@ -961,7 +961,7 @@ def rebuild_search_index(home: Path, *, search_mod=search) -> dict:
                     write_atomic(manifest_path, old_manifest)
             raise
         rejected_entries = (built.get("verified_intake") or {}).get("rejected") or ()
-        rejected_indices = {rej.get("entry_index") for rej in rejected_entries}
+        rejected_indices = {rej.get("entry_index") for rej in rejected_entries if not rej.get("duplicate_of")}
         doc_id_map = {
             f"verified:{doc_id}": doc_id
             for idx, doc_id in enumerate(manifest_doc_ids)
@@ -1489,7 +1489,7 @@ def _numeric_token_counts(text: str) -> Counter[str]:
     return Counter(
         token
         for token in unicodedata.normalize("NFKC", text).split()
-        if any(ch.isdigit() for ch in token) or _NUMBER_MARKS.issuperset(token)
+        if any(ch.isdigit() or ch in _NUMBER_MARKS for ch in token)
     )
 
 
@@ -1537,7 +1537,7 @@ def _pair_mismatches(ocr_counter: Counter, tl_counter: Counter) -> list[dict]:
 
 
 def compare_page_numbers(image_ocr_text: str, text_layer_text: str) -> dict:
-    """比對同一頁兩種文字中含數字或只含核對記號的整串字。"""
+    """比對同一頁兩種文字中含數字或核對記號的整串字。"""
     if not isinstance(text_layer_text, str) or not text_layer_text.strip():
         return {
             "needs_human": True,
