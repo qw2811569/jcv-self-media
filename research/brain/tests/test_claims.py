@@ -159,6 +159,9 @@ class ClaimsCLI(unittest.TestCase):
             self.assertEqual(row["time_grade"], grade)
             self.assertEqual(row["source_ref"]["sha256"], source_sha)
             self.assertEqual(row["source_ref"]["pointer"], f"/calls/{i - 1}")
+            self.assertEqual(row["source_ref"]["publication_flags"], [])
+            self.assertEqual(row["source_ref"]["published_version_count"], 1)
+            self.assertEqual(row["source_ref"]["matched_version"], "1" if i <= 3 else None)
             self.assertIsNone(row["written_at"]["value"])
             self.assertIsNotNone(row["imported_at"]["value"])
             text = self.data / "claim-texts" / (row["text_sha256"] + ".txt")
@@ -185,11 +188,43 @@ class ClaimsCLI(unittest.TestCase):
         result = self.run_cli("import-podcast", *self.repo_args(commit, PODCAST))
         self.assertEqual(result["by_time_grade"]["B"]["missing_time_proof"], 4)
         row = self.run_cli("show", f"podcast-{source_sha[:12]}-1")
-        self.assertEqual(row["source_ref"]["publication_flags"], ["finalization_gap", "local_seal"])
+        self.assertEqual(row["source_ref"]["publication_flags"], [
+            {"finalization_gap": {"note": "Synthetic flag"}}, {"proof.type": "local_seal"}
+        ])
         self.assertIsNone(row["published_at"]["proof"])
         error = self.run_cli("import-podcast",
                              *self.repo_args(commit, "podcast/ep901/frozen-calls.json"), ok=False)
         self.assertIn("published-calls.json", error)
+
+    def test_owner_ruled_card_preserves_exclusion_and_version_history(self):
+        document, _, _ = self.make_podcast()
+        document["card_sha256"] = document.pop("card_html_sha256")
+        markers = {
+            "source": "synthetic-owner-card",
+            "publication_evidence": "synthetic-ruling",
+            "excluded_from_formal_model_alpha": True,
+            "waived_gates": [{"gate": "synthetic-gate", "waived_by": "synthetic-authority"}],
+        }
+        first = document["published_versions"][0]
+        first["proof"] = {"type": "local_seal"}
+        first["url"] = None
+        second = dict(first, version=2, url="https://example.invalid/owner-card",
+                      proof={"type": "url_verified"})
+        document["published_versions"].append(second)
+        document.update(markers)
+        source_sha = save(self.repo / PODCAST, document)
+        commit = self.commit()
+        self.run_cli("import-podcast", *self.repo_args(commit, PODCAST))
+        publication = self.run_cli("show", f"podcast-{source_sha[:12]}-1")
+        source = publication["source_ref"]
+        self.assertEqual(source["published_version_count"], 2)
+        self.assertEqual(source["matched_version"], "2")
+        self.assertEqual(source["publication_flags"],
+                         [{key: value} for key, value in markers.items()]
+                         + [{"proof.type": "local_seal"}, {"proof.type": "url_verified"}])
+        self.assertEqual(publication["published_at"],
+                         {"value": None, "proof": {"kind": "source_report", "ref": second["url"]}})
+        self.assertEqual(publication["time_grade"], "B")
 
     def test_changed_evidence_requires_explicit_correction(self):
         _, source_sha, commit = self.make_podcast()

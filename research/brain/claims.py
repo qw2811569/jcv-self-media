@@ -19,6 +19,10 @@ SCHEMA = "brain-claim/v1"
 MAP_FACTORS = ("漲", "缺", "財", "轉")
 TAIPEI = timezone(timedelta(hours=8))
 EXTERNAL_PROOF = {"remote_observation", "platform_observation"}
+PUBLICATION_MARKERS = (
+    "_posting_confirmed", "finalization_gap", "source", "publication_evidence",
+    "excluded_from_formal_model_alpha", "waived_gates",
+)
 COMMIT = re.compile(r"(?:[0-9a-f]{40}|[0-9a-f]{64})")
 CLAIM_ID = re.compile(r"(?:podcast|map|ig)-[0-9a-f]{12}-[1-9][0-9]*")
 
@@ -165,8 +169,9 @@ def evidence_time(item, kinds):
     require(kind not in EXTERNAL_PROOF | {"rss"} or is_https(ref),
             "External and RSS time evidence require an HTTPS reference")
     if kind == "remote_observation":
-        require(not re.search(r"/(?:commit|commits)/[0-9a-f]+/?$", urlsplit(ref).path, re.I),
-                "A Git commit page does not prove when the remote first saw it")
+        git_page = r"/(?:commit|commits|tree)/[0-9a-f]+(?:\.(?:patch|diff))?/?$"
+        require(not re.search(git_page, urlsplit(ref).path, re.I),
+                "A Git object page does not prove when the remote first saw it")
     return time_proof(value, kind, ref)
 
 
@@ -268,14 +273,22 @@ def podcast_publication(document, code, unique_code):
     # Use that version's proof or require a receipt for the exact pinned call.
     version = matches[-1] if matches else {}
     url = version.get("url")
-    card = document.get("card_html_sha256")
-    proof = version.get("proof")
-    flags = [field for field in ("_posting_confirmed", "finalization_gap") if field in document]
-    if isinstance(proof, dict) and isinstance(proof.get("type"), str):
-        flags.append(proof["type"])
+    card = document.get("card_html_sha256") or document.get("card_sha256")
+    version_card = version.get("card_html_sha256") or version.get("card_sha256")
+    flags = [{field: document[field]} for field in PUBLICATION_MARKERS if field in document]
+    for match in matches:
+        proof = match.get("proof")
+        if isinstance(proof, dict) and isinstance(proof.get("type"), str):
+            flags.append({"proof.type": proof["type"]})
+    number = version.get("version")
+    metadata = {
+        "publication_flags": flags,
+        "published_version_count": len(versions),
+        "matched_version": str(number) if type(number) in (int, str) else None,
+    }
     linked = (unique_code and is_https(url) and isinstance(card, str)
-              and re.fullmatch(r"[0-9a-f]{64}", card) and version.get("card_html_sha256") == card)
-    return (time_proof(None, "source_report", url) if linked else time_proof()), flags
+              and re.fullmatch(r"[0-9a-f]{64}", card) and version_card == card)
+    return (time_proof(None, "source_report", url) if linked else time_proof()), metadata
 
 
 def import_podcast(args, imported):
@@ -300,8 +313,8 @@ def import_podcast(args, imported):
         entry = entries.get(key, {})
         published = evidence_time(entry.get("published_at"),
                                   {"platform_observation", "rss", "source_report"})
-        reported, flags = podcast_publication(document, call.get("code"),
-                                              codes.count(call.get("code")) == 1)
+        reported, publication = podcast_publication(document, call.get("code"),
+                                                    codes.count(call.get("code")) == 1)
         if published["proof"] is None:
             published = reported
         horizon = source_horizon(document.get("window"))
@@ -311,8 +324,7 @@ def import_podcast(args, imported):
             "podcast", source, index + 1, key, f"/calls/{index}", call, text, written,
             published, horizon, entry, imported
         )
-        if flags:
-            row["source_ref"]["publication_flags"] = flags
+        row["source_ref"].update(publication)
         claims.append((row, original))
     require(entries.keys() <= seen, "Evidence references an unknown Podcast claim")
     require(claims, "Podcast source has no calls")
