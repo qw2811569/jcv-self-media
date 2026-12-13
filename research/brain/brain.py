@@ -124,7 +124,20 @@ def main():
     import_step1.add_argument("--step1", required=True, type=Path)
     import_step1.add_argument("--podcast-repo", required=True, type=Path)
     import_step1.add_argument("--sources", required=True, type=Path, help="private pinned sources manifest")
+    claim_commands = actions.add_parser("claims").add_subparsers(dest="command", required=True)
+    ingest = claim_commands.add_parser("ingest-map", help="record map judgments with offline card evidence")
+    for option in ("--judgment", "--evidence", "--data-dir"):
+        ingest.add_argument(option, required=True, type=Path)
+    ingest.add_argument("--approval", type=Path, help="approval of the exact judgment bytes")
+    ingest.add_argument("--written-at", help="assert the writing time from the approval or pushed commit")
+    ingest.add_argument("--source-repo", type=Path)
+    ingest.add_argument("--source-commit")
+    ingest.add_argument("--market-dir", type=Path, help="private root containing the evidence card paths")
+    ingest.add_argument("--allow-dry-run", action="store_true")
     args = parser.parse_args()
+    if args.action == "claims":
+        from ingest_map import run_ingest
+        return run_ingest(args)
     try:
         return run(args)
     except BrainError as exc:

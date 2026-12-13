@@ -119,6 +119,10 @@
       },
       "anyOf": [
         {
+          "required": ["kind", "path", "sha256"],
+          "properties": {"kind": {"const": "local_file"}}
+        },
+        {
           "required": [
             "repo",
             "commit",

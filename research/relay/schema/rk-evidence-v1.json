@@ -6,8 +6,8 @@
   "additionalProperties": false,
   "properties": {
     "schema": {"const": "rk-evidence/v1"},
-    "as_of": {"type": "string", "format": "date-time"},
-    "tool_commit": {"type": "string", "pattern": "^([a-f0-9]{40}|unknown)$"},
+    "as_of": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}(T[0-9]{2}:[0-9]{2}(:[0-9]{2})?[+]08:00)?$"},
+    "tool_commit": {"type": "string", "pattern": "^[a-f0-9]{40}$"},
     "scan_sha256": {"$ref": "#/$defs/sha"},
     "cards": {
       "type": "array", "minItems": 1,
@@ -20,7 +20,7 @@
           "card_sha256": {"$ref": "#/$defs/sha"},
           "path": {"type": "string", "minLength": 1},
           "exit_code": {"enum": [0, 3, 42, 43]},
-          "missing_datasets": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}
+          "missing_datasets": {"type": "array", "items": {"type": "string"}}
         }
       }
     }

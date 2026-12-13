@@ -31,12 +31,16 @@ def tool_commit():
     result = subprocess.run(["git", "-C", str(directory), "rev-parse", "HEAD"],
                             capture_output=True, text=True,
                             env={k: v for k, v in os.environ.items() if not k.startswith("GIT_")})
-    return result.stdout.strip() if result.returncode == 0 else "unknown"
+    commit = result.stdout.strip()
+    if result.returncode or not re.fullmatch("[0-9a-f]{40}", commit):
+        raise RelayError("market_tool_commit_unknown")
+    return commit
 
 
 def run(args, **dependencies):
     codes = candidate_codes(args.candidates)
-    as_of = card.cutoff_time(args.as_of).isoformat()
+    card.cutoff_time(args.as_of)
+    as_of = args.as_of
     root = card.private_folder(args.market_dir or os.environ.get("RK_MARKET_DIR")
                                or toolbox.resolve_rk_home(args.home) / "market")
     folder = card.private_folder(card.private_folder(root / "cards") / as_of)
@@ -49,7 +53,7 @@ def run(args, **dependencies):
         body = document["body"]
         path = folder / (code + ".json")
         snapshots.append((path, raw))
-        entries.append({"code": code, "card_sha256": document["card_sha256"], "path": str(path),
+        entries.append({"code": code, "card_sha256": document["card_sha256"], "path": path.relative_to(root).as_posix(),
                         "exit_code": status, "missing_datasets": sorted({g["dataset"] for g in body["missing"]})})
 
     # A comma also disambiguates a single code from scan's candidate-file option.

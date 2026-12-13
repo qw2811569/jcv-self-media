@@ -41,12 +41,18 @@ class EvidenceTests(unittest.TestCase):
                 previous = raw
                 manifest = json.loads(raw)
                 self.assertEqual(manifest["schema"], "rk-evidence/v1")
+                self.assertEqual(manifest["as_of"], "2026-10-08")
+                with patch.object(sys, "path", [str(AREA.parent / "scripts" / "research"), *sys.path]):
+                    from json_schema_subset import Validator
+                validator = Validator(json.loads((AREA / "schema/rk-evidence-v1.json").read_bytes()))
+                self.assertEqual(validator.errors(manifest), [])
                 self.assertRegex(manifest["tool_commit"], r"^[0-9a-f]{40}$")
                 self.assertEqual([row["code"] for row in manifest["cards"]], ["9991", "9992"])
                 for row in manifest["cards"]:
                     self.assertEqual(row["exit_code"], 3)
                     self.assertTrue(row["missing_datasets"])
                     path = root / "market" / "cards" / manifest["as_of"] / (row["code"] + ".json")
+                    self.assertEqual(row["path"], path.relative_to(root / "market").as_posix())
                     self.assertEqual(path.stat().st_mode & 0o777, 0o600)
                     data = json.loads(path.read_bytes())
                     self.assertEqual(row["card_sha256"], jsjson.fingerprint(data["body"]))
