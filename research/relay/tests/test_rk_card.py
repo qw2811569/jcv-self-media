@@ -197,6 +197,50 @@ class CardTests(unittest.TestCase):
         self.assertIn({"dataset": "rk num", "reason": "source_word"}, json.loads(raw)["body"]["missing"])
         self.assertEqual(self.cli("scan", BANNED[0], "--json")[0], 2)
 
+    def test_actual_indicators_with_full_session_history(self):
+        sys.path.insert(0, str(AREA / "tests"))
+        self.addCleanup(sys.path.pop, 0)
+        from test_market_indicators import ANSWERS, AS_OF, sample
+
+        series, benchmark, industry = sample()
+        series.update(index_tr=benchmark, industry_index=industry)
+        stamp = AS_OF + "T23:59:59+08:00"
+        financial = self.home / "financials" / "9991" / "report.json"
+        report = json.loads(financial.read_text())
+        report.update(period="2024Q3")
+        report["source"]["captured_at"] = stamp
+        for metric in report["metrics"].values():
+            metric["source"]["captured_at"] = stamp
+        financial.write_text(json.dumps(report))
+        verified = self.home / "verified" / "9991.json"
+        document = json.loads(verified.read_text())
+        document.update(doc_date=AS_OF, verification={"captured_at": stamp})
+        verified.write_text(json.dumps(document))
+
+        class HistoryStore(Store):
+            def rows(self, dataset, code, start, end, *, as_of):
+                return [row for row in series[dataset] if row["code"] == code
+                        and start <= row["date"] <= end and row["available_at"] <= as_of]
+
+        def invoke(command, *options):
+            output = io.StringIO()
+            with contextlib.redirect_stdout(output):
+                status = rk.main(["--home", str(self.home), command, "9991", "--as-of", AS_OF,
+                                  "--market-dir", str(self.market), "--offline", *options],
+                                 pins_path=None, market_store_factory=HistoryStore)
+            self.assertEqual(status, 0, output.getvalue()[:500])
+            self.assertFalse(any(word in output.getvalue() for word in BANNED))
+            return output.getvalue()
+
+        result = json.loads(invoke("card", "--json"))
+        metrics = {item["id"]: (item["value"], item["direction"])
+                   for group in result["body"]["sections"].values() for item in group if "direction" in item}
+        self.assertEqual(metrics, ANSWERS)
+        self.assertLessEqual(len(invoke("card")), 2200)
+        table = json.loads(invoke("scan", "--sort", "medium.pb_pctile_5y", "--json"))
+        self.assertIn("medium.pb_pctile_5y", table["columns"])
+        self.assertEqual(table["rows"][0]["card_sha256"], result["card_sha256"])
+
     def test_scan_order_file_sort_missing_last_and_sha(self):
         listing = self.root / "list.txt"
         listing.write_text("甲公司\n乙公司\n")

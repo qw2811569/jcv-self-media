@@ -8,13 +8,18 @@ import re
 
 from .. import financials, jsjson, toolbox
 from ..common import RelayError, TAIPEI, TW_CODE, is_iso_date, parse_time, taipei_now, write_atomic
+from . import rulers
 
 
-RULER = "market-rulers/v0-provisional"
+RULER = rulers.VERSION
 HORIZONS = {"short": "短線", "swing": "波段與動能", "medium": "中長期"}
+VALUATION_MONTHS = 12 * (max(rulers.VALUATION_YEARS) + 1)
 WINDOW_MONTHS = {"price": 14, "price_adj": 14, "inst": 2, "margin": 2, "sbl": 2,
-                 "daytrade": 2, "foreign_hold": 2, "tdcc": 4, "valuation": 60,
-                 "revenue": 16, "fin_q": 18, "index_tr": 14, "industry_index": 14}
+                 "daytrade": 2, "tdcc": 4, "valuation": VALUATION_MONTHS,
+                 "revenue": 16, "fin_q": 18, "index_tr": VALUATION_MONTHS, "industry_index": 3}
+SCAN_COLUMNS = ("short.inst_streak", "short.volume_ratio", "short.daytrade_pct",
+                "swing.ret_20d", "swing.relative_index_tr", "swing.relative_industry_index",
+                "medium.revenue_yoy", "medium.eps_trend", "medium.pe_pctile_5y")
 ARROWS = {"up": "↑", "down": "↓", "flat": "→", None: "—"}
 UNITS = {"days": "日", "lots": "張", "pct": "%", "pp": "百分點", "multiple": "倍", "twd": "元"}
 BANNED = re.compile("買進|賣出|推薦|建議|加碼|減碼|目標價|進場|出場|停損|停利")
@@ -107,8 +112,8 @@ def build_card(store, compute, target, *, cutoff, home, decks, clock, indicator_
     end, as_of = cutoff.date().isoformat(), cutoff.isoformat()
     missing = set()
 
-    def read(dataset, asset):
-        start = toolbox.subtract_months(cutoff.date(), WINDOW_MONTHS[dataset]).isoformat()
+    def read(dataset, asset, start=None):
+        start = start or toolbox.subtract_months(cutoff.date(), WINDOW_MONTHS[dataset]).isoformat()
         try:
             rows = [row for row in store.rows(dataset, asset, start, end, as_of=as_of)
                     if start <= row["date"] <= end and parse_time(row["available_at"]) <= cutoff]
@@ -122,9 +127,12 @@ def build_card(store, compute, target, *, cutoff, home, decks, clock, indicator_
             missing.add((dataset, error.code))
             return []
 
-    company_rows = {dataset: read(dataset, code) for dataset in WINDOW_MONTHS
+    session_count = max(rulers.VALUATION_YEARS) * rulers.SESSIONS_PER_YEAR + 1
+    benchmark = read("index_tr", "TAIEX_TR")[-session_count:]
+    first_session = benchmark[0]["date"] if len(benchmark) == session_count else None
+    company_rows = {dataset: read(dataset, code, first_session if dataset == "valuation" else None)
+                    for dataset in WINDOW_MONTHS
                     if dataset not in ("index_tr", "industry_index")}
-    benchmark = read("index_tr", "TAIEX_TR")
     try:
         industry = store.industry_of(code, as_of=as_of)
     except RelayError as error:
@@ -271,21 +279,26 @@ def scan_queries(value):
 
 def scan_table(cards, sort):
     rows = []
-    columns = []
+    available = set()
     for card in cards:
         body = card["body"]
         values = {item["id"]: item["value"] for group in body["sections"].values() for item in group
                   if item["id"] not in ("medium.deck", "medium.rk_num")}
-        columns.extend(key for key in values if key not in columns)
+        available.update(values)
         rows.append({"code": body["code"], "name": body["name"], "values": values,
                      "card_sha256": card["card_sha256"], "missing": body["missing"]})
+    columns = [key for key in SCAN_COLUMNS if key in available]
     if sort:
-        if sort not in columns:
+        if sort not in available:
             raise RelayError("market_sort_unknown")
+        if sort not in columns:
+            columns.append(sort)
         def order(row):
             value = row["values"].get(sort)
             return (value is None, -Decimal(value) if value is not None else 0)
         rows.sort(key=order)
+    for row in rows:
+        row["values"] = {key: row["values"].get(key) for key in columns}
     return {"as_of": cards[0]["body"]["as_of"], "columns": columns, "rows": rows}
 
 
