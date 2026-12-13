@@ -1,0 +1,207 @@
+"""Run with /usr/bin/python3 -I -B scripts/prod-check/test_prod_check.py -v."""
+import importlib.util
+import json
+import os
+from pathlib import Path
+import socket
+import subprocess
+import tempfile
+import unittest
+from datetime import datetime, timedelta, timezone
+from unittest.mock import patch
+
+
+SCRIPT = Path(__file__).resolve().with_name("prod_check.py")
+spec = importlib.util.spec_from_file_location("prod_check", SCRIPT)
+check = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(check)
+NOW = datetime(2026, 1, 10, 20, tzinfo=timezone.utc)
+YESTERDAY = NOW - timedelta(days=1)
+
+
+def write(path, data, when=YESTERDAY):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(data if isinstance(data, str) else json.dumps(data), encoding="utf-8")
+    os.utime(path, (when.timestamp(), when.timestamp()))
+
+
+def event(when=NOW, result="ok", repo="self-media", tool="build"):
+    return json.dumps(dict(t=when.isoformat().replace("+00:00", "Z"), event="tool",
+                           repo=repo, tool=tool, result=result))
+
+
+class ProdCheckTest(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.home = Path(tmp.name)
+        self.ledger = self.home / "ledger"
+        self.content = self.home / "content"
+        self.adapter = self.home / "adapter"
+        self.log = self.home / "Library/Logs/jcv-live-edit/mcp.err.log"
+        self.market = self.home / "market"
+        self.settlements = self.ledger / "settlements.jsonl"
+        self.receipts = self.ledger / "receipts"
+        self.price = self.market / "rows/price/TEST-A/2026.jsonl"
+        self.report = self.content / "stock-reports/TEST-A/report.md"
+        write(self.settlements, {"id": "TEST-A"})
+        write(self.receipts / ".integrity.json", '"checkpoint"')
+        write(self.receipts / "2026-01-11-check-aaa.json",
+              dict(action="check", recorded_at=NOW.isoformat(), ok=True, errors=[]))
+        write(self.report, "TEST-A")
+        write(self.adapter / "live-edit/render.mjs", "")
+        (self.adapter / "node_modules/playwright").mkdir(parents=True)
+        write(self.log, event())
+        write(self.price, '{"date":"2026-01-08"}\n{"date":"2026-01-01"}\n')
+
+    def items(self, port=18209):
+        report = check.report(self.ledger, self.content, self.adapter, self.log,
+                              port, self.market, NOW)
+        return {item["id"]: item for item in report["items"]}
+
+    def live(self):
+        with patch.object(check, "listening", return_value=True):
+            return self.items()["selfmedia-live"]
+
+    def test_ok_and_latest(self):
+        write(self.price.parent.parent / "TEST-B/2025.jsonl", {"date": "2025-12-31"})
+        write(self.receipts / "2026-01-11-check-zzz.json",
+              dict(action="check", recorded_at="2026-01-11T03:59:00+08:00", ok=False, errors=[]))
+        write(self.receipts / "other.json", dict(action="import"))
+        with patch.object(check, "listening", return_value=True):
+            items = self.items()
+        self.assertEqual([v["status"] for v in items.values()], ["ok"] * 3)
+        self.assertEqual(items["strategy-ledger"]["latest"], "2026-01-10")
+        self.assertEqual(items["selfmedia-live"]["latest"], "2026-01-11")
+        self.assertEqual(items["market-data"]["latest"], "2026-01-08")
+        self.assertIn("2", items["market-data"]["detail"])
+        self.assertIn("不排程，研究要用才抓", items["market-data"]["detail"])
+
+    def test_empty_wins(self):
+        write(self.settlements, " \n")
+        self.receipts.rename(self.home / "other")
+        self.report.unlink()
+        self.report.parent.rmdir()
+        self.log.unlink()
+        self.price.rename(self.price.with_name("notes.jsonl"))
+        self.assertEqual([v["status"] for v in self.items(0).values()], ["empty"] * 3)
+
+    def test_failed_check_redacted(self):
+        write(self.receipts / "2026-01-11-check-bbb.json",
+              dict(action="check", recorded_at="2026-01-11T05:00:00+08:00",
+                   ok=False, errors=["TEST-PRIVATE", "TEST-OTHER"]))
+        item = self.items(0)["strategy-ledger"]
+        self.assertEqual(item["status"], "log_error")
+        self.assertIn("2", item["detail"])
+        self.assertNotIn("TEST-", json.dumps(item))
+
+    def test_unchecked_writes_and_missing_receipt(self):
+        for name in ("reconcile-a.jsonl", "holdout-protected.jsonl",
+                     "known-corrections.json", "strategies/nested/TEST-A.json", "settlements.jsonl"):
+            with self.subTest(name=name):
+                path = self.ledger / name
+                write(path, {}, NOW + timedelta(seconds=1))
+                item = self.items(0)["strategy-ledger"]
+                self.assertEqual(item["status"], "log_error")
+                self.assertIn("最後寫入後沒有跑檢查", item["detail"])
+                self.assertEqual(item["latest"], "2026-01-11")
+                write(path, {})
+        self.receipts.rename(self.home / "other")
+        self.assertEqual(self.items(0)["strategy-ledger"]["status"], "log_error")
+
+    def test_log_window_and_last_success(self):
+        old = NOW - timedelta(days=8)
+        lines = [event(old), event(old, "error"), event(repo="other", result="error"),
+                 event(tool="read"), json.dumps(dict(event="start", t=NOW.isoformat()))]
+        write(self.log, "\n".join(lines))
+        self.assertEqual(self.live()["status"], "ok")
+        self.assertEqual(self.live()["latest"], "2026-01-03")
+        for line in (event(YESTERDAY, "error"), "Traceback TEST-PRIVATE"):
+            write(self.log, "\n".join(lines + [line]))
+            item = self.live()
+            self.assertEqual(item["status"], "log_error")
+            self.assertEqual(item["latest"], "2026-01-03")
+            self.assertNotIn("TEST-", item["detail"])
+
+    def test_undated_log_and_adapter(self):
+        write(self.log, "Traceback\n" + event(NOW - timedelta(days=8)) + "\n" + event())
+        self.assertEqual(self.live()["status"], "ok")
+        (self.adapter / "live-edit/render.mjs").unlink()
+        self.assertEqual(self.live()["status"], "log_error")
+        write(self.adapter / "live-edit/render.mjs", "")
+        (self.adapter / "node_modules/playwright").rmdir()
+        self.assertEqual(self.live()["status"], "log_error")
+
+    def test_closed_port(self):
+        # Port zero cannot host a listener (bind assigns an ephemeral port).
+        self.assertEqual(self.items(0)["selfmedia-live"]["status"], "log_error")
+
+    def test_loopback_no_payload(self):
+        with socket.socket() as listener:
+            try:
+                listener.bind(("127.0.0.1", 0))
+            except PermissionError:
+                self.skipTest("sandbox denies loopback bind")
+            listener.listen()
+            listener.settimeout(2)
+            self.assertEqual(self.items(listener.getsockname()[1])["selfmedia-live"]["status"], "ok")
+            with listener.accept()[0] as conn:
+                conn.settimeout(2)
+                self.assertEqual(conn.recv(1), b"")
+
+    def test_corrupt_inputs_are_isolated(self):
+        for path, key in ((self.settlements, "strategy-ledger"),
+                          (self.receipts / "bad.json", "strategy-ledger"),
+                          (self.price, "market-data"), (self.log, "selfmedia-live")):
+            with self.subTest(path=path.name), patch.object(check, "listening", return_value=True):
+                original = path.read_bytes() if path.exists() else None
+                write(path, "TEST-PRIVATE")
+                items = self.items()
+                for name, item in items.items():
+                    self.assertEqual(item["status"], "log_error" if key == name else "ok")
+                    self.assertNotIn("TEST-", item["detail"])
+                path.unlink()
+                if original is not None:
+                    write(path, original.decode())
+
+    def test_forbidden_inputs(self):
+        for path in (self.home / ".config/log", self.home / ".env.test"):
+            write(path, event())
+            self.log.unlink()
+            self.log.symlink_to(path)
+            self.assertEqual(self.live()["status"], "log_error")
+
+    def test_cli_read_only(self):
+        def snapshot():
+            return {p: p.stat().st_mtime_ns for p in [self.home, *self.home.rglob("*")]}
+
+        before = snapshot()
+        proc = subprocess.run(
+            ["/usr/bin/python3", "-I", "-B", str(SCRIPT), "--ledger", str(self.ledger),
+             "--content", str(self.content), "--adapter", str(self.adapter),
+             "--port", "0", "--market", str(self.market)],
+            env=dict(HOME=str(self.home), PATH="/usr/bin:/bin:/usr/sbin:/sbin",
+                     TZ="Asia/Taipei", LANG="en_US.UTF-8"),
+            cwd="/", stdin=subprocess.DEVNULL, capture_output=True, timeout=5)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertEqual(proc.stderr, b"")
+        self.assertLessEqual(len(proc.stdout), 65536)
+        data = json.loads(proc.stdout.decode("utf-8"))
+        self.assertEqual(data["schema"], "jcv.prod-check/v1")
+        self.assertEqual(data["repo"], "jcv-self-media")
+        self.assertEqual(datetime.fromisoformat(data["checked_at"]).utcoffset(), timedelta(hours=8))
+        self.assertEqual([i["id"] for i in data["items"]],
+                         ["strategy-ledger", "selfmedia-live", "market-data"])
+        self.assertEqual([i["status"] for i in data["items"]], ["ok", "log_error", "ok"])
+        self.assertEqual(data["items"][1]["latest"], "2026-01-11")
+        for item in data["items"]:
+            self.assertIn(item["status"], ("ok", "empty", "stale", "log_error"))
+            self.assertRegex(item["id"], r"^[a-z0-9-]{1,40}$")
+            self.assertLessEqual(len(item["name"]), 30)
+            self.assertLessEqual(len(item["detail"]), 200)
+            self.assertIsNone(item["expected"])
+        self.assertEqual(snapshot(), before)
+
+
+if __name__ == "__main__":
+    unittest.main()
