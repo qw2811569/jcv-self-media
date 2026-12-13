@@ -402,6 +402,35 @@ class MarketStore:
         self._check("industry_index", code, "1970-01-01", "1970-01-01", as_of)
         return sources.industry_of(self, code, calendar.cutoff(as_of))
 
+    def unit_check(self):
+        tracked = set()
+        for dataset in ("price", "inst", "margin", "sbl", "daytrade"):
+            directory = safe_path(self.root / "rows" / dataset)
+            tracked.update(path.name for path in directory.glob("*") if safe_path(path).is_dir())
+        sources_by_raw = {}
+        for path in safe_path(self.root / "requests").glob("*.json"):
+            meta = load(path)
+            endpoint = meta["ref"].split("?", 1)[0].split("#", 1)[0]
+            if endpoint not in sources.UNIT_ENDPOINTS:
+                continue
+            sha = meta["raw_sha256"]
+            if not re.fullmatch("[0-9a-f]{64}", sha):
+                raise RelayError("market_raw_corrupt")
+            key = (endpoint, sha)
+            observed = calendar.cutoff(meta["fetched_at"])
+            sources_by_raw[key] = max(observed, sources_by_raw.get(key, observed))
+        series = {}
+        for (endpoint, sha), _ in sorted(sources_by_raw.items(), key=lambda item: item[1]):
+            raw = safe_path(self.root / "raw" / sha).read_bytes()
+            if digest(raw) != sha:
+                raise RelayError("market_raw_corrupt")
+            for key, fields in sources.raw_unit_observations(endpoint, raw, tracked):
+                for field, value in fields.items():
+                    n = sources.number(value)
+                    if n is not None:
+                        series.setdefault(endpoint + "." + field, {})[key] = n
+        return sources.unit_buckets(series)
+
     def status(self, *, as_of):
         result = []
         root = safe_path(self.root / "rows")

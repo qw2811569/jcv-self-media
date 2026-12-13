@@ -366,6 +366,37 @@ except RelayError as err:
                 else:
                     self.assertEqual(calls[before:], [])
 
+    def test_unit_check_pairs_raw_stock_and_date_and_only_emits_counts(self):
+        from relaylib.market.store import digest, packed, save
+        self.seed("sbl", CODE, DAY, {"sbl_sell": None, "sbl_balance": None})
+        def cached(endpoint, kind, body):
+            raw = json.dumps(body).encode()
+            sha = digest(raw)
+            save(self.market / "raw" / sha, raw)
+            save(self.market / "requests" / (sha + ".json"), packed({
+                "kind": kind, "ref": endpoint + "?fixture=1", "raw_sha256": sha, "fetched_at": CLOCK.isoformat()}))
+        cached("TWT93U", "twse", {"stat": "OK", "date": DAY, "fields": ["代號", "今日餘額", "當日賣出", "當日餘額"],
+                                  "data": [[CODE, "2000", "1500", "2100"], ["9992", "9000", "5000", "8000"]]})
+        cached(sources.FM["sbl"], "finmind", {"status": 200, "data": [
+            {"date": DAY, "stock_id": CODE, "MarginShortSalesCurrentDayBalance": 2,
+             "SBLShortSalesShortSales": 1500, "SBLShortSalesCurrentDayBalance": 0},
+            {"date": PREV, "stock_id": CODE, "MarginShortSalesCurrentDayBalance": 2}]})
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            rc = rk.main(["market", "unit-check", "--market-dir", str(self.market), "--json"])
+        self.assertEqual(rc, 0)
+        report = json.loads(out.getvalue())
+        def counts(field):
+            return report["TWT93U." + field + " / TaiwanDailyShortSaleBalances." + field]
+        self.assertEqual(counts("short_balance")["near_1000"], 1)
+        self.assertEqual(counts("sbl_sell")["near_1"], 1)
+        self.assertEqual(counts("sbl_balance")["zero_denominator"], 1)
+        self.assertEqual(counts("short_balance")["paired"], 1)
+        self.assertNotIn(CODE, out.getvalue())
+        self.assertNotIn(DAY, out.getvalue())
+        self.assertNotIn("2100", out.getvalue())
+        self.assertTrue(all(type(n) is int for group in report.values() for n in group.values()))
+
 
 if __name__ == "__main__":
     unittest.main()

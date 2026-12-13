@@ -93,7 +93,8 @@ def build_parser() -> argparse.ArgumentParser:
     mfetch.add_argument("--days", type=int, default=300)
     mfetch.add_argument("--finmind-env-file")
     mstatus = actions.add_parser("status", help="檢視快取期間與來源帳本")
-    for action in (market, mfetch, mstatus):
+    units = actions.add_parser("unit-check", help="從私人原件離線比對欄位單位，只輸出配對計數")
+    for action in (market, mfetch, mstatus, units):
         action.add_argument("--market-dir", default=argparse.SUPPRESS)
         action.add_argument("--json", action="store_true", default=argparse.SUPPRESS)
 
@@ -126,11 +127,14 @@ def main(
             market_dir = getattr(args, "market_dir", None) or os.environ.get("RK_MARKET_DIR")
             market_dir = market_dir or toolbox.resolve_rk_home(home) / "market"
             cache = (market_factory or store.MarketStore)(
-                market_dir, offline=args.market_action == "status", ledger_dir=ledger_dir,
+                market_dir, offline=args.market_action != "fetch", ledger_dir=ledger_dir,
                 finmind_env_file=getattr(args, "finmind_env_file", None))
             cache.home = home
             try:
-                if args.market_action == "status":
+                if args.market_action == "unit-check":
+                    report = cache.unit_check()
+                    code = 0 if any(group["paired"] for group in report.values()) else 3
+                elif args.market_action == "status":
                     report = cache.status(as_of=cache.now().isoformat())
                     code = 0
                 else:

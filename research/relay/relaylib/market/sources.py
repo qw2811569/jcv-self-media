@@ -646,3 +646,90 @@ def industry_of(store, code, limit):
     latest = max(eligible, key=lambda r: (r["date"], r["source"] != "finmind"))
     store.market_hint[code] = latest["market"]
     return {k: latest[k] for k in ("industry", "index_code")}
+
+# Compare raw source units before normalization. The labels below are the entire
+# public vocabulary of the diagnostic; stock codes, dates and amounts stay private.
+UNIT_PAIRS = (
+    ("TWT93U.short_balance", "MI_MARGN.short_balance"),
+    ("TWT93U.short_balance", "TaiwanStockMarginPurchaseShortSale.short_balance"),
+    ("TWT93U.short_balance", "TaiwanDailyShortSaleBalances.short_balance"),
+    ("TWT93U.sbl_sell", "TaiwanDailyShortSaleBalances.sbl_sell"),
+    ("TWT93U.sbl_balance", "TaiwanDailyShortSaleBalances.sbl_balance"),
+    ("MI_MARGN.margin_balance", "TaiwanStockMarginPurchaseShortSale.margin_balance"),
+    ("MI_MARGN.short_balance", "TaiwanStockMarginPurchaseShortSale.short_balance"),
+    ("T86.foreign_net", "TaiwanStockInstitutionalInvestorsBuySell.foreign_net"),
+    ("T86.trust_net", "TaiwanStockInstitutionalInvestorsBuySell.trust_net"),
+    ("T86.dealer_net", "TaiwanStockInstitutionalInvestorsBuySell.dealer_net"),
+    ("T86.total_net", "TaiwanStockInstitutionalInvestorsBuySell.total_net"),
+    ("TWTB4U.daytrade_volume", "TaiwanStockDayTrading.daytrade_volume"),
+)
+UNIT_ENDPOINTS = {key.split(".")[0] for pair in UNIT_PAIRS for key in pair}
+
+
+def raw_unit_observations(endpoint, raw, tracked):
+    body = json.loads(raw, parse_float=Decimal)
+    if endpoint.startswith("Taiwan"):
+        groups = defaultdict(list)
+        for row in body["data"]:
+            code, date = str(row.get("stock_id", "")), parse_day(row.get("date"))
+            if code in tracked and date:
+                groups[(code, date)].append(row)
+        for key, rows in groups.items():
+            row = rows[0]
+            if endpoint == FM["inst"]:
+                net = fm_fields("inst", rows)
+                fields = {k: number(v) * 1000 for k, v in net.items() if number(v) is not None}
+            elif endpoint == FM["margin"]:
+                fields = {"short_balance": row.get("ShortSaleTodayBalance"),
+                          "margin_balance": row.get("MarginPurchaseTodayBalance")}
+            elif endpoint == FM["sbl"]:
+                fields = {"short_balance": row.get("MarginShortSalesCurrentDayBalance"),
+                          "sbl_sell": row.get("SBLShortSalesShortSales"),
+                          "sbl_balance": row.get("SBLShortSalesCurrentDayBalance")}
+            else:
+                fields = {"daytrade_volume": row.get("Volume")}
+            yield key, fields
+        return
+    date = parse_day(body.get("date"))
+    for row, cells, _ in table_rows(body):
+        code = str(pick(row, "代號", "證券代號", "股票代號")).strip()
+        if code not in tracked or not date:
+            continue
+        if endpoint == "TWT93U":
+            fields = {"sbl_sell": row.get("當日賣出"), "sbl_balance": row.get("當日餘額"),
+                      "short_balance": row.get("今日餘額")}
+        elif endpoint == "MI_MARGN":
+            # The stock table has two groups of six values; its repeated labels
+            # alone cannot distinguish the margin and short balances.
+            if len(cells) < 14 or "今日餘額" not in row or "前日餘額" not in row:
+                continue
+            fields = {"margin_balance": cells[6], "short_balance": cells[12]}
+        elif endpoint == "T86":
+            fields = {"foreign_net": row.get("外陸資買賣超股數(不含外資自營商)"), "trust_net": row.get("投信買賣超股數"),
+                      "dealer_net": row.get("自營商買賣超股數"), "total_net": row.get("三大法人買賣超股數")}
+        else:
+            fields = {"daytrade_volume": row.get("當日沖銷交易成交股數")}
+        yield (code, date), fields
+
+
+def unit_buckets(series):
+    result = {}
+    for left, right in UNIT_PAIRS:
+        buckets = dict.fromkeys(("paired", "near_1", "near_1000", "near_0.001", "other", "zero_denominator"), 0)
+        first, second = series.get(left, {}), series.get(right, {})
+        for key in first.keys() & second.keys():
+            a, b = first[key], second[key]
+            buckets["paired"] += 1
+            if not b:
+                buckets["zero_denominator"] += 1
+                continue
+            ratio_value = a / b
+            for target in ("1", "1000", "0.001"):
+                expected = Decimal(target)
+                if abs(ratio_value - expected) <= expected / 100:
+                    buckets["near_" + target] += 1
+                    break
+            else:
+                buckets["other"] += 1
+        result[left + " / " + right] = buckets
+    return result
