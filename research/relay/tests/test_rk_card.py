@@ -285,6 +285,14 @@ class CardTests(unittest.TestCase):
         table = json.loads(invoke("scan", "--sort", "medium.pb_pctile_5y", "--json"))
         self.assertIn("medium.pb_pctile_5y", table["columns"])
         self.assertEqual(table["rows"][0]["card_sha256"], result["card_sha256"])
+        for dataset, healthy in (("inst", "price"), ("price", "daytrade")):
+            path = self.market / "rows" / dataset / "9991" / (AS_OF[:4] + ".jsonl")
+            complete = path.read_text()
+            path.write_text("\n".join(line for line in complete.splitlines() if json.loads(line)["date"] != AS_OF) + "\n")
+            gaps = json.loads(invoke("card", "--json", expected=3))["body"]["missing"]
+            self.assertIn({"dataset": dataset, "reason": "insufficient_history"}, gaps)
+            self.assertNotIn(healthy, {gap["dataset"] for gap in gaps})
+            path.write_text(complete)
         source = self.market / "rows" / "price" / "9991" / (AS_OF[:4] + ".jsonl")
         future = dict(series["price"][-1], revision=1, available_at="2025-02-01T00:00:00+08:00",
                       values={"volume": "90000"})
@@ -356,6 +364,37 @@ class CardTests(unittest.TestCase):
         self.assertIn("當沖：尚未定案 2 日、來源沒有 1 日、未抓 3 日", self.cli("card", "9991")[1])
         self.store.gap_counts.update(source_missing=0, not_fetched=0)
         self.assertEqual(self.cli("card", "9991", "--json")[0], 0)
+        with patch.object(self.store, "coverage", side_effect=RelayError("market_daily_cap")):
+            status, raw = self.cli("card", "9991", "--json")
+        self.assertEqual(status, 43)
+        short = json.loads(raw)["body"]["sections"]["short"]
+        self.assertEqual(next(item["value"] for item in short if item["id"] == "short.daytrade_pct"), "10.00")
+
+    def test_month_start_includes_prior_year_revenue_base(self):
+        from relaylib.market import calendar
+        rows = []
+        for offset in range(17):
+            year, month = divmod(2025 * 12 + 4 + offset, 12)
+            day = dt.date(year, month + 1, 1).isoformat()
+            rows.append({"schema": "market-row/v1", "dataset": "revenue", "code": "9991", "date": day,
+                         "available_at": calendar.available_at("revenue", day), "revision": 0,
+                         "values": {"revenue": str({12: 100, 13: 110, 14: 125}.get(offset, 100)), "revenue_yoy": None},
+                         "units": {"revenue": "twd", "revenue_yoy": "pct"}, "source": {"kind": "fixture"}})
+
+        class RevenueStore(Store):
+            def rows(self, dataset, code, start, end, *, as_of):
+                return [row for row in rows if dataset == "revenue" and start <= row["date"] <= end]
+
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            status = rk.main(["--home", str(self.home), "card", "9991", "--offline", "--as-of", "2026-09-05",
+                              "--market-dir", str(self.market), "--json"], pins_path=None,
+                             market_factory=lambda root, **kwargs: RevenueStore(root, offline=True))
+        self.assertEqual(status, 3)
+        body = json.loads(output.getvalue())["body"]
+        trend = next(item for item in body["sections"]["medium"] if item["id"] == "medium.revenue_trend")
+        self.assertEqual(trend["value"], "25.00")
+        self.assertNotIn("revenue", {gap["dataset"] for gap in body["missing"]})
 
     def test_private_destination(self):
         for kind in ("git", "symlink", "nested_git"):

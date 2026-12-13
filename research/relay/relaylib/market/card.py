@@ -9,7 +9,7 @@ import re
 from .. import financials, jsjson, toolbox
 from ..common import RelayError, TAIPEI, TW_CODE, is_iso_date, parse_time, taipei_now, write_atomic
 from . import rulers
-from .indicators import compute_all
+from .indicators import History, Missing, compute_all
 from .store import MarketStore, private_dir
 
 
@@ -86,6 +86,29 @@ def latest_deck(decks, code, cutoff):
     return None
 
 
+def absent_daily_inputs(ident, history):
+    try:
+        if ident.startswith("short.") and ident.endswith("_volume_pct"):
+            dates = history.days("inst", rulers.VOLUME_SESSIONS)
+            windows = {"price": dates, "inst": dates[-1:]}
+        elif ident == "short.daytrade_pct":
+            day = history.days("daytrade", 1)
+            windows = {"daytrade": day}
+            record = history.series["daytrade"].get(day[0])
+            if record and record["values"].get("daytrade_ratio") is None:
+                windows["price"] = day
+        elif ident in ("swing.relative_index_tr", "swing.relative_industry_index"):
+            dataset = ident.split("relative_", 1)[1]
+            dates = history.days(dataset, rulers.RELATIVE_LAG + 1)
+            endpoints = (dates[0], dates[-1])
+            windows = {"price_adj": endpoints, dataset: endpoints}
+        else:
+            return set()
+    except Missing:
+        return set()
+    return {dataset for dataset, dates in windows.items() if any(day not in history.series[dataset] for day in dates)}
+
+
 def build_card(store, compute, target, *, cutoff, home, decks, clock, indicator_datasets):
     code = target["stock_code"]
     if not TW_CODE.fullmatch(code):
@@ -93,29 +116,43 @@ def build_card(store, compute, target, *, cutoff, home, decks, clock, indicator_
     end, as_of = cutoff.date().isoformat(), cutoff.isoformat()
     missing = set()
     gap_counts = {}
+    coverage_cache = {}
+
+    def coverage_for(dataset, asset, start, finish):
+        key = (dataset, asset, start, finish)
+        if key not in coverage_cache:
+            try:
+                coverage_cache[key] = store.coverage(dataset, asset, start, finish, as_of=as_of)
+            except RelayError as error:
+                if error.code not in SOURCE_ERRORS:
+                    raise
+                coverage_cache[key] = {"reason": error.code}
+        return coverage_cache[key]
 
     def read(dataset, asset, start=None):
         start = start or toolbox.subtract_months(cutoff.date(), WINDOW_MONTHS[dataset]).isoformat()
+        if dataset in ("revenue", "fin_q"):
+            start = start[:7] + "-01"
         try:
             rows = [row for row in store.rows(dataset, asset, start, end, as_of=as_of)
                     if start <= row["date"] <= end and parse_time(row["available_at"]) <= cutoff]
-            if dataset == "daytrade" or not rows:
-                coverage = store.coverage(dataset, asset, start, end, as_of=as_of)
-                if dataset == "daytrade" and "gap_counts" in coverage:
-                    gap_counts.update(coverage["gap_counts"])
-                    for reason in ("source_missing", "not_fetched"):
-                        if gap_counts[reason]:
-                            missing.add((dataset, reason))
-                elif not rows:
-                    missing.add((dataset, coverage.get("reason") or "no_data"))
-                if coverage.get("reason") in ("source_error", "unit_unconfirmed", "no_source"):
-                    missing.add((dataset, coverage["reason"]))
-            return rows
         except RelayError as error:
             if error.code not in SOURCE_ERRORS:
                 raise
             missing.add((dataset, error.code))
             return []
+        if dataset == "daytrade" or not rows:
+            coverage = coverage_for(dataset, asset, start, end)
+            if dataset == "daytrade" and "gap_counts" in coverage:
+                gap_counts.update(coverage["gap_counts"])
+                for reason in ("source_missing", "not_fetched"):
+                    if gap_counts[reason]:
+                        missing.add((dataset, reason))
+            elif not rows:
+                missing.add((dataset, coverage.get("reason") or "no_data"))
+            if coverage.get("reason") in SOURCE_ERRORS | {"source_error", "unit_unconfirmed", "no_source"}:
+                missing.add((dataset, coverage["reason"]))
+        return rows
 
     session_count = max(rulers.VALUATION_YEARS) * rulers.SESSIONS_PER_YEAR + 1
     benchmark = read("index_tr", "TAIEX_TR")[-session_count:]
@@ -161,7 +198,7 @@ def build_card(store, compute, target, *, cutoff, home, decks, clock, indicator_
     scopes = {(row["code"], row["date"], row["revision"]): row["source"].get("volume_scope", "unknown")
               for row in company_rows["price"]}
     source_gaps = {dataset for dataset, reason in missing}
-    row_reasons = {}
+    history = None
     for metric in metrics:
         refs = []
         for ref in metric["inputs"]:
@@ -183,22 +220,23 @@ def build_card(store, compute, target, *, cutoff, home, decks, clock, indicator_
         directions.append({key: metric[key] for key in ("id", "horizon", "direction")})
         if metric["missing"]:
             required = indicator_datasets[metric["id"]]
+            if metric["missing"] == "insufficient_history":
+                if history is None:
+                    series = dict(company_rows, index_tr=benchmark, industry_index=industry_rows or [])
+                    history = History({key: {row["date"]: row for row in rows} for key, rows in series.items()}, cutoff)
+                absent = absent_daily_inputs(metric["id"], history)
+                if absent:
+                    for dataset in absent - source_gaps:
+                        missing.add((dataset, "insufficient_history"))
+                    continue
             if metric["id"] == "short.daytrade_pct" and gap_counts.get("awaiting_final") and not company_rows["daytrade"]:
                 continue
             if source_gaps.isdisjoint(required):
                 if metric["missing"] == "no_data" and refs:
                     last = refs[-1]
                     dataset, asset, date = last["dataset"], last["code"], last["date"]
-                    key = (dataset, asset, date)
-                    if key not in row_reasons:
-                        try:
-                            reason = store.coverage(dataset, asset, date, date, as_of=as_of).get("reason")
-                        except RelayError as error:
-                            if error.code not in SOURCE_ERRORS:
-                                raise
-                            reason = error.code
-                        row_reasons[key] = reason if reason in SOURCE_ERRORS | {"unit_unconfirmed", "source_error"} else "no_data"
-                    missing.add((dataset, row_reasons[key]))
+                    reason = coverage_for(dataset, asset, date, date).get("reason")
+                    missing.add((dataset, reason if reason in SOURCE_ERRORS | {"unit_unconfirmed", "source_error"} else "no_data"))
                     continue
                 datasets = {ref["dataset"] for ref in refs if "dataset" in ref} or required
                 for dataset in datasets:
