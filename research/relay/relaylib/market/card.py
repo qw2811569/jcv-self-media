@@ -31,17 +31,21 @@ def cutoff_time(value):
     return parse_time(value)
 
 
+def check_folder_location(folder):
+    if folder.is_symlink():
+        raise RelayError("state_symlink")
+    marker = folder / ".git"
+    if (folder.name == ".git" or marker.exists() or marker.is_symlink()
+            or ((folder / "HEAD").is_file() and (folder / "objects").is_dir())):
+        raise RelayError("market_dir_inside_git")
+
+
 def private_root(path):
     path = Path(path).expanduser().absolute()
     if ".." in path.parts:
         raise RelayError("market_dir_invalid")
-    for folder in (*reversed(path.parents), path):
-        if folder.is_symlink():
-            raise RelayError("state_symlink")
-        marker = folder / ".git"
-        if (folder.name == ".git" or marker.exists() or marker.is_symlink()
-                or ((folder / "HEAD").is_file() and (folder / "objects").is_dir())):
-            raise RelayError("market_dir_inside_git")
+    for folder in reversed(path.parents):
+        check_folder_location(folder)
         if not folder.exists():
             folder.mkdir(mode=0o700, exist_ok=True)
     private_folder(path)
@@ -49,8 +53,7 @@ def private_root(path):
 
 
 def private_folder(path):
-    if path.is_symlink():
-        raise RelayError("state_symlink")
+    check_folder_location(path)
     path.mkdir(mode=0o700, exist_ok=True)
     stat = path.stat()
     if not path.is_dir() or stat.st_mode & 0o077 or stat.st_uid != os.getuid():

@@ -231,11 +231,15 @@ class CardTests(unittest.TestCase):
         self.assertEqual(json.loads(raw)["rows"][0]["missing"], [])
 
     def test_private_destination(self):
-        for kind in ("git", "symlink"):
+        for kind in ("git", "symlink", "nested_git"):
             root = self.root / kind
-            root.mkdir()
+            root.mkdir(mode=0o700)
             if kind == "git":
                 (root / ".git").write_text("gitdir: elsewhere")
+            elif kind == "nested_git":
+                (root / "cards").mkdir(mode=0o700)
+                (root / "cards" / "9991").mkdir(mode=0o700)
+                (root / "cards" / "9991" / ".git").mkdir()
             else:
                 (root / "cards").symlink_to(self.home, target_is_directory=True)
             self.market = root
