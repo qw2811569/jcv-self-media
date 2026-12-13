@@ -63,7 +63,14 @@ def verify_card(evidence, code, manifest, manifest_sha, market_dir):
     matches = [row for row in manifest["cards"] if isinstance(row, dict) and row.get("code") == code]
     if len(matches) != 1 or matches[0].get("card_sha256") != digest:
         raise ValueError("card_sha256_not_in_manifest")
-    path = Path(matches[0]["path"])
+    row = matches[0]
+    reported = evidence.get("missingDatasets")
+    if (not isinstance(reported, list) or not all(isinstance(name, str) for name in reported)
+            or reported != sorted(set(reported))):
+        raise ValueError("invalid_missingDatasets")
+    if reported != row["missing_datasets"]:
+        raise ValueError("missingDatasets_mismatch")
+    path = Path(row["path"])
     if path.parts != ("cards", manifest["as_of"], code + ".json"):
         raise ValueError("invalid_card_file")
     document, _ = read_object(market_dir / path)
@@ -72,16 +79,10 @@ def verify_card(evidence, code, manifest, manifest_sha, market_dir):
             or body.get("code") != code or cutoff(body.get("as_of")) != instant
             or document.get("card_sha256") != digest or claims.sha256(claims.encode(body)) != digest):
         raise ValueError("card_sha256_mismatch")
-    row = matches[0]
-    gaps = row.get("missing_datasets")
-    if (not isinstance(gaps, list) or not all(isinstance(gap, str) for gap in gaps)
-            or set(gaps) != {g["dataset"] for g in body["missing"]}):
+    if set(reported) != {g["dataset"] for g in body["missing"]}:
         raise ValueError("missing_datasets")
-    status = row.get("exit_code")
-    if type(status) is not int or status not in (0, 3, 42, 43):
-        raise ValueError("exit_code")
     return {"horizon": evidence["horizon"], "card_sha256": digest, "evidence_list_sha256": manifest_sha,
-            "missing_datasets": gaps, "exit_code": status}
+            "missing_datasets": reported, "exit_code": row["exit_code"]}
 
 
 def factor_claims(bundle, manifest, manifest_sha, source, written, approval, imported, market_dir):
@@ -130,7 +131,8 @@ def factor_claims(bundle, manifest, manifest_sha, source, written, approval, imp
 
 EVIDENCE_REASONS = {"missing_evidence", "horizon", "card_sha256", "as_of", "as_of_mismatch",
                     "written_at", "as_of_after_written_at", "card_sha256_not_in_manifest",
-                    "card_sha256_mismatch", "missing_datasets", "exit_code", "representative_code_mismatch"}
+                    "card_sha256_mismatch", "missing_datasets", "representative_code_mismatch",
+                    "invalid_missingDatasets", "missingDatasets_mismatch"}
 
 
 def run_ingest(args):
@@ -164,7 +166,8 @@ def run_ingest(args):
 
 INPUT_REASONS = {"invalid_judgment", "invalid_evidence_manifest", "directions", "direction_id",
                  "source_ref", "written_at", "as_of_after_written_at", "evidenceList",
-                 "evidence_list_sha256", "asOf", "toolCommit", "approval", "staging_required"}
+                 "evidence_list_sha256", "asOf", "toolCommit", "approval", "staging_required",
+                 "exit_code", "missing_datasets", "exit_code_missing_datasets_mismatch"}
 
 
 def check_manifest(bundle, manifest, digest):
@@ -181,6 +184,17 @@ def check_manifest(bundle, manifest, digest):
     if (not isinstance(commit, str) or not re.fullmatch("[0-9a-f]{40}", commit)
             or commit != manifest.get("tool_commit")):
         raise ValueError("toolCommit")
+    for row in manifest["cards"]:
+        if not isinstance(row, dict):
+            raise ValueError("invalid_evidence_manifest")
+        status = row.get("exit_code")
+        if type(status) is not int or status not in (0, 3, 42, 43):
+            raise ValueError("exit_code")
+        gaps = row.get("missing_datasets")
+        if not isinstance(gaps, list) or not all(isinstance(name, str) for name in gaps):
+            raise ValueError("missing_datasets")
+        if (status != 0) != bool(gaps):
+            raise ValueError("exit_code_missing_datasets_mismatch")
 
 
 def verify_approval(args, bundle_id, bundle_sha):

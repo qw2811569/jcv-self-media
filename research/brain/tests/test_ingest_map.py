@@ -47,7 +47,8 @@ class IngestMapTests(unittest.TestCase):
         self.manifest_sha = save(self.manifest_path, self.manifest)
         self.direction = {"id": 7, "representative": {"code": "9991"}, "members": ["9992"],
                           "factors": {k: {"level": 1, "reason": "合成"} for k in "漲缺財轉"},
-                          "evidence": {"code": "9991", "horizon": "swing", "cardSha256": self.digest}}
+                          "evidence": {"code": "9991", "horizon": "swing", "cardSha256": self.digest,
+                                       "missingDatasets": ["price"]}}
         self.bundle = {"schema": "imap.judgment/v3", "bundleId": "sample",
                        "evidenceList": {"schema": "rk-evidence/v1", "sha256": self.manifest_sha,
                                         "asOf": DATE, "toolCommit": "a" * 40},
@@ -108,6 +109,58 @@ class IngestMapTests(unittest.TestCase):
         del self.direction["evidence"]
         self.write_signed()
         self.rejected("missing_evidence")
+
+    def set_card_gaps(self, gaps, status):
+        self.body["missing"] = [{"dataset": name, "reason": "not_fetched"} for name in gaps]
+        digest = sha(json.dumps(self.body, sort_keys=True, separators=(",", ":")).encode())
+        save(self.card, {"schema": "rk-card/v1", "body": self.body, "card_sha256": digest})
+        self.manifest["cards"][0].update(card_sha256=digest, missing_datasets=gaps, exit_code=status)
+        self.bundle["evidenceList"]["sha256"] = save(self.manifest_path, self.manifest)
+        self.direction["evidence"].update(cardSha256=digest, missingDatasets=gaps)
+        self.write_signed()
+
+    def test_direction_missing_datasets_errors(self):
+        for case, value, reason in (
+                ("absent", None, "invalid_missingDatasets"),
+                ("scalar", "price", "invalid_missingDatasets"),
+                ("non_string", [{}], "invalid_missingDatasets"),
+                ("unsorted", ["rk num", "price"], "invalid_missingDatasets"),
+                ("duplicate", ["price", "price"], "invalid_missingDatasets"),
+                ("different", [], "missingDatasets_mismatch")):
+            with self.subTest(case=case):
+                evidence = self.direction["evidence"]
+                if case == "absent":
+                    del evidence["missingDatasets"]
+                else:
+                    evidence["missingDatasets"] = value
+                self.write_signed()
+                status, output = self.cli()
+                self.assertEqual(status, 3, output)
+                self.assertEqual(json.loads(output)["issues"], [{"direction_id": 7, "reason": reason}])
+                self.assertFalse((self.ledger / "claims.jsonl").exists())
+
+    def test_complete_card_records_empty_list(self):
+        self.set_card_gaps([], 0)
+        status, output = self.cli()
+        self.assertEqual(status, 0, output)
+        self.assertEqual([r["evidence"]["missing_datasets"] for r in self.rows()], [[]] * 4)
+
+    def test_dataset_with_space_is_preserved(self):
+        gaps = ["price", "rk num"]
+        self.set_card_gaps(gaps, 3)
+        status, output = self.cli()
+        self.assertEqual(status, 0, output)
+        self.assertEqual([r["evidence"]["missing_datasets"] for r in self.rows()], [gaps] * 4)
+
+    def test_inconsistent_unused_card_invalidates_manifest(self):
+        unused = dict(self.manifest["cards"][0], code="9992", path="cards/" + DATE + "/9992.json")
+        self.manifest["cards"].append(unused)
+        for status, gaps in ((0, ["price"]), (3, [])):
+            with self.subTest(status=status):
+                unused.update(exit_code=status, missing_datasets=gaps)
+                self.bundle["evidenceList"]["sha256"] = save(self.manifest_path, self.manifest)
+                self.write_signed()
+                self.rejected("exit_code_missing_datasets_mismatch")
 
     def test_mixed_directions_only_write_the_verified_four(self):
         bad = copy.deepcopy(self.direction)
