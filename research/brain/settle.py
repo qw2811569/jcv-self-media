@@ -237,6 +237,9 @@ def end_calendar_conflicts(calendar, window, episode):
         return []
     ref = calendar.get("ref") if isinstance(calendar, dict) else None
     try:
+        supporting = calendar.get("supporting_refs", []) if isinstance(calendar, dict) else []
+        if not isinstance(supporting, list) or not all(isinstance(source, dict) and source for source in supporting):
+            raise ValueError()
         if not isinstance(ref, dict) or ref.get("kind") != "official_calendar" or not ref.get("path"):
             raise ValueError()
         document, _ = read_document(calendar)
@@ -253,7 +256,7 @@ def end_calendar_conflicts(calendar, window, episode):
         if WINDOW_END_NON_TRADING_POLICY != "unknown":
             raise ValueError("unsupported_window_end_policy")
         return [{"field": "window.end", "reason": "window_end_non_trading",
-                 "values": [end], "sources": [calendar["ref"], *calendar.get("supporting_refs", [])]}]
+                 "values": [end], "sources": [ref, *supporting]}]
     return []
 
 
@@ -368,8 +371,15 @@ def settle(item, prices_source, as_of, program):
                "program": program}
         if claim.get("supersedes") is not None:
             row["supersedes"] = identity(claim["supersedes"])
-        runtime = [{key: ref[key] for key in ("kind", "path", "sha256", "mtime")}
-                   for ref in refs if ref.get("kind") == "runtime_copy"]
+        runtime = []
+        for ref in refs:
+            if ref.get("kind") != "runtime_copy":
+                continue
+            evidence = {key: ref[key] for key in ("kind", "path", "sha256", "mtime")}
+            if release and version and ref is version["source_ref"]:
+                evidence.update(role="forecast_contract", episode=ep)
+            if evidence not in runtime:
+                runtime.append(evidence)
         if program_ref and program_ref.get("kind") == "git_object":
             runtime.append(program_ref)
         if runtime:

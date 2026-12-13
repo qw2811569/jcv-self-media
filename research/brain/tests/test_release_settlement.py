@@ -1,5 +1,6 @@
 """End-to-end checks with a disposable Git object database and synthetic calls."""
 import hashlib
+import json
 import os
 from pathlib import Path
 import subprocess
@@ -26,6 +27,8 @@ const largeHitUpgrade = (verdict, excess, trace, label, profile) => {
   trace.push(`sample`)
   return '大中'
 }
+  baselineVerdict = largeHitUpgrade(baselineVerdict, excess, baselineTrace, 'baseline large_hit_upgrade', issuanceProfile)
+    verdict = largeHitUpgrade(verdict, excess, trace, 'effective large_hit_upgrade', prof)
 """
 
 
@@ -46,9 +49,8 @@ class ReleaseTests(unittest.TestCase):
         }
         self.pin = self.commit(PROGRAM_TEXT)
 
-    def git(self, *args):
-        env = dict(os.environ, GIT_AUTHOR_DATE="2025-02-01T09:00:00+08:00",
-                   GIT_COMMITTER_DATE="2025-02-01T09:00:00+08:00")
+    def git(self, *args, at="2025-02-01T09:00:00+08:00"):
+        env = dict(os.environ, GIT_AUTHOR_DATE=at, GIT_COMMITTER_DATE=at)
         return subprocess.check_output(["git", "-C", str(self.root), "-c", "user.name=Fixture",
                                        "-c", "user.email=fixture@example.invalid", *args], env=env).decode().strip()
 
@@ -86,7 +88,14 @@ class ReleaseTests(unittest.TestCase):
                            "window_evidence": {"base_date": BASE}}
         if contract:
             item["podcast"]["forecast_contracts"] = self.file("forecast-contracts.json", self.forecast)
-        item["release_program"] = {**self.pin, "episode": "EP" + str(ep)}
+        archived = f"podcast/ep{ep}/published-calls.json"
+        (self.root / archived).parent.mkdir(exist_ok=True, parents=True)
+        (self.root / archived).write_bytes(json_bytes(roster))
+        self.git("add", archived)
+        archive = self.git("commit-tree", self.git("write-tree"), "-p", self.pin["history_commit"],
+                           "-m", "archive", at="2025-02-02T11:00:00+08:00")
+        item["podcast"]["published_calls"]["ref"].update(kind="git_object", path=archived, commit=archive)
+        item["release_program"] = {**self.pin, "history_commit": archive, "episode": "EP" + str(ep)}
         return item
 
     def receipt(self, item, close=112):
@@ -135,6 +144,9 @@ class ReleaseTests(unittest.TestCase):
         later = self.commit(PROGRAM_TEXT.replace(": 9", ": 15"))
         item["release_program"]["history_commit"] = later["podcast_commit"]
         receipt = self.receipt(item)
+        self.assertIn("release_history_mismatch", [c["reason"] for c in receipt["conflicts"]])
+        self.pin["history_commit"] = later["podcast_commit"]
+        receipt = self.receipt(self.item())
         self.assertIn("release_program_not_latest", [c["reason"] for c in receipt["conflicts"]])
         self.pin = later
         for time, reason in (("2025-02-01", "release_time_unproven"),
@@ -165,6 +177,44 @@ class ReleaseTests(unittest.TestCase):
         row = self.receipt(item)["settlement"]
         self.assertEqual((row["verdict"], row["big"]), ("hit", False))
 
+    def test_omitted_upgrade_step_still_uses_release_program(self):
+        del self.forecast["evaluation_order"]
+        self.assertTrue(self.receipt(self.item())["settlement"]["big"])
+        self.forecast["profile_snapshots"]["sample"]["large_hit_policy"] = "none"
+        self.assertFalse(self.receipt(self.item())["settlement"]["big"])
+
+    def test_archive_contents_must_match_the_issuance_copy(self):
+        item = self.item()
+        roster = item["podcast"]["published_calls"]
+        doc = json.loads(Path(roster["file"]).read_bytes())
+        doc["unrelated_field"] = True
+        raw = json_bytes(doc)
+        Path(roster["file"]).write_bytes(raw)
+        roster["ref"]["sha256"] = hashlib.sha256(raw).hexdigest()
+        receipt = self.receipt(item)
+        self.assertIn("release_roster_blob_mismatch", [c["reason"] for c in receipt["conflicts"]])
+
+    def test_written_contract_version_passes_shared_ledger_check(self):
+        from checks import audit
+        from settle_store import PrivateStore
+        receipt = self.receipt(self.item())
+        private = tempfile.TemporaryDirectory()
+        self.addCleanup(private.cleanup)
+        store = PrivateStore(Path(private.name) / "data")
+        store.write(receipt, json_bytes, append=True)
+        row = json.loads((store.root / "settlements.jsonl").read_bytes())
+        strategy = {"schema": "brain-strategy/v1", "strategy_id": "sample", "name": "sample",
+                    "direction": "up", "status": "none", "sample_note": "樣本不足", "status_evidence": [],
+                    "source_sha256": "1" * 64, "versions": [{
+                        "version": "prior", "contract": {"conditions": [], "params": {}, "window": None,
+                        "settle_rule": None, "data_sources": []}, "first_ep": 1, "last_ep": 2,
+                        "adopted_on": None, "disabled_on": None, "enabled_from": None, "source_refs": []}]}
+        records = {"strategies": [strategy], "settlements": [row], "claims": [], "hypotheses": []}
+        self.assertEqual(audit(records, None)[0], [])
+        ref, = [r for r in row["inputs"]["source_refs"] if r.get("role") == "forecast_contract"]
+        ref["episode"] = "EP67"
+        self.assertTrue(any("missing strategy version" in err for err in audit(records, None)[0]))
+
     def test_unrecognized_upgrade_is_conflict(self):
         self.pin = self.commit(PROGRAM_TEXT.replace("Math.abs(excess)", "excess"))
         receipt = self.receipt(self.item())
@@ -175,7 +225,9 @@ class ReleaseTests(unittest.TestCase):
         receipt = self.receipt(self.item(66, contract=False))
         self.assertIsNone(receipt["settlement"]["strategy_version"])
         self.assertIn("missing_release_contract", [c.get("reason") for c in receipt["conflicts"]])
+        self.pin["released_at"] = "2025-02-01"
         item = self.item(64)
+        self.assertIn("missing_window_end_calendar", [c["reason"] for c in self.receipt(item)["conflicts"]])
         item["window_end_calendar"] = self.file("calendar.json", {
             "year": int(END[:4]), "non_trading_dates": [END],
             "source_endpoint": "https://openapi.twse.com.tw/v1/holidaySchedule/holidaySchedule"})
@@ -187,3 +239,6 @@ class ReleaseTests(unittest.TestCase):
         self.assertIn(END, conflict["values"])
         self.assertIn(item["window_end_calendar"]["ref"], conflict["sources"])
         self.assertEqual(receipt["market_evidence"], [])
+        self.assertIn("release_time_unproven", [c["reason"] for c in receipt["conflicts"]])
+        item["window_end_calendar"]["ref"]["sha256"] = "1" * 64
+        self.assertIn("invalid_window_end_calendar", [c["reason"] for c in self.receipt(item)["conflicts"]])

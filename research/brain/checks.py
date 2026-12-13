@@ -148,6 +148,17 @@ def version_key(strategy, version):
     return f"{strategy}@{version}"
 
 
+def release_version_matches(row):
+    """A computed episode contract is its own version, evidenced on the ledger row."""
+    episode = row["ep"]
+    if row["origin"] != "computed" or episode_number(episode) < 64:
+        return False
+    refs = [ref for ref in row.get("inputs", {}).get("source_refs", [])
+            if ref.get("role") == "forecast_contract" and ref.get("kind") == "runtime_copy"]
+    return (len(refs) == 1 and refs[0].get("episode") == episode
+            and row["strategy_version"] == f"{episode} 發行契約 {refs[0]['sha256'][:12]}")
+
+
 def audit(records, previous):
     errors = validate_schemas(records)
     if errors:
@@ -190,7 +201,7 @@ def audit(records, previous):
         errors.extend(settlement_revision_errors(row))
         if strategy_id not in strategies:
             errors.append(f"{identifier}: missing strategy {strategy_id}")
-        if version is not None and key not in versions:
+        if version is not None and key not in versions and not release_version_matches(row):
             errors.append(f"{identifier}: missing strategy version {key}")
         ref = row["rule_ref"]
         if version is None:

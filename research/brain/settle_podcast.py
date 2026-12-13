@@ -16,6 +16,8 @@ def build_request(item, roster, roster_ref, forecast=None, forecast_ref=None, wi
     episode = str(roster["episode"]).upper().removeprefix("EP")
     if str(claim["ep"]).upper().removeprefix("EP") != episode or str(call["code"]) != claim["stock_code"]:
         raise ValueError("podcast_call_identity_mismatch")
+    if call.get("strategy_id") is not None and call["strategy_id"] != claim["strategy_id"]:
+        raise ValueError("podcast_call_strategy_mismatch")
     observed = {key: roster["window"][key] for key in ("start", "end")}
     if observed != claim["window"]:
         raise ValueError("claim_roster_window_mismatch")

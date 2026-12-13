@@ -32,7 +32,7 @@
 
 ## 發行當時的程式與契約
 
-EP64 起請透過 `podcast` 提供具 SHA-256 與原件 mtime 的正式發行副本。結算器核對檔案位元組、集數與計分席次，版本寫為「EP<集> 發行契約 <契約 SHA-256 前 12 碼>」。這一版只用該集契約，可以省略 `strategy`，`sources` 可傳空陣列。沒有契約就保留 `unknown`。
+EP64 起請透過 `podcast` 提供具 SHA-256 與原件 mtime 的正式發行副本。結算器核對檔案位元組、集數與計分席次，版本寫為「EP<集> 發行契約 <契約 SHA-256 前 12 碼>」。點名檔另載策略識別碼時會比對；未載時沿用請求的策略歸屬。這一版只用該集契約，可以省略 `strategy`，`sources` 可傳空陣列。沒有契約就保留 `unknown`。
 
 每集的私有請求可帶 `release_program`。資料準備方依當時正式發布的歷史提供以下欄位。
 
@@ -40,10 +40,10 @@ EP64 起請透過 `podcast` 提供具 SHA-256 與原件 mtime 的正式發行副
 |---|---|
 | `episode` | 與點名檔相同的 `EP<集>` |
 | `repo` | 本機 podcast Git 庫 |
-| `history_commit` | 有出處的正式發布歷史錨點，完整 Git commit ID |
+| `history_commit` | 保存該集點名檔的正式歷史錨點，與點名檔 git_object 的完整 commit ID 相同 |
 | `podcast_commit` | 正式歷史第一父系上，發行時間以前最後改過該程式的完整提交 |
 | `path`、`blob_sha` | `podcast/tools/compute-verdicts.mjs` 與該檔完整 Git blob ID |
 
-先核對 `podcast_commit:path` 指向的物件。發行時刻取已驗 SHA 的 `published-calls.json` 中帶時區的 `issued_at`。同一秒或更晚的提交列衝突。只有日期或缺發行時刻時記 `release_time_unproven`。正式歷史無法證明時留缺，不能拿工作樹或其他分支代替。Git 原文的預設值與升級條件都須符合支援的固定樣式，結算列記下兩段行號、提交、Git blob ID 與內容 SHA-256。契約明訂的門檻優先，明訂 `large_hit_policy: "none"` 時不升級。基本判定為命中且需要預設值、卻缺少依據時，保留查得的價格與超額，判為 `unknown`。
+先核對 `podcast_commit:path` 指向的物件。發行時刻取已驗 SHA 的 `published-calls.json` 中帶時區的 `issued_at`。程式提交必須嚴格早於發行時刻，保存點名檔的提交不得早於發行時刻。程式重讀該提交中本集點名檔的 Git blob 並比對副本 SHA-256。只有日期或缺發行時刻時記 `release_time_unproven`。正式歷史無法證明時留缺，不能拿工作樹或其他分支代替。只有 runtime_copy 而無可驗 Git 發行歷史時，程式預設值維持未證。Git 原文的預設值、升級條件與兩處呼叫都須符合支援的固定樣式，結算列記下各段行號、提交、Git blob ID 與內容 SHA-256。契約明訂的門檻優先，明訂 `large_hit_policy: "none"` 時不升級。基本判定為命中且需要預設值、卻缺少依據時，保留查得的價格與超額，判為 `unknown`。
 
 `window_end_calendar` 可指定官方日曆副本 `{file, ref, supporting_refs?}`，其中 `ref` 含 `kind: "official_calendar"`、原件路徑與 SHA-256。讀取 TWSE 年度日曆副本的 `year`、`source_endpoint`、`non_trading_dates`。EP64 需要這項證據。窗尾遇休市時保留契約原日期，在收據列 `window_end_non_trading`、日期與日曆出處。`WINDOW_END_NON_TRADING_POLICY` 目前只支援 `unknown`。
