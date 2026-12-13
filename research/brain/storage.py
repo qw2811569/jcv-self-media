@@ -118,16 +118,32 @@ def lock_data(value, create=False):
         yield root
 
 
+def read_directory_records(root, directory, key):
+    parent = child(root, directory, directory=True)
+    rows = []
+    for path in sorted(parent.glob("*.json")):
+        doc = parse_json(child(parent, path.name).read_bytes())
+        if not isinstance(doc, dict) or doc.get(key) != path.stem:
+            raise BrainError(f"{directory}: filename does not match record id")
+        rows.append(doc)
+    return rows
+
+
+def read_hypotheses(root):
+    legacy = read_directory_records(root, "hypotheses", "hyp_id")
+    path = child(root, "hypotheses.jsonl")
+    return legacy + (jsonl(path.read_bytes()) if path.exists() else [])
+
+
 def read_records(root):
-    records = {}
-    for directory, key in (("strategies", "strategy_id"), ("hypotheses", "hyp_id")):
-        parent = child(root, directory, directory=True)
-        records[directory] = []
-        for path in sorted(parent.glob("*.json")):
-            doc = parse_json(child(parent, path.name).read_bytes())
-            if not isinstance(doc, dict) or doc.get(key) != path.stem:
-                raise BrainError(f"{directory}: filename does not match record id")
-            records[directory].append(doc)
+    from hypotheses import lines
+    ledger = lines(root, "hypotheses.jsonl")
+    records = {
+        "strategies": read_directory_records(root, "strategies", "strategy_id"),
+        "hypotheses": read_directory_records(root, "hypotheses", "hyp_id") + ledger,
+        "hypothesis_ledger": ledger,
+        "protected_items": lines(root, "holdout-protected.jsonl"),
+    }
     for ledger in LEDGERS:
         path = child(root, f"{ledger}.jsonl")
         records[ledger] = jsonl(path.read_bytes()) if path.exists() else []
@@ -162,7 +178,7 @@ def prior_report(root):
         # Recover a checkpoint if a run stopped after writing its receipt.
         candidates = []
         for path in directory.glob("*.json"):
-            if not re.fullmatch(r"\d{4}-\d{2}-\d{2}-(?:import-step1|check)-[a-f0-9]{12}\.json", path.name):
+            if not re.fullmatch(r"\d{4}-\d{2}-\d{2}-(?:import-step1|check|hyp-register|hyp-protect|hyp-check)-[a-f0-9]{12}\.json", path.name):
                 continue
             report = parse_json(child(directory, path.name).read_bytes())
             if report.get("ok") and report.get("integrity") is not None:
@@ -203,7 +219,7 @@ JSON_TYPES = {
 
 
 def schema_errors(value, spec, document, path):
-    """Validate the Draft 2020-12 keywords used by the four bundled schemas."""
+    """Validate the Draft 2020-12 keywords used by the bundled schemas."""
     if "$ref" in spec:
         ref = spec["$ref"]
         if not ref.startswith("#/$defs/"):
@@ -224,6 +240,8 @@ def schema_errors(value, spec, document, path):
     if "enum" in spec and value not in spec["enum"]:
         yield f"{path}: value outside allowed set"
     if isinstance(value, dict):
+        if spec.get("additionalProperties") is False and value.keys() - spec.get("properties", {}).keys():
+            yield f"{path}: unexpected property"
         for key in spec.get("required", ()):
             if key not in value:
                 yield f"{path}.{key}: missing"

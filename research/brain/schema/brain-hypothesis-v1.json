@@ -6,6 +6,8 @@
   "properties": {
     "schema": {"const": "brain-hypothesis/v1"},
     "hyp_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"},
+    "supersedes": {"type": ["string", "null"], "minLength": 1},
+    "kind": {"enum": ["monthly_rank", "institutional_flow", "other"]},
     "registered_at": {
       "type": "object",
       "required": ["value", "proof"],
@@ -20,7 +22,15 @@
       "properties": {
         "baseline_version": {"type": "string", "minLength": 1},
         "change": {"type": ["string", "object"]},
-        "test_cases": {"type": ["array", "object", "string"]},
+        "test_cases": {
+          "type": ["array", "object", "string"],
+          "items": {"properties": {
+            "arms": {"type": "object", "properties": {
+              "pre_R065": {"$ref": "#/$defs/arm"}, "R065": {"$ref": "#/$defs/arm"},
+              "scan": {"$ref": "#/$defs/arm"}, "official": {"$ref": "#/$defs/arm"}
+            }}
+          }}
+        },
         "scoring": {"type": ["object", "string"]},
         "budget": {"type": ["object", "string", "number"]},
         "stop_conditions": {"type": ["array", "object", "string"]}
@@ -33,5 +43,17 @@
       "properties": {"text": {"type": "string", "minLength": 1}, "date": {"type": "string", "format": "date"}}
     },
     "status": {"type": "string", "minLength": 1}
+  },
+  "$defs": {
+    "arm": {
+      "type": "object",
+      "properties": {
+        "ref": {"type": ["string", "object", "array"]},
+        "produced_at": {"type": "string"},
+        "program_commit": {"type": "string", "pattern": "^([a-f0-9]{40}|[a-f0-9]{64})$"},
+        "input_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "seats": {"type": "array"}
+      }
+    }
   }
 }

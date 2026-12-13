@@ -4,12 +4,13 @@ import re
 from datetime import date
 from collections import Counter, defaultdict
 
+from hypotheses import GateError, protected_stock_keys, validate_protected, verify_registered
 from storage import LEDGERS, fingerprint, validate_schemas
 
 
 COUNT_FIELDS = ("settled_n", "hit", "miss", "void")
 WIN_RATE_FIELDS = re.compile(r"win_?rate|hit_?rate|勝率|命中率", re.I)
-# 暫定，待本人裁示（B4 第 6 題）。
+# 本人 2026-12-13 裁示（RS-69 第 6 題 A）。
 MIN_INFORMATIVE_WINDOWS = 20
 
 
@@ -46,6 +47,8 @@ def checkpoint(records):
             key: [[row[id_key], fingerprint(row)] for row in records[key]]
             for key, id_key in LEDGERS.items()
         },
+        "hypothesis_ledger": [fingerprint(row) for row in records.get("hypothesis_ledger", [])],
+        "protected_items": [fingerprint(row) for row in records.get("protected_items", [])],
         "hypotheses": {row["hyp_id"]: fingerprint(row) for row in records["hypotheses"]},
     }
 
@@ -59,6 +62,10 @@ def append_only_errors(previous, current, strategies):
         new = current[ledger]
         if new[:len(old)] != old:
             errors.append(f"{ledger}: prior record changed, was removed or was reordered")
+    for name in ("hypothesis_ledger", "protected_items"):
+        old = previous.get(name, [])
+        if current[name][:len(old)] != old:
+            errors.append(f"{name}: previous entries changed or were removed")
     for identifier, value in previous["hypotheses"].items():
         if current["hypotheses"].get(identifier) != value:
             errors.append(f"hypotheses/{identifier}: prior record changed or was removed")
@@ -190,6 +197,19 @@ def audit(records, previous):
             if first and last and last < first:
                 errors.append(f"{key}: episode range reversed")
 
+    protected = records.get("protected_items", [])
+    try:
+        validate_protected(protected)
+        verify_registered(records["hypotheses"], [fingerprint(r) for r in records.get("hypothesis_ledger", [])],
+                          previous or {})
+    except GateError as exc:
+        return [str(exc)], {}, None
+    seen = protected_stock_keys(protected)
+    if protected:
+        target = strategies.get(protected[0]["strategy_id"], {})
+        if (target.get("uses_exam_items") is not True
+                or target.get("protected_ids") != sorted(row["item_id"] for row in protected)):
+            errors.append("import the reviewed identifiers for the protected strategy")
     windows = defaultdict(set)
     imported = defaultdict(list)
     population = Counter()
@@ -199,6 +219,8 @@ def audit(records, previous):
         version = row["strategy_version"]
         key = version_key(strategy_id, version)
         errors.extend(settlement_revision_errors(row))
+        if row.get("prospective_verified") and (row["ep"], row["stock_code"].upper()) in seen:
+            errors.append(f"{identifier}: protected item cannot count as unseen")
         if strategy_id not in strategies:
             errors.append(f"{identifier}: missing strategy {strategy_id}")
         if version is not None and key not in versions and not release_version_matches(row):
