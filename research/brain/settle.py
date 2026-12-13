@@ -15,6 +15,7 @@ from settle_podcast import FileRequest, from_files, read_document
 from settle_release import program_default
 from settle_rules import evaluate, number, validate_rule
 from settle_store import PrivateStore
+from settlement_validation import SettlementValidationError, publication_errors
 
 
 SOURCES = ("strategies.jsonl", "strategies.md", "forecast-contracts.json")
@@ -288,13 +289,16 @@ def settle(item, prices_source, as_of, program):
     publication = claim["published_at"]
     if set(publication) != {"value", "proof"}:
         raise ValueError("invalid_publication_proof")
+    issues = publication_errors(publication)
+    if issues:
+        raise SettlementValidationError(issues)
     proof = publication["proof"]
     if proof is not None:
         if not isinstance(proof, dict) or set(proof) != {"kind", "ref"} or not proof["kind"]:
             raise ValueError("invalid_publication_proof")
         validate_source_ref(proof["ref"])
     if publication["value"] is not None:
-        if proof is None or proof["kind"] == "rss":
+        if proof["kind"] == "rss":
             raise ValueError("missing_call_publication_proof")
         parse_as_of(publication["value"])
     refs = [validate_source_ref(source["ref"]) for source in item["sources"]]
@@ -450,7 +454,11 @@ def main():
                 receipt = settle(from_files(item), source, as_of, program)
                 store.write(receipt, json_bytes, append=not args.receipt_only)
             except (KeyError, TypeError, ValueError, ZeroDivisionError, OSError) as error:
-                failures.append({"item": index, "error": type(error).__name__})
+                failure = {"item": index, "error": type(error).__name__}
+                if isinstance(error, SettlementValidationError):
+                    failure["codes"] = error.codes
+                    print(f"item {index}: {error}", file=sys.stderr)
+                failures.append(failure)
                 continue
             status = receipt["status"]
             counts[status] = counts.get(status, 0) + 1

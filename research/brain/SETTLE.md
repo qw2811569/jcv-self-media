@@ -8,7 +8,7 @@
 
 `--input` 接一個 JSON 物件或一組物件。每個請求包含：
 
-- `claim` 含 `ep`、`call_id`、`stock_code`、`direction`、`strategy_id`、`strategy_version`、`window: {start, end}`、`published_at: {value, proof}`，更正可附 `supersedes`。版號使用當時的字串；缺版號用 `null`。發布日期需帶時區和證據，缺發布證明時 `value` 用 `null`。
+- `claim` 含 `ep`、`call_id`、`stock_code`、`direction`、`strategy_id`、`strategy_version`、`window: {start, end}`、`published_at: {value, proof}`，更正可附 `supersedes`。版號使用當時的字串；缺版號用 `null`。發布日期需帶時區和證據，缺發布證明時 `value` 和 `proof` 都填 `null`。
 - `strategy` 可傳入 `brain-strategy/v1`。省略時讀 `--data-dir/strategies/<id>.json`。
 - `sources` 含 `strategies.jsonl`、`strategies.md` 和 `forecast-contracts.json` 的逐筆證據。每筆有 `kind`、`ref`（如原檔、版本、指紋）、`rule`、`window`。`strategies.jsonl` 須附 `contract_sha256`，取所選版本原文的 `settle_rule`、`window` 鍵，以 `settle.fingerprint` 計算。散文由資料準備方據原文轉為下述欄位。各來源只填有證據的欄位，凍結契約須有完整尺；重疊欄位有出入時，程式保留雙方證據並回 `unknown`。
 - `source_refs` 可附其他來源，`conflicts` 可附資料準備時發現的矛盾。缺策略版號或遇到衝突時，可設 `diagnose_prices: true`，以有完整日期的凍結契約查詢價格端點，收據的判定仍為 `unknown`。
@@ -29,6 +29,16 @@
 觀察窗到期前只記 `pending` 收據。缺價時記 `unknown`，包括 FinMind 台北週日 00:00–07:00 維護。確定的結算才加到 `settlements.jsonl`，收據含這次使用的策略版號、程式提交、價格來源、日期和資料指紋。帳列以 `EP<集>-<call_id>-c1` 起算，重算有變動才加新列，並以 `supersedes` 指向上一版。試算與舊帳重播使用 `--receipt-only`。
 
 資料目錄需在 Git 工作樹之外，目錄權限為 0700，寫入的檔案權限為 0600。請將真實請求、收據與比對結果留在私有資料目錄。
+
+## 正式帳寫入順序
+
+1. 取正式資料目錄的完整複本，在複本用 `settle.py` 執行本次請求。寫入前會用與 `check` 共用的函式驗證單列的格式、最終編號、發布時間與證明、規則欄位。拒寫時依 stderr 的原因代碼處理。
+2. 對同一複本執行 `python3 research/brain/brain.py check --data-dir <複本>`。這一步會核對策略是否存在、版本歸屬、保護清單、更正鏈與歷史完整性。複本檢查成功才繼續。
+3. 備份正式帳及其收據，確認正式資料仍與製作複本時一致。有其他寫入時，重新從第一步開始。
+4. 對正式資料目錄執行第一步已驗過的請求，使用相同程式、輸入及 `--as-of`。更正用新列追加，保留原列。
+5. 在正式資料目錄執行 `brain.py check`，核對收據的 `superseded` 與策略計數。
+
+`superseded` 計算有效更正取代的開獎列數。每個策略的 `reconciliation.actual` 與 `effective` 都是有效計數。Step1 的有效計數採更正後的匯入列，`frozen_step1` 則保留原始匯入列與 Step1 凍結數字的核對。收據的完整性指紋仍包含歷次帳列。
 
 ## 發行當時的程式與契約
 

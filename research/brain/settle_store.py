@@ -9,6 +9,8 @@ from pathlib import Path
 import stat
 from tempfile import NamedTemporaryFile
 
+from settlement_validation import SettlementValidationError, settlement_errors
+
 
 def private_path(path):
     lexical = Path(os.path.abspath(path))
@@ -58,6 +60,9 @@ class PrivateStore:
             fcntl.flock(lock, fcntl.LOCK_EX)
             if append and receipt["status"] in ("hit", "miss", "void"):
                 row, previous, changed = self.prepare_row(receipt["settlement"], encode)
+                issues = settlement_errors(row)
+                if issues:
+                    raise SettlementValidationError(issues)
                 receipt = {**receipt, "settlement": row}
                 self.save_receipt(receipts, receipt, encode)
                 if changed:

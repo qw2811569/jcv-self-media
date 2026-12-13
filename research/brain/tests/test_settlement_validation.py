@@ -87,6 +87,29 @@ class SettlementValidationTests(unittest.TestCase):
         report, _ = self.check(1)
         self.assertEqual(report["superseded"], 0)
 
+    def test_invalid_correction_cannot_hide_an_error_in_its_parent(self):
+        self.append({**self.row, "rule_ref": "wrong"})
+        self.append({**self.row, "settlement_id": "EP1-sample-a-c2", "supersedes": self.row["settlement_id"],
+                     "strategy_id": "missing", "rule_ref": "missing@" + self.row["strategy_version"]})
+        report, _ = self.check(1)
+        self.assertEqual(report["superseded"], 0)
+        self.assertIn("rule_ref_mismatch", " ".join(report["errors"]))
+        self.assertIn("missing strategy", " ".join(report["errors"]))
+
+    def test_valid_chain_repairs_old_schema_and_keeps_all_fingerprints(self):
+        first = {**self.row, "prices": "broken"}
+        second = {**self.row, "settlement_id": "EP1-sample-a-c2", "supersedes": first["settlement_id"],
+                  "window": None}
+        third = {**self.row, "settlement_id": "EP1-sample-a-c3", "supersedes": second["settlement_id"]}
+        for row in (first, second, third):
+            self.append(row)
+        report, _ = self.check(0)
+        self.assertEqual(report["superseded"], 2)
+        self.assertEqual(len(report["integrity"]["settlements"]), 3)
+        self.ledger.write_bytes(json_bytes({**first, "prices": None}) + json_bytes(second) + json_bytes(third))
+        report, _ = self.check(1)
+        self.assertIn("prior record changed", " ".join(report["errors"]))
+
     def test_same_row_and_reason_codes_at_both_boundaries(self):
         for change, code in [
             ({"published_at": {"value": None, "proof": {}}}, "published_at_unpaired"),
