@@ -24,6 +24,8 @@ LEGACY_COMMIT = "03f664076647a84d59f585be4ceca4f2990e8baf"
 LEGACY_PATH = "lecture/新手投資講座/industry-map/research/judgment/" + LEGACY_ID + ".json"
 LEGACY_SHA = "cb23f63d7f9c7417bb9ef426a7da4238d21e52891408cea0297a919d6319603c"
 ARCHIVE_REF = "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
+REFERENCE_DATE = "2026-09-29"
+ARCHIVE_DATE = "2026-10-08"
 
 
 def local_day(value):
@@ -128,7 +130,7 @@ class Calendar:
             start, end = local_day(window["start"]), local_day(window["end"])
             if start > end:
                 raise ValueError("invalid_window")
-            close = datetime.combine(date.fromisoformat(end), time(14, 30), claims.TAIPEI)
+            close = datetime.combine(date.fromisoformat(end), time(17, 30), claims.TAIPEI)
             pending = settle.parse_as_of(self.as_of) < close
             days = self.sessions(start, end)
             horizon = classify(days)
@@ -139,7 +141,9 @@ class Calendar:
                 if maximum <= 5:
                     horizon = "short"
                 elif horizon != "medium" and not (horizon == "swing" and maximum <= 40):
-                    horizon = "unclassified"
+                    horizon = "awaiting_calendar"
+            elif not days:
+                horizon = "awaiting_calendar"
             yield horizon, (start, end, self.before(start), pending)
 
 
@@ -167,7 +171,7 @@ def prices_for(store, code, base, end, as_of):
     return prices, excess
 
 
-def score(bundle_id, direction_id, horizon, members, calendar, cutoff, policies, program, reference):
+def score(bundle_id, direction_id, horizon, members, calendar, cutoff, policies, program, provenance):
     first = members[0][0]
     windows = {tuple(member[2]) for member in members}
     signals = {member[0]["direction"] for member in members}
@@ -177,7 +181,14 @@ def score(bundle_id, direction_id, horizon, members, calendar, cutoff, policies,
     code = first["stock_codes"][0]
     prices = excess = to_date = None
     verdict = "pending" if pending else "unknown"
-    if start and end and not pending:
+    gaps = None
+    if base:
+        through = min(end or calendar.date, calendar.date)
+        coverage = calendar.store.coverage("index_tr", "TAIEX_TR", base, through, as_of=calendar.as_of)
+        gaps = coverage["missing_dates"] or coverage.get("reason")
+    if gaps:
+        verdict = "pending" if pending else "unknown"
+    elif start and end and not pending:
         days = calendar.sessions(start, end)
         prices, excess = prices_for(calendar.store, code, base, days[-1] if days else None, calendar.as_of)
         if direction in ("long", "short") and excess is not None:
@@ -196,12 +207,11 @@ def score(bundle_id, direction_id, horizon, members, calendar, cutoff, policies,
            "claim_ids": [claim["claim_id"] for claim, _, _ in members], "levels": levels,
            "stock_code": code, "direction": direction, "published_at": first["published_at"],
            "time_grade": "A" if all(claim["time_grade"] == "A" for claim, _, _ in members) else "B",
+           "time_grade_basis": "claim", "calendar_gap": bool(gaps),
            "strategy_id": "map-excess", "strategy_version": "v0-provisional", "rule_ref": RULE,
            "rule_status": "暫定", "direction_policy": policies[0], "window_policy": policies[1],
            "policy_basis": "原文" if policies == ("explicit_only", "explicit_only") else "推定",
-           "cutoff": {"date": cutoff, "frozenFor": reference or cutoff, "observedAt": observed,
-                      "basis": "外部可驗寫作時間" if reference else "自述",
-                      "source": ARCHIVE_REF if reference else "frozenFor"},
+           "cutoff": {**provenance, "date": cutoff, "observedAt": observed},
            "window": {"start": start, "end": end}, "prices": prices,
            "verdict": verdict, "excess_pp": float(excess) if excess is not None else None,
            "to_date_excess_pp": float(to_date) if to_date is not None else None,
@@ -219,7 +229,7 @@ def summarize(rows):
                 "median_excess_pp": median(excess) if excess else None}
 
     groups = {}
-    for horizon in (*LENGTHS, "unclassified"):
+    for horizon in (*LENGTHS, "unclassified", "awaiting_calendar"):
         group = [row for row in rows if row["horizon"] == horizon]
         groups[horizon] = {**stats(group), "time_grade": {
             grade: stats([row for row in group if row["time_grade"] == grade]) for grade in ("A", "B")}}
@@ -256,11 +266,20 @@ def write_results(root, rows):
         if previous and not previous.endswith(b"\n"):
             raise ValueError("incomplete_map_ledger")
         latest = {}
+        first = rows[0]
+        def context(row):
+            return (row["direction_policy"], row["window_policy"], row["cutoff"]["date"],
+                    row.get("reference", {}).get("cutoff", {}).get("date"))
+
         for line in previous.splitlines():
             old = json.loads(line)
+            if old["bundle_id"] == first["bundle_id"] and context(old) != context(first):
+                raise ValueError("map_policy_or_cutoff_conflict")
             latest[old["settlement_id"]] = old
         added = []
         for row in rows:
+            if row["horizon"] == "awaiting_calendar":
+                continue
             old = latest.get(row["settlement_id"])
             if old and old["inputs_sha256"] == row["inputs_sha256"]:
                 continue
@@ -283,9 +302,18 @@ def run(args, store, program, imported):
     cutoff = settle.date_text(args.cutoff)
     policies = (args.direction_policy, args.window_policy)
     reference = args.reference_cutoff
-    if reference and (bundle["bundleId"], cutoff, reference, policies) != (
-            LEGACY_ID, "2026-10-08", "2026-09-29", ("representative_long", "fixed_from_cutoff")):
-        raise ValueError("invalid_september_comparison")
+    if bundle["bundleId"] == LEGACY_ID:
+        if (cutoff, reference, policies) != (ARCHIVE_DATE, REFERENCE_DATE, ("representative_long", "fixed_from_cutoff")):
+            raise ValueError("invalid_september_comparison")
+        provenance = {cutoff: {"basis": "外部可驗寫作時間", "source": ARCHIVE_REF, "frozenFor": REFERENCE_DATE},
+                      reference: {"basis": "自述", "source": "research/legacy-929/MANIFEST.json#frozenFor",
+                                  "frozenFor": REFERENCE_DATE}}
+    else:
+        frozen = bundle.get("frozenFor")
+        if reference or (frozen is not None and frozen != cutoff):
+            raise ValueError("invalid_bundle_cutoff")
+        provenance = {cutoff: {"basis": "自述" if frozen else "指定", "source": "frozenFor" if frozen else "cli",
+                               "frozenFor": frozen}}
     cutoffs = [cutoff, reference] if reference else [cutoff]
     groups = {day: {} for day in cutoffs}
     for claim, _ in incoming:
@@ -296,20 +324,15 @@ def run(args, store, program, imported):
             raise ValueError("invalid_direction")
         signal = direction_of(cell.get("direction", direction.get("direction")))
         claim["direction"] = signal if signal != "unknown" else None
-        window = cell.get("horizon", cell.get("window"))
-        if window:
-            claim["horizon"] = claims.source_horizon(window)
-            start = claims.window_start((claim["horizon"] or {}).get("start"))
-            proof = claims.external_time(claim["first_available_at"])
-            claim["time_grade"] = "A" if proof and start and proof < start else "B"
         explicit = list(calendar.windows(claim["horizon"], "explicit_only", cutoff))
-        claim["horizon_class"] = explicit[0][0]
+        if explicit[0][0] != "awaiting_calendar":
+            claim["horizon_class"] = explicit[0][0]
         for day in cutoffs:
             for horizon, dates in (explicit if policies[1] == "explicit_only" else
                                    calendar.windows(None, policies[1], day)):
                 groups[day].setdefault((direction["id"], horizon), []).append((claim, (name, cell), dates))
     batches = {day: [score(bundle["bundleId"], ident, horizon, members, calendar, day, policies, program,
-                           reference if day == cutoff else None)
+                           provenance[day])
                      for (ident, horizon), members in groups[day].items()] for day in cutoffs}
     rows = batches[cutoff]
     report = summarize(rows)
@@ -348,7 +371,9 @@ def main():
         store = MarketStore(checked_root(args.market_dir), offline=True)
         report = run(args, store, settle.program_commit(), datetime.now(timezone.utc).isoformat())
         print(settle.json_bytes(report).decode(), end="")
-        return 0
+        reports = [report["primary"], report["reference"]] if "primary" in report else [report]
+        return 0 if any(group["mean_excess_pp"] is not None for column in reports
+                        for group in column["horizons"].values()) else 3
     except (ImportError, KeyError, TypeError, ValueError, OSError, claims.ClaimError,
             subprocess.CalledProcessError, settle.RelayError) as error:
         print("map settlement failed (" + type(error).__name__ + ")", file=sys.stderr)

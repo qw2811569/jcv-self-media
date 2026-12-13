@@ -9,12 +9,11 @@ import re
 import stat
 import subprocess
 import sys
-from tempfile import NamedTemporaryFile
 
 RELAY = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RELAY))
 from relaylib import jsjson
-from relaylib.common import RelayError, TAIPEI, TW_CODE, is_iso_date, parse_time
+from relaylib.common import RelayError, TAIPEI, TW_CODE, is_iso_date, locked, parse_time, sha256, write_atomic
 
 
 def cutoff(value):
@@ -104,15 +103,12 @@ def record(path, codes, as_of, root, produce):
     cutoff(as_of)
     entries = [card_entry(code, as_of, produce(code, as_of, root)) for code in codes]
     manifest = {"schema": "rk-card-regression/v1", "as_of": as_of, "cards": entries}
-    with NamedTemporaryFile(dir=path.parent) as stream:
-        stream.write((jsjson.canonical(manifest) + "\n").encode())
-        stream.flush()
-        os.fsync(stream.fileno())
+    with locked(path.parent, "regression"):
         try:
-            os.link(stream.name, path)
-        except FileExistsError:
             if read_manifest(path) != manifest:
                 return 3, {"error": "baseline_exists"}
+        except FileNotFoundError:
+            write_atomic(path, jsjson.canonical(manifest) + "\n")
     return 0, {"recorded": len(entries)}
 
 
@@ -143,6 +139,18 @@ def verify(path, root, produce):
     return (3 if changes else 0), {"checked": len(entries), "changed": changes}
 
 
+def receipt(root, path, action, status, report):
+    manifest = read_manifest(path)
+    data = {"action": action, "name": path.parent.name, "as_of": manifest["as_of"],
+            "manifest_sha256": sha256(jsjson.canonical(manifest) + "\n"), "exit_code": status,
+            "result_sha256": jsjson.fingerprint(report), "cards": [
+                {key: card[key] for key in ("code", "card_sha256", "inputs_sha256")} for card in manifest["cards"]]}
+    directory = root / "receipts"
+    private_directory(directory, True)
+    day = datetime.now(TAIPEI).date().isoformat()
+    write_atomic(directory / f"{day}-regression-{jsjson.fingerprint(data)[:12]}.json", jsjson.canonical(data) + "\n")
+
+
 def main(argv=None, produce=offline_card):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -162,6 +170,7 @@ def main(argv=None, produce=offline_card):
             status, report = record(path, args.codes.split(","), args.as_of, root, produce)
         else:
             status, report = verify(path, root, produce)
+        receipt(root, path, args.command, status, report)
     except FileNotFoundError:
         status, report = 3, {"error": "missing_input"}
     except subprocess.CalledProcessError as error:

@@ -1,7 +1,6 @@
 from contextlib import redirect_stdout
 from io import StringIO
 import json
-import os
 from pathlib import Path
 import subprocess
 import sys
@@ -56,6 +55,8 @@ class RegressionTests(unittest.TestCase):
                                                "fields": ["card_sha256", "inputs_sha256"]}])
         self.assertEqual(self.invoke(self.record)[0], 3)
         self.assertEqual(path.read_bytes(), baseline)
+        receipts = [json.loads(item.read_bytes()) for item in (self.root / "receipts").glob("*.json")]
+        self.assertIn(("verify", 3), [(item["action"], item["exit_code"]) for item in receipts])
 
     def test_offline_subprocess_forwards_cutoff_and_root(self):
         as_of = self.record[-1]

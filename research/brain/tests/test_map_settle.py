@@ -17,17 +17,21 @@ class FixtureStore:
         self.days = [(start + timedelta(days=offset)).isoformat() for offset in range(120)
                      if (start + timedelta(days=offset)).weekday() < 5]
         self.prices = {}
+        self.gaps = []
 
     def sessions(self, start, end, *, as_of):
         return [day for day in self.days if start <= day <= end and
-                day + "T14:30:00+08:00" <= as_of]
+                day + "T17:30:00+08:00" <= as_of]
+
+    def coverage(self, dataset, code, start, end, *, as_of):
+        return {"missing_dates": [day for day in self.gaps if start <= day <= end], "reason": None}
 
     def rows(self, dataset, code, start, end, *, as_of):
         if dataset not in ("price", "index_tr"):
             raise AssertionError(dataset)
         return [{"dataset": dataset, "code": code, "date": day, "revision": 0,
                  "values": {"close": self.prices[code, day]}, "source": {"kind": "fixture"},
-                 "available_at": day + "T14:30:00+08:00"}
+                 "available_at": day + "T17:30:00+08:00"}
                 for day in self.sessions(start, end, as_of=as_of) if (code, day) in self.prices]
 
 
@@ -46,7 +50,7 @@ class MapTests(unittest.TestCase):
                                     cutoff=self.cutoff, reference_cutoff=None, as_of=maps.as_of(days[-1]),
                                     direction_policy="explicit_only", window_policy="explicit_only",
                                     release_manifest=None, release_receipt=None, approved_copy=None)
-        self.bundle = {"schema": "imap.judgment/v2", "bundleId": maps.LEGACY_ID, "directions": []}
+        self.bundle = {"schema": "imap.judgment/v2", "bundleId": "fixture", "directions": []}
         for index, (code, signal, duration, last) in enumerate((
                 ("9991", "偏多", 5, "115"), ("9992", "偏空", 40, "102"),
                 ("9993", "偏多", 60, "98"), ("9994", "industry", None, None))):
@@ -68,8 +72,14 @@ class MapTests(unittest.TestCase):
             "schema": "brain-claim-evidence/v1", "source_sha256": digest,
             "written_at": {"value": "2026-10-09T12:00:00+08:00", "proof_kind": "remote_observation",
                            "proof_ref": "https://example.invalid/events/1"}}))
+        source = maps.claims.source_ref("fixture", self.args.commit, "judgment/fixture.json", raw)
         with patch.object(maps, "LEGACY_SHA", digest), patch.object(maps.claims, "git_blob", return_value=raw):
-            report = maps.run(self.args, self.store, "a" * 40, self.imported)
+            if self.bundle["bundleId"] == maps.LEGACY_ID:
+                report = maps.run(self.args, self.store, "a" * 40, self.imported)
+            else:
+                batch = maps.legacy_claims(self.bundle, source, self.args.evidence, self.imported)
+                with patch.object(maps, "load_bundle", return_value=(self.bundle, batch, source)):
+                    report = maps.run(self.args, self.store, "a" * 40, self.imported)
         output = json.dumps(report, ensure_ascii=False)
         for forbidden in ("買進 賣出 推薦 建議 加碼 減碼 目標價 進場 出場 停損 停利".split()
                           + ["9991", "9992", "9993", "9994", "合成"]):
@@ -95,7 +105,12 @@ class MapTests(unittest.TestCase):
             self.assertEqual(set(row["levels"]), set(maps.claims.MAP_FACTORS))
             self.assertEqual(row["schema"], "brain-map-settlement/v1")
             self.assertFalse(row["big"])
-            self.assertEqual(row["cutoff"]["basis"], "自述")
+            self.assertEqual(row["cutoff"]["basis"], "指定")
+            schema = json.loads((Path(maps.__file__).parent / "schema/brain-map-settlement-v1.json").read_bytes())
+            self.assertLessEqual(set(schema["required"]), row.keys())
+            for key, spec in schema["properties"].items():
+                if key in row and "enum" in spec:
+                    self.assertIn(row[key], spec["enum"])
         claims = self.ledger("claims.jsonl")
         self.assertEqual(len(claims), 16)
         self.assertTrue(all(row["published_at"]["value"] is None and row["time_grade"] == "B" for row in claims))
@@ -133,6 +148,7 @@ class MapTests(unittest.TestCase):
         self.assertEqual(sum(group["pending"] for group in self.execute()["horizons"].values()), 3)
 
     def test_two_starts_pending_excluded_from_scores_and_private_numbers(self):
+        self.bundle["bundleId"] = maps.LEGACY_ID
         self.args.cutoff, self.args.reference_cutoff = "2026-10-08", "2026-09-29"
         self.args.direction_policy, self.args.window_policy = "representative_long", "fixed_from_cutoff"
         self.args.as_of = maps.as_of("2026-12-01")
@@ -159,6 +175,7 @@ class MapTests(unittest.TestCase):
         self.assertEqual(before, (self.args.data_dir / "map-settlements.jsonl").read_bytes())
 
     def test_unsigned_exception_exact_bytes_and_git_path_guards(self):
+        self.bundle["bundleId"] = maps.LEGACY_ID
         raw = maps.claims.encode(self.bundle)
         with patch.object(maps.claims, "git_blob", return_value=raw):
             with self.assertRaisesRegex(ValueError, "legacy_source_mismatch"):
@@ -174,6 +191,36 @@ class MapTests(unittest.TestCase):
         (self.root / "alias").symlink_to(self.root)
         with self.assertRaises(ValueError):
             maps.checked_root(self.root / "alias/output")
+
+    def test_rejects_mixed_policy_or_unapproved_september_cutoffs(self):
+        self.execute()
+        path = self.args.data_dir / "map-settlements.jsonl"
+        before = path.read_bytes()
+        self.args.window_policy = "fixed_from_cutoff"
+        with self.assertRaisesRegex(ValueError, "policy_or_cutoff_conflict"):
+            self.execute()
+        self.assertEqual(before, path.read_bytes())
+        self.bundle["bundleId"] = maps.LEGACY_ID
+        for primary, reference, direction in ((maps.ARCHIVE_DATE, None, "representative_long"),
+                                              (maps.REFERENCE_DATE, maps.REFERENCE_DATE, "representative_long"),
+                                              (maps.ARCHIVE_DATE, maps.REFERENCE_DATE, "explicit_only")):
+            self.args.cutoff, self.args.reference_cutoff, self.args.direction_policy = primary, reference, direction
+            with self.assertRaisesRegex(ValueError, "invalid_september_comparison"):
+                self.execute()
+
+    def test_pending_revision_and_calendar_gap(self):
+        self.args.as_of = self.store.days[8] + "T17:29:59+08:00"
+        self.execute()
+        rows = self.ledger("map-settlements.jsonl")
+        self.assertFalse(any(row["horizon"] == "unclassified" and row["verdict"] == "pending" for row in rows))
+        self.assertFalse(any(row["horizon"] == "awaiting_calendar" for row in rows))
+        self.args.as_of = maps.as_of(self.store.days[-1])
+        self.execute()
+        revised = [row for row in self.ledger("map-settlements.jsonl") if row["direction_id"] == 1]
+        self.assertEqual([row["verdict"] for row in revised], ["pending", "hit"])
+        self.assertEqual(revised[-1]["supersedes"], revised[0]["inputs_sha256"])
+        self.store.gaps = [self.store.days[5]]
+        self.assertEqual(self.execute()["horizons"]["short"]["unknown"], 1)
 
 
 if __name__ == "__main__":

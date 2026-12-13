@@ -31,7 +31,7 @@
     "window_policy": {"enum": ["explicit_only", "fixed_from_cutoff"]},
     "policy_basis": {"enum": ["原文", "推定"]},
     "cutoff": {"type": "object", "required": ["frozenFor", "observedAt", "basis"],
-      "properties": {"frozenFor": {"type": "string", "format": "date"}, "basis": {"enum": ["自述", "外部可驗寫作時間"]},
+      "properties": {"frozenFor": {"type": ["string", "null"], "format": "date"}, "basis": {"enum": ["自述", "指定", "外部可驗寫作時間"]},
         "observedAt": {"type": "object"}}},
     "window": {"type": "object", "required": ["start", "end"],
       "properties": {"start": {"type": ["string", "null"], "format": "date"},
