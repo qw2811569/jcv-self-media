@@ -17,6 +17,7 @@ check = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(check)
 NOW = datetime(2026, 1, 10, 20, tzinfo=timezone.utc)
 YESTERDAY = NOW - timedelta(days=1)
+RK_CURRENT = "/Users/test-reader/.local/share/rk/" + "aBcD0123" * 5
 
 
 def write(path, data, when=YESTERDAY):
@@ -41,6 +42,7 @@ class ProdCheckTest(unittest.TestCase):
         self.adapter = self.home / "adapter"
         self.log = self.home / "Library/Logs/jcv-live-edit/mcp.err.log"
         self.market = self.home / "market"
+        self.drift = self.home / "deploy-drift.json"
         self.settlements = self.ledger / "settlements.jsonl"
         self.receipts = self.ledger / "receipts"
         self.price = self.market / "rows/price/TEST-A/2026.jsonl"
@@ -57,14 +59,18 @@ class ProdCheckTest(unittest.TestCase):
 
     def items(self, port=18209):
         report = check.report(self.ledger, self.content, self.adapter, self.log,
-                              port, self.market, NOW)
+                              port, self.market, self.drift, NOW)
         return {item["id"]: item for item in report["items"]}
+
+    def write_drift(self, received_at=NOW.isoformat(), **rk):
+        write(self.drift, dict(received_at=received_at, macbook_versions=dict(rk=rk)))
 
     def live(self):
         with patch.object(check, "listening", return_value=True):
             return self.items()["selfmedia-live"]
 
     def test_ok_and_latest(self):
+        self.write_drift(current=RK_CURRENT)
         write(self.price.parent.parent / "TEST-B/2025.jsonl", {"date": "2025-12-31"})
         write(self.receipts / "2026-01-11-check-zzz.json",
               dict(action="check", recorded_at="2026-01-11T03:59:00+08:00", ok=False, errors=[]))
@@ -72,7 +78,7 @@ class ProdCheckTest(unittest.TestCase):
         write(self.receipts / "2026-01-11-settle-aaa.json", dict(status="ok"))
         with patch.object(check, "listening", return_value=True):
             items = self.items()
-        self.assertEqual([v["status"] for v in items.values()], ["ok"] * 3)
+        self.assertEqual([v["status"] for v in items.values()], ["ok"] * 4)
         self.assertEqual(items["strategy-ledger"]["latest"], "2026-01-10")
         self.assertEqual(items["selfmedia-live"]["latest"], "2026-01-11")
         self.assertEqual(items["market-data"]["latest"], "2026-01-08")
@@ -90,13 +96,68 @@ class ProdCheckTest(unittest.TestCase):
         self.report.parent.rmdir()
         self.log.unlink()
         self.price.rename(self.price.with_name("notes.jsonl"))
-        self.assertEqual([v["status"] for v in self.items(0).values()], ["empty"] * 3)
+        self.assertEqual([v["status"] for v in self.items(0).values()], ["empty"] * 4)
 
     def test_missing_roots(self):
         self.ledger = self.content = self.market = self.home / "missing"
         items = self.items(0)
-        self.assertEqual([v["status"] for v in items.values()], ["empty"] * 3)
+        self.assertEqual([v["status"] for v in items.values()], ["empty"] * 4)
         self.assertIsNone(items["market-data"]["latest"])
+        self.assertEqual(items["rk-macbook"]["detail"], "MacBook 尚未回報")
+
+    def test_rk_missing_field_before_stale(self):
+        for data in ({}, dict(received_at=YESTERDAY.isoformat(), macbook_versions={})):
+            with self.subTest(data=data):
+                write(self.drift, data)
+                item = self.items(0)["rk-macbook"]
+                self.assertEqual((item["status"], item["detail"]), ("empty", "回報沒有 rk 欄位"))
+
+    def test_rk_offsets_and_redaction(self):
+        for value in ("2026-01-11T04:00:00+0800", "2026-01-11T04:00:00+08:00",
+                      "2026-01-10T20:00:00Z"):
+            with self.subTest(value=value):
+                self.write_drift(value, current=RK_CURRENT)
+                item = self.items(0)["rk-macbook"]
+                self.assertEqual(item["name"], "MacBook rk 研究工具箱")
+                self.assertEqual(item["status"], "ok")
+                self.assertEqual(item["detail"], "rk aBcD0123aBcD")
+                self.assertNotIn("/Users", json.dumps(item))
+                self.assertNotIn("test-reader", json.dumps(item))
+                self.assertEqual(datetime.fromisoformat(item["latest"]), NOW)
+                self.assertIsNone(item["expected"])
+
+    def test_rk_freshness_boundary(self):
+        for minutes in (69, 70, 71):
+            with self.subTest(minutes=minutes):
+                received = NOW - timedelta(minutes=minutes)
+                self.write_drift(received.isoformat(), current=RK_CURRENT)
+                item = self.items(0)["rk-macbook"]
+                self.assertEqual(datetime.fromisoformat(item["latest"]), received)
+                if minutes <= 70:
+                    self.assertEqual(item["status"], "ok")
+                    self.assertIsNone(item["expected"])
+                else:
+                    self.assertEqual(item["status"], "stale")
+                    self.assertEqual(item["detail"], "MacBook 超過 70 分鐘沒回報")
+                    self.assertEqual(datetime.fromisoformat(item["expected"]), NOW - timedelta(minutes=70))
+
+    def test_rk_error_redacted_and_stale_wins(self):
+        error = "readlink failed /Users/test-reader/private"
+        self.write_drift(error=error)
+        item = self.items(0)["rk-macbook"]
+        self.assertEqual((item["status"], item["detail"]), ("log_error", "讀不到 rk 版本"))
+        self.assertNotIn(error, json.dumps(item))
+        self.assertNotIn("test-reader", json.dumps(item))
+        self.write_drift(YESTERDAY.isoformat(), error=error)
+        self.assertEqual(self.items(0)["rk-macbook"]["status"], "stale")
+
+    def test_rk_invalid_last_segment(self):
+        for value in (None, RK_CURRENT[:-1], RK_CURRENT + "0", RK_CURRENT[:-1] + "g",
+                      RK_CURRENT + "/other", RK_CURRENT + "\n"):
+            with self.subTest(value=value):
+                self.write_drift(current=value)
+                item = self.items(0)["rk-macbook"]
+                self.assertEqual((item["status"], item["detail"]), ("log_error", "rk 版本格式不明"))
 
     def test_failed_check_redacted(self):
         write(self.receipts / "2026-01-11-check-bbb.json",
@@ -190,8 +251,10 @@ class ProdCheckTest(unittest.TestCase):
                 self.assertEqual(conn.recv(1), b"")
 
     def test_corrupt_inputs_are_isolated(self):
+        self.write_drift(current=RK_CURRENT)
         for path, key in ((self.settlements, "strategy-ledger"),
                           (self.receipts / "bad.json", "strategy-ledger"),
+                          (self.drift, "rk-macbook"),
                           (self.price, "market-data"), (self.log, "selfmedia-live")):
             with self.subTest(path=path.name), patch.object(check, "listening", return_value=True):
                 original = path.read_bytes() if path.exists() else None
@@ -211,7 +274,7 @@ class ProdCheckTest(unittest.TestCase):
             self.log.symlink_to(path)
             self.assertEqual(self.live()["status"], "log_error")
 
-    def test_cli_read_only(self):
+    def run_cli(self):
         def snapshot():
             return {p: p.stat().st_mtime_ns for p in [self.home, *self.home.rglob("*")]}
 
@@ -219,7 +282,7 @@ class ProdCheckTest(unittest.TestCase):
         proc = subprocess.run(
             ["/usr/bin/python3", "-I", "-B", str(SCRIPT), "--ledger", str(self.ledger),
              "--content", str(self.content), "--adapter", str(self.adapter),
-             "--port", "0", "--market", str(self.market)],
+             "--port", "0", "--market", str(self.market), "--deploy-drift", str(self.drift)],
             env=dict(HOME=str(self.home), PATH="/usr/bin:/bin:/usr/sbin:/sbin",
                      TZ="Asia/Taipei", LANG="en_US.UTF-8"),
             cwd="/", stdin=subprocess.DEVNULL, capture_output=True, timeout=5)
@@ -234,8 +297,8 @@ class ProdCheckTest(unittest.TestCase):
         self.assertEqual(data["repo"], "jcv-self-media")
         self.assertEqual(datetime.fromisoformat(data["checked_at"]).utcoffset(), timedelta(hours=8))
         self.assertEqual([i["id"] for i in data["items"]],
-                         ["strategy-ledger", "selfmedia-live", "market-data"])
-        self.assertEqual([i["status"] for i in data["items"]], ["ok", "log_error", "ok"])
+                         ["strategy-ledger", "selfmedia-live", "market-data", "rk-macbook"])
+        self.assertEqual([i["status"] for i in data["items"][:3]], ["ok", "log_error", "ok"])
         self.assertEqual(data["items"][1]["latest"], "2026-01-11")
         for item in data["items"]:
             self.assertIn(item["status"], ("ok", "empty", "stale", "log_error"))
@@ -244,6 +307,20 @@ class ProdCheckTest(unittest.TestCase):
             self.assertLessEqual(len(item["detail"]), 200)
             self.assertIsNone(item["expected"])
         self.assertEqual(snapshot(), before)
+        return data["items"][3]
+
+    def test_cli_read_only(self):
+        self.write_drift(datetime.now(timezone.utc).isoformat(), current=RK_CURRENT)
+        self.assertEqual(self.run_cli()["status"], "ok")
+
+    def test_cli_rk_failures_are_isolated(self):
+        self.drift.mkdir()
+        self.assertEqual(self.run_cli()["status"], "log_error")
+        self.drift.rmdir()
+        write(self.drift, "{")
+        self.assertEqual(self.run_cli()["status"], "log_error")
+        self.write_drift("bad timestamp", current=RK_CURRENT)
+        self.assertEqual(self.run_cli()["status"], "log_error")
 
 
 if __name__ == "__main__":

@@ -229,17 +229,41 @@ def market(root):
     return "ok", latest.isoformat(), f"不排程，研究要用才抓，共 {len(paths)} 檔"
 
 
-def item(key, name, inspect, *args):
+def rk_macbook(path, cutoff):
+    try:
+        with read(path) as stream:
+            data = json.load(stream)
+    except FileNotFoundError:
+        return "empty", None, "MacBook 尚未回報"
+
+    rk = data.get("macbook_versions", {}).get("rk")
+    if rk is None:
+        return "empty", None, "回報沒有 rk 欄位"
+    received = timestamp(data["received_at"])
+    if received < cutoff:
+        return "stale", received.isoformat(), "MacBook 超過 70 分鐘沒回報"
+    if rk.get("error"):
+        return "log_error", None, "讀不到 rk 版本"
+    current = rk.get("current")
+    sha = current.rsplit("/", 1)[-1] if isinstance(current, str) else ""
+    if not re.fullmatch(r"[0-9a-fA-F]{40}", sha):
+        return "log_error", None, "rk 版本格式不明"
+    return "ok", received.isoformat(), f"rk {sha[:12]}"
+
+
+def item(key, name, inspect, *args, expected=None):
     try:
         status, latest, detail = inspect(*args)
     except OSError:
         status, latest, detail = "log_error", None, "檔案讀取失敗"
     except (ValueError, TypeError, KeyError, AttributeError, OverflowError, RecursionError):
         status, latest, detail = "log_error", None, "資料格式錯誤"
-    return dict(id=key, name=name, status=status, latest=latest, expected=None, detail=detail)
+    return dict(id=key, name=name, status=status, latest=latest,
+                expected=expected if status == "stale" else None, detail=detail)
 
 
-def report(ledger, content, adapter, log, port, prices, now):
+def report(ledger, content, adapter, log, port, prices, deploy_drift, now):
+    cutoff = now.astimezone(TAIPEI) - timedelta(minutes=70)
     return {
         "schema": "jcv.prod-check/v1",
         "repo": "jcv-self-media",
@@ -248,6 +272,8 @@ def report(ledger, content, adapter, log, port, prices, now):
             item("strategy-ledger", "策略帳本", strategy, ledger),
             item("selfmedia-live", "自媒體正式內容（live-edit）", live, content, adapter, log, port, now),
             item("market-data", "行情資料庫", market, prices),
+            item("rk-macbook", "MacBook rk 研究工具箱", rk_macbook, deploy_drift, cutoff,
+                 expected=cutoff.isoformat()),
         ],
     }
 
@@ -260,9 +286,11 @@ def main():
     parser.add_argument("--log", type=Path, default=Path.home() / "Library/Logs/jcv-live-edit/mcp.err.log")
     parser.add_argument("--port", type=int, default=18209)
     parser.add_argument("--market", type=Path, default=RUNTIME / "market-data")
+    parser.add_argument("--deploy-drift", type=Path,
+                        default=RUNTIME / "jcv-ops/state/macbook-monitors/deploy-drift.json")
     args = parser.parse_args()
     data = report(args.ledger, args.content, args.adapter, args.log, args.port,
-                  args.market, datetime.now(TAIPEI))
+                  args.market, args.deploy_drift, datetime.now(TAIPEI))
     print(json.dumps(data, ensure_ascii=False))
 
 
