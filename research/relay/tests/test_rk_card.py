@@ -28,6 +28,12 @@ DATASETS = {horizon + "." + (name if index == 0 else "metric_" + str(index)): (d
             for horizon, name, dataset in SERIES for index in range(11)}
 
 
+def card_validator():
+    with patch.object(sys, "path", [str(AREA.parent / "scripts" / "research"), *sys.path]):
+        from json_schema_subset import Validator
+    return Validator(json.loads((AREA / "schema" / "rk-card-v1.json").read_text()))
+
+
 class Store:
     def __init__(self, root, *, offline):
         assert offline
@@ -140,10 +146,7 @@ class CardTests(unittest.TestCase):
             self.assertEqual(folder.stat().st_mode & 0o777, 0o700)
 
     def test_schema_and_num_payload(self):
-        sys.path.insert(0, str(AREA.parent / "scripts" / "research"))
-        self.addCleanup(sys.path.pop, 0)
-        from json_schema_subset import Validator
-        validator = Validator(json.loads((AREA / "schema" / "rk-card-v1.json").read_text()))
+        validator = card_validator()
         for missing in (False, True):
             if missing:
                 self.store.empty.add("valuation")
@@ -203,6 +206,9 @@ class CardTests(unittest.TestCase):
         from test_market_indicators import ANSWERS, AS_OF, sample
 
         series, benchmark, industry = sample()
+        for row in series["price"]:
+            row["source"]["volume_scope"] = "incl_block"
+        series["price"][-2]["source"]["volume_scope"] = "excl_block"
         series.update(index_tr=benchmark, industry_index=industry)
         stamp = AS_OF + "T23:59:59+08:00"
         financial = self.home / "financials" / "9991" / "report.json"
@@ -233,10 +239,21 @@ class CardTests(unittest.TestCase):
             return output.getvalue()
 
         result = json.loads(invoke("card", "--json"))
+        self.assertEqual(card_validator().errors(result), [])
         metrics = {item["id"]: (item["value"], item["direction"])
                    for group in result["body"]["sections"].values() for item in group if "direction" in item}
         self.assertEqual(metrics, ANSWERS)
-        self.assertLessEqual(len(invoke("card")), 2200)
+        short = {item["id"]: item for item in result["body"]["sections"]["short"]}
+        volume = [ref for ref in short["short.volume_ratio"]["inputs"] if ref["dataset"] == "price"]
+        self.assertEqual({ref["volume_scope"] for ref in volume}, {"incl_block", "excl_block"})
+        self.assertTrue(all("volume_scope" not in ref for ref in short["short.inst_streak"]["inputs"]))
+        self.assertIn("不含鉅額", card.metric_line(short["short.volume_ratio"]))
+        self.assertNotIn("不含鉅額", card.metric_line(short["short.daytrade_pct"]))
+        atr = next(item for item in result["body"]["sections"]["swing"] if item["id"] == "swing.atr_14d")
+        self.assertNotIn("不含鉅額", card.metric_line(atr))
+        page = invoke("card")
+        self.assertIn("不含鉅額", page)
+        self.assertLessEqual(len(page), 2200)
         table = json.loads(invoke("scan", "--sort", "medium.pb_pctile_5y", "--json"))
         self.assertIn("medium.pb_pctile_5y", table["columns"])
         self.assertEqual(table["rows"][0]["card_sha256"], result["card_sha256"])

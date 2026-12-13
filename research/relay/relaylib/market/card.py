@@ -20,6 +20,8 @@ WINDOW_MONTHS = {"price": 14, "price_adj": 14, "inst": 2, "margin": 2, "sbl": 2,
 SCAN_COLUMNS = ("short.inst_streak", "short.volume_ratio", "short.daytrade_pct",
                 "swing.ret_20d", "swing.relative_index_tr", "swing.relative_industry_index",
                 "medium.revenue_yoy", "medium.eps_trend", "medium.pe_pctile_5y")
+VOLUME_METRICS = {"short.volume_ratio", "short.daytrade_pct"} | {
+    f"short.{institution}_volume_pct" for institution, label in rulers.INSTITUTIONS}
 ARROWS = {"up": "↑", "down": "↓", "flat": "→", None: "—"}
 UNITS = {"days": "日", "lots": "張", "pct": "%", "pp": "百分點", "multiple": "倍", "twd": "元"}
 BANNED = re.compile("買進|賣出|推薦|建議|加碼|減碼|目標價|進場|出場|停損|停利")
@@ -165,8 +167,20 @@ def build_card(store, compute, target, *, cutoff, home, decks, clock, indicator_
                       benchmark_rows=benchmark, industry_rows=industry_rows, rk_num=numbers)
     sections = {key: [] for key in HORIZONS}
     directions = []
+    scopes = {(row["code"], row["date"], row["revision"]): row["source"]["volume_scope"]
+              for row in company_rows["price"] if "volume_scope" in row["source"]}
     source_gaps = {dataset for dataset, reason in missing}
     for metric in metrics:
+        refs = []
+        for ref in metric["inputs"]:
+            if ref.get("dataset") == "price":
+                scope = scopes.get((ref["code"], ref["date"], ref["revision"]))
+                if scope is not None:
+                    if scope not in ("incl_block", "excl_block"):
+                        raise RelayError("market_volume_scope_invalid")
+                    ref = dict(ref, volume_scope=scope)
+            refs.append(ref)
+        metric = dict(metric, inputs=refs)
         if BANNED.search(metric.get("label", "")):
             metric = dict(metric, label=metric["id"])
         sections[metric["horizon"]].append(metric)
@@ -202,6 +216,8 @@ def metric_line(metric):
     inputs = [item for item in metric["inputs"] if "dataset" in item]
     date = max((item["date"] for item in inputs), default=metric["as_of"][:10])
     sources = "+".join(dict.fromkeys(item["dataset"] for item in inputs))
+    if metric["id"] in VOLUME_METRICS and any(item.get("volume_scope") == "excl_block" for item in inputs):
+        sources += "（不含鉅額）"
     return f"{metric['label']} {metric['value']}{UNITS[metric['unit']]}｜{date} {sources}"
 
 

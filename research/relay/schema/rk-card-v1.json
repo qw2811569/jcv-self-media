@@ -117,9 +117,12 @@
         "dataset": {"type": "string"},
         "code": {"type": "string"},
         "date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
-        "revision": {"type": "integer", "minimum": 0}
+        "revision": {"type": "integer", "minimum": 0},
+        "volume_scope": {"enum": ["incl_block", "excl_block"]}
       },
       "required": ["dataset", "code", "date", "revision"],
+      "if": {"required": ["volume_scope"]},
+      "then": {"properties": {"dataset": {"const": "price"}}},
       "additionalProperties": false
     },
     "num": {
