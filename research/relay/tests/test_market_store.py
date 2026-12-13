@@ -394,6 +394,54 @@ except RelayError as err:
                     receipt = json.loads(path.read_bytes())
                     self.assertEqual(set(receipt["scope_difference"]), {"volume", "turnover"})
                     self.assertEqual(receipt["official_minus_finmind"]["volume"], "-867000")
+                    self.assertEqual(receipt["official_reported_values"], {"volume": "333", "turnover": "3210"})
+
+    def test_legacy_volume_scope_is_unknown_without_mutating_cache(self):
+        self.seed("price", CODE, DAY, {"close": "12", "volume": "250"})
+        path = self.market / "rows" / "price" / CODE / (DAY[:4] + ".jsonl")
+        original = path.read_bytes()
+        row, = self.store.rows("price", CODE, DAY, DAY, as_of=DAY)
+        self.assertEqual(row["source"]["volume_scope"], "unknown")
+        self.assertEqual(row["values"]["volume"], "250")
+        self.assertEqual(path.read_bytes(), original)
+        self.assertEqual(sum(self.store.client.counts.values()), 0)
+
+    def test_legacy_board_units_read_offline_without_changing_revisions(self):
+        def legacy(dataset, kind, ref, values, code=CODE):
+            self.seed(dataset, code, DAY, values)
+            path = self.market / "rows" / dataset / code / (DAY[:4] + ".jsonl")
+            row = json.loads(path.read_bytes())
+            row["source"].update(kind=kind, ref=ref)
+            row["units"] = sources.UNITS[dataset]
+            path.write_text(json.dumps(row) + "\n")
+            return path
+
+        self.seed("index_tr", "TAIEX_TR", DAY, {"close": "12"})
+        legacy("price", "tpex", "tradingStock", {"close": "12"})
+        legacy("price", "twse", "STOCK_DAY", {"close": "12"}, code="9992")
+        cases = [
+            ("inst", "tpex", "dailyTrade", {"trust_net": "8"}, {"trust_net": None}, CODE),
+            ("margin", "finmind", "TaiwanStockMarginPurchaseShortSale#margin_balance,margin_change=lots;short_balance,short_change=unit_unconfirmed",
+             {"margin_balance": "12"}, {"margin_balance": None}, CODE),
+            ("daytrade", "finmind", "TaiwanStockDayTrading", {"daytrade_volume": "1000"}, {"daytrade_volume": None}, CODE),
+            ("sbl", "twse", "TWT93U#sbl_sell=shares,sbl_balance=shares", {"sbl_sell": "7", "sbl_balance": "8"},
+             {"sbl_sell": None, "sbl_balance": "8"}, "9992"),
+            ("inst", "finmind", "TaiwanStockInstitutionalInvestorsBuySell", {"trust_net": "8"}, {"trust_net": "8"}, "9992"),
+        ]
+        for dataset, kind, ref, values, expected, code in cases:
+            with self.subTest(dataset=dataset, kind=kind):
+                path = legacy(dataset, kind, ref, values, code)
+                original = path.read_bytes()
+                row, = self.store.rows(dataset, code, DAY, DAY, as_of=DAY)
+                self.assertEqual(row["values"], expected)
+                self.assertEqual(row["revision"], 0)
+                if None in expected.values():
+                    self.assertIn("unit_unconfirmed", row["source"]["ref"])
+                    self.assertEqual(self.store.coverage(dataset, code, DAY, DAY, as_of=DAY)["reason"], "unit_unconfirmed")
+                else:
+                    self.assertIn("unit-check_2026-12-13_n2", row["source"]["ref"])
+                self.assertEqual(path.read_bytes(), original)
+        self.assertEqual(sum(self.store.client.counts.values()), 0)
 
     def test_board_specific_units(self):
         example = {"sbl_sell": "7", "sbl_balance": "8.25"}

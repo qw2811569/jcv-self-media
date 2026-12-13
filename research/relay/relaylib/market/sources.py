@@ -229,6 +229,22 @@ def parse_day(value):
 BOARD_UNITS = {"inst", "margin", "sbl", "daytrade"}
 
 
+def legacy_units(row):
+    if not row or row["dataset"] not in BOARD_UNITS or row["source"]["kind"] == "fixture":
+        return False
+    ref = row["source"]["ref"].partition(" | crosscheck=")[0]
+    return "+unit-check_2026-12-13_n2" not in ref and not ref.endswith("#unit_unconfirmed")
+
+
+def board_on(date, dated_boards, traded_on):
+    if date in traded_on:
+        return traded_on[date]
+    dated = [r for r in dated_boards if r.get("board_since", r["date"]) <= date]
+    if dated:
+        return max(dated, key=lambda r: (r["date"], r["source"] != "finmind"))["market"]
+    return "tpex"  # Unproven board: apply the later release and mask unverified units.
+
+
 def row_evidence(dataset, fields, source, market):
     source = dict(source)
     if dataset == "price":

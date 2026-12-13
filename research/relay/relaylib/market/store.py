@@ -157,8 +157,10 @@ class MarketStore:
                     old_official, old_other = saved["observations"]
                 else:
                     old_official = prior
-            official = official or old_official
-            other = other or old_other
+            # A previous parser may have normalized data without evidence for
+            # this board. Never reuse those values as a fresh observation.
+            official = official or (None if sources.legacy_units(old_official) else old_official)
+            other = other or (None if sources.legacy_units(old_other) else old_other)
             chosen = official or other
             row = dict(chosen, revision=0, crosscheck=None)
             if official and other:
@@ -187,6 +189,9 @@ class MarketStore:
                     combined = dict(official["source"])
                     if scope_fields:
                         evidence["official_reporting_units"] = {"volume": "lots", "turnover": "thousand_twd"}
+                        evidence["official_reported_values"] = {
+                            k: sources.dec(sources.number(primary[k]) / 1000) if primary[k] is not None else None
+                            for k in scope_fields}
                         evidence["scope_difference"] = scope_differences
                         evidence["official_minus_finmind"] = {k: sources.dec(sources.diff(*pair))
                                                              for k, pair in scope_differences.items()}
@@ -199,7 +204,8 @@ class MarketStore:
                     row["available_at"] = max(official["available_at"], other["available_at"])
                     self.differences += bool(diff)
             if prior:
-                if (prior["values"] == row["values"] and prior["source"]["kind"] == row["source"]["kind"]
+                if (not sources.legacy_units(prior) and prior["values"] == row["values"]
+                        and prior["source"]["kind"] == row["source"]["kind"]
                         and prior["source"].get("volume_scope") == row["source"].get("volume_scope")):
                     if not row["crosscheck"] or prior["crosscheck"] == row["crosscheck"]:
                         continue
@@ -246,6 +252,8 @@ class MarketStore:
             if dataset not in ("fin_q", "revenue"):
                 phase += "-released" if effective >= calendar.cutoff(calendar.available_at(dataset, phase)) else "-pending"
             checked_at = today + "/" + phase
+            # Old phase checkpoints cannot satisfy a query on a later day.
+            history = [entry for entry in history if entry[2] is None or entry[2].split("/")[0] == today]
             spans = [(lo, hi) for lo, hi, expires in covered if expires in (None, today, checked_at)]
             missing_ranges = list(gaps(start, end, spans))
             batch_path = self.root / "batches" / (code + ".json")
@@ -274,10 +282,7 @@ class MarketStore:
                                     continue
                                 market = req.kind
                                 if dataset in sources.BOARD_UNITS and req.kind == "finmind":
-                                    dated = [r for r in dated_boards if r.get("board_since", r["date"]) <= date]
-                                    market = traded_on.get(date)
-                                    if not market:
-                                        market = max(dated, key=lambda r: (r["date"], r["source"] != "finmind"))["market"] if dated else "tpex"
+                                    market = sources.board_on(date, dated_boards, traded_on)
                                 release = calendar.available_at(dataset, date, announced, market=market, sessions=sessions)
                                 if not release or (dataset == "daytrade" and market == "tpex"
                                                    and calendar.cutoff(release) > now):
@@ -346,12 +351,38 @@ class MarketStore:
                         raise
                     self.errors.add((dataset, code))
                     raise RelayError("market_source_error") from None
+        return self._visible(dataset, code, start, end, limit)
+
+    def _visible(self, dataset, code, start, end, limit):
         latest = {}
         for row in self._history(dataset, code, start, end):
             if calendar.cutoff(row["available_at"]) <= limit:
                 if row["revision"] > latest.get(row["date"], {}).get("revision", -1):
                     latest[row["date"]] = row
         result = [latest[key] for key in sorted(latest)]
+        if dataset == "price":
+            # Preview caches predate the scope field. Their original documents
+            # and revisions stay untouched; no value proves its own scope.
+            for row in result:
+                if not row["source"].get("volume_scope"):
+                    row["source"] = dict(row["source"], volume_scope="unknown")
+        legacy = [row for row in result if sources.legacy_units(row)]
+        if legacy:
+            dated_boards, traded_on = [], {}
+            if any(row["source"]["kind"] == "finmind" for row in legacy):
+                dated_boards = load(self.root / "industry" / (code + ".json"), [])
+                traded_on = {r["date"]: r["source"]["kind"] for r in self._history("price", code, start, end)
+                             if r["source"]["kind"] in ("twse", "tpex") and calendar.cutoff(r["available_at"]) <= limit}
+            for row in legacy:
+                source = row["source"]
+                market = source["kind"]
+                if market == "finmind":
+                    market = sources.board_on(row["date"], dated_boards, traded_on)
+                ref, sep, receipt = source["ref"].partition(" | crosscheck=")
+                row["values"], row["source"] = sources.row_evidence(dataset, row["values"], dict(source, ref=ref), market)
+                row["source"]["ref"] += sep + receipt
+                # Old comparisons included values suppressed under the current unit rules.
+                row["crosscheck"] = None
         if dataset == "price_adj" and result:
             return self._one_adjustment_basis(code, start, end, result)
         return result
@@ -427,8 +458,7 @@ class MarketStore:
         except RelayError as exc:
             if exc.code not in ("finmind_token_missing", "market_source_error"):
                 raise
-            rows = [r for r in self._history(dataset, code, start, end)
-                    if calendar.cutoff(r["available_at"]) <= calendar.cutoff(as_of)]
+            rows = self._visible(dataset, code, start, end, calendar.cutoff(as_of))
         have = {row["date"] for row in rows}
         limit = calendar.cutoff(as_of)
         hint = self.market_hint.get(code)
