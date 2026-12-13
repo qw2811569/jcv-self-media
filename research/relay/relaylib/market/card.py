@@ -1,7 +1,7 @@
 """組合各週期的原始指標與可追溯出處，供 rk card、rk scan 共用。"""
 
-import datetime as dt
 from decimal import Decimal
+from itertools import zip_longest
 import os
 from pathlib import Path
 import re
@@ -15,9 +15,12 @@ HORIZONS = {"short": "短線", "swing": "波段與動能", "medium": "中長期"
 WINDOW_MONTHS = {"price": 14, "price_adj": 14, "inst": 2, "margin": 2, "sbl": 2,
                  "daytrade": 2, "foreign_hold": 2, "tdcc": 4, "valuation": 60,
                  "revenue": 16, "fin_q": 18, "index_tr": 14, "industry_index": 14}
-ARROWS = {"up": "↑", "down": "↓", "flat": "→", None: "缺"}
+ARROWS = {"up": "↑", "down": "↓", "flat": "→", None: "—"}
+UNITS = {"days": "日", "lots": "張", "pct": "%", "pp": "百分點", "multiple": "倍", "twd": "元"}
 BANNED = re.compile("買進|賣出|推薦|建議|加碼|減碼|目標價|進場|出場|停損|停利")
 PAGE_LIMIT = 2200
+SOURCE_ERRORS = {"market_source_blocked", "market_daily_cap", "finmind_maintenance",
+                 "finmind_token_missing", "market_source_error"}
 
 
 def cutoff_time(value):
@@ -60,9 +63,11 @@ def financial_evidence(home, code, name, cutoff):
     for path in sorted((home / "financials" / code).glob("*.json")):
         if path.is_symlink() or not path.is_file():
             continue
-        report = jsjson.loads(path.read_bytes())
-        if report.get("company_code") != code:
+        report = toolbox._read_json_safe(path, "financial_record_corrupt")
+        if not isinstance(report, dict) or report.get("company_code") != code:
             continue
+        if not isinstance(report.get("period"), str):
+            raise RelayError("financial_record_corrupt")
         available = toolbox.quarter_available_on(report["period"]) + "T23:59:00+08:00"
         captured = (report.get("source") or {}).get("captured_at")
         if parse_time(available) <= cutoff and captured and parse_time(captured) <= cutoff:
@@ -80,19 +85,20 @@ def financial_evidence(home, code, name, cutoff):
 def latest_deck(decks, code, cutoff):
     eligible = []
     for document in decks:
-        if document["stock_code"] != code or document["doc_date"] > cutoff.date().isoformat():
+        if (document.get("stock_code") != code or document.get("eligible") is not True
+                or document.get("original") != "verified" or document.get("intake_source") != "verified"
+                or not is_iso_date(document.get("doc_date")) or document["doc_date"] > cutoff.date().isoformat()):
             continue
         captured = (document.get("verification") or {}).get("captured_at")
         if captured and parse_time(captured) <= cutoff:
             eligible.append(document)
     if eligible:
-        doc = max(eligible, key=lambda item: (item["doc_date"], item["original_sha256"], item["source_url"]))
-        return {key: doc[key] for key in ("doc_date", "original_sha256", "source_url")}
+        return max(eligible, key=lambda item: (item["doc_date"], item["original_sha256"], item["source_url"]))
     return None
 
 
-def build_card(store, compute, target, *, cutoff, home, decks, clock):
-    code, name = target["stock_code"], target["company_name"] or ""
+def build_card(store, compute, target, *, cutoff, home, decks, clock, indicator_datasets):
+    code = target["stock_code"]
     if not TW_CODE.fullmatch(code):
         raise RelayError("invalid_co_id")
     end, as_of = cutoff.date().isoformat(), cutoff.isoformat()
@@ -100,41 +106,68 @@ def build_card(store, compute, target, *, cutoff, home, decks, clock):
 
     def read(dataset, asset):
         start = toolbox.subtract_months(cutoff.date(), WINDOW_MONTHS[dataset]).isoformat()
-        rows = [row for row in store.rows(dataset, asset, start, end, as_of=as_of)
-                if start <= row["date"] <= end and parse_time(row["available_at"]) <= cutoff]
-        if not rows:
-            coverage = store.coverage(dataset, asset, start, end, as_of=as_of)
-            missing.add((dataset, coverage.get("reason") or "no_data"))
-        return rows
+        try:
+            rows = [row for row in store.rows(dataset, asset, start, end, as_of=as_of)
+                    if start <= row["date"] <= end and parse_time(row["available_at"]) <= cutoff]
+            if not rows:
+                coverage = store.coverage(dataset, asset, start, end, as_of=as_of)
+                missing.add((dataset, coverage.get("reason") or "no_data"))
+            return rows
+        except RelayError as error:
+            if error.code not in SOURCE_ERRORS:
+                raise
+            missing.add((dataset, error.code))
+            return []
 
     company_rows = {dataset: read(dataset, code) for dataset in WINDOW_MONTHS
                     if dataset not in ("index_tr", "industry_index")}
     benchmark = read("index_tr", "TAIEX_TR")
-    industry = store.industry_of(code, as_of=as_of)
+    try:
+        industry = store.industry_of(code, as_of=as_of)
+    except RelayError as error:
+        if error.code not in SOURCE_ERRORS:
+            raise
+        industry = None
+        missing.add(("industry_index", error.code))
     industry_rows = read("industry_index", industry["index_code"]) if industry else None
-    if not industry:
+    if not industry and not any(dataset == "industry_index" for dataset, reason in missing):
         missing.add(("industry_index", "no_data"))
+    document = latest_deck(decks, code, cutoff)
+    name = (document or {}).get("company_name") or ""
+    if BANNED.search(name):
+        name = ""
     numbers = financial_evidence(home, code, name, cutoff)
-    if not numbers or numbers["needs_human"]:
-        missing.add(("rk_num", "needs_human" if numbers else "no_data"))
-    citation = latest_deck(decks, code, cutoff)
+    if numbers and BANNED.search(numbers["text"]):
+        numbers = None
+        missing.add(("rk num", "source_word"))
+    elif not numbers or numbers["needs_human"]:
+        missing.add(("rk num", "needs_human" if numbers else "no_data"))
+    citation = {key: document[key] for key in ("doc_date", "original_sha256", "source_url")} if document else None
+    deck_reason = None
     if not citation:
-        missing.add(("deck", "no_data"))
+        deck_reason = "no_data"
+    elif BANNED.search(citation["source_url"]):
+        citation, deck_reason = None, "source_word"
+    if deck_reason:
+        missing.add(("deck", deck_reason))
     metrics = compute(company_rows, code=code, as_of=as_of, ruler=RULER,
                       benchmark_rows=benchmark, industry_rows=industry_rows, rk_num=numbers)
     sections = {key: [] for key in HORIZONS}
     directions = []
+    source_gaps = {dataset for dataset, reason in missing}
     for metric in metrics:
+        if BANNED.search(metric.get("label", "")):
+            metric = dict(metric, label=metric["id"])
         sections[metric["horizon"]].append(metric)
         if metric["id"] == "medium.rk_num":
             continue
         directions.append({key: metric[key] for key in ("id", "horizon", "direction")})
         if metric["missing"]:
-            datasets = {row["dataset"] for row in metric["inputs"] if "dataset" in row}
-            for dataset in datasets or {metric["id"]}:
-                missing.add((dataset, metric["missing"]))
-    sections["medium"].append({"id": "medium.deck", "source": citation,
-                               "missing": None if citation else "no_data"})
+            datasets = indicator_datasets[metric["id"]]
+            if source_gaps.isdisjoint(datasets):
+                for dataset in datasets:
+                    missing.add((dataset, metric["missing"]))
+    sections["medium"].append({"id": "medium.deck", "source": citation, "missing": deck_reason})
     body = {"code": code, "name": name, "as_of": as_of, "ruler": RULER, "sections": sections,
             "directions": directions,
             "missing": [{"dataset": dataset, "reason": reason} for dataset, reason in sorted(missing)],
@@ -158,17 +191,21 @@ def metric_line(metric):
     inputs = [item for item in metric["inputs"] if "dataset" in item]
     date = max((item["date"] for item in inputs), default=metric["as_of"][:10])
     sources = "+".join(dict.fromkeys(item["dataset"] for item in inputs))
-    return f"{metric['label']} {metric['value']} {metric['unit'] or ''}｜{date} {sources}"
+    return f"{metric['label']} {metric['value']}{UNITS[metric['unit']]}｜{date} {sources}"
 
 
-def render_card(card):
+def render_card(card, indicator_datasets):
     body = card["body"]
     sections = body["sections"]
-    lines = [f"{body['code']} {body['name']}｜{body['as_of']}｜暫定"]
+    display_name = body["name"] if len(body["name"]) <= 40 else body["name"][:39] + "…"
+    lines = [f"{body['code']} {display_name}｜{body['as_of']}｜暫定"]
     groups = {}
+    gaps = {key: [] for key in HORIZONS}
+    directions = []
     references = []
     for horizon, title in HORIZONS.items():
         group = []
+        column = []
         for metric in sections[horizon]:
             if metric["id"] == "medium.deck":
                 doc = metric["source"]
@@ -176,32 +213,44 @@ def render_card(card):
                     references.append(f"簡報 {doc['doc_date']}｜SHA {doc['original_sha256'][:12]}")
             elif metric["id"] == "medium.rk_num":
                 payload = metric.get("payload") or {}
-                financial = [line for line in payload.get("text", "").splitlines() if line.startswith("- ")]
-                for line in financial[-4:]:
-                    references.append(line.split("；http", 1)[0].rstrip("）") + "）")
+                if payload.get("needs_human"):
+                    references.append("財報缺件或版本待核對，詳見 --json 的 rk num")
+                else:
+                    financial = [line for line in payload.get("text", "").splitlines() if line.startswith("- ")]
+                    for line in financial[-4:]:
+                        locator = re.search(r"；SHA:([a-f0-9]{12})", line)
+                        heading, _, value = line.partition("：")
+                        references.append(heading + "：" + value.split("（", 1)[0] + "｜rk num"
+                                          + (" SHA " + locator.group(1) if locator else ""))
             else:
                 line = metric_line(metric)
                 if line:
                     group.append(line)
+                column.append((metric["label"], ARROWS[metric["direction"]]))
         groups[title] = group
-    gaps = ["缺：" + item["dataset"] + "（" + item["reason"] + "）" for item in body["missing"]]
-    tail = ["三個週期方向並排"]
-    for horizon, title in HORIZONS.items():
-        items = [item for item in sections[horizon] if item["id"] not in ("medium.rk_num", "medium.deck")]
-        tail.append(title + "｜" + " ".join(item["label"] + ARROWS[item["direction"]] for item in items))
+        directions.append(column)
+    for item in body["missing"]:
+        dataset = item["dataset"]
+        horizon = next((key for key in HORIZONS if any(dataset in indicator_datasets.get(metric["id"], ())
+                        for metric in sections[key])), "medium")
+        gaps[horizon].append("缺：" + dataset + "（" + item["reason"] + "）")
 
-    def page():
+    def page(label_limit=None):
         parts = list(lines)
-        for title, group in groups.items():
-            parts.extend([title] + group)
-        return "\n".join(parts + references + gaps + tail) + "\n"
+        for horizon, title in HORIZONS.items():
+            parts.extend([title] + groups[title] + gaps[horizon])
+        parts.extend(references + ["三個週期方向並排", "\t".join(HORIZONS.values())])
+        columns = [[(label[:label_limit - 1] + "…" if label_limit and len(label) > label_limit else label)
+                    + arrow for label, arrow in column] for column in directions]
+        parts.extend("\t".join(row).rstrip() for row in zip_longest(*columns, fillvalue=""))
+        return "\n".join(parts) + "\n"
 
     rendered = page()
     if len(rendered) > PAGE_LIMIT:
         lines.append("完整指標與出處見 --json")
-        while len(page()) > PAGE_LIMIT and any(len(group) > 1 for group in groups.values()):
+        while len(page(18)) > PAGE_LIMIT and any(len(group) > 1 for group in groups.values()):
             max(groups.values(), key=lambda group: (len(group), sum(map(len, group)))).pop()
-        rendered = page()
+        rendered = page(18)
     if len(rendered) > PAGE_LIMIT:
         raise RelayError("market_card_page_too_long")
     return rendered
@@ -237,7 +286,7 @@ def scan_table(cards, sort):
     return {"as_of": cards[0]["body"]["as_of"], "columns": columns, "rows": rows}
 
 
-def run(args, *, pins_path, store_factory=None, compute=None, clock=None):
+def run(args, *, pins_path, store_factory=None, compute=None, clock=None, indicator_datasets=None):
     cutoff = cutoff_time(args.as_of)
     home = toolbox.resolve_rk_home(args.home)
     registry = toolbox.load_company_registry(home, pins_path=pins_path)
@@ -248,12 +297,15 @@ def run(args, *, pins_path, store_factory=None, compute=None, clock=None):
         from .store import MarketStore as store_factory
     if compute is None:
         from .indicators import compute_all as compute
+    if indicator_datasets is None:
+        from .rulers import INDICATOR_DATASETS as indicator_datasets
     store = store_factory(root, offline=args.offline)
     decks = toolbox.load_verified_decks(home)
-    cards = [build_card(store, compute, target, cutoff=cutoff, home=home, decks=decks, clock=clock or taipei_now)
+    cards = [build_card(store, compute, target, cutoff=cutoff, home=home, decks=decks, clock=clock or taipei_now,
+                        indicator_datasets=indicator_datasets)
              for target in targets]
     if args.command == "card":
-        rendered = jsjson.pretty(cards[0]) if args.json else render_card(cards[0])
+        rendered = jsjson.pretty(cards[0]) if args.json else render_card(cards[0], indicator_datasets)
     else:
         table = scan_table(cards, args.sort)
         if args.json:
@@ -268,4 +320,9 @@ def run(args, *, pins_path, store_factory=None, compute=None, clock=None):
             rendered = "\n".join(lines) + "\n"
     for card in cards:
         save_card(root, card)
-    return rendered, 3 if any(card["body"]["missing"] for card in cards) else 0
+    reasons = {gap["reason"] for card in cards for gap in card["body"]["missing"]}
+    if "market_source_blocked" in reasons:
+        return rendered, 42
+    if "market_daily_cap" in reasons:
+        return rendered, 43
+    return rendered, 3 if reasons else 0
