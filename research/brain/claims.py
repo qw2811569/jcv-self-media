@@ -457,7 +457,7 @@ def new_rows(incoming, existing):
                     and previous["text_sha256"] == row["text_sha256"],
                     "Claim ID collision")
             evidence_fields = ("written_at", "published_at", "horizon", "strategy_refs",
-                               "supersedes")
+                               "supersedes", "evidence", "approval", "dry_run")
             require(all(previous.get(field) == row.get(field) for field in evidence_fields),
                     "Existing claim has different evidence; no rows were updated")
             continue
