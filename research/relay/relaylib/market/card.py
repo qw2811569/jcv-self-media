@@ -161,6 +161,7 @@ def build_card(store, compute, target, *, cutoff, home, decks, clock, indicator_
     scopes = {(row["code"], row["date"], row["revision"]): row["source"].get("volume_scope", "unknown")
               for row in company_rows["price"]}
     source_gaps = {dataset for dataset, reason in missing}
+    row_reasons = {}
     for metric in metrics:
         refs = []
         for ref in metric["inputs"]:
@@ -185,6 +186,20 @@ def build_card(store, compute, target, *, cutoff, home, decks, clock, indicator_
             if metric["id"] == "short.daytrade_pct" and gap_counts.get("awaiting_final") and not company_rows["daytrade"]:
                 continue
             if source_gaps.isdisjoint(required):
+                if metric["missing"] == "no_data" and refs:
+                    last = refs[-1]
+                    dataset, asset, date = last["dataset"], last["code"], last["date"]
+                    key = (dataset, asset, date)
+                    if key not in row_reasons:
+                        try:
+                            reason = store.coverage(dataset, asset, date, date, as_of=as_of).get("reason")
+                        except RelayError as error:
+                            if error.code not in SOURCE_ERRORS:
+                                raise
+                            reason = error.code
+                        row_reasons[key] = reason if reason in SOURCE_ERRORS | {"unit_unconfirmed", "source_error"} else "no_data"
+                    missing.add((dataset, row_reasons[key]))
+                    continue
                 datasets = {ref["dataset"] for ref in refs if "dataset" in ref} or required
                 for dataset in datasets:
                     missing.add((dataset, metric["missing"]))
@@ -225,6 +240,11 @@ def metric_line(metric):
         if "unknown" in scopes:
             sources += "（鉅額口徑未知）"
     return f"{metric['label']} {metric['value']}{UNITS[metric['unit']]}｜{date} {sources}"
+
+
+def missing_line(item):
+    reason = "單位未確認" if item["reason"] == "unit_unconfirmed" else item["reason"]
+    return "缺：" + item["dataset"] + "（" + reason + "）"
 
 
 def render_card(card, indicator_datasets):
@@ -271,7 +291,7 @@ def render_card(card, indicator_datasets):
         dataset = item["dataset"]
         horizon = next((key for key in HORIZONS if any(dataset in indicator_datasets.get(metric["id"], ())
                         for metric in sections[key])), "medium")
-        gaps[horizon].append("缺：" + dataset + "（" + item["reason"] + "）")
+        gaps[horizon].append(missing_line(item))
 
     def page(label_limit=None):
         parts = list(lines)
@@ -356,7 +376,7 @@ def run(args, *, pins_path, store_factory=None, compute=None, clock=None, indica
             lines = ["\t".join(["代號", "公司", *columns, "card_sha256", "缺資料"])]
             for row in table["rows"]:
                 cells = [row["values"].get(key) or "缺" for key in columns]
-                gaps = "、".join("缺：" + item["dataset"] + "（" + item["reason"] + "）" for item in row["missing"])
+                gaps = "、".join(missing_line(item) for item in row["missing"])
                 lines.append("\t".join([row["code"], row["name"], *cells, row["card_sha256"], gaps]))
             rendered = "\n".join(lines) + "\n"
     for card in cards:

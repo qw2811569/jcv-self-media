@@ -296,6 +296,22 @@ class CardTests(unittest.TestCase):
         partial = json.loads(invoke("card", "--json", expected=3))
         self.assertIn({"dataset": "daytrade", "reason": "not_fetched", "count": 3}, partial["body"]["missing"])
         self.assertIn("當沖：未抓 3 日", invoke("card", expected=3))
+        for dataset in ("inst", "margin", "sbl", "price"):
+            record = series[dataset][-1]
+            legacy = dict(record, revision=2, source=dict(record["source"], kind="tpex", ref="fixture"))
+            legacy["source"].pop("volume_scope", None)
+            path = self.market / "rows" / dataset / "9991" / (AS_OF[:4] + ".jsonl")
+            with path.open("a") as stream:
+                stream.write(jsjson.canonical(legacy) + "\n")
+        partial = json.loads(invoke("card", "--json", expected=3))["body"]
+        for dataset in ("inst", "margin", "sbl"):
+            self.assertIn({"dataset": dataset, "reason": "unit_unconfirmed"}, partial["missing"])
+            self.assertNotIn({"dataset": dataset, "reason": "no_data"}, partial["missing"])
+        self.assertNotIn("price", {item["dataset"] for item in partial["missing"]})
+        values = {item["id"]: item.get("value") for group in partial["sections"].values() for item in group}
+        for ident in ("swing.atr_14d", "short.volume_ratio"):
+            self.assertEqual(values[ident], ANSWERS[ident][0])
+        self.assertIn("缺：margin（單位未確認）", invoke("card", expected=3))
 
     def test_scan_order_file_sort_missing_last_and_sha(self):
         listing = self.root / "list.txt"
