@@ -27,14 +27,25 @@ def cutoff(value):
     raise RelayError("invalid_as_of")
 
 
-def available_at(dataset, date, announced=None):
+def available_at(dataset, date, announced=None, *, market=None, sessions=()):
     when = day(date)
     if dataset in ("price", "price_adj", "index_tr", "industry_index"):
-        time = dt.time(14, 30)
-    elif dataset in ("inst", "daytrade", "foreign_hold", "valuation"):
+        time = dt.time(17, 30)
+    elif dataset == "inst":
+        time = dt.time(20)
+    elif dataset == "foreign_hold":
+        time = dt.time(21)
+    elif dataset == "valuation":
         time = dt.time(18)
-    elif dataset in ("margin", "sbl"):
+    elif dataset == "sbl":
+        time = dt.time(22, 30)
+    elif dataset in ("margin", "daytrade"):
         time = dt.time(21, 30)
+        if dataset == "daytrade" and market == "tpex":
+            following = [d for d in sessions if d > date]
+            if len(following) < 2:
+                return None
+            when = day(following[1])
     elif dataset == "tdcc":
         when += dt.timedelta(days=1)
         time = dt.time(12)

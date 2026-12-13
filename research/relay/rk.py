@@ -85,6 +85,18 @@ def build_parser() -> argparse.ArgumentParser:
     p_diff.add_argument("--cutoff", help="截止日 YYYY-MM-DD（含當天，預設今天）")
     p_diff.add_argument("--budget", type=int, default=toolbox.DEFAULT_BUDGET_TOKENS, help="約略 token 上限（預設 2000）")
 
+    market = sub.add_parser("market", help="抓取與檢視市場資料快取")
+    actions = market.add_subparsers(dest="market_action", required=True)
+    mfetch = actions.add_parser("fetch", help="抓取個股歷史市場資料")
+    mfetch.add_argument("company", metavar="公司")
+    mfetch.add_argument("--as-of", required=True)
+    mfetch.add_argument("--days", type=int, default=300)
+    mfetch.add_argument("--finmind-env-file")
+    mstatus = actions.add_parser("status", help="檢視快取期間與來源帳本")
+    for action in (market, mfetch, mstatus):
+        action.add_argument("--market-dir", default=argparse.SUPPRESS)
+        action.add_argument("--json", action="store_true", default=argparse.SUPPRESS)
+
     return top
 
 
@@ -100,12 +112,45 @@ def main(
     renderer=None,
     opener=None,
     ledger_dir: str | Path | None = None,
+    market_factory=None,
 ) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
     home = args.home
 
     try:
+        if args.command == "market":
+            from relaylib.market import calendar, store
+            import os
+
+            market_dir = getattr(args, "market_dir", None) or os.environ.get("RK_MARKET_DIR")
+            market_dir = market_dir or toolbox.resolve_rk_home(home) / "market"
+            cache = (market_factory or store.MarketStore)(
+                market_dir, offline=args.market_action == "status", ledger_dir=ledger_dir,
+                finmind_env_file=getattr(args, "finmind_env_file", None))
+            cache.home = home
+            try:
+                if args.market_action == "status":
+                    report = cache.status(as_of=cache.now().isoformat())
+                    code = 0
+                else:
+                    limit = calendar.cutoff(args.as_of)
+                    registry = toolbox.load_company_registry(toolbox.resolve_rk_home(home), pins_path=pins_path)
+                    target = toolbox.resolve_company(args.company, registry)
+                    report, code = store.fetch_company(cache, target["stock_code"], limit.date().isoformat(),
+                                                       args.days, args.as_of)
+            except RelayError as error:
+                if error.code not in store.EXIT_CODES:
+                    raise
+                report = {"code": error.code, "detail": error.detail, "requests": cache.client.counts}
+                code = store.EXIT_CODES[error.code]
+            if args.json:
+                print(jsjson.pretty(report), end="")
+            else:
+                for label, value in report.items():
+                    print(label, store.packed(value))
+            return code
+
         if args.command == "get":
             res = toolbox.run_get(
                 args.companies,
