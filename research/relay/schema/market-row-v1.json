@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "market-row/v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "dataset", "code", "date", "available_at", "values", "units", "source", "revision", "crosscheck"],
+  "properties": {
+    "schema": {"const": "market-row/v1"},
+    "dataset": {"enum": ["price", "price_adj", "index_tr", "industry_index", "inst", "margin", "sbl", "daytrade", "foreign_hold", "valuation", "tdcc", "revenue", "fin_q"]},
+    "code": {"type": "string", "pattern": "^[A-Za-z0-9_]{1,64}$"},
+    "date": {"type": "string", "format": "date"},
+    "available_at": {"type": "string", "format": "date-time", "pattern": "[+]08:00$"},
+    "values": {"type": "object", "minProperties": 1, "additionalProperties": {"type": ["string", "null"], "pattern": "^-?[0-9]+([.][0-9]+)?$"}},
+    "units": {"type": "object", "minProperties": 1, "additionalProperties": {"type": "string"}},
+    "revision": {"type": "integer", "minimum": 0},
+    "source": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "ref", "fetched_at", "raw_sha256"],
+      "properties": {
+        "kind": {"enum": ["twse", "tpex", "tdcc", "mops", "finmind", "fixture"]},
+        "ref": {"type": "string", "minLength": 1}, "fetched_at": {"type": "string", "format": "date-time"},
+        "raw_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "crosscheck": {
+      "oneOf": [{"type": "null"}, {
+        "type": "object", "additionalProperties": false, "required": ["other_kind", "equal", "fields_differ"],
+        "properties": {"other_kind": {"const": "finmind"}, "equal": {"type": "boolean"}, "fields_differ": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}}
+      }]
+    }
+  }
+}
