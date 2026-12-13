@@ -209,6 +209,8 @@ class CardTests(unittest.TestCase):
         for row in series["price"]:
             row["source"]["volume_scope"] = "incl_block"
         series["price"][-2]["source"]["volume_scope"] = "excl_block"
+        series["price"][-3]["source"]["volume_scope"] = "unknown"
+        del series["price"][-4]["source"]["volume_scope"]
         series.update(index_tr=benchmark, industry_index=industry)
         stamp = AS_OF + "T23:59:59+08:00"
         financial = self.home / "financials" / "9991" / "report.json"
@@ -245,14 +247,17 @@ class CardTests(unittest.TestCase):
         self.assertEqual(metrics, ANSWERS)
         short = {item["id"]: item for item in result["body"]["sections"]["short"]}
         volume = [ref for ref in short["short.volume_ratio"]["inputs"] if ref["dataset"] == "price"]
-        self.assertEqual({ref["volume_scope"] for ref in volume}, {"incl_block", "excl_block"})
+        self.assertEqual({ref["volume_scope"] for ref in volume}, {"incl_block", "excl_block", "unknown"})
+        self.assertEqual(sum(ref["volume_scope"] == "unknown" for ref in volume), 2)
         self.assertTrue(all("volume_scope" not in ref for ref in short["short.inst_streak"]["inputs"]))
         self.assertIn("不含鉅額", card.metric_line(short["short.volume_ratio"]))
         self.assertNotIn("不含鉅額", card.metric_line(short["short.daytrade_pct"]))
         atr = next(item for item in result["body"]["sections"]["swing"] if item["id"] == "swing.atr_14d")
         self.assertNotIn("不含鉅額", card.metric_line(atr))
+        self.assertNotIn("鉅額口徑未知", card.metric_line(atr))
         page = invoke("card")
         self.assertIn("不含鉅額", page)
+        self.assertIn("鉅額口徑未知", page)
         self.assertLessEqual(len(page), 2200)
         table = json.loads(invoke("scan", "--sort", "medium.pb_pctile_5y", "--json"))
         self.assertIn("medium.pb_pctile_5y", table["columns"])

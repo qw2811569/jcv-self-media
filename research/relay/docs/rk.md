@@ -162,7 +162,7 @@ rk find 漲價 缺貨 --cutoff 2026-12-12
 
 卡片也會寫入 `<市場目錄>/cards/<代號>/<截止時間>-<指紋前12碼>.json`。目錄依序取 `--market-dir`、`RK_MARKET_DIR`、`$RK_HOME/market`，須位於 Git 工作樹外，整條路徑都使用實體目錄。macOS 的 `/tmp` 是 symlink，臨時私有目錄可設在 `/private/tmp` 下。`--offline` 只用快取。
 
-量能指標若引用不含鉅額交易的成交量，證據卡會在該行出處標「不含鉅額」。JSON 的價格列引用保留來源提供的 `volume_scope`，可逐日核對。
+量能指標若引用不含鉅額交易的成交量，證據卡會在該行出處標「不含鉅額」。舊快取無法確認口徑時，出處標「鉅額口徑未知」。JSON 的價格列引用保留 `volume_scope`，可逐日核對。
 
 ## rk scan｜多檔公司並列表
 

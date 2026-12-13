@@ -167,8 +167,8 @@ def build_card(store, compute, target, *, cutoff, home, decks, clock, indicator_
                       benchmark_rows=benchmark, industry_rows=industry_rows, rk_num=numbers)
     sections = {key: [] for key in HORIZONS}
     directions = []
-    scopes = {(row["code"], row["date"], row["revision"]): row["source"]["volume_scope"]
-              for row in company_rows["price"] if "volume_scope" in row["source"]}
+    scopes = {(row["code"], row["date"], row["revision"]): row["source"].get("volume_scope", "unknown")
+              for row in company_rows["price"]}
     source_gaps = {dataset for dataset, reason in missing}
     for metric in metrics:
         refs = []
@@ -176,7 +176,7 @@ def build_card(store, compute, target, *, cutoff, home, decks, clock, indicator_
             if ref.get("dataset") == "price":
                 scope = scopes.get((ref["code"], ref["date"], ref["revision"]))
                 if scope is not None:
-                    if scope not in ("incl_block", "excl_block"):
+                    if scope not in ("incl_block", "excl_block", "unknown"):
                         raise RelayError("market_volume_scope_invalid")
                     ref = dict(ref, volume_scope=scope)
             refs.append(ref)
@@ -216,8 +216,12 @@ def metric_line(metric):
     inputs = [item for item in metric["inputs"] if "dataset" in item]
     date = max((item["date"] for item in inputs), default=metric["as_of"][:10])
     sources = "+".join(dict.fromkeys(item["dataset"] for item in inputs))
-    if metric["id"] in VOLUME_METRICS and any(item.get("volume_scope") == "excl_block" for item in inputs):
-        sources += "（不含鉅額）"
+    if metric["id"] in VOLUME_METRICS:
+        scopes = {item.get("volume_scope") for item in inputs}
+        if "excl_block" in scopes:
+            sources += "（不含鉅額）"
+        if "unknown" in scopes:
+            sources += "（鉅額口徑未知）"
     return f"{metric['label']} {metric['value']}{UNITS[metric['unit']]}｜{date} {sources}"
 
 
