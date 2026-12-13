@@ -9,6 +9,8 @@ import re
 from .. import financials, jsjson, toolbox
 from ..common import RelayError, TAIPEI, TW_CODE, is_iso_date, parse_time, taipei_now, write_atomic
 from . import rulers
+from .indicators import compute_all
+from .store import MarketStore, private_dir
 
 
 RULER = rulers.VERSION
@@ -38,32 +40,9 @@ def cutoff_time(value):
     return parse_time(value)
 
 
-def check_folder_location(folder):
-    if folder.is_symlink():
-        raise RelayError("state_symlink")
-    marker = folder / ".git"
-    if (folder.name == ".git" or marker.exists() or marker.is_symlink()
-            or ((folder / "HEAD").is_file() and (folder / "objects").is_dir())):
-        raise RelayError("market_dir_inside_git")
-
-
-def private_root(path):
-    path = Path(path).expanduser().absolute()
-    if ".." in path.parts:
-        raise RelayError("market_dir_invalid")
-    for folder in reversed(path.parents):
-        check_folder_location(folder)
-        if not folder.exists():
-            folder.mkdir(mode=0o700, exist_ok=True)
-    private_folder(path)
-    return path
-
-
 def private_folder(path):
-    check_folder_location(path)
-    path.mkdir(mode=0o700, exist_ok=True)
-    stat = path.stat()
-    if not path.is_dir() or stat.st_mode & 0o077 or stat.st_uid != os.getuid():
+    path = private_dir(path)
+    if path.stat().st_uid != os.getuid():
         raise RelayError("market_dir_not_private")
     return path
 
@@ -113,15 +92,24 @@ def build_card(store, compute, target, *, cutoff, home, decks, clock, indicator_
         raise RelayError("invalid_co_id")
     end, as_of = cutoff.date().isoformat(), cutoff.isoformat()
     missing = set()
+    gap_counts = {}
 
     def read(dataset, asset, start=None):
         start = start or toolbox.subtract_months(cutoff.date(), WINDOW_MONTHS[dataset]).isoformat()
         try:
             rows = [row for row in store.rows(dataset, asset, start, end, as_of=as_of)
                     if start <= row["date"] <= end and parse_time(row["available_at"]) <= cutoff]
-            if not rows:
+            if dataset == "daytrade" or not rows:
                 coverage = store.coverage(dataset, asset, start, end, as_of=as_of)
-                missing.add((dataset, coverage.get("reason") or "no_data"))
+                if dataset == "daytrade" and "gap_counts" in coverage:
+                    gap_counts.update(coverage["gap_counts"])
+                    for reason in ("source_missing", "not_fetched"):
+                        if gap_counts[reason]:
+                            missing.add((dataset, reason))
+                elif not rows:
+                    missing.add((dataset, coverage.get("reason") or "no_data"))
+                if coverage.get("reason") in ("source_error", "unit_unconfirmed", "no_source"):
+                    missing.add((dataset, coverage["reason"]))
             return rows
         except RelayError as error:
             if error.code not in SOURCE_ERRORS:
@@ -132,9 +120,6 @@ def build_card(store, compute, target, *, cutoff, home, decks, clock, indicator_
     session_count = max(rulers.VALUATION_YEARS) * rulers.SESSIONS_PER_YEAR + 1
     benchmark = read("index_tr", "TAIEX_TR")[-session_count:]
     first_session = benchmark[0]["date"] if len(benchmark) == session_count else None
-    company_rows = {dataset: read(dataset, code, first_session if dataset == "valuation" else None)
-                    for dataset in WINDOW_MONTHS
-                    if dataset not in ("index_tr", "industry_index")}
     try:
         industry = store.industry_of(code, as_of=as_of)
     except RelayError as error:
@@ -145,6 +130,12 @@ def build_card(store, compute, target, *, cutoff, home, decks, clock, indicator_
     industry_rows = read("industry_index", industry["index_code"]) if industry else None
     if not industry and not any(dataset == "industry_index" for dataset, reason in missing):
         missing.add(("industry_index", "no_data"))
+    starts = {"valuation": first_session}
+    daytrade_sessions = rulers.TPEX_DAYTRADE_LAG + 2
+    if len(benchmark) >= daytrade_sessions:
+        starts["daytrade"] = benchmark[-daytrade_sessions]["date"]
+    company_rows = {dataset: read(dataset, code, starts.get(dataset)) for dataset in WINDOW_MONTHS
+                    if dataset not in ("index_tr", "industry_index")}
     document = latest_deck(decks, code, cutoff)
     name = (document or {}).get("company_name") or ""
     if BANNED.search(name):
@@ -181,6 +172,8 @@ def build_card(store, compute, target, *, cutoff, home, decks, clock, indicator_
                     ref = dict(ref, volume_scope=scope)
             refs.append(ref)
         metric = dict(metric, inputs=refs)
+        if metric["id"] == "short.daytrade_pct" and gap_counts:
+            metric["gap_counts"] = gap_counts
         if BANNED.search(metric.get("label", "")):
             metric = dict(metric, label=metric["id"])
         sections[metric["horizon"]].append(metric)
@@ -188,15 +181,24 @@ def build_card(store, compute, target, *, cutoff, home, decks, clock, indicator_
             continue
         directions.append({key: metric[key] for key in ("id", "horizon", "direction")})
         if metric["missing"]:
-            datasets = indicator_datasets[metric["id"]]
-            if source_gaps.isdisjoint(datasets):
+            required = indicator_datasets[metric["id"]]
+            if metric["id"] == "short.daytrade_pct" and gap_counts.get("awaiting_final") and not company_rows["daytrade"]:
+                continue
+            if source_gaps.isdisjoint(required):
+                datasets = {ref["dataset"] for ref in refs if "dataset" in ref} or required
                 for dataset in datasets:
                     missing.add((dataset, metric["missing"]))
     sections["medium"].append({"id": "medium.deck", "source": citation, "missing": deck_reason})
+    gaps = []
+    for dataset, reason in sorted(missing):
+        gap = {"dataset": dataset, "reason": reason}
+        if dataset == "daytrade" and reason in ("source_missing", "not_fetched") and gap_counts.get(reason):
+            gap["count"] = gap_counts[reason]
+        gaps.append(gap)
     body = {"code": code, "name": name, "as_of": as_of, "ruler": RULER, "sections": sections,
             "directions": directions,
-            "missing": [{"dataset": dataset, "reason": reason} for dataset, reason in sorted(missing)],
-            "inputs_sha256": jsjson.fingerprint([company_rows, benchmark, industry, industry_rows, numbers, citation])}
+            "missing": gaps,
+            "inputs_sha256": jsjson.fingerprint([company_rows, benchmark, industry, industry_rows, numbers, citation, gap_counts])}
     if BANNED.search(jsjson.canonical(body)):
         raise RelayError("market_card_source_word")
     return {"schema": "rk-card/v1", "body": body, "card_sha256": jsjson.fingerprint(body),
@@ -257,6 +259,11 @@ def render_card(card, indicator_datasets):
                 line = metric_line(metric)
                 if line:
                     group.append(line)
+                counts = metric.get("gap_counts", {})
+                categories = (("awaiting_final", "尚未定案"), ("source_missing", "來源沒有"), ("not_fetched", "未抓"))
+                notes = [f"{label} {counts[key]} 日" for key, label in categories if counts.get(key)]
+                if notes:
+                    gaps[horizon].append("當沖：" + "、".join(notes))
                 column.append((metric["label"], ARROWS[metric["direction"]]))
         groups[title] = group
         directions.append(column)
@@ -322,20 +329,18 @@ def scan_table(cards, sort):
     return {"as_of": cards[0]["body"]["as_of"], "columns": columns, "rows": rows}
 
 
-def run(args, *, pins_path, store_factory=None, compute=None, clock=None, indicator_datasets=None):
+def run(args, *, pins_path, store_factory=None, compute=None, clock=None, indicator_datasets=None, ledger_dir=None):
     cutoff = cutoff_time(args.as_of)
     home = toolbox.resolve_rk_home(args.home)
     registry = toolbox.load_company_registry(home, pins_path=pins_path)
     queries = scan_queries(args.company) if args.command == "scan" else [args.company]
     targets = [toolbox.resolve_company(query, registry) for query in queries]
-    root = private_root(args.market_dir or os.environ.get("RK_MARKET_DIR") or home / "market")
-    if store_factory is None:
-        from .store import MarketStore as store_factory
-    if compute is None:
-        from .indicators import compute_all as compute
+    root = private_folder(args.market_dir or os.environ.get("RK_MARKET_DIR") or home / "market")
+    compute = compute or compute_all
     if indicator_datasets is None:
-        from .rulers import INDICATOR_DATASETS as indicator_datasets
-    store = store_factory(root, offline=args.offline)
+        indicator_datasets = rulers.INDICATOR_DATASETS
+    store = (store_factory or MarketStore)(root, offline=args.offline, ledger_dir=ledger_dir, now_fn=clock)
+    store.home = home
     decks = toolbox.load_verified_decks(home)
     cards = [build_card(store, compute, target, cutoff=cutoff, home=home, decks=decks, clock=clock or taipei_now,
                         indicator_datasets=indicator_datasets)

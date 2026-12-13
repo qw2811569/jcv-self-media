@@ -172,7 +172,7 @@ def main(
             from relaylib.market import card
             rendered, status = card.run(args, pins_path=pins_path, store_factory=market_factory,
                                         compute=market_compute, clock=market_clock,
-                                        indicator_datasets=market_indicator_datasets)
+                                        indicator_datasets=market_indicator_datasets, ledger_dir=ledger_dir)
             print(rendered, end="")
             return status
 

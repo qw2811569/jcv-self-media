@@ -80,7 +80,9 @@
           "type": "array",
           "items": {
             "type": "object",
-            "properties": {"dataset": {"type": "string"}, "reason": {"type": "string"}},
+            "properties": {"dataset": {"type": "string"}, "reason": {"type": "string"}, "count": {"type": "integer", "minimum": 1}},
+            "if": {"required": ["count"]},
+            "then": {"properties": {"dataset": {"const": "daytrade"}, "reason": {"enum": ["source_missing", "not_fetched"]}}},
             "required": ["dataset", "reason"],
             "additionalProperties": false
           }
@@ -106,9 +108,21 @@
         "direction": {"enum": ["up", "down", "flat",null]},
         "as_of": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}([.][0-9]+)?[+]08:00$"},
         "inputs": {"type": "array", "items": {"$ref": "#/$defs/input"}},
+        "gap_counts": {
+          "type": "object",
+          "properties": {
+            "awaiting_final": {"type": "integer", "minimum": 0},
+            "source_missing": {"type": "integer", "minimum": 0},
+            "not_fetched": {"type": "integer", "minimum": 0}
+          },
+          "required": ["awaiting_final", "source_missing", "not_fetched"],
+          "additionalProperties": false
+        },
         "missing": {"enum": [null, "insufficient_history", "no_data", "not_applicable", "stale"]}
       },
       "required": ["id", "horizon", "ruler", "label", "value", "unit", "direction", "as_of", "inputs", "missing"],
+      "if": {"required": ["gap_counts"]},
+      "then": {"properties": {"id": {"const": "short.daytrade_pct"}}},
       "additionalProperties": false
     },
     "input": {

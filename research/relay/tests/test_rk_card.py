@@ -26,6 +26,7 @@ SERIES = (("short", "inst_streak", "inst"), ("swing", "ret_20d", "price_adj"),
           ("medium", "pe_pctile_5y", "valuation"))
 DATASETS = {horizon + "." + (name if index == 0 else "metric_" + str(index)): (dataset,)
             for horizon, name, dataset in SERIES for index in range(11)}
+DATASETS["short.daytrade_pct"] = ("daytrade", "price", "index_tr")
 
 
 def card_validator():
@@ -40,6 +41,7 @@ class Store:
         self.future = False
         self.empty = set()
         self.errors = {}
+        self.gap_counts = None
 
     def rows(self, dataset, code, start, end, *, as_of):
         assert start < end == DATE and as_of == CUTOFF
@@ -58,6 +60,8 @@ class Store:
         return {"industry": "測試", "index_code": "IND_X"}
 
     def coverage(self, dataset, code, start, end, *, as_of):
+        if dataset == "daytrade" and self.gap_counts is not None:
+            return {"gap_counts": self.gap_counts, "reason": None}
         return {"have": 0, "expected": 1, "missing_dates": [end], "reason": "not_fetched"}
 
 
@@ -73,6 +77,10 @@ def indicators(rows, *, code, as_of, ruler, benchmark_rows, industry_rows, rk_nu
                                ruler=ruler, value=("2" if code == "9991" else "10") if inputs else None,
                                unit="pct", direction="up" if inputs else None, as_of=as_of,
                                inputs=inputs, missing=None if inputs else "no_data"))
+    result.append(dict(id="short.daytrade_pct", horizon="short", ruler=ruler, label="當沖比", as_of=as_of,
+                       unit="pct", value="10.00" if rows["daytrade"] else None, direction=None,
+                       inputs=[{key: row[key] for key in ("dataset", "code", "date", "revision")}
+                               for row in rows["daytrade"]], missing=None if rows["daytrade"] else "no_data"))
     result.append(dict(id="medium.rk_num", horizon="medium", ruler=ruler, label="財報", as_of=as_of,
                        unit=None, value=None, direction=None, inputs=[{"source": "rk num"}],
                        missing=None if rk_num else "no_data", payload=rk_num))
@@ -110,7 +118,7 @@ class CardTests(unittest.TestCase):
         out = io.StringIO()
         with patch.dict(os.environ, {"RK_MARKET_DIR": str(self.market)}), contextlib.redirect_stdout(out):
             status = rk.main(["--home", str(self.home), *args, "--offline", "--as-of", DATE],
-                             pins_path=None, market_store_factory=lambda root, *, offline: self.store if offline else None,
+                             pins_path=None, market_factory=lambda root, *, offline, **kwargs: self.store if offline else None,
                              market_compute=indicators, market_clock=lambda: self.now,
                              market_indicator_datasets=DATASETS)
         for word in BANNED:
@@ -203,7 +211,7 @@ class CardTests(unittest.TestCase):
     def test_actual_indicators_with_full_session_history(self):
         sys.path.insert(0, str(AREA / "tests"))
         self.addCleanup(sys.path.pop, 0)
-        from test_market_indicators import ANSWERS, AS_OF, sample
+        from test_market_indicators import ANSWERS, AS_OF, row as market_row, sample
 
         series, benchmark, industry = sample()
         for row in series["price"]:
@@ -225,18 +233,31 @@ class CardTests(unittest.TestCase):
         document.update(doc_date=AS_OF, verification={"captured_at": stamp})
         verified.write_text(json.dumps(document))
 
-        class HistoryStore(Store):
-            def rows(self, dataset, code, start, end, *, as_of):
-                return [row for row in series[dataset] if row["code"] == code
-                        and start <= row["date"] <= end and row["available_at"] <= as_of]
+        self.market.mkdir(mode=0o700)
+        (self.market / "industry").mkdir()
+        (self.market / "industry" / "9991.json").write_text(json.dumps([{
+            "date": AS_OF, "industry": "測試", "index_code": "IND_X", "source": "fixture", "market": "twse"}]))
+        coverage = self.market / "coverage" / "official" / "index_tr"
+        coverage.mkdir(parents=True)
+        (coverage / "TAIEX_TR.json").write_text(json.dumps([[benchmark[0]["date"], AS_OF, None]]))
+        for session in benchmark[-4:-1]:
+            series["daytrade"].append(market_row("daytrade", session["date"], daytrade_ratio=10))
+        for dataset, rows in series.items():
+            files = {}
+            for record in rows:
+                path = self.market / "rows" / dataset / record["code"] / (record["date"][:4] + ".jsonl")
+                files.setdefault(path, []).append(jsjson.canonical(record))
+            for path, lines in files.items():
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("\n".join(lines) + "\n")
 
-        def invoke(command, *options):
+        def invoke(command, *options, expected=0):
             output = io.StringIO()
             with contextlib.redirect_stdout(output):
                 status = rk.main(["--home", str(self.home), command, "9991", "--as-of", AS_OF,
                                   "--market-dir", str(self.market), "--offline", *options],
-                                 pins_path=None, market_store_factory=HistoryStore)
-            self.assertEqual(status, 0, output.getvalue()[:500])
+                                 pins_path=None)
+            self.assertEqual(status, expected, output.getvalue()[:500])
             self.assertFalse(any(word in output.getvalue() for word in BANNED))
             return output.getvalue()
 
@@ -250,6 +271,8 @@ class CardTests(unittest.TestCase):
         self.assertEqual({ref["volume_scope"] for ref in volume}, {"incl_block", "excl_block", "unknown"})
         self.assertEqual(sum(ref["volume_scope"] == "unknown" for ref in volume), 2)
         self.assertTrue(all("volume_scope" not in ref for ref in short["short.inst_streak"]["inputs"]))
+        self.assertEqual(short["short.daytrade_pct"]["gap_counts"], {
+            "awaiting_final": 0, "source_missing": 0, "not_fetched": 0})
         self.assertIn("不含鉅額", card.metric_line(short["short.volume_ratio"]))
         self.assertNotIn("不含鉅額", card.metric_line(short["short.daytrade_pct"]))
         atr = next(item for item in result["body"]["sections"]["swing"] if item["id"] == "swing.atr_14d")
@@ -262,6 +285,17 @@ class CardTests(unittest.TestCase):
         table = json.loads(invoke("scan", "--sort", "medium.pb_pctile_5y", "--json"))
         self.assertIn("medium.pb_pctile_5y", table["columns"])
         self.assertEqual(table["rows"][0]["card_sha256"], result["card_sha256"])
+        source = self.market / "rows" / "price" / "9991" / (AS_OF[:4] + ".jsonl")
+        future = dict(series["price"][-1], revision=1, available_at="2025-02-01T00:00:00+08:00",
+                      values={"volume": "90000"})
+        with source.open("a") as stream:
+            stream.write(jsjson.canonical(future) + "\n")
+        self.assertEqual(result["body"], json.loads(invoke("card", "--json"))["body"])
+        path = self.market / "rows" / "daytrade" / "9991" / (AS_OF[:4] + ".jsonl")
+        path.write_text(jsjson.canonical(series["daytrade"][0]) + "\n")
+        partial = json.loads(invoke("card", "--json", expected=3))
+        self.assertIn({"dataset": "daytrade", "reason": "not_fetched", "count": 3}, partial["body"]["missing"])
+        self.assertIn("當沖：未抓 3 日", invoke("card", expected=3))
 
     def test_scan_order_file_sort_missing_last_and_sha(self):
         listing = self.root / "list.txt"
@@ -295,6 +329,17 @@ class CardTests(unittest.TestCase):
         status, raw = self.cli("scan", "9991,9992", "--json")
         self.assertEqual(status, 42)
         self.assertEqual(json.loads(raw)["rows"][0]["missing"], [])
+
+    def test_daytrade_coverage_separates_pending_from_missing(self):
+        self.store.gap_counts = {"awaiting_final": 2, "source_missing": 1, "not_fetched": 3}
+        status, raw = self.cli("card", "9991", "--json")
+        self.assertEqual(status, 3)
+        body = json.loads(raw)["body"]
+        self.assertEqual(body["missing"], [{"dataset": "daytrade", "reason": "not_fetched", "count": 3},
+                                           {"dataset": "daytrade", "reason": "source_missing", "count": 1}])
+        self.assertIn("當沖：尚未定案 2 日、來源沒有 1 日、未抓 3 日", self.cli("card", "9991")[1])
+        self.store.gap_counts.update(source_missing=0, not_fetched=0)
+        self.assertEqual(self.cli("card", "9991", "--json")[0], 0)
 
     def test_private_destination(self):
         for kind in ("git", "symlink", "nested_git"):
