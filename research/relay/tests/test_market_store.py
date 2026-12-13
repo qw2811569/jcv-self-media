@@ -184,6 +184,20 @@ except RelayError as err:
         times = [float(v) for v in (self.root / "times").read_text().splitlines()]
         self.assertGreaterEqual(times[1] - times[0], 0.14)
 
+    def test_first_source_error_stops_before_other_requests(self):
+        calls = []
+        def unauthorized(req):
+            calls.append(req.kind)
+            return 401, b""
+        def unexpected(req):
+            self.fail("unexpected second request")
+        store = MarketStore(self.market, finmind_env_file="injected", ledger_dir=self.ledger,
+                            transports={"finmind": unauthorized, "twse": unexpected}, now_fn=lambda: CLOCK)
+        with self.assertRaisesRegex(RelayError, "market_source_error.*401"):
+            store.rows("price", CODE, DAY, DAY, as_of=DAY)
+        self.assertEqual(calls, ["finmind"])
+        self.assertEqual(sum(store.client.counts.values()), 1)
+
     def test_no_credentials_and_offline_behavior(self):
         store = MarketStore(self.market, ledger_dir=self.ledger, now_fn=lambda: CLOCK)
         with self.assertRaisesRegex(RelayError, "finmind_token_missing"):

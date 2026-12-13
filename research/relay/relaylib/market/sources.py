@@ -132,8 +132,10 @@ class Client:
             if status in (403, 429) or fetch.detect_security_block(raw[:16384]):
                 slot["mark_blocked"]("source_blocked", req.endpoint, self.now().isoformat())
                 raise RelayError("market_source_blocked")
-            if status != 200 or len(raw) > 32 * 1024 * 1024:
-                raise RelayError("market_source_error")
+            if status != 200:
+                raise RelayError("market_source_error", "{} HTTP {}".format(req.endpoint, status))
+            if len(raw) > 32 * 1024 * 1024:
+                raise RelayError("market_source_error", req.endpoint + ": response_too_large")
             if req.kind != "tdcc":
                 try:
                     body = json.loads(raw)

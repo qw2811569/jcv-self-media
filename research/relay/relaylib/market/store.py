@@ -229,7 +229,6 @@ class MarketStore:
                 if not plans:
                     if dataset in ("fin_q", "industry_index"):
                         self.no_sources.add((dataset, code))
-                has_error = False
                 new_batch = None
                 try:
                     for req in plans:
@@ -258,19 +257,17 @@ class MarketStore:
                             if dataset == "price_adj":
                                 new_batch = {"start": lo, "end": hi, "raw_sha256": meta["raw_sha256"]}
                         except (ValueError, UnicodeError, KeyError, TypeError, csv.Error):
-                            has_error = True
+                            self.errors.add((dataset, code))
+                            raise RelayError("market_source_error", req.endpoint + ": invalid_response") from None
                         except RelayError as exc:
-                            if exc.code != "market_source_error":
-                                raise
-                            has_error = True
+                            if exc.code == "market_source_error":
+                                self.errors.add((dataset, code))
+                            raise
                 finally:
                     self._merge(dataset, code, observations)
                 if new_batch and new_batch not in batches:
                     batches.append(new_batch)
                     save(batch_path, packed(batches))
-                if has_error:
-                    self.errors.add((dataset, code))
-                    raise RelayError("market_source_error")
                 if not plans:
                     continue
                 mature = sources.cache_through(dataset, lo, hi, min(limit, now) if daily else now, observations)
@@ -435,7 +432,7 @@ def fetch_company(store, code, end, days, as_of):
     if industry:
         targets.append(("industry_index", industry["index_code"]))
     else:
-        result["missing"]["industry_index"] = "no_source"
+        result["missing"]["industry_index"] = "not_fetched"
     for dataset, symbol in targets:
         key = symbol if dataset == "index_tr" else dataset
         try:
@@ -444,9 +441,9 @@ def fetch_company(store, code, end, days, as_of):
             if not rows:
                 result["missing"][key] = "not_fetched"
         except RelayError as exc:
-            if exc.code not in ("finmind_token_missing", "market_source_error"):
+            if exc.code != "finmind_token_missing":
                 raise
-            result["missing"][key] = "not_fetched" if exc.code == "finmind_token_missing" else exc.code
+            result["missing"][key] = "not_fetched"
     result["crosscheck_differences"] = store.differences
     result["requests"] = dict(store.client.counts)
     store._receipt("fetch", dict(result, code=code, as_of=as_of))
