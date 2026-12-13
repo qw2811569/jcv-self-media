@@ -60,3 +60,84 @@ class EvidenceTests(unittest.TestCase):
                 scan = path.parent / "scan.json"
                 self.assertEqual(scan.stat().st_mode & 0o777, 0o600)
                 self.assertEqual(hashlib.sha256(scan.read_bytes()).hexdigest(), manifest["scan_sha256"])
+
+    def test_conflicting_snapshot_keeps_every_original_byte(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            candidates = root / "list"
+            candidates.write_text("9991\n")
+            argv = ["--home", str(root / "home"), "evidence", "--candidates", str(candidates),
+                    "--as-of", "2026-10-08", "--market-dir", str(root / "market"), "--json"]
+            def collect():
+                out = io.StringIO()
+                with contextlib.redirect_stdout(out):
+                    status = rk.main(argv, pins_path=None)
+                return status, out.getvalue()
+            self.assertEqual(collect()[0], 3)
+            folder = root / "market/cards/2026-10-08"
+            original = {p.name: p.read_bytes() for p in folder.glob("*.json")}
+            candidates.write_text("9992\n9991\n")
+            status, raw = collect()
+            self.assertEqual(status, 2)
+            self.assertIn("market_evidence_snapshot_conflict", raw)
+            self.assertEqual(original, {p.name: p.read_bytes() for p in folder.glob("*.json")})
+            # Existing card changed while the existing scan is byte-identical.
+            path = folder / "9991.json"
+            old = json.loads(original[path.name])
+            old["body"]["name"] = "合成變更"
+            path.write_text(json.dumps(old))
+            candidates.write_text("9991\n")
+            changed = path.read_bytes()
+            status, raw = collect()
+            self.assertEqual(status, 2)
+            self.assertIn("market_evidence_snapshot_conflict", raw)
+            self.assertEqual(changed, path.read_bytes())
+
+    def test_tool_commit_rejects_untracked_or_dirty_installation(self):
+        from relaylib.common import RelayError
+        from relaylib.market import evidence
+        import subprocess
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            relay = root / "research/relay"
+            module = relay / "relaylib/market/evidence.py"
+            module.parent.mkdir(parents=True)
+            module.write_text("# synthetic\n")
+            (relay / "rk.py").write_text("# synthetic\n")
+            def git(*args):
+                return subprocess.check_output(["git", "-C", str(root), *args], text=True).strip()
+            git("init", "-q")
+            with patch.object(evidence, "__file__", str(module)):
+                with self.assertRaises(RelayError):
+                    evidence.tool_commit()
+                git("add", "research")
+                git("-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid",
+                    "commit", "-qm", "Synthetic program")
+                self.assertEqual(evidence.tool_commit(), git("rev-parse", "HEAD"))
+                module.write_text("# changed\n")
+                with self.assertRaises(RelayError):
+                    evidence.tool_commit()
+
+    def test_duplicate_candidates_and_changed_cache(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            path = root / "candidates"
+            path.write_text("9991\n9991\n")
+            argv = ["--home", str(root / "home"), "evidence", "--candidates", str(path), "--as-of",
+                    "2026-10-08", "--market-dir", str(root / "market"), "--json"]
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                self.assertEqual(rk.main(argv, pins_path=None), 2)
+                self.assertIn("invalid_candidate_code", out.getvalue())
+            path.write_text("9991\n")
+            run_card = card.run
+            def change_scan(args, **kwargs):
+                raw, status = run_card(args, **kwargs)
+                if args.command == "scan":
+                    table = json.loads(raw)
+                    table["rows"][0]["card_sha256"] = "f" * 64
+                    raw = json.dumps(table)
+                return raw, status
+            with patch.object(card, "run", side_effect=change_scan), contextlib.redirect_stdout(io.StringIO()) as out:
+                self.assertEqual(rk.main(argv, pins_path=None), 2)
+                self.assertIn("market_cache_changed", out.getvalue())
+            self.assertFalse((root / "market/cards/2026-10-08/9991.json").exists())

@@ -201,6 +201,10 @@ class IngestMapTests(unittest.TestCase):
         args = ["--source-commit", head, "--source-repo", str(repo)]
         self.rejected("source_ref", *args)
         git("update-ref", "refs/remotes/origin/main", head)
+        self.rejected("source_ref", *args)
+        git("remote", "add", "origin", "https://example.invalid/private/jcv-courses.git")
+        self.rejected("source_ref", *args)
+        git("remote", "set-url", "origin", "https://github.com/qw2811569/jcv-courses.git")
         status, output = self.cli(*args)
         self.assertEqual(status, 0, output)
         self.assertEqual(self.rows()[0]["source_ref"]["git_object"]["commit"], head)
@@ -208,3 +212,18 @@ class IngestMapTests(unittest.TestCase):
         self.write_signed()
         status, output = self.cli(*args)
         self.assertEqual(status, 3, output)
+        self.assertIn("source_ref", output)
+
+    def test_invalid_card_status_gaps_and_missing_representative(self):
+        row = self.manifest["cards"][0]
+        for key, bad in (("missing_datasets", []), ("exit_code", True)):
+            original = row[key]
+            row[key] = bad
+            self.bundle["evidenceList"]["sha256"] = save(self.manifest_path, self.manifest)
+            self.write_signed()
+            self.rejected(key)
+            row[key] = original
+        self.bundle["evidenceList"]["sha256"] = save(self.manifest_path, self.manifest)
+        del self.direction["representative"]["code"]
+        self.write_signed()
+        self.rejected("representative.code")

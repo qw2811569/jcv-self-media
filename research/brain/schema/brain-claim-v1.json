@@ -76,6 +76,16 @@
             "null"
           ]
         },
+        "git_object": {
+          "type": "object",
+          "required": ["kind", "repo", "commit", "path"],
+          "properties": {
+            "kind": {"const": "git_object"},
+            "repo": {"type": "string", "minLength": 1},
+            "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+            "path": {"type": "string", "minLength": 1}
+          }
+        },
         "publication_flags": {
           "type": "array",
           "items": {"type": ["object", "string"], "minProperties": 1}
@@ -138,6 +148,19 @@
         }
       ]
     },
+    "evidence": {
+      "type": "object",
+      "required": ["horizon", "card_sha256", "evidence_list_sha256", "exit_code", "missing_datasets"],
+      "properties": {
+        "horizon": {"enum": ["short", "swing", "medium"]},
+        "card_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "evidence_list_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "exit_code": {"enum": [0, 3, 42, 43]},
+        "missing_datasets": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "approval": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$"},
+    "dry_run": {"type": "boolean"},
     "text_sha256": {
       "type": "string",
       "pattern": "^[a-f0-9]{64}$"

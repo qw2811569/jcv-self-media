@@ -61,3 +61,4 @@ npm run test:research-brain
 開獎 ID 固定以 `EP<集>-<call_id>` 為根。歷史匯入的更正依序加 `-i2`、`-i3`，新算從 `-c1` 起，每次更正連向同來源的上一版。兩種來源都保留，查現行列時優先採最新的 computed。
 
 未簽核的地圖判斷包匯入 staging 時，`brain.py claims ingest-map` 必須帶 `--allow-dry-run`，且 `--data-dir` 下已有管理者建立的空白一般檔案 `.staging`。
+正式簽核後請匯入正式主張帳。staging 保留試跑原列。將 `rk evidence --json` 的清單重導至私有檔案前，先設 `umask 077`。

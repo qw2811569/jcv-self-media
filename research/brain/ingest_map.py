@@ -198,6 +198,12 @@ def git_source(args, bundle_id, raw):
     repo, commit = args.source_repo, args.source_commit
     if not repo or not commit or not re.fullmatch("[0-9a-f]{40}", commit):
         raise ValueError("source_ref")
+    origin = claims.git(repo, "remote", "get-url", "origin", check=False)
+    url = origin.stdout.decode().strip().removesuffix(".git")
+    if origin.returncode or url not in ("https://github.com/qw2811569/jcv-courses",
+                                        "git@github.com:qw2811569/jcv-courses",
+                                        "ssh://git@github.com/qw2811569/jcv-courses"):
+        raise ValueError("source_ref")
     # Use already-fetched tracking refs; ingestion is offline.
     remote = claims.git(repo, "for-each-ref", "--format=%(refname)", "--contains", commit,
                         "refs/remotes/origin").stdout
@@ -242,6 +248,10 @@ def judgment_source(args, bundle, raw, as_of):
     if args.source_commit or args.source_repo:
         git_ref, clock = git_source(args, bundle["bundleId"], raw)
         source["git_object"] = git_ref
+        if args.approval and args.approval.absolute().is_relative_to(args.source_repo.resolve()):
+            relative = args.approval.resolve().relative_to(args.source_repo.resolve()).as_posix()
+            if claims.sha256(claims.git_blob(args.source_repo, git_ref["commit"], relative)) != approval:
+                raise ValueError("approval")
         times.append((clock, "git_commit", git_ref["commit"]))
     if args.written_at and not any(claims.window_start(args.written_at) == claims.window_start(value)
                                    for value, _, _ in times):
