@@ -6,6 +6,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+import hypotheses
 from checks import audit
 from import_step1 import build_import, by_key
 from storage import (
@@ -55,15 +56,6 @@ def merge_import(records, strategies, settlements):
     return new_strategies, new_settlements
 
 
-def append_rows(path, rows):
-    if not rows:
-        return
-    existing = path.read_bytes() if path.exists() else b""
-    if existing and not existing.endswith(b"\n"):
-        existing += b"\n"
-    atomic_write(path, existing + b"".join(json_bytes(row) for row in rows))
-
-
 def finish(root, action, errors, details, integrity=None):
     payload = {"ok": not errors, "errors": errors, **details}
     if not errors:
@@ -81,10 +73,17 @@ def finish(root, action, errors, details, integrity=None):
 
 def run(args):
     with lock_data(args.data_dir, create=args.action == "import-step1") as root:
+        if args.action == "hyp":
+            try:
+                return hypotheses.run(root, args)
+            except (ValueError, TypeError, KeyError, AttributeError) as exc:
+                print(f"hyp: {exc}", file=sys.stderr)
+                return 3
         details = {}
         try:
-            records = read_records(root)
             prior = prior_report(root)
+            hypotheses.recover_registration(root, prior)
+            records = read_records(root)
             details = {
                 key: prior[key] for key in (
                     "sources", "conflicts", "source_gaps", "step1_contract_checks",
@@ -95,10 +94,15 @@ def run(args):
                 strategies, settlements, details = build_import(
                     args.step1, args.sources, args.podcast_repo, current_program(),
                 )
+                for strategy in strategies:
+                    hypotheses.apply_protection(strategy, records["protected_items"])
                 new_strategies, new_settlements = merge_import(records, strategies, settlements)
+            details.update(hypotheses.correction_details(root))
             errors, summary, integrity = audit(records, prior.get("integrity"))
             if not any(records.values()):
                 errors.append("no private strategy-brain records found")
+            if integrity is not None and "reconciliation_log" in prior.get("integrity", {}):
+                integrity["reconciliation_log"] = prior["integrity"]["reconciliation_log"]
             details.update(summary)
             if args.action == "import-step1" and not errors:
                 parent = child(root, "strategies", directory=True)
@@ -106,7 +110,7 @@ def run(args):
                 for row in new_strategies:
                     path = child(parent, f"{row['strategy_id']}.json")
                     atomic_write(path, json_bytes(row))
-                append_rows(child(root, "settlements.jsonl"), new_settlements)
+                hypotheses.append_rows(child(root, "settlements.jsonl"), new_settlements)
                 details["added"] = {"strategies": len(new_strategies), "settlements": len(new_settlements)}
         except (BrainError, ValueError, OSError, KeyError, TypeError) as exc:
             errors = [str(exc)]
@@ -134,6 +138,7 @@ def main():
     ingest.add_argument("--source-commit")
     ingest.add_argument("--market-dir", type=Path, help="private root containing the evidence card paths")
     ingest.add_argument("--allow-dry-run", action="store_true")
+    hypotheses.add_cli(actions)
     args = parser.parse_args()
     if args.action == "claims":
         from ingest_map import run_ingest

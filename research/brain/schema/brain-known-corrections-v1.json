@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:jcv:brain-known-corrections:v1",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["subject", "note"],
+    "additionalProperties": false,
+    "properties": {
+      "subject": {"type": "string", "pattern": "\\S"},
+      "note": {"type": "string", "pattern": "\\S"}
+    }
+  }
+}
