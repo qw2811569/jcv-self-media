@@ -108,6 +108,12 @@ def build_parser() -> argparse.ArgumentParser:
         if command == "scan":
             market.add_argument("--sort", metavar="指標ID", help="依此指標數字由大到小排列")
 
+    evidence = sub.add_parser("evidence", help="從離線快取產生候選清單的證據")
+    evidence.add_argument("--candidates", type=Path, required=True)
+    evidence.add_argument("--as-of", required=True)
+    evidence.add_argument("--market-dir")
+    evidence.add_argument("--json", action="store_true", default=argparse.SUPPRESS)
+
     return top
 
 
@@ -168,11 +174,12 @@ def main(
                     print(label, store.packed(value))
             return code
 
-        if args.command in ("card", "scan"):
-            from relaylib.market import card
-            rendered, status = card.run(args, pins_path=pins_path, store_factory=market_factory,
-                                        compute=market_compute, clock=market_clock,
-                                        indicator_datasets=market_indicator_datasets, ledger_dir=ledger_dir)
+        if args.command in ("card", "scan", "evidence"):
+            from relaylib.market import card, evidence
+            run = evidence.run if args.command == "evidence" else card.run
+            rendered, status = run(args, pins_path=pins_path, store_factory=market_factory,
+                                   compute=market_compute, clock=market_clock,
+                                   indicator_datasets=market_indicator_datasets, ledger_dir=ledger_dir)
             print(rendered, end="")
             return status
 
@@ -290,7 +297,7 @@ def main(
             return toolbox.EXIT_NEEDS_HUMAN if res["summary"]["failed"] else toolbox.EXIT_OK
 
     except RelayError as error:
-        if args.command in ("card", "scan") and card.BANNED.search(
+        if args.command in ("card", "scan", "evidence") and card.BANNED.search(
                 jsjson.canonical([error.detail, getattr(error, "candidates", None)])):
             error = RelayError(error.code)
         if args.json and args.command != "check":

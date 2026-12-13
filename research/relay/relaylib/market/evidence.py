@@ -1,0 +1,69 @@
+"""Collect one reproducible manifest using the offline card and scan commands."""
+
+from argparse import Namespace
+import os
+from pathlib import Path
+import re
+import subprocess
+
+from .. import jsjson, toolbox
+from ..common import RelayError, TW_CODE, locked, sha256, write_atomic
+from . import card
+from .store import safe_path
+
+
+def candidate_codes(path):
+    codes = []
+    for line in safe_path(path).read_text(encoding="utf-8-sig").splitlines():
+        if not line.strip():
+            continue
+        code = re.split(r"[\s,]+", line.strip(), maxsplit=1)[0]
+        if not TW_CODE.fullmatch(code) or code in codes:
+            raise RelayError("invalid_candidate_code")
+        codes.append(code)
+    if not codes:
+        raise RelayError("market_scan_empty")
+    return codes
+
+
+def tool_commit():
+    directory = Path(__file__).resolve().parent
+    result = subprocess.run(["git", "-C", str(directory), "rev-parse", "HEAD"],
+                            capture_output=True, text=True,
+                            env={k: v for k, v in os.environ.items() if not k.startswith("GIT_")})
+    return result.stdout.strip() if result.returncode == 0 else "unknown"
+
+
+def run(args, **dependencies):
+    codes = candidate_codes(args.candidates)
+    as_of = card.cutoff_time(args.as_of).isoformat()
+    root = card.private_folder(args.market_dir or os.environ.get("RK_MARKET_DIR")
+                               or toolbox.resolve_rk_home(args.home) / "market")
+    folder = card.private_folder(card.private_folder(root / "cards") / as_of)
+    options = dict(home=args.home, market_dir=root, as_of=as_of, offline=True, json=True, sort=None)
+    entries = []
+    snapshots = []
+    for code in codes:
+        raw, status = card.run(Namespace(command="card", company=code, **options), **dependencies)
+        document = jsjson.loads(raw)
+        body = document["body"]
+        path = folder / (code + ".json")
+        snapshots.append((path, raw))
+        entries.append({"code": code, "card_sha256": document["card_sha256"], "path": str(path),
+                        "exit_code": status, "missing_datasets": sorted({g["dataset"] for g in body["missing"]})})
+
+    # A comma also disambiguates a single code from scan's candidate-file option.
+    scan, status = card.run(Namespace(command="scan", company=",".join(codes) + ",", **options), **dependencies)
+    if [(r["code"], r["card_sha256"]) for r in jsjson.loads(scan)["rows"]] != [
+            (r["code"], r["card_sha256"]) for r in entries]:
+        raise RelayError("market_cache_changed")
+    manifest = {"schema": "rk-evidence/v1", "as_of": as_of, "tool_commit": tool_commit(),
+                "cards": entries, "scan_sha256": sha256(scan)}
+    rendered = jsjson.pretty(manifest)
+    if card.BANNED.search(rendered):
+        raise RelayError("market_evidence_source_word")
+    with locked(folder, "evidence"):
+        for path, raw in snapshots:
+            write_atomic(path, raw)
+        write_atomic(folder / "scan.json", scan)
+    return rendered, status

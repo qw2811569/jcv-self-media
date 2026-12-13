@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Offline market evidence manifest",
+  "type": "object",
+  "required": ["schema", "as_of", "tool_commit", "cards", "scan_sha256"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "rk-evidence/v1"},
+    "as_of": {"type": "string", "format": "date-time"},
+    "tool_commit": {"type": "string", "pattern": "^([a-f0-9]{40}|unknown)$"},
+    "scan_sha256": {"$ref": "#/$defs/sha"},
+    "cards": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["code", "card_sha256", "path", "exit_code", "missing_datasets"],
+        "additionalProperties": false,
+        "properties": {
+          "code": {"type": "string", "pattern": "^[0-9]{4,6}[A-Z]?$"},
+          "card_sha256": {"$ref": "#/$defs/sha"},
+          "path": {"type": "string", "minLength": 1},
+          "exit_code": {"enum": [0, 3, 42, 43]},
+          "missing_datasets": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}
+        }
+      }
+    }
+  },
+  "$defs": {"sha": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}
+}
