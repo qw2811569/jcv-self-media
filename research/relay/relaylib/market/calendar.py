@@ -69,7 +69,7 @@ def dates(start, end):
         yield (first + dt.timedelta(days=offset)).isoformat()
 
 
-def periods(dataset, start, end, sessions, as_of):
+def periods(dataset, start, end, sessions, as_of, market=None):
     if dataset == "tdcc":
         # TDCC uses the last trading day of a week, including short weeks.
         groups = {}
@@ -86,7 +86,12 @@ def periods(dataset, start, end, sessions, as_of):
                 candidates.append(value)
     else:
         candidates = sessions
-    return [date for date in candidates if cutoff(available_at(dataset, date)) <= as_of]
+    result = []
+    for date in candidates:
+        release = available_at(dataset, date, market=market, sessions=sessions)
+        if start <= date <= end and release and cutoff(release) <= as_of:
+            result.append(date)
+    return result
 
 
 def sessions(store, start, end, *, as_of):

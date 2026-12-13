@@ -121,6 +121,7 @@ class MarketTest(unittest.TestCase):
         close[0] = "12"
         clock[0] += dt.timedelta(days=1)
         updated, = store.rows("price", CODE, DAY, DAY, as_of=clock[0].isoformat())
+        self.assertEqual(updated["available_at"], updated["source"]["fetched_at"])
         self.assertEqual((updated["revision"], updated["values"]["close"]), (1, "12"))
         self.assertEqual(store.rows("price", CODE, DAY, DAY, as_of=DAY), [row])
         self.assertEqual(len(store._history("price", CODE, DAY, DAY)), 2)
@@ -157,26 +158,27 @@ class MarketTest(unittest.TestCase):
         self.assertEqual(invoke(store, "status")[0], 0)
 
     def test_shared_ledger_across_processes(self):
-        # Two fresh interpreters contend for the same single remaining source slot.
+        # Three interpreters contend for two source slots.
         # The transport appends its monotonic timestamp, without any network access.
         code = """
 import sys,time
 from pathlib import Path
 sys.path.insert(0,sys.argv[1])
 from relaylib.market import sources
-from relaylib.common import taipei_now, RelayError
+from relaylib.common import RelayError
+from datetime import datetime
+clock=lambda: datetime.fromisoformat('2026-09-16T19:00:00+08:00')
 root=Path(sys.argv[2])
 def transport(req):
     with (root/'times').open('a') as out:
         out.write(str(time.monotonic())+chr(10))
     return 200, b'{"data":[],"status":200}'
 sources.LIMITS['finmind']=(2,0.15)
-client=sources.Client('injected',{'finmind':transport},root/'shared',taipei_now)
+client=sources.Client('injected',{'finmind':transport},root/'shared',clock)
 try: client.get(sources.finmind('TaiwanStockPrice','9991','2026-09-15','2026-09-15',''))
 except RelayError as err:
     sys.exit(43 if err.code=='market_daily_cap' else 2)
 """
-        code = code.replace("root/'shared',taipei_now", "root/'shared',lambda: __import__('datetime').datetime.fromisoformat('2026-09-16T19:00:00+08:00')")
         children = [subprocess.Popen([sys.executable, "-c", code, str(RELAY), str(self.root)]) for _ in range(3)]
         self.assertEqual(sorted(p.wait() for p in children), [0, 0, 43])
         times = [float(v) for v in (self.root / "times").read_text().splitlines()]
@@ -189,6 +191,121 @@ except RelayError as err:
         self.assertEqual(sum(store.client.counts.values()), 0)
         self.assertEqual(self.store.rows("price_adj", CODE, DAY, DAY, as_of=DAY), [])
         self.assertEqual(self.store.coverage("price_adj", CODE, DAY, DAY, as_of=DAY)["reason"], "not_fetched")
+
+    def test_sources_parse_daily_monthly_weekly_and_quarterly_tables(self):
+        def source_rows(ds, kind, endpoint, data, code=CODE):
+            request = sources.Request(kind, endpoint, "", {}, DAY)
+            raw = json.dumps(data, ensure_ascii=False).encode()
+            return list(sources.records(request, raw, ds, code))
+        def fm(ds, fields):
+            row, = source_rows(ds, "finmind", sources.FM[ds], {"data": [
+                dict({"stock_id": CODE, "date": DAY}, **fields)]})
+            return row[1]
+        def table(ds, keys, cells, code=CODE, kind="twse"):
+            doc = {"stat": "ok", "date": DAY.replace("-", ""), "tables": [{"fields": keys, "data": [cells]}]}
+            row, = source_rows(ds, kind, "fixture", doc, code)
+            return row[1]
+        p = table("price", ["日 期", "成交張數", "成交仟元", "收盤"], ["115/9/15", "2", "3", "5"], kind="tpex")
+        self.assertEqual((p["volume"], p["turnover"], p["close"]), ("2000", "3000", "5"))
+        self.assertEqual(fm("price_adj", {"open": 3, "max": 4, "min": 1, "close": 2})["high"], "4")
+        self.assertEqual(table("index_tr", ["日　期", "發行量加權股價報酬指數"], ["115/9/15", "1,234.00"], "TAIEX_TR"), {"close": "1234"})
+        self.assertEqual(table("industry_index", ["類股名稱", "收市"], ["半導體業", "10"],
+                               sources.industry_code("tpex", "半導體業"), kind="tpex"), {"close": "10"})
+        self.assertEqual(table("inst", ["證券代號", "投信買賣超股數"], [CODE, "-1,200"])["trust_net"], "-1.2")
+        self.assertEqual(fm("margin", {"MarginPurchaseTodayBalance": 7, "MarginPurchaseYesterdayBalance": 2})["margin_change"], "5")
+        self.assertEqual(table("sbl", ["代號", "當日賣出", "當日餘額"], [CODE, "1,500", "2,000"]),
+                         {"sbl_sell": "1.5", "sbl_balance": "2"})
+        self.assertEqual(fm("sbl", {"SBLShortSalesCurrentDayBalance": 102}), {"sbl_sell": None, "sbl_balance": None})
+        self.assertEqual(table("daytrade", ["證券代號", "當日沖銷交易成交股數"], [CODE, "200"])["daytrade_volume"], "200")
+        self.assertEqual(fm("foreign_hold", {"ForeignInvestmentSharesRatio": 5})["foreign_ratio"], "5")
+        self.assertEqual(fm("valuation", {"PER": -3, "PBR": 2}), {"pe": None, "pb": "2", "dividend_yield": None})
+        holdings = [{"stock_id": CODE, "date": DAY, "HoldingSharesLevel": str(i), "people": 2, "percent": 1}
+                    for i in range(1, 16)]
+        h, = source_rows("tdcc", "finmind", "fixture", {"data": holdings})
+        self.assertEqual(h[1], {"holders_total": "30", "small50_ratio": "8", "big400_ratio": "4", "big1000_ratio": "1"})
+        rev, = source_rows("revenue", "finmind", "fixture", {"data": [
+            {"stock_id": CODE, "date": "2026-09-01", "revenue_year": 2026, "revenue_month": 8, "revenue": 8}]})
+        self.assertEqual((rev[0], rev[1]["revenue"]), ("2026-08-01", "8"))
+        q, = source_rows("fin_q", "finmind", "fixture", {"data": [
+            {"stock_id": CODE, "date": "2026-06-30", "type": k, "value": v}
+            for k, v in (("EPS", 5), ("Revenue", 200), ("GrossProfit", 60))]})
+        self.assertEqual(q[1], {"eps": "5", "revenue": "200", "gross_profit": "60", "gross_margin": "30"})
+
+    def test_market_directory_order_and_plain_text_output(self):
+        from unittest.mock import patch
+        fallback = self.root / "home"
+        explicit = self.root / "explicit"
+        with patch.dict(os.environ, RK_HOME=str(fallback), RK_MARKET_DIR=str(self.market)):
+            self.assertEqual(MarketStore(None).root, self.market)
+            self.assertEqual(MarketStore(explicit).root, explicit)
+            del os.environ["RK_MARKET_DIR"]
+            self.assertEqual(MarketStore(None).root, fallback / "market")
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(rk.main(["market", "status", "--market-dir", str(self.market)],
+                                     pins_path=None, ledger_dir=self.ledger), 0)
+        for word in ("買進", "賣出", "推薦", "建議", "加碼", "減碼", "目標價", "進場", "出場", "停損", "停利"):
+            self.assertNotIn(word, out.getvalue())
+
+    def test_final_tpex_daily_from_store(self):
+        from unittest.mock import patch
+        sessions = [PREV, DAY, "2026-09-18"]
+        def response(req):
+            if req.endpoint == "MFI94U":
+                data = {"stat": "OK", "fields": ["日期", "發行量加權股價報酬指數"],
+                        "data": [[d, "25"] for d in sessions]}
+            elif req.endpoint == "stat":
+                self.assertEqual(req.date, PREV)
+                return 200, (RELAY / "tests/fixtures/market/tpex-intraday.json").read_bytes()
+            else:
+                self.fail(req.endpoint)
+            return 200, json.dumps(data).encode()
+        clock = dt.datetime(2026, 9, 18, 22, tzinfo=TAIPEI)
+        online = MarketStore(self.market, ledger_dir=self.ledger, now_fn=lambda: clock,
+                             transports={"twse": response, "tpex": response})
+        online.market_hint[CODE] = "tpex"
+        with patch.dict(sources.LIMITS, twse=(100, 0), tpex=(100, 0)):
+            for cutoff in ("2026-09-18T21:29:59+08:00", "2026-09-18T21:30:00+08:00"):
+                rows = online.rows("daytrade", CODE, PREV, DAY, as_of=cutoff)
+                if "21:29" in cutoff:
+                    self.assertEqual(rows, [])
+                else:
+                    self.assertEqual([(r["date"], r["values"]["daytrade_volume"]) for r in rows], [(PREV, "1200")])
+            coverage = online.coverage("daytrade", CODE, PREV, DAY, as_of=clock.isoformat())
+            self.assertEqual(coverage["expected"], 1)
+            self.assertEqual(coverage["missing_dates"], [])
+
+    def test_no_mixed_adjustment_basis(self):
+        from unittest.mock import patch
+        phase = [1]
+        def source(req):
+            price = 100 if phase[0] == 1 else 50
+            data = [{"stock_id": CODE, "date": d, "close": price} for d in (PREV, DAY)
+                    if req.params["start_date"] <= d <= req.params["end_date"]]
+            return 200, json.dumps({"status": 200, "data": data}).encode()
+        online = MarketStore(self.market, ledger_dir=self.ledger, now_fn=lambda: CLOCK,
+                             finmind_env_file="injected", transports={"finmind": source})
+        with patch.dict(sources.LIMITS, finmind=(300, 0)):
+            row, = online.rows("price_adj", CODE, PREV, PREV, as_of=PREV)
+            self.assertEqual(row["values"]["close"], "100")
+            phase[0] = 2
+            rows = online.rows("price_adj", CODE, PREV, DAY, as_of=CLOCK.isoformat())
+            self.assertEqual([r["values"]["close"] for r in rows], ["50", "50"])
+            self.assertEqual(self.store.rows("price_adj", CODE, PREV, PREV, as_of=PREV), [row])
+            before = self.store.rows("price_adj", CODE, PREV, DAY, as_of=DAY)
+            self.assertLessEqual(len({r["values"]["close"] for r in before}), 1)
+            self.assertEqual(online.client.counts["finmind"], 2)
+            self.assertEqual(online.rows("price_adj", CODE, PREV, DAY, as_of=CLOCK.isoformat()), rows)
+            self.assertEqual(online.client.counts["finmind"], 2)
+
+    def test_unknown_units_remain_missing(self):
+        self.seed("index_tr", "TAIEX_TR", DAY, {"close": "100"})
+        self.seed("sbl", CODE, DAY, {"sbl_sell": None, "sbl_balance": None})
+        path = self.market / "rows" / "sbl" / CODE / (DAY[:4] + ".jsonl")
+        row = json.loads(path.read_bytes())
+        row["source"]["ref"] = "TaiwanDailyShortSaleBalances#sbl_sell=unit_unconfirmed,sbl_balance=unit_unconfirmed"
+        path.write_text(json.dumps(row) + "\n")
+        self.assertEqual(self.store.coverage("sbl", CODE, DAY, DAY, as_of=DAY)["reason"], "unit_unconfirmed")
 
 
 if __name__ == "__main__":

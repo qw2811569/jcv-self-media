@@ -36,16 +36,12 @@ def safe_path(path):
 def private_dir(path):
     path = safe_path(path)
     if not path.exists():
-        private_dir_parent(path.parent)
+        if not path.parent.exists():
+            private_dir(path.parent)
         path.mkdir(mode=0o700, exist_ok=True)
     if not path.is_dir() or path.stat().st_mode & 0o077:
         raise RelayError("market_dir_permissions")
     return path
-
-
-def private_dir_parent(path):
-    if not path.exists():
-        private_dir(path)
 
 
 def load(path, default=None):
@@ -113,6 +109,7 @@ class MarketStore:
         today = self.now().astimezone(TAIPEI).date().isoformat()
         name = "{}-{}-{}.json".format(today, action, digest(raw)[:12])
         save(self.root / "receipts" / name, raw)
+        return name
 
     def _response(self, request):
         # A bulk official response may be reused by many companies. Cache only successful
@@ -121,6 +118,8 @@ class MarketStore:
         pointer = self.root / "requests" / (key + ".json")
         meta = load(pointer)
         if meta:
+            if not re.fullmatch("[0-9a-f]{64}", str(meta.get("raw_sha256", ""))):
+                raise RelayError("market_raw_corrupt")
             raw = safe_path(self.root / "raw" / meta["raw_sha256"]).read_bytes()
             if digest(raw) != meta["raw_sha256"]:
                 raise RelayError("market_raw_corrupt")
@@ -145,35 +144,47 @@ class MarketStore:
             prior = latest.get(date)
             official = next((r for r in candidates if r["source"]["kind"] != "finmind"), None)
             other = next((r for r in candidates if r["source"]["kind"] == "finmind"), None)
-            if prior and prior["source"]["kind"] != "finmind" and not official:
-                official = prior
-            if prior and prior["source"]["kind"] == "finmind" and not other:
-                other = prior
+            old_official, old_other = None, None
+            if prior:
+                if prior["source"]["kind"] == "finmind":
+                    old_other = prior
+                elif " | crosscheck=" in prior["source"]["ref"]:
+                    receipt = prior["source"]["ref"].rsplit(" | crosscheck=", 1)[1]
+                    saved = load(self.root / "receipts" / receipt)
+                    old_official, old_other = saved["observations"]
+                else:
+                    old_official = prior
+            official = official or old_official
+            other = other or old_other
             chosen = official or other
-            if official and other and not any(v is not None for v in official["values"].values()):
-                chosen = other
             row = dict(chosen, revision=0, crosscheck=None)
             if official and other:
-                diff = [key for key, val in official["values"].items()
-                        if val is not None and other["values"].get(key) is not None
-                        and val != other["values"][key]]
-                shared = any(v is not None and other["values"].get(k) is not None
-                             for k, v in official["values"].items())
+                primary, secondary = official["values"], other["values"]
+                shared = sorted(k for k in primary if primary[k] is not None and secondary[k] is not None)
+                diff = [k for k in shared if primary[k] != secondary[k]]
+                supplement = sorted(k for k in primary if primary[k] is None and secondary[k] is not None)
+                row["values"] = dict(primary, **{k: secondary[k] for k in supplement})
                 if shared:
-                    row["crosscheck"] = {"other_kind": "finmind", "equal": not diff,
-                                         "fields_differ": sorted(diff)}
-                if diff:
-                    self.differences += 1
-                    self._receipt("crosscheck", {"dataset": dataset, "code": code, "date": date,
-                                  "official": official["source"], "finmind": other["source"],
-                                  "differences": {k: [official["values"][k], other["values"][k]] for k in diff}})
+                    row["crosscheck"] = {"other_kind": "finmind", "equal": not diff, "fields_differ": diff}
+                if diff or supplement:
+                    evidence = {"dataset": dataset, "code": code, "date": date,
+                                "observations": [official, other], "finmind_fields": supplement,
+                                "differences": {k: [primary[k], secondary[k]] for k in diff}}
+                    if dataset == "price" and official["source"]["kind"] == "tpex":
+                        evidence["official_reporting_units"] = {"volume": "lots", "turnover": "thousand_twd"}
+                    receipt = self._receipt("crosscheck", evidence)
+                    row["source"] = dict(official["source"], ref=official["source"]["ref"] + " | crosscheck=" + receipt)
+                    row["available_at"] = max(official["available_at"], other["available_at"])
+                    self.differences += bool(diff)
             if prior:
                 if prior["values"] == row["values"] and prior["source"]["kind"] == row["source"]["kind"]:
                     if not row["crosscheck"] or prior["crosscheck"] == row["crosscheck"]:
                         continue
                 row["revision"] = prior["revision"] + 1
                 # An observed correction must never rewrite what a past reader could know.
-                row["available_at"] = max(row["available_at"], self.now().astimezone(TAIPEI).isoformat())
+                observed = [r["source"]["fetched_at"] for r in candidates]
+                row["available_at"] = max(calendar.cutoff(t) for t in
+                                          [row["available_at"], prior["available_at"], *observed]).isoformat()
             changes.setdefault(date[:4], []).append(packed(row) + "\n")
         for year, lines in changes.items():
             path = safe_path(self.root / "rows" / dataset / code / (year + ".jsonl"))
@@ -185,23 +196,41 @@ class MarketStore:
         today = now.date().isoformat()
         hint = self.market_hint.get(code)
         sessions = []
-        if dataset == "daytrade" and hint != "twse":
-            calendar_end = min(now.date(), calendar.day(end) + dt.timedelta(days=21))
+        dated_boards = []
+        if dataset == "daytrade":
+            dated_boards = load(self.root / "industry" / (code + ".json"), [])
+        daily = dataset in ("industry_index", "inst", "margin", "sbl", "daytrade", "foreign_hold", "valuation")
+        if daily:
+            calendar_end = min(now.date(), calendar.day(end) + dt.timedelta(days=21)) if dataset == "daytrade" else calendar.day(end)
             sessions = self.sessions(start, calendar_end.isoformat(), as_of=now.isoformat())
         private_dir(self.root)
         with locked(self.root, "market"):
             mode = "paired" if self.client.finmind else "official"
             path = self.root / "coverage" / mode / dataset / (code + ".json")
             history = load(path, [])
-            spans = [(lo, hi) for lo, hi, expires in history if expires is None or expires == today]
-            for lo, hi in gaps(start, end, spans):
+            covered = list(history)
+            if not self.client.finmind:
+                covered.extend(load(self.root / "coverage" / "paired" / dataset / (code + ".json"), []))
+            spans = [(lo, hi) for lo, hi, expires in covered if expires is None or expires == today]
+            missing_ranges = list(gaps(start, end, spans))
+            batch_path = self.root / "batches" / (code + ".json")
+            batches = load(batch_path, []) if dataset == "price_adj" else []
+            if dataset == "price_adj" and self.client.finmind:
+                covered = any(b["start"] <= start and end <= b["end"] for b in batches)
+                missing_ranges = [(start, end)] if missing_ranges or not covered else []
+            for lo, hi in missing_ranges:
                 observations = {}
-                plans = sources.requests_for(dataset, code, lo, hi, hint, self.client.finmind, today, self.home)
+                plans = sources.requests_for(dataset, code, lo, hi, hint, self.client.finmind, today, self.home,
+                                             sessions=sessions, limit=min(now, limit))
                 if not plans and dataset == "price_adj":
+                    if self._history(dataset, code, lo, hi):
+                        continue
                     raise RelayError("finmind_token_missing")
                 if not plans:
-                    self.no_sources.add((dataset, code))
+                    if dataset in ("fin_q", "industry_index"):
+                        self.no_sources.add((dataset, code))
                 has_error = False
+                new_batch = None
                 try:
                     for req in plans:
                         # A fresh publication or revised table must be queried again after
@@ -214,7 +243,10 @@ class MarketStore:
                             for date, fields, announced in sources.records(req, raw, dataset, code):
                                 if not lo <= date <= hi:
                                     continue
-                                market = req.kind if req.kind in ("twse", "tpex") else hint or "tpex"
+                                market = req.kind
+                                if dataset == "daytrade" and req.kind == "finmind":
+                                    dated = [r for r in dated_boards if r["date"] <= date]
+                                    market = max(dated, key=lambda r: (r["date"], r["source"] != "finmind"))["market"] if dated else "tpex"
                                 release = calendar.available_at(dataset, date, announced, market=market, sessions=sessions)
                                 if not release or (dataset == "daytrade" and market == "tpex"
                                                    and calendar.cutoff(release) > now):
@@ -223,6 +255,8 @@ class MarketStore:
                                        "date": date, "available_at": release, "values": fields,
                                        "units": sources.UNITS[dataset], "source": meta}
                                 observations.setdefault(date, []).append(row)
+                            if dataset == "price_adj":
+                                new_batch = {"start": lo, "end": hi, "raw_sha256": meta["raw_sha256"]}
                         except (ValueError, UnicodeError, KeyError, TypeError, csv.Error):
                             has_error = True
                         except RelayError as exc:
@@ -231,12 +265,20 @@ class MarketStore:
                             has_error = True
                 finally:
                     self._merge(dataset, code, observations)
+                if new_batch and new_batch not in batches:
+                    batches.append(new_batch)
+                    save(batch_path, packed(batches))
                 if has_error:
                     self.errors.add((dataset, code))
                     raise RelayError("market_source_error")
                 if not plans:
                     continue
-                mature = sources.cache_through(dataset, lo, hi, now, observations)
+                mature = sources.cache_through(dataset, lo, hi, min(limit, now) if daily else now, observations)
+                if dataset == "daytrade" and hint != "twse":
+                    releases = ((d, calendar.available_at(dataset, d, market="tpex", sessions=sessions))
+                                for d in sessions if lo <= d <= hi)
+                    final = [d for d, release in releases if release and calendar.cutoff(release) <= min(now, limit)]
+                    mature = min(mature, final[-1]) if final else None
                 if not mature or mature < lo:
                     continue
                 if dataset == "industry_index" and self.client.finmind:
@@ -256,15 +298,49 @@ class MarketStore:
         if end < start:
             return []
         if not self.offline:
+            self.errors.discard((dataset, code))
             fetch_end = min(end, self.now().astimezone(TAIPEI).date().isoformat())
             if fetch_end >= start:
-                self._fetch(dataset, code, start, fetch_end, limit)
+                try:
+                    self._fetch(dataset, code, start, fetch_end, limit)
+                except RelayError as exc:
+                    if exc.code in EXIT_CODES or exc.code in ("state_symlink", "market_dir_inside_git", "market_dir_permissions"):
+                        raise
+                    self.errors.add((dataset, code))
+                    raise RelayError("market_source_error") from None
         latest = {}
         for row in self._history(dataset, code, start, end):
             if calendar.cutoff(row["available_at"]) <= limit:
                 if row["revision"] > latest.get(row["date"], {}).get("revision", -1):
                     latest[row["date"]] = row
-        return [latest[key] for key in sorted(latest)]
+        result = [latest[key] for key in sorted(latest)]
+        if dataset == "price_adj" and result:
+            return self._one_adjustment_basis(code, start, end, result)
+        return result
+
+    def _one_adjustment_basis(self, code, start, end, rows):
+        # A split/dividend may change all adjusted prices between two source
+        # responses. Never join two independently rebased histories into a return.
+        batches = load(self.root / "batches" / (code + ".json"), [])
+        if len({row["source"]["raw_sha256"] for row in rows}) == 1:
+            return rows
+        best = []
+        for batch in reversed(batches):
+            if batch["end"] < start or batch["start"] > end:
+                continue
+            sha = batch["raw_sha256"]
+            if not re.fullmatch("[0-9a-f]{64}", sha):
+                raise RelayError("market_raw_corrupt")
+            raw = safe_path(self.root / "raw" / sha).read_bytes()
+            if digest(raw) != sha:
+                raise RelayError("market_raw_corrupt")
+            batch_values = {d: v for d, v, _ in sources.fm_records(raw, "price_adj", code)}
+            eligible = [row for row in rows if row["values"] == batch_values.get(row["date"])]
+            if len(eligible) > len(best):
+                best = eligible
+                if len(best) == len(rows):
+                    break
+        return best
 
     def sessions(self, start, end, *, as_of):
         return calendar.sessions(self, start, end, as_of=as_of)
@@ -278,8 +354,17 @@ class MarketStore:
             rows = [r for r in self._history(dataset, code, start, end)
                     if calendar.cutoff(r["available_at"]) <= calendar.cutoff(as_of)]
         have = {row["date"] for row in rows}
-        sessions = self.sessions(start, end, as_of=as_of)
-        expected = set(calendar.periods(dataset, start, end, sessions, calendar.cutoff(as_of))) | have
+        limit = calendar.cutoff(as_of)
+        hint = self.market_hint.get(code)
+        if dataset == "daytrade" and not hint:
+            classifications = load(self.root / "industry" / (code + ".json"), [])
+            eligible = [r for r in classifications if r["date"] <= limit.date().isoformat()]
+            hint = max(eligible, key=lambda r: r["date"])["market"] if eligible else "tpex"
+        calendar_end = min(calendar.day(end) + dt.timedelta(days=21), limit.date()) if dataset == "daytrade" else calendar.day(end)
+        if calendar_end < calendar.day(start):
+            return {"have": 0, "expected": 0, "missing_dates": [], "reason": "not_fetched"}
+        sessions = self.sessions(start, calendar_end.isoformat(), as_of=as_of)
+        expected = set(calendar.periods(dataset, start, end, sessions, limit, market=hint)) | have
         if dataset not in ("tdcc", "revenue", "fin_q"):
             # Unknown weekdays must not be declared exchange holidays just because
             # this private cache has never fetched that calendar interval.
@@ -288,13 +373,17 @@ class MarketStore:
                 saved = load(self.root / "coverage" / mode / "index_tr/TAIEX_TR.json", [])
                 checked.extend((a, b) for a, b, _ in saved)
             for a, b in gaps(start, min(end, calendar.cutoff(as_of).date().isoformat()), checked):
-                expected.update(d for d in calendar.dates(a, b) if calendar.day(d).weekday() < 5
-                                and calendar.cutoff(calendar.available_at(dataset, d)) <= calendar.cutoff(as_of))
+                for date in calendar.dates(a, b):
+                    release = calendar.available_at(dataset, date, market=hint, sessions=sessions)
+                    if calendar.day(date).weekday() < 5 and release and calendar.cutoff(release) <= limit:
+                        expected.add(date)
         missing = sorted(expected - have)
         reason = None
         if missing or not have:
             reason = "source_error" if (dataset, code) in self.errors else "not_fetched"
-        if any("unit_unconfirmed" in r["source"]["ref"] for r in rows):
+        if (dataset, code) in self.errors:
+            reason = "source_error"
+        elif any("unit_unconfirmed" in r["source"]["ref"] for r in rows):
             reason = "unit_unconfirmed"
         elif not have and (dataset, code) in self.no_sources:
             reason = "no_source"

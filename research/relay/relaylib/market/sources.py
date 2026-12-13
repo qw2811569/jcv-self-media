@@ -80,21 +80,25 @@ class Client:
         self.now = now
         self.counts = dict.fromkeys(LIMITS, 0)
 
+    def _directory(self, kind):
+        if kind == "mops" and self.ledger_dir is None:
+            return fetch.default_ledger_dir()
+        root = self.ledger_dir or Path.home() / ".local/state/jcv-self-media/market-fetch-ledger"
+        return root / kind
+
     def _ledger(self, kind):
         from .store import safe_path, private_dir
-        if kind == "mops" and not self.ledger_dir:
-            path = fetch.default_ledger_dir()
-        else:
-            root = self.ledger_dir or Path.home() / ".local/state/jcv-self-media/market-fetch-ledger"
-            path = root / kind
-        path = private_dir(path)
+        path = private_dir(self._directory(kind))
         today = self.now().astimezone(TAIPEI).date().isoformat()
         for name in (today + ".json", "pacing.json", ".lock-mops-fetch"):
             safe_path(path / name)
         return fetch.FetchLedger(path, today)
 
     def usage(self):
-        return {kind: self._ledger(kind).snapshot()["count"] for kind in LIMITS}
+        from .store import safe_path
+        today = self.now().astimezone(TAIPEI).date().isoformat()
+        return {kind: self._ledger(kind).snapshot()["count"]
+                if safe_path(self._directory(kind) / (today + ".json")).exists() else 0 for kind in LIMITS}
 
     def get(self, req):
         if req.payload is not None:
@@ -144,11 +148,9 @@ class Client:
             elif not raw.decode("utf-8-sig", errors="replace").startswith("資料日期,"):
                 raise RelayError("market_source_error")
             if req.kind == "finmind":
-                try:
-                    body = json.loads(raw)
-                except ValueError:
-                    raise RelayError("market_source_error") from None
-                if body.get("status") in (402, 403, 429):
+                if not isinstance(body, dict):
+                    raise RelayError("market_source_error")
+                if body.get("status") in (403, 429):
                     slot["mark_blocked"]("source_blocked", req.endpoint, self.now().isoformat())
                     raise RelayError("market_source_blocked")
                 if body.get("status") != 200 or not isinstance(body.get("data"), list):
@@ -186,6 +188,10 @@ def ratio(a, b):
 
 def values(dataset, fields):
     result = {key: dec(fields.get(key)) for key in UNITS[dataset]}
+    if dataset in ("price", "price_adj"):
+        for key in ("open", "high", "low", "close"):
+            if (number(result[key]) or 0) <= 0:
+                result[key] = None
     if dataset == "valuation" and (number(result["pe"]) or 0) <= 0:
         result["pe"] = None
     return result
@@ -334,11 +340,8 @@ TWSE = {"price": "afterTrading/STOCK_DAY", "index_tr": "TAIEX/MFI94U",
         "margin": "marginTrading/MI_MARGN", "sbl": "marginTrading/TWT93U",
         "daytrade": "dayTrading/TWTB4U", "foreign_hold": "fund/MI_QFIIS",
         "valuation": "afterTrading/BWIBBU_d"}
-TPEX = {"price": "afterTrading/tradingStock", "index_tr": "indices/tpex",
-        "industry_index": "indexInfo/sectinx", "inst": "insti/dailyTrade",
-        "margin": "margin/balance", "sbl": "margin/sbl",
-        "daytrade": "intraday/stat", "foreign_hold": "foreign/ownership",
-        "valuation": "afterTrading/peratio"}
+TPEX = {"price": "afterTrading/tradingStock", "industry_index": "indexInfo/sectinx",
+        "inst": "insti/dailyTrade", "daytrade": "intraday/stat"}
 
 
 OTC_SNAPSHOT = {"index_tr": "tpex_reward_index", "margin": "tpex_mainboard_margin_balance",
@@ -354,9 +357,9 @@ def markets(code, hint):
     return [hint] if hint in ("twse", "tpex") else ["twse", "tpex"]
 
 
-def requests_for(dataset, code, start, end, hint, paired, today, home):
+def requests_for(dataset, code, start, end, hint, paired, today, home, *, sessions, limit):
     result = []
-    live = today if end >= today[:7] + "-01" else ""
+    live = today if calendar.day(end) >= calendar.day(today) - dt.timedelta(days=14) else ""
     if paired and FM[dataset]:
         fm_end = end
         if dataset == "revenue":
@@ -397,7 +400,12 @@ def requests_for(dataset, code, start, end, hint, paired, today, home):
         if month_table:
             days = sorted({d[:7] + "-01" for d in calendar.dates(start, end)})
         else:
-            days = [d for d in calendar.dates(start, end) if calendar.day(d).weekday() < 5]
+            days = []
+            for date in sessions:
+                if start <= date <= end:
+                    released = calendar.available_at(dataset, date, market=market, sessions=sessions)
+                    if released and calendar.cutoff(released) <= limit:
+                        days.append(date)
             if paired:
                 days = days[-1:]
         for date in days:
@@ -610,6 +618,11 @@ def industry_of(store, code, limit):
                             entries.append(entry)
             save(path, packed(entries))
     eligible = [r for r in entries if calendar.cutoff(calendar.available_at("industry_index", r["date"])) <= limit]
+    # A current board is a routing hint. Only dated mappings eligible at the
+    # requested time are returned to the indicators as classification evidence.
+    if entries:
+        current = max(entries, key=lambda r: (r["date"], r["source"] != "finmind"))
+        store.market_hint[code] = current["market"]
     if not eligible:
         return None
     latest = max(eligible, key=lambda r: (r["date"], r["source"] != "finmind"))
