@@ -26,7 +26,8 @@ def write(path, data, when=YESTERDAY):
 
 
 def event(when=NOW, result="ok", repo="self-media", tool="build"):
-    return json.dumps(dict(t=when.isoformat().replace("+00:00", "Z"), event="tool",
+    local = when.astimezone(timezone(timedelta(hours=8)))
+    return json.dumps(dict(t=local.strftime("%Y-%m-%dT%H:%M:%S%z"), event="tool",
                            repo=repo, tool=tool, result=result))
 
 
@@ -119,6 +120,26 @@ class ProdCheckTest(unittest.TestCase):
                 write(path, {})
         self.receipts.rename(self.home / "other")
         self.assertEqual(self.items(0)["strategy-ledger"]["status"], "log_error")
+
+    def test_timestamp_offsets(self):
+        for value in ("2026-01-11T04:00:00+0800", "2026-01-11T04:00:00+08:00",
+                      "2026-01-10T20:00:00Z", "2026-01-10T16:30:00-0330"):
+            with self.subTest(value=value):
+                self.assertEqual(check.timestamp(value), NOW)
+
+    def test_last_build_before_log_window(self):
+        write(self.log, "\n".join([event(NOW - timedelta(days=8)),
+                                   event(NOW - timedelta(days=10)), event(tool="read")]))
+        item = self.live()
+        self.assertEqual(item["status"], "ok")
+        self.assertEqual(item["latest"], "2026-01-03")
+
+    def test_recent_tool_error_is_not_malformed(self):
+        write(self.log, event(YESTERDAY, "error"))
+        item = self.live()
+        self.assertEqual(item["status"], "log_error")
+        self.assertIn("服務錯誤 1 行", item["detail"])
+        self.assertNotIn("格式異常", item["detail"])
 
     def test_log_window_and_last_success(self):
         old = NOW - timedelta(days=8)

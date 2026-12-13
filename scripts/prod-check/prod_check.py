@@ -13,9 +13,11 @@ RUNTIME = Path("/Volumes/JCV-Projects/runtime")
 
 
 def timestamp(value):
-    # Python 3.9 does not accept the UTC suffix Z.
+    # Python 3.9 needs a colon in the MCP log's %z offset and rejects Z.
     if value.endswith("Z"):
         value = value[:-1] + "+00:00"
+    else:
+        value = re.sub(r"([+-][0-9]{2})([0-9]{2})\Z", r"\1:\2", value)
     dt = datetime.fromisoformat(value)
     if dt.tzinfo is None:
         dt = dt.replace(tzinfo=TAIPEI)
