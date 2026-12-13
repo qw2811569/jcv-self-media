@@ -325,6 +325,47 @@ except RelayError as err:
         path.write_text(json.dumps(row) + "\n")
         self.assertEqual(self.store.coverage("sbl", CODE, DAY, DAY, as_of=DAY)["reason"], "unit_unconfirmed")
 
+    def test_300_sessions_share_one_official_month_and_repeat_offline(self):
+        from unittest.mock import patch
+        from relaylib.market.store import fetch_company
+        calls = []
+        def transport(req):
+            calls.append((req.kind, req.endpoint, req.params.copy()))
+            if req.kind == "tdcc":
+                return 200, "資料日期,證券代號,持股分級,人數,股數,占集保庫存數比例%\n".encode()
+            if req.kind == "finmind":
+                symbol = req.params.get("data_id")
+                rows = []
+                if req.endpoint in ("TaiwanStockPrice", "TaiwanStockPriceAdj", "TaiwanStockTotalReturnIndex"):
+                    from relaylib.market.calendar import dates, day
+                    for d in dates(req.params["start_date"], req.params["end_date"]):
+                        if day(d).weekday() < 5:
+                            rows.append({"stock_id": symbol, "date": d, "close": "10", "price": "10"})
+                body = {"status": 200, "data": rows}
+            elif req.endpoint == "t187ap03_L":
+                body = [{"公司代號": CODE, "產業別": "24", "出表日期": PREV}]
+            elif req.kind == "mops" or req.endpoint in ("mopsfin_t187ap03_O", "tpex_reward_index"):
+                body = []
+            else:
+                body = {"stat": "OK", "date": DAY.replace("-", ""), "fields": ["日期"], "data": []}
+            return 200, json.dumps(body).encode()
+        with patch.dict(sources.LIMITS, {kind: (100, 0) for kind in sources.LIMITS}):
+            for run in (1, 2):
+                store = MarketStore(self.market, ledger_dir=self.ledger, now_fn=lambda: CLOCK,
+                                    finmind_env_file="injected", transports=dict.fromkeys(sources.LIMITS, transport))
+                store.home = self.root / "empty-home"
+                before = len(calls)
+                report, rc = fetch_company(store, CODE, DAY, 300, DAY)
+                self.assertEqual(rc, 0)
+                self.assertEqual(report["sessions"], 300)
+                if run == 1:
+                    self.assertLessEqual(sum(1 for kind, _, _ in calls if kind != "finmind"), 16)
+                    for endpoint in ("MFI94U", "STOCK_DAY"):
+                        queried = [params["date"] for _, name, params in calls if name == endpoint]
+                        self.assertEqual(queried, [DAY[:7].replace("-", "") + "01"])
+                else:
+                    self.assertEqual(calls[before:], [])
+
 
 if __name__ == "__main__":
     unittest.main()

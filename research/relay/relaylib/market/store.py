@@ -213,7 +213,14 @@ class MarketStore:
             covered = list(history)
             if not self.client.finmind:
                 covered.extend(load(self.root / "coverage" / "paired" / dataset / (code + ".json"), []))
-            spans = [(lo, hi) for lo, hi, expires in covered if expires is None or expires == today]
+            # A completed lookup can legitimately include an unpublished month,
+            # quarter or T+2 session. Reuse that observation until its cutoff changes.
+            effective = min(now, limit)
+            phase = effective.date().isoformat()
+            if dataset not in ("fin_q", "revenue"):
+                phase += "-released" if effective >= calendar.cutoff(calendar.available_at(dataset, phase)) else "-pending"
+            checked_at = today + "/" + phase
+            spans = [(lo, hi) for lo, hi, expires in covered if expires in (None, today, checked_at)]
             missing_ranges = list(gaps(start, end, spans))
             batch_path = self.root / "batches" / (code + ".json")
             batches = load(batch_path, []) if dataset == "price_adj" else []
@@ -223,17 +230,12 @@ class MarketStore:
             for lo, hi in missing_ranges:
                 observations = {}
                 plans = sources.requests_for(dataset, code, lo, hi, hint, self.client.finmind, today, self.home,
-                                             sessions=sessions, limit=min(now, limit))
-                if not plans and dataset == "price_adj":
-                    if self._history(dataset, code, lo, hi):
-                        continue
-                    raise RelayError("finmind_token_missing")
-                if not plans:
-                    if dataset in ("fin_q", "industry_index"):
-                        self.no_sources.add((dataset, code))
+                                              sessions=sessions, limit=min(now, limit), observations=observations)
+                requested = False
                 new_batch = None
                 try:
                     for req in plans:
+                        requested = True
                         # A fresh publication or revised table must be queried again after
                         # its release. Older, complete source documents stay content-addressed.
                         if req.vintage and dataset not in ("tdcc", "revenue", "fin_q"):
@@ -242,7 +244,7 @@ class MarketStore:
                         try:
                             raw, meta = self._response(req)
                             for date, fields, announced in sources.records(req, raw, dataset, code):
-                                if not lo <= date <= hi:
+                                if not lo <= date <= hi or req.sample and date != req.sample:
                                     continue
                                 market = req.kind
                                 if dataset == "daytrade" and req.kind == "finmind":
@@ -270,7 +272,11 @@ class MarketStore:
                 if new_batch and new_batch not in batches:
                     batches.append(new_batch)
                     save(batch_path, packed(batches))
-                if not plans:
+                if not requested:
+                    if dataset == "price_adj" and not self._history(dataset, code, lo, hi):
+                        raise RelayError("finmind_token_missing")
+                    if dataset in ("fin_q", "industry_index"):
+                        self.no_sources.add((dataset, code))
                     continue
                 mature = sources.cache_through(dataset, lo, hi, min(limit, now) if daily else now, observations)
                 if dataset == "daytrade" and hint != "twse":
@@ -278,6 +284,10 @@ class MarketStore:
                                 for d in sessions if lo <= d <= hi)
                     final = [d for d, release in releases if release and calendar.cutoff(release) <= min(now, limit)]
                     mature = min(mature, final[-1]) if final else None
+                if not mature or mature < hi:
+                    pending = lo if not mature or mature < lo else (calendar.day(mature) + dt.timedelta(days=1)).isoformat()
+                    history.append([pending, hi, checked_at])
+                    save(path, packed(history))
                 if not mature or mature < lo:
                     continue
                 if dataset == "industry_index" and self.client.finmind:

@@ -52,6 +52,7 @@ class Request:
     date: str = ""
     vintage: str = ""
     payload: bytes = field(default=None, repr=False)
+    sample: str = None
 
     @property
     def ref(self):
@@ -361,16 +362,15 @@ def markets(code, hint):
     return [hint] if hint in ("twse", "tpex") else ["twse", "tpex"]
 
 
-def requests_for(dataset, code, start, end, hint, paired, today, home, *, sessions, limit):
-    result = []
+def requests_for(dataset, code, start, end, hint, paired, today, home, *, sessions, limit, observations):
     live = today if calendar.day(end) >= calendar.day(today) - dt.timedelta(days=14) else ""
     if paired and FM[dataset]:
         fm_end = end
         if dataset == "revenue":
             fm_end = (calendar.day(end).replace(day=28) + dt.timedelta(days=4)).replace(day=1).isoformat()
-        result.append(finmind(FM[dataset], INDEX_IDS.get(code, code), start, fm_end, live))
+        yield finmind(FM[dataset], INDEX_IDS.get(code, code), start, fm_end, live)
     if dataset == "price_adj":
-        return result
+        return
     if dataset == "fin_q":
         local = toolbox.load_company_financials(toolbox.resolve_rk_home(home), code)
         for (_, period), slot in sorted(local.items()):
@@ -380,29 +380,40 @@ def requests_for(dataset, code, start, end, hint, paired, today, home, *, sessio
             date = period_end(period[:4], period[-1])
             if start <= date <= end:
                 payload = json.dumps(selected, ensure_ascii=False, sort_keys=True).encode()
-                result.append(Request("mops", "rk-num", "", {"company": code, "period": period},
-                                      date, hashlib.sha256(payload).hexdigest(), payload))
-        return result
+                yield Request("mops", "rk-num", "", {"company": code, "period": period},
+                                      date, hashlib.sha256(payload).hexdigest(), payload)
+        return
     if dataset == "tdcc":
-        result.append(Request("tdcc", "1-5", "https://opendata.tdcc.com.tw/getOD.ashx",
-                              {"id": "1-5"}, vintage=today))
-        return result
+        yield Request("tdcc", "1-5", "https://opendata.tdcc.com.tw/getOD.ashx",
+                              {"id": "1-5"}, vintage=today)
+        return
     for market in markets(code, hint):
         if dataset == "revenue":
             endpoint = "t187ap05_L" if market == "twse" else "mopsfin_t187ap05_O"
             base = "https://openapi.twse.com.tw/v1/opendata/" if market == "twse" else "https://www.tpex.org.tw/openapi/v1/"
-            result.append(Request("mops", endpoint, base + endpoint, {}, vintage=today))
+            yield Request("mops", endpoint, base + endpoint, {}, vintage=today)
             continue
         if market == "tpex" and dataset in OTC_SNAPSHOT:
             endpoint = OTC_SNAPSHOT[dataset]
             if endpoint:
-                result.append(Request("tpex", endpoint, "https://www.tpex.org.tw/openapi/v1/" + endpoint,
-                                      {}, vintage=today))
+                yield Request("tpex", endpoint, "https://www.tpex.org.tw/openapi/v1/" + endpoint,
+                                      {}, vintage=today)
             continue
         path = (TWSE if market == "twse" else TPEX)[dataset]
         month_table = dataset == "price" or (dataset == "index_tr" and market == "twse")
+        sample = None
         if month_table:
-            days = sorted({d[:7] + "-01" for d in calendar.dates(start, end)})
+            if paired:
+                # The range provider yields first. Its actual, released trading
+                # dates select a single official monthly document even at a holiday.
+                eligible = [d for d in (sorted(observations) or sessions)
+                            if start <= d <= end and calendar.cutoff(calendar.available_at(dataset, d)) <= limit]
+                if not eligible:
+                    continue
+                sample = eligible[-1]
+                days = [sample[:7] + "-01"]
+            else:
+                days = sorted({d[:7] + "-01" for d in calendar.dates(start, end)})
         else:
             days = []
             for date in sessions:
@@ -427,9 +438,9 @@ def requests_for(dataset, code, start, end, hint, paired, today, home, *, sessio
                 params.update(type="Daily", sect="EW")
             recent = calendar.day(date) >= calendar.day(today) - dt.timedelta(days=7)
             stamp = today if recent or month_table and date[:7] == today[:7] else ""
-            result.append(Request(market, path.split("/")[-1], (BASE if market == "twse" else OTC) + path,
-                                  params, date, stamp))
-    return result
+            yield Request(market, path.split("/")[-1], (BASE if market == "twse" else OTC) + path,
+                                  params, date, stamp, sample=sample)
+    return
 
 
 def clean_header(value):
