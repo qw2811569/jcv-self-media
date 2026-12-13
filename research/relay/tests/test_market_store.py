@@ -235,6 +235,10 @@ except RelayError as err:
         self.assertEqual(fm("valuation", {"PER": -3, "PBR": 2}), {"pe": None, "pb": "2", "dividend_yield": None})
         holdings = [{"stock_id": CODE, "date": DAY, "HoldingSharesLevel": str(i), "people": 2, "percent": 1}
                     for i in range(1, 16)]
+        for endpoint in ("1-5", sources.FM["tdcc"]):
+            ref = sources.Request("tdcc", endpoint, "", {}).ref
+            for boundary in ("big400_ratio>=400001shares", "big1000_ratio>=1000001shares", "small50_ratio<=50000shares"):
+                self.assertIn(boundary, ref)
         h, = source_rows("tdcc", "finmind", "fixture", {"data": holdings})
         self.assertEqual(h[1], {"holders_total": "30", "small50_ratio": "8", "big400_ratio": "4", "big1000_ratio": "1"})
         rev, = source_rows("revenue", "finmind", "fixture", {"data": [

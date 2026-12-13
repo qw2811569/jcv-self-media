@@ -57,6 +57,8 @@ class Request:
     def ref(self):
         query = parse.urlencode(sorted(self.params.items()))
         ref = self.endpoint + ("?" + query if query else "")
+        if self.endpoint in ("1-5", "TaiwanStockHoldingSharesPer"):
+            return ref + "#big400_ratio>=400001shares,big1000_ratio>=1000001shares,small50_ratio<=50000shares"
         if self.endpoint == "TWT93U":
             return ref + "#sbl_sell=shares,sbl_balance=shares"
         if self.endpoint in ("tpex_margin_sbl", "TaiwanDailyShortSaleBalances"):
@@ -470,9 +472,12 @@ def official_fields(ds, r, cells, title, kind):
         def lots(*keys):
             v = number(pick(r, *keys))
             return v / 1000 if v is not None else None
-        if kind == "tpex" and len(cells) == 24 and "法人" in title:
-            return {key: (number(cells[pos]) / 1000 if number(cells[pos]) is not None else None)
-                    for key, pos in (("foreign_net", 4), ("trust_net", 13), ("dealer_net", 22), ("total_net", 23))}
+        if kind == "tpex":
+            # The daily JSON repeats the same three labels for seven groups but
+            # does not identify the owners of those groups. Only named fields
+            # are evidence; the series provider can supply the remaining values.
+            return {"foreign_net": lots("外資及陸資買賣超股數(不含外資自營商)"), "trust_net": lots("投信買賣超股數"),
+                    "dealer_net": lots("自營商買賣超股數"), "total_net": lots("三大法人買賣超股數合計")}
         return {"foreign_net": lots("外陸資買賣超股數(不含外資自營商)", "外資及陸資買賣超股數(不含外資自營商)"),
                 "trust_net": lots("投信買賣超股數"), "dealer_net": lots("自營商買賣超股數"),
                 "total_net": lots("三大法人買賣超股數")}

@@ -172,6 +172,8 @@ class MarketStore:
                                 "differences": {k: [primary[k], secondary[k]] for k in diff}}
                     if dataset == "price" and official["source"]["kind"] == "tpex":
                         evidence["official_reporting_units"] = {"volume": "lots", "turnover": "thousand_twd"}
+                        evidence["official_minus_finmind"] = {
+                            k: sources.dec(sources.diff(primary[k], secondary[k])) for k in diff}
                     receipt = self._receipt("crosscheck", evidence)
                     row["source"] = dict(official["source"], ref=official["source"]["ref"] + " | crosscheck=" + receipt)
                     row["available_at"] = max(official["available_at"], other["available_at"])
