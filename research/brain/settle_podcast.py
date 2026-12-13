@@ -16,6 +16,8 @@ def build_request(item, roster, roster_ref, forecast=None, forecast_ref=None, wi
     episode = str(roster["episode"]).upper().removeprefix("EP")
     if str(claim["ep"]).upper().removeprefix("EP") != episode or str(call["code"]) != claim["stock_code"]:
         raise ValueError("podcast_call_identity_mismatch")
+    if call.get("strategy_id") is not None and call["strategy_id"] != claim["strategy_id"]:
+        raise ValueError("podcast_call_strategy_mismatch")
     observed = {key: roster["window"][key] for key in ("start", "end")}
     if observed != claim["window"]:
         raise ValueError("claim_roster_window_mismatch")
@@ -46,6 +48,10 @@ def read_document(spec):
     return json.loads(raw), ref
 
 
+class FileRequest(dict):
+    """Carries the contract ref verified against the exact bytes read by the adapter."""
+
+
 def from_files(item):
     """Resolve optional CLI file references before settlement."""
     podcast = item.get("podcast")
@@ -55,4 +61,9 @@ def from_files(item):
     forecast, forecast_ref = (None, None)
     if podcast.get("forecast_contracts") is not None:
         forecast, forecast_ref = read_document(podcast["forecast_contracts"])
-    return build_request(item, roster, roster_ref, forecast, forecast_ref, podcast.get("window_evidence"))
+    assembled = FileRequest(build_request(item, roster, roster_ref, forecast, forecast_ref, podcast.get("window_evidence")))
+    assembled.contract_episode = "EP" + str(forecast.get("episode")).upper().removeprefix("EP") if forecast else None
+    assembled.contract_ref = forecast_ref
+    assembled.issued_at = roster.get("issued_at")
+    assembled.issuance_ref = {**roster_ref, "field": "issued_at"}
+    return assembled

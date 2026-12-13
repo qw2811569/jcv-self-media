@@ -11,7 +11,8 @@ import subprocess
 import sys
 
 from settle_prices import LocalPrices, PaidPrices, RelayError, Unavailable
-from settle_podcast import from_files
+from settle_podcast import FileRequest, from_files, read_document
+from settle_release import program_default
 from settle_rules import evaluate, number, validate_rule
 from settle_store import PrivateStore
 
@@ -75,7 +76,7 @@ def select_version(strategy, claim):
     return item
 
 
-def normalized_sources(sources, version, expected_window):
+def normalized_sources(sources, version, expected_window, release=False, window_blocked=False):
     """Combine compatible evidence and retain every contradictory assertion."""
     by_kind = {}
     for entry in sources:
@@ -85,24 +86,35 @@ def normalized_sources(sources, version, expected_window):
         if not isinstance(entry.get("ref"), dict) or not entry["ref"]:
             raise ValueError("missing_rule_source_ref")
         by_kind[kind] = entry
-    gaps = [kind for kind in SOURCES if kind not in by_kind]
+    if release:
+        # The verified episode contract supplies the whole ruler for this version.
+        by_kind = {kind: entry for kind, entry in by_kind.items() if kind == "forecast-contracts.json"}
+    required = ("forecast-contracts.json",) if release else SOURCES
+    gaps = [kind for kind in required if kind not in by_kind]
     conflicts = []
     if version is None:
-        return None, conflicts, ["historical_strategy_version"]
-    contract = version["contract"]
-    expected_sha = fingerprint({key: contract[key] for key in ("settle_rule", "window")})
-    strategy = by_kind.get("strategies.jsonl", {})
-    if strategy and strategy.get("contract_sha256") != expected_sha:
-        conflicts.append({"field": "strategy_contract", "sources": [strategy["ref"]],
-                          "values": [strategy.get("contract_sha256"), expected_sha]})
+        return None, conflicts, ["release_contract" if release else "historical_strategy_version"]
+    strategy = by_kind.get("strategies.jsonl")
+    if strategy:
+        contract = version["contract"]
+        expected_sha = fingerprint({key: contract[key] for key in ("settle_rule", "window")})
+        if strategy.get("contract_sha256") != expected_sha:
+            conflicts.append({"field": "strategy_contract", "sources": [strategy["ref"]],
+                              "values": [strategy.get("contract_sha256"), expected_sha]})
     combined = {"rule": {}, "window": {}}
     for kind, entry in by_kind.items():
         if not entry.get("rule") or not entry.get("window"):
             gaps.append(kind)
+    forecast = by_kind.get("forecast-contracts.json", {})
+    forecast_rule = forecast.get("rule") or {}
     for field in combined:
         fields = {key for entry in by_kind.values() for key in (entry.get(field) or {})}
         for key in sorted(fields):
+            if field == "rule" and key == "large_hit_min_abs" and forecast_rule.get("large_hit_policy") == "none":
+                continue
             claims = [(entry["ref"], entry[field][key]) for entry in by_kind.values() if key in (entry.get(field) or {})]
+            if field == "rule" and key == "large_hit_policy" and "large_hit_min_abs" in forecast_rule:
+                claims.append((forecast["ref"], {"large_hit_min_abs": forecast_rule["large_hit_min_abs"]}))
             if field == "window" and key in expected_window:
                 claims.append(({"kind": "claim_window"}, expected_window[key]))
             if len({fingerprint(value) for _, value in claims}) > 1:
@@ -110,8 +122,7 @@ def normalized_sources(sources, version, expected_window):
                                   "values": [value for _, value in claims]})
             else:
                 combined[field][key] = claims[0][1]
-    forecast = by_kind.get("forecast-contracts.json", {})
-    if not gaps and not conflicts:
+    if not gaps and not conflicts and not window_blocked:
         validate_rule(forecast["rule"])
         validate_window(forecast["window"])
         validate_rule(combined["rule"])
@@ -218,12 +229,48 @@ def compute(stock_code, rule, window, market, prices, score=True):
     return excess, evaluate(rule, values, raw, adjusted, flows, window.get("sessions"), base)
 
 
+# Only this outcome has a ruling. A future date adjustment belongs here.
+WINDOW_END_NON_TRADING_POLICY = "unknown"
+
+
+def end_calendar_conflicts(calendar, window, episode):
+    end = window["end"]
+    if calendar is None:
+        if episode == "EP64":
+            return [{"field": "window.end", "reason": "missing_window_end_calendar",
+                     "values": [end], "sources": []}]
+        return []
+    ref = calendar.get("ref") if isinstance(calendar, dict) else None
+    try:
+        supporting = calendar.get("supporting_refs", []) if isinstance(calendar, dict) else []
+        if not isinstance(supporting, list) or not all(isinstance(source, dict) and source for source in supporting):
+            raise ValueError()
+        if not isinstance(ref, dict) or ref.get("kind") != "official_calendar" or not ref.get("path"):
+            raise ValueError()
+        document, _ = read_document(calendar)
+        if (document["year"] != int(end[:4]) or document.get("source_endpoint") !=
+                "https://openapi.twse.com.tw/v1/holidaySchedule/holidaySchedule"):
+            raise ValueError()
+        dates = document["non_trading_dates"]
+        if not isinstance(dates, list) or not dates or any(date_text(day)[:4] != end[:4] for day in dates):
+            raise ValueError()
+    except (KeyError, OSError, TypeError, ValueError):
+        return [{"field": "window.end", "reason": "invalid_window_end_calendar",
+                 "values": [end], "sources": [ref] if ref else []}]
+    if end in dates:
+        if WINDOW_END_NON_TRADING_POLICY != "unknown":
+            raise ValueError("unsupported_window_end_policy")
+        return [{"field": "window.end", "reason": "window_end_non_trading",
+                 "values": [end], "sources": [ref, *supporting]}]
+    return []
+
+
 def settle(item, prices_source, as_of, program):
     """Return a deterministic receipt. The caller decides where to persist it."""
     if as_of.tzinfo is None or not COMMIT.fullmatch(program):
         raise ValueError("missing_as_of_timezone_or_commit")
     current = as_of.astimezone(TAIPEI)
-    claim, strategy = item["claim"], item["strategy"]
+    claim = item["claim"]
     ep = f"EP{ep_number(claim['ep'])}"
     claim = {**claim, "ep": ep}
     call_id = identity(claim["call_id"])
@@ -252,15 +299,39 @@ def settle(item, prices_source, as_of, program):
         parse_as_of(publication["value"])
     refs = [validate_source_ref(source["ref"]) for source in item["sources"]]
     refs.extend(validate_source_ref(ref) for ref in item.get("source_refs", []))
-    version = select_version(strategy, claim)
-    binding, conflicts, missing = normalized_sources(item["sources"], version, window)
-    # Additional contradictions can be recorded by the source adapter, such as
-    # a conflicting historical settlement ruler or two different pinned rosters.
+    release = ep_number(ep) >= 64
+    calendar = item.get("window_end_calendar")
+    calendar_conflicts = end_calendar_conflicts(calendar, window, ep)
+    if release:
+        ref = item.contract_ref if isinstance(item, FileRequest) else None
+        version = None
+        if ref and ref.get("kind") == "runtime_copy" and item.contract_episode == ep:
+            strategy_version = f"{ep} 發行契約 {ref['sha256'][:12]}"
+            version = {"version": strategy_version, "source_ref": ref}
+    else:
+        version = select_version(item["strategy"], claim)
+    binding, conflicts, missing = normalized_sources(item["sources"], version, window, release,
+                                                     window_blocked=bool(calendar_conflicts))
     conflicts.extend(item.get("conflicts", []))
+    conflicts.extend(calendar_conflicts)
     if version is None:
-        conflicts.append({"field": "strategy_version", "reason": "unverified_historical_version",
-                          "values": [strategy_version], "sources": refs})
+        cause = "missing_release_contract" if release else "unverified_historical_version"
+        conflicts.append({"field": "strategy_version", "reason": cause,
+                          "values": [strategy_version], "sources": list(refs)})
         strategy_version = None
+    program_ref, default, pin_error = None, None, None
+    if "release_program" in item or ep_number(ep) >= 62:
+        program_ref, default, pin_error = program_default(
+            item.get("release_program"), ep, getattr(item, "issued_at", None), getattr(item, "issuance_ref", None))
+        if program_ref:
+            refs.append(program_ref)
+        rule = binding["rule"] if binding else {}
+        if "large_hit_min_abs" in rule and rule["large_hit_min_abs"] is None and default is not None:
+            rule["large_hit_min_abs"] = default
+        if pin_error and pin_error not in {"missing_release_program", "program_commit_unproven", "release_time_unproven"}:
+            conflicts.append({"field": "release_program", "reason": pin_error, "sources": [program_ref]})
+        elif pin_error and conflicts and program_ref:
+            conflicts.append({"field": "release_program", "reason": pin_error, "sources": [program_ref]})
     market = Market(prices_source)
     prices = dict.fromkeys(("base", "end", "benchmark_base", "benchmark_end"))
     excess = None
@@ -274,7 +345,11 @@ def settle(item, prices_source, as_of, program):
             verdict, big, reason = "unknown", False, "missing_rule_source"
         else:
             excess, (verdict, big, reason) = compute(stock_code, binding["rule"], binding["window"], market, prices)
-            if reason == "missing_large_hit_threshold":
+            if reason == "missing_large_hit_threshold" and pin_error:
+                reason = pin_error
+                conflicts.append({"field": "release_program", "reason": reason,
+                                  "sources": [program_ref] if program_ref else []})
+            elif reason == "missing_large_hit_threshold":
                 conflicts.append({"field": "settle_rule.large_hit_min_abs", "reason": reason,
                                   "values": [None], "sources": [entry["ref"] for entry in item["sources"]]})
             elif verdict == "unknown":
@@ -283,7 +358,7 @@ def settle(item, prices_source, as_of, program):
                     reason = "finmind_maintenance"
                 elif "price_source_unavailable" in failures:
                     reason = "price_source_unavailable"
-        if (conflicts or missing) and item.get("diagnose_prices") is True:
+        if (conflicts or missing) and not calendar_conflicts and item.get("diagnose_prices") is True:
             forecasts = [entry for entry in item["sources"] if entry["kind"] == "forecast-contracts.json"]
             if forecasts and forecasts[0].get("rule") and forecasts[0].get("window"):
                 evidence = forecasts[0]
@@ -301,13 +376,26 @@ def settle(item, prices_source, as_of, program):
                "program": program}
         if claim.get("supersedes") is not None:
             row["supersedes"] = identity(claim["supersedes"])
-        runtime = [{key: ref[key] for key in ("kind", "path", "sha256", "mtime")}
-                   for ref in refs if ref.get("kind") == "runtime_copy"]
+        runtime = []
+        for ref in refs:
+            if ref.get("kind") != "runtime_copy":
+                continue
+            evidence = {key: ref[key] for key in ("kind", "path", "sha256", "mtime")}
+            if release and version and ref is version["source_ref"]:
+                evidence.update(role="forecast_contract", episode=ep)
+            if evidence not in runtime:
+                runtime.append(evidence)
+        if program_ref and program_ref.get("kind") == "git_object":
+            runtime.append(program_ref)
         if runtime:
             row["inputs"] = {"source_refs": runtime}
     inputs = {"claim": claim, "version": version, "sources": item["sources"],
               "source_refs": item.get("source_refs", []),
               "prices": market.evidence, "conflicts": conflicts, "reason": reason}
+    if program_ref or pin_error:
+        inputs["release_program"] = {"ref": program_ref, "reason": pin_error}
+    if calendar is not None:
+        inputs["window_end_calendar"] = {key: calendar[key] for key in ("ref", "supporting_refs") if key in calendar} if isinstance(calendar, dict) else None
     sha = fingerprint(inputs)
     if row is not None:
         row["inputs_sha256"] = sha
@@ -356,7 +444,7 @@ def main():
         failures = []
         for index, item in enumerate(items, 1):
             try:
-                if "strategy" not in item:
+                if "strategy" not in item and ep_number(item["claim"]["ep"]) < 64:
                     strategy_id = identity(item["claim"]["strategy_id"])
                     item["strategy"] = json.loads((store.root / "strategies" / (strategy_id + ".json")).read_bytes())
                 receipt = settle(from_files(item), source, as_of, program)

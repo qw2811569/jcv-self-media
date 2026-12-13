@@ -84,7 +84,7 @@ def compile_profile(document, call_id):
                     raise ValueError("unsupported_red_day_rule")
                 rule["red_days"] = {"min_fraction": "0.6"}
         if profile.get("large_hit_policy") == "none":
-            pass
+            rule["large_hit_policy"] = "none"
         else:
             upgrade = document.get("large_hit_rule")
             minimum = re.match(r"hit 且 \|excess\| >= (" + NUM + r")pp", upgrade or "")
@@ -92,7 +92,9 @@ def compile_profile(document, call_id):
                 rule["large_hit_min_abs"] = minimum[1]
             elif upgrade is not None:
                 raise ValueError("unsupported_large_hit_rule")
-            elif "large_hit_upgrade" in document.get("evaluation_order", []):
+            elif ("large_hit_upgrade" in document.get("evaluation_order", [])
+                  or re.fullmatch(r"(?:EP)?[0-9]+", str(document.get("episode", "")).upper())
+                  and int(str(document["episode"]).upper().removeprefix("EP")) >= 62):
                 rule["large_hit_min_abs"] = None
     elif metric == ABSOLUTE:
         rule.update(metric="stock_return_pct", precision=6, bands=[
