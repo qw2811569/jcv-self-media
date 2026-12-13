@@ -46,6 +46,10 @@ def read_document(spec):
     return json.loads(raw), ref
 
 
+class FileRequest(dict):
+    """Carries the contract ref verified against the exact bytes read by the adapter."""
+
+
 def from_files(item):
     """Resolve optional CLI file references before settlement."""
     podcast = item.get("podcast")
@@ -55,4 +59,9 @@ def from_files(item):
     forecast, forecast_ref = (None, None)
     if podcast.get("forecast_contracts") is not None:
         forecast, forecast_ref = read_document(podcast["forecast_contracts"])
-    return build_request(item, roster, roster_ref, forecast, forecast_ref, podcast.get("window_evidence"))
+    assembled = FileRequest(build_request(item, roster, roster_ref, forecast, forecast_ref, podcast.get("window_evidence")))
+    assembled.contract_episode = "EP" + str(forecast.get("episode")).upper().removeprefix("EP") if forecast else None
+    assembled.contract_ref = forecast_ref
+    assembled.issued_at = roster.get("issued_at")
+    assembled.issuance_ref = {**roster_ref, "field": "issued_at"}
+    return assembled

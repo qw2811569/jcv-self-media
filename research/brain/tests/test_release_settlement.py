@@ -58,9 +58,10 @@ class ReleaseTests(unittest.TestCase):
         path.write_text(program)
         self.git("add", PATH)
         self.git("-c", "commit.gpgsign=false", "commit", "-qm", "fixture")
-        return {"episode": "EP68", "repo": str(self.root), "podcast_commit": self.git("rev-parse", "HEAD"),
+        return {"episode": "EP68", "repo": str(self.root), "history_commit": self.git("rev-parse", "HEAD"),
+                "podcast_commit": self.git("rev-parse", "HEAD"),
                 "path": PATH, "blob_sha": self.git("rev-parse", "HEAD:" + PATH),
-                "released_at": "2025-02-01T10:00:00+08:00", "release_ref": {"path": "sample-release-record"}}
+                "released_at": "2025-02-01T10:00:00+08:00"}
 
     def file(self, name, document):
         raw = json_bytes(document)
@@ -79,7 +80,7 @@ class ReleaseTests(unittest.TestCase):
             for source in item["sources"]:
                 source["rule"] = compile_profile(self.forecast, "sample-a")
                 source["window"] = {**self.claim["window"], "base_date": BASE}
-        roster = {"episode": ep, "window": self.claim["window"],
+        roster = {"episode": ep, "issued_at": self.pin["released_at"], "window": self.claim["window"],
                   "calls": [{"call_id": "sample-a", "scored": True, "code": "SAMPLE"}]}
         item["podcast"] = {"published_calls": self.file("published-calls.json", roster),
                            "window_evidence": {"base_date": BASE}}
@@ -129,6 +130,41 @@ class ReleaseTests(unittest.TestCase):
                 self.assertEqual(receipt["status"], "unknown")
                 self.assertTrue(any(c.get("field") == "release_program" for c in receipt["conflicts"]))
 
+    def test_only_official_history_and_precise_issuance_can_supply_default(self):
+        item = self.item()
+        later = self.commit(PROGRAM_TEXT.replace(": 9", ": 15"))
+        item["release_program"]["history_commit"] = later["podcast_commit"]
+        receipt = self.receipt(item)
+        self.assertIn("release_program_not_latest", [c["reason"] for c in receipt["conflicts"]])
+        self.pin = later
+        for time, reason in (("2025-02-01", "release_time_unproven"),
+                             ("2025-02-01T01:00:00+00:00", "release_program_not_before_release")):
+            with self.subTest(time=time):
+                self.pin["released_at"] = time
+                receipt = self.receipt(self.item())
+                self.assertEqual(receipt["status"], "unknown")
+                self.assertIn(reason, [c["reason"] for c in receipt["conflicts"]])
+
+    def test_old_label_and_unverified_contract_cannot_score_later_episode(self):
+        item = request()
+        item["claim"]["ep"] = 68
+        item["strategy"]["versions"][0]["last_ep"] = 68
+        receipt = self.receipt(item)
+        self.assertEqual(receipt["status"], "unknown")
+        self.assertIsNone(receipt["settlement"]["strategy_version"])
+
+    def test_missing_program_does_not_override_explicit_contract(self):
+        item = self.item()
+        del item["release_program"]
+        receipt = self.receipt(item)
+        self.assertEqual(receipt["status"], "unknown")
+        self.assertIn("missing_release_program", [c["reason"] for c in receipt["conflicts"]])
+        self.forecast["profile_snapshots"]["sample"]["large_hit_policy"] = "none"
+        item = self.item()
+        del item["release_program"]
+        row = self.receipt(item)["settlement"]
+        self.assertEqual((row["verdict"], row["big"]), ("hit", False))
+
     def test_unrecognized_upgrade_is_conflict(self):
         self.pin = self.commit(PROGRAM_TEXT.replace("Math.abs(excess)", "excess"))
         receipt = self.receipt(self.item())
@@ -140,8 +176,10 @@ class ReleaseTests(unittest.TestCase):
         self.assertIsNone(receipt["settlement"]["strategy_version"])
         self.assertIn("missing_release_contract", [c.get("reason") for c in receipt["conflicts"]])
         item = self.item(64)
-        item["window_end_calendar"] = {"date": END, "trading": False,
-                                       "ref": {"kind": "official_calendar", "path": "sample-exchange/calendar"}}
+        item["window_end_calendar"] = self.file("calendar.json", {
+            "year": int(END[:4]), "non_trading_dates": [END],
+            "source_endpoint": "https://openapi.twse.com.tw/v1/holidaySchedule/holidaySchedule"})
+        item["window_end_calendar"]["ref"]["kind"] = "official_calendar"
         receipt = self.receipt(item)
         conflict, = [c for c in receipt["conflicts"] if c.get("reason") == "window_end_non_trading"]
         self.assertEqual(receipt["status"], "unknown")
