@@ -1,0 +1,177 @@
+"""Record and verify private, offline rk card snapshots."""
+
+import argparse
+from datetime import datetime, time
+import json
+import os
+from pathlib import Path
+import re
+import stat
+import subprocess
+import sys
+from tempfile import NamedTemporaryFile
+
+RELAY = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(RELAY))
+from relaylib import jsjson
+from relaylib.common import RelayError, TAIPEI, TW_CODE, is_iso_date, parse_time
+
+
+def cutoff(value):
+    if is_iso_date(value):
+        return datetime.combine(datetime.fromisoformat(value).date(), time(23, 59, 59), TAIPEI)
+    return parse_time(value)
+
+
+def private_root(value):
+    path = Path(value).expanduser().absolute()
+    for parent in (path, *path.parents):
+        if (parent.is_symlink() or parent.name in (".git", "..")
+                or (parent / ".git").exists() or (parent / ".git").is_symlink()
+                or ((parent / "HEAD").is_file() and (parent / "objects").is_dir())):
+            raise ValueError("unsafe_market_dir")
+    return path
+
+
+def private_directory(path, create):
+    if create:
+        path.mkdir(mode=0o700, exist_ok=True)
+    info = path.lstat()
+    if not stat.S_ISDIR(info.st_mode) or info.st_uid != os.getuid() or info.st_mode & 0o077:
+        raise ValueError("unsafe_market_dir")
+
+
+def offline_card(code, as_of, root):
+    result = subprocess.run([sys.executable, str(RELAY / "rk.py"), "card", code,
+                             "--as-of", as_of, "--offline", "--json"],
+                            env={**os.environ, "RK_MARKET_DIR": str(root)}, capture_output=True)
+    if result.returncode:
+        raise subprocess.CalledProcessError(result.returncode, "rk card")
+    return jsjson.loads(result.stdout)
+
+
+def card_entry(code, as_of, card):
+    body = card["body"]
+    if (card["schema"] != "rk-card/v1" or body["code"] != code
+            or cutoff(body["as_of"]) != cutoff(as_of)
+            or not re.fullmatch("[a-f0-9]{64}", body["inputs_sha256"])
+            or card["card_sha256"] != jsjson.fingerprint(body)):
+        raise ValueError("invalid_card")
+    indicators = {}
+    for horizon in ("short", "swing", "medium"):
+        for item in body["sections"][horizon]:
+            if "id" not in item:
+                continue
+            key = item["id"]
+            if not re.fullmatch(r"[a-z][a-z0-9_.-]*", key) or key in indicators:
+                raise ValueError("invalid_indicator_id")
+            indicators[key] = jsjson.fingerprint(item)
+    for item in body["directions"]:
+        key = item["id"]
+        if key not in indicators:
+            raise ValueError("unknown_direction_id")
+        indicators[key] = jsjson.fingerprint([indicators[key], item])
+    return {"code": code, "card_sha256": card["card_sha256"],
+            "inputs_sha256": body["inputs_sha256"], "indicators": indicators}
+
+
+def validate_codes(codes):
+    if (not isinstance(codes, list) or not codes or len(set(codes)) != len(codes)
+            or not all(isinstance(code, str) and TW_CODE.fullmatch(code) for code in codes)):
+        raise ValueError("invalid_codes")
+
+
+def manifest_path(root, name, create):
+    if not re.fullmatch(r"[\w-][\w.-]{0,79}", name):
+        raise ValueError("invalid_name")
+    for directory in (root, root / "regression", root / "regression" / name):
+        private_directory(directory, create)
+    return directory / "manifest.json"
+
+
+def read_manifest(path):
+    descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    with os.fdopen(descriptor, "rb") as stream:
+        info = os.fstat(stream.fileno())
+        if (not stat.S_ISREG(info.st_mode) or info.st_nlink != 1
+                or info.st_uid != os.getuid() or info.st_mode & 0o077):
+            raise ValueError("unsafe_manifest")
+        return jsjson.loads(stream.read())
+
+
+def record(path, codes, as_of, root, produce):
+    validate_codes(codes)
+    cutoff(as_of)
+    entries = [card_entry(code, as_of, produce(code, as_of, root)) for code in codes]
+    manifest = {"schema": "rk-card-regression/v1", "as_of": as_of, "cards": entries}
+    with NamedTemporaryFile(dir=path.parent) as stream:
+        stream.write((jsjson.canonical(manifest) + "\n").encode())
+        stream.flush()
+        os.fsync(stream.fileno())
+        try:
+            os.link(stream.name, path)
+        except FileExistsError:
+            if read_manifest(path) != manifest:
+                return 3, {"error": "baseline_exists"}
+    return 0, {"recorded": len(entries)}
+
+
+def verify(path, root, produce):
+    manifest = read_manifest(path)
+    if manifest["schema"] != "rk-card-regression/v1":
+        raise ValueError("invalid_manifest")
+    as_of, entries = manifest["as_of"], manifest["cards"]
+    cutoff(as_of)
+    validate_codes([entry["code"] for entry in entries])
+    changes = []
+    for old in entries:
+        code = old["code"]
+        try:
+            new = card_entry(code, as_of, produce(code, as_of, root))
+        except subprocess.CalledProcessError as error:
+            if error.returncode != 3:
+                raise
+            changes.append({"code": code, "missing": "card"})
+            continue
+        if new != old:
+            diff = sorted(key for key in new["indicators"].keys() | old["indicators"].keys()
+                          if new["indicators"].get(key) != old["indicators"].get(key))
+            if not all(re.fullmatch(r"[a-z][a-z0-9_.-]*", key) for key in diff):
+                raise ValueError("invalid_manifest")
+            changes.append({"code": code, "indicators": diff, "fields": [
+                key for key in ("card_sha256", "inputs_sha256") if new[key] != old[key]]})
+    return (3 if changes else 0), {"checked": len(entries), "changed": changes}
+
+
+def main(argv=None, produce=offline_card):
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    for action in ("record", "verify"):
+        command = commands.add_parser(action)
+        command.add_argument("--name", required=True)
+        command.add_argument("--market-dir", type=Path)
+        if action == "record":
+            command.add_argument("--codes", required=True, help="comma-separated stock codes")
+            command.add_argument("--as-of", required=True)
+    args = parser.parse_args(argv)
+    try:
+        root = private_root(args.market_dir or os.environ.get("RK_MARKET_DIR")
+                            or Path(os.environ.get("RK_HOME", "~/rk-data")) / "market")
+        path = manifest_path(root, args.name, args.command == "record")
+        if args.command == "record":
+            status, report = record(path, args.codes.split(","), args.as_of, root, produce)
+        else:
+            status, report = verify(path, root, produce)
+    except FileNotFoundError:
+        status, report = 3, {"error": "missing_input"}
+    except subprocess.CalledProcessError as error:
+        status = error.returncode if error.returncode in (3, 42, 43) else 2
+        report = {"error": "offline_card_failed"}
+    except (KeyError, TypeError, ValueError, OSError, RelayError):
+        status, report = 2, {"error": "invalid_regression_input"}
+    print(json.dumps(report, sort_keys=True))
+    return status
+
+
+if __name__ == "__main__":
+    sys.exit(main())
