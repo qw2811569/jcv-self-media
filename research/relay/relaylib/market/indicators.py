@@ -162,7 +162,9 @@ class History:
         if not rows:
             raise Missing("no_data")
         dates = sorted(rows)[-count:]
-        if len(dates) < count or date.fromisoformat(dates[-1]) < self.oldest_current(period):
+        if date.fromisoformat(dates[-1]) < self.oldest_current(period):
+            raise Missing("stale")
+        if len(dates) < count:
             raise Missing("insufficient_history")
         periods = []
         for day in dates:
@@ -183,7 +185,12 @@ class History:
     def oldest_current(self, period):
         today = self.as_of.date()
         if period == "week":
-            return today - timedelta(days=rules.MAX_TDCC_AGE_DAYS)
+            friday = today - timedelta(days=(today.weekday() - rules.TDCC_WEEK_END) % 7)
+            release = datetime.combine(friday + timedelta(days=1),
+                                       time(rules.TDCC_RELEASE_HOUR_NEXT_DAY), TAIPEI)
+            if self.as_of < release:
+                friday -= timedelta(weeks=1)
+            return friday - timedelta(days=rules.TDCC_WEEK_END)
         publication = time(*rules.PUBLICATION_TIME)
         if period == "month":
             due = today.replace(day=rules.MONTHLY_RELEASE_DAY)

@@ -159,17 +159,21 @@ class MarketIndicatorsTest(unittest.TestCase):
                      "medium.eps_trend", "medium.big400_ratio_change", "medium.big1000_ratio_change",
                      "medium.small50_ratio_change"):
             self.assertIsNone(output[name]["value"], name)
-            self.assertEqual(output[name]["missing"], "insufficient_history", name)
+            self.assertEqual(output[name]["missing"], "stale", name)
 
-    def test_monthly_and_quarterly_release_boundaries(self):
+    def test_periodic_release_boundaries(self):
         rows = {"revenue": [row("revenue", "2024-12-01", revenue_yoy=10)],
-                "fin_q": [row("fin_q", "2024-06-30", eps=1), row("fin_q", "2024-09-30", eps=2)]}
-        for deadline, name, expected in (("2025-02-10", "medium.revenue_yoy", "10.00"),
-                                         ("2025-03-31", "medium.eps_trend", "1.00")):
-            for stamp, value in (("23:58", expected), ("23:59", None)):
+                "fin_q": [row("fin_q", "2024-06-30", eps=1), row("fin_q", "2024-09-30", eps=2)],
+                "tdcc": [row("tdcc", "2025-01-17", big400_ratio=2), row("tdcc", "2025-01-24", big400_ratio=3)]}
+        for deadline, before, due, name, expected in (
+                ("2025-02-10", "23:58", "23:59", "medium.revenue_yoy", "10.00"),
+                ("2025-03-31", "23:58", "23:59", "medium.eps_trend", "1.00"),
+                ("2025-02-01", "11:59", "12:00", "medium.big400_ratio_change", "1.00")):
+            for stamp, value in ((before, expected), (due, None)):
                 output = compute_all(rows, code=CODE, as_of=f"{deadline}T{stamp}+08:00")
                 item = next(item for item in output if item["id"] == name)
                 self.assertEqual(item["value"], value)
+                self.assertEqual(item["missing"], None if value is not None else "stale")
 
     def test_intraday_and_missing_calendar(self):
         rows, benchmark, industry = sample()
