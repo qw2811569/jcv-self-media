@@ -105,10 +105,16 @@ def normalized_sources(sources, version, expected_window, release=False, window_
     for kind, entry in by_kind.items():
         if not entry.get("rule") or not entry.get("window"):
             gaps.append(kind)
+    forecast = by_kind.get("forecast-contracts.json", {})
+    forecast_rule = forecast.get("rule") or {}
     for field in combined:
         fields = {key for entry in by_kind.values() for key in (entry.get(field) or {})}
         for key in sorted(fields):
+            if field == "rule" and key == "large_hit_min_abs" and forecast_rule.get("large_hit_policy") == "none":
+                continue
             claims = [(entry["ref"], entry[field][key]) for entry in by_kind.values() if key in (entry.get(field) or {})]
+            if field == "rule" and key == "large_hit_policy" and "large_hit_min_abs" in forecast_rule:
+                claims.append((forecast["ref"], {"large_hit_min_abs": forecast_rule["large_hit_min_abs"]}))
             if field == "window" and key in expected_window:
                 claims.append(({"kind": "claim_window"}, expected_window[key]))
             if len({fingerprint(value) for _, value in claims}) > 1:
@@ -116,7 +122,6 @@ def normalized_sources(sources, version, expected_window, release=False, window_
                                   "values": [value for _, value in claims]})
             else:
                 combined[field][key] = claims[0][1]
-    forecast = by_kind.get("forecast-contracts.json", {})
     if not gaps and not conflicts and not window_blocked:
         validate_rule(forecast["rule"])
         validate_window(forecast["window"])

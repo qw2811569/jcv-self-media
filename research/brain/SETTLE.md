@@ -44,6 +44,6 @@ EP64 起請透過 `podcast` 提供具 SHA-256 與原件 mtime 的正式發行副
 | `podcast_commit` | 正式歷史第一父系上，發行時間以前最後改過該程式的完整提交 |
 | `path`、`blob_sha` | `podcast/tools/compute-verdicts.mjs` 與該檔完整 Git blob ID |
 
-先核對 `podcast_commit:path` 指向的物件。發行時刻取已驗 SHA 的 `published-calls.json` 中帶時區的 `issued_at`。程式提交必須嚴格早於發行時刻，保存點名檔的提交不得早於發行時刻。程式重讀該提交中本集點名檔的 Git blob 並比對副本 SHA-256。只有日期或缺發行時刻時記 `release_time_unproven`。正式歷史無法證明時留缺，不能拿工作樹或其他分支代替。只有 runtime_copy 而無可驗 Git 發行歷史時，程式預設值維持未證。Git 原文的預設值、升級條件與兩處呼叫都須符合支援的固定樣式，結算列記下各段行號、提交、Git blob ID 與內容 SHA-256。契約明訂的門檻優先，明訂 `large_hit_policy: "none"` 時不升級。基本判定為命中且需要預設值、卻缺少依據時，保留查得的價格與超額，判為 `unknown`。
+先核對 `podcast_commit:path` 指向的物件。發行時刻取已驗 SHA 的 `published-calls.json` 中帶時區的 `issued_at`。程式提交必須嚴格早於發行時刻，保存點名檔的提交不得早於發行時刻。程式重讀該提交中本集點名檔的 Git blob 並比對副本 SHA-256。只有日期或缺發行時刻時記 `release_time_unproven`。資料準備方須查明該錨點屬於當時正式發布的歷史。Git 物件可以重驗內容與提交先後，實際部署時間仍依發布紀錄。正式歷史無法證明時留缺。只有 runtime_copy 而無可驗 Git 發行歷史時，程式預設值維持未證。Git 原文的預設值、升級條件與兩處呼叫都須符合支援的固定樣式，結算列記下各段行號、提交、Git blob ID 與內容 SHA-256。固定樣式核對指定片段，更換程式內容後，其餘控制流程的適用性仍需依該版原文確認。契約明訂的門檻優先，明訂 `large_hit_policy: "none"` 時不升級。基本判定為命中且需要預設值、卻缺少依據時，保留查得的價格與超額，判為 `unknown`。
 
 `window_end_calendar` 可指定官方日曆副本 `{file, ref, supporting_refs?}`，其中 `ref` 含 `kind: "official_calendar"`、原件路徑與 SHA-256。讀取 TWSE 年度日曆副本的 `year`、`source_endpoint`、`non_trading_dates`。EP64 需要這項證據。窗尾遇休市時保留契約原日期，在收據列 `window_end_non_trading`、日期與日曆出處。`WINDOW_END_NON_TRADING_POLICY` 目前只支援 `unknown`。

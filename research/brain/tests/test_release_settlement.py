@@ -177,6 +177,15 @@ class ReleaseTests(unittest.TestCase):
         row = self.receipt(item)["settlement"]
         self.assertEqual((row["verdict"], row["big"]), ("hit", False))
 
+    def test_explicit_none_survives_a_secondary_threshold(self):
+        self.forecast["profile_snapshots"]["sample"]["large_hit_policy"] = "none"
+        item = self.item(62)
+        for index, source in enumerate(item["sources"]):
+            source["rule"].pop("large_hit_policy", None)
+            source["rule"]["large_hit_min_abs"] = 9 + index
+        row = self.receipt(item)["settlement"]
+        self.assertEqual((row["verdict"], row["big"]), ("hit", False))
+
     def test_omitted_upgrade_step_still_uses_release_program(self):
         del self.forecast["evaluation_order"]
         self.assertTrue(self.receipt(self.item())["settlement"]["big"])

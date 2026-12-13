@@ -84,7 +84,7 @@ def compile_profile(document, call_id):
                     raise ValueError("unsupported_red_day_rule")
                 rule["red_days"] = {"min_fraction": "0.6"}
         if profile.get("large_hit_policy") == "none":
-            pass
+            rule["large_hit_policy"] = "none"
         else:
             upgrade = document.get("large_hit_rule")
             minimum = re.match(r"hit 且 \|excess\| >= (" + NUM + r")pp", upgrade or "")

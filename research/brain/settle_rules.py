@@ -58,7 +58,9 @@ def evaluate(rule, price, raw_rows, adjusted, flows, sessions, base_date):
             return "unknown", False, "missing_confirmation_inputs"
         if not confirmed:
             return "void", False, "confirmation_not_met"
-    if verdict == "hit" and "large_hit_min_abs" in rule:
+    if rule.get("large_hit_policy") == "none":
+        big = False
+    elif verdict == "hit" and "large_hit_min_abs" in rule:
         minimum = rule["large_hit_min_abs"]
         if minimum is None:
             return "unknown", False, "missing_large_hit_threshold"
@@ -106,7 +108,7 @@ def red_days(spec, rows, sessions, base_date):
 
 def validate_rule(rule):
     allowed = {"metric", "price_basis", "benchmark", "bands", "precision",
-               "large_hit_min_abs", "invalidation", "confirmation", "red_days"}
+               "large_hit_min_abs", "large_hit_policy", "invalidation", "confirmation", "red_days"}
     if not isinstance(rule, dict) or rule.keys() - allowed:
         raise ValueError("invalid_rule")
     if rule.get("metric") not in METRICS or rule.get("price_basis") not in (
@@ -122,6 +124,8 @@ def validate_rule(rule):
         raise ValueError("open_baseline_benchmark_unsupported")
     if "precision" in rule and (type(rule["precision"]) is not int or not 0 <= rule["precision"] <= 12):
         raise ValueError("invalid_rule_precision")
+    if "large_hit_policy" in rule and rule["large_hit_policy"] != "none":
+        raise ValueError("invalid_large_hit_policy")
     minimum = rule.get("large_hit_min_abs")
     if minimum is not None and number(minimum) <= 0:
         raise ValueError("invalid_large_hit_rule")
