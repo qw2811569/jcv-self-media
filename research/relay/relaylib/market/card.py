@@ -86,8 +86,35 @@ def latest_deck(decks, code, cutoff):
     return None
 
 
+# Single-series rulers can only run short of trading sessions or of their own data.
+DAILY_WINDOWS = {
+    **{f"short.{field}_change_{lag}d": ("margin", lag + 1)
+       for field in ("margin_balance", "short_balance") for lag in rulers.BALANCE_LAGS},
+    "short.sbl_change": ("sbl", rulers.SBL_LAG + 1),
+    "short.volume_ratio": ("price", rulers.VOLUME_SESSIONS),
+    "short.gap": ("price_adj", rulers.GAP_LAG + 1),
+    **{f"swing.ret_{lag}d": ("price_adj", lag + 1) for lag in rulers.RETURN_LAGS},
+    **{f"swing.ma_{count}d": ("price_adj", count) for count in rulers.MA_SESSIONS},
+    "swing.high_52w": ("price_adj", rulers.HIGH_52W_SESSIONS),
+    "swing.atr_14d": ("price", rulers.ATR_SESSIONS + 1),
+    "swing.drawdown": ("price_adj", rulers.DRAWDOWN_SESSIONS),
+    **{f"medium.{field}_pctile_{years}y": ("valuation", years * rulers.SESSIONS_PER_YEAR)
+       for field in ("pe", "pb") for years in rulers.VALUATION_YEARS},
+}
+
+
 def absent_daily_inputs(ident, history):
     try:
+        if ident in DAILY_WINDOWS:
+            dataset, count = DAILY_WINDOWS[ident]
+            history.days(dataset, count)
+            return {dataset}
+        if ident in ("short.inst_streak", "short.trust_streak", "short.dealer_streak"):
+            latest = history.days("inst", 1)[0]
+            end = history.sessions.index(latest) + 1
+            dates = history.sessions[max(0, end - rulers.STREAK_LIMIT):end]
+            # B7 already ruled out a zero or reversal before the gap.
+            return {"inst"} if any(day not in history.series["inst"] for day in dates) else {"index_tr"}
         if ident.startswith("short.") and ident.endswith("_volume_pct"):
             dates = history.days("inst", rulers.VOLUME_SESSIONS)
             windows = {"price": dates, "inst": dates[-1:]}
@@ -104,8 +131,8 @@ def absent_daily_inputs(ident, history):
             windows = {"price_adj": endpoints, dataset: endpoints}
         else:
             return set()
-    except Missing:
-        return set()
+    except Missing as error:
+        return {"index_tr"} if str(error) == "insufficient_history" else set()
     return {dataset for dataset, dates in windows.items() if any(day not in history.series[dataset] for day in dates)}
 
 

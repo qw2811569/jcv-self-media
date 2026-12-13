@@ -337,6 +337,31 @@ class CardTests(unittest.TestCase):
         self.assertEqual(status, 3)
         self.assertEqual([row["code"] for row in json.loads(raw)["rows"]], ["9991", "9992"])
 
+    def history_gaps(self, dataset, removed_index):
+        with patch.object(sys, "path", [str(AREA / "tests"), *sys.path]):
+            from test_market_indicators import AS_OF, sample
+        series, benchmark, industry = sample()
+        series.update(index_tr=benchmark, industry_index=industry)
+        del series[dataset][removed_index]
+        output = io.StringIO()
+        with patch.object(self.store, "rows", side_effect=lambda name, *args, **kwargs: series[name]), \
+                contextlib.redirect_stdout(output):
+            status = rk.main(["--home", str(self.home), "card", "9991", "--offline", "--as-of", AS_OF,
+                              "--market-dir", str(self.market), "--json"], pins_path=None,
+                             market_factory=lambda *args, **kwargs: self.store)
+        self.assertEqual(status, 3)
+        return {gap["dataset"] for gap in json.loads(output.getvalue())["body"]["missing"]
+                if gap["reason"] == "insufficient_history"}
+
+    def test_latest_institution_and_margin_rows_missing_with_full_calendar(self):
+        for dataset in ("inst", "margin"):
+            with self.subTest(dataset=dataset):
+                self.assertEqual(self.history_gaps(dataset, -1), {dataset})
+
+    def test_early_valuation_row_and_short_calendar_have_distinct_gaps(self):
+        self.assertEqual(self.history_gaps("valuation", 0), {"valuation"})
+        self.assertEqual(self.history_gaps("index_tr", 0), {"index_tr"})
+
     def test_source_errors_keep_card_and_most_severe_status(self):
         for dataset, reason, expected in (("inst", "finmind_maintenance", 3), ("price_adj", "finmind_token_missing", 3),
                                           ("price", "market_source_error", 3), ("sbl", "market_daily_cap", 43),
