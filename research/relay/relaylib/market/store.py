@@ -111,6 +111,14 @@ class MarketStore:
         save(self.root / "receipts" / name, raw)
         return name
 
+    def _raw(self, sha):
+        if not re.fullmatch("[0-9a-f]{64}", str(sha)):
+            raise RelayError("market_raw_corrupt")
+        raw = safe_path(self.root / "raw" / sha).read_bytes()
+        if digest(raw) != sha:
+            raise RelayError("market_raw_corrupt")
+        return raw
+
     def _response(self, request):
         # A bulk official response may be reused by many companies. Cache only successful
         # documents. A current snapshot is eligible for revalidation on the next day.
@@ -118,12 +126,7 @@ class MarketStore:
         pointer = self.root / "requests" / (key + ".json")
         meta = load(pointer)
         if meta:
-            if not re.fullmatch("[0-9a-f]{64}", str(meta.get("raw_sha256", ""))):
-                raise RelayError("market_raw_corrupt")
-            raw = safe_path(self.root / "raw" / meta["raw_sha256"]).read_bytes()
-            if digest(raw) != meta["raw_sha256"]:
-                raise RelayError("market_raw_corrupt")
-            return raw, meta
+            return self._raw(meta["raw_sha256"]), meta
         raw = self.client.get(request)
         fingerprint = digest(raw)
         path = safe_path(self.root / "raw" / fingerprint)
@@ -164,22 +167,40 @@ class MarketStore:
                 diff = [k for k in shared if primary[k] != secondary[k]]
                 supplement = sorted(k for k in primary if primary[k] is None and secondary[k] is not None)
                 row["values"] = dict(primary, **{k: secondary[k] for k in supplement})
+                scope_fields = []
+                scope_differences = {}
+                if (dataset == "price" and official["source"]["kind"] == "tpex"
+                        and any(secondary[k] is not None for k in ("volume", "turnover"))):
+                    scope_fields = ["volume", "turnover"]
+                    # A pair always has one coherent volume/turnover scope. If the
+                    # inclusive source itself lacks a field, leave that field missing.
+                    row["values"].update({k: secondary[k] for k in scope_fields})
+                    scope_differences = {k: [primary[k], secondary[k]] for k in scope_fields if k in diff}
+                    diff = [k for k in diff if k not in scope_fields]
+                    shared = [k for k in shared if k not in scope_fields]
                 if shared:
                     row["crosscheck"] = {"other_kind": "finmind", "equal": not diff, "fields_differ": diff}
-                if diff or supplement:
+                if diff or supplement or scope_fields:
                     evidence = {"dataset": dataset, "code": code, "date": date,
-                                "observations": [official, other], "finmind_fields": supplement,
+                                "observations": [official, other], "finmind_fields": sorted(set(supplement + scope_fields)),
                                 "differences": {k: [primary[k], secondary[k]] for k in diff}}
-                    if dataset == "price" and official["source"]["kind"] == "tpex":
+                    combined = dict(official["source"])
+                    if scope_fields:
                         evidence["official_reporting_units"] = {"volume": "lots", "turnover": "thousand_twd"}
-                        evidence["official_minus_finmind"] = {
-                            k: sources.dec(sources.diff(primary[k], secondary[k])) for k in diff}
+                        evidence["scope_difference"] = scope_differences
+                        evidence["official_minus_finmind"] = {k: sources.dec(sources.diff(*pair))
+                                                             for k, pair in scope_differences.items()}
+                        evidence["within_one_reporting_unit"] = [
+                            k for k, delta in evidence["official_minus_finmind"].items() if abs(sources.number(delta)) < 1000]
+                        combined["volume_scope"] = "incl_block"
+                        combined["ref"] = combined["ref"].split("#", 1)[0] + "#volume_scope=incl_block_via_FinMind;tradingStock_excludes_blocks"
                     receipt = self._receipt("crosscheck", evidence)
-                    row["source"] = dict(official["source"], ref=official["source"]["ref"] + " | crosscheck=" + receipt)
+                    row["source"] = dict(combined, ref=combined["ref"] + " | crosscheck=" + receipt)
                     row["available_at"] = max(official["available_at"], other["available_at"])
                     self.differences += bool(diff)
             if prior:
-                if prior["values"] == row["values"] and prior["source"]["kind"] == row["source"]["kind"]:
+                if (prior["values"] == row["values"] and prior["source"]["kind"] == row["source"]["kind"]
+                        and prior["source"].get("volume_scope") == row["source"].get("volume_scope")):
                     if not row["crosscheck"] or prior["crosscheck"] == row["crosscheck"]:
                         continue
                 row["revision"] = prior["revision"] + 1
@@ -198,9 +219,14 @@ class MarketStore:
         today = now.date().isoformat()
         hint = self.market_hint.get(code)
         sessions = []
-        dated_boards = []
-        if dataset == "daytrade":
+        dated_boards, traded_on = [], {}
+        if dataset in sources.BOARD_UNITS:
+            if not hint and self.client.finmind:
+                self.industry_of(code, as_of=limit.isoformat())
+                hint = self.market_hint.get(code)
             dated_boards = load(self.root / "industry" / (code + ".json"), [])
+            traded_on = {r["date"]: r["source"]["kind"] for r in self._history("price", code, start, end)
+                         if r["source"]["kind"] in ("twse", "tpex")}
         daily = dataset in ("industry_index", "inst", "margin", "sbl", "daytrade", "foreign_hold", "valuation")
         if daily:
             calendar_end = min(now.date(), calendar.day(end) + dt.timedelta(days=21)) if dataset == "daytrade" else calendar.day(end)
@@ -247,16 +273,19 @@ class MarketStore:
                                 if not lo <= date <= hi or req.sample and date != req.sample:
                                     continue
                                 market = req.kind
-                                if dataset == "daytrade" and req.kind == "finmind":
-                                    dated = [r for r in dated_boards if r["date"] <= date]
-                                    market = max(dated, key=lambda r: (r["date"], r["source"] != "finmind"))["market"] if dated else "tpex"
+                                if dataset in sources.BOARD_UNITS and req.kind == "finmind":
+                                    dated = [r for r in dated_boards if r.get("board_since", r["date"]) <= date]
+                                    market = traded_on.get(date)
+                                    if not market:
+                                        market = max(dated, key=lambda r: (r["date"], r["source"] != "finmind"))["market"] if dated else "tpex"
                                 release = calendar.available_at(dataset, date, announced, market=market, sessions=sessions)
                                 if not release or (dataset == "daytrade" and market == "tpex"
                                                    and calendar.cutoff(release) > now):
                                     continue
+                                fields, evidence = sources.row_evidence(dataset, fields, meta, market)
                                 row = {"schema": "market-row/v1", "dataset": dataset, "code": code,
                                        "date": date, "available_at": release, "values": fields,
-                                       "units": sources.UNITS[dataset], "source": meta}
+                                       "units": sources.UNITS[dataset], "source": evidence}
                                 observations.setdefault(date, []).append(row)
                             if dataset == "price_adj":
                                 new_batch = {"start": lo, "end": hi, "raw_sha256": meta["raw_sha256"]}
@@ -338,11 +367,7 @@ class MarketStore:
             if batch["end"] < start or batch["start"] > end:
                 continue
             sha = batch["raw_sha256"]
-            if not re.fullmatch("[0-9a-f]{64}", sha):
-                raise RelayError("market_raw_corrupt")
-            raw = safe_path(self.root / "raw" / sha).read_bytes()
-            if digest(raw) != sha:
-                raise RelayError("market_raw_corrupt")
+            raw = self._raw(sha)
             batch_values = {d: v for d, v, _ in sources.fm_records(raw, "price_adj", code)}
             eligible = [row for row in rows if row["values"] == batch_values.get(row["date"])]
             if len(eligible) > len(best):
@@ -353,6 +378,48 @@ class MarketStore:
 
     def sessions(self, start, end, *, as_of):
         return calendar.sessions(self, start, end, as_of=as_of)
+
+    def _daytrade_gap_counts(self, code, sessions, end, have, missing, limit, board):
+        # Distinguish successful lookups that actually cover an asset/date
+        # from a day never queried, and from an OTC publication still pending.
+        from urllib.parse import parse_qs
+        absent, present = set(), set()
+        for path in safe_path(self.root / "requests").glob("*.json") if missing else ():
+            meta = load(path)
+            endpoint, _, query = meta["ref"].partition("?")
+            params = parse_qs(query.partition("#")[0])
+            sample = set()
+            if endpoint == sources.FM["daytrade"] and params.get("data_id") == [code]:
+                start, finish = params["start_date"][0], params["end_date"][0]
+                sample.update(d for d in missing if start <= d <= finish)
+            elif endpoint in ("stat", "TWTB4U") and meta["kind"] == board:
+                date = sources.parse_day(params.get("date", [None])[0])
+                if date in missing:
+                    sample.add(date)
+            if sample:
+                fetched = calendar.cutoff(meta["fetched_at"])
+                sampled = set()
+                for d in sample:
+                    release = calendar.available_at("daytrade", d, market=board, sessions=sessions)
+                    if d in sessions and release and calendar.cutoff(release) <= fetched:
+                        sampled.add(d)
+                if not sampled:
+                    continue
+                raw = self._raw(meta["raw_sha256"])
+                req = sources.Request(meta["kind"], endpoint, "", {}, date=next(iter(sampled)))
+                dates = {d for d, _, _ in sources.records(req, raw, "daytrade", code)}
+                present.update(sampled & dates)
+                absent.update(sampled - dates)
+        inspected = absent - present
+        pending = 0
+        for d in sessions:
+            if d > end or d in have or d in missing:
+                continue
+            release = calendar.available_at("daytrade", d, market=board, sessions=sessions)
+            if not release or calendar.cutoff(release) > limit:
+                pending += 1
+        return {"awaiting_final": pending, "source_missing": len(inspected),
+                "not_fetched": len(missing) - len(inspected)}
 
     def coverage(self, dataset, code, start, end, *, as_of):
         try:
@@ -368,10 +435,17 @@ class MarketStore:
         if dataset == "daytrade" and not hint:
             classifications = load(self.root / "industry" / (code + ".json"), [])
             eligible = [r for r in classifications if r["date"] <= limit.date().isoformat()]
-            hint = max(eligible, key=lambda r: r["date"])["market"] if eligible else "tpex"
+            hint = max(eligible, key=lambda r: r["date"])["market"] if eligible else None
+            if not hint:
+                prices = [r for r in self._history("price", code, start, end)
+                          if r["source"]["kind"] in ("twse", "tpex") and calendar.cutoff(r["available_at"]) <= limit]
+                hint = max(prices, key=lambda r: r["date"])["source"]["kind"] if prices else "tpex"
         calendar_end = min(calendar.day(end) + dt.timedelta(days=21), limit.date()) if dataset == "daytrade" else calendar.day(end)
         if calendar_end < calendar.day(start):
-            return {"have": 0, "expected": 0, "missing_dates": [], "reason": "not_fetched"}
+            result = {"have": 0, "expected": 0, "missing_dates": [], "reason": "not_fetched"}
+            if dataset == "daytrade":
+                result["gap_counts"] = {"awaiting_final": 0, "source_missing": 0, "not_fetched": 0}
+            return result
         sessions = self.sessions(start, calendar_end.isoformat(), as_of=as_of)
         expected = set(calendar.periods(dataset, start, end, sessions, limit, market=hint)) | have
         if dataset not in ("tdcc", "revenue", "fin_q"):
@@ -396,7 +470,10 @@ class MarketStore:
             reason = "unit_unconfirmed"
         elif not have and (dataset, code) in self.no_sources:
             reason = "no_source"
-        return {"have": len(have), "expected": len(expected), "missing_dates": missing, "reason": reason}
+        result = {"have": len(have), "expected": len(expected), "missing_dates": missing, "reason": reason}
+        if dataset == "daytrade":
+            result["gap_counts"] = self._daytrade_gap_counts(code, sessions, end, have, missing, limit, hint)
+        return result
 
     def industry_of(self, code, *, as_of):
         self._check("industry_index", code, "1970-01-01", "1970-01-01", as_of)
@@ -421,9 +498,7 @@ class MarketStore:
             sources_by_raw[key] = max(observed, sources_by_raw.get(key, observed))
         series = {}
         for (endpoint, sha), _ in sorted(sources_by_raw.items(), key=lambda item: item[1]):
-            raw = safe_path(self.root / "raw" / sha).read_bytes()
-            if digest(raw) != sha:
-                raise RelayError("market_raw_corrupt")
+            raw = self._raw(sha)
             for key, fields in sources.raw_unit_observations(endpoint, raw, tracked):
                 for field, value in fields.items():
                     n = sources.number(value)

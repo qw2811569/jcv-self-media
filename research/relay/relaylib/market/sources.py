@@ -226,6 +226,29 @@ def parse_day(value):
         return None
 
 
+BOARD_UNITS = {"inst", "margin", "sbl", "daytrade"}
+
+
+def row_evidence(dataset, fields, source, market):
+    source = dict(source)
+    if dataset == "price":
+        otc = source["kind"] == "tpex"
+        source["volume_scope"] = "excl_block" if otc else "incl_block"
+        source["ref"] += "#volume_scope=" + source["volume_scope"]
+    if dataset not in BOARD_UNITS:
+        return fields, source
+    ref = source["ref"].split("#", 1)[0]
+    if market != "twse":
+        return dict.fromkeys(fields), dict(source, ref=ref + "#unit_unconfirmed")
+    evidence = {"inst": "T86_shares_to_lots", "margin": "margin_document_lots",
+                "daytrade": "TWTB4U_shares", "sbl": "TWT93U_shares_to_lots"}
+    ref += "#" + evidence[dataset] + "+unit-check_2026-12-13_n2"
+    if dataset == "sbl":
+        fields = dict(fields, sbl_sell=None)
+        ref += ",sbl_sell=unit_unconfirmed"
+    return fields, dict(source, ref=ref)
+
+
 def records_by_level(rows):
     # TDCC's 15 classes are disjoint. Never treat a missing class as zero.
     classes = {}
@@ -277,9 +300,11 @@ def fm_fields(dataset, rows):
     if dataset == "margin":
         return dict(margin_balance=r.get("MarginPurchaseTodayBalance"),
                     margin_change=diff(r.get("MarginPurchaseTodayBalance"), r.get("MarginPurchaseYesterdayBalance")),
-                    short_balance=None, short_change=None)
+                    short_balance=r.get("ShortSaleTodayBalance"),
+                    short_change=diff(r.get("ShortSaleTodayBalance"), r.get("ShortSaleYesterdayBalance")))
     if dataset == "sbl":
-        return {}
+        balance = number(r.get("SBLShortSalesCurrentDayBalance"))
+        return {"sbl_balance": balance / 1000 if balance is not None else None}
     if dataset == "daytrade":
         return {"daytrade_volume": r.get("Volume"), "daytrade_ratio": None}
     if dataset == "foreign_hold":
@@ -493,7 +518,10 @@ def official_fields(ds, r, cells, title, kind):
                 "trust_net": lots("投信買賣超股數"), "dealer_net": lots("自營商買賣超股數"),
                 "total_net": lots("三大法人買賣超股數")}
     if ds == "margin":
-        return {}  # Public table does not declare the unit of its stock-level balances.
+        if kind == "twse" and len(cells) >= 14 and "今日餘額" in r and "前日餘額" in r:
+            return {"margin_balance": cells[6], "margin_change": diff(cells[6], cells[5]),
+                    "short_balance": cells[12], "short_change": diff(cells[12], cells[11])}
+        return {}
     if ds == "sbl":
         def lots(*names):
             val = number(pick(r, *names))
@@ -632,6 +660,9 @@ def industry_of(store, code, limit):
                     if name and market and date:
                         entry = {"date": date, "market": market, "industry": name, "source": source["kind"],
                                  "index_code": industry_code(market, name)}
+                        listed = parse_day(pick(r, "上市日期", "上櫃日期", "DateOfListing", "ListingDate"))
+                        if listed and listed <= date:
+                            entry["board_since"] = listed
                         if entry not in entries:
                             entries.append(entry)
             save(path, packed(entries))

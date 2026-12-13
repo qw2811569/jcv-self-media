@@ -4,6 +4,10 @@
   "type": "object",
   "additionalProperties": false,
   "required": ["schema", "dataset", "code", "date", "available_at", "values", "units", "source", "revision", "crosscheck"],
+  "allOf": [
+    {"if": {"properties": {"dataset": {"const": "price"}}},
+     "then": {"properties": {"source": {"required": ["volume_scope"]}}}}
+  ],
   "properties": {
     "schema": {"const": "market-row/v1"},
     "dataset": {"enum": ["price", "price_adj", "index_tr", "industry_index", "inst", "margin", "sbl", "daytrade", "foreign_hold", "valuation", "tdcc", "revenue", "fin_q"]},
@@ -18,6 +22,7 @@
       "required": ["kind", "ref", "fetched_at", "raw_sha256"],
       "properties": {
         "kind": {"enum": ["twse", "tpex", "tdcc", "mops", "finmind", "fixture"]},
+        "volume_scope": {"enum": ["incl_block", "excl_block"]},
         "ref": {"type": "string", "minLength": 1}, "fetched_at": {"type": "string", "format": "date-time"},
         "raw_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
       }

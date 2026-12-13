@@ -229,7 +229,7 @@ except RelayError as err:
         self.assertEqual(fm("margin", {"MarginPurchaseTodayBalance": 7, "MarginPurchaseYesterdayBalance": 2})["margin_change"], "5")
         self.assertEqual(table("sbl", ["代號", "當日賣出", "當日餘額"], [CODE, "1,500", "2,000"]),
                          {"sbl_sell": "1.5", "sbl_balance": "2"})
-        self.assertEqual(fm("sbl", {"SBLShortSalesCurrentDayBalance": 102}), {"sbl_sell": None, "sbl_balance": None})
+        self.assertEqual(fm("sbl", {"SBLShortSalesCurrentDayBalance": 102}), {"sbl_sell": None, "sbl_balance": "0.102"})
         self.assertEqual(table("daytrade", ["證券代號", "當日沖銷交易成交股數"], [CODE, "200"])["daytrade_volume"], "200")
         self.assertEqual(fm("foreign_hold", {"ForeignInvestmentSharesRatio": 5})["foreign_ratio"], "5")
         self.assertEqual(fm("valuation", {"PER": -3, "PBR": 2}), {"pe": None, "pb": "2", "dividend_yield": None})
@@ -288,7 +288,8 @@ except RelayError as err:
                 if "21:29" in cutoff:
                     self.assertEqual(rows, [])
                 else:
-                    self.assertEqual([(r["date"], r["values"]["daytrade_volume"]) for r in rows], [(PREV, "1200")])
+                    self.assertEqual([(r["date"], r["values"]["daytrade_volume"]) for r in rows], [(PREV, None)])
+                    self.assertIn("unit_unconfirmed", rows[0]["source"]["ref"])
             coverage = online.coverage("daytrade", CODE, PREV, DAY, as_of=clock.isoformat())
             self.assertEqual(coverage["expected"], 1)
             self.assertEqual(coverage["missing_dates"], [])
@@ -365,6 +366,73 @@ except RelayError as err:
                         self.assertEqual(queried, [DAY[:7].replace("-", "") + "01"])
                 else:
                     self.assertEqual(calls[before:], [])
+
+    def test_otc_scope_and_official_ohlc_are_independently_auditable(self):
+        from unittest.mock import patch
+        def reply(req):
+            if req.kind == "finmind":
+                body = {"status": 200, "data": [{"date": DAY, "stock_id": CODE, "close": "9",
+                                                  "Trading_Volume": 1200000, "Trading_money": 12345678}]}
+            else:
+                body = {"stat": "ok", "fields": ["日 期", "成交張數", "成交仟元", "收盤"],
+                        "data": [[DAY, "333", "3210", "9"]]}
+            return 200, json.dumps(body).encode()
+        with patch.dict(sources.LIMITS, finmind=(300, 0), tpex=(100, 0)):
+            for paired in (False, True):
+                root = self.root / ("paired" if paired else "official")
+                online = MarketStore(root, now_fn=lambda: CLOCK, ledger_dir=self.ledger,
+                                     finmind_env_file="injected" if paired else None,
+                                     transports={"finmind": reply, "tpex": reply})
+                online.market_hint[CODE] = "tpex"
+                row, = online.rows("price", CODE, DAY, DAY, as_of=DAY)
+                self.assertEqual(row["source"]["volume_scope"], "incl_block" if paired else "excl_block")
+                self.assertEqual(row["values"]["volume"], "1200000" if paired else "333000")
+                self.assertEqual(online.differences, 0)
+                if paired:
+                    self.assertTrue(row["crosscheck"]["equal"])
+                    path, = (root / "receipts").glob("*crosscheck*.json")
+                    receipt = json.loads(path.read_bytes())
+                    self.assertEqual(set(receipt["scope_difference"]), {"volume", "turnover"})
+                    self.assertEqual(receipt["official_minus_finmind"]["volume"], "-867000")
+
+    def test_board_specific_units(self):
+        example = {"sbl_sell": "7", "sbl_balance": "8.25"}
+        for market, expected in (("twse", "8.25"), ("tpex", None), (None, None)):
+            fields, meta = sources.row_evidence("sbl", example, {"kind": "finmind", "ref": "fixture"}, market)
+            self.assertEqual(fields, {"sbl_sell": None, "sbl_balance": expected})
+            self.assertIn("unit_unconfirmed", meta["ref"])
+            if market == "twse":
+                self.assertIn("unit-check_2026-12-13_n2", meta["ref"])
+
+    def test_completed_tpex_range_does_not_retry_unpublished_tail(self):
+        from unittest.mock import patch
+        days = [PREV, DAY, "2026-09-16", "2026-09-17"]
+        now = dt.datetime(2026, 9, 17, 22, tzinfo=TAIPEI)
+        calls = []
+        def reply(req):
+            calls.append(req.endpoint)
+            if req.endpoint == "TaiwanStockTotalReturnIndex":
+                data = [{"date": d, "stock_id": "TAIEX", "price": 20} for d in days]
+            elif req.endpoint == "TaiwanStockDayTrading":
+                data = [{"date": PREV, "stock_id": CODE, "Volume": 20}]
+            elif req.endpoint == "MFI94U":
+                return 200, json.dumps({"stat": "OK", "fields": ["日期", "發行量加權股價報酬指數"],
+                                        "data": [[d, 20] for d in days]}).encode()
+            else:
+                return 200, json.dumps({"stat": "ok", "date": req.date, "fields": ["證券代號"], "data": []}).encode()
+            return 200, json.dumps({"status": 200, "data": data}).encode()
+        with patch.dict(sources.LIMITS, {kind: (100, 0) for kind in sources.LIMITS}):
+            for run in (1, 2):
+                before = len(calls)
+                store = MarketStore(self.market, now_fn=lambda: now, ledger_dir=self.ledger,
+                                    finmind_env_file="injected", transports=dict.fromkeys(sources.LIMITS, reply))
+                store.market_hint[CODE] = "tpex"
+                result = store.coverage("daytrade", CODE, PREV, days[-1], as_of=now.isoformat())
+                self.assertEqual(result["expected"], 2)
+                self.assertEqual(result["missing_dates"], [DAY])
+                self.assertEqual(result["gap_counts"], {"awaiting_final": 2, "source_missing": 1, "not_fetched": 0})
+                if run == 2:
+                    self.assertEqual(before, len(calls))
 
     def test_unit_check_pairs_raw_stock_and_date_and_only_emits_counts(self):
         from relaylib.market.store import digest, packed, save
