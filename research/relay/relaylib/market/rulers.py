@@ -6,6 +6,7 @@
 """
 
 from decimal import Decimal
+from datetime import time
 
 
 VERSION = "market-rulers/v0-provisional"
@@ -33,7 +34,12 @@ FINANCIAL_QUARTERS = 2
 HOLDING_WEEKS = 2
 VALUATION_YEARS = (3, 5)
 EXCLUDE_HISTORICAL_NULL = ("pe",)
+MIN_VALID_FRACTION = Decimal("0.5")
 SESSIONS_PER_YEAR = 252
+PRICE_RELEASE = time(17, 30)
+DAILY_RELEASE = {"inst": time(20), "daytrade": time(21, 30), "valuation": time(18),
+                 "margin": time(21, 30), "sbl": time(22, 30)}
+TPEX_DAYTRADE_LAG = 2
 SHARES_PER_LOT = 1000
 PERCENT = 100
 TWO_PLACES = Decimal("0.01")

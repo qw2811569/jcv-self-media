@@ -8,8 +8,6 @@ from . import rulers as rules
 
 
 TAIPEI = timezone(timedelta(hours=8))
-DAILY_RELEASE = {"inst": time(18), "daytrade": time(18), "valuation": time(18),
-                 "margin": time(21, 30), "sbl": time(21, 30)}
 
 
 class Missing(Exception):
@@ -63,8 +61,14 @@ class History:
             raise Missing("no_data")
         sessions = self.sessions
         if (sessions and sessions[-1] == self.as_of.date().isoformat()
-                and self.as_of.time() < DAILY_RELEASE.get(dataset, time(14, 30))):
+                and self.as_of.time() < rules.DAILY_RELEASE.get(dataset, rules.PRICE_RELEASE)):
             sessions = sessions[:-1]
+        if dataset == "daytrade":
+            latest = self.series[dataset][max(self.series[dataset])]
+            kind = latest["source"]["kind"]
+            delayed = _timestamp(latest["available_at"]).date() > date.fromisoformat(latest["date"])
+            if kind == "tpex" or (kind not in ("twse", "tpex") and delayed):
+                sessions = sessions[:-rules.TPEX_DAYTRADE_LAG]
         if len(sessions) < count:
             raise Missing("insufficient_history")
         return sessions[-count:]
@@ -190,7 +194,7 @@ class History:
                                        time(rules.TDCC_RELEASE_HOUR_NEXT_DAY), TAIPEI)
             if self.as_of < release:
                 friday -= timedelta(weeks=1)
-            return friday - timedelta(days=rules.TDCC_WEEK_END)
+            return friday - timedelta(days=friday.weekday())
         publication = time(*rules.PUBLICATION_TIME)
         if period == "month":
             due = today.replace(day=rules.MONTHLY_RELEASE_DAY)
@@ -220,6 +224,8 @@ class History:
         if values[-1] is None:
             raise Missing("not_applicable")
         valid = [value for value in values if value is not None]
+        if len(valid) < len(dates) * rules.MIN_VALID_FRACTION:
+            raise Missing("insufficient_history")
         return Decimal(sum(value <= values[-1] for value in valid)) * rules.PERCENT / len(valid)
 
 
@@ -277,7 +283,7 @@ def compute_all(rows_by_dataset, *, code, as_of, ruler=rules.VERSION,
             for lag in rules.BALANCE_LAGS:
                 add(f"short.{field}_change_{lag}d", f"{label}餘額{lag}日變化", "lots",
                     history.difference, "margin", field, lag)
-        add("short.sbl_change", "借券賣量變化", "lots", history.difference,
+        add("short.sbl_change", "借券放空量變化", "lots", history.difference,
             "sbl", "sbl_sell", rules.SBL_LAG)
         add("short.daytrade_pct", "當沖比", "pct", history.daytrade,
             threshold=rules.DIRECTIONLESS)
@@ -296,10 +302,10 @@ def compute_all(rows_by_dataset, *, code, as_of, ruler=rules.VERSION,
         add("swing.atr_14d", "14日平均真實波幅", "twd", history.atr, threshold=rules.DIRECTIONLESS)
         add("swing.drawdown", "近期高點回檔幅度", "pct", history.distance, rules.DRAWDOWN_SESSIONS, "high")
         add("medium.revenue_yoy", "月營收年增率", "pct", history.periodic, "revenue", "revenue_yoy", 1, "month")
-        add("medium.revenue_trend", f"近{rules.REVENUE_MONTHS}月營收年增率變化", "pp", history.periodic,
+        add("medium.revenue_trend", f"營收年增率較{rules.REVENUE_MONTHS - 1}個月前變化", "pp", history.periodic,
             "revenue", "revenue_yoy", rules.REVENUE_MONTHS, "month")
         for field, label, unit in (("gross_margin", "毛利率", "pp"), ("eps", "EPS", "twd")):
-            add("medium." + field + "_trend", f"近{rules.FINANCIAL_QUARTERS}季{label}變化", unit, history.periodic,
+            add("medium." + field + "_trend", f"{label}較{rules.FINANCIAL_QUARTERS - 1}季前變化", unit, history.periodic,
                 "fin_q", field, rules.FINANCIAL_QUARTERS, "quarter")
         for field, label in (("pe", "本益比"), ("pb", "股價淨值比")):
             for years in rules.VALUATION_YEARS:
@@ -307,7 +313,7 @@ def compute_all(rows_by_dataset, *, code, as_of, ruler=rules.VERSION,
                     history.percentile, field, years, threshold=rules.MEDIAN_PERCENTILE)
         for field, label in (("big400_ratio", "四百張以上"), ("big1000_ratio", "千張以上"),
                              ("small50_ratio", "未滿五十張")):
-            add("medium." + field + "_change", f"{label}持股比近{rules.HOLDING_WEEKS}週變化", "pp", history.periodic,
+            add("medium." + field + "_change", f"{label}持股比較{rules.HOLDING_WEEKS - 1}週前變化", "pp", history.periodic,
                 "tdcc", field, rules.HOLDING_WEEKS, "week")
     document = {"id": "medium.rk_num", "horizon": "medium", "ruler": ruler, "label": "財報數字",
                 "value": None, "unit": None, "direction": None, "as_of": cutoff.isoformat(),

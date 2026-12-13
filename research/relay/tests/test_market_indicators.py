@@ -18,7 +18,9 @@ BANNED = ("買進", "賣出", "推薦", "建議", "加碼", "減碼", "目標價
 
 
 def row(dataset, day, *, code=CODE, revision=0, available=None, **values):
-    stamp = available or day + "T21:30:00+08:00"
+    release = {"inst": "20:00", "sbl": "22:30", "daytrade": "21:30", "margin": "21:30",
+               "valuation": "18:00"}.get(dataset, "17:30")
+    stamp = available or day + "T" + release + ":00+08:00"
     units = {"open": "twd", "high": "twd", "low": "twd", "close": "twd", "volume": "shares",
              "revenue": "twd", "eps": "twd", "pe": "multiple", "pb": "multiple",
              "daytrade_volume": "shares"}
@@ -115,6 +117,9 @@ class MarketIndicatorsTest(unittest.TestCase):
             self.assertEqual(item["horizon"], item["id"].split(".")[0])
             self.assertEqual(item["ruler"], "market-rulers/v0-provisional")
             self.assertTrue(item["inputs"])
+            sources = {ref["dataset"] for ref in item["inputs"] if "dataset" in ref}
+            self.assertLessEqual(sources, set(INDICATOR_DATASETS[item["id"]]))
+            self.assertFalse(any(word in item["label"] for word in BANNED))
         self.assertEqual(output[-1]["payload"], payload)
         self.assertEqual(output[-1]["inputs"], [{"source": "rk num"}])
         self.assertIsNone(output[-1]["unit"])
@@ -179,9 +184,7 @@ class MarketIndicatorsTest(unittest.TestCase):
         rows, benchmark, industry = sample()
         for dataset in ("inst", "margin", "sbl", "daytrade", "valuation"):
             rows[dataset].pop()
-        for group in (rows["price"], rows["price_adj"], benchmark, industry):
-            group[-1]["available_at"] = AS_OF + "T14:30:00+08:00"
-        result = compute_all(rows, code=CODE, as_of=AS_OF + "T17:00+08:00",
+        result = compute_all(rows, code=CODE, as_of=AS_OF + "T19:00+08:00",
                              benchmark_rows=benchmark, industry_rows=industry)
         output = {item["id"]: item for item in result}
         self.assertEqual(output["short.inst_streak"]["value"], "2")
@@ -189,6 +192,35 @@ class MarketIndicatorsTest(unittest.TestCase):
         self.assertEqual(output["short.volume_ratio"]["value"], "1.95")
         output = {item["id"]: item for item in calculate(rows, [], industry)}
         self.assertEqual(output["short.volume_ratio"]["missing"], "no_data")
+
+    def test_publication_cutoffs_and_otc_final_daytrade(self):
+        rows, benchmark, industry = sample()
+        trading_days = [item["date"] for item in benchmark]
+        for kind in ("twse", "tpex", "finmind"):
+            lag = 0 if kind == "twse" else 2
+            daytrade = []
+            for release_day in range(-3, 0):
+                observed = trading_days[release_day - lag]
+                item = row("daytrade", observed, daytrade_ratio=20 + release_day,
+                           available=trading_days[release_day] + "T21:30:00+08:00")
+                item["source"]["kind"] = kind
+                daytrade.append(item)
+            for hour, index in (("21:29", -2), ("21:30", -1)):
+                available = daytrade[:-1] if index == -2 else daytrade
+                result = compute_all({"daytrade": available}, code=CODE, as_of=f"{AS_OF}T{hour}+08:00",
+                                     benchmark_rows=benchmark)
+                item = next(item for item in result if item["id"] == "short.daytrade_pct")
+                self.assertEqual(item["value"], f"{20 + index}.00", kind)
+                self.assertEqual(item["inputs"][0]["date"], trading_days[index - lag])
+        for dataset, name, before, due in (("inst", "short.inst_streak", "19:59", "20:00"),
+                                           ("margin", "short.margin_balance_change_1d", "21:29", "21:30"),
+                                           ("sbl", "short.sbl_change", "22:29", "22:30")):
+            for hour, stop in ((before, -1), (due, None)):
+                result = compute_all({dataset: rows[dataset][:stop]}, code=CODE, as_of=f"{AS_OF}T{hour}+08:00",
+                                     benchmark_rows=benchmark)
+                item = next(item for item in result if item["id"] == name)
+                self.assertIsNone(item["missing"], name)
+                self.assertEqual(item["inputs"][0]["date"], trading_days[-2 if stop else -1], name)
 
     def test_one_session_short(self):
         rows, benchmark, industry = sample()
@@ -208,6 +240,11 @@ class MarketIndicatorsTest(unittest.TestCase):
         rows["fin_q"][-1]["values"]["eps"] = "2.004"
         result = {item["id"]: item for item in calculate(rows, benchmark, industry)}
         self.assertEqual(result["medium.pe_pctile_3y"]["missing"], "not_applicable")
+        for item in rows["valuation"]:
+            item["values"]["pe"] = None
+        rows["valuation"][-1]["values"]["pe"] = "10"
+        sparse = {item["id"]: item for item in calculate(rows, benchmark, industry)}
+        self.assertEqual(sparse["medium.pe_pctile_3y"]["missing"], "insufficient_history")
         self.assertEqual((result["medium.eps_trend"]["value"], result["medium.eps_trend"]["direction"]),
                          ("0.00", "flat"))
         rows["price"].append(row("price", AS_OF, close=5))
