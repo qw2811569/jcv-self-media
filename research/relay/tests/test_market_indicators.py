@@ -9,6 +9,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from relaylib.market.indicators import compute_all
+from relaylib.market.rulers import INDICATOR_DATASETS
 
 
 CODE = "9991"
@@ -103,6 +104,10 @@ class MarketIndicatorsTest(unittest.TestCase):
         payload = {"code": CODE, "rows": [{"eps": "2.125", "sources": []}]}
         output = calculate(rows, benchmark, industry, rk_num=payload)
         self.assertEqual(len(output), len(ANSWERS))
+        self.assertEqual(INDICATOR_DATASETS.keys(), ANSWERS.keys())
+        self.assertTrue(all(isinstance(names, tuple) for names in INDICATOR_DATASETS.values()))
+        self.assertEqual(set(INDICATOR_DATASETS["swing.relative_industry_index"]),
+                         {"price_adj", "index_tr", "industry_index"})
         self.assertEqual({item["id"]: (item["value"], item["direction"]) for item in output}, ANSWERS)
         for item in output:
             self.assertIsNone(item["missing"], item["id"])
@@ -139,9 +144,71 @@ class MarketIndicatorsTest(unittest.TestCase):
         for name in ("swing.ret_5d", "swing.ma_20d", "medium.revenue_trend",
                      "medium.small50_ratio_change", "swing.relative_industry_index"):
             self.assertEqual(output[name]["missing"], "insufficient_history", name)
-        self.assertEqual(output["medium.pe_pctile_3y"]["missing"], "no_data")
+        self.assertEqual(output["medium.pe_pctile_3y"]["value"], "100.00")
         self.assertEqual(output["short.daytrade_pct"]["missing"], "not_applicable")
         self.assertEqual(output["swing.ret_20d"]["value"], "10.00")
+
+    def test_expired_month_quarter_and_week(self):
+        rows, benchmark, industry = sample()
+        for dataset in ("revenue", "fin_q", "tdcc"):
+            for item in rows[dataset]:
+                observed = date.fromisoformat(item["date"])
+                item["date"] = observed.replace(year=observed.year - 4).isoformat()
+        output = {item["id"]: item for item in calculate(rows, benchmark, industry)}
+        for name in ("medium.revenue_yoy", "medium.revenue_trend", "medium.gross_margin_trend",
+                     "medium.eps_trend", "medium.big400_ratio_change", "medium.big1000_ratio_change",
+                     "medium.small50_ratio_change"):
+            self.assertIsNone(output[name]["value"], name)
+            self.assertEqual(output[name]["missing"], "insufficient_history", name)
+
+    def test_monthly_and_quarterly_release_boundaries(self):
+        rows = {"revenue": [row("revenue", "2024-12-01", revenue_yoy=10)],
+                "fin_q": [row("fin_q", "2024-06-30", eps=1), row("fin_q", "2024-09-30", eps=2)]}
+        for deadline, name, expected in (("2025-02-10", "medium.revenue_yoy", "10.00"),
+                                         ("2025-03-31", "medium.eps_trend", "1.00")):
+            for stamp, value in (("23:58", expected), ("23:59", None)):
+                output = compute_all(rows, code=CODE, as_of=f"{deadline}T{stamp}+08:00")
+                item = next(item for item in output if item["id"] == name)
+                self.assertEqual(item["value"], value)
+
+    def test_intraday_and_missing_calendar(self):
+        rows, benchmark, industry = sample()
+        for dataset in ("inst", "margin", "sbl", "daytrade", "valuation"):
+            rows[dataset].pop()
+        for group in (rows["price"], rows["price_adj"], benchmark, industry):
+            group[-1]["available_at"] = AS_OF + "T14:30:00+08:00"
+        result = compute_all(rows, code=CODE, as_of=AS_OF + "T17:00+08:00",
+                             benchmark_rows=benchmark, industry_rows=industry)
+        output = {item["id"]: item for item in result}
+        self.assertEqual(output["short.inst_streak"]["value"], "2")
+        self.assertEqual(output["short.inst_streak"]["inputs"][0]["date"], "2025-01-30")
+        self.assertEqual(output["short.volume_ratio"]["value"], "1.95")
+        output = {item["id"]: item for item in calculate(rows, [], industry)}
+        self.assertEqual(output["short.volume_ratio"]["missing"], "no_data")
+
+    def test_one_session_short(self):
+        rows, benchmark, industry = sample()
+        boundaries = {"short.trust_streak": 5, "short.foreign_volume_pct": 20,
+                      "short.margin_balance_change_5d": 6, "short.sbl_change": 2,
+                      "short.gap": 2, "swing.ret_60d": 61, "swing.relative_industry_index": 21,
+                      "swing.high_52w": 252, "swing.atr_14d": 15, "swing.ma_120d": 120,
+                      "swing.drawdown": 20, "medium.pe_pctile_5y": 1260}
+        for name, count in boundaries.items():
+            with self.subTest(name=name):
+                output = {item["id"]: item for item in calculate(rows, benchmark[-count+1:], industry)}
+                self.assertEqual(output[name]["missing"], "insufficient_history")
+
+    def test_null_pe_conflicting_revisions_and_rounded_direction(self):
+        rows, benchmark, industry = sample()
+        rows["valuation"][-1]["values"]["pe"] = None
+        rows["fin_q"][-1]["values"]["eps"] = "2.004"
+        result = {item["id"]: item for item in calculate(rows, benchmark, industry)}
+        self.assertEqual(result["medium.pe_pctile_3y"]["missing"], "not_applicable")
+        self.assertEqual((result["medium.eps_trend"]["value"], result["medium.eps_trend"]["direction"]),
+                         ("0.00", "flat"))
+        rows["price"].append(row("price", AS_OF, close=5))
+        with self.assertRaisesRegex(ValueError, "conflicting"):
+            calculate(rows, benchmark, industry)
 
     def test_late_row_in_any_input_is_an_error(self):
         for which in ("unused", "benchmark", "industry"):

@@ -27,10 +27,15 @@ def _timestamp(value, *, end_of_day=False):
 
 def _one_series(rows, code=None):
     selected = {}
+    versions = {}
     for row in rows:
         if code is not None and row["code"] != code:
             continue
         day = row["date"]
+        version = day, row["revision"]
+        if version in versions and versions[version] != row["values"]:
+            raise ValueError("conflicting market row revision")
+        versions[version] = row["values"]
         if day not in selected or selected[day]["revision"] < row["revision"]:
             selected[day] = row
     return selected
@@ -54,7 +59,7 @@ class History:
         self.used = {}
 
     def days(self, dataset, count):
-        if not self.series.get(dataset):
+        if not self.series.get(dataset) or not self.sessions:
             raise Missing("no_data")
         sessions = self.sessions
         if (sessions and sessions[-1] == self.as_of.date().isoformat()
@@ -64,7 +69,7 @@ class History:
             raise Missing("insufficient_history")
         return sessions[-count:]
 
-    def number(self, dataset, day, field):
+    def number(self, dataset, day, field, *, nullable=False):
         if not self.series[dataset]:
             raise Missing("no_data")
         row = self.series[dataset].get(day)
@@ -74,6 +79,8 @@ class History:
         self.used[ref] = dict(zip(("dataset", "code", "date", "revision"), ref))
         value = row["values"].get(field)
         if value is None:
+            if nullable:
+                return None
             raise Missing("no_data")
         number = Decimal(value)
         if not number.is_finite():
@@ -155,7 +162,7 @@ class History:
         if not rows:
             raise Missing("no_data")
         dates = sorted(rows)[-count:]
-        if len(dates) < count:
+        if len(dates) < count or date.fromisoformat(dates[-1]) < self.oldest_current(period):
             raise Missing("insufficient_history")
         periods = []
         for day in dates:
@@ -173,6 +180,22 @@ class History:
             values = self.values(dataset, dates, field)
         return values[-1] if count == 1 else values[-1] - values[0]
 
+    def oldest_current(self, period):
+        today = self.as_of.date()
+        if period == "week":
+            return today - timedelta(days=rules.MAX_TDCC_AGE_DAYS)
+        publication = time(*rules.PUBLICATION_TIME)
+        if period == "month":
+            due = today.replace(day=rules.MONTHLY_RELEASE_DAY)
+            previous = today.replace(day=1) - timedelta(days=1)
+            if (today, self.as_of.time()) < (due, publication):
+                previous = previous.replace(day=1) - timedelta(days=1)
+            return previous.replace(day=1)
+        for year in (today.year, today.year - 1):
+            for month, day, year_offset, end_month, end_day in reversed(rules.QUARTER_DEADLINES):
+                if (today, self.as_of.time()) >= (date(year, month, day), publication):
+                    return date(year + year_offset, end_month, end_day)
+
     def revenue_yoy(self, day):
         if self.series["revenue"][day]["values"].get("revenue_yoy") is not None:
             return self.number("revenue", day, "revenue_yoy")
@@ -185,8 +208,12 @@ class History:
 
     def percentile(self, field, years):
         dates = self.days("valuation", rules.SESSIONS_PER_YEAR * years)
-        values = self.values("valuation", dates, field)
-        return Decimal(sum(value <= values[-1] for value in values)) * rules.PERCENT / len(values)
+        nullable = field in rules.EXCLUDE_HISTORICAL_NULL
+        values = [self.number("valuation", day, field, nullable=nullable) for day in dates]
+        if values[-1] is None:
+            raise Missing("not_applicable")
+        valid = [value for value in values if value is not None]
+        return Decimal(sum(value <= values[-1] for value in valid)) * rules.PERCENT / len(valid)
 
 
 def compute_all(rows_by_dataset, *, code, as_of, ruler=rules.VERSION,
@@ -223,7 +250,7 @@ def compute_all(rows_by_dataset, *, code, as_of, ruler=rules.VERSION,
             rounded = number.quantize(places, rounding=ROUND_HALF_UP)
             value = format(rounded if rounded else abs(rounded), "f")
             if threshold is not None:
-                direction = "up" if number > threshold else "down" if number < threshold else "flat"
+                direction = "up" if rounded > threshold else "down" if rounded < threshold else "flat"
         except Missing as reason:
             missing = str(reason)
         result.append({"id": name, "horizon": name.split(".")[0], "ruler": ruler,
@@ -235,7 +262,7 @@ def compute_all(rows_by_dataset, *, code, as_of, ruler=rules.VERSION,
         for institution, label in rules.INSTITUTIONS:
             field = institution + "_net"
             streak_id = "inst_streak" if institution == "foreign" else institution + "_streak"
-            add("short." + streak_id, label + "近五日連續淨買賣天數",
+            add("short." + streak_id, f"{label}近{rules.STREAK_LIMIT}日連續淨買賣天數",
                 "days", history.streak, field)
             add("short." + institution + "_volume_pct", label + "淨張數佔均量", "pct",
                 history.volume_ratio, "inst", field)
@@ -262,10 +289,10 @@ def compute_all(rows_by_dataset, *, code, as_of, ruler=rules.VERSION,
         add("swing.atr_14d", "14日平均真實波幅", "twd", history.atr, threshold=rules.DIRECTIONLESS)
         add("swing.drawdown", "近期高點回檔幅度", "pct", history.distance, rules.DRAWDOWN_SESSIONS, "high")
         add("medium.revenue_yoy", "月營收年增率", "pct", history.periodic, "revenue", "revenue_yoy", 1, "month")
-        add("medium.revenue_trend", "近三月營收年增率變化", "pp", history.periodic,
+        add("medium.revenue_trend", f"近{rules.REVENUE_MONTHS}月營收年增率變化", "pp", history.periodic,
             "revenue", "revenue_yoy", rules.REVENUE_MONTHS, "month")
         for field, label, unit in (("gross_margin", "毛利率", "pp"), ("eps", "EPS", "twd")):
-            add("medium." + field + "_trend", "較上季" + label + "變化", unit, history.periodic,
+            add("medium." + field + "_trend", f"近{rules.FINANCIAL_QUARTERS}季{label}變化", unit, history.periodic,
                 "fin_q", field, rules.FINANCIAL_QUARTERS, "quarter")
         for field, label in (("pe", "本益比"), ("pb", "股價淨值比")):
             for years in rules.VALUATION_YEARS:
@@ -273,7 +300,7 @@ def compute_all(rows_by_dataset, *, code, as_of, ruler=rules.VERSION,
                     history.percentile, field, years, threshold=rules.MEDIAN_PERCENTILE)
         for field, label in (("big400_ratio", "四百張以上"), ("big1000_ratio", "千張以上"),
                              ("small50_ratio", "未滿五十張")):
-            add("medium." + field + "_change", label + "持股比週變化", "pp", history.periodic,
+            add("medium." + field + "_change", f"{label}持股比近{rules.HOLDING_WEEKS}週變化", "pp", history.periodic,
                 "tdcc", field, rules.HOLDING_WEEKS, "week")
     document = {"id": "medium.rk_num", "horizon": "medium", "ruler": ruler, "label": "財報數字",
                 "value": None, "unit": None, "direction": None, "as_of": cutoff.isoformat(),
