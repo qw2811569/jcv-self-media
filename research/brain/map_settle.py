@@ -23,6 +23,7 @@ LEGACY_ID = "2026-10-08-legacy929"
 LEGACY_COMMIT = "03f664076647a84d59f585be4ceca4f2990e8baf"
 LEGACY_PATH = "lecture/新手投資講座/industry-map/research/judgment/" + LEGACY_ID + ".json"
 LEGACY_SHA = "cb23f63d7f9c7417bb9ef426a7da4238d21e52891408cea0297a919d6319603c"
+ARCHIVE_REF = "be6b93bd27f4284503cd05fbec9ca4e6f022324e"
 
 
 def local_day(value):
@@ -166,7 +167,7 @@ def prices_for(store, code, base, end, as_of):
     return prices, excess
 
 
-def score(bundle_id, direction_id, horizon, members, calendar, cutoff, policies, program):
+def score(bundle_id, direction_id, horizon, members, calendar, cutoff, policies, program, reference):
     first = members[0][0]
     windows = {tuple(member[2]) for member in members}
     signals = {member[0]["direction"] for member in members}
@@ -174,7 +175,7 @@ def score(bundle_id, direction_id, horizon, members, calendar, cutoff, policies,
         (next(iter(signals)) or "unknown") if len(signals) == 1 else "unknown")
     start, end, base, pending = next(iter(windows)) if len(windows) == 1 else (None, None, None, False)
     code = first["stock_codes"][0]
-    prices = excess = None
+    prices = excess = to_date = None
     verdict = "pending" if pending else "unknown"
     if start and end and not pending:
         days = calendar.sessions(start, end)
@@ -184,6 +185,10 @@ def score(bundle_id, direction_id, horizon, members, calendar, cutoff, policies,
             rule = {"metric": "excess_pp", "bands": [
                 {"when": [[hit, 0]], "verdict": "hit"}, {"when": [[miss, 0]], "verdict": "miss"}]}
             verdict, _, _ = evaluate(rule, {"excess_pp": excess}, {}, {}, {}, days, base)
+    elif pending and base and start:
+        elapsed = calendar.sessions(start, calendar.date)
+        if elapsed:
+            prices, to_date = prices_for(calendar.store, code, base, elapsed[-1], calendar.as_of)
     levels = {name: cell.get("level") for _, (name, cell), _ in members}
     observed = {name: cell.get("observedAt") for _, (name, cell), _ in members}
     row = {"schema": "brain-map-settlement/v1", "settlement_id": f"map-{bundle_id}-{direction_id}-{horizon}",
@@ -194,9 +199,13 @@ def score(bundle_id, direction_id, horizon, members, calendar, cutoff, policies,
            "strategy_id": "map-excess", "strategy_version": "v0-provisional", "rule_ref": RULE,
            "rule_status": "暫定", "direction_policy": policies[0], "window_policy": policies[1],
            "policy_basis": "原文" if policies == ("explicit_only", "explicit_only") else "推定",
-           "cutoff": {"frozenFor": cutoff, "observedAt": observed, "basis": "自述"},
+           "cutoff": {"date": cutoff, "frozenFor": reference or cutoff, "observedAt": observed,
+                      "basis": "外部可驗寫作時間" if reference else "自述",
+                      "source": ARCHIVE_REF if reference else "frozenFor"},
            "window": {"start": start, "end": end}, "prices": prices,
            "verdict": verdict, "excess_pp": float(excess) if excess is not None else None,
+           "to_date_excess_pp": float(to_date) if to_date is not None else None,
+           "maturity_note": "未到期，不算數" if pending else None,
            "big": False, "origin": "computed"}
     return dict(row, inputs_sha256=settle.fingerprint(row), program=program)
 
@@ -215,8 +224,24 @@ def summarize(rows):
         groups[horizon] = {**stats(group), "time_grade": {
             grade: stats([row for row in group if row["time_grade"] == grade]) for grade in ("A", "B")}}
     return {"count": len(rows), "horizons": groups, "rule_ref": RULE, "rule_status": "暫定",
-            "cutoff_basis": "自述", "policy_basis": rows[0]["policy_basis"],
+            "cutoff_basis": rows[0]["cutoff"]["basis"], "cutoff_date": rows[0]["cutoff"]["date"],
+            "policy_basis": rows[0]["policy_basis"],
             "direction_policy": rows[0]["direction_policy"], "window_policy": rows[0]["window_policy"]}
+
+
+def numbers_table(rows):
+    directions = {}
+    for row in rows:
+        group = directions.setdefault(row["direction_id"], {"direction_id": row["direction_id"],
+                                                            "stock_code": row["stock_code"], "horizons": {}})
+        columns = {}
+        for name, item in (("primary", row), ("reference", row.get("reference"))):
+            if item:
+                columns[name] = {"cutoff": item["cutoff"]["date"], "excess_pp": item["excess_pp"],
+                                 "to_date_excess_pp": item["to_date_excess_pp"], "note": item["maturity_note"]}
+        group["horizons"][row["horizon"]] = columns
+    return {"bundle_id": rows[0]["bundle_id"], "rule_ref": RULE, "rule_status": "暫定",
+            "policy_basis": rows[0]["policy_basis"], "rows": list(directions.values())}
 
 
 def write_results(root, rows):
@@ -244,6 +269,7 @@ def write_results(root, rows):
             added.append(settle.json_bytes(row))
         if added:
             PrivateStore.atomic_write(path, previous + b"".join(added), replace=True)
+        PrivateStore.atomic_write(root / "map-excess-table.json", settle.json_bytes(numbers_table(rows)), replace=True)
 
 
 def run(args, store, program, imported):
@@ -256,7 +282,12 @@ def run(args, store, program, imported):
     calendar = Calendar(store, args.as_of)
     cutoff = settle.date_text(args.cutoff)
     policies = (args.direction_policy, args.window_policy)
-    groups = {}
+    reference = args.reference_cutoff
+    if reference and (bundle["bundleId"], cutoff, reference, policies) != (
+            LEGACY_ID, "2026-10-08", "2026-09-29", ("representative_long", "fixed_from_cutoff")):
+        raise ValueError("invalid_september_comparison")
+    cutoffs = [cutoff, reference] if reference else [cutoff]
+    groups = {day: {} for day in cutoffs}
     for claim, _ in incoming:
         _, _, index, _, name = claim["source_ref"]["pointer"].split("/")
         direction = bundle["directions"][int(index)]
@@ -273,14 +304,24 @@ def run(args, store, program, imported):
             claim["time_grade"] = "A" if proof and start and proof < start else "B"
         explicit = list(calendar.windows(claim["horizon"], "explicit_only", cutoff))
         claim["horizon_class"] = explicit[0][0]
-        for horizon, dates in (explicit if policies[1] == "explicit_only" else
-                               calendar.windows(None, policies[1], cutoff)):
-            groups.setdefault((direction["id"], horizon), []).append((claim, (name, cell), dates))
-    rows = [score(bundle["bundleId"], ident, horizon, members, calendar, cutoff, policies, program)
-            for (ident, horizon), members in groups.items()]
+        for day in cutoffs:
+            for horizon, dates in (explicit if policies[1] == "explicit_only" else
+                                   calendar.windows(None, policies[1], day)):
+                groups[day].setdefault((direction["id"], horizon), []).append((claim, (name, cell), dates))
+    batches = {day: [score(bundle["bundleId"], ident, horizon, members, calendar, day, policies, program,
+                           reference if day == cutoff else None)
+                     for (ident, horizon), members in groups[day].items()] for day in cutoffs}
+    rows = batches[cutoff]
+    report = summarize(rows)
+    if reference:
+        report = {"primary": report, "reference": {**summarize(batches[reference]), "label": "自述起點，參考"}}
+        comparisons = {row["settlement_id"]: row for row in batches[reference]}
+        for row in rows:
+            row["reference"] = comparisons[row["settlement_id"]]
+            row["inputs_sha256"] = settle.fingerprint([row["inputs_sha256"], row["reference"]["inputs_sha256"]])
     claims.store(SimpleNamespace(data_dir=root, command="import-map"), incoming, source, imported)
     write_results(root, rows)
-    return summarize(rows)
+    return report
 
 
 def as_of(value):
@@ -297,6 +338,7 @@ def main():
         parser.add_argument("--" + key, type=Path)
     for key in ("commit", "path", "cutoff"):
         parser.add_argument("--" + key, required=True)
+    parser.add_argument("--reference-cutoff", help="self-reported September comparison date")
     parser.add_argument("--as-of", type=as_of, required=True)
     parser.add_argument("--direction-policy", choices=("explicit_only", "representative_long"), default="explicit_only")
     parser.add_argument("--window-policy", choices=("explicit_only", "fixed_from_cutoff"), default="explicit_only")

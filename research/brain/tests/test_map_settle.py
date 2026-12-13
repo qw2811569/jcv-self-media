@@ -43,7 +43,7 @@ class MapTests(unittest.TestCase):
         self.cutoff = days[3]
         self.args = SimpleNamespace(repo=self.root, commit=maps.LEGACY_COMMIT, path=maps.LEGACY_PATH,
                                     evidence=self.root / "evidence.json", data_dir=self.root / "private",
-                                    cutoff=self.cutoff, as_of=maps.as_of(days[-1]),
+                                    cutoff=self.cutoff, reference_cutoff=None, as_of=maps.as_of(days[-1]),
                                     direction_policy="explicit_only", window_policy="explicit_only",
                                     release_manifest=None, release_receipt=None, approved_copy=None)
         self.bundle = {"schema": "imap.judgment/v2", "bundleId": maps.LEGACY_ID, "directions": []}
@@ -131,6 +131,32 @@ class MapTests(unittest.TestCase):
         self.assertEqual(groups["medium"]["miss"], 1)
         self.args.as_of = maps.as_of(self.store.days[6])
         self.assertEqual(sum(group["pending"] for group in self.execute()["horizons"].values()), 3)
+
+    def test_two_starts_pending_excluded_from_scores_and_private_numbers(self):
+        self.args.cutoff, self.args.reference_cutoff = "2026-10-08", "2026-09-29"
+        self.args.direction_policy, self.args.window_policy = "representative_long", "fixed_from_cutoff"
+        self.args.as_of = maps.as_of("2026-12-01")
+        for day in self.store.days:
+            self.store.prices["TAIEX_TR", day] = "100"
+            self.store.prices["9991", day] = "100" if day <= "2026-10-08" else "102"
+        report = self.execute()
+        self.assertEqual(report["primary"]["cutoff_basis"], "外部可驗寫作時間")
+        self.assertEqual(report["reference"]["label"], "自述起點，參考")
+        self.assertEqual(report["primary"]["horizons"]["swing"]["pending"], 4)
+        self.assertEqual(report["reference"]["horizons"]["swing"]["pending"], 0)
+        medium = report["primary"]["horizons"]["medium"]
+        self.assertEqual((medium["hit"], medium["miss"], medium["mean_excess_pp"]), (0, 0, None))
+        path = self.args.data_dir / "map-excess-table.json"
+        numbers = json.loads(path.read_bytes())
+        self.assertNotIn("verdict", path.read_text())
+        columns = numbers["rows"][0]["horizons"]
+        self.assertEqual((columns["short"]["primary"]["excess_pp"], columns["short"]["reference"]["excess_pp"]),
+                         (2, 0))
+        self.assertEqual(columns["medium"]["primary"]["to_date_excess_pp"], 2)
+        self.assertEqual(columns["medium"]["primary"]["note"], "未到期，不算數")
+        before = (self.args.data_dir / "map-settlements.jsonl").read_bytes()
+        self.execute()
+        self.assertEqual(before, (self.args.data_dir / "map-settlements.jsonl").read_bytes())
 
     def test_unsigned_exception_exact_bytes_and_git_path_guards(self):
         raw = maps.claims.encode(self.bundle)
