@@ -98,6 +98,16 @@ def build_parser() -> argparse.ArgumentParser:
         action.add_argument("--market-dir", default=argparse.SUPPRESS)
         action.add_argument("--json", action="store_true", default=argparse.SUPPRESS)
 
+    for command, help_text in (("card", "顯示一檔公司的三個週期證據卡"), ("scan", "並列多家公司的指標")):
+        market = sub.add_parser(command, help=help_text)
+        market.add_argument("company", metavar="公司" if command == "card" else "清單")
+        market.add_argument("--as-of", required=True, help="截止日或台北時間 YYYY-MM-DDTHH:MM+08:00")
+        market.add_argument("--offline", action="store_true", help="只讀既有來源快取")
+        market.add_argument("--market-dir", help="市場資料私有目錄")
+        market.add_argument("--json", action="store_true", default=argparse.SUPPRESS)
+        if command == "scan":
+            market.add_argument("--sort", metavar="指標ID", help="依此指標數字由大到小排列")
+
     return top
 
 
@@ -114,6 +124,9 @@ def main(
     opener=None,
     ledger_dir: str | Path | None = None,
     market_factory=None,
+    market_compute=None,
+    market_indicator_datasets=None,
+    market_clock=None,
 ) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
@@ -154,6 +167,14 @@ def main(
                 for label, value in report.items():
                     print(label, store.packed(value))
             return code
+
+        if args.command in ("card", "scan"):
+            from relaylib.market import card
+            rendered, status = card.run(args, pins_path=pins_path, store_factory=market_factory,
+                                        compute=market_compute, clock=market_clock,
+                                        indicator_datasets=market_indicator_datasets, ledger_dir=ledger_dir)
+            print(rendered, end="")
+            return status
 
         if args.command == "get":
             res = toolbox.run_get(
@@ -269,6 +290,9 @@ def main(
             return toolbox.EXIT_NEEDS_HUMAN if res["summary"]["failed"] else toolbox.EXIT_OK
 
     except RelayError as error:
+        if args.command in ("card", "scan") and card.BANNED.search(
+                jsjson.canonical([error.detail, getattr(error, "candidates", None)])):
+            error = RelayError(error.code)
         if args.json and args.command != "check":
             payload = {"ok": False, "code": error.code, "detail": error.detail}
             cands = getattr(error, "candidates", None)
