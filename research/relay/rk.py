@@ -308,6 +308,8 @@ def main(
             print(jsjson.pretty(payload), end="")
         else:
             print(toolbox.format_error_report(error), end="", file=sys.stderr)
+        if args.command == "evidence" and error.code == "market_tool_commit_unknown":
+            return toolbox.EXIT_NEEDS_HUMAN
         return toolbox.EXIT_ERROR
     except Exception as error:  # noqa: BLE001 - 不把檔案內容或秘密帶進 log
         if args.json and args.command != "check":

@@ -31,6 +31,14 @@ def tool_commit():
     env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
     env.update(GIT_NO_REPLACE_OBJECTS="1", GIT_OPTIONAL_LOCKS="0")
 
+    if not any(os.path.lexists(parent / ".git") for parent in (relay, *relay.parents)):
+        install_root = Path.home() / ".local/share/rk"
+        entry = relay / "rk.py"
+        if (relay.parent == install_root and re.fullmatch("[0-9a-f]{40}", relay.name)
+                and entry.is_file() and entry.resolve() == entry):
+            return relay.name, "install_dir"
+        raise RelayError("market_tool_commit_unknown")
+
     def git(*args):
         result = subprocess.run(["git", "-C", str(relay), *args], capture_output=True, text=True, env=env)
         if result.returncode:
@@ -44,7 +52,7 @@ def tool_commit():
     commit = git("rev-parse", "HEAD")
     if not re.fullmatch("[0-9a-f]{40}", commit):
         raise RelayError("market_tool_commit_unknown")
-    return commit
+    return commit, "git"
 
 
 def save_snapshots(folder, snapshots, scan):
@@ -71,7 +79,7 @@ def save_snapshots(folder, snapshots, scan):
 
 
 def run(args, **dependencies):
-    commit = tool_commit()
+    commit, proof = tool_commit()
     codes = candidate_codes(args.candidates)
     card.cutoff_time(args.as_of)
     as_of = args.as_of
@@ -96,7 +104,7 @@ def run(args, **dependencies):
             (r["code"], r["card_sha256"]) for r in entries]:
         raise RelayError("market_cache_changed")
     manifest = {"schema": "rk-evidence/v1", "as_of": as_of, "tool_commit": commit,
-                "cards": entries, "scan_sha256": sha256(scan)}
+                "tool_commit_proof": proof, "cards": entries, "scan_sha256": sha256(scan)}
     rendered = jsjson.pretty(manifest)
     if card.BANNED.search(rendered):
         raise RelayError("market_evidence_source_word")

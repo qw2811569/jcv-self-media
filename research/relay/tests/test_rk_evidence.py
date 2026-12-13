@@ -46,6 +46,7 @@ class EvidenceTests(unittest.TestCase):
                     from json_schema_subset import Validator
                 validator = Validator(json.loads((AREA / "schema/rk-evidence-v1.json").read_bytes()))
                 self.assertEqual(validator.errors(manifest), [])
+                self.assertEqual(manifest["tool_commit_proof"], "git")
                 self.assertRegex(manifest["tool_commit"], r"^[0-9a-f]{40}$")
                 self.assertEqual([row["code"] for row in manifest["cards"]], ["9991", "9992"])
                 for row in manifest["cards"]:
@@ -113,7 +114,7 @@ class EvidenceTests(unittest.TestCase):
                 git("add", "research")
                 git("-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid",
                     "commit", "-qm", "Synthetic program")
-                self.assertEqual(evidence.tool_commit(), git("rev-parse", "HEAD"))
+                self.assertEqual(evidence.tool_commit(), (git("rev-parse", "HEAD"), "git"))
                 module.write_text("# changed\n")
                 with self.assertRaises(RelayError):
                     evidence.tool_commit()
@@ -141,3 +142,24 @@ class EvidenceTests(unittest.TestCase):
                 self.assertEqual(rk.main(argv, pins_path=None), 2)
                 self.assertIn("market_cache_changed", out.getvalue())
             self.assertFalse((root / "market/cards/2026-10-08/9991.json").exists())
+
+    def test_no_git_install_uses_exact_release_directory_or_exits_three(self):
+        from relaylib.market import evidence
+        with tempfile.TemporaryDirectory() as tmp:
+            home = Path(tmp).resolve()
+            releases = home / ".local/share/rk"
+            sha = "a" * 40
+            install = releases / sha
+            module = install / "relaylib/market/evidence.py"
+            module.parent.mkdir(parents=True)
+            module.touch()
+            (install / "rk.py").touch()
+            (releases / "current").symlink_to(install)
+            through_current = releases / "current/relaylib/market/evidence.py"
+            with patch.object(Path, "home", return_value=home), patch.object(evidence, "__file__", str(through_current)):
+                self.assertEqual(evidence.tool_commit(), (sha, "install_dir"))
+            invalid = home / sha / "relaylib/market/evidence.py"
+            with patch.object(evidence, "__file__", str(invalid)), contextlib.redirect_stdout(io.StringIO()) as out:
+                status = rk.main(["evidence", "--candidates", str(home / "list"), "--as-of", "2026-10-08", "--json"])
+                self.assertEqual(status, 3)
+                self.assertIn("market_tool_commit_unknown", out.getvalue())
