@@ -6,7 +6,12 @@
 
 ## 0. 路徑（12/3 起，Mac mini 內碟不放任何 repo 的東西）
 
-正式路徑以 `tools/prod-requests/jcv-self-media-RS-73-private-live-edit.md`「12/3 路徑已搬到 SSD」為準。本卡命令一律用下列變數；舊版的 `~/app/jcv-live/self-media`、`~/.local/share/jcv-live-edit/adapters/self-media` 已停用（內碟舊副本已刪），不要再照舊命令裝回內碟。
+正式路徑以 `tools/prod-requests/jcv-self-media-RS-73-private-live-edit.md`「12/3 路徑已搬到 SSD」為準。核對時請看下表，執行命令時用下方變數。內碟舊副本已刪，不要裝回內碟。
+
+| 用途 | SSD 正式路徑 | 已停用的內碟路徑 |
+|---|---|---|
+| 內容根 | `/Volumes/JCV-Projects/runtime/live-edit/content/self-media` | `~/app/jcv-live/self-media` |
+| adapter | `/Volumes/JCV-Projects/runtime/live-edit/selfmedia-adapters/self-media` | `~/.local/share/jcv-live-edit/adapters/self-media` |
 
 ```bash
 LE=/Volumes/JCV-Projects/runtime/live-edit

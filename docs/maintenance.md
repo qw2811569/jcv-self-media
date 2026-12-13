@@ -8,6 +8,8 @@
 
 本 repo 沒有 timer、cron、launchd，也沒有部署腳本。GitHub CI 在 PR 或手動觸發時跑，`main` 收到推送時另驗預測登記；所有工作都用 Mac 上的 Linux 虛擬機 `jcv-mac-ci-jcv-self-media`。中繼程式（`research/relay/`）要不要每天自動跑，等本人核准另案。
 
+正式機的唯讀檢查 [`scripts/prod-check/prod_check.py`](../scripts/prod-check/prod_check.py) 由 jcv-ops 的 `ha-pending` 每小時呼叫，安裝在 `/Volumes/JCV-Projects/runtime/jcv-self-media/prod-check/<sha>/`，同層的 `current` 指向該版本。
+
 ## 平常要跑的
 
 | 什麼時候 | 指令 | 時間 | 記憶體峰值 | 16 GB |

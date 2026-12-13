@@ -68,6 +68,7 @@ class ProdCheckTest(unittest.TestCase):
         write(self.receipts / "2026-01-11-check-zzz.json",
               dict(action="check", recorded_at="2026-01-11T03:59:00+08:00", ok=False, errors=[]))
         write(self.receipts / "other.json", dict(action="import"))
+        write(self.receipts / "2026-01-11-settle-aaa.json", dict(status="ok"))
         with patch.object(check, "listening", return_value=True):
             items = self.items()
         self.assertEqual([v["status"] for v in items.values()], ["ok"] * 3)
@@ -77,6 +78,10 @@ class ProdCheckTest(unittest.TestCase):
         self.assertIn("2", items["market-data"]["detail"])
         self.assertIn("不排程，研究要用才抓", items["market-data"]["detail"])
 
+    def test_latest_across_all_price_files(self):
+        write(self.price.parent.parent / "TEST-B/extra.jsonl", {"date": "2026-01-09"})
+        self.assertEqual(self.items(0)["market-data"]["latest"], "2026-01-09")
+
     def test_empty_wins(self):
         write(self.settlements, " \n")
         self.receipts.rename(self.home / "other")
@@ -85,6 +90,12 @@ class ProdCheckTest(unittest.TestCase):
         self.log.unlink()
         self.price.rename(self.price.with_name("notes.jsonl"))
         self.assertEqual([v["status"] for v in self.items(0).values()], ["empty"] * 3)
+
+    def test_missing_roots(self):
+        self.ledger = self.content = self.market = self.home / "missing"
+        items = self.items(0)
+        self.assertEqual([v["status"] for v in items.values()], ["empty"] * 3)
+        self.assertIsNone(items["market-data"]["latest"])
 
     def test_failed_check_redacted(self):
         write(self.receipts / "2026-01-11-check-bbb.json",
@@ -136,6 +147,14 @@ class ProdCheckTest(unittest.TestCase):
         # Port zero cannot host a listener (bind assigns an ephemeral port).
         self.assertEqual(self.items(0)["selfmedia-live"]["status"], "log_error")
 
+    def test_connect_only(self):
+        with patch.object(socket, "socket") as factory:
+            self.assertTrue(check.listening(18209))
+            connection = factory.return_value.__enter__.return_value
+            connection.connect.assert_called_once_with(("127.0.0.1", 18209))
+            connection.send.assert_not_called()
+            connection.sendall.assert_not_called()
+
     def test_loopback_no_payload(self):
         with socket.socket() as listener:
             try:
@@ -184,7 +203,10 @@ class ProdCheckTest(unittest.TestCase):
                      TZ="Asia/Taipei", LANG="en_US.UTF-8"),
             cwd="/", stdin=subprocess.DEVNULL, capture_output=True, timeout=5)
         self.assertEqual(proc.returncode, 0, proc.stderr)
-        self.assertEqual(proc.stderr, b"")
+        # The sandboxed macOS Python launcher also emits this warning for -V.
+        for line in proc.stderr.splitlines():
+            self.assertTrue(line.startswith(b"python3: warning: confstr() failed")
+                            and b"DARWIN_USER_TEMP_DIR" in line, line)
         self.assertLessEqual(len(proc.stdout), 65536)
         data = json.loads(proc.stdout.decode("utf-8"))
         self.assertEqual(data["schema"], "jcv.prod-check/v1")
