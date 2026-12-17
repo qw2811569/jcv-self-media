@@ -350,7 +350,7 @@ class MarketStore:
                     if exc.code in EXIT_CODES or exc.code in ("state_symlink", "market_dir_inside_git", "market_dir_permissions"):
                         raise
                     self.errors.add((dataset, code))
-                    raise RelayError("market_source_error") from None
+                    raise RelayError("market_source_error", exc.detail or exc.code) from None
         return self._visible(dataset, code, start, end, limit)
 
     def _visible(self, dataset, code, start, end, limit):

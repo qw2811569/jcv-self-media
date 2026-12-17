@@ -74,6 +74,10 @@ class Request:
         return [self.kind, self.url, self.ref, self.vintage]
 
 
+def source_error(endpoint, reason):
+    return RelayError("market_source_error", f"{endpoint}: {reason}" if endpoint else reason)
+
+
 class Client:
     def __init__(self, env_file, transports, ledger_dir, now):
         self.env_file = env_file
@@ -120,46 +124,63 @@ class Client:
             if not slot["allowed"]:
                 raise RelayError("market_daily_cap" if slot["code"] == "daily_cap_reached" else "market_source_blocked")
             self.counts[req.kind] += 1
-            if transport:
-                status, raw = transport(req)
-            else:
-                url = req.url + ("?" + parse.urlencode(req.params) if req.params else "")
-                opener = http.build_opener(prices.NoRedirect())
-                try:
+            try:
+                if transport:
+                    status, raw = transport(req)
+                else:
+                    url = req.url + ("?" + parse.urlencode(req.params) if req.params else "")
+                    opener = http.build_opener(prices.NoRedirect())
                     with opener.open(http.Request(url, headers=headers), timeout=50) as reply:
                         status, raw = reply.status, reply.read(32 * 1024 * 1024 + 1)
-                except error.HTTPError as exc:
-                    status, raw = exc.code, b""
-                except (OSError, ValueError):
-                    raise RelayError("market_source_error") from None
+            except error.HTTPError as exc:
+                status, raw = exc.code, b""
+            except (OSError, ValueError) as exc:
+                # urllib can wrap a socket timeout in URLError.
+                cause = exc.reason if isinstance(exc, error.URLError) else exc
+                reason = "timeout" if isinstance(cause, TimeoutError) else "network"
+                raise source_error(req.endpoint, reason) from None
             if status in (403, 429) or fetch.detect_security_block(raw[:16384]):
                 slot["mark_blocked"]("source_blocked", req.endpoint, self.now().isoformat())
                 raise RelayError("market_source_blocked")
             if status != 200:
-                raise RelayError("market_source_error", "{} HTTP {}".format(req.endpoint, status))
+                if not isinstance(status, int) or isinstance(status, bool):
+                    raise source_error(req.endpoint, "shape")
+                raise source_error(req.endpoint, f"http_{status:d}")
             if len(raw) > 32 * 1024 * 1024:
-                raise RelayError("market_source_error", req.endpoint + ": response_too_large")
+                raise source_error(req.endpoint, "response_too_large")
             if req.kind != "tdcc":
                 try:
                     body = json.loads(raw)
                 except (ValueError, UnicodeError):
-                    raise RelayError("market_source_error") from None
+                    raise source_error(req.endpoint, "parse") from None
                 if not isinstance(body, (list, dict)):
-                    raise RelayError("market_source_error")
-                if isinstance(body, dict) and "stat" in body:
+                    raise source_error(req.endpoint, "shape")
+                if req.kind in ("twse", "tpex") and isinstance(body, dict) and "stat" in body:
                     status_text = str(body["stat"]).lower()
                     if status_text != "ok" and not any(word in status_text for word in ("沒有符合", "查無", "無資料", "沒有資料")):
-                        raise RelayError("market_source_error")
-            elif not raw.decode("utf-8-sig", errors="replace").startswith("資料日期,"):
-                raise RelayError("market_source_error")
+                        raise source_error(req.endpoint, "stat")
+            else:
+                try:
+                    text = raw.decode("utf-8-sig")
+                except UnicodeError:
+                    raise source_error(req.endpoint, "parse") from None
+                if not text.startswith("資料日期,"):
+                    raise source_error(req.endpoint, "shape")
             if req.kind == "finmind":
                 if not isinstance(body, dict):
-                    raise RelayError("market_source_error")
-                if body.get("status") in (403, 429):
+                    raise source_error(req.endpoint, "shape")
+                status = body.get("status")
+                if status in (403, 429):
                     slot["mark_blocked"]("source_blocked", req.endpoint, self.now().isoformat())
                     raise RelayError("market_source_blocked")
-                if body.get("status") != 200 or not isinstance(body.get("data"), list):
-                    raise RelayError("market_source_error")
+                if type(status) is not int:
+                    raise source_error(req.endpoint, "finmind_status_other")
+                if status != 200:
+                    raise source_error(req.endpoint, f"finmind_status_{status}")
+                if not isinstance(body.get("data"), list):
+                    raise source_error(req.endpoint, "finmind_data")
+                if not all(isinstance(row, dict) for row in body["data"]):
+                    raise source_error(req.endpoint, "shape")
             return raw
 
 
@@ -488,20 +509,25 @@ def clean_header(value):
     return re.sub(r"\s+|<[^>]*>", "", str(value)).replace("（", "(").replace("）", ")")
 
 
-def table_rows(body):
+def table_rows(body, endpoint=None):
     if not isinstance(body, dict):
-        raise RelayError("market_source_error")
+        raise source_error(endpoint, "shape")
     stat = str(body.get("stat", "ok"))
     if stat.lower() != "ok":
         if any(term in stat for term in ("沒有符合", "查無", "無資料", "沒有資料")):
             return
-        raise RelayError("market_source_error")
+        raise source_error(endpoint, "stat")
     tables = body.get("tables", [body])
-    if not tables or not any("data" in table for table in tables):
-        raise RelayError("market_source_error")
+    if (not isinstance(tables, list) or not all(isinstance(table, dict) for table in tables)
+            or not any("data" in table for table in tables)):
+        raise source_error(endpoint, "shape")
     for table in tables:
+        if not isinstance(table.get("fields", []), list) or not isinstance(table.get("data", []), list):
+            raise source_error(endpoint, "shape")
         headers = [clean_header(k) for k in table.get("fields", [])]
         for cells in table.get("data", []):
+            if not isinstance(cells, list):
+                raise source_error(endpoint, "shape")
             if len(cells) >= len(headers) and headers:
                 yield dict(zip(headers, cells)), cells, str(table.get("title", ""))
 
@@ -562,18 +588,21 @@ def records(req, raw, ds, code):
         return
     if req.kind == "tdcc":
         bins = defaultdict(list)
-        for r in csv.DictReader(io.StringIO(raw.decode("utf-8-sig"))):
-            if str(r.get("證券代號", "")).strip() == code:
-                date = parse_day(r.get("資料日期"))
-                if date:
-                    bins[date].append(r)
+        try:
+            for r in csv.DictReader(io.StringIO(raw.decode("utf-8-sig")), strict=True):
+                if str(r.get("證券代號", "")).strip() == code:
+                    date = parse_day(r.get("資料日期"))
+                    if date:
+                        bins[date].append(r)
+        except (UnicodeError, csv.Error):
+            raise source_error(req.endpoint, "parse") from None
         for date, rows in bins.items():
             yield date, values(ds, records_by_level(rows)), None
         return
     try:
         body = json.loads(raw, parse_float=Decimal)
     except (ValueError, UnicodeError):
-        raise RelayError("market_source_error") from None
+        raise source_error(req.endpoint, "parse") from None
     if req.endpoint == "rk-num":
         data = body["metrics"]
         def metric(k):
@@ -583,8 +612,8 @@ def records(req, raw, ds, code):
                                     "gross_margin": ratio(metric("gross_profit"), metric("revenue"))}), None
         return
     if ds == "revenue":
-        if not isinstance(body, list):
-            raise RelayError("market_source_error")
+        if not isinstance(body, list) or not all(isinstance(r, dict) for r in body):
+            raise source_error(req.endpoint, "shape")
         for r in body:
             if str(pick(r, "公司代號", "SecuritiesCompanyCode", "CompanyCode")).strip() != code:
                 continue
@@ -597,8 +626,8 @@ def records(req, raw, ds, code):
                                     "revenue_yoy": pick(r, "營業收入-去年同月增減(%)", "YoY", "去年同月增減(%)")}), None
         return
     if req.kind == "tpex" and req.endpoint in OTC_SNAPSHOT.values():
-        if not isinstance(body, list):
-            raise RelayError("market_source_error")
+        if not isinstance(body, list) or not all(isinstance(r, dict) for r in body):
+            raise source_error(req.endpoint, "shape")
         for r in body:
             if ds != "index_tr" and str(r.get("SecuritiesCompanyCode", "")).strip() != code:
                 continue
@@ -613,7 +642,7 @@ def records(req, raw, ds, code):
                       "short_change": diff(r.get("ShortSaleBalance"), r.get("ShortSaleBalancePreviousDay"))}
             yield date, values(ds, {} if ds == "margin" else fields), None
         return
-    for r, cells, title in table_rows(body):
+    for r, cells, title in table_rows(body, req.endpoint):
         if ds not in ("industry_index", "index_tr", "price"):
             symbol = pick(r, "證券代號", "股票代號", "代號", "有價證券代號")
             if str(symbol).strip() != code:
@@ -738,7 +767,7 @@ def raw_unit_observations(endpoint, raw, tracked):
             yield key, fields
         return
     date = parse_day(body.get("date"))
-    for row, cells, _ in table_rows(body):
+    for row, cells, _ in table_rows(body, endpoint):
         code = str(pick(row, "代號", "證券代號", "股票代號")).strip()
         if code not in tracked or not date:
             continue
