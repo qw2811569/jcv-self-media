@@ -1,10 +1,10 @@
 """Cross-record checks and auditable append-only state."""
 
 import re
-from datetime import date
 from collections import Counter, defaultdict
 
 from hypotheses import GateError, protected_stock_keys, validate_protected, verify_registered
+from settlement_validation import informative_candidate, revision_errors, settlement_errors
 from storage import LEDGERS, fingerprint, validate_schemas
 
 
@@ -96,49 +96,75 @@ def status_error(row, label):
     return None
 
 
-def active_ledger(ledger, rows):
-    id_key = LEDGERS[ledger]
-    known = {}
+def claim_ledger_errors(rows):
+    known = set()
     superseded = set()
     errors = []
     for row in rows:
-        identifier = row[id_key]
+        identifier = row["claim_id"]
         previous = row.get("supersedes")
         if identifier in known:
-            errors.append(f"{ledger}/{identifier}: duplicate id")
+            errors.append(f"claims/{identifier}: duplicate id")
         elif previous:
             if previous not in known or previous in superseded:
-                errors.append(f"{ledger}/{identifier}: supersedes must point to an earlier active id")
-            elif ledger == "settlements" and (
-                known[previous]["ep"], known[previous]["call_id"], known[previous]["stock_code"],
-                known[previous].get("population", "official"), known[previous]["origin"]
-            ) != (row["ep"], row["call_id"], row["stock_code"], row.get("population", "official"), row["origin"]):
-                errors.append(f"{ledger}/{identifier}: correction changes episode, call, stock, population or origin")
+                errors.append(f"claims/{identifier}: supersedes must point to an earlier active id")
             else:
                 superseded.add(previous)
+        known.add(identifier)
+    return errors
+
+
+def settlement_chain_errors(row, known, claimed):
+    if not isinstance(row, dict) or not all(isinstance(row.get(key), str) for key in
+                                            ("settlement_id", "ep", "call_id", "origin", "stock_code")):
+        return ["settlement_schema_invalid: missing or invalid settlement identity"]
+    errors = revision_errors(row)
+    previous = row.get("supersedes")
+    if previous is not None:
+        if not isinstance(previous, str) or previous not in known or previous in claimed:
+            errors.append("supersedes must point to an earlier active id")
+        else:
+            parent = known[previous]
+            fields = ("ep", "call_id", "stock_code", "origin")
+            if (any(parent[key] != row[key] for key in fields)
+                    or parent.get("population", "official") != row.get("population", "official")):
+                errors.append("correction changes episode, call, stock, population or origin")
+    return errors
+
+
+def effective_settlements(rows, validate):
+    # Links are an invariant of the whole ledger, including rows that were later corrected.
+    known = {}
+    claimed = set()
+    errors = []
+    identifiers = set()
+    for index, row in enumerate(rows, 1):
+        identifier = row.get("settlement_id") if isinstance(row, dict) else None
+        issues = settlement_chain_errors(row, known, claimed)
+        if isinstance(identifier, str):
+            if identifier in identifiers:
+                issues.append("duplicate id")
+            identifiers.add(identifier)
+        if issues:
+            errors.extend(f"settlements/{identifier or index}: {issue}" for issue in issues)
+            continue
         known[identifier] = row
-    return [row for row in rows if row[id_key] not in superseded], errors
+        if row.get("supersedes") is not None:
+            claimed.add(row["supersedes"])
 
-
-def settlement_revision_errors(row):
-    base = f"{row['ep']}-{row['call_id']}"
-    identifier = row["settlement_id"]
-    predecessor = row.get("supersedes")
-    if row["origin"] == "imported" and identifier == base:
-        if predecessor is None:
-            return []
-    else:
-        tag = "i" if row["origin"] == "imported" else "c"
-        revision = re.fullmatch(re.escape(base) + rf"-{tag}([1-9]\d*)", identifier)
-        if revision:
-            number = int(revision.group(1))
-            if tag == "i":
-                expected = base if number == 2 else f"{base}-i{number - 1}"
-                if number >= 2 and predecessor == expected:
-                    return []
-            elif predecessor == (None if number == 1 else f"{base}-c{number - 1}"):
-                return []
-    return [f"{identifier}: settlement id or supersedes does not match episode, call and revision"]
+    # A valid latest correction retires all its ancestors. An invalid tip retires none itself.
+    superseded = set()
+    active = []
+    for identifier, row in reversed(known.items()):
+        if identifier not in superseded:
+            issues = validate(row)
+            if issues:
+                errors.extend(f"settlements/{identifier}: {issue}" for issue in issues)
+                continue
+            active.append(row)
+        if row.get("supersedes") is not None:
+            superseded.add(row["supersedes"])
+    return active[::-1], errors, len(superseded)
 
 
 def current_settlements(rows):
@@ -167,15 +193,11 @@ def release_version_matches(row):
 
 
 def audit(records, previous):
-    errors = validate_schemas(records)
+    errors = validate_schemas(records, exclude=("settlements",))
     if errors:
         return errors, {}, None
 
-    active, ledger_errors = active_ledger("settlements", records["settlements"])
-    errors.extend(ledger_errors)
-    active = current_settlements(active)
-    _, ledger_errors = active_ledger("claims", records["claims"])
-    errors.extend(ledger_errors)
+    errors.extend(claim_ledger_errors(records["claims"]))
 
     strategies = {row["strategy_id"]: row for row in records["strategies"]}
     versions = {}
@@ -210,54 +232,42 @@ def audit(records, previous):
         if (target.get("uses_exam_items") is not True
                 or target.get("protected_ids") != sorted(row["item_id"] for row in protected)):
             errors.append("import the reviewed identifiers for the protected strategy")
-    windows = defaultdict(set)
-    imported = defaultdict(list)
-    population = Counter()
-    for row in records["settlements"]:
-        identifier = row["settlement_id"]
+    def validate_settlement(row):
+        issues = settlement_errors(row)
+        if issues:
+            return issues
         strategy_id = row["strategy_id"]
         version = row["strategy_version"]
         key = version_key(strategy_id, version)
-        errors.extend(settlement_revision_errors(row))
         if row.get("prospective_verified") and (row["ep"], row["stock_code"].upper()) in seen:
-            errors.append(f"{identifier}: protected item cannot count as unseen")
+            issues.append("protected item cannot count as unseen")
         if strategy_id not in strategies:
-            errors.append(f"{identifier}: missing strategy {strategy_id}")
+            issues.append(f"missing strategy {strategy_id}")
         if version is not None and key not in versions and not release_version_matches(row):
-            errors.append(f"{identifier}: missing strategy version {key}")
-        ref = row["rule_ref"]
-        if version is None:
-            if ref is not None or (row["origin"] == "computed" and row["verdict"] != "unknown"):
-                errors.append(f"{identifier}: unresolved version requires a null rule and an unknown computed verdict")
-        elif ref != key and not (isinstance(ref, dict) and (ref["strategy_id"], ref["version"]) == (strategy_id, version)):
-            errors.append(f"{identifier}: rule_ref does not match strategy version")
-        start, end = row["window"]["start"], row["window"]["end"]
-        if start and end and end < start:
-            errors.append(f"{identifier}: observation window reversed")
-        if row.get("big") and row["verdict"] != "hit":
-            errors.append(f"{identifier}: big only applies to a hit")
-        if bool(row["published_at"]["value"]) != bool(row["published_at"]["proof"]):
-            errors.append(f"{identifier}: published_at value and proof must be paired")
-        if row["origin"] == "imported" and not row.get("supersedes"):
-            imported[strategy_id].append(row)
-            population[row.get("population", "official")] += row["verdict"] != "unknown"
-            strategy = strategies.get(strategy_id, {})
-            if row.get("population", "official") != strategy.get("population", "official"):
-                errors.append(f"{identifier}: imported population does not match strategy")
+            issues.append(f"missing strategy version {key}")
+        if row["origin"] == "imported" and row.get("population", "official") != strategies.get(
+            strategy_id, {}
+        ).get("population", "official"):
+            issues.append("imported population does not match strategy")
+        return issues
 
+    effective, ledger_errors, superseded = effective_settlements(records["settlements"], validate_settlement)
+    errors.extend(ledger_errors)
+    if ledger_errors:
+        return errors, {"superseded": superseded}, None
+    imported = defaultdict(list)
+    population = Counter()
+    for row in effective:
+        if row["origin"] == "imported":
+            imported[row["strategy_id"]].append(row)
+            population[row.get("population", "official")] += row["verdict"] != "unknown"
+
+    active = current_settlements(effective)
+    windows = defaultdict(set)
     for row in active:
         start, end = row["window"]["start"], row["window"]["end"]
-        if (row["verdict"] in {"hit", "miss"} and start and end
-                and row.get("population", "official") == "official"
-                and row.get("prospective_verified") is True
-                and row["published_at"]["proof"] and row["published_at"]["value"]):
-            try:
-                published = date.fromisoformat(row["published_at"]["value"][:10])
-            except ValueError:
-                errors.append(f"{row['settlement_id']}: invalid verified publication date")
-                continue
-            if published.isoformat() < start:
-                windows[version_key(row["strategy_id"], row["strategy_version"])].add((start, end))
+        if informative_candidate(row) and row["published_at"]["value"][:10] < start:
+            windows[version_key(row["strategy_id"], row["strategy_version"])].add((start, end))
 
     reconciliation = {}
     for identifier, strategy in strategies.items():
@@ -268,17 +278,25 @@ def audit(records, previous):
         expected = {field: strategy[field] for field in COUNT_FIELDS if field in strategy}
         reconciliation[identifier] = {
             "expected": expected,
+            "effective": actual,
             "actual": actual,
             "population": strategy.get("population", "official"),
         }
+        # Step1's frozen counts describe the original import; corrections change only the effective tally.
+        check_rows, check_counts = rows, actual
+        if strategy.get("step1_baseline"):
+            check_rows = [row for row in records["settlements"] if row.get("origin") == "imported"
+                          and not row.get("supersedes") and row.get("strategy_id") == identifier]
+            check_counts = counts(check_rows)
+            reconciliation[identifier]["frozen_step1"] = {"expected": expected, "actual": check_counts}
         for field, total in expected.items():
-            if total != actual[field]:
+            if total != check_counts[field]:
                 errors.append(f"{identifier}: {field} does not match the ledger")
         insufficient = False
         for version in strategy["versions"]:
             key = version_key(identifier, version["version"])
             cohort = version.get("step1_counts")
-            episode_rows = [row for row in rows if row["strategy_version"] == version["version"]]
+            episode_rows = [row for row in check_rows if row.get("strategy_version") == version["version"]]
             if cohort is not None:
                 if not isinstance(cohort, dict) or cohort != counts(episode_rows):
                     errors.append(f"{key}: Step1 version counts do not match the ledger")
@@ -299,6 +317,7 @@ def audit(records, previous):
     errors.extend(append_only_errors(previous, current, records["strategies"]))
     return errors, {
         "strategies": len(strategies),
+        "superseded": superseded,
         "population": {key: population[key] for key in ("official", "shadow")},
         "reconciliation": reconciliation,
     }, current

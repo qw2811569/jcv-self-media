@@ -57,17 +57,22 @@ def merge_import(records, strategies, settlements):
 
 
 def finish(root, action, errors, details, integrity=None):
+    correction_count = ""
+    if action == "check":
+        details.setdefault("superseded", None)
+        count = details["superseded"]
+        correction_count = f", superseded={count if count is not None else 'unknown'}"
     payload = {"ok": not errors, "errors": errors, **details}
     if not errors:
         payload["integrity"] = integrity
     path = receipt(root, action, payload)
     if errors:
-        print(f"{action}: failed ({len(errors)} issues); receipt: {path.name}", file=sys.stderr)
+        print(f"{action}: failed ({len(errors)} issues{correction_count}); receipt: {path.name}", file=sys.stderr)
         return 1
     advance_integrity(root, path)
     population = details["population"]
     print(f"{action}: ok; strategies={details['strategies']}, official={population['official']}, "
-          f"shadow={population['shadow']}, conflicts={len(details.get('conflicts', []))}; receipt: {path.name}")
+          f"shadow={population['shadow']}, conflicts={len(details.get('conflicts', []))}{correction_count}; receipt: {path.name}")
     return 0
 
 

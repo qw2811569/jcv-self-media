@@ -271,9 +271,11 @@ def schema_errors(value, spec, document, path):
         yield f"{path}: below minimum"
 
 
-def validate_schemas(records):
+def validate_schemas(records, *, exclude=()):
     errors = []
     for collection, kind in RECORD_TYPES.items():
+        if collection in exclude:
+            continue
         spec = parse_json((SCHEMA_DIR / f"{kind}-v1.json").read_bytes())
         for index, row in enumerate(records[collection], 1):
             errors.extend(schema_errors(row, spec, spec, f"{collection}[{index}]"))
