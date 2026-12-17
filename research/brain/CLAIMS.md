@@ -79,3 +79,32 @@ python3 research/brain/claims.py stats --data-dir "$PRIVATE_DATA"
 首次匯入前先附齊當時可得的證明。這一版對同一原件的事後補證會拒寫並點出衝突，原本判為 B 級的列因而維持 B。以不同原件更正時，在 evidence entry 內用 `supersedes` 連回舊列。對同一原件追加證明的修訂列另行支援。
 
 `claims.jsonl` 存主張指紋及來源，`claim-texts/<text_sha256>.txt` 存原句。對沒有獨立原句的結構化欄位，存原件中構成主張的值。匯入收據寫在 `receipts/`。這些檔案以及私有證明和發布原件都留在私有資料區。
+
+## IG 已發布貼文
+
+IG 每篇記一列，不抽句，不推斷方向、觀察窗或關聯策略。只讀私有匯出檔，不連外。
+
+```sh
+python3 research/brain/brain.py claims ingest-ig --input-dir "$POSTS" \
+  --published "$PUBLISHED_JSON" --data-dir "$PRIVATE_DATA"
+```
+
+- 三個路徑都放在 Git 工作樹外。資料目錄限本人存取。要試跑，請另用私有目錄，在裡面建立空白一般檔 `.staging` 並加上 `--allow-dry-run`。試跑會在該目錄寫入標記為 `dry_run` 的帳列、原文和收據，仍須有發布證明。
+- `--input-dir` 直接放 UTF-8 的 `EP<集數>-<系列>-IG內文.md`。`--published` 接受 JSON 陣列或單筆物件，以完整檔名對應。時間用含時區的 ISO 8601，證明填已送出貼文的 ID。
+
+```json
+[
+  {
+    "file": "EP901-TEST-A-IG內文.md",
+    "published_at": "2025-01-01T09:30:00+08:00",
+    "proof": {"kind": "buffer_sent", "ref": "TEST-post-A"}
+  }
+]
+```
+
+- 沒有發布紀錄或時間和證明都為 `null` 的檔案，只在收據的 `unpublished` 列出檔名。時間與證明缺一、同檔多筆紀錄、紀錄找不到檔案時，整批拒寫。
+- `source_ref` 記本機檔名、整檔 SHA-256、集數及空指標。原文從「（不貼）來源：」那行起切掉，移除 UTF-8 BOM，換行統一成 LF，去掉尾端換行再算 `text_sha256`。只把這份內文存入私有的 `claim-texts/`。收據和終端機都不印原文。
+- 代號取內文獨立的四到六位數字，保留前導零並依出現順序去重。略過常見日期、數量和小數格式。離線只辨識字面格式，沒有「年」字的年份可能被誤認。不查上市名單，也不從公司名推代號。沒有代號時填 `null`。
+- 發布與首次可得時間共用 `buffer_sent` 證明。寫作時間無證明，觀察窗留空，時間級為 B。
+- 同一原件重跑或只改附記，內文和證明相同就略過。重送已入帳的舊原件也不會把現行版本切回舊版。證明、時間或試跑狀態不一致會整批拒寫。
+- 同集不同系列依檔名各自串接。內文改版須有未使用過的發布 ID，且發布時間按秒比較必須晚於上一版，才追加一列並用 `supersedes` 連回上一版。沿用 ID、同秒或更早發布時整批拒寫，收據列檔名和 `published_proof_reused`。
