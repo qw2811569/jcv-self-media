@@ -41,7 +41,7 @@ class IngestIgTests(unittest.TestCase):
         self.text = BODY + "\n代號 0008、0001，TEST公司（0008）"
         self.first.write_bytes((self.text.replace("\n", "\r\n") + "\r\n\r\n（不貼）來源："
                                 + NOTE + "（0009）").encode())
-        self.second.write_text("TEST公司，2025 年，成交 0003 張，EP0004，12.0005，1234567。")
+        self.second.write_text("TEST公司，0099 年，成交 0003 張，EP0004，12.0005，0000000。")
         self.third.write_text("TEST 未發布")
         self.entries = [publication(self.first), publication(self.second)]
 
@@ -56,7 +56,7 @@ class IngestIgTests(unittest.TestCase):
             self.assertNotIn(secret, output)
         if error:
             self.assertEqual(result.returncode, 3, output)
-            return
+            return json.loads(result.stdout)
         self.assertEqual(result.returncode, 0, output)
         receipt = json.loads(result.stdout)
         files = list((self.data / "receipts").glob("*-ingest-ig-*.json"))
@@ -105,22 +105,59 @@ class IngestIgTests(unittest.TestCase):
         self.ingest()
         start = self.ledger.read_bytes()
         self.first.write_text(self.first.read_text().replace(NOTE, "TEST 新附記"))
-        self.assertEqual(self.ingest()["added"], 1)
+        self.assertEqual(self.ingest()["added"], 0)
+        self.assertEqual(self.ledger.read_bytes(), start)
         self.first.write_text(self.first.read_text().replace("甲", "乙"))
+        self.entries[0]["published_at"] = "2025-01-02T09:30:00+08:00"
+        self.entries[0]["proof"]["ref"] = "TEST-next"
         self.assertEqual(self.ingest()["added"], 1)
-        first, sibling, note, edited = self.rows()
+        first, sibling, edited = self.rows()
         self.assertTrue(self.ledger.read_bytes().startswith(start))
         self.assertNotIn("supersedes", sibling)
-        self.assertEqual(note["supersedes"], first["claim_id"])
-        self.assertEqual(note["text_sha256"], first["text_sha256"])
-        self.assertEqual(edited["supersedes"], note["claim_id"])
-        self.assertNotEqual(edited["text_sha256"], note["text_sha256"])
+        self.assertEqual(edited["supersedes"], first["claim_id"])
+        self.assertNotEqual(edited["text_sha256"], first["text_sha256"])
         self.assertEqual(self.ingest()["added"], 0)
+        self.first.write_text("TEST 第三版")
+        self.entries[0]["published_at"] = "2025-01-03T09:30:00+08:00"
+        self.entries[0]["proof"]["ref"] = publication(self.first)["proof"]["ref"]
+        self.assertEqual(self.ingest(error=True)["issues"][0]["reason"], "published_proof_reused")
+        self.entries[0]["proof"]["ref"] = "TEST-third"
+        self.assertEqual(self.ingest()["added"], 1)
+        self.assertEqual(self.rows()[-1]["supersedes"], edited["claim_id"])
         self.first.write_bytes(original)
+        self.entries[0] = publication(self.first)
         self.assertEqual(self.ingest()["added"], 0)
         check = subprocess.run([sys.executable, str(BRAIN), "check", "--data-dir", str(self.data)],
                                capture_output=True, text=True)
         self.assertEqual(check.returncode, 0, check.stdout + check.stderr)
+
+    def test_changed_evidence_or_mode_rejects_replay(self):
+        self.ingest()
+        old = self.ledger.read_bytes()
+        for patch in ({"published_at": "2025-01-02T09:30:00+08:00"},
+                      {"proof": {"kind": "buffer_sent", "ref": "TEST-edited"}}):
+            self.ingest([dict(self.entries[0], **patch)], error=True)
+            self.assertEqual(self.ledger.read_bytes(), old)
+
+    def test_revision_requires_new_proof_and_strictly_later_instant(self):
+        self.ingest(self.entries[0])
+        old = self.ledger.read_bytes()
+        self.first.write_text("TEST 改文")
+        prior = self.entries[0]["proof"]["ref"]
+        for ref, stamp in ((prior, STAMP), (prior, "2025-01-03T00:00:00Z"),
+                           ("TEST-new", "2025-01-01T01:30:00Z"),
+                           ("TEST-new", "2025-01-01T01:30:00.500Z"),
+                           ("TEST-new", "2025-01-01T01:29:59Z")):
+            with self.subTest(ref=ref, stamp=stamp):
+                self.entries[0].update(published_at=stamp, proof={"kind": "buffer_sent", "ref": ref})
+                report = self.ingest(error=True)
+                self.assertEqual(report["added"], 0)
+                self.assertEqual(report["issues"], [{"file": self.first.name,
+                                                     "reason": "published_proof_reused"}])
+                files = (self.data / "receipts").glob("*-ingest-ig-*.json")
+                self.assertIn(report, [json.loads(path.read_bytes()) for path in files])
+                self.assertEqual(self.ledger.read_bytes(), old)
+                self.assertEqual(len(list((self.data / "claim-texts").iterdir())), 1)
 
     def test_bad_publication_rejects_whole_batch_even_in_staging(self):
         self.ingest(self.entries[0])
@@ -150,13 +187,18 @@ class IngestIgTests(unittest.TestCase):
         report = self.ingest(None, "--allow-dry-run")
         self.assertEqual(report["unpublished"], [self.second.name, self.third.name])
         self.assertTrue(self.rows()[0]["dry_run"])
+        old = self.ledger.read_bytes()
+        self.ingest(error=True)
+        self.assertEqual(self.ledger.read_bytes(), old)
 
     def test_duplicate_bytes_duplicate_records_and_missing_file(self):
         self.second.write_bytes(self.first.read_bytes())
         self.ingest([self.entries[0]] * 2, error=True)
         self.ingest([publication(self.posts / "EP903-TEST-D-IG內文.md")], error=True)
         self.assertFalse(self.ledger.exists())
+        self.entries[1]["proof"] = self.entries[0]["proof"]
         self.assertEqual(self.ingest()["added"], 1)
+        self.assertEqual(self.ingest()["added"], 0)
         self.assertEqual(len(self.rows()), 1)
 
     def test_no_publications_and_git_directory(self):

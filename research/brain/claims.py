@@ -475,14 +475,15 @@ def new_rows(incoming, existing):
     return added
 
 
-def store(args, incoming, source, imported, *, select_rows=new_rows, unpublished=None):
+def store(args, incoming, source, imported, *, select_rows=None, unpublished=None):
     root = private_dir(args.data_dir, create=True)
     lock = regular_file(root / ".brain.lock")
     with os.fdopen(os.open(lock, os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o600), "rb") as handle:
         fcntl.flock(handle, fcntl.LOCK_EX)
         ledger = root / "claims.jsonl"
         raw, existing = read_ledger(ledger)
-        added = select_rows(incoming, existing)
+        candidates, issues = select_rows(incoming, existing) if select_rows else (incoming, [])
+        added = [] if issues else new_rows(candidates, existing)
         new_data = b"".join(encode(row) + b"\n" for row, _ in added)
         receipt = {
             "schema": "brain-claim-import-receipt/v1",
@@ -498,6 +499,8 @@ def store(args, incoming, source, imported, *, select_rows=new_rows, unpublished
         if unpublished is not None:
             receipt["unpublished"] = unpublished
             receipt["dry_run"] = args.allow_dry_run
+        if issues:
+            receipt.update(issues=issues, duplicates=0, rejected=len(incoming))
         receipt_raw = encode(receipt) + b"\n"
         receipts = private_child(root, "receipts")
         receipt_path = regular_file(
