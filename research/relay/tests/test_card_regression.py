@@ -19,15 +19,18 @@ class RegressionTests(unittest.TestCase):
         self.root = Path(directory.name).resolve()
         self.rows = [("2026-09-29T18:00:00+08:00", "3")]
         self.args = ["--name", "september", "--market-dir", str(self.root)]
-        self.record = ["record", *self.args, "--codes", "9991,9992",
+        self.record = ["record", *self.args, "--codes", "0001,0002",
                        "--as-of", "2026-09-29T18:00:00+08:00"]
+        self.path = self.root / "regression/september/manifest.json"
+        self.missing = []
         self.verify = ["verify", *self.args]
 
     def card(self, code, as_of, root):
         self.assertEqual(root, self.root)
-        inputs = [row for row in self.rows if row[0] <= as_of] if code == "9991" else []
+        inputs = [row for row in self.rows if row[0] <= as_of] if code == "0001" else []
         indicator = {"id": "short.inst_streak", "value": inputs[-1][1] if inputs else None}
         body = {"code": code, "as_of": as_of, "inputs_sha256": regression.jsjson.fingerprint(inputs),
+                "missing": self.missing if code == "0001" else [],
                 "directions": [], "sections": {"short": [indicator], "swing": [], "medium": []}}
         return {"schema": "rk-card/v1", "body": body,
                 "card_sha256": regression.jsjson.fingerprint(body), "meta": {"generated_at": len(self.rows)}}
@@ -40,9 +43,77 @@ class RegressionTests(unittest.TestCase):
             self.assertNotIn(word, stream.getvalue())
         return status, json.loads(stream.getvalue())
 
+    def invoke_offline(self, args, first_exit, stdout=None):
+        def run(command, **kwargs):
+            code, as_of = command[3], command[5]
+            raw = json.dumps(self.card(code, as_of, self.root)).encode()
+            if code == "0001":
+                return subprocess.CompletedProcess(command, first_exit, raw if stdout is None else stdout)
+            return subprocess.CompletedProcess(command, 0, raw)
+
+        with patch.object(subprocess, "run", side_effect=run):
+            return self.invoke(args, regression.offline_card)
+
+    def test_missing_card_round_trip_and_receipts(self):
+        expected = [{"dataset": "daytrade", "reason": "not_fetched"},
+                    {"dataset": "daytrade", "reason": "source_missing"},
+                    {"dataset": "industry_index", "reason": "no_data"}]
+        self.missing = [expected[2], expected[1], dict(expected[0], count=5), expected[0]]
+        self.assertEqual(self.invoke_offline(self.record, 3), (0, {"recorded": 2}))
+        manifest = json.loads(self.path.read_bytes())
+        self.assertEqual(manifest["schema"], "rk-card-regression/v1")
+        first, second = manifest["cards"]
+        self.assertEqual((first["missing"], first["card_exit"]), (expected, 3))
+        self.assertEqual((second["missing"], second["card_exit"]), ([], 0))
+        self.assertEqual(self.invoke_offline(self.verify, 3), (0, {"checked": 2, "changed": []}))
+        receipts = [json.loads(item.read_bytes()) for item in (self.root / "receipts").glob("*.json")]
+        self.assertCountEqual([item["action"] for item in receipts], ["record", "verify"])
+        for item in receipts:
+            self.assertEqual([card["missing"] for card in item["cards"]], [expected, []])
+
+    def test_changed_missing_and_exit_only(self):
+        self.missing = [{"dataset": "industry_index", "reason": "no_data"},
+                        {"dataset": "daytrade", "reason": "not_fetched"}]
+        self.assertEqual(self.invoke_offline(self.record, 3)[0], 0)
+        self.assertEqual(self.invoke_offline(self.verify, 0), (3, {"checked": 2, "changed": [
+            {"code": "0001", "indicators": [], "fields": ["card_exit"]}]}))
+        self.missing.pop()
+        self.assertEqual(self.invoke_offline(self.verify, 3), (3, {"checked": 2, "changed": [
+            {"code": "0001", "indicators": [], "fields": ["card_sha256", "missing"]}]}))
+
+    def test_invalid_exit_three_and_other_failures(self):
+        bad = self.card("0001", self.record[-1], self.root)
+        bad["card_sha256"] = "0" * 64
+        for raw in (b"", b"{}", json.dumps(bad).encode()):
+            with self.subTest(raw=raw):
+                self.assertEqual(self.invoke_offline(self.record, 3, raw), (3, {"error": "offline_card_failed"}))
+                self.assertFalse(self.path.exists())
+        for status in (2, 42, 43):
+            with self.subTest(status=status):
+                self.assertEqual(self.invoke_offline(self.record, status), (status, {"error": "offline_card_failed"}))
+                self.assertFalse(self.path.exists())
+        self.assertEqual(self.invoke(self.record)[0], 0)
+        self.assertEqual(self.invoke_offline(self.verify, 3, b""), (3, {"checked": 2, "changed": [
+            {"code": "0001", "missing": "card"}]}))
+
+    def test_legacy_manifest_defaults_without_rewriting(self):
+        self.assertEqual(self.invoke(self.record)[0], 0)
+        manifest = json.loads(self.path.read_bytes())
+        for entry in manifest["cards"]:
+            entry.pop("missing", None)
+            entry.pop("card_exit", None)
+        baseline = regression.jsjson.canonical(manifest) + "\n"
+        self.path.write_text(baseline)
+        self.assertEqual(self.invoke(self.verify), (0, {"checked": 2, "changed": []}))
+        self.assertEqual(self.path.read_text(), baseline)
+        receipts = [json.loads(item.read_bytes()) for item in (self.root / "receipts").glob("*.json")]
+        receipt = next(item for item in receipts if item["action"] == "verify")
+        self.assertEqual(receipt["manifest_sha256"], regression.sha256(baseline))
+        self.assertEqual(receipt["cards"][0]["missing"], [])
+
     def test_cutoff_and_changed_indicator(self):
         self.assertEqual(self.invoke(self.record), (0, {"recorded": 2}))
-        path = self.root / "regression/september/manifest.json"
+        path = self.path
         baseline = path.read_bytes()
         self.assertEqual(path.stat().st_mode & 0o777, 0o600)
         self.assertEqual(path.parent.stat().st_mode & 0o777, 0o700)
@@ -51,7 +122,7 @@ class RegressionTests(unittest.TestCase):
         self.rows[0] = (self.rows[0][0], "4")
         status, report = self.invoke(self.verify)
         self.assertEqual(status, 3)
-        self.assertEqual(report["changed"], [{"code": "9991", "indicators": ["short.inst_streak"],
+        self.assertEqual(report["changed"], [{"code": "0001", "indicators": ["short.inst_streak"],
                                                "fields": ["card_sha256", "inputs_sha256"]}])
         self.assertEqual(self.invoke(self.record)[0], 3)
         self.assertEqual(path.read_bytes(), baseline)
@@ -60,23 +131,23 @@ class RegressionTests(unittest.TestCase):
 
     def test_offline_subprocess_forwards_cutoff_and_root(self):
         as_of = self.record[-1]
-        raw = json.dumps(self.card("9991", as_of, self.root)).encode()
+        raw = json.dumps(self.card("0001", as_of, self.root)).encode()
         with patch.object(subprocess, "run", return_value=subprocess.CompletedProcess([], 0, raw)) as call:
-            result = regression.offline_card("9991", as_of, self.root)
-        self.assertEqual(result["body"]["code"], "9991")
-        self.assertEqual(call.call_args.args[0][2:], ["card", "9991", "--as-of", as_of, "--offline", "--json"])
+            result = regression.offline_card("0001", as_of, self.root)
+        self.assertEqual(result["body"]["code"], "0001")
+        self.assertEqual(call.call_args.args[0][2:], ["card", "0001", "--as-of", as_of, "--offline", "--json"])
         self.assertEqual(call.call_args.kwargs["env"]["RK_MARKET_DIR"], str(self.root))
 
     def test_bad_card_or_missing_data_cannot_create_baseline(self):
         def wrong(code, as_of, root):
-            return self.card("9992", as_of, root)
+            return self.card("0002", as_of, root)
 
         def missing(code, as_of, root):
             raise subprocess.CalledProcessError(3, "rk")
 
         self.assertEqual(self.invoke(self.record, wrong)[0], 2)
         self.assertEqual(self.invoke(self.record, missing)[0], 3)
-        self.assertFalse((self.root / "regression/september/manifest.json").exists())
+        self.assertFalse(self.path.exists())
 
     def test_git_symlink_and_name_escape(self):
         (self.root / ".git").mkdir()
