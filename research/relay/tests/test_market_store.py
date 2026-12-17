@@ -10,6 +10,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from urllib.error import URLError
 
 RELAY = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RELAY))
@@ -183,6 +184,67 @@ except RelayError as err:
         self.assertEqual(sorted(p.wait() for p in children), [0, 0, 43])
         times = [float(v) for v in (self.root / "times").read_text().splitlines()]
         self.assertGreaterEqual(times[1] - times[0], 0.14)
+
+    def test_market_source_error_reasons(self):
+        cases = [
+            ("twse", "STOCK_DAY", TimeoutError("private"), "timeout"),
+            ("twse", "STOCK_DAY", URLError(TimeoutError("private")), "timeout"),
+            ("twse", "STOCK_DAY", OSError("private"), "network"),
+            ("twse", "STOCK_DAY", ValueError("private"), "network"),
+            ("twse", "STOCK_DAY", (500, b"private"), "http_500"),
+            ("twse", "STOCK_DAY", (200, b"x" * (32 * 1024 * 1024 + 1)), "response_too_large"),
+            ("twse", "STOCK_DAY", (200, b"{"), "parse"),
+            ("twse", "STOCK_DAY", (200, b"null"), "shape"),
+            ("twse", "STOCK_DAY", (200, b'{"stat":"OK"}'), "shape"),
+            ("twse", "STOCK_DAY", (200, b'{"tables":[null]}'), "shape"),
+            ("tpex", "tradingStock", (200, b'{"stat":"private"}'), "stat"),
+            ("tdcc", "1-5", (200, b"\xff"), "parse"),
+            ("tdcc", "1-5", (200, '資料日期,證券代號\n"unterminated'.encode()), "parse"),
+            ("tdcc", "1-5", (200, b"wrong,header"), "shape"),
+            ("finmind", "TaiwanStockPrice", (200, b'[]'), "shape"),
+            ("finmind", "TaiwanStockPrice", (200, b'{"status":400}'), "finmind_status_400"),
+            ("finmind", "TaiwanStockPrice", (200, b'{"status":"400"}'), "finmind_status_other"),
+            ("finmind", "TaiwanStockPrice", (200, b'{"status":true}'), "finmind_status_other"),
+            ("finmind", "TaiwanStockPrice", (200, b'{"status":200,"data":{}}'), "finmind_data"),
+        ]
+        for i, (kind, endpoint, result, reason) in enumerate(cases):
+            with self.subTest(case=i, reason=reason):
+                def transport(req):
+                    if isinstance(result, Exception):
+                        raise result
+                    return result
+                client = sources.Client(None, {kind: transport}, self.ledger / str(i), lambda: CLOCK)
+                req = sources.Request(kind, endpoint, "https://example.invalid", {"code": "0001"}, DAY)
+                with self.assertRaises(RelayError) as caught:
+                    raw = client.get(req)
+                    list(sources.records(req, raw, "tdcc" if kind == "tdcc" else "price", "0001"))
+                self.assertEqual(caught.exception.code, "market_source_error")
+                self.assertEqual(caught.exception.detail, f"{endpoint}: {reason}")
+
+    def test_market_source_error_excludes_finmind_message(self):
+        def transport(req):
+            return 200, b'{"status":402,"msg":"private explanation"}'
+        store = MarketStore(self.market, ledger_dir=self.ledger, finmind_env_file="injected",
+                            transports={"finmind": transport}, now_fn=lambda: CLOCK)
+        with self.assertRaises(RelayError) as caught:
+            store.rows("price", "0001", DAY, DAY, as_of=DAY)
+        self.assertEqual(caught.exception.code, "market_source_error")
+        self.assertEqual(caught.exception.detail, "TaiwanStockPrice: finmind_status_402")
+        self.assertNotIn("private explanation", caught.exception.detail)
+        self.assertEqual(store.errors, {("price", "0001")})
+
+    def test_market_source_error_rewrap_preserves_detail_or_code(self):
+        for i, detail in enumerate(("STOCK_DAY: network", "")):
+            with self.subTest(detail=detail):
+                def transport(req):
+                    raise RelayError("transport_error", detail)
+                store = MarketStore(self.market, ledger_dir=self.ledger / str(i),
+                                    transports={"twse": transport}, now_fn=lambda: CLOCK)
+                with self.assertRaises(RelayError) as caught:
+                    store.rows("price", "0001", DAY, DAY, as_of=DAY)
+                self.assertEqual(caught.exception.code, "market_source_error")
+                self.assertEqual(caught.exception.detail, detail or "transport_error")
+                self.assertEqual(store.errors, {("price", "0001")})
 
     def test_first_source_error_stops_before_other_requests(self):
         calls = []
