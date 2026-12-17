@@ -143,10 +143,17 @@ def main():
     ingest.add_argument("--source-commit")
     ingest.add_argument("--market-dir", type=Path, help="private root containing the evidence card paths")
     ingest.add_argument("--allow-dry-run", action="store_true")
+    ig = claim_commands.add_parser("ingest-ig", help="record published IG posts from an offline export")
+    for option in ("--input-dir", "--published", "--data-dir"):
+        ig.add_argument(option, required=True, type=Path)
+    ig.add_argument("--allow-dry-run", action="store_true")
     hypotheses.add_cli(actions)
     args = parser.parse_args()
     if args.action == "claims":
-        from ingest_map import run_ingest
+        if args.command == "ingest-ig":
+            from ingest_ig import run_ingest
+        else:
+            from ingest_map import run_ingest
         return run_ingest(args)
     try:
         return run(args)
