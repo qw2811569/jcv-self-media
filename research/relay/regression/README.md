@@ -22,3 +22,13 @@
 ```bash
 python3 research/relay/regression/build_regression.py --check
 ```
+
+## 離線卡片回歸的缺件比對
+
+`card_regression.py record` 會收下 `rk card --offline` 回傳結束碼 0 或 3 且通過驗證的 `rk-card/v1` 卡。
+`rk-card-regression/v1` 的每張卡用 `card_exit` 記錄原結束碼，`missing` 取自 `body.missing`，
+只保留 `dataset`、`reason`，依這兩欄去重並按字典序排列。沒有缺件就記 `[]`。收據也只列基準卡的缺件名稱與原因，不帶筆數或數值。
+
+`verify` 逐張比對。缺件相同且其餘欄位一致時回 0。缺件或結束碼改變時回 3，並在該代號的 `changed[].fields` 列出 `missing` 或 `card_exit`。
+舊版 manifest 缺少這兩欄時，分別按 `[]` 和 `0` 比對，原檔不變。
+若結束碼為 3 且 stdout 沒有合法卡，`record` 不建立基準，`verify` 則列出 `"missing": "card"`。

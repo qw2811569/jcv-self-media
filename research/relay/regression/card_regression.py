@@ -44,9 +44,31 @@ def offline_card(code, as_of, root):
     result = subprocess.run([sys.executable, str(RELAY / "rk.py"), "card", code,
                              "--as-of", as_of, "--offline", "--json"],
                             env={**os.environ, "RK_MARKET_DIR": str(root)}, capture_output=True)
-    if result.returncode:
+    if result.returncode not in (0, 3):
         raise subprocess.CalledProcessError(result.returncode, "rk card")
-    return jsjson.loads(result.stdout)
+    try:
+        card = jsjson.loads(result.stdout)
+        card["card_exit"] = result.returncode
+        if result.returncode == 3:
+            # Only a fully validated card distinguishes data gaps from a missing card.
+            card_entry(code, as_of, card)
+        return card
+    except (KeyError, TypeError, ValueError, RelayError):
+        if result.returncode == 3:
+            raise subprocess.CalledProcessError(3, "rk card") from None
+        raise
+
+
+def missing_datasets(gaps):
+    if not isinstance(gaps, list):
+        raise ValueError("invalid_missing")
+    pairs = set()
+    for gap in gaps:
+        dataset, reason = gap["dataset"], gap["reason"]
+        if not all(isinstance(value, str) and value for value in (dataset, reason)):
+            raise ValueError("invalid_missing")
+        pairs.add((dataset, reason))
+    return [{"dataset": dataset, "reason": reason} for dataset, reason in sorted(pairs)]
 
 
 def card_entry(code, as_of, card):
@@ -71,7 +93,8 @@ def card_entry(code, as_of, card):
             raise ValueError("unknown_direction_id")
         indicators[key] = jsjson.fingerprint([indicators[key], item])
     return {"code": code, "card_sha256": card["card_sha256"],
-            "inputs_sha256": body["inputs_sha256"], "indicators": indicators}
+            "inputs_sha256": body["inputs_sha256"], "indicators": indicators,
+            "missing": missing_datasets(body.get("missing", [])), "card_exit": card.get("card_exit", 0)}
 
 
 def validate_codes(codes):
@@ -122,6 +145,8 @@ def verify(path, root, produce):
     changes = []
     for old in entries:
         code = old["code"]
+        old.setdefault("missing", [])
+        old.setdefault("card_exit", 0)
         try:
             new = card_entry(code, as_of, produce(code, as_of, root))
         except subprocess.CalledProcessError as error:
@@ -135,7 +160,7 @@ def verify(path, root, produce):
             if not all(re.fullmatch(r"[a-z][a-z0-9_.-]*", key) for key in diff):
                 raise ValueError("invalid_manifest")
             changes.append({"code": code, "indicators": diff, "fields": [
-                key for key in ("card_sha256", "inputs_sha256") if new[key] != old[key]]})
+                key for key in ("card_sha256", "inputs_sha256", "missing", "card_exit") if new[key] != old[key]]})
     return (3 if changes else 0), {"checked": len(entries), "changed": changes}
 
 
@@ -144,7 +169,8 @@ def receipt(root, path, action, status, report):
     data = {"action": action, "name": path.parent.name, "as_of": manifest["as_of"],
             "manifest_sha256": sha256(jsjson.canonical(manifest) + "\n"), "exit_code": status,
             "result_sha256": jsjson.fingerprint(report), "cards": [
-                {key: card[key] for key in ("code", "card_sha256", "inputs_sha256")} for card in manifest["cards"]]}
+                {"code": card["code"], "card_sha256": card["card_sha256"], "inputs_sha256": card["inputs_sha256"],
+                 "missing": missing_datasets(card.get("missing", []))} for card in manifest["cards"]]}
     directory = root / "receipts"
     private_directory(directory, True)
     day = datetime.now(TAIPEI).date().isoformat()
