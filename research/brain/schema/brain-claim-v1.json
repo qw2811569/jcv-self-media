@@ -35,6 +35,7 @@
     },
     "source_ref": {
       "type": "object",
+      "$ref": "#/$defs/episodeAnnotation",
       "properties": {
         "repo": {
           "type": "string",
@@ -75,6 +76,18 @@
             "string",
             "null"
           ]
+        },
+        "key_status": {"enum": ["confirmed", "inferred"]},
+        "key_basis": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "required": ["status", "rule", "ref", "ref_created_at"],
+          "properties": {
+            "status": {"const": "inferred"},
+            "rule": {"const": "latest_drive_file_before_publish"},
+            "ref": {"type": "string", "pattern": "\\S"},
+            "ref_created_at": {"type": "string", "format": "date-time"}
+          }
         },
         "git_object": {
           "type": "object",
@@ -258,6 +271,16 @@
     }
   },
   "$defs": {
+    "episodeAnnotation": {
+      "dependentRequired": {
+        "key_status": ["key_basis"],
+        "key_basis": ["key_status"]
+      },
+      "anyOf": [
+        {"properties": {"key_status": {"const": "confirmed"}, "key_basis": {"type": "null"}}},
+        {"properties": {"key_status": {"const": "inferred"}, "key_basis": {"type": "object"}}}
+      ]
+    },
     "time": {
       "type": "object",
       "required": [

@@ -106,5 +106,28 @@ python3 research/brain/brain.py claims ingest-ig --input-dir "$POSTS" \
 - `source_ref` 記本機檔名、整檔 SHA-256、集數及空指標。原文從「（不貼）來源：」那行起切掉，移除 UTF-8 BOM，換行統一成 LF，去掉尾端換行再算 `text_sha256`。只把這份內文存入私有的 `claim-texts/`。收據和終端機都不印原文。
 - 代號取內文獨立的四到六位數字，保留前導零並依出現順序去重。略過常見日期、數量和小數格式。離線只辨識字面格式，沒有「年」字的年份可能被誤認。不查上市名單，也不從公司名推代號。沒有代號時填 `null`。
 - 發布與首次可得時間共用 `buffer_sent` 證明。寫作時間無證明，觀察窗留空，時間級為 B。
-- 同一原件重跑或只改附記，內文和證明相同就略過。重送已入帳的舊原件也不會把現行版本切回舊版。證明、時間或試跑狀態不一致會整批拒寫。
+- 同一原件重跑且集數依據不變，或只改附記，內文和證明相同就略過。重送已入帳的舊原件也不會把現行版本切回舊版。證明、時間或試跑狀態不一致會整批拒寫。
 - 同集不同系列依檔名各自串接。內文改版須有未使用過的發布 ID，且發布時間按秒比較必須晚於上一版，才追加一列並用 `supersedes` 連回上一版。沿用 ID、同秒或更早發布時整批拒寫，收據列檔名和 `published_proof_reused`。
+
+### IG 集數依據
+
+`source_ref.key` 保留檔名的集數。讀取時一併看 `key_status` 和 `key_basis`。
+檔名直接標明集數時，發布紀錄省略 `episode_basis`，新列記為 `confirmed`、`null`。
+若按發文前最近的 Drive 檔案推定集數，在該筆發布紀錄加上以下欄位。
+
+```json
+{
+  "episode_basis": {
+    "status": "inferred",
+    "rule": "latest_drive_file_before_publish",
+    "ref": "TEST-drive-A",
+    "ref_created_at": "2025-01-01T09:00:00+08:00"
+  }
+}
+```
+
+新列記為 `inferred`，`key_basis` 只存上面四個欄位。前兩項固定，`ref` 填非空白的 Drive 檔案 ID，不附檔名或內文。`ref_created_at` 須含時區，且不得晚於發布時間。格式或時間不符時整批拒寫，回傳 exit 3 和 `invalid_episode_basis`。
+
+同檔名、整檔 SHA-256、內文和發布證明都相同，只有確認狀態或推定依據改變時，沿用發布證明和時間。新列沿用原 ID 前綴、序號加一，`supersedes` 指向該檔最新列。確認與推定互換、更換推定檔案都照此辦理。再跑同一批不追加。
+
+兩欄都沒有的舊列仍可讀取及檢查。重跑時只替補上推定依據的舊列追加修訂，其餘保留原樣。`claims.py stats` 和 `ingest-ig` 收據的 `by_ig_key_status` 統計整本帳未被取代的 IG 列，分為 `confirmed`、`inferred`、`legacy`（舊列）。舊列不能當作已確認。
