@@ -14,6 +14,8 @@ BRAIN = Path(__file__).resolve().parents[1] / "brain.py"
 BODY = "TEST 合成內文甲，僅供驗證。"
 NOTE = "TEST 私有附記"
 STAMP = "2025-01-01T09:30:00+08:00"
+BASIS = {"status": "inferred", "rule": "latest_drive_file_before_publish",
+         "ref": "TEST-drive-A", "ref_created_at": "2025-01-01T01:30:00Z"}
 
 
 def digest(raw):
@@ -70,6 +72,18 @@ class IngestIgTests(unittest.TestCase):
     def rows(self):
         return [json.loads(line) for line in self.ledger.read_bytes().splitlines()]
 
+    def check_ledger(self):
+        check = subprocess.run([sys.executable, str(BRAIN), "check", "--data-dir", str(self.data)],
+                               capture_output=True, text=True)
+        self.assertEqual(check.returncode, 0, check.stdout + check.stderr)
+
+    def assert_counts(self, report, confirmed, inferred, legacy):
+        expected = {"confirmed": confirmed, "inferred": inferred, "legacy": legacy}
+        self.assertEqual(report["by_ig_key_status"], expected)
+        stats = subprocess.check_output([sys.executable, str(BRAIN.with_name("claims.py")),
+                                         "stats", "--data-dir", str(self.data)])
+        self.assertEqual(json.loads(stats)["by_ig_key_status"], expected)
+
     def test_only_published_posts_private_text_and_repeat(self):
         before = datetime.now(timezone.utc)
         report = self.ingest()
@@ -81,7 +95,8 @@ class IngestIgTests(unittest.TestCase):
         self.assertEqual(row["source_kind"], "ig")
         self.assertEqual(row["claim_id"], f"ig-{sha[:12]}-1")
         self.assertEqual(row["source_ref"], {"kind": "local_file", "path": self.first.name,
-                                           "sha256": sha, "pointer": None, "key": "EP901"})
+                                           "sha256": sha, "pointer": None, "key": "EP901",
+                                           "key_status": "confirmed", "key_basis": None})
         self.assertEqual(row["text_sha256"], digest(self.text.encode()))
         originals = self.data / "claim-texts"
         self.assertEqual((originals / (row["text_sha256"] + ".txt")).read_bytes(), self.text.encode())
@@ -99,6 +114,99 @@ class IngestIgTests(unittest.TestCase):
         old = self.ledger.read_bytes()
         self.assertEqual(self.ingest()["added"], 0)
         self.assertEqual(self.ledger.read_bytes(), old)
+
+    def test_inferred_post_and_basis_changes_follow_active_revision(self):
+        self.entries[0]["episode_basis"] = BASIS
+        self.assert_counts(self.ingest(), 1, 1, 0)
+        ref = self.rows()[0]["source_ref"]
+        self.assertEqual((ref["key_status"], ref["key_basis"]), ("inferred", BASIS))
+        for ordinal, basis in enumerate((dict(BASIS, ref="TEST-drive-B"), None, BASIS), 2):
+            entry = publication(self.first)
+            if basis:
+                entry["episode_basis"] = basis
+            report = self.ingest(entry)
+            self.assertEqual(report["added"], 1)
+            self.assert_counts(report, 1 if basis else 2, 1 if basis else 0, 0)
+            row = self.rows()[-1]
+            prefix = "ig-" + digest(self.first.read_bytes())[:12]
+            self.assertEqual(row["claim_id"], f"{prefix}-{ordinal}")
+            self.assertEqual(row["supersedes"], f"{prefix}-{ordinal - 1}")
+            self.assertEqual(row["source_ref"]["key_status"], "inferred" if basis else "confirmed")
+            self.assertEqual(row["source_ref"]["key_basis"], basis)
+            self.assertEqual(self.ingest(entry)["added"], 0)
+        self.check_ledger()
+
+    def test_only_inferred_legacy_posts_get_revisions(self):
+        self.ingest()
+        rows = self.rows()
+        for row in rows:
+            row["source_ref"].pop("key_status", None)
+            row["source_ref"].pop("key_basis", None)
+        old = b"".join(json.dumps(row).encode() + b"\n" for row in rows)
+        self.ledger.write_bytes(old)
+        self.check_ledger()
+        self.entries[0]["episode_basis"] = BASIS
+        report = self.ingest()
+        self.assertEqual((report["added"], report["duplicates"]), (1, 1))
+        self.assertTrue(self.ledger.read_bytes().startswith(old))
+        revised = self.rows()[-1]
+        self.assertEqual(revised["claim_id"], rows[0]["claim_id"][:-1] + "2")
+        self.assertEqual(revised["supersedes"], rows[0]["claim_id"])
+        self.assertEqual(revised["source_ref"], dict(rows[0]["source_ref"],
+                                                    key_status="inferred", key_basis=BASIS))
+        for field in ("published_at", "first_available_at", "text_sha256", "stock_codes", "time_grade"):
+            self.assertEqual(revised[field], rows[0][field])
+        self.assert_counts(report, 0, 1, 1)
+        after = self.ledger.read_bytes()
+        repeat = self.ingest()
+        self.assertEqual(repeat["added"], 0)
+        self.assert_counts(repeat, 0, 1, 1)
+        self.assertEqual(self.ledger.read_bytes(), after)
+        self.check_ledger()
+
+    def test_invalid_episode_basis_rejects_entire_batch(self):
+        self.ingest(self.entries[0])
+        old = self.ledger.read_bytes()
+        missing = [{k: v for k, v in BASIS.items() if k != field} for field in BASIS]
+        invalid = [None, [], "inferred", *missing, dict(BASIS, status="confirmed"),
+                   dict(BASIS, rule="other"), dict(BASIS, ref="  "), dict(BASIS, ref=1),
+                   dict(BASIS, filename="TEST-private"), dict(BASIS, ref_created_at=None),
+                   dict(BASIS, ref_created_at="bad"), dict(BASIS, ref_created_at="2025-01-01T01:00:00"),
+                   dict(BASIS, ref_created_at="2025-01-01T01:30:00.001Z")]
+        for basis in invalid:
+            with self.subTest(basis=basis):
+                report = self.ingest([self.entries[1], dict(self.entries[0], episode_basis=basis)],
+                                     error=True)
+                self.assertEqual(report["issues"], [{"reason": "invalid_episode_basis"}])
+                self.assertEqual(self.ledger.read_bytes(), old)
+
+    def test_basis_does_not_exempt_changed_publication_or_file(self):
+        self.ingest(self.entries[0])
+        old = self.ledger.read_bytes()
+        later = "2025-01-02T09:30:00+08:00"
+        for entry in (dict(self.entries[0], published_at=later),
+                      dict(self.entries[0], published_at=later, episode_basis=BASIS),
+                      dict(self.entries[0], episode_basis=BASIS,
+                           proof={"kind": "buffer_sent", "ref": "TEST-edited"})):
+            report = self.ingest(entry, error=True)
+            self.assertEqual(report["issues"][0]["reason"], "existing_claim_evidence_differs")
+        original = self.first.read_bytes()
+        entry = dict(self.entries[0], episode_basis=BASIS)
+        self.first.write_bytes(original + b" TEST")
+        self.assertEqual(self.ingest(entry)["added"], 0)
+        self.first.write_text("TEST 新內文")
+        self.assertEqual(self.ingest(entry, error=True)["issues"][0]["reason"], "published_proof_reused")
+        self.assertEqual(self.ledger.read_bytes(), old)
+        self.first.write_bytes(original)
+        self.assertEqual(self.ingest(entry)["added"], 1)
+        revised = self.rows()[-1]
+        self.first.write_text("TEST 新內文")
+        entry.update(published_at=later, proof={"kind": "buffer_sent", "ref": "TEST-new"})
+        self.assertEqual(self.ingest(entry)["added"], 1)
+        self.assertEqual(self.rows()[-1]["supersedes"], revised["claim_id"])
+        self.first.write_bytes(original)
+        self.assertEqual(self.ingest(self.entries[0])["added"], 0)
+        self.check_ledger()
 
     def test_revisions_follow_filename_not_just_episode(self):
         original = self.first.read_bytes()
@@ -127,9 +235,7 @@ class IngestIgTests(unittest.TestCase):
         self.first.write_bytes(original)
         self.entries[0] = publication(self.first)
         self.assertEqual(self.ingest()["added"], 0)
-        check = subprocess.run([sys.executable, str(BRAIN), "check", "--data-dir", str(self.data)],
-                               capture_output=True, text=True)
-        self.assertEqual(check.returncode, 0, check.stdout + check.stderr)
+        self.check_ledger()
 
     def test_changed_evidence_or_mode_rejects_replay(self):
         self.ingest()
