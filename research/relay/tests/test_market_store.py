@@ -48,6 +48,44 @@ class MarketTest(unittest.TestCase):
         with path.open("a") as stream:
             stream.write(json.dumps(row) + "\n")
 
+    def test_industry_snapshot_precedence_and_routing(self):
+        code = "0007"
+        self.assertIsNone(self.store.industry_of(code, as_of=DAY))
+        path = self.market / "industry" / (code + ".json")
+        path.parent.mkdir(parents=True)
+        nearest = dict(date="2026-09-16", source="twse", market="twse",
+                       industry="合成甲", index_code="IND_A")
+        entries = [dict(nearest, date="2026-09-20", market="tpex", index_code="IND_B"),
+                   dict(nearest, source="finmind", index_code="IND_C"), nearest]
+        path.write_text(json.dumps(entries))
+        expected = {"industry": "合成甲", "index_code": "IND_A"}
+        self.assertEqual(self.store.industry_of(code, as_of=DAY),
+                         dict(expected, basis="later_snapshot", snapshot_date="2026-09-16"))
+        self.assertEqual(self.store.market_hint[code], "tpex")
+        self.assertEqual(self.store.industry_of(code, as_of="2026-09-16T17:29:59+08:00"),
+                         dict(expected, basis="later_snapshot", snapshot_date="2026-09-16"))
+        self.assertEqual(self.store.industry_of(code, as_of="2026-09-16T17:30:00+08:00"), expected)
+        self.assertEqual(self.store.market_hint[code], "twse")
+
+    def test_later_classification_keeps_daily_index_cutoff(self):
+        from unittest.mock import Mock
+        from relaylib.market import card
+
+        path = self.market / "industry" / "0007.json"
+        path.parent.mkdir(parents=True)
+        later = "2026-09-16"
+        path.write_text(json.dumps([dict(date=later, source="fixture", market="twse",
+                                         industry="合成甲", index_code="IND_A")]))
+        for date in (PREV, DAY, later):
+            self.seed("industry_index", "IND_A", date, {"close": "10"})
+        self.seed("industry_index", "IND_A", DAY, {"close": "99"}, 1, later + "T18:00:00+08:00")
+        visible = self.store.rows("industry_index", "IND_A", PREV, later, as_of=DAY)
+        self.assertEqual([(r["date"], r["revision"]) for r in visible], [(PREV, 0), (DAY, 0)])
+        compute = Mock(wraps=card.compute_all)
+        card.build_card(self.store, compute, {"stock_code": "0007"}, cutoff=card.cutoff_time(DAY),
+                        home=self.root, decks=[], clock=lambda: CLOCK, indicator_datasets=card.rulers.INDICATOR_DATASETS)
+        self.assertEqual(compute.call_args.kwargs["industry_rows"], visible)
+
     def test_release_cutoff_and_revisions(self):
         self.seed("inst", CODE, PREV, {"foreign_net": "1"})
         self.seed("inst", CODE, DAY, {"foreign_net": "2"})
