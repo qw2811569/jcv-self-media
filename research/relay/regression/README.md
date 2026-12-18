@@ -33,4 +33,4 @@ python3 research/relay/regression/build_regression.py --check
 舊版 manifest 缺少這兩欄時，分別按 `[]` 和 `0` 比對，原檔不變。
 若結束碼為 3 且 stdout 沒有合法卡，`record` 不建立基準，`verify` 則列出 `"missing": "card"`。
 
-每張基準卡的 `industry_basis` 記錄產業分類來源。`as_of` 表示截止時已公布，`later_snapshot` 表示回用截止後最早的快照，`none` 表示沒有分類。只有回用快照時，卡片才會標出快照日期，產業指數日資料仍受原截止時間限制。`record` 和 `verify` 用 `by_industry_basis` 分別統計本次成功產生的卡片，包含有缺件的卡片。舊基準缺少此欄時，`verify` 略過該欄比對，保留其餘檢查與原檔。
+每張基準卡的 `industry_basis` 以波段指標（`swing`）實際引用的資料為準。若 `inputs` 沒有任何 `industry_index` 日列，就記為 `none`（沒有可用的產業指數），不論缺件原因或是否已有分類。若有引用，`as_of` 表示分類在截止時已公布，`later_snapshot` 表示回用截止後最早的快照。只有回用快照時，卡片才會標出快照日期，產業指數日資料仍受原截止時間限制。`record` 和 `verify` 用 `by_industry_basis` 分別統計本次成功產生的卡片，包含有缺件的卡片。舊基準缺少此欄時，`verify` 略過該欄比對，保留其餘檢查與原檔。
