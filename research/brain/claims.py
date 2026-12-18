@@ -447,6 +447,15 @@ def time_counts(rows):
     return counts
 
 
+def ig_key_counts(rows):
+    superseded = {row["supersedes"] for row in rows if "supersedes" in row}
+    counts = {"confirmed": 0, "inferred": 0, "legacy": 0}
+    for row in rows:
+        if row["source_kind"] == "ig" and row["claim_id"] not in superseded:
+            counts[row["source_ref"].get("key_status", "legacy")] += 1
+    return counts
+
+
 def new_rows(incoming, existing):
     added = []
     superseded = {row["supersedes"] for row in existing.values() if "supersedes" in row}
@@ -499,6 +508,7 @@ def store(args, incoming, source, imported, *, select_rows=None, unpublished=Non
         if unpublished is not None:
             receipt["unpublished"] = unpublished
             receipt["dry_run"] = args.allow_dry_run
+            receipt["by_ig_key_status"] = ig_key_counts([*existing.values(), *(row for row, _ in added)])
         if issues:
             receipt.update(issues=issues, duplicates=0, rejected=len(incoming))
         receipt_raw = encode(receipt) + b"\n"
@@ -551,7 +561,8 @@ def main(argv=None):
                 result = rows.get(args.claim_id)
                 require(result is not None, "Claim ID not found")
             else:
-                result = {"by_time_grade": time_counts(rows.values())}
+                result = {"by_time_grade": time_counts(rows.values()),
+                          "by_ig_key_status": ig_key_counts(rows.values())}
         else:
             private_dir(args.data_dir)
             imported = datetime.now(timezone.utc).isoformat()

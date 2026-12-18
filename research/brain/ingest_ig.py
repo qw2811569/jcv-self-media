@@ -18,6 +18,23 @@ CODE = re.compile(r"(?<![A-Za-z0-9_])(?<![0-9][.:/-])[0-9]{4,6}"
                   r"(?![A-Za-z0-9_]|[.:/-][0-9]|[ \t]*(?:年|月|日|元|萬|億|張|股(?!價)|點|人|%|％))")
 
 
+def episode_basis(record):
+    if "episode_basis" not in record:
+        return None
+    basis = record["episode_basis"]
+    claims.require(isinstance(basis, dict)
+                   and basis.keys() == {"status", "rule", "ref", "ref_created_at"}
+                   and basis["status"] == "inferred"
+                   and basis["rule"] == "latest_drive_file_before_publish"
+                   and isinstance(basis["ref"], str) and basis["ref"].strip(),
+                   "invalid_episode_basis")
+    created = claims.timestamp(basis["ref_created_at"])
+    published = claims.timestamp(record["published_at"])
+    claims.require(created is not None and published is not None and created <= published,
+                   "invalid_episode_basis")
+    return basis
+
+
 def publications(path):
     path = checked_path(path)
     claims.require(path.is_file(), "invalid_manifest")
@@ -41,7 +58,7 @@ def publications(path):
                            and isinstance(proof.get("ref"), str) and proof["ref"].strip(),
                            "invalid_publication")
             stamp = claims.time_proof(value, "buffer_sent", proof["ref"].strip())
-        entries[name] = stamp
+        entries[name] = stamp, episode_basis(record)
     return entries
 
 
@@ -52,7 +69,7 @@ def read_posts(args, imported):
         match = POST.fullmatch(path.name)
         if not match:
             continue
-        stamp = entries.pop(path.name, None)
+        stamp, basis = entries.pop(path.name, (None, None))
         if not stamp or stamp["value"] is None:
             unpublished.append(path.name)
             continue
@@ -61,7 +78,8 @@ def read_posts(args, imported):
         post = raw.decode("utf-8-sig").replace("\r\n", "\n").replace("\r", "\n")
         body = NOTES.split(post, maxsplit=1)[0].rstrip("\n")
         claims.require(body.strip(), "empty_post")
-        source = {"kind": "local_file", "path": path.name, "sha256": claims.sha256(raw)}
+        source = {"kind": "local_file", "path": path.name, "sha256": claims.sha256(raw),
+                  "key_status": "inferred" if basis else "confirmed", "key_basis": basis}
         row, text = claims.make_claim("ig", source, 1, match[1], None, {}, body.encode(),
                                       claims.time_proof(), stamp, None, {}, imported)
         row["stock_codes"] = list(dict.fromkeys(CODE.findall(body))) or None
@@ -75,6 +93,24 @@ def publication_second(row):
     instant = claims.timestamp(row["published_at"]["value"])
     claims.require(instant is not None, "invalid_publication")
     return instant.astimezone(timezone.utc).replace(microsecond=0)
+
+
+def episode_revision(row, previous):
+    ref, old = row["source_ref"], previous["source_ref"]
+    # Missing legacy fields stay missing on a normal replay.
+    if (old.get("key_status", "confirmed") == ref["key_status"]
+            and old.get("key_basis") == ref["key_basis"]):
+        return None
+    if old["path"] != ref["path"] or old["sha256"] != ref["sha256"]:
+        return None
+    # Only the episode annotation and revision bookkeeping may change.
+    expected = dict(previous, claim_id=row["claim_id"], imported_at=row["imported_at"],
+                    dry_run=previous.get("dry_run", False),
+                    source_ref=dict(old, key_status=ref["key_status"], key_basis=ref["key_basis"]))
+    expected.pop("supersedes", None)
+    claims.require(row == expected, "existing_claim_evidence_differs")
+    prefix, ordinal = previous["claim_id"].rsplit("-", 1)
+    return dict(row, claim_id=f"{prefix}-{int(ordinal) + 1}", supersedes=previous["claim_id"])
 
 
 def select_rows(incoming, existing):
@@ -93,11 +129,13 @@ def select_rows(incoming, existing):
     for row, text in incoming:
         ref = row["source_ref"]
         name = ref["path"]
-        previous = seen.get(row["claim_id"])
-        if previous:
-            claims.require(previous["source_ref"]["sha256"] == ref["sha256"], "claim_id_collision")
-        else:
-            previous = latest.get(name)
+        original = seen.get(row["claim_id"])
+        previous = latest.get(name)
+        if original:
+            claims.require(original["source_ref"]["sha256"] == ref["sha256"], "claim_id_collision")
+            # A replay of retired content must never supersede its replacement.
+            if not previous or previous["source_ref"]["sha256"] != ref["sha256"]:
+                previous = original
         proof_id = row["published_at"]["proof"]["ref"]
         if previous:
             if previous.get("dry_run", False) != row["dry_run"]:
@@ -107,6 +145,10 @@ def select_rows(incoming, existing):
                 # Includes an exact replay and edits confined to the private notes.
                 if any(previous[key] != row[key] for key in ("published_at", "first_available_at")):
                     issues.append({"file": name, "reason": "existing_claim_evidence_differs"})
+                elif previous is latest.get(name):
+                    revision = episode_revision(row, previous)
+                    if revision:
+                        fresh.append((revision, text))
                 continue
             row["supersedes"] = previous["claim_id"]
         if proof_id in proofs or (previous and publication_second(row) <= publication_second(previous)):
