@@ -136,6 +136,10 @@ def absent_daily_inputs(ident, history):
     return {dataset for dataset, dates in windows.items() if any(day not in history.series[dataset] for day in dates)}
 
 
+def industry_note(basis):
+    return f" 分類取自 as-of 之後（快照日期 {basis['snapshot_date']}）" if basis else ""
+
+
 def build_card(store, compute, target, *, cutoff, home, decks, clock, indicator_datasets):
     code = target["stock_code"]
     if not TW_CODE.fullmatch(code):
@@ -191,6 +195,9 @@ def build_card(store, compute, target, *, cutoff, home, decks, clock, indicator_
             raise
         industry = None
         missing.add(("industry_index", error.code))
+    industry_basis = None
+    if industry and industry.get("basis") == "later_snapshot":
+        industry_basis = {key: industry[key] for key in ("basis", "snapshot_date")}
     industry_rows = read("industry_index", industry["index_code"]) if industry else None
     if not industry and not any(dataset == "industry_index" for dataset, reason in missing):
         missing.add(("industry_index", "no_data"))
@@ -241,6 +248,8 @@ def build_card(store, compute, target, *, cutoff, home, decks, clock, indicator_
             metric["gap_counts"] = gap_counts
         if BANNED.search(metric.get("label", "")):
             metric = dict(metric, label=metric["id"])
+        if industry_basis and metric["id"] == "swing.relative_industry_index":
+            metric["label"] += industry_note(industry_basis)
         sections[metric["horizon"]].append(metric)
         if metric["id"] == "medium.rk_num":
             continue
@@ -279,6 +288,8 @@ def build_card(store, compute, target, *, cutoff, home, decks, clock, indicator_
             "directions": directions,
             "missing": gaps,
             "inputs_sha256": jsjson.fingerprint([company_rows, benchmark, industry, industry_rows, numbers, citation, gap_counts])}
+    if industry_basis:
+        body["industry_basis"] = industry_basis
     if BANNED.search(jsjson.canonical(body)):
         raise RelayError("market_card_source_word")
     return {"schema": "rk-card/v1", "body": body, "card_sha256": jsjson.fingerprint(body),
@@ -314,6 +325,7 @@ def missing_line(item):
 
 def render_card(card, indicator_datasets):
     body = card["body"]
+    note = industry_note(body.get("industry_basis"))
     sections = body["sections"]
     display_name = body["name"] if len(body["name"]) <= 40 else body["name"][:39] + "…"
     lines = [f"{body['code']} {display_name}｜{body['as_of']}｜暫定"]
@@ -356,15 +368,19 @@ def render_card(card, indicator_datasets):
         dataset = item["dataset"]
         horizon = next((key for key in HORIZONS if any(dataset in indicator_datasets.get(metric["id"], ())
                         for metric in sections[key])), "medium")
-        gaps[horizon].append(missing_line(item))
+        gaps[horizon].append(missing_line(item) + (note if dataset == "industry_index" else ""))
+
+    def direction_label(label, limit):
+        if limit and len(label) > limit and not (note and label.endswith(note)):
+            return label[:limit - 1] + "…"
+        return label
 
     def page(label_limit=None):
         parts = list(lines)
         for horizon, title in HORIZONS.items():
             parts.extend([title] + groups[title] + gaps[horizon])
         parts.extend(references + ["三個週期方向並排", "\t".join(HORIZONS.values())])
-        columns = [[(label[:label_limit - 1] + "…" if label_limit and len(label) > label_limit else label)
-                    + arrow for label, arrow in column] for column in directions]
+        columns = [[direction_label(label, label_limit) + arrow for label, arrow in column] for column in directions]
         parts.extend("\t".join(row).rstrip() for row in zip_longest(*columns, fillvalue=""))
         return "\n".join(parts) + "\n"
 

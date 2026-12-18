@@ -23,6 +23,15 @@
         "name": {"type": "string"},
         "as_of": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}([.][0-9]+)?[+]08:00$"},
         "ruler": {"const": "market-rulers/v0-provisional"},
+        "industry_basis": {
+          "type": "object",
+          "properties": {
+            "basis": {"enum": ["later_snapshot"]},
+            "snapshot_date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"}
+          },
+          "required": ["basis", "snapshot_date"],
+          "additionalProperties": false
+        },
         "sections": {
           "type": "object",
           "properties": {

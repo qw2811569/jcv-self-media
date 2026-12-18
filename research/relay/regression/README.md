@@ -32,3 +32,5 @@ python3 research/relay/regression/build_regression.py --check
 `verify` 逐張比對。缺件相同且其餘欄位一致時回 0。缺件或結束碼改變時回 3，並在該代號的 `changed[].fields` 列出 `missing` 或 `card_exit`。
 舊版 manifest 缺少這兩欄時，分別按 `[]` 和 `0` 比對，原檔不變。
 若結束碼為 3 且 stdout 沒有合法卡，`record` 不建立基準，`verify` 則列出 `"missing": "card"`。
+
+每張基準卡的 `industry_basis` 記錄產業分類來源。`as_of` 表示截止時已公布，`later_snapshot` 表示回用截止後最早的快照，`none` 表示沒有分類。只有回用快照時，卡片才會標出快照日期，產業指數日資料仍受原截止時間限制。`record` 和 `verify` 用 `by_industry_basis` 分別統計本次成功產生的卡片，包含有缺件的卡片。舊基準缺少此欄時，`verify` 略過該欄比對，保留其餘檢查與原檔。

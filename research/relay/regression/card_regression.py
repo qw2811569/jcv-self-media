@@ -71,6 +71,29 @@ def missing_datasets(gaps):
     return [{"dataset": dataset, "reason": reason} for dataset, reason in sorted(pairs)]
 
 
+def industry_basis(body, missing):
+    if "industry_basis" in body:
+        basis = body["industry_basis"]
+        if (not isinstance(basis, dict) or basis.keys() != {"basis", "snapshot_date"}
+                or basis["basis"] != "later_snapshot" or not is_iso_date(basis["snapshot_date"])):
+            raise ValueError("invalid_industry_basis")
+        return "later_snapshot"
+    # Offline cards use no_data for an absent mapping. A null index value
+    # can give the same reason, but leaves an index row in the metric inputs.
+    if {"dataset": "industry_index", "reason": "no_data"} in missing:
+        if not any(ref.get("dataset") == "industry_index" for metric in body["sections"]["swing"]
+                   for ref in metric.get("inputs", [])):
+            return "none"
+    return "as_of"
+
+
+def basis_counts(entries):
+    counts = dict.fromkeys(("as_of", "later_snapshot", "none"), 0)
+    for entry in entries:
+        counts[entry["industry_basis"]] += 1
+    return counts
+
+
 def card_entry(code, as_of, card):
     body = card["body"]
     if (card["schema"] != "rk-card/v1" or body["code"] != code
@@ -92,9 +115,11 @@ def card_entry(code, as_of, card):
         if key not in indicators:
             raise ValueError("unknown_direction_id")
         indicators[key] = jsjson.fingerprint([indicators[key], item])
+    missing = missing_datasets(body.get("missing", []))
     return {"code": code, "card_sha256": card["card_sha256"],
             "inputs_sha256": body["inputs_sha256"], "indicators": indicators,
-            "missing": missing_datasets(body.get("missing", [])), "card_exit": card.get("card_exit", 0)}
+            "industry_basis": industry_basis(body, missing),
+            "missing": missing, "card_exit": card.get("card_exit", 0)}
 
 
 def validate_codes(codes):
@@ -132,7 +157,7 @@ def record(path, codes, as_of, root, produce):
                 return 3, {"error": "baseline_exists"}
         except FileNotFoundError:
             write_atomic(path, jsjson.canonical(manifest) + "\n")
-    return 0, {"recorded": len(entries)}
+    return 0, {"recorded": len(entries), "by_industry_basis": basis_counts(entries)}
 
 
 def verify(path, root, produce):
@@ -143,6 +168,7 @@ def verify(path, root, produce):
     cutoff(as_of)
     validate_codes([entry["code"] for entry in entries])
     changes = []
+    current = []
     for old in entries:
         code = old["code"]
         old.setdefault("missing", [])
@@ -154,14 +180,18 @@ def verify(path, root, produce):
                 raise
             changes.append({"code": code, "missing": "card"})
             continue
+        current.append(new)
+        old.setdefault("industry_basis", new["industry_basis"])
         if new != old:
             diff = sorted(key for key in new["indicators"].keys() | old["indicators"].keys()
                           if new["indicators"].get(key) != old["indicators"].get(key))
             if not all(re.fullmatch(r"[a-z][a-z0-9_.-]*", key) for key in diff):
                 raise ValueError("invalid_manifest")
             changes.append({"code": code, "indicators": diff, "fields": [
-                key for key in ("card_sha256", "inputs_sha256", "missing", "card_exit") if new[key] != old[key]]})
-    return (3 if changes else 0), {"checked": len(entries), "changed": changes}
+                key for key in ("card_sha256", "inputs_sha256", "missing", "card_exit", "industry_basis")
+                if new[key] != old[key]]})
+    return (3 if changes else 0), {"checked": len(entries), "changed": changes,
+                                   "by_industry_basis": basis_counts(current)}
 
 
 def receipt(root, path, action, status, report):
