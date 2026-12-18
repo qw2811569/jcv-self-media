@@ -87,6 +87,71 @@ def indicators(rows, *, code, as_of, ruler, benchmark_rows, industry_rows, rk_nu
     return result
 
 
+class IndustryCardTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.home = Path(temp.name)
+        self.store = Store(self.home, offline=True)
+        self.snapshot = {"basis": "later_snapshot", "snapshot_date": "2026-09-19"}
+        self.label = "分類取自 as-of 之後（快照日期 2026-09-19）"
+
+    def build(self, classification):
+        def compute(*args, **kwargs):
+            metrics = indicators(*args, **kwargs)
+            metrics.insert(12, dict(id="swing.relative_industry_index", horizon="swing",
+                                    label="相對產業指數報酬差", ruler=card.RULER, unit="pp",
+                                    as_of=CUTOFF, value="1" if kwargs["industry_rows"] else None,
+                                    inputs=[], missing=None if kwargs["industry_rows"] else "no_data",
+                                    direction=None))
+            return metrics
+
+        with patch.object(self.store, "industry_of", return_value=classification):
+            return card.build_card(self.store, compute, {"stock_code": "0007"}, cutoff=card.cutoff_time(DATE),
+                                   home=self.home, decks=[], clock=lambda: dt.datetime.fromisoformat(CUTOFF),
+                                   indicator_datasets=card.rulers.INDICATOR_DATASETS)
+
+    def test_published_classification_matches_base_body(self):
+        result = self.build({"industry": "合成甲", "index_code": "IND_X"})
+        self.assertNotIn("industry_basis", result["body"])
+        self.assertNotIn("分類取自", card.render_card(result, card.rulers.INDICATOR_DATASETS))
+        # Canonical body (including inputs_sha256) on bd026e0.
+        self.assertEqual(jsjson.fingerprint(result["body"]),
+                         "3291466136270a7cbf641d87be305bdf1440fb3a20992432a56ac7d9305a40b8")
+
+    def test_later_snapshot_label_and_schema(self):
+        result = self.build(dict(self.snapshot, industry="合成甲", index_code="IND_X"))
+        body = result["body"]
+        self.assertEqual(body.get("industry_basis"), self.snapshot)
+        metric = next(m for m in body["sections"]["swing"] if m["id"] == "swing.relative_industry_index")
+        self.assertIn(self.label, metric["label"])
+        self.assertIn(self.label, card.metric_line(metric))
+        self.assertNotRegex(self.label, card.BANNED)
+        page = card.render_card(result, card.rulers.INDICATOR_DATASETS)
+        self.assertIn("完整指標與出處見 --json", page)
+        self.assertLessEqual(len(page), card.PAGE_LIMIT)
+        for line in (line for line in page.splitlines() if "相對產業指數" in line):
+            self.assertIn(self.label, line)
+        self.assertIn(self.label, page.split("三個週期方向並排")[1])
+        validator = card_validator()
+        self.assertEqual(validator.errors(result), [])
+        for bad in (dict(self.snapshot, extra=True), dict(self.snapshot, basis="as_of"),
+                    dict(self.snapshot, snapshot_date="20260919"), {"basis": "later_snapshot"}):
+            body["industry_basis"] = bad
+            result["card_sha256"] = jsjson.fingerprint(body)
+            self.assertFalse(validator.is_valid(result))
+
+    def test_missing_classification_and_missing_index_are_distinct(self):
+        body = self.build(None)["body"]
+        self.assertNotIn("industry_basis", body)
+        self.assertIn({"dataset": "industry_index", "reason": "no_data"}, body["missing"])
+        self.store.empty.add("industry_index")
+        result = self.build(dict(self.snapshot, industry="合成甲", index_code="IND_X"))
+        self.assertIn({"dataset": "industry_index", "reason": "not_fetched"}, result["body"]["missing"])
+        page = card.render_card(result, card.rulers.INDICATOR_DATASETS)
+        self.assertIn(self.label, next(line for line in page.splitlines() if "缺：industry_index" in line))
+
+
 class CardTests(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()

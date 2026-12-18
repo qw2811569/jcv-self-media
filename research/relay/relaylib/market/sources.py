@@ -712,13 +712,16 @@ def industry_of(store, code, limit):
                             entries.append(entry)
             save(path, packed(entries))
     eligible = [r for r in entries if calendar.cutoff(calendar.available_at("industry_index", r["date"])) <= limit]
-    # A current board is a routing hint. Only dated mappings eligible at the
-    # requested time are returned to the indicators as classification evidence.
+    # When backfilling a classification, keep the current board for routing.
     if entries:
         current = max(entries, key=lambda r: (r["date"], r["source"] != "finmind"))
         store.market_hint[code] = current["market"]
     if not eligible:
-        return None
+        if not entries:
+            return None
+        nearest = min(entries, key=lambda r: (r["date"], r["source"] == "finmind"))
+        return {"industry": nearest["industry"], "index_code": nearest["index_code"],
+                "basis": "later_snapshot", "snapshot_date": nearest["date"]}
     latest = max(eligible, key=lambda r: (r["date"], r["source"] != "finmind"))
     store.market_hint[code] = latest["market"]
     return {k: latest[k] for k in ("industry", "index_code")}
