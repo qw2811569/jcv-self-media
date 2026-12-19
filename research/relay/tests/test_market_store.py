@@ -3,6 +3,7 @@ import datetime as dt
 import contextlib
 import io
 import json
+import socket
 import subprocess
 import time
 import os
@@ -227,6 +228,8 @@ except RelayError as err:
         cases = [
             ("twse", "STOCK_DAY", TimeoutError("private"), "timeout"),
             ("twse", "STOCK_DAY", URLError(TimeoutError("private")), "timeout"),
+            ("twse", "STOCK_DAY", socket.timeout("private"), "timeout"),
+            ("twse", "STOCK_DAY", URLError(socket.timeout("private")), "timeout"),
             ("twse", "STOCK_DAY", OSError("private"), "network"),
             ("twse", "STOCK_DAY", ValueError("private"), "network"),
             ("twse", "STOCK_DAY", (500, b"private"), "http_500"),
