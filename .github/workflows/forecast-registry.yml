@@ -22,12 +22,22 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      # hosted 釘 3.12（自架機一直用的版本）；自架機沿用 OPS 預裝的系統 Python。
       - name: Setup Python (GitHub hosted)
         if: runner.environment == 'github-hosted'
         uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: '3.14'
+      - name: Select Python (self-hosted)
+        if: runner.environment == 'self-hosted'
+        run: |
+          py=/Volumes/JCV-Projects/runtime/_toolchains/python-3.14.11/bin/python3.14
+          if [ -x "$py" ]; then
+            bindir=$(mktemp -d "$RUNNER_TEMP/python.XXXXXX")
+            ln -s "$py" "$bindir/python3"
+            echo "$bindir" >> "$GITHUB_PATH"
+          else
+            echo "::warning::Pinned Python 3.14.11 unavailable, falling back to python3"
+          fi
       - name: 'witness: runner 與 python3 版本'
         run: |
           echo "runner.environment=${{ runner.environment }} runner.os=${{ runner.os }} ImageOS=${ImageOS:-none} ImageVersion=${ImageVersion:-none}"

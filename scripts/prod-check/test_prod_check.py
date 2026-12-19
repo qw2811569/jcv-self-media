@@ -1,10 +1,11 @@
-"""Run with /usr/bin/python3 -I -B scripts/prod-check/test_prod_check.py -v."""
+"""Run with /Volumes/JCV-Projects/runtime/_toolchains/python-3.14.11/bin/python3.14 -I -B scripts/prod-check/test_prod_check.py -v."""
 import importlib.util
 import json
 import os
 from pathlib import Path
 import socket
 import subprocess
+import sys
 import tempfile
 import unittest
 from datetime import datetime, timedelta, timezone
@@ -280,7 +281,7 @@ class ProdCheckTest(unittest.TestCase):
 
         before = snapshot()
         proc = subprocess.run(
-            ["/usr/bin/python3", "-I", "-B", str(SCRIPT), "--ledger", str(self.ledger),
+            [sys.executable, "-I", "-B", str(SCRIPT), "--ledger", str(self.ledger),
              "--content", str(self.content), "--adapter", str(self.adapter),
              "--port", "0", "--market", str(self.market), "--deploy-drift", str(self.drift)],
             env=dict(HOME=str(self.home), PATH="/usr/bin:/bin:/usr/sbin:/sbin",
