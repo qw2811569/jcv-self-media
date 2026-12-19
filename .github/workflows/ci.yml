@@ -80,9 +80,12 @@ jobs:
         include:
           - job: test
           - job: test-3.9
-            # shell 不能讀 job context，讓容器和測試 shell 共用同一個 hosted 判斷。
             image: ${{ (vars.CI_HOSTED_AVAILABLE == 'true' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository)) && 'python:3.9-bookworm' || '' }}
     container: ${{ matrix.image || '' }}
+    # 只有 job 的 defaults.run 能在 shell 讀 matrix。準備步驟明指定 bash，建立 tester 後才降權。
+    defaults:
+      run:
+        shell: ${{ matrix.image && 'runuser -u tester -- bash -e {0}' || 'bash' }}
     # fork PR 一律 GitHub hosted；只有受信任事件在 CI_HOSTED_AVAILABLE 不是 'true' 時退回自架機。
     runs-on: ${{ (vars.CI_HOSTED_AVAILABLE == 'true' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository)) && 'ubuntu-latest' || fromJSON('["self-hosted","jcv-code-dev-ci"]') }}
     steps:
@@ -94,10 +97,12 @@ jobs:
 
       - name: Trust the mounted checkout in the container
         if: job.container.id
+        shell: bash
         run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
 
       # squash 不保留 task commit；明抓來源 tags，不能只靠主線可達的 tags。
       - name: Fetch immutable portable source tags
+        shell: bash
         run: git fetch --no-tags origin 'refs/tags/portable-src/*:refs/tags/portable-src/*'
 
       - name: Setup Node.js
@@ -114,15 +119,18 @@ jobs:
           python-version: '3.14'
       - name: Select Python (self-hosted)
         if: runner.environment == 'self-hosted' && matrix.job == 'test'
+        shell: bash
         run: *select-python
       - name: Select native Python 3.9 (self-hosted)
         if: runner.environment == 'self-hosted' && matrix.job == 'test-3.9'
+        shell: bash
         run: |
           py=$(command -v python3.9 || echo /usr/bin/python3)
           bindir=$(mktemp -d "$RUNNER_TEMP/python.XXXXXX")
           ln -s "$py" "$bindir/python3"
           echo "$bindir" >> "$GITHUB_PATH"
       - name: 'witness: runner、node 與 python3 版本'
+        shell: bash
         run: |
           echo "runner.environment=${{ runner.environment }} runner.os=${{ runner.os }} ImageOS=${ImageOS:-none} ImageVersion=${ImageVersion:-none}"
           node --version
@@ -130,32 +138,32 @@ jobs:
 
       - name: Require Python 3.9 for compatibility tests
         if: matrix.job == 'test-3.9'
+        shell: bash
         run: python3 -c 'import sys; sys.exit(sys.version_info[:2] != (3, 9))'
 
       - name: Install dependencies
+        shell: bash
         run: npm ci
 
       # root 會略過無權讀取目錄的測試；由一般使用者跑容器內的測試。
       - name: Prepare unprivileged test user
         if: job.container.id
+        shell: bash
         run: |
           useradd --create-home tester
           chown -R tester "$GITHUB_WORKSPACE"
 
       - name: Test prod-check
-        shell: &test-shell ${{ matrix.image && 'runuser -u tester -- bash -e {0}' || 'bash' }}
         run: python3 -I -B scripts/prod-check/test_prod_check.py -v
 
       # 這一步刻意**不加 if:**。跑 0 個測試而回綠燈，跟沒有 CI 是同一件事，
       # 只是多了一個讓人安心的綠勾。下一步的 witness 就是在擋這個。
       - name: 'npm test (node --test + Python unittest)'
-        shell: *test-shell
         run: npm test
 
       # 誰先表態 Round 6 的 disclosure 是 user-facing 數字，不能只靠 unit test。
       # 這支 chain 會從 published-calls × verdicts 重算 payload；手填舊回測帳會直接紅。
       - name: 'check:biaotai-round6 (backtest + issued shares + disclosure grounding)'
-        shell: *test-shell
         run: npm run check:biaotai-round6
 
       # 為什麼要數：`node --test <glob>` 在 glob 沒中任何檔時**exit 0**。
@@ -164,7 +172,6 @@ jobs:
       # 研究 corpus 的 gate。2026-08-05 隨 corpus 從 portfolio-dashboard 搬來。
       # 這一步**不得加 if:**：它驗的是本 repo 的 corpus，沒有理由條件執行。
       - name: 'verify:research (一般 corpus gates + wafer legacy expected-fail witness)'
-        shell: *test-shell
         run: npm run verify:research
 
       # 為什麼要數：那兩支 mjs gate 的 pathspec 是寫死的，搬家時就已經踩過一次
