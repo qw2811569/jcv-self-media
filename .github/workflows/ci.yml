@@ -80,12 +80,13 @@ jobs:
         include:
           - job: test
           - job: test-3.9
-            image: ${{ (vars.CI_HOSTED_AVAILABLE == 'true' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository)) && 'python:3.9-bookworm' || '' }}
-    container: ${{ matrix.image || '' }}
+            bookworm: ${{ vars.CI_HOSTED_AVAILABLE == 'true' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) }}
+    # --init 回收逾時後被終止的孫行程；原生 runner 不建立容器。
+    container: ${{ matrix.bookworm && fromJSON('{"image":"python:3.9-bookworm","options":"--init"}') || '' }}
     # 只有 job 的 defaults.run 能在 shell 讀 matrix。準備步驟明指定 bash，建立 tester 後才降權。
     defaults:
       run:
-        shell: ${{ matrix.image && 'runuser -u tester -- bash -e {0}' || 'bash' }}
+        shell: ${{ matrix.bookworm && 'runuser -u tester -- bash -e {0}' || 'bash' }}
     # fork PR 一律 GitHub hosted；只有受信任事件在 CI_HOSTED_AVAILABLE 不是 'true' 時退回自架機。
     runs-on: ${{ (vars.CI_HOSTED_AVAILABLE == 'true' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository)) && 'ubuntu-latest' || fromJSON('["self-hosted","jcv-code-dev-ci"]') }}
     steps:

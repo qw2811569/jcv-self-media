@@ -14,6 +14,7 @@ from html.parser import HTMLParser
 import os
 from pathlib import Path
 import re
+import socket
 import ssl
 import tempfile
 import time
@@ -1428,7 +1429,7 @@ def _execute_http(conn: http.client.HTTPConnection, url: str, *, max_bytes: int)
             "retryable": False,
             "raw": b"",
         }
-    except TimeoutError:
+    except (TimeoutError, socket.timeout):
         return {"ok": False, "http_status": None, "code": "timeout", "retryable": True, "raw": b""}
     except (OSError, http.client.HTTPException) as exc:
         return {
