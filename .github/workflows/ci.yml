@@ -80,9 +80,9 @@ jobs:
         include:
           - job: test
           - job: test-3.9
-            image: python:3.9-bookworm
-    # hosted 的 3.9 用含 git 的 Bookworm；自架機沿用原生 3.9。
-    container: ${{ (vars.CI_HOSTED_AVAILABLE == 'true' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository)) && matrix.image || '' }}
+            # shell 不能讀 job context，讓容器和測試 shell 共用同一個 hosted 判斷。
+            image: ${{ (vars.CI_HOSTED_AVAILABLE == 'true' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository)) && 'python:3.9-bookworm' || '' }}
+    container: ${{ matrix.image || '' }}
     # fork PR 一律 GitHub hosted；只有受信任事件在 CI_HOSTED_AVAILABLE 不是 'true' 時退回自架機。
     runs-on: ${{ (vars.CI_HOSTED_AVAILABLE == 'true' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository)) && 'ubuntu-latest' || fromJSON('["self-hosted","jcv-code-dev-ci"]') }}
     steps:
@@ -143,7 +143,7 @@ jobs:
           chown -R tester "$GITHUB_WORKSPACE"
 
       - name: Test prod-check
-        shell: &test-shell ${{ job.container.id && 'runuser -u tester -- bash -e {0}' || 'bash' }}
+        shell: &test-shell ${{ matrix.image && 'runuser -u tester -- bash -e {0}' || 'bash' }}
         run: python3 -I -B scripts/prod-check/test_prod_check.py -v
 
       # 這一步刻意**不加 if:**。跑 0 個測試而回綠燈，跟沒有 CI 是同一件事，
