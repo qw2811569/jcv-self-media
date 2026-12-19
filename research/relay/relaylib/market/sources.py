@@ -10,6 +10,7 @@ import io
 import json
 from pathlib import Path
 import re
+import socket
 from urllib import error, parse, request as http
 
 from .. import fetch, prices, toolbox
@@ -137,7 +138,7 @@ class Client:
             except (OSError, ValueError) as exc:
                 # urllib can wrap a socket timeout in URLError.
                 cause = exc.reason if isinstance(exc, error.URLError) else exc
-                reason = "timeout" if isinstance(cause, TimeoutError) else "network"
+                reason = "timeout" if isinstance(cause, (TimeoutError, socket.timeout)) else "network"
                 raise source_error(req.endpoint, reason) from None
             if status in (403, 429) or fetch.detect_security_block(raw[:16384]):
                 slot["mark_blocked"]("source_blocked", req.endpoint, self.now().isoformat())
