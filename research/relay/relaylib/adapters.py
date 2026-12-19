@@ -13,6 +13,7 @@ from pathlib import Path
 import re
 import shutil
 import signal
+import socket
 import subprocess
 import tempfile
 import time
@@ -331,7 +332,8 @@ class Ollama(Adapter):
         except urlerror.HTTPError:
             raise RelayError("http_error") from None
         except (OSError, HTTPException) as error:
-            timed_out = isinstance(error, TimeoutError) or isinstance(getattr(error, "reason", None), TimeoutError)
+            timeout_errors = (TimeoutError, socket.timeout)
+            timed_out = isinstance(error, timeout_errors) or isinstance(getattr(error, "reason", None), timeout_errors)
             raise RelayError("timeout" if timed_out else "connection_lost") from None
         message = reply.get("message") if isinstance(reply, dict) else None
         content = message.get("content") if isinstance(message, dict) else None

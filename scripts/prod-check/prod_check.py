@@ -1,4 +1,4 @@
-"""Read-only self-media checks for ha-pending. Run with /usr/bin/python3 -I -B."""
+"""Read-only self-media checks for ha-pending. Run with /Volumes/JCV-Projects/runtime/_toolchains/python-3.14.11/bin/python3.14 -I -B."""
 import argparse
 from datetime import date, datetime, timedelta, timezone
 import json

@@ -45,13 +45,23 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      # hosted 映像的 python3 會隨 ubuntu-latest 換代；釘成自架機一直在用的 3.12。
-      # 自架機（無 sudo）沿用 OPS 預裝的系統 Python，不在那裡下載 toolcache。
       - name: Setup Python (GitHub hosted)
         if: runner.environment == 'github-hosted'
         uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: '3.14'
+      - name: Select Python (self-hosted)
+        if: runner.environment == 'self-hosted'
+        run: &select-python |
+          py=/Volumes/JCV-Projects/runtime/_toolchains/python-3.14.11/bin/python3.14
+          if [ -x "$py" ]; then
+            # npm scripts 也用 python3，僅在本 job 的 PATH 指向鎖死版。
+            bindir=$(mktemp -d "$RUNNER_TEMP/python.XXXXXX")
+            ln -s "$py" "$bindir/python3"
+            echo "$bindir" >> "$GITHUB_PATH"
+          else
+            echo "::warning::Pinned Python 3.14.11 unavailable, falling back to python3"
+          fi
       - name: 'witness: runner 與 python3 版本'
         run: |
           echo "runner.environment=${{ runner.environment }} runner.os=${{ runner.os }} ImageOS=${ImageOS:-none} ImageVersion=${ImageVersion:-none}"
@@ -63,6 +73,20 @@ jobs:
           python3 .claude/skills/decision-calibration/scripts/check_registry_commits.py
 
   test:
+    name: ${{ matrix.job }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - job: test
+          - job: test-3.9
+            bookworm: ${{ vars.CI_HOSTED_AVAILABLE == 'true' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) }}
+    # --init 回收逾時後被終止的孫行程；原生 runner 不建立容器。
+    container: ${{ matrix.bookworm && fromJSON('{"image":"python:3.9-bookworm","options":"--init"}') || '' }}
+    # 只有 job 的 defaults.run 能在 shell 讀 matrix。準備步驟明指定 bash，建立 tester 後才降權。
+    defaults:
+      run:
+        shell: ${{ matrix.bookworm && 'runuser -u tester -- bash -e {0}' || 'bash' }}
     # fork PR 一律 GitHub hosted；只有受信任事件在 CI_HOSTED_AVAILABLE 不是 'true' 時退回自架機。
     runs-on: ${{ (vars.CI_HOSTED_AVAILABLE == 'true' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository)) && 'ubuntu-latest' || fromJSON('["self-hosted","jcv-code-dev-ci"]') }}
     steps:
@@ -72,8 +96,14 @@ jobs:
           fetch-depth: 0
           fetch-tags: true
 
+      - name: Trust the mounted checkout in the container
+        if: job.container.id
+        shell: bash
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
       # squash 不保留 task commit；明抓來源 tags，不能只靠主線可達的 tags。
       - name: Fetch immutable portable source tags
+        shell: bash
         run: git fetch --no-tags origin 'refs/tags/portable-src/*:refs/tags/portable-src/*'
 
       - name: Setup Node.js
@@ -83,20 +113,49 @@ jobs:
           node-version: 22
           cache: npm
 
-      # 同 forecast-registry job：hosted 釘 3.12，自架機沿用系統 Python。
       - name: Setup Python (GitHub hosted)
-        if: runner.environment == 'github-hosted'
+        if: runner.environment == 'github-hosted' && matrix.job == 'test'
         uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: '3.14'
+      - name: Select Python (self-hosted)
+        if: runner.environment == 'self-hosted' && matrix.job == 'test'
+        shell: bash
+        run: *select-python
+      - name: Select native Python 3.9 (self-hosted)
+        if: runner.environment == 'self-hosted' && matrix.job == 'test-3.9'
+        shell: bash
+        run: |
+          py=$(command -v python3.9 || echo /usr/bin/python3)
+          bindir=$(mktemp -d "$RUNNER_TEMP/python.XXXXXX")
+          ln -s "$py" "$bindir/python3"
+          echo "$bindir" >> "$GITHUB_PATH"
       - name: 'witness: runner、node 與 python3 版本'
+        shell: bash
         run: |
           echo "runner.environment=${{ runner.environment }} runner.os=${{ runner.os }} ImageOS=${ImageOS:-none} ImageVersion=${ImageVersion:-none}"
           node --version
           python3 --version
 
+      - name: Require Python 3.9 for compatibility tests
+        if: matrix.job == 'test-3.9'
+        shell: bash
+        run: python3 -c 'import sys; sys.exit(sys.version_info[:2] != (3, 9))'
+
       - name: Install dependencies
+        shell: bash
         run: npm ci
+
+      # root 會略過無權讀取目錄的測試；由一般使用者跑容器內的測試。
+      - name: Prepare unprivileged test user
+        if: job.container.id
+        shell: bash
+        run: |
+          useradd --create-home tester
+          chown -R tester "$GITHUB_WORKSPACE"
+
+      - name: Test prod-check
+        run: python3 -I -B scripts/prod-check/test_prod_check.py -v
 
       # 這一步刻意**不加 if:**。跑 0 個測試而回綠燈，跟沒有 CI 是同一件事，
       # 只是多了一個讓人安心的綠勾。下一步的 witness 就是在擋這個。
