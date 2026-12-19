@@ -1,0 +1,1189 @@
+{
+  "schema": "imap.proposal/v1",
+  "id": "REFRESH1219-2026-12-12-a",
+  "author": "claude",
+  "requiredRole": "owner",
+  "changes": [
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-3231-factors.漲.observedAt",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=3231].factors.漲.observedAt",
+      "from": "2026-09-18",
+      "to": "2026-12-10",
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-3231-factors.漲.reason",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=3231].factors.漲.reason",
+      "from": "缺同規格調價數據",
+      "to": "已查11/11法說簡報（全18頁）與截至11/21的公告，沒有同規格伺服器調價數據，仍未知",
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-3231-factors.漲.sources",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=3231].factors.漲.sources",
+      "from": [
+        {
+          "label": "r18-direction-evidence-matrix-20260918.json",
+          "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+        },
+        {
+          "label": "wistron-forward-model.json",
+          "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/wistron-forward-model.json"
+        }
+      ],
+      "to": [
+        {
+          "label": "緯創法說簡報（2026-11-11）",
+          "url": "https://mopsov.twse.com.tw/nas/STR/323120261111M003.pdf",
+          "date": "2026-11-11"
+        },
+        {
+          "label": "緯創2026年11月重大訊息列表（MOPS，11/21取得）",
+          "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=3231&year=115&month=11"
+        }
+      ],
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-3231-factors.漲.validUntil",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=3231].factors.漲.validUntil",
+      "from": "2026-11-14",
+      "to": "2027-03-31",
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-3231-factors.缺.observedAt",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=3231].factors.缺.observedAt",
+      "from": "2026-09-18",
+      "to": "2026-12-10",
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-3231-factors.缺.reason",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=3231].factors.缺.reason",
+      "from": "缺成品供不應求數據",
+      "to": "已查11/11法說簡報（全18頁）與截至11/21的公告，沒有供不應求、未交訂單或交期數據，仍未知",
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-3231-factors.缺.sources",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=3231].factors.缺.sources",
+      "from": [
+        {
+          "label": "r18-direction-evidence-matrix-20260918.json",
+          "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+        },
+        {
+          "label": "wistron-forward-model.json",
+          "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/wistron-forward-model.json"
+        }
+      ],
+      "to": [
+        {
+          "label": "緯創法說簡報（2026-11-11）",
+          "url": "https://mopsov.twse.com.tw/nas/STR/323120261111M003.pdf",
+          "date": "2026-11-11"
+        },
+        {
+          "label": "緯創2026年11月重大訊息列表（MOPS，11/21取得）",
+          "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=3231&year=115&month=11"
+        }
+      ],
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-3231-factors.缺.validUntil",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=3231].factors.缺.validUntil",
+      "from": "2026-11-14",
+      "to": "2027-03-31",
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-3231-factors.財.observedAt",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=3231].factors.財.observedAt",
+      "from": "2026-09-18",
+      "to": "2026-12-10",
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-3231-factors.財.reason",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=3231].factors.財.reason",
+      "from": "營益291.37→334.47億元；營益率3.44%→3.74%",
+      "to": "單季營業利益2026Q1 291.37億元、2026Q2 334.47億元；營益率3.44%、3.74%",
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-3231-factors.財.sources",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=3231].factors.財.sources",
+      "from": [
+        {
+          "label": "r18-direction-evidence-matrix-20260918.json",
+          "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+        },
+        {
+          "label": "wistron-forward-model.json",
+          "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/wistron-forward-model.json"
+        },
+        {
+          "label": "mops-3231-2026Q1.big5.html",
+          "internalRef": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R76/research/raw/mops-3231-2026Q1.big5.html"
+        },
+        {
+          "label": "mops-3231-2026Q2.big5.html",
+          "internalRef": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R76/research/raw/mops-3231-2026Q2.big5.html"
+        }
+      ],
+      "to": [
+        {
+          "label": "緯創2026Q1合併財報（MOPS）",
+          "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3231&SYEAR=2026&SSEASON=1&REPORT_ID=C"
+        },
+        {
+          "label": "緯創2026Q2合併財報（MOPS）",
+          "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3231&SYEAR=2026&SSEASON=2&REPORT_ID=C"
+        }
+      ],
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-3231-factors.財.validUntil",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=3231].factors.財.validUntil",
+      "from": "2026-11-14",
+      "to": "2027-03-31",
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-3231-factors.轉.observedAt",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=3231].factors.轉.observedAt",
+      "from": "2026-09-27",
+      "to": "2026-12-10",
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-3231-factors.轉.reason",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=3231].factors.轉.reason",
+      "from": "整櫃新平台交付有展望，新業務利潤尚未拆分",
+      "to": "11/11法說簡報p.7把雲端客戶伺服器（含ASIC）列為新成長引擎，p.5寫2026前三季AI營收占80%；AI業務獲利沒有拆分，維持0.5",
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-3231-factors.轉.sources",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=3231].factors.轉.sources",
+      "from": [
+        {
+          "label": "r18-direction-evidence-matrix-20260918.json",
+          "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+        },
+        {
+          "label": "wistron-forward-model.json",
+          "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/wistron-forward-model.json"
+        },
+        {
+          "label": "www.moneydj.com",
+          "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=11213422-bb4c-48bf-82dd-b8c9731639cc"
+        }
+      ],
+      "to": [
+        {
+          "label": "緯創法說簡報（2026-11-11）",
+          "url": "https://mopsov.twse.com.tw/nas/STR/323120261111M003.pdf",
+          "date": "2026-11-11"
+        }
+      ],
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-3231-factors.轉.validUntil",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=3231].factors.轉.validUntil",
+      "from": "2026-11-14",
+      "to": "2027-03-31",
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-3231-headlineTemplate",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=3231].headlineTemplate",
+      "from": "新平台整櫃出貨接棒，基準估值空間{upsidePct}。",
+      "to": "AI占前三季營收80%，獲利尚未拆分；基準估值空間{upsidePct}。",
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-3231-valuation.eps.note",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=3231].valuation.eps.note",
+      "from": "原模型口徑與股數見 p2-value-provenance.json 所列來源；未補推法定稀釋口徑。",
+      "to": "往後四季2026Q3–2027Q2，窗口、模型與股數同10/9。2026Q3改用已公布歸母淨利184.02億元÷原模型股數36.78億股＝5.00元（原預估4.34元；公司公告基本EPS 5.74、稀釋5.32元，差在股數口徑）。2026Q4–2027Q2沿用2026-09-17凍結的base預估，沒有依Q3實績重估。10/9全預估為17.94元。效期是重查點，不是原件寫的期限。",
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-3231-valuation.eps.periodEnd",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=3231].valuation.eps.periodEnd",
+      "from": "2026-06-30",
+      "to": "2026-09-30",
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-3231-valuation.eps.value",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=3231].valuation.eps.value",
+      "from": "17.94062071108976",
+      "to": "18.602106575438977",
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-3231-valuation.multiple.sourceTier",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=3231].valuation.multiple.sourceTier",
+      "from": "美銀同窗15倍，2026-09-10媒體轉述",
+      "to": "內部研究倍數15倍：沿用10/9數值；原美銀15倍是2026-09-10媒體轉述，已過期且沒有新的外部倍數，由外部定價降為研究倍數",
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-3231-valuation.quality",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=3231].valuation.quality",
+      "from": "anchored",
+      "to": "research",
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-3231-valuation.sources",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=3231].valuation.sources",
+      "from": [
+        {
+          "label": "wistron-forward-model.json",
+          "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/wistron-forward-model.json"
+        },
+        {
+          "label": "latest-comparison.json",
+          "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/latest-comparison.json"
+        }
+      ],
+      "to": [
+        {
+          "label": "wistron-forward-model.json",
+          "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/wistron-forward-model.json"
+        },
+        {
+          "label": "latest-comparison.json",
+          "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/latest-comparison.json"
+        },
+        {
+          "label": "緯創2026Q3合併財報（MOPS）",
+          "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3231&SYEAR=2026&SSEASON=3&REPORT_ID=C"
+        }
+      ],
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-3231-valuation.validUntil",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=3231].valuation.validUntil",
+      "from": "2026-11-14",
+      "to": "2027-03-31",
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-3017-factors.漲.gapStatus",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=3017].factors.漲.gapStatus",
+      "from": "opposing",
+      "to": "pending",
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-3017-factors.漲.observedAt",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=3017].factors.漲.observedAt",
+      "from": "2026-09-18",
+      "to": "2026-12-10",
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-3017-factors.漲.reason",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=3017].factors.漲.reason",
+      "from": "採購壓價，漲價項0分",
+      "to": "已查11/10法說簡報（全20頁）與截至12/10的公告，沒有同規格售價或議價資料；10/9採購壓價的依據已到期，改列未知",
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-3017-factors.漲.sources",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=3017].factors.漲.sources",
+      "from": [
+        {
+          "label": "r18-direction-evidence-matrix-20260918.json",
+          "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+        },
+        {
+          "label": "cooling-common-window.json",
+          "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/cooling-common-window.json"
+        },
+        {
+          "label": "3017-20260812-presentation.txt",
+          "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/cooling-sources/3017-20260812-presentation.txt"
+        }
+      ],
+      "to": [
+        {
+          "label": "奇鋐法說簡報（2026-11-10）",
+          "url": "https://mopsov.twse.com.tw/nas/STR/301720261110M002.pdf",
+          "date": "2026-11-10"
+        },
+        {
+          "label": "奇鋐2026年11月重大訊息列表（MOPS，12/10取得）",
+          "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=3017&year=115&month=11"
+        },
+        {
+          "label": "奇鋐2026年12月重大訊息列表（MOPS，12/10取得）",
+          "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=3017&year=115&month=12"
+        }
+      ],
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-3017-factors.漲.validUntil",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=3017].factors.漲.validUntil",
+      "from": "2026-11-14",
+      "to": "2027-03-31",
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-3017-factors.缺.observedAt",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=3017].factors.缺.observedAt",
+      "from": "2026-09-18",
+      "to": "2026-12-10",
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-3017-factors.缺.reason",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=3017].factors.缺.reason",
+      "from": "缺產品缺貨數據",
+      "to": "已查11/10法說簡報（全20頁）與截至12/10的公告，沒有散熱件缺貨、未交訂單或交期數據，仍未知",
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-3017-factors.缺.sources",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=3017].factors.缺.sources",
+      "from": [
+        {
+          "label": "r18-direction-evidence-matrix-20260918.json",
+          "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+        },
+        {
+          "label": "cooling-common-window.json",
+          "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/cooling-common-window.json"
+        },
+        {
+          "label": "3017-20260812-presentation.txt",
+          "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/cooling-sources/3017-20260812-presentation.txt"
+        }
+      ],
+      "to": [
+        {
+          "label": "奇鋐法說簡報（2026-11-10）",
+          "url": "https://mopsov.twse.com.tw/nas/STR/301720261110M002.pdf",
+          "date": "2026-11-10"
+        },
+        {
+          "label": "奇鋐2026年11月重大訊息列表（MOPS，12/10取得）",
+          "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=3017&year=115&month=11"
+        },
+        {
+          "label": "奇鋐2026年12月重大訊息列表（MOPS，12/10取得）",
+          "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=3017&year=115&month=12"
+        }
+      ],
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-3017-factors.缺.validUntil",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=3017].factors.缺.validUntil",
+      "from": "2026-11-14",
+      "to": "2027-03-31",
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-3017-factors.財.observedAt",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=3017].factors.財.observedAt",
+      "from": "2026-09-18",
+      "to": "2026-12-10",
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-3017-factors.財.reason",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=3017].factors.財.reason",
+      "from": "營益120.19→134.78億元；營益率24.51%→27.44%",
+      "to": "單季營業利益2026Q1 120.19億元、2026Q2 134.78億元；營益率24.51%、27.44%",
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-3017-factors.財.sources",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=3017].factors.財.sources",
+      "from": [
+        {
+          "label": "r18-direction-evidence-matrix-20260918.json",
+          "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+        },
+        {
+          "label": "cooling-common-window.json",
+          "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/cooling-common-window.json"
+        },
+        {
+          "label": "3017-20260812-presentation.txt",
+          "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/cooling-sources/3017-20260812-presentation.txt"
+        },
+        {
+          "label": "mops-3017-2026Q1.big5.html",
+          "internalRef": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R76/research/raw/financial-qoq/mops-3017-2026Q1.big5.html"
+        },
+        {
+          "label": "mops-3017-2026Q2.big5.html",
+          "internalRef": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R76/research/raw/financial-qoq/mops-3017-2026Q2.big5.html"
+        }
+      ],
+      "to": [
+        {
+          "label": "奇鋐2026Q1合併財報（MOPS）",
+          "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3017&SYEAR=2026&SSEASON=1&REPORT_ID=C"
+        },
+        {
+          "label": "奇鋐2026Q2合併財報（MOPS）",
+          "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3017&SYEAR=2026&SSEASON=2&REPORT_ID=C"
+        }
+      ],
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-3017-factors.財.validUntil",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=3017].factors.財.validUntil",
+      "from": "2026-11-14",
+      "to": "2027-03-31",
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-3017-factors.轉.gapStatus",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=3017].factors.轉.gapStatus",
+      "from": "outlook",
+      "to": "pending",
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-3017-factors.轉.level",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=3017].factors.轉.level",
+      "from": 0.5,
+      "to": 0,
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-3017-factors.轉.observedAt",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=3017].factors.轉.observedAt",
+      "from": "2026-09-27",
+      "to": "2026-12-10",
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-3017-factors.轉.reason",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=3017].factors.轉.reason",
+      "from": "液冷新需求有具體展望，液冷獲利占比未拆",
+      "to": "已查11/10法說簡報與截至12/10的公告，p.10–14只有散熱與伺服器營收占比，沒有液冷量產、占比或獲利；10/9依據已到期，由0.5降為未知",
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-3017-factors.轉.sources",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=3017].factors.轉.sources",
+      "from": [
+        {
+          "label": "r18-direction-evidence-matrix-20260918.json",
+          "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+        },
+        {
+          "label": "cooling-common-window.json",
+          "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/cooling-common-window.json"
+        },
+        {
+          "label": "3017-20260812-presentation.txt",
+          "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/cooling-sources/3017-20260812-presentation.txt"
+        }
+      ],
+      "to": [
+        {
+          "label": "奇鋐法說簡報（2026-11-10）",
+          "url": "https://mopsov.twse.com.tw/nas/STR/301720261110M002.pdf",
+          "date": "2026-11-10"
+        },
+        {
+          "label": "奇鋐2026年11月重大訊息列表（MOPS，12/10取得）",
+          "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=3017&year=115&month=11"
+        },
+        {
+          "label": "奇鋐2026年12月重大訊息列表（MOPS，12/10取得）",
+          "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=3017&year=115&month=12"
+        }
+      ],
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-3017-factors.轉.validUntil",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=3017].factors.轉.validUntil",
+      "from": "2026-11-14",
+      "to": "2027-03-31",
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-3017-headlineTemplate",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=3017].headlineTemplate",
+      "from": "ASIC水冷接續放量，毛利與營益率已改善。",
+      "to": "2026Q2營益率升到27.44%；11月法說簡報未列液冷量產與占比。",
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-3017-valuation.eps.note",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=3017].valuation.eps.note",
+      "from": "原模型口徑與股數見 p2-value-provenance.json 所列來源；未補推法定稀釋口徑。",
+      "to": "往後四季2026Q3–2027Q2，窗口、模型與股數同10/9。2026Q3改用已公布歸母淨利115.64億元÷原模型股數4.00億股＝28.91元（原預估27.40元；公司公告基本EPS 29.32、稀釋29.09元，差在股數口徑）。2026Q4–2027Q2沿用2026-09-17凍結的base預估，沒有依Q3實績重估。10/9全預估為135.72元。效期是重查點，不是原件寫的期限。",
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-3017-valuation.eps.periodEnd",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=3017].valuation.eps.periodEnd",
+      "from": "2026-06-30",
+      "to": "2026-09-30",
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-3017-valuation.eps.value",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=3017].valuation.eps.value",
+      "from": "135.71640842342066",
+      "to": "137.2236278158229",
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-3017-valuation.multiple.sourceTier",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=3017].valuation.multiple.sourceTier",
+      "from": "內部凍結研究情境倍數",
+      "to": "內部研究倍數30倍：沿用10/9，本次沒有重新評估",
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-3017-valuation.sources",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=3017].valuation.sources",
+      "from": [
+        {
+          "label": "cooling-common-window.json",
+          "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/cooling-common-window.json"
+        },
+        {
+          "label": "latest-comparison.json",
+          "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/latest-comparison.json"
+        }
+      ],
+      "to": [
+        {
+          "label": "cooling-common-window.json",
+          "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/cooling-common-window.json"
+        },
+        {
+          "label": "latest-comparison.json",
+          "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/latest-comparison.json"
+        },
+        {
+          "label": "奇鋐2026Q3合併財報（MOPS）",
+          "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=3017&SYEAR=2026&SSEASON=3&REPORT_ID=C"
+        }
+      ],
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-3017-valuation.validUntil",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=3017].valuation.validUntil",
+      "from": "2026-11-14",
+      "to": "2027-03-31",
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-6213-factors.漲.level",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=6213].factors.漲.level",
+      "from": 0.5,
+      "to": 0,
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-6213-factors.漲.observedAt",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=6213].factors.漲.observedAt",
+      "from": "2026-09-29",
+      "to": "2026-12-10",
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-6213-factors.漲.reason",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=6213].factors.漲.reason",
+      "from": "公司8月營收申報稱受惠漲價效應與AI需求，未拆同規格CCL成交價、產品組合與原料成本後的利潤",
+      "to": "11/17法說簡報（全26頁）與截至11/21的公告沒有調價或成交價；p.17毛利率由2026Q2的22.02%升到2026Q3的34.33%，但沒有寫原因，不能當漲價證據。10/9依據已到期，由0.5降為未知",
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-6213-factors.漲.sources",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=6213].factors.漲.sources",
+      "from": [
+        {
+          "label": "frozen-stock-row.json",
+          "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/iteq-sources/frozen-stock-row.json"
+        },
+        {
+          "label": "iteq-common-window.md",
+          "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/iteq-common-window.md"
+        },
+        {
+          "label": "price-note-leads.json",
+          "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/price-note-leads.json"
+        },
+        {
+          "label": "www.iteqcorp.com",
+          "url": "https://www.iteqcorp.com/investor-relations/monthly-revenues/"
+        },
+        {
+          "label": "www.iteqcorp.com",
+          "url": "https://www.iteqcorp.com/wp-content/uploads/2026/08/2026-Aug_ITEQ_IR-Presentation-%E4%B8%AD%E6%96%87.pdf"
+        }
+      ],
+      "to": [
+        {
+          "label": "聯茂法說簡報（2026-11-17）",
+          "url": "https://mopsov.twse.com.tw/nas/STR/621320261117M001.pdf",
+          "date": "2026-11-17"
+        },
+        {
+          "label": "聯茂2026年11月重大訊息列表（MOPS，11/21取得）",
+          "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=6213&year=115&month=11"
+        }
+      ],
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-6213-factors.漲.validUntil",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=6213].factors.漲.validUntil",
+      "from": "2026-11-14",
+      "to": "2027-03-31",
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-6213-factors.缺.observedAt",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=6213].factors.缺.observedAt",
+      "from": "2026-09-18",
+      "to": "2026-12-10",
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-6213-factors.缺.reason",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=6213].factors.缺.reason",
+      "from": "原料到料風險不是CCL缺貨",
+      "to": "11/17法說簡報p.11–12只有產能與擴產規劃，簡報與截至11/21的公告都沒有CCL成品供不應求、未交訂單或交期數據，仍未知",
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-6213-factors.缺.sources",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=6213].factors.缺.sources",
+      "from": [
+        {
+          "label": "r18-direction-evidence-matrix-20260918.json",
+          "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+        },
+        {
+          "label": "iteq-common-window.json",
+          "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/iteq-common-window.json"
+        },
+        {
+          "label": "www.iteqcorp.com",
+          "url": "https://www.iteqcorp.com/wp-content/uploads/2026/08/2026-Aug_ITEQ_IR-Presentation-%E4%B8%AD%E6%96%87.pdf"
+        }
+      ],
+      "to": [
+        {
+          "label": "聯茂法說簡報（2026-11-17）",
+          "url": "https://mopsov.twse.com.tw/nas/STR/621320261117M001.pdf",
+          "date": "2026-11-17"
+        },
+        {
+          "label": "聯茂2026年11月重大訊息列表（MOPS，11/21取得）",
+          "url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?encodeURIComponent=1&step=1&firstin=1&off=1&TYPEK=all&co_id=6213&year=115&month=11"
+        }
+      ],
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-6213-factors.缺.validUntil",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=6213].factors.缺.validUntil",
+      "from": "2026-11-14",
+      "to": "2027-03-31",
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-6213-factors.財.observedAt",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=6213].factors.財.observedAt",
+      "from": "2026-09-18",
+      "to": "2026-12-10",
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-6213-factors.財.reason",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=6213].factors.財.reason",
+      "from": "營益4.24→18.48億元；營益率4.64%→16.03%",
+      "to": "單季營業利益2026Q1 4.24億元、2026Q2 18.48億元；營益率4.64%、16.03%",
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-6213-factors.財.sources",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=6213].factors.財.sources",
+      "from": [
+        {
+          "label": "iteq-common-window.md",
+          "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/iteq-common-window.md"
+        },
+        {
+          "label": "www.iteqcorp.com",
+          "url": "https://www.iteqcorp.com/wp-content/uploads/2026/08/2026-Aug_ITEQ_IR-Presentation-%E4%B8%AD%E6%96%87.pdf"
+        },
+        {
+          "label": "mops-6213-2026Q1.big5.html",
+          "internalRef": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R76/research/raw/financial-qoq/mops-6213-2026Q1.big5.html"
+        },
+        {
+          "label": "mops-6213-2026Q2.big5.html",
+          "internalRef": "docs/self-media/lecture/新手投資講座/完整備課網站驗收/2026-09-20-R76/research/raw/financial-qoq/mops-6213-2026Q2.big5.html"
+        }
+      ],
+      "to": [
+        {
+          "label": "聯茂2026Q1合併財報（MOPS）",
+          "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6213&SYEAR=2026&SSEASON=1&REPORT_ID=C"
+        },
+        {
+          "label": "聯茂2026Q2合併財報（MOPS）",
+          "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6213&SYEAR=2026&SSEASON=2&REPORT_ID=C"
+        }
+      ],
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-6213-factors.財.validUntil",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=6213].factors.財.validUntil",
+      "from": "2026-11-14",
+      "to": "2027-03-31",
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-6213-factors.轉.observedAt",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=6213].factors.轉.observedAt",
+      "from": "2026-09-27",
+      "to": "2026-12-10",
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-6213-factors.轉.reason",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=6213].factors.轉.reason",
+      "from": "低損耗材料升級已見，量產與獲利占比未拆",
+      "to": "11/17法說簡報p.10列出M8、M9高速材料並稱「市占率將顯著提升」，p.20基礎建設占2026Q3營收74%；高階材料的量產、占比與獲利沒有拆分，維持0.5",
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-6213-factors.轉.sources",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=6213].factors.轉.sources",
+      "from": [
+        {
+          "label": "r18-direction-evidence-matrix-20260918.json",
+          "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/r18-direction-evidence-matrix-20260918.json"
+        },
+        {
+          "label": "iteq-common-window.json",
+          "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/iteq-common-window.json"
+        },
+        {
+          "label": "www.iteqcorp.com",
+          "url": "https://www.iteqcorp.com/wp-content/uploads/2026/08/2026-Aug_ITEQ_IR-Presentation-%E4%B8%AD%E6%96%87.pdf"
+        }
+      ],
+      "to": [
+        {
+          "label": "聯茂法說簡報（2026-11-17）",
+          "url": "https://mopsov.twse.com.tw/nas/STR/621320261117M001.pdf",
+          "date": "2026-11-17"
+        }
+      ],
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-6213-factors.轉.validUntil",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=6213].factors.轉.validUntil",
+      "from": "2026-11-14",
+      "to": "2027-03-31",
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-6213-headlineTemplate",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=6213].headlineTemplate",
+      "from": "AI板材需求加上調價，Q4擴產接力。",
+      "to": "2026Q2營業利益增到18.48億元；11月法說簡報未提調價，高階材料占比未拆分。",
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-6213-valuation.eps.note",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=6213].valuation.eps.note",
+      "from": "原模型口徑與股數見 p2-value-provenance.json 所列來源；未補推法定稀釋口徑。",
+      "to": "往後四季2026Q3–2027Q2，窗口、模型與股數同10/9。2026Q3改用已公布歸母淨利30.58億元÷原模型股數3.64億股＝8.41元（原預估5.63元；公司公告基本EPS 8.41、稀釋8.41元，差在股數口徑）。2026Q4–2027Q2沿用2026-09-17凍結的base預估，沒有依Q3實績重估。10/9全預估為27.57元。效期是重查點，不是原件寫的期限。",
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-6213-valuation.eps.periodEnd",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=6213].valuation.eps.periodEnd",
+      "from": "2026-06-30",
+      "to": "2026-09-30",
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-6213-valuation.eps.value",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=6213].valuation.eps.value",
+      "from": "27.566918902287536",
+      "to": "30.35001448746883",
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-6213-valuation.multiple.sourceTier",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=6213].valuation.multiple.sourceTier",
+      "from": "內部凍結研究情境倍數",
+      "to": "內部研究倍數25倍：沿用10/9，本次沒有重新評估",
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-6213-valuation.sources",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=6213].valuation.sources",
+      "from": [
+        {
+          "label": "iteq-common-window.json",
+          "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/iteq-common-window.json"
+        },
+        {
+          "label": "latest-comparison.json",
+          "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/latest-comparison.json"
+        },
+        {
+          "label": "claude-evidence.json",
+          "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/claude-evidence.json"
+        }
+      ],
+      "to": [
+        {
+          "label": "iteq-common-window.json",
+          "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/iteq-common-window.json"
+        },
+        {
+          "label": "latest-comparison.json",
+          "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/latest-comparison.json"
+        },
+        {
+          "label": "claude-evidence.json",
+          "internalRef": "docs/self-media/stock-reports/2026-09-15-wave-candidates/corpus/market-wide/q4-selection-20260917/proof-extension/claude-evidence.json"
+        },
+        {
+          "label": "聯茂2026Q3合併財報（MOPS）",
+          "url": "https://mopsov.twse.com.tw/server-java/t164sb01?step=1&CO_ID=6213&SYEAR=2026&SSEASON=3&REPORT_ID=C"
+        }
+      ],
+      "kind": "evidence-refresh",
+      "status": "open"
+    },
+    {
+      "schema": "imap.proposal/v1",
+      "id": "REFRESH1219-6213-valuation.validUntil",
+      "author": "claude",
+      "requiredRole": "owner",
+      "field": "directions[code=6213].valuation.validUntil",
+      "from": "2026-11-14",
+      "to": "2027-03-31",
+      "kind": "evidence-refresh",
+      "status": "open"
+    }
+  ]
+}
