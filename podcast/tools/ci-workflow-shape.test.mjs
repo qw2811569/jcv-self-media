@@ -59,12 +59,48 @@ test('pull_request 不得有 branches 過濾——stacked PR 的中間層也要�
   )
 })
 
+// 只取該行下方縮排更深的內容，避免讀到別的 job、matrix 欄位或 step。
+const childLines = (lines, key) => {
+  const start = lines.indexOf(key)
+  assert.notEqual(start, -1, `ci.yml 找不到 ${key.trim()}`)
+  const indent = key.search(/\S/)
+  let end = start + 1
+  while (end < lines.length && lines[end].search(/\S/) > indent) end += 1
+  return lines.slice(start + 1, end)
+}
+
+const readTestJob = () => {
+  const lines = readWorkflow()
+    .split('\n')
+    .map((line) => line.replace(/\s+#.*$/, '').trimEnd())
+    .filter((line) => line && !line.startsWith('#'))
+  return childLines(childLines(lines, 'jobs:'), '  test:')
+}
+
 test('test job 沒有被 if: 關掉', () => {
-  const src = readWorkflow()
-  const jobs = src.slice(src.indexOf('\njobs:'))
-  const testJob = jobs.slice(jobs.indexOf('  test:'))
-  const header = testJob.split('\n').slice(0, 6).join('\n')
-  assert.doesNotMatch(header, /^\s*if:/m, 'test job 帶了 if:，可能整支被條件關掉')
+  const job = readTestJob()
+  const steps = job.indexOf('    steps:')
+  assert.notEqual(steps, -1, 'test job 找不到 steps:')
+  const header = job.slice(0, steps).join('\n')
+  assert.doesNotMatch(header, /^    (?:if|'if'|"if")[ \t]*:/m, 'test job 帶了 if:，可能整支被條件關掉')
+})
+
+test('test matrix 同時跑 test 和 test-3.9，並要求後者使用 Python 3.9', () => {
+  const job = readTestJob()
+  const strategy = childLines(job, '    strategy:')
+  const matrix = childLines(strategy, '      matrix:')
+  const include = childLines(matrix, '        include:')
+  for (const name of ['test', 'test-3.9']) {
+    assert.ok(include.includes(`          - job: ${name}`), `matrix.include 少了 ${name}`)
+  }
+
+  const steps = childLines(job, '    steps:')
+  const check = childLines(steps, '      - name: Require Python 3.9 for compatibility tests')
+  assert.ok(check.includes("        if: matrix.job == 'test-3.9'"), '版本檢查沒有指定 test-3.9')
+  assert.ok(
+    check.includes("        run: python3 -c 'import sys; sys.exit(sys.version_info[:2] != (3, 9))'"),
+    'Require Python 3.9 沒有在版本不符時失敗',
+  )
 })
 
 test('npm test 與非零覆蓋 witness 兩步都在', () => {
