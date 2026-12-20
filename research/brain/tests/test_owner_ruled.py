@@ -36,8 +36,9 @@ class OwnerRuledTests(unittest.TestCase):
                        "recorded_evidence": EVIDENCE, "items": []}
         for i, (label, _, _) in enumerate(OUTCOMES):
             code = f"{i:04d}"
-            self.roster["calls"].append({"call_id": f"seat-{i}", "code": code, "scored": True})
-            self.result["items"].append({"call_id": f"seat-{i}", "stock": code, "case_status": "closed",
+            name = f"合成股{i}"
+            self.roster["calls"].append({"call_id": f"seat-{i}", "name": name, "code": code, "scored": True})
+            self.result["items"].append({"call_id": f"seat-{i}", "stock": f"{name} {code}", "case_status": "closed",
                                          "verdict": label, "price_start": 100, "price_end": 103,
                                          "return_pct": 2.95, "excess_pp": -0.1})
 
@@ -103,6 +104,15 @@ class OwnerRuledTests(unittest.TestCase):
         self.assertFalse(self.ledger.exists())
         self.assertFalse((self.root / "receipts").exists())
 
+    def test_reject_stock_without_matching_name_before_writing(self):
+        for stock in ("0000", "合成股1 0000"):
+            with self.subTest(stock=stock):
+                self.result["items"][0]["stock"] = stock
+                with self.assertRaisesRegex(ValueError, "^owner_ruled_stock$"):
+                    self.write(self.request())
+        self.assertFalse(self.ledger.exists())
+        self.assertFalse((self.root / "receipts").exists())
+
     def test_reject_each_mismatch_before_writing(self):
         for name in ("published_calls", "result"):
             for field, value in (("sha256", "0" * 64), ("mtime", None), ("path", "")):
@@ -126,7 +136,7 @@ class OwnerRuledTests(unittest.TestCase):
             (self.roster["calls"], "scored", 1, "scored"),
             (self.roster["calls"], "code", "0099", "code"),
             (self.result["items"], "call_id", "other", "item"),
-            (self.result["items"], "stock", "0099", "stock"),
+            (self.result["items"], "stock", "合成股0 0099", "stock"),
             (self.result["items"], "case_status", "open", "case_status"),
             (self.result["items"], "verdict", "其他", "verdict"),
         ]:

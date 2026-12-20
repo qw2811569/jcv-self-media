@@ -29,6 +29,7 @@
 沿用 `claim`，在 `podcast.owner_ruled` 下放 `published_calls` 和 `result`，各用 `{file, ref}` 指向點名檔和本人裁定結果檔。兩筆 `runtime_copy` 都要帶 `sha256`、`path`、`mtime`。省略 `forecast_contracts`、`strategy` 和 `sources`。程式核對兩檔、計分席次和結案狀態，直接記錄判定、價格、報酬、超額和基準，不查價。大中記 `hit` 並標 `big`，中、失準、平手依序記 `hit`、`miss`、`void`。
 
 點名檔的 `episode` 和結果檔的 `result.call_episode` 都要符合點名集 `claim.ep`，點名檔的 `reveal_episode` 和結果檔的 `result.episode` 也必須填寫且指向同一開獎集。
+結果檔的 `items[].stock` 必須與點名檔同一 `call_id` 的 `name` 和 `code` 完全相符，兩者以一個半形空格分隔，缺名稱或格式不符就拒寫。
 
 帳列的 `origin`、`population` 都是 `owner_ruled`，不列入正式模型成績。版號為「EP<集> owner-ruled <結果檔 SHA-256 前 12 碼>」。收據保留兩檔指紋、`owner_ruling_id` 和 `recorded_evidence`。
 

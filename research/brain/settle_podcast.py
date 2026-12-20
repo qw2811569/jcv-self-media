@@ -41,7 +41,8 @@ def recorded_call(claim, roster, result):
     if call.get("code") != claim["stock_code"]:
         raise SettlementValidationError(["owner_ruled_code"])
     entry = unique(result.get("items", []), "owner_ruled_item")
-    if entry.get("stock") != claim["stock_code"]:
+    name = call.get("name")
+    if not isinstance(name, str) or not name.strip() or entry.get("stock") != f"{name} {call['code']}":
         raise SettlementValidationError(["owner_ruled_stock"])
     if entry.get("case_status") != "closed":
         raise SettlementValidationError(["owner_ruled_case_status"])
