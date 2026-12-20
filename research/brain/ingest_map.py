@@ -85,13 +85,35 @@ def verify_card(evidence, code, manifest, manifest_sha, market_dir):
             "missing_datasets": reported, "exit_code": row["exit_code"]}
 
 
-def factor_claims(bundle, manifest, manifest_sha, source, written, approval, imported, market_dir):
+def validity_issues(direction_id, cells, as_of, approval_day):
+    issues = []
+    for name, cell in cells:
+        value = cell.get("validUntil") if isinstance(cell, dict) else None
+        try:
+            day = date.fromisoformat(value) if isinstance(value, str) else None
+        except ValueError:
+            day = None
+        if day is None or day.isoformat() != value:
+            reason = "valid_until_missing"
+            value = None  # Never echo an untrusted string or object.
+        elif day < as_of:
+            reason = "valid_until_before_as_of"
+        elif approval_day is not None and day < approval_day:
+            reason = "valid_until_before_approval"
+        else:
+            continue
+        issues.append({"direction_id": direction_id, "reason": reason, "cell": name, "valid_until": value})
+    return issues
+
+
+def factor_claims(bundle, manifest, manifest_sha, source, written, approval, approval_day, imported, market_dir):
     directions = bundle.get("directions")
     if not isinstance(directions, list) or not directions:
         raise ValueError("directions")
     ids = [d.get("id") if isinstance(d, dict) else None for d in directions]
     if not all(type(i) is int for i in ids) or len(set(ids)) != len(ids):
         raise ValueError("direction_id")
+    as_of = date.fromisoformat(bundle["evidenceList"]["asOf"])
     incoming = []
     issues = []
     ordinal = 0
@@ -99,25 +121,27 @@ def factor_claims(bundle, manifest, manifest_sha, source, written, approval, imp
         direction_id = direction["id"]
         factors = direction.get("factors")
         if not isinstance(factors, dict):
-            issues.append((direction_id, "factors"))
+            issues.append({"direction_id": direction_id, "reason": "factors"})
             continue
-        cells = [(name, factors[name]) for name in claims.MAP_FACTORS if name in factors]
+        cells = [(name, factors.get(name)) for name in claims.MAP_FACTORS]
         first = ordinal + 1
         ordinal += len(cells)  # Keep B3 IDs stable even when an earlier direction fails.
-        if len(cells) != len(claims.MAP_FACTORS) or not all(isinstance(cell, dict) for _, cell in cells):
-            issues.append((direction_id, "factors"))
+        invalid = validity_issues(direction_id, cells + [("valuation", direction.get("valuation"))],
+                                  as_of, approval_day)
+        if invalid:
+            issues.extend(invalid)
             continue
         representative = direction.get("representative")
         code = representative.get("code") if isinstance(representative, dict) else None
         if not isinstance(code, str) or not re.fullmatch("[0-9]{4,6}[A-Z]?", code):
-            issues.append((direction_id, "representative.code"))
+            issues.append({"direction_id": direction_id, "reason": "representative.code"})
             continue
         try:
             evidence = verify_card(direction.get("evidence"), code, manifest, manifest_sha, market_dir)
         except (KeyError, OSError, TypeError, ValueError) as exc:
             # Diagnostics must never echo raw values, a private path, or a claim.
             reason = str(exc) if str(exc) in EVIDENCE_REASONS else "invalid_card_file"
-            issues.append((direction_id, reason))
+            issues.append({"direction_id": direction_id, "reason": reason})
             continue
         for number, (name, cell) in enumerate(cells, first):
             text = claims.claim_text(cell, ("level", "reason"))
@@ -145,18 +169,17 @@ def run_ingest(args):
             raise ValueError("invalid_evidence_manifest")
         manifest_sha = claims.sha256(manifest_raw)
         check_manifest(bundle, manifest, manifest_sha)
-        source, written, approval = judgment_source(args, bundle, raw, manifest["as_of"])
+        source, written, approval, approval_day = judgment_source(args, bundle, raw, manifest["as_of"])
         imported = datetime.now(timezone.utc).isoformat()
         market_dir = args.market_dir or Path(os.environ.get("RK_MARKET_DIR")
                                              or Path(os.environ.get("RK_HOME", "~/rk-data")).expanduser() / "market")
         incoming, issues = factor_claims(bundle, manifest, manifest_sha, source, written, approval,
-                                          imported, market_dir)
+                                         approval_day, imported, market_dir)
         added = 0
         if incoming and not issues:
             private_directory(checked_path(args.data_dir))
             added = claims.store(args, incoming, source, imported)["added"]
-        print(json.dumps({"added": added, "issues": [{"direction_id": ident, "reason": reason}
-                                                     for ident, reason in issues]}, sort_keys=True))
+        print(json.dumps({"added": added, "issues": issues}, sort_keys=True))
         return 3 if issues else 0
     except (claims.ClaimError, KeyError, OSError, TypeError, ValueError) as exc:
         reason = str(exc) if str(exc) in INPUT_REASONS else "invalid_input"
@@ -253,6 +276,7 @@ def judgment_source(args, bundle, raw, as_of):
     source = {"kind": "local_file", "path": str(args.judgment.absolute()), "sha256": digest}
     times = []
     approval = None
+    approval_day = None
     if args.approval:
         approval, decided = verify_approval(args, bundle["bundleId"], digest)
         source["approval_sha256"] = approval
@@ -270,13 +294,18 @@ def judgment_source(args, bundle, raw, as_of):
     if args.written_at and not any(claims.window_start(args.written_at) == claims.window_start(value)
                                    for value, _, _ in times):
         raise ValueError("written_at")
-    for value, _, _ in times:
+    for value, kind, _ in times:
         stamp = claims.window_start(value)
         if stamp is None:
             raise ValueError("written_at")
         if stamp <= cutoff(as_of):
             raise ValueError("as_of_after_written_at")
+        if kind == "approval":
+            try:
+                approval_day = stamp.astimezone(claims.TAIPEI).date()
+            except OverflowError:
+                raise ValueError("approval") from None
     if not times:
-        return source, claims.time_proof(), approval
+        return source, claims.time_proof(), approval, approval_day
     value, kind, ref = min(times, key=lambda item: claims.window_start(item[0]))
-    return source, claims.time_proof(value, kind, ref), approval
+    return source, claims.time_proof(value, kind, ref), approval, approval_day
