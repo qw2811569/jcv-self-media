@@ -18,7 +18,7 @@ from storage import fingerprint
 
 BRAIN = Path(__file__).resolve().parents[1]
 WINDOW = {"start": "2025-02-03", "end": "2025-02-05"}
-COMMON = {"episode": "EP901", "source": "owner-ruled-card", "verdict_source": "recorded",
+COMMON = {"source": "owner-ruled-card", "verdict_source": "recorded",
           "excluded_from_formal_model_alpha": True, "owner_ruling_id": "demo"}
 EVIDENCE = {"recording_sha256": "a" * 64, "reveal_card_sha256": "b" * 64, "section": "demo"}
 OUTCOMES = [("大中", "hit", True), ("中", "hit", False), ("失準", "miss", False), ("平手", "void", False)]
@@ -30,8 +30,9 @@ class OwnerRuledTests(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
         self.ledger = self.root / "settlements.jsonl"
-        self.roster = {**COMMON, "window": WINDOW, "calls": []}
-        self.result = {**COMMON, "price_window": WINDOW, "benchmark": "合成基準",
+        self.roster = {**COMMON, "episode": "EP901", "reveal_episode": "EP903", "window": WINDOW, "calls": []}
+        self.result = {**COMMON, "episode": "EP903", "call_episode": "EP901",
+                       "price_window": WINDOW, "benchmark": "合成基準",
                        "recorded_evidence": EVIDENCE, "items": []}
         for i, (label, _, _) in enumerate(OUTCOMES):
             code = f"{i:04d}"
@@ -75,8 +76,32 @@ class OwnerRuledTests(unittest.TestCase):
                 self.assertEqual(receipt["market_evidence"], [])
                 self.assertEqual(receipt["recorded_evidence"], EVIDENCE)
                 self.assertEqual(receipt["owner_ruling_id"], "demo")
+                self.assertEqual([r["episode"] for r in receipt["source_refs"]], ["EP901", "EP901"])
                 self.assertEqual({r["sha256"] for r in receipt["source_refs"]},
                                  {v["ref"]["sha256"] for v in files.values()})
+
+    def test_reject_missing_or_mismatched_episodes_before_writing(self):
+        for doc, field, reason in [
+            (self.roster, "episode", "owner_ruled_episode"),
+            (self.result, "call_episode", "owner_ruled_call_episode"),
+            (self.result, "episode", "owner_ruled_reveal_episode"),
+            (self.roster, "reveal_episode", "owner_ruled_reveal_episode"),
+        ]:
+            original = doc[field]
+            for value in ("EP902", None):
+                with self.subTest(field=field, reason=reason, value=value):
+                    if value is None:
+                        del doc[field]
+                    else:
+                        doc[field] = value
+                    with self.assertRaisesRegex(ValueError, reason):
+                        self.write(self.request())
+            doc[field] = original
+        del self.roster["reveal_episode"], self.result["episode"]
+        with self.assertRaisesRegex(ValueError, "owner_ruled_reveal_episode"):
+            self.write(self.request())
+        self.assertFalse(self.ledger.exists())
+        self.assertFalse((self.root / "receipts").exists())
 
     def test_reject_each_mismatch_before_writing(self):
         for name in ("published_calls", "result"):
@@ -88,7 +113,7 @@ class OwnerRuledTests(unittest.TestCase):
                     with self.assertRaisesRegex(ValueError, code):
                         self.write(item)
         for doc in (self.roster, self.result):
-            for field, value in (("episode", "EP902"), ("source", "other"), ("verdict_source", "other"),
+            for field, value in (("source", "other"), ("verdict_source", "other"),
                                  ("excluded_from_formal_model_alpha", 1)):
                 with self.subTest(document=list(doc)[-1], field=field):
                     original = doc[field]

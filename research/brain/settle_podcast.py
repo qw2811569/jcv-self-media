@@ -14,9 +14,16 @@ def is_owner_ruled(item):
 
 def recorded_call(claim, roster, result):
     """Check both documents independently before selecting the recorded verdict."""
+    if roster.get("episode") != claim["ep"]:
+        raise SettlementValidationError(["owner_ruled_episode"])
+    if result.get("call_episode") != claim["ep"]:
+        raise SettlementValidationError(["owner_ruled_call_episode"])
+    reveal = roster.get("reveal_episode")
+    if not isinstance(reveal, str) or not reveal.strip() or result.get("episode") != reveal:
+        raise SettlementValidationError(["owner_ruled_reveal_episode"])
+
     for document in (roster, result):
-        for key, expected in (("episode", claim["ep"]), ("source", "owner-ruled-card"),
-                              ("verdict_source", "recorded")):
+        for key, expected in (("source", "owner-ruled-card"), ("verdict_source", "recorded")):
             if document.get(key) != expected:
                 raise SettlementValidationError(["owner_ruled_" + key])
         if document.get("excluded_from_formal_model_alpha") is not True:
