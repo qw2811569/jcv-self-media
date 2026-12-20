@@ -152,7 +152,7 @@ def run_ingest(args):
         incoming, issues = factor_claims(bundle, manifest, manifest_sha, source, written, approval,
                                           imported, market_dir)
         added = 0
-        if incoming:
+        if incoming and not issues:
             private_directory(checked_path(args.data_dir))
             added = claims.store(args, incoming, source, imported)["added"]
         print(json.dumps({"added": added, "issues": [{"direction_id": ident, "reason": reason}

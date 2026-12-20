@@ -175,7 +175,7 @@ class IngestMapTests(unittest.TestCase):
                 self.write_signed()
                 self.rejected("exit_code_missing_datasets_mismatch")
 
-    def test_mixed_directions_only_write_the_verified_four(self):
+    def test_mixed_directions_do_not_create_ledger_directory(self):
         bad = copy.deepcopy(self.direction)
         bad["id"] = 8
         del bad["evidence"]
@@ -183,8 +183,34 @@ class IngestMapTests(unittest.TestCase):
         self.write_signed()
         status, output = self.cli()
         self.assertEqual(status, 3, output)
-        self.assertIn("8", output)
-        self.assertEqual({row["source_ref"]["key"] for row in self.rows()}, {"7/" + k for k in "漲缺財轉"})
+        self.assertEqual(json.loads(output), {"added": 0, "issues": [
+            {"direction_id": 8, "reason": "missing_evidence"}]})
+        self.assertFalse(self.ledger.exists())
+
+    def test_missing_datasets_mismatch_preserves_existing_ledger_and_receipts(self):
+        second = copy.deepcopy(self.direction)
+        second["id"] = 8
+        self.bundle["directions"].append(second)
+        self.write_signed()
+        status, output = self.cli()
+        self.assertEqual(status, 0, output)
+        self.assertEqual(json.loads(output), {"added": 8, "issues": []})
+        self.assertEqual({row["source_ref"]["key"] for row in self.rows()},
+                         {f"{i}/{k}" for i in (7, 8) for k in "漲缺財轉"})
+        ledger = self.ledger / "claims.jsonl"
+        receipts = self.ledger / "receipts"
+        original = ledger.read_bytes()
+        before = set(receipts.iterdir())
+
+        self.direction["id"] = 9  # A new valid direction, not a replay.
+        second["evidence"]["missingDatasets"] = []
+        self.write_signed()
+        status, output = self.cli()
+        self.assertEqual(status, 3, output)
+        self.assertEqual(json.loads(output), {"added": 0, "issues": [
+            {"direction_id": 8, "reason": "missingDatasets_mismatch"}]})
+        self.assertEqual(ledger.read_bytes(), original)
+        self.assertEqual(set(receipts.iterdir()), before)
 
     def test_list_binding_and_raw_byte_hash(self):
         for field, value in (("asOf", "2026-10-07"), ("toolCommit", "b" * 40), ("schema", "other")):
