@@ -11,7 +11,9 @@ import tempfile
 import unittest
 
 BRAIN = Path(__file__).resolve().parents[1] / "brain.py"
-DATE = "2026-10-08"
+DATE = "2026-12-10"
+VALID = "2027-03-31"
+EXPIRED = "2026-11-14"
 WORDS = "買進 賣出 推薦 建議 加碼 減碼 目標價 進場 出場 停損 停利".split()
 
 
@@ -46,7 +48,9 @@ class IngestMapTests(unittest.TestCase):
                          "card_sha256": self.digest, "missing_datasets": ["price"], "exit_code": 3}]}
         self.manifest_sha = save(self.manifest_path, self.manifest)
         self.direction = {"id": 7, "representative": {"code": "0001"}, "members": ["0002"],
-                          "factors": {k: {"level": 1, "reason": "合成"} for k in "漲缺財轉"},
+                          "factors": {k: {"level": 1, "reason": "合成", "validUntil": VALID}
+                                      for k in "漲缺財轉"},
+                          "valuation": {"method": "pe", "validUntil": VALID},
                           "evidence": {"code": "0001", "horizon": "swing", "cardSha256": self.digest,
                                        "missingDatasets": ["price"]}}
         self.bundle = {"schema": "imap.judgment/v3", "bundleId": "sample",
@@ -55,7 +59,7 @@ class IngestMapTests(unittest.TestCase):
                        "directions": [self.direction]}
         self.write_signed()
 
-    def write_signed(self, decided="2026-10-09"):
+    def write_signed(self, decided="2026-12-11"):
         digest = save(self.judgment, self.bundle)
         save(self.approval, {"schema": "imap.approval/v1", "status": "adopted",
                              "bundleSha256": digest, "decidedAt": decided})
@@ -79,6 +83,101 @@ class IngestMapTests(unittest.TestCase):
         self.assertEqual(status, 3, output)
         self.assertIn(expected, output)
         self.assertFalse((self.ledger / "claims.jsonl").exists())
+
+    def twenty_directions(self, expired):
+        directions = []
+        for ident in range(1, 21):
+            direction = copy.deepcopy(self.direction)
+            direction["id"] = ident
+            if ident <= expired:
+                for cell in [*direction["factors"].values(), direction["valuation"]]:
+                    cell["validUntil"] = EXPIRED
+            directions.append(direction)
+        self.bundle["directions"] = directions
+        self.write_signed()
+
+    def test_seventeen_expired_directions_preserve_entire_ledger(self):
+        self.direction["id"] = 21
+        self.write_signed()
+        self.assertEqual(self.cli()[0], 0)
+
+        def snapshot():
+            return {p.relative_to(self.ledger): p.read_bytes()
+                    for p in self.ledger.rglob("*") if p.is_file()}
+
+        before = snapshot()
+        self.twenty_directions(expired=17)
+        status, output = self.cli()
+        self.assertEqual(status, 3, output)
+        result = json.loads(output)
+        self.assertEqual(result["added"], 0)
+        self.assertCountEqual(result["issues"], [
+            {"direction_id": ident, "reason": "valid_until_before_as_of", "cell": name,
+             "valid_until": EXPIRED}
+            for ident in range(1, 18) for name in (*"漲缺財轉", "valuation")])
+        self.assertEqual(snapshot(), before)
+
+    def test_twenty_valid_directions_write_only_factor_claims(self):
+        self.twenty_directions(expired=0)
+        status, output = self.cli()
+        self.assertEqual(status, 0, output)
+        self.assertEqual(json.loads(output), {"added": 80, "issues": []})
+        self.assertCountEqual([row["source_ref"]["key"] for row in self.rows()],
+                              [f"{i}/{k}" for i in range(1, 21) for k in "漲缺財轉"])
+
+    def test_staging_accepts_as_of_day_and_ignores_catalyst(self):
+        self.ledger.mkdir(mode=0o700)
+        (self.ledger / ".staging").touch()
+        self.direction["catalyst"] = {"validUntil": EXPIRED}
+        self.direction["valuation"]["validUntil"] = DATE
+        self.direction["factors"]["漲"]["validUntil"] = DATE
+        self.write_signed()
+        status, output = self.cli("--allow-dry-run", approved=False)
+        self.assertEqual(status, 0, output)
+        self.assertEqual(json.loads(output), {"added": 4, "issues": []})
+        self.direction["valuation"]["validUntil"] = EXPIRED
+        self.write_signed()
+        status, output = self.cli("--allow-dry-run", approved=False)
+        self.assertEqual(status, 3, output)
+        self.assertEqual(json.loads(output), {"added": 0, "issues": [
+            {"direction_id": 7, "reason": "valid_until_before_as_of",
+             "cell": "valuation", "valid_until": EXPIRED}]})
+        self.assertEqual(len(self.rows()), 4)
+
+    def assert_invalid_cell(self, name, reason, day, *extra):
+        status, output = self.cli(*extra)
+        self.assertEqual(status, 3, output)
+        self.assertEqual(json.loads(output), {"added": 0, "issues": [
+            {"direction_id": 7, "reason": reason, "cell": name, "valid_until": day}]})
+        self.assertFalse(self.ledger.exists())
+
+    def test_single_expired_factor_or_valuation(self):
+        for name, cell in (("財", self.direction["factors"]["財"]), ("valuation", self.direction["valuation"])):
+            with self.subTest(name=name):
+                cell["validUntil"] = EXPIRED
+                self.write_signed()
+                self.assert_invalid_cell(name, "valid_until_before_as_of", EXPIRED)
+                cell["validUntil"] = VALID
+
+    def test_missing_or_malformed_valid_until_never_echoes_input(self):
+        for value in (None, 20270331, "20270331", "2027-02-29", "2027-3-1", str(self.root), "原文"):
+            with self.subTest(value=value):
+                self.direction["factors"]["轉"]["validUntil"] = value
+                self.write_signed()
+                self.assert_invalid_cell("轉", "valid_until_missing", None)
+        self.direction["factors"]["轉"]["validUntil"] = VALID
+        del self.direction["valuation"]["validUntil"]
+        self.write_signed()
+        self.assert_invalid_cell("valuation", "valid_until_missing", None)
+
+    def test_valid_until_includes_taipei_approval_day(self):
+        self.direction["factors"]["缺"]["validUntil"] = "2026-12-11"
+        self.write_signed("2026-12-11T16:00:00Z")
+        self.assert_invalid_cell("缺", "valid_until_before_approval", "2026-12-11")
+        self.write_signed("2026-12-11T15:59:59Z")
+        status, output = self.cli()
+        self.assertEqual(status, 0, output)
+        self.assertEqual(json.loads(output), {"added": 4, "issues": []})
 
     def test_approved_partial_card_four_claims_and_replay(self):
         status, output = self.cli()
@@ -213,7 +312,7 @@ class IngestMapTests(unittest.TestCase):
         self.assertEqual(set(receipts.iterdir()), before)
 
     def test_list_binding_and_raw_byte_hash(self):
-        for field, value in (("asOf", "2026-10-07"), ("toolCommit", "b" * 40), ("schema", "other")):
+        for field, value in (("asOf", "2026-12-09"), ("toolCommit", "b" * 40), ("schema", "other")):
             old = self.bundle["evidenceList"][field]
             self.bundle["evidenceList"][field] = value
             self.write_signed()
@@ -234,7 +333,7 @@ class IngestMapTests(unittest.TestCase):
         self.rejected("approval")
 
     def test_as_of_after_writing(self):
-        self.write_signed("2026-10-07")
+        self.write_signed("2026-12-09")
         self.rejected("as_of_after_written_at")
 
     def test_unsigned_requires_both_marker_and_permission(self):
@@ -262,7 +361,7 @@ class IngestMapTests(unittest.TestCase):
         self.assertEqual(self.cli()[0], 0)
 
     def test_unverified_time_and_non_date_as_of(self):
-        self.rejected("written_at", "--written-at", "2026-10-12")
+        self.rejected("written_at", "--written-at", "2026-12-12")
         self.manifest["as_of"] = DATE + "T18:00+08:00"
         self.bundle["evidenceList"].update(asOf=self.manifest["as_of"],
                                            sha256=save(self.manifest_path, self.manifest))
@@ -280,8 +379,8 @@ class IngestMapTests(unittest.TestCase):
         repo = self.root / "repo"
         subprocess.run(["git", "init", "-q", str(repo)], check=True)
         def git(*argv):
-            env = {**os.environ, "GIT_AUTHOR_DATE": "2026-10-10T12:00:00+08:00",
-                   "GIT_COMMITTER_DATE": "2026-10-10T12:00:00+08:00"}
+            env = {**os.environ, "GIT_AUTHOR_DATE": "2026-12-12T12:00:00+08:00",
+                   "GIT_COMMITTER_DATE": "2026-12-12T12:00:00+08:00"}
             return subprocess.check_output(["git", "-C", str(repo), *argv], text=True, env=env).strip()
         copy_path = repo / "judgment" / self.judgment.name
         copy_path.parent.mkdir()
@@ -297,6 +396,14 @@ class IngestMapTests(unittest.TestCase):
         git("remote", "add", "origin", "https://example.invalid/private/jcv-courses.git")
         self.rejected("source_ref", *args)
         git("remote", "set-url", "origin", "https://github.com/qw2811569/jcv-courses.git")
+        self.write_signed("2027-04-01")
+        status, output = self.cli(*args)
+        self.assertEqual(status, 3, output)
+        self.assertEqual(json.loads(output)["issues"], [
+            {"direction_id": 7, "reason": "valid_until_before_approval", "cell": name,
+             "valid_until": VALID} for name in (*"漲缺財轉", "valuation")])
+        self.assertFalse(self.ledger.exists())
+        self.write_signed()
         status, output = self.cli(*args)
         self.assertEqual(status, 0, output)
         self.assertEqual(self.rows()[0]["source_ref"]["git_object"]["commit"], head)
