@@ -170,6 +170,8 @@ def effective_settlements(rows, validate):
 def current_settlements(rows):
     current = {}
     for row in rows:
+        if row["origin"] == "owner_ruled":
+            continue
         key = (row["ep"], row["call_id"])
         if key not in current or row["origin"] == "computed":
             current[key] = row
@@ -243,7 +245,9 @@ def audit(records, previous):
             issues.append("protected item cannot count as unseen")
         if strategy_id not in strategies:
             issues.append(f"missing strategy {strategy_id}")
-        if version is not None and key not in versions and not release_version_matches(row):
+        # Owner versions are bound to their result SHA by settlement_errors.
+        if (row["origin"] != "owner_ruled" and version is not None
+                and key not in versions and not release_version_matches(row)):
             issues.append(f"missing strategy version {key}")
         if row["origin"] == "imported" and row.get("population", "official") != strategies.get(
             strategy_id, {}

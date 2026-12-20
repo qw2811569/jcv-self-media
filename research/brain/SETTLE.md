@@ -24,6 +24,12 @@
 
 本地價格檔有 `series` 陣列，每筆含 `kind`、`code`、`source` 和按日期索引的 `rows`。種類為 `adjusted`、`raw`、`index_total`、`index_price` 或 `flows`。價格列用 `open`、`close`，法人列用 `foreign_lots`、`trust_lots`。
 
+## 本人裁定
+
+沿用 `claim`，在 `podcast.owner_ruled` 下放 `published_calls` 和 `result`，各用 `{file, ref}` 指向點名檔和本人裁定結果檔。兩筆 `runtime_copy` 都要帶 `sha256`、`path`、`mtime`。省略 `forecast_contracts`、`strategy` 和 `sources`。程式核對兩檔、計分席次和結案狀態，直接記錄判定、價格、報酬、超額和基準，不查價。大中記 `hit` 並標 `big`，中、失準、平手依序記 `hit`、`miss`、`void`。
+
+帳列的 `origin`、`population` 都是 `owner_ruled`，不列入正式模型成績。版號為「EP<集> owner-ruled <結果檔 SHA-256 前 12 碼>」。收據保留兩檔指紋、`owner_ruling_id` 和 `recorded_evidence`。
+
 ## 收據與開獎帳
 
 觀察窗到期前只記 `pending` 收據。缺價時記 `unknown`，包括 FinMind 台北週日 00:00–07:00 維護。確定的結算才加到 `settlements.jsonl`，收據含這次使用的策略版號、程式提交、價格來源、日期和資料指紋。帳列以 `EP<集>-<call_id>-c1` 起算，重算有變動才加新列，並以 `supersedes` 指向上一版。試算與舊帳重播使用 `--receipt-only`。

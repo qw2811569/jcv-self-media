@@ -114,6 +114,8 @@ def score(row, observations, protected):
         raise GateError("observation period has not ended")
     actual = {}
     for result in observations:
+        if result.get("population") == "owner_ruled" or result.get("origin") == "owner_ruled":
+            continue
         key = (result["start"], result["arm"], *validate_case(result, protected))
         if key in actual:
             raise GateError("duplicate observed seat")

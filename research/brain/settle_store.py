@@ -102,10 +102,13 @@ class PrivateStore:
         if previous and not previous.endswith(b"\n"):
             raise ValueError("incomplete_settlement_ledger")
         rows = [json.loads(line) for line in previous.splitlines()]
-        revisions = [old for old in rows if old["origin"] == "computed"
+        revisions = [old for old in rows if old["origin"] in ("computed", "owner_ruled")
                      and (old["ep"], old["call_id"]) == (row["ep"], row["call_id"])]
         base = f"{row['ep']}-{row['call_id']}"
         for index, old in enumerate(revisions, 1):
+            if old["origin"] != row["origin"] or (
+                    row["origin"] == "owner_ruled" and old["stock_code"] != row["stock_code"]):
+                raise SettlementValidationError(["settlement_revision_identity_mismatch"])
             parent = f"{base}-c{index - 1}" if index > 1 else None
             if old["settlement_id"] != f"{base}-c{index}" or old.get("supersedes") != parent:
                 raise ValueError("invalid_computed_revision_chain")
