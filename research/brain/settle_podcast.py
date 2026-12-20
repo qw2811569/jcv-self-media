@@ -5,6 +5,44 @@ import json
 from pathlib import Path
 
 from settle_profiles import compile_profile
+from settlement_validation import SettlementValidationError
+
+
+def is_owner_ruled(item):
+    return isinstance(item, dict) and isinstance(item.get("podcast"), dict) and "owner_ruled" in item["podcast"]
+
+
+def recorded_call(claim, roster, result):
+    """Check both documents independently before selecting the recorded verdict."""
+    for document in (roster, result):
+        for key, expected in (("episode", claim["ep"]), ("source", "owner-ruled-card"),
+                              ("verdict_source", "recorded")):
+            if document.get(key) != expected:
+                raise SettlementValidationError(["owner_ruled_" + key])
+        if document.get("excluded_from_formal_model_alpha") is not True:
+            raise SettlementValidationError(["owner_ruled_excluded_from_formal_model_alpha"])
+
+    def unique(entries, code):
+        matches = [entry for entry in entries if entry.get("call_id") == claim["call_id"]]
+        if len(matches) != 1:
+            raise SettlementValidationError([code])
+        return matches[0]
+
+    call = unique(roster.get("calls", []), "owner_ruled_call")
+    if call.get("scored") is not True:
+        raise SettlementValidationError(["owner_ruled_scored"])
+    if call.get("code") != claim["stock_code"]:
+        raise SettlementValidationError(["owner_ruled_code"])
+    entry = unique(result.get("items", []), "owner_ruled_item")
+    if entry.get("stock") != claim["stock_code"]:
+        raise SettlementValidationError(["owner_ruled_stock"])
+    if entry.get("case_status") != "closed":
+        raise SettlementValidationError(["owner_ruled_case_status"])
+    verdicts = {"大中": "hit", "中": "hit", "失準": "miss", "平手": "void"}
+    label = entry.get("verdict")
+    if not isinstance(label, str) or label not in verdicts:
+        raise SettlementValidationError(["owner_ruled_verdict"])
+    return entry, verdicts[label], label == "大中"
 
 
 def build_request(item, roster, roster_ref, forecast=None, forecast_ref=None, window_evidence=None):
@@ -55,7 +93,7 @@ class FileRequest(dict):
 def from_files(item):
     """Resolve optional CLI file references before settlement."""
     podcast = item.get("podcast")
-    if podcast is None:
+    if podcast is None or is_owner_ruled(item):
         return item
     roster, roster_ref = read_document(podcast["published_calls"])
     forecast, forecast_ref = (None, None)

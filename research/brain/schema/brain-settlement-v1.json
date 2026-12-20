@@ -35,8 +35,11 @@
     "excess_pp": {"type": ["number", "null"]},
     "verdict": {"enum": ["hit", "miss", "void", "unknown"]},
     "big": {"type": "boolean"},
-    "origin": {"enum": ["imported", "computed"]},
-    "population": {"enum": ["official", "shadow"]},
+    "origin": {"enum": ["imported", "computed", "owner_ruled"]},
+    "population": {"enum": ["official", "shadow", "owner_ruled"]},
+    "excluded_from_formal_model_alpha": {"type": "boolean"},
+    "return_pct": {"type": ["number", "null"]},
+    "benchmark": {"type": "string", "minLength": 1},
     "rule_ref": {
       "anyOf": [
         {"type": ["string", "null"], "minLength": 1},

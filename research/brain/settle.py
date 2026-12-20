@@ -11,7 +11,7 @@ import subprocess
 import sys
 
 from settle_prices import LocalPrices, PaidPrices, RelayError, Unavailable
-from settle_podcast import FileRequest, from_files, read_document
+from settle_podcast import FileRequest, from_files, is_owner_ruled, read_document, recorded_call
 from settle_release import program_default
 from settle_rules import evaluate, number, validate_rule
 from settle_store import PrivateStore
@@ -266,6 +266,61 @@ def end_calendar_conflicts(calendar, window, episode):
     return []
 
 
+def owner_document(spec, role, episode):
+    ref = {"kind": "runtime_copy", **spec["ref"]}
+    try:
+        if ref["kind"] != "runtime_copy":
+            raise ValueError()
+        validate_source_ref(ref)
+    except ValueError:
+        raise SettlementValidationError(["invalid_runtime_copy_ref"]) from None
+    try:
+        document, _ = read_document(spec)
+    except (json.JSONDecodeError, UnicodeDecodeError):
+        raise SettlementValidationError(["owner_ruled_invalid_document"]) from None
+    except ValueError:
+        raise SettlementValidationError(["podcast_source_hash_mismatch"]) from None
+    evidence = {key: ref[key] for key in ("kind", "path", "mtime", "sha256")}
+    return document, dict(evidence, role=role, episode=episode)
+
+
+def owner_receipt(claim, files, current, program, pending):
+    ep = claim["ep"]
+    roster, calls_ref = owner_document(files["published_calls"], "published_calls", ep)
+    wrapper, result_ref = owner_document(files["result"], "owner_ruled_result", ep)
+    result = wrapper["result"]
+    entry, verdict, big = recorded_call(claim, roster, result)
+    refs = [calls_ref, result_ref]
+    version = f"{ep} owner-ruled {result_ref['sha256'][:12]}"
+    window = claim["window"]
+    if "window" in roster and any(roster["window"].get(k) != window[k] for k in ("start", "end")):
+        raise SettlementValidationError(["owner_ruled_window_mismatch"])
+    price_window = result.get("price_window", window)
+    ruling = result["owner_ruling_id"]
+    evidence = result["recorded_evidence"]
+    if not ruling or roster.get("owner_ruling_id", ruling) != ruling or not isinstance(evidence, dict) or not evidence:
+        raise SettlementValidationError(["owner_ruled_invalid_evidence"])
+    prices = {"base": {"value": entry["price_start"], "date": price_window["start"], "source": result_ref},
+              "end": {"value": entry["price_end"], "date": price_window["end"], "source": result_ref},
+              "benchmark_base": None, "benchmark_end": None}
+    identity_fields = {k: claim[k] for k in ("ep", "call_id", "stock_code", "strategy_id",
+                                             "direction", "published_at", "window")}
+    sha = fingerprint({"claim": identity_fields, "source_refs": refs})
+    row = {"schema": "brain-settlement/v1", "settlement_id": f"{ep}-{claim['call_id']}-c1",
+           **identity_fields, "strategy_version": version, "rule_ref": f"{claim['strategy_id']}@{version}",
+           "origin": "owner_ruled", "population": "owner_ruled", "excluded_from_formal_model_alpha": True,
+           "verdict": verdict, "big": big, "prices": prices, "benchmark": result["benchmark"],
+           "return_pct": entry["return_pct"], "excess_pp": entry["excess_pp"],
+           "inputs": {"source_refs": refs}, "inputs_sha256": sha, "program": program}
+    if claim.get("supersedes") is not None:
+        row["supersedes"] = identity(claim["supersedes"])
+    return {"schema": "brain-settlement-receipt/v1", "date": current.date().isoformat(),
+            "status": "pending" if pending else verdict, "reason": "observation_window_open" if pending else "owner_ruled",
+            "program": program, "inputs_sha256": sha, "settlement": None if pending else row,
+            "source_refs": refs, "owner_ruling_id": ruling, "recorded_evidence": evidence,
+            "conflicts": [], "missing": [], "market_evidence": []}
+
+
 def settle(item, prices_source, as_of, program):
     """Return a deterministic receipt. The caller decides where to persist it."""
     if as_of.tzinfo is None or not COMMIT.fullmatch(program):
@@ -301,6 +356,14 @@ def settle(item, prices_source, as_of, program):
         if proof["kind"] == "rss":
             raise ValueError("missing_call_publication_proof")
         parse_as_of(publication["value"])
+    pending = current < datetime.combine(date.fromisoformat(window["end"]), time(13, 30), TAIPEI)
+    if is_owner_ruled(item):
+        try:
+            return owner_receipt(claim, item["podcast"]["owner_ruled"], current, program, pending)
+        except SettlementValidationError:
+            raise
+        except (KeyError, TypeError, AttributeError, ValueError, OSError):
+            raise SettlementValidationError(["owner_ruled_invalid_document"]) from None
     refs = [validate_source_ref(source["ref"]) for source in item["sources"]]
     refs.extend(validate_source_ref(ref) for ref in item.get("source_refs", []))
     release = ep_number(ep) >= 64
@@ -339,7 +402,6 @@ def settle(item, prices_source, as_of, program):
     market = Market(prices_source)
     prices = dict.fromkeys(("base", "end", "benchmark_base", "benchmark_end"))
     excess = None
-    pending = current < datetime.combine(date.fromisoformat(window["end"]), time(13, 30), TAIPEI)
     if pending:
         reason, row = "observation_window_open", None
     else:
@@ -443,12 +505,14 @@ def main():
             items = [items]
         if not isinstance(items, list) or not items:
             raise ValueError("missing_settlement_requests")
-        source = LocalPrices(json.loads(args.price_file.read_bytes())) if args.price_file else PaidPrices(args.finmind_env_file)
+        source = None
+        if not all(is_owner_ruled(item) for item in items):
+            source = LocalPrices(json.loads(args.price_file.read_bytes())) if args.price_file else PaidPrices(args.finmind_env_file)
         counts = {}
         failures = []
         for index, item in enumerate(items, 1):
             try:
-                if "strategy" not in item and ep_number(item["claim"]["ep"]) < 64:
+                if not is_owner_ruled(item) and "strategy" not in item and ep_number(item["claim"]["ep"]) < 64:
                     strategy_id = identity(item["claim"]["strategy_id"])
                     item["strategy"] = json.loads((store.root / "strategies" / (strategy_id + ".json")).read_bytes())
                 receipt = settle(from_files(item), source, as_of, program)

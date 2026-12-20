@@ -52,12 +52,32 @@ def informative_candidate(row):
             and row["published_at"]["proof"] and row["published_at"]["value"])
 
 
+def owner_errors(row):
+    if row["origin"] != "owner_ruled":
+        return ["owner_ruled_origin_mismatch"] if row.get("population") == "owner_ruled" else []
+    errors = []
+    if row.get("population") != "owner_ruled" or row.get("excluded_from_formal_model_alpha") is not True:
+        errors.append("owner_ruled_exclusion_required")
+    refs = row.get("inputs", {}).get("source_refs", [])
+    roles = {ref.get("role"): ref for ref in refs if ref.get("kind") == "runtime_copy"
+             and ref.get("episode") == row["ep"] and ref.get("mtime") and isinstance(ref.get("role"), str)}
+    if len(refs) != 2 or roles.keys() != {"published_calls", "owner_ruled_result"}:
+        errors.append("owner_ruled_refs_invalid")
+    elif row["strategy_version"] != f"{row['ep']} owner-ruled {roles['owner_ruled_result']['sha256'][:12]}":
+        errors.append("owner_ruled_version_mismatch")
+    if (row["verdict"] == "unknown" or "return_pct" not in row or "benchmark" not in row
+            or not row["prices"] or not row["prices"]["base"] or not row["prices"]["end"]):
+        errors.append("owner_ruled_result_invalid")
+    return errors
+
+
 def settlement_errors(row):
     spec = settlement_schema()
     errors = [f"settlement_schema_invalid: {issue}" for issue in schema_errors(row, spec, spec, "settlement")]
     if errors:
         return errors
     errors.extend(revision_errors(row))
+    errors.extend(owner_errors(row))
     errors.extend(publication_errors(row["published_at"]))
     version = row["strategy_version"]
     ref = row["rule_ref"]

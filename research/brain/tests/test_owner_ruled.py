@@ -125,6 +125,25 @@ class OwnerRuledTests(unittest.TestCase):
         self.assertIn("owner_ruled_verdict", json.loads(proc.stdout)["failures"][0]["codes"])
         self.assertFalse(self.ledger.exists())
 
+    def test_open_window_and_duplicate_ids_never_append(self):
+        receipt = settle(from_files(self.request()), None, AFTER.replace(day=4), PROGRAM)
+        self.assertEqual(receipt["status"], "pending")
+        self.assertIsNone(receipt["settlement"])
+        for rows, reason in ((self.roster["calls"], "owner_ruled_call"), (self.result["items"], "owner_ruled_item")):
+            rows.append(rows[0])
+            with self.assertRaisesRegex(ValueError, reason):
+                self.write(self.request())
+            rows.pop()
+        self.assertFalse(self.ledger.exists())
+
+    def test_c_series_cannot_change_origin_or_stock(self):
+        receipt = self.write(self.request())
+        first = receipt["settlement"]
+        for change in ({"origin": "computed"}, {"stock_code": "0099"}):
+            with self.assertRaisesRegex(ValueError, "settlement_revision_identity_mismatch"):
+                PrivateStore(self.root).write({**receipt, "settlement": {**first, **change}}, json_bytes, append=True)
+        self.assertEqual(self.ledger.read_bytes(), json_bytes(first))
+
     def test_replay_correction_and_mixed_ledger_check(self):
         first = self.write(self.request())["settlement"]
         self.write(self.request())
