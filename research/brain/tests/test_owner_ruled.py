@@ -11,7 +11,7 @@ import unittest
 from test_settle import AFTER, PROGRAM, from_files, json_bytes, settle
 from hypotheses import GateError, inventory
 from hypothesis_scoring import SCORING, TURNOVER, score
-from settlement_validation import settlement_errors
+from settlement_validation import SettlementValidationError, owner_errors, settlement_errors
 from settle_store import PrivateStore
 from storage import fingerprint
 
@@ -80,6 +80,44 @@ class OwnerRuledTests(unittest.TestCase):
                 self.assertEqual([r["episode"] for r in receipt["source_refs"]], ["EP901", "EP901"])
                 self.assertEqual({r["sha256"] for r in receipt["source_refs"]},
                                  {v["ref"]["sha256"] for v in files.values()})
+
+    def test_reveal_card_grade_in_row_and_evidence(self):
+        for i, grade in enumerate(("inferred", "confirmed")):
+            with self.subTest(grade=grade):
+                evidence = {**EVIDENCE, "reveal_card_grade": grade}
+                self.result["recorded_evidence"] = evidence
+                receipt = self.write(self.request(i))
+                self.assertEqual(receipt["recorded_evidence"], evidence)
+                self.assertEqual(receipt["settlement"].get("reveal_card_grade"), grade)
+
+    def test_legacy_row_bytes_without_reveal_card_grade(self):
+        row = self.write(self.request())["settlement"]
+        self.assertNotIn("reveal_card_grade", row)
+        # SHA-256 of the complete JSONL line for this fixed request at 1ae48a1.
+        self.assertEqual(hashlib.sha256(self.ledger.read_bytes()).hexdigest(),
+                         "e5c0448c893056cfe1aab0b0933406552a2c757385036ffab17576e03dc247e1")
+
+    def test_invalid_reveal_card_grade_never_appends(self):
+        self.write(self.request())
+        before = self.ledger.read_bytes()
+        for grade in ("unknown", "", None, 1, False, [], {}):
+            with self.subTest(grade=grade):
+                self.result["recorded_evidence"] = {**EVIDENCE, "reveal_card_grade": grade}
+                with self.assertRaises(SettlementValidationError) as caught:
+                    self.write(self.request(1))
+                self.assertEqual(caught.exception.codes, ["owner_ruled_invalid_card_grade"])
+                self.assertEqual(self.ledger.read_bytes(), before)
+
+    def test_reveal_card_grade_validation_on_existing_rows(self):
+        row = self.write(self.request())["settlement"]
+        for grade in ("unknown", None, []):
+            with self.subTest(grade=grade):
+                invalid = {**row, "reveal_card_grade": grade}
+                self.assertIn("owner_ruled_invalid_card_grade", owner_errors(invalid))
+                self.assertIn("settlement_schema_invalid", settlement_errors(invalid)[0])
+        computed = {**row, "origin": "computed", "population": "official"}
+        self.assertEqual(settlement_errors(computed), [])
+        self.assertIn("owner_ruled_origin_mismatch", settlement_errors({**computed, "reveal_card_grade": "confirmed"}))
 
     def test_reject_missing_or_mismatched_episodes_before_writing(self):
         for doc, field, reason in [
@@ -182,8 +220,10 @@ class OwnerRuledTests(unittest.TestCase):
     def test_replay_correction_and_mixed_ledger_check(self):
         first = self.write(self.request())["settlement"]
         self.write(self.request())
+        self.result["recorded_evidence"] = {**EVIDENCE, "reveal_card_grade": "inferred"}
         self.result["items"][0]["verdict"] = "失準"
         second = self.write(self.request())["settlement"]
+        self.assertEqual(second.get("reveal_card_grade"), "inferred")
         self.write(self.request())
         self.assertEqual(first["settlement_id"], "EP901-seat-0-c1")
         self.assertEqual(second["settlement_id"], "EP901-seat-0-c2")
@@ -207,10 +247,17 @@ class OwnerRuledTests(unittest.TestCase):
                     "inputs_sha256": "0" * 64, "program": PROGRAM}
         with self.ledger.open("ab") as stream:
             stream.write(json_bytes(imported))
-        proc = subprocess.run([sys.executable, str(BRAIN / "brain.py"), "check", "--data-dir", str(self.root)],
-                              capture_output=True, text=True)
+        check = [sys.executable, str(BRAIN / "brain.py"), "check", "--data-dir", str(self.root)]
+        proc = subprocess.run(check, capture_output=True, text=True)
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         self.assertIn("superseded=1", proc.stdout)
+        with self.ledger.open("ab") as stream:
+            stream.write(json_bytes({**imported, "settlement_id": "EP1-extra", "call_id": "extra",
+                                     "reveal_card_grade": "inferred"}))
+        proc = subprocess.run(check, capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 1, proc.stdout + proc.stderr)
+        report = json.loads((self.root / "receipts" / proc.stderr.split("receipt: ")[-1].strip()).read_bytes())
+        self.assertIn("owner_ruled_origin_mismatch", " ".join(report["errors"]))
 
     def test_owner_ruling_cannot_supply_an_official_difference(self):
         row = self.write(self.request())["settlement"]
