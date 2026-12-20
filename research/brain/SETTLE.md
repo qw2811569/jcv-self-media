@@ -32,6 +32,7 @@
 結果檔的 `items[].stock` 必須與點名檔同一 `call_id` 的 `name` 和 `code` 完全相符，兩者以一個半形空格分隔，缺名稱或格式不符就拒寫。
 
 帳列的 `origin`、`population` 都是 `owner_ruled`，不列入正式模型成績。版號為「EP<集> owner-ruled <結果檔 SHA-256 前 12 碼>」。收據保留兩檔指紋、`owner_ruling_id` 和 `recorded_evidence`。
+開獎卡版本由已發布的內文推定時，結算列會標示 `reveal_card_grade: "inferred"`。
 
 ## 收據與開獎帳
 
