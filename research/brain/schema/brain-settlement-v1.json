@@ -38,6 +38,7 @@
     "origin": {"enum": ["imported", "computed", "owner_ruled"]},
     "population": {"enum": ["official", "shadow", "owner_ruled"]},
     "excluded_from_formal_model_alpha": {"type": "boolean"},
+    "reveal_card_grade": {"enum": ["confirmed", "inferred"]},
     "return_pct": {"type": ["number", "null"]},
     "benchmark": {"type": "string", "minLength": 1},
     "rule_ref": {

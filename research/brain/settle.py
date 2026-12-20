@@ -15,7 +15,7 @@ from settle_podcast import FileRequest, from_files, is_owner_ruled, read_documen
 from settle_release import program_default
 from settle_rules import evaluate, number, validate_rule
 from settle_store import PrivateStore
-from settlement_validation import SettlementValidationError, publication_errors
+from settlement_validation import REVEAL_CARD_GRADES, SettlementValidationError, publication_errors
 
 
 SOURCES = ("strategies.jsonl", "strategies.md", "forecast-contracts.json")
@@ -312,6 +312,11 @@ def owner_receipt(claim, files, current, program, pending):
            "verdict": verdict, "big": big, "prices": prices, "benchmark": result["benchmark"],
            "return_pct": entry["return_pct"], "excess_pp": entry["excess_pp"],
            "inputs": {"source_refs": refs}, "inputs_sha256": sha, "program": program}
+    if "reveal_card_grade" in evidence:
+        grade = evidence["reveal_card_grade"]
+        if grade not in REVEAL_CARD_GRADES:
+            raise SettlementValidationError(["owner_ruled_invalid_card_grade"])
+        row["reveal_card_grade"] = grade
     if claim.get("supersedes") is not None:
         row["supersedes"] = identity(claim["supersedes"])
     return {"schema": "brain-settlement-receipt/v1", "date": current.date().isoformat(),

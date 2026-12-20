@@ -7,6 +7,9 @@ from functools import lru_cache
 from storage import SCHEMA_DIR, parse_json, schema_errors
 
 
+REVEAL_CARD_GRADES = ("confirmed", "inferred")
+
+
 class SettlementValidationError(ValueError):
     def __init__(self, issues):
         self.codes = list(dict.fromkeys(issue.partition(":")[0] for issue in issues))
@@ -54,8 +57,12 @@ def informative_candidate(row):
 
 def owner_errors(row):
     if row["origin"] != "owner_ruled":
-        return ["owner_ruled_origin_mismatch"] if row.get("population") == "owner_ruled" else []
+        if row.get("population") == "owner_ruled" or "reveal_card_grade" in row:
+            return ["owner_ruled_origin_mismatch"]
+        return []
     errors = []
+    if "reveal_card_grade" in row and row["reveal_card_grade"] not in REVEAL_CARD_GRADES:
+        errors.append("owner_ruled_invalid_card_grade")
     if row.get("population") != "owner_ruled" or row.get("excluded_from_formal_model_alpha") is not True:
         errors.append("owner_ruled_exclusion_required")
     refs = row.get("inputs", {}).get("source_refs", [])
