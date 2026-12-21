@@ -50,6 +50,62 @@
 
 `superseded` 計算有效更正取代的開獎列數。每個策略的 `reconciliation.actual` 與 `effective` 都是有效計數。Step1 的有效計數採更正後的匯入列，`frozen_step1` 則保留原始匯入列與 Step1 凍結數字的核對。收據的完整性指紋仍包含歷次帳列。
 
+## 每日結算 settle-daily
+
+```sh
+python3 -I -B research/brain/brain.py settle-daily \
+  --data-dir "$DATA" --podcast-root "$PODCAST" --work-dir "$WORK" \
+  --quadrant-map "$PRIVATE_MAP" \
+  --status-file "$STATUS" --alert-file "$ALERTS" --min-free-gib 13
+```
+
+每次只處理一集本人裁定。先檢查正式資料目錄所在磁碟的可用空間，預設至少 13 GiB。
+從 Podcast 根目錄按集數由小到大找同時有 `published-calls.json` 和 `owner-ruled-result.json` 的子目錄。
+結果檔的 SHA-256 只要出現在任一開獎列的 `inputs.source_refs` 就跳過該集。
+只取 `scored: true`，支援第 2、3、4 象限。碰到其他象限就整集停下，回報 `unmapped_quadrant`，不自動略過該筆或改結下一集。
+
+`--quadrant-map` 必填，指向 Git 外的私有 JSON。以下是合成範例。
+
+```json
+{
+  "2": {"strategy_id": "synthetic-q2", "direction": "no_chase"},
+  "3": {"strategy_id": "synthetic-q3", "direction": "underperform"},
+  "4": {"strategy_id": "synthetic-q4", "direction": "watch"}
+}
+```
+
+對照表只能用上述三種鍵。檔案缺失、空表或格式錯誤回報 `quadrant_map_invalid`。
+計分項目的象限未列在表內回報 `unmapped_quadrant`，點名集數與目錄不符回報 `episode_mismatch`。三者都停在第 0 步。
+
+正式資料與工作目錄都放在 Git 以外，工作目錄放在正式資料目錄外。
+每次在 `--work-dir/<台北日期時間>-epNN/` 保留 `copy/` 和 `backup/` 供人工清理。
+依上面五步執行，兩次結算共用同一份請求、同一個程式版本與同一個時間。
+`--as-of` 可指定帶時區的 ISO 時間，預設取啟動當下。
+第 3 步逐檔比對製作複本前的正式資料、現在的正式資料和備份。任何差異都停在寫入前。
+第 4 步持有帳本鎖，重算的帳本須與通過檢查的複本相同才整批寫入。第 5 步失敗會保留已寫入的列並報出筆數。
+
+在 Git 工作樹沿用 `settle.py` 的提交檢查。無 Git 的版本目錄使用實際路徑
+`<完整提交 SHA>/research/brain/brain.py`，需含 `research/brain/`（含 schema）和 `research/relay/relaylib/`。
+版本取自目錄名，安裝端負責確認內容與該提交一致。
+
+狀態檔與告警檔用不同路徑，放在資料與 Podcast 目錄外。`--status-file` 每次覆寫 JSON，
+含 `schema`（`brain-settle-daily/v1`）、`ran_at`、`as_of`、`program`、`result`、`episode`、
+`rows_added`、`failed_step`、`error_code`。尚未取得的值為 `null`。磁碟、選集與產請求等前置失敗記第 0 步，其餘沿用上面第 1 到 5 步。
+
+| result | 結束碼 | `--alert-file` |
+|---|---|---|
+| `ok` | 0 | 追加一行成功通知 |
+| `nothing_new` | 0 | 不寫入 |
+| `skipped_low_disk` | 3 | 追加一行，第 0 步、`low_disk` |
+| `failed` | 1 | 追加一行，列出步驟、代碼和已寫筆數 |
+
+告警用台北時間，尚未選集時填「未選集」。狀態檔寫入失敗仍會嘗試告警，代碼為 `status_write_failed`，請勿沿用舊狀態。
+
+```text
+- YYYY-MM-DD HH:MM｜brain-settle（自動）｜<狀態檔路徑>｜<集數>寫入 N 筆，check ok｜不用回
+- YYYY-MM-DD HH:MM｜brain-settle（自動）｜<狀態檔路徑>｜<集數>在第 N 步停下：<error_code>；正式帳寫入 <筆數>｜要 HA 做：看狀態檔，決定是否人工處理
+```
+
 ## 發行當時的程式與契約
 
 EP64 起請透過 `podcast` 提供具 SHA-256 與原件 mtime 的正式發行副本。結算器核對檔案位元組、集數與計分席次，版本寫為「EP<集> 發行契約 <契約 SHA-256 前 12 碼>」。點名檔另載策略識別碼時會比對；未載時沿用請求的策略歸屬。這一版只用該集契約，可以省略 `strategy`，`sources` 可傳空陣列。沒有契約就保留 `unknown`。
