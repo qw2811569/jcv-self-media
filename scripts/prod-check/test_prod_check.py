@@ -283,12 +283,29 @@ class ProdCheckTest(unittest.TestCase):
                 self.assertEqual(item["expected"] and datetime.fromisoformat(item["expected"]),
                                  NOW - timedelta(hours=36) if status == "stale" else None)
 
+    def test_settle_finishing_during_the_check(self):
+        self.write_settle((NOW + timedelta(minutes=5)).isoformat())
+        self.assertEqual(self.items(0)["daily-settle"]["status"], "ok")
+
+    def test_settle_default_path_matches_the_installed_job(self):
+        with patch.object(check, "report", return_value={}) as report, patch("sys.argv", ["prod_check.py"]), \
+                patch("builtins.print"):
+            check.main()
+        self.assertEqual(report.call_args.args[7],
+                         Path("/Volumes/JCV-Projects/runtime/jcv-self-media/brain-settle/state/status.json"))
+
     def test_settle_untrusted_fields_are_redacted(self):
         for fields in (dict(schema="other"), dict(result="TEST-PRIVATE"), dict(rows_added="TEST-PRIVATE"),
                        dict(result="ok", episode="TEST-PRIVATE"),
                        dict(result="failed", failed_step=0, error_code="TEST-PRIVATE"),
                        dict(result="failed", failed_step=0, error_code=None),
-                       dict(ran_at=(NOW + timedelta(seconds=1)).isoformat())):
+                       dict(result="failed", failed_step=0, error_code="low_disk TEST-PRIVATE"),
+                       dict(result="other", failed_step=0, error_code="low_disk"),
+                       dict(result="failed", failed_step="TEST-PRIVATE", error_code="low_disk"),
+                       dict(result="failed", failed_step=-1, error_code="low_disk"),
+                       dict(result="failed", failed_step=6, error_code="low_disk"),
+                       dict(rows_added=-1), dict(rows_added=1000),
+                       dict(ran_at=(NOW + timedelta(minutes=5, seconds=1)).isoformat())):
             with self.subTest(fields=fields):
                 self.write_settle(**fields)
                 item = self.items(0)["daily-settle"]

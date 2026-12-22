@@ -262,25 +262,28 @@ def daily_settle(path, now):
     if data["schema"] != "brain-settle-daily/v1":
         raise ValueError
     ran = timestamp(data["ran_at"])
-    if ran > now:
+    # The job may finish while this check runs, so a slightly later time is not an error.
+    if ran > now + timedelta(minutes=5):
         raise ValueError
     latest = ran.isoformat(timespec="seconds")
     if ran < now - SETTLE_MAX_AGE:
         return "stale", latest, "超過 36 小時沒有執行"
     result, rows = data["result"], data["rows_added"]
-    if type(rows) is not int:
+    if type(rows) is not int or not 0 <= rows <= 999:
         raise ValueError
     if result == "nothing_new":
         return "ok", latest, "沒有待結算的集數"
     episode = data["episode"] or "未選集"
-    if not re.fullmatch(r"EP[0-9]{1,4}|未選集", episode):
+    if not re.fullmatch(r"EP[0-9]{1,6}|未選集", episode):
         raise ValueError
     if result == "ok":
         return "ok", latest, f"{episode} 寫入 {rows} 筆，檢查通過"
     code = data["error_code"]
-    if result not in {"failed", "skipped_low_disk"} or not re.fullmatch(r"[a-z0-9_]{1,60}", code):
+    step = data["failed_step"]
+    if (result not in {"failed", "skipped_low_disk"} or type(step) is not int or not 0 <= step <= 5
+            or not re.fullmatch(r"[a-z0-9_]{1,60}", code)):
         raise ValueError
-    return "log_error", latest, f"{episode} 停在第 {int(data['failed_step'])} 步：{code}，已寫 {rows} 筆"
+    return "log_error", latest, f"{episode} 停在第 {step} 步：{code}，已寫 {rows} 筆"
 
 
 def item(key, name, inspect, *args, expected=None):
