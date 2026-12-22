@@ -6,6 +6,9 @@ import subprocess
 import sys
 from pathlib import Path
 
+if sys.flags.isolated:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+
 import hypotheses
 from checks import audit
 from import_step1 import build_import, by_key
@@ -127,6 +130,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     actions = parser.add_subparsers(dest="action", required=True)
     check = actions.add_parser("check", help="validate the private data and write a receipt")
+    daily = actions.add_parser("settle-daily", help="settle the oldest outstanding owner ruling")
+    for option in ("--data-dir", "--podcast-root", "--work-dir", "--status-file", "--alert-file", "--quadrant-map"):
+        daily.add_argument(option, type=Path, required=True)
+    daily.add_argument("--min-free-gib", type=float, default=13)
+    daily.add_argument("--as-of", help="ISO timestamp with timezone")
     import_step1 = actions.add_parser("import-step1", help="import the Step1 historical account")
     for action in (check, import_step1):
         action.add_argument("--data-dir", required=True, type=Path)
@@ -156,6 +164,9 @@ def main():
             from ingest_map import run_ingest
         return run_ingest(args)
     try:
+        if args.action == "settle-daily":
+            from settle_daily import run_daily
+            return run_daily(args)
         return run(args)
     except BrainError as exc:
         print(f"{args.action}: {exc}", file=sys.stderr)
