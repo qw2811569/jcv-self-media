@@ -44,6 +44,7 @@ class ProdCheckTest(unittest.TestCase):
         self.log = self.home / "Library/Logs/jcv-live-edit/mcp.err.log"
         self.market = self.home / "market"
         self.drift = self.home / "deploy-drift.json"
+        self.settle = self.home / "settle-status.json"
         self.settlements = self.ledger / "settlements.jsonl"
         self.receipts = self.ledger / "receipts"
         self.price = self.market / "rows/price/TEST-A/2026.jsonl"
@@ -60,11 +61,16 @@ class ProdCheckTest(unittest.TestCase):
 
     def items(self, port=18209):
         report = check.report(self.ledger, self.content, self.adapter, self.log,
-                              port, self.market, self.drift, NOW)
+                              port, self.market, self.drift, self.settle, NOW)
         return {item["id"]: item for item in report["items"]}
 
     def write_drift(self, received_at=NOW.isoformat(), **rk):
         write(self.drift, dict(received_at=received_at, macbook_versions=dict(rk=rk)))
+
+    def write_settle(self, ran_at=NOW.isoformat(), **fields):
+        write(self.settle, {**dict(schema="brain-settle-daily/v1", ran_at=ran_at, as_of=ran_at, program="a" * 40,
+                                   result="nothing_new", episode=None, rows_added=0, failed_step=None,
+                                   error_code=None), **fields})
 
     def live(self):
         with patch.object(check, "listening", return_value=True):
@@ -72,6 +78,7 @@ class ProdCheckTest(unittest.TestCase):
 
     def test_ok_and_latest(self):
         self.write_drift(current=RK_CURRENT)
+        self.write_settle()
         write(self.price.parent.parent / "TEST-B/2025.jsonl", {"date": "2025-12-31"})
         write(self.receipts / "2026-01-11-check-zzz.json",
               dict(action="check", recorded_at="2026-01-11T03:59:00+08:00", ok=False, errors=[]))
@@ -79,7 +86,7 @@ class ProdCheckTest(unittest.TestCase):
         write(self.receipts / "2026-01-11-settle-aaa.json", dict(status="ok"))
         with patch.object(check, "listening", return_value=True):
             items = self.items()
-        self.assertEqual([v["status"] for v in items.values()], ["ok"] * 4)
+        self.assertEqual([v["status"] for v in items.values()], ["ok"] * 5)
         self.assertEqual(items["strategy-ledger"]["latest"], "2026-01-10")
         self.assertEqual(items["selfmedia-live"]["latest"], "2026-01-11")
         self.assertEqual(items["market-data"]["latest"], "2026-01-08")
@@ -97,12 +104,12 @@ class ProdCheckTest(unittest.TestCase):
         self.report.parent.rmdir()
         self.log.unlink()
         self.price.rename(self.price.with_name("notes.jsonl"))
-        self.assertEqual([v["status"] for v in self.items(0).values()], ["empty"] * 4)
+        self.assertEqual([v["status"] for v in self.items(0).values()], ["empty"] * 5)
 
     def test_missing_roots(self):
         self.ledger = self.content = self.market = self.home / "missing"
         items = self.items(0)
-        self.assertEqual([v["status"] for v in items.values()], ["empty"] * 4)
+        self.assertEqual([v["status"] for v in items.values()], ["empty"] * 5)
         self.assertIsNone(items["market-data"]["latest"])
         self.assertEqual(items["rk-macbook"]["detail"], "MacBook 尚未回報")
 
@@ -251,11 +258,48 @@ class ProdCheckTest(unittest.TestCase):
                 conn.settimeout(2)
                 self.assertEqual(conn.recv(1), b"")
 
+    def test_settle_results(self):
+        for fields, status, detail in (
+                ({}, "ok", "沒有待結算的集數"),
+                (dict(result="ok", episode="EP99", rows_added=3), "ok", "EP99 寫入 3 筆，檢查通過"),
+                (dict(result="failed", episode="EP99", failed_step=0, error_code="unmapped_quadrant"),
+                 "log_error", "EP99 停在第 0 步：unmapped_quadrant，已寫 0 筆"),
+                (dict(result="failed", episode="EP99", rows_added=3, failed_step=5, error_code="check_failed"),
+                 "log_error", "EP99 停在第 5 步：check_failed，已寫 3 筆"),
+                (dict(result="skipped_low_disk", failed_step=0, error_code="low_disk"),
+                 "log_error", "未選集 停在第 0 步：low_disk，已寫 0 筆")):
+            with self.subTest(detail=detail):
+                self.write_settle(**fields)
+                item = self.items(0)["daily-settle"]
+                self.assertEqual((item["status"], item["detail"], item["expected"]), (status, detail, None))
+                self.assertEqual(datetime.fromisoformat(item["latest"]), NOW)
+
+    def test_settle_missed_day_is_stale_even_after_success(self):
+        for age, status in ((timedelta(hours=36), "ok"), (timedelta(hours=36, seconds=1), "stale")):
+            with self.subTest(age=age):
+                self.write_settle((NOW - age).isoformat())
+                item = self.items(0)["daily-settle"]
+                self.assertEqual(item["status"], status)
+                self.assertEqual(item["expected"] and datetime.fromisoformat(item["expected"]),
+                                 NOW - timedelta(hours=36) if status == "stale" else None)
+
+    def test_settle_untrusted_fields_are_redacted(self):
+        for fields in (dict(schema="other"), dict(result="TEST-PRIVATE"), dict(rows_added="TEST-PRIVATE"),
+                       dict(result="ok", episode="TEST-PRIVATE"),
+                       dict(result="failed", failed_step=0, error_code="TEST-PRIVATE"),
+                       dict(result="failed", failed_step=0, error_code=None),
+                       dict(ran_at=(NOW + timedelta(seconds=1)).isoformat())):
+            with self.subTest(fields=fields):
+                self.write_settle(**fields)
+                item = self.items(0)["daily-settle"]
+                self.assertEqual((item["status"], item["detail"]), ("log_error", "資料格式錯誤"))
+
     def test_corrupt_inputs_are_isolated(self):
         self.write_drift(current=RK_CURRENT)
+        self.write_settle()
         for path, key in ((self.settlements, "strategy-ledger"),
                           (self.receipts / "bad.json", "strategy-ledger"),
-                          (self.drift, "rk-macbook"),
+                          (self.drift, "rk-macbook"), (self.settle, "daily-settle"),
                           (self.price, "market-data"), (self.log, "selfmedia-live")):
             with self.subTest(path=path.name), patch.object(check, "listening", return_value=True):
                 original = path.read_bytes() if path.exists() else None
@@ -283,7 +327,8 @@ class ProdCheckTest(unittest.TestCase):
         proc = subprocess.run(
             [sys.executable, "-I", "-B", str(SCRIPT), "--ledger", str(self.ledger),
              "--content", str(self.content), "--adapter", str(self.adapter),
-             "--port", "0", "--market", str(self.market), "--deploy-drift", str(self.drift)],
+             "--port", "0", "--market", str(self.market), "--deploy-drift", str(self.drift),
+             "--settle-status", str(self.settle)],
             env=dict(HOME=str(self.home), PATH="/usr/bin:/bin:/usr/sbin:/sbin",
                      TZ="Asia/Taipei", LANG="en_US.UTF-8"),
             cwd="/", stdin=subprocess.DEVNULL, capture_output=True, timeout=5)
@@ -298,7 +343,7 @@ class ProdCheckTest(unittest.TestCase):
         self.assertEqual(data["repo"], "jcv-self-media")
         self.assertEqual(datetime.fromisoformat(data["checked_at"]).utcoffset(), timedelta(hours=8))
         self.assertEqual([i["id"] for i in data["items"]],
-                         ["strategy-ledger", "selfmedia-live", "market-data", "rk-macbook"])
+                         ["strategy-ledger", "selfmedia-live", "market-data", "rk-macbook", "daily-settle"])
         self.assertEqual([i["status"] for i in data["items"][:3]], ["ok", "log_error", "ok"])
         self.assertEqual(data["items"][1]["latest"], "2026-01-11")
         for item in data["items"]:
