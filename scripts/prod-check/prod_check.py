@@ -10,6 +10,8 @@ import stat
 
 TAIPEI = timezone(timedelta(hours=8))
 RUNTIME = Path("/Volumes/JCV-Projects/runtime")
+# The job runs once a day; 36 hours allows one late run but not a missed day.
+SETTLE_MAX_AGE = timedelta(hours=36)
 
 
 def timestamp(value):
@@ -251,6 +253,39 @@ def rk_macbook(path, cutoff):
     return "ok", received.isoformat(), f"rk {sha[:12]}"
 
 
+def daily_settle(path, now):
+    try:
+        with read(path) as stream:
+            data = json.load(stream)
+    except FileNotFoundError:
+        return "empty", None, "還沒有執行紀錄"
+    if data["schema"] != "brain-settle-daily/v1":
+        raise ValueError
+    ran = timestamp(data["ran_at"])
+    # The job may finish while this check runs, so a slightly later time is not an error.
+    if ran > now + timedelta(minutes=5):
+        raise ValueError
+    latest = ran.isoformat(timespec="seconds")
+    if ran < now - SETTLE_MAX_AGE:
+        return "stale", latest, "超過 36 小時沒有執行"
+    result, rows = data["result"], data["rows_added"]
+    if type(rows) is not int or not 0 <= rows <= 999:
+        raise ValueError
+    if result == "nothing_new":
+        return "ok", latest, "沒有待結算的集數"
+    episode = data["episode"] or "未選集"
+    if not re.fullmatch(r"EP[0-9]{1,6}|未選集", episode):
+        raise ValueError
+    if result == "ok":
+        return "ok", latest, f"{episode} 寫入 {rows} 筆，檢查通過"
+    code = data["error_code"]
+    step = data["failed_step"]
+    if (result not in {"failed", "skipped_low_disk"} or type(step) is not int or not 0 <= step <= 5
+            or not re.fullmatch(r"[a-z0-9_]{1,60}", code)):
+        raise ValueError
+    return "log_error", latest, f"{episode} 停在第 {step} 步：{code}，已寫 {rows} 筆"
+
+
 def item(key, name, inspect, *args, expected=None):
     try:
         status, latest, detail = inspect(*args)
@@ -262,7 +297,7 @@ def item(key, name, inspect, *args, expected=None):
                 expected=expected if status == "stale" else None, detail=detail)
 
 
-def report(ledger, content, adapter, log, port, prices, deploy_drift, now):
+def report(ledger, content, adapter, log, port, prices, deploy_drift, settle_status, now):
     cutoff = now.astimezone(TAIPEI) - timedelta(minutes=70)
     return {
         "schema": "jcv.prod-check/v1",
@@ -274,6 +309,8 @@ def report(ledger, content, adapter, log, port, prices, deploy_drift, now):
             item("market-data", "行情資料庫", market, prices),
             item("rk-macbook", "MacBook rk 研究工具箱", rk_macbook, deploy_drift, cutoff,
                  expected=cutoff.isoformat()),
+            item("daily-settle", "本人開獎每日入帳", daily_settle, settle_status, now,
+                 expected=(now.astimezone(TAIPEI) - SETTLE_MAX_AGE).isoformat(timespec="seconds")),
         ],
     }
 
@@ -288,9 +325,11 @@ def main():
     parser.add_argument("--market", type=Path, default=RUNTIME / "market-data")
     parser.add_argument("--deploy-drift", type=Path,
                         default=RUNTIME / "jcv-ops/state/macbook-monitors/deploy-drift.json")
+    parser.add_argument("--settle-status", type=Path,
+                        default=RUNTIME / "jcv-self-media/brain-settle/state/status.json")
     args = parser.parse_args()
     data = report(args.ledger, args.content, args.adapter, args.log, args.port,
-                  args.market, args.deploy_drift, datetime.now(TAIPEI))
+                  args.market, args.deploy_drift, args.settle_status, datetime.now(TAIPEI))
     print(json.dumps(data, ensure_ascii=False))
 
 
