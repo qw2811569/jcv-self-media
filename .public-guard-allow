@@ -1,0 +1,3 @@
+# Pages downloaded from exchanges may hold tokens that look like Drive IDs. This lifts only the Drive rule.
+path:stock-reports/*/raw/*.html
+path:stock-reports/*/raw-counter/*.html
