@@ -1234,6 +1234,184 @@ except RelayError as err:
         self.assertEqual(run_fetch("2026-09-15", dt.datetime(2026, 9, 16, 10, tzinfo=TAIPEI), "yesterday"), "2026-09-15")
         self.assertEqual(run_fetch("2026-09-15T18:00+08:00", today_now, "explicit"), "2026-09-15T18:00+08:00")
 
+    def test_official_only_skips_150d_stale_units_and_finmind_backfills(self):
+        from unittest.mock import patch
+        from relaylib.market.store import packed, save
+
+        days = []
+        cursor = dt.date(2026, 9, 4)
+        while len(days) < 150:
+            if cursor.weekday() < 5:
+                days.append(cursor.isoformat())
+            cursor -= dt.timedelta(days=1)
+        days.reverse()
+        first, last = days[0], days[-1]
+        clock = dt.datetime(2026, 9, 18, 22, tzinfo=TAIPEI)
+
+        cases = (
+            ("twse_sbl", "0021", "twse", "sbl",
+             {"sbl_sell": None, "sbl_balance": "4"},
+             "TWT93U#TWT93U_shares_to_lots+unit-check_2026-12-13_n2,sbl_sell=unit_unconfirmed",
+             {"sbl_sell": "2", "sbl_balance": "4"}),
+            ("tpex_inst", "0022", "tpex", "inst",
+             {"foreign_net": None, "trust_net": None, "dealer_net": None, "total_net": None},
+             "dailyTrade#unit_unconfirmed",
+             {"foreign_net": "1", "trust_net": "2", "dealer_net": "0.5", "total_net": "3.5"}),
+        )
+        for label, code, market, ds, old_vals, old_ref, expected in cases:
+            with self.subTest(case=label):
+                root = self.root / ("cap-" + label)
+                root.mkdir(mode=0o700, exist_ok=True)
+                idx_dir = root / "rows" / "index_tr" / "TAIEX_TR"
+                idx_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
+                idx_lines = [packed({
+                    "schema": "market-row/v1", "dataset": "index_tr", "code": "TAIEX_TR",
+                    "date": d, "available_at": available_at("index_tr", d),
+                    "values": {"close": "100"}, "units": sources.UNITS["index_tr"],
+                    "revision": 0, "crosscheck": None,
+                    "source": {"kind": "twse", "ref": "MFI94U", "fetched_at": clock.isoformat(),
+                               "raw_sha256": "1" * 64}}) for d in days]
+                (idx_dir / "2026.jsonl").write_text("\n".join(idx_lines) + "\n")
+                save(root / "coverage" / "paired" / "index_tr" / "TAIEX_TR.json", packed([[first, last, None]]))
+                save(root / "industry" / (code + ".json"), packed([
+                    {"date": first, "market": market, "industry": "合成甲",
+                     "source": market, "index_code": "IND_1"}]))
+
+                row_dir = root / "rows" / ds / code
+                row_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
+                old_lines = [packed({
+                    "schema": "market-row/v1", "dataset": ds, "code": code, "date": d,
+                    "available_at": available_at(ds, d), "values": old_vals,
+                    "units": sources.UNITS[ds], "revision": 0, "crosscheck": None,
+                    "source": {"kind": market, "ref": old_ref, "fetched_at": clock.isoformat(),
+                               "raw_sha256": "2" * 64}}) for d in days]
+                (row_dir / "2026.jsonl").write_text("\n".join(old_lines) + "\n")
+                save(root / "coverage" / "paired" / ds / (code + ".json"), packed([[first, last, None]]))
+
+                calls = []
+                def transport(req):
+                    calls.append((req.kind, req.endpoint, req.date))
+                    if req.endpoint == "TWT93U":
+                        return 200, json.dumps({"stat": "OK", "date": req.date.replace("-", ""),
+                                                "fields": ["代號", "當日賣出", "當日餘額"],
+                                                "data": [[code, "2,000", "4,000"]]}).encode()
+                    if req.endpoint == "dailyTrade":
+                        return 200, json.dumps({"stat": "ok", "date": req.date, "tables": [
+                            {"fields": ["證券代號", "三大法人買賣超股數合計"],
+                             "data": [[code, "3,500"]]}]}, ensure_ascii=False).encode()
+                    if req.endpoint == sources.FM["sbl"]:
+                        return 200, json.dumps({"status": 200, "data": [
+                            {"date": d, "stock_id": code, "SBLShortSalesShortSales": 2000,
+                             "SBLShortSalesCurrentDayBalance": 4000} for d in days]}).encode()
+                    if req.endpoint == sources.FM["inst"]:
+                        data = []
+                        for d in days:
+                            data.extend([
+                                {"date": d, "stock_id": code, "name": "Foreign_Investor", "buy": 1000, "sell": 0},
+                                {"date": d, "stock_id": code, "name": "Foreign_Dealer_Self", "buy": 0, "sell": 0},
+                                {"date": d, "stock_id": code, "name": "Investment_Trust", "buy": 2000, "sell": 0},
+                                {"date": d, "stock_id": code, "name": "Dealer_self", "buy": 500, "sell": 0},
+                                {"date": d, "stock_id": code, "name": "Dealer_Hedging", "buy": 0, "sell": 0},
+                            ])
+                        return 200, json.dumps({"status": 200, "data": data}).encode()
+                    self.fail(f"unexpected call: {req.kind}/{req.endpoint}")
+
+                with patch.dict(sources.LIMITS, {k: (100, 0) for k in sources.LIMITS}):
+                    # Official-only must make 0 official requests and keep masked fields missing.
+                    official_store = MarketStore(
+                        root, ledger_dir=self.ledger / ("cap-off-" + label),
+                        now_fn=lambda: clock, transports=dict.fromkeys(sources.LIMITS, transport))
+                    official_store.market_hint[code] = market
+                    off_rows = official_store.rows(ds, code, first, last, as_of=clock.isoformat())
+                    self.assertEqual(calls, [])
+                    self.assertEqual(len(off_rows), 150)
+                    for r in off_rows:
+                        self.assertEqual(r["values"], old_vals)
+
+                    # Paired (with FinMind) on the same cache must backfill all 150 days.
+                    fm_store = MarketStore(
+                        root, ledger_dir=self.ledger / ("cap-fm-" + label),
+                        finmind_env_file="injected", now_fn=lambda: clock,
+                        transports=dict.fromkeys(sources.LIMITS, transport))
+                    fm_store.market_hint[code] = market
+                    fm_rows = fm_store.rows(ds, code, first, last, as_of=clock.isoformat())
+                    fm_calls = [c for c in calls if c[0] == "finmind"]
+                    off_calls = [c for c in calls if c[0] != "finmind"]
+                    self.assertEqual(len(fm_calls), 1)
+                    self.assertLessEqual(len(off_calls), 1)
+                    self.assertEqual(len(fm_rows), 150)
+                    for r in fm_rows:
+                        self.assertEqual(r["revision"], 1)
+                        self.assertEqual(r["values"], expected)
+                        self.assertIn("+unit-check_2026-12-23", r["source"]["ref"])
+
+    def test_official_only_still_refetches_prerelease_row(self):
+        from unittest.mock import patch
+        from relaylib.market.store import packed, save
+
+        code = "0023"
+        days = []
+        cursor = dt.date(2026, 9, 15)
+        while len(days) < 150:
+            if cursor.weekday() < 5:
+                days.append(cursor.isoformat())
+            cursor -= dt.timedelta(days=1)
+        days.reverse()
+        first, last = days[0], days[-1]
+        clock = dt.datetime(2026, 9, 16, 19, tzinfo=TAIPEI)
+
+        root = self.root / "cap-early-only"
+        root.mkdir(mode=0o700, exist_ok=True)
+        idx_dir = root / "rows" / "index_tr" / "TAIEX_TR"
+        idx_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
+        idx_lines = [packed({
+            "schema": "market-row/v1", "dataset": "index_tr", "code": "TAIEX_TR",
+            "date": d, "available_at": available_at("index_tr", d),
+            "values": {"close": "100"}, "units": sources.UNITS["index_tr"],
+            "revision": 0, "crosscheck": None,
+            "source": {"kind": "twse", "ref": "MFI94U", "fetched_at": clock.isoformat(),
+                       "raw_sha256": "1" * 64}}) for d in days]
+        (idx_dir / "2026.jsonl").write_text("\n".join(idx_lines) + "\n")
+        save(root / "coverage" / "official" / "index_tr" / "TAIEX_TR.json", packed([[first, last, None]]))
+        save(root / "industry" / (code + ".json"), packed([
+            {"date": first, "market": "twse", "industry": "合成甲",
+             "source": "twse", "index_code": "IND_1"}]))
+
+        row_dir = root / "rows" / "sbl" / code
+        row_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
+        lines = []
+        for d in days:
+            fetched = "2026-09-15T19:00:00+08:00" if d == last else clock.isoformat()
+            lines.append(packed({
+                "schema": "market-row/v1", "dataset": "sbl", "code": code, "date": d,
+                "available_at": available_at("sbl", d),
+                "values": {"sbl_sell": "2", "sbl_balance": "4"},
+                "units": sources.UNITS["sbl"], "revision": 0, "crosscheck": None,
+                "source": {"kind": "twse", "ref": "TWT93U#TWT93U_shares_to_lots+unit-check_2026-12-23",
+                           "fetched_at": fetched, "raw_sha256": "2" * 64}}))
+        (row_dir / "2026.jsonl").write_text("\n".join(lines) + "\n")
+        save(root / "coverage" / "official" / "sbl" / (code + ".json"), packed([[first, last, None]]))
+
+        calls = []
+        def transport(req):
+            calls.append((req.kind, req.endpoint, req.date))
+            if req.endpoint == "TWT93U":
+                return 200, json.dumps({"stat": "OK", "date": req.date.replace("-", ""),
+                                        "fields": ["代號", "當日賣出", "當日餘額"],
+                                        "data": [[code, "5,000", "8,000"]]}).encode()
+            self.fail(f"unexpected call: {req.kind}/{req.endpoint}")
+
+        with patch.dict(sources.LIMITS, {k: (100, 0) for k in sources.LIMITS}):
+            store = MarketStore(root, ledger_dir=self.ledger / "cap-early-only",
+                                now_fn=lambda: clock, transports=dict.fromkeys(sources.LIMITS, transport))
+            store.market_hint[code] = "twse"
+            rows = store.rows("sbl", code, first, last, as_of=clock.isoformat())
+            self.assertEqual(calls, [("twse", "TWT93U", last)])
+            self.assertEqual(len(rows), 150)
+            self.assertEqual(rows[-1]["revision"], 1)
+            self.assertEqual(rows[-1]["values"], {"sbl_sell": "5", "sbl_balance": "8"})
+            self.assertEqual(rows[0]["revision"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()

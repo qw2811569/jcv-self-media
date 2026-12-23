@@ -286,10 +286,11 @@ class MarketStore:
                 if row["revision"] > latest.get(row["date"], {}).get("revision", -1):
                     latest[row["date"]] = row
             refetch_dates = set()
+            early_dates = set()
             for d, row in latest.items():
                 if sources.fetched_before_release(row, min_avail.get(d)):
-                    refetch_dates.add(d)
-                elif dataset in sources.BOARD_UNITS and sources.stale_units(row):
+                    early_dates.add(d)
+                elif self.client.finmind and dataset in sources.BOARD_UNITS and sources.stale_units(row):
                     row_market = row["source"]["kind"]
                     if row_market not in ("twse", "tpex"):
                         row_market = sources.board_on(d, dated_boards, traded_on)
@@ -297,6 +298,25 @@ class MarketStore:
                         refetch_dates.add(d)
             if refetch_dates:
                 spans = [(lo, hi) for lo, hi in spans if not any(lo <= d <= hi for d in refetch_dates)]
+            if early_dates:
+                trimmed = []
+                delta = dt.timedelta(days=1)
+                ordered = sorted(early_dates)
+                for lo, hi in spans:
+                    cursor = calendar.day(lo)
+                    last = calendar.day(hi)
+                    for d in ordered:
+                        target = calendar.day(d)
+                        if target < cursor:
+                            continue
+                        if target > last:
+                            break
+                        if cursor < target:
+                            trimmed.append((cursor.isoformat(), (target - delta).isoformat()))
+                        cursor = target + delta
+                    if cursor <= last:
+                        trimmed.append((cursor.isoformat(), last.isoformat()))
+                spans = trimmed
             missing_ranges = list(gaps(start, end, spans))
             batch_path = self.root / "batches" / (code + ".json")
             batches = load(batch_path, []) if dataset == "price_adj" else []
