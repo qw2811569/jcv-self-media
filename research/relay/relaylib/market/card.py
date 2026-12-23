@@ -186,10 +186,21 @@ def build_card(store, compute, target, *, cutoff, home, decks, clock, indicator_
         return rows
 
     session_count = max(rulers.VALUATION_YEARS) * rulers.SESSIONS_PER_YEAR + 1
-    benchmark = read("index_tr", "TAIEX_TR")[-session_count:]
-    if benchmark and hasattr(store, "hidden_calendar_dates"):
-        if store.hidden_calendar_dates(benchmark[0]["date"], end, as_of=as_of):
-            missing.add(("index_tr", "not_fetched"))
+    index_start = toolbox.subtract_months(cutoff.date(), WINDOW_MONTHS["index_tr"]).isoformat()
+    benchmark = read("index_tr", "TAIEX_TR", index_start)
+    if hasattr(store, "hidden_calendar_dates"):
+        hidden_days = store.hidden_calendar_dates(index_start, end, as_of=as_of)
+        if hidden_days:
+            benchmark = sorted(benchmark + [
+                {"schema": "market-row/v1", "dataset": "index_tr", "code": "TAIEX_TR",
+                 "date": d, "available_at": d + "T17:30:00+08:00", "revision": 0,
+                 "values": {"close": None}, "units": {"close": "points"},
+                 "source": {"kind": "fixture", "ref": "hidden_prerelease",
+                            "fetched_at": d + "T17:30:00+08:00", "raw_sha256": "0" * 64}}
+                for d in hidden_days], key=lambda r: r["date"])
+    benchmark = benchmark[-session_count:]
+    if any(r["values"].get("close") is None for r in benchmark):
+        missing.add(("index_tr", "not_fetched"))
     first_session = benchmark[0]["date"] if len(benchmark) == session_count else None
     try:
         industry = store.industry_of(code, as_of=as_of)

@@ -187,17 +187,18 @@ class EvidenceTests(unittest.TestCase):
 
             raw_today, m_today = invoke("2026-10-08", today_now, "today")
             manifest = json.loads(raw_today)
-            self.assertEqual(manifest["as_of"], "2026-10-08T19:00:00+08:00")
+            self.assertEqual(manifest["as_of"], "2026-10-08")
             with patch.object(sys, "path", [str(AREA.parent / "scripts" / "research"), *sys.path]):
                 from json_schema_subset import Validator
             validator = Validator(json.loads((AREA / "schema/rk-evidence-v1.json").read_bytes()))
             self.assertEqual(validator.errors(manifest), [])
-            saved = m_today / "cards" / "2026-10-08T19:00:00+08:00" / "9991.json"
+            saved = m_today / "cards" / "2026-10-08" / "9991.json"
             self.assertTrue(saved.is_file())
-            self.assertEqual(json.loads(saved.read_bytes())["body"]["as_of"], "2026-10-08T19:00:00+08:00")
+            self.assertEqual(json.loads(saved.read_bytes())["body"]["as_of"], "2026-10-08T23:59:59+08:00")
 
             raw_yday, _ = invoke("2026-10-08", tomorrow_now, "yday")
             self.assertEqual(json.loads(raw_yday)["as_of"], "2026-10-08")
+            self.assertEqual(raw_today, raw_yday)
 
             raw_exp, _ = invoke("2026-10-08T18:00+08:00", today_now, "exp")
             self.assertEqual(json.loads(raw_exp)["as_of"], "2026-10-08T18:00+08:00")

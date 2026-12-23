@@ -197,9 +197,19 @@ class MarketStore:
             # A previous parser may have normalized data without evidence for
             # this board, masked it, or stored a pre-release snapshot. Never
             # reuse those values as a fresh observation.
-            if old_official and (sources.stale_units(old_official)
-                                 or sources.fetched_before_release(old_official, earliest)):
-                old_official = None
+            if old_official:
+                if sources.fetched_before_release(old_official, earliest):
+                    old_official = None
+                elif sources.stale_units(old_official):
+                    old_ref = sources._unit_ref(old_official)
+                    if (dataset == "sbl" and old_official["source"]["kind"] == "twse"
+                            and sources.UNIT_CHECK_TWSE in old_ref and "sbl_sell=unit_unconfirmed" in old_ref):
+                        kept, kept_src = sources.row_evidence(
+                            "sbl", dict(old_official["values"], sbl_sell=None),
+                            dict(old_official["source"], ref=old_ref), "twse")
+                        old_official = dict(old_official, values=kept, source=kept_src)
+                    else:
+                        old_official = None
             if old_other and (sources.stale_units(old_other)
                               or sources.fetched_before_release(old_other, earliest)):
                 old_other = None
@@ -505,7 +515,8 @@ class MarketStore:
                        and sources.fetched_before_release(r, cal_min.get(r["date"]))})
 
     def sessions(self, start, end, *, as_of):
-        return calendar.sessions(self, start, end, as_of=as_of)
+        return sorted(set(calendar.sessions(self, start, end, as_of=as_of))
+                      | set(self.hidden_calendar_dates(start, end, as_of=as_of)))
 
     def _daytrade_gap_counts(self, code, sessions, end, have, missing, limit, board):
         # Distinguish successful lookups that actually cover an asset/date

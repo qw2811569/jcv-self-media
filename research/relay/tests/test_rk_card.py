@@ -587,19 +587,24 @@ class CardTests(unittest.TestCase):
         with patch.object(sys, "path", [str(AREA / "tests"), *sys.path]):
             from test_market_indicators import AS_OF, sample
         series, benchmark, industry = sample()
-        early_day = benchmark[-2]["date"]
-        benchmark[-2] = dict(
-            benchmark[-2],
-            source=dict(benchmark[-2]["source"], fetched_at=early_day + "T16:00:00+08:00"))
+        series.update(index_tr=benchmark, industry_index=industry)
+        # Mark the latest session as pre-release on index_tr and price_adj.
+        early_day = benchmark[-1]["date"]
+        series["index_tr"][-1] = dict(
+            series["index_tr"][-1],
+            source=dict(series["index_tr"][-1]["source"], fetched_at=early_day + "T16:00:00+08:00"))
+        series["price_adj"][-1] = dict(
+            series["price_adj"][-1],
+            source=dict(series["price_adj"][-1]["source"], fetched_at=early_day + "T16:00:00+08:00"))
         self.market.mkdir(mode=0o700)
-        idx_dir = self.market / "rows" / "index_tr" / "TAIEX_TR"
-        idx_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
-        files = {}
-        for record in benchmark:
-            path = idx_dir / (record["date"][:4] + ".jsonl")
-            files.setdefault(path, []).append(jsjson.canonical(record))
-        for path, lines in files.items():
-            path.write_text("\n".join(lines) + "\n")
+        for dataset, rows in series.items():
+            files = {}
+            for record in rows:
+                path = self.market / "rows" / dataset / record["code"] / (record["date"][:4] + ".jsonl")
+                files.setdefault(path, []).append(jsjson.canonical(record))
+            for path, lines in files.items():
+                path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+                path.write_text("\n".join(lines) + "\n")
         coverage = self.market / "coverage" / "official" / "index_tr"
         coverage.mkdir(mode=0o700, parents=True)
         (coverage / "TAIEX_TR.json").write_text(json.dumps([[benchmark[0]["date"], AS_OF, None]]))
@@ -610,5 +615,8 @@ class CardTests(unittest.TestCase):
                               "--market-dir", str(self.market), "--offline", "--json"],
                              pins_path=None)
         self.assertEqual(status, 3)
-        missing = json.loads(output.getvalue())["body"]["missing"]
-        self.assertIn({"dataset": "index_tr", "reason": "not_fetched"}, missing)
+        body = json.loads(output.getvalue())["body"]
+        self.assertIn({"dataset": "index_tr", "reason": "not_fetched"}, body["missing"])
+        ret_20d = next(m for m in body["sections"]["swing"] if m["id"] == "swing.ret_20d")
+        self.assertIsNone(ret_20d["value"])
+        self.assertEqual(ret_20d["missing"], "insufficient_history")

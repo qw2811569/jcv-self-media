@@ -1093,19 +1093,26 @@ except RelayError as err:
         from unittest.mock import patch
         code = "0017"
         datasets = (
-            ("price", "09:00", {"close": "10", "Trading_Volume": 100, "Trading_money": 1000}),
-            ("price_adj", "09:00", {"close": "10"}),
-            ("index_tr", "09:00", {"price": "20000"}),
-            ("industry_index", "09:00", None),
-            ("inst", "18:00", {"name": "Foreign_Investor", "buy": 1000, "sell": 0}),
+            ("price", "09:00", {"close": "10", "Trading_Volume": 100, "Trading_money": 1000},
+             {"close": "15", "Trading_Volume": 200, "Trading_money": 3000}, ("close", "15")),
+            ("price_adj", "09:00", {"close": "10"}, {"close": "16"}, ("close", "16")),
+            ("index_tr", "09:00", {"price": "20000"}, {"price": "20500"}, ("close", "20500")),
+            ("industry_index", "09:00", None, None, ("close", "150")),
+            ("inst", "18:00", {"name": "Foreign_Investor", "buy": 1000, "sell": 0},
+             {"name": "Foreign_Investor", "buy": 5000, "sell": 0}, ("foreign_net", "5")),
             ("margin", "20:00", {"MarginPurchaseTodayBalance": 10, "MarginPurchaseYesterdayBalance": 9,
-                                  "ShortSaleTodayBalance": 2, "ShortSaleYesterdayBalance": 1}),
-            ("sbl", "21:00", {"SBLShortSalesShortSales": 1000, "SBLShortSalesCurrentDayBalance": 5000}),
-            ("daytrade", "19:00", {"Volume": 0}),
-            ("foreign_hold", "20:00", {"ForeignInvestmentSharesRatio": 12.5}),
-            ("valuation", "17:00", {"PER": 10, "PBR": 2, "dividend_yield": 3}),
+                                  "ShortSaleTodayBalance": 2, "ShortSaleYesterdayBalance": 1},
+             {"MarginPurchaseTodayBalance": 25, "MarginPurchaseYesterdayBalance": 9,
+              "ShortSaleTodayBalance": 2, "ShortSaleYesterdayBalance": 1}, ("margin_balance", "25")),
+            ("sbl", "21:00", {"SBLShortSalesShortSales": 1000, "SBLShortSalesCurrentDayBalance": 5000},
+             {"SBLShortSalesShortSales": 3000, "SBLShortSalesCurrentDayBalance": 7000}, ("sbl_sell", "3")),
+            ("daytrade", "19:00", {"Volume": 0}, {"Volume": 8800}, ("daytrade_volume", "8800")),
+            ("foreign_hold", "20:00", {"ForeignInvestmentSharesRatio": 12.5},
+             {"ForeignInvestmentSharesRatio": 18.25}, ("foreign_ratio", "18.25")),
+            ("valuation", "17:00", {"PER": 10, "PBR": 2, "dividend_yield": 3},
+             {"PER": 14, "PBR": 2.5, "dividend_yield": 4}, ("pe", "14")),
         )
-        for ds, early_hm, fm_row in datasets:
+        for ds, early_hm, early_fm, late_fm, expected_kv in datasets:
             with self.subTest(dataset=ds):
                 root = self.root / ("guard-" + ds)
                 h, m = map(int, early_hm.split(":"))
@@ -1116,12 +1123,14 @@ except RelayError as err:
 
                 def reply(req):
                     if req.endpoint == "TaiwanStockTotalReturnIndex":
+                        today_price = 20500 if (ds == "index_tr" and released[0]) else 20000
                         rows = [{"date": PREV, "stock_id": "TAIEX", "price": 20000},
-                                {"date": DAY, "stock_id": "TAIEX", "price": 20000}]
+                                {"date": DAY, "stock_id": "TAIEX", "price": today_price}]
                         return 200, json.dumps({"status": 200, "data": rows}).encode()
                     if req.endpoint == "MFI94U":
+                        today_price = "20500" if (ds == "index_tr" and released[0]) else "20000"
                         return 200, json.dumps({"stat": "OK", "fields": ["日期", "發行量加權股價報酬指數"],
-                                                "data": [[PREV, "20000"], [DAY, "20000"]]}).encode()
+                                                "data": [[PREV, "20000"], [DAY, today_price]]}).encode()
                     if req.endpoint == "MI_INDEX":
                         val = "150" if released[0] else "0"
                         return 200, json.dumps({"stat": "OK", "date": DAY.replace("-", ""),
@@ -1145,7 +1154,7 @@ except RelayError as err:
                                 {"date": DAY, "stock_id": symbol, "name": "Investment_Trust", "buy": 0, "sell": 0},
                                 {"date": DAY, "stock_id": symbol, "name": "Dealer_self", "buy": 0, "sell": 0},
                                 {"date": DAY, "stock_id": symbol, "name": "Dealer_Hedging", "buy": 0, "sell": 0}]}).encode()
-                        row = dict(fm_row, date=DAY, stock_id=symbol)
+                        row = dict(late_fm if released[0] else early_fm, date=DAY, stock_id=symbol)
                         return 200, json.dumps({"status": 200, "data": [row]}).encode()
                     if req.kind == "twse":
                         return 200, json.dumps({"stat": "OK", "date": DAY.replace("-", ""),
@@ -1172,8 +1181,8 @@ except RelayError as err:
                         s_late.market_hint[symbol] = "twse"
                     rows = s_late.rows(ds, symbol, DAY, DAY, as_of=late.isoformat())
                     self.assertEqual(len(rows), 1)
-                    if ds == "daytrade":
-                        self.assertEqual(rows[0]["values"]["daytrade_volume"], "8800")
+                    field, expected_val = expected_kv
+                    self.assertEqual(rows[0]["values"][field], expected_val)
 
     def test_pre_release_cached_zero_ignored_offline(self):
         code = "0018"
@@ -1302,7 +1311,7 @@ except RelayError as err:
                     if req.endpoint == sources.FM["sbl"]:
                         return 200, json.dumps({"status": 200, "data": [
                             {"date": d, "stock_id": code, "SBLShortSalesShortSales": 2000,
-                             "SBLShortSalesCurrentDayBalance": 4000} for d in days]}).encode()
+                             "SBLShortSalesCurrentDayBalance": 9000 if d == first else 4000} for d in days]}).encode()
                     if req.endpoint == sources.FM["inst"]:
                         data = []
                         for d in days:
@@ -1344,6 +1353,11 @@ except RelayError as err:
                         self.assertEqual(r["revision"], 1)
                         self.assertEqual(r["values"], expected)
                         self.assertIn("+unit-check_2026-12-23", r["source"]["ref"])
+                    if label == "twse_sbl":
+                        self.assertEqual(fm_rows[0]["crosscheck"],
+                                         {"other_kind": "finmind", "equal": False, "fields_differ": ["sbl_balance"]})
+                        self.assertEqual(fm_rows[1]["crosscheck"],
+                                         {"other_kind": "finmind", "equal": True, "fields_differ": []})
 
     def test_official_only_still_refetches_prerelease_row(self):
         from unittest.mock import patch
@@ -1436,7 +1450,8 @@ except RelayError as err:
              packed([[PREV, DAY, None]]))
         self.seed("price", CODE, PREV, {"close": "10"})
 
-        self.assertEqual(self.store.sessions(PREV, DAY, as_of=CLOCK.isoformat()), [PREV])
+        self.assertEqual(self.store.sessions(PREV, DAY, as_of=CLOCK.isoformat()), [PREV, DAY])
+        self.assertEqual([r["date"] for r in self.store.rows("index_tr", "TAIEX_TR", PREV, DAY, as_of=CLOCK.isoformat())], [PREV])
         self.assertEqual(self.store.hidden_calendar_dates(PREV, DAY, as_of=CLOCK.isoformat()), [DAY])
         idx_cov = self.store.coverage("index_tr", "TAIEX_TR", PREV, DAY, as_of=CLOCK.isoformat())
         self.assertIn(DAY, idx_cov["missing_dates"])
