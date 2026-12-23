@@ -1412,6 +1412,38 @@ except RelayError as err:
             self.assertEqual(rows[-1]["values"], {"sbl_sell": "5", "sbl_balance": "8"})
             self.assertEqual(rows[0]["revision"], 0)
 
+    def test_prerelease_cached_index_tr_not_treated_as_holiday(self):
+        from relaylib.market.store import packed, save
+        self.market.mkdir(mode=0o700, exist_ok=True)
+        idx_dir = self.market / "rows" / "index_tr" / "TAIEX_TR"
+        idx_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
+        rows = [
+            {"schema": "market-row/v1", "dataset": "index_tr", "code": "TAIEX_TR",
+             "date": PREV, "available_at": available_at("index_tr", PREV),
+             "values": {"close": "100"}, "units": sources.UNITS["index_tr"],
+             "revision": 0, "crosscheck": None,
+             "source": {"kind": "twse", "ref": "MFI94U", "fetched_at": PREV + "T18:00:00+08:00",
+                        "raw_sha256": "1" * 64}},
+            {"schema": "market-row/v1", "dataset": "index_tr", "code": "TAIEX_TR",
+             "date": DAY, "available_at": available_at("index_tr", DAY),
+             "values": {"close": "101"}, "units": sources.UNITS["index_tr"],
+             "revision": 0, "crosscheck": None,
+             "source": {"kind": "twse", "ref": "MFI94U", "fetched_at": DAY + "T16:00:00+08:00",
+                        "raw_sha256": "2" * 64}},
+        ]
+        (idx_dir / "2026.jsonl").write_text("\n".join(packed(r) for r in rows) + "\n")
+        save(self.market / "coverage" / "official" / "index_tr" / "TAIEX_TR.json",
+             packed([[PREV, DAY, None]]))
+        self.seed("price", CODE, PREV, {"close": "10"})
+
+        self.assertEqual(self.store.sessions(PREV, DAY, as_of=CLOCK.isoformat()), [PREV])
+        self.assertEqual(self.store.hidden_calendar_dates(PREV, DAY, as_of=CLOCK.isoformat()), [DAY])
+        idx_cov = self.store.coverage("index_tr", "TAIEX_TR", PREV, DAY, as_of=CLOCK.isoformat())
+        self.assertIn(DAY, idx_cov["missing_dates"])
+        self.assertEqual(idx_cov["reason"], "not_fetched")
+        price_cov = self.store.coverage("price", CODE, PREV, DAY, as_of=CLOCK.isoformat())
+        self.assertIn(DAY, price_cov["missing_dates"])
+
 
 if __name__ == "__main__":
     unittest.main()

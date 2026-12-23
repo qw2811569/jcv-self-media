@@ -54,6 +54,29 @@ def save(path, content):
     write_atomic(safe_path(path), content)
 
 
+def _trim_spans(spans, excluded):
+    if not excluded:
+        return spans
+    trimmed = []
+    delta = dt.timedelta(days=1)
+    ordered = sorted(excluded)
+    for lo, hi in spans:
+        cursor = calendar.day(lo)
+        last = calendar.day(hi)
+        for d in ordered:
+            target = calendar.day(d)
+            if target < cursor:
+                continue
+            if target > last:
+                break
+            if cursor < target:
+                trimmed.append((cursor.isoformat(), (target - delta).isoformat()))
+            cursor = target + delta
+        if cursor <= last:
+            trimmed.append((cursor.isoformat(), last.isoformat()))
+    return trimmed
+
+
 def gaps(start, end, spans):
     cursor = calendar.day(start)
     last = calendar.day(end)
@@ -299,24 +322,7 @@ class MarketStore:
             if refetch_dates:
                 spans = [(lo, hi) for lo, hi in spans if not any(lo <= d <= hi for d in refetch_dates)]
             if early_dates:
-                trimmed = []
-                delta = dt.timedelta(days=1)
-                ordered = sorted(early_dates)
-                for lo, hi in spans:
-                    cursor = calendar.day(lo)
-                    last = calendar.day(hi)
-                    for d in ordered:
-                        target = calendar.day(d)
-                        if target < cursor:
-                            continue
-                        if target > last:
-                            break
-                        if cursor < target:
-                            trimmed.append((cursor.isoformat(), (target - delta).isoformat()))
-                        cursor = target + delta
-                    if cursor <= last:
-                        trimmed.append((cursor.isoformat(), last.isoformat()))
-                spans = trimmed
+                spans = _trim_spans(spans, early_dates)
             missing_ranges = list(gaps(start, end, spans))
             batch_path = self.root / "batches" / (code + ".json")
             batches = load(batch_path, []) if dataset == "price_adj" else []
@@ -485,6 +491,19 @@ class MarketStore:
                     break
         return best
 
+    def hidden_calendar_dates(self, start, end, *, as_of):
+        limit = calendar.cutoff(as_of)
+        cal_end = min(end, limit.date().isoformat())
+        if start > cal_end:
+            return []
+        cal_history = self._history("index_tr", "TAIEX_TR", start, cal_end)
+        cal_min = self._min_available(cal_history)
+        cal_visible = {r["date"] for r in self._visible("index_tr", "TAIEX_TR", start, cal_end, limit)}
+        return sorted({r["date"] for r in cal_history
+                       if r["date"] not in cal_visible
+                       and calendar.cutoff(r["available_at"]) <= limit
+                       and sources.fetched_before_release(r, cal_min.get(r["date"]))})
+
     def sessions(self, start, end, *, as_of):
         return calendar.sessions(self, start, end, as_of=as_of)
 
@@ -564,6 +583,9 @@ class MarketStore:
                 saved = load(self.root / "coverage" / mode / "index_tr/TAIEX_TR.json", [])
                 checked.extend((a, b) for a, b, expires in saved
                                if not (isinstance(expires, str) and expires.endswith("-pending")))
+            hidden_days = self.hidden_calendar_dates(start, min(end, limit.date().isoformat()), as_of=as_of)
+            if hidden_days:
+                checked = _trim_spans(checked, hidden_days)
             for a, b in gaps(start, min(end, calendar.cutoff(as_of).date().isoformat()), checked):
                 for date in calendar.dates(a, b):
                     release = calendar.available_at(dataset, date, market=hint, sessions=sessions)
