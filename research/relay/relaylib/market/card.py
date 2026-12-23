@@ -188,19 +188,13 @@ def build_card(store, compute, target, *, cutoff, home, decks, clock, indicator_
     session_count = max(rulers.VALUATION_YEARS) * rulers.SESSIONS_PER_YEAR + 1
     index_start = toolbox.subtract_months(cutoff.date(), WINDOW_MONTHS["index_tr"]).isoformat()
     benchmark = read("index_tr", "TAIEX_TR", index_start)
-    if hasattr(store, "hidden_calendar_dates"):
-        hidden_days = store.hidden_calendar_dates(index_start, end, as_of=as_of)
-        if hidden_days:
-            benchmark = sorted(benchmark + [
-                {"schema": "market-row/v1", "dataset": "index_tr", "code": "TAIEX_TR",
-                 "date": d, "available_at": d + "T17:30:00+08:00", "revision": 0,
-                 "values": {"close": None}, "units": {"close": "points"},
-                 "source": {"kind": "fixture", "ref": "hidden_prerelease",
-                            "fetched_at": d + "T17:30:00+08:00", "raw_sha256": "0" * 64}}
-                for d in hidden_days], key=lambda r: r["date"])
+    hidden_index_dates = set()
+    if hasattr(store, "hidden_calendar_rows"):
+        hidden_rows = store.hidden_calendar_rows(index_start, end, as_of=as_of)
+        if hidden_rows:
+            hidden_index_dates = {r["date"] for r in hidden_rows}
+            benchmark = sorted(benchmark + hidden_rows, key=lambda r: r["date"])
     benchmark = benchmark[-session_count:]
-    if any(r["values"].get("close") is None for r in benchmark):
-        missing.add(("index_tr", "not_fetched"))
     first_session = benchmark[0]["date"] if len(benchmark) == session_count else None
     try:
         industry = store.industry_of(code, as_of=as_of)
@@ -285,12 +279,17 @@ def build_card(store, compute, target, *, cutoff, home, decks, clock, indicator_
                 if metric["missing"] == "no_data" and refs:
                     last = refs[-1]
                     dataset, asset, date = last["dataset"], last["code"], last["date"]
+                    if dataset == "index_tr" and date in hidden_index_dates:
+                        missing.add(("index_tr", "not_fetched"))
+                        continue
                     reason = coverage_for(dataset, asset, date, date).get("reason")
                     missing.add((dataset, reason if reason in SOURCE_ERRORS | {"unit_unconfirmed", "source_error"} else "no_data"))
                     continue
                 datasets = {ref["dataset"] for ref in refs if "dataset" in ref} or required
                 for dataset in datasets:
                     missing.add((dataset, metric["missing"]))
+    if any(r["date"] in hidden_index_dates for r in benchmark):
+        missing.add(("index_tr", "not_fetched"))
     sections["medium"].append({"id": "medium.deck", "source": citation, "missing": deck_reason})
     gaps = []
     for dataset, reason in sorted(missing):

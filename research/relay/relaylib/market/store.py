@@ -501,7 +501,7 @@ class MarketStore:
                     break
         return best
 
-    def hidden_calendar_dates(self, start, end, *, as_of):
+    def hidden_calendar_rows(self, start, end, *, as_of):
         limit = calendar.cutoff(as_of)
         cal_end = min(end, limit.date().isoformat())
         if start > cal_end:
@@ -509,10 +509,19 @@ class MarketStore:
         cal_history = self._history("index_tr", "TAIEX_TR", start, cal_end)
         cal_min = self._min_available(cal_history)
         cal_visible = {r["date"] for r in self._visible("index_tr", "TAIEX_TR", start, cal_end, limit)}
-        return sorted({r["date"] for r in cal_history
-                       if r["date"] not in cal_visible
-                       and calendar.cutoff(r["available_at"]) <= limit
-                       and sources.fetched_before_release(r, cal_min.get(r["date"]))})
+        latest = {}
+        for row in cal_history:
+            date = row["date"]
+            if (date not in cal_visible
+                    and calendar.cutoff(row["available_at"]) <= limit
+                    and sources.fetched_before_release(row, cal_min.get(date))):
+                if row["revision"] > latest.get(date, {}).get("revision", -1):
+                    latest[date] = row
+        return [dict(latest[date], values=dict(latest[date]["values"], close=None))
+                for date in sorted(latest)]
+
+    def hidden_calendar_dates(self, start, end, *, as_of):
+        return [row["date"] for row in self.hidden_calendar_rows(start, end, as_of=as_of)]
 
     def sessions(self, start, end, *, as_of):
         return sorted(set(calendar.sessions(self, start, end, as_of=as_of))

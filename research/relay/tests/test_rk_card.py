@@ -620,3 +620,48 @@ class CardTests(unittest.TestCase):
         ret_20d = next(m for m in body["sections"]["swing"] if m["id"] == "swing.ret_20d")
         self.assertIsNone(ret_20d["value"])
         self.assertEqual(ret_20d["missing"], "insufficient_history")
+
+    def test_prerelease_cached_index_tr_middle_of_window_preserves_ret20d_and_other_gaps(self):
+        with patch.object(sys, "path", [str(AREA / "tests"), *sys.path]):
+            from test_market_indicators import ANSWERS, AS_OF, sample
+        series, benchmark, industry = sample()
+        series.update(index_tr=benchmark, industry_index=industry)
+        mid_day = benchmark[-10]["date"]
+        orig_source = {"kind": "twse", "ref": "MFI94U", "fetched_at": mid_day + "T16:00:00+08:00",
+                       "raw_sha256": "a" * 64}
+        series["index_tr"][-10] = dict(series["index_tr"][-10], source=orig_source)
+        sbl_last = series["sbl"][-1]
+        series["sbl"][-1] = dict(
+            sbl_last,
+            values=dict.fromkeys(sbl_last["values"]),
+            source=dict(sbl_last["source"], kind="tpex", ref="tpex_margin_sbl#unit_unconfirmed"))
+        self.market.mkdir(mode=0o700)
+        for dataset, rows in series.items():
+            files = {}
+            for record in rows:
+                path = self.market / "rows" / dataset / record["code"] / (record["date"][:4] + ".jsonl")
+                files.setdefault(path, []).append(jsjson.canonical(record))
+            for path, lines in files.items():
+                path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+                path.write_text("\n".join(lines) + "\n")
+        coverage = self.market / "coverage" / "official" / "index_tr"
+        coverage.mkdir(mode=0o700, parents=True)
+        (coverage / "TAIEX_TR.json").write_text(json.dumps([[benchmark[0]["date"], AS_OF, None]]))
+
+        hidden = card.MarketStore(self.market, offline=True).hidden_calendar_rows(
+            benchmark[0]["date"], AS_OF, as_of=AS_OF)
+        self.assertEqual(len(hidden), 1)
+        self.assertEqual(hidden[0]["source"], orig_source)
+        self.assertIsNone(hidden[0]["values"]["close"])
+
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            status = rk.main(["--home", str(self.home), "card", "9991", "--as-of", AS_OF,
+                              "--market-dir", str(self.market), "--offline", "--json"],
+                             pins_path=None)
+        self.assertEqual(status, 3)
+        body = json.loads(output.getvalue())["body"]
+        ret_20d = next(m for m in body["sections"]["swing"] if m["id"] == "swing.ret_20d")
+        self.assertEqual(ret_20d["value"], ANSWERS["swing.ret_20d"][0])
+        self.assertIn({"dataset": "index_tr", "reason": "not_fetched"}, body["missing"])
+        self.assertIn({"dataset": "sbl", "reason": "unit_unconfirmed"}, body["missing"])
