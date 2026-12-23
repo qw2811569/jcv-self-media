@@ -663,5 +663,61 @@ class CardTests(unittest.TestCase):
         body = json.loads(output.getvalue())["body"]
         ret_20d = next(m for m in body["sections"]["swing"] if m["id"] == "swing.ret_20d")
         self.assertEqual(ret_20d["value"], ANSWERS["swing.ret_20d"][0])
+        self.assertEqual([ref["date"] for ref in ret_20d["inputs"]],
+                         [benchmark[-1]["date"], benchmark[-21]["date"]])
         self.assertIn({"dataset": "index_tr", "reason": "not_fetched"}, body["missing"])
         self.assertIn({"dataset": "sbl", "reason": "unit_unconfirmed"}, body["missing"])
+
+    def test_online_index_tr_fetch_error_does_not_fabricate_calendar_from_hidden_rows(self):
+        with patch.object(sys, "path", [str(AREA / "tests"), *sys.path]):
+            from test_market_indicators import AS_OF, row as market_row, sample
+        from relaylib.market.store import MarketStore
+        series, benchmark, industry = sample()
+        series.update(industry_index=industry)
+        hidden_pair = [
+            dict(benchmark[idx],
+                 source=dict(benchmark[idx]["source"], fetched_at=benchmark[idx]["date"] + "T16:00:00+08:00"))
+            for idx in (-10, -2)
+        ]
+        series["index_tr"] = hidden_pair
+        series["daytrade"] = [market_row("daytrade", benchmark[-2]["date"], daytrade_ratio=10)]
+        self.market.mkdir(mode=0o700)
+        (self.market / "industry").mkdir(mode=0o700)
+        (self.market / "industry" / "9991.json").write_text(json.dumps([{
+            "date": AS_OF, "industry": "測試", "index_code": "IND_X", "source": "fixture", "market": "twse"}]))
+        for dataset, rows in series.items():
+            files = {}
+            for record in rows:
+                path = self.market / "rows" / dataset / record["code"] / (record["date"][:4] + ".jsonl")
+                files.setdefault(path, []).append(jsjson.canonical(record))
+            for path, lines in files.items():
+                path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+                path.write_text("\n".join(lines) + "\n")
+
+        clock = dt.datetime.fromisoformat(AS_OF + "T23:59:59+08:00")
+        class FailingIndexStore(MarketStore):
+            def rows(self, dataset, code, start, end, *, as_of):
+                if dataset == "index_tr":
+                    raise RelayError("market_source_error", "MFI94U: http_500")
+                return self._visible(dataset, code, start, end, card.cutoff_time(as_of))
+
+            def coverage(self, dataset, code, start, end, *, as_of):
+                return {"have": 1, "expected": 1, "missing_dates": [], "reason": None}
+
+            def industry_of(self, code, *, as_of):
+                return {"industry": "測試", "index_code": "IND_X"}
+
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            status = rk.main(["--home", str(self.home), "card", "9991", "--as-of", AS_OF,
+                              "--market-dir", str(self.market), "--json"],
+                             pins_path=None,
+                             market_factory=lambda root, **kw: FailingIndexStore(root, offline=False, now_fn=lambda: clock))
+        self.assertEqual(status, 3)
+        body = json.loads(output.getvalue())["body"]
+        self.assertIn({"dataset": "index_tr", "reason": "market_source_error"}, body["missing"])
+        by_id = {m["id"]: m for m in body["sections"]["short"]}
+        for ident in ("short.gap", "short.margin_balance_change_1d", "short.sbl_change", "short.daytrade_pct"):
+            with self.subTest(metric=ident):
+                self.assertIsNone(by_id[ident]["value"])
+                self.assertEqual(by_id[ident]["missing"], "no_data")

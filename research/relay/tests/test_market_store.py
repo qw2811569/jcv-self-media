@@ -1459,6 +1459,77 @@ except RelayError as err:
         price_cov = self.store.coverage("price", CODE, PREV, DAY, as_of=CLOCK.isoformat())
         self.assertIn(DAY, price_cov["missing_dates"])
 
+    def test_twse_sbl_partial_backfill_skips_when_finmind_board_unproven(self):
+        from unittest.mock import patch
+        from relaylib.market.store import packed, save
+
+        code = "0024"
+        clock = dt.datetime(2026, 9, 18, 22, tzinfo=TAIPEI)
+        self.market.mkdir(mode=0o700, exist_ok=True)
+        idx_dir = self.market / "rows" / "index_tr" / "TAIEX_TR"
+        idx_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
+        idx_row = {"schema": "market-row/v1", "dataset": "index_tr", "code": "TAIEX_TR",
+                   "date": DAY, "available_at": available_at("index_tr", DAY),
+                   "values": {"close": "100"}, "units": sources.UNITS["index_tr"],
+                   "revision": 0, "crosscheck": None,
+                   "source": {"kind": "twse", "ref": "MFI94U", "fetched_at": clock.isoformat(),
+                              "raw_sha256": "1" * 64}}
+        (idx_dir / "2026.jsonl").write_text(packed(idx_row) + "\n")
+        save(self.market / "coverage" / "paired" / "index_tr" / "TAIEX_TR.json", packed([[DAY, DAY, None]]))
+
+        old_ref = "TWT93U#TWT93U_shares_to_lots+unit-check_2026-12-13_n2,sbl_sell=unit_unconfirmed"
+        sbl_path = self.market / "rows" / "sbl" / code / "2026.jsonl"
+        sbl_path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+        old_row = {"schema": "market-row/v1", "dataset": "sbl", "code": code, "date": DAY,
+                   "available_at": available_at("sbl", DAY),
+                   "values": {"sbl_sell": None, "sbl_balance": "4"},
+                   "units": sources.UNITS["sbl"], "revision": 0, "crosscheck": None,
+                   "source": {"kind": "twse", "ref": old_ref, "fetched_at": clock.isoformat(),
+                              "raw_sha256": "2" * 64}}
+        sbl_path.write_text(packed(old_row) + "\n")
+        save(self.market / "coverage" / "paired" / "sbl" / (code + ".json"), packed([[DAY, DAY, None]]))
+        original = sbl_path.read_bytes()
+
+        # Pre-release price_adj row must not suppress finmind_token_missing when offline/no token.
+        pa_path = self.market / "rows" / "price_adj" / code / "2026.jsonl"
+        pa_path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+        pa_row = {"schema": "market-row/v1", "dataset": "price_adj", "code": code, "date": DAY,
+                  "available_at": available_at("price_adj", DAY), "values": {"close": "10"},
+                  "units": sources.UNITS["price_adj"], "revision": 0, "crosscheck": None,
+                  "source": {"kind": "finmind", "ref": "TaiwanStockPriceAdj",
+                             "fetched_at": DAY + "T12:00:00+08:00", "raw_sha256": "3" * 64}}
+        pa_path.write_text(packed(pa_row) + "\n")
+        no_token = MarketStore(self.market, ledger_dir=self.ledger / "no-tok", now_fn=lambda: clock)
+        with self.assertRaisesRegex(RelayError, "finmind_token_missing"):
+            no_token.rows("price_adj", code, DAY, DAY, as_of=clock.isoformat())
+
+        def reply(req):
+            if req.endpoint == sources.FM["sbl"]:
+                return 200, json.dumps({"status": 200, "data": [
+                    {"date": DAY, "stock_id": code, "SBLShortSalesShortSales": 2000,
+                     "SBLShortSalesCurrentDayBalance": 4000}]}).encode()
+            if req.endpoint in ("t187ap03_L", "mopsfin_t187ap03_O", "tpex_margin_sbl"):
+                return 200, b"[]"
+            if req.endpoint == "TaiwanStockInfo":
+                return 200, json.dumps({"status": 200, "data": []}).encode()
+            if req.endpoint == "TWT93U":
+                return 200, json.dumps({"stat": "OK", "date": DAY.replace("-", ""),
+                                        "fields": ["代號", "當日賣出", "當日餘額"], "data": []}).encode()
+            self.fail(f"unexpected call: {req.kind}/{req.endpoint}")
+
+        with patch.dict(sources.LIMITS, {k: (100, 0) for k in sources.LIMITS}):
+            paired = MarketStore(self.market, ledger_dir=self.ledger / "unproven",
+                                 finmind_env_file="injected", now_fn=lambda: clock,
+                                 transports=dict.fromkeys(sources.LIMITS, reply))
+            row, = paired.rows("sbl", code, DAY, DAY, as_of=clock.isoformat())
+            self.assertEqual(sbl_path.read_bytes(), original)
+            self.assertEqual(row["revision"], 0)
+            self.assertIsNone(row["values"]["sbl_sell"])
+            self.assertIn("sbl_sell=unit_unconfirmed", row["source"]["ref"])
+            self.assertEqual(paired.coverage("sbl", code, DAY, DAY, as_of=clock.isoformat())["reason"],
+                             "unit_unconfirmed")
+            self.assertEqual(list((self.market / "receipts").glob("*-crosscheck-*.json")), [])
+
 
 if __name__ == "__main__":
     unittest.main()

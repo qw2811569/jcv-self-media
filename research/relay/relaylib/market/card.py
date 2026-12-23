@@ -189,7 +189,7 @@ def build_card(store, compute, target, *, cutoff, home, decks, clock, indicator_
     index_start = toolbox.subtract_months(cutoff.date(), WINDOW_MONTHS["index_tr"]).isoformat()
     benchmark = read("index_tr", "TAIEX_TR", index_start)
     hidden_index_dates = set()
-    if hasattr(store, "hidden_calendar_rows"):
+    if benchmark and hasattr(store, "hidden_calendar_rows"):
         hidden_rows = store.hidden_calendar_rows(index_start, end, as_of=as_of)
         if hidden_rows:
             hidden_index_dates = {r["date"] for r in hidden_rows}

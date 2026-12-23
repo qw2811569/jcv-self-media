@@ -197,6 +197,7 @@ class MarketStore:
             # A previous parser may have normalized data without evidence for
             # this board, masked it, or stored a pre-release snapshot. Never
             # reuse those values as a fresh observation.
+            retained_partial_sbl = False
             if old_official:
                 if sources.fetched_before_release(old_official, earliest):
                     old_official = None
@@ -208,6 +209,7 @@ class MarketStore:
                             "sbl", dict(old_official["values"], sbl_sell=None),
                             dict(old_official["source"], ref=old_ref), "twse")
                         old_official = dict(old_official, values=kept, source=kept_src)
+                        retained_partial_sbl = True
                     else:
                         old_official = None
             if old_other and (sources.stale_units(old_other)
@@ -215,6 +217,8 @@ class MarketStore:
                 old_other = None
             official = official or old_official
             other = other or old_other
+            if retained_partial_sbl and official is old_official and (not other or other["values"].get("sbl_sell") is None):
+                continue
             chosen = official or other
             row = dict(chosen, revision=0, crosscheck=None)
             if official and other:
@@ -386,7 +390,7 @@ class MarketStore:
                     batches.append(new_batch)
                     save(batch_path, packed(batches))
                 if not requested:
-                    if dataset == "price_adj" and not self._history(dataset, code, lo, hi):
+                    if dataset == "price_adj" and not self._visible(dataset, code, lo, hi, limit):
                         raise RelayError("finmind_token_missing")
                     if dataset == "fin_q" or (dataset == "industry_index"
                                               and calendar.cutoff(calendar.available_at(dataset, lo)) <= now):
