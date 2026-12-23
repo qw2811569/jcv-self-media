@@ -249,13 +249,48 @@ def parse_day(value):
 
 
 BOARD_UNITS = {"inst", "margin", "sbl", "daytrade"}
+UNIT_CHECK_TWSE = "+unit-check_2026-12-13_n2"
+UNIT_CHECK_2026_12_23 = "+unit-check_2026-12-23"
+UNIT_MARKERS = (UNIT_CHECK_TWSE, UNIT_CHECK_2026_12_23)
+PRE_RELEASE_GUARD = frozenset({
+    "price", "price_adj", "index_tr", "industry_index",
+    "inst", "margin", "sbl", "daytrade", "foreign_hold", "valuation",
+})
+
+
+def _unit_ref(row):
+    return row["source"]["ref"].partition(" | crosscheck=")[0]
+
+
+def unconfirmed_units(row):
+    if not row or row["dataset"] not in BOARD_UNITS or row["source"]["kind"] == "fixture":
+        return False
+    return "unit_unconfirmed" in _unit_ref(row)
 
 
 def legacy_units(row):
     if not row or row["dataset"] not in BOARD_UNITS or row["source"]["kind"] == "fixture":
         return False
-    ref = row["source"]["ref"].partition(" | crosscheck=")[0]
-    return "+unit-check_2026-12-13_n2" not in ref and not ref.endswith("#unit_unconfirmed")
+    ref = _unit_ref(row)
+    return not any(marker in ref for marker in UNIT_MARKERS) and not ref.endswith("#unit_unconfirmed")
+
+
+def stale_units(row):
+    return legacy_units(row) or unconfirmed_units(row)
+
+
+def fetched_before_release(row, earliest_available=None):
+    if not row or row["dataset"] not in PRE_RELEASE_GUARD:
+        return False
+    fetched = (row.get("source") or {}).get("fetched_at")
+    if not fetched:
+        return False
+    if row["dataset"] == "daytrade":
+        base = calendar.cutoff(calendar.available_at("daytrade", row["date"]))
+        release = max(base, earliest_available or calendar.cutoff(row["available_at"]))
+    else:
+        release = calendar.cutoff(calendar.available_at(row["dataset"], row["date"]))
+    return calendar.cutoff(fetched) < release
 
 
 def board_on(date, dated_boards, traded_on):
@@ -264,7 +299,7 @@ def board_on(date, dated_boards, traded_on):
     dated = [r for r in dated_boards if r.get("board_since", r["date"]) <= date]
     if dated:
         return max(dated, key=lambda r: (r["date"], r["source"] != "finmind"))["market"]
-    return "tpex"  # Unproven board: apply the later release and mask unverified units.
+    return None  # Unproven board: caller applies the later release and masks units.
 
 
 def row_evidence(dataset, fields, source, market):
@@ -276,14 +311,17 @@ def row_evidence(dataset, fields, source, market):
     if dataset not in BOARD_UNITS:
         return fields, source
     ref = source["ref"].split("#", 1)[0]
-    if market != "twse":
+    if market not in ("twse", "tpex"):
         return dict.fromkeys(fields), dict(source, ref=ref + "#unit_unconfirmed")
-    evidence = {"inst": "T86_shares_to_lots", "margin": "margin_document_lots",
-                "daytrade": "TWTB4U_shares", "sbl": "TWT93U_shares_to_lots"}
-    ref += "#" + evidence[dataset] + "+unit-check_2026-12-13_n2"
-    if dataset == "sbl":
-        fields = dict(fields, sbl_sell=None)
-        ref += ",sbl_sell=unit_unconfirmed"
+    if market == "twse":
+        evidence = {"inst": "T86_shares_to_lots", "margin": "margin_document_lots",
+                    "daytrade": "TWTB4U_shares", "sbl": "TWT93U_shares_to_lots"}
+        marker = UNIT_CHECK_2026_12_23 if dataset == "sbl" else UNIT_CHECK_TWSE
+    else:
+        evidence = {"inst": "dailyTrade_shares_to_lots", "margin": "tpex_margin_lots",
+                    "daytrade": "tpex_stat_shares", "sbl": "tpex_margin_sbl_shares_to_lots"}
+        marker = UNIT_CHECK_2026_12_23
+    ref += "#" + evidence[dataset] + marker
     return fields, dict(source, ref=ref)
 
 
@@ -318,7 +356,19 @@ def records_by_level(rows):
             "small50_ratio": subtotal(range(1, 9), 0)}
 
 
-def fm_fields(dataset, rows):
+def _lots(value):
+    n = number(value)
+    return n / 1000 if n is not None else None
+
+
+def _scale_lots(fields, keys):
+    scaled = dict(fields)
+    for key in keys:
+        scaled[key] = _lots(scaled.get(key))
+    return scaled
+
+
+def fm_raw_fields(dataset, rows):
     r = rows[0]
     if dataset in ("price", "price_adj"):
         return {"open": r.get("open"), "high": r.get("max"), "low": r.get("min"), "close": r.get("close"),
@@ -327,22 +377,23 @@ def fm_fields(dataset, rows):
         return {"close": r.get("price")}
     if dataset == "inst":
         groups = {r["name"]: diff(r.get("buy"), r.get("sell")) for r in rows if "name" in r}
-        def lots(names):
+        def total(names):
             parts = [groups.get(n) for n in names]
-            return sum(parts) / 1000 if all(v is not None for v in parts) else None
-        foreign = lots(["Foreign_Investor"])
-        trust = lots(["Investment_Trust"])
-        dealer = lots(["Dealer_self", "Dealer_Hedging"])
-        total = lots(["Foreign_Investor", "Foreign_Dealer_Self", "Investment_Trust", "Dealer_self", "Dealer_Hedging"])
-        return dict(foreign_net=foreign, trust_net=trust, dealer_net=dealer, total_net=total)
+            return sum(parts) if all(v is not None for v in parts) else None
+        foreign = total(["Foreign_Investor"])
+        trust = total(["Investment_Trust"])
+        dealer = total(["Dealer_self", "Dealer_Hedging"])
+        all_net = total(["Foreign_Investor", "Foreign_Dealer_Self", "Investment_Trust", "Dealer_self", "Dealer_Hedging"])
+        return dict(foreign_net=foreign, trust_net=trust, dealer_net=dealer, total_net=all_net)
     if dataset == "margin":
         return dict(margin_balance=r.get("MarginPurchaseTodayBalance"),
                     margin_change=diff(r.get("MarginPurchaseTodayBalance"), r.get("MarginPurchaseYesterdayBalance")),
                     short_balance=r.get("ShortSaleTodayBalance"),
                     short_change=diff(r.get("ShortSaleTodayBalance"), r.get("ShortSaleYesterdayBalance")))
     if dataset == "sbl":
-        balance = number(r.get("SBLShortSalesCurrentDayBalance"))
-        return {"sbl_balance": balance / 1000 if balance is not None else None}
+        return {"sbl_sell": r.get("SBLShortSalesShortSales"),
+                "sbl_balance": r.get("SBLShortSalesCurrentDayBalance"),
+                "short_balance": r.get("MarginShortSalesCurrentDayBalance")}
     if dataset == "daytrade":
         return {"daytrade_volume": r.get("Volume"), "daytrade_ratio": None}
     if dataset == "foreign_hold":
@@ -360,6 +411,34 @@ def fm_fields(dataset, rows):
     return {}
 
 
+def fm_fields(dataset, rows):
+    fields = fm_raw_fields(dataset, rows)
+    if dataset == "inst":
+        return _scale_lots(fields, ("foreign_net", "trust_net", "dealer_net", "total_net"))
+    if dataset == "sbl":
+        return {"sbl_sell": _lots(fields.get("sbl_sell")),
+                "sbl_balance": _lots(fields.get("sbl_balance"))}
+    return fields
+
+
+def fm_groups(body, ds, *, code=None, tracked=None):
+    target = INDEX_IDS.get(code, code) if code is not None else None
+    bins = defaultdict(list)
+    for row in body["data"]:
+        symbol = str(row.get("stock_id", ""))
+        if target is not None and symbol != target:
+            continue
+        if tracked is not None and symbol not in tracked:
+            continue
+        date = parse_day(row.get("date"))
+        if ds == "revenue" and row.get("revenue_year") and row.get("revenue_month"):
+            date = dt.date(int(row["revenue_year"]), int(row["revenue_month"]), 1).isoformat()
+        if date:
+            key = (symbol, date) if tracked is not None else date
+            bins[key].append(row)
+    return bins.items()
+
+
 def finmind(dataset, code, start, end, vintage):
     return Request("finmind", dataset, prices.FinMindPrices.url,
                    dict(dataset=dataset, data_id=code, start_date=start, end_date=end), vintage=vintage)
@@ -367,16 +446,7 @@ def finmind(dataset, code, start, end, vintage):
 
 def fm_records(raw, ds, code):
     body = json.loads(raw, parse_float=Decimal)
-    bins = defaultdict(list)
-    for row in body["data"]:
-        if str(row.get("stock_id", "")) != INDEX_IDS.get(code, code):
-            continue
-        date = parse_day(row.get("date"))
-        if ds == "revenue" and row.get("revenue_year") and row.get("revenue_month"):
-            date = dt.date(int(row["revenue_year"]), int(row["revenue_month"]), 1).isoformat()
-        if date:
-            bins[date].append(row)
-    for date, rows in bins.items():
+    for date, rows in fm_groups(body, ds, code=code):
         yield date, values(ds, fm_fields(ds, rows)), None
 
 
@@ -533,7 +603,7 @@ def table_rows(body, endpoint=None):
                 yield dict(zip(headers, cells)), cells, str(table.get("title", ""))
 
 
-def official_fields(ds, r, cells, title, kind):
+def official_raw_fields(ds, r, cells, title, kind):
     if ds == "price":
         result = {"open": pick(r, "開盤價", "開盤"), "high": pick(r, "最高價", "最高"),
                   "low": pick(r, "最低價", "最低"), "close": pick(r, "收盤價", "收盤"),
@@ -548,29 +618,24 @@ def official_fields(ds, r, cells, title, kind):
     if ds == "industry_index":
         return {"close": pick(r, "收盤指數", "收市", "收盤", "指數值")}
     if ds == "inst":
-        def lots(*keys):
-            v = number(pick(r, *keys))
-            return v / 1000 if v is not None else None
         if kind == "tpex":
             # The daily JSON repeats the same three labels for seven groups but
-            # does not identify the owners of those groups. Only named fields
-            # are evidence; the series provider can supply the remaining values.
-            return {"foreign_net": lots("外資及陸資買賣超股數(不含外資自營商)"), "trust_net": lots("投信買賣超股數"),
-                    "dealer_net": lots("自營商買賣超股數"), "total_net": lots("三大法人買賣超股數合計")}
-        return {"foreign_net": lots("外陸資買賣超股數(不含外資自營商)", "外資及陸資買賣超股數(不含外資自營商)"),
-                "trust_net": lots("投信買賣超股數"), "dealer_net": lots("自營商買賣超股數"),
-                "total_net": lots("三大法人買賣超股數")}
+            # does not identify the owners of those groups. Only the named total
+            # is evidence; the series provider supplies the category breakdown.
+            return {"foreign_net": None, "trust_net": None, "dealer_net": None,
+                    "total_net": r.get("三大法人買賣超股數合計")}
+        return {"foreign_net": pick(r, "外陸資買賣超股數(不含外資自營商)", "外資及陸資買賣超股數(不含外資自營商)"),
+                "trust_net": r.get("投信買賣超股數"), "dealer_net": r.get("自營商買賣超股數"),
+                "total_net": r.get("三大法人買賣超股數")}
     if ds == "margin":
         if kind == "twse" and len(cells) >= 14 and "今日餘額" in r and "前日餘額" in r:
             return {"margin_balance": cells[6], "margin_change": diff(cells[6], cells[5]),
                     "short_balance": cells[12], "short_change": diff(cells[12], cells[11])}
         return {}
     if ds == "sbl":
-        def lots(*names):
-            val = number(pick(r, *names))
-            return val / 1000 if val is not None else None
-        return {"sbl_sell": lots("借券賣出當日賣出", "借券賣出", "當日賣出"),
-                "sbl_balance": lots("借券賣出當日餘額", "借券賣出餘額", "當日餘額")}
+        return {"sbl_sell": pick(r, "借券賣出當日賣出", "借券賣出", "當日賣出"),
+                "sbl_balance": pick(r, "借券賣出當日餘額", "借券賣出餘額", "當日餘額"),
+                "short_balance": r.get("今日餘額")}
     if ds == "daytrade":
         return {"daytrade_volume": pick(r, "當日沖銷交易成交股數", "當日沖銷成交股數", "當沖成交股數"),
                 "daytrade_ratio": pick(r, "當沖成交股數占比", "當日沖銷交易成交股數占比(%)")}
@@ -581,6 +646,72 @@ def official_fields(ds, r, cells, title, kind):
         return {"pe": pick(r, "本益比", "本益比(倍)"), "pb": pick(r, "股價淨值比", "股價淨值比(倍)"),
                 "dividend_yield": pick(r, "殖利率(%)", "殖利率")}
     return {}
+
+
+def official_fields(ds, r, cells, title, kind):
+    fields = official_raw_fields(ds, r, cells, title, kind)
+    if ds == "inst":
+        return _scale_lots(fields, ("foreign_net", "trust_net", "dealer_net", "total_net"))
+    if ds == "sbl":
+        return {"sbl_sell": _lots(fields.get("sbl_sell")),
+                "sbl_balance": _lots(fields.get("sbl_balance"))}
+    return fields
+
+
+def otc_snapshot_raw_fields(ds, r):
+    if ds == "index_tr":
+        return {"close": r.get("TPExTotalReturnIndex")}
+    if ds == "valuation":
+        return {"pe": r.get("PriceEarningRatio"), "pb": r.get("PriceBookRatio"),
+                "dividend_yield": r.get("YieldRatio")}
+    if ds == "foreign_hold":
+        return {"foreign_ratio": r.get("PercentageOfSharesOC/FMIHeld")}
+    if ds == "margin":
+        return {"margin_balance": r.get("MarginPurchaseBalance"),
+                "short_balance": r.get("ShortSaleBalance"),
+                "margin_change": diff(r.get("MarginPurchaseBalance"), r.get("MarginPurchaseBalancePreviousDay")),
+                "short_change": diff(r.get("ShortSaleBalance"), r.get("ShortSaleBalancePreviousDay"))}
+    if ds == "sbl":
+        return {"sbl_sell": r.get("SecuritiesBorrowingSale"),
+                "sbl_balance": r.get("SecuritiesBorrowingBalanceOfTheMarketDay"),
+                "short_balance": r.get("SaleBalanceOfTheMarketDay")}
+    return {}
+
+
+def otc_snapshot_rows(body, endpoint, ds, *, code=None, tracked=None):
+    if not isinstance(body, list) or not all(isinstance(r, dict) for r in body):
+        raise source_error(endpoint, "shape")
+    for r in body:
+        symbol = str(r.get("SecuritiesCompanyCode", "")).strip()
+        if ds != "index_tr":
+            if code is not None and symbol != code:
+                continue
+            if tracked is not None and symbol not in tracked:
+                continue
+        date = parse_day(r.get("Date"))
+        if not date:
+            continue
+        yield symbol, date, otc_snapshot_raw_fields(ds, r)
+
+
+def official_table_rows(body, endpoint, ds, kind, *, code=None, tracked=None, req_date=None):
+    for r, cells, title in table_rows(body, endpoint):
+        symbol = ""
+        if ds not in ("industry_index", "index_tr", "price"):
+            symbol = str(pick(r, "證券代號", "股票代號", "代號", "有價證券代號") or "").strip()
+            if code is not None and symbol != code:
+                continue
+            if tracked is not None and symbol not in tracked:
+                continue
+        if ds == "industry_index":
+            label = pick(r, "指數", "指數名稱", "類股名稱")
+            if not label or "報酬" in str(label) or (code is not None and industry_code(kind, label) != code):
+                continue
+        explicit = parse_day(pick(r, "日期", "資料日期", "交易日期"))
+        date = explicit or parse_day(body.get("date"))
+        if not date or (req_date is not None and not explicit and date != req_date):
+            continue
+        yield symbol, date, r, cells, title
 
 
 def records(req, raw, ds, code):
@@ -627,35 +758,12 @@ def records(req, raw, ds, code):
                                     "revenue_yoy": pick(r, "營業收入-去年同月增減(%)", "YoY", "去年同月增減(%)")}), None
         return
     if req.kind == "tpex" and req.endpoint in OTC_SNAPSHOT.values():
-        if not isinstance(body, list) or not all(isinstance(r, dict) for r in body):
-            raise source_error(req.endpoint, "shape")
-        for r in body:
-            if ds != "index_tr" and str(r.get("SecuritiesCompanyCode", "")).strip() != code:
-                continue
-            date = parse_day(r.get("Date"))
-            if not date:
-                continue
-            fields = {"close": r.get("TPExTotalReturnIndex"), "pe": r.get("PriceEarningRatio"),
-                      "pb": r.get("PriceBookRatio"), "dividend_yield": r.get("YieldRatio"),
-                      "foreign_ratio": r.get("PercentageOfSharesOC/FMIHeld"),
-                      "margin_balance": r.get("MarginPurchaseBalance"), "short_balance": r.get("ShortSaleBalance"),
-                      "margin_change": diff(r.get("MarginPurchaseBalance"), r.get("MarginPurchaseBalancePreviousDay")),
-                      "short_change": diff(r.get("ShortSaleBalance"), r.get("ShortSaleBalancePreviousDay"))}
-            yield date, values(ds, {} if ds == "margin" else fields), None
+        for _, date, raw_fields in otc_snapshot_rows(body, req.endpoint, ds, code=code):
+            normalized = _scale_lots(raw_fields, ("sbl_sell", "sbl_balance")) if ds == "sbl" else raw_fields
+            yield date, values(ds, normalized), None
         return
-    for r, cells, title in table_rows(body, req.endpoint):
-        if ds not in ("industry_index", "index_tr", "price"):
-            symbol = pick(r, "證券代號", "股票代號", "代號", "有價證券代號")
-            if str(symbol).strip() != code:
-                continue
-        if ds == "industry_index":
-            label = pick(r, "指數", "指數名稱", "類股名稱")
-            if not label or "報酬" in str(label) or industry_code(req.kind, label) != code:
-                continue
-        explicit = parse_day(pick(r, "日期", "資料日期", "交易日期"))
-        date = explicit or parse_day(body.get("date"))
-        if not date or (not explicit and date != req.date):
-            continue
+    for _, date, r, cells, title in official_table_rows(
+            body, req.endpoint, ds, req.kind, code=code, req_date=req.date):
         fields = values(ds, official_fields(ds, r, cells, title, req.kind))
         if any(v is not None for v in fields.values()) or ds == "margin":
             yield date, fields, None
@@ -742,54 +850,47 @@ UNIT_PAIRS = (
     ("T86.dealer_net", "TaiwanStockInstitutionalInvestorsBuySell.dealer_net"),
     ("T86.total_net", "TaiwanStockInstitutionalInvestorsBuySell.total_net"),
     ("TWTB4U.daytrade_volume", "TaiwanStockDayTrading.daytrade_volume"),
+    ("tpex_margin_sbl.short_balance", "tpex_mainboard_margin_balance.short_balance"),
+    ("tpex_margin_sbl.short_balance", "TaiwanStockMarginPurchaseShortSale.short_balance"),
+    ("tpex_margin_sbl.sbl_sell", "TaiwanDailyShortSaleBalances.sbl_sell"),
+    ("tpex_margin_sbl.sbl_balance", "TaiwanDailyShortSaleBalances.sbl_balance"),
+    ("tpex_mainboard_margin_balance.margin_balance", "TaiwanStockMarginPurchaseShortSale.margin_balance"),
+    ("tpex_mainboard_margin_balance.short_balance", "TaiwanStockMarginPurchaseShortSale.short_balance"),
+    ("dailyTrade.total_net", "TaiwanStockInstitutionalInvestorsBuySell.total_net"),
+    ("stat.daytrade_volume", "TaiwanStockDayTrading.daytrade_volume"),
 )
+UNIT_ENDPOINT_META = {
+    "TWT93U": ("twse", "sbl"),
+    "MI_MARGN": ("twse", "margin"),
+    "T86": ("twse", "inst"),
+    "TWTB4U": ("twse", "daytrade"),
+    "dailyTrade": ("tpex", "inst"),
+    "tpex_mainboard_margin_balance": ("tpex", "margin"),
+    "tpex_margin_sbl": ("tpex", "sbl"),
+    "stat": ("tpex", "daytrade"),
+    FM["inst"]: ("finmind", "inst"),
+    FM["margin"]: ("finmind", "margin"),
+    FM["sbl"]: ("finmind", "sbl"),
+    FM["daytrade"]: ("finmind", "daytrade"),
+}
 UNIT_ENDPOINTS = {key.split(".")[0] for pair in UNIT_PAIRS for key in pair}
 
 
 def raw_unit_observations(endpoint, raw, tracked):
+    kind, ds = UNIT_ENDPOINT_META[endpoint]
     body = json.loads(raw, parse_float=Decimal)
-    if endpoint.startswith("Taiwan"):
-        groups = defaultdict(list)
-        for row in body["data"]:
-            code, date = str(row.get("stock_id", "")), parse_day(row.get("date"))
-            if code in tracked and date:
-                groups[(code, date)].append(row)
-        for key, rows in groups.items():
-            row = rows[0]
-            if endpoint == FM["inst"]:
-                net = fm_fields("inst", rows)
-                fields = {k: number(v) * 1000 for k, v in net.items() if number(v) is not None}
-            elif endpoint == FM["margin"]:
-                fields = {"short_balance": row.get("ShortSaleTodayBalance"),
-                          "margin_balance": row.get("MarginPurchaseTodayBalance")}
-            elif endpoint == FM["sbl"]:
-                fields = {"short_balance": row.get("MarginShortSalesCurrentDayBalance"),
-                          "sbl_sell": row.get("SBLShortSalesShortSales"),
-                          "sbl_balance": row.get("SBLShortSalesCurrentDayBalance")}
-            else:
-                fields = {"daytrade_volume": row.get("Volume")}
-            yield key, fields
+    if kind == "finmind":
+        for key, rows in fm_groups(body, ds, tracked=tracked):
+            yield key, fm_raw_fields(ds, rows)
         return
-    date = parse_day(body.get("date"))
-    for row, cells, _ in table_rows(body, endpoint):
-        code = str(pick(row, "代號", "證券代號", "股票代號")).strip()
-        if code not in tracked or not date:
-            continue
-        if endpoint == "TWT93U":
-            fields = {"sbl_sell": row.get("當日賣出"), "sbl_balance": row.get("當日餘額"),
-                      "short_balance": row.get("今日餘額")}
-        elif endpoint == "MI_MARGN":
-            # The stock table has two groups of six values; its repeated labels
-            # alone cannot distinguish the margin and short balances.
-            if len(cells) < 14 or "今日餘額" not in row or "前日餘額" not in row:
-                continue
-            fields = {"margin_balance": cells[6], "short_balance": cells[12]}
-        elif endpoint == "T86":
-            fields = {"foreign_net": row.get("外陸資買賣超股數(不含外資自營商)"), "trust_net": row.get("投信買賣超股數"),
-                      "dealer_net": row.get("自營商買賣超股數"), "total_net": row.get("三大法人買賣超股數")}
-        else:
-            fields = {"daytrade_volume": row.get("當日沖銷交易成交股數")}
-        yield (code, date), fields
+    if kind == "tpex" and endpoint in OTC_SNAPSHOT.values():
+        for code, date, fields in otc_snapshot_rows(body, endpoint, ds, tracked=tracked):
+            yield (code, date), fields
+        return
+    for code, date, r, cells, title in official_table_rows(body, endpoint, ds, kind, tracked=tracked):
+        fields = official_raw_fields(ds, r, cells, title, kind)
+        if fields:
+            yield (code, date), fields
 
 
 def unit_buckets(series):

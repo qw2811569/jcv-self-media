@@ -8,7 +8,7 @@ import re
 
 from .. import financials, jsjson, toolbox
 from ..common import RelayError, TAIPEI, TW_CODE, is_iso_date, parse_time, taipei_now, write_atomic
-from . import rulers
+from . import calendar, rulers
 from .indicators import History, Missing, compute_all
 from .store import MarketStore, private_dir
 
@@ -431,7 +431,9 @@ def scan_table(cards, sort):
 
 
 def run(args, *, pins_path, store_factory=None, compute=None, clock=None, indicator_datasets=None, ledger_dir=None):
-    cutoff = cutoff_time(args.as_of)
+    clock_fn = clock or taipei_now
+    as_of = calendar.resolve_as_of(args.as_of, clock_fn())
+    cutoff = cutoff_time(as_of)
     home = toolbox.resolve_rk_home(args.home)
     registry = toolbox.load_company_registry(home, pins_path=pins_path)
     queries = scan_queries(args.company) if args.command == "scan" else [args.company]

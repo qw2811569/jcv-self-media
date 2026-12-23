@@ -145,9 +145,11 @@ def main(
 
             market_dir = getattr(args, "market_dir", None) or os.environ.get("RK_MARKET_DIR")
             market_dir = market_dir or toolbox.resolve_rk_home(home) / "market"
-            cache = (market_factory or store.MarketStore)(
-                market_dir, offline=args.market_action != "fetch", ledger_dir=ledger_dir,
-                finmind_env_file=getattr(args, "finmind_env_file", None))
+            store_kwargs = dict(offline=args.market_action != "fetch", ledger_dir=ledger_dir,
+                                finmind_env_file=getattr(args, "finmind_env_file", None))
+            if market_clock is not None:
+                store_kwargs["now_fn"] = market_clock
+            cache = (market_factory or store.MarketStore)(market_dir, **store_kwargs)
             cache.home = home
             try:
                 if args.market_action == "unit-check":
@@ -157,11 +159,12 @@ def main(
                     report = cache.status(as_of=cache.now().isoformat())
                     code = 0
                 else:
-                    limit = calendar.cutoff(args.as_of)
+                    as_of = calendar.resolve_as_of(args.as_of, cache.now())
+                    limit = calendar.cutoff(as_of)
                     registry = toolbox.load_company_registry(toolbox.resolve_rk_home(home), pins_path=pins_path)
                     target = toolbox.resolve_company(args.company, registry)
                     report, code = store.fetch_company(cache, target["stock_code"], limit.date().isoformat(),
-                                                       args.days, args.as_of)
+                                                       args.days, as_of)
             except RelayError as error:
                 if error.code not in store.EXIT_CODES:
                     raise

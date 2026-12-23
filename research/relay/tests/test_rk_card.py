@@ -501,3 +501,84 @@ class CardTests(unittest.TestCase):
             self.market = root
             self.assertEqual(self.cli("card", "9991", "--json")[0], 2)
         self.assertFalse((self.home / "9991").exists())
+
+    def test_prerelease_daytrade_zero_ignored_in_card(self):
+        with patch.object(sys, "path", [str(AREA / "tests"), *sys.path]):
+            from test_market_indicators import AS_OF, row as market_row, sample
+        series, benchmark, industry = sample()
+        series.update(index_tr=benchmark, industry_index=industry)
+        series["daytrade"] = [dict(
+            market_row("daytrade", AS_OF, daytrade_volume=0, daytrade_ratio=None),
+            source={"kind": "finmind", "ref": "TaiwanStockDayTrading",
+                    "fetched_at": AS_OF + "T19:00:00+08:00", "raw_sha256": "5" * 64})]
+        self.market.mkdir(mode=0o700)
+        for dataset, rows in series.items():
+            files = {}
+            for record in rows:
+                path = self.market / "rows" / dataset / record["code"] / (record["date"][:4] + ".jsonl")
+                files.setdefault(path, []).append(jsjson.canonical(record))
+            for path, lines in files.items():
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("\n".join(lines) + "\n")
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            status = rk.main(["--home", str(self.home), "card", "9991", "--as-of", AS_OF,
+                              "--market-dir", str(self.market), "--offline", "--json"],
+                             pins_path=None)
+        self.assertEqual(status, 3)
+        body = json.loads(output.getvalue())["body"]
+        dt_metric = next(item for item in body["sections"]["short"] if item["id"] == "short.daytrade_pct")
+        self.assertIsNone(dt_metric["value"])
+        self.assertEqual(dt_metric["missing"], "no_data")
+        self.assertIn("daytrade", {gap["dataset"] for gap in body["missing"]})
+
+    def test_as_of_today_yesterday_and_timestamp_card_and_scan(self):
+        today_now = dt.datetime(2026, 9, 15, 19, 0, 0, tzinfo=dt.timezone(dt.timedelta(hours=8)))
+        tomorrow_now = dt.datetime(2026, 9, 16, 19, 0, 0, tzinfo=dt.timezone(dt.timedelta(hours=8)))
+
+        def make_store(root, *, offline, **kwargs):
+            class ClockStore(Store):
+                def rows(self, dataset, code, start, end, *, as_of):
+                    limit = card.cutoff_time(as_of)
+                    release_hm = "20:00" if dataset == "inst" else "17:30"
+                    release = card.cutoff_time(DATE + "T" + release_hm + ":00+08:00")
+                    if release > limit:
+                        return []
+                    row = dict(schema="market-row/v1", dataset=dataset, code=code, date=DATE,
+                               available_at=release.isoformat(), revision=0, values={"close": "2"},
+                               units={"close": "twd"}, source={"ref": "fixture/daily", "kind": "fixture",
+                               "fetched_at": release.isoformat(), "raw_sha256": "1" * 64})
+                    return [row]
+            return ClockStore(root, offline=True)
+
+        def invoke(command, as_of_arg, clock_dt, extra=()):
+            out = io.StringIO()
+            with patch.dict(os.environ, {"RK_MARKET_DIR": str(self.market)}), contextlib.redirect_stdout(out):
+                rk.main(["--home", str(self.home), command, "9991", "--offline", "--as-of", as_of_arg, *extra],
+                        pins_path=None, market_factory=make_store,
+                        market_compute=indicators, market_clock=lambda: clock_dt,
+                        market_indicator_datasets=DATASETS)
+            return out.getvalue()
+
+        card_today = json.loads(invoke("card", DATE, today_now, ("--json",)))
+        self.assertEqual(card_today["body"]["as_of"], "2026-09-15T19:00:00+08:00")
+        self.assertIn("2026-09-15T19:00:00+08:00", invoke("card", DATE, today_now).splitlines()[0])
+        self.assertIn("inst", {g["dataset"] for g in card_today["body"]["missing"]})
+        self.assertNotIn("price_adj", {g["dataset"] for g in card_today["body"]["missing"]})
+
+        scan_today = json.loads(invoke("scan", DATE, today_now, ("--json",)))
+        self.assertEqual(scan_today["as_of"], "2026-09-15T19:00:00+08:00")
+
+        yday_date = invoke("card", DATE, tomorrow_now, ("--json",))
+        yday_explicit = invoke("card", DATE + "T23:59:59+08:00", tomorrow_now, ("--json",))
+        self.assertEqual(yday_date, yday_explicit)
+        self.assertEqual(json.loads(yday_date)["body"]["as_of"], "2026-09-15T23:59:59+08:00")
+
+        scan_yday = invoke("scan", DATE, tomorrow_now, ("--json",))
+        scan_yday_explicit = invoke("scan", DATE + "T23:59:59+08:00", tomorrow_now, ("--json",))
+        self.assertEqual(scan_yday, scan_yday_explicit)
+
+        explicit_card = json.loads(invoke("card", DATE + "T18:00+08:00", today_now, ("--json",)))
+        self.assertEqual(explicit_card["body"]["as_of"], "2026-09-15T18:00:00+08:00")
+        explicit_scan = json.loads(invoke("scan", DATE + "T18:00+08:00", today_now, ("--json",)))
+        self.assertEqual(explicit_scan["as_of"], "2026-09-15T18:00:00+08:00")
