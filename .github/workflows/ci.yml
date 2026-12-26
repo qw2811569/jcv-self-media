@@ -156,6 +156,14 @@ jobs:
         shell: bash
         run: python3 -c 'import sys; sys.exit(sys.version_info[:2] != (3, 9))'
 
+      - name: Test syntax checker
+        shell: bash
+        run: python3 -I -B scripts/test_check_syntax.py -v
+
+      - name: Check syntax (Python, JavaScript, Shell)
+        shell: bash
+        run: python3 -I -B scripts/check_syntax.py
+
       - name: Install dependencies
         shell: bash
         run: npm ci
