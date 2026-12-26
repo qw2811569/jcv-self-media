@@ -501,3 +501,223 @@ class CardTests(unittest.TestCase):
             self.market = root
             self.assertEqual(self.cli("card", "9991", "--json")[0], 2)
         self.assertFalse((self.home / "9991").exists())
+
+    def test_prerelease_daytrade_zero_ignored_in_card(self):
+        with patch.object(sys, "path", [str(AREA / "tests"), *sys.path]):
+            from test_market_indicators import AS_OF, row as market_row, sample
+        series, benchmark, industry = sample()
+        series.update(index_tr=benchmark, industry_index=industry)
+        series["daytrade"] = [dict(
+            market_row("daytrade", AS_OF, daytrade_volume=0, daytrade_ratio=None),
+            source={"kind": "finmind", "ref": "TaiwanStockDayTrading",
+                    "fetched_at": AS_OF + "T19:00:00+08:00", "raw_sha256": "5" * 64})]
+        self.market.mkdir(mode=0o700)
+        for dataset, rows in series.items():
+            files = {}
+            for record in rows:
+                path = self.market / "rows" / dataset / record["code"] / (record["date"][:4] + ".jsonl")
+                files.setdefault(path, []).append(jsjson.canonical(record))
+            for path, lines in files.items():
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("\n".join(lines) + "\n")
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            status = rk.main(["--home", str(self.home), "card", "9991", "--as-of", AS_OF,
+                              "--market-dir", str(self.market), "--offline", "--json"],
+                             pins_path=None)
+        self.assertEqual(status, 3)
+        body = json.loads(output.getvalue())["body"]
+        dt_metric = next(item for item in body["sections"]["short"] if item["id"] == "short.daytrade_pct")
+        self.assertIsNone(dt_metric["value"])
+        self.assertEqual(dt_metric["missing"], "no_data")
+        self.assertIn("daytrade", {gap["dataset"] for gap in body["missing"]})
+
+    def test_as_of_today_yesterday_and_timestamp_card_and_scan(self):
+        today_now = dt.datetime(2026, 9, 15, 19, 0, 0, tzinfo=dt.timezone(dt.timedelta(hours=8)))
+        tomorrow_now = dt.datetime(2026, 9, 16, 19, 0, 0, tzinfo=dt.timezone(dt.timedelta(hours=8)))
+
+        def make_store(root, *, offline, **kwargs):
+            class ClockStore(Store):
+                def rows(self, dataset, code, start, end, *, as_of):
+                    limit = card.cutoff_time(as_of)
+                    release_hm = "20:00" if dataset == "inst" else "17:30"
+                    release = card.cutoff_time(DATE + "T" + release_hm + ":00+08:00")
+                    if release > limit:
+                        return []
+                    row = dict(schema="market-row/v1", dataset=dataset, code=code, date=DATE,
+                               available_at=release.isoformat(), revision=0, values={"close": "2"},
+                               units={"close": "twd"}, source={"ref": "fixture/daily", "kind": "fixture",
+                               "fetched_at": release.isoformat(), "raw_sha256": "1" * 64})
+                    return [row]
+            return ClockStore(root, offline=True)
+
+        def invoke(command, as_of_arg, clock_dt, extra=()):
+            out = io.StringIO()
+            with patch.dict(os.environ, {"RK_MARKET_DIR": str(self.market)}), contextlib.redirect_stdout(out):
+                rk.main(["--home", str(self.home), command, "9991", "--offline", "--as-of", as_of_arg, *extra],
+                        pins_path=None, market_factory=make_store,
+                        market_compute=indicators, market_clock=lambda: clock_dt,
+                        market_indicator_datasets=DATASETS)
+            return out.getvalue()
+
+        card_today = json.loads(invoke("card", DATE, today_now, ("--json",)))
+        self.assertEqual(card_today["body"]["as_of"], "2026-09-15T19:00:00+08:00")
+        self.assertIn("2026-09-15T19:00:00+08:00", invoke("card", DATE, today_now).splitlines()[0])
+        self.assertIn("inst", {g["dataset"] for g in card_today["body"]["missing"]})
+        self.assertNotIn("price_adj", {g["dataset"] for g in card_today["body"]["missing"]})
+
+        scan_today = json.loads(invoke("scan", DATE, today_now, ("--json",)))
+        self.assertEqual(scan_today["as_of"], "2026-09-15T19:00:00+08:00")
+
+        yday_date = invoke("card", DATE, tomorrow_now, ("--json",))
+        yday_explicit = invoke("card", DATE + "T23:59:59+08:00", tomorrow_now, ("--json",))
+        self.assertEqual(yday_date, yday_explicit)
+        self.assertEqual(json.loads(yday_date)["body"]["as_of"], "2026-09-15T23:59:59+08:00")
+
+        scan_yday = invoke("scan", DATE, tomorrow_now, ("--json",))
+        scan_yday_explicit = invoke("scan", DATE + "T23:59:59+08:00", tomorrow_now, ("--json",))
+        self.assertEqual(scan_yday, scan_yday_explicit)
+
+        explicit_card = json.loads(invoke("card", DATE + "T18:00+08:00", today_now, ("--json",)))
+        self.assertEqual(explicit_card["body"]["as_of"], "2026-09-15T18:00:00+08:00")
+        explicit_scan = json.loads(invoke("scan", DATE + "T18:00+08:00", today_now, ("--json",)))
+        self.assertEqual(explicit_scan["as_of"], "2026-09-15T18:00:00+08:00")
+
+    def test_prerelease_cached_index_tr_reports_missing_in_card(self):
+        with patch.object(sys, "path", [str(AREA / "tests"), *sys.path]):
+            from test_market_indicators import AS_OF, sample
+        series, benchmark, industry = sample()
+        series.update(index_tr=benchmark, industry_index=industry)
+        # Mark the latest session as pre-release on index_tr and price_adj.
+        early_day = benchmark[-1]["date"]
+        series["index_tr"][-1] = dict(
+            series["index_tr"][-1],
+            source=dict(series["index_tr"][-1]["source"], fetched_at=early_day + "T16:00:00+08:00"))
+        series["price_adj"][-1] = dict(
+            series["price_adj"][-1],
+            source=dict(series["price_adj"][-1]["source"], fetched_at=early_day + "T16:00:00+08:00"))
+        self.market.mkdir(mode=0o700)
+        for dataset, rows in series.items():
+            files = {}
+            for record in rows:
+                path = self.market / "rows" / dataset / record["code"] / (record["date"][:4] + ".jsonl")
+                files.setdefault(path, []).append(jsjson.canonical(record))
+            for path, lines in files.items():
+                path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+                path.write_text("\n".join(lines) + "\n")
+        coverage = self.market / "coverage" / "official" / "index_tr"
+        coverage.mkdir(mode=0o700, parents=True)
+        (coverage / "TAIEX_TR.json").write_text(json.dumps([[benchmark[0]["date"], AS_OF, None]]))
+
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            status = rk.main(["--home", str(self.home), "card", "9991", "--as-of", AS_OF,
+                              "--market-dir", str(self.market), "--offline", "--json"],
+                             pins_path=None)
+        self.assertEqual(status, 3)
+        body = json.loads(output.getvalue())["body"]
+        self.assertIn({"dataset": "index_tr", "reason": "not_fetched"}, body["missing"])
+        ret_20d = next(m for m in body["sections"]["swing"] if m["id"] == "swing.ret_20d")
+        self.assertIsNone(ret_20d["value"])
+        self.assertEqual(ret_20d["missing"], "insufficient_history")
+
+    def test_prerelease_cached_index_tr_middle_of_window_preserves_ret20d_and_other_gaps(self):
+        with patch.object(sys, "path", [str(AREA / "tests"), *sys.path]):
+            from test_market_indicators import ANSWERS, AS_OF, sample
+        series, benchmark, industry = sample()
+        series.update(index_tr=benchmark, industry_index=industry)
+        mid_day = benchmark[-10]["date"]
+        orig_source = {"kind": "twse", "ref": "MFI94U", "fetched_at": mid_day + "T16:00:00+08:00",
+                       "raw_sha256": "a" * 64}
+        series["index_tr"][-10] = dict(series["index_tr"][-10], source=orig_source)
+        sbl_last = series["sbl"][-1]
+        series["sbl"][-1] = dict(
+            sbl_last,
+            values=dict.fromkeys(sbl_last["values"]),
+            source=dict(sbl_last["source"], kind="tpex", ref="tpex_margin_sbl#unit_unconfirmed"))
+        self.market.mkdir(mode=0o700)
+        for dataset, rows in series.items():
+            files = {}
+            for record in rows:
+                path = self.market / "rows" / dataset / record["code"] / (record["date"][:4] + ".jsonl")
+                files.setdefault(path, []).append(jsjson.canonical(record))
+            for path, lines in files.items():
+                path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+                path.write_text("\n".join(lines) + "\n")
+        coverage = self.market / "coverage" / "official" / "index_tr"
+        coverage.mkdir(mode=0o700, parents=True)
+        (coverage / "TAIEX_TR.json").write_text(json.dumps([[benchmark[0]["date"], AS_OF, None]]))
+
+        hidden = card.MarketStore(self.market, offline=True).hidden_calendar_rows(
+            benchmark[0]["date"], AS_OF, as_of=AS_OF)
+        self.assertEqual(len(hidden), 1)
+        self.assertEqual(hidden[0]["source"], orig_source)
+        self.assertIsNone(hidden[0]["values"]["close"])
+
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            status = rk.main(["--home", str(self.home), "card", "9991", "--as-of", AS_OF,
+                              "--market-dir", str(self.market), "--offline", "--json"],
+                             pins_path=None)
+        self.assertEqual(status, 3)
+        body = json.loads(output.getvalue())["body"]
+        ret_20d = next(m for m in body["sections"]["swing"] if m["id"] == "swing.ret_20d")
+        self.assertEqual(ret_20d["value"], ANSWERS["swing.ret_20d"][0])
+        self.assertEqual([ref["date"] for ref in ret_20d["inputs"]],
+                         [benchmark[-1]["date"], benchmark[-21]["date"]])
+        self.assertIn({"dataset": "index_tr", "reason": "not_fetched"}, body["missing"])
+        self.assertIn({"dataset": "sbl", "reason": "unit_unconfirmed"}, body["missing"])
+
+    def test_online_index_tr_fetch_error_does_not_fabricate_calendar_from_hidden_rows(self):
+        with patch.object(sys, "path", [str(AREA / "tests"), *sys.path]):
+            from test_market_indicators import AS_OF, row as market_row, sample
+        from relaylib.market.store import MarketStore
+        series, benchmark, industry = sample()
+        series.update(industry_index=industry)
+        hidden_pair = [
+            dict(benchmark[idx],
+                 source=dict(benchmark[idx]["source"], fetched_at=benchmark[idx]["date"] + "T16:00:00+08:00"))
+            for idx in (-10, -2)
+        ]
+        series["index_tr"] = hidden_pair
+        series["daytrade"] = [market_row("daytrade", benchmark[-2]["date"], daytrade_ratio=10)]
+        self.market.mkdir(mode=0o700)
+        (self.market / "industry").mkdir(mode=0o700)
+        (self.market / "industry" / "9991.json").write_text(json.dumps([{
+            "date": AS_OF, "industry": "測試", "index_code": "IND_X", "source": "fixture", "market": "twse"}]))
+        for dataset, rows in series.items():
+            files = {}
+            for record in rows:
+                path = self.market / "rows" / dataset / record["code"] / (record["date"][:4] + ".jsonl")
+                files.setdefault(path, []).append(jsjson.canonical(record))
+            for path, lines in files.items():
+                path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+                path.write_text("\n".join(lines) + "\n")
+
+        clock = dt.datetime.fromisoformat(AS_OF + "T23:59:59+08:00")
+        class FailingIndexStore(MarketStore):
+            def rows(self, dataset, code, start, end, *, as_of):
+                if dataset == "index_tr":
+                    raise RelayError("market_source_error", "MFI94U: http_500")
+                return self._visible(dataset, code, start, end, card.cutoff_time(as_of))
+
+            def coverage(self, dataset, code, start, end, *, as_of):
+                return {"have": 1, "expected": 1, "missing_dates": [], "reason": None}
+
+            def industry_of(self, code, *, as_of):
+                return {"industry": "測試", "index_code": "IND_X"}
+
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            status = rk.main(["--home", str(self.home), "card", "9991", "--as-of", AS_OF,
+                              "--market-dir", str(self.market), "--json"],
+                             pins_path=None,
+                             market_factory=lambda root, **kw: FailingIndexStore(root, offline=False, now_fn=lambda: clock))
+        self.assertEqual(status, 3)
+        body = json.loads(output.getvalue())["body"]
+        self.assertIn({"dataset": "index_tr", "reason": "market_source_error"}, body["missing"])
+        by_id = {m["id"]: m for m in body["sections"]["short"]}
+        for ident in ("short.gap", "short.margin_balance_change_1d", "short.sbl_change", "short.daytrade_pct"):
+            with self.subTest(metric=ident):
+                self.assertIsNone(by_id[ident]["value"])
+                self.assertEqual(by_id[ident]["missing"], "no_data")

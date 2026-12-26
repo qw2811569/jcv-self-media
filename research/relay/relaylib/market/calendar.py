@@ -2,7 +2,7 @@
 import calendar
 import datetime as dt
 
-from ..common import RelayError, TAIPEI
+from ..common import RelayError, TAIPEI, is_iso_date
 
 
 def day(value):
@@ -13,6 +13,14 @@ def day(value):
     except (TypeError, ValueError):
         pass
     raise RelayError("invalid_date")
+
+
+def resolve_as_of(value, now):
+    if is_iso_date(value):
+        current = now.astimezone(TAIPEI).replace(microsecond=0)
+        if value == current.date().isoformat():
+            return current.isoformat()
+    return value
 
 
 def cutoff(value):

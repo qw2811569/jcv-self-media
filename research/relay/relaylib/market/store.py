@@ -54,6 +54,29 @@ def save(path, content):
     write_atomic(safe_path(path), content)
 
 
+def _trim_spans(spans, excluded):
+    if not excluded:
+        return spans
+    trimmed = []
+    delta = dt.timedelta(days=1)
+    ordered = sorted(excluded)
+    for lo, hi in spans:
+        cursor = calendar.day(lo)
+        last = calendar.day(hi)
+        for d in ordered:
+            target = calendar.day(d)
+            if target < cursor:
+                continue
+            if target > last:
+                break
+            if cursor < target:
+                trimmed.append((cursor.isoformat(), (target - delta).isoformat()))
+            cursor = target + delta
+        if cursor <= last:
+            trimmed.append((cursor.isoformat(), last.isoformat()))
+    return trimmed
+
+
 def gaps(start, end, spans):
     cursor = calendar.day(start)
     last = calendar.day(end)
@@ -137,11 +160,24 @@ class MarketStore:
         save(pointer, packed(meta))
         return raw, meta
 
+    def _min_available(self, rows):
+        earliest = {}
+        for row in rows:
+            when = calendar.cutoff(row["available_at"])
+            date = row["date"]
+            if date not in earliest or when < earliest[date]:
+                earliest[date] = when
+        return earliest
+
     def _merge(self, dataset, code, observations):
         if not observations:
             return
         history = self._history(dataset, code, min(observations), max(observations))
-        latest = {row["date"]: row for row in history}
+        min_avail = self._min_available(history)
+        latest = {}
+        for row in history:
+            if row["revision"] > latest.get(row["date"], {}).get("revision", -1):
+                latest[row["date"]] = row
         changes = {}
         for date, candidates in sorted(observations.items()):
             prior = latest.get(date)
@@ -157,10 +193,32 @@ class MarketStore:
                     old_official, old_other = saved["observations"]
                 else:
                     old_official = prior
+            earliest = min_avail.get(date)
             # A previous parser may have normalized data without evidence for
-            # this board. Never reuse those values as a fresh observation.
-            official = official or (None if sources.legacy_units(old_official) else old_official)
-            other = other or (None if sources.legacy_units(old_other) else old_other)
+            # this board, masked it, or stored a pre-release snapshot. Never
+            # reuse those values as a fresh observation.
+            retained_partial_sbl = False
+            if old_official:
+                if sources.fetched_before_release(old_official, earliest):
+                    old_official = None
+                elif sources.stale_units(old_official):
+                    old_ref = sources._unit_ref(old_official)
+                    if (dataset == "sbl" and old_official["source"]["kind"] == "twse"
+                            and sources.UNIT_CHECK_TWSE in old_ref and "sbl_sell=unit_unconfirmed" in old_ref):
+                        kept, kept_src = sources.row_evidence(
+                            "sbl", dict(old_official["values"], sbl_sell=None),
+                            dict(old_official["source"], ref=old_ref), "twse")
+                        old_official = dict(old_official, values=kept, source=kept_src)
+                        retained_partial_sbl = True
+                    else:
+                        old_official = None
+            if old_other and (sources.stale_units(old_other)
+                              or sources.fetched_before_release(old_other, earliest)):
+                old_other = None
+            official = official or old_official
+            other = other or old_other
+            if retained_partial_sbl and official is old_official and (not other or other["values"].get("sbl_sell") is None):
+                continue
             chosen = official or other
             row = dict(chosen, revision=0, crosscheck=None)
             if official and other:
@@ -204,7 +262,10 @@ class MarketStore:
                     row["available_at"] = max(official["available_at"], other["available_at"])
                     self.differences += bool(diff)
             if prior:
-                if (not sources.legacy_units(prior) and prior["values"] == row["values"]
+                prior_stale = (sources.legacy_units(prior)
+                               or (sources.unconfirmed_units(prior) and not sources.unconfirmed_units(row))
+                               or sources.fetched_before_release(prior, earliest))
+                if (not prior_stale and prior["values"] == row["values"]
                         and prior["source"]["kind"] == row["source"]["kind"]
                         and prior["source"].get("volume_scope") == row["source"].get("volume_scope")):
                     if not row["crosscheck"] or prior["crosscheck"] == row["crosscheck"]:
@@ -255,6 +316,27 @@ class MarketStore:
             # Old phase checkpoints cannot satisfy a query on a later day.
             history = [entry for entry in history if entry[2] is None or entry[2].split("/")[0] == today]
             spans = [(lo, hi) for lo, hi, expires in covered if expires in (None, today, checked_at)]
+            existing = self._history(dataset, code, start, end)
+            min_avail = self._min_available(existing)
+            latest = {}
+            for row in existing:
+                if row["revision"] > latest.get(row["date"], {}).get("revision", -1):
+                    latest[row["date"]] = row
+            refetch_dates = set()
+            early_dates = set()
+            for d, row in latest.items():
+                if sources.fetched_before_release(row, min_avail.get(d)):
+                    early_dates.add(d)
+                elif self.client.finmind and dataset in sources.BOARD_UNITS and sources.stale_units(row):
+                    row_market = row["source"]["kind"]
+                    if row_market not in ("twse", "tpex"):
+                        row_market = sources.board_on(d, dated_boards, traded_on)
+                    if row_market in ("twse", "tpex"):
+                        refetch_dates.add(d)
+            if refetch_dates:
+                spans = [(lo, hi) for lo, hi in spans if not any(lo <= d <= hi for d in refetch_dates)]
+            if early_dates:
+                spans = _trim_spans(spans, early_dates)
             missing_ranges = list(gaps(start, end, spans))
             batch_path = self.root / "batches" / (code + ".json")
             batches = load(batch_path, []) if dataset == "price_adj" else []
@@ -283,8 +365,9 @@ class MarketStore:
                                 market = req.kind
                                 if dataset in sources.BOARD_UNITS and req.kind == "finmind":
                                     market = sources.board_on(date, dated_boards, traded_on)
-                                release = calendar.available_at(dataset, date, announced, market=market, sessions=sessions)
-                                if not release or (dataset == "daytrade" and market == "tpex"
+                                release_market = market if market in ("twse", "tpex") else ("tpex" if req.kind == "finmind" else market)
+                                release = calendar.available_at(dataset, date, announced, market=release_market, sessions=sessions)
+                                if not release or (dataset in sources.PRE_RELEASE_GUARD
                                                    and calendar.cutoff(release) > now):
                                     continue
                                 fields, evidence = sources.row_evidence(dataset, fields, meta, market)
@@ -303,13 +386,14 @@ class MarketStore:
                             raise
                 finally:
                     self._merge(dataset, code, observations)
-                if new_batch and new_batch not in batches:
+                if new_batch and new_batch not in batches and observations:
                     batches.append(new_batch)
                     save(batch_path, packed(batches))
                 if not requested:
-                    if dataset == "price_adj" and not self._history(dataset, code, lo, hi):
+                    if dataset == "price_adj" and not self._visible(dataset, code, lo, hi, limit):
                         raise RelayError("finmind_token_missing")
-                    if dataset in ("fin_q", "industry_index"):
+                    if dataset == "fin_q" or (dataset == "industry_index"
+                                              and calendar.cutoff(calendar.available_at(dataset, lo)) <= now):
                         self.no_sources.add((dataset, code))
                     continue
                 mature = sources.cache_through(dataset, lo, hi, min(limit, now) if daily else now, observations)
@@ -320,7 +404,9 @@ class MarketStore:
                     mature = min(mature, final[-1]) if final else None
                 if not mature or mature < hi:
                     pending = lo if not mature or mature < lo else (calendar.day(mature) + dt.timedelta(days=1)).isoformat()
-                    history.append([pending, hi, checked_at])
+                    entry = [pending, hi, checked_at]
+                    if entry not in history:
+                        history.append(entry)
                     save(path, packed(history))
                 if not mature or mature < lo:
                     continue
@@ -330,9 +416,13 @@ class MarketStore:
                 # Only the trailing week can still be revised by the daily source cycle.
                 stable = (now.date() - dt.timedelta(days=7)).isoformat()
                 if lo <= min(stable, mature):
-                    history.append([lo, min(stable, mature), None])
+                    entry = [lo, min(stable, mature), None]
+                    if entry not in history:
+                        history.append(entry)
                 if mature > stable:
-                    history.append([max(lo, (calendar.day(stable) + dt.timedelta(days=1)).isoformat()), mature, today])
+                    entry = [max(lo, (calendar.day(stable) + dt.timedelta(days=1)).isoformat()), mature, today]
+                    if entry not in history:
+                        history.append(entry)
                 save(path, packed(history))
 
     def rows(self, dataset, code, start, end, *, as_of):
@@ -342,6 +432,7 @@ class MarketStore:
             return []
         if not self.offline:
             self.errors.discard((dataset, code))
+            self.no_sources.discard((dataset, code))
             fetch_end = min(end, self.now().astimezone(TAIPEI).date().isoformat())
             if fetch_end >= start:
                 try:
@@ -354,8 +445,12 @@ class MarketStore:
         return self._visible(dataset, code, start, end, limit)
 
     def _visible(self, dataset, code, start, end, limit):
+        history = self._history(dataset, code, start, end)
+        min_avail = self._min_available(history)
         latest = {}
-        for row in self._history(dataset, code, start, end):
+        for row in history:
+            if sources.fetched_before_release(row, min_avail.get(row["date"])):
+                continue
             if calendar.cutoff(row["available_at"]) <= limit:
                 if row["revision"] > latest.get(row["date"], {}).get("revision", -1):
                     latest[row["date"]] = row
@@ -378,8 +473,11 @@ class MarketStore:
                 market = source["kind"]
                 if market == "finmind":
                     market = sources.board_on(row["date"], dated_boards, traded_on)
+                # Pre-12/13 legacy OTC rows must stay masked on offline read until refetched.
+                effective_market = "twse" if market == "twse" else None
                 ref, sep, receipt = source["ref"].partition(" | crosscheck=")
-                row["values"], row["source"] = sources.row_evidence(dataset, row["values"], dict(source, ref=ref), market)
+                row["values"], row["source"] = sources.row_evidence(
+                    dataset, row["values"], dict(source, ref=ref), effective_market)
                 row["source"]["ref"] += sep + receipt
                 # Old comparisons included values suppressed under the current unit rules.
                 row["crosscheck"] = None
@@ -407,8 +505,31 @@ class MarketStore:
                     break
         return best
 
+    def hidden_calendar_rows(self, start, end, *, as_of):
+        limit = calendar.cutoff(as_of)
+        cal_end = min(end, limit.date().isoformat())
+        if start > cal_end:
+            return []
+        cal_history = self._history("index_tr", "TAIEX_TR", start, cal_end)
+        cal_min = self._min_available(cal_history)
+        cal_visible = {r["date"] for r in self._visible("index_tr", "TAIEX_TR", start, cal_end, limit)}
+        latest = {}
+        for row in cal_history:
+            date = row["date"]
+            if (date not in cal_visible
+                    and calendar.cutoff(row["available_at"]) <= limit
+                    and sources.fetched_before_release(row, cal_min.get(date))):
+                if row["revision"] > latest.get(date, {}).get("revision", -1):
+                    latest[date] = row
+        return [dict(latest[date], values=dict(latest[date]["values"], close=None))
+                for date in sorted(latest)]
+
+    def hidden_calendar_dates(self, start, end, *, as_of):
+        return [row["date"] for row in self.hidden_calendar_rows(start, end, as_of=as_of)]
+
     def sessions(self, start, end, *, as_of):
-        return calendar.sessions(self, start, end, as_of=as_of)
+        return sorted(set(calendar.sessions(self, start, end, as_of=as_of))
+                      | set(self.hidden_calendar_dates(start, end, as_of=as_of)))
 
     def _daytrade_gap_counts(self, code, sessions, end, have, missing, limit, board):
         # Distinguish successful lookups that actually cover an asset/date
@@ -484,7 +605,11 @@ class MarketStore:
             checked = []
             for mode in ("official", "paired"):
                 saved = load(self.root / "coverage" / mode / "index_tr/TAIEX_TR.json", [])
-                checked.extend((a, b) for a, b, _ in saved)
+                checked.extend((a, b) for a, b, expires in saved
+                               if not (isinstance(expires, str) and expires.endswith("-pending")))
+            hidden_days = self.hidden_calendar_dates(start, min(end, limit.date().isoformat()), as_of=as_of)
+            if hidden_days:
+                checked = _trim_spans(checked, hidden_days)
             for a, b in gaps(start, min(end, calendar.cutoff(as_of).date().isoformat()), checked):
                 for date in calendar.dates(a, b):
                     release = calendar.available_at(dataset, date, market=hint, sessions=sessions)
@@ -545,7 +670,10 @@ class MarketStore:
                 if not years:
                     continue
                 rows = self._history(dataset.name, item.name, years[0].stem + "-01-01", years[-1].stem + "-12-31")
-                days = sorted({r["date"] for r in rows if calendar.cutoff(r["available_at"]) <= calendar.cutoff(as_of)})
+                min_avail = self._min_available(rows)
+                days = sorted({r["date"] for r in rows
+                               if not sources.fetched_before_release(r, min_avail.get(r["date"]))
+                               and calendar.cutoff(r["available_at"]) <= calendar.cutoff(as_of)})
                 if days:
                     result.append({"dataset": dataset.name, "code": item.name, "start": days[0],
                                    "end": days[-1], "count": len(days)})

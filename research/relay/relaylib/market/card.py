@@ -8,7 +8,7 @@ import re
 
 from .. import financials, jsjson, toolbox
 from ..common import RelayError, TAIPEI, TW_CODE, is_iso_date, parse_time, taipei_now, write_atomic
-from . import rulers
+from . import calendar, rulers
 from .indicators import History, Missing, compute_all
 from .store import MarketStore, private_dir
 
@@ -186,7 +186,15 @@ def build_card(store, compute, target, *, cutoff, home, decks, clock, indicator_
         return rows
 
     session_count = max(rulers.VALUATION_YEARS) * rulers.SESSIONS_PER_YEAR + 1
-    benchmark = read("index_tr", "TAIEX_TR")[-session_count:]
+    index_start = toolbox.subtract_months(cutoff.date(), WINDOW_MONTHS["index_tr"]).isoformat()
+    benchmark = read("index_tr", "TAIEX_TR", index_start)
+    hidden_index_dates = set()
+    if benchmark and hasattr(store, "hidden_calendar_rows"):
+        hidden_rows = store.hidden_calendar_rows(index_start, end, as_of=as_of)
+        if hidden_rows:
+            hidden_index_dates = {r["date"] for r in hidden_rows}
+            benchmark = sorted(benchmark + hidden_rows, key=lambda r: r["date"])
+    benchmark = benchmark[-session_count:]
     first_session = benchmark[0]["date"] if len(benchmark) == session_count else None
     try:
         industry = store.industry_of(code, as_of=as_of)
@@ -271,12 +279,17 @@ def build_card(store, compute, target, *, cutoff, home, decks, clock, indicator_
                 if metric["missing"] == "no_data" and refs:
                     last = refs[-1]
                     dataset, asset, date = last["dataset"], last["code"], last["date"]
+                    if dataset == "index_tr" and date in hidden_index_dates:
+                        missing.add(("index_tr", "not_fetched"))
+                        continue
                     reason = coverage_for(dataset, asset, date, date).get("reason")
                     missing.add((dataset, reason if reason in SOURCE_ERRORS | {"unit_unconfirmed", "source_error"} else "no_data"))
                     continue
                 datasets = {ref["dataset"] for ref in refs if "dataset" in ref} or required
                 for dataset in datasets:
                     missing.add((dataset, metric["missing"]))
+    if any(r["date"] in hidden_index_dates for r in benchmark):
+        missing.add(("index_tr", "not_fetched"))
     sections["medium"].append({"id": "medium.deck", "source": citation, "missing": deck_reason})
     gaps = []
     for dataset, reason in sorted(missing):
@@ -431,7 +444,9 @@ def scan_table(cards, sort):
 
 
 def run(args, *, pins_path, store_factory=None, compute=None, clock=None, indicator_datasets=None, ledger_dir=None):
-    cutoff = cutoff_time(args.as_of)
+    clock_fn = clock or taipei_now
+    as_of = calendar.resolve_as_of(args.as_of, clock_fn())
+    cutoff = cutoff_time(as_of)
     home = toolbox.resolve_rk_home(args.home)
     registry = toolbox.load_company_registry(home, pins_path=pins_path)
     queries = scan_queries(args.company) if args.command == "scan" else [args.company]

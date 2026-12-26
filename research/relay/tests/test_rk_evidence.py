@@ -163,3 +163,42 @@ class EvidenceTests(unittest.TestCase):
                 status = rk.main(["evidence", "--candidates", str(home / "list"), "--as-of", "2026-10-08", "--json"])
                 self.assertEqual(status, 3)
                 self.assertIn("market_tool_commit_unknown", out.getvalue())
+
+    def test_as_of_today_yesterday_and_timestamp(self):
+        import datetime as dt
+        from relaylib.market import evidence
+        tz = dt.timezone(dt.timedelta(hours=8))
+        today_now = dt.datetime(2026, 10, 8, 19, 0, 0, tzinfo=tz)
+        tomorrow_now = dt.datetime(2026, 10, 9, 19, 0, 0, tzinfo=tz)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            candidates = root / "candidates"
+            candidates.write_text("9991\n")
+
+            def invoke(as_of_arg, clock_dt, label):
+                market = root / ("market-" + label)
+                out = io.StringIO()
+                with contextlib.redirect_stdout(out), patch.object(
+                        evidence, "tool_commit", return_value=("a" * 40, "git")):
+                    rk.main(["--home", str(root / "home"), "evidence", "--candidates", str(candidates),
+                             "--as-of", as_of_arg, "--market-dir", str(market), "--json"],
+                            pins_path=None, market_clock=lambda: clock_dt)
+                return out.getvalue(), market
+
+            raw_today, m_today = invoke("2026-10-08", today_now, "today")
+            manifest = json.loads(raw_today)
+            self.assertEqual(manifest["as_of"], "2026-10-08")
+            with patch.object(sys, "path", [str(AREA.parent / "scripts" / "research"), *sys.path]):
+                from json_schema_subset import Validator
+            validator = Validator(json.loads((AREA / "schema/rk-evidence-v1.json").read_bytes()))
+            self.assertEqual(validator.errors(manifest), [])
+            saved = m_today / "cards" / "2026-10-08" / "9991.json"
+            self.assertTrue(saved.is_file())
+            self.assertEqual(json.loads(saved.read_bytes())["body"]["as_of"], "2026-10-08T23:59:59+08:00")
+
+            raw_yday, _ = invoke("2026-10-08", tomorrow_now, "yday")
+            self.assertEqual(json.loads(raw_yday)["as_of"], "2026-10-08")
+            self.assertEqual(raw_today, raw_yday)
+
+            raw_exp, _ = invoke("2026-10-08T18:00+08:00", today_now, "exp")
+            self.assertEqual(json.loads(raw_exp)["as_of"], "2026-10-08T18:00+08:00")

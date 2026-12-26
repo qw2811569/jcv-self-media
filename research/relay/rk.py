@@ -89,7 +89,7 @@ def build_parser() -> argparse.ArgumentParser:
     actions = market.add_subparsers(dest="market_action", required=True)
     mfetch = actions.add_parser("fetch", help="抓取個股歷史市場資料")
     mfetch.add_argument("company", metavar="公司")
-    mfetch.add_argument("--as-of", required=True)
+    mfetch.add_argument("--as-of", required=True, help="截止日或台北時間（給今天的日期等於現在）")
     mfetch.add_argument("--days", type=int, default=300)
     mfetch.add_argument("--finmind-env-file")
     mstatus = actions.add_parser("status", help="檢視快取期間與來源帳本")
@@ -101,7 +101,7 @@ def build_parser() -> argparse.ArgumentParser:
     for command, help_text in (("card", "顯示一檔公司的三個週期證據卡"), ("scan", "並列多家公司的指標")):
         market = sub.add_parser(command, help=help_text)
         market.add_argument("company", metavar="公司" if command == "card" else "清單")
-        market.add_argument("--as-of", required=True, help="截止日或台北時間 YYYY-MM-DDTHH:MM+08:00")
+        market.add_argument("--as-of", required=True, help="截止日或台北時間 YYYY-MM-DDTHH:MM+08:00（給今天的日期等於現在）")
         market.add_argument("--offline", action="store_true", help="只讀既有來源快取")
         market.add_argument("--market-dir", help="市場資料私有目錄")
         market.add_argument("--json", action="store_true", default=argparse.SUPPRESS)
@@ -110,7 +110,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     evidence = sub.add_parser("evidence", help="從離線快取產生候選清單的證據")
     evidence.add_argument("--candidates", type=Path, required=True)
-    evidence.add_argument("--as-of", required=True)
+    evidence.add_argument("--as-of", required=True, help="截止日 YYYY-MM-DD（維持當天 23:59:59，供策略大腦匯入）")
     evidence.add_argument("--market-dir")
     evidence.add_argument("--json", action="store_true", default=argparse.SUPPRESS)
 
@@ -145,9 +145,11 @@ def main(
 
             market_dir = getattr(args, "market_dir", None) or os.environ.get("RK_MARKET_DIR")
             market_dir = market_dir or toolbox.resolve_rk_home(home) / "market"
-            cache = (market_factory or store.MarketStore)(
-                market_dir, offline=args.market_action != "fetch", ledger_dir=ledger_dir,
-                finmind_env_file=getattr(args, "finmind_env_file", None))
+            store_kwargs = dict(offline=args.market_action != "fetch", ledger_dir=ledger_dir,
+                                finmind_env_file=getattr(args, "finmind_env_file", None))
+            if market_clock is not None:
+                store_kwargs["now_fn"] = market_clock
+            cache = (market_factory or store.MarketStore)(market_dir, **store_kwargs)
             cache.home = home
             try:
                 if args.market_action == "unit-check":
@@ -157,11 +159,12 @@ def main(
                     report = cache.status(as_of=cache.now().isoformat())
                     code = 0
                 else:
-                    limit = calendar.cutoff(args.as_of)
+                    as_of = calendar.resolve_as_of(args.as_of, cache.now())
+                    limit = calendar.cutoff(as_of)
                     registry = toolbox.load_company_registry(toolbox.resolve_rk_home(home), pins_path=pins_path)
                     target = toolbox.resolve_company(args.company, registry)
                     report, code = store.fetch_company(cache, target["stock_code"], limit.date().isoformat(),
-                                                       args.days, args.as_of)
+                                                       args.days, as_of)
             except RelayError as error:
                 if error.code not in store.EXIT_CODES:
                     raise

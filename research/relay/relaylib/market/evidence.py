@@ -81,12 +81,13 @@ def save_snapshots(folder, snapshots, scan):
 def run(args, **dependencies):
     commit, proof = tool_commit()
     codes = candidate_codes(args.candidates)
-    card.cutoff_time(args.as_of)
+    cutoff = card.cutoff_time(args.as_of)
     as_of = args.as_of
+    card_as_of = cutoff.isoformat() if len(as_of) == 10 else as_of
     root = card.private_folder(args.market_dir or os.environ.get("RK_MARKET_DIR")
                                or toolbox.resolve_rk_home(args.home) / "market")
     folder = card.private_folder(card.private_folder(root / "cards") / as_of)
-    options = dict(home=args.home, market_dir=root, as_of=as_of, offline=True, json=True, sort=None)
+    options = dict(home=args.home, market_dir=root, as_of=card_as_of, offline=True, json=True, sort=None)
     entries = []
     snapshots = []
     for code in codes:
