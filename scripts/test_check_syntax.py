@@ -285,6 +285,76 @@ class CheckSyntaxTest(unittest.TestCase):
         self.assertEqual(result.returncode, 0, msg=result.stderr + result.stdout)
         self.assertIn("python=1 javascript=1 shell=1 | failed=0", result.stdout)
 
+    def test_python_compile_recursion_does_not_abort_scan(self) -> None:
+        repo = self._make_repo()
+        _create_base_files(repo)
+        (repo / "deep.py").write_bytes(b"x+" * 4000 + b"y\n")
+        _write(repo / "bad.mjs", BROKEN_JS)
+        _write(repo / "bad.sh", BROKEN_SH)
+
+        result = _run_checker(repo)
+        self.assertEqual(result.returncode, 1)
+        self.assertNotIn("Traceback", result.stderr)
+        self.assertIn("bad.mjs:", result.stderr)
+        self.assertIn("bad.sh:", result.stderr)
+        self.assertIn("python=2 javascript=2 shell=2", result.stdout)
+        if sys.version_info < (3, 10):
+            self.assertIn("deep.py:", result.stderr)
+            self.assertIn("RecursionError", result.stderr)
+            self.assertIn("failed=3", result.stdout)
+
+    def test_symlink_escaping_repo_root_rejected_without_following(self) -> None:
+        repo = self._make_repo()
+        _create_base_files(repo)
+
+        outside_tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(outside_tmp.cleanup)
+        outside = Path(outside_tmp.name)
+        _write(outside / "outside.py", VALID_PY)
+        _write(outside / "outside.mjs", VALID_JS)
+        _write(outside / "outside.sh", VALID_SH)
+
+        (repo / "internal.py").symlink_to(repo / "app.py")
+        (repo / "escape.py").symlink_to(outside / "outside.py")
+        (repo / "escape.mjs").symlink_to(outside / "outside.mjs")
+        (repo / "escape.sh").symlink_to(outside / "outside.sh")
+
+        result = _run_checker(repo)
+        self.assertEqual(result.returncode, 1)
+        for name in ("escape.py", "escape.mjs", "escape.sh"):
+            self.assertIn(f"{name}:", result.stderr)
+        self.assertEqual(result.stderr.count("escapes repository root"), 3)
+        self.assertNotIn("internal.py:", result.stderr)
+        self.assertIn("python=3 javascript=2 shell=2 | failed=3", result.stdout)
+
+        for name in ("escape.py", "escape.mjs", "escape.sh"):
+            (repo / name).unlink()
+        recovered = _run_checker(repo)
+        self.assertEqual(recovered.returncode, 0, msg=recovered.stderr + recovered.stdout)
+        self.assertIn("python=2 javascript=1 shell=1 | failed=0", recovered.stdout)
+
+    def test_python_nul_byte_reports_line_number(self) -> None:
+        repo = self._make_repo()
+        _create_base_files(repo)
+        (repo / "nul.py").write_bytes(b"x = 1\ny = \x00\n")
+
+        result = _run_checker(repo)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("nul.py:2:", result.stderr)
+        self.assertIn("python=2 javascript=1 shell=1 | failed=1", result.stdout)
+
+    def test_repo_root_trailing_space_preserved(self) -> None:
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        repo = Path(tmp.name) / "repo trailing "
+        repo.mkdir()
+        _init_repo(repo)
+        _create_base_files(repo)
+
+        result = _run_checker(repo)
+        self.assertEqual(result.returncode, 0, msg=result.stderr + result.stdout)
+        self.assertIn("python=1 javascript=1 shell=1 | failed=0", result.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

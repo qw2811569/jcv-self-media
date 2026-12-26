@@ -55,8 +55,24 @@ def discover_repo_root(git_bin: str, start_dir: Path) -> Path:
     if proc.returncode != 0:
         detail = proc.stderr.decode("utf-8", errors="replace").strip()
         raise RuntimeError(detail or f"git rev-parse exited with status {proc.returncode}")
-    top = proc.stdout.decode("utf-8", errors="surrogateescape").strip()
+    top = proc.stdout.decode("utf-8", errors="surrogateescape").removesuffix("\n").removesuffix("\r")
     return Path(top)
+
+
+def _resolve_within_repo(
+    repo_root: Path,
+    repo_root_resolved: Path,
+    rel_path: str,
+) -> tuple[Optional[Path], Optional[SyntaxIssue]]:
+    try:
+        resolved = (repo_root / rel_path).resolve()
+    except (OSError, RuntimeError) as exc:
+        return None, SyntaxIssue(rel_path, None, f"path resolution failed: {exc}")
+    try:
+        resolved.relative_to(repo_root_resolved)
+    except ValueError:
+        return None, SyntaxIssue(rel_path, None, "path escapes repository root")
+    return resolved, None
 
 
 def list_repo_files(git_bin: str, repo_root: Path) -> list[str]:
@@ -70,6 +86,7 @@ def list_repo_files(git_bin: str, repo_root: Path) -> list[str]:
         detail = proc.stderr.decode("utf-8", errors="replace").strip()
         raise RuntimeError(detail or f"git ls-files exited with status {proc.returncode}")
 
+    repo_root_resolved = repo_root.resolve()
     seen: set[str] = set()
     files: list[str] = []
     for raw in proc.stdout.split(b"\x00"):
@@ -79,21 +96,50 @@ def list_repo_files(git_bin: str, repo_root: Path) -> list[str]:
         if rel in seen:
             continue
         seen.add(rel)
-        if not (repo_root / rel).is_file():
+        full = repo_root / rel
+        if full.is_symlink():
+            resolved, issue = _resolve_within_repo(repo_root, repo_root_resolved, rel)
+            if issue is not None:
+                # Keep escaping or looping symlinks so the checker reports them explicitly.
+                files.append(rel)
+                continue
+            assert resolved is not None
+            if not resolved.is_file():
+                continue
+        elif not full.is_file():
             continue
         files.append(rel)
     files.sort()
     return files
 
 
-def check_python(repo_root: Path, rel_path: str) -> Optional[SyntaxIssue]:
-    full_path = repo_root / rel_path
+def _nul_lineno(source: bytes) -> Optional[int]:
+    idx = source.find(b"\x00")
+    if idx == -1:
+        return None
+    return source[:idx].count(b"\n") + 1
+
+
+def check_python(
+    repo_root: Path,
+    rel_path: str,
+    repo_root_resolved: Optional[Path] = None,
+) -> Optional[SyntaxIssue]:
+    root_resolved = repo_root_resolved if repo_root_resolved is not None else repo_root.resolve()
+    resolved, issue = _resolve_within_repo(repo_root, root_resolved, rel_path)
+    if issue is not None:
+        return issue
+    assert resolved is not None
+    source = b""
     try:
-        source = full_path.read_bytes()
+        source = resolved.read_bytes()
         compile(source, rel_path, "exec", dont_inherit=True)
     except SyntaxError as exc:
-        return SyntaxIssue(rel_path, exc.lineno, f"{type(exc).__name__}: {exc.msg or exc}")
-    except (ValueError, OSError) as exc:
+        lineno = exc.lineno if exc.lineno is not None else _nul_lineno(source)
+        return SyntaxIssue(rel_path, lineno, f"{type(exc).__name__}: {exc.msg or exc}")
+    except ValueError as exc:
+        return SyntaxIssue(rel_path, _nul_lineno(source), f"{type(exc).__name__}: {exc}")
+    except (RecursionError, OSError) as exc:
         return SyntaxIssue(rel_path, None, f"{type(exc).__name__}: {exc}")
     return None
 
@@ -114,7 +160,16 @@ def _parse_node_error(output: str, returncode: int) -> tuple[Optional[int], str]
     return lineno, message
 
 
-def check_javascript(node_bin: str, repo_root: Path, rel_path: str) -> Optional[SyntaxIssue]:
+def check_javascript(
+    node_bin: str,
+    repo_root: Path,
+    rel_path: str,
+    repo_root_resolved: Optional[Path] = None,
+) -> Optional[SyntaxIssue]:
+    root_resolved = repo_root_resolved if repo_root_resolved is not None else repo_root.resolve()
+    _, issue = _resolve_within_repo(repo_root, root_resolved, rel_path)
+    if issue is not None:
+        return issue
     target = os.path.join(".", rel_path)
     proc = subprocess.run(
         [node_bin, "--check", "--", target],
@@ -140,7 +195,16 @@ def _parse_bash_error(output: str, returncode: int) -> tuple[Optional[int], str]
     return None, message
 
 
-def check_shell(bash_bin: str, repo_root: Path, rel_path: str) -> Optional[SyntaxIssue]:
+def check_shell(
+    bash_bin: str,
+    repo_root: Path,
+    rel_path: str,
+    repo_root_resolved: Optional[Path] = None,
+) -> Optional[SyntaxIssue]:
+    root_resolved = repo_root_resolved if repo_root_resolved is not None else repo_root.resolve()
+    _, issue = _resolve_within_repo(repo_root, root_resolved, rel_path)
+    if issue is not None:
+        return issue
     target = os.path.join(".", rel_path)
     env = os.environ.copy()
     if "LC_ALL" not in env:
@@ -197,6 +261,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         print(f"error: {exc}", file=sys.stderr)
         return 1
 
+    repo_root_resolved = repo_root.resolve()
     py_files = [rel for rel in files if Path(rel).suffix in PYTHON_EXTS]
     js_files = [rel for rel in files if Path(rel).suffix in JS_EXTS]
     sh_files = [rel for rel in files if Path(rel).suffix in SHELL_EXTS]
@@ -204,15 +269,15 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     issues: list[SyntaxIssue] = []
     try:
         for rel in py_files:
-            issue = check_python(repo_root, rel)
+            issue = check_python(repo_root, rel, repo_root_resolved)
             if issue is not None:
                 issues.append(issue)
         for rel in js_files:
-            issue = check_javascript(tools["node"], repo_root, rel)
+            issue = check_javascript(tools["node"], repo_root, rel, repo_root_resolved)
             if issue is not None:
                 issues.append(issue)
         for rel in sh_files:
-            issue = check_shell(tools["bash"], repo_root, rel)
+            issue = check_shell(tools["bash"], repo_root, rel, repo_root_resolved)
             if issue is not None:
                 issues.append(issue)
     except FileNotFoundError as exc:
