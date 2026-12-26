@@ -1,0 +1,158 @@
+{
+  "status": "RS33_CANDIDATE_NOT_ADOPTABLE",
+  "bundleId": "2026-12-01-rs33-2027q1-renewal-01",
+  "asOf": "2026-12-01",
+  "previousCandidateManifestSha256": "9ae229ed7c61ed552f2ef2bef5472bc745dc1af10d77379107a9ae4c6d490cb1",
+  "sources": [
+    {
+      "commit": "40628ac954ebaa8eb59998205f5b9aa6d8d666a8",
+      "path": "lecture/新手投資講座/industry-map/research/rubric/2026-10-09-negval.json",
+      "sha256": "a8dedafa389b69bcbd1ef42ac447cb53c6d47ad6c929b8d7f28a77dddd78e633",
+      "bytes": 6067
+    },
+    {
+      "commit": "40628ac954ebaa8eb59998205f5b9aa6d8d666a8",
+      "path": "lecture/新手投資講座/industry-map/research/judgment/2026-10-09-c.json",
+      "sha256": "52f78cfe2105177691e7e1c4b1fed60dd1893e2ed7bcca95fd253ca0ef6c4c9c",
+      "bytes": 135950
+    },
+    {
+      "commit": "40628ac954ebaa8eb59998205f5b9aa6d8d666a8",
+      "path": "docs/specs/imap/2026-11-22-2027-adoption-chain.md",
+      "sha256": "4be81e24c196a9a2a6ef86c52b33eb37ff05baa1633979a040c7a1879b37cec5",
+      "bytes": 13864
+    },
+    {
+      "commit": "40628ac954ebaa8eb59998205f5b9aa6d8d666a8",
+      "path": "lecture/新手投資講座/industry-map/schema/rubric-2027-q1.schema.json",
+      "sha256": "5f39059dbde14d1b4830f3d141f756e029ddbe704eee6a5330ed3253f5d846c3",
+      "bytes": 6442
+    },
+    {
+      "commit": "40628ac954ebaa8eb59998205f5b9aa6d8d666a8",
+      "path": "lecture/新手投資講座/industry-map/schema/judgment-v2.schema.json",
+      "sha256": "9d63863b7086e8cc51da581e16b0ee5c4d6e9cc82cd6a7763e620c2a8ffebaea",
+      "bytes": 10909
+    }
+  ],
+  "rs29Sources": [
+    {
+      "path": "research/docs/imap/2027-renewal/README.md",
+      "sha256": "35eb38cbcd815f4009b99dde6ee4ab8e8bf56f7a88512b817cec45fb94725dee",
+      "bytes": 104409
+    },
+    {
+      "path": "research/docs/imap/2027-renewal/inventory.json",
+      "sha256": "c306c2bc76d5d51d62adf5906b7ffcad5cd44e225acfdcb6a9ae18e0553c5e14",
+      "bytes": 440893
+    },
+    {
+      "path": "research/docs/imap/2027-renewal/collection-seeds.json",
+      "sha256": "a43cbb775d887cc46391aa363a5b6d5d874762f74635ac5e54786b2961fee742",
+      "bytes": 16990
+    }
+  ],
+  "rs33Inputs": {
+    "offlineInventory": {
+      "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-offline-inventory.json",
+      "sha256": "296985b0ee1d2e1cea0e24845a345eda65eb3a8428731d35392799718f9ccafb",
+      "bytes": 240261
+    },
+    "ownerRulings1209": {
+      "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-09-rs33-owner-rulings.json",
+      "sha256": "4cc08ee54d63571160f3d317e6cf3f0a9c117f30052a28201038575ac4a8ea31",
+      "bytes": 5574
+    },
+    "pass1Manifest": {
+      "path": "research/docs/imap/2027-renewal/rs32/bytes/2026-11-16-financial-pass1/manifest.json",
+      "sha256": "9ae229ed7c61ed552f2ef2bef5472bc745dc1af10d77379107a9ae4c6d490cb1",
+      "bytes": 4098
+    },
+    "r2Readings": {
+      "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-01-rs33-r2-readings.json",
+      "sha256": "37177fac6143d3a87ec4916be492fe0b56d425f12bba6f381a85b105bde259fd",
+      "bytes": 15808
+    },
+    "r3Readings": {
+      "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-01-rs33-r3-readings.json",
+      "sha256": "6a199a36d762c2ed05cdd3793534fd0ae6e88ec0cd03c7661ac3abd362ff0c5e",
+      "bytes": 1760
+    },
+    "finOriginalsReadback": {
+      "path": "research/docs/imap/2027-renewal/rs32/evidence/2026-12-06-rs33-financial-originals-readback.json",
+      "sha256": "2d689eba3a31d1ad099bbf75e2c6c0b817e6515de077d997712e0ded87a66242",
+      "bytes": 100470
+    },
+    "rs52": {
+      "path": "research/docs/imap/expired-evidence/rs52/disposition.json",
+      "sha256": "e3ccc70a03bc76378a0fe19a685fec4b2f12713b2bc8df8f840a82cc7436b19c",
+      "bytes": 65748
+    },
+    "rs54": {
+      "path": "research/docs/imap/rotation/rs54/v2/field-evidence.json",
+      "sha256": "4d0037d0dea972d9ac9d81cba19547ee6dc5aac3f37a543dab3b750c2b173079",
+      "bytes": 766082
+    },
+    "rs55": {
+      "path": "research/docs/imap/rotation/rs55/field-review.json",
+      "sha256": "c0faf0ab2fbbd0ee6c75b01f9e09d219bfad96973c0ffb2cd8543422e1f74765",
+      "bytes": 69098
+    },
+    "p4BasedOn": {
+      "commit": "40628ac954ebaa8eb59998205f5b9aa6d8d666a8",
+      "path": "lecture/新手投資講座/industry-map/research/judgment/2026-10-09-c.json",
+      "sha256": "52f78cfe2105177691e7e1c4b1fed60dd1893e2ed7bcca95fd253ca0ef6c4c9c",
+      "bytes": 135950
+    }
+  },
+  "copiedUnchangedFromPass1": [
+    "rubric.json",
+    "rubric-diff.json"
+  ],
+  "offlineInventoryAsOf": "2026-12-09",
+  "notProven": [
+    "judgment 仍有 null 與空效期，P4 原 schema 與 RS-42 gate 都拒收",
+    "轉 14、缺 19、漲 19 欄依 2026-12-09 離線盤點寫成未知（level 0＋gapStatus pending），本機原件沒有一格內容足以判級；觀測日與效期依本人 2026-12-09 D2 寫查核日與重查點，不是原件效期；催化 19 欄仍無值；估值 18 欄（pe 16、pb 1、conditional 1）數值與效期仍 null，2 欄 none（3491 沿用、1303 本人 O6 裁 1B 本期不估）效期依本人 2026-12-09 D3a 寫重查點；2344、3661、6446 轉的效期依本人 2026-12-09 D1 視同重查點，不是原件效期；有值欄位中另有 5 組效期早於 2027-01-04",
+    "2882／2883 BVPS 無法從原件驗明同口徑；2327 的 11/30 後兩次重抓都逾時；1303 轉 84.2／84.0 億元差異成因待對帳",
+    "財因子 20 欄效期只依本人 2026-12-06 F-A 與無期限例外取 R=2027-03-31；未核最新版本或更正，financial-inputs 166 欄效期仍是 null；獨立逐欄審尚未做",
+    "3231 轉依 W-A 停用（缺 S2 伺服器出貨、S3 伺服器營益），validUntil null",
+    "本人 2026-12-03（星期四）22:1x 只裁了 O6 的南亞估值選項（1B）；2026-12-06（星期日）03:5x 只裁了 3231 轉 W-A、原 20 方向財 F-A（R=2027-03-31）與無期限例外；2026-12-09（星期三）只裁了 D1、D2、D3a，D3b–D8、R1–R3 本人交正式環境補資料，本包沒套；全包 ownerRuling／adopted、R9、Q7-B exact 綁定未裁，也沒有獨立研究審查、P4 採用或發布"
+  ],
+  "files": [
+    {
+      "path": "directions-diff.json",
+      "sha256": "56eec818759c4ce1249266667e6094e1157129ee0feaf6499f957b4a68eaa4c5",
+      "bytes": 232234
+    },
+    {
+      "path": "field-evidence.json",
+      "sha256": "47f7449efd477d4f5f018dc375c034ab959a69fa6219601197bc35bfdf24514a",
+      "bytes": 224371
+    },
+    {
+      "path": "financial-inputs.json",
+      "sha256": "13117ff59b9417af3e68be4d80a5119f46995e322c5cd2cdf48990effe2218bc",
+      "bytes": 481254
+    },
+    {
+      "path": "judgment.json",
+      "sha256": "3db4393d8a02d888dc71adf7a95924eb1aec0a81b28fe771f0a218e0a103c0ed",
+      "bytes": 95917
+    },
+    {
+      "path": "rs33-merge-log.json",
+      "sha256": "207c6c0c1ad035000e9a4fe9c098e2ed86db2600952aff6730092daf709f5ed8",
+      "bytes": 44795
+    },
+    {
+      "path": "rubric-diff.json",
+      "sha256": "69cc5627cd4f8c43bacd2b969c53c9ed34dc81c23eb32772e2c90f12a2d642dc",
+      "bytes": 10601
+    },
+    {
+      "path": "rubric.json",
+      "sha256": "d0818e591691a1a2757cdd201ff1135fac2e53e5845e1e33a779a17280d1127c",
+      "bytes": 8441
+    }
+  ]
+}
