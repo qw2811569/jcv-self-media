@@ -303,35 +303,52 @@ class CheckSyntaxTest(unittest.TestCase):
             self.assertIn("RecursionError", result.stderr)
             self.assertIn("failed=3", result.stdout)
 
-    def test_symlink_escaping_repo_root_rejected_without_following(self) -> None:
+    def test_symlinks_rejected_without_following(self) -> None:
         repo = self._make_repo()
         _create_base_files(repo)
 
         outside_tmp = tempfile.TemporaryDirectory()
         self.addCleanup(outside_tmp.cleanup)
         outside = Path(outside_tmp.name)
-        _write(outside / "outside.py", VALID_PY)
         _write(outside / "outside.mjs", VALID_JS)
-        _write(outside / "outside.sh", VALID_SH)
 
         (repo / "internal.py").symlink_to(repo / "app.py")
-        (repo / "escape.py").symlink_to(outside / "outside.py")
-        (repo / "escape.mjs").symlink_to(outside / "outside.mjs")
-        (repo / "escape.sh").symlink_to(outside / "outside.sh")
+        (repo / "outside.mjs").symlink_to(outside / "outside.mjs")
+        (repo / "loop.py").symlink_to("loop.py")
+        (repo / "broken.sh").symlink_to("missing.sh")
 
         result = _run_checker(repo)
         self.assertEqual(result.returncode, 1)
-        for name in ("escape.py", "escape.mjs", "escape.sh"):
+        for name in ("internal.py", "outside.mjs", "loop.py", "broken.sh"):
             self.assertIn(f"{name}:", result.stderr)
-        self.assertEqual(result.stderr.count("escapes repository root"), 3)
-        self.assertNotIn("internal.py:", result.stderr)
-        self.assertIn("python=3 javascript=2 shell=2 | failed=3", result.stdout)
+        self.assertEqual(result.stderr.count("symlink not supported"), 4)
+        self.assertIn("python=3 javascript=2 shell=2 | failed=4", result.stdout)
 
-        for name in ("escape.py", "escape.mjs", "escape.sh"):
+        for name in ("internal.py", "outside.mjs", "loop.py", "broken.sh"):
             (repo / name).unlink()
         recovered = _run_checker(repo)
         self.assertEqual(recovered.returncode, 0, msg=recovered.stderr + recovered.stdout)
-        self.assertIn("python=2 javascript=1 shell=1 | failed=0", recovered.stdout)
+        self.assertIn("python=1 javascript=1 shell=1 | failed=0", recovered.stdout)
+
+    @unittest.skipIf(os.geteuid() == 0, "root ignores chmod 000")
+    def test_unreadable_file_does_not_abort_scan(self) -> None:
+        repo = self._make_repo()
+        _create_base_files(repo)
+        locked = repo / "locked"
+        locked.mkdir()
+        _write(locked / "bad.py", VALID_PY)
+        _git(repo, "add", "locked/bad.py")
+        _write(repo / "bad.sh", BROKEN_SH)
+
+        os.chmod(locked, 0o000)
+        self.addCleanup(os.chmod, locked, 0o755)
+
+        result = _run_checker(repo)
+        self.assertEqual(result.returncode, 1)
+        self.assertNotIn("Traceback", result.stderr)
+        self.assertIn("locked/bad.py:", result.stderr)
+        self.assertIn("bad.sh:", result.stderr)
+        self.assertIn("python=2 javascript=1 shell=2 | failed=2", result.stdout)
 
     def test_python_nul_byte_reports_line_number(self) -> None:
         repo = self._make_repo()
@@ -341,6 +358,16 @@ class CheckSyntaxTest(unittest.TestCase):
         result = _run_checker(repo)
         self.assertEqual(result.returncode, 1)
         self.assertIn("nul.py:2:", result.stderr)
+        self.assertIn("python=2 javascript=1 shell=1 | failed=1", result.stdout)
+
+    def test_python_cr_nul_byte_reports_line_number(self) -> None:
+        repo = self._make_repo()
+        _create_base_files(repo)
+        (repo / "cr_nul.py").write_bytes(b"if True:\r  x = 1\ry = \x00\r")
+
+        result = _run_checker(repo)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("cr_nul.py:3:", result.stderr)
         self.assertIn("python=2 javascript=1 shell=1 | failed=1", result.stdout)
 
     def test_repo_root_trailing_space_preserved(self) -> None:
